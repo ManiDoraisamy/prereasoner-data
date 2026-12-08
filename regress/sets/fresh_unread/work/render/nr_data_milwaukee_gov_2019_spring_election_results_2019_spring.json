@@ -1,0 +1,90 @@
+{
+ "file": "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring.xlsx",
+ "sheets": [
+  {
+   "name": "Voter Turnout by Ward",
+   "rows": 328,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Justice to the Supreme Court",
+   "rows": 328,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Circuit Court Judge Branch 11",
+   "rows": 328,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Circuit Court Judge Branch 26",
+   "rows": 328,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Circuit Court Judge Branch 36",
+   "rows": 328,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Circuit Court Judge Branch 40",
+   "rows": 328,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Circuit Court Judge Branch 41",
+   "rows": 328,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Municipal Judge Branch 2",
+   "rows": 328,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Municipal Judge Branch 3",
+   "rows": 328,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "School Board Director at Large ",
+   "rows": 328,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "School Board Director District1",
+   "rows": 35,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "School Board Director District2",
+   "rows": 46,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "School Board Director District3",
+   "rows": 43,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "SchoolBoard Director District8",
+   "rows": 46,
+   "cols": 6,
+   "shown_whole": null
+  }
+ ],
+ "chars": 140141
+}

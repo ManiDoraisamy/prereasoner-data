@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o",
+ "file": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx",
+ "questions": [
+  {
+   "question": "number of non-virginia origin states with at least 5% of overnight visitors in 2022",
+   "sheet": "Virginia-Overnight-Travel-Profi",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nstart_idx = df[df[0] == 'State of Origin'].index[0]\nnext_idx = df.iloc[start_idx + 1:][df.iloc[start_idx + 1:][0].notna()].index[0]\nsub_df = df.iloc[start_idx:next_idx]\nother_states = sub_df[sub_df[1] != 'Virginia']\nresult = int((other_states[2].astype(float) >= 5).sum())",
+   "qid": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#1"
+  },
+  {
+   "question": "average percentage across the four education levels",
+   "sheet": "Virginia-Overnight-Travel-Profi",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "24.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nstart_idx = df[df[0] == 'Education'].index[0]\nnext_idx = df.iloc[start_idx + 1:][df.iloc[start_idx + 1:][0].notna()].index[0]\nsub_df = df.iloc[start_idx:next_idx]\nresult = float(sub_df[2].astype(float).mean())",
+   "qid": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#2"
+  },
+  {
+   "question": "What combined percentage of Virginia overnight visitors in 2022 reported an annual household income of $100,000 or more?",
+   "sheet": "Virginia-Overnight-Travel-Profi",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "22",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nstart_idx = df[df[0] == 'Household Income'].index[0]\nnext_idx = df.iloc[start_idx + 1:][df.iloc[start_idx + 1:][0].notna()].index[0]\nsub_df = df.iloc[start_idx:next_idx]\ntarget = ['$250,000 and over', '$150,000-$249,999', '$100,000-$149,999']\nresult = int(sub_df[sub_df[1].isin(target)][2].astype(int).sum())",
+   "qid": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#3"
+  },
+  {
+   "question": "According to the 2022 profile, what percentage of overnight trips to Virginia involved staying three or more nights in the state?",
+   "sheet": "Virginia-Overnight-Travel-Profi",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "50",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nstart_idx = df[df[0] == 'Number of Nights in State'].index[0]\nnext_idx = df.iloc[start_idx + 1:][df.iloc[start_idx + 1:][0].notna()].index[0]\nsub_df = df.iloc[start_idx:next_idx]\nnights_3plus = ['3-4 nights', '5-6 nights', '7+ nights']\nresult = int(sub_df[sub_df[1].isin(nights_3plus)][2].astype(int).sum())",
+   "qid": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#4"
+  },
+  {
+   "question": "Which three types of accommodation were most frequently used by overnight travelers to Virginia in 2022?",
+   "sheet": "Virginia-Overnight-Travel-Profi",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Hotel\", \"Home of friends / relatives\", \"Motel\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nstart_idx = df[df[0] == 'Accommodation'].index[0]\nnext_idx = df.iloc[start_idx + 1:][df.iloc[start_idx + 1:][0].notna()].index[0]\nsub_df = df.iloc[start_idx:next_idx].copy()\nsub_df[2] = sub_df[2].astype(float)\nresult = sub_df.sort_values(by=2, ascending=False).head(3)[1].tolist()",
+   "qid": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#5"
+  },
+  {
+   "question": "did over half of 2022 overnight travelers visit virginia in the prior 12 months?",
+   "sheet": "Virginia-Overnight-Travel-Profi",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nrow = df[df[0].astype(str).str.contains('Visited Virginia', case=False, na=False)]\nval = float(row.iloc[0, 2])\nresult = 'yes' if val > 50 else 'no'",
+   "qid": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#6"
+  }
+ ]
+}

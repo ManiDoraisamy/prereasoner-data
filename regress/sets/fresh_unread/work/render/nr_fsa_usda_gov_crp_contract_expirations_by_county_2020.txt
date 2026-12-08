@@ -1,0 +1,95 @@
+FILE nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx (Excel workbook) with 1 sheet(s): ["EXPIRECOUNTY"]
+
+### Sheet "EXPIRECOUNTY": 2440 rows x 15 columns (Excel rows 1..2440, columns A..O)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=CONSERVATION RESERVE PROGRAM EXPIRATIONS (ACRES) BY FISCAL YEAR 1/
+r2: A=ALL SIGNUP TYPES
+r3: (blank)
+r4: A=STATE | B=COUNTY | C=FIPS | D=2020 | E=2021 | F=2022 | G=2023 | H=2024 | I=2025 | J=2026 | K=2027 | L=2028 | M=2029 | N=2030 | O=2031+
+r5: (blank)
+r6: A=ALABAMA | B=AUTAUGA | C=1001 | D=251 | E=32 | F=1005 | G=445 | H=52 | I=0 | J=21 | K=0 | L=17 | M=0 | N=0 | O=46
+r7: A=ALABAMA | B=BALDWIN | C=1003 | D=633 | E=600 | F=1010 | G=308 | H=115 | I=211 | J=0 | K=0 | L=10 | M=0 | N=25 | O=42
+r8: A=ALABAMA | B=BARBOUR | C=1005 | D=2605 | E=1514 | F=2781 | G=2746 | H=45 | I=123 | J=610 | K=49 | L=16 | M=159 | N=191 | O=0
+r9: A=ALABAMA | B=BIBB | C=1007 | D=258 | E=0 | F=168 | G=0 | H=0 | I=29 | J=15 | K=0 | L=0 | M=0 | N=0 | O=0
+r10: A=ALABAMA | B=BLOUNT | C=1009 | D=137 | E=102 | F=120 | G=3 | H=0 | I=93 | J=0 | K=72 | L=0 | M=0 | N=0 | O=18
+r11: A=ALABAMA | B=BULLOCK | C=1011 | D=3114 | E=1010 | F=2192 | G=0 | H=0 | I=26 | J=9 | K=0 | L=0 | M=0 | N=0 | O=0
+r12: A=ALABAMA | B=BUTLER | C=1013 | D=608 | E=187 | F=540 | G=236 | H=51 | I=90 | J=45 | K=0 | L=0 | M=0 | N=0 | O=356
+r13: A=ALABAMA | B=CHAMBERS | C=1017 | D=346 | E=857 | F=63 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=120
+r14: A=ALABAMA | B=CHEROKEE | C=1019 | D=118 | E=1171 | F=103 | G=20 | H=8 | I=0 | J=0 | K=18 | L=0 | M=0 | N=0 | O=0
+r15: A=ALABAMA | B=CHILTON | C=1021 | D=94 | E=308 | F=136 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r16: A=ALABAMA | B=CHOCTAW | C=1023 | D=0 | E=0 | F=58 | G=0 | H=14 | I=21 | J=0 | K=0 | L=0 | M=0 | N=75 | O=0
+r17: A=ALABAMA | B=CLARKE | C=1025 | D=27 | E=0 | F=24 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r18: A=ALABAMA | B=CLAY | C=1027 | D=14 | E=0 | F=0 | G=0 | H=0 | I=6 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r19: A=ALABAMA | B=CLEBURNE | C=1029 | D=0 | E=0 | F=170 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r20: A=ALABAMA | B=COFFEE | C=1031 | D=2343 | E=2326 | F=2090 | G=1394 | H=314 | I=0 | J=168 | K=0 | L=0 | M=255 | N=0 | O=0
+r21: A=ALABAMA | B=COLBERT | C=1033 | D=171 | E=325 | F=29 | G=25 | H=14 | I=12 | J=108 | K=0 | L=32 | M=0 | N=25 | O=48
+r22: A=ALABAMA | B=CONECUH | C=1035 | D=1662 | E=794 | F=356 | G=273 | H=72 | I=165 | J=61 | K=0 | L=0 | M=0 | N=0 | O=40
+r23: A=ALABAMA | B=COOSA | C=1037 | D=27 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r24: A=ALABAMA | B=COVINGTON | C=1039 | D=2852 | E=2961 | F=3532 | G=980 | H=178 | I=381 | J=131 | K=89 | L=371 | M=0 | N=0 | O=168
+r25: A=ALABAMA | B=CRENSHAW | C=1041 | D=860 | E=2328 | F=2326 | G=864 | H=0 | I=0 | J=99 | K=48 | L=34 | M=0 | N=3 | O=0
+r26: A=ALABAMA | B=CULLMAN | C=1043 | D=112 | E=100 | F=146 | G=169 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r27: A=ALABAMA | B=DALE | C=1045 | D=461 | E=412 | F=906 | G=343 | H=103 | I=300 | J=264 | K=102 | L=187 | M=34 | N=3 | O=214
+r28: A=ALABAMA | B=DALLAS | C=1047 | D=4364 | E=780 | F=2259 | G=794 | H=1612 | I=167 | J=0 | K=0 | L=0 | M=404 | N=21 | O=422
+r29: A=ALABAMA | B=DEKALB | C=1049 | D=219 | E=251 | F=143 | G=255 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=75 | O=13
+r30: A=ALABAMA | B=ELMORE | C=1051 | D=80 | E=155 | F=221 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=65 | O=22
+r31: A=ALABAMA | B=ESCAMBIA | C=1053 | D=709 | E=672 | F=563 | G=627 | H=118 | I=96 | J=0 | K=160 | L=0 | M=0 | N=0 | O=0
+r32: A=ALABAMA | B=ETOWAH | C=1055 | D=226 | E=86 | F=171 | G=27 | H=0 | I=62 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r33: A=ALABAMA | B=FAYETTE | C=1057 | D=166 | E=343 | F=272 | G=122 | H=0 | I=2 | J=0 | K=0 | L=0 | M=0 | N=0 | O=373
+r34: A=ALABAMA | B=FRANKLIN | C=1059 | D=775 | E=115 | F=218 | G=180 | H=4 | I=18 | J=84 | K=0 | L=0 | M=0 | N=160 | O=322
+r35: A=ALABAMA | B=GENEVA | C=1061 | D=2642 | E=4477 | F=4116 | G=1493 | H=0 | I=81 | J=93 | K=312 | L=891 | M=174 | N=0 | O=0
+... sampled rows:
+r307: A=GEORGIA | B=THOMAS | C=13275 | D=619 | E=589 | F=1097 | G=263 | H=261 | I=91 | J=179 | K=22 | L=159 | M=664 | N=577 | O=244
+r611: A=IOWA | B=KOSSUTH | C=19109 | D=2718 | E=1328 | F=491 | G=471 | H=370 | I=1272 | J=8396 | K=5325 | L=908 | M=1398 | N=3125 | O=3622
+r665: A=KANSAS | B=CHAUTAUQUA | C=20019 | D=756 | E=315 | F=43 | G=37 | H=0 | I=223 | J=0 | K=0 | L=21 | M=0 | N=0 | O=12
+r700: A=KANSAS | B=JEWELL | C=20089 | D=3460 | E=1177 | F=1197 | G=480 | H=78 | I=974 | J=242 | K=276 | L=175 | M=7 | N=13 | O=305
+r749: A=KANSAS | B=STANTON | C=20187 | D=22685 | E=15711 | F=15293 | G=1286 | H=0 | I=2527 | J=1641 | K=2081 | L=0 | M=70 | N=165 | O=251
+r751: A=KANSAS | B=SUMNER | C=20191 | D=1216 | E=730 | F=469 | G=127 | H=298 | I=1322 | J=866 | K=180 | L=281 | M=91 | N=66 | O=230
+r773: A=KENTUCKY | B=CALDWELL | C=21033 | D=686 | E=294 | F=217 | G=460 | H=183 | I=184 | J=694 | K=255 | L=198 | M=216 | N=227 | O=60
+r878: A=LOUISIANA | B=W CARROLL | C=22123 | D=11209 | E=2770 | F=2619 | G=1581 | H=184 | I=3628 | J=976 | K=2661 | L=1809 | M=2764 | N=2269 | O=6658
+r881: A=MAINE | B=HOULTON | C=23003 | D=1370 | E=1045 | F=930 | G=1995 | H=1 | I=10 | J=25 | K=2 | L=0 | M=0 | N=0 | O=0
+r948: A=MICHIGAN | B=MIDLAND | C=26111 | D=533 | E=77 | F=152 | G=150 | H=161 | I=115 | J=186 | K=164 | L=129 | M=182 | N=522 | O=688
+r972: A=MINNESOTA | B=BELTRAMI | C=27007 | D=1134 | E=402 | F=86 | G=339 | H=0 | I=0 | J=62 | K=0 | L=53 | M=261 | N=0 | O=0
+r1119: A=MISSISSIPPI | B=TIPPAH | C=28139 | D=774 | E=295 | F=651 | G=540 | H=205 | I=352 | J=169 | K=127 | L=580 | M=174 | N=152 | O=471
+r1261: A=MONTANA | B=JUDITH BASIN | C=30045 | D=1972 | E=715 | F=2209 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r1343: A=NEBRASKA | B=LOUP | C=31115 | D=111 | E=0 | F=0 | G=0 | H=0 | I=0 | J=38 | K=0 | L=0 | M=0 | N=0 | O=0
+r1376: A=NEBRASKA | B=WEBSTER | C=31181 | D=1342 | E=932 | F=489 | G=458 | H=5 | I=930 | J=1423 | K=828 | L=306 | M=3 | N=3 | O=6273
+r1379: A=NEVADA | B=EUREKA | C=32011 | D=0 | E=146 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r1477: A=NORTH CAROLINA | B=DUPLIN | C=37061 | D=97 | E=82 | F=70 | G=57 | H=14 | I=8 | J=18 | K=33 | L=50 | M=26 | N=119 | O=91
+r1564: A=NORTH DAKOTA | B=MCINTOSH | C=38051 | D=879 | E=107 | F=2526 | G=22 | H=15 | I=124 | J=45 | K=0 | L=0 | M=121 | N=434 | O=25
+r1677: A=OKLAHOMA | B=BEAVER | C=40007 | D=49750 | E=21268 | F=27685 | G=9654 | H=0 | I=235 | J=3242 | K=0 | L=0 | M=0 | N=0 | O=1065
+r1684: A=OKLAHOMA | B=CIMARRON | C=40025 | D=18806 | E=23309 | F=32356 | G=817 | H=0 | I=0 | J=183 | K=0 | L=0 | M=0 | N=0 | O=27770
+r1870: A=SOUTH DAKOTA | B=BUFFALO | C=46017 | D=475 | E=275 | F=194 | G=186 | H=114 | I=128 | J=42 | K=226 | L=0 | M=0 | N=9 | O=224
+r1966: A=TENNESSEE | B=LAUDERDALE | C=47097 | D=1044 | E=1356 | F=426 | G=994 | H=254 | I=180 | J=982 | K=568 | L=14 | M=3 | N=33 | O=50
+r2071: A=TEXAS | B=HANSFORD | C=48195 | D=6450 | E=1947 | F=2275 | G=966 | H=0 | I=468 | J=199 | K=0 | L=0 | M=0 | N=0 | O=4166
+r2213: A=VIRGINIA | B=CULPEPER | C=51047 | D=14 | E=7 | F=6 | G=0 | H=15 | I=34 | J=80 | K=0 | L=0 | M=4 | N=123 | O=306
+r2220: A=VIRGINIA | B=FLUVANNA | C=51065 | D=13 | E=9 | F=11 | G=3 | H=8 | I=15 | J=9 | K=0 | L=4 | M=5 | N=11 | O=28
+r2254: A=VIRGINIA | B=PITTSYLVANIA | C=51143 | D=294 | E=139 | F=68 | G=270 | H=10 | I=54 | J=165 | K=40 | L=32 | M=14 | N=2 | O=38
+r2269: A=VIRGINIA | B=SOUTHAMPTON | C=51175 | D=128 | E=89 | F=139 | G=111 | H=25 | I=121 | J=54 | K=144 | L=26 | M=0 | N=62 | O=323
+r2328: A=WEST VIRGINIA | B=GREENBRIER | C=54025 | D=68 | E=23 | F=6 | G=9 | H=83 | I=42 | J=168 | K=24 | L=132 | M=65 | N=24 | O=419
+r2349: A=WEST VIRGINIA | B=RANDOLPH | C=54083 | D=6 | E=0 | F=9 | G=0 | H=0 | I=0 | J=0 | K=0 | L=3 | M=0 | N=0 | O=992
+r2355: A=WEST VIRGINIA | B=WIRT | C=54105 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=22
+... last rows:
+r2433: A=WYOMING | B=PLATTE | C=56031 | D=11904 | E=13658 | F=12724 | G=1085 | H=0 | I=0 | J=1075 | K=296 | L=0 | M=0 | N=0 | O=18815
+r2434: A=WYOMING | B=SHERIDAN | C=56033 | D=0 | E=1818 | F=0 | G=0 | H=0 | I=0 | J=0 | K=48 | L=0 | M=0 | N=0 | O=47
+r2435: A=WYOMING | B=WASHAKIE | C=56043 | D=0 | E=0 | F=33 | G=80 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r2436: A=WYOMING | B=WESTON | C=56045 | D=34 | E=0 | F=0 | G=90 | H=0 | I=131 | J=90 | K=0 | L=0 | M=0 | N=0 | O=0
+r2437: A=PUERTO RICO | B=MAYAQUEZ | C=72999 | D=0 | E=0 | F=0 | G=60 | H=435 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r2438: A=TOTAL | D=5350732 | E=3001039 | F=4004622 | G=1995455 | H=492120 | I=976301 | J=1533270 | K=1355819 | L=387638 | M=400850 | N=434396 | O=1992688
+r2439: (blank)
+r2440: A=1/ Contracts expire September 30.
+... column profiles (data rows below Excel row 1):
+  A [CONSERVATION RESERVE PROGRAM EXPIRATIONS (ACRES) BY FISCAL YEAR 1/]: {"non_empty": 2436, "distinct": 54, "top_values": {"TEXAS": 165, "GEORGIA": 119, "MISSOURI": 110, "KANSAS": 104, "ILLINOIS": 99, "IOWA": 99}}
+  B []: {"non_empty": 2432, "distinct": 1443, "top_values": {"WASHINGTON": 26, "FRANKLIN": 23, "JEFFERSON": 21, "JACKSON": 19, "LINCOLN": 19, "MADISON": 19}}
+  C []: {"non_empty": 2433, "numeric": 2432, "min": "1001", "max": "72999", "sum": "75044031", "distinct": 2433, "top_values": {"10001": 1, "10003": 1, "10005": 1, "1001": 1, "1003": 1, "1005": 1}}
+  D []: {"non_empty": 2434, "numeric": 2434, "min": "0", "max": "5350732", "sum": "10703484", "distinct": 1339, "top_values": {"0": 354, "7": 13, "8": 13, "4": 12, "5": 12, "3": 10}}
+  E []: {"non_empty": 2434, "numeric": 2434, "min": "0", "max": "3001039", "sum": "6004099", "distinct": 1136, "top_values": {"0": 480, "2": 18, "4": 17, "10": 14, "15": 14, "5": 14}}
+  F []: {"non_empty": 2434, "numeric": 2434, "min": "0", "max": "4004622", "sum": "8011266", "distinct": 1187, "top_values": {"0": 421, "7": 19, "2": 18, "6": 16, "12": 14, "5": 14}}
+  G []: {"non_empty": 2434, "numeric": 2434, "min": "0", "max": "1995455", "sum": "3992933", "distinct": 1029, "top_values": {"0": 639, "12": 16, "3": 16, "6": 15, "16": 13, "39": 12}}
+  H []: {"non_empty": 2434, "numeric": 2434, "min": "0", "max": "492120", "sum": "986264", "distinct": 608, "top_values": {"0": 1024, "2": 21, "4": 21, "7": 18, "5": 17, "1": 16}}
+  I []: {"non_empty": 2434, "numeric": 2434, "min": "0", "max": "976301", "sum": "1954627", "distinct": 795, "top_values": {"0": 875, "2": 25, "1": 18, "3": 18, "6": 17, "7": 17}}
+  J []: {"non_empty": 2434, "numeric": 2434, "min": "0", "max": "1533270", "sum": "3068566", "distinct": 924, "top_values": {"0": 737, "2": 25, "6": 20, "4": 18, "13": 17, "12": 15}}
+  K []: {"non_empty": 2434, "numeric": 2434, "min": "0", "max": "1355819", "sum": "2713665", "distinct": 865, "top_values": {"0": 944, "19": 17, "20": 15, "8": 15, "1": 13, "10": 13}}
+  L []: {"non_empty": 2434, "numeric": 2434, "min": "0", "max": "387638", "sum": "777304", "distinct": 563, "top_values": {"0": 1101, "2": 23, "6": 20, "4": 18, "1": 17, "11": 16}}
+  M []: {"non_empty": 2434, "numeric": 2434, "min": "0", "max": "400850", "sum": "803729", "distinct": 521, "top_values": {"0": 1180, "1": 28, "2": 23, "3": 23, "6": 23, "4": 22}}
+  N []: {"non_empty": 2434, "numeric": 2434, "min": "0", "max": "434396", "sum": "870822", "distinct": 551, "top_values": {"0": 1188, "2": 29, "6": 21, "7": 21, "8": 20, "5": 18}}
+  O []: {"non_empty": 2434, "numeric": 2433, "min": "0", "max": "1992688", "sum": "3985376", "distinct": 886, "top_values": {"0": 793, "5": 15, "2": 13, "15": 12, "7": 12, "18": 11}}

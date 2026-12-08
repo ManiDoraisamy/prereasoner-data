@@ -1,0 +1,248 @@
+FILE nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 244 rows x 3 columns (Excel rows 1..244, columns A..C)
+(whole sheet shown; Excel row numbers)
+r1: A=WY | B=WYT | C=Area
+r2: A=1906 | B=W | C=Sacramento Valley
+r3: A=1907 | B=W | C=Sacramento Valley
+r4: A=1908 | B=BN | C=Sacramento Valley
+r5: A=1909 | B=W | C=Sacramento Valley
+r6: A=1910 | B=W | C=Sacramento Valley
+r7: A=1911 | B=W | C=Sacramento Valley
+r8: A=1912 | B=BN | C=Sacramento Valley
+r9: A=1913 | B=D | C=Sacramento Valley
+r10: A=1914 | B=W | C=Sacramento Valley
+r11: A=1915 | B=W | C=Sacramento Valley
+r12: A=1916 | B=W | C=Sacramento Valley
+r13: A=1917 | B=AN | C=Sacramento Valley
+r14: A=1918 | B=D | C=Sacramento Valley
+r15: A=1919 | B=BN | C=Sacramento Valley
+r16: A=1920 | B=C | C=Sacramento Valley
+r17: A=1921 | B=AN | C=Sacramento Valley
+r18: A=1922 | B=AN | C=Sacramento Valley
+r19: A=1923 | B=BN | C=Sacramento Valley
+r20: A=1924 | B=C | C=Sacramento Valley
+r21: A=1925 | B=D | C=Sacramento Valley
+r22: A=1926 | B=D | C=Sacramento Valley
+r23: A=1927 | B=W | C=Sacramento Valley
+r24: A=1928 | B=AN | C=Sacramento Valley
+r25: A=1929 | B=C | C=Sacramento Valley
+r26: A=1930 | B=D | C=Sacramento Valley
+r27: A=1931 | B=C | C=Sacramento Valley
+r28: A=1932 | B=D | C=Sacramento Valley
+r29: A=1933 | B=C | C=Sacramento Valley
+r30: A=1934 | B=C | C=Sacramento Valley
+r31: A=1935 | B=BN | C=Sacramento Valley
+r32: A=1936 | B=BN | C=Sacramento Valley
+r33: A=1937 | B=BN | C=Sacramento Valley
+r34: A=1938 | B=W | C=Sacramento Valley
+r35: A=1939 | B=D | C=Sacramento Valley
+r36: A=1940 | B=AN | C=Sacramento Valley
+r37: A=1941 | B=W | C=Sacramento Valley
+r38: A=1942 | B=W | C=Sacramento Valley
+r39: A=1943 | B=W | C=Sacramento Valley
+r40: A=1944 | B=D | C=Sacramento Valley
+r41: A=1945 | B=BN | C=Sacramento Valley
+r42: A=1946 | B=BN | C=Sacramento Valley
+r43: A=1947 | B=D | C=Sacramento Valley
+r44: A=1948 | B=BN | C=Sacramento Valley
+r45: A=1949 | B=D | C=Sacramento Valley
+r46: A=1950 | B=BN | C=Sacramento Valley
+r47: A=1951 | B=AN | C=Sacramento Valley
+r48: A=1952 | B=W | C=Sacramento Valley
+r49: A=1953 | B=W | C=Sacramento Valley
+r50: A=1954 | B=AN | C=Sacramento Valley
+r51: A=1955 | B=D | C=Sacramento Valley
+r52: A=1956 | B=W | C=Sacramento Valley
+r53: A=1957 | B=AN | C=Sacramento Valley
+r54: A=1958 | B=W | C=Sacramento Valley
+r55: A=1959 | B=BN | C=Sacramento Valley
+r56: A=1960 | B=D | C=Sacramento Valley
+r57: A=1961 | B=D | C=Sacramento Valley
+r58: A=1962 | B=BN | C=Sacramento Valley
+r59: A=1963 | B=W | C=Sacramento Valley
+r60: A=1964 | B=D | C=Sacramento Valley
+r61: A=1965 | B=W | C=Sacramento Valley
+r62: A=1966 | B=BN | C=Sacramento Valley
+r63: A=1967 | B=W | C=Sacramento Valley
+r64: A=1968 | B=BN | C=Sacramento Valley
+r65: A=1969 | B=W | C=Sacramento Valley
+r66: A=1970 | B=W | C=Sacramento Valley
+r67: A=1971 | B=W | C=Sacramento Valley
+r68: A=1972 | B=BN | C=Sacramento Valley
+r69: A=1973 | B=AN | C=Sacramento Valley
+r70: A=1974 | B=W | C=Sacramento Valley
+r71: A=1975 | B=W | C=Sacramento Valley
+r72: A=1976 | B=C | C=Sacramento Valley
+r73: A=1977 | B=C | C=Sacramento Valley
+r74: A=1978 | B=AN | C=Sacramento Valley
+r75: A=1979 | B=BN | C=Sacramento Valley
+r76: A=1980 | B=AN | C=Sacramento Valley
+r77: A=1981 | B=D | C=Sacramento Valley
+r78: A=1982 | B=W | C=Sacramento Valley
+r79: A=1983 | B=W | C=Sacramento Valley
+r80: A=1984 | B=W | C=Sacramento Valley
+r81: A=1985 | B=D | C=Sacramento Valley
+r82: A=1986 | B=W | C=Sacramento Valley
+r83: A=1987 | B=D | C=Sacramento Valley
+r84: A=1988 | B=C | C=Sacramento Valley
+r85: A=1989 | B=D | C=Sacramento Valley
+r86: A=1990 | B=C | C=Sacramento Valley
+r87: A=1991 | B=C | C=Sacramento Valley
+r88: A=1992 | B=C | C=Sacramento Valley
+r89: A=1993 | B=AN | C=Sacramento Valley
+r90: A=1994 | B=C | C=Sacramento Valley
+r91: A=1995 | B=W | C=Sacramento Valley
+r92: A=1996 | B=W | C=Sacramento Valley
+r93: A=1997 | B=W | C=Sacramento Valley
+r94: A=1998 | B=W | C=Sacramento Valley
+r95: A=1999 | B=W | C=Sacramento Valley
+r96: A=2000 | B=AN | C=Sacramento Valley
+r97: A=2001 | B=D | C=Sacramento Valley
+r98: A=2002 | B=D | C=Sacramento Valley
+r99: A=2003 | B=AN | C=Sacramento Valley
+r100: A=2004 | B=BN | C=Sacramento Valley
+r101: A=2005 | B=AN | C=Sacramento Valley
+r102: A=2006 | B=W | C=Sacramento Valley
+r103: A=2007 | B=D | C=Sacramento Valley
+r104: A=2008 | B=C | C=Sacramento Valley
+r105: A=2009 | B=D | C=Sacramento Valley
+r106: A=2010 | B=BN | C=Sacramento Valley
+r107: A=2011 | B=W | C=Sacramento Valley
+r108: A=2012 | B=BN | C=Sacramento Valley
+r109: A=2013 | B=D | C=Sacramento Valley
+r110: A=2014 | B=C | C=Sacramento Valley
+r111: A=2015 | B=C | C=Sacramento Valley
+r112: A=2016 | B=BN | C=Sacramento Valley
+r113: A=2017 | B=W | C=Sacramento Valley
+r114: A=2018 | B=BN | C=Sacramento Valley
+r115: A=2019 | B=W | C=Sacramento Valley
+r116: A=2020 | B=D | C=Sacramento Valley
+r117: A=2021 | B=C | C=Sacramento Valley
+r118: A=2022 | B=C | C=Sacramento Valley
+r119: A=2023 | B=W | C=Sacramento Valley
+r120: A=2024 | B=AN | C=Sacramento Valley
+r121: A=1901 | B=W | C=San Joaquin Valley
+r122: A=1902 | B=AN | C=San Joaquin Valley
+r123: A=1903 | B=AN | C=San Joaquin Valley
+r124: A=1904 | B=W | C=San Joaquin Valley
+r125: A=1905 | B=AN | C=San Joaquin Valley
+r126: A=1906 | B=W | C=San Joaquin Valley
+r127: A=1907 | B=W | C=San Joaquin Valley
+r128: A=1908 | B=D | C=San Joaquin Valley
+r129: A=1909 | B=W | C=San Joaquin Valley
+r130: A=1910 | B=AN | C=San Joaquin Valley
+r131: A=1911 | B=W | C=San Joaquin Valley
+r132: A=1912 | B=BN | C=San Joaquin Valley
+r133: A=1913 | B=C | C=San Joaquin Valley
+r134: A=1914 | B=W | C=San Joaquin Valley
+r135: A=1915 | B=W | C=San Joaquin Valley
+r136: A=1916 | B=W | C=San Joaquin Valley
+r137: A=1917 | B=W | C=San Joaquin Valley
+r138: A=1918 | B=BN | C=San Joaquin Valley
+r139: A=1919 | B=BN | C=San Joaquin Valley
+r140: A=1920 | B=BN | C=San Joaquin Valley
+r141: A=1921 | B=AN | C=San Joaquin Valley
+r142: A=1922 | B=W | C=San Joaquin Valley
+r143: A=1923 | B=AN | C=San Joaquin Valley
+r144: A=1924 | B=C | C=San Joaquin Valley
+r145: A=1925 | B=BN | C=San Joaquin Valley
+r146: A=1926 | B=D | C=San Joaquin Valley
+r147: A=1927 | B=AN | C=San Joaquin Valley
+r148: A=1928 | B=BN | C=San Joaquin Valley
+r149: A=1929 | B=C | C=San Joaquin Valley
+r150: A=1930 | B=C | C=San Joaquin Valley
+r151: A=1931 | B=C | C=San Joaquin Valley
+r152: A=1932 | B=AN | C=San Joaquin Valley
+r153: A=1933 | B=D | C=San Joaquin Valley
+r154: A=1934 | B=C | C=San Joaquin Valley
+r155: A=1935 | B=AN | C=San Joaquin Valley
+r156: A=1936 | B=AN | C=San Joaquin Valley
+r157: A=1937 | B=W | C=San Joaquin Valley
+r158: A=1938 | B=W | C=San Joaquin Valley
+r159: A=1939 | B=D | C=San Joaquin Valley
+r160: A=1940 | B=AN | C=San Joaquin Valley
+r161: A=1941 | B=W | C=San Joaquin Valley
+r162: A=1942 | B=W | C=San Joaquin Valley
+r163: A=1943 | B=W | C=San Joaquin Valley
+r164: A=1944 | B=BN | C=San Joaquin Valley
+r165: A=1945 | B=AN | C=San Joaquin Valley
+r166: A=1946 | B=AN | C=San Joaquin Valley
+r167: A=1947 | B=D | C=San Joaquin Valley
+r168: A=1948 | B=BN | C=San Joaquin Valley
+r169: A=1949 | B=BN | C=San Joaquin Valley
+r170: A=1950 | B=BN | C=San Joaquin Valley
+r171: A=1951 | B=AN | C=San Joaquin Valley
+r172: A=1952 | B=W | C=San Joaquin Valley
+r173: A=1953 | B=BN | C=San Joaquin Valley
+r174: A=1954 | B=BN | C=San Joaquin Valley
+r175: A=1955 | B=D | C=San Joaquin Valley
+r176: A=1956 | B=W | C=San Joaquin Valley
+r177: A=1957 | B=BN | C=San Joaquin Valley
+r178: A=1958 | B=W | C=San Joaquin Valley
+r179: A=1959 | B=D | C=San Joaquin Valley
+r180: A=1960 | B=C | C=San Joaquin Valley
+r181: A=1961 | B=C | C=San Joaquin Valley
+r182: A=1962 | B=BN | C=San Joaquin Valley
+r183: A=1963 | B=AN | C=San Joaquin Valley
+r184: A=1964 | B=D | C=San Joaquin Valley
+r185: A=1965 | B=W | C=San Joaquin Valley
+r186: A=1966 | B=BN | C=San Joaquin Valley
+r187: A=1967 | B=W | C=San Joaquin Valley
+r188: A=1968 | B=D | C=San Joaquin Valley
+r189: A=1969 | B=W | C=San Joaquin Valley
+r190: A=1970 | B=AN | C=San Joaquin Valley
+r191: A=1971 | B=BN | C=San Joaquin Valley
+r192: A=1972 | B=D | C=San Joaquin Valley
+r193: A=1973 | B=AN | C=San Joaquin Valley
+r194: A=1974 | B=W | C=San Joaquin Valley
+r195: A=1975 | B=W | C=San Joaquin Valley
+r196: A=1976 | B=C | C=San Joaquin Valley
+r197: A=1977 | B=C | C=San Joaquin Valley
+r198: A=1978 | B=W | C=San Joaquin Valley
+r199: A=1979 | B=AN | C=San Joaquin Valley
+r200: A=1980 | B=W | C=San Joaquin Valley
+r201: A=1981 | B=D | C=San Joaquin Valley
+r202: A=1982 | B=W | C=San Joaquin Valley
+r203: A=1983 | B=W | C=San Joaquin Valley
+r204: A=1984 | B=AN | C=San Joaquin Valley
+r205: A=1985 | B=D | C=San Joaquin Valley
+r206: A=1986 | B=W | C=San Joaquin Valley
+r207: A=1987 | B=C | C=San Joaquin Valley
+r208: A=1988 | B=C | C=San Joaquin Valley
+r209: A=1989 | B=C | C=San Joaquin Valley
+r210: A=1990 | B=C | C=San Joaquin Valley
+r211: A=1991 | B=C | C=San Joaquin Valley
+r212: A=1992 | B=C | C=San Joaquin Valley
+r213: A=1993 | B=W | C=San Joaquin Valley
+r214: A=1994 | B=C | C=San Joaquin Valley
+r215: A=1995 | B=W | C=San Joaquin Valley
+r216: A=1996 | B=W | C=San Joaquin Valley
+r217: A=1997 | B=W | C=San Joaquin Valley
+r218: A=1998 | B=W | C=San Joaquin Valley
+r219: A=1999 | B=AN | C=San Joaquin Valley
+r220: A=2000 | B=AN | C=San Joaquin Valley
+r221: A=2001 | B=D | C=San Joaquin Valley
+r222: A=2002 | B=D | C=San Joaquin Valley
+r223: A=2003 | B=BN | C=San Joaquin Valley
+r224: A=2004 | B=D | C=San Joaquin Valley
+r225: A=2005 | B=W | C=San Joaquin Valley
+r226: A=2006 | B=W | C=San Joaquin Valley
+r227: A=2007 | B=C | C=San Joaquin Valley
+r228: A=2008 | B=C | C=San Joaquin Valley
+r229: A=2009 | B=BN | C=San Joaquin Valley
+r230: A=2010 | B=AN | C=San Joaquin Valley
+r231: A=2011 | B=W | C=San Joaquin Valley
+r232: A=2012 | B=D | C=San Joaquin Valley
+r233: A=2013 | B=C | C=San Joaquin Valley
+r234: A=2014 | B=C | C=San Joaquin Valley
+r235: A=2015 | B=C | C=San Joaquin Valley
+r236: A=2016 | B=D | C=San Joaquin Valley
+r237: A=2017 | B=W | C=San Joaquin Valley
+r238: A=2018 | B=BN | C=San Joaquin Valley
+r239: A=2019 | B=W | C=San Joaquin Valley
+r240: A=2020 | B=D | C=San Joaquin Valley
+r241: A=2021 | B=C | C=San Joaquin Valley
+r242: A=2022 | B=C | C=San Joaquin Valley
+r243: A=2023 | B=W | C=San Joaquin Valley
+r244: A=2024 | B=AN | C=San Joaquin Valley

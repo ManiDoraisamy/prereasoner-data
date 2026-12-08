@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_austintexas_g_affordable_housing_inventory",
+ "answers": [
+  {
+   "id": "nr_data_austintexas_g_affordable_housing_inventory#1",
+   "answer": "31804497",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = int(df.loc[df['Project_Connect'] >= 1000000, 'Project_Connect'].sum())"
+  },
+  {
+   "id": "nr_data_austintexas_g_affordable_housing_inventory#2",
+   "answer": "2204981.3",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = float(df.loc[df['CIP_Funds'] > 0, 'CIP_Funds'].mean())"
+  },
+  {
+   "id": "nr_data_austintexas_g_affordable_housing_inventory#3",
+   "answer": "122",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = int((df['Development_Status'] == 'Under Construction').sum())"
+  },
+  {
+   "id": "nr_data_austintexas_g_affordable_housing_inventory#4",
+   "answer": "1331",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = int(df.loc[df['PSH_Units'] >= 50, 'PSH_Units'].sum())"
+  },
+  {
+   "id": "nr_data_austintexas_g_affordable_housing_inventory#5",
+   "answer": "Catellus Austin LLC",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = str(df['Developer'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_austintexas_g_affordable_housing_inventory#6",
+   "answer": "[78723, 78744, 78702]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = df['ZIP'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

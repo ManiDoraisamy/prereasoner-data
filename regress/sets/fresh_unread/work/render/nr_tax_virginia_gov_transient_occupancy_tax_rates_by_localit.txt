@@ -1,0 +1,558 @@
+FILE nr_tax_virginia_gov_transient_occupancy_tax_rates_by_localit.xlsx (Excel workbook) with 2 sheet(s): ["Sheet1", "Sheet2"]
+
+### Sheet "Sheet1": 356 rows x 7 columns (Excel rows 1..356, columns A..G)
+merged cells: A349:C349, A350:C350, A351:C351, A11:D11
+(whole sheet shown; Excel row numbers)
+r1: A=Virginia Locality Transient Occupancy Rate Chart
+r2: A=As of July 1, 2025
+r3: (blank)
+r4: A=Virginia Tax publishes local transient occupancy tax (TOT) rates based on information prov...
+r5: A=If a locality changes its TOT rate and doesn’t notify us, the previously effective rate co...
+r6: A=days after they notify us (Va Code § 58.1-210.1). Intermediaries should continue to collec...
+r7: A=accordance with applicable law, including the rates in effect under this statutory framewo...
+r8: (blank)
+r9: A=Localities are encouraged to promptly report rate changes to ensure accurate publication.
+r10: (blank)
+r11: A=Locality
+r12: A=Name | B=FIPS Code | C=Tax Rate | D=Effective Date
+r13: A=Accomack | B=51001 | C=0.05 | D=2021-01-01
+r14: A=Town of Chincoteague for Accomack County | B=51001 | C=0.02 | D=1988-10-17
+r15: A=Albemarle | B=51003 | C=0.09 | D=2024-07-01
+r16: A=Alleghany | B=51005 | C=0.05 | D=2010-01-01
+r17: A=Amelia | B=51007 | C=0 | D=2021-07-01
+r18: A=Amherst | B=51009 | C=0.05 | D=2017-04-17
+r19: A=Appomattox | B=51011 | C=0.02 | D=2021-01-01
+r20: A=Arlington | B=51013 | C=0.08 | D=2021-05-01
+r21: A=Augusta | B=51015 | C=0.06 | D=2021-07-01
+r22: A=Bath | B=51017 | C=0.04 | D=2004-09-01
+r23: A=Bedford | B=51019 | C=0.07 | D=2017-01-01
+r24: A=Bland | B=51021 | C=0.05 | D=2016-01-01
+r25: A=Botetourt | B=51023 | C=0.07 | D=2016-07-01
+r26: A=Brunswick | B=51025 | C=0.05 | D=2011-07-01
+r27: A=Buchanan | B=51027 | C=0.02 | D=1998-11-01
+r28: A=Buckingham | B=51029 | C=0.02 | D=2012-03-12
+r29: A=Campbell | B=51031 | C=0.07 | D=2026-07-01
+r30: A=Caroline | B=51033 | C=0.05 | D=1997-10-14
+r31: A=Carroll | B=51035 | C=0.05 | D=2005-04-19
+r32: A=Charles City | B=51036 | C=0.02 | D=2018-12-01
+r33: A=Charlotte | B=51037 | C=0 | D=2021-07-01
+r34: A=Chesterfield2 | B=51041 | C=0.08 | D=2023-07-01
+r35: A=Richmond Regional TID for Chesterfield2 | B=51041 | C=0.02 | D=2024-07-01
+r36: A=Clarke | B=51043 | C=0.05 | D=2021-07-01
+r37: A=Craig | B=51045 | C=0.05 | D=2005-07-01
+r38: A=Culpeper | B=51047 | C=0 | D=2022-03-02
+r39: A=Cumberland | B=51049 | C=0 | D=2021-07-01
+r40: A=Dickenson | B=51051 | C=0.05 | D=2013-07-01
+r41: A=Dinwiddie | B=51053 | C=0.08 | D=2022-07-01
+r42: A=Essex | B=51057 | C=0.06 | D=2023-07-01
+r43: A=Fairfax County | B=51059 | C=0.09
+r44: A=Fauquier | B=51061 | C=0.02
+r45: A=Floyd | B=51063 | C=0.05 | D=2008-07-08
+r46: A=Fluvanna | B=51065 | C=0.05 | D=2024-01-01
+r47: A=Franklin County | B=51067 | C=0.07 | D=2021-07-01
+r48: A=Frederick | B=51069 | C=0.06 | D=2026-07-01
+r49: A=Giles | B=51071 | C=0.05 | D=2009-07-01
+r50: A=Gloucester | B=51073 | C=0.05 | D=2015-07-01
+r51: A=Goochland | B=51075 | C=0.02 | D=2012-08-07
+r52: A=Grayson | B=51077 | C=0.08 | D=2024-07-11
+r53: A=Greene | B=51079 | C=0.08 | D=2024-07-01
+r54: A=Greensville | B=51081 | C=0.05 | D=2013-07-01
+r55: A=Halifax | B=51083 | C=0.05
+r56: A=Hanover2 | B=51085 | C=0.08 | D=2005-04-01
+r57: A=Richmond Regional TID for Hanover 2 | B=51085 | C=0.02 | D=2024-07-01
+r58: A=Henrico2 | B=51087 | C=0.08 | D=1998-08-01
+r59: A=Richmond Regional TID for Henrico2 | B=51089 | C=0.02 | D=2024-07-01
+r60: A=Henry | B=51089 | C=0.02 | D=1990-08-01
+r61: A=Highland | B=51091 | C=0.05 | D=2017-07-01
+r62: A=Isle Of Wight | B=51093 | C=0.05 | D=2021-07-01
+r63: A=James City** | B=51095 | C=0.05 | D=1990-01-01
+r64: A=King And Queen | B=51097 | C=0 | D=2021-07-01
+r65: A=King George | B=51099 | C=0.05 | D=1970
+r66: A=King William | B=51101 | C=0.07 | D=2024-07-01
+r67: A=Lancaster | B=51103 | C=0.02 | D=2018-09-27
+r68: A=Lee | B=51105 | C=0.05 | D=2023-08-01
+r69: A=Loudoun | B=51107 | C=0.08 | D=2021-05-01
+r70: A=Louisa | B=51109 | C=0.07 | D=2024-01-01
+r71: A=Lunenburg | B=51111 | C=0 | D=2021-07-01
+r72: A=Madison | B=51113 | C=0.06 | D=2026-07-01
+r73: A=Mathews | B=51115 | C=0.05 | D=2021-05-01
+r74: A=Mecklenburg | B=51117 | C=0.05 | D=2013-10-01
+r75: A=Middlesex | B=51119 | C=0.05 | D=2020-07-01
+r76: A=Montgomery | B=51121 | C=0.03 | D=2006-10-01
+r77: A=Nelson | B=51125 | C=0.07 | D=2024-07-01
+r78: A=New Kent | B=51127 | C=0.02 | D=2021-01-01
+r79: A=Northampton | B=51131 | C=0.05 | D=1985-06-10
+r80: A=Northumberland | B=51133 | C=0.02 | D=2024-01-01
+r81: A=Nottoway | B=51135 | C=0.02 | D=2021-07-01
+r82: A=Orange | B=51137 | C=0.02 | D=2017-04-11
+r83: A=Page | B=51139 | C=0.1 | D=2024-07-01
+r84: A=Patrick | B=51141 | C=0.05 | D=2004-01-01
+r85: A=Pittsylvania | B=51143 | C=0.04 | D=2022-01-01
+r86: A=Powhatan | B=51145 | C=0.05 | D=2021-07-01
+r87: A=Prince Edward | B=51147 | C=0.07 | D=2022-01-01
+r88: A=Prince George | B=51149 | C=0.07 | D=2020-06-09
+r89: A=Prince William | B=51153 | C=0.08 | D=2021-05-01
+r90: A=Pulaski | B=51155 | C=0.05 | D=2020-01-01
+r91: A=Rappahannock | B=51157 | C=0.1 | D=2026-07-01
+r92: A=Richmond County | B=51159 | C=0 | D=2021-07-01
+r93: A=Roanoke County | B=51161 | C=0.07 | D=2021-07-01
+r94: A=Rockbridge | B=51163 | C=0.1 | D=2020-08-01
+r95: A=Rockingham | B=51165 | C=0.05 | D=2019-01-01
+r96: A=Russell | B=51167 | C=0 | D=2021
+r97: A=Scott | B=51169 | C=0.05 | D=2024-07-01
+r98: A=Shenandoah | B=51171 | C=0.05 | D=2023-10-01
+r99: A=Smyth | B=51173 | C=0.05 | D=2019-04-01
+r100: A=Southampton | B=51175 | C=0.02 | D=2009-07-01
+r101: A=Spotsylvania | B=51177 | C=0.11 | D=2026-07-01
+r102: A=Stafford | B=51179 | C=0.05 | D=2021-07-01
+r103: A=Surry | B=51181 | C=0 | D=2021
+r104: A=Sussex | B=51183 | C=0.02 | D=2009-07-01
+r105: A=Tazewell | B=51185 | C=0.05 | D=2021-07-01
+r106: A=Warren | B=51187 | C=0.05 | D=2021-07-01
+r107: A=Washington | B=51191 | C=0.07 | D=2024-07-01
+r108: A=Westmoreland | B=51193 | C=0.035 | D=2017-01-01
+r109: A=Wise | B=51195 | C=0.05 | D=2001-07-01
+r110: A=Wythe | B=51197 | C=0.05 | D=1998-06-04
+r111: A=York** | B=51199 | C=0.05 | D=1996-05-15
+r112: A=Alexandria**** | B=51510 | C=0.095 | D=2018-07-01
+r113: A=Bristol | B=51520 | C=0.15 | D=2024-07-01
+r114: A=Buena Vista | B=51530 | C=0.06 | D=1988
+r115: A=Charlottesville | B=51540 | C=0.09 | D=2024-07-01
+r116: A=Chesapeake*1 | B=51550 | C=0.09 | D=2021-05-31
+r117: A=Colonial Heights2 | B=51570 | C=0.08 | D=2024-07-01
+r118: A=Richmond Regioinal TID for Colonial Heights2 | B=51570 | C=0.02 | D=2024-07-01
+r119: A=Covington | B=51580 | C=0.06 | D=2001-01-09
+r120: A=Danville*** | B=51590 | C=0.08 | D=2019-07-01
+r121: A=Emporia | B=51595 | C=0.11 | D=2015-07-01
+r122: A=Fairfax City | B=51600 | C=0.04 | D=2021-07-01
+r123: A=Falls Church | B=51610 | C=0.09 | D=2021-05-01
+r124: A=Franklin City | B=51620 | C=0.08 | D=2019-07-01
+r125: A=Fredericksburg | B=51630 | C=0.06 | D=2008-07-01
+r126: A=Galax | B=51640 | C=0.08 | D=2012-07-01
+r127: A=Hampton**1 | B=51650 | C=0.08 | D=2012-07-01
+r128: A=Harrisonburg | B=51660 | C=0.07 | D=2017-06-27
+r129: A=Hopewell | B=51670 | C=0.1 | D=2024-07-01
+r130: A=Lexington | B=51678 | C=0.07 | D=2025-07-01
+r131: A=Lynchburg* | B=51680 | C=0.065 | D=2021-07-01
+r132: A=Manassas | B=51683 | C=0.05 | D=2021-05-01
+r133: A=Manassas Park | B=51685 | C=0.04 | D=1996
+r134: A=Martinsville | B=51690 | C=0.07 | D=2023-09-01
+r135: A=Newport News*1 | B=51700 | C=0.08 | D=2021-06-01
+r136: A=Norfolk***1 | B=51710 | C=0.09 | D=2021-05-01
+r137: A=Norton | B=51720 | C=0.06 | D=2014-08-01
+r138: A=Petersburg | B=51730 | C=0.1 | D=2016-10-01
+r139: A=Poquoson** | B=51735 | C=0.08 | D=2024-07-01
+r140: A=Portsmouth***1 | B=51740 | C=0.08 | D=2020-05-11
+r141: A=Radford | B=51750 | C=0.085 | D=2025-07-01 | F=0.085 | G=2025-07-01
+r142: A=Richmond City2 | B=51760 | C=0.08 | D=2021-07-02
+r143: A=Richmond Regional TID for Richmond2 | B=51760 | C=0.02 | D=2024-07-01
+r144: A=Roanoke City | B=51770 | C=0.08 | D=2013-01-01
+r145: A=Salem | B=51775 | C=0.08 | D=2013-01-02
+r146: A=Staunton | B=51790 | C=0.067 | D=2016-07-01
+r147: A=Suffolk* | B=51800 | C=0.08 | D=2015-07-01
+r148: A=Virginia Beach**1 | B=51810 | C=0.09 | D=2021-05-01
+r149: A=Virginia Beach (SandBridge)**1 | B=51810 | C=0.105 | D=2021-05-01
+r150: A=Waynesboro | B=51820 | C=0.06 | D=2021-07-01
+r151: A=Williamsburg** | B=51830 | C=0.05 | D=2021-07-01
+r152: A=Winchester | B=51840 | C=0.08 | D=2023-01-01
+r153: A=Town of Abingdon | B=51300 | C=0.07 | D=7/1/2008
+r154: A=Town of Accomac | B=51301 | C=0
+r155: A=Town of Alberta | B=31302 | C=0 | D=2021
+r156: A=Town of Altavista | B=51303 | C=0.055 | D=07/01/2021
+r157: A=Town of Amherst | B=51304 | C=0.05 | D=2016
+r158: A=Town of Appalacia | B=51305 | C=0 | D=2021
+r159: A=Town of Appomattox | B=51306 | C=0.05 | D=07/011990
+r160: A=Town of Ashland2 | B=51307 | C=0.08 | D=01/01/2021
+r161: A=Richmond Regional TID for Ashland2 | B=51307 | C=0.02 | D=07/01/2024
+r162: A=Town of Bedford | B=51494 | C=0.05 | D=07/01/2021
+r163: A=Town of Belle Haven | B=51308 | C=0
+r164: A=Town of Berryville | B=51309 | C=0.02 | D=07/01/2021
+r165: A=Town of Big Stone Gap | B=51310 | C=0.05 | D=07/01/1997
+r166: A=Town of Blacksburg | B=51311 | C=0.07 | D=07/01/2005
+r167: A=Town of Blackstone | B=51312 | C=0.06 | D=2015
+r168: A=Town of Bloxom | B=51313 | C=0 | D=2021
+r169: A=Town of Bluefield | B=51314 | C=0.05 | D=6/13/2011
+r170: A=Town of Boones Mill | B=51315 | C=0 | D=2021
+r171: A=Town of Bowling Green | B=51316 | C=0.05 | D=07/01/2021
+r172: A=Town of Boyce | B=51317 | C=0
+r173: A=Town of Boydton | B=51318 | C=0 | D=07/01/2021
+r174: A=Town of Boykins | B=51319 | C=0 | D=07/01/2021
+r175: A=Town of Branchville | B=51320 | C=0 | D=2021
+r176: A=Town of Bridgewater | B=51321 | C=0.045 | D=2019
+r177: A=Town of Broadnax | B=51323 | C=0
+r178: A=Town of Broadway | B=51322 | C=0.05 | D=07/01/2018
+r179: A=Town of Brookneal | B=51324 | C=0 | D=2021
+r180: A=Town of Buchanan | B=51325 | C=0.04
+r181: A=Town of Burkeville | B=51326 | C=0.055 | D=07/01/2021
+r182: A=Town of Cape Charles***** | B=51327 | C=0.04 | D=01/01/2022
+r183: A=Town of Capron | B=51328
+r184: A=Town of Cedar Bluff | B=51329 | C=0.03
+r185: A=Town of Charlotte Court House | B=51330 | C=0 | D=07/01/2021
+r186: A=Town of Chase City | B=51331 | C=0 | D=8/9/2021
+r187: A=Town of Chatham | B=51332 | C=0
+r188: A=Town of Cheriton | B=51333 | C=0.05 | D=11/12/2012
+r189: A=Town of Chilhowie | B=51334 | C=0.05
+r190: A=Town of Chincoteague | B=51335 | C=0.05 | D=01/01/2021
+r191: A=Town of Christiansburg | B=51336 | C=0.09 | D=07/01/2012
+r192: A=Town of Claremont | B=51337 | C=0
+r193: A=Town of Clarksville | B=51338 | C=0.065 | D=07/01/2021
+r194: A=Town of Cleveland | B=51339 | C=0
+r195: A=Town of Clifton | B=51340 | C=0 | D=07/01/2021
+r196: A=Town of Clifton Forge | B=51493 | C=0.05 | D=1/1/2018
+r197: A=Town of Clinchco | B=51490 | C=0
+r198: A=Town of Clinchport | B=51341 | C=0
+r199: A=Town of Clintwood | B=51342 | C=0.05 | D=06/14/2011
+r200: A=Town of Coeburn | B=51344 | C=0.05
+r201: A=Town of Colonial Beach | B=51345 | C=0.05 | D=08/01/2013
+r202: A=Town of Columbia | B=51346 | C=0
+r203: A=Town of Courtland | B=51347 | C=0 | D=2021
+r204: A=Town of Craigsville | B=51348 | C=0 | D=2021
+r205: A=Town of Crewe | B=51349 | C=0.06 | D=06/30/2016
+r206: A=Town of Culpeper | B=51350 | C=0.06 | D=07/01/2016
+r207: A=Town of Damascus | B=51351 | C=0.07 | D=09/01/2014
+r208: A=Town of Dayton | B=51352 | C=0.045 | D=07/01/2021
+r209: A=Town of Dendron | B=51353 | C=0
+r210: A=Town of Dillwyn | B=51354 | C=0
+r211: A=Town of Drakes Branch | B=51355 | C=0 | D=2021
+r212: A=Town of Dublin | B=51357 | C=0 | D=2021
+r213: A=Town of Duffield | B=51358 | C=0
+r214: A=Town of Dumfries | B=51359 | C=0.07 | D=07/01/2016
+r215: A=Town of Dungannon | B=51360 | C=0
+r216: A=Town of Eastville | B=51361 | C=0 | D=2021
+r217: A=Town of Edinburg | B=51362 | C=0 | D=2021
+r218: A=Town of Elkton | B=51363 | C=0.04 | D=09/17/2018
+r219: A=Town of Exmore | B=51364 | C=0.05 | D=07/17/2007
+r220: A=Town of Farmville | B=51365 | C=0.07 | D=06/16/2011
+r221: A=Town of Fincastle | B=51366 | C=0.05 | D=07/14/2016
+r222: A=Town of Floyd | B=51367 | C=0.05 | D=06/15/2005
+r223: A=Town of Fries | B=51368 | C=0.05 | D=2021
+r224: A=Town of Front Royal | B=51369 | C=0.06
+r225: A=Town of Gate City | B=51370 | C=0.02
+r226: A=Town of Glade Spring | B=51371 | C=0 | D=2021
+r227: A=Town of Glasgow | B=51372 | C=0.1
+r228: A=Town of Glen Lyn | B=51373 | C=0
+r229: A=Town of Gordonsville | B=51374 | C=0.04 | D=07/01/2019
+r230: A=Town of Goshen | B=51375 | C=0.1
+r231: A=Town of Gretna | B=51376 | C=0.05 | D=07/01/2021
+r232: A=Town of Grottoes | B=51377 | C=0.05 | D=2018
+r233: A=Town of Grundy | B=51378 | C=0.05 | D=07/13/2021
+r234: A=Town of Halifax | B=51379 | C=0.04 | D=07/01/2005
+r235: A=Town of Hallwood | B=51380 | C=0
+r236: A=Town of Hamilton | B=51381 | C=0.02 | D=10/08/2007
+r237: A=Town of Haymarket | B=51382 | C=0.07 | D=5/4/2015
+r238: A=Town of Haysi | B=51383 | C=0.05 | D=01/01/2021
+r239: A=Town of Herndon | B=51384 | C=0.06 | D=05/01/2021
+r240: A=Town of Herndon (Paid to Fairfax County)3 | B=51384 | C=0.05
+r241: A=Town of Hillsboro | B=51385 | C=0.05
+r242: A=Town of Hillsville | B=51386 | C=0.08 | D=2016
+r243: A=Town of Honaker | B=51387 | C=0 | D=2021
+r244: A=Town of Hurt | B=51388 | C=0 | D=2021
+r245: A=Town of Independence | B=51389 | C=0.05 | D=8/13/2002
+r246: A=Town of Iron Gate | B=51390 | C=0 | D=07/01/2021
+r247: A=Town of Irvington | B=51391 | C=0.04 | D=07/01/2021
+r248: A=Town of Ivor | B=51392 | C=0 | D=2021
+r249: A=Town of Jarratt | B=51393 | C=0 | D=2021
+r250: A=Town of Jonesville | B=51394 | C=0 | D=07/01/2021
+r251: A=Town of Keller | B=51395 | C=0
+r252: A=Town of Kenbridge | B=51396 | C=0 | D=07/01/2021
+r253: A=Town of Keysville | B=51397 | C=0 | D=2021
+r254: A=Town of Kilmarnock | B=51398 | C=0.08 | D=06/18/2001
+r255: A=Town of La Crosse | B=51399 | C=0.04 | D=06/13/2005
+r256: A=Town of Lawrenceville | B=51400 | C=0.05
+r257: A=Town of Lebanon | B=51401 | C=0.07 | D=10/1/2019
+r258: A=Town of Leesburg | B=51402 | C=0.08 | D=07/01/1996
+r259: A=Town of Louisa | B=51403 | C=0.01
+r260: A=Town of Lovettsville | B=51404 | C=0.05 | D=07/29/2004
+r261: A=Town of Luray | B=51405 | C=0.1 | D=07/01/2024
+r262: A=Town of Madison | B=51406 | C=0.05 | D=07/01/2017
+r263: A=Town of Marion | B=51407 | C=0.08
+r264: A=Town of McKenney | B=51408 | C=0.05 | D=07/01/2012
+r265: A=Town of Melfa | B=51409 | C=0
+r266: A=Town of Middleburg | B=51410 | C=0.08 | D=05/01/2021
+r267: A=Town of Middletown | B=51411 | C=0.05
+r268: A=Town of Mineral | B=51412 | C=0.05 | D=01/01/2008
+r269: A=Town of Monterey | B=51413 | C=0.05
+r270: A=Town of Montross | B=51414 | C=0 | D=07/01/2021
+r271: A=Town of Mount Crawford | B=51415 | C=0.045
+r272: A=Town of Mount Jackson | B=51416 | C=0.05 | D=07/01/2001
+r273: A=Town of Narrows | B=51417 | C=0.04 | D=10/16/1995
+r274: A=Town of Nassawadox | B=51418 | C=0
+r275: A=Town of New Castle | B=51419 | C=0
+r276: A=Town of New Market | B=51420 | C=0.07 | D=7/1/2025
+r277: A=Town of Newsoms | B=51421 | C=0
+r278: A=Town of Nickelsville | B=51422 | C=0.05
+r279: A=Town of Occoquan | B=51423 | C=0.07 | D=07/01/2021
+r280: A=Town of Onancock | B=51424 | C=0.05 | D=07/01/2017
+r281: A=Town of Onley | B=51425 | C=0.02 | D=07/01/2021
+r282: A=Town of Orange | B=51426 | C=0.05 | D=07/01/2007
+r283: A=Town of Painter | B=51427 | C=0 | D=07/01/2021
+r284: A=Town of Pamplin | B=51428 | C=0
+r285: A=Town of Parksley | B=51429 | C=0
+r286: A=Town of Pearisburg | B=51430 | C=0.05 | D=7/1/2009
+r287: A=Town of Pembroke | B=51431 | C=0
+r288: A=Town of Pennington Gap | B=51432 | C=0.04
+r289: A=Town of Phenix | B=51433 | C=0
+r290: A=Town of Pocahontas | B=51434 | C=0.05
+r291: A=Town of Port Royal | B=51435 | C=0
+r292: A=Town of Pound | B=51436 | C=0
+r293: A=Town of Pulaski | B=51437 | C=0.06 | D=06/05/2007
+r294: A=Town of Purcellville | B=51438 | C=0.03 | D=06/10/2003
+r295: A=Town of Quantico | B=51439 | C=0 | D=07/01/2021
+r296: A=Town of Remington | B=51440 | C=0
+r297: A=Town of Rich Creek | B=51441 | C=0.05 | D=2009
+r298: A=Town of Richlands | B=51442 | C=0 | D=2021
+r299: A=Town of Ridgeway | B=51443 | C=0
+r300: A=Town of Rocky Mount | B=51444 | C=0.075
+r301: A=Town of Round Hill | B=51445 | C=0
+r302: A=Town of Rural Retreat | B=51446 | C=0.05 | D=2008
+r303: A=Town of Saint Charles | B=51447 | C=0.05
+r304: A=Town of Saint Paul | B=51448 | C=0.05 | D=2000
+r305: A=Town of Saltville | B=51449 | C=0 | D=2021
+r306: A=Town of Saxis | B=51450 | C=0
+r307: A=Town of Scottsburg | B=51451 | C=0
+r308: A=Town of Scottsville | B=51452 | C=0.05 | D=1995
+r309: A=Town of Shenandoah | B=51453 | C=0.1 | D=07/01/2024
+r310: A=Town of Smithfield | B=51454 | C=0.06
+r311: A=Town of South Boston | B=51492 | C=0.055 | D=7/1/2021
+r312: A=Town of South Hill | B=51455 | C=0.065 | D=10/01/2023
+r313: A=Town of Stanardsville | B=51456 | C=0
+r314: A=Town of Stanley | B=51457 | C=0.04 | D=07/01/2021
+r315: A=Town of Stephens City | B=51458 | C=0.08 | D=2019
+r316: A=Town of Stony Creek | B=51459 | C=0 | D=07/01/2021
+r317: A=Town of Strasburg | B=51460 | C=0.06 | D=7/1/2016
+r318: A=Town of Stuart | B=51461 | C=0
+r319: A=Town of Surry | B=51462 | C=0.03
+r320: A=Town of Tangier | B=51463 | C=0.05
+r321: A=Town of Tappahannock | B=51464 | C=0.06 | D=07/01/2021
+r322: A=Town of Tazewell | B=51465 | C=0.08 | D=07/01/2019
+r323: A=Town of The Plains | B=51466 | C=0.02 | D=2019
+r324: A=Town of Timberville | B=51467 | C=0.04 | D=06/13/2002
+r325: A=Town of Toms Brook | B=51468 | C=0
+r326: A=Town of Troutdale | B=51469 | C=0
+r327: A=Town of Troutville | B=51470 | C=0 | D=2021
+r328: A=Town of Urbanna | B=51471 | C=0.05 | D=2019
+r329: A=Town of Victoria | B=51472 | C=0.02
+r330: A=Town of Vienna | B=51473 | C=0.03 | D=05/01/2021
+r331: A=Town of Vienna (Paid to Fairfax County)3 | B=51473 | C=0.05
+r332: A=Town of Vinton | B=51474 | C=0.07 | D=07/01/2021
+r333: A=Town of Virgilina | B=51475 | C=0
+r334: A=Town of Wachapreague | B=51476 | C=0.04 | D=07/13/2019
+r335: A=Town of Wakefield | B=51477 | C=0 | D=07/01/2021
+r336: A=Town of Warrenton | B=51478 | C=0.04 | D=07/01/1986
+r337: A=Town of Warsaw | B=51479 | C=0.06 | D=07/01/2023
+r338: A=Town of Washington | B=51480 | C=0.025
+r339: A=Town of Waverly | B=51481 | C=0
+r340: A=Town of Weber City | B=51482 | C=0 | D=07/01/2021
+r341: A=Town of West Point | B=51483 | C=0.07 | D=07/01/2023
+r342: A=Town of White Stone | B=51484 | C=0
+r343: A=Town of Windsor | B=51485 | C=0 | D=07/01/2021
+r344: A=Town of Wise | B=51485 | C=0.06 | D=07/01/2015
+r345: A=Town of Woodstock | B=51487 | C=0.07 | D=07/01/2024
+r346: A=Town of Wytheville | B=51488 | C=0.08
+r347: (blank)
+r348: (blank)
+r349: A=*plus $1 per room per night (Will be $2 per night starting on 1/1/2027)
+r350: A=** plus $2 per room per night
+r351: A=*** plus $3 per room or lodging per night
+r352: A=****plus $1.25 per room per night
+r353: A=*****plus $1 per night for hotels and B&Bs or $4 per night for short term rental homes
+r354: A=¹Rate includes 1% for Hampton Roads Transportation District
+r355: A=²Locality is a member of the Richmond Region Tourism Improvement District - Hotels with 40...
+r356: A=3Tourism and regional tax paid directly to Fairfax County, charged by the towns of Herndon...
+
+### Sheet "Sheet2": 194 rows x 6 columns (Excel rows 1..194, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: E=Contact | F=Phone
+r3: A=Town of Abingdon | B=51300
+r4: A=Town of Accomac | B=51301
+r5: A=Town of Alberta | B=31302
+r6: A=Town of Altavista | B=51303 | C=0.06 | D=07/01/2021
+r7: A=Town of Amherst | B=51304
+r8: A=Town of Appalacia | B=51305
+r9: A=Town of Appomattox | B=51306 | C=0.05 | D=07/011990
+r10: A=Town of Ashland | B=51307 | C=0.08 | D=01/01/2021
+r11: A=Town of Bedford | B=51494 | C=0.05 | D=07/01/2021
+r12: A=Town of Belle Haven | B=51308
+r13: A=Town of Berryville | B=51309 | C=0.02 | D=07/01/2021
+r14: A=Town of Big Stone Gap | B=51310 | C=0.05 | D=07/01/1997
+r15: A=Town of Blacksburg | B=51311 | C=0.07 | D=07/01/2005
+r16: A=Town of Blackstone | B=51312
+r17: A=Town of Bloxom | B=51313
+r18: A=Town of Bluefield | B=51314
+r19: A=Town of Boones Mill | B=51315
+r20: A=Town of Bowling Green | B=51316 | C=0.05 | D=07/01/2021
+r21: A=Town of Boyce | B=51317
+r22: A=Town of Boydton | B=51318 | C=0 | D=07/01/2021
+r23: A=Town of Boykins | B=51319 | C=0 | D=07/01/2021
+r24: A=Town of Branchville | B=51320
+r25: A=Town of Bridgewater | B=51321
+r26: A=Town of Broadnax | B=51323
+r27: A=Town of Broadway | B=51322
+r28: A=Town of Brookneal | B=51324
+r29: A=Town of Buchanan | B=51325
+r30: A=Town of Burkeville | B=51326 | C=0.06 | D=07/01/2021
+r31: A=Town of Cape Charles | B=51327 | C=0.04 | D=01/01/2015
+r32: A=Town of Capron | B=51328
+r33: A=Town of Cedar Bluff | B=51329
+r34: A=Town of Charlotte Court House | B=51330 | C=0 | D=07/01/2021
+r35: A=Town of Chase City | B=51331
+r36: A=Town of Chatham | B=51332
+r37: A=Town of Cheriton | B=51333
+r38: A=Town of Chilhowie | B=51334
+r39: A=Town of Chincoteague | B=51335 | C=0.05 | D=01/01/2021
+r40: A=Town of Christiansburg | B=51336 | C=0.09 | D=07/01/2012
+r41: A=Town of Claremont | B=51337
+r42: A=Town of Clarksville | B=51338 | C=0.07 | D=07/01/2021
+r43: A=Town of Cleveland | B=51339
+r44: A=Town of Clifton | B=51340 | C=0 | D=07/01/2021
+r45: A=Town of Clifton Forge | B=51493
+r46: A=Town of Clinchco | B=51490
+r47: A=Town of Clinchport | B=51341
+r48: A=Town of Clintwood | B=51342 | C=0.05 | D=06/14/2011
+r49: A=Town of Coeburn | B=51344
+r50: A=Town of Colonial Beach | B=51345 | C=0.05 | D=08/01/2013
+r51: A=Town of Columbia | B=51346
+r52: A=Town of Courtland | B=51347
+r53: A=Town of Craigsville | B=51348
+r54: A=Town of Crewe | B=51349 | C=0.06 | D=06/30/2016
+r55: A=Town of Culpeper | B=51350 | C=0.06 | D=07/01/2016
+r56: A=Town of Damascus | B=51351 | C=0.07 | D=09/01/2014
+r57: A=Town of Dayton | B=51352
+r58: A=Town of Dendron | B=51353
+r59: A=Town of Dillwyn | B=51354 | D=No Response
+r60: A=Town of Drakes Branch | B=51355
+r61: A=Town of Dublin | B=51357
+r62: A=Town of Duffield | B=51358
+r63: A=Town of Dumfries | B=51359 | C=0.07 | D=07/01/2016
+r64: A=Town of Dungannon | B=51360
+r65: A=Town of Eastville | B=51361
+r66: A=Town of Edinburg | B=51362
+r67: A=Town of Elkton | B=51363 | C=0.04 | D=09/17/2018
+r68: A=Town of Exmore | B=51364 | C=0.05 | D=07/17/2007
+r69: A=Town of Farmville | B=51365 | C=0.07 | D=06/16/2011
+r70: A=Town of Fincastle | B=51366 | C=0.05 | D=07/14/2016
+r71: A=Town of Floyd | B=51367 | C=0.05 | D=06/15/2005
+r72: A=Town of Fries | B=51368
+r73: A=Town of Front Royal | B=51369
+r74: A=Town of Gate City | B=51370
+r75: A=Town of Glade Spring | B=51371
+r76: A=Town of Glasgow | B=51372
+r77: A=Town of Glen Lyn | B=51373
+r78: A=Town of Gordonsville | B=51374 | C=0.04 | D=07/01/2019
+r79: A=Town of Goshen | B=51375
+r80: A=Town of Gretna | B=51376 | C=0.05 | D=07/01/2021
+r81: A=Town of Grottoes | B=51377
+r82: A=Town of Grundy | B=51378 | C=0.05 | D=07/13/2021
+r83: A=Town of Halifax | B=51379 | C=0.04 | D=07/01/2005
+r84: A=Town of Hallwood | B=51380
+r85: A=Town of Hamilton | B=51381 | C=0.02 | D=10/08/2007
+r86: A=Town of Haymarket | B=51382
+r87: A=Town of Haysi | B=51383 | C=0.05 | D=01/01/2021
+r88: A=Town of Herndon | B=51384 | C=0.05 | D=05/01/2021
+r89: A=Town of Hillsboro | B=51385
+r90: A=Town of Hillsville | B=51386
+r91: A=Town of Honaker | B=51387
+r92: A=Town of Hurt | B=51388
+r93: A=Town of Independence | B=51389
+r94: A=Town of Iron Gate | B=51390 | C=0 | D=07/01/2021
+r95: A=Town of Irvington | B=51391 | C=0.04 | D=07/01/2021
+r96: A=Town of Ivor | B=51392
+r97: A=Town of Jarratt | B=51393
+r98: A=Town of Jonesville | B=51394 | C=0 | D=07/01/2021
+r99: A=Town of Keller | B=51395
+r100: A=Town of Kenbridge | B=51396 | C=0 | D=07/01/2021
+r101: A=Town of Keysville | B=51397
+r102: A=Town of Kilmarnock | B=51398 | C=0.08 | D=06/18/2001
+r103: A=Town of La Crosse | B=51399 | C=0.03 | D=06/13/2005
+r104: A=Town of Lawrenceville | B=51400
+r105: A=Town of Lebanon | B=51401
+r106: A=Town of Leesburg | B=51402 | C=0.06 | D=07/01/1996
+r107: A=Town of Louisa | B=51403
+r108: A=Town of Lovettsville | B=51404 | C=0.05 | D=07/29/2004
+r109: A=Town of Luray | B=51405 | C=0.05 | D=07/01/2021
+r110: A=Town of Madison | B=51406 | C=0.08 | D=07/01/2017
+r111: A=Town of Marion | B=51407
+r112: A=Town of McKenney | B=51408 | C=0.05 | D=07/01/2012
+r113: A=Town of Melfa | B=51409
+r114: A=Town of Middleburg | B=51410 | C=0.08 | D=05/01/2021
+r115: A=Town of Middletown | B=51411
+r116: A=Town of Mineral | B=51412 | C=0.05 | D=01/01/2008
+r117: A=Town of Monterey | B=51413
+r118: A=Town of Montross | B=51414 | C=0 | D=07/01/2021
+r119: A=Town of Mount Crawford | B=51415
+r120: A=Town of Mount Jackson | B=51416 | C=0.05 | D=07/01/2001
+r121: A=Town of Narrows | B=51417 | C=0.04 | D=10/16/1995
+r122: A=Town of Nassawadox | B=51418
+r123: A=Town of New Castle | B=51419
+r124: A=Town of New Market | B=51420 | C=0.06 | D=07/01/2021
+r125: A=Town of Newsoms | B=51421
+r126: A=Town of Nickelsville | B=51422
+r127: A=Town of Occoquan | B=51423 | C=0.07 | D=07/01/2021
+r128: A=Town of Onancock | B=51424 | C=0.05 | D=07/01/2017
+r129: A=Town of Onley | B=51425 | C=0.02 | D=07/01/2021
+r130: A=Town of Orange | B=51426 | C=0.05 | D=07/01/2007
+r131: A=Town of Painter | B=51427 | C=0 | D=07/01/2021
+r132: A=Town of Pamplin | B=51428
+r133: A=Town of Parksley | B=51429
+r134: A=Town of Pearisburg | B=51430
+r135: A=Town of Pembroke | B=51431
+r136: A=Town of Pennington Gap | B=51432
+r137: A=Town of Phenix | B=51433
+r138: A=Town of Pocahontas | B=51434
+r139: A=Town of Port Royal | B=51435
+r140: A=Town of Pound | B=51436
+r141: A=Town of Pulaski | B=51437 | C=0.06 | D=06/05/2007
+r142: A=Town of Purcellville | B=51438 | C=0.03 | D=06/10/2003
+r143: A=Town of Quantico | B=51439 | C=0 | D=07/01/2021
+r144: A=Town of Remington | B=51440
+r145: A=Town of Rich Creek | B=51441
+r146: A=Town of Richlands | B=51442
+r147: A=Town of Ridgeway | B=51443
+r148: A=Town of Rocky Mount | B=51444
+r149: A=Town of Round Hill | B=51445
+r150: A=Town of Rural Retreat | B=51446
+r151: A=Town of Saint Charles | B=51447
+r152: A=Town of Saint Paul | B=51448
+r153: A=Town of Saltville | B=51449
+r154: A=Town of Saxis | B=51450
+r155: A=Town of Scottsburg | B=51451
+r156: A=Town of Scottsville | B=51452
+r157: A=Town of Shenandoah | B=51453 | C=0.04 | D=07/27/1999
+r158: A=Town of Smithfield | B=51454
+r159: A=Town of South Boston | B=51492
+r160: A=Town of South Hill | B=51455 | C=0.06 | D=06/09/2008
+r161: A=Town of Stanardsville | B=51456
+r162: A=Town of Stanley | B=51457 | C=0.04 | D=07/01/2021
+r163: A=Town of Stephens City | B=51458
+r164: A=Town of Stony Creek | B=51459 | C=0 | D=07/01/2021
+r165: A=Town of Strasburg | B=51460 | C=0 | D=07/01/2021
+r166: A=Town of Stuart | B=51461
+r167: A=Town of Surry | B=51462
+r168: A=Town of Tangier | B=51463
+r169: A=Town of Tappahannock | B=51464 | C=0.06 | D=07/01/2021
+r170: A=Town of Tazewell | B=51465 | C=0.08 | D=07/01/2019
+r171: A=Town of The Plains | B=51466
+r172: A=Town of Timberville | B=51467 | C=0.04 | D=06/13/2002
+r173: A=Town of Toms Brook | B=51468
+r174: A=Twon of Wise | B=51486
+r175: A=Town of Troutdale | B=51469
+r176: A=Town of Troutville | B=51470
+r177: A=Town of Urbanna | B=51471
+r178: A=Town of Victoria | B=51472
+r179: A=Town of Vienna | B=51473 | C=0.05 | D=05/01/2021
+r180: A=Town of Vinton | B=51474 | C=0.07 | D=07/01/2021
+r181: A=Town of Virgilina | B=51475
+r182: A=Town of Wachapreague | B=51476 | C=0.02 | D=07/13/2019
+r183: A=Town of Wakefield | B=51477 | C=0 | D=07/01/2021
+r184: A=Town of Warrenton | B=51478 | C=0.04 | D=07/01/1986
+r185: A=Town of Warsaw | B=51479 | C=0.05 | D=07/01/2019
+r186: A=Town of Washington | B=51480
+r187: A=Town of Waverly | B=51481
+r188: A=Town of Weber City | B=51482 | C=0 | D=07/01/2021
+r189: A=Town of West Point | B=51483
+r190: A=Town of White Stone | B=51484
+r191: A=Town of Windsor | B=51485 | C=0 | D=07/01/2021
+r192: A=Town of Wise | B=51485 | C=0.06 | D=07/01/2015
+r193: A=Town of Woodstock | B=51487
+r194: A=Town of Wytheville | B=51488

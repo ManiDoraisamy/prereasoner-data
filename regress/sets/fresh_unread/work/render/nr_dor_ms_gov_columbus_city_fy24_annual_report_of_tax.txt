@@ -1,0 +1,51 @@
+FILE nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 46 rows x 10 columns (Excel rows 1..46, columns A..J)
+merged cells: C14:H14, B2:J2, B3:J3, B4:J4
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: B=Annual Tax Revenue Report
+r3: B=Section 27-101-21
+r4: B=MS Code of 1972, Annotated
+r5: (blank)
+r6: B=Email to:  taxentity.annualreport@dor.ms.gov
+r7: B=Mail to:  MS Dept. Of Revenue P.O.Box 22828 Jackson, MS 39225
+r8: (blank)
+r9: B=Taxing Entity:  CITY OF COLUMBUS | G=Phone Number:  662-329-5120
+r10: B=Address:  523 Main StreetColumbus MS 39701 | G=E-mail: james.brigham@columbusms.org
+r11: G=Population: 22500
+r12: B=Reporting Period: | C=From:  10/01/2023 | F=2024-09-30
+r13: (blank)
+r14: C=Tax Revenue Source
+r15: B=Type of Tax | C=State - DOR (transfer from) | D=State - Other Agency | E=State - Other Description | F=County Levy / Fee | G=City Levy / Fee | H=Other | I=Other Description | J=Total
+r16: B=Ad Valorem | G=9515645.01 | J=9515645.01
+r17: B=Homestead | G=430317.57 | J=430317.57
+r18: B=Sales Tax | G=12446269.42 | J=12446269.42
+r19: B=Local Sales Tax | G=3246678.1 | J=3246678.1
+r20: B=Motor Vehicle Rental Sales Tax | G=152218.96 | J=152218.96
+r21: B=Gaming Fees & Taxes | J=0
+r22: B=ABC Permits | G=55051 | J=55051
+r23: B=Insurance Premium Tax | J=0
+r24: B=Hazardous Waste Tax | J=0
+r25: B=Payment in Lieu of Taxes | G=1650384.11 | J=1650384.11
+r26: B=Grand Gulf Refund | J=0
+r27: B=Railroad Tax | J=0
+r28: B=TVA | G=376401.99 | J=376401.99
+r29: B=Utilities | J=0
+r30: B=Franchise Tax | G=229442.59 | J=229442.59
+r31: B=Petroleum / Fuel Tax Diversions | J=0
+r32: B=Privilege License | G=241315.72 | J=241315.72
+r33: B=Road/Bridge Privilege Tax | J=0
+r34: B=Heavy Truck Tax | J=0
+r35: B=Motor Vehicle / Registration | G=833301.05 | J=833301.05
+r36: B=Oil Severance | J=0
+r37: B=Gas Severance | J=0
+r38: B=Timber Severance | J=0
+r39: J=0
+r40: J=0
+r41: J=0
+r42: B=Total: | C=0 | D=0 | F=0 | G=29177025.52 | H=0 | J=29177025.52
+r43: (blank)
+r44: B=Print Name and Title:
+r45: (blank)
+r46: B=Signature: | E=Date:

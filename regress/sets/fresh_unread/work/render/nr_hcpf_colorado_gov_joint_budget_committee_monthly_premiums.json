@@ -1,0 +1,108 @@
+{
+ "file": "nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums.xlsx",
+ "sheets": [
+  {
+   "name": "Premiums Expend",
+   "rows": 66,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "Premiums Approp",
+   "rows": 15,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Hospital Supplemental Payments",
+   "rows": 14,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Medicaid Caseload",
+   "rows": 253,
+   "cols": 21,
+   "shown_whole": true
+  },
+  {
+   "name": "Caseload by Program",
+   "rows": 122,
+   "cols": 21,
+   "shown_whole": true
+  },
+  {
+   "name": "ACC RAE County",
+   "rows": 80,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "BH Expend",
+   "rows": 22,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "BH by RAE",
+   "rows": 40,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "CBHP Expend",
+   "rows": 22,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "CBHP Caseload",
+   "rows": 245,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "DiDD Expend and Caseload",
+   "rows": 38,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "MMA Expend and Caseload",
+   "rows": 23,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "OAP Expend and Caseload",
+   "rows": 24,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "HB 22-1289",
+   "rows": 18,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "SB 21-009",
+   "rows": 18,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Expansion Expenditure",
+   "rows": 117,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Graph for Web- DO NOT PRINT",
+   "rows": 21,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 121591
+}

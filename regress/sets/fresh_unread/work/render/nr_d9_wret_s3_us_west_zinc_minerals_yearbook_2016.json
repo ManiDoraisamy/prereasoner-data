@@ -1,0 +1,72 @@
+{
+ "file": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx",
+ "sheets": [
+  {
+   "name": "Text",
+   "rows": 21,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "T1",
+   "rows": 39,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "T2",
+   "rows": 13,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T3",
+   "rows": 18,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T4",
+   "rows": 21,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T5",
+   "rows": 15,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "T6",
+   "rows": 29,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T7",
+   "rows": 16,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T8",
+   "rows": 17,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T9",
+   "rows": 73,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "T10",
+   "rows": 58,
+   "cols": 12,
+   "shown_whole": true
+  }
+ ],
+ "chars": 20776
+}

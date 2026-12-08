@@ -1,0 +1,30 @@
+{
+ "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx', sheet_name='State', header=None)\n# Header is at row index 6 (Excel row 7)\nheader_idx = df[df.iloc[:, 1].astype(str).str.contains('NAICS Classification', na=False)].index[0]\ntotal_idx = df[df.iloc[:, 7].astype(str).str.contains('^Total:', na=False)].index[0]\n\ndata = df.iloc[header_idx + 1:total_idx].copy()\namounts = pd.to_numeric(data.iloc[:, 12], errors='coerce')\nresult = int((amounts > 1_000_000_000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026#2",
+   "answer": "24232648",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx', sheet_name='State', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.contains('NAICS Classification', na=False)].index[0]\ntotal_idx = df[df.iloc[:, 7].astype(str).str.contains('^Total:', na=False)].index[0]\n\ndata = df.iloc[header_idx + 1:total_idx].copy()\ndata['naics'] = pd.to_numeric(data.iloc[:, 1], errors='coerce')\ndata['amount'] = pd.to_numeric(data.iloc[:, 12], errors='coerce')\n\nag_data = data[data['naics'].between(111, 115)]\nresult = float(ag_data['amount'].mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026#3",
+   "answer": "3725090",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx', sheet_name='Virginia Cities', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('NAICS Classification', na=False)].index[0]\ntotal_idx = df[df.iloc[:, 3].astype(str).str.contains('Total:', na=False)].index[0]\n\ndata = df.iloc[header_idx + 1:total_idx].copy()\ndealers = pd.to_numeric(data.iloc[:, 9], errors='coerce')\namounts = pd.to_numeric(data.iloc[:, 12], errors='coerce')\n\nresult = float(amounts[dealers < 10].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026#4",
+   "answer": "1139000861",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx', sheet_name='Virginia Cities', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.contains('NAICS Classification', na=False)].index[0]\ntotal_idx = df[df.iloc[:, 3].astype(str).str.contains('Total:', na=False)].index[0]\n\ndata = df.iloc[header_idx + 1:total_idx].copy()\nnaics = pd.to_numeric(data.iloc[:, 0], errors='coerce')\namounts = pd.to_numeric(data.iloc[:, 12], errors='coerce')\n\nresult = float(amounts[naics.between(421, 425)].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026#5",
+   "answer": "[\"Food and Beverage Stores (includes VA ABC Stores)\", \"Building Material and Garden Equipment and Supplies Dealers\", \"General Merchandise Stores\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx', sheet_name='State', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.contains('NAICS Classification', na=False)].index[0]\ntotal_idx = df[df.iloc[:, 7].astype(str).str.contains('^Total:', na=False)].index[0]\n\ndata = df.iloc[header_idx + 1:total_idx].copy()\ndata['naics'] = pd.to_numeric(data.iloc[:, 1], errors='coerce')\ndata['classification'] = data.iloc[:, 7].astype(str).str.strip()\ndata['amount'] = pd.to_numeric(data.iloc[:, 12], errors='coerce')\n\nretail = data[data['naics'].between(441, 454)]\ntop3 = retail.sort_values(by='amount', ascending=False).head(3)\nresult = top3['classification'].tolist()"
+  }
+ ]
+}

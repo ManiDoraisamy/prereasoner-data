@@ -1,0 +1,36 @@
+{
+ "file": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx",
+ "sheets": [
+  {
+   "name": "State",
+   "rows": 110,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "County",
+   "rows": 4450,
+   "cols": 26,
+   "shown_whole": false
+  },
+  {
+   "name": "City",
+   "rows": 1931,
+   "cols": 24,
+   "shown_whole": false
+  },
+  {
+   "name": "Virginia Counties",
+   "rows": 107,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Virginia Cities",
+   "rows": 102,
+   "cols": 15,
+   "shown_whole": true
+  }
+ ],
+ "chars": 40672
+}

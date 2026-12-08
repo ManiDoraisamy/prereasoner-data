@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_sports_marketing_incentive_program_arpa",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_sports_marketing_incentive_program_arpa#1",
+   "answer": "150000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_sports_marketing_incentive_program_arpa.xlsx', sheet_name='Sheet1', header=None)\n# Header is at row index 3-4 (Excel row 4-5)\ndata = df.iloc[5:].copy()\ndata.columns = ['Entity', 'Event', 'Funding', 'Locality']\ndata['Funding'] = pd.to_numeric(data['Funding'], errors='coerce')\nresult = float(data[data['Locality'].str.strip() == 'Virginia Beach']['Funding'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_sports_marketing_incentive_program_arpa#2",
+   "answer": "8125",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_sports_marketing_incentive_program_arpa.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[5:].copy()\ndata.columns = ['Entity', 'Event', 'Funding', 'Locality']\ndata['Funding'] = pd.to_numeric(data['Funding'], errors='coerce')\nresult = float(data[data['Locality'].str.strip() == 'Prince William']['Funding'].mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_sports_marketing_incentive_program_arpa#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_sports_marketing_incentive_program_arpa.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[5:].copy()\ndata.columns = ['Entity', 'Event', 'Funding', 'Locality']\ndata['Funding'] = pd.to_numeric(data['Funding'], errors='coerce')\nresult = int((data['Funding'] >= 50000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_sports_marketing_incentive_program_arpa#4",
+   "answer": "209002.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_sports_marketing_incentive_program_arpa.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[5:].copy()\ndata.columns = ['Entity', 'Event', 'Funding', 'Locality']\ndata['Funding'] = pd.to_numeric(data['Funding'], errors='coerce')\nresult = float(data[data['Locality'].str.strip() == 'Richmond']['Funding'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_sports_marketing_incentive_program_arpa#5",
+   "answer": "Richmond",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_sports_marketing_incentive_program_arpa.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[5:].copy()\ndata.columns = ['Entity', 'Event', 'Funding', 'Locality']\ndata['Funding'] = pd.to_numeric(data['Funding'], errors='coerce')\ngrouped = data.groupby('Locality')['Funding'].sum()\nresult = str(grouped.idxmax())"
+  },
+  {
+   "id": "nr_data_virginia_gov_sports_marketing_incentive_program_arpa#6",
+   "answer": "[\"USJN 17-13U National Championships\", \"US Youth Soccer National Championship Series Eastern Regional\", \"Jackalope Virginia Beach\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_sports_marketing_incentive_program_arpa.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[5:].copy()\ndata.columns = ['Entity', 'Event', 'Funding', 'Locality']\ndata['Funding'] = pd.to_numeric(data['Funding'], errors='coerce')\ntop3 = data.sort_values(by='Funding', ascending=False).head(3)\nresult = top3['Event'].tolist()"
+  }
+ ]
+}

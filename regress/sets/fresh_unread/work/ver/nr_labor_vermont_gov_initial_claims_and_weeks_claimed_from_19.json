@@ -1,0 +1,35 @@
+{
+ "id": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19",
+ "answers": [
+  {
+   "id": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\n# INITIALS table is from row 4 to 53 (0-indexed: index 4 to 53)\nmonths = df.iloc[1, 1:13].tolist()\ndec_col = [i for i, m in enumerate(months, start=1) if str(m).strip().upper() == 'DEC'][0]\n\n# Find initial claims section\ninit_idx = df[df[0] == 'INITIALS'].index[0]\nweeks_idx = df[df[0] == 'WEEKS CLM'].index[0]\n\ninit_df = df.iloc[init_idx + 1:weeks_idx].dropna(subset=[0]).copy()\ninit_df = init_df[pd.to_numeric(init_df[0], errors='coerce').notna()]\ninit_df[0] = init_df[0].astype(int)\ninit_df[dec_col] = pd.to_numeric(init_df[dec_col], errors='coerce')\n\nfiltered = init_df[(init_df[0] >= 2000) & (init_df[0] <= 2025)]\nresult = int((filtered[dec_col] > 7000).sum())"
+  },
+  {
+   "id": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#2",
+   "answer": "3414",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\nmonths = df.iloc[1, 1:13].tolist()\njan_col = [i for i, m in enumerate(months, start=1) if str(m).strip().upper() == 'JAN'][0]\n\ninit_idx = df[df[0] == 'INITIALS'].index[0]\nweeks_idx = df[df[0] == 'WEEKS CLM'].index[0]\n\ninit_df = df.iloc[init_idx + 1:weeks_idx].dropna(subset=[0]).copy()\ninit_df = init_df[pd.to_numeric(init_df[0], errors='coerce').notna()]\ninit_df[0] = init_df[0].astype(int)\ninit_df[jan_col] = pd.to_numeric(init_df[jan_col], errors='coerce')\n\nfiltered = init_df[(init_df[0] >= 2015) & (init_df[0] <= 2024)]\nresult = float(filtered[jan_col].mean())"
+  },
+  {
+   "id": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#3",
+   "answer": "107229",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\nmonths = df.iloc[1, 1:13].tolist()\ndec_col = [i for i, m in enumerate(months, start=1) if str(m).strip().upper() == 'DEC'][0]\n\nweeks_idx = df[df[0] == 'WEEKS CLM'].index[0]\nweeks_df = df.iloc[weeks_idx + 1:].dropna(subset=[0]).copy()\nweeks_df = weeks_df[pd.to_numeric(weeks_df[0], errors='coerce').notna()]\nweeks_df[0] = weeks_df[0].astype(int)\nweeks_df[dec_col] = pd.to_numeric(weeks_df[dec_col], errors='coerce')\n\nfiltered = weeks_df[(weeks_df[0] >= 2015) & (weeks_df[0] <= 2019)]\nresult = int(filtered[dec_col].sum())"
+  },
+  {
+   "id": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#4",
+   "answer": "53926",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\nmonths = df.iloc[1, 1:13].tolist()\napr_col = [i for i, m in enumerate(months, start=1) if str(m).strip().upper() == 'APR'][0]\n\ninit_idx = df[df[0] == 'INITIALS'].index[0]\nweeks_idx = df[df[0] == 'WEEKS CLM'].index[0]\n\ninit_df = df.iloc[init_idx + 1:weeks_idx].dropna(subset=[0]).copy()\ninit_df = init_df[pd.to_numeric(init_df[0], errors='coerce').notna()]\ninit_df[0] = init_df[0].astype(int)\ninit_df[apr_col] = pd.to_numeric(init_df[apr_col], errors='coerce')\n\nfiltered = init_df[(init_df[0] >= 2016) & (init_df[0] <= 2020)]\nresult = int(filtered[apr_col].sum())"
+  },
+  {
+   "id": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#5",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\nmonths = df.iloc[1, 1:13].tolist()\napr_col = [i for i, m in enumerate(months, start=1) if str(m).strip().upper() == 'APR'][0]\n\ninit_idx = df[df[0] == 'INITIALS'].index[0]\nweeks_idx = df[df[0] == 'WEEKS CLM'].index[0]\n\ninit_df = df.iloc[init_idx + 1:weeks_idx].dropna(subset=[0]).copy()\ninit_df = init_df[pd.to_numeric(init_df[0], errors='coerce').notna()]\ninit_df[0] = init_df[0].astype(int)\ninit_df[apr_col] = pd.to_numeric(init_df[apr_col], errors='coerce')\n\nmax_row = init_df.loc[init_df[apr_col].idxmax()]\nresult = str(int(max_row[0]))"
+  },
+  {
+   "id": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\nweeks_idx = df[df[0] == 'WEEKS CLM'].index[0]\nweeks_df = df.iloc[weeks_idx + 1:].dropna(subset=[0]).copy()\nweeks_df = weeks_df[pd.to_numeric(weeks_df[0], errors='coerce').notna()]\nweeks_df[0] = weeks_df[0].astype(int)\n\nrow_2020 = weeks_df[weeks_df[0] == 2020].iloc[0, 1:13]\nvalues = pd.to_numeric(row_2020, errors='coerce')\nresult = 'yes' if (values > 200000).any() else 'no'"
+  }
+ ]
+}

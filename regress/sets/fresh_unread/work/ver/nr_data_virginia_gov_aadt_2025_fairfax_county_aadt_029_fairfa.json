@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#1",
+   "answer": "86",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\n# Header is at row index 6 (Excel row 7)\nmaint_col = 7  # Column H has the maintenance jurisdiction name\n# Filter data rows up to 'End of Report'\ndata = df.iloc[7:].copy()\ndata = data[data[0].astype(str).str.strip().str.isdigit()]\nresult = int((data[maint_col] == 'Federal').sum())\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#2",
+   "answer": "29179000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[7:].copy()\ndata = data[data[0].astype(str).str.strip().str.isdigit()]\n# Column AB is index 27 (Parallel Facilities Combined AADT)\ncol_ab = pd.to_numeric(data[27], errors='coerce')\nresult = int(col_ab.sum())\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#3",
+   "answer": "19413",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[7:].copy()\ndata = data[data[0].astype(str).str.strip().str.isdigit()]\n# Column X (index 23) is AAWDT\naawdt = pd.to_numeric(data[23], errors='coerce').dropna()\nresult = int(round(aawdt.mean()))\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#4",
+   "answer": "23960000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[7:].copy()\ndata = data[data[0].astype(str).str.strip().str.isdigit()]\n# Column AN (index 39) is AAWDT for Parallel Facilities Combined\ncol_an = pd.to_numeric(data[39], errors='coerce')\nresult = int(col_an.sum())\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#5",
+   "answer": "[\"Fairfax County\", \"City of Fairfax\", \"City of Falls Church\"]",
+   "program": "import pandas as pd\nimport json\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[7:].copy()\ndata = data[data[0].astype(str).str.strip().str.isdigit()]\n# Column F (index 5) is Physical Jurisdiction name\ntop3 = data[5].value_counts().head(3).index.tolist()\nresult = top3\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#6",
+   "answer": "Federal",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[7:].copy()\ndata = data[data[0].astype(str).str.strip().str.isdigit()]\n# Column H (index 7) is Maintenance Jurisdiction name\ncounts = data[7].value_counts()\nresult = counts.index[1] if counts.index[0] == 'Fairfax County' else counts.index[0]\n"
+  }
+ ]
+}

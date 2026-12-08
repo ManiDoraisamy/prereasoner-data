@@ -1,0 +1,66 @@
+{
+ "id": "nr_maine_gov_annual_average_labor_force_estimates_by",
+ "file": "nr_maine_gov_annual_average_labor_force_estimates_by.xlsx",
+ "questions": [
+  {
+   "question": "number of maine counties where the 2020 jobless rate hit 5.5% or higher",
+   "sheet": "County",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by.xlsx', sheet_name='County', header=None)\ndf[0] = df[0].ffill()\n\nyear_col = None\nfor col in range(2, df.shape[1]):\n    if '2020' in str(df.iloc[1, col]):\n        year_col = col\n        break\n\nrates = df[(df[0] != 'Maine') & (df[0] != 'County') & (df[1].astype(str).str.strip() == 'Unemployment Rate')]\nresult = int((rates[year_col].astype(float) >= 5.5).sum())",
+   "qid": "nr_maine_gov_annual_average_labor_force_estimates_by#1"
+  },
+  {
+   "question": "total 2023 civilian labor force across counties with a labor force exceeding 50,000",
+   "sheet": "County",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "480668",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by.xlsx', sheet_name='County', header=None)\ndf[0] = df[0].ffill()\n\nyear_col = None\nfor col in range(2, df.shape[1]):\n    if '2023' in str(df.iloc[1, col]):\n        year_col = col\n        break\n\nclf_df = df[(df[0] != 'Maine') & (df[0] != 'County') & (df[1].astype(str).str.strip() == 'Civilian Labor Force')]\nclf_series = clf_df[year_col].astype(float)\nresult = int(clf_series[clf_series > 50000].sum())",
+   "qid": "nr_maine_gov_annual_average_labor_force_estimates_by#2"
+  },
+  {
+   "question": "What was the average number of employed residents per county in Maine in 2025?",
+   "sheet": "County",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "42833",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by.xlsx', sheet_name='County', header=None)\ndf[0] = df[0].ffill()\n\nyear_col = None\nfor col in range(2, df.shape[1]):\n    if '2025' in str(df.iloc[1, col]):\n        year_col = col\n        break\n\nemp_df = df[(df[0] != 'Maine') & (df[0] != 'County') & (df[1].astype(str).str.strip() == 'Employed')]\nresult = round(float(emp_df[year_col].astype(float).mean()))",
+   "qid": "nr_maine_gov_annual_average_labor_force_estimates_by#3"
+  },
+  {
+   "question": "In 2024, what was the total number of unemployed individuals across all counties that had an unemployment rate below 3.0%?",
+   "sheet": "County",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9855",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by.xlsx', sheet_name='County', header=None)\ndf[0] = df[0].ffill()\n\ncol_2024 = None\nfor col in range(2, df.shape[1]):\n    if '2024' in str(df.iloc[1, col]):\n        col_2024 = col\n        break\n\ncounties = [c for c in df[0].dropna().unique() if c not in ['Maine', 'County']]\ntotal_unemp = 0\nfor c in counties:\n    c_df = df[df[0] == c]\n    rate = float(c_df[c_df[1].astype(str).str.strip() == 'Unemployment Rate'][col_2024].values[0])\n    if rate < 3.0:\n        unemp = float(c_df[c_df[1].astype(str).str.strip() == 'Unemployed'][col_2024].values[0])\n        total_unemp += unemp\n\nresult = int(total_unemp)",
+   "qid": "nr_maine_gov_annual_average_labor_force_estimates_by#4"
+  },
+  {
+   "question": "three counties with the highest unemployment rate in 2025",
+   "sheet": "County",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Washington\", \"Piscataquis\", \"Aroostook\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by.xlsx', sheet_name='County', header=None)\ndf[0] = df[0].ffill()\n\ncol_2025 = None\nfor col in range(2, df.shape[1]):\n    if '2025' in str(df.iloc[1, col]):\n        col_2025 = col\n        break\n\nrate_df = df[(df[0] != 'Maine') & (df[0] != 'County') & (df[1].astype(str).str.strip() == 'Unemployment Rate')].copy()\nrate_df['rate'] = rate_df[col_2025].astype(float)\ntop3 = rate_df.sort_values(by='rate', ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "nr_maine_gov_annual_average_labor_force_estimates_by#5"
+  },
+  {
+   "question": "In which year between 2000 and 2025 did Maine record its highest overall unemployment rate?",
+   "sheet": "County",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2010",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by.xlsx', sheet_name='County', header=None)\ndf[0] = df[0].ffill()\n\nmaine_rate_row = df[(df[0] == 'Maine') & (df[1].astype(str).str.strip() == 'Unemployment Rate')]\nyears = []\nrates = []\nfor col in range(2, df.shape[1]):\n    header_val = str(df.iloc[1, col])\n    match = re.search(r'\\d{4}', header_val)\n    if match:\n        year = match.group()\n        rate = float(maine_rate_row[col].values[0])\n        years.append(year)\n        rates.append(rate)\n\ns = pd.Series(rates, index=years)\nresult = str(s.idxmax())",
+   "qid": "nr_maine_gov_annual_average_labor_force_estimates_by#6"
+  }
+ ]
+}

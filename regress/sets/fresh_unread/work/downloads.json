@@ -1,0 +1,1868 @@
+{
+ "nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an": {
+  "file": "nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an.xlsx",
+  "bytes": 19517,
+  "sha256": "7e345100f4d057c895dfe6a3d69e52c77f90d5e052c36f27981601a353eb14b5",
+  "retrieved_utc": "2026-12-08T03:35:38Z"
+ },
+ "nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031": {
+  "file": "nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031.xlsx",
+  "bytes": 12393,
+  "sha256": "1212da86947a71d9a0268e23d3de789402bcfb80b308cd48a32926a65b2e7bc3",
+  "retrieved_utc": "2026-12-08T03:35:38Z"
+ },
+ "nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f": {
+  "file": "nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f.xlsx",
+  "bytes": 40892,
+  "sha256": "47864b5078698919c3237038ad7296fb7aeb62f6942c3d8acccf98ad0a7122f7",
+  "retrieved_utc": "2026-12-08T03:35:38Z"
+ },
+ "nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197": {
+  "file": "nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197.xlsx",
+  "bytes": 18114,
+  "sha256": "a22841fc87a037e4f64d2c454047419e52a8ee596e6c0352e3d0549d7f83236d",
+  "retrieved_utc": "2026-12-08T03:35:38Z"
+ },
+ "nr_apps_bea_gov_transactions_of_state_and_local_governme": {
+  "file": "nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx",
+  "bytes": 75963,
+  "sha256": "8cb844afd506c3f5679df537512a5891f56bddc709a80871aa15ae2eb396a39c",
+  "retrieved_utc": "2026-12-08T03:35:39Z"
+ },
+ "nr_bea_gov_effects_of_selected_federal_pandemic_res": {
+  "file": "nr_bea_gov_effects_of_selected_federal_pandemic_res.xlsx",
+  "bytes": 358770,
+  "sha256": "05abab1533942248990defe243b7abd72b05552654f2d0c6b1b40e27077ae084",
+  "retrieved_utc": "2026-12-08T03:35:40Z"
+ },
+ "nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab": {
+  "file": "nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab.xlsx",
+  "bytes": 239618,
+  "sha256": "bae6e570717b9c885249616bd1f657b6d77e9220e2309773bd504e50b76eb93a",
+  "retrieved_utc": "2026-12-08T03:35:41Z"
+ },
+ "nr_ohss_dhs_gov_refugees_2023_data_tables": {
+  "file": "nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx",
+  "bytes": 26754,
+  "sha256": "f424bad493bbdbfc0fb1b9ca3e0d8723583a60c36575a5a4601f1529ba793eb5",
+  "retrieved_utc": "2026-12-08T03:35:42Z"
+ },
+ "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables": {
+  "file": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx",
+  "bytes": 163043,
+  "sha256": "bdccedde07803a4672a22975981b8f4a3c1cafa98d74efd9a2d78d9477d47e12",
+  "retrieved_utc": "2026-12-08T03:35:43Z"
+ },
+ "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat": {
+  "file": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx",
+  "bytes": 120487,
+  "sha256": "2df928de97c757e5cd57eb02e7c928eb8f18e8f8337c6ace10acccd9e20d192d",
+  "retrieved_utc": "2026-12-08T03:35:44Z"
+ },
+ "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces": {
+  "file": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx",
+  "bytes": 711849,
+  "sha256": "aba84741553827732e583e53e4d5373b596d840081072ff4f8e3622cc6750a38",
+  "retrieved_utc": "2026-12-08T03:35:45Z"
+ },
+ "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by": {
+  "file": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx",
+  "bytes": 27340,
+  "sha256": "037ba30b07e5b3d6157ce0a55a7401ef655523d421f125b34ccb752b5842556d",
+  "retrieved_utc": "2026-12-08T03:35:47Z"
+ },
+ "nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county": {
+  "file": "nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county.xlsx",
+  "bytes": 676947,
+  "sha256": "d307429a4f07e4fef0767ddcb2a27f79b712546cc890b60c1ceadc768452f3c3",
+  "retrieved_utc": "2026-12-08T03:35:48Z"
+ },
+ "nr_uscourts_gov_table_d_criminal_defendants_commenced_te": {
+  "file": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx",
+  "bytes": 33611,
+  "sha256": "2b0485c25295e4ae2dba1ef2b8b5f3e3c945d744ecaeffba599bd82266968f4b",
+  "retrieved_utc": "2026-12-08T03:35:49Z"
+ },
+ "nr_eac_gov_2024_eavs_public_release_data_version_2": {
+  "file": "nr_eac_gov_2024_eavs_public_release_data_version_2.xlsx",
+  "bytes": 13024668,
+  "sha256": "e0e5ed4e53da207b206b07a48ea37841a7fa10d2f7ad4a5bb4ecf4d2bb3b702c",
+  "retrieved_utc": "2026-12-08T03:35:57Z"
+ },
+ "nr_eac_gov_2024_policy_survey_public_release_data_v": {
+  "file": "nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx",
+  "bytes": 188619,
+  "sha256": "ccac18a8a4d4dba031409dd32c9ca1568e28bd1e3f4595cd6c1c797ec479e178",
+  "retrieved_utc": "2026-12-08T03:35:58Z"
+ },
+ "nr_pbgc_gov_2024_pension_insurance_data_tables": {
+  "file": "nr_pbgc_gov_2024_pension_insurance_data_tables.xlsx",
+  "bytes": 1282942,
+  "sha256": "a4d2a029de3e69a5e43c928beea77c943108683dc2129a63775f889c5608ca01",
+  "retrieved_utc": "2026-12-08T03:35:59Z"
+ },
+ "nr_rrb_gov_benefits_and_beneficiaries_by_congressio": {
+  "file": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx",
+  "bytes": 84732,
+  "sha256": "89660ac7768878e8289b0af670954a65a478ea6ec48e904cf417d4163be5bca9",
+  "retrieved_utc": "2026-12-08T03:36:01Z"
+ },
+ "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j": {
+  "file": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx",
+  "bytes": 277958,
+  "sha256": "6f78ca99e2dc3aa755c1b678848e914756596ba5cdde0b6d505f099e17ce49ad",
+  "retrieved_utc": "2026-12-08T03:36:04Z"
+ },
+ "nr_d9_wret_s3_us_west_lime_2022_tables_only_release": {
+  "file": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx",
+  "bytes": 108152,
+  "sha256": "3f2c1827f430420d5e89a4422444c555a2fef22b0ddf6619e217ebe3da03d9fd",
+  "retrieved_utc": "2026-12-08T03:36:06Z"
+ },
+ "nr_d9_wret_s3_us_west_salt_2022_tables_only_release": {
+  "file": "nr_d9_wret_s3_us_west_salt_2022_tables_only_release.xlsx",
+  "bytes": 115879,
+  "sha256": "8e8016d73594a66efaa8243eae085255892415c2b21206fffccdc994dec347c9",
+  "retrieved_utc": "2026-12-08T03:36:07Z"
+ },
+ "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j": {
+  "file": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx",
+  "bytes": 507052,
+  "sha256": "fa6fa5d69e205f21c1ba0285c44715890300dd97522e7e6fc3be4d5abae2df55",
+  "retrieved_utc": "2026-12-08T03:36:10Z"
+ },
+ "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr": {
+  "file": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx",
+  "bytes": 33743,
+  "sha256": "f129df67016ef756454baff058465d2112d45a4c53505db9aceddf3f4cfbcdca",
+  "retrieved_utc": "2026-12-08T03:36:11Z"
+ },
+ "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey": {
+  "file": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx",
+  "bytes": 42040,
+  "sha256": "c3fdf5fcb8e27eba17c5db4cf8dd9a8d2e70389b7d2f565b49b0d0917f551f97",
+  "retrieved_utc": "2026-12-08T03:36:12Z"
+ },
+ "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release": {
+  "file": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx",
+  "bytes": 194427,
+  "sha256": "f60e699d90c87dbb4e49ad4071c9911f65ddfd0f14ce24cb097f7f7580044651",
+  "retrieved_utc": "2026-12-08T03:36:14Z"
+ },
+ "nr_pubs_usgs_gov_lithium_2018_yearbook_tables": {
+  "file": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx",
+  "bytes": 158110,
+  "sha256": "34e4a9e35196aa6cc7dae1c5d43689184c0fabf4c2f33ddcf1ec5d2210ca72fc",
+  "retrieved_utc": "2026-12-08T03:36:16Z"
+ },
+ "nr_nass_usda_gov_county_agricultural_commissioners_report": {
+  "file": "nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx",
+  "bytes": 188536,
+  "sha256": "216fa576c11d768faea61882a3b92f41dddb5547cae946c6ba0cf846cf2e02b1",
+  "retrieved_utc": "2026-12-08T03:36:18Z"
+ },
+ "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020": {
+  "file": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx",
+  "bytes": 216344,
+  "sha256": "99dc06a49337c525c34de490e87d3e2185263bfbe4fc71f29565c3f16d9be74b",
+  "retrieved_utc": "2026-12-08T03:36:20Z"
+ },
+ "nr_fsa_usda_gov_crp_practices_acres_by_county": {
+  "file": "nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx",
+  "bytes": 580555,
+  "sha256": "c1e4bed547ad9d4a66bf8519eb3eb8cf02d8103d76435846efb2791cd45aea49",
+  "retrieved_utc": "2026-12-08T03:36:21Z"
+ },
+ "nr_spc_noaa_gov_2025_tornadoes": {
+  "file": "nr_spc_noaa_gov_2025_tornadoes.csv",
+  "bytes": 217624,
+  "sha256": "2e3e7a7bba896a551ee943291a1419e1e7187b7e939ebd5f4cbedd36105ddefd",
+  "retrieved_utc": "2026-12-08T03:36:22Z"
+ },
+ "nr_spc_noaa_gov_2025_hail_reports": {
+  "file": "nr_spc_noaa_gov_2025_hail_reports.csv",
+  "bytes": 1330650,
+  "sha256": "3026c2238ce28baa0874f4a1d25b4c041e735a59f382e525e75eaa97c803040e",
+  "retrieved_utc": "2026-12-08T03:36:23Z"
+ },
+ "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally": {
+  "file": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx",
+  "bytes": 71527,
+  "sha256": "80ed40ea88653d43910f95c2b9e4b99fa68513c486a7fe40e28743c0c010e9ca",
+  "retrieved_utc": "2026-12-08T03:36:25Z"
+ },
+ "nr_gsa_gov_fy_2027_per_diem_rates": {
+  "file": "nr_gsa_gov_fy_2027_per_diem_rates.xlsx",
+  "bytes": 37380,
+  "sha256": "818af7d0e568228804f6e8d3d475504cf0c22562544f4d808509fc4aa8790618",
+  "retrieved_utc": "2026-12-08T03:36:26Z"
+ },
+ "nr_uscis_gov_all_uscis_application_and_petition_form": {
+  "file": "nr_uscis_gov_all_uscis_application_and_petition_form.xlsx",
+  "bytes": 785620,
+  "sha256": "7e9b8fb9e89ee2f4b5815b09ed26a893101af68a15486675d8589c70a2bc5148",
+  "retrieved_utc": "2026-12-08T03:36:27Z"
+ },
+ "nr_uscis_gov_active_daca_recipients_fy_2026_q3": {
+  "file": "nr_uscis_gov_active_daca_recipients_fy_2026_q3.xlsx",
+  "bytes": 56499,
+  "sha256": "db5dbabb3312129f19f291937c1c59bc877a9896f9fe56beb7ef025aef068190",
+  "retrieved_utc": "2026-12-08T03:36:28Z"
+ },
+ "nr_uscis_gov_form_i_765_applications_for_employment_a": {
+  "file": "nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx",
+  "bytes": 35787,
+  "sha256": "c532ae7798a989dc86c1eb83f25a153d040b6f940b5c956b0d9ec5335ef9f917",
+  "retrieved_utc": "2026-12-08T03:36:29Z"
+ },
+ "nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2": {
+  "file": "nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2.xlsx",
+  "bytes": 170469,
+  "sha256": "4959aea7b2590bcef999a952c3df44fc8f2c1b26aedc74f93f430735838a335b",
+  "retrieved_utc": "2026-12-08T03:36:30Z"
+ },
+ "nr_stb_gov_revenue_adequacy_chart_2025": {
+  "file": "nr_stb_gov_revenue_adequacy_chart_2025.xlsx",
+  "bytes": 14340,
+  "sha256": "158f0049a7e0757f0f975fc7357e995e4a3c10bc4c4142b9e12a18375d52b73c",
+  "retrieved_utc": "2026-12-08T03:36:30Z"
+ },
+ "nr_stb_gov_rsam_tables_2021_2024": {
+  "file": "nr_stb_gov_rsam_tables_2021_2024.xlsx",
+  "bytes": 24660,
+  "sha256": "41875853745a96dd9920954aac302b45b7920b25b847e7dbaca76aea4f794bad",
+  "retrieved_utc": "2026-12-08T03:36:31Z"
+ },
+ "nr_trade_gov_i_94_monthly_international_visitor_arriv": {
+  "file": "nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx",
+  "bytes": 1488934,
+  "sha256": "f4b881900289db151f7333b866a5b400e3d1b84ee849a141c0a786cb3affe631",
+  "retrieved_utc": "2026-12-08T03:36:33Z"
+ },
+ "nr_trade_gov_i_94_annual_international_visitor_arriva": {
+  "file": "nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx",
+  "bytes": 163576,
+  "sha256": "7d19be8225d514ded38ee2d05aa6d7d76887081b69bd24d2b48c85e5ea70a239",
+  "retrieved_utc": "2026-12-08T03:36:34Z"
+ },
+ "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20": {
+  "file": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx",
+  "bytes": 46356,
+  "sha256": "0c6b874339533197d73d202cecd7d4716908f260f851dde2107bb4ddf27efa74",
+  "retrieved_utc": "2026-12-08T03:36:36Z"
+ },
+ "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data": {
+  "file": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv",
+  "bytes": 38821,
+  "sha256": "163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16",
+  "retrieved_utc": "2026-12-08T03:36:37Z"
+ },
+ "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer": {
+  "file": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv",
+  "bytes": 22785,
+  "sha256": "949672d2c3a757d07668235b16e310ca92882c481554cdefa3c59a9263a48d97",
+  "retrieved_utc": "2026-12-08T03:36:38Z"
+ },
+ "nr_data_americorps_go_segal_americorps_education_award_payment": {
+  "file": "nr_data_americorps_go_segal_americorps_education_award_payment.csv",
+  "bytes": 5410419,
+  "sha256": "05525bcfc1b31fc8c5b4e4a4be39b300cc826f8c41a96cc60c7d54e844e18f04",
+  "retrieved_utc": "2026-12-08T03:37:20Z"
+ },
+ "nr_fhfa_gov_all_transactions_house_price_index_by_st": {
+  "file": "nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx",
+  "bytes": 266294,
+  "sha256": "605dfe74b6a3200e5e5a96ae52ba2d1580de060612dd57d14c288f2595d7b3a1",
+  "retrieved_utc": "2026-12-08T03:37:22Z"
+ },
+ "nr_sos_alabama_gov_registered_voters_by_county_year_to_date": {
+  "file": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx",
+  "bytes": 113619,
+  "sha256": "bd392fc9237c718d5843c23f543abb66b845d22aa38490b6f9204724868f9ef5",
+  "retrieved_utc": "2026-12-08T03:37:23Z"
+ },
+ "nr_sos_alabama_gov_2018_general_election_totals_by_age": {
+  "file": "nr_sos_alabama_gov_2018_general_election_totals_by_age.xlsx",
+  "bytes": 14931,
+  "sha256": "f7b7d4cf6d3b67bc6edd0628654f6767ac009b94820d3f9f90418fea8835ad60",
+  "retrieved_utc": "2026-12-08T03:37:23Z"
+ },
+ "nr_education_alaska_g_average_daily_membership_by_district_fy8": {
+  "file": "nr_education_alaska_g_average_daily_membership_by_district_fy8.xlsx",
+  "bytes": 30972,
+  "sha256": "e50291d8186a809940797af947067b83cac1c4d9267c3f519efeb9c0bf8cbe6d",
+  "retrieved_utc": "2026-12-08T03:37:27Z"
+ },
+ "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26": {
+  "file": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx",
+  "bytes": 33426,
+  "sha256": "a230e251aa63a63149055acdfeb20dda32f348296ad681746ee4f6ae8ff3c8ce",
+  "retrieved_utc": "2026-12-08T03:37:29Z"
+ },
+ "nr_education_alaska_g_fy_2028_capital_improvement_project_init": {
+  "file": "nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx",
+  "bytes": 59463,
+  "sha256": "15e4f9668ea00dfd18500d210c24efc43915b7fe36315a5c9ce355232948a188",
+  "retrieved_utc": "2026-12-08T03:37:31Z"
+ },
+ "nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo": {
+  "file": "nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo.xlsx",
+  "bytes": 72274,
+  "sha256": "49cb081f0bfb636a8b40601f4c9636ecfaeff7787ce6a22d483e9d6027ee66fa",
+  "retrieved_utc": "2026-12-08T03:37:38Z"
+ },
+ "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024": {
+  "file": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx",
+  "bytes": 37280,
+  "sha256": "3a2cba7a8a438691f301958da54db4bf3e791f00ccb9778a283a0789046c146d",
+  "retrieved_utc": "2026-12-08T03:37:39Z"
+ },
+ "nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions": {
+  "file": "nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions.xlsx",
+  "bytes": 971442,
+  "sha256": "6546eea7ab3488d0bb7b307e9528a3428209e6b44ad4acef90647f1b7c1135d1",
+  "retrieved_utc": "2026-12-08T03:37:40Z"
+ },
+ "nr_elections_cdn_sos_general_election_november_5_2024_preside": {
+  "file": "nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx",
+  "bytes": 18188,
+  "sha256": "f6e3fe394fff38938b4b92e0d3b57ab273d1c3ab9b5bb83dfa3dd3034a1fdbec",
+  "retrieved_utc": "2026-12-08T03:37:42Z"
+ },
+ "nr_elections_cdn_sos_primary_election_june_2_2026_governor_by": {
+  "file": "nr_elections_cdn_sos_primary_election_june_2_2026_governor_by.xlsx",
+  "bytes": 59839,
+  "sha256": "2c3f509d9b144dff74d2d68ae7be124e697cf6e6bd7e50291cbd1393532980d1",
+  "retrieved_utc": "2026-12-08T03:37:43Z"
+ },
+ "nr_elections_cdn_sos_15_day_report_of_registration_general_el": {
+  "file": "nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx",
+  "bytes": 30388,
+  "sha256": "0321b3291aeacf9fca6f1998ea74986effc675a0e52a8e055be2dbc81efd79e6",
+  "retrieved_utc": "2026-12-08T03:37:44Z"
+ },
+ "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo": {
+  "file": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx",
+  "bytes": 905747,
+  "sha256": "cbd8767e53bd24dc181cdf3783c20813ce770400ad4eeb2d9633cbf6f51f594f",
+  "retrieved_utc": "2026-12-08T03:37:45Z"
+ },
+ "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl": {
+  "file": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx",
+  "bytes": 1171485,
+  "sha256": "08b54f4bd135e94b2df5f96fd02e9d928cb21958c0a7dafd22c031311726175c",
+  "retrieved_utc": "2026-12-08T03:37:46Z"
+ },
+ "nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta": {
+  "file": "nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta.xlsx",
+  "bytes": 643182,
+  "sha256": "c71478c10ccc31b4f8280b41f6b7bd16ea5c86fb882016d1f98e7c281db5fc89",
+  "retrieved_utc": "2026-12-08T03:37:48Z"
+ },
+ "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking": {
+  "file": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx",
+  "bytes": 30437,
+  "sha256": "b408ea2d03314fe169426089d18dc858c03ce7dd29490faa37298b284a1d1a52",
+  "retrieved_utc": "2026-12-08T03:37:49Z"
+ },
+ "nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati": {
+  "file": "nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati.xlsx",
+  "bytes": 332175,
+  "sha256": "200b0663683aa89ff727e52e8948ac461e0318f3cd85c028b6a3350aae8ace17",
+  "retrieved_utc": "2026-12-08T03:37:51Z"
+ },
+ "nr_sos_ks_gov_2024_presidential_election_results_data": {
+  "file": "nr_sos_ks_gov_2024_presidential_election_results_data.xlsx",
+  "bytes": 773382,
+  "sha256": "f83ad5a1db33e2bdc7c3139b85ed7973a186854cae3b675667c4fedb0f545239",
+  "retrieved_utc": "2026-12-08T03:37:52Z"
+ },
+ "nr_revenue_ky_gov_2025_property_tax_rate_book": {
+  "file": "nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx",
+  "bytes": 198296,
+  "sha256": "9de33448b8a88932206ae12a3b5955c259095b983caa8467b87d86690be9eb00",
+  "retrieved_utc": "2026-12-08T03:37:54Z"
+ },
+ "nr_revenue_ky_gov_2026_capitalization_rate_study_electric": {
+  "file": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx",
+  "bytes": 1121349,
+  "sha256": "eebae5d8cf940d00ebf4ae65b2593063d7e48f931e25fbb7c27502fa2caaa05f",
+  "retrieved_utc": "2026-12-08T03:37:56Z"
+ },
+ "nr_maine_gov_governor_final_results_by_municipality": {
+  "file": "nr_maine_gov_governor_final_results_by_municipality.xlsx",
+  "bytes": 43557,
+  "sha256": "0fdf9afe68695154394f3cd9e10d8de758f396a3490eae715816b95412347a5d",
+  "retrieved_utc": "2026-12-08T03:37:57Z"
+ },
+ "nr_maine_gov_u_s_senate_final_results_by_municipality": {
+  "file": "nr_maine_gov_u_s_senate_final_results_by_municipality.xlsx",
+  "bytes": 40957,
+  "sha256": "d2bdced144e80007dd32ed19ac206469d367b2fbec19cb56cedba3467fe80101",
+  "retrieved_utc": "2026-12-08T03:37:58Z"
+ },
+ "nr_maine_gov_annual_average_labor_force_estimates_by": {
+  "file": "nr_maine_gov_annual_average_labor_force_estimates_by.xlsx",
+  "bytes": 23151,
+  "sha256": "bf5a0d34c1260eb66ff4b8bfeb671bbf8907d82f3ff66db0067b44c4f5fdf2ff",
+  "retrieved_utc": "2026-12-08T03:37:59Z"
+ },
+ "nr_maine_gov_annual_average_labor_force_estimates_by_2": {
+  "file": "nr_maine_gov_annual_average_labor_force_estimates_by_2.xlsx",
+  "bytes": 36147,
+  "sha256": "f0c9afbea2d8c76d9d83b54aac355fb3245d16b9f0fe72f92296031fabce7757",
+  "retrieved_utc": "2026-12-08T03:37:59Z"
+ },
+ "nr_maine_gov_labor_force_participation_and_employment": {
+  "file": "nr_maine_gov_labor_force_participation_and_employment.xlsx",
+  "bytes": 69877,
+  "sha256": "78d580faaa55f0c9127777d93ae18220c6ea1e5a5f22b445ed687902d25d62a1",
+  "retrieved_utc": "2026-12-08T03:38:00Z"
+ },
+ "nr_maine_gov_weekly_unemployment_claims": {
+  "file": "nr_maine_gov_weekly_unemployment_claims.xlsx",
+  "bytes": 281810,
+  "sha256": "9360e091cb9328cf8e09db7e766a25f223f591e8e55e3d351c68b043770118bb",
+  "retrieved_utc": "2026-12-08T03:38:01Z"
+ },
+ "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co": {
+  "file": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx",
+  "bytes": 48711,
+  "sha256": "c239a07f420db798b413995698cc263802b42310e6ec6a41a4b3bbefdfc15afa",
+  "retrieved_utc": "2026-12-08T03:38:03Z"
+ },
+ "nr_labor_maryland_gov_occupational_employment_and_wage_statist": {
+  "file": "nr_labor_maryland_gov_occupational_employment_and_wage_statist.xlsx",
+  "bytes": 2203754,
+  "sha256": "7ed246474023372128908b08f788b0da6efd3be16336206dbe8befc5fd52f526",
+  "retrieved_utc": "2026-12-08T03:38:04Z"
+ },
+ "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first": {
+  "file": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx",
+  "bytes": 1723213,
+  "sha256": "e103ed87dce39e5ac9dae669d540f1ec7ee1ecf451229e1f7024dac7d91151b1",
+  "retrieved_utc": "2026-12-08T03:38:11Z"
+ },
+ "nr_nevadaworkforce_co_2025_oews_wage_data": {
+  "file": "nr_nevadaworkforce_co_2025_oews_wage_data.xlsx",
+  "bytes": 11663899,
+  "sha256": "46caa2ffe2e3781156e3035ac5518bee91085122b2d796dd0854043d8c6a23ea",
+  "retrieved_utc": "2026-12-08T03:39:11Z"
+ },
+ "nr_realfile_tax_newme_rp_500_monthly_local_government_distribu": {
+  "file": "nr_realfile_tax_newme_rp_500_monthly_local_government_distribu.xlsx",
+  "bytes": 1809230,
+  "sha256": "792877c174feee935c422e47967f9d79ff250d446ad90e6c58e97b8eeeacae97",
+  "retrieved_utc": "2026-12-08T03:39:13Z"
+ },
+ "nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail": {
+  "file": "nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail.xlsx",
+  "bytes": 29852,
+  "sha256": "89b07a3c47805ff3190233e717bb4e501046f76b9d452ff9be3dfb557e4960fa",
+  "retrieved_utc": "2026-12-08T03:39:14Z"
+ },
+ "nr_nd_gov_enrollment_history_public_school_distric": {
+  "file": "nr_nd_gov_enrollment_history_public_school_distric.xlsx",
+  "bytes": 355050,
+  "sha256": "f11c6e42cfc19c4e67d983c719b05dfc9d1748ea05e902bddc002c33ef373915",
+  "retrieved_utc": "2026-12-08T03:39:16Z"
+ },
+ "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall": {
+  "file": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx",
+  "bytes": 74142,
+  "sha256": "62dbee47130624637f8b38455a793eae4120dfdc31f62747815f00003abd8338",
+  "retrieved_utc": "2026-12-08T03:39:17Z"
+ },
+ "nr_oklahoma_gov_oews_data_may_2025": {
+  "file": "nr_oklahoma_gov_oews_data_may_2025.xlsx",
+  "bytes": 635198,
+  "sha256": "c724dfc63351253d5e8253ad656902c9ebd286c0e4450950ae82187da8ba0eb6",
+  "retrieved_utc": "2026-12-08T03:39:18Z"
+ },
+ "nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun": {
+  "file": "nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun.xlsx",
+  "bytes": 128015,
+  "sha256": "e089b59e767dd667b0b716ac9193425834bfb01c174c512f1148d98f6d89f6f8",
+  "retrieved_utc": "2026-12-08T03:39:19Z"
+ },
+ "nr_oklahoma_gov_2026_apportionment_dollar_chart": {
+  "file": "nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx",
+  "bytes": 54985,
+  "sha256": "62e57e7d6d31a6e12ce54607da3fa160b1ee67243423671d2ee95c081dee589d",
+  "retrieved_utc": "2026-12-08T03:39:20Z"
+ },
+ "nr_pa_gov_voter_registration_statistics_by_county": {
+  "file": "nr_pa_gov_voter_registration_statistics_by_county.xlsx",
+  "bytes": 134906,
+  "sha256": "51a7cbe1ff6697984ceb5a6b3f778616bd0dcb1d49b9147ebfa709177936ff41",
+  "retrieved_utc": "2026-12-08T03:39:21Z"
+ },
+ "nr_pa_gov_2025_county_data_pursuant_to_the_judicia": {
+  "file": "nr_pa_gov_2025_county_data_pursuant_to_the_judicia.xlsx",
+  "bytes": 24935,
+  "sha256": "13f36230ac1f80334f24b1ff695ed7c6699926f95ea2c93e57b140b599f487a9",
+  "retrieved_utc": "2026-12-08T03:39:22Z"
+ },
+ "nr_pa_gov_labor_and_industry_contract_listings_202": {
+  "file": "nr_pa_gov_labor_and_industry_contract_listings_202.xlsx",
+  "bytes": 175659,
+  "sha256": "14c002f56b6ee7f51c610b122de8ccace6671d14acc55a3498f1ce1ffb703792",
+  "retrieved_utc": "2026-12-08T03:39:23Z"
+ },
+ "nr_vote_utah_gov_2026_utah_political_party_registration_d": {
+  "file": "nr_vote_utah_gov_2026_utah_political_party_registration_d.xlsx",
+  "bytes": 17399,
+  "sha256": "50c6358cf5f163cbad0bd55fa626bdb03af13fc8a643c5fff20cad6662994b79",
+  "retrieved_utc": "2026-12-08T03:39:24Z"
+ },
+ "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19": {
+  "file": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx",
+  "bytes": 20944,
+  "sha256": "2840304966cb3f6bba83e11ede3f57fa77fbd26eed3474b7d05ee9b807a45fe9",
+  "retrieved_utc": "2026-12-08T03:39:27Z"
+ },
+ "nr_sos_wa_gov_voter_participation_data": {
+  "file": "nr_sos_wa_gov_voter_participation_data.xlsx",
+  "bytes": 3237707,
+  "sha256": "71146266af74fa798952a672fbd78ea9d35c96e367bc5fc621c7e348be5cd023",
+  "retrieved_utc": "2026-12-08T03:39:31Z"
+ },
+ "nr_sos_wa_gov_ballot_reconciliation_report_all_years": {
+  "file": "nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx",
+  "bytes": 953836,
+  "sha256": "eb33544065ed5b1ac2ed0b9c7c5a3e5878c3a7f584fb41d3a6b4e45a1f63d100",
+  "retrieved_utc": "2026-12-08T03:39:32Z"
+ },
+ "nr_esd_wa_gov_unemployment_insurance_initial_claims_by": {
+  "file": "nr_esd_wa_gov_unemployment_insurance_initial_claims_by.xlsx",
+  "bytes": 955719,
+  "sha256": "9dfb8686ce75b3e4613dd32a7f4bdd2ad84dfe16d3711a20dbc6eed83b026e7d",
+  "retrieved_utc": "2026-12-08T03:39:34Z"
+ },
+ "nr_esd_wa_gov_labor_force_and_unemployment_current_est": {
+  "file": "nr_esd_wa_gov_labor_force_and_unemployment_current_est.xlsx",
+  "bytes": 13857,
+  "sha256": "310e8f621cf133223e35aaee89a238becce11bf54a1a0555af7a9961b8d5075d",
+  "retrieved_utc": "2026-12-08T03:39:35Z"
+ },
+ "nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun": {
+  "file": "nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun.xlsx",
+  "bytes": 3065261,
+  "sha256": "123e073624d53e3ca3673ff0d2372da2a99c953c7ceaef8bd66a4883653ff7d3",
+  "retrieved_utc": "2026-12-08T03:39:38Z"
+ },
+ "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato": {
+  "file": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx",
+  "bytes": 4270145,
+  "sha256": "08fd7ca1f7eff9c0ea8e7284c0ff63c021e24a1264f2c3236324e5725535344b",
+  "retrieved_utc": "2026-12-08T03:39:42Z"
+ },
+ "nr_doe_state_wy_us_long_term_employment_projections_for_occ": {
+  "file": "nr_doe_state_wy_us_long_term_employment_projections_for_occ.xlsx",
+  "bytes": 662434,
+  "sha256": "225c5faf4bddf06f697568ca5af8c9ccbac36658c9adb9ab062e94b3f780f51a",
+  "retrieved_utc": "2026-12-08T03:39:45Z"
+ },
+ "nr_doe_state_wy_us_weekly_unemployment_insurance_claims": {
+  "file": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx",
+  "bytes": 999390,
+  "sha256": "d1ab9407a0bb9cee6b96c7a78add56dcdce25326612a5c2460bc4f069d79516c",
+  "retrieved_utc": "2026-12-08T03:39:48Z"
+ },
+ "nr_scvotes_gov_2026_november_general_election_contest_r": {
+  "file": "nr_scvotes_gov_2026_november_general_election_contest_r.xlsx",
+  "bytes": 191975,
+  "sha256": "eb19bf219dfae2ad6aee33553e3a9e10ff18f2721ae3971e69c969ab9391baba",
+  "retrieved_utc": "2026-12-08T03:39:49Z"
+ },
+ "nr_scvotes_gov_absentee_statistics_by_race_2026_general": {
+  "file": "nr_scvotes_gov_absentee_statistics_by_race_2026_general.xlsx",
+  "bytes": 72561,
+  "sha256": "0fcec6dfc74f363617d48d61c59a7305e0010b7896a1e46b920a7c441ac4e1c5",
+  "retrieved_utc": "2026-12-08T03:39:50Z"
+ },
+ "nr_tea_texas_gov_2026_statewide_multi_year_accountability": {
+  "file": "nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx",
+  "bytes": 18621904,
+  "sha256": "ec9833e67a33141ab0d9eb49753fad1e2609674f698e7d29f0a1ae7f7794612d",
+  "retrieved_utc": "2026-12-08T03:40:14Z"
+ },
+ "nr_txdot_gov_roadway_data_tables_2005_2025": {
+  "file": "nr_txdot_gov_roadway_data_tables_2005_2025.xlsx",
+  "bytes": 16110755,
+  "sha256": "e2c1be73bebf4fb99140cafe80b52d0f3e29f5a94b97e79fb31fd9f4a8809bcb",
+  "retrieved_utc": "2026-12-08T03:40:27Z"
+ },
+ "nr_txdot_gov_fy_2026_district_and_county_statistics": {
+  "file": "nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx",
+  "bytes": 648838,
+  "sha256": "2fb61a881966d4675da525be14c7db4f229615d64b5b5d0ac0ef8c14cbeb3773",
+  "retrieved_utc": "2026-12-08T03:40:28Z"
+ },
+ "nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys": {
+  "file": "nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys.xlsx",
+  "bytes": 209200,
+  "sha256": "c7f967b05693ff94367d5d5314b41eeddeea46228f2ac335863505856db768fe",
+  "retrieved_utc": "2026-12-08T03:40:30Z"
+ },
+ "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru": {
+  "file": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx",
+  "bytes": 3213622,
+  "sha256": "6509c03c4e32717d41e7ad561f813bcc702cf72b2a0b80c12e74cdee6b7dee94",
+  "retrieved_utc": "2026-12-08T03:40:32Z"
+ },
+ "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments": {
+  "file": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx",
+  "bytes": 15300,
+  "sha256": "557e8c1112a5a831491a00fa323650bde63e9c49b48b19af087eaf30ca771cf8",
+  "retrieved_utc": "2026-12-08T03:40:32Z"
+ },
+ "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025": {
+  "file": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx",
+  "bytes": 700368,
+  "sha256": "1f38a218267a2cb80adf49ab420f44c9db3736ff32bf3e60cf05ecd57138f04e",
+  "retrieved_utc": "2026-12-08T03:40:35Z"
+ },
+ "nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc": {
+  "file": "nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc.xlsx",
+  "bytes": 19566,
+  "sha256": "e47cffd82d301e70bb1508f9651f5367db7b51a9fd86304af018fdeab1a1ff87",
+  "retrieved_utc": "2026-12-08T03:40:37Z"
+ },
+ "nr_data_virginia_gov_2024_amended_comparative_report_of_local": {
+  "file": "nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx",
+  "bytes": 1005102,
+  "sha256": "e03ee2f74669fd2ab92edff3f4a6c94befd3ebff80500a060e459df73c3c4de6",
+  "retrieved_utc": "2026-12-08T03:40:39Z"
+ },
+ "nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo": {
+  "file": "nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo.xlsx",
+  "bytes": 3183789,
+  "sha256": "e47eff099462ecc5802ab08608efd3942483da6ff3cef31a1bee46fffc2d1d73",
+  "retrieved_utc": "2026-12-08T03:40:44Z"
+ },
+ "nr_data_virginia_gov_fy2024_public_library_data": {
+  "file": "nr_data_virginia_gov_fy2024_public_library_data.xlsx",
+  "bytes": 332898,
+  "sha256": "1dc883e09da97f33b2f4dee5fb049eab878e911204554c7d0a8869140c601989",
+  "retrieved_utc": "2026-12-08T03:40:47Z"
+ },
+ "nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex": {
+  "file": "nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex.xlsx",
+  "bytes": 10095,
+  "sha256": "5d209c3bc0689f9561ab238b56ea25fd90a50c60964f366cb37f14654b18193e",
+  "retrieved_utc": "2026-12-08T03:40:50Z"
+ },
+ "nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi": {
+  "file": "nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi.xlsx",
+  "bytes": 122897,
+  "sha256": "3336eae76fbd3e83cd5b801425052b24d46c672d3617787aacbee8a7d067e9f8",
+  "retrieved_utc": "2026-12-08T03:40:52Z"
+ },
+ "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou": {
+  "file": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx",
+  "bytes": 592550,
+  "sha256": "b686d1dc91dc2703f802deb0cd3e45b3a3903bbbe79e0ec3bf489cc86ae70667",
+  "retrieved_utc": "2026-12-08T03:40:57Z"
+ },
+ "nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi": {
+  "file": "nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi.xlsx",
+  "bytes": 498676,
+  "sha256": "010cc2668b036ee7e9f7881eda8faed0d1e320814959822ee9f5937bdf84aea5",
+  "retrieved_utc": "2026-12-08T03:40:59Z"
+ },
+ "nr_data_virginia_gov_superintendent_s_annual_report_disbursem": {
+  "file": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx",
+  "bytes": 63548,
+  "sha256": "a945f0233086415837ee557aafefa470b75f2cc01136afe1014004116507744b",
+  "retrieved_utc": "2026-12-08T03:41:01Z"
+ },
+ "nr_data_virginia_gov_total_instructional_positions_and_averag": {
+  "file": "nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx",
+  "bytes": 66375,
+  "sha256": "45d2d917955942338908d9de6b729ee457358e0c7cc5f3682a6f8310c3c45ed0",
+  "retrieved_utc": "2026-12-08T03:41:03Z"
+ },
+ "nr_data_virginia_gov_school_age_population_estimates_by_schoo": {
+  "file": "nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx",
+  "bytes": 23042,
+  "sha256": "08ff73236c143315d24bd65d560d9a13d5b6bc638f6322b5136f454495b3ca15",
+  "retrieved_utc": "2026-12-08T03:41:05Z"
+ },
+ "nr_data_virginia_gov_superintendent_s_annual_report_receipts": {
+  "file": "nr_data_virginia_gov_superintendent_s_annual_report_receipts.xlsx",
+  "bytes": 37463,
+  "sha256": "0ff8b5af3848c2dff331754649e0ff2dd2354bc38787c192a472bf0f85a9ff07",
+  "retrieved_utc": "2026-12-08T03:41:07Z"
+ },
+ "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o": {
+  "file": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx",
+  "bytes": 18566,
+  "sha256": "7395a2c415510ddfcc9eb7afdaf4f68a79460db11b54d68b9ba40e4bd40e58d4",
+  "retrieved_utc": "2026-12-08T03:41:09Z"
+ },
+ "nr_data_virginia_gov_license_sales_data": {
+  "file": "nr_data_virginia_gov_license_sales_data.xlsx",
+  "bytes": 33203,
+  "sha256": "9c3acf6fdcfb31eccae453cb6764a2e71af6dd39ca376af9fb468a9cebbdd2f1",
+  "retrieved_utc": "2026-12-08T03:41:10Z"
+ },
+ "nr_data_virginia_gov_citations": {
+  "file": "nr_data_virginia_gov_citations.xlsx",
+  "bytes": 1206112,
+  "sha256": "a7dfb50e282f20cb8cff0d68cd12099ccef6726852a51af3628c74d2c70609b3",
+  "retrieved_utc": "2026-12-08T03:41:14Z"
+ },
+ "nr_data_virginia_gov_crmp_funding": {
+  "file": "nr_data_virginia_gov_crmp_funding.xlsx",
+  "bytes": 75541,
+  "sha256": "740c37c9817f93ece67e79417cc30244524918fd367fb4130db1654c29d58ab5",
+  "retrieved_utc": "2026-12-08T03:41:16Z"
+ },
+ "nr_data_virginia_gov_transit_performance_data": {
+  "file": "nr_data_virginia_gov_transit_performance_data.xlsx",
+  "bytes": 264526,
+  "sha256": "48cc63a205e854ecc5486e47ae628ad18b817b34015c55405bdcca5b40d8e843",
+  "retrieved_utc": "2026-12-08T03:41:18Z"
+ },
+ "nr_data_virginia_gov_virginia_breeze_performance_data": {
+  "file": "nr_data_virginia_gov_virginia_breeze_performance_data.xlsx",
+  "bytes": 281637,
+  "sha256": "bc01c8fbf6629028c7f2292c9f77e5fee26de00a596c2f8754f5a0f0ec5e5519",
+  "retrieved_utc": "2026-12-08T03:41:20Z"
+ },
+ "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima": {
+  "file": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx",
+  "bytes": 6627552,
+  "sha256": "ca4a796771878d33bf4ec2ebeefe701649e4352f01189a86520bbb260717e553",
+  "retrieved_utc": "2026-12-08T03:41:25Z"
+ },
+ "nr_data_wprdc_org_allegheny_county_municipal_building_ener": {
+  "file": "nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx",
+  "bytes": 100374,
+  "sha256": "13a5ed789c4265bc225ef18905b39033e90ea37444ecdba8963a6e01ee941ca6",
+  "retrieved_utc": "2026-12-08T03:41:26Z"
+ },
+ "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont": {
+  "file": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx",
+  "bytes": 19230855,
+  "sha256": "3639673411edc674bd9ec05fb6556dd413ef856e2d55281252cbb60c7633f5d1",
+  "retrieved_utc": "2026-12-08T03:41:33Z"
+ },
+ "nr_data_houstontx_gov_property_tax": {
+  "file": "nr_data_houstontx_gov_property_tax.xlsx",
+  "bytes": 9758,
+  "sha256": "b3e7f9d9f6c125c42c4931dce236aaa96b9aec8c18be0a396c148f42ef45220a",
+  "retrieved_utc": "2026-12-08T03:41:35Z"
+ },
+ "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper": {
+  "file": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx",
+  "bytes": 2655778,
+  "sha256": "2fe4520092b6270fc589370a59c6e4dc3e9c8c17b4f667883664322d3213e50d",
+  "retrieved_utc": "2026-12-08T03:41:40Z"
+ },
+ "nr_data_houstontx_gov_archived_solicitations": {
+  "file": "nr_data_houstontx_gov_archived_solicitations.xlsx",
+  "bytes": 1095338,
+  "sha256": "be45064149bc645ac377a24f82106c32aa9eb767ba3200f77129fb9cf62f9f0f",
+  "retrieved_utc": "2026-12-08T03:41:43Z"
+ },
+ "nr_data_houstontx_gov_population_city_population": {
+  "file": "nr_data_houstontx_gov_population_city_population.xlsx",
+  "bytes": 11958,
+  "sha256": "07e08e44cd0d01c72fc586ff5fdebd8fff53e3d10b492ce59815b259dc0d8f9f",
+  "retrieved_utc": "2026-12-08T03:41:45Z"
+ },
+ "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al": {
+  "file": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx",
+  "bytes": 1831678,
+  "sha256": "b5145c4eace44036ebdb4ba1304dc3761f8fc110d1541d29d4c5f5be82940bfb",
+  "retrieved_utc": "2026-12-08T03:41:50Z"
+ },
+ "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d": {
+  "file": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx",
+  "bytes": 85789,
+  "sha256": "a54b4969223dc66cd621adb147eb56b0ee2ac32b2970a6fce0010f47f1f64b2b",
+  "retrieved_utc": "2026-12-08T03:41:52Z"
+ },
+ "nr_data_boston_gov_boston_population_estimates_2025_neighbo": {
+  "file": "nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx",
+  "bytes": 236860,
+  "sha256": "6b46f207d1baea6bcd05561556ed7e642c3bbe3bdffcc2d63c82a1fbf1b868ab",
+  "retrieved_utc": "2026-12-08T03:41:54Z"
+ },
+ "nr_data_boston_gov_building_emissions_reduction_and_disclos": {
+  "file": "nr_data_boston_gov_building_emissions_reduction_and_disclos.xlsx",
+  "bytes": 1491445,
+  "sha256": "c9ca76cb01f0814571ac9d7c760649aa62d5e23a51cfd3a08fad489e5576a185",
+  "retrieved_utc": "2026-12-08T03:41:57Z"
+ },
+ "nr_data_boston_gov_violence_prevention_intervention_and_rec": {
+  "file": "nr_data_boston_gov_violence_prevention_intervention_and_rec.xlsx",
+  "bytes": 233477,
+  "sha256": "de3b68fd9a1d8651fef04220bd65f6555a88ebacaddd9eb6fc3acd03b8d5e957",
+  "retrieved_utc": "2026-12-08T03:41:59Z"
+ },
+ "nr_data_boston_gov_residential_displacement_risk_map_scores": {
+  "file": "nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx",
+  "bytes": 58631,
+  "sha256": "50dbd8695e1e13b12428068a8a3cca1ae0452d5827c21bf6042a3bf5212f196e",
+  "retrieved_utc": "2026-12-08T03:42:01Z"
+ },
+ "nr_opendata_hawaii_go_active_special_local_need_sln_registrati": {
+  "file": "nr_opendata_hawaii_go_active_special_local_need_sln_registrati.xlsx",
+  "bytes": 15456,
+  "sha256": "ad1f6d2ac1d9d92450d3228fdcd9903c668c10b8374fcb8310856453aa88f871",
+  "retrieved_utc": "2026-12-08T03:42:03Z"
+ },
+ "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid": {
+  "file": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx",
+  "bytes": 27603,
+  "sha256": "30df94e604050bd27deed28eb79b8f800d62645425ab044cfa4e347f311df996",
+  "retrieved_utc": "2026-12-08T03:42:05Z"
+ },
+ "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202": {
+  "file": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx",
+  "bytes": 132852,
+  "sha256": "fcb25ca767457499e747e88a6a6ceb8dbbd0d832c45f2bbd11c88bee7c19ddf5",
+  "retrieved_utc": "2026-12-08T03:42:07Z"
+ },
+ "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring": {
+  "file": "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring.xlsx",
+  "bytes": 116016,
+  "sha256": "c26f5aee00438cc49273ad2efe1f165afe9c52166c295c4f2574d0319af5e4f5",
+  "retrieved_utc": "2026-12-08T03:42:10Z"
+ },
+ "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts": {
+  "file": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx",
+  "bytes": 1131029,
+  "sha256": "b3f2bede9bd706e072a3f86fb40e57c638060d75707ac0d2a11d27d8f7564e09",
+  "retrieved_utc": "2026-12-08T03:42:23Z"
+ },
+ "nr_publish_data_ca_go_driver_licenses_outstanding_by_county": {
+  "file": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx",
+  "bytes": 18626,
+  "sha256": "87d1a85a4ff4a9b44a555c90f4cd12da17148dba1eb87d2d912f1e4f3857ec0c",
+  "retrieved_utc": "2026-12-08T03:42:26Z"
+ },
+ "nr_publish_data_ca_go_demographics_in_the_california_legislatu": {
+  "file": "nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx",
+  "bytes": 251993,
+  "sha256": "9878984842c0bf93ecc91e2cbac44558a2bfe1b0361efc7b85131607d4b1d230",
+  "retrieved_utc": "2026-12-08T03:42:28Z"
+ },
+ "nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi": {
+  "file": "nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi.xlsx",
+  "bytes": 52283,
+  "sha256": "afd4d08237f0813d9453cc1063591ca45ef26bd16302572b9c09d9cb0ce08a1b",
+  "retrieved_utc": "2026-12-08T03:42:30Z"
+ },
+ "nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb": {
+  "file": "nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb.xlsx",
+  "bytes": 193089,
+  "sha256": "0f148243c2eb02ccd108f06e61040c9cdf34f9ac7dce286a825ad9c0a288542b",
+  "retrieved_utc": "2026-12-08T03:42:33Z"
+ },
+ "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d": {
+  "file": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx",
+  "bytes": 7857807,
+  "sha256": "10e37e012ac96017509120d777c4ca222f556d45fa6db4cd06e3a13d3aefa2dc",
+  "retrieved_utc": "2026-12-08T03:42:38Z"
+ },
+ "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser": {
+  "file": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx",
+  "bytes": 1271593,
+  "sha256": "cddce8e56cf46e77468a90e60bf57bc3d0f02fcd322e683d0066c274fea98e27",
+  "retrieved_utc": "2026-12-08T03:42:41Z"
+ },
+ "nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v": {
+  "file": "nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v.xlsx",
+  "bytes": 2708799,
+  "sha256": "6d173430a85d81ae429727f9df661a0a6669394f4a35de5a826b568c40397092",
+  "retrieved_utc": "2026-12-08T03:42:44Z"
+ },
+ "nr_data_houstontx_gov_city_of_houston_capital_improvement_plan": {
+  "file": "nr_data_houstontx_gov_city_of_houston_capital_improvement_plan.xlsx",
+  "bytes": 147431,
+  "sha256": "ce6471ffef68562558a2256d4c6715b2525cb9e01424dcfaf29d22551fe5c769",
+  "retrieved_utc": "2026-12-08T03:42:46Z"
+ },
+ "nr_data_houstontx_gov_all_city_of_houston_procurement_contract": {
+  "file": "nr_data_houstontx_gov_all_city_of_houston_procurement_contract.xlsx",
+  "bytes": 489304,
+  "sha256": "41545814973f3e56dcd36e6c493c4294733569bb38a7ee95bfb5d2f95e299bf9",
+  "retrieved_utc": "2026-12-08T03:42:48Z"
+ },
+ "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee": {
+  "file": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx",
+  "bytes": 6080618,
+  "sha256": "bb5764718b8eb9df01b245b629d2079bf9f74029fd0c41e38d7e1df0a254e6ae",
+  "retrieved_utc": "2026-12-08T03:42:57Z"
+ },
+ "nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv": {
+  "file": "nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv.xlsx",
+  "bytes": 147974,
+  "sha256": "6258fcdca70ff9d0452dab019c0bb46f0da1de5689584dc0ec9411c6ffee476e",
+  "retrieved_utc": "2026-12-08T03:42:59Z"
+ },
+ "nr_data_virginia_gov_school_enrollment_projections_data_april": {
+  "file": "nr_data_virginia_gov_school_enrollment_projections_data_april.xlsx",
+  "bytes": 177809,
+  "sha256": "4faaf19c07a1163b99f36e24b21da5723503538caa41f2e7ccbb03e0994d66b2",
+  "retrieved_utc": "2026-12-08T03:43:01Z"
+ },
+ "nr_data_virginia_gov_administrative_service_and_support_perso": {
+  "file": "nr_data_virginia_gov_administrative_service_and_support_perso.xlsx",
+  "bytes": 54531,
+  "sha256": "66b363ea395614a1a302e57bf2950c313dababab7b4463af59e497c85eda7347",
+  "retrieved_utc": "2026-12-08T03:43:03Z"
+ },
+ "nr_data_virginia_gov_home_schooled_students_religious_exempti": {
+  "file": "nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx",
+  "bytes": 22050,
+  "sha256": "af1a3b5ac82de9b9b94b13ada11fe82a846f1c41b54c446e9e83a33f14c45c06",
+  "retrieved_utc": "2026-12-08T03:43:05Z"
+ },
+ "nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w": {
+  "file": "nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w.xlsx",
+  "bytes": 57011,
+  "sha256": "b05751d5aab0786556c0490cd716a69424409d40c8f5ec707f2f5daaa890a2a6",
+  "retrieved_utc": "2026-12-08T03:43:07Z"
+ },
+ "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su": {
+  "file": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx",
+  "bytes": 1233083,
+  "sha256": "5110876687e5ad73aceb812ad01dfd1bbebcf0e585e2018e7bd93e84ade59241",
+  "retrieved_utc": "2026-12-08T03:43:09Z"
+ },
+ "nr_publish_data_ca_go_state_of_ca_workforce_data_in_machine_re": {
+  "file": "nr_publish_data_ca_go_state_of_ca_workforce_data_in_machine_re.xlsx",
+  "bytes": 2808024,
+  "sha256": "25da1a0d73ee61fdd684fd4cc8982e9c81ade6c634451da73b1f3d09e1494cda",
+  "retrieved_utc": "2026-12-08T03:43:13Z"
+ },
+ "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report": {
+  "file": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx",
+  "bytes": 2146652,
+  "sha256": "21056afd9a33a4150ddcc9e5152e120bb81cd68fdcc3f2e5a571ad470047228d",
+  "retrieved_utc": "2026-12-08T03:43:43Z"
+ },
+ "nr_data_boston_gov_boston_buildings_inventory": {
+  "file": "nr_data_boston_gov_boston_buildings_inventory.xlsx",
+  "bytes": 90559,
+  "sha256": "45cf18194d0f5d243c032adc30769cb2cacf2fa0974d3ad848f26402e8ad759f",
+  "retrieved_utc": "2026-12-08T03:43:45Z"
+ },
+ "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho": {
+  "file": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx",
+  "bytes": 13137,
+  "sha256": "b8090caaeb057bb66736875bb214465f4c953f7395a323f2e677101a43d7adf2",
+  "retrieved_utc": "2026-12-08T03:43:47Z"
+ },
+ "nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural": {
+  "file": "nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural.xlsx",
+  "bytes": 711621,
+  "sha256": "2c2c340c892761e2b33e65bf589a434acdd52671ac2bc50972e3b900c0dd960f",
+  "retrieved_utc": "2026-12-08T03:43:50Z"
+ },
+ "nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o": {
+  "file": "nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o.xlsx",
+  "bytes": 1133372,
+  "sha256": "acd2cb5cd66b059259ea68c9b12d893552f16a28657df271959154ef662e6d52",
+  "retrieved_utc": "2026-12-08T03:43:52Z"
+ },
+ "nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen": {
+  "file": "nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen.xlsx",
+  "bytes": 37032,
+  "sha256": "85d46d8660cc683aa9d6ed7ff48b400531df161d736f0ff5ca748aebedbeb7fe",
+  "retrieved_utc": "2026-12-08T03:43:54Z"
+ },
+ "nr_data_houstontx_gov_city_of_houston_health_and_human_service": {
+  "file": "nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx",
+  "bytes": 6325984,
+  "sha256": "73a7d2618dad3c7b109c710ec35e9c260916db9b2cfc75bf897df8812b2e5fb0",
+  "retrieved_utc": "2026-12-08T03:44:03Z"
+ },
+ "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra": {
+  "file": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx",
+  "bytes": 502774,
+  "sha256": "694ee3dc5a26a42f4b52c5e415d40dea770984f3c5fa76f47f11e80c3eec11c8",
+  "retrieved_utc": "2026-12-08T03:44:05Z"
+ },
+ "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail": {
+  "file": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx",
+  "bytes": 160681,
+  "sha256": "8f5117e33bca5a4e19e6ddefc20543b1aa6eae7e3da5db1c25992f51cc6ccd72",
+  "retrieved_utc": "2026-12-08T03:44:07Z"
+ },
+ "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate": {
+  "file": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx",
+  "bytes": 2437574,
+  "sha256": "a4b2313688afedb2556aabc1ea082075172cb2587392898521f4fc5e36ddbb2e",
+  "retrieved_utc": "2026-12-08T03:44:12Z"
+ },
+ "nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen": {
+  "file": "nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen.xlsx",
+  "bytes": 52086,
+  "sha256": "236bfeee51d9bad328c1af78397363bac58f2de3cd4e342a1a74d7e13c49dc22",
+  "retrieved_utc": "2026-12-08T03:44:14Z"
+ },
+ "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire": {
+  "file": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx",
+  "bytes": 279228,
+  "sha256": "38f5b7a70ebdbedb085df411cf0d1eb3b3a707ef7d88e1f5e3b99ef6d688a750",
+  "retrieved_utc": "2026-12-08T03:44:16Z"
+ },
+ "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind": {
+  "file": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx",
+  "bytes": 305625,
+  "sha256": "9b300b9698d2fc9e1b8186e393c2284f97735ad6d048cb5cba756a9e12866e9b",
+  "retrieved_utc": "2026-12-08T03:44:19Z"
+ },
+ "nr_data_virginia_gov_sports_marketing_incentive_program_arpa": {
+  "file": "nr_data_virginia_gov_sports_marketing_incentive_program_arpa.xlsx",
+  "bytes": 12825,
+  "sha256": "87b77a260e9e80488cef648a92cdb906133a997e9da3b1873d712f9f57768b75",
+  "retrieved_utc": "2026-12-08T03:44:20Z"
+ },
+ "nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo": {
+  "file": "nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo.xlsx",
+  "bytes": 3828056,
+  "sha256": "5a592ce270ac652b09e89870550c8d54f3e6e1d437bcea649479941bd84292e1",
+  "retrieved_utc": "2026-12-08T03:44:25Z"
+ },
+ "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa": {
+  "file": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx",
+  "bytes": 2161722,
+  "sha256": "c66233467af2b3e1aaa427a4655f880976419a514f89335c3b005b26b4723ac7",
+  "retrieved_utc": "2026-12-08T03:44:28Z"
+ },
+ "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri": {
+  "file": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx",
+  "bytes": 113753,
+  "sha256": "5615b569ab6fd47056a16ea9caceede02bedf54d59520e4dbc56fe6bc9196e36",
+  "retrieved_utc": "2026-12-08T03:44:30Z"
+ },
+ "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026": {
+  "file": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx",
+  "bytes": 596552,
+  "sha256": "3d370275f726f0337e68b6d68c1324c2c3fef3423cf9b5cbf68689ea02462bc1",
+  "retrieved_utc": "2026-12-08T03:44:32Z"
+ },
+ "nr_data_virginia_gov_number_of_days_taught_ada_adm_2021_2022": {
+  "file": "nr_data_virginia_gov_number_of_days_taught_ada_adm_2021_2022.xlsx",
+  "bytes": 31224,
+  "sha256": "e5c90e1aa1164185da44e86cf7f7e56d5d27827c0d23abcc06bbb4594ffa56a6",
+  "retrieved_utc": "2026-12-08T03:44:34Z"
+ },
+ "nr_data_milwaukee_gov_citizen_complaints_against_police_and_fi": {
+  "file": "nr_data_milwaukee_gov_citizen_complaints_against_police_and_fi.xlsx",
+  "bytes": 30712,
+  "sha256": "4a05666a8e712e03fb587ab116adfccd49eee93ee407f79c752a8a305fd44dee",
+  "retrieved_utc": "2026-12-08T03:44:36Z"
+ },
+ "nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert": {
+  "file": "nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert.xlsx",
+  "bytes": 18077,
+  "sha256": "8a2ab7d16137fb7379a86160d4f7f4c78050951b65476cde99433145b183fb99",
+  "retrieved_utc": "2026-12-08T03:44:38Z"
+ },
+ "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx": {
+  "file": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx",
+  "bytes": 106328,
+  "sha256": "7f40ff0d3c177b0036a93d73d7460b7fd99f58c2e8a91c0c2896ff9ccbca2cf6",
+  "retrieved_utc": "2026-12-08T03:44:40Z"
+ },
+ "nr_data_virginia_gov_2019_commercially_reasonable_payments_da": {
+  "file": "nr_data_virginia_gov_2019_commercially_reasonable_payments_da.xlsx",
+  "bytes": 4820761,
+  "sha256": "251799ae72b92dc944b1b1b4635e9c0f371d4df90f43fa879cd90daac09d6412",
+  "retrieved_utc": "2026-12-08T03:44:45Z"
+ },
+ "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s": {
+  "file": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx",
+  "bytes": 543556,
+  "sha256": "413fc01a947048f94b8c92e248a9ae882d3f0e3ea8b6e8b8faae86cab876348d",
+  "retrieved_utc": "2026-12-08T03:44:46Z"
+ },
+ "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch": {
+  "file": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx",
+  "bytes": 854315,
+  "sha256": "8b3de47d95871994aad22e2b8519c04f5032dabca692148472a5bef043ad41d7",
+  "retrieved_utc": "2026-12-08T03:44:47Z"
+ },
+ "nr_schools_utah_gov_average_administrator_and_teacher_salari": {
+  "file": "nr_schools_utah_gov_average_administrator_and_teacher_salari.xlsx",
+  "bytes": 25334,
+  "sha256": "c3080e42d0127fa4df4a249c42dc447d6ea06612a7af24ee231d950ee8443b8a",
+  "retrieved_utc": "2026-12-08T03:44:49Z"
+ },
+ "nr_schools_utah_gov_enrollment_by_local_education_agency_oct": {
+  "file": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx",
+  "bytes": 24815,
+  "sha256": "cf082967f4a8dab47e4e15f4e86f83615f872b5c6bf1872b226e0aadff8dd8f8",
+  "retrieved_utc": "2026-12-08T03:44:50Z"
+ },
+ "nr_schools_utah_gov_utah_historical_enrollment_and_projected": {
+  "file": "nr_schools_utah_gov_utah_historical_enrollment_and_projected.xlsx",
+  "bytes": 26667,
+  "sha256": "91e821263f41698f1ae6d6ca5e51468129af434ec8415c6e90deed2de615ba83",
+  "retrieved_utc": "2026-12-08T03:44:51Z"
+ },
+ "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal": {
+  "file": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx",
+  "bytes": 20832,
+  "sha256": "7b4f35299175c2ce8cac693f0b697fc1de6a7968eb47bc541b426ba4da0dd25e",
+  "retrieved_utc": "2026-12-08T03:44:51Z"
+ },
+ "nr_osse_dc_gov_2024_25_student_mobility_brief_data": {
+  "file": "nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx",
+  "bytes": 27728,
+  "sha256": "7c7d53d8aaa2f1cb093be6cf5bd5236cd5d95af5314146850948e8347d0b56a0",
+  "retrieved_utc": "2026-12-08T03:44:52Z"
+ },
+ "nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores": {
+  "file": "nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores.xlsx",
+  "bytes": 665820,
+  "sha256": "aa1987788c3dd5b8c5f8e83c714a4e551df9e10a091499d9db55fe5ab8642717",
+  "retrieved_utc": "2026-12-08T03:44:53Z"
+ },
+ "nr_doe_mass_edu_chapter_70_district_profiles": {
+  "file": "nr_doe_mass_edu_chapter_70_district_profiles.xlsx",
+  "bytes": 3848346,
+  "sha256": "a0dc63bc9d515b28614c0ac5a0de70402a3e8a22dab1a4333e516808ad62df61",
+  "retrieved_utc": "2026-12-08T03:44:55Z"
+ },
+ "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr": {
+  "file": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx",
+  "bytes": 4597493,
+  "sha256": "9fdc7d0a6131c82a400509f336f2ac88539e05b2dde1b019232757e668bc2e6f",
+  "retrieved_utc": "2026-12-08T03:44:58Z"
+ },
+ "nr_doe_mass_edu_inter_district_school_choice_receiving_d": {
+  "file": "nr_doe_mass_edu_inter_district_school_choice_receiving_d.xlsx",
+  "bytes": 37267,
+  "sha256": "b78994813be20af760beb67b75170e9d7139d3adea0789f8558f38c522da915c",
+  "retrieved_utc": "2026-12-08T03:44:59Z"
+ },
+ "nr_budget_harriscount_fy2027_adopted_budget_volume_i": {
+  "file": "nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx",
+  "bytes": 81471,
+  "sha256": "cff5572f421251cfd5cd0dcb23a2c2864c3ea5bd36611ee3c8f5565964a61816",
+  "retrieved_utc": "2026-12-08T03:45:00Z"
+ },
+ "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables": {
+  "file": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx",
+  "bytes": 87564,
+  "sha256": "a2ca9d921a1d250a5e380e67b4c916943d6e4704d2f05b70a4a71eded0e2372d",
+  "retrieved_utc": "2026-12-08T03:45:01Z"
+ },
+ "nr_ofm_wa_gov_annexation_detail": {
+  "file": "nr_ofm_wa_gov_annexation_detail.xlsx",
+  "bytes": 850697,
+  "sha256": "2bdd1e00c70ffea28b89e13cced8cdb42e3408d00c405eba795b901d88098a68",
+  "retrieved_utc": "2026-12-08T03:45:03Z"
+ },
+ "nr_edr_state_fl_us_communications_services_tax_distribution": {
+  "file": "nr_edr_state_fl_us_communications_services_tax_distribution.xlsx",
+  "bytes": 54204,
+  "sha256": "f65e83749834c6bf28f389cca1025ef9ed46e299ea55548a1df88fd63180d2a3",
+  "retrieved_utc": "2026-12-08T03:45:04Z"
+ },
+ "nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro": {
+  "file": "nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro.xlsx",
+  "bytes": 43463,
+  "sha256": "ab428744ea459ca5d5ef717277621e51999a88682cefd01b1344023241036a1c",
+  "retrieved_utc": "2026-12-08T03:45:05Z"
+ },
+ "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27": {
+  "file": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx",
+  "bytes": 54972,
+  "sha256": "eb86955580d5c017b980b8eb715e72c4a78fcea4473698d4dde1daf5399ca60d",
+  "retrieved_utc": "2026-12-08T03:45:06Z"
+ },
+ "nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent": {
+  "file": "nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent.xlsx",
+  "bytes": 15250,
+  "sha256": "d91b8450fe4c364b64447f1a0d055c64c388a97b78fdd3c5b08d4a854b76643d",
+  "retrieved_utc": "2026-12-08T03:45:07Z"
+ },
+ "nr_dor_ms_gov_county_and_city_millage_rates_2012_2025": {
+  "file": "nr_dor_ms_gov_county_and_city_millage_rates_2012_2025.xlsx",
+  "bytes": 80975,
+  "sha256": "155549bd239a669dd1e74a124c6bb1762b80a261bebdcfa20b7f65313d4d5e38",
+  "retrieved_utc": "2026-12-08T03:45:09Z"
+ },
+ "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax": {
+  "file": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx",
+  "bytes": 14294,
+  "sha256": "a71fc2b52003b2a5c8facbe314908458762946e45245ab4d0864cdbffd8ce850",
+  "retrieved_utc": "2026-12-08T03:45:10Z"
+ },
+ "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el": {
+  "file": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv",
+  "bytes": 22917365,
+  "sha256": "aabf4a7563444c2f92e0d36d50622db11f132cfa04f1825e03546f2bc8f3d8e1",
+  "retrieved_utc": "2026-12-08T03:45:37Z"
+ },
+ "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026": {
+  "file": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv",
+  "bytes": 6397140,
+  "sha256": "47a1e8e6c034fedc303d2b1f80f2386bba101eaa826b0bbf45c875ced973deff",
+  "retrieved_utc": "2026-12-08T03:45:52Z"
+ },
+ "nr_mcassessor_maricop_2026_august_state_abstract": {
+  "file": "nr_mcassessor_maricop_2026_august_state_abstract.xlsx",
+  "bytes": 4154617,
+  "sha256": "2dde6570127f5aeb4bc16a03c608db3c354daa95d9fd253a677063e08e66fd4a",
+  "retrieved_utc": "2026-12-08T03:45:55Z"
+ },
+ "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data": {
+  "file": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx",
+  "bytes": 2766926,
+  "sha256": "cecb1a7ab58dcef2ab468ecb11d5ae6ba06b8e1b2ac5e05182b7b58769b8d096",
+  "retrieved_utc": "2026-12-08T03:45:57Z"
+ },
+ "nr_tarrantcountytx_go_fy26_raw_format_budget": {
+  "file": "nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx",
+  "bytes": 506478,
+  "sha256": "7d0b7dab923d84e415cbd17ff826d6b50895fbebba9b7366999c0caf714754d4",
+  "retrieved_utc": "2026-12-08T03:45:58Z"
+ },
+ "nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year": {
+  "file": "nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year.xlsx",
+  "bytes": 138673,
+  "sha256": "a295212b83c99e9a3dca5531f1a03f3c84c88c60246cbece2260a12a30620356",
+  "retrieved_utc": "2026-12-08T03:46:00Z"
+ },
+ "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2": {
+  "file": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx",
+  "bytes": 143548,
+  "sha256": "e676c302094fc257ffb7e2aff8cbedd2e09893d75d0f8db9a7b12f4e219fd446",
+  "retrieved_utc": "2026-12-08T03:46:01Z"
+ },
+ "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship": {
+  "file": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx",
+  "bytes": 85529,
+  "sha256": "c87343a8f40a43f3bc88557d940ccbc911791ad0c6b9a3ae6a91de63e0473c6e",
+  "retrieved_utc": "2026-12-08T03:46:02Z"
+ },
+ "nr_files_hawaii_gov_visitor_highlights_october_2026": {
+  "file": "nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx",
+  "bytes": 240212,
+  "sha256": "71cd0bec1a9a6312fddda47b20b2c21abb78967d764e14918dd90606b65a2a7c",
+  "retrieved_utc": "2026-12-08T03:46:03Z"
+ },
+ "nr_sos_ks_gov_january_2026_voter_registration_by_count": {
+  "file": "nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx",
+  "bytes": 95452,
+  "sha256": "093ae37f8ed83d99c15ff9eedf6884bd29de0a100bebb7c377a3cced1dbecb7b",
+  "retrieved_utc": "2026-12-08T03:46:04Z"
+ },
+ "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut": {
+  "file": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx",
+  "bytes": 1723187,
+  "sha256": "1da25f248a026ee879eea358924793451755a2661484eeafe291443d8fc6faa8",
+  "retrieved_utc": "2026-12-08T03:46:06Z"
+ },
+ "nr_elections_virginia_polling_places_2026_november_general": {
+  "file": "nr_elections_virginia_polling_places_2026_november_general.xlsx",
+  "bytes": 142243,
+  "sha256": "77d60a8ab4cdfe4538b821100c1415280e9258ac2ac3549da997e288ee4b208e",
+  "retrieved_utc": "2026-12-08T03:46:07Z"
+ },
+ "nr_sos_alabama_gov_2018_general_election_totals_by_race": {
+  "file": "nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx",
+  "bytes": 14982,
+  "sha256": "b0755f12f19830ba2a12cac1bb7d37b00b0d56386732673a17f014ccb3d09af5",
+  "retrieved_utc": "2026-12-08T03:46:08Z"
+ },
+ "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra": {
+  "file": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx",
+  "bytes": 37485,
+  "sha256": "76d33ed0fa014e4a158408ec80ee9fdce159699e73325475abe3a5a9d3e89e51",
+  "retrieved_utc": "2026-12-08T03:46:09Z"
+ },
+ "nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat": {
+  "file": "nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat.xlsx",
+  "bytes": 13146645,
+  "sha256": "c6532d3c119648618a981044888f7fb0fc514f4167bd04f6b362881e47bcf85f",
+  "retrieved_utc": "2026-12-08T03:46:39Z"
+ },
+ "nr_wsdot_wa_gov_state_highway_vmt_2025": {
+  "file": "nr_wsdot_wa_gov_state_highway_vmt_2025.xlsx",
+  "bytes": 1144313,
+  "sha256": "f5e3e3341cc930a2af2388bd8a7b55bb20abb4d6e2b8c67cffa9f2eb46d6f69c",
+  "retrieved_utc": "2026-12-08T03:46:49Z"
+ },
+ "nr_wsdot_wa_gov_public_roadway_vmt": {
+  "file": "nr_wsdot_wa_gov_public_roadway_vmt.xlsx",
+  "bytes": 119248,
+  "sha256": "c7de945037c047cf951f17e65f08623131099fcd4d2cd6e0964df7cbe623a551",
+  "retrieved_utc": "2026-12-08T03:46:51Z"
+ },
+ "nr_oregon_gov_state_highway_vmt_by_county": {
+  "file": "nr_oregon_gov_state_highway_vmt_by_county.xlsx",
+  "bytes": 35375,
+  "sha256": "07e2af76a70ac347f42e5921992dcf70533ecdc8c2c7316f6784eee5db32cafa",
+  "retrieved_utc": "2026-12-08T03:46:52Z"
+ },
+ "nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025": {
+  "file": "nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025.xlsx",
+  "bytes": 1925231,
+  "sha256": "b0a0941effe7c3c4b1eac95aff1452365f7d25d19acbbcd61a4c8bd2982f7ee7",
+  "retrieved_utc": "2026-12-08T03:47:00Z"
+ },
+ "nr_transportation_ky_county_road_mileage_report": {
+  "file": "nr_transportation_ky_county_road_mileage_report.xlsx",
+  "bytes": 21870,
+  "sha256": "9327ffb74a939ebaa3564c72094dc74aa5ecc9d0165d13ec34b87c54908fc364",
+  "retrieved_utc": "2026-12-08T03:47:02Z"
+ },
+ "nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi": {
+  "file": "nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi.xlsx",
+  "bytes": 47870,
+  "sha256": "c6e0a1a62aaa6132d9587884136dfb852fa4c1d6511076964c7b33d381deec01",
+  "retrieved_utc": "2026-12-08T03:47:03Z"
+ },
+ "nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022": {
+  "file": "nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022.xlsx",
+  "bytes": 8941,
+  "sha256": "dac07db94a17e8dda62f2903f5228b30aa91e5bea13e3040842a1521546a13b4",
+  "retrieved_utc": "2026-12-08T03:47:04Z"
+ },
+ "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20": {
+  "file": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx",
+  "bytes": 52653,
+  "sha256": "b21177269c97df1392b209c638789053a8a948d71f298f832681195e9c8e8222",
+  "retrieved_utc": "2026-12-08T03:47:06Z"
+ },
+ "nr_fdotblob_core_wind_federal_aid_road_report": {
+  "file": "nr_fdotblob_core_wind_federal_aid_road_report.xlsx",
+  "bytes": 2763048,
+  "sha256": "50fb6ccfc2b94e634751d54b89e7f136480170692faf062473b6cde40257ace2",
+  "retrieved_utc": "2026-12-08T03:47:10Z"
+ },
+ "nr_fdotblob_core_wind_public_road_mileage_summary_since_1991": {
+  "file": "nr_fdotblob_core_wind_public_road_mileage_summary_since_1991.xlsx",
+  "bytes": 588400,
+  "sha256": "88e9fab19ef2089395cf0d430312fd692aa549adc1b3388937dc2824072a8831",
+  "retrieved_utc": "2026-12-08T03:47:14Z"
+ },
+ "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27": {
+  "file": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx",
+  "bytes": 19970,
+  "sha256": "a8adca1343309ef1f2fd482f9eb5fcfb909e202b9164e7530ab8dc89ae0e7bea",
+  "retrieved_utc": "2026-12-08T03:47:15Z"
+ },
+ "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2": {
+  "file": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx",
+  "bytes": 47342,
+  "sha256": "525515b0a2ed58d21c756ab89776a738a41d910f44a1de5f443d67f92eb9274a",
+  "retrieved_utc": "2026-12-08T03:47:17Z"
+ },
+ "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax": {
+  "file": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx",
+  "bytes": 20063,
+  "sha256": "9a9b230c3232bd6e4ff9196b52dabe204c66cb48aed3887cc555003fba8f5087",
+  "retrieved_utc": "2026-12-08T03:47:18Z"
+ },
+ "nr_schools_utah_gov_average_daily_membership_adm_school_year": {
+  "file": "nr_schools_utah_gov_average_daily_membership_adm_school_year.xlsx",
+  "bytes": 42520,
+  "sha256": "9b8f7f86a1b498adfe02fdc8a604d3062854a364556601a9e0f9f69f7c3b21d7",
+  "retrieved_utc": "2026-12-08T03:47:19Z"
+ },
+ "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023": {
+  "file": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx",
+  "bytes": 35951,
+  "sha256": "f8d12206ae6e0133313ecd8ddb87ccde4a91caecfc2a33146b0bb295e36790d6",
+  "retrieved_utc": "2026-12-08T03:47:20Z"
+ },
+ "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2": {
+  "file": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx",
+  "bytes": 234056,
+  "sha256": "54538a1d6adb1d962025f8c8ca486640faf243fc038e83d2988aa67483e519a7",
+  "retrieved_utc": "2026-12-08T03:47:21Z"
+ },
+ "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025": {
+  "file": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx",
+  "bytes": 262426,
+  "sha256": "4576d2b5ff830334277c742cdc087f0e3e79986392e03131acfe4bb6508f2697",
+  "retrieved_utc": "2026-12-08T03:47:24Z"
+ },
+ "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016": {
+  "file": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx",
+  "bytes": 147341,
+  "sha256": "401930d5ba7f919694cf1da87f2d820349dea888aa2c5125212b468afc5ab5ec",
+  "retrieved_utc": "2026-12-08T03:47:28Z"
+ },
+ "nr_data_delaware_gov_statewide_central_contract_spend": {
+  "file": "nr_data_delaware_gov_statewide_central_contract_spend.csv",
+  "bytes": 2713699,
+  "sha256": "fc3e318e01cb697adc15156a9d3cd73b19d7957008cce2e476bdccab050b2a99",
+  "retrieved_utc": "2026-12-08T03:47:30Z"
+ },
+ "nr_data_nj_gov_yourmoney_agency_revenue": {
+  "file": "nr_data_nj_gov_yourmoney_agency_revenue.csv",
+  "bytes": 13135539,
+  "sha256": "fedb241d91bad72aac55680883833288038bce0412af07451fffef39facc9995",
+  "retrieved_utc": "2026-12-08T03:47:34Z"
+ },
+ "nr_data_nj_gov_yourmoney_combined_expenditures": {
+  "file": "nr_data_nj_gov_yourmoney_combined_expenditures.csv",
+  "bytes": 1128101,
+  "sha256": "1dbb382bf394cc458bb6900a8201352b04216a78f9288b1b99c29acf1652e763",
+  "retrieved_utc": "2026-12-08T03:47:36Z"
+ },
+ "nr_data_mo_gov_missouri_monthly_unemployment_claims_by": {
+  "file": "nr_data_mo_gov_missouri_monthly_unemployment_claims_by.csv",
+  "bytes": 18651,
+  "sha256": "ed129db12c17063a8777abf2b91c87fcc26fb29131ae3998ec2d2348058b8135",
+  "retrieved_utc": "2026-12-08T03:47:37Z"
+ },
+ "nr_data_mo_gov_licensee_excise_tax_reported": {
+  "file": "nr_data_mo_gov_licensee_excise_tax_reported.csv",
+  "bytes": 2493016,
+  "sha256": "9851f13b3ac40960808076cd993921a803d364f9c3396ce7d771b571eec36512",
+  "retrieved_utc": "2026-12-08T03:47:54Z"
+ },
+ "nr_data_cambridgema_g_budget_salaries": {
+  "file": "nr_data_cambridgema_g_budget_salaries.csv",
+  "bytes": 2942483,
+  "sha256": "53422cd706817b2940a600a2e36344aecd24c9c57b4062a4f76e1ad874a5ba61",
+  "retrieved_utc": "2026-12-08T03:47:59Z"
+ },
+ "nr_data_cambridgema_g_housing_median_sales_prices": {
+  "file": "nr_data_cambridgema_g_housing_median_sales_prices.csv",
+  "bytes": 1204,
+  "sha256": "73fe39af96c09c9f4de7bb49d4cb78351cfc47ab45df3218fb7f572ec322f1dd",
+  "retrieved_utc": "2026-12-08T03:48:00Z"
+ },
+ "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure": {
+  "file": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure.csv",
+  "bytes": 3998327,
+  "sha256": "d19a1db807326a5ca8e44d7f7a7b9cf6000b1e1cab12ececc257b147b9178fb8",
+  "retrieved_utc": "2026-12-08T03:48:02Z"
+ },
+ "nr_data_somervillema_bicycle_pedestrian_counts": {
+  "file": "nr_data_somervillema_bicycle_pedestrian_counts.csv",
+  "bytes": 155657,
+  "sha256": "d7c13ca5b3d1b969842f07be6fa239c0e4929a70fbf0eb6f7ed0dfc30514238c",
+  "retrieved_utc": "2026-12-08T03:48:24Z"
+ },
+ "nr_data_princegeorges_county_foreclosures": {
+  "file": "nr_data_princegeorges_county_foreclosures.csv",
+  "bytes": 10121596,
+  "sha256": "cef4a3e9051511c3ce990a619db51e2f1146487e3a9495d8e6e5400517b8f997",
+  "retrieved_utc": "2026-12-08T03:48:38Z"
+ },
+ "nr_data_kcmo_org_population_by_neighborhood": {
+  "file": "nr_data_kcmo_org_population_by_neighborhood.csv",
+  "bytes": 5823,
+  "sha256": "d7716677156440f6ec330148f25ee49dfa502bb11567f2d48be1d3c2659582cc",
+  "retrieved_utc": "2026-12-08T03:48:39Z"
+ },
+ "nr_data_nola_gov_municipal_building_energy_use": {
+  "file": "nr_data_nola_gov_municipal_building_energy_use.csv",
+  "bytes": 7309662,
+  "sha256": "bf3db5567232fd190600462d4bda4329f68fa0ed57315ac2b1fd8556e05caa66",
+  "retrieved_utc": "2026-12-08T03:48:59Z"
+ },
+ "nr_data_nola_gov_housing_and_urban_development_hud_grants": {
+  "file": "nr_data_nola_gov_housing_and_urban_development_hud_grants.csv",
+  "bytes": 34077,
+  "sha256": "e704fc500ced4626acef03b9ab4e41f1f39039ff72d4d969a06f4e25ba378c39",
+  "retrieved_utc": "2026-12-08T03:49:00Z"
+ },
+ "nr_data_honolulu_gov_adopted_fy25_budget": {
+  "file": "nr_data_honolulu_gov_adopted_fy25_budget.csv",
+  "bytes": 1971637,
+  "sha256": "95cfabc4de12e6638a036ad370ba7640164c4e88c6d840b2532067a1cf3e7b8b",
+  "retrieved_utc": "2026-12-08T03:49:03Z"
+ },
+ "nr_data_cityofgainesv_rts_ridership_by_route_by_month": {
+  "file": "nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv",
+  "bytes": 451116,
+  "sha256": "7744c8987a1cb145a9e6b710eefb4201b1741460d3ecc6db0a8346c2c5954147",
+  "retrieved_utc": "2026-12-08T03:49:05Z"
+ },
+ "nr_data_cityofgainesv_utility_consumption_city_facilities_prop": {
+  "file": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv",
+  "bytes": 16842241,
+  "sha256": "5450903d95e49e28eceedce5f92da0a1364b9d1ee9ae08576f9fb2d4e811fd58",
+  "retrieved_utc": "2026-12-08T03:49:25Z"
+ },
+ "nr_dallasopendata_com_operating_budget": {
+  "file": "nr_dallasopendata_com_operating_budget.csv",
+  "bytes": 205350,
+  "sha256": "4d600f53c34693dcea20654ee976189cc2ee7edf3a4ec006b1aa0757e2f0f0d1",
+  "retrieved_utc": "2026-12-08T03:49:27Z"
+ },
+ "nr_dallasopendata_com_revenue_budget": {
+  "file": "nr_dallasopendata_com_revenue_budget.csv",
+  "bytes": 114790,
+  "sha256": "3821babc3760f41ee8f16fa0afae494013ffbc9c310b037f4ea35ef39cef3967",
+  "retrieved_utc": "2026-12-08T03:49:30Z"
+ },
+ "nr_data_norfolk_gov_employee_demographics": {
+  "file": "nr_data_norfolk_gov_employee_demographics.csv",
+  "bytes": 622989,
+  "sha256": "f6f0b60d493d7334fda12053c99813d318bfa9516febd2247b5b731ceec46c59",
+  "retrieved_utc": "2026-12-08T03:49:33Z"
+ },
+ "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts": {
+  "file": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv",
+  "bytes": 2018374,
+  "sha256": "dcf2d11340c2cb267134f883eb11e46409c2c5eaf6b1e4a14314221a9f1dc333",
+  "retrieved_utc": "2026-12-08T03:49:39Z"
+ },
+ "nr_datacatalog_cookco_procurement_awarded_contracts_amendments": {
+  "file": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv",
+  "bytes": 2261611,
+  "sha256": "5c1104d5f7f501bbb030357dadc429e9e0653c72fa53cbbf8569418a98116901",
+  "retrieved_utc": "2026-12-08T03:49:43Z"
+ },
+ "nr_datacatalog_cookco_procurement_bid_tabulations": {
+  "file": "nr_datacatalog_cookco_procurement_bid_tabulations.csv",
+  "bytes": 1201855,
+  "sha256": "6a4d7d1b7c0cbd49b6a65b486c9d5e525558597c8529c9f2ded2a75b905e0723",
+  "retrieved_utc": "2026-12-08T03:49:46Z"
+ },
+ "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog": {
+  "file": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv",
+  "bytes": 61880,
+  "sha256": "266383b1710c353c91f94973717cef9dd990f2b948cf31422fe65654b7778c00",
+  "retrieved_utc": "2026-12-08T03:49:47Z"
+ },
+ "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s": {
+  "file": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv",
+  "bytes": 71317,
+  "sha256": "5c1dd4ace69ff9a04a91bdc6ec82697c4f102ec9a0b781b0a4fec984a064aacf",
+  "retrieved_utc": "2026-12-08T03:49:48Z"
+ },
+ "nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun": {
+  "file": "nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun.csv",
+  "bytes": 3195389,
+  "sha256": "d4099f940cad22bf816dd9ff104af637776d79f68a32e82238666257f13980a1",
+  "retrieved_utc": "2026-12-08T03:49:52Z"
+ },
+ "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule": {
+  "file": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv",
+  "bytes": 76214,
+  "sha256": "e85e1ac600d6cf599b16fa4aad60a2dff2d7ba17bc281f8bcea10940bb731a80",
+  "retrieved_utc": "2026-12-08T03:49:54Z"
+ },
+ "nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate": {
+  "file": "nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate.csv",
+  "bytes": 811694,
+  "sha256": "ea1212a109385218fe9a22d78a248ac2291d2495cfdda0a99019fb1e1dc9d945",
+  "retrieved_utc": "2026-12-08T03:49:56Z"
+ },
+ "nr_data_bloomington_i_animal_care_and_control_division_annual": {
+  "file": "nr_data_bloomington_i_animal_care_and_control_division_annual.csv",
+  "bytes": 2101,
+  "sha256": "5c8e8526e54b38ed7eba73c3bbf47356c9c62097541fd1d08d20a5e3fc379426",
+  "retrieved_utc": "2026-12-08T03:49:57Z"
+ },
+ "nr_data_bloomington_i_transit_ridership": {
+  "file": "nr_data_bloomington_i_transit_ridership.csv",
+  "bytes": 2097996,
+  "sha256": "e011bad26118886fb4e213e61838b2d01b7aab7060f8eaf96af78331fac54519",
+  "retrieved_utc": "2026-12-08T03:50:11Z"
+ },
+ "nr_data_bloomington_i_annual_compensation": {
+  "file": "nr_data_bloomington_i_annual_compensation.csv",
+  "bytes": 2710320,
+  "sha256": "aa3770e5db39b760d8721649ffe511db781e30cd53810dfe39c1913cbc965127",
+  "retrieved_utc": "2026-12-08T03:50:16Z"
+ },
+ "nr_data_mesaaz_gov_light_rail_ridership": {
+  "file": "nr_data_mesaaz_gov_light_rail_ridership.csv",
+  "bytes": 75857,
+  "sha256": "6de959106c1da6477c96b4e1cc387368ef6e009695cddb84a041f82f694a35c9",
+  "retrieved_utc": "2026-12-08T03:50:17Z"
+ },
+ "nr_data_richmondgov_c_city_budget_general_fund": {
+  "file": "nr_data_richmondgov_c_city_budget_general_fund.csv",
+  "bytes": 13603027,
+  "sha256": "b80ab60d822a963eb489decfd02993f83165b1324da1420b3714535872c20dcb",
+  "retrieved_utc": "2026-12-08T03:50:23Z"
+ },
+ "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga": {
+  "file": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv",
+  "bytes": 1617003,
+  "sha256": "cf1f38c4d8ec394121488e42d44355846b7fc9195128a71ab2860d0a157a5e93",
+  "retrieved_utc": "2026-12-08T03:50:25Z"
+ },
+ "nr_data_illinois_gov_illinois_criminal_justice_information_au": {
+  "file": "nr_data_illinois_gov_illinois_criminal_justice_information_au.csv",
+  "bytes": 1018926,
+  "sha256": "55d8e2e6e2aeaa95b6dacab4e347bffb855d252fc804a16c895e2e781620c78c",
+  "retrieved_utc": "2026-12-08T03:50:27Z"
+ },
+ "nr_data_lacity_org_ladot_traffic_counts_summary": {
+  "file": "nr_data_lacity_org_ladot_traffic_counts_summary.csv",
+  "bytes": 429618,
+  "sha256": "496c2fcad3460b9821f557e6f0cbf28e5b38a7f6e999da90f56d4d4a0acfc764",
+  "retrieved_utc": "2026-12-08T03:50:29Z"
+ },
+ "nr_data_lacity_org_lahd_affordable_housing_projects_list_20": {
+  "file": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv",
+  "bytes": 265749,
+  "sha256": "c141b93387dd4926d08312bcc8131f287b6b08823918456801adf6f78b0cd623",
+  "retrieved_utc": "2026-12-08T03:50:31Z"
+ },
+ "nr_data_austintexas_g_affordable_housing_inventory": {
+  "file": "nr_data_austintexas_g_affordable_housing_inventory.csv",
+  "bytes": 1031066,
+  "sha256": "2d489ea5ddebce446d651715a9c1a75306f496d474e97f9eed742c9b49ef9ded",
+  "retrieved_utc": "2026-12-08T03:50:33Z"
+ },
+ "nr_data_austintexas_g_contracts": {
+  "file": "nr_data_austintexas_g_contracts.csv",
+  "bytes": 219120,
+  "sha256": "2eb4587ab776daa1e88750471ee4077f70eefe160a7fbc9c4e6fd45b93a926dc",
+  "retrieved_utc": "2026-12-08T03:50:35Z"
+ },
+ "nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d": {
+  "file": "nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d.csv",
+  "bytes": 341162,
+  "sha256": "563771c6a72bb187c075eb05278426749826bca16e03effcbc84abdf1e06be75",
+  "retrieved_utc": "2026-12-08T03:50:38Z"
+ },
+ "nr_data_texas_gov_superintendent_salary_reports_by_distric": {
+  "file": "nr_data_texas_gov_superintendent_salary_reports_by_distric.csv",
+  "bytes": 129394,
+  "sha256": "12c6066dd57cf6defb879ae46056fbd8398573b89301aae02ef43bcd682bb0c3",
+  "retrieved_utc": "2026-12-08T03:50:39Z"
+ },
+ "nr_data_texas_gov_tca_all_approved_grants_fy25": {
+  "file": "nr_data_texas_gov_tca_all_approved_grants_fy25.csv",
+  "bytes": 380688,
+  "sha256": "e20c41b8555a860cf5323ab63053914bd35ea992e121b4d5ea54848f76f5458f",
+  "retrieved_utc": "2026-12-08T03:50:41Z"
+ },
+ "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data": {
+  "file": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv",
+  "bytes": 204864,
+  "sha256": "7cc9d5e77f8a6ac31a830714ef1ecf93a56f20a76b185117cd9553e1ea5737e0",
+  "retrieved_utc": "2026-12-08T03:50:43Z"
+ },
+ "nr_data_colorado_gov_unemployment_estimates_in_colorado": {
+  "file": "nr_data_colorado_gov_unemployment_estimates_in_colorado.csv",
+  "bytes": 5480354,
+  "sha256": "345d55e5151fca33fdc14361944e59eb15fafb7b89b18588cd546db966799fbe",
+  "retrieved_utc": "2026-12-08T03:50:54Z"
+ },
+ "nr_data_colorado_gov_motor_vehicle_sales_in_colorado": {
+  "file": "nr_data_colorado_gov_motor_vehicle_sales_in_colorado.csv",
+  "bytes": 12445,
+  "sha256": "ca5a6dcab5f8c1b55947fb8b70f102f31550b900094506f3f472a4614d55220b",
+  "retrieved_utc": "2026-12-08T03:50:55Z"
+ },
+ "nr_data_vermont_gov_executed_contracts_for_service": {
+  "file": "nr_data_vermont_gov_executed_contracts_for_service.csv",
+  "bytes": 1086727,
+  "sha256": "60f076dc1dfb6a5ee80281dcca7f11960bf1f25c0df9c497509f2db355cdb6bc",
+  "retrieved_utc": "2026-12-08T03:50:57Z"
+ },
+ "nr_data_kingcounty_go_2011_general_election_results_by_precinc": {
+  "file": "nr_data_kingcounty_go_2011_general_election_results_by_precinc.csv",
+  "bytes": 38263480,
+  "sha256": "8d75a1e2a3c6fc6fa7e021af855f1d42483170325aa51beee47f22dd0cad370e",
+  "retrieved_utc": "2026-12-08T03:51:53Z"
+ },
+ "nr_data_montgomerycou_contracts": {
+  "file": "nr_data_montgomerycou_contracts.csv",
+  "bytes": 907770,
+  "sha256": "ea7b50c4e3012952d4ded431f2469e29e590c9dfd680c81f8d0c7f5423e25a63",
+  "retrieved_utc": "2026-12-08T03:51:55Z"
+ },
+ "nr_data_montgomerycou_employee_salaries_2020": {
+  "file": "nr_data_montgomerycou_employee_salaries_2020.csv",
+  "bytes": 807896,
+  "sha256": "bf1215a858eea4f7778fa4cb9264e4bee31c9b1cf3fcb20c4f3155ef7a49b5bf",
+  "retrieved_utc": "2026-12-08T03:51:58Z"
+ },
+ "nr_data_montgomerycou_commercial_permits": {
+  "file": "nr_data_montgomerycou_commercial_permits.csv",
+  "bytes": 6387372,
+  "sha256": "d8d86c79c26b3c1e068bdd2c59adfcc04dcbcfde73e54e8efb7bfe89d36ea50b",
+  "retrieved_utc": "2026-12-08T03:52:20Z"
+ },
+ "nr_data_brla_gov_city_parish_employee_annual_salaries": {
+  "file": "nr_data_brla_gov_city_parish_employee_annual_salaries.csv",
+  "bytes": 10853378,
+  "sha256": "2507d08f89806b2ef5e13dbea082a772f1dd065facc68344e06957e4c3f57d40",
+  "retrieved_utc": "2026-12-08T03:52:33Z"
+ },
+ "nr_data_providenceri_total_municipal_electricity_use_fy2010_f": {
+  "file": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv",
+  "bytes": 67765,
+  "sha256": "44112152f59ce83b3f6c10c81c5c6c1de6894709a3ad28c4607074019807ac9e",
+  "retrieved_utc": "2026-12-08T03:52:35Z"
+ },
+ "nr_data_providenceri_fy23_proposed_budget": {
+  "file": "nr_data_providenceri_fy23_proposed_budget.csv",
+  "bytes": 233332,
+  "sha256": "a92efe792c2f96e30597e458c16dca40564b52e86d8feed0ee27f031d82fd7ec",
+  "retrieved_utc": "2026-12-08T03:52:36Z"
+ },
+ "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20": {
+  "file": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv",
+  "bytes": 6875085,
+  "sha256": "c79bd940d90d8a5d9933ad5d6f327b79fe6b48ffbefeefc2f688c2457e5ba1d1",
+  "retrieved_utc": "2026-12-08T03:52:49Z"
+ },
+ "nr_data_nj_gov_traffic_counts_data": {
+  "file": "nr_data_nj_gov_traffic_counts_data.csv",
+  "bytes": 3956215,
+  "sha256": "e66260085595dbbcded15198affb51fc0d49a9e802b87530b12aec1c9c97016c",
+  "retrieved_utc": "2026-12-08T03:52:59Z"
+ },
+ "nr_data_kcmo_org_kansas_city_crime_nibrs_summary": {
+  "file": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv",
+  "bytes": 7440,
+  "sha256": "f1e1adb9c6a9c759664c09d56779d59e3edac76acf27d9338860790c47f8275a",
+  "retrieved_utc": "2026-12-08T03:53:08Z"
+ },
+ "nr_data_illinois_gov_state_employee_pay": {
+  "file": "nr_data_illinois_gov_state_employee_pay.csv",
+  "bytes": 9638036,
+  "sha256": "855170823d14cda79fdfba0dc7f5f734a526d5d0702252ee24d6b3ea329a967f",
+  "retrieved_utc": "2026-12-08T03:53:20Z"
+ },
+ "nr_data_illinois_gov_mortality_data_2008_to_2020": {
+  "file": "nr_data_illinois_gov_mortality_data_2008_to_2020.csv",
+  "bytes": 14095125,
+  "sha256": "4bb7c2804ab7c3d67048fe86f8e76896bf58db7a6c0dc603f0a92a8e5b27dbd3",
+  "retrieved_utc": "2026-12-08T03:53:38Z"
+ },
+ "nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a": {
+  "file": "nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a.csv",
+  "bytes": 40452,
+  "sha256": "e50d14cb7a7cede082a453565959ad3e518bf879b622a07ebf65687d5915857a",
+  "retrieved_utc": "2026-12-08T03:53:39Z"
+ },
+ "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum": {
+  "file": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv",
+  "bytes": 10843,
+  "sha256": "47185977dfbbc51ba294fb5e10c486494bd02b6b92c9c13f2c7ed5e4e9e56a33",
+  "retrieved_utc": "2026-12-08T03:53:40Z"
+ },
+ "nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod": {
+  "file": "nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod.csv",
+  "bytes": 2779,
+  "sha256": "e40c9113d017d6d2461eacb55db94aa0926a8db5025bf276b97a4c8dc87c527e",
+  "retrieved_utc": "2026-12-08T03:53:50Z"
+ },
+ "nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums": {
+  "file": "nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums.xlsx",
+  "bytes": 506101,
+  "sha256": "86516d027c00e68aecb6c855019a560e72a68248f3e5564a1936f3a5874a91c5",
+  "retrieved_utc": "2026-12-08T03:53:51Z"
+ },
+ "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s": {
+  "file": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx",
+  "bytes": 48224,
+  "sha256": "a8e3aa6fd64e1b628b44b409fd238280165ea63bf01a795589530c9013c5e5f0",
+  "retrieved_utc": "2026-12-08T03:53:52Z"
+ },
+ "nr_doh_wa_gov_historical_school_immunization_data_for": {
+  "file": "nr_doh_wa_gov_historical_school_immunization_data_for.xlsx",
+  "bytes": 199276,
+  "sha256": "6510e4d5ec5e5a87fe999a5ca01a7ff1dc52e76ac1ea8fb0306ebd25ced81abd",
+  "retrieved_utc": "2026-12-08T03:53:53Z"
+ },
+ "nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi": {
+  "file": "nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi.xlsx",
+  "bytes": 51513,
+  "sha256": "4b704afa18a1a361840f60dcda7a39d7bac56b4b98e411ac79f2381fa64d2c52",
+  "retrieved_utc": "2026-12-08T03:53:54Z"
+ },
+ "nr_doh_wa_gov_hospital_financial_ratios": {
+  "file": "nr_doh_wa_gov_hospital_financial_ratios.xlsx",
+  "bytes": 1110329,
+  "sha256": "662ed744933881d14111538279637003144dec7fad42abb835c9bc66760c72ad",
+  "retrieved_utc": "2026-12-08T03:53:56Z"
+ },
+ "nr_health_state_mn_us_kindergarten_immunization_district_level": {
+  "file": "nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx",
+  "bytes": 104364,
+  "sha256": "02c9a6b6777a81225f551d509595d5c577a39eb19139d1166ff000ffd95ce055",
+  "retrieved_utc": "2026-12-08T03:53:57Z"
+ },
+ "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by": {
+  "file": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx",
+  "bytes": 94679,
+  "sha256": "9143bac4518b4b585408b2c19bd5c7d9a2c67f24983f2f5cea8e4107d220f0e9",
+  "retrieved_utc": "2026-12-08T03:53:58Z"
+ },
+ "nr_pa_gov_school_immunization_survey_summary_by_co": {
+  "file": "nr_pa_gov_school_immunization_survey_summary_by_co.xlsx",
+  "bytes": 322328,
+  "sha256": "8ae337a142ce735bef5293dac8088895908980bf76c716d8b58d915d744e961d",
+  "retrieved_utc": "2026-12-08T03:54:00Z"
+ },
+ "nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a": {
+  "file": "nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a.xlsx",
+  "bytes": 65453,
+  "sha256": "96d021764ef9510e29a91f41a795079e8af9235e1be67beaa95a4d0efe819089",
+  "retrieved_utc": "2026-12-08T03:54:01Z"
+ },
+ "nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali": {
+  "file": "nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali.xlsx",
+  "bytes": 54790,
+  "sha256": "39efa3c725a4a23c69c9352946433c1113dc9fbb0f912cd03c8014f91b89757a",
+  "retrieved_utc": "2026-12-08T03:54:02Z"
+ },
+ "nr_cdfa_ca_gov_california_milk_production_by_county_201": {
+  "file": "nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx",
+  "bytes": 41708,
+  "sha256": "2e738a9587ced2a46d32921046f93991b55674d07683f729d6a3e9613c4aa20c",
+  "retrieved_utc": "2026-12-08T03:54:04Z"
+ },
+ "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015": {
+  "file": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx",
+  "bytes": 80558,
+  "sha256": "c5d7a310447282be95b8195eaf79f89b3bd197ba5c74ff50250a37795b4e6e32",
+  "retrieved_utc": "2026-12-08T03:54:05Z"
+ },
+ "nr_twdb_texas_gov_historical_water_use_and_demand_projecti": {
+  "file": "nr_twdb_texas_gov_historical_water_use_and_demand_projecti.xlsx",
+  "bytes": 2389655,
+  "sha256": "6c56c5759a2ada562a7777dd296cc6185817ddd778c1fe74cfa64c37d0aae128",
+  "retrieved_utc": "2026-12-08T03:54:09Z"
+ },
+ "nr_pub_azdhs_gov_infant_deaths_by_county_of_residence_202": {
+  "file": "nr_pub_azdhs_gov_infant_deaths_by_county_of_residence_202.xlsx",
+  "bytes": 14520,
+  "sha256": "93a3ef476c208c42c69d9026c2c0f3ab469ac37f71a6777084720c2d4f676031",
+  "retrieved_utc": "2026-12-08T03:54:10Z"
+ },
+ "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside": {
+  "file": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx",
+  "bytes": 14370,
+  "sha256": "821e4e2ea08296f3514af594758fb27ee5df192e62dc2e94401e20a090aa91ee",
+  "retrieved_utc": "2026-12-08T03:54:11Z"
+ },
+ "nr_oregon_gov_oregon_resident_births_by_county_and_zip": {
+  "file": "nr_oregon_gov_oregon_resident_births_by_county_and_zip.xlsx",
+  "bytes": 178598,
+  "sha256": "747d959651f226a29f31992428f1a8243dd676733c04127178e40c1aaad8e02a",
+  "retrieved_utc": "2026-12-08T03:54:12Z"
+ },
+ "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20": {
+  "file": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx",
+  "bytes": 13293,
+  "sha256": "7d01c17ddef0a060551d825613c820b86fc5ac6644d4a1fdd3ba5d94719a62af",
+  "retrieved_utc": "2026-12-08T03:54:13Z"
+ },
+ "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn": {
+  "file": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx",
+  "bytes": 188915,
+  "sha256": "0f47225f87ca0f8143a426907f75ec6641b4b8c026b6683022e3f33faf171b4d",
+  "retrieved_utc": "2026-12-08T03:54:15Z"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule",
+ "answers": [
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#1",
+   "answer": "80",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = int((df['SALARY PLAN DESC'] == 'Executives').sum())"
+  },
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#2",
+   "answer": "889558.37",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = float(df[df['MAX_ANNUAL'] > 250000]['MAX_ANNUAL'].sum())"
+  },
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#3",
+   "answer": "319546.03",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = float(df[df['MAX_ANNUAL'] > 255000]['MAX_ANNUAL'].mean())"
+  },
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#4",
+   "answer": "47348.15",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = float(df[df['MAX_ANNUAL'] <= 10000]['MAX_ANNUAL'].sum())"
+  },
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#5",
+   "answer": "City Manager",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = str(df.loc[df['MAX_ANNUAL'].idxmax(), 'DESCRIPTION'])"
+  },
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#6",
+   "answer": "[\"City Manager\", \"Medical Director\", \"Director of Water and Sewers\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = df.nlargest(3, 'MAX_ANNUAL')['DESCRIPTION'].tolist()"
+  }
+ ]
+}

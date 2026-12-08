@@ -1,0 +1,42 @@
+{
+ "file": "nr_doe_mass_edu_chapter_70_district_profiles.xlsx",
+ "sheets": [
+  {
+   "name": "Summary",
+   "rows": 93,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "Codes",
+   "rows": 449,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "Chart",
+   "rows": 85,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "DataSFSF",
+   "rows": 452,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "DataC70",
+   "rows": 14848,
+   "cols": 53,
+   "shown_whole": false
+  },
+  {
+   "name": "DataNSS",
+   "rows": 454,
+   "cols": 87,
+   "shown_whole": false
+  }
+ ],
+ "chars": 229094
+}

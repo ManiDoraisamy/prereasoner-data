@@ -1,0 +1,66 @@
+{
+ "id": "nr_budget_harriscount_fy2027_adopted_budget_volume_i",
+ "file": "nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx",
+ "questions": [
+  {
+   "question": "how many other general fund group funds had an adopted fy2027 budget over 50 million?",
+   "sheet": "Other General Fund Group",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='Other General Fund Group', header=None)\nheader_idx = df[df.iloc[:, 2].astype(str).str.contains('Other General Fund Group Funds', na=False)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data.iloc[:, 1].astype(str).str.lower().str.contains('total', na=False)]\nvals = pd.to_numeric(data.iloc[:, 5], errors='coerce').dropna()\nresult = int((vals > 50000000).sum())",
+   "qid": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#1"
+  },
+  {
+   "question": "average fy27 adopted budget for probate courts in general fund",
+   "sheet": "General Fund",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2885698.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='General Fund', header=None)\nprobate = df[df.iloc[:, 2].astype(str).str.contains('Probate Court', na=False)]\nvals = pd.to_numeric(probate.iloc[:, 5], errors='coerce')\nresult = float(vals.mean())",
+   "qid": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#2"
+  },
+  {
+   "question": "What is the combined FY2027 adopted budget across all eight constable precincts in the General Fund?",
+   "sheet": "General Fund",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "369980153",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='General Fund', header=None)\nconstables = df[df.iloc[:, 2].astype(str).str.startswith('Constable, Pct')]\nvals = pd.to_numeric(constables.iloc[:, 5], errors='coerce')\nresult = int(vals.sum())",
+   "qid": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#3"
+  },
+  {
+   "question": "What is the total FY2027 adopted budget allocated to District Attorney forfeited asset funds?",
+   "sheet": "Forfeited Asset Funds",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7332908",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='Forfeited Asset Funds', header=None)\nheader_idx = df[df.iloc[:, 4].astype(str).str.strip() == 'Department'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\nda_rows = data[data.iloc[:, 4].astype(str).str.strip() == 'District Attorney']\nresult = int(pd.to_numeric(da_rows.iloc[:, 7], errors='coerce').sum())",
+   "qid": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#4"
+  },
+  {
+   "question": "Which three funds in the other general fund group have the highest adopted budgets for fiscal year 2027?",
+   "sheet": "Other General Fund Group",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Mobility Fund\", \"Public Improvement Contingency Fund\", \"Infrastructure Fund\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='Other General Fund Group', header=None)\nheader_idx = df[df.iloc[:, 2].astype(str).str.contains('Other General Fund Group Funds', na=False)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data.iloc[:, 1].astype(str).str.lower().str.contains('total', na=False)]\ndata['val'] = pd.to_numeric(data.iloc[:, 5], errors='coerce')\ntop3 = data.sort_values(by='val', ascending=False).head(3)\nresult = top3.iloc[:, 2].tolist()",
+   "qid": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#5"
+  },
+  {
+   "question": "did sheriff patrol and administration or sheriff detention have the higher adopted budget for fy2027?",
+   "sheet": "General Fund",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Sheriff - Patrol & Administration",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='General Fund', header=None)\ntarget_rows = df[df.iloc[:, 2].isin(['Sheriff - Patrol & Administration', 'Sheriff - Detention'])]\nsorted_df = target_rows.sort_values(by=5, ascending=False)\nresult = str(sorted_df.iloc[0, 2])",
+   "qid": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#6"
+  }
+ ]
+}

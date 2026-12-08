@@ -1,0 +1,94 @@
+{
+ "id": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26",
+ "file": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx",
+ "questions": [
+  {
+   "question": "number of school districts getting at least 50 million in state foundation aid for fy2026",
+   "sheet": "State Aid thru FY2026",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ntotals_idx = df[df[0].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:totals_idx].copy()\ndata.columns = headers\ncol_fy26 = [c for c in data.columns if 'FY2026' in str(c)][0]\ns = pd.to_numeric(data[col_fy26], errors='coerce')\nresult = int((s >= 50000000).sum())",
+   "qid": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#1",
+   "pass1": true,
+   "result": 6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three school districts were allocated the highest state aid entitlements in fiscal year 2026?",
+   "sheet": "State Aid thru FY2026",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"ANCHORAGE\", \"MATSU\", \"FAIRBANKS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ntotals_idx = df[df[0].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:totals_idx].copy()\ndata.columns = headers\ndist_col = data.columns[0]\ncol_fy26 = [c for c in data.columns if 'FY2026' in str(c)][0]\ndata[col_fy26] = pd.to_numeric(data[col_fy26], errors='coerce')\ntop3 = data.sort_values(by=col_fy26, ascending=False).head(3)\nresult = top3[dist_col].str.strip().tolist()",
+   "qid": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#2",
+   "pass1": true,
+   "result": [
+    "ANCHORAGE",
+    "MATSU",
+    "FAIRBANKS"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total fy2026 state aid across all districts receiving over 50 million",
+   "sheet": "State Aid thru FY2026",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "826018848",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ntotals_idx = df[df[0].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:totals_idx].copy()\ndata.columns = headers\ncol_fy26 = [c for c in data.columns if 'FY2026' in str(c)][0]\ns = pd.to_numeric(data[col_fy26], errors='coerce')\nresult = int(s[s > 50000000].sum())",
+   "qid": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#3",
+   "pass1": true,
+   "result": 826018848,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average state aid entitlement in fiscal year 1990 among districts that were granted at least 20 million dollars?",
+   "sheet": "State Aid thru FY2026",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "58511953",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ntotals_idx = df[df[0].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:totals_idx].copy()\ndata.columns = headers\ncol_fy90 = [c for c in data.columns if 'FY1990' in str(c)][0]\ns = pd.to_numeric(data[col_fy90], errors='coerce')\nresult = int(s[s >= 20000000].mean())",
+   "qid": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#4",
+   "pass1": true,
+   "result": 58511953,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the combined state aid entitlement in fiscal year 1988 for all districts that were allocated at least 25 million dollars?",
+   "sheet": "State Aid thru FY2026",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "253556659",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ntotals_idx = df[df[0].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:totals_idx].copy()\ndata.columns = headers\ncol_fy88 = [c for c in data.columns if 'FY1988' in str(c)][0]\ns = pd.to_numeric(data[col_fy88], errors='coerce')\nresult = int(s[s >= 25000000].sum())",
+   "qid": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#5",
+   "pass1": true,
+   "result": 253556659,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "higher fy2026 state aid, juneau or ketchikan",
+   "sheet": "State Aid thru FY2026",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "JUNEAU",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ntotals_idx = df[df[0].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:totals_idx].copy()\ndata.columns = headers\ndist_col = data.columns[0]\ncol_fy26 = [c for c in data.columns if 'FY2026' in str(c)][0]\ndata[col_fy26] = pd.to_numeric(data[col_fy26], errors='coerce')\njuneau_val = data.loc[data[dist_col].str.strip().str.upper() == 'JUNEAU', col_fy26].values[0]\nketchikan_val = data.loc[data[dist_col].str.strip().str.upper() == 'KETCHIKAN', col_fy26].values[0]\nresult = 'JUNEAU' if juneau_val > ketchikan_val else 'KETCHIKAN'",
+   "qid": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#6",
+   "pass1": true,
+   "result": "JUNEAU",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

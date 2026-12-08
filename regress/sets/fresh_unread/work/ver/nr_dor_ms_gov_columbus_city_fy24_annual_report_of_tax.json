@@ -1,0 +1,35 @@
+{
+ "id": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax",
+ "answers": [
+  {
+   "id": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'type of tax'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = df.iloc[header_idx]\ndata = data[data['Type of Tax'].notna() & ~data['Type of Tax'].astype(str).str.contains('Total', case=False)]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\n\nresult = int((data['Total'] > 1000000).sum())"
+  },
+  {
+   "id": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#2",
+   "answer": "1484747.83",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'type of tax'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = df.iloc[header_idx]\ndata = data[data['Type of Tax'].notna() & ~data['Type of Tax'].astype(str).str.contains('Total', case=False)]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\n\nresult = float(data[data['Total'] < 500000]['Total'].sum())"
+  },
+  {
+   "id": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#3",
+   "answer": "6714744.16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'type of tax'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = df.iloc[header_idx]\ndata = data[data['Type of Tax'].notna() & ~data['Type of Tax'].astype(str).str.contains('Total', case=False)]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\n\nresult = float(data[data['Total'] >= 1000000]['Total'].mean())"
+  },
+  {
+   "id": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#4",
+   "answer": "2262997.88",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'type of tax'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = df.iloc[header_idx]\ndata = data[data['Type of Tax'].notna() & ~data['Type of Tax'].astype(str).str.contains('Total', case=False)]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\n\nresult = float(data[(data['Total'] >= 100000) & (data['Total'] <= 1000000)]['Total'].sum())"
+  },
+  {
+   "id": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#5",
+   "answer": "[\"Sales Tax\", \"Ad Valorem\", \"Local Sales Tax\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'type of tax'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = df.iloc[header_idx]\ndata = data[data['Type of Tax'].notna() & ~data['Type of Tax'].astype(str).str.contains('Total', case=False)]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\n\nresult = data.sort_values(by='Total', ascending=False).head(3)['Type of Tax'].tolist()"
+  },
+  {
+   "id": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#6",
+   "answer": "Homestead",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'type of tax'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = df.iloc[header_idx]\ndata = data[data['Type of Tax'].notna() & ~data['Type of Tax'].astype(str).str.contains('Total', case=False)]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\n\nhomestead = data[data['Type of Tax'].str.strip() == 'Homestead']['Total'].values[0]\ntva = data[data['Type of Tax'].str.strip() == 'TVA']['Total'].values[0]\nresult = 'Homestead' if homestead > tva else 'TVA'"
+  }
+ ]
+}

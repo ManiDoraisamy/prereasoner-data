@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_mo_gov_licensee_excise_tax_reported.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 38436,
+   "cols": 9,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 10669
+}

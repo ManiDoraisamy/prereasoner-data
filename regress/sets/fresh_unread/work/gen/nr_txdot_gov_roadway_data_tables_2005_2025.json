@@ -1,0 +1,66 @@
+{
+ "id": "nr_txdot_gov_roadway_data_tables_2005_2025",
+ "file": "nr_txdot_gov_roadway_data_tables_2005_2025.xlsx",
+ "questions": [
+  {
+   "question": "counties in pharr district",
+   "sheet": "A1 Summary by CO",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\ncounties = df[pd.to_numeric(df[1], errors='coerce').notna()]\nheader_row = df.iloc[1].astype(str)\ndist_col = header_row[header_row.str.contains('District Name')].index[0]\nresult = int((counties[dist_col].astype(str).str.strip() == 'Pharr').sum())",
+   "qid": "nr_txdot_gov_roadway_data_tables_2005_2025#1"
+  },
+  {
+   "question": "total 2025 centerline miles across all texas counties",
+   "sheet": "A1 Summary by CO",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "327817.597",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\ncounties = df[pd.to_numeric(df[1], errors='coerce').notna()]\nheader_row = df.iloc[1].astype(str)\ncol_idx = header_row[header_row.str.contains('2025 Centerline Miles')].index[0]\nresult = round(float(counties[col_idx].astype(float).sum()), 3)",
+   "qid": "nr_txdot_gov_roadway_data_tables_2005_2025#2"
+  },
+  {
+   "question": "Across all Texas counties, what was the average centerline mileage in 2025, rounded to two decimal places?",
+   "sheet": "A1 Summary by CO",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1290.62",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\ncounties = df[pd.to_numeric(df[1], errors='coerce').notna()]\nheader_row = df.iloc[1].astype(str)\ncol_idx = header_row[header_row.str.contains('2025 Centerline Miles')].index[0]\nresult = round(float(counties[col_idx].astype(float).mean()), 2)",
+   "qid": "nr_txdot_gov_roadway_data_tables_2005_2025#3"
+  },
+  {
+   "question": "What was the total lane mileage across all Texas counties in 2025?",
+   "sheet": "A1 Summary by CO",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "711798.492",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\ncounties = df[pd.to_numeric(df[1], errors='coerce').notna()]\nheader_row = df.iloc[1].astype(str)\ncol_idx = header_row[header_row.str.contains('2025 Lane Miles')].index[0]\nresult = round(float(counties[col_idx].astype(float).sum()), 3)",
+   "qid": "nr_txdot_gov_roadway_data_tables_2005_2025#4"
+  },
+  {
+   "question": "Which two TxDOT districts oversee the highest number of counties?",
+   "sheet": "A1 Summary by CO",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Amarillo\", \"Lubbock\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\ncounties = df[pd.to_numeric(df[1], errors='coerce').notna()]\nheader_row = df.iloc[1].astype(str)\ndist_col = header_row[header_row.str.contains('District Name')].index[0]\ntop2 = counties[dist_col].astype(str).str.strip().value_counts().nlargest(2).index.tolist()\nresult = sorted(top2)",
+   "qid": "nr_txdot_gov_roadway_data_tables_2005_2025#5"
+  },
+  {
+   "question": "year with lowest statewide total daily vehicle miles between 2018 and 2022",
+   "sheet": "A1 Summary by CO",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\ncounties = df[pd.to_numeric(df[1], errors='coerce').notna()]\nheader_row = df.iloc[1].astype(str)\nyears = [2018, 2019, 2020, 2021, 2022]\nyear_totals = {}\nfor y in years:\n    col_idx = header_row[header_row.str.contains(f'{y} Total DVMT')].index[0]\n    year_totals[str(y)] = counties[col_idx].astype(float).sum()\nresult = min(year_totals, key=year_totals.get)",
+   "qid": "nr_txdot_gov_roadway_data_tables_2005_2025#6"
+  }
+ ]
+}

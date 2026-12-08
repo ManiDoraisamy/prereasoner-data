@@ -1,0 +1,102 @@
+{
+ "file": "nr_labor_maryland_gov_occupational_employment_and_wage_statist.xlsx",
+ "sheets": [
+  {
+   "name": "About the Numbers",
+   "rows": 23,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "All Areas",
+   "rows": 6889,
+   "cols": 22,
+   "shown_whole": false
+  },
+  {
+   "name": "Statewide",
+   "rows": 778,
+   "cols": 21,
+   "shown_whole": false
+  },
+  {
+   "name": "Anne Arundel",
+   "rows": 502,
+   "cols": 21,
+   "shown_whole": false
+  },
+  {
+   "name": "Baltimore City",
+   "rows": 575,
+   "cols": 21,
+   "shown_whole": false
+  },
+  {
+   "name": "Baltimore County",
+   "rows": 588,
+   "cols": 21,
+   "shown_whole": false
+  },
+  {
+   "name": "Carroll",
+   "rows": 308,
+   "cols": 21,
+   "shown_whole": true
+  },
+  {
+   "name": "Frederick",
+   "rows": 438,
+   "cols": 22,
+   "shown_whole": null
+  },
+  {
+   "name": "Howard",
+   "rows": 448,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "Lower Shore",
+   "rows": 408,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "Montgomery",
+   "rows": 594,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "Prince Geroge's",
+   "rows": 553,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "Southern Maryland",
+   "rows": 446,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "Susquehanna",
+   "rows": 448,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "Upper Shore",
+   "rows": 361,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "Western Maryland",
+   "rows": 455,
+   "cols": 21,
+   "shown_whole": null
+  }
+ ],
+ "chars": 204143
+}

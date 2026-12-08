@@ -1,0 +1,54 @@
+{
+ "file": "nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025.xlsx",
+ "sheets": [
+  {
+   "name": "Sheet1",
+   "rows": 0,
+   "cols": 0,
+   "shown_whole": true
+  },
+  {
+   "name": "Sample",
+   "rows": 23,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "VMB",
+   "rows": 5949,
+   "cols": 131,
+   "shown_whole": false
+  },
+  {
+   "name": "TOTAL_MILES",
+   "rows": 175,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "FC_SUM",
+   "rows": 30,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "COUNTY_SUM",
+   "rows": 31,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "County_Sum2",
+   "rows": 56,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "VMT_SUM",
+   "rows": 36,
+   "cols": 14,
+   "shown_whole": true
+  }
+ ],
+ "chars": 113160
+}

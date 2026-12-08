@@ -1,0 +1,36 @@
+{
+ "file": "nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx",
+ "sheets": [
+  {
+   "name": "Construction List",
+   "rows": 16,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Construction List Points",
+   "rows": 15,
+   "cols": 27,
+   "shown_whole": true
+  },
+  {
+   "name": "Maintenance List",
+   "rows": 85,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Maintenance List Points",
+   "rows": 84,
+   "cols": 27,
+   "shown_whole": true
+  },
+  {
+   "name": "Total Points",
+   "rows": 97,
+   "cols": 28,
+   "shown_whole": true
+  }
+ ],
+ "chars": 67359
+}

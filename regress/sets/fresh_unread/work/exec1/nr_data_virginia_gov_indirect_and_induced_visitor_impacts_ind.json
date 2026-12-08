@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind",
+ "file": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx",
+ "questions": [
+  {
+   "question": "number of northern virginia localities with over $1 billion in total tourism spending in 2022",
+   "sheet": "2022",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2022', header=None)\ndf_data = df.iloc[7:].copy()\ndf_data = df_data[\n    (df_data[1] == 'Northern Virginia') &\n    (~df_data[0].astype(str).str.contains('Total|VIRGINIA', case=False, na=False))\n]\nresult = int((df_data[16].astype(float) > 1000).sum())",
+   "qid": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#1",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "mean direct tourism employment among localities in the coastal virginia eastern shore region in 2021",
+   "sheet": "2021",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "833.21135475",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2021', header=None)\ndf_data = df.iloc[7:].copy()\ndf_data = df_data[\n    (df_data[1] == 'Coastal Virginia - Eastern Shore') &\n    (~df_data[0].astype(str).str.contains('Total|VIRGINIA', case=False, na=False))\n]\nresult = float(df_data[2].astype(float).mean())",
+   "qid": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#2",
+   "pass1": true,
+   "result": 833.2113549132014,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In 2022, what was the combined total direct visitor spending across all localities in the Shenandoah Valley region that had at least 1,000 direct tourism jobs?",
+   "sheet": "2022",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1240.1402126",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2022', header=None)\ndf_data = df.iloc[7:].copy()\ndf_data = df_data[\n    (df_data[1] == 'Shenandoah Valley') &\n    (~df_data[0].astype(str).str.contains('Total|VIRGINIA', case=False, na=False))\n]\nsubset = df_data[df_data[2].astype(float) >= 1000]\nresult = float(subset[6].astype(float).sum())",
+   "qid": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#3",
+   "pass1": true,
+   "result": 1240.1402126520886,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In 2022, what was the average total travel-generated labor income in millions of dollars across all localities in the Southwest Virginia - Heart of Appalachia region?",
+   "sheet": "2022",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9.961858162",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2022', header=None)\ndf_data = df.iloc[7:].copy()\ndf_data = df_data[\n    (df_data[1] == 'Southwest Virginia - Heart of Appalachia') &\n    (~df_data[0].astype(str).str.contains('Total|VIRGINIA', case=False, na=False))\n]\nresult = float(df_data[13].astype(float).mean())",
+   "qid": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#4",
+   "pass1": true,
+   "result": 9.961858162657705,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 central virginia localities by direct visitor spending in 2022",
+   "sheet": "2022",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"HENRICO\", \"RICHMOND CITY\", \"CHESTERFIELD\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2022', header=None)\ndf_data = df.iloc[7:].copy()\ndf_data = df_data[\n    (df_data[1] == 'Central Virginia') &\n    (~df_data[0].astype(str).str.contains('Total|VIRGINIA', case=False, na=False))\n]\ndf_sorted = df_data.sort_values(by=6, ascending=False)\nresult = df_sorted[0].head(3).tolist()",
+   "qid": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#5",
+   "pass1": true,
+   "result": [
+    "HENRICO",
+    "RICHMOND CITY",
+    "CHESTERFIELD"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Accomack and Northampton, which locality on the Eastern Shore generated more total local tax revenue from travel in 2022?",
+   "sheet": "2022",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "ACCOMACK",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2022', header=None)\ndf_data = df.iloc[7:].copy()\ndf_data = df_data[\n    df_data[0].isin(['ACCOMACK', 'NORTHAMPTON']) &\n    (df_data[1] == 'Coastal Virginia - Eastern Shore')\n]\ntop_locality = df_data.sort_values(by=15, ascending=False).iloc[0][0]\nresult = str(top_locality)",
+   "qid": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#6",
+   "pass1": true,
+   "result": "ACCOMACK",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

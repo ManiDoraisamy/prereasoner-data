@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_home_schooled_students_religious_exempti",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_home_schooled_students_religious_exempti#1",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Div. No.'].notna() & (data['Div. No.'] != 'State Totals')]\ndata['Total Home Instruction'] = pd.to_numeric(data['Total Home Instruction'], errors='coerce')\nresult = int((data['Total Home Instruction'] >= 1000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_home_schooled_students_religious_exempti#2",
+   "answer": "3121",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Div. No.'].notna() & (data['Div. No.'] != 'State Totals')]\ndata['Total Home Instruction'] = pd.to_numeric(data['Total Home Instruction'], errors='coerce')\ndata['Home Instruction 9-12'] = pd.to_numeric(data['Home Instruction 9-12'], errors='coerce')\nfiltered = data[data['Total Home Instruction'] >= 2000]\nresult = int(filtered['Home Instruction 9-12'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_home_schooled_students_religious_exempti#3",
+   "answer": "270.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Div. No.'].notna() & (data['Div. No.'] != 'State Totals')]\ndata['Total Religious Exemptions'] = pd.to_numeric(data['Total Religious Exemptions'], errors='coerce')\nfiltered = data[data['Total Religious Exemptions'] > 200]\nresult = float(filtered['Total Religious Exemptions'].mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_home_schooled_students_religious_exempti#4",
+   "answer": "788",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Div. No.'].notna() & (data['Div. No.'] != 'State Totals')]\ndata['Total Home Instruction'] = pd.to_numeric(data['Total Home Instruction'], errors='coerce')\ndata['Total Religious Exemptions'] = pd.to_numeric(data['Total Religious Exemptions'], errors='coerce')\nfiltered = data[data['Total Home Instruction'] >= 1000]\nresult = int(filtered['Total Religious Exemptions'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_home_schooled_students_religious_exempti#5",
+   "answer": "[\"Fairfax County Public Schools\", \"Chesterfield County Public Schools\", \"Prince William County Public Schools\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Div. No.'].notna() & (data['Div. No.'] != 'State Totals')]\ndata['Total Home Instruction'] = pd.to_numeric(data['Total Home Instruction'], errors='coerce')\ntop3 = data.sort_values(by='Total Home Instruction', ascending=False).head(3)\nresult = top3['Division Name'].tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_home_schooled_students_religious_exempti#6",
+   "answer": "Prince William County Public Schools",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_idx = df[df.iloc[:, 1] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Division Name'].isin(['Loudoun County Public Schools', 'Prince William County Public Schools'])]\ndata['Total Home Instruction'] = pd.to_numeric(data['Total Home Instruction'], errors='coerce')\nresult = str(data.loc[data['Total Home Instruction'].idxmax(), 'Division Name'])"
+  }
+ ]
+}

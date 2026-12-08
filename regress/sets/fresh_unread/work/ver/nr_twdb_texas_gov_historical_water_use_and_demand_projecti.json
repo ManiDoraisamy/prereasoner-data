@@ -1,0 +1,35 @@
+{
+ "id": "nr_twdb_texas_gov_historical_water_use_and_demand_projecti",
+ "answers": [
+  {
+   "id": "nr_twdb_texas_gov_historical_water_use_and_demand_projecti#1",
+   "answer": "12830",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_twdb_texas_gov_historical_water_use_and_demand_projecti.xlsx', sheet_name='wateruse')\nfiltered = df[(df['Yr'] == 2000) & (df['CountyName'].str.upper() == 'ARMSTRONG')]\nresult = int(filtered['Demands'].sum())"
+  },
+  {
+   "id": "nr_twdb_texas_gov_historical_water_use_and_demand_projecti#2",
+   "answer": "1503",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_twdb_texas_gov_historical_water_use_and_demand_projecti.xlsx', sheet_name='wateruse')\nfiltered = df[(df['Yr'] == 2000) & (df['CountyName'].str.upper() == 'CHILDRESS')]\nresult = float(filtered['Demands'].mean())"
+  },
+  {
+   "id": "nr_twdb_texas_gov_historical_water_use_and_demand_projecti#3",
+   "answer": "30569",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_twdb_texas_gov_historical_water_use_and_demand_projecti.xlsx', sheet_name='wateruse')\nresult = int((df['Demands'] == 0).sum())"
+  },
+  {
+   "id": "nr_twdb_texas_gov_historical_water_use_and_demand_projecti#4",
+   "answer": "25898",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_twdb_texas_gov_historical_water_use_and_demand_projecti.xlsx', sheet_name='wateruse')\nfiltered = df[(df['Yr'] == 2000) & (df['CountyName'].str.upper() == 'COLLINGSWORTH')]\nresult = int(filtered['Demands'].sum())"
+  },
+  {
+   "id": "nr_twdb_texas_gov_historical_water_use_and_demand_projecti#5",
+   "answer": "G",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_twdb_texas_gov_historical_water_use_and_demand_projecti.xlsx', sheet_name='wateruse')\nresult = str(df['RegionLetter'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_twdb_texas_gov_historical_water_use_and_demand_projecti#6",
+   "answer": "[\"Livestock\", \"Municipal\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_twdb_texas_gov_historical_water_use_and_demand_projecti.xlsx', sheet_name='wateruse')\nresult = list(df['Category'].value_counts().nlargest(2).index)"
+  }
+ ]
+}

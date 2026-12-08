@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate",
+ "answers": [
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate#1",
+   "answer": "1636",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate.csv')\nresult = int((df['CONSTRUCTION_TYPE'] == 'NEW').sum())"
+  },
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate#2",
+   "answer": "14659",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate.csv')\nresult = int(df.loc[df['ABATEMENT_QUALIFYING_TERM'] > 10, 'ABATEMENT_QUALIFYING_TERM'].sum())"
+  },
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate#3",
+   "answer": "11.09",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate.csv')\nterms = df.loc[df['ABATEMENT_QUALIFYING_TERM'] > 0, 'ABATEMENT_QUALIFYING_TERM']\nresult = round(float(terms.mean()), 2)"
+  },
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate#4",
+   "answer": "34915",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate.csv')\nresult = int(df.loc[df['ABATEMENT_QUALIFYING_TERM'] <= 10, 'ABATEMENT_QUALIFYING_TERM'].sum())"
+  },
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate#5",
+   "answer": "[\"OVER-THE-RHINE\", \"HYDE PARK\", \"NORTHSIDE\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate.csv')\nresult = df['NEIGHBORHOOD'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate.csv')\nresult = 'yes' if (df['ABATEMENT_QUALIFYING_TERM'] > 15).any() else 'no'"
+  }
+ ]
+}

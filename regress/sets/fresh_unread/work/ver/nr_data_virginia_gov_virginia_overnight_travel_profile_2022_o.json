@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'State of Origin'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'DMA of Origin'].index[0]\nsub_df = df.iloc[start_idx:end_idx]\nnon_va = sub_df[sub_df[1].astype(str).str.strip() != 'Virginia']\nresult = int((pd.to_numeric(non_va[2]) >= 5).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#2",
+   "answer": "24.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Education'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Employment'].index[0]\nsub_df = df.iloc[start_idx:end_idx]\nresult = float(pd.to_numeric(sub_df[2]).mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#3",
+   "answer": "22",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Household Income'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Ethnicity'].index[0]\nsub_df = df.iloc[start_idx:end_idx]\ntarget_categories = ['$250,000 and over', '$150,000-$249,999', '$100,000-$149,999']\nresult = int(pd.to_numeric(sub_df[sub_df[1].astype(str).str.strip().isin(target_categories)][2]).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#4",
+   "answer": "50",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Number of Nights in State'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Average Per Party Expenditures  in Virginia'].index[0]\nsub_df = df.iloc[start_idx:end_idx]\nthree_plus = sub_df[sub_df[1].astype(str).str.strip().isin(['3-4 nights', '5-6 nights', '7+ nights'])]\nresult = int(pd.to_numeric(three_plus[2]).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#5",
+   "answer": "[\"Hotel\", \"Home of friends / relatives\", \"Motel\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nstart_idx = df[df[0].astype(str).str.strip() == 'Accommodation'].index[0]\nend_idx = df[df[0].astype(str).str.strip() == 'Activities Participated'].index[0]\nsub_df = df.iloc[start_idx:end_idx].copy()\nsub_df[2] = pd.to_numeric(sub_df[2])\ntop3 = sub_df.sort_values(by=2, ascending=False).head(3)\nresult = top3[1].astype(str).str.strip().tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx', sheet_name='Virginia-Overnight-Travel-Profi', header=None)\nrow_idx = df[df[0].astype(str).str.contains('Visited Virginia', case=False, na=False)].index[0]\nyes_val = pd.to_numeric(df.iloc[row_idx, 2])\nresult = 'yes' if yes_val > 50 else 'no'"
+  }
+ ]
+}

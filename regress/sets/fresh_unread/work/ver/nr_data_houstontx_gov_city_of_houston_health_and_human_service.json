@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_houstontx_gov_city_of_houston_health_and_human_service",
+ "answers": [
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#1",
+   "answer": "2435",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\nresult = int((df['InspectionStatus'] == 'FAIL').sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#2",
+   "answer": "7596",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\nresult = int(df[df['FacilityRiskScore'] >= 10]['FacilityRiskScore'].sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#3",
+   "answer": "MEDIUM",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\ncounts = df['FacilityRiskProfile'].value_counts()\nresult = 'MEDIUM' if counts.get('MEDIUM', 0) > counts.get('LOW', 0) else 'LOW'"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#4",
+   "answer": "3.68",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\nscores = df[df['InspectionScore'] >= 3]['InspectionScore']\nresult = round(float(scores.mean()), 2)"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#5",
+   "answer": "6843",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\nresult = int(df[df['InspectionScore'] >= 4]['InspectionScore'].sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\nresult = 'yes' if (df['InspectionSmoking'] == 'YES').any() else 'no'"
+  }
+ ]
+}

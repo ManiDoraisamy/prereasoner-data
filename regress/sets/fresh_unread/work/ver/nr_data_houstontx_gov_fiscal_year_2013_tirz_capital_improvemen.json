@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen",
+ "answers": [
+  {
+   "id": "nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen#1",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen.xlsx', sheet_name='Master List')\ntirz_col = [c for c in df.columns if 'TIRZ' in str(c)][0]\nresult = int((df[tirz_col].astype(str).str.strip().str.upper() == 'TIRZ 05').sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen#2",
+   "answer": "604598",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen.xlsx', sheet_name='Master List')\ntirz_col = [c for c in df.columns if 'TIRZ' in str(c)][0]\ncol_2013 = [c for c in df.columns if '2013' in str(c)][0]\ntirz_01 = df[df[tirz_col].astype(str).str.strip().str.upper() == 'TIRZ 01']\nresult = int(tirz_01[col_2013].astype(float).sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen#3",
+   "answer": "42010",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen.xlsx', sheet_name='Master List')\ntirz_col = [c for c in df.columns if 'TIRZ' in str(c)][0]\ncol_2012 = [c for c in df.columns if '2012' in str(c)][0]\ntirz_01 = df[df[tirz_col].astype(str).str.strip().str.upper() == 'TIRZ 01']\nresult = float(tirz_01[col_2012].astype(float).mean())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen#4",
+   "answer": "3288667",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen.xlsx', sheet_name='Master List')\ntirz_col = [c for c in df.columns if 'TIRZ' in str(c)][0]\ncol_2013 = [c for c in df.columns if '2013' in str(c)][0]\ntirz_05 = df[df[tirz_col].astype(str).str.strip().str.upper() == 'TIRZ 05']\nresult = int(tirz_05[col_2013].astype(float).sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen#5",
+   "answer": "[\"Library on Griggs Road\", \"Emancipation Park Project\", \"OST & Griggs Landscape Project Phase II\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen.xlsx', sheet_name='Master List')\ntirz_col = [c for c in df.columns if 'TIRZ' in str(c)][0]\ncol_2013 = [c for c in df.columns if '2013' in str(c)][0]\nproj_col = [c for c in df.columns if 'Project' in str(c)][0]\ntirz_07 = df[df[tirz_col].astype(str).str.strip().str.upper() == 'TIRZ 07'].copy()\ntirz_07[col_2013] = tirz_07[col_2013].astype(float)\ntop3 = tirz_07.sort_values(by=col_2013, ascending=False).head(3)\nresult = top3[proj_col].tolist()"
+  },
+  {
+   "id": "nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen#6",
+   "answer": "McCulloch Circle/Fairdale Sound Barrier",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen.xlsx', sheet_name='Master List')\ncip_col = [c for c in df.columns if 'CIP' in str(c)][0]\nproj_col = [c for c in df.columns if 'Project' in str(c)][0]\nmatch = df[df[cip_col].astype(str).str.strip().str.upper() == 'T-0103']\nresult = str(match.iloc[0][proj_col]).strip()"
+  }
+ ]
+}

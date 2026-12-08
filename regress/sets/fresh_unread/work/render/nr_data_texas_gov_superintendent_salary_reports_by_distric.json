@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_texas_gov_superintendent_salary_reports_by_distric.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1220,
+   "cols": 11,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 13923
+}

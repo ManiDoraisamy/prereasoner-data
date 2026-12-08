@@ -1,0 +1,12 @@
+{
+ "file": "nr_sos_alabama_gov_2018_general_election_totals_by_age.xlsx",
+ "sheets": [
+  {
+   "name": "Ages_Crosstab",
+   "rows": 69,
+   "cols": 11,
+   "shown_whole": true
+  }
+ ],
+ "chars": 7110
+}

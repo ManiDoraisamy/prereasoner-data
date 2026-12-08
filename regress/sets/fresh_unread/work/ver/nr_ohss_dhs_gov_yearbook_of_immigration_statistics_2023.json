@@ -1,0 +1,55 @@
+{
+ "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023",
+ "answers": [
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#2",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 17', header=None)\n\nsouth_america_countries = [\n    'Argentina', 'Bolivia', 'Brazil', 'Chile', 'Colombia',\n    'Ecuador', 'Guyana', 'Paraguay', 'Peru', 'Suriname',\n    'Uruguay', 'Venezuela'\n]\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if any(str(val).strip() == '2023' for val in row):\n        header_row_idx = idx\n        break\n\nyear_col_idx = None\nfor col_idx, val in enumerate(df.iloc[header_row_idx]):\n    if str(val).strip() == '2023':\n        year_col_idx = col_idx\n        break\n\ncountry_row_start = None\nfor idx in range(header_row_idx + 1, len(df)):\n    if str(df.iloc[idx, 0]).strip() == 'COUNTRY':\n        country_row_start = idx\n        break\n\ncount = 0\nfor idx in range(country_row_start + 1, len(df)):\n    country = str(df.iloc[idx, 0]).strip()\n    if country in south_america_countries:\n        val = df.iloc[idx, year_col_idx]\n        try:\n            if float(val) >= 50:\n                count += 1\n        except (ValueError, TypeError):\n            pass\n\nresult = count"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#3",
+   "answer": "4410",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 18', header=None)\n\nbrackets = ['Under 1 year', '1 to 4 years', '5 to 9 years', '10 to 14 years']\ntotal = 0\nin_age = False\nfor idx, row in df.iterrows():\n    val = str(row[0]).strip()\n    if val == 'AGE':\n        in_age = True\n        continue\n    if val == 'BROAD AGE GROUP':\n        break\n    if in_age and val in brackets:\n        total += int(row[4])\n\nresult = total"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#5",
+   "answer": "[\"China, People's Republic\", \"Venezuela\", \"El Salvador\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 19', header=None)\n\nyear_col = None\nfor col_idx, val in enumerate(df.iloc[5]):\n    if str(val).strip() == '2023':\n        year_col = col_idx\n        break\n\ndata = []\nin_country = False\nfor idx in range(len(df)):\n    val = str(df.iloc[idx, 0]).strip()\n    if val == 'COUNTRY':\n        in_country = True\n        continue\n    if in_country:\n        if val in ['Total', 'REGION'] or val.startswith('All other') or val.startswith('Unknown') or val.startswith('Notes') or val.startswith('Source') or val.startswith('X '):\n            continue\n        try:\n            grants = float(df.iloc[idx, year_col])\n            data.append((df.iloc[idx, 0], grants))\n        except (ValueError, TypeError):\n            pass\n\ndata.sort(key=lambda x: x[1], reverse=True)\nresult = [x[0] for x in data[:3]]"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#6",
+   "answer": "Principal applicants",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 18', header=None)\n\nprincipals = int(df.iloc[8, 2])\nspouses = int(df.iloc[8, 3])\n\nif principals > spouses:\n    result = str(df.iloc[5, 2]).strip()\nelse:\n    result = str(df.iloc[6, 3]).strip()"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#4",
+   "answer": "7190",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 19', header=None)\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Region and country of nationality', case=False, na=False).any():\n        header_row_idx = idx\n        break\n\ndf_data = df.iloc[header_row_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_row_idx].values]\n\ncol_2023 = [c for c in df_data.columns if '2023' in str(c)][0]\ncountry_col = df_data.columns[0]\n\nnorthern_triangle = ['El Salvador', 'Guatemala', 'Honduras']\ndf_nt = df_data[df_data[country_col].astype(str).str.strip().isin(northern_triangle)]\nresult = int(pd.to_numeric(df_nt[col_2023], errors='coerce').sum())\n"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#7",
+   "answer": "17130",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 16', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Year'].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].copy()\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['Affirmative'] = pd.to_numeric(df['Affirmative'], errors='coerce')\nsub = df[(df['Year'] >= 2000) & (df['Year'] <= 2009)]\nresult = float(sub['Affirmative'].mean())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#8",
+   "answer": "1400",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 18', header=None)\nage_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'AGE'].index[0]\nbroad_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'BROAD AGE GROUP'].index[0]\nage_df = df.iloc[age_idx + 1:broad_idx].copy()\ntarget_labels = ['50 to 54 years', '55 to 59 years', '60 to 64 years', '65 to 74 years', '75 years and over']\nsub = age_df[age_df.iloc[:, 0].astype(str).str.strip().isin(target_labels)]\nresult = int(pd.to_numeric(sub.iloc[:, 2], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#9",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 17', header=None)\ncountry_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'COUNTRY'].index[0]\nnotes_idx = df[df.iloc[:, 0].astype(str).str.startswith(('X ', 'Notes:', '1 '))].index[0]\ncountry_df = df.iloc[country_idx + 1:notes_idx].copy()\ncountry_df = country_df[~country_df.iloc[:, 0].astype(str).str.strip().str.startswith(('Total', 'All other countries', 'Unknown'))]\nvals = pd.to_numeric(country_df.iloc[:, 10], errors='coerce')\nresult = int((vals >= 1000).sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#11",
+   "answer": "2019",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 16', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Year'].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].copy()\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['Affirmative'] = pd.to_numeric(df['Affirmative'], errors='coerce')\nsub = df[(df['Year'] >= 2010) & (df['Year'] <= 2020)]\nmax_row = sub.loc[sub['Affirmative'].idxmax()]\nresult = str(int(max_row['Year']))"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#12",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 18', header=None)\nfemale_val = pd.to_numeric(df[df.iloc[:, 0].astype(str).str.strip() == 'Female'].iloc[0, 2])\nmale_val = pd.to_numeric(df[df.iloc[:, 0].astype(str).str.strip() == 'Male'].iloc[0, 2])\nresult = 'yes' if male_val > female_val else 'no'"
+  }
+ ]
+}

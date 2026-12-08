@@ -1,0 +1,25 @@
+{
+ "id": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026",
+ "answers": [
+  {
+   "id": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026#3",
+   "answer": "144",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv')\nresult = int((df['party_desc'] == 'GREEN').sum())"
+  },
+  {
+   "id": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026#4",
+   "answer": "19246",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv')\nresult = int(df[df['group_count'] == 2]['group_count'].sum())"
+  },
+  {
+   "id": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026#5",
+   "answer": "Age Over 65",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv')\nresult = df['age_range'].value_counts().idxmax()"
+  },
+  {
+   "id": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv')\nresult = 'yes' if df['primary_ballot_party'].notna().any() else 'no'"
+  }
+ ]
+}

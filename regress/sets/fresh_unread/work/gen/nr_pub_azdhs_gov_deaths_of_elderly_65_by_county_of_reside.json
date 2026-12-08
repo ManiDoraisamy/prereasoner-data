@@ -1,0 +1,66 @@
+{
+ "id": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside",
+ "file": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx",
+ "questions": [
+  {
+   "question": "How many Arizona counties recorded more than 1,000 total deaths among individuals aged 65 and older in 2024?",
+   "sheet": "T39",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\ntotal_row = df[df[0].astype(str).str.contains('Total, all causes', case=False, na=False)].index[0]\ncounts = pd.to_numeric(df.iloc[total_row, 2:17], errors='coerce')\nresult = int((counts > 1000).sum())",
+   "qid": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#1"
+  },
+  {
+   "question": "total 65+ heart disease deaths in arizona counties with over 2,000 total elderly deaths in 2024",
+   "sheet": "T39",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "11072",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\ntotal_row = df[df[0].astype(str).str.contains('Total, all causes', case=False, na=False)].index[0]\nheart_row = df[df[0].astype(str).str.contains('Diseases of heart', case=False, na=False)].index[0]\ntotal_deaths = pd.to_numeric(df.iloc[total_row, 2:17], errors='coerce')\nheart_deaths = pd.to_numeric(df.iloc[heart_row, 2:17], errors='coerce')\nresult = int(heart_deaths[total_deaths > 2000].sum())",
+   "qid": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#2"
+  },
+  {
+   "question": "average elderly heart disease deaths across arizona counties with fewer than 500 total deaths in 2024",
+   "sheet": "T39",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "53",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\ntotal_row = df[df[0].astype(str).str.contains('Total, all causes', case=False, na=False)].index[0]\nheart_row = df[df[0].astype(str).str.contains('Diseases of heart', case=False, na=False)].index[0]\ntotal_deaths = pd.to_numeric(df.iloc[total_row, 2:17], errors='coerce')\nheart_deaths = pd.to_numeric(df.iloc[heart_row, 2:17], errors='coerce')\nresult = int(heart_deaths[total_deaths < 500].mean())",
+   "qid": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#3"
+  },
+  {
+   "question": "What was the total number of elderly deaths from cerebrovascular diseases in 2024 across all Arizona counties that had 50 or more deaths from this cause?",
+   "sheet": "T39",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2694",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\ncerebro_row = df[df[0].astype(str).str.contains('Cerebrovascular diseases', case=False, na=False)].index[0]\ncerebro_deaths = pd.to_numeric(df.iloc[cerebro_row, 2:17], errors='coerce')\nresult = int(cerebro_deaths[cerebro_deaths >= 50].sum())",
+   "qid": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#4"
+  },
+  {
+   "question": "Which three Arizona counties recorded the highest numbers of total deaths among residents aged 65 and older in 2024?",
+   "sheet": "T39",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Maricopa\", \"Pima\", \"Pinal\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\ncounties = df.iloc[4, 2:17].str.strip()\ntotal_row = df[df[0].astype(str).str.contains('Total, all causes', case=False, na=False)].index[0]\ntotals = pd.to_numeric(df.iloc[total_row, 2:17], errors='coerce')\ntotals.index = counties\nresult = list(totals.nlargest(3).index)",
+   "qid": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#5"
+  },
+  {
+   "question": "in 2024 did falls cause more elderly deaths than motor vehicle accidents in maricopa county?",
+   "sheet": "T39",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\nmaricopa_col = [c for c in range(df.shape[1]) if str(df.iloc[4, c]).strip() == 'Maricopa'][0]\nfalls_row = df[df[0].astype(str).str.strip().str.lower() == 'falls'].index[0]\nmva_row = df[df[0].astype(str).str.contains('Motor vehicle accidents', case=False)].index[0]\nfalls = float(df.iloc[falls_row, maricopa_col])\nmva = float(df.iloc[mva_row, maricopa_col])\nresult = 'yes' if falls > mva else 'no'",
+   "qid": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#6"
+  }
+ ]
+}

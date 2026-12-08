@@ -1,0 +1,66 @@
+{
+ "id": "nr_cdfa_ca_gov_california_milk_production_by_county_201",
+ "file": "nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx",
+ "questions": [
+  {
+   "question": "how many northern california counties produced more than 200 million pounds of milk in total in january 2015?",
+   "sheet": "Jan 15",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx', sheet_name='Jan 15', header=None)\nstart_idx = df[df[0] == 'Del Norte'].index[0]\nend_idx = df[df[0] == 'Northern California'].index[0]\ncounties_df = df.iloc[start_idx:end_idx]\nresult = int((counties_df[3] > 200000000).sum())",
+   "qid": "nr_cdfa_ca_gov_california_milk_production_by_county_201#1"
+  },
+  {
+   "question": "In June 2015, what was the total manufacturing milk production in pounds across all individual counties that produced at least 1,000,000 pounds of manufacturing milk?",
+   "sheet": "June 15",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "39443395",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx', sheet_name='June 15', header=None)\ndel_norte_idx = df[df[0] == 'Del Norte'].index[0]\nstate_total_idx = df[df[0] == 'State Total'].index[0]\ndata_df = df.iloc[del_norte_idx:state_total_idx]\nexclude = ['Northern California', 'Southern California', 'State Total']\ncounty_df = data_df[~data_df[0].isin(exclude)]\nmfg = county_df[2]\nresult = int(mfg[mfg >= 1000000].sum())",
+   "qid": "nr_cdfa_ca_gov_california_milk_production_by_county_201#2"
+  },
+  {
+   "question": "average total milk output in pounds across the four named southern california counties in april 2015",
+   "sheet": "April 15",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "48053749.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx', sheet_name='April 15', header=None)\ncounties = ['Imperial', 'Riverside', 'San Bernardino', 'San Diego']\nsub_df = df[df[0].isin(counties)]\nresult = float(sub_df[3].mean())",
+   "qid": "nr_cdfa_ca_gov_california_milk_production_by_county_201#3"
+  },
+  {
+   "question": "What was the combined total milk production in pounds in May 2015 for all individual counties that experienced a year-over-year production decline exceeding 5 percent?",
+   "sheet": "May 15",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "517998716",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx', sheet_name='May 15', header=None)\ndel_norte_idx = df[df[0] == 'Del Norte'].index[0]\nstate_total_idx = df[df[0] == 'State Total'].index[0]\ndata_df = df.iloc[del_norte_idx:state_total_idx]\nexclude = ['Northern California', 'Southern California', 'State Total']\ncounty_df = data_df[~data_df[0].isin(exclude)]\nfiltered = county_df[county_df[4] < -0.05]\nresult = int(filtered[3].sum())",
+   "qid": "nr_cdfa_ca_gov_california_milk_production_by_county_201#4"
+  },
+  {
+   "question": "top 3 milk producing counties in northern california in march 2015",
+   "sheet": "Mar 15",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Tulare\", \"Merced\", \"Kings\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx', sheet_name='Mar 15', header=None)\ndel_norte_idx = df[df[0] == 'Del Norte'].index[0]\nnc_idx = df[df[0] == 'Northern California'].index[0]\nnc_counties = df.iloc[del_norte_idx:nc_idx].copy()\nnc_counties = nc_counties[~nc_counties[0].str.startswith('Other Counties')]\ntop3 = nc_counties.sort_values(by=3, ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "nr_cdfa_ca_gov_california_milk_production_by_county_201#5"
+  },
+  {
+   "question": "Between Riverside and San Bernardino, which county produced a higher volume of total milk in January 2015?",
+   "sheet": "Jan 15",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "San Bernardino",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx', sheet_name='Jan 15', header=None)\nriv = df[df[0] == 'Riverside'][3].values[0]\nsb = df[df[0] == 'San Bernardino'][3].values[0]\nresult = 'Riverside' if riv > sb else 'San Bernardino'",
+   "qid": "nr_cdfa_ca_gov_california_milk_production_by_county_201#6"
+  }
+ ]
+}

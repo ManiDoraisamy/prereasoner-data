@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri",
+ "file": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx",
+ "questions": [
+  {
+   "question": "salem district counties with zero interstate dvmt",
+   "sheet": "Report_2100",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd; df = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None); salem = df[(df[1] == 'Salem District') & (df[2].notna())]; result = int((pd.to_numeric(salem[21], errors='coerce') == 0).sum())",
+   "qid": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#1"
+  },
+  {
+   "question": "average primary road length in miles for northern virginia district jurisdictions",
+   "sheet": "Report_2100",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "111.797",
+   "program": "import pandas as pd; df = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None); nova = df[(df[1] == 'Northern Virginia District') & (df[2].notna())]; result = float(pd.to_numeric(nova[18], errors='coerce').mean())",
+   "qid": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#2"
+  },
+  {
+   "question": "What was the total primary road daily vehicle miles traveled in the Staunton District across counties with more than 1,000,000 primary daily vehicle miles traveled?",
+   "sheet": "Report_2100",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3919921.769",
+   "program": "import pandas as pd; df = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None); staunton = df[(df[1] == 'Staunton District') & (df[2].notna())]; p_dvmt = pd.to_numeric(staunton[15], errors='coerce'); result = float(p_dvmt[p_dvmt > 1000000].sum())",
+   "qid": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#3"
+  },
+  {
+   "question": "What is the total road length in miles across all road systems in the Bristol District for counties where secondary daily vehicle miles traveled exceeded 200,000?",
+   "sheet": "Report_2100",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2607.743",
+   "program": "import pandas as pd; df = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None); bristol = df[(df[1] == 'Bristol District') & (df[2].notna())]; sec_dvmt = pd.to_numeric(bristol[9], errors='coerce'); all_miles = pd.to_numeric(bristol[29], errors='coerce'); result = float(all_miles[sec_dvmt > 200000].sum())",
+   "qid": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#4"
+  },
+  {
+   "question": "top 3 culpeper district counties by total dvmt",
+   "sheet": "Report_2100",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Albemarle County\", \"Fauquier County\", \"Louisa County\"]",
+   "program": "import pandas as pd; df = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None); culpeper = df[(df[1] == 'Culpeper District') & (df[2].notna())].copy(); culpeper['dvmt'] = pd.to_numeric(culpeper[27], errors='coerce'); result = culpeper.sort_values(by='dvmt', ascending=False).head(3)[3].tolist()",
+   "qid": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#5"
+  },
+  {
+   "question": "Between Henrico County and Chesterfield County in the Richmond District, which jurisdiction had more daily vehicle miles traveled on interstate highways?",
+   "sheet": "Report_2100",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Henrico County",
+   "program": "import pandas as pd; df = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None); sub = df[df[3].isin(['Henrico County', 'Chesterfield County'])].copy(); sub['interstate_dvmt'] = pd.to_numeric(sub[21], errors='coerce'); result = str(sub.sort_values(by='interstate_dvmt', ascending=False).iloc[0][3])",
+   "qid": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#6"
+  }
+ ]
+}

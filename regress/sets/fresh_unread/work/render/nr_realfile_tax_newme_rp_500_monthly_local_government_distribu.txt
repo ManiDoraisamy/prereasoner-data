@@ -1,0 +1,1030 @@
+FILE nr_realfile_tax_newme_rp_500_monthly_local_government_distribu.xlsx (Excel workbook) with 10 sheet(s): ["GRT - RP - 500", "GRT - INDUSTRY", "CMP - RP - 500", "CMP - INDUSTRY", "ITG - RP - 500", "ITG - INDUSTRY", "LVT - RP - 500", "LVT - INDUSTRY", "GGR - RP - 500", "GGR - INDUSTRY"]
+
+### Sheet "GRT - RP - 500": 6880 rows x 10 columns (Excel rows 1..6880, columns A..J)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=New Mexico     Taxation and Revenue
+r2: A=Local Government Distribution Summary
+r3: A=Revenue Group: | B=Gross Receipts Tax
+r4: A=Business Activity Month: | B=September-2026
+r5: A=Reporting Month: | B=October-2026
+r6: A=Distribution Month: | B=November-2026
+r7: A=Report Run: | B=12-Nov-2026
+r8: A=From: | B=13-Oct-2026
+r9: A=To: | B=10-Nov-2026
+r10: A=General Fund-Gross Receipt-GRT | J=FNDSGRT
+r11: A=Option | B=Tax | C=Penalty | D=Interest | E=Admin | F=Contracts | G=Paybacks | H=Unrecoverable | I=Disbursement Amount
+r12: A=390-State Share | B=359674764.7 | C=1531531.42 | D=1040593.61 | E=0 | F=0 | G=0 | H=0 | I=362246889.8
+r13: A=390-State Share LEDA | B=16777602.77 | C=72.5 | D=6.14 | E=0 | F=0 | G=0 | H=0 | I=16777681.41
+r14: A=390-State Share (Hospital) | B=4945838.6 | C=1443.6 | D=15.05 | E=0 | F=0 | G=0 | H=0 | I=4947297.25
+r15: A=* * 390-Total State Share * * | B=381398206.1 | C=1533047.52 | D=1040614.8 | E=0 | F=0 | G=0 | H=0 | I=383971868.4
+r16: A=392-State Share (Hospital) | B=1659904.73 | C=484.49 | D=5.05 | E=0 | F=0 | G=0 | H=0 | I=1660394.27
+r17: A=* * 392-Total State Share * * | B=1659904.73 | C=484.49 | D=5.05 | E=0 | F=0 | G=0 | H=0 | I=1660394.27
+r18: A=690-Muni Share - State | B=50660748.09 | C=181773.87 | D=87514.1 | E=0 | F=0 | G=0 | H=0 | I=50930036.06
+r19: A=690-Muni Share - State LEDA | B=3456756.66 | C=24.33 | D=2.06 | E=0 | F=0 | G=0 | H=0 | I=3456783.05
+r20: A=* * 690-Total Muni Share - State * * | B=54117504.75 | C=181798.2 | D=87516.16 | E=0 | F=0 | G=0 | H=0 | I=54386819.11
+r21: A=Total | B=437175615.6 | C=1715330.21 | D=1128136.01 | E=0 | F=0 | G=0 | H=0 | I=440019081.8
+r22: A=Total Food Deductions: | B=528284708.8
+r23: A=Total Medical Deductions: | B=131984249.6
+r24: B=Total
+r25: A=Balance Adjustment: | B=0
+r26: A=Gross Distribution: | B=440019081.8
+r27: A=Food Distributions: | B=0
+r28: A=Medical Distributions: | B=0
+r29: A=Municipal Equivalent Distribution: | B=0
+r30: A=Municipal Eq Contracts: | B=0
+r31: A=7-1-6.64 – Local Distribution: | B=0
+r32: A=County Equalization: | B=0
+r33: A=Small Cities: | B=0
+r34: A=Total Administrative Fees: | B=0
+r35: A=Admin Fee Adjustment: | B=0
+... sampled rows:
+r1186: B=Total
+r1462: A=Total Distributed: | B=148172.81
+r1510: A=440-Fire Protection Fund(Food) | B=61.02 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=61.02
+r1909: A=690-Muni Share - State | B=1590597.62 | C=13514.62 | D=7390.61 | E=0 | F=0 | G=0 | H=0 | I=1611502.85
+r2486: A=* * 630-Total Municipal Environment * * | B=249.55 | C=59.6 | D=90.37 | E=-7.99 | F=0 | G=0 | H=0 | I=391.53
+r2650: A=* * 602-Total Municipal Receipts-R * * | B=37914.34 | C=92.54 | D=74.38 | E=-603.81 | F=0 | G=0 | H=0 | I=37477.45
+r2716: A=Municipal Eq Contracts: | B=0
+r2722: A=Total Contracts: | B=0
+r2918: A=Total Contracts: | B=-51455.25
+r3092: A=Total Medical Deductions: | B=350.49
+r3318: A=601-Municipal Receipts | B=99800.29 | C=874.56 | D=771.73 | E=-2028.93 | F=0 | G=0 | H=0 | I=99417.65
+r3333: B=Total
+r3704: A=690-Muni Share - State | B=23255.23 | C=365.82 | D=127.9 | E=0 | F=0 | G=0 | H=0 | I=23748.95
+r3896: A=Food Distributions: | B=19625.12
+r4390: A=Total | B=119452.62 | C=607.66 | D=275.11 | E=-1622.83 | F=0 | G=0 | H=0 | I=118712.56
+r4404: A=Admin Fee Adjustment: | B=0
+r4503: A=Total Administrative Fees: | B=-38.37
+r4620: A=Total Paybacks: | B=0
+r4675: A=* * 690-Total Muni Share - State * * | B=29824.53 | C=366.53 | D=199.99 | E=0 | F=0 | G=0 | H=0 | I=30391.05
+r4897: A=Gross Distribution: | B=1422954.31
+r5316: A=Total Food Deductions: | B=65573.48
+r5452: A=* * 630-Total Municipal Environment * * | B=23.9 | C=1.04 | D=5.46 | E=-0.61 | F=0 | G=0 | H=0 | I=29.79
+r5770: B=Total
+r5916: A=Total Contracts: | B=0
+r5968: A=Total Administrative Fees: | B=0
+r5994: A=Total Administrative Fees: | B=0
+r6005: A=692-Pueblo Share | B=26012.04 | C=30.82 | D=25.53 | E=0 | F=0 | G=0 | H=0 | I=26068.39
+r6015: A=Food Distributions: | B=0
+r6636: A=Lower Petroglyphs TIDD | J=GRTTM420
+r6692: A=Less LEDA: | B=0
+... last rows:
+r6873: A=Small Cities: | B=0
+r6874: A=Total Administrative Fees: | B=-4692211.87
+r6875: A=Admin Fee Adjustment: | B=0
+r6876: A=Total Contracts: | B=-2410379.18
+r6877: A=Total Paybacks: | B=-27990.43
+r6878: A=Total Unrecoverable: | B=0
+r6879: A=Less LEDA: | B=-15773229.61
+r6880: A=Total Distributed: | B=717232218
+... column profiles (data rows below Excel row 11):
+  A [Option]: {"non_empty": 6673, "distinct": 379, "top_values": {"Admin Fee Adjustment:": 195, "Balance Adjustment:": 195, "County Equalization:": 195, "Food Distributions:": 195, "Gross Distribution:": 195, "Less LEDA:": 195}}
+  B [Tax]: {"non_empty": 6676, "numeric": 6287, "min": "-15773229.61", "max": "735152793.1", "sum": "8890379959", "distinct": 3002, "top_values": {"0": 2492, "Total": 195, "Tax": 194, "0.21": 9, "0.03": 8, "134.75": 6}}
+  C [Penalty]: {"non_empty": 2971, "numeric": 2777, "min": "-789.78", "max": "2962667.07", "sum": "11850668.28", "distinct": 943, "top_values": {"0": 938, "Penalty": 194, "0.1": 11, "0.01": 6, "0.25": 6, "0.88": 6}}
+  D [Interest]: {"non_empty": 2971, "numeric": 2777, "min": "-430.13", "max": "2020568.91", "sum": "8082275.64", "distinct": 952, "top_values": {"0": 910, "Interest": 194, "0.01": 16, "0.03": 11, "0.06": 7, "0.02": 6}}
+  E [Admin]: {"non_empty": 2971, "numeric": 2777, "min": "-4692211.87", "max": "21.93", "sum": "-18768847.48", "distinct": 827, "top_values": {"0": 1087, "Admin": 194, "-0.01": 14, "-0.06": 10, "-0.05": 9, "-0.15": 8}}
+  F [Contracts]: {"non_empty": 2971, "numeric": 2777, "min": "-2410379.18", "max": "0", "sum": "-9641516.72", "distinct": 117, "top_values": {"0": 2519, "Contracts": 194, "-383.39": 4, "-1028": 3, "-11644.78": 3, "-12268.19": 3}}
+  G [Paybacks]: {"non_empty": 2971, "numeric": 2777, "min": "-27990.43", "max": "0", "sum": "-111961.72", "distinct": 6, "value_counts": {"0": 2767, "Paybacks": 194, "-11915.72": 3, "-13434.71": 3, "-2640": 3, "-27990.43": 1}}
+  H [Unrecoverable]: {"non_empty": 2971, "numeric": 2777, "min": "0", "max": "0", "sum": "0", "distinct": 2, "value_counts": {"0": 2777, "Unrecoverable": 194}}
+  I [Disbursement Amount]: {"non_empty": 2971, "numeric": 2777, "min": "-312050.84", "max": "733005447.6", "sum": "2932021791", "distinct": 2050, "top_values": {"Disbursement Amount": 194, "0": 11, "0.03": 10, "0.2": 9, "195.96": 6, "0.02": 5}}
+  J []: {"non_empty": 193, "distinct": 193, "top_values": {"GRTC001": 1, "GRTC002": 1, "GRTC003": 1, "GRTC004": 1, "GRTC005": 1, "GRTC006": 1}}
+
+### Sheet "GRT - INDUSTRY": 17318 rows x 13 columns (Excel rows 1..17318, columns A..M)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=New Mexico\nTaxation and Revenue
+r2: A=Local Government Distribution\nby Industry
+r3: A=Revenue Group: | E=Gross Receipts Tax
+r4: A=Business Activity Month: | E=Sep-2026
+r5: A=Reporting Month: | E=Oct-2026
+r6: A=Distribution Month: | E=November-2026
+r7: A=Report Run: | E=12-Nov-2026
+r8: A=From: | E=October 13, 2026
+r9: A=To: | E=November 10, 2026
+r10: A=Santa Fe County | M=01001
+r11: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r12: B=Agriculture, Forestry, Fishing and Hunting (USA/CAN/MEX)
+r13: B=Current | D=43 | E=1,763,113.61 | F=1,349,010.42 | G=1,351,548.00 | H=97,623.71 | I=98,107.13 | J=24,258.18 | K=24,392.04 | M=0.00
+r14: B=Other | D=25 | E=460,123.83 | F=309,230.44 | G=306,746.81 | H=21,492.50 | I=22,318.75 | J=5,900.43 | K=6,137.50 | M=0.00
+r15: B=Total | D=68 | E=2,223,237.44 | F=1,658,240.86 | G=1,658,294.81 | H=119,116.21 | I=120,425.88 | J=30,158.61 | K=30,529.54 | M=0.00
+r16: B=Mining, Quarrying, and Oil and Gas Extraction (USA/CAN/MEX)
+r17: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r18: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r19: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r20: B=Utilities (USA/CAN/MEX)
+r21: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r22: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r23: B=Total | D=46 | E=23,684,826.87 | F=17,227,659.38 | G=17,307,368.41 | H=1,331,357.72 | I=1,337,481.70 | J=276,951.65 | K=278,243.71 | M=0.00
+r24: B=Construction (USA/CAN/MEX)
+r25: B=Current | D=860 | E=99,113,899.15 | F=74,559,811.58 | G=84,899,094.40 | H=5,802,531.56 | I=6,584,587.93 | J=1,171,538.15 | K=1,347,209.49 | M=0.00
+r26: B=Other | D=381 | E=38,430,145.85 | F=24,068,340.26 | G=11,130,701.06 | H=1,798,669.68 | I=934,621.93 | J=412,040.99 | K=207,891.04 | M=0.00
+r27: B=Total | D=1,241 | E=137,544,045.00 | F=98,628,151.84 | G=96,029,795.46 | H=7,601,201.24 | I=7,519,209.86 | J=1,583,579.14 | K=1,555,100.53 | M=0.00
+r28: B=Sector 31-33 -- Manufacturing (USA/CAN/MEX)
+r29: B=Current | D=1,078 | E=28,621,115.18 | F=10,953,576.54 | G=12,841,769.62 | H=876,815.16 | I=1,028,621.89 | J=163,943.78 | K=191,708.45 | M=0.00
+r30: B=Other | D=398 | E=6,216,756.70 | F=2,310,406.54 | G=1,239,703.22 | H=177,957.94 | I=109,782.24 | J=33,423.42 | K=20,059.23 | M=0.00
+r31: B=Total | D=1,476 | E=34,837,871.87 | F=13,263,983.07 | G=14,081,472.85 | H=1,054,773.10 | I=1,138,404.13 | J=197,367.20 | K=211,767.68 | M=0.00
+r32: B=Wholesale trade
+r33: B=Current | D=53 | E=5,628,603.76 | F=442,435.11 | G=555,141.82 | H=35,930.98 | I=45,097.67 | J=6,554.08 | K=8,240.64 | M=0.00
+r34: B=Other | D=34 | E=570,782.51 | F=169,737.52 | G=45,678.82 | H=13,371.28 | I=3,920.18 | J=2,706.58 | K=745.84 | M=0.00
+r35: B=Total | D=87 | E=6,199,386.27 | F=612,172.63 | G=600,820.64 | H=49,302.26 | I=49,017.85 | J=9,260.66 | K=8,986.48 | M=0.00
+... sampled rows:
+r1708: M=0.00
+r2206: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r2404: B=Total | D=7 | E=1,222.10 | F=915.09 | G=15,611.12 | H=67.11 | I=1,144.81 | J=24.36 | K=415.65 | M=0.00
+r2715: B=Health Care and Social Assistance (USA/CAN/MEX)
+r4639: B=Total | D=86 | E=82,848.13 | F=80,479.94 | G=86,224.41 | H=5,935.41 | I=6,359.05 | J=2,142.78 | K=2,295.74 | M=0.00
+r5075: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r5354: B=Finance and Insurance (USA/CAN/MEX)
+r5740: A=San Jon | M=10214
+r5757: B=Total | D=23 | E=90,640.06 | F=22,292.64 | G=21,253.05 | H=1,811.27 | I=1,726.81 | J=677.14 | K=645.53 | M=0.00
+r5934: B=Utilities (USA/CAN/MEX)
+r6101: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r6777: B=Total | D=4 | E=2,270.24 | F=2,016.01 | G=2,016.01 | H=164.22 | I=164.22 | J=66.28 | K=66.28 | M=0.00
+r6797: B=Total | D=76 | E=4,847,760.51 | F=4,729,671.09 | G=4,647,450.71 | H=385,269.57 | I=381,693.81 | J=155,487.95 | K=154,044.69 | M=0.00
+r7337: B=Current | D=17 | E=300,957.43 | F=280,697.76 | G=299,356.18 | H=23,439.34 | I=25,020.51 | J=3,693.26 | K=3,944.33 | M=0.00
+r7529: B=Current | D=51 | E=377,000.91 | F=350,014.87 | G=447,900.53 | H=28,219.95 | I=36,134.50 | J=10,631.70 | K=13,613.48 | M=0.00
+r8705: B=Total | D=242 | E=1,208,862.40 | F=966,287.35 | G=985,409.44 | H=79,179.79 | I=80,720.24 | J=31,825.24 | K=32,406.91 | M=0.00
+r9839: M=0.00
+r10080: B=Accommodation and Food Services (USA/CAN/MEX)
+r10493: B=Current | D=31 | E=457,061.25 | F=194,996.60 | G=287,189.01 | H=17,975.10 | I=26,435.20 | J=6,629.87 | K=9,764.87 | M=0.00
+r10757: (blank)
+r10780: B=Other | D=3 | E=131.55 | F=119.25 | G=0.00 | H=11.25 | I=0.00 | J=4.37 | K=0.00 | M=0.00
+r11567: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r12262: B=Sector 48-49 -- Transportation and Warehousing (USA/CAN/MEX)
+r12732: (blank)
+r13166: A=Ruidoso, Village of | M=26112
+r13227: B=Total | D=114 | E=1,246,021.59 | F=1,220,676.03 | G=1,431,211.24 | H=99,943.75 | I=118,689.13 | J=52,336.48 | K=62,121.05 | M=0.00
+r14709: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r15477: B=Current | D=16 | E=37,952.68 | F=37,534.46 | G=78,581.07 | H=2,815.09 | I=5,893.58 | J=2,269.19 | K=4,721.77 | M=0.00
+r15832: B=Wholesale trade
+r16317: (blank)
+... last rows:
+r17311: (blank)
+r17312: (blank)
+r17313: B=TIDD Funding
+r17314: M=-1881950.56
+r17315: L=Total: | M=-1881950.56
+r17316: (blank)
+r17317: (blank)
+r17318: B=7-1-6.64 – Local Distribution | M=0
+... column profiles (data rows below Excel row 11):
+  A []: {"non_empty": 166, "distinct": 166, "top_values": {"19 Pueblos District": 1, "Acoma Pueblo": 1, "Alamogordo": 1, "Albuquerque, City of": 1, "Angel Fire": 1, "Anthony, City of": 1}}
+  B []: {"non_empty": 14769, "distinct": 33, "top_values": {"Current": 3400, "Other": 3400, "Total": 3400, "7-1-6.64 – Local Distribution": 167, "All Industries": 167, "Current:": 167}}
+  C []: {"non_empty": 44, "distinct": 29, "value_counts": {"Mesa Del Sol TID District 2": 3, "Mesa Del Sol TID District(Res)": 3, "Mesa Del Sol TID Maxeon": 3, "South Campus TIDD": 3, "Winrock Town Center TID Dist 1": 3, "Winrock Town Center TID Dist 2": 3, "City of Las Cruces TIDD": 2, "Lower Petroglyphs TIDD": 2, "Taos Ski Valley TIDD (Inside TIDD)": 2, "ABQ Dowtown TIF": 1, "ABQ West Central TIF": 1, "Las Cruces Amador Proximo and South TIF": 1, "Las Cruces Apodaca and Lift Up TIF": 1, "Las Cruces E. of Solano Neighborhood TIF": 1, "Las Cruces El Paseo and S. Solano TIF": 1, "Las Cruces Mesquite TIF": 1, "Las Cruces West Picacho TIF": 1, "Los Diamantes TIDD": 1, "Santolina TIDD District 1": 1, "Santolina TIDD District 12": 1, "Santolina TIDD District 14": 1, "Santolina TIDD District 2": 1, "Santolina TIDD District 20": 1, "Santolina TIDD District 3": 1, "Santolina TIDD District 5": 1, "Santolina TIDD District 7": 1, "Santolina TIDD District 8": 1, "Stonegate TIDD": 1, "Village at Rio Rancho TIDD": 1}}
+  D [# Returns]: {"non_empty": 10867, "distinct": 1159, "top_values": {"*": 2520, "0": 763, "3": 383, "4": 272, "5": 249, "6": 201}}
+  E [Total Receipts]: {"non_empty": 10867, "distinct": 7117, "top_values": {"*": 2520, "0.00": 763, "Total Receipts": 166, "1,010.24": 2, "1,015.13": 2, "1,070,977.08": 2}}
+  F [Taxable Receipts]: {"non_empty": 10867, "distinct": 7095, "top_values": {"*": 2520, "0.00": 776, "Taxable Receipts": 166, "1,010.24": 2, "1,046.51": 2, "1,099,608.14": 2}}
+  G [Matched Taxable Receipts]: {"non_empty": 10867, "distinct": 7066, "top_values": {"*": 2520, "0.00": 743, "Matched Taxable Receipts": 166, "1,163.80": 8, "3,676.70": 4, "2,424.24": 3}}
+  H [Total Tax Due]: {"non_empty": 10867, "distinct": 7068, "top_values": {"*": 2520, "0.00": 786, "Total Tax Due": 166, "16.82": 3, "32.09": 3, "33.12": 3}}
+  I [Total Tax Paid]: {"non_empty": 10867, "distinct": 7080, "top_values": {"*": 2520, "0.00": 726, "Total Tax Paid": 166, "58.19": 8, "11.37": 4, "200.00": 4}}
+  J [Recipient Paid]: {"non_empty": 10867, "distinct": 7073, "top_values": {"*": 2520, "0.00": 786, "Recipient Paid": 166, "14.21": 4, "132.19": 3, "16.78": 3}}
+  K [Recipient Due]: {"non_empty": 10867, "distinct": 7071, "top_values": {"*": 2520, "0.00": 726, "Recipient Due": 166, "0.67": 4, "65.54": 4, "1.21": 3}}
+  L []: {"non_empty": 334, "distinct": 1, "value_counts": {"Total:": 334}}
+  M [Adjustment]: {"non_empty": 11903, "distinct": 221, "top_values": {"0.00": 8181, "*": 2520, "0": 813, "Adjustment": 166, "-0.21": 2, "-138105.77": 2}}
+
+### Sheet "CMP - RP - 500": 3921 rows x 10 columns (Excel rows 1..3921, columns A..J)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=New Mexico     Taxation and Revenue
+r2: A=Local Government Distribution Summary
+r3: A=Revenue Group: | B=Compensating Tax
+r4: A=Business Activity Month: | B=September-2026
+r5: A=Reporting Month: | B=October-2026
+r6: A=Distribution Month: | B=November-2026
+r7: A=Report Run: | B=12-Nov-2026
+r8: A=From: | B=13-Oct-2026
+r9: A=To: | B=10-Nov-2026
+r10: A=Santa Fe County | J=CMPC001
+r11: A=Option | B=Tax | C=Penalty | D=Interest | E=Admin | F=Contracts | G=Paybacks | H=Unrecoverable | I=Disbursement Amount
+r12: A=401-County Wide Receipts | B=44822.51 | C=28.14 | D=2.43 | E=-897.06 | F=0 | G=0 | H=0 | I=43956.02
+r13: A=* * 401-Total County Wide Receipts * * | B=44822.51 | C=28.14 | D=2.43 | E=-897.06 | F=0 | G=0 | H=0 | I=43956.02
+r14: A=402-County Wide Receipts-R | B=13791.55 | C=8.56 | D=0.74 | E=-276.02 | F=0 | G=0 | H=0 | I=13524.83
+r15: A=* * 402-Total County Wide Receipts-R * * | B=13791.55 | C=8.56 | D=0.74 | E=-276.02 | F=0 | G=0 | H=0 | I=13524.83
+r16: A=403-County Area Receipts | B=803.92 | C=0.9 | D=0.06 | E=-16.1 | F=0 | G=0 | H=0 | I=788.78
+r17: A=* * 403-Total County Area Receipts * * | B=803.92 | C=0.9 | D=0.06 | E=-16.1 | F=0 | G=0 | H=0 | I=788.78
+r18: A=404-County Area Receipts-R | B=2411.72 | C=2.85 | D=0.19 | E=-48.3 | F=0 | G=0 | H=0 | I=2366.46
+r19: A=* * 404-Total County Area Receipts-R * * | B=2411.72 | C=2.85 | D=0.19 | E=-48.3 | F=0 | G=0 | H=0 | I=2366.46
+r20: A=415-County Regional Transit | B=6895.76 | C=4.24 | D=0.35 | E=-138.01 | F=0 | G=0 | H=0 | I=6762.34
+r21: A=* * 415-Total County Regional Transit * * | B=6895.76 | C=4.24 | D=0.35 | E=-138.01 | F=0 | G=0 | H=0 | I=6762.34
+r22: A=435-County Emer & Med Serv | B=13791.55 | C=8.56 | D=0.74 | E=-276.02 | F=0 | G=0 | H=0 | I=13524.83
+r23: A=* * 435-Total County Emer & Med Serv * * | B=13791.55 | C=8.56 | D=0.74 | E=-276.02 | F=0 | G=0 | H=0 | I=13524.83
+r24: A=Total | B=82517.01 | C=53.25 | D=4.51 | E=-1651.51 | F=0 | G=0 | H=0 | I=80923.26
+r25: A=Total Food Deductions: | B=0
+r26: A=Total Medical Deductions: | B=0
+r27: B=Total
+r28: A=Balance Adjustment: | B=0
+r29: A=Gross Distribution: | B=82574.77
+r30: A=Food Distributions: | B=0
+r31: A=Medical Distributions: | B=0
+r32: A=Municipal Equivalent Distribution: | B=0
+r33: A=Municipal Eq Contracts: | B=0
+r34: A=7-1-6.64 – Local Distribution: | B=0
+r35: A=County Equalization: | B=0
+... sampled rows:
+r611: A=Total Unrecoverable: | B=0
+r749: A=Total Food Deductions: | B=0
+r773: A=* * 403-Total County Area Receipts * * | B=259.48 | C=0.29 | D=0.02 | E=-5.2 | F=0 | G=0 | H=0 | I=254.59
+r972: A=401-County Wide Receipts | B=382923.89 | C=2.1 | D=0.14 | E=-7658.52 | F=0 | G=0 | H=0 | I=375267.61
+r1261: A=Total Food Deductions: | B=0
+r1343: B=Total
+r1376: A=Food Distributions: | B=0
+r1379: A=Municipal Eq Contracts: | B=0
+r1477: A=* * 602-Total Municipal Receipts-R * * | B=2008.74 | C=4.93 | D=0.53 | E=-40.28 | F=0 | G=0 | H=0 | I=1973.92
+r1564: A=Total | B=7338.8 | C=0.99 | D=0.24 | E=-93.91 | F=0 | G=0 | H=0 | I=7246.12
+r1677: A=Total Food Deductions: | B=0
+r1684: A=Municipal Equivalent Distribution: | B=0
+r1870: A=Food Distributions: | B=0
+r1966: A=601-Municipal Receipts | B=3.37 | C=0 | D=0 | E=-0.07 | F=0 | G=0 | H=0 | I=3.3
+r2213: B=Total
+r2220: A=7-1-6.64 – Local Distribution: | B=0
+r2269: A=Gross Distribution: | B=676.88
+r2328: A=Municipal Equivalent Distribution: | B=0
+r2355: A=Municipal Eq Contracts: | B=0
+r2466: A=Admin Fee Adjustment: | B=0
+r2676: A=Municipal Equivalent Distribution: | B=0
+r2744: A=602-Municipal Receipts-R | B=8922.03 | C=0 | D=0 | E=-178.44 | F=0 | G=0 | H=0 | I=8743.59
+r2903: A=Total Contracts: | B=0
+r2976: A=Municipal Equivalent Distribution: | B=0
+r3002: A=Municipal Equivalent Distribution: | B=0
+r3015: A=Option | B=Tax | C=Penalty | D=Interest | E=Admin | F=Contracts | G=Paybacks | H=Unrecoverable | I=Disbursement Amount
+r3025: B=Total
+r3336: A=Total Paybacks: | B=0
+r3364: A=Less LEDA: | B=0
+r3472: A=601-Municipal Receipts | B=274.38 | C=0 | D=0 | E=-5.49 | F=0 | G=0 | H=0 | I=268.89
+... last rows:
+r3914: A=Small Cities: | B=0
+r3915: A=Total Administrative Fees: | B=-120224.56
+r3916: A=Admin Fee Adjustment: | B=0
+r3917: A=Total Contracts: | B=0
+r3918: A=Total Paybacks: | B=0
+r3919: A=Total Unrecoverable: | B=0
+r3920: A=Less LEDA: | B=-803.36
+r3921: A=Total Distributed: | B=22967137.37
+... column profiles (data rows below Excel row 11):
+  A [Option]: {"non_empty": 3768, "distinct": 217, "top_values": {"Admin Fee Adjustment:": 141, "Balance Adjustment:": 141, "County Equalization:": 141, "Food Distributions:": 141, "Gross Distribution:": 141, "Less LEDA:": 141}}
+  B [Tax]: {"non_empty": 3771, "numeric": 3490, "min": "-120224.56", "max": "23088165.29", "sum": "184166997.4", "distinct": 926, "top_values": {"0": 2115, "Total": 141, "Tax": 140, "455.61": 6, "13791.55": 4, "152.59": 4}}
+  C [Penalty]: {"non_empty": 1092, "numeric": 952, "min": "0", "max": "10454.98", "sum": "41819.92", "distinct": 277, "top_values": {"0": 303, "Penalty": 140, "0.1": 22, "0.2": 19, "0.8": 16, "0.29": 14}}
+  D [Interest]: {"non_empty": 1092, "numeric": 952, "min": "0", "max": "3098.34", "sum": "12393.36", "distinct": 157, "top_values": {"0": 290, "Interest": 140, "0.01": 68, "0.02": 42, "0.06": 29, "0.03": 26}}
+  E [Admin]: {"non_empty": 1092, "numeric": 952, "min": "-120224.56", "max": "0", "sum": "-480898.24", "distinct": 353, "top_values": {"0": 229, "Admin": 140, "-0.01": 9, "-0.04": 8, "-0.1": 8, "-0.06": 7}}
+  F [Contracts]: {"non_empty": 1092, "numeric": 952, "min": "0", "max": "0", "sum": "0", "distinct": 2, "value_counts": {"0": 952, "Contracts": 140}}
+  G [Paybacks]: {"non_empty": 1092, "numeric": 952, "min": "0", "max": "0", "sum": "0", "distinct": 2, "value_counts": {"0": 952, "Paybacks": 140}}
+  H [Unrecoverable]: {"non_empty": 1092, "numeric": 952, "min": "0", "max": "0", "sum": "0", "distinct": 2, "value_counts": {"0": 952, "Unrecoverable": 140}}
+  I [Disbursement Amount]: {"non_empty": 1092, "numeric": 952, "min": "0.07", "max": "22967940.73", "sum": "91871762.92", "distinct": 543, "top_values": {"Disbursement Amount": 140, "460.34": 6, "0.26": 4, "13524.83": 4, "149.74": 4, "18.51": 4}}
+  J []: {"non_empty": 139, "distinct": 139, "top_values": {"CMPC002": 1, "CMPC003": 1, "CMPC004": 1, "CMPC005": 1, "CMPC006": 1, "CMPC007": 1}}
+
+### Sheet "CMP - INDUSTRY": 7458 rows x 13 columns (Excel rows 1..7458, columns A..M)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=New Mexico\nTaxation and Revenue
+r2: A=Local Government Distribution\nby Industry
+r3: A=Revenue Group: | E=Compensating Tax
+r4: A=Business Activity Month: | E=Sep-2026
+r5: A=Reporting Month: | E=Oct-2026
+r6: A=Distribution Month: | E=November-2026
+r7: A=Report Run: | E=12-Nov-2026
+r8: A=From: | E=October 13, 2026
+r9: A=To: | E=November 10, 2026
+r10: A=Santa Fe County | M=01001
+r11: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r12: B=Mining, Quarrying, and Oil and Gas Extraction (USA/CAN/MEX)
+r13: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r14: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r15: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r16: B=Utilities (USA/CAN/MEX)
+r17: B=Current | D=3 | E=29,665.76 | F=29,665.76 | G=29,665.72 | H=2,042.71 | I=2,042.71 | J=573.56 | K=573.55 | M=0.00
+r18: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r19: B=Total | D=3 | E=29,665.76 | F=29,665.76 | G=29,665.72 | H=2,042.71 | I=2,042.71 | J=573.56 | K=573.55 | M=0.00
+r20: B=Construction (USA/CAN/MEX)
+r21: B=Current | D=7 | E=16,568.32 | F=9,076.82 | G=9,076.77 | H=679.02 | I=679.02 | J=155.27 | K=155.27 | M=0.00
+r22: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r23: B=Total | D=7 | E=16,568.32 | F=9,076.82 | G=9,076.77 | H=679.02 | I=679.02 | J=155.27 | K=155.27 | M=0.00
+r24: B=Sector 31-33 -- Manufacturing (USA/CAN/MEX)
+r25: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r26: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r27: B=Total | D=18 | E=213,523.14 | F=179,105.17 | G=213,415.41 | H=14,522.23 | I=17,331.38 | J=2,628.65 | K=3,121.84 | M=0.00
+r28: B=Wholesale Trade (USA/CAN/MEX)
+r29: B=Current | D=36 | E=201,411.90 | F=177,520.86 | G=183,276.08 | H=14,503.05 | I=14,974.03 | J=2,563.86 | K=2,646.61 | M=0.00
+r30: B=Other | D=7 | E=4,073.86 | F=4,073.86 | G=136.60 | H=331.95 | I=9.97 | J=59.11 | K=2.44 | M=0.00
+r31: B=Total | D=43 | E=205,485.76 | F=181,594.72 | G=183,412.68 | H=14,835.00 | I=14,984.00 | J=2,622.97 | K=2,649.05 | M=0.00
+r32: B=Sector 44-45 -- Retail Trade (USA/CAN/MEX)
+r33: B=Current | D=83 | E=2,230,899.29 | F=1,908,034.35 | G=1,934,968.01 | H=154,642.19 | I=156,847.36 | J=27,963.46 | K=28,350.69 | M=0.00
+r34: B=Other | D=9 | E=37,977.96 | F=34,052.33 | G=72.36 | H=2,788.04 | I=5.89 | J=489.51 | K=1.01 | M=0.00
+r35: B=Total | D=92 | E=2,268,877.25 | F=1,942,086.68 | G=1,935,040.37 | H=157,430.23 | I=156,853.25 | J=28,452.97 | K=28,351.70 | M=0.00
+... sampled rows:
+r1186: B=Utilities (USA/CAN/MEX)
+r1462: B=Total | D=47 | E=1,093,460.00 | F=924,653.61 | G=935,828.11 | H=60,680.39 | I=61,413.72 | J=24,618.89 | K=24,916.42 | M=0.00
+r1510: B=Total | D=6 | E=161,091.48 | F=136,674.56 | G=136,674.74 | H=8,969.27 | I=9,040.25 | J=3,638.96 | K=3,667.75 | M=0.00
+r1909: B=Total | D=3 | E=153.09 | F=153.09 | G=153.07 | H=11.58 | I=11.58 | J=4.08 | K=4.08 | M=0.00
+r2486: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r2650: (blank)
+r2716: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r2722: B=Total | D=4 | E=1,012.24 | F=1,012.24 | G=2,122.09 | H=82.24 | I=172.42 | J=30.75 | K=64.46 | M=0.00
+r2918: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r3092: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r3318: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r3333: B=Finance and Insurance (USA/CAN/MEX)
+r3704: B=Current | D=0 | E=0.00 | F=0.00 | G=233.61 | H=0.00 | I=19.39 | J=0.00 | K=7.65 | M=0.00
+r3896: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r4390: B=Current | D=8 | E=4,699.93 | F=4,699.93 | G=4,699.84 | H=375.37 | I=375.37 | J=66.77 | K=66.75 | M=0.00
+r4404: A=Chama | M=17118
+r4503: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r4620: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r4675: B=Current: | D=4 | E=19,494.28 | F=19,084.03 | G=19,084.14 | H=1,383.60 | I=1,383.60 | J=508.11 | K=508.12 | M=0.00
+r4897: B=Current | D=9 | E=37,919.70 | F=37,919.70 | G=37,806.54 | H=3,109.55 | I=3,099.18 | J=854.42 | K=852.08 | M=0.00
+r5316: B=Total | D=10 | E=1,227.58 | F=1,227.58 | G=1,227.59 | H=87.43 | I=89.44 | J=16.20 | K=16.29 | M=0.00
+r5452: B=Professional, Scientific, and Technical Services (USA/CAN/MEX)
+r5770: A=Vaughn | M=24207
+r5916: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r5968: B=Sector 44-45 -- Retail Trade (USA/CAN/MEX)
+r5994: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r6015: A=Ruidoso, Village of | M=26112
+r6636: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r6692: M=0.00
+r6908: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+... last rows:
+r7451: B=Total | D=39 | E=3,237,167.15 | F=2,837,502.32 | G=2,786,694.81 | H=206,739.61 | I=205,693.81 | J=206,739.62 | K=205,693.81 | M=0.00
+r7452: (blank)
+r7453: (blank)
+r7454: B=All Industries
+r7455: B=Current: | D=1,450 | E=341,987,593.39 | F=310,784,646.24 | G=356,568,165.03 | H=21,033,090.36 | I=23,642,331.43 | J=21,033,090.14 | K=23,642,331.43 | M=0.00
+r7456: B=Other: | D=193 | E=106,530,047.53 | F=(1,645,680.27) | G=(6,175,743.95) | H=(298,896.30) | I=(554,166.14) | J=(298,896.41) | K=(554,166.14)
+r7457: M=0.00
+r7458: B=Total: | D=1,643 | E=448,517,640.92 | F=309,138,965.97 | G=350,392,421.07 | H=20,734,194.06 | I=23,088,165.29 | J=20,734,193.73 | K=23,088,165.29 | M=0.00
+... column profiles (data rows below Excel row 11):
+  A []: {"non_empty": 140, "distinct": 140, "top_values": {"Alamogordo": 1, "Albuquerque, City of": 1, "Angel Fire": 1, "Anthony, City of": 1, "Artesia": 1, "Aztec": 1}}
+  B []: {"non_empty": 6744, "distinct": 29, "value_counts": {"Current": 1545, "Other": 1545, "Total": 1545, "All Industries": 141, "Current:": 141, "Other:": 141, "Sector 44-45 -- Retail Trade (USA/CAN/MEX)": 141, "Total:": 141, "Information (USA/CAN/MEX)": 136, "Professional, Scientific, and Technical Services (USA/CAN/MEX)": 133, "Other Services (except Public Administration) (USA/CAN/MEX)": 131, "Wholesale Trade (USA/CAN/MEX)": 116, "Unclassified Establishments": 106, "Sector 31-33 -- Manufacturing (USA/CAN/MEX)": 93, "Educational Services (USA/CAN/MEX)": 92, "Finance and Insurance (USA/CAN/MEX)": 72, "Health Care and Social Assistance (USA/CAN/MEX)": 72, "Accommodation and Food Services (USA/CAN/MEX)": 69, "Sector 48-49 -- Transportation and Warehousing (USA/CAN/MEX)": 63, "Real Estate and Rental and Leasing (USA/CAN/MEX)": 61, "Utilities (USA/CAN/MEX)": 60, "Construction (USA/CAN/MEX)": 58, "Administrative and Support and Waste Management and Remediation Services (USA/CAN/MEX)": 39, "Mining, Quarrying, and Oil and Gas Extraction (USA/CAN/MEX)": 29, "Arts, Entertainment, and Recreation (USA/CAN/MEX)": 28, "Management of Companies and Enterprises (USA/CAN/MEX)": 13, "Wholesale trade": 13, "Agriculture, Forestry, Fishing and Hunting (USA/CAN/MEX)": 10, "Public administration": 10}}
+  C []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  D [# Returns]: {"non_empty": 5198, "distinct": 162, "top_values": {"*": 1956, "0": 1062, "3": 329, "6": 202, "4": 191, "7": 177}}
+  E [Total Receipts]: {"non_empty": 5198, "distinct": 1467, "top_values": {"*": 1956, "0.00": 1062, "Total Receipts": 140, "2.93": 8, "3.43": 8, "23.98": 5}}
+  F [Taxable Receipts]: {"non_empty": 5198, "distinct": 1465, "top_values": {"*": 1956, "0.00": 1063, "Taxable Receipts": 140, "2.93": 8, "3.43": 8, "23.98": 5}}
+  G [Matched Taxable Receipts]: {"non_empty": 5198, "distinct": 1662, "top_values": {"*": 1956, "0.00": 920, "Matched Taxable Receipts": 140, "714.49": 5, "10,376.79": 4, "10,755.97": 4}}
+  H [Total Tax Due]: {"non_empty": 5198, "distinct": 1490, "top_values": {"*": 1956, "0.00": 1063, "Total Tax Due": 140, "1,165.30": 4, "10,783.96": 4, "10.26": 4}}
+  I [Total Tax Paid]: {"non_empty": 5198, "distinct": 1635, "top_values": {"*": 1956, "0.00": 910, "Total Tax Paid": 140, "0.26": 11, "0.20": 6, "0.24": 6}}
+  J [Recipient Paid]: {"non_empty": 5198, "distinct": 1547, "top_values": {"*": 1956, "0.00": 1063, "Recipient Paid": 140, "0.07": 6, "0.55": 5, "0.06": 4}}
+  K [Recipient Due]: {"non_empty": 5198, "distinct": 1651, "top_values": {"*": 1956, "0.00": 912, "Recipient Due": 140, "0.10": 14, "0.12": 12, "0.14": 9}}
+  L []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  M [Adjustment]: {"non_empty": 5338, "distinct": 143, "top_values": {"0.00": 3102, "*": 1956, "Adjustment": 140, "01123": 1, "01320": 1, "02002": 1}}
+
+### Sheet "ITG - RP - 500": 2552 rows x 10 columns (Excel rows 1..2552, columns A..J)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=New Mexico     Taxation and Revenue
+r2: A=Local Government Distribution Summary
+r3: A=Revenue Group: | B=Interstate Telecomm Gross Receipts
+r4: A=Business Activity Month: | B=September-2026
+r5: A=Reporting Month: | B=October-2026
+r6: A=Distribution Month: | B=November-2026
+r7: A=Report Run: | B=12-Nov-2026
+r8: A=From: | B=13-Oct-2026
+r9: A=To: | B=10-Nov-2026
+r10: A=General Fund-Interstate Telecomm | J=FNDSITG
+r11: A=Option | B=Tax | C=Penalty | D=Interest | E=Admin | F=Contracts | G=Paybacks | H=Unrecoverable | I=Disbursement Amount
+r12: A=390-State Share | B=66505.66 | C=49.42 | D=8.86 | E=0 | F=0 | G=0 | H=0 | I=66563.94
+r13: A=* * 390-Total State Share * * | B=66505.66 | C=49.42 | D=8.86 | E=0 | F=0 | G=0 | H=0 | I=66563.94
+r14: A=690-Muni Share - State | B=8781.19 | C=1.59 | D=0.01 | E=0 | F=0 | G=0 | H=0 | I=8782.79
+r15: A=* * 690-Total Muni Share - State * * | B=8781.19 | C=1.59 | D=0.01 | E=0 | F=0 | G=0 | H=0 | I=8782.79
+r16: A=Total | B=75286.85 | C=51.01 | D=8.87 | E=0 | F=0 | G=0 | H=0 | I=75346.73
+r17: A=Total Food Deductions: | B=0
+r18: A=Total Medical Deductions: | B=0
+r19: B=Total
+r20: A=Balance Adjustment: | B=0
+r21: A=Gross Distribution: | B=75346.73
+r22: A=Food Distributions: | B=0
+r23: A=Medical Distributions: | B=0
+r24: A=Municipal Equivalent Distribution: | B=0
+r25: A=Municipal Eq Contracts: | B=0
+r26: A=7-1-6.64 – Local Distribution: | B=0
+r27: A=County Equalization: | B=0
+r28: A=Small Cities: | B=0
+r29: A=Total Administrative Fees: | B=0
+r30: A=Admin Fee Adjustment: | B=0
+r31: A=Total Contracts: | B=0
+r32: A=Total Paybacks: | B=0
+r33: A=Total Unrecoverable: | B=0
+r34: A=Less LEDA: | B=0
+r35: A=Total Distributed: | B=75346.73
+... sampled rows:
+r611: A=Total Distributed: | B=485.63
+r665: A=Total Food Deductions: | B=0
+r700: A=Small Cities: | B=0
+r749: A=Total Administrative Fees: | B=0
+r751: A=Total Contracts: | B=0
+r773: A=Total Administrative Fees: | B=0
+r878: A=690-Muni Share - State | B=57.91 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=57.91
+r881: A=Total Food Deductions: | B=0
+r948: A=Hatch | J=ITGM204
+r972: A=Artesia | J=ITGM205
+r1119: A=* * 690-Total Muni Share - State * * | B=21.88 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=21.88
+r1261: A=Option | B=Tax | C=Penalty | D=Interest | E=Admin | F=Contracts | G=Paybacks | H=Unrecoverable | I=Disbursement Amount
+r1343: A=Medical Distributions: | B=0
+r1376: A=Total Paybacks: | B=0
+r1379: A=Total Distributed: | B=19.34
+r1477: A=Option | B=Tax | C=Penalty | D=Interest | E=Admin | F=Contracts | G=Paybacks | H=Unrecoverable | I=Disbursement Amount
+r1564: A=Small Cities: | B=0
+r1677: A=Gross Distribution: | B=4.41
+r1684: A=Small Cities: | B=0
+r1870: A=Food Distributions: | B=0
+r1966: A=Food Distributions: | B=0
+r2071: A=Total Contracts: | B=0
+r2213: A=Total Administrative Fees: | B=0
+r2220: A=Peralta | J=ITGM412
+r2254: A=Food Distributions: | B=0
+r2269: A=Option | B=Tax | C=Penalty | D=Interest | E=Admin | F=Contracts | G=Paybacks | H=Unrecoverable | I=Disbursement Amount
+r2328: A=Municipal Equivalent Distribution: | B=0
+r2349: A=Gross Distribution: | B=28.76
+r2355: A=County Equalization: | B=0
+r2466: A=Total Medical Deductions: | B=0
+... last rows:
+r2545: A=Small Cities: | B=0
+r2546: A=Total Administrative Fees: | B=0
+r2547: A=Admin Fee Adjustment: | B=0
+r2548: A=Total Contracts: | B=0
+r2549: A=Total Paybacks: | B=0
+r2550: A=Total Unrecoverable: | B=0
+r2551: A=Less LEDA: | B=0
+r2552: A=Total Distributed: | B=97550.67
+... column profiles (data rows below Excel row 11):
+  A [Option]: {"non_empty": 2434, "distinct": 131, "top_values": {"Admin Fee Adjustment:": 106, "Balance Adjustment:": 106, "County Equalization:": 106, "Food Distributions:": 106, "Gross Distribution:": 106, "Less LEDA:": 106}}
+  B [Tax]: {"non_empty": 2437, "numeric": 2226, "min": "0", "max": "97550.67", "sum": "780063.56", "distinct": 116, "top_values": {"0": 1696, "Total": 106, "Tax": 105, "0.04": 5, "0.07": 5, "0.1": 5}}
+  C [Penalty]: {"non_empty": 423, "distinct": 9, "value_counts": {"0": 303, "Penalty": 105, "11.41": 3, "2.1": 3, "7.9": 3, "1.59": 2, "49.42": 2, "51.01": 1, "72.42": 1}}
+  D [Interest]: {"non_empty": 423, "distinct": 9, "value_counts": {"0": 303, "Interest": 105, "0.08": 3, "1.42": 3, "2.66": 3, "0.01": 2, "8.86": 2, "13.03": 1, "8.87": 1}}
+  E [Admin]: {"non_empty": 423, "distinct": 2, "value_counts": {"0": 318, "Admin": 105}}
+  F [Contracts]: {"non_empty": 423, "distinct": 2, "value_counts": {"0": 318, "Contracts": 105}}
+  G [Paybacks]: {"non_empty": 423, "distinct": 2, "value_counts": {"0": 318, "Paybacks": 105}}
+  H [Unrecoverable]: {"non_empty": 423, "distinct": 2, "value_counts": {"0": 318, "Unrecoverable": 105}}
+  I [Disbursement Amount]: {"non_empty": 423, "distinct": 109, "top_values": {"Disbursement Amount": 105, "0.04": 3, "0.07": 3, "0.1": 3, "0.2": 3, "0.24": 3}}
+  J []: {"non_empty": 104, "distinct": 104, "top_values": {"ITGM032": 1, "ITGM037": 1, "ITGM100": 1, "ITGM101": 1, "ITGM102": 1, "ITGM103": 1}}
+
+### Sheet "ITG - INDUSTRY": 2111 rows x 13 columns (Excel rows 1..2111, columns A..M)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=New Mexico\nTaxation and Revenue
+r2: A=Local Government Distribution\nby Industry
+r3: A=Revenue Group: | E=Interstate Telecomm Gross Receipts
+r4: A=Business Activity Month: | E=Sep-2026
+r5: A=Reporting Month: | E=Oct-2026
+r6: A=Distribution Month: | E=November-2026
+r7: A=Report Run: | E=12-Nov-2026
+r8: A=From: | E=October 13, 2026
+r9: A=To: | E=November 10, 2026
+r10: A=Santa Fe, City of | M=01123
+r11: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r12: B=Sector 44-45 -- Retail Trade (USA/CAN/MEX)
+r13: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r14: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r15: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r16: B=Information (USA/CAN/MEX)
+r17: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r18: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r19: B=Total | D=29 | E=116,844.98 | F=116,844.98 | G=122,479.53 | H=4,965.92 | I=5,205.38 | J=1,577.41 | K=1,653.47 | M=0.00
+r20: B=Professional, Scientific, and Technical Services (USA/CAN/MEX)
+r21: B=Current | D=3 | E=7,137.50 | F=7,137.50 | G=7,137.41 | H=303.34 | I=303.34 | J=96.36 | K=96.36 | M=0.00
+r22: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r23: B=Total | D=3 | E=7,137.50 | F=7,137.50 | G=7,137.41 | H=303.34 | I=303.34 | J=96.36 | K=96.36 | M=0.00
+r24: B=Other Services (except Public Administration) (USA/CAN/MEX)
+r25: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r26: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r27: B=Total | D=8 | E=6,844.95 | F=6,844.95 | G=6,883.29 | H=290.91 | I=292.54 | J=92.40 | K=92.94 | M=0.00
+r28: B=Unclassified Establishments
+r29: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r30: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r31: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r32: (blank)
+r33: (blank)
+r34: B=All Industries
+r35: B=Current: | D=39 | E=146,844.98 | F=146,844.98 | G=154,462.35 | H=6,240.92 | I=6,564.65 | J=1,982.41 | K=2,085.26 | M=0.00
+... sampled rows:
+r245: B=Other: | D=1 | E=31.66 | F=31.66 | G=0.00 | H=1.35 | I=0.00 | J=0.43 | K=0.00
+r307: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r332: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r370: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r611: B=Other: | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00
+r665: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r700: B=Other: | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00
+r749: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r751: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r773: B=Other Services (except Public Administration) (USA/CAN/MEX)
+r794: (blank)
+r878: A=Causey | M=11408
+r881: B=Current | D=0 | E=0.00 | F=0.00 | G=5.41 | H=0.00 | I=0.23 | J=0.00 | K=0.07 | M=0.00
+r948: M=0.00
+r972: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r1119: B=Total | D=6 | E=3,625.64 | F=3,625.64 | G=3,625.65 | H=154.09 | I=154.09 | J=48.95 | K=48.95 | M=0.00
+r1261: A=Clayton | M=18128
+r1291: B=Current: | D=5 | E=43.06 | F=43.06 | G=43.06 | H=1.83 | I=1.83 | J=0.58 | K=0.58 | M=0.00
+r1343: B=Other Services (except Public Administration) (USA/CAN/MEX)
+r1376: (blank)
+r1379: B=Current: | D=21 | E=18,227.36 | F=18,227.36 | G=18,390.35 | H=774.67 | I=781.59 | J=246.06 | K=248.27 | M=0.00
+r1477: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r1564: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r1623: B=Information (USA/CAN/MEX)
+r1677: B=Unclassified Establishments
+r1684: B=Current: | D=23 | E=9,579.51 | F=9,579.51 | G=9,618.35 | H=407.13 | I=408.78 | J=129.32 | K=129.84 | M=0.00
+r1870: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r1966: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r2010: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r2071: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+... last rows:
+r2104: B=Total | D=5 | E=94,013.64 | F=94,013.64 | G=102,367.76 | H=3,995.58 | I=4,350.63 | J=3,995.58 | K=4,350.63 | M=0.00
+r2105: (blank)
+r2106: (blank)
+r2107: B=All Industries
+r2108: B=Current: | D=93 | E=2,662,960.53 | F=2,630,395.81 | G=2,281,188.94 | H=111,791.87 | I=96,967.45 | J=111,791.87 | K=96,967.45 | M=0.00
+r2109: B=Other: | D=20 | E=30,825.92 | F=27,325.92 | G=12,110.35 | H=1,161.34 | I=583.22 | J=1,161.34 | K=583.22
+r2110: M=0.00
+r2111: B=Total: | D=113 | E=2,693,786.45 | F=2,657,721.73 | G=2,293,299.29 | H=112,953.21 | I=97,550.67 | J=112,953.21 | K=97,550.67 | M=0.00
+... column profiles (data rows below Excel row 11):
+  A []: {"non_empty": 105, "distinct": 105, "top_values": {"Alamogordo": 1, "Albuquerque, City of": 1, "Angel Fire": 1, "Anthony, City of": 1, "Artesia": 1, "Aztec": 1}}
+  B []: {"non_empty": 1572, "distinct": 16, "value_counts": {"Current": 287, "Other": 287, "Total": 287, "All Industries": 106, "Current:": 106, "Information (USA/CAN/MEX)": 106, "Other:": 106, "Total:": 106, "Other Services (except Public Administration) (USA/CAN/MEX)": 74, "Professional, Scientific, and Technical Services (USA/CAN/MEX)": 38, "Unclassified Establishments": 33, "Sector 44-45 -- Retail Trade (USA/CAN/MEX)": 24, "Administrative and Support and Waste Management and Remediation Services (USA/CAN/MEX)": 5, "Health Care and Social Assistance (USA/CAN/MEX)": 3, "Public administration": 2, "Wholesale Trade (USA/CAN/MEX)": 2}}
+  C []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  D [# Returns]: {"non_empty": 1284, "distinct": 43, "top_values": {"*": 509, "0": 257, "# Returns": 105, "3": 45, "1": 28, "9": 28}}
+  E [Total Receipts]: {"non_empty": 1284, "distinct": 261, "top_values": {"*": 509, "0.00": 260, "Total Receipts": 105, "1,241.82": 4, "1,461.51": 4, "1,745.55": 4}}
+  F [Taxable Receipts]: {"non_empty": 1284, "distinct": 261, "top_values": {"*": 509, "0.00": 260, "Taxable Receipts": 105, "1,241.82": 4, "1,461.51": 4, "1,745.55": 4}}
+  G [Matched Taxable Receipts]: {"non_empty": 1284, "distinct": 202, "top_values": {"*": 509, "0.00": 277, "Matched Taxable Receipts": 105, "326.35": 5, "1,241.88": 4, "1,656.47": 4}}
+  H [Total Tax Due]: {"non_empty": 1284, "distinct": 259, "top_values": {"*": 509, "0.00": 260, "Total Tax Due": 105, "0.78": 4, "108.58": 4, "115.12": 4}}
+  I [Total Tax Paid]: {"non_empty": 1284, "distinct": 202, "top_values": {"*": 509, "0.00": 277, "Total Tax Paid": 105, "13.87": 5, "0.78": 4, "108.58": 4}}
+  J [Recipient Paid]: {"non_empty": 1284, "distinct": 266, "top_values": {"*": 509, "0.00": 262, "Recipient Paid": 105, "0.25": 4, "1.29": 4, "1.37": 4}}
+  K [Recipient Due]: {"non_empty": 1284, "distinct": 215, "top_values": {"*": 509, "0.00": 278, "Recipient Due": 105, "0.25": 4, "1.29": 4, "1.35": 4}}
+  L []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  M [Adjustment]: {"non_empty": 1389, "distinct": 108, "top_values": {"0.00": 670, "*": 509, "Adjustment": 105, "01320": 1, "02100": 1, "02200": 1}}
+
+### Sheet "LVT - RP - 500": 56 rows x 10 columns (Excel rows 1..56, columns A..J)
+(whole sheet shown; Excel row numbers)
+r1: A=New Mexico     Taxation and Revenue
+r2: A=Local Government Distribution Summary
+r3: A=Revenue Group: | B=Leased Vehicle Surcharge and Gross Receipts
+r4: A=Business Activity Month: | B=September-2026
+r5: A=Reporting Month: | B=October-2026
+r6: A=Distribution Month: | B=November-2026
+r7: A=Report Run: | B=12-Nov-2026
+r8: A=From: | B=13-Oct-2026
+r9: A=To: | B=10-Nov-2026
+r10: A=Leased Vehicle Gross Receipts Tax and Surcharge | J=LVT
+r11: A=Option | B=Tax | C=Penalty | D=Interest | E=Admin | F=Contracts | G=Paybacks | H=Unrecoverable | I=Disbursement Amount
+r12: A=LVT General Fund | B=0 | C=240 | D=0 | E=0 | F=0 | G=0 | H=0 | I=240
+r13: A=Leased Vehicle -Infrastructure | B=706568.91 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=706568.91
+r14: A=Leased Vehicle - County Road | B=235522.98 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=235522.98
+r15: A=Leased Vehicle Surcharge | B=427216 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=427216
+r16: A=Total | B=1369307.89 | C=240 | D=0 | E=0 | F=0 | G=0 | H=0 | I=1369547.89
+r17: A=Total Food Deductions: | B=0
+r18: A=Total Medical Deductions: | B=0
+r19: B=Total
+r20: A=Balance Adjustment: | B=0
+r21: A=Gross Distribution: | B=1369547.89
+r22: A=Food Distributions: | B=0
+r23: A=Medical Distributions: | B=0
+r24: A=Municipal Equivalent Distribution: | B=0
+r25: A=Municipal Eq Contracts: | B=0
+r26: A=7-1-6.64 – Local Distribution: | B=0
+r27: A=County Equalization: | B=0
+r28: A=Small Cities: | B=0
+r29: A=Total Administrative Fees: | B=0
+r30: A=Admin Fee Adjustment: | B=0
+r31: A=Total Contracts: | B=0
+r32: A=Total Paybacks: | B=0
+r33: A=Total Unrecoverable: | B=0
+r34: A=Less LEDA: | B=0
+r35: A=Total Distributed: | B=1369547.89
+r36: B=Tax | C=Penalty | D=Interest | E=Admin | F=Contracts | G=Paybacks | H=Unrecoverable | I=Disbursement Amount
+r37: A=Grand Total: | B=1369307.89 | C=240 | D=0 | E=0 | F=0 | G=0 | H=0 | I=1369547.89
+r38: A=Total Food Deductions: | B=0
+r39: A=Total Medical Deductions: | B=0
+r40: B=Total
+r41: A=Balance Adjustment: | B=0
+r42: A=Gross Distribution: | B=1369547.89
+r43: A=Food Distributions: | B=0
+r44: A=Medical Distributions: | B=0
+r45: A=Municipal Equivalent Distribution: | B=0
+r46: A=Municipal Equivalent Contracts: | B=0
+r47: A=7-1-6.64 – Local Distributions: | B=0
+r48: A=County Equalization: | B=0
+r49: A=Small Cities: | B=0
+r50: A=Total Administrative Fees: | B=0
+r51: A=Admin Fee Adjustment: | B=0
+r52: A=Total Contracts: | B=0
+r53: A=Total Paybacks: | B=0
+r54: A=Total Unrecoverable: | B=0
+r55: A=Less LEDA: | B=0
+r56: A=Total Distributed: | B=1369547.89
+
+### Sheet "LVT - INDUSTRY": 230 rows x 13 columns (Excel rows 1..230, columns A..M)
+(whole sheet shown; Excel row numbers)
+r1: A=New Mexico\nTaxation and Revenue
+r2: A=Local Government Distribution\nby Industry
+r3: A=Revenue Group: | E=Leased Vehicle Surcharge and Gross Receipts
+r4: A=Business Activity Month: | E=Sep-2026
+r5: A=Reporting Month: | E=Oct-2026
+r6: A=Distribution Month: | E=November-2026
+r7: A=Report Run: | E=12-Nov-2026
+r8: A=From: | E=October 13, 2026
+r9: A=To: | E=November 10, 2026
+r10: A=LVT General Fund | M=LVTGNF
+r11: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r12: B=Construction (USA/CAN/MEX)
+r13: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r14: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r15: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=10.00 | M=0.00
+r16: B=Sector 31-33 -- Manufacturing (USA/CAN/MEX)
+r17: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=10.00 | M=0.00
+r18: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r19: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=15.00 | M=0.00
+r20: B=Sector 44-45 -- Retail Trade (USA/CAN/MEX)
+r21: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=20.00 | M=0.00
+r22: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=90.00 | M=0.00
+r23: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=110.00 | M=0.00
+r24: B=Sector 48-49 -- Transportation and Warehousing (USA/CAN/MEX)
+r25: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r26: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r27: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r28: B=Finance and Insurance (USA/CAN/MEX)
+r29: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r30: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r31: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r32: B=Real Estate and Rental and Leasing (USA/CAN/MEX)
+r33: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r34: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=40.00 | M=0.00
+r35: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=45.00 | M=0.00
+r36: B=Administrative and Support and Waste Management and Remediation Services (USA/CAN/MEX)
+r37: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r38: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r39: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r40: B=Other Services (except Public Administration) (USA/CAN/MEX)
+r41: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=10.00 | M=0.00
+r42: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=10.00 | M=0.00
+r43: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=20.00 | M=0.00
+r44: B=Public administration
+r45: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r46: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=20.00 | M=0.00
+r47: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=20.00 | M=0.00
+r48: B=Unclassified Establishments
+r49: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r50: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r51: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=5.00 | M=0.00
+r52: (blank)
+r53: (blank)
+r54: B=All Industries
+r55: B=Current: | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=70.00 | M=0.00
+r56: B=Other: | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=170.00
+r57: M=0.00
+r58: B=Total: | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=240.00 | M=0.00
+r59: A=Leased Vehicle -Infrastructure | M=LVTS444
+r60: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r61: B=Wholesale Trade (USA/CAN/MEX)
+r62: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r63: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r64: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r65: B=Sector 44-45 -- Retail Trade (USA/CAN/MEX)
+r66: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r67: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r68: B=Total | D=8 | E=103,848.71 | F=103,264.71 | G=103,264.80 | H=5,163.24 | I=5,163.24 | J=3,872.43 | K=3,872.42 | M=0.00
+r69: B=Sector 48-49 -- Transportation and Warehousing (USA/CAN/MEX)
+r70: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r71: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r72: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r73: B=Real Estate and Rental and Leasing (USA/CAN/MEX)
+r74: B=Current | D=10 | E=12,682,835.59 | F=10,005,629.25 | G=10,666,349.20 | H=500,281.47 | I=533,317.46 | J=375,211.10 | K=399,988.10 | M=0.00
+r75: B=Other | D=3 | E=16,524.60 | F=16,247.18 | G=2,243.20 | H=812.36 | I=112.16 | J=609.27 | K=84.12 | M=0.00
+r76: B=Total | D=13 | E=12,699,360.19 | F=10,021,876.43 | G=10,668,592.40 | H=501,093.83 | I=533,429.62 | J=375,820.37 | K=400,072.22 | M=0.00
+r77: B=Other Services (except Public Administration) (USA/CAN/MEX)
+r78: B=Current | D=3 | E=5,348,789.80 | F=5,348,789.80 | G=5,348,789.80 | H=267,439.49 | I=267,439.49 | J=200,579.62 | K=200,579.62 | M=0.00
+r79: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r80: B=Total | D=3 | E=5,348,789.80 | F=5,348,789.80 | G=5,348,789.80 | H=267,439.49 | I=267,439.49 | J=200,579.62 | K=200,579.62 | M=0.00
+r81: B=Unclassified Establishments
+r82: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r83: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r84: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r85: (blank)
+r86: (blank)
+r87: B=All Industries
+r88: B=Current: | D=23 | E=20,824,330.90 | F=18,146,540.56 | G=18,807,260.60 | H=907,327.04 | I=940,363.03 | J=680,495.28 | K=705,272.27 | M=0.00
+r89: B=Other: | D=5 | E=48,863.60 | F=48,586.18 | G=34,577.20 | H=2,429.31 | I=1,728.86 | J=1,821.98 | K=1,296.64
+r90: M=0.00
+r91: B=Total: | D=28 | E=20,873,194.50 | F=18,195,126.74 | G=18,841,837.80 | H=909,756.35 | I=942,091.89 | J=682,317.26 | K=706,568.91 | M=0.00
+r92: A=Leased Vehicle - County Road | M=LVTS444C
+r93: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r94: B=Wholesale Trade (USA/CAN/MEX)
+r95: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r96: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r97: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r98: B=Sector 44-45 -- Retail Trade (USA/CAN/MEX)
+r99: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r100: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r101: B=Total | D=8 | E=103,848.71 | F=103,264.71 | G=103,264.80 | H=5,163.24 | I=5,163.24 | J=1,290.81 | K=1,290.82 | M=0.00
+r102: B=Sector 48-49 -- Transportation and Warehousing (USA/CAN/MEX)
+r103: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r104: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r105: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r106: B=Real Estate and Rental and Leasing (USA/CAN/MEX)
+r107: B=Current | D=10 | E=12,682,835.59 | F=10,005,629.25 | G=10,666,349.20 | H=500,281.47 | I=533,317.46 | J=125,070.37 | K=133,329.36 | M=0.00
+r108: B=Other | D=3 | E=16,524.60 | F=16,247.18 | G=2,243.20 | H=812.36 | I=112.16 | J=203.09 | K=28.04 | M=0.00
+r109: B=Total | D=13 | E=12,699,360.19 | F=10,021,876.43 | G=10,668,592.40 | H=501,093.83 | I=533,429.62 | J=125,273.46 | K=133,357.40 | M=0.00
+r110: B=Other Services (except Public Administration) (USA/CAN/MEX)
+r111: B=Current | D=3 | E=5,348,789.80 | F=5,348,789.80 | G=5,348,789.80 | H=267,439.49 | I=267,439.49 | J=66,859.87 | K=66,859.87 | M=0.00
+r112: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r113: B=Total | D=3 | E=5,348,789.80 | F=5,348,789.80 | G=5,348,789.80 | H=267,439.49 | I=267,439.49 | J=66,859.87 | K=66,859.87 | M=0.00
+r114: B=Unclassified Establishments
+r115: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r116: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r117: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r118: (blank)
+r119: (blank)
+r120: B=All Industries
+r121: B=Current: | D=23 | E=20,824,330.90 | F=18,146,540.56 | G=18,807,260.60 | H=907,327.04 | I=940,363.03 | J=226,831.76 | K=235,090.76 | M=0.00
+r122: B=Other: | D=5 | E=48,863.60 | F=48,586.18 | G=34,577.20 | H=2,429.31 | I=1,728.86 | J=607.33 | K=432.22
+r123: M=0.00
+r124: B=Total: | D=28 | E=20,873,194.50 | F=18,195,126.74 | G=18,841,837.80 | H=909,756.35 | I=942,091.89 | J=227,439.09 | K=235,522.98 | M=0.00
+r125: A=Leased Vehicle Surcharge | M=LVTS445
+r126: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r127: B=Construction (USA/CAN/MEX)
+r128: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=0.00 | M=0.00
+r129: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=0.00 | M=0.00
+r130: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=10.00 | J=0.00 | K=0.00 | M=0.00
+r131: B=Sector 31-33 -- Manufacturing (USA/CAN/MEX)
+r132: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=10.00 | J=0.00 | K=0.00 | M=0.00
+r133: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=0.00 | M=0.00
+r134: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=15.00 | J=0.00 | K=0.00 | M=0.00
+r135: B=Wholesale Trade (USA/CAN/MEX)
+r136: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r137: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r138: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r139: B=Sector 44-45 -- Retail Trade (USA/CAN/MEX)
+r140: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r141: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r142: B=Total | D=8 | E=1,304.00 | F=1,304.00 | G=1,304.00 | H=1,304.00 | I=1,414.00 | J=1,304.00 | K=1,304.00 | M=0.00
+r143: B=Sector 48-49 -- Transportation and Warehousing (USA/CAN/MEX)
+r144: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=0.00 | M=0.00
+r145: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r146: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r147: B=Finance and Insurance (USA/CAN/MEX)
+r148: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=0.00 | M=0.00
+r149: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r150: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=0.00 | M=0.00
+r151: B=Real Estate and Rental and Leasing (USA/CAN/MEX)
+r152: B=Current | D=10 | E=277,134.00 | F=277,134.00 | G=295,124.00 | H=277,134.00 | I=295,129.00 | J=277,134.00 | K=295,124.00 | M=0.00
+r153: B=Other | D=3 | E=744.00 | F=744.00 | G=0.00 | H=744.00 | I=40.00 | J=744.00 | K=0.00 | M=0.00
+r154: B=Total | D=13 | E=277,878.00 | F=277,878.00 | G=295,124.00 | H=277,878.00 | I=295,169.00 | J=277,878.00 | K=295,124.00 | M=0.00
+r155: B=Administrative and Support and Waste Management and Remediation Services (USA/CAN/MEX)
+r156: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=0.00 | M=0.00
+r157: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r158: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=0.00 | M=0.00
+r159: B=Other Services (except Public Administration) (USA/CAN/MEX)
+r160: B=Current | D=3 | E=95,982.00 | F=95,982.00 | G=96,994.00 | H=95,982.00 | I=97,004.00 | J=95,982.00 | K=96,994.00 | M=0.00
+r161: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=10.00 | J=0.00 | K=0.00 | M=0.00
+r162: B=Total | D=3 | E=95,982.00 | F=95,982.00 | G=96,994.00 | H=95,982.00 | I=97,014.00 | J=95,982.00 | K=96,994.00 | M=0.00
+r163: B=Public administration
+r164: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r165: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=20.00 | J=0.00 | K=0.00 | M=0.00
+r166: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=20.00 | J=0.00 | K=0.00 | M=0.00
+r167: B=Unclassified Establishments
+r168: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r169: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r170: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r171: (blank)
+r172: (blank)
+r173: B=All Industries
+r174: B=Current: | D=23 | E=408,214.00 | F=408,214.00 | G=427,216.00 | H=408,214.00 | I=427,286.00 | J=408,214.00 | K=427,216.00 | M=0.00
+r175: B=Other: | D=5 | E=744.00 | F=744.00 | G=0.00 | H=744.00 | I=170.00 | J=744.00 | K=0.00
+r176: M=0.00
+r177: B=Total: | D=28 | E=408,958.00 | F=408,958.00 | G=427,216.00 | H=408,958.00 | I=427,456.00 | J=408,958.00 | K=427,216.00 | M=0.00
+r178: A=Grand Total | M=ZZZZZ
+r179: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r180: B=Construction (USA/CAN/MEX)
+r181: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=5.00 | M=0.00
+r182: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=5.00 | M=0.00
+r183: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=10.00 | J=0.00 | K=10.00 | M=0.00
+r184: B=Sector 31-33 -- Manufacturing (USA/CAN/MEX)
+r185: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=10.00 | J=0.00 | K=10.00 | M=0.00
+r186: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=5.00 | M=0.00
+r187: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=15.00 | J=0.00 | K=15.00 | M=0.00
+r188: B=Wholesale Trade (USA/CAN/MEX)
+r189: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r190: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r191: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r192: B=Sector 44-45 -- Retail Trade (USA/CAN/MEX)
+r193: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r194: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r195: B=Total | D=8 | E=105,152.71 | F=104,568.71 | G=104,568.80 | H=6,467.24 | I=6,577.24 | J=6,467.24 | K=6,577.24 | M=0.00
+r196: B=Sector 48-49 -- Transportation and Warehousing (USA/CAN/MEX)
+r197: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=5.00 | M=0.00
+r198: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r199: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r200: B=Finance and Insurance (USA/CAN/MEX)
+r201: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=5.00 | M=0.00
+r202: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r203: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=5.00 | M=0.00
+r204: B=Real Estate and Rental and Leasing (USA/CAN/MEX)
+r205: B=Current | D=10 | E=12,959,969.59 | F=10,282,763.25 | G=10,961,473.20 | H=777,415.47 | I=828,446.46 | J=777,415.47 | K=828,446.46 | M=0.00
+r206: B=Other | D=3 | E=17,268.60 | F=16,991.18 | G=2,243.20 | H=1,556.36 | I=152.16 | J=1,556.36 | K=152.16 | M=0.00
+r207: B=Total | D=13 | E=12,977,238.19 | F=10,299,754.43 | G=10,963,716.40 | H=778,971.83 | I=828,598.62 | J=778,971.83 | K=828,598.62 | M=0.00
+r208: B=Administrative and Support and Waste Management and Remediation Services (USA/CAN/MEX)
+r209: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=5.00 | M=0.00
+r210: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r211: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=5.00 | J=0.00 | K=5.00 | M=0.00
+r212: B=Other Services (except Public Administration) (USA/CAN/MEX)
+r213: B=Current | D=3 | E=5,444,771.80 | F=5,444,771.80 | G=5,445,783.80 | H=363,421.49 | I=364,443.49 | J=363,421.49 | K=364,443.49 | M=0.00
+r214: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=10.00 | J=0.00 | K=10.00 | M=0.00
+r215: B=Total | D=3 | E=5,444,771.80 | F=5,444,771.80 | G=5,445,783.80 | H=363,421.49 | I=364,453.49 | J=363,421.49 | K=364,453.49 | M=0.00
+r216: B=Public administration
+r217: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r218: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=20.00 | J=0.00 | K=20.00 | M=0.00
+r219: B=Total | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=20.00 | J=0.00 | K=20.00 | M=0.00
+r220: B=Unclassified Establishments
+r221: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r222: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r223: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r224: (blank)
+r225: (blank)
+r226: B=All Industries
+r227: B=Current: | D=23 | E=21,232,544.90 | F=18,554,754.56 | G=19,234,476.60 | H=1,315,541.04 | I=1,367,649.03 | J=1,315,541.04 | K=1,367,649.03 | M=0.00
+r228: B=Other: | D=5 | E=49,607.60 | F=49,330.18 | G=34,577.20 | H=3,173.31 | I=1,898.86 | J=3,173.31 | K=1,898.86
+r229: M=0.00
+r230: B=Total: | D=28 | E=21,282,152.50 | F=18,604,084.74 | G=19,269,053.80 | H=1,318,714.35 | I=1,369,547.89 | J=1,318,714.35 | K=1,369,547.89 | M=0.00
+
+### Sheet "GGR - RP - 500": 57 rows x 10 columns (Excel rows 1..57, columns A..J)
+(whole sheet shown; Excel row numbers)
+r1: A=New Mexico     Taxation and Revenue
+r2: A=Local Government Distribution Summary
+r3: A=Revenue Group: | B=Governmental Gross Receipts
+r4: A=Business Activity Month: | B=September-2026
+r5: A=Reporting Month: | B=October-2026
+r6: A=Distribution Month: | B=November-2026
+r7: A=Report Run: | B=12-Nov-2026
+r8: A=From: | B=13-Oct-2026
+r9: A=To: | B=10-Nov-2026
+r10: A=Governmental Gross Receipts | J=GGR
+r11: A=Option | B=Tax | C=Penalty | D=Interest | E=Admin | F=Contracts | G=Paybacks | H=Unrecoverable | I=Disbursement Amount
+r12: A=State Park & Rec Area Capital | B=821068.18 | C=983.62 | D=295.39 | E=0 | F=0 | G=0 | H=0 | I=822347.19
+r13: A=General Fund - GGRT Hospital | B=3712344.56 | C=2789.69 | D=103.55 | E=0 | F=0 | G=0 | H=0 | I=3715237.8
+r14: A=Office of Cultural Affairs | B=58681.14 | C=70.15 | D=20.68 | E=0 | F=0 | G=0 | H=0 | I=58771.97
+r15: A=NMFA Public Project Revolving | B=4401516.84 | C=5273.1 | D=1582.93 | E=0 | F=0 | G=0 | H=0 | I=4408372.87
+r16: A=NM Youth Conservation Corp | B=586859.5 | C=703.19 | D=211.99 | E=0 | F=0 | G=0 | H=0 | I=587774.68
+r17: A=Total | B=9580470.22 | C=9819.75 | D=2214.54 | E=0 | F=0 | G=0 | H=0 | I=9592504.51
+r18: A=Total Food Deductions: | B=0
+r19: A=Total Medical Deductions: | B=0
+r20: B=Total
+r21: A=Balance Adjustment: | B=0
+r22: A=Gross Distribution: | B=9592504.51
+r23: A=Food Distributions: | B=0
+r24: A=Medical Distributions: | B=0
+r25: A=Municipal Equivalent Distribution: | B=0
+r26: A=Municipal Eq Contracts: | B=0
+r27: A=7-1-6.64 – Local Distribution: | B=0
+r28: A=County Equalization: | B=0
+r29: A=Small Cities: | B=0
+r30: A=Total Administrative Fees: | B=0
+r31: A=Admin Fee Adjustment: | B=0
+r32: A=Total Contracts: | B=0
+r33: A=Total Paybacks: | B=0
+r34: A=Total Unrecoverable: | B=0
+r35: A=Less LEDA: | B=0
+r36: A=Total Distributed: | B=9592504.51
+r37: B=Tax | C=Penalty | D=Interest | E=Admin | F=Contracts | G=Paybacks | H=Unrecoverable | I=Disbursement Amount
+r38: A=Grand Total: | B=9580470.22 | C=9819.75 | D=2214.54 | E=0 | F=0 | G=0 | H=0 | I=9592504.51
+r39: A=Total Food Deductions: | B=0
+r40: A=Total Medical Deductions: | B=0
+r41: B=Total
+r42: A=Balance Adjustment: | B=0
+r43: A=Gross Distribution: | B=9592504.51
+r44: A=Food Distributions: | B=0
+r45: A=Medical Distributions: | B=0
+r46: A=Municipal Equivalent Distribution: | B=0
+r47: A=Municipal Equivalent Contracts: | B=0
+r48: A=7-1-6.64 – Local Distributions: | B=0
+r49: A=County Equalization: | B=0
+r50: A=Small Cities: | B=0
+r51: A=Total Administrative Fees: | B=0
+r52: A=Admin Fee Adjustment: | B=0
+r53: A=Total Contracts: | B=0
+r54: A=Total Paybacks: | B=0
+r55: A=Total Unrecoverable: | B=0
+r56: A=Less LEDA: | B=0
+r57: A=Total Distributed: | B=9592504.51
+
+### Sheet "GGR - INDUSTRY": 131 rows x 13 columns (Excel rows 1..131, columns A..M)
+(whole sheet shown; Excel row numbers)
+r1: A=New Mexico\nTaxation and Revenue
+r2: A=Local Government Distribution\nby Industry
+r3: A=Revenue Group: | E=Governmental Gross Receipts
+r4: A=Business Activity Month: | E=Sep-2026
+r5: A=Reporting Month: | E=Oct-2026
+r6: A=Distribution Month: | E=November-2026
+r7: A=Report Run: | E=12-Nov-2026
+r8: A=From: | E=October 13, 2026
+r9: A=To: | E=November 10, 2026
+r10: A=Governmental Gross Receipts | M=FNDGGR
+r11: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r12: B=Utilities (USA/CAN/MEX)
+r13: B=Current | D=36 | E=28,476,683.44 | F=26,476,558.48 | G=26,771,055.20 | H=1,323,827.95 | I=1,338,734.71 | J=1,323,827.95 | K=1,338,734.71 | M=0.00
+r14: B=Other | D=26 | E=2,316,473.07 | F=2,316,368.70 | G=2,017,294.80 | H=115,818.45 | I=100,925.44 | J=115,818.45 | K=100,925.44 | M=0.00
+r15: B=Total | D=62 | E=30,793,156.51 | F=28,792,927.18 | G=28,788,350.00 | H=1,439,646.40 | I=1,439,660.15 | J=1,439,646.40 | K=1,439,660.15 | M=0.00
+r16: B=Sector 31-33 -- Manufacturing (USA/CAN/MEX)
+r17: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r18: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r19: B=Total | D=5 | E=200,285.13 | F=198,507.87 | G=198,508.00 | H=9,925.40 | I=9,940.40 | J=9,925.40 | K=9,940.40 | M=0.00
+r20: B=Wholesale Trade (USA/CAN/MEX)
+r21: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r22: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r23: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r24: B=Sector 44-45 -- Retail Trade (USA/CAN/MEX)
+r25: B=Current | D=3 | E=29,354.75 | F=29,354.75 | G=41,010.80 | H=1,467.74 | I=2,064.39 | J=1,467.74 | K=2,064.39 | M=0.00
+r26: B=Other | D=3 | E=11,464.84 | F=11,464.84 | G=11,464.80 | H=573.24 | I=593.01 | J=573.24 | K=593.01 | M=0.00
+r27: B=Total | D=6 | E=40,819.59 | F=40,819.59 | G=52,475.60 | H=2,040.98 | I=2,657.40 | J=2,040.98 | K=2,657.40 | M=0.00
+r28: B=Real Estate and Rental and Leasing (USA/CAN/MEX)
+r29: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r30: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r31: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r32: B=Professional, Scientific, and Technical Services (USA/CAN/MEX)
+r33: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r34: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r35: B=Total | D=7 | E=315,376.62 | F=315,376.62 | G=321,908.20 | H=15,768.84 | I=16,095.41 | J=15,768.84 | K=16,095.41 | M=0.00
+r36: B=Administrative and Support and Waste Management and Remediation Services (USA/CAN/MEX)
+r37: B=Current | D=3 | E=433,210.29 | F=429,163.91 | G=429,163.80 | H=21,458.19 | I=21,458.19 | J=21,458.19 | K=21,458.19 | M=0.00
+r38: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r39: B=Total | D=3 | E=433,210.29 | F=429,163.91 | G=429,163.80 | H=21,458.19 | I=21,458.19 | J=21,458.19 | K=21,458.19 | M=0.00
+r40: B=Educational Services (USA/CAN/MEX)
+r41: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r42: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r43: B=Total | D=9 | E=2,704,902.70 | F=2,637,318.87 | G=2,637,318.80 | H=131,865.94 | I=131,871.09 | J=131,865.94 | K=131,871.09 | M=0.00
+r44: B=Health Care and Social Assistance (USA/CAN/MEX)
+r45: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r46: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r47: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r48: B=Other Services (except Public Administration) (USA/CAN/MEX)
+r49: B=Current | D=11 | E=171,684,603.54 | F=67,155,315.89 | G=67,459,810.60 | H=3,357,765.79 | I=3,372,990.53 | J=3,357,765.79 | K=3,372,990.53 | M=0.00
+r50: B=Other | D=5 | E=345,094.13 | F=345,094.13 | G=374,588.40 | H=17,254.71 | I=19,208.56 | J=17,254.71 | K=19,208.56 | M=0.00
+r51: B=Total | D=16 | E=172,029,697.67 | F=67,500,410.02 | G=67,834,399.00 | H=3,375,020.50 | I=3,392,199.09 | J=3,375,020.50 | K=3,392,199.09 | M=0.00
+r52: B=Public administration
+r53: B=Current | D=65 | E=80,876,391.41 | F=65,756,708.47 | G=68,274,603.00 | H=3,287,835.43 | I=3,418,223.68 | J=3,287,835.43 | K=3,418,223.68 | M=0.00
+r54: B=Other | D=80 | E=18,174,179.03 | F=18,070,914.78 | G=18,039,076.20 | H=580,840.67 | I=853,028.08 | J=580,840.67 | K=853,028.08 | M=0.00
+r55: B=Total | D=145 | E=99,050,570.44 | F=83,827,623.25 | G=86,313,679.20 | H=3,868,676.10 | I=4,271,251.76 | J=3,868,676.10 | K=4,271,251.76 | M=0.00
+r56: B=Public Administration (USA/CAN/MEX)
+r57: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r58: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r59: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r60: B=Unclassified Establishments
+r61: B=Current | D=9 | E=1,358,204.52 | F=1,358,204.52 | G=1,353,171.80 | H=67,910.23 | I=67,678.29 | J=67,910.23 | K=67,678.29 | M=0.00
+r62: B=Other | D=24 | E=251,561.59 | F=211,397.59 | G=199,423.40 | H=10,569.89 | I=9,986.17 | J=10,569.89 | K=9,986.17 | M=0.00
+r63: B=Total | D=33 | E=1,609,766.11 | F=1,569,602.11 | G=1,552,595.20 | H=78,480.12 | I=77,664.46 | J=78,480.12 | K=77,664.46 | M=0.00
+r64: (blank)
+r65: (blank)
+r66: B=All Industries
+r67: B=Current: | D=147 | E=297,442,799.21 | F=168,814,472.53 | G=171,944,513.20 | H=8,440,723.66 | I=8,601,944.69 | J=8,440,723.66 | K=8,601,944.69 | M=0.00
+r68: B=Other: | D=143 | E=21,234,840.87 | F=21,091,308.25 | G=20,777,915.80 | H=731,860.37 | I=990,559.82 | J=731,860.37 | K=990,559.82
+r69: M=0.00
+r70: B=Total: | D=290 | E=318,677,640.08 | F=189,905,780.78 | G=192,722,429.00 | H=9,172,584.03 | I=9,592,504.51 | J=9,172,584.03 | K=9,592,504.51 | M=0.00
+r71: A=Grand Total | M=ZZZZZ
+r72: D=# Returns | E=Total Receipts | F=Taxable Receipts | G=Matched Taxable Receipts | H=Total Tax Due | I=Total Tax Paid | J=Recipient Paid | K=Recipient Due | M=Adjustment
+r73: B=Utilities (USA/CAN/MEX)
+r74: B=Current | D=36 | E=28,476,683.44 | F=26,476,558.48 | G=26,771,055.20 | H=1,323,827.95 | I=1,338,734.71 | J=1,323,827.95 | K=1,338,734.71 | M=0.00
+r75: B=Other | D=26 | E=2,316,473.07 | F=2,316,368.70 | G=2,017,294.80 | H=115,818.45 | I=100,925.44 | J=115,818.45 | K=100,925.44 | M=0.00
+r76: B=Total | D=62 | E=30,793,156.51 | F=28,792,927.18 | G=28,788,350.00 | H=1,439,646.40 | I=1,439,660.15 | J=1,439,646.40 | K=1,439,660.15 | M=0.00
+r77: B=Sector 31-33 -- Manufacturing (USA/CAN/MEX)
+r78: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r79: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r80: B=Total | D=5 | E=200,285.13 | F=198,507.87 | G=198,508.00 | H=9,925.40 | I=9,940.40 | J=9,925.40 | K=9,940.40 | M=0.00
+r81: B=Wholesale Trade (USA/CAN/MEX)
+r82: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r83: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r84: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r85: B=Sector 44-45 -- Retail Trade (USA/CAN/MEX)
+r86: B=Current | D=3 | E=29,354.75 | F=29,354.75 | G=41,010.80 | H=1,467.74 | I=2,064.39 | J=1,467.74 | K=2,064.39 | M=0.00
+r87: B=Other | D=3 | E=11,464.84 | F=11,464.84 | G=11,464.80 | H=573.24 | I=593.01 | J=573.24 | K=593.01 | M=0.00
+r88: B=Total | D=6 | E=40,819.59 | F=40,819.59 | G=52,475.60 | H=2,040.98 | I=2,657.40 | J=2,040.98 | K=2,657.40 | M=0.00
+r89: B=Real Estate and Rental and Leasing (USA/CAN/MEX)
+r90: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r91: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r92: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r93: B=Professional, Scientific, and Technical Services (USA/CAN/MEX)
+r94: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r95: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r96: B=Total | D=7 | E=315,376.62 | F=315,376.62 | G=321,908.20 | H=15,768.84 | I=16,095.41 | J=15,768.84 | K=16,095.41 | M=0.00
+r97: B=Administrative and Support and Waste Management and Remediation Services (USA/CAN/MEX)
+r98: B=Current | D=3 | E=433,210.29 | F=429,163.91 | G=429,163.80 | H=21,458.19 | I=21,458.19 | J=21,458.19 | K=21,458.19 | M=0.00
+r99: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r100: B=Total | D=3 | E=433,210.29 | F=429,163.91 | G=429,163.80 | H=21,458.19 | I=21,458.19 | J=21,458.19 | K=21,458.19 | M=0.00
+r101: B=Educational Services (USA/CAN/MEX)
+r102: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r103: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r104: B=Total | D=9 | E=2,704,902.70 | F=2,637,318.87 | G=2,637,318.80 | H=131,865.94 | I=131,871.09 | J=131,865.94 | K=131,871.09 | M=0.00
+r105: B=Health Care and Social Assistance (USA/CAN/MEX)
+r106: B=Current | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r107: B=Other | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r108: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r109: B=Other Services (except Public Administration) (USA/CAN/MEX)
+r110: B=Current | D=11 | E=171,684,603.54 | F=67,155,315.89 | G=67,459,810.60 | H=3,357,765.79 | I=3,372,990.53 | J=3,357,765.79 | K=3,372,990.53 | M=0.00
+r111: B=Other | D=5 | E=345,094.13 | F=345,094.13 | G=374,588.40 | H=17,254.71 | I=19,208.56 | J=17,254.71 | K=19,208.56 | M=0.00
+r112: B=Total | D=16 | E=172,029,697.67 | F=67,500,410.02 | G=67,834,399.00 | H=3,375,020.50 | I=3,392,199.09 | J=3,375,020.50 | K=3,392,199.09 | M=0.00
+r113: B=Public administration
+r114: B=Current | D=65 | E=80,876,391.41 | F=65,756,708.47 | G=68,274,603.00 | H=3,287,835.43 | I=3,418,223.68 | J=3,287,835.43 | K=3,418,223.68 | M=0.00
+r115: B=Other | D=80 | E=18,174,179.03 | F=18,070,914.78 | G=18,039,076.20 | H=580,840.67 | I=853,028.08 | J=580,840.67 | K=853,028.08 | M=0.00
+r116: B=Total | D=145 | E=99,050,570.44 | F=83,827,623.25 | G=86,313,679.20 | H=3,868,676.10 | I=4,271,251.76 | J=3,868,676.10 | K=4,271,251.76 | M=0.00
+r117: B=Public Administration (USA/CAN/MEX)
+r118: B=Current | D=0 | E=0.00 | F=0.00 | G=0.00 | H=0.00 | I=0.00 | J=0.00 | K=0.00 | M=0.00
+r119: B=Other | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r120: B=Total | D=* | E=* | F=* | G=* | H=* | I=* | J=* | K=* | M=*
+r121: B=Unclassified Establishments
+r122: B=Current | D=9 | E=1,358,204.52 | F=1,358,204.52 | G=1,353,171.80 | H=67,910.23 | I=67,678.29 | J=67,910.23 | K=67,678.29 | M=0.00
+r123: B=Other | D=24 | E=251,561.59 | F=211,397.59 | G=199,423.40 | H=10,569.89 | I=9,986.17 | J=10,569.89 | K=9,986.17 | M=0.00
+r124: B=Total | D=33 | E=1,609,766.11 | F=1,569,602.11 | G=1,552,595.20 | H=78,480.12 | I=77,664.46 | J=78,480.12 | K=77,664.46 | M=0.00
+r125: (blank)
+r126: (blank)
+r127: B=All Industries
+r128: B=Current: | D=147 | E=297,442,799.21 | F=168,814,472.53 | G=171,944,513.20 | H=8,440,723.66 | I=8,601,944.69 | J=8,440,723.66 | K=8,601,944.69 | M=0.00
+r129: B=Other: | D=143 | E=21,234,840.87 | F=21,091,308.25 | G=20,777,915.80 | H=731,860.37 | I=990,559.82 | J=731,860.37 | K=990,559.82
+r130: M=0.00
+r131: B=Total: | D=290 | E=318,677,640.08 | F=189,905,780.78 | G=192,722,429.00 | H=9,172,584.03 | I=9,592,504.51 | J=9,172,584.03 | K=9,592,504.51 | M=0.00

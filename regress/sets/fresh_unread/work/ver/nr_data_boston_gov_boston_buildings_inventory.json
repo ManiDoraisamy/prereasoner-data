@@ -1,0 +1,50 @@
+{
+ "id": "nr_data_boston_gov_boston_buildings_inventory",
+ "answers": [
+  {
+   "id": "nr_data_boston_gov_boston_buildings_inventory#1",
+   "answer": "NEEP Cold Climate Specifications",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_buildings_inventory.xlsx', sheet_name='Heat Pump Specifications', header=None)\nrow = df[df[0].astype(str).str.strip().str.lower() == 'ductless']\nresult = str(row.iloc[0, 1]).strip()"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_buildings_inventory#5",
+   "answer": "20033",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_buildings_inventory.xlsx', sheet_name='Packages', header=None)\n\nenvelope_start = df[df[0].astype(str).str.strip() == 'Envelope Packages'].index[0]\nretrofit_start = df[df[0].astype(str).str.strip() == 'Retrofit Packages'].index[0]\n\nenvelope_df = df.iloc[envelope_start:retrofit_start].copy()\nenvelope_df = envelope_df[envelope_df[0].astype(str).str.strip().str.lower().str.startswith('insulate attic')]\n\nresult = int(pd.to_numeric(envelope_df[14], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_buildings_inventory#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_buildings_inventory.xlsx', sheet_name='Envelope Specifications', header=None)\nrow = df[df[0].astype(str).str.strip().str.lower() == 'standard retrofit']\ntext = str(row.iloc[0, 1]).lower()\nresult = 'yes' if 'air sealing' in text or 'caulking' in text else 'no'"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_buildings_inventory#7",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_buildings_inventory.xlsx', sheet_name='Packages', header=None)\nhp_rows = df.iloc[4:19]\ncol_c = pd.to_numeric(hp_rows[2], errors='coerce').fillna(0)\nresult = int((col_c > 500).sum())"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_buildings_inventory#8",
+   "answer": "12651",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_buildings_inventory.xlsx', sheet_name='Packages', header=None)\nhp_rows = df.iloc[4:19]\ncol_e = pd.to_numeric(hp_rows[4], errors='coerce').fillna(0)\nresult = int(col_e[col_e >= 1000].sum())"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_buildings_inventory#9",
+   "answer": "21",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_buildings_inventory.xlsx', sheet_name='Packages', header=None)\nhp_rows = df.iloc[4:19]\ncol_m = pd.to_numeric(hp_rows[12], errors='coerce').fillna(0)\nvalid = col_m[col_m >= 1]\nmean_val = valid.mean()\nresult = int(mean_val) if mean_val.is_integer() else float(mean_val)"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_buildings_inventory#10",
+   "answer": "4006",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_buildings_inventory.xlsx', sheet_name='Packages', header=None)\nhp_rows = df.iloc[4:19]\ncol_g = pd.to_numeric(hp_rows[6], errors='coerce').fillna(0)\nresult = int(col_g[col_g >= 100].sum())"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_buildings_inventory#11",
+   "answer": "MassCEC VRF Manual",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_buildings_inventory.xlsx', sheet_name='Heat Pump Specifications', header=None)\nvrf_row = df[df[0].astype(str).str.strip().str.upper() == 'VRF']\nresult = str(vrf_row.iloc[0, 1]).strip()"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_buildings_inventory#12",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_buildings_inventory.xlsx', sheet_name='Envelope Rules', header=None)\ncol_idx = None\nfor col in df.columns:\n    if df[col].astype(str).str.contains('Exterior Roof Insulation', case=False, na=False).any():\n        col_idx = col\n        break\nreqs = df[col_idx].dropna().astype(str).tolist()\nis_flat = any('flat' in r.lower() for r in reqs)\nresult = 'yes' if is_flat else 'no'"
+  }
+ ]
+}

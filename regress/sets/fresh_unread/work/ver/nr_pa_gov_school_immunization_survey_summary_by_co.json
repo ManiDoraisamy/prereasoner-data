@@ -1,0 +1,40 @@
+{
+ "id": "nr_pa_gov_school_immunization_survey_summary_by_co",
+ "answers": [
+  {
+   "id": "nr_pa_gov_school_immunization_survey_summary_by_co#5",
+   "answer": "12th Grade - Total",
+   "program": "import pandas as pd\n\nwb = pd.read_excel('nr_pa_gov_school_immunization_survey_summary_by_co.xlsx', sheet_name='Sheet3', header=None)\n\n# Find the header row containing 'Grade' and 'Provisionally'\nheader_idx = None\nfor idx, row in wb.iterrows():\n    row_str = ' '.join(row.dropna().astype(str))\n    if 'Grade' in row_str and 'Provisionally' in row_str:\n        header_idx = idx\n        break\n\nheader = wb.iloc[header_idx]\nprov_col = None\nfor col_idx, val in header.items():\n    if pd.notna(val) and 'Provisionally' in str(val):\n        prov_col = col_idx\n        break\n\n# Extract counts for 7th Grade and 12th Grade\ngrades = {}\nfor idx in range(header_idx + 1, len(wb)):\n    grade_name = wb.iloc[idx, 0]\n    if pd.notna(grade_name) and ('7th Grade' in str(grade_name) or '12th Grade' in str(grade_name)):\n        val = wb.iloc[idx, prov_col]\n        grades[str(grade_name)] = float(val)\n\nresult = max(grades, key=grades.get)"
+  },
+  {
+   "id": "nr_pa_gov_school_immunization_survey_summary_by_co#13",
+   "answer": "43",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_school_immunization_survey_summary_by_co.xlsx', sheet_name='Sheet7', header=None)\ngrade_rows = df[df[0].astype(str).str.contains('Total', na=False) & ~df[0].astype(str).str.contains('Total numbers', na=False)]\nenrolled_col = 2\ndenied_col = 21\n\nqualifying = grade_rows[grade_rows[enrolled_col].astype(float) > 5000]\nresult = int(qualifying[denied_col].astype(float).sum())"
+  },
+  {
+   "id": "nr_pa_gov_school_immunization_survey_summary_by_co#14",
+   "answer": "15",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_school_immunization_survey_summary_by_co.xlsx', sheet_name='Sheet11', header=None)\ngrade_rows = df[df[0].astype(str).str.contains('Total', na=False) & ~df[0].astype(str).str.contains('Total numbers', na=False)]\nprov_col = 20\nresult = float(grade_rows[prov_col].astype(float).mean())"
+  },
+  {
+   "id": "nr_pa_gov_school_immunization_survey_summary_by_co#15",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_school_immunization_survey_summary_by_co.xlsx', sheet_name='Sheet49', header=None)\ngrade_rows = df[df[0].astype(str).str.contains('Total', na=False) & ~df[0].astype(str).str.contains('Total numbers', na=False)]\nrelig_col = 18\nresult = int((grade_rows[relig_col].astype(float) > 50).sum())"
+  },
+  {
+   "id": "nr_pa_gov_school_immunization_survey_summary_by_co#16",
+   "answer": "49.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_school_immunization_survey_summary_by_co.xlsx', sheet_name='Sheet26', header=None)\ngrade_rows = df[df[0].astype(str).str.contains('Total', na=False) & ~df[0].astype(str).str.contains('Total numbers', na=False)]\nenrolled_col = 2\nphilo_col = 19\nqualifying = grade_rows[grade_rows[enrolled_col].astype(float) > 2800]\nresult = float(qualifying[philo_col].astype(float).mean())"
+  },
+  {
+   "id": "nr_pa_gov_school_immunization_survey_summary_by_co#17",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_school_immunization_survey_summary_by_co.xlsx', sheet_name='Sheet5', header=None)\ngrade_rows = df[df[0].astype(str).str.contains('Total', na=False) & ~df[0].astype(str).str.contains('Total numbers', na=False)]\ndenied_col = 21\nresult = 'yes' if (grade_rows[denied_col].astype(float) > 0).any() else 'no'"
+  },
+  {
+   "id": "nr_pa_gov_school_immunization_survey_summary_by_co#18",
+   "answer": "12th Grade - Total",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_school_immunization_survey_summary_by_co.xlsx', sheet_name='Sheet46', header=None)\ngrade_rows = df[df[0].astype(str).str.contains('7th Grade|12th Grade', na=False) & df[0].astype(str).str.contains('Total', na=False)]\nrelig_col = 18\ntop_row = grade_rows.loc[grade_rows[relig_col].astype(float).idxmax()]\nresult = str(top_row[0])"
+  }
+ ]
+}

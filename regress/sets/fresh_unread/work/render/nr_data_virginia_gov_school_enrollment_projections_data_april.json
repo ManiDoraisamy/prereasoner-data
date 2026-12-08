@@ -1,0 +1,42 @@
+{
+ "file": "nr_data_virginia_gov_school_enrollment_projections_data_april.xlsx",
+ "sheets": [
+  {
+   "name": "2024-2025",
+   "rows": 143,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "2025-2026",
+   "rows": 137,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "2026-2027",
+   "rows": 137,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "2027-2028",
+   "rows": 137,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "2028-2029",
+   "rows": 137,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "2023-2024 (Actual)",
+   "rows": 141,
+   "cols": 17,
+   "shown_whole": null
+  }
+ ],
+ "chars": 145618
+}

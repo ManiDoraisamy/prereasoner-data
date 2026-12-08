@@ -1,0 +1,66 @@
+{
+ "id": "nr_sos_alabama_gov_2018_general_election_totals_by_race",
+ "file": "nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx",
+ "questions": [
+  {
+   "question": "how many counties cast over 50,000 total ballots?",
+   "sheet": "Race",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race', header=None)\nheader_row = 0\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('County', case=False).any():\n        header_row = idx\n        break\n\ncol_county = None\ncol_total = None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).lower()\n    if 'county' in val:\n        col_county = c\n    elif 'total ballots' in val:\n        col_total = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[col_county].notna()]\ndata = data[~data[col_county].astype(str).str.strip().str.upper().isin(['TOTALS', 'TOTAL', ''])]\ndata = data[pd.to_numeric(data[col_total], errors='coerce').notna()]\n\ntotals = pd.to_numeric(data[col_total])\nresult = int((totals > 50000).sum())",
+   "qid": "nr_sos_alabama_gov_2018_general_election_totals_by_race#1"
+  },
+  {
+   "question": "What was the average number of ballots cast by Hispanic voters per county in the 2018 general election, rounded to two decimal places?",
+   "sheet": "Race",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "157.24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race', header=None)\nheader_row = 0\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('County', case=False).any():\n        header_row = idx\n        break\n\ncol_county = None\ncol_hispanic = None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).lower()\n    if 'county' in val:\n        col_county = c\n    elif 'hispanic' in val:\n        col_hispanic = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[col_county].notna()]\ndata = data[~data[col_county].astype(str).str.strip().str.upper().isin(['TOTALS', 'TOTAL', ''])]\ndata = data[pd.to_numeric(data[col_hispanic], errors='coerce').notna()]\n\nresult = round(float(pd.to_numeric(data[col_hispanic]).mean()), 2)",
+   "qid": "nr_sos_alabama_gov_2018_general_election_totals_by_race#2"
+  },
+  {
+   "question": "total black ballots in counties where total ballots cast exceeded 100,000",
+   "sheet": "Race",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "184335",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race', header=None)\nheader_row = 0\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('County', case=False).any():\n        header_row = idx\n        break\n\ncol_county = None\ncol_total = None\ncol_black = None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).lower()\n    if 'county' in val:\n        col_county = c\n    elif 'total ballots' in val:\n        col_total = c\n    elif 'black' in val:\n        col_black = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[col_county].notna()]\ndata = data[~data[col_county].astype(str).str.strip().str.upper().isin(['TOTALS', 'TOTAL', ''])]\ndata = data[pd.to_numeric(data[col_total], errors='coerce').notna()]\n\ndata['total'] = pd.to_numeric(data[col_total])\ndata['black'] = pd.to_numeric(data[col_black])\n\nresult = int(data.loc[data['total'] > 100000, 'black'].sum())",
+   "qid": "nr_sos_alabama_gov_2018_general_election_totals_by_race#3"
+  },
+  {
+   "question": "How many ballots were cast by Black voters in counties where fewer than 5,000 total ballots were cast?",
+   "sheet": "Race",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "16310",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race', header=None)\nheader_row = 0\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('County', case=False).any():\n        header_row = idx\n        break\n\ncol_county = None\ncol_total = None\ncol_black = None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).lower()\n    if 'county' in val:\n        col_county = c\n    elif 'total ballots' in val:\n        col_total = c\n    elif 'black' in val:\n        col_black = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[col_county].notna()]\ndata = data[~data[col_county].astype(str).str.strip().str.upper().isin(['TOTALS', 'TOTAL', ''])]\ndata = data[pd.to_numeric(data[col_total], errors='coerce').notna()]\n\ndata['total'] = pd.to_numeric(data[col_total])\ndata['black'] = pd.to_numeric(data[col_black])\n\nresult = int(data.loc[data['total'] < 5000, 'black'].sum())",
+   "qid": "nr_sos_alabama_gov_2018_general_election_totals_by_race#4"
+  },
+  {
+   "question": "Which three counties recorded the highest number of ballots cast by Asian voters in the 2018 general election?",
+   "sheet": "Race",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"MADISON\", \"JEFFERSON\", \"MOBILE\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race', header=None)\nheader_row = 0\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('County', case=False).any():\n        header_row = idx\n        break\n\ncol_county = None\ncol_asian = None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).lower()\n    if 'county' in val:\n        col_county = c\n    elif 'asian' in val:\n        col_asian = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[col_county].notna()]\ndata = data[~data[col_county].astype(str).str.strip().str.upper().isin(['TOTALS', 'TOTAL', ''])]\ndata = data[pd.to_numeric(data[col_asian], errors='coerce').notna()]\ndata['asian'] = pd.to_numeric(data[col_asian])\n\nresult = data.sort_values(by='asian', ascending=False).head(3)[col_county].astype(str).tolist()",
+   "qid": "nr_sos_alabama_gov_2018_general_election_totals_by_race#5"
+  },
+  {
+   "question": "between baldwin and montgomery, which county cast more total ballots?",
+   "sheet": "Race",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "BALDWIN",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race', header=None)\nheader_row = 0\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('County', case=False).any():\n        header_row = idx\n        break\n\ncol_county = None\ncol_total = None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).lower()\n    if 'county' in val:\n        col_county = c\n    elif 'total ballots' in val:\n        col_total = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[col_county].notna()]\ndata = data[~data[col_county].astype(str).str.strip().str.upper().isin(['TOTALS', 'TOTAL', ''])]\n\nbaldwin_val = int(data.loc[data[col_county].astype(str).str.upper() == 'BALDWIN', col_total].values[0])\nmontgomery_val = int(data.loc[data[col_county].astype(str).str.upper() == 'MONTGOMERY', col_total].values[0])\n\nresult = 'BALDWIN' if baldwin_val > montgomery_val else 'MONTGOMERY'",
+   "qid": "nr_sos_alabama_gov_2018_general_election_totals_by_race#6"
+  }
+ ]
+}

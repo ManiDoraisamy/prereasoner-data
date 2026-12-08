@@ -1,0 +1,35 @@
+{
+ "id": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra",
+ "answers": [
+  {
+   "id": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#1",
+   "answer": "8",
+   "program": "import pandas as pd\nfrom openpyxl.utils import column_index_from_string\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\ncol_ad = column_index_from_string('AD') - 1\nresult = int((pd.to_numeric(counties[col_ad], errors='coerce') == 0).sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#2",
+   "answer": "42692",
+   "program": "import pandas as pd\nfrom openpyxl.utils import column_index_from_string\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\ncol_pop = column_index_from_string('B') - 1\ncol_y = column_index_from_string('Y') - 1\ncounties[col_pop] = pd.to_numeric(counties[col_pop], errors='coerce')\ncounties[col_y] = pd.to_numeric(counties[col_y], errors='coerce')\nlevying = counties[counties[col_y] > 0]\nresult = int(levying[col_pop].sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#3",
+   "answer": "197345.4",
+   "program": "import pandas as pd\nfrom openpyxl.utils import column_index_from_string\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\ncol_pop = column_index_from_string('B') - 1\ncol_s = column_index_from_string('S') - 1\ncounties[col_pop] = pd.to_numeric(counties[col_pop], errors='coerce')\ncounties[col_s] = pd.to_numeric(counties[col_s], errors='coerce')\nlevying = counties[counties[col_s] > 0]\nresult = float(levying[col_pop].mean())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#4",
+   "answer": "5931231",
+   "program": "import pandas as pd\nfrom openpyxl.utils import column_index_from_string\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\ncol_pop = column_index_from_string('B') - 1\ncol_d = column_index_from_string('D') - 1\ncounties[col_pop] = pd.to_numeric(counties[col_pop], errors='coerce')\ncounties[col_d] = pd.to_numeric(counties[col_d], errors='coerce')\nlevying = counties[counties[col_d] > 0]\nresult = int(levying[col_pop].sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#5",
+   "answer": "[\"Miami-Dade\", \"Broward\", \"Hillsborough\", \"Orange\", \"Palm Beach\"]",
+   "program": "import pandas as pd\nfrom openpyxl.utils import column_index_from_string\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\ncol_county = column_index_from_string('A') - 1\ncol_pop = column_index_from_string('B') - 1\ncounties[col_pop] = pd.to_numeric(counties[col_pop], errors='coerce')\ntop5 = counties.sort_values(by=col_pop, ascending=False).head(5)[col_county].tolist()\nresult = list(top5)"
+  },
+  {
+   "id": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#6",
+   "answer": "Hillsborough",
+   "program": "import pandas as pd\nfrom openpyxl.utils import column_index_from_string\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\ncol_county = column_index_from_string('A') - 1\ncol_pop = column_index_from_string('B') - 1\ncounties[col_pop] = pd.to_numeric(counties[col_pop], errors='coerce')\npop_orange = counties[counties[col_county] == 'Orange'][col_pop].values[0]\npop_hills = counties[counties[col_county] == 'Hillsborough'][col_pop].values[0]\nresult = 'Hillsborough' if pop_hills > pop_orange else 'Orange'"
+  }
+ ]
+}

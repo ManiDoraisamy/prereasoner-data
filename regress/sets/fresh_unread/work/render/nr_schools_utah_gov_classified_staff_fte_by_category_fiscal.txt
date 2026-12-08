@@ -1,0 +1,176 @@
+FILE nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 172 rows x 9 columns (Excel rows 1..172, columns A..I)
+(whole sheet shown; Excel row numbers)
+r1: A=Classified Staff Full-Time Equivalent (FTE): Fiscal Year 2025
+r2: (blank)
+r3: A=Agency | B=LEA Administration [1] | C=LEA Support [2] | D=Instructional Paraprofessionals | E=Library Paraprofessionals | F=School Support [2] | G=Student Support | H=Other Support Staff | I=Total
+r4: A=State | B=605.49 | C=1968.189 | D=12537.348 | E=634.704 | F=2864.983 | G=1491.381 | H=9926.819 | I=30028.914
+r5: A=School District | B=419.046 | C=1812.769 | D=10160.044 | E=564.709 | F=2400.587 | G=1175.548 | H=9150.963 | I=25683.666
+r6: A=Charter Schools | B=186.444 | C=155.42 | D=2377.304 | E=69.995 | F=464.396 | G=315.833 | H=775.856 | I=4345.248
+r7: A=School Districts
+r8: A=Alpine District | B=12 | C=188 | D=12.625 | E=69.375 | F=181.75 | G=20.375 | H=254.188 | I=738.313
+r9: A=Beaver District | B=0.5 | C=3.5 | D=41.23 | E=4.54 | F=6.5 | G=2 | H=24.5 | I=82.77
+r10: A=Box Elder District | B=13 | C=30.81 | D=317.653 | E=8.369 | F=46.929 | G=6.5 | H=241.107 | I=664.368
+r11: A=Cache District | B=52 | C=53 | D=939 | E=0 | F=69 | G=12 | H=526 | I=1651
+r12: A=Canyons District | B=18 | C=150.22 | D=644.68 | E=36.01 | F=123.29 | G=41.12 | H=544.56 | I=1557.88
+r13: A=Canyons District | B=1 | C=1 | D=1 | E=1 | F=1 | G=1 | H=1 | I=7
+r14: A=Carbon District | B=10 | C=16.22 | D=108.03 | E=5.04 | F=19.86 | G=11 | H=95.36 | I=265.51
+r15: A=Daggett District | B=2 | C=2 | D=4.72 | E=0 | F=2.74 | G=0.19 | H=10.84 | I=22.49
+r16: A=Davis District | B=26.74 | C=180.52 | D=1749.88 | E=68.78 | F=220.97 | G=42.2 | H=1070.16 | I=3359.25
+r17: A=Duchesne District | B=11.05 | C=14.61 | D=194.73 | E=7.6 | F=21.85 | G=1.068 | H=106.93 | I=357.838
+r18: A=Emery District | B=5 | C=9 | D=73.335 | E=4.45 | F=12 | G=0 | H=52.376 | I=156.161
+r19: A=Garfield District | B=3 | C=4 | D=29.06 | E=1.7 | F=6.5 | G=10.5 | H=24.4 | I=79.16
+r20: A=Grand District | B=0 | C=9 | D=35 | E=4 | F=14 | G=7 | H=37 | I=106
+r21: A=Granite District | B=59 | C=176.602 | D=706.636 | E=61.088 | F=214.821 | G=231.583 | H=1036.994 | I=2486.724
+r22: A=Iron District | B=9 | C=25.237 | D=281.703 | E=7.397 | F=48.987 | G=18.15 | H=168.97 | I=559.444
+r23: A=Jordan District | B=24 | C=152.8 | D=1015.3 | E=51.1 | F=277.2 | G=184 | H=896.2 | I=2600.6
+r24: A=Juab District | B=7 | C=8 | D=110 | E=3.75 | F=10.5 | G=12 | H=53 | I=204.25
+r25: A=Kane District | B=3 | C=3 | D=57 | E=4 | F=9 | G=46 | H=37 | I=159
+r26: A=Logan City District | B=4.1 | C=34.557 | D=93.169 | E=2.269 | F=17.68 | G=1 | H=135.531 | I=288.306
+r27: A=Millard District | B=5 | C=7.72 | D=94.45 | E=5.59 | F=11.22 | G=11.5 | H=73.6 | I=209.08
+r28: A=Morgan District | B=3.5 | C=9.54 | D=53.06 | E=2.87 | F=13.45 | G=1.93 | H=49.02 | I=133.37
+r29: A=Murray District | B=3 | C=18.07 | D=158.638 | E=5.325 | F=26.344 | G=7.15 | H=81.95 | I=300.477
+r30: A=Nebo District | B=13 | C=94.81 | D=553.285 | E=22.085 | F=170.718 | G=87.13 | H=610.405 | I=1551.433
+r31: A=North Sanpete District | B=8 | C=8.58 | D=83.57 | E=4.15 | F=11.76 | G=7.75 | H=58 | I=181.81
+r32: A=North Summit District | B=5 | C=2 | D=36 | E=3 | F=4 | G=3 | H=33 | I=86
+r33: A=Ogden City District | B=5 | C=46.789 | D=181.685 | E=13.723 | F=61.742 | G=5 | H=181.961 | I=495.9
+r34: A=Park City District | B=8 | C=80.24 | D=73.35 | E=7 | F=48.3 | G=35.35 | H=25 | I=277.24
+r35: A=Piute District | B=3.75 | C=1 | D=10.5 | E=0.7 | F=3.1 | G=0 | H=8 | I=27.05
+r36: A=Provo District | B=8 | C=58.85 | D=290.23 | E=21.88 | F=63.42 | G=19.45 | H=252.19 | I=714.02
+r37: A=Rich District | B=5 | C=1.8 | D=15.93 | E=1.7 | F=1.8 | G=0 | H=7.66 | I=33.89
+r38: A=Salt Lake District | B=20 | C=98.72 | D=308.09 | E=4.46 | F=118.29 | G=44.93 | H=522.68 | I=1117.17
+r39: A=San Juan District | B=7 | C=20.25 | D=99.232 | E=0 | F=14.875 | G=15 | H=108.838 | I=265.195
+r40: A=Sevier District | B=2.5 | C=12.5 | D=99.37 | E=7.63 | F=17.18 | G=6.2 | H=78.76 | I=224.14
+r41: A=South Sanpete District | B=4 | C=3 | D=127.56 | E=10.63 | F=20.25 | G=8.5 | H=40.938 | I=214.878
+r42: A=South Summit District | B=5 | C=13.32 | D=37.48 | E=1.58 | F=9.31 | G=3.48 | H=31.8 | I=101.97
+r43: A=Tintic District | B=3.906 | C=1.906 | D=9.966 | E=0 | F=3 | G=0.75 | H=9.436 | I=28.964
+r44: A=Tooele District | B=19 | C=55.15 | D=293.704 | E=21.313 | F=57.213 | G=11.45 | H=254.513 | I=712.343
+r45: A=Uintah District | B=5 | C=22.475 | D=170.775 | E=10 | F=36.225 | G=35.562 | H=135.309 | I=415.346
+r46: A=Wasatch District | B=6 | C=26 | D=144.5 | E=0 | F=34 | G=6 | H=91.625 | I=308.125
+r47: A=Washington District | B=11 | C=90.063 | D=367.888 | E=48.975 | F=173.013 | G=150.95 | H=419.942 | I=1261.831
+r48: A=Wayne District | B=7 | C=5 | D=22 | E=2 | F=5 | G=7 | H=13 | I=61
+r49: A=Weber District | B=1 | C=72.91 | D=514.03 | E=29.63 | F=191.8 | G=59.78 | H=747.22 | I=1616.37
+r50: A=Charter Schools
+r51: A=Academy for Math Engineering & Science | B=0 | C=0.36 | D=0.5 | E=0 | F=4.31 | G=2 | H=0 | I=7.17
+r52: A=Advantage Arts Academy | B=0 | C=0 | D=8.125 | E=0.75 | F=1.75 | G=0 | H=0 | I=10.625
+r53: A=American Academy of Innovation | B=2 | C=0.125 | D=3 | E=0 | F=5 | G=0 | H=0 | I=10.125
+r54: A=American Leadership Academy | B=4 | C=0 | D=24 | E=1 | F=9 | G=1.5 | H=10 | I=49.5
+r55: A=American Preparatory Academy | B=26 | C=40.56 | D=153.31 | E=7.55 | F=24.91 | G=17.91 | H=105.11 | I=375.35
+r56: A=American Principles Academy | B=2 | C=0 | D=9 | E=0 | F=1 | G=0.6 | H=1 | I=13.6
+r57: A=Ascent Academies of Utah | B=0 | C=0 | D=70.5 | E=2.25 | F=16.65 | G=2.725 | H=0 | I=92.125
+r58: A=Athenian eAcademy | B=0 | C=1 | D=17.45 | E=0 | F=3.25 | G=0 | H=1.5 | I=23.2
+r59: A=Athlos Academy of Utah | B=2 | C=6 | D=6 | E=0 | F=3 | G=1 | H=3 | I=21
+r60: A=Bear River Charter School | B=0 | C=0 | D=7.3 | E=0 | F=1 | G=1 | H=0.8 | I=10.1
+r61: A=Beehive Science & Technology Academy | B=2 | C=0 | D=9.8 | E=0 | F=4.7 | G=0 | H=2.5 | I=19
+r62: A=Bonneville Academy | B=2 | C=0 | D=11.74 | E=0 | F=3 | G=2 | H=6.48 | I=25.22
+r63: A=Bridge Elementary School | B=0 | C=0 | D=42.95 | E=0 | F=2.425 | G=0.875 | H=3.425 | I=49.675
+r64: A=C.S. Lewis Academy | B=0 | C=0 | D=13.38 | E=0 | F=2 | G=0 | H=5.75 | I=21.13
+r65: A=Canyon Grove Academy | B=5 | C=2 | D=15.4 | E=1.5 | F=3 | G=0 | H=9 | I=35.9
+r66: A=Canyon Rim Academy | B=3 | C=0 | D=12.35 | E=1.039 | F=2.476 | G=0 | H=1.548 | I=20.413
+r67: A=Channing Hall | B=1 | C=2.455 | D=9.653 | E=1.362 | F=0 | G=0 | H=4.802 | I=19.272
+r68: A=City Academy | B=3.25 | C=0 | D=1 | E=0 | F=1.5 | G=0 | H=0 | I=5.75
+r69: A=Davinci Academy | B=0 | C=1 | D=13 | E=0.75 | F=4 | G=0 | H=11 | I=29.75
+r70: A=Dual Immersion Academy | B=1 | C=0 | D=11.875 | E=0 | F=3.5 | G=0 | H=5.25 | I=21.625
+r71: A=Early Light Academy at Daybreak | B=0 | C=0 | D=26.55 | E=1 | F=4.45 | G=0 | H=0 | I=32
+r72: A=East Hollywood High | B=0.5 | C=0.5 | D=5 | E=0 | F=2 | G=3.5 | H=0 | I=11.5
+r73: A=Edith Bowen Laboratory School | B=1 | C=3.25 | D=18 | E=1 | F=0.25 | G=0 | H=7 | I=30.5
+r74: A=Elevated Charter School | B=0 | C=0 | D=1.5 | E=0 | F=1.5 | G=0 | H=0 | I=3
+r75: A=Endeavor Hall | B=0 | C=0 | D=7 | E=0 | F=2 | G=1 | H=5 | I=15
+r76: A=Entheos Academy | B=3 | C=1 | D=40.44 | E=1.44 | F=4 | G=3 | H=8.5 | I=61.38
+r77: A=Esperanza School | B=4 | C=0 | D=26 | E=0 | F=2.58 | G=1.87 | H=5.42 | I=39.87
+r78: A=Excelsior Academy | B=3 | C=3.17 | D=62.371 | E=2 | F=5.579 | G=0.778 | H=13.189 | I=90.087
+r79: A=Fast Forward High | B=0.5 | C=0 | D=5 | E=0.2 | F=5.75 | G=0.35 | H=1 | I=12.8
+r80: A=Franklin Discovery Academy | B=0.767 | C=0 | D=37.709 | E=1.211 | F=6.608 | G=1.902 | H=6.565 | I=54.762
+r81: A=Freedom Preparatory Academy | B=1 | C=8.7 | D=48.1 | E=1.25 | F=11.45 | G=6.8 | H=37.7 | I=115
+r82: A=Gateway Preparatory Academy | B=5 | C=0 | D=25.9 | E=0 | F=2.5 | G=3.86 | H=8.16 | I=45.42
+r83: A=George Washington Academy | B=0 | C=0 | D=29.755 | E=0.713 | F=4.05 | G=0.207 | H=11.506 | I=46.231
+r84: A=Good Foundations Academy | B=0.2 | C=0.8 | D=13.27 | E=0.42 | F=2.43 | G=0 | H=4.84 | I=21.96
+r85: A=Greenwood Charter School | B=1 | C=0 | D=8.937 | E=0 | F=2.737 | G=0.75 | H=4.25 | I=17.674
+r86: A=Guadalupe School | B=3.47 | C=2.25 | D=9.603 | E=0.985 | F=2.1 | G=1.854 | H=7.749 | I=28.011
+r87: A=Hawthorn Academy | B=0 | C=0 | D=34.388 | E=1.675 | F=6.112 | G=1.475 | H=17.175 | I=60.825
+r88: A=Highmark Charter School | B=0 | C=0 | D=18 | E=0 | F=1.712 | G=0 | H=0 | I=19.712
+r89: A=Ignite Entrepreneurship Academy | B=1 | C=3 | D=26 | E=0 | F=2 | G=0 | H=4 | I=36
+r90: A=Intech Collegiate Academy | B=0 | C=0 | D=0.49 | E=0 | F=0 | G=0 | H=0 | I=0.49
+r91: A=Itineris Early College High | B=0 | C=1 | D=0.5 | E=0 | F=2 | G=0 | H=0 | I=3.5
+r92: A=Jefferson Academy | B=0 | C=0 | D=12.2 | E=0.8 | F=2 | G=0.075 | H=0 | I=15.075
+r93: A=John Hancock Charter School | B=0 | C=1 | D=20.18 | E=0 | F=2.72 | G=1 | H=19.785 | I=44.685
+r94: A=Karl G. Maeser Preparatory Academy | B=0 | C=0 | D=4.75 | E=0.5 | F=5.13 | G=0 | H=0.25 | I=10.63
+r95: A=Lakeview Academy | B=3 | C=0 | D=42.881 | E=0 | F=3.637 | G=1.68 | H=9.266 | I=60.464
+r96: A=Leadership Academy of Utah | B=2 | C=0 | D=5.11 | E=0 | F=5.93 | G=0 | H=0 | I=13.04
+r97: A=Leadership Learning Academy | B=0 | C=0 | D=40.087 | E=1.738 | F=8 | G=1.138 | H=9.638 | I=60.601
+r98: A=Legacy Preparatory Academy | B=0 | C=0 | D=16.225 | E=0 | F=5.725 | G=0 | H=1 | I=22.95
+r99: A=Lincoln Academy | B=5 | C=3.375 | D=36.344 | E=0 | F=3 | G=2.95 | H=4.075 | I=54.744
+r100: A=Lumen Scholar Institute | B=0 | C=0 | D=0.25 | E=0 | F=3.425 | G=0 | H=0 | I=3.675
+r101: A=Mana Academy Charter School | B=0 | C=0 | D=14.23 | E=0 | F=2.63 | G=0 | H=4 | I=20.86
+r102: A=Maria Montessori Academy | B=0 | C=0 | D=14.75 | E=0 | F=2.538 | G=0.625 | H=0 | I=17.913
+r103: A=Merit College Preparatory Academy | B=0 | C=0 | D=9.6 | E=0 | F=6.25 | G=0 | H=8.6 | I=24.45
+r104: A=Moab Charter School | B=0 | C=0 | D=1.5 | E=0 | F=1 | G=0 | H=1.25 | I=3.75
+r105: A=Monticello Academy | B=4 | C=0 | D=19.195 | E=0.839 | F=0 | G=0.5 | H=11.198 | I=35.732
+r106: A=Mountain Heights Academy | B=0 | C=0 | D=8.175 | E=0 | F=12.488 | G=0 | H=0 | I=20.663
+r107: A=Mountain Sunrise Academy | B=2 | C=0 | D=18.3 | E=0.25 | F=4 | G=1.63 | H=1 | I=27.18
+r108: A=Mountain View Montessori | B=0 | C=0 | D=12.15 | E=1 | F=2 | G=0 | H=0.72 | I=15.87
+r109: A=Mountain West Montessori Academy | B=0 | C=0 | D=15.275 | E=0 | F=2.725 | G=0 | H=3.675 | I=21.675
+r110: A=Mountainville Academy | B=0 | C=2 | D=34 | E=1 | F=3 | G=2 | H=1 | I=43
+r111: A=Navigator Pointe Academy | B=0.2 | C=0.2 | D=17.91 | E=0 | F=3.51 | G=0 | H=2.29 | I=24.11
+r112: A=No. UT. Acad. for Math Engineering & Science | B=1 | C=1 | D=2 | E=0 | F=3 | G=0 | H=0 | I=7
+r113: A=Noah Webster Academy | B=1 | C=0 | D=30.385 | E=0.625 | F=2.625 | G=0.45 | H=6.45 | I=41.535
+r114: A=North Davis Preparatory Academy | B=0 | C=0 | D=24.838 | E=0 | F=6.213 | G=1.975 | H=14.113 | I=47.139
+r115: A=North Star Academy | B=0 | C=0 | D=14.4 | E=0.563 | F=2.5 | G=0 | H=4.325 | I=21.788
+r116: A=Odyssey Charter School | B=1 | C=0 | D=8.292 | E=1 | F=4.216 | G=0 | H=1.302 | I=15.81
+r117: A=Ogden Preparatory Academy | B=0 | C=0 | D=40.95 | E=3 | F=10 | G=0.391 | H=18.37 | I=72.711
+r118: A=Open Classroom | B=0 | C=0 | D=4.53 | E=0 | F=3 | G=1 | H=3 | I=11.53
+r119: A=Pacific Heritage Academy | B=4.2 | C=3.04 | D=12.86 | E=0 | F=0 | G=0.96 | H=2.37 | I=23.43
+r120: A=Paradigm High School | B=0 | C=2 | D=6.74 | E=0 | F=3.14 | G=0 | H=2 | I=13.88
+r121: A=Pinnacle Canyon Academy | B=0 | C=0 | D=0 | E=0 | F=3 | G=1 | H=1 | I=5
+r122: A=Promontory School of Expeditionary Learning | B=2 | C=0 | D=29.28 | E=2.27 | F=3 | G=1.72 | H=13.31 | I=51.58
+r123: A=Providence Hall | B=5.8 | C=4.1 | D=37.183 | E=2.015 | F=8.798 | G=4.994 | H=18.595 | I=81.485
+r124: A=Quest Academy | B=0 | C=0 | D=36.675 | E=0 | F=3 | G=0 | H=9.287 | I=48.962
+r125: A=Ranches Academy | B=2 | C=1 | D=27 | E=1 | F=1 | G=1 | H=2 | I=35
+r126: A=Reagan Academy | B=0 | C=0 | D=18.98 | E=0.5 | F=4.5 | G=0 | H=5.25 | I=29.23
+r127: A=Renaissance Academy | B=2 | C=2.5 | D=7.5 | E=0.75 | F=2 | G=0 | H=4.5 | I=19.25
+r128: A=Rockwell Charter High School | B=0 | C=0 | D=3.5 | E=0 | F=2 | G=1.4 | H=3.5 | I=10.4
+r129: A=Roots Charter High School | B=2.2 | C=0.2 | D=13.44 | E=0 | F=2.51 | G=3 | H=0.04 | I=21.39
+r130: A=Salt Lake Academy High School | B=0 | C=0 | D=3 | E=0 | F=3 | G=2 | H=4 | I=12
+r131: A=Salt Lake Arts Academy | B=2 | C=0 | D=2 | E=0 | F=1.75 | G=2.8 | H=0 | I=8.55
+r132: A=Salt Lake Center for Science Education | B=0 | C=0 | D=1.27 | E=0 | F=1 | G=0 | H=6.95 | I=9.22
+r133: A=Scholar Academy | B=0 | C=0 | D=17.488 | E=0.625 | F=2.45 | G=0 | H=8.695 | I=29.258
+r134: A=Soldier Hollow Charter School | B=0.2 | C=0.31 | D=4.25 | E=0 | F=2 | G=1 | H=1.16 | I=8.92
+r135: A=Spectrum Academy | B=5 | C=5.5 | D=247.06 | E=4 | F=14.945 | G=66.238 | H=13.967 | I=356.71
+r136: A=St. George Academy | B=0 | C=0 | D=5 | E=0 | F=1 | G=0 | H=2 | I=8
+r137: A=Success Academy | B=0 | C=0.725 | D=0.625 | E=0 | F=0.7 | G=0 | H=0 | I=2.05
+r138: A=Summit Academy | B=5 | C=8.3 | D=45.93 | E=1.6 | F=10.5 | G=21.32 | H=33 | I=125.65
+r139: A=Syracuse Arts Academy | B=0 | C=0 | D=41.825 | E=0.725 | F=9.45 | G=4.2 | H=41.124 | I=97.324
+r140: A=Terra Academy | B=5 | C=0 | D=17.72 | E=1 | F=2 | G=4.29 | H=7.02 | I=37.03
+r141: A=Terra Academy | B=6 | C=0 | D=16 | E=1 | F=3 | G=2 | H=11 | I=39
+r142: A=The Center for Creativity Innovation and Discovery | B=0 | C=0 | D=11.55 | E=0 | F=2 | G=1 | H=3.9 | I=18.45
+r143: A=Thomas Edison | B=0 | C=0 | D=56.5 | E=0.6 | F=8 | G=0 | H=7 | I=72.1
+r144: A=Timpanogos Academy | B=4 | C=2 | D=26 | E=1 | F=2 | G=5 | H=0 | I=40
+r145: A=Treeside Charter School | B=0 | C=0 | D=17 | E=0 | F=2.6 | G=2.6 | H=3.2 | I=25.4
+r146: A=Uintah River High | B=2 | C=0 | D=3 | E=0 | F=1 | G=3 | H=4 | I=13
+r147: A=Utah Arts Academy | B=1 | C=0 | D=2 | E=0 | F=1 | G=0 | H=1.5 | I=5.5
+r148: A=Utah Career Path High School | B=0 | C=0 | D=3 | E=0 | F=1.75 | G=0 | H=0 | I=4.75
+r149: A=Utah Connections Academy | B=0 | C=2 | D=0 | E=0 | F=6 | G=0 | H=0 | I=8
+r150: A=Utah County Academy of Science | B=1 | C=0 | D=1 | E=0 | F=3.5 | G=0 | H=4 | I=9.5
+r151: A=Utah International Charter School | B=2 | C=2 | D=7 | E=0 | F=1 | G=0 | H=3 | I=15
+r152: A=Utah Military Academy | B=10 | C=5 | D=21 | E=0 | F=4 | G=6 | H=11 | I=57
+r153: A=Utah Schools for the Deaf and the Blind | B=19.087 | C=16 | D=44.308 | E=7 | F=19.045 | G=84.836 | H=27.894 | I=218.17
+r154: A=Utah Virtual Academy | B=0 | C=0 | D=13 | E=0 | F=9.5 | G=13 | H=0 | I=35.5
+r155: A=Valley Academy | B=0 | C=0 | D=19.78 | E=1 | F=4 | G=1 | H=13.92 | I=39.7
+r156: A=Vanguard Academy | B=1 | C=12 | D=32 | E=4 | F=2 | G=0 | H=6 | I=57
+r157: A=Venture Academy | B=0 | C=0 | D=10 | E=0.3 | F=3.8 | G=0 | H=16 | I=30.1
+r158: A=Vista School | B=1 | C=4 | D=22.725 | E=0 | F=5.175 | G=0.25 | H=13.75 | I=46.9
+r159: A=Voyage Academy | B=0 | C=0 | D=15.1 | E=0 | F=1.638 | G=0 | H=5.275 | I=22.013
+r160: A=Walden School of Liberal Arts | B=1.07 | C=0 | D=14.269 | E=0 | F=4.642 | G=0.54 | H=1.89 | I=22.411
+r161: A=Wallace Stegner Academy | B=0 | C=0 | D=50.075 | E=0 | F=4 | G=1 | H=0 | I=55.075
+r162: A=Wasatch Peak Academy | B=0 | C=0 | D=25.338 | E=0 | F=6.212 | G=0.575 | H=14.113 | I=46.238
+r163: A=Wasatch Waldorf Charter School | B=4 | C=0 | D=19.6 | E=0.7 | F=1.5 | G=4.24 | H=8.62 | I=38.66
+r164: A=Weilenmann School of Discovery | B=2 | C=0 | D=13 | E=0.5 | F=4.75 | G=2.5 | H=1.5 | I=24.25
+r165: A=Winter Sports School | B=0 | C=0 | D=1.38 | E=0 | F=1 | G=0 | H=0 | I=2.38
+r166: A=Notes
+r167: A=[1] In school districts, many LEA administrators hold educator licenses; they are included...
+r168: A=[2] For most charter schools, there is no meaningful distinction between LEA and school.
+r169: A=Educator Position Definitions: | B=U.S. Department of Education, EDFacts Staff FTE (File 59) Specifications
+r170: A=Source: Utah State Board of Education, Data and Statistics, SY2025 Classified Staff FTE & ...
+r171: A=Table: Utah State Board of Education, Data and Statistics.
+r172: A=Version: 10/1/2024

@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d",
+ "file": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx",
+ "questions": [
+  {
+   "question": "total volume of water supplied in af across amador water agency systems",
+   "sheet": "2-1_Retail",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7743",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-1_Retail')\nfiltered = df[df['WATER_SUPPLIER_NAME'].astype(str).str.contains('Amador')]\nresult = int(filtered['VOLUME_OF_WATER_SUPPLIED_AF'].sum())",
+   "qid": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#1",
+   "pass1": true,
+   "result": 7743,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "amador water agency average municipal connections per water system",
+   "sheet": "2-1_Retail",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1477.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-1_Retail')\nfiltered = df[df['WATER_SUPPLIER_NAME'].astype(str).str.contains('Amador')]\nresult = round(float(filtered['NUMBER_MUNICIPAL_CONNECTIONS'].mean()), 1)",
+   "qid": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#2",
+   "pass1": true,
+   "result": 1477.4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many water suppliers are reported as participating in the Gateway Regional Alliance in the plan identification table?",
+   "sheet": "2-2",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-2')\nresult = int((df['WATER_SUPPLIER_RA_NAME'] == 'Gateway Regional Alliance').sum())",
+   "qid": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#3",
+   "pass1": true,
+   "result": 9,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all public water systems operated by the City of Arcata, what is the total number of municipal connections?",
+   "sheet": "2-1_Retail",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6555",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-1_Retail')\nfiltered = df[df['WATER_SUPPLIER_NAME'].astype(str).str.contains('Arcata')]\nresult = int(filtered['NUMBER_MUNICIPAL_CONNECTIONS'].sum())",
+   "qid": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#4",
+   "pass1": true,
+   "result": 6555,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "public water system number for lake camanche village",
+   "sheet": "2-1_Retail",
+   "kind": "lookup",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "CA0300002",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-1_Retail')\nmatch = df[df['PUBLIC_WATER_SYSTEM_NAME'].astype(str).str.contains('Lake Camanche')]\nresult = str(match['PUBLIC_WATER_SYSTEM_NUMBER'].values[0])",
+   "qid": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#5",
+   "pass1": true,
+   "result": "CA0300002",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did the Department of Water Resources complete a review of the urban water management plan submitted by the City of Anderson?",
+   "sheet": "2-2",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-2')\nval = df[df['WATER_SUPPLIER_NAME'].astype(str).str.contains('Anderson')]['REVIEWED_BY_DWR'].values[0]\nresult = 'yes' if str(val).strip().lower() == 'yes' else 'no'",
+   "qid": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

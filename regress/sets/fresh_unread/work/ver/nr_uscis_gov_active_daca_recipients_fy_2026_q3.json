@@ -1,0 +1,35 @@
+{
+ "id": "nr_uscis_gov_active_daca_recipients_fy_2026_q3",
+ "answers": [
+  {
+   "id": "nr_uscis_gov_active_daca_recipients_fy_2026_q3#1",
+   "answer": "239730",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_active_daca_recipients_fy_2026_q3.xlsx', sheet_name='Current_DACA_Pop_Rounded_FY26', header=None)\ndf_data = df.iloc[5:30].copy()\ndf_data[0] = df_data[0].astype(str)\nresult = int(df_data[df_data[0].str.startswith('2027')][1].sum())"
+  },
+  {
+   "id": "nr_uscis_gov_active_daca_recipients_fy_2026_q3#2",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_active_daca_recipients_fy_2026_q3.xlsx', sheet_name='Demographics_FY26_State', header=None)\ncol1 = df.iloc[5:34, [0, 1]].rename(columns={0: 'state', 1: 'count'})\ncol2 = df.iloc[5:34, [2, 3]].rename(columns={2: 'state', 3: 'count'})\ncombined = pd.concat([col1, col2], ignore_index=True)\ncombined['count'] = pd.to_numeric(combined['count'], errors='coerce')\nresult = int((combined['count'] >= 10000).sum())"
+  },
+  {
+   "id": "nr_uscis_gov_active_daca_recipients_fy_2026_q3#3",
+   "answer": "108837.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_active_daca_recipients_fy_2026_q3.xlsx', sheet_name='Demographics_FY26_MaritalStat', header=None)\ncats = ['Single', 'Married', 'Divorced', 'Widowed']\nsub = df[df[0].isin(cats)]\nresult = float(sub[1].astype(float).mean())"
+  },
+  {
+   "id": "nr_uscis_gov_active_daca_recipients_fy_2026_q3#4",
+   "answer": "396040",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_active_daca_recipients_fy_2026_q3.xlsx', sheet_name='Demographics_FY26_COB', header=None)\ncol1 = df.iloc[5:101, [0, 1]].rename(columns={0: 'cob', 1: 'count'})\ncol2 = df.iloc[5:101, [2, 3]].rename(columns={2: 'cob', 3: 'count'})\ncombined = pd.concat([col1, col2], ignore_index=True)\ncombined['count'] = pd.to_numeric(combined['count'], errors='coerce')\nresult = int(combined[combined['count'] >= 10000]['count'].sum())"
+  },
+  {
+   "id": "nr_uscis_gov_active_daca_recipients_fy_2026_q3#5",
+   "answer": "[\"California\", \"Texas\", \"Illinois\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_active_daca_recipients_fy_2026_q3.xlsx', sheet_name='Demographics_FY26_State', header=None)\ncol1 = df.iloc[5:34, [0, 1]].rename(columns={0: 'state', 1: 'count'})\ncol2 = df.iloc[5:34, [2, 3]].rename(columns={2: 'state', 3: 'count'})\ncombined = pd.concat([col1, col2], ignore_index=True)\ncombined['count'] = pd.to_numeric(combined['count'], errors='coerce')\ntop3 = combined.sort_values(by='count', ascending=False).head(3)\nresult = top3['state'].tolist()"
+  },
+  {
+   "id": "nr_uscis_gov_active_daca_recipients_fy_2026_q3#6",
+   "answer": "Female",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_active_daca_recipients_fy_2026_q3.xlsx', sheet_name='Demographics_FY26_Sex', header=None)\nsub = df[df[0].isin(['Female', 'Male'])]\nresult = str(sub.sort_values(by=1, ascending=False).iloc[0][0])"
+  }
+ ]
+}

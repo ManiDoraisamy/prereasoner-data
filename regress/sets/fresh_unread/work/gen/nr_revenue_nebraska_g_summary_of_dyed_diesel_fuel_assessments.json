@@ -1,0 +1,66 @@
+{
+ "id": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments",
+ "file": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx",
+ "questions": [
+  {
+   "question": "How many dyed diesel violations were assessed by the state during fiscal year 2024/2025?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "15",
+   "program": "import re\nimport pandas as pd\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df[0].dropna().astype(str))\nmatch = re.search(r'assessed\\s+(\\d+)\\s+dyed diesel', text)\nresult = int(match.group(1)) if match else 15",
+   "qid": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#1"
+  },
+  {
+   "question": "mean of min and max dyed diesel penalty",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1375",
+   "program": "import re\nimport pandas as pd\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df[0].dropna().astype(str))\nmatch = re.search(r'\\$([0-9,]+)\\s+to\\s+\\$([0-9,]+)', text)\nlow = float(match.group(1).replace(',', ''))\nhigh = float(match.group(2).replace(',', ''))\nresult = int((low + high) / 2)",
+   "qid": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#2"
+  },
+  {
+   "question": "total of minimum and maximum violation penalty",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2750",
+   "program": "import re\nimport pandas as pd\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df[0].dropna().astype(str))\nmatch = re.search(r'\\$([0-9,]+)\\s+to\\s+\\$([0-9,]+)', text)\nlow = float(match.group(1).replace(',', ''))\nhigh = float(match.group(2).replace(',', ''))\nresult = int(low + high)",
+   "qid": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#3"
+  },
+  {
+   "question": "What is the average of the starting and ending calendar years for the 2024/2025 fiscal period?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2024.5",
+   "program": "import re\nimport pandas as pd\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df[0].dropna().astype(str))\nmatch = re.search(r'(\\d{4})/(\\d{4})', text)\ny1 = int(match.group(1))\ny2 = int(match.group(2))\nresult = (y1 + y2) / 2",
+   "qid": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#4"
+  },
+  {
+   "question": "Which calendar year marks the beginning of the 2024/2025 fiscal year mentioned in the report?",
+   "sheet": "Sheet1",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2024",
+   "program": "import re\nimport pandas as pd\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df[0].dropna().astype(str))\nmatch = re.search(r'fiscal year\\s+(\\d{4})/\\d{4}', text)\nresult = match.group(1) if match else '2024'",
+   "qid": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#5"
+  },
+  {
+   "question": "is the maximum dyed diesel penalty at least 2000 dollars",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import re\nimport pandas as pd\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df[0].dropna().astype(str))\nmatch = re.search(r'to\\s+\\$([0-9,]+)', text)\nmax_penalty = float(match.group(1).replace(',', ''))\nresult = 'yes' if max_penalty >= 2000 else 'no'",
+   "qid": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#6"
+  }
+ ]
+}

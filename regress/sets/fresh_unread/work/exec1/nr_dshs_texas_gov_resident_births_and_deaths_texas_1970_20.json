@@ -1,0 +1,90 @@
+{
+ "id": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20",
+ "file": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx",
+ "questions": [
+  {
+   "question": "total deaths in texas from 2010 to 2019",
+   "sheet": "2019 Table 1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1852264",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'year'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Total Deaths'] = pd.to_numeric(data['Total Deaths'], errors='coerce')\nresult = int(data[(data['Year'] >= 2010) & (data['Year'] <= 2019)]['Total Deaths'].sum())",
+   "qid": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#1",
+   "pass1": true,
+   "result": 1852264,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average birth rate in texas from 1970 to 1979",
+   "sheet": "2019 Table 1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "18.44",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'year'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Birth Rate'] = pd.to_numeric(data['Birth Rate'], errors='coerce')\nresult = round(float(data[(data['Year'] >= 1970) & (data['Year'] <= 1979)]['Birth Rate'].mean()), 2)",
+   "qid": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#2",
+   "pass1": true,
+   "result": 18.44,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In how many years between 1970 and 2019 did Texas record more than 400,000 resident births?",
+   "sheet": "2019 Table 1",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'year'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Total Births'] = pd.to_numeric(data['Total Births'], errors='coerce')\nresult = int(((data['Year'] >= 1970) & (data['Year'] <= 2019) & (data['Total Births'] > 400000)).sum())",
+   "qid": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#3",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total number of resident births recorded in Texas during the 1980s, covering 1980 through 1989?",
+   "sheet": "2019 Table 1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2964319",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'year'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Total Births'] = pd.to_numeric(data['Total Births'], errors='coerce')\nresult = int(data[(data['Year'] >= 1980) & (data['Year'] <= 1989)]['Total Births'].sum())",
+   "qid": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#4",
+   "pass1": true,
+   "result": 2964319,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "year with the highest number of resident births in texas",
+   "sheet": "2019 Table 1",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2007",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'year'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Total Births'] = pd.to_numeric(data['Total Births'], errors='coerce')\nmax_row = data.loc[data['Total Births'].idxmax()]\nresult = str(int(max_row['Year']))",
+   "qid": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#5",
+   "pass1": true,
+   "result": "2007",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did Texas record more than 200,000 resident deaths in any year prior to 2018?",
+   "sheet": "2019 Table 1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'year'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Total Deaths'] = pd.to_numeric(data['Total Deaths'], errors='coerce')\nprior_2018 = data[data['Year'] < 2018]\nresult = 'yes' if (prior_2018['Total Deaths'] > 200000).any() else 'no'",
+   "qid": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

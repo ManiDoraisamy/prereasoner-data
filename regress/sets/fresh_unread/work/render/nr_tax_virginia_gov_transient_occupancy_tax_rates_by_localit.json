@@ -1,0 +1,18 @@
+{
+ "file": "nr_tax_virginia_gov_transient_occupancy_tax_rates_by_localit.xlsx",
+ "sheets": [
+  {
+   "name": "Sheet1",
+   "rows": 356,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet2",
+   "rows": 194,
+   "cols": 6,
+   "shown_whole": true
+  }
+ ],
+ "chars": 27867
+}

@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_bloomington_i_transit_ridership.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 54643,
+   "cols": 11,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 8935
+}

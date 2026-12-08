@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_crmp_funding",
+ "file": "nr_data_virginia_gov_crmp_funding.xlsx",
+ "questions": [
+  {
+   "question": "total maximum funding for programs with a stated cap",
+   "sheet": "funding",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "223351781",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\nresult = int(df['funding_maximum_per_project'].dropna().sum())",
+   "qid": "nr_data_virginia_gov_crmp_funding#1"
+  },
+  {
+   "question": "What is the average project funding cap among the grant programs that specify a maximum award limit, rounded to the nearest dollar?",
+   "sheet": "funding",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3436181",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\nresult = round(df['funding_maximum_per_project'].dropna().mean())",
+   "qid": "nr_data_virginia_gov_crmp_funding#2"
+  },
+  {
+   "question": "number of programs targeting underserved communities",
+   "sheet": "funding",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "36",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\nresult = int((df['underserved_communities_component'] == 'Yes').sum())",
+   "qid": "nr_data_virginia_gov_crmp_funding#3"
+  },
+  {
+   "question": "Among the funding opportunities that specify a numeric cost-share requirement, what is the average required applicant match as a decimal rounded to two decimal places?",
+   "sheet": "funding",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "0.36",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\nmatch_shares = pd.to_numeric(df['applicant_match_cost_share'], errors='coerce').dropna()\nresult = round(float(match_shares.mean()), 2)",
+   "qid": "nr_data_virginia_gov_crmp_funding#4"
+  },
+  {
+   "question": "funding source with the most programs listed",
+   "sheet": "funding",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "EPA",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\nresult = str(df['funding_source'].value_counts().index[0])",
+   "qid": "nr_data_virginia_gov_crmp_funding#5"
+  },
+  {
+   "question": "Which calendar year had the highest number of pre-proposal submission deadlines?",
+   "sheet": "funding",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\ndates = pd.to_datetime(df['pre_proposal_deadline'].dropna())\nresult = str(dates.dt.year.value_counts().index[0])",
+   "qid": "nr_data_virginia_gov_crmp_funding#6"
+  }
+ ]
+}

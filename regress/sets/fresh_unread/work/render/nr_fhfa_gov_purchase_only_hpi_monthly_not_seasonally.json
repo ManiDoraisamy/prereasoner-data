@@ -1,0 +1,12 @@
+{
+ "file": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx",
+ "sheets": [
+  {
+   "name": "HPI_PO_monthly_hist",
+   "rows": 433,
+   "cols": 21,
+   "shown_whole": false
+  }
+ ],
+ "chars": 21908
+}

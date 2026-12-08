@@ -1,0 +1,30 @@
+{
+ "file": "nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx",
+ "sheets": [
+  {
+   "name": "TOC",
+   "rows": 6,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 13",
+   "rows": 52,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 14",
+   "rows": 90,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 15",
+   "rows": 45,
+   "cols": 6,
+   "shown_whole": true
+  }
+ ],
+ "chars": 12270
+}

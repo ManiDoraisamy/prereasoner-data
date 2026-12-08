@@ -1,0 +1,1163 @@
+FILE nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx (Excel workbook) with 21 sheet(s): ["Note", "T1", "T2", "T3", "T4", "T5A", "T5B", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19"]
+
+### Sheet "Note": 13 rows x 1 columns (Excel rows 1..13, columns A..A)
+merged cells: A10:L10, A7:L7, A11:L11, A5:L5, A13:L13, A8:L8, A6:L6, A9:L9
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: A=Advance Data Release of the
+r6: A=2023 Annual Tables
+r7: A=These tables are an advance data release of those to be incorporated in the USGS
+r8: A=Minerals Yearbook 2023, v. I, Metals and Minerals. The full report (text and
+r9: A=tables) will be released when publication layout is complete. Substantive changes
+r10: A=to tables are not anticipated, but would be incorporated into the full report, which
+r11: A=will replace these advance data release tables.
+r12: (blank)
+r13: A=Posted:  January 16, 2025
+
+### Sheet "T1": 25 rows x 11 columns (Excel rows 1..25, columns A..K)
+merged cells: A22:K22, A4:K4, A3:K3, A21:K21, A25:K25, A24:K24, A2:K2, A1:K1, A5:K5, A23:K23
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 1
+r2: A=SALIENT CRUSHED STONE STATISTICS1
+r3: (blank)
+r4: A=(Thousand metric tons and thousand dollars)
+r5: (blank)
+r6: C=2019 | E=2020 | G=2021 | I=2022 | K=2023
+r7: A=Sold or used by producers:
+r8: A=Quantity | C=1470000 | E=1460000 | G=1510000 | I=1540000 | J=r | K=1550000
+r9: A=Value | C=18200000 | E=18500000 | F=r | G=20000000 | H=r | I=22000000 | K=24700000
+r10: A=Recycled:
+r11: A=Quantity | C=31700 | E=31100 | G=32900 | H=r | I=33100 | J=r | K=37100
+r12: A=Value | C=273000 | E=280000 | G=345000 | H=r | I=341000 | J=r | K=410000
+r13: A=Exports:
+r14: A=Quantity | C=275 | E=226 | G=207 | I=247 | K=224
+r15: A=Value | C=60700 | E=48600 | G=57100 | I=62500 | J=r | K=54800
+r16: A=Imports for consumption:2
+r17: A=Quantity | C=24200 | E=20400 | G=18900 | I=16400 | K=14300
+r18: A=Value | C=225000 | E=202000 | G=201000 | I=202000 | K=251000
+r19: A=Apparent consumption3 | C=1530000 | E=1510000 | G=1560000 | I=1590000 | K=1610000
+r20: A=Employment:4 | C=69000 | E=68000 | G=68900 | I=70400 | K=71300
+r21: A=rRevised.
+r22: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r23: A=2Excludes precipitated calcium carbonate.
+r24: A=3Sold or used by producers plus recycle plus imports minus exports.
+r25: A=4Average number of employees including office staff. Source: Mine Safety and Health Admini...
+
+### Sheet "T2": 23 rows x 17 columns (Excel rows 1..23, columns A..Q)
+merged cells: A22:Q22, K4:Q4, A3:Q3, A21:Q21, C4:I4, A20:Q20, A2:Q2, A1:Q1, A23:Q23
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 2
+r2: A=CRUSHED STONE SOLD OR USED IN THE UNITED STATES, BY TYPE1
+r3: (blank)
+r4: C=20222 | K=2023
+r5: E=Quantity | M=Quantity
+r6: C=Number | E=(thousand | G=Value | I=Unit | K=Number | M=(thousand | O=Value | Q=Unit
+r7: A=Type of stone | C=of quarries | E=metric tons) | G=(thousands) | I=value | K=of quarries | M=metric tons) | O=(thousands) | Q=value
+r8: A=Limestone3 | C=2037 | E=1010000 | G=13000000 | I=12.91 | K=2007 | M=993000 | O=14200000 | Q=14.28
+r9: A=Dolomite | C=115 | E=74000 | G=1010000 | I=13.69 | K=110 | M=73800 | O=1120000 | Q=15.24
+r10: A=Marble | C=13 | E=3870 | G=76700 | I=19.85 | K=13 | M=2820 | O=60500 | Q=21.46
+r11: A=Calcareous marl | C=3 | E=2080 | G=11500 | I=5.52 | K=2 | M=1990 | O=10900 | Q=5.51
+r12: A=Shell | C=6 | E=1860 | G=29100 | I=15.67 | K=7 | M=1990 | O=34100 | Q=17.15
+r13: A=Granite | C=365 | E=219000 | G=4170000 | I=19.02 | K=364 | M=235000 | O=4970000 | Q=21.19
+r14: A=Traprock | C=255 | E=94400 | G=1880000 | I=19.92 | K=259 | M=93000 | O=1980000 | Q=21.33
+r15: A=Sandstone and quartzite4 | C=183 | E=43900 | G=603000 | I=13.72 | K=185 | M=42500 | O=622000 | Q=14.61
+r16: A=Slate | C=17 | E=1290 | G=26300 | I=20.43 | K=16 | M=1350 | O=29400 | Q=21.84
+r17: A=Volcanic cinder and scoria | C=38 | E=3130 | G=26100 | I=8.32 | K=38 | M=3290 | O=29000 | Q=8.83
+r18: A=Miscellaneous stone | C=577 | E=90800 | G=1230000 | I=13.52 | K=530 | M=107000 | O=1610000 | Q=15.15
+r19: A=Total or average | C=3609 | E=1540000 | G=22000000 | I=14.31 | K=3531 | M=1550000 | O=24700000 | Q=15.86
+r20: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r21: A=2Estimated quantities have been recalculated.
+r22: A=3Includes limestone-dolomite reported with no distinction between the two types of stone.
+r23: A=4Includes sandstone-quartzite reported with no distinction between the two types of stone.
+
+### Sheet "T3": 27 rows x 9 columns (Excel rows 1..27, columns A..I)
+merged cells: A2:I2, G6:I6, A5:I5, A1:I1, A27:I27, A3:I3, A4:I4, A26:I26, C6:E6
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 3
+r2: A=CRUSHED STONE SOLD OR USED IN THE UNITED STATES, BY GEOGRAPHIC DIVISION1
+r3: (blank)
+r4: A=(Thousand metric tons and thousand dollars)
+r5: (blank)
+r6: C=20222 | G=2023
+r7: A=Region and division | C=Quantity | E=Value | G=Quantity | I=Value
+r8: A=Northeast:
+r9: A=New England | C=40800 | E=577000 | G=40800 | I=621000
+r10: A=Middle Atlantic | C=151000 | E=2390000 | G=149000 | I=2640000
+r11: A=Total | C=192000 | E=2960000 | G=190000 | I=3260000
+r12: A=Midwest:
+r13: A=East North Central | C=246000 | E=2850000 | G=246000 | I=3170000
+r14: A=West North Central | C=164000 | E=1540000 | G=164000 | I=1630000
+r15: A=Total | C=409000 | E=4380000 | G=409000 | I=4800000
+r16: A=South:
+r17: A=South Atlantic | C=341000 | E=6430000 | G=355000 | I=7470000
+r18: A=East South Central | C=160000 | E=2510000 | G=160000 | I=2840000
+r19: A=West South Central | C=278000 | E=3760000 | G=280000 | I=4150000
+r20: A=Total | C=779000 | E=12700000 | G=795000 | I=14500000
+r21: A=West:
+r22: A=Mountain | C=72300 | E=816000 | G=72500 | I=866000
+r23: A=Pacific | C=88100 | E=1190000 | G=87900 | I=1270000
+r24: A=Total | C=160000 | E=2000000 | G=160000 | I=2140000
+r25: A=Grand total | C=1540474 | E=22047236 | G=1554540 | I=24652560
+r26: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r27: A=2Estimated quantities have been recalculated.
+
+### Sheet "T4": 63 rows x 13 columns (Excel rows 1..63, columns A..M)
+merged cells: A60:M60, I4:M4, C4:G4, A1:M1, A61:M61, A62:M62, A3:M3, A2:M2, A63:M63
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 4
+r2: A=CRUSHED STONE SOLD OR USED BY PRODUCERS IN THE UNITED STATES, BY STATE AND TERRITORY1
+r3: (blank)
+r4: C=20222 | I=2023
+r5: C=Quantity | I=Quantity
+r6: C=(thousand | E=Value | G=Unit | I=(thousand | K=Value | M=Unit
+r7: A=State | C=metric tons) | E=(thousands) | G=value | I=metric tons) | K=(thousands) | M=value
+r8: A=Alabama | C=43600 | E=687000 | G=15.74 | I=43300 | K=757000 | M=17.49
+r9: A=Alaska | C=541 | E=6040 | G=11.16 | I=589 | K=7160 | M=12.14
+r10: A=Arizona | C=11200 | E=131000 | G=11.68 | I=13400 | K=174000 | M=13.02
+r11: A=Arkansas | C=31800 | E=336000 | G=10.58 | I=33000 | K=359000 | M=10.87
+r12: A=California | C=40400 | E=532000 | G=13.16 | I=41500 | K=608000 | M=14.64
+r13: A=Colorado | C=17200 | E=217000 | G=12.6 | I=15700 | K=212000 | M=13.46
+r14: A=Connecticut | C=10400 | E=147000 | G=14.07 | I=11100 | K=167000 | M=15.14
+r15: A=Delaware3 | C=W | E=W | G=W | I=W | K=W | M=W
+r16: A=Florida | C=91100 | E=1460000 | G=15.99 | I=95000 | K=1700000 | M=17.87
+r17: A=Georgia | C=63400 | E=1380000 | G=21.77 | I=67300 | K=1670000 | M=24.76
+r18: A=Hawaii | C=5570 | E=122000 | G=21.87 | I=6260 | K=147000 | M=23.41
+r19: A=Idaho | C=5570 | E=40600 | G=7.28 | I=5400 | K=40500 | M=7.5
+r20: A=Illinois | C=50700 | E=649000 | G=12.8 | I=54200 | K=764000 | M=14.1
+r21: A=Indiana | C=55100 | E=620000 | G=11.25 | I=55700 | K=713000 | M=12.8
+r22: A=Iowa | C=34900 | E=361000 | G=10.34 | I=33500 | K=361000 | M=10.78
+r23: A=Kansas | C=19000 | E=171000 | G=9 | I=18700 | K=178000 | M=9.53
+r24: A=Kentucky | C=53800 | E=672000 | G=12.47 | I=55500 | K=778000 | M=14.03
+r25: A=Louisiana3 | C=W | E=W | G=W | I=W | K=W | M=W
+r26: A=Maine | C=4480 | E=46600 | G=10.4 | I=4260 | K=50800 | M=11.93
+r27: A=Maryland | C=24400 | E=348000 | G=14.26 | I=23800 | K=377000 | M=15.83
+r28: A=Massachusetts | C=12800 | E=210000 | G=16.39 | I=12300 | K=211000 | M=17.11
+r29: A=Michigan | C=37200 | E=368000 | G=9.9 | I=34400 | K=377000 | M=10.96
+r30: A=Minnesota | C=8550 | E=106000 | G=12.35 | I=8810 | K=113000 | M=12.82
+r31: A=Mississippi3 | C=1700 | E=65400 | G=38.52 | I=2300 | K=94900 | M=41.29
+r32: A=Missouri | C=85200 | E=715000 | G=8.39 | I=86100 | K=764000 | M=8.87
+r33: A=Montana | C=2880 | E=36500 | G=12.66 | I=2870 | K=41800 | M=14.55
+r34: A=Nebraska | C=W | E=W | G=W | I=W | K=W | M=W
+r35: A=Nevada | C=10100 | E=128000 | G=12.7 | I=10000 | K=129000 | M=12.88
+r36: A=New Hampshire | C=5150 | E=74100 | G=14.38 | I=5130 | K=83800 | M=16.35
+r37: A=New Jersey | C=17800 | E=305000 | G=17.09 | I=18700 | K=362000 | M=19.37
+r38: A=New Mexico | C=4810 | E=59600 | G=12.4 | I=4480 | K=63900 | M=14.27
+r39: A=New York | C=42000 | E=560000 | G=13.33 | I=42200 | K=634000 | M=15.03
+r40: A=North Carolina | C=62700 | E=1380000 | G=21.93 | I=66800 | K=1600000 | M=24.01
+r41: A=North Dakota | C=311 | E=3060 | G=9.85 | I=410 | K=4200 | M=10.24
+r42: A=Ohio | C=75600 | E=925000 | G=12.24 | I=73900 | K=1030000 | M=13.87
+r43: A=Oklahoma | C=39900 | E=387000 | G=9.69 | I=39500 | K=405000 | M=10.25
+r44: A=Oregon | C=24900 | E=306000 | G=12.29 | I=23600 | K=291000 | M=12.34
+r45: A=Pennsylvania | C=91400 | E=1520000 | G=16.64 | I=88300 | K=1640000 | M=18.62
+r46: A=Rhode Island | C=2490 | E=31100 | G=12.46 | I=2400 | K=31300 | M=13.07
+r47: A=South Carolina | C=33800 | E=644000 | G=19.03 | I=34700 | K=735000 | M=21.17
+r48: A=South Dakota | C=7790 | E=65600 | G=8.43 | I=8160 | K=77200 | M=9.47
+r49: A=Tennessee | C=60500 | E=1080000 | G=17.89 | I=58900 | K=1210000 | M=20.51
+r50: A=Texas | C=202000 | E=2940000 | G=14.57 | I=203000 | K=3280000 | M=16.13
+r51: A=Utah | C=13400 | E=141000 | G=10.5 | I=12100 | K=134000 | M=11.06
+r52: A=Vermont | C=5400 | E=68600 | G=12.72 | I=5630 | K=77100 | M=13.69
+r53: A=Virginia | C=50800 | E=1030000 | G=20.33 | I=52000 | K=1150000 | M=22.21
+r54: A=Washington | C=16700 | E=220000 | G=13.15 | I=16000 | K=218000 | M=13.65
+r55: A=West Virginia | C=14000 | E=182000 | G=12.97 | I=14600 | K=212000 | M=14.49
+r56: A=Wisconsin | C=27100 | E=284000 | G=10.5 | I=27600 | K=291000 | M=10.52
+r57: A=Wyoming | C=7160 | E=63100 | G=8.81 | I=8510 | K=71100 | M=8.36
+r58: A=Other | C=13400 | E=232000 | G=17.24 | I=12700 | K=260000 | M=20.52
+r59: A=U.S. total or average | C=1540000 | E=22000000 | G=14.31 | I=1550000 | K=24700000 | M=15.86
+r60: A=W Withheld to avoid disclosing company proprietary data; included with “Other.”
+r61: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r62: A=2Estimated quantities have been recalculated.
+r63: A=3A significant amount of sold or used material was shipped in from other States.
+
+### Sheet "T5A": 28 rows x 17 columns (Excel rows 1..28, columns A..Q)
+merged cells: A27:Q27, K4:Q4, A3:Q3, C4:I4, A26:Q26, A2:Q2, A28:Q28, A1:Q1
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 5A
+r2: A=CRUSHED STONE SOLD OR USED IN THE UNITED STATES, BY SIZE OF OPERATION1, 2
+r3: (blank)
+r4: C=20223 | K=2023
+r5: G=Quantity | O=Quantity
+r6: A=Size range | C=Number of | E=Percent | G=(thousand | I=Percent | K=Number of | M=Percent | O=(thousand | Q=Percent
+r7: A=(metric tons) | C=operations | E=of total | G=metric tons) | I=of total | K=operations | M=of total | O=metric tons) | Q=of total
+r8: A=Less than 25,000 | C=487 | E=14.3 | G=4740 | I=0.3 | K=446 | M=13 | O=3840 | Q=0.2
+r9: A=25,000 to 49,999 | C=266 | E=7.8 | G=9980 | I=0.6 | K=286 | M=8.4 | O=10500 | Q=0.7
+r10: A=50,000 to 99,999 | C=411 | E=12 | G=30600 | I=2 | K=407 | M=11.9 | O=30400 | Q=2
+r11: A=100,000 to 199,999 | C=507 | E=14.9 | G=73300 | I=4.8 | K=516 | M=15.1 | O=75500 | Q=4.9
+r12: A=200,000 to 299,999 | C=327 | E=9.6 | G=80500 | I=5.2 | K=329 | M=9.6 | O=81200 | Q=5.2
+r13: A=300,000 to 399,999 | C=284 | E=8.3 | G=99200 | I=6.4 | K=296 | M=8.6 | O=104000 | Q=6.7
+r14: A=400,000 to 499,999 | C=199 | E=5.8 | G=89300 | I=5.8 | K=222 | M=6.5 | O=99000 | Q=6.4
+r15: A=500,000 to 599,999 | C=177 | E=5.2 | G=97200 | I=6.3 | K=149 | M=4.4 | O=81400 | Q=5.2
+r16: A=600,000 to 699,999 | C=114 | E=3.3 | G=73900 | I=4.8 | K=139 | M=4.1 | O=90000 | Q=5.8
+r17: A=700,000 to 799,999 | C=104 | E=3 | G=78000 | I=5.1 | K=104 | M=3 | O=77900 | Q=5
+r18: A=800,000 to 899,999 | C=84 | E=2.5 | G=71500 | I=4.6 | K=83 | M=2.4 | O=70600 | Q=4.5
+r19: A=900,000 to 999,999 | C=66 | E=1.9 | G=62400 | I=4 | K=49 | M=1.4 | O=46200 | Q=3
+r20: A=1,000,000 to 1,499,999 | C=197 | E=5.8 | G=242000 | I=15.7 | K=198 | M=5.8 | O=242000 | Q=15.6
+r21: A=1,500,000 to 1,999,999 | C=79 | E=2.3 | G=136000 | I=8.8 | K=88 | M=2.6 | O=152000 | Q=9.8
+r22: A=2,000,000 to 2,499,999 | C=36 | E=1.1 | G=80100 | I=5.2 | K=36 | M=1.1 | O=80800 | Q=5.2
+r23: A=2,500,000 to 4,999,999 | C=56 | E=1.6 | G=184000 | I=12 | K=60 | M=1.8 | O=196000 | Q=12.6
+r24: A=5,000,000 and more | C=17 | E=0.5 | G=127000 | I=8.2 | K=15 | M=0.4 | O=113000 | Q=7.3
+r25: A=Total | C=3411 | E=100 | G=1540000 | I=100 | K=3423 | M=100 | O=1550000 | Q=100
+r26: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r27: A=2Does not include recycling plants.
+r28: A=3Estimated quantities have been recalculated.
+
+### Sheet "T5B": 47 rows x 17 columns (Excel rows 1..47, columns A..Q)
+merged cells: K4:Q4, A3:Q3, C4:I4, A2:Q2, K25:Q25, C25:I25, A47:Q47, A1:Q1, A46:Q46
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 5B
+r2: A=CRUSHED STONE SOLD OR USED IN THE UNITED STATES IN 2023, BY REGION AND SIZE OF OPERATION1,...
+r3: (blank)
+r4: C=Northeast | K=Midwest
+r5: G=Quantity | O=Quantity
+r6: A=Size range | C=Number of | E=Percent | G=(thousand | I=Percent | K=Number of | M=Percent | O=(thousand | Q=Percent
+r7: A=(metric tons) | C=operations | E=of total | G=metric tons) | I=of total | K=operations | M=of total | O=metric tons) | Q=of total
+r8: A=Less than 25,000 | C=91 | E=16.3 | G=781 | I=0.4 | K=137 | M=14.1 | O=1220 | Q=0.3
+r9: A=25,000 to 49,999 | C=41 | E=7.4 | G=1530 | I=0.8 | K=100 | M=10.3 | O=3730 | Q=0.9
+r10: A=50,000 to 99,999 | C=61 | E=11 | G=4460 | I=2.3 | K=126 | M=12.9 | O=9750 | Q=2.4
+r11: A=100,000 to 199,999 | C=94 | E=16.9 | G=13800 | I=7.3 | K=154 | M=15.8 | O=23000 | Q=5.6
+r12: A=200,000 to 299,999 | C=50 | E=9 | G=12400 | I=6.5 | K=101 | M=10.4 | O=24700 | Q=6
+r13: A=300,000 to 399,999 | C=50 | E=9 | G=17700 | I=9.3 | K=82 | M=8.4 | O=28800 | Q=7
+r14: A=400,000 to 499,999 | C=57 | E=10.2 | G=25400 | I=13.4 | K=46 | M=4.7 | O=20200 | Q=4.9
+r15: A=500,000 to 599,999 | C=24 | E=4.3 | G=13100 | I=6.9 | K=40 | M=4.1 | O=21800 | Q=5.3
+r16: A=600,000 to 699,999 | C=14 | E=2.5 | G=9010 | I=4.7 | K=37 | M=3.8 | O=23700 | Q=5.8
+r17: A=700,000 to 799,999 | C=20 | E=3.6 | G=15100 | I=7.9 | K=17 | M=1.7 | O=12700 | Q=3.1
+r18: A=800,000 to 899,999 | C=19 | E=3.4 | G=16200 | I=8.5 | K=17 | M=1.7 | O=14600 | Q=3.6
+r19: A=900,000 to 999,999 | C=2 | E=0.4 | G=1940 | I=1 | K=11 | M=1.1 | O=10500 | Q=2.6
+r20: A=1,000,000 to 1,499,999 | C=19 | E=3.4 | G=24700 | I=13 | K=49 | M=5 | O=60700 | Q=14.8
+r21: A=1,500,000 to 1,999,999 | C=9 | E=1.6 | G=15600 | I=8.2 | K=20 | M=2.1 | O=33900 | Q=8.3
+r22: A=2,000,000 to 2,499,999 | C=1 | E=0.2 | G=2150 | I=1.1 | K=10 | M=1 | O=22700 | Q=5.5
+r23: A=2,500,000 and more | C=5 | E=0.9 | G=16200 | I=8.5 | K=27 | M=2.8 | O=97400 | Q=23.8
+r24: A=Total | C=557 | E=100 | G=190000 | I=100 | K=974 | M=100 | O=409000 | Q=100
+r25: C=South | K=West
+r26: G=Quantity | O=Quantity
+r27: C=Number of | E=Percent | G=(thousand | I=Percent | K=Number of | M=Percent | O=(thousand | Q=Percent
+r28: C=operations | E=of total | G=metric tons) | I=of total | K=operations | M=of total | O=metric tons) | Q=of total
+r29: A=Less than 25,000 | C=96 | E=7.2 | G=772 | I=0.1 | K=122 | M=21.5 | O=1060 | Q=0.7
+r30: A=25,000 to 49,999 | C=63 | E=4.8 | G=2290 | I=0.3 | K=82 | M=14.5 | O=2980 | Q=1.9
+r31: A=50,000 to 99,999 | C=127 | E=9.6 | G=9310 | I=1.2 | K=93 | M=16.4 | O=6840 | Q=4.3
+r32: A=100,000 to 199,999 | C=171 | E=12.9 | G=24900 | I=3.1 | K=97 | M=17.1 | O=13800 | Q=8.6
+r33: A=200,000 to 299,999 | C=141 | E=10.6 | G=34800 | I=4.4 | K=37 | M=6.5 | O=9330 | Q=5.8
+r34: A=300,000 to 399,999 | C=132 | E=10 | G=46200 | I=5.8 | K=32 | M=5.6 | O=11100 | Q=6.9
+r35: A=400,000 to 499,999 | C=102 | E=7.7 | G=45900 | I=5.8 | K=17 | M=3 | O=7530 | Q=4.7
+r36: A=500,000 to 599,999 | C=71 | E=5.4 | G=38800 | I=4.9 | K=14 | M=2.5 | O=7660 | Q=4.8
+r37: A=600,000 to 699,999 | C=78 | E=5.9 | G=50800 | I=6.4 | K=10 | M=1.8 | O=6440 | Q=4
+r38: A=700,000 to 799,999 | C=61 | E=4.6 | G=45700 | I=5.8 | K=6 | M=1.1 | O=4420 | Q=2.8
+r39: A=800,000 to 899,999 | C=39 | E=2.9 | G=33000 | I=4.2 | K=8 | M=1.4 | O=6850 | Q=4.3
+r40: A=900,000 to 999,999 | C=30 | E=2.3 | G=28100 | I=3.5 | K=6 | M=1.1 | O=5610 | Q=3.5
+r41: A=1,000,000 to 1,499,999 | C=108 | E=8.2 | G=130000 | I=16.3 | K=22 | M=3.9 | O=26700 | Q=16.6
+r42: A=1,500,000 to 1,999,999 | C=46 | E=3.5 | G=80200 | I=10.1 | K=13 | M=2.3 | O=22700 | Q=14.1
+r43: A=2,000,000 to 2,499,999 | C=23 | E=1.7 | G=51400 | I=6.5 | K=2 | M=0.4 | O=4580 | Q=2.9
+r44: A=2,500,000 and more | C=37 | E=2.8 | G=173000 | I=21.7 | K=6 | M=1.1 | O=22900 | Q=14.2
+r45: A=Total | C=1325 | E=100 | G=795000 | I=100 | K=567 | M=100 | O=160000 | Q=100
+r46: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r47: A=2Does not include recycling plants.
+
+### Sheet "T6": 65 rows x 17 columns (Excel rows 1..65, columns A..Q)
+merged cells: A61:Q61, A6:Q6, A1:Q1, A3:Q3, A4:Q4, A62:Q62, A65:Q65, A2:Q2, A64:Q64, O7:Q7, A60:Q60, C7:E7, A63:Q63, G7:I7, K7:M7, A5:Q5
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 6
+r2: A=LIMESTONE, DOLOMITE, CALCAREOUS MARL, AND MARBLE SOLD OR USED BY PRODUCERS IN THE UNITED S...
+r3: A=IN 2023, BY STATE1
+r4: (blank)
+r5: A=(Thousand metric tons and thousand dollars)
+r6: (blank)
+r7: C=Limestone | G=Dolomite | K=Marble | O=Calcareous marl
+r8: A=State | C=Quantity | E=Value | G=Quantity | I=Value | K=Quantity | M=Value | O=Quantity | Q=Value
+r9: A=Alabama | C=37000 | D=2 | E=637000 | G=(4) | I=(4) | K=-- | M=-- | O=-- | Q=--
+r10: A=Alaska | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r11: A=Arizona | C=4300 | D=2 | E=50200 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r12: A=Arkansas | C=15300 | D=2 | E=159000 | G=(4) | I=(4) | K=-- | M=-- | O=-- | Q=--
+r13: A=California | C=17500 | D=2 | E=188000 | G=47 | I=808 | K=-- | M=-- | O=-- | Q=--
+r14: A=Colorado | C=3310 | D=2 | E=19800 | G=648 | I=7650 | K=-- | M=-- | O=-- | Q=--
+r15: A=Connecticut | C=1280 | D=2 | E=18400 | G=148 | I=1850 | K=402 | M=5760 | O=-- | Q=--
+r16: A=Delaware | C=(3) | E=(3) | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r17: A=Florida | C=91300 | D=2 | E=1600000 | G=(4) | I=(4) | K=-- | M=-- | O=-- | Q=--
+r18: A=Georgia | C=5490 | E=138000 | G=(4) | I=(4) | K=1650 | M=41600 | O=-- | Q=--
+r19: A=Hawaii | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r20: A=Idaho | C=414 | E=8700 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r21: A=Illinois | C=53500 | D=2 | E=755000 | G=(4) | I=(4) | K=-- | M=-- | O=-- | Q=--
+r22: A=Indiana | C=52600 | D=2 | E=669000 | G=2740 | I=37900 | K=-- | M=-- | O=-- | Q=--
+r23: A=Iowa | C=31800 | D=2 | E=342000 | G=1510 | I=16900 | K=-- | M=-- | O=-- | Q=--
+r24: A=Kansas | C=17300 | D=2 | E=165000 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r25: A=Kentucky | C=55400 | D=2 | E=777000 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r26: A=Louisiana | C=(3) | E=(3) | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r27: A=Maine | C=1640 | E=18100 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r28: A=Maryland | C=14300 | D=2 | E=193000 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r29: A=Massachusetts | C=791 | D=2 | E=10800 | G=494 | I=7950 | K=-- | M=-- | O=-- | Q=--
+r30: A=Michigan | C=26400 | D=2 | E=293000 | G=7000 | I=75200 | K=-- | M=-- | O=-- | Q=--
+r31: A=Minnesota | C=2430 | D=2 | E=47200 | G=1170 | I=10800 | K=-- | M=-- | O=-- | Q=--
+r32: A=Mississippi | C=2190 | E=90500 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r33: A=Missouri | C=76300 | D=2 | E=665000 | G=3710 | I=40400 | K=-- | M=-- | O=-- | Q=--
+r34: A=Montana | C=2280 | E=35700 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r35: A=Nebraska | C=(3) | E=(3) | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r36: A=Nevada | C=3760 | D=2 | E=47700 | G=(4) | I=(4) | K=-- | M=-- | O=-- | Q=--
+r37: A=New Hampshire | C=64.86 | E=1060 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r38: A=New Jersey | C=(3) | E=(3) | G=-- | I=-- | K=363 | M=5610 | O=-- | Q=--
+r39: A=New Mexico | C=1800 | E=19800 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r40: A=New York | C=24600 | D=2 | E=364000 | G=8010 | I=114000 | K=-- | M=-- | O=-- | Q=--
+r41: A=North Carolina | C=4060 | D=2 | E=99300 | G=301 | I=7330 | K=-- | M=-- | O=-- | Q=--
+r42: A=North Dakota | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r43: A=Ohio | C=73600 | D=2 | E=1020000 | G=(4) | I=(4) | K=-- | M=-- | O=-- | Q=--
+r44: A=Oklahoma | C=31800 | D=2 | E=314000 | G=(4) | I=(4) | K=-- | M=-- | O=-- | Q=--
+r45: A=Oregon | C=(3) | E=(3) | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r46: A=Pennsylvania | C=51900 | D=2 | E=783000 | G=8790 | I=148000 | K=-- | M=-- | O=-- | Q=--
+r47: A=Rhode Island | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r48: A=South Carolina | C=6580 | E=98100 | G=-- | I=-- | K=(3) | M=(3) | O=(3) | Q=(3)
+r49: A=South Dakota | C=3140 | E=26300 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r50: A=Tennessee | C=56300 | D=2 | E=1150000 | G=876 | I=18300 | K=-- | M=-- | O=-- | Q=--
+r51: A=Texas | C=167000 | D=2 | E=2640000 | G=7880 | I=162000 | K=7 | M=139 | O=-- | Q=--
+r52: A=Utah | C=5560 | D=2 | E=68200 | G=5760 | I=57700 | K=8 | M=85 | O=-- | Q=--
+r53: A=Vermont | C=2360 | D=2 | E=29800 | G=(4) | I=(4) | K=-- | M=-- | O=-- | Q=--
+r54: A=Virginia | C=16100 | D=2 | E=325000 | G=(4) | I=(4) | K=0 | M=0 | O=-- | Q=--
+r55: A=Washington | C=1170 | D=2 | E=20000 | G=8 | I=100 | K=-- | M=-- | O=-- | Q=--
+r56: A=West Virginia | C=13700 | E=199000 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r57: A=Wisconsin | C=23300 | D=2 | E=194000 | G=197 | I=1710 | K=46 | M=403 | O=-- | Q=--
+r58: A=Wyoming | C=2720 | E=29600 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r59: A=Total | C=1000000 | E=14300000 | G=49300 | I=709000 | K=2480 | M=53600 | O=-- | Q=--
+r60: A=-- Zero.
+r61: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r62: A=2Includes limestone-dolomite reported with no distinction between the two types of stone.
+r63: A=3Withheld to avoid disclosing company proprietary data; included with “Miscellaneous stone...
+r64: A=4Withheld to avoid disclosing company proprietary data; included with “Limestone.”
+r65: A=5Less than ½ unit.
+
+### Sheet "T7": 63 rows x 17 columns (Excel rows 1..63, columns A..Q)
+merged cells: A61:Q61, A6:Q6, A1:Q1, A3:Q3, A4:Q4, A62:Q62, A2:Q2, O7:Q7, A60:Q60, C7:E7, A63:Q63, G7:I7, K7:M7, A5:Q5
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 7
+r2: A=GRANITE, TRAPROCK, SANDSTONE AND QUARTZITE, AND SLATE SOLD OR USED BY PRODUCERS IN THE UNI...
+r3: A=IN 2023, BY STATE1
+r4: (blank)
+r5: A=(Thousand metric tons and thousand dollars)
+r6: (blank)
+r7: C=Granite | G=Traprock | K=Sandstone and quartzite | O=Slate
+r8: A=State | C=Quantity | E=Value | G=Quantity | I=Value | K=Quantity | M=Value | O=Quantity | Q=Value
+r9: A=Alabama | C=3950 | E=75500 | G=-- | I=-- | K=1230 | M=24400 | O=244 | Q=5010
+r10: A=Alaska | C=(2) | E=(2) | G=31 | I=367 | K=-- | M=-- | O=-- | Q=--
+r11: A=Arizona | C=4080 | E=62100 | G=182 | I=2560 | K=(2) | M=(2) | O=-- | Q=--
+r12: A=Arkansas | C=7250 | E=77700 | G=-- | I=-- | K=8490 | M=94600 | O=(2) | Q=(2)
+r13: A=California | C=11500 | E=221000 | G=7710 | I=118000 | K=1470 | M=21000 | O=19 | Q=270
+r14: A=Colorado | C=7070 | E=127000 | G=476 | I=5290 | K=2920 | M=35400 | O=-- | Q=--
+r15: A=Connecticut | C=748 | E=10700 | G=6340 | I=99500 | K=-- | M=-- | O=-- | Q=--
+r16: A=Delaware | C=-- | E=-- | G=(2) | I=(2) | K=-- | M=-- | O=-- | Q=--
+r17: A=Florida | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r18: A=Georgia | C=57400 | E=1420000 | G=-- | I=-- | K=1590 | M=39200 | O=(2) | Q=(2)
+r19: A=Hawaii | C=-- | E=-- | G=5380 | I=125000 | K=-- | M=-- | O=-- | Q=--
+r20: A=Idaho | C=269 | E=1690 | G=1410 | I=9580 | K=75 | M=470 | O=-- | Q=--
+r21: A=Illinois | C=-- | E=-- | G=-- | I=-- | K=20 | M=253 | O=-- | Q=--
+r22: A=Indiana | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r23: A=Iowa | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r24: A=Kansas | C=-- | E=-- | G=-- | I=-- | K=1330 | M=12700 | O=-- | Q=--
+r25: A=Kentucky | C=-- | E=-- | G=-- | I=-- | K=29 | M=391 | O=-- | Q=--
+r26: A=Louisiana | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r27: A=Maine | C=1680 | E=20500 | G=416 | I=4990 | K=318 | M=4040 | O=-- | Q=--
+r28: A=Maryland | C=4780 | E=86800 | G=(2) | I=(2) | K=(2) | M=(2) | O=-- | Q=--
+r29: A=Massachusetts | C=4070 | E=76700 | G=3830 | I=62300 | K=-- | M=-- | O=-- | Q=--
+r30: A=Michigan | C=-- | E=-- | G=566 | I=5300 | K=-- | M=-- | O=-- | Q=--
+r31: A=Minnesota | C=3550 | E=36700 | G=69 | I=662 | K=597 | M=5920 | O=-- | Q=--
+r32: A=Mississippi | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r33: A=Missouri | C=3160 | E=32200 | G=(2) | I=(2) | K=1520 | M=13200 | O=-- | Q=--
+r34: A=Montana | C=91 | E=900 | G=379 | I=3760 | K=(2) | M=(2) | O=-- | Q=--
+r35: A=Nebraska | C=-- | E=-- | G=-- | I=-- | K=(2) | M=(2) | O=-- | Q=--
+r36: A=Nevada | C=176 | E=2150 | G=1740 | I=21500 | K=(2) | M=(2) | O=-- | Q=--
+r37: A=New Hampshire | C=2740 | E=44400 | G=1860 | I=30900 | K=247 | M=3950 | O=-- | Q=--
+r38: A=New Jersey | C=5990 | E=119000 | G=11400 | I=221000 | K=-- | M=-- | O=-- | Q=--
+r39: A=New Mexico | C=(2) | E=(2) | G=-- | I=-- | K=(2) | M=(2) | O=-- | Q=--
+r40: A=New York | C=2680 | E=56800 | G=2800 | I=38000 | K=1680 | M=25000 | O=10 | Q=200
+r41: A=North Carolina | C=51100 | E=1220000 | G=7860 | I=199000 | K=-- | M=-- | O=-- | Q=--
+r42: A=North Dakota | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r43: A=Ohio | C=-- | E=-- | G=(2) | I=(2) | K=205 | M=3540 | O=-- | Q=--
+r44: A=Oklahoma | C=4220 | E=42200 | G=-- | I=-- | K=666 | M=6710 | O=-- | Q=--
+r45: A=Oregon | C=(2) | E=(2) | G=8840 | I=112000 | K=28 | M=295 | O=-- | Q=--
+r46: A=Pennsylvania | C=3450 | E=55600 | G=4930 | I=333000 | K=9900 | M=168000 | O=219 | Q=3770
+r47: A=Rhode Island | C=665 | E=8610 | G=1380 | I=18200 | K=-- | M=-- | O=-- | Q=--
+r48: A=South Carolina | C=25100 | E=602000 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r49: A=South Dakota | C=50 | E=519 | G=-- | I=-- | K=3810 | M=39500 | O=4 | Q=45
+r50: A=Tennessee | C=(2) | E=(2) | G=-- | I=-- | K=712 | M=14600 | O=-- | Q=--
+r51: A=Texas | C=-- | E=-- | G=(2) | I=(2) | K=687 | M=12400 | O=-- | Q=--
+r52: A=Utah | C=-- | E=-- | G=-- | I=-- | K=(2) | M=(2) | O=-- | Q=--
+r53: A=Vermont | C=686 | E=10800 | G=-- | I=-- | K=1490 | M=20800 | O=377 | Q=5280
+r54: A=Virginia | C=21300 | E=478000 | G=12600 | I=308000 | K=(2) | M=(2) | O=(2) | Q=(2)
+r55: A=Washington | C=828 | E=11900 | G=5590 | I=70000 | K=(2) | M=(2) | O=-- | Q=--
+r56: A=West Virginia | C=-- | E=-- | G=-- | I=-- | K=881 | M=13400 | O=-- | Q=--
+r57: A=Wisconsin | C=2880 | E=28700 | G=(2) | I=(2) | K=(2) | M=(2) | O=-- | Q=--
+r58: A=Wyoming | C=1910 | E=22100 | G=-- | I=-- | K=-- | M=-- | O=-- | Q=--
+r59: A=Total | C=233000 | E=4950000 | G=85800 | I=1790000 | K=39900 | M=560000 | O=874 | Q=14600
+r60: A=-- Zero.
+r61: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r62: A=2Withheld to avoid disclosing company proprietary data; included with “Miscellaneous stone...
+r63: A=3Includes sandstone-quartzite reported with no distinction between the two kinds of stone.
+
+### Sheet "T8": 64 rows x 13 columns (Excel rows 1..64, columns A..M)
+merged cells: A1:M1, A5:M5, A61:M61, A6:M6, A4:M4, A62:M62, A3:M3, A63:M63, A64:M64, C7:E7, G7:I7, A2:M2, K7:M7
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 8
+r2: A=SHELL, VOLCANIC CINDER AND SCORIA, AND MISCELLANEOUS STONE SOLD OR USED
+r3: A=BY PRODUCERS IN THE UNITED STATES IN 2023, BY STATE1
+r4: (blank)
+r5: A=(Thousand metric tons and thousand dollars)
+r6: (blank)
+r7: C=Shell | G=Volcanic cinder and scoria | K=Miscellaneous stone
+r8: A=State | C=Quantity | E=Value | G=Quantity | I=Value | K=Quantity | M=Value
+r9: A=Alabama | C=-- | E=-- | G=-- | I=-- | K=883 | M=15700
+r10: A=Alaska | C=-- | E=-- | G=-- | I=-- | K=558 | M=6790
+r11: A=Arizona | C=-- | E=-- | G=412 | I=4990 | K=4400 | M=54300
+r12: A=Arkansas | C=-- | E=-- | G=-- | I=-- | K=2010 | M=27700
+r13: A=California | C=-- | E=-- | G=147 | I=3400 | K=3090 | M=55800
+r14: A=Colorado | C=-- | E=-- | G=124 | I=1520 | K=1170 | M=14600
+r15: A=Connecticut | C=-- | E=-- | G=-- | I=-- | K=2130 | M=31100
+r16: A=Delaware | C=-- | E=-- | G=-- | I=-- | K=W | M=W
+r17: A=Florida | C=1870 | E=33500 | G=-- | I=-- | K=1820 | M=63100
+r18: A=Georgia | C=-- | E=-- | G=-- | I=-- | K=1230 | M=31600
+r19: A=Hawaii | C=-- | E=-- | G=(2) | I=(2) | K=878 | M=21300
+r20: A=Idaho | C=-- | E=-- | G=9 | I=58 | K=3230 | M=20000
+r21: A=Illinois | C=-- | E=-- | G=-- | I=-- | K=680 | M=8930
+r22: A=Indiana | C=-- | E=-- | G=-- | I=-- | K=387 | M=5540
+r23: A=Iowa | C=-- | E=-- | G=-- | I=-- | K=139 | M=1530
+r24: A=Kansas | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r25: A=Kentucky | C=-- | E=-- | G=-- | I=-- | K=83 | M=1110
+r26: A=Louisiana | C=-- | E=-- | G=-- | I=-- | K=W | M=W
+r27: A=Maine | C=-- | E=-- | G=-- | I=-- | K=205 | M=3200
+r28: A=Maryland | C=-- | E=-- | G=-- | I=-- | K=4770 | M=96800
+r29: A=Massachusetts | C=-- | E=-- | G=-- | I=-- | K=3140 | M=53200
+r30: A=Michigan | C=-- | E=-- | G=-- | I=-- | K=396 | M=3710
+r31: A=Minnesota | C=-- | E=-- | G=-- | I=-- | K=993 | M=11600
+r32: A=Mississippi | C=-- | E=-- | G=-- | I=-- | K=110 | M=4370
+r33: A=Missouri | C=-- | E=-- | G=-- | I=-- | K=1370 | M=13100
+r34: A=Montana | C=-- | E=-- | G=-- | I=-- | K=124 | M=1390
+r35: A=Nebraska | C=-- | E=-- | G=-- | I=-- | K=W | M=W
+r36: A=Nevada | C=-- | E=-- | G=(2) | I=(2) | K=4360 | M=57900
+r37: A=New Hampshire | C=-- | E=-- | G=-- | I=-- | K=221 | M=3530
+r38: A=New Jersey | C=-- | E=-- | G=-- | I=-- | K=952 | M=16500
+r39: A=New Mexico | C=-- | E=-- | G=182 | I=5070 | K=2500 | M=39000
+r40: A=New York | C=-- | E=-- | G=-- | I=-- | K=2400 | M=35600
+r41: A=North Carolina | C=-- | E=-- | G=-- | I=-- | K=3520 | M=81100
+r42: A=North Dakota | C=-- | E=-- | G=56 | I=486 | K=354 | M=3720
+r43: A=Ohio | C=-- | E=-- | G=-- | I=-- | K=153 | M=1960
+r44: A=Oklahoma | C=(2) | E=(2) | G=-- | I=-- | K=2870 | M=42400
+r45: A=Oregon | C=-- | E=-- | G=1 | I=3 | K=14700 | M=178000
+r46: A=Pennsylvania | C=-- | E=-- | G=-- | I=-- | K=9110 | M=153000
+r47: A=Rhode Island | C=-- | E=-- | G=-- | I=-- | K=351 | M=4550
+r48: A=South Carolina | C=-- | E=-- | G=-- | I=-- | K=3070 | M=35000
+r49: A=South Dakota | C=-- | E=-- | G=-- | I=-- | K=1150 | M=11000
+r50: A=Tennessee | C=-- | E=-- | G=-- | I=-- | K=1020 | M=20300
+r51: A=Texas | C=-- | E=-- | G=-- | I=-- | K=27400 | M=465000
+r52: A=Utah | C=-- | E=-- | G=-- | I=-- | K=765 | M=7640
+r53: A=Vermont | C=-- | E=-- | G=-- | I=-- | K=722 | M=10400
+r54: A=Virginia | C=-- | E=-- | G=-- | I=-- | K=1970 | M=42700
+r55: A=Washington | C=-- | E=-- | G=68 | I=824 | K=8330 | M=115000
+r56: A=West Virginia | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r57: A=Wisconsin | C=-- | E=-- | G=-- | I=-- | K=1220 | M=66300
+r58: A=Wyoming | C=-- | E=-- | G=1950 | I=6730 | K=1940 | M=12600
+r59: A=Other | C=-- | E=-- | G=-- | I=-- | K=12700 | M=260000
+r60: A=Total | C=1870 | E=33500 | G=2950 | I=23100 | K=135000 | M=2210000
+r61: A=W Withheld to avoid disclosing company proprietary data; included with “Other.”  -- Zero.
+r62: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r63: A=2Withheld to avoid disclosing company proprietary data; included with “Miscellaneous stone...
+r64: A=3Less than ½ unit.
+
+### Sheet "T9": 59 rows x 13 columns (Excel rows 1..59, columns A..M)
+merged cells: I4:M4, C4:G4, A1:M1, A58:M58, A56:M56, A3:M3, A55:M55, A59:M59, A57:M57, A2:M2
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 9
+r2: A=CRUSHED STONE SOLD OR USED BY PRODUCERS IN THE UNITED STATES, BY USE1
+r3: (blank)
+r4: C=20222 | I=2023
+r5: C=Quantity | I=Quantity
+r6: C=(thousand | E=Value | G=Unit | I=(thousand | K=Value | M=Unit
+r7: A=Use | C=metric tons) | E=(thousands) | G=value | I=metric tons) | K=(thousands) | M=value
+r8: A=Construction:
+r9: A=Coarse aggregate (+1½ inch):
+r10: A=Macadam | C=725 | E=11700 | G=16.19 | I=727 | K=13800 | M=19.04
+r11: A=Riprap and jetty stone | C=8450 | E=126000 | G=14.87 | I=9330 | K=139000 | M=14.9
+r12: A=Filter stone | C=2600 | E=36700 | G=14.12 | I=2970 | K=40600 | M=13.66
+r13: A=Unspecified coarse aggregate | C=14400 | E=253000 | G=17.53 | I=14600 | K=305000 | M=20.94
+r14: A=Coarse aggregate, graded:
+r15: A=Concrete aggregate, coarse | C=33800 | E=458000 | G=13.56 | I=29800 | K=468000 | M=15.7
+r16: A=Bituminous aggregate, coarse | C=15000 | E=195000 | G=13.02 | I=10200 | K=151000 | M=14.81
+r17: A=Bituminous surface-treatment aggregate | C=2850 | E=51000 | G=17.89 | I=3520 | K=62200 | M=17.68
+r18: A=Railroad ballast | C=5100 | E=79900 | G=15.67 | I=4760 | K=78200 | M=16.42
+r19: A=Unspecified graded coarse aggregate | C=135000 | E=2830000 | G=20.89 | I=138000 | K=3300000 | M=23.83
+r20: A=Fine aggregate (- ⅜ inch):
+r21: A=Stone sand, concrete | C=4780 | E=70100 | G=14.65 | I=4430 | K=72800 | M=16.42
+r22: A=Stone sand, bituminous mix or seal | C=5670 | E=73100 | G=12.89 | I=5180 | K=66900 | M=12.91
+r23: A=Screening, undesignated | C=5750 | E=60300 | G=10.49 | I=5710 | K=72900 | M=12.77
+r24: A=Unspecified fine aggregate | C=43300 | E=693000 | G=16.01 | I=45900 | K=826000 | M=18.01
+r25: A=Coarse and fine aggregates:
+r26: A=Graded road base or subbase | C=55700 | E=563000 | G=10.12 | I=58100 | K=622000 | M=10.71
+r27: A=Unpaved road surfacing | C=4390 | E=46700 | G=10.64 | I=4630 | K=58700 | M=12.69
+r28: A=Terrazzo and exposed aggregates | C=811 | E=16600 | G=20.53 | I=1210 | K=39900 | M=33.02
+r29: A=Crusher run or fill or waste | C=13800 | E=149000 | G=10.79 | I=14000 | K=161000 | M=11.46
+r30: A=Roofing granules | C=1940 | E=77300 | G=39.88 | I=2590 | K=87300 | M=33.72
+r31: A=Unspecified coarse and fine aggregates | C=96200 | E=1310000 | G=13.59 | I=89000 | K=1470000 | M=16.53
+r32: A=Unspecified and other construction materials | C=19100 | E=250000 | G=13.09 | I=19800 | K=293000 | M=14.79
+r33: A=Agricultural:
+r34: A=Agricultural limestone | C=6750 | E=108000 | G=15.94 | I=11600 | K=169000 | M=14.57
+r35: A=Poultry grit and mineral food | C=1710 | E=51300 | G=29.99 | I=1740 | K=59100 | M=33.98
+r36: A=Unspecified and other agricultural uses | C=756 | E=40300 | G=53.34 | I=444 | K=36400 | M=82.01
+r37: A=Chemical and metallurgical:
+r38: A=Cement manufacture | C=114000 | E=687000 | G=6.01 | I=112000 | K=700000 | M=6.24
+r39: A=Lime manufacture | C=39800 | E=440000 | G=11.06 | I=32700 | K=304000 | M=9.29
+r40: A=Dead-burned dolomite manufacture | C=246 | E=4470 | G=18.19 | I=W | K=W | M=19.47
+r41: A=Flux stone | C=2830 | E=33400 | G=11.79 | I=W | K=W | M=14.44
+r42: A=Chemical stone | C=8 | E=346 | G=42.76 | I=W | K=W | M=16.1
+r43: A=Glass manufacture | C=W | E=W | G=29.1 | I=W | K=W | M=39.09
+r44: A=Sulfur oxide removal | C=5990 | E=80700 | G=13.47 | I=4120 | K=73400 | M=17.8
+r45: A=Special:
+r46: A=Mine dusting or acid water treatment | C=108 | E=4630 | G=42.79 | I=W | K=W | M=52.08
+r47: A=Asphalt fillers or extenders | C=1300 | E=33900 | G=26.16 | I=W | K=W | M=36.29
+r48: A=Whiting or whiting substitute | C=W | E=W | G=32.58 | I=W | K=W | M=10.49
+r49: A=Other fillers or extenders | C=230 | E=5590 | G=24.27 | I=1460 | K=42800 | M=29.39
+r50: A=Other miscellaneous uses and specified uses not listed | C=7090 | E=151000 | G=21.28 | I=7820 | K=161000 | M=20.59
+r51: A=Unspecified:4
+r52: A=Reported | C=533000 | E=8370000 | G=15.71 | I=548000 | K=9350000 | M=17.05
+r53: A=Estimated | C=356000 | E=4670000 | G=13.12 | I=367000 | K=5370000 | M=14.64
+r54: A=Total or average | C=1540000 | E=22000000 | G=14.31 | I=1550000 | K=24700000 | M=15.86
+r55: A=W Withheld to avoid disclosing company proprietary data; included in “Total or average.”
+r56: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r57: A=2Estimated quantities have been recalculated.
+r58: A=3Withheld to avoid disclosing company proprietary data; included in “Other miscellaneous u...
+r59: A=4Reported and estimated production without a breakdown by end use.
+
+### Sheet "T10": 58 rows x 13 columns (Excel rows 1..58, columns A..M)
+merged cells: I4:M4, C4:G4, A1:M1, A58:M58, A56:M56, A3:M3, A55:M55, A57:M57, A2:M2
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 10
+r2: A=LIMESTONE AND DOLOMITE SOLD OR USED BY PRODUCERS IN THE UNITED STATES IN 2023, BY USE1
+r3: (blank)
+r4: C=Limestone2 | I=Dolomite
+r5: C=Quantity | I=Quantity
+r6: C=(thousand | E=Value | G=Unit | I=(thousand | K=Value | M=Unit
+r7: A=Use | C=metric tons) | E=(thousands) | G=value | I=metric tons) | K=(thousands) | M=value
+r8: A=Construction:
+r9: A=Coarse aggregate (+1½ inch):
+r10: A=Macadam | C=561 | E=10300 | G=18.3 | I=W | K=W | M=14.25
+r11: A=Riprap and jetty stone | C=7280 | E=99600 | G=13.69 | I=94 | K=1420 | M=15.03
+r12: A=Filter stone | C=2280 | E=28900 | G=12.7 | I=W | K=W | M=11.57
+r13: A=Unspecified coarse aggregate | C=9520 | E=177000 | G=18.58 | I=528 | K=8510 | M=16.13
+r14: A=Coarse aggregate, graded:
+r15: A=Concrete aggregate, coarse | C=22700 | E=331000 | G=14.58 | I=792 | K=11200 | M=14.15
+r16: A=Bituminous aggregate, coarse | C=7130 | E=107000 | G=14.98 | I=515 | K=7240 | M=14.05
+r17: A=Bituminous surface-treatment aggregate | C=1810 | E=30200 | G=16.65 | I=W | K=W | M=16.05
+r18: A=Railroad ballast | C=1150 | E=17200 | G=14.87 | I=W | K=W | M=14.12
+r19: A=Unspecified graded coarse aggregate | C=79100 | E=1780000 | G=22.45 | I=7500 | K=151000 | M=20.11
+r20: A=Fine aggregate (- ⅜ inch):
+r21: A=Stone sand, concrete | C=2840 | E=50300 | G=17.74 | I=W | K=W | M=12.78
+r22: A=Stone sand, bituminous mix or seal | C=2580 | E=28000 | G=10.87 | I=W | K=W | M=9.84
+r23: A=Screening, undesignated | C=3950 | E=47400 | G=12 | I=W | K=W | M=11.06
+r24: A=Unspecified fine aggregate | C=26400 | E=438000 | G=16.62 | I=2140 | K=38600 | M=18.1
+r25: A=Coarse and fine aggregates:
+r26: A=Graded road base or subbase | C=46200 | E=464000 | G=10.03 | I=1330 | K=14100 | M=10.64
+r27: A=Unpaved road surfacing | C=3430 | E=46200 | G=13.44 | I=134 | K=1970 | M=14.71
+r28: A=Terrazzo and exposed aggregates | C=67 | E=1640 | G=24.58 | I=W | K=W | M=25.44
+r29: A=Crusher run or fill or waste | C=8300 | E=82400 | G=9.93 | I=1200 | K=14100 | M=11.8
+r30: A=Roofing granules | C=W | E=W | G=20.96 | I=-- | K=-- | M=--
+r31: A=Unspecified coarse and fine aggregates | C=51500 | E=801000 | G=15.57 | I=4520 | K=61300 | M=13.58
+r32: A=Unspecified and other construction materials | C=13900 | E=215000 | G=15.48 | I=5110 | K=61800 | M=12.1
+r33: A=Agricultural:
+r34: A=Agricultural limestone | C=10900 | E=157000 | G=14.36 | I=464 | K=9500 | M=20.49
+r35: A=Poultry grit and mineral food | C=1740 | E=58600 | G=33.78 | I=W | K=W | M=96.29
+r36: A=Unspecified and other agricultural uses | C=364 | E=27100 | G=74.29 | I=49 | K=9280 | M=190.77
+r37: A=Chemical and metallurgical:
+r38: A=Cement manufacture | C=110000 | E=685000 | G=6.26 | I=-- | K=-- | M=--
+r39: A=Lime manufacture | C=32500 | E=300000 | G=9.25 | I=W | K=W | M=16.11
+r40: A=Dead-burned dolomite manufacture | C=W | E=W | G=8.82 | I=W | K=W | M=20.01
+r41: A=Flux stone | C=W | E=W | G=14.02 | I=W | K=W | M=18.98
+r42: A=Chemical stone | C=W | E=W | G=16.1 | I=-- | K=-- | M=--
+r43: A=Glass manufacture | C=W | E=W | G=39.09 | I=-- | K=-- | M=--
+r44: A=Sulfur oxide removal | C=4120 | E=73400 | G=17.8 | I=-- | K=-- | M=--
+r45: A=Special:
+r46: A=Mine dusting or acid water treatment | C=W | E=W | G=52.08 | I=-- | K=-- | M=--
+r47: A=Asphalt fillers or extenders | C=W | E=W | G=36.29 | I=-- | K=-- | M=--
+r48: A=Whiting or whiting substitute | C=W | E=W | G=10.49 | I=-- | K=-- | M=--
+r49: A=Other fillers or extenders | C=1380 | E=39700 | G=28.84 | I=-- | K=-- | M=--
+r50: A=Other miscellaneous uses and specified uses not listed | C=3710 | E=98800 | G=26.64 | I=3410 | K=38400 | M=11.26
+r51: A=Unspecified:3
+r52: A=Reported | C=307000 | E=4710000 | G=15.34 | I=38000 | K=591000 | M=15.56
+r53: A=Estimated | C=228000 | E=3220000 | G=14.08 | I=6350 | K=79900 | M=12.57
+r54: A=Total or average | C=993000 | E=14200000 | G=14.28 | I=73800 | K=1120000 | M=15.24
+r55: A=W Withheld to avoid disclosing company proprietary data; included in “Total or average.”  ...
+r56: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r57: A=2Includes a minor amount of limestone-dolomite reported with no distinction between the tw...
+r58: A=3Reported and estimated production without a breakdown by end use.
+
+### Sheet "T11": 120 rows x 21 columns (Excel rows 1..120, columns A..U)
+merged cells: G6:I6, G62:I62, A118:U118, A120:U120, A3:U3, S6:U6, A2:U2, O62:Q62, A5:U5, A4:U4, K62:M62, K6:M6, A117:U117, C6:E6, C62:E62, O6:Q6, S62:U62, A119:U119, A1:U1, A61:U61
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 11
+r2: A=LIMESTONE AND DOLOMITE SOLD OR USED BY PRODUCERS IN 2023, BY STATE AND USE1
+r3: (blank)
+r4: A=(Thousand metric tons and thousand dollars)
+r5: (blank)
+r6: C=Concrete aggregate | G=Bituminous aggregate | K=Roadstone and coverings | O=Riprap and railroad ballast | S=Other construction uses
+r7: A=State | C=Quantity | E=Value | G=Quantity | I=Value | K=Quantity | M=Value | O=Quantity | Q=Value | S=Quantity | U=Value
+r8: A=Alabama | C=W | E=W | G=W | I=W | K=W | M=W | O=W | Q=W | S=5720 | U=119000
+r9: A=Alaska | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r10: A=Arizona | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=63 | U=5170
+r11: A=Arkansas | C=156 | E=1480 | G=416 | I=5760 | K=419 | M=3800 | O=W | Q=W | S=875 | U=7890
+r12: A=California | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r13: A=Colorado | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r14: A=Connecticut | C=-- | E=-- | G=-- | I=-- | K=97 | M=363 | O=-- | Q=-- | S=49 | U=1460
+r15: A=Delaware | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r16: A=Florida | C=12200 | E=207000 | G=17100 | I=469000 | K=9430 | M=107000 | O=W | Q=W | S=11200 | U=193000
+r17: A=Georgia | C=W | E=W | G=W | I=W | K=W | M=W | O=-- | Q=-- | S=935 | U=23400
+r18: A=Hawaii | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r19: A=Idaho | C=-- | E=-- | G=W | I=W | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r20: A=Illinois | C=3670 | E=46600 | G=8180 | I=145000 | K=3390 | M=38900 | O=560 | Q=9080 | S=W | U=W
+r21: A=Indiana | C=2540 | E=32700 | G=4420 | I=51200 | K=4340 | M=49900 | O=928 | Q=10600 | S=4660 | U=67600
+r22: A=Iowa | C=415 | E=8220 | G=W | I=W | K=1290 | M=16900 | O=32 | Q=812 | S=362 | U=4930
+r23: A=Kansas | C=W | E=W | G=-- | I=-- | K=561 | M=6400 | O=W | Q=W | S=62 | U=718
+r24: A=Kentucky | C=974 | E=13900 | G=3440 | I=50700 | K=1950 | M=23200 | O=482 | Q=6890 | S=5850 | U=82800
+r25: A=Louisiana | C=W | E=W | G=W | I=W | K=W | M=W | O=-- | Q=-- | S=W | U=W
+r26: A=Maine | C=4 | E=58 | G=24 | I=379 | K=4 | M=62 | O=-- | Q=-- | S=75 | U=1120
+r27: A=Maryland | C=W | E=W | G=W | I=W | K=W | M=W | O=W | Q=W | S=311 | U=4370
+r28: A=Massachusetts | C=-- | E=-- | G=123 | I=2440 | K=-- | M=-- | O=-- | Q=-- | S=182 | U=3540
+r29: A=Michigan | C=1560 | E=26800 | G=W | I=W | K=W | M=W | O=W | Q=W | S=7920 | U=79300
+r30: A=Minnesota | C=-- | E=-- | G=W | I=W | K=W | M=W | O=-- | Q=-- | S=457 | U=22900
+r31: A=Mississippi2 | C=W | E=W | G=W | I=W | K=W | M=W | O=W | Q=W | S=397 | U=16200
+r32: A=Missouri | C=1450 | E=12400 | G=1620 | I=16100 | K=2150 | M=16700 | O=W | Q=W | S=2310 | U=18200
+r33: A=Montana | C=-- | E=-- | G=W | I=W | K=W | M=W | O=W | Q=W | S=38 | U=549
+r34: A=Nebraska | C=W | E=W | G=W | I=W | K=W | M=W | O=W | Q=W | S=W | U=W
+r35: A=Nevada | C=237 | E=2810 | G=475 | I=6590 | K=112 | M=856 | O=34 | Q=873 | S=169 | U=1830
+r36: A=New Hampshire | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r37: A=New Jersey | C=W | E=W | G=W | I=W | K=-- | M=-- | O=-- | Q=-- | S=75 | U=1340
+r38: A=New Mexico | C=W | E=W | G=-- | I=-- | K=W | M=W | O=W | Q=W | S=42 | U=694
+r39: A=New York | C=1080 | E=19400 | G=2280 | I=40100 | K=W | M=W | O=53 | Q=1290 | S=3980 | U=49500
+r40: A=North Carolina | C=W | E=W | G=-- | I=-- | K=W | M=W | O=W | Q=W | S=8 | U=61
+r41: A=North Dakota | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r42: A=Ohio | C=5570 | E=61400 | G=9320 | I=132000 | K=8420 | M=93600 | O=438 | Q=6490 | S=W | U=W
+r43: A=Oklahoma | C=W | E=W | G=W | I=W | K=W | M=W | O=W | Q=W | S=3250 | U=35800
+r44: A=Oregon | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r45: A=Pennsylvania | C=3250 | E=55400 | G=10300 | I=176000 | K=3910 | M=60800 | O=422 | Q=7500 | S=W | U=W
+r46: A=Rhode Island | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r47: A=South Carolina | C=-- | E=-- | G=W | I=W | K=W | M=W | O=-- | Q=-- | S=335 | U=5020
+r48: A=South Dakota | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r49: A=Tennessee | C=W | E=W | G=W | I=W | K=W | M=W | O=178 | Q=4250 | S=7520 | U=132000
+r50: A=Texas | C=10100 | E=147000 | G=W | I=W | K=8530 | M=85000 | O=W | Q=W | S=9660 | U=127000
+r51: A=Utah | C=W | E=W | G=W | I=W | K=W | M=W | O=W | Q=W | S=603 | U=3440
+r52: A=Vermont | C=W | E=W | G=W | I=W | K=W | M=W | O=-- | Q=-- | S=126 | U=1760
+r53: A=Virginia | C=757 | E=15000 | G=1140 | I=27300 | K=409 | M=9580 | O=28 | Q=573 | S=W | U=W
+r54: A=Washington | C=-- | E=-- | G=-- | I=-- | K=W | M=W | O=-- | Q=-- | S=6 | U=116
+r55: A=West Virginia | C=W | E=W | G=W | I=W | K=239 | M=3460 | O=W | Q=W | S=1080 | U=16100
+r56: A=Wisconsin | C=612 | E=3750 | G=557 | I=3760 | K=3830 | M=17600 | O=W | Q=W | S=517 | U=3320
+r57: A=Wyoming | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r58: A=Total | C=44500 | E=655000 | G=59400 | I=1130000 | K=49100 | M=535000 | O=3160 | Q=48300 | S=68800 | U=1030000
+r59: A=Total withheld | C=10400 | E=216000 | G=40400 | I=1000000 | K=12700 | M=187000 | O=5470 | Q=71200 | S=24900 | U=366000
+r60: A=Grand total | C=54900 | E=870000 | G=99800 | I=2130000 | K=61700 | M=722000 | O=8620 | Q=120000 | S=93600 | U=1400000
+r61: (blank)
+r62: C=Cement manufacture | G=Agricultural uses | K=Lime manufacture | O=Other uses | S=Total
+r63: A=State | C=Quantity | E=Value | G=Quantity | I=Value | K=Quantity | M=Value | O=Quantity | Q=Value | S=Quantity | U=Value
+r64: A=Alabama | C=4660 | E=25700 | G=W | I=W | K=6360 | M=57700 | O=10400 | Q=212000 | S=37000 | U=637000
+r65: A=Alaska | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r66: A=Arizona | C=W | E=W | G=W | I=W | K=1440 | M=9680 | O=-- | Q=-- | S=4300 | U=50200
+r67: A=Arkansas | C=W | E=W | G=W | I=W | K=W | M=W | O=10900 | Q=122000 | S=15300 | U=159000
+r68: A=California | C=12300 | E=73700 | G=-- | I=-- | K=W | M=W | O=W | Q=W | S=17600 | U=189000
+r69: A=Colorado | C=3140 | E=17300 | G=-- | I=-- | K=-- | M=-- | O=821 | Q=10100 | S=3960 | U=27400
+r70: A=Connecticut | C=-- | E=-- | G=2 | I=19 | K=-- | M=-- | O=1280 | Q=18400 | S=1430 | U=20200
+r71: A=Delaware | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=W | Q=W | S=(3) | U=(3)
+r72: A=Florida | C=5370 | E=29200 | G=W | I=W | K=2790 | M=21100 | O=30100 | Q=536000 | S=91300 | U=1600000
+r73: A=Georgia | C=530 | E=2920 | G=W | I=W | K=-- | M=-- | O=2080 | Q=51600 | S=5490 | U=138000
+r74: A=Hawaii | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r75: A=Idaho | C=-- | E=-- | G=W | I=W | K=-- | M=-- | O=338.41 | Q=5840 | S=414 | U=8700
+r76: A=Illinois | C=W | E=W | G=1500 | I=15600 | K=-- | M=-- | O=30500 | Q=432000 | S=53500 | U=755000
+r77: A=Indiana | C=3520 | E=19400 | G=1810 | I=27200 | K=-- | M=-- | O=33100 | Q=449000 | S=55300 | U=707000
+r78: A=Iowa | C=2150 | E=11900 | G=297 | I=3560 | K=W | M=W | O=28100 | Q=304000 | S=33300 | U=359000
+r79: A=Kansas | C=W | E=W | G=W | I=W | K=-- | M=-- | O=12900 | Q=131000 | S=17300 | U=165000
+r80: A=Kentucky | C=1770 | E=9740 | G=319 | I=3500 | K=6 | M=22 | O=40600 | Q=586000 | S=55400 | U=777000
+r81: A=Louisiana | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=W | Q=W | S=(3) | U=(3)
+r82: A=Maine | C=394 | E=2610 | G=-- | I=-- | K=-- | M=-- | O=1140 | Q=13900 | S=1640 | U=18100
+r83: A=Maryland | C=3660 | E=20200 | G=W | I=W | K=-- | M=-- | O=8950 | Q=140000 | S=14300 | U=193000
+r84: A=Massachusetts | C=-- | E=-- | G=-- | I=-- | K=418 | M=3680 | O=562 | Q=9070 | S=1290 | U=18700
+r85: A=Michigan | C=W | E=W | G=577 | I=6610 | K=-- | M=-- | O=12900 | Q=154000 | S=33400 | U=368000
+r86: A=Minnesota | C=-- | E=-- | G=W | I=W | K=-- | M=-- | O=2990 | Q=27800 | S=3600 | U=58000
+r87: A=Mississippi2 | C=-- | E=-- | G=W | I=W | K=-- | M=-- | O=800 | Q=32300 | S=2190 | U=90500
+r88: A=Missouri | C=11900 | E=65300 | G=863 | I=18300 | K=8150 | M=69600 | O=48500 | Q=456000 | S=80000 | U=705000
+r89: A=Montana | C=718 | E=4930 | G=W | I=W | K=W | M=W | O=689 | Q=9850 | S=2280 | U=35700
+r90: A=Nebraska | C=W | E=W | G=W | I=W | K=-- | M=-- | O=W | Q=W | S=(3) | U=(3)
+r91: A=Nevada | C=599 | E=3300 | G=W | I=W | K=W | M=W | O=90 | Q=1100 | S=3760 | U=47700
+r92: A=New Hampshire | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=65 | Q=1060 | S=65 | U=1060
+r93: A=New Jersey | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=560 | Q=8640 | S=(3) | U=(3)
+r94: A=New Mexico | C=514 | E=4530 | G=-- | I=-- | K=-- | M=-- | O=858 | Q=12200 | S=1800 | U=19800
+r95: A=New York | C=2150 | E=11800 | G=W | I=W | K=-- | M=-- | O=22100 | Q=343000 | S=32600 | U=478000
+r96: A=North Carolina | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=4110 | Q=99900 | S=4360 | U=107000
+r97: A=North Dakota | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r98: A=Ohio | C=1140 | E=6620 | G=W | I=W | K=255 | M=3570 | O=39300 | Q=578000 | S=73600 | U=1020000
+r99: A=Oklahoma | C=1890 | E=10400 | G=317.47 | I=3230 | K=395 | M=2500 | O=23500 | Q=237000 | S=31800 | U=314000
+r100: A=Oregon | C=W | E=W | G=W | I=W | K=-- | M=-- | O=4.54 | Q=70 | S=(3) | U=(3)
+r101: A=Pennsylvania | C=5190 | E=30800 | G=484 | I=13800 | K=W | M=W | O=27300 | Q=469000 | S=60700 | U=930000
+r102: A=Rhode Island | C=-- | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=-- | S=-- | U=--
+r103: A=South Carolina | C=2060 | E=11300 | G=W | I=W | K=-- | M=-- | O=3000 | Q=66000 | S=6580 | U=98100
+r104: A=South Dakota | C=W | E=W | G=-- | I=-- | K=895 | M=7890 | O=W | Q=W | S=3140 | U=26300
+r105: A=Tennessee | C=W | E=W | G=W | I=W | K=-- | M=-- | O=27500 | Q=568000 | S=57200 | U=1170000
+r106: A=Texas | C=20300 | E=129000 | G=409 | I=13600 | K=3960 | M=32700 | O=107000 | Q=1870000 | S=175000 | U=2800000
+r107: A=Utah | C=W | E=W | G=W | I=W | K=W | M=W | O=6300 | Q=66500 | S=11300 | U=126000
+r108: A=Vermont | C=-- | E=-- | G=W | I=W | K=-- | M=-- | O=1360 | Q=17800 | S=2360 | U=29800
+r109: A=Virginia | C=1460 | E=8060 | G=572 | I=31100 | K=W | M=W | O=8600 | Q=185000 | S=16100 | U=325000
+r110: A=Washington | C=637 | E=10500 | G=W | I=W | K=8 | M=70 | O=498 | Q=6120 | S=1180 | U=20100
+r111: A=West Virginia | C=W | E=W | G=W | I=W | K=-- | M=-- | O=10900 | Q=169000 | S=13700 | U=199000
+r112: A=Wisconsin | C=-- | E=-- | G=W | I=W | K=-- | M=-- | O=17300 | Q=160000 | S=23500 | U=195000
+r113: A=Wyoming | C=W | E=W | G=-- | I=-- | K=-- | M=-- | O=W | Q=W | S=2720 | U=29600
+r114: A=Total | C=86100 | E=509000 | G=7150 | I=137000 | K=24700 | M=209000 | O=578000 | Q=8560000 | S=XX | U=XX
+r115: A=Total withheld | C=23500 | E=176000 | G=6380 | I=125000 | K=8360 | M=102000 | O=13300 | Q=246000 | S=XX | U=XX
+r116: A=Grand total | C=110000 | E=685000 | G=13500 | I=261000 | K=33000 | M=311000 | O=592000 | Q=8810000 | S=1070000 | U=15300000
+r117: A=W Withheld to avoid disclosing company proprietary data; included in “Total withheld.”  XX...
+r118: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r119: A=2A significant amount of sold or used material was shipped in from other States.
+r120: A=3Withheld to avoid disclosing company proprietary data; included in “Grand total.”
+
+### Sheet "T12": 60 rows x 13 columns (Excel rows 1..60, columns A..M)
+merged cells: A60:M60, A1:M1, A5:M5, A6:M6, A58:M58, A56:M56, A4:M4, A3:M3, A59:M59, C7:E7, A57:M57, G7:I7, A2:M2, K7:M7
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 12
+r2: A=GRANITE, TRAPROCK, AND SANDSTONE AND QUARTZITE SOLD OR USED BY PRODUCERS
+r3: A=IN THE UNITED STATES IN 2023, BY USE1
+r4: (blank)
+r5: A=(Thousand metric tons and thousand dollars)
+r6: (blank)
+r7: C=Granite | G=Traprock | K=Sandstone and quartzite2
+r8: A=Use | C=Quantity | E=Value | G=Quantity | I=Value | K=Quantity | M=Value
+r9: A=Construction:
+r10: A=Coarse aggregate (+1½ inch):
+r11: A=Macadam | C=W | E=W | G=-- | I=-- | K=-- | M=--
+r12: A=Riprap and jetty stone | C=612 | E=15700 | G=641 | I=8990 | K=116 | M=1230
+r13: A=Filter stone | C=69 | E=1620 | G=267 | I=4910 | K=56 | M=717
+r14: A=Unspecified coarse aggregate | C=2740 | E=78600 | G=847 | I=25800 | K=382 | M=5940
+r15: A=Coarse aggregate, graded:
+r16: A=Concrete aggregate, coarse | C=2840 | E=64900 | G=707 | I=10200 | K=120 | M=1480
+r17: A=Bituminous aggregate, coarse | C=569 | E=10300 | G=1620 | I=22500 | K=W | M=W
+r18: A=Bituminous surface-treatment aggregate | C=W | E=W | G=381 | I=4970 | K=-- | M=--
+r19: A=Railroad ballast | C=2870 | E=49500 | G=279 | I=4470 | K=W | M=W
+r20: A=Unspecified graded coarse aggregate | C=35800 | E=976000 | G=10600 | I=273000 | K=1550 | M=29300
+r21: A=Fine aggregate (- ⅜ inch):
+r22: A=Stone sand, concrete | C=W | E=W | G=W | I=W | K=212 | M=3010
+r23: A=Stone sand, bituminous mix or seal | C=1270 | E=23700 | G=636 | I=7200 | K=W | M=W
+r24: A=Screening, undesignated | C=886 | E=13300 | G=W | I=W | K=25 | M=253
+r25: A=Unspecified fine aggregate | C=11300 | E=225000 | G=3440 | I=73200 | K=1320 | M=28700
+r26: A=Coarse and fine aggregates:
+r27: A=Graded road base or subbase | C=2450 | E=46300 | G=2270 | I=31800 | K=236 | M=2220
+r28: A=Unpaved road surfacing | C=30 | E=343 | G=431 | I=4190 | K=W | M=W
+r29: A=Terrazzo and exposed aggregates | C=281 | E=6360 | G=-- | I=-- | K=W | M=W
+r30: A=Crusher run or fill or waste | C=2270 | E=40700 | G=587 | I=7390 | K=388 | M=3710
+r31: A=Roofing granules | C=1970 | E=19200 | G=W | I=W | K=W | M=W
+r32: A=Unspecified coarse and fine aggregates | C=21800 | E=431000 | G=6670 | I=127000 | K=2090 | M=20400
+r33: A=Unspecified and other construction materials | C=57 | E=804 | G=733 | I=14400 | K=46 | M=1320
+r34: A=Agricultural:
+r35: A=Agricultural limestone | C=W | E=W | G=-- | I=-- | K=-- | M=--
+r36: A=Poultry grit and mineral food | C=W | E=W | G=-- | I=-- | K=-- | M=--
+r37: A=Unspecified and other agricultural uses | C=W | E=W | G=-- | I=-- | K=31 | M=103
+r38: A=Chemical and metallurgical:
+r39: A=Cement manufacture | C=-- | E=-- | G=-- | I=-- | K=W | M=W
+r40: A=Lime manufacture | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r41: A=Dead-burned dolomite manufacture | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r42: A=Flux stone | C=-- | E=-- | G=-- | I=-- | K=W | M=W
+r43: A=Chemical stone | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r44: A=Glass manufacture | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r45: A=Sulfur oxide removal | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r46: A=Special:
+r47: A=Mine dusting or acid water treatment | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r48: A=Asphalt fillers or extenders | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r49: A=Whiting or whiting substitute | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r50: A=Other fillers or extenders | C=-- | E=-- | G=-- | I=-- | K=81 | M=3040
+r51: A=Other miscellaneous uses and specified uses not listed | C=-- | E=-- | G=3 | I=25 | K=242 | M=12800
+r52: A=Unspecified:4
+r53: A=Reported | C=110000 | E=2330000 | G=34600 | I=858000 | K=21000 | M=300000
+r54: A=Estimated | C=36400 | E=622000 | G=27400 | I=435000 | K=13900 | M=193000
+r55: A=Total | C=235000 | E=4970000 | G=93000 | I=1980000 | K=42500 | M=622000
+r56: A=W Withheld to avoid disclosing company proprietary data; included in “Total.”  -- Zero.
+r57: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r58: A=2Includes sandstone-quartzite reported with no distinction between the two types of stone.
+r59: A=3Less than ½ unit.
+r60: A=4Reported and estimated production without a breakdown by end use.
+
+### Sheet "T13": 59 rows x 13 columns (Excel rows 1..59, columns A..M)
+merged cells: A1:M1, A5:M5, A6:M6, A58:M58, A56:M56, A4:M4, A3:M3, A59:M59, C7:E7, A57:M57, G7:I7, A2:M2, K7:M7
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 13
+r2: A=MARBLE, VOLCANIC CINDER AND SCORIA, AND MISCELLANEOUS STONE SOLD OR USED BY PRODUCERS
+r3: A=IN THE UNITED STATES IN 2023, BY USE1
+r4: (blank)
+r5: A=(Thousand metric tons and thousand dollars)
+r6: (blank)
+r7: C=Marble | G=Volcanic cinder and scoria | K=Miscellaneous stone
+r8: A=Use | C=Quantity | E=Value | G=Quantity | I=Value | K=Quantity | M=Value
+r9: A=Construction:
+r10: A=Coarse aggregate (+1½ inch):
+r11: A=Macadam | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r12: A=Riprap and jetty stone | C=-- | E=-- | G=-- | I=-- | K=586 | M=12000
+r13: A=Filter stone | C=-- | E=-- | G=-- | I=-- | K=177 | M=2990
+r14: A=Unspecified coarse aggregate | C=1 | E=53 | G=-- | I=-- | K=556 | M=9400
+r15: A=Coarse aggregate, graded:
+r16: A=Concrete aggregate, coarse | C=-- | E=-- | G=W | I=W | K=2560 | M=47800
+r17: A=Bituminous aggregate, coarse | C=-- | E=-- | G=-- | I=-- | K=357 | M=4340
+r18: A=Bituminous surface-treatment aggregate | C=-- | E=-- | G=-- | I=-- | K=393 | M=6550
+r19: A=Railroad ballast | C=-- | E=-- | G=-- | I=-- | K=W | M=W
+r20: A=Unspecified graded coarse aggregate | C=181 | E=3950 | G=-- | I=-- | K=3490 | M=84800
+r21: A=Fine aggregate (- ⅜ inch):
+r22: A=Stone sand, concrete | C=-- | E=-- | G=W | I=W | K=775 | M=9120
+r23: A=Stone sand, bituminous mix or seal | C=-- | E=-- | G=-- | I=-- | K=355 | M=4560
+r24: A=Screening, undesignated | C=-- | E=-- | G=W | I=W | K=533 | M=5270
+r25: A=Unspecified fine aggregate | C=33 | E=466 | G=16 | I=353 | K=1280 | M=20500
+r26: A=Coarse and fine aggregates:
+r27: A=Graded road base or subbase | C=-- | E=-- | G=-- | I=-- | K=5530 | M=63300
+r28: A=Unpaved road surfacing | C=-- | E=-- | G=W | I=W | K=483 | M=4650
+r29: A=Terrazzo and exposed aggregates | C=-- | E=-- | G=W | I=W | K=W | M=W
+r30: A=Crusher run or fill or waste | C=-- | E=-- | G=W | I=W | K=1220 | M=11900
+r31: A=Roofing granules | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r32: A=Unspecified coarse and fine aggregates | C=127 | E=2420 | G=-- | I=-- | K=2000 | M=23800
+r33: A=Unspecified and other construction materials | C=1 | E=65 | G=-- | I=-- | K=9 | M=123
+r34: A=Agricultural:
+r35: A=Agricultural limestone | C=-- | E=-- | G=-- | I=-- | K=W | M=W
+r36: A=Poultry grit and mineral food | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r37: A=Unspecified and other agricultural uses | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r38: A=Chemical and metallurgical:
+r39: A=Cement manufacture | C=-- | E=-- | G=-- | I=-- | K=W | M=W
+r40: A=Lime manufacture | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r41: A=Dead-burned dolomite manufacture | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r42: A=Flux stone | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r43: A=Chemical stone | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r44: A=Glass manufacture | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r45: A=Sulfur oxide removal | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r46: A=Special:
+r47: A=Mine dusting or acid water treatment | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r48: A=Asphalt fillers or extenders | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r49: A=Whiting or whiting substitute | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r50: A=Other fillers or extenders | C=-- | E=-- | G=-- | I=-- | K=1 | M=130
+r51: A=Other miscellaneous uses and specified uses not listed | C=23 | E=1350 | G=15 | I=505 | K=417 | M=8930
+r52: A=Unspecified:3
+r53: A=Reported | C=-- | E=-- | G=2150 | I=8450 | K=35600 | M=549000
+r54: A=Estimated | C=2450 | E=52200 | G=791 | I=15400 | K=48900 | M=717000
+r55: A=Total | C=2820 | E=60500 | G=3290 | I=29000 | K=107000 | M=1610000
+r56: A=W Withheld to avoid disclosing company proprietary data; included in “Total.”  -- Zero.
+r57: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r58: A=2Less than ½ unit.
+r59: A=3Reported and estimated production without a breakdown by end use.
+
+### Sheet "T14": 61 rows x 13 columns (Excel rows 1..61, columns A..M)
+merged cells: A60:M60, I4:M4, C4:G4, A1:M1, A61:M61, A3:M3, A59:M59, A2:M2
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 14
+r2: A=RECYCLED ASPHALT CONCRETE SOLD OR USED BY PRODUCERS IN THE UNITED STATES, BY STATE1
+r3: (blank)
+r4: C=20222 | I=2023
+r5: C=Quantity | I=Quantity
+r6: C=(thousand | E=Value | G=Unit | I=(thousand | K=Value | M=Unit
+r7: A=State | C=metric tons) | E=(thousands) | G=value | I=metric tons) | K=(thousands) | M=value
+r8: A=Alabama | C=159 | E=1880 | G=11.78 | I=168 | K=1980 | M=11.78
+r9: A=Alaska | C=53 | E=690 | G=12.92 | I=173 | K=2710 | M=15.67
+r10: A=Arizona | C=196 | E=1860 | G=9.49 | I=303 | K=3030 | M=10
+r11: A=Arkansas | C=4 | E=68 | G=16.3 | I=9 | K=143 | M=16.42
+r12: A=California | C=3040 | E=39300 | G=12.93 | I=1820 | K=23400 | M=12.88
+r13: A=Colorado | C=563 | E=4730 | G=8.39 | I=511 | K=5400 | M=10.56
+r14: A=Connecticut | C=601 | E=4070 | G=6.78 | I=561 | K=3900 | M=6.95
+r15: A=Delaware | C=91 | E=639 | G=7.04 | I=92 | K=707 | M=7.72
+r16: A=Florida | C=286 | E=4240 | G=14.85 | I=284 | K=4350 | M=15.3
+r17: A=Georgia | C=508 | E=10200 | G=20.04 | I=497 | K=10400 | M=20.91
+r18: A=Hawaii | C=87 | E=647 | G=7.48 | I=41 | K=345 | M=8.49
+r19: A=Idaho | C=171 | E=1130 | G=6.6 | I=146 | K=931 | M=6.38
+r20: A=Illinois | C=1690 | E=11400 | G=6.72 | I=1790 | K=13300 | M=7.4
+r21: A=Indiana | C=155 | E=2880 | G=18.55 | I=200 | K=3300 | M=16.56
+r22: A=Iowa | C=136 | E=718 | G=5.26 | I=171 | K=1360 | M=7.98
+r23: A=Kansas | C=236 | E=2260 | G=9.58 | I=178 | K=1270 | M=7.11
+r24: A=Kentucky | C=104 | E=825 | G=7.95 | I=149 | K=1370 | M=9.19
+r25: A=Louisiana | C=12 | E=147 | G=12.38 | I=20 | K=451 | M=22.07
+r26: A=Maine | C=124 | E=1460 | G=11.77 | I=202 | K=2870 | M=14.21
+r27: A=Maryland | C=482 | E=2320 | G=4.82 | I=225 | K=1160 | M=5.14
+r28: A=Massachusetts | C=213 | E=2050 | G=9.66 | I=1070 | K=12600 | M=11.84
+r29: A=Michigan | C=523 | E=3490 | G=6.68 | I=643 | K=4590 | M=7.13
+r30: A=Minnesota | C=539 | E=4650 | G=8.63 | I=843 | K=8170 | M=9.7
+r31: A=Mississippi | C=4 | E=48 | G=13.51 | I=4 | K=48 | M=13.56
+r32: A=Missouri | C=41 | E=336 | G=8.21 | I=246 | K=2210 | M=8.97
+r33: A=Montana | C=49 | E=603 | G=12.36 | I=46 | K=742 | M=16.3
+r34: A=Nebraska | C=41 | E=686 | G=16.88 | I=42 | K=707 | M=17.03
+r35: A=Nevada | C=369 | E=3320 | G=8.99 | I=792 | K=7000 | M=8.84
+r36: A=New Hampshire | C=66 | E=634 | G=9.63 | I=213 | K=2270 | M=10.66
+r37: A=New Jersey | C=150 | E=963 | G=6.42 | I=195 | K=1580 | M=8.09
+r38: A=New Mexico | C=104 | E=1230 | G=11.9 | I=96 | K=1190 | M=12.47
+r39: A=New York | C=835 | E=11900 | G=14.21 | I=922 | K=12800 | M=13.89
+r40: A=North Carolina | C=1120 | E=18400 | G=16.43 | I=1570 | K=19400 | M=12.41
+r41: A=North Dakota | C=24 | E=240 | G=10.11 | I=20 | K=197 | M=9.96
+r42: A=Ohio | C=228 | E=1350 | G=5.93 | I=234 | K=1600 | M=6.84
+r43: A=Oklahoma | C=46 | E=570 | G=12.38 | I=35 | K=444 | M=12.79
+r44: A=Oregon | C=115 | E=947 | G=8.22 | I=91 | K=918 | M=10.1
+r45: A=Pennsylvania | C=655 | E=9210 | G=14.06 | I=696 | K=15400 | M=22.11
+r46: A=Rhode Island | C=92 | E=2510 | G=27.29 | I=1 | K=10 | M=7.94
+r47: A=South Carolina | C=267 | E=3350 | G=12.54 | I=211 | K=5480 | M=26.02
+r48: A=South Dakota | C=25 | E=278 | G=11.27 | I=38 | K=506 | M=13.49
+r49: A=Tennessee | C=60 | E=443 | G=7.44 | I=150 | K=1670 | M=11.17
+r50: A=Texas | C=438 | E=4790 | G=10.93 | I=437 | K=5340 | M=12.21
+r51: A=Utah | C=257 | E=2460 | G=9.6 | I=140 | K=1260 | M=8.98
+r52: A=Vermont | C=87 | E=2200 | G=25.41 | I=55 | K=570 | M=10.43
+r53: A=Virginia | C=258 | E=2880 | G=11.17 | I=262 | K=3280 | M=12.51
+r54: A=Washington | C=142 | E=1550 | G=10.89 | I=149 | K=1670 | M=11.2
+r55: A=West Virginia | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r56: A=Wisconsin | C=388 | E=3120 | G=8.05 | I=357 | K=3160 | M=8.85
+r57: A=Wyoming | C=-- | E=-- | G=-- | I=15 | K=224 | M=15.19
+r58: A=Total or average | C=15800 | E=176000 | G=11.09 | I=17100 | K=197000 | M=11.54
+r59: A=-- Zero.
+r60: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r61: A=2Estimated quantities have been recalculated.
+
+### Sheet "T15": 62 rows x 20 columns (Excel rows 1..62, columns A..T)
+merged cells: A60:M60, I4:M4, C4:G4, A1:M1, A61:M61, A62:M62, A3:M3, A59:M59, A2:M2
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 15
+r2: A=RECYCLED PORTLAND CEMENT CONCRETE SOLD OR USED BY PRODUCERS IN THE UNITED STATES, BY STATE...
+r3: (blank)
+r4: C=20222 | I=2023
+r5: C=Quantity | I=Quantity
+r6: C=(thousand | E=Value | G=Unit | I=(thousand | K=Value | M=Unit
+r7: A=State | C=metric tons) | E=(thousands) | G=value | I=metric tons) | K=(thousands) | M=value
+r8: A=Alabama | C=4 | E=61 | G=16.77 | I=5 | K=72 | M=14.92
+r9: A=Alaska | C=22 | E=285 | G=12.82 | I=119 | K=1310 | M=11.02
+r10: A=Arizona | C=204 | E=2080 | G=10.17 | I=317 | K=3230 | M=10.2
+r11: A=Arkansas | C=(3) | E=1 | G=5.51 | I=(3) | K=1 | M=5.51
+r12: A=California | C=4030 | E=37900 | G=9.39 | I=4190 | K=43900 | M=10.47
+r13: A=Colorado | C=907 | E=8420 | G=9.28 | I=677 | K=7910 | M=11.69
+r14: A=Connecticut | C=46 | E=317 | G=6.91 | I=31 | K=185 | M=5.89
+r15: A=Delaware | C=69 | E=331 | G=4.77 | I=70 | K=366 | M=5.24
+r16: A=Florida | C=666 | E=4660 | G=6.98 | I=670 | K=4710 | M=7.03
+r17: A=Georgia | C=156 | E=2300 | G=14.74 | I=118 | K=1950 | M=16.49
+r18: A=Hawaii | C=22 | E=173 | G=7.69 | I=20 | K=136 | M=6.95
+r19: A=Idaho | C=25 | E=196 | G=7.97 | I=34 | K=201 | M=5.87
+r20: A=Illinois | C=1610 | E=14600 | G=9.08 | I=1310 | K=11700 | M=8.93
+r21: A=Indiana | C=138 | E=1550 | G=11.21 | I=143 | K=1680 | M=11.74
+r22: A=Iowa | C=530 | E=2910 | G=5.49 | I=488 | K=3050 | M=6.24
+r23: A=Kansas | C=374 | E=4220 | G=11.29 | I=333 | K=3480 | M=10.44
+r24: A=Kentucky | C=1 | E=5 | G=5.13 | I=2 | K=12 | M=5.8 | T=--
+r25: A=Louisiana | C=43 | E=952 | G=22.15 | I=15 | K=499 | M=32.66
+r26: A=Maine | C=21 | E=191 | G=8.95 | I=27 | K=243 | M=9.1
+r27: A=Maryland | C=635 | E=4570 | G=7.19 | I=640 | K=4970 | M=7.76
+r28: A=Massachusetts | C=165 | E=1500 | G=9.09 | I=612 | K=7490 | M=12.25
+r29: A=Michigan | C=988 | E=8030 | G=8.13 | I=859 | K=10600 | M=12.36
+r30: A=Minnesota | C=363 | E=2750 | G=7.57 | I=1050 | K=7760 | M=7.39
+r31: A=Mississippi | C=11 | E=157 | G=14.08 | I=16 | K=220 | M=13.64
+r32: A=Missouri | C=23 | E=152 | G=6.51 | I=23 | K=154 | M=6.63
+r33: A=Montana | C=23 | E=192 | G=8.31 | I=18 | K=143 | M=8.1
+r34: A=Nebraska | C=100 | E=1500 | G=14.96 | I=99 | K=1480 | M=15.06
+r35: A=Nevada | C=303 | E=2600 | G=8.6 | I=692 | K=6130 | M=8.86
+r36: A=New Hampshire | C=35 | E=289 | G=8.23 | I=29 | K=209 | M=7.13
+r37: A=New Jersey | C=223 | E=2230 | G=10.02 | I=205 | K=2040 | M=9.98
+r38: A=New Mexico | C=162 | E=2160 | G=13.36 | I=144 | K=2140 | M=14.89
+r39: A=New York | C=194 | E=1750 | G=9.04 | I=210 | K=1900 | M=9.03
+r40: A=North Carolina | C=301 | E=3980 | G=13.21 | I=372 | K=4640 | M=12.49
+r41: A=North Dakota | C=147 | E=1620 | G=11.02 | I=11 | K=88 | M=7.72
+r42: A=Ohio | C=418 | E=3930 | G=9.42 | I=503 | K=4790 | M=9.51
+r43: A=Oklahoma | C=406 | E=4740 | G=11.69 | I=593 | K=6820 | M=11.49
+r44: A=Oregon | C=49 | E=603 | G=12.31 | I=41 | K=547 | M=13.48
+r45: A=Pennsylvania | C=149 | E=1460 | G=9.81 | I=275 | K=2800 | M=10.18
+r46: A=Rhode Island | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r47: A=South Carolina | C=147 | E=2170 | G=14.76 | I=148 | K=3140 | M=21.15
+r48: A=South Dakota | C=44 | E=377 | G=8.49 | I=83 | K=711 | M=8.51
+r49: A=Tennessee | C=14 | E=130 | G=9.46 | I=99 | K=488 | M=4.91
+r50: A=Texas | C=1520 | E=18300 | G=12.08 | I=2920 | K=40700 | M=13.95
+r51: A=Utah | C=200 | E=1890 | G=9.47 | I=155 | K=2180 | M=14.07
+r52: A=Vermont | C=26 | E=363 | G=14.1 | I=33 | K=398 | M=12.06
+r53: A=Virginia | C=787 | E=8580 | G=10.9 | I=755 | K=8210 | M=10.87
+r54: A=Washington | C=332 | E=3200 | G=9.63 | I=333 | K=3210 | M=9.64
+r55: A=West Virginia | C=-- | E=-- | G=-- | I=-- | K=-- | M=--
+r56: A=Wisconsin | C=633 | E=4650 | G=7.35 | I=454 | K=3770 | M=8.29
+r57: A=Wyoming | C=15 | E=96 | G=6.36 | I=28 | K=305 | M=10.98
+r58: A=Total or average | C=17300 | E=165000 | G=9.56 | I=20000 | K=213000 | M=10.65
+r59: A=-- Zero.
+r60: A=1Table includes data available through October 31, 2024. Data are rounded to no more than ...
+r61: A=2Estimated quantities have been recalculated.
+r62: A=3Less than ½ unit.
+
+### Sheet "T16": 60 rows x 17 columns (Excel rows 1..60, columns A..Q)
+merged cells: A61:Q61, A58:Q58, A3:Q3, A59:Q59, A2:Q2, I4:O4, A60:Q60, A1:Q1
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 16
+r2: A=CRUSHED AND BROKEN STONE OPERATIONS IN THE UNITED STATES IN 2023, BY STATE1
+r3: (blank)
+r4: I=Processing plants
+r5: C=Active | E=Active | G=Dredging | M=Stationary | O=None or | Q=Sales
+r6: A=State | C=operations2 | E=quarries | G=operations | I=Stationary | K=Portable | M=and portable | O=unspecified | Q=yards
+r7: A=Alabama | C=78 | E=71 | G=-- | I=62 | K=7 | M=1 | O=1 | Q=8
+r8: A=Alaska | C=16 | E=15 | G=-- | I=3 | K=10 | M=-- | O=2 | Q=1
+r9: A=Arizona | C=45 | E=46 | G=-- | I=25 | K=17 | M=3 | O=-- | Q=3
+r10: A=Arkansas | C=70 | E=71 | G=-- | I=34 | K=27 | M=7 | O=3 | Q=1
+r11: A=California | C=127 | E=113 | G=-- | I=62 | K=21 | M=12 | O=9 | Q=25
+r12: A=Colorado | C=35 | E=32 | G=-- | I=15 | K=8 | M=-- | O=5 | Q=8
+r13: A=Connecticut | C=38 | E=35 | G=-- | I=17 | K=15 | M=2 | O=1 | Q=3
+r14: A=Delaware | C=3 | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=3
+r15: A=Florida | C=105 | E=78 | G=3 | I=32 | K=25 | M=10 | O=3 | Q=33
+r16: A=Georgia | C=97 | E=76 | G=-- | I=66 | K=6 | M=1 | O=3 | Q=22
+r17: A=Hawaii | C=20 | E=23 | G=-- | I=11 | K=7 | M=2 | O=1 | Q=--
+r18: A=Idaho | C=31 | E=53 | G=-- | I=7 | K=16 | M=2 | O=6 | Q=--
+r19: A=Illinois | C=129 | E=112 | G=-- | I=64 | K=33 | M=7 | O=2 | Q=24
+r20: A=Indiana | C=87 | E=83 | G=-- | I=76 | K=3 | M=-- | O=4 | Q=4
+r21: A=Iowa | C=159 | E=180 | G=1 | I=35 | K=106 | M=-- | O=11 | Q=6
+r22: A=Kansas | C=83 | E=98 | G=-- | I=29 | K=44 | M=1 | O=6 | Q=3
+r23: A=Kentucky | C=88 | E=86 | G=-- | I=68 | K=11 | M=5 | O=2 | Q=2
+r24: A=Louisiana | C=9 | E=-- | G=-- | I=-- | K=-- | M=-- | O=-- | Q=9
+r25: A=Maine | C=27 | E=23 | G=-- | I=11 | K=9 | M=1 | O=2 | Q=4
+r26: A=Maryland | C=36 | E=25 | G=-- | I=21 | K=3 | M=-- | O=1 | Q=11
+r27: A=Massachusetts | C=41 | E=38 | G=-- | I=23 | K=10 | M=2 | O=3 | Q=3
+r28: A=Michigan | C=28 | E=23 | G=-- | I=15 | K=5 | M=2 | O=1 | Q=5
+r29: A=Minnesota | C=46 | E=48 | G=-- | I=13 | K=25 | M=1 | O=1 | Q=6
+r30: A=Mississippi | C=11 | E=4 | G=-- | I=2 | K=2 | M=-- | O=-- | Q=7
+r31: A=Missouri | C=199 | E=208 | G=-- | I=113 | K=64 | M=13 | O=6 | Q=4
+r32: A=Montana | C=10 | E=12 | G=-- | I=8 | K=3 | M=-- | O=1 | Q=--
+r33: A=Nebraska | C=16 | E=13 | G=1 | I=4 | K=6 | M=-- | O=1 | Q=4
+r34: A=Nevada | C=23 | E=23 | G=-- | I=13 | K=4 | M=2 | O=3 | Q=1
+r35: A=New Hampshire | C=23 | E=23 | G=-- | I=12 | K=10 | M=1 | O=-- | Q=1
+r36: A=New Jersey | C=23 | E=17 | G=-- | I=12 | K=1 | M=4 | O=-- | Q=6
+r37: A=New Mexico | C=36 | E=36 | G=-- | I=18 | K=14 | M=1 | O=2 | Q=2
+r38: A=New York | C=121 | E=114 | G=1 | I=78 | K=20 | M=11 | O=3 | Q=8
+r39: A=North Carolina | C=140 | E=122 | G=-- | I=96 | K=15 | M=2 | O=8 | Q=21
+r40: A=North Dakota | C=8 | E=7 | G=-- | I=3 | K=3 | M=-- | O=1 | Q=1
+r41: A=Ohio | C=127 | E=118 | G=1 | I=77 | K=27 | M=5 | O=7 | Q=11
+r42: A=Oklahoma | C=71 | E=69 | G=-- | I=55 | K=9 | M=4 | O=1 | Q=3
+r43: A=Oregon | C=137 | E=185 | G=1 | I=42 | K=85 | M=5 | O=5 | Q=2
+r44: A=Pennsylvania | C=258 | E=260 | G=-- | I=175 | K=56 | M=10 | O=11 | Q=8
+r45: A=Rhode Island | C=8 | E=6 | G=-- | I=5 | K=1 | M=-- | O=-- | Q=2
+r46: A=South Carolina | C=57 | E=41 | G=-- | I=34 | K=5 | M=1 | O=1 | Q=16
+r47: A=South Dakota | C=16 | E=14 | G=-- | I=10 | K=4 | M=-- | O=-- | Q=2
+r48: A=Tennessee | C=148 | E=143 | G=-- | I=111 | K=24 | M=2 | O=5 | Q=6
+r49: A=Texas | C=336 | E=279 | G=-- | I=151 | K=97 | M=16 | O=11 | Q=61
+r50: A=Utah | C=21 | E=21 | G=-- | I=10 | K=4 | M=1 | O=5 | Q=1
+r51: A=Vermont | C=43 | E=43 | G=-- | I=17 | K=19 | M=5 | O=2 | Q=--
+r52: A=Virginia | C=117 | E=95 | G=-- | I=83 | K=6 | M=1 | O=3 | Q=25
+r53: A=Washington | C=72 | E=76 | G=-- | I=28 | K=33 | M=3 | O=5 | Q=3
+r54: A=West Virginia | C=36 | E=33 | G=-- | I=27 | K=5 | M=-- | O=-- | Q=4
+r55: A=Wisconsin | C=139 | E=210 | G=-- | I=32 | K=82 | M=5 | O=16 | Q=6
+r56: A=Wyoming | C=30 | E=30 | G=-- | I=16 | K=9 | M=-- | O=5 | Q=--
+r57: A=Total | C=3624 | E=3531 | G=8 | I=1921 | K=1016 | M=151 | O=169 | Q=389
+r58: A=-- Zero.
+r59: A=1Table includes data available through October 31, 2024. Includes recycling plants.
+r60: A=2Includes 3,423 active virgin crushed stone operations and 201 aggregate recycling plants.
+
+### Sheet "T17": 35 rows x 15 columns (Excel rows 1..35, columns A..O)
+merged cells: A29:O29, A35:O35, A4:C4, A2:O2, A5:C5, A28:O28, A33:O33, A6:C6, A1:O1, A32:O32, A27:O27, A31:O31, A34:O34, A3:O3, A30:O30
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 17
+r2: A=U.S. EXPORTS OF CRUSHED STONE, BY DESTINATION1
+r3: (blank)
+r4: G=Limestone
+r5: G=for cement | I=Chalk, | K=Granules,
+r6: A=Destination | E=Limestone2 | G=manufacturing3 | I=crude4 | K=chippings5 | M=Other6 | O=Total
+r7: A=2022 | B=metric tons | E=67400 | G=31200 | I=124 | K=49900 | M=98200 | O=247000
+r8: A=2023:
+r9: A=North America:
+r10: A=Bahamas, The | B=do. | E=77 | G=373 | I=-- | K=99 | M=503 | O=1050
+r11: A=Canada | B=do. | E=50600 | G=35000 | I=39 | K=27900 | M=86700 | O=200000
+r12: A=Cayman Islands | B=do. | E=1140 | G=12 | I=-- | K=10 | M=133 | O=1300
+r13: A=Dominican Republic | B=do. | E=-- | G=-- | I=-- | K=54 | M=147 | O=201
+r14: A=El Salvador | B=do. | E=-- | G=-- | I=-- | K=109 | M=-- | O=109
+r15: A=Mexico | B=do. | E=2340 | G=22 | I=3.993 | K=6250 | M=631 | O=9250
+r16: A=Trinidad and Tobago | B=do. | E=1 | G=-- | I=-- | K=811 | M=-- | O=812
+r17: A=Other | B=do. | E=-- | G=14 | I=-- | K=8 | M=23 | O=45
+r18: A=Total | B=do. | E=54200 | G=35400 | I=43 | K=35200 | M=88100 | O=213000
+r19: A=Africa | B=do. | E=-- | G=1 | I=-- | K=2 | M=270 | O=273
+r20: A=Asia | B=do. | E=194 | G=646 | I=8 | K=537 | M=2700 | O=4090
+r21: A=Europe | B=do. | E=75 | G=258 | I=11 | K=551 | M=222 | O=1120
+r22: A=Oceania | B=do. | E=1620 | G=34 | I=2 | K=104 | M=50 | O=1810
+r23: A=South America | B=do. | E=1570 | G=172 | I=-- | K=1680 | M=446 | O=3860
+r24: A=Grand Total:
+r25: A=Quantity | B=do. | E=57600 | G=36500 | I=64 | K=38100 | M=91800 | O=224000
+r26: A=Value | B=thousands | E=8770 | G=12600 | I=846 | K=9990 | M=22600 | O=54800
+r27: A=do. Ditto.  -- Zero.
+r28: A=1Table includes data available through October 11, 2024. Data are rounded to no more than ...
+r29: A=2Includes Schedule B code 2517.10.0020.
+r30: A=3Includes Schedule B code 2521.00.0000.
+r31: A=4Includes Schedule B code 2509.00.1000.
+r32: A=5Includes Schedule B codes 2517.41.0000 and 2517.49.0000.
+r33: A=6Includes Schedule B code 2517.10.0055.
+r34: (blank)
+r35: A=Source: U.S. Census Bureau.
+
+### Sheet "T18": 29 rows x 13 columns (Excel rows 1..29, columns A..M)
+merged cells: I4:M4, A19:M19, C4:G4, A1:M1, A23:M23, A27:M27, A22:M22, A18:M18, A3:M3, A21:M21, A26:M26, A29:M29, A25:M25, A20:M20, A24:M24, A2:M2, A28:M28
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 18
+r2: A=U.S. IMPORTS OF CRUSHED STONE AND CALCIUM CARBONATE FINES, BY TYPE1
+r3: (blank)
+r4: C=2022 | I=2023
+r5: C=Quantity | I=Quantity
+r6: C=(thousand) | E=Value, c.i.f.2 | G=Unit | I=(thousand) | K=Value, c.i.f.2 | M=Unit
+r7: A=Type | C=metric tons) | E=(thousands) | G=value | I=metric tons) | K=(thousands) | M=value
+r8: A=Crushed stone and chips:
+r9: A=Limestone3 | C=7410 | E=71700 | G=9.69 | I=6810 | K=90100 | M=13.23
+r10: A=Limestone for flux or cement manufacturing4 | C=783 | E=13800 | F=r | G=17.56 | H=r | I=1090 | K=18400 | M=16.84
+r11: A=Other5 | C=8240 | D=r | E=114000 | G=13.9 | H=r | I=6360 | K=140000 | M=22.05
+r12: A=Total | C=16400 | E=200000 | G=XX | I=14300 | K=249000 | M=XX
+r13: A=Calcium carbonate fines:6
+r14: A=Natural chalk7 | C=1 | E=62 | G=68.22 | I=(8) | K=25 | M=1782.43
+r15: A=Calcium carbonates, other chalk9 | C=2 | E=1770 | F=r | G=1052.08 | H=r | I=2 | K=2080 | M=912.62
+r16: A=Total or average | C=3 | E=1840 | F=r | G=XX | I=2 | K=2110 | M=XX
+r17: A=Grand total or average | C=16400 | E=202000 | G=XX | I=14300 | K=251000 | M=XX
+r18: A=rRevised. XX Not applicable.
+r19: A=1Table includes data available through October 11, 2024. Data are rounded to no more than ...
+r20: A=2Cost, insurance, and freight value.
+r21: A=3Includes Harmonized Tariff Schedule of the United States (HTS) code 2517.10.0020.
+r22: A=4Includes HTS code 2521.00.0000.
+r23: A=5Includes HTS codes 2517.10.0055, 2517.41.0000, and 2517.49.0000.
+r24: A=6Excludes precipitated calcium carbonate.
+r25: A=7Includes HTS code 2509.00.1000.
+r26: A=8Less than ½ unit.
+r27: A=9Includes HTS code 2509.00.2000.
+r28: (blank)
+r29: A=Source: U.S. Census Bureau.
+
+### Sheet "T19": 57 rows x 6 columns (Excel rows 1..57, columns A..F)
+merged cells: A2:F2, A1:F1, A58:F58, A56:F56, A3:F3, A57:F57
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 19
+r2: A=THE TOP 100 PRODUCERS OF CRUSHED STONE IN THE UNITED STATES1
+r3: (blank)
+r4: A=2023 | B=2022 | D=2023 | E=2022
+r5: A=rank | B=rankr | C=Company | D=rank | E=rankr | F=Company
+r6: A=1 | B=1 | C=Vulcan Materials Co. | D=51 | E=59 | F=Bedrock Resources/Dixie Lime and Stone Co.
+r7: A=2 | B=2 | C=Martin Marietta Materials, Inc. | D=52 | E=54 | F=Albert Frei & Sons, Inc.
+r8: A=3 | B=3 | C=CRH Americas Materials, Inc. | D=53 | E=58 | F=Graniterock Co.
+r9: A=4 | B=4 | C=Heidelberg Materials | D=54 | E=56 | F=Snyder Associated Cos., Inc.
+r10: A=5 | B=5 | C=Holcim US | D=55 | E=55 | F=3M Co.
+r11: A=6 | B=6 | C=CEMEX USA | D=56 | E=60 | F=Haydon Materials, LLC
+r12: A=7 | B=7 | C=Rogers Group, Inc. | D=57 | E=71 | F=Columbia Quarry Co.
+r13: A=8 | B=9 | C=Summit Materials, Inc. | D=58 | E=61 | F=Lannon Stone Products, Inc.
+r14: A=9 | B=10 | C=Lhoist North America, Inc. | D=59 | E=74 | F=L. G. Everist, Inc.
+r15: A=10 | B=8 | C=Carmeuse Americas | D=60 | E=57 | F=United States Lime and Minerals, Inc.
+r16: A=11 | B=11 | C=Luck Stone Corp. | D=61 | E=73 | F=The Vicat Group
+r17: A=12 | B=12 | C=New Enterprise Stone & Lime Co., Inc. | D=62 | E=63 | F=B.V. Hedrick Gravel & Sand Co., Inc.
+r18: A=13 | B=13 | C=Vecellio & Grogan, Inc. | D=63 | E=76 | F=ILC Resources
+r19: A=14 | B=15 | C=Dolese Bros. Co. | D=64 | E=62 | F=The DePaul Group
+r20: A=15 | B=14 | C=Buzzi Unicem USA Inc. | D=65 | E=65 | F=Las Vegas Paving Corp.
+r21: A=16 | B=16 | C=Blue Water Industries | D=66 | E=53 | F=Schildberg Construction Co., Inc.
+r22: A=17 | B=17 | C=National Lime & Stone Co. | D=67 | E=— | F=Silvi Materials
+r23: A=18 | B=18 | C=Eagle Materials Inc. | D=68 | E=— | F=Frazier Quarry Inc.
+r24: A=19 | B=20 | C=Knife River Corp. | D=69 | E=67 | F=Greer Industries, Inc.
+r25: A=20 | B=19 | C=Eucon Corp. | D=70 | E=72 | F=Capitol Aggregates, Ltd.
+r26: A=21 | B=21 | C=Titan America LLC | D=71 | E=78 | F=Scotty's Contracting & Stone, LLC
+r27: A=22 | B=34 | C=Colas Inc. | D=72 | E=64 | F=Salem Stone Corp.
+r28: A=23 | B=22 | C=The Olen Corp. | D=73 | E=77 | F=Youngquist Brothers Rock Inc.
+r29: A=24 | B=23 | C=Colorado Materials, Ltd. | D=74 | E=66 | F=O&G Industries, Inc.
+r30: A=25 | B=27 | C=Wake Stone Corp. | D=75 | E=75 | F=Higgins Asphalt Paving Co., Inc.
+r31: A=26 | B=24 | C=Capital Aggregates | D=76 | E=— | F=Cedar Mountain Stone Corp.
+r32: A=27 | B=29 | C=CalPortland Co. | D=77 | E=70 | F=BMC Aggregates L.C.
+r33: A=28 | B=25 | C=The Heritage Group | D=78 | E=80 | F=York Building Products
+r34: A=29 | B=28 | C=Texas Crushed Stone Co., Inc. | D=79 | E=83 | F=Palm Beach Aggregates, Inc.
+r35: A=30 | B=26 | C=New Frontier Materials | D=80 | E=79 | F=Wendling Quarries Inc.
+r36: A=31 | B=31 | C=The Melvin Stone Co. | D=81 | E=95 | F=Jobe Materials L.P.
+r37: A=32 | B=30 | C=The H&K Group | D=82 | E=69 | F=CSA Materials, Inc.
+r38: A=33 | B=36 | C=Irving Materials, Inc. | D=83 | E=93 | F=Kilauea Crushers
+r39: A=34 | B=32 | C=Aggregate Management, Inc. | D=84 | E=— | F=Mid-States Materials, LLC
+r40: A=35 | B=35 | C=Tower Rock Stone Co. | D=85 | E=89 | F=UNACEM North America
+r41: A=36 | B=39 | C=GCC SAB de CV | D=86 | E=82 | F=Kerford Limestone Co.
+r42: A=37 | B=33 | C=Graymont Ltd. | D=87 | E=85 | F=The Magruder Cos
+r43: A=38 | B=38 | C=Mississippi Lime Co. | D=88 | E=68 | F=Warren Paving, Inc.
+r44: A=39 | B=43 | C=Allan Myers | D=89 | E=91 | F=Casper Stolle Quarry/Falling Springs Quarry
+r45: A=40 | B=47 | C=Anderson Columbia Co., Inc. | D=90 | E=81 | F=Mitsubishi Cement Corp.
+r46: A=41 | B=40 | C=Mathy Construction Co. | D=91 | E=— | F=Great Lakes Aggregates LLC
+r47: A=42 | B=37 | C=Votorantim Cement North America | D=92 | E=87 | F=Weldon Materials, Inc.
+r48: A=43 | B=44 | C=Pine Bluff Sand & Gravel Co. | D=93 | E=92 | F=Rockydale Quarries Corp.
+r49: A=44 | B=41 | C=Arcosa, Inc. | D=94 | E=— | F=SRM Concrete
+r50: A=45 | B=48 | C=SGI/Specialty Granules LLC | D=95 | E=99 | F=Permian Basin Materials, LLC
+r51: A=46 | B=45 | C=RiverStone Group, Inc. | D=96 | E=88 | F=James D. Morrissey, Inc.
+r52: A=47 | B=42 | C=Peckham Industries, Inc. | D=97 | E=94 | F=Bruening Rock Products, Inc.
+r53: A=48 | B=46 | C=McGeorge Contracting Co. | D=98 | E=86 | F=River Products Co., Inc.
+r54: A=49 | B=49 | C=Anchor Stone Co. | D=99 | E=— | F=Bjoin Limestone Inc.
+r55: A=50 | B=51 | C=Carolina Sunrock Corp. | D=100 | E=100 | F=The Allen Co., Inc.
+r56: A=rRevised.  — Not in the top 100 producers of crushed stone in the United States in 2022.
+r57: A=1Table includes data available through October 31, 2024. In descending order of tonnage pr...

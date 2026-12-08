@@ -1,0 +1,13 @@
+{
+ "file": "nr_dallasopendata_com_operating_budget.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1498,
+   "cols": 12,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 17490
+}

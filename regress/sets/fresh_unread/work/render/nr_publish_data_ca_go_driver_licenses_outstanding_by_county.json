@@ -1,0 +1,12 @@
+{
+ "file": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx",
+ "sheets": [
+  {
+   "name": "Sheet1",
+   "rows": 64,
+   "cols": 18,
+   "shown_whole": true
+  }
+ ],
+ "chars": 12456
+}

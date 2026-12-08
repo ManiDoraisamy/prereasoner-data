@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts",
+ "answers": [
+  {
+   "id": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#1",
+   "answer": "3548.99",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\nmatches = df[df['Property Address'].astype(str).str.strip().str.upper() == '9196 N 70TH ST UNIT 8']\nresult = float(matches['Total Tax Principal'].sum())"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#2",
+   "answer": "1096.66",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\nmatches = df[df['Property Address'].astype(str).str.strip().str.upper() == '6905 W GLENBROOK RD UNIT 1']\nresult = float(matches['Total Tax Principal'].mean())"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#3",
+   "answer": "3065",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\nresult = int((df['Levy Year'] == 2024).sum())"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#4",
+   "answer": "58660.61",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\nmatches = df[df['Property Address'].astype(str).str.strip().str.upper() == '6311 S 13TH ST']\nresult = float(matches['Total Tax Principal'].sum())"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#5",
+   "answer": "GRAVITY INVESTMENT LLC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\nmatch = df[(df['Property Address'].astype(str).str.strip().str.upper() == '9434 9450 N 107TH ST') & (df['Levy Year'] == 2025)]\nresult = str(match[\"Owner's Name\"].iloc[0]).strip()"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#6",
+   "answer": "2025",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\ntop_year = df['Levy Year'].value_counts().idxmax()\nresult = str(int(top_year))"
+  }
+ ]
+}

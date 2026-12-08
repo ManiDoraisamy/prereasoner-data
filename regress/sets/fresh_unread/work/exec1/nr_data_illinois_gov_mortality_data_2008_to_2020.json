@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_illinois_gov_mortality_data_2008_to_2020",
+ "file": "nr_data_illinois_gov_mortality_data_2008_to_2020.csv",
+ "questions": [
+  {
+   "question": "total hispanic deaths in illinois across all causes, both sexes, 2016-2020",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "32484",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nsub = df[\n    (df['County'] == 'Illinois')\n    & (df['Cause of Death'] == 'All')\n    & (df['sex'] == 'All')\n    & (df['Race Ethnicity'] == 'H')\n    & (df['Year'].between(2016, 2020))\n]\nresult = int(pd.to_numeric(sub['Death']).sum())",
+   "qid": "nr_data_illinois_gov_mortality_data_2008_to_2020#1",
+   "pass1": true,
+   "result": 32484,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average annual deaths in illinois all causes, both sexes, 2008 to 2012",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "101262.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nsub = df[\n    (df['County'] == 'Illinois')\n    & (df['Cause of Death'] == 'All')\n    & (df['sex'] == 'All')\n    & (df['Race Ethnicity'] == 'All')\n    & (df['Year'].between(2008, 2012))\n]\nresult = float(pd.to_numeric(sub['Death']).mean())",
+   "qid": "nr_data_illinois_gov_mortality_data_2008_to_2020#2",
+   "pass1": true,
+   "result": 101262.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In how many years from 2008 through 2020 did the total number of deaths among Hispanic residents in Illinois exceed 5,000 for all causes combined?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nsub = df[\n    (df['County'] == 'Illinois')\n    & (df['Cause of Death'] == 'All')\n    & (df['sex'] == 'All')\n    & (df['Race Ethnicity'] == 'H')\n    & (df['Year'].between(2008, 2020))\n]\ndeaths = pd.to_numeric(sub['Death'], errors='coerce')\nresult = int((deaths > 5000).sum())",
+   "qid": "nr_data_illinois_gov_mortality_data_2008_to_2020#3",
+   "pass1": true,
+   "result": 6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the cumulative number of deaths from all causes among non-Hispanic Black individuals in Illinois between 2008 and 2012?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "76013",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nsub = df[\n    (df['County'] == 'Illinois')\n    & (df['Cause of Death'] == 'All')\n    & (df['sex'] == 'All')\n    & (df['Race Ethnicity'] == 'NHB')\n    & (df['Year'].between(2008, 2012))\n]\nresult = int(pd.to_numeric(sub['Death']).sum())",
+   "qid": "nr_data_illinois_gov_mortality_data_2008_to_2020#4",
+   "pass1": true,
+   "result": 76013,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which year did Illinois record the lowest total number of deaths from all causes combined between 2008 and 2020?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2010",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nsub = df[\n    (df['County'] == 'Illinois')\n    & (df['Cause of Death'] == 'All')\n    & (df['sex'] == 'All')\n    & (df['Race Ethnicity'] == 'All')\n    & (df['Year'].between(2008, 2020))\n].copy()\nsub['Death'] = pd.to_numeric(sub['Death'], errors='coerce')\nmin_row = sub.loc[sub['Death'].idxmin()]\nresult = str(int(min_row['Year']))",
+   "qid": "nr_data_illinois_gov_mortality_data_2008_to_2020#5",
+   "pass1": true,
+   "result": "2010",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did illinois unadjusted death rate per 100k top 1,000 in 2020 for all causes",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nsub = df[\n    (df['County'] == 'Illinois')\n    & (df['Cause of Death'] == 'All')\n    & (df['sex'] == 'All')\n    & (df['Race Ethnicity'] == 'All')\n    & (df['Year'] == 2020)\n]\nval = float(sub['Crude Death Rate per 100,000 Population'].iloc[0])\nresult = 'yes' if val > 1000 else 'no'",
+   "qid": "nr_data_illinois_gov_mortality_data_2008_to_2020#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

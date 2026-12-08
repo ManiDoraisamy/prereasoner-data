@@ -1,0 +1,127 @@
+{
+ "id": "nr_apps_bea_gov_transactions_of_state_and_local_governme",
+ "file": "nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx",
+ "questions": [
+  {
+   "question": "Which three states had the highest pension benefit obligations in 2018?",
+   "sheet": "Table 3",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"California\", \"New York\", \"Illinois\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 3', header=None)\n# Header row is row 2 (index 2: State, 2018 entitlements, Rank)\ndf_data = df.iloc[3:54].copy()\ndf_data[1] = pd.to_numeric(df_data[1])\n# Exclude United States and District of Columbia if needed, but states only\n# Row 11 is DC, let's keep all 50 states\ntop3 = df_data[df_data[0] != 'District of Columbia'].sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#1"
+  },
+  {
+   "question": "how many states had a positive cash flow in 2018?",
+   "sheet": "Table 5",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 5', header=None)\n# States and DC are in rows index 3 to 53 (Excel rows 4 to 54), row 54 is United States\ndf_data = df.iloc[3:54].copy()\ndf_data[2] = pd.to_numeric(df_data[2])\n# Check positive cash flow (> 0)\nresult = int((df_data[2] > 0).sum())",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#2"
+  },
+  {
+   "question": "What was the total imputed employer contribution in 2018 across all states where the imputed contribution was negative?",
+   "sheet": "Table 9",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "-11124",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 9', header=None)\ndf_data = df.iloc[3:54].copy()\ndf_data[1] = pd.to_numeric(df_data[1])\nresult = int(df_data[df_data[1] < 0][1].sum())",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#3"
+  },
+  {
+   "question": "mean 2018 funded ratio for states funded at 60% or higher",
+   "sheet": "Table 4",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "66.73",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 4', header=None)\ndf_data = df.iloc[3:54].copy()\ndf_data[1] = pd.to_numeric(df_data[1])\nsubset = df_data[df_data[1] >= 60]\nresult = round(float(subset[1].mean()), 2)",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#4"
+  },
+  {
+   "question": "total 2018 benefit entitlements for states whose entitlements exceeded 50% of personal income",
+   "sheet": "Table 6",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4527715",
+   "program": "import pandas as pd\n\nt3 = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 3', header=None)\nt6 = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 6', header=None)\n\ndf3 = t3.iloc[3:54][[0, 1]].copy()\ndf3.columns = ['State', 'Entitlements']\ndf3['Entitlements'] = pd.to_numeric(df3['Entitlements'])\n\ndf6 = t6.iloc[2:53][[0, 1]].copy()\ndf6.columns = ['State', 'Pct']\ndf6['Pct'] = pd.to_numeric(df6['Pct'])\n\nmerged = pd.merge(df3, df6, on='State')\nresult = int(merged[merged['Pct'] > 50]['Entitlements'].sum())",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#5"
+  },
+  {
+   "question": "Did Alaska have a higher liability-weighted average duration in fiscal year 2017 than Alabama?",
+   "sheet": "Table 14",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 14', header=None)\ndf_data = df.iloc[2:53].copy()\ndf_data[1] = pd.to_numeric(df_data[1])\nalaska = df_data[df_data[0] == 'Alaska'][1].values[0]\nalabama = df_data[df_data[0] == 'Alabama'][1].values[0]\nresult = 'yes' if alaska > alabama else 'no'",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#6"
+  },
+  {
+   "question": "How many states had an average plan discount rate of 7.5% or higher based on Table 19?",
+   "sheet": "Table 19",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "20",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 19', header=None)\n# Find data rows\n# r3 to r53 are 50 states + DC is r11, r54 is United States\n# Exclude United States and District of Columbia if states only, or check definition\n# 'State' is column A, rate is column C\nstart_idx = 2  # header is at index 1\ndf_data = df.iloc[2:53].copy() # 50 states + DC\n# Let's filter out 'United States'\ndf_states = df.iloc[2:53]\n# The prompt asks 'How many states...'\n# Typically DC is included or excluded, let's check: 50 states without DC, or 50 states + DC\n# In Table 19, row 3 is Alabama, row 11 is District of Columbia, row 53 is Wyoming, row 54 is United States.\n# If we filter states (excluding DC and US):\nstates_only = df.iloc[2:53]\nstates_only = states_only[states_only[0] != 'District of Columbia']\nrates = pd.to_numeric(states_only[2])\nresult = int((rates >= 7.5).sum())",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#7"
+  },
+  {
+   "question": "average 2018 employee contribution rate across states where the 2008 to 2018 increase was at least 2 percentage points",
+   "sheet": "Table 8",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 8', header=None)\n# Col 0: State, Col 1: 2018 contributions, Col 3: Change in contributions 2008-2018\n# Rows 2 to 52 are 50 states + DC\ndata = df.iloc[2:53].copy()\ndata = data[data[0] != 'District of Columbia']\ncontrib_2018 = pd.to_numeric(data[1])\nchange = pd.to_numeric(data[3])\nsubset = contrib_2018[change >= 2.0]\nresult = round(float(subset.mean()), 1)",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#8"
+  },
+  {
+   "question": "total 2018 pension plan cash flow for states with a funded level under 35 percent",
+   "sheet": "Table 4",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "-5483",
+   "program": "import pandas as pd\n\ndf_t4 = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 4', header=None)\ndf_t5 = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 5', header=None)\n\nt4_states = df_t4.iloc[2:53].copy()\nt4_states = t4_states[t4_states[0] != 'District of Columbia']\nt4_states['funded'] = pd.to_numeric(t4_states[1])\n\nunder_35 = t4_states[t4_states['funded'] < 35.0][0].tolist()\n\nt5_states = df_t5.iloc[2:53].copy()\nt5_states = t5_states[t5_states[0].isin(under_35)]\nresult = int(pd.to_numeric(t5_states[2]).sum())",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#9"
+  },
+  {
+   "question": "What was the average liability duration in fiscal year 2017 among states where 2018 service-accrued benefit claims exceeded 30% of payroll?",
+   "sheet": "Table 7",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "12.25",
+   "program": "import pandas as pd\n\ndf_t7 = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 7', header=None)\ndf_t14 = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 14', header=None)\n\nt7_states = df_t7.iloc[1:53].copy()\nt7_states = t7_states[t7_states[0] != 'District of Columbia']\nt7_states['claims'] = pd.to_numeric(t7_states[1])\nstates_qual = t7_states[t7_states['claims'] > 30.0][0].tolist()\n\nt14_states = df_t14.iloc[1:53].copy()\nt14_states = t14_states[t14_states[0].isin(states_qual)]\ndurations = pd.to_numeric(t14_states[1])\nresult = round(float(durations.mean()), 2)",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#10"
+  },
+  {
+   "question": "Which state had the greatest percentage-point revision to its 2000 pension assets because omitted local systems were incorporated?",
+   "sheet": "Table 16",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "District of Columbia",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 16', header=None)\ndata = df.iloc[2:53].copy()\n# Col 0: State, Col 1: Percent Revision\ndata['revision'] = pd.to_numeric(data[1])\nmax_row = data.loc[data['revision'].idxmax()]\nresult = str(max_row[0])",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#11"
+  },
+  {
+   "question": "top 3 states by funded ratio in 2018",
+   "sheet": "Table 4",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"South Dakota\", \"Wisconsin\", \"New York\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 4', header=None)\ndata = df.iloc[2:53].copy()\ndata = data[data[0] != 'District of Columbia']\ndata['funded'] = pd.to_numeric(data[1])\ntop3 = data.sort_values(by='funded', ascending=False).head(3)[0].tolist()\nresult = top3",
+   "qid": "nr_apps_bea_gov_transactions_of_state_and_local_governme#12"
+  }
+ ],
+ "rounds": 2
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati",
+ "answers": [
+  {
+   "id": "nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati.xlsx', sheet_name='Summary Table')\nresult = int((df['Total'] > 2010000).sum())"
+  },
+  {
+   "id": "nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati#2",
+   "answer": "23794.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati.xlsx', sheet_name='Summary Table')\nresult = float(df['Libertarian'].mean())"
+  },
+  {
+   "id": "nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati#3",
+   "answer": "1024",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati.xlsx', sheet_name='Congressional District Table')\ndf['Date'] = pd.to_datetime(df['Date'])\nfiltered = df[(df['Date'] == '2026-01-01') & (df['Party'] == 'United Kansas')]\nresult = int(filtered['Registered Voters'].sum())"
+  },
+  {
+   "id": "nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati#4",
+   "answer": "130417.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati.xlsx', sheet_name='Congressional District Table')\ndf['Date'] = pd.to_datetime(df['Date'])\nfiltered = df[(df['Date'] == '2026-10-01') & (df['Party'] == 'Democratic')]\nresult = float(filtered['Registered Voters'].mean())"
+  },
+  {
+   "id": "nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati#5",
+   "answer": "2026-08-01",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati.xlsx', sheet_name='Summary Table')\ndf['Date'] = pd.to_datetime(df['Date'])\nexceeded = df[df['Democratic'] > 500000].sort_values('Date')\nresult = exceeded.iloc[0]['Date'].strftime('%Y-%m-%d')"
+  },
+  {
+   "id": "nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati#6",
+   "answer": "U.S. Representative 3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati.xlsx', sheet_name='Congressional District Table')\ndf['Date'] = pd.to_datetime(df['Date'])\nfiltered = df[(df['Date'] == '2026-10-01') & (df['Party'] == 'Democratic')]\nresult = str(filtered.loc[filtered['Registered Voters'].idxmax()]['U.S. Congressional District'])"
+  }
+ ]
+}

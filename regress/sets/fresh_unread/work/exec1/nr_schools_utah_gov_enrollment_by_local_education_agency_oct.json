@@ -1,0 +1,96 @@
+{
+ "id": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct",
+ "file": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx",
+ "questions": [
+  {
+   "question": "number of school districts with over 50,000 students enrolled in oct 2025",
+   "sheet": "Enrollment by LEA 2025",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\n\ndist_start = None\ncharter_start = None\nfor idx, val in enumerate(df[0]):\n    val_str = str(val).strip()\n    if val_str == 'School District' and idx > 5:\n        dist_start = idx + 1\n    elif val_str == 'Charter School' and idx > 15:\n        charter_start = idx\n        break\n\noct_2025_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Oct 2025' in str(df.iloc[1, col_idx]):\n        oct_2025_col = col_idx\n        break\n\ndistricts_df = df.iloc[dist_start:charter_start].copy()\nenrollment_2025 = pd.to_numeric(districts_df[oct_2025_col], errors='coerce')\nresult = int((enrollment_2025 > 50000).sum())",
+   "qid": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#1",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total oct 2025 enrollment for school districts with under 1,000 students",
+   "sheet": "Enrollment by LEA 2025",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1689",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\n\ndist_start = None\ncharter_start = None\nfor idx, val in enumerate(df[0]):\n    val_str = str(val).strip()\n    if val_str == 'School District' and idx > 5:\n        dist_start = idx + 1\n    elif val_str == 'Charter School' and idx > 15:\n        charter_start = idx\n        break\n\noct_2025_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Oct 2025' in str(df.iloc[1, col_idx]):\n        oct_2025_col = col_idx\n        break\n\ndistricts_df = df.iloc[dist_start:charter_start].copy()\nenrollment_2025 = pd.to_numeric(districts_df[oct_2025_col], errors='coerce')\nresult = int(enrollment_2025[enrollment_2025 < 1000].sum())",
+   "qid": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#2",
+   "pass1": true,
+   "result": 1689,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average October 2021 enrollment among school districts that had fewer than 500 students that year?",
+   "sheet": "Enrollment by LEA 2025",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "284",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\n\ndist_start = None\ncharter_start = None\nfor idx, val in enumerate(df[0]):\n    val_str = str(val).strip()\n    if val_str == 'School District' and idx > 5:\n        dist_start = idx + 1\n    elif val_str == 'Charter School' and idx > 15:\n        charter_start = idx\n        break\n\noct_2021_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Oct 2021' in str(df.iloc[1, col_idx]):\n        oct_2021_col = col_idx\n        break\n\ndistricts_df = df.iloc[dist_start:charter_start].copy()\nenrollment_2021 = pd.to_numeric(districts_df[oct_2021_col], errors='coerce')\nsubset = enrollment_2021[enrollment_2021 < 500]\nresult = int(subset.mean())",
+   "qid": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#3",
+   "pass1": true,
+   "result": 284,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total October 2025 enrollment across all school districts that had more than 50,000 students enrolled that month?",
+   "sheet": "Enrollment by LEA 2025",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "261968",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\n\ndist_start = None\ncharter_start = None\nfor idx, val in enumerate(df[0]):\n    val_str = str(val).strip()\n    if val_str == 'School District' and idx > 5:\n        dist_start = idx + 1\n    elif val_str == 'Charter School' and idx > 15:\n        charter_start = idx\n        break\n\noct_2025_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Oct 2025' in str(df.iloc[1, col_idx]):\n        oct_2025_col = col_idx\n        break\n\ndistricts_df = df.iloc[dist_start:charter_start].copy()\nenrollment_2025 = pd.to_numeric(districts_df[oct_2025_col], errors='coerce')\nresult = int(enrollment_2025[enrollment_2025 > 50000].sum())",
+   "qid": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#4",
+   "pass1": true,
+   "result": 261968,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which five school districts had the highest student enrollment in October 2025?",
+   "sheet": "Enrollment by LEA 2025",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Alpine\", \"Davis\", \"Jordan\", \"Granite\", \"Nebo\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\n\ndist_start = None\ncharter_start = None\nfor idx, val in enumerate(df[0]):\n    val_str = str(val).strip()\n    if val_str == 'School District' and idx > 5:\n        dist_start = idx + 1\n    elif val_str == 'Charter School' and idx > 15:\n        charter_start = idx\n        break\n\noct_2025_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Oct 2025' in str(df.iloc[1, col_idx]):\n        oct_2025_col = col_idx\n        break\n\ndistricts_df = df.iloc[dist_start:charter_start].copy()\ndistricts_df['enrollment'] = pd.to_numeric(districts_df[oct_2025_col], errors='coerce')\ntop5 = districts_df.nlargest(5, 'enrollment')\nresult = top5[0].tolist()",
+   "qid": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#5",
+   "pass1": true,
+   "result": [
+    "Alpine",
+    "Davis",
+    "Jordan",
+    "Granite",
+    "Nebo"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "between granite and jordan, which district had larger oct 2025 enrollment?",
+   "sheet": "Enrollment by LEA 2025",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Jordan",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\n\noct_2025_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Oct 2025' in str(df.iloc[1, col_idx]):\n        oct_2025_col = col_idx\n        break\n\ngranite_row = df[df[0].astype(str).str.strip().str.lower() == 'granite'].index[0]\njordan_row = df[df[0].astype(str).str.strip().str.lower() == 'jordan'].index[0]\n\ngranite_val = float(df.iloc[granite_row, oct_2025_col])\njordan_val = float(df.iloc[jordan_row, oct_2025_col])\n\nresult = 'Jordan' if jordan_val > granite_val else 'Granite'",
+   "qid": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#6",
+   "pass1": true,
+   "result": "Jordan",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

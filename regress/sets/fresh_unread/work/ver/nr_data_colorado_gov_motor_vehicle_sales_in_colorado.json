@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_colorado_gov_motor_vehicle_sales_in_colorado",
+ "answers": [
+  {
+   "id": "nr_data_colorado_gov_motor_vehicle_sales_in_colorado#1",
+   "answer": "943660000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_motor_vehicle_sales_in_colorado.csv')\nresult = int(df[(df['year'] == 2015) & (df['county'] == 'Denver')]['sales'].sum())"
+  },
+  {
+   "id": "nr_data_colorado_gov_motor_vehicle_sales_in_colorado#2",
+   "answer": "300579000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_motor_vehicle_sales_in_colorado.csv')\nresult = float(df[(df['year'] == 2008) & (df['county'] == 'El Paso')]['sales'].mean())"
+  },
+  {
+   "id": "nr_data_colorado_gov_motor_vehicle_sales_in_colorado#3",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_motor_vehicle_sales_in_colorado.csv')\nq4_2015 = df[(df['year'] == 2015) & (df['quarter'] == 4) & (df['county'] != 'Rest of State')]\nresult = int((q4_2015['sales'] > 300000000).sum())"
+  },
+  {
+   "id": "nr_data_colorado_gov_motor_vehicle_sales_in_colorado#4",
+   "answer": "2407552000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_motor_vehicle_sales_in_colorado.csv')\nresult = int(df[(df['year'] == 2008) & (df['quarter'] == 1)]['sales'].sum())"
+  },
+  {
+   "id": "nr_data_colorado_gov_motor_vehicle_sales_in_colorado#5",
+   "answer": "[\"Arapahoe\", \"El Paso\", \"Jefferson\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_motor_vehicle_sales_in_colorado.csv')\nq3_2015 = df[(df['year'] == 2015) & (df['quarter'] == 3) & (df['county'] != 'Rest of State')]\nresult = q3_2015.sort_values(by='sales', ascending=False).head(3)['county'].tolist()"
+  },
+  {
+   "id": "nr_data_colorado_gov_motor_vehicle_sales_in_colorado#6",
+   "answer": "Adams",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_motor_vehicle_sales_in_colorado.csv')\nsales_2012 = df[(df['year'] == 2012) & (df['county'].isin(['Denver', 'Adams']))].groupby('county')['sales'].sum()\nresult = str(sales_2012.idxmax())"
+  }
+ ]
+}

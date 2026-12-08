@@ -1,0 +1,35 @@
+{
+ "id": "nr_oregon_gov_state_highway_vmt_by_county",
+ "answers": [
+  {
+   "id": "nr_oregon_gov_state_highway_vmt_by_county#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ndata = data[data['COUNTY'].astype(str).str.strip().str.upper() != 'TOTAL']\ndata = data.dropna(subset=['COUNTY'])\ncol_2024 = [c for c in data.columns if str(c).strip().startswith('2024')][0]\nresult = int((data[col_2024].astype(float) > 1_000_000_000).sum())"
+  },
+  {
+   "id": "nr_oregon_gov_state_highway_vmt_by_county#2",
+   "answer": "208120080",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ndata = data[data['COUNTY'].astype(str).str.strip().str.upper() != 'TOTAL']\ndata = data.dropna(subset=['COUNTY'])\ncol_2025 = [c for c in data.columns if str(c).strip().startswith('2025')][0]\nvmt_2025 = data[col_2025].astype(float)\nresult = int(vmt_2025[vmt_2025 < 100_000_000].sum())"
+  },
+  {
+   "id": "nr_oregon_gov_state_highway_vmt_by_county#3",
+   "answer": "608807991",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ndata = data[data['COUNTY'].astype(str).str.strip().str.upper() != 'TOTAL']\ndata = data.dropna(subset=['COUNTY'])\ncol_2022 = [c for c in data.columns if str(c).strip().startswith('2022')][0]\nresult = round(float(data[col_2022].astype(float).mean()))"
+  },
+  {
+   "id": "nr_oregon_gov_state_highway_vmt_by_county#4",
+   "answer": "13287649160",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ndata = data[data['COUNTY'].astype(str).str.strip().str.upper() != 'TOTAL']\ndata = data.dropna(subset=['COUNTY'])\ncol_2023 = [c for c in data.columns if str(c).strip().startswith('2023')][0]\nvmt_2023 = data[col_2023].astype(float)\nresult = int(vmt_2023[vmt_2023 > 1_000_000_000].sum())"
+  },
+  {
+   "id": "nr_oregon_gov_state_highway_vmt_by_county#5",
+   "answer": "[\"MULTNOMAH\", \"MARION\", \"CLACKAMAS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ndata = data[data['COUNTY'].astype(str).str.strip().str.upper() != 'TOTAL']\ndata = data.dropna(subset=['COUNTY'])\ncol_2025 = [c for c in data.columns if str(c).strip().startswith('2025')][0]\ndata[col_2025] = data[col_2025].astype(float)\ntop_3 = data.sort_values(by=col_2025, ascending=False).head(3)\nresult = top_3['COUNTY'].tolist()"
+  },
+  {
+   "id": "nr_oregon_gov_state_highway_vmt_by_county#6",
+   "answer": "CLACKAMAS",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'COUNTY'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ncol_2025 = [c for c in data.columns if str(c).strip().startswith('2025')][0]\nsub = data[data['COUNTY'].astype(str).str.strip().str.upper().isin(['CLACKAMAS', 'WASHINGTON'])].copy()\nsub[col_2025] = sub[col_2025].astype(float)\nresult = sub.sort_values(by=col_2025, ascending=False).iloc[0]['COUNTY']"
+  }
+ ]
+}

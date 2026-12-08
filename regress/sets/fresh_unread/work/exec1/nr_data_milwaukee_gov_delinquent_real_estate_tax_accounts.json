@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts",
+ "file": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx",
+ "questions": [
+  {
+   "question": "total delinquent tax principal for 9196 n 70th st unit 8 across all years",
+   "sheet": "Balance as of 11-05-26",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3548.99",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\nmatch = df[df['Property Address'] == '9196 N 70TH ST Unit 8']\nresult = round(float(match['Total Tax Principal'].sum()), 2)",
+   "qid": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#1",
+   "pass1": true,
+   "result": 3548.99,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average delinquent tax principal per year for 6905 w glenbrook rd unit 1",
+   "sheet": "Balance as of 11-05-26",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1096.66",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\nmatch = df[df['Property Address'] == '6905 W GLENBROOK RD Unit 1']\nresult = round(float(match['Total Tax Principal'].mean()), 2)",
+   "qid": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#2",
+   "pass1": true,
+   "result": 1096.66,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many delinquent real estate tax records in the city are from the 2024 tax levy year?",
+   "sheet": "Balance as of 11-05-26",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3065",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\nresult = int((df['Levy Year'] == 2024).sum())",
+   "qid": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#3",
+   "pass1": true,
+   "result": 3065,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total delinquent tax principal outstanding for the parcel located at 6311 S 13th St?",
+   "sheet": "Balance as of 11-05-26",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "58660.61",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\nmatch = df[df['Property Address'] == '6311 S 13TH ST']\nresult = round(float(match['Total Tax Principal'].sum()), 2)",
+   "qid": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#4",
+   "pass1": true,
+   "result": 58660.61,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Who is recorded as the owner of the property at 9434 9450 N 107th St on the 2025 tax levy roll?",
+   "sheet": "Balance as of 11-05-26",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "GRAVITY INVESTMENT LLC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\nrow = df[(df['Property Address'] == '9434 9450 N 107TH ST') & (df['Levy Year'] == 2025)]\nresult = str(row[\"Owner's Name\"].iloc[0]).strip()",
+   "qid": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#5",
+   "pass1": true,
+   "result": "GRAVITY INVESTMENT LLC",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "tax levy year with the most delinquent accounts",
+   "sheet": "Balance as of 11-05-26",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2025",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts.xlsx', sheet_name='Balance as of 11-05-26')\nresult = str(int(df['Levy Year'].value_counts().idxmax()))",
+   "qid": "nr_data_milwaukee_gov_delinquent_real_estate_tax_accounts#6",
+   "pass1": true,
+   "result": "2025",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

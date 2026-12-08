@@ -1,0 +1,66 @@
+{
+ "id": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments",
+ "file": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv",
+ "questions": [
+  {
+   "question": "What is the total dollar amount of all awarded contracts and amendments in the dataset, rounded to the nearest whole dollar?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "11979704530",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = int(round(df['Amount'].sum()))",
+   "qid": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#1"
+  },
+  {
+   "question": "mean contract amount across records with a dollar value, rounded to nearest dollar",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1555201",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = int(round(df['Amount'].mean()))",
+   "qid": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#2"
+  },
+  {
+   "question": "total amount for contracts awarded at exactly $100,000",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10600000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = int(df.loc[df['Amount'] == 100000, 'Amount'].sum())",
+   "qid": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#3"
+  },
+  {
+   "question": "How many awarded contracts or amendments list the Department of Facilities Management (1200.DEPT. OF FACILITIES/MGMT) as their lead department?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1349",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = int((df['Lead Department'] == '1200.DEPT. OF FACILITIES/MGMT').sum())",
+   "qid": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#4"
+  },
+  {
+   "question": "lead department with the most procurement awards",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "1200.DEPT. OF FACILITIES/MGMT",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = str(df['Lead Department'].value_counts().index[0])",
+   "qid": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#5"
+  },
+  {
+   "question": "Which three lead departments have the highest number of awarded contracts and amendments in the dataset?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"1200.DEPT. OF FACILITIES/MGMT\", \"1500.COUNTY HIGHWAY DEPARTMENT\", \"1210.OFFICE OF THE SHERIFF\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = list(df['Lead Department'].value_counts().head(3).index)",
+   "qid": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#6"
+  }
+ ]
+}

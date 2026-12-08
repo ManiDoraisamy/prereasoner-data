@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_mo_gov_missouri_monthly_unemployment_claims_by",
+ "answers": [
+  {
+   "id": "nr_data_mo_gov_missouri_monthly_unemployment_claims_by#1",
+   "answer": "42606",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_monthly_unemployment_claims_by.csv')\ndf['Year'] = pd.to_datetime(df['Date']).dt.year\nresult = int(df[df['Year'] == 2017]['Manufacturing'].sum())"
+  },
+  {
+   "id": "nr_data_mo_gov_missouri_monthly_unemployment_claims_by#2",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_monthly_unemployment_claims_by.csv')\ncol = [c for c in df.columns if 'Accomodation' in c or 'Accommodation' in c][0]\nresult = int((df[col] > 10000).sum())"
+  },
+  {
+   "id": "nr_data_mo_gov_missouri_monthly_unemployment_claims_by#3",
+   "answer": "2164.42",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_monthly_unemployment_claims_by.csv')\ndf['Year'] = pd.to_datetime(df['Date']).dt.year\nresult = round(float(df[df['Year'] == 2018]['Retail Trade'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_mo_gov_missouri_monthly_unemployment_claims_by#4",
+   "answer": "634",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_monthly_unemployment_claims_by.csv')\ndf['Year'] = pd.to_datetime(df['Date']).dt.year\nresult = int(df[df['Year'] == 2014]['Utilities'].sum())"
+  },
+  {
+   "id": "nr_data_mo_gov_missouri_monthly_unemployment_claims_by#5",
+   "answer": "2020-04",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_monthly_unemployment_claims_by.csv')\ncol = [c for c in df.columns if 'Accomodation' in c or 'Accommodation' in c][0]\npeak_row = df.loc[df[col].idxmax()]\nresult = pd.to_datetime(peak_row['Date']).strftime('%Y-%m')"
+  },
+  {
+   "id": "nr_data_mo_gov_missouri_monthly_unemployment_claims_by#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_monthly_unemployment_claims_by.csv')\nresult = 'yes' if (df['Construction'] > 13000).any() else 'no'"
+  }
+ ]
+}

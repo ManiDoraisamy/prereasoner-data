@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v",
+ "answers": [
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v#1",
+   "answer": "1551419",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v.xlsx', sheet_name='FY15 - Budget vs Actuals')\nfund_mask = df['Fund Name'].str.contains('Disab', case=False, na=False)\nexp_mask = df['Revenue or Expenditure'] == 'Expenditures'\nresult = int(df[fund_mask & exp_mask]['Original Budget'].sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v#2",
+   "answer": "1972881.73",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v.xlsx', sheet_name='FY15 - Budget vs Actuals')\nfund_mask = df['Fund Name'].str.contains('Disab', case=False, na=False)\nexp_mask = df['Revenue or Expenditure'] == 'Expenditures'\nresult = float(round(df[fund_mask & exp_mask]['Actuals'].sum(), 2))"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v#3",
+   "answer": "657627.24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v.xlsx', sheet_name='FY15 - Budget vs Actuals')\nfund_mask = df['Fund Name'].str.contains('Disab', case=False, na=False)\nexp_mask = df['Revenue or Expenditure'] == 'Expenditures'\nresult = float(round(df[fund_mask & exp_mask]['Actuals'].mean(), 2))"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v#4",
+   "answer": "17453",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v.xlsx', sheet_name='FY15 - Budget vs Actuals')\nresult = int((df['Fund Type Descr'] == 'General Funds').sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v#5",
+   "answer": "[\"Public Works & Engineering-PWE\", \"Houston Police Department-HPD\", \"Parks & Recreation\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v.xlsx', sheet_name='FY15 - Budget vs Actuals')\nresult = df['Business Area Name'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v#6",
+   "answer": "Special Revenue Funds",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_operating_funds_budget_v.xlsx', sheet_name='FY15 - Budget vs Actuals')\ncounts = df[df['Fund Type Descr'].isin(['Special Revenue Funds', 'Enterprise Funds'])]['Fund Type Descr'].value_counts()\nresult = counts.idxmax()"
+  }
+ ]
+}

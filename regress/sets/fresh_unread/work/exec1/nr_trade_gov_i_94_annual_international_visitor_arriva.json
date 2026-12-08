@@ -1,0 +1,94 @@
+{
+ "id": "nr_trade_gov_i_94_annual_international_visitor_arriva",
+ "file": "nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx",
+ "questions": [
+  {
+   "question": "How many Caribbean countries had more than 100,000 visitor arrivals to the United States in 2024?",
+   "sheet": "Annual",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\n# Column 0: Country, Column 1: World Region, Column 27: 2024\ncaribbean = df[df[1].astype(str).str.strip().str.lower() == 'caribbean']\narrivals_2024 = pd.to_numeric(caribbean[27], errors='coerce')\nresult = int((arrivals_2024 > 100000).sum())",
+   "qid": "nr_trade_gov_i_94_annual_international_visitor_arriva#1",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total 2023 arrivals from south american countries with over 500k visitors",
+   "sheet": "Annual",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3152934",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\n# Column 1: World Region, Column 26: 2023\nsa = df[df[1].astype(str).str.strip().str.lower() == 'south america']\narrivals_2023 = pd.to_numeric(sa[26], errors='coerce')\nresult = int(arrivals_2023[arrivals_2023 > 500000].sum())",
+   "qid": "nr_trade_gov_i_94_annual_international_visitor_arriva#2",
+   "pass1": true,
+   "result": 3152934,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average 2024 visitors per country in central america, rounded to nearest whole number",
+   "sheet": "Annual",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "230215",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\n# Column 1: World Region, Column 27: 2024\nca = df[df[1].astype(str).str.strip().str.lower() == 'central america']\narrivals_2024 = pd.to_numeric(ca[27], errors='coerce')\nresult = int(round(arrivals_2024.mean()))",
+   "qid": "nr_trade_gov_i_94_annual_international_visitor_arriva#3",
+   "pass1": true,
+   "result": 230215,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total number of international visitor arrivals to the United States from Central American countries in 2024?",
+   "sheet": "Annual",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1611508",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\n# Column 1: World Region, Column 27: 2024\nca = df[df[1].astype(str).str.strip().str.lower() == 'central america']\nresult = int(pd.to_numeric(ca[27], errors='coerce').sum())",
+   "qid": "nr_trade_gov_i_94_annual_international_visitor_arriva#4",
+   "pass1": true,
+   "result": 1611508,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three South American countries had the highest number of visitor arrivals to the United States in 2024?",
+   "sheet": "Annual",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Brazil\", \"Colombia\", \"Argentina\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\n# Column 0: Country, Column 1: World Region, Column 27: 2024\nsa = df[df[1].astype(str).str.strip().str.lower() == 'south america'].copy()\nsa['val'] = pd.to_numeric(sa[27], errors='coerce')\ntop3 = sa.sort_values(by='val', ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "nr_trade_gov_i_94_annual_international_visitor_arriva#5",
+   "pass1": true,
+   "result": [
+    "Brazil",
+    "Colombia",
+    "Argentina"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "more us visitors in 2023, france or germany?",
+   "sheet": "Annual",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Germany",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\n# Column 0: Country, Column 26: 2023\nfrance_val = pd.to_numeric(df[df[0].astype(str).str.strip() == 'France'][26].values[0])\ngermany_val = pd.to_numeric(df[df[0].astype(str).str.strip() == 'Germany'][26].values[0])\nresult = 'France' if france_val > germany_val else 'Germany'",
+   "qid": "nr_trade_gov_i_94_annual_international_visitor_arriva#6",
+   "pass1": true,
+   "result": "Germany",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

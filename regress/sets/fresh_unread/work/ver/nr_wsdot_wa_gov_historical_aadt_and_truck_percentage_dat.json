@@ -1,0 +1,35 @@
+{
+ "id": "nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat",
+ "answers": [
+  {
+   "id": "nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat#1",
+   "answer": "156485",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat.xlsx', sheet_name='Data')\nresult = int((df['Direction Of Travel'] == 'Bothways').sum())"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat#2",
+   "answer": "26000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat.xlsx', sheet_name='Data')\nsub = df[(df['Location ID'] == 'CS11012') & (df['Year'].between(2021, 2025))]\nresult = int(sub['AADT'].sum())"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat#3",
+   "answer": "8260",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat.xlsx', sheet_name='Data')\nsub = df[(df['Location ID'] == 'CS04653') & (df['Year'].between(2021, 2025))]\nresult = float(sub['AADT'].mean())"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat#4",
+   "answer": "5040",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat.xlsx', sheet_name='Data')\nsub = df[(df['Location ID'] == 'CS11012') & (df['Year'].between(2020, 2024))]\nresult = float(sub['AADT'].mean())"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat#5",
+   "answer": "South",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat.xlsx', sheet_name='Data')\ncounts = df['Direction Of Travel'].value_counts()\nresult = 'South' if counts.get('South', 0) > counts.get('North', 0) else 'North'"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat#6",
+   "answer": "1984",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat.xlsx', sheet_name='Data')\nresult = str(int(df['Year'].min()))"
+  }
+ ]
+}

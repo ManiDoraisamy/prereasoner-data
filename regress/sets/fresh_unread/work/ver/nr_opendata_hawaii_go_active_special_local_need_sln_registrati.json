@@ -1,0 +1,35 @@
+{
+ "id": "nr_opendata_hawaii_go_active_special_local_need_sln_registrati",
+ "answers": [
+  {
+   "id": "nr_opendata_hawaii_go_active_special_local_need_sln_registrati#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_active_special_local_need_sln_registrati.xlsx', sheet_name='Table 1')\ndf = df.dropna(subset=['License Number'])\ndf = df[df['License Number'].str.startswith('HI-')]\nexp_years = pd.to_datetime(df['Expiration Date'], errors='coerce').dt.year\nresult = int((exp_years == 2031).sum())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_active_special_local_need_sln_registrati#2",
+   "answer": "2030",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_active_special_local_need_sln_registrati.xlsx', sheet_name='Table 1')\ndf = df.dropna(subset=['License Number'])\ndf = df[df['License Number'].str.startswith('HI-')]\nlfa = df[df['Target Pests'].str.contains('Little Fire Ant', case=False, na=False)].copy()\nlfa['Year'] = pd.to_datetime(lfa['Expiration Date'], errors='coerce').dt.year\nresult = float(lfa['Year'].dropna().mean())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_active_special_local_need_sln_registrati#3",
+   "answer": "8119",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_active_special_local_need_sln_registrati.xlsx', sheet_name='Table 1')\ndf = df.dropna(subset=['License Number'])\ndf = df[df['License Number'].str.startswith('HI-')]\ncorn = df[df['Site'].str.contains('corn', case=False, na=False)].copy()\ncorn['Year'] = pd.to_datetime(corn['Expiration Date'], errors='coerce').dt.year\nresult = int(corn['Year'].dropna().sum())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_active_special_local_need_sln_registrati#4",
+   "answer": "2028.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_active_special_local_need_sln_registrati.xlsx', sheet_name='Table 1')\ndf = df.dropna(subset=['License Number'])\ndf = df[df['License Number'].str.startswith('HI-')]\nsyngenta = df[df['Company Name'].str.strip() == 'Syngenta Crop Protection, LLC'].copy()\nsyngenta['Year'] = pd.to_datetime(syngenta['Expiration Date'], errors='coerce').dt.year\nresult = float(syngenta['Year'].dropna().mean())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_active_special_local_need_sln_registrati#5",
+   "answer": "2026-11-04",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_active_special_local_need_sln_registrati.xlsx', sheet_name='Table 1')\nrow = df[df['Product Name'].str.contains('Escort XP Herbicide', na=False)].iloc[0]\nresult = pd.to_datetime(row['Expiration Date']).strftime('%Y-%m-%d')"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_active_special_local_need_sln_registrati#6",
+   "answer": "Syngenta Crop Protection, LLC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_active_special_local_need_sln_registrati.xlsx', sheet_name='Table 1')\ndf = df.dropna(subset=['License Number'])\ndf = df[df['License Number'].str.startswith('HI-')]\nresult = df['Company Name'].value_counts().index[0]"
+  }
+ ]
+}

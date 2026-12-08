@@ -1,0 +1,36 @@
+{
+ "file": "nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores.xlsx",
+ "sheets": [
+  {
+   "name": "Data Notes",
+   "rows": 10,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Data Dictionary",
+   "rows": 26,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "School Metric Scores",
+   "rows": 12091,
+   "cols": 9,
+   "shown_whole": false
+  },
+  {
+   "name": "LEA Metric Scores",
+   "rows": 6418,
+   "cols": 7,
+   "shown_whole": false
+  },
+  {
+   "name": "State Metric Scores",
+   "rows": 373,
+   "cols": 5,
+   "shown_whole": true
+  }
+ ],
+ "chars": 63787
+}

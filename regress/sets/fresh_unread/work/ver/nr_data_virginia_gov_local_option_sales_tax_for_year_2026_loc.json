@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc#1",
+   "answer": "86893444.32",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc.xlsx', sheet_name='LOCAL SALES DIST', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower() == 'total'].index[0]\ndata = df.iloc[11:total_idx].copy()\ndata[1] = pd.to_numeric(data[1], errors='coerce')\nresult = round(float(data[data[1] >= 5000000][1].sum()), 2)"
+  },
+  {
+   "id": "nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc#2",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc.xlsx', sheet_name='LOCAL SALES DIST', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower() == 'total'].index[0]\ndata = df.iloc[11:total_idx].copy()\ndata[1] = pd.to_numeric(data[1], errors='coerce')\nresult = int((data[1] >= 5000000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc#3",
+   "answer": "9654827.15",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc.xlsx', sheet_name='LOCAL SALES DIST', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower() == 'total'].index[0]\ndata = df.iloc[11:total_idx].copy()\ndata[1] = pd.to_numeric(data[1], errors='coerce')\nresult = round(float(data[data[1] > 5000000][1].mean()), 2)"
+  },
+  {
+   "id": "nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc#4",
+   "answer": "655640.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc.xlsx', sheet_name='LOCAL SALES DIST', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower() == 'total'].index[0]\ndata = df.iloc[11:total_idx].copy()\ndata[1] = pd.to_numeric(data[1], errors='coerce')\nresult = round(float(data[data[1] < 100000][1].sum()), 2)"
+  },
+  {
+   "id": "nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc.xlsx', sheet_name='LOCAL SALES DIST', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower() == 'total'].index[0]\ndata = df.iloc[11:total_idx].copy()\ndata[1] = pd.to_numeric(data[1], errors='coerce')\nresult = 'yes' if (data[1] > 20000000).any() else 'no'"
+  },
+  {
+   "id": "nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc#6",
+   "answer": "[\"059   FAIRFAX COUNTY\", \"107   LOUDOUN\", \"153   PRINCE WILLIAM\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc.xlsx', sheet_name='LOCAL SALES DIST', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower() == 'total'].index[0]\ndata = df.iloc[11:total_idx].copy()\ndata[1] = pd.to_numeric(data[1], errors='coerce')\ntop3 = data.sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()"
+  }
+ ]
+}

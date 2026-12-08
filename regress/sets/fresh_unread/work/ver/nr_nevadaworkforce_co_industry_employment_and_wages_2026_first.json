@@ -1,0 +1,25 @@
+{
+ "id": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first",
+ "answers": [
+  {
+   "id": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first#1",
+   "answer": "1274",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx', sheet_name='Sheet1')\nresult = int((df['ownership'] == 'Federal Government').sum())"
+  },
+  {
+   "id": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first#4",
+   "answer": "174363",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx', sheet_name='Sheet1')\nrow = df[(df['areaname'] == 'Nevada') & (df['codetitle'] == 'Total, All Industries') & (df['ownership'] == 'Total Government')]\nresult = int(row['employment'].iloc[0])"
+  },
+  {
+   "id": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first#5",
+   "answer": "State Government",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx', sheet_name='Sheet1')\nsub = df[(df['areaname'] == 'Nevada') & (df['codetitle'] == 'Total, All Industries') & (df['ownership'].isin(['State Government', 'Federal Government']))]\nresult = str(sub.loc[sub['employment'].idxmax(), 'ownership'])"
+  },
+  {
+   "id": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first#6",
+   "answer": "[\"Total of all types\", \"Private\", \"Total Government\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx', sheet_name='Sheet1')\nresult = list(df['ownership'].value_counts().head(3).index)"
+  }
+ ]
+}

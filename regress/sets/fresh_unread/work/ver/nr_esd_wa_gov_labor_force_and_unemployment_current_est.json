@@ -1,0 +1,35 @@
+{
+ "id": "nr_esd_wa_gov_labor_force_and_unemployment_current_est",
+ "answers": [
+  {
+   "id": "nr_esd_wa_gov_labor_force_and_unemployment_current_est#1",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_labor_force_and_unemployment_current_est.xlsx', sheet_name='Labor Force - NSA')\nmicro_df = df[df['Labor market areas'].astype(str).str.contains('Micropolitan', case=False, na=False)]\nresult = int((micro_df['October 2026 Unemployment rate'] > 4.0).sum())"
+  },
+  {
+   "id": "nr_esd_wa_gov_labor_force_and_unemployment_current_est#2",
+   "answer": "267423",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_labor_force_and_unemployment_current_est.xlsx', sheet_name='Labor Force - NSA')\nmicro_df = df[df['Labor market areas'].astype(str).str.contains('Micropolitan', case=False, na=False)]\nresult = int(micro_df['October 2026 Labor Force'].sum())"
+  },
+  {
+   "id": "nr_esd_wa_gov_labor_force_and_unemployment_current_est#3",
+   "answer": "3.87",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_labor_force_and_unemployment_current_est.xlsx', sheet_name='Labor Force - NSA')\nmicro_df = df[df['Labor market areas'].astype(str).str.contains('Micropolitan', case=False, na=False)]\nresult = round(float(micro_df['October 2026 Unemployment rate'].mean()), 2)"
+  },
+  {
+   "id": "nr_esd_wa_gov_labor_force_and_unemployment_current_est#4",
+   "answer": "256824",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_labor_force_and_unemployment_current_est.xlsx', sheet_name='Labor Force - NSA')\nmicro_df = df[df['Labor market areas'].astype(str).str.contains('Micropolitan', case=False, na=False)]\nresult = int(micro_df['October 2026 Employment'].sum())"
+  },
+  {
+   "id": "nr_esd_wa_gov_labor_force_and_unemployment_current_est#5",
+   "answer": "Wahkiakum County, WA",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_labor_force_and_unemployment_current_est.xlsx', sheet_name='Labor Force - NSA')\nferry = df[df['Labor market areas'].astype(str).str.contains('Ferry County', case=False, na=False)]\nwahkiakum = df[df['Labor market areas'].astype(str).str.contains('Wahkiakum County', case=False, na=False)]\n\nferry_rate = ferry['October 2026 Unemployment rate'].values[0]\nwah_rate = wahkiakum['October 2026 Unemployment rate'].values[0]\n\nif wah_rate > ferry_rate:\n    result = str(wahkiakum['Labor market areas'].values[0])\nelse:\n    result = str(ferry['Labor market areas'].values[0])"
+  },
+  {
+   "id": "nr_esd_wa_gov_labor_force_and_unemployment_current_est#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_labor_force_and_unemployment_current_est.xlsx', sheet_name='Labor Force - NSA')\nwa_row = df[df['Labor market areas'].astype(str).str.strip() == 'Washington'].iloc[0]\noct_rate = float(wa_row['October 2026 Unemployment rate'])\nsep_rate = float(wa_row['September 2026 Unemployment rate'])\nresult = 'yes' if oct_rate > sep_rate else 'no'"
+  }
+ ]
+}

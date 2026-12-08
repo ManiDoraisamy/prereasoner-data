@@ -1,0 +1,35 @@
+{
+ "id": "nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores",
+ "answers": [
+  {
+   "id": "nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores#1",
+   "answer": "3014",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores.xlsx', sheet_name='State Metric Scores')\ngroups = ['At-Risk', 'English Learners', 'Students with Disabilities']\nsub = df[(df['Metric'] == 'SAT College and Career Ready Benchmark') & (df['Student Group'].isin(groups))]\nresult = int(pd.to_numeric(sub['Metric N']).sum())"
+  },
+  {
+   "id": "nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores#2",
+   "answer": "15",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores.xlsx', sheet_name='State Metric Scores')\nsub = df[df['Metric'] == 'SAT College and Career Ready Benchmark'].copy()\nsub['Score_num'] = pd.to_numeric(sub['Metric Score'], errors='coerce')\nresult = int((sub['Score_num'] >= 50).sum())"
+  },
+  {
+   "id": "nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores#3",
+   "answer": "71.31",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores.xlsx', sheet_name='State Metric Scores')\ngroups = ['Asian', 'Black/African-American', 'Hispanic/Latino of any race', 'Two or more races', 'White']\nsub = df[(df['Metric'] == 'SAT DC Percentile') & (df['Student Group'].isin(groups))]\nresult = round(float(pd.to_numeric(sub['Metric Score']).mean()), 2)"
+  },
+  {
+   "id": "nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores#4",
+   "answer": "3916",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores.xlsx', sheet_name='State Metric Scores')\ngroups = ['Asian', 'Black/African-American', 'Hispanic/Latino of any race', 'Two or more races', 'White']\nsub = df[(df['Metric'] == 'SAT College and Career Ready Benchmark') & (df['Student Group'].isin(groups))]\nresult = int(pd.to_numeric(sub['Metric N']).sum())"
+  },
+  {
+   "id": "nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores.xlsx', sheet_name='State Metric Scores')\nsub = df[df['Metric'] == 'AP/IB Participation']\nfemale_rate = float(sub[sub['Student Group'] == 'Female']['Metric Score'].iloc[0])\nmale_rate = float(sub[sub['Student Group'] == 'Male']['Metric Score'].iloc[0])\nresult = 'yes' if female_rate > male_rate else 'no'"
+  },
+  {
+   "id": "nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores#6",
+   "answer": "[\"AP/IB Participation\", \"AP/IB Performance\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores.xlsx', sheet_name='State Metric Scores')\nsub = df[df['Student Group'] == 'All Report Card Students'].copy()\nsub['Score_num'] = pd.to_numeric(sub['Metric Score'], errors='coerce')\nresult = sub.sort_values(by='Score_num', ascending=False).head(2)['Metric'].tolist()"
+  }
+ ]
+}

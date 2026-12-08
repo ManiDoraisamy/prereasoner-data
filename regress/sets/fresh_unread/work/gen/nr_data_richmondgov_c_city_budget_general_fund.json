@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_richmondgov_c_city_budget_general_fund",
+ "file": "nr_data_richmondgov_c_city_budget_general_fund.csv",
+ "questions": [
+  {
+   "question": "What is the total adopted budget amount across all line items in the dataset, rounded to the nearest whole dollar?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6627019228",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nresult = round(float(df[df['Type'] == 'Adopted']['Budget'].sum()))",
+   "qid": "nr_data_richmondgov_c_city_budget_general_fund#1"
+  },
+  {
+   "question": "What is the average funding amount per line item across all entries with a recorded budget, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "133442.46",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nresult = round(float(df['Budget'].mean()), 2)",
+   "qid": "nr_data_richmondgov_c_city_budget_general_fund#2"
+  },
+  {
+   "question": "number of budget lines for fy15",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7048",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nresult = int((df['Period'] == 'FY15').sum())",
+   "qid": "nr_data_richmondgov_c_city_budget_general_fund#3"
+  },
+  {
+   "question": "total allocated across lines with exactly 1000 dollar budget",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "539000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nresult = round(float(df[df['Budget'] == 1000]['Budget'].sum()))",
+   "qid": "nr_data_richmondgov_c_city_budget_general_fund#4"
+  },
+  {
+   "question": "Which calendar year saw the largest number of budget records based on the effective date?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2017",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nyears = pd.to_datetime(df['As Of']).dt.year\nresult = str(years.value_counts().idxmax())",
+   "qid": "nr_data_richmondgov_c_city_budget_general_fund#5"
+  },
+  {
+   "question": "any negative budget amounts recorded?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nresult = 'yes' if (df['Budget'] < 0).any() else 'no'",
+   "qid": "nr_data_richmondgov_c_city_budget_general_fund#6"
+  }
+ ]
+}

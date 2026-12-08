@@ -1,0 +1,35 @@
+{
+ "id": "nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun",
+ "answers": [
+  {
+   "id": "nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun#1",
+   "answer": "40.19784",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun.xlsx', sheet_name='excl0521', header=None)\ndata = df[df[0].isin(['STS', 'STU'])]\nrates = pd.to_numeric(data[3], errors='coerce')\nresult = float(rates[rates > 0].sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun#2",
+   "answer": "590",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun.xlsx', sheet_name='excl0521', header=None)\ndata = df[df[0].isin(['STS', 'STU'])]\nrates = pd.to_numeric(data[3], errors='coerce')\nresult = int((rates == 0).sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun#3",
+   "answer": "0.0223",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun.xlsx', sheet_name='excl0521', header=None)\ndata = df[df[0].isin(['STS', 'STU'])]\nrates = pd.to_numeric(data[3], errors='coerce')\nresult = round(float(rates.mean()), 4)"
+  },
+  {
+   "id": "nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun#4",
+   "answer": "24.30694",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun.xlsx', sheet_name='excl0521', header=None)\ndata = df[df[0].isin(['STS', 'STU'])]\nrates = pd.to_numeric(data[6], errors='coerce')\nresult = float(rates[rates > 0].sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun#5",
+   "answer": "STS",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun.xlsx', sheet_name='excl0521', header=None)\ncounts = df[0].value_counts()\nresult = 'STS' if counts.get('STS', 0) > counts.get('STU', 0) else 'STU'"
+  },
+  {
+   "id": "nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun#6",
+   "answer": "2023-01-01",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_sales_and_use_tax_rates_by_city_and_coun.xlsx', sheet_name='excl0521', header=None)\ndata = df[df[0].isin(['STS', 'STU'])]\nvalid_dates = pd.to_datetime(data[5], errors='coerce').dropna()\nresult = valid_dates.iloc[0].strftime('%Y-%m-%d')"
+  }
+ ]
+}

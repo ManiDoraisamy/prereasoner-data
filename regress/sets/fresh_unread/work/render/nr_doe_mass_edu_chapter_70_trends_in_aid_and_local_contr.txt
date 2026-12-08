@@ -1,0 +1,873 @@
+FILE nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx (Excel workbook) with 17 sheet(s): ["Summary", "Graphs_Targets", "Graphs_Trends", "Contribution", "Aid", "Graphs_Compare", "User Guide", "consoldataMultiChart", "dataMultiChart", "consoldataContribution", "dataContribution", "consoldataAid", "dataAid", "dataNSS", "dataLEAName", "LEA Codes", "consolgraphs_targets"]
+
+### Sheet "Summary": 329 rows x 14 columns (Excel rows 1..329, columns A..N)
+(whole sheet shown; Excel row numbers)
+r1: J=FY26 Foundation Budget Per Pupil | L=Updated October 2025
+r2: J=Key Factors in the Calculation
+r3: (blank)
+r4: (blank)
+r5: A=LEA | B=Operating District | C=Foundation Enrollment | D=EL enro | E=EL % | F=Voc enro | G=Vocational % | H=Lowinc enro | I=Lowinc % | J=Lowinc Group | K=Labor Market Area | L=Wage Adjustment Factor | M=Foundation Budget | N=Foundation Budget per Pupil
+r6: A=1 | B=Abington | C=2200 | D=260 | E=0.1181818182 | F=4 | G=0.001818181818 | H=821 | I=0.3803 | J=7 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.031 | M=33501030.56 | N=15227.74116
+r7: A=3 | B=Acushnet | C=1131 | D=4 | E=0.003536693192 | F=0 | G=0 | H=326 | I=0.3632 | J=7 | K=New Bedford MA Metropolitan NECTA | L=1 | M=15639642.75 | N=13828.15451
+r8: A=5 | B=Agawam | C=3463 | D=301 | E=0.08691885648 | F=141 | G=0.04071614207 | H=1662 | I=0.4796 | J=8 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=55345476.31 | N=15981.94522
+r9: A=7 | B=Amesbury | C=1919 | D=85 | E=0.04429390307 | F=12 | G=0.006253256905 | H=692 | I=0.3697 | J=7 | K=Haverhill-Newburyport-Amesbury Town MA-NH NECTA Division | L=1 | M=28109289.03 | N=14647.88381
+r10: A=8 | B=Amherst | C=1037 | D=126 | E=0.1215043394 | F=0 | G=0 | H=391 | I=0.3627 | J=7 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=14981907.18 | N=14447.35504
+r11: A=9 | B=Andover | C=5464 | D=222 | E=0.0406295754 | F=5 | G=0.0009150805271 | H=793 | I=0.1477 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.086 | M=75901319.69 | N=13891.16393
+r12: A=10 | B=Arlington | C=6114 | D=288 | E=0.04710500491 | F=0 | G=0 | H=787 | I=0.13 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.041 | M=81515548.27 | N=13332.60521
+r13: A=14 | B=Ashland | C=2837 | D=211 | E=0.07437433909 | F=2 | G=0.0007049700388 | H=746 | I=0.26 | J=5 | K=Framingham MA NECTA Division | L=1 | M=39209499.74 | N=13820.76128
+r14: A=16 | B=Attleboro | C=6440 | D=608 | E=0.09440993789 | F=1730 | G=0.2686335404 | H=2893 | I=0.4603 | J=8 | K=Providence-Warwick RI-MA Metropolitan NECTA | L=1 | M=110074456.2 | N=17092.30686
+r15: A=17 | B=Auburn | C=2400 | D=94 | E=0.03916666667 | F=2 | G=0.0008333333333 | H=804 | I=0.3268 | J=6 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=34174444.38 | N=14239.35183
+r16: A=18 | B=Avon | C=588 | D=109 | E=0.1853741497 | F=0 | G=0 | H=392 | I=0.5319 | J=9 | K=Brockton-Bridgewater-Easton MA NECTA Division | L=1 | M=10349488.58 | N=17601.17105
+r17: A=20 | B=Barnstable | C=5230 | D=1155 | E=0.2208413002 | F=92 | G=0.01759082218 | H=2942 | I=0.5888 | J=10 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=91282281.55 | N=17453.59112
+r18: A=23 | B=Bedford | C=2528 | D=116 | E=0.04588607595 | F=1 | G=0.0003955696203 | H=385 | I=0.1545 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.078 | M=35245066.37 | N=13941.87752
+r19: A=24 | B=Belchertown | C=2043 | D=64 | E=0.03132648067 | F=17 | G=0.008321096427 | H=535 | I=0.2612 | J=5 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=27957662.77 | N=13684.61222
+r20: A=25 | B=Bellingham | C=2206 | D=138 | E=0.06255666364 | F=13 | G=0.005893019039 | H=772 | I=0.3592 | J=6 | K=Providence-Warwick RI-MA Metropolitan NECTA | L=1 | M=31820375.34 | N=14424.46752
+r21: A=26 | B=Belmont | C=4538 | D=400 | E=0.08814455707 | F=6 | G=0.001322168356 | H=635 | I=0.1439 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.043 | M=61875520.81 | N=13634.97594
+r22: A=27 | B=Berkley | C=640 | D=11 | E=0.0171875 | F=0 | G=0 | H=241 | I=0.2988 | J=5 | K=Taunton-Middleborough-Norton MA NECTA Division | L=1 | M=8738336.55 | N=13653.65086
+r23: A=30 | B=Beverly | C=4437 | D=262 | E=0.05904890692 | F=38 | G=0.008564345278 | H=1586 | I=0.3555 | J=6 | K=Peabody-Salem-Beverly MA NECTA Division | L=1 | M=64124970 | N=14452.3259
+r24: A=31 | B=Billerica | C=4999 | D=189 | E=0.03780756151 | F=1 | G=0.000200040008 | H=1477 | I=0.2992 | J=5 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=68911291.64 | N=13785.01533
+r25: A=35 | B=Boston | C=57616 | D=17276 | E=0.2998472646 | F=1900 | G=0.03297695085 | H=43050 | I=0.7586 | J=11 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.084 | M=1220875807 | N=21189.87445
+r26: A=36 | B=Bourne | C=1624 | D=38 | E=0.02339901478 | F=0 | G=0 | H=667 | I=0.4175 | J=7 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=24040569.22 | N=14803.30617
+r27: A=38 | B=Boxford | C=749 | D=7 | E=0.009345794393 | F=0 | G=0 | H=58 | I=0.0767 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.044 | M=9386167.008 | N=12531.59814
+r28: A=40 | B=Braintree | C=5121 | D=371 | E=0.07244678774 | F=0 | G=0 | H=1618 | I=0.3211 | J=6 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.048 | M=75740827.68 | N=14790.24169
+r29: A=41 | B=Brewster | C=419 | D=20 | E=0.0477326969 | F=0 | G=0 | H=175 | I=0.4182 | J=7 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=6081078.08 | N=14513.31284
+r30: A=43 | B=Brimfield | C=251 | D=4 | E=0.01593625498 | F=4 | G=0.01593625498 | H=84 | I=0.3367 | J=6 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=3424747.86 | N=13644.41378
+r31: A=44 | B=Brockton | C=17203 | D=5498 | E=0.3195954194 | F=437 | G=0.02540254607 | H=13240 | I=0.7913 | J=11 | K=Brockton-Bridgewater-Easton MA NECTA Division | L=1 | M=344720845.5 | N=20038.41455
+r32: A=45 | B=Brookfield | C=221 | D=3 | E=0.01357466063 | F=0 | G=0 | H=107 | I=0.3801 | J=7 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=3273863.38 | N=14813.86145
+r33: A=46 | B=Brookline | C=6881 | D=791 | E=0.1149542218 | F=0 | G=0 | H=1170 | I=0.1696 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.044 | M=95312162.89 | N=13851.49875
+r34: A=48 | B=Burlington | C=3523 | D=289 | E=0.08203235879 | F=2 | G=0.0005676979847 | H=817 | I=0.236 | J=4 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.087 | M=50997674.38 | N=14475.63848
+r35: A=49 | B=Cambridge | C=7446 | D=907 | E=0.121810368 | F=771 | G=0.1035455278 | H=3153 | I=0.432 | J=8 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.111 | M=129510666.7 | N=17393.3208
+r36: A=50 | B=Canton | C=3301 | D=162 | E=0.04907603756 | F=0 | G=0 | H=832 | I=0.2545 | J=5 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.064 | M=47358582.6 | N=14346.73814
+r37: A=51 | B=Carlisle | C=576 | D=8 | E=0.01388888889 | F=2 | G=0.003472222222 | H=37 | I=0.0643 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.051 | M=7237676.12 | N=12565.40993
+r38: A=52 | B=Carver | C=1467 | D=29 | E=0.01976823449 | F=7 | G=0.004771642808 | H=518 | I=0.3416 | J=6 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.033 | M=21388080.56 | N=14579.46869
+r39: A=56 | B=Chelmsford | C=5132 | D=284 | E=0.0553390491 | F=0 | G=0 | H=1067 | I=0.2103 | J=4 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=68619087.45 | N=13370.82764
+r40: A=57 | B=Chelsea | C=7029 | D=2987 | E=0.424953763 | F=3 | G=0.0004268032437 | H=5823 | I=0.8487 | J=12 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.039 | M=155824471.3 | N=22168.7966
+r41: A=61 | B=Chicopee | C=7198 | D=594 | E=0.08252292303 | F=666 | G=0.09252570158 | H=4938 | I=0.7085 | J=11 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=136705068.7 | N=18992.09067
+r42: A=63 | B=Clarksburg | C=201 | D=0 | E=0 | F=0 | G=0 | H=89 | I=0.4564 | J=8 | K=North Adams MA-VT Micropolitan NECTA | L=1 | M=2998078.92 | N=14915.81552
+r43: A=64 | B=Clinton | C=2129 | D=372 | E=0.1747299202 | F=30 | G=0.01409112259 | H=1183 | I=0.5782 | J=10 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=36558782.02 | N=17171.80931
+r44: A=65 | B=Cohasset | C=1408 | D=2 | E=0.001420454545 | F=0 | G=0 | H=106 | I=0.0765 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.038 | M=18191220.13 | N=12919.90066
+r45: A=67 | B=Concord | C=1892 | D=69 | E=0.03646934461 | F=0 | G=0 | H=228 | I=0.1207 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.058 | M=24461959.49 | N=12929.15406
+r46: A=68 | B=Conway | C=83 | D=0 | E=0 | F=0 | G=0 | H=43 | I=0.2966 | J=5 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=1196505.07 | N=14415.72373
+r47: A=71 | B=Danvers | C=3313 | D=203 | E=0.06127377 | F=0 | G=0 | H=986 | I=0.3078 | J=6 | K=Peabody-Salem-Beverly MA NECTA Division | L=1 | M=46476053.4 | N=14028.38919
+r48: A=72 | B=Dartmouth | C=3203 | D=59 | E=0.01842023103 | F=0 | G=0 | H=1109 | I=0.3417 | J=6 | K=New Bedford MA Metropolitan NECTA | L=1 | M=45395663.05 | N=14172.85765
+r49: A=73 | B=Dedham | C=2707 | D=234 | E=0.08644255634 | F=1 | G=0.0003694126339 | H=891 | I=0.3348 | J=6 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.041 | M=40094755.54 | N=14811.50925
+r50: A=74 | B=Deerfield | C=261 | D=1 | E=0.003831417625 | F=0 | G=0 | H=80 | I=0.2744 | J=5 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=3493016.69 | N=13383.20571
+r51: A=77 | B=Douglas | C=1041 | D=19 | E=0.01825168108 | F=8 | G=0.007684918348 | H=306 | I=0.2822 | J=5 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=14294446.85 | N=13731.45711
+r52: A=78 | B=Dover | C=474 | D=4 | E=0.008438818565 | F=0 | G=0 | H=28 | I=0.0583 | J=1 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.057 | M=6012595.309 | N=12684.80023
+r53: A=79 | B=Dracut | C=3775 | D=243 | E=0.06437086093 | F=1 | G=0.0002649006623 | H=1522 | I=0.4116 | J=7 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=55951048.69 | N=14821.46985
+r54: A=82 | B=Duxbury | C=2693 | D=8 | E=0.002970664686 | F=2 | G=0.0007426661716 | H=239 | I=0.0893 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.038 | M=35054190.46 | N=13016.78071
+r55: A=83 | B=East Bridgewater | C=1956 | D=66 | E=0.03374233129 | F=11 | G=0.005623721881 | H=621 | I=0.3159 | J=6 | K=Brockton-Bridgewater-Easton MA NECTA Division | L=1 | M=27680260.6 | N=14151.46247
+r56: A=85 | B=Eastham | C=195 | D=14 | E=0.07179487179 | F=0 | G=0 | H=72 | I=0.4174 | J=7 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=2811123.1 | N=14416.0159
+r57: A=86 | B=Easthampton | C=1565 | D=50 | E=0.03194888179 | F=73 | G=0.04664536741 | H=619 | I=0.4215 | J=8 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=23886649.57 | N=15263.03487
+r58: A=87 | B=East Longmeadow | C=2468 | D=48 | E=0.01944894652 | F=70 | G=0.028363047 | H=737 | I=0.302 | J=6 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=34975334.98 | N=14171.52957
+r59: A=88 | B=Easton | C=3349 | D=127 | E=0.03792176769 | F=0 | G=0 | H=790 | I=0.238 | J=4 | K=Brockton-Bridgewater-Easton MA NECTA Division | L=1 | M=45287684.26 | N=13522.74836
+r60: A=89 | B=Edgartown | C=393 | D=72 | E=0.1832061069 | F=0 | G=0 | H=197 | I=0.5077 | J=9 | K=Vineyard Haven MA Micropolitan NECTA | L=1 | M=6271711.71 | N=15958.55397
+r61: A=91 | B=Erving | C=175 | D=2 | E=0.01142857143 | F=0 | G=0 | H=53 | I=0.4753 | J=8 | K=Greenfield Town MA Micropolitan NECTA | L=1 | M=2485223.59 | N=14201.27766
+r62: A=93 | B=Everett | C=8009 | D=3311 | E=0.4134099138 | F=906 | G=0.1131227369 | H=6184 | I=0.7838 | J=11 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.042 | M=172711734.6 | N=21564.70653
+r63: A=94 | B=Fairhaven | C=1590 | D=40 | E=0.0251572327 | F=0 | G=0 | H=744 | I=0.435 | J=8 | K=New Bedford MA Metropolitan NECTA | L=1 | M=24525650.53 | N=15424.93744
+r64: A=95 | B=Fall River | C=13106 | D=3189 | E=0.2433236685 | F=891 | G=0.06798412941 | H=10444 | I=0.826 | J=12 | K=Providence-Warwick RI-MA Metropolitan NECTA | L=1 | M=273966514.1 | N=20903.90005
+r65: A=96 | B=Falmouth | C=2810 | D=218 | E=0.07758007117 | F=61 | G=0.02170818505 | H=1267 | I=0.4323 | J=8 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=43846641.97 | N=15603.78718
+r66: A=97 | B=Fitchburg | C=5791 | D=1125 | E=0.194266966 | F=44 | G=0.007597996892 | H=4166 | I=0.7766 | J=11 | K=Leominster-Gardner MA Metropolitan NECTA | L=1 | M=110532274.9 | N=19086.90638
+r67: A=98 | B=Florida | C=47 | D=0 | E=0 | F=0 | G=0 | H=34 | I=0.4277 | J=8 | K=North Adams MA-VT Micropolitan NECTA | L=1 | M=767290.66 | N=16325.33319
+r68: A=99 | B=Foxborough | C=2580 | D=120 | E=0.04651162791 | F=0 | G=0 | H=700 | I=0.2738 | J=5 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.06 | M=37172001.84 | N=14407.75265
+r69: A=100 | B=Framingham | C=9532 | D=3517 | E=0.3689676878 | F=12 | G=0.001258917331 | H=5667 | I=0.6126 | J=10 | K=Framingham MA NECTA Division | L=1.018 | M=173968070 | N=18250.95153
+r70: A=101 | B=Franklin | C=4951 | D=155 | E=0.03130680671 | F=0 | G=0 | H=921 | I=0.1896 | J=4 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.05 | M=68009481.34 | N=13736.51411
+r71: A=103 | B=Gardner | C=2500 | D=272 | E=0.1088 | F=19 | G=0.0076 | H=1737 | I=0.697 | J=10 | K=Leominster-Gardner MA Metropolitan NECTA | L=1 | M=45038410.02 | N=18015.36401
+r72: A=105 | B=Georgetown | C=1157 | D=16 | E=0.01382886776 | F=15 | G=0.01296456353 | H=189 | I=0.1627 | J=3 | K=Haverhill-Newburyport-Amesbury Town MA-NH NECTA Division | L=1 | M=15021753.37 | N=12983.36506
+r73: A=107 | B=Gloucester | C=3009 | D=269 | E=0.08939847125 | F=195 | G=0.06480558325 | H=1429 | I=0.5125 | J=9 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.042 | M=50710044.2 | N=16852.7897
+r74: A=110 | B=Grafton | C=2956 | D=90 | E=0.03044654939 | F=4 | G=0.001353179973 | H=600 | I=0.1969 | J=4 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=39402336.33 | N=13329.6131
+r75: A=111 | B=Granby | C=641 | D=33 | E=0.05148205928 | F=3 | G=0.004680187207 | H=256 | I=0.3818 | J=7 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=9473831.24 | N=14779.76793
+r76: A=114 | B=Greenfield | C=1686 | D=104 | E=0.06168446026 | F=1 | G=0.0005931198102 | H=929 | I=0.6454 | J=10 | K=Greenfield Town MA Micropolitan NECTA | L=1 | M=28110844.75 | N=16673.0989
+r77: A=117 | B=Hadley | C=435 | D=37 | E=0.08505747126 | F=14 | G=0.03218390805 | H=184 | I=0.3404 | J=6 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=6594207.05 | N=15159.09667
+r78: A=118 | B=Halifax | C=543 | D=6 | E=0.01104972376 | F=2 | G=0.003683241252 | H=163 | I=0.3041 | J=6 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.026 | M=7476145.688 | N=13768.2241
+r79: A=121 | B=Hancock | C=86 | D=0 | E=0 | F=11 | G=0.1279069767 | H=17 | I=0.382 | J=7 | K=Pittsfield MA Metropolitan NECTA | L=1 | M=1251017 | N=14546.7093
+r80: A=122 | B=Hanover | C=2472 | D=38 | E=0.01537216828 | F=2 | G=0.0008090614887 | H=312 | I=0.1278 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.036 | M=32549060.69 | N=13167.09575
+r81: A=125 | B=Harvard | C=868 | D=22 | E=0.02534562212 | F=0 | G=0 | H=122 | I=0.1222 | J=3 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=11305864.01 | N=13025.18895
+r82: A=127 | B=Hatfield | C=278 | D=2 | E=0.007194244604 | F=22 | G=0.07913669065 | H=83 | I=0.2622 | J=5 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=3981919.64 | N=14323.45194
+r83: A=128 | B=Haverhill | C=8435 | D=1211 | E=0.1435684647 | F=149 | G=0.01766449318 | H=5450 | I=0.6667 | J=10 | K=Haverhill-Newburyport-Amesbury Town MA-NH NECTA Division | L=1 | M=149713124.7 | N=17749.03671
+r84: A=131 | B=Hingham | C=3528 | D=25 | E=0.0070861678 | F=5 | G=0.00141723356 | H=349 | I=0.1002 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.052 | M=46634192.57 | N=13218.30855
+r85: A=133 | B=Holbrook | C=1394 | D=174 | E=0.12482066 | F=0 | G=0 | H=717 | I=0.5239 | J=9 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.041 | M=23413602.23 | N=16795.98438
+r86: A=135 | B=Holland | C=153 | D=1 | E=0.006535947712 | F=0 | G=0 | H=81 | I=0.406 | J=7 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=2321784.99 | N=15175.06529
+r87: A=136 | B=Holliston | C=2577 | D=88 | E=0.03414823438 | F=16 | G=0.006208769887 | H=379 | I=0.1428 | J=3 | K=Framingham MA NECTA Division | L=1.012 | M=33988555.89 | N=13189.19515
+r88: A=137 | B=Holyoke | C=5804 | D=926 | E=0.1595451413 | F=416 | G=0.0716747071 | H=4657 | I=0.8794 | J=12 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=120721754.3 | N=20799.75092
+r89: A=138 | B=Hopedale | C=883 | D=78 | E=0.08833522084 | F=4 | G=0.004530011325 | H=283 | I=0.264 | J=5 | K=Framingham MA NECTA Division | L=1.005 | M=12503191.36 | N=14159.89961
+r90: A=139 | B=Hopkinton | C=4208 | D=211 | E=0.05014258555 | F=4 | G=0.0009505703422 | H=385 | I=0.092 | J=2 | K=Framingham MA NECTA Division | L=1.038 | M=55425077.17 | N=13171.35864
+r91: A=141 | B=Hudson | C=2414 | D=426 | E=0.1764705882 | F=1 | G=0.0004142502071 | H=1044 | I=0.4112 | J=7 | K=Framingham MA NECTA Division | L=1.003 | M=37349315.83 | N=15471.96182
+r92: A=142 | B=Hull | C=700 | D=11 | E=0.01571428571 | F=3 | G=0.004285714286 | H=254 | I=0.3626 | J=7 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.029 | M=10469817.63 | N=14956.88233
+r93: A=144 | B=Ipswich | C=1534 | D=55 | E=0.03585397653 | F=13 | G=0.008474576271 | H=335 | I=0.2185 | J=4 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.053 | M=21484399.09 | N=14005.47529
+r94: A=145 | B=Kingston | C=1202 | D=104 | E=0.08652246256 | F=5 | G=0.004159733777 | H=323 | I=0.273 | J=5 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.034 | M=16585038.48 | N=13797.86895
+r95: A=149 | B=Lawrence | C=15214 | D=6440 | E=0.4232943342 | F=109 | G=0.007164453793 | H=13442 | I=0.8946 | J=12 | K=Lawrence-Methuen Town-Salem MA-NH NECTA Division | L=1 | M=333930425.1 | N=21948.89083
+r96: A=150 | B=Lee | C=537 | D=40 | E=0.07448789572 | F=7 | G=0.01303538175 | H=308 | I=0.4731 | J=8 | K=Pittsfield MA Metropolitan NECTA | L=1 | M=8801759.27 | N=16390.61317
+r97: A=151 | B=Leicester | C=1360 | D=99 | E=0.07279411765 | F=100 | G=0.07352941176 | H=621 | I=0.4779 | J=8 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=21685353.44 | N=15945.11282
+r98: A=152 | B=Lenox | C=441 | D=25 | E=0.0566893424 | F=7 | G=0.01587301587 | H=196 | I=0.2579 | J=5 | K=Pittsfield MA Metropolitan NECTA | L=1 | M=6520538.45 | N=14785.80147
+r99: A=153 | B=Leominster | C=6122 | D=909 | E=0.1484808886 | F=727 | G=0.1187520418 | H=3748 | I=0.6043 | J=10 | K=Leominster-Gardner MA Metropolitan NECTA | L=1 | M=111313888 | N=18182.60176
+r100: A=154 | B=Leverett | C=96 | D=0 | E=0 | F=0 | G=0 | H=32 | I=0.2481 | J=5 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=1304428.15 | N=13587.79323
+r101: A=155 | B=Lexington | C=6816 | D=505 | E=0.07409037559 | F=0 | G=0 | H=783 | I=0.1165 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.083 | M=94617837.14 | N=13881.72493
+r102: A=157 | B=Lincoln | C=610 | D=41 | E=0.06721311475 | F=0 | G=0 | H=149 | I=0.1495 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.051 | M=8265928.551 | N=13550.70254
+r103: A=158 | B=Littleton | C=1601 | D=20 | E=0.01249219238 | F=1 | G=0.000624609619 | H=188 | I=0.1121 | J=2 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=20480046 | N=12792.03373
+r104: A=159 | B=Longmeadow | C=2729 | D=28 | E=0.01026016856 | F=23 | G=0.008427995603 | H=403 | I=0.1472 | J=3 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=35588989.33 | N=13041.03676
+r105: A=160 | B=Lowell | C=16836 | D=4928 | E=0.292706106 | F=51 | G=0.003029223093 | H=12731 | I=0.7707 | J=11 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=330445792.4 | N=19627.33383
+r106: A=161 | B=Ludlow | C=2201 | D=139 | E=0.06315311222 | F=115 | G=0.05224897774 | H=922 | I=0.4205 | J=8 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=34386677.93 | N=15623.20669
+r107: A=162 | B=Lunenburg | C=1603 | D=54 | E=0.03368683718 | F=0 | G=0 | H=452 | I=0.2878 | J=5 | K=Leominster-Gardner MA Metropolitan NECTA | L=1 | M=22073945.75 | N=13770.3966
+r108: A=163 | B=Lynn | C=18512 | D=7755 | E=0.4189174589 | F=1266 | G=0.0683880726 | H=14517 | I=0.7995 | J=11 | K=Lynn-Saugus-Marblehead MA NECTA Division | L=1 | M=384629298.8 | N=20777.29574
+r109: A=164 | B=Lynnfield | C=2196 | D=50 | E=0.02276867031 | F=0 | G=0 | H=255 | I=0.1176 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.039 | M=28903113.11 | N=13161.70907
+r110: A=165 | B=Malden | C=6927 | D=1963 | E=0.2833838603 | F=8 | G=0.001154901112 | H=4566 | I=0.6651 | J=10 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.038 | M=130437793.4 | N=18830.34407
+r111: A=167 | B=Mansfield | C=3272 | D=105 | E=0.03209046455 | F=0 | G=0 | H=762 | I=0.2331 | J=4 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.052 | M=45824586.93 | N=14005.06936
+r112: A=168 | B=Marblehead | C=2552 | D=85 | E=0.03330721003 | F=4 | G=0.001567398119 | H=384 | I=0.152 | J=3 | K=Lynn-Saugus-Marblehead MA NECTA Division | L=1 | M=33445073.46 | N=13105.43631
+r113: A=169 | B=Marion | C=372 | D=1 | E=0.002688172043 | F=0 | G=0 | H=114 | I=0.3158 | J=6 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=5064172.85 | N=13613.36788
+r114: A=170 | B=Marlborough | C=5378 | D=1602 | E=0.2978802529 | F=1 | G=0.0001859427296 | H=3239 | I=0.6286 | J=10 | K=Framingham MA NECTA Division | L=1.026 | M=97477474.84 | N=18125.22775
+r115: A=171 | B=Marshfield | C=3620 | D=128 | E=0.03535911602 | F=244 | G=0.06740331492 | H=766 | I=0.2122 | J=4 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.036 | M=51268162.59 | N=14162.47585
+r116: A=172 | B=Mashpee | C=1405 | D=103 | E=0.07330960854 | F=0 | G=0 | H=664 | I=0.476 | J=8 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=21964764.18 | N=15633.28411
+r117: A=173 | B=Mattapoisett | C=364 | D=3 | E=0.008241758242 | F=4 | G=0.01098901099 | H=83 | I=0.2225 | J=4 | K=New Bedford MA Metropolitan NECTA | L=1 | M=4742122.1 | N=13027.80797
+r118: A=174 | B=Maynard | C=1265 | D=87 | E=0.06877470356 | F=69 | G=0.05454545455 | H=329 | I=0.2603 | J=5 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.065 | M=18638398.79 | N=14733.91209
+r119: A=175 | B=Medfield | C=2374 | D=23 | E=0.009688289806 | F=0 | G=0 | H=225 | I=0.0949 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.042 | M=31077353.33 | N=13090.71328
+r120: A=176 | B=Medford | C=4511 | D=637 | E=0.1412103746 | F=688 | G=0.1525160718 | H=1912 | I=0.4272 | J=8 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.05 | M=76664491.98 | N=16995.01041
+r121: A=177 | B=Medway | C=2145 | D=95 | E=0.04428904429 | F=0 | G=0 | H=396 | I=0.1833 | J=4 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.036 | M=29200155.63 | N=13613.12617
+r122: A=178 | B=Melrose | C=3985 | D=228 | E=0.05721455458 | F=9 | G=0.00225846926 | H=724 | I=0.1815 | J=4 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.036 | M=54259488.06 | N=13615.93176
+r123: A=181 | B=Methuen | C=6767 | D=1276 | E=0.1885621398 | F=561 | G=0.08290232008 | H=3954 | I=0.6064 | J=10 | K=Lawrence-Methuen Town-Salem MA-NH NECTA Division | L=1 | M=120570223.2 | N=17817.38188
+r124: A=182 | B=Middleborough | C=3000 | D=69 | E=0.023 | F=27 | G=0.009 | H=1302 | I=0.448 | J=8 | K=Taunton-Middleborough-Norton MA NECTA Division | L=1 | M=45765962.31 | N=15255.32077
+r125: A=184 | B=Middleton | C=678 | D=36 | E=0.05309734513 | F=0 | G=0 | H=115 | I=0.1644 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.046 | M=8953831.114 | N=13206.24058
+r126: A=185 | B=Milford | C=4791 | D=1578 | E=0.3293675642 | F=11 | G=0.002295971613 | H=2871 | I=0.6248 | J=10 | K=Framingham MA NECTA Division | L=1.006 | M=86368278.71 | N=18027.19238
+r127: A=186 | B=Millbury | C=1583 | D=87 | E=0.05495893872 | F=2 | G=0.001263423879 | H=612 | I=0.3847 | J=7 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=23480532.76 | N=14832.93289
+r128: A=187 | B=Millis | C=1081 | D=24 | E=0.02220166512 | F=0 | G=0 | H=242 | I=0.2189 | J=4 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.034 | M=14821764.16 | N=13711.16018
+r129: A=189 | B=Milton | C=4355 | D=136 | E=0.03122847302 | F=0 | G=0 | H=687 | I=0.1587 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.042 | M=58361210.54 | N=13400.96683
+r130: A=191 | B=Monson | C=774 | D=12 | E=0.01550387597 | F=1 | G=0.001291989664 | H=351 | I=0.4404 | J=8 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=11784464.36 | N=15205.76046
+r131: A=196 | B=Nahant | C=245 | D=1 | E=0.004081632653 | F=1 | G=0.004081632653 | H=33 | I=0.2075 | J=4 | K=Lynn-Saugus-Marblehead MA NECTA Division | L=1 | M=3159072.39 | N=12894.17302
+r132: A=197 | B=Nantucket | C=1701 | D=358 | E=0.2104644327 | F=0 | G=0 | H=747 | I=0.4403 | J=8 | K=Nantucket County/town MA | L=1 | M=27110453.82 | N=15937.95051
+r133: A=198 | B=Natick | C=5287 | D=274 | E=0.0518252317 | F=8 | G=0.001513145451 | H=877 | I=0.1672 | J=3 | K=Framingham MA NECTA Division | L=1.014 | M=70521736.72 | N=13338.70564
+r134: A=199 | B=Needham | C=5523 | D=144 | E=0.02607278653 | F=0 | G=0 | H=492 | I=0.0901 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.083 | M=74618544.11 | N=13510.50953
+r135: A=201 | B=New Bedford | C=14156 | D=3528 | E=0.2492229443 | F=70 | G=0.004944899689 | H=11743 | I=0.8487 | J=12 | K=New Bedford MA Metropolitan NECTA | L=1 | M=295054094.8 | N=20843.04145
+r136: A=204 | B=Newburyport | C=2037 | D=61 | E=0.02994599902 | F=6 | G=0.0029455081 | H=321 | I=0.1489 | J=3 | K=Haverhill-Newburyport-Amesbury Town MA-NH NECTA Division | L=1 | M=26732481.83 | N=13123.45696
+r137: A=207 | B=Newton | C=11630 | D=768 | E=0.0660361135 | F=514 | G=0.04419604471 | H=1855 | I=0.1606 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.057 | M=163854442.6 | N=14088.94605
+r138: A=208 | B=Norfolk | C=1029 | D=45 | E=0.04373177843 | F=0 | G=0 | H=94 | I=0.0903 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.047 | M=13116177.87 | N=12746.52855
+r139: A=209 | B=North Adams | C=1254 | D=14 | E=0.01116427432 | F=1 | G=0.0007974481659 | H=874 | I=0.7454 | J=11 | K=North Adams MA-VT Micropolitan NECTA | L=1 | M=22791831.23 | N=18175.30401
+r140: A=210 | B=Northampton | C=2602 | D=122 | E=0.04688700999 | F=1 | G=0.000384319754 | H=908 | I=0.3437 | J=6 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=37433634.75 | N=14386.4853
+r141: A=211 | B=North Andover | C=4433 | D=209 | E=0.04714640199 | F=39 | G=0.008797653959 | H=1148 | I=0.264 | J=5 | K=Lawrence-Methuen Town-Salem MA-NH NECTA Division | L=1 | M=61037819.24 | N=13768.96441
+r142: A=212 | B=North Attleborough | C=3838 | D=147 | E=0.03830119854 | F=0 | G=0 | H=1121 | I=0.2913 | J=5 | K=Providence-Warwick RI-MA Metropolitan NECTA | L=1 | M=52893827.05 | N=13781.61205
+r143: A=213 | B=Northborough | C=1587 | D=92 | E=0.05797101449 | F=1 | G=0.0006301197227 | H=339 | I=0.2162 | J=4 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=20570416.46 | N=12961.82512
+r144: A=214 | B=Northbridge | C=1900 | D=91 | E=0.04789473684 | F=11 | G=0.005789473684 | H=777 | I=0.4331 | J=8 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=28797160.49 | N=15156.40026
+r145: A=215 | B=North Brookfield | C=551 | D=15 | E=0.02722323049 | F=0 | G=0 | H=217 | I=0.5398 | J=9 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=8296193.11 | N=15056.61181
+r146: A=217 | B=North Reading | C=2262 | D=31 | E=0.01370468612 | F=7 | G=0.003094606543 | H=276 | I=0.1241 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.075 | M=30731201.13 | N=13585.85373
+r147: A=218 | B=Norton | C=2143 | D=57 | E=0.02659822678 | F=48 | G=0.02239850677 | H=680 | I=0.2895 | J=5 | K=Taunton-Middleborough-Norton MA NECTA Division | L=1 | M=30090005.92 | N=14041.06669
+r148: A=219 | B=Norwell | C=2115 | D=11 | E=0.005200945626 | F=1 | G=0.0004728132388 | H=140 | I=0.0665 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.06 | M=27721329.64 | N=13107.01165
+r149: A=220 | B=Norwood | C=3637 | D=594 | E=0.1633214188 | F=0 | G=0 | H=1642 | I=0.46 | J=8 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.057 | M=59825304.49 | N=16449.08015
+r150: A=221 | B=Oak Bluffs | C=390 | D=88 | E=0.2256410256 | F=0 | G=0 | H=174 | I=0.4259 | J=8 | K=Vineyard Haven MA Micropolitan NECTA | L=1 | M=6005152.34 | N=15397.82651
+r151: A=223 | B=Orange | C=511 | D=13 | E=0.02544031311 | F=0 | G=0 | H=352 | I=0.745 | J=11 | K=Athol MA Micropolitan NECTA | L=1 | M=9107782.01 | N=17823.44816
+r152: A=224 | B=Orleans | C=150 | D=6 | E=0.04 | F=0 | G=0 | H=68 | I=0.4564 | J=8 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=2277162.91 | N=15181.08607
+r153: A=226 | B=Oxford | C=1523 | D=79 | E=0.05187130663 | F=1 | G=0.0006565988181 | H=730 | I=0.4998 | J=9 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=24166880.36 | N=15867.94508
+r154: A=227 | B=Palmer | C=1219 | D=55 | E=0.04511894996 | F=0 | G=0 | H=676 | I=0.6176 | J=10 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=20132069.31 | N=16515.23323
+r155: A=229 | B=Peabody | C=5850 | D=1031 | E=0.1762393162 | F=422 | G=0.07213675214 | H=3008 | I=0.5197 | J=9 | K=Peabody-Salem-Beverly MA NECTA Division | L=1 | M=98600551.81 | N=16854.79518
+r156: A=230 | B=Pelham | C=65 | D=2 | E=0.03076923077 | F=0 | G=0 | H=38 | I=0.2923 | J=5 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=994542.49 | N=15300.65369
+r157: A=231 | B=Pembroke | C=2437 | D=33 | E=0.01354123923 | F=28 | G=0.01148953632 | H=494 | I=0.2076 | J=4 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.039 | M=33498160.49 | N=13745.65469
+r158: A=234 | B=Petersham | C=100 | D=5 | E=0.05 | F=0 | G=0 | H=53 | I=0.3732 | J=7 | K=Athol MA Micropolitan NECTA | L=1 | M=1523839.14 | N=15238.3914
+r159: A=236 | B=Pittsfield | C=5576 | D=555 | E=0.09953371593 | F=631 | G=0.1131635581 | H=3511 | I=0.7097 | J=11 | K=Pittsfield MA Metropolitan NECTA | L=1 | M=104024895.3 | N=18655.8277
+r160: A=238 | B=Plainville | C=650 | D=67 | E=0.1030769231 | F=0 | G=0 | H=241 | I=0.366 | J=7 | K=Providence-Warwick RI-MA Metropolitan NECTA | L=1 | M=9318021.79 | N=14335.41814
+r161: A=239 | B=Plymouth | C=7381 | D=419 | E=0.05676737569 | F=722 | G=0.09781872375 | H=2614 | I=0.3616 | J=7 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.035 | M=115252249.9 | N=15614.72021
+r162: A=240 | B=Plympton | C=258 | D=8 | E=0.03100775194 | F=1 | G=0.003875968992 | H=65 | I=0.259 | J=5 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.054 | M=3562008.988 | N=13806.23639
+r163: A=242 | B=Provincetown | C=94 | D=15 | E=0.1595744681 | F=0 | G=0 | H=68 | I=0.4875 | J=9 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=1658443.61 | N=17643.01713
+r164: A=243 | B=Quincy | C=9851 | D=1705 | E=0.1730788752 | F=1359 | G=0.1379555375 | H=5149 | I=0.5323 | J=9 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.048 | M=177359599.8 | N=18004.2229
+r165: A=244 | B=Randolph | C=3265 | D=647 | E=0.1981623277 | F=1 | G=0.0003062787136 | H=2107 | I=0.6779 | J=10 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.039 | M=60202189.73 | N=18438.64923
+r166: A=246 | B=Reading | C=3663 | D=83 | E=0.02265902266 | F=9 | G=0.002457002457 | H=495 | I=0.1346 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.037 | M=48771409.24 | N=13314.60804
+r167: A=248 | B=Revere | C=7962 | D=2723 | E=0.3419994976 | F=6 | G=0.0007535795026 | H=5725 | I=0.737 | J=11 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.029 | M=159415532.2 | N=20022.04624
+r168: A=249 | B=Richmond | C=123 | D=2 | E=0.0162601626 | F=5 | G=0.0406504065 | H=46 | I=0.3067 | J=6 | K=Pittsfield MA Metropolitan NECTA | L=1 | M=1789484.88 | N=14548.65756
+r169: A=250 | B=Rochester | C=473 | D=5 | E=0.01057082452 | F=8 | G=0.01691331924 | H=104 | I=0.2246 | J=4 | K=Taunton-Middleborough-Norton MA NECTA Division | L=1 | M=6154033.37 | N=13010.64137
+r170: A=251 | B=Rockland | C=2203 | D=274 | E=0.1243758511 | F=11 | G=0.004993191103 | H=1155 | I=0.5209 | J=9 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.059 | M=37854417.12 | N=17183.12171
+r171: A=252 | B=Rockport | C=520 | D=6 | E=0.01153846154 | F=0 | G=0 | H=188 | I=0.3035 | J=6 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.03 | M=7625722.318 | N=14664.85061
+r172: A=253 | B=Rowe | C=41 | D=0 | E=0 | F=6 | G=0.1463414634 | H=28 | I=0.5385 | J=9 | K=Buckland MA LMA | L=1 | M=704404.78 | N=17180.60439
+r173: A=258 | B=Salem | C=4278 | D=747 | E=0.1746143058 | F=602 | G=0.1407199626 | H=2737 | I=0.6482 | J=10 | K=Peabody-Salem-Beverly MA NECTA Division | L=1 | M=79288061.76 | N=18533.90878
+r174: A=261 | B=Sandwich | C=2162 | D=24 | E=0.01110083256 | F=2 | G=0.0009250693802 | H=620 | I=0.2788 | J=5 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=29672861.21 | N=13724.72766
+r175: A=262 | B=Saugus | C=3018 | D=437 | E=0.1447978794 | F=25 | G=0.008283631544 | H=1585 | I=0.541 | J=10 | K=Lynn-Saugus-Marblehead MA NECTA Division | L=1 | M=50782365.64 | N=16826.49624
+r176: A=263 | B=Savoy | C=36 | D=0 | E=0 | F=1 | G=0.02777777778 | H=24 | I=0.6 | J=10 | K=Pittsfield MA Metropolitan NECTA | L=1 | M=599224.79 | N=16645.13306
+r177: A=264 | B=Scituate | C=2716 | D=8 | E=0.0029455081 | F=1 | G=0.0003681885125 | H=348 | I=0.1282 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.038 | M=35753574.68 | N=13164.05548
+r178: A=265 | B=Seekonk | C=2040 | D=74 | E=0.0362745098 | F=0 | G=0 | H=446 | I=0.2221 | J=4 | K=Providence-Warwick RI-MA Metropolitan NECTA | L=1 | M=27170412.23 | N=13318.82952
+r179: A=266 | B=Sharon | C=3420 | D=140 | E=0.04093567251 | F=0 | G=0 | H=493 | I=0.1476 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.041 | M=46223465.28 | N=13515.63312
+r180: A=269 | B=Sherborn | C=398 | D=12 | E=0.03015075377 | F=2 | G=0.005025125628 | H=27 | I=0.0691 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.042 | M=5048450.201 | N=12684.54824
+r181: A=271 | B=Shrewsbury | C=5945 | D=355 | E=0.05971404542 | F=22 | G=0.00370058873 | H=1265 | I=0.2151 | J=4 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=80350322.88 | N=13515.6136
+r182: A=272 | B=Shutesbury | C=106 | D=3 | E=0.02830188679 | F=0 | G=0 | H=41 | I=0.3445 | J=6 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=1485214.67 | N=14011.45915
+r183: A=273 | B=Somerset | C=1606 | D=39 | E=0.02428393524 | F=0 | G=0 | H=547 | I=0.3437 | J=6 | K=Providence-Warwick RI-MA Metropolitan NECTA | L=1 | M=22010520.12 | N=13705.18065
+r184: A=274 | B=Somerville | C=5155 | D=1250 | E=0.2424830262 | F=880 | G=0.1707080504 | H=2730 | I=0.5378 | J=9 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.054 | M=95463549.59 | N=18518.63232
+r185: A=275 | B=Southampton | C=476 | D=10 | E=0.02100840336 | F=52 | G=0.1092436975 | H=90 | I=0.1921 | J=4 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=6438163.62 | N=13525.55382
+r186: A=276 | B=Southborough | C=1218 | D=89 | E=0.07307060755 | F=0 | G=0 | H=119 | I=0.0947 | J=2 | K=Framingham MA NECTA Division | L=1.028 | M=15401749.17 | N=12645.11426
+r187: A=277 | B=Southbridge | C=2242 | D=378 | E=0.1685994648 | F=0 | G=0 | H=1677 | I=0.8513 | J=12 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=44392355.59 | N=19800.33702
+r188: A=278 | B=South Hadley | C=1798 | D=84 | E=0.0467185762 | F=53 | G=0.02947719689 | H=655 | I=0.3794 | J=7 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=26607493.2 | N=14798.38331
+r189: A=281 | B=Springfield | C=28380 | D=4752 | E=0.1674418605 | F=1682 | G=0.0592670895 | H=24015 | I=0.8741 | J=12 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=600170350.4 | N=21147.65153
+r190: A=284 | B=Stoneham | C=2511 | D=140 | E=0.05575467941 | F=7 | G=0.002787733971 | H=642 | I=0.2588 | J=5 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.039 | M=35320286.73 | N=14066.22331
+r191: A=285 | B=Stoughton | C=3860 | D=548 | E=0.1419689119 | F=0 | G=0 | H=1966 | I=0.5166 | J=9 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.043 | M=65412011.17 | N=16946.11688
+r192: A=287 | B=Sturbridge | C=827 | D=33 | E=0.03990326481 | F=1 | G=0.001209189843 | H=215 | I=0.2579 | J=5 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=10928183.49 | N=13214.24848
+r193: A=288 | B=Sudbury | C=2492 | D=71 | E=0.02849117175 | F=5 | G=0.002006420546 | H=247 | I=0.0988 | J=2 | K=Framingham MA NECTA Division | L=1.006 | M=30743352.29 | N=12336.81873
+r194: A=289 | B=Sunderland | C=142 | D=11 | E=0.07746478873 | F=1 | G=0.007042253521 | H=67 | I=0.4123 | J=7 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=2093428.05 | N=14742.45106
+r195: A=290 | B=Sutton | C=1280 | D=26 | E=0.0203125 | F=16 | G=0.0125 | H=256 | I=0.2016 | J=4 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=17087859.71 | N=13349.8904
+r196: A=291 | B=Swampscott | C=2055 | D=109 | E=0.05304136253 | F=7 | G=0.003406326034 | H=531 | I=0.2506 | J=5 | K=Lynn-Saugus-Marblehead MA NECTA Division | L=1 | M=28287967.39 | N=13765.43425
+r197: A=292 | B=Swansea | C=1999 | D=19 | E=0.009504752376 | F=0 | G=0 | H=604 | I=0.3069 | J=6 | K=Providence-Warwick RI-MA Metropolitan NECTA | L=1 | M=27821964.43 | N=13917.94119
+r198: A=293 | B=Taunton | C=8457 | D=926 | E=0.1094950928 | F=908 | G=0.1073666785 | H=5409 | I=0.6534 | J=10 | K=Taunton-Middleborough-Norton MA NECTA Division | L=1 | M=153498975.2 | N=18150.52325
+r199: A=295 | B=Tewksbury | C=3274 | D=143 | E=0.04367745877 | F=6 | G=0.001832620648 | H=832 | I=0.2602 | J=5 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=44323386.89 | N=13537.99233
+r200: A=296 | B=Tisbury | C=393 | D=75 | E=0.1908396947 | F=0 | G=0 | H=177 | I=0.5175 | J=9 | K=Vineyard Haven MA Micropolitan NECTA | L=1 | M=6110458.17 | N=15548.23962
+r201: A=298 | B=Topsfield | C=552 | D=0 | E=0 | F=0 | G=0 | H=42 | I=0.0738 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.046 | M=6879714.205 | N=12463.25037
+r202: A=300 | B=Truro | C=155 | D=2 | E=0.01290322581 | F=0 | G=0 | H=37 | I=0.5286 | J=9 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=2145078.72 | N=13839.21755
+r203: A=301 | B=Tyngsborough | C=1567 | D=127 | E=0.08104658583 | F=0 | G=0 | H=457 | I=0.291 | J=5 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=21820276.79 | N=13924.87351
+r204: A=304 | B=Uxbridge | C=1604 | D=48 | E=0.02992518703 | F=15 | G=0.009351620948 | H=527 | I=0.3335 | J=6 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=22882209.76 | N=14265.71681
+r205: A=305 | B=Wakefield | C=3397 | D=130 | E=0.03826906094 | F=10 | G=0.002943773918 | H=648 | I=0.1913 | J=4 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.057 | M=46900988.45 | N=13806.59065
+r206: A=306 | B=Wales | C=104 | D=0 | E=0 | F=3 | G=0.02884615385 | H=56 | I=0.6022 | J=10 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=1672912.01 | N=16085.6924
+r207: A=307 | B=Walpole | C=3589 | D=132 | E=0.03677904709 | F=0 | G=0 | H=614 | I=0.1728 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.045 | M=48588432.38 | N=13538.15335
+r208: A=308 | B=Waltham | C=5815 | D=1463 | E=0.2515907137 | F=694 | G=0.1193465176 | H=3144 | I=0.5487 | J=10 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.09 | M=111848740.7 | N=19234.52119
+r209: A=309 | B=Ware | C=1213 | D=16 | E=0.01319043693 | F=3 | G=0.002473206925 | H=741 | I=0.7061 | J=11 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=21252179.18 | N=17520.34557
+r210: A=310 | B=Wareham | C=2220 | D=28 | E=0.01261261261 | F=99 | G=0.04459459459 | H=1393 | I=0.6911 | J=10 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=38595665.05 | N=17385.43471
+r211: A=312 | B=Warwick | C=46 | D=0 | E=0 | F=0 | G=0 | H=10 | I=0.339 | J=6 | K=Athol MA Micropolitan NECTA | L=1 | M=594996.95 | N=12934.7163
+r212: A=314 | B=Watertown | C=2825 | D=479 | E=0.1695575221 | F=33 | G=0.01168141593 | H=1117 | I=0.4054 | J=7 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.068 | M=45294898.8 | N=16033.59249
+r213: A=315 | B=Wayland | C=2700 | D=70 | E=0.02592592593 | F=1 | G=0.0003703703704 | H=265 | I=0.0991 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.039 | M=35459917.69 | N=13133.30285
+r214: A=316 | B=Webster | C=1916 | D=289 | E=0.1508350731 | F=27 | G=0.01409185804 | H=1304 | I=0.7606 | J=11 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=35685383.88 | N=18624.93939
+r215: A=317 | B=Wellesley | C=3982 | D=102 | E=0.02561526871 | F=0 | G=0 | H=389 | I=0.0986 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.065 | M=53406327.74 | N=13411.93565
+r216: A=318 | B=Wellfleet | C=95 | D=2 | E=0.02105263158 | F=0 | G=0 | H=32 | I=0.4103 | J=7 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=1341102.37 | N=14116.86705
+r217: A=321 | B=Westborough | C=3770 | D=429 | E=0.1137931034 | F=0 | G=0 | H=763 | I=0.2022 | J=4 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=51329832.73 | N=13615.34025
+r218: A=322 | B=West Boylston | C=839 | D=53 | E=0.063170441 | F=29 | G=0.03456495828 | H=305 | I=0.3353 | J=6 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=12268268.47 | N=14622.48924
+r219: A=323 | B=West Bridgewater | C=1141 | D=47 | E=0.0411919369 | F=6 | G=0.005258545136 | H=380 | I=0.2824 | J=5 | K=Brockton-Bridgewater-Easton MA NECTA Division | L=1 | M=16002951.56 | N=14025.37385
+r220: A=325 | B=Westfield | C=4730 | D=413 | E=0.08731501057 | F=531 | G=0.1122621564 | H=2546 | I=0.5377 | J=9 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=80715329.11 | N=17064.55161
+r221: A=326 | B=Westford | C=4511 | D=162 | E=0.03591221459 | F=0 | G=0 | H=485 | I=0.1071 | J=2 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1.002 | M=58121126.02 | N=12884.3108
+r222: A=327 | B=Westhampton | C=91 | D=0 | E=0 | F=14 | G=0.1538461538 | H=24 | I=0.2667 | J=5 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=1313472.22 | N=14433.76066
+r223: A=330 | B=Weston | C=2045 | D=64 | E=0.03129584352 | F=0 | G=0 | H=184 | I=0.0901 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.069 | M=27475067.22 | N=13435.2407
+r224: A=331 | B=Westport | C=1557 | D=30 | E=0.01926782274 | F=0 | G=0 | H=607 | I=0.4032 | J=7 | K=Providence-Warwick RI-MA Metropolitan NECTA | L=1 | M=22861328.35 | N=14682.93407
+r225: A=332 | B=West Springfield | C=4111 | D=636 | E=0.154706884 | F=122 | G=0.02967647774 | H=2518 | I=0.6278 | J=10 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=72601734.33 | N=17660.35863
+r226: A=335 | B=Westwood | C=2844 | D=32 | E=0.01125175809 | F=1 | G=0.0003516174402 | H=251 | I=0.089 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.052 | M=37402634.29 | N=13151.41853
+r227: A=336 | B=Weymouth | C=5832 | D=502 | E=0.08607681756 | F=471 | G=0.08076131687 | H=2544 | I=0.4399 | J=8 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.041 | M=95705608.24 | N=16410.42665
+r228: A=337 | B=Whately | C=92 | D=1 | E=0.01086956522 | F=0 | G=0 | H=29 | I=0.2292 | J=4 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=1207816.86 | N=13128.44413
+r229: A=340 | B=Williamsburg | C=119 | D=1 | E=0.008403361345 | F=16 | G=0.1344537815 | H=43 | I=0.3874 | J=7 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=1785677.7 | N=15005.69496
+r230: A=342 | B=Wilmington | C=2778 | D=57 | E=0.02051835853 | F=6 | G=0.002159827214 | H=471 | I=0.1733 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.068 | M=37975001.81 | N=13669.90706
+r231: A=343 | B=Winchendon | C=1286 | D=27 | E=0.02099533437 | F=2 | G=0.001555209953 | H=714 | I=0.6214 | J=10 | K=Leominster-Gardner MA Metropolitan NECTA | L=1 | M=21245551.26 | N=16520.64639
+r232: A=344 | B=Winchester | C=4398 | D=160 | E=0.03638017281 | F=2 | G=0.0004547521601 | H=403 | I=0.0925 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.049 | M=58362713.36 | N=13270.28498
+r233: A=346 | B=Winthrop | C=1996 | D=238 | E=0.119238477 | F=3 | G=0.001503006012 | H=858 | I=0.4356 | J=8 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.031 | M=31680910.48 | N=15872.19964
+r234: A=347 | B=Woburn | C=4600 | D=696 | E=0.1513043478 | F=15 | G=0.003260869565 | H=2072 | I=0.4623 | J=8 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.056 | M=75539782.35 | N=16421.69182
+r235: A=348 | B=Worcester | C=27173 | D=8442 | E=0.3106760387 | F=2132 | G=0.07846023626 | H=20379 | I=0.772 | J=11 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=547442458.8 | N=20146.55941
+r236: A=349 | B=Worthington | C=122 | D=0 | E=0 | F=12 | G=0.09836065574 | H=30 | I=0.4196 | J=7 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=1728156.65 | N=14165.21844
+r237: A=350 | B=Wrentham | C=934 | D=27 | E=0.02890792291 | F=0 | G=0 | H=167 | I=0.1732 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.032 | M=12166663.34 | N=13026.40615
+r238: A=406 | B=Northampton Smith | C=139 | D=14 | E=0.1007194245 | F=139 | G=1 | H=259 | I=0.4412 | J=8 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=4432463.11 | N=31888.22381
+r239: A=600 | B=Acton Boxborough | C=4948 | D=378 | E=0.07639450283 | F=0 | G=0 | H=732 | I=0.1492 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.053 | M=67984250.27 | N=13739.74338
+r240: A=603 | B=Hoosac Valley | C=1145 | D=15 | E=0.01310043668 | F=0 | G=0 | H=660 | I=0.6414 | J=10 | K=Pittsfield MA Metropolitan NECTA | L=1 | M=19020586.49 | N=16611.86593
+r241: A=605 | B=Amherst Pelham | C=1249 | D=76 | E=0.06084867894 | F=26 | G=0.02081665332 | H=436 | I=0.3441 | J=6 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=18849215.56 | N=15091.4456
+r242: A=610 | B=Ashburnham Westminster | C=2225 | D=53 | E=0.02382022472 | F=1 | G=0.0004494382022 | H=659 | I=0.2956 | J=5 | K=Leominster-Gardner MA Metropolitan NECTA | L=1 | M=30580474.56 | N=13744.03351
+r243: A=615 | B=Athol Royalston | C=1789 | D=70 | E=0.03912800447 | F=0 | G=0 | H=1084 | I=0.6893 | J=10 | K=Athol MA Micropolitan NECTA | L=1 | M=30499121.05 | N=17048.13921
+r244: A=616 | B=Ayer Shirley | C=1759 | D=127 | E=0.0722001137 | F=0 | G=0 | H=644 | I=0.3674 | J=7 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=25842986.01 | N=14691.86243
+r245: A=618 | B=Berkshire Hills | C=906 | D=97 | E=0.1070640177 | F=28 | G=0.03090507726 | H=532 | I=0.4823 | J=9 | K=Great Barrington MA LMA | L=1 | M=15467725.13 | N=17072.54429
+r246: A=620 | B=Berlin Boylston | C=1056 | D=38 | E=0.03598484848 | F=0 | G=0 | H=215 | I=0.1955 | J=4 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=14031141.92 | N=13287.06621
+r247: A=622 | B=Blackstone Millville | C=1612 | D=70 | E=0.04342431762 | F=0 | G=0 | H=641 | I=0.4187 | J=7 | K=Providence-Warwick RI-MA Metropolitan NECTA | L=1 | M=23905844.13 | N=14829.92812
+r248: A=625 | B=Bridgewater Raynham | C=5748 | D=286 | E=0.04975643702 | F=0 | G=0 | H=1839 | I=0.3256 | J=6 | K=Taunton-Middleborough-Norton MA NECTA Division | L=1 | M=81321444.99 | N=14147.78097
+r249: A=632 | B=Chesterfield Goshen | C=104 | D=0 | E=0 | F=0 | G=0 | H=45 | I=0.3846 | J=7 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=1502410.17 | N=14446.25163
+r250: A=635 | B=Central Berkshire | C=1492 | D=17 | E=0.01139410188 | F=0 | G=0 | H=714 | I=0.4667 | J=8 | K=Pittsfield MA Metropolitan NECTA | L=1 | M=23071177.27 | N=15463.25554
+r251: A=640 | B=Concord Carlisle | C=1232 | D=10 | E=0.008116883117 | F=0 | G=0 | H=123 | I=0.1032 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.058 | M=17837825.06 | N=14478.75411
+r252: A=645 | B=Dennis Yarmouth | C=3324 | D=542 | E=0.1630565584 | F=0 | G=0 | H=1922 | I=0.6149 | J=10 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=57336713.65 | N=17249.31217
+r253: A=650 | B=Dighton Rehoboth | C=2579 | D=16 | E=0.006203955021 | F=232 | G=0.08995734781 | H=584 | I=0.2335 | J=4 | K=Taunton-Middleborough-Norton MA NECTA Division | L=1 | M=35471876.1 | N=13754.12024
+r254: A=655 | B=Dover Sherborn | C=1123 | D=6 | E=0.005342831701 | F=0 | G=0 | H=97 | I=0.0897 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.057 | M=15210777.81 | N=13544.77098
+r255: A=658 | B=Dudley Charlton | C=3299 | D=109 | E=0.03304031525 | F=0 | G=0 | H=1337 | I=0.3911 | J=7 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=48781145.31 | N=14786.64605
+r256: A=660 | B=Nauset | C=1150 | D=23 | E=0.02 | F=0 | G=0 | H=489 | I=0.3716 | J=7 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=17601486.19 | N=15305.64017
+r257: A=662 | B=Farmington River | C=221 | D=2 | E=0.009049773756 | F=13 | G=0.05882352941 | H=71 | I=0.5844 | J=10 | K=Great Barrington MA LMA | L=1 | M=3326329.12 | N=15051.26299
+r258: A=665 | B=Freetown Lakeville | C=2620 | D=33 | E=0.01259541985 | F=0 | G=0 | H=643 | I=0.2478 | J=5 | K=Taunton-Middleborough-Norton MA NECTA Division | L=1 | M=35189823.38 | N=13431.2303
+r259: A=670 | B=Frontier | C=472 | D=5 | E=0.01059322034 | F=0 | G=0 | H=160 | I=0.2653 | J=5 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=6828929.82 | N=14468.07165
+r260: A=672 | B=Gateway | C=746 | D=12 | E=0.01608579088 | F=37 | G=0.04959785523 | H=361 | I=0.5286 | J=9 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=11870404.56 | N=15912.07046
+r261: A=673 | B=Groton Dunstable | C=2236 | D=45 | E=0.02012522361 | F=0 | G=0 | H=263 | I=0.1179 | J=2 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=28651580.75 | N=12813.76599
+r262: A=674 | B=Gill Montague | C=916 | D=53 | E=0.05786026201 | F=0 | G=0 | H=543 | I=0.6074 | J=10 | K=Greenfield Town MA Micropolitan NECTA | L=1 | M=15531170.66 | N=16955.42648
+r263: A=675 | B=Hamilton Wenham | C=1654 | D=12 | E=0.007255139057 | F=0 | G=0 | H=165 | I=0.0998 | J=2 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.041 | M=21512127.05 | N=13006.12276
+r264: A=680 | B=Hampden Wilbraham | C=2757 | D=40 | E=0.01450852376 | F=64 | G=0.02321363801 | H=751 | I=0.2626 | J=5 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=38161301.59 | N=13841.60377
+r265: A=683 | B=Hampshire | C=580 | D=10 | E=0.01724137931 | F=0 | G=0 | H=175 | I=0.2401 | J=5 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=8287100.84 | N=14288.1049
+r266: A=685 | B=Hawlemont | C=85 | D=0 | E=0 | F=0 | G=0 | H=38 | I=0.5758 | J=10 | K=Buckland MA LMA | L=1 | M=1294415.12 | N=15228.41318
+r267: A=690 | B=King Philip | C=1933 | D=32 | E=0.01655457838 | F=0 | G=0 | H=370 | I=0.1989 | J=4 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.032 | M=27019358.24 | N=13977.94011
+r268: A=695 | B=Lincoln Sudbury | C=1497 | D=3 | E=0.002004008016 | F=0 | G=0 | H=165 | I=0.114 | J=2 | K=Framingham MA NECTA Division | L=1.006 | M=20881710.07 | N=13949.03812
+r269: A=698 | B=Manchester Essex | C=1108 | D=7 | E=0.006317689531 | F=0 | G=0 | H=181 | I=0.1546 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.042 | M=14962591.46 | N=13504.14392
+r270: A=700 | B=Marthas Vineyard | C=791 | D=98 | E=0.1238938053 | F=328 | G=0.414664981 | H=343 | I=0.4403 | J=8 | K=Vineyard Haven MA Micropolitan NECTA | L=1 | M=15074658.8 | N=19057.72288
+r271: A=705 | B=Masconomet | C=1513 | D=3 | E=0.001982815598 | F=0 | G=0 | H=183 | I=0.1236 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.046 | M=20779055.2 | N=13733.67826
+r272: A=710 | B=Mendon Upton | C=1926 | D=74 | E=0.03842159917 | F=0 | G=0 | H=351 | I=0.1701 | J=3 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=25324619.46 | N=13148.81592
+r273: A=712 | B=Monomoy | C=1611 | D=84 | E=0.052141527 | F=0 | G=0 | H=769 | I=0.4411 | J=8 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=25246167.83 | N=15671.11597
+r274: A=715 | B=Mount Greylock | C=1074 | D=35 | E=0.03258845438 | F=0 | G=0 | H=326 | I=0.282 | J=5 | K=North Adams MA-VT Micropolitan NECTA | L=1 | M=14836487.64 | N=13814.2343
+r275: A=717 | B=Mohawk Trail | C=750 | D=4 | E=0.005333333333 | F=0 | G=0 | H=399 | I=0.5063 | J=9 | K=Buckland MA LMA | L=1 | M=11931880.62 | N=15909.17416
+r276: A=720 | B=Narragansett | C=1347 | D=25 | E=0.01855976244 | F=10 | G=0.007423904974 | H=596 | I=0.4231 | J=8 | K=Leominster-Gardner MA Metropolitan NECTA | L=1 | M=20521967.34 | N=15235.31354
+r277: A=725 | B=Nashoba | C=3005 | D=93 | E=0.0309484193 | F=0 | G=0 | H=442 | I=0.1481 | J=3 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.04 | M=40212644.9 | N=13381.91178
+r278: A=728 | B=New Salem Wendell | C=98 | D=1 | E=0.01020408163 | F=0 | G=0 | H=57 | I=0.4578 | J=8 | K=Athol MA Micropolitan NECTA | L=1 | M=1547562.41 | N=15791.45316
+r279: A=730 | B=Northboro Southboro | C=1228 | D=11 | E=0.008957654723 | F=0 | G=0 | H=176 | I=0.1465 | J=3 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=17307312.65 | N=14093.90281
+r280: A=735 | B=North Middlesex | C=2993 | D=103 | E=0.03441363181 | F=0 | G=0 | H=931 | I=0.3189 | J=6 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=42024593.63 | N=14040.96012
+r281: A=740 | B=Old Rochester | C=958 | D=2 | E=0.002087682672 | F=78 | G=0.08141962422 | H=290 | I=0.2736 | J=5 | K=New Bedford MA Metropolitan NECTA | L=1 | M=14030213.4 | N=14645.3167
+r282: A=745 | B=Pentucket | C=2278 | D=24 | E=0.01053555751 | F=0 | G=0 | H=409 | I=0.1836 | J=4 | K=Haverhill-Newburyport-Amesbury Town MA-NH NECTA Division | L=1 | M=29838475.97 | N=13098.54081
+r283: A=750 | B=Pioneer | C=533 | D=2 | E=0.003752345216 | F=0 | G=0 | H=205 | I=0.3667 | J=7 | K=Greenfield Town MA Micropolitan NECTA | L=1 | M=7711982.56 | N=14469.01043
+r284: A=753 | B=Quabbin | C=1882 | D=10 | E=0.005313496281 | F=0 | G=0 | H=804 | I=0.3898 | J=7 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=27830416.49 | N=14787.68145
+r285: A=755 | B=Ralph C Mahar | C=548 | D=8 | E=0.01459854015 | F=0 | G=0 | H=337 | I=0.6358 | J=10 | K=Athol MA Micropolitan NECTA | L=1 | M=9593235.67 | N=17505.90451
+r286: A=760 | B=Silver Lake | C=1732 | D=48 | E=0.02771362587 | F=342 | G=0.1974595843 | H=473 | I=0.2775 | J=5 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.034 | M=27216762.71 | N=15714.06623
+r287: A=763 | B=Somerset Berkley | C=896 | D=14 | E=0.015625 | F=25 | G=0.02790178571 | H=285 | I=0.3167 | J=6 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=13826082.76 | N=15430.89594
+r288: A=765 | B=Southern Berkshire | C=626 | D=22 | E=0.03514376997 | F=10 | G=0.01597444089 | H=252 | I=0.4398 | J=8 | K=Great Barrington MA LMA | L=1 | M=9453533.74 | N=15101.4916
+r289: A=766 | B=Southwick Tolland Granville | C=1204 | D=46 | E=0.03820598007 | F=53 | G=0.04401993355 | H=485 | I=0.3795 | J=7 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=18134821.7 | N=15062.14427
+r290: A=767 | B=Spencer East Brookfield | C=1511 | D=64 | E=0.04235605559 | F=94 | G=0.06221045665 | H=780 | I=0.555 | J=10 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=25189505.22 | N=16670.7513
+r291: A=770 | B=Tantasqua | C=1516 | D=15 | E=0.009894459103 | F=404 | G=0.2664907652 | H=555 | I=0.3161 | J=6 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=24773777.03 | N=16341.54158
+r292: A=773 | B=Triton | C=2092 | D=40 | E=0.01912045889 | F=0 | G=0 | H=648 | I=0.3145 | J=6 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.035 | M=30165610.54 | N=14419.50791
+r293: A=774 | B=Upisland | C=378 | D=18 | E=0.04761904762 | F=0 | G=0 | H=136 | I=0.3192 | J=6 | K=Vineyard Haven MA Micropolitan NECTA | L=1 | M=5263775.71 | N=13925.33257
+r294: A=775 | B=Wachusett | C=6685 | D=140 | E=0.02094240838 | F=0 | G=0 | H=1221 | I=0.1869 | J=4 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=87973600.93 | N=13159.85055
+r295: A=778 | B=Quaboag | C=1029 | D=26 | E=0.02526724976 | F=36 | G=0.03498542274 | H=554 | I=0.5066 | J=9 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=16872431.54 | N=16396.92084
+r296: A=780 | B=Whitman Hanson | C=3449 | D=249 | E=0.07219483908 | F=0 | G=0 | H=1226 | I=0.353 | J=6 | K=Brockton-Bridgewater-Easton MA NECTA Division | L=1 | M=49842835.7 | N=14451.38756
+r297: A=801 | B=Assabet Valley | C=1083 | D=132 | E=0.1218836565 | F=1083 | G=1 | H=609 | I=0.5323 | J=9 | K=Framingham MA NECTA Division | L=1.026 | M=25966109.55 | N=23976.09377
+r298: A=805 | B=Blackstone Valley | C=1257 | D=15 | E=0.01193317422 | F=1257 | G=1 | H=285 | I=0.2293 | J=4 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=25246170.36 | N=20084.46329
+r299: A=806 | B=Blue Hills | C=910 | D=11 | E=0.01208791209 | F=910 | G=1 | H=382 | I=0.4198 | J=7 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.064 | M=20652850.59 | N=22695.4402
+r300: A=810 | B=Bristol Plymouth | C=1374 | D=11 | E=0.008005822416 | F=1374 | G=1 | H=436 | I=0.3266 | J=6 | K=Taunton-Middleborough-Norton MA NECTA Division | L=1 | M=28536806.65 | N=20769.14603
+r301: A=815 | B=Cape Cod | C=685 | D=21 | E=0.03065693431 | F=685 | G=1 | H=290 | I=0.4252 | J=8 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=15008925.1 | N=21910.83956
+r302: A=817 | B=Essex North Shore | C=1487 | D=41 | E=0.02757229321 | F=1487 | G=1 | H=533 | I=0.2913 | J=5 | K=Peabody-Salem-Beverly MA NECTA Division | L=1 | M=31042516.4 | N=20875.93571
+r303: A=818 | B=Franklin County | C=591 | D=0 | E=0 | F=591 | G=1 | H=304 | I=0.4887 | J=9 | K=Greenfield Town MA Micropolitan NECTA | L=1 | M=13399887.97 | N=22673.2453
+r304: A=821 | B=Greater Fall River | C=1480 | D=36 | E=0.02432432432 | F=1480 | G=1 | H=753 | I=0.5147 | J=9 | K=Providence-Warwick RI-MA Metropolitan NECTA | L=1 | M=33636941.95 | N=22727.66348
+r305: A=823 | B=Greater Lawrence | C=1840 | D=176 | E=0.09565217391 | F=1840 | G=1 | H=1324 | I=0.7207 | J=11 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.086 | M=50261020.52 | N=27315.77202
+r306: A=825 | B=Greater New Bedford | C=2163 | D=93 | E=0.04299583911 | F=2163 | G=1 | H=1259 | I=0.5853 | J=10 | K=New Bedford MA Metropolitan NECTA | L=1 | M=51145206.99 | N=23645.4956
+r307: A=828 | B=Greater Lowell | C=2363 | D=182 | E=0.07702073635 | F=2363 | G=1 | H=1252 | I=0.5411 | J=10 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=55200721.79 | N=23360.44088
+r308: A=829 | B=South Middlesex | C=894 | D=102 | E=0.1140939597 | F=894 | G=1 | H=529 | I=0.5904 | J=10 | K=Framingham MA NECTA Division | L=1.018 | M=21738499.53 | N=24315.995
+r309: A=830 | B=Minuteman | C=635 | D=7 | E=0.01102362205 | F=635 | G=1 | H=167 | I=0.2496 | J=5 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.083 | M=13776715.49 | N=21695.61494
+r310: A=832 | B=Montachusett | C=1488 | D=14 | E=0.009408602151 | F=1488 | G=1 | H=484 | I=0.3416 | J=6 | K=Leominster-Gardner MA Metropolitan NECTA | L=1 | M=30990414.46 | N=20826.89144
+r311: A=851 | B=Northern Berkshire | C=477 | D=3 | E=0.006289308176 | F=477 | G=1 | H=248 | I=0.5082 | J=9 | K=North Adams MA-VT Micropolitan NECTA | L=1 | M=10864145.6 | N=22775.98658
+r312: A=852 | B=Nashoba Valley | C=764 | D=6 | E=0.007853403141 | F=764 | G=1 | H=272 | I=0.3546 | J=6 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1.002 | M=16066337.76 | N=21029.23791
+r313: A=853 | B=Northeast Metropolitan | C=1381 | D=91 | E=0.06589427951 | F=1381 | G=1 | H=785 | I=0.5684 | J=10 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.057 | M=34145597.99 | N=24725.27009
+r314: A=855 | B=Old Colony | C=557 | D=1 | E=0.001795332136 | F=557 | G=1 | H=140 | I=0.2527 | J=5 | K=Taunton-Middleborough-Norton MA NECTA Division | L=1 | M=11281890.14 | N=20254.73993
+r315: A=860 | B=Pathfinder | C=637 | D=1 | E=0.001569858713 | F=637 | G=1 | H=309 | I=0.4682 | J=8 | K=Springfield MA-CT Metropolitan NECTA | L=1 | M=14168218.66 | N=22242.10151
+r316: A=871 | B=Shawsheen Valley | C=1282 | D=9 | E=0.007020280811 | F=1282 | G=1 | H=373 | I=0.291 | J=5 | K=Lowell-Billerica-Chelmsford MA-NH NECTA Division | L=1 | M=26234729.47 | N=20463.90754
+r317: A=872 | B=Southeastern | C=1702 | D=79 | E=0.0464159812 | F=1702 | G=1 | H=850 | I=0.5253 | J=9 | K=Brockton-Bridgewater-Easton MA NECTA Division | L=1 | M=38734574.69 | N=22758.2695
+r318: A=873 | B=South Shore | C=679 | D=12 | E=0.0176730486 | F=679 | G=1 | H=224 | I=0.327 | J=6 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.036 | M=14594489.38 | N=21494.09334
+r319: A=876 | B=Southern Worcester | C=1236 | D=24 | E=0.01941747573 | F=1236 | G=1 | H=433 | I=0.3645 | J=7 | K=Worcester MA-CT Metropolitan NECTA | L=1 | M=26179600.7 | N=21180.90672
+r320: A=878 | B=Tri County | C=993 | D=11 | E=0.0110775428 | F=993 | G=1 | H=304 | I=0.304 | J=6 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.05 | M=21387428.7 | N=21538.19607
+r321: A=879 | B=Upper Cape Cod | C=870 | D=2 | E=0.002298850575 | F=870 | G=1 | H=388 | I=0.463 | J=8 | K=Barnstable Town MA Metropolitan NECTA | L=1 | M=19100969.82 | N=21955.13772
+r322: A=885 | B=Whittier | C=1283 | D=29 | E=0.02260327358 | F=1283 | G=1 | H=566 | I=0.4405 | J=8 | K=Haverhill-Newburyport-Amesbury Town MA-NH NECTA Division | L=1 | M=28238744.48 | N=22009.93334
+r323: A=910 | B=Bristol County | C=527 | D=2 | E=0.003795066414 | F=527 | G=1 | H=205 | I=0.3249 | J=6 | K=Taunton-Middleborough-Norton MA NECTA Division | L=1 | M=11148673.8 | N=21154.97875
+r324: A=915 | B=Norfolk County | C=263 | D=2 | E=0.007604562738 | F=263 | G=1 | H=156 | I=0.2613 | J=5 | K=Boston-Cambridge-Newton MA NECTA Division | L=1.045 | M=5991943.756 | N=22783.05611
+r325: A=999 | B=State Total, All Districts* | C=905306 | D=125053 | E=0.1381334046 | F=58669 | G=0.0648057121 | H=419861 | I=0.4637779933 | J=#VALUE! | M=1.531483416e+10 | N=16916.73008
+r326: (blank)
+r327: A=*State total includes all districts.  Displayed list only includes operating districts.
+r328: (blank)
+r329: A=source: c70fy24
+
+### Sheet "Graphs_Targets": 31 rows x 18 columns (Excel rows 1..31, columns A..R)
+(whole sheet shown; Excel row numbers)
+r1: A=Massachusetts Department of Elementary and Secondary Education | R=Updated October 2025
+r2: A=Chapter 70 Trends in Aid and Local Contribution
+r3: A=Select a District
+r4: A=440
+r5: (blank)
+r6: A=0 | B=#N/A
+r7: (blank)
+r8: (blank)
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: (blank)
+r18: (blank)
+r19: (blank)
+r20: (blank)
+r21: (blank)
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: (blank)
+r26: K=#N/A
+r27: B=Select New District
+r28: B=View Aid Report
+r29: B=View Local Contribution Report
+r30: B=Go to Single District Trend Graphs
+r31: B=Go to Multi-District Comparison Tool
+
+### Sheet "Graphs_Trends": 9 rows x 19 columns (Excel rows 1..9, columns A..S)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Massachusetts Department of Elementary and Secondary Education
+r3: A=Chapter 70 Trends in Aid and Local Contribution | P=Updated October 2025
+r4: (blank)
+r5: A=0 | B=#N/A | S=Select New District
+r6: S=View Aid Report
+r7: A=#N/A | S=View Local Contribution Report
+r8: S=Go to Single District Trend Graphs
+r9: S=Go to Multi-District Comparison Tool
+
+### Sheet "Contribution": 36 rows x 22 columns (Excel rows 1..36, columns A..V)
+(whole sheet shown; Excel row numbers)
+r1: A=3
+r2: A=Massachusetts Department of Elementary and Secondary Education | V=Updated October 2025
+r3: A=Trends in Chapter 70 Target Effort and Required Contribution Calculations
+r4: A=0 | B=#N/A
+r5: C=FY07 | D=FY08 | E=FY09 | F=FY10 | G=FY11 | H=FY12 | I=FY13 | J=FY14 | K=FY15 | L=FY16 | M=FY17 | N=FY18 | O=FY19 | P=FY20 | Q=FY21 | R=FY22 | S=FY23 | T=FY24 | U=FY25 | V=FY26
+r6: (blank)
+r7: B=Equalized Valuation
+r8: B=Statewide Property Percentage | C=0.0034 | D=0.0029 | E=0.0031 | F=0.003 | G=0.003 | H=0.003148 | I=0.003221 | J=0.003557 | K=0.003624 | L=0.003808 | M=0.003792 | N=0.003538 | O=0.003676015467 | P=0.003455847976 | Q=0.003625549417 | R=0.003325837062 | S=0.003624 | T=0.003534 | U=0.003534 | V=0.003534
+r9: B=Local Effort from Property
+r10: (blank)
+r11: B=Income
+r12: B=Statewide Income Percentage | C=0.0163 | D=0.0158 | E=0.0156 | F=0.015 | G=0.0137 | H=0.014641 | I=0.016124 | J=0.015441 | K=0.015113 | L=0.01493 | M=0.014701 | N=0.014202 | O=0.01430572684 | P=0.01498093585 | Q=0.01433248352 | R=0.01419874795 | S=0.015242 | T=0.015331 | U=0.015331 | V=0.015331
+r13: B=Local Effort from Income
+r14: (blank)
+r15: B=Combined Effort
+r16: (blank)
+r17: B=Enrollment
+r18: B=Foundation Budget
+r19: B=% Change in Foundation Budget
+r20: (blank)
+r21: B=Target Contribution
+r22: B=Target Local Share
+r23: (blank)
+r24: B=Municipal Revenue Growth Factor (MRGF)
+r25: B=Preliminary Contribution
+r26: (blank)
+r27: B=Excess Effort
+r28: B=Effort Reduction
+r29: (blank)
+r30: B=Shortfall From Target
+r31: B=Additional Effort: 1 or 2 Percent
+r32: B=Additional Effort Up to FY08 Spending, or Target
+r33: (blank)
+r34: B=Required Contribution
+r35: B=Percentage of Foundation
+r36: B=% Change in Required Contribution
+
+### Sheet "Aid": 34 rows x 22 columns (Excel rows 1..34, columns A..V)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Massachusetts Department of Elementary and Secondary Education | V=Updated October 2025
+r3: A=Trends in Chapter 70 Aid Components
+r4: A=0 | B=#N/A
+r5: C=FY07 | D=FY08 | E=FY09 | F=FY10 | G=FY11 | H=FY12 | I=FY13 | J=FY14 | K=FY15 | L=FY16 | M=FY17 | N=FY18 | O=FY19 | P=FY20 | Q=FY21 | R=FY22 | S=FY23 | T=FY24 | U=FY25 | V=FY26
+r6: (blank)
+r7: B=Enrollment
+r8: B=% Change | C=0
+r9: B=Foundation Budget
+r10: B=% Change | C=0
+r11: (blank)
+r12: B=District Contribution
+r13: B=Pct of Foundation | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0
+r14: (blank)
+r15: B=Target Aid Share | C=#VALUE! | D=#VALUE! | E=#VALUE! | F=#VALUE! | G=#VALUE! | H=#VALUE! | I=#VALUE! | J=#VALUE! | K=#VALUE! | L=#VALUE! | M=#VALUE! | N=#VALUE! | O=#VALUE! | P=#VALUE! | Q=#VALUE! | R=#VALUE! | S=#VALUE! | T=#VALUE! | U=#VALUE! | V=#VALUE!
+r16: B=Foundation Aid Increase
+r17: B=Down Payment Aid
+r18: B=Growth Aid
+r19: B=Target Aid Phase-In
+r20: B=Minimum Aid
+r21: B=Minimum Aid Adjustment Increment
+r22: B=Non-Op Reduction in Aid
+r23: B=Chapter 70 Aid Reduction
+r24: B=Low-Income Hold Harmless
+r25: B=Chapter 70 Aid | C=#VALUE! | D=#VALUE! | E=#VALUE! | H=#VALUE! | I=#VALUE! | J=#VALUE! | K=#VALUE! | L=#VALUE! | M=#VALUE! | N=#VALUE! | O=#VALUE! | P=#VALUE! | Q=#VALUE! | R=#VALUE! | S=#VALUE! | T=#VALUE! | U=#VALUE! | V=#VALUE!
+r26: B=SFSF Grant
+r27: B=Education Jobs Grant
+r28: B=Total Aid and SFSF & Edujob | F=0 | G=0
+r29: B=Aid+SFSF+Edujobs, Pct of Foundation
+r30: (blank)
+r31: B=C70 Required Net School Spending
+r32: B=Pct of Foundation
+r33: (blank)
+r34: B=Actual/Budgeted Net Sch Spending
+
+### Sheet "Graphs_Compare": 11 rows x 35 columns (Excel rows 1..11, columns A..AI)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Chapter 70 Trends in Aid and Local Contribution | O=Updated October 2025
+r3: A=Multi-District Comparison
+r4: A=Select up to 5 districts
+r5: A=440 | R=440 | S=No District Selected | AI=No District Selected
+r6: A=440 | R=440 | S=No District Selected | AI=No District Selected
+r7: A=440 | R=440 | S=No District Selected | AI=No District Selected
+r8: A=440 | R=440 | S=No District Selected | AI=No District Selected
+r9: A=440 | R=440 | S=No District Selected | AI=No District Selected
+r10: (blank)
+r11: A=Required Local Contribution | T=Chapter 70 Aid
+
+### Sheet "User Guide": 52 rows x 2 columns (Excel rows 1..52, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=Massachusetts Department of Elementary and Secondary Education
+r3: A=Chapter 70 Trends in Aid and Local Contribution
+r4: A=User Guide
+r5: (blank)
+r6: A=Contents of Chapter 70 Trends in Aid and Local Contribution
+r7: (blank)
+r8: A=Report
+r9: A=Graphs_Targets | B=Equity is one of the goals of Chapter 70. In 2007, targets were established to ensure that...
+r10: A=Graphs_Trends | B=This report displays a series of trend graphs on key measures, including foundation enroll...
+r11: A=Contribution | B=Required local contributions (RLCs) are calculated for each of the Commonwealth's 351 citi...
+r12: A=Aid | B=Chapter 70 aid is calculated for each school district (operating and non-operating). This ...
+r13: A=Graphs_Compare | B=This report allows the user to compare up to five districts (LEAs) on a series of key meas...
+r14: (blank)
+r15: A=Term | B=Definition
+r16: A=Chapter 70 Aid | B=This is the major program of state aid to public elementary and secondary schools.
+r17: A=Required Local Contribution (RLC) | B=The minimum equitable level of local funding needed to support a district's foundation bud...
+r18: A=Foundation Enrollment | B=A count of the students for which a district is financially responsible, as of October 1 o...
+r19: A=Foundation Budget | B=An adequate funding level for each district, given the specific grades, programs, and demo...
+r20: A=Equalized Property Valuation (EQV) | B=A statistic calculated by DOR every two years. It adjusts for the fact that the Commonweal...
+r21: A=Income | B=Derived annually by DOR from MA state income tax returns. It includes all forms of wage, p...
+r22: A=Statewide Property and Income Percentages | B=These are the factors by which, when applied to each municpality's property and income, yi...
+r23: A=Local Effort from Property and Income | B=Property percentage multiplied by a municipality's EQV. Income percentage multiplied by a ...
+r24: A=Combined Effort Yield (CEY) | B=The sum of local effort from property and local effort from income.
+r25: A=Municipal Revenue Growth Factor (MRGF) | B=Calculated annually by the Department of Revenue, it quantifies the most recent annual per...
+r26: A=Target Local Share | B=An equitable portion of a city or town's foundation budget that should be supported throug...
+r27: A=Preliminary Contribution | B=This is the first step in calculating a city or town's RLC. It is calculated as last year'...
+r28: A=Excess Effort | B=The additional effort (contribution) required above a municipality's target local contribu...
+r29: A=Effort Reduction | B=The process by which excess effort is reduced towards above effort communities' target loc...
+r30: A=Shortfall from Target | B=The effort (contribution) that would be required above a municipality's requirement to rea...
+r31: A=Additional Effort, 1 or 2% | B=The process by which additional effort is added to get below effort communities' closer to...
+r32: A=Additional Effort, Acceleration | B=In 2010, below effort communities' required local contributions were increased to either t...
+r33: A=Target Aid Share | B=An equitable portion of a city or town's foundation budget that should be supported throug...
+r34: A=Foundation Aid Increase | B=The amount of additional aid a district needs to have resources equal to its foundation bu...
+r35: A=Down Payment Aid | B=Provides many districts with a share of the additional funding that they would receive if ...
+r36: A=Growth Aid | B=Guarantees an increase in state aid for any district whose foundation budget has increased...
+r37: A=Target Aid Phase-In | B=Like down payment aid, it provides many districts with a share of the additional funding t...
+r38: A=Minimum Aid | B=Guarantees a minimum per pupil increase in aid over the prior year (typically $30 per pupi...
+r39: A=Minimum Aid Adjustment Increment | B=Guarantees that school districts receive at least as much Chapter 70 aid as they would hav...
+r40: A=Non-Op Reduction in Aid | B=Non-operating districts do not operate local schools, but sometimes receive aid because th...
+r41: A=Chapter 70 Aid Reduction | B=Decreases aid by a fixed percentage. In the years when this was done, aid was added back t...
+r42: A=Low-Income Hold Harmless | B=Provided districts additional aid to mitigate the impact of the change in how the state de...
+r43: A=SFSF Grant | B=The federal State Fiscal Stabilization Fund (SFSF) program was a one-time appropriation un...
+r44: A=Education Jobs Grant | B=The federal Education Jobs Fund (Ed Jobs) program was a program that provided assistance t...
+r45: A=Required Net School Spending | B=Local Contribution + State Aid = a district’s Net School Spending (NSS) requirement. This ...
+r46: A=Actual Net School Spending | B=The actual amount a district spends in NSS categories. Most districts spend more than thei...
+r47: (blank)
+r48: A=Additional Resources (Hyperlinks)
+r49: A=Chapter 70 Program | B=Link
+r50: A=How the foundation budget is calculated | B=Link
+r51: A=FY26 Chapter 70 Aid and Net School Spending Requirements | B=Link
+r52: A=Student Opportunity Act | B=Link
+
+### Sheet "consoldataMultiChart": 62 rows x 47 columns (Excel rows 1..62, columns A..AU)
+(whole sheet shown; Excel row numbers)
+r1: B=Local Contribution - City/Town | Z=Aid - District
+r2: D=2007 | E=2008 | F=2009 | G=2010 | H=2011 | I=2012 | J=2013 | K=2014 | L=2015 | M=2016 | N=2017 | O=2018 | P=2019 | Q=2020 | R=2021 | S=2022 | T=2023 | U=2024 | V=2025 | W=2026 | AB=2007 | AC=2008 | AD=2009 | AE=2010 | AF=2011 | AG=2012 | AH=2013 | AI=2014 | AJ=2015 | AK=2016 | AL=2017 | AM=2018 | AN=2019 | AO=2020 | AP=2021 | AQ=2022 | AR=2023 | AS=2024 | AT=2025 | AU=2026
+r3: A=13 | B=enrollment | D=FY07 | E='08 | F='09 | G='10 | H='11 | I='12 | J='13 | K='14 | L='15 | M='16 | N='17 | O='18 | P='19 | Q='20 | R='21 | S='22 | T='23 | U='24 | V='25 | W='26 | Y=6 | Z=enrollment | AB=FY07 | AC='08 | AD='09 | AE='10 | AF='11 | AG='12 | AH='13 | AI='14 | AJ='15 | AK='16 | AL='17 | AM='18 | AN='19 | AO='20 | AP='21 | AQ='22 | AR='23 | AS='24 | AT='25 | AU='26
+r4: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r5: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r6: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r7: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r8: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r9: A=9 | B=foundation budget | Y=7 | Z=foundation budget
+r10: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r11: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r12: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r13: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r14: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r15: B=foundation budget per pupil | Z=foundation budget per pupil
+r16: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r17: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r18: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r19: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r20: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r21: A=6 | B=eqv per pupil | Y=9 | Z=target aid share
+r22: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r23: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r24: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r25: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r26: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r27: A=7 | B=income per pupil | Y=10 | Z=total aid and sfsf & edujob
+r28: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r29: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r30: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r31: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r32: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r33: A=10 | B=target local share | Z=aid per pupil
+r34: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r35: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r36: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r37: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r38: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r39: A=11 | B=mrgf | Z=aid+sfsf+edujobs, pct of foundation
+r40: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r41: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r42: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r43: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r44: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r45: A=12 | B=required contribution | Y=12 | Z=c70 required net school spending
+r46: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r47: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r48: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r49: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r50: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r51: B=percentage of foundation | Z=pct of foundation
+r52: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r53: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r54: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r55: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r56: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r57: B=distance from target local share | Z=distance from target aid share
+r58: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r59: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r60: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r61: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+r62: A=No District Selected | B=440 | C=No District Selected | D=#N/A | E=#N/A | F=#N/A | G=#N/A | H=#N/A | I=#N/A | J=#N/A | K=#N/A | L=#N/A | M=#N/A | N=#N/A | O=#N/A | P=#N/A | Q=#N/A | R=#N/A | S=#N/A | T=#N/A | U=#N/A | V=#N/A | W=#N/A | Y=No District Selected | Z=440 | AA=No District Selected | AB=#N/A | AC=#N/A | AD=#N/A | AE=#N/A | AF=#N/A | AG=#N/A | AH=#N/A | AI=#N/A | AJ=#N/A | AK=#N/A | AL=#N/A | AM=#N/A | AN=#N/A | AO=#N/A | AP=#N/A | AQ=#N/A | AR=#N/A | AS=#N/A | AT=#N/A | AU=#N/A
+
+### Sheet "dataMultiChart": 8767 rows x 30 columns (Excel rows 1..8767, columns A..AD)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=munidata | N=10/19/25: added FY25 and FY26 data | O=aiddata | AA=10/19/25: added FY25 and FY26 data
+r2: A=1 | B=2 | C=3 | D=4 | E=5 | F=6 | G=7 | H=8 | I=9 | J=10 | K=11 | L=12 | M=13 | O=1 | P=2 | Q=3 | R=4 | S=5 | T=6 | U=7 | V=8 | W=9 | X=10 | Y=11 | Z=12
+r3: A=Org8Codefy | B=LEANumCode | C=Org8Code | D=DistName | E=fy | F=eqv | G=income | H=cey | I=townfoundbudget | J=targetlocacont | K=mrgf | L=rlc | M=townenro | O=Org8Codefy | P=LEANumCode | Q=Org8Code | R=DistName | S=fy | T=distfoundenro | U=distfoundbudget | V=distrlc | W=disttargaidpct | X=c70aid | Y=foundaidinc | Z=rqdnss | AB=lea_order | AC=LEANumCode | AD=Org8Code
+r4: A=000000002007 | B=999 | C=00000000 | D=State | E=2007 | F=816023318200 | G=169295960000 | H=5521121258 | I=8014672861 | J=4728656993 | K=0.0612 | L=4876428769 | M=951287 | O=000000002007 | P=999 | Q=00000000 | R=State | S=2007 | T=951287 | U=8014672861 | V=4876428772 | W=41 | X=3505192039 | Y=149125333.5 | Z=8381620811 | AB=1 | AC=1 | AD=00010000
+r5: A=000000002008 | B=999 | C=00000000 | D=State | E=2008 | F=991189369000 | G=184853806000 | H=5833455109 | I=8406096436 | J=4959596902 | K=0.0461 | L=4997705380 | M=949580 | O=000000002008 | P=999 | Q=00000000 | R=State | S=2008 | T=949580 | U=8406096436 | V=4997705374 | W=41 | X=3725343327 | Y=150095586 | Z=8723048701 | AB=2 | AC=2 | AD=00020000
+r6: A=000000002009 | B=999 | C=00000000 | D=State | E=2009 | F=991189369000 | G=197878310000 | H=6158240432 | I=8811314229 | J=5198675397 | K=0.0437 | L=5110365420 | M=944224 | O=000000002009 | P=999 | Q=00000000 | R=State | S=2009 | T=944224 | U=8811314229 | V=5110365426 | W=41 | X=3948496062 | Y=167502862.4 | Z=9058861488 | AB=3 | AC=3 | AD=00030000
+r7: A=000000002010 | B=999 | C=00000000 | D=State | E=2010 | F=1081810885500 | G=2.138842476e+11 | H=6406864786 | I=9088557473 | J=5362248910 | K=0.0075 | L=5250106057 | M=940985 | O=000000002010 | P=999 | Q=00000000 | R=State | S=2010 | T=940985 | U=9088557473 | V=5250106061 | W=41 | X=3869526145 | Y=0 | Z=9119632206 | AB=4 | AC=4 | AD=00040000
+r8: A=000000002011 | B=999 | C=00000000 | D=State | E=2011 | F=1081810885500 | G=2.337565691e+11 | H=6396357604 | I=8921047970 | J=5263418302 | K=0.0285 | L=5302267235 | M=938333 | O=000000002011 | P=999 | Q=00000000 | R=State | S=2011 | T=938333 | U=8921047970 | V=5302267226 | W=41 | X=3850884455 | Y=47277791 | Z=9153151681 | AB=5 | AC=5 | AD=00050000
+r9: A=000000002012 | B=999 | C=00000000 | D=State | E=2012 | F=1024656765100 | G=220299055000 | H=6450798336 | I=9119340580 | J=5379825883 | K=0.0299 | L=5413602275 | M=937307 | O=000000002012 | P=999 | Q=00000000 | R=State | S=2012 | T=937307 | U=9119340580 | V=5413602268 | W=41 | X=3990504093 | Y=119065466 | Z=9404106361 | AB=6 | AC=6 | AD=00060000
+r10: A=000000002013 | B=999 | C=00000000 | D=State | E=2013 | F=1024656765100 | G=2.047121747e+11 | H=6601515926 | I=9467117141 | J=5585246862 | K=0.0377 | L=5582113530 | M=934763 | O=000000002013 | P=999 | Q=00000000 | R=State | S=2013 | T=934763 | U=9467117141 | V=5582113529 | W=41 | X=4170771302 | Y=145462392.5 | Z=9752884831 | AB=7 | AC=7 | AD=00070000
+r11: A=000000002014 | B=999 | C=00000000 | D=State | E=2014 | F=975688844600 | G=224782705522 | H=6941690429 | I=9711217585 | J=5729618371 | K=0.0339 | L=5748475143 | M=938083 | O=000000002014 | P=999 | Q=00000000 | R=State | S=2014 | T=938083 | U=9711217585 | V=5748475145 | W=41 | X=4300854366 | Y=100592353.3 | Z=1.004932951e+10 | AB=8 | AC=8 | AD=00080000
+r12: A=000000002015 | B=999 | C=00000000 | D=State | E=2015 | F=975688844600 | G=233987044866 | H=7072667200 | I=9866011313 | J=5820946669 | K=0.0376 | L=5817618245 | M=940831 | O=000000002015 | P=999 | Q=00000000 | R=State | S=2015 | T=940831 | U=9866011313 | V=5817618237 | W=41 | X=4400335962 | Y=73483128.81 | Z=1.02179542e+10 | AB=9 | AC=9 | AD=00090000
+r13: A=000000002016 | B=999 | C=00000000 | D=State | E=2016 | F=977191967900 | G=2.492272096e+11 | H=7441943229 | I=1.009017727e+10 | J=5953204595 | K=0.0409 | L=5943909029 | M=942120 | O=000000002016 | P=999 | Q=00000000 | R=State | S=2016 | T=942120 | U=1.009017727e+10 | V=5943909029 | W=41 | X=4511521974 | Y=96588107.34 | Z=1.0455431e+10 | AB=10 | AC=10 | AD=00100000
+r14: A=000000002017 | B=999 | C=00000000 | D=State | E=2017 | F=977191967900 | G=2.520460233e+11 | H=7410527675 | I=1.012823838e+10 | J=5975660639 | K=0.0394 | L=5926185556 | M=940103 | O=000000002017 | P=999 | Q=00000000 | R=State | S=2017 | T=940103 | U=1.012823838e+10 | V=5926185567 | W=41 | X=4627705061 | Y=72393978 | Z=1.055389063e+10 | AB=11 | AC=11 | AD=00110000
+r15: A=000000002018 | B=999 | C=00000000 | D=State | E=2018 | F=1106803717800 | G=275738762977 | H=7857398115 | I=1.037917384e+10 | J=6123712565 | K=0.0419 | L=6046916787 | M=941303 | O=000000002018 | P=999 | Q=00000000 | R=State | S=2018 | T=941303 | U=1.037917384e+10 | V=6046916786 | W=41 | X=4745645156 | Y=90192516.28 | Z=1.079256194e+10 | AB=12 | AC=12 | AD=00120000
+r16: A=000000002019 | B=999 | C=00000000 | D=State | E=2019 | F=1106803717800 | G=284405513298 | H=8137255174 | I=10777588551 | J=6358777241 | K=0.0441 | L=6246842877 | M=941411 | O=000000002019 | P=999 | Q=00000000 | R=State | S=2019 | T=941411 | U=1.077758855e+10 | V=6246842886 | W=41 | X=4906614766 | Y=147686900 | Z=1.115345765e+10 | AB=13 | AC=13 | AD=00130000
+r17: A=000000002020 | B=999 | C=00000000 | D=State | E=2020 | F=1249672575100 | G=2.882782813e+11 | H=8637356880 | I=1.135904851e+10 | J=6701838626 | K=0.0438 | L=6513607362 | M=939683 | O=000000002020 | P=999 | Q=00000000 | R=State | S=2020 | T=939683 | U=1.135904851e+10 | V=6513607368 | W=41 | X=5175694094 | Y=256012383.8 | Z=11689301462 | AB=14 | AC=14 | AD=00140000
+r18: A=000000002021 | B=999 | C=00000000 | D=State | E=2021 | F=1249672575100 | G=3.16117557e+11 | H=9061499349 | I=1.16265311e+10 | J=6859653340 | K=0.045 | L=6705321557 | M=938085 | O=000000002021 | P=999 | Q=00000000 | R=State | S=2021 | T=938085 | U=1.16265311e+10 | V=6705321561 | W=41 | X=5283343073 | Y=106795442 | Z=1.198866463e+10 | AB=15 | AC=15 | AD=00150000
+r19: A=000000002022 | B=999 | C=00000000 | D=State | E=2022 | F=1420130860400 | G=3.326436855e+11 | H=9446247692 | I=1.192622579e+10 | J=7036473216 | K=0.0286 | L=6827673657 | M=907506 | O=000000002022 | P=999 | Q=00000000 | R=State | S=2022 | T=907506 | U=1.192622579e+10 | V=6827673657 | W=41 | X=5502959667 | Y=199286644.4 | Z=1.233063332e+10 | AB=16 | AC=16 | AD=00160000
+r20: A=000100002007 | B=1 | C=00010000 | D=Abington | E=2007 | F=1540413700 | G=371467000 | H=11268319 | I=18582867.48 | J=11268319 | K=0.0805 | L=11644996 | M=2420 | O=000100002007 | P=1 | Q=00010000 | R=Abington | S=2007 | T=2312 | U=17243088.48 | V=10835090 | W=39.36 | X=7152781 | Y=0 | Z=17987871 | AB=17 | AC=17 | AD=00170000
+r21: A=000100002008 | B=1 | C=00010000 | D=Abington | E=2008 | F=2079940800 | G=400125000 | H=12433944 | I=19452035 | J=12433944 | K=0.0628 | L=12376302 | M=2406 | O=000100002008 | P=1 | Q=00010000 | R=Abington | S=2008 | T=2299 | U=18063556 | V=11492886 | W=36.08 | X=7448806 | Y=0 | Z=18941692 | AB=18 | AC=18 | AD=00180000
+r22: A=000100002009 | B=1 | C=00010000 | D=Abington | E=2009 | F=2079940800 | G=412691000 | H=12883067 | I=20637856.03 | J=12883067 | K=0.0448 | L=12915021 | M=2406 | O=000100002009 | P=1 | Q=00010000 | R=Abington | S=2009 | T=2288 | U=19020902.03 | V=11903143 | W=37.58 | X=7808577 | Y=0 | Z=19711720 | AB=19 | AC=19 | AD=00190000
+r23: A=000100002010 | B=1 | C=00010000 | D=Abington | E=2010 | F=2225081800 | G=433658000 | H=13083933 | I=21198331.66 | J=13083933 | K=0.0195 | L=13154424 | M=2383 | O=000100002010 | P=1 | Q=00010000 | R=Abington | S=2010 | T=2261 | U=19474318.64 | V=12084604 | W=38.28 | X=7652405 | Y=0 | Z=19737009 | AB=20 | AC=20 | AD=00200000
+r24: A=000100002011 | B=1 | C=00010000 | D=Abington | E=2011 | F=2225081800 | G=459381000 | H=12863150 | I=20203343.31 | J=12863150 | K=-0.0056 | L=13015476 | M=2298 | O=000100002011 | P=1 | Q=00010000 | R=Abington | S=2011 | T=2156 | U=18226050.3 | V=11741657 | W=36.33 | X=7205352 | Y=0 | Z=18947009 | AB=21 | AC=21 | AD=00210000
+r25: A=000100002012 | B=1 | C=00010000 | D=Abington | E=2012 | F=2013972500 | G=471377000 | H=13240985 | I=19449916.88 | J=13240985 | K=0.043 | L=13508310 | M=2146 | O=000100002012 | P=1 | Q=00010000 | R=Abington | S=2012 | T=2000 | U=17359608.88 | V=12056554 | W=31.92 | X=7244034 | Y=0 | Z=19300588 | AB=22 | AC=22 | AD=00220000
+r26: A=000100002013 | B=1 | C=00010000 | D=Abington | E=2013 | F=2013972500 | G=453616000 | H=13801728 | I=20549834.9 | J=13801728 | K=0.0438 | L=14055237 | M=2149 | O=000100002013 | P=1 | Q=00010000 | R=Abington | S=2013 | T=1996 | U=18273059.9 | V=12498017 | W=32.84 | X=7324394 | Y=0 | Z=19822411 | AB=23 | AC=23 | AD=00230000
+r27: A=000100002014 | B=1 | C=00010000 | D=Abington | E=2014 | F=1883200100 | G=468340000 | H=13930747 | I=21182076.81 | J=13930747 | K=0.0422 | L=14540725 | M=2154 | O=000100002014 | P=1 | Q=00010000 | R=Abington | S=2014 | T=2008 | U=18967492.81 | V=13020494 | W=34.23 | X=7374594 | Y=0 | Z=20395088 | AB=24 | AC=24 | AD=00240000
+r28: A=000100002015 | B=1 | C=00010000 | D=Abington | E=2015 | F=1883200100 | G=482096000 | H=14111658 | I=20584188 | J=14111658 | K=0.0334 | L=14569022 | M=2104 | O=000100002015 | P=1 | Q=00010000 | R=Abington | S=2015 | T=1952 | U=18287521.51 | V=12943494 | W=31.44 | X=7423394 | Y=0 | Z=20366888 | AB=25 | AC=25 | AD=00250000
+r29: A=000100002016 | B=1 | C=00010000 | D=Abington | E=2016 | F=1759005600 | G=496076000 | H=14104411 | I=21213859.49 | J=14104411 | K=0.0426 | L=14647037 | M=2104 | O=000100002016 | P=1 | Q=00010000 | R=Abington | S=2016 | T=1955 | U=18870910.49 | V=13029356 | W=33.51 | X=7472269 | Y=0 | Z=20501625 | AB=26 | AC=26 | AD=00260000
+r30: A=000100002017 | B=1 | C=00010000 | D=Abington | E=2017 | F=1759005600 | G=516549000 | H=14263357 | I=21821619.11 | J=14263357 | K=0.0298 | L=14386381 | M=2104 | O=000100002017 | P=1 | Q=00010000 | R=Abington | S=2017 | T=1956 | U=19481152.11 | V=12843377 | W=34.64 | X=7579849 | Y=0 | Z=20423226 | AB=27 | AC=27 | AD=00270000
+r31: A=000100002018 | B=1 | C=00010000 | D=Abington | E=2018 | F=1892537300 | G=537854000 | H=14381022 | I=22041488 | J=14381022 | K=0.036 | L=14459512 | M=2074 | O=000100002018 | P=1 | Q=00010000 | R=Abington | S=2018 | T=1930 | U=19699144.43 | V=12922903 | W=34.75 | X=7637749 | Y=0 | Z=20560652 | AB=28 | AC=28 | AD=00280000
+r32: A=000100002019 | B=1 | C=00010000 | D=Abington | E=2019 | F=1892537300 | G=557268000 | H=14929120 | I=23444579 | J=14929120 | K=0.0445 | L=14929120 | M=2139 | O=000100002019 | P=1 | Q=00010000 | R=Abington | S=2019 | T=2024 | U=21515960.21 | V=13701008 | W=36.32 | X=7816931 | Y=177203 | Z=21517939 | AB=29 | AC=29 | AD=00290000
+r33: A=000100002020 | B=1 | C=00010000 | D=Abington | E=2020 | F=2103633000 | G=574456000 | H=15875724 | I=25051373.09 | J=15875724 | K=0.0377 | L=15491948 | M=2200 | O=000100002020 | P=1 | Q=00010000 | R=Abington | S=2020 | T=2105 | U=23388476.61 | V=14463601 | W=36.63 | X=8933994 | Y=1107945 | Z=23397595 | AB=30 | AC=30 | AD=00300000
+r34: A=000100002021 | B=1 | C=00010000 | D=Abington | E=2021 | F=2103633000 | G=597856000 | H=16195587 | I=26838073.19 | J=16195587 | K=0.0568 | L=16195587 | M=2281 | O=000100002021 | P=1 | Q=00010000 | R=Abington | S=2021 | T=2197 | U=25332546.71 | V=15287069 | W=39.65 | X=10045478 | Y=1111484 | Z=25332547 | AB=31 | AC=31 | AD=00310000
+r35: A=000100002022 | B=1 | C=00010000 | D=Abington | E=2022 | F=2379458500 | G=640153000 | H=17003062 | I=28150953.47 | J=17003062 | K=0.0333 | L=16734900 | M=2281 | O=000100002022 | P=1 | Q=00010000 | R=Abington | S=2022 | T=2193 | U=26529795.66 | V=15771170 | W=39.6 | X=10858340 | Y=713148 | Z=26629510 | AB=32 | AC=32 | AD=00320000
+... sampled rows:
+r872: A=005400002011 | B=54 | C=00540000 | D=Charlton | E=2011 | F=1758752000 | G=393192000 | H=10578954 | I=21774355.87 | J=10578954 | K=0.0172 | L=8856145 | M=2482 | O=005400002011 | P=54 | Q=00540000 | R=Charlton | S=2011 | T=1 | U=12035.81568 | V=4895 | W=51.42 | X=7269 | Y=0 | Z=12164
+r1121: A=006900002020 | B=69 | C=00690000 | D=Cummington | E=2020 | F=130242300 | G=23201000 | H=797670 | I=880535.1379 | J=726441 | K=0.0357 | L=726441 | M=76 | O=006900002020 | P=69 | Q=00690000 | R=Cummington | S=2020 | T=6 | U=86230.78353 | V=71140 | W=17.5 | X=73684 | Y=0 | Z=144824
+r1220: A=007600002007 | B=76 | C=00760000 | D=Dighton | E=2007 | F=671250300 | G=154165000 | H=4784635 | I=10245298 | J=4784635 | K=0.0746 | L=4726213 | M=1334 | O=007600002007 | P=76 | Q=00760000 | R=Dighton | S=2007 | T=0 | U=0 | V=0 | W=53.3 | X=0 | Y=0 | Z=0
+r1375: A=008500002018 | B=85 | C=00850000 | D=Eastham | E=2018 | F=2915139400 | G=172703000 | H=12808204 | I=4762546.744 | J=3929101 | K=0.0367 | L=3987165 | M=449 | O=008500002018 | P=85 | Q=00850000 | R=Eastham | S=2018 | T=183 | U=1861930.382 | V=1558793 | W=17.5 | X=354681 | Y=0 | Z=1913474
+r2337: A=014500002020 | B=145 | C=01450000 | D=Kingston | E=2020 | F=2120211600 | G=553599000 | H=15620560 | I=23149457.37 | J=15620560 | K=0.047 | L=14942488 | M=2069 | O=014500002020 | P=145 | Q=01450000 | R=Kingston | S=2020 | T=1082 | U=11332153.55 | V=7314667 | W=32.52 | X=4372585 | Y=0 | Z=11687252
+r2555: A=015900002014 | B=159 | C=01590000 | D=Longmeadow | E=2014 | F=2179751100 | G=894998000 | H=21573656 | I=24962248.15 | J=20593855 | K=0.0295 | L=22263076 | M=2799 | O=015900002014 | P=159 | Q=01590000 | R=Longmeadow | S=2014 | T=2799 | U=24962248.15 | V=22263076 | W=17.5 | X=4294961 | Y=0 | Z=26558037
+r2695: A=016800002010 | B=168 | C=01680000 | D=Marblehead | E=2010 | F=5976188400 | G=1444857000 | H=39336763 | I=27373186.47 | J=22582879 | K=0.0233 | L=22582879 | M=3225 | O=016800002010 | P=168 | Q=01680000 | R=Marblehead | S=2010 | T=3216 | U=27241689.68 | V=22473658 | W=17.5 | X=4805402 | Y=0 | Z=27279060
+r2888: A=018000002011 | B=180 | C=01800000 | D=Merrimac | E=2011 | F=824934700 | G=187020000 | H=4997515 | I=10543952.96 | J=4997515 | K=0.0194 | L=5269506 | M=1225 | O=018000002011 | P=180 | Q=01800000 | R=Merrimac | S=2011 | T=0 | U=0 | V=0 | W=52.6 | X=0 | Y=0 | Z=0
+r2896: A=018000002019 | B=180 | C=01800000 | D=Merrimac | E=2019 | F=746617400 | G=230534000 | H=6042534 | I=9469697 | J=6042534 | K=0.0426 | L=6042534 | M=910 | O=018000002019 | P=180 | Q=01800000 | R=Merrimac | S=2019 | T=7 | U=96860.12 | V=61806 | W=36.19 | X=39015 | Y=0 | Z=100821
+r2985: A=018600002012 | B=186 | C=01860000 | D=Millbury | E=2012 | F=1510343300 | G=359155000 | H=10012625 | I=17175105.29 | J=10012625 | K=0.0322 | L=10866025 | M=1900 | O=018600002012 | P=186 | Q=01860000 | R=Millbury | S=2012 | T=1836 | U=16266575.29 | V=10291233 | W=41.7 | X=6566950 | Y=0 | Z=16858183
+r3068: A=019100002015 | B=191 | C=01910000 | D=Monson | E=2015 | F=756864900 | G=216936000 | H=6021852 | I=12509271 | J=6021852 | K=0.0308 | L=6145982 | M=1255 | O=019100002015 | P=191 | Q=01910000 | R=Monson | S=2015 | T=1172 | U=11227559.51 | V=5516259 | W=51.86 | X=7372025 | Y=0 | Z=12888284
+r3406: A=021200002017 | B=212 | C=02120000 | D=North Attleborough | E=2017 | F=3505492000 | G=1043031000 | H=28625266 | I=47206956.08 | J=28625266 | K=0.0324 | L=28644250 | M=4740 | O=021200002017 | P=212 | Q=02120000 | R=North Attleborough | S=2017 | T=4395 | U=41721975.08 | V=25316072 | W=39.36 | X=20297411 | Y=0 | Z=45613483
+r3416: A=021300002011 | B=213 | C=02130000 | D=Northborough | E=2011 | F=2649334300 | G=656646000 | H=16816289 | I=22889764.2 | J=16816289 | K=0.0302 | L=17859211 | M=2715 | O=021300002011 | P=213 | Q=02130000 | R=Northborough | S=2011 | T=1816 | U=14386023.88 | V=11224364 | W=26.53 | X=3293494 | Y=0 | Z=14517858
+r3686: A=023000002009 | B=230 | C=02300000 | D=Pelham | E=2009 | F=149533800 | G=37152000 | H=1042636 | I=1776620.18 | J=1042636 | K=0.0469 | L=1292208 | M=207 | O=023000002009 | P=230 | Q=02300000 | R=Pelham | S=2009 | T=85 | U=674439.18 | V=490547 | W=41.31 | X=233168.8 | Y=0 | Z=723715.8
+r3782: A=023600002009 | B=236 | C=02360000 | D=Pittsfield | E=2009 | F=3088729400 | G=908346000 | H=23729586 | I=61752172.61 | J=23729586 | K=0.051 | L=25995833 | M=6372 | O=023600002009 | P=236 | Q=02360000 | R=Pittsfield | S=2009 | T=6372 | U=61752172.61 | V=25995833 | W=61.57 | X=35756340 | Y=2511027 | Z=61752173
+r4370: A=027200002021 | B=272 | C=02720000 | D=Shutesbury | E=2021 | F=220424500 | G=47599000 | H=1481372 | I=2540075.131 | J=1481372 | K=0.0383 | L=1481372 | M=214 | O=027200002021 | P=272 | Q=02720000 | R=Shutesbury | S=2021 | T=105 | U=1221694.11 | V=712492 | W=41.68 | X=630386 | Y=0 | Z=1342878
+r4937: A=030800002012 | B=308 | C=03080000 | D=Waltham | E=2012 | F=9212986100 | G=1819410000 | H=55638487 | I=50081563.29 | J=41317290 | K=0.0421 | L=48664297 | M=4866 | O=030800002012 | P=308 | Q=03080000 | R=Waltham | S=2012 | T=4866 | U=50081563.29 | V=48664297 | W=17.5 | X=7068165 | Y=0 | Z=55732462
+r5058: A=031500002021 | B=315 | C=03150000 | D=Wayland | E=2021 | F=3847489100 | G=2043303000 | H=43234868 | I=28213341.42 | J=23276007 | K=0.0381 | L=23276007 | M=2653 | O=031500002021 | P=315 | Q=03150000 | R=Wayland | S=2021 | T=2653 | U=28213341.42 | V=23276007 | W=17.5 | X=5299764 | Y=0 | Z=28575771
+r5264: A=032800002019 | B=328 | C=03280000 | D=Westminster | E=2019 | F=922494100 | G=286021000 | H=7482841 | I=13083276 | J=7482841 | K=0.0553 | L=7482841 | M=1254 | O=032800002019 | P=328 | Q=03280000 | R=Westminster | S=2019 | T=0 | U=0 | V=0 | W=42.81 | X=0 | Y=0 | Z=0
+r5396: A=033700002007 | B=337 | C=03370000 | D=Whately | E=2007 | F=169346500 | G=26356000 | H=1002654 | I=1674996.61 | J=1002654 | K=0.061 | L=1427608 | M=216 | O=033700002007 | P=337 | Q=03370000 | R=Whately | S=2007 | T=115 | U=847599.61 | V=747909 | W=40.14 | X=172887.8 | Y=0 | Z=920796.8
+r5408: A=033700002019 | B=337 | C=03370000 | D=Whately | E=2019 | F=279133700 | G=33756000 | H=1509004 | I=1860737 | J=1509004 | K=0.046 | L=1489443 | M=170 | O=033700002019 | P=337 | Q=03370000 | R=Whately | S=2019 | T=94 | U=981559.9 | V=785698 | W=18.9 | X=262160.0875 | Y=0 | Z=1047858.088
+r5801: A=018400002023 | B=184 | C=01840000 | D=Middleton | E=2023 | F=2366454600 | G=581197000 | H=17433907 | I=15624992.58 | J=12890619 | K=0.0408 | L=12768564 | M=1301 | O=062500002016 | P=625 | Q=06250000 | R=Bridgewater-Raynham | S=2016 | T=5407 | U=51489038 | V=31846579 | W=39.55 | X=20671771 | Y=0 | Z=52518350
+r6149: A=016200002024 | B=162 | C=01620000 | D=Lunenburg | E=2024 | F=1855455700 | G=520429000 | H=14535924 | I=22614680.6 | J=14535924 | K=0.036 | L=13038099 | M=1712.132604 | O=070000002012 | P=700 | Q=07000000 | R=Marthas Vineyard | S=2012 | T=725 | U=7459791 | V=6982300 | W=17.49 | X=2691760 | Y=0 | Z=9674060
+r6601: A=026200002025 | B=262 | C=02620000 | D=Saugus | E=2025 | F=6097491800 | G=1272860000 | H=42031459 | I=49312371.43 | J=40682706 | K=0.0377 | L=34337761 | M=3103 | O=080600002011 | P=806 | Q=08060000 | R=Blue Hills Regional Vocational Technical | S=2011 | T=842 | U=12217671.85 | V=9020653 | W=31.39 | X=3799362 | Y=0 | Z=12820015
+r6631: A=029200002025 | B=292 | C=02920000 | D=Swansea | E=2025 | F=2751746600 | G=701473000 | H=20786656 | I=31756519.9 | J=20786656 | K=0.05 | L=19309306 | M=2248 | O=081500002009 | P=815 | Q=08150000 | R=Cape Cod Regional Vocational Technical | S=2009 | T=731 | U=10056493 | V=8988695 | W=17.5 | X=2178249.2 | Y=0 | Z=11166944.2
+r7372: O=062000002023 | P=620 | Q=06200000 | R=Berlin-Boylston | S=2023 | T=977 | U=11425016.28 | V=8986309 | W=17.5 | X=2438707 | Y=269673 | Z=11425016
+r7756: O=030500002024 | P=305 | Q=03050000 | R=Wakefield | S=2024 | T=3317 | U=43061534.55 | V=34517798 | W=17.5 | X=8543737 | Y=699777 | Z=43061535
+r7934: O=004400002025 | P=44 | Q=00440000 | R=Brockton | S=2025 | T=16775 | U=314919037.4 | V=58428285 | W=76.77 | X=256490752 | Y=15423171 | Z=314919037
+r8176: O=028600002025 | P=286 | Q=02860000 | R=Stow | S=2025 | T=0 | U=0 | V=0 | W=17.5 | X=0 | Y=0 | Z=0
+r8745: O=081700002026 | P=817 | Q=08170000 | R=Essex North Shore | S=2026 | T=1487 | U=31042516.4 | V=22376292 | W=23.27 | X=8666224 | Y=574444 | Z=31042516
+... last rows:
+r8760: O=087200002026 | P=872 | Q=08720000 | R=Southeastern Regional Vocational Technical | S=2026 | T=1702 | U=38734574.69 | V=14188183 | W=58.66 | X=24546392 | Y=1384420 | Z=38734575
+r8761: O=087300002026 | P=873 | Q=08730000 | R=South Shore Regional Vocational Technical | S=2026 | T=679 | U=14594489.38 | V=8885161 | W=34.09 | X=5963097 | Y=0 | Z=14848258
+r8762: O=087600002026 | P=876 | Q=08760000 | R=Southern Worcester County Regional Vocational Technical | S=2026 | T=1236 | U=26179600.7 | V=11613795 | W=49.2 | X=14644387 | Y=106819 | Z=26258182
+r8763: O=087800002026 | P=878 | Q=08780000 | R=Tri County Regional Vocational Technical | S=2026 | T=993 | U=21387428.7 | V=16145057 | W=19.46 | X=6100766 | Y=0 | Z=22245823
+r8764: O=087900002026 | P=879 | Q=08790000 | R=Upper Cape Cod Regional Vocational Technical | S=2026 | T=870 | U=19100969.82 | V=14663624 | W=20.93 | X=4720060 | Y=0 | Z=19383684
+r8765: O=088500002026 | P=885 | Q=08850000 | R=Whittier Regional Vocational Technical | S=2026 | T=1283 | U=28238744.48 | V=14285371 | W=43.16 | X=13953373 | Y=432958 | Z=28238744
+r8766: O=091000002026 | P=910 | Q=09100000 | R=Bristol County Agricultural | S=2026 | T=527 | U=11148673.8 | V=5907819 | W=41.15 | X=5240855 | Y=92139 | Z=11148674
+r8767: O=091500002026 | P=915 | Q=09150000 | R=Norfolk County Agricultural | S=2026 | T=263 | U=5991943.756 | V=4480349 | W=20.6 | X=1531455 | Y=19590 | Z=6011804
+... column profiles (data rows below Excel row 3):
+  A [Org8Codefy]: {"non_empty": 7040, "distinct": 7040, "top_values": {"000000002007": 1, "000000002008": 1, "000000002009": 1, "000000002010": 1, "000000002011": 1, "000000002012": 1}}
+  B [LEANumCode]: {"non_empty": 7040, "numeric": 7040, "min": "1", "max": "999", "sum": "1255500", "distinct": 352, "top_values": {"1": 20, "10": 20, "100": 20, "101": 20, "102": 20, "103": 20}}
+  C [Org8Code]: {"non_empty": 7040, "distinct": 352, "top_values": {"00000000": 20, "00010000": 20, "00020000": 20, "00030000": 20, "00040000": 20, "00050000": 20}}
+  D [DistName]: {"non_empty": 7040, "distinct": 352, "top_values": {"Abington": 20, "Acton": 20, "Acushnet": 20, "Adams": 20, "Agawam": 20, "Alford": 20}}
+  E [fy]: {"non_empty": 7040, "numeric": 7040, "min": "2007", "max": "2026", "sum": "14196160", "distinct": 20, "value_counts": {"2007": 352, "2008": 352, "2009": 352, "2010": 352, "2011": 352, "2012": 352, "2013": 352, "2014": 352, "2015": 352, "2016": 352, "2017": 352, "2018": 352, "2019": 352, "2020": 352, "2021": 352, "2022": 352, "2023": 352, "2024": 352, "2025": 352, "2026": 352}}
+  F [eqv]: {"non_empty": 7040, "numeric": 7040, "min": "15112000", "max": "1955053248000", "sum": "47183468861600", "distinct": 3872, "top_values": {"100014300": 2, "1000266300": 2, "100069300": 2, "1001518900": 2, "1002346100": 2, "10029555000": 2}}
+  G [income]: {"non_empty": 7040, "numeric": 7040, "min": "86000", "max": "4.320387808e+11", "sum": "1.084075128e+13", "distinct": 7013, "top_values": {"10385000": 2, "10847000": 2, "1269313000": 2, "151168000": 2, "17292000": 2, "259714000": 2}}
+  H [cey]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "12679963452", "sum": "323807131161", "distinct": 7040, "top_values": {"0": 1, "10001891": 1, "1000346": 1, "1000481": 1, "10005489": 1, "10008667": 1}}
+  I [townfoundbudget]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "1.531483416e+10", "sum": "4.287920447e+11", "distinct": 7035, "top_values": {"0": 3, "1534621.845": 2, "1568714": 2, "856769.4275": 2, "1.009017727e+10": 1, "1.012823838e+10": 1}}
+  J [targetlocacont]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "9035752151", "sum": "252985431706", "distinct": 7035, "top_values": {"0": 3, "1266063": 2, "1294189": 2, "706835": 2, "1000481": 1, "10005489": 1}}
+  K [mrgf]: {"non_empty": 7040, "numeric": 7040, "min": "-0.0662", "max": "0.2524", "sum": "269.3927393", "distinct": 889, "top_values": {"0.0357": 41, "0.0341": 39, "0.0386": 39, "0.0383": 38, "0.0392": 38, "0.0333": 37}}
+  L [rlc]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "8377180537", "sum": "2.467828423e+11", "distinct": 7036, "top_values": {"0": 3, "1266063": 2, "8462115": 2, "10004634": 1, "10004755": 1, "10004773": 1}}
+  M [townenro]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "951287", "sum": "37290636", "distinct": 4056, "top_values": {"95": 16, "97": 12, "113": 11, "204": 11, "81": 11, "88": 11}}
+  N []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  O [Org8Codefy]: {"non_empty": 8764, "distinct": 8764, "top_values": {"000000002007": 1, "000000002008": 1, "000000002009": 1, "000000002010": 1, "000000002011": 1, "000000002012": 1}}
+  P [LEANumCode]: {"non_empty": 8764, "numeric": 8764, "min": "1", "max": "999", "sum": "2531396", "distinct": 441, "top_values": {"1": 20, "10": 20, "100": 20, "101": 20, "102": 20, "103": 20}}
+  Q [Org8Code]: {"non_empty": 8764, "distinct": 441, "top_values": {"00000000": 20, "00010000": 20, "00020000": 20, "00030000": 20, "00040000": 20, "00050000": 20}}
+  R [DistName]: {"non_empty": 8764, "distinct": 441, "top_values": {"Abington": 20, "Acton": 20, "Acton-Boxborough": 20, "Acushnet": 20, "Adams": 20, "Adams-Cheshire": 20}}
+  S [fy]: {"non_empty": 8764, "numeric": 8764, "min": "2007", "max": "2026", "sum": "17672730", "distinct": 20, "value_counts": {"2022": 440, "2013": 439, "2014": 439, "2016": 439, "2017": 439, "2018": 439, "2019": 439, "2020": 439, "2021": 439, "2023": 439, "2024": 439, "2025": 439, "2026": 439, "2012": 438, "2015": 438, "2007": 436, "2008": 436, "2009": 436, "2010": 436, "2011": 436}}
+  T [distfoundenro]: {"non_empty": 8763, "numeric": 8763, "min": "0", "max": "951287", "sum": "37286337", "distinct": 3906, "top_values": {"0": 1262, "1": 186, "2": 92, "3": 74, "4": 60, "9": 58}}
+  U [distfoundbudget]: {"non_empty": 8763, "numeric": 8763, "min": "0", "max": "1.531483416e+10", "sum": "4.287294134e+11", "distinct": 7021, "top_values": {"0": 1262, "13199.96": 12, "13837.16": 12, "11943.49": 10, "13004.9": 9, "13170.92": 9}}
+  V [distrlc]: {"non_empty": 8763, "numeric": 8763, "min": "0", "max": "8377180548", "sum": "246732478370", "distinct": 7493, "top_values": {"0": 1256, "24672": 3, "12834": 2, "18105": 2, "22929": 2, "24185": 2}}
+  W [disttargaidpct]: {"non_empty": 8763, "numeric": 8763, "min": "17.48", "max": "100", "sum": "299491.57", "distinct": 3525, "top_values": {"17.5": 3111, "41": 20, "17.49": 15, "17.51": 11, "44.23": 8, "47.91": 7}}
+  X [c70aid]: {"non_empty": 8764, "numeric": 8764, "min": "0", "max": "7361555994", "sum": "1.947224328e+11", "distinct": 6829, "top_values": {"0": 1263, "104683": 11, "179597": 11, "21042": 11, "76563": 11, "93413": 11}}
+  Y [foundaidinc]: {"non_empty": 8763, "numeric": 8763, "min": "0", "max": "578140836", "sum": "7234539157", "distinct": 2537, "top_values": {"0": 6218, "109": 2, "13094": 2, "138702": 2, "2476": 2, "259": 2}}
+  Z [rqdnss]: {"non_empty": 8763, "numeric": 8763, "min": "0", "max": "1.573873654e+10", "sum": "4.414546026e+11", "distinct": 7431, "top_values": {"0": 1252, "13200": 8, "13417": 6, "12036": 5, "15698": 5, "16491": 5}}
+  AA []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  AB [lea_order]: {"non_empty": 440, "numeric": 440, "min": "1", "max": "440", "sum": "97020", "distinct": 440, "top_values": {"1": 1, "10": 1, "100": 1, "101": 1, "102": 1, "103": 1}}
+  AC [LEANumCode]: {"non_empty": 439, "numeric": 439, "min": "1", "max": "999", "sum": "127113", "distinct": 439, "top_values": {"1": 1, "10": 1, "100": 1, "101": 1, "102": 1, "103": 1}}
+  AD [Org8Code]: {"non_empty": 440, "distinct": 440, "top_values": {"00000000": 1, "00010000": 1, "00020000": 1, "00030000": 1, "00040000": 1, "00050000": 1}}
+
+### Sheet "consoldataContribution": 29 rows x 22 columns (Excel rows 1..29, columns A..V)
+(whole sheet shown; Excel row numbers)
+r1: A=0 | B=<---selected district | C=440 | D=<---dropdown box, lea_order
+r2: A=No District Selected | C=2007 | D=2008 | E=2009 | F=2010 | G=2011 | H=2012 | I=2013 | J=2014 | K=2015 | L=2016 | M=2017 | N=2018 | O=2019 | P=2020 | Q=2021 | R=2022 | S=2023 | T=2024 | U=2025 | V=2026
+r3: C=FY07 | D=FY08 | E=FY09 | F=FY10 | G=FY11 | H=FY12 | I=FY13 | J=FY14 | K=FY15 | L=FY16 | M=FY17 | N=FY18 | O=FY19 | P=FY20 | Q=FY21 | R=FY22 | S=FY23 | T=FY24 | U=FY25 | V=FY26
+r4: A=6 | B=equalized valuation
+r5: A=7 | B=local effort from property
+r6: (blank)
+r7: A=8 | B=income
+r8: A=9 | B=local effort from income
+r9: (blank)
+r10: A=10 | B=combined effort
+r11: (blank)
+r12: A=11 | B=enrollment
+r13: A=12 | B=foundation budget
+r14: (blank)
+r15: A=13 | B=target contribution
+r16: A=calc | B=target local share
+r17: (blank)
+r18: A=14 | B=mrgf
+r19: A=15 | B=preliminary contribution
+r20: (blank)
+r21: A=16 | B=excess effort
+r22: A=17 | B=effort reduction
+r23: (blank)
+r24: A=18 | B=shortfall from target
+r25: A=19 | B=additional effort: 1 or 2 percent
+r26: A=20 | B=additional effort up to FY08 spending, or target
+r27: (blank)
+r28: A=21 | B=required contribution
+r29: A=calc | B=percentage of foundation
+
+### Sheet "dataContribution": 7043 rows x 22 columns (Excel rows 1..7043, columns A..V)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=contribution | V=10/15/25: added FY25 and FY26 data
+r2: A=1 | B=2 | C=3 | D=4 | E=5 | F=6 | G=7 | H=8 | I=9 | J=10 | K=11 | L=12 | M=13 | N=14 | O=15 | P=16 | Q=17 | R=18 | S=19 | T=20 | U=21
+r3: A=Org8Codefy | B=LEANumCode | C=Org8Code | D=DistName | E=fy | F=eqv | G=proplocaleffort | H=income | I=inclocaleffort | J=cey | K=townenro | L=townfoundbudget | M=targetlocacont | N=mrgf | O=prelcont | P=excess effort | Q=effortred | R=shortfall | S=dollarincrement | T=acceleration | U=rlc
+r4: A=000100002007 | B=1 | C=00010000 | D=Abington | E=2007 | F=1540413700 | G=5211132.218 | H=371467000 | I=6057186.321 | J=11268319 | K=2420 | L=18582867.48 | M=11268319 | N=0.0805 | O=11739165 | P=470846 | Q=94169.2 | R=0 | U=11644996
+r5: A=000100002008 | B=1 | C=00010000 | D=Abington | E=2008 | F=2079940800 | G=6120547 | H=400125000 | I=6313398 | J=12433944 | K=2406 | L=19452035 | M=12433944 | N=0.0628 | O=12376302 | P=0 | Q=0 | R=57642 | S=0 | U=12376302
+r6: A=000100002009 | B=1 | C=00010000 | D=Abington | E=2009 | F=2079940800 | G=6461316.036 | H=412691000 | I=6421750.827 | J=12883067 | K=2406 | L=20637856.03 | M=12883067 | N=0.0448 | O=12930760 | P=47693 | Q=15738.69 | R=0 | S=0 | U=12915021
+r7: A=000100002010 | B=1 | C=00010000 | D=Abington | E=2010 | F=2225081800 | G=6588858.746 | H=433658000 | I=6495074.322 | J=13083933 | K=2383 | L=21198331.66 | M=13083933 | N=0.0195 | O=13166864 | P=82931 | Q=12439.65 | R=0 | S=0 | T=0 | U=13154424
+r8: A=000100002011 | B=1 | C=00010000 | D=Abington | E=2011 | F=2225081800 | G=6578053.103 | H=459381000 | I=6285096.429 | J=12863150 | K=2298 | L=20203343.31 | M=12863150 | N=-0.0056 | O=13080759 | P=217609 | Q=65282.7 | R=0 | S=0 | U=13015476
+r9: A=000100002012 | B=1 | C=00010000 | D=Abington | E=2012 | F=2013972500 | G=6339552.373 | H=471377000 | I=6901432.163 | J=13240985 | K=2146 | L=19449916.88 | M=13240985 | N=0.043 | O=13575141 | P=334156 | Q=66831.2 | R=0 | S=0 | U=13508310
+r10: A=000100002013 | B=1 | C=00010000 | D=Abington | E=2013 | F=2013972500 | G=6487670.788 | H=453616000 | I=7314057.532 | J=13801728 | K=2149 | L=20549834.9 | M=13801728 | N=0.0438 | O=14099974 | P=298246 | Q=44736.9 | R=0 | S=0 | U=14055237
+r11: A=000100002014 | B=1 | C=00010000 | D=Abington | E=2014 | F=1883200100 | G=6699160.382 | H=468340000 | I=7231586.805 | J=13930747 | K=2154 | L=21182076.81 | M=13930747 | N=0.0422 | O=14648368 | P=717621 | Q=107643.15 | R=0 | S=0 | T=0 | U=14540725
+r12: A=000100002015 | B=1 | C=00010000 | D=Abington | E=2015 | F=1883200100 | G=6825561 | H=482096000 | I=7286097 | J=14111658 | K=2104 | L=20584188 | M=14111658 | N=0.0334 | O=15026385 | P=914727 | Q=457364 | R=0 | S=0 | U=14569022
+r13: A=000100002016 | B=1 | C=00010000 | D=Abington | E=2016 | F=1759005600 | G=6697977.589 | H=496076000 | I=7406433.334 | J=14104411 | K=2104 | L=21213859.49 | M=14104411 | N=0.0426 | O=15189662 | P=1085251 | Q=542625.5 | R=0 | S=0 | U=14647037
+r14: A=000100002017 | B=1 | C=00010000 | D=Abington | E=2017 | F=1759005600 | G=6669702.631 | H=516549000 | I=7593654.145 | J=14263357 | K=2104 | L=21821619.11 | M=14263357 | N=0.0298 | O=15083519 | P=820162 | Q=697137.7 | R=0 | S=0 | U=14386381
+r15: A=000100002018 | B=1 | C=00010000 | D=Abington | E=2018 | F=1892537300 | G=6717730.877 | H=537854000 | I=7663291.446 | J=14381022 | K=2074 | L=22041488 | M=14381022 | N=0.036 | O=14904291 | P=523269 | Q=444778.65 | R=0 | S=0 | U=14459512
+r16: A=000100002019 | B=1 | C=00010000 | D=Abington | E=2019 | F=1892537300 | G=6956996 | H=557268000 | I=7972124 | J=14929120 | K=2139 | L=23444579 | M=14929120 | N=0.0445 | O=15102960 | P=173840 | Q=173840 | R=0 | S=0 | U=14929120
+r17: A=000100002020 | B=1 | C=00010000 | D=Abington | E=2020 | F=2103633000 | G=7269835.844 | H=574456000 | I=8605888.483 | J=15875724 | K=2200 | L=25051373.09 | M=15875724 | N=0.0377 | O=14929120 | P=0 | Q=0 | R=383776 | S=0 | U=15491948
+r18: A=000100002021 | B=1 | C=00010000 | D=Abington | E=2021 | F=2103633000 | G=7626825.396 | H=597856000 | I=8568761.266 | J=16195587 | K=2281 | L=26838073.19 | M=16195587 | N=0.0568 | O=16371891 | P=176304 | Q=176304 | R=0 | S=0 | U=16195587
+r19: A=000100002022 | B=1 | C=00010000 | D=Abington | E=2022 | F=2379458500 | G=7913691.266 | H=640153000 | I=9089371.097 | J=17003062 | K=2281 | L=28150953.47 | M=17003062 | N=0.0333 | O=16734900 | P=0 | Q=0 | R=268162 | S=0 | U=16734900
+r20: A=000200002007 | B=2 | C=00020000 | D=Acton | E=2007 | F=3398232500 | G=11496027.89 | H=850231000 | I=13863970.64 | J=25359999 | K=4656 | L=35527796.6 | M=25359999 | N=0.0512 | O=29587223 | P=4227224 | Q=845444.8 | R=0 | U=28741778
+r21: A=000200002008 | B=2 | C=00020000 | D=Acton | E=2008 | F=3909226500 | G=11503502 | H=921360000 | I=14537737 | J=26041239 | K=4715 | L=37746481 | M=26041239 | N=0.0411 | O=29923066 | P=3881827 | Q=970457 | R=0 | S=0 | U=28952609
+r22: A=000200002009 | B=2 | C=00020000 | D=Acton | E=2009 | F=3909226500 | G=12143974.42 | H=987641000 | I=15368361.34 | J=27512336 | K=4771 | L=40206774.27 | M=27512336 | N=0.0448 | O=30249686 | P=2737350 | Q=903325.5 | R=0 | S=0 | U=29346361
+r23: A=000200002010 | B=2 | C=00020000 | D=Acton | E=2010 | F=4102027500 | G=12146825.24 | H=1103337000 | I=16525132.29 | J=28671958 | K=4772 | L=41477788.45 | M=28671958 | N=0.0282 | O=30173928 | P=1501970 | Q=225295.5 | R=0 | S=0 | T=0 | U=29948633
+r24: A=000200002011 | B=2 | C=00020000 | D=Acton | E=2011 | F=4102027500 | G=12126904.6 | H=1224285000 | I=16750255.85 | J=28877160 | K=4818 | L=40974152 | M=28877160 | N=0.0307 | O=30868056 | P=1990896 | Q=597268.8 | R=0 | S=0 | U=30270787
+r25: A=000200002012 | B=2 | C=00020000 | D=Acton | E=2012 | F=3988811200 | G=12555919.96 | H=1170226000 | I=17133282.61 | J=29689203 | K=4809 | L=41691147.67 | M=29689203 | N=0.0313 | O=31218263 | P=1529060 | Q=305812 | R=0 | S=0 | U=30912451
+r26: A=000200002013 | B=2 | C=00020000 | D=Acton | E=2013 | F=3988811200 | G=12849278.68 | H=1085528000 | I=17502941.35 | J=30352220 | K=4781 | L=43158626.42 | M=30352220 | N=0.0299 | O=31836733 | P=1484513 | Q=222676.95 | R=0 | S=0 | U=31614056
+r27: A=000200002014 | B=2 | C=00020000 | D=Acton | E=2014 | F=3858859800 | G=13727229.88 | H=1216704000 | I=18786993.62 | J=32514224 | K=4806 | L=44173412.32 | M=32514224 | N=0.0299 | O=32559316 | P=45092 | Q=6763.8 | R=0 | S=0 | T=0 | U=32552552
+r28: A=000200002015 | B=2 | C=00020000 | D=Acton | E=2015 | F=3858859800 | G=13986237 | H=1245096000 | I=18817601 | J=32803838 | K=4801 | L=44746241 | M=32803838 | N=0.0391 | O=33825356 | P=1021518 | Q=510759 | R=0 | S=0 | U=33314597
+r29: A=000200002016 | B=2 | C=00020000 | D=Acton | E=2016 | F=3865006000 | G=14717249.09 | H=1355941000 | I=20244250.12 | J=34961499 | K=4742 | L=45203615 | M=34961499 | N=0.0404 | O=34660507 | P=0 | Q=0 | R=300992 | S=0 | U=34660507
+r30: A=000200002017 | B=2 | C=00020000 | D=Acton | E=2017 | F=3865006000 | G=14655121.44 | H=1315982000 | I=19345913.3 | J=34001035 | K=4691 | L=45015298 | M=34001035 | N=0.0432 | O=36157841 | P=2156806 | Q=1833285.1 | R=0 | S=0 | U=34324556
+r31: A=000200002018 | B=2 | C=00020000 | D=Acton | E=2018 | F=4306412900 | G=15285998.8 | H=1438171000 | I=20490920.44 | J=35776919 | K=4649 | L=45937475.01 | M=35776919 | N=0.0453 | O=35879458 | P=102539 | Q=87158.15 | R=0 | S=0 | U=35792300
+r32: A=000200002019 | B=2 | C=00020000 | D=Acton | E=2019 | F=4306412900 | G=15830440 | H=1443207000 | I=20646125 | J=36476566 | K=4623 | L=47187756 | M=36476566 | N=0.0419 | O=37291997 | P=815431 | Q=815431 | R=0 | S=0 | U=36476566
+r33: A=000200002020 | B=2 | C=00020000 | D=Acton | E=2020 | F=4597929200 | G=15889744.32 | H=1643014000 | I=24613887.33 | J=40503632 | K=4618 | L=49163505.5 | M=40503632 | N=0.037 | O=36476566 | P=0 | Q=0 | R=2677433 | S=364766 | U=38190965
+r34: A=000200002021 | B=2 | C=00020000 | D=Acton | E=2021 | F=4597929200 | G=16670019.53 | H=1569766000 | I=22498645.32 | J=39168665 | K=4479 | L=49170930.11 | M=39168665 | N=0.0341 | O=39493277 | P=324612 | Q=324612 | R=0 | S=0 | U=39168665
+r35: A=000200002022 | B=2 | C=00020000 | D=Acton | E=2022 | F=4940912200 | G=16432668.91 | H=1656423000 | I=23519132.68 | J=39951802 | K=4348 | L=49645542.97 | M=39951802 | N=0.0329 | O=40457314 | P=505512 | Q=505512 | R=0 | S=0 | U=39951802
+... sampled rows:
+r1186: A=007400002021 | B=74 | C=00740000 | D=Deerfield | E=2021 | F=711485200 | G=2579524.752 | H=222279000 | I=3185810.104 | J=5765335 | K=613 | L=6912780.921 | M=5703044 | N=0.0484 | O=5606753 | P=0 | Q=0 | R=96291 | S=0 | U=5606753
+r1462: A=009200002009 | B=92 | C=00920000 | D=Essex | E=2009 | F=830348600 | G=2579469.918 | H=180370000 | I=2806679.081 | J=5386149 | K=524 | L=4428531 | M=3653538 | N=0.0632 | O=3983502 | P=329964 | Q=108888.12 | R=0 | S=0 | U=3874614
+r1510: A=009500002009 | B=95 | C=00950000 | D=Fall River | E=2009 | F=6431873600 | G=19980553.31 | H=1278527000 | I=19894744.06 | J=39875297 | K=12026 | L=126255287.8 | M=39875297 | N=0.0517 | O=18723529 | P=0 | Q=0 | R=21151768 | S=356062 | U=19079591
+r1909: A=012000002008 | B=120 | C=01200000 | D=Hampden | E=2008 | F=533914600 | G=1571126 | H=162414000 | I=2562660 | J=4133786 | K=964 | L=7595848 | M=4133786 | N=0.0497 | O=5007768 | P=873982 | Q=218496 | R=0 | S=0 | U=4789273
+r2486: A=015600002009 | B=156 | C=01560000 | D=Leyden | E=2009 | F=71633100 | G=222527.5343 | H=18476000 | I=287499.0448 | J=510027 | K=96 | L=862191 | M=510027 | N=0.0447 | O=620953 | P=110926 | Q=36605.58 | R=0 | S=0 | U=584347
+r2650: A=016600002013 | B=166 | C=01660000 | D=Manchester | E=2013 | F=2434992400 | G=7843914.981 | H=374666000 | I=6041075.886 | J=13884991 | K=880 | L=8012945 | M=6610680 | N=0.0354 | O=6195453 | P=0 | Q=0 | R=355391 | S=59836 | U=6255289
+r2716: A=017000002015 | B=170 | C=01700000 | D=Marlborough | E=2015 | F=4792191300 | G=17369049 | H=1175800000 | I=17770305 | J=35139353 | K=5134 | L=57665584 | M=35139353 | N=-0.0044 | O=36958739 | P=1819386 | Q=909693 | R=0 | S=0 | U=36049046
+r2722: A=017000002021 | B=170 | C=01700000 | D=Marlborough | E=2021 | F=5880360000 | G=21319535.77 | H=1482417000 | I=21246717.22 | J=42566253 | K=5763 | L=75901211.87 | M=42566253 | N=0.0345 | O=41253470 | P=0 | Q=0 | R=1312783 | S=0 | U=41253470
+r2918: A=018300002009 | B=183 | C=01830000 | D=Middlefield | E=2009 | F=55137500 | G=171284.112 | H=8736000 | I=135938.0632 | J=307222 | K=67 | L=605468.47 | M=307222 | N=0.031 | O=383943 | P=76721 | Q=25317.93 | R=0 | S=0 | U=358625
+r3092: A=019400002007 | B=194 | C=01940000 | D=Montgomery | E=2007 | F=71999500 | G=243570.2267 | H=20464000 | I=333688.4861 | J=577259 | K=103 | L=831365.98 | M=577259 | N=0.0586 | O=615174 | P=37915 | Q=7583 | R=0 | U=607591
+r3318: A=020800002009 | B=208 | C=02080000 | D=Norfolk | E=2009 | F=1546041200 | G=4802762.078 | H=420060000 | I=6536417.447 | J=11339180 | K=1828 | L=15332555.3 | M=11339180 | N=0.0386 | O=9502823 | P=0 | Q=0 | R=1836357 | S=182993 | U=9685816
+r3333: A=020900002008 | B=209 | C=02090000 | D=North Adams | E=2008 | F=642933300 | G=1891930 | H=185106000 | I=2920707 | J=4812637 | K=1989 | L=18639768 | M=4812637 | N=0.0353 | O=3668266 | P=0 | Q=0 | R=1144371 | S=35432 | U=3703698
+r3704: A=023200002011 | B=232 | C=02320000 | D=Pepperell | E=2011 | F=1408517400 | G=4164027.702 | H=360004000 | I=4925453.719 | J=9089481 | K=2149 | L=18805808.45 | M=9089481 | N=0.0163 | O=8566925 | P=0 | Q=0 | R=522556 | S=0 | U=8566925
+r3896: A=024400002011 | B=244 | C=02440000 | D=Randolph | E=2011 | F=3710162500 | G=10968426.4 | H=759030000 | I=10384793.33 | J=21353220 | K=3481 | L=35630727.62 | M=21353220 | N=0.027 | O=23754780 | P=2401560 | Q=720468 | R=0 | S=0 | U=23034312
+r4390: A=027500002009 | B=275 | C=02750000 | D=Southampton | E=2009 | F=566148000 | G=1758733.302 | H=153852000 | I=2394041.082 | J=4152774 | K=983 | L=8313987.52 | M=4152774 | N=0.0575 | O=4451364 | P=298590 | Q=98534.7 | R=0 | S=0 | U=4352829
+r4404: A=027600002007 | B=276 | C=02760000 | D=Southborough | E=2007 | F=2094098400 | G=7084216.168 | H=608862000 | I=9928178.217 | J=17012394 | K=2045 | L=15491527.87 | M=12780510 | N=0.0626 | O=12153176 | P=0 | Q=0 | R=627334 | U=12153176
+r4503: A=028200002010 | B=282 | C=02820000 | D=Sterling | E=2010 | F=1217696100 | G=3605812.424 | H=292301000 | I=4377912.363 | J=7983725 | K=1341 | L=11539582.71 | M=7983725 | N=0.024 | O=8167141 | P=183416 | Q=27512.4 | R=0 | S=0 | T=0 | U=8139629
+r4620: A=028900002015 | B=289 | C=02890000 | D=Sunderland | E=2015 | F=360358900 | G=1306102 | H=89648000 | I=1354884 | J=2660986 | K=332 | L=3288889 | M=2660986 | N=0.026 | O=2673369 | P=12383 | Q=6192 | R=0 | S=0 | U=2667178
+r4675: A=029200002022 | B=292 | C=02920000 | D=Swansea | E=2022 | F=2431716500 | G=8087492.86 | H=586915000 | I=8333458.153 | J=16420951 | K=2188 | L=26660979.67 | M=16420951 | N=0.0416 | O=17069971 | P=649020 | Q=649020 | R=0 | S=0 | U=16420951
+r4897: A=030600002020 | B=306 | C=03060000 | D=Wales | E=2020 | F=170538800 | G=589356.1667 | H=41986000 | I=628989.5725 | J=1218346 | K=271 | L=3149279.068 | M=1218346 | N=0.0375 | O=1203833 | P=30631 | Q=30631 | R=0 | S=0 | U=1218346
+r5316: A=033300002007 | B=333 | C=03330000 | D=West Stockbridge | E=2007 | F=292249800 | G=988664.5051 | H=30111000 | I=490993.6476 | J=1479658 | K=178 | L=1435396 | M=1184202 | N=0.0551 | O=1964804 | P=780602 | Q=156120.4 | R=0 | U=1808684
+r5452: A=034100002015 | B=341 | C=03410000 | D=Williamstown | E=2015 | F=1101167500 | G=3991124 | H=239932000 | I=3626182 | J=7617306 | K=707 | L=6687469 | M=5517162 | N=0.033 | O=6148030 | P=630868 | Q=315434 | R=0 | S=0 | U=5832596
+r5770: A=013500002023 | B=135 | C=01350000 | D=Holland | E=2023 | F=368404300 | G=1335020.318 | H=89724000 | I=1367536.803 | J=2702557 | K=311 | L=4356690.937 | M=2702557 | N=0.0452 | O=2534682 | P=0 | Q=0 | R=167875 | S=24251 | U=2558933
+r5916: A=028100002023 | B=281 | C=02810000 | D=Springfield | E=2023 | F=9395931000 | G=34048893.53 | H=2625647000 | I=40019046.22 | J=74067940 | K=28613 | L=483882872.1 | M=74067940 | N=0.0257 | O=44285268 | P=0 | Q=0 | R=29782672 | S=431757 | U=44717025
+r5968: A=033300002023 | B=333 | C=03330000 | D=West Stockbridge | E=2023 | F=410234100 | G=1486602.785 | H=58045000 | I=884698.3384 | J=2371301 | K=115 | L=1637862.761 | M=1351237 | N=0.035 | O=1310375 | P=0 | Q=0 | R=40862 | S=0 | U=1310375
+r5994: A=000700002024 | B=7 | C=00070000 | D=Amesbury | E=2024 | F=2989453900 | G=10564808.4 | H=733977000 | I=11252598.64 | J=21817407 | K=1964 | L=27399291.86 | M=21817407 | N=0.0274 | O=19629898 | P=0 | Q=0 | R=2187509 | S=382128 | U=20012026
+r6015: A=002800002024 | B=28 | C=00280000 | D=Berlin | E=2024 | F=775450700 | G=2740463.09 | H=198920000 | I=3049641.775 | J=5790105 | K=433.6712871 | L=5814729.227 | M=4797152 | N=0.0767 | O=3987550 | P=0 | Q=0 | R=809602 | S=74070 | U=4061620
+r6636: A=029700002025 | B=297 | C=02970000 | D=Tolland | E=2025 | F=225103100 | G=879164.4915 | H=15044000 | I=215308.2314 | J=1094473 | K=29 | L=429555.5377 | M=354383 | N=0.031 | O=423440 | P=69057 | Q=69057 | R=0 | S=0 | U=354383
+r6692: A=000100002026 | B=1 | C=00010000 | D=Abington | E=2026 | F=3278516900 | G=10631801.08 | H=762508000 | I=11970901.26 | J=22602702 | K=2305 | L=35757910.36 | M=22602702 | N=0.0326 | O=19685874 | P=0 | Q=0 | R=2916828 | S=381288 | U=20067162
+r6908: A=021700002026 | B=217 | C=02170000 | D=North Reading | E=2026 | F=5003201100 | G=16224726.15 | H=1371457000 | I=21531021.75 | J=37755748 | K=2304 | L=31769662.47 | M=26209972 | N=0.0158 | O=25209628 | P=0 | Q=0 | R=1000344 | S=248175 | U=25457803
+... last rows:
+r7036: A=034500002026 | B=345 | C=03450000 | D=Windsor | E=2026 | F=170569700 | G=553135.2062 | H=31294000 | I=491296.3328 | J=1044432 | K=66 | L=1032184.396 | M=851552 | N=0.0433 | O=778455 | P=0 | Q=0 | R=73097 | S=7461 | U=785916
+r7037: A=034600002026 | B=346 | C=03460000 | D=Winthrop | E=2026 | F=3873447100 | G=12561081.84 | H=871848000 | I=13687471.25 | J=26248553 | K=2054 | L=33114976.15 | M=26248553 | N=0.0305 | O=21862941 | P=0 | Q=0 | R=4385612 | S=424317 | U=22287258
+r7038: A=034700002026 | B=347 | C=03470000 | D=Woburn | E=2026 | F=12446872600 | G=40363578.3 | H=2129803000 | I=33436582.2 | J=73800161 | K=4731 | L=78778792.74 | M=64992504 | N=0.0714 | O=62470571 | P=0 | Q=0 | R=2521933 | S=583074 | U=63053645
+r7039: A=034800002026 | B=348 | C=03480000 | D=Worcester | E=2026 | F=24000575900 | G=77830725.5 | H=5285639000 | I=82981244.24 | J=160811970 | K=27173 | L=547442458.8 | M=160811970 | N=0.0526 | O=134386490 | P=0 | Q=0 | R=26425480 | S=1276710 | U=135663200
+r7040: A=034900002026 | B=349 | C=03490000 | D=Worthington | E=2026 | F=273533600 | G=887033.6539 | H=40530000 | I=636295.7873 | J=1523329 | K=122 | L=1728156.65 | M=1425729 | N=0.0453 | O=1228248 | P=0 | Q=0 | R=197481 | S=23500 | U=1251748
+r7041: A=035000002026 | B=350 | C=03500000 | D=Wrentham | E=2026 | F=3513910100 | G=11395150.41 | H=930238000 | I=14604157.92 | J=25999308 | K=1773 | L=24604377.92 | M=20298612 | N=0.0409 | O=19482844 | P=0 | Q=0 | R=815768 | S=187173 | U=19670017
+r7042: A=035100002026 | B=351 | C=03510000 | D=Yarmouth | E=2026 | F=10863736200 | G=35229674.22 | H=1077901000 | I=16922375.17 | J=52152049 | K=2458 | L=43062773.6 | M=35526788 | N=0.0329 | O=30706707 | P=0 | Q=0 | R=4820081 | S=594573 | U=31301280
+r7043: A=000000002026 | B=999 | C=00000000 | D=State | E=2026 | F=1955053248000 | G=6339981728 | H=403836493290 | I=6339981728 | J=12679963452 | K=905307 | L=1.531483416e+10 | M=9035752151 | N=0.04303931624 | O=8375231493 | P=59095752 | Q=59095752 | R=719616410 | S=57253008 | U=8377180537
+... column profiles (data rows below Excel row 3):
+  A [Org8Codefy]: {"non_empty": 7040, "distinct": 7040, "top_values": {"000000002007": 1, "000000002008": 1, "000000002009": 1, "000000002010": 1, "000000002011": 1, "000000002012": 1}}
+  B [LEANumCode]: {"non_empty": 7040, "numeric": 7040, "min": "1", "max": "999", "sum": "1255500", "distinct": 352, "top_values": {"1": 20, "10": 20, "100": 20, "101": 20, "102": 20, "103": 20}}
+  C [Org8Code]: {"non_empty": 7040, "distinct": 352, "top_values": {"00000000": 20, "00010000": 20, "00020000": 20, "00030000": 20, "00040000": 20, "00050000": 20}}
+  D [DistName]: {"non_empty": 7040, "distinct": 352, "top_values": {"Abington": 20, "Acton": 20, "Acushnet": 20, "Adams": 20, "Agawam": 20, "Alford": 20}}
+  E [fy]: {"non_empty": 7040, "numeric": 7040, "min": "2007", "max": "2026", "sum": "14196160", "distinct": 20, "value_counts": {"2007": 352, "2008": 352, "2009": 352, "2010": 352, "2011": 352, "2012": 352, "2013": 352, "2014": 352, "2015": 352, "2016": 352, "2017": 352, "2018": 352, "2019": 352, "2020": 352, "2021": 352, "2022": 352, "2023": 352, "2024": 352, "2025": 352, "2026": 352}}
+  F [eqv]: {"non_empty": 7040, "numeric": 7040, "min": "15112000", "max": "1955053248000", "sum": "47183468861600", "distinct": 3872, "top_values": {"100014300": 2, "1000266300": 2, "100069300": 2, "1001518900": 2, "1002346100": 2, "10029555000": 2}}
+  G [proplocaleffort]: {"non_empty": 7040, "numeric": 7040, "min": "51123.03927", "max": "6339981728", "sum": "1.619040377e+11", "distinct": 7040, "top_values": {"10005472.5": 1, "10006353.69": 1, "1000682.873": 1, "10009661": 1, "10012716.38": 1, "10014019.56": 1}}
+  H [income]: {"non_empty": 7040, "numeric": 7040, "min": "86000", "max": "4.320387808e+11", "sum": "1.084075128e+13", "distinct": 7013, "top_values": {"10385000": 2, "10847000": 2, "1269313000": 2, "151168000": 2, "17292000": 2, "259714000": 2}}
+  I [inclocaleffort]: {"non_empty": 7040, "numeric": 7040, "min": "1318.465678", "max": "6339981728", "sum": "1.619040377e+11", "distinct": 7037, "top_values": {"247481.3838": 2, "644955.8686": 2, "828319.6812": 2, "10002655.39": 1, "1000673.772": 1, "10008768.75": 1}}
+  J [cey]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "12679963452", "sum": "323807131161", "distinct": 7040, "top_values": {"0": 1, "10001891": 1, "1000346": 1, "1000481": 1, "10005489": 1, "10008667": 1}}
+  K [townenro]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "951287", "sum": "37290636", "distinct": 4056, "top_values": {"95": 16, "97": 12, "113": 11, "204": 11, "81": 11, "88": 11}}
+  L [townfoundbudget]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "1.531483416e+10", "sum": "4.287920447e+11", "distinct": 7035, "top_values": {"0": 3, "1534621.845": 2, "1568714": 2, "856769.4275": 2, "1.009017727e+10": 1, "1.012823838e+10": 1}}
+  M [targetlocacont]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "9035752151", "sum": "252985431706", "distinct": 7035, "top_values": {"0": 3, "1266063": 2, "1294189": 2, "706835": 2, "1000481": 1, "10005489": 1}}
+  N [mrgf]: {"non_empty": 7040, "numeric": 7040, "min": "-0.0662", "max": "0.2524", "sum": "269.3927393", "distinct": 889, "top_values": {"0.0357": 41, "0.0341": 39, "0.0386": 39, "0.0383": 38, "0.0392": 38, "0.0333": 37}}
+  O [prelcont]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "8375231493", "sum": "248656296262", "distinct": 6948, "top_values": {"0": 2, "10004773": 2, "10252722": 2, "10766387": 2, "11206200": 2, "11778558": 2}}
+  P [excess effort]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "494058912", "sum": "8125288830", "distinct": 4010, "top_values": {"0": 3026, "15255": 2, "369562": 2, "447578": 2, "504111": 2, "62776": 2}}
+  Q [effortred]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "254884714.5", "sum": "3375212423", "distinct": 4012, "top_values": {"0": 3026, "44476": 2, "447578": 2, "75992": 2, "100034.22": 1, "10012.6": 1}}
+  R [shortfall]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "745851507", "sum": "11952380122", "distinct": 3042, "top_values": {"0": 3996, "22141": 2, "356870": 2, "72380": 2, "1000344": 1, "1002410": 1}}
+  S [dollarincrement]: {"non_empty": 6689, "numeric": 6689, "min": "0", "max": "63801354", "sum": "762051918", "distinct": 1753, "top_values": {"0": 4935, "34910": 2, "6820": 2, "100046": 1, "10029067": 1, "100320": 1}}
+  T [acceleration]: {"non_empty": 715, "numeric": 715, "min": "0", "max": "97992044.71", "sum": "195984089.7", "distinct": 115, "top_values": {"0": 601, "1046921": 1, "1083877": 1, "1091166": 1, "110523": 1, "112597": 1}}
+  U [rlc]: {"non_empty": 7040, "numeric": 7040, "min": "0", "max": "8377180537", "sum": "2.467828423e+11", "distinct": 7036, "top_values": {"0": 3, "1266063": 2, "8462115": 2, "10004634": 1, "10004755": 1, "10004773": 1}}
+  V []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+
+### Sheet "consoldataAid": 32 rows x 22 columns (Excel rows 1..32, columns A..V)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=0 | B=<---selected district | C=440 | D=<---dropdown box, lea_order
+r2: A=No District Selected | C=2007 | D=2008 | E=2009 | F=2010 | G=2011 | H=2012 | I=2013 | J=2014 | K=2015 | L=2016 | M=2017 | N=2018 | O=2019 | P=2020 | Q=2021 | R=2022 | S=2023 | T=2024 | U=2025 | V=2026
+r3: C=FY07 | D=FY08 | E=FY09 | F=FY10 | G=FY11 | H=FY12 | I=FY13 | J=FY14 | K=FY15 | L=FY16 | M=FY17 | N=FY18 | O=FY19 | P=FY20 | Q=FY21 | R=FY22 | S=FY23 | T=FY24 | U=FY25 | V=FY26
+r4: A=6 | B=enrollment
+
+### Sheet "dataAid": 8767 rows x 27 columns (Excel rows 1..8767, columns A..AA)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=aid | U=10/19/25: added FY25 and FY26 data | V=edujobs
+r2: A=1 | B=2 | C=3 | D=4 | E=5 | F=6 | G=7 | H=8 | I=9 | J=10 | K=11 | L=12 | M=13 | N=14 | O=15 | P=16 | Q=17 | R=18 | S=19 | T=20 | V=1 | W=2 | X=3 | Y=4 | Z=5 | AA=6
+r3: A=Org8Codefy | B=LEANumCode | C=Org8Code | D=DistName | E=fy | F=distfoundenro | G=distfoundbudget | H=distrlc | I=disttargaidpct | J=foundaidinc | K=downpymtaidinc | L=growthaidinc | M=targaidphaseinaid | N=minaidinc | O=nonopred | P=c70aid | Q=rqdnss | R=c70aidreduct | S=holdharmlesslowinc | T=minaidadjustmentinc | V=Org8Codefy | W=LEANumCode | X=Org8Code | Y=fy | Z=sfsf | AA=edujobs
+r4: A=000000002007 | B=999 | C=00000000 | D=State | E=2007 | F=951287 | G=8014672861 | H=4876428772 | I=41 | J=149125333.5 | K=24669565.8 | L=41841254 | N=984767 | O=31943.17 | P=3505192039 | Q=8381620811 | V=000000002009 | W=999 | X=00000000 | Y=2009 | Z=411999998 | AA=0
+
+### Sheet "dataNSS": 455 rows x 22 columns (Excel rows 1..455, columns A..V)
+(not shown in detail: do NOT ask about this sheet)
+r1: F=c70profile jan2012 | I=c70 profile | J=c70 profile | K=c70 profile | L=comply15 | M=nss1617calc | N=nss1718calc | O=nss1819calc | P=nss1920calc
+r2: I=2014-06-01 | J=2014-07-01 | K=2016-01-01 | L=2017-02-16 | M=2018-09-01 | N=2019-07-01 | O=2019-07-01 | P=2021-02-01 | Q=2023-08-25 | R=2023-08-25 | S=2025-10-19 | T=2025-10-19 | U=2025-10-19 | V=2025-10-19
+r3: Q=source: nsscalc2021_2022-9-15_Final.xlsx | R=source: nsscalc2122_2023-7-25_Final.xlsx | S=source: nsscalc2223_2025-6-1_Final_LawrenceUpdate.xlsm | T=source: nsscalc2324_2025-10-2.xlsm | U=source: nsscalc2425_2025-10-2.xlsm | V=source: nsscalc2425_2025-10-2.xlsm
+r4: A=1 | B=2 | C=3 | D=4 | E=5 | F=6 | G=7 | H=8 | I=9 | J=10 | K=11 | L=12 | M=13 | N=14 | O=15 | P=16 | Q=17 | R=18
+
+### Sheet "dataLEAName": 581 rows x 6 columns (Excel rows 1..581, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=LEANumCode | B=DistName | D=LEANumCode | E=Nonop
+r2: A=1 | B=Abington | D=1 | E=1
+r3: A=2 | B=Acton | D=2 | E=0
+r4: A=3 | B=Acushnet | D=3 | E=1
+
+### Sheet "LEA Codes": 441 rows x 6 columns (Excel rows 1..441, columns A..F)
+(not shown in detail: do NOT ask about this sheet)
+r1: A=lea_order | B=LEA | C=District | D=Non-Op | E=lea_list
+r2: A=1 | B=1 | C=Abington | D=1 | E=1 Abington
+r3: A=2 | B=2 | C=Acton | D=0 | E=2 Acton
+r4: A=3 | B=3 | C=Acushnet | D=1 | E=3 Acushnet
+
+### Sheet "consolgraphs_targets": 23 rows x 7 columns (Excel rows 1..23, columns A..G)
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: B=contributions
+r3: B=Target | C=Required | F=Target | G=Actual
+r4: A=FY07 | E=FY07 | F=#VALUE!

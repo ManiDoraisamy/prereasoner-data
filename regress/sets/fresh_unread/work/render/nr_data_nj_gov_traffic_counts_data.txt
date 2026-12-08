@@ -1,0 +1,94 @@
+FILE nr_data_nj_gov_traffic_counts_data.csv (CSV). pandas.read_csv gives 31747 data rows x 15 columns.
+Columns and pandas dtypes: Station Number (str); Standard Route Identifier (str); Mile Marker (float64); Latitude (float64); Longitude (float64); County Code (int64); Municipal Code (int64); County (str); Municipality (str); Annual Average Daily Traffic (float64); Annual Average Daily Traffic North/East (See Direction Field) (float64); Annual Average Daily Traffic South/West (See Direction Field) (float64); Year (str); Station Type (str); Direction (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Station Number | B=Standard Route Identifier | C=Mile Marker | D=Latitude | E=Longitude | F=County Code | G=Municipal Code | H=County | I=Municipality | J=Annual Average Daily Traffic | K=Annual Average Daily Traffic North/East (See Direction Field) | L=Annual Average Daily Traffic South/West (See Direction Field) | M=Year | N=Station Type | O=Direction
+r2: A=11C088R | B=00000195__X100870 | C=0.01 | D=40.185074 | E=-74.56741 | F=13 | G=1351 | H=Monmouth | I=Upper Freehold Twp | J=1145 | K=1145 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r3: A=11C052R | B=00000195__A102720 | C=0.01 | D=40.165165 | E=-74.23401 | F=13 | G=1319 | H=Monmouth | I=Howell Twp | J=1240 | K=1240 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r4: A=12C178R | B=00000018__X101450 | C=0.24 | D=40.279329 | E=-74.087818 | F=13 | G=1336 | H=Monmouth | I=Tinton Falls Boro | J=1254 | K=1254 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r5: A=11C054R | B=00000195__A103160 | C=0.01 | D=40.163264 | E=-74.152115 | F=13 | G=1319 | H=Monmouth | I=Howell Twp | J=1291 | K=1291 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r6: A=11C096R | B=00000195__X103170 | C=0.01 | D=40.163628 | E=-74.15071 | F=13 | G=1319 | H=Monmouth | I=Howell Twp | J=1326 | K=1326 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r7: A=13C039R | B=00000018__B103500 | C=0.1 | D=40.41471 | E=-74.368608 | F=12 | G=1204 | H=Middlesex | I=East Brunswick Twp | J=1475 | K=1475 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r8: A=12C171R | B=00000018__B101470 | C=0.19 | D=40.28209 | E=-74.092611 | F=13 | G=1336 | H=Monmouth | I=Tinton Falls Boro | J=1479 | K=1479 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r9: A=13C042R | B=00000018__X103700 | C=0.01 | D=40.438451 | E=-74.393013 | F=12 | G=1204 | H=Middlesex | I=East Brunswick Twp | J=1545 | K=1545 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r10: A=11C091R | B=00000195__X102120 | C=0.01 | D=40.15494 | E=-74.34369 | F=15 | G=1511 | H=Ocean | I=Jackson Twp | J=2305 | K=2305 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r11: A=15C007 | B=00000195__A103400 | C=0.01 | D=40.16988 | E=-74.104943 | F=13 | G=1352 | H=Monmouth | I=Wall Twp | J=2601 | K=2601 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r12: A=13C040R | B=00000018__X103500 | C=0.01 | D=40.41424 | E=-74.368734 | F=12 | G=1204 | H=Middlesex | I=East Brunswick Twp | J=2632 | K=2632 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r13: A=11C049R | B=00000195__A102080 | C=0.01 | D=40.15445 | E=-74.34863 | F=15 | G=1511 | H=Ocean | I=Jackson Twp | J=3113 | K=3113 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r14: A=110445 | B=04000637__ | C=0.26 | D=39.943975 | E=-75.0511841 | F=4 | G=427 | H=Camden | I=Pennsauken Twp | J=3331 | K=3331 | L=0 | M=01/01/2021 | N=Classification 48hrs | O=North
+r15: A=11C094R | B=00000195__X102730 | C=0.01 | D=40.166153 | E=-74.23263 | F=13 | G=1319 | H=Monmouth | I=Howell Twp | J=4303 | K=4303 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r16: A=13C035R | B=00000018__B103450 | C=0.01 | D=40.410013 | E=-74.359218 | F=12 | G=1209 | H=Middlesex | I=Old Bridge Twp | J=4625 | K=4625 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r17: A=13C047R | B=00000018__A104210 | C=0.01 | D=40.49619 | E=-74.439502 | F=12 | G=1214 | H=Middlesex | I=New Brunswick City | J=4758 | K=4758 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r18: A=11C048R | B=00000195__A101670 | C=0.01 | D=40.159657 | E=-74.42338 | F=15 | G=1511 | H=Ocean | I=Jackson Twp | J=5261 | K=5261 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r19: A=15C008 | B=00000195__X103410 | C=0.01 | D=40.170352 | E=-74.10421 | F=13 | G=1352 | H=Monmouth | I=Wall Twp | J=5272 | K=5272 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r20: A=13C041R | B=00000018__B103700 | C=0.03 | D=40.439351 | E=-74.392189 | F=12 | G=1204 | H=Middlesex | I=East Brunswick Twp | J=8776 | K=8776 | L=0 | M=01/01/2021 | N=Volume 48hrs | O=North
+r21: A=13C053R | B=00000022__ | C=30.7 | D=40.597084 | E=-74.67855 | F=18 | G=1805 | H=Somerset | I=Branchburg Twp | J=212 | K=212 | L=0 | M=01/01/2021 | N=ramp | O=North
+r22: A=12N107R | B=00000287__ | C=34.5 | D=40.770683 | E=-74.48115 | F=14 | G=1422 | H=Morris | I=Morris Twp | J=497 | K=497 | L=0 | M=01/01/2021 | N=ramp | O=North
+r23: A=12N145R | B=00000287__ | C=34.5 | D=40.774614 | E=-74.478526 | F=14 | G=1422 | H=Morris | I=Morris Twp | J=798 | K=798 | L=0 | M=01/01/2021 | N=ramp | O=North
+r24: A=12N116R | B=00000287__ | C=40.9 | D=40.848755 | E=-74.42613 | F=14 | G=1429 | H=Morris | I=Parsippany-Troy Hills Twp | J=817 | K=817 | L=0 | M=01/01/2021 | N=ramp | O=North
+r25: A=13N097R | B=00000015__ | C=0.17 | D=41.0141965 | E=-74.6170366 | F=19 | G=1918 | H=Sussex | I=Sparta Twp | J=1023 | K=1023 | L=0 | M=01/01/2021 | N=ramp | O=North
+r26: A=12N091R | B=00000287__ | C=33.9 | D=40.766144 | E=-74.490265 | F=14 | G=1422 | H=Morris | I=Morris Twp | J=1100 | K=1100 | L=0 | M=01/01/2021 | N=ramp | O=North
+r27: A=13N100R | B=00000015__ | C=0.16 | D=41.04593 | E=-74.63206 | F=19 | G=1918 | H=Sussex | I=Sparta Twp | J=1269 | K=1269 | L=0 | M=01/01/2021 | N=ramp | O=North
+r28: A=12N118R | B=00000287__ | C=42.6 | D=40.87055 | E=-74.41848 | F=14 | G=1429 | H=Morris | I=Parsippany-Troy Hills Twp | J=1532 | K=1532 | L=0 | M=01/01/2021 | N=ramp | O=North
+r29: A=12N112R | B=00000287__ | C=36.8 | D=40.79943 | E=-74.46551 | F=14 | G=1424 | H=Morris | I=Morristown Town | J=1957 | K=1957 | L=0 | M=01/01/2021 | N=ramp | O=North
+r30: A=11C342R | B=00000078__ | C=27.2 | D=40.644589 | E=-74.714179 | F=18 | G=1801 | H=Somerset | I=Bedminster Twp | J=2091 | K=2091 | L=0 | M=01/01/2021 | N=ramp | O=North
+r31: A=12N100R | B=00000287__ | C=45 | D=40.902786 | E=-74.40622 | F=14 | G=1401 | H=Morris | I=Boonton Town | J=2144 | K=2144 | L=0 | M=01/01/2021 | N=ramp | O=North
+r32: A=12N093R | B=00000287__ | C=36.2 | D=40.794415 | E=-74.468 | F=14 | G=1424 | H=Morris | I=Morristown Town | J=2279 | K=2279 | L=0 | M=01/01/2021 | N=ramp | O=North
+r33: A=12N123R | B=00000287__ | C=53.8 | D=40.997543 | E=-74.307976 | F=14 | G=1433 | H=Morris | I=Riverdale Boro | J=2324 | K=2324 | L=0 | M=01/01/2021 | N=ramp | O=North
+r34: A=12N120R | B=00000287__ | C=47.4 | D=40.916443 | E=-74.36827 | F=14 | G=1421 | H=Morris | I=Montville Twp | J=2424 | K=2424 | L=0 | M=01/01/2021 | N=ramp | O=North
+r35: A=11C343R | B=00000078__ | C=31.3 | D=40.6458 | E=-74.64542 | F=18 | G=1801 | H=Somerset | I=Bedminster Twp | J=2811 | K=2811 | L=0 | M=01/01/2021 | N=ramp | O=North
+... sampled rows:
+r4639: A=7-4-649 | B=00000545__ | C=11.05 | D=40.10590393 | E=-74.67344216 | F=3 | G=307 | H=Burlington | I=Chesterfield Twp | J=4577 | K=2169 | L=2408 | M=01/01/2012 | N=Volume 48hrs | O=North/South
+r5740: A=8-7-794 | B=00000559__ | C=0.14 | D=39.30921428 | E=-74.6019923 | F=1 | G=121 | H=Atlantic | I=Somers Point City | J=7568 | K=3729 | L=3839 | M=01/01/2012 | N=Volume 48hrs | O=North/South
+r5934: A=2-4-667 | B=16081095__ | C=0.19 | D=40.92671171 | E=-74.14829264 | F=16 | G=1608 | H=Passaic | I=Paterson City | J=807 | K=328 | L=479 | M=01/01/2012 | N=Volume 48hrs | O=North/South
+r7529: A=090127 | B=00000561A_ | C=3.02 | D=39.495075 | E=-74.463828 | F=1 | G=111 | H=Atlantic | I=Galloway Twp | J=3258 | K=1577 | L=1681 | M=01/01/2013 | N=Volume 48hrs | O=North/South
+r9839: A=5-4-103 | B=00000078__ | C=15.77 | D=40.631581 | E=-74.924957 | F=10 | G=1025 | H=Hunterdon | I=Union Twp | J=105875 | K=50325 | L=55550 | M=01/01/2014 | N=Volume 48hrs | O=East/West
+r10493: A=000018 | B=00000018__ | C=26.55 | D=40.323296 | E=-74.268866 | F=13 | G=1328 | H=Monmouth | I=Marlboro Twp | J=48404 | K=23684 | L=24720 | M=01/01/2014 | N=Weigh in Motion | O=North/South
+r10757: A=131402 | B=14071014__ | C=0.12 | D=40.76389441 | E=-74.69324734 | F=14 | G=1407 | H=Morris | I=Chester Twp | J=432 | K=196 | L=236 | M=01/01/2014 | N=major | O=North/South
+r10780: A=110949 | B=09061754__ | C=0 | D=40.75758635 | E=-74.04948228 | F=9 | G=906 | H=Hudson | I=Jersey City | J=7982 | K=3570 | L=4412 | M=01/01/2014 | N=Volume 48hrs | O=North/South
+r11567: A=1057sj | B=06000662__ | C=0.49 | D=39.456529 | E=-75.220404 | F=6 | G=613 | H=Cumberland | I=Upper Deerfield Twp | J=2049 | K=1290 | L=759 | M=01/01/2014 | N=Volume 48hrs | O=East/West
+r12262: A=111909 | B=19000610__ | C=2.08 | D=41.0426953 | E=-74.84606316 | F=19 | G=1920 | H=Sussex | I=Stillwater Twp | J=2674 | K=1325 | L=1349 | M=01/01/2015 | N=Volume 48hrs | O=East/West
+r13227: A=1103b2 | B=03000679__ | C=1.95 | D=39.619209 | E=-74.454061 | F=3 | G=301 | H=Burlington | I=Bass River Twp | J=1225 | K=642 | L=583 | M=01/01/2015 | N=Volume 48hrs | O=North/South
+r14709: A=0112s4 | B=11111559__ | C=0.26 | D=40.2245833 | E=-74.7551444 | F=11 | G=1111 | H=Mercer | I=Trenton City | J=3001 | K=802 | L=2199 | M=01/01/2015 | N=Volume 48hrs | O=North/South
+r15477: A=7-0-538 | B=06000720__ | C=0.21 | D=39.42828755 | E=-75.20582417 | F=6 | G=605 | H=Cumberland | I=Fairfield Twp | J=1294 | K=603 | L=691 | M=01/01/2016 | N=Volume 48hrs | O=East/West
+r17455: A=2-3-014 | B=02000075__ | C=6.6 | D=41.07106 | E=-74.08543 | F=2 | G=263 | H=Bergen | I=Upper Saddle River Boro | J=5074 | K=2541 | L=2533 | M=01/01/2016 | N=major | O=North/South
+r17509: A=1-3-019 | B=00000521__ | C=8.4 | D=40.99759577 | E=-74.92696845 | F=21 | G=2109 | H=Warren | I=Hardwick Twp | J=1956 | K=997 | L=959 | M=01/01/2016 | N=major | O=North/South
+r17906: A=131901 | B=19000619__ | C=1.79 | D=41.06603042 | E=-74.83914869 | F=19 | G=1920 | H=Sussex | I=Stillwater Twp | J=736 | K=390 | L=346 | M=01/01/2016 | N=major | O=North/South
+r18375: A=11s081r | B=00000295__B105700 | C=56.97 | D=40.137534 | E=-74.715754 | F=3 | G=304 | H=Burlington | I=Bordentown Twp | K=3959 | M=01/01/2017 | N=ramp | O=North
+r18592: A=1103b6 | B=03000683__ | C=0.38 | D=39.983599 | E=-74.789153 | F=3 | G=323 | H=Burlington | I=Mount Holly Twp | J=3387 | K=1801 | L=1586 | M=01/01/2017 | N=Volume 48hrs | O=East/West
+r19480: A=13mc02 | B=00000012__ | C=9.08 | D=40.5049917 | E=-74.9017056 | F=10 | G=1021 | H=Hunterdon | I=Raritan Twp | J=9370 | K=4722 | L=4648 | M=01/01/2017 | N=major | O=East/West
+r21159: A=8-8-030 | B=00000548__ | C=3.19 | D=39.307756 | E=-74.925485 | F=6 | G=609 | H=Cumberland | I=Maurice River Twp | J=366 | K=218 | L=148 | M=01/01/2017 | N=Classification 48hrs | O=East/West
+r21703: A=5-8-398 | B=10101008__ | C=0.12 | D=40.6064056 | E=-74.9145861 | F=10 | G=1010 | H=Hunterdon | I=Franklin Twp | J=129 | K=44 | L=85 | M=01/01/2018 | N=Volume 48hrs | O=North/South
+r22973: A=12n922r | B=00000046__B105640 | D=40.89426287 | E=-74.24524221 | F=16 | G=1614 | H=Passaic | I=Wayne Twp | J=0 | K=7520 | L=0 | M=01/01/2018 | N=ramp | O=East
+r23556: A=13mc08 | B=00000206__ | C=56.54 | D=40.3842556 | E=-74.6603722 | F=11 | G=1110 | H=Mercer | I=Princeton Twp | J=18193 | K=9284 | L=8909 | M=01/01/2018 | N=major | O=North/South
+r23766: A=14mc03 | B=18011002__ | C=0.02 | D=40.6851722 | E=-74.7217417 | F=18 | G=1801 | H=Somerset | I=Bedminster Twp | J=992 | K=532 | L=460 | M=01/01/2018 | N=major | O=North/South
+r23870: A=110420 | B=04000616__ | C=2.39 | D=39.94781101 | E=-75.03125001 | F=4 | G=409 | H=Camden | I=Cherry Hill Twp | J=10147 | K=5294 | L=4853 | M=01/01/2018 | N=7 days volume | O=East/West
+r23954: A=13ms6a | B=00000537__ | C=26.99 | D=40.05414836 | E=-74.6582986 | F=3 | G=334 | H=Burlington | I=Springfield Twp | J=6907 | K=3475 | L=3432 | M=01/01/2018 | N=major | O=East/West
+r26439: A=17ms2a | B=00000047__ | C=20.42 | D=39.20255715 | E=-74.85770699 | F=5 | G=504 | H=Cape May | I=Dennis Twp | J=10794 | K=5268 | L=5526 | M=01/01/2019 | N=major | O=North/South
+r27527: A=131903 | B=19000613__ | C=5.47 | D=41.013956 | E=-74.656888 | F=19 | G=1918 | H=Sussex | I=Sparta Twp | J=3646 | K=1847 | L=1799 | M=01/01/2019 | N=major | O=North/South
+r31065: A=12n760r | B=00000003__X200650 | C=6.35 | D=40.811817 | E=-74.100105 | F=2 | G=256 | H=Bergen | I=Rutherford Boro | J=11414 | L=11414 | M=01/01/2020 | N=ramp | O=West
+r31192: A=7-4-202 | B=00000130__ | C=45.47 | D=40.068617 | E=-74.869228 | F=3 | G=305 | H=Burlington | I=Burlington City | J=32361 | K=16186 | L=16175 | M=01/01/2020 | N=Volume 48hrs | O=North/South
+... last rows:
+r31741: A=5-5-623 | B=10211318__ | C=0.07 | D=40.464747 | E=-74.845097 | F=10 | G=1021 | H=Hunterdon | I=Raritan Twp | J=517 | K=247 | L=270 | M=01/01/2020 | N=Volume 48hrs | O=North/South
+r31742: A=111424 | B=14000618__ | C=5.94 | D=40.95142977 | E=-74.41022259 | F=14 | G=1402 | H=Morris | I=Boonton Twp | J=2808 | K=1491 | L=1317 | M=01/01/2020 | N=Volume 48hrs | O=North/South
+r31743: A=5-6-080 | B=00000029__ | C=8.71 | D=40.255233 | E=-74.843147 | F=11 | G=1102 | H=Mercer | I=Ewing Twp | J=11885 | K=5800 | L=6084 | M=01/01/2020 | N=Volume 48hrs | O=North/South
+r31744: A=5-6-026 | B=00000033__ | C=0.37 | D=40.21755 | E=-74.751292 | F=11 | G=1111 | H=Mercer | I=Trenton City | J=12252 | K=5839 | L=6412 | M=01/01/2020 | N=Volume 48hrs | O=East/West
+r31745: A=111105 | B=11000611__ | C=1.62 | D=40.283881 | E=-74.806061 | F=11 | G=1102 | H=Mercer | I=Ewing Twp | J=5885 | K=2926 | L=2959 | M=01/01/2020 | N=Classification 48hrs | O=North/South
+r31746: A=111232 | B=12000614__ | C=11.52 | D=40.314094 | E=-74.419919 | F=12 | G=1213 | H=Middlesex | I=Monroe Twp | J=4444 | K=2381 | L=2063 | M=01/01/2020 | N=Volume 48hrs | O=East/West
+r31747: A=111235 | B=12000615__ | C=16.37 | D=40.406342 | E=-74.375431 | F=12 | G=1224 | H=Middlesex | I=Spotswood Boro | J=10132 | K=4957 | L=5175 | M=01/01/2020 | N=Volume 48hrs | O=North/South
+r31748: A=111234 | B=12000615__ | C=9.3 | D=40.331094 | E=-74.450956 | F=12 | G=1213 | H=Middlesex | I=Monroe Twp | J=4918 | K=2584 | L=2334 | M=01/01/2020 | N=Volume 48hrs | O=North/South
+... column profiles (data rows below Excel row 1):
+  A [Station Number]: {"non_empty": 31747, "distinct": 12704, "top_values": {"13ms8a": 79, "131601": 78, "13msaf": 78, "1-3-019": 77, "13mc01": 76, "13msac": 76}}
+  B [Standard Route Identifier]: {"non_empty": 31745, "distinct": 6593, "top_values": {"00000206__": 407, "00000009__": 368, "00000047__": 296, "00000287__": 274, "00000001__": 262, "00000070__": 250}}
+  C [Mile Marker]: {"non_empty": 31543, "numeric": 31543, "min": "0", "max": "136.14", "sum": "344061.355", "distinct": 3349, "top_values": {"0.01": 487, "0.02": 308, "0.12": 288, "0.03": 264, "0.11": 262, "0.09": 256}}
+  D [Latitude]: {"non_empty": 31747, "numeric": 31747, "min": "38.930142", "max": "41.34783504", "sum": "1277525.772", "distinct": 13630, "top_values": {"39.49743325": 81, "39.657805": 80, "39.66474589": 78, "40.3644333": 78, "39.86463392": 76, "40.96844112": 76}}
+  E [Longitude]: {"non_empty": 31747, "numeric": 31747, "min": "-75.539822", "max": "-73.91160833", "sum": "-2369056.564", "distinct": 13632, "top_values": {"-74.6059594": 81, "-75.06128576": 80, "-74.8836079": 78, "-74.8900167": 78, "-74.27831212": 76, "-75.05190482": 76}}
+  F [County Code]: {"non_empty": 31747, "numeric": 31747, "min": "1", "max": "21", "sum": "314423", "distinct": 21, "value_counts": {"1": 2193, "4": 2125, "2": 2088, "11": 2047, "3": 2006, "13": 1917, "12": 1898, "14": 1731, "8": 1659, "6": 1617, "15": 1516, "10": 1383, "7": 1243, "5": 1240, "21": 1161, "18": 1147, "20": 1078, "19": 1068, "16": 994, "17": 892, "9": 744}}
+  G [Municipal Code]: {"non_empty": 31747, "numeric": 31747, "min": "101", "max": "2123", "sum": "31930852", "distinct": 556, "top_values": {"1103": 446, "614": 414, "714": 378, "1021": 344, "506": 315, "111": 297}}
+  H [County]: {"non_empty": 31747, "distinct": 21, "value_counts": {"Atlantic": 2193, "Camden": 2125, "Bergen": 2088, "Mercer": 2047, "Burlington": 2006, "Monmouth": 1917, "Middlesex": 1898, "Morris": 1731, "Gloucester": 1659, "Cumberland": 1617, "Ocean": 1516, "Hunterdon": 1383, "Essex": 1243, "Cape May": 1240, "Warren": 1161, "Somerset": 1147, "Union": 1078, "Sussex": 1068, "Passaic": 994, "Salem": 892, "Hudson": 744}}
+  I [Municipality]: {"non_empty": 31747, "distinct": 539, "top_values": {"Hamilton Twp": 620, "Vineland City": 414, "Newark City": 378, "Washington Twp": 356, "Raritan Twp": 344, "Lawrence Twp": 334}}
+  J [Annual Average Daily Traffic]: {"non_empty": 30163, "numeric": 30163, "min": "0", "max": "194918", "sum": "332985087", "distinct": 15739, "top_values": {"0": 2031, "155": 12, "189": 12, "1360": 11, "159": 11, "501": 11}}
+  K [Annual Average Daily Traffic North/East (See Direction Field)]: {"non_empty": 30739, "numeric": 30739, "min": "0", "max": "96834", "sum": "181049128", "distinct": 11862, "top_values": {"0": 1008, "84": 20, "176": 18, "77": 17, "179": 16, "247": 16}}
+  L [Annual Average Daily Traffic South/West (See Direction Field)]: {"non_empty": 30728, "numeric": 30728, "min": "0", "max": "99962", "sum": "175813437", "distinct": 11710, "top_values": {"0": 1924, "80": 20, "66": 19, "194": 17, "166": 16, "585": 16}}
+  M [Year]: {"non_empty": 31747, "distinct": 11, "value_counts": {"01/01/2012": 3842, "01/01/2019": 3780, "01/01/2018": 3765, "01/01/2017": 3480, "01/01/2016": 3186, "01/01/2013": 3049, "01/01/2015": 2960, "01/01/2014": 2558, "01/01/2020": 2541, "01/01/2021": 2406, "01/01/2022": 180}}
+  N [Station Type]: {"non_empty": 31747, "distinct": 8, "value_counts": {"Volume 48hrs": 14578, "major": 5390, "Classification 48hrs": 5062, "ramp": 3632, "7 days volume": 2084, "Weigh in Motion": 617, "Continous Volume": 344, "Special": 40}}
+  O [Direction]: {"non_empty": 31747, "distinct": 6, "value_counts": {"North/South": 15690, "East/West": 11507, "North": 1326, "South": 1323, "East": 954, "West": 947}}

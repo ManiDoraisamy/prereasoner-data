@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data",
+ "file": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv",
+ "questions": [
+  {
+   "question": "addison total chapter 351 tax revenue across all years",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "27052234.81",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = round(float(df[df['Local Government Name'] == 'City of Addison']['Tax Code Ch. 351 Revenue'].sum()), 2)",
+   "qid": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#1",
+   "pass1": true,
+   "result": 27052234.81,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average arts funding allocated by the City of Alice across the fiscal years in which it reported arts revenue?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "41857",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = int(df[df['Local Government Name'] == 'City of Alice']['Arts Revenue'].mean())",
+   "qid": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#2",
+   "pass1": true,
+   "result": 41857,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many records are from county governments",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "74",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = int((df['Local Government Type'] == 'county').sum())",
+   "qid": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#3",
+   "pass1": true,
+   "result": 74,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total amount spent on advertising by the City of Addison across all reported fiscal years?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "18155578.58",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = round(float(df[df['Local Government Name'] == 'City of Addison']['Advertising Revenue'].sum()), 2)",
+   "qid": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#4",
+   "pass1": true,
+   "result": 18155578.58,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which fiscal year had the highest number of local hotel occupancy tax reports filed?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2022",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = str(df['Fiscal Year'].value_counts().idxmax())",
+   "qid": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#5",
+   "pass1": true,
+   "result": "2022",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "local government type with fewest entries",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "village",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = str(df['Local Government Type'].value_counts().idxmin())",
+   "qid": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#6",
+   "pass1": true,
+   "result": "village",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

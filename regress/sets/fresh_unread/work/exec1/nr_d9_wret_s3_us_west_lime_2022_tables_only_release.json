@@ -1,0 +1,94 @@
+{
+ "id": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release",
+ "file": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx",
+ "questions": [
+  {
+   "question": "total hydrated lime sold or used across southern divisions in 2022, in thousand metric tons",
+   "sheet": "T2",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1260",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T2', header=None)\n\nidx_2022 = df[df[0].astype(str).str.contains('2022', na=False)].index.tolist()[-1]\ndf_2022 = df.iloc[idx_2022:]\n\ndivisions = ['South Atlantic', 'East South Central', 'West South Central']\ntotal = 0\nfor div in divisions:\n    row = df_2022[df_2022[0].astype(str).str.contains(div, na=False)]\n    total += float(row.iloc[0, 2])\n\nresult = int(total) if total.is_integer() else total",
+   "qid": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#1",
+   "pass1": true,
+   "result": 1260,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average annual value of commercial lime sales by U.S. producers from 2018 through 2022, in thousands of dollars?",
+   "sheet": "T1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2186000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T1', header=None)\n\nstart_idx = df[df[0].astype(str).str.contains('commercial sales', case=False, na=False)].index[0]\nend_idx = df[df[0].astype(str).str.contains('captive consumption', case=False, na=False)].index[0]\nsub_df = df.iloc[start_idx:end_idx]\n\nval_row = sub_df[sub_df[0].astype(str).str.startswith('Value')].iloc[0]\nyears_cols = [3, 5, 7, 9, 11]\nvals = [float(val_row[c]) for c in years_cols]\navg = sum(vals) / len(vals)\nresult = int(avg) if avg.is_integer() else avg",
+   "qid": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#2",
+   "pass1": true,
+   "result": 2186000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "count of countries producing at least 5 million metric tons of lime in 2022",
+   "sheet": "T8",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T8', header=None)\n\ntotal_idx = df[df[0].astype(str).str.strip() == 'Total'].index[0]\ndata_df = df.iloc[6:total_idx]\ndata_df = data_df[~data_df[0].astype(str).str.startswith('Other')]\n\nvals = pd.to_numeric(data_df[10], errors='coerce')\nresult = int((vals >= 5000).sum())",
+   "qid": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#3",
+   "pass1": true,
+   "result": 8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In 2022, what was the total quantity of hydrated lime sold or used for flue gas treatment across utility powerplants, incinerators, and industrial boilers, in thousand metric tons?",
+   "sheet": "T4",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "495",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T4', header=None)\n\ncategories = [\n    'Utility powerplants',\n    'Incinerators',\n    'Industrial boilers and other flue gas treatment'\n]\n\ntotal = 0\nfor cat in categories:\n    row = df[df[0].astype(str).str.strip() == cat]\n    total += float(row.iloc[0, 4])\n\nresult = int(total) if total.is_integer() else total",
+   "qid": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#4",
+   "pass1": true,
+   "result": 495,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 destination countries for us quicklime exports by tonnage in 2022",
+   "sheet": "T6",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Canada\", \"Mexico\", \"China\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T6', header=None)\n\nstart_idx = df[df[0].astype(str).str.strip() == 'Quicklime:'].index[0]\ntotal_idx = df.iloc[start_idx + 1:].loc[df[0].astype(str).str.strip() == 'Total'].index[0]\n\nsub_df = df.iloc[start_idx + 1:total_idx].copy()\nsub_df = sub_df[~sub_df[0].astype(str).str.startswith('Other')]\n\nsub_df[6] = pd.to_numeric(sub_df[6], errors='coerce')\ntop3 = sub_df.sort_values(by=6, ascending=False).head(3)\nresult = top3[0].str.strip().tolist()",
+   "qid": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#5",
+   "pass1": true,
+   "result": [
+    "Canada",
+    "Mexico",
+    "China"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did apparent consumption of lime in the United States increase between 2021 and 2022?",
+   "sheet": "T1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T1', header=None)\n\nrow = df[df[0].astype(str).str.contains('Consumption, apparent', na=False)].iloc[0]\nval_2021 = float(row[9])\nval_2022 = float(row[11])\n\nresult = 'yes' if val_2022 > val_2021 else 'no'",
+   "qid": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

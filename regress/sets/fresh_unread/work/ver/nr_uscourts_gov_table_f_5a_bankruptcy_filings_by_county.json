@@ -1,0 +1,35 @@
+{
+ "id": "nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county",
+ "answers": [
+  {
+   "id": "nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county#13",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county.xlsx', sheet_name='Table F-5A', header=None)\ndc_idx = df[df[0] == 'DC'].index[0]\nnext_idx = df.loc[dc_idx + 1:][df.loc[dc_idx + 1:, 1].isna()].index[0]\ndc_outside = df.loc[dc_idx + 1:next_idx - 1]\ndc_outside = dc_outside[dc_outside[1].astype(str).str.contains(r'\\*')]\nresult = int(dc_outside[5].astype(int).sum())"
+  },
+  {
+   "id": "nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county#14",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county.xlsx', sheet_name='Table F-5A', header=None)\ndc_idx = df[df[0] == 'DC'].index[0]\nnext_idx = df.loc[dc_idx + 1:][df.loc[dc_idx + 1:, 1].isna()].index[0]\ndc_outside = df.loc[dc_idx + 1:next_idx - 1]\nva_counties = dc_outside[dc_outside[1].astype(str).str.startswith('51')]\nresult = int(va_counties[3].astype(int).sum())"
+  },
+  {
+   "id": "nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county#15",
+   "answer": "1.35",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county.xlsx', sheet_name='Table F-5A', header=None)\ndc_idx = df[df[0] == 'DC'].index[0]\nnext_idx = df.loc[dc_idx + 1:][df.loc[dc_idx + 1:, 1].isna()].index[0]\ndc_outside = df.loc[dc_idx + 1:next_idx - 1]\ndc_outside = dc_outside[dc_outside[1].astype(str).str.contains(r'\\*')]\nresult = float(dc_outside[12].astype(int).mean())"
+  },
+  {
+   "id": "nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county#16",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county.xlsx', sheet_name='Table F-5A', header=None)\ndc_idx = df[df[0] == 'DC'].index[0]\nnext_idx = df.loc[dc_idx + 1:][df.loc[dc_idx + 1:, 1].isna()].index[0]\ndc_outside = df.loc[dc_idx + 1:next_idx - 1]\ndc_outside = dc_outside[dc_outside[1].astype(str).str.contains(r'\\*')]\nresult = int((dc_outside[7].astype(int) > 0).sum())"
+  },
+  {
+   "id": "nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county#17",
+   "answer": "[\"CUMBERLAND\", \"MONTGOMERY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county.xlsx', sheet_name='Table F-5A', header=None)\ndc_idx = df[df[0] == 'DC'].index[0]\nnext_idx = df.loc[dc_idx + 1:][df.loc[dc_idx + 1:, 1].isna()].index[0]\ndc_outside = df.loc[dc_idx + 1:next_idx - 1]\ndc_outside = dc_outside[dc_outside[1].astype(str).str.contains(r'\\*')]\ndc_outside[7] = dc_outside[7].astype(int)\ntop2 = dc_outside.sort_values(by=7, ascending=False).head(2)\nresult = top2[0].tolist()"
+  },
+  {
+   "id": "nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county#18",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county.xlsx', sheet_name='Table F-5A', header=None)\ndc_idx = df[df[0] == 'DC'].index[0]\nnext_idx = df.loc[dc_idx + 1:][df.loc[dc_idx + 1:, 1].isna()].index[0]\ndc_outside = df.loc[dc_idx + 1:next_idx - 1]\nmd_cases = dc_outside[dc_outside[1].astype(str).str.startswith('24')][2].astype(int).sum()\nva_cases = dc_outside[dc_outside[1].astype(str).str.startswith('51')][2].astype(int).sum()\nresult = 'yes' if md_cases > va_cases else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_colorado_gov_unemployment_estimates_in_colorado",
+ "answers": [
+  {
+   "id": "nr_data_colorado_gov_unemployment_estimates_in_colorado#1",
+   "answer": "889742",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_unemployment_estimates_in_colorado.csv')\nsub = df[(df['areaname'] == 'Colorado') & (df['periodyear'] == 1976) & (df['adjusted'] == 0) & (df['pertypdesc'] == 'Monthly')]\nresult = int(sub['unemp'].sum())"
+  },
+  {
+   "id": "nr_data_colorado_gov_unemployment_estimates_in_colorado#2",
+   "answer": "6.05",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_unemployment_estimates_in_colorado.csv')\nsub = df[(df['areaname'] == 'Colorado') & (df['periodyear'] == 1976) & (df['adjusted'] == 0) & (df['pertypdesc'] == 'Monthly') & (df['period'].isin([1, 2, 3, 4, 5, 6]))]\nresult = float(sub['unemprate'].mean())"
+  },
+  {
+   "id": "nr_data_colorado_gov_unemployment_estimates_in_colorado#3",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_unemployment_estimates_in_colorado.csv')\nsub = df[(df['areaname'] == 'Colorado') & (df['periodyear'] == 1976) & (df['adjusted'] == 0) & (df['pertypdesc'] == 'Monthly')]\nresult = int((sub['unemprate'] >= 6.0).sum())"
+  },
+  {
+   "id": "nr_data_colorado_gov_unemployment_estimates_in_colorado#4",
+   "answer": "3637286",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_unemployment_estimates_in_colorado.csv')\nsub = df[(df['areaname'] == 'Colorado') & (df['periodyear'] == 1976) & (df['adjusted'] == 0) & (df['pertypdesc'] == 'Monthly') & (df['period'].isin([1, 2, 3]))]\nresult = int(sub['laborforce'].sum())"
+  },
+  {
+   "id": "nr_data_colorado_gov_unemployment_estimates_in_colorado#5",
+   "answer": "1976-05",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_unemployment_estimates_in_colorado.csv')\nsub = df[(df['areaname'] == 'Colorado') & (df['periodyear'] == 1976) & (df['adjusted'] == 0) & (df['pertypdesc'] == 'Monthly')]\nmin_row = sub.loc[sub['unemprate'].idxmin()]\nresult = f\"{int(min_row['periodyear'])}-{int(min_row['period']):02d}\""
+  },
+  {
+   "id": "nr_data_colorado_gov_unemployment_estimates_in_colorado#6",
+   "answer": "County",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_colorado_gov_unemployment_estimates_in_colorado.csv')\nresult = str(df['areatyname'].value_counts().idxmax())"
+  }
+ ]
+}

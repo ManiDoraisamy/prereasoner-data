@@ -1,0 +1,66 @@
+{
+ "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2",
+ "file": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx",
+ "questions": [
+  {
+   "question": "What was the average monthly total of nonimmigrant admissions across all twelve months in fiscal year 2023?",
+   "sheet": "Table 31",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5685603.333333333",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx', sheet_name='Table 31', header=None)\n# Months are in rows 8 to 19 (Excel rows 9 to 20)\nmonth_rows = df.iloc[8:20, [0, 1]].dropna()\nvalues = pd.to_numeric(month_rows[1], errors='coerce')\nresult = float(values.mean())",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2#1"
+  },
+  {
+   "question": "total nonimmigrant admissions for male age groups 20 to 39 in fiscal year 2023",
+   "sheet": "Table 29",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "13196550",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx', sheet_name='Table 29', header=None)\n# Male age groups: Excel rows 48 to 51 (df indices 47 to 50)\ntarget_ages = ['20 to 24 years', '25 to 29 years', '30 to 34 years', '35 to 39 years']\nmale_section = df.iloc[43:58]\nfiltered = male_section[male_section[0].isin(target_ages)]\nresult = int(pd.to_numeric(filtered[1]).sum())",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2#2"
+  },
+  {
+   "question": "how many destination states or territories recorded over 1 million total nonimmigrant admissions in 2023?",
+   "sheet": "Table 30",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx', sheet_name='Table 30', header=None)\n# Data rows start at index 8 (Excel row 9) and end before 'Other' and 'Unknown'\ndata = df.iloc[8:63, [0, 1]].copy()\ndata.columns = ['Destination', 'Total']\n# Exclude 'Other5' and 'Unknown'\ndata = data[~data['Destination'].astype(str).str.contains('Other|Unknown', case=False, na=False)]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\nresult = int((data['Total'] > 1000000).sum())",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2#3"
+  },
+  {
+   "question": "What was the combined total of nonimmigrant admissions across all six reported world regions in fiscal year 2023, excluding unknown nationality?",
+   "sheet": "Table 26",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "68131750",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx', sheet_name='Table 26', header=None)\n# Region rows are df rows 8 to 13 (Excel rows 9 to 14)\nregions = df.iloc[8:14, [0, 10]].copy()\nregions[10] = pd.to_numeric(regions[10], errors='coerce')\nresult = int(regions[10].sum())",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2#4"
+  },
+  {
+   "question": "Which month in fiscal year 2023 saw the highest volume of temporary worker and family arrivals?",
+   "sheet": "Table 31",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "March 2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx', sheet_name='Table 31', header=None)\n# Month rows 8:20 (Excel rows 9 to 20), column F (index 5) is Temporary workers and families\nmonths = df.iloc[8:20, [0, 5]].copy()\nmonths.columns = ['Month', 'Workers']\nmonths['Workers'] = pd.to_numeric(months['Workers'], errors='coerce')\nresult = str(months.loc[months['Workers'].idxmax(), 'Month'])",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2#5"
+  },
+  {
+   "question": "top 3 destination states by student and exchange visitor admissions in 2023",
+   "sheet": "Table 30",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"New York\", \"California\", \"Texas\"]",
+   "program": "import pandas as pd\nimport json\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx', sheet_name='Table 30', header=None)\n# States/territories rows 8 to 61 (exclude Total, Other5, Unknown)\ndata = df.iloc[8:62, [0, 4]].copy()\ndata.columns = ['State', 'Students']\ndata['Students'] = pd.to_numeric(data['Students'], errors='coerce')\ntop3 = data.sort_values(by='Students', ascending=False).head(3)['State'].tolist()\nresult = json.dumps(top3)",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2#6"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "file": "nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo.xlsx",
+ "sheets": [
+  {
+   "name": "DR&CW Intake Complaints",
+   "rows": 534,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Juvenile Intake Complaints",
+   "rows": 1332,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Juvenile Intake Dispositions",
+   "rows": 135,
+   "cols": 25,
+   "shown_whole": true
+  },
+  {
+   "name": "Juvenile Intake x Race",
+   "rows": 534,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Juvenile Intake x Ethnicity",
+   "rows": 401,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Juvenile Intake x Sex",
+   "rows": 268,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Juvenile Intake x Age",
+   "rows": 1199,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Average Age at Intake",
+   "rows": 135,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "Workload",
+   "rows": 136,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "Completed Initial YASIs",
+   "rows": 136,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Offense Category",
+   "rows": 5455,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Offense Category x Severity",
+   "rows": 3859,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Offense Severity x DAI Ranking",
+   "rows": 1731,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Offense Severity x VCSC Ranking",
+   "rows": 801,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Time Commitment to Admit",
+   "rows": 135,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "Prob&Par Place, Rel, Avg LOS",
+   "rows": 136,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "PreD Detention LOS Distribution",
+   "rows": 135,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "Detention Eligible&Pre-D Status",
+   "rows": 135,
+   "cols": 9,
+   "shown_whole": null
+  }
+ ],
+ "chars": 167216
+}

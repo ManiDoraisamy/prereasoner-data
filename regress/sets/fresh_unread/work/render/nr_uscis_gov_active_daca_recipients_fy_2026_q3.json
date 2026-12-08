@@ -1,0 +1,48 @@
+{
+ "file": "nr_uscis_gov_active_daca_recipients_fy_2026_q3.xlsx",
+ "sheets": [
+  {
+   "name": "Current_DACA_Pop_Rounded_FY26",
+   "rows": 41,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Demographics_FY26_COB",
+   "rows": 115,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Demographics_FY26_State",
+   "rows": 47,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Demographics_FY26_CBSA",
+   "rows": 51,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Demographics_FY26_Sex",
+   "rows": 19,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Demographics_FY26_Age",
+   "rows": 28,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Demographics_FY26_MaritalStat",
+   "rows": 22,
+   "cols": 2,
+   "shown_whole": true
+  }
+ ],
+ "chars": 17691
+}

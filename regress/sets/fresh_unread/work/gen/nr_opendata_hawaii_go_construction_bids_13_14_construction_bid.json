@@ -1,0 +1,66 @@
+{
+ "id": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid",
+ "file": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx",
+ "questions": [
+  {
+   "question": "On which bid opening date were the most document files posted?",
+   "sheet": "Sheet1",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2014-06-20",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\nresult = str(pd.to_datetime(df['Bid Opening']).value_counts().index[0].date())",
+   "qid": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#1"
+  },
+  {
+   "question": "top 2 job numbers by total documents posted",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"12-10-0464\", \"12-10-0736\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\nresult = df['JobNumber'].value_counts().head(2).index.tolist()",
+   "qid": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#2"
+  },
+  {
+   "question": "how many bid clarification files were posted?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\nresult = int(df['Version'].str.contains('clarification', case=False, na=False).sum())",
+   "qid": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#3"
+  },
+  {
+   "question": "total addenda posted for correctional facility projects",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "20",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\ncorr = df[df['Description'].str.contains('CORRECTIONAL', case=False, na=False)]\nresult = int(corr['Version'].str.contains('Addendum', case=False, na=False).sum())",
+   "qid": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#4"
+  },
+  {
+   "question": "Across all projects with bid openings in 2014, what was the average number of document files posted per project?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2.48",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\ndf['Bid Opening'] = pd.to_datetime(df['Bid Opening'])\ndf_2014 = df[df['Bid Opening'].dt.year == 2014]\nresult = float(df_2014.groupby('JobNumber').size().mean())",
+   "qid": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#5"
+  },
+  {
+   "question": "What was the average number of files posted per bid opening date during 2014?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7.44",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\ndf['Bid Opening'] = pd.to_datetime(df['Bid Opening'])\ndf_2014 = df[df['Bid Opening'].dt.year == 2014]\nresult = float(df_2014.groupby('Bid Opening').size().mean())",
+   "qid": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#6"
+  }
+ ]
+}

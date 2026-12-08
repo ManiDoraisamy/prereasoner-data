@@ -1,0 +1,66 @@
+{
+ "id": "nr_files_hawaii_gov_visitor_highlights_october_2026",
+ "file": "nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx",
+ "questions": [
+  {
+   "question": "total prelim 2026 direct seats from us west cities to kahului in oct",
+   "sheet": "Seats",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "183443",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Seats', header=None)\n# Row 13 to 29 (index 12 to 28) has US West cities\n# Column H (index 7) has Kahului 2026 seats\nus_west_cities = df.iloc[13:29, [0, 7]]\nus_west_cities.columns = ['city', 'seats']\nus_west_cities['seats'] = pd.to_numeric(us_west_cities['seats'], errors='coerce')\nresult = int(us_west_cities['seats'].sum())",
+   "qid": "nr_files_hawaii_gov_visitor_highlights_october_2026#1"
+  },
+  {
+   "question": "Across all individual Canadian origin cities listed with scheduled non-stop air service to Hawaii, what was the average number of inbound seats to the state for the full year 2025 through October?",
+   "sheet": "Seats",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "58731.0",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Seats', header=None)\n# Section CANADA under YTD international runs from rows 143 to 147 (indices 142 to 146)\n# Cities: Calgary, Edmonton, Kelowna, Toronto, Vancouver\n# State 2025 is column C (index 2)\ncan_cities = df.iloc[142:147, [0, 2]]\ncan_cities.columns = ['city', 'seats_2025']\ncan_cities['seats_2025'] = pd.to_numeric(can_cities['seats_2025'], errors='coerce')\nresult = float(can_cities['seats_2025'].mean())",
+   "qid": "nr_files_hawaii_gov_visitor_highlights_october_2026#2"
+  },
+  {
+   "question": "oct 2026 prelim us east direct air routes with 10k+ total seats to the state",
+   "sheet": "Seats",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Seats', header=None)\n# US East cities rows 31 to 39 (indices 30 to 38)\n# Total state seats for 2026 is column B (index 1)\nus_east = df.iloc[30:39, [0, 1]]\nus_east.columns = ['city', 'seats_2026']\nus_east['seats_2026'] = pd.to_numeric(us_east['seats_2026'], errors='coerce')\nresult = int((us_east['seats_2026'] >= 10000).sum())",
+   "qid": "nr_files_hawaii_gov_visitor_highlights_october_2026#3"
+  },
+  {
+   "question": "For Canadian visitors arriving by air, what was the average number of monthly arrivals across the first six months of 2026?",
+   "sheet": "Glance",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "34832.32514333333",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Glance', header=None)\n# Row 97 has monthly Canada visitor arrivals: Jan-Jun are columns C to H (indices 2 to 7)\nrow = df.iloc[96, 2:8]\nresult = float(pd.to_numeric(row).mean())",
+   "qid": "nr_files_hawaii_gov_visitor_highlights_october_2026#4"
+  },
+  {
+   "question": "japan ytd oct 2026 destinations: tokyo nrt or tokyo hnd more seats statewide?",
+   "sheet": "Seats",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Tokyo HND",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Seats', header=None)\n# Under YTD JAPAN:\n# Row 140 (index 139): Tokyo HND, Column B (index 1) = 451611\n# Row 141 (index 140): Tokyo NRT, Column B (index 1) = 379416\nhnd = pd.to_numeric(df.iloc[139, 1])\nnrt = pd.to_numeric(df.iloc[140, 1])\nresult = 'Tokyo HND' if hnd > nrt else 'Tokyo NRT'",
+   "qid": "nr_files_hawaii_gov_visitor_highlights_october_2026#5"
+  },
+  {
+   "question": "Among the major islands with complete reporting for the first ten months of 2026, which three saw the largest number of total visitor days by air?",
+   "sheet": "Island",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"O\\u2018ahu\", \"Maui\", \"Hawai\\u2018i Island\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Island', header=None)\n# In the top table, rows 15 to 20 (indices 14 to 19) list visitor days by island\n# Column E (index 4) contains 2026P YTD\nislands_df = df.iloc[14:20, [0, 4]].copy()\nislands_df.columns = ['island', 'visitor_days']\nislands_df['visitor_days'] = pd.to_numeric(islands_df['visitor_days'], errors='coerce')\nislands_df = islands_df.dropna().sort_values(by='visitor_days', ascending=False)\nresult = islands_df.head(3)['island'].tolist()",
+   "qid": "nr_files_hawaii_gov_visitor_highlights_october_2026#6"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+FILE nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx (Excel workbook) with 1 sheet(s): ["ok_laucntycur14"]
+
+### Sheet "ok_laucntycur14": 1082 rows x 9 columns (Excel rows 1..1082, columns A..I)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=LAUS Code | B=State FIPS | C=County FIPS | D=County Name | E=Period | F=Labor Force | G=Employed | H=Unemployed | I=Unemployment Rate (%)
+r2: A=CN4000100000000 | B=40 | C=001 | D=Adair County, OK | E=Jul-25 | F=7626 | G=7263 | H=363 | I=4.8
+r3: A=CN4000300000000 | B=40 | C=003 | D=Alfalfa County, OK | E=Jul-25 | F=2222 | G=2170 | H=52 | I=2.3
+r4: A=CN4000500000000 | B=40 | C=005 | D=Atoka County, OK | E=Jul-25 | F=5652 | G=5452 | H=200 | I=3.5
+r5: A=CN4000700000000 | B=40 | C=007 | D=Beaver County, OK | E=Jul-25 | F=2405 | G=2338 | H=67 | I=2.8
+r6: A=CN4000900000000 | B=40 | C=009 | D=Beckham County, OK | E=Jul-25 | F=9242 | G=8943 | H=299 | I=3.2
+r7: A=CN4001100000000 | B=40 | C=011 | D=Blaine County, OK | E=Jul-25 | F=3772 | G=3650 | H=122 | I=3.2
+r8: A=CN4001300000000 | B=40 | C=013 | D=Bryan County, OK | E=Jul-25 | F=24452 | G=23524 | H=928 | I=3.8
+r9: A=CN4001500000000 | B=40 | C=015 | D=Caddo County, OK | E=Jul-25 | F=11845 | G=11433 | H=412 | I=3.5
+r10: A=CN4001700000000 | B=40 | C=017 | D=Canadian County, OK | E=Jul-25 | F=99759 | G=96836 | H=2923 | I=2.9
+r11: A=CN4001900000000 | B=40 | C=019 | D=Carter County, OK | E=Jul-25 | F=22751 | G=21745 | H=1006 | I=4.4
+r12: A=CN4002100000000 | B=40 | C=021 | D=Cherokee County, OK | E=Jul-25 | F=24380 | G=23526 | H=854 | I=3.5
+r13: A=CN4002300000000 | B=40 | C=023 | D=Choctaw County, OK | E=Jul-25 | F=7343 | G=7079 | H=264 | I=3.6
+r14: A=CN4002500000000 | B=40 | C=025 | D=Cimarron County, OK | E=Jul-25 | F=1342 | G=1311 | H=31 | I=2.3
+r15: A=CN4002700000000 | B=40 | C=027 | D=Cleveland County, OK | E=Jul-25 | F=165106 | G=160010 | H=5096 | I=3.1
+r16: A=CN4002900000000 | B=40 | C=029 | D=Coal County, OK | E=Jul-25 | F=2228 | G=2118 | H=110 | I=4.9
+r17: A=CN4003100000000 | B=40 | C=031 | D=Comanche County, OK | E=Jul-25 | F=50415 | G=48565 | H=1850 | I=3.7
+r18: A=CN4003300000000 | B=40 | C=033 | D=Cotton County, OK | E=Jul-25 | F=2737 | G=2655 | H=82 | I=3
+r19: A=CN4003500000000 | B=40 | C=035 | D=Craig County, OK | E=Jul-25 | F=5891 | G=5690 | H=201 | I=3.4
+r20: A=CN4003700000000 | B=40 | C=037 | D=Creek County, OK | E=Jul-25 | F=34844 | G=33666 | H=1178 | I=3.4
+r21: A=CN4003900000000 | B=40 | C=039 | D=Custer County, OK | E=Jul-25 | F=15488 | G=15046 | H=442 | I=2.9
+r22: A=CN4004100000000 | B=40 | C=041 | D=Delaware County, OK | E=Jul-25 | F=19633 | G=18983 | H=650 | I=3.3
+r23: A=CN4004300000000 | B=40 | C=043 | D=Dewey County, OK | E=Jul-25 | F=2545 | G=2492 | H=53 | I=2.1
+r24: A=CN4004500000000 | B=40 | C=045 | D=Ellis County, OK | E=Jul-25 | F=1819 | G=1771 | H=48 | I=2.6
+r25: A=CN4004700000000 | B=40 | C=047 | D=Garfield County, OK | E=Jul-25 | F=29241 | G=28362 | H=879 | I=3
+r26: A=CN4004900000000 | B=40 | C=049 | D=Garvin County, OK | E=Jul-25 | F=11140 | G=10703 | H=437 | I=3.9
+r27: A=CN4005100000000 | B=40 | C=051 | D=Grady County, OK | E=Jul-25 | F=29417 | G=28464 | H=953 | I=3.2
+r28: A=CN4005300000000 | B=40 | C=053 | D=Grant County, OK | E=Jul-25 | F=2021 | G=1968 | H=53 | I=2.6
+r29: A=CN4005500000000 | B=40 | C=055 | D=Greer County, OK | E=Jul-25 | F=1828 | G=1760 | H=68 | I=3.7
+r30: A=CN4005700000000 | B=40 | C=057 | D=Harmon County, OK | E=Jul-25 | F=1430 | G=1401 | H=29 | I=2
+r31: A=CN4005900000000 | B=40 | C=059 | D=Harper County, OK | E=Jul-25 | F=1716 | G=1677 | H=39 | I=2.3
+r32: A=CN4006100000000 | B=40 | C=061 | D=Haskell County, OK | E=Jul-25 | F=4698 | G=4478 | H=220 | I=4.7
+r33: A=CN4006300000000 | B=40 | C=063 | D=Hughes County, OK | E=Jul-25 | F=4272 | G=4052 | H=220 | I=5.1
+r34: A=CN4006500000000 | B=40 | C=065 | D=Jackson County, OK | E=Jul-25 | F=11645 | G=11320 | H=325 | I=2.8
+r35: A=CN4006700000000 | B=40 | C=067 | D=Jefferson County, OK | E=Jul-25 | F=2021 | G=1909 | H=112 | I=5.5
+... sampled rows:
+r140: A=CN4012300000000 | B=40 | C=123 | D=Pontotoc County, OK | E=Aug-25 | F=19677 | G=19098 | H=579 | I=2.9
+r171: A=CN4003100000000 | B=40 | C=031 | D=Comanche County, OK | E=Sep-25 | F=50185 | G=48173 | H=2012 | I=4
+r184: A=CN4005700000000 | B=40 | C=057 | D=Harmon County, OK | E=Sep-25 | F=1387 | G=1355 | H=32 | I=2.3
+r203: A=CN4009500000000 | B=40 | C=095 | D=Marshall County, OK | E=Sep-25 | F=8078 | G=7772 | H=306 | I=3.8
+r323: A=CN4002700000000 | B=40 | C=027 | D=Cleveland County, OK | E=Nov-25 | F=163892 | G=157796 | H=6096 | I=3.7
+r350: A=CN4008100000000 | B=40 | C=081 | D=Lincoln County, OK | E=Nov-25 | F=16305 | G=15585 | H=720 | I=4.4
+r368: A=CN4011700000000 | B=40 | C=117 | D=Pawnee County, OK | E=Nov-25 | F=7391 | G=7028 | H=363 | I=4.9
+r392: A=CN4001100000000 | B=40 | C=011 | D=Blaine County, OK | E=Dec-25 | F=3664 | G=3530 | H=134 | I=3.7
+r393: A=CN4001300000000 | B=40 | C=013 | D=Bryan County, OK | E=Dec-25 | F=24499 | G=23566 | H=933 | I=3.8
+r404: A=CN4003500000000 | B=40 | C=035 | D=Craig County, OK | E=Dec-25 | F=5781 | G=5553 | H=228 | I=3.9
+r415: A=CN4005700000000 | B=40 | C=057 | D=Harmon County, OK | E=Dec-25 | F=1404 | G=1371 | H=33 | I=2.4
+r457: A=CN4014100000000 | B=40 | C=141 | D=Tillman County, OK | E=Dec-25 | F=2765 | G=2648 | H=117 | I=4.2
+r458: A=CN4014300000000 | B=40 | C=143 | D=Tulsa County, OK | E=Dec-25 | F=354835 | G=341726 | H=13109 | I=3.7
+r492: A=CN4005700000000 | B=40 | C=057 | D=Harmon County, OK | E=Jan-26 | F=1352 | G=1310 | H=42 | I=3.1
+r504: A=CN4008100000000 | B=40 | C=081 | D=Lincoln County, OK | E=Jan-26 | F=16232 | G=15506 | H=726 | I=4.5
+r577: A=CN4007300000000 | B=40 | C=073 | D=Kingfisher County, OK | E=Feb-26 | F=8319 | G=8053 | H=266 | I=3.2
+r648: A=CN4006100000000 | B=40 | C=061 | D=Haskell County, OK | E=Mar-26 | F=4851 | G=4637 | H=214 | I=4.4
+r663: A=CN4009100000000 | B=40 | C=091 | D=McIntosh County, OK | E=Mar-26 | F=7433 | G=7046 | H=387 | I=5.2
+r689: A=CN4014300000000 | B=40 | C=143 | D=Tulsa County, OK | E=Mar-26 | F=353434 | G=340806 | H=12628 | I=3.6
+r706: A=CN4002300000000 | B=40 | C=023 | D=Choctaw County, OK | E=Apr-26 | F=7170 | G=6923 | H=247 | I=3.4
+r707: A=CN4002500000000 | B=40 | C=025 | D=Cimarron County, OK | E=Apr-26 | F=1067 | G=1037 | H=30 | I=2.8
+r756: A=CN4012300000000 | B=40 | C=123 | D=Pontotoc County, OK | E=Apr-26 | F=19203 | G=18566 | H=637 | I=3.3
+r800: A=CN4005700000000 | B=40 | C=057 | D=Harmon County, OK | E=May-26 | F=1332 | G=1290 | H=42 | I=3.2
+r829: A=CN4011500000000 | B=40 | C=115 | D=Ottawa County, OK | E=May-26 | F=14052 | G=13391 | H=661 | I=4.7
+r856: A=CN4001500000000 | B=40 | C=015 | D=Caddo County, OK | E=Jun-26 | F=11766 | G=11238 | H=528 | I=4.5
+r860: A=CN4002300000000 | B=40 | C=023 | D=Choctaw County, OK | E=Jun-26 | F=7252 | G=6918 | H=334 | I=4.6
+r953: A=CN4005500000000 | B=40 | C=055 | D=Greer County, OK | E=2026-07-26 | F=1842 | G=1758 | H=84 | I=4.6
+r1001: A=CN4015100000000 | B=40 | C=151 | D=Woods County, OK | E=2026-07-26 | F=4171 | G=4014 | H=157 | I=3.8
+r1023: A=CN4004100000000 | B=40 | C=041 | D=Delaware County, OK | E=Aug-26 p | F=19136 | G=18380 | H=756 | I=4
+r1053: A=CN4010100000000 | B=40 | C=101 | D=Muskogee County, OK | E=Aug-26 p | F=25142 | G=23754 | H=1388 | I=5.5
+... last rows:
+r1075: A=CN4014500000000 | B=40 | C=145 | D=Wagoner County, OK | E=Aug-26 p | F=46084 | G=44318 | H=1766 | I=3.8
+r1076: A=CN4014700000000 | B=40 | C=147 | D=Washington County, OK | E=Aug-26 p | F=23617 | G=22523 | H=1094 | I=4.6
+r1077: A=CN4014900000000 | B=40 | C=149 | D=Washita County, OK | E=Aug-26 p | F=5574 | G=5413 | H=161 | I=2.9
+r1078: A=CN4015100000000 | B=40 | C=151 | D=Woods County, OK | E=Aug-26 p | F=4289 | G=4152 | H=137 | I=3.2
+r1079: A=CN4015300000000 | B=40 | C=153 | D=Woodward County, OK | E=Aug-26 p | F=9402 | G=9062 | H=340 | I=3.6
+r1080: (blank)
+r1081: A=p = preliminary. | I=SOURCE:  BLS, LAUS
+r1082: A=Dash (–) indicates that data are not available due to the 2025 lapse in appropriations. | I=September 30, 2026
+... column profiles (data rows below Excel row 1):
+  A [LAUS Code]: {"non_empty": 1080, "distinct": 79, "top_values": {"CN4000100000000": 14, "CN4000300000000": 14, "CN4000500000000": 14, "CN4000700000000": 14, "CN4000900000000": 14, "CN4001100000000": 14}}
+  B [State FIPS]: {"non_empty": 1078, "distinct": 1, "value_counts": {"40": 1078}}
+  C [County FIPS]: {"non_empty": 1078, "distinct": 77, "top_values": {"001": 14, "003": 14, "005": 14, "007": 14, "009": 14, "011": 14}}
+  D [County Name]: {"non_empty": 1078, "distinct": 77, "top_values": {"Adair County, OK": 14, "Alfalfa County, OK": 14, "Atoka County, OK": 14, "Beaver County, OK": 14, "Beckham County, OK": 14, "Blaine County, OK": 14}}
+  E [Period]: {"non_empty": 1078, "date_min": "2026-07-26", "date_max": "2026-07-26", "distinct": 14, "value_counts": {"2026-07-26": 77, "Apr-26": 77, "Aug-25": 77, "Aug-26 p": 77, "Dec-25": 77, "Feb-26": 77, "Jan-26": 77, "Jul-25": 77, "Jun-26": 77, "Mar-26": 77, "May-26": 77, "Nov-25": 77, "Oct-25": 77, "Sep-25": 77}}
+  F [Labor Force]: {"non_empty": 1078, "numeric": 1001, "min": "1067", "max": "429303", "sum": "26065302", "distinct": 965, "top_values": {"–": 77, "2580": 3, "2668": 3, "3986": 3, "1234": 2, "1842": 2}}
+  G [Employed]: {"non_empty": 1078, "numeric": 1001, "min": "1037", "max": "414014", "sum": "25024593", "distinct": 975, "top_values": {"–": 77, "1311": 2, "1569": 2, "15920": 2, "1625": 2, "1790": 2}}
+  H [Unemployed]: {"non_empty": 1078, "numeric": 1001, "min": "22", "max": "18889", "sum": "1040709", "distinct": 666, "top_values": {"–": 77, "124": 7, "42": 7, "273": 6, "52": 6, "107": 5}}
+  I [Unemployment Rate (%)]: {"non_empty": 1080, "numeric": 1001, "min": "1.7", "max": "7.2", "sum": "4091.3", "distinct": 58, "top_values": {"–": 77, "3.9": 50, "3.5": 48, "3.7": 48, "3.8": 42, "4.1": 42}}

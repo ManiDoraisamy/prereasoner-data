@@ -1,0 +1,94 @@
+{
+ "id": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te",
+ "file": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx",
+ "questions": [
+  {
+   "question": "how many eighth circuit districts had fewer than 400 felony filings in 2026?",
+   "sheet": "Table D. Felony",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D. Felony', header=None)\neighth_districts = ['AR,E', 'AR,W', 'IA,N', 'IA,S', 'MN', 'MO,E', 'MO,W', 'NE', 'ND', 'SD']\nsub = df[df[0].isin(eighth_districts)].copy()\nsub[2] = pd.to_numeric(sub[2])\nresult = int((sub[2] < 400).sum())",
+   "qid": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#1",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average 2026 total criminal terminations per district in the first circuit",
+   "sheet": "Table D.",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "391.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D.', header=None)\nfirst_districts = ['ME', 'MA', 'NH', 'RI', 'PR']\nsub = df[df[0].isin(first_districts)].copy()\nsub[5] = pd.to_numeric(sub[5])\nresult = float(sub[5].mean())",
+   "qid": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#2",
+   "pass1": true,
+   "result": 391.8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total 2026 felony terminations in fifth circuit districts with over 1,000 felony filings in 2026",
+   "sheet": "Table D. Felony",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "20377",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D. Felony', header=None)\nfifth_districts = ['LA,E', 'LA,M', 'LA,W', 'MS,N', 'MS,S', 'TX,N', 'TX,E', 'TX,S', 'TX,W']\nsub = df[df[0].isin(fifth_districts)].copy()\nsub[2] = pd.to_numeric(sub[2])\nsub[5] = pd.to_numeric(sub[5])\nresult = int(sub[sub[2] > 1000][5].sum())",
+   "qid": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#3",
+   "pass1": true,
+   "result": 20377,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among federal judicial districts in the Ninth Circuit that had at least 100 pending non-felony defendants in 2025, what was the total number of pending non-felony defendants in 2026?",
+   "sheet": "Table D. Non-Felony",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D. Non-Felony', header=None)\nninth_districts = ['AK', 'AZ', 'CA,N', 'CA,E', 'CA,C', 'CA,S', 'HI', 'ID', 'MT', 'NV', 'OR', 'WA,E', 'WA,W', 'GU', 'NMI']\nsub = df[df[0].isin(ninth_districts)].copy()\nsub[7] = pd.to_numeric(sub[7])\nsub[8] = pd.to_numeric(sub[8])\nresult = int(sub[sub[7] >= 100][8].sum())",
+   "qid": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#4",
+   "pass1": true,
+   "result": 2000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three districts in the Third Circuit reported the highest number of criminal felony filings in 2026?",
+   "sheet": "Table D. Felony",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"PA,E\", \"NJ\", \"PA,W\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D. Felony', header=None)\nthird_districts = ['DE', 'NJ', 'PA,E', 'PA,M', 'PA,W', 'VI']\nsub = df[df[0].isin(third_districts)].copy()\nsub[2] = pd.to_numeric(sub[2])\nresult = sub.sort_values(by=2, ascending=False).head(3)[0].tolist()",
+   "qid": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#5",
+   "pass1": true,
+   "result": [
+    "PA,E",
+    "NJ",
+    "PA,W"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between the Eastern District and Western District of Washington, which district recorded more felony defendant terminations in 2026?",
+   "sheet": "Table D. Felony",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "WA,E",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D. Felony', header=None)\nwa_e_term = float(df[df[0] == 'WA,E'][5].iloc[0])\nwa_w_term = float(df[df[0] == 'WA,W'][5].iloc[0])\nresult = 'WA,E' if wa_e_term > wa_w_term else 'WA,W'",
+   "qid": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#6",
+   "pass1": true,
+   "result": "WA,E",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

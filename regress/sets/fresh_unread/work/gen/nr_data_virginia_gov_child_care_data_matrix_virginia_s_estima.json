@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima",
+ "file": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx",
+ "questions": [
+  {
+   "question": "in accomack, how many child care facilities accept subsidies?",
+   "sheet": "Accomack",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Accomack')\ndf = df.dropna(subset=['Facility'])\nresult = int((df['Subsidy?'].astype(str).str.strip().str.upper() == 'Y').sum())",
+   "qid": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#1"
+  },
+  {
+   "question": "average capacity of child day centers (CDC) in accomack",
+   "sheet": "Accomack",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "85",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Accomack')\ndf = df.dropna(subset=['Facility'])\ncdc_df = df[df['Fac Type'].astype(str).str.strip().str.upper() == 'CDC']\nresult = int(cdc_df['Capacity'].mean())",
+   "qid": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#2"
+  },
+  {
+   "question": "What is the total capacity of all child care providers in Alleghany-Covington that accept subsidies?",
+   "sheet": "Alleghany-Covington",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "241",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Alleghany-Covington')\ndf = df.dropna(subset=['Facility'])\ndf['Capacity'] = pd.to_numeric(df['Capacity'], errors='coerce')\nsub_df = df[df['Subsidy?'].astype(str).str.strip().str.upper() == 'Y']\nresult = int(sub_df['Capacity'].sum())",
+   "qid": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#3"
+  },
+  {
+   "question": "What is the total child care capacity across all licensed child day centers (CDC) in Amelia?",
+   "sheet": "Amelia",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "256",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Amelia')\ndf = df.dropna(subset=['Facility'])\ndf['Capacity'] = pd.to_numeric(df['Capacity'], errors='coerce')\ncdc_df = df[df['Fac Type'].astype(str).str.strip().str.upper() == 'CDC']\nresult = int(cdc_df['Capacity'].sum())",
+   "qid": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#4"
+  },
+  {
+   "question": "child care facility with the highest capacity in bristol",
+   "sheet": "Bristol",
+   "kind": "lookup",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Boys & Girls Club of the Mountain Empire -Virginia Unit",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Bristol')\ndf = df.dropna(subset=['Facility'])\ndf['Capacity'] = pd.to_numeric(df['Capacity'], errors='coerce')\nresult = str(df.loc[df['Capacity'].idxmax(), 'Facility']).strip()",
+   "qid": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#5"
+  },
+  {
+   "question": "Does Belle Croft Preschool in Accomack accept child care subsidies?",
+   "sheet": "Accomack",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Accomack')\ndf = df.dropna(subset=['Facility'])\nmatch = df[df['Facility'].str.contains('Belle Croft Preschool', case=False, na=False)]\nsub = match['Subsidy?'].iloc[0]\nresult = 'yes' if str(sub).strip().upper() == 'Y' else 'no'",
+   "qid": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#6"
+  }
+ ]
+}

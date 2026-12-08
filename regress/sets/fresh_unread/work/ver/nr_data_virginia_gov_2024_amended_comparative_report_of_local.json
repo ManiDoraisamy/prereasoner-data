@@ -1,0 +1,40 @@
+{
+ "id": "nr_data_virginia_gov_2024_amended_comparative_report_of_local",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#4",
+   "answer": "124483041.15625",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit B', header=None)\n\n# Header is at row index 5 (Excel row 6)\n# Cities run from row index 6 to 43 (Excel rows 7 to 44)\ncities_df = df.iloc[6:44].copy()\n# Column 1 is locality name, column 2 is Real Property, column 33 is Total Local Revenue\nreal_prop = pd.to_numeric(cities_df[2], errors='coerce')\ntotal_rev = pd.to_numeric(cities_df[33], errors='coerce')\n\n# Filter for cities that reported data (non-zero)\nreporting_cities = real_prop[total_rev > 0]\nresult = float(reporting_cities.mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#5",
+   "answer": "[\"Loudoun\", \"Fairfax\", \"Prince William\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit B', header=None)\n\n# Counties run from row index 53 to 147 (Excel rows 54 to 148)\ncounties_df = df.iloc[53:148].copy()\ncounties_df[4] = pd.to_numeric(counties_df[4], errors='coerce') # Personal Property - General\ntop3 = counties_df.sort_values(by=4, ascending=False).head(3)\nresult = top3[1].str.strip().tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit A', header=None)\n\n# Column 3 has locality name, column 16 (Q) has Total Revenue\ncities_df = df.iloc[7:45].copy()\ncities_df[3] = cities_df[3].astype(str).str.strip()\ncities_df[16] = pd.to_numeric(cities_df[16], errors='coerce')\n\nalexandria_rev = cities_df.loc[cities_df[3] == 'Alexandria', 16].values[0]\nnorfolk_rev = cities_df.loc[cities_df[3] == 'Norfolk', 16].values[0]\n\nresult = 'yes' if alexandria_rev > norfolk_rev else 'no'"
+  },
+  {
+   "id": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#7",
+   "answer": "18968822",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit A', header=None)\n\n# Locate the Town section\ntown_start = None\nfor idx, val in enumerate(df[3]):\n    if isinstance(val, str) and 'Town of:' in val:\n        town_start = idx + 1\n        break\n\n# Town rows continue until 'Total'\ntown_rows = []\nfor idx in range(town_start, len(df)):\n    loc = str(df.iloc[idx, 3]).strip()\n    if loc == 'Total':\n        break\n    town_rows.append(idx)\n\n# Direct Federal Aid is in column N (index 13)\ndirect_fed = pd.to_numeric(df.iloc[town_rows, 13], errors='coerce').fillna(0)\nresult = float(direct_fed.sum())\nif result.is_integer():\n    result = int(result)\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#8",
+   "answer": "1648347.0625",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit B', header=None)\n\n# Find Cities header\ncity_start = None\nfor idx, val in enumerate(df[1]):\n    if isinstance(val, str) and 'City of:' in val:\n        city_start = idx + 1\n        break\n\n# Collect city rows until Total\ncity_rows = []\nfor idx in range(city_start, len(df)):\n    loc = str(df.iloc[idx, 1]).strip()\n    if loc == 'Total':\n        break\n    city_rows.append(idx)\n\ncity_df = df.iloc[city_rows].copy()\n# Fines and Forfeitures is column T (index 19)\n# Population is column AI (index 34) or Total Local Revenue is AH (index 33)\nfines = pd.to_numeric(city_df[19], errors='coerce').fillna(0)\npop = pd.to_numeric(city_df[34], errors='coerce').fillna(0)\n\n# Filter for reporting cities (population > 0)\nreporting_fines = fines[pop > 0]\nresult = float(reporting_fines.mean())\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#11",
+   "answer": "Virginia Beach",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit A', header=None)\n\n# Find City section\ncity_start = None\nfor idx, val in enumerate(df[3]):\n    if isinstance(val, str) and 'City of:' in val:\n        city_start = idx + 1\n        break\n\ncities = []\nrevenues = []\nfor idx in range(city_start, len(df)):\n    loc = str(df.iloc[idx, 3]).strip()\n    if loc == 'Total':\n        break\n    cities.append(loc)\n    revenues.append(pd.to_numeric(df.iloc[idx, 16], errors='coerce')) # Total Revenue is column Q (index 16)\n\ns = pd.Series(revenues, index=cities)\nresult = str(s.idxmax())\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#12",
+   "answer": "[\"Christiansburg\", \"Leesburg\", \"Herndon\", \"Bluefield\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit B', header=None)\n\n# Find Town section\ntown_start = None\nfor idx, val in enumerate(df[1]):\n    if isinstance(val, str) and 'Town of:' in val:\n        town_start = idx + 1\n        break\n\ntowns = []\ncharges = []\nfor idx in range(town_start, len(df)):\n    loc = str(df.iloc[idx, 1]).strip()\n    if loc == 'Total':\n        break\n    towns.append(loc)\n    # Charges for Services is column W (index 22)\n    charges.append(pd.to_numeric(df.iloc[idx, 22], errors='coerce'))\n\ns = pd.Series(charges, index=towns).dropna()\nresult = list(s.nlargest(4).index)\n"
+  }
+ ]
+}

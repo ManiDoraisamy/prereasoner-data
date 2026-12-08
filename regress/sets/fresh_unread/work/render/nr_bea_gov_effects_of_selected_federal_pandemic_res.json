@@ -1,0 +1,318 @@
+{
+ "file": "nr_bea_gov_effects_of_selected_federal_pandemic_res.xlsx",
+ "sheets": [
+  {
+   "name": "United States",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Alabama",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Alaska",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Arizona",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Arkansas",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "California",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Colorado",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Connecticut",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Delaware",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "District of Columbia",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Florida",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Georgia",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Hawaii",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Idaho",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Illinois",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Indiana",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Iowa",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Kansas",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Kentucky",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Louisiana",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Maine",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Maryland",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Massachusetts",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Michigan",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Minnesota",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Mississippi",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Missouri",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Montana",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Nebraska",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Nevada",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "New Hampshire",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "New Jersey",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "New Mexico",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "New York",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "North Carolina",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "North Dakota",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Ohio",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Oklahoma",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Oregon",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Pennsylvania",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Rhode Island",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "South Carolina",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "South Dakota",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Tennessee",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Texas",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Utah",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Vermont",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Virginia",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Washington",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "West Virginia",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Wisconsin",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Wyoming",
+   "rows": 66,
+   "cols": 9,
+   "shown_whole": null
+  }
+ ],
+ "chars": 154165
+}

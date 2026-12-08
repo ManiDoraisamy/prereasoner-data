@@ -1,0 +1,86 @@
+FILE nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv (CSV). pandas.read_csv gives 25020 data rows x 7 columns.
+Columns and pandas dtypes: Counter Type (str); Location (str); Date (str); Bike Count (float64); Pedestrian Count (float64); Latitude (float64); Longitude (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Counter Type | B=Location | C=Date | D=Bike Count | E=Pedestrian Count | F=Latitude | G=Longitude
+r2: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/21/2025 | D=11 | E=0 | F=36.967176 | G=-76.280858
+r3: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/20/2025 | D=16 | E=0 | F=36.967176 | G=-76.280858
+r4: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/19/2025 | D=10 | E=0 | F=36.967176 | G=-76.280858
+r5: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/18/2025 | D=8 | E=0 | F=36.967176 | G=-76.280858
+r6: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/17/2025 | D=8 | E=0 | F=36.967176 | G=-76.280858
+r7: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/15/2025 | D=7 | E=0 | F=36.967176 | G=-76.280858
+r8: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/14/2025 | D=14 | E=0 | F=36.967176 | G=-76.280858
+r9: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/13/2025 | D=12 | E=0 | F=36.967176 | G=-76.280858
+r10: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/12/2025 | D=11 | E=0 | F=36.967176 | G=-76.280858
+r11: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/11/2025 | D=13 | E=0 | F=36.967176 | G=-76.280858
+r12: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/10/2025 | D=5 | E=0 | F=36.967176 | G=-76.280858
+r13: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/09/2025 | D=5 | E=0 | F=36.967176 | G=-76.280858
+r14: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/08/2025 | D=8 | E=0 | F=36.967176 | G=-76.280858
+r15: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/07/2025 | D=8 | E=0 | F=36.967176 | G=-76.280858
+r16: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/06/2025 | D=25 | E=0 | F=36.967176 | G=-76.280858
+r17: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/05/2025 | D=17 | E=0 | F=36.967176 | G=-76.280858
+r18: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/04/2025 | D=16 | E=0 | F=36.967176 | G=-76.280858
+r19: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/03/2025 | D=12 | E=0 | F=36.967176 | G=-76.280858
+r20: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/02/2025 | D=9 | E=0 | F=36.967176 | G=-76.280858
+r21: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=09/01/2025 | D=21 | E=0 | F=36.967176 | G=-76.280858
+r22: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/31/2025 | D=20 | E=0 | F=36.967176 | G=-76.280858
+r23: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/30/2025 | D=18 | E=0 | F=36.967176 | G=-76.280858
+r24: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/29/2025 | D=13 | E=0 | F=36.967176 | G=-76.280858
+r25: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/28/2025 | D=8 | E=0 | F=36.967176 | G=-76.280858
+r26: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/27/2025 | D=11 | E=0 | F=36.967176 | G=-76.280858
+r27: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/26/2025 | D=14 | E=0 | F=36.967176 | G=-76.280858
+r28: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/25/2025 | D=13 | E=0 | F=36.967176 | G=-76.280858
+r29: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/24/2025 | D=14 | E=0 | F=36.967176 | G=-76.280858
+r30: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/23/2025 | D=16 | E=0 | F=36.967176 | G=-76.280858
+r31: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/22/2025 | D=15 | E=0 | F=36.967176 | G=-76.280858
+r32: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/21/2025 | D=3 | E=0 | F=36.967176 | G=-76.280858
+r33: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/20/2025 | D=7 | E=0 | F=36.967176 | G=-76.280858
+r34: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/19/2025 | D=12 | E=0 | F=36.967176 | G=-76.280858
+r35: A=Q-Free | B=1000 Block W Ocean View Ave (Westbound) | C=08/18/2025 | D=4 | E=0 | F=36.967176 | G=-76.280858
+... sampled rows:
+r4639: A=Q-Free | B=2200 Block Lafayette Blvd (Eastbound) | C=06/21/2021 | D=0 | E=0 | F=36.876847 | G=-76.260527
+r5740: A=Q-Free | B=2300 Block E Ocean View Ave (Westbound) | C=02/27/2022 | D=2 | E=0 | F=36.935035 | G=-76.212547
+r5757: A=Q-Free | B=2300 Block E Ocean View Ave (Westbound) | C=02/10/2022 | D=10 | E=0 | F=36.935035 | G=-76.212547
+r5934: A=Q-Free | B=2300 Block E Ocean View Ave (Westbound) | C=08/17/2021 | D=24 | E=0 | F=36.935035 | G=-76.212547
+r7337: A=Q-Free | B=2300 Block Llewellyn Ave (Northbound) | C=05/22/2021 | D=64 | E=0 | F=36.870235 | G=-76.287756
+r7529: A=Q-Free | B=2500 Block Lafayette Blvd (Westbound) | C=05/04/2025 | D=4 | E=0 | F=36.876405 | G=-76.257975
+r9839: A=Q-Free | B=300 Block W Olney Rd (Eastbound) | C=09/30/2024 | D=38 | E=0 | F=36.857689 | G=-76.294156
+r10493: A=Q-Free | B=300 Block W Olney Rd (Eastbound) | C=11/17/2022 | D=44 | E=0 | F=36.857689 | G=-76.294156
+r10757: A=Q-Free | B=300 Block W Olney Rd (Eastbound) | C=02/26/2022 | D=22 | E=0 | F=36.857689 | G=-76.294156
+r10780: A=Q-Free | B=300 Block W Olney Rd (Eastbound) | C=02/03/2022 | D=59 | E=0 | F=36.857689 | G=-76.294156
+r11567: A=Q-Free | B=600 Block W Olney Rd (Westbound) | C=04/04/2023 | D=59 | E=222 | F=36.860107 | G=-76.299086
+r12262: A=Q-Free | B=600 Block W Olney Rd (Westbound) | C=05/09/2021 | D=0 | E=169 | F=36.860107 | G=-76.299086
+r13166: A=Q-Free | B=600 Block W 35th St (Bidirectional) | C=05/17/2021 | D=59 | E=0 | F=36.877977 | G=-76.290704
+r13227: A=Q-Free | B=600 Block W Ocean View Ave (Eastbound) | C=07/29/2025 | D=1 | E=0 | F=36.963839 | G=-76.268234
+r14709: A=Q-Free | B=800 Block W 27th St (Westbound) | C=05/10/2024 | D=14 | E=0 | F=36.875436 | G=-76.29584
+r15477: A=Q-Free | B=800 Block W 27th St (Westbound) | C=04/03/2022 | D=14 | E=0 | F=36.875436 | G=-76.29584
+r17455: A=Eco Counter | B=E. Ocean View Avenue | C=10/18/2020 | D=0 | E=83 | F=36.93465192 | G=-76.2116582
+r17509: A=Eco Counter | B=E. Ocean View Avenue | C=08/25/2020 | D=0 | E=26 | F=36.93465192 | G=-76.2116582
+r17906: A=Eco Counter | B=E. Ocean View Avenue | C=07/25/2019 | D=28 | E=103 | F=36.93465192 | G=-76.2116582
+r18375: A=Eco Counter | B=ERT Bridge/Lamberts Point | C=03/19/2020 | D=0 | E=243 | F=36.87654037 | G=-76.30534951
+r18592: A=Eco Counter | B=ERT Bridge/Lamberts Point | C=08/15/2019 | D=40 | E=43 | F=36.87654037 | G=-76.30534951
+r19480: A=Eco Counter | B=Harbor Park Path (East Water Street) (ERT) | C=03/24/2022 | F=36.84236371 | G=-76.2827575
+r21159: A=Eco Counter | B=Larchmont Library (ERT) | C=03/11/2024 | E=186 | F=36.90036724 | G=-76.30418089
+r21703: A=Eco Counter | B=Larchmont Library (ERT) | C=09/14/2022 | D=62 | E=158 | F=36.90036724 | G=-76.30418089
+r22973: A=Eco Counter | B=Larchmont Library (ERT) | C=03/24/2019 | D=0 | E=222 | F=36.90036724 | G=-76.30418089
+r23556: A=Eco Counter | B=Plum Point Park (ERT) | C=12/20/2021 | D=90 | E=767 | F=36.86044856 | G=-76.30695713
+r23766: A=Eco Counter | B=Plum Point Park (ERT) | C=05/24/2021 | D=180 | E=0 | F=36.86044856 | G=-76.30695713
+r23870: A=Eco Counter | B=Plum Point Park (ERT) | C=01/29/2021 | D=37 | E=747 | F=36.86044856 | G=-76.30695713
+r23914: A=Eco Counter | B=Plum Point Park (ERT) | C=11/14/2020 | D=360 | E=798 | F=36.86044856 | G=-76.30695713
+r23954: A=Eco Counter | B=Plum Point Park (ERT) | C=10/05/2020 | D=0 | E=0 | F=36.86044856 | G=-76.30695713
+... last rows:
+r25014: A=Eco Counter | B=Weyanoke Footbridge | C=05/13/2019 | D=56 | E=213 | F=36.87317706 | G=-76.30993311
+r25015: A=Eco Counter | B=Weyanoke Footbridge | C=05/12/2019 | D=86 | E=201 | F=36.87317706 | G=-76.30993311
+r25016: A=Eco Counter | B=Weyanoke Footbridge | C=05/11/2019 | D=130 | E=194 | F=36.87317706 | G=-76.30993311
+r25017: A=Eco Counter | B=Weyanoke Footbridge | C=05/10/2019 | D=91 | E=199 | F=36.87317706 | G=-76.30993311
+r25018: A=Eco Counter | B=Weyanoke Footbridge | C=05/09/2019 | D=151 | E=256 | F=36.87317706 | G=-76.30993311
+r25019: A=Eco Counter | B=Weyanoke Footbridge | C=05/08/2019 | D=94 | E=139 | F=36.87317706 | G=-76.30993311
+r25020: A=Eco Counter | B=Weyanoke Footbridge | C=04/02/2019 | D=0 | E=0 | F=36.87317706 | G=-76.30993311
+r25021: A=Eco Counter | B=Weyanoke Footbridge | C=04/01/2019 | D=0 | E=0 | F=36.87317706 | G=-76.30993311
+... column profiles (data rows below Excel row 1):
+  A [Counter Type]: {"non_empty": 25020, "distinct": 2, "value_counts": {"Q-Free": 17261, "Eco Counter": 7759}}
+  B [Location]: {"non_empty": 25020, "distinct": 23, "value_counts": {"Harbor Park Path (East Water Street) (ERT)": 1904, "Larchmont Library (ERT)": 1862, "2200 Block Lafayette Blvd (Eastbound)": 1625, "Plum Point Park (ERT)": 1584, "300 Block W Olney Rd (Eastbound)": 1563, "800 Block W 26th St (Eastbound)": 1425, "800 Block W 27th St (Westbound)": 1408, "2500 Block Lafayette Blvd (Westbound)": 1362, "2300 Block E Ocean View Ave (Westbound)": 1352, "2300 Block Llewellyn Ave (Northbound)": 1316, "600 Block W Ocean View Ave (Eastbound)": 1217, "600 Block W Olney Rd (Westbound)": 1212, "1100 Block Llewellyn Ave (Southbound)": 1196, "600 Block W 35th St (Bidirectional)": 912, "1400 Block Church St (Northbound)": 836, "2500 Block E Ocean View Ave (Eastbound)": 775, "ERT Bridge/Lamberts Point": 747, "E. Ocean View Avenue": 707, "1100 Block Llewellyn Ave (Northbound)": 647, "Jeff Robertson Park (ERT)": 493, "1000 Block W Ocean View Ave (Westbound)": 415, "Sentara Loop (Hague Footbridge) (ERT)": 347, "Weyanoke Footbridge": 115}}
+  C [Date]: {"non_empty": 25020, "distinct": 2418, "top_values": {"04/17/2021": 20, "04/18/2021": 20, "04/19/2021": 20, "04/20/2021": 20, "04/21/2021": 20, "04/22/2021": 20}}
+  D [Bike Count]: {"non_empty": 23253, "numeric": 23253, "min": "0", "max": "779", "sum": "746747", "distinct": 418, "top_values": {"0": 3848, "13": 560, "11": 532, "9": 523, "10": 506, "12": 491}}
+  E [Pedestrian Count]: {"non_empty": 24093, "numeric": 24093, "min": "0", "max": "17268", "sum": "2174648", "distinct": 1153, "top_values": {"0": 16169, "104": 49, "120": 44, "1": 40, "109": 38, "134": 38}}
+  F [Latitude]: {"non_empty": 25020, "numeric": 25020, "min": "36.84236371", "max": "36.967176", "sum": "922801.8045", "distinct": 23, "value_counts": {"36.84236371": 1904, "36.90036724": 1862, "36.876847": 1625, "36.86044856": 1584, "36.857689": 1563, "36.874775": 1425, "36.875436": 1408, "36.876405": 1362, "36.935035": 1352, "36.870235": 1316, "36.963839": 1217, "36.860107": 1212, "36.860398": 1196, "36.877977": 912, "36.86063": 836, "36.934408": 775, "36.87654037": 747, "36.93465192": 707, "36.860939": 647, "36.8737985": 493, "36.967176": 415, "36.8553692": 347, "36.87317706": 115}}
+  G [Longitude]: {"non_empty": 25020, "numeric": 25020, "min": "-76.30993311", "max": "-76.210731", "sum": "-1908519.666", "distinct": 23, "value_counts": {"-76.2827575": 1904, "-76.30418089": 1862, "-76.260527": 1625, "-76.30695713": 1584, "-76.294156": 1563, "-76.296672": 1425, "-76.29584": 1408, "-76.257975": 1362, "-76.212547": 1352, "-76.287756": 1316, "-76.268234": 1217, "-76.299086": 1212, "-76.290665": 1196, "-76.290704": 912, "-76.278098": 836, "-76.210731": 775, "-76.30534951": 747, "-76.2116582": 707, "-76.290191": 647, "-76.30602147": 493, "-76.280858": 415, "-76.29625279": 347, "-76.30993311": 115}}

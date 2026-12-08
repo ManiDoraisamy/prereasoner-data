@@ -1,0 +1,25 @@
+{
+ "id": "nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys",
+ "answers": [
+  {
+   "id": "nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys#1",
+   "answer": "1318046",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys.xlsx', sheet_name='NP17-Std A', header=None)\n# Row 6 (0-indexed 5) contains headers; Column F (5) is Owner Type, Column I (8) is Charity Care Cost\nheader_row = 5\ndata = df.iloc[header_row + 2:].copy()\ndata = data[data[5].astype(str).str.strip() == 'NP']\nresult = int(pd.to_numeric(data[8], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys#3",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys.xlsx', sheet_name='NP17-C(Ind)', header=None)\n# Column D (index 3) is Lic'd Beds, Column A (index 0) is Hospital name\nbeds = pd.to_numeric(df.iloc[7:, 3], errors='coerce')\nresult = int((beds >= 100).sum())"
+  },
+  {
+   "id": "nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys#5",
+   "answer": "HOUSTON METHODIST HEALTHCARE SYSTEM",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys.xlsx', sheet_name='NP17-C(Sys)', header=None)\n# Column A (0) is System/Hospital name, Column N (13) is Net Patient Revenue\ndata = df.iloc[7:].copy()\ndata['npr'] = pd.to_numeric(data[13], errors='coerce')\nsystems = data.dropna(subset=['npr'])\nmax_row = systems.loc[systems['npr'].idxmax()]\nresult = str(max_row[0]).strip()"
+  },
+  {
+   "id": "nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys#6",
+   "answer": "[\"HOUSTON METHODIST HEALTHCARE SYSTEM\", \"Texas Health Resources System\", \"BAYLOR HEALTH CARE SYSTEM\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys.xlsx', sheet_name='NP17-C(Sys)', header=None)\n# Column A (0) is System name, Column I (8) is Charity Care Cost\ndata = df.iloc[7:].copy()\ndata['cc'] = pd.to_numeric(data[8], errors='coerce')\nsystems = data.dropna(subset=['cc']).sort_values(by='cc', ascending=False)\nresult = systems.head(3)[0].str.strip().tolist()"
+  }
+ ]
+}

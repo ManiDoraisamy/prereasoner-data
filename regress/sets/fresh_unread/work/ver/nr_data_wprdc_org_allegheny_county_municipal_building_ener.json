@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_wprdc_org_allegheny_county_municipal_building_ener",
+ "answers": [
+  {
+   "id": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#1",
+   "answer": "230",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nresult = int((df['Area (SqFt)'] > 0).sum())"
+  },
+  {
+   "id": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#2",
+   "answer": "74592",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nabove_zero = df[df['Area (SqFt)'] > 0]['Area (SqFt)']\nresult = float(above_zero.mean())"
+  },
+  {
+   "id": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#3",
+   "answer": "2120919",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nfiltered = df[(df['Site'].str.lower() == 'allegheny county medical examiner') & (df['Year'].between(2010, 2014))]\nresult = int(filtered['Total Energy Cost ($)'].sum())"
+  },
+  {
+   "id": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#4",
+   "answer": "14820.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nfiltered = df[(df['Site'].str.lower() == 'allegheny county medical examiner') & (df['Year'].between(2010, 2014))]\nresult = float(filtered['Water Cost ($)'].mean())"
+  },
+  {
+   "id": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#5",
+   "answer": "[\"Public Works\", \"Parks\", \"Facilities\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nresult = df['Department'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#6",
+   "answer": "2010",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nfiltered = df[df['Site'].str.lower() == 'allegheny county medical examiner']\nmax_row = filtered.loc[filtered['Total Energy Cost ($)'].idxmax()]\nresult = str(int(max_row['Year']))"
+  }
+ ]
+}

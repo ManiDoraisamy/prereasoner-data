@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data",
+ "answers": [
+  {
+   "id": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#1",
+   "answer": "27052234.81",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = float(df[df['Local Government Name'] == 'City of Addison']['Tax Code Ch. 351 Revenue'].sum())"
+  },
+  {
+   "id": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#2",
+   "answer": "41857",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = float(df[(df['Local Government Name'] == 'City of Alice') & (df['Arts Revenue'].notna())]['Arts Revenue'].mean())"
+  },
+  {
+   "id": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#3",
+   "answer": "74",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = int((df['Local Government Type'] == 'county').sum())"
+  },
+  {
+   "id": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#4",
+   "answer": "18155578.58",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = float(df[df['Local Government Name'] == 'City of Addison']['Advertising Revenue'].sum())"
+  },
+  {
+   "id": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#5",
+   "answer": "2022",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = str(df['Fiscal Year'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data#6",
+   "answer": "village",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv')\nresult = str(df['Local Government Type'].value_counts().idxmin())"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru",
+ "answers": [
+  {
+   "id": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#1",
+   "answer": "22",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nsub = df[(df['county'].astype(str).str.upper() == 'ARKANSAS') & (df['choice'].astype(str).str.contains('Jill Stein', case=False, na=False))]\nresult = int(sub['total votes'].sum())"
+  },
+  {
+   "id": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#2",
+   "answer": "0.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nsub = df[(df['county'].astype(str).str.upper() == 'ARKANSAS') & (df['choice'].astype(str).str.contains('Jill Stein', case=False, na=False))]\nresult = float(sub['Early Vote'].mean())"
+  },
+  {
+   "id": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#3",
+   "answer": "2735",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nresult = int((pd.to_numeric(df['Provisional'], errors='coerce') > 0).sum())"
+  },
+  {
+   "id": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#4",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nsub = df[(df['county'].astype(str).str.upper() == 'ARKANSAS') & (df['choice'].astype(str).str.contains('Jill Stein', case=False, na=False))]\nresult = int(sub['Election Day'].sum())"
+  },
+  {
+   "id": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#5",
+   "answer": "BENTON",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nresult = str(df['county'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#6",
+   "answer": "[\"BENTON\", \"WASHINGTON\", \"SEBASTIAN\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nresult = df['county'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

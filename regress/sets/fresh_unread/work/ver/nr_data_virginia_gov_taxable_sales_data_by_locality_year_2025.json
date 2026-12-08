@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#1",
+   "answer": "71652976052",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='State', header=None)\nheader_idx = df[df.iloc[:, 1] == 'NAICS Classification'].index[0]\ndata = df.iloc[header_idx + 1:102].copy()\ndata[1] = data[1].astype(str).str.strip()\nretail = data[data[1].str.startswith(('44', '45'))]\nresult = int(retail[13].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#2",
+   "answer": "25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='State', header=None)\nheader_idx = df[df.iloc[:, 1] == 'NAICS Classification'].index[0]\ndata = df.iloc[header_idx + 1:102].copy()\ndata[10] = pd.to_numeric(data[10], errors='coerce')\nresult = int((data[10] > 1000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#3",
+   "answer": "332.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='Virginia Cities', header=None)\nheader_idx = df[df.iloc[:, 1] == 'NAICS Classification'].index[0]\ndata = df.iloc[header_idx + 1:96].copy()\ndata[1] = data[1].astype(str).str.strip()\nwholesale = data[data[1].str.startswith('42')]\nresult = float(pd.to_numeric(wholesale[10]).mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#4",
+   "answer": "3224",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='Virginia Counties', header=None)\nheader_idx = df[df.iloc[:, 1] == 'NAICS Classification'].index[0]\ndata = df.iloc[header_idx + 1:101].copy()\ndata[1] = data[1].astype(str).str.strip()\nwholesale = data[data[1].isin(['421', '422', '423', '424', '425'])]\nresult = int(pd.to_numeric(wholesale[11]).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#5",
+   "answer": "[\"Food and Beverage Stores (includes VA ABC Stores)\", \"Food Services and Drinking Places\", \"General Merchandise Stores\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='State', header=None)\nheader_idx = df[df.iloc[:, 1] == 'NAICS Classification'].index[0]\ndata = df.iloc[header_idx + 1:102].copy()\ndata[13] = pd.to_numeric(data[13], errors='coerce')\ntop3 = data.sort_values(by=13, ascending=False).head(3)\nresult = top3[7].tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#6",
+   "answer": "Clothing and Clothing Accessories Stores",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='State', header=None)\nheader_idx = df[df.iloc[:, 1] == 'NAICS Classification'].index[0]\ndata = df.iloc[header_idx + 1:102].copy()\ndata[7] = data[7].astype(str).str.strip()\ndata[13] = pd.to_numeric(data[13], errors='coerce')\nsub = data[data[7].isin(['Gasoline Stations', 'Clothing and Clothing Accessories Stores'])]\nresult = sub.sort_values(by=13, ascending=False).iloc[0][7]"
+  }
+ ]
+}

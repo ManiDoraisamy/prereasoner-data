@@ -1,0 +1,36 @@
+{
+ "file": "nr_doh_wa_gov_historical_school_immunization_data_for.xlsx",
+ "sheets": [
+  {
+   "name": "READ ME",
+   "rows": 40,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "1. State_kindergarten",
+   "rows": 22,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "2. State_6thGrade",
+   "rows": 22,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "3. State_K_12",
+   "rows": 22,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "4. County_kindergarten",
+   "rows": 547,
+   "cols": 22,
+   "shown_whole": false
+  }
+ ],
+ "chars": 45306
+}

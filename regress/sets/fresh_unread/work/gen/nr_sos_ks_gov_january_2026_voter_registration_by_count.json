@@ -1,0 +1,66 @@
+{
+ "id": "nr_sos_ks_gov_january_2026_voter_registration_by_count",
+ "file": "nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx",
+ "questions": [
+  {
+   "question": "total unaffiliated voters across all congressional districts",
+   "sheet": "By Congressional District",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "581138",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By Congressional District')\ndf_filtered = df[(df['Party'] == 'Unaffiliated') & (df['U.S. Congressional District'] != 'Grand Total')]\nresult = int(df_filtered['Registered Voters'].sum())",
+   "qid": "nr_sos_ks_gov_january_2026_voter_registration_by_count#1"
+  },
+  {
+   "question": "What was the average number of registered Republicans per State Board of Education district in Kansas as of January 2026?",
+   "sheet": "By State Board of Ed.",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "89705.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By State Board of Ed.')\ndf_rep = df[(df['Party'] == 'Republican') & (df['KS State Board of Education District'].str.startswith('State Board of Education'))]\nresult = float(df_rep['Registered Voters'].mean())",
+   "qid": "nr_sos_ks_gov_january_2026_voter_registration_by_count#2"
+  },
+  {
+   "question": "ks senate districts with more than 15000 registered democrats",
+   "sheet": "By KS Senate",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By KS Senate')\ndf_filtered = df[(df['Party'] == 'Democratic') & (df['KS State Senate District'] != 'Grand Total') & (df['Registered Voters'] > 15000)]\nresult = int(len(df_filtered))",
+   "qid": "nr_sos_ks_gov_january_2026_voter_registration_by_count#3"
+  },
+  {
+   "question": "In the January 2026 report, how many total voters across all Kansas State Board of Education districts were registered under the United Kansas party?",
+   "sheet": "By State Board of Ed.",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1024",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By State Board of Ed.')\ndf_filtered = df[(df['Party'] == 'United Kansas') & (df['KS State Board of Education District'].str.startswith('State Board of Education'))]\nresult = int(df_filtered['Registered Voters'].sum())",
+   "qid": "nr_sos_ks_gov_january_2026_voter_registration_by_count#4"
+  },
+  {
+   "question": "congressional district with the most registered democrats",
+   "sheet": "By Congressional District",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "U.S. Representative 3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By Congressional District')\ndf_dem = df[(df['Party'] == 'Democratic') & (df['U.S. Congressional District'] != 'Grand Total')]\nresult = str(df_dem.loc[df_dem['Registered Voters'].idxmax(), 'U.S. Congressional District'])",
+   "qid": "nr_sos_ks_gov_january_2026_voter_registration_by_count#5"
+  },
+  {
+   "question": "In State Board of Education District 2, were there more registered Democrats than registered Republicans as of January 2026?",
+   "sheet": "By State Board of Ed.",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By State Board of Ed.')\ndist2 = df[df['KS State Board of Education District'] == 'State Board of Education 2']\ndem = dist2.loc[dist2['Party'] == 'Democratic', 'Registered Voters'].values[0]\nrep = dist2.loc[dist2['Party'] == 'Republican', 'Registered Voters'].values[0]\nresult = 'yes' if dem > rep else 'no'",
+   "qid": "nr_sos_ks_gov_january_2026_voter_registration_by_count#6"
+  }
+ ]
+}

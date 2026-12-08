@@ -1,0 +1,94 @@
+{
+ "id": "nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo",
+ "file": "nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo.xlsx",
+ "questions": [
+  {
+   "question": "What was the total included emissions in 2024 across transportation modes other than on-road vehicles?",
+   "sheet": "Inventory by sector",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "12.1792784834",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo.xlsx', sheet_name='Inventory by sector', header=None)\ntrans_idx = df[(df[0] == 'Transportation')].index[0]\nind_idx = df[(df[0] == 'Industrial')].index[0]\ntrans_sub = df.iloc[trans_idx + 1:ind_idx]\nnon_road = trans_sub[trans_sub[0] != 'On Road']\nresult = float(non_road[25].astype(float).sum())",
+   "qid": "nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo#1",
+   "pass1": true,
+   "result": 12.1792784832931,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average annual biogenic co2 from industrial landfills, 2000-2024",
+   "sheet": "Inventory by sector",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5.60083726636",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo.xlsx', sheet_name='Inventory by sector', header=None)\nbio_idx = df[df[0] == 'CO2 from Biogenic Materials'].index[0]\nbio_df = df.iloc[bio_idx:]\nind_idx = bio_df[bio_df[0] == 'Industrial'].index[0]\ncomm_idx = bio_df[bio_df[0] == 'Commercial'].index[0]\nlandfill_row = df.iloc[ind_idx:comm_idx]\nlandfill_vals = landfill_row[landfill_row[0] == 'Landfills'].iloc[0, 1:26].astype(float)\nresult = float(landfill_vals.mean())",
+   "qid": "nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo#2",
+   "pass1": true,
+   "result": 5.600837266334377,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many commercial sector activities had included emissions of at least 1 mmt co2e in 2024?",
+   "sheet": "Inventory by sector",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo.xlsx', sheet_name='Inventory by sector', header=None)\ncomm_idx = df[df[0] == 'Commercial'].index[0]\nres_idx = df[df[0] == 'Residential'].index[0]\ncomm_sub = df.iloc[comm_idx + 1:res_idx]\nresult = int((comm_sub[25].astype(float) >= 1.0).sum())",
+   "qid": "nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo#3",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among agricultural activities in 2024, what was the total included emissions from sources that each generated more than 5 million metric tons of CO2 equivalent?",
+   "sheet": "Inventory by sector",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "26.072857394",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo.xlsx', sheet_name='Inventory by sector', header=None)\nag_idx = df[df[0] == 'Agriculture'].index[0]\nsummary_idx = df[df[0] == 'Summary for Included Emissions'].index[0]\nag_sub = df.iloc[ag_idx + 1:summary_idx]\nvals = ag_sub[25].astype(float)\nresult = float(vals[vals > 5.0].sum())",
+   "qid": "nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo#4",
+   "pass1": true,
+   "result": 26.07285739545401,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "year with peak total included ghg emissions",
+   "sheet": "Inventory by sector",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2004",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo.xlsx', sheet_name='Inventory by sector', header=None)\ntotal_row = df[df[0] == 'Summary for Included Emissions'].iloc[0, 1:26]\nmax_col = total_row.astype(float).idxmax()\nresult = str(int(df.iloc[4, max_col]))",
+   "qid": "nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo#5",
+   "pass1": true,
+   "result": "2004",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three main economic sectors had the highest included greenhouse gas emissions in 2024?",
+   "sheet": "Inventory by sector",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Transportation\", \"Industrial\", \"Electricity Generation (In State)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo.xlsx', sheet_name='Inventory by sector', header=None)\nsectors = [\n    'Electricity Generation (In State)',\n    'Electricity Generation (Imports)',\n    'Transportation',\n    'Industrial',\n    'Commercial',\n    'Residential',\n    'Agriculture'\n]\nincluded_df = df.iloc[5:62]\nmatched = included_df[included_df[0].isin(sectors)].copy()\nmatched[25] = matched[25].astype(float)\nresult = matched.sort_values(by=25, ascending=False).head(3)[0].tolist()",
+   "qid": "nr_ww2_arb_ca_gov_ghg_inventory_2000_2024_summary_by_econo#6",
+   "pass1": true,
+   "result": [
+    "Transportation",
+    "Industrial",
+    "Electricity Generation (In State)"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

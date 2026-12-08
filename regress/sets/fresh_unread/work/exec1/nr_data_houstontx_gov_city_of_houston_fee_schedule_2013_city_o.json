@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o",
+ "file": "nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o.xlsx",
+ "questions": [
+  {
+   "question": "airport system total fee count in master file",
+   "sheet": "Master Fee file 032613",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "96",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o.xlsx', sheet_name='Master Fee file 032613')\nresult = int((df['Responsible Department'] == 'Houston Airport System').sum())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o#1",
+   "pass1": true,
+   "result": 96,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the combined total of all burglar alarm permit fees as of December 31, 2012?",
+   "sheet": "Master Fee file 032613",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "292.59",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o.xlsx', sheet_name='Master Fee file 032613')\nalarms = df[df['Name/Type'] == 'Burglar Alarm Permit']\nresult = round(float(pd.to_numeric(alarms['Fees As of Dec. 31, 2012']).sum()), 2)",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o#2",
+   "pass1": true,
+   "result": 292.59,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average animal control fee end of 2012",
+   "sheet": "Master Fee file 032613",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "50.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o.xlsx', sheet_name='Master Fee file 032613')\nacf = df[df['Name/Type'] == 'Animal Control Fees']\nresult = round(float(pd.to_numeric(acf['Fees As of Dec. 31, 2012']).mean()), 2)",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o#3",
+   "pass1": true,
+   "result": 50.2,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the sum of all animal control fees effective January 1, 2013?",
+   "sheet": "Master Fee file 032613",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "502",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o.xlsx', sheet_name='Master Fee file 032613')\nacf = df[df['Name/Type'] == 'Animal Control Fees']\nresult = int(pd.to_numeric(acf['Fee As Jan 1, 2013']).sum())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o#4",
+   "pass1": true,
+   "result": 502,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which municipal department is responsible for the largest number of listed fees in the master fee schedule?",
+   "sheet": "Master Fee file 032613",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "PWE",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o.xlsx', sheet_name='Master Fee file 032613')\nresult = str(df['Responsible Department'].value_counts().idxmax())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o#5",
+   "pass1": true,
+   "result": "PWE",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 departments by fee count in master schedule",
+   "sheet": "Master Fee file 032613",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"PWE\", \"Health and Human Services\", \"Parks and Recreation\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o.xlsx', sheet_name='Master Fee file 032613')\nresult = list(df['Responsible Department'].value_counts().head(3).index)",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fee_schedule_2013_city_o#6",
+   "pass1": true,
+   "result": [
+    "PWE",
+    "Health and Human Services",
+    "Parks and Recreation"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

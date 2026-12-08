@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_houstontx_gov_all_city_of_houston_procurement_contract",
+ "file": "nr_data_houstontx_gov_all_city_of_houston_procurement_contract.xlsx",
+ "questions": [
+  {
+   "question": "how many active contracts have zero dollars remaining",
+   "sheet": "current active contracts",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "722",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_city_of_houston_procurement_contract.xlsx', sheet_name='current active contracts')\nresult = int((pd.to_numeric(df['Remaining'], errors='coerce') == 0).sum())",
+   "qid": "nr_data_houstontx_gov_all_city_of_houston_procurement_contract#1",
+   "pass1": true,
+   "result": 722,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average active contract value rounded to nearest dollar",
+   "sheet": "current active contracts",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3558439",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_city_of_houston_procurement_contract.xlsx', sheet_name='current active contracts')\nresult = round(float(pd.to_numeric(df['Total Value ($)'], errors='coerce').mean()))",
+   "qid": "nr_data_houstontx_gov_all_city_of_houston_procurement_contract#2",
+   "pass1": true,
+   "result": 3558439,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total unspent balance across all current active procurement contracts, rounded to the nearest whole dollar?",
+   "sheet": "current active contracts",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2343266863",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_city_of_houston_procurement_contract.xlsx', sheet_name='current active contracts')\nresult = round(float(pd.to_numeric(df['Remaining'], errors='coerce').sum()))",
+   "qid": "nr_data_houstontx_gov_all_city_of_houston_procurement_contract#3",
+   "pass1": true,
+   "result": 2343266863,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total spending to date on active contracts in whole dollars",
+   "sheet": "current active contracts",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5876728161",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_city_of_houston_procurement_contract.xlsx', sheet_name='current active contracts')\nresult = round(float(pd.to_numeric(df['Total Spent($)'], errors='coerce').sum()))",
+   "qid": "nr_data_houstontx_gov_all_city_of_houston_procurement_contract#4",
+   "pass1": true,
+   "result": 5876728161,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the scheduled expiration date for the active agreement numbered 4600000489?",
+   "sheet": "current active contracts",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2017-11-30",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_city_of_houston_procurement_contract.xlsx', sheet_name='current active contracts')\nrow = df[df['Contract Number'].astype(str).str.contains('4600000489')]\nresult = pd.to_datetime(row['Expiration Date'].iloc[0]).strftime('%Y-%m-%d')",
+   "qid": "nr_data_houstontx_gov_all_city_of_houston_procurement_contract#5",
+   "pass1": true,
+   "result": "2017-11-30",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Does any currently active city contract have an unspent balance exceeding $200 million?",
+   "sheet": "current active contracts",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_city_of_houston_procurement_contract.xlsx', sheet_name='current active contracts')\nresult = 'yes' if (pd.to_numeric(df['Remaining'], errors='coerce') > 200000000).any() else 'no'",
+   "qid": "nr_data_houstontx_gov_all_city_of_houston_procurement_contract#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

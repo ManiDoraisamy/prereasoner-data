@@ -1,0 +1,127 @@
+{
+ "id": "nr_data_virginia_gov_2024_amended_comparative_report_of_local",
+ "file": "nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx",
+ "questions": [
+  {
+   "question": "In fiscal year 2024, what was the total local revenue collected across all Virginia cities that had a population of at least 100,000?",
+   "sheet": "Exhibit A",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5487114674",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit A', header=None)\n# Cities section is rows 8 to 45 (indices 7 to 44)\ncities_df = df.iloc[7:45].copy()\ncities_df[1] = pd.to_numeric(cities_df[1], errors='coerce')\ncities_df[4] = pd.to_numeric(cities_df[4], errors='coerce')\nfiltered = cities_df[cities_df[1] >= 100000]\nresult = int(filtered[4].sum())",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#1"
+  },
+  {
+   "question": "average local revenue per capita across all towns reporting data in fy2024",
+   "sheet": "Exhibit A",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1537.4938634842104",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit A', header=None)\n# Towns section: rows 167 to 203 (indices 166 to 202)\ntowns_df = df.iloc[166:203].copy()\ntowns_df[1] = pd.to_numeric(towns_df[1], errors='coerce')\ntowns_df[5] = pd.to_numeric(towns_df[5], errors='coerce')\n# Filter out non-reporting towns (pop == 0)\nreporting = towns_df[towns_df[1] > 0]\nresult = float(reporting[5].mean())",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#2"
+  },
+  {
+   "question": "how many counties had maintenance and operating expenditures exceeding 200 million dollars in fiscal year 2024?",
+   "sheet": "Exhibit A",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit A', header=None)\n# Counties section: rows 59 to 153 (indices 58 to 152)\ncounties_df = df.iloc[58:153].copy()\ncounties_df[21] = pd.to_numeric(counties_df[21], errors='coerce')\nresult = int((counties_df[21] > 200000000).sum())",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#3"
+  },
+  {
+   "question": "What were the average real property tax collections for Virginia cities that reported data for fiscal year 2024?",
+   "sheet": "Exhibit B",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "124483041.15625",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit B', header=None)\n# Cities section: rows 7 to 44 (indices 6 to 43)\ncities_df = df.iloc[6:44].copy()\ncities_df[2] = pd.to_numeric(cities_df[2], errors='coerce')\ncities_df[34] = pd.to_numeric(cities_df[34], errors='coerce')\n# Only reporting cities (population > 0)\nreporting = cities_df[cities_df[34] > 0]\nresult = float(reporting[2].mean())",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#4"
+  },
+  {
+   "question": "top 3 counties by general personal property tax collected in fy 2024",
+   "sheet": "Exhibit B",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Loudoun\", \"Fairfax\", \"Prince William\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit B', header=None)\n# Counties section: rows 54 to 148 (indices 53 to 147)\ncounties_df = df.iloc[53:148].copy()\ncounties_df[1] = counties_df[1].astype(str)\ncounties_df[4] = pd.to_numeric(counties_df[4], errors='coerce')\ntop3 = counties_df.sort_values(by=4, ascending=False).head(3)\nresult = top3[1].tolist()",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#5"
+  },
+  {
+   "question": "For the fiscal year 2024, did the city of Alexandria collect more in total revenue than the city of Norfolk?",
+   "sheet": "Exhibit A",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit A', header=None)\ncities_df = df.iloc[7:45].copy()\nalex = pd.to_numeric(cities_df[cities_df[3] == 'Alexandria'][16].values[0])\nnorfolk = pd.to_numeric(cities_df[cities_df[3] == 'Norfolk'][16].values[0])\nresult = 'yes' if alex > norfolk else 'no'",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#6"
+  },
+  {
+   "question": "What was the combined direct federal aid received by all reporting towns during fiscal year 2024?",
+   "sheet": "Exhibit A",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "18968822",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit A', header=None)\n# Towns section: rows 167 to 203 (index 166 to 202)\ntowns_df = df.iloc[166:203].copy()\n# column 13 is Direct Federal Aid (col N)\ntowns_df[13] = pd.to_numeric(towns_df[13], errors='coerce').fillna(0)\n# column 1 is Population (filter out non-reporting with 0 population)\ntowns_df[1] = pd.to_numeric(towns_df[1], errors='coerce').fillna(0)\nreporting_towns = towns_df[towns_df[1] > 0]\nresult = float(reporting_towns[13].sum())",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#7"
+  },
+  {
+   "question": "mean fines and forfeitures collections among reporting virginia cities in fy 2024",
+   "sheet": "Exhibit B",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1648347.0625",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit B', header=None)\n# Cities section: rows 7 to 44 (index 6 to 43)\ncities_df = df.iloc[6:44].copy()\n# column 34 is Population (col AI), col 19 is Fines and Forfeitures (col T)\ncities_df[34] = pd.to_numeric(cities_df[34], errors='coerce').fillna(0)\ncities_df[19] = pd.to_numeric(cities_df[19], errors='coerce').fillna(0)\nreporting = cities_df[cities_df[34] > 0]\nresult = float(reporting[19].mean())",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#8"
+  },
+  {
+   "question": "counties with total general property taxes above 100 million in fy 2024",
+   "sheet": "Exhibit B",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit B', header=None)\n# Counties section: rows 54 to 148 (index 53 to 147)\ncounties_df = df.iloc[53:148].copy()\n# column 34 is Population (col AI), col 10 is Total General Property Taxes (col K)\ncounties_df[34] = pd.to_numeric(counties_df[34], errors='coerce').fillna(0)\ncounties_df[10] = pd.to_numeric(counties_df[10], errors='coerce').fillna(0)\nreporting = counties_df[counties_df[34] > 0]\nresult = int((reporting[10] > 100000000).sum())",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#9"
+  },
+  {
+   "question": "In fiscal year 2024, what was the total amount spent on general government debt service across all Virginia cities that had a population over 100,000?",
+   "sheet": "Exhibit A",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "488977261",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit A', header=None)\n# Cities: rows 8 to 45 (index 7 to 44)\ncities_df = df.iloc[7:45].copy()\n# col 1 is Population (col B), col 25 is General Government Debt Service (col Z)\ncities_df[1] = pd.to_numeric(cities_df[1], errors='coerce').fillna(0)\ncities_df[25] = pd.to_numeric(cities_df[25], errors='coerce').fillna(0)\nfiltered = cities_df[cities_df[1] > 100000]\nresult = float(filtered[25].sum())",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#10"
+  },
+  {
+   "question": "Which Virginia city had the highest total revenue in fiscal year 2024?",
+   "sheet": "Exhibit A",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Virginia Beach",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit A', header=None)\n# Cities: rows 8 to 45 (index 7 to 44)\ncities_df = df.iloc[7:45].copy()\ncities_df[1] = pd.to_numeric(cities_df[1], errors='coerce').fillna(0)\ncities_df[16] = pd.to_numeric(cities_df[16], errors='coerce').fillna(0)\nreporting = cities_df[cities_df[1] > 0]\ntop_city = reporting.sort_values(by=16, ascending=False).iloc[0]\nresult = str(top_city[3]).strip()",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#11"
+  },
+  {
+   "question": "highest 4 towns by charges for services revenue in fy2024",
+   "sheet": "Exhibit B",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Christiansburg\", \"Herndon\", \"Leesburg\", \"Bluefield\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx', sheet_name='Exhibit B', header=None)\n# Towns section: rows 158 to 194 (index 157 to 193)\ntowns_df = df.iloc[157:194].copy()\ntowns_df[34] = pd.to_numeric(towns_df[34], errors='coerce').fillna(0)\ntowns_df[22] = pd.to_numeric(towns_df[22], errors='coerce').fillna(0)\nreporting = towns_df[towns_df[34] > 0]\ntop4 = reporting.sort_values(by=22, ascending=False).head(4)\nresult = [str(x).strip() for x in top4[1].tolist()]",
+   "qid": "nr_data_virginia_gov_2024_amended_comparative_report_of_local#12"
+  }
+ ],
+ "rounds": 2
+}

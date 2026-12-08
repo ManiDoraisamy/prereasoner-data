@@ -1,0 +1,36 @@
+{
+ "file": "nr_sos_ks_gov_2026_cumulative_monthly_voter_registrati.xlsx",
+ "sheets": [
+  {
+   "name": "Summary Table",
+   "rows": 11,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Combined Table",
+   "rows": 1051,
+   "cols": 10,
+   "shown_whole": false
+  },
+  {
+   "name": "Congressional District Table",
+   "rows": 241,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "KS Senate Table",
+   "rows": 2401,
+   "cols": 4,
+   "shown_whole": false
+  },
+  {
+   "name": "KS House Table",
+   "rows": 7501,
+   "cols": 4,
+   "shown_whole": false
+  }
+ ],
+ "chars": 41469
+}

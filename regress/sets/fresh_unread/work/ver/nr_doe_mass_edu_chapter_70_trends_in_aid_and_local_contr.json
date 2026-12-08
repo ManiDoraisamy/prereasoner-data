@@ -1,0 +1,30 @@
+{
+ "id": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr",
+ "answers": [
+  {
+   "id": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#7",
+   "answer": "29",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=4)\ndf = df[df['Operating District'].notna() & (~df['Operating District'].str.contains('State Total', case=False, na=False))]\nresult = int((df['Vocational %'] >= 0.999).sum())"
+  },
+  {
+   "id": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#8",
+   "answer": "23565",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=4)\ndf = df[df['Operating District'].notna() & (~df['Operating District'].str.contains('State Total', case=False, na=False))]\nnb_df = df[df['Labor Market Area'].str.contains('New Bedford', case=False, na=False)]\nresult = int(nb_df['Foundation Enrollment'].sum())"
+  },
+  {
+   "id": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#9",
+   "answer": "15977.53511",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=4)\ndf = df[df['Operating District'].notna() & (~df['Operating District'].str.contains('State Total', case=False, na=False))]\nvh_df = df[df['Labor Market Area'].str.contains('Vineyard Haven', case=False, na=False)]\nresult = float(vh_df['Foundation Budget per Pupil'].mean())"
+  },
+  {
+   "id": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#10",
+   "answer": "1893",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=4)\ndf = df[df['Operating District'].notna() & (~df['Operating District'].str.contains('State Total', case=False, na=False))]\nathol_df = df[df['Labor Market Area'].str.contains('Athol', case=False, na=False)]\nresult = int(athol_df['Lowinc enro'].sum())"
+  },
+  {
+   "id": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#11",
+   "answer": "[\"Boston\", \"Springfield\", \"Worcester\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=4)\ndf = df[df['Operating District'].notna() & (~df['Operating District'].str.contains('State Total', case=False, na=False))]\ntop3 = df.sort_values(by='Foundation Enrollment', ascending=False).head(3)\nresult = top3['Operating District'].tolist()"
+  }
+ ]
+}

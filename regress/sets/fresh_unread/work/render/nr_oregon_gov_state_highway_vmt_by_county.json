@@ -1,0 +1,12 @@
+{
+ "file": "nr_oregon_gov_state_highway_vmt_by_county.xlsx",
+ "sheets": [
+  {
+   "name": "VMT by County",
+   "rows": 42,
+   "cols": 36,
+   "shown_whole": true
+  }
+ ],
+ "chars": 19868
+}

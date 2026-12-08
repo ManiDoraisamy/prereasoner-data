@@ -1,0 +1,59 @@
+FILE nr_data_virginia_gov_sports_marketing_incentive_program_arpa.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 54 rows x 4 columns (Excel rows 1..54, columns A..D)
+merged cells: C4:C5, A4:A5, D4:D5
+(whole sheet shown; Excel row numbers)
+r1: A=ARPA Sports Marketing Incentive Program Funding Recipients
+r2: (blank)
+r3: (blank)
+r4: A=Entity Name | B=Sporting Event/ | C=Funding Amount | D=Locality
+r5: B=Tournament Name
+r6: A=Visit Alexandria | B=Heritage Cup | C=20000 | D=Alexandria
+r7: A=Olde Dominion Agricultural Foundation Inc | B=High School Rodeo Competition | C=10000 | D=Chatham
+r8: A=Visit Fairfax | B=2022 United States Disabled Open Golf Championship | C=2750 | D=Fairfax
+r9: A=Visit Fairfax | B=Pershing Rifles NATCON 2023 | C=3000 | D=Fairfax
+r10: A=Visit Fairfax | B=2023 AVCA Boys Volleyball Championship | C=5000 | D=Fairfax
+r11: A=Fairfax County Park Authority | B=2023 Firecracker Sports Baseball Tournament | C=8750 | D=Fairfax
+r12: A=Fairfax County Park Authority | B=2023 Triple Crown Baseball Tournament | C=5000 | D=Fairfax
+r13: A=Fairfax County Park Authority | B=2023 Gameday USA Mother’s Day Tournament | C=7500 | D=Fairfax
+r14: A=Fairfax County Park Authority | B=2023 Gameday USA Memorial Day Tournament | C=10500 | D=Fairfax
+r15: A=Fairfax County Park Authority | B=2023 Gameday USA Independence Day Tournament | C=10500 | D=Fairfax
+r16: A=Fairfax County Park Authority | B=2023 Gameday USA July Tournament | C=7500 | D=Fairfax
+r17: A=Fairfax County Park Authority | B=2023 PG Baseball Tournament 1 | C=6000 | D=Fairfax
+r18: A=Fairfax County Park Authority | B=2023 PG Baseball Tournament 2 | C=14000 | D=Fairfax
+r19: A=Fairfax County Park Authority | B=2023 PG Baseball Tournament 3 | C=10000 | D=Fairfax
+r20: A=Fairfax County Park Authority | B=2023 PG Baseball Tournament 4 | C=18000 | D=Fairfax
+r21: A=Fairfax County Park Authority | B=2023 PG Baseball Tournament 5 | C=14000 | D=Fairfax
+r22: A=Fairfax County Park Authority | B=2023 PG Baseball Tournament 6 | C=6000 | D=Fairfax
+r23: A=Fairfax County Park Authority | B=2023 PG Baseball Tournament 7 | C=15000 | D=Fairfax
+r24: A=Beverly Polo | B=Sunday Polo at Beverly | C=5000 | D=Fauquier
+r25: A=Convention & Visitor Bureau | B=USA Artistic Swimming Junior Olympics | C=30000 | D=Hampton
+r26: A=Visit Loudoun/Loudoun Sports Tourism | B=US Youth Soccer National Championship Series Eastern Regional | C=100000 | D=Loudoun
+r27: A=Visit Loudoun/Loudoun Sports Tourism | B=2022 Gravel Grinder National Championship | C=10000 | D=Loudoun
+r28: A=Economic Development Authority for the City of Lynchburg | B=2023 Conference USA Men’s and Women’s Indoor Track & Field Championships | C=20000 | D=Lynchburg
+r29: A=Economic Development Authority of the City of Lynchburg | B=2024 USA Diving Olympic Trials | C=50000 | D=Lynchburg
+r30: A=Mecklenburg County | B=Bassmaster Opens | C=10000 | D=Mecklenburg
+r31: A=VisitNorfolk | B=ECHL All Star Game | C=20000 | D=Norfolk
+r32: A=Prince George County Board of Supervisors | B=Top Gun Northeastern Summer World Series | C=9900 | D=Prince George
+r33: A=Prince George County Board of Supervisors | B=Top Gun Northeastern Fall Nationals | C=19900 | D=Prince George
+r34: A=Visit Prince William, VA | B=USA BMX National Event | C=15000 | D=Prince William
+r35: A=Visit Prince William, VA | B=2023 US Collegiate Championship | C=5000 | D=Prince William
+r36: A=Visit Prince William, VA | B=2024 U.S. 13-15 Championship & 12U Championship | C=10000 | D=Prince William
+r37: A=Visit Prince William, VA | B=2022 Battle of the Border | C=5000 | D=Prince William
+r38: A=Visit Prince William, VA | B=2024 NAIA Men’s Golf National Championship | C=5000 | D=Prince William
+r39: A=Visit Prince William, VA | B=2023 Spikeball Challenger Series | C=10000 | D=Prince William
+r40: A=Visit Prince William, VA | B=2024 Spikeball Major or College Nationals | C=10000 | D=Prince William
+r41: A=Visit Prince William, VA | B=2022 Prince William Amateur | C=5000 | D=Prince William
+r42: A=Greater Richmond Convention Center Authority | B=USJN 17-13U National Championships | C=111401 | D=Richmond
+r43: A=Richmond Region Tourism | B=Run Richmond 16.19 | C=82601.75 | D=Richmond
+r44: A=Richmond Region Tourism | B=Atlantic Super Regional | C=15000 | D=Richmond
+r45: A=Visit Virginia’s Blue Ridge | B=Amateur Road National Championships | C=30000 | D=Roanoke
+r46: A=Salem Tourism | B=NCAA Division III Football Championship-Amos Alonzo Stagg Bowl | C=20150 | D=Salem
+r47: A=City of Salem, Virginia | B=CIAA Volleyball Championship | C=5500 | D=Salem
+r48: A=New Direction Golf Management | B=AJGA Junior All-Star | C=8804.25 | D=Stafford
+r49: A=Virginia Beach Sports Center | B=USYS Futsal National Championship | C=20000 | D=Virginia Beach
+r50: A=Virginia Beach Sports Center | B=2024 NCAA D 3 Indoor Track and Field Championships | C=20000 | D=Virginia Beach
+r51: A=Virginia Beach Sports Center | B=2023 NCAA D 2 Indoor Track and Field Championships | C=20000 | D=Virginia Beach
+r52: A=City of Virginia Beach | B=Jackalope Virginia Beach | C=90000 | D=Virginia Beach
+r53: A=Williamsburg Tourism Council | B=The War at Williamsburg – Firecracker Inaugural Baseball Tournament & Collegiate Showcase | C=28243 | D=Williamsburg
+r54: A=Williamsburg Tourism Council | B=NSA Girls Class “B” & “C” East World Series | C=35000 | D=Williamsburg

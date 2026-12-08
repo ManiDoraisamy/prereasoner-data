@@ -1,0 +1,35 @@
+{
+ "id": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release",
+ "answers": [
+  {
+   "id": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#1",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T4', header=None)\n# State rows run from Excel row 8 to 57 (index 7 to 56)\ndata = df.iloc[7:57].copy()\n# 2023 quantity is in column I (index 8)\ndata[8] = pd.to_numeric(data[8], errors='coerce')\nresult = int((data[8] > 50000).sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#2",
+   "answer": "172800",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T3', header=None)\ndivisions = [\n    'New England', 'Middle Atlantic', 'East North Central',\n    'West North Central', 'South Atlantic', 'East South Central',\n    'West South Central', 'Mountain', 'Pacific'\n]\nsub = df[df[0].isin(divisions)].copy()\nresult = float(pd.to_numeric(sub[6]).mean())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#3",
+   "answer": "332170",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T2', header=None)\n# Types of stone run from row index 7 to 17\ndata = df.iloc[7:18].copy()\n# 2023 quantity is column M (index 12), unit value is column Q (index 16)\ndata[12] = pd.to_numeric(data[12], errors='coerce')\ndata[16] = pd.to_numeric(data[16], errors='coerce')\nresult = float(data[data[16] > 20][12].sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#4",
+   "answer": "2217",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T16', header=None)\n# State rows run from index 6 to 55\ndata = df.iloc[6:56].copy()\n# Active operations in col C (index 2), active quarries in col E (index 4)\ndata[2] = pd.to_numeric(data[2], errors='coerce')\ndata[4] = pd.to_numeric(data[4], errors='coerce').fillna(0)\nresult = int(data[data[2] >= 100][4].sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#5",
+   "answer": "[\"Vulcan Materials Co.\", \"Martin Marietta Materials, Inc.\", \"CRH Americas Materials, Inc.\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T19', header=None)\nresult = df.iloc[5:8, 2].tolist()"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#6",
+   "answer": "Pacific",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T3', header=None)\nsub = df[df[0].isin(['Mountain', 'Pacific'])].copy()\nsub[6] = pd.to_numeric(sub[6])\nresult = sub.sort_values(by=6, ascending=False).iloc[0][0]"
+  }
+ ]
+}

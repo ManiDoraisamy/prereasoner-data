@@ -1,0 +1,18 @@
+{
+ "file": "nr_schools_utah_gov_average_daily_membership_adm_school_year.xlsx",
+ "sheets": [
+  {
+   "name": "ADM",
+   "rows": 156,
+   "cols": 23,
+   "shown_whole": true
+  },
+  {
+   "name": "Notes and SQL",
+   "rows": 167,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 54415
+}

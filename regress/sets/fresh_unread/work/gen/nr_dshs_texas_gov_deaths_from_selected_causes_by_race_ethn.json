@@ -1,0 +1,66 @@
+{
+ "id": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn",
+ "file": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx",
+ "questions": [
+  {
+   "question": "total male deaths under 20 from all selected causes, texas 2019",
+   "sheet": "2019 Table 20",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2505",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\nmale_row = df[(df[0] == 'MALE') & (df.index < 16)].iloc[0]\nheader_row = df.iloc[4]\nunder_20_cols = [c for c in range(2, 7) if any(x in str(header_row[c]) for x in ['Less', '1-4', '5-9', '10-14', '15-19'])]\nresult = int(male_row[under_20_cols].astype(float).sum())",
+   "qid": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#1"
+  },
+  {
+   "question": "average deaths across the 4 male racial and ethnic groups for all selected causes in texas, 2019",
+   "sheet": "2019 Table 20",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "26830",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\nmale_groups = ['Non-Hispanic White Male', 'Non-Hispanic Black Male', 'Hispanic Male', 'Non-Hispanic Other Male']\nblock1 = df[df.index < 17]\nvals = block1[block1[0].isin(male_groups)][1].astype(float)\nresult = int(vals.mean())",
+   "qid": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#2"
+  },
+  {
+   "question": "did female deaths exceed male deaths for people 80 and older from all selected causes, texas 2019",
+   "sheet": "2019 Table 20",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\nheader = df.iloc[4]\ncol_80 = [c for c in df.columns if '80' in str(header[c])][0]\nmale_80 = float(df[(df[0] == 'MALE') & (df.index < 17)][col_80].iloc[0])\nfemale_80 = float(df[(df[0] == 'FEMALE') & (df.index < 17)][col_80].iloc[0])\nresult = 'yes' if female_80 > male_80 else 'no'",
+   "qid": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#3"
+  },
+  {
+   "question": "How many of the eight detailed race, ethnicity, and sex demographic groups experienced more than 20,000 deaths from all selected causes in Texas during 2019?",
+   "sheet": "2019 Table 20",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\ndetailed_groups = [\n    'Non-Hispanic White Male',\n    'Non-Hispanic White Female',\n    'Non-Hispanic Black Male',\n    'Non-Hispanic Black Female',\n    'Hispanic Male',\n    'Hispanic Female',\n    'Non-Hispanic Other Male',\n    'Non-Hispanic Other Female'\n]\nblock1 = df[df.index < 17]\ncounts = block1[block1[0].isin(detailed_groups)][1].astype(float)\nresult = int((counts > 20000).sum())",
+   "qid": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#4"
+  },
+  {
+   "question": "What was the total number of deaths from all selected causes among women aged 20 to 39 in Texas in 2019?",
+   "sheet": "2019 Table 20",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2879",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\nfemale_row = df[(df[0] == 'FEMALE') & (df.index < 17)].iloc[0]\nheader = df.iloc[4]\ntarget_cols = [c for c in df.columns if any(age in str(header[c]) for age in ['20-24', '25-29', '30-34', '35-39'])]\nresult = int(female_row[target_cols].astype(float).sum())",
+   "qid": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#5"
+  },
+  {
+   "question": "Which two racial and ethnic groups recorded the highest numbers of male deaths from all selected causes in Texas in 2019?",
+   "sheet": "2019 Table 20",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Non-Hispanic White Male\", \"Hispanic Male\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\nmale_groups = ['Non-Hispanic White Male', 'Non-Hispanic Black Male', 'Hispanic Male', 'Non-Hispanic Other Male']\nblock1 = df[df.index < 17]\nmale_data = block1[block1[0].isin(male_groups)].copy()\nmale_data[1] = male_data[1].astype(float)\ntop2 = male_data.sort_values(by=1, ascending=False).head(2)\nresult = top2[0].tolist()",
+   "qid": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#6"
+  }
+ ]
+}

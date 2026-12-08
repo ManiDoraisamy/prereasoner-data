@@ -1,0 +1,72 @@
+{
+ "file": "nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys.xlsx",
+ "sheets": [
+  {
+   "name": "NP17-TOC",
+   "rows": 33,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "NP17-Std A",
+   "rows": 34,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "NP17-Std B",
+   "rows": 32,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "NP17-C(Ind)",
+   "rows": 52,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "NP17-C(Sys)",
+   "rows": 70,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "NP17-DSH (I2)",
+   "rows": 196,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "NP17-NonStd",
+   "rows": 21,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "NP17-NonRpt",
+   "rows": 15,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "NP17-ExplNotes",
+   "rows": 128,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "NP17-EXEMPT",
+   "rows": 381,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "NP17-REQUIRED",
+   "rows": 319,
+   "cols": 12,
+   "shown_whole": null
+  }
+ ],
+ "chars": 139202
+}

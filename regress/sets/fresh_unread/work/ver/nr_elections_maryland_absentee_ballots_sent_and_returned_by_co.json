@@ -1,0 +1,35 @@
+{
+ "id": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co",
+ "answers": [
+  {
+   "id": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#1",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\n# Header is at row 5 (0-indexed)\nheader = df.iloc[5]\ndf_all = df.iloc[6:30].copy()\ndf_all.columns = header\nresult = int((pd.to_numeric(df_all['TOTAL SENT']) > 10000).sum())"
+  },
+  {
+   "id": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#2",
+   "answer": "217639",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\ndf_all = df.iloc[6:30].copy()\ndf_all.columns = df.iloc[5]\nrep_sent = pd.to_numeric(df_all['REP SENT'])\ndem_accepted = pd.to_numeric(df_all['DEM ACCEPTED'])\nresult = int(dem_accepted[rep_sent > 5000].sum())"
+  },
+  {
+   "id": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#3",
+   "answer": "23.21",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\ndf_mil = df.iloc[87:111].copy()\ndf_mil.columns = df.iloc[5]\ntotal_received = pd.to_numeric(df_mil['TOTAL RECEIVED'])\nresult = round(float(total_received.mean()), 2)"
+  },
+  {
+   "id": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#4",
+   "answer": "67153",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\ndf_dom = df.iloc[60:84].copy()\ndf_dom.columns = df.iloc[5]\ntotal_sent = pd.to_numeric(df_dom['TOTAL SENT'])\noth_received = pd.to_numeric(df_dom['OTH RECEIVED'])\nresult = int(oth_received[total_sent > 20000].sum())"
+  },
+  {
+   "id": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#5",
+   "answer": "[\"MONTGOMERY\", \"BALTIMORE COUNTY\", \"PRINCE GEORGE'S\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\ndf_all = df.iloc[6:30].copy()\ndf_all.columns = df.iloc[5]\ndf_all['TOTAL SENT'] = pd.to_numeric(df_all['TOTAL SENT'])\ntop3 = df_all.sort_values(by='TOTAL SENT', ascending=False).head(3)\nresult = top3['COUNTY NAME'].tolist()"
+  },
+  {
+   "id": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#6",
+   "answer": "BALTIMORE CITY",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\ndf_civ = df.iloc[33:57].copy()\ndf_civ.columns = df.iloc[5]\ncity_sent = int(df_civ.loc[df_civ['COUNTY NAME'] == 'BALTIMORE CITY', 'DEM SENT'].values[0])\ncounty_sent = int(df_civ.loc[df_civ['COUNTY NAME'] == 'BALTIMORE COUNTY', 'DEM SENT'].values[0])\nresult = 'BALTIMORE CITY' if city_sent > county_sent else 'BALTIMORE COUNTY'"
+  }
+ ]
+}

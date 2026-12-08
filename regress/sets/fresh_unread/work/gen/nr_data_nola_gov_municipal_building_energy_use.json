@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_nola_gov_municipal_building_energy_use",
+ "file": "nr_data_nola_gov_municipal_building_energy_use.csv",
+ "questions": [
+  {
+   "question": "total records in zip code 70119",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3192",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\nresult = int((df['ZIP Code'] == 70119).sum())",
+   "qid": "nr_data_nola_gov_municipal_building_energy_use#1"
+  },
+  {
+   "question": "average year built across all properties, 2 decimals",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1963.65",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\nresult = round(float(df['Year Built'].mean()), 2)",
+   "qid": "nr_data_nola_gov_municipal_building_energy_use#2"
+  },
+  {
+   "question": "What is the total direct greenhouse gas emissions in metric tons of CO2 equivalent for all facility records with positive direct emissions, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "145715.88",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\nresult = round(float(df[df['Direct GHG Emissions (Metric Tons CO2e)'] > 0]['Direct GHG Emissions (Metric Tons CO2e)'].sum()), 2)",
+   "qid": "nr_data_nola_gov_municipal_building_energy_use#3"
+  },
+  {
+   "question": "What is the average ENERGY STAR score among all rated municipal building records, rounded to one decimal place?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "39.8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\nresult = round(float(df['ENERGY STAR Score'].dropna().mean()), 1)",
+   "qid": "nr_data_nola_gov_municipal_building_energy_use#4"
+  },
+  {
+   "question": "zip code with the most records",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "70119",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\nresult = str(df['ZIP Code'].value_counts().idxmax())",
+   "qid": "nr_data_nola_gov_municipal_building_energy_use#5"
+  },
+  {
+   "question": "Are all municipal facilities tracked in this dataset located within New Orleans?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\nresult = 'yes' if (df['City'] == 'New Orleans').all() else 'no'",
+   "qid": "nr_data_nola_gov_municipal_building_energy_use#6"
+  }
+ ]
+}

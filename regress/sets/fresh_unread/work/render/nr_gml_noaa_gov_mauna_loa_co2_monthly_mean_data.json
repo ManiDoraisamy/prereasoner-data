@@ -1,0 +1,13 @@
+{
+ "file": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 824,
+   "cols": 8,
+   "shown_whole": true,
+   "skiprows": 40
+  }
+ ],
+ "chars": 68475
+}

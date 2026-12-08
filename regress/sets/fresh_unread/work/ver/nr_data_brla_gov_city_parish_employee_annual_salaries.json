@@ -1,0 +1,30 @@
+{
+ "id": "nr_data_brla_gov_city_parish_employee_annual_salaries",
+ "answers": [
+  {
+   "id": "nr_data_brla_gov_city_parish_employee_annual_salaries#1",
+   "answer": "POLICE DEPARTMENT",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_brla_gov_city_parish_employee_annual_salaries.csv')\nresult = df['DEPARTMENT NAME'].value_counts().index[0]"
+  },
+  {
+   "id": "nr_data_brla_gov_city_parish_employee_annual_salaries#2",
+   "answer": "3955788.7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_brla_gov_city_parish_employee_annual_salaries.csv')\nresult = float(df['CAR ALLOWANCE'].sum())"
+  },
+  {
+   "id": "nr_data_brla_gov_city_parish_employee_annual_salaries#4",
+   "answer": "10071",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_brla_gov_city_parish_employee_annual_salaries.csv')\nresult = int((df['EMPLOYMENT STATUS'] == 'I').sum())"
+  },
+  {
+   "id": "nr_data_brla_gov_city_parish_employee_annual_salaries#5",
+   "answer": "572670",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_brla_gov_city_parish_employee_annual_salaries.csv')\nresult = float(df['MEAL ALLOWANCE'].sum())"
+  },
+  {
+   "id": "nr_data_brla_gov_city_parish_employee_annual_salaries#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_brla_gov_city_parish_employee_annual_salaries.csv')\nresult = 'yes' if df['TOTAL OT PAY'].sum() > 150000000 else 'no'"
+  }
+ ]
+}

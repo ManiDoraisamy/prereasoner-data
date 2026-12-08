@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w",
+ "answers": [
+  {
+   "id": "nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w#1",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w.xlsx', sheet_name='2026_Fiscal_Year_Annual_Data')\nresult = int((df['2026_ETo_Inches'] >= 70).sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w#2",
+   "answer": "0.99",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w.xlsx', sheet_name='2026_Fiscal_Year_Annual_Data')\nresult = float(df[df['2026_ETo_Inches'] > 75]['2026_Effective_Precipitation_Inches'].mean())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w#3",
+   "answer": "133.18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w.xlsx', sheet_name='2026_Fiscal_Year_Annual_Data')\nresult = float(df[df['2026_Total_Precipitation_Inches'] > 40]['2026_Effective_Precipitation_Inches'].sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w#4",
+   "answer": "62.11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w.xlsx', sheet_name='2026_Fiscal_Year_Annual_Data')\nresult = round(float(df[df['2026_ETo_Inches'] >= 70]['2026_Total_Precipitation_Inches'].sum()), 2)"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w#5",
+   "answer": "[\"Blythe City Of\", \"Brawley_ City of\", \"Coachella City Of\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w.xlsx', sheet_name='2026_Fiscal_Year_Annual_Data')\nresult = df.nlargest(3, '2026_ETo_Inches')['Supplier_Name'].tolist()"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w#6",
+   "answer": "Crescent City",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w.xlsx', sheet_name='2026_Fiscal_Year_Annual_Data')\nresult = df.loc[df['2026_ETo_Inches'].idxmin(), 'Supplier_Name']"
+  }
+ ]
+}

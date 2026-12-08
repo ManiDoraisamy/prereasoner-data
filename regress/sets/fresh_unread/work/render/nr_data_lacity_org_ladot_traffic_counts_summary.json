@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_lacity_org_ladot_traffic_counts_summary.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 5953,
+   "cols": 12,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 11629
+}

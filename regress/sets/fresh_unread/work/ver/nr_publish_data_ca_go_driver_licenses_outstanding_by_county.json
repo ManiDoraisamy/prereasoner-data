@@ -1,0 +1,35 @@
+{
+ "id": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county",
+ "answers": [
+  {
+   "id": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df[0] == 'COUNTIES'].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\n# Filter to only the 58 California counties (before OUT OF STATE / TOTAL)\ntot_idx = data[data['COUNTIES'].isin(['OUT OF STATE', 'TOTAL'])].index[0]\ncounties_df = data.loc[:tot_idx - 1]\n\ncounties_df['2024'] = pd.to_numeric(counties_df[2024], errors='coerce')\nresult = int((counties_df['2024'] > 1_000_000).sum())\n"
+  },
+  {
+   "id": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#2",
+   "answer": "28573",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df[0] == 'COUNTIES'].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ntot_idx = data[data['COUNTIES'].isin(['OUT OF STATE', 'TOTAL'])].index[0]\ncounties_df = data.loc[:tot_idx - 1].copy()\n\ncounties_df['2024'] = pd.to_numeric(counties_df[2024], errors='coerce')\nresult = int(counties_df[counties_df['2024'] < 10_000]['2024'].sum())\n"
+  },
+  {
+   "id": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#3",
+   "answer": "2308009",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df[0] == 'COUNTIES'].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ntot_idx = data[data['COUNTIES'].isin(['OUT OF STATE', 'TOTAL'])].index[0]\ncounties_df = data.loc[:tot_idx - 1].copy()\n\ncounties_df['2023'] = pd.to_numeric(counties_df[2023], errors='coerce')\nresult = float(counties_df[counties_df['2023'] > 1_000_000]['2023'].mean())\n"
+  },
+  {
+   "id": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#4",
+   "answer": "4370548",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df[0] == 'COUNTIES'].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ntot_idx = data[data['COUNTIES'].isin(['OUT OF STATE', 'TOTAL'])].index[0]\ncounties_df = data.loc[:tot_idx - 1].copy()\n\ncounties_df['2024'] = pd.to_numeric(counties_df[2024], errors='coerce')\nfiltered = counties_df[(counties_df['2024'] >= 500_000) & (counties_df['2024'] <= 1_000_000)]\nresult = int(filtered['2024'].sum())\n"
+  },
+  {
+   "id": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#5",
+   "answer": "[\"LOS ANGELES\", \"SAN DIEGO\", \"ORANGE\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df[0] == 'COUNTIES'].index[0]\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ntot_idx = data[data['COUNTIES'].isin(['OUT OF STATE', 'TOTAL'])].index[0]\ncounties_df = data.loc[:tot_idx - 1].copy()\n\ncounties_df['2024'] = pd.to_numeric(counties_df[2024], errors='coerce')\ntop3 = counties_df.nlargest(3, '2024')\nresult = top3['COUNTIES'].tolist()\n"
+  },
+  {
+   "id": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#6",
+   "answer": "FRESNO",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\n\n# Find the header row containing 'COUNTIES'\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    row_strs = [str(x).strip().upper() for x in row.values if pd.notna(x)]\n    if 'COUNTIES' in row_strs:\n        header_row_idx = idx\n        break\n\nheader = df.iloc[header_row_idx]\ncounty_col = [i for i, val in enumerate(header) if str(val).strip().upper() == 'COUNTIES'][0]\ncol_2024 = [i for i, val in enumerate(header) if str(val).strip().split('.')[0] == '2024'][0]\n\ndata = df.iloc[header_row_idx + 1:].copy()\ndata[county_col] = data[county_col].astype(str).str.strip()\n\nfresno_row = data[data[county_col].str.upper() == 'FRESNO']\nkern_row = data[data[county_col].str.upper() == 'KERN']\n\nfresno_count = float(fresno_row[col_2024].values[0])\nkern_count = float(kern_row[col_2024].values[0])\n\nresult = fresno_row[county_col].values[0] if fresno_count > kern_count else kern_row[county_col].values[0]"
+  }
+ ]
+}

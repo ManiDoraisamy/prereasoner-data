@@ -1,0 +1,121 @@
+FILE nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx (Excel workbook) with 1 sheet(s): ["2027 Rates"]
+
+### Sheet "2027 Rates": 116 rows x 46 columns (Excel rows 1..116, columns A..AT)
+merged cells: AH8:AJ8, A105:AQ105, AH10:AJ10, A95:AQ95, A101:AQ101, A113:AQ113, F5:T5, C9:E9, F8:H8, L8:N8, AH9:AJ9, A116:AQ116, U7:W7, A85:AQ85, AH6:AJ6, X6:Z6, A97:AQ97, L10:N10, A91:AQ91, A109:AQ109, X5:Z5, C8:E8, I8:K8, L9:N9, AH3:AQ3, F9:H9, O8:Q8, C7:E7, U8:W8, A93:AQ93, L6:N6, A111:AQ111, I7:K7, X10:Z10, AH7:AJ7, I10:K10, X9:Z9, U10:W10, I9:K9, R9:T9
+(whole sheet shown; Excel row numbers)
+r1: A=2027 Local Discretionary Sales Surtax Rates in Florida's Counties
+r2: (blank)
+r3: C=County Government Levies | AH=School District Levy
+r4: (blank)
+r5: C=Charter County | F=Certain Levy Combinations Are Subject to Tax Rate Caps - See Notes Below | X=Emergency Fire
+r6: C=and Regional | F=Local Gov't | L=Indigent Care and | O=County Public | R=Voter-Approved | U=Pension | X=Rescue Services | AH=School
+r7: B=April 1, 2026 | C=Transportation | F=Infrastructure | I=Small County | L=Trauma Center | O=Hospital | R=Indigent Care | U=Liability | X=and Facilities | AH=Capital Outlay
+r8: B=Countywide | C=System Surtax | F=Surtax | I=Surtax | L=Surtax | O=Surtax | R=Surtax | U=Surtax | X=Surtax | AB=Maximum | AH=Surtax | AL=Maximum
+r9: B=Population | C=s. 212.055(1), F.S. | F=s. 212.055(2), F.S. | I=s. 212.055(3), F.S. | L=s. 212.055(4), F.S. | O=s. 212.055(5), F.S. | R=s. 212.055(7), F.S. | U=s. 212.055(9), F.S. | X=s. 212.055(8), F.S. | AB=Potential | AD=Current | AF=Unutilized | AH=s. 212.055(6), F.S. | AL=Potential | AN=Current | AP=Unutilized
+r10: A=County | B=Estimates | C=Up to 1% | F=0.5% or 1% | I=0.5% or 1% | L=Up to 0.25%, 0.5 % | O=0.005 | R=Up to 0.5%, 1% | U=Up to 0.5% | X=Up to 1% | AB=Tax Rate | AD=Tax Rate | AF=Tax Rate | AH=Up to 0.5% | AL=Tax Rate | AN=Tax Rate | AP=Tax Rate | AT=Surtaxes That Counties Are Eligible to Impose
+r11: (blank)
+r12: A=Alachua | B=300720 | G=1 | AB=3.5 | AD=1 | AF=2.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.5% under cap
+r13: A=Baker | B=29745 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r14: A=Bay | B=206008 | G=0.5 | AB=2 | AD=0.5 | AF=1.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.0% under cap
+r15: A=Bradford | B=28934 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r16: A=Brevard | B=674642 | G=0.5 | AB=3 | AD=0.5 | AF=2.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r17: A=Broward | B=1998611 | D=1 | M=0.25 | AB=3 | AD=1.25 | AF=1.75 | AL=0.5 | AN=0 | AP=0.5 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r18: A=Calhoun | B=13575 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.5% under cap
+r19: A=Charlotte | B=225873 | G=1 | AB=3 | AD=1 | AF=2 | AL=0.5 | AN=0 | AP=0.5 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r20: A=Citrus | B=170847 | AB=2 | AD=0 | AF=2 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.0% under cap
+r21: A=Clay | B=240811 | G=1 | AB=3 | AD=1 | AF=2 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r22: A=Collier | B=415341 | AB=2 | AD=0 | AF=2 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.0% under cap
+r23: A=Columbia | B=72800 | J=1 | AB=3 | AD=1 | AF=2 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r24: A=DeSoto | B=36174 | J=1 | S=0.5 | AB=2.5 | AD=1.5 | AF=1 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r25: A=Dixie | B=17547 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r26: A=Duval | B=1087940 | D=0.5 | G=0.5 | AB=3 | AD=1 | AF=2 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r27: A=Escambia | B=342852 | G=1 | AB=2 | AD=1 | AF=1 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.0% under cap
+r28: A=Flagler | B=145506 | J=0.5 | AB=2 | AD=0.5 | AF=1.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.0% under cap
+r29: A=Franklin | B=13700 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.5% under cap
+r30: A=Gadsden | B=45483 | J=1 | S=0.5 | AB=2.5 | AD=1.5 | AF=1 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.5% under cap
+r31: A=Gilchrist | B=20004 | J=1 | Y=1 | AB=2.5 | AD=2 | AF=0.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r32: A=Glades | B=12823 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r33: A=Gulf | B=17514 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.5% under cap
+r34: A=Hamilton | B=14292 | J=1 | Y=1 | AB=2.5 | AD=2 | AF=0.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r35: A=Hardee | B=29714 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r36: A=Hendry | B=48635 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.5% under cap
+r37: A=Hernando | B=219469 | AB=3 | AD=0 | AF=3 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r38: A=Highlands | B=109074 | G=1 | AB=2 | AD=1 | AF=1 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.0% under cap
+r39: A=Hillsborough | B=1590203 | G=0.5 | M=0.5 | AB=3 | AD=1 | AF=2 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r40: A=Holmes | B=20514 | J=1 | S=0.5 | AB=2.5 | AD=1.5 | AF=1 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r41: A=Indian River | B=174452 | G=1 | AB=2 | AD=1 | AF=1 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.0% under cap
+r42: A=Jackson | B=50393 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.5% under cap
+r43: A=Jefferson | B=15894 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r44: A=Lafayette | B=8679 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r45: A=Lake | B=461232 | G=1 | AB=2 | AD=1 | AF=1 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.0% under cap
+r46: A=Lee | B=874890 | AB=3 | AD=0 | AF=3 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r47: A=Leon | B=306539 | G=1 | AB=3.5 | AD=1 | AF=2.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.5% under cap
+r48: A=Levy | B=47095 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r49: A=Liberty | B=8396 | J=1 | Y=0.5 | AB=2.5 | AD=1.5 | AF=1 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r50: A=Madison | B=18604 | J=1 | S=0.5 | AB=1.5 | AD=1.5 | AF=0 | AL=0.5 | AN=0 | AP=0.5 | AT=Up to 1.5% under cap
+r51: A=Manatee | B=480016 | G=0.5 | AB=3 | AD=0.5 | AF=2.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r52: A=Marion | B=447170 | G=1 | AB=2 | AD=1 | AF=1 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.0% under cap
+r53: A=Martin | B=167329 | G=0.5 | AB=2 | AD=0.5 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.0% under cap
+r54: A=Miami-Dade | B=2844680 | D=0.5 | P=0.5 | AB=2 | AD=1 | AF=1 | AL=0.5 | AN=0 | AP=0.5 | AT=1% CCRTSS and up to 1.0% under cap
+r55: A=Monroe | B=84154 | G=1 | AB=2 | AD=1 | AF=1 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.0% under cap
+r56: A=Nassau | B=109289 | J=1 | AB=2 | AD=1 | AF=1 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.0% under cap
+r57: A=Okaloosa | B=228882 | G=0.5 | AB=2 | AD=0.5 | AF=1.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.0% under cap
+r58: A=Okeechobee | B=40894 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r59: A=Orange | B=1567273 | AB=3 | AD=0 | AF=3 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r60: A=Osceola | B=504401 | G=1 | AB=3 | AD=1 | AF=2 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r61: A=Palm Beach | B=1563556 | AB=3 | AD=0 | AF=3 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r62: A=Pasco | B=660858 | G=1 | AB=3 | AD=1 | AF=2 | AL=0.5 | AN=0 | AP=0.5 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r63: A=Pinellas | B=967183 | G=1 | AB=3 | AD=1 | AF=2 | AL=0.5 | AN=0 | AP=0.5 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r64: A=Polk | B=865952 | S=0.5 | AB=3 | AD=0.5 | AF=2.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r65: A=Putnam | B=77097 | G=1 | AB=2 | AD=1 | AF=1 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.0% under cap
+r66: A=St. Johns | B=357851 | AB=2 | AD=0 | AF=2 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.0% under cap
+r67: A=St. Lucie | B=406094 | G=0.5 | AB=2 | AD=0.5 | AF=1.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.0% under cap
+r68: A=Santa Rosa | B=217328 | G=0.5 | AB=2 | AD=0.5 | AF=1.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.0% under cap
+r69: A=Sarasota | B=496989 | G=1 | AB=3 | AD=1 | AF=2 | AL=0.5 | AN=0 | AP=0.5 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r70: A=Seminole | B=498234 | G=1 | AB=3 | AD=1 | AF=2 | AL=0.5 | AN=0 | AP=0.5 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r71: A=Sumter | B=168177 | J=1 | AB=2 | AD=1 | AF=1 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.0% under cap
+r72: A=Suwannee | B=47758 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r73: A=Taylor | B=22114 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r74: A=Union | B=16410 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.5% under cap
+r75: A=Volusia | B=609656 | AB=3 | AD=0 | AF=3 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.0% under cap
+r76: A=Wakulla | B=38859 | G=1 | AB=3.5 | AD=1 | AF=2.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% CCRTSS, 1% EFRSFS, and up to 1.5% under cap
+r77: A=Walton | B=94975 | J=1 | AB=2 | AD=1 | AF=1 | AL=0.5 | AN=0 | AP=0.5 | AT=1% EFRSFS and up to 1.0% under cap
+r78: A=Washington | B=27376 | J=1 | AB=2.5 | AD=1 | AF=1.5 | AI=0.5 | AL=0.5 | AN=0.5 | AP=0 | AT=1% EFRSFS and up to 1.5% under cap
+r79: (blank)
+r80: A=# Eligible to Levy: | D=23 | G=67 | J=31 | M=66 | P=1 | S=59 | V=26 | Y=65 | AD=67 | AI=67 | AN=67
+r81: (blank)
+r82: A=# Levying: | D=3 | G=26 | J=30 | M=2 | P=1 | S=5 | V=0 | Y=3 | AD=59 | AI=33 | AN=33
+r83: (blank)
+r84: A=Notes:
+r85: A=1)  Boxed areas indicate those counties eligible to impose particular surtaxes authorized ...
+r86: (blank)
+r87: A=2)  The Indigent Care and Trauma Center Surtax consists of two separate levies for differe...
+r88: (blank)
+r89: A=3)  Pursuant to ss. 212.055(2)(h) and 212.055(3)(f), F.S., a county cannot levy the Local ...
+r90: (blank)
+r91: A=4)  Pursuant to s. 212.055(4)(b)5., F.S., a county cannot levy the Local Government Infras...
+r92: (blank)
+r93: A=5)  Pursuant to s. 212.055(5)(f), F.S., a county cannot levy the Local Government Infrastr...
+r94: (blank)
+r95: A=6)  Subject to referendum approval, the Voter-Approved Indigent Care Surtax may be levied ...
+r96: (blank)
+r97: A=7) During the 2027 calendar year, DeSoto, Gadsden, Holmes, Madison, and Polk counties will...
+r98: (blank)
+r99: A=8)  Effective July 1, 2009, Chapter 2009-146, L.O.F., renamed the Charter County Transit S...
+r100: (blank)
+r101: A=9)  Effective July 1, 2009, Chapter 2009-182, L.O.F., created the Emergency Fire Rescue Se...
+r102: (blank)
+r103: A=10)  Since both the Charter County and Regional Transportation System Surtax and Emergency...
+r104: (blank)
+r105: A=11)  Effective July 1, 2016, Chapter 2016-146, L.O.F., created the Pension Liability Surta...
+r106: (blank)
+r107: A=12)  Effective May 7, 2024, Chapter 2024-158, L.O.F., removed statutory language that excl...
+r108: (blank)
+r109: A=13)  Effective January 1, 2025, the 0.5% Local Government Infrastructure Surtax and 0.5% I...
+r110: (blank)
+r111: A=14)  New or extended surtax levies approved during the November 2026 elections: Brevard Co...
+r112: (blank)
+r113: A=15)  No surtax levies are scheduled to expire December 31, 2027. The following levies are ...
+r114: (blank)
+r115: (blank)
+r116: A=Data Source: Florida Department of Revenue's "History of Local Sales Tax and Current Rates...

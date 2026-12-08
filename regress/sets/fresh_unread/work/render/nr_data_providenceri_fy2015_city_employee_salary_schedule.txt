@@ -1,0 +1,575 @@
+FILE nr_data_providenceri_fy2015_city_employee_salary_schedule.csv (CSV). pandas.read_csv gives 571 data rows x 4 columns.
+Columns and pandas dtypes: Department (str); Employee Title (str); Minimum Salary (float64); Maximum Salary (float64)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=Department | B=Employee Title | C=Minimum Salary | D=Maximum Salary
+r2: A=Archives | B=City Archivist | C=60242 | D=60242
+r3: A=Archives | B=LTD Dep.Archivist | C=47146.19 | D=47146.19
+r4: A=Arts, Culture & Tourism | B=Cultural Affairs Coordinator | C=57098.13 | D=57098.13
+r5: A=Arts, Culture & Tourism | B=Deputy Dir.Cultural Affairs | C=66830.58 | D=66830.58
+r6: A=Arts, Culture & Tourism | B=Director Arts,Culture&Tourism | C=106778.85 | D=106778.85
+r7: A=Arts, Culture & Tourism | B=Production Coordinator | C=47390.43 | D=47390.43
+r8: A=Board of Canvassers | B=Administrator for Elections | C=63347.46 | D=63347.46
+r9: A=Board of Canvassers | B=Clerk IV | C=33463.24 | D=35579.72
+r10: A=Board of Canvassers | B=Clerk IV / Bilingual | C=36333.38 | D=36333.38
+r11: A=Board of Canvassers | B=Exec Secretary Bd Of Canvass | C=33442.13 | D=33442.13
+r12: A=Board of Canvassers | B=Member-Bd Of Canvassers | C=21644.71 | D=21644.71
+r13: A=Board of Canvassers | B=Supv.-Registrations B.O.C | C=42628.22 | D=42628.22
+r14: A=Board of Canvassers | B=Teller | C=41513.1 | D=41513.1
+r15: A=Building Administration | B=Admin Asst | C=44231.27 | D=44231.27
+r16: A=Building Administration | B=Administrative Coordinator | C=51410.99 | D=51410.99
+r17: A=Building Administration | B=Chief Info Processor | C=47901.85 | D=47901.85
+r18: A=Building Administration | B=Director  Inspection & Stnds | C=112103.08 | D=112103.08
+r19: A=Building Administration | B=Inspections Coordinator | C=39985.21 | D=39985.21
+r20: A=Building Administration | B=Permit Technician | C=41512.56 | D=41512.56
+r21: A=Building Administration | B=Sec Zon Bd Review | C=73399.32 | D=73399.32
+r22: A=Building Administration | B=Senior Dept Clerk | C=36333.57 | D=36334.11
+r23: A=Building Administration | B=Sr.Dept.Clerk/Bilingual | C=39981.76 | D=39981.76
+r24: A=Building Administration | B=Zoning Assistant | C=43083.58 | D=43083.58
+r25: A=Building Insp Struct Zoning | B=Apprentice Bldg Inspector I | C=37715.13 | D=40659.52
+r26: A=Building Insp Struct Zoning | B=Asst Supv Structures/Zoning | C=50194.32 | D=50194.32
+r27: A=Building Insp Struct Zoning | B=Building Inspector III | C=49140.72 | D=49140.72
+r28: A=Building Insp Struct Zoning | B=Building Offical | C=87869.6 | D=87869.6
+r29: A=Building Insp Struct Zoning | B=Chief Of Structures & Zoning | C=70803.64 | D=70803.64
+r30: A=Building Insp Struct Zoning | B=Permit Technician | C=46510.64 | D=47901.85
+r31: A=Building Insp Struct Zoning | B=Plan Estimator | C=67857.06 | D=67858.33
+r32: A=Building Insp Struct Zoning | B=Supv Structures And Zoning | C=55256.11 | D=55256.11
+r33: A=Bureau of Licenses | B=Chairman & Sec. Bd Of License | C=26850.27 | D=26850.27
+r34: A=Bureau of Licenses | B=Chief Clerk | C=50011.96 | D=50011.96
+r35: A=Bureau of Licenses | B=Commissioner  Bd Of Licenses | C=19713.87 | D=19713.87
+r36: A=Bureau of Licenses | B=License Administrator | C=71040.42 | D=71040.42
+r37: A=Bureau of Licenses | B=License Inspector | C=46154.83 | D=46154.83
+r38: A=Bureau of Licenses | B=Senior License Bd Clerk | C=42118.07 | D=42127.9
+r39: A=City Assesor | B=Administrative Aide | C=43229.73 | D=43229.73
+r40: A=City Assesor | B=Appraiser I | C=52042.9 | D=60562.68
+r41: A=City Assesor | B=Cartographer | C=57188.58 | D=57188.58
+r42: A=City Assesor | B=Certified Appraiser | C=75713.45 | D=75713.45
+r43: A=City Assesor | B=City Assessor | C=101674.3 | D=101674.3
+r44: A=City Assesor | B=Clerk II / Bilingual | C=30720.5 | D=30720.5
+r45: A=City Assesor | B=Commercial Appraiser | C=70693.71 | D=70693.71
+r46: A=City Assesor | B=Deputy Assessor | C=80438.72 | D=80438.72
+r47: A=City Assesor | B=Motor Vehicle Appraiser | C=44232 | D=44232
+r48: A=City Assesor | B=Reader of Deeds/Transferer | C=47216.26 | D=47216.26
+r49: A=City Assesor | B=Secretary Bd Tax Assess Review | C=33060.48 | D=33060.48
+r50: A=City Assesor | B=Sr.Reader of Deeds/Tranfer | C=52287.14 | D=52287.14
+r51: A=City Assesor | B=Supervisor Tangible Tax | C=53344.74 | D=53344.74
+r52: A=City Assesor | B=Supervsr Real Estate | C=55263.2 | D=55263.2
+r53: A=City Clerk | B=Clerk I | C=27970.67 | D=27970.67
+r54: A=City Clerk | B=Deputy City Clerk Second | C=60665.87 | D=60665.87
+r55: A=City Clerk | B=Limited Clerk I | C=27973.4 | D=27973.4
+r56: A=City Clerk | B=Sec To Dir/City Clerk | C=44686.09 | D=44686.09
+r57: A=City Clerk | B=Steno Reporter-City Council | C=53338.92 | D=53343.29
+r58: A=City Collector | B=Assistant City Collector | C=75904.73 | D=75904.73
+r59: A=City Collector | B=Chief Teller-Collector's | C=57185.85 | D=57185.85
+r60: A=City Collector | B=City Collector | C=96850.57 | D=96850.57
+r61: A=City Collector | B=Clerk II | C=29596.65 | D=30720.32
+r62: A=City Collector | B=Clerk II / Bilingual | C=30344.49 | D=30344.49
+r63: A=City Collector | B=Clerk IV | C=34955.28 | D=34955.28
+r64: A=City Collector | B=Limited Clerk II | C=29352.05 | D=29352.23
+r65: A=City Collector | B=Tax Sale Specialist/Fiscal Off | C=49308.35 | D=49308.35
+r66: A=City Collector | B=Teller | C=41508.19 | D=41513.1
+r67: A=City Controller | B=Accounts Payable Clerk I | C=37396.63 | D=37396.63
+r68: A=City Controller | B=Accounts Payable Supervisor | C=67857.78 | D=67857.78
+r69: A=City Controller | B=Accts Payable Clerk | C=41508.01 | D=41508.01
+r70: A=City Controller | B=Asst.to Accts Payable Supv/Sec | C=51064.1 | D=51064.1
+r71: A=City ControllerScool Dept | B=Asst. to Payroll Supervisor | C=55354.02 | D=55354.02
+r72: A=City ControllerScool Dept | B=Cultural Affairs Coordinator | C=66135.88 | D=66135.88
+r73: A=City ControllerScool Dept | B=Deputy City Controller | C=80435.81 | D=80435.81
+r74: A=City ControllerScool Dept | B=Fiscal Officer I | C=44837.88 | D=44837.88
+r75: A=City ControllerScool Dept | B=Fiscal Officer III | C=60329.72 | D=60337.55
+r76: A=City ControllerScool Dept | B=Payroll Clerk II | C=38518.48 | D=38518.48
+r77: A=City Council Administration | B=Administrative Aide/Translator | C=54384.69 | D=54384.69
+r78: A=City Council Administration | B=Dir Legisl Affairs /Communicat | C=88608.52 | D=88608.52
+r79: A=City Council Administration | B=Receptionist/City Council | C=39919.87 | D=39919.87
+r80: A=City Council Administration | B=Research Analyst-City Council | C=53945.34 | D=53945.34
+r81: A=City Council Administration | B=Research Assistant | C=48802.02 | D=48802.02
+r82: A=City Council Administration | B=Secretary To City Council | C=43079.58 | D=43079.58
+r83: A=City Council Administration | B=Special Asst. To City Council | C=51800.65 | D=51800.65
+r84: A=City Council Administration | B=Supervisor/City Council Office | C=59107.23 | D=59107.23
+r85: A=City Council Administration | B=Technology Info Specialist | C=49308.16 | D=49308.16
+r86: A=City Sergeant | B=City Sergeant | C=43440.59 | D=43440.59
+r87: A=Code Enforcement | B=Building Inspector II | C=47559.51 | D=47559.51
+r88: A=Code Enforcement | B=Renewal Inspector I | C=34666.63 | D=34666.63
+r89: A=Code Enforcement | B=Renewal Inspector III | C=47902.03 | D=47905.49
+r90: A=Code Enforcement | B=Senior Dept Clerk | C=38518.11 | D=38518.11
+r91: A=Commissioner Administration | B=Admin Assist Fiscal P Safety | C=79669.95 | D=79669.95
+r92: A=Commissioner Administration | B=Admin Assist. Commissioner | C=56612.01 | D=56612.01
+r93: A=Commissioner Administration | B=Chief Clerk | C=47216.44 | D=49307.44
+r94: A=Commissioner Administration | B=Commissioner,Public Safety | C=154500.71 | D=154500.71
+r95: A=Commissioner Administration | B=Mgmt Info Systems/System Admin | C=79670.31 | D=79670.31
+r96: A=Commissioner Administration | B=Senior Fiscal Officer | C=53871.81 | D=53872.36
+r97: A=Communications | B=Admin. Assistant Crew Chief | C=73893.66 | D=73893.66
+r98: A=Communications | B=Chief Radio Engineer | C=87815.1 | D=87815.1
+r99: A=Communications | B=City Switchboard Oper. | C=40663.53 | D=40663.53
+r100: A=Communications | B=Clerk II | C=30717.05 | D=30717.05
+r101: A=Communications | B=Computer Technician | C=54395.53 | D=54395.53
+r102: A=Communications | B=Control Center Operator | C=44236.81 | D=44239.31
+r103: A=Communications | B=Deputy Director Communications | C=85304.67 | D=85304.67
+r104: A=Communications | B=Director Of Communications | C=112102.9 | D=112102.9
+r105: A=Communications | B=Fire Department Dispatcher | C=60937.6 | D=60937.6
+r106: A=Communications | B=Foreman  Cable Crew | C=69819.36 | D=69819.36
+r107: A=Communications | B=Laborer | C=37228.67 | D=37228.67
+r108: A=Communications | B=Limited Control Center Operatr | C=44239.1 | D=44239.1
+r109: A=Communications | B=Police Department Dispatcher | C=67781.79 | D=67782.2
+r110: A=Communications | B=Radio Engineer | C=67789.27 | D=67789.27
+r111: A=Communications | B=Radio Repair Technician | C=60935.26 | D=60935.26
+r112: A=Communications | B=Senior Switchbd. Oper. | C=42155.93 | D=42155.93
+r113: A=Communications | B=Telephone Technician | C=60935.68 | D=60935.68
+r114: A=Communications | B=Terminal Agency Coordinator | C=72454.3 | D=72454.3
+r115: A=DPW Administration | B=Acct Payable Officer | C=47569.7 | D=47569.7
+r116: A=DPW Administration | B=Act. Dir. Of Public Works | C=106708.05 | D=106708.05
+r117: A=DPW Administration | B=Admin Assistant | C=58065.82 | D=58065.82
+r118: A=DPW Administration | B=Dept Switchboard Operator | C=37081.04 | D=37081.04
+r119: A=DPW Administration | B=Env Court Liaison | C=50848.79 | D=50848.79
+r120: A=DPW Administration | B=Fiscal Adviser | C=57097.76 | D=57097.76
+r121: A=DPW Administration | B=Public Works Clerk | C=43945.35 | D=43945.35
+r122: A=DPW Engineering | B=Assoc Engineer III | C=54383.96 | D=54384.14
+r123: A=DPW Engineering | B=CAD/Draftsman/GIS Tech. | C=52465.14 | D=52465.14
+r124: A=DPW Engineering | B=Deputy Chief Engineer-P.W | C=79671.04 | D=79671.04
+r125: A=DPW Engineering | B=Jr. Civil Eng. in Training | C=51240.82 | D=51240.82
+r126: A=DPW Engineering | B=Sr. Civil Engineer | C=60223.8 | D=60223.8
+r127: A=DPW Environmental Services | B=City Recycling Co-Ordinator | C=52830.59 | D=52830.59
+r128: A=DPW Environmental Services | B=Environmental Specialist | C=50702.47 | D=50713.39
+r129: A=DPW Environmental Services | B=Laborer | C=37229.91 | D=37229.91
+r130: A=DPW Environmental Services | B=Laborer-Rodent Control | C=41455.44 | D=41455.44
+r131: A=DPW Garage Maintenance | B=City Welder | C=63201 | D=63201
+r132: A=DPW Garage Maintenance | B=Equip Body Repair Sr Mech | C=63200.59 | D=63200.59
+r133: A=DPW Garage Maintenance | B=Senior Mechanic | C=44176.28 | D=44205.61
+r134: A=DPW Garage Maintenance | B=Shop Supervisor | C=66200.16 | D=66200.16
+r135: A=DPW Highway | B=Carpenter | C=58863.58 | D=58863.58
+r136: A=DPW Highway | B=Cement Finisher | C=42082.14 | D=42088.17
+r137: A=DPW Highway | B=Deputy Superintendent (Dpw) | C=63348.06 | D=63348.06
+r138: A=DPW Highway | B=Dispatcher | C=44491.19 | D=44491.19
+r139: A=DPW Highway | B=Equip Operator | C=40709.96 | D=40748.44
+r140: A=DPW Highway | B=Foreman | C=51674.68 | D=51674.68
+r141: A=DPW Highway | B=Heavy Equip Operator | C=48782.44 | D=48797.42
+r142: A=DPW Highway | B=Highway Superintendent | C=96850.41 | D=96850.41
+r143: A=DPW Highway | B=Laborer | C=37228.67 | D=37230.54
+r144: A=DPW Highway | B=Ltd Laborer | C=37229.91 | D=37229.91
+r145: A=DPW Parking Administration | B=Parking Administrator | C=83631.91 | D=83631.91
+r146: A=DPW Parking Administration | B=Parking Meter Maint Man I | C=37373.02 | D=37373.02
+r147: A=DPW Parking Administration | B=Parking Meter Maint Man II | C=42518.32 | D=42518.32
+r148: A=DPW Sewer Construction | B=Cement Finisher | C=42088.8 | D=42088.8
+r149: A=DPW Sewer Construction | B=City Welder | C=63181.04 | D=63181.04
+r150: A=DPW Sewer Construction | B=Heavy Equip Operator | C=48782.44 | D=48782.44
+r151: A=DPW Sewer Construction | B=Laborer | C=37229.91 | D=37230.33
+r152: A=DPW Sewer Construction | B=Sewer Construction Worker | C=37697.29 | D=37697.29
+r153: A=DPW Sewer Construction | B=Sewer Equip Operator | C=41088.32 | D=41088.32
+r154: A=DPW Sewer Construction | B=Supt of Sewer & Construction | C=60595.8 | D=60595.8
+r155: A=Electrical Installation | B=Chief Eletrical Insp. | C=69336.17 | D=69336.17
+r156: A=Electrical Installation | B=Electrical Inspector I | C=41512.74 | D=41512.74
+r157: A=Electrical Installation | B=Electrical Inspector II | C=44999.5 | D=44999.5
+r158: A=Electrical Installation | B=Electrical Inspector III | C=55255.19 | D=55255.19
+r159: A=Emergency Management | B=Admin. Asst.EMA | C=43019.52 | D=43019.52
+r160: A=Emergency Management | B=Deputy Dir-Prov Emergency Mgmt | C=72281.11 | D=72281.11
+r161: A=Emergency Management | B=Director Emergency Management | C=117750.17 | D=117750.17
+r162: A=Emergency Management | B=Preparedness Coord.EMA | C=38762.9 | D=38762.9
+r163: A=Emergency Management | B=Recovery Coordinator EMA | C=37257.22 | D=37257.22
+r164: A=Finance Administration | B=Acting Dir.Admin./Finance Dir. | C=154499.98 | D=154499.98
+r165: A=Finance Administration | B=Admin Assist. Finance Dir. | C=59107.77 | D=59107.77
+r166: A=Finance Administration | B=Budget Analyst | C=83659.75 | D=83659.75
+r167: A=Finance Administration | B=Dep.Finance Dir/Budget Officer | C=94760.12 | D=94760.12
+r168: A=Finance Administration | B=Jr. Budge Analyst | C=40379.06 | D=40379.06
+r169: A=Fire | B=Air Supply Technician | C=73926.94 | D=73926.94
+r170: A=Fire | B=Asst Chief Of Operations | C=105377.37 | D=105377.37
+r171: A=Fire | B=Asst To Shop Supervisor | C=57651.15 | D=57651.15
+r172: A=Fire | B=Chief of Operations/Fire Dept | C=127307.44 | D=127307.44
+r173: A=Fire | B=Clerk III | C=31305.82 | D=31717.32
+r174: A=Fire | B=Clerk IV | C=35583.73 | D=35583.73
+r175: A=Fire | B=Coord. of Public Safety | C=49308.16 | D=49308.16
+r176: A=Fire | B=Deputy Ass'T Fire Chief | C=96320.01 | D=96320.01
+r177: A=Fire | B=Dispatcher Lieutenant | C=63040.63 | D=66940.63
+r178: A=Fire | B=Fire Battalion Chief | C=86300.24 | D=88900.24
+r179: A=Fire | B=Fire Captain | C=68726.94 | D=80811.74
+r180: A=Fire | B=Fire Chief | C=148410.49 | D=148410.49
+r181: A=Fire | B=Fire Equipment Man | C=47000.51 | D=47000.51
+r182: A=Fire | B=Fire Lieutenant | C=65640.63 | D=65640.63
+r183: A=Fire | B=Fire Marshall | C=101811 | D=101811
+r184: A=Fire | B=Fire Prevention Captain | C=82111.74 | D=82111.74
+r185: A=Fire | B=Fire Rescue Captain | C=72626.94 | D=72626.94
+r186: A=Fire | B=Fire Rescue Lieutenant | C=68240.63 | D=68240.63
+r187: A=Fire | B=Fire Rescue Technician | C=64028.01 | D=64028.01
+r188: A=Fire | B=Firefighter | C=41600 | D=62489.23
+r189: A=Fire | B=Firefighter Car 56 | C=64998.12 | D=67598.12
+r190: A=Fire | B=Firefighter Car 79 | C=65401.64 | D=69301.64
+r191: A=Fire | B=Firefighter/Plan Reviewer | C=61592.12 | D=64192.12
+r192: A=Fire | B=Plans Reviewer/Inspector Comm | C=60935.68 | D=60935.68
+r193: A=Fire | B=Sec. -Office of Chief/Bilingua | C=51411.54 | D=51411.54
+r194: A=Fire | B=Senior Mechanic | C=52734.86 | D=52754.2
+r195: A=Fire | B=Shop Supervisor | C=79399.21 | D=79399.21
+r196: A=Forestry | B=Equip Operator | C=40727.44 | D=40727.44
+r197: A=Forestry | B=Forestry Clerk | C=40658.61 | D=40658.61
+r198: A=Forestry | B=Forestry Crew Leader | C=51923.04 | D=51923.04
+r199: A=Forestry | B=Forestry Technician | C=54902.01 | D=54902.01
+r200: A=Forestry | B=Tree Inspector | C=53431.45 | D=53431.45
+r201: A=Forestry | B=Tree Trimmer | C=48797.21 | D=48797.21
+r202: A=Greenhouse | B=Botanical Center Manager | C=69410.43 | D=69410.43
+r203: A=Greenhouse | B=Equip Operator | C=40748.44 | D=40748.44
+r204: A=Greenhouse | B=General Foreman | C=53578.09 | D=53578.09
+r205: A=Greenhouse | B=Landscape Gardener | C=37860.16 | D=37860.78
+r206: A=Housing Court | B=Assoc Justice-H Court | C=38274.96 | D=40610.2
+r207: A=Housing Court | B=Court Clerk | C=40810.04 | D=40810.04
+r208: A=Housing Court | B=Court Clerk Housing Ct | C=46504.63 | D=46504.63
+r209: A=Housing Court | B=Housing Court Administrator | C=51991.03 | D=51991.03
+r210: A=Housing Court | B=Judge Housing Crt | C=52906.85 | D=52906.85
+r211: A=Human Relations | B=Housing Investigator | C=42847.16 | D=42847.16
+r212: A=Human Services | B=Dir. Substance Abuse Prev.Coun | C=71775.88 | D=71775.88
+r213: A=Human Services | B=Director of Sr. Services | C=58187.58 | D=58187.58
+r214: A=Human Services | B=Drug Free Communities Coord | C=51977.56 | D=51977.56
+r215: A=Human Services | B=Elderly Affairs Clerk | C=38658.07 | D=38658.07
+r216: A=Human Services | B=Prevention Coordinator | C=37492 | D=37492
+r217: A=Human Services | B=TFC Fiscal Coordinator | C=48270.95 | D=48270.95
+r218: A=Human Services | B=Tobacco Free Campaign Coord | C=50915.59 | D=50915.59
+r219: A=Human Services | B=Vetcorps Prevention Coord | C=12503.58 | D=12503.58
+r220: A=IFR Engineering | B=Eng Proj Coordinator (Wsb) | C=53370.22 | D=61783.9
+r221: A=IFR Engineering | B=Prin.Engineer WSB | C=78264.55 | D=78264.55
+r222: A=Information Technology Departm | B=Application Programmer Analyst | C=58065.82 | D=58065.82
+r223: A=Information Technology Departm | B=Applications Project MGR | C=83631.73 | D=83631.73
+r224: A=Information Technology Departm | B=Business Systems Analyst | C=56140.81 | D=56140.81
+r225: A=Information Technology Departm | B=Chief Information Officer | C=123607.12 | D=123607.12
+r226: A=Information Technology Departm | B=Data Base Administrator | C=75618.63 | D=75618.63
+r227: A=Information Technology Departm | B=Data Network Administrator | C=73273.74 | D=73273.74
+r228: A=Information Technology Departm | B=Information Tech Admin. Asst. | C=38518.11 | D=38518.11
+r229: A=Information Technology Departm | B=Jr. Systems/Desktop Admin. | C=48090.4 | D=48090.4
+r230: A=Information Technology Departm | B=Lead Production Serv.Operator | C=48083.49 | D=48083.49
+r231: A=Information Technology Departm | B=Network Engineer | C=79670.86 | D=79670.86
+r232: A=Information Technology Departm | B=Webmaster | C=59426.45 | D=59426.45
+r233: A=Internal Audit Office | B=Auditor in Charge-School Dept | C=68835.31 | D=68835.31
+r234: A=Internal Audit Office | B=Internal Auditor | C=117751.45 | D=117751.45
+r235: A=Law Department | B=Assist City Solicitor | C=54406.71 | D=63650.67
+r236: A=Law Department | B=City Solicitor | C=129797.85 | D=129797.85
+r237: A=Law Department | B=Conf.Secretary to City Sol. | C=57738.77 | D=57738.77
+r238: A=Law Department | B=Dep.City Sol/Labor&Emp Counsel | C=117751.45 | D=117751.45
+r239: A=Law Department | B=Deputy City Solicitor | C=107712.33 | D=107712.33
+r240: A=Law Department | B=Law Clerk/Courier | C=29343.13 | D=29343.13
+r241: A=Law Department | B=Legal Secretary | C=58065.82 | D=59994.66
+r242: A=Law Department | B=Paralegal I | C=45024.07 | D=45024.07
+r243: A=Law Department | B=Senior Asst City Solicitor | C=84384.3 | D=102565.91
+r244: A=Law Department | B=Spec.Asst.to City Sol.Claims C | C=56611.1 | D=56611.1
+r245: A=Mayor Staff | B=Chief Of Staff | C=120010.8 | D=120010.8
+r246: A=Mayor Staff | B=Clerical Assistant (Mayor's) | C=37849.44 | D=43284.51
+r247: A=Mayor Staff | B=Community Outreach&Events Coor | C=50916.13 | D=50916.13
+r248: A=Mayor Staff | B=Deputy Chief Of Staff | C=77249.53 | D=88781.05
+r249: A=Mayor Staff | B=Deputy Dir. Of Policy | C=44999.86 | D=44999.86
+r250: A=Mayor Staff | B=Deputy Press Secretary | C=46350.12 | D=46350.12
+r251: A=Mayor Staff | B=Dir Mayors Office of Neigh.Ser | C=65576.23 | D=65576.23
+r252: A=Mayor Staff | B=Dir. of Communications/Mayor's | C=92698.97 | D=92698.97
+r253: A=Mayor Staff | B=Dir. of Mun&Intergoven.Affairs | C=74159.72 | D=74159.72
+r254: A=Mayor Staff | B=Director of Advance | C=50614.2 | D=50614.2
+r255: A=Mayor Staff | B=Director of Community Relation | C=52000.13 | D=52000.13
+r256: A=Mayor Staff | B=Director Of Operations | C=122010.25 | D=122010.25
+r257: A=Mayor Staff | B=Executive Asst. & Scheduler | C=44577.98 | D=44577.98
+r258: A=Mayor Staff | B=Mayor | C=112500.02 | D=112500.02
+r259: A=Mayor Staff | B=Mayoral Advance | C=22066.72 | D=22066.72
+r260: A=Mayor Staff | B=ONS Rep.Spec.in Community Rel | C=31868.2 | D=31868.2
+r261: A=Mayor Staff | B=ONS Representative | C=30900.87 | D=30900.87
+r262: A=Mayor Staff | B=Policy/Clerical Assistant | C=41200.06 | D=41200.06
+r263: A=Mayor Staff | B=Special Assistant/Mayor | C=30000.04 | D=30000.04
+r264: A=Mayor Staff | B=Writer | C=31182.97 | D=31182.97
+r265: A=Mech Equip Installation | B=Mechanical Equipment Insp II | C=44999.5 | D=44999.5
+r266: A=MIS Department | B=Application Oper.Specialist | C=53369.68 | D=53369.68
+r267: A=MIS Department | B=Database Manager | C=66320.07 | D=66320.07
+r268: A=MIS Department | B=Network Administrator | C=55542.57 | D=55542.57
+r269: A=MIS Department | B=Network Operations Analyst | C=45160.93 | D=45160.93
+r270: A=MIS Department | B=Sr. Manager,WSB | C=83149.61 | D=83149.61
+r271: A=MIS Department | B=Sys Tech Spec | C=44996.04 | D=44996.04
+r272: A=Municipal Court | B=Clerk Prov Municipal Court | C=59408.8 | D=59408.8
+r273: A=Municipal Court | B=Court Clerk | C=39122.35 | D=40660.07
+r274: A=Municipal Court | B=Court Clerk II | C=49309.44 | D=49309.44
+r275: A=Municipal Court | B=Court Clerk/Bilingual | C=38523.03 | D=38523.03
+r276: A=Municipal Court | B=Deputy Clerk Prov Mun Court | C=52282.77 | D=52282.77
+r277: A=Municipal Court | B=Judge-Prov Municipal Court | C=33436.12 | D=52767.07
+r278: A=Neighborhood Park Services | B=Admin Asst Parks | C=46507 | D=46507
+r279: A=Neighborhood Park Services | B=Athletic Coordinator | C=40659.71 | D=40659.71
+r280: A=Neighborhood Park Services | B=Clerk I | C=28223.65 | D=28223.65
+r281: A=Neighborhood Park Services | B=Dep.Dir Neigh.Park Ser (south) | C=68837.39 | D=68837.39
+r282: A=Neighborhood Park Services | B=Dep.Dir.Neigh Park Ser North | C=59970.76 | D=59970.76
+r283: A=Neighborhood Park Services | B=Deputy Director of Recreation | C=58241.45 | D=58241.45
+r284: A=Neighborhood Park Services | B=Director NPS & Recreation | C=90379.32 | D=90379.32
+r285: A=Neighborhood Park Services | B=Director of Support Services | C=64013.22 | D=64013.22
+r286: A=Neighborhood Park Services | B=Equip Operator | C=40727.64 | D=40727.64
+r287: A=Neighborhood Park Services | B=General Foreman | C=53578.09 | D=53578.09
+r288: A=Neighborhood Park Services | B=Heavy Equip Operator | C=48797.63 | D=48797.63
+r289: A=Neighborhood Park Services | B=Laborer | C=37228.67 | D=37230.54
+r290: A=Neighborhood Park Services | B=Laborer/Custodian | C=37230.75 | D=37230.75
+r291: A=Neighborhood Park Services | B=Light Equipment Operator | C=38986.89 | D=38987.31
+r292: A=Neighborhood Park Services | B=Limited Equip. Oper. | C=40748.44 | D=40748.44
+r293: A=Neighborhood Park Services | B=Limited Foreman | C=51680.3 | D=51680.3
+r294: A=Neighborhood Park Services | B=Limited Hvy Equip.Oper. | C=48782.44 | D=48782.44
+r295: A=Neighborhood Park Services | B=Maintenance Man III | C=39984.87 | D=39984.87
+r296: A=Neighborhood Park Services | B=Maintenance Man IV | C=43647.96 | D=43651.92
+r297: A=Neighborhood Park Services | B=Parks Electrician | C=78928.3 | D=78928.3
+r298: A=Neighborhood Park Services | B=Recreation Center Director | C=48801.48 | D=48802.57
+r299: A=Neighborhood Park Services | B=Senior Mechanic | C=44171.29 | D=44171.29
+r300: A=Neighborhood Park Services | B=Shop Supervisor Park | C=69977.44 | D=69977.44
+r301: A=Neighborhood Park Services | B=Supervisor Maintenance (Parks) | C=65363.58 | D=65363.58
+r302: A=North Burial Ground | B=Heavy Equip Operator | C=48797.21 | D=48797.21
+r303: A=North Burial Ground | B=Laborer | C=37230.54 | D=38991.68
+r304: A=North Burial Ground | B=Light Equipment Operator | C=38987.31 | D=38987.31
+r305: A=North Burial Ground | B=Limited Clerk II | C=29596.11 | D=29596.11
+r306: A=North Burial Ground | B=Limited Equip. Oper. | C=44172.12 | D=44172.12
+r307: A=North Burial Ground | B=Limited Foreman | C=51680.3 | D=51680.3
+r308: A=North Burial Ground | B=Office Manager NBG | C=44999.86 | D=44999.86
+r309: A=PERA | B=Confidential Secretary PERA | C=42018.7 | D=42018.7
+r310: A=Personnel Administration | B=Asst Claims Examiner | C=44116.43 | D=44116.43
+r311: A=Personnel Administration | B=Benefits HR Asst./Specialist | C=44646.23 | D=44646.23
+r312: A=Personnel Administration | B=Clerk IV | C=33964.47 | D=33964.47
+r313: A=Personnel Administration | B=Coor Of Employee Benefits | C=64009.03 | D=64009.03
+r314: A=Personnel Administration | B=Deputy Director Personnel | C=81987.54 | D=81987.54
+r315: A=Personnel Administration | B=EEO /Compliance Monitor | C=79670.86 | D=79670.86
+r316: A=Personnel Administration | B=Human Resource Director | C=112102.53 | D=112102.53
+r317: A=Personnel Administration | B=Human Resource Mgr-Generalist | C=54406.53 | D=54406.53
+r318: A=Personnel Administration | B=Medical Health Plan Administr | C=57334.36 | D=57334.36
+r319: A=Personnel Administration | B=Mgr. of Employees Benefits | C=96783.05 | D=96783.05
+r320: A=Personnel Administration | B=Personnel Technician I | C=48440.02 | D=48440.02
+r321: A=Personnel Administration | B=Personnel Technician II | C=60337.55 | D=60337.55
+r322: A=Personnel Administration | B=Risk Management Specialist | C=67444.28 | D=67444.28
+r323: A=Personnel Administration | B=Sr. Claims Examiner W.C | C=60337.36 | D=60337.36
+r324: A=Personnel Administration | B=Union Training Coord. (Persnl) | C=64010.12 | D=64010.12
+r325: A=Planning & Development | B=Admin Asst Planning (Dpd) | C=43083.76 | D=43083.76
+r326: A=Planning & Development | B=Admin Asst Purchasing | C=44689.91 | D=44689.91
+r327: A=Planning & Development | B=Admin. Asst.DPD | C=50011.78 | D=50011.78
+r328: A=Planning & Development | B=Bi-lingual Compliance Officer | C=50014.32 | D=51415
+r329: A=Planning & Development | B=Bi-lingual Planner | C=49313.26 | D=49313.26
+r330: A=Planning & Development | B=Business Serv.Program Mgr. | C=76233.79 | D=76233.79
+r331: A=Planning & Development | B=Clerk III | C=32090.6 | D=32090.6
+r332: A=Planning & Development | B=Commercial Lending Officer | C=59014.77 | D=59014.77
+r333: A=Planning & Development | B=Compliance Officer | C=51420.27 | D=51420.27
+r334: A=Planning & Development | B=Compliance Officer Green Jobs | C=49306.16 | D=49306.16
+r335: A=Planning & Development | B=Confidenl Asst.to Dir.Econ.Dev | C=40378.88 | D=40378.88
+r336: A=Planning & Development | B=Dir. of Economic Development | C=159134.97 | D=159134.97
+r337: A=Planning & Development | B=Dir. of Long Range Planning | C=79671.22 | D=79671.22
+r338: A=Planning & Development | B=Dir.Pathways to Opportunities | C=79666.31 | D=79666.31
+r339: A=Planning & Development | B=Director of Community Dev. | C=79670.5 | D=79670.5
+r340: A=Planning & Development | B=Director of Real Estate | C=79671.41 | D=79671.41
+r341: A=Planning & Development | B=Director Plan & Development | C=104618.15 | D=104618.15
+r342: A=Planning & Development | B=Econ Dev Coord | C=57188.4 | D=57188.4
+r343: A=Planning & Development | B=Employ & Training Program Mgr | C=62088.2 | D=62088.2
+r344: A=Planning & Development | B=Fiscal Officer I | C=44837.88 | D=47216.44
+r345: A=Planning & Development | B=GIS Manager | C=64017.59 | D=64017.59
+r346: A=Planning & Development | B=Info Systems Coordinator | C=71659.58 | D=71659.58
+r347: A=Planning & Development | B=Lead Insp Green Healthy Projec | C=56144.81 | D=56144.81
+r348: A=Planning & Development | B=Prin Plan/HUD Comm.Challenge | C=62094.57 | D=62094.57
+r349: A=Planning & Development | B=Principal Planner | C=56140.99 | D=62088.02
+r350: A=Planning & Development | B=Principle Planner Review DPD | C=62086.75 | D=62086.75
+r351: A=Planning & Development | B=Sr Spvisor Rehab Services | C=69019.31 | D=69019.31
+r352: A=Planning & Development | B=Sr. Compliance & Mon. Officer | C=52465.5 | D=52465.5
+r353: A=Planning & Development | B=Sr.Real Estate Officer | C=54384.87 | D=54384.87
+r354: A=Plumbing Drainage & Gas | B=Chief Plumb Drain & Gas Piping | C=69322.52 | D=69322.52
+r355: A=Plumbing Drainage & Gas | B=Plumbing Inspector II | C=47906.04 | D=47906.04
+r356: A=Plumbing Drainage & Gas | B=Plumbing Inspector III | C=59107.77 | D=59107.77
+r357: A=Police | B=Admin Bureau Legal Clerk | C=49307.98 | D=49307.98
+r358: A=Police | B=Admin. Asst. Confidential | C=46401.81 | D=46401.81
+r359: A=Police | B=Animal Control Officer | C=58157.21 | D=58157.63
+r360: A=Police | B=Animal Control Tech.Bi-lingual | C=46546.65 | D=46546.65
+r361: A=Police | B=Animal Control Technician | C=45635.19 | D=45635.19
+r362: A=Police | B=Animal Handler-Mounted Police | C=40095.32 | D=40095.32
+r363: A=Police | B=Asst.Public Info Officer | C=39920.24 | D=39920.24
+r364: A=Police | B=Auto Equipment Supt | C=77356.86 | D=77356.86
+r365: A=Police | B=Customer Service Clerk | C=39986.12 | D=43947.54
+r366: A=Police | B=Deputy Police Chief | C=121710.22 | D=121710.22
+r367: A=Police | B=Detention Officer | C=50379.05 | D=50379.47
+r368: A=Police | B=HR/Crime & Info Sys Spec. | C=66830.39 | D=66830.39
+r369: A=Police | B=Investigative Clerk | C=46177.95 | D=47559.33
+r370: A=Police | B=Laborer | C=37228.67 | D=37228.67
+r371: A=Police | B=Limited Investigative Clerk | C=47564.06 | D=47564.06
+r372: A=Police | B=Parking Enforcement Officer | C=38259.93 | D=38264.3
+r373: A=Police | B=Police Captain | C=81708.12 | D=83957.05
+r374: A=Police | B=Police Chief | C=138444.73 | D=138444.73
+r375: A=Police | B=Police Lieutenant | C=75901.8 | D=79801.8
+r376: A=Police | B=Police Major | C=109969.47 | D=109969.47
+r377: A=Police | B=Police Person | C=55601.13 | D=66173.25
+r378: A=Police | B=Police Sergeant | C=63783.72 | D=75337.86
+r379: A=Police | B=Police Trainee | C=21008 | D=21008
+r380: A=Police | B=Port Security Officer | C=49927.28 | D=49927.28
+r381: A=Police | B=Secretary/Mounted Command | C=40583.45 | D=40583.45
+r382: A=Police | B=Security Officer | C=43339.29 | D=43339.29
+r383: A=Police | B=Sr Animal Control Officer | C=59588.88 | D=59588.88
+r384: A=Police | B=Sr Parking Enforcement Officer | C=44138.01 | D=44138.01
+r385: A=Police | B=Stable Supervsr-Mounted Police | C=50805.24 | D=50805.24
+r386: A=Police | B=VIn Station Clerk | C=47458.11 | D=47458.11
+r387: A=Probate Court | B=Clerk - Probate Court | C=45499.45 | D=45499.45
+r388: A=Probate Court | B=Court Clerk/Bilingual | C=45000.41 | D=45000.41
+r389: A=Probate Court | B=Deputy Clerk  Probate Court | C=56141.35 | D=56141.35
+r390: A=Probate Court | B=Judge  Probate Court | C=57622.83 | D=57622.83
+r391: A=Probate Court | B=LTD.Court Clerk/Probate | C=44231.27 | D=44231.27
+r392: A=Prosecution | B=Legal Secretary | C=46505 | D=46505
+r393: A=Prosecution | B=Prosecution Coordinator | C=59468.86 | D=59468.86
+r394: A=Providence/Cranston Workforce | B=Administrator | C=106362.8 | D=106362.8
+r395: A=Providence/Cranston Workforce | B=Asst.Account Officer | C=52572.7 | D=52572.7
+r396: A=Providence/Cranston Workforce | B=Career & Employment Counselor | C=56098.4 | D=61806.1
+r397: A=Providence/Cranston Workforce | B=Dir. of Operations/WFS | C=83863.23 | D=83863.23
+r398: A=Providence/Cranston Workforce | B=Dislocated Wrkr/Monitor Chief | C=68009.39 | D=68009.39
+r399: A=Providence/Cranston Workforce | B=Internal Auditor | C=68009.94 | D=68009.94
+r400: A=Providence/Cranston Workforce | B=Jtpa Secretary/Clerk | C=45083.58 | D=45083.58
+r401: A=Providence/Cranston Workforce | B=LTD Intake & Assessment Clerk | C=36769.46 | D=36769.46
+r402: A=Providence/Cranston Workforce | B=Prog. Mgr./Workforce Solutions | C=76637.65 | D=76637.65
+r403: A=Providence/Cranston Workforce | B=Program Assist | C=44150.1 | D=44150.1
+r404: A=Providence/Cranston Workforce | B=Project Coordinator | C=62762.51 | D=62762.51
+r405: A=Providence/Cranston Workforce | B=Senior Job Developer | C=53292.87 | D=53292.87
+r406: A=Providence/Cranston Workforce | B=Statewide Youth CTR. Mgr. | C=59461.76 | D=59461.76
+r407: A=Providence/Cranston Workforce | B=WFS Instructor & Career Coach | C=57119.6 | D=57119.6
+r408: A=Public Property Administration | B=Admin Asst-Pub Property | C=64884.09 | D=64884.09
+r409: A=Public Property Administration | B=Clerk IV | C=33463.43 | D=33463.43
+r410: A=Public Property Administration | B=Coordinator/Public Property | C=65174.38 | D=65174.38
+r411: A=Public Property Administration | B=Dir.Sustainab/Acting DirPolicy | C=92700.24 | D=92700.24
+r412: A=Public Property Administration | B=Director Of Purchasing | C=106707.32 | D=106707.32
+r413: A=Public Property Administration | B=Electrician Public Property | C=87847.55 | D=87847.55
+r414: A=Public Property Administration | B=Energy Manager | C=63653.82 | D=66224.91
+r415: A=Public Property Administration | B=Fleet Manager | C=80691.15 | D=80691.15
+r416: A=Public Property Administration | B=Foreman | C=51680.3 | D=51680.3
+r417: A=Public Property Administration | B=Laborer | C=37230.54 | D=37230.54
+r418: A=Public Property Administration | B=Laborer/Custodian | C=37228.67 | D=37228.87
+r419: A=Public Property Administration | B=Mail Room Clerk | C=41355.39 | D=41355.39
+r420: A=Public Property Administration | B=Maint. Man III (Pools & Rec.) | C=54433.39 | D=54433.39
+r421: A=Public Property Administration | B=Purchasing Agent II | C=47015.87 | D=47017.88
+r422: A=Public Property Administration | B=Purchasing Agent III | C=57188.58 | D=57188.58
+r423: A=Public Property Administration | B=Stationary Equip Operator | C=38359.15 | D=38359.15
+r424: A=Public Property Administration | B=Supv.Purchasing/MBE/WBE Coord. | C=72880.8 | D=72880.8
+r425: A=Recorder of Deeds | B=Land Records Clerk | C=38518.29 | D=38518.29
+r426: A=Recorder of Deeds | B=Limited Clerk II | C=29352.05 | D=29352.05
+r427: A=Recorder of Deeds | B=Sr Land Records Clerk | C=43940.44 | D=43940.44
+r428: A=Retirement | B=Clerk IV | C=33964.29 | D=33964.29
+r429: A=Retirement | B=Pension Administrator | C=72281.11 | D=72281.11
+r430: A=Retirement | B=Sr Ret Div Clerk | C=57336.73 | D=57336.73
+r431: A=Roger Williams Park Services | B=Benefits HR Asst./Specialist | C=48829.5 | D=48829.5
+r432: A=Roger Williams Park Services | B=Clerk IV | C=35583.73 | D=35583.73
+r433: A=Roger Williams Park Services | B=Director of RW Park Services | C=83660.72 | D=83660.72
+r434: A=Roger Williams Park Services | B=Dir-Museum Of Natural History | C=60595.99 | D=60595.99
+r435: A=Roger Williams Park Services | B=Equip Operator | C=40725.56 | D=40748.44
+r436: A=Roger Williams Park Services | B=Foreman | C=51680.3 | D=51680.3
+r437: A=Roger Williams Park Services | B=Heavy Equip Operator | C=48797.42 | D=48797.63
+r438: A=Roger Williams Park Services | B=Laborer | C=37230.33 | D=37230.54
+r439: A=Roger Williams Park Services | B=Mgr. of Events Facilities | C=65938.78 | D=65938.78
+r440: A=Roger Williams Park Services | B=Museum Educator | C=47868 | D=47868
+r441: A=Roger Williams Park Services | B=Museum Specialist | C=28444.23 | D=28444.23
+r442: A=Superintendent | B=City Forester | C=79670.31 | D=79670.31
+r443: A=Superintendent | B=Clerk Steno III Parks | C=38513.74 | D=38513.74
+r444: A=Superintendent | B=Dept Switchboard Operator | C=35338.57 | D=35338.57
+r445: A=Superintendent | B=Fiscal Adviser | C=70175.74 | D=70175.74
+r446: A=Superintendent | B=Pay/Pers Asst Parks | C=47557.14 | D=47557.14
+r447: A=Superintendent | B=Senior Secretary | C=39983.03 | D=39983.03
+r448: A=Superintendent | B=Superintendent of the Parks | C=112102.9 | D=112102.9
+r449: A=Superintendent | B=Supv. of Specifications | C=65561.86 | D=65561.86
+r450: A=Superintendent | B=Supv-Proj Plan | C=56141.69 | D=56141.69
+r451: A=Traffic Engineering | B=Limited Clerk II | C=29596.84 | D=29596.84
+r452: A=Traffic Engineering | B=Traffic Sign Maint Man | C=42765.21 | D=42770.83
+r453: A=Traffic Engineering | B=Traffic Signal Electrician | C=62102.76 | D=62102.76
+r454: A=Traffic Engineering | B=Traffic Signal Maint Foreman | C=70325.21 | D=70325.21
+r455: A=Traffic Engineering | B=Traffic Systems Analyst | C=45640.68 | D=45640.68
+r456: A=Treasury | B=Admin Asst | C=54385.05 | D=54385.05
+r457: A=Treasury | B=Chief Clerk - Treasury | C=47901.85 | D=47901.85
+r458: A=Treasury | B=City Treasurer | C=60015.04 | D=60015.04
+r459: A=Treasury | B=Clerk IV | C=35583.73 | D=35583.73
+r460: A=Treasury | B=Senior Auditor/Analyst | C=79670.5 | D=79670.5
+r461: A=Vital Statistics | B=Chief Clerk VItal Statistics | C=51406.81 | D=51406.81
+r462: A=Vital Statistics | B=Clerk Bilingual /Vital Records | C=34213.63 | D=34213.63
+r463: A=Vital Statistics | B=Sr.Vital Statistic Clerk II | C=41512.74 | D=42229.46
+r464: A=WSB Chief Engineer | B=Admin Asst WSB | C=63633.02 | D=63633.02
+r465: A=WSB Chief Engineer | B=Confidential Assistant | C=59983.37 | D=59983.37
+r466: A=WSB Chief Engineer | B=Dep Gen Mgr Of Operations | C=121933.44 | D=121933.44
+r467: A=WSB Chief Engineer | B=Deputy Gen Mgr Admin | C=100315.48 | D=100315.48
+r468: A=WSB Chief Engineer | B=General Manager, WSB | C=155000.29 | D=155000.29
+r469: A=WSB Chief Engineer | B=LTD Mgr.Planning & Development | C=80611.62 | D=80611.62
+r470: A=WSB Chief Engineer | B=Senior Manager Personnel | C=90730.09 | D=90730.09
+r471: A=WSB Chief Engineer | B=Sr Administrative Clerk | C=41508.74 | D=43078.85
+r472: A=WSB Commercial Services | B=Account Collector | C=51401.71 | D=51401.71
+r473: A=WSB Commercial Services | B=Admin Asst WSB | C=63636.84 | D=63636.84
+r474: A=WSB Commercial Services | B=Clerical Coordinator | C=44832.97 | D=44832.97
+r475: A=WSB Commercial Services | B=Limited Supv. of Accounting | C=64294.95 | D=64294.95
+r476: A=WSB Commercial Services | B=LTD Bi-Lingual WSB Clerk | C=34210.54 | D=34210.54
+r477: A=WSB Commercial Services | B=LTD WSB Clerk | C=33460.69 | D=33460.69
+r478: A=WSB Commercial Services | B=Meter Mgr - Commercial Service | C=70258.18 | D=70258.18
+r479: A=WSB Commercial Services | B=Meter Reader Tech | C=42815.96 | D=42817
+r480: A=WSB Commercial Services | B=Meter Shop Technician | C=45009.12 | D=45009.12
+r481: A=WSB Commercial Services | B=Plumber WSB | C=87847.76 | D=87847.76
+r482: A=WSB Commercial Services | B=Sr Admin Asst | C=65545.48 | D=65545.48
+r483: A=WSB Commercial Services | B=Sr Administrative Clerk | C=39981.39 | D=43079.94
+r484: A=WSB Commercial Services | B=Sr Meter Reader Tech | C=45289.08 | D=45289.71
+r485: A=WSB Commercial Services | B=Sr. Manager,WSB | C=87306.67 | D=87306.67
+r486: A=WSB Commercial Services | B=Sr.Supv.Commerical Services | C=61784.08 | D=61784.08
+r487: A=WSB Commercial Services | B=Supv. Commercial Services | C=52280.77 | D=52280.77
+r488: A=WSB Finance | B=Clerical Coordinator | C=45985.75 | D=45985.75
+r489: A=WSB Finance | B=Communication Coordinator | C=58842.42 | D=58842.42
+r490: A=WSB Finance | B=Controller Water Supply Board | C=75985.36 | D=75985.36
+r491: A=WSB Finance | B=Limited Sr. Admin. Asst. | C=56620.38 | D=56620.38
+r492: A=WSB Finance | B=Ltd Sr. Admin. Clk. | C=39981.39 | D=39981.39
+r493: A=WSB Finance | B=Sr Administrative Clerk | C=40504.46 | D=43080.31
+r494: A=WSB Finance | B=Sr. Director-Administration | C=114933.18 | D=114933.18
+r495: A=WSB Finance | B=Sr. Mgr. of Budget & Regularto | C=80613.62 | D=80613.62
+r496: A=WSB Finance | B=Staff Acct | C=49310.71 | D=49310.71
+r497: A=WSB Finance | B=Supervisor Of Acct - WSB | C=64296.95 | D=67511.8
+r498: A=WSB Planning & Engineering | B=Aide To Chief Engineer | C=48772.54 | D=48772.54
+r499: A=WSB Planning & Engineering | B=Eng Proj Coordinator (Wsb) | C=50827.86 | D=61783.9
+r500: A=WSB Planning & Engineering | B=Engineer WSB | C=60692.08 | D=73771.51
+r501: A=WSB Planning & Engineering | B=Engineering Sys.Analyst | C=67513.08 | D=67513.08
+r502: A=WSB Planning & Engineering | B=Flushing Technician | C=47862.67 | D=47863.29
+r503: A=WSB Planning & Engineering | B=GIS Specialist/ WSB | C=62088.39 | D=62088.39
+r504: A=WSB Planning & Engineering | B=Manager Eng. Customer Service | C=73771.69 | D=73771.69
+r505: A=WSB Planning & Engineering | B=Manager of Records | C=68921.39 | D=68921.39
+r506: A=WSB Planning & Engineering | B=Mgr Capital Program | C=80610.16 | D=80610.16
+r507: A=WSB Planning & Engineering | B=Mgr Of Constr Ser | C=73118.86 | D=73118.86
+r508: A=WSB Planning & Engineering | B=Network Hardware Mgr | C=70260.37 | D=70260.37
+r509: A=WSB Planning & Engineering | B=Prin.Engineer WSB | C=78264.55 | D=78264.55
+r510: A=WSB Planning & Engineering | B=Real Estate Specialist | C=67510.71 | D=67510.71
+r511: A=WSB Planning & Engineering | B=Senior Draftsman | C=48439.66 | D=50188.68
+r512: A=WSB Planning & Engineering | B=Sr Admin Asst | C=63727.3 | D=63727.3
+r513: A=WSB Planning & Engineering | B=Sr Administrative Clerk | C=40654.43 | D=43078.85
+r514: A=WSB Planning & Engineering | B=Sr. Manager,WSB | C=96255.06 | D=96255.06
+r515: A=WSB Support Services | B=Aide To Chief Engineer | C=48753.61 | D=48753.61
+r516: A=WSB Support Services | B=Bi-lingual WSB Clerk | C=35579.9 | D=35579.9
+r517: A=WSB Support Services | B=Division Manager | C=85521.07 | D=85521.07
+r518: A=WSB Support Services | B=LTD Mgr. of Safety & Risk | C=71622.82 | D=71622.82
+r519: A=WSB Support Services | B=Manager of Safety & Risk | C=71622.64 | D=71622.64
+r520: A=WSB Support Services | B=Manager of Security | C=71623 | D=71623
+r521: A=WSB Support Services | B=Purchasing Agent II | C=49309.8 | D=49309.8
+r522: A=WSB Support Services | B=Senior Equip Mech | C=49195.32 | D=49196.36
+r523: A=WSB Support Services | B=Sr Admin Asst | C=65546.2 | D=65546.93
+r524: A=WSB Support Services | B=Sr Administrative Clerk | C=40654.43 | D=43078.85
+r525: A=WSB Support Services | B=Supv Of Facilities & Equip | C=58318.98 | D=67511.8
+r526: A=WSB Support Services | B=Utility Maint Worker | C=37229.91 | D=37230.54
+r527: A=WSB Support Services | B=Utility Maintenance Repairman | C=44992.89 | D=44994.76
+r528: A=WSB T & D | B=Admin Asst WSB | C=60605.81 | D=60605.81
+r529: A=WSB T & D | B=Clerical Coordinator | C=45985.75 | D=45985.75
+r530: A=WSB T & D | B=Dig Safe Worker | C=47167.74 | D=47167.95
+r531: A=WSB T & D | B=Eng Proj Coordinator (Wsb) | C=56039.62 | D=56039.62
+r532: A=WSB T & D | B=Heavy Equip Operator | C=48797.21 | D=48797.63
+r533: A=WSB T & D | B=Manager-Distribution(WSB) | C=75986.76 | D=75986.76
+r534: A=WSB T & D | B=Mgr Of Distribution | C=80611.85 | D=80612.53
+r535: A=WSB T & D | B=Schedule/Dispatcher WSB | C=50046.46 | D=50046.46
+r536: A=WSB T & D | B=Sr Administrative Clerk | C=43079.94 | D=43079.94
+r537: A=WSB T & D | B=Sr. Manager,WSB | C=96255.06 | D=96255.06
+r538: A=WSB T & D | B=Supv - Water Maint Crew | C=66225.11 | D=69538.55
+r539: A=WSB T & D | B=Utility Laborer | C=37230.54 | D=37230.54
+r540: A=WSB T & D | B=Utility Worker | C=43449.12 | D=43449.95
+r541: A=WSB T & D | B=Water System Mechanic | C=50504.89 | D=50506.55
+r542: A=WSB Water Supply | B=Electrical Tech | C=69895.9 | D=69895.9
+r543: A=WSB Water Supply | B=Environ Resource Mgr. | C=80590.87 | D=80590.87
+r544: A=WSB Water Supply | B=Forest Supervisor | C=63636.48 | D=63636.48
+r545: A=WSB Water Supply | B=Instrumentation Tech. | C=52115.02 | D=52115.02
+r546: A=WSB Water Supply | B=Jr Chemist II | C=51404.26 | D=51404.26
+r547: A=WSB Water Supply | B=Junior Chemist I Wsb | C=44994.04 | D=44994.04
+r548: A=WSB Water Supply | B=Lab Supv. Chem | C=69536.01 | D=69536.01
+r549: A=WSB Water Supply | B=Limited-Admin. Asst. WSB | C=50829.87 | D=50829.87
+r550: A=WSB Water Supply | B=Mgr Plant Oper | C=80611.62 | D=80611.62
+r551: A=WSB Water Supply | B=Mgr Water Lab | C=80610.16 | D=80610.16
+r552: A=WSB Water Supply | B=Sanitarian | C=46504.63 | D=47560.96
+r553: A=WSB Water Supply | B=Senior Equip Mech | C=49195.32 | D=49195.32
+r554: A=WSB Water Supply | B=Sr Admin Asst | C=65546.93 | D=65546.93
+r555: A=WSB Water Supply | B=Sr Administrative Clerk | C=43078.85 | D=43078.85
+r556: A=WSB Water Supply | B=Sr Waterplant Mech | C=52112.52 | D=52114.81
+r557: A=WSB Water Supply | B=Sr. Manager,WSB | C=87307.58 | D=87307.58
+r558: A=WSB Water Supply | B=Sr. Watershed Maint. Operator | C=46103.61 | D=46104.44
+r559: A=WSB Water Supply | B=Supv-Water Plant | C=61236.63 | D=67510.71
+r560: A=WSB Water Supply | B=Water Plant Mech. | C=46794.38 | D=46794.8
+r561: A=WSB Water Supply | B=Water Supply Bd Clerk | C=36453.5 | D=36453.5
+r562: A=WSB Water Supply | B=Water Treatment Op. Class III | C=49934.76 | D=49936.43
+r563: A=WSB Water Supply | B=Water Treatment Oper.Class I | C=41804.67 | D=41804.67
+r564: A=WSB Water Supply | B=Watershed Grnd General Foreman | C=53499.05 | D=53499.05
+r565: A=WSB Water Supply | B=Watershed Inspector | C=40105.72 | D=40107.18
+r566: A=WSB Water Supply | B=Watershed Maint. Operator | C=38772.44 | D=38773.07
+r567: A=WSB Water Supply | B=WTO in Training III | C=48825.29 | D=48825.29
+r568: A=Zoological Services | B=Associate Veterinary Tech. | C=42912.27 | D=42912.27
+r569: A=Zoological Services | B=Lead Zookeeper | C=46223.63 | D=46224.46
+r570: A=Zoological Services | B=Limited Zookeeper | C=42848 | D=42848
+r571: A=Zoological Services | B=Veterinary Technician | C=46228.83 | D=46228.83
+r572: A=Zoological Services | B=Zoo Keeper | C=42910.4 | D=42910.4

@@ -1,0 +1,66 @@
+{
+ "file": "nr_realfile_tax_newme_rp_500_monthly_local_government_distribu.xlsx",
+ "sheets": [
+  {
+   "name": "GRT - RP - 500",
+   "rows": 6880,
+   "cols": 10,
+   "shown_whole": false
+  },
+  {
+   "name": "GRT - INDUSTRY",
+   "rows": 17318,
+   "cols": 13,
+   "shown_whole": false
+  },
+  {
+   "name": "CMP - RP - 500",
+   "rows": 3921,
+   "cols": 10,
+   "shown_whole": false
+  },
+  {
+   "name": "CMP - INDUSTRY",
+   "rows": 7458,
+   "cols": 13,
+   "shown_whole": false
+  },
+  {
+   "name": "ITG - RP - 500",
+   "rows": 2552,
+   "cols": 10,
+   "shown_whole": false
+  },
+  {
+   "name": "ITG - INDUSTRY",
+   "rows": 2111,
+   "cols": 13,
+   "shown_whole": false
+  },
+  {
+   "name": "LVT - RP - 500",
+   "rows": 56,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "LVT - INDUSTRY",
+   "rows": 230,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "GGR - RP - 500",
+   "rows": 57,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "GGR - INDUSTRY",
+   "rows": 131,
+   "cols": 13,
+   "shown_whole": true
+  }
+ ],
+ "chars": 79807
+}

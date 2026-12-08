@@ -1,0 +1,66 @@
+FILE nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx (Excel workbook) with 2 sheet(s): ["2019 Table 1", "Footnotes"]
+
+### Sheet "2019 Table 1": 53 rows x 5 columns (Excel rows 1..53, columns A..E)
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1
+r2: A=Resident Births and Deaths, Texas, 1970-2019
+r3: A=Year | B=Total Births | C=Birth Rate | D=Total Deaths | E=Death Rate
+r4: A=2019 | B=377710 | C=13 | D=203099 | E=7
+r5: A=2018 | B=376354 | C=13.1 | D=200938 | E=7
+r6: A=2017 | B=381876 | C=13.5 | D=197600 | E=7
+r7: A=2016 | B=396999 | C=14.2 | D=191666 | E=6.9
+r8: A=2015 | B=403439 | C=14.7 | D=189166 | E=6.9
+r9: A=2014 | B=399482 | C=14.8 | D=183303 | E=6.8
+r10: A=2013 | B=387110 | C=14.6 | D=178501 | E=6.7
+r11: A=2012 | B=382438 | C=14.7 | D=173935 | E=6.7
+r12: A=2011 | B=377274 | C=14.7 | D=167997 | E=6.5
+r13: A=2010 | B=385746 | C=15.3 | D=166059 | E=6.6
+r14: A=2009 | B=401599 | C=16.2 | D=162792 | E=6.6
+r15: A=2008 | B=405242 | C=16.7 | D=164135 | E=6.7
+r16: A=2007 | B=407453 | C=17 | D=160166 | E=6.7
+r17: A=2006 | B=399309 | C=17 | D=156525 | E=6.7
+r18: A=2005 | B=385537 | C=16.9 | D=155924 | E=6.8
+r19: A=2004 | B=381441 | C=17 | D=152374 | E=6.8
+r20: A=2003 | B=377373 | C=17.1 | D=154501 | E=7
+r21: A=2002 | B=372369 | C=17.1 | D=155337 | E=7.1
+r22: A=2001 | B=365091 | C=17.1 | D=152526 | E=7.2
+r23: A=2000 | B=363325 | C=17.4 | D=149763 | E=7.2
+r24: A=1999 | B=349157 | C=17.4 | D=146649 | E=7.3
+r25: A=1998 | B=342199 | C=17.3 | D=142389 | E=7.2
+r26: A=1997 | B=333829 | C=17.2 | D=142569 | E=7.3
+r27: A=1996 | B=330238 | C=17.3 | D=139678 | E=7.3
+r28: A=1995 | B=322669 | C=17.2 | D=137549 | E=7.3
+r29: A=1994 | B=321088 | C=17.5 | D=135870 | E=7.4
+r30: A=1993 | B=321961 | C=17.9 | D=134416 | E=7.5
+r31: A=1992 | B=320714 | C=18.2 | D=128787 | E=7.3
+r32: A=1991 | B=317680 | C=18.3 | D=126408 | E=7.3
+r33: A=1990 | B=316257 | C=18.6 | D=125019 | E=7.4
+r34: A=1989 | B=307540 | C=18.3 | D=124563 | E=7.4
+r35: A=1988 | B=303314 | C=17.6 | D=122731 | E=7.1
+r36: A=1987 | B=301827 | C=17.8 | D=119734 | E=7.1
+r37: A=1986 | B=307003 | C=18.4 | D=118637 | E=7.1
+r38: A=1985 | B=308027 | C=18.8 | D=118183 | E=7.2
+r39: A=1984 | B=298756 | C=18.7 | D=116755 | E=7.3
+r40: A=1983 | B=295178 | C=18.8 | D=114714 | E=7.3
+r41: A=1982 | B=287683 | C=19.5 | D=111263 | E=7.3
+r42: A=1981 | B=281558 | C=19.1 | D=110498 | E=7.5
+r43: A=1980 | B=273433 | C=19.2 | D=108018 | E=7.6
+r44: A=1979 | B=254263 | C=19 | D=104745 | E=7.8
+r45: A=1978 | B=236612 | C=18.2 | D=103670 | E=8
+r46: A=1977 | B=228871 | C=17.8 | D=100077 | E=7.8
+r47: A=1976 | B=218447 | C=17.5 | D=100620 | E=8.1
+r48: A=1975 | B=215426 | C=17.6 | D=98354 | E=8
+r49: A=1974 | B=210787 | C=17.5 | D=99426 | E=8.3
+r50: A=1973 | B=209651 | C=17.8 | D=101487 | E=8.6
+r51: A=1972 | B=214613 | C=18.4 | D=99275 | E=8.5
+r52: A=1971 | B=228983 | C=20 | D=94724 | E=8.3
+r53: A=1970 | B=230624 | C=20.6 | D=94287 | E=8.4
+
+### Sheet "Footnotes": 6 rows x 1 columns (Excel rows 1..6, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Footnotes:
+r2: A=•The table includes births and deaths to Texas residents, regardless of where the event oc...
+r3: A=•Texas Population Data are from the Texas Demographic Center: https://demographics.texas.g...
+r4: A=•Birth rates are calculated per 1,000 population.
+r5: A=•Death rates are calculated per 1,000 population.
+r6: A=•The data from 1989, 1991, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, and...

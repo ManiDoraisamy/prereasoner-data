@@ -1,0 +1,346 @@
+FILE nr_data_nola_gov_housing_and_urban_development_hud_grants.csv (CSV). pandas.read_csv gives 342 data rows x 6 columns.
+Columns and pandas dtypes: OCD Program (str); Partnership (str); Status (str); Address (str); Latitude (float64); Longitude (float64)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=OCD Program | B=Partnership | C=Status | D=Address | E=Latitude | F=Longitude
+r2: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=3915 Marais St | E=29.96678255 | F=-90.03569666
+r3: A=Rental | B=Gert Town Ent Econ Redev | C=Complete | D=3235 Fern St | E=29.96080623 | F=-90.112089
+r4: A=Homebuyer | B=Hoffman Triangle | C=Active | D=3229 Washington Ave | E=29.94483056 | F=-90.0961419
+r5: A=Rental | B=GNORAC 1st Emanuel Homes | C=Active | D=2851 Baronne St | E=29.93212198 | F=-90.08840351
+r6: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=4424 D'hemecourt St | E=29.97284569 | F=-90.10856365
+r7: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=4805 Stemway Dr | E=30.0183025 | F=-90.01844659
+r8: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=8 Shepard Ct | E=29.93549353 | F=-90.03380343
+r9: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2308 Touro St | E=29.98083369 | F=-90.06054079
+r10: A=Homebuyer | B=Jericho Rd Homebuyer | C=Active | D=2037 Seventh St | E=29.93374073 | F=-90.09098497
+r11: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=1525 St Roch Ave | E=29.9735214 | F=-90.05210901
+r12: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=333 Wagner St | E=29.95213248 | F=-90.03949741
+r13: A=Rental | B=St Bernard Project | C=Active | D=1006 Lamanche St | E=29.95994428 | F=-90.01521989
+r14: A=Rental | B=St Bernard Project | C=Complete | D=1801 Caffin Ave | E=29.96838407 | F=-90.01330823
+r15: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=13119 Cherbourg St | E=30.03584611 | F=-89.93106366
+r16: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1303 N Miro St | E=29.972575 | F=-90.07442964
+r17: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=9126 Fig St | E=29.96734887 | F=-90.12473237
+r18: A=Rental | B=PCH -Treme Cottages | C=Active | D=2342 N Galvez St | E=29.97875811 | F=-90.05392822
+r19: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2423 Clara St | E=29.94241706 | F=-90.09056601
+r20: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=8936 Jeannette St | E=29.95535523 | F=-90.13496679
+r21: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=4422 America St | E=30.01484701 | F=-90.00940307
+r22: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=5442 Royal St | E=29.95736528 | F=-90.0190106
+r23: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Active | D=2525 Caffin Ave | E=29.97598091 | F=-90.01079034
+r24: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=1802 Touro St | E=29.97558537 | F=-90.06006868
+r25: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=2479 N Prieur St | E=29.9771483 | F=-90.05070717
+r26: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=4100 S Miro St | E=29.94576964 | F=-90.10137329
+r27: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1136 Deslonde St | E=29.96371373 | F=-90.02398436
+r28: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1819 New Orleans St | E=29.97568096 | F=-90.06538058
+r29: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=9011 Edinburgh St | E=29.97012919 | F=-90.11971274
+r30: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=3278 Desaix Blvd | E=29.98851571 | F=-90.07973223
+r31: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=4518 Viola St | E=30.01572618 | F=-89.996107
+r32: A=Rental | B=Concerned Citizens | C=Active | D=6 Belleville Ct | E=29.94292173 | F=-90.04889745
+r33: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=2478 N Prieur St | E=29.97697723 | F=-90.05060207
+r34: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=7646 Lady Gray St | E=30.04772876 | F=-89.97738588
+r35: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=4910 Stephen Girard Ave | E=30.00821095 | F=-90.03349336
+r36: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=5804 Baccich St | E=30.01892845 | F=-90.04841066
+r37: A=Homebuyer | B=Hoffman Triangle | C=Active | D=3321 Washington Ave | E=29.94538926 | F=-90.09656822
+r38: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1414 Tupelo St | E=29.96318365 | F=-90.01001504
+r39: A=Rental | B=St Bernard Project | C=Complete | D=1812 Charbonnet St | E=29.96825356 | F=-90.01175784
+r40: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=4811 Pauger St | E=30.00711319 | F=-90.06324711
+r41: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1804 Wagner St | E=29.93542859 | F=-90.0402921
+r42: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=4101 S Miro St | E=29.94599413 | F=-90.10144598
+r43: A=Rental | B=PCH -Treme Cottages | C=Complete | D=324 N Miro St | E=29.96478499 | F=-90.08100052
+r44: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2522 Pauger St | E=29.97594645 | F=-90.06126333
+r45: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=7816 Hickory St | E=29.94976973 | F=-90.12317895
+r46: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Active | D=5711 St Anthony Ave | E=30.01688643 | F=-90.06507073
+r47: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=2507 Delery St | E=29.97263874 | F=-90.00128157
+r48: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=4300 General Pershing St | E=29.95054117 | F=-90.10577727
+r49: A=Homebuyer | B=VA Relocation | C=Complete | D=1727 St Ann St | E=29.96547218 | F=-90.073348
+r50: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Active | D=6021 N Derbigny St | E=29.9661498 | F=-90.00887307
+r51: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=8923 Olive St | E=29.96893678 | F=-90.1198874
+r52: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=1738 Terpsichore St | E=29.93949611 | F=-90.07822007
+r53: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=5329 Chartres St | E=29.95695671 | F=-90.02061749
+r54: A=Rental | B=Gert Town Ent Econ Redev | C=Active | D=3315 Fern St | E=29.96114543 | F=-90.11153136
+r55: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Active | D=2216 Choctaw Ct | E=29.9732631 | F=-90.01403981
+r56: A=Homebuyer | B=Providence Community Housing | C=Complete | D=217 N Johnson St | E=29.96288197 | F=-90.08043933
+r57: A=Rental | B=PCH -Treme Cottages | C=Active | D=2344 N Galvez St | E=29.97875811 | F=-90.05392822
+r58: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2415 Lamanche St | E=29.97455717 | F=-90.01006944
+r59: A=Owner Occupied Rental | B=Broadmoor Performance Award | C=Complete | D=3521 S Tonti St | E=29.94694657 | F=-90.10128747
+r60: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=4574 Laine Ave | E=30.0175575 | F=-89.99070471
+r61: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=2212 Benton St | E=29.97176428 | F=-90.00817805
+r62: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=4404 Duplessis St | E=30.00244055 | F=-90.07795441
+r63: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=2058 Duels St | E=29.98532049 | F=-90.06115152
+r64: A=Rental | B=PCH -Treme Cottages | C=Active | D=1455 Henriette Delille St | E=29.96778966 | F=-90.06364418
+r65: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=5009 Annunciation St | E=29.91767972 | F=-90.10955888
+r66: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=4229 Jumonville St | E=30.00047592 | F=-90.07838912
+r67: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=7817 Hickory St | E=29.9499282 | F=-90.12301139
+r68: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Active | D=5001 N Prieur St | E=29.97098627 | F=-90.01932691
+r69: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=1526 Lesseps St | E=29.96932087 | F=-90.0312568
+r70: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2921 Kent Dr | E=29.92025385 | F=-89.98216944
+r71: A=Rental | B=St Bernard Project | C=Complete | D=1800 Charbonnet St | E=29.96801558 | F=-90.0116803
+r72: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=32 N Blue Ridge Ct | E=30.05406754 | F=-89.96371757
+r73: A=Rental | B=PCH -Treme Cottages | C=Complete | D=9010 Palm St | E=29.97071314 | F=-90.11915175
+r74: A=Rental | B=Gert Town Ent Econ Redev | C=Complete | D=7705 Olive St | E=29.960685 | F=-90.10971335
+r75: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1463 Harrison Ave | E=30.00004855 | F=-90.07666663
+r76: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=4843 Hauck Dr | E=30.02523014 | F=-89.9626428
+r77: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=5660 Clements Dr | E=30.02357349 | F=-90.00086877
+r78: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=4102 S Miro St | E=29.94576327 | F=-90.10142368
+r79: A=Homebuyer | B=VA Relocation | C=Complete | D=2630 Palmyra St | E=29.96312671 | F=-90.08835052
+r80: A=Rental | B=Rising Sun Homebuyer | C=Active | D=5727 N Villere St | E=29.96396599 | F=-90.01303233
+r81: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=4609 S Johnson St | E=29.94400627 | F=-90.10656682
+r82: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=3923 Paris Ave | E=29.99760126 | F=-90.07324815
+r83: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2477 N Prieur St | E=29.97714962 | F=-90.05075966
+r84: A=Rental | B=St Bernard Project | C=Complete | D=2021 Painters St | E=29.9786699 | F=-90.04924896
+r85: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=1514 Frenchmen St | E=29.97289049 | F=-90.05873315
+r86: A=Homebuyer | B=Providence Community Housing | C=Active | D=1603 Dumaine St | E=29.96527137 | F=-90.07107926
+r87: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1618 Choctaw St | E=29.96722312 | F=-90.01607947
+r88: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=4824 Lafon Dr | E=30.01838655 | F=-90.0055283
+r89: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=5410 N Derbigny St | E=29.96759582 | F=-90.01619377
+r90: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1322 Reynes St | E=29.96528888 | F=-90.02165387
+r91: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=4423 D'hemecourt St | E=29.97317132 | F=-90.10828296
+r92: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=3934 Erato St | E=29.95281363 | F=-90.09679218
+r93: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1103 Monroe St | E=29.95071667 | F=-90.13539022
+r94: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2404 Tupelo St | E=29.97288152 | F=-90.00540886
+r95: A=Owner Occupied Rental | B=Broadmoor Performance Award | C=Complete | D=3737 Delachaise St | E=29.9478511 | F=-90.1008303
+r96: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1301 N Miro St | E=29.97254851 | F=-90.0744552
+r97: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1528 Flanders St | E=29.93876109 | F=-90.02016716
+r98: A=Homebuyer | B=Providence Community Housing | C=Active | D=3104 Cleveland Ave | E=29.9672755 | F=-90.09251087
+r99: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1124 Flood St | E=29.9622098 | F=-90.01684977
+r100: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=537 S Cortez St | E=29.9684444 | F=-90.1015304
+r101: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=7741 Burke Rd | E=30.042422 | F=-89.99183684
+r102: A=Rental | B=Jane Pl Rental | C=Active | D=2739 Palmyra St D | E=29.96450917 | F=-90.08969547
+r103: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=4602 Francis Dr | E=30.01549239 | F=-90.0143731
+r104: A=Rental | B=PCH -Treme Cottages | C=Active | D=1442 St Claude Ave | E=29.96734262 | F=-90.06348379
+r105: A=Rental | B=GNORAC 1st Emanuel Homes | C=Active | D=1922 Washington Ave | E=29.9338747 | F=-90.08831213
+r106: A=Rental | B=PCH -Treme Cottages | C=Active | D=1457 Henriette Delille St | E=29.96778966 | F=-90.06364418
+r107: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1241 Tupelo St | E=29.96154048 | F=-90.0101152
+r108: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1316 Governor Nicholls St | E=29.96604137 | F=-90.06700164
+r109: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=5800 N Rocheblave St | E=29.9739487 | F=-90.00952258
+r110: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1440 Reynes St | E=29.96661266 | F=-90.02121443
+r111: A=Rental | B=PCH -Treme Cottages | C=Complete | D=2344 N Miro St | E=29.97979473 | F=-90.05370546
+r112: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2722 Annette St | E=29.98497997 | F=-90.06423116
+r113: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=8839 Edinburgh St | E=29.96922274 | F=-90.11860675
+r114: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1212 Reynes St | E=29.96402139 | F=-90.02207981
+r115: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=7818 Hickory St | E=29.94978774 | F=-90.12320369
+r116: A=Homebuyer | B=Jericho Rd Homebuyer | C=Active | D=3209 S Saratoga St | E=29.93345145 | F=-90.09220051
+r117: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1800 Touro St | E=29.97558537 | F=-90.06006868
+r118: A=Rental | B=Concerned Citizens | C=Active | D=7 Belleville Ct | E=29.94277716 | F=-90.04886941
+r119: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1810 Third St | E=29.93378247 | F=-90.08586898
+r120: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=1740 Terpsichore St | E=29.93951736 | F=-90.07825526
+r121: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Active | D=2324 Benefit St | E=29.99077834 | F=-90.05549149
+r122: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1609 Murl St | E=29.93829111 | F=-90.0246564
+r123: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=3513 Cecil St | E=29.97411261 | F=-90.12450836
+r124: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1326 Tennessee St | E=29.96543812 | F=-90.02259535
+r125: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=1527 Lesseps St | E=29.96956715 | F=-90.03088484
+r126: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1915 Flood St | E=29.96986497 | F=-90.013774
+r127: A=Homebuyer | B=Harmony Homebuyer | C=Complete | D=2827 Fourth St | E=29.94185778 | F=-90.09266417
+r128: A=Rental | B=PCH -Treme Cottages | C=Active | D=1459 Henriette Delille St | E=29.96772208 | F=-90.06346429
+r129: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=2503 Delery St | E=29.97253673 | F=-90.00130958
+r130: A=Rental | B=Rising Sun Homebuyer | C=Active | D=1409 Charbonnet St | E=29.96395985 | F=-90.01262762
+r131: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1318 Governor Nicholls St | E=29.96606355 | F=-90.06704347
+r132: A=Rental | B=NO Family Justice Alliance | C=Active | D=2324 Toledano St Apt A | E=29.93554276 | F=-90.09371526
+r133: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=921 Lamanche St | E=29.95918022 | F=-90.0151486
+r134: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=2529 S Galvez St | E=29.94768076 | F=-90.09582229
+r135: A=Rental | B=St Bernard Project | C=Active | D=1008 Lamanche St | E=29.95999309 | F=-90.01520691
+r136: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1312 Governor Nicholls St | E=29.96598115 | F=-90.06691477
+r137: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=2661 Elder St | E=29.99483872 | F=-90.04803342
+r138: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=4425 D'hemecourt St | E=29.97317859 | F=-90.10829774
+r139: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=9012 Edinburgh St | E=29.96999706 | F=-90.11989028
+r140: A=Homebuyer | B=VA Relocation | C=Complete | D=1715 St Ann St | E=29.9652954 | F=-90.07310585
+r141: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=832 Wagner St | E=29.94634624 | F=-90.03944053
+r142: A=Homebuyer | B=Providence Community Housing | C=Active | D=1019 N Miro St | E=29.97060228 | F=-90.07636563
+r143: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=2531 Delery St | E=29.97297283 | F=-90.00112157
+r144: A=Homebuyer | B=Hoffman Triangle | C=Active | D=2717 Washington Ave | E=29.94058858 | F=-90.09283809
+r145: D=5400 Marais St | E=29.96245884 | F=-90.01812382
+r146: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=7121 Whitmore Pl | E=30.05923057 | F=-89.94884897
+r147: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2350 Rex Pl | E=29.94566637 | F=-90.09208505
+r148: A=Homebuyer | B=Providence Community Housing | C=Active | D=2542 Onzaga St | E=29.97968823 | F=-90.07418459
+r149: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=5015 Marais St | E=29.96368006 | F=-90.02145334
+r150: A=Rental | B=Providence Community Housing | C=Active | D=2358 N Galvez St | E=29.97868986 | F=-90.05354433
+r151: A=Homebuyer | B=VA Relocation | C=Complete | D=1601 Dumaine St | E=29.96510902 | F=-90.07107179
+r152: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=5530 New England Dr | E=30.04277993 | F=-89.93381065
+r153: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1726 Horace St | E=29.93687624 | F=-90.02142531
+r154: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=5108 Bayouview Ct | E=30.02267934 | F=-90.01164155
+r155: A=Rental | B=Concerned Citizens | C=Active | D=4 Belleville Ct | E=29.94292506 | F=-90.04894658
+r156: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=8918 Palm St | E=29.97015419 | F=-90.11845824
+r157: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=922 Delery St | E=29.95729268 | F=-90.00927127
+r158: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1728 Wagner St | E=29.93575721 | F=-90.04027205
+r159: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=2310 Agriculture St | E=29.98772404 | F=-90.0555692
+r160: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=828 Wagner St | E=29.9464665 | F=-90.03943215
+r161: A=Homebuyer | B=Hoffman Triangle | C=Active | D=3311 Washington Ave | E=29.94522541 | F=-90.09645634
+r162: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=10140 Flossmoor Dr | E=30.04264464 | F=-89.97778264
+r163: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=2210 Lauradale Dr | E=29.93252849 | F=-90.03291723
+r164: A=Rental | B=Providence Community Housing | C=Active | D=2124 Marigny St | E=29.97933906 | F=-90.05661296
+r165: A=Rental | B=PCH -Treme Cottages | C=Complete | D=322 N Miro St | E=29.96475854 | F=-90.08103046
+r166: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=11433 Curran Rd | E=30.05190202 | F=-89.97183264
+r167: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=2519 Delery St | E=29.97280609 | F=-90.00120144
+r168: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=8 Marlborough Gate Pl | E=29.934321 | F=-90.10793704
+r169: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2331 Laharpe St | E=29.97672036 | F=-90.07303268
+r170: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=1801 Touro St | E=29.975626 | F=-90.05961847
+r171: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=6422 N Derbigny St | E=29.96406068 | F=-90.00499242
+r172: A=Rental | B=GNORAC First Emanuel Homes | C=Active | D=912 Fourth St | E=29.92521117 | F=-90.0807639
+r173: A=Homebuyer | B=Hoffman Triangle | C=Active | D=3324 Fourth St | E=29.94588669 | F=-90.09600875
+r174: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=9013 Edinburgh St | E=29.97015422 | F=-90.11974488
+r175: A=Rental | B=GNORAC 1st Emanuel Homes | C=Active | D=1711 St Andrew St | E=29.93665386 | F=-90.07981523
+r176: A=Homebuyer | B=Hoffman Triangle | C=Active | D=3325 Washington Ave | E=29.94546339 | F=-90.09662709
+r177: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=5418 N Robertson St | E=29.96540671 | F=-90.01678127
+r178: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=511 S Genois St | E=29.96772751 | F=-90.09955843
+r179: A=Rental | B=GNORAC 1st Emanuel Homes | C=Active | D=1709 St Andrew St | E=29.93659136 | F=-90.07975011
+r180: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1311 Farragut St | E=29.94121516 | F=-90.03413995
+r181: A=Rental | B=Concerned Citizens | C=Active | D=1326 Teche St | E=29.94163048 | F=-90.0517709
+r182: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=7100 Foch Rd | E=30.02451029 | F=-90.02005398
+r183: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1935 Piety St | E=29.9760155 | F=-90.03860656
+r184: A=Homebuyer | B=Jericho Rd Homebuyer | C=Active | D=2218 Terpsichore St | E=29.9424015 | F=-90.08369673
+r185: A=Homebuyer | B=Jericho Rd Homebuyer | C=Active | D=2049 Jackson Ave | E=29.93866412 | F=-90.08436757
+r186: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1717 Governor Nicholls St | E=29.96844329 | F=-90.07032483
+r187: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1459 Henriette Delille St | E=29.9677303 | F=-90.06346888
+r188: A=Rental | B=Concerned Citizens | C=Active | D=1325 Teche St | E=29.94163258 | F=-90.05209984
+r189: A=Rental | B=Concerned Citizens | C=Active | D=1340 Teche St | E=29.94137326 | F=-90.05175693
+r190: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1434 Caffin Ave | E=29.96501503 | F=-90.01491096
+r191: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=3636 Timber Wolf Ln | E=29.89790285 | F=-89.99664947
+r192: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=9128 Fig St | E=29.96737237 | F=-90.12476387
+r193: A=Rental | B=Concerned Citizens | C=Active | D=3 Belleville Ct | E=29.94277801 | F=-90.04895687
+r194: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=4543 Viola St | E=30.01627691 | F=-89.99567544
+r195: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=629 Forstall St | E=29.95802715 | F=-90.0227726
+r196: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=1508 Paula St | E=30.00421224 | F=-90.07574943
+r197: A=Rental | B=Rising Sun Homebuyer | C=Active | D=1435 Charbonnet St | E=29.96447865 | F=-90.012611
+r198: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=3538 Touro St | E=29.99454091 | F=-90.06160774
+r199: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1912 Gordon St | E=29.96844547 | F=-90.00859808
+r200: A=Homebuyer | B=Providence Community Housing | C=Active | D=1015 N Miro St | E=29.97053976 | F=-90.0764106
+r201: A=Rental | B=GNORAC 1st Emanuel Homes | C=Active | D=1926 Washington Ave | E=29.93392401 | F=-90.08834982
+r202: A=Rental | B=PCH -Treme Cottages | C=Complete | D=9008 Palm St | E=29.97069005 | F=-90.11912398
+r203: A=Rental | B=GNORAC 1st Emanuel Homes | C=Active | D=1920 Washington Ave | E=29.93383806 | F=-90.08828474
+r204: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1327 Tennessee St | E=29.96529033 | F=-90.02204679
+r205: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1518 Flanders St | E=29.93894916 | F=-90.02015503
+r206: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=7714 Vanderkloot Ave | E=30.04239849 | F=-89.99055799
+r207: A=Rental | B=St Bernard Project | C=Complete | D=1800 Lamanche St | E=29.96824239 | F=-90.01264942
+r208: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1518 Lesseps St | E=29.96952146 | F=-90.03144538
+r209: A=Homebuyer | B=VA Relocation | C=Active | D=1934 Second St | E=29.93547071 | F=-90.08596949
+r210: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1908 Caffin Ave | E=29.96969304 | F=-90.01340097
+r211: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1517 Eagle St | E=29.9544476 | F=-90.1329002
+r212: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=4425 Walmsley Ave | E=29.95231063 | F=-90.10600361
+r213: A=Homebuyer | B=Hoffman Triangle | C=Active | D=3333 Washington Ave | E=29.94561284 | F=-90.09673184
+r214: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1915 Louisa St | E=29.97572484 | F=-90.03964126
+r215: A=Rental | B=Concerned Citizens | C=Active | D=2 Belleville Ct | E=29.94292694 | F=-90.04899246
+r216: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=4426 Knight Dr | E=30.01611293 | F=-89.98284191
+r217: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1825 Gordon St | E=29.96757353 | F=-90.00857942
+r218: A=Rental | B=St Bernard Project | C=Complete | D=1803 Caffin Ave | E=29.9684205 | F=-90.01329257
+r219: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=2231 Lauradale Dr | E=29.93220633 | F=-90.03321216
+r220: A=Homebuyer | B=Providence Community Housing | C=Active | D=936 N Rocheblave St | E=29.97100162 | F=-90.07839775
+r221: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1603 Hollygrove St | E=29.95620645 | F=-90.13401695
+r222: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=3637 Delachaise St | E=29.94698012 | F=-90.10054932
+r223: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1829 Lauradale Dr | E=29.9357454 | F=-90.03298082
+r224: A=Rental | B=Providence Community Housing | C=Active | D=2360 N Galvez St | E=29.9786989 | F=-90.05348284
+r225: A=Rental | B=Harmony Rental | C=Active | D=2203 Second St | E=29.93750005 | F=-90.08724562
+r226: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=7733 Burke Rd | E=30.04224907 | F=-89.99172943
+r227: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=3932 Erato St | E=29.95280106 | F=-90.09677267
+r228: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=3412 N Derbigny St | E=29.97255112 | F=-90.03824725
+r229: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1317 Tupelo St | E=29.96214851 | F=-90.00982224
+r230: A=Rental | B=GNORAC 1st Emanuel Homes | C=Active | D=1928 Washington Ave | E=29.93396308 | F=-90.08837718
+r231: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=3100 Diana St | E=29.94390322 | F=-90.02289998
+r232: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=5858 W Deer Park Blvd | E=30.03554113 | F=-89.97040972
+r233: A=Homebuyer | B=Jericho Rd Homebuyer | C=Active | D=3213 S Saratoga St | E=29.93342402 | F=-90.09230142
+r234: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1510 Caffin Ave | E=29.96557502 | F=-90.01471079
+r235: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Active | D=3115 Banks St | E=29.96601147 | F=-90.09395347
+r236: A=Rental | B=Providence Community Housing | C=Active | D=8816 Stroelitz St | E=29.97013474 | F=-90.11682987
+r237: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1455 Henriette Delille St | E=29.96768085 | F=-90.06354237
+r238: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=2029 Lizardi St | E=29.97200953 | F=-90.01694953
+r239: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1457 Henriette Delille St | E=29.96770907 | F=-90.06351327
+r240: A=Rental | B=St Bernard Project | C=Complete | D=1779 Pleasure St | E=29.99250947 | F=-90.06867212
+r241: A=Rental | B=St Bernard Project | C=Complete | D=1777 Pleasure St | E=29.99250947 | F=-90.06867212
+r242: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=4829 Tulip St | E=30.01877955 | F=-90.00217068
+r243: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1516 Tennessee St | E=29.96746979 | F=-90.02191122
+r244: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=3113 Banks St | E=29.96597962 | F=-90.09391658
+r245: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=6317 Eads St | E=30.02419503 | F=-90.05070199
+r246: A=Homebuyer | B=Jericho Rd Homebuyer | C=Active | D=1518 Rev John Raphael, Jr Way | E=29.94302032 | F=-90.08366646
+r247: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=917 N Roman St | E=29.96727215 | F=-90.07354524
+r248: A=Rental | B=Providence Community Housing | C=Active | D=2126 Marigny St | E=29.97941856 | F=-90.05662022
+r249: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=8934 Jeannette St | E=29.95533093 | F=-90.13493767
+r250: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1314 Governor Nicholls St | E=29.96599174 | F=-90.06693288
+r251: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=3020 Gravier St | E=29.96240707 | F=-90.09595151
+r252: A=Homebuyer | B=VA Relocation | C=Complete | D=2501 Ursulines Ave | E=29.97227225 | F=-90.07752006
+r253: A=Homebuyer | B=Jericho Rd Homebuyer | C=Active | D=2220 Jackson Ave | E=29.94026982 | F=-90.08599836
+r254: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=820 Deslonde St | E=29.96044647 | F=-90.02516318
+r255: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1748 Reynes St | E=29.96981686 | F=-90.0201357
+r256: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Active | D=1922 Charbonnet St | E=29.96945452 | F=-90.01137403
+r257: A=Owner Occupied Rental | B=Broadmoor Performance Award | C=Complete | D=3739 General Pershing St | E=29.94745197 | F=-90.10279083
+r258: A=Rental | B=Concerned Citizens | C=Active | D=1020 Elmira Ave | E=29.94490389 | F=-90.04718461
+r259: A=Rental | B=St Bernard Project | C=Complete | D=1835 Caffin Ave | E=29.9690404 | F=-90.01309251
+r260: A=Rental | B=St Bernard Project | C=Complete | D=2023 Painters St | E=29.9786699 | F=-90.04924896
+r261: A=Homebuyer | B=VA Relocation | C=Active | D=2429 Danneel St | E=29.93582847 | F=-90.08589639
+r262: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=3320 Delachaise St | E=29.94399972 | F=-90.09986517
+r263: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1028 Flanders St | E=29.94408969 | F=-90.01983577
+r264: A=Rental | B=Concerned Citizens | C=Active | D=1342 Teche St | E=29.94133885 | F=-90.05175857
+r265: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1630 Choctaw St | E=29.96738085 | F=-90.01602654
+r266: A=Rental | B=Concerned Citizens | C=Active | D=8 Belleville Ct | E=29.94291985 | F=-90.04885157
+r267: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=408 Thayer St | E=29.95151853 | F=-90.04255149
+r268: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2208 Bartholomew St | E=29.97706641 | F=-90.03210458
+r269: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=5915 Warwick Ct | E=29.91155615 | F=-89.99263181
+r270: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1618 Horace St | E=29.93797631 | F=-90.02137959
+r271: A=Rental | B=St Bernard Project | C=Active | D=2022 Painters St | E=29.97864937 | F=-90.04978475
+r272: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=5650 Clements Dr | E=30.02349753 | F=-90.00103502
+r273: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=3708 Louisiana Avenue Prkwy | E=29.94773839 | F=-90.10037707
+r274: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=9433 Colapissa St | E=29.9702786 | F=-90.12640759
+r275: A=Rental | B=Gert Town Ent Econ Redev | C=Active | D=3229 Fern St | E=29.96067616 | F=-90.11222791
+r276: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=8235 Nelson St | E=29.95815538 | F=-90.12119503
+r277: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=4801 Pauline Dr | E=30.01096459 | F=-90.0313339
+r278: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=3029 Louisiana Avenue Prkwy | E=29.94199804 | F=-90.09755885
+r279: A=Homebuyer | B=Providence Community Housing | C=Active | D=1936 Lapeyrouse St | E=29.97493028 | F=-90.06916468
+r280: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1451 Henriette Delille St | E=29.96763661 | F=-90.06358552
+r281: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1639 Charbonnet St | E=29.96652933 | F=-90.01174647
+r282: A=Rental | B=St Bernard Project | C=Complete | D=1802 Lamanche St | E=29.96826721 | F=-90.01263904
+r283: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2623 Deslonde St | E=29.97900016 | F=-90.01846106
+r284: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=606 Caffin Ave | E=29.956359 | F=-90.01774226
+r285: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2615 Eagle St | E=29.96243095 | F=-90.12437109
+r286: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=7842 Star St | E=30.07269489 | F=-89.94331841
+r287: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Active | D=1632 Tricou St | E=29.96470907 | F=-90.00677939
+r288: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Active | D=2326 Benefit St | E=29.99077899 | F=-90.0554578
+r289: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=2612 Lamanche St | E=29.97674896 | F=-90.00989551
+r290: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=4417 Kennon Ave | E=30.00260427 | F=-90.0799777
+r291: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1700 Abundance St | E=29.98798491 | F=-90.07025641
+r292: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=2549 Delery St | E=29.97322933 | F=-90.00099861
+r293: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=3707 Louisiana Avenue Prkwy | E=29.94751191 | F=-90.09991033
+r294: A=Rental | B=Concerned Citizens | C=Active | D=1327 Teche St | E=29.94159434 | F=-90.05209629
+r295: A=Homebuyer | B=Jericho Rd Homebuyer | C=Active | D=1522 Rev John Raphael, Jr Way | E=29.94298059 | F=-90.08377812
+r296: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Active | D=4423 Walmsley Ave | E=29.95231063 | F=-90.10600361
+r297: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=4121 Jumonville St | E=29.99937878 | F=-90.07829844
+r298: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=5754 Cameron Blvd | E=30.01847024 | F=-90.06468534
+r299: A=Rental | B=Providence Community Housing | C=Active | D=8818 Stroelitz St | E=29.97017474 | F=-90.11687426
+r300: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Active | D=525 Leboeuf St | E=29.94999222 | F=-90.0419973
+r301: A=Homebuyer | B=Hoffman Triangle | C=Active | D=3301 Washington Ave | E=29.94512289 | F=-90.09631638
+r302: A=Owner Occupied Rental | B=St Bernard Project | C=Active | D=9127 Fig St | E=29.96749881 | F=-90.12459218
+r303: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1701 Deslonde St | E=29.96920558 | F=-90.02179282
+r304: A=Homebuyer | B=Jericho Rd Homebuyer | C=Active | D=1914 First St | E=29.9356103 | F=-90.08493151
+r305: A=Homebuyer | B=Hoffman Triangle | C=Active | D=3328 Washington Ave | E=29.94548672 | F=-90.09694789
+r306: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Active | D=3114 Banks St | E=29.9656302 | F=-90.09427464
+r307: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=5531 Baccich St | E=30.01607665 | F=-90.0476745
+r308: A=Homebuyer | B=Providence Community Housing | C=Active | D=1023 N Miro St | E=29.97066916 | F=-90.07628441
+r309: A=Homebuyer | B=Jericho Rd Homebuyer | C=Active | D=2041 Seventh St | E=29.93382433 | F=-90.09104167
+r310: A=Rental | B=GNORAC 1st Emanuel Homes | C=Active | D=1839 Carondelet St | E=29.93665698 | F=-90.07951478
+r311: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1525 Lesseps St | E=29.96956715 | F=-90.03088484
+r312: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2018 Ursulines Ave | E=29.96923195 | F=-90.07372203
+r313: A=Owner Occupied Rental | B=Broadmoor Performance Award | C=Complete | D=3809 Louisiana Avenue Prkwy | E=29.9481786 | F=-90.10020018
+r314: A=Rental | B=Rising Sun Homebuyer | C=Active | D=1439 Charbonnet St | E=29.96452988 | F=-90.01243374
+r315: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1212 Columbus St | E=29.96797363 | F=-90.06351368
+r316: A=Homebuyer | B=VA Relocation | C=Complete | D=1560 N Johnson St | E=29.97448174 | F=-90.06938173
+r317: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=5409 Marais St | E=29.96275766 | F=-90.01789608
+r318: A=Rental | B=St Bernard Project | C=Complete | D=5303 Marais St | E=29.96305851 | F=-90.01915978
+r319: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=2653 New Orleans St | E=29.98455945 | F=-90.0662105
+r320: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=5411 Marais St | E=29.96272881 | F=-90.01777432
+r321: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1205 S Genois St | E=29.95928264 | F=-90.10621309
+r322: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1461 Harrison Ave | E=30.00007414 | F=-90.07678339
+r323: A=Rental | B=St Bernard Project | C=Complete | D=1716 Treasure St | E=29.98903833 | F=-90.06990426
+r324: A=Rental | B=St Bernard Project | C=Complete | D=1714 Treasure St | E=29.98903693 | F=-90.06995803
+r325: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=3004 Republic St | E=29.9882511 | F=-90.07051292
+r326: A=Rental | B=St Bernard Project | C=Complete | D=2485 Gladiolus St | E=29.99926385 | F=-90.05253491
+r327: A=Rental | B=St Bernard Project | C=Complete | D=2487 Gladiolus St | E=29.9992633 | F=-90.0524778
+r328: A=Rental | B=PCH -Treme Cottages | C=Active | D=1209 N Villere St | E=29.96727629 | F=-90.06794853
+r329: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1523 Dumaine St | E=29.96485763 | F=-90.07071984
+r330: A=Rental | B=PCH -Treme Cottages | C=Complete | D=1525 Dumaine St | E=29.96487988 | F=-90.07075084
+r331: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=3058 St Ann St | E=29.97419823 | F=-90.08677414
+r332: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=2323 Mazant St | E=29.97825414 | F=-90.03047464
+r333: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=2439 Delery St | E=29.97215492 | F=-90.00165208
+r334: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=2500 Tricou St | E=29.97293976 | F=-90.00267272
+r335: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=1915 Tricou St | E=29.96725069 | F=-90.00515815
+r336: A=Owner Occupied Rental | B=S. United Neighborhood Award | C=Complete | D=2343 Tricou St | E=29.97166294 | F=-90.00303104
+r337: A=Owner Occupied Rental | B=PRC Rebuilding Together Award | C=Complete | D=1118 Desire St | E=29.96739129 | F=-90.04045051
+r338: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=1228 Gallier St | E=29.9682135 | F=-90.03924637
+r339: A=Owner Occupied Rental | B=St Bernard Project | C=Complete | D=918 Piety St | E=29.96529138 | F=-90.04220767
+r340: A=Owner Occupied Rental | B=Project Homecoming | C=Active | D=3709 Louisiana Avenue Prkwy | E=29.94752391 | F=-90.09992094
+r341: A=Rental | B=St Bernard Project | C=Complete | D=5301 Marais St | E=29.96301325 | F=-90.01918055
+r342: A=Owner Occupied Rental | B=Broadmoor Performance Award | C=Complete | D=3411 Delachaise St | E=29.94475604 | F=-90.09981964
+r343: A=Rental | B=PCH -Treme Cottages | C=Active | D=1218 Columbus St | E=29.96809757 | F=-90.06364616

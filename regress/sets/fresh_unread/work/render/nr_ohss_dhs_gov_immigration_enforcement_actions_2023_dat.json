@@ -1,0 +1,72 @@
+{
+ "file": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx",
+ "sheets": [
+  {
+   "name": "TOC",
+   "rows": 13,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 33",
+   "rows": 64,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 34",
+   "rows": 202,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 35",
+   "rows": 131,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 36",
+   "rows": 30,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 37",
+   "rows": 201,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 38",
+   "rows": 32,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 39",
+   "rows": 148,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 40",
+   "rows": 170,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 41",
+   "rows": 186,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 42",
+   "rows": 176,
+   "cols": 31,
+   "shown_whole": true
+  }
+ ],
+ "chars": 142849
+}

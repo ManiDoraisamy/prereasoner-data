@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts",
+ "file": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv",
+ "questions": [
+  {
+   "question": "Which three monitoring locations have the greatest number of daily count entries in the dataset?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Harbor Park Path (East Water Street) (ERT)\", \"Larchmont Library (ERT)\", \"2200 Block Lafayette Blvd (Eastbound)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = df['Location'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#1"
+  },
+  {
+   "question": "sensor brand with the most logged records",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Q-Free",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = df.groupby('Counter Type').size().idxmax()",
+   "qid": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#2"
+  },
+  {
+   "question": "total entries with zero pedestrian traffic",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16169",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = int((df['Pedestrian Count'] == 0).sum())",
+   "qid": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#3"
+  },
+  {
+   "question": "What is the total number of bicycle trips recorded across all monitoring sites and dates?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "746747",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = int(df['Bike Count'].sum())",
+   "qid": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#4"
+  },
+  {
+   "question": "mean daily bike count per entry rounded to 2 decimals",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "32.11",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = round(float(df['Bike Count'].mean()), 2)",
+   "qid": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#5"
+  },
+  {
+   "question": "What is the average daily pedestrian count among all valid recorded observations, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "90.26",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = round(float(df['Pedestrian Count'].mean()), 2)",
+   "qid": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#6"
+  }
+ ]
+}

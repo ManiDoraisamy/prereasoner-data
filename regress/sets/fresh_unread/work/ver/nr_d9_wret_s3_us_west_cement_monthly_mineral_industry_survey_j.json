@@ -1,0 +1,30 @@
+{
+ "id": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j",
+ "answers": [
+  {
+   "id": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j#1",
+   "answer": "141144",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx',\n    sheet_name='T1BP1',\n    header=None,\n)\nrow = df[df[0].astype(str).str.contains('U.S. total', case=False, na=False)]\nresult = int(float(row.iloc[0, 1]))"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j#2",
+   "answer": "1057024",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx',\n    sheet_name='T4P2',\n    header=None,\n)\nrow = df[df[0].astype(str).str.strip().str.lower() == 'illinois']\nresult = int(float(row.iloc[0, 7]))"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j#3",
+   "answer": "1446.4166666666667",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx',\n    sheet_name='T1BP2',\n    header=None,\n)\nrow = df[df[0].astype(str).str.contains('Imports', case=False, na=False)]\ntotal_2025 = float(row.iloc[0, 7])\nresult = total_2025 / 12"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j#5",
+   "answer": "[\"Miami, FL\", \"Houston-Galveston, TX\", \"Tampa, FL\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx',\n    sheet_name='T6P2',\n    header=None,\n)\nsub_df = df.iloc[4:17, [0, 1]].copy()\nsub_df.columns = ['district', 'quantity']\nsub_df['quantity'] = pd.to_numeric(sub_df['quantity'])\nsub_df = sub_df.sort_values(by='quantity', ascending=False)\nresult = sub_df.iloc[:3]['district'].tolist()"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx',\n    sheet_name='T4P1',\n    header=None,\n)\nrow = df[df[0].astype(str).str.contains('Grand total', case=False, na=False)]\njan_2026 = float(row.iloc[0, 1])\njan_2025 = float(row.iloc[0, 2])\nresult = 'yes' if jan_2026 > jan_2025 else 'no'"
+  }
+ ]
+}

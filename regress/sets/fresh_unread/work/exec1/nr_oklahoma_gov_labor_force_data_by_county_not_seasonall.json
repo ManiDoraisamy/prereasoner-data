@@ -1,0 +1,90 @@
+{
+ "id": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall",
+ "file": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx",
+ "questions": [
+  {
+   "question": "count of county records with missing labor force numbers",
+   "sheet": "ok_laucntycur14",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "77",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\ncounty_rows = df[df['County Name'].notna()]\nresult = int(pd.to_numeric(county_rows['Labor Force'], errors='coerce').isna().sum())",
+   "qid": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#1",
+   "pass1": true,
+   "result": 77,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total unemployed across all oklahoma counties and reported months",
+   "sheet": "ok_laucntycur14",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1040709",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\nresult = int(pd.to_numeric(df['Unemployed'], errors='coerce').sum())",
+   "qid": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#2",
+   "pass1": true,
+   "result": 1040709,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average county unemployment rate across all reported county-month observations, rounded to two decimal places?",
+   "sheet": "ok_laucntycur14",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4.09",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\nrates = pd.to_numeric(df['Unemployment Rate (%)'], errors='coerce')\nresult = round(float(rates.mean()), 2)",
+   "qid": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#3",
+   "pass1": true,
+   "result": 4.09,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total number of employed residents summed across all counties and months with reported data?",
+   "sheet": "ok_laucntycur14",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "25024593",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\nresult = int(pd.to_numeric(df['Employed'], errors='coerce').sum())",
+   "qid": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#4",
+   "pass1": true,
+   "result": 25024593,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did any county have an unemployment rate of 8% or higher in any period?",
+   "sheet": "ok_laucntycur14",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\nrates = pd.to_numeric(df['Unemployment Rate (%)'], errors='coerce')\nresult = 'yes' if (rates >= 8.0).any() else 'no'",
+   "qid": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#5",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Canadian County and Cleveland County, which had a higher number of unemployed residents in July 2025?",
+   "sheet": "ok_laucntycur14",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Cleveland County, OK",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\nsub = df[(df['Period'].astype(str).str.contains('Jul-25')) & (df['County Name'].isin(['Canadian County, OK', 'Cleveland County, OK']))].copy()\nsub['Unemployed_num'] = pd.to_numeric(sub['Unemployed'], errors='coerce')\nresult = sub.sort_values(by='Unemployed_num', ascending=False)['County Name'].iloc[0]",
+   "qid": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#6",
+   "pass1": true,
+   "result": "Cleveland County, OK",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

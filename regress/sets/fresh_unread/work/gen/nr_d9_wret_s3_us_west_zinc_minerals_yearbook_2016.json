@@ -1,0 +1,66 @@
+{
+ "id": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016",
+ "file": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx",
+ "questions": [
+  {
+   "question": "number of export destinations receiving 30,000 metric tons or more of zinc in ores and concentrates in 2016",
+   "sheet": "T6",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T6', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower().str.startswith('total')].index[0]\nsub_df = df.iloc[7:total_idx].copy()\nvals = pd.to_numeric(sub_df[6].astype(str).str.replace(',', '').str.replace('--', '0'), errors='coerce').fillna(0)\nresult = int((vals >= 30000).sum())",
+   "qid": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#1"
+  },
+  {
+   "question": "total 2016 export value in thousands of dollars for zinc compounds whose gross export weight exceeded 1,000 metric tons",
+   "sheet": "T7",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "77960",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T7', header=None)\nsub_df = df.iloc[7:13].copy()\nsub_df[6] = pd.to_numeric(sub_df[6].astype(str).str.replace(',', ''), errors='coerce')\nsub_df[8] = pd.to_numeric(sub_df[8].astype(str).str.replace(',', ''), errors='coerce')\nresult = int(sub_df[sub_df[6] > 1000][8].sum())",
+   "qid": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#2"
+  },
+  {
+   "question": "What was the average North American zinc price in cents per pound over the five-year period from 2012 through 2016?",
+   "sheet": "T1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "99.072",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T1', header=None)\nrow = df[df[0].astype(str).str.strip().str.lower().str.startswith('north american')].iloc[0]\ncols = [3, 5, 7, 9, 11]\nvals = [float(row[c]) for c in cols]\nresult = round(sum(vals) / len(vals), 4)",
+   "qid": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#3"
+  },
+  {
+   "question": "Excluding galvanizing, what was the total reported U.S. consumption of zinc across all other industry end uses in 2016?",
+   "sheet": "T5",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "65090",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T5', header=None)\nsub_df = df.iloc[8:12].copy()\nnon_galv = sub_df[~sub_df[0].astype(str).str.strip().str.lower().str.contains('galvanizing')]\nresult = int(pd.to_numeric(non_galv[14].astype(str).str.replace(',', ''), errors='coerce').sum())",
+   "qid": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#4"
+  },
+  {
+   "question": "Which three countries led the world in zinc mine production in 2016?",
+   "sheet": "T9",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"China\", \"Peru\", \"Australia\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T9', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower().str.startswith('total')].index[0]\ncountries_df = df.iloc[6:total_idx].copy()\ncountries_df[10] = pd.to_numeric(countries_df[10].astype(str).str.replace(',', ''), errors='coerce')\ntop3 = countries_df.sort_values(by=10, ascending=False).head(3)\nresult = [str(x).strip() for x in top3[0].tolist()]",
+   "qid": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#5"
+  },
+  {
+   "question": "operator of the top-ranked u.s. zinc mine in 2016",
+   "sheet": "T3",
+   "kind": "lookup",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Teck Alaska Inc.",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T3', header=None)\nrank1_row = df[df[0].astype(str).str.strip() == '1'].iloc[0]\nresult = str(rank1_row[6]).strip()",
+   "qid": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#6"
+  }
+ ]
+}

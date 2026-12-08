@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026",
+ "file": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx",
+ "questions": [
+  {
+   "question": "Across the Commonwealth of Virginia, how many business classifications generated more than $1 billion in taxable sales during the quarter?",
+   "sheet": "State",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx', sheet_name='State', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('NAICS Classification').any(), axis=1)].index[0]\ndesc_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'Business Classification' in str(c)][0])\namt_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'Amount' in str(c)][0])\n\ncount = 0\nfor i in range(header_row + 1, len(df)):\n    desc = str(df.iloc[i, desc_col]).strip()\n    if 'Total' in desc or desc == 'nan' or desc == '':\n        if 'Total' in desc:\n            break\n        continue\n    amt = pd.to_numeric(df.iloc[i, amt_col], errors='coerce')\n    if pd.notna(amt) and amt > 1_000_000_000:\n        count += 1\nresult = count",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026#1"
+  },
+  {
+   "question": "What was the average taxable sales amount across the five agriculture, forestry, fishing, and hunting business classifications (NAICS 111\u2013115) statewide?",
+   "sheet": "State",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "24232648",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx', sheet_name='State', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('NAICS Classification').any(), axis=1)].index[0]\nnaics_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'NAICS Classification' in str(c)][0])\namt_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'Amount' in str(c)][0])\n\ntarget_codes = ['111', '112', '113', '114', '115']\nvalues = []\nfor i in range(header_row + 1, len(df)):\n    code = str(df.iloc[i, naics_col]).strip()\n    if code in target_codes:\n        amt = pd.to_numeric(df.iloc[i, amt_col], errors='coerce')\n        if pd.notna(amt):\n            values.append(amt)\nresult = sum(values) / len(values)",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026#2"
+  },
+  {
+   "question": "total taxable sales across classifications with fewer than 10 dealers in virginia cities",
+   "sheet": "Virginia Cities",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3725090",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx', sheet_name='Virginia Cities', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('NAICS Classification').any(), axis=1)].index[0]\ndealers_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'Number of Dealers' in str(c)][0])\namt_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'Amount' in str(c)][0])\ndesc_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'Business Classification' in str(c)][0])\n\ntotal = 0.0\nfor i in range(header_row + 1, len(df)):\n    desc = str(df.iloc[i, desc_col]).strip()\n    if 'Total' in desc:\n        break\n    dealers = pd.to_numeric(df.iloc[i, dealers_col], errors='coerce')\n    amt = pd.to_numeric(df.iloc[i, amt_col], errors='coerce')\n    if pd.notna(dealers) and pd.notna(amt) and dealers < 10:\n        total += amt\nresult = total",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026#3"
+  },
+  {
+   "question": "total taxable sales for wholesale trade (naics 421-425) in virginia cities",
+   "sheet": "Virginia Cities",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1139000861",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx', sheet_name='Virginia Cities', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('NAICS Classification').any(), axis=1)].index[0]\nnaics_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'NAICS Classification' in str(c)][0])\namt_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'Amount' in str(c)][0])\n\ntarget_codes = ['421', '422', '423', '424', '425']\ntotal = 0.0\nfor i in range(header_row + 1, len(df)):\n    code = str(df.iloc[i, naics_col]).strip()\n    if code in target_codes:\n        amt = pd.to_numeric(df.iloc[i, amt_col], errors='coerce')\n        if pd.notna(amt):\n            total += amt\nresult = total",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026#4"
+  },
+  {
+   "question": "top 3 retail trade sectors (naics 441-454) by taxable sales statewide",
+   "sheet": "State",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Food and Beverage Stores (includes VA ABC Stores)\", \"Building Material and Garden Equipment and Supplies Dealers\", \"General Merchandise Stores\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx', sheet_name='State', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('NAICS Classification').any(), axis=1)].index[0]\nnaics_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'NAICS Classification' in str(c)][0])\ndesc_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'Business Classification' in str(c)][0])\namt_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'Amount' in str(c)][0])\n\nretail_codes = [str(c) for c in range(441, 455)]\nitems = []\nfor i in range(header_row + 1, len(df)):\n    code = str(df.iloc[i, naics_col]).strip()\n    if code in retail_codes:\n        desc = str(df.iloc[i, desc_col]).strip()\n        amt = pd.to_numeric(df.iloc[i, amt_col], errors='coerce')\n        if pd.notna(amt):\n            items.append((desc, amt))\n\nitems.sort(key=lambda x: x[1], reverse=True)\nresult = [x[0] for x in items[:3]]",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026#5"
+  },
+  {
+   "question": "Between Accommodation and Repair and Maintenance, which business classification recorded a higher taxable sales amount in Virginia counties?",
+   "sheet": "Virginia Counties",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Accommodation",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026.xlsx', sheet_name='Virginia Counties', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Business Classification').any(), axis=1)].index[0]\ndesc_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'Business Classification' in str(c)][0])\namt_col = df.iloc[header_row].tolist().index([c for c in df.iloc[header_row] if 'Amount' in str(c)][0])\n\nsales = {}\nfor i in range(header_row + 1, len(df)):\n    desc = str(df.iloc[i, desc_col]).strip()\n    if desc in ['Accommodation', 'Repair and Maintenance']:\n        amt = pd.to_numeric(df.iloc[i, amt_col], errors='coerce')\n        sales[desc] = amt\n\nresult = max(sales, key=sales.get)",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2026#6"
+  }
+ ]
+}

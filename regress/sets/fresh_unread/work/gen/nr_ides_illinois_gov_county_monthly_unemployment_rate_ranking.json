@@ -1,0 +1,66 @@
+{
+ "id": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking",
+ "file": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx",
+ "questions": [
+  {
+   "question": "counties with jobless rate at or above 4% in oct 2026",
+   "sheet": "COUNTYRANK",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx', sheet_name='COUNTYRANK', header=None)\nrates = pd.to_numeric(df[2], errors='coerce')\ndata = df[rates.notna()].copy()\ndata['rate'] = pd.to_numeric(data[2])\nresult = int((data['rate'] >= 4.0).sum())",
+   "qid": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking#1"
+  },
+  {
+   "question": "combined unemployment rate for counties with a rate of 4.5% or higher in oct 2026",
+   "sheet": "COUNTYRANK",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "24.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx', sheet_name='COUNTYRANK', header=None)\nrates = pd.to_numeric(df[2], errors='coerce')\ndata = df[rates.notna()].copy()\ndata['rate'] = pd.to_numeric(data[2])\nfiltered = data[data['rate'] >= 4.5]\nresult = round(float(filtered['rate'].sum()), 2)",
+   "qid": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking#2"
+  },
+  {
+   "question": "What was the average October 2026 unemployment rate among Illinois counties with a jobless rate of 5.0% or higher?",
+   "sheet": "COUNTYRANK",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5.35",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx', sheet_name='COUNTYRANK', header=None)\nrates = pd.to_numeric(df[2], errors='coerce')\ndata = df[rates.notna()].copy()\ndata['rate'] = pd.to_numeric(data[2])\nfiltered = data[data['rate'] >= 5.0]\nresult = round(float(filtered['rate'].mean()), 2)",
+   "qid": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking#3"
+  },
+  {
+   "question": "What was the average October 2026 unemployment rate for Illinois counties that had a rate of 4.0% or higher?",
+   "sheet": "COUNTYRANK",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4.16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx', sheet_name='COUNTYRANK', header=None)\nrates = pd.to_numeric(df[2], errors='coerce')\ndata = df[rates.notna()].copy()\ndata['rate'] = pd.to_numeric(data[2])\nfiltered = data[data['rate'] >= 4.0]\nresult = round(float(filtered['rate'].mean()), 2)",
+   "qid": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking#4"
+  },
+  {
+   "question": "counties with the 4 highest unemployment rates in oct 2026",
+   "sheet": "COUNTYRANK",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Edwards\", \"Rock Island\", \"Alexander\", \"Pulaski\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx', sheet_name='COUNTYRANK', header=None)\nrates = pd.to_numeric(df[2], errors='coerce')\ndata = df[rates.notna()].copy()\ndata['county'] = data[0].astype(str).str.strip()\ndata['rate'] = pd.to_numeric(data[2])\ntop4 = data.sort_values(by='rate', ascending=False).head(4)\nresult = top4['county'].tolist()",
+   "qid": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking#5"
+  },
+  {
+   "question": "Which county recorded a higher unemployment rate in October 2026, Cook County or Du Page County?",
+   "sheet": "COUNTYRANK",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Cook",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx', sheet_name='COUNTYRANK', header=None)\nrates = pd.to_numeric(df[2], errors='coerce')\ndata = df[rates.notna()].copy()\ndata['county'] = data[0].astype(str).str.strip()\ndata['rate'] = pd.to_numeric(data[2])\ncook_rate = data.loc[data['county'] == 'Cook', 'rate'].values[0]\ndupage_rate = data.loc[data['county'] == 'Du Page', 'rate'].values[0]\nresult = 'Cook' if cook_rate > dupage_rate else 'Du Page'",
+   "qid": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking#6"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "file": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx",
+ "sheets": [
+  {
+   "name": "Summary",
+   "rows": 329,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Graphs_Targets",
+   "rows": 31,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Graphs_Trends",
+   "rows": 9,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "Contribution",
+   "rows": 36,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Aid",
+   "rows": 34,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Graphs_Compare",
+   "rows": 11,
+   "cols": 35,
+   "shown_whole": true
+  },
+  {
+   "name": "User Guide",
+   "rows": 52,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "consoldataMultiChart",
+   "rows": 62,
+   "cols": 47,
+   "shown_whole": true
+  },
+  {
+   "name": "dataMultiChart",
+   "rows": 8767,
+   "cols": 30,
+   "shown_whole": false
+  },
+  {
+   "name": "consoldataContribution",
+   "rows": 29,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "dataContribution",
+   "rows": 7043,
+   "cols": 22,
+   "shown_whole": false
+  },
+  {
+   "name": "consoldataAid",
+   "rows": 32,
+   "cols": 22,
+   "shown_whole": null
+  },
+  {
+   "name": "dataAid",
+   "rows": 8767,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "dataNSS",
+   "rows": 455,
+   "cols": 22,
+   "shown_whole": null
+  },
+  {
+   "name": "dataLEAName",
+   "rows": 581,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "LEA Codes",
+   "rows": 441,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "consolgraphs_targets",
+   "rows": 23,
+   "cols": 7,
+   "shown_whole": null
+  }
+ ],
+ "chars": 153128
+}

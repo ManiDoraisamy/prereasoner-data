@@ -1,0 +1,94 @@
+{
+ "id": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county",
+ "file": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx",
+ "questions": [
+  {
+   "question": "how many ca counties had over 1M driver licenses in 2024",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('COUNTIES', case=False).any(), axis=1)].index[0]\nheader = df.iloc[header_idx]\nyear_col = header[header.astype(str).str.contains('2024')].index[0]\n\ndata = df.iloc[header_idx + 1:].copy()\nexclude = ['OUT OF STATE', 'TOTAL', 'ID CARDS OUTSTANDING']\ndata = data[~data[0].astype(str).str.strip().str.upper().isin(exclude)]\ndata = data.dropna(subset=[0, year_col])\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\n\nresult = int((data[year_col] > 1000000).sum())",
+   "qid": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#1",
+   "pass1": true,
+   "result": 8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total 2024 driver licenses in ca counties with fewer than 10k licenses",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "28573",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('COUNTIES', case=False).any(), axis=1)].index[0]\nheader = df.iloc[header_idx]\nyear_col = header[header.astype(str).str.contains('2024')].index[0]\n\ndata = df.iloc[header_idx + 1:].copy()\nexclude = ['OUT OF STATE', 'TOTAL', 'ID CARDS OUTSTANDING']\ndata = data[~data[0].astype(str).str.strip().str.upper().isin(exclude)]\ndata = data.dropna(subset=[0, year_col])\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\n\nresult = int(data[data[year_col] < 10000][year_col].sum())",
+   "qid": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#2",
+   "pass1": true,
+   "result": 28573,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average number of outstanding driver licenses in 2023 across California counties with more than 1 million licenses?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2308009",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('COUNTIES', case=False).any(), axis=1)].index[0]\nheader = df.iloc[header_idx]\nyear_col = header[header.astype(str).str.contains('2023')].index[0]\n\ndata = df.iloc[header_idx + 1:].copy()\nexclude = ['OUT OF STATE', 'TOTAL', 'ID CARDS OUTSTANDING']\ndata = data[~data[0].astype(str).str.strip().str.upper().isin(exclude)]\ndata = data.dropna(subset=[0, year_col])\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\n\nresult = int(data[data[year_col] > 1000000][year_col].mean())",
+   "qid": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#3",
+   "pass1": true,
+   "result": 2308009,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total number of outstanding driver licenses in 2024 across all California counties that had between 500,000 and 1,000,000 licenses?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4370548",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('COUNTIES', case=False).any(), axis=1)].index[0]\nheader = df.iloc[header_idx]\nyear_col = header[header.astype(str).str.contains('2024')].index[0]\n\ndata = df.iloc[header_idx + 1:].copy()\nexclude = ['OUT OF STATE', 'TOTAL', 'ID CARDS OUTSTANDING']\ndata = data[~data[0].astype(str).str.strip().str.upper().isin(exclude)]\ndata = data.dropna(subset=[0, year_col])\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\n\nsubset = data[(data[year_col] >= 500000) & (data[year_col] <= 1000000)]\nresult = int(subset[year_col].sum())",
+   "qid": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#4",
+   "pass1": true,
+   "result": 4370548,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 ca counties by driver licenses in 2024",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"LOS ANGELES\", \"SAN DIEGO\", \"ORANGE\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('COUNTIES', case=False).any(), axis=1)].index[0]\nheader = df.iloc[header_idx]\nyear_col = header[header.astype(str).str.contains('2024')].index[0]\n\ndata = df.iloc[header_idx + 1:].copy()\nexclude = ['OUT OF STATE', 'TOTAL', 'ID CARDS OUTSTANDING']\ndata = data[~data[0].astype(str).str.strip().str.upper().isin(exclude)]\ndata = data.dropna(subset=[0, year_col])\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\n\ntop3 = data.sort_values(by=year_col, ascending=False).head(3)\nresult = top3[0].str.strip().tolist()",
+   "qid": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#5",
+   "pass1": true,
+   "result": [
+    "LOS ANGELES",
+    "SAN DIEGO",
+    "ORANGE"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Fresno County and Kern County, which had more outstanding driver licenses in 2024?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "FRESNO",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_driver_licenses_outstanding_by_county.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('COUNTIES', case=False).any(), axis=1)].index[0]\nheader = df.iloc[header_idx]\nyear_col = header[header.astype(str).str.contains('2024')].index[0]\n\ndata = df.iloc[header_idx + 1:].copy()\nfresno_val = data[data[0].astype(str).str.strip().str.upper() == 'FRESNO'][year_col].values[0]\nkern_val = data[data[0].astype(str).str.strip().str.upper() == 'KERN'][year_col].values[0]\n\nresult = 'FRESNO' if fresno_val > kern_val else 'KERN'",
+   "qid": "nr_publish_data_ca_go_driver_licenses_outstanding_by_county#6",
+   "pass1": true,
+   "result": "FRESNO",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

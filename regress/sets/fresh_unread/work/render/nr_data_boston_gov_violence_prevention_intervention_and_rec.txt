@@ -1,0 +1,180 @@
+FILE nr_data_boston_gov_violence_prevention_intervention_and_rec.xlsx (Excel workbook) with 6 sheet(s): ["Grant Descriptions", "VIPNTT Grants", "SSYI Grant", "Shannon Grant", "Youth Development Fund", "Data Dictionary"]
+
+### Sheet "Grant Descriptions": 7 rows x 5 columns (Excel rows 1..7, columns A..E)
+merged cells: A1:C1, A10:B10, D2:E2
+(whole sheet shown; Excel row numbers)
+r1: A=Grant Information
+r2: A=Name of Grant/Fund/Initiative | B=Funding Department | C=Description of Grant/Fund/Initiative | D=Key Contact People
+r3: A=The Violence, Intervention, and Prevention (VIP) Intitative | B=Boston Public Health Commission | C=The Violence Intervention and Prevention (VIP) Initiative is a program of the Division of ... | D=Dr. Bisola Ojikutu                                                                        ... | E=Mark Scott                                                                                ...
+r4: A=Neighborhood Trauma Team (NTT) Network | B=Boston Public Health Commission | C=The Neighborhood Trauma Team Network offers services for individuals, families, and commun... | D=Dr. Bisola Ojikutu                                                                        ... | E=Donald Osgood                                                                             ...
+r5: A=Shannon Grant | B=Boston Police Department | C=Funded by the Executive Office of Public Safety and Security, the Shannon Community Safety... | D=Maria Cheevers                                      Director                              ... | E=DeMon Bills                                      Shannon Grant Coordinator                ...
+r6: A=Safe and Successful Youth Initiative (SSYI) Grant | B=Boston Police Department/Boston Public Health Commission | C=Grounded in both Public Health and Public Safety approaches, SSYI works with the approxima... | D=Maria Cheevers                                      Director                              ... | E=Roy Martin                                                                                ...
+r7: A=Youth Development Fund | B=Human Services Cabinet | C=The Youth Development Fund awards funds to nonprofits providing positive violence interven... | D=Jose Masso                                               Chief of Human Services          ... | E=Efrain Arias                                               Director, Strategic Initiatives...
+
+### Sheet "VIPNTT Grants": 47 rows x 7 columns (Excel rows 1..47, columns A..G)
+merged cells: B39:B46, B32:B35, C39:C46, C37:C38, C32:C35, B37:B38
+(whole sheet shown; Excel row numbers)
+r1: A=Organization | B=Funding Amount | C=Notes | D=Address | E=Point of Contact | F=Email | G=Phone Number
+r2: A=Bowdoin Street Health Center | B=213000 | C=Bowdoin/Geneva/Four corners NTT (131k); Bowdoin/Gevena VIP (82k) | D=230 Bowdoin St, Boston, MA 02122 | E=Adela Margules | F=Bowdoinstreethealth@bidmc.harvard.edu | G=16177540100
+r3: A=Four Corners Action Coalition | B=94000 | C=Bowdoin/Geneva/Four corners NTT subcontract to BSHC | D=102 Columbia Rd, Dorchester, MA 02121 | E=shane@grassrootsfund.org | F=connect@grassrootsfund.org | G=16177081263
+r4: A=Family Nuturing Center | B=186000 | C=Bowdoin/Geneva/Four corners NTT subcontract to BSHC (94k); Codman Square NTOT (94k) | D=200 Bowdoin St, Boston, MA 02122 | E=Richard Claytor | F=bballa@familynurturing.org  (Communications and Events Manager) Bujana Balla | G=16177408744
+r5: A=Harvard Street Neighborhood Health Center | B=110000 | C=Grove Hall NTT | D=632 Blue Hill Avenue, Dorchester, MA 02121 | E=Anton Joe-Yen | F=mkozu@projectrightinc.org | G=16178253400
+r6: A=Project Right | B=176000 | C=Grove Hall NTT subcontract to HSNHC (94k); Grove Hall VIP (82k); SSYI (open RFP) | D=320A Blue Hill Avenue, Boston, MA 02121 | E=Mike Kozu | F=mkozu@projectrightinc.org | G=617.541.5454, x102
+r7: A=Brigham & Women's Hospital | B=0 | C=JP NTT; Violence Recovery Program (in-kind); Passageways (in-kind) | D=15 Francis St, Boston, MA 02115 | E=Sade Smith | F=sjonessmith@bwh.harvard.edu | G=617-732-5500
+r8: A=Brookside Community Health Center | B=110000 | C=JP NTT Holds the contract | D=3297 Washington St, Jamaica Plain, MA 02130 | E=MARGARET (MIMI) JOLLIFFE (ED) | G=617-522-4700
+r9: A=Southern Jamaica Plain Health Center | B=0 | C=JP NTT (in kind), part of MGB | D=640 Centre St, Jamaica Plain, MA 02130 | E=Abigail Ortiz | G=617-983-4100
+r10: A=Martha Eliot Health Center | B=0 | C=JP NTT (in kind), part of Children's Hospital | D=75 Bickford St, Jamaica Plain, MA 02130 | E=Sarah Mills ( Gov. Relations) | G=617-355-6000
+r11: A=Tree of Life | B=94000 | C=JP NTT subcontract to BCHC | D=295 Centre St # 31, Boston, MA 02130 | E=Margaret Noce | F=nocemnoce@aol.com | G=617-522-4832
+r12: A=Mattapan Community Health Center | B=110000 | C=Mattapan NTT subcontract to MCHC (94k); Survive Support (20k) | D=1575 Blue Hill Avenue, Boston, MA 02126 | E=Sharon Callender | F=callenders@matchc.org | G=617-898-9053
+r13: A=Mothers for Justice and Equality | B=114000 | C=Mattapan NTT subcontract to MCHC (94k); Survive Support (20k) | D=2201 Washington St, Boston, MA 02119 | E=Wsmith@mothersforjusticeandequality.org    Operations Manager\n\n617-516-8258 | F=info@mothersforjusticeandequality.org | G=(617) 516-8086
+r14: A=Whittier Street Health Center | B=110000 | C=Roxbury (Greater Nubian Square) NTT | D=1290 Tremont St, Roxbury, MA 02120 | E=Marcelle Denis | F=Info@wshc.org | G=16174271000
+r15: A=Madison Park Development Corporation | B=176000 | C=Roxbury (Greater Nubian Square) NTT subcontract to WSHC (94k); Roxbury VIP (82k) | D=184 Dudley St #102, Boston, MA 02119 | E=Kelly Ransom | F=kransom@madison-park.org <kransom@madison-park.org>; | G=617.849.6240
+r16: A=East Boston Neighborhood Health Center | B=110000 | C=East Boston NTT | D=20 Maverick Square, Boston MA 02128 | E=Alexis den Boggende | F=adenboggende221@gmail.com | G=6175695800
+r17: A=North Suffolk Mental Health Association | B=47000 | C=East Boston NTT | D=14 Porter St, East Boston, MA 02128 | E=Portia Agbo | G=6175693189
+r18: A=Central Assembly of God | B=23000 | C=East Boston NTT | D=50 Bennington St, East Boston, MA 02128 | E=​Pastor David Searles | F=office@cagboston.com | G=6175697339
+r19: A=East Boston Community Soup Kitchen | B=23000 | C=East Boston NTT | D=28 Paris St, Boston, MA 02128
+r20: A=We Are Better Together: The Warren Daniel Hairston Project | B=149000 | C=Academy Homes/Humboldt Ave NTOT (94k); Supporting Trauma-informed and equitable parent/car... | D=91 Thornton St., Boston, MA 02119 | E=Ruth Rollins | F=info@wab2g.org | G=617-818-1477
+r21: A=Uphams Corner Health Center | B=156000 | C=Uphams Corner NTOT (74k); Uphams Corner VIP (82k) | D=415 Columbia Rd, Boston, MA 02125 | E=Maryellen Sheehan | F=info@uphams.org | G=617-287-8000
+r22: A=BMC Violence Intervention & Advocacy Program | B=50000 | C=1 FTE (GSW Patient Support/Network Liaison) | D=850 Harrison Ave, Boston, MA, 02118 | E=Elizabeth Dugan | F=philanthropy@bmc.org | G=6174144926
+r23: A=Louis D. Brown Peace Institute | B=100000 | C=Survivor Support | D=15 Christopher St, Dorchester, MA 02122 | E=Tina Cherry | F=info@ldbpeaceinstitute.org | G=(617) 825-1917
+r24: A=Boston Trauma Response @ JRI | B=321000 | C=Support Line (Clinical Support); Trauma Respose Team | D=555 Amory Street, Suite 300, Boston,MA 02130 | E=Jenese Brownhill ( Division Director) | F=btr@jri.org | G=617-522-0904
+r25: A=Mattapan Teen Center | B=82000 | C=Mattapan VIP | D=10 Hazleton St,Boston,MA 02126 | E=Beth Pontes | F=bpontes@bgcb.org | G=617-533-9050
+r26: A=Casa Esperanza | B=50000 | C=Supporting trauma-informed and equitable parent/caregiver engagement - training and outrea... | D=302  Eustis Street,Roxbury 02119 | E=Melisa Canuto | F=info@casaesperanza.org | G=Roxbury Main: (617) 445-1123
+r27: A=Teen Empowerment | B=50000 | C=Youth led substance use prevention | D=384 Warren Street, 3rd Fl. Boston,M 02119 | E=Nathaniel Mclean | F=Nathaniel@teenempowerment.org | G=617-427-1488
+r28: A=MissionSAFE | B=50000 | C=Youth led substance use prevention | D=1514A Dorchester Ave. Dorchester,MA 02122 | E=Nikki Flionis | F=nikki.flionis@missionsafe.org | G=617-427-0377
+r29: A=Maverick Landing Community Services/EASTIE Coalition | B=72000 | C=Youth led substance use prevention/education and Latinx parent/caregiver community support | D=38 Liverpool St. East Boston, MA 02128 | E=Rita Lara | F=Rita@MLCSBoston.org <Rita@MLCSBoston.org>; | G=617-569-5240
+r30: A=Boston Area Rape Crisis Center (BARCC) | B=25000 | C=Work greared specifically towards BIPOC LGBTQ+ youth | D=989 Comm. Avenue Boston, MA 02215 | E=Duane de Four | F=info@barcc.org | G=617-492-8306
+r31: A=GLASS | B=25000 | C=Work greared specifically towards BIPOC LGBTQ+ youth | D=555 Amory Street, SUite 2, Boston,MA 02130 | E=Jillian Nilsson ( Youth Services Director) | F=jnilsson@jri.org | G=978-604-6937
+r32: A=More Than Words | B=Open RFP | C=Occupational Training, Education, and Employment                      BPHC utilizes an ope... | D=242 East Berkley St. Boston, MA 02118 | E=Jodi Rosenbaum | F=781-788-0035 | G=info@mtwyouth.org
+r33: A=Strive | D=651 Washington St, Boston, MA 02124 | E=Ed Powell (ED of Strive Boston) | F=617-825-1800 | G=epowell@jri.org
+r34: A=Youth Options Unlimited | D=7 Palmer St #2, Roxbury, M 02119 | E=Jonathan Makrez (Director) | F=Jonathan.Makrez@boston.gov
+r35: A=InnerCity Weight Lifting | D=Dorchester, MA/ kendlal Square, Cambridge, MA | E=Jon Feinman (CEO/ Founder). 413-335-3547 | F=jonf@innercityweightlifiting.org | G=618-714-4529
+r36: A=Notre Dame Education Center | B=Open RFP | C=Education Service Provider | D=200 Old Colony Ave, Boston,MA 02127 | E=Kate Nelson | F=Knelson@ndecboston.org | G=617-268-1912
+r37: A=BMB Boston Emergency Services Team (BEST) | B=Open RFP | C=Boston Police Department Manages Contracts | D=25 Staniford Street Boston, MA 02114 | E=Stella Black, LMHC | G=617-981-4357
+r38: A=Bay Cove Human Services | D=66 Canal Street, Bsoton, MA 02114 | E=Lisa Morishanti/ Theresa Young | G=617-371-3000
+r39: A=Asian Task Force Against Domestic Violence | B=Space Provided | C=All are members of the Dee Kennedy Family Justice Center Council | E=Dawn WP Sauma, MSW, LICSW | F=info@atask.org | G=617-338-2355
+r40: A=Casa Myrna | D=451 Blue Hill Ave, Boston,M 02121 | E=Vernette Allen | F=info@casamyrna.org | G=877-785-2020
+r41: A=Massachusetts Alliance of Portuguese Speakers (MAPS) | D=1046 Cambrige St. Cambridge, MA | E=Liz Chaves | G=617-864-7600
+r42: A=The Network/LA Red | D=https://www.tnlr.org/en/contact-us/ | E=Rebecca Wamala | F=info@tnlr.org | G=617-695-0877
+r43: A=Children's Advocacy Center of Suffolk County | D=989 Comm. Ave, Boston, MA 02215 | E=Susan Golfarb (ED) 617-779-2149 | F=cac@state.ma.us | G=617-779-2146
+r44: A=EVA Center | D=989 Commonwealth Avenue Boston, MA 02215 | F=info@evacenter.org
+r45: A=My Life My Choice | D=209 Columbus Ave, suite 301, Boston,MA 02116 | E=Emma Salters | F=Esalters@jri.org | G=617-396-7807
+r46: A=Dress for Success | D=989 Comm. Ave, Boston, MA 02215 | E=Kim Todd | F=boston@dressforsuccess.org | G=617-779-2177
+r47: B=2826000
+
+### Sheet "SSYI Grant": 9 rows x 8 columns (Excel rows 1..9, columns A..H)
+merged cells: C2:C8, B2:B8, D2:D8
+(whole sheet shown; Excel row numbers)
+r1: A=Organization | B=Program Funded | C=Funding Amount | D=Notes | E=Address | F=Point of Contact | G=Email | H=Phone Number
+r2: A=Youth Options Unlimited | B=Education Services, and/or Occupational Training and Employment Services | C=1001145 | D=Organizations/Agencies receive $500 per month for each enrolled client of Education, or Oc... | E=7 Palmer St #2, Roxbury, M 02119 | F=Jonathan Makrez (Director) | G=Jonathan.Makrez@boston.gov | H=617-541-2642
+r3: A=Mission Safe | E=1514A Dorchester Ave. Dorchester,MA 02122 | F=Nikki Flionis (ED) | G=nikki.flionis@missionsafe.org | H=617-427-0377
+r4: A=More Than Words | E=242 E Berkeley St, Boston, MA 02118 | F=Kristen Carmichael | G=kcarmichael@mtw.org
+r5: A=Project Right | E=320A Blue Hill Avenue, Boston, MA 02121 | F=Mike Kozu | G=mkozu@projectrightinc.org | H=617.541.5454.x102
+r6: A=Strive | E=651 Washington St, Boston, MA 02124 | F=Ed Powell (ED of Strive Boston) | G=epowell@jri.org | H=617-825-1800
+r7: A=Inner City Weightlifting | E=Dorchester, MA/Kendall Square, Cambridge, MA | F=Jon Feinman (CEO/ Founder) | G=jonf@innercityweightlifiting.org | H=618-714-4529/ 413-335-3547 (ED #)
+r8: A=Notre Dame Eductaional Complex | E=200 Old Colony Ave, Boston,MA 02127 | F=Kate Nelson | G=Knelson@ndecboston.org | H=617-268-1912
+r9: A=Boston Medical Center | B=Violence Intervention Advocacy Program (VIAP) | C=59481 | D=To support survivors of firearm violence. | E=850 Harrison Ave, Boston, MA 02118 | F=Elizabeth Dugan | G=Elizabeth.Dugan@bmc.org | H=617.414.4926
+
+### Sheet "Shannon Grant": 20 rows x 7 columns (Excel rows 1..20, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=Organization | B=Funding Amount | C=Notes | D=Address | E=Point of Contact | F=Email
+r2: A=YouthConnect | B=100000 | C=YouthConnect delivers a Social Intervention and prevention program,\noffering specialized ... | D=115 Warren St, Roxbury, MA 02119 | E=Kevan Barton | F=KBarton@bgcb.org
+r3: A=YOU Boston | B=100000 | C=YOU Boston offers a comprehensive, multi-pronged\napproach to serving court-involved and/o... | D=7 Palmer St #2, Roxbury, MA 02119 | E=Jonathan Makrez | F=jonathan.makrez@boston.gov
+r4: A=Boston Centers for Youth and Families | B=72800 | C=Boston Centers for Youth and Families' Girls Leadership Corps and the SOAR program provide... | D=1481 Tremont St, Roxbury, MA 02120 | E=Marta Rivera | F=marta.rivera@boston.gov
+r5: A=Boston Medical Center VIAP | B=100000 | C=Provides violence intervention outreach to direct victims of violence. Provide direct serv... | D=850 Harrison Ave, Boston, MA 02118 | E=Elizabeth Dugan | F=Elizabeth.Dugan@bmc.org | G=617.414.4926
+r6: A=My Life, My Choice | B=45000 | C=MLMC utilizes Shannon funds to work in collaboration with BPD’s Human Trafficking Unit to ... | D=209 Columbus Ave suite 301, Boston, MA 02116 | E=Kyle Mushkin, LICSW, MPH
+r7: A=Boston Public Health Commission | B=$53,853,64 | C=BPHC’s Village in Progress Youth Organizing Institute is a peer leadership program that ex... | D=1010 Massachusetts Ave, 6th Floor\nBoston, MA 02118 | E=Dr.Bisola Ojikutu | F=info@bphc.org
+r8: A=Mother's for Justice and Equality | B=40000 | C=MJE Participants obtain sustainable employment and become apart of the solution as they ar... | D=2201 Washington St, Boston, MA 02119 | E=Dominique Smith | F=dsmith@mothersforjusticeandequality.org | G=617-516-8086
+r9: A=Maverick Landing Community Services | B=40000 | C=Case Management for youth and families in East Boston. Neighborhood Resources, Safety Task... | D=31 Liverpool St, East Boston, MA 02128 | E=Rita Lara | F=Rita@MLCSBoston.org
+r10: A=Hyde Square Task Force | B=40000 | C=HSTF collaborates with community partners to engage youth in grades 8-12 through our Jóven... | D=30 Sunnyside St, Jamaica Plain, MA 02130 | E=Celina Miranda | F=Celina@hydesquare.org | G=1 (617) 524-8303 x 318
+r11: A=Project Right | B=40000 | C=Project Right Inc offers an outreach worker for the Grove Hall/Roxbury neighborhood provid... | D=320A Blue Hill Avenue, Boston, MA 02121 | E=Mike Kozu | F=mkozu@projectrightinc.org | G=617.541.5454.x102
+r12: A=Chica Project | B=30000 | C=Addresses the increasing trauma faced by Latinx and Black girls, we will be implementing a... | D=1266 Furnace Brook Pkwy, Quincy, MA 02169 | E=Lina M Canon
+r13: A=Suffolk County District Attorney's Office | B=44991.97 | C=The Juvenile Alternative Resolution provides individualized services to young people as an... | D=1 Bulfinch Pl, Boston, MA 02114 | E=True-See Allah
+r14: A=College Bound Dorchester | B=40000 | C=College Bound Dorchester’s Boston Uncornered model, utilizes trained, trauma informed ment... | D=222 Bowdoin St, Dorchester, MA 02122 | E=Inita Jones | F=Inita@uncorned.org
+r15: A=Freedom House | B=40000 | C=Freedom House will offer college classes for students and the community, serving up to120 ... | D=5 Crawford St, Dorchester, MA 02121 | E=Ji Kim Director of Operations
+r16: A=Roca Chelsea | Boston | B=39990 | C=Roca will utilize Shannon CSI grant funding to complete the intervention portion of our So... | D=101 Park St, Chelsea, MA 02150 | E=Carl Miranda | F=carl_miranda@rocainc.com
+r17: A=More Than Words | B=39998 | C=More Than Words is a social enterprise that empowers youth ages 16-24 who are court-involv... | D=242 E Berkeley St, Boston, MA 02118 | E=Kristen Carmichael | F=kcarmichael@mtw.org
+r18: A=Ella J. Baker House | B=36478 | C=Youth counselors with lived experience of street violence work with high risk and court in... | D=411 Washington St, Boston, MA 02124 | E=Eugene Rivers | F=e.f.rivers@gmail.com
+r19: A=Sportsmens Tennis Enrichment Center | B=40000 | C=Sportsmen’s Tennis and Enrichment Center’s Volley Against Violence (VAV), a partnership be... | D=950 Blue Hill Avenue, Dorchester Center, MA 02124 | E=Mary Long
+r20: A=Young Man With a Plan | B=40224 | C=Program provides coordinated in and out of school mentoring with highly qualified mentors;... | D=1178A River Street. Hyde Park, MA 02136 | E=Dr. Jaylyri Simpson | F=jaykyrimwap@gmsil.com
+
+### Sheet "Youth Development Fund": 56 rows x 8 columns (Excel rows 1..56, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=Organization | B=Program Funded | C=Funding Amount | D=Notes | E=Address | F=Point of Contact | G=Email | H=Phone Number
+r2: A=Action for Boston Community Development | B=WorkSMART | C=25000
+r3: A=All Dorchester Sports & Leadership | B=Sports and Enrichment Programming | C=20000 | E=1565 Dorchester Ave, Dorchester, MA 02122 | F=Candice Gartley, Executive Director | G=info@alldorchestersports.org | H=617 287-1601
+r4: A=Artists for Humanity | B=Youth Arts Enterprise | C=25000 | E=100 W 2nd St, Boston, MA 02127 | F=Susan Rodgerson, Founding Executive/Artistic Director | G=info@afhboston.org | H=(617) 268-7620
+r5: A=Beat The Odds | B=Beat The Odds | C=10000 | E=51 Dewey St, Dorchester, MA 02125 | F=Camilla Rojas Pagan, Executive Director; Giovanno Lopez, Director of Programming | G=giolopez@btoboston.org | H=857-800-2286
+r6: A=Big Brothers Big Sisters of Eastern MA | B=Post-Secondary Support Program | C=20000 | E=184 High St Ste 3, Boston, MA 02110 | F=Aka Denjongpa, Dir. Comm Engagement | G=adenjongpa@emassbigs.org | H=617-543-9090
+r7: A=Boston Asian Youth Essential Services | B=Youth Explore & Achieve | C=10000 | E=199 Harrison Ave, Boston, MA 02111 | F=Jane Leung, Exec. Director | G=jane@bostonasianyes.org | H=6174824243
+r8: A=Boston Debate League | B=After-School Debate | C=10000 | E=1542 Tremont St, Boston, MA 02120 | F=Kim Willingham, Exec. Director | G=kwillingham@bostondebate.org | H=857-246-8111
+r9: A=Boston Project Ministries | B=Mental Health Ambassadors | C=15000 | E=15 Elmhurst St, Dorchester, MA 02124 | F=Paul Malkemes, Exec. Director | G=paul@tbpm.org | H=(617) 929-0925
+r10: A=Boys and Girls Clubs of Boston, Inc | B=YouthConnect | C=30000 | E=115 Warren St, Roxbury, MA 02119 | F=Kevan Barton, Exec. Director | G=kbarton@bgcb.org
+r11: A=Boys and Girls Clubs of Dorchester, Inc | B=S.A.V.E. (Strategies Against Violence Everywhere) | C=25000 | E=1135 Dorchester Ave, Dorchester, MA 02125 | G=info@bgcdorchester.org | H=(617) 288-7120
+r12: A=Breaktime United, Inc. | B=The Double Impact Initiative | C=20000 | E=170 Portland Street, Boston, MA 02114 | F=Connor Schoen, Exec. Director | G=Connor@breaktime.us | H=508-319-1679
+r13: A=Bridge Over Troubled Waters | B=Post-Secondary Support Program | C=25000 | E=47 West St, Boston, MA 02111 | F=Elisabeth Jackson, President & CEO | G=bridge@bridgeotw.org | H=617-423-9575
+r14: A=Bryce's Journey, Inc | B=Preventing Bullying through Social Skills Classes for Boston Children with ASD and ADHD | C=20000 | E=99 Fairmount Ave, Boston, MA 02136 | F=Michelle R. Jenkins, Founder & CEO | G=brycesjourney@outlook.com
+r15: A=Business United in Investing Leading and Development (BUILD Boston) | B=BUILD Boston's Youth Entrepreneuship Program | C=25000 | E=745 Atlantic Ave, Boston, MA 02111 | F=Betsy Neptune, Regional Exec. Director; Lenworth Williamson, Progrma Dir. | G=bneptune@build.org; lwilliamson@build.org | H=(617) 315-8231
+r16: A=Cape Verdean Association of Boston | B=Cabral Leadership & Innovation Center - Start Up Joven | C=25000 | E=242 Bowdoin Street, Dorchester, MA 02122 | F=Paulo A. De Barros, President | G=paulo.debarros@cvaboston.org; info@cvaboston.org | H=(617) 506-8150
+r17: A=Casa Myrna Vazquez, Inc | B=Teen Peer Leader Program | C=25000 | E=451 Blue Hill Ave, Boston, MA 02121 | F=Stephanie Brown, Exec. Director; Cesia Sanchez, Dir. of Housing Programs | G=sbrown@casamyrna.org; csanchez@casamyrna.org; infor@casamyrna.org | H=617-521-0100
+r18: A=Catholic Charitable Bureau of the Archdiocese of Boston Inc. | B=Teen Center at St. Peter's | C=25000 | E=311 Bowdoin St., Dorchester MA 02122 | F=Father Currie, Pastor | G=newdorchestercatholic@gmail.com | H=617-265-1132
+r19: A=Codman Square Health Center | B=Codman Square Youth Violence Prevention | C=30000 | E=637 Washington Street Dorchester, MA 02124 | H=617-822-8721
+r20: A=EVkids, Inc. | B=Inspiring Connections: Tutoring | C=25000 | E=218 Adams St. #220502 Dorchester, Massachusetts 02122 | F=Eric Thompson, Exec. Director | G=ericthompson@evkids.org | H=(617) 297-2239
+r21: A=Friends of the Children-Boston | B=Friends-Boston Enhanced Mental/Physical Health and Professional Mentoring Interventions | C=15000 | E=184 Dudley Street suite 100, Roxbury, MA | F=Yi-Chin Chen, Exec. Dirctor | G=info@friendsboston.org | H=617.983.3682
+r22: A=Future Chefs | B=FC Delivers | C=25000 | E=305 Blue Hill Avenue, Boston, MA 02121 | F=Michelle Callahan, Communications Manager | G=michelle@futurechefs.net | H=617.451.3883
+r23: A=Hyde Square Task Force | B=Jovens en Accion/Youth in Action | C=30000 | E=30 Sunnyside Street, Jamaica Plain, MA 02130 | F=Barbara Civill Montoya, Director of Devolopment & Communications | G=Barbara@hydesquare.org | H=Extension: 327
+r24: A=Inquilinos Boricus en Accion | B=Youth Development Program | C=30000 | E=405 Shawmut Ave., Boston, MA 02118 | F=Pedro Cruz | G=Pedro@ibaboston.org | H=(617) 927-1707
+r25: A=Justice Resource Institute | B=STRIVE Boston Future Leaders Program | C=25000 | E=651 Washington St, Boston, MA 02124 | F=Ed Powell, Exec. Director | G=epowell@jri.org | H=617-825-1800
+r26: A=LEAP Self-Defense | B=LEAP (lifetime Empowerment and Awareness Program) | C=25000 | E=197A Centre St, Boston, MA 02119 | F=Shalaya West, Program Director | G=shalaya@girlsleap.org | H=16175144285
+r27: A=Lena Park Development Corp. | C=10000 | E=150 American Legion Hwy, Dorchester, MA 02124 | H=16175338133
+r28: A=Level Ground MMA | B=Level Ground Student Trainer Program for Athletic, Academic, and Career Excellence | C=25000 | E=1490 Dorchester Ave, Dorchester, MA 02122 | F=Alexandra Fuller, Exec. Director | G=ali@levelgroundmma.org | H=16175143753
+r29: A=Madison Park Development Corp. | B=Soheil Turner Youth Leadership Institute-School Year Youth Employment Programs | C=15000 | E=184 Dudley St #102, Boston, MA 02119 | F=Leslie Reid, Chief Executive Officer | G=lreid@madison-park.org | H=16175413900
+r30: A=Maverick Landing Community Services | B=Maverivk Makers PRO | C=20000 | E=31 Liverpool St, East Boston, MA 02128 | F=Rita Lara,  Leadership and Operations Manager | G=Rita@MCLSboston.org | H=(617) 569-5240
+r31: A=MissionSafe | B=Safe City Dorchester at MissionSafe | C=25000 | E=18 John Eliot Sq, Boston, MA 02119 | F=Nikki Flionis, Exec. Director | G=Nikki.flionis@missionsafe.org | H=16174270377
+r32: A=More than Words | B=Boston Social Enterprise Youth Development Program | C=25000 | E=242 E Berkeley St, Boston, MA 02118 | F=Jodie Rosenbaum, | G=jodi@mtwyouth.org | H=781-788-0035
+r33: A=Mothers for Justice and Equality, Inc | B=Second Chance Youth Program | C=20000 | E=2201 Washington St, Boston, MA 02119 | F=Monalisa Smith | G=msmith@mothersforjusticeandequality.org | H=617-516-8258
+r34: A=My Brother's Keeper 617 | B=MBK617 | C=15000 | E=15 Christopher St, Boston, MA 02122 | G=info@mbk617.org
+r35: A=Piers Park Sailing Center | B=Inclusive Youth Development Program | C=15000 | E=95 Marginal St, Boston, MA 02128 | F=Alex Defronzo | G=adefronzo@piersparksailing.org | H=16175616677
+r36: A=Project Right, Inc | B=Grove Hall Youth Outreach Connection | C=30000 | E=320A Blue Hill Avenue, Boston, MA 02121 | F=Mike Kozu | G=mkozu@projectrightinc.org | H=617.541.5454, x102
+r37: A=Roxbury Youthworks, Inc | B=Being United in Leading our Destiny (BUILD) | C=25000 | E=841 Parker St, Boston, MA 02120 | F=Mia Alvarado | G=malvarado@roxburyyouthworks.org | H=16174278095
+r38: A=Soccer Without Borders | B=Coaching Boys Into Men | C=15000 | E=282 Meridian St, Boston, MA 02128 | F=Bruno Contreas | H=18572640571
+r39: A=Socieded Latina, Inc | B=Youth Leadership Program | C=30000 | E=1530 Tremont St, Roxbury, MA 02120 | F=Alexandra Oliver-Dávila | H=16174424299
+r40: A=Sportsmen's Tennis & Enrichment Center | B=The Learning Center at Sportmen's | C=30000 | E=950 Blue Hill Avenue, Dorchester Center, MA 02124 | F=Mary Long, Director of Special Events and Community Engagement | H=16172889092
+r41: A=Street Litigators | B=Street Litigators | C=25000 | E=90 Rosseter St, Boston, MA 02121 | F=Aaron Bray | G=streetlitigators@gmail.com
+r42: A=Summer Search | B=FY22 Summer Search Boston Youth Development Program | C=20000 | E=3840 Washington St, Boston, MA 02130 | F=Hermese Velasquez, Exec. Director | G=HVelasquez@summersearch.org | H=16175249911
+r43: A=TEAM New Englad Youth Academy | B=TEAM New England Youth Academy | C=20000 | E=Utilizes Lena Park Development Corp Space | F=Greg Hill | G=ghilltne@gmail.com
+r44: A=Team Spartans | B=Team Spartans | C=5000
+r45: A=The Center for Teen Empowerment | B=Teen Empowerment Boston | C=25000 | E=384 Warren Street\nRoxbury, MA 02119 | F=Abrigal Forrester, Exec. Director | G=abrigal@teenempowerment.org | H=617-470-5951
+r46: A=The City School | B=Pathways to Change | C=20000 | E=614 Columbia Road, Dorchester,  MA 02125 | F=Amatullah Mervin, Executive Director | H=617-822-3075
+r47: A=The Clubhouse Network, Inc | B=The Flagship Clubhouse: Where Technology Meets Imagination | C=30000 | E=115 Warren Street\nRoxbury, MA 02119 | F=Gail Breslow, Executive Director | G=gbreslow@theclubhousenetwork.org | H=(617) 427-6050
+r48: A=The Food Project | B=The Food Project: Empowering Youth, Growing Companies | C=25000 | E=11 Brook Ave, Roxbury, MA 02119 | F=Yasser N. Aponte, Program Manager | G=yaponte@thefoodproject.org | H=617-704-2003
+r49: A=The3PointFoundation, Inc | B=Anti-violence Prevention for Boston's Midde Schoolers | C=20000 | E=1270 Soldiers Field Rd, Boston, MA 02135 | H=(617) 302-9880
+r50: A=Thompson Island Outward Bound Education Center | B=Thompson Island Connections: Fields Science and Social-Emotional Learning for BPS Youth | C=15000 | E=21 Drydock Ave, Boston, MA 02210 | F=Beth MacNeill, Chief Development and Communications Officer | H=(617) 328-3900
+r51: A=Uphams Corner Community Center DBA Bird Street Community Center | B=Bird Street Youth Development | C=15000 | E=500 Columbia Rd, Dorchester, MA 02125 | F=Kevin O’Rourke, Executive Director | G=korourke@birdstreet.org | H=(617) 282-6110
+r52: A=We Are Better Together: Warren Daniel Hairston Project | B=WAB2G Youth Empowerment Group | C=25000 | E=91 Thornton St., Boston, MA 02119 | F=Ruth Rollins, Founder & Exec. Director | G=ruth@wab2g.org | H=617-818-1477
+r53: A=YardTime Entertainment | B=YTE Mentorship Program | C=10000 | E=292 Newbury Street, Boston, MA 02115 | F=Joseph Bennett, Exec. Dir | G=josephbennett@yardtimeent.org
+r54: A=YMCA of Greater Boston | B=YMCA of Greater Boston Teen Programs and Teen Centers | C=25000 | E=316 Huntington Ave, Boston, MA 02115 | F=James Morton, President | G=Jamesmorton@ymcaboston.org | H=(617) 927-8060
+r55: A=Youth Guidance | B=Becoming A Man (BAM) Boston | C=25000 | E=50 Milk St, Boston, MA 02109 (Brighton HS, Burke HS, Charlestown HS, Dearborn STEM Academy... | F=Shawn Brown, Exec. Director | G=BostonInfo@youth-guidance.org | H=617-514-7294
+r56: C=50000
+
+### Sheet "Data Dictionary": 18 rows x 2 columns (Excel rows 1..18, columns A..B)
+merged cells: A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=Column Information
+r2: A=Tab/Column Name | B=Definition
+r3: A=Tab: Grant Descriptions | B=This tab describes each grant, the anchoring department/cabinet, and how much funding is a...
+r4: A=Tab: VIP/NTT Grants | B=This tab shows the community based onganizations that have been funded via the Boston Publ...
+r5: A=Tab: Shannon Grant | B=This tab shows the community based onganizations that have been funded via the Boston Poli...
+r6: A=Tab: SSYI Grant | B=This tab shows the community based onganizations that have been funded via the Boston Poli...
+r7: A=Tab: Youth Development Fund | B=This tab shows the community based onganizations that have been funded via the Human Servi...
+r8: (blank)
+r9: (blank)
+r10: A=Column: Funding Oversight | B=The entity that is providing the funding.
+r11: A=Column: Organization | B=The organization that is receiving the funding.
+r12: A=Column: Program Funded | B=The specific program (if applicable) within the organization that was funded.
+r13: A=Column: Funding Amount | B=The amount of funding that was allocated.
+r14: A=Column: Notes | B=A description of the funded program/organization.
+r15: A=Column: Address | B=Address of the funded program/organization.
+r16: A=Column: Point of Contact | B=Name of the key person from the funded program/organization.
+r17: A=Column: Email | B=Email of the key person from the funded program/organization.
+r18: A=Column: Phone Number | B=Phone number of the key person from the funded program/organization.

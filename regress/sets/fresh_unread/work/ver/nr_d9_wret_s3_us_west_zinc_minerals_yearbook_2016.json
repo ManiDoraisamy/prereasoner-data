@@ -1,0 +1,35 @@
+{
+ "id": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016",
+ "answers": [
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T6', header=None)\n# Destinations are from row 7 to row 23 (Excel rows 8 to 24)\n# Column 0 is Country, Column 6 is 2016 Quantity\ndata = df.iloc[7:24, [0, 6]].copy()\ndata.columns = ['country', 'qty_2016']\ndata['qty_2016'] = pd.to_numeric(data['qty_2016'].replace('--', 0), errors='coerce')\nresult = int((data['qty_2016'] >= 30000).sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#2",
+   "answer": "77960",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T7', header=None)\n# Compounds are in rows 7 to 12 (Excel rows 8 to 13)\n# Column 0: Compound, Column 6: 2016 Quantity, Column 8: 2016 Value\ndata = df.iloc[7:13, [0, 6, 8]].copy()\ndata.columns = ['compound', 'qty_2016', 'val_2016']\ndata['qty_2016'] = pd.to_numeric(data['qty_2016'], errors='coerce')\ndata['val_2016'] = pd.to_numeric(data['val_2016'], errors='coerce')\nresult = int(data.loc[data['qty_2016'] > 1000, 'val_2016'].sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#3",
+   "answer": "99.072",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T1', header=None)\n# Row 30 (Excel row 31) has North American price\n# Columns: D=3 (2012), F=5 (2013), H=7 (2014), J=9 (2015), L=11 (2016)\nprices = df.iloc[30, [3, 5, 7, 9, 11]].astype(float)\nresult = float(prices.mean())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#4",
+   "answer": "65090",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T5', header=None)\n# Industry uses in rows 8 to 11 (Excel rows 9 to 12)\n# Column 0 is Industry use, Column 14 is Total\ndata = df.iloc[8:12, [0, 14]].copy()\ndata.columns = ['industry', 'total']\ndata['total'] = pd.to_numeric(data['total'], errors='coerce')\nresult = int(data.loc[data['industry'] != 'Galvanizing', 'total'].sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#5",
+   "answer": "[\"China\", \"Peru\", \"Australia\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T9', header=None)\n# Countries are in rows 6 to 55 (Excel rows 7 to 56)\n# Column 0: Country, Column 10: 2016p\ndata = df.iloc[6:56, [0, 10]].copy()\ndata.columns = ['country', 'prod_2016']\ndata['prod_2016'] = pd.to_numeric(data['prod_2016'].replace('--', 0), errors='coerce')\ntop3 = data.sort_values(by='prod_2016', ascending=False).head(3)\nresult = top3['country'].tolist()"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016#6",
+   "answer": "Teck Alaska Inc.",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx', sheet_name='T3', header=None)\n# Row 4 (Excel row 5) is Rank 1 mine, Column 6 is Operator\nresult = str(df.iloc[4, 6])"
+  }
+ ]
+}

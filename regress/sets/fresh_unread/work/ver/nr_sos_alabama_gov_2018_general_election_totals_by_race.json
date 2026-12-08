@@ -1,0 +1,35 @@
+{
+ "id": "nr_sos_alabama_gov_2018_general_election_totals_by_race",
+ "answers": [
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_race#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race')\ndf = df[df['County'].notna() & (df['County'] != 'TOTALS')]\ndf['Total Ballots Cast'] = pd.to_numeric(df['Total Ballots Cast'])\nresult = int((df['Total Ballots Cast'] > 50000).sum())"
+  },
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_race#2",
+   "answer": "157.24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race')\ndf = df[df['County'].notna() & (df['County'] != 'TOTALS')]\ndf['Total Hispanic'] = pd.to_numeric(df['Total Hispanic'])\nresult = round(float(df['Total Hispanic'].mean()), 2)"
+  },
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_race#5",
+   "answer": "[\"MADISON\", \"JEFFERSON\", \"MOBILE\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race')\ndf = df[df['County'].notna() & (df['County'] != 'TOTALS')]\ndf['Total Asian'] = pd.to_numeric(df['Total Asian'])\ntop3 = df.sort_values(by='Total Asian', ascending=False).head(3)\nresult = top3['County'].tolist()"
+  },
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_race#6",
+   "answer": "BALDWIN",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race')\ndf = df[df['County'].isin(['BALDWIN', 'MONTGOMERY'])]\ndf['Total Ballots Cast'] = pd.to_numeric(df['Total Ballots Cast'])\nresult = str(df.sort_values(by='Total Ballots Cast', ascending=False).iloc[0]['County'])"
+  },
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_race#3",
+   "answer": "184335",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race', header=None)\n\nheader_row_idx = None\nfor i, row in df.iterrows():\n    row_str = ' '.join(row.dropna().astype(str).str.lower())\n    if 'county' in row_str and 'black' in row_str:\n        header_row_idx = i\n        break\n\nheaders = df.iloc[header_row_idx].astype(str).str.strip().str.replace(r'\\s+', ' ', regex=True).tolist()\ncounty_col = [i for i, h in enumerate(headers) if 'county' in h.lower()][0]\ntotal_col = [i for i, h in enumerate(headers) if 'ballot' in h.lower()][0]\nblack_col = [i for i, h in enumerate(headers) if 'black' in h.lower()][0]\n\ndata = df.iloc[header_row_idx + 1:].copy()\ndata = data[data[county_col].notna()]\ndata = data[~data[county_col].astype(str).str.upper().str.startswith('TOTAL')]\n\ndata[total_col] = pd.to_numeric(data[total_col], errors='coerce')\ndata[black_col] = pd.to_numeric(data[black_col], errors='coerce')\n\nresult = int(data[data[total_col] > 100000][black_col].sum())"
+  },
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_race#4",
+   "answer": "16310",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx', sheet_name='Race', header=None)\n\nheader_row_idx = None\nfor i, row in df.iterrows():\n    row_str = ' '.join(row.dropna().astype(str).str.lower())\n    if 'county' in row_str and 'black' in row_str:\n        header_row_idx = i\n        break\n\nheaders = df.iloc[header_row_idx].astype(str).str.strip().str.replace(r'\\s+', ' ', regex=True).tolist()\ncounty_col = [i for i, h in enumerate(headers) if 'county' in h.lower()][0]\ntotal_col = [i for i, h in enumerate(headers) if 'ballot' in h.lower()][0]\nblack_col = [i for i, h in enumerate(headers) if 'black' in h.lower()][0]\n\ndata = df.iloc[header_row_idx + 1:].copy()\ndata = data[data[county_col].notna()]\ndata = data[~data[county_col].astype(str).str.upper().str.startswith('TOTAL')]\n\ndata[total_col] = pd.to_numeric(data[total_col], errors='coerce')\ndata[black_col] = pd.to_numeric(data[black_col], errors='coerce')\n\nresult = int(data[data[total_col] < 5000][black_col].sum())"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail",
+ "answers": [
+  {
+   "id": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#1",
+   "answer": "82",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\nresult = int((df['REPORTING_YEAR_TYPE'] == 'Financial Year').sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#2",
+   "answer": "7819.85",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\ncol = pd.to_numeric(df['WS_EXPORTED_ERR_VOL_AF'], errors='coerce')\nresult = float(col[col > 0].sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#3",
+   "answer": "60.72",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\nscores = pd.to_numeric(df['WATER_AUDIT_VALIDITY_SCORE'], errors='coerce')\nresult = round(float(scores.mean()), 2)"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#4",
+   "answer": "22062",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\nconn = pd.to_numeric(df['SD_NUM_SERVICE_CONN'], errors='coerce')\nresult = round(float(conn.mean()))"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#5",
+   "answer": "Calendar Year",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\ncounts = df['REPORTING_YEAR_TYPE'].value_counts()\nresult = 'Calendar Year' if counts.get('Calendar Year', 0) > counts.get('Financial Year', 0) else 'Financial Year'"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\nili = pd.to_numeric(df['PI_INFRASTRUCT_LEAKAGE_INDEX'], errors='coerce')\nresult = 'yes' if (ili > 40).any() else 'no'"
+  }
+ ]
+}

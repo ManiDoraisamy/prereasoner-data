@@ -1,0 +1,87 @@
+FILE nr_data_montgomerycou_employee_salaries_2020.csv (CSV). pandas.read_csv gives 9958 data rows x 8 columns.
+Columns and pandas dtypes: Department (str); Department Name (str); Division (str); Gender (str); Base Salary (float64); 2020 Overtime Pay (float64); 2020 Longevity Pay (float64); Grade (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Department | B=Department Name | C=Division | D=Gender | E=Base Salary | F=2020 Overtime Pay | G=2020 Longevity Pay | H=Grade
+r2: A=ABS | B=Alcohol Beverage Services | C=Wholesale Administration | D=F | E=78902 | F=199.17 | G=0 | H=18
+r3: A=ABS | B=Alcohol Beverage Services | C=Administrative Services | D=F | E=35926 | F=0 | G=4038.91 | H=16
+r4: A=ABS | B=Alcohol Beverage Services | C=Administration | D=M | E=167345 | F=0 | G=0 | H=M2
+r5: A=ABS | B=Alcohol Beverage Services | C=Wholesale Operations | D=F | E=90848 | F=0 | G=5717.68 | H=21
+r6: A=ABS | B=Alcohol Beverage Services | C=Administration | D=F | E=78902 | F=205.16 | G=2460.24 | H=18
+r7: A=ABS | B=Alcohol Beverage Services | C=Marketing | D=F | E=109761 | F=0 | G=0 | H=25
+r8: A=ABS | B=Alcohol Beverage Services | C=Beer Delivery Operations | D=M | E=68575 | F=6605.54 | G=0 | H=15
+r9: A=ABS | B=Alcohol Beverage Services | C=Liquor and Wine Delivery Operations | D=M | E=50604.28 | F=804.88 | G=0 | H=10
+r10: A=ABS | B=Alcohol Beverage Services | C=Beer Delivery Operations | D=M | E=50865.5 | F=4140.43 | G=0 | H=10
+r11: A=ABS | B=Alcohol Beverage Services | C=Liquor and Wine Delivery Operations | D=M | E=49359.65 | F=4084.43 | G=0 | H=10
+r12: A=ABS | B=Alcohol Beverage Services | C=Licensure, Regulation and Education | D=M | E=90848 | F=0 | G=0 | H=21
+r13: A=ABS | B=Alcohol Beverage Services | C=Liquor and Wine Delivery Operations | D=M | E=63424.48 | F=0 | G=0 | H=15
+r14: A=ABS | B=Alcohol Beverage Services | C=Potomac | D=M | E=80050.85 | F=193.32 | G=0 | H=21
+r15: A=ABS | B=Alcohol Beverage Services | C=Burtonsville | D=M | E=43827.02 | F=0 | G=0 | H=12
+r16: A=ABS | B=Alcohol Beverage Services | C=Liquor and WIne Loading | D=M | E=75290 | F=15146.04 | G=0 | H=17
+r17: A=ABS | B=Alcohol Beverage Services | C=Wheaton | D=M | E=65464 | F=622.26 | G=4140.72 | H=14
+r18: A=ABS | B=Alcohol Beverage Services | C=Cloverly | D=M | E=90848 | F=0 | G=0 | H=21
+r19: A=ABS | B=Alcohol Beverage Services | C=Beer Delivery Operations | D=M | E=54407 | F=4223.06 | G=1570.07 | H=10
+r20: A=ABS | B=Alcohol Beverage Services | C=Westwood | D=M | E=77336.55 | F=1519.7 | G=0 | H=21
+r21: A=ABS | B=Alcohol Beverage Services | C=Cabin John | D=M | E=90848 | F=0 | G=0 | H=21
+r22: A=ABS | B=Alcohol Beverage Services | C=Kensington | D=M | E=83028.74 | F=702.38 | G=0 | H=21
+r23: A=ABS | B=Alcohol Beverage Services | C=Retail Administration | D=M | E=59660 | F=547.76 | G=3773.52 | H=12
+r24: A=ABS | B=Alcohol Beverage Services | C=Beer Warehouse Operations | D=M | E=62488 | F=119.54 | G=0 | H=13
+r25: A=ABS | B=Alcohol Beverage Services | C=Beer Delivery Operations | D=M | E=49596.86 | F=1983.49 | G=0 | H=10
+r26: A=ABS | B=Alcohol Beverage Services | C=Liquor and WIne Loading | D=M | E=51706.08 | F=3786.01 | G=0 | H=12
+r27: A=ABS | B=Alcohol Beverage Services | C=Walnut Hill | D=M | E=72769.06 | F=294.6 | G=0 | H=18
+r28: A=ABS | B=Alcohol Beverage Services | C=Leisure World | D=F | E=61265.18 | F=29.61 | G=0 | H=18
+r29: A=ABS | B=Alcohol Beverage Services | C=Liquor and Wine Delivery Operations | D=M | E=47687.17 | F=2709.69 | G=0 | H=10
+r30: A=ABS | B=Alcohol Beverage Services | C=Liquor and WIne Loading | D=M | E=55154.39 | F=2165.37 | G=0 | H=12
+r31: A=ABS | B=Alcohol Beverage Services | C=Beer Loading | D=M | E=51706.08 | F=5785.54 | G=0 | H=12
+r32: A=ABS | B=Alcohol Beverage Services | C=Licensure, Regulation and Education | D=M | E=90848 | F=4225.84 | G=0 | H=21
+r33: A=ABS | B=Alcohol Beverage Services | C=Beer Delivery Operations | D=M | E=54407 | F=984.33 | G=3440.6 | H=10
+r34: A=ABS | B=Alcohol Beverage Services | C=Burtonsville | D=F | E=78902 | F=1757.16 | G=0 | H=18
+r35: A=ABS | B=Alcohol Beverage Services | C=Special Order Liquor and Wine Warehouse Operations | D=M | E=59660 | F=3720.41 | G=1859.76 | H=12
+... sampled rows:
+r2337: A=DOT | B=Department of Transportation | C=Transit Gaithersburg Ride On | D=M | E=57776.16 | F=5892.44 | G=0 | H=15
+r2555: A=DOT | B=Department of Transportation | C=Transit Gaithersburg Ride On | D=M | E=53399.48 | F=12216.33 | G=0 | H=15
+r2695: A=DOT | B=Department of Transportation | C=Transit Gaithersburg Ride On | D=M | E=49848.99 | F=413.86 | G=0 | H=15
+r2888: A=DOT | B=Department of Transportation | C=Transit Silver Spring Ride On | D=F | E=68553.64 | F=98.88 | G=0 | H=16
+r2896: A=DOT | B=Department of Transportation | C=Transit Gaithersburg Ride On | D=M | E=46533.74 | F=1031.61 | G=0 | H=15
+r2985: A=DOT | B=Department of Transportation | C=Highway Services | D=M | E=67888.73 | F=3500.63 | G=0 | H=18
+r3406: A=DPS | B=Department of Permitting Services | C=Commercial Bldg/LS/Access/FPS | D=F | E=120000 | F=0 | G=0 | H=M3
+r3416: A=DPS | B=Department of Permitting Services | C=Customer Support | D=M | E=61744.73 | F=0 | G=0 | H=17
+r3686: A=FIN | B=Department of Finance | C=Accounts Receivable | D=F | E=70767.84 | F=0 | G=0 | H=16
+r3782: A=FRS | B=Fire and Rescue Services | C=Station 14 | D=M | E=81966 | F=34193.83 | G=0 | H=F2
+r4370: A=FRS | B=Fire and Rescue Services | C=Station 14 | D=M | E=94668 | F=47225.47 | G=3442.23 | H=F4
+r4937: A=FRS | B=Fire and Rescue Services | C=Station 22 | D=M | E=54238 | F=2151.28 | G=0 | H=F2
+r5264: A=HHS | B=Department of Health and Human Services | C=Chief Operating Officer Division | D=F | E=71852 | F=0 | G=4544.64 | H=16
+r5396: A=HHS | B=Department of Health and Human Services | C=Aging & Disability Services Division | D=F | E=109761 | F=0 | G=0 | H=25
+r5408: A=HHS | B=Department of Health and Human Services | C=Children Youth and Family Services Division | D=M | E=77253.18 | F=0 | G=0 | H=23
+r5801: A=HHS | B=Department of Health and Human Services | C=Services to End and Prevent Homelessness Division | D=F | E=95236 | F=0 | G=2967.84 | H=22
+r6149: A=HHS | B=Department of Health and Human Services | C=School Health Services | D=F | E=104680 | F=0 | G=0 | H=24
+r6601: A=HHS | B=Department of Health and Human Services | C=School Health Services | D=F | E=38009.99 | F=0 | G=0 | H=15
+r6631: A=HHS | B=Department of Health and Human Services | C=Child Welfare Services | D=M | E=64746.78 | F=0 | G=0 | H=23
+r7372: A=OAS | B=Office of Animal Services | C=Animal Services Division | D=F | E=59369.93 | F=1797.96 | G=0 | H=16
+r7756: A=POL | B=Department of Police | C=PSB 3rd District Patrol | D=M | E=93706 | F=325.78 | G=6931.17 | H=P4
+r8176: A=POL | B=Department of Police | C=PSB Duty Commander | D=M | E=157377.2 | F=0 | G=0 | H=A3
+r8745: A=POL | B=Department of Police | C=ISB Criminal Investigations Division Crime Laboratory Section | D=F | E=76850.92 | F=734.35 | G=0 | H=25
+r8772: A=POL | B=Department of Police | C=PSB 6th District Patrol | D=M | E=76227 | F=10499.82 | G=0 | H=P4
+r8908: A=POL | B=Department of Police | C=PSB 4th District Patrol | D=F | E=66424 | F=8221.27 | G=0 | H=P4
+r8971: A=POL | B=Department of Police | C=PSB 6th District Patrol | D=M | E=71157 | F=1489.58 | G=0 | H=P4
+r9205: A=POL | B=Department of Police | C=MSB Training and Education Division | D=F | E=54339 | F=0 | G=0 | H=P1
+r9288: A=POL | B=Department of Police | C=FSB Traffic Division School Safety Section | D=F | E=18380.18 | F=0 | G=0 | H=10
+r9314: A=POL | B=Department of Police | C=PSB 4th District Patrol | D=M | E=59053 | F=1841.05 | G=0 | H=P3
+r9758: A=SHF | B=Sheriff's Office | C=Evictions | D=M | E=85241 | F=972.32 | G=0 | H=G4
+... last rows:
+r9952: A=ZAH | B=Office of Zoning and Administrative Hearings | C=Director | D=F | E=179242 | F=0 | G=0 | H=0
+r9953: A=ZAH | B=Office of Zoning and Administrative Hearings | C=Office of Zoning and Administrative Hearings | D=F | E=67034.05 | F=0 | G=0 | H=18
+r9954: A=ZAH | B=Office of Zoning and Administrative Hearings | C=Zoning and Administrative Hearings | D=M | E=140000 | F=0 | G=0 | H=35
+r9955: A=DOT | B=Department of Transportation | C=Transit Nicholson Ride On | D=M | E=53239.28 | F=0 | G=0 | H=15
+r9956: A=DOT | B=Department of Transportation | C=Transit Nicholson Ride On | D=M | E=48162.8 | F=0 | G=0 | H=15
+r9957: A=DOT | B=Department of Transportation | C=Transit Nicholson Ride On | D=M | E=41971 | F=0 | G=0 | H=15
+r9958: A=DOT | B=Department of Transportation | C=Transit Nicholson Ride On | D=M | E=41971 | F=0 | G=0 | H=15
+r9959: A=DOT | B=Department of Transportation | C=Transit Nicholson Ride On | D=F | E=41971 | F=0 | G=0 | H=15
+... column profiles (data rows below Excel row 1):
+  A [Department]: {"non_empty": 9958, "distinct": 40, "top_values": {"POL": 1940, "HHS": 1734, "FRS": 1358, "DOT": 1323, "COR": 525, "ABS": 438}}
+  B [Department Name]: {"non_empty": 9958, "distinct": 40, "top_values": {"Department of Police": 1940, "Department of Health and Human Services": 1734, "Fire and Rescue Services": 1358, "Department of Transportation": 1323, "Correction and Rehabilitation": 525, "Alcohol Beverage Services": 438}}
+  C [Division]: {"non_empty": 9958, "distinct": 605, "top_values": {"School Health Services": 361, "Transit Gaithersburg Ride On": 343, "Transit Silver Spring Ride On": 299, "Office of Eligibility and Support Services": 243, "Highway Services": 228, "Behavioral Health and Crisis Services Division": 220}}
+  D [Gender]: {"non_empty": 9958, "distinct": 2, "value_counts": {"M": 5867, "F": 4091}}
+  E [Base Salary]: {"non_empty": 9958, "numeric": 9958, "min": "11147.24", "max": "280000", "sum": "784406239.1", "distinct": 3233, "top_values": {"93706": 367, "104680": 223, "109761": 214, "90848": 192, "99852": 186, "71852": 173}}
+  F [2020 Overtime Pay]: {"non_empty": 9958, "numeric": 9958, "min": "0", "max": "141998.22", "sum": "51603980.38", "distinct": 5650, "top_values": {"0": 4186, "86.94": 17, "403.6": 7, "1192.68": 5, "361.95": 5, "614.22": 5}}
+  G [2020 Longevity Pay]: {"non_empty": 9958, "numeric": 9958, "min": "0", "max": "12471.84", "sum": "9196932.56", "distinct": 677, "top_values": {"0": 7779, "6931.17": 193, "3406.05": 111, "8004.96": 77, "4544.64": 57, "2138.4": 55}}
+  H [Grade]: {"non_empty": 9958, "distinct": 73, "top_values": {"15": 1125, "P4": 758, "24": 578, "21": 531, "23": 478, "16": 455}}

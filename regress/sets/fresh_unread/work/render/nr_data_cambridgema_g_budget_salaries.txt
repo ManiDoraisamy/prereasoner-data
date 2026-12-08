@@ -1,0 +1,86 @@
+FILE nr_data_cambridgema_g_budget_salaries.csv (CSV). pandas.read_csv gives 30478 data rows x 7 columns.
+Columns and pandas dtypes: Fiscal Year (int64); Service (str); Department (str); Division (str); Position Number (str); Job Title (str); Total Salary (int64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Fiscal Year | B=Service | C=Department | D=Division | E=Position Number | F=Job Title | G=Total Salary
+r2: A=2017 | B=Public Safety | C=Police | D=Patrol | E=P465-081 | F=Police Officer | G=74558
+r3: A=2017 | B=General Government | C=City Clerk | D=Administration | E=C107-709 | F=Principal Clerk | G=48788
+r4: A=2017 | B=Public Safety | C=Animal Commission | D=Administration | E=M137-701 | F=Dir/Animal Commission | G=92359
+r5: A=2017 | B=Public Safety | C=Animal Commission | D=Administration | E=A209-702 | F=Animal Control Officer | G=60197
+r6: A=2017 | B=Public Safety | C=Animal Commission | D=Administration | E=A209-701 | F=Animal Control Officer | G=60197
+r7: A=2017 | B=Community Maintenance and Development | C=Cable Television | D=22-CityView & CCTV | E=M387-701 | F=Master Control Operator | G=55968
+r8: A=2017 | B=Community Maintenance and Development | C=Cable Television | D=22-CityView & CCTV | E=M381-701 | F=Associate Producer | G=67929
+r9: A=2017 | B=Community Maintenance and Development | C=Cable Television | D=22-CityView & CCTV | E=M060-701 | F=Videotape Editor | G=58838
+r10: A=2017 | B=Community Maintenance and Development | C=Cable Television | D=22-CityView & CCTV | E=M033-701 | F=Director/Cable Television | G=94281
+r11: A=2017 | B=Community Maintenance and Development | C=Cable Television | D=22-CityView & CCTV | E=C086-001 | F=Administrative Assistant/Cable | G=50866
+r12: A=2017 | B=General Government | C=City Clerk | D=Administration | E=O044-701 | F=Deputy City Clerk | G=115717
+r13: A=2017 | B=General Government | C=City Clerk | D=Administration | E=O008-701 | F=City Clerk | G=136369
+r14: A=2017 | B=General Government | C=City Clerk | D=Administration | E=M433-701 | F=Operations Mngr/City Cler | G=99677
+r15: A=2017 | B=General Government | C=City Clerk | D=Administration | E=M304-701 | F=Business Prod Analyst/Prj.Mgr. | G=80390
+r16: A=2017 | B=General Government | C=City Clerk | D=Administration | E=M103-701 | F=Vital Records Supervisor | G=61306
+r17: A=2017 | B=General Government | C=City Clerk | D=Administration | E=C107-708 | F=Principal Clerk | G=48788
+r18: A=2017 | B=General Government | C=City Clerk | D=Administration | E=C107-706 | F=Principal Clerk | G=33826
+r19: A=2017 | B=General Government | C=City Clerk | D=Administration | E=C107-704 | F=Principal Clerk | G=48788
+r20: A=2017 | B=General Government | C=City Clerk | D=Administration | E=C107-703 | F=Principal Clerk | G=48788
+r21: A=2017 | B=General Government | C=City Council | D=Administration | E=O002-709 | F=City Councillor | G=78402
+r22: A=2017 | B=General Government | C=City Council | D=Administration | E=O002-708 | F=City Councillor | G=78402
+r23: A=2017 | B=General Government | C=City Council | D=Administration | E=O002-707 | F=City Councillor | G=78402
+r24: A=2017 | B=General Government | C=City Council | D=Administration | E=O002-706 | F=City Councillor | G=78402
+r25: A=2017 | B=General Government | C=City Council | D=Administration | E=O002-705 | F=City Councillor | G=78402
+r26: A=2017 | B=General Government | C=City Council | D=Administration | E=O002-704 | F=City Councillor | G=78402
+r27: A=2017 | B=General Government | C=City Council | D=Administration | E=O002-703 | F=City Councillor | G=78402
+r28: A=2017 | B=General Government | C=City Council | D=Administration | E=O002-702 | F=City Councillor | G=78402
+r29: A=2017 | B=General Government | C=City Council | D=Administration | E=O001-701 | F=Mayor | G=117082
+r30: A=2017 | B=General Government | C=City Council | D=Administration | E=M255-709 | F=Council Aide | G=49161
+r31: A=2017 | B=General Government | C=City Council | D=Administration | E=M255-708 | F=Council Aide | G=49161
+r32: A=2017 | B=General Government | C=City Council | D=Administration | E=M255-706 | F=Council Aide | G=49161
+r33: A=2017 | B=General Government | C=City Council | D=Administration | E=M255-705 | F=Council Aide | G=49161
+r34: A=2017 | B=General Government | C=City Council | D=Administration | E=M255-704 | F=Council Aide | G=49161
+r35: A=2017 | B=General Government | C=City Council | D=Administration | E=M255-703 | F=Council Aide | G=49161
+... sampled rows:
+r4639: A=2019 | B=Community Maintenance and Development | C=Public Works | D=Parks | E=C323-014 | F=Park Maint Crafts/MEO I | G=45434
+r5740: A=2020 | B=Public Safety | C=Fire | D=Headquarters & Fire Stations | E=F505-020 | F=Fire Lieutenant | G=84936
+r5934: A=2020 | B=Public Safety | C=Police | D=Patrol | E=P465-027 | F=Police Officer | G=93627
+r7529: A=2021 | B=Public Safety | C=Fire | D=Headquarters & Fire Stations | E=F506-247 | F=Fire Fighter | G=77909
+r9839: A=2022 | B=Public Safety | C=Police | D=Traffic Enforcement | E=T468-049 | F=Traffic Supervisor/A3785 | G=10693
+r10493: A=2022 | B=Human Resources and Development | C=Human Services | D=Elderly Services & Council on Aging | E=M482-701 | F=N. Camb. Sr Center Director | G=67883
+r10757: A=2023 | B=General Government | C=City Clerk | D=Administration | E=M103-701 | F=Office Manager/City Clerk | G=84735
+r10780: A=2023 | B=General Government | C=City Council | D=Administration | E=M255-708 | F=Council Aide | G=70565
+r11567: A=2023 | B=Public Safety | C=Police | D=Patrol | E=P465-182 | F=Police Officer | G=106127
+r12262: A=2023 | B=Human Resource Development | C=Human Services | D=Baby U and Center for Families | E=K119-001 | F=Baby U Program Coordinator | G=65072
+r13166: A=2023 | B=Education | C=Cambridge Public Schools | D=Elementary School Education | E=00002185 | F=Aide-6.5 | G=40301
+r13227: A=2023 | B=Education | C=Cambridge Public Schools | D=Elementary School Education | E=00002398 | F=Aide-7 | G=35600
+r14709: A=2024 | B=General Government | C=Finance | D=Assessing | E=M380-701 | F=Customer Srvc. Sup./Deed Spec. | G=81491
+r15477: A=2024 | B=Public Safety | C=Police | D=Patrol | E=P465-283 | F=Police Officer | G=113410
+r17455: A=2024 | B=Education | C=Cambridge Public Schools | D=Elementary School Education | E=00005225 | F=Aide-6.5 | G=40897
+r17509: A=2024 | B=Education | C=Cambridge Public Schools | D=Elementary School Education | E=00005451 | F=Teacher | G=117684
+r17906: A=2024 | B=Education | C=Cambridge Public Schools | D=Secondary School Education | E=00000365 | F=Lunchroom Aide Hourly | G=12109
+r18375: A=2024 | B=Education | C=Cambridge Public Schools | D=Upper School Education | E=00005302 | F=Assistant Principal | G=142517
+r18592: A=2025 | B=General Government | C=Finance | D=Assessing | E=C088-001 | F=Customer Service Rep/Deed Spec | G=68138
+r19480: A=2025 | B=Public Safety | C=Police | D=Traffic Enforcement | E=P465-126 | F=Police Officer | G=88699
+r21159: A=2025 | B=Education | C=Cambridge Public Schools | D=Elementary School Education | E=00008365 | F=Literacy Interventionist | G=65006
+r21703: A=2025 | B=Education | C=Cambridge Public Schools | D=Upper School Education | E=00000578 | F=Teacher | G=101425
+r22973: A=2026 | B=Public Safety | C=Fire | D=Headquarters & Fire Stations | E=F506-175 | F=Fire Fighter | G=87036
+r23556: A=2026 | B=Public Safety | C=Transportation | D=Parking Management | E=C469-019 | F=Parking Control Officer | G=62495
+r23766: A=2026 | B=Community Maintenance and Development | C=Public Works | D=Electrical | E=C626-005 | F=Electrician | G=68526
+r23870: A=2026 | B=Community Maintenance and Development | C=Public Works | D=Public Buildings | E=C733-063 | F=Senior Laborer/Bldg Operations | G=71327
+r23954: A=2026 | B=Community Maintenance and Development | C=Public Works | D=Solid Waste | E=C763-003 | F=Working Sup./Skilled Lab/SpMEO | G=86098
+r26439: A=2026 | B=Education | C=Cambridge Public Schools | D=Leadership & Central Administration | E=00001977 | F=Secretary to Sr Admin (Non-Un) | G=80990
+r26660: A=2027 | B=General Government | C=Equity and Inclusion | D=Equity & Inclusion/Gender, Sexuality & Justice | E=M664 | F=Program Manager, DV/GBV & LGBTQ+ | G=104763
+r27527: A=2027 | B=Public Safety | C=Inspectional Services | D=Inspection | E=M245 | F=Manager Building Inspection | G=129918
+... last rows:
+r30472: A=2027 | B=Education | C=Cambridge Public Schools | D=Leadership & Central Administration | E=00000330 | F=Home Visitor Aide | G=12753
+r30473: A=2027 | B=Education | C=Cambridge Public Schools | D=Leadership & Central Administration | E=00000331 | F=Home Visitor Aide | G=12753
+r30474: A=2027 | B=Education | C=Cambridge Public Schools | D=Leadership & Central Administration | E=00000324 | F=Home Visitor Aide | G=12258
+r30475: A=2027 | B=Education | C=Cambridge Public Schools | D=Leadership & Central Administration | E=00000336 | F=Home Visitor Aide | G=9975
+r30476: A=2027 | B=Education | C=Cambridge Public Schools | D=School Support | E=00008342-1 | F=Paraprofessional Reserve | G=45300
+r30477: A=2027 | B=Education | C=Cambridge Public Schools | D=School Support | E=00008342-2 | F=Paraprofessional Reserve | G=45300
+r30478: A=2027 | B=Education | C=Cambridge Public Schools | D=School Support | E=00008342-3 | F=Paraprofessional Reserve | G=45300
+r30479: A=2027 | B=Education | C=Cambridge Public Schools | D=Employee Benefits & System-Wide Accts | E=00003842 | F=CEA President | G=139425
+... column profiles (data rows below Excel row 1):
+  A [Fiscal Year]: {"non_empty": 30478, "numeric": 30478, "min": "2017", "max": "2027", "sum": "61659863", "distinct": 11, "value_counts": {"2026": 4014, "2027": 4001, "2025": 3965, "2024": 3911, "2023": 3840, "2022": 1864, "2021": 1859, "2020": 1800, "2019": 1775, "2018": 1758, "2017": 1691}}
+  B [Service]: {"non_empty": 30478, "distinct": 7, "value_counts": {"Public Safety": 9785, "Education": 9467, "Community Maintenance and Development": 3895, "Human Resource Development": 2412, "General Government": 2229, "Human Resources and Development": 2227, "Community Maintenance & Development": 463}}
+  C [Department]: {"non_empty": 30478, "distinct": 49, "top_values": {"Cambridge Public Schools": 9467, "Police": 3874, "Human Services": 3020, "Fire": 2904, "Public Works": 2501, "Library": 1506}}
+  D [Division]: {"non_empty": 30478, "distinct": 169, "top_values": {"Elementary School Education": 4967, "Headquarters & Fire Stations": 2904, "Administration": 2102, "Patrol": 1877, "Secondary School Education": 1867, "Upper School Education": 1185}}
+  E [Position Number]: {"non_empty": 30477, "distinct": 5573, "top_values": {"P465": 221, "F506": 204, "F505": 55, "T468": 44, "S464": 38, "C469": 33}}
+  F [Job Title]: {"non_empty": 30477, "distinct": 1704, "top_values": {"Teacher": 2892, "Police Officer": 2465, "Fire Fighter": 2178, "Paraprofessional": 880, "Teacher Special Educator": 741, "Fire Lieutenant": 581}}
+  G [Total Salary]: {"non_empty": 30478, "numeric": 30478, "min": "0", "max": "3500000", "sum": "2546389315", "distinct": 10538, "top_values": {"79236": 182, "82149": 168, "107156": 118, "104197": 114, "128394": 113, "119498": 112}}

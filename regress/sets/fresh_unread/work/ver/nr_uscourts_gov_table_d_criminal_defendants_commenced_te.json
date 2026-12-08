@@ -1,0 +1,35 @@
+{
+ "id": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te",
+ "answers": [
+  {
+   "id": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#6",
+   "answer": "WA,E",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D. Felony', header=None)\n\nsub_df = df[df[0].isin(['WA,E', 'WA,W'])].copy()\nsub_df['terms_2026'] = pd.to_numeric(sub_df[5], errors='coerce')\n\nresult = str(sub_df.sort_values(by='terms_2026', ascending=False).iloc[0][0])\n"
+  },
+  {
+   "id": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D. Felony', header=None)\n\n# Find rows for 8th Circuit\nstart_idx = None\nend_idx = None\nfor idx, val in enumerate(df[0]):\n    val_str = str(val).strip()\n    if val_str == '8th':\n        start_idx = idx + 1\n    elif start_idx is not None and val_str == '9th':\n        end_idx = idx\n        break\n\nsub_df = df.iloc[start_idx:end_idx].dropna(subset=[0])\nsub_df = sub_df[sub_df[0].str.strip() != '']\n# Column 2 is 2026 Filings\nfilings_2026 = pd.to_numeric(sub_df[2], errors='coerce')\nresult = int((filings_2026 < 400).sum())"
+  },
+  {
+   "id": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#2",
+   "answer": "391.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D.', header=None)\n\nstart_idx = None\nend_idx = None\nfor idx, val in enumerate(df[0]):\n    val_str = str(val).strip()\n    if val_str == '1st':\n        start_idx = idx + 1\n    elif start_idx is not None and val_str == '2nd':\n        end_idx = idx\n        break\n\nsub_df = df.iloc[start_idx:end_idx].dropna(subset=[0])\nsub_df = sub_df[sub_df[0].str.strip() != '']\n# Column 5 is 2026 Terminations\nterms_2026 = pd.to_numeric(sub_df[5], errors='coerce')\nresult = float(terms_2026.mean())"
+  },
+  {
+   "id": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#3",
+   "answer": "20377",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D. Felony', header=None)\n\nstart_idx = None\nend_idx = None\nfor idx, val in enumerate(df[0]):\n    val_str = str(val).strip()\n    if val_str == '5th':\n        start_idx = idx + 1\n    elif start_idx is not None and val_str == '6th':\n        end_idx = idx\n        break\n\nsub_df = df.iloc[start_idx:end_idx].dropna(subset=[0])\nsub_df = sub_df[sub_df[0].str.strip() != '']\nfilings_2026 = pd.to_numeric(sub_df[2], errors='coerce')\nterms_2026 = pd.to_numeric(sub_df[5], errors='coerce')\n\nresult = int(terms_2026[filings_2026 > 1000].sum())"
+  },
+  {
+   "id": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#4",
+   "answer": "2000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D. Non-Felony', header=None)\n\nstart_idx = None\nend_idx = None\nfor idx, val in enumerate(df[0]):\n    val_str = str(val).strip()\n    if val_str == '9th':\n        start_idx = idx + 1\n    elif start_idx is not None and val_str == '10th':\n        end_idx = idx\n        break\n\nsub_df = df.iloc[start_idx:end_idx].dropna(subset=[0])\nsub_df = sub_df[sub_df[0].str.strip() != '']\npending_2025 = pd.to_numeric(sub_df[7], errors='coerce')\npending_2026 = pd.to_numeric(sub_df[8], errors='coerce')\n\nresult = int(pending_2026[pending_2025 >= 100].sum())"
+  },
+  {
+   "id": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te#5",
+   "answer": "[\"PA,E\", \"NJ\", \"PA,W\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx', sheet_name='Table D. Felony', header=None)\n\nstart_idx = None\nend_idx = None\nfor idx, val in enumerate(df[0]):\n    val_str = str(val).strip()\n    if val_str == '3rd':\n        start_idx = idx + 1\n    elif start_idx is not None and val_str == '4th':\n        end_idx = idx\n        break\n\nsub_df = df.iloc[start_idx:end_idx].dropna(subset=[0]).copy()\nsub_df = sub_df[sub_df[0].str.strip() != '']\nsub_df['filings_2026'] = pd.to_numeric(sub_df[2], errors='coerce')\ntop3 = sub_df.sort_values(by='filings_2026', ascending=False).head(3)\nresult = top3[0].str.strip().tolist()"
+  }
+ ]
+}

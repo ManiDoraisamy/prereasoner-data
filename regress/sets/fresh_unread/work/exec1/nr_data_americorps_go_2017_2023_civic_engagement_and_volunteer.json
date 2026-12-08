@@ -1,0 +1,93 @@
+{
+ "id": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer",
+ "file": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv",
+ "questions": [
+  {
+   "question": "How many states, including the District of Columbia, had a 2023 local election voting rate exceeding 65%?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\ncol = [c for c in df.columns if '2023' in c and 'Voting' in c][0]\nresult = int((df[col] > 0.65).sum())",
+   "qid": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#1",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the sum of the 2023 rates of taking action with neighbors for all states where that rate was at least 30%?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1.067",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\ncol = [c for c in df.columns if '2023' in c and 'Taking Action' in c][0]\nresult = round(float(df[df[col] >= 0.3][col].sum()), 3)",
+   "qid": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#2",
+   "pass1": true,
+   "result": 1.067,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average 2023 formal volunteering rate for states at or above 40%",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "0.41925",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\ncol = [c for c in df.columns if '2023' in c and 'Formal Volunteering' in c][0]\nresult = round(float(df[df[col] >= 0.4][col].mean()), 5)",
+   "qid": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#3",
+   "pass1": true,
+   "result": 0.41925,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total 2023 charitable giving rate for states with a formal volunteering rate of at least 40%",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2.353",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\nv_col = [c for c in df.columns if '2023' in c and 'Formal Volunteering' in c][0]\ng_col = [c for c in df.columns if '2023' in c and 'Charitable Giving' in c][0]\nresult = round(float(df[df[v_col] >= 0.4][g_col].sum()), 3)",
+   "qid": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#4",
+   "pass1": true,
+   "result": 2.353,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which two states had the highest formal volunteering rates in 2023?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"UT\", \"VT\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\ncol = [c for c in df.columns if '2023' in c and 'Formal Volunteering' in c][0]\nresult = df.nlargest(2, col)['State'].tolist()",
+   "qid": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#5",
+   "pass1": true,
+   "result": [
+    "UT",
+    "VT"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "higher formal volunteering rate in 2023, CA or TX",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "TX",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\ncol = [c for c in df.columns if '2023' in c and 'Formal Volunteering' in c][0]\nca_val = df.loc[df['State'] == 'CA', col].values[0]\ntx_val = df.loc[df['State'] == 'TX', col].values[0]\nresult = 'CA' if ca_val > tx_val else 'TX'",
+   "qid": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#6",
+   "pass1": true,
+   "result": "TX",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

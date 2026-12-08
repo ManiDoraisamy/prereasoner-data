@@ -1,0 +1,18 @@
+{
+ "file": "nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx",
+ "sheets": [
+  {
+   "name": "README",
+   "rows": 1,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Data",
+   "rows": 2559,
+   "cols": 75,
+   "shown_whole": false
+  }
+ ],
+ "chars": 52845
+}

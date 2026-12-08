@@ -1,0 +1,30 @@
+{
+ "id": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship",
+ "answers": [
+  {
+   "id": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship#1",
+   "answer": "79",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx', sheet_name='2025', header=None)\nrow = df[df[1].astype(str).str.strip().str.upper() == 'NUMBER OF SHIP ARRIVALS'].iloc[0]\nresult = int(pd.to_numeric(row[2:14], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship#2",
+   "answer": "AMBIGUOUS",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx', sheet_name='2025YTD', header=None)\nrow = df[df[1].astype(str).str.strip() == 'Days in Hawai\u2018i during Cruise'].iloc[0]\nresult = float(row[13])"
+  },
+  {
+   "id": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship#4",
+   "answer": "10732.3608332",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx', sheet_name='2026P', header=None)\nrow = df[df[1].astype(str).str.strip().str.upper() == 'ARRIVED BY AIR'].iloc[0]\nvals = pd.to_numeric(row[2:12], errors='coerce')\nresult = float(vals.mean())"
+  },
+  {
+   "id": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship#5",
+   "answer": "OCT",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx', sheet_name='2026P', header=None)\nheader = df.iloc[0]\nrow = df[df[1].astype(str).str.strip().str.upper() == 'TOTAL VISITORS'].iloc[0]\nvals = pd.to_numeric(row[2:12], errors='coerce')\nmax_col = vals.idxmax()\nresult = str(header[max_col]).strip()"
+  },
+  {
+   "id": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship#6",
+   "answer": "ARRIVED BY SHIP",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx', sheet_name='2025YTD', header=None)\nship_row = df[df[1].astype(str).str.strip().str.upper() == 'ARRIVED BY SHIP'].iloc[0]\nair_row = df[df[1].astype(str).str.strip().str.upper() == 'ARRIVED BY AIR'].iloc[0]\nship_tot = pd.to_numeric(ship_row[13], errors='coerce')\nair_tot = pd.to_numeric(air_row[13], errors='coerce')\nresult = ship_row[1].strip() if ship_tot > air_tot else air_row[1].strip()"
+  }
+ ]
+}

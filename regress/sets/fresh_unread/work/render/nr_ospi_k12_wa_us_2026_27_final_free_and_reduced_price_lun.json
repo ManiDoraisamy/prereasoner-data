@@ -1,0 +1,66 @@
+{
+ "file": "nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun.xlsx",
+ "sheets": [
+  {
+   "name": "Narrative",
+   "rows": 33,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "FINAL - LEA",
+   "rows": 322,
+   "cols": 45,
+   "shown_whole": false
+  },
+  {
+   "name": "FINAL - School",
+   "rows": 2354,
+   "cols": 44,
+   "shown_whole": false
+  },
+  {
+   "name": "Mar 16 - LEA",
+   "rows": 322,
+   "cols": 44,
+   "shown_whole": false
+  },
+  {
+   "name": "Mar 16 - School",
+   "rows": 2357,
+   "cols": 43,
+   "shown_whole": false
+  },
+  {
+   "name": "Feb 28 - LEA",
+   "rows": 322,
+   "cols": 44,
+   "shown_whole": null
+  },
+  {
+   "name": "Feb 28 - School",
+   "rows": 2356,
+   "cols": 43,
+   "shown_whole": null
+  },
+  {
+   "name": "Jan 31 - LEA",
+   "rows": 322,
+   "cols": 44,
+   "shown_whole": null
+  },
+  {
+   "name": "Jan 31 - School",
+   "rows": 2356,
+   "cols": 42,
+   "shown_whole": null
+  },
+  {
+   "name": "CEP 25-26",
+   "rows": 1333,
+   "cols": 15,
+   "shown_whole": null
+  }
+ ],
+ "chars": 160746
+}

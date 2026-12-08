@@ -1,0 +1,35 @@
+{
+ "id": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal",
+ "answers": [
+  {
+   "id": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#1",
+   "answer": "9",
+   "program": "import pandas as pd, re\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = next(i for i in range(len(df)) if 'agency' in [str(v).strip().lower() for v in df.iloc[i].dropna()])\nheaders = [re.sub(r'\\s+', ' ', re.sub(r'\\[.*?\\]', '', str(h))).strip().lower() for h in df.iloc[header_idx]]\n\nagency_col = headers.index('agency')\nsd_start = next(i + 1 for i in range(header_idx + 1, len(df)) if str(df.iloc[i, agency_col]).strip().lower() == 'school districts')\nsd_end = next(i for i in range(sd_start, len(df)) if str(df.iloc[i, agency_col]).strip().lower() in ['charter schools', 'notes'])\n\ndistricts = df.iloc[sd_start:sd_end].copy()\ndistricts.columns = headers\ndistricts['total'] = pd.to_numeric(districts['total'])\nresult = int((districts['total'] > 1000).sum())"
+  },
+  {
+   "id": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#2",
+   "answer": "224.74",
+   "program": "import pandas as pd, re\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = next(i for i in range(len(df)) if 'agency' in [str(v).strip().lower() for v in df.iloc[i].dropna()])\nheaders = [re.sub(r'\\s+', ' ', re.sub(r'\\[.*?\\]', '', str(h))).strip().lower() for h in df.iloc[header_idx]]\n\nagency_col = headers.index('agency')\nsd_start = next(i + 1 for i in range(header_idx + 1, len(df)) if str(df.iloc[i, agency_col]).strip().lower() == 'school districts')\nsd_end = next(i for i in range(sd_start, len(df)) if str(df.iloc[i, agency_col]).strip().lower() in ['charter schools', 'notes'])\n\ndistricts = df.iloc[sd_start:sd_end].copy()\ndistricts.columns = headers\ndistricts['total'] = pd.to_numeric(districts['total'])\ndistricts['lea administration'] = pd.to_numeric(districts['lea administration'])\nresult = float(districts[districts['total'] > 1000]['lea administration'].sum())"
+  },
+  {
+   "id": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#3",
+   "answer": "1911.36",
+   "program": "import pandas as pd, re\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = next(i for i in range(len(df)) if 'agency' in [str(v).strip().lower() for v in df.iloc[i].dropna()])\nheaders = [re.sub(r'\\s+', ' ', re.sub(r'\\[.*?\\]', '', str(h))).strip().lower() for h in df.iloc[header_idx]]\n\nagency_col = headers.index('agency')\nsd_start = next(i + 1 for i in range(header_idx + 1, len(df)) if str(df.iloc[i, agency_col]).strip().lower() == 'school districts')\nsd_end = next(i for i in range(sd_start, len(df)) if str(df.iloc[i, agency_col]).strip().lower() in ['charter schools', 'notes'])\n\ndistricts = df.iloc[sd_start:sd_end].copy()\ndistricts.columns = headers\ndistricts['total'] = pd.to_numeric(districts['total'])\nresult = round(float(districts[districts['total'] > 1000]['total'].mean()), 2)"
+  },
+  {
+   "id": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#4",
+   "answer": "1197.418",
+   "program": "import pandas as pd, re\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = next(i for i in range(len(df)) if 'agency' in [str(v).strip().lower() for v in df.iloc[i].dropna()])\nheaders = [re.sub(r'\\s+', ' ', re.sub(r'\\[.*?\\]', '', str(h))).strip().lower() for h in df.iloc[header_idx]]\n\nagency_col = headers.index('agency')\nsd_start = next(i + 1 for i in range(header_idx + 1, len(df)) if str(df.iloc[i, agency_col]).strip().lower() == 'school districts')\nsd_end = next(i for i in range(sd_start, len(df)) if str(df.iloc[i, agency_col]).strip().lower() in ['charter schools', 'notes'])\n\ndistricts = df.iloc[sd_start:sd_end].copy()\ndistricts.columns = headers\ndistricts['library paraprofessionals'] = pd.to_numeric(districts['library paraprofessionals'])\ndistricts['instructional paraprofessionals'] = pd.to_numeric(districts['instructional paraprofessionals'])\nresult = float(districts[districts['library paraprofessionals'] == 0]['instructional paraprofessionals'].sum())"
+  },
+  {
+   "id": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#5",
+   "answer": "[\"Davis District\", \"Jordan District\", \"Granite District\"]",
+   "program": "import pandas as pd, re\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = next(i for i in range(len(df)) if 'agency' in [str(v).strip().lower() for v in df.iloc[i].dropna()])\nheaders = [re.sub(r'\\s+', ' ', re.sub(r'\\[.*?\\]', '', str(h))).strip().lower() for h in df.iloc[header_idx]]\n\nagency_col = headers.index('agency')\nsd_start = next(i + 1 for i in range(header_idx + 1, len(df)) if str(df.iloc[i, agency_col]).strip().lower() == 'school districts')\nsd_end = next(i for i in range(sd_start, len(df)) if str(df.iloc[i, agency_col]).strip().lower() in ['charter schools', 'notes'])\n\ndistricts = df.iloc[sd_start:sd_end].copy()\ndistricts.columns = headers\ndistricts['total'] = pd.to_numeric(districts['total'])\ntop3 = districts.sort_values(by='total', ascending=False).head(3)\nresult = top3['agency'].tolist()"
+  },
+  {
+   "id": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#6",
+   "answer": "Granite District",
+   "program": "import pandas as pd, re\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = next(i for i in range(len(df)) if 'agency' in [str(v).strip().lower() for v in df.iloc[i].dropna()])\nheaders = [re.sub(r'\\s+', ' ', re.sub(r'\\[.*?\\]', '', str(h))).strip().lower() for h in df.iloc[header_idx]]\n\nagency_col = headers.index('agency')\nsd_start = next(i + 1 for i in range(header_idx + 1, len(df)) if str(df.iloc[i, agency_col]).strip().lower() == 'school districts')\nsd_end = next(i for i in range(sd_start, len(df)) if str(df.iloc[i, agency_col]).strip().lower() in ['charter schools', 'notes'])\n\ndistricts = df.iloc[sd_start:sd_end].copy()\ndistricts.columns = headers\ndistricts['student support'] = pd.to_numeric(districts['student support'])\ndavis_val = districts[districts['agency'] == 'Davis District']['student support'].values[0]\ngranite_val = districts[districts['agency'] == 'Granite District']['student support'].values[0]\nresult = 'Granite District' if granite_val > davis_val else 'Davis District'"
+  }
+ ]
+}

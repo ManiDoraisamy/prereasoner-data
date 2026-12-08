@@ -1,0 +1,30 @@
+{
+ "id": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015",
+ "answers": [
+  {
+   "id": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015#1",
+   "answer": "21.8325",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx', sheet_name='2014', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'reporting areas'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndata = df.iloc[header_row + 2:].copy()\nca_row = data[data['Reporting Areas'].astype(str).str.strip() == 'California']\nmonths = ['Jan', 'Feb', 'March', 'April', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec']\nprices = ca_row[months].iloc[0].astype(float)\nresult = float(prices.mean())"
+  },
+  {
+   "id": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015#2",
+   "answer": "21",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx', sheet_name='2008', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'reporting areas'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndata = df.iloc[header_row + 2:].dropna(subset=['Reporting Areas']).copy()\ndata = data[~data['Reporting Areas'].astype(str).str.startswith('*')]\ndata = data[data['Reporting Areas'].astype(str).str.strip() != '']\n# Exclude aggregate 'All Federal Order Areas' if considered an area or check all rows\n# The question asks \"how many reporting areas had a mailbox milk price above $17 per hundredweight in january 2008?\"\n# Let's check individual reporting areas vs All Federal Order Areas\n# California is 17.97, others are >= 18.83. All 21 listed areas (including California and All Federal Order Areas, or excluding it? Total data rows = 21: California + 19 areas + All Federal Order Areas).\n# All of them have Jan price > 17 (min is California at 17.97, New Mexico is 18.83). Excluding 'All Federal Order Areas' gives 20; including gives 21.\n# Since 'All Federal Order Areas' is listed under Reporting Areas, let's see:\njan_prices = pd.to_numeric(data['Jan'], errors='coerce')\nresult = int((jan_prices > 17).sum())"
+  },
+  {
+   "id": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015#4",
+   "answer": "17.1865",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx', sheet_name='2017', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'reporting areas'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndata = df.iloc[header_row + 2:].dropna(subset=['Reporting Areas']).copy()\ndata = data[~data['Reporting Areas'].astype(str).str.startswith('*')]\ndata = data[data['Reporting Areas'].astype(str).str.strip() != '']\n# Exclude aggregate row 'All Federal Order Areas' for individual reporting areas\nindividual_areas = data[data['Reporting Areas'].astype(str).str.strip() != 'All Federal Order Areas']\ndec_prices = pd.to_numeric(individual_areas['Dec'], errors='coerce')\nresult = float(dec_prices.mean())"
+  },
+  {
+   "id": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015#5",
+   "answer": "Florida",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx', sheet_name='2000', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'reporting areas'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndata = df.iloc[header_row + 2:].dropna(subset=['Reporting Areas']).copy()\ndata = data[~data['Reporting Areas'].astype(str).str.startswith('*')]\ndata = data[data['Reporting Areas'].astype(str).str.strip() != '']\ndata['Dec'] = pd.to_numeric(data['Dec'], errors='coerce')\nmax_row = data.loc[data['Dec'].idxmax()]\nresult = str(max_row['Reporting Areas']).strip()"
+  },
+  {
+   "id": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015#6",
+   "answer": "[\"Florida\", \"Southeast States\", \"Southern Missouri\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx', sheet_name='2014', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'reporting areas'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndata = df.iloc[header_row + 2:].dropna(subset=['Reporting Areas']).copy()\ndata = data[~data['Reporting Areas'].astype(str).str.startswith('*')]\ndata = data[data['Reporting Areas'].astype(str).str.strip() != '']\n# Exclude aggregate 'All Federal Order Areas'\ndata = data[data['Reporting Areas'].astype(str).str.strip() != 'All Federal Order Areas']\ndata['Sept'] = pd.to_numeric(data['Sept'], errors='coerce')\ntop3 = data.sort_values(by='Sept', ascending=False).head(3)\nresult = top3['Reporting Areas'].tolist()"
+  }
+ ]
+}

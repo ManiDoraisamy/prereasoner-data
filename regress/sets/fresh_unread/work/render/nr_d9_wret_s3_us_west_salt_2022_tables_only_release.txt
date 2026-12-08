@@ -1,0 +1,720 @@
+FILE nr_d9_wret_s3_us_west_salt_2022_tables_only_release.xlsx (Excel workbook) with 14 sheet(s): ["Note", "T1", "T2", "T3", "T4", "T5", "T6 ", "T7", "T8", "T9", "T10", "T11", "T12", "T13"]
+
+### Sheet "Note": 13 rows x 1 columns (Excel rows 1..13, columns A..A)
+merged cells: A10:L10, A7:L7, A11:L11, A5:L5, A13:L13, A8:L8, A6:L6, A9:L9
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: A=Advance Data Release of the
+r6: A=2022 Annual Tables
+r7: A=These tables are an advance data release of those to be incorporated in the USGS
+r8: A=Minerals Yearbook 2022, v. I, Metals and Minerals. The full report (text and
+r9: A=tables) will be released when publication layout is complete. Substantive changes
+r10: A=to tables are not anticipated, but would be incorporated into the full report, which
+r11: A=will replace these advance data release tables.
+r12: (blank)
+r13: A=Posted:  January 23, 2025
+
+### Sheet "T1": 31 rows x 11 columns (Excel rows 1..31, columns A..K)
+merged cells: A4:K4, A3:K3, A30:K30, A29:K29, A2:K2, A1:K1, A28:K28, A5:K5, A27:K27, A31:K31
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 1
+r2: A=SALIENT SALT STATISTICS1
+r3: (blank)
+r4: A=(Thousand metric tons and thousand dollars)
+r5: (blank)
+r6: C=2018 | E=2019 | G=2020 | I=2021 | K=2022
+r7: A=United States:
+r8: A=Production:2
+r9: A=Vacuum and open pans | C=4260 | E=4280 | G=4640 | I=4220 | K=3460
+r10: A=Solar | C=2950 | E=3520 | G=3410 | I=3030 | K=3420
+r11: A=Rock | C=18900 | E=19100 | G=18200 | I=17500 | K=15700
+r12: A=Brine | C=17900 | E=17900 | G=16400 | I=14500 | K=16700
+r13: A=Total | C=43900 | E=44800 | G=42600 | I=39300 | K=39400
+r14: A=Sold or used by producers:
+r15: A=Quantity | C=44200 | E=44900 | G=39600 | I=39800 | K=40600
+r16: A=Value | C=2570000 | E=2650000 | G=2480000 | I=2500000 | K=2420000
+r17: A=Exports:
+r18: A=Quantity | C=986 | E=1020 | G=1250 | I=1010 | K=886
+r19: A=Value | C=176000 | E=146000 | G=196000 | I=186000 | K=184000
+r20: A=Imports for consumption:
+r21: A=Quantity | C=17900 | E=18700 | G=15800 | I=17700 | K=18300
+r22: A=Value | C=629000 | E=626000 | G=590000 | I=688000 | K=666000
+r23: A=Consumption:
+r24: A=Apparent3 | C=61100 | E=62500 | G=54200 | I=56400 | K=58000
+r25: A=Reported | C=53800 | E=51800 | G=44000 | I=47100 | K=45300
+r26: A=World, production4 | C=291000 | D=r | E=295000 | F=r | G=274000 | H=r | I=273000 | J=r | K=267000
+r27: A=rRevised.
+r28: A=1Table includes data available through September 16, 2024. Data are rounded to no more tha...
+r29: A=2Excludes Puerto Rico.
+r30: A=3Sold or used plus imports minus exports.
+r31: A=4May include estimated data.
+
+### Sheet "T2": 82 rows x 9 columns (Excel rows 1..82, columns A..I)
+merged cells: A82:I82, A81:I81, A2:I2, A5:I5, A1:I1, A80:I80, A3:I3, A4:I4
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 2
+r2: A=U.S. SALT COMPANIES BY LOCATION, TYPE, AND PRODUCTION CAPACITY IN 20221
+r3: (blank)
+r4: A=(Thousand short tons)
+r5: (blank)
+r6: C=Vacuum and
+r7: A=Company | C=open pans | E=Solar | G=Rock | I=Brine
+r8: A=American Rock Salt Co., Hampton Corners, NY | C=-- | E=-- | G=4500 | I=--
+r9: A=Boardwalk Louisiana Midstream, LLC, Plaquemine, LA | C=-- | E=-- | G=-- | I=(2)
+r10: A=California Supreme Salt, LLC, Twentynine Palms, CA | C=-- | E=20 | G=-- | I=--
+r11: A=Cargill, Inc.:
+r12: A=Akron, OH | C=350 | E=-- | G=-- | I=(2)
+r13: A=Avery Island, LA | C=-- | E=-- | G=2700 | I=(2)
+r14: A=Breaux Bridge, LA | C=250 | E=-- | G=-- | I=--
+r15: A=Cleveland, OH | C=-- | E=-- | G=4000 | I=--
+r16: A=Freedom, OK | C=-- | E=300 | G=-- | I=--
+r17: A=Hersey, MI | C=300 | E=-- | G=-- | I=--
+r18: A=Hutchinson, KS | C=450 | E=-- | G=-- | I=--
+r19: A=Lake Point, UT | C=-- | E=850 | G=-- | I=--
+r20: A=Lansing, NY | C=-- | E=-- | G=2500 | I=--
+r21: A=Newark, CA | C=150 | E=750 | G=-- | I=(2)
+r22: A=St. Clair, MI | C=425 | E=-- | G=-- | I=--
+r23: A=Watkins Glen, NY | C=450 | E=-- | G=-- | I=--
+r24: A=Chemours Co., The, New Johnsonville, TN | C=230 | E=-- | G=-- | I=--
+r25: A=Compass Minerals International:
+r26: A=Cote Blanche, LA | C=-- | E=-- | G=3500 | I=--
+r27: A=Lyons, KS | C=425 | E=-- | G=-- | I=--
+r28: A=Ogden, UT | C=-- | E=1500 | G=-- | I=--
+r29: A=Corpus Christi Brine Services, Inc., Benavides, TX | C=-- | E=-- | G=-- | I=(2)
+r30: A=Huck Salt Co., Fallon, NV | C=-- | E=20 | G=-- | I=--
+r31: A=Hutchinson Salt Co., Hutchinson, KS | C=-- | E=-- | G=750 | I=--
+r32: A=Independent Salt Co., Kanopolis, KS | C=-- | E=-- | G=750 | I=--
+r33: A=Key Energy Services, LLC, Hobbs, NM | C=-- | E=-- | G=-- | I=(2)
+r34: A=Moab Salt, Inc., Moab, UT | C=-- | E=250 | G=-- | I=--
+r35: A=New Mexico Salt and Mineral Corp., Loving, NM | C=-- | E=125 | G=-- | I=--
+r36: A=Occidental Chemical Corp., Wichita, KS | C=-- | E=-- | G=-- | I=(2)
+r37: A=Olin Corp.:
+r38: A=Freeport, TX | C=-- | E=-- | G=-- | I=(2)
+r39: A=McIntosh, AL | C=-- | E=-- | G=-- | I=(2)
+r40: A=Plaquemine, LA | C=-- | E=-- | G=-- | I=(2)
+r41: A=PB Energy Storage, Inc., Napoleonville, LA | C=-- | E=-- | G=-- | I=(2)
+r42: A=Redmond Clay & Salt Co., Inc., Redmond, UT | C=-- | E=-- | G=750 | I=--
+r43: A=Searles Valley Minerals, Inc., Trona, CA | C=-- | E=250 | G=-- | I=--
+r44: A=South Bay Salt Works, Chula Vista, CA | C=-- | E=125 | G=-- | I=--
+r45: A=Stone Canyon Industries Holdings LLC, Morton Salt:
+r46: A=Detroit, MI | C=-- | E=-- | G=2000 | I=--
+r47: A=Fairport, OH | C=-- | E=-- | G=2000 | I=--
+r48: A=Glendale, AZ | C=-- | E=150 | G=-- | I=--
+r49: A=Grand Saline, TX | C=150 | E=-- | G=400 | I=--
+r50: A=Grantsville, UT | C=-- | E=500 | G=-- | I=--
+r51: A=Lyons, KS | C=-- | E=-- | G=750 | I=--
+r52: A=Manistee, MI | C=360 | E=-- | G=-- | I=--
+r53: A=Rittman, OH | C=600 | E=-- | G=-- | I=--
+r54: A=Silver Springs, NY | C=375 | E=-- | G=-- | I=(2)
+r55: A=South Hutchinson, KS | C=350 | E=-- | G=-- | I=--
+r56: A=Weeks Island, LA | C=-- | E=-- | G=1800 | I=(2)
+r57: A=Wyoming, NY | C=-- | E=-- | G=-- | I=(2)
+r58: A=Tetra Technologies, Inc., Amboy, CA | C=-- | E=75 | G=-- | I=--
+r59: A=Texas Brine Corp.:
+r60: A=Baytown, TX | C=-- | E=-- | G=-- | I=(2)
+r61: A=Beaumont, TX | C=-- | E=-- | G=-- | I=(2)
+r62: A=Chacahoula, LA | C=-- | E=-- | G=-- | I=(2)
+r63: A=Clemville, TX | C=-- | E=-- | G=-- | I=(2)
+r64: A=Houston, TX | C=-- | E=-- | G=-- | I=(2)
+r65: A=Napoleonville, LA | C=-- | E=-- | G=-- | I=(2)
+r66: A=Plaquemine, LA | C=-- | E=-- | G=-- | I=(2)
+r67: A=White Castle, LA | C=-- | E=-- | G=-- | I=(2)
+r68: A=Wyoming, NY | C=-- | E=-- | G=-- | I=(2)
+r69: A=United Salt Corp.:
+r70: A=Baytown, TX | C=400 | E=-- | G=-- | I=(2)
+r71: A=Carlsbad, NM | C=-- | E=400 | G=-- | I=--
+r72: A=Hockley, TX | C=-- | E=-- | G=150 | I=--
+r73: A=Saltville, VA | C=200 | E=-- | G=-- | I=--
+r74: A=US Salt LLC., Watkins Glen, NY | C=375 | E=-- | G=-- | I=(2)
+r75: A=Westlake Chemical Corp.:
+r76: A=Lake Charles, LA | C=-- | E=-- | G=-- | I=(2)
+r77: A=New Martinsville, WV | C=-- | E=-- | G=-- | I=(2)
+r78: A=Willow Creek Salt Co., Salina, UT | C=-- | E=-- | G=150 | I=--
+r79: A=Total production capacity | C=5840 | E=5320 | G=26700 | I=16700
+r80: A=-- Zero.
+r81: A=1Table includes data available through September 16, 2024. Data are rounded to no more tha...
+r82: A=2Includes brine for sale and for captive use. Individual brine capacity is assumed to be e...
+
+### Sheet "T3": 22 rows x 11 columns (Excel rows 1..22, columns A..K)
+merged cells: A22:K22, A4:K4, A3:K3, A21:K21, A2:K2, A1:K1, A5:K5
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 3
+r2: A=SALT PRODUCED IN THE UNITED STATES, BY PRODUCT FORM AND TYPE1
+r3: (blank)
+r4: A=(Thousand metric tons)
+r5: (blank)
+r6: C=Vacuum
+r7: C=and
+r8: A=Product form and year | C=open pans | E=Solar | G=Rock | I=Brine | K=Total
+r9: A=2021:
+r10: A=Bulk | C=1030 | E=1600 | G=17000 | I=14500 | K=34100
+r11: A=Compressed pellets | C=1430 | E=185 | G=XX | I=XX | K=1620
+r12: A=Packaged | C=1700 | E=1150 | G=500 | I=XX | K=3350
+r13: A=Pressed blocks | C=52 | E=100 | G=34 | I=XX | K=187
+r14: A=Total | C=4220 | E=3030 | G=17500 | I=14500 | K=39300
+r15: A=2022:
+r16: A=Bulk | C=1180 | E=1770 | G=15400 | I=16700 | K=35100
+r17: A=Compressed pellets | C=947 | E=502 | G=XX | I=XX | K=1450
+r18: A=Packaged | C=1310 | E=1040 | G=286 | I=XX | K=2640
+r19: A=Pressed blocks | C=26 | E=100 | G=34 | I=XX | K=161
+r20: A=Total | C=3460 | E=3420 | G=15700 | I=16700 | K=39400
+r21: A=XX Not applicable.
+r22: A=1Table includes data available through September 16, 2024. Data are rounded to no more tha...
+
+### Sheet "T4": 35 rows x 21 columns (Excel rows 1..35, columns A..U)
+merged cells: A34:U34, A35:U35, S7:U7, S6:U6, A4:U4, A2:U2, G6:I6, O6:Q6, K6:M6, A3:U3, A33:U33, A5:U5, O7:Q7, C7:E7, A1:U1, G7:I7, K7:M7, C6:E6
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 4
+r2: A=SALT SOLD OR USED IN THE UNITED STATES, BY PRODUCT FORM AND TYPE1, 2
+r3: (blank)
+r4: A=(Thousand metric tons and thousand dollars)
+r5: (blank)
+r6: C=Vacuum and
+r7: C=open pans | G=Solar | K=Rock | O=Brine | S=Total
+r8: A=Product form and year | C=Quantity | E=Value | G=Quantity | I=Value | K=Quantity | M=Value | O=Quantity | Q=Value | S=Quantity | U=Value
+r9: A=2021:
+r10: A=Bulk | C=826 | E=110000 | G=1340 | I=116000 | K=17800 | M=1010000 | O=14500 | Q=118000 | S=34500 | U=1360000
+r11: A=Compressed pellets | C=1400 | E=269000 | G=183 | I=41300 | K=XX | M=XX | O=XX | Q=XX | S=1590 | U=310000
+r12: A=Packaged:
+r13: A=Less-than-5-pound units | C=297 | D=e | E=NA | G=126 | H=e | I=NA | K=15 | L=e | M=NA | O=XX | Q=XX | S=438 | T=e | U=XX
+r14: A=5-pound or larger units | C=1590 | D=e | E=NA | G=992 | H=e | I=NA | K=512 | L=e | M=NA | O=XX | Q=XX | S=3090 | T=e | U=XX
+r15: A=Total | C=1880 | E=459000 | G=1120 | I=247000 | K=527 | M=86300 | O=XX | Q=XX | S=3530 | U=793000
+r16: A=Pressed blocks:
+r17: A=For livestock | C=13 | D=e | E=NA | G=86 | H=e | I=NA | K=43 | L=e | M=NA | O=XX | Q=XX | S=142 | T=e | U=XX
+r18: A=For water treatment | C=37 | D=e | E=NA | G=14 | H=e | I=NA | K=XX | M=NA | O=XX | Q=XX | S=51 | T=e | U=XX
+r19: A=Total | C=50 | E=8420 | G=100 | I=21100 | K=43 | M=7040 | O=XX | Q=XX | S=193 | U=36600
+r20: A=Grand total | C=4160 | E=847000 | G=2740 | I=426000 | K=18400 | M=1110000 | O=14500 | Q=118000 | S=39800 | U=2500000
+r21: A=2022:
+r22: A=Bulk | C=1050 | E=114000 | G=1920 | I=156000 | K=16100 | M=885000 | O=16700 | Q=152000 | S=35700 | U=1310000
+r23: A=Compressed pellets | C=1090 | E=245000 | G=423 | I=89500 | K=XX | M=XX | O=XX | Q=XX | S=1510 | U=335000
+r24: A=Packaged:
+r25: A=Less-than-5-pound units | C=248 | D=e | E=NA | G=112 | H=e | I=NA | K=18 | L=e | M=NA | O=XX | Q=XX | S=378 | T=e | U=XX
+r26: A=5-pound or larger units | C=1540 | D=e | E=NA | G=882 | H=e | I=NA | K=318 | L=e | M=NA | O=XX | Q=XX | S=2740 | T=e | U=XX
+r27: A=Total | C=1790 | E=494000 | G=994 | I=185000 | K=336 | M=47000 | O=XX | Q=XX | S=3120 | U=725000
+r28: A=Pressed blocks:
+r29: A=For livestock | C=13 | D=e | E=NA | G=169 | H=e | I=NA | K=36 | L=e | M=NA | O=XX | Q=XX | S=142 | T=e | U=XX
+r30: A=For water treatment | C=16 | D=e | E=NA | G=14 | H=e | I=NA | K=XX | M=NA | O=XX | Q=XX | S=51 | T=e | U=XX
+r31: A=Total | C=29 | E=6650 | G=183 | I=39900 | K=36 | M=5820 | O=XX | Q=XX | S=248 | U=52400
+r32: A=Grand total | C=3950 | E=859000 | G=3520 | I=470000 | K=16400 | M=938000 | O=16700 | Q=152000 | S=40600 | U=2420000
+r33: A=eEstmiated.  NA Not available.  XX Not applicable.
+r34: A=1Table includes data available through August 16, 2024. Data are rounded to no more than t...
+r35: A=2As reported at salt production locations, the term “sold or used” indicates that some sal...
+
+### Sheet "T5": 21 rows x 9 columns (Excel rows 1..21, columns A..I)
+merged cells: A2:I2, A19:I19, G6:I6, A5:I5, A1:I1, A17:I17, A18:I18, A3:I3, A4:I4, A20:I20, A21:I21, C6:E6
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 5
+r2: A=SALT SOLD OR USED BY PRODUCERS IN THE UNITED STATES, BY STATE1, 2
+r3: (blank)
+r4: A=(Thousand metric tons and thousand dollars)
+r5: (blank)
+r6: C=2021 | G=2022
+r7: A=State | C=Quantity | E=Value | G=Quantity | I=Value
+r8: A=Kansas | C=2330 | E=206000 | G=2760 | I=237000
+r9: A=Louisiana | C=13500 | E=457000 | G=13700 | I=357000
+r10: A=New York | C=6240 | E=575000 | G=6270 | I=521000
+r11: A=Texas | C=6590 | E=195000 | G=6720 | I=176000
+r12: A=Utah | C=2010 | E=232000 | G=2060 | I=311000
+r13: A=Other Eastern States3 | C=7800 | E=626000 | G=7850 | I=709000
+r14: A=Other Western States4 | C=1330 | E=207000 | G=1240 | I=109000
+r15: A=Total | C=39800 | E=2500000 | G=40600 | I=2420000
+r16: A=Puerto Ricoe | C=45 | E=1800 | G=45 | I=1800
+r17: A=eEstimated.
+r18: A=1Table includes data available through September 16, 2024. Data are rounded to no more tha...
+r19: A=2The term “sold or used” indicates that some salt, usually salt brine, is not sold but is ...
+r20: A=3Includes Alabama, Michigan, Ohio, Tennessee, Virginia, and West Virginia.
+r21: A=4Includes Arizona, California, Nevada, New Mexico, and Oklahoma.
+
+### Sheet "T6 ": 58 rows x 21 columns (Excel rows 1..58, columns A..U)
+merged cells: S7:U7, A54:U54, G6:I6, A56:U56, A3:U3, A55:U55, S6:U6, A2:U2, A57:U57, A5:U5, C7:E7, K7:M7, A53:U53, A4:U4, K6:M6, O7:Q7, A58:U58, C6:E6, O6:Q6, A1:U1, G7:I7
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 6
+r2: A=DISTRIBUTION OF DOMESTIC AND IMPORTED SALT BY PRODUCERS IN THE UNITED STATES, BY END USE A...
+r3: (blank)
+r4: A=(Thousand metric tons)
+r5: (blank)
+r6: C=Vacuum
+r7: C=and open pans | G=Solar | K=Rock | O=Brine | S=Total3
+r8: A=End use | C=2021 | E=2022 | G=2021 | I=2022 | K=2021 | M=2022 | O=2021 | Q=2022 | S=2021 | U=2022
+r9: A=Chemical:
+r10: A=Chloralkali producers | C=442 | E=2 | G=287 | I=301 | K=699 | M=440 | O=14900 | Q=15500 | S=16300 | U=16300
+r11: A=Other chemical | C=364 | E=278 | G=223 | I=173 | K=483 | M=380 | O=526 | Q=579 | S=1600 | U=1410
+r12: A=Total | C=806 | E=280 | G=511 | I=475 | K=1180 | M=820 | O=15400 | Q=16100 | S=17900 | U=17700
+r13: A=Food-processing industry:
+r14: A=Meat packers | C=227 | E=213 | G=53 | I=54 | K=15 | M=12 | O=-- | Q=-- | S=295 | U=279
+r15: A=Dairy | C=163 | E=152 | G=12 | I=13 | K=6 | M=2 | O=-- | Q=-- | S=181 | U=167
+r16: A=Canning | C=148 | E=131 | G=26 | I=27 | K=5 | M=1 | O=-- | Q=-- | S=179 | U=159
+r17: A=Baking | C=181 | E=169 | G=5 | I=5 | K=8 | M=4 | O=-- | Q=-- | S=193 | U=178
+r18: A=Grain mill products | C=89 | E=79 | G=11 | I=12 | K=12 | M=6 | O=-- | Q=-- | S=111 | U=96
+r19: A=Other food processing | C=643 | E=591 | G=245 | I=227 | K=68 | M=57 | O=3 | Q=3 | S=956 | U=875
+r20: A=Total | C=1450 | E=1340 | G=351 | I=338 | K=113 | M=81 | O=3 | Q=3 | S=1920 | U=1750
+r21: A=General industrial:
+r22: A=Textiles and dyeing | C=9 | E=9 | G=26 | I=24 | K=4 | M=3 | O=-- | Q=-- | S=39 | U=34
+r23: A=Metal processing | C=4 | E=3 | G=3 | I=2 | K=21 | M=15 | O=-- | Q=-- | S=28 | U=21
+r24: A=Rubber | C=2 | E=2 | G=1 | I=1 | K=5 | M=1 | O=-- | Q=-- | S=8 | U=4
+r25: A=Oil and gas exploration | C=87 | E=86 | G=163 | I=171 | K=41 | M=31 | O=5 | Q=5 | S=296 | U=292
+r26: A=Pulp and paper | C=7 | E=7 | G=44 | I=34 | K=17 | M=9 | O=-- | Q=-- | S=68 | U=50
+r27: A=Tanning and (or) leather | C=1 | E=1 | G=16 | I=17 | K=27 | M=20 | O=-- | Q=-- | S=44 | U=38
+r28: A=Other industrial | C=54 | E=50 | G=87 | I=84 | K=259 | M=234 | O=-- | Q=-- | S=401 | U=369
+r29: A=Total | C=164 | E=158 | G=340 | I=333 | K=374 | M=312 | O=5 | Q=5 | S=882 | U=807
+r30: A=Agricultural:
+r31: A=Feed retailers and (or) dealers mixers | C=239 | E=221 | G=332 | I=335 | K=205 | M=142 | O=-- | Q=-- | S=776 | U=698
+r32: A=Feed manufacturers | C=74 | E=73 | G=75 | I=75 | K=349 | M=293 | O=-- | Q=-- | S=497 | U=440
+r33: A=Direct-buying end user | C=18 | E=16 | G=23 | I=23 | K=70 | M=66 | O=-- | Q=-- | S=110 | U=104
+r34: A=Total | C=330 | E=310 | G=429 | I=432 | K=624 | M=501 | O=-- | Q=-- | S=1380 | U=1240
+r35: A=Water treatment:
+r36: A=Government (Federal, State, local) | C=76 | E=69 | G=115 | I=88 | K=126 | M=92 | O=(4) | Q=(4) | S=317 | U=249
+r37: A=Commercial or other | C=32 | E=30 | G=54 | I=47 | K=62 | M=34 | O=1 | Q=1 | S=149 | U=112
+r38: A=Total | C=108 | E=98 | G=169 | I=136 | K=187 | M=126 | O=1 | Q=1 | S=466 | U=361
+r39: A=Ice control and (or) stabilization:
+r40: A=Government (Federal, State, local) | C=14 | E=15 | G=482 | I=358 | K=15000 | M=14200 | O=2 | Q=2 | S=15500 | U=14500
+r41: A=Commercial or other | C=73 | E=51 | G=320 | I=268 | K=3350 | M=3890 | O=-- | Q=-- | S=3740 | U=4210
+r42: A=Total | C=87 | E=66 | G=802 | I=626 | K=18300 | M=18000 | O=2 | Q=2 | S=19200 | U=18700
+r43: A=Distributors:
+r44: A=Agricultural | C=113 | E=84 | G=132 | I=108 | K=199 | M=143 | O=-- | Q=-- | S=443 | U=335
+r45: A=Grocery wholesalers and (or) retailers | C=369 | E=313 | G=187 | I=161 | K=166 | M=143 | O=-- | Q=-- | S=722 | U=618
+r46: A=Institutional wholesalers and end users | C=162 | E=146 | G=83 | I=72 | K=125 | M=112 | O=-- | Q=-- | S=370 | U=329
+r47: A=Water-conditioning | C=133 | E=128 | G=346 | I=368 | K=37 | M=13 | O=(4) | Q=(4) | S=516 | U=510
+r48: A=U.S. Government resale | C=34 | E=-- | G=92 | I=(4) | K=241 | M=90 | O=-- | Q=-- | S=367 | U=90
+r49: A=Other wholesalers and (or) retailers | C=1220 | E=1110 | G=1020 | I=1050 | K=216 | M=205 | O=-- | Q=-- | S=2460 | U=2370
+r50: A=Total | C=2030 | E=1790 | G=1860 | I=1760 | K=984 | M=706 | O=(4) | Q=(4) | S=4880 | U=4250
+r51: A=Other5 | C=138 | E=131 | G=314 | I=314 | K=46 | M=14 | O=-- | Q=-- | S=499 | U=456
+r52: A=Grand total | C=5120 | E=4160 | G=4780 | I=4410 | K=21800 | M=20600 | O=15400 | Q=16100 | S=47100 | U=45300
+r53: A=-- Zero.
+r54: A=1Table includes data available through September 16, 2024. Data are rounded to no more tha...
+r55: A=2The quantity of imports included in the total for each type of salt is the amount reporte...
+r56: A=3Because data include salt imported, produced, and (or) sold from inventory from regional ...
+r57: A=4Less than ½ unit.
+r58: A=5Includes exports.
+
+### Sheet "T7": 69 rows x 17 columns (Excel rows 1..69, columns A..Q)
+merged cells: K8:M8, A6:Q6, A67:Q67, A3:Q3, A69:Q69, A4:Q4, A65:Q65, C8:E8, A2:Q2, K7:Q7, A64:Q64, C7:I7, A68:Q68, A66:Q66, A1:Q1, A5:Q5
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 7
+r2: A=DISTRIBUTION OF DOMESTIC AND IMPORTED EVAPORATED AND ROCK SALT IN THE UNITED
+r3: A=STATES, BY DESTINATION1, 2
+r4: (blank)
+r5: A=(Thousand metric tons)
+r6: (blank)
+r7: C=2021 | K=2022
+r8: C=Evaporated | K=Evaporated
+r9: C=Vacuum and | K=Vacuum and
+r10: A=Destination | C=open pans | E=Solar | G=Rock | I=Total | K=open pans | M=Solar | O=Rock | Q=Total
+r11: A=Alabama | C=54 | E=15 | G=49 | I=119 | K=46 | M=14 | O=44 | Q=103
+r12: A=Alaska | C=1 | E=5 | G=(3) | I=6 | K=1 | M=3 | O=(3) | Q=4
+r13: A=Arizona | C=50 | E=88 | G=26 | I=164 | K=41 | M=75 | O=1 | Q=117
+r14: A=Arkansas | C=58 | E=9 | G=50 | I=117 | K=41 | M=7 | O=52 | Q=101
+r15: A=California | C=267 | E=743 | G=72 | I=1080 | K=239 | M=728 | O=40 | Q=1010
+r16: A=Colorado | C=23 | E=106 | G=86 | I=215 | K=18 | M=87 | O=76 | Q=181
+r17: A=Connecticut | C=11 | E=5 | G=290 | I=305 | K=10 | M=4 | O=258 | Q=272
+r18: A=Delaware | C=8 | E=9 | G=30 | I=47 | K=7 | M=6 | O=26 | Q=40
+r19: A=District of Columbia | C=-- | E=-- | G=16 | I=16 | K=-- | M=(3) | O=14 | Q=14
+r20: A=Florida | C=126 | E=186 | G=56 | I=368 | K=105 | M=151 | O=49 | Q=305
+r21: A=Georgia | C=146 | E=100 | G=67 | I=313 | K=122 | M=78 | O=59 | Q=259
+r22: A=Hawaii | C=1 | E=2 | G=-- | I=3 | K=1 | M=2 | O=-- | Q=3
+r23: A=Idaho | C=58 | E=313 | G=51 | I=421 | K=24 | M=237 | O=(3) | Q=261
+r24: A=Illinois | C=397 | E=126 | G=2050 | I=2570 | K=291 | M=121 | O=2160 | Q=2570
+r25: A=Indiana | C=285 | E=109 | G=515 | I=909 | K=248 | M=112 | O=380 | Q=739
+r26: A=Iowa | C=219 | E=133 | G=567 | I=919 | K=126 | M=122 | O=315 | Q=563
+r27: A=Kansas | C=128 | E=51 | G=825 | I=1000 | K=73 | M=52 | O=871 | Q=995
+r28: A=Kentucky | C=74 | E=6 | G=954 | I=1030 | K=63 | M=5 | O=877 | Q=945
+r29: A=Louisiana | C=114 | E=11 | G=74 | I=199 | K=109 | M=10 | O=63 | Q=182
+r30: A=Maine | C=16 | E=2 | G=69 | I=87 | K=16 | M=2 | O=60 | Q=77
+r31: A=Maryland | C=69 | E=39 | G=416 | I=525 | K=64 | M=38 | O=361 | Q=463
+r32: A=Massachusetts | C=38 | E=18 | G=376 | I=432 | K=34 | M=15 | O=349 | Q=398
+r33: A=Michigan | C=268 | E=31 | G=2090 | I=2390 | K=244 | M=30 | O=2930 | Q=3210
+r34: A=Minnesota | C=123 | E=245 | G=666 | I=1030 | K=101 | M=232 | O=671 | Q=1000
+r35: A=Mississippi | C=26 | E=5 | G=125 | I=155 | K=21 | M=4 | O=76 | Q=101
+r36: A=Missouri | C=198 | E=157 | G=363 | I=718 | K=105 | M=144 | O=388 | Q=638
+r37: A=Montana | C=1 | E=32 | G=26 | I=59 | K=1 | M=24 | O=(3) | Q=25
+r38: A=Nebraska | C=102 | E=58 | G=124 | I=284 | K=51 | M=52 | O=127 | Q=230
+r39: A=Nevada | C=12 | E=42 | G=77 | I=131 | K=11 | M=37 | O=1 | Q=49
+r40: A=New Hampshire | C=11 | E=7 | G=150 | I=168 | K=9 | M=5 | O=125 | Q=139
+r41: A=New Jersey | C=93 | E=34 | G=509 | I=636 | K=83 | M=25 | O=414 | Q=523
+r42: A=New Mexico | C=30 | E=176 | G=(3) | I=206 | K=27 | M=186 | O=(3) | Q=214
+r43: A=New York | C=183 | E=39 | G=3270 | I=3490 | K=164 | M=32 | O=3040 | Q=3240
+r44: A=North Carolina | C=135 | E=65 | G=126 | I=326 | K=126 | M=61 | O=106 | Q=293
+r45: A=North Dakota | C=5 | E=14 | G=3 | I=23 | K=5 | M=13 | O=5 | Q=22
+r46: A=Ohio | C=476 | E=68 | G=2360 | I=2900 | K=416 | M=71 | O=1970 | Q=2460
+r47: A=Oklahoma | C=55 | E=30 | G=59 | I=144 | K=30 | M=33 | O=70 | Q=133
+r48: A=Oregon | C=23 | E=72 | G=78 | I=173 | K=21 | M=65 | O=1 | Q=87
+r49: A=Pennsylvania | C=193 | E=129 | G=2050 | I=2370 | K=174 | M=107 | O=1840 | Q=2120
+r50: A=Rhode Island | C=2 | E=1 | G=97 | I=100 | K=2 | M=1 | O=87 | Q=90
+r51: A=South Carolina | C=64 | E=16 | G=25 | I=105 | K=57 | M=16 | O=22 | Q=94
+r52: A=South Dakota | C=33 | E=58 | G=28 | I=119 | K=28 | M=57 | O=37 | Q=122
+r53: A=Tennessee | C=95 | E=15 | G=290 | I=400 | K=85 | M=15 | O=245 | Q=345
+r54: A=Texas | C=351 | E=265 | G=85 | I=701 | K=319 | M=266 | O=57 | Q=641
+r55: A=Utah | C=38 | E=281 | G=191 | I=510 | K=25 | M=234 | O=37 | Q=296
+r56: A=Vermont | C=3 | E=1 | G=392 | I=396 | K=3 | M=1 | O=342 | Q=345
+r57: A=Virginia | C=79 | E=37 | G=354 | I=469 | K=73 | M=33 | O=271 | Q=377
+r58: A=Washington | C=34 | E=269 | G=52 | I=355 | K=37 | M=251 | O=1 | Q=289
+r59: A=West Virginia | C=25 | E=8 | G=274 | I=308 | K=24 | M=8 | O=275 | Q=307
+r60: A=Wisconsin | C=248 | E=182 | G=1130 | I=1560 | K=241 | M=187 | O=1400 | Q=1830
+r61: A=Wyoming | C=3 | E=48 | G=1 | I=52 | K=3 | M=35 | O=1 | Q=39
+r62: A=Other4 | C=70 | E=314 | G=192 | I=576 | K=-- | M=315 | O=(3) | Q=(3)
+r63: A=Total5 | C=5120 | E=4780 | G=21800 | I=31700 | K=4160 | M=4410 | O=20600 | Q=28900
+r64: A=-- Zero.
+r65: A=1Table includes data available through August 15, 2024. Data are rounded to no more than t...
+r66: A=2Each type of salt includes domestic and imported quantities. Brine is excluded because it...
+r67: A=3Less than ½ unit.
+r68: A=4Includes exports and shipments to overseas areas administered by the United States, to Pu...
+r69: A=5Because data include salt imported, purchased, and (or) sold from inventory from regional...
+
+### Sheet "T8": 25 rows x 9 columns (Excel rows 1..25, columns A..I)
+merged cells: A25:I25, A2:I2, A5:I5, A1:I1, A23:I23, A3:I3, A6:I6, A22:I22, A4:I4, A24:I24
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 8
+r2: A=AVERAGE VALUE OF SALT, BY PRODUCT FORM AND
+r3: A=TYPE1, 2
+r4: (blank)
+r5: A=(Dollars per metric ton)
+r6: (blank)
+r7: C=Vacuum
+r8: C=and
+r9: A=Product form and year | C=open pans | E=Solar | G=Rock | I=Brine
+r10: A=2021:
+r11: A=Bulk | C=133.53 | E=87.01 | G=56.81 | I=8.14
+r12: A=Compressed pellets | C=191.39 | E=225.42 | G=XX | I=XX
+r13: A=Packaged | C=243.69 | E=221.15 | G=163.85 | I=XX
+r14: A=Average3 | C=203.72 | E=153.52 | G=59.88 | I=8.14
+r15: A=Pressed blocks | C=169.75 | E=210.97 | G=164.38 | I=XX
+r16: A=2022:
+r17: A=Bulk | C=108.8 | E=81.15 | G=55.13 | I=9.11
+r18: A=Compressed pellets | C=225.88 | E=210.98 | G=XX | I=XX
+r19: A=Packaged | C=276.35 | E=185.83 | G=139.39 | I=XX
+r20: A=Average3 | C=217.58 | E=128.87 | G=56.86 | I=9.11
+r21: A=Pressed blocks | C=230.45 | E=218.43 | G=162.06 | I=XX
+r22: A=XX Not applicable.
+r23: A=1Table includes data available through September 16, 2024.
+r24: A=2Net selling value, free on board plant, excluding container costs.
+r25: A=3Salt value data reported prior to 1984 were an aggregate value per metric ton of bulk, co...
+
+### Sheet "T9": 37 rows x 9 columns (Excel rows 1..37, columns A..I)
+merged cells: A33:I33, A2:I2, G6:I6, A5:I5, A37:I37, A32:I32, A36:I36, A1:I1, A3:I3, A34:I34, A35:I35, A4:I4, C6:E6
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 9
+r2: A=U.S. EXPORTS OF SALT, BY COUNTRY OR LOCALITY1
+r3: (blank)
+r4: A=(Thousand metric tons and thousand dollars)
+r5: (blank)
+r6: C=2021 | G=2022
+r7: A=Country or locality | C=Quantity | E=Value2 | G=Quantity | I=Value2
+r8: A=Australia | C=1 | E=878 | G=1 | I=1100
+r9: A=Bahamas, The | C=1 | E=535 | G=1 | I=556
+r10: A=Belgium | C=5 | E=4930 | G=4 | I=3980
+r11: A=Brazil | C=3 | E=7280 | G=1 | I=1350
+r12: A=Canada | C=877 | E=71600 | G=795 | I=77400
+r13: A=China | C=46 | E=42400 | G=17 | I=34200
+r14: A=Colombia | C=1 | E=1440 | G=1 | I=1250
+r15: A=Costa Rica | C=1 | E=670 | G=2 | I=965
+r16: A=Dominican Republic | C=4 | E=2130 | G=1 | I=623
+r17: A=El Salvador | C=1 | E=344 | G=1 | I=760
+r18: A=Germany | C=14 | E=14400 | G=6 | I=15900
+r19: A=Honduras | C=1 | E=329 | G=1 | I=246
+r20: A=Ireland | C=1 | E=2570 | G=1 | I=2380
+r21: A=Japan | C=1 | E=2430 | G=1 | I=2350
+r22: A=Korea, Republic of | C=1 | E=1680 | G=2 | I=2610
+r23: A=Mexico | C=32 | E=15200 | G=31 | I=17900
+r24: A=Netherlands | C=1 | E=650 | G=(3) | I=433
+r25: A=Panama | C=1 | E=401 | G=1 | I=826
+r26: A=Saudi Arabia | C=1 | E=694 | G=1 | I=462
+r27: A=Singapore | C=4 | E=2780 | G=4 | I=3990
+r28: A=United Arab Emirates | C=1 | E=441 | G=(3) | I=342
+r29: A=United Kingdom | C=3 | E=2810 | G=2 | I=2860
+r30: A=Other4 | C=12 | E=8910 | G=12 | I=11200
+r31: A=Total | C=1010 | E=186000 | G=886 | I=184000
+r32: A=1Table includes data available through August 9, 2024. Data are rounded to no more than th...
+r33: A=2Free alongside ship value at U.S. ports.
+r34: A=3Less than ½ unit.
+r35: A=4Includes exports to 96 other countries or localities.
+r36: (blank)
+r37: A=Source: U.S. Census Bureau.
+
+### Sheet "T10": 39 rows x 9 columns (Excel rows 1..39, columns A..I)
+merged cells: A2:I2, G6:I6, A5:I5, A37:I37, A36:I36, A1:I1, A3:I3, A39:I39, A34:I34, A35:I35, A4:I4, A38:I38, C6:E6
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 10
+r2: A=U.S. EXPORTS OF SALT, BY CUSTOMS DISTRICT1
+r3: (blank)
+r4: A=(Thousand metric tons and thousand dollars)
+r5: (blank)
+r6: C=2021 | G=2022
+r7: A=District | C=Quantity | E=Value2 | G=Quantity | I=Value2
+r8: A=Anchorage, AK | C=4 | E=1250 | G=1 | I=770
+r9: A=Baltimore, MD | C=4 | E=4700 | G=6 | I=9470
+r10: A=Buffalo, NY | C=51 | E=10000 | G=178 | I=15000
+r11: A=Chicago, IL | C=2 | E=1420 | G=2 | I=1870
+r12: A=Cleveland, OH | C=515 | E=19900 | G=333 | I=17000
+r13: A=Detroit, MI | C=71 | E=18500 | G=57 | I=20400
+r14: A=El Paso, TX | C=3 | E=1370 | G=2 | I=448
+r15: A=Great Falls, MT | C=6 | E=1360 | G=7 | I=1510
+r16: A=Houston, TX | C=7 | E=3100 | G=6 | I=2530
+r17: A=Laredo, TX | C=20 | E=9500 | G=21 | I=11600
+r18: A=Los Angeles, CA | C=49 | E=47700 | G=17 | I=27300
+r19: A=Miami, FL | C=6 | E=4270 | G=5 | I=3490
+r20: A=New Orleans, LA | C=1 | E=506 | G=1 | I=550
+r21: A=New York, NY | C=11 | E=9420 | G=9 | I=12900
+r22: A=Nogales, AZ | C=3 | E=953 | G=2 | I=1050
+r23: A=Norfolk, VA | C=5 | E=10500 | G=8 | I=18500
+r24: A=Ogdensburg, NY | C=40 | E=8440 | G=37 | I=8910
+r25: A=Pembina, ND | C=5 | E=2010 | G=5 | I=2950
+r26: A=Philadelphia, PA | C=10 | E=9620 | G=1 | I=1110
+r27: A=San Diego, CA | C=6 | E=3270 | G=6 | I=4850
+r28: A=San Francisco, CA | C=1 | E=472 | G=1 | I=792
+r29: A=Savannah, GA | C=1 | E=619 | G=23 | I=4670
+r30: A=Seattle, WA | C=9 | E=3820 | G=10 | I=3880
+r31: A=St. Albans, VT | C=1 | E=252 | G=1 | I=223
+r32: A=Other4 | C=179 | E=12500 | G=147 | I=11900
+r33: A=Total | C=1010 | E=186000 | G=886 | I=184000
+r34: A=1Table includes data available through August 9, 2024. Data are rounded to no more than th...
+r35: A=2Free alongside ship value at U.S. ports.
+r36: A=3Less than ½ unit.
+r37: A=4Customs district unidentified but assumed to be rail and (or) truck shipments to Canada t...
+r38: (blank)
+r39: A=Source: U.S. Census Bureau.
+
+### Sheet "T11": 37 rows x 9 columns (Excel rows 1..37, columns A..I)
+merged cells: A2:I2, A33:I33, G6:I6, A5:I5, A37:I37, A32:I32, A36:I36, A1:I1, A3:I3, A34:I34, A35:I35, A4:I4, C6:E6
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 11
+r2: A=U.S. IMPORTS FOR CONSUMPTION OF SALT, BY COUNTRY OR LOCALITY1
+r3: (blank)
+r4: A=(Thousand metric tons and thousand dollars)
+r5: (blank)
+r6: C=2021 | G=2022
+r7: A=Country or locality | C=Quantity | E=Value2 | G=Quantity | I=Value2
+r8: A=Australia | C=5 | E=1750 | G=6 | I=3680
+r9: A=Bahamas, The | C=352 | E=12700 | G=599 | I=21500
+r10: A=Brazil | C=418 | E=9060 | G=595 | I=13100
+r11: A=Canada | C=5610 | E=228000 | G=4380 | I=180000
+r12: A=Chile | C=5150 | E=164000 | G=5350 | I=151000
+r13: A=China | C=30 | E=2940 | G=500 | I=13600
+r14: A=Dominican Republic | C=2 | E=343 | G=2 | I=350
+r15: A=Egypt | C=1410 | E=41300 | G=1100 | I=36000
+r16: A=Germany | C=6 | E=4980 | G=69 | I=4480
+r17: A=Ireland | C=172 | E=30200 | G=156 | I=42700
+r18: A=Israel | C=25 | E=12200 | G=26 | I=15600
+r19: A=Italy | C=118 | E=10500 | G=152 | I=11900
+r20: A=Korea, Republic of | C=46 | E=4390 | G=155 | I=4090
+r21: A=Mexico | C=2360 | E=58900 | G=2500 | I=36900
+r22: A=Morocco | C=41 | E=1720 | G=85 | I=3420
+r23: A=Netherlands | C=397 | E=14000 | G=408 | I=25200
+r24: A=Pakistan | C=1210 | E=19500 | G=1470 | I=19200
+r25: A=Peru | C=39 | E=691 | G=221 | I=3950
+r26: A=South Africa | C=4 | E=4250 | G=15 | I=3630
+r27: A=Spain | C=54 | E=25800 | G=130 | I=27700
+r28: A=Tunisia | C=(3) | E=172 | G=(3) | I=142
+r29: A=Turkey | C=41 | E=5470 | G=49 | I=7590
+r30: A=Other4 | C=196 | E=34900 | G=336 | I=40800
+r31: A=Total | C=17700 | E=688000 | G=18300 | I=666000
+r32: A=1Table includes data available through August 9, 2024. Data are rounded to no more than th...
+r33: A=2Customs value.
+r34: A=3Less than ½ unit.
+r35: A=4Includes imports from 55 other countries or localities.
+r36: (blank)
+r37: A=Source: U.S. Census Bureau.
+
+### Sheet "T12": 48 rows x 9 columns (Excel rows 1..48, columns A..I)
+merged cells: A43:I43, A2:I2, G6:I6, A5:I5, A46:I46, A47:I47, A44:I44, A1:I1, A45:I45, A3:I3, A4:I4, A48:I48, C6:E6
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 12
+r2: A=U.S. IMPORTS OF SALT, BY CUSTOMS DISTRICT1
+r3: (blank)
+r4: A=(Thousand metric tons and thousand dollars)
+r5: (blank)
+r6: C=2021 | G=2022
+r7: A=District | C=Quantity | E=Value2 | G=Quantity | I=Value2
+r8: A=Baltimore, MD | C=1050 | E=45000 | G=978 | I=39600
+r9: A=Boston, MA | C=1250 | E=37300 | G=1150 | I=40300
+r10: A=Buffalo, NY | C=318 | E=14400 | G=152 | I=9290
+r11: A=Charleston, SC | C=142 | E=7280 | G=149 | I=7040
+r12: A=Chicago, IL | C=1660 | E=55700 | G=1970 | I=66700
+r13: A=Cleveland, OH | C=814 | E=28200 | G=253 | I=8940
+r14: A=Columbia-Snake, OR | C=118 | E=4870 | G=136 | I=5720
+r15: A=Detroit, MI | C=1300 | E=56500 | G=916 | I=46000
+r16: A=Duluth, MN | C=71 | E=7510 | G=70 | I=7510
+r17: A=El Paso, TX | C=(3) | E=70 | G=25 | I=83
+r18: A=Houston-Galveston, TX | C=21 | E=5850 | G=5 | I=5970
+r19: A=Laredo, TX | C=1030 | E=9240 | G=1540 | I=4910
+r20: A=Los Angeles, CA | C=226 | E=15700 | G=174 | I=17300
+r21: A=Miami, FL | C=32 | E=3290 | G=9 | I=3370
+r22: A=Milwaukee, WI | C=950 | E=30200 | G=736 | I=23900
+r23: A=Minneapolis, MN | C=213 | E=9100 | G=313 | I=10700
+r24: A=Mobile, AL | C=50 | E=5400 | G=9 | I=5680
+r25: A=New Orleans, LA | C=1150 | E=36600 | G=1240 | I=34700
+r26: A=New York, NY | C=3640 | E=105000 | G=3750 | I=93000
+r27: A=Nogales, AZ | C=25 | E=705 | G=400 | I=3810
+r28: A=Norfolk, VA | C=96 | E=52600 | G=233 | I=68000
+r29: A=Ogdensburg, NY | C=169 | E=21900 | G=106 | I=5410
+r30: A=Pembina, ND | C=91 | E=9420 | G=128 | I=13600
+r31: A=Philadelphia, PA | C=997 | E=34300 | G=1200 | I=34600
+r32: A=Portland, ME | C=569 | E=22700 | G=820 | I=29200
+r33: A=Providence, RI | C=520 | E=11400 | G=464 | I=12200
+r34: A=San Diego, CA | C=163 | E=5430 | G=192 | I=6420
+r35: A=San Francisco, CA | C=185 | E=9650 | G=179 | I=8270
+r36: A=Savannah, GA | C=73 | E=4100 | G=127 | I=4710
+r37: A=Seattle, WA | C=74 | E=8080 | G=193 | I=9810
+r38: A=St. Albans, VT | C=13 | E=1630 | G=14 | I=1880
+r39: A=Tampa, FL | C=568 | E=19400 | G=492 | I=22300
+r40: A=Wilmington, NC | C=71 | E=4170 | G=146 | I=10800
+r41: A=Other4 | C=28 | E=5030 | G=33 | I=4520
+r42: A=Total | C=17700 | E=688000 | G=18300 | I=666000
+r43: A=1Table includes data available through August 9, 2024. Data are rounded to no more than th...
+r44: A=2Customs value.
+r45: A=3Less than ½ unit.
+r46: A=4Includes imports through seven other customs districts.
+r47: (blank)
+r48: A=Source: U.S. Census Bureau.
+
+### Sheet "T13": 146 rows x 12 columns (Excel rows 1..146, columns A..L)
+merged cells: A139:L139, A2:L2, A142:L142, A1:L1, A5:L5, A141:L141, A143:L143, A144:L144, A3:L3, A140:L140, A146:L146, A145:L145, A4:L4
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 13
+r2: A=SALT: WORLD PRODUCTION, BY COUNTRY1
+r3: (blank)
+r4: A=(Thousand metric tons)
+r5: (blank)
+r6: A=Country or locality2 | C=2018 | E=2019 | G=2020 | I=2021 | K=2022
+r7: A=Afghanistan, rock | C=56 | E=170 | G=57 | I=29 | J=e | K=57 | L=e
+r8: A=Algeria, brine and sea | C=321 | E=330 | F=e | G=300 | H=e | I=300 | J=e | K=300 | L=e
+r9: A=Angola | C=40 | D=e | E=130 | G=161 | I=183 | K=180 | L=e
+r10: A=Argentina, common | C=1406 | E=1412 | G=1257 | I=1300 | J=e | K=1300 | L=e
+r11: A=Armenia | C=23 | E=25 | G=28 | I=33 | K=23
+r12: A=Australia | C=12894 | E=11474 | G=11542 | I=12214 | J=r | K=11681
+r13: A=Austria:
+r14: A=Brine | C=1170 | E=1206 | G=1010 | I=1113 | K=1100 | L=e
+r15: A=Evaporatede | C=1100 | E=1000 | G=1000 | I=1000 | K=1000
+r16: A=Total | C=2270 | E=2206 | G=2010 | I=2113 | K=2100
+r17: A=Azerbaijan, marketable | C=4 | E=5 | G=4 | I=4 | K=4
+r18: A=Bangladesh, marine3 | C=1513 | E=1820 | F=e | G=1650 | H=e | I=1640 | J=e | K=1620 | L=e
+r19: A=Belarus | C=3347 | E=2949 | G=1648 | I=2000 | J=e | K=2000 | L=e
+r20: A=Bolivia, rock | C=5 | E=4 | G=15 | I=22 | K=15
+r21: A=Bosnia and Herzegovina | C=1186 | E=1203 | G=1076 | I=1106 | K=1191
+r22: A=Botswana4 | C=368 | E=384 | G=418 | I=485 | K=323
+r23: A=Brazil:
+r24: A=Rock | C=1227 | E=700 | G=464 | I=534 | K=610
+r25: A=Seae | C=6000 | E=6000 | G=6000 | I=6000 | K=6000
+r26: A=Total | C=7227 | E=6700 | G=6464 | I=6534 | K=6610
+r27: A=Bulgariae | C=2100 | E=3000 | G=3000 | I=3000 | K=3000
+r28: A=Burma, rock, crude | C=189 | E=213 | G=230 | I=162 | K=200 | L=e
+r29: A=Cambodia, marine3 | C=10 | D=e | E=30 | F=e | G=100 | H=e | I=75 | J=e | K=33
+r30: A=Canada | C=10713 | E=11936 | G=13261 | I=11818 | K=12000 | L=e
+r31: A=Chile | C=10012 | E=10477 | G=9574 | I=8565 | K=10501
+r32: A=China | C=63640 | E=67014 | G=58527 | I=57065 | K=53599
+r33: A=Colombia:
+r34: A=Rock | C=391 | E=347 | G=380 | I=342 | K=360 | L=e
+r35: A=Sea | C=52 | E=55 | F=e | G=55 | H=e | I=55 | J=e | K=55 | L=e
+r36: A=Total | C=443 | E=402 | G=435 | I=397 | K=415
+r37: A=Croatia | C=51 | E=48 | G=54 | I=55 | K=53
+r38: A=Cuba | C=193 | E=210 | G=226 | I=205 | K=196
+r39: A=Denmarke | C=600 | E=600 | G=600 | I=600 | K=600
+r40: A=Djiboutie | C=1 | E=1 | G=1 | I=1 | K=1
+r41: A=Egypte | C=2000 | E=2000 | G=1800 | I=2300 | K=2300
+r42: A=Eritrea, seae | C=310 | E=250 | F=r | G=220 | H=r | I=240 | J=r | K=240
+r43: A=Ethiopia, rocke, 3 | C=450 | E=450 | G=450 | I=450 | K=450
+r44: A=France | C=5653 | E=5439 | G=5500 | H=e | I=5800 | J=e | K=5500 | L=e
+r45: A=Germany:
+r46: A=Evaporated, including sea | C=982 | E=983 | G=986 | I=995 | J=r | K=952
+r47: A=Industrial brines | C=8090 | E=8226 | G=7965 | I=8268 | J=r | K=6771
+r48: A=Rock and other brines | C=7176 | E=7419 | G=5276 | I=8405 | J=r | K=6729
+r49: A=Total | C=16248 | E=16628 | G=14227 | I=17668 | J=r | K=14452
+r50: A=Ghanae | C=300 | E=350 | G=250 | I=400 | K=400
+r51: A=Greecee | C=160 | E=160 | G=160 | I=160 | K=160
+r52: A=India, other | C=30000 | D=r, e | E=30033 | F=r | G=30000 | H=r, e | I=26564 | K=26599
+r53: A=Indonesiae | C=1200 | E=1200 | G=1200 | I=1200 | K=1200
+r54: A=Iran5 | C=2800 | D=e | E=2700 | G=3200 | H=e | I=2700 | J=e | K=2700 | L=e
+r55: A=Iraq | C=272 | E=270 | G=300 | I=300 | K=400 | L=e
+r56: A=Israel, marketable | C=377 | E=301 | G=275 | I=262 | K=275 | L=e
+r57: A=Italy:
+r58: A=Industrial6 | C=1515 | E=1538 | G=1193 | I=1500 | K=1461
+r59: A=Table | C=262 | E=336 | G=350 | I=403 | K=394
+r60: A=Total | C=1777 | E=1874 | G=1543 | I=1903 | K=1855
+r61: A=Japan | C=929 | E=903 | G=874 | I=855 | K=900 | L=e
+r62: A=Jordan:
+r63: A=Brine | C=49 | E=37 | G=39 | I=42 | K=45 | L=e
+r64: A=Dead sea | C=1 | E=2 | G=2 | I=2 | K=2
+r65: A=Total | C=50 | E=39 | G=41 | I=44 | K=47
+r66: A=Kazakhstan | C=886 | E=1095 | G=1237 | I=1232 | K=1678
+r67: A=Kenya, refined | C=363 | E=355 | G=356 | I=390 | J=r | K=395
+r68: A=Korea, Northe | C=100 | E=100 | G=70 | I=70 | K=80
+r69: A=Korea, Republic of | C=460 | E=433 | G=345 | I=454 | K=450 | L=e
+r70: A=Kuwait | C=59 | E=55 | G=59 | I=60 | K=60
+r71: A=Kyrgyzstan, rock | C=5 | E=6 | G=6 | H=e | I=5 | J=r, e | K=7 | L=e
+r72: A=Laos | C=1 | D=e | E=10 | G=4 | I=7 | K=--
+r73: A=Lebanone | C=3 | E=3 | G=5 | I=5 | K=10
+r74: A=Libyae | C=30 | E=40 | G=50 | I=50 | K=40
+r75: A=Madagascar, seae | C=110 | E=110 | F=r | G=120 | H=r | I=120 | J=r | K=120
+r76: A=Malta, solare | C=2 | E=2 | G=2 | I=2 | K=1
+r77: A=Mauritaniae | C=1 | E=1 | G=1 | I=1 | K=1
+r78: A=Mauritius, sea | C=1 | D=e | E=1 | G=1 | I=1 | K=1 | L=e
+r79: A=Mexicoe | C=9500 | E=9500 | G=9500 | I=8700 | K=8700
+r80: A=Mongolia | C=1 | E=1 | G=3 | I=1 | K=1 | L=e
+r81: A=Morocco, rock | C=692 | E=854 | G=491 | I=600 | J=e | K=600 | L=e
+r82: A=Mozambique, seae | C=170 | E=170 | G=170 | I=170 | K=170
+r83: A=Namibia | C=1222 | E=1041 | G=988 | I=1083 | J=r | K=1073
+r84: A=Netherlands, rock | C=6744 | E=5914 | G=5701 | I=6121 | K=5893
+r85: A=New Zealande | C=100 | E=100 | G=100 | I=100 | K=100
+r86: A=Nigere | C=30 | E=30 | G=30 | I=30 | K=30
+r87: A=Oman | C=12 | E=15 | G=12 | I=10 | K=12
+r88: A=Pakistan:
+r89: A=Rock4 | C=3959 | E=3277 | G=3482 | I=2666 | K=2670 | L=e
+r90: A=Sea | C=212 | D=e | E=243 | G=136 | I=167 | K=204 | L=e
+r91: A=Total | C=4171 | E=3520 | G=3618 | I=2833 | K=2874
+r92: A=Panama | C=38 | E=40 | F=e | G=40 | H=e | I=40 | J=e | K=40 | L=e
+r93: A=Peru | C=1510 | E=1266 | G=1031 | I=1176 | K=1094
+r94: A=Philippines, seae | C=192 | E=190 | G=120 | I=41 | K=51
+r95: A=Poland:
+r96: A=Evaporated | C=620 | E=591 | G=558 | I=553 | J=r | K=596
+r97: A=Rock | C=862 | E=920 | G=515 | I=1015 | J=r | K=1050
+r98: A=Other, recovered from brine | C=2929 | E=2929 | G=2711 | I=2723 | K=2930
+r99: A=Total | C=4411 | E=4440 | G=3784 | I=4291 | J=r | K=4576
+r100: A=Portugal, rock | C=6 | E=5 | G=4 | I=4 | K=5 | L=e
+r101: A=Romania:
+r102: A=Rock | C=49 | E=51 | G=52 | I=50 | K=49
+r103: A=Other | C=2300 | E=1934 | G=1100 | I=1200 | K=1400
+r104: A=Total | C=2349 | E=1985 | G=1152 | I=1250 | K=1449
+r105: A=Russia | C=6710 | E=8175 | G=6026 | I=8242 | K=8186
+r106: A=Saudi Arabia | C=2646 | E=2778 | G=2220 | I=2331 | K=2400 | L=e
+r107: A=Senegale | C=260 | E=260 | G=260 | I=260 | K=260
+r108: A=Serbia | C=13 | D=e | E=13 | G=13 | I=13 | K=13 | L=e
+r109: A=Slovenia | C=2 | E=1 | G=1 | I=2 | K=2
+r110: A=South Africa | C=478 | E=510 | G=538 | I=546 | K=570
+r111: A=Spain:
+r112: A=Rock | C=3200 | E=3084 | G=2499 | I=3034 | J=r | K=2700 | L=e
+r113: A=Sea, including evaporated | C=1195 | E=1134 | G=1177 | I=1169 | J=r | K=1200 | L=e
+r114: A=Total | C=4395 | E=4218 | G=3676 | I=4203 | J=r | K=3900
+r115: A=Sri Lanka | C=69 | E=57 | G=58 | H=e | I=58 | J=e | K=58 | L=e
+r116: A=Sudan | C=267 | E=197 | G=237 | I=131 | K=150 | L=e
+r117: A=Switzerland | C=492 | E=477 | G=325 | I=513 | K=423
+r118: A=Syria | C=25 | D=e | E=100 | F=e | G=100 | H=e | I=113 | K=150 | L=e
+r119: A=Taiwan | C=79 | E=76 | G=78 | I=77 | K=78
+r120: A=Tajikistan | C=37 | E=35 | G=37 | I=37 | K=37
+r121: A=Tanzania | C=36 | E=100 | G=84 | I=113 | K=182
+r122: A=Thailand | C=1487 | E=1580 | G=1440 | I=1564 | K=1737
+r123: A=Tunisia, sea | C=2117 | E=1967 | G=1666 | I=1890 | K=1158
+r124: A=Turkey | C=6299 | E=6961 | G=7698 | I=7844 | K=9086
+r125: A=Turkmenistan | C=100 | D=e | E=105 | F=e | G=95 | I=96 | K=97 | L=e
+r126: A=Ugandae | C=15 | E=15 | G=15 | I=15 | K=10
+r127: A=Ukraine | C=2192 | E=2093 | G=1717 | I=1800 | J=e | K=700 | L=e
+r128: A=United Kingdom7 | C=3430 | E=2378 | G=2328 | I=2688 | K=2700 | L=e
+r129: A=United States:
+r130: A=Brine | C=17900 | E=17900 | G=16400 | I=14500 | K=16700
+r131: A=Rock | C=18900 | E=19100 | G=18200 | I=17500 | K=15700
+r132: A=Solar | C=2950 | E=3520 | G=3410 | I=3030 | K=3420
+r133: A=Vacuum and open pan | C=4260 | E=4280 | G=4640 | I=4220 | K=3460
+r134: A=Other, from Puerto Ricoe | C=45 | E=45 | G=45 | I=45 | K=45
+r135: A=Total | C=44000 | E=44900 | G=42600 | I=39300 | K=39400
+r136: A=Vietnam | C=997 | E=945 | G=1135 | I=1208 | J=r | K=987
+r137: A=Yemen | C=100 | D=e | E=100 | F=e | G=100 | H=e | I=100 | J=e | K=159
+r138: A=Total | C=291000 | D=r | E=295000 | F=r | G=274000 | H=r | I=273000 | J=r | K=267000
+r139: A=eEstimated.  rRevised.  -- Zero.
+r140: A=1Table includes data available through August 21, 2024. All data are reported unless other...
+r141: A=2In addition to the countries and (or) localities listed, Guinea, Iceland, Mali, and Venez...
+r142: A=3Production is based on fiscal year, with a starting date of July 1 of the year shown.
+r143: A=4From natural soda ash production.
+r144: A=5Production is based on fiscal year, with a starting date of March 21 of the year shown.
+r145: A=6Does not include production from Sardinia and Sicily, which is estimated to be 200,000 me...
+r146: A=7Production is based on fiscal year, with a starting date of July 16 of the year shown.

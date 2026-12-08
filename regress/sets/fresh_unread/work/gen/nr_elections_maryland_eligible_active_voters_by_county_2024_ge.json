@@ -1,0 +1,187 @@
+{
+ "id": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge",
+ "file": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx",
+ "questions": [
+  {
+   "question": "counties where registered republicans outnumber democrats",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County').any(), axis=1)].index[0]\nheaders = {i: str(v).strip() for i, v in df.iloc[header_idx].items() if pd.notna(v) and str(v).strip()}\ndata = df.iloc[header_idx + 1:].rename(columns=headers)[list(headers.values())]\ndata = data[data['County'].notna() & ~data['County'].astype(str).str.contains('TOTAL')]\ndata['DEM'] = pd.to_numeric(data['DEM'])\ndata['REP'] = pd.to_numeric(data['REP'])\nresult = int((data['REP'] > data['DEM']).sum())",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#1"
+  },
+  {
+   "question": "unaffiliated voters in jurisdictions with over 500k total voters",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "387777",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County').any(), axis=1)].index[0]\nheaders = {i: str(v).strip() for i, v in df.iloc[header_idx].items() if pd.notna(v) and str(v).strip()}\ndata = df.iloc[header_idx + 1:].rename(columns=headers)[list(headers.values())]\ndata = data[data['County'].notna() & ~data['County'].astype(str).str.contains('TOTAL')]\ndata['TOTAL'] = pd.to_numeric(data['TOTAL'])\ndata['UNA'] = pd.to_numeric(data['UNA'])\nresult = int(data[data['TOTAL'] > 500000]['UNA'].sum())",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#2"
+  },
+  {
+   "question": "What was the average number of registered Democrats in Maryland jurisdictions that had fewer than 25,000 total eligible active voters?",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5996.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County').any(), axis=1)].index[0]\nheaders = {i: str(v).strip() for i, v in df.iloc[header_idx].items() if pd.notna(v) and str(v).strip()}\ndata = df.iloc[header_idx + 1:].rename(columns=headers)[list(headers.values())]\ndata = data[data['County'].notna() & ~data['County'].astype(str).str.contains('TOTAL')]\ndata['TOTAL'] = pd.to_numeric(data['TOTAL'])\ndata['DEM'] = pd.to_numeric(data['DEM'])\nresult = float(data[data['TOTAL'] < 25000]['DEM'].mean())",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#3"
+  },
+  {
+   "question": "What is the total number of unaffiliated voters across all Maryland jurisdictions where registered Republicans outnumber registered Democrats?",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "191437",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County').any(), axis=1)].index[0]\nheaders = {i: str(v).strip() for i, v in df.iloc[header_idx].items() if pd.notna(v) and str(v).strip()}\ndata = df.iloc[header_idx + 1:].rename(columns=headers)[list(headers.values())]\ndata = data[data['County'].notna() & ~data['County'].astype(str).str.contains('TOTAL')]\ndata['DEM'] = pd.to_numeric(data['DEM'])\ndata['REP'] = pd.to_numeric(data['REP'])\ndata['UNA'] = pd.to_numeric(data['UNA'])\nresult = int(data[data['REP'] > data['DEM']]['UNA'].sum())",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#4"
+  },
+  {
+   "question": "top 3 counties by total active registered voters",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Montgomery\", \"Prince George's\", \"Baltimore County\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County').any(), axis=1)].index[0]\nheaders = {i: str(v).strip() for i, v in df.iloc[header_idx].items() if pd.notna(v) and str(v).strip()}\ndata = df.iloc[header_idx + 1:].rename(columns=headers)[list(headers.values())]\ndata = data[data['County'].notna() & ~data['County'].astype(str).str.contains('TOTAL')]\ndata['TOTAL'] = pd.to_numeric(data['TOTAL'])\nresult = data.sort_values(by='TOTAL', ascending=False).head(3)['County'].tolist()",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#5"
+  },
+  {
+   "question": "Which Maryland jurisdiction had the lowest total number of eligible active voters for the 2024 general election?",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Kent",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County').any(), axis=1)].index[0]\nheaders = {i: str(v).strip() for i, v in df.iloc[header_idx].items() if pd.notna(v) and str(v).strip()}\ndata = df.iloc[header_idx + 1:].rename(columns=headers)[list(headers.values())]\ndata = data[data['County'].notna() & ~data['County'].astype(str).str.contains('TOTAL')]\ndata['TOTAL'] = pd.to_numeric(data['TOTAL'])\nresult = str(data.sort_values(by='TOTAL', ascending=True).iloc[0]['County'])",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#6"
+  },
+  {
+   "question": "How many Maryland counties had more than 1,000 registered Libertarian voters?",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('County', case=False).any(), axis=1)].index[0]\nheader = df.iloc[h_idx]\ncounty_col = df.columns[header == 'County'][0]\nlib_col = df.columns[header == 'LIB'][0]\n\ndata = df.iloc[h_idx+1:].copy()\ndata = data[data[county_col].notna() & (data[county_col].astype(str).str.strip() != 'TOTAL')]\nresult = int((pd.to_numeric(data[lib_col]) > 1000).sum())",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#7"
+  },
+  {
+   "question": "green party voters in counties with over 200k active voters",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3900",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('County', case=False).any(), axis=1)].index[0]\nheader = df.iloc[h_idx]\ncounty_col = df.columns[header == 'County'][0]\ntot_col = df.columns[header == 'TOTAL'][0]\ngrn_col = df.columns[header == 'GRN'][0]\n\ndata = df.iloc[h_idx+1:].copy()\ndata = data[data[county_col].notna() & (data[county_col].astype(str).str.strip() != 'TOTAL')]\ndata[tot_col] = pd.to_numeric(data[tot_col])\ndata[grn_col] = pd.to_numeric(data[grn_col])\nresult = int(data[data[tot_col] > 200000][grn_col].sum())",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#8"
+  },
+  {
+   "question": "average oth voters in counties under 50k total, rounded to two decimal places",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "277.22",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('County', case=False).any(), axis=1)].index[0]\nheader = df.iloc[h_idx]\ncounty_col = df.columns[header == 'County'][0]\ntot_col = df.columns[header == 'TOTAL'][0]\noth_col = df.columns[header == 'OTH'][0]\n\ndata = df.iloc[h_idx+1:].copy()\ndata = data[data[county_col].notna() & (data[county_col].astype(str).str.strip() != 'TOTAL')]\ndata[tot_col] = pd.to_numeric(data[tot_col])\ndata[oth_col] = pd.to_numeric(data[oth_col])\nresult = round(float(data[data[tot_col] < 50000][oth_col].mean()), 2)",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#9"
+  },
+  {
+   "question": "What is the total number of registered Republicans in counties that have more than 100,000 registered Democrats?",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "485352",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('County', case=False).any(), axis=1)].index[0]\nheader = df.iloc[h_idx]\ncounty_col = df.columns[header == 'County'][0]\ndem_col = df.columns[header == 'DEM'][0]\nrep_col = df.columns[header == 'REP'][0]\n\ndata = df.iloc[h_idx+1:].copy()\ndata = data[data[county_col].notna() & (data[county_col].astype(str).str.strip() != 'TOTAL')]\ndata[dem_col] = pd.to_numeric(data[dem_col])\ndata[rep_col] = pd.to_numeric(data[rep_col])\nresult = int(data[data[dem_col] > 100000][rep_col].sum())",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#10"
+  },
+  {
+   "question": "more registered libertarians, anne arundel or montgomery?",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Anne Arundel",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('County', case=False).any(), axis=1)].index[0]\nheader = df.iloc[h_idx]\ncounty_col = df.columns[header == 'County'][0]\nlib_col = df.columns[header == 'LIB'][0]\n\ndata = df.iloc[h_idx+1:].copy()\ndata = data[data[county_col].notna() & (data[county_col].astype(str).str.strip() != 'TOTAL')]\naa_lib = pd.to_numeric(data[data[county_col].str.strip() == 'Anne Arundel'][lib_col].values[0])\nm_lib = pd.to_numeric(data[data[county_col].str.strip() == 'Montgomery'][lib_col].values[0])\nresult = 'Anne Arundel' if aa_lib > m_lib else 'Montgomery'",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#11"
+  },
+  {
+   "question": "Did Prince George's County have more registered Democratic voters than Montgomery County for the 2024 general election?",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('County', case=False).any(), axis=1)].index[0]\nheader = df.iloc[h_idx]\ncounty_col = df.columns[header == 'County'][0]\ndem_col = df.columns[header == 'DEM'][0]\n\ndata = df.iloc[h_idx+1:].copy()\ndata = data[data[county_col].notna() & (data[county_col].astype(str).str.strip() != 'TOTAL')]\npg_dem = pd.to_numeric(data[data[county_col].str.strip() == \"Prince George's\"][dem_col].values[0])\nm_dem = pd.to_numeric(data[data[county_col].str.strip() == 'Montgomery'][dem_col].values[0])\nresult = 'yes' if pg_dem > m_dem else 'no'",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#12"
+  },
+  {
+   "question": "How many jurisdictions in Maryland had more than 50,000 registered unaffiliated voters for the 2024 general election?",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('County').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = df.iloc[header_idx].values\ndf_data = df_data[df_data['County'].notna()]\ndf_data = df_data[~df_data['County'].astype(str).str.upper().str.contains('TOTAL')]\n\nresult = int((pd.to_numeric(df_data['UNA'], errors='coerce') > 50000).sum())",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#13"
+  },
+  {
+   "question": "total libertarian voters in counties with at least 50k republicans",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10986",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('County').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = df.iloc[header_idx].values\ndf_data = df_data[df_data['County'].notna()]\ndf_data = df_data[~df_data['County'].astype(str).str.upper().str.contains('TOTAL')]\n\nrep = pd.to_numeric(df_data['REP'], errors='coerce')\nlib = pd.to_numeric(df_data['LIB'], errors='coerce')\nresult = int(lib[rep >= 50000].sum())",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#14"
+  },
+  {
+   "question": "What was the average number of registered Green Party voters per county among jurisdictions with fewer than 100,000 total eligible active voters, rounded to two decimal places?",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "54.67",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('County').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = df.iloc[header_idx].values\ndf_data = df_data[df_data['County'].notna()]\ndf_data = df_data[~df_data['County'].astype(str).str.upper().str.contains('TOTAL')]\n\ntotal = pd.to_numeric(df_data['TOTAL'], errors='coerce')\ngrn = pd.to_numeric(df_data['GRN'], errors='coerce')\nresult = round(float(grn[total < 100000].mean()), 2)",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#15"
+  },
+  {
+   "question": "total non-law-majority party voters in jurisdictions with over 300k registered democrats",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2985",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('County').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = df.iloc[header_idx].values\ndf_data = df_data[df_data['County'].notna()]\ndf_data = df_data[~df_data['County'].astype(str).str.upper().str.contains('TOTAL')]\n\ndem = pd.to_numeric(df_data['DEM'], errors='coerce')\nnlm = pd.to_numeric(df_data['NLM'], errors='coerce')\nresult = int(nlm[dem > 300000].sum())",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#16"
+  },
+  {
+   "question": "top 4 counties by republican voter registration",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Baltimore County\", \"Anne Arundel\", \"Montgomery\", \"Harford\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('County').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = df.iloc[header_idx].values\ndf_data = df_data[df_data['County'].notna()]\ndf_data = df_data[~df_data['County'].astype(str).str.upper().str.contains('TOTAL')]\n\ndf_data['REP_num'] = pd.to_numeric(df_data['REP'], errors='coerce')\ntop4 = df_data.sort_values(by='REP_num', ascending=False).head(4)['County'].tolist()\nresult = [c.strip() for c in top4]",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#17"
+  },
+  {
+   "question": "Did Frederick County have more total eligible active voters than Harford County for the 2024 general election?",
+   "sheet": "Eligible Active Voters by Count",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx', sheet_name='Eligible Active Voters by Count', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('County').any(), axis=1)].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = df.iloc[header_idx].values\ndf_data = df_data[df_data['County'].notna()]\n\nfrederick = pd.to_numeric(df_data[df_data['County'].str.strip() == 'Frederick']['TOTAL'], errors='coerce').values[0]\nharford = pd.to_numeric(df_data[df_data['County'].str.strip() == 'Harford']['TOTAL'], errors='coerce').values[0]\nresult = \"yes\" if frederick > harford else \"no\"",
+   "qid": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge#18"
+  }
+ ],
+ "rounds": 3
+}

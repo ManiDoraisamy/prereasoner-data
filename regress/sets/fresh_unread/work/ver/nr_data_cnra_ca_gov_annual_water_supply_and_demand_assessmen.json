@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen",
+ "answers": [
+  {
+   "id": "nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen.xlsx', sheet_name='Drop Down Lists', header=None)\nactions = df.iloc[2:, 6].dropna().astype(str)\nresult = int(actions.str.strip().str.startswith('CII -').sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen#2",
+   "answer": "21",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen.xlsx', sheet_name='Drop Down Lists', header=None)\ncol_f = df.iloc[2:, 5].dropna().astype(str)\nlevels = [float(val.strip()) for val in col_f if val.strip() in ['1', '2', '3', '4', '5', '6']]\nresult = sum(levels)"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen#3",
+   "answer": "3.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen.xlsx', sheet_name='Drop Down Lists', header=None)\ncol_f = df.iloc[2:, 5].dropna().astype(str)\nlevels = [float(val.strip()) for val in col_f if val.strip() in ['1', '2', '3', '4', '5', '6']]\nresult = sum(levels) / len(levels)"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen#4",
+   "answer": "0",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen.xlsx', sheet_name='Tables 4P & 4NP', header=None)\nrow_idx = None\nfor idx, val in df.iloc[:, 0].items():\n    if pd.notna(val) and 'anticipated unconstrained demand' in str(val).lower() and 'non-potable' not in str(val).lower():\n        row_idx = idx\n        break\nmonthly_vals = pd.to_numeric(df.iloc[row_idx, 1:13], errors='coerce')\nresult = float(monthly_vals.sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen#5",
+   "answer": "AF",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen.xlsx', sheet_name='Table 1 Info', header=None)\nrow_idx = None\nfor idx, val in df.iloc[:, 0].items():\n    if pd.notna(val) and 'volume unit' in str(val).lower():\n        row_idx = idx\n        break\nresult = str(df.iloc[row_idx, 1]).strip()"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen.xlsx', sheet_name='Drop Down Lists', header=None)\nsupplies = df.iloc[2:, 3].dropna().astype(str).str.strip().str.lower().tolist()\nresult = 'yes' if any('recycled water' in s for s in supplies) else 'no'"
+  }
+ ]
+}

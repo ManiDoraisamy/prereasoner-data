@@ -1,0 +1,60 @@
+{
+ "file": "nr_data_boston_gov_boston_buildings_inventory.xlsx",
+ "sheets": [
+  {
+   "name": "READ ME",
+   "rows": 11,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Heat Pump Rules",
+   "rows": 11,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "Heat Pump Justifications",
+   "rows": 19,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Heat Pump Specifications",
+   "rows": 10,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Envelope Rules",
+   "rows": 6,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "Envelope Justifications",
+   "rows": 21,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Envelope Specifications",
+   "rows": 17,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Uptake Indicators",
+   "rows": 14,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Packages",
+   "rows": 391,
+   "cols": 16,
+   "shown_whole": true
+  }
+ ],
+ "chars": 101709
+}

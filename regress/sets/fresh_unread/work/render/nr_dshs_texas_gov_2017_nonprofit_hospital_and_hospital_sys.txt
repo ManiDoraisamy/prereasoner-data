@@ -1,0 +1,1011 @@
+FILE nr_dshs_texas_gov_2017_nonprofit_hospital_and_hospital_sys.xlsx (Excel workbook) with 11 sheet(s): ["NP17-TOC", "NP17-Std A", "NP17-Std B", "NP17-C(Ind)", "NP17-C(Sys)", "NP17-DSH (I2)", "NP17-NonStd", "NP17-NonRpt", "NP17-ExplNotes", "NP17-EXEMPT", "NP17-REQUIRED"]
+
+### Sheet "NP17-TOC": 33 rows x 4 columns (Excel rows 1..33, columns A..D)
+merged cells: A1:J1, A3:J3, A2:J2
+(whole sheet shown; Excel row numbers)
+r1: A=Report on Charity Care Costs,
+r2: A=Government-Sponsored Indigent Health (GSIH) Care and
+r3: A=Community Benefits Provided by Nonprofit Hospitals in Texas - 2017
+r4: (blank)
+r5: (blank)
+r6: A=I. | B=Charity Care Costs, Government-Sponsored Indigent Health (GSIH) Care and
+r7: B=Community Benefits Provided by Nonprofit Hospitals in Texas - 2017
+r8: (blank)
+r9: C=Table 1. | D=Hospitals Selecting "Reasonableness" Standard (A)
+r10: C=Table 2. | D=Hospitals Selecting "100% of Tax-Exempt Benefits" Standard (B)
+r11: C=Table 3a. | D=Hospitals Selecting "Charity Care and Community Benefits Mix"
+r12: D=Standard (C)
+r13: C=Table 3b. | D=Hospital Systems Selecting "Charity Care and Community
+r14: D=Benefits Mix" Standard (C)
+r15: C=Table 4. | D=Hospitals Designated as Medicaid Disproportionate Share
+r16: D=Hospitals (DSH) and Selecting "I-2"
+r17: C=Table 5. | D=Hospitals Selecting "I-4" or Not Meeting Any of the
+r18: D=Standards in I-3 (A, B or C)
+r19: (blank)
+r20: (blank)
+r21: A=II. | B=Explanatory Notes for Tables 1, 2, 3a, 3b, 4 and 5
+r22: (blank)
+r23: (blank)
+r24: A=III. | B=List of Nonprofit Hospitals, Public Hospitals, and For-Profit Hospitals Designated
+r25: B=as Medicaid Disproportionate Share Hospitals Exempt or Excluded from
+r26: B=Reporting Charity Care and Community Benefit Information for 2017
+r27: (blank)
+r28: B=List of Texas Nonprofit Hospitals, Public Hospitals, and For-Profit Hospitals
+r29: B=Designated as Medicaid Disproportionate Share Hospitals Required to Report
+r30: B=Charity Care and Community Benefit Information for 2017
+r31: (blank)
+r32: (blank)
+r33: A=IV. | B=Number of Non-Reporting Hospitals (1) - 2018
+
+### Sheet "NP17-Std A": 34 rows x 15 columns (Excel rows 1..34, columns A..O)
+merged cells: A9:O10, A25:O26
+(whole sheet shown; Excel row numbers)
+r1: A=I.  Unreimbursed Costs of Charity Care and Government-Sponsored Indigent Health (GSIH) Car...
+r2: (blank)
+r3: A=Table 1.  Hospitals Selecting "Reasonableness" Standard (A)
+r4: A=(Sorted by Owner Type)
+r5: (blank)
+r6: A=Hospital | B=City | C=County | D=Lic'd \nBeds | E=Critical Access \nHosp. | F=Owner\nType | G=Stan-\ndard | H=System\nHosp. | I=Charity\nCare\nCost | J=Unreim-\nbursed\nCosts of\nGSIH | K=Charity\nCare and\nGSIH Costs | L=Net\nPatient\nRevenue | M=Tax-\nExempt\nBenefits | N=Difference\n(Col 11-13) | O=2016\nShortfall
+r7: A=(1) | B=(2) | C=(3) | D=(4) | E=(5) | F=(6) | G=(7) | H=(8) | I=(9) | J=(10) | K=(11) | L=(12) | M=(13) | N=(14) | O=(15)
+r8: (blank)
+r9: A=Public Hospitals (13)
+r10: (blank)
+r11: A=Ballinger Memorial Hospital District | B=Ballinger | C=RUNNELS | D=25 | E=CAH | F=PUB | G=A | H=No | I=1041463 | J=0 | K=1041463 | L=7698490 | M=453800 | N=587663 | O=0
+r12: A=Citizens Medical Center | B=Victoria | C=VICTORIA | D=338 | F=PUB | G=A | H=No | I=7324820 | J=0 | K=7324820 | L=135598549 | M=3264411 | N=4060409 | O=0
+r13: A=Cochran Memorial Hospital | B=Morton | C=COCHRAN | D=18 | E=CAH | F=PUB | G=A | H=No | I=107586 | J=8149770 | K=8257356 | L=1830499 | M=97532 | N=8159824 | O=0
+r14: A=Crane Memorial Hospital | B=Crane | C=CRANE | D=25 | E=CAH | F=PUB | G=A | H=No | I=182883 | J=65836 | K=248719 | L=6187958 | M=23771656 | N=-23522937 | O=0
+r15: A=Electra Memorial Hospital | B=Electra | C=WICHITA | D=19 | E=CAH | F=PUB | G=A | H=No | I=461055 | J=457583 | K=918638 | L=12286365 | M=154616 | N=764022 | O=0
+r16: A=Glen Rose Medical Center | B=Glen Rose | C=SOMERVELL | D=16 | F=PUB | G=A | H=No | I=33058 | J=0 | K=33058 | L=16584073 | M=19285465 | N=-19252407 | O=0
+r17: A=Hamilton General Hospital | B=Hamilton | C=HAMILTON | D=42 | F=PUB | G=A | H=No | I=623042 | J=595341 | K=1218383 | L=17726050 | M=539012 | N=679371 | O=0
+r18: A=Haskell Memorial Hospital | B=Haskell | C=HASKELL | D=25 | E=CAH | F=PUB | G=A | H=No | I=64062 | J=0 | K=64062 | L=6050425 | M=258351 | N=-194289 | O=0
+r19: A=Lavaca Medical Center | B=Hallettsville | C=LAVACA | D=25 | E=CAH | F=PUB | G=A | H=No | I=98967 | J=501595 | K=600562 | L=19426575 | M=765583 | N=-165021 | O=0
+r20: A=Liberty Dayton Regional Medical Center | B=Liberty | C=LIBERTY | D=25 | E=CAH | F=PUB | G=A | H=No | I=21038 | J=153537 | K=174575 | L=6301718 | M=2048608 | N=-1874033 | O=0
+r21: A=Mitchell County Hospital | B=Colorado City | C=MITCHELL | D=25 | E=CAH | F=PUB | G=A | H=No | I=968138 | J=0 | K=968138 | L=16275968 | M=802784 | N=165354 | O=0
+r22: A=North Runnels Hospital | B=Winters | C=RUNNELS | D=25 | E=CAH | F=PUB | G=A | H=No | I=18896 | J=76802 | K=95698 | L=3988292 | M=853015 | N=-757317 | O=0
+r23: A=Wise Health Surgical Hospital | B=Fort Worth | C=TARRANT | D=12 | F=PUB | G=A | H=No | I=85011 | J=66669 | K=151680 | L=66199684 | M=2853489 | N=-2701809 | O=0
+r24: (blank)
+r25: A=NonProfit Hospitals (4)
+r26: (blank)
+r27: A=Dubuis Hospital of Paris | B=Paris | C=LAMAR | D=25 | F=NP | G=A | H=No | I=30984 | J=0 | K=30984 | L=3890929 | M=30340 | N=644 | O=0
+r28: A=El Campo Memorial Hospital | B=El Campo | C=WHARTON | D=49 | F=NP | G=A | H=No | I=677721 | J=0 | K=677721 | L=21765616 | M=428897 | N=248824 | O=0
+r29: A=IntraCare North Hospital | B=Houston | C=HARRIS | D=90 | F=NP | G=A | H=No | I=469412 | J=0 | K=469412 | L=17026170 | M=63960 | N=405452 | O=0
+r30: A=Palacios Community Medical Center | B=Palacios | C=MATAGORDA | D=17 | E=CAH | F=NP | G=A | H=No | I=139929 | J=0 | K=139929 | L=3995781 | M=305250 | N=-165321 | O=0
+r31: (blank)
+r32: A=CAH = Critical Access Hospital; Standard: A = Reasonableness standard;  GSIH = Government-...
+r33: A=Source:  2017 Annual Statement of Community Benefits Standard form (Section I-3.A., page 1...
+r34: A=Prepared By:  Center for Health Statistics, Hospital Survey Unit, Texas Department of Stat...
+
+### Sheet "NP17-Std B": 32 rows x 15 columns (Excel rows 1..32, columns A..O)
+merged cells: A11:O12, A28:O28
+(whole sheet shown; Excel row numbers)
+r1: A=I.  Unreimbursed Costs of Charity Care and Government-Sponsored Indigent Health (GSIH) Car...
+r2: (blank)
+r3: A=Table 2.  Hospitals Selecting "100% of Tax-Exempt Benefits" Standard (B)
+r4: A=(Sorted by Owner Type)
+r5: (blank)
+r6: A=Hospital | B=City | C=County | D=Lic'd \nBeds | E=CriticalAccess \nHosp. | F=Owner\nType | G=Stan-\ndard | H=System\nHosp. | I=Charity\nCare\nCost | J=Unreim-\nbursed\nCosts of\nGSIH | K=Charity\nCare and\nGSIH Costs | L=Net\nPatient\nRevenue | M=Tax-\nExempt\nBenefits\nPlus 2016\nShortfall | N=Shortfall\nin CC and\nGSIH Costs\n(Col 11-13) | O=Difference\n(Col. 14/\nCol. 13\nX 100)
+r7: A=(1) | B=(2) | C=(3) | D=(4) | E=(5) | F=(6) | G=(7) | H=(8) | I=(9) | J=(10) | K=(11) | L=(12) | M=(13) | N=(14) | O=(15)
+r8: A=Public Hospitals (2)
+r9: A=Muenster Memorial Hospital | B=Muenster | C=COOKE | D=18 | E=CAH | F=PUB | G=B | H=No | I=16778 | J=172374 | K=189154 | L=7758189 | M=72288 | N=116866 | O=161.66722
+r10: A=TMC Bonham Hospital | B=Bonham | C=FANNIN | D=25 | E=CAH | F=PUB | G=B | H=No | I=1101303 | J=2132881 | K=3234184 | L=15736808 | M=317674 | N=2916510 | O=918.0826885
+r11: A=NonProfit Hospitals (4)
+r12: (blank)
+r13: A=EAST TEXAS MED CTR REG HEALTHCARE SYSTEM | I=3448993 | J=695930 | K=4144923 | L=86912724 | M=1739291 | N=2405632 | O=138.3110704
+r14: A=UT Health East Texas Pittsburg\nHospital | B=Pittsburg | C=CAMP | D=25 | F=NP | G=B | H=Yes
+r15: A=UT Health East Texas Quitman\nHospital | B=Quitman | C=WOOD | D=25 | F=NP | G=B | H=Yes
+r16: A=*UT Health East Texas Rehabilitation\nHospital | B=Tyler | C=SMITH | D=49 | F=NP | G=B | H=Yes
+r17: A=UT Health East Texas Specialty Hospital | B=Tyler | C=SMITH | D=36 | F=NP | G=B | H=Yes
+r18: (blank)
+r19: A=NonProfit Hospitals (8)
+r20: A=CHRISTUS Dubuis Hospital of Beaumont | B=Beaumont | C=JEFFERSON | D=69 | F=NP | G=B | H=No | I=185435 | J=0 | K=185435 | L=15027829 | M=178503 | N=6932 | O=3.883408122
+r21: A=CHRISTUS St. Michael Rehabilitation Hospital | B=Texarkana | C=BOWIE | D=50 | F=NP | G=B | H=No | I=482677 | J=274895 | K=757572 | L=22757008 | M=357827 | N=399745 | O=111.7145995
+r22: A=ContinueCARE Hospital at Hendrick Medical Center | B=Abilene | C=TAYLOR | D=23 | F=NP | G=B | H=No | I=53000 | J=0 | K=53000 | L=5124000 | M=45035 | N=7965 | O=17.68624403
+r23: A=ContinueCare Hospital at Medical Center Odessa | B=Odessa | C=ECTOR | D=25 | F=NP | G=B | H=No | I=40000 | J=0 | K=40000 | L=5754000 | M=34412 | N=5588 | O=16.23852145
+r24: A=Continuecare Hospital of Midland | B=Midland | C=MIDLAND | D=29 | F=NP | G=B | H=No | I=121000 | J=0 | K=121000 | L=9322000 | M=89185 | N=31815 | O=35.67303919
+r25: A=Hill Country Memorial Hospital | B=Fredericksburg | C=GILLESPIE | D=86 | F=NP | G=B | H=No | I=3604601 | K=3604601 | L=77506437 | M=2710053 | N=894548 | O=33.00850574
+r26: A=The Menninger Clinic | B=Houston | C=HARRIS | D=120 | F=NP | G=B | H=No | I=2029531 | J=0 | K=2029531 | L=51360200 | M=323735 | N=1705796 | O=526.9112082
+r27: A=Tyler Continue Care Hospital | B=Tyler | C=SMITH | D=51 | F=NP | G=B | H=No | I=397140 | J=0 | K=397140 | L=28091000 | M=365416 | N=31724 | O=8.68161219
+r28: (blank)
+r29: A=CAH = Critical Access Hospital; Standard:  B = 100% of Tax-Exempt Benefits standard; CC = ...
+r30: A=*Data for hospitals in the same hospital system reside in the record indicated with an ast...
+r31: A=Source: 2017 Annual Statement of Community Benefits Standard form (Section I-3.B., page 1 ...
+r32: A=Prepared By:  Center for Health Statistics, Hospital Survey Unit, Texas Department of Stat...
+
+### Sheet "NP17-C(Ind)": 52 rows x 20 columns (Excel rows 1..52, columns A..T)
+merged cells: A34:T34, A49:T50, A8:T9
+(whole sheet shown; Excel row numbers)
+r1: A=I.  Unreimbursed Costs of Charity Care and Government-Sponsored Indigent Health (GSIH) Car...
+r2: (blank)
+r3: A=Table 3a.  Hospitals Selecting "Charity Care and Community Benefits Mix" Standard (C)
+r4: A=(Sorted by Owner Type)
+r5: (blank)
+r6: A=Hospital | B=City | C=County | D=Lic'd \nBeds | E=Critical\nAccess \nHosp. | F=Owner\nType | G=Stan-\ndard | H=System\nHosp. | I=Charity\nCare\nCost | J=Unreim-\nbursed\nCosts of\nGSIH | K=Charity\nCare and\nGSIH Costs | L=Community\nBenefits | M=Charity\nCare, GSIH\nand  Comm. \nBenefits | N=Net \nPatient\nRevenue | O=5% of NPR\nPlus 2016\nShortfall | P=Excess or\nShortfall in\nCC, GSIH,\n& CB Costs\n(Col. 13-15) | Q=CC, GSIH\n& CB as\n% of NPR\n(Col. 13/14\nX100) | R=4% NPR\nPlus 2016\nShortfall | S=Excess or\nShortfall in \nCC and\nGSIH Costs\n(Col 11-18) | T=CC &\nGSIH as\n% of NPR\n(Col. 11/\nCol. 14\nX 100)
+r7: A=(1) | B=(2) | C=(3) | D=(4) | E=(5) | F=(6) | G=(7) | H=(8) | I=(9) | J=(10) | K=(11) | L=(12) | M=(13) | N=(14) | O=(15) | P=(16) | Q=(17) | R=(18) | S=(19) | T=(20)
+r8: A=Nonprofit Hospitals (23)
+r9: (blank)
+r10: A=PAM Specialty Hospital of Lufkin | B=Lufkin | C=ANGELINA | D=26 | F=NP | G=C | H=No | I=503892 | J=0 | K=503892 | L=1053207 | M=1557099 | N=6111686 | O=305584 | P=1251515 | Q=25.47740509 | R=244467 | S=259425 | T=8.24472985
+r11: A=CHI St Lukes Health - Brazosport | B=Lake Jackson | C=BRAZORIA | D=154 | F=NP | G=C | H=No | I=3151349 | J=270063 | K=3421412 | L=4676865 | M=8098277 | N=36696147 | O=1771616 | P=6326661 | Q=22.06846675 | R=1417293 | S=2004119 | T=9.323627355
+r12: A=Baylor Scott & White Medical Center - College Station | B=College Station | C=BRAZOS | D=119 | F=NP | G=C | H=No | I=7606790 | J=0 | K=7606790 | L=14106389 | M=21713179 | N=172749488 | O=8637474 | P=13075705 | Q=12.56917126 | R=6909980 | S=696810 | T=4.403364715
+r13: A=Baylor Scott & White Medical Center - Marble Falls | B=Marble Falls | C=BURNET | D=46 | F=NP | G=C | H=No | I=4831282 | J=1408401 | K=6239683 | L=20908812 | M=27148495 | N=56762633 | O=2838132 | P=24310363 | Q=47.82811079 | R=2270505 | S=3969178 | T=10.99258909
+r14: A=Seton Edgar B Davis | B=Luling | C=CALDWELL | D=25 | E=CAH | F=NP | G=C | H=No | I=2467660 | J=0 | K=2467660 | L=3176072 | M=5643732 | N=21952832 | O=1097642 | P=4546090 | Q=25.70844618 | R=878113 | S=1589547 | T=11.2407365
+r15: A=Childrens Medical Center Plano | B=Plano | C=COLLIN | D=72 | F=NP | G=C | H=No | I=1386273 | J=7555160 | K=8941433 | L=8776631 | M=17718064 | N=211003481 | O=10550174 | P=7167890 | Q=8.397048198 | R=8440139 | S=501294 | T=4.237576062
+r16: A=Comanche County Medical Center | B=Comanche | C=COMANCHE | D=25 | E=CAH | F=NP | G=C | H=No | I=1123388 | J=0 | K=1123388 | L=2709573 | M=3832961 | N=12751788 | O=637589 | P=3195372 | Q=30.05822399 | R=510072 | S=613316 | T=8.809650851
+r17: A=Devereux Texas Treatment Network | B=League City | C=GALVESTON | D=88 | F=NP | G=C | H=No | I=29220357 | J=3703295 | K=32923652 | L=15466 | M=32939118 | N=3234111 | O=161706 | P=32777412 | Q=1018.490645 | R=129364 | S=32794288 | T=1018.012431
+r18: A=Shriners Hospital for Children- Galveston | B=Galveston | C=GALVESTON | D=30 | F=NP | G=C | H=No | I=12704 | J=1068179 | K=1080883 | L=0 | M=1080883 | N=8051788 | O=402589 | P=678294 | Q=13.42413635 | R=322072 | S=758811 | T=13.42413635
+r19: A=CHI St Joseph Health Grimes Hospital | B=Navasota | C=GRIMES | D=25 | E=CAH | F=NP | G=C | H=No | I=994451 | J=0 | K=994451 | L=13614 | M=1008065 | N=13398530 | O=1212585 | P=-204520 | Q=7.523698495 | R=953551 | S=40900 | T=7.422090334
+r20: A=Memorial Hermann Memorial City Medical Center | B=Houston | C=HARRIS | D=444 | F=NP | G=C | H=No | I=12796665 | J=1526287 | K=14322952 | L=0 | M=14322952 | N=4731742 | O=236587 | P=14086365 | Q=302.6993441 | R=189270 | S=14133682 | T=302.6993441
+r21: A=Shriners Hospitals For Children | B=Houston | C=HARRIS | D=40 | F=NP | G=C | H=No | I=1106611 | J=3502759 | K=4609370 | L=21708292 | M=26317662 | N=114824866 | O=5741243 | P=20576419 | Q=22.91982818 | R=4592995 | S=16375 | T=4.014261162
+r22: A=TIRR Memorial Hermann | B=Houston | C=HARRIS | D=134 | F=NP | G=C | H=No | I=11979025 | J=0 | K=11979025 | L=33008480 | M=44987505 | N=226071072 | O=11303554 | P=33683951 | Q=19.89971764 | R=9042843 | S=2936182 | T=5.298787188
+r23: A=Memorial Hermann Northeast Hospital | B=Humble | C=HARRIS | D=255 | F=NP | G=C | H=No | I=28889881 | J=0 | K=28889881 | L=30177966 | M=59067847 | N=241502076 | O=12075104 | P=46992743 | Q=24.45852557 | R=9660083 | S=19229798 | T=11.96258081
+r24: A=Memorial Hermann Katy Hospital | B=Katy | C=HARRIS | D=208 | F=NP | G=C | H=No | I=36655837 | J=0 | K=36655837 | L=87724954 | M=124380791 | N=490041135 | O=24502057 | P=99878734 | Q=25.38170413 | R=19601645 | S=17054192 | T=7.48015511
+r25: A=Peterson Regional Medical\nCenter | B=Kerrville | C=KERR | D=124 | F=NP | G=C | H=No | I=3496362 | J=4169230 | K=7665592 | L=39680257 | M=47345849 | N=125681513 | O=6284075 | P=41061774 | Q=37.6712914 | R=5027260 | S=2638332 | T=6.099220018
+r26: A=Rollins Brook Community Hospital | B=Lampasas | C=LAMPASAS | D=25 | E=CAH | F=NP | G=C | H=No | I=1508011 | J=1322670 | K=2830681 | L=4535367 | M=7366048 | N=13769396 | O=688470 | P=6677578 | Q=53.49579604 | R=550776 | S=2279905 | T=20.55777174
+r27: A=Providence Health Center | B=Waco | C=MCLENNAN | D=285 | F=NP | G=C | H=No | I=22004622 | J=362548 | K=22367170 | L=30848002 | M=53215172 | N=219290294 | O=10964515 | P=42250657 | Q=24.26699834 | R=8771612 | S=13595558 | T=10.19979936
+r28: A=Swisher Memorial Hospital | B=Tulia | C=SWISHER | D=20 | E=CAH | F=NP | G=C | H=No | I=351220 | J=0 | K=351220 | L=2492994 | M=2844214 | N=7457645 | O=372882 | P=2471332 | Q=38.13823265 | R=298306 | S=52914 | T=4.709529617
+r29: A=Texas Health Huguley Hospital | B=Fort Worth | C=TARRANT | D=356 | F=NP | G=C | H=No | I=13883236 | J=3584256 | K=17467491 | L=24342846 | M=41810337 | N=189858695 | O=9492935 | P=32317402 | Q=22.02181838 | R=7594348 | S=9873143 | T=9.200258645
+r30: A=Baylor Scott & White Medical\nCenter - Round Rock | B=Round Rock | C=WILLIAMSON | D=207 | F=NP | G=C | H=No | I=1205006 | J=0 | K=1205006 | L=2078448 | M=3283454 | N=24777492 | O=1238875 | P=2044579 | Q=13.25176091 | R=991100 | S=213906 | T=4.863309006
+r31: A=Baylor Scott & White Medical Center - Taylor | B=Taylor | C=WILLIAMSON | D=25 | E=CAH | F=NP | G=C | H=No | I=14741721 | J=0 | K=14741721 | L=6815032 | M=21556753 | N=326518479 | O=16325924 | P=5230829 | Q=6.602000924 | R=13060739 | S=1680982 | T=4.514819818
+r32: A=CHRISTUS Mother Frances\n Hospital - Winnsboro | B=Winnsboro | C=WOOD | D=25 | E=CAH | F=NP | G=C | H=No | I=1788792 | J=0 | K=1788792 | L=8993576 | M=10782368 | N=22285790 | O=1114289 | P=9668079 | Q=48.38225614 | R=891432 | S=897360 | T=8.026603499
+r33: (blank)
+r34: A=Public Hospitals (11)
+r35: A=Sweeny Community Hospital | B=Sweeny | C=BRAZORIA | D=20 | E=CAH | F=PUB | G=C | H=No | I=1313375 | J=2529819 | K=3843194 | L=20307318 | M=24150512 | N=10200430 | O=510021 | P=23640491 | Q=236.7597444 | R=408017 | S=3435177 | T=37.67678421
+r36: A=Clay County Memorial Hospital | B=Henrietta | C=CLAY | D=25 | E=CAH | F=PUB | G=C | H=No | I=798593 | J=274288 | K=1072881 | L=2220580 | M=3293461 | N=6694662 | O=352132 | P=2941329 | Q=49.19532905 | R=281706 | S=791175 | T=16.02591737
+r37: A=Coryell Memorial Hospital | B=Gatesville | C=CORYELL | D=25 | E=CAH | F=PUB | G=C | H=No | I=2305777 | J=833008 | K=3138785 | L=7444874 | M=10583659 | N=47019580 | O=2350979 | P=8232680 | Q=22.50904623 | R=1880783 | S=1258002 | T=6.675484979
+r38: A=Guadalupe Regional Medical Center | B=Seguin | C=GUADALUPE | D=153 | F=PUB | G=C | H=No | I=9648237 | J=5987586 | K=15635823 | L=21294485 | M=36930308 | N=91374244 | O=4568712 | P=32361596 | Q=40.41654014 | R=3654970 | S=11980853 | T=17.11184937
+r39: A=*Hemphill County Hospital | B=Canadian | C=HEMPHILL | D=26 | F=PUB | G=C | H=No | I=80515 | J=892307 | K=972822 | L=2672690 | M=3645512 | N=6152990 | O=307650 | P=3337862 | Q=59.24781285 | R=246120 | S=726702 | T=15.81055714
+r40: A=Iraan General Hospital | B=Iraan | C=PECOS | D=14 | E=CAH | F=PUB | G=C | H=No | I=248896 | J=0 | K=248896 | L=493582 | M=742478 | N=3139074 | O=156954 | P=585524 | Q=23.65277149 | R=125563 | S=123333 | T=7.92896249
+r41: A=Stephens Memorial Hospital | B=Breckenridge | C=STEPHENS | D=40 | F=PUB | G=C | H=No | I=95042 | J=597143 | K=692185 | L=3662478 | M=4354663 | N=8837318 | O=441866 | P=3912797 | Q=49.27584364 | R=353492 | S=338693 | T=7.832523397
+r42: A=Throckmorton County Memorial Hospital | B=Throckmorton | C=THROCKMORTON | D=14 | E=CAH | F=PUB | G=C | H=No | I=198953 | J=178723 | K=377676 | L=1677605 | M=2055281 | N=2032508 | O=101625 | P=1953656 | Q=101.1204384 | R=81300 | S=296376 | T=18.58177188
+r43: A=Shamrock General Hospital | B=Shamrock | C=WHEELER | D=25 | E=CAH | F=PUB | G=C | H=No | I=27935 | J=338119 | K=366054 | L=601174 | M=967228 | N=3398251 | O=169913 | P=797315 | Q=28.46252381 | R=135930 | S=230124 | T=10.77183528
+r44: A=Wilbarger General Hospital | B=Vernon | C=WILBARGER | D=47 | F=PUB | G=C | H=No | I=205807 | J=759277 | K=965084 | L=0 | M=965084 | N=16285138 | O=814257 | P=150827 | Q=5.926164089 | R=651406 | S=313678 | T=5.926164089
+r45: A=Wise Health System | B=Decatur | C=WISE | D=148 | F=PUB | G=C | H=No | I=15222819 | J=1651897 | K=16874716 | L=75019577 | M=91894293 | N=334590137 | O=16729507 | P=75164786 | Q=27.46473456 | R=13383605 | S=3491111 | T=5.043399113
+r46: (blank)
+r47: A=Note:
+r48: A=*Hemphill County Hospital did not respond to additional information to complete the 2017 A...
+r49: A=CAH = Critical Access Hospital; Standard:  B = 100% of Tax-Exempt Benefits standard; CC = ...
+r50: (blank)
+r51: A=Source: 2017 Annual Statement of Community Benefits Standard form (Section I-3.C., page 1 ...
+r52: A=Prepared By:  Center for Health Statistics, Hospital Survey Unit, Texas Department of Stat...
+
+### Sheet "NP17-C(Sys)": 70 rows x 20 columns (Excel rows 1..70, columns A..T)
+merged cells: A1:T1, A45:T45, A4:T4, A3:T3, A26:T26, A65:T65, A51:T51, A41:T41
+(whole sheet shown; Excel row numbers)
+r1: A=I. Unreimbursed Costs of Charity Care, Government-Sponsored Indigent Health (GSIH) Care an...
+r2: (blank)
+r3: A=Table 3b.  Hospital Systems Selecting "Charity Care and Community Benefits Mix" Standard (...
+r4: A=(Sorted by System/Hospital)
+r5: (blank)
+r6: A=Systems (7) Hospitals | B=City | C=County | D=Lic'd \nBeds | E=Critical\nAccess \nHosp. | F=Owner\nType | G=Stan-\ndard | H=System\nHosp. | I=Charity\nCare\nCost | J=Unreim-\nbursed\nCosts of\nGSIH | K=Charity\nCare and\nGSIH Costs | L=Community\nBenefits | M=Charity\nCare, GSIH\nand  Comm. \nBenefits | N=Net \nPatient\nRevenue | O=5% of NPR\nPlus 2016\nShortfall | P=Excess or\nShortfall in\nCC, GSIH,\n& CB Costs\n(Col. 13-15) | Q=CC, GSIH\n& CB as\n% of NPR\n(Col. 13/14\nX100) | R=4% NPR\nPlus 2016\nShortfall | S=Excess or\nShortfall in \nCC and\nGSIH Costs\n(Col 11-18) | T=CC &\nGSIH as\n% of NPR\n(Col. 11/\nCol. 14\nX 100)
+r7: A=(1) | B=(2) | C=(3) | D=(4) | E=(5) | F=(6) | G=(7) | H=(8) | I=(9) | J=(10) | K=(11) | L=(12) | M=(13) | N=(14) | O=(15) | P=(16) | Q=(17) | R=(18) | S=(19) | T=(20)
+r8: (blank)
+r9: A=BAYLOR HEALTH CARE SYSTEM | I=91603029 | J=9045598 | K=100648627 | L=138136489 | M=238785116 | N=1080913247 | O=54045662 | P=184739454 | Q=22.09105279 | R=43236530 | S=57412097 | T=9.311443567
+r10: A=Baylor Scott & White Continuing Care Hospital | B=Temple | C=BELL | D=50 | F=NP | G=C | H=Yes
+r11: A=Baylor Scott & White Medical Center - Plano | B=Plano | C=COLLIN | D=160 | F=NP | G=C | H=Yes
+r12: A=Baylor Scott & White Medical Center - McKinney | B=McKinney | C=COLLIN | D=143 | F=NP | G=C | H=Yes
+r13: A=*Baylor Scott & White Medical Center - Irving | B=Irving | C=DALLAS | D=293 | F=NP | G=C | H=Yes
+r14: A=Baylor Scott & White Medical Center - Carrollton | B=Carrollton | C=DENTON | D=216 | F=NP | G=C | H=Yes
+r15: A=Baylor Scott & White Medical Center at Waxahachie | B=Waxahachie | C=ELLIS | D=104 | F=NP | G=C | H=Yes
+r16: A=Baylor Scott & White Medical Center - Grapevine | B=Grapevine | C=TARRANT | D=302 | F=NP | G=C | H=Yes
+r17: (blank)
+r18: A=DAUGHTERS OF CHARITY HEALTH SERVICES - AUSTIN | I=60477392 | J=10512483 | K=70989875 | L=161308840 | M=232298715 | N=890886526 | O=44544328 | P=187754387 | Q=26.07500599 | R=35635461 | S=35354414 | T=7.9684531
+r19: A=Seton Highland Lakes | B=Burnet | C=BURNET | D=25 | E=CAH | F=NP | G=C | H=Yes
+r20: A=*Seton Medical Center Austin | B=Austin | C=TRAVIS | D=530 | F=NP | G=C | H=Yes
+r21: A=Seton Medical Center Hays | B=Kyle | C=HAYS | D=112 | F=NP | G=C | H=Yes
+r22: A=Seton Medical Center Williamson | B=Round Rock | C=WILLIAMSON | D=149 | F=NP | G=C | H=Yes
+r23: A=Seton Northwest Hospital | B=Austin | C=TRAVIS | D=117 | F=NP | G=C | H=Yes
+r24: A=Seton Smithville Regional Hospital | B=Smithville | C=BASTROP | D=8 | F=NP | G=C | H=Yes
+r25: A=Seton Southwest Hospital | B=Austin | C=TRAVIS | D=33 | F=NP | G=C | H=Yes
+r26: (blank)
+r27: A=HOUSTON METHODIST HEALTHCARE SYSTEM | I=213852227 | J=33867437 | K=247719664 | L=922758279 | M=1170477943 | N=3362152242 | O=168107612 | P=1002370331 | Q=34.81335343 | R=134486090 | S=113233574 | T=7.367889559
+r28: A=*Houston Methodist Hosptial | B=Houston | C=HARRIS | D=1128 | F=NP | G=C | H=Yes
+r29: A=Houston Methodist San Jacinto Hospital | B=Baytown | C=HARRIS | D=387 | F=NP | G=C | H=Yes
+r30: A=Houston Methodist St. Catherine Hospital | B=Katy | C=HARRIS | D=102 | F=NP | G=C | H=Yes
+r31: A=Houston Methodist St. John\nHospital | B=Nassau Bay | C=HARRIS | D=178 | F=NP | G=C | H=Yes
+r32: A=Houston Methodist Sugar\nLand Hospital | B=Sugar Land | C=FORT BEND | D=347 | F=NP | G=C | H=Yes
+r33: A=Houston Methodist The\nWoodlands Hospital | B=The Woodlands | C=MONTGOMERY | D=139 | F=NP | G=C | H=Yes
+r34: A=Houston Methodist West\nHospital | B=Houston | C=HARRIS | D=193 | F=NP | G=C | H=Yes
+r35: A=Houston Methodist\nWillowbrook Hospital | B=Houston | C=HARRIS | D=313 | F=NP | G=C | H=Yes
+r36: (blank)
+r37: A=METHODIST CHARLTON MED CTR/HEALTH SYSTEM | I=75457906 | J=8091253 | K=83549160 | L=118310468 | M=201859637 | N=687035747 | O=34351787.35 | P=167507849.7 | Q=29.38124223 | R=27481429.88 | S=56067730.12 | T=12.16081701
+r38: A=*Methodist Charlton Medical Center | B=Dallas | C=DALLAS | D=317 | F=NP | G=C | H=Yes
+r39: A=Methodist Mansfield Medical Center | B=Mansfield | C=TARRANT | D=254 | F=NP | G=C | H=Yes
+r40: A=Methodist Richardson Medical Center | B=Richardson | C=COLLIN | D=384 | F=NP | G=C | H=Yes
+r41: (blank)
+r42: A=ST. DAVID'S HEALTHCARE SYSTEM | I=43926276 | J=2275524 | K=46201800 | L=14777745 | M=60979545 | N=538973402 | O=26948670 | P=34030875 | Q=11.3140175 | R=21558936 | S=24642864 | T=8.572185534
+r43: A=Round Rock Medical Center | B=Round Rock | C=WILLIAMSON | D=171 | F=NP | G=C | H=Yes
+r44: A=*St. David's South Austin Medical Center | B=Austin | C=TRAVIS | D=300 | F=NP | G=C | H=Yes
+r45: (blank)
+r46: A=ST. LUKE'S EPISCOPAL HEALTH SYSTEM CORPORATION | I=73396368 | J=2756799 | K=76153167 | L=221639105 | M=297792272 | N=1197118430 | O=59855921 | P=237936351 | Q=24.87575703 | R=47884736 | S=28268431 | T=6.361372868
+r47: A=*CHI St Luke's Health Baylor College of Medicine Medical Center | B=Houston | C=HARRIS | D=881 | F=NP | G=C | H=Yes
+r48: A=St. Luke's Hospital at the Vintage | B=Houston | C=HARRIS | D=106 | F=NP | G=C | H=Yes
+r49: A=St. Luke's Sugar Land Hospital | B=Sugar Land | C=FORT BEND | D=100 | F=NP | G=C | H=Yes
+r50: A=St. Luke's the Woodlands Hospital | B=The Woodlands | C=MONTGOMERY | D=236 | F=NP | G=C | H=Yes
+r51: (blank)
+r52: A=Texas Health Resources System | I=157470083 | J=21901264 | K=179371347 | L=242361730 | M=421733077 | N=1734135167 | O=86706758 | P=335026319 | Q=24.31950433 | R=69365407 | S=110005940 | T=10.34356205
+r53: A=*Texas Health Arlington Memorial Hospital | B=Arlington | C=TARRANT | D=369 | F=NP | G=C | H=Yes
+r54: A=Texas Health Harris Methodist Hospital Alliance | B=Fort Worth | C=TARRANT | D=74 | F=NP | G=C | H=Yes
+r55: A=Texas Health Harris Methodist Hospital Azle | B=Azle | C=TARRANT | D=36 | F=NP | G=C | H=Yes
+r56: A=Texas Health Harris Methodist Hospital Hurst-Euless-Bedford | B=Bedford | C=TARRANT | D=252 | F=NP | G=C | H=Yes
+r57: A=Texas Health Harris Methodist Hospital Southwest Fort Worth | B=Fort Worth | C=TARRANT | D=263 | F=NP | G=C | H=Yes
+r58: A=Texas Health Presbyterian Hospital Allen | B=Allen | C=COLLIN | D=73 | F=NP | G=C | H=Yes
+r59: A=Texas Health Presbyterian Hospital Denton | B=Denton | C=DENTON | D=255 | F=NP | G=C | H=Yes
+r60: A=Texas Health Presbyterian Hospital Kaufman | B=Kaufman | C=KAUFMAN | D=91 | F=NP | G=C | H=Yes
+r61: A=Texas Health Presbyterian Hospital Plano | B=Plano | C=COLLIN | D=338 | F=NP | G=C | H=Yes
+r62: A=Texas Health Seay Behavioral Health Center Plano | B=Plano | C=COLLIN | D=48 | F=NP | G=C | H=Yes
+r63: A=Texas Health Specialty Hospital Fort Worth | B=Fort Worth | C=TARRANT | D=15 | F=NP | G=C | H=Yes
+r64: A=Texas Health Springwood Behavioral Health Hospital | B=Bedford | C=TARRANT | D=70 | F=NP | G=C | H=Yes
+r65: (blank)
+r66: A=Owner Type: NP = Nonprofit, PUB = Public;  Standard: C = Charity Care and Community Benefi...
+r67: A=CAH = Critical Access Hospital; CC = Charity Care;  GSIH = Government-Sponsored Indigent H...
+r68: A=*Data for hospitals in the same hospital system reside in the record indicated with an ast...
+r69: A=Source: 2017 Annual Statement of Community Benefits Standard form (Section I-3.C., page 1 ...
+r70: A=Prepared By:  Center for Health Statistics, Hospital Survey Unit, Texas Department of Stat...
+
+### Sheet "NP17-DSH (I2)": 196 rows x 20 columns (Excel rows 1..196, columns A..T)
+merged cells: A1:T1, A133:T134, A8:T9, A3:T3, A63:T64
+(whole sheet shown; Excel row numbers)
+r1: A=I. Unreimbursed Costs of Charity Care, Government-Sponsored Indigent Health (GSIH) Care an...
+r2: (blank)
+r3: A=Table 4.  Hospitals Designated as Medicaid Disproportionate Share Hospitals and Selecting ...
+r4: A=(Sorted by Owner Type)
+r5: (blank)
+r6: A=Hospital | B=City | C=County | D=Lic'd \nBeds | E=CriticalAccess \nHosp. | F=Owner\nType | G=Stan-\ndard | H=System\nHosp. | I=Charity\nCare\nCost | J=Unreim-\nbursed\nCosts of\nGSIH | K=Charity\nCare and\nGSIH Costs | L=Community\nBenefits | M=Charity\nCare, GSIH\nand  Comm. \nBenefits | N=Net \nPatient\nRevenue | O=5% of Net\nPatient\nRevenue | P=Excess or\nShortfall in\nCC, GSIH,\n& CB Costs\n(Col. 13-15) | Q=CC, GSIH\n& CB as\n% of NPR\n(Col. 13/14\nX100) | R=4% Net Patient Revenue | S=Excess or\nShortfall in \nCC and\nGSIH Costs\n(Col 11-18) | T=CC &\nGSIH as\n% of NPR\n(Col. 11/\nCol. 14\nX 100)
+r7: A=(1) | B=(2) | C=(3) | D=(4) | E=(5) | F=(6) | G=(7) | H=(8) | I=(9) | J=(10) | K=(11) | L=(12) | M=(13) | N=(14) | O=(15) | P=(16) | Q=(17) | R=(18) | S=(19) | T=(20)
+r8: A=For-Profit Hospitals (53)
+r9: (blank)
+r10: A=Abilene Regional Medical Center | B=Abilene | C=TAYLOR | D=231 | F=FP | G=I2 | H=No | I=283822 | J=5740926 | K=6024748 | L=8613932 | M=14638680 | N=118142691 | O=5907134.55 | P=8731545.45 | Q=12.39067764 | R=4725707.64 | S=1299040.36 | T=5.099552032
+r11: A=Baptist Medical Center | B=San Antonio | C=BEXAR | D=1815 | F=FP | G=I2 | H=No | I=8734239 | J=-17578729 | K=-8844490 | L=52503490 | M=43659000 | N=1024416941 | O=51220847.05 | P=-7561847.05 | Q=4.26183893 | R=40976677.64 | S=-49821167.64 | T=-0.8633681898
+r12: A=Baptist St. Anthony's Hospital | B=Amarillo | C=POTTER | D=445 | F=FP | G=I2 | H=No | I=15240300 | J=0 | K=15240300 | L=36922938 | M=52163238 | N=404460729 | O=20223036.45 | P=31940201.55 | Q=12.89698462 | R=16178429.16 | S=-938129.16 | T=3.768054327
+r13: A=Baylor Scott & White Medical Center - Lake Pointe | B=Rowlett | C=ROCKWALL | D=112 | F=FP | G=I2 | H=No | I=2544621 | J=9910781 | K=12455402 | L=11907455 | M=24362857 | N=164567268 | O=8228363.4 | P=16134493.6 | Q=14.80419363 | R=6582690.72 | S=5872711.28 | T=7.568577975
+r14: A=Bayshore Medical Center | B=Pasadena | C=HARRIS | D=481 | F=FP | G=I2 | H=No | I=9996054 | J=17845180 | K=27841234 | L=95197056 | M=123038290 | N=245815228 | O=12290761.4 | P=110747528.6 | Q=50.05316025 | R=9832609.12 | S=18008624.88 | T=11.32608188
+r15: A=Brownwood Regional Medical Center | B=Brownwood | C=BROWN | D=188 | F=FP | G=I2 | H=No | I=76597 | J=0 | K=76597 | L=1013506 | M=1090103 | N=95567993 | O=4778399.65 | P=-3688296.65 | Q=1.140656998 | R=3822719.72 | S=-3746122.72 | T=0.080149219
+r16: A=Clear Lake Regional Medical Center | B=Webster | C=HARRIS | D=754 | F=FP | G=I2 | H=No | I=2877178 | J=3625148 | K=6502326 | L=0 | M=6502326 | N=454562401 | O=22728120.05 | P=-16225794.05 | Q=1.430458389 | R=18182496.04 | S=-11680170.04 | T=1.430458389
+r17: A=College Station Medical Center | B=College Station | C=BRAZOS | D=167 | F=FP | G=I2 | H=No | I=167468 | J=3725302 | K=3892770 | L=10137365 | M=14030135 | N=85889154 | O=4294457.7 | P=9735677.3 | Q=16.33516497 | R=3435566.16 | S=457203.84 | T=4.532318481
+r18: A=Cypress Fairbanks Medical Center Hospital | B=Houston | C=HARRIS | D=181 | F=FP | G=I2 | H=No | I=1796740 | J=12013857 | K=13810597 | L=16135450 | M=29946047 | N=195524821 | O=9776241.05 | P=20169805.95 | Q=15.31572659 | R=7820992.84 | S=5989604.16 | T=7.063347216
+r19: A=Dallas Regional Medical Center | B=Mesquite | C=DALLAS | D=202 | F=FP | G=I2 | H=No | I=72210 | J=6185538 | K=6257748 | L=36766115 | M=43023863 | N=63930002 | O=3196500.1 | P=39827362.9 | Q=67.29839145 | R=2557200.08 | S=3700547.92 | T=9.788437047
+r20: A=DeTar Hospital Navarro | B=Victoria | C=VICTORIA | D=304 | F=FP | G=I2 | H=No | I=1425933 | J=4175609 | K=5601542 | L=17609521 | M=23211063 | N=181704948 | O=9085247.4 | P=14125815.6 | Q=12.77404014 | R=7268197.92 | S=-1666655.92 | T=3.082768005
+r21: A=Doctor's Hospital at Renaissance | B=Edinburg | C=HIDALGO | D=519 | F=FP | G=I2 | H=No | I=15790090 | J=13742353 | K=29532443 | L=1336393 | M=30868836 | N=587077999 | O=29353899.95 | P=1514936.05 | Q=5.25804681 | R=23483119.96 | S=6049323.04 | T=5.030412151
+r22: A=Doctors Hospital of Laredo | B=Laredo | C=WEBB | D=183 | F=FP | G=I2 | H=No | I=462494 | J=16859940 | K=17322434 | L=33126256 | M=50448690 | N=130870574 | O=6543528.7 | P=43905161.3 | Q=38.54853575 | R=5234822.96 | S=12087611.04 | T=13.23630933
+r23: A=Edinburg Regional Medical Center | B=Edinburg | C=HIDALGO | D=848 | F=FP | G=I2 | H=No | I=2768991 | J=0 | K=2768991 | L=23156232 | M=25925223 | N=355108808 | O=17755440.4 | P=8169782.6 | Q=7.300642061 | R=14204352.32 | S=-11435361.32 | T=0.7797584677
+r24: A=Ennis Regional Medical Center | B=Ennis | C=ELLIS | D=60 | F=FP | G=I2 | H=No | I=0 | J=0 | K=0 | L=1688424 | M=1688424 | N=19416338 | O=970816.9 | P=717607.1 | Q=8.695893118 | R=776653.52 | S=-776653.52 | T=0
+r25: A=Fort Duncan Regional Medical Center | B=Eagle Pass | C=MAVERICK | D=101 | F=FP | G=I2 | H=No | I=195054 | J=7351566 | K=7546620 | L=16166486 | M=23713106 | N=64128870 | O=3206443.5 | P=20506662.5 | Q=36.97727092 | R=2565154.8 | S=4981465.2 | T=11.76789798
+r26: A=Glen Oaks Hospital | B=Greenville | C=HUNT | D=54 | F=FP | G=I2 | H=No | I=36434 | J=579311 | K=615745 | L=1202609 | M=1818354 | N=9344324 | O=467216.2 | P=1351137.8 | Q=19.45944939 | R=373772.96 | S=241972.04 | T=6.589508241
+r27: A=Harlingen Medical Center | B=Harlingen | C=CAMERON | D=112 | F=FP | G=I2 | H=No | I=957280 | J=0 | K=957280 | L=2385698 | M=3342978 | N=88805055 | O=4440252.75 | P=-1097274.75 | Q=3.764400574 | R=3552202.2 | S=-2594922.2 | T=1.077956655
+r28: A=Healthbridge Children's Hospital - Houston Ltd. | B=Houston | C=HARRIS | D=40 | F=FP | G=I2 | H=No | I=0 | J=0 | K=0 | L=114865 | M=114865 | N=11512627 | O=575631.35 | P=-460766.35 | Q=0.9977305788 | R=460505.08 | S=-460505.08 | T=0
+r29: A=Houston Northwest Medical Center | B=Houston | C=HARRIS | D=423 | F=FP | G=I2 | H=No | I=0 | J=0 | K=0 | L=64970976 | M=64970976 | N=242173643 | O=12108682.15 | P=52862293.85 | Q=26.82826058 | R=9686945.72 | S=-9686945.72 | T=0
+r30: A=Kingwood Pines Hospital | B=Kingwood | C=HARRIS | D=116 | F=FP | G=I2 | H=No | I=251023 | J=0 | K=251023 | L=1000 | M=252023 | N=22706481 | O=1135324.05 | P=-883301.05 | Q=1.109916592 | R=908259.24 | S=-657236.24 | T=1.105512563
+r31: A=Laredo Medical Center | B=Laredo | C=WEBB | D=326 | F=FP | G=I2 | H=No | I=4184833 | J=0 | K=4184833 | L=14217643 | M=18402476 | N=226214451 | O=11310722.55 | P=7091753.45 | Q=8.134969238 | R=9048578.04 | S=-4863745.04 | T=1.849940612
+r32: A=Las Palmas Medical Center | B=El Paso | C=EL PASO | D=674 | F=FP | G=I2 | H=No | I=23908867 | J=0 | K=23908867 | L=8657724 | M=32566591 | N=514410161 | O=25720508.05 | P=6846082.95 | Q=6.330860755 | R=20576406.44 | S=3332460.56 | T=4.647821683
+r33: A=Longview Regional Medical Center | B=Longview | C=GREGG | D=224 | F=FP | G=I2 | H=No | I=0 | J=10155750 | K=10155750 | L=11906497 | M=22062246 | N=265025446 | O=13251272.3 | P=8810973.7 | Q=8.324576501 | R=10601017.84 | S=-445267.84 | T=3.831990533
+r34: A=Medical City Arlington | B=Arlington | C=TARRANT | D=382 | F=FP | G=I2 | H=No | I=13334826 | J=0 | K=13334826 | L=6444563 | M=19779389 | N=280684881 | O=14034244.05 | P=5745144.95 | Q=7.046830926 | R=11227395.24 | S=2107430.76 | T=4.750817341
+r35: A=Medical City Dallas Hospital | B=Dallas | C=DALLAS | D=797 | F=FP | G=I2 | H=No | I=4706907 | J=0 | K=4706907 | L=33315278 | M=38022185 | N=898512000 | O=44925600 | P=-6903415 | Q=4.231683606 | R=35940480 | S=-31233573 | T=0.5238557749
+r36: A=Methodist Hospital | B=San Antonio | C=BEXAR | D=1969 | F=FP | G=I2 | H=No | I=78328391 | J=0 | K=78328391 | L=89856653 | M=168185044 | N=1481925428 | O=74096271.4 | P=94088772.6 | Q=11.34908956 | R=59277017.12 | S=19051373.88 | T=5.285582494
+r37: A=Methodist Hospital South | B=Jourdanton | C=ATASCOSA | D=67 | F=FP | G=I2 | H=No | I=284687 | J=0 | K=284687 | L=2816577 | M=3101264 | N=50328301 | O=2516415.05 | P=584848.95 | Q=6.16206774 | R=2013132.04 | S=-1728445.04 | T=0.565659866
+r38: A=Navarro Regional Hospital | B=Corsicana | C=NAVARRO | D=162 | F=FP | G=I2 | H=No | I=170749 | J=0 | K=170749 | L=1600853 | M=1771602 | N=58460553 | O=2923027.65 | P=-1151425.65 | Q=3.030422925 | R=2338422.12 | S=-2167673.12 | T=0.2920755813
+r39: A=Northwest Texas Hospital | B=Amarillo | C=POTTER | D=495 | F=FP | G=I2 | H=No | I=41673942 | J=0 | K=41673942 | L=115775467 | M=157449409 | N=281083000 | O=14054150 | P=143395259 | Q=56.01527271 | R=11243320 | S=30430622 | T=14.82620507
+r40: A=Odessa Regional Medical Center | B=Odessa | C=ECTOR | D=225 | F=FP | G=I2 | H=No | I=334306 | J=0 | K=334306 | L=35223637 | M=35557943 | N=161088130 | O=8054406.5 | P=27503536.5 | Q=22.07359599 | R=6443525.2 | S=-6109219.2 | T=0.2075298782
+r41: A=Palestine Regional Medical Center | B=Palestine | C=ANDERSON | D=156 | F=FP | G=I2 | H=No | I=100311 | J=0 | K=100311 | L=4550108 | M=4650419 | N=69766984 | O=3488349.2 | P=1162069.8 | Q=6.665644311 | R=2790679.36 | S=-2690368.36 | T=0.1437800436
+r42: A=Paris Regional Medical Center - North Campus | B=Paris | C=LAMAR | D=368 | F=FP | G=I2 | H=No | I=2560269 | J=0 | K=2560269 | L=0 | M=2560269 | N=128345904 | O=6417295.2 | P=-3857026.2 | Q=1.994819406 | R=5133836.16 | S=-2573567.16 | T=1.994819406
+r43: A=Rio Grande Regional Hospital | B=McAllen | C=HIDALGO | D=320 | F=FP | G=I2 | H=No | I=5685708 | J=0 | K=5685708 | L=11204647 | M=16890355 | N=201792191 | O=10089609.55 | P=6800745.45 | Q=8.370172759 | R=8071687.64 | S=-2385979.64 | T=2.817605563
+r44: A=River Crest Hospital | B=San Angelo | C=TOM GREEN | D=80 | F=FP | G=I2 | H=No | I=83565 | J=0 | K=83565 | L=0 | M=83565 | N=14994106 | O=749705.3 | P=-666140.3 | Q=0.5573189892 | R=599764.24 | S=-516199.24 | T=0.5573189892
+r45: A=San Angelo Community Medical Center | B=San Angelo | C=TOM GREEN | D=171 | F=FP | G=I2 | H=No | I=86880 | J=525413 | K=612293 | L=4019754 | M=4632047 | N=107578878 | O=5378943.9 | P=-746896.9 | Q=4.305721612 | R=4303155.12 | S=-3690862.12 | T=0.5691572652
+r46: A=Scenic Mountain Medical Center | B=Big Spring | C=HOWARD | D=150 | F=FP | G=I2 | H=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=41752831 | O=2087641.55 | P=-2087641.55 | Q=0 | R=1670113.24 | S=-1670113.24 | T=0
+r47: A=Southwest General Hospital | B=San Antonio | C=BEXAR | D=327 | F=FP | G=I2 | H=No | I=5683729 | J=0 | K=5683729 | L=9570327 | M=15254056 | N=104056550 | O=5202827.5 | P=10051228.5 | Q=14.65939049 | R=4162262 | S=1521467 | T=5.462153992
+r48: A=St. Joseph Medical Center | B=Houston | C=HARRIS | D=790 | F=FP | G=I2 | H=No | I=1218700 | J=8947460 | K=10166160 | L=11111181 | M=21277341 | N=206885904 | O=10344295.2 | P=10933045.8 | Q=10.28457744 | R=8275436.16 | S=1890723.84 | T=4.913896889
+r49: A=Texoma Medical Center | B=Denison | C=GRAYSON | D=326 | F=FP | G=I2 | H=No | I=0 | J=4026770 | K=4026770 | L=16787332 | M=20814102 | N=280560881 | O=14028044.05 | P=6786057.95 | Q=7.418747021 | R=11222435.24 | S=-7195665.24 | T=1.435257113
+r50: A=The Corpus Christi Medical Center - Bay Area | B=Corpus Christi | C=NUECES | D=631 | F=FP | G=I2 | H=No | I=9172164 | J=3330257 | K=12502421 | L=36450064 | M=48952485 | N=313517031 | O=15675851.55 | P=33276633.45 | Q=15.61397952 | R=12540681.24 | S=-38260.24 | T=3.98779644
+r51: A=The Hospitals of Providence East Campus | B=El Paso | C=EL PASO | D=182 | F=FP | G=I2 | H=No | I=336728 | J=13116342 | K=13453070 | L=30220311 | M=43673381 | N=210784673 | O=10539233.65 | P=33134147.35 | Q=20.71942916 | R=8431386.92 | S=5021683.08 | T=6.382375819
+r52: A=The Hospitals of Providence Memorial Campus | B=El Paso | C=EL PASO | D=480 | F=FP | G=I2 | H=No | I=398746 | J=5332880 | K=5731626 | L=36959276 | M=42690902 | N=296348556 | O=14817427.8 | P=27873474.2 | Q=14.40563861 | R=11853942.24 | S=-6122316.24 | T=1.934082648
+r53: A=*The Medical Center of Southeast Texas \nBeaumont Campus | B=Port Arthur | C=JEFFERSON | D=221 | F=FP | G=I2 | H=No | I=355500 | J=0 | K=355500 | L=9979752 | M=10335252 | N=151137361 | O=7556868.05 | P=2778383.95 | Q=6.838317099 | R=6045494.44 | S=-5689994.44 | T=0.2352164929
+r54: A=The Woman's Hospital of Texas | B=Houston | C=HARRIS | D=397 | F=FP | G=I2 | H=No | I=104142 | J=36192042 | K=36296184 | L=1189541 | M=37485725 | N=407285782 | O=20364289.1 | P=17121435.9 | Q=9.203789245 | R=16291431.28 | S=20004752.72 | T=8.911723808
+r55: A=*United Memorial Medical Center | B=Houston | C=HARRIS | D=117 | F=FP | G=I2 | H=No | I=0 | J=12876724 | K=12876724 | L=38313518 | M=51190242 | N=25100000 | O=1255000 | P=49935242 | Q=203.9451873 | R=1004000 | S=11872724 | T=51.30168924
+r56: A=Valley Baptist Medical Center | B=Harlingen | C=CAMERON | D=586 | F=FP | G=I2 | H=No | I=2752335 | J=26650902 | K=29403237 | L=43103120 | M=72506357 | N=290726796 | O=14536339.8 | P=57970017.2 | Q=24.93968839 | R=11629071.84 | S=17774165.16 | T=10.11370036
+r57: A=Valley Baptist Medical Center - Brownsville | B=Brownsville | C=CAMERON | D=280 | F=FP | G=I2 | H=No | I=13963444 | J=235398595 | K=249362039 | L=267141321 | M=516503360 | N=130991420 | O=6549571 | P=509953789 | Q=394.3031994 | R=5239656.8 | S=244122382.2 | T=190.3651697
+r58: A=Valley Regional Medical Center | B=Brownsville | C=CAMERON | D=214 | F=FP | G=I2 | H=No | I=3481224 | J=0 | K=3481224 | L=7732420 | M=11213644 | N=149122117 | O=7456105.85 | P=3757538.15 | Q=7.519772536 | R=5964884.68 | S=-2483660.68 | T=2.334478661
+r59: A=Wadley Regional Medical Center | B=Texarkana | C=BOWIE | D=370 | F=FP | G=I2 | H=No | I=444472 | J=0 | K=444472 | L=13198769 | M=13643241 | N=124361778 | O=6218088.9 | P=7425152.1 | Q=10.97060626 | R=4974471.12 | S=-4529999.12 | T=0.3574024167
+r60: A=West Oaks Hospital | B=Houston | C=HARRIS | D=144 | F=FP | G=I2 | H=No | I=1216549 | J=0 | K=1216549 | L=64880 | M=1281429 | N=34718450 | O=1735922.5 | P=-454493.5 | Q=3.690916501 | R=1388738 | S=-172189 | T=3.504041799
+r61: A=Wilson N. Jones Regional Medical Center | B=Sherman | C=GRAYSON | D=222 | F=FP | G=I2 | H=No | I=948285 | J=5606109 | K=6554394 | L=6987693 | M=13542087 | N=71102472 | O=3555123.6 | P=9986963.4 | Q=19.04587368 | R=2844098.88 | S=3710295.12 | T=9.218236463
+r62: A=Woodland Heights Medical Center | B=Lufkin | C=ANGELINA | D=149 | F=FP | G=I2 | H=No | I=223412 | J=0 | K=223412 | L=60829626 | M=61053038 | N=94020047 | O=4701002.35 | P=56352035.65 | Q=64.93619175 | R=3760801.88 | S=-3537389.88 | T=0.2376216638
+r63: A=Nonprofit Hospitals (68)
+r64: (blank)
+r65: A=Baptist Hospitals of Southeast Texas | B=Beaumont | C=JEFFERSON | D=483 | F=NP | G=I2 | H=No | I=4590103 | J=16814756 | K=21404859 | L=39205443 | M=60610302 | N=240286022 | O=12014301.1 | P=48596000.9 | Q=25.22423131 | R=9611440.88 | S=11793418.12 | T=8.908074977
+r66: A=Baylor Scott & White All Saints Medical Center - Fort Worth | B=Fort Worth | C=TARRANT | D=572 | F=NP | G=I2 | H=No | I=21779165 | J=6943629 | K=28722794 | L=52055982 | M=80778776 | N=334183426 | O=16709171.3 | P=64069604.7 | Q=24.17198751 | R=13367337.04 | S=15355456.96 | T=8.594918768
+r67: A=Baylor Scott & White Medical Center - Brenham | B=Brenham | C=WASHINGTON | D=60 | F=NP | G=I2 | H=No | I=2944068 | J=0 | K=2944068 | L=2758060 | M=5702128 | N=36051751 | O=1802587.55 | P=3899540.45 | Q=15.81650778 | R=1442070.04 | S=1501997.96 | T=8.166227488
+r68: A=Baylor Scott & White Medical Center - Hillcrest | B=Waco | C=MCLENNAN | D=237 | F=NP | G=I2 | H=No | I=17259923 | J=0 | K=17259923 | L=8912656 | M=26172579 | N=286037166 | O=14301858.3 | P=11870720.7 | Q=9.150062338 | R=11441486.64 | S=5818436.36 | T=6.034153967
+r69: A=Baylor Scott & White Medical Center - Llano | B=Llano | C=LLANO | D=30 | F=NP | G=I2 | H=No | I=1861889 | J=0 | K=1861889 | L=537257 | M=2399146 | N=21791815 | O=1089590.75 | P=1309555.25 | Q=11.00939045 | R=871672.6 | S=990216.4 | T=8.543983142
+r70: A=Baylor Scott & White Medical Center - Temple | B=Temple | C=BELL | D=640 | F=NP | G=I2 | H=No | I=83932206 | J=0 | K=83932206 | L=112697811 | M=196630017 | N=1124510633 | O=56225531.65 | P=140404485.3 | Q=17.48582995 | R=44980425.32 | S=38951780.68 | T=7.463887271
+r71: A=Baylor University Medical Center | B=Dallas | C=DALLAS | D=940 | F=NP | G=I2 | H=No | I=90642101 | J=0 | K=90642101 | L=152068635 | M=242710736 | N=1047588313 | O=52379415.65 | P=190331320.3 | Q=23.16852269 | R=41903532.52 | S=48738568.48 | T=8.652454392
+r72: A=Central Texas Medical Center | B=San Marcos | C=HAYS | D=170 | F=NP | G=I2 | H=No | I=6497591 | J=4789071 | K=11286662 | L=23169437 | M=34456099 | N=81448150 | O=4072407.5 | P=30383691.5 | Q=42.30433595 | R=3257926 | S=8028736 | T=13.85748111
+r73: A=CHI St Luke's Health - Memorial Livingston | B=Livingston | C=POLK | D=66 | F=NP | G=I2 | H=No | I=2236153 | J=0 | K=2236153 | L=5794852 | M=8031005 | N=46438138 | O=2321906.9 | P=5709098.1 | Q=17.29398582 | R=1857525.52 | S=378627.48 | T=4.815337342
+r74: A=Children's Hospital of San Antonio | B=San Antonio | C=BEXAR | D=652 | F=NP | G=I2 | H=No | I=7340911 | J=76128868 | K=83469779 | L=7469007 | M=90938786 | N=214696893 | O=10734844.65 | P=80203941.35 | Q=42.35682442 | R=8587875.72 | S=74881903.28 | T=38.87796318
+r75: A=Children's Medical Center of Dallas | B=Dallas | C=DALLAS | D=490 | F=NP | G=I2 | H=No | I=5072780 | J=168586484 | K=173659264 | L=60615791 | M=234275055 | N=1056373383 | O=52818669.15 | P=181456385.8 | Q=22.17729628 | R=42254935.32 | S=131404328.7 | T=16.43919345
+r76: A=Christus Good Shepherd Medical Center | B=Longview | C=GREGG | D=425 | F=NP | G=I2 | H=No | I=3280158 | J=1077913 | K=4358071 | L=22618388 | M=26976459 | N=200741692 | O=10037084.6 | P=16939374.4 | Q=13.43839375 | R=8029667.68 | S=-3671596.68 | T=2.170984491
+r77: A=Christus Good Shepherd Medical Center\n - Marshall | B=Marshall | C=HARRISON | D=149 | F=NP | G=I2 | H=No | I=1305279 | J=8579213 | K=9884492 | L=8583070 | M=18467562 | N=83671972 | O=4183598.6 | P=14283963.4 | Q=22.07138371 | R=3346878.88 | S=6537613.12 | T=11.81338477
+r78: A=CHRISTUS Mother Frances Hospital - Jacksonville | B=Jacksonville | C=CHEROKEE | D=25 | E=CAH | F=NP | G=I2 | H=No | I=3615694 | J=0 | K=3615694 | L=10107702 | M=13723396 | N=39437015 | O=1971850.75 | P=11751545.25 | Q=34.7982625 | R=1577480.6 | S=2038213.4 | T=9.168275033
+r79: A=CHRISTUS Mother Frances Hospital - Tyler | B=Tyler | C=SMITH | D=474 | F=NP | G=I2 | H=No | I=28927822 | J=0 | K=28927822 | L=155329820 | M=184257642 | N=573175768 | O=28658788.4 | P=155598853.6 | Q=32.1467955 | R=22927030.72 | S=6000791.28 | T=5.046937365
+r80: A=CHRISTUS Santa Rosa - Medical Center | B=San Antonio | C=BEXAR | D=322 | F=NP | G=I2 | H=No | I=41462002 | J=15915671 | K=57377673 | L=58872748 | M=116250421 | N=252199075 | O=12609953.75 | P=103640467.2 | Q=46.09470554 | R=10087963 | S=47289710 | T=22.75094506
+r81: A=CHRISTUS Santa Rosa Hospital-New Braunfels | B=New Braunfels | C=COMAL | D=132 | F=NP | G=I2 | H=No | I=10571969 | J=3923541 | K=14495510 | L=21237738 | M=35733248 | N=95474157 | O=4773707.85 | P=30959540.15 | Q=37.42714167 | R=3818966.28 | S=10676543.72 | T=15.18265304
+r82: A=CHRISTUS Southeast Texas - St. Elizabeth & \nSt. Mary | B=Beaumont | C=JEFFERSON | D=664 | F=NP | G=I2 | H=No | I=29611361 | J=1772527 | K=31383888 | L=38513526 | M=69897415 | N=330124457 | O=16506222.85 | P=53391192.15 | Q=21.17304959 | R=13204978.28 | S=18178909.72 | T=9.506683717
+r83: A=CHRISTUS Spohn Hospital Corpus Christi | B=Corpus Christi | C=NUECES | D=1051 | F=NP | G=I2 | H=No | I=111729291 | J=38254182 | K=149983473 | L=199782984 | M=349766457 | N=477707631 | O=23885381.55 | P=325881075.4 | Q=73.2176826 | R=19108305.24 | S=130875167.8 | T=31.3964993
+r84: A=CHRISTUS Spohn Hospital Kleberg | B=Kingsville | C=KLEBERG | D=96 | F=NP | G=I2 | H=No | I=7422440 | J=0 | K=7422440 | L=15077568 | M=22500008 | N=35335565 | O=1766778.25 | P=20733229.75 | Q=63.67524617 | R=1413422.6 | S=6009017.4 | T=21.00557894
+r85: A=CHRISTUS St. Michael Health System | B=Texarkana | C=BOWIE | D=354 | F=NP | G=I2 | H=No | I=17380480 | J=0 | K=17380480 | L=47244734 | M=64625214 | N=261786235 | O=13089311.75 | P=51535902.25 | Q=24.68625365 | R=10471449.4 | S=6909030.6 | T=6.639187885
+r86: A=Clarity Child Guidance Center | B=San Antonio | C=BEXAR | D=66 | F=NP | G=I2 | H=No | I=747286 | J=3866128 | K=4613414 | L=2342886 | M=6956300 | N=17054693 | O=852734.65 | P=6103565.35 | Q=40.78818657 | R=682187.72 | S=3931226.28 | T=27.05070094
+r87: A=Columbus Community Hospital | B=Columbus | C=COLORADO | D=40 | F=NP | G=I2 | H=No | I=450790 | J=0 | K=450790 | L=1081495 | M=1532282 | N=25461401 | O=1273070.05 | P=259211.95 | Q=6.018058472 | R=1018456.04 | S=-567666.04 | T=1.770483879
+r88: A=Cook Children's Medical Center | B=Fort Worth | C=TARRANT | D=430 | F=NP | G=I2 | H=No | I=6269264 | J=135909510 | K=142178774 | L=94186584 | M=236365358 | N=908208834 | O=45410441.7 | P=190954916.3 | Q=26.02544141 | R=36328353.36 | S=105850420.6 | T=15.65485477
+r89: A=Covenant Children's Hospital | B=Lubbock | C=LUBBOCK | D=73 | F=NP | G=I2 | H=No | I=1035040 | J=8821983 | K=9857023 | L=7815195 | M=17672218 | N=120467036 | O=6023351.8 | P=11648866.2 | Q=14.66975414 | R=4818681.44 | S=5038341.56 | T=8.182340437
+r90: A=Covenant Hospital Levelland | B=Levelland | C=HOCKLEY | D=48 | F=NP | G=I2 | H=No | I=943509 | J=0 | K=943509 | L=4009448 | M=4952957 | N=20016361 | O=1000818.05 | P=3952138.95 | Q=24.74454273 | R=800654.44 | S=142854.56 | T=4.713688967
+r91: A=Covenant Hospital Plainview | B=Plainview | C=HALE | D=68 | F=NP | G=I2 | H=No | I=52665 | J=0 | K=52665 | L=774787 | M=827452 | N=41793275 | O=2089663.75 | P=-1262211.75 | Q=1.979868771 | R=1671731 | S=-1619066 | T=0.1260130966
+r92: A=Covenant Medical Center | B=Lubbock | C=LUBBOCK | D=721 | F=NP | G=I2 | H=No | I=21176908 | J=0 | K=21176908 | L=181043227 | M=202220135 | N=579409051 | O=28970452.55 | P=173249682.4 | Q=34.90110047 | R=23176362.04 | S=-1999454.04 | T=3.654914945
+r93: A=Dell Children's Medical Center | B=Austin | C=TRAVIS | D=248 | F=NP | G=I2 | H=No | I=7201617 | J=94498543 | K=101700160 | L=11918769 | M=113618929 | N=468269353 | O=23413467.65 | P=90205461.35 | Q=24.26358425 | R=18730774.12 | S=82969385.88 | T=21.71830365
+r94: A=Dell Seton Medical Center at the University of\nTexas | B=Austin | C=TRAVIS | D=339 | F=NP | G=I2 | H=No | I=147004604 | J=0 | K=147004604 | L=271693785 | M=418698389 | N=408010384 | O=20400519.2 | P=398297869.8 | Q=102.6195424 | R=16320415.36 | S=130684188.6 | T=36.02962321
+r95: A=Dimmit County Memorial Hospital | B=Carrizo Springs | C=DIMMIT | D=48 | F=NP | G=I2 | H=No | I=724216 | J=0 | K=724216 | L=4057187 | M=4781403 | N=13483073 | O=674153.65 | P=4107249.35 | Q=35.46226443 | R=539322.92 | S=184893.08 | T=5.371297775
+r96: A=Driscoll Children's Hospital | B=Corpus Christi | C=NUECES | D=189 | F=NP | G=I2 | H=No | I=4887352 | J=27715425 | K=32602777 | L=69287081 | M=101889858 | N=305662538 | O=15283126.9 | P=86606731.1 | Q=33.33410063 | R=12226501.52 | S=20376275.48 | T=10.66626523
+r97: A=East Texas Medical Center | B=Tyler | C=SMITH | D=502 | F=NP | G=I2 | H=No | I=23936721 | J=3071810 | K=27008531 | L=97296905 | M=124305436 | N=334015275 | O=16700763.75 | P=107604672.2 | Q=37.21549441 | R=13360611 | S=13647920 | T=8.086016725
+r98: A=El Paso Children's Hospital | B=El Paso | C=EL PASO | D=122 | F=NP | G=I2 | H=No | I=646297 | J=30035945 | K=30682242 | L=523948 | M=31206190 | N=72486227 | O=3624311.35 | P=27581878.65 | Q=43.05119923 | R=2899449.08 | S=27782792.92 | T=42.32837502
+r99: A=Falls Community Hospital and Clinic | B=Marlin | C=FALLS | D=36 | F=NP | G=I2 | H=No | I=323058 | J=2072270 | K=2395328 | L=3548347 | M=5943675 | N=19165741 | O=958287.05 | P=4985387.95 | Q=31.011976 | R=766629.64 | S=1628698.36 | T=12.49796708
+r100: A=Heart of Texas Healthcare System | B=Brady | C=MCCULLOCH | D=25 | E=CAH | F=NP | G=I2 | H=No | I=133718 | J=0 | K=133718 | L=2316489 | M=2450207 | N=16704250 | O=835212.5 | P=1614994.5 | Q=14.66816529 | R=668170 | S=-534452 | T=0.800502866
+r101: A=Hendrick Medical Center | B=Abilene | C=TAYLOR | D=522 | F=NP | G=I2 | H=No | I=13389976 | J=3688152 | K=17078128 | L=104150311 | M=121228439 | N=467293796 | O=23364689.8 | P=97863749.2 | Q=25.94265964 | R=18691751.84 | S=-1613623.84 | T=3.654687511
+r102: A=Huntsville Memorial Hospital | B=Huntsville | C=WALKER | D=123 | F=NP | G=I2 | H=No | I=3839941 | J=1610336 | K=5450277 | L=22574103 | M=28024380 | N=83834816 | O=4191740.8 | P=23832639.2 | Q=33.42809269 | R=3353392.64 | S=2096884.36 | T=6.501209474
+r103: A=Knapp Medical Center | B=Weslaco | C=HIDALGO | D=227 | F=NP | G=I2 | H=No | I=8976507 | J=0 | K=8976507 | L=52955324 | M=61931831 | N=90920587 | O=4546029.35 | P=57385801.65 | Q=68.1164003 | R=3636823.48 | S=5339683.52 | T=9.872909202
+r104: A=Memorial Hermann - Texas Medical Center | B=Houston | C=HARRIS | D=1179 | F=NP | G=I2 | H=No | I=140701157 | J=23190060 | K=163891217 | L=273813293 | M=437704510 | N=1569259301 | O=78462965.05 | P=359241544.9 | Q=27.89242732 | R=62770372.04 | S=101120845 | T=10.44385825
+r105: A=Memorial Hermann Greater Heights Hospital | B=Houston | C=HARRIS | D=260 | F=NP | G=I2 | H=No | I=32787072 | J=0 | K=32787072 | L=40750787 | M=73537859 | N=212500277 | O=10625013.85 | P=62912845.15 | Q=34.60600618 | R=8500011.08 | S=24287060.92 | T=15.42919024
+r106: A=Memorial Hermann Southeast Hospital | B=Houston | C=HARRIS | D=357 | F=NP | G=I2 | H=No | I=38797925 | J=0 | K=38797925 | L=53921947 | M=92719872 | N=388056127 | O=19402806.35 | P=73317065.65 | Q=23.89341787 | R=15522245.08 | S=23275679.92 | T=9.998018921
+r107: A=Memorial Hermann Southwest Hospital | B=Houston | C=HARRIS | D=547 | F=NP | G=I2 | H=No | I=74844776 | J=0 | K=74844776 | L=87270290 | M=162115066 | N=339274276 | O=16963713.8 | P=145151352.2 | Q=47.78289351 | R=13570971.04 | S=61273804.96 | T=22.06025664
+r108: A=Memorial Hermann Sugar Land | B=Sugar Land | C=FORT BEND | D=149 | F=NP | G=I2 | H=No | I=8204117 | J=0 | K=8204117 | L=24978437 | M=33182554 | N=164550480 | O=8227524 | P=24955030 | Q=20.16557715 | R=6582019.2 | S=1622097.8 | T=4.985775186
+r109: A=Memorial Hermann The Woodlands Medical\nCenter | B=The Woodlands | C=MONTGOMERY | D=351 | F=NP | G=I2 | H=No | I=22011412 | J=0 | K=22011412 | L=40536530 | M=62547942 | N=440585266 | O=22029263.3 | P=40518678.7 | Q=14.19655781 | R=17623410.64 | S=4388001.36 | T=4.995948276
+r110: A=Memorial Medical Center of East Texas | B=Lufkin | C=ANGELINA | D=271 | F=NP | G=I2 | H=No | I=10539613 | J=0 | K=10539613 | L=24413148 | M=34952761 | N=135608509 | O=6780425.45 | P=28172335.55 | Q=25.77475503 | R=5424340.36 | S=5115272.64 | T=7.772088254
+r111: A=Methodist Dallas Medical Center | B=Dallas | C=DALLAS | D=585 | F=NP | G=I2 | H=No | I=65586375 | J=6086117 | K=71672492 | L=89011406 | M=160683898 | N=413859886 | O=20692994.3 | P=139990903.7 | Q=38.8256759 | R=16554395.44 | S=55118096.56 | T=17.31805725
+r112: A=Metroplex Hospital | B=Killeen | C=BELL | D=232 | F=NP | G=I2 | H=No | I=15594651 | J=0 | K=15594651 | L=18288159 | M=33882810 | N=101376442 | O=5068822.1 | P=28813987.9 | Q=33.42276502 | R=4055057.68 | S=11539593.32 | T=15.38291411
+r113: A=Mission Regional Medical Center | B=Mission | C=HIDALGO | D=297 | F=NP | G=I2 | H=No | I=2887860 | J=3004670 | K=5892530 | L=8127855 | M=14020385 | N=25495759 | O=1274787.95 | P=12745597.05 | Q=54.99104773 | R=1019830.36 | S=4872699.64 | T=23.11180459
+r114: A=North Austin Medical Center | B=Austin | C=TRAVIS | D=424 | F=NP | G=I2 | H=No | I=3566208 | J=0 | K=3566208 | L=18147025 | M=21713233 | N=424473274 | O=21223663.7 | P=489569.3 | Q=5.115335718 | R=16978930.96 | S=-13412722.96 | T=0.8401490078
+r115: A=Our Children's House | B=Dallas | C=DALLAS | D=54 | F=NP | G=I2 | H=No | I=96105 | J=3813861 | K=3909966 | L=1990468 | M=5900434 | N=38039555 | O=1901977.75 | P=3998456.25 | Q=15.51131184 | R=1521582.2 | S=2388383.8 | T=10.27868491
+r116: A=Pampa Regional Medical Center | B=Pampa | C=GRAY | D=115 | F=NP | G=I2 | H=No | I=1157528 | J=1851811 | K=3009339 | L=7277524 | M=10286862 | N=39446805 | O=1972340.25 | P=8314521.75 | Q=26.07780782 | R=1577872.2 | S=1431466.8 | T=7.628853592
+r117: A=Seton Shoal Creek Hospital | B=Austin | C=TRAVIS | D=147 | F=NP | G=I2 | H=No | I=608886 | J=4386981 | K=4995867 | L=2280634 | M=7276501 | N=13696767 | O=684838.35 | P=6591662.65 | Q=53.12568287 | R=547870.68 | S=4447996.32 | T=36.47479
+r118: A=Shannon West Texas Memorial Hospital | B=San Angelo | C=TOM GREEN | D=403 | F=NP | G=I2 | H=No | I=16878527 | J=3129845 | K=20008372 | L=35009663 | M=55018035 | N=288905549 | O=14445277.45 | P=40572757.55 | Q=19.04360619 | R=11556221.96 | S=8452150.04 | T=6.925575528
+r119: A=St. David's Medical Center | B=Austin | C=TRAVIS | D=595 | F=NP | G=I2 | H=No | I=8188763 | J=0 | K=8188763 | L=14402754 | M=22591517 | N=701509429 | O=35075471.45 | P=-12483954.45 | Q=3.220415303 | R=28060377.16 | S=-19871614.16 | T=1.167306192
+r120: A=St. Joseph Regional Health Center | B=Bryan | C=BRAZOS | D=235 | F=NP | G=I2 | H=No | I=18235814 | J=0 | K=18235814 | L=54687151 | M=72922965 | N=266309875 | O=13315493.75 | P=59607471.25 | Q=27.38274914 | R=10652395 | S=7583419 | T=6.847592114
+r121: A=St. Mark's Medical Center | B=La Grange | C=FAYETTE | D=65 | F=NP | G=I2 | H=No | I=268472 | J=738757 | K=1007229 | L=10554938 | M=11562167 | N=26315227 | O=1315761.35 | P=10246405.65 | Q=43.93717371 | R=1052609.08 | S=-45380.08 | T=3.82755201
+r122: A=Texas Children's Hospital | B=Houston | C=HARRIS | D=767 | F=NP | G=I2 | H=No | I=21866440 | J=182267265 | K=204133705 | L=127346034 | M=331479739 | N=1825953839 | O=91297691.95 | P=240182047.1 | Q=18.15378527 | R=73038153.56 | S=131095551.4 | T=11.17956548
+r123: A=Texas Health Harris Methodist Hospital Cleburne | B=Cleburne | C=JOHNSON | D=137 | F=NP | G=I2 | H=No | I=11980986 | J=0 | K=11980986 | L=8737308 | M=20718294 | N=66698340 | O=3334917 | P=17383377 | Q=31.06268312 | R=2667933.6 | S=9313052.4 | T=17.9629448
+r124: A=Texas Health Harris Methodist Hospital Fort Worth | B=Fort Worth | C=TARRANT | D=720 | F=NP | G=I2 | H=No | I=85721467 | J=6405041 | K=92126508 | L=127177229 | M=219303737 | N=817826600 | O=40891330 | P=178412407 | Q=26.81543215 | R=32713064 | S=59413444 | T=11.26479721
+r125: A=Texas Health Harris Methodist Hospital Stephenville | B=Stephenville | C=ERATH | D=98 | F=NP | G=I2 | H=No | I=4445871 | J=408854 | K=4854725 | L=2912108 | M=7766833 | N=49786499 | O=2489324.95 | P=5277508.05 | Q=15.60027951 | R=1991459.96 | S=2863265.04 | T=9.751087338
+r126: A=Texas Health Presbyterian Hospital Dallas | B=Dallas | C=DALLAS | D=875 | F=NP | G=I2 | H=No | I=60586930 | J=13623205 | K=74210135 | L=96496463 | M=170706598 | N=629450692 | O=31472534.6 | P=139234063.4 | Q=27.11993174 | R=25178027.68 | S=49032107.32 | T=11.78966612
+r127: A=Texas Scottish Rite Hospital for Children | B=Dallas | C=DALLAS | D=100 | F=NP | G=I2 | H=No | I=15053410 | J=45610468 | K=60663878 | L=26530702 | M=87194580 | N=59658601 | O=2982930.05 | P=84211649.95 | Q=146.1559248 | R=2386344.04 | S=58277533.96 | T=101.6850496
+r128: A=United Regional Health Care System | B=Wichita Falls | C=WICHITA | D=325 | F=NP | G=I2 | H=No | I=40911138 | J=0 | K=40911138 | L=40266832 | M=81177970 | N=312674556 | O=15633727.8 | P=65544242.2 | Q=25.96244832 | R=12506982.24 | S=28404155.76 | T=13.08425557
+r129: A=UT Health East Texas Athens Hospital | B=Athens | C=HENDERSON | D=127 | F=NP | G=I2 | H=No | I=3980301 | J=0 | K=3980301 | L=12219045 | M=16199346 | N=71678437 | O=3583921.85 | P=12615424.15 | Q=22.60002684 | R=2867137.48 | S=1113163.52 | T=5.552996363
+r130: A=UT Health East Texas Henderson Hospital | B=Henderson | C=RUSK | D=96 | F=NP | G=I2 | H=No | I=543322 | J=0 | K=543322 | L=6353335 | M=6896657 | N=30663277 | O=1533163.85 | P=5363493.15 | Q=22.49158497 | R=1226531.08 | S=-683209.08 | T=1.771898026
+r131: A=UT Health East Texas Jacksonville Hospital | B=Jacksonville | C=CHEROKEE | D=72 | F=NP | G=I2 | H=No | I=464750 | J=0 | K=464750 | L=9725622 | M=10190372 | N=28010358 | O=1400517.9 | P=8789854.1 | Q=36.38072744 | R=1120414.32 | S=-655664.32 | T=1.65920764
+r132: A=Yoakum Community Hospital | B=Yoakum | C=LAVACA | D=25 | E=CAH | F=NP | G=I2 | H=No | I=484462 | J=843634 | K=1328096 | L=2889191 | M=4217287 | N=19492000 | O=974600 | P=3242687 | Q=21.63598912 | R=779680 | S=548416 | T=6.813544018
+r133: A=Public Hospitals (47)
+r134: (blank)
+r135: A=Brownfield Regional Medical Center | B=Brownfield | C=TERRY | D=45 | F=PUB | G=I2 | H=No | I=684730 | J=1866237 | K=2550967 | L=6480444 | M=9031411 | N=12288953 | O=614447.65 | P=8416963.35 | Q=73.49211117 | R=491558.12 | S=2059408.88 | T=20.75821268
+r136: A=Childress Regional Medical Center | B=Childress | C=CHILDRESS | D=39 | F=PUB | G=I2 | H=No | I=1022917 | J=277248 | K=1300165 | L=3702018 | M=5002183 | N=25288851 | O=1264442.55 | P=3737740.45 | Q=19.78019088 | R=1011554.04 | S=288610.96 | T=5.141257703
+r137: A=Chillicothe Hospital | B=Chillicothe | C=HARDEMAN | D=21 | E=CAH | F=PUB | G=I2 | H=No | I=159503 | J=0 | K=159503 | L=2033 | M=161536 | N=1407586 | O=70379.3 | P=91156.7 | Q=11.47610164 | R=56303.44 | S=103199.56 | T=11.33166997
+r138: A=CHRISTUS Mother Frances Hospital - Sulphur Springs | B=Sulphur Springs | C=HOPKINS | D=96 | F=PUB | G=I2 | H=No | I=2170628 | J=0 | K=2170628 | L=14793084 | M=16963712 | N=47279812 | O=2363990.6 | P=14599721.4 | Q=35.87939817 | R=1891192.48 | S=279435.52 | T=4.591025024
+r139: A=CHRISTUS Southeast Texas - Jasper Memorial | B=Jasper | C=JASPER | D=59 | F=PUB | G=I2 | H=No | I=3587448 | J=0 | K=3587448 | L=3615208 | M=7202656 | N=26201915 | O=1310095.75 | P=5892560.25 | Q=27.48904422 | R=1048076.6 | S=2539371.4 | T=13.69154888
+r140: A=Concho County Hospital | B=Eden | C=CONCHO | D=16 | E=CAH | F=PUB | G=I2 | H=No | I=113998 | J=0 | K=113998 | L=0 | M=113998 | N=6818153 | O=340907.65 | P=-226909.65 | Q=1.671977734 | R=272726.12 | S=-158728.12 | T=1.671977734
+r141: A=Connally Memorial Medical Center | B=Floresville | C=WILSON | D=44 | F=PUB | G=I2 | H=No | I=344005 | J=0 | K=344005 | L=17678441 | M=18022446 | N=35483904 | O=1774195.2 | P=16248250.8 | Q=50.79048236 | R=1419356.16 | S=-1075351.16 | T=0.9694677339
+r142: A=Coon Memorial Hospital and Home | B=Dalhart | C=HARTLEY | D=21 | E=CAH | F=PUB | G=I2 | H=No | I=201009 | J=2265270 | K=2466279 | L=0 | M=2466279 | N=22014450 | O=1100722.5 | P=1365556.5 | Q=11.20300076 | R=880578 | S=1585701 | T=11.20300076
+r143: A=Cuero Regional Hospital | B=Cuero | C=DE WITT | D=49 | F=PUB | G=I2 | H=No | I=0 | J=1528171 | K=1528171 | L=9799743 | M=11327914 | N=29120016 | O=1456000.8 | P=9871913.2 | Q=38.9007822 | R=1164800.64 | S=363370.36 | T=5.247837089
+r144: A=Freestone Medical Center | B=Fairfield | C=FREESTONE | D=37 | F=PUB | G=I2 | H=No | I=21618 | J=456823 | K=478441 | L=1571934 | M=2050375 | N=6449815 | O=322490.75 | P=1727884.25 | Q=31.78967149 | R=257992.6 | S=220448.4 | T=7.417902684
+r145: A=Graham Regional Medical Center | B=Graham | C=YOUNG | D=25 | F=PUB | G=I2 | H=No | I=248353 | J=500888 | K=749241 | L=4640640 | M=5389881 | N=10070396 | O=503519.8 | P=4886361.2 | Q=53.52203627 | R=402815.84 | S=346425.16 | T=7.440035129
+r146: A=Hamilton Hospital | B=Olney | C=YOUNG | D=25 | E=CAH | F=PUB | G=I2 | H=No | I=1318448 | J=0 | K=1318448 | L=2037172 | M=3355620 | N=13303507 | O=665175.35 | P=2690444.65 | Q=25.22357451 | R=532140.28 | S=786307.72 | T=9.910529607
+r147: A=Hardeman County Memorial Hospital | B=Quanah | C=HARDEMAN | D=24 | E=CAH | F=PUB | G=I2 | H=No | I=197698 | J=0 | K=197698 | L=387857 | M=585555 | N=7516095 | O=375804.75 | P=209750.25 | Q=7.790681198 | R=300643.8 | S=-102945.8 | T=2.630328648
+r148: A=Harris Health System Ben Taub Hospital | B=Houston | C=HARRIS | D=728 | F=PUB | G=I2 | H=No | I=0 | J=135701327 | K=135701327 | L=44143819 | M=179845146 | N=574614062 | O=28730703.1 | P=151114442.9 | Q=31.29842409 | R=22984562.48 | S=112716764.5 | T=23.61608181
+r149: A=Hunt Regional Medical Center Greenville | B=Greenville | C=HUNT | D=181 | F=PUB | G=I2 | H=No | I=3947543 | J=6882406 | K=10829949 | L=58521281 | M=69351230 | N=125486390 | O=6274319.5 | P=63076910.5 | Q=55.2659376 | R=5019455.6 | S=5810493.4 | T=8.630377366
+r150: A=John Peter Smith Hospital | B=Fort Worth | C=TARRANT | D=573 | F=PUB | G=I2 | H=No | I=0 | J=8799305 | K=8799305 | L=302957284 | M=311756589 | N=450358000 | O=22517900 | P=289238689 | Q=69.22417033 | R=18014320 | S=-9215015 | T=1.953846718
+r151: A=Knox County Hospital | B=Knox City | C=KNOX | D=28 | F=PUB | G=I2 | H=No | I=354517 | J=135325 | K=489842 | L=781616 | M=1271458 | N=18202585 | O=910129.25 | P=361328.75 | Q=6.985040861 | R=728103.4 | S=-238261.4 | T=2.691057342
+r152: A=Lillian M. Hudspeth Memorial Hospital | B=Sonora | C=SUTTON | D=12 | E=CAH | F=PUB | G=I2 | H=No | I=168673 | J=0 | K=168673 | L=3388349 | M=3557022 | N=5969349 | O=298467.45 | P=3258554.55 | Q=59.58810584 | R=238773.96 | S=-70100.96 | T=2.825651507
+r153: A=Limestone Medical Center | B=Groesbeck | C=LIMESTONE | D=20 | E=CAH | F=PUB | G=I2 | H=No | I=1705977 | J=5108269 | K=6814246 | L=29959631 | M=36773877 | N=15876515 | O=793825.75 | P=35980051.25 | Q=231.6243647 | R=635060.6 | S=6179185.4 | T=42.92028824
+r154: A=Martin County Hospital District | B=Stanton | C=MARTIN | D=18 | E=CAH | F=PUB | G=I2 | H=No | I=20252 | J=392018 | K=412270 | L=0 | M=412270 | N=13748285 | O=687414.25 | P=-275144.25 | Q=2.998701293 | R=549931.4 | S=-137661.4 | T=2.998701293
+r155: A=Matagorda Regional Medical Center | B=Bay City | C=MATAGORDA | D=58 | F=PUB | G=I2 | H=No | I=0 | J=0 | K=0 | L=11234457 | M=11234457 | N=39040927 | O=1952046.35 | P=9282410.65 | Q=28.77610206 | R=1561637.08 | S=-1561637.08 | T=0
+r156: A=Medical Center Hospital | B=Odessa | C=ECTOR | D=402 | F=PUB | G=I2 | H=No | I=3371730 | J=16341662 | K=19713392 | L=40067171 | M=59780563 | N=253117728 | O=12655886.4 | P=47124676.6 | Q=23.61769105 | R=10124709.12 | S=9588682.88 | T=7.788230463
+r157: A=Medina Regional Hospital | B=Hondo | C=MEDINA | D=25 | E=CAH | F=PUB | G=I2 | H=No | I=652750 | J=0 | K=652750 | L=6835538 | M=7488288 | N=22964525 | O=1148226.25 | P=6340061.75 | Q=32.60806831 | R=918581 | S=-265831 | T=2.842427614
+r158: A=Memorial Hospital | B=Gonzales | C=GONZALES | D=33 | F=PUB | G=I2 | H=No | I=1531802 | J=1831646 | K=3363448 | L=14216185 | M=17579633 | N=21775712 | O=1088785.6 | P=16490847.4 | Q=80.73046245 | R=871028.48 | S=2492419.52 | T=15.44586923
+r159: A=Memorial Hospital | B=Dumas | C=MOORE | D=25 | F=PUB | G=I2 | H=No | I=0 | J=1079598 | K=1079598 | L=5258164 | M=6337762 | N=28938445 | O=1446922.25 | P=4890839.75 | Q=21.90083814 | R=1157537.8 | S=-77939.8 | T=3.730670394
+r160: A=Memorial Medical Center | B=Port Lavaca | C=CALHOUN | D=25 | E=CAH | F=PUB | G=I2 | H=No | I=619381 | J=34322256 | K=34941637 | L=1362519 | M=36304156 | N=22029087 | O=1101454.35 | P=35202701.65 | Q=164.8010015 | R=881163.48 | S=34060473.52 | T=158.6159109
+r161: A=Midland Memorial Hospital | B=Midland | C=MIDLAND | D=474 | F=PUB | G=I2 | H=No | I=7324436 | J=0 | K=7324436 | L=49407791 | M=56732227 | N=240037748 | O=12001887.4 | P=44730339.6 | Q=23.63471057 | R=9601509.92 | S=-2277073.92 | T=3.051368404
+r162: A=Nacogdoches Memorial Hospital | B=Nacogdoches | C=NACOGDOCHES | D=231 | F=PUB | G=I2 | H=No | I=9362429 | J=1050923 | K=10413352 | L=23400929 | M=33814281 | N=69890643 | O=3494532.15 | P=30319748.85 | Q=48.38169968 | R=2795625.72 | S=7617726.28 | T=14.89949377
+r163: A=North Texas Medical Center | B=Gainesville | C=COOKE | D=60 | F=PUB | G=I2 | H=No | I=0 | J=2163148 | K=2163148 | L=8916361 | M=11079509 | N=31272647 | O=1563632.35 | P=9515876.65 | Q=35.42875344 | R=1250905.88 | S=912242.12 | T=6.917060778
+r164: A=OakBend Medical Center | B=Richmond | C=FORT BEND | D=235 | F=PUB | G=I2 | H=No | I=5703963 | J=1745503 | K=7449466 | L=17180261 | M=24629727 | N=187897234 | O=9394861.7 | P=15234865.3 | Q=13.10808386 | R=7515889.36 | S=-66423.36 | T=3.964649102
+r165: A=Ochiltree General Hospital | B=Perryton | C=OCHILTREE | D=25 | E=CAH | F=PUB | G=I2 | H=No | I=1082172 | J=0 | K=1082172 | L=1096079 | M=2178251 | N=15221307 | O=761065.35 | P=1417185.65 | Q=14.31053851 | R=608852.28 | S=473319.72 | T=7.109586581
+r166: A=Palo Pinto General Hospital | B=Mineral Wells | C=PALO PINTO | D=74 | F=PUB | G=I2 | H=No | I=2217336 | J=449698 | K=2667034 | L=7979156 | M=10646190 | N=24085679 | O=1204283.95 | P=9441906.05 | Q=44.2013281 | R=963427.16 | S=1703606.84 | T=11.07311112
+r167: A=Parkland Memorial Hospital | B=Dallas | C=DALLAS | D=870 | F=PUB | G=I2 | H=No | I=14280679 | J=182661809 | K=196942488 | L=207664178 | M=404606666 | N=813737690 | O=40686884.5 | P=363919781.5 | Q=49.72200145 | R=32549507.6 | S=164392980.4 | T=24.20220796
+r168: A=Parkview Hospital | B=Wheeler | C=WHEELER | D=16 | E=CAH | F=PUB | G=I2 | H=No | I=202609 | J=91696 | K=294305 | L=20413 | M=314718 | N=4689314 | O=234465.7 | P=80252.3 | Q=6.711386783 | R=187572.56 | S=106732.44 | T=6.276077908
+r169: A=Pecos County Memorial Hospital | B=Fort Stockton | C=PECOS | D=25 | F=PUB | G=I2 | H=No | I=1301836 | J=690406 | K=1992242 | L=5936655 | M=7928897 | N=16917406 | O=845870.3 | P=7083026.7 | Q=46.86827874 | R=676696.24 | S=1315545.76 | T=11.77628532
+r170: A=Permian Regional Medical Center | B=Andrews | C=ANDREWS | D=34 | F=PUB | G=I2 | H=No | I=2747201 | J=4575952 | K=7323153 | L=10145880 | M=17469033 | N=28446086 | O=1422304.3 | P=16046728.7 | Q=61.41102505 | R=1137843.44 | S=6185309.56 | T=25.74397406
+r171: A=Rolling Plains Memorial Hospital | B=Sweetwater | C=NOLAN | D=86 | F=PUB | G=I2 | H=No | I=888879 | J=0 | K=888879 | L=7246151 | M=8135030 | N=21351535 | O=1067576.75 | P=7067453.25 | Q=38.10044571 | R=854061.4 | S=34817.6 | T=4.16306837
+r172: A=Seymour Hospital | B=Seymour | C=BAYLOR | D=49 | F=PUB | G=I2 | H=No | I=853287 | J=784266 | K=1637553 | L=7173370 | M=8810923 | N=8736680 | O=436834 | P=8374089 | Q=100.849785 | R=349467.2 | S=1288085.8 | T=18.74342428
+r173: A=Starr County Memorial Hospital | B=Rio Grande City | C=STARR | D=48 | F=PUB | G=I2 | H=No | I=344985 | J=0 | K=344985 | L=8049423 | M=8394408 | N=25180874 | O=1259043.7 | P=7135364.3 | Q=33.33644416 | R=1007234.96 | S=-662249.96 | T=1.370027903
+r174: A=Stonewall Memorial Hospital | B=Aspermont | C=STONEWALL | D=20 | E=CAH | F=PUB | G=I2 | H=No | I=45558 | J=102317 | K=147875 | L=969795 | M=1117670 | N=7543873 | O=377193.65 | P=740476.35 | Q=14.81559936 | R=301754.92 | S=-153879.92 | T=1.960200019
+r175: A=Titus Regional Medical Center | B=Mount Pleasant | C=TITUS | D=174 | F=PUB | G=I2 | H=No | I=257 | J=2057437 | K=2057694 | L=14292560 | M=16350254 | N=65647857 | O=3282392.85 | P=13067861.15 | Q=24.90599807 | R=2625914.28 | S=-568220.28 | T=3.134441997
+r176: A=University Hospital | B=San Antonio | C=BEXAR | D=1034 | F=PUB | G=I2 | H=No | I=31938215 | J=107894125 | K=139832340 | L=250106184 | M=389938524 | N=683472610 | O=34173630.5 | P=355764893.5 | Q=57.05254582 | R=27338904.4 | S=112493435.6 | T=20.4590993
+r177: A=University Medical Center | B=Lubbock | C=LUBBOCK | D=450 | F=PUB | G=I2 | H=No | I=21840350 | J=9068151 | K=30908501 | L=89882630 | M=120791131 | N=543855598 | O=27192779.9 | P=93598351.1 | Q=22.21014759 | R=21754223.92 | S=9154277.08 | T=5.683218324
+r178: A=University Medical Center of El Paso | B=El Paso | C=EL PASO | D=394 | F=PUB | G=I2 | H=No | I=64170629 | J=47169939 | K=111340568 | L=375843279 | M=487183847 | N=270705737 | O=13535286.85 | P=473648560.1 | Q=179.968054 | R=10828229.48 | S=100512338.5 | T=41.12974082
+r179: A=*Val Verde Regional Medical Center | B=Del Rio | C=VAL VERDE | D=93 | F=PUB | G=I2 | H=No | I=1239994 | J=0 | K=1239994 | L=7145355 | M=8385349 | N=73883027 | O=3694151.35 | P=4691197.65 | Q=11.34949303 | R=2955321.08 | S=-1715327.08 | T=1.678320516
+r180: A=W.J. Mangold Memorial Hospital | B=Lockney | C=FLOYD | D=25 | E=CAH | F=PUB | G=I2 | H=No | I=100014 | J=0 | K=100014 | L=0 | M=100014 | N=8380298 | O=419014.9 | P=-319000.9 | Q=1.193442047 | R=335211.92 | S=-235197.92 | T=1.193442047
+r181: A=Yoakum County Hospital | B=Denver City | C=YOAKUM | D=24 | E=CAH | F=PUB | G=I2 | H=No | I=1657718 | J=125873 | K=1783591 | L=391470 | M=2175061 | N=24524687 | O=1226234.35 | P=948826.65 | Q=8.868863444 | R=980987.48 | S=802603.52 | T=7.272635121
+r182: (blank)
+r183: (blank)
+r184: A=*The following hospitals did not respond to additional information to complete the ASCBS S...
+r185: A=The Medical Center of Southeast Texas Beaumont Campus
+r186: A=Val Verde Regional Medical Center did not respond to request for additional information in...
+r187: (blank)
+r188: (blank)
+r189: (blank)
+r190: (blank)
+r191: A=CAH = Critical Access Hospital; CC = Charity Care;  GSIH = Government-Sponsored Indigent H...
+r192: A=Source: 2017 Annual Statement of Community Benefits Standard form (Section I-2., page 1 an...
+r193: A=Prepared By:  Center for Health Statistics, Hospital Survey Unit, Texas Department of Stat...
+r194: (blank)
+r195: (blank)
+r196: A=0
+
+### Sheet "NP17-NonStd": 21 rows x 20 columns (Excel rows 1..21, columns A..T)
+merged cells: A3:T3
+(whole sheet shown; Excel row numbers)
+r1: A=I.  Unreimbursed Costs of Charity Care and Government-Sponsored Indigent Health (GSIH) Car...
+r2: (blank)
+r3: A=Table 5.  Hospitals Selecting "I-4" or Not Meeting Any of the Standards in I-3 (A, B or C)
+r4: A=(Sorted by Owner Type)
+r5: (blank)
+r6: A=Hospital | B=City | C=County | D=Lic'd \nBeds | E=CriticalAccess \nHosp. | F=Owner\nType | G=Stan-\ndard | H=System\nHosp. | I=Charity\nCare\nCosts | J=Unreim-\nbursed\nCosts of\nGSIH | K=Charity\nCare and\nGSIH Costs | L=Community\nBenefits | M=Charity\nCare, GSIH\nand  Comm. \nBenefits | N=Net \nPatient\nRevenue | O=5% of NPR\nPlus 2016\nShortfall | P=Excess or\nShortfall in\nCC, GSIH,\n& CB Costs\n(Col. 13-15) | Q=CC, GSIH\n& CB as\n% of NPR\n(Col. 13/14\nX100) | R=4% NPR\nPlus 2016\nShortfall | S=Excess or\nShortfall in \nCC and\nGSIH Costs\n(Col 11-18) | T=CC &\nGSIH as\n% of NPR\n(Col. 11/\nCol. 14\nX 100)
+r7: A=(1) | B=(2) | C=(3) | D=(4) | E=(5) | F=(6) | G=(7) | H=(8) | I=(9) | J=(10) | K=(11) | L=(12) | M=(13) | N=(14) | O=(15) | P=(16) | Q=(17) | R=(18) | S=(19) | T=(20)
+r8: (blank)
+r9: A=Nonprofit Hospitals (1)
+r10: A=CHI St Joseph Health Madison\n Hospital | B=Madisonville | C=MADISON | D=25 | E=Yes | F=NP | G=C | H=No | I=1069047 | J=0 | K=1069047 | L=2636 | M=1071683 | N=12424922 | O=1108351 | P=-36668 | Q=8.625269438 | R=870811 | S=198236 | T=8.604054013
+r11: (blank)
+r12: (blank)
+r13: A=Public Hospital (2)
+r14: A=*Montgomery County Mental Health Treatment Facility | B=Conroe | C=MONTGOMERY | D=100 | E=No | F=PUB | G=I4 | H=No | I=0 | J=13415689 | K=13415689 | L=1000 | M=13416689 | N=0 | O=0 | P=13416689 | Q=0 | R=0 | S=13415689 | T=0
+r15: A=Reagan Memorial Hospital | B=Big Lake | C=REAGAN | D=7 | E=Yes | F=PUB | G=C | H=No | I=65668 | J=191458 | K=257126 | L=771706 | M=1028832 | N=8024420 | O=401221 | P=627611 | Q=12.82126309 | R=320977 | S=-63851 | T=3.204293893
+r16: (blank)
+r17: A=*According to Tammy Harwell, the state pays the county to take care of mental health patie...
+r18: (blank)
+r19: A=CAH = Critical Access Hospital; CC = Charity Care;  GSIH = Government-Sponsored Indigent H...
+r20: A=Source: 2017 Annual Statement of Community Benefits Standard form (Section I-3.B&C., page ...
+r21: A=Prepared By: Center for Health Statistics, Hospital Survey Unit, Texas Department of State...
+
+### Sheet "NP17-NonRpt": 15 rows x 10 columns (Excel rows 1..15, columns A..J)
+merged cells: A3:J3, A2:J2
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=IV.  List of Non-Reporting Hospitals (1) - 2017
+r3: A=Hospitals That Have Not Submitted 2017 Annual Statement of Community Benefits Standard For...
+r4: (blank)
+r5: (blank)
+r6: A=Hospital | B=City | C=County | D=Licensed\nBeds | E=Owner \nType | F=DSH\nHospital | G=Status | H=Status\nDate | I=Name/Title | J=Phone
+r7: (blank)
+r8: A=For-Profit Hospital (1)
+r9: A=Big Bend Regional Medical Center | B=Alpine | C=BREWSTER | D=25 | E=FP/DSH | F=Yes | G=- | H=- | I=Diane Moore, Chief Executive Officer | J=(432)837-3447
+r10: (blank)
+r11: (blank)
+r12: A=DSH = Medicaid Disproportionate Share Hospital
+r13: A=Status:  C = Closed, N = New hospital, CM = Closed and merged with another hospital
+r14: A=Source: 2017 Nonprofit hospital tracking database
+r15: A=Prepared By:  Center for Health Statistics, Hospital Survey Unit, Texas Department of Stat...
+
+### Sheet "NP17-ExplNotes": 128 rows x 4 columns (Excel rows 1..128, columns A..D)
+merged cells: A1:D1, A5:D5, A3:D3, A7:D7, A125:D125, A2:D2, A111:D111
+(whole sheet shown; Excel row numbers)
+r1: A=II.   Explanatory Notes for Tables 1, 2, 3a, 3b, 4, 5 and 6
+r2: A=Report on Charity Care Costs, Government-Sponsored Indigent Health (GSIH) Care
+r3: A=and Community Benefits Provided by Nonprofit Hospitals in Texas - 2017
+r4: (blank)
+r5: A=The report contains information relating to charity care and community benefits from the n...
+r6: (blank)
+r7: A=The column numbers 1 through 11 are common to all tables.  The table-specific variables ar...
+r8: (blank)
+r9: A=Common Variables:
+r10: (blank)
+r11: A=Column Heading | B=Column # | D=Description and location on ASCBS form
+r12: (blank)
+r13: A=Hospital | B=1 | D=Name of the hospital (hospital tracking database)
+r14: (blank)
+r15: A=City | B=2 | D=Name of city (hospital tracking database)
+r16: (blank)
+r17: A=County | B=3 | D=Name of county (hospital tracking database)
+r18: (blank)
+r19: A=Lic'd Beds | B=4 | D=Licensed beds (hospital tracking database)
+r20: (blank)
+r21: A=Critical Access Hosp. | B=5 | D=CAH = Critical Access Hospital (THCIC tracking
+r22: D=database)
+r23: (blank)
+r24: A=Owner Type | B=6 | D=Ownership type: public, nonprofit and for-profit
+r25: D=(Annual Survey of Hospitals; hospital tracking
+r26: D=database)
+r27: (blank)
+r28: A=Standard/DSH Hosp. | B=7 | D=Standard selected (Section I-3.):
+r29: D=A = Reasonableness standard;
+r30: D=B = 100% of Tax-exempt benefits standard;
+r31: D=C = Charity care and community benefits mix;
+r32: D=I-4 = Hospitals that did not meet any of the
+r33: D=above standards (Sections I-3.,  I-4. or I-2.,
+r34: D=page 1 of  the ASCBS form);
+r35: D=DSH Hospital: Disproportionate share hospitals
+r36: D=selecting I-2, page 1 of the form
+r37: (blank)
+r38: A=System Hosp. | B=8 | D=Is Hospital reporting as a part of a system (Yes/No)
+r39: D=(Section III., page 3 of the form)
+r40: (blank)
+r41: A=Charity Care Costs | B=9 | D=Total charity care costs (Section II., item A.3.,
+r42: D=page 3 of the form)
+r43: (blank)
+r44: A=Unreimb. Costs of GSIH | B=10 | D=Unreimbursed cost of providing Government-
+r45: D=Sponsored Indigent Health Care (Section II.,
+r46: D=item B., page 3 of the form)
+r47: (blank)
+r48: A=Charity Care and GSIH Costs | B=11 | D=Chariity Care and Government-Sponsored
+r49: D=Indigent Health Care Costs, Section II., item C.,
+r50: D=page 3 of the form
+r51: (blank)
+r52: A=Table 1.  Hospitals Selecting "Reasonableness" Standard (A)
+r53: (blank)
+r54: A=Net Patient Revenue | B=12 | D=Section I-1., page 1 of the form
+r55: (blank)
+r56: A=Tax-exempt Benefits | B=13 | D=Total estimated value of tax-exempt benefits
+r57: D=(Section I-3., item A.1., page 1 of the form)
+r58: (blank)
+r59: A=Difference | B=14 | D=Difference between tax-exempt benefits and
+r60: D=charity care and GSIH care costs (column
+r61: D=11 minus column 13)
+r62: (blank)
+r63: A=2016 Shortfall | B=15 | D=Shortfall in charity care and GSIH care from
+r64: D=prior fiscal year
+r65: (blank)
+r66: (blank)
+r67: A=Table 2.  Hospitals Selecting "100% of Tax-Exempt Benefits" Standard (B)
+r68: (blank)
+r69: A=Net Patient Revenue | B=12 | D=Section I-1., page 1 of the form
+r70: (blank)
+r71: A=Tax-exempt Benefits plus | B=13 | D=Total tax-exempt benefits plus shortfall
+r72: A=2016 Shortfall | D=(Section I-3., item B.3., page 1 of the form)
+r73: (blank)
+r74: A=Excess or Shortfall in CC & GSIH | B=14 | D=Difference between tax-exempt benefits plus
+r75: A=Costs | D=shortfall, and charity care and GSIH care
+r76: D=costs (column 11 minus column 13 )
+r77: (blank)
+r78: A=Percent Difference | B=15 | D=Column 14 divided by Column 13 and
+r79: D=multiplied by 100
+r80: (blank)
+r81: (blank)
+r82: A=Table 3a  and 3b.  Hospitals Selecting "Charity Care and Community Benefits Mix" Standard ...
+r83: (blank)
+r84: A=Community Benefits | B=12 | D=Cost of providing other community benefits
+r85: D=(Section II., item D., page 3 of the form)
+r86: (blank)
+r87: A=Charity Care, GSIH, and Community
+r88: A=Benefits | B=13 | D=Section II., item E., page 3 of the form
+r89: (blank)
+r90: A=Net Patient Revenue | B=14 | D=Section I-1., page 1 of the form
+r91: (blank)
+r92: A=5% NPR plus 2016 Shortfall | B=15 | D=Section I-3., item C.3., page 1 of the form
+r93: (blank)
+r94: A=Excess or Shortfall in CC, GSIH
+r95: A=& CB Costs | B=16 | D=Column 13 minus column 15
+r96: (blank)
+r97: A=CC, GSIH, and CB as % of NPR | B=17 | D=Column 13 divided by column 14 and
+r98: D=multiplied by 100
+r99: (blank)
+r100: A=4% NPR plus 2016 Shortfall | B=18 | D=Section I-3., item C.7., page 1 of the form
+r101: (blank)
+r102: A=Excess or Shortfall in CC & GSIH | B=19 | D=Column 11 minus column 18
+r103: A=Costs
+r104: (blank)
+r105: A=CC and GSIH as % of NPR | B=20 | D=Column 11 divided by column 14 and
+r106: D=multiplied by 100
+r107: (blank)
+r108: (blank)
+r109: A=Table 4.  Hospitals Designated as Medicaid Disproportionate Share Hospitals (DSH) and Sele...
+r110: (blank)
+r111: A=Nonprofit and public hospitals participating in the Medicaid Disproportionate Share Progra...
+r112: (blank)
+r113: A=The variable descriptions for Tables 3a and 3b will apply for this table except as where n...
+r114: (blank)
+r115: (blank)
+r116: A=Table 5.  Hospitals Selecting I-4 or Not Meeting Any of the Standards in I-3 (A, B or C)
+r117: (blank)
+r118: A=The variable descriptions for Tables 3a and 3b will apply for this table.
+r119: (blank)
+r120: (blank)
+r121: A=Notes:
+r122: A=CC = Charity Care;  GSIH = Government-Sponsored Indigent Health Care;  CB = Community Bene...
+r123: A=NPR = Net Patient Revenue
+r124: (blank)
+r125: A=Compiled from: 2017 Annual Statement of Community Benefits Standard form, 2017 nonprofit h...
+r126: A=2017 hospital tracking database and THCIC tracking database
+r127: A=Prepared by:  Center for Health Statistics, Hospital Survey Unit, Texas Department of Stat...
+r128: A=November 30, 2018
+
+### Sheet "NP17-EXEMPT": 381 rows x 13 columns (Excel rows 1..381, columns A..M)
+merged cells: A4:M4, A3:M3, A2:M2
+(whole sheet shown; Excel row numbers)
+r1: A=Press TAB move to input areas. Press UP or DOWN ARROW in column A to read through the docu...
+r2: A=List of Nonprofit Hospitals, Public Hospitals, and For-Profit Hospitals Designated as Medi...
+r3: A=Hospitals Exempt (62) or Excluded (285) from Reporting Charity Care and Community Benefit ...
+r4: A=Under Texas Health and Safety Code, Chapter 311, Subchapters C and D
+r5: A=Fid | B=Facility | C=City | D=County | E=Type | F=DSH | G=Excluded | H=HPSA | I=2017 CO. POP. | J=Exempt | K=Selcode | L=Status | M=Status Date
+r6: A=1216515 | B=Accel Rehabilitation Hospital of Plano | C=Plano | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data
+r7: A=296232 | B=Acuity Hospital of South Texas | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data
+r8: A=2016514 | B=AD Hospital East LLC | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data
+r9: A=1896367 | B=Allegiance Behavioral Health Center of Plainview LLC | C=Plainview | D=HALE | E=FP | F=No | G=Yes | H=No | I=37816 | J=No data | K=4 | L=No data
+r10: A=1832150 | B=Allegiance Specialty Hospital of Kilgore | C=Kilgore | D=GREGG | E=FP | F=No | G=Yes | H=No | I=131827 | J=No data | K=1 | L=No data
+r11: A=2016539 | B=Altus Baytown Hospital | C=Baytown | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data
+r12: A=2530107 | B=Anson General Hospital | C=Anson | D=JONES | E=PUB | F=Yes | G=No | H=Yes | I=21647 | J=1 | K=1 | L=No data
+r13: A=4536342 | B=Arise Austin Medical Center | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=1 | L=No data
+r14: A=3396463 | B=Aspire Hospital LLC | C=Conroe | D=MONTGOMERY | E=FP | F=No | G=Yes | H=No | I=590851 | J=No data | K=1 | L=No data
+r15: A=1216409 | B=Atrium Medical Center | C=Denton | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data
+r16: A=1576450 | B=Atrium Medical Center | C=Stafford | D=FORT BEND | E=FP | F=No | G=Yes | H=No | I=786948 | J=No data | K=1 | L=No data
+r17: A=4536168 | B=Austin Lakes Hospital | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=4 | L=No data
+r18: A=4536521 | B=Austin Oaks Hospital | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=4 | L=No data
+r19: A=4530140 | B=Austin State Hospital | C=Austin | D=TRAVIS | E=PUB | F=Yes | G=No | H=No | I=1197053 | J=3 | K=3 | L=No data
+r20: A=296496 | B=Baptist Emergency Hospital | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data
+r21: A=2016544 | B=Bay Area Regional Medical Center | C=Webster | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data
+r22: A=1216447 | B=Baylor Emergency Medical Center | C=Aubrey | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data
+r23: A=3976534 | B=Baylor Emergency Medical Center | C=Rockwall | D=ROCKWALL | E=FP | F=No | G=Yes | H=No | I=103544 | J=No data | K=1 | L=No data
+r24: A=4396543 | B=Baylor Emergency Medical Center | C=Burleson | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data
+r25: A=1216352 | B=Baylor Medical Center at Trophy Club | C=Trophy Club | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data
+r26: A=1130994 | B=Baylor Medical Center at Uptown | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data
+r27: A=4396465 | B=Baylor Orthopedic and Spine Hospital at Arlington | C=Arlington | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data
+r28: A=856469 | B=Baylor Scott & White  Institute for Rehabilitation at Frisco | C=Frisco | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data
+r29: A=4916518 | B=Baylor Scott & White Emergency Medical Center Cedar Park | C=Cedar Park | D=WILLIAMSON | E=FP | F=No | G=Yes | H=No | I=562337 | J=No data | K=1 | L=No data
+r30: A=1136313 | B=Baylor Scott & White Heart and Vascular Center-Dallas | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data
+r31: A=1130990 | B=Baylor Scott & White Institute for Rehabilitation | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data
+r32: A=4396449 | B=Baylor Scott & White Institute for Rehabilitation at Fort Worth | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data
+r33: A=856354 | B=Baylor Scott & White Medical Center - Centennial | C=Frisco | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data
+r34: A=856316 | B=Baylor Scott & White Medical Center - Frisco | C=Frisco | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data
+r35: A=1131616 | B=Baylor Scott & White Medical Center - Garland | C=Garland | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=C | M=2018-02-28
+r36: A=4536500 | B=Baylor Scott & White Medical Center - Lakeway | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=117097 | J=No data | K=1 | L=No data
+r37: A=1136457 | B=Baylor Scott & White Medical Center - Sunnyvale | C=Sunnyvale | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data
+r38: A=1136005 | B=Baylor Scott & White Medical Center - White Rock | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data
+r39: A=1816481 | B=Baylor Scott & White Surgical  Hospital at Sherman | C=Sherman | D=GRAYSON | E=FP | F=No | G=Yes | H=No | I=129680 | J=No data | K=1 | L=No data
+r40: A=4236320 | B=Baylor Scott & White Texas Spine and Joint Hospital | C=Tyler | D=SMITH | E=FP | F=No | G=Yes | H=No | I=232478 | J=No data | K=1 | L=No data
+r41: A=4396353 | B=Baylor Surgical Hospital at Fort Worth | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data
+r42: A=1136344 | B=Baylor Surgical Hospital at Las Colinas | C=Irving | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data
+r43: A=710103 | B=Bayside Community Hospital | C=Anahuac | D=CHAMBERS | E=PUB | F=Yes | G=No | H=Yes | I=43513 | J=1 | K=1 | L=No data
+r44: A=2016406 | B=Behavioral Hospital of Bellaire | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=4 | L=No data
+r45: A=2016395 | B=Bellaire Surgical Hospital Holdings LLC | C=Bellaire | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data
+r46: A=2270340 | B=Big Spring State Hospital | C=Big Spring | D=HOWARD | E=PUB | F=Yes | G=No | H=No | I=37000 | J=3 | K=3 | L=No data
+r47: A=4090109 | B=Care Regional Medical Center | C=Aransas Pass | D=SAN PATRICIO | E=FP | F=No | G=Yes | I=67385 | J=No data | K=1 | L=No data
+r48: A=1216497 | B=Carrollton Springs | C=Carrollton | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=4 | L=No data
+r49: A=1816471 | B=Carrus Rehabilitation Hospital | C=Sherman | D=GRAYSON | E=FP | F=No | G=Yes | H=No | I=129680 | J=No data | K=1 | L=No data
+r50: A=1816228 | B=Carrus Specialty Hospital | C=Sherman | D=GRAYSON | E=FP | F=No | G=Yes | H=No | I=129680 | J=No data | K=1 | L=No data
+r51: A=276260 | B=Cedar Crest Hospital | C=Belton | D=BELL | E=FP | F=No | G=Yes | H=No | I=369159 | J=No data | K=4 | L=No data
+r52: A=4916426 | B=Cedar Park Regional Medical Center | C=Cedar Park | D=WILLIAMSON | E=FP | F=No | G=Yes | H=No | I=562337 | J=No data | K=1 | L=No data
+r53: A=3370411 | B=Central Hospital of Bowie LP | C=Bowie | D=MONTAGUE | E=PUB | F=No | G=Yes | H=Yes | I=20950 | J=1 | K=1 | L=No data
+r54: A=4536424 | B=Central Texas Rehabilitation Hospital | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=1 | L=No data
+r55: A=510506 | B=CHI St Joeph Health Burleson Hospital | C=Caldwell | D=BURLESON | E=NP | F=No | G=No | H=Yes | I=18980 | J=1 | K=1 | L=No data
+r56: A=416438 | B=CHI St Joseph Rehab Hospital, A Partnership with Healthsouth | C=Bryan | D=BRAZOS | E=FP | F=No | G=Yes | H=No | I=224255 | J=No data | K=1 | L=R | M=2016-07-22
+r57: A=4053145 | B=CHI St Luke's Health Memorial San Augustine | C=San Augustine | D=SAN AUGUSTINE | E=NP | F=No | G=No | H=Yes | I=9238 | J=1 | K=1 | L=No data
+r58: A=150310 | B=CHI St. Joseph Health Bellville Hospital | C=Bellville | D=AUSTIN | E=NP | F=No | G=No | H=Yes | I=33876 | J=1 | K=1 | L=No data
+r59: A=296556 | B=CHRISTUS Santa Rosa Hospital - Alamo Heights | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data
+r60: A=2490040 | B=CHRISTUS Spohn Hospital Alice | C=Alice | D=JIM WELLS | E=NP | F=Yes | G=No | H=Yes | I=43490 | J=1 | K=1 | L=No data
+r61: A=250295 | B=CHRISTUS Spohn Hospital Beeville | C=Beeville | D=BEE | E=NP | F=Yes | G=No | H=Yes | I=33009 | J=1 | K=1 | L=No data
+r62: A=4236211 | B=Christus Trinity Mother Frances Rehab Hosp, Aff with HealthSouth | C=Tyler | D=SMITH | E=FP | F=No | G=Yes | H=No | I=232478 | J=No data | K=1 | L=No data
+r63: A=2916397 | B=Cleveland Emergency Hospital | C=Cleveland | D=LIBERTY | E=FP | F=No | G=Yes | H=No | I=86047 | J=No data | K=1 | L=No data
+r64: A=4153291 | B=Cogdell Memorial Hospital | C=Snyder | D=SCURRY | E=PUB | F=Yes | G=Yes | H=Yes | I=18274 | J=1 | K=1 | L=No data
+r65: A=830660 | B=Coleman County Medical Center | C=Coleman | D=COLEMAN | E=FP | F=Yes | G=Yes | H=Yes | I=9147 | J=1 | K=1 | L=No data
+r66: A=873720 | B=Collingsworth General Hospital | C=Wellington | D=COLLINGSWORTH | E=FP | F=No | G=Yes | I=3183 | J=No data | K=1 | L=No data
+r67: A=852480 | B=Columbia Medical Center of McKinney Subsidiary, L.P. | C=McKinney | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data
+r68: A=3390720 | B=Conroe Regional Medical Center | C=Conroe | D=MONTGOMERY | E=FP | F=No | G=Yes | H=No | I=590851 | J=No data | K=1 | L=No data
+r69: A=4396413 | B=Cook Children's Northeast Hospital | C=Hurst | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data
+r70: A=3396423 | B=Cornerstone Hospital Conroe | C=Conroe | D=MONTGOMERY | E=FP | F=No | G=Yes | H=No | I=590851 | J=No data | K=1 | L=No data
+r71: A=2016262 | B=Cornerstone Hospital Medical Center | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data
+r72: A=4536221 | B=Cornerstone Hospital of Austin | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=1 | L=No data
+r73: A=2016220 | B=Cornerstone Hospital of Houston - Clear Lake | C=Webster | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data
+r74: A=2156281 | B=Cornerstone Regional Hospital | C=Edinburg | D=HIDALGO | E=FP | F=No | G=Yes | H=No | I=931010 | J=No data | K=1 | L=No data
+r75: A=3556502 | B=Corpus Christi Rehabilitation Hospital | C=Corpus Christi | D=NUECES | E=FP | F=No | G=Yes | H=No | I=365275 | J=No data | K=1 | L=No data
+r76: A=3036408 | B=Covenant Specialty Hospital | C=Lubbock | D=LUBBOCK | E=FP | F=No | G=Yes | H=No | I=302568 | J=No data | K=1 | L=No data
+r77: A=1136522 | B=Crescent Medical Center Lancaster | C=Lancaster | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data
+r78: A=2250843 | B=Crockett Medical Center | C=Crockett | D=HOUSTON | E=PUB | F=Yes | G=No | H=Yes | I=24770 | J=1 | K=1 | L=C | M=2017-06-30
+r79: A=1070845 | B=Crosbyton Clinic Hospital | C=Crosbyton | D=CROSBY | E=NP | F=No | G=No | H=Yes | I=6860 | J=1 | K=1 | L=No data
+r80: A=4536563 | B=Cross Creek Hospital | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=4 | L=No data
+r81: A=1093581 | B=Culberson Hospital | C=Van Horn | D=CULBERSON | E=FP | F=No | G=Yes | H=Yes | I=2628 | J=1 | K=1 | L=No data
+r82: A=296524 | B=Cumberland Surgical Hospital | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data
+r83: A=2016153 | B=Cypress Creek Hospital | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=4 | L=No data
+r84: A=1136528 | B=Dallas Behavioral Healthcare Hospital LLC | C=De Soto | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=4 | L=No data
+r85: A=1131021 | B=Dallas Medical Center | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data
+r86: A=3650574 | B=East Texas Medical Center - Carthage | C=Carthage | D=PANOLA | E=NP | F=Yes | G=No | H=Yes | I=25325 | J=1 | K=1 | L=No data
+r87: A=4553552 | B=East Texas Medical Center Trinity | C=Trinity | D=TRINITY | E=NP | F=Yes | G=Yes | H=Yes | I=16035 | J=1 | K=1 | L=C | M=2017-07-31
+r88: A=1331183 | B=Eastland Memorial Hospital | C=Eastland | D=EASTLAND | E=PUB | F=No | G=No | H=Yes | I=19512 | J=1 | K=1 | L=No data
+r89: A=856584 | B=Eating Recovery Center | C=Plano | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=4 | L=N | M=2016-10-18
+r90: A=1416428 | B=El Paso Behavioral Health System | C=El Paso | D=EL PASO | E=FP | F=No | G=Yes | H=No | I=904586 | J=No data | K=4 | L=No data
+r91: A=1416399 | B=El Paso LTAC Hospital | C=El Paso | D=EL PASO | E=FP | F=No | G=Yes | H=No | I=904586 | J=No data | K=1 | L=No data
+r92: A=1416263 | B=El Paso Psychiatric Center | C=El Paso | D=EL PASO | E=PUB | F=Yes | G=No | H=No | I=904586 | J=3 | K=3 | L=No data
+r93: A=1416308 | B=El Paso Specialty Hospital | C=El Paso | D=EL PASO | E=FP | F=No | G=Yes | H=No | I=904586 | J=No data | K=1 | L=No data
+r94: A=856581 | B=Eminent Medical Center | C=Richardson | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=N | M=2016-10-07
+r95: A=2372058 | B=Faith Community Hospital | C=Jacksboro | D=JACK | E=PUB | F=Yes | G=No | H=Yes | I=9502 | J=1 | K=1 | L=No data
+r96: A=1136578 | B=First Baptist Medical Center | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data
+r97: A=2016580 | B=First Texas Hospital | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=N | M=2016-08-05
+r98: A=1515136 | B=Fisher County Hospital District | C=Rotan | D=FISHER | E=PUB | F=Yes | G=No | H=Yes | I=3931 | J=1 | K=1 | L=No data | M=No data
+r99: A=1416346 | B=Foundation Surgical Hospital of El Paso | C=El Paso | D=EL PASO | E=FP | F=No | G=Yes | H=No | I=904586 | J=No data | K=1 | L=No data | M=No data
+r100: A=296418 | B=Foundation Surgical Hospital of San Antonio | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data | M=No data
+r101: A=1632801 | B=Frio Regional Hospital | C=Pearsall | D=FRIO | E=NP | F=Yes | G=No | H=Yes | I=19230 | J=1 | K=1 | L=No data | M=No data
+r102: A=1136572 | B=Garland Behavioral Hospital | C=Garland | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=4 | L=No data | M=No data
+r103: A=4916542 | B=Georgetown Behavioral Health Institute | C=Georgetown | D=WILLIAMSON | E=FP | F=No | G=Yes | H=No | I=562337 | J=No data | K=4 | L=No data | M=No data
+r104: A=2330400 | B=Golden Plains Community Hospital | C=Borger | D=HUTCHINSON | E=FP | F=Yes | G=No | H=Yes | I=22448 | J=1 | K=1 | L=No data | M=No data
+r105: A=350650 | B=Goodall-Witcher Hospital | C=Clifton | D=BOSQUE | E=PUB | F=Yes | G=No | H=Yes | I=19808 | J=1 | K=1 | L=No data | M=No data
+r106: A=3032377 | B=Grace Medical Center | C=Lubbock | D=LUBBOCK | E=FP | F=No | G=Yes | H=No | I=302568 | J=No data | K=1 | L=No data | M=No data
+r107: A=2531785 | B=Hamlin Memorial Hospital | C=Hamlin | D=JONES | E=PUB | F=Yes | G=No | H=Yes | I=21647 | J=1 | K=1 | L=No data | M=No data
+r108: A=1953300 | B=Hansford County Hospital | C=Spearman | D=HANSFORD | E=PUB | H=Yes | I=6224 | J=1 | K=1
+r109: A=2015166 | B=Harris County Psychiatric Center | C=Houston | D=HARRIS | E=PUB | F=Yes | H=No | I=4633511 | J=3 | K=3 | L=No data | M=No data
+r110: A=856551 | B=Haven Behavioral Hospital of Frisco | C=Frisco | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=4 | L=No data | M=No data
+r111: A=4396175 | B=HEALTHSOUTH City View Rehabilitation Hospital | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r112: A=856184 | B=HEALTHSOUTH Plano Rehabilitation Hospital | C=Plano | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data | M=No data
+r113: A=4416460 | B=HEALTHSOUTH Rehabilitation Hospital of Abilene | C=Abilene | D=TAYLOR | E=FP | F=No | G=Yes | H=No | I=136730 | J=No data | K=1 | L=No data | M=No data
+r114: A=4396173 | B=HEALTHSOUTH Rehabilitation Hospital of Arlington | C=Arlington | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r115: A=4536503 | B=HealthSouth Rehabilitation Hospital of Austin | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=1 | L=No data | M=No data
+r116: A=2016493 | B=HEALTHSOUTH Rehabilitation Hospital of Cypress | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r117: A=1136475 | B=HEALTHSOUTH Rehabilitation Hospital of Dallas | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r118: A=4396174 | B=HEALTHSOUTH Rehabilitation Hospital of Fort Worth | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r119: A=2016086 | B=HEALTHSOUTH Rehabilitation Hospital of Humble | C=Humble | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r120: A=3296212 | B=HEALTHSOUTH Rehabilitation Hospital of Midland/Odessa | C=Midland | D=MIDLAND | E=FP | F=No | G=Yes | I=152189 | J=No data | K=1 | L=No data | M=No data
+r121: A=1136431 | B=HEALTHSOUTH Rehabilitation Hospital of Richardson | C=Richardson | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r122: A=4916442 | B=HEALTHSOUTH Rehabilitation Hospital of Round Rock | C=Round Rock | D=WILLIAMSON | E=FP | F=No | G=Yes | H=No | I=562337 | J=No data | K=1 | L=No data | M=No data
+r123: A=376200 | B=HEALTHSOUTH Rehabilitation Hospital of Texarkana | C=Texarkana | D=BOWIE | E=FP | F=No | G=Yes | H=No | I=94325 | J=No data | K=1 | L=No data | M=No data
+r124: A=4396477 | B=HEALTHSOUTH Rehabilitation Hospital of the Mid-Cities | C=Bedford | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r125: A=4856202 | B=HEALTHSOUTH Rehabilitation Hospital of Wichita Falls | C=Wichita Falls | D=WICHITA | E=FP | F=No | G=Yes | H=No | I=132676 | J=No data | K=1 | L=No data | M=No data
+r126: A=2016501 | B=HEALTHSOUTH Rehabilitation Hospital the Vintage | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r127: A=3396216 | B=HEALTHSOUTH Rehabilitation Hospital The Woodlands | C=Conroe | D=MONTGOMERY | E=FP | F=No | G=Yes | H=No | I=590851 | J=No data | K=1 | L=No data | M=No data
+r128: A=3396448 | B=HEALTHSOUTH Rehabilitation Hospital Vision Park | C=Shenandoah | D=MONTGOMERY | E=FP | F=No | G=Yes | H=No | I=590851 | J=No data | K=1 | L=No data | M=No data
+r129: A=296139 | B=HEALTHSOUTH Rehabilitation Institute of San Antonio | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data | M=No data
+r130: A=1576405 | B=HEALTHSOUTH Sugar Land Rehabilitation Hospital | C=Sugar Land | D=FORT BEND | E=FP | F=No | G=Yes | H=No | I=786948 | J=No data | K=1 | L=No data | M=No data
+r131: A=1171820 | B=Hereford Regional Medical Center | C=Hereford | D=DEAF SMITH | E=PUB | F=Yes | G=No | H=Yes | I=21621 | J=1 | K=1 | L=No data | M=No data
+r132: A=2016490 | B=Hermann Drive Surgical Hospital LP | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r133: A=1136148 | B=Hickory Trail Hospital | C=De Soto | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=4 | L=No data | M=No data
+r134: A=1416294 | B=Highlands Rehabilitation Hospital | C=El Paso | D=EL PASO | E=FP | F=No | G=Yes | H=No | I=904586 | J=No data | K=1 | L=No data | M=No data
+r135: A=2171840 | B=Hill Regional Hospital | C=Hillsboro | D=HILL | E=FP | F=Yes | G=Yes | H=Yes | I=38112 | J=1 | K=1 | L=No data | M=No data
+r136: A=2016555 | B=Houston Behavioral Healthcare Hospital | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=4 | L=No data | M=No data
+r137: A=2016377 | B=Houston Physicians' Hospital | C=Webster | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r138: A=1216484 | B=Icare Rehabilitation Hospital | C=Flower Mound | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data | M=No data
+r139: A=2016441 | B=Icon Hospital, LLP | C=Humble | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r140: A=1216404 | B=Integrity Transitional Hospital | C=Denton | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=C | M=2017-09-01
+r141: A=2391195 | B=Jackson County Hospital | C=Edna | D=JACKSON | E=PUB | F=Yes | G=No | H=Yes | I=14277 | J=1 | K=1 | L=No data | M=No data
+r142: A=2456434 | B=Kate Dishman Rehabilitation Hospital | C=Beaumont | D=JEFFERSON | E=FP | F=No | G=Yes | H=No | I=262687 | J=No data | K=1 | L=No data | M=No data
+r143: A=4856284 | B=Kell West Regional Hospital | C=Wichita Falls | D=WICHITA | E=FP | F=No | G=Yes | H=No | I=132676 | J=No data | K=1 | L=No data | M=No data
+r144: A=2659340 | B=Kerrville State Hospital | C=Kerrville | D=KERR | E=PUB | F=No | G=No | H=No | I=54742 | J=3 | K=3 | L=No data | M=No data
+r145: A=2672098 | B=Kimble Hospital | C=Junction | D=KIMBLE | E=FP | F=No | G=Yes | H=No | I=4917 | J=No data | K=1 | L=No data | M=No data
+r146: A=1130970 | B=Kindred Hospital - Dallas | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r147: A=4396348 | B=Kindred Hospital - Fort Worth | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r148: A=4396171 | B=Kindred Hospital - Mansfield | C=Mansfield | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r149: A=296158 | B=Kindred Hospital - San Antonio | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data | M=No data
+r150: A=4396209 | B=Kindred Hospital - Tarrant County | C=Arlington | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r151: A=4396256 | B=Kindred Hospital - Tarrant County | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r152: A=1136296 | B=Kindred Hospital - White Rock | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=C | M=2017-09-14
+r153: A=2012780 | B=Kindred Hospital Bay Area | C=Pasadena | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r154: A=2016297 | B=Kindred Hospital Clear Lake | C=Webster | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r155: A=1136425 | B=Kindred Hospital Dallas Central | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r156: A=1416307 | B=Kindred Hospital El Paso | C=El Paso | D=EL PASO | E=FP | F=No | G=Yes | H=No | I=904586 | J=No data | K=1 | L=No data | M=No data
+r157: A=2016190 | B=Kindred Hospital Houston Medical Center | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r158: A=2016229 | B=Kindred Hospital Houston Northwest | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r159: A=1576328 | B=Kindred Hospital Sugar Land | C=Sugar Land | D=FORT BEND | E=FP | F=No | G=Yes | H=No | I=786948 | J=No data | K=1 | L=No data | M=No data
+r160: A=2016289 | B=Kindred Hospital Tomball | C=Tomball | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r161: A=2016192 | B=Kindred Rehabilitation Hospital Clear Lake | C=Webster | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r162: A=2016498 | B=Kindred Rehabilitation Hospital Northeast Houston | C=Humble | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r163: A=3396189 | B=Kingwood Medical Center | C=Kingwood | D=MONTGOMERY | E=FP | F=No | G=Yes | H=No | I=590851 | J=No data | K=1 | L=No data | M=No data
+r164: A=2219225 | B=Lake Granbury Medical Center | C=Granbury | D=HOOD | E=FP | F=No | G=Yes | H=No | I=58168 | J=No data | K=1 | L=No data | M=No data
+r165: A=2796032 | B=Lamb Healthcare Center | C=Littlefield | D=LAMB | E=PUB | F=Yes | G=No | H=Yes | I=14431 | J=1 | K=1 | L=No data | M=No data
+r166: A=4796560 | B=Laredo Rehabilitation Hospital | C=Laredo | D=WEBB | E=FP | F=No | G=Yes | H=No | I=295933 | J=No data | K=1 | L=No data | M=No data
+r167: A=4796389 | B=Laredo Specialty Hospital | C=Laredo | D=WEBB | E=FP | F=No | G=Yes | H=No | I=295933 | J=No data | K=1 | L=No data | M=No data
+r168: A=296135 | B=Laurel Ridge Treatment Center | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=4 | L=No data | M=No data
+r169: A=1136235 | B=LifeCare Hospitals of Dallas | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r170: A=4396120 | B=LifeCare Hospitals of Fort Worth | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r171: A=856323 | B=LifeCare Hospitals of Plano | C=Plano | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data | M=No data
+r172: A=296271 | B=LifeCare Hospitals of San Antonio | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data | M=No data
+r173: A=2156277 | B=LifeCare Hospitals of South Texas | C=McAllen | D=HIDALGO | E=FP | F=No | G=Yes | H=No | I=931010 | J=No data | K=1 | L=C | M=2017-06-17
+r174: A=3312926 | B=Little River Healthcare | C=Rockdale | D=MILAM | E=FP | F=No | G=Yes | H=No | I=26178 | J=No data | K=1 | L=No data | M=No data
+r175: A=3310540 | B=Little River Healthcare - Cameron Hospital | C=Cameron | D=MILAM | E=FP | F=No | G=Yes | H=No | I=26178 | J=No data | K=1 | L=No data | M=No data
+r176: A=2016494 | B=Lone Star Behavioral Health Cypress | C=Cypress | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=4 | L=No data | M=No data
+r177: A=3036347 | B=Lubbock Heart Hospital, L.P. | C=Lubbock | D=LUBBOCK | E=FP | F=No | G=Yes | I=302568 | J=No data | K=1 | L=No data | M=No data
+r178: A=3053364 | B=Lynn County Hospital District | C=Tahoka | D=LYNN | E=PUB | F=No | G=No | H=Yes | I=6140 | J=1 | K=1 | L=No data | M=No data
+r179: A=1836380 | B=Magnolia Behavioral Hospital of East Texas | C=Longview | D=GREGG | E=FP | F=No | G=Yes | H=No | I=131827 | J=No data | K=4 | L=No data | M=No data
+r180: A=1216385 | B=Mayhill Hospital | C=Denton | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data | M=No data
+r181: A=4612470 | B=McCamey Hospital | C=McCamey | D=UPTON | E=PUB | F=No | G=No | H=Yes | I=3730 | J=1 | K=1 | L=No data | M=No data
+r182: A=1152195 | B=Medical Arts Hospital | C=Lamesa | D=DAWSON | E=PUB | F=Yes | G=No | H=Yes | I=14536 | J=1 | K=1 | L=No data | M=No data
+r183: A=1215085 | B=Medical City Denton | C=Denton | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data | M=No data
+r184: A=4395133 | B=Medical City Fort Worth | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r185: A=1136045 | B=Medical City Green Oaks Hospital | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=4 | L=No data | M=No data
+r186: A=1136268 | B=Medical City Las Colinas | C=Irving | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r187: A=1215126 | B=Medical City Lewisville | C=Lewisville | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data | M=No data
+r188: A=4391437 | B=Medical City North Hills | C=North Richland Hills | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r189: A=4396561 | B=Medical City of Alliance | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r190: A=855094 | B=Medical City Plano | C=Plano | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data | M=No data
+r191: A=3673715 | B=Medical City Weatherford | C=Weatherford | D=PARKER | E=FP | F=No | G=Yes | H=No | I=145104 | J=No data | K=1 | L=No data | M=No data
+r192: A=1576454 | B=Memorial Hermann First Colony Hospital | C=Sugar Land | D=FORT BEND | E=FP | F=No | G=Yes | H=No | I=786948 | J=No data | K=1 | L=No data | M=No data
+r193: A=2016391 | B=Memorial Hermann Rehabilitation Hospital Katy | C=Katy | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r194: A=2016363 | B=Memorial Hermann Specialty Hospital Kingwood | C=Kingwood | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r195: A=1576321 | B=Memorial Hermann Surgical Hospital First Colony | C=Sugar Land | D=FORT BEND | E=FP | F=No | G=Yes | H=No | I=786948 | J=No data | K=1 | L=No data | M=No data
+r196: A=2016533 | B=Memorial Hermann Tomball Hospital | C=Tomball | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r197: A=1653200 | B=Memorial Hospital | C=Seminole | D=GAINES | E=PUB | F=Yes | G=No | H=Yes | I=20376 | J=1 | K=1 | L=No data | M=No data
+r198: A=1416219 | B=Mesa Hill Specialty Hospital | C=El Paso | D=EL PASO | E=FP | F=No | G=Yes | H=No | I=904586 | J=No data | K=1 | L=No data | M=No data
+r199: A=4396532 | B=Mesa Springs | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=4 | L=No data | M=No data
+r200: A=1136474 | B=Mesquite Rehabilitation Hospital | C=Mesquite | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r201: A=1136394 | B=Mesquite Specialty Hospital | C=Mesquite | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r202: A=296198 | B=Methodist Ambulatory Surgery Hospital - Northwest | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data | M=No data
+r203: A=1136480 | B=Methodist Hospital for Surgery | C=Addison | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r204: A=856464 | B=Methodist McKinney Hospital | C=McKinney | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data | M=No data
+r205: A=1136435 | B=Methodist Rehabilitation Hospital | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r206: A=4396520 | B=Methodist Southlake Hospital | C=Southlake | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r207: A=296451 | B=Methodist Stone Oak Hospital | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data | M=No data
+r208: A=2456326 | B=Mid-Jefferson Extended Care Hospital | C=Nederland | D=JEFFERSON | E=FP | F=No | G=Yes | H=No | I=262687 | J=No data | K=1 | L=No data | M=No data
+r209: A=4390120 | B=Millwood Hospital | C=Arlington | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=4 | L=No data | M=No data
+r210: A=172577 | B=Muleshoe Area Medical Center | C=Muleshoe | D=BAILEY | E=FP | F=No | G=Yes | H=No | I=8029 | J=No data | K=1 | L=No data | M=No data
+r211: A=916489 | B=New Braunfels Regional Rehabilitation Hospital | C=New Braunfels | D=COMAL | E=FP | F=No | G=Yes | H=No | I=136927 | J=No data | K=1 | L=No data | M=No data
+r212: A=3396251 | B=Nexus Specialty Hospital-The Woodlands Ltd-Shenandoah Campus | C=Shenandoah | D=MONTGOMERY | E=FP | F=No | G=Yes | H=No | I=590851 | J=No data | K=1 | L=No data | M=No data
+r213: A=3372635 | B=Nocona General Hospital | C=Nocona | D=MONTAGUE | E=PUB | F=No | G=No | H=Yes | I=20950 | J=1 | K=1 | L=No data | M=No data
+r214: A=1136430 | B=North Central Surgical Center, LLP | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r215: A=2016402 | B=North Cypress Medical Center | C=Cypress | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r216: A=4875067 | B=North Texas State Hospital | C=Vernon | D=WILBARGER | E=PUB | F=Yes | G=No | H=No | I=14495 | J=3 | K=3 | L=No data | M=No data
+r217: A=4536252 | B=Northwest Hills Surgical Hospital | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=1 | L=No data | M=No data
+r218: A=4416525 | B=Oceans Behavioral Hospital of Abilene | C=Abilene | D=TAYLOR | E=FP | F=No | G=Yes | H=No | I=136730 | J=No data | K=4 | L=C | M=2017-01-03
+r219: A=2016562 | B=Oceans Behavioral Hospital of Katy | C=Katy | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=4 | L=No data | M=No data
+r220: A=1836491 | B=Oceans Behavioral Hospital of Longview | C=Longview | D=GREGG | E=FP | F=No | G=Yes | H=No | I=131827 | J=No data | K=4 | L=No data | M=No data
+r221: A=56492 | B=Oceans Behavioral Hospital of Lufkin | C=Lufkin | D=ANGELINA | E=FP | F=No | G=Yes | H=No | I=92034 | J=No data | K=4 | L=No data | M=No data
+r222: A=3296462 | B=Oceans Behavioral Hospital of the Permian Basin | C=Midland | D=MIDLAND | E=FP | F=No | G=Yes | I=152189 | J=No data | K=4 | L=No data | M=No data
+r223: A=2555103 | B=Otto Kaiser Memorial Hospital | C=Kenedy | D=KARNES | E=PUB | F=No | G=No | H=Yes | I=15853 | J=1 | K=1 | L=No data | M=No data
+r224: A=616583 | B=Palms Behavioral Health | C=Harlingen | D=CAMERON | E=FP | F=No | G=Yes | H=No | I=466790 | J=No data | K=4 | L=N | M=2016-08-02
+r225: A=856422 | B=PAM Rehabilitation Hospital of Allen | C=Allen | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data | M=No data
+r226: A=2456185 | B=PAM Rehabilitation Hospital of Beaumont | C=Beaumont | D=JEFFERSON | E=FP | F=No | G=Yes | H=No | I=262687 | J=No data | K=1 | L=No data | M=No data
+r227: A=2016565 | B=PAM Rehabilitation Hospital of Clear Lake | C=Webster | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r228: A=4696530 | B=PAM Rehabilitation Hospital of Victoria | C=Victoria | D=VICTORIA | E=FP | F=No | G=Yes | H=No | I=91033 | J=No data | K=1 | L=No data | M=No data
+r229: A=3556336 | B=PAM Specialty Hospital of Corpus Christi North | C=Corpus Christi | D=NUECES | E=FP | F=No | G=Yes | H=No | I=365275 | J=No data | K=1 | L=No data | M=No data
+r230: A=3556350 | B=PAM Specialty Hospital of Corpus Christi South | C=Corpus Christi | D=NUECES | E=FP | F=No | G=Yes | H=No | I=365275 | J=No data | K=1 | L=No data | M=No data
+r231: A=556334 | B=PAM Specialty Hospital of Luling | C=Luling | D=CALDWELL | E=FP | F=No | G=Yes | H=No | I=45569 | J=No data | K=1 | L=No data | M=No data
+r232: A=916416 | B=PAM Specialty Hospital of New Braunfels | C=New Braunfels | D=COMAL | E=FP | F=No | G=Yes | H=No | I=136927 | J=No data | K=1 | L=No data | M=No data
+r233: A=296343 | B=PAM Specialty Hospital of San Antonio | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data | M=No data
+r234: A=376274 | B=PAM Specialty Hospital of Texarkana South | C=Texarkana | D=BOWIE | E=FP | F=No | G=Yes | H=No | I=94325 | J=No data | K=1 | L=No data | M=No data
+r235: A=4696282 | B=PAM Specialty Hospital of Victoria North | C=Victoria | D=VICTORIA | E=FP | F=No | G=Yes | H=No | I=91033 | J=No data | K=1 | L=No data | M=No data
+r236: A=4696267 | B=PAM Specialty Hospital of Victoria South | C=Victoria | D=VICTORIA | E=FP | F=No | G=Yes | H=No | I=91033 | J=No data | K=1 | L=No data | M=No data
+r237: A=2015120 | B=Park Plaza Hospital | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r238: A=2932533 | B=Parkview Regional Hospital | C=Mexia | D=LIMESTONE | E=FP | F=No | G=Yes | H=No | I=25304 | J=No data | K=1 | L=No data | M=No data
+r239: A=3691545 | B=Parmer Medical Center | C=Friona | D=PARMER | E=NP | F=No | G=No | H=Yes | I=11687 | J=1 | K=1 | L=No data | M=No data
+r240: A=396557 | B=Pearland Medical Center | C=Pearland | D=BRAZORIA | E=FP | F=No | G=Yes | H=No | I=378766 | J=No data | K=1 | L=No data | M=No data
+r241: A=3756341 | B=Physicians Surgical Hospital - Quail Creek Campus | C=Amarillo | D=POTTER | E=FP | F=No | G=Yes | H=No | I=130334 | J=No data | K=1 | L=No data | M=No data
+r242: A=1136375 | B=Pine Creek Medical Center | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r243: A=691167 | B=Plains Memorial Hospital | C=Dimmitt | D=CASTRO | E=PUB | F=No | G=No | H=Yes | I=8662 | J=1 | K=1 | L=No data | M=No data
+r244: A=856261 | B=Plano Specialty Hospital | C=Plano | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data | M=No data
+r245: A=1216513 | B=Plano Surgical Hospital | C=Plano | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data | M=No data
+r246: A=2016239 | B=Plaza Specialty Hospital | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r247: A=3756255 | B=Plum Creek Specialty Hospital | C=Amarillo | D=POTTER | E=FP | F=No | G=Yes | H=No | I=130334 | J=No data | K=1 | L=No data | M=No data
+r248: A=1136179 | B=Promise Hospital of Dallas Inc | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r249: A=2016230 | B=Promise Hospital of Houston Inc | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r250: A=4856275 | B=Promise Hospital of Wichita Falls Inc | C=Wichita Falls | D=WICHITA | E=FP | F=No | G=Yes | H=No | I=132676 | J=No data | K=1 | L=No data | M=No data
+r251: A=2016579 | B=Providence Hospital of North Houston LLC | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=N | M=2016-06-17
+r252: A=4612895 | B=Rankin County Hospital District | C=Rankin | D=UPTON | E=PUB | F=No | G=No | H=Yes | I=3730 | J=1 | K=1 | L=No data | M=No data
+r253: A=4855119 | B=Red River Hospital | C=Wichita Falls | D=WICHITA | E=FP | F=No | G=Yes | H=No | I=132676 | J=No data | K=4 | L=No data | M=No data
+r254: A=3896014 | B=Reeves County Hospital | C=Pecos | D=REEVES | E=PUB | F=No | G=Yes | H=Yes | I=14605 | J=1 | K=1
+r255: A=3912910 | B=Refugio County Memorial Hospital District | C=Refugio | D=REFUGIO | E=PUB | F=Yes | G=No | H=Yes | I=7488 | J=1 | K=1 | L=No data | M=No data
+r256: A=916540 | B=Resolute Health | C=New Braunfels | D=COMAL | E=FP | F=No | G=Yes | H=No | I=136927 | J=No data | K=1 | L=No data | M=No data
+r257: A=891170 | B=Rice Medical Center | C=Eagle Lake | D=COLORADO | E=FP | F=No | G=Yes | I=22151 | J=No data | K=1 | L=No data | M=No data
+r258: A=615108 | B=Rio Grande State Center | C=Harlingen | D=CAMERON | E=PUB | F=Yes | G=No | H=No | I=466790 | J=3 | K=3 | L=No data | M=No data
+r259: A=416538 | B=Rock Prairie Behavioral Health | C=College Station | D=BRAZOS | E=FP | F=No | G=Yes | H=No | I=224255 | J=No data | K=4 | L=No data | M=No data
+r260: A=4916535 | B=Rock Springs | C=Georgetown | D=WILLIAMSON | E=FP | F=No | G=Yes | H=No | I=562337 | J=No data | K=4 | L=No data | M=No data
+r261: A=732970 | B=Rusk State Hospital | C=Rusk | D=CHEROKEE | E=PUB | F=Yes | G=No | H=No | I=55487 | J=3 | K=3 | L=No data | M=No data
+r262: A=4036043 | B=Sabine County Hospital | C=Hemphill | D=SABINE | E=FP | F=No | G=Yes | H=Yes | I=11763 | J=1 | K=1 | L=No data | M=No data
+r263: A=2016577 | B=Sacred Oak Medical Center | C=Houston | D=Harris | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=4 | L=N | M=2017-05-26
+r264: A=4396427 | B=Sagecrest Hospital Grapevine | C=Grapevine | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r265: A=4396362 | B=Saint Camillus Medical Center | C=Hurst | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=R | M=2016-07-19
+r266: A=296541 | B=San Antonio Behavioral Healthcare Hospital | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=4 | L=No data | M=No data
+r267: A=293110 | B=San Antonio State Hospital | C=San Antonio | D=BEXAR | E=PUB | F=Yes | G=No | H=No | I=1953028 | J=3 | K=3 | L=No data | M=No data
+r268: A=4131210 | B=Schleicher County Medical Center | C=Eldorado | D=SCHLEICHER | E=FP | F=Yes | G=Yes | H=Yes | I=3792 | J=1 | K=1 | L=No data | M=No data
+r269: A=1216446 | B=Select Rehabilitation Hospital of Denton | C=Denton | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data | M=No data
+r270: A=296467 | B=Select Rehabilitation Hospital of San Antonio | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data | M=No data
+r271: A=1216186 | B=Select Specialty Hospital - Dallas | C=Carrollton | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data | M=No data
+r272: A=1136553 | B=Select Specialty Hospital - Dallas (Downtown) | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r273: A=1136554 | B=Select Specialty Hospital - Dallas (Garland) | C=Garland | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=C | M=2018-02-01
+r274: A=1836331 | B=Select Specialty Hospital - Longview, Inc. | C=Longview | D=GREGG | E=FP | F=No | G=Yes | H=No | I=131827 | J=No data | K=1 | L=No data | M=No data
+r275: A=296295 | B=Select Specialty Hospital - San Antonio | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data | M=No data
+r276: A=1136314 | B=Select Specialty Hospital - South Dallas | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=C | M=2017-01-16
+r277: A=276504 | B=Seton Medical Center Harker Heights | C=Harker Heights | D=BELL | E=FP | F=No | G=Yes | H=No | I=369159 | J=No data | K=1 | L=No data | M=No data
+r278: A=616398 | B=Solara Hospital Harlingen | C=Harlingen | D=CAMERON | E=FP | F=No | G=Yes | H=No | I=466790 | J=No data | K=1 | L=No data | M=No data
+r279: A=2156369 | B=Solara Hospital McAllen LP | C=McAllen | D=HIDALGO | E=FP | G=Yes | H=No | I=931010 | J=No data | K=1
+r280: A=616374 | B=South Texas Rehabilitation Hospital | C=Brownsville | D=CAMERON | E=FP | F=No | G=Yes | H=No | I=466790 | J=No data | K=1 | L=No data | M=No data
+r281: A=296315 | B=South Texas Spine and Surgical Hospital | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data | M=No data
+r282: A=3556461 | B=South Texas Surgical Hospital | C=Corpus Christi | D=NUECES | E=FP | F=No | G=Yes | H=No | I=365275 | J=No data | K=1 | L=No data | M=No data
+r283: A=2016526 | B=Spring Excellence Surgical Hospital LLC | C=Spring | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r284: A=3396459 | B=St. Luke's Lakeside Hospital | C=The Woodlands | D=MONTGOMERY | E=FP | F=No | G=Yes | H=No | I=590851 | J=No data | K=1 | L=No data | M=No data
+r285: A=2016407 | B=St. Luke's Patients Medical Center | C=Pasadena | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r286: A=2533320 | B=Stamford Memorial Hospital | C=Stamford | D=JONES | E=NP | F=No | G=Yes | H=Yes | I=21647 | J=1 | K=1 | L=No data | M=No data
+r287: A=856527 | B=Star Medical Center | C=Plano | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data | M=No data
+r288: A=2016576 | B=Sun Behavioral Houston | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=4 | L=No data | M=No data
+r289: A=4396485 | B=Sundance Hospital | C=Arlington | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=4 | L=No data | M=No data
+r290: A=1136558 | B=Sundance Hospital Dallas | C=Garland | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=4 | L=No data | M=No data
+r291: A=3036259 | B=Sunrise Canyon | C=Lubbock | D=LUBBOCK | E=NP | F=No | G=No | H=No | I=302568 | J=4 | K=4 | L=No data | M=No data
+r292: A=2016287 | B=Surgery Specialty Hospitals of America Southeast Houston | C=Pasadena | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r293: A=2573480 | B=Terrell State Hospital | C=Terrell | D=KAUFMAN | E=PUB | F=Yes | G=No | H=No | I=133652 | J=3 | K=3 | L=No data | M=No data
+r294: A=293115 | B=Texas Center for Infectious Disease | C=San Antonio | D=BEXAR | E=PUB | F=Yes | G=No | H=No | I=1953028 | J=3 | K=2 | L=No data | M=No data
+r295: A=2912281 | B=Texas Emergency Hospital | C=CLEVELAND | D=Liberty | E=FP | F=No | G=Yes | H=No | I=86047 | J=No data | K=1 | L=N | M=2017-07-03
+r296: A=4396495 | B=Texas General Hospital | C=Grand Prairie | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r297: A=4671735 | B=Texas General Hospital - Van Zandt Regional Medical Center LP | C=Grand Saline | D=VAN ZANDT | E=FP | F=No | G=Yes | H=No | I=56528 | J=No data | K=1 | L=No data | M=No data
+r298: A=856365 | B=Texas Health Center for Diagnostics & Surgery Plano | C=Plano | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data | M=No data
+r299: A=4396360 | B=Texas Health Harris Methodist Hospital Southlake | C=Southlake | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r300: A=4396478 | B=Texas Health Heart & Vascular Hospital  Arlington | C=Arlington | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r301: A=1136569 | B=Texas Health Hospital | C=Carrollton | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r302: A=1216470 | B=Texas Health Presbyterian Hospital Flower Mound | C=Flower Mound | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data | M=No data
+r303: A=3976429 | B=Texas Health Presbyterian Hospital Rockwall | C=Rockwall | D=ROCKWALL | E=FP | F=No | G=Yes | H=No | I=103544 | J=No data | K=1 | L=No data | M=No data
+r304: A=1136359 | B=Texas Institute for Surgery at Texas Health Presbyterian Dallas | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r305: A=4536114 | B=Texas Neurorehab Center | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=1 | L=No data | M=No data
+r306: A=4536247 | B=Texas Neurorehab Center | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=4 | L=No data | M=No data
+r307: A=2016249 | B=Texas Orthopedic Hospital | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r308: A=4396567 | B=Texas Rehabilitation Hospital of Arlington | C=Arlington | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r309: A=4396488 | B=Texas Rehabilitation Hospital of Fort Worth | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r310: A=2016516 | B=Texienne Hospital Systems | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r311: A=1216368 | B=The Heart Hospital Baylor Denton | C=Denton | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=1 | L=No data | M=No data
+r312: A=856403 | B=The Heart Hospital Baylor Plano | C=Plano | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=1 | L=No data | M=No data
+r313: A=4536379 | B=The Hospital at Westlake Medical Center | C=Austin | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=1 | L=No data | M=No data
+r314: A=1416583 | B=The Hospital of Providence Horizon City Campus | C=HORIZON CITY | D=EL PASO | E=FP | F=No | G=Yes | H=No | I=904586 | J=4 | K=1 | L=N | M=2017-08-31
+r315: A=1415121 | B=The Hospitals of Providence Sierra Campus | C=El Paso | D=EL PASO | E=FP | F=No | G=Yes | H=No | I=904586 | J=No data | K=1 | L=No data | M=No data
+r316: A=1416582 | B=The Hospitals of Providence Transmountain Campus | C=El Paso | D=EL PASO | E=FP | F=No | G=Yes | H=No | I=904586 | J=No data | K=1 | L=N | M=2016-11-15
+r317: A=416293 | B=The Physicians Centre Hospital | C=Bryan | D=BRAZOS | E=FP | F=No | G=Yes | H=No | I=224255 | J=No data | K=1 | L=No data | M=No data
+r318: A=1131080 | B=Timberlawn Mental Health System | C=Dallas | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=4 | L=C | M=2018-02-16
+r319: A=2015135 | B=Tomball Regional Hospital | C=Tomball | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r320: A=2016187 | B=TOPS Surgical Specialty Hospital | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r321: A=2016473 | B=Townsen Memorial Hospital | C=Humble | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r322: A=2016581 | B=Trinity Hospital | C=Houston | D=Harris | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=N | M=2017-10-27
+r323: A=3036440 | B=Trustpoint Rehabilitation Hospital of Lubbock | C=Lubbock | D=LUBBOCK | E=FP | F=No | G=Yes | H=No | I=302568 | J=No data | K=1 | L=No data | M=No data
+r324: A=4573799 | B=Tyler County Hospital | C=Woodville | D=TYLER | E=PUB | F=Yes | G=No | H=Yes | I=22401 | J=1 | K=1 | L=No data | M=No data
+r325: A=1216373 | B=University Behavioral Health of Denton | C=Denton | D=DENTON | E=FP | F=No | G=Yes | H=No | I=846738 | J=No data | K=4 | L=No data | M=No data
+r326: A=2011945 | B=University of Texas M.D. Anderson Cancer Center | C=Houston | D=HARRIS | E=PUB | F=Yes | G=No | H=No | I=4633511 | J=3 | K=2 | L=No data | M=No data
+r327: A=1671615 | B=University of Texas Medical Branch Hospital | C=Galveston | D=GALVESTON | E=PUB | F=Yes | G=No | H=No | I=321627 | J=3 | K=2 | L=No data | M=No data
+r328: A=1136366 | B=University of Texas Southwestern Medical Center | C=Dallas | D=DALLAS | E=PUB | F=No | G=No | H=No | I=2552920 | J=3 | K=2 | L=No data | M=No data
+r329: A=2016238 | B=US Pain & Spine Hospital | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r330: A=4396340 | B=USMD Hospital at Arlington | C=Arlington | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r331: A=4396432 | B=USMD Hospital at Fort Worth | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=1 | L=No data | M=No data
+r332: A=4233556 | B=UT Health Northeast | C=Tyler | D=SMITH | E=PUB | F=Yes | G=No | H=No | I=232478 | J=3 | K=2 | L=No data | M=No data
+r333: A=4633580 | B=Uvalde Memorial Hospital | C=Uvalde | D=UVALDE | E=PUB | F=Yes | G=No | H=Yes | I=27942 | J=1 | K=1 | L=No data | M=No data
+r334: A=3756272 | B=Vibra Hospital of Amarillo | C=Amarillo | D=POTTER | E=FP | F=No | G=Yes | H=No | I=130334 | J=No data | K=1 | L=No data | M=No data
+r335: A=3756400 | B=Vibra Rehabilitation Hospital of Amarillo | C=Amarillo | D=POTTER | E=FP | F=No | G=Yes | H=No | I=130334 | J=No data | K=1 | L=No data | M=No data
+r336: A=4536552 | B=Vibra Rehabilitation Hospital of Lake Travis | C=Lakeway | D=TRAVIS | E=FP | F=No | G=Yes | H=No | I=1197053 | J=No data | K=1 | L=No data | M=No data
+r337: A=1136392 | B=Vibra Specialty Hospital | C=De Soto | D=DALLAS | E=FP | F=No | G=Yes | H=No | I=2552920 | J=No data | K=1 | L=No data | M=No data
+r338: A=4752564 | B=Ward Memorial Hospital | C=Monahans | D=WARD | E=PUB | F=No | G=No | H=Yes | I=11063 | J=1 | K=1 | L=No data | M=No data
+r339: A=2096545 | B=Warm Springs Rehabilitation Hospital of Kyle | C=Kyle | D=HAYS | E=FP | F=No | G=Yes | H=No | I=215576 | J=No data | K=1 | L=No data | M=No data
+r340: A=296159 | B=Warm Springs Rehabilitation Hospital of San Antonio | C=San Antonio | D=BEXAR | E=FP | F=No | G=Yes | H=No | I=1953028 | J=No data | K=1 | L=No data | M=No data
+r341: A=3676573 | B=Weatherford Rehabilitation Hospital LLC | C=Weatherford | D=PARKER | E=FP | F=No | G=Yes | H=No | I=145104 | J=No data | K=1 | L=No data | M=No data
+r342: A=896559 | B=Weimar Medical Center | C=Weimar | D=COLORADO | E=FP | F=No | G=Yes | H=No | I=22151 | J=No data | K=1 | L=C | M=2017-10-12
+r343: A=4396537 | B=Wellbridge Hospital of Fort Worth | C=Fort Worth | D=TARRANT | E=FP | F=No | G=Yes | H=No | I=2023985 | J=No data | K=4 | L=No data | M=No data
+r344: A=856546 | B=Wellbridge Hospital of Plano | C=Plano | D=COLLIN | E=FP | F=No | G=Yes | H=No | I=1025618 | J=No data | K=4 | L=No data | M=No data
+r345: A=2096570 | B=Wellbridge Hospital of San Marcos | C=San Marcos | D=HAYS | E=FP | F=No | G=Yes | H=No | I=215576 | J=No data | K=4 | L=No data | M=No data
+r346: A=2156357 | B=Weslaco Regional Rehabilitation Hospital | C=Weslaco | D=HIDALGO | E=FP | F=No | G=Yes | H=No | I=931010 | J=No data | K=1 | L=No data | M=No data
+r347: A=2012025 | B=West Houston Medical Center | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r348: A=1576550 | B=Westpark Springs | C=Richmond | D=FORT BEND | E=FP | F=No | G=Yes | H=No | I=786948 | J=No data | K=4 | L=No data | M=No data
+r349: A=2016517 | B=Westside Surgical Hosptial | C=Houston | D=HARRIS | E=FP | F=No | G=Yes | H=No | I=4633511 | J=No data | K=1 | L=No data | M=No data
+r350: A=4952115 | B=Winkler County Memorial Hospital | C=Kermit | D=WINKLER | E=PUB | F=Yes | G=No | H=Yes | I=7990 | J=1 | K=1 | L=No data | M=No data
+r351: A=713794 | B=Winnie Community Hospital | C=Winnie | D=CHAMBERS | E=FP | F=No | G=Yes | H=Yes | I=43513 | J=1 | K=1 | L=No data | M=No data
+r352: A=3396547 | B=Woodlands Specialty Hospital | C=The Woodlands | D=MONTGOMERY | E=FP | F=No | G=Yes | H=No | I=590851 | J=No data | K=1 | L=No data | M=No data
+r353: A=Note: All hospitals, including those listed as exempt or excluded on this list, are requir...
+r354: A=Standard (ASCBS) survey.
+r355: A=Fid = Facility Identification number (DSHS)
+r356: A=Type  = Type of ownership (based on physical ownership of the building)
+r357: A=NP = Nonprofit
+r358: A=PUB = Public
+r359: A=FP = For-profit
+r360: A=DSH = Participation in the Medicaid Disproportionate Share Hospital (DSH) Program in 2015,...
+r361: A=in 2017 for FP hospitals. | M=28
+r362: A=Excluded  = Hospitals that are not required to report:  For-profit hospitals that are not ... | M=287
+r363: A=HPSA  = County designated as Primary Care Health Professional Shortage Area (HPSA) for who...
+r364: A=2017 Co. Pop. = County population projection for 2017
+r365: A=Exempt = Exempt hospitals (62) include the following (updated 4/25/17):
+r366: A=1 = HPSA exemption; hospital in county with less than 50,000 population and having whole c...
+r367: A=3 = State acute care and state psychiatric hospitals (15)
+r368: A=4 = Other, determined to be exempt, not required to report due to closure, recent opening ...
+r369: A=Selcod = Selection code
+r370: A=1 = DSHS licensed acute care hospitals
+r371: A=2 = State-operated acute care hospitals
+r372: A=3 = State-operated psychiatric hospitals
+r373: A=4 = DSHS licensed psychiatric hospitals
+r374: A=Hospital Status: C = Closed; CM = Closed and merged with another hospital; N = New; R = Re...
+r375: A=Status Date = Date associated with hospital status
+r376: A=Sources: 2017 hospital tracking database, Center for Health Statistics (CHS), Texas Depart...
+r377: A=Health Facility Licensing and Compliance Division, DSHS; 2017 Medicaid Disproportionate Sh...
+r378: A=Texas Health and Human Services Commission; Health Professional Shortage Area listing, Hea...
+r379: A=of Health and Human Services, and Texas Primary Care Office, DSHS; population projection f...
+r380: A=Texas A&M University
+r381: A=End of Worksheeet
+
+### Sheet "NP17-REQUIRED": 319 rows x 12 columns (Excel rows 1..319, columns A..L)
+merged cells: A3:L3, A2:L2, A4:L4
+(not shown in detail: do NOT ask about this sheet)
+r1: A=Press TAB move to input areas. Press UP or DOWN ARROW in column A to read through the docu...
+r2: A=List of Texas Nonprofit Hospitals, Public Hospitals, and For-Profit Hospitals Designated a...
+r3: A=Share Hospitals (282) Required to Report Charity Care and Community Benefits Information f...
+r4: A=Under Texas Health and Safety Code, Chapter 311, Subchapters C and D

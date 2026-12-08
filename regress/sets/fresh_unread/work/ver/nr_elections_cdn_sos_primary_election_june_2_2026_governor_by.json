@@ -1,0 +1,35 @@
+{
+ "id": "nr_elections_cdn_sos_primary_election_june_2_2026_governor_by",
+ "answers": [
+  {
+   "id": "nr_elections_cdn_sos_primary_election_june_2_2026_governor_by#1",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_primary_election_june_2_2026_governor_by.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\n\n# Find column indices for candidates\ncandidate_row = df.iloc[0]\nbianco_col = candidate_row[candidate_row.astype(str).str.contains('Chad', case=False, na=False) & candidate_row.astype(str).str.contains('Bianco', case=False, na=False)].index[0]\nhilton_col = candidate_row[candidate_row.astype(str).str.contains('Steve', case=False, na=False) & candidate_row.astype(str).str.contains('Hilton', case=False, na=False)].index[0]\n\n# Filter to county rows\ncounty_mask = (~df[0].isna()) & (~df[0].astype(str).str.contains('Percent|State Totals', case=False, na=False)) & (df.index > 1)\ncounty_df = df[county_mask].copy()\ncounty_df[bianco_col] = pd.to_numeric(county_df[bianco_col])\ncounty_df[hilton_col] = pd.to_numeric(county_df[hilton_col])\n\nresult = int((county_df[bianco_col] > county_df[hilton_col]).sum())"
+  },
+  {
+   "id": "nr_elections_cdn_sos_primary_election_june_2_2026_governor_by#2",
+   "answer": "36391.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_primary_election_june_2_2026_governor_by.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\n\ncandidate_row = df.iloc[0]\nsteyer_col = candidate_row[candidate_row.astype(str).str.contains('Tom', case=False, na=False) & candidate_row.astype(str).str.contains('Steyer', case=False, na=False)].index[0]\n\ncounty_mask = (~df[0].isna()) & (~df[0].astype(str).str.contains('Percent|State Totals', case=False, na=False)) & (df.index > 1)\ncounty_df = df[county_mask].copy()\ncounty_df[steyer_col] = pd.to_numeric(county_df[steyer_col])\n\nresult = float(county_df[steyer_col].mean())"
+  },
+  {
+   "id": "nr_elections_cdn_sos_primary_election_june_2_2026_governor_by#3",
+   "answer": "1166493",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_primary_election_june_2_2026_governor_by.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\n\ncandidate_row = df.iloc[0]\nhilton_col = candidate_row[candidate_row.astype(str).str.contains('Steve', case=False, na=False) & candidate_row.astype(str).str.contains('Hilton', case=False, na=False)].index[0]\n\ncounty_mask = (~df[0].isna()) & (~df[0].astype(str).str.contains('Percent|State Totals', case=False, na=False)) & (df.index > 1)\ncounty_df = df[county_mask].copy()\ncounty_df[hilton_col] = pd.to_numeric(county_df[hilton_col])\n\nresult = int(county_df.loc[county_df[hilton_col] > 100000, hilton_col].sum())"
+  },
+  {
+   "id": "nr_elections_cdn_sos_primary_election_june_2_2026_governor_by#4",
+   "answer": "153528",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_primary_election_june_2_2026_governor_by.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\n\ncandidate_row = df.iloc[0]\nbianco_col = candidate_row[candidate_row.astype(str).str.contains('Chad', case=False, na=False) & candidate_row.astype(str).str.contains('Bianco', case=False, na=False)].index[0]\nhilton_col = candidate_row[candidate_row.astype(str).str.contains('Steve', case=False, na=False) & candidate_row.astype(str).str.contains('Hilton', case=False, na=False)].index[0]\n\ncounty_mask = (~df[0].isna()) & (~df[0].astype(str).str.contains('Percent|State Totals', case=False, na=False)) & (df.index > 1)\ncounty_df = df[county_mask].copy()\ncounty_df[bianco_col] = pd.to_numeric(county_df[bianco_col])\ncounty_df[hilton_col] = pd.to_numeric(county_df[hilton_col])\n\nresult = int(county_df.loc[county_df[bianco_col] > county_df[hilton_col], bianco_col].sum())"
+  },
+  {
+   "id": "nr_elections_cdn_sos_primary_election_june_2_2026_governor_by#5",
+   "answer": "[\"Los Angeles\", \"San Diego\", \"Orange\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_primary_election_june_2_2026_governor_by.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\n\ncandidate_row = df.iloc[0]\nbecerra_col = candidate_row[candidate_row.astype(str).str.contains('Xavier', case=False, na=False) & candidate_row.astype(str).str.contains('Becerra', case=False, na=False)].index[0]\n\ncounty_mask = (~df[0].isna()) & (~df[0].astype(str).str.contains('Percent|State Totals', case=False, na=False)) & (df.index > 1)\ncounty_df = df[county_mask].copy()\ncounty_df[becerra_col] = pd.to_numeric(county_df[becerra_col])\n\nresult = list(county_df.sort_values(by=becerra_col, ascending=False).iloc[:3][0])"
+  },
+  {
+   "id": "nr_elections_cdn_sos_primary_election_june_2_2026_governor_by#6",
+   "answer": "San Diego",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_primary_election_june_2_2026_governor_by.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\n\ncandidate_row = df.iloc[0]\nsteyer_col = candidate_row[candidate_row.astype(str).str.contains('Tom', case=False, na=False) & candidate_row.astype(str).str.contains('Steyer', case=False, na=False)].index[0]\n\nalameda_votes = int(df.loc[df[0] == 'Alameda', steyer_col].values[0])\nsan_diego_votes = int(df.loc[df[0] == 'San Diego', steyer_col].values[0])\n\nresult = 'Alameda' if alameda_votes > san_diego_votes else 'San Diego'"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al",
+ "file": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx",
+ "questions": [
+  {
+   "question": "allowable po lines flagged as direct purchase orders",
+   "sheet": "Allowable Direct POs",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "203",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = int((df['Flagged as Direct PO?'] == 'Yes').sum())",
+   "qid": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#1"
+  },
+  {
+   "question": "What is the total expenditure across all allowable purchase order lines, rounded to the nearest whole dollar?",
+   "sheet": "Allowable Direct POs",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5082914878",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = round(float(df['Amount'].sum()))",
+   "qid": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#2"
+  },
+  {
+   "question": "average spend per order line rounded to nearest dollar",
+   "sheet": "Allowable Direct POs",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "224421",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = round(float(df['Amount'].mean()))",
+   "qid": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#3"
+  },
+  {
+   "question": "average lines per purchase order rounded to 2 decimal places",
+   "sheet": "Allowable Direct POs",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1.89",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = round(float(df.groupby('PO_ID').size().mean()), 2)",
+   "qid": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#4"
+  },
+  {
+   "question": "Which five state agencies or business units account for the largest number of allowable purchase order lines?",
+   "sheet": "Allowable Direct POs",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Department of Transportation\", \"Department of Corrections\", \"Mental Health & Subst Abuse Sv\", \"Department of Veterans Affairs\", \"Mgmt and Enterprise Services\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = df['Business Unit Name'].value_counts().head(5).index.tolist()",
+   "qid": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#5"
+  },
+  {
+   "question": "Which procurement origin category represents the highest volume of purchase order lines?",
+   "sheet": "Allowable Direct POs",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "EXC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = str(df['Origin'].value_counts().idxmax())",
+   "qid": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#6"
+  }
+ ]
+}

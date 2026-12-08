@@ -1,0 +1,35 @@
+{
+ "id": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data",
+ "answers": [
+  {
+   "id": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#1",
+   "answer": "1024612",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nfiltered = df[(df['Fund Name'] == 'Long Term Disability Fund') & (df['Revenue or Expenditure'] == 'Expenditure')]\nresult = int(filtered['Budget Amt'].sum())"
+  },
+  {
+   "id": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#2",
+   "answer": "256153",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nfiltered = df[(df['Fund Name'] == 'Long Term Disability Fund') & (df['Revenue or Expenditure'] == 'Expenditure')]\nresult = filtered['Budget Amt'].mean()"
+  },
+  {
+   "id": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#3",
+   "answer": "1264",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nresult = int((df['Revenue or Expenditure'] == 'Revenues').sum())"
+  },
+  {
+   "id": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#4",
+   "answer": "1032312",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nfiltered = df[(df['Fund Name'] == 'Long Term Disability Fund') & (df['Revenue or Expenditure'] == 'Revenues')]\nresult = int(filtered['Budget Amt'].sum())"
+  },
+  {
+   "id": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#5",
+   "answer": "[\"Houston Public Works\", \"Police Department\", \"Houston Airport System\", \"Parks and Recreation\", \"Houston Health Department\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nresult = df['Department Name'].value_counts().head(5).index.tolist()"
+  },
+  {
+   "id": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#6",
+   "answer": "Houston Public Works",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nresult = df['Department Name'].value_counts().index[0]"
+  }
+ ]
+}

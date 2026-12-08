@@ -1,0 +1,66 @@
+{
+ "id": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch",
+ "file": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx",
+ "questions": [
+  {
+   "question": "acadia parish head start centers total per pupil expenditure 2023-2024",
+   "sheet": "2023-2024 PPE",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "212757",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx', sheet_name='2023-2024 PPE', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Reporting Category').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip().str.replace('\\n', ' ')\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\nacadia = df[(df['School System Name'].astype(str).str.strip() == 'Acadia Parish') & (df['Reporting Category'].astype(str).str.strip() == 'Per Pupil Expenses')]\nhs = acadia[acadia['Site Name'].astype(str).str.contains('Head Start', case=False, na=False)]\nresult = int(pd.to_numeric(hs['Amount or Percent']).sum())",
+   "qid": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch#1"
+  },
+  {
+   "question": "What was the average per-pupil expenditure across all high schools in Acadia Parish for the 2023-2024 school year?",
+   "sheet": "2023-2024 PPE",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "14974",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx', sheet_name='2023-2024 PPE', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Reporting Category').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip().str.replace('\\n', ' ')\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\nacadia = df[(df['School System Name'].astype(str).str.strip() == 'Acadia Parish') & (df['Reporting Category'].astype(str).str.strip() == 'Per Pupil Expenses')]\nhigh_schools = acadia[acadia['Site Name'].astype(str).str.contains('High School', case=False, na=False)]\nresult = int(round(pd.to_numeric(high_schools['Amount or Percent']).mean()))",
+   "qid": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch#2"
+  },
+  {
+   "question": "acadia parish schools with per pupil spending over 50000 in 2023-2024",
+   "sheet": "2023-2024 PPE",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx', sheet_name='2023-2024 PPE', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Reporting Category').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip().str.replace('\\n', ' ')\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\nacadia_schools = df[(df['School System Name'].astype(str).str.strip() == 'Acadia Parish') & \n                    (df['Reporting Category'].astype(str).str.strip() == 'Per Pupil Expenses') & \n                    (df['Site Code'].notna())]\nresult = int((pd.to_numeric(acadia_schools['Amount or Percent']) > 50000).sum())",
+   "qid": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch#3"
+  },
+  {
+   "question": "What was the total per-pupil spending across all middle schools in Acadia Parish for the 2023-2024 school year?",
+   "sheet": "2023-2024 PPE",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "54722",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx', sheet_name='2023-2024 PPE', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Reporting Category').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip().str.replace('\\n', ' ')\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\nacadia = df[(df['School System Name'].astype(str).str.strip() == 'Acadia Parish') & (df['Reporting Category'].astype(str).str.strip() == 'Per Pupil Expenses')]\nms = acadia[acadia['Site Name'].astype(str).str.contains('Middle School', case=False, na=False)]\nresult = int(pd.to_numeric(ms['Amount or Percent']).sum())",
+   "qid": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch#4"
+  },
+  {
+   "question": "top 2 high schools in acadia parish by per pupil spending 2023-2024",
+   "sheet": "2023-2024 PPE",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Crowley High School\", \"Midland High School\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx', sheet_name='2023-2024 PPE', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Reporting Category').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip().str.replace('\\n', ' ')\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\nacadia = df[(df['School System Name'].astype(str).str.strip() == 'Acadia Parish') & (df['Reporting Category'].astype(str).str.strip() == 'Per Pupil Expenses')]\nhs = acadia[acadia['Site Name'].astype(str).str.contains('High School', case=False, na=False)].copy()\nhs['spending'] = pd.to_numeric(hs['Amount or Percent'])\nresult = hs.sort_values(by='spending', ascending=False)['Site Name'].str.strip().head(2).tolist()",
+   "qid": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch#5"
+  },
+  {
+   "question": "Between Church Point High School and Rayne High School, which campus had higher per-pupil expenditures in 2023-2024?",
+   "sheet": "2023-2024 PPE",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Church Point High School",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx', sheet_name='2023-2024 PPE', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Reporting Category').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx].astype(str).str.strip().str.replace('\\n', ' ')\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\n\nacadia = df[(df['School System Name'].astype(str).str.strip() == 'Acadia Parish') & (df['Reporting Category'].astype(str).str.strip() == 'Per Pupil Expenses')]\ncp = float(acadia[acadia['Site Name'].astype(str).str.contains('Church Point High School', case=False, na=False)]['Amount or Percent'].values[0])\nrayne = float(acadia[acadia['Site Name'].astype(str).str.contains('Rayne High School', case=False, na=False)]['Amount or Percent'].values[0])\nresult = 'Church Point High School' if cp > rayne else 'Rayne High School'",
+   "qid": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch#6"
+  }
+ ]
+}

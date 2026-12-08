@@ -1,0 +1,66 @@
+{
+ "id": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s",
+ "file": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx",
+ "questions": [
+  {
+   "question": "number of active ingredients with 10 million or more pounds sold",
+   "sheet": "DPR Pounds Sold 2020",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Chemical Name', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.contains('End of', case=False)]\ndata.columns = ['chemical', 'reporters', 'pounds']\ndata['pounds'] = pd.to_numeric(data['pounds'].astype(str).str.replace(',', ''), errors='coerce')\nresult = int((data['pounds'] >= 10000000).sum())",
+   "qid": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#1"
+  },
+  {
+   "question": "total pounds sold for active ingredients with at least 100 reporters",
+   "sheet": "DPR Pounds Sold 2020",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "191203701.75973",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Chemical Name', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.contains('End of', case=False)]\ndata.columns = ['chemical', 'reporters', 'pounds']\ndata['reporters'] = pd.to_numeric(data['reporters'], errors='coerce')\ndata['pounds'] = pd.to_numeric(data['pounds'].astype(str).str.replace(',', ''), errors='coerce')\nresult = float(data[data['reporters'] >= 100]['pounds'].sum())",
+   "qid": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#2"
+  },
+  {
+   "question": "Among active ingredients with at least 10 million pounds sold, what was the average number of reporting entities, rounded to two decimal places?",
+   "sheet": "DPR Pounds Sold 2020",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "37.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Chemical Name', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.contains('End of', case=False)]\ndata.columns = ['chemical', 'reporters', 'pounds']\ndata['reporters'] = pd.to_numeric(data['reporters'], errors='coerce')\ndata['pounds'] = pd.to_numeric(data['pounds'].astype(str).str.replace(',', ''), errors='coerce')\nresult = round(float(data[data['pounds'] >= 10000000]['reporters'].mean()), 2)",
+   "qid": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#3"
+  },
+  {
+   "question": "What was the total volume in pounds sold for all active ingredients that reported negative amounts?",
+   "sheet": "DPR Pounds Sold 2020",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "-34232.37252",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Chemical Name', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.contains('End of', case=False)]\ndata.columns = ['chemical', 'reporters', 'pounds']\ndata['pounds'] = pd.to_numeric(data['pounds'].astype(str).str.replace(',', ''), errors='coerce')\nresult = float(data[data['pounds'] < 0]['pounds'].sum())",
+   "qid": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#4"
+  },
+  {
+   "question": "top 3 active ingredients by total pounds sold",
+   "sheet": "DPR Pounds Sold 2020",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"SODIUM HYPOCHLORITE\", \"CHLORINE\", \"SULFUR\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Chemical Name', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.contains('End of', case=False)]\ndata.columns = ['chemical', 'reporters', 'pounds']\ndata['pounds'] = pd.to_numeric(data['pounds'].astype(str).str.replace(',', ''), errors='coerce')\nresult = data.nlargest(3, 'pounds')['chemical'].tolist()",
+   "qid": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#5"
+  },
+  {
+   "question": "Between sulfur and mineral oil, which active ingredient had a higher total volume of pounds sold?",
+   "sheet": "DPR Pounds Sold 2020",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "SULFUR",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Chemical Name', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.contains('End of', case=False)]\ndata.columns = ['chemical', 'reporters', 'pounds']\ndata['pounds'] = pd.to_numeric(data['pounds'].astype(str).str.replace(',', ''), errors='coerce')\ns_val = data[data['chemical'] == 'SULFUR']['pounds'].values[0]\nm_val = data[data['chemical'] == 'MINERAL OIL']['pounds'].values[0]\nresult = 'SULFUR' if s_val > m_val else 'MINERAL OIL'",
+   "qid": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#6"
+  }
+ ]
+}

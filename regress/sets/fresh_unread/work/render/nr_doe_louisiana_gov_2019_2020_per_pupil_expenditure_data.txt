@@ -1,0 +1,89 @@
+FILE nr_doe_louisiana_gov_2019_2020_per_pupil_expenditure_data.xlsx (Excel workbook) with 1 sheet(s): ["PPE 2019-2020"]
+
+### Sheet "PPE 2019-2020": 21571 rows x 8 columns (Excel rows 1..21571, columns A..H)
+merged cells: A3:E3
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: A=2019-2020 Per Pupil Spending Data
+r3: A=All data are rounded to the nearest dollar or percent.  Due to rounding numerical and perc...
+r4: (blank)
+r5: A=Reporting\n Year | B=School System Code | C=School System Name | D=Site Code | E=Site Name | F=Reporting Category | G=Reporting Subcategory | H=Amount or Percent
+r6: A=2019-2020 | B=001 | C=Acadia Parish | D=001001 | E=Armstrong Middle School | F=Per Pupil Expenses | H=9885
+r7: A=2019-2020 | B=001 | C=Acadia Parish | D=001002 | E=Branch Elementary School | F=Per Pupil Expenses | H=9382
+r8: A=2019-2020 | B=001 | C=Acadia Parish | D=001003 | E=Central Rayne Kindergarten School | F=Per Pupil Expenses | H=11085
+r9: A=2019-2020 | B=001 | C=Acadia Parish | D=001004 | E=Church Point Elementary School | F=Per Pupil Expenses | H=9945
+r10: A=2019-2020 | B=001 | C=Acadia Parish | D=001005 | E=Church Point High School | F=Per Pupil Expenses | H=9434
+r11: A=2019-2020 | B=001 | C=Acadia Parish | D=001006 | E=Church Point Middle School | F=Per Pupil Expenses | H=10106
+r12: A=2019-2020 | B=001 | C=Acadia Parish | D=001007 | E=Crowley High School | F=Per Pupil Expenses | H=10848
+r13: A=2019-2020 | B=001 | C=Acadia Parish | D=001008 | E=Crowley Middle School | F=Per Pupil Expenses | H=9592
+r14: A=2019-2020 | B=001 | C=Acadia Parish | D=001009 | E=Crowley Kindergarten School | F=Per Pupil Expenses | H=9730
+r15: A=2019-2020 | B=001 | C=Acadia Parish | D=001010 | E=North Crowley Elementary School | F=Per Pupil Expenses | H=11702
+r16: A=2019-2020 | B=001 | C=Acadia Parish | D=001011 | E=Egan Elementary School | F=Per Pupil Expenses | H=9037
+r17: A=2019-2020 | B=001 | C=Acadia Parish | D=001012 | E=Estherwood Elementary School | F=Per Pupil Expenses | H=9998
+r18: A=2019-2020 | B=001 | C=Acadia Parish | D=001013 | E=Evangeline Elementary School | F=Per Pupil Expenses | H=10823
+r19: A=2019-2020 | B=001 | C=Acadia Parish | D=001014 | E=Iota Elementary School | F=Per Pupil Expenses | H=8387
+r20: A=2019-2020 | B=001 | C=Acadia Parish | D=001015 | E=Iota Middle School | F=Per Pupil Expenses | H=8333
+r21: A=2019-2020 | B=001 | C=Acadia Parish | D=001016 | E=Mermentau Elementary School | F=Per Pupil Expenses | H=11573
+r22: A=2019-2020 | B=001 | C=Acadia Parish | D=001017 | E=Midland High School | F=Per Pupil Expenses | H=12592
+r23: A=2019-2020 | B=001 | C=Acadia Parish | D=001018 | E=Mire Elementary School | F=Per Pupil Expenses | H=8322
+r24: A=2019-2020 | B=001 | C=Acadia Parish | D=001019 | E=Morse Elementary School | F=Per Pupil Expenses | H=9494
+r25: A=2019-2020 | B=001 | C=Acadia Parish | D=001020 | E=Martin Petitjean Elementary School | F=Per Pupil Expenses | H=9767
+r26: A=2019-2020 | B=001 | C=Acadia Parish | D=001021 | E=Rayne High School | F=Per Pupil Expenses | H=8879
+r27: A=2019-2020 | B=001 | C=Acadia Parish | D=001022 | E=Richard Elementary School | F=Per Pupil Expenses | H=8099
+r28: A=2019-2020 | B=001 | C=Acadia Parish | D=001023 | E=Ross Elementary School | F=Per Pupil Expenses | H=11055
+r29: A=2019-2020 | B=001 | C=Acadia Parish | D=001024 | E=South Crowley Elementary School | F=Per Pupil Expenses | H=9486
+r30: A=2019-2020 | B=001 | C=Acadia Parish | D=001025 | E=South Rayne Elementary School | F=Per Pupil Expenses | H=8762
+r31: A=2019-2020 | B=001 | C=Acadia Parish | D=001030 | E=Church Point Head Start Center | F=Per Pupil Expenses | H=110008
+r32: A=2019-2020 | B=001 | C=Acadia Parish | D=001031 | E=Rayne Head Start Center | F=Per Pupil Expenses | H=74384
+r33: A=2019-2020 | B=001 | C=Acadia Parish | D=001032 | E=Ross Head Start Center | F=Per Pupil Expenses | H=112059
+r34: A=2019-2020 | B=001 | C=Acadia Parish | D=001034 | E=Iota High School | F=Per Pupil Expenses | H=8832
+r35: A=2019-2020 | B=001 | C=Acadia Parish | D=001035 | E=Estherwood Head Start Center | F=Per Pupil Expenses | H=34752
+... sampled rows:
+r4639: A=2019-2020 | B=002 | C=Allen Parish | D=002009 | E=Oberlin High School | F=Central Office Expenses | H=1209
+r5075: A=2019-2020 | B=026 | C=Jefferson Parish | D=026020 | E=Ella Dolhonde Elementary School | F=Central Office Expenses | H=1597
+r5354: A=2019-2020 | B=037 | C=Ouachita Parish | D=037020 | E=Ouachita Junior High School | F=Central Office Expenses | H=1209
+r5740: A=2019-2020 | B=057 | C=Vermilion Parish | D=057016 | E=North Vermilion High School | F=Central Office Expenses | H=1446
+r5757: A=2019-2020 | B=058 | C=Vernon Parish | D=058009 | E=Pickering High School | F=Central Office Expenses | H=1329
+r5934: A=2019-2020 | B=W4B | C=Lake Charles College Prep | D=W4B001 | E=Lake Charles College Prep | F=Central Office Expenses | H=640
+r6777: A=2019-2020 | B=029 | C=Lafourche Parish | D=029028 | E=Thibodaux Elementary School | F=Percent of Central Office Expenses | H=13%
+r6797: A=2019-2020 | B=031 | C=Lincoln Parish | D=031006 | E=Glen View Elementary School | F=Percent of Central Office Expenses | H=20%
+r7337: A=2019-2020 | B=061 | C=West Baton Rouge Parish | D=061004 | E=Cohn Elementary School | F=Percent of Central Office Expenses | H=10%
+r7529: A=2019-2020 | B=009 | C=Caddo Parish | F=Percent of Central Office Expenses | H=20%
+r9839: A=2019-2020 | B=028 | C=Lafayette Parish | D=028058 | E=Dr. Raphael A. Baranco Elementary School | F=Percent of Spending on Pupil Instructional Support | H=16%
+r10493: A=2019-2020 | B=322 | C=A.E. Phillips Laboratory School | D=322001 | E=A. E. Phillips Laboratory School | F=Percent of Spending on Pupil Instructional Support | H=11%
+r10757: A=2019-2020 | B=WBL | C=Wilson Charter School | F=Percent of Spending on Pupil Instructional Support | H=15%
+r10780: A=2019-2020 | B=001 | C=Acadia Parish | D=001005 | E=Church Point High School | F=Percent of Spending on Administration | H=8%
+r11567: A=2019-2020 | B=039 | C=Pointe Coupee Parish | D=039012 | E=Rosenwald Elementary School | F=Percent of Spending on Administration | H=7%
+r12262: A=2019-2020 | B=3AP | C=Redesign Schools Louisiana | F=Percent of Spending on Administration | H=6%
+r13166: A=2019-2020 | B=032 | C=Livingston Parish | D=032018 | E=Northside Elementary School | F=Percent of Spending on Other Support | H=18%
+r13227: A=2019-2020 | B=036 | C=Orleans Parish | D=036197 | E=Elan Academy Charter School | F=Percent of Spending on Other Support | H=43%
+r14709: A=2019-2020 | B=042 | C=Richland Parish | D=042001 | E=Delhi High School | F=Percent of Spending on Transportation | H=14%
+r15477: A=2019-2020 | B=003 | C=Ascension Parish | D=003034 | E=Sorrento Primary School | F=Site Level Expenses | G=Federal | H=586
+r16317: A=2019-2020 | B=048 | C=St. John the Baptist Parish | D=048006 | E=LaPlace Elementary School | F=Site Level Expenses | G=Federal | H=1586
+r17455: A=2019-2020 | B=026 | C=Jefferson Parish | D=026069 | E=Marie B. Riviere Elementary School | F=Central Office Expenses | G=Federal | H=82
+r17509: A=2019-2020 | B=028 | C=Lafayette Parish | D=028002 | E=Acadiana High School | F=Central Office Expenses | G=Federal | H=144
+r17781: A=2019-2020 | B=040 | C=Rapides Parish | D=040054 | E=Rapides Training Academy | F=Central Office Expenses | G=Federal | H=209
+r17906: A=2019-2020 | B=049 | C=St. Landry Parish | D=049068 | E=St. Landry Parish Head Start Grand Coteau/Sunset | F=Central Office Expenses | G=Federal | H=N/A
+r18375: A=2019-2020 | B=056 | C=Union Parish | F=Central Office Expenses | G=Federal | H=354
+r18540: A=2019-2020 | B=003 | C=Ascension Parish | D=003016 | E=Dutchtown High School | F=Site Level Expenses | G=State/Local | H=8294
+r18592: A=2019-2020 | B=007 | C=Bienville Parish | D=007007 | E=Ringgold Elementary School | F=Site Level Expenses | G=State/Local | H=11560
+r19480: A=2019-2020 | B=051 | C=St. Mary Parish | D=051038 | E=B. Edward Boudreaux Middle School | F=Site Level Expenses | G=State/Local | H=6417
+r21159: A=2019-2020 | B=057 | C=Vermilion Parish | D=057005 | E=Eaton Park Elementary School | F=Central Office Expenses | G=State/Local | H=1343
+... last rows:
+r21564: A=2019-2020 | B=WBX | C=GEO Next Generation High School | F=Central Office Expenses | G=State/Local | H=415
+r21565: A=2019-2020 | B=WBY | C=Red River Charter Academy | F=Central Office Expenses | G=State/Local | H=627
+r21566: A=2019-2020 | B=WBZ | C=McDonogh 35 Senior High School | F=Central Office Expenses | G=State/Local | H=539
+r21567: A=2019-2020 | B=WC2 | C=Opportunities Academy | F=Central Office Expenses | G=State/Local | H=3264
+r21568: A=2019-2020 | B=WC3 | C=IDEA Public Schools | F=Central Office Expenses | G=State/Local | H=1460
+r21569: A=2019-2020 | B=WJ5 | C=Collegiate Baton Rouge | F=Central Office Expenses | G=State/Local | H=1906
+r21570: A=2019-2020 | B=WZ8 | C=GEO Prep Mid-City of Greater Baton Rouge | F=Central Office Expenses | G=State/Local | H=153
+r21571: A=2019-2020 | B=LA | C=State of Louisiana | F=Central Office Expenses | G=State/Local | H=1565
+... column profiles (data rows below Excel row 5):
+  A [Reporting\n Year]: {"non_empty": 21566, "distinct": 1, "value_counts": {"2019-2020": 21566}}
+  B [School System Code]: {"non_empty": 21566, "distinct": 167, "top_values": {"026": 1189, "017": 1161, "009": 895, "010": 840, "052": 784, "028": 670}}
+  C [School System Name]: {"non_empty": 21566, "distinct": 268, "top_values": {"Jefferson Parish": 1189, "East Baton Rouge Parish": 1078, "Caddo Parish": 895, "Calcasieu Parish": 840, "St. Tammany Parish": 784, "Lafayette Parish": 670}}
+  D [Site Code]: {"non_empty": 19234, "distinct": 1377, "top_values": {"001001": 14, "001002": 14, "001003": 14, "001004": 14, "001005": 14, "001006": 14}}
+  E [Site Name]: {"non_empty": 19234, "distinct": 1351, "top_values": {"Broadmoor Elementary School": 42, "Central Elementary School": 42, "Central Middle School": 42, "Highland Elementary School": 42, "Riverside Elementary School": 42, "District Route To for Unknowns": 39}}
+  F [Reporting Category]: {"non_empty": 21566, "distinct": 10, "value_counts": {"Central Office Expenses": 4626, "Site Level Expenses": 4626, "Per Pupil Expenses": 1544, "Percent of Central Office Expenses": 1544, "Percent of Spending on Administration": 1544, "Percent of Spending on Instruction": 1544, "Percent of Spending on Other Support": 1544, "Percent of Spending on Pupil Instructional Support": 1544, "Percent of Spending on Transportation": 1544, "Percent of Site Level Expenses": 1506}}
+  G [Reporting Subcategory]: {"non_empty": 6330, "distinct": 3, "value_counts": {"State/Local": 3088, "Federal": 3076, "Total": 166}}
+  H [Amount or Percent]: {"non_empty": 21566, "distinct": 4498, "top_values": {"100%": 1501, "N/A": 732, "6%": 629, "5%": 625, "7%": 526, "4%": 401}}

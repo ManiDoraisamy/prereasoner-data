@@ -1,0 +1,90 @@
+{
+ "id": "nr_doh_wa_gov_historical_school_immunization_data_for",
+ "file": "nr_doh_wa_gov_historical_school_immunization_data_for.xlsx",
+ "questions": [
+  {
+   "question": "What was the total number of kindergarten students reported statewide in Washington across the last four school years in the historical table (2014-15 through 2017-18)?",
+   "sheet": "1. State_kindergarten",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "338830",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='1. State_kindergarten')\ndf = df.dropna(subset=['School_Year'])\ndf['School_Year'] = df['School_Year'].astype(str).str.strip()\ntarget_years = ['2014-15', '2015-16', '2016-17', '2017-18']\nfiltered = df[df['School_Year'].isin(target_years)]\nresult = int(filtered['Reported_enrollment'].sum())",
+   "qid": "nr_doh_wa_gov_historical_school_immunization_data_for#1",
+   "pass1": true,
+   "result": 338830,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average kindergarten enrollment statewide 1998-99 to 2002-03",
+   "sheet": "1. State_kindergarten",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "79917.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='1. State_kindergarten')\ndf['School_Year'] = df['School_Year'].astype(str).str.strip()\ntarget_years = ['1998-99', '1999-00', '2000-01', '2001-02', '2002-03']\nfiltered = df[df['School_Year'].isin(target_years)]\nresult = float(filtered['Reported_enrollment'].mean())",
+   "qid": "nr_doh_wa_gov_historical_school_immunization_data_for#2",
+   "pass1": true,
+   "result": 79917.4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "6th grade years where out of compliance exceeded 15%",
+   "sheet": "2. State_6thGrade",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='2. State_6thGrade')\ndf = df[df['School_Year'].astype(str).str.contains(r'^\\d{4}-\\d{2}')]\ndf['Percent_out_of_compliance'] = pd.to_numeric(df['Percent_out_of_compliance'], errors='coerce')\nresult = int((df['Percent_out_of_compliance'] > 0.15).sum())",
+   "qid": "nr_doh_wa_gov_historical_school_immunization_data_for#3",
+   "pass1": false,
+   "result": 6,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "For all students in grades K-12 statewide, what was the average total enrollment reported over the six consecutive school years from 2012-13 through 2017-18?",
+   "sheet": "3. State_K_12",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1104939.3333333333",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='3. State_K_12')\ndf['clean_year'] = df['School_Year'].astype(str).str.replace('*', '', regex=False).str.strip()\ntarget_years = ['2012-13', '2013-14', '2014-15', '2015-16', '2016-17', '2017-18']\nfiltered = df[df['clean_year'].isin(target_years)]\nresult = float(filtered['Reported_enrollment'].mean())",
+   "qid": "nr_doh_wa_gov_historical_school_immunization_data_for#4",
+   "pass1": true,
+   "result": 1104939.3333333333,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "kindergarten or 6th grade higher overall immunization completion rate 2017-18",
+   "sheet": "1. State_kindergarten",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Kindergarten",
+   "program": "import pandas as pd\n\ndf_k = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='1. State_kindergarten')\ndf_6 = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='2. State_6thGrade')\n\nval_k = float(df_k[df_k['School_Year'].astype(str).str.contains('2017-18')]['Percent_complete_for_all_immunizations'].iloc[0])\nval_6 = float(df_6[df_6['School_Year'].astype(str).str.contains('2017-18')]['Percent_complete_for_all_immunizations'].iloc[0])\nresult = 'Kindergarten' if val_k > val_6 else '6th Grade'",
+   "qid": "nr_doh_wa_gov_historical_school_immunization_data_for#5",
+   "pass1": true,
+   "result": "Kindergarten",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In the state kindergarten data, which school year had the lowest percentage of students complete for all immunizations?",
+   "sheet": "1. State_kindergarten",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "2008-09",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='1. State_kindergarten')\ndf = df[df['School_Year'].astype(str).str.contains(r'^\\d{4}-\\d{2}')].copy()\ndf['Percent_complete_for_all_immunizations'] = pd.to_numeric(df['Percent_complete_for_all_immunizations'], errors='coerce')\nmin_row = df.loc[df['Percent_complete_for_all_immunizations'].idxmin()]\nresult = str(min_row['School_Year']).replace('*', '').strip()",
+   "qid": "nr_doh_wa_gov_historical_school_immunization_data_for#6",
+   "pass1": true,
+   "result": "2008-09",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

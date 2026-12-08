@@ -1,0 +1,94 @@
+{
+ "id": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j",
+ "file": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx",
+ "questions": [
+  {
+   "question": "What were the total shipments of masonry cement originating from all individual producing districts across the United States in January 2026?",
+   "sheet": "T1BP1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "141144",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx', sheet_name='T1BP1', header=None)\n\n# District rows are those that are not headers, subtotals, totals, or imports\n# In sheet T1BP1, data rows run from row index 5 to 27\n# Subtotals are at indices 9, 17, 23, 27; header at 4, 6, 10, 12, 18, 20, 24\nsubtotal_or_header_indices = [0, 1, 2, 3, 4, 6, 9, 10, 12, 17, 18, 20, 23, 24, 27, 28, 29, 30, 31, 32, 33]\n\n# Identify district rows directly\ndistrict_rows = [\n    5,  # Maine, New York, Pennsylvania\n    7,  # Illinois, Indiana, Ohio\n    8,  # Michigan\n    11, # Iowa, Kansas, Missouri, Nebraska, South Dakota\n    13, # Floridae\n    14, # Georgia, Maryland, Virginia, West Virginia\n    15, # Puerto Rico\n    16, # South Carolina\n    19, # Alabama, Kentucky, Tennessee\n    21, # Arkansas and Oklahoma\n    22, # Texase\n    25, # Arizona, Colorado, Montana, Nevada, New Mexico, Utah, Wyoming\n    26  # California, Oregon, Washington\n]\n\nval_col = 1 # Column B (2026 January)\ntotal_shipments = df.iloc[district_rows, val_col].astype(float).sum()\nresult = int(total_shipments)",
+   "qid": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j#1",
+   "pass1": true,
+   "result": 141144,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total clinker output in illinois for all 12 months of 2025",
+   "sheet": "T4P1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1057024",
+   "program": "import pandas as pd\n\ndf1 = pd.read_excel('nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx', sheet_name='T4P1', header=None)\ndf2 = pd.read_excel('nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx', sheet_name='T4P2', header=None)\n\n# In T4P1, Illinois is at row index 7, months Jan-Jun are cols 2 to 7 (C to H)\nval1 = df1.iloc[7, 2:8].astype(float).sum()\n# In T4P2, Illinois is at row index 7, months Jul-Dec are cols 1 to 6 (B to G)\nval2 = df2.iloc[7, 1:7].astype(float).sum()\n\nresult = int(val1 + val2)",
+   "qid": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j#2",
+   "pass1": true,
+   "result": 1057025,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average monthly imports of masonry cement in 2025",
+   "sheet": "T1BP1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1446.4166666666667",
+   "program": "import pandas as pd\n\ndf1 = pd.read_excel('nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx', sheet_name='T1BP1', header=None)\ndf2 = pd.read_excel('nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx', sheet_name='T1BP2', header=None)\n\n# Row for Imports is row index 29 in both sheets\n# df1: cols 2 to 7 (Jan to Jun 2025)\nvals1 = df1.iloc[29, 2:8].astype(float).tolist()\n# df2: cols 1 to 6 (Jul to Dec 2025)\nvals2 = df2.iloc[29, 1:7].astype(float).tolist()\n\nall_vals = vals1 + vals2\nresult = float(sum(all_vals) / len(all_vals))",
+   "qid": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j#3",
+   "pass1": true,
+   "result": 1446.4166666666667,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many customs districts imported more than 50,000 metric tons of hydraulic cement and clinker in january 2026?",
+   "sheet": "T5P4",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx', sheet_name='T5P4', header=None)\n\n# Customs districts are in column A, from row index 4 to 33 (30 districts)\ndistricts = df.iloc[4:34, [0, 1]].copy()\ndistricts.columns = ['District', 'Total']\ndistricts['Total'] = pd.to_numeric(districts['Total'], errors='coerce')\n\nresult = int((districts['Total'] > 50000).sum())",
+   "qid": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j#4",
+   "pass1": false,
+   "result": 10,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "Which three destination states or territories received the largest quantities of white cement shipments in January 2026?",
+   "sheet": "T6P2",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Miami, FL\", \"Houston-Galveston, TX\", \"Tampa, FL\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx', sheet_name='T6P2', header=None)\n\n# Customs districts in rows 4 to 16 (index 4 to 16)\ndata = df.iloc[4:17, [0, 1]].copy()\ndata.columns = ['District', 'Quantity']\ndata['Quantity'] = pd.to_numeric(data['Quantity'], errors='coerce')\n\ntop3 = data.sort_values(by='Quantity', ascending=False).head(3)\nresult = top3['District'].tolist()",
+   "qid": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j#5",
+   "pass1": true,
+   "result": [
+    "Miami, FL",
+    "Houston-Galveston, TX",
+    "Tampa, FL"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did the United States produce more clinker in January 2026 than in January 2025 according to the clinker production survey?",
+   "sheet": "T4P1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx', sheet_name='T4P1', header=None)\n\n# Grand total row is at row index 35\n# Column B is January 2026 (index 1), Column C is January 2025 (index 2)\ntotal_2026 = float(df.iloc[35, 1])\ntotal_2025 = float(df.iloc[35, 2])\n\nresult = 'yes' if total_2026 > total_2025 else 'no'",
+   "qid": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

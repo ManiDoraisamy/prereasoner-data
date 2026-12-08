@@ -1,0 +1,87 @@
+FILE nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx (Excel workbook) with 1 sheet(s): ["2022_data_by_commodity"]
+
+### Sheet "2022_data_by_commodity": 4212 rows x 6 columns (Excel rows 1..4212, columns A..F)
+merged cells: C2:C3, A1:F1, A2:A3, B2:B3, D2:D3, E3:F3
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Commodity Data, 2022
+r2: A=County | B=Harvested\nAcreage | C=Yield\nPer Acre | D=Production | E=Price Per\nUnit | F=Total Value
+r3: E=Dollars
+r4: (blank)
+r5: A=Alfalfa, All 1
+r6: A=Alameda | B=95 | F=125000
+r7: A=Amador | B=855 | F=1881000
+r8: A=Butte | B=520 | F=637000
+r9: A=Colusa | B=7440 | F=13987000
+r10: A=Contra Costa | B=1730 | F=1549000
+r11: A=Fresno | B=24500 | F=58830000
+r12: A=Glenn | B=8930 | F=19772000
+r13: A=Imperial | B=148000 | F=269735000
+r14: A=Inyo | F=3629000
+r15: A=Kings | B=20800 | F=67540000
+r16: A=Lassen | B=23100 | F=36374000
+r17: A=Madera | B=7900 | F=26845000
+r18: A=Merced | B=41100 | F=117533000
+r19: A=Modoc | B=36400 | F=85176000
+r20: A=Mono | F=20793000
+r21: A=Monterey | B=694 | F=434000
+r22: A=Plumas | B=5480 | F=6478000
+r23: A=Riverside | B=42500 | F=108448000
+r24: A=Sacramento | B=12600 | F=22486000
+r25: A=San Bernardino | B=2920 | F=6347000
+r26: A=San Joaquin | B=40200 | F=105052000
+r27: A=San Luis Obispo | B=1030 | F=2842000
+r28: A=Shasta | B=2700 | F=5166000
+r29: A=Sierra | B=3220 | F=3807000
+r30: A=Siskiyou | B=35000 | F=45712000
+r31: A=Solano | B=16200 | F=30946000
+r32: A=Sutter | B=3880 | F=7075000
+r33: A=Tehama | B=1130 | F=1552000
+r34: A=Tulare | B=28900 | F=128289000
+r35: A=Yolo | B=20200 | F=39324000
+... sampled rows:
+r454: A=State Total | D=2432600 | E=190.02 | F=636970000
+r578: A=Modoc | B=1900 | C=1.5 | D=2850 | E=190.18 | F=542000
+r628: (blank)
+r705: A=Santa Barbara | B=458 | C=6.51 | D=2980 | E=7991.95 | F=23816000
+r1186: A=State Total | B=43058 | C=2.43 | D=92086 | E=5346.52 | F=544668000
+r1295: A=Glenn | B=5820 | F=9590000
+r1365: (blank)
+r1462: A=Nevada | F=149000
+r1466: A=Solano | F=511000
+r1510: A=Colusa | F=1900000
+r1552: A=Merced | D=22900 | E=194.1 | F=4445000
+r1721: A=State Total | F=12139900
+r1726: A=Kern | B=1400 | C=17.21 | D=24100 | E=944.19 | F=22755000
+r1861: (blank)
+r1909: A=San Luis Obispo | B=42300 | C=3.24 | D=137000 | E=1911.95 | F=261937000
+r2203: A=Sum of Others | B=228 | F=1159000
+r2486: A=San Joaquin | F=57160000
+r2547: A=San Luis Obispo | B=2260 | C=10.84 | D=24500 | E=602.16 | F=14753000
+r2650: A=Napa | F=576000
+r2716: A=Yolo | F=3234000
+r2722: (blank)
+r2918: A=Sacramento | B=3890 | F=2236000
+r3092: A=Glenn | B=211000 | F=4687000
+r3210: A=Lake | B=90000 | F=1170000
+r3318: A=San Joaquin | B=122 | C=14.92 | D=1820 | E=575.82 | F=1048000
+r3333: A=Lake | B=1300 | C=12.23 | D=15900 | E=986.48 | F=15685000
+r3704: (blank)
+r3896: A=Siskiyou | B=6 | F=99000
+r3985: A=Sum of Others | B=1230 | F=875000
+r4106: (blank)
+... last rows:
+r4205: A=Fresno | B=17900 | C=11.79 | D=211000 | E=50 | F=10550000
+r4206: A=Glenn | B=3660 | C=10 | D=36600 | E=34.97 | F=1280000
+r4207: A=Kern | B=33900 | C=16.7 | D=566000 | E=67.43 | F=38166000
+r4208: A=Kings | B=41000 | C=21.46 | D=880000 | E=68.31 | F=60112000
+r4209: A=Madera | B=16700 | C=16.35 | D=273000 | E=65.97 | F=18010000
+r4210: A=Riverside | B=990 | C=14.04 | D=13900 | E=90 | F=1251000
+r4211: A=Stanislaus | B=18600 | C=14.89 | D=277000 | E=63.2 | F=17507000
+r4212: A=State Total | B=132750 | C=17.01 | D=2257500 | E=65.06 | F=146876000
+... column profiles (data rows below Excel row 2):
+  A [County]: {"non_empty": 2920, "distinct": 375, "top_values": {"State Total": 261, "Sum of Others": 219, "Riverside": 112, "Tulare": 86, "San Joaquin": 84, "Fresno": 79}}
+  B [Harvested\nAcreage]: {"non_empty": 1862, "numeric": 1862, "min": "1", "max": "21003400", "sum": "117697234", "distinct": 1141, "top_values": {"16": 10, "150": 9, "1": 8, "11000": 7, "1300": 7, "2030": 7}}
+  C [Yield\nPer Acre]: {"non_empty": 1180, "numeric": 1029, "min": "0.04", "max": "163.64", "sum": "10340.89", "distinct": 719, "top_values": {"Tons/Acre": 151, "1.5": 7, "1.6": 6, "2": 6, "0.9": 5, "1": 5}}
+  D [Production]: {"non_empty": 1408, "numeric": 1230, "min": "3", "max": "362077000", "sum": "1463643226", "distinct": 937, "top_values": {"Tons": 158, "12800": 6, "28700": 6, "10100": 5, "1130": 5, "1820": 5}}
+  E [Price Per\nUnit]: {"non_empty": 1229, "numeric": 1228, "min": "0.25", "max": "49812.5", "sum": "1688560.56", "distinct": 1076, "top_values": {"2000": 5, "26.4": 5, "200": 4, "1.4": 3, "1250": 3, "1394.61": 3}}
+  F [Total Value]: {"non_empty": 2590, "numeric": 2590, "min": "400", "max": "9674506000", "sum": "264702790820", "distinct": 2101, "top_values": {"320000": 5, "475000": 5, "102000": 4, "108000": 4, "150000": 4, "3023000": 4}}

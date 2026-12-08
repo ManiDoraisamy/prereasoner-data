@@ -1,0 +1,89 @@
+FILE nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx (Excel workbook) with 1 sheet(s): ["2023-2024 PPE"]
+
+### Sheet "2023-2024 PPE": 20310 rows x 8 columns (Excel rows 1..20310, columns A..H)
+merged cells: A3:E3
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: A=2023-2024 School Finder Update - Per Student Spending Data
+r3: A=All data are rounded to the nearest dollar or percent.  Due to rounding numerical and perc...
+r4: (blank)
+r5: A=Reporting\n Year | B=School System Code | C=School System Name | D=Site Code | E=Site Name | F=Reporting Category | G=Reporting Subcategory | H=Amount or Percent
+r6: A=2023-2024 | B=LA | C=State of Louisiana | F=Per Pupil Expenses | H=16294
+r7: A=2023-2024 | B=001 | C=Acadia Parish | F=Per Pupil Expenses | H=14208
+r8: A=2023-2024 | B=001 | C=Acadia Parish | D=001001 | E=Armstrong Middle School | F=Per Pupil Expenses | H=13056
+r9: A=2023-2024 | B=001 | C=Acadia Parish | D=001002 | E=Branch Elementary School | F=Per Pupil Expenses | H=13054
+r10: A=2023-2024 | B=001 | C=Acadia Parish | D=001003 | E=Central Rayne Kindergarten School | F=Per Pupil Expenses | H=16113
+r11: A=2023-2024 | B=001 | C=Acadia Parish | D=001004 | E=Church Point Elementary School | F=Per Pupil Expenses | H=13906
+r12: A=2023-2024 | B=001 | C=Acadia Parish | D=001005 | E=Church Point High School | F=Per Pupil Expenses | H=13264
+r13: A=2023-2024 | B=001 | C=Acadia Parish | D=001006 | E=Church Point Middle School | F=Per Pupil Expenses | H=14171
+r14: A=2023-2024 | B=001 | C=Acadia Parish | D=001007 | E=Crowley High School | F=Per Pupil Expenses | H=17454
+r15: A=2023-2024 | B=001 | C=Acadia Parish | D=001008 | E=Crowley Middle School | F=Per Pupil Expenses | H=14182
+r16: A=2023-2024 | B=001 | C=Acadia Parish | D=001009 | E=Crowley Kindergarten School | F=Per Pupil Expenses | H=15608
+r17: A=2023-2024 | B=001 | C=Acadia Parish | D=001010 | E=North Crowley Elementary School | F=Per Pupil Expenses | H=16191
+r18: A=2023-2024 | B=001 | C=Acadia Parish | D=001011 | E=Egan Elementary School | F=Per Pupil Expenses | H=13525
+r19: A=2023-2024 | B=001 | C=Acadia Parish | D=001012 | E=Estherwood Elementary School | F=Per Pupil Expenses | H=14247
+r20: A=2023-2024 | B=001 | C=Acadia Parish | D=001013 | E=Evangeline Elementary School | F=Per Pupil Expenses | H=17670
+r21: A=2023-2024 | B=001 | C=Acadia Parish | D=001014 | E=Iota Elementary School | F=Per Pupil Expenses | H=12483
+r22: A=2023-2024 | B=001 | C=Acadia Parish | D=001015 | E=Iota Middle School | F=Per Pupil Expenses | H=13313
+r23: A=2023-2024 | B=001 | C=Acadia Parish | D=001016 | E=Mermentau Elementary School | F=Per Pupil Expenses | H=17082
+r24: A=2023-2024 | B=001 | C=Acadia Parish | D=001017 | E=Midland High School | F=Per Pupil Expenses | H=15961
+r25: A=2023-2024 | B=001 | C=Acadia Parish | D=001018 | E=Mire Elementary School | F=Per Pupil Expenses | H=12143
+r26: A=2023-2024 | B=001 | C=Acadia Parish | D=001019 | E=Morse Elementary School | F=Per Pupil Expenses | H=13565
+r27: A=2023-2024 | B=001 | C=Acadia Parish | D=001020 | E=Martin Petitjean Elementary School | F=Per Pupil Expenses | H=13037
+r28: A=2023-2024 | B=001 | C=Acadia Parish | D=001021 | E=Rayne High School | F=Per Pupil Expenses | H=13217
+r29: A=2023-2024 | B=001 | C=Acadia Parish | D=001022 | E=Richard Elementary School | F=Per Pupil Expenses | H=12659
+r30: A=2023-2024 | B=001 | C=Acadia Parish | D=001023 | E=Ross Elementary School | F=Per Pupil Expenses | H=16451
+r31: A=2023-2024 | B=001 | C=Acadia Parish | D=001024 | E=South Crowley Elementary School | F=Per Pupil Expenses | H=13474
+r32: A=2023-2024 | B=001 | C=Acadia Parish | D=001025 | E=South Rayne Elementary School | F=Per Pupil Expenses | H=14806
+r33: A=2023-2024 | B=001 | C=Acadia Parish | D=001030 | E=Church Point Head Start Center | F=Per Pupil Expenses | H=58690
+r34: A=2023-2024 | B=001 | C=Acadia Parish | D=001031 | E=Rayne Head Start Center | F=Per Pupil Expenses | H=54716
+r35: A=2023-2024 | B=001 | C=Acadia Parish | D=001032 | E=Ross Head Start Center | F=Per Pupil Expenses | H=99351
+... sampled rows:
+r4639: A=2023-2024 | B=010 | C=Calcasieu Parish | D=010052 | E=Sulphur High School | F=Central Office Expenses | H=2596
+r5075: A=2023-2024 | B=032 | C=Livingston Parish | D=032011 | E=Frost School | F=Central Office Expenses | H=1523
+r5354: A=2023-2024 | B=045 | C=St. Charles Parish | D=045011 | E=Mimosa Park Elementary School | F=Central Office Expenses | H=3482
+r5740: A=2023-2024 | B=321 | C=New Vision Learning Academy | D=321001 | E=New Vision Learning Academy | F=Central Office Expenses | H=192
+r5757: A=2023-2024 | B=343 | C=Community School for Apprenticeship Learning, Inc. | F=Central Office Expenses | H=399
+r5934: A=2023-2024 | B=005 | C=Avoyelles Parish | D=005012 | E=Lafargue Elementary School | F=Percent of Central Office Expenses | H=0.11
+r6777: A=2023-2024 | B=043 | C=Sabine Parish | F=Percent of Central Office Expenses | H=0.14
+r6797: A=2023-2024 | B=044 | C=St. Bernard Parish | D=044024 | E=Chalmette Elementary School | F=Percent of Central Office Expenses | H=0.1
+r7337: A=2023-2024 | B=002 | C=Allen Parish | D=002010 | E=Reeves High School | F=Percent of Spending on Instruction | H=0.61
+r7529: A=2023-2024 | B=010 | C=Calcasieu Parish | D=010027 | E=John J. Johnson II Elementary School | F=Percent of Spending on Instruction | H=0.46
+r8705: A=2023-2024 | B=W33 | C=Lincoln Preparatory School | D=W33001 | E=Lincoln Preparatory School | F=Percent of Spending on Instruction | H=0.6
+r9839: A=2023-2024 | B=052 | C=St. Tammany Parish | D=052013 | E=Covington High School | F=Percent of Spending on Pupil Instructional Support | H=0.1
+r10493: A=2023-2024 | B=012 | C=Cameron Parish | D=012005 | E=Johnson Bayou High School | F=Percent of Spending on Administration | H=0.07
+r10757: A=2023-2024 | B=026 | C=Jefferson Parish | D=026117 | E=Lincoln School for the Arts | F=Percent of Spending on Administration | H=0.07
+r10780: A=2023-2024 | B=027 | C=Jefferson Davis Parish | D=027012 | E=Lake Arthur High School | F=Percent of Spending on Administration | H=0.06
+r11567: A=2023-2024 | B=334 | C=New Orleans Center for Creative Arts | F=Percent of Spending on Administration | H=0.02
+r12262: A=2023-2024 | B=028 | C=Lafayette Parish | D=028028 | E=Ossun Elementary School | F=Percent of Spending on Other Support | H=0.19
+r13166: A=2023-2024 | B=003 | C=Ascension Parish | D=003002 | E=Donaldsonville Primary School | F=Percent of Spending on Transportation | H=0.07
+r13227: A=2023-2024 | B=006 | C=Beauregard Parish | D=006011 | E=South Beauregard High School | F=Percent of Spending on Transportation | H=0.06
+r14709: A=2023-2024 | B=009 | C=Caddo Parish | D=009008 | E=C.E. Byrd High School | F=Site Level Expenses | G=Federal | H=1648
+r15477: A=2023-2024 | B=042 | C=Richland Parish | D=042005 | E=Mangham Elementary School | F=Site Level Expenses | G=Federal | H=1358
+r16317: A=2023-2024 | B=015 | C=Concordia Parish | D=015011 | E=Vidalia Upper Elementary School | F=Central Office Expenses | G=Federal | H=273
+r17455: A=2023-2024 | B=003 | C=Ascension Parish | D=003016 | E=Dutchtown High School | F=Site Level Expenses | G=State/Local | H=10045
+r17509: A=2023-2024 | B=007 | C=Bienville Parish | D=007002 | E=Bienville High School | F=Site Level Expenses | G=State/Local | H=78671
+r17781: A=2023-2024 | B=017 | C=East Baton Rouge Parish | D=017130 | E=Scotlandville Pre-Engineering Academy | F=Site Level Expenses | G=State/Local | H=18785
+r17906: A=2023-2024 | B=026 | C=Jefferson Parish | D=026038 | E=Harahan School | F=Site Level Expenses | G=State/Local | H=13855
+r18375: A=2023-2024 | B=046 | C=St. Helena Parish | D=046010 | E=St. Helena Early Learning Center | F=Site Level Expenses | G=State/Local | H=10803
+r18540: A=2023-2024 | B=053 | C=Tangipahoa Parish | D=053024 | E=Ponchatoula High School | F=Site Level Expenses | G=State/Local | H=5816
+r18592: A=2023-2024 | B=056 | C=Union Parish | D=056002 | E=Downsville Community Charter School | F=Site Level Expenses | G=State/Local | H=10155
+r19480: A=2023-2024 | B=029 | C=Lafourche Parish | D=029002 | E=Bayou Boeuf Elementary School | F=Central Office Expenses | G=State/Local | H=1374
+... last rows:
+r20303: A=2023-2024 | B=WZP | C=Discovery Health Sciences Foundation | F=Central Office Expenses | G=State/Local | H=328
+r20304: A=2023-2024 | B=WZP | C=Discovery Health Sciences Foundation | D=WZP001 | E=Baton Rouge Ochsner Discovery | F=Central Office Expenses | G=State/Local | H=328
+r20305: A=2023-2024 | B=WZQ | C=Pelican Educational Foundation- Kenilworth Science | F=Central Office Expenses | G=State/Local | H=663
+r20306: A=2023-2024 | B=WZQ | C=Pelican Educational Foundation- Kenilworth Science | D=WZQ001 | E=Kenilworth Science and Technology Academy | F=Central Office Expenses | G=State/Local | H=663
+r20307: A=2023-2024 | B=WZT | C=Louisiana Key Academy- Caddo | F=Central Office Expenses | G=State/Local | H=26
+r20308: A=2023-2024 | B=WZT | C=Louisiana Key Academy- Caddo | D=WZT001 | E=Louisiana Key Academy Caddo | F=Central Office Expenses | G=State/Local | H=26
+r20309: A=2023-2024 | B=WZV | C=Prescott K-8 Academy | F=Central Office Expenses | G=State/Local | H=1582
+r20310: A=2023-2024 | B=WZV | C=Prescott K-8 Academy | D=WZV001 | E=Prescott K-8 Academy | F=Central Office Expenses | G=State/Local | H=1582
+... column profiles (data rows below Excel row 5):
+  A [Reporting\n Year]: {"non_empty": 20305, "distinct": 1, "value_counts": {"2023-2024": 20305}}
+  B [School System Code]: {"non_empty": 20305, "distinct": 125, "top_values": {"017": 1204, "026": 1050, "R36": 966, "010": 839, "009": 811, "052": 784}}
+  C [School System Name]: {"non_empty": 20305, "distinct": 125, "top_values": {"East Baton Rouge Parish": 1204, "Jefferson Parish": 1050, "All Orleans(Orleans Parish + RSD-NO Schools)": 966, "Calcasieu Parish": 839, "Caddo Parish": 811, "St. Tammany Parish": 784}}
+  D [Site Code]: {"non_empty": 18615, "distinct": 1335, "top_values": {"001001": 14, "001002": 14, "001003": 14, "001004": 14, "001005": 14, "001006": 14}}
+  E [Site Name]: {"non_empty": 18615, "distinct": 1313, "top_values": {"Broadmoor Elementary School": 42, "Central Elementary School": 42, "Central Middle School": 42, "Riverside Elementary School": 42, "Carver Elementary School": 28, "Central High School": 28}}
+  F [Reporting Category]: {"non_empty": 20305, "distinct": 10, "value_counts": {"Site Level Expenses": 4378, "Central Office Expenses": 4300, "Per Pupil Expenses": 1460, "Percent of Site Level Expenses": 1460, "Percent of Spending on Instruction": 1460, "Percent of Spending on Other Support": 1460, "Percent of Spending on Pupil Instructional Support": 1458, "Percent of Central Office Expenses": 1452, "Percent of Spending on Administration": 1447, "Percent of Spending on Transportation": 1430}}
+  G [Reporting Subcategory]: {"non_empty": 5886, "distinct": 3, "value_counts": {"State/Local": 2916, "Federal": 2846, "Total": 124}}
+  H [Amount or Percent]: {"non_empty": 20305, "numeric": 20305, "min": "0.01", "max": "154544", "sum": "81041742.93", "distinct": 5063, "top_values": {"0.05": 691, "0.06": 652, "0.04": 470, "0.07": 430, "0.13": 381, "0.12": 359}}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio",
+ "answers": [
+  {
+   "id": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#1",
+   "answer": "13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='Size Order', header=None)\ndata = df.iloc[5:].copy()\ndata = data[pd.to_numeric(data[0], errors='coerce').notna()]\nclients = pd.to_numeric(data[6], errors='coerce')\nresult = int((clients >= 5000).sum())"
+  },
+  {
+   "id": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#2",
+   "answer": "7964",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='State Order', header=None)\ndata = df.iloc[5:].copy()\ndata = data[pd.to_numeric(data[0], errors='coerce').notna()]\nne_data = data[data[2] == 'NE']\nresult = float(pd.to_numeric(ne_data[6]).mean())"
+  },
+  {
+   "id": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#3",
+   "answer": "1829",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='State Order', header=None)\ndata = df.iloc[5:].copy()\ndata = data[pd.to_numeric(data[0], errors='coerce').notna()]\nor_data = data[data[2] == 'OR']\nresult = int(pd.to_numeric(or_data[10]).sum())"
+  },
+  {
+   "id": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#4",
+   "answer": "5046",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='State Order', header=None)\ndata = df.iloc[5:].copy()\ndata = data[pd.to_numeric(data[0], errors='coerce').notna()]\nnm_data = data[data[2] == 'NM']\nresult = int(pd.to_numeric(nm_data[6]).sum())"
+  },
+  {
+   "id": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#5",
+   "answer": "TX",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='State Order', header=None)\ndata = df.iloc[5:].copy()\ntotal_rows = data[data[2].astype(str).str.endswith(' Total') & (data[2] != 'Grand Total')].copy()\ntotal_rows['clients'] = pd.to_numeric(total_rows[6], errors='coerce')\ntop_row = total_rows.loc[total_rows['clients'].idxmax()]\nresult = top_row[2].replace(' Total', '').strip()"
+  },
+  {
+   "id": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='State Order', header=None)\ndata = df.iloc[5:].copy()\ndata = data[pd.to_numeric(data[0], errors='coerce').notna()]\nne_workers = pd.to_numeric(data[data[2] == 'NE'][10]).sum()\nnj_workers = pd.to_numeric(data[data[2] == 'NJ'][10]).sum()\nresult = 'yes' if ne_workers > nj_workers else 'no'"
+  }
+ ]
+}

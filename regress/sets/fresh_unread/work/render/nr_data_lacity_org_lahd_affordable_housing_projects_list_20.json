@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 616,
+   "cols": 29,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 46935
+}

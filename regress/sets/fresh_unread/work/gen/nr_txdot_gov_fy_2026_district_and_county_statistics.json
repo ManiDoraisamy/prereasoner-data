@@ -1,0 +1,187 @@
+{
+ "id": "nr_txdot_gov_fy_2026_district_and_county_statistics",
+ "file": "nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx",
+ "questions": [
+  {
+   "question": "total construction staff in districts with over 250 maintenance staff",
+   "sheet": "District Employees",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2231",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Employees', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('District').any() and row.astype(str).str.contains('Construction').any():\n        header_idx = i\n        break\n\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\ndf_data = df_data[df_data.iloc[:, 0].notna()]\ndf_data = df_data[~df_data.iloc[:, 0].astype(str).str.contains('Total|Note', case=False, na=False)]\n\nmaint_col = [c for c in df_data.columns if 'Maintenance' in c][0]\nconst_col = [c for c in df_data.columns if 'Construction' in c][0]\n\ndf_data[maint_col] = pd.to_numeric(df_data[maint_col], errors='coerce')\ndf_data[const_col] = pd.to_numeric(df_data[const_col], errors='coerce')\n\nfiltered = df_data[df_data[maint_col] > 250]\nresult = int(filtered[const_col].sum())",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#1"
+  },
+  {
+   "question": "How many TxDOT divisions have zero maintenance employees assigned to them?",
+   "sheet": "Division Employees",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='Division Employees', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('Division').any() and row.astype(str).str.contains('Construction').any():\n        header_idx = i\n        break\n\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\ndf_data = df_data[df_data.iloc[:, 0].notna()]\ndf_data = df_data[~df_data.iloc[:, 0].astype(str).str.contains('Total|Note', case=False, na=False)]\n\nmaint_col = [c for c in df_data.columns if 'Maintenance' in c][0]\ndf_data[maint_col] = pd.to_numeric(df_data[maint_col], errors='coerce')\n\nresult = int((df_data[maint_col] == 0).sum())",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#2"
+  },
+  {
+   "question": "average area in square miles for districts with more than 1 million registered vehicles",
+   "sheet": "District Square Miles - Vehicle",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8132.64",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Square Miles - Vehicle', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('District').any() and row.astype(str).str.contains('Square Miles').any():\n        header_idx = i\n        break\n\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\ndf_data = df_data[df_data.iloc[:, 0].notna()]\ndf_data = df_data[~df_data.iloc[:, 0].astype(str).str.contains('Total|Average|The District', case=False, na=False)]\n\nsq_col = [c for c in df_data.columns if 'Square Miles' in c and 'Percent' not in c][0]\nveh_col = [c for c in df_data.columns if 'Vehicles Registered' in c and 'Percent' not in c][0]\n\ndf_data[sq_col] = pd.to_numeric(df_data[sq_col], errors='coerce')\ndf_data[veh_col] = pd.to_numeric(df_data[veh_col], errors='coerce')\n\nfiltered = df_data[df_data[veh_col] > 1000000]\nresult = float(round(filtered[sq_col].mean(), 2))",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#3"
+  },
+  {
+   "question": "Across all districts with an estimated population exceeding two million, what is the combined total of daily vehicle miles traveled on the state system?",
+   "sheet": "Population and Vehicle Miles",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "359670267.95",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='Population and Vehicle Miles', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('District').any() and row.astype(str).str.contains('Population').any():\n        header_idx = i\n        break\n\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\ndf_data = df_data[df_data.iloc[:, 0].notna()]\ndf_data = df_data[~df_data.iloc[:, 0].astype(str).str.contains('Total|Average|The District|Totals reflect|Certified|Truck', case=False, na=False)]\n\npop_col = [c for c in df_data.columns if 'Population' in c and 'Percent' not in c][0]\ndvm_col = [c for c in df_data.columns if 'Daily Vehicle Miles' in c and 'Percent' not in c][0]\n\ndf_data[pop_col] = pd.to_numeric(df_data[pop_col], errors='coerce')\ndf_data[dvm_col] = pd.to_numeric(df_data[dvm_col], errors='coerce')\n\nfiltered = df_data[df_data[pop_col] > 2000000]\nresult = float(round(filtered[dvm_col].sum(), 2))",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#4"
+  },
+  {
+   "question": "Which three districts have the greatest number of on-system centerline miles?",
+   "sheet": "District Centerline Miles",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Lubbock\", \"San Antonio\", \"Amarillo\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Centerline Miles', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('District').any() and row.astype(str).str.contains('Centerline Miles').any():\n        header_idx = i\n        break\n\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\ndf_data = df_data[df_data.iloc[:, 0].notna()]\ndf_data = df_data[~df_data.iloc[:, 0].astype(str).str.contains('Total|Average|The District|Certified', case=False, na=False)]\n\ndist_col = df_data.columns[0]\ncm_col = [c for c in df_data.columns if 'Centerline Miles' in c and 'Percent' not in c][0]\n\ndf_data[cm_col] = pd.to_numeric(df_data[cm_col], errors='coerce')\ntop3 = df_data.sort_values(by=cm_col, ascending=False).head(3)\nresult = list(top3[dist_col].str.strip())",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#5"
+  },
+  {
+   "question": "higher construction spending, dallas or houston",
+   "sheet": "District Expenditures",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Dallas",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Expenditures', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('District').any() and row.astype(str).str.contains('Construction').any():\n        header_idx = i\n        break\n\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = [str(c).strip() for c in df.iloc[header_idx]]\n\ndist_col = df_data.columns[0]\nconst_col = [c for c in df_data.columns if 'Construction' in c and 'Percent' not in c][0]\n\ndf_data = df_data[df_data[dist_col].isin(['Dallas', 'Houston'])]\ndf_data[const_col] = pd.to_numeric(df_data[const_col], errors='coerce')\n\nresult = str(df_data.sort_values(by=const_col, ascending=False).iloc[0][dist_col]).strip()",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#6"
+  },
+  {
+   "question": "districts with more than 10,000 lane miles",
+   "sheet": "District Centerline Miles",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Centerline Miles', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'District' in row_str and 'Lane Miles' in row_str:\n        header_row = idx\n        break\n\ndist_col, lane_col = None, None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).strip()\n    if val == 'District':\n        dist_col = c\n    elif 'Lane Miles' in val and 'Percent' not in val:\n        lane_col = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[dist_col].notna()]\ndata = data[~data[dist_col].astype(str).str.contains('Total|Average', case=False)]\nlane_vals = pd.to_numeric(data[lane_col], errors='coerce')\nresult = int((lane_vals > 10000).sum())",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#7"
+  },
+  {
+   "question": "total centerline miles for districts with fewer than 7,000 lane miles",
+   "sheet": "District Centerline Miles",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "22828.534",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Centerline Miles', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'District' in row_str and 'Lane Miles' in row_str:\n        header_row = idx\n        break\n\ndist_col, center_col, lane_col = None, None, None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).strip()\n    if val == 'District':\n        dist_col = c\n    elif 'Centerline Miles' in val and 'Percent' not in val:\n        center_col = c\n    elif 'Lane Miles' in val and 'Percent' not in val:\n        lane_col = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[dist_col].notna()]\ndata = data[~data[dist_col].astype(str).str.contains('Total|Average', case=False)]\ndata[center_col] = pd.to_numeric(data[center_col], errors='coerce')\ndata[lane_col] = pd.to_numeric(data[lane_col], errors='coerce')\n\nfiltered = data[data[lane_col] < 7000]\nresult = float(filtered[center_col].sum())",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#8"
+  },
+  {
+   "question": "Among districts with at least 275 construction employees, what is the average number of construction employees?",
+   "sheet": "District Employees",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "405.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Employees', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'District' in row_str and 'Construction Employees' in row_str:\n        header_row = idx\n        break\n\ndist_col, const_col = None, None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).strip()\n    if val == 'District':\n        dist_col = c\n    elif 'Construction Employees' in val:\n        const_col = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[dist_col].notna()]\ndata = data[~data[dist_col].astype(str).str.contains('Total|Average|Note', case=False)]\ndata[const_col] = pd.to_numeric(data[const_col], errors='coerce')\ndata = data.dropna(subset=[const_col])\n\nfiltered = data[data[const_col] >= 275]\nresult = float(filtered[const_col].mean())",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#9"
+  },
+  {
+   "question": "What is the total estimated population across all TxDOT districts that log fewer than 10 million daily vehicle miles on the state highway system?",
+   "sheet": "Population and Vehicle Miles",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1321300",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='Population and Vehicle Miles', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'District' in row_str and 'Daily Vehicle Miles' in row_str:\n        header_row = idx\n        break\n\ndist_col, pop_col, dvm_col = None, None, None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).strip()\n    if val == 'District':\n        dist_col = c\n    elif val == 'Population':\n        pop_col = c\n    elif 'Daily Vehicle Miles' in val and 'Percent' not in val:\n        dvm_col = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[dist_col].notna()]\ndata = data[~data[dist_col].astype(str).str.contains('Total|Average|Note', case=False)]\ndata[pop_col] = pd.to_numeric(data[pop_col], errors='coerce')\ndata[dvm_col] = pd.to_numeric(data[dvm_col], errors='coerce')\n\nfiltered = data[data[dvm_col] < 10000000]\nresult = int(filtered[pop_col].sum())",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#10"
+  },
+  {
+   "question": "Does any individual TxDOT division have more than 200 maintenance employees on staff?",
+   "sheet": "Division Employees",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='Division Employees', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'Division' in row_str and 'Maintenance Employees' in row_str:\n        header_row = idx\n        break\n\ndiv_col, maint_col = None, None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).strip()\n    if val == 'Division':\n        div_col = c\n    elif 'Maintenance Employees' in val:\n        maint_col = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[div_col].notna()]\ndata = data[~data[div_col].astype(str).str.contains('Total|Department|Note', case=False)]\ndata[maint_col] = pd.to_numeric(data[maint_col], errors='coerce')\n\nresult = 'yes' if (data[maint_col] > 200).any() else 'no'",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#11"
+  },
+  {
+   "question": "district with mailing address po box 1386",
+   "sheet": "District Contact Info",
+   "kind": "lookup",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Houston",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Contact Info', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'District' in row_str and 'Mailing Address' in row_str:\n        header_row = idx\n        break\n\ndist_col, addr_col = None, None\nfor c in df.columns:\n    val = str(df.iloc[header_row, c]).strip()\n    if val == 'District':\n        dist_col = c\n    elif 'Mailing Address' in val:\n        addr_col = c\n\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data[dist_col].notna()]\nmatch = data[data[addr_col].astype(str).str.strip().str.lower() == 'po box 1386']\nresult = str(match.iloc[0][dist_col]).strip()",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#12"
+  },
+  {
+   "question": "number of counties in san angelo district",
+   "sheet": "Texas Counties",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "15",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='Texas Counties', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'county name'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = data.dropna(subset=['County Name', 'District Acronym'])\nresult = int((data['District Acronym'].str.strip() == 'SJT').sum())",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#13"
+  },
+  {
+   "question": "What is the total non-contracted maintenance expenditure across all districts that spent more than $200 million on contracted maintenance?",
+   "sheet": "District Expenditures",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "191444361.21",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Expenditures', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'district'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = data[data['District Acronym'].astype(str).str.strip() != 'Not applicable']\ncontracted = pd.to_numeric(data['Contracted Maintenance'], errors='coerce')\nnon_contracted = pd.to_numeric(data['Non-Contracted Maintenance'], errors='coerce')\nresult = float(round(non_contracted[contracted > 200000000].sum(), 2))",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#14"
+  },
+  {
+   "question": "mean construction employees in districts with under 200 maintenance staff",
+   "sheet": "District Employees",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "85.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Employees', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'district'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = data[data['District Acronym'].astype(str).str.strip() != 'Not applicable']\nconst = pd.to_numeric(data['Construction Employees'], errors='coerce')\nmaint = pd.to_numeric(data['Maintenance Employees'], errors='coerce')\nresult = float(const[maint < 200].mean())",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#15"
+  },
+  {
+   "question": "For headquarters divisions with 100 or more construction staff, what is their combined construction headcount?",
+   "sheet": "Division Employees",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "664",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='Division Employees', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'division'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = data[data['Division Acronym'].astype(str).str.strip() != 'Not applicable']\nconst = pd.to_numeric(data['Construction Employees'], errors='coerce')\nresult = int(const[const >= 100].sum())",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#16"
+  },
+  {
+   "question": "Which four TxDOT districts cover the smallest geographic area in square miles?",
+   "sheet": "District Square Miles - Vehicle",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Atlanta\", \"Dallas\", \"Houston\", \"Paris\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Square Miles - Vehicle', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'district'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = data[data['District Acronym'].astype(str).str.strip() != 'Not applicable']\ndata['Square Miles'] = pd.to_numeric(data['Square Miles'], errors='coerce')\nresult = data.nsmallest(4, 'Square Miles')['District'].tolist()",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#17"
+  },
+  {
+   "question": "higher population, fort worth or austin",
+   "sheet": "Population and Vehicle Miles",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Fort Worth",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='Population and Vehicle Miles', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'district'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndata = data[data['District Acronym'].astype(str).str.strip() != 'Not applicable']\ndata['Population'] = pd.to_numeric(data['Population'], errors='coerce')\nfw_pop = data.loc[data['District'].astype(str).str.strip() == 'Fort Worth', 'Population'].values[0]\naus_pop = data.loc[data['District'].astype(str).str.strip() == 'Austin', 'Population'].values[0]\nresult = 'Fort Worth' if fw_pop > aus_pop else 'Austin'",
+   "qid": "nr_txdot_gov_fy_2026_district_and_county_statistics#18"
+  }
+ ],
+ "rounds": 3
+}

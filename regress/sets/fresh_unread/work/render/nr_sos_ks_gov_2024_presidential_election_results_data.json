@@ -1,0 +1,18 @@
+{
+ "file": "nr_sos_ks_gov_2024_presidential_election_results_data.xlsx",
+ "sheets": [
+  {
+   "name": "2024 Presidential Results",
+   "rows": 18269,
+   "cols": 10,
+   "shown_whole": false
+  },
+  {
+   "name": "2024 Turnout",
+   "rows": 107,
+   "cols": 4,
+   "shown_whole": true
+  }
+ ],
+ "chars": 25954
+}

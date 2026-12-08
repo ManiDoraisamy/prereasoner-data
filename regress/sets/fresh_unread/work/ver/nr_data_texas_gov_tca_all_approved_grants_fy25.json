@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_texas_gov_tca_all_approved_grants_fy25",
+ "answers": [
+  {
+   "id": "nr_data_texas_gov_tca_all_approved_grants_fy25#1",
+   "answer": "57",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nresult = int((df['Region'] == 'Big Bend Country').sum())"
+  },
+  {
+   "id": "nr_data_texas_gov_tca_all_approved_grants_fy25#2",
+   "answer": "1216000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nresult = int(df[df['Amount'] == 8000]['Amount'].sum())"
+  },
+  {
+   "id": "nr_data_texas_gov_tca_all_approved_grants_fy25#3",
+   "answer": "9687.78",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nresult = round(float(df['Amount'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_texas_gov_tca_all_approved_grants_fy25#4",
+   "answer": "16759857",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nresult = int(df['Amount'].sum())"
+  },
+  {
+   "id": "nr_data_texas_gov_tca_all_approved_grants_fy25#5",
+   "answer": "[\"Houston\", \"Austin\", \"Dallas\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nresult = df['City'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_texas_gov_tca_all_approved_grants_fy25#6",
+   "answer": "Houston",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nhouston_count = (df['City'] == 'Houston').sum()\naustin_count = (df['City'] == 'Austin').sum()\nresult = 'Houston' if houston_count > austin_count else 'Austin'"
+  }
+ ]
+}

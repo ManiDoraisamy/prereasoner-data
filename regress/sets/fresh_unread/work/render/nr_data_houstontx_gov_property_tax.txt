@@ -1,0 +1,12 @@
+FILE nr_data_houstontx_gov_property_tax.xlsx (Excel workbook) with 1 sheet(s): ["Export"]
+
+### Sheet "Export": 8 rows x 7 columns (Excel rows 1..8, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=Fiscal Year | B=Tax /100$ | C=Adopted % Tax Rate | D=Budget Type | E=Property Tax Revenues | F=Population | G=Property Tax Per Capita
+r2: A=2018 | B=0.58421 | C=0.0058421 | D=Actuals | E=1172543042 | F=2318573 | G=505.7175435
+r3: A=2019 | B=0.58831 | C=0.0058831 | D=Actuals | E=1190243066 | F=2320268 | G=512.9765467
+r4: A=2020 | B=0.56792 | C=0.0056792 | D=Actuals | E=1222153665 | F=2304580 | G=530.3151399
+r5: A=2021 | B=0.56184 | C=0.0056184 | D=Actuals | E=1254016218 | F=2291655 | G=547.2098627
+r6: A=2022 | B=0.55083 | C=0.0055083 | D=Actuals | E=1244721532 | F=2302878 | G=540.5069361
+r7: A=2023 | B=0.53364 | C=0.0053364 | D=Actuals | E=1295495647 | F=2302878 | G=562.5550494
+r8: A=2024 | B=0.51919 | C=0.0051919 | D=Adopted | E=1376667586 | F=2302878 | G=597.8030907

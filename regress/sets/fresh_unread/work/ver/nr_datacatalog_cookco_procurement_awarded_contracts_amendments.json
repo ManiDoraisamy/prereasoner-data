@@ -1,0 +1,35 @@
+{
+ "id": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments",
+ "answers": [
+  {
+   "id": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#1",
+   "answer": "11979704530",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = round(df['Amount'].sum())"
+  },
+  {
+   "id": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#2",
+   "answer": "1555200",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = round(df['Amount'].dropna().mean())"
+  },
+  {
+   "id": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#3",
+   "answer": "10600000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = int(df.loc[df['Amount'] == 100000, 'Amount'].sum())"
+  },
+  {
+   "id": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#4",
+   "answer": "1349",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = int((df['Lead Department'] == '1200.DEPT. OF FACILITIES/MGMT').sum())"
+  },
+  {
+   "id": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#5",
+   "answer": "1200.DEPT. OF FACILITIES/MGMT",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = df['Lead Department'].value_counts().index[0]"
+  },
+  {
+   "id": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments#6",
+   "answer": "[\"1200.DEPT. OF FACILITIES/MGMT\", \"1500.COUNTY HIGHWAY DEPARTMENT\", \"1210.OFFICE OF THE SHERIFF\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv')\nresult = df['Lead Department'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

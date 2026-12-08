@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al",
+ "answers": [
+  {
+   "id": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#1",
+   "answer": "203",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = int((df['Flagged as Direct PO?'] == 'Yes').sum())"
+  },
+  {
+   "id": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#2",
+   "answer": "5082914878",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = round(df['Amount'].sum())"
+  },
+  {
+   "id": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#3",
+   "answer": "224421",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = round(df['Amount'].mean())"
+  },
+  {
+   "id": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#4",
+   "answer": "1.89",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = round(len(df) / df['PO_ID'].nunique(), 2)"
+  },
+  {
+   "id": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#5",
+   "answer": "[\"Department of Transportation\", \"Department of Corrections\", \"Mental Health & Subst Abuse Sv\", \"Department of Veterans Affairs\", \"Mgmt and Enterprise Services\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = df['Business Unit Name'].value_counts().head(5).index.tolist()"
+  },
+  {
+   "id": "nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al#6",
+   "answer": "EXC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_11_1_25_to_10_31_26_line_counts_spend_al.xlsx', sheet_name='Allowable Direct POs')\nresult = df['Origin'].value_counts().index[0]"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "file": "nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi.xlsx",
+ "sheets": [
+  {
+   "name": "ER visits by County",
+   "rows": 146,
+   "cols": 33,
+   "shown_whole": true
+  }
+ ],
+ "chars": 45518
+}

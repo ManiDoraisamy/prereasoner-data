@@ -1,0 +1,48 @@
+{
+ "file": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx",
+ "sheets": [
+  {
+   "name": "Title",
+   "rows": 23,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "County",
+   "rows": 10331,
+   "cols": 7,
+   "shown_whole": false
+  },
+  {
+   "name": "Industry",
+   "rows": 7027,
+   "cols": 7,
+   "shown_whole": false
+  },
+  {
+   "name": "Demo",
+   "rows": 7026,
+   "cols": 7,
+   "shown_whole": false
+  },
+  {
+   "name": "Current_County",
+   "rows": 95,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Current_Industry",
+   "rows": 71,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Current_Demographics",
+   "rows": 29,
+   "cols": 10,
+   "shown_whole": true
+  }
+ ],
+ "chars": 41212
+}

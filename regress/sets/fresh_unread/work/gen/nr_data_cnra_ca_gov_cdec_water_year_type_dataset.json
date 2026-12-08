@@ -1,0 +1,187 @@
+{
+ "id": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset",
+ "file": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx",
+ "questions": [
+  {
+   "question": "How many water years between 1906 and 2024 were classified as Wet in the Sacramento Valley?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "39",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nresult = int(len(df[(df['Area'] == 'Sacramento Valley') & (df['WY'] >= 1906) & (df['WY'] <= 2024) & (df['WYT'] == 'W')]))",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#1"
+  },
+  {
+   "question": "average water year for critical classification in sacramento valley from 2000 to 2024",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2016",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nresult = int(df[(df['Area'] == 'Sacramento Valley') & (df['WYT'] == 'C') & (df['WY'] >= 2000) & (df['WY'] <= 2024)]['WY'].mean())",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#2"
+  },
+  {
+   "question": "sum of critical water years in sacramento valley between 2010 and 2024",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8072",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nresult = int(df[(df['Area'] == 'Sacramento Valley') & (df['WYT'] == 'C') & (df['WY'] >= 2010) & (df['WY'] <= 2024)]['WY'].sum())",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#3"
+  },
+  {
+   "question": "What is the average water year classified as Wet in the Sacramento Valley from 2010 through 2024?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2017.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nresult = float(df[(df['Area'] == 'Sacramento Valley') & (df['WYT'] == 'W') & (df['WY'] >= 2010) & (df['WY'] <= 2024)]['WY'].mean())",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#4"
+  },
+  {
+   "question": "was water year 1977 classified as critical in both the sacramento valley and san joaquin valley",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsac_1977 = df[(df['Area'] == 'Sacramento Valley') & (df['WY'] == 1977)]['WYT'].values[0]\nsj_1977 = df[(df['Area'] == 'San Joaquin Valley') & (df['WY'] == 1977)]['WYT'].values[0]\nresult = 'yes' if sac_1977 == 'C' and sj_1977 == 'C' else 'no'",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#5"
+  },
+  {
+   "question": "Between 2000 and 2024, which region experienced more Critical water year classifications, the Sacramento Valley or the San Joaquin Valley?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "San Joaquin Valley",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[(df['WY'] >= 2000) & (df['WY'] <= 2024) & (df['WYT'] == 'C')]\ncounts = sub.groupby('Area').size()\nresult = counts.idxmax()",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#6"
+  },
+  {
+   "question": "count of dry years in the san joaquin valley from 2000 to 2024",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[(df['Area'] == 'San Joaquin Valley') & (df['WY'] >= 2000) & (df['WY'] <= 2024) & (df['WYT'] == 'D')]\nresult = len(sub)",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#7"
+  },
+  {
+   "question": "mean water year for wet classification in san joaquin valley between 1990 and 1999",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1995.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[(df['Area'] == 'San Joaquin Valley') & (df['WY'] >= 1990) & (df['WY'] <= 1999) & (df['WYT'] == 'W')]\nresult = float(sub['WY'].mean())",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#8"
+  },
+  {
+   "question": "What is the sum of all water years classified as Critical in the San Joaquin Valley between 2010 and 2020?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6042",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[(df['Area'] == 'San Joaquin Valley') & (df['WY'] >= 2010) & (df['WY'] <= 2020) & (df['WYT'] == 'C')]\nresult = int(sub['WY'].sum())",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#9"
+  },
+  {
+   "question": "sum of dry water years in sacramento valley from 2000 to 2010",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8019",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[(df['Area'] == 'Sacramento Valley') & (df['WY'] >= 2000) & (df['WY'] <= 2010) & (df['WYT'] == 'D')]\nresult = int(sub['WY'].sum())",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#10"
+  },
+  {
+   "question": "What was the most recent water year prior to 2020 in which the Sacramento Valley experienced a Critical hydrologic classification?",
+   "sheet": "Sheet1",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2015",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[(df['Area'] == 'Sacramento Valley') & (df['WY'] < 2020) & (df['WYT'] == 'C')]\nresult = str(int(sub['WY'].max()))",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#11"
+  },
+  {
+   "question": "Was water year 2023 classified as Wet in the San Joaquin Valley?",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nmatch = df[(df['Area'] == 'San Joaquin Valley') & (df['WY'] == 2023)]\nresult = 'yes' if not match.empty and match.iloc[0]['WYT'] == 'W' else 'no'",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#12"
+  },
+  {
+   "question": "sum of above normal water years in sacramento valley from 2000 to 2024",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8032",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[(df['Area'] == 'Sacramento Valley') & (df['WYT'] == 'AN') & (df['WY'] >= 2000) & (df['WY'] <= 2024)]\nresult = int(sub['WY'].sum())",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#13"
+  },
+  {
+   "question": "What is the average water year classified as Wet in the San Joaquin Valley from 2010 through 2024?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2017.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[(df['Area'] == 'San Joaquin Valley') & (df['WYT'] == 'W') & (df['WY'] >= 2010) & (df['WY'] <= 2024)]\nresult = float(sub['WY'].mean())",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#14"
+  },
+  {
+   "question": "number of critical years in the san joaquin valley from 1990 to 2020",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[(df['Area'] == 'San Joaquin Valley') & (df['WYT'] == 'C') & (df['WY'] >= 1990) & (df['WY'] <= 2020)]\nresult = int(len(sub))",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#15"
+  },
+  {
+   "question": "sum of below normal water years in san joaquin valley from 2000 to 2024",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6030",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[(df['Area'] == 'San Joaquin Valley') & (df['WYT'] == 'BN') & (df['WY'] >= 2000) & (df['WY'] <= 2024)]\nresult = int(sub['WY'].sum())",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#16"
+  },
+  {
+   "question": "Between 1970 and 1979, which region had more water years classified as Wet, the Sacramento Valley or the San Joaquin Valley?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Sacramento Valley",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[(df['WY'] >= 1970) & (df['WY'] <= 1979) & (df['WYT'] == 'W')]\ncounts = sub.groupby('Area').size()\nresult = str(counts.idxmax())",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#17"
+  },
+  {
+   "question": "Was water year 2017 classified as Wet in both the Sacramento Valley and the San Joaquin Valley?",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nsub = df[df['WY'] == 2017]\nsac = sub[sub['Area'] == 'Sacramento Valley']['WYT'].iloc[0]\nsjv = sub[sub['Area'] == 'San Joaquin Valley']['WYT'].iloc[0]\nresult = 'yes' if sac == 'W' and sjv == 'W' else 'no'",
+   "qid": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#18"
+  }
+ ],
+ "rounds": 3
+}

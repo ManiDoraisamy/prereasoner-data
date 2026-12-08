@@ -1,0 +1,66 @@
+{
+ "id": "nr_publish_data_ca_go_demographics_in_the_california_legislatu",
+ "file": "nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx",
+ "questions": [
+  {
+   "question": "count of republican records",
+   "sheet": "Data",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "818",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nresult = int((df['Party'] == 'R').sum())",
+   "qid": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#1"
+  },
+  {
+   "question": "What is the sum of all district numbers recorded for legislators in the 1919-20 session?",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "298",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nresult = int(df[df['Term'] == '1919-20']['District'].sum())",
+   "qid": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#2"
+  },
+  {
+   "question": "What was the average birth year of the legislators listed for the 1927-28 session?",
+   "sheet": "Data",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1872",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nsub = df[df['Term'] == '1927-28']['BirthYear']\nresult = int(pd.to_numeric(sub, errors='coerce').mean())",
+   "qid": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#3"
+  },
+  {
+   "question": "sum of districts for 1923-24 session",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "367",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nresult = int(df[df['Term'] == '1923-24']['District'].sum())",
+   "qid": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#4"
+  },
+  {
+   "question": "which house has more records, assembly or senate?",
+   "sheet": "Data",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Assembly",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nresult = str(df['Branch'].value_counts().idxmax())",
+   "qid": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#5"
+  },
+  {
+   "question": "What are the three most common states of birth among legislators in the dataset?",
+   "sheet": "Data",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"CA\", \"TX\", \"NY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nresult = df['BirthState'].value_counts().head(3).index.tolist()",
+   "qid": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#6"
+  }
+ ]
+}

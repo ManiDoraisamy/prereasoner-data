@@ -1,0 +1,127 @@
+{
+ "id": "nr_fsa_usda_gov_crp_practices_acres_by_county",
+ "file": "nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx",
+ "questions": [
+  {
+   "question": "count of counties with cp24 cross wind trap strips",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncol_fips = [c for c in df.columns if any('FIPS' in str(df.iloc[r, c]) for r in [3, 4])][0]\ncol_state = [c for c in df.columns if any('STATE' in str(df.iloc[r, c]) for r in [3, 4])][0]\ncol_cp24 = [c for c in df.columns if any('CP24' in str(df.iloc[r, c]) for r in [3, 4])][0]\n\ncounties = df[pd.to_numeric(df[col_fips], errors='coerce').notna() & df[col_state].notna()]\nval = pd.to_numeric(counties[col_cp24], errors='coerce')\nresult = int((val > 0).sum())",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#1"
+  },
+  {
+   "question": "What is the total acreage of cross wind trap strips (CP24) installed in counties with at least 5 acres of this practice?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "48.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncol_fips = [c for c in df.columns if any('FIPS' in str(df.iloc[r, c]) for r in [3, 4])][0]\ncol_state = [c for c in df.columns if any('STATE' in str(df.iloc[r, c]) for r in [3, 4])][0]\ncol_cp24 = [c for c in df.columns if any('CP24' in str(df.iloc[r, c]) for r in [3, 4])][0]\n\ncounties = df[pd.to_numeric(df[col_fips], errors='coerce').notna() & df[col_state].notna()]\nval = pd.to_numeric(counties[col_cp24], errors='coerce')\nresult = float(round(val[val >= 5].sum(), 2))",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#2"
+  },
+  {
+   "question": "average cp24 acreage for counties with 5 or more acres",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9.74",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncol_fips = [c for c in df.columns if any('FIPS' in str(df.iloc[r, c]) for r in [3, 4])][0]\ncol_state = [c for c in df.columns if any('STATE' in str(df.iloc[r, c]) for r in [3, 4])][0]\ncol_cp24 = [c for c in df.columns if any('CP24' in str(df.iloc[r, c]) for r in [3, 4])][0]\n\ncounties = df[pd.to_numeric(df[col_fips], errors='coerce').notna() & df[col_state].notna()]\nval = pd.to_numeric(counties[col_cp24], errors='coerce')\nresult = float(round(val[val >= 5].mean(), 2))",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#3"
+  },
+  {
+   "question": "What is the total enrolled acreage across all counties for diversions and erosion control structures (CP6 & CP7)?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "151.71",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncol_fips = [c for c in df.columns if any('FIPS' in str(df.iloc[r, c]) for r in [3, 4])][0]\ncol_state = [c for c in df.columns if any('STATE' in str(df.iloc[r, c]) for r in [3, 4])][0]\ncol_cp6 = [c for c in df.columns if any('CP6' in str(df.iloc[r, c]) for r in [3, 4])][0]\n\ncounties = df[pd.to_numeric(df[col_fips], errors='coerce').notna() & df[col_state].notna()]\nval = pd.to_numeric(counties[col_cp6], errors='coerce')\nresult = float(round(val.sum(), 2))",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#4"
+  },
+  {
+   "question": "top 5 states by number of crp counties",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"TEXAS\", \"GEORGIA\", \"MISSOURI\", \"KANSAS\", \"ILLINOIS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncol_fips = [c for c in df.columns if any('FIPS' in str(df.iloc[r, c]) for r in [3, 4])][0]\ncol_state = [c for c in df.columns if any('STATE' in str(df.iloc[r, c]) for r in [3, 4])][0]\n\ncounties = df[pd.to_numeric(df[col_fips], errors='coerce').notna() & df[col_state].notna()]\nresult = counties[col_state].value_counts().head(5).index.tolist()",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#5"
+  },
+  {
+   "question": "Which state has the largest number of counties with enrolled Conservation Reserve Program acreage?",
+   "sheet": "Sheet1",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "TEXAS",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncol_fips = [c for c in df.columns if any('FIPS' in str(df.iloc[r, c]) for r in [3, 4])][0]\ncol_state = [c for c in df.columns if any('STATE' in str(df.iloc[r, c]) for r in [3, 4])][0]\n\ncounties = df[pd.to_numeric(df[col_fips], errors='coerce').notna() & df[col_state].notna()]\nresult = str(counties[col_state].value_counts().idxmax())",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#6"
+  },
+  {
+   "question": "count of counties with cp39 constructed wetlands",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "20",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncp39_col = [c for c in df.columns if 'CP39' in f'{df.iloc[3, c]} {df.iloc[4, c]}'.replace('\\n', ' ')][0]\nfips = pd.to_numeric(df[0], errors='coerce')\ncounties = df[fips.notna() & df[1].notna() & df[2].notna()]\nvals = pd.to_numeric(counties[cp39_col], errors='coerce')\nresult = int((vals > 0).sum())",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#7"
+  },
+  {
+   "question": "average cp39 constructed wetland acreage for reporting counties",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "24.739",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncp39_col = [c for c in df.columns if 'CP39' in f'{df.iloc[3, c]} {df.iloc[4, c]}'.replace('\\n', ' ')][0]\nfips = pd.to_numeric(df[0], errors='coerce')\ncounties = df[fips.notna() & df[1].notna() & df[2].notna()]\nvals = pd.to_numeric(counties[cp39_col], errors='coerce')\nresult = float(vals[vals > 0].mean())",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#8"
+  },
+  {
+   "question": "What is the total acreage of constructed wetlands (CP39) enrolled in counties with at least 30 acres of this practice?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "300.48",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncp39_col = [c for c in df.columns if 'CP39' in f'{df.iloc[3, c]} {df.iloc[4, c]}'.replace('\\n', ' ')][0]\nfips = pd.to_numeric(df[0], errors='coerce')\ncounties = df[fips.notna() & df[1].notna() & df[2].notna()]\nvals = pd.to_numeric(counties[cp39_col], errors='coerce')\nresult = round(float(vals[vals >= 30].sum()), 2)",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#9"
+  },
+  {
+   "question": "What is the total acreage of diversions and erosion control structures (CP6 and CP7) in counties with at least 10 acres of that practice?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "131.63",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncp6_col = [c for c in df.columns if 'CP6' in f'{df.iloc[3, c]} {df.iloc[4, c]}'.replace('\\n', ' ')][0]\nfips = pd.to_numeric(df[0], errors='coerce')\ncounties = df[fips.notna() & df[1].notna() & df[2].notna()]\nvals = pd.to_numeric(counties[cp6_col], errors='coerce')\nresult = round(float(vals[vals >= 10].sum()), 2)",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#10"
+  },
+  {
+   "question": "Between Autauga County and Baldwin County in Alabama, which had more total enrolled Conservation Reserve Program acreage?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "BALDWIN",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ntotal_col = [c for c in df.columns if 'TOTAL' in f'{df.iloc[3, c]} {df.iloc[4, c]}'.replace('\\n', ' ')][0]\nfips = pd.to_numeric(df[0], errors='coerce')\ncounties = df[fips.notna() & df[1].notna() & df[2].notna()]\nal = counties[counties[1].astype(str).str.strip().str.upper() == 'ALABAMA']\ntarget = al[al[2].astype(str).str.strip().str.upper().isin(['AUTAUGA', 'BALDWIN'])]\ntop_row = target.sort_values(by=total_col, ascending=False).iloc[0]\nresult = str(top_row[2]).strip()",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#11"
+  },
+  {
+   "question": "dallas county alabama total crp over 10000 acres",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ntotal_col = [c for c in df.columns if 'TOTAL' in f'{df.iloc[3, c]} {df.iloc[4, c]}'.replace('\\n', ' ')][0]\nfips = pd.to_numeric(df[0], errors='coerce')\ncounties = df[fips.notna() & df[1].notna() & df[2].notna()]\nal = counties[counties[1].astype(str).str.strip().str.upper() == 'ALABAMA']\ndallas = al[al[2].astype(str).str.strip().str.upper() == 'DALLAS']\ntotal_acres = float(dallas.iloc[0][total_col])\nresult = 'yes' if total_acres > 10000 else 'no'",
+   "qid": "nr_fsa_usda_gov_crp_practices_acres_by_county#12"
+  }
+ ],
+ "rounds": 2
+}

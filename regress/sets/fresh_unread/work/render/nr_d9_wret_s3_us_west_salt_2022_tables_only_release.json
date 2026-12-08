@@ -1,0 +1,90 @@
+{
+ "file": "nr_d9_wret_s3_us_west_salt_2022_tables_only_release.xlsx",
+ "sheets": [
+  {
+   "name": "Note",
+   "rows": 13,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "T1",
+   "rows": 31,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "T2",
+   "rows": 82,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T3",
+   "rows": 22,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "T4",
+   "rows": 35,
+   "cols": 21,
+   "shown_whole": true
+  },
+  {
+   "name": "T5",
+   "rows": 21,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T6 ",
+   "rows": 58,
+   "cols": 21,
+   "shown_whole": true
+  },
+  {
+   "name": "T7",
+   "rows": 69,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "T8",
+   "rows": 25,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T9",
+   "rows": 37,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T10",
+   "rows": 39,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T11",
+   "rows": 37,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T12",
+   "rows": 48,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T13",
+   "rows": 146,
+   "cols": 12,
+   "shown_whole": true
+  }
+ ],
+ "chars": 41786
+}

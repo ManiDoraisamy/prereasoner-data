@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_houstontx_gov_property_tax",
+ "file": "nr_data_houstontx_gov_property_tax.xlsx",
+ "questions": [
+  {
+   "question": "total property tax revenue from actuals",
+   "sheet": "Export",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7379173170",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\nresult = int(df[df['Budget Type'] == 'Actuals']['Property Tax Revenues'].sum())",
+   "qid": "nr_data_houstontx_gov_property_tax#1",
+   "pass1": true,
+   "result": 7379173170,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all fiscal years with actual figures, what was the average annual property tax revenue?",
+   "sheet": "Export",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1229862195",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\nresult = round(df[df['Budget Type'] == 'Actuals']['Property Tax Revenues'].mean())",
+   "qid": "nr_data_houstontx_gov_property_tax#2",
+   "pass1": true,
+   "result": 1229862195,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of years with tax rate over 0.55 per 100",
+   "sheet": "Export",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\nresult = int((df['Tax /100$'] > 0.55).sum())",
+   "qid": "nr_data_houstontx_gov_property_tax#3",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What were the combined property tax revenues for the fiscal years from 2021 through 2023?",
+   "sheet": "Export",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3794233397",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\nresult = int(df[df['Fiscal Year'].isin([2021, 2022, 2023])]['Property Tax Revenues'].sum())",
+   "qid": "nr_data_houstontx_gov_property_tax#4",
+   "pass1": true,
+   "result": 3794233397,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which fiscal year was the city's tax rate per $100 at its highest?",
+   "sheet": "Export",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2019",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\nmax_row = df.loc[df['Tax /100$'].idxmax()]\nresult = str(int(max_row['Fiscal Year']))",
+   "qid": "nr_data_houstontx_gov_property_tax#5",
+   "pass1": true,
+   "result": "2019",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did houston population grow from 2021 to 2022?",
+   "sheet": "Export",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\npop_2021 = df.loc[df['Fiscal Year'] == 2021, 'Population'].values[0]\npop_2022 = df.loc[df['Fiscal Year'] == 2022, 'Population'].values[0]\nresult = 'yes' if pop_2022 > pop_2021 else 'no'",
+   "qid": "nr_data_houstontx_gov_property_tax#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

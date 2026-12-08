@@ -1,0 +1,54 @@
+{
+ "file": "nr_esd_wa_gov_unemployment_insurance_initial_claims_by.xlsx",
+ "sheets": [
+  {
+   "name": "Definitions",
+   "rows": 3,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Weekly county initial claims",
+   "rows": 1834,
+   "cols": 8,
+   "shown_whole": false
+  },
+  {
+   "name": "2025 Archive",
+   "rows": 2146,
+   "cols": 8,
+   "shown_whole": false
+  },
+  {
+   "name": "2024 Archive",
+   "rows": 2029,
+   "cols": 8,
+   "shown_whole": false
+  },
+  {
+   "name": "2023 Archive",
+   "rows": 2029,
+   "cols": 8,
+   "shown_whole": false
+  },
+  {
+   "name": "2022 Archive",
+   "rows": 2107,
+   "cols": 8,
+   "shown_whole": false
+  },
+  {
+   "name": "2021 Archive",
+   "rows": 2029,
+   "cols": 8,
+   "shown_whole": false
+  },
+  {
+   "name": "2020 Archive",
+   "rows": 40,
+   "cols": 8,
+   "shown_whole": true
+  }
+ ],
+ "chars": 58347
+}

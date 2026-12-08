@@ -1,0 +1,12 @@
+{
+ "file": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx",
+ "sheets": [
+  {
+   "name": "EXPIRECOUNTY",
+   "rows": 2440,
+   "cols": 15,
+   "shown_whole": false
+  }
+ ],
+ "chars": 11688
+}

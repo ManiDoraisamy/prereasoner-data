@@ -1,0 +1,94 @@
+FILE nr_data_vermont_gov_executed_contracts_for_service.csv (CSV). pandas.read_csv gives 6614 data rows x 15 columns.
+Columns and pandas dtypes: BU Name (str); BU (int64); Origin (str); Contract (str); Vendor (int64); Vendor Name (str); Start Date (str); Exp Date (str); Max Amount (float64); Amt Expended (float64); Remaining (float64); Description (str); Contract 1 (str); Process (str); Type (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=BU Name | B=BU | C=Origin | D=Contract | E=Vendor | F=Vendor Name | G=Start Date | H=Exp Date | I=Max Amount | J=Amt Expended | K=Remaining | L=Description | M=Contract 1 | N=Process | O=Type
+r2: A=Financial Regulation | B=2210 | C=C20 | D=40469 | E=42844 | F=42844 | G=11/01/2021 | H=10/31/2023 | L=Zero Dollar Contract - Podcast collaboration & creation | M=40469 | N=SOL | O=ZER
+r3: A=Financial Regulation | B=2210 | C=BIS | D=40719 | E=170723 | F=170723 | G=10/01/2021 | H=09/30/2022 | I=39180 | J=13060 | K=26120 | L=Document Manage & Imaging | M=40719 | N=STD | O=OTH
+r4: A=BGS Fee for Space | B=1168 | C=B68 | D=40757 | E=354854 | F=354854 | G=09/01/2021 | H=12/01/2023 | I=54900 | J=12000 | K=42900 | L=Contractor shall  provide Steam Water Treatment Services at the Central Heat Plant in Mont... | M=40757 | N=QBS | O=OTH
+r5: A=Green Mountain Care Board | B=3330 | C=GMC | D=40980 | E=385483 | F=385483 | G=02/18/2022 | H=02/17/2024 | I=128200 | J=62000 | K=66200 | L=Performance Management System | M=40980 | N=STD | O=OTH
+r6: A=Children and Families | B=3440 | C=DCF | D=41277 | E=42844 | F=42844 | G=07/01/2021 | H=06/30/2023 | I=5478675 | J=1662131.75 | K=3816543.25 | L=Child welfare education and training | M=41277 | N=QBS | O=OTH
+r7: A=Environmental Conservation | B=6140 | C=DEC | D=41300 | E=396094 | F=396094 | G=11/01/2021 | H=03/30/2022 | I=5500 | J=4400 | K=1100 | L=66.481Groundwatersampling | M=41300 | N=STD | O=OTH
+r8: A=Children and Families | B=3440 | C=DCF | D=41343 | E=355528 | F=355528 | G=10/01/2021 | H=09/30/2022 | L=Survey of Snap and Work | M=41343 | N=SOL | O=DTA
+r9: A=Children and Families | B=3440 | C=DCF | D=41475 | E=7713 | F=7713 | G=07/01/2021 | H=06/30/2023 | I=61800 | J=355 | K=61445 | L=Rental Subsidy Housing Inspection Serrvices | M=41475 | N=STD | O=OTH
+r10: A=Children and Families | B=3440 | C=DCF | D=41497 | E=2128 | F=2128 | G=07/01/2021 | H=06/30/2023 | I=3178244.8 | K=3178244.8 | L=In State Residential | M=41497 | N=QBS | O=OTH
+r11: A=Children and Families | B=3440 | C=DCF | D=41498 | E=86 | F=86 | G=07/01/2021 | H=06/30/2023 | I=9600900 | K=9600900 | L=In State Residential | M=41498 | N=QBS | O=OTH
+r12: A=Environmental Conservation | B=6140 | C=DEC | D=41501 | E=42844 | F=42844 | G=11/18/2021 | H=11/18/2023 | I=150000 | K=150000 | L=Archaeology | M=41501 | N=STD | O=OTH
+r13: A=Children and Families | B=3440 | C=DCF | D=41503 | E=86 | F=86 | G=07/01/2021 | H=06/30/2023 | I=7046544 | K=7046544 | L=In State Residential | M=41503 | N=QBS | O=OTH
+r14: A=Children and Families | B=3440 | C=DCF | D=41504 | E=650 | F=650 | G=07/01/2021 | H=06/30/2023 | I=3404136 | K=3404136 | L=In State Residential | M=41504 | N=QBS | O=OTH
+r15: A=Children and Families | B=3440 | C=DCF | D=41505 | E=650 | F=650 | G=07/01/2021 | H=06/30/2023 | I=3925502 | K=3925502 | L=In State Residential Park Street | M=41505 | N=QBS | O=OTH
+r16: A=Children and Families | B=3440 | C=DCF | D=41506 | E=650 | F=650 | G=07/01/2021 | H=06/30/2023 | I=1829000.4 | K=1829000.4 | L=In State Residential - T House | M=41506 | N=QBS | O=OTH
+r17: A=Children and Families | B=3440 | C=DCF | D=41507 | E=622 | F=622 | G=07/01/2021 | H=06/30/2023 | I=831105 | K=831105 | L=In State Resdiential | M=41507 | N=QBS | O=OTH
+r18: A=Children and Families | B=3440 | C=DCF | D=41508 | E=42384 | F=42384 | G=07/01/2021 | H=06/30/2023 | I=1803333.6 | K=1803333.6 | L=In State Residential NFI Allenbrook | M=41508 | N=QBS | O=OTH
+r19: A=Children and Families | B=3440 | C=DCF | D=41509 | E=42384 | F=42384 | G=07/01/2021 | H=06/30/2023 | I=1812845.5 | K=1812845.5 | L=In State Residential | M=41509 | N=QBS | O=OTH
+r20: A=Children and Families | B=3440 | C=DCF | D=41510 | E=7442 | F=7442 | G=07/01/2021 | H=06/30/2023 | I=2240691.2 | K=2240691.2 | L=In State Residential Onion River Crossroads | M=41510 | N=QBS | O=OTH
+r21: A=Children and Families | B=3440 | C=DCF | D=41511 | E=1109 | F=1109 | G=07/01/2021 | H=06/30/2023 | I=8484498 | K=8484498 | L=In State Residential SEALL | M=41511 | N=QBS | O=OTH
+r22: A=Children and Families | B=3440 | C=DCF | D=41513 | E=321854 | F=321854 | G=07/01/2021 | H=06/30/2023 | I=8016677.5 | K=8016677.5 | L=In State Residential Bennington SChool | M=41513 | N=QBS | O=OTH
+r23: A=Children and Families | B=3440 | C=DCF | D=41514 | E=321854 | F=321854 | G=07/01/2021 | H=06/30/2023 | I=3500700 | K=3500700 | L=In State Residential VPI Newbury | M=41514 | N=QBS | O=OTH
+r24: A=Children and Families | B=3440 | C=DCF | D=41515 | E=7315 | F=7315 | G=07/01/2021 | H=06/30/2023 | I=2980969.6 | K=2980969.6 | L=In State Residential Windsor County Youth Services | M=41515 | N=QBS | O=OTH
+r25: A=Children and Families | B=3440 | C=DCF | D=41536 | E=360155 | F=360155 | G=07/01/2021 | H=06/30/2023 | I=24000 | K=24000 | L=Real time closed captioning services | M=41536 | N=STD | O=OTH
+r26: A=Children and Families | B=3440 | C=DCF | D=41537 | E=622 | F=622 | G=07/01/2021 | H=06/30/2023 | I=1841448 | K=1841448 | L=Substance abuse screener and case management services | M=41537 | N=QBS | O=OTH
+r27: A=Disabilities Aging Ind. Living | B=3460 | C=DAI | D=41559 | E=396907 | F=396907 | G=07/01/2021 | H=06/30/2023 | I=80000 | J=28050.03 | K=51949.97 | L=OPG Guardianship Evaluations | M=41559 | N=STD | O=OTH
+r28: A=Disabilities Aging Ind. Living | B=3460 | C=DAI | D=41560 | E=37911 | F=37911 | G=07/01/2021 | H=06/30/2023 | I=80000 | J=4454.36 | K=75545.64 | L=OPG Guardianship Evaluations | M=41560 | N=STD | O=OTH
+r29: A=Disabilities Aging Ind. Living | B=3460 | C=DAI | D=41561 | E=391384 | F=391384 | G=07/01/2021 | H=06/30/2023 | I=80000 | J=60166.51 | K=19833.49 | L=OPG Guardianship Evaluations | M=41561 | N=STD | O=OTH
+r30: A=Disabilities Aging Ind. Living | B=3460 | C=DAI | D=41562 | E=396908 | F=396908 | G=07/01/2021 | H=06/30/2023 | I=80000 | J=65003.09 | K=14996.91 | L=OPG Guardianship Evaluations | M=41562 | N=STD | O=OTH
+r31: A=Disabilities Aging Ind. Living | B=3460 | C=DAI | D=41563 | E=193699 | F=193699 | G=07/01/2021 | H=06/30/2023 | I=80000 | J=42577.04 | K=37422.96 | L=OPG Guardianship Evaluations | M=41563 | N=STD | O=OTH
+r32: A=Disabilities Aging Ind. Living | B=3460 | C=DAI | D=41564 | E=4998 | F=4998 | G=07/01/2021 | H=06/30/2023 | I=26565 | J=3500 | K=23065 | L=Chair the DDSD Ethics Committee and provide support and traiing to DDSD and OPG | M=41564 | N=STD | O=OTH
+r33: A=Tax | B=1140 | C=TAX | D=41580 | E=356306 | F=356306 | G=07/14/2021 | H=07/15/2021 | I=2000 | J=1100 | K=900 | L=LISTER EDUCATION | M=41580 | N=SMP | O=PRO
+r34: A=Tax | B=1140 | C=TAX | D=41583 | E=376167 | F=376167 | G=08/04/2021 | H=08/05/2021 | I=2350 | J=2350 | L=LISTER TRAINING | M=41583 | N=SOL | O=PRO
+r35: A=Children and Families | B=3440 | C=DCF | D=41590 | E=363912 | F=363912 | G=08/01/2021 | H=07/31/2023 | I=943014 | K=943014 | L=Out of State Residential | M=41590 | N=QBS | O=OTH
+... sampled rows:
+r1186: A=Children and Families | B=3440 | C=DCF | D=43255 | E=285523 | F=285523 | G=02/01/2022 | H=01/31/2024 | I=15000 | K=15000 | L=FSD Evaluator Services | M=43255 | N=QBS | O=PRO
+r1462: A=Libraries | B=1130 | C=LIB | D=43600 | E=404195 | F=404195 | G=04/05/2022 | H=05/05/2023 | I=2000 | J=2000 | L=Teen Lit Mob presenter | M=43600 | N=SOL | O=OTH
+r1466: A=Fish & Wildlife | B=6120 | C=FWL | D=43604 | E=3653 | F=3653 | G=04/15/2022 | H=04/14/2024 | I=15000 | J=3237.5 | K=11762.5 | L=Installation, removal, and maintenance of docks in the Northeast Kingdom | M=43604 | N=SMP | O=OTH
+r1510: A=Disabilities Aging Ind. Living | B=3460 | C=DAI | D=43660 | E=384799 | F=384799 | G=04/01/2022 | H=04/30/2022 | I=276110 | K=276110 | L=Provide open ICU beds available for COVID related hospital overflow | M=43660 | N=SOL | O=OTH
+r1861: A=BGS Property Management | B=1167 | C=B68 | D=44573 | E=372670 | F=372670 | I=51745 | J=27546.48 | K=24198.52 | L=Contractor shall provide Janitorial Services at DCF/DDS (Suite 6) 93 Pilgrim Park in Water... | M=44573 | N=STD | O=OTH
+r1909: A=BGS Capital Projects | B=1181 | C=B81 | D=44958 | E=360 | F=360 | I=14400 | J=8640 | K=5760 | L=Service | M=44958 | N=STD | O=PRO
+r2486: A=Defender General's Office | B=2110 | C=DG | D=44078 | E=38429 | F=38429 | I=24480 | J=8000 | K=16480 | L=MONTHLY PAYMENT FOR ASSIGNED COUNSEL SERVICES IN FRANKLIN/GI COUNTY PER TERMS OF CONTRACT | M=44078 | N=SMP | O=PRO
+r2650: A=Department of Liquor & Lottery | B=2320 | C=DLL | D=45332 | E=97678 | F=97678 | I=275000 | K=275000 | L=Sale of spirituous liquors and fortified wines on behalf of the State of Vermont. | M=45332 | N=STD | O=OTH
+r2716: A=Education Agency | B=5100 | C=DOE | D=44200 | E=400570 | F=400570 | I=1500 | K=1500 | L=ROPA/Peer Review Panelist | M=44200 | N=SMP | O=OTH
+r2722: A=Education Agency | B=5100 | C=DOE | D=44208 | E=364897 | F=364897 | I=1500 | J=525 | K=975 | L=ROPA/Peer Review Panelist | M=44208 | N=SMP | O=OTH
+r2918: A=Natural Resources Agency | B=6100 | C=FPR | D=44592 | E=344283 | F=344283 | I=11847.38 | J=11847.38 | L=Sign Fabrication for the Camp Smith Universally Accessible Trail, Waterbury, VT. | M=44592 | N=SMP | O=OTH
+r3092: A=Vermont Department of Health | B=3420 | C=HEA | D=44291 | E=7425 | F=7425 | I=60000 | J=43232.41 | K=16767.59 | L=WIC Breastfeeding Supplies and Support | M=44291 | N=SMP | O=OTH
+r3318: A=Military | B=2150 | C=MIL | D=47132 | E=417727 | F=417727 | I=1000 | K=1000 | L=Enlistment to Vermont National Guard Garrison Dubois | M=47132 | N=SOL | O=OTH
+r3333: A=Vermont Health Access | B=3410 | C=OVA | D=44971 | E=388071 | F=388071 | I=2520 | J=2520 | L=VHC Marketing Contract | M=44971 | N=SMP | O=MKT
+r3704: A=Children and Families | B=3440 | C=DCF | D=41377 | E=43410 | F=Mary Johnson Children's Center | G=04/01/2021 | H=06/30/2022 | I=522430.7 | J=0 | K=0 | L=STARS Administration | M=41377 | N=STD | O=OTH
+r3896: A=Agency of Digital Services | B=1105 | C=CP | D=41233 | E=12515 | F=Relational Semantics Inc | G=02/01/2021 | H=01/31/2023 | I=150000 | J=2080 | K=102160 | L=RETAINER SERVICES | M=41233 | N=STD | O=ITE
+r4390: A=BGS Capital Projects | B=1181 | C=B54 | D=40500 | E=387495 | F=Hungerford Paving | G=09/15/2020 | H=11/30/2021 | I=40000 | J=40000 | K=0 | L=Subject Matter. The subject matter of this contract is generally on the subject of constru... | M=40500 | N=STD | O=CON
+r4404: A=BGS Capital Projects | B=1181 | C=B54 | D=40658 | E=1566 | F=E.F. Wall & Associates, Inc. | G=09/14/2020 | H=12/31/2021 | I=288931.5 | J=288931.5 | K=0 | L=The subject matter of this contract is generally on the subject of construction services. ... | M=40658 | N=STD | O=CON
+r4503: A=Public Service Department | B=2240 | C=PSD | D=40540 | E=7107 | F=Champlain Valley OEO | G=08/13/2020 | H=12/20/2020 | I=67500 | J=14443.1 | K=53056.9 | L=Federal Funds CRS COVID-19 Relief | M=40540 | N=SOL | O=PRO
+r4620: A=Education Agency | B=5100 | C=DOE | D=40397 | E=386295 | F=Clark,Bill | G=07/20/2020 | H=06/30/2021 | I=1500 | J=250 | K=1250 | L=ROPA/PEER REVIEW PANELIST | M=40397 | N=SMP | O=PRO
+r4675: A=Human Services Agency | B=3400 | C=DAI | D=40858 | E=1550 | F=Green Mountain Support Services | G=07/01/2020 | H=06/30/2021 | I=7599933 | J=0 | K=7599933 | L=DAIL Master Agreement | M=40858 | N=QBS | O=PRO
+r4897: A=Forests, Parks & Recreation | B=6130 | C=FPR | D=40088 | E=1655 | F=Civil Air Patrol | G=07/01/2020 | H=06/30/2021 | I=9000 | J=287.92 | K=8712.08 | L=AERIAL SURVEY AND FIRE DETECTION | M=40088 | N=SOL | O=OTH
+r5316: A=Children and Families | B=3440 | C=DCF | D=37792 | E=1053 | F=Easter Seals New Hampshire | G=04/01/2019 | H=03/31/2021 | I=60000 | J=0 | K=60000 | L=Case Plan Review Facilitator | M=37792 | N=SMP | O=PRO
+r5452: A=Public Safety | B=2140 | C=DPS | D=37725 | E=359016 | F=GRM Information Management Services | G=02/01/2019 | H=01/31/2024 | I=597120 | J=40205 | K=556915 | L=Vermont Marijuana Registry¿s fully managed, hosted, licensing, auditing and document manag... | M=37725 | N=STD | O=ITE
+r5770: A=Public Safety | B=2140 | C=DPS | D=37125 | E=356747 | F=ANSl ASQ National Accreditation Board, L | G=11/01/2018 | H=10/31/2022 | I=43202 | J=23238 | K=19964 | L=lab Accreditation | M=37125 | N=SMP | O=OTH
+r5916: A=Children and Families | B=3440 | C=DCF | D=36743 | E=336347 | F=Abramson,Leslie S. | G=10/01/2018 | H=09/30/2020 | I=346528 | J=59437 | K=287091 | L=Medical Consultant | M=36743 | N=QBS | O=PRO
+r5968: A=Military | B=2150 | C=MIL | D=37181 | E=373138 | F=Compass Construction, LLC | G=09/28/2018 | H=08/31/2019 | I=216500 | J=157050.45 | K=59449.55 | L=Construct Newport Cold Storage Building at Newport Armory, Newport, VT | M=37181 | N=STD | O=CON
+r5994: A=Attorney General's Office | B=2100 | C=AG | D=37136 | E=372908 | F=Donohue,John J. | G=09/17/2018 | H=09/16/2020 | I=15000 | J=5843.75 | K=9156.25 | L=EXPERT CONSULTATION IN CIVIL DIVISION CASES | M=37136 | N=SOL | O=PRO
+r6005: A=BGS Information Centers | B=1152 | C=CP | D=37057 | E=7296 | F=Ski Door Inc | G=09/15/2018 | H=09/14/2019 | I=10000 | J=3474 | K=6526 | L=Retainer - Overhead Door Services | M=37057 | N=STD | O=OTH
+r6015: A=BGS Capital Projects | B=1181 | C=CP | D=37093 | E=372726 | F=Coast & Harbor Associates, Inc. | G=09/15/2018 | H=09/14/2020 | I=300000 | J=0 | K=300000 | L=Retainer - Project Management Services | M=37093 | N=STD | O=OTH
+... last rows:
+r6608: A=Fish & Wildlife | B=6120 | C=FWL | D=36545 | E=357013 | F=Weyerhaeuser NR Company | G=07/01/2018 | H=06/30/2027 | I=750000 | J=0 | K=750000 | L=Implementation of road closing and maintenance | M=36545 | N=SOL | O=CON
+r6609: A=Fish & Wildlife | B=6120 | C=FWL | D=36720 | E=1762 | F=Tom's Marine Service Inc | G=07/01/2018 | H=12/31/2018 | I=8001.24 | J=8001.24 | K=0 | L=BOAT MOTOR REPAIR | M=36720 | N=SOL | O=OTH
+r6610: A=Forests, Parks & Recreation | B=6130 | C=FPR | D=35941 | E=289077 | F=Graves Builders | G=07/01/2018 | H=05/01/2020 | I=473700 | J=329730.3 | K=143969.7 | L=Contractor shall provide design building construction services for full rehabilitation of ... | M=35941 | N=STD | O=CON
+r6611: A=Forests, Parks & Recreation | B=6130 | C=FPR | D=36063 | E=1655 | F=Civil Air Patrol | G=07/01/2018 | H=06/30/2019 | I=9999 | J=4425.71 | K=5573.29 | L=Vermont Forest Health Aerial Detection Survey and Willdland Fire Detection Flights | M=36063 | N=SOL | O=OTH
+r6612: A=Forests, Parks & Recreation | B=6130 | C=FPR | D=36494 | E=357357 | F=Vermont Woodshed | G=07/01/2018 | H=06/30/2019 | I=7500 | J=2250 | K=5250 | L=Firewood for resale at Region 3 State Parks | M=36494 | N=STD | O=OTH
+r6613: A=Forests, Parks & Recreation | B=6130 | C=FPR | D=36516 | E=6163 | F=Engineering Ventures PC | G=07/01/2018 | H=06/30/2019 | I=24000 | J=23650.81 | K=349.19 | L=Remediation and repair of the main house and gate house at Muckross State Park | M=36516 | N=SMP | O=AEN
+r6614: A=Forests, Parks & Recreation | B=6130 | C=FPR | D=36904 | E=364102 | F=Pettinelli and Associates Inc | G=07/01/2018 | H=09/15/2018 | I=6455.4 | J=6455.4 | K=0 | L=Installation of 4-seat swing set and surfacing at Lake Carmi State Park | M=36904 | N=SMP | O=OTH
+r6615: A=Economic Development | B=7120 | C=DED | D=36374 | E=13978 | F=Regional Economic Models Inc | G=07/01/2018 | H=06/30/2020 | I=29600 | J=20400 | K=9200 | L=Casey Mock; Contractor will provide a Single-Region 70-Sector, Policy Insight Model of Ver... | M=36374 | N=SOL | O=OTH
+... column profiles (data rows below Excel row 1):
+  A [BU Name]: {"non_empty": 6614, "distinct": 105, "top_values": {"Education Agency": 568, "Children and Families": 495, "Defender General's Office": 486, "Military": 453, "Forests, Parks & Recreation": 432, "Disabilities Aging Ind. Living": 372}}
+  B [BU]: {"non_empty": 6614, "numeric": 6614, "min": "1100", "max": "8143", "sum": "22946762", "distinct": 100, "top_values": {"5100": 568, "3440": 495, "2110": 486, "2150": 453, "6130": 432, "3460": 372}}
+  C [Origin]: {"non_empty": 6614, "distinct": 77, "top_values": {"DOE": 568, "DCF": 510, "DG": 486, "MIL": 429, "CPS": 391, "FPR": 377}}
+  D [Contract]: {"non_empty": 6612, "distinct": 6547, "top_values": {"28739.1": 2, "35793": 2, "37936": 2, "37946": 2, "37973": 2, "38000": 2}}
+  E [Vendor]: {"non_empty": 6614, "numeric": 6614, "min": "36", "max": "417728", "sum": "1570735926", "distinct": 3358, "top_values": {"227846": 83, "42844": 55, "650": 38, "312660": 37, "332128": 34, "46073": 30}}
+  F [Vendor Name]: {"non_empty": 6614, "distinct": 4203, "top_values": {"227846": 49, "HMC Advertising LLC": 34, "312660": 31, "University of Vermont": 28, "42844": 27, "HowardCenter Inc": 20}}
+  G [Start Date]: {"non_empty": 4845, "distinct": 737, "top_values": {"07/01/2021": 424, "07/01/2018": 354, "07/01/2020": 270, "10/01/2020": 98, "01/01/2019": 92, "10/01/2021": 87}}
+  H [Exp Date]: {"non_empty": 4838, "distinct": 828, "top_values": {"06/30/2022": 409, "06/30/2019": 348, "06/30/2021": 333, "06/30/2023": 221, "06/30/2020": 139, "12/31/2022": 107}}
+  I [Max Amount]: {"non_empty": 6513, "numeric": 6513, "min": "100", "max": "150000000", "sum": "5739825155", "distinct": 2616, "top_values": {"1500": 371, "50000": 325, "100000": 239, "15000": 185, "10000": 159, "150000": 134}}
+  J [Amt Expended]: {"non_empty": 5485, "numeric": 5485, "min": "0", "max": "51579798.78", "sum": "640815460.5", "distinct": 3173, "top_values": {"0": 1152, "1000": 82, "500": 59, "250": 58, "375": 48, "125": 33}}
+  K [Remaining]: {"non_empty": 6164, "numeric": 6164, "min": "-775", "max": "126372599.2", "sum": "5042746253", "distinct": 3721, "top_values": {"0": 394, "50000": 199, "100000": 101, "1500": 81, "15000": 79, "10000": 65}}
+  L [Description]: {"non_empty": 6611, "distinct": 4079, "top_values": {"ROPA/PEER REVIEW PANELIST": 225, "IT RETAINER SERVICES": 105, "ROPA/Peer Review Panelist": 82, "Agreement for the sales of spirituous liquors and fortified wines on behalf of the State o...": 76, "EAP Affiliate": 49, "DAIL Master Agreement": 45}}
+  M [Contract 1]: {"non_empty": 6612, "distinct": 6547, "top_values": {"28739": 2, "35793": 2, "37936": 2, "37946": 2, "37973": 2, "38000": 2}}
+  N [Process]: {"non_empty": 6605, "distinct": 5, "value_counts": {"STD": 2657, "SMP": 2205, "SOL": 945, "QBS": 763, "STT": 35}}
+  O [Type]: {"non_empty": 6605, "distinct": 13, "value_counts": {"OTH": 3294, "PRO": 2011, "CON": 488, "ITE": 433, "MKT": 170, "AEN": 88, "COM": 52, "FIN": 23, "ZER": 20, "GRT": 14, "DTA": 6, "RET": 5, "PVT": 1}}

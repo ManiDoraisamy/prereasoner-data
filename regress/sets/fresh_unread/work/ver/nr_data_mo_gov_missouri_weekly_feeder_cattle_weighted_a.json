@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a",
+ "answers": [
+  {
+   "id": "nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a#1",
+   "answer": "101.19",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a.csv')\ndf['Date'] = pd.to_datetime(df['Date'])\nfiltered = df[(df['Date'].dt.year == 2003) & (df['Date'].dt.month == 7)]\nresult = float(filtered['500-600# Steer'].mean())"
+  },
+  {
+   "id": "nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a#2",
+   "answer": "26",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a.csv')\ndf['Date'] = pd.to_datetime(df['Date'])\nfiltered = df[(df['Date'].dt.year == 2014) & (df['500-600# Steer'] > 250)]\nresult = len(filtered)"
+  },
+  {
+   "id": "nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a#3",
+   "answer": "342.16",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a.csv')\ndf['Date'] = pd.to_datetime(df['Date'])\nfiltered = df[(df['Date'].dt.year == 2003) & (df['Date'].dt.month == 6)]\nresult = float(filtered['700-800# Steer'].sum())"
+  },
+  {
+   "id": "nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a#4",
+   "answer": "87.12",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a.csv')\ndf['Date'] = pd.to_datetime(df['Date'])\nfiltered = df[(df['Date'].dt.year == 2003) & (df['Date'].dt.month == 7)]\nresult = float(filtered['700-800# Heifer'].mean())"
+  },
+  {
+   "id": "nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a#5",
+   "answer": "2014-12-05",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a.csv')\ndf['Date'] = pd.to_datetime(df['Date'])\nmax_row = df.loc[df['500-600# Steer'].idxmax()]\nresult = max_row['Date'].strftime('%Y-%m-%d')"
+  },
+  {
+   "id": "nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a.csv')\nresult = 'yes' if (df['500-600# Steer'] > 280).any() else 'no'"
+  }
+ ]
+}

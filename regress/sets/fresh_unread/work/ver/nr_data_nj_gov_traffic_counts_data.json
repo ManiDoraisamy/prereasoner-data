@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_nj_gov_traffic_counts_data",
+ "answers": [
+  {
+   "id": "nr_data_nj_gov_traffic_counts_data#1",
+   "answer": "2193",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_traffic_counts_data.csv')\nresult = int((df['County'] == 'Atlantic').sum())"
+  },
+  {
+   "id": "nr_data_nj_gov_traffic_counts_data#2",
+   "answer": "180",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_traffic_counts_data.csv')\nresult = int(df['Year'].astype(str).str.contains('2022').sum())"
+  },
+  {
+   "id": "nr_data_nj_gov_traffic_counts_data#3",
+   "answer": "332985087",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_traffic_counts_data.csv')\nresult = int(df['Annual Average Daily Traffic'].sum())"
+  },
+  {
+   "id": "nr_data_nj_gov_traffic_counts_data#4",
+   "answer": "11039.52",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_traffic_counts_data.csv')\nresult = round(float(df['Annual Average Daily Traffic'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_nj_gov_traffic_counts_data#5",
+   "answer": "Atlantic",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_traffic_counts_data.csv')\nresult = df['County'].value_counts().idxmax()"
+  },
+  {
+   "id": "nr_data_nj_gov_traffic_counts_data#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_traffic_counts_data.csv')\ncamden = (df['County'] == 'Camden').sum()\nbergen = (df['County'] == 'Bergen').sum()\nresult = 'yes' if camden > bergen else 'no'"
+  }
+ ]
+}

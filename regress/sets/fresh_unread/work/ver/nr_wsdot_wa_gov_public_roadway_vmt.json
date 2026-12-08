@@ -1,0 +1,35 @@
+{
+ "id": "nr_wsdot_wa_gov_public_roadway_vmt",
+ "answers": [
+  {
+   "id": "nr_wsdot_wa_gov_public_roadway_vmt#1",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2023', header=None)\ntotal_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Total'].index[0]\ndata = df.iloc[7:total_idx].copy()\nlane_miles = pd.to_numeric(data.iloc[:, 3], errors='coerce')\nresult = int((lane_miles > 30000).sum())"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_public_roadway_vmt#2",
+   "answer": "72488.071",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2023', header=None)\ntotal_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Total'].index[0]\ndata = df.iloc[7:total_idx].copy()\ncenterline = pd.to_numeric(data.iloc[:, 1], errors='coerce')\nresult = float(centerline[centerline > 10000].sum())"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_public_roadway_vmt#3",
+   "answer": "48934.686",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2022', header=None)\ntotal_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Total'].index[0]\ndata = df.iloc[7:total_idx].copy()\nlane_miles = pd.to_numeric(data.iloc[:, 3], errors='coerce')\nresult = float(lane_miles[lane_miles > 30000].mean())"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_public_roadway_vmt#4",
+   "answer": "72374.243",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2021', header=None)\ntotal_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Total'].index[0]\ndata = df.iloc[7:total_idx].copy()\ncenterline = pd.to_numeric(data.iloc[:, 1], errors='coerce')\nresult = float(centerline[centerline > 15000].sum())"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_public_roadway_vmt#5",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2023', header=None)\ninterstate_row = df[df.iloc[:, 0].astype(str).str.contains('Interstate', na=False)]\npercent_vmt = float(interstate_row.iloc[0, 7])\nresult = 'yes' if percent_vmt > 0.3 else 'no'"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_public_roadway_vmt#6",
+   "answer": "County",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2023', header=None)\ncity_row = df[df.iloc[:, 0].astype(str).str.strip() == 'City']\ncounty_row = df[df.iloc[:, 0].astype(str).str.strip() == 'County']\ncity_val = float(city_row.iloc[0, 3])\ncounty_val = float(county_row.iloc[0, 3])\nresult = str(county_row.iloc[0, 0]).strip() if county_val > city_val else str(city_row.iloc[0, 0]).strip()"
+  }
+ ]
+}

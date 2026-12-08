@@ -1,0 +1,25 @@
+{
+ "id": "nr_education_alaska_g_fy_2028_capital_improvement_project_init",
+ "answers": [
+  {
+   "id": "nr_education_alaska_g_fy_2028_capital_improvement_project_init#1",
+   "answer": "292736246",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx', sheet_name='Construction List', header=None)\n# Header is at row index 1 (Excel row 2)\nheader = df.iloc[1].tolist()\ndata = df.iloc[2:-1].copy() # exclude header and Totals row\ndata.columns = header\n\n# District column: 'School District', Recommended: 'DEED Recommended Amount'\ndistrict_col = [c for c in data.columns if 'School District' in str(c)][0]\nrec_col = [c for c in data.columns if 'Recommended' in str(c)][0]\n\nlk_data = data[data[district_col].astype(str).str.strip() == 'Lower Kuskokwim']\nresult = int(lk_data[rec_col].astype(float).sum())"
+  },
+  {
+   "id": "nr_education_alaska_g_fy_2028_capital_improvement_project_init#4",
+   "answer": "7402722",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx', sheet_name='Maintenance List', header=None)\nheader = df.iloc[1].tolist()\ndata = df.iloc[2:-1].copy()\ndata.columns = header\n\ndistrict_col = [c for c in data.columns if 'School District' in str(c)][0]\nshare_col = [c for c in data.columns if 'Participating' in str(c)][0]\n\nkenai_data = data[data[district_col].astype(str).str.strip().str.lower() == 'kenai peninsula borough']\nresult = int(kenai_data[share_col].astype(float).sum())"
+  },
+  {
+   "id": "nr_education_alaska_g_fy_2028_capital_improvement_project_init#5",
+   "answer": "[\"Stebbins K-12 School Replacement\", \"Deering K-12 School Replacement\", \"Nelson Island K-12 School Replacement, Toksook Bay\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx', sheet_name='Construction List Points', header=None)\nheader = df.iloc[1].tolist()\ndata = df.iloc[2:].copy()\ndata.columns = header\n\nname_col = [c for c in data.columns if 'Project Name' in str(c)][0]\npoints_col = [c for c in data.columns if 'Total Points' in str(c)][0]\n\ndata[points_col] = pd.to_numeric(data[points_col], errors='coerce')\ntop3 = data.sort_values(by=points_col, ascending=False).head(3)\nresult = top3[name_col].astype(str).str.strip().tolist()"
+  },
+  {
+   "id": "nr_education_alaska_g_fy_2028_capital_improvement_project_init#6",
+   "answer": "Lower Kuskokwim",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx', sheet_name='Maintenance List', header=None)\nheader = df.iloc[1].tolist()\ndata = df.iloc[2:-1].copy()\ndata.columns = header\n\ndistrict_col = [c for c in data.columns if 'School District' in str(c)][0]\nreq_col = [c for c in data.columns if 'Amount Requested' in str(c)][0]\n\ndata[req_col] = pd.to_numeric(data[req_col], errors='coerce')\ngrouped = data.groupby(data[district_col].astype(str).str.strip())[req_col].sum()\n\nlk_amt = grouped.get('Lower Kuskokwim', 0)\nanc_amt = grouped.get('Anchorage', 0)\n\nresult = 'Lower Kuskokwim' if lk_amt > anc_amt else 'Anchorage'"
+  }
+ ]
+}

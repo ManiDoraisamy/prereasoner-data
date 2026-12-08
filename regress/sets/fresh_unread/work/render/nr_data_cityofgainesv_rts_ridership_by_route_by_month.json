@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 6501,
+   "cols": 7,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 9164
+}

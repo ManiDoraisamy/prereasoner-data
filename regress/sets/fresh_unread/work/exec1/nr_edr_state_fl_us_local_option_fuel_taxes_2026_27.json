@@ -1,0 +1,94 @@
+{
+ "id": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27",
+ "file": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx",
+ "questions": [
+  {
+   "question": "What is the projected 2026-27 distribution under the 1 to 6 Cents fuel tax for the city of Orlando?",
+   "sheet": "LOFT LFY 2026-27",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9940897.313",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx', sheet_name='LOFT LFY 2026-27', header=None)\nrow = df[df[0] == 'Orlando']\nresult = float(row[4].values[0])",
+   "qid": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27#1",
+   "pass1": true,
+   "result": 9940897.312802803,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total 1-6 cents gas tax distribution for all municipalities within orange county",
+   "sheet": "LOFT LFY 2026-27",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16938604.13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx', sheet_name='LOFT LFY 2026-27', header=None)\n# Orange county starts at row 338 (index 337) and ends at row 352 (index 351)\nstart_idx = df[df[0] == 'ORANGE BOCC'].index[0]\nend_idx = df.loc[start_idx:].query('`0` == \"Countywide Total\"').index[0]\n# Municipalities are between start_idx + 1 and end_idx\nmuni_df = df.iloc[start_idx + 1:end_idx]\nresult = round(float(muni_df[4].sum()), 2)",
+   "qid": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27#2",
+   "pass1": true,
+   "result": 16938604.13,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across the municipalities in Alachua County, what is the average estimated distribution under the 1 to 5 Cents fuel tax for FY 2026-27?",
+   "sheet": "LOFT LFY 2026-27",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "320080.68464444445",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx', sheet_name='LOFT LFY 2026-27', header=None)\nstart_idx = df[df[0] == 'ALACHUA BOCC'].index[0]\nend_idx = df.loc[start_idx:].query('`0` == \"Countywide Total\"').index[0]\nmuni_df = df.iloc[start_idx + 1:end_idx]\nresult = float(muni_df[8].mean())",
+   "qid": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27#3",
+   "pass1": true,
+   "result": 320080.684678704,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "count of cities in broward receiving over 500k from the 1 to 6 cents fuel tax",
+   "sheet": "LOFT LFY 2026-27",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx', sheet_name='LOFT LFY 2026-27', header=None)\nstart_idx = df[df[0] == 'BROWARD BOCC'].index[0]\nend_idx = df.loc[start_idx:].query('`0` == \"Countywide Total\"').index[0]\nmuni_df = df.iloc[start_idx + 1:end_idx]\nresult = int((muni_df[4] > 500000).sum())",
+   "qid": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27#4",
+   "pass1": false,
+   "result": 15,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "total 1 to 5 cents distribution for municipalities in polk county",
+   "sheet": "LOFT LFY 2026-27",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5442850.94",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx', sheet_name='LOFT LFY 2026-27', header=None)\nstart_idx = df[df[0] == 'POLK BOCC'].index[0]\nend_idx = df.loc[start_idx:].query('`0` == \"Countywide Total\"').index[0]\nmuni_df = df.iloc[start_idx + 1:end_idx]\nresult = round(float(muni_df[8].sum()), 2)",
+   "qid": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27#5",
+   "pass1": true,
+   "result": 5442850.94,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three municipalities in Palm Beach County have the largest estimated distributions from the 1 to 6 Cents fuel tax for FY 2026-27?",
+   "sheet": "LOFT LFY 2026-27",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"West Palm Beach\", \"Boca Raton\", \"Wellington\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx', sheet_name='LOFT LFY 2026-27', header=None)\nstart_idx = df[df[0] == 'PALM BEACH BOCC'].index[0]\nend_idx = df.loc[start_idx:].query('`0` == \"Countywide Total\"').index[0]\nmuni_df = df.iloc[start_idx + 1:end_idx].copy()\nmuni_df[4] = pd.to_numeric(muni_df[4])\ntop3 = muni_df.sort_values(by=4, ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27#6",
+   "pass1": true,
+   "result": [
+    "West Palm Beach",
+    "Boca Raton",
+    "Wellington"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

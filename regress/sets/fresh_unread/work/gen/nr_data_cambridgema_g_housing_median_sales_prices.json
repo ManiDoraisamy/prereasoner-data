@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_cambridgema_g_housing_median_sales_prices",
+ "file": "nr_data_cambridgema_g_housing_median_sales_prices.csv",
+ "questions": [
+  {
+   "question": "years where single-family median sales price reached at least $1.5M",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nresult = int((df['Single Family - Median Sales Price'] >= 1500000).sum())",
+   "qid": "nr_data_cambridgema_g_housing_median_sales_prices#1"
+  },
+  {
+   "question": "What was the average median sales price for condominiums across the five-year period from 2020 through 2024?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "854600",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nsubset = df[(df['Calendar Year'] >= 2020) & (df['Calendar Year'] <= 2024)]\nresult = float(subset['Condominium - Median Sales Price'].mean())",
+   "qid": "nr_data_cambridgema_g_housing_median_sales_prices#2"
+  },
+  {
+   "question": "total recorded sales across all residential categories and years",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "673",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nsales_cols = [\n    'Single Family - Number of Sales',\n    'Two Family - Number of Sales',\n    'Three Family - Number of Sales',\n    'Condominium - Number of Sales'\n]\nresult = int(df[sales_cols].sum().sum())",
+   "qid": "nr_data_cambridgema_g_housing_median_sales_prices#3"
+  },
+  {
+   "question": "What was the average median sales price for two-family properties from 2010 through 2014?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "801625",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nsubset = df[(df['Calendar Year'] >= 2010) & (df['Calendar Year'] <= 2014)]\nresult = float(subset['Two Family - Median Sales Price'].mean())",
+   "qid": "nr_data_cambridgema_g_housing_median_sales_prices#4"
+  },
+  {
+   "question": "In which year did the median sales price for three-family homes first surpass $2,000,000?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2022",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nmatch = df[df['Three Family - Median Sales Price'] > 2000000]\nresult = str(match['Calendar Year'].iloc[0])",
+   "qid": "nr_data_cambridgema_g_housing_median_sales_prices#5"
+  },
+  {
+   "question": "did condominium median sales price ever exceed $1,000,000",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nresult = 'yes' if (df['Condominium - Median Sales Price'] > 1000000).any() else 'no'",
+   "qid": "nr_data_cambridgema_g_housing_median_sales_prices#6"
+  }
+ ]
+}

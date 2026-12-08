@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_houstontx_gov_property_tax",
+ "answers": [
+  {
+   "id": "nr_data_houstontx_gov_property_tax#1",
+   "answer": "7379173170",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\nactuals_df = df[df['Budget Type'].astype(str).str.strip().str.lower() == 'actuals']\nresult = int(actuals_df['Property Tax Revenues'].sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_property_tax#2",
+   "answer": "1229862195",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\nactuals_df = df[df['Budget Type'].astype(str).str.strip().str.lower() == 'actuals']\nresult = float(actuals_df['Property Tax Revenues'].mean())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_property_tax#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\nresult = int((df['Tax /100$'] > 0.55).sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_property_tax#4",
+   "answer": "3794233397",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\nsubset = df[df['Fiscal Year'].isin([2021, 2022, 2023])]\nresult = int(subset['Property Tax Revenues'].sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_property_tax#5",
+   "answer": "2019",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\nmax_row = df.loc[df['Tax /100$'].idxmax()]\nresult = str(int(max_row['Fiscal Year']))"
+  },
+  {
+   "id": "nr_data_houstontx_gov_property_tax#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_property_tax.xlsx', sheet_name='Export')\npop_2021 = df.loc[df['Fiscal Year'] == 2021, 'Population'].values[0]\npop_2022 = df.loc[df['Fiscal Year'] == 2022, 'Population'].values[0]\nresult = 'yes' if pop_2022 > pop_2021 else 'no'"
+  }
+ ]
+}

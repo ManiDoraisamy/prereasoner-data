@@ -1,0 +1,127 @@
+{
+ "id": "nr_tarrantcountytx_go_fy26_raw_format_budget",
+ "file": "nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx",
+ "questions": [
+  {
+   "question": "number of county judge line items in the general fund approved for under $5,000 in fy 2026",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('Commitment Item').any(), axis=1)].index[0]\nh = df.iloc[h_idx]\nfund_c = [c for c in df.columns if 'Fund' in str(h[c])][0]\nctr_c = [c for c in df.columns if 'Funds Ctr' in str(h[c])][0]\nitem_c = [c for c in df.columns if 'Commitment Item' in str(h[c])][0]\nappr_c = [c for c in df.columns if '2026' in str(h[c]) and 'Approved' in str(h[c])][0]\n\nsub = df.iloc[h_idx + 1:].copy()\nsub = sub[(sub[fund_c].astype(str).str.strip() == 'General Fund') & \n          (sub[ctr_c].astype(str).str.strip() == 'County Judge') & \n          (sub[item_c].astype(str).str.strip() != 'Result')]\nvals = pd.to_numeric(sub[appr_c], errors='coerce')\nresult = int((vals < 5000).sum())",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#1"
+  },
+  {
+   "question": "total fy 2026 approved budget for county judge lines under $10,000",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "23340",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('Commitment Item').any(), axis=1)].index[0]\nh = df.iloc[h_idx]\nfund_c = [c for c in df.columns if 'Fund' in str(h[c])][0]\nctr_c = [c for c in df.columns if 'Funds Ctr' in str(h[c])][0]\nitem_c = [c for c in df.columns if 'Commitment Item' in str(h[c])][0]\nappr_c = [c for c in df.columns if '2026' in str(h[c]) and 'Approved' in str(h[c])][0]\n\nsub = df.iloc[h_idx + 1:].copy()\nsub = sub[(sub[fund_c].astype(str).str.strip() == 'General Fund') & \n          (sub[ctr_c].astype(str).str.strip() == 'County Judge') & \n          (sub[item_c].astype(str).str.strip() != 'Result')]\nvals = pd.to_numeric(sub[appr_c], errors='coerce')\nresult = int(vals[vals < 10000].sum())",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#2"
+  },
+  {
+   "question": "For the County Judge department within the General Fund, what is the average 2026 approved budget among expenditure lines that were allocated at least $50,000?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "280749",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('Commitment Item').any(), axis=1)].index[0]\nh = df.iloc[h_idx]\nfund_c = [c for c in df.columns if 'Fund' in str(h[c])][0]\nctr_c = [c for c in df.columns if 'Funds Ctr' in str(h[c])][0]\nitem_c = [c for c in df.columns if 'Commitment Item' in str(h[c])][0]\nappr_c = [c for c in df.columns if '2026' in str(h[c]) and 'Approved' in str(h[c])][0]\n\nsub = df.iloc[h_idx + 1:].copy()\nsub = sub[(sub[fund_c].astype(str).str.strip() == 'General Fund') & \n          (sub[ctr_c].astype(str).str.strip() == 'County Judge') & \n          (sub[item_c].astype(str).str.strip() != 'Result')]\nvals = pd.to_numeric(sub[appr_c], errors='coerce')\nresult = int(vals[vals >= 50000].mean())",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#3"
+  },
+  {
+   "question": "What is the combined 2026 approved budget for all County Judge expenditure lines in the General Fund that received a reduction compared to their 2025 appropriations?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4650",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('Commitment Item').any(), axis=1)].index[0]\nh = df.iloc[h_idx]\nfund_c = [c for c in df.columns if 'Fund' in str(h[c])][0]\nctr_c = [c for c in df.columns if 'Funds Ctr' in str(h[c])][0]\nitem_c = [c for c in df.columns if 'Commitment Item' in str(h[c])][0]\nappr_c = [c for c in df.columns if '2026' in str(h[c]) and 'Approved' in str(h[c])][0]\ndiff_c = [c for c in df.columns if '2026' in str(h[c]) and '2025' in str(h[c])][0]\n\nsub = df.iloc[h_idx + 1:].copy()\nsub = sub[(sub[fund_c].astype(str).str.strip() == 'General Fund') & \n          (sub[ctr_c].astype(str).str.strip() == 'County Judge') & \n          (sub[item_c].astype(str).str.strip() != 'Result')]\ndiff = pd.to_numeric(sub[diff_c], errors='coerce')\nappr = pd.to_numeric(sub[appr_c], errors='coerce')\nresult = int(appr[diff < 0].sum())",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#4"
+  },
+  {
+   "question": "top 2 county judge commitment items by 2026 approved amount",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Salaries\", \"Retirement\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('Commitment Item').any(), axis=1)].index[0]\nh = df.iloc[h_idx]\nfund_c = [c for c in df.columns if 'Fund' in str(h[c])][0]\nctr_c = [c for c in df.columns if 'Funds Ctr' in str(h[c])][0]\nitem_c = [c for c in df.columns if 'Commitment Item' in str(h[c])][0]\nappr_c = [c for c in df.columns if '2026' in str(h[c]) and 'Approved' in str(h[c])][0]\n\nsub = df.iloc[h_idx + 1:].copy()\nsub = sub[(sub[fund_c].astype(str).str.strip() == 'General Fund') & \n          (sub[ctr_c].astype(str).str.strip() == 'County Judge') & \n          (sub[item_c].astype(str).str.strip() != 'Result')].copy()\nsub['amt'] = pd.to_numeric(sub[appr_c], errors='coerce')\nresult = sub.sort_values(by='amt', ascending=False)[item_c].head(2).tolist()",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#5"
+  },
+  {
+   "question": "Who is named as the person responsible for the County Judge budget center in the General Fund?",
+   "sheet": "Sheet1",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Hon. Timothy O'Hare",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nh_idx = df[df.apply(lambda r: r.astype(str).str.contains('Commitment Item').any(), axis=1)].index[0]\nh = df.iloc[h_idx]\nfund_c = [c for c in df.columns if 'Fund' in str(h[c])][0]\nctr_c = [c for c in df.columns if 'Funds Ctr' in str(h[c])][0]\nresp_c = [c for c in df.columns if 'Pers.Resp' in str(h[c])][0]\n\nsub = df.iloc[h_idx + 1:].copy()\nmatch = sub[(sub[fund_c].astype(str).str.strip() == 'General Fund') & \n            (sub[ctr_c].astype(str).str.strip() == 'County Judge')]\nresult = str(match[resp_c].dropna().iloc[0]).strip()",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#6"
+  },
+  {
+   "question": "county judge line items with a budget increase for fy 2026 compared to 2025",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nheader_row = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].values]\n    if 'Budgeting Funds Ctr.' in row_vals and 'Commitment Item' in row_vals:\n        header_row = i\n        break\n\nheaders = [str(x).strip() if pd.notna(x) else f'col_{j}' for j, x in enumerate(df.iloc[header_row].values)]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nfc_col = [c for c in headers if 'Budgeting Funds Ctr' in c][0]\nci_col = [c for c in headers if 'Commitment Item' in c][0]\ndiff_col = [c for c in headers if 'Budget vs' in c][0]\n\ncj = data[(data[fc_col] == 'County Judge') & (data[ci_col] != 'Result')].copy()\ncj[diff_col] = pd.to_numeric(cj[diff_col], errors='coerce')\nresult = int((cj[diff_col] > 0).sum())",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#7"
+  },
+  {
+   "question": "total fy 2026 budget increase across county judge lines that received an increase",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "23849",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nheader_row = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].values]\n    if 'Budgeting Funds Ctr.' in row_vals and 'Commitment Item' in row_vals:\n        header_row = i\n        break\n\nheaders = [str(x).strip() if pd.notna(x) else f'col_{j}' for j, x in enumerate(df.iloc[header_row].values)]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nfc_col = [c for c in headers if 'Budgeting Funds Ctr' in c][0]\nci_col = [c for c in headers if 'Commitment Item' in c][0]\ndiff_col = [c for c in headers if 'Budget vs' in c][0]\n\ncj = data[(data[fc_col] == 'County Judge') & (data[ci_col] != 'Result')].copy()\ncj[diff_col] = pd.to_numeric(cj[diff_col], errors='coerce')\nresult = int(cj.loc[cj[diff_col] > 0, diff_col].sum())",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#8"
+  },
+  {
+   "question": "Among County Judge expenditure lines where the 2026 approved budget exceeded the department's initial 2026 request, what was the average approved amount?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "351532",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nheader_row = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].values]\n    if 'Budgeting Funds Ctr.' in row_vals and 'Commitment Item' in row_vals:\n        header_row = i\n        break\n\nheaders = [str(x).strip() if pd.notna(x) else f'col_{j}' for j, x in enumerate(df.iloc[header_row].values)]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nfc_col = [c for c in headers if 'Budgeting Funds Ctr' in c][0]\nci_col = [c for c in headers if 'Commitment Item' in c][0]\nreq_col = [c for c in headers if 'Tot Request' in c][0]\napp_col = [c for c in headers if 'Approved' in c and 'Budget vs' not in c][0]\n\ncj = data[(data[fc_col] == 'County Judge') & (data[ci_col] != 'Result')].copy()\ncj[req_col] = pd.to_numeric(cj[req_col], errors='coerce')\ncj[app_col] = pd.to_numeric(cj[app_col], errors='coerce')\n\nfiltered = cj[cj[app_col] > cj[req_col]]\nresult = int(filtered[app_col].mean())",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#9"
+  },
+  {
+   "question": "What was the total 2025 appropriation across all County Judge expenditure lines that had an allocated budget of $10,000 or more?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1146039",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nheader_row = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].values]\n    if 'Budgeting Funds Ctr.' in row_vals and 'Commitment Item' in row_vals:\n        header_row = i\n        break\n\nheaders = [str(x).strip() if pd.notna(x) else f'col_{j}' for j, x in enumerate(df.iloc[header_row].values)]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nfc_col = [c for c in headers if 'Budgeting Funds Ctr' in c][0]\nci_col = [c for c in headers if 'Commitment Item' in c][0]\napprop_col = [c for c in headers if 'Appropriations' in c][0]\n\ncj = data[(data[fc_col] == 'County Judge') & (data[ci_col] != 'Result')].copy()\ncj[approp_col] = pd.to_numeric(cj[approp_col], errors='coerce')\nresult = int(cj.loc[cj[approp_col] >= 10000, approp_col].sum())",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#10"
+  },
+  {
+   "question": "Between Retirement and Employee Group Insurance, which expenditure line had higher actual spending for the County Judge office in fiscal year 2024?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Retirement",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nheader_row = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].values]\n    if 'Budgeting Funds Ctr.' in row_vals and 'Commitment Item' in row_vals:\n        header_row = i\n        break\n\nheaders = [str(x).strip() if pd.notna(x) else f'col_{j}' for j, x in enumerate(df.iloc[header_row].values)]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nfc_col = [c for c in headers if 'Budgeting Funds Ctr' in c][0]\nci_col = [c for c in headers if 'Commitment Item' in c][0]\nact_col = [c for c in headers if '2024' in c and 'Actuals' in c][0]\n\ncj = data[(data[fc_col] == 'County Judge') & (data[ci_col] != 'Result')].copy()\ncj[act_col] = pd.to_numeric(cj[act_col], errors='coerce')\n\nret = cj.loc[cj[ci_col] == 'Retirement', act_col].values[0]\nins = cj.loc[cj[ci_col] == 'Employee Group Ins', act_col].values[0]\nresult = 'Retirement' if ret > ins else 'Employee Group Ins'",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#11"
+  },
+  {
+   "question": "did the county judge 2026 approved budget exceed the requested amount",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nheader_row = None\nfor i in range(len(df)):\n    row_vals = [str(x).strip() for x in df.iloc[i].values]\n    if 'Budgeting Funds Ctr.' in row_vals and 'Commitment Item' in row_vals:\n        header_row = i\n        break\n\nheaders = [str(x).strip() if pd.notna(x) else f'col_{j}' for j, x in enumerate(df.iloc[header_row].values)]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\n\nfc_col = [c for c in headers if 'Budgeting Funds Ctr' in c][0]\nci_col = [c for c in headers if 'Commitment Item' in c][0]\nreq_col = [c for c in headers if 'Tot Request' in c][0]\napp_col = [c for c in headers if 'Approved' in c and 'Budget vs' not in c][0]\n\ncj = data[(data[fc_col] == 'County Judge') & (data[ci_col] != 'Result')].copy()\ncj[req_col] = pd.to_numeric(cj[req_col], errors='coerce')\ncj[app_col] = pd.to_numeric(cj[app_col], errors='coerce')\n\ntot_req = cj[req_col].sum()\ntot_app = cj[app_col].sum()\nresult = 'yes' if tot_app > tot_req else 'no'",
+   "qid": "nr_tarrantcountytx_go_fy26_raw_format_budget#12"
+  }
+ ],
+ "rounds": 2
+}

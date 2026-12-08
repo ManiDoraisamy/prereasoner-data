@@ -1,0 +1,42 @@
+{
+ "file": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx",
+ "sheets": [
+  {
+   "name": "2026P",
+   "rows": 55,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "2025",
+   "rows": 55,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "2026Pvs2025",
+   "rows": 55,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "2026PYTD",
+   "rows": 55,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "2025YTD",
+   "rows": 55,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "2026PYTDvs2025YTD",
+   "rows": 55,
+   "cols": 14,
+   "shown_whole": true
+  }
+ ],
+ "chars": 49255
+}

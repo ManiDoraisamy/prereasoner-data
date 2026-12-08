@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20",
+ "file": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv",
+ "questions": [
+  {
+   "question": "how many revenue line items are in the proposed budget?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1144",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = int((df['Expense or Revenue'] == 'Revenue').sum())",
+   "qid": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#1"
+  },
+  {
+   "question": "total budget value across all entries",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4789402727",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = int(df['Value'].sum())",
+   "qid": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#2"
+  },
+  {
+   "question": "Across all records in the proposed budget, what is the average dollar amount per line item, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "231909.87",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = round(float(df['Value'].mean()), 2)",
+   "qid": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#3"
+  },
+  {
+   "question": "Across all departments listed in the budget, what is the average number of line items per department, rounded to one decimal place?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1032.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = round(float(df.groupby('Department').size().mean()), 1)",
+   "qid": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#4"
+  },
+  {
+   "question": "which department has the most line items in the proposed budget?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Oakland Public Works",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = df['Department'].value_counts().index[0]",
+   "qid": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#5"
+  },
+  {
+   "question": "Which three departments have the highest number of line items in the proposed budget?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Oakland Public Works\", \"Police\", \"Human Services\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = df['Department'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#6"
+  }
+ ]
+}

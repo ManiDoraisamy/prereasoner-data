@@ -1,0 +1,25 @@
+{
+ "id": "nr_data_boston_gov_violence_prevention_intervention_and_rec",
+ "answers": [
+  {
+   "id": "nr_data_boston_gov_violence_prevention_intervention_and_rec#1",
+   "answer": "22",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_violence_prevention_intervention_and_rec.xlsx', sheet_name='Youth Development Fund')\ndf = df[df['Organization'].notna()]\nfunding = pd.to_numeric(df['Funding Amount'], errors='coerce')\nresult = int((funding == 25000).sum())"
+  },
+  {
+   "id": "nr_data_boston_gov_violence_prevention_intervention_and_rec#2",
+   "answer": "55000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_violence_prevention_intervention_and_rec.xlsx', sheet_name='Youth Development Fund')\ndf = df[df['Organization'].notna()]\nfunding = pd.to_numeric(df['Funding Amount'], errors='coerce')\nresult = int(funding[funding <= 10000].sum())"
+  },
+  {
+   "id": "nr_data_boston_gov_violence_prevention_intervention_and_rec#4",
+   "answer": "12500",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_violence_prevention_intervention_and_rec.xlsx', sheet_name='Youth Development Fund')\ndf = df[df['Organization'].notna()]\nfunding = pd.to_numeric(df['Funding Amount'], errors='coerce')\nresult = float(funding[funding < 20000].mean())"
+  },
+  {
+   "id": "nr_data_boston_gov_violence_prevention_intervention_and_rec#5",
+   "answer": "1228000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_violence_prevention_intervention_and_rec.xlsx', sheet_name='VIPNTT Grants')\ndf = df[df['Organization'].notna()]\ndf['Funding Amount'] = pd.to_numeric(df['Funding Amount'], errors='coerce')\norg_totals = df.groupby('Organization')['Funding Amount'].sum()\nresult = int(org_totals[org_totals >= 150000].sum())"
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "id": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d",
+ "file": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx",
+ "questions": [
+  {
+   "question": "total balance across all funds for oklahoma state university",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "48591375.59",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = round(float(df[df['Agency Name'] == 'OKLAHOMA STATE UNIVERSITY']['Balance'].sum()), 2)",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#1"
+  },
+  {
+   "question": "number of funds with a positive balance for osu-experiment station",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = int(((df['Agency Name'] == 'OSU-EXPERIMENT STATION') & (df['Balance'] > 0)).sum())",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#2"
+  },
+  {
+   "question": "What is the average balance across all revolving funds for the Worker's Comp Commission?",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1500873.975",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = float(df[df['Agency Name'] == \"WORKER'S COMP. COMMISSION\"]['Balance'].mean())",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#3"
+  },
+  {
+   "question": "What is the total balance of all revolving funds belonging to the OSU Extension Division?",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "13059566.61",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = round(float(df[df['Agency Name'] == 'OSU-EXTENSION DIVISION']['Balance'].sum()), 2)",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#4"
+  },
+  {
+   "question": "Which agency has the largest number of revolving funds listed in January 2019?",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "CAPITOL IMPROVEMENT AUTHORITY",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = str(df['Agency Name'].value_counts().index[0])",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#5"
+  },
+  {
+   "question": "does the will rogers memorial commission have a fund balance above zero",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nbal = df[df['Agency Name'] == 'WILL ROGERS MEMORIAL COMMISSION']['Balance'].sum()\nresult = 'yes' if bal > 0 else 'no'",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#6"
+  },
+  {
+   "question": "total balance across all funds for osu-experiment station",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7146089.84",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = float(df[df['Agency Name'] == 'OSU-EXPERIMENT STATION']['Balance'].sum())",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#7"
+  },
+  {
+   "question": "average revolving fund balance for oklahoma state university",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3036960.974375",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = float(df[df['Agency Name'] == 'OKLAHOMA STATE UNIVERSITY']['Balance'].mean())",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#8"
+  },
+  {
+   "question": "how many revolving funds have a balance of zero",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "449",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = int((df['Balance'] == 0).sum())",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#9"
+  },
+  {
+   "question": "What was the average balance among the OSU Experiment Station revolving funds that had a positive balance in January 2019?",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1786522.46",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nsub = df[(df['Agency Name'] == 'OSU-EXPERIMENT STATION') & (df['Balance'] > 0)]\nresult = float(sub['Balance'].mean())",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#10"
+  },
+  {
+   "question": "Does the State of Oklahoma have any revolving funds with a negative balance in January 2019?",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = 'yes' if (df['Balance'] < 0).any() else 'no'",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#11"
+  },
+  {
+   "question": "Between the Oklahoma Wheat Commission and the Oklahoma Turnpike Authority, which agency held a larger total revolving fund balance in January 2019?",
+   "sheet": "OCP_885_GL20373013",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "OKLAHOMA TURNPIKE AUTHORITY",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nwheat_bal = df[df['Agency Name'] == 'OKLAHOMA WHEAT COMMISSION']['Balance'].sum()\nturnpike_bal = df[df['Agency Name'] == 'OKLAHOMA TURNPIKE AUTHORITY']['Balance'].sum()\nresult = 'OKLAHOMA TURNPIKE AUTHORITY' if turnpike_bal > wheat_bal else 'OKLAHOMA WHEAT COMMISSION'",
+   "qid": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#12"
+  }
+ ],
+ "rounds": 2
+}

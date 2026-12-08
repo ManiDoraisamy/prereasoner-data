@@ -1,0 +1,87 @@
+FILE nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx (Excel workbook) with 1 sheet(s): ["I765_FY26Q3"]
+
+### Sheet "I765_FY26Q3": 83 rows x 22 columns (Excel rows 1..83, columns A..V)
+(whole sheet shown; Excel row numbers)
+r1: A=Form I-765, Application for Employment Authorization
+r2: A=All Receipts, Approvals, Denials, Pending Grouped by  Eligibility Category and Filing Type
+r3: A=April 1, 2026 - June 30, 2026
+r4: C=Application for EAD-Initial | G=Application for EAD-Renewal | K=Application for EAD-Replacement | O=Application for EAD-Not Requested | S=TOTAL
+r5: A=EAD Eligibility Category | B=EAD  Category Description | C=Receipt1 | D=Approval2 | E=Denial3 | F=Pending4 | G=Receipt1 | H=Approval2 | I=Denial3 | J=Pending4 | K=Receipt1 | L=Approval2 | M=Denial3 | N=Pending4 | O=Receipt1 | P=Approval2 | Q=Denial3 | R=Pending4 | S=Receipt1 | T=Approval2 | U=Denial3 | V=Pending4
+r6: A=Total | C=383980 | D=227699 | E=55340 | F=1410371 | G=178274 | H=132412 | I=10662 | J=663585 | K=10693 | L=5968 | M=1020 | N=36697 | O=0 | P=0 | Q=0 | R=59 | S=572947 | T=366079 | U=67022 | V=2110712
+r7: A=A025 | B=TEMPORARY RESIDENT 245A | C=0 | D=0 | E=2 | F=15 | G=4 | H=2 | I=0 | J=15 | K=0 | L=0 | M=0 | N=1 | O=0 | P=0 | Q=0 | R=0 | S=4 | T=2 | U=2 | V=31
+r8: A=A03 | B=ADMITTED AS REFUGEE SEC. 207 | C=3802 | D=3649 | E=1207 | F=3390 | G=653 | H=24 | I=350 | J=9191 | K=286 | L=0 | M=2 | N=2296 | O=0 | P=0 | Q=0 | R=0 | S=4741 | T=3673 | U=1559 | V=14877
+r9: A=A04 | B=PAROLED AS A REFUGEE | C=1 | D=0 | E=0 | F=7529 | G=2 | H=0 | I=0 | J=78 | K=0 | L=0 | M=0 | N=18 | O=0 | P=0 | Q=0 | R=0 | S=3 | T=0 | U=0 | V=7625
+r10: A=A055 | B=GRANTED ASYLUM SEC. 208 | C=6794 | D=4600 | E=148 | F=27717 | G=445 | H=97 | I=74 | J=10008 | K=122 | L=1 | M=1 | N=764 | O=0 | P=0 | Q=0 | R=0 | S=7361 | T=4698 | U=223 | V=38489
+r11: A=A06 | B=FIANCE K-1 OR K-2 NONIMMIGRANT | C=119 | D=3 | E=1643 | F=774 | G=0 | H=0 | I=10 | J=5 | K=0 | L=0 | M=1 | N=1 | O=0 | P=0 | Q=0 | R=0 | S=119 | T=3 | U=1654 | V=780
+r12: A=A07 | B=N-8 OR N-9 NONIMMIGRANT | C=4 | D=1 | E=0 | F=109 | G=4 | H=3 | I=0 | J=15 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=8 | T=4 | U=0 | V=124
+r13: A=A085 | B=ALIENS FROM PACIFIC ISLANDS | C=20 | D=1 | E=12 | F=153 | G=22 | H=1 | I=1 | J=64 | K=2 | L=0 | M=0 | N=4 | O=0 | P=0 | Q=0 | R=0 | S=44 | T=2 | U=13 | V=221
+r14: A=A09 | B=K3/K4 NONIMMIGRANT | C=34 | D=0 | E=0 | F=1895 | G=2 | H=0 | I=0 | J=131 | K=0 | L=0 | M=0 | N=12 | O=0 | P=0 | Q=0 | R=0 | S=36 | T=0 | U=0 | V=2038
+r15: A=A10 | B=GRANTED WITHHOLDING UNDER 243 OR CAT | C=346 | D=353 | E=64 | F=620 | G=142 | H=430 | I=91 | J=601 | K=24 | L=10 | M=3 | N=60 | O=0 | P=0 | Q=0 | R=0 | S=512 | T=793 | U=158 | V=1281
+r16: A=A11 | B=GRANTED DED/EVD | C=14 | D=46 | E=10 | F=190 | G=16 | H=23 | I=5 | J=197 | K=0 | L=0 | M=0 | N=5 | O=0 | P=0 | Q=0 | R=0 | S=30 | T=69 | U=15 | V=392
+r17: A=A125 | B=GRANTED TPS | C=137 | D=2172 | E=70 | F=53715 | G=533 | H=2390 | I=94 | J=212389 | K=32 | L=2 | M=2 | N=885 | O=0 | P=0 | Q=0 | R=24 | S=702 | T=4564 | U=166 | V=267013
+r18: A=A13 | B=IMMACT 90 FAMILY UNITY | C=1 | D=0 | E=0 | F=14 | G=2 | H=0 | I=1 | J=29 | K=0 | L=0 | M=0 | N=1 | O=0 | P=0 | Q=0 | R=0 | S=3 | T=0 | U=1 | V=44
+r19: A=A14 | B=LIFE ACT FAMILY UNITY | C=1 | D=0 | E=1 | F=41 | G=1 | H=0 | I=0 | J=8 | K=0 | L=0 | M=0 | N=1 | O=0 | P=0 | Q=0 | R=4 | S=2 | T=0 | U=1 | V=54
+r20: A=A15 | B=V NONIMM-SPOUSE OR CHILD OF CERTAIN LPRs | C=1 | D=0 | E=1 | F=51 | G=0 | H=0 | I=0 | J=10 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=1 | T=0 | U=1 | V=61
+r21: A=A165 | B=GRANTED T-1 NONIMMIGRANT STATUS | C=464 | D=7 | E=21 | F=6121 | G=50 | H=4 | I=2 | J=284 | K=17 | L=1 | M=2 | N=57 | O=0 | P=0 | Q=0 | R=0 | S=531 | T=12 | U=25 | V=6462
+r22: A=A175 | B=SPOUSE OF E-1/E-2 NONIMMIGRANT | C=53 | D=78 | E=13 | F=260 | G=92 | H=75 | I=9 | J=429 | K=1 | L=0 | M=0 | N=6 | O=0 | P=0 | Q=0 | R=0 | S=146 | T=153 | U=22 | V=695
+r23: A=A185 | B=SPOUSE OF AN L-1 NONIMMIGRANT | C=55 | D=73 | E=19 | F=442 | G=23 | H=24 | I=7 | J=165 | K=1 | L=0 | M=1 | N=1 | O=0 | P=0 | Q=0 | R=0 | S=79 | T=97 | U=27 | V=608
+r24: A=A195 | B=GRANTED U-1 NONIMMIGRANT STATUS | C=3220 | D=175 | E=244 | F=56009 | G=258 | H=137 | I=18 | J=2390 | K=70 | L=7 | M=4 | N=699 | O=0 | P=0 | Q=0 | R=0 | S=3548 | T=319 | U=266 | V=59098
+r25: A=A205 | B=DERIVATIVE U NONIMMIGRANT STATUS (U-2, U-3, U-4, OR U-5) | C=3617 | D=951 | E=309 | F=66561 | G=303 | H=175 | I=19 | J=3236 | K=50 | L=7 | M=0 | N=540 | O=0 | P=0 | Q=0 | R=0 | S=3970 | T=1133 | U=328 | V=70337
+r26: A=C01 | B=DEPENDENT OF A-1 OR A-2 GOVT OFFICIAL | C=260 | D=211 | E=37 | F=264 | G=165 | H=112 | I=14 | J=125 | K=2 | L=2 | M=2 | N=5 | O=0 | P=0 | Q=0 | R=0 | S=427 | T=325 | U=53 | V=394
+r27: A=C02 | B=E-1 DEPENDENT OF TECRO | C=4 | D=0 | E=1 | F=71 | G=0 | H=0 | I=0 | J=14 | K=0 | L=0 | M=0 | N=4 | O=0 | P=0 | Q=0 | R=0 | S=4 | T=0 | U=1 | V=89
+r28: A=C031 | B=STUDENT VALID FOR PRACTICAL TRAINING | C=0 | D=0 | E=0 | F=22 | G=0 | H=0 | I=0 | J=5 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=27
+r29: A=C032 | B=STUDENT: INTERNATIONAL ORG. MUST SPONSOR | C=11 | D=0 | E=0 | F=20 | G=5 | H=1 | I=1 | J=6 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=16 | T=1 | U=1 | V=26
+r30: A=C033 | B=STUDENT: OFF CAMPUS/SEV ECONOMIC HRDSHIP | C=112 | D=34 | E=32 | F=412 | G=58 | H=20 | I=19 | J=215 | K=0 | L=0 | M=0 | N=1 | O=0 | P=0 | Q=0 | R=0 | S=170 | T=54 | U=51 | V=628
+r31: A=C03A | B=STUDENT: PRE-COMPLETION OPT | C=561 | D=346 | E=254 | F=1430 | G=13 | H=14 | I=11 | J=75 | K=5 | L=2 | M=0 | N=19 | O=0 | P=0 | Q=0 | R=0 | S=579 | T=362 | U=265 | V=1524
+r32: A=C03B | B=STUDENT: POST-COMPLETION OPT | C=56211 | D=46939 | E=1366 | F=69335 | G=309 | H=147 | I=20 | J=406 | K=381 | L=253 | M=43 | N=484 | O=0 | P=0 | Q=0 | R=0 | S=56901 | T=47339 | U=1429 | V=70225
+r33: A=C03C | B=STUDENT: 24 MONTH STEM OPT | C=11219 | D=2921 | E=82 | F=12957 | G=45472 | H=14401 | I=344 | J=51839 | K=269 | L=214 | M=14 | N=425 | O=0 | P=0 | Q=0 | R=0 | S=56960 | T=17536 | U=440 | V=65221
+r34: A=C04 | B=DEPENDENT OF G-1,G-3,OR G-4 NONIMMIGRANT | C=275 | D=212 | E=28 | F=195 | G=451 | H=338 | I=22 | J=287 | K=0 | L=4 | M=2 | N=2 | O=0 | P=0 | Q=0 | R=0 | S=726 | T=554 | U=52 | V=484
+r35: A=C05 | B=J-2 NONIMMIGRANT | C=1511 | D=2277 | E=27 | F=1567 | G=3275 | H=2549 | I=25 | J=2797 | K=15 | L=17 | M=1 | N=24 | O=0 | P=0 | Q=0 | R=0 | S=4801 | T=4843 | U=53 | V=4388
+r36: A=C06 | B=M-1 VOCATIONAL STUDENT/PRACTICAL TRAIN | C=17 | D=4 | E=3 | F=141 | G=1 | H=1 | I=0 | J=12 | K=0 | L=0 | M=0 | N=2 | O=0 | P=0 | Q=0 | R=0 | S=18 | T=5 | U=3 | V=155
+r37: A=C07 | B=DEPENDENT OF NATO-1 THRU NATO-6 | C=60 | D=52 | E=7 | F=40 | G=43 | H=25 | I=3 | J=24 | K=1 | L=0 | M=0 | N=1 | O=0 | P=0 | Q=0 | R=0 | S=104 | T=77 | U=10 | V=65
+r38: A=C086 | B=APPLICANT FOR ASYLUM/PENDING ASYLUM APP | C=109636 | D=104328 | E=7431 | F=36837 | G=9145 | H=8892 | I=2869 | J=57329 | K=6882 | L=4745 | M=686 | N=14399 | O=0 | P=0 | Q=0 | R=0 | S=125663 | T=117965 | U=10986 | V=108565
+r39: A=C09 | B=FILED I-485, APPL FOR ADJSTMNT/SEC 245 | C=146276 | D=28724 | E=32455 | F=603286 | G=5294 | H=3369 | I=3097 | J=64064 | K=720 | L=156 | M=168 | N=3913 | O=0 | P=0 | Q=0 | R=0 | S=152290 | T=32249 | U=35720 | V=671263
+r40: A=C09P | B=APPL FOR ADJSTMNT/SEC245/ADVANCE PAROLE | C=730 | D=13815 | E=45 | F=73 | G=17 | H=331 | I=2 | J=26 | K=2 | L=10 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=749 | T=14156 | U=47 | V=99
+r41: A=C10 | B=APP FOR SUSPENSN OF DEPO/SEC 244/NACARA | C=2133 | D=1309 | E=108 | F=4867 | G=280 | H=392 | I=124 | J=1670 | K=124 | L=128 | M=8 | N=306 | O=0 | P=0 | Q=0 | R=0 | S=2537 | T=1829 | U=240 | V=6843
+r42: A=C11 | B=PAROLEE SEC. 212.5/PUBLIC INTEREST | C=2266 | D=2957 | E=4360 | F=29594 | G=5779 | H=8378 | I=319 | J=11079 | K=86 | L=69 | M=19 | N=580 | O=0 | P=0 | Q=0 | R=0 | S=8131 | T=11404 | U=4698 | V=41253
+r43: A=C12 | B=SPOUSE OF E-2 CNMI INVESTOR | C=1 | D=0 | E=0 | F=114 | G=1 | H=0 | I=0 | J=98 | K=0 | L=0 | M=0 | N=8 | O=0 | P=0 | Q=0 | R=0 | S=2 | T=0 | U=0 | V=220
+r44: A=C14 | B=ALIEN GRANTED DEFERRED ACTION | C=16345 | D=6574 | E=2878 | F=148973 | G=8903 | H=2674 | I=1526 | J=22327 | K=854 | L=259 | M=34 | N=4950 | O=0 | P=0 | Q=0 | R=0 | S=26102 | T=9507 | U=4438 | V=176250
+r45: A=C16 | B=APPLICANT FOR REGISTRY/SEC 249 | C=3 | D=0 | E=1 | F=49 | G=4 | H=0 | I=1 | J=24 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=7 | T=0 | U=2 | V=73
+r46: A=C16P | B=APP FOR REGISTRY/SEC249 & ADVANCE PAROLE | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0
+r47: A=C171 | B=DOMESTIC SERVANT NONIMM EMPLYR SC 101(a) | C=6 | D=15 | E=6 | F=62 | G=28 | H=44 | I=3 | J=21 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=34 | T=59 | U=9 | V=83
+r48: A=C172 | B=DOMESTIC SERVANT of USC | C=6 | D=10 | E=5 | F=31 | G=36 | H=50 | I=5 | J=23 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=42 | T=60 | U=10 | V=54
+r49: A=C173 | B=EMPLOYEE of FOREIGN AIRLINE Sec 101(a) | C=1 | D=0 | E=1 | F=9 | G=0 | H=0 | I=0 | J=2 | K=0 | L=0 | M=0 | N=1 | O=0 | P=0 | Q=0 | R=0 | S=1 | T=0 | U=1 | V=12
+r50: A=C18 | B=ALIEN WITH FINAL ORDER OF DEPORTATION | C=208 | D=56 | E=128 | F=2057 | G=1275 | H=684 | I=698 | J=21164 | K=16 | L=1 | M=5 | N=209 | O=0 | P=0 | Q=0 | R=0 | S=1499 | T=741 | U=831 | V=23430
+r51: A=C19 | B=PRIMA FACIE ELIGIBILITY FOR TPS | C=185 | D=90 | E=120 | F=32933 | G=272 | H=7 | I=19 | J=26636 | K=7 | L=1 | M=0 | N=328 | O=0 | P=0 | Q=0 | R=17 | S=464 | T=98 | U=139 | V=59914
+r52: A=C20 | B=LEGALIZATION APPL. PURSUANT TO SEC. 210 | C=1 | D=0 | E=4 | F=6 | G=2 | H=1 | I=1 | J=4 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=3 | T=1 | U=5 | V=10
+r53: A=C21 | B=WITNESS OR INFORMANT IN S CLASSIFICATION | C=0 | D=0 | E=0 | F=14 | G=0 | H=0 | I=0 | J=1 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=15
+r54: A=C22 | B=LEGALIZATION APPL. PURSUANT TO SEC. 245A | C=0 | D=0 | E=1 | F=16 | G=2 | H=1 | I=1 | J=52 | K=0 | L=0 | M=0 | N=1 | O=0 | P=0 | Q=0 | R=1 | S=2 | T=1 | U=2 | V=70
+r55: A=C24 | B=LIFE LEGALIZATION APPLICANTS | C=1 | D=0 | E=0 | F=53 | G=1 | H=0 | I=0 | J=17 | K=0 | L=0 | M=0 | N=1 | O=0 | P=0 | Q=0 | R=0 | S=2 | T=0 | U=0 | V=71
+r56: A=C255 | B=DERIVATIVE T NONIMMIGRANT (T-2, T-3, T-4, T-5, OR T-6) | C=1895 | D=83 | E=44 | F=24830 | G=52 | H=0 | I=0 | J=309 | K=10 | L=0 | M=0 | N=55 | O=0 | P=0 | Q=0 | R=0 | S=1957 | T=83 | U=44 | V=25194
+r57: A=C26 | B=H-4 SPOUSE OF AN H1-B NONIMMIGRANT | C=6739 | D=4143 | E=413 | F=19099 | G=12476 | H=10115 | I=333 | J=28479 | K=88 | L=57 | M=15 | N=458 | O=0 | P=0 | Q=0 | R=0 | S=19303 | T=14315 | U=761 | V=48036
+r58: A=C276 | B=ABUSED SPOUSE OF A NON-IMMIGRANT | C=0 | D=0 | E=0 | F=4 | G=0 | H=0 | I=0 | J=1 | K=0 | L=0 | M=0 | N=1 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=6
+r59: A=C286 | B=ABUSED SPOUSE OF E NON-IMMIGRANT | C=0 | D=0 | E=0 | F=6 | G=0 | H=0 | I=0 | J=3 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=9
+r60: A=C296 | B=ABUSED SPOUSE OF G NON-IMMIGRANT | C=1 | D=0 | E=0 | F=9 | G=1 | H=0 | I=0 | J=5 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=2 | T=0 | U=0 | V=14
+r61: A=C306 | B=ABUSED SPOUSE OF H NON-IMMIGRANT | C=0 | D=0 | E=0 | F=4 | G=0 | H=0 | I=0 | J=1 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=5
+r62: A=C316 | B=APPROVED I-360 VAWA SELF-PETITIONERS | C=921 | D=10 | E=24 | F=16243 | G=1164 | H=48 | I=3 | J=7642 | K=21 | L=0 | M=0 | N=230 | O=0 | P=0 | Q=0 | R=0 | S=2106 | T=58 | U=27 | V=24115
+r63: A=C33 | B=DEFERRED ACTION FOR CHILDHOOD ARRIVALS | C=209 | D=0 | E=0 | F=101875 | G=81026 | H=76032 | I=478 | J=125167 | K=600 | L=21 | M=4 | N=4830 | O=0 | P=0 | Q=0 | R=0 | S=81835 | T=76053 | U=482 | V=231872
+r64: A=C35 | B=203(b)(1),(2),or(3) PRINC BENEFICIARY | C=38 | D=5 | E=161 | F=461 | G=11 | H=4 | I=20 | J=113 | K=0 | L=0 | M=0 | N=3 | O=0 | P=0 | Q=0 | R=0 | S=49 | T=9 | U=181 | V=577
+r65: A=C36 | B=203(b)(1),(2),or(3) DEPENDT/SPOUSE/CHILD | C=38 | D=7 | E=150 | F=452 | G=8 | H=7 | I=17 | J=98 | K=0 | L=0 | M=1 | N=1 | O=0 | P=0 | Q=0 | R=0 | S=46 | T=14 | U=168 | V=551
+r66: A=C37 | B=CNMI RESIDENT STATUS | C=0 | D=1 | E=0 | F=1 | G=124 | H=388 | I=1 | J=533 | K=0 | L=1 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=124 | T=390 | U=1 | V=534
+r67: A=C40 | B=BONA FIDE T APPLICATION PENDING | C=7416 | D=466 | E=1404 | F=73847 | G=29 | H=2 | I=5 | J=242 | K=5 | L=0 | M=2 | N=33 | O=0 | P=0 | Q=0 | R=0 | S=7450 | T=468 | U=1411 | V=74122
+r68: A=UNKNOWN | B=UNKNOWN ELIGIBILITY CODE | C=1 | D=1 | E=0 | F=2503 | G=0 | H=0 | I=0 | J=1405 | K=0 | L=0 | M=0 | N=72 | O=0 | P=0 | Q=0 | R=12 | S=1 | T=1 | U=0 | V=3992
+r69: A=Reference(s):
+r70: A=1 The number of new applications received and entered into a case-tracking system during t...
+r71: A=2 The number of applications approved during the reporting period.
+r72: A=3 The number of applications that were denied during the reporting period.
+r73: A=4  The number of applications awaiting a decision as of the end of the reporting period. S...
+r74: A=5 I-765 EAD Eligibility Category where the statutory or regulatory basis is mandatory.
+r75: A=6 I-765 EAD Eligibility Category where the statutory or regulatory basis is discretionary.
+r76: A=Note(s):
+r77: A=1) Some applications approved or denied may have been received in previous reporting perio...
+r78: A=2) The report reflects the most up-to-date estimate available at the time the database is ...
+r79: A=3) Counts may differ from those reported in previous quarters due to system updates and po...
+r80: A=4) "Unknown" category includes eligibility codes that were left blank or that are no longe...
+r81: A=Source:
+r82: A=Department of Homeland Security, U.S. Citizenship and Immigration Services, Chief Data and...
+r83: A=CLAIMS3 and ELIS, queried 07/2026, PAER0021798

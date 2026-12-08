@@ -1,0 +1,30 @@
+{
+ "id": "nr_pbgc_gov_2024_pension_insurance_data_tables",
+ "answers": [
+  {
+   "id": "nr_pbgc_gov_2024_pension_insurance_data_tables#4",
+   "answer": "1558.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pbgc_gov_2024_pension_insurance_data_tables.xlsx', sheet_name='M-1', header=None)\ndf_clean = df[pd.to_numeric(df[0], errors='coerce').isin([2021, 2022, 2023, 2024, 2025])]\nresult = float(pd.to_numeric(df_clean[3]).mean())"
+  },
+  {
+   "id": "nr_pbgc_gov_2024_pension_insurance_data_tables#5",
+   "answer": "[\"United Airlines\", \"Delphi\", \"Bethlehem Steel\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pbgc_gov_2024_pension_insurance_data_tables.xlsx', sheet_name='S-5', header=None)\nresult = df.iloc[2:5, 1].tolist()"
+  },
+  {
+   "id": "nr_pbgc_gov_2024_pension_insurance_data_tables#6",
+   "answer": "2021",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pbgc_gov_2024_pension_insurance_data_tables.xlsx', sheet_name='M-2', header=None)\ndf_clean = df[pd.to_numeric(df[0], errors='coerce').isin([2021, 2022])].copy()\ndf_clean['year'] = pd.to_numeric(df_clean[0]).astype(int).astype(str)\ndf_clean['fa'] = pd.to_numeric(df_clean[3])\nresult = df_clean.sort_values(by='fa', ascending=False).iloc[0]['year']"
+  },
+  {
+   "id": "nr_pbgc_gov_2024_pension_insurance_data_tables#1",
+   "answer": "29098591883",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pbgc_gov_2024_pension_insurance_data_tables.xlsx', sheet_name='S-13', header=None)\n\nmfg_idx = None\ntrans_idx = None\n\nfor idx, val in enumerate(df[0]):\n    s = str(val).strip().upper()\n    if s == 'MANUFACTURING':\n        mfg_idx = idx\n    elif 'TRANSPORTATION' in s and mfg_idx is not None:\n        trans_idx = idx\n        break\n\nsubsectors_claims = pd.to_numeric(df.iloc[mfg_idx + 1:trans_idx, 1], errors='coerce')\nresult = float(subsectors_claims.sum())\nif result.is_integer():\n    result = int(result)"
+  },
+  {
+   "id": "nr_pbgc_gov_2024_pension_insurance_data_tables#2",
+   "answer": "576.7466666666667",
+   "program": "import pandas as pd\nimport numpy as np\n\ndf = pd.read_excel('nr_pbgc_gov_2024_pension_insurance_data_tables.xlsx', sheet_name='S-17', header=None)\n\nage_brackets = [\n    'Age 60 to 64',\n    'Age 65 to 69',\n    'Age 70 to 74',\n    'Age 75 to 79',\n    'Age 80 to 84',\n    'Age 85 and Older'\n]\n\nvalues = []\ncurrent_age = None\nfor idx, row in df.iterrows():\n    val_clean = ' '.join(str(row[0]).split())\n    if any(val_clean.startswith(ab) for ab in age_brackets):\n        current_age = val_clean\n    elif current_age and val_clean == 'Retired':\n        values.append(float(row[3]))\n        current_age = None\n\nresult = float(np.mean(values))"
+  }
+ ]
+}

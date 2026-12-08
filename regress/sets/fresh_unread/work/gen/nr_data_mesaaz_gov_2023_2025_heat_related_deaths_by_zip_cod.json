@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod",
+ "file": "nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod.csv",
+ "questions": [
+  {
+   "question": "total outdoor heat deaths in 2024 across all mesa zip codes",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "38",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod.csv')\nresult = int(df[df['Date'].str.contains('2024')]['Outdoor'].sum())",
+   "qid": "nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod#1"
+  },
+  {
+   "question": "What was the average number of indoor heat-related deaths among Mesa zip codes that reported at least one indoor death in 2024?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2.125",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod.csv')\nsubset = df[df['Date'].str.contains('2024') & (df['Indoor'] > 0)]\nresult = float(subset['Indoor'].mean())",
+   "qid": "nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod#2"
+  },
+  {
+   "question": "number of mesa zip codes recording 5 or more heat deaths in 2023",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod.csv')\nresult = int(((df['Date'].str.contains('2023')) & (df['Total'] >= 5)).sum())",
+   "qid": "nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod#3"
+  },
+  {
+   "question": "How many heat-related deaths among unhoused individuals were recorded across all Mesa zip codes in 2023?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "29",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod.csv')\nresult = int(df[df['Date'].str.contains('2023')]['Homeless'].sum())",
+   "qid": "nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod#4"
+  },
+  {
+   "question": "which year had the highest total heat-related deaths",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2024",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod.csv')\ndf['Year'] = pd.to_datetime(df['Date']).dt.year.astype(str)\nresult = df.groupby('Year')['Total'].sum().idxmax()",
+   "qid": "nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod#5"
+  },
+  {
+   "question": "Did zip code 85201 experience more outdoor heat-related deaths than indoor heat-related deaths in 2024?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod.csv')\nrow = df[(df['Zip Code'] == 85201) & (df['Date'].str.contains('2024'))].iloc[0]\nresult = 'yes' if row['Outdoor'] > row['Indoor'] else 'no'",
+   "qid": "nr_data_mesaaz_gov_2023_2025_heat_related_deaths_by_zip_cod#6"
+  }
+ ]
+}

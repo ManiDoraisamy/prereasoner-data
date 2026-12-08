@@ -1,0 +1,30 @@
+{
+ "id": "nr_health_state_mn_us_kindergarten_immunization_district_level",
+ "answers": [
+  {
+   "id": "nr_health_state_mn_us_kindergarten_immunization_district_level#1",
+   "answer": "63384",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx', sheet_name='K_District', header=None)\nstatewide_row = df[df[0].astype(str).str.strip().str.lower() == 'statewide']\nresult = int(statewide_row[2].iloc[0])"
+  },
+  {
+   "id": "nr_health_state_mn_us_kindergarten_immunization_district_level#2",
+   "answer": "149.9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx', sheet_name='K_District', header=None)\ndata = df.iloc[2:].copy()\ndata = data[data[0].astype(str).str.strip().str.lower() != 'statewide']\nenrollment = pd.to_numeric(data[2], errors='coerce').dropna()\nresult = round(float(enrollment.mean()), 1)"
+  },
+  {
+   "id": "nr_health_state_mn_us_kindergarten_immunization_district_level#3",
+   "answer": "27",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx', sheet_name='K_District', header=None)\ndata = df.iloc[2:].copy()\ndata = data[data[0].astype(str).str.strip().str.lower() != 'statewide']\nresult = int(data[2].astype(str).str.contains('< 10|<10', regex=True, na=False).sum())"
+  },
+  {
+   "id": "nr_health_state_mn_us_kindergarten_immunization_district_level#4",
+   "answer": "380",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx', sheet_name='K_District', header=None)\nheader = df.iloc[1]\ndata = df.iloc[2:].copy()\ndata = data[data[0].astype(str).str.strip().str.lower() != 'statewide']\n\nmed_cols = [c for c in data.columns if 'medical' in str(header[c]).lower() and 'non' not in str(header[c]).lower()]\nzero_counts = [(pd.to_numeric(data[c], errors='coerce') == 0).sum() for c in med_cols]\nresult = sum(zero_counts) / len(zero_counts)\nif result.is_integer():\n    result = int(result)"
+  },
+  {
+   "id": "nr_health_state_mn_us_kindergarten_immunization_district_level#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx', sheet_name='K_District', header=None)\nheader = df.iloc[1]\nstatewide = df[df[0].astype(str).str.strip().str.lower() == 'statewide']\nhep_b_col = [c for c in df.columns if 'hep b' in str(header[c]).lower() and '% vaccinated' in str(header[c]).lower()][0]\nrate = float(statewide[hep_b_col].iloc[0])\nresult = 'yes' if rate > 0.90 else 'no'"
+  }
+ ]
+}

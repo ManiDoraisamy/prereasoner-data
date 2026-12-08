@@ -1,0 +1,66 @@
+{
+ "id": "nr_education_alaska_g_fy_2028_capital_improvement_project_init",
+ "file": "nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx",
+ "questions": [
+  {
+   "question": "What is the total recommended funding from DEED across all school construction projects in the Lower Kuskokwim district?",
+   "sheet": "Construction List",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "292736246",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx', sheet_name='Construction List', skiprows=1)\n# Filter out total row\ndf = df[df['School District'].notna() & (df['School District'] != 'Totals:')]\nlk_df = df[df['School District'].str.strip() == 'Lower Kuskokwim']\nresult = int(lk_df['DEED Recommended Amount'].sum())",
+   "qid": "nr_education_alaska_g_fy_2028_capital_improvement_project_init#1"
+  },
+  {
+   "question": "anchorage construction projects avg state share",
+   "sheet": "Construction List",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2868888.8333333335",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx', sheet_name='Construction List', skiprows=1)\ndf = df[df['School District'].notna() & (df['School District'] != 'Totals:')]\nanchorage_df = df[df['School District'].str.strip() == 'Anchorage']\nresult = float(anchorage_df['State Share'].mean())",
+   "qid": "nr_education_alaska_g_fy_2028_capital_improvement_project_init#2"
+  },
+  {
+   "question": "how many major maintenance proposals got recommended for 5 million dollars or more by deed?",
+   "sheet": "Maintenance List",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "21",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx', sheet_name='Maintenance List', skiprows=1)\ndf = df[df['Nov 5 Rank'].notna() & (df['Nov 5 Rank'] != 'Totals:') & (df['School District'] != 'Totals:')]\ndf = df[pd.to_numeric(df['Nov 5 Rank'], errors='coerce').notna()]\nresult = int((df['DEED Recommended Amount'] >= 5000000).sum())",
+   "qid": "nr_education_alaska_g_fy_2028_capital_improvement_project_init#3"
+  },
+  {
+   "question": "total local participating share for maintenance projects in kenai peninsula borough",
+   "sheet": "Maintenance List",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7402722",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx', sheet_name='Maintenance List', skiprows=1)\ndf = df[df['Nov 5 Rank'].notna() & (df['School District'] != 'Totals:')]\nkenai_df = df[df['School District'].str.strip() == 'Kenai Peninsula Borough']\nresult = int(kenai_df['Participating Share'].sum())",
+   "qid": "nr_education_alaska_g_fy_2028_capital_improvement_project_init#4"
+  },
+  {
+   "question": "Which three school construction projects received the highest total evaluation points?",
+   "sheet": "Construction List Points",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Stebbins K-12 School Replacement\", \"Deering K-12 School Replacement\", \"Nelson Island K-12 School Replacement, Toksook Bay\"]",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx', sheet_name='Construction List Points', skiprows=1)\ndf = df[df['Project Name'].notna()]\ntop3 = df.sort_values(by='Total Points', ascending=False).head(3)\nresult = top3['Project Name'].tolist()",
+   "qid": "nr_education_alaska_g_fy_2028_capital_improvement_project_init#5"
+  },
+  {
+   "question": "Between Lower Kuskokwim and Anchorage, which school district requested a larger total dollar amount for major maintenance projects?",
+   "sheet": "Maintenance List",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Lower Kuskokwim",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_education_alaska_g_fy_2028_capital_improvement_project_init.xlsx', sheet_name='Maintenance List', skiprows=1)\ndf = df[df['Nov 5 Rank'].notna() & (df['School District'] != 'Totals:')]\nlk_sum = df[df['School District'].str.strip() == 'Lower Kuskokwim']['Amount Requested'].sum()\nanc_sum = df[df['School District'].str.strip() == 'Anchorage']['Amount Requested'].sum()\nresult = 'Lower Kuskokwim' if lk_sum > anc_sum else 'Anchorage'",
+   "qid": "nr_education_alaska_g_fy_2028_capital_improvement_project_init#6"
+  }
+ ]
+}

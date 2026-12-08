@@ -1,0 +1,25 @@
+{
+ "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2",
+ "answers": [
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2#1",
+   "answer": "5685605",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx',\n    sheet_name='Table 31',\n    header=None,\n)\nmonths = [\n    'October 2022',\n    'November 2022',\n    'December 2022',\n    'January 2023',\n    'February 2023',\n    'March 2023',\n    'April 2023',\n    'May 2023',\n    'June 2023',\n    'July 2023',\n    'August 2023',\n    'September 2023',\n]\nmonth_rows = df[df[0].astype(str).str.strip().isin(months)]\nresult = int(month_rows[1].astype(float).mean())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2#2",
+   "answer": "13196560",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx',\n    sheet_name='Table 29',\n    header=None,\n)\nmale_idx = df[df[0].astype(str).str.strip() == 'Male'].index[0]\ntarget_ages = [\n    '20 to 24 years',\n    '25 to 29 years',\n    '30 to 34 years',\n    '35 to 39 years',\n]\nsub_df = df.iloc[male_idx : male_idx + 16]\nsub_df = sub_df[sub_df[0].astype(str).str.strip().isin(target_ages)]\nresult = int(sub_df[1].astype(float).sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2#4",
+   "answer": "68131760",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx',\n    sheet_name='Table 26',\n    header=None,\n)\nregions = [\n    'Africa',\n    'Asia',\n    'Europe',\n    'North America',\n    'Oceania',\n    'South America',\n]\nheader_row = df[df[0].astype(str).str.contains('Region', na=False)].index[0]\ncol_2023 = [c for c in df.columns if str(df.iloc[header_row, c]).strip() == '2023'][0]\nregion_rows = df.iloc[header_row + 1 : header_row + 12]\nregion_rows = region_rows[region_rows[0].astype(str).str.strip().isin(regions)]\nresult = int(region_rows[col_2023].astype(float).sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2#5",
+   "answer": "March 2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx',\n    sheet_name='Table 31',\n    header=None,\n)\nmonths = [\n    'October 2022',\n    'November 2022',\n    'December 2022',\n    'January 2023',\n    'February 2023',\n    'March 2023',\n    'April 2023',\n    'May 2023',\n    'June 2023',\n    'July 2023',\n    'August 2023',\n    'September 2023',\n]\ncol_idx = [c for c in df.columns if 'Temporary workers' in str(df.iloc[5, c])][0]\nmonth_rows = df[df[0].astype(str).str.strip().isin(months)].copy()\nmax_idx = month_rows[col_idx].astype(float).idxmax()\nresult = str(df.loc[max_idx, 0]).strip()"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "file": "nr_dor_ms_gov_county_and_city_millage_rates_2012_2025.xlsx",
+ "sheets": [
+  {
+   "name": "per HE Report",
+   "rows": 567,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "per County",
+   "rows": 90,
+   "cols": 31,
+   "shown_whole": true
+  }
+ ],
+ "chars": 113177
+}

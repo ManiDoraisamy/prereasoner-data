@@ -1,0 +1,24 @@
+{
+ "file": "nr_fdotblob_core_wind_federal_aid_road_report.xlsx",
+ "sheets": [
+  {
+   "name": "Title",
+   "rows": 27,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Codes",
+   "rows": 38,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Data",
+   "rows": 26731,
+   "cols": 18,
+   "shown_whole": false
+  }
+ ],
+ "chars": 18717
+}

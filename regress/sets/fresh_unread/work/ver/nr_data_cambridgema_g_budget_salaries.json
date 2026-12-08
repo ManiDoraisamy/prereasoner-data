@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cambridgema_g_budget_salaries",
+ "answers": [
+  {
+   "id": "nr_data_cambridgema_g_budget_salaries#1",
+   "answer": "2546389315",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_budget_salaries.csv')\nresult = int(df['Total Salary'].sum())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_budget_salaries#2",
+   "answer": "83548",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_budget_salaries.csv')\nresult = round(df['Total Salary'].mean())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_budget_salaries#3",
+   "answer": "9785",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_budget_salaries.csv')\nresult = int((df['Service'] == 'Public Safety').sum())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_budget_salaries#4",
+   "answer": "2770.73",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_budget_salaries.csv')\nresult = round(df.groupby('Fiscal Year').size().mean(), 2)"
+  },
+  {
+   "id": "nr_data_cambridgema_g_budget_salaries#5",
+   "answer": "[\"Cambridge Public Schools\", \"Police\", \"Human Services\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_budget_salaries.csv')\nresult = df['Department'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_cambridgema_g_budget_salaries#6",
+   "answer": "2026",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_budget_salaries.csv')\nresult = str(df['Fiscal Year'].value_counts().idxmax())"
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "file": "nr_pbgc_gov_2024_pension_insurance_data_tables.xlsx",
+ "sheets": [
+  {
+   "name": "Cover Page",
+   "rows": 0,
+   "cols": 0,
+   "shown_whole": true
+  },
+  {
+   "name": "DATA BOOK LISTING",
+   "rows": 103,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Overview",
+   "rows": 18,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "GLANCE",
+   "rows": 47,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "S-1",
+   "rows": 41,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "S-2",
+   "rows": 43,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "S-3",
+   "rows": 47,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "S-4",
+   "rows": 43,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "S-5",
+   "rows": 28,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "S-6",
+   "rows": 37,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "S-7",
+   "rows": 37,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "S-8",
+   "rows": 18,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "S-9",
+   "rows": 21,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "S-10",
+   "rows": 37,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "S-11",
+   "rows": 20,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "S-12",
+   "rows": 20,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "S-13",
+   "rows": 39,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "S-14",
+   "rows": 47,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "S-15",
+   "rows": 53,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "S-16",
+   "rows": 19,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "S-17",
+   "rows": 43,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "S-18",
+   "rows": 27,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "S-19",
+   "rows": 39,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "S-20",
+   "rows": 41,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "S-21",
+   "rows": 41,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "S-29",
+   "rows": 34,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "S-43",
+   "rows": 48,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "M-1",
+   "rows": 41,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "M-2",
+   "rows": 48,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "M-3",
+   "rows": 49,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "M-4",
+   "rows": 42,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "M-5",
+   "rows": 41,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "M-14",
+   "rows": 7,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "M-15",
+   "rows": 29,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "M-20",
+   "rows": 28,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "M-21",
+   "rows": 31,
+   "cols": 13,
+   "shown_whole": true
+  }
+ ],
+ "chars": 106581
+}

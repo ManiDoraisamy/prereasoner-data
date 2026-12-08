@@ -1,0 +1,39 @@
+FILE nr_pub_azdhs_gov_infant_deaths_by_county_of_residence_202.xlsx (Excel workbook) with 1 sheet(s): ["T29"]
+
+### Sheet "T29": 34 rows x 18 columns (Excel rows 1..34, columns A..R)
+merged cells: B3:B4, A3:A4, C3:R3, A1:R1, A34:R34
+(whole sheet shown; Excel row numbers)
+r1: A=T29.  LEADING CAUSES OF INFANT DEATH BY COUNTY OF RESIDENCE, ARIZONA, 2024
+r2: (blank)
+r3: A=Cause of death | B=Total | C=County of residence
+r4: C=Apache | D=Cochise | E=Coconino | F=Gila | G=Graham | H=Greenlee | I=La Paz | J=Maricopa | K=Mohave | L=Navajo | M=Pima | N=Pinal | O=Santa Cruz | P=Yavapai | Q=Yuma | R=Unknown
+r5: A=Perinatal conditions | B=180† | C=* | D=* | E=* | F=0 | G=* | H=* | I=0 | J=107 | K=* | L=* | M=23 | N=19 | O=* | P=6 | Q=13 | R=*
+r6: A=Short gestation and low birth weight | B=60† | C=0 | D=0 | E=* | F=0 | G=* | H=* | I=0 | J=30 | K=0 | L=* | M=* | N=10 | O=* | P=* | Q=* | R=*
+r7: A=Maternal complications | B=20† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=10 | K=* | L=0 | M=* | N=* | O=0 | P=* | Q=* | R=0
+r8: A=Other respiratory condition | B=10† | C=0 | D=* | E=0 | F=0 | G=0 | H=0 | I=0 | J=9 | K=0 | L=0 | M=* | N=* | O=0 | P=0 | Q=0 | R=0
+r9: A=Bacterial sepsis  of newborn | B=10† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=11 | K=0 | L=* | M=0 | N=* | O=0 | P=0 | Q=0 | R=0
+r10: A=Complications of placenta, cord and membrane | B=10† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=6 | K=* | L=0 | M=* | N=* | O=0 | P=0 | Q=0 | R=0
+r11: A=Respiratory distress syndrome | B=10† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=* | K=0 | L=0 | M=0 | N=* | O=0 | P=0 | Q=* | R=0
+r12: A=Intrauterine hypoxia or birth asphyxia | B=10† | C=0 | D=* | E=0 | F=0 | G=0 | H=0 | I=0 | J=* | K=0 | L=0 | M=* | N=0 | O=0 | P=0 | Q=0 | R=0
+r13: A=Atelectasis | B=0† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=* | K=0 | L=0 | M=* | N=0 | O=0 | P=0 | Q=0 | R=0
+r14: A=Congenital malformations | B=100† | C=0 | D=* | E=* | F=0 | G=* | H=0 | I=0 | J=71 | K=* | L=* | M=10 | N=* | O=* | P=* | Q=6 | R=0
+r15: A=of heart | B=30† | C=0 | D=0 | E=0 | F=0 | G=* | H=0 | I=0 | J=18 | K=* | L=0 | M=* | N=* | O=* | P=* | Q=0 | R=0
+r16: A=of brain, spinal cord or nervous system | B=20† | C=0 | D=* | E=* | F=0 | G=0 | H=0 | I=0 | J=10 | K=0 | L=* | M=* | N=* | O=0 | P=0 | Q=* | R=0
+r17: A=of respiratory system | B=10† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=6 | K=0 | L=0 | M=* | N=0 | O=0 | P=0 | Q=0 | R=0
+r18: A=Other ill defined and unspecified causes of mortality | B=40† | C=0 | D=* | E=0 | F=* | G=0 | H=0 | I=* | J=27 | K=0 | L=* | M=* | N=0 | O=0 | P=* | Q=0 | R=0
+r19: A=Total accidents (unintentional injury) | B=30† | C=0 | D=0 | E=0 | F=* | G=0 | H=0 | I=0 | J=21 | K=0 | L=0 | M=* | N=* | O=0 | P=* | Q=* | R=*
+r20: A=Mechanical suffocation | B=20† | C=0 | D=0 | E=0 | F=* | G=0 | H=0 | I=0 | J=12 | K=0 | L=0 | M=0 | N=0 | O=0 | P=* | Q=* | R=0
+r21: A=Motor vehicle accidents | B=10† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=* | K=0 | L=0 | M=* | N=0 | O=0 | P=0 | Q=0 | R=*
+r22: A=Choked on food | B=0† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=* | O=0 | P=0 | Q=0 | R=0
+r23: A=Certain infectious and parasitic diseases | B=10† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=8 | K=0 | L=0 | M=* | N=0 | O=0 | P=0 | Q=0 | R=0
+r24: A=Sudden infant death syndrome | B=10† | C=0 | D=0 | E=* | F=0 | G=0 | H=0 | I=0 | J=* | K=* | L=0 | M=0 | N=* | O=0 | P=* | Q=* | R=0
+r25: A=Events of undetermined intent | B=10† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=* | K=* | L=0 | M=* | N=* | O=0 | P=0 | Q=0 | R=0
+r26: A=Diseases of the circulatory system | B=10† | C=* | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=* | K=0 | L=* | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r27: A=Diseases of the digestive system | B=10† | C=* | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=* | K=0 | L=0 | M=0 | N=0 | O=0 | P=* | Q=0 | R=0
+r28: A=Assault (homicide) | B=10† | C=0 | D=0 | E=* | F=0 | G=0 | H=0 | I=0 | J=* | K=0 | L=0 | M=* | N=0 | O=0 | P=0 | Q=0 | R=0
+r29: A=Influenza and pneumonia | B=0† | C=0 | D=* | E=0 | F=0 | G=0 | H=0 | I=0 | J=* | K=0 | L=0 | M=* | N=* | O=0 | P=0 | Q=0 | R=0
+r30: A=COVID-19 | B=0† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=* | M=0 | N=0 | O=* | P=0 | Q=0 | R=0
+r31: A=Diseases of the nervous system | B=0† | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=* | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r32: A=Total, all causesa | B=424 | C=* | D=6 | E=* | F=* | G=* | H=* | I=* | J=268 | K=7 | L=8 | M=44 | N=32 | O=* | P=14 | Q=23 | R=*
+r33: (blank)
+r34: A=Notes: * Cell suppressed due to count less than 6; † Sum rounded to nearest tens unit due ...

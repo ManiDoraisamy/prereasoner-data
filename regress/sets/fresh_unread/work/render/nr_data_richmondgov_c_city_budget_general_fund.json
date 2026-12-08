@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_richmondgov_c_city_budget_general_fund.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 49664,
+   "cols": 16,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 28505
+}

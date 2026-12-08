@@ -1,0 +1,12 @@
+{
+ "file": "nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx",
+ "sheets": [
+  {
+   "name": "Race",
+   "rows": 70,
+   "cols": 11,
+   "shown_whole": true
+  }
+ ],
+ "chars": 6626
+}

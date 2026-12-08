@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_kcmo_org_population_by_neighborhood",
+ "file": "nr_data_kcmo_org_population_by_neighborhood.csv",
+ "questions": [
+  {
+   "question": "number of neighborhoods with fewer than 100 residents in the 2010 census",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\nresult = int((df['2010 Census Population'] < 100).sum())",
+   "qid": "nr_data_kcmo_org_population_by_neighborhood#1"
+  },
+  {
+   "question": "total 2010 census population for all neighborhoods containing hyde park",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5432",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\nresult = int(df[df['Neighborhood Name'].str.contains('Hyde Park', case=False, na=False)]['2010 Census Population'].sum())",
+   "qid": "nr_data_kcmo_org_population_by_neighborhood#2"
+  },
+  {
+   "question": "top 3 neighborhoods by 2010 population",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Shoal Creek\", \"Coves North\", \"South Indian Mound\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\nresult = df.nlargest(3, '2010 Census Population')['Neighborhood Name'].tolist()",
+   "qid": "nr_data_kcmo_org_population_by_neighborhood#3"
+  },
+  {
+   "question": "What was the average 2010 census population across neighborhoods with Ivanhoe in their name?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1241.25",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\nresult = float(df[df['Neighborhood Name'].str.contains('Ivanhoe', case=False, na=False)]['2010 Census Population'].mean())",
+   "qid": "nr_data_kcmo_org_population_by_neighborhood#4"
+  },
+  {
+   "question": "What was the combined 2010 census population of all neighborhoods with at least 5,000 residents?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "73660",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\nresult = int(df[df['2010 Census Population'] >= 5000]['2010 Census Population'].sum())",
+   "qid": "nr_data_kcmo_org_population_by_neighborhood#5"
+  },
+  {
+   "question": "Which neighborhood had a higher 2010 census population, West Plaza or South Plaza?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "West Plaza",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\nsub = df[df['Neighborhood Name'].isin(['West Plaza', 'South Plaza'])]\nresult = sub.loc[sub['2010 Census Population'].idxmax()]['Neighborhood Name']",
+   "qid": "nr_data_kcmo_org_population_by_neighborhood#6"
+  }
+ ]
+}

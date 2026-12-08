@@ -1,0 +1,18 @@
+{
+ "file": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx",
+ "sheets": [
+  {
+   "name": "Notes",
+   "rows": 11,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Kindergarten",
+   "rows": 1160,
+   "cols": 11,
+   "shown_whole": false
+  }
+ ],
+ "chars": 13073
+}

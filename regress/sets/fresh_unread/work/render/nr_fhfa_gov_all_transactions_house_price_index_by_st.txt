@@ -1,0 +1,85 @@
+FILE nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx (Excel workbook) with 1 sheet(s): ["HPI_AT_state"]
+
+### Sheet "HPI_AT_state": 10560 rows x 4 columns (Excel rows 1..10560, columns A..D)
+merged cells: A1:D1, A2:D2
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=All-Transactions FHFA HPI® for States and the District of Columbia
+r2: A=1980Q1=100, Not Seasonally Adjusted (NSA)
+r3: A=Area | B=Year | C=Quarter | D=Index (NSA)
+r4: A=AK | B=1975 | C=1 | D=69.39
+r5: A=AK | B=1975 | C=2 | D=69.41
+r6: A=AK | B=1975 | C=3 | D=66.89
+r7: A=AK | B=1975 | C=4 | D=67.56
+r8: A=AK | B=1976 | C=1 | D=70.62
+r9: A=AK | B=1976 | C=2 | D=70.55
+r10: A=AK | B=1976 | C=3 | D=75.34
+r11: A=AK | B=1976 | C=4 | D=72.56
+r12: A=AK | B=1977 | C=1 | D=78.11
+r13: A=AK | B=1977 | C=2 | D=60.67
+r14: A=AK | B=1977 | C=3 | D=80.02
+r15: A=AK | B=1977 | C=4 | D=79.4
+r16: A=AK | B=1978 | C=1 | D=78.75
+r17: A=AK | B=1978 | C=2 | D=86.4
+r18: A=AK | B=1978 | C=3 | D=87.66
+r19: A=AK | B=1978 | C=4 | D=92.37
+r20: A=AK | B=1979 | C=1 | D=89.82
+r21: A=AK | B=1979 | C=2 | D=97.88
+r22: A=AK | B=1979 | C=3 | D=93.94
+r23: A=AK | B=1979 | C=4 | D=95.38
+r24: A=AK | B=1980 | C=1 | D=100
+r25: A=AK | B=1980 | C=2 | D=111.23
+r26: A=AK | B=1980 | C=3 | D=73.82
+r27: A=AK | B=1980 | C=4 | D=94.61
+r28: A=AK | B=1981 | C=1 | D=89.2
+r29: A=AK | B=1981 | C=2 | D=108.18
+r30: A=AK | B=1981 | C=3 | D=115.6
+r31: A=AK | B=1981 | C=4 | D=128.64
+r32: A=AK | B=1982 | C=1 | D=135.41
+r33: A=AK | B=1982 | C=2 | D=129.9
+r34: A=AK | B=1982 | C=3 | D=140.28
+r35: A=AK | B=1982 | C=4 | D=135.86
+... sampled rows:
+r2337: A=HI | B=1989 | C=1 | D=179.03
+r2555: A=IA | B=1991 | C=4 | D=126.84
+r2695: A=ID | B=1975 | C=1 | D=72.08
+r2888: A=ID | B=2023 | C=2 | D=781.02
+r2896: A=ID | B=2025 | C=2 | D=845.72
+r2985: A=IL | B=1995 | C=4 | D=206.69
+r3406: A=KS | B=1997 | C=3 | D=157.14
+r3416: A=KS | B=2000 | C=1 | D=178.5
+r3686: A=KY | B=2015 | C=4 | D=300.72
+r3782: A=LA | B=1988 | C=1 | D=102.14
+r4370: A=ME | B=1979 | C=4 | D=103.69
+r4937: A=MN | B=2018 | C=1 | D=380.9
+r5264: A=MS | B=1996 | C=2 | D=154.94
+r5396: A=MT | B=1977 | C=3 | D=72.82
+r5408: A=MT | B=1980 | C=3 | D=103.23
+r5801: A=ND | B=1975 | C=2 | D=60.35
+r6149: A=NE | B=2010 | C=3 | D=251.09
+r6601: A=NJ | B=2020 | C=1 | D=542.75
+r6631: A=NM | B=1975 | C=4 | D=55.93
+r7372: A=OH | B=2005 | C=4 | D=266.96
+r7756: A=OR | B=1998 | C=2 | D=236.26
+r8176: A=RI | B=1999 | C=4 | D=268.67
+r8745: A=TN | B=1986 | C=4 | D=133.63
+r8772: A=TN | B=1993 | C=3 | D=159.14
+r8908: A=TX | B=1975 | C=4 | D=59.22
+r8971: A=TX | B=1991 | C=3 | D=119.75
+r9205: A=UT | B=1998 | C=2 | D=232.11
+r9288: A=UT | B=2019 | C=1 | D=490.1
+r9314: A=UT | B=2025 | C=3 | D=844.82
+r9758: A=WA | B=1981 | C=2 | D=103.91
+... last rows:
+r10553: A=WY | B=2024 | C=4 | D=490.06
+r10554: A=WY | B=2025 | C=1 | D=500.96
+r10555: A=WY | B=2025 | C=2 | D=508.94
+r10556: A=WY | B=2025 | C=3 | D=509.43
+r10557: A=WY | B=2025 | C=4 | D=510.9
+r10558: A=WY | B=2026 | C=1 | D=520.44
+r10559: A=WY | B=2026 | C=2 | D=526.75
+r10560: A=WY | B=2026 | C=3 | D=530.63
+... column profiles (data rows below Excel row 3):
+  A [Area]: {"non_empty": 10557, "distinct": 51, "top_values": {"AK": 207, "AL": 207, "AR": 207, "AZ": 207, "CA": 207, "CO": 207}}
+  B [Year]: {"non_empty": 10557, "numeric": 10557, "min": "1975", "max": "2026", "sum": "21117978", "distinct": 52, "top_values": {"1975": 204, "1976": 204, "1977": 204, "1978": 204, "1979": 204, "1980": 204}}
+  C [Quarter]: {"non_empty": 10557, "numeric": 10557, "min": "1", "max": "4", "sum": "26316", "distinct": 4, "value_counts": {"1": 2652, "2": 2652, "3": 2652, "4": 2601}}
+  D [Index (NSA)]: {"non_empty": 10557, "numeric": 10557, "min": "41.66", "max": "1329.78", "sum": "2923949.33", "distinct": 9362, "top_values": {"100": 51, "108.73": 5, "101.92": 4, "102.03": 4, "106.12": 4, "124.22": 4}}

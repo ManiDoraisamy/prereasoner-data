@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi",
+ "file": "nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi.xlsx",
+ "questions": [
+  {
+   "question": "Across all physical jurisdictions in Virginia, what was the total daily vehicle miles traveled on primary roads in 2025?",
+   "sheet": "Report_1200",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "98924088.61",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1200', header=None)\ndata = df.iloc[12:345].copy()\nprimary_dvmt = pd.to_numeric(data[15], errors='coerce').dropna()\ntotal_val = primary_dvmt.max()\njurisdictions = primary_dvmt[primary_dvmt < total_val]\nresult = round(float(jurisdictions.sum()), 2)",
+   "qid": "nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi#1",
+   "pass1": true,
+   "result": 98924088.61,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total interstate road length in miles across all virginia jurisdictions 2025",
+   "sheet": "Report_1200",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1173.231",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1200', header=None)\ndata = df.iloc[12:345].copy()\ninterstate_miles = pd.to_numeric(data[24], errors='coerce').dropna()\ntotal_val = interstate_miles.max()\njurisdictions = interstate_miles[interstate_miles < total_val]\nresult = round(float(jurisdictions.sum()), 3)",
+   "qid": "nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi#2",
+   "pass1": true,
+   "result": 1173.231,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of jurisdictions with interstate dvmt greater than zero in 2025",
+   "sheet": "Report_1200",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "77",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1200', header=None)\ndata = df.iloc[12:345].copy()\ninterstate_dvmt = pd.to_numeric(data[21], errors='coerce').dropna()\ntotal_val = interstate_dvmt.max()\njurisdictions = interstate_dvmt[interstate_dvmt < total_val]\nresult = int((jurisdictions > 0).sum())",
+   "qid": "nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi#3",
+   "pass1": true,
+   "result": 77,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all physical jurisdictions in Virginia, what was the average daily vehicle miles traveled on all roads in 2025, rounded to two decimal places?",
+   "sheet": "Report_1200",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "744223.94",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1200', header=None)\ndata = df.iloc[12:345].copy()\nall_dvmt = pd.to_numeric(data[27], errors='coerce').dropna()\ntotal_val = all_dvmt.max()\njurisdictions = all_dvmt[all_dvmt < total_val]\nresult = round(float(jurisdictions.mean()), 2)",
+   "qid": "nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi#4",
+   "pass1": true,
+   "result": 744223.94,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Arlington County and Chesterfield County, which jurisdiction had higher daily vehicle miles traveled on interstate highways in 2025?",
+   "sheet": "Report_1200",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Chesterfield County",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1200', header=None)\ndata = df.iloc[12:345].copy()\narlington = float(data[data[3] == 'Arlington County'][21].values[0])\nchesterfield = float(data[data[3] == 'Chesterfield County'][21].values[0])\nresult = 'Chesterfield County' if chesterfield > arlington else 'Arlington County'",
+   "qid": "nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi#5",
+   "pass1": true,
+   "result": "Chesterfield County",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did accomack county have any interstate daily vehicle miles traveled in 2025",
+   "sheet": "Report_1200",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1200', header=None)\ndata = df.iloc[12:345].copy()\nval = float(data[data[3] == 'Accomack County'][21].values[0])\nresult = 'yes' if val > 0 else 'no'",
+   "qid": "nr_data_virginia_gov_2025_report_1200_vmt_by_physical_jurisdi#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "nr_data_bloomington_i_animal_care_and_control_division_annual",
+ "answers": [
+  {
+   "id": "nr_data_bloomington_i_animal_care_and_control_division_annual#2",
+   "answer": "1816.8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_animal_care_and_control_division_annual.csv')\nsubset = df[(df['Year'] >= 2016) & (df['Year'] <= 2020)]\nresult = float(subset['Service Calls'].mean())"
+  },
+  {
+   "id": "nr_data_bloomington_i_animal_care_and_control_division_annual#3",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_animal_care_and_control_division_annual.csv')\nresult = int((df['Emergency Call-Outs'] >= 200).sum())"
+  },
+  {
+   "id": "nr_data_bloomington_i_animal_care_and_control_division_annual#4",
+   "answer": "9678",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_animal_care_and_control_division_annual.csv')\nresult = int(df[df['Number of Division Vehicles'] == 4]['Fostered Animals'].sum())"
+  },
+  {
+   "id": "nr_data_bloomington_i_animal_care_and_control_division_annual#5",
+   "answer": "2022",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_animal_care_and_control_division_annual.csv')\nmin_idx = df['Euthanized'].idxmin()\nresult = str(int(df.loc[min_idx, 'Year']))"
+  },
+  {
+   "id": "nr_data_bloomington_i_animal_care_and_control_division_annual#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_animal_care_and_control_division_annual.csv')\nresult = 'yes' if df['Strays'].sum() > df['Owner Surrenders'].sum() else 'no'"
+  }
+ ]
+}

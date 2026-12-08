@@ -1,0 +1,66 @@
+{
+ "id": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by",
+ "file": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx",
+ "questions": [
+  {
+   "question": "total kindergarten enrollment in allegany county public schools",
+   "sheet": "Kindergarten",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "558",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i].astype(str).str.contains('School Name', case=False, na=False).any():\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ncounty_col = [c for c in data.columns if 'County' in str(c)][0]\ntype_col = [c for c in data.columns if 'Type' in str(c)][0]\nenroll_col = [c for c in data.columns if 'Total Number' in str(c)][0]\nsub = data[(data[county_col].astype(str).str.strip() == 'Allegany') & (data[type_col].astype(str).str.strip().str.startswith('Public'))]\nresult = int(pd.to_numeric(sub[enroll_col], errors='coerce').sum())",
+   "qid": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#1"
+  },
+  {
+   "question": "Among public schools in Worcester County with reported enrollment, what was the average number of kindergarten students enrolled?",
+   "sheet": "Kindergarten",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "83.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i].astype(str).str.contains('School Name', case=False, na=False).any():\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ncounty_col = [c for c in data.columns if 'County' in str(c)][0]\ntype_col = [c for c in data.columns if 'Type' in str(c)][0]\nenroll_col = [c for c in data.columns if 'Total Number' in str(c)][0]\nsub = data[(data[county_col].astype(str).str.strip() == 'Worcester') & (data[type_col].astype(str).str.strip().str.startswith('Public'))]\nenrollment = pd.to_numeric(sub[enroll_col], errors='coerce').dropna()\nresult = float(round(enrollment.mean(), 1))",
+   "qid": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#2"
+  },
+  {
+   "question": "number of allegany county schools with 100% hepatitis b vaccination",
+   "sheet": "Kindergarten",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i].astype(str).str.contains('School Name', case=False, na=False).any():\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ncounty_col = [c for c in data.columns if 'County' in str(c)][0]\nhepb_col = [c for c in data.columns if 'Hep B' in str(c)][0]\nallegany = data[data[county_col].astype(str).str.strip() == 'Allegany']\nhepb_vals = pd.to_numeric(allegany[hepb_col], errors='coerce')\nresult = int((hepb_vals == 100).sum())",
+   "qid": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#3"
+  },
+  {
+   "question": "What is the total kindergarten enrollment across all schools in Worcester County with reported enrollment numbers?",
+   "sheet": "Kindergarten",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "449",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i].astype(str).str.contains('School Name', case=False, na=False).any():\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ncounty_col = [c for c in data.columns if 'County' in str(c)][0]\nenroll_col = [c for c in data.columns if 'Total Number' in str(c)][0]\nworcester = data[data[county_col].astype(str).str.strip() == 'Worcester']\nenrollment = pd.to_numeric(worcester[enroll_col], errors='coerce').dropna()\nresult = int(enrollment.sum())",
+   "qid": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#4"
+  },
+  {
+   "question": "maryland county with the highest number of schools in the report",
+   "sheet": "Kindergarten",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Montgomery",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i].astype(str).str.contains('School Name', case=False, na=False).any():\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ncounty_col = [c for c in data.columns if 'County' in str(c)][0]\nresult = str(data[county_col].astype(str).str.strip().value_counts().idxmax())",
+   "qid": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#5"
+  },
+  {
+   "question": "Which three schools in Worcester County had the highest kindergarten enrollment for the 2025-2026 school year?",
+   "sheet": "Kindergarten",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Ocean City Elementary School\", \"Showell Elementary School\", \"Pocomoke Elementary School\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=None)\nheader_idx = None\nfor i in range(10):\n    if df.iloc[i].astype(str).str.contains('School Name', case=False, na=False).any():\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\nschool_col = [c for c in data.columns if 'School Name' in str(c)][0]\ncounty_col = [c for c in data.columns if 'County' in str(c)][0]\nenroll_col = [c for c in data.columns if 'Total Number' in str(c)][0]\nworcester = data[data[county_col].astype(str).str.strip() == 'Worcester'].copy()\nworcester['enrollment'] = pd.to_numeric(worcester[enroll_col], errors='coerce')\ntop3 = worcester.dropna(subset=['enrollment']).sort_values(by='enrollment', ascending=False)\nresult = top3[school_col].head(3).tolist()",
+   "qid": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#6"
+  }
+ ]
+}

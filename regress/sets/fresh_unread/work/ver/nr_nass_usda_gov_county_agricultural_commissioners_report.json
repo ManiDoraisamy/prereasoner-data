@@ -1,0 +1,35 @@
+{
+ "id": "nr_nass_usda_gov_county_agricultural_commissioners_report",
+ "answers": [
+  {
+   "id": "nr_nass_usda_gov_county_agricultural_commissioners_report#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\n\n# Find the Alfalfa section\nstart_idx = df[df[0].astype(str).str.contains('^Alfalfa', case=False, na=False)].index[0] + 1\nend_idx = df.iloc[start_idx:][df.iloc[start_idx:, 0].astype(str).str.contains('State Total', case=False, na=False)].index[0]\n\nalfalfa_df = df.iloc[start_idx:end_idx].copy()\nalfalfa_df = alfalfa_df[~alfalfa_df[0].astype(str).str.contains('State Total|Sum of Others', case=False, na=False)]\nalfalfa_df[5] = pd.to_numeric(alfalfa_df[5], errors='coerce')\n\nresult = int((alfalfa_df[5] >= 100000000).sum())"
+  },
+  {
+   "id": "nr_nass_usda_gov_county_agricultural_commissioners_report#2",
+   "answer": "729057000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\n\nstart_idx = df[df[0].astype(str).str.contains('^Alfalfa', case=False, na=False)].index[0] + 1\nend_idx = df.iloc[start_idx:][df.iloc[start_idx:, 0].astype(str).str.contains('State Total', case=False, na=False)].index[0]\n\nalfalfa_df = df.iloc[start_idx:end_idx].copy()\nalfalfa_df = alfalfa_df[~alfalfa_df[0].astype(str).str.contains('State Total|Sum of Others', case=False, na=False)]\nalfalfa_df[5] = pd.to_numeric(alfalfa_df[5], errors='coerce')\n\nresult = int(alfalfa_df[alfalfa_df[5] >= 100000000][5].sum())"
+  },
+  {
+   "id": "nr_nass_usda_gov_county_agricultural_commissioners_report#3",
+   "answer": "67950",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\n\nstart_idx = df[df[0].astype(str).str.contains('^Alfalfa', case=False, na=False)].index[0] + 1\nend_idx = df.iloc[start_idx:][df.iloc[start_idx:, 0].astype(str).str.contains('State Total', case=False, na=False)].index[0]\n\nalfalfa_df = df.iloc[start_idx:end_idx].copy()\nalfalfa_df = alfalfa_df[~alfalfa_df[0].astype(str).str.contains('State Total|Sum of Others', case=False, na=False)]\nalfalfa_df[1] = pd.to_numeric(alfalfa_df[1], errors='coerce')\n\nresult = float(alfalfa_df[alfalfa_df[1] >= 40000][1].mean())"
+  },
+  {
+   "id": "nr_nass_usda_gov_county_agricultural_commissioners_report#4",
+   "answer": "300700",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\n\nstart_idx = df[df[0].astype(str).str.contains('^Alfalfa', case=False, na=False)].index[0] + 1\nend_idx = df.iloc[start_idx:][df.iloc[start_idx:, 0].astype(str).str.contains('State Total', case=False, na=False)].index[0]\n\nalfalfa_df = df.iloc[start_idx:end_idx].copy()\nalfalfa_df = alfalfa_df[~alfalfa_df[0].astype(str).str.contains('State Total|Sum of Others', case=False, na=False)]\nalfalfa_df[1] = pd.to_numeric(alfalfa_df[1], errors='coerce')\nalfalfa_df[5] = pd.to_numeric(alfalfa_df[5], errors='coerce')\n\nresult = int(alfalfa_df[alfalfa_df[5] >= 100000000][1].sum())"
+  },
+  {
+   "id": "nr_nass_usda_gov_county_agricultural_commissioners_report#5",
+   "answer": "Kings",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\n\nstart_idx = df[df[0].astype(str).str.contains('^Alfalfa', case=False, na=False)].index[0] + 1\nend_idx = df.iloc[start_idx:][df.iloc[start_idx:, 0].astype(str).str.contains('State Total', case=False, na=False)].index[0]\n\nalfalfa_df = df.iloc[start_idx:end_idx].copy()\nalfalfa_df[5] = pd.to_numeric(alfalfa_df[5], errors='coerce')\n\nfresno_val = alfalfa_df[alfalfa_df[0].astype(str).str.strip().str.lower() == 'fresno'][5].values[0]\nkings_val = alfalfa_df[alfalfa_df[0].astype(str).str.strip().str.lower() == 'kings'][5].values[0]\n\nresult = 'Kings' if kings_val > fresno_val else 'Fresno'"
+  },
+  {
+   "id": "nr_nass_usda_gov_county_agricultural_commissioners_report#6",
+   "answer": "[\"Imperial\", \"Tulare\", \"Merced\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\n\nstart_idx = df[df[0].astype(str).str.contains('^Alfalfa', case=False, na=False)].index[0] + 1\nend_idx = df.iloc[start_idx:][df.iloc[start_idx:, 0].astype(str).str.contains('State Total', case=False, na=False)].index[0]\n\nalfalfa_df = df.iloc[start_idx:end_idx].copy()\nalfalfa_df = alfalfa_df[~alfalfa_df[0].astype(str).str.contains('State Total|Sum of Others', case=False, na=False)]\nalfalfa_df[5] = pd.to_numeric(alfalfa_df[5], errors='coerce')\n\ntop_3 = alfalfa_df.sort_values(by=5, ascending=False).head(3)\nresult = top_3[0].str.strip().tolist()"
+  }
+ ]
+}

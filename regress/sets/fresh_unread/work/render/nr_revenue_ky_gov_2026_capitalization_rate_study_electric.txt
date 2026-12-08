@@ -1,0 +1,1119 @@
+FILE nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx (Excel workbook) with 19 sheet(s): ["Cover Sheet", "Yield CapRate", "Direct CapRates", "S&D", "Market to Book Ratios", "Maintenance CapEx", "Beta for CAPM", "Dividends ", "Earnings", "Debt", "Direct GCF", "Direct NOPAT", "CAPM", "Growth & Inflation Rates", "Indicated Yield Equity Rate ", "Single Stage Div Growth Model", "Two-Stage Dividend Growth Model", "Multiples", "Info"]
+
+### Sheet "Cover Sheet": 34 rows x 5 columns (Excel rows 1..34, columns A..E)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: A=KENTUCKY
+r8: (blank)
+r9: E=2026 CAPITALIZATION RATE STUDY
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: A=Electric Utilities
+r17: (blank)
+r18: (blank)
+r19: (blank)
+r20: (blank)
+r21: (blank)
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: (blank)
+r26: (blank)
+r27: (blank)
+r28: (blank)
+r29: (blank)
+r30: (blank)
+r31: (blank)
+r32: (blank)
+r33: (blank)
+r34: A=#VALUE!
+
+### Sheet "Yield CapRate": 29 rows x 7 columns (Excel rows 1..29, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: (blank)
+r10: D=YIELD CAPITALIZATION RATE CONCLUSION
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: D=Electric Utilities
+r17: (blank)
+r18: (blank)
+r19: B=Source of | C=Capital | D=Cost of Capital | E=Marginal | F=Cost of Capital | G=Weighted
+r20: B=Capital | C=Structure | D=Rate | E=Tax Rate | F=After Tax | G=Cost
+r21: (blank)
+r22: (blank)
+r23: B=EQUITY | C=0.59 | D=0.0888 | F=0.0888 | G=0.052392
+r24: (blank)
+r25: B=DEBT | C=0.41 | D=0.0588 | E=0.26 | F=0.043512 | G=0.01783992
+r26: (blank)
+r27: B=WACC | C=1 | G=0.07023192
+r28: (blank)
+r29: F=Selected | G=0.0702
+
+### Sheet "Direct CapRates": 64 rows x 7 columns (Excel rows 1..64, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: (blank)
+r10: (blank)
+r11: D=DIRECT CAPITALIZATION RATE CONCLUSION
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: D=Electric Utilities
+r16: D=NOI After Tax  (NOPAT)
+r17: (blank)
+r18: (blank)
+r19: B=Source of | C=Capital | D=Capitalization | E=Marginal | F=Capitalization Rate | G=Weighted
+r20: B=Capital | C=Structure | D=Rate | E=Tax Rate | F=After Tax | G=CAP RATE
+r21: (blank)
+r22: (blank)
+r23: B=EQUITY | C=0.59 | D=0.05675 | F=0.05675 | G=0.0334825
+r24: (blank)
+r25: B=DEBT | C=0.41 | D=0.0588 | E=0.26 | F=0.043512 | G=0.01783992
+r26: (blank)
+r27: B=TOTAL | C=1 | G=0.05132242
+r28: (blank)
+r29: F=Selected | G=0.0513
+r30: (blank)
+r31: F=Multiplier | G=19.49317739
+r32: (blank)
+r33: (blank)
+r34: A=KENTUCKY DEPARTMENT OF REVENUE
+r35: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r36: A=2026 Tax Year
+r37: (blank)
+r38: (blank)
+r39: (blank)
+r40: (blank)
+r41: (blank)
+r42: (blank)
+r43: (blank)
+r44: D=DIRECT CAPITALIZATION RATE CONCLUSION
+r45: (blank)
+r46: (blank)
+r47: (blank)
+r48: D=Electric Utilities
+r49: D=GCF After Tax
+r50: (blank)
+r51: (blank)
+r52: B=Source of | C=Capital | D=Capitalization | E=Marginal | F=Capitalization Rate | G=Weighted
+r53: B=Capital | C=Structure | D=Rate | E=Tax Rate | F=After Tax | G=CAP RATE
+r54: (blank)
+r55: (blank)
+r56: B=EQUITY | C=0.59 | D=0.1191 | E=- | F=0.1191 | G=0.070269
+r57: (blank)
+r58: B=DEBT | C=0.41 | D=0.0588 | E=0.26 | F=0.043512 | G=0.01783992
+r59: (blank)
+r60: B=TOTAL | C=1 | G=0.08810892
+r61: (blank)
+r62: F=Selected | G=0.0881
+r63: (blank)
+r64: F=Multiplier | G=11.3507378
+
+### Sheet "S&D": 86 rows x 10 columns (Excel rows 1..86, columns A..J)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: A=Electric Utilities | F=CAPITAL STRUCTURE
+r13: F=YEAR END 12/31/2025
+r14: (blank)
+r15: (blank)
+r16: D=4th Qtr | E=4th Qtr | F=4th Qtr | G=Year End | H=Dec. 31, 2025 | I=Dec. 31, 2025 | J=Dec. 31, 2025
+r17: B=Ticker | C=Industry | D=Stock Price | E=Stock Price | F=Average | G=Dec. 31, 2025 | H=Common Stock | I=Preferred Stock | J=Long Term Debt **
+r18: A=Company | B=Symbol | C=Group | D=High | E=Low | F=Stock Price | G=Stock Price | H=Shares Outstanding * | J=& Finance Leases
+r19: H=Shares Issued less Treasury | I=Book Value | J=Book Value
+r20: A=VL | B=VL | C=VL | D=VL | E=VL | F=Calculated | G=VL | H=10K / SEC | I=10K / SEC | J=10K / SEC
+r21: (blank)
+r22: A=Alliant Energy | B=LNT | C=Electric Utility - Cent | D=69.75 | E=64.3 | F=67.025 | G=65.01 | H=257137261 | J=12028000000
+r23: A=AMEREN Corporation | B=AEE | C=Electric Utility - Cent | D=106.73 | E=96.57 | F=101.65 | G=99.86 | H=276400000 | J=19187000000
+r24: A=American Electric Power | B=AEP | C=Electric Utility - Cent | D=124.8 | E=113.34 | F=119.07 | G=115.31 | H=540861473 | I=38000000 | J=47322000000
+r25: A=Centerpoint Energy | B=CNP | C=Electric Utility - Cent | D=40.49 | E=37.22 | F=38.855 | G=38.34 | H=652869575 | J=22480000000
+r26: A=CMS Energy | B=CMS | C=Electric Utility - Cent | D=76.11 | E=68.82 | F=72.465 | G=69.93 | H=306400000 | I=224000000 | J=18898000000
+r27: A=DTE Energy | B=DTE | C=Electric Utility - Cent | D=143.79 | E=126.23 | F=135.01 | G=128.98 | H=207745154 | J=23092000000
+r28: A=Duke Energy | B=DUK | C=Electric Utility - East | D=130.03 | E=113.9 | F=121.965 | G=117.21 | H=778000000 | I=973000000 | J=87212000000
+r29: A=Entergy Corp | B=ETR | C=Electric Utility - Cent | D=98.58 | E=90.87 | F=94.725 | G=92.43 | H=452339365 | J=2596279000
+r30: A=Evergy Inc | B=EVRG | C=Electric Utility - Cent | D=79.32 | E=71.93 | F=75.625 | G=72.49 | H=230262674 | J=5233100000
+r31: A=FirstEnergy Corp | B=FE | C=Electric Utility - East | D=48.2 | E=43.88 | F=46.04 | G=44.77 | H=578000000 | J=6704000000
+r32: A=OGE Energy Corp. | B=OGE | C=Electric Utility - Cent | D=47.33 | E=42.23 | F=44.78 | G=42.7 | H=40400000 | J=4961700000
+r33: A=Otter Tail Corp | B=OTTR | C=Electric Utility - Cent | D=86.48 | E=74.15 | F=80.315 | G=80.81 | H=41905520 | J=1043517000
+r34: A=PPL Corporation | B=PPL | C=Electric Utility - East | D=38.27 | E=33.17 | F=35.72 | G=35.02 | H=751041000 | J=18894000000
+r35: A=The Southern Company | B=SO | C=Electric Utility - East | D=100.84 | E=83.8 | F=92.32 | G=87.2 | H=1099000000 | J=65649000000
+r36: A=WEC Energy Group | B=WEC | C=Electric Utility - Cent | D=118.19 | E=109.25 | F=113.72 | G=105.46 | H=325461519 | I=30400000 | J=20389500000
+r37: (blank)
+r38: (blank)
+r39: (blank)
+r40: (blank)
+r41: D=Dec. 31, 2025 | E=Dec. 31, 2025 | F=Dec. 31, 2025 | G=Dec. 31, 2025 | H=Dec. 31, 2025 | I=Dec. 31, 2025 | J=Dec. 31, 2025
+r42: B=Ticker | C=Industry | D=Common Stock | E=Preferred Stock *** | F=Operating Leases **** | G=Long Term Debt | H=Total Market Value | I=% Common Stock | J=% LT Debt & Pref Stock
+r43: A=Company | B=Symbol | C=Group | D=FMV | E=FMV | F=FMV / PV | G=FMV | H=CS+LTD +PS +OL | J=& Op Leases
+r44: A=VL | B=VL | C=VL | D=Calculated | E=10K / SEC | F=10K / SEC | G=10K / SEC | H=Calculated | I=Calculated | J=Calculated
+r45: (blank)
+r46: A=Alliant Energy | B=LNT | C=Electric Utility - Cent | D=1.671649334e+10 | E=0 | F=21000000 | G=1.142402991e+10 | H=2.816152325e+10 | I=0.5935933645 | J=0.4064066355
+r47: A=AMEREN Corporation | B=AEE | C=Electric Utility - Cent | D=27601304000 | E=0 | G=17433000000 | H=45034304000 | I=0.6128950944 | J=0.3871049056
+r48: A=American Electric Power | B=AEP | C=Electric Utility - Cent | D=6.236673645e+10 | E=38000000 | F=137000000 | G=44930000000 | H=1.074717365e+11 | I=0.5803082607 | J=0.4196917393
+r49: A=Centerpoint Energy | B=CNP | C=Electric Utility - Cent | D=2.503101951e+10 | E=0 | F=62000000 | G=2.308577557e+10 | H=4.817879508e+10 | I=0.5195443237 | J=0.4804556763
+r50: A=CMS Energy | B=CMS | C=Electric Utility - Cent | D=2.1426552e+10 | E=224000000 | F=22000000 | G=2.008896492e+10 | H=4.176151692e+10 | I=0.5130692939 | J=0.4869307061
+r51: A=DTE Energy | B=DTE | C=Electric Utility - Cent | D=2.679496996e+10 | E=0 | F=267000000 | G=2.136251181e+10 | H=4.842448177e+10 | I=0.5533351929 | J=0.4466648071
+r52: A=Duke Energy | B=DUK | C=Electric Utility - East | D=91189380000 | E=973000000 | F=1271000000 | G=79863000000 | H=173296380000 | I=0.5262047597 | J=0.4737952403
+r53: A=Entergy Corp | B=ETR | C=Electric Utility - Cent | D=4.180972751e+10 | E=0 | F=76642000 | G=28208822000 | H=7.009519151e+10 | I=0.5964706938 | J=0.4035293062
+r54: A=Evergy Inc | B=EVRG | C=Electric Utility - Cent | D=1.669174124e+10 | E=0 | F=44600000 | G=5081917739 | H=2.181825898e+10 | I=0.7650354346 | J=0.2349645654
+r55: A=FirstEnergy Corp | B=FE | C=Electric Utility - East | D=25877060000 | E=0 | F=287000000 | G=6542941417 | H=3.270700142e+10 | I=0.791178001 | J=0.208821999
+r56: A=OGE Energy Corp. | B=OGE | C=Electric Utility - Cent | D=1725080000 | E=0 | F=29200000 | G=4786212622 | H=6540492622 | I=0.2637538332 | J=0.7362461668
+r57: A=Otter Tail Corp | B=OTTR | C=Electric Utility - Cent | D=3386385071 | E=0 | F=26891000 | G=923639000 | H=4336915071 | I=0.7808280807 | J=0.2191719193
+r58: A=PPL Corporation | B=PPL | C=Electric Utility - East | D=2.630145582e+10 | E=0 | F=109000000 | G=18488000000 | H=44898455820 | I=0.5857986726 | J=0.4142013274
+r59: A=The Southern Company | B=SO | C=Electric Utility - East | D=95832800000 | E=0 | F=1484000000 | G=59935875000 | H=157252675000 | I=0.6094192038 | J=0.3905807962
+r60: A=WEC Energy Group | B=WEC | C=Electric Utility - Cent | D=3.432317179e+10 | E=30400000 | F=76100000 | G=1.99735104e+10 | H=5.440318219e+10 | I=0.6309037525 | J=0.3690962475
+r61: H=High | I=0.791178001 | J=0.7362461668
+r62: H=Low | I=0.2637538332 | J=0.208821999
+r63: H=Median | I=0.5935933645 | J=0.4064066355
+r64: H=Mean | I=0.5948225308 | J=0.4051774692
+r65: (blank)
+r66: H=Selected > | I=0.59 | J=0.41
+r67: (blank)
+r68: (blank)
+r69: (blank)
+r70: A=Notes:
+r71: A=The capital structure of this industry is a representative or typical capital structure of...
+r72: A=Guideline companies were selected from Electric (East & Central) Value Line Industry group...
+r73: A=* Outstanding stock shares are generally already net of Treasury stock shares
+r74: A=** Debt includes  LT Debt , Current portion of LT Debt, and Finance leases from 10K
+r75: A=*** Market value of preferred stock assumed to equal book value
+r76: A=*** Market value of operating leases for all companies including the airlines and railroad...
+r77: (blank)
+r78: (blank)
+r79: A=Companies excluded from the study >
+r80: A=MGE Energy (MGEE) - Removed due to a lack of a ValueLine review sheet
+r81: A=ALLETE (ALE) has been acquired by a partnership led by Canada Pension Plan Investment Boar...
+r82: A=Companies added to the study >
+r83: A=Evergy Inc (EVRG) - provides electric service to customers in Kansas and Missouri via coal...
+r84: (blank)
+r85: A=Companies for consideration as future adds to the study >
+r86: A=Black Hills (BKH) - a western company, provides gas service to 1.1 million customers in NE...
+
+### Sheet "Market to Book Ratios": 76 rows x 6 columns (Excel rows 1..76, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: A=Electric Utilities | E=Market to Book Ratios - Obsolescence Measurement
+r10: E=YEAR END 12/31/2025
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: B=Ticker | C=Industry | D=Market Value | E=Book Value | F=Market to
+r18: B=Symbol | C=Group | D=Common Total Equity | E=Common Total Equity | F=Book Ratio
+r19: A=Company
+r20: A=VL | B=VL | C=VL | D=VL | E=10K
+r21: (blank)
+r22: A=Alliant Energy | B=LNT | C=Electric Utility - Cent | D=1.671649334e+10 | E=7334000000 | F=2.279314608
+r23: A=AMEREN Corporation | B=AEE | C=Electric Utility - Cent | D=27601304000 | E=13401000000 | F=2.059645101
+r24: A=American Electric Power | B=AEP | C=Electric Utility - Cent | D=6.236673645e+10 | E=6613000000 | F=9.43092945
+r25: A=Centerpoint Energy | B=CNP | C=Electric Utility - Cent | D=2.503101951e+10 | E=11153000000 | F=2.244330629
+r26: A=CMS Energy | B=CMS | C=Electric Utility - Cent | D=2.1426552e+10 | E=12578000000 | F=1.703494355
+r27: A=DTE Energy | B=DTE | C=Electric Utility - Cent | D=2.679496996e+10 | E=12510000000 | F=2.14188409
+r28: A=Duke Energy | B=DUK | C=Electric Utility - East | D=91189380000 | E=51842000000 | F=1.758986536
+r29: A=Entergy Corp | B=ETR | C=Electric Utility - Cent | D=4.180972751e+10 | E=17014167000 | F=2.457347898
+r30: A=Evergy Inc | B=EVRG | C=Electric Utility - Cent | D=1.669174124e+10 | E=10221300000 | F=1.633035058
+r31: A=FirstEnergy Corp | B=FE | C=Electric Utility - East | D=25877060000 | E=2840000000 | F=9.111640845
+r32: A=OGE Energy Corp. | B=OGE | C=Electric Utility - Cent | D=1725080000 | E=4640900000 | F=0.3717123834
+r33: A=Otter Tail Corp | B=OTTR | C=Electric Utility - Cent | D=3386385071 | E=2612233000 | F=1.29635644
+r34: A=PPL Corporation | B=PPL | C=Electric Utility - East | D=2.630145582e+10 | E=14077000000 | F=1.86839922
+r35: A=The Southern Company | B=SO | C=Electric Utility - East | D=95832800000 | E=33208000000 | F=2.885834739
+r36: A=WEC Energy Group | B=WEC | C=Electric Utility - Cent | D=3.432317179e+10 | E=12425400000 | F=2.762339385
+r37: E=AVERAGE | F=2.933683382
+r38: (blank)
+r39: (blank)
+r40: (blank)
+r41: (blank)
+r42: (blank)
+r43: B=Ticker | C=Industry | D=Market Value | E=Book Value | F=Market to
+r44: B=Symbol | C=Group | D=Long Term Debt | E=Long Term Debt | F=Book Ratio
+r45: A=Company
+r46: A=VL | B=VL | C=VL | D=10K | E=10K
+r47: (blank)
+r48: A=Alliant Energy | B=LNT | C=Electric Utility - Cent | D=1.142402991e+10 | E=12028000000 | F=0.9497863248
+r49: A=AMEREN Corporation | B=AEE | C=Electric Utility - Cent | D=17433000000 | E=19187000000 | F=0.908583937
+r50: A=American Electric Power | B=AEP | C=Electric Utility - Cent | D=44930000000 | E=47322000000 | F=0.9494526859
+r51: A=Centerpoint Energy | B=CNP | C=Electric Utility - Cent | D=2.308577557e+10 | E=22480000000 | F=1.026947312
+r52: A=CMS Energy | B=CMS | C=Electric Utility - Cent | D=2.008896492e+10 | E=18898000000 | F=1.063020686
+r53: A=DTE Energy | B=DTE | C=Electric Utility - Cent | D=2.136251181e+10 | E=23092000000 | F=0.9251044436
+r54: A=Duke Energy | B=DUK | C=Electric Utility - East | D=79863000000 | E=87212000000 | F=0.9157340733
+r55: A=Entergy Corp | B=ETR | C=Electric Utility - Cent | D=28208822000 | E=2596279000 | F=10.86509655
+r56: A=Evergy Inc | B=EVRG | C=Electric Utility - Cent | D=5081917739 | E=5233100000 | F=0.9711103818
+r57: A=FirstEnergy Corp | B=FE | C=Electric Utility - East | D=6542941417 | E=6704000000 | F=0.9759757484
+r58: A=OGE Energy Corp. | B=OGE | C=Electric Utility - Cent | D=4786212622 | E=4961700000 | F=0.9646316025
+r59: A=Otter Tail Corp | B=OTTR | C=Electric Utility - Cent | D=923639000 | E=1043517000 | F=0.8851211815
+r60: A=PPL Corporation | B=PPL | C=Electric Utility - East | D=18488000000 | E=18894000000 | F=0.9785116968
+r61: A=The Southern Company | B=SO | C=Electric Utility - East | D=59935875000 | E=65649000000 | F=0.9129746835
+r62: A=WEC Energy Group | B=WEC | C=Electric Utility - Cent | D=1.99735104e+10 | E=20389500000 | F=0.9795978519
+r63: E=AVERAGE | F=1.618109944
+r64: (blank)
+r65: (blank)
+r66: (blank)
+r67: (blank)
+r68: C=Capital | D=Market
+r69: C=Structure | D=to Book | E=Composite
+r70: A=EQUITY | C=0.59 | D=2.933683382 | E=1.730873196
+r71: A=DEBT | C=0.41 | D=1.618109944 | E=0.6634250769
+r72: D=Total | E=2.394298273
+r73: (blank)
+r74: (blank)
+r75: A=A market to book ratio over one would be an indication of no obsolescence.
+r76: A=Common Total Equity excludes 'noncontrolling interests' equity value.
+
+### Sheet "Maintenance CapEx": 76 rows x 12 columns (Excel rows 1..76, columns A..L)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: A=Electric Utilities | G=Maintenance Capital Expenditures
+r9: G=Estimate using Guideline Companies
+r10: G=YEAR END 12/31/2025
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: A=A | B=B | C=C | D=D | E=E | F=F | G=G | H=H | I=I | J=J | K=K | L=L
+r15: B=Ticker | C=Inflation | D=PP&E Gross | E=PP&E Gross | F=PP&E | G=Depreciation | H=Average Life of | I=* | J=* | K=Replacement | L=RC as % of
+r16: A=Company | B=Symbol | C=Rate % | D=Current Year | E=Previous Year | F=Average | G=Expense | H=Assets | K=Cost | L=Depreciation
+r17: A=VL | B=VL | C=CPI | D=10K Balance Sheet | E=10K Balance Sheet | F=(D+E)/2 | G=10K Income Statement | H=F/G | I=C*H | J=1/(1=C)^H | K=(G*I) / (1-J) | L=K/G
+r18: (blank)
+r19: (blank)
+r20: A=Alliant Energy | B=LNT | C=0.0228 | D=24437000000 | E=22943000000 | F=23690000000 | G=846000000 | H=28.00236407 | I=0.6384539007 | J=0.5319082326 | K=1153901943 | L=1.363950288
+r21: A=AMEREN Corporation | B=AEE | C=0.0228 | D=29663000000 | E=29663000000 | F=29663000000 | G=1568000000 | H=18.91772959 | I=0.4313242347 | J=0.6528025147 | K=1947930007 | L=1.242302301
+r22: A=American Electric Power | B=AEP | C=0.0228 | D=120579000000 | E=108602000000 | F=114590500000 | G=3380000000 | H=33.90251479 | I=0.7729773373 | J=0.4656611349 | K=4889525300 | L=1.446605118
+r23: A=Centerpoint Energy | B=CNP | C=0.0228 | D=44676000000 | E=42667000000 | F=43671500000 | G=1530000000 | H=28.54346405 | I=0.6507909804 | J=0.5254591441 | K=2098260218 | L=1.371411907
+r24: A=CMS Energy | B=CMS | C=0.0228 | D=24437000000 | E=35200000000 | F=29818500000 | G=1306000000 | H=22.83192956 | I=0.5205679939 | J=0.5976665986 | K=1689797063 | L=1.293872177
+r25: A=DTE Energy | B=DTE | C=0.0228 | D=56213000000 | E=40840000000 | F=48526500000 | G=1664000000 | H=29.1625601 | I=0.6649063702 | J=0.5181763153 | K=2296284378 | L=1.379978592
+r26: A=Duke Energy | B=DUK | C=0.0228 | D=190409000000 | E=180806000000 | F=185607500000 | G=6324000000 | H=29.34969956 | I=0.6691731499 | J=0.5159948042 | K=8743399940 | L=1.38257431
+r27: A=Entergy Corp | B=ETR | C=0.0228 | D=81605615000 | E=74867690000 | F=78236652500 | G=2077692000 | H=37.65555843 | I=0.8585467321 | J=0.4278829638 | K=3117885964 | L=1.500648779
+r28: A=Evergy Inc | B=EVRG | C=0.0228 | D=27800100000 | E=37188500000 | F=32494300000 | G=1162900000 | H=27.94247141 | I=0.6370883481 | J=0.5326269097 | K=1585179069 | L=1.363125865
+r29: A=FirstEnergy Corp | B=FE | C=0.0228 | D=15273000000 | E=13808000000 | F=14540500000 | G=356000000 | H=40.84410112 | I=0.9312455056 | J=0.3982051465 | K=550891052.1 | L=1.547446776
+r30: A=OGE Energy Corp. | B=OGE | C=0.0228 | D=17068800000 | E=17068800000 | F=17068800000 | G=559800000 | H=30.4908896 | I=0.695192283 | J=0.50288914 | K=782860869.3 | L=1.39846529
+r31: A=Otter Tail Corp | B=OTTR | C=0.0228 | D=3815934000 | E=3815934000 | F=3815934000 | G=118107000 | H=32.30912647 | I=0.7366480835 | J=0.4826923436 | K=168184820.2 | L=1.424003829
+r32: A=PPL Corporation | B=PPL | C=0.0228 | D=42860000000 | E=40470000000 | F=41665000000 | G=1312000000 | H=31.75685976 | I=0.7240564024 | J=0.4887395657 | K=1858078459 | L=1.416218338
+r33: A=The Southern Company | B=SO | C=0.0228 | D=144815000000 | E=143532000000 | F=144173500000 | G=5501000000 | H=26.20859844 | I=0.5975560444 | J=0.5538586822 | K=7367969899 | L=1.339387366
+r34: A=WEC Energy Group | B=WEC | C=0.0228 | D=50017400000 | E=57330400000 | F=53673900000 | G=1478500000 | H=36.30294217 | I=0.8277070815 | J=0.441131511 | K=2189718948 | L=1.481040885
+r35: (blank)
+r36: K=High | L=1.547446776
+r37: K=Low | L=1.242302301
+r38: K=Median | L=1.38257431
+r39: K=Mean | L=1.396735455
+r40: (blank)
+r41: K=Selected > | L=1.3967
+r42: (blank)
+r43: (blank)
+r44: A=Notes:
+r45: A=*Cornell, B. & Gerger, R. (2017) Estimating Terminal Values with Inflation : The Inputs Ma...
+r46: (blank)
+r47: A=Property, Plant & Equipment includes CWIP, but should exclude intangibles and the associat...
+r48: (blank)
+r49: A=KENTUCKY DEPARTMENT OF REVENUE
+r50: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r51: A=2026 Tax Year
+r52: (blank)
+r53: (blank)
+r54: (blank)
+r55: (blank)
+r56: G=Maintenance Capital Expenditures and Change in Working Capital
+r57: G=YEAR END 12/31/2025
+r58: (blank)
+r59: (blank)
+r60: (blank)
+r61: (blank)
+r62: A=g = b X ROE | C=The plowback ratio is multiplied by Net Cash Flow to estimate the amount of additional cap...
+r63: A=b = g  / ROE | C=It is assumed that the ROE is a fixed (unchanging) rate.
+r64: (blank)
+r65: A=g = LT growth rate
+r66: A=b = reinvestment rate
+r67: A=ROE = Return on equity (or return on investment)
+r68: (blank)
+r69: (blank)
+r70: (blank)
+r71: (blank)
+r72: (blank)
+r73: A=Aswath Damodaran's model to determine the Reinvesment Rate >
+r74: (blank)
+r75: A=Reinvestment Rate = | D=Capital Expenditures - Depreciation + Change in Working Capital
+r76: D=EBIT (1-Tax Rate)
+
+### Sheet "Beta for CAPM": 42 rows x 8 columns (Excel rows 1..42, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: A=Electric Utilities
+r9: E=BETA SELECTION for CAPM
+r10: E=YEAR END 12/31/2025
+r11: (blank)
+r12: (blank)
+r13: B=Ticker | C=Industry | D=Actual | E=Return on | F=Retained to | G=Financial | H=Levered Beta
+r14: A=Company | B=Symbol | C=Group | D=Tax Rate | E=Shareholders Equity | F=Common Equity | G=Strength | H=Current
+r15: A=VL | B=VL | C=VL | D=VL | E=Vl Projected 2026 | F=Vl Projected 2026 | G=VL | H=Vl Projected 2026
+r16: (blank)
+r17: (blank)
+r18: A=Alliant Energy | B=LNT | C=Electric Utility - Cent | D=0.02 | E=0.115 | F=0.04 | G=A | H=0.8
+r19: A=AMEREN Corporation | B=AEE | C=Electric Utility - Cent | D=0.12 | E=0.11 | F=0.05 | G=A | H=0.8
+r20: A=American Electric Power | B=AEP | C=Electric Utility - Cent | D=0.21 | E=0.1 | F=0.04 | G=A | H=0.7
+r21: A=Centerpoint Energy | B=CNP | C=Electric Utility - Cent | D=0.16 | E=0.105 | F=0.05 | G=B++ | H=0.8
+r22: A=CMS Energy | B=CMS | C=Electric Utility - Cent | D=0.2 | E=0.12 | F=0.05 | G=B++ | H=0.7
+r23: A=DTE Energy | B=DTE | C=Electric Utility - Cent | D=0.05 | E=0.125 | F=0.05 | G=B++ | H=0.8
+r24: A=Duke Energy | B=DUK | C=Electric Utility - East | D=0.11 | E=0.1 | F=0.035 | G=A | H=0.65
+r25: A=Entergy Corp | B=ETR | C=Electric Utility - Cent | D=0.2 | E=0.095 | F=0.025 | G=A | H=0.8
+r26: A=Evergy Inc | B=EVRG | C=Electric Utility - Cent | D=0.06 | E=0.08 | F=0.03 | G=B++ | H=0.8
+r27: A=FirstEnergy Corp | B=FE | C=Electric Utility - East | D=0.21 | E=0.115 | F=0.035 | G=B++ | H=0.75
+r28: A=OGE Energy Corp. | B=OGE | C=Electric Utility - Cent | D=0.15 | E=0.1 | F=0.03 | G=B++ | H=0.85
+r29: A=Otter Tail Corp | B=OTTR | C=Electric Utility - Cent | D=0.175 | E=0.115 | F=0.065 | G=B++ | H=0.9
+r30: A=PPL Corporation | B=PPL | C=Electric Utility - East | D=0.21 | E=0.085 | F=0.035 | G=A+ | H=0.8
+r31: A=The Southern Company | B=SO | C=Electric Utility - East | D=0.15 | E=0.13 | F=0.035 | G=A | H=0.65
+r32: A=WEC Energy Group | B=WEC | C=Electric Utility - Cent | D=0.19 | E=0.125 | F=0.04 | G=A | H=0.7
+r33: G=High | H=0.9
+r34: G=Low | H=0.65
+r35: G=Median | H=0.8
+r36: G=Mean | H=0.7666666667
+r37: (blank)
+r38: G=Selected | H=0.77
+r39: (blank)
+r40: (blank)
+r41: A=Return on Shareholders Equity -- Annual net profit divided by year-end shareholders equity...
+r42: A=Retained to Common Equity -- Net profit less all common and preferred dividends divided by...
+
+### Sheet "Dividends ": 38 rows x 11 columns (Excel rows 1..38, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: A=Electric Utilities
+r7: E=Dividend Data
+r8: E=YEAR END 12/31/2025
+r9: (blank)
+r10: B=Ticker | C=Industry | D=Stock | E=Dividends | F=Dividend | G=Dividends | H=Dividend | I=Dividends | J=Dividend | K=Short Term
+r11: B=Symbol | C=Group | D=Price | E=Per Share | F=Yield | G=Per Share | H=Yield | I=Per Share | J=Yield | K=Growth Rate
+r12: A=Company | E=Historic | F=Historic | G=1 Yr Projected | H=1 Yr Projected | I=3-5 Yr Projected | J=3-5 Yr Projected | K=(1)
+r13: A=VL | B=VL | C=VL | D=Year End | E=VL | G=VL | I=VL
+r14: (blank)
+r15: (blank)
+r16: A=Alliant Energy | B=LNT | C=Electric Utility - Cent | D=65.01 | E=2.15 | F=0.0330718351 | G=2.28 | H=0.03507152746 | I=2.72 | J=0.04183971697 | K=0.06058305888
+r17: A=AMEREN Corporation | B=AEE | C=Electric Utility - Cent | D=99.86 | E=3.03 | F=0.03034247947 | G=3.2 | H=0.03204486281 | I=3.57 | J=0.03575005007 | K=0.03714484384
+r18: A=American Electric Power | B=AEP | C=Electric Utility - Cent | D=115.31 | E=3.98 | F=0.03451565346 | G=4.08 | H=0.03538288093 | I=4.31 | J=0.03737750412 | K=0.0184484128
+r19: A=Centerpoint Energy | B=CNP | C=Electric Utility - Cent | D=38.34 | E=0.95 | F=0.02477829943 | G=1.15 | H=0.02999478352 | I=1.25 | J=0.03260302556 | K=0.0281837227
+r20: A=CMS Energy | B=CMS | C=Electric Utility - Cent | D=69.93 | E=2.3 | F=0.03289003289 | G=2.5 | H=0.03575003575 | I=3.1 | J=0.04433004433 | K=0.07433707099
+r21: A=DTE Energy | B=DTE | C=Electric Utility - Cent | D=128.98 | E=4.71 | F=0.0365172895 | G=4.95 | H=0.03837804311 | I=5.7 | J=0.04419289812 | K=0.04814946963
+r22: A=Duke Energy | B=DUK | C=Electric Utility - East | D=117.21 | E=4.3 | F=0.03668628957 | G=4.42 | H=0.037710093 | I=5.3 | J=0.04521798481 | K=0.06239136813
+r23: A=Entergy Corp | B=ETR | C=Electric Utility - Cent | D=92.43 | E=2.6 | F=0.02812939522 | G=2.68 | H=0.02899491507 | I=3 | J=0.03245699448 | K=0.03831426397
+r24: A=Evergy Inc | B=EVRG | C=Electric Utility - Cent | D=72.49 | E=2.78 | F=0.03835011726 | G=2.8 | H=0.03862601738 | I=3.1 | J=0.04276451924 | K=0.03450966907
+r25: A=FirstEnergy Corp | B=FE | C=Electric Utility - East | D=44.77 | E=1.86 | F=0.04154567791 | G=1.94 | H=0.04333258879 | I=2.24 | J=0.05003350458 | K=0.04909647906
+r26: A=OGE Energy Corp. | B=OGE | C=Electric Utility - Cent | D=42.7 | E=1.7 | F=0.03981264637 | G=1.7 | H=0.03981264637 | I=1.85 | J=0.04332552693 | K=0.02858677399
+r27: A=Otter Tail Corp | B=OTTR | C=Electric Utility - Cent | D=80.81 | E=2.31 | F=0.02858557109 | G=2.5 | H=0.03093676525 | I=3.15 | J=0.03898032422 | K=0.08008229826
+r28: A=PPL Corporation | B=PPL | C=Electric Utility - East | D=35.02 | E=1.16 | F=0.03312392918 | G=1.23 | H=0.03512278698 | I=1.44 | J=0.04111936037 | K=0.05394786126
+r29: A=The Southern Company | B=SO | C=Electric Utility - East | D=87.2 | E=3.04 | F=0.03486238532 | G=3.14 | H=0.03600917431 | I=3.44 | J=0.03944954128 | K=0.03088352295
+r30: A=WEC Energy Group | B=WEC | C=Electric Utility - Cent | D=105.46 | E=3.81 | F=0.03612744168 | G=4 | H=0.03792907263 | I=4.59 | J=0.04352361085 | K=0.04692980704
+r31: (blank)
+r32: D=High | E=4.71 | F=0.04154567791 | G=4.95 | H=0.04333258879 | I=5.7 | J=0.05003350458 | K=0.08008229826
+r33: D=Low | E=0.95 | F=0.02477829943 | G=1.15 | H=0.02899491507 | I=1.25 | J=0.03245699448 | K=0.0184484128
+r34: D=Median | E=2.6 | F=0.03451565346 | G=2.68 | H=0.03575003575 | I=3.1 | J=0.04183971697 | K=0.04692980704
+r35: D=Mean | E=2.712 | F=0.03395593623 | G=2.838 | H=0.03567307956 | I=3.250666667 | J=0.04086430706 | K=0.04610590817
+r36: (blank)
+r37: (blank)
+r38: A=(1)    4 Year compound annual growth rate (CAGR)  - 3 periods
+
+### Sheet "Earnings": 38 rows x 11 columns (Excel rows 1..38, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: A=Electric Utilities
+r7: E=Earnings Data
+r8: E=YEAR END 12/31/2025
+r9: (blank)
+r10: B=Ticker | C=Industry | D=Stock | E=Earnings | F=Earnings | G=Earnings | H=Earnings | I=Earnings | J=Earnings | K=Short Term
+r11: B=Symbol | C=Group | D=Price | E=Per Share | F=Yield | G=Per Share | H=Yield | I=Per Share | J=Yield | K=Growth Rate
+r12: A=Company | E=Historic | F=Historic | G=1 Yr Projected | H=1 Yr Projected | I=3-5 Yr Projected | J=3-5 Yr Projected | K=(1)
+r13: A=VL | B=VL | C=VL | D=Year End | E=VL | G=VL | I=VL
+r14: (blank)
+r15: (blank)
+r16: A=Alliant Energy | B=LNT | C=Electric Utility - Cent | D=65.01 | E=3.45 | F=0.05306875865 | G=3.7 | H=0.05691432087 | I=4.55 | J=0.06998923243 | K=0.07136278732
+r17: A=AMEREN Corporation | B=AEE | C=Electric Utility - Cent | D=99.86 | E=5.35 | F=0.05357500501 | G=5.8 | H=0.05808131384 | I=7.15 | J=0.07160024034 | K=0.07224167434
+r18: A=American Electric Power | B=AEP | C=Electric Utility - Cent | D=115.31 | E=6.3 | F=0.05463533085 | G=6.8 | H=0.05897146822 | I=7.5 | J=0.06504206053 | K=0.03319933243
+r19: A=Centerpoint Energy | B=CNP | C=Electric Utility - Cent | D=38.34 | E=1.9 | F=0.04955659885 | G=2.1 | H=0.05477308294 | I=2.4 | J=0.06259780908 | K=0.04551591715
+r20: A=CMS Energy | B=CMS | C=Electric Utility - Cent | D=69.93 | E=3.8 | F=0.05434005434 | G=4.1 | H=0.05863005863 | I=5.15 | J=0.07364507365 | K=0.07896607754
+r21: A=DTE Energy | B=DTE | C=Electric Utility - Cent | D=128.98 | E=7.7 | F=0.05969917817 | G=8.3 | H=0.06435106218 | I=9.5 | J=0.07365483021 | K=0.04604051128
+r22: A=Duke Energy | B=DUK | C=Electric Utility - East | D=117.21 | E=6.7 | F=0.05716235816 | G=7.1 | H=0.06057503626 | I=8.5 | J=0.07251940961 | K=0.06182641648
+r23: A=Entergy Corp | B=ETR | C=Electric Utility - Cent | D=92.43 | E=3.6 | F=0.03894839338 | G=3.9 | H=0.04219409283 | I=4.35 | J=0.047062642 | K=0.03707034701
+r24: A=Evergy Inc | B=EVRG | C=Electric Utility - Cent | D=72.49 | E=4.25 | F=0.05862877638 | G=4.55 | H=0.06276727825 | I=5.3 | J=0.0731135329 | K=0.05217543375
+r25: A=FirstEnergy Corp | B=FE | C=Electric Utility - East | D=44.77 | E=2.7 | F=0.06030824213 | G=2.9 | H=0.06477551932 | I=3.6 | J=0.0804109895 | K=0.07473526861
+r26: A=OGE Energy Corp. | B=OGE | C=Electric Utility - Cent | D=42.7 | E=2.45 | F=0.05737704918 | G=2.6 | H=0.06088992974 | I=3.15 | J=0.0737704918 | K=0.06605366755
+r27: A=Otter Tail Corp | B=OTTR | C=Electric Utility - Cent | D=80.81 | E=5.4 | F=0.06682341294 | G=5.05 | H=0.06249226581 | I=6.5 | J=0.08043558965 | K=0.08777897288
+r28: A=PPL Corporation | B=PPL | C=Electric Utility - East | D=35.02 | E=1.95 | F=0.05568246716 | G=2.1 | H=0.05996573387 | I=2.65 | J=0.07567104512 | K=0.08062628339
+r29: A=The Southern Company | B=SO | C=Electric Utility - East | D=87.2 | E=4.55 | F=0.05217889908 | G=4.8 | H=0.05504587156 | I=6 | J=0.06880733945 | K=0.07721734502
+r30: A=WEC Energy Group | B=WEC | C=Electric Utility - Cent | D=105.46 | E=5.6 | F=0.05310070169 | G=6 | H=0.05689360895 | I=7.25 | J=0.06874644415 | K=0.06511275473
+r31: (blank)
+r32: D=High | E=7.7 | F=0.06682341294 | G=8.3 | H=0.06477551932 | I=9.5 | J=0.08043558965 | K=0.08777897288
+r33: D=Low | E=1.9 | F=0.03894839338 | G=2.1 | H=0.04219409283 | I=2.4 | J=0.047062642 | K=0.03319933243
+r34: D=Median | E=4.25 | F=0.05463533085 | G=4.55 | H=0.05897146822 | I=5.3 | J=0.07251940961 | K=0.06605366755
+r35: D=Mean | E=4.38 | F=0.05500568173 | G=4.653333333 | H=0.05848804288 | I=5.57 | J=0.07047111536 | K=0.06332818597
+r36: (blank)
+r37: (blank)
+r38: A=(1)    4 Year compound annual growth rate (CAGR)  - 3 periods
+
+### Sheet "Debt": 67 rows x 10 columns (Excel rows 1..67, columns A..J)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: A=Electric Utilities
+r7: E=DEBT RATE for Direct and Yield Approach
+r8: E=YEAR END 12/31/2025
+r9: (blank)
+r10: B=Ticker | C=Industry | D=Actual | E=Financial | F=S & P | G=Numeric | H=Moody's Bond | I=Numeric | J=Mergent Bond
+r11: A=Company | B=Symbol | C=Group | D=Tax Rate | E=Strength | F=Rating | G=Rating | H=Rating | I=Rating | J=Debt Rate
+r12: A=VL | B=VL | C=VL | D=VL | E=VL | F=S&P | H=Moody's Bond | J=Mergent Bond
+r13: (blank)
+r14: (blank)
+r15: A=Alliant Energy | B=LNT | C=Electric Utility - Cent | D=0.02 | E=A | F=BBB+ | G=10 | H=Baa2 | I=11 | J=0.0588
+r16: A=AMEREN Corporation | B=AEE | C=Electric Utility - Cent | D=0.12 | E=A | F=BBB+ | G=10 | H=Baa1 | I=10 | J=0.0588
+r17: A=American Electric Power | B=AEP | C=Electric Utility - Cent | D=0.21 | E=A | F=BBB+ | G=10 | H=Baa2 | I=11 | J=0.0588
+r18: A=Centerpoint Energy | B=CNP | C=Electric Utility - Cent | D=0.16 | E=B++ | F=BBB+ | G=10 | H=Baa2 | I=11 | J=0.0588
+r19: A=CMS Energy | B=CMS | C=Electric Utility - Cent | D=0.2 | E=B++ | F=BBB+ | G=10 | H=Baa2 | I=11 | J=0.0588
+r20: A=DTE Energy | B=DTE | C=Electric Utility - Cent | D=0.05 | E=B++ | F=BBB+ | G=10 | H=Baa2 | I=11 | J=0.0588
+r21: A=Duke Energy | B=DUK | C=Electric Utility - East | D=0.11 | E=A | F=BBB+ | G=10 | H=Baa2 | I=11 | J=0.0588
+r22: A=Entergy Corp | B=ETR | C=Electric Utility - Cent | D=0.2 | E=A | F=BBB+ | G=10 | H=Baa2 | I=11 | J=0.0588
+r23: A=Evergy Inc | B=EVRG | C=Electric Utility - Cent | D=0.06 | E=B++ | F=BBB+ | G=10 | H=Baa2 | I=11 | J=0.0588
+r24: A=FirstEnergy Corp | B=FE | C=Electric Utility - East | D=0.21 | E=B++ | F=BBB+ | G=10 | H=Baa3 | I=12 | J=0.0588
+r25: A=OGE Energy Corp. | B=OGE | C=Electric Utility - Cent | D=0.15 | E=B++ | F=BBB+ | G=10 | H=Baa1 | I=10 | J=0.0588
+r26: A=Otter Tail Corp | B=OTTR | C=Electric Utility - Cent | D=0.175 | E=B++ | F=BBB | G=11 | H=Baa2 | I=11 | J=0.0588
+r27: A=PPL Corporation | B=PPL | C=Electric Utility - East | D=0.21 | E=A+ | F=A- | G=9 | H=Baa1 | I=10 | J=0.0588
+r28: A=The Southern Company | B=SO | C=Electric Utility - East | D=0.15 | E=A | F=A- | G=9 | H=Baa1 | I=10 | J=0.0588
+r29: A=WEC Energy Group | B=WEC | C=Electric Utility - Cent | D=0.19 | E=A | F=A- | G=9 | H=Baa1 | I=10 | J=0.0588
+r30: (blank)
+r31: E=High | G=11 | I=12 | J=0.0588
+r32: E=Low | G=9 | I=10 | J=0.0588
+r33: E=Median | G=10 | I=11 | J=0.0588
+r34: E=Mean | G=9.866666667 | I=10.73333333 | J=0.0588
+r35: (blank)
+r36: (blank)
+r37: H=Indicated Rate of Debt > | J=0.0588
+r38: (blank)
+r39: (blank)
+r40: (blank)
+r41: A=Bond Rating Scale
+r42: A=Moody's Rating | B=Scale | C=S&P Rating | D=Corporate                          December Avg | E=Utility                                                December Avg
+r43: A=Aaa1 | B=1 | C=AAA+ | D=0.0531 | E=0.0531
+r44: A=Aaa2 | B=2 | C=AAA | D=0.0531 | E=0.0531 | F=Obligations rated Aaa are judged to be of the highest quality, with minimal risk.
+r45: A=Aaa3 | B=3 | C=AAA- | D=0.0531 | E=0.0531
+r46: A=Aa1 | B=4 | C=AA+ | D=0.0549 | E=0.0557
+r47: A=Aa2 | B=5 | C=AA | D=0.0549 | E=0.0557 | F=Obligations rated Aa are judged to be of high quality, with minimal risk.
+r48: A=Aa3 | B=6 | C=AA- | D=0.0549 | E=0.0557
+r49: A=A1 | B=7 | C=A+ | D=0.0563 | E=0.0568
+r50: A=A2 | B=8 | C=A | D=0.0563 | E=0.0568 | F=Obligations rated A are considered upper-medium-grade and are sub­ject to low credit risk.
+r51: A=A3 | B=9 | C=A- | D=0.0563 | E=0.0568
+r52: A=Baa1 | B=10 | C=BBB+ | D=0.059 | E=0.0588
+r53: A=Baa2 | B=11 | C=BBB | D=0.059 | E=0.0588 | F=Obligations rated Baa are subject to moderate credit risk. They are considered medium-grad...
+r54: A=Baa3 | B=12 | C=BBB- | D=0.059 | E=0.0588
+r55: A=Ba1 | B=13 | C=BB+ | D=0.0813 | E=0.0814
+r56: A=Ba2 | B=14 | C=BB | D=0.0813 | E=0.0814 | F=Obligations rated Ba are judged to have speculative elements and are subject to substantia...
+r57: A=Ba3 | B=15 | C=BB- | D=0.0813 | E=0.0814
+r58: A=B1 | B=16 | C=B+ | D=0.0899 | E=0.09
+r59: A=B2 | B=17 | C=B | D=0.0899 | E=0.09 | F=Obligations rated B are considered speculative and are subject to high credit risk.
+r60: A=B3 | B=18 | C=B- | D=0.0899 | E=0.09
+r61: A=Caa1 | B=19 | C=CCC+ | D=0.0985 | E=0.0986
+r62: A=Caa2 | B=20 | C=CCC | D=0.0985 | E=0.0986 | F=Obligations rated Caa are judged to be of poor standing and are subject to very high credi...
+r63: A=Caa3 | B=21 | C=CCC- | D=0.0985 | E=0.0986
+r64: A=Ca1 | B=22 | C=CC+
+r65: A=Ca2 | B=23 | C=CC | F=Obligations rated Ca are highly speculative and are likely in, or very near, default, with...
+r66: A=Ca3 | B=24 | C=CC-
+r67: A=C1  C2  C3 | B=25 | C=C | F=Obligations rated C are the lowest-rated class of bonds and are typical­ly in default, wit...
+
+### Sheet "Direct GCF": 40 rows x 13 columns (Excel rows 1..40, columns A..M)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: A=Electric Utilities
+r7: (blank)
+r8: (blank)
+r9: D=GCF CASH FLOW MULTIPLE & EQUITY RATE | K=GCF CASH FLOW MULTIPLE & EQUITY RATE (1 Yr Projected VL)
+r10: D=YEAR END 12/31/2025 | K=YEAR END 12/31/2025
+r11: (blank)
+r12: B=Ticker | D=Gross Cash Flow | E=Gross Cash Flow | F=Computed | H=Ticker | J=Gross Cash Flow | L=Gross Cash Flow | M=Computed
+r13: A=Company | B=Symbol | C=Price | E=Multiple | F=Inverse | H=Symbol | I=Price | L=Multiple | M=Inverse
+r14: C=Year End | D=VL Historic | I=Year End | J=VL Projected
+r15: (blank)
+r16: (blank)
+r17: A=Alliant Energy | B=LNT | C=65.01 | D=6.75 | E=9.631111111 | F=0.10383018 | H=LNT | I=65.01 | J=7 | L=9.287142857 | M=0.1076757422
+r18: A=AMEREN | B=AEE | C=99.86 | D=11.65 | E=8.57167382 | F=0.1166633287 | H=AEE | I=99.86 | J=12.25 | L=8.151836735 | M=0.1226717404
+r19: A=American Electric Power | B=AEP | C=115.31 | D=12.8 | E=9.00859375 | F=0.1110051166 | H=AEP | I=115.31 | J=13.5 | L=8.541481481 | M=0.117075709
+r20: A=Centerpoint Energy | B=CNP | C=38.34 | D=4.35 | E=8.813793103 | F=0.113458529 | H=CNP | I=38.34 | J=4.65 | L=8.24516129 | M=0.1212832551
+r21: A=CMS Energy | B=CMS | C=69.93 | D=8.2 | E=8.52804878 | F=0.1172601173 | H=CMS | I=69.93 | J=8.65 | L=8.084393064 | M=0.1236951237
+r22: A=DTE Energy | B=DTE | C=128.98 | D=16.75 | E=7.700298507 | F=0.1298650954 | H=DTE | I=128.98 | J=17.45 | L=7.391404011 | M=0.1352922934
+r23: A=Duke Energy | B=DUK | C=117.21 | D=15.75 | E=7.441904762 | F=0.1343742002 | H=DUK | I=117.21 | J=16.5 | L=7.103636364 | M=0.1407729716
+r24: A=Entergy Corp | B=ETR | C=92.43 | D=9.95 | E=9.289447236 | F=0.1076490317 | H=ETR | I=92.43 | J=10.6 | L=8.719811321 | M=0.1146813805
+r25: A=Evergy Inc | B=EVRG | C=72.49 | D=10.4 | E=6.970192308 | F=0.1434680646 | H=EVRG | I=72.49 | J=10.95 | L=6.620091324 | M=0.151055318
+r26: A=FirstEnergy Corp | B=FE | C=44.77 | D=5.55 | E=8.066666667 | F=0.1239669421 | H=FE | I=44.77 | J=5.9 | L=7.588135593 | M=0.1317846772
+r27: A=OGE Energy Corp. | B=OGE | C=42.7 | D=5.25 | E=8.133333333 | F=0.1229508197 | H=OGE | I=42.7 | J=5.5 | L=7.763636364 | M=0.1288056206
+r28: A=Otter Tail Corp | B=OTTR | C=80.81 | D=8.55 | E=9.451461988 | F=0.1058037372 | H=OTTR | I=80.81 | J=8.55 | L=9.451461988 | M=0.1058037372
+r29: A=PPL Corp | B=PPL | C=35.02 | D=3.8 | E=9.215789474 | F=0.1085094232 | H=PPL | I=35.02 | J=3.95 | L=8.865822785 | M=0.1127926899
+r30: A=Southern Company | B=SO | C=87.2 | D=8.85 | E=9.853107345 | F=0.1014908257 | H=SO | I=87.2 | J=9.05 | L=9.635359116 | M=0.1037844037
+r31: A=WEC Energy Group | B=WEC | C=105.46 | D=11.15 | E=9.458295964 | F=0.10572729 | H=WEC | I=105.46 | J=11.55 | L=9.130735931 | M=0.1095201972
+r32: (blank)
+r33: C=High | D=16.75 | E=9.853107345 | F=0.1434680646 | I=High | J=17.45 | L=9.635359116 | M=0.151055318
+r34: C=Low | D=3.8 | E=6.970192308 | F=0.1014908257 | I=Low | J=3.95 | L=6.620091324 | M=0.1037844037
+r35: C=Median | D=8.85 | E=8.813793103 | F=0.113458529 | I=Median | J=9.05 | L=8.24516129 | M=0.1212832551
+r36: C=Mean | D=9.316666667 | E=8.67558121 | F=0.1164015134 | I=Mean | J=9.736666667 | L=8.305340682 | M=0.1217796573
+r37: (blank)
+r38: D=Selected | E=8.68 | F=0.1164 | J=Selected | L=8.31 | M=0.1218
+r39: (blank)
+r40: E=SELECTED AVERAGE > | G=8.495 | H=0.1191
+
+### Sheet "Direct NOPAT": 75 rows x 13 columns (Excel rows 1..75, columns A..M)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: A=Electric Utilities
+r7: (blank)
+r8: E=NOPAT CASH FLOW MULTIPLE & EQUITY RATE | K=NOPAT CASH FLOW MULTIPLE & EQUITY RATE (1 Yr Projected VL)
+r9: E=YEAR END 12/31/2025 | K=YEAR END 12/31/2025
+r10: (blank)
+r11: C=Ticker | E=NOPAT | F=NOPAT | G=Computed | I=Ticker | K=NOPAT | L=NOPAT | M=Computed
+r12: A=Company | C=Symbol | D=Price | E=Earnings | F=Multiple | G=Inverse | I=Symbol | J=Price | K=Earnings | L=Multiple | M=Inverse
+r13: D=Year End | E=VL Historic | J=Year End | K=VL Projected NOI
+r14: (blank)
+r15: (blank)
+r16: A=Alliant Energy | C=LNT | D=65.01 | E=3.45 | F=18.84347826 | G=0.05306875865 | I=LNT | J=65.01 | K=3.7 | L=17.57027027 | M=0.05691432087
+r17: A=AMEREN Corporation | C=AEE | D=99.86 | E=5.35 | F=18.66542056 | G=0.05357500501 | I=AEE | J=99.86 | K=5.8 | L=17.21724138 | M=0.05808131384
+r18: A=American Electric Power | C=AEP | D=115.31 | E=6.3 | F=18.3031746 | G=0.05463533085 | I=AEP | J=115.31 | K=6.8 | L=16.95735294 | M=0.05897146822
+r19: A=Centerpoint Energy | C=CNP | D=38.34 | E=1.9 | F=20.17894737 | G=0.04955659885 | I=CNP | J=38.34 | K=2.1 | L=18.25714286 | M=0.05477308294
+r20: A=CMS Energy | C=CMS | D=69.93 | E=3.8 | F=18.40263158 | G=0.05434005434 | I=CMS | J=69.93 | K=4.1 | L=17.05609756 | M=0.05863005863
+r21: A=DTE Energy | C=DTE | D=128.98 | E=7.7 | F=16.75064935 | G=0.05969917817 | I=DTE | J=128.98 | K=8.3 | L=15.53975904 | M=0.06435106218
+r22: A=Duke Energy | C=DUK | D=117.21 | E=6.7 | F=17.49402985 | G=0.05716235816 | I=DUK | J=117.21 | K=7.1 | L=16.5084507 | M=0.06057503626
+r23: A=Entergy Corp | C=ETR | D=92.43 | E=3.6 | F=25.675 | G=0.03894839338 | I=ETR | J=92.43 | K=3.9 | L=23.7 | M=0.04219409283
+r24: A=Evergy Inc | C=EVRG | D=72.49 | E=4.25 | F=17.05647059 | G=0.05862877638 | I=EVRG | J=72.49 | K=4.55 | L=15.93186813 | M=0.06276727825
+r25: A=FirstEnergy Corp | C=FE | D=44.77 | E=2.7 | F=16.58148148 | G=0.06030824213 | I=FE | J=44.77 | K=2.9 | L=15.43793103 | M=0.06477551932
+r26: A=OGE Energy Corp. | C=OGE | D=42.7 | E=2.45 | F=17.42857143 | G=0.05737704918 | I=OGE | J=42.7 | K=2.6 | L=16.42307692 | M=0.06088992974
+r27: A=Otter Tail Corp | C=OTTR | D=80.81 | E=5.4 | F=14.96481481 | G=0.06682341294 | I=OTTR | J=80.81 | K=5.05 | L=16.0019802 | M=0.06249226581
+r28: A=PPL Corporation | C=PPL | D=35.02 | E=1.95 | F=17.95897436 | G=0.05568246716 | I=PPL | J=35.02 | K=2.1 | L=16.67619048 | M=0.05996573387
+r29: A=The Southern Company | C=SO | D=87.2 | E=4.55 | F=19.16483516 | G=0.05217889908 | I=SO | J=87.2 | K=4.8 | L=18.16666667 | M=0.05504587156
+r30: A=WEC Energy Group | C=WEC | D=105.46 | E=5.6 | F=18.83214286 | G=0.05310070169 | I=WEC | J=105.46 | K=6 | L=17.57666667 | M=0.05689360895
+r31: (blank)
+r32: D=High | E=7.7 | F=25.675 | G=0.06682341294 | J=High | K=8.3 | L=23.7 | M=0.06477551932
+r33: D=Low | E=1.9 | F=14.96481481 | G=0.03894839338 | J=Low | K=2.1 | L=15.43793103 | M=0.04219409283
+r34: D=Median | E=4.25 | F=18.3031746 | G=0.05463533085 | J=Median | K=4.55 | L=16.95735294 | M=0.05897146822
+r35: D=Mean | E=4.38 | F=18.42004148 | G=0.05500568173 | J=Mean | K=4.653333333 | L=17.26804632 | M=0.05848804288
+r36: (blank)
+r37: E=Selected | F=18.42 | G=0.055 | K=Selected | L=17.27 | M=0.0585
+r38: (blank)
+r39: (blank)
+r40: (blank)
+r41: G=SELECTED AVERAGE > | I=17.845 | J=0.05675
+r42: (blank)
+r43: (blank)
+r44: (blank)
+r45: (blank)
+r46: E=NOPAT CASH FLOW MULTIPLE & EQUITY RATE (LT 29-31 Yr Projected VL)
+r47: E=YEAR END 12/31/2025
+r48: (blank)
+r49: C=Ticker | D=Share | E=NOPAT Earnings | F=NOPAT | G=Computed
+r50: A=Company | C=Symbol | D=Price | E=Per Share | F=Multiple | G=Inverse
+r51: D=Year End | E=VL LT Projected NOI
+r52: (blank)
+r53: (blank)
+r54: A=Alliant Energy | C=LNT | D=65.01 | E=4.55 | F=14.28791209 | G=0.06998923243
+r55: A=AMEREN Corporation | C=AEE | D=99.86 | E=7.15 | F=13.96643357 | G=0.07160024034
+r56: A=American Electric Power | C=AEP | D=115.31 | E=7.5 | F=15.37466667 | G=0.06504206053
+r57: A=Centerpoint Energy | C=CNP | D=38.34 | E=2.4 | F=15.975 | G=0.06259780908
+r58: A=CMS Energy | C=CMS | D=69.93 | E=5.15 | F=13.57864078 | G=0.07364507365
+r59: A=DTE Energy | C=DTE | D=128.98 | E=9.5 | F=13.57684211 | G=0.07365483021
+r60: A=Duke Energy | C=DUK | D=117.21 | E=8.5 | F=13.78941176 | G=0.07251940961
+r61: A=Entergy Corp | C=ETR | D=92.43 | E=4.35 | F=21.24827586 | G=0.047062642
+r62: A=Evergy Inc | C=EVRG | D=72.49 | E=5.3 | F=13.67735849 | G=0.0731135329
+r63: A=FirstEnergy Corp | C=FE | D=44.77 | E=3.6 | F=12.43611111 | G=0.0804109895
+r64: A=OGE Energy Corp. | C=OGE | D=42.7 | E=3.15 | F=13.55555556 | G=0.0737704918
+r65: A=Otter Tail Corp | C=OTTR | D=80.81 | E=6.5 | F=12.43230769 | G=0.08043558965
+r66: A=PPL Corporation | C=PPL | D=35.02 | E=2.65 | F=13.21509434 | G=0.07567104512
+r67: A=The Southern Company | C=SO | D=87.2 | E=6 | F=14.53333333 | G=0.06880733945
+r68: A=WEC Energy Group | C=WEC | D=105.46 | E=7.25 | F=14.5462069 | G=0.06874644415
+r69: (blank)
+r70: D=High | E=9.5 | F=21.24827586 | G=0.08043558965
+r71: D=Low | E=2.4 | F=12.43230769 | G=0.047062642
+r72: D=Median | E=5.3 | F=13.78941176 | G=0.07251940961
+r73: D=Mean | E=5.57 | F=14.41287668 | G=0.07047111536
+r74: (blank)
+r75: E=Selected | F=14.41 | G=0.0705
+
+### Sheet "CAPM": 81 rows x 7 columns (Excel rows 1..81, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: A=Electric Utilities
+r7: E=CAPITAL ASSET PRICING MODEL (CAPM)
+r8: E=YEAR END 12/31/2025
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: A=KE = Rf + (B  X  ERP)
+r14: A=CAPM Models | B=Equity Risk Premium (ERP) | C=Industry Beta (B) | D=Industry Risk Premium | E=Risk Free Rate (Rf) | F=Indicated Equity Rate
+r15: (blank)
+r16: A=Three Stage Ex Ante  Version 1  (1) | B=0.0294 | C=0.77 | D=0.022638 | E=0.0481 | F=0.070738
+r17: A=Three Stage Ex Ante  Version 2   (2) | B=0.0298 | C=0.77 | D=0.022946 | E=0.0481 | F=0.071046
+r18: (blank)
+r19: A=Damodaran Implied ERP Ex Ante   Trailing 12 mo Cash Yield (3) | B=0.0423 | C=0.77 | D=0.032571 | E=0.0481 | F=0.080671
+r20: A=Damodaran Implied ERP Ex Ante   Avg CF Yield Last 10 Yrs (3) | B=0.0618 | C=0.77 | D=0.047586 | E=0.0481 | F=0.095686
+r21: A=Damodaran Implied ERP Ex Ante   Net Cash Yield (3) | B=0.0396 | C=0.77 | D=0.030492 | E=0.0481 | F=0.078592
+r22: A=Damodaran Implied ERP Ex Ante   Norm. Earnings & Payout (3) | B=0.0362 | C=0.77 | D=0.027874 | E=0.0481 | F=0.075974
+r23: (blank)
+r24: A=The CFO Survey  (4) | B=0.0561 | C=0.77 | D=0.043197 | E=0.0481 | F=0.091297
+r25: (blank)
+r26: A=P. Fernandez, T. Garcia de Santos & J.F.Acin  (5) | B=0.055 | C=0.77 | D=0.04235 | E=0.0481 | F=0.09045
+r27: (blank)
+r28: A=BVR - Historical, Arithmetic Mean  (6) | B=0.0678 | C=0.77 | D=0.052206 | E=0.0481 | F=0.100306
+r29: A=BVR - Historical, Geometric Mean  (7) | B=0.0554 | C=0.77 | D=0.042658 | E=0.0481 | F=0.090758
+r30: (blank)
+r31: A=KROLL Ex Post  - ERP Historical (8) | B=0.0737 | C=0.77 | D=0.056749 | E=0.0481 | F=0.104849
+r32: A=KROLL Ex Post - ERP Supply Side (8) | B=0.0631 | C=0.77 | D=0.048587 | E=0.0481 | F=0.096687
+r33: A=KROLL Ex Ante - ERP Conditional (8) | B=0.05 | C=0.77 | D=0.0385 | E=0.0481 | F=0.0866
+r34: (blank)
+r35: (blank)
+r36: (blank)
+r37: (blank)
+r38: (blank)
+r39: A=KE = Rf + (B  X  ERP X  75%) = (ERP  X  25%)
+r40: A=Empirical CAPM Models | B=Equity Risk Premium (ERP) | C=Industry Beta (B) | D=Weighted Industry Risk Premium (75%) | E=Weighted Equity Risk Premium (25%) | F=Risk Free Rate (Rf) | G=Indicated Equity Rate
+r41: (blank)
+r42: A=Three Stage Ex Ante  Version 1  (1) | B=0.0294 | C=0.77 | D=0.0169785 | E=0.00735 | F=0.0481 | G=0.0724285
+r43: A=Three Stage Ex Ante  Version 2   (2) | B=0.0298 | C=0.77 | D=0.0172095 | E=0.00745 | F=0.0481 | G=0.0727595
+r44: (blank)
+r45: A=Damodaran Implied ERP Ex Ante   Trailing 12 mo Cash Yield (3) | B=0.0423 | C=0.77 | D=0.02442825 | E=0.010575 | F=0.0481 | G=0.08310325
+r46: A=Damodaran Implied ERP Ex Ante   Avg CF Yield Last 10 Yrs (3) | B=0.0618 | C=0.77 | D=0.0356895 | E=0.01545 | F=0.0481 | G=0.0992395
+r47: A=Damodaran Implied ERP Ex Ante   Net Cash Yield (3) | B=0.0396 | C=0.77 | D=0.022869 | E=0.0099 | F=0.0481 | G=0.080869
+r48: A=Damodaran Implied ERP Ex Ante   Norm. Earnings & Payout (3) | B=0.0362 | C=0.77 | D=0.0209055 | E=0.00905 | F=0.0481 | G=0.0780555
+r49: (blank)
+r50: A=The CFO Survey  (4) | B=0.0561 | C=0.77 | D=0.03239775 | E=0.014025 | F=0.0481 | G=0.09452275
+r51: (blank)
+r52: A=P. Fernandez, T. Garcia de Santos & J.F.Acin  (5) | B=0.055 | C=0.77 | D=0.0317625 | E=0.01375 | F=0.0481 | G=0.0936125
+r53: (blank)
+r54: A=BVR - Historical, Arithmetic Mean  (6) | B=0.0678 | C=0.77 | D=0.0391545 | E=0.01695 | F=0.0481 | G=0.1042045
+r55: A=BVR - Historical, Geometric Mean  (7) | B=0.0554 | C=0.77 | D=0.0319935 | E=0.01385 | F=0.0481 | G=0.0939435
+r56: (blank)
+r57: A=KROLL Ex Post  - ERP Historical (8) | B=0.0737 | C=0.77 | D=0.04256175 | E=0.018425 | F=0.0481 | G=0.10908675
+r58: A=KROLL Ex Post - ERP Supply Side (8) | B=0.0631 | C=0.77 | D=0.03644025 | E=0.015775 | F=0.0481 | G=0.10031525
+r59: A=KROLL Ex Ante - ERP Conditional (8) | B=0.05 | C=0.77 | D=0.028875 | E=0.0125 | F=0.0481 | G=0.089475
+r60: (blank)
+r61: (blank)
+r62: (blank)
+r63: (blank)
+r64: A=Notes:
+r65: (blank)
+r66: A=(1) Three Stage Dividend Growth Model, S&P 500.  The Three Stage Ex Ante calculations were...
+r67: A=(2) Three Stage Dividend Growth Model, S&P 500.  The Three Stage Ex Ante calculations were...
+r68: (blank)
+r69: A=(3) Implied Equity Risk Premium on January 2, 2026 as determined by Dr. Aswath Damodaran
+r70: A=http://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html
+r71: (blank)
+r72: A=(4) The CFO Survey (2025). Data & Results December 17, 2025. Mean average annual S&P retur...
+r73: A=https://www.richmondfed.org/research/national_economy/cfo_survey
+r74: (blank)
+r75: A=(5) Fernandez, P., Garcia D., & Acin, J. F. (2025). Survey: Market Risk Premium and Risk-F...
+r76: A=Fernandez, P., Garcia D., & Acin, J. F. (2025). Survey: Market Risk Pre
+r77: (blank)
+r78: A=(6) & (7) Business Valuation Resources, Cost of Capital Professional. (2026). Historical E...
+r79: A=https://www.bvresources.com/products/faqs/cost-of-capital-professional
+r80: (blank)
+r81: A=(8) KROLL, Cost of Capital Navigator. (2026).  See Montana Cap Rate Study.
+
+### Sheet "Growth & Inflation Rates": 108 rows x 8 columns (Excel rows 1..108, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: A=Electric Utilities | E=GROWTH & INFLATION RATES
+r8: E=YEAR END 12/31/2025
+r9: (blank)
+r10: (blank)
+r11: A=SHORT-TERM GROWTH RATES (5 years)
+r12: (blank)
+r13: B=Zacks Investment Research | C=CFRA                                    S&P Net Advantage | D=Value Line Earnings | E=Value Line Dividends | F=KY DOR                Dividends Growth Rate  (Median / Average) | G=KY DOR                    Earnings Growth Rate                  (Median / Average) | H=Yahoo Finance
+r14: (blank)
+r15: A=Electric Utilities | F=0.04692980704 | G=0.06605366755
+r16: F=0.04610590817 | G=0.06332818597
+r17: (blank)
+r18: A=RISK FREE RATE (Rf)
+r19: D=RISK FREE RATE (Rf)
+r20: C=Federal Reserve Statistical Release (January 2, 2026)  Treasury Constant Maturities, Nomin...
+r21: C=10-year U.S. Treasury coupon bonds | D=0.0419
+r22: C=20-year U.S. Treasury coupon bonds | D=0.0481
+r23: C=30-year U.S. Treasury coupon bonds | D=0.0486 | G=KDOR Selected Risk Free Rate (Rf) >
+r24: C=Value Line Investment Survey (January 10, 2026)  Selected Yields on Taxable U.S. Treasury ... | G=0.0481
+r25: C=10-year U.S. Treasury coupon bonds | D=0.0412
+r26: C=20-year U.S. Treasury coupon bonds | D=0
+r27: C=30-year U.S. Treasury coupon bonds | D=0.0483
+r28: C=Damodaran selected Risk-Free rate (January 1, 2026) (7) : | D=0.0418
+r29: C=KROLL Cost of Capital Navigator Risk-Free rate Ex Post  (January 1, 2026) : | D=0.0479
+r30: (blank)
+r31: E=Inflation and Gross Domestic Product (GDP) Data
+r32: E=YEAR END 12/31/2025
+r33: A=INFLATION (CPI) & GROSS DOMESTIC PRODUCT (GDP)
+r34: (blank)
+r35: D=Inflation | E=Real LT Growth | F=Nominal
+r36: A=Source | D=CPI | E=GDP | F=Growth
+r37: (blank)
+r38: A=Federal Reserve Statistical Release  10 Yr Inflation protected Treasury securities (1) | D=0.0225 | E=na | F=na
+r39: A=Federal Reserve Statistical Release  20 Yr Inflation protected Treasury securities (1) | D=0.0242 | E=na | F=na
+r40: A=Federal Reserve Statistical Release  30 Yr Inflation protected Treasury securities (1) | D=0.0223 | E=na | F=na
+r41: A=Federal Reserve Bank of Philadelphia / Livingston Survey Mean  (2) | D=0.0229 | E=0.0201 | F=0.043
+r42: A=Federal Reserve Bank of Philadelphia / Livingston Survey  Median (2a) | D=0.024 | E=0.02 | F=0.044
+r43: A=Federal Reserve Bank of Philadelphia  /Survey of Professional Forecasters  Mean (2b) | D=0.0234 | E=0.021 | F=0.0444
+r44: A=Congressional Budget Office Real Economic Projections (3) | D=0.023 | E=0.018 | F=0.041
+r45: A=Congressional Budget Office Real Economic Projections (3a) | D=0.023 | E=0.021 | F=0.044
+r46: A=Congressional Budget Office Real Economic Projections (3b) | D=0.023 | E=0.019 | F=0.042
+r47: A=The Trading Economics (4) | D=0.023 | E=0.021 | F=0.044
+r48: A=The World Bank (5) | D=na | E=0.022 | F=na
+r49: A=Federal Reserve Bank "Long Term" Projection - Members & Presidents opinion (6) | D=0.02 | E=0.018 | F=0.038
+r50: C=High | D=0.0242 | E=0.022 | F=0.0444
+r51: C=Low | D=0.02 | E=0.018 | F=0.038
+r52: C=Median | D=0.023 | E=0.0201 | F=0.0431
+r53: C=Average | D=0.02284545455 | E=0.02001111111 | F=0.04285656566
+r54: (blank)
+r55: (blank)
+r56: C=SELECTED > | D=0.0228 | E=0.02 | F=0.0429
+r57: (blank)
+r58: (blank)
+r59: A=The Federal Reserve Bank projects their "long-term" estimate of Change in US real GDP at 1...
+r60: A=The Congressional Budget Office projects the U.S. Real GDP annual growth rate of 2.2% in 2...
+r61: A=The Congressional Budget Office projects the U.S. Inflation CPI 4th Qtr. To 4th Qtr. 2.7% ...
+r62: A=The Congressional Budget Office projects the U.S. Real GDP annual growth rates of 1.8% fro...
+r63: A=The Congressional Budget Office projects the U.S. Real GDP average annual (Yr to Yr) growt...
+r64: (blank)
+r65: A=“Since no firm can grow forever at a rate higher than the growth rate of the economy in wh...
+r66: A=than the overall growth rate of the economy.”  Dr. Aswath Damodaran (n.d.) The Stable Grow...
+r67: A=http://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/stablegrowthrate.htm
+r68: (blank)
+r69: A=SOURCES:
+r70: (blank)
+r71: A=(1)  Federal Reserve Statistical Release
+r72: A=January 2, 2026  Compare inflation indexed securities to non-inflation indexed securities....
+r73: A=http://www.federalreserve.gov/Releases/H15/Current/
+r74: A=Federal Reserve Statisitical Release
+r75: (blank)
+r76: A=(2) (2a)  Federal Reserve Bank of Philadelphia - The Livingston Survey
+r77: A=Dec. 20, 2025, Table 3, pg. 8 Mean Inflation Rate & Real GDP for next 10 yrs.
+r78: A=Dec. 20, 2025, Table 3, pg. 8 Median Annual CPI Rate & Real GDP Growth Rate over next 10 y...
+r79: A=https://www.philadelphiafed.org/research-and-data/real-time-center/livingston-survey
+r80: (blank)
+r81: A=(2b)  Federal Reserve Bank of Philadelphia - Survey of Professional Forecasters
+r82: A=First Qtr. 2026,  Feb. 14, 2026, Table 8 & Table 9, Average (Mean) over next 10 yrs
+r83: A=https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-profess...
+r84: (blank)
+r85: A=(3) (3a) (3b)  The Congressional Budget Office
+r86: A=Real Economic Projections, Table C-1 Table C-2 pages 27 & 28 Annual Avg. Economic Projecti...
+r87: A=Budget and Economic Data | Congressional Budget Office
+r88: A=The Budget and Economic Outlook: 2026 to 2035
+r89: A=https://www.cbo.gov/system/files/2026-01/60870-Outlook-2026.pdf
+r90: A=https://www.cbo.gov/publication/60870
+r91: (blank)
+r92: A=(4) The Trading Economics
+r93: A=Trading Economics, United States,  Full Year GDP Growth Rate Forecast for 2026
+r94: A=https://tradingeconomics.com/united-states/full-year-gdp-growth
+r95: (blank)
+r96: A=(5) The World Bank
+r97: A=January 2025-2026
+r98: A=World Bank Group Flagship Report, GlobalEconomic Prospects,  Page 4  Table 1.1 Real GDP
+r99: A=http://www.worldbank.org/en/publication/global-economic-prospects
+r100: (blank)
+r101: A=(6) Board of Governors of the Federal Reserve System - Federal Reserve Bank Members & Pres...
+r102: A=January 2025-2026
+r103: A=Medium projection value from Dec. 10, 2025 report Table 1
+r104: A=https://www.federalreserve.gov/monetarypolicy/files/fomcprojtabl20251218.pd
+r105: (blank)
+r106: A=(7) Aswath Damoodaran
+r107: A=http://pages.stern.nyu.edu/~adamodar/
+r108: A=Aswath Damoodaran
+
+### Sheet "Indicated Yield Equity Rate ": 60 rows x 4 columns (Excel rows 1..60, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: A=Electric Utilities
+r7: (blank)
+r8: C=EQUITY RATES for YIELD APPROACH
+r9: C=YEAR END 12/31/2025
+r10: (blank)
+r11: (blank)
+r12: D=Kentucky
+r13: C=MODEL | D=YIELD EQUITY RATE
+r14: C=CAPM - Ex Ante, Three Stage - V1 | D=0.070738
+r15: C=CAPM - Ex Ante, Three Stage - V2 | D=0.071046
+r16: C=CAPM - Ex Ante  Damodaran 12 Mo Cash Yield | D=0.080671
+r17: C=CAPM - Ex Ante  Damodaran Avg CF Yield Last 10 Yrs | D=0.095686
+r18: C=CAPM - Ex Ante  Damodaran Net Cash Yield | D=0.078592
+r19: C=CAPM - Ex Ante  Damodaran NEP | D=0.075974
+r20: C=CAPM - The CFO Survey | D=0.091297
+r21: C=CAPM - Fernandez, Banuls, & Acin | D=0.09045
+r22: C=CAPM - Ex Post (BVR Historical, Arithmeic) | D=0.100306
+r23: C=CAPM - Ex Post (BVR Historical, Geometric) | D=0.090758
+r24: C=CAPM - KROLL Ex Post  - ERP Historical | D=0.104849
+r25: C=CAPM - KROLL Ex Post - ERP Supply Side | D=0.096687
+r26: C=CAPM - KROLL Ex Ante - ERP Conditional | D=0.0866
+r27: C=Empirical CAPM - Ex Ante, Three Stage - V1 | D=0.0724285
+r28: C=Empirical CAPM - Ex Ante, Three Stage - V2 | D=0.0727595
+r29: C=Empirical CAPM - Ex Ante  Damodaran 12 Mo Cash Yield | D=0.08310325
+r30: C=Empirical CAPM - Ex Ante  Damodaran Avg CF Yield Last 10 Yrs | D=0.0992395
+r31: C=Empirical CAPM - Ex Ante  Damodaran Net Cash Yield | D=0.080869
+r32: C=Empirical CAPM - Ex Ante  Damodaran NEP | D=0.0780555
+r33: C=Empirical CAPM - The CFO Survey | D=0.09452275
+r34: C=Empirical CAPM - Fernandez, Banuls, & Acin | D=0.0936125
+r35: C=Empirical CAPM - Ex Post (BVR Historical, Arithmeic) | D=0.1042045
+r36: C=Empirical CAPM - Ex Post (BVR Historical, Geometric) | D=0.0939435
+r37: C=Empirical CAPM - KROLL Ex Post  - ERP Historical | D=0.10908675
+r38: C=Empirical CAPM - KROLL Ex Post - ERP Supply Side | D=0.10031525
+r39: C=Empirical CAPM - KROLL Ex Ante - ERP Conditional | D=0.089475
+r40: C=DGM - Single Stage - Dividend Growth | D=0.09
+r41: C=DGM - Single Stage - Earnings Growth | D=0.091
+r42: C=DGM - Two Stage - Dividend Growth | D=0.0878
+r43: C=P/E Ratio - Long Term Projection NOPAT | D=0.0705
+r44: (blank)
+r45: C=High | D=0.10908675
+r46: C=Low | D=0.070738
+r47: C=Median | D=0.09045
+r48: C=Mean | D=0.08876101724
+r49: (blank)
+r50: D=.
+r51: C=Indicated Rate of Equity Selected > | D=0.0888
+r52: (blank)
+r53: (blank)
+r54: (blank)
+r55: (blank)
+r56: (blank)
+r57: (blank)
+r58: (blank)
+r59: A=NOTE:
+r60: A=For rate based companies, the maximum allowed  'rate of return' established by state regul...
+
+### Sheet "Single Stage Div Growth Model": 52 rows x 10 columns (Excel rows 1..52, columns A..J)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: A=Electric Utilities
+r7: F=Yield Equity Rate - DGM (Dividend Growth) & DGM (Earnings Growth)  -- Gordon Growth
+r8: F=YEAR END 12/31/2025
+r9: (blank)
+r10: B=Ticker | C=Industry | D=Stock | E=Common Stock | F=Dividend Yield | G=Projected Short Term | H=Projected Short Term | I=Equity Rate | J=Equity Rate
+r11: A=Company | B=Symbol | C=Group | D=Price (P0) | E=FMV | F=Projected 1 Yr | G=Dividend Growth Rate | H=Earnings Per Share Growth Rate | I=Dividend | J=Earnings
+r12: G=Estimated 23-25 to 29-31 | H=Estimated 23-25 to 29-31
+r13: B=B | C=C | D=D | E=E | F=F | G=G | H=H | I=(F+G) | J=(F+H)
+r14: A=VL | B=VL | C=VL | D=Year End | F=VL | G=VL | H=VL
+r15: (blank)
+r16: (blank)
+r17: A=Alliant Energy | B=LNT | C=Electric Utility - Cent | D=65.01 | E=1.671649334e+10 | F=0.03507152746 | G=0.06 | H=0.06 | I=0.09507152746 | J=0.09507152746
+r18: A=AMEREN Corporation | B=AEE | C=Electric Utility - Cent | D=99.86 | E=27601304000 | F=0.03204486281 | G=0.065 | H=0.065 | I=0.09704486281 | J=0.09704486281
+r19: A=American Electric Power | B=AEP | C=Electric Utility - Cent | D=115.31 | E=6.236673645e+10 | F=0.03538288093 | G=0.055 | H=0.065 | I=0.09038288093 | J=0.1003828809
+r20: A=Centerpoint Energy | B=CNP | C=Electric Utility - Cent | D=38.34 | E=2.503101951e+10 | F=0.02999478352 | G=0.075 | H=0.08 | I=0.1049947835 | J=0.1099947835
+r21: A=CMS Energy | B=CMS | C=Electric Utility - Cent | D=69.93 | E=2.1426552e+10 | F=0.03575003575 | G=0.07 | H=0.08 | I=0.1057500358 | J=0.1157500358
+r22: A=DTE Energy | B=DTE | C=Electric Utility - Cent | D=128.98 | E=2.679496996e+10 | F=0.03837804311 | G=0.035 | H=0.055 | I=0.07337804311 | J=0.09337804311
+r23: A=Duke Energy | B=DUK | C=Electric Utility - East | D=117.21 | E=91189380000 | F=0.037710093 | G=0.04 | H=0.06 | I=0.077710093 | J=0.097710093
+r24: A=Entergy Corp | B=ETR | C=Electric Utility - Cent | D=92.43 | E=4.180972751e+10 | F=0.02899491507 | G=0.045 | H=0.03 | I=0.07399491507 | J=0.05899491507
+r25: A=Evergy Inc | B=EVRG | C=Electric Utility - Cent | D=72.49 | E=1.669174124e+10 | F=0.03862601738 | G=0.05 | H=0.065 | I=0.08862601738 | J=0.1036260174
+r26: A=FirstEnergy Corp | B=FE | C=Electric Utility - East | D=44.77 | E=25877060000 | F=0.04333258879 | G=0.05 | H=0.05 | I=0.09333258879 | J=0.09333258879
+r27: A=OGE Energy Corp. | B=OGE | C=Electric Utility - Cent | D=42.7 | E=1725080000 | F=0.03981264637 | G=0.015 | H=0.03 | I=0.05481264637 | J=0.06981264637
+r28: A=Otter Tail Corp | B=OTTR | C=Electric Utility - Cent | D=80.81 | E=3386385071 | F=0.03093676525 | G=0.085 | H=-0.01 | I=0.1159367653 | J=0.02093676525
+r29: A=PPL Corporation | B=PPL | C=Electric Utility - East | D=35.02 | E=2.630145582e+10 | F=0.03512278698 | G=0.065 | H=0.075 | I=0.100122787 | J=0.110122787
+r30: A=The Southern Company | B=SO | C=Electric Utility - East | D=87.2 | E=95832800000 | F=0.03600917431 | G=0.035 | H=0.065 | I=0.07100917431 | J=0.1010091743
+r31: A=WEC Energy Group | B=WEC | C=Electric Utility - Cent | D=105.46 | E=3.432317179e+10 | F=0.03792907263 | G=0.07 | H=0.06 | I=0.1079290726 | J=0.09792907263
+r32: E=High | F=0.04333258879 | G=0.085 | H=0.08 | I=0.1159367653 | J=0.1157500358
+r33: E=Low | F=0.02899491507 | G=0.015 | H=-0.01 | I=0.05481264637 | J=0.02093676525
+r34: E=Median | F=0.03575003575 | G=0.055 | H=0.06 | I=0.09333258879 | J=0.097710093
+r35: E=Average | F=0.03567307956 | G=0.05433333333 | H=0.05533333333 | I=0.09000641289 | J=0.09100641289
+r36: (blank)
+r37: (blank)
+r38: G=DGM - Dividend Growth Rate > | I=0.09
+r39: (blank)
+r40: G=DGM - Earnings Growth Rate > | I=0.091
+r41: (blank)
+r42: A=Dividend Growth = DY + DG | C=Earnings Growth = DY + EG
+r43: A=DY = Dividend Yield | C=DY = Dividend Yield
+r44: A=DG = Dividend Growth | C=EG = Earnings Growth
+r45: (blank)
+r46: (blank)
+r47: A=KE = (D1 / Po) + G | C=KE = (D1 / Po) + G
+r48: (blank)
+r49: A=KE = Cost of Equity | C=KE = Cost of Equity
+r50: A=D1 = Expected Dividends | C=D1 = Expected Dividends
+r51: A=Po   = Current Price | C=Po   = Current Price
+r52: A=G = Projected Growth (Div. 5 Yr Growth Rate) | C=G = Projected Growth (Earnings Per Share 5 Yr Growth Rate)
+
+### Sheet "Two-Stage Dividend Growth Model": 50 rows x 8 columns (Excel rows 1..50, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: A=Electric Utilities
+r7: (blank)
+r8: (blank)
+r9: E=Yield Equity Rate - DGM (Two-Stage)
+r10: E=YEAR END 12/31/2025
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: B=Ticker | C=Industry | D=Dividend Yield | E=Projected Short Term | F=Stable | G=Average | H=Cost of
+r15: A=Company | B=Symbol | C=Group | D=Projected 1 Yr | E=Earnings Per Share Growth Rate | F=Growth | G=Growth Rate | H=Equity
+r16: E=Estimated 20-22 to 26-28 | G=(G1 + g)/2 | H=KE = (DY X (1 + .5(G))) + .67 (G1) + .33(g)
+r17: D=DY | E=G1 | F=g | G=G
+r18: D=VL | E=VL
+r19: (blank)
+r20: (blank)
+r21: A=Alliant Energy | B=LNT | C=Electric Utility - Cent | D=0.03507152746 | E=0.06 | F=0.0429 | G=0.05145 | H=0.0903307425
+r22: A=AMEREN Corporation | B=AEE | C=Electric Utility - Cent | D=0.03204486281 | E=0.065 | F=0.0429 | G=0.05395 | H=0.09061627298
+r23: A=American Electric Power | B=AEP | C=Electric Utility - Cent | D=0.03538288093 | E=0.065 | F=0.0429 | G=0.05395 | H=0.09404433414
+r24: A=Centerpoint Energy | B=CNP | C=Electric Utility - Cent | D=0.02999478352 | E=0.08 | F=0.0429 | G=0.06145 | H=0.09867337324
+r25: A=CMS Energy | B=CMS | C=Electric Utility - Cent | D=0.03575003575 | E=0.08 | F=0.0429 | G=0.06145 | H=0.1046054556
+r26: A=DTE Energy | B=DTE | C=Electric Utility - Cent | D=0.03837804311 | E=0.055 | F=0.0429 | G=0.04895 | H=0.09032434571
+r27: A=Duke Energy | B=DUK | C=Electric Utility - East | D=0.037710093 | E=0.06 | F=0.0429 | G=0.05145 | H=0.09303718514
+r28: A=Entergy Corp | B=ETR | C=Electric Utility - Cent | D=0.02899491507 | E=0.03 | F=0.0429 | G=0.03645 | H=0.0637803474
+r29: A=Evergy Inc | B=EVRG | C=Electric Utility - Cent | D=0.03862601738 | E=0.065 | F=0.0429 | G=0.05395 | H=0.0973749542
+r30: A=FirstEnergy Corp | B=FE | C=Electric Utility - East | D=0.04333258879 | E=0.05 | F=0.0429 | G=0.04645 | H=0.09199598816
+r31: A=OGE Energy Corp. | B=OGE | C=Electric Utility - Cent | D=0.03981264637 | E=0.03 | F=0.0429 | G=0.03645 | H=0.07479523185
+r32: A=Otter Tail Corp | B=OTTR | C=Electric Utility - Cent | D=0.03093676525 | E=-0.01 | F=0.0429 | G=0.01645 | H=0.03864822015
+r33: A=PPL Corporation | B=PPL | C=Electric Utility - East | D=0.03512278698 | E=0.075 | F=0.0429 | G=0.05895 | H=0.1005650311
+r34: A=The Southern Company | B=SO | C=Electric Utility - East | D=0.03600917431 | E=0.065 | F=0.0429 | G=0.05395 | H=0.09468752179
+r35: A=WEC Energy Group | B=WEC | C=Electric Utility - Cent | D=0.03792907263 | E=0.06 | F=0.0429 | G=0.05145 | H=0.09326179803
+r36: G=High | H=0.1046054556
+r37: G=Low | H=0.03864822015
+r38: G=Median | H=0.09303718514
+r39: G=Average | H=0.08778272013
+r40: (blank)
+r41: (blank)
+r42: G=Two-Stage DGM Rate > | H=0.0878
+r43: (blank)
+r44: A=KE = (DY  X  (1+ .5(G)))  + .67(G1)  +  .33(g)
+r45: (blank)
+r46: A=KE = Cost of Equity
+r47: A=DY = Dividend Yield     See ValueLine
+r48: A=G   = Average growth rate
+r49: A=G1 = Short term growth estimate
+r50: A=g   = Stable Growth - Nominal growth rate
+
+### Sheet "Multiples": 45 rows x 10 columns (Excel rows 1..45, columns A..J)
+(whole sheet shown; Excel row numbers)
+r1: A=KENTUCKY DEPARTMENT OF REVENUE
+r2: A=DIVISION OF STATE VALUATION, PUBLIC SERVICE BRANCH
+r3: A=2026 Tax Year
+r4: (blank)
+r5: (blank)
+r6: A=Electric Utilities
+r7: (blank)
+r8: E=GROSS REVENUE & GROSS BOOK (EQUITY) MULTIPLES
+r9: E=YEAR END 12/31/2025
+r10: (blank)
+r11: C=Ticker | E=Gross Revenues | F=Gross Revenue | G=Computed | H=Gross Book Value Equity | I=Gross Book Value Equity | J=Computed
+r12: B=Company | C=Symbol | D=Price | E=Per Share | F=Multiple * | G=Inverse | H=Per Share ** | I=Multiple | J=Inverse
+r13: D=Year End | E=VL Historic | H=VL Historic
+r14: (blank)
+r15: (blank)
+r16: B=Alliant Energy | C=LNT | D=65.01 | E=17.3 | F=3.757803468 | G=0.2661129057 | H=29.7 | I=2.188888889 | J=0.4568527919
+r17: B=AMEREN Corporation | C=AEE | D=99.86 | E=32.75 | F=3.049160305 | G=0.3279591428 | H=48.5 | I=2.058969072 | J=0.4856799519
+r18: B=American Electric Power | C=AEP | D=115.31 | E=43.15 | F=2.67230591 | G=0.3742086549 | H=55.55 | I=2.075787579 | J=0.4817448617
+r19: B=Centerpoint Energy | C=CNP | D=38.34 | E=15 | F=2.556 | G=0.3912363067 | H=18.65 | I=2.055764075 | J=0.4864371414
+r20: B=CMS Energy | C=CMS | D=69.93 | E=27.9 | F=2.506451613 | G=0.398970399 | H=30.65 | I=2.281566069 | J=0.4382954383
+r21: B=DTE Energy | C=DTE | D=128.98 | E=72.45 | F=1.78026225 | G=0.5617149946 | H=62.6 | I=2.060383387 | J=0.4853465654
+r22: B=Duke Energy | C=DUK | D=117.21 | E=33.4 | F=3.509281437 | G=0.2849586213 | H=37.5 | I=3.1256 | J=0.3199385718
+r23: B=Entergy Corp | C=ETR | D=92.43 | E=42.75 | F=2.162105263 | G=0.4625121714 | H=68 | I=1.359264706 | J=0.7356918749
+r24: B=Evergy Inc | C=EVRG | D=72.49 | E=33.4 | F=2.170359281 | G=0.4607532073 | H=37.5 | I=1.933066667 | J=0.5173127328
+r25: B=FirstEnergy Corp | C=FE | D=44.77 | E=30.65 | F=1.460685155 | G=0.6846102301 | H=32.6 | I=1.373312883 | J=0.7281661827
+r26: B=OGE Energy Corp. | C=OGE | D=42.7 | E=25.8 | F=1.65503876 | G=0.6042154567 | H=23.25 | I=1.83655914 | J=0.5444964871
+r27: B=Otter Tail Corp | C=OTTR | D=80.81 | E=16.45 | F=4.912462006 | G=0.2035639154 | H=25.1 | I=3.219521912 | J=0.3106051231
+r28: B=PPL Corporation | C=PPL | D=35.02 | E=12.6 | F=2.779365079 | G=0.3597944032 | H=21.2 | I=1.651886792 | J=0.6053683609
+r29: B=The Southern Company | C=SO | D=87.2 | E=27.1 | F=3.217712177 | G=0.3107798165 | H=31.9 | I=2.73354232 | J=0.3658256881
+r30: B=WEC Energy Group | C=WEC | D=105.46 | E=32.1 | F=3.285358255 | G=0.3043808079 | H=42.5 | I=2.481411765 | J=0.4029963967
+r31: (blank)
+r32: D=High | F=4.912462006 | G=0.6846102301 | I=3.219521912 | J=0.7356918749
+r33: D=Low | F=1.460685155 | G=0.2035639154 | I=1.359264706 | J=0.3106051231
+r34: D=Median | F=2.67230591 | G=0.3742086549 | I=2.060383387 | J=0.4853465654
+r35: D=Average | F=2.764956731 | G=0.3997180689 | I=2.16236835 | J=0.4909838779
+r36: (blank)
+r37: D=SELECTED AVERAGE > | F=2.76 | I=2.16
+r38: (blank)
+r39: (blank)
+r40: A=* This multiple is applicable to service type companies, or those with few assets.  These ...
+r41: A=The higher the return on revenue the higher the price to revenue will be.
+r42: (blank)
+r43: A=** The book value, or common equity, per share is total owners' equity minus preferred sto...
+r44: A=The purpose of this ratio is to test whether the market price is worth more (or less) than...
+r45: A=If the result is greater than one(1), it indicates the market value exceeds book value and...
+
+### Sheet "Info": 0 rows x 0 columns (Excel rows 1..0, columns A..A)
+(whole sheet shown; Excel row numbers)

@@ -1,0 +1,35 @@
+{
+ "id": "nr_files_hawaii_gov_visitor_highlights_october_2026",
+ "answers": [
+  {
+   "id": "nr_files_hawaii_gov_visitor_highlights_october_2026#1",
+   "answer": "183443",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Seats', header=None)\n# Row 13 in Excel (index 12): US WEST\n# Column H is Kahului 2026 (column index 7)\n# Let's verify by finding 'US WEST' and header 'KAHULUI'\nkahului_col = None\nfor c in range(df.shape[1]):\n    val = str(df.iloc[2, c]).strip()\n    if 'KAHULUI' in val:\n        kahului_col = c\n        break\n\nus_west_row = None\nfor r in range(4, 40):\n    val = str(df.iloc[r, 0]).strip()\n    if val == 'US WEST':\n        us_west_row = r\n        break\n\nresult = int(df.iloc[us_west_row, kahului_col])"
+  },
+  {
+   "id": "nr_files_hawaii_gov_visitor_highlights_october_2026#2",
+   "answer": "58731",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Seats', header=None)\n# Look at YTD section (rows 128-164), CANADA subsection\n# Individual Canadian origin cities listed:\n# Calgary, Edmonton, Kelowna, Toronto, Vancouver\n# Year 2025 through October (YTD 2025) statewide seats (column C, index 2)\ncan_idx = None\nfor r in range(130, 160):\n    if str(df.iloc[r, 0]).strip() == 'CANADA':\n        can_idx = r\n        break\n\n# Cities follow until next category (OTHER ASIA)\ncities_2025_seats = []\nfor r in range(can_idx + 1, can_idx + 10):\n    cat = str(df.iloc[r, 0]).strip()\n    if cat in ['OTHER ASIA', 'OCEANIA', 'OTHER', 'JAPAN'] or cat == 'nan':\n        break\n    val = df.iloc[r, 2] # Column C is 2025 STATE seats\n    cities_2025_seats.append(float(val))\n\nresult = sum(cities_2025_seats) / len(cities_2025_seats)"
+  },
+  {
+   "id": "nr_files_hawaii_gov_visitor_highlights_october_2026#3",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Seats', header=None)\n# US EAST under October (rows 30-39)\nus_east_row = None\nfor r in range(df.shape[0]):\n    if str(df.iloc[r, 0]).strip() == 'US EAST':\n        us_east_row = r\n        break\n\ncount = 0\nfor r in range(us_east_row + 1, us_east_row + 15):\n    label = str(df.iloc[r, 0]).strip()\n    if label.startswith('*') or label == 'nan' or label == '':\n        break\n    seats_2026 = float(df.iloc[r, 1]) # Column B is STATE 2026\n    if seats_2026 >= 10000:\n        count += 1\n\nresult = count"
+  },
+  {
+   "id": "nr_files_hawaii_gov_visitor_highlights_october_2026#4",
+   "answer": "34897.65839333333",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Glance', header=None)\n# Find row for Canada under Visitor Arrivals (air) or look at rows 91-99\n# Row 91: Visitor Arrivals\n# Row 97: Canada (column C to H are Jan to Jun)\ncanada_row = None\nfor r in range(90, 100):\n    if str(df.iloc[r, 1]).strip() == 'Canada':\n        canada_row = r\n        break\n\n# Columns C to H are Jan to Jun (indices 2 to 7)\njan_jun_vals = [float(df.iloc[canada_row, c]) for c in range(2, 8)]\nresult = sum(jan_jun_vals) / len(jan_jun_vals)"
+  },
+  {
+   "id": "nr_files_hawaii_gov_visitor_highlights_october_2026#5",
+   "answer": "Tokyo HND",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Seats', header=None)\n# Find YTD section, JAPAN rows (around 136-141)\n# Look for Tokyo HND and Tokyo NRT\nhnd_seats = None\nnrt_seats = None\nfor r in range(130, 150):\n    label = str(df.iloc[r, 0]).strip()\n    if label == 'Tokyo HND':\n        hnd_seats = float(df.iloc[r, 1])\n    elif label == 'Tokyo NRT':\n        nrt_seats = float(df.iloc[r, 1])\n\nresult = 'Tokyo HND' if hnd_seats > nrt_seats else 'Tokyo NRT'"
+  },
+  {
+   "id": "nr_files_hawaii_gov_visitor_highlights_october_2026#6",
+   "answer": "[\"O\\u2018ahu\", \"Maui\", \"Hawai\\u2018i Island\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx', sheet_name='Island', header=None)\n# TOTAL VISITOR DAYS -> Total by air -> islands under rows 15-20\n# E column is 2026P YTD (column index 4)\nislands_data = {}\nfor r in range(14, 21):\n    island = str(df.iloc[r, 0]).strip()\n    val = df.iloc[r, 4]\n    try:\n        val_float = float(val)\n        islands_data[island] = val_float\n    except (ValueError, TypeError):\n        continue\n\nsorted_islands = sorted(islands_data.items(), key=lambda x: x[1], reverse=True)\nresult = [x[0] for x in sorted_islands[:3]]"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "nr_pa_gov_labor_and_industry_contract_listings_202",
+ "file": "nr_pa_gov_labor_and_industry_contract_listings_202.xlsx",
+ "questions": [
+  {
+   "question": "number of contract listings for supported employment",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Appropriation').any(), axis=1)].index[0]\napprop_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Appropriation')].index[0]\ncode_col = approp_col + 1\ndata = df.iloc[header_idx + 1:].copy()\nsub = data[data[approp_col].astype(str).str.strip().str.lower() == 'supported employment']\nsub = sub[~sub[code_col].astype(str).str.contains('Total', case=False, na=False)]\nresult = int(len(sub))",
+   "qid": "nr_pa_gov_labor_and_industry_contract_listings_202#1",
+   "pass1": true,
+   "result": 6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average fy 2021 expenditures and commitments for workers' compensation payments",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "22838.57",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Appropriation').any(), axis=1)].index[0]\napprop_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Appropriation')].index[0]\ncode_col = approp_col + 1\nfy21_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('2021')].index[0]\ndata = df.iloc[header_idx + 1:].copy()\nsub = data[data[approp_col].astype(str).str.strip().str.lower() == 'wrk comp payments']\nsub = sub[~sub[code_col].astype(str).str.contains('Total', case=False, na=False)]\nvals = pd.to_numeric(sub[fy21_col], errors='coerce').dropna()\nresult = float(round(vals.mean(), 2))",
+   "qid": "nr_pa_gov_labor_and_industry_contract_listings_202#2",
+   "pass1": true,
+   "result": 22838.57,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total amount of expenditures and commitments for Workers' Compensation Payments in fiscal year 2020?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "187655.56",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Appropriation').any(), axis=1)].index[0]\napprop_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Appropriation')].index[0]\ncode_col = approp_col + 1\nfy20_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('2020')].index[0]\ndata = df.iloc[header_idx + 1:].copy()\nsub = data[data[approp_col].astype(str).str.strip().str.lower() == 'wrk comp payments']\nsub = sub[~sub[code_col].astype(str).str.contains('Total', case=False, na=False)]\nvals = pd.to_numeric(sub[fy20_col], errors='coerce').dropna()\nresult = float(round(vals.sum(), 2))",
+   "qid": "nr_pa_gov_labor_and_industry_contract_listings_202#3",
+   "pass1": true,
+   "result": 187655.56,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total fy 2021 expenditures and commitments for supported employment",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "68494.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Appropriation').any(), axis=1)].index[0]\napprop_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Appropriation')].index[0]\ncode_col = approp_col + 1\nfy21_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('2021')].index[0]\ndata = df.iloc[header_idx + 1:].copy()\nsub = data[data[approp_col].astype(str).str.strip().str.lower() == 'supported employment']\nsub = sub[~sub[code_col].astype(str).str.contains('Total', case=False, na=False)]\nvals = pd.to_numeric(sub[fy21_col], errors='coerce').dropna()\nresult = float(round(vals.sum(), 2))",
+   "qid": "nr_pa_gov_labor_and_industry_contract_listings_202#4",
+   "pass1": true,
+   "result": 68494.75,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which Pennsylvania county accounted for the largest total expenditures and commitments under Supported Employment in fiscal year 2021?",
+   "sheet": "Sheet1",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Lehigh",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Appropriation').any(), axis=1)].index[0]\napprop_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Appropriation')].index[0]\ncode_col = approp_col + 1\ncounty_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Cty Code')].index[0]\nfy21_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('2021')].index[0]\ndata = df.iloc[header_idx + 1:].copy()\nsub = data[data[approp_col].astype(str).str.strip().str.lower() == 'supported employment']\nsub = sub[~sub[code_col].astype(str).str.contains('Total', case=False, na=False)]\nsub['amount'] = pd.to_numeric(sub[fy21_col], errors='coerce').fillna(0)\ngrp = sub.groupby(county_col)['amount'].sum()\nresult = str(grp.idxmax())",
+   "qid": "nr_pa_gov_labor_and_industry_contract_listings_202#5",
+   "pass1": true,
+   "result": "Lehigh",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did total expenditures and commitments for Occupational Disease Payments decrease from fiscal year 2020 to fiscal year 2021?",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Appropriation').any(), axis=1)].index[0]\napprop_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Appropriation')].index[0]\ncode_col = approp_col + 1\nfy20_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('2020')].index[0]\nfy21_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('2021')].index[0]\ndata = df.iloc[header_idx + 1:].copy()\nsub = data[data[approp_col].astype(str).str.strip().str.lower() == 'occ dis payments']\nsub = sub[~sub[code_col].astype(str).str.contains('Total', case=False, na=False)]\ntot_20 = pd.to_numeric(sub[fy20_col], errors='coerce').sum()\ntot_21 = pd.to_numeric(sub[fy21_col], errors='coerce').sum()\nresult = 'yes' if tot_21 < tot_20 else 'no'",
+   "qid": "nr_pa_gov_labor_and_industry_contract_listings_202#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

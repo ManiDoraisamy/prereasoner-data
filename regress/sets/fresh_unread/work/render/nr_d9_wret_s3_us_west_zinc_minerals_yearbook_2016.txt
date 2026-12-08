@@ -1,0 +1,365 @@
+FILE nr_d9_wret_s3_us_west_zinc_minerals_yearbook_2016.xlsx (Excel workbook) with 11 sheet(s): ["Text", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10"]
+
+### Sheet "Text": 21 rows x 2 columns (Excel rows 1..21, columns A..B)
+merged cells: A7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: A=Advance release
+r6: (blank)
+r7: A=This report will be included in the USGS Minerals Yearbook 2016, volume I, Commodity  Repo...
+r8: (blank)
+r9: A=Zinc in 2016
+r10: A=This workbook includes an embedded Word document and ten tables (see tabs below).
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: (blank)
+r18: A=This icon is linked to an embedded text document. Double-click on the icon to view the tex...
+r19: (blank)
+r20: A=First posted | B=2018-09-04
+r21: A=Correction posted
+
+### Sheet "T1": 39 rows x 12 columns (Excel rows 1..39, columns A..L)
+merged cells: A38:L38, A2:L2, A1:L1, A37:L37, A5:L5, A36:L36, A3:L3, A39:L39, A4:L4
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 1
+r2: A=SALIENT ZINC STATISTICS1
+r3: (blank)
+r4: A=(Metric tons, unless otherwise specified)
+r5: (blank)
+r6: D=2012 | F=2013 | H=2014 | J=2015 | L=2016
+r7: A=United States:
+r8: A=Production:
+r9: A=Domestic ores:
+r10: A=Contained zinc | D=738000 | F=784000 | H=831000 | I=r | J=825000 | L=805000
+r11: A=Recoverable zinc:
+r12: A=Quantity | D=713000 | F=758000 | H=803000 | J=797000 | L=778000
+r13: A=Value | B=thousands | D=1510000 | F=1600000 | H=1900000 | J=1680000 | L=1740000
+r14: A=Refined zinc:
+r15: A=At primary smelters | D=114000 | F=106000 | H=110000 | J=124000 | L=111000
+r16: A=At secondary smelterse | D=147000 | F=127000 | H=70000 | J=48300 | L=15000
+r17: A=Total | D=261000 | F=233000 | H=180000 | J=172000 | L=126000
+r18: A=Exports:
+r19: A=Ores and concentrates, zinc content | D=591000 | F=669000 | H=644000 | J=708000 | K=r | L=597000
+r20: A=Refined zinc | D=14200 | F=11500 | H=19800 | J=12700 | L=46900
+r21: A=Imports for consumption:
+r22: A=Ores and concentrates, zinc content | D=6140 | F=2370 | G=r | H=2 | J=22 | L=60
+r23: A=Refined zinc | D=655000 | F=713000 | H=805000 | J=771000 | L=713000
+r24: A=Reported stocks of refined zinc, December 31:
+r25: A=Producer and consumer | D=74200 | F=73600 | G=r | H=88000 | I=r | J=86700 | K=r | L=83600
+r26: A=Government stockpile | D=7250 | F=7250 | H=7250 | J=7250 | L=7250
+r27: A=Consumption, refined zinc:
+r28: A=Reported | D=380000 | F=414000 | H=403000 | J=433000 | L=462000
+r29: A=Apparent2 | D=902000 | F=935000 | H=965000 | J=931000 | L=792000
+r30: A=Price:3
+r31: A=North American | B=cents per pound | D=95.755 | F=95.573 | H=107.121 | J=95.544 | L=101.367
+r32: A=London Metal Exchange, cash | B=do. | D=88.348 | F=86.638 | H=98.05 | J=87.64 | L=94.82
+r33: A=World, production:
+r34: A=Mine | B=thousand metric tons | D=13300 | E=r | F=13700 | G=r | H=13600 | I=r | J=13500 | K=r | L=12600
+r35: A=Smelter | B=do. | D=12600 | F=13000 | H=13400 | I=r | J=13900 | L=13800
+r36: A=eEstimated.  rRevised.  do. Ditto.
+r37: A=1Table includes data available through September 28, 2017. Data are rounded to no more tha...
+r38: A=2Smelter production plus imports for consumption minus domestic imports.
+r39: A=3Special High Grade. Source: Platts Metals Week.
+
+### Sheet "T2": 13 rows x 5 columns (Excel rows 1..13, columns A..E)
+merged cells: A12:E12, A4:E4, A2:E2, A11:E11, A1:E1, A5:E5, A13:E13, A6:E6, A3:E3
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 2
+r2: A=MINE PRODUCTION OF RECOVERABLE ZINC
+r3: A=IN THE UNITED STATES, BY STATE1
+r4: (blank)
+r5: A=(Metric tons)
+r6: (blank)
+r7: A=State | C=2015 | E=2016
+r8: A=Alaska | C=629000 | E=658000
+r9: A=Other2 | C=168000 | E=120000
+r10: A=Total | C=797000 | E=778000
+r11: A=rRevised.
+r12: A=1Table includes data available through September 28, 2017. Data are rounded to no more tha...
+r13: A=2Includes production from Idaho, Missouri, Tennessee, and Washington.
+
+### Sheet "T3": 18 rows x 9 columns (Excel rows 1..18, columns A..I)
+merged cells: A15:I15, A2:I2, A1:I1, A17:I17, A18:I18, A3:I3, A16:I16
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 3
+r2: A=LEADING ZINC-PRODUCING MINES IN THE UNITED STATES IN 2016, IN ORDER OF OUTPUT1
+r3: (blank)
+r4: A=Rank | C=Mine | E=County and State2 | G=Operator | I=Source of zinc
+r5: A=1 | C=Red Dog | E=Northern Region, AK | G=Teck Alaska Inc. | I=Zinc-lead ore.
+r6: A=2 | C=East Tennessee Zinc Complex3 | E=Jefferson and Knox, TN | G=Nyrstar Tennessee Mines - Strawberry Plains LLC | I=Zinc ore.
+r7: A=3 | C=Greens Creek | E=Southeastern Region, AK | G=Hecla Mining Co. | I=Zinc-silver ore.
+r8: A=4 | C=Pend Oreille | E=Pend Oreille, WA | G=Teck American Inc. | I=Zinc-lead ore.
+r9: A=5 | C=Lucky Friday | E=Shoshone, ID | G=Hecla Mining Co. | I=Silver ore.
+r10: A=6 | C=Brushy Creek | E=Reynolds, MO | G=Doe Run Resources Corp. | I=Lead ore.
+r11: A=7 | C=Viburnum (#29 and #35) | E=Washington and Iron, MO | G=do. | I=Do.
+r12: A=8 | C=Sweetwater | E=Reynolds, MO | G=do. | I=Do.
+r13: A=9 | C=Fletcher | E=do. | G=do. | I=Do.
+r14: A=10 | C=Buick | E=Iron, MO | G=do. | I=Do.
+r15: A=Do., do. Ditto.
+r16: A=1The mines on this list accounted for 100% of recoverable U.S. zinc mine production in 201...
+r17: A=2For Alaska, mines are located by geographic region, as delineated by the Alaska Division ...
+r18: A=3Includes the Coy, Immel, and Young Mines.
+
+### Sheet "T4": 21 rows x 5 columns (Excel rows 1..21, columns A..E)
+merged cells: A21:E21, A4:E4, A20:E20, A2:E2, A1:E1, A5:E5, A6:E6, A3:E3
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 4
+r2: A=ZINC RECOVERED FROM SCRAP PROCESSED IN THE UNITED
+r3: A=STATES, BY TYPE OF SCRAP1
+r4: (blank)
+r5: A=(Metric tons)
+r6: (blank)
+r7: A=Type of scrap | C=2015 | E=2016
+r8: A=New scrap:
+r9: A=Zinc-base | C=53200 | E=52400
+r10: A=Copper-base | C=91500 | E=82200
+r11: A=Magnesium-base | C=297 | D=r | E=373
+r12: A=Total | C=145000 | E=135000
+r13: A=Old scrap:
+r14: A=Zinc-base | C=45700 | E=22900
+r15: A=Copper-base | C=6670 | E=5910
+r16: A=Aluminum-base | C=389 | D=r | E=403
+r17: A=Magnesium-base | C=9 | D=r | E=9
+r18: A=Total | C=52800 | D=r | E=29300
+r19: A=Grand total | C=198000 | E=164000
+r20: A=rRevised.
+r21: A=1Table includes data available through September 28, 2017. Data are rounded to no more tha...
+
+### Sheet "T5": 15 rows x 15 columns (Excel rows 1..15, columns A..O)
+merged cells: A15:O15, A2:O2, A14:O14, A1:O1, A5:O5, A4:O4, A3:O3
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 5
+r2: A=U.S. REPORTED CONSUMPTION OF ZINC IN 2016, BY INDUSTRY USE AND GRADE1
+r3: (blank)
+r4: A=(Metric tons)
+r5: (blank)
+r6: C=Special | G=Continuous | M=Remelt
+r7: C=High | E=High | G=Galvanizing | I=Controlled | K=Prime | M=and other
+r8: A=Industry use | C=Grade | E=Grade | G=Grade | I=Lead Grade | K=Western | M=grades | O=Total
+r9: A=Galvanizing | C=81400 | E=67800 | G=227000 | I=-- | K=21100 | M=318 | O=397000
+r10: A=Zinc-base alloys | C=26800 | E=82 | G=-- | I=-- | K=-- | M=-- | O=26900
+r11: A=Brass and bronze | C=23700 | E=10200 | G=-- | I=-- | K=98 | M=19 | O=34000
+r12: A=Other | C=4190 | E=-- | G=-- | I=-- | K=-- | M=-- | O=4190
+r13: A=Total | C=136000 | E=78200 | G=227000 | I=-- | K=21100 | M=337 | O=462000
+r14: A=-- Zero.
+r15: A=1Table includes data available through September 28, 2017. Data are rounded to no more tha...
+
+### Sheet "T6": 29 rows x 9 columns (Excel rows 1..29, columns A..I)
+merged cells: A29:I29, A2:I2, A28:I28, A1:I1, C4:E4, G4:I4, A27:I27, A3:I3, A26:I26
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 6
+r2: A=U.S. EXPORTS OF ZINC ORES AND CONCENTRATES, BY COUNTRY OR LOCALITY1
+r3: (blank)
+r4: C=2015 | G=2016
+r5: C=Quantity | G=Quantity
+r6: C=(metric tons, | E=Value | G=(metric tons, | I=Value
+r7: C=zinc content) | E=(thousands) | G=zinc content) | I=(thousands)
+r8: A=Australia | C=66500 | E=79300 | G=47800 | I=78100
+r9: A=Belgium | C=52900 | E=67100 | G=26800 | I=40600
+r10: A=Canada | C=224000 | D=r | E=309000 | F=r | G=209000 | I=347000
+r11: A=China | C=1350 | E=737 | G=6440 | I=11000
+r12: A=Dominican Republic | C=-- | E=-- | G=2 | I=8
+r13: A=El Salvador | C=17 | E=46 | G=48 | I=141
+r14: A=Finland | C=26800 | E=56000 | G=30700 | I=43500
+r15: A=Germany | C=26100 | E=41000 | G=30600 | I=45700
+r16: A=Italy | C=40400 | E=47700 | G=16500 | I=23500
+r17: A=Japan | C=63000 | E=94600 | G=38100 | I=59400
+r18: A=Korea, Republic of | C=120000 | E=144000 | G=102000 | I=159000
+r19: A=Mexico | C=130 | D=r | E=101 | F=r | G=75 | I=81
+r20: A=Norway | C=3970 | E=5250 | G=-- | I=--
+r21: A=Panama | C=6 | E=22 | G=6 | I=23
+r22: A=Spain | C=82300 | E=141000 | G=88800 | I=130000
+r23: A=Trinidad and Tobago | C=-- | E=-- | G=1 | I=3
+r24: A=Venezuela | C=10 | E=38 | G=-- | I=--
+r25: A=Total | C=708000 | D=r | E=986000 | F=r | G=597000 | I=938000
+r26: A=rRevised.  -- Zero.
+r27: A=1Table includes data available through September 28, 2017. Data are rounded to no more tha...
+r28: (blank)
+r29: A=Source: U.S. Census Bureau.
+
+### Sheet "T7": 16 rows x 9 columns (Excel rows 1..16, columns A..I)
+merged cells: A15:I15, A2:I2, A14:I14, A1:I1, C4:E4, G4:I4, A3:I3, A16:I16
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 7
+r2: A=U.S. EXPORTS OF ZINC COMPOUNDS1
+r3: (blank)
+r4: C=2015 | G=2016
+r5: C=Quantity | G=Quantity
+r6: C=(metric tons, | E=Value | G=(metric tons, | I=Value
+r7: C=gross weight) | E=(thousands) | G=gross weight) | I=(thousands)
+r8: A=Chromates of zinc or of lead | C=24 | E=713 | G=25 | I=644
+r9: A=Lithopone | C=1040 | E=7200 | G=1260 | I=7160
+r10: A=Zinc chloride | C=419 | E=657 | G=856 | I=1130
+r11: A=Zinc oxide | C=21800 | E=28900 | G=55300 | I=56300
+r12: A=Zinc sulfate | C=726 | E=751 | G=588 | I=850
+r13: A=Zinc sulfide | C=780 | E=14100 | G=1040 | I=14500
+r14: A=1Table includes data available through September 28, 2017. Data are rounded to no more tha...
+r15: (blank)
+r16: A=Source: U.S. Census Bureau.
+
+### Sheet "T8": 17 rows x 9 columns (Excel rows 1..17, columns A..I)
+merged cells: A15:I15, A2:I2, A14:I14, A1:I1, A17:I17, C4:E4, G4:I4, A3:I3, A16:I16
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 8
+r2: A=U.S. IMPORTS FOR CONSUMPTION OF ZINC COMPOUNDS1
+r3: (blank)
+r4: C=2015 | G=2016
+r5: C=Quantity | G=Quantity
+r6: C=(metric tons, | E=Value | G=(metric tons, | I=Value
+r7: C=gross weight) | E=(thousands) | G=gross weight) | I=(thousands)
+r8: A=Chromates of zinc or of lead | C=128 | E=2220 | G=220 | I=539
+r9: A=Lithopone | C=1200 | D=r | E=1610 | F=r | G=2670 | I=6310
+r10: A=Zinc chloride | C=154 | E=1150 | G=137 | I=1290
+r11: A=Zinc oxide | C=116000 | E=250000 | G=123000 | I=239000
+r12: A=Zinc sulfate | C=89000 | E=68100 | G=79900 | I=60400
+r13: A=Zinc sulfide | C=2460 | E=8050 | G=579 | I=1600
+r14: A=rRevised.
+r15: A=1Table includes data available through September 28, 2017. Data are rounded to no more tha...
+r16: (blank)
+r17: A=Source: U.S. Census Bureau.
+
+### Sheet "T9": 73 rows x 12 columns (Excel rows 1..73, columns A..L)
+merged cells: A66:L66, A3:L3, A2:L2, A71:L71, A5:L5, A4:L4, A62:L62, A72:L72, A68:L68, A63:L63, A58:L58, A67:L67, A59:L59, A73:L73, A64:L64, A60:L60, A1:L1, A61:L61, A70:L70, A69:L69, A65:L65
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 9
+r2: A=ZINC: WORLD MINE PRODUCTION, BY COUNTRY OR LOCALITY1
+r3: (blank)
+r4: A=(Metric tons, zinc content of concentrate and direct shipping ore unless otherwise specifi...
+r5: (blank)
+r6: A=Country or locality | C=2012 | E=2013 | G=2014 | I=2015 | K=2016p
+r7: A=Argentina | C=39602 | E=39424 | G=28038 | H=r | I=30498 | J=r | K=30000 | L=e
+r8: A=Armenia2 | C=7370 | D=r | E=9050 | F=r | G=8460 | H=r | I=6500 | J=r, e | K=4100
+r9: A=Australia | C=1520484 | D=r | E=1525515 | F=r | G=1475166 | H=r | I=1721871 | J=r | K=965309
+r10: A=Bolivia | C=389911 | E=407332 | G=448970 | H=r | I=442154 | J=r | K=490000 | L=e
+r11: A=Bosnia and Herzegovinae | C=7400 | D=r | E=9200 | F=r | G=8000 | H=r | I=7000 | K=8000
+r12: A=Brazil | C=164258 | D=3 | E=152147 | F=3 | G=169766 | H=3 | I=160000 | J=e | K=160000 | L=e
+r13: A=Bulgaria | C=8995 | D=3 | E=11992 | F=3 | G=11299 | H=r | I=10783 | J=r | K=10000 | L=e
+r14: A=Burkina Faso | C=-- | E=32215 | F=3 | G=65000 | H=3 | I=62000 | J=2 | K=65000 | L=e
+r15: A=Burma | C=10000 | D=e | E=4800 | F=r | G=6100 | H=r | I=10000 | K=10000
+r16: A=Canada | C=641134 | E=426545 | G=352125 | I=276519 | K=321757
+r17: A=Chile | C=26762 | E=29759 | G=45094 | I=48071 | K=46000 | L=e
+r18: A=China | C=4860000 | D=r | E=5190000 | F=r | G=5120000 | H=r | I=4750000 | J=r | K=4800000
+r19: A=Congo (Kinshasa) | C=10572 | D=r | E=12114 | F=r | G=12737 | H=r | I=12675 | K=11650
+r20: A=Eritrea | C=-- | E=-- | G=-- | I=-- | K=40900 | L=e
+r21: A=Finland | C=52303 | E=40956 | G=43000 | H=r, e | I=25000 | J=r, e | K=45852
+r22: A=Greece | C=22585 | D=r | E=22262 | F=r, 2 | G=22658 | H=r, 2 | I=14936 | J=r, 2 | K=18000 | L=2
+r23: A=Guatemala | C=-- | E=1221 | G=13394 | I=14810 | K=15000
+r24: A=Honduras | C=25603 | E=25223 | G=29509 | I=22992 | K=14579
+r25: A=India | C=758000 | E=793000 | G=706000 | I=822000 | J=r | K=682000
+r26: A=Irane | C=140000 | E=130000 | G=150000 | H=r | I=168210 | J=r | K=130000
+r27: A=Ireland | C=337500 | E=326700 | G=282600 | I=236300 | K=149000
+r28: A=Kazakhstan | C=369700 | E=361500 | G=345200 | I=342500 | J=r | K=340000 | L=e
+r29: A=Korea, North | C=35000 | E=36000 | G=32000 | I=26000 | K=30000
+r30: A=Korea, Republic of2 | C=1430 | E=1750 | G=1918 | H=r | I=2070 | K=1825
+r31: A=Kosovo | C=3818 | E=4983 | G=5500 | H=r | I=3986 | K=4640
+r32: A=Laos | C=1600 | D=2 | E=1500 | F=2 | G=-- | I=-- | K=--
+r33: A=Macedonia2 | C=28000 | D=r | E=31000 | F=r | G=32000 | I=29000 | K=25000 | L=e
+r34: A=Mexico | C=660349 | E=642542 | G=659878 | I=677000 | J=r, e | K=670000 | L=e
+r35: A=Mongolia2 | C=59600 | E=52100 | G=46600 | I=44800 | K=50100
+r36: A=Montenegroe | C=9200 | D=r | E=9200 | F=r | G=14400 | H=r | I=14100 | J=r | K=14000
+r37: A=Morocco | C=45800 | D=2 | E=47600 | F=r, 2 | G=45000 | H=r, 2 | I=53260 | J=r, 2 | K=50000 | L=e
+r38: A=Namibia | C=194380 | D=2 | E=184109 | F=2 | G=172783 | I=123672 | K=129856
+r39: A=Nigeria | C=13800 | E=7000 | G=7000 | H=r, e | I=14200 | J=r, e | K=17000 | L=e
+r40: A=Pakistan | C=10000 | D=e | E=5000 | F=e | G=-- | I=-- | K=--
+r41: A=Peru | C=1280949 | D=r | E=1350874 | F=r | G=1315215 | H=r | I=1421218 | J=r | K=1334327
+r42: A=Philippines | C=19559 | E=16730 | G=-- | I=-- | K=--
+r43: A=Poland | C=57700 | E=58200 | G=70000 | H=r | I=65000 | J=r | K=62000 | L=e
+r44: A=Portugal | C=30006 | E=53382 | G=67378 | I=61921 | K=69527
+r45: A=Russia4 | C=179800 | E=248300 | F=r | G=273000 | H=r, e | I=250000 | J=r, e | K=230000 | L=e
+r46: A=Saudi Arabia | C=11200 | E=18300 | G=17400 | I=18400 | K=9000
+r47: A=Serbiae | C=5000 | E=5000 | G=5000 | I=5000 | K=5000
+r48: A=South Africa | C=37034 | E=30145 | G=26141 | I=29040 | K=26695
+r49: A=Spain | C=28634 | E=30428 | G=26756 | I=41765 | K=64000 | L=e
+r50: A=Sweden | C=188391 | E=176578 | G=221882 | I=246889 | K=257335
+r51: A=Tajikistane | C=20000 | E=20000 | G=30000 | I=40000 | K=40000
+r52: A=Thailand | C=31000 | E=30000 | G=39140 | I=34738 | K=34500
+r53: A=Turkey | C=209000 | D=r, 3 | E=200000 | F=3 | G=212000 | H=r, e | I=174000 | J=r, e, 3 | K=200000 | L=e
+r54: A=United States | C=738000 | E=784000 | G=831000 | H=r | I=825000 | K=805000
+r55: A=Uzbekistane | C=20000 | D=r | E=40000 | F=r | G=50000 | H=r | I=50000 | J=r | K=50000
+r56: A=Vietname | C=30000 | E=20000 | G=17000 | H=r | I=17000 | J=r | K=20000
+r57: A=Total | C=13300000 | D=r | E=13700000 | F=r | G=13600000 | H=r | I=13500000 | J=r | K=12600000
+r58: A=See footnotes at end of table.
+r59: (blank)
+r60: (blank)
+r61: (blank)
+r62: A=TABLE 9—Continued
+r63: A=ZINC: WORLD MINE PRODUCTION, BY COUNTRY OR LOCALITY1
+r64: (blank)
+r65: A=(Metric tons, zinc content of concentrate and direct shipping ore unless otherwise specifi...
+r66: (blank)
+r67: A=eEstimated.  pPreliminary. rRevised.  -- Zero.
+r68: A=1Table includes data available through May 15, 2017. All data are reported unless otherwis...
+r69: A=2Data derived from reported production of zinc concentrates.
+r70: A=3Estimated based on reported exports of zinc ores and concentrates.
+r71: A=4May not include production from some small-scale mining operations.
+r72: (blank)
+r73: A=Sources: British Geological Survey; Bulgarian Association of the Metallurgical Industry; C...
+
+### Sheet "T10": 58 rows x 12 columns (Excel rows 1..58, columns A..L)
+merged cells: A57:L57, A2:L2, A54:L54, A5:L5, A1:L1, A58:L58, A56:L56, A3:L3, A55:L55, A4:L4
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 10
+r2: A=ZINC: WORLD SMELTER PRODUCTION, BY COUNTRY OR LOCALITY1, 2
+r3: (blank)
+r4: A=(Metric tons, zinc content)
+r5: (blank)
+r6: A=Country or locality | C=2012 | E=2013 | G=2014 | I=2015 | K=2016p
+r7: A=Algeria, primarye | C=8090 | D=r | E=6980 | F=r | G=3980 | H=r | I=7090 | J=r | K=5000
+r8: A=Argentina, primary | C=37797 | E=36712 | G=29122 | I=30000 | J=e | K=-- | L=e
+r9: A=Australia, primary | C=498259 | E=498291 | G=481573 | I=489030 | J=r | K=464176
+r10: A=Belgium, primary | C=250000 | E=252000 | G=262000 | I=260000 | K=236000
+r11: A=Brazil, primary | C=245526 | D=r | E=245417 | G=246120 | I=230000 | J=e | K=240000 | L=e
+r12: A=Bulgaria, primary | C=73558 | E=75830 | G=76293 | H=r | I=75100 | K=75000 | L=e
+r13: A=Canada, primary | C=648619 | E=651638 | G=649217 | I=683118 | K=691389
+r14: A=China:
+r15: A=Primary | C=4770000 | E=5160000 | G=5610000 | I=5910000 | K=6110000 | L=e
+r16: A=Secondary | C=120000 | E=150000 | G=170000 | I=180000 | K=189000 | L=e
+r17: A=Total | C=4890000 | D=r | E=5310000 | F=r | G=5780000 | H=r | I=6090000 | J=r | K=6300000
+r18: A=Finland, primary | C=314742 | E=311686 | G=302024 | I=305717 | K=290599
+r19: A=France, primary | C=161000 | E=152000 | G=171000 | I=169000 | K=149000
+r20: A=Germany, primary and secondary | C=169400 | E=162000 | G=168000 | I=169000 | J=e | K=170000 | L=e
+r21: A=India:
+r22: A=Primary | C=703495 | E=768834 | G=705707 | I=821617 | K=611814
+r23: A=Secondary | C=25505 | E=19166 | G=18293 | I=16383 | K=16189
+r24: A=Total | C=729000 | D=r | E=788000 | F=r | G=724000 | H=r | I=838000 | J=r | K=628000
+r25: A=Iran, primary and secondary | C=148000 | D=r | E=140000 | G=145000 | H=r | I=138000 | J=r | K=120000 | L=e
+r26: A=Italy, primary | C=100000 | D=e | E=111000 | G=138100 | I=139200 | K=140000 | L=e
+r27: A=Japan:
+r28: A=Primary | C=459322 | E=470573 | G=458481 | I=457786 | K=438650
+r29: A=Secondary | C=111990 | E=116718 | G=124540 | I=108833 | K=95129
+r30: A=Total | C=571000 | D=r | E=587000 | F=r | G=583000 | H=r | I=567000 | J=r | K=534000
+r31: A=Kazakhstan, primary and secondary | C=319847 | D=r | E=320150 | G=324946 | I=323848 | J=r | K=325000 | L=e
+r32: A=Korea, North, primary and secondarye | C=35000 | E=35000 | G=30000 | I=20000 | K=20000
+r33: A=Korea, Republic of, primary | C=876550 | E=885804 | G=900943 | I=934949 | K=1012763
+r34: A=Mexico, primary | C=323569 | E=322781 | G=320924 | I=326642 | K=321159
+r35: A=Namibia, primary | C=144508 | E=124924 | F=r | G=117783 | H=r | I=71691 | J=r | K=75559
+r36: A=Netherlands, primary | C=257000 | E=275000 | G=290000 | I=291000 | K=283000
+r37: A=Norway, primary | C=152647 | E=143444 | G=165600 | I=162878 | K=170541
+r38: A=Peru, primary | C=319280 | E=346362 | G=336454 | I=335422 | K=341518
+r39: A=Poland, primary | C=138300 | E=146300 | G=154000 | H=r, e | I=161000 | J=r, e | K=155000 | L=e
+r40: A=Russia, primary and secondary | C=250000 | E=216260 | G=223311 | H=r | I=229602 | K=247303
+r41: A=Spain, primary | C=489455 | E=490488 | G=491331 | I=493765 | J=r | K=500000 | L=e
+r42: A=Thailand, primary | C=97000 | E=78000 | G=70100 | I=74121 | K=72813
+r43: A=United States:
+r44: A=Primary | C=114000 | E=106000 | G=110000 | I=124000 | K=111000
+r45: A=Secondary | C=147000 | E=127000 | G=70000 | I=48000 | K=15000
+r46: A=Total | C=261000 | E=233000 | G=180000 | I=172000 | K=126000
+r47: A=Uzbekistan, primary | C=61100 | E=54000 | G=66000 | I=73000 | K=85000
+r48: A=Vietnam, primarye | C=18000 | E=12000 | G=12000 | I=10000 | K=10000
+r49: A=Grand total | C=12600000 | E=13000000 | G=13400000 | H=r | I=13900000 | K=13800000
+r50: A=Of which:
+r51: A=Primary | C=11300000 | D=r | E=11700000 | F=r | G=12200000 | H=r | I=12600000 | J=r | K=12600000
+r52: A=Secondary | C=405000 | D=r | E=413000 | F=r | G=383000 | H=r | I=353000 | J=r | K=315000
+r53: A=Undifferentiated | C=922000 | D=r | E=873000 | F=r | G=891000 | H=r | I=880000 | J=r | K=882000
+r54: A=eEstimated.  pPreliminary.  rRevised.  -- Zero.
+r55: A=1Table includes data available through May 15, 2017. All data are reported unless otherwis...
+r56: A=2Wherever possible, detailed information on raw material source of output (primary—directl...
+r57: (blank)
+r58: A=Sources: Bulgarian Association of the Metallurgical Industry; Chamber of Mines of Namibia;...

@@ -1,0 +1,240 @@
+{
+ "file": "nr_fdotblob_core_wind_public_road_mileage_summary_since_1991.xlsx",
+ "sheets": [
+  {
+   "name": "CLM",
+   "rows": 72,
+   "cols": 36,
+   "shown_whole": true
+  },
+  {
+   "name": "DVMT",
+   "rows": 72,
+   "cols": 37,
+   "shown_whole": true
+  },
+  {
+   "name": "LM",
+   "rows": 43,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "1990",
+   "rows": 73,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "1991",
+   "rows": 263,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "1992",
+   "rows": 262,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "1993",
+   "rows": 269,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "1994",
+   "rows": 346,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "1995",
+   "rows": 337,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "1996",
+   "rows": 339,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "1997",
+   "rows": 339,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "1998",
+   "rows": 339,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "1999",
+   "rows": 339,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2000",
+   "rows": 340,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2001",
+   "rows": 342,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2002",
+   "rows": 340,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2003",
+   "rows": 341,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2004",
+   "rows": 350,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2005",
+   "rows": 350,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2006",
+   "rows": 349,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2007",
+   "rows": 349,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2008",
+   "rows": 349,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2009",
+   "rows": 351,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2010",
+   "rows": 349,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2011",
+   "rows": 349,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2012",
+   "rows": 349,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2013",
+   "rows": 349,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2014",
+   "rows": 367,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2015",
+   "rows": 367,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2016",
+   "rows": 367,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2017",
+   "rows": 367,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2018",
+   "rows": 367,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2019",
+   "rows": 367,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2020",
+   "rows": 367,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2021",
+   "rows": 367,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2022",
+   "rows": 367,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2023",
+   "rows": 367,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2024",
+   "rows": 368,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "2025",
+   "rows": 370,
+   "cols": 5,
+   "shown_whole": null
+  }
+ ],
+ "chars": 150683
+}

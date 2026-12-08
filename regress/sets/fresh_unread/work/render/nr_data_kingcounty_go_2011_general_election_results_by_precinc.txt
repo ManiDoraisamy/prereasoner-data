@@ -1,0 +1,88 @@
+FILE nr_data_kingcounty_go_2011_general_election_results_by_precinc.csv (CSV). pandas.read_csv gives 333273 data rows x 9 columns.
+Columns and pandas dtypes: Precinct (str); Race (str); LEG (float64); CC (float64); CG (float64); CounterGroup (str); Party (str); CounterType (str); SumOfCount (int64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Precinct | B=Race | C=LEG | D=CC | E=CG | F=CounterGroup | G=Party | H=CounterType | I=SumOfCount
+r2: A=ADAIR | B=Assessor  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Lloyd Hara | I=429
+r3: A=ADAIR | B=Assessor  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Registered Voters | I=823
+r4: A=ADAIR | B=Assessor  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Blank Voted | I=245
+r5: A=ADAIR | B=Assessor  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Counted | I=674
+r6: A=ADAIR | B=Assessor  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Over Voted | I=0
+r7: A=ADAIR | B=Assessor  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Write-in | I=0
+r8: A=ADAIR | B=Court of Appeals, Division No. 1, District No. 1 Judge Position No. 2 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Michael Spearman | I=384
+r9: A=ADAIR | B=Court of Appeals, Division No. 1, District No. 1 Judge Position No. 2 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Registered Voters | I=823
+r10: A=ADAIR | B=Court of Appeals, Division No. 1, District No. 1 Judge Position No. 2 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Blank Voted | I=286
+r11: A=ADAIR | B=Court of Appeals, Division No. 1, District No. 1 Judge Position No. 2 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Counted | I=674
+r12: A=ADAIR | B=Court of Appeals, Division No. 1, District No. 1 Judge Position No. 2 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Over Voted | I=0
+r13: A=ADAIR | B=Court of Appeals, Division No. 1, District No. 1 Judge Position No. 2 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Write-in | I=4
+r14: A=ADAIR | B=Director of Elections  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Mark Greene | I=102
+r15: A=ADAIR | B=Director of Elections  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Registered Voters | I=823
+r16: A=ADAIR | B=Director of Elections  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Sherril Huff | I=381
+r17: A=ADAIR | B=Director of Elections  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Blank Voted | I=191
+r18: A=ADAIR | B=Director of Elections  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Counted | I=674
+r19: A=ADAIR | B=Director of Elections  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Over Voted | I=0
+r20: A=ADAIR | B=Director of Elections  nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Write-in | I=0
+r21: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 1 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Peter Lucarelli | I=221
+r22: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 1 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Registered Voters | I=449
+r23: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 1 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Blank Voted | I=148
+r24: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 1 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Counted | I=369
+r25: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 1 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Over Voted | I=0
+r26: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 1 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Write-in | I=0
+r27: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 3 nonpartisan office... | C=45 | D=3 | E=8 | F=Total | G=NP | H=Fred Shanafelt | I=205
+r28: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 3 nonpartisan office... | C=45 | D=3 | E=8 | F=Total | G=NP | H=Registered Voters | I=449
+r29: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 3 nonpartisan office... | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Blank Voted | I=163
+r30: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 3 nonpartisan office... | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Counted | I=369
+r31: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 3 nonpartisan office... | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Over Voted | I=0
+r32: A=ADAIR | B=King County Fire Protection District No. 34 Commissioner Position No. 3 nonpartisan office... | C=45 | D=3 | E=8 | F=Total | G=NP | H=Write-in | I=1
+r33: A=ADAIR | B=King County Fire Protection District No. 45 Commissioner Position No. 1 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Harry Oestreich | I=69
+r34: A=ADAIR | B=King County Fire Protection District No. 45 Commissioner Position No. 1 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Registered Voters | I=159
+r35: A=ADAIR | B=King County Fire Protection District No. 45 Commissioner Position No. 1 nonpartisan office | C=45 | D=3 | E=8 | F=Total | G=NP | H=Times Blank Voted | I=57
+... sampled rows:
+r73691: A=FED 30-3289 | B=Court of Appeals, Division No. 1, District No. 1 Judge Position No. 2 nonpartisan office | C=30 | D=7 | E=9 | F=Total | G=NP | H=Write-in | I=5
+r80667: A=ISS 05-2461 | B=City of Issaquah Council Position No. 4 nonpartisan office | C=5 | D=3 | E=8 | F=Total | G=NP | H=TJ Filley | I=89
+r85138: A=KEN 33-0581 | B=Kent School District No. 415 Director District No. 1 nonpartisan office | C=33 | D=5 | E=9 | F=Total | G=NP | H=Times Over Voted | I=0
+r91313: A=KEN 47-0498 | B=Proposed by Initiative Petition  Initiative Measure No. 1183 | C=47 | D=9 | E=8 | F=Total | G=NP | H=NO | I=71
+r91583: A=KEN 47-0662 | B=Public Hospital District No. 1 Commissioner District No. 1 nonpartisan office | C=47 | D=9 | E=8 | F=Total | G=NP | H=Mary Alice Heuschel | I=107
+r94416: A=KEN 47-2834 | B=Port of Seattle Commissioner Position No. 2 nonpartisan office | C=47 | D=5 | E=8 | F=Total | G=NP | H=Richard Pope | I=100
+r107896: A=KIR 48-0642 | B=Assessor  nonpartisan office | C=48 | D=6 | E=1 | F=Total | G=NP | H=Lloyd Hara | I=157
+r108215: A=KIR 48-0644 | B=Proposed by Initiative Petition Initiative Measure No. 1125 | C=48 | D=6 | E=1 | F=Total | G=NP | H=NO | I=196
+r116863: A=LFP 32-1075 | B=City of Lake Forest Park Mayor nonpartisan office | C=32 | D=1 | E=7 | F=Total | G=NP | H=Registered Voters | I=378
+r119927: A=MARYMOOR | B=Port of Seattle Commissioner Position No. 5 nonpartisan office | C=48 | D=3 | E=8 | F=Total | G=NP | H=Dean Willard | I=0
+r138755: A=PROVAN | B=Lake Washington School District No. 414 Director District No. 1 nonpartisan office | C=45 | D=3 | E=1 | F=Total | G=NP | H=Times Blank Voted | I=74
+r156886: A=RNT 41-1010 | B=Port of Seattle Commissioner Position No. 2 nonpartisan office | C=41 | D=9 | E=8 | F=Total | G=NP | H=Times Blank Voted | I=53
+r167361: A=SEA 11-1602 | B=City of Seattle Council Position No. 1 nonpartisan office | C=11 | D=8 | E=7 | F=Total | G=NP | H=Registered Voters | I=531
+r171581: A=SEA 34-1259 | B=Seattle School District No. 1 Director District No. 1 nonpartisan office | C=34 | D=8 | E=7 | F=Total | G=NP | H=Times Over Voted | I=0
+r171944: A=SEA 34-1410 | B=City of Seattle Council Position No. 7 nonpartisan office | C=34 | D=8 | E=7 | F=Total | G=NP | H=Times Counted | I=139
+r184546: A=SEA 34-1504 | B=City of Seattle Council Position No. 3 nonpartisan office | C=34 | D=8 | E=7 | F=Total | G=NP | H=Times Over Voted | I=0
+r195667: A=SEA 36-1338 | B=City of Seattle Council Position No. 9 nonpartisan office | C=36 | D=4 | E=7 | F=Total | G=NP | H=Times Over Voted | I=0
+r210125: A=SEA 36-1751 | B=Port of Seattle Commissioner Position No. 5 nonpartisan office | C=36 | D=4 | E=7 | F=Total | G=NP | H=Dean Willard | I=57
+r211095: A=SEA 36-1759 | B=City of Seattle Council Position No. 9 nonpartisan office | C=36 | D=4 | E=7 | F=Total | G=NP | H=Dian Ferguson | I=27
+r234807: A=SEA 37-1824 | B=Proposed by Initiative Petition Initiative Measure No. 1163 | C=37 | D=2 | E=7 | F=Total | G=NP | H=NO | I=48
+r247098: A=SEA 43-1277 | B=Seattle School District No. 1 Director District No. 2 nonpartisan office | C=43 | D=2 | E=7 | F=Total | G=NP | H=Times Counted | I=223
+r260545: A=SEA 43-1997 | B=City of Seattle Council Position No. 1 nonpartisan office | C=43 | D=2 | E=7 | F=Total | G=NP | H=Registered Voters | I=253
+r278749: A=SEA 46-1952 | B=Seattle School District No. 1 Director District No. 3 nonpartisan office | C=46 | D=2 | E=7 | F=Total | G=NP | H=Times Counted | I=170
+r279608: A=SEA 46-1961 | B=Seattle School District No. 1 Director District No. 2 nonpartisan office | C=46 | D=2 | E=7 | F=Total | G=NP | H=Times Over Voted | I=0
+r283966: A=SEA 46-2129 | B=City of Seattle Council Position No. 5 nonpartisan office | C=46 | D=4 | E=7 | F=Total | G=NP | H=Times Blank Voted | I=43
+r285960: A=SEA 46-2208 | B=City of Seattle Council Position No. 7 nonpartisan office | C=46 | D=4 | E=7 | F=Total | G=NP | H=Write-in | I=2
+r293462: A=SEA 46-2295 | B=Port of Seattle Commissioner Position No. 2 nonpartisan office | C=46 | D=1 | E=7 | F=Total | G=NP | H=Richard Pope | I=50
+r296108: A=SEA 46-2317 | B=Proposed to the People by the Legislature Amendment to the State Constitution Senate Joint... | C=46 | D=1 | E=7 | F=Total | G=NP | H=Times Blank Voted | I=16
+r296942: A=SEA 46-2323 | B=Seattle School District No. 1 Director District No. 1 nonpartisan office | C=46 | D=1 | E=7 | F=Total | G=NP | H=Peter Maier | I=95
+r311151: A=SHL 32-0378 | B=Assessor  nonpartisan office | C=32 | D=1 | E=7 | F=Total | G=NP | H=Write-in | I=2
+... last rows:
+r333267: A=YPT 48-1234 | B=Town of Yarrow Point Council Position No. 2 nonpartisan office | C=48 | D=6 | E=8 | F=Total | G=NP | H=Times Over Voted | I=0
+r333268: A=YPT 48-1234 | B=Town of Yarrow Point Council Position No. 2 nonpartisan office | C=48 | D=6 | E=8 | F=Total | G=NP | H=Write-in | I=3
+r333269: A=YPT 48-1234 | B=Town of Yarrow Point Council Position No. 4 nonpartisan office | C=48 | D=6 | E=8 | F=Total | G=NP | H=Lisa Mushel | I=169
+r333270: A=YPT 48-1234 | B=Town of Yarrow Point Council Position No. 4 nonpartisan office | C=48 | D=6 | E=8 | F=Total | G=NP | H=Registered Voters | I=403
+r333271: A=YPT 48-1234 | B=Town of Yarrow Point Council Position No. 4 nonpartisan office | C=48 | D=6 | E=8 | F=Total | G=NP | H=Times Blank Voted | I=66
+r333272: A=YPT 48-1234 | B=Town of Yarrow Point Council Position No. 4 nonpartisan office | C=48 | D=6 | E=8 | F=Total | G=NP | H=Times Counted | I=238
+r333273: A=YPT 48-1234 | B=Town of Yarrow Point Council Position No. 4 nonpartisan office | C=48 | D=6 | E=8 | F=Total | G=NP | H=Times Over Voted | I=0
+r333274: A=YPT 48-1234 | B=Town of Yarrow Point Council Position No. 4 nonpartisan office | C=48 | D=6 | E=8 | F=Total | G=NP | H=Write-in | I=3
+... column profiles (data rows below Excel row 1):
+  A [Precinct]: {"non_empty": 333273, "distinct": 2534, "top_values": {"TUK 11-2949": 213, "SET 33-3100": 191, "SEA 34-1251": 177, "VINCENT": 176, "RATTLESNAKE": 172, "MORRIS": 171}}
+  B [Race]: {"non_empty": 333273, "distinct": 325, "top_values": {"Proposed to the People by the Legislature Amendment to the State Constitution Senate Joint...": 30408, "Director of Elections  nonpartisan office": 17738, "Port of Seattle Commissioner Position No. 2 nonpartisan office": 17738, "Port of Seattle Commissioner Position No. 5 nonpartisan office": 17738, "Assessor  nonpartisan office": 15204, "Court of Appeals, Division No. 1, District No. 1 Judge Position No. 2 nonpartisan office": 15204}}
+  C [LEG]: {"non_empty": 333210, "numeric": 333210, "min": "1", "max": "48", "sum": "11707424", "distinct": 17, "value_counts": {"36": 34128, "43": 29947, "46": 29298, "34": 28822, "37": 22782, "5": 22525, "41": 22345, "32": 20580, "48": 20411, "45": 19295, "47": 19186, "30": 18755, "33": 18547, "11": 15958, "31": 7121, "1": 3275, "39": 235}}
+  D [CC]: {"non_empty": 333210, "numeric": 333210, "min": "1", "max": "9", "sum": "1600358", "distinct": 9, "value_counts": {"4": 51120, "2": 44086, "1": 40740, "8": 40017, "9": 33954, "6": 33877, "3": 33418, "7": 28869, "5": 27129}}
+  E [CG]: {"non_empty": 333210, "numeric": 333210, "min": "1", "max": "9", "sum": "2272763", "distinct": 5, "value_counts": {"7": 152186, "8": 91054, "9": 48603, "1": 41132, "2": 235}}
+  F [CounterGroup]: {"non_empty": 333273, "distinct": 1, "value_counts": {"Total": 333273}}
+  G [Party]: {"non_empty": 333273, "distinct": 1, "value_counts": {"NP": 333273}}
+  H [CounterType]: {"non_empty": 333273, "distinct": 457, "top_values": {"Registered Voters": 51481, "Times Blank Voted": 51481, "Times Counted": 51481, "Times Over Voted": 51481, "Write-in": 36612, "NO": 8798}}
+  I [SumOfCount]: {"non_empty": 333273, "numeric": 333273, "min": "0", "max": "1034", "sum": "43779356", "distinct": 808, "top_values": {"0": 70021, "1": 11658, "2": 7070, "3": 4249, "4": 2676, "5": 1975}}

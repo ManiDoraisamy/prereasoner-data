@@ -1,0 +1,118 @@
+FILE nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx (Excel workbook) with 1 sheet(s): ["COUNTYRANK"]
+
+### Sheet "COUNTYRANK": 114 rows x 6 columns (Excel rows 1..114, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=ILLINOIS COUNTY UNEMPLOYMENT RATE RANKINGS
+r2: A=NOT SEASONALLY ADJUSTED
+r3: A=102 COUNTIES RANKED HIGHEST TO LOWEST
+r4: (blank)
+r5: A=OCTOBER 2026
+r6: (blank)
+r7: C=Current | E=Year Ago
+r8: C=OCT 2026 | D=OCT 2026 | E=OCT 2025 | F=OCT 2025
+r9: A=COUNTY | C=RATE | D=RANK | E=RATE | F=RANK
+r10: (blank)
+r11: A=Adams | B=001 | C=2.6 | D=91 | E=N/A | F=N/A
+r12: A=Alexander | B=003 | C=4.8 | D=3 | E=N/A | F=N/A
+r13: A=Bond | B=005 | C=3.2 | D=54 | E=N/A | F=N/A
+r14: A=Boone | B=007 | C=3.6 | D=22 | E=N/A | F=N/A
+r15: A=Brown | B=009 | C=2.3 | D=99 | E=N/A | F=N/A
+r16: A=Bureau | B=011 | C=3.5 | D=28 | E=N/A | F=N/A
+r17: A=Calhoun | B=013 | C=3.3 | D=40 | E=N/A | F=N/A
+r18: A=Carroll | B=015 | C=3 | D=72 | E=N/A | F=N/A
+r19: A=Cass | B=017 | C=3.1 | D=68 | E=N/A | F=N/A
+r20: A=Champaign | B=019 | C=3.2 | D=54 | E=N/A | F=N/A
+r21: A=Christian | B=021 | C=3.2 | D=54 | E=N/A | F=N/A
+r22: A=Clark | B=023 | C=3.6 | D=22 | E=N/A | F=N/A
+r23: A=Clay | B=025 | C=3.2 | D=54 | E=N/A | F=N/A
+r24: A=Clinton | B=027 | C=2.4 | D=96 | E=N/A | F=N/A
+r25: A=Coles | B=029 | C=2.7 | D=88 | E=N/A | F=N/A
+r26: A=Cook | B=031 | C=4.4 | D=6 | E=N/A | F=N/A
+r27: A=Crawford | B=033 | C=3 | D=72 | E=N/A | F=N/A
+r28: A=Cumberland | B=035 | C=2.3 | D=99 | E=N/A | F=N/A
+r29: A=De Kalb | B=037 | C=3.2 | D=54 | E=N/A | F=N/A
+r30: A=De Witt | B=039 | C=2.9 | D=77 | E=N/A | F=N/A
+r31: A=Douglas | B=041 | C=2.7 | D=88 | E=N/A | F=N/A
+r32: A=Du Page | B=043 | C=3.5 | D=28 | E=N/A | F=N/A
+r33: A=Edgar | B=045 | C=3.3 | D=40 | E=N/A | F=N/A
+r34: A=Edwards | B=047 | C=5.5 | D=1 | E=N/A | F=N/A
+r35: A=Effingham | B=049 | C=2.6 | D=91 | E=N/A | F=N/A
+r36: A=Fayette | B=051 | C=3.6 | D=22 | E=N/A | F=N/A
+r37: A=Ford | B=053 | C=2.9 | D=77 | E=N/A | F=N/A
+r38: A=Franklin | B=055 | C=4 | D=9 | E=N/A | F=N/A
+r39: A=Fulton | B=057 | C=3.3 | D=40 | E=N/A | F=N/A
+r40: A=Gallatin | B=059 | C=3.6 | D=22 | E=N/A | F=N/A
+r41: A=Greene | B=061 | C=2.8 | D=82 | E=N/A | F=N/A
+r42: A=Grundy | B=063 | C=3.5 | D=28 | E=N/A | F=N/A
+r43: A=Hamilton | B=065 | C=3.5 | D=28 | E=N/A | F=N/A
+r44: A=Hancock | B=067 | C=2.7 | D=88 | E=N/A | F=N/A
+r45: A=Hardin | B=069 | C=3.7 | D=18 | E=N/A | F=N/A
+r46: A=Henderson | B=071 | C=2.8 | D=82 | E=N/A | F=N/A
+r47: A=Henry | B=073 | C=3.7 | D=18 | E=N/A | F=N/A
+r48: A=Iroquois | B=075 | C=3.3 | D=40 | E=N/A | F=N/A
+r49: A=Jackson | B=077 | C=3.8 | D=15 | E=N/A | F=N/A
+r50: A=Jasper | B=079 | C=2.3 | D=99 | E=N/A | F=N/A
+r51: A=Jefferson | B=081 | C=3.9 | D=11 | E=N/A | F=N/A
+r52: A=Jersey | B=083 | C=2.8 | D=82 | E=N/A | F=N/A
+r53: A=Jo Daviess | B=085 | C=2.5 | D=94 | E=N/A | F=N/A
+r54: A=Johnson | B=087 | C=3.7 | D=18 | E=N/A | F=N/A
+r55: A=Kane | B=089 | C=3.3 | D=40 | E=N/A | F=N/A
+r56: A=Kankakee | B=091 | C=3.8 | D=15 | E=N/A | F=N/A
+r57: A=Kendall | B=093 | C=3.2 | D=54 | E=N/A | F=N/A
+r58: A=Knox | B=095 | C=3.9 | D=11 | E=N/A | F=N/A
+r59: A=Lake | B=097 | C=3.3 | D=40 | E=N/A | F=N/A
+r60: A=La Salle | B=099 | C=3.6 | D=22 | E=N/A | F=N/A
+r61: A=Lawrence | B=101 | C=3.4 | D=37 | E=N/A | F=N/A
+r62: A=Lee | B=103 | C=3.3 | D=40 | E=N/A | F=N/A
+r63: A=Livingston | B=105 | C=2.8 | D=82 | E=N/A | F=N/A
+r64: A=Logan | B=107 | C=3.3 | D=40 | E=N/A | F=N/A
+r65: A=McDonough | B=109 | C=3.2 | D=54 | E=N/A | F=N/A
+r66: A=McHenry | B=111 | C=3.6 | D=22 | E=N/A | F=N/A
+r67: A=McLean | B=113 | C=2.8 | D=82 | E=N/A | F=N/A
+r68: A=Macon | B=115 | C=4.5 | D=5 | E=N/A | F=N/A
+r69: A=Macoupin | B=117 | C=3.2 | D=54 | E=N/A | F=N/A
+r70: A=Madison | B=119 | C=3 | D=72 | E=N/A | F=N/A
+r71: A=Marion | B=121 | C=3.7 | D=18 | E=N/A | F=N/A
+r72: A=Marshall | B=123 | C=3.4 | D=37 | E=N/A | F=N/A
+r73: A=Mason | B=125 | C=3.2 | D=54 | E=N/A | F=N/A
+r74: A=Massac | B=127 | C=3.2 | D=54 | E=N/A | F=N/A
+r75: A=Menard | B=129 | C=3.1 | D=68 | E=N/A | F=N/A
+r76: A=Mercer | B=131 | C=3.5 | D=28 | E=N/A | F=N/A
+r77: A=Monroe | B=133 | C=2.2 | D=102 | E=N/A | F=N/A
+r78: A=Montgomery | B=135 | C=3.3 | D=40 | E=N/A | F=N/A
+r79: A=Morgan | B=137 | C=3 | D=72 | E=N/A | F=N/A
+r80: A=Moultrie | B=139 | C=2.6 | D=91 | E=N/A | F=N/A
+r81: A=Ogle | B=141 | C=3.2 | D=54 | E=N/A | F=N/A
+r82: A=Peoria | B=143 | C=3.8 | D=15 | E=N/A | F=N/A
+r83: A=Perry | B=145 | C=3.9 | D=11 | E=N/A | F=N/A
+r84: A=Piatt | B=147 | C=2.4 | D=96 | E=N/A | F=N/A
+r85: A=Pike | B=149 | C=3.1 | D=68 | E=N/A | F=N/A
+r86: A=Pope | B=151 | C=4.4 | D=6 | E=N/A | F=N/A
+r87: A=Pulaski | B=153 | C=4.6 | D=4 | E=N/A | F=N/A
+r88: A=Putnam | B=155 | C=3.2 | D=54 | E=N/A | F=N/A
+r89: A=Randolph | B=157 | C=2.8 | D=82 | E=N/A | F=N/A
+r90: A=Richland | B=159 | C=2.9 | D=77 | E=N/A | F=N/A
+r91: A=Rock Island | B=161 | C=5.2 | D=2 | E=N/A | F=N/A
+r92: A=St. Clair | B=163 | C=3.5 | D=28 | E=N/A | F=N/A
+r93: A=Saline | B=165 | C=3.4 | D=37 | E=N/A | F=N/A
+r94: A=Sangamon | B=167 | C=3.3 | D=40 | E=N/A | F=N/A
+r95: A=Schuyler | B=169 | C=3.2 | D=54 | E=N/A | F=N/A
+r96: A=Scott | B=171 | C=2.9 | D=77 | E=N/A | F=N/A
+r97: A=Shelby | B=173 | C=2.9 | D=77 | E=N/A | F=N/A
+r98: A=Stark | B=175 | C=3.5 | D=28 | E=N/A | F=N/A
+r99: A=Stephenson | B=177 | C=3 | D=72 | E=N/A | F=N/A
+r100: A=Tazewell | B=179 | C=3.1 | D=68 | E=N/A | F=N/A
+r101: A=Union | B=181 | C=3.3 | D=40 | E=N/A | F=N/A
+r102: A=Vermilion | B=183 | C=4.2 | D=8 | E=N/A | F=N/A
+r103: A=Wabash | B=185 | C=3.3 | D=40 | E=N/A | F=N/A
+r104: A=Warren | B=187 | C=3.2 | D=54 | E=N/A | F=N/A
+r105: A=Washington | B=189 | C=2.4 | D=96 | E=N/A | F=N/A
+r106: A=Wayne | B=191 | C=3.5 | D=28 | E=N/A | F=N/A
+r107: A=White | B=193 | C=3.5 | D=28 | E=N/A | F=N/A
+r108: A=Whiteside | B=195 | C=3.3 | D=40 | E=N/A | F=N/A
+r109: A=Will | B=197 | C=3.9 | D=11 | E=N/A | F=N/A
+r110: A=Williamson | B=199 | C=3.3 | D=40 | E=N/A | F=N/A
+r111: A=Winnebago | B=201 | C=4 | D=9 | E=N/A | F=N/A
+r112: A=Woodford | B=203 | C=2.5 | D=94 | E=N/A | F=N/A
+r113: (blank)
+r114: A=Source: Illinois Department of Employment Security, Economic Information and Analysis

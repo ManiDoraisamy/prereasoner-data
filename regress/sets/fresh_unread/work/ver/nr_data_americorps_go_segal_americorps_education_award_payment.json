@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_americorps_go_segal_americorps_education_award_payment",
+ "answers": [
+  {
+   "id": "nr_data_americorps_go_segal_americorps_education_award_payment#1",
+   "answer": "4959",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_segal_americorps_education_award_payment.csv')\nsubset = df[(df['STATE'] == 'AE') & (df['SUMMARY ROW'] == 0) & (df['YEAR'] == '2009')]\nresult = float(subset['TOTAL PAYMENTS'].sum())"
+  },
+  {
+   "id": "nr_data_americorps_go_segal_americorps_education_award_payment#2",
+   "answer": "2845.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_segal_americorps_education_award_payment.csv')\nsubset = df[(df['STATE'] == 'AE') & (df['SUMMARY ROW'] == 0) & (df['YEAR'] == '2007')]\nresult = float(subset['TOTAL PAYMENTS'].sum())"
+  },
+  {
+   "id": "nr_data_americorps_go_segal_americorps_education_award_payment#3",
+   "answer": "2.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_segal_americorps_education_award_payment.csv')\nsubset = df[(df['STATE'] == 'AE') & (df['INSTITUTION'] == 'CITY COLLEGES OF CHICAGO') & (df['YEAR'] != 'ALL YEARS')]\nresult = float(subset['TOTAL ALUMNI COUNT'].mean())"
+  },
+  {
+   "id": "nr_data_americorps_go_segal_americorps_education_award_payment#4",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_segal_americorps_education_award_payment.csv')\nsubset = df[(df['STATE'] == 'AE') & (df['SUMMARY ROW'] == 0) & (df['YEAR'] != 'ALL YEARS') & (df['TOTAL PAYMENTS'] < 0)]\nresult = int(len(subset))"
+  },
+  {
+   "id": "nr_data_americorps_go_segal_americorps_education_award_payment#5",
+   "answer": "2005",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_segal_americorps_education_award_payment.csv')\nsubset = df[(df['STATE'] == 'AE') & (df['INSTITUTION'].str.contains('MARYLAND', case=False, na=False)) & (df['YEAR'] != 'ALL YEARS')]\nresult = str(subset.loc[subset['TOTAL PAYMENTS'].idxmax(), 'YEAR'])"
+  },
+  {
+   "id": "nr_data_americorps_go_segal_americorps_education_award_payment#6",
+   "answer": "CENTRAL TEXAS COLLEGE",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_segal_americorps_education_award_payment.csv')\nsubset = df[(df['STATE'] == 'AE') & (df['SUMMARY ROW'] == 0) & (df['YEAR'] == '2007')]\nresult = subset.loc[subset['TOTAL PAYMENTS'].idxmax(), 'INSTITUTION']"
+  }
+ ]
+}

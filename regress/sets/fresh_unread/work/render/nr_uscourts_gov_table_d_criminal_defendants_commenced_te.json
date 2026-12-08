@@ -1,0 +1,24 @@
+{
+ "file": "nr_uscourts_gov_table_d_criminal_defendants_commenced_te.xlsx",
+ "sheets": [
+  {
+   "name": "Table D.",
+   "rows": 126,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Table D. Felony",
+   "rows": 125,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Table D. Non-Felony",
+   "rows": 125,
+   "cols": 10,
+   "shown_whole": true
+  }
+ ],
+ "chars": 34803
+}

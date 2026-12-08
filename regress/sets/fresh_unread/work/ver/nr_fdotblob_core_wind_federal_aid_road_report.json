@@ -1,0 +1,25 @@
+{
+ "id": "nr_fdotblob_core_wind_federal_aid_road_report",
+ "answers": [
+  {
+   "id": "nr_fdotblob_core_wind_federal_aid_road_report#1",
+   "answer": "07 - Rural Major Collector",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_federal_aid_road_report.xlsx', sheet_name='Codes', header=None)\nmatch = df[df[1] == 'RMJC']\nresult = str(match.iloc[0, 2])"
+  },
+  {
+   "id": "nr_fdotblob_core_wind_federal_aid_road_report#2",
+   "answer": "14723",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_federal_aid_road_report.xlsx', sheet_name='Data')\nresult = int((df['FASYS'].astype(str).str.strip().str.upper() == 'STBG').sum())"
+  },
+  {
+   "id": "nr_fdotblob_core_wind_federal_aid_road_report#3",
+   "answer": "38350.556",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_federal_aid_road_report.xlsx', sheet_name='Data')\nresult = round(float(pd.to_numeric(df['NETLNGTH'], errors='coerce').sum()), 3)"
+  },
+  {
+   "id": "nr_fdotblob_core_wind_federal_aid_road_report#6",
+   "answer": "[\"Miami-Dade\", \"Broward\", \"Palm Beach\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_federal_aid_road_report.xlsx', sheet_name='Data')\nresult = df['COUNTYNAME'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

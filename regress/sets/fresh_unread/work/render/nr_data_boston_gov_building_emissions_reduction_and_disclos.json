@@ -1,0 +1,30 @@
+{
+ "file": "nr_data_boston_gov_building_emissions_reduction_and_disclos.xlsx",
+ "sheets": [
+  {
+   "name": "Summary",
+   "rows": 13,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Buildings & Campuses",
+   "rows": 5592,
+   "cols": 51,
+   "shown_whole": false
+  },
+  {
+   "name": "Building Portfolios",
+   "rows": 38,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "Data Dictionary",
+   "rows": 56,
+   "cols": 2,
+   "shown_whole": true
+  }
+ ],
+ "chars": 54291
+}

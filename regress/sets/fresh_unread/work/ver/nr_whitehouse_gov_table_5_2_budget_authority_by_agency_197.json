@@ -1,0 +1,35 @@
+{
+ "id": "nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197",
+ "answers": [
+  {
+   "id": "nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197.xlsx', sheet_name='Table', header=None)\nheader_row = df.iloc[2]\ncol_2024 = header_row[header_row.astype(str).str.strip() == '2024'].index[0]\ndept_df = df[df[0].astype(str).str.startswith('Department of')]\nvals = pd.to_numeric(dept_df[col_2024], errors='coerce')\nresult = int((vals > 100000).sum())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197#2",
+   "answer": "1530251",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197.xlsx', sheet_name='Table', header=None)\nheader_row = df.iloc[2]\ncol_2024 = header_row[header_row.astype(str).str.strip() == '2024'].index[0]\nssa_rows = df[df[0].astype(str).str.startswith('Social Security Administration')]\nresult = int(pd.to_numeric(ssa_rows[col_2024], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197#3",
+   "answer": "7363",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197.xlsx', sheet_name='Table', header=None)\nheader_row = df.iloc[2]\ncol_2021 = header_row[header_row.astype(str).str.strip() == '2021'].index[0]\nbranch_rows = df[df[0].astype(str).isin(['Legislative Branch', 'Judicial Branch'])]\nresult = float(pd.to_numeric(branch_rows[col_2021], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197#4",
+   "answer": "5884697",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197.xlsx', sheet_name='Table', header=None)\nheader_row = df.iloc[2]\ncol_2025 = header_row[header_row.astype(str).str.strip() == '2025'].index[0]\ndept_df = df[df[0].astype(str).str.startswith('Department of')]\nresult = int(pd.to_numeric(dept_df[col_2025], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197#5",
+   "answer": "[\"Department of Health and Human Services\", \"Department of the Treasury\", \"Department of Defense--Military Programs\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197.xlsx', sheet_name='Table', header=None)\nheader_row = df.iloc[2]\ncol_2024 = header_row[header_row.astype(str).str.strip() == '2024'].index[0]\ndept_df = df[df[0].astype(str).str.startswith('Department of')].copy()\ndept_df['val'] = pd.to_numeric(dept_df[col_2024], errors='coerce')\ntop3 = dept_df.nlargest(3, 'val')\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197#6",
+   "answer": "Department of Agriculture",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_5_2_budget_authority_by_agency_197.xlsx', sheet_name='Table', header=None)\nheader_row = df.iloc[2]\ncol_2024 = header_row[header_row.astype(str).str.strip() == '2024'].index[0]\ntargets = df[df[0].astype(str).isin(['Department of Agriculture', 'Department of Transportation'])].copy()\ntargets['val'] = pd.to_numeric(targets[col_2024], errors='coerce')\nresult = targets.loc[targets['val'].idxmax(), 0]"
+  }
+ ]
+}

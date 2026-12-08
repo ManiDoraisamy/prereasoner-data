@@ -1,0 +1,66 @@
+{
+ "id": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl",
+ "file": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx",
+ "questions": [
+  {
+   "question": "What were the total expenditures in millions of dollars for air visitors across all major market areas in 2025?",
+   "sheet": "TABLE 1",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "21677.30714",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx', sheet_name='TABLE 1', header=None)\n# Look for 'Visitor arrivals by air' under MMA (Air & Ship) or EXPENDITURE CATEGORY\nrow = df[df[0].astype(str).str.strip() == 'Visitor arrivals by air'].iloc[0]\nresult = float(row[1])",
+   "qid": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl#1"
+  },
+  {
+   "question": "Across the 12 months of 2025, how many months saw total air visitor arrivals surpass 800,000?",
+   "sheet": "TABLE 2",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx', sheet_name='TABLE 2', header=None)\n# Row with 'Total by air' under VISITOR ARRIVALS\narrivals_row_idx = df[(df[0].astype(str).str.strip() == 'Total by air') & (df.index > 29)].index[0]\nmonthly_values = df.iloc[arrivals_row_idx, 1:13].astype(float)\nresult = int((monthly_values > 800000).sum())",
+   "qid": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl#2"
+  },
+  {
+   "question": "total 2025 air visitor spending in millions across molokai, lanai, and kauai combined",
+   "sheet": "TABLE 3",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3063.36377591",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx', sheet_name='TABLE 3', header=None)\n# Column N (index 13) has TOTAL, rows 8, 9, 10 correspond to Moloka\u2018i, L\u0101na\u2018i, Kaua\u2018i\nislands = ['Moloka\u2018i', 'L\u0101na\u2018i', 'Kaua\u2018i']\nsub_df = df[df[0].astype(str).str.strip().isin(islands)]\nresult = float(sub_df[13].astype(float).sum())",
+   "qid": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl#3"
+  },
+  {
+   "question": "average monthly domestic flight visitor days in 2025",
+   "sheet": "Tables 6 & 7",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5759278.180833333",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx', sheet_name='Tables 6 & 7', header=None)\n# TABLE 7 starts around row 21, months are January (row 25) through December (row 36)\nmonths = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER']\nsub_df = df[df[0].astype(str).str.strip().isin(months)]\n# Domestic is column E (index 4), 2025 is column E\nresult = float(sub_df[4].astype(float).mean())",
+   "qid": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl#4"
+  },
+  {
+   "question": "sum of 2025 international air visitor days across all individual european countries listed",
+   "sheet": "TABLE 11",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "345595.79803",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx', sheet_name='TABLE 11', header=None)\n# Row 46 is TOTAL under ON INTERNATIONAL FLIGHTS\n# European countries are columns F, G, H, I, J (indices 5 to 9: UK, France, Germany, Italy, Switzerland)\nrow_idx = df[(df[0].astype(str).str.strip() == 'TOTAL') & (df.index > 33)].index[0]\nresult = float(df.iloc[row_idx, 5:10].astype(float).sum())",
+   "qid": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl#5"
+  },
+  {
+   "question": "Which Hawaiian island had the highest average daily census of visitors arriving by air in 2025?",
+   "sheet": "Table 8 & 9",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "O\u2018AHU",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx', sheet_name='Table 8 & 9', header=None)\n# TABLE 8: rows 6 to 12 contain major island categories (O\u2018AHU, MAUI, MOLOKA\u2018I, L\u0101NA\u2018I, KAUA\u2018I, HAWAI\u2018I ISLAND)\nislands = ['O\u2018AHU', 'MAUI', 'MOLOKA\u2018I', 'L\u0101NA\u2018I', 'KAUA\u2018I', 'HAWAI\u2018I ISLAND']\nsub_df = df[df[0].astype(str).str.strip().isin(islands)]\n# Column B (index 1) is 2025 Total\nbest_row = sub_df.loc[sub_df[1].astype(float).idxmax()]\nresult = str(best_row[0]).strip()",
+   "qid": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl#6"
+  }
+ ]
+}

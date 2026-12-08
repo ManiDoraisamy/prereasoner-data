@@ -1,0 +1,93 @@
+{
+ "id": "nr_data_delaware_gov_statewide_central_contract_spend",
+ "file": "nr_data_delaware_gov_statewide_central_contract_spend.csv",
+ "questions": [
+  {
+   "question": "total spend for contract GSA17008-FAC_MGMT",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1095743.66",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = round(float(df[df['Long Contract Number'] == 'GSA17008-FAC_MGMT']['Total Spend'].sum()), 2)",
+   "qid": "nr_data_delaware_gov_statewide_central_contract_spend#1",
+   "pass1": true,
+   "result": 1095743.66,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average transaction amount for the facility management software contract GSA17008-FAC_MGMT, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "64455.51",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = round(float(df[df['Long Contract Number'] == 'GSA17008-FAC_MGMT']['Total Spend'].mean()), 2)",
+   "qid": "nr_data_delaware_gov_statewide_central_contract_spend#2",
+   "pass1": true,
+   "result": 64455.51,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many transactions from gsa agency",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "129",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = int((df['Agency'] == 'GSA').sum())",
+   "qid": "nr_data_delaware_gov_statewide_central_contract_spend#3",
+   "pass1": true,
+   "result": 129,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How much total spend was recorded for mobile DVR systems under contract GSA13010-MOBILE_DVR?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "397520.47",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = round(float(df[df['Long Contract Number'] == 'GSA13010-MOBILE_DVR']['Total Spend'].sum()), 2)",
+   "qid": "nr_data_delaware_gov_statewide_central_contract_spend#4",
+   "pass1": true,
+   "result": 397520.47,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which calendar year recorded the highest number of contract spend entries?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = str(df['Calendar Year'].value_counts().idxmax())",
+   "qid": "nr_data_delaware_gov_statewide_central_contract_spend#5",
+   "pass1": true,
+   "result": "2023",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "agencies in the spend data",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"GSA\", \"GSS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = sorted(df['Agency'].dropna().unique().tolist())",
+   "qid": "nr_data_delaware_gov_statewide_central_contract_spend#6",
+   "pass1": true,
+   "result": [
+    "GSA",
+    "GSS"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

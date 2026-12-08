@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_boston_gov_residential_displacement_risk_map_scores",
+ "file": "nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx",
+ "questions": [
+  {
+   "question": "number of block groups classified as high displacement risk",
+   "sheet": "DRI_Scores",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "49",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\nresult = int((df['DRI_Category'] == 'High').sum())",
+   "qid": "nr_data_boston_gov_residential_displacement_risk_map_scores#1",
+   "pass1": true,
+   "result": 49,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average overall displacement risk score for block groups in census tract 506?",
+   "sheet": "DRI_Scores",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6.3461279015",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\nresult = float(df[pd.to_numeric(df['Census Tract'], errors='coerce') == 506]['DRI_Score'].mean())",
+   "qid": "nr_data_boston_gov_residential_displacement_risk_map_scores#2",
+   "pass1": true,
+   "result": 6.3461279011750005,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total displacement risk score for census tract 507",
+   "sheet": "DRI_Scores",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "19.717961161",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\nresult = float(df[pd.to_numeric(df['Census Tract'], errors='coerce') == 507]['DRI_Score'].sum())",
+   "qid": "nr_data_boston_gov_residential_displacement_risk_map_scores#3",
+   "pass1": true,
+   "result": 19.71796116069,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across the block groups in census tract 506, what is the average market displacement risk score?",
+   "sheet": "DRI_Scores",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1.8530862765",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\nresult = float(df[pd.to_numeric(df['Census Tract'], errors='coerce') == 506]['DRI_Market Score'].mean())",
+   "qid": "nr_data_boston_gov_residential_displacement_risk_map_scores#4",
+   "pass1": true,
+   "result": 1.853086276175,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which residential displacement risk category encompasses the greatest number of block groups?",
+   "sheet": "DRI_Scores",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Moderately Low",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\nresult = str(df['DRI_Category'].value_counts().idxmax())",
+   "qid": "nr_data_boston_gov_residential_displacement_risk_map_scores#5",
+   "pass1": true,
+   "result": "Moderately Low",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "any block groups with a demographic risk score of 0?",
+   "sheet": "DRI_Scores",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\nresult = \"yes\" if (df['DRI_Demographics Score'] == 0).any() else \"no\"",
+   "qid": "nr_data_boston_gov_residential_displacement_risk_map_scores#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

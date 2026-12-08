@@ -1,0 +1,25 @@
+{
+ "id": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch",
+ "answers": [
+  {
+   "id": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx', sheet_name='2023-2024 PPE', header=4)\ndf.columns = df.columns.str.replace('\\n', ' ').str.strip()\nacadia = df[(df['School System Name'] == 'Acadia Parish') & (df['Reporting Category'] == 'Per Pupil Expenses') & df['Site Code'].notna()]\nresult = int((acadia['Amount or Percent'] > 50000).sum())"
+  },
+  {
+   "id": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch#4",
+   "answer": "54722",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx', sheet_name='2023-2024 PPE', header=4)\ndf.columns = df.columns.str.replace('\\n', ' ').str.strip()\nacadia = df[(df['School System Name'] == 'Acadia Parish') & (df['Reporting Category'] == 'Per Pupil Expenses') & df['Site Code'].notna()]\nmiddle_schools = acadia[acadia['Site Name'].str.contains('Middle School', case=False, na=False)]\nresult = int(middle_schools['Amount or Percent'].sum())"
+  },
+  {
+   "id": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch#5",
+   "answer": "[\"Crowley High School\", \"Midland High School\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx', sheet_name='2023-2024 PPE', header=4)\ndf.columns = df.columns.str.replace('\\n', ' ').str.strip()\nacadia = df[(df['School System Name'] == 'Acadia Parish') & (df['Reporting Category'] == 'Per Pupil Expenses') & df['Site Code'].notna()]\nhigh_schools = acadia[acadia['Site Name'].str.contains('High School', case=False, na=False)]\ntop2 = high_schools.sort_values(by='Amount or Percent', ascending=False).head(2)\nresult = top2['Site Name'].tolist()"
+  },
+  {
+   "id": "nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch#6",
+   "answer": "Church Point High School",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_2023_2024_per_pupil_expenditure_data_sch.xlsx', sheet_name='2023-2024 PPE', header=4)\ndf.columns = df.columns.str.replace('\\n', ' ').str.strip()\ntarget = df[(df['School System Name'] == 'Acadia Parish') & (df['Reporting Category'] == 'Per Pupil Expenses') & (df['Site Name'].isin(['Church Point High School', 'Rayne High School']))]\nresult = target.sort_values(by='Amount or Percent', ascending=False).iloc[0]['Site Name']"
+  }
+ ]
+}

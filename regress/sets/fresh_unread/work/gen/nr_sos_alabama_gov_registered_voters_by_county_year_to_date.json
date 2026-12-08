@@ -1,0 +1,66 @@
+{
+ "id": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date",
+ "file": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx",
+ "questions": [
+  {
+   "question": "january count of counties with over 100k total registered voters",
+   "sheet": "JANUARY",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='JANUARY', header=None)\ncounties = df.iloc[3:70].copy()\ncounties[1] = pd.to_numeric(counties[1])\nresult = int((counties[1] > 100000).sum())",
+   "qid": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#1"
+  },
+  {
+   "question": "total active hispanic voters in november for counties with over 200,000 registered voters",
+   "sheet": "NOVEMBER",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "20323",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='NOVEMBER', header=None)\ncounties = df.iloc[3:70].copy()\ntotal_voters = pd.to_numeric(counties[1])\nactive_hispanic = pd.to_numeric(counties[6])\nresult = int(active_hispanic[total_voters > 200000].sum())",
+   "qid": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#2"
+  },
+  {
+   "question": "Across all 67 counties in the January report, what was the average number of inactive voters per county, rounded to two decimal places?",
+   "sheet": "JANUARY",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7658.57",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='JANUARY', header=None)\ncounties = df.iloc[3:70].copy()\ninactive_total = pd.to_numeric(counties[21])\nresult = round(float(inactive_total.mean()), 2)",
+   "qid": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#3"
+  },
+  {
+   "question": "In the November report, what was the total number of inactive Black voters across all counties with fewer than 10,000 total registered voters?",
+   "sheet": "NOVEMBER",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5416",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='NOVEMBER', header=None)\ncounties = df.iloc[3:70].copy()\ntotal_voters = pd.to_numeric(counties[1])\ninactive_black = pd.to_numeric(counties[14])\nresult = int(inactive_black[total_voters < 10000].sum())",
+   "qid": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#4"
+  },
+  {
+   "question": "top 3 counties by active black voter count in november",
+   "sheet": "NOVEMBER",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"JEFFERSON\", \"MOBILE\", \"MONTGOMERY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='NOVEMBER', header=None)\ncounties = df.iloc[3:70].copy()\ncounties[4] = pd.to_numeric(counties[4])\ntop3 = counties.sort_values(by=4, ascending=False).iloc[:3]\nresult = top3[0].tolist()",
+   "qid": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#5"
+  },
+  {
+   "question": "Between Baldwin County and Madison County, which had more inactive registered voters in November?",
+   "sheet": "NOVEMBER",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "MADISON",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='NOVEMBER', header=None)\ncounties = df.iloc[3:70].copy()\nbaldwin_inactive = pd.to_numeric(counties[counties[0] == 'BALDWIN'][21]).values[0]\nmadison_inactive = pd.to_numeric(counties[counties[0] == 'MADISON'][21]).values[0]\nresult = 'BALDWIN' if baldwin_inactive > madison_inactive else 'MADISON'",
+   "qid": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#6"
+  }
+ ]
+}

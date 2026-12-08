@@ -1,0 +1,90 @@
+{
+ "id": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data",
+ "file": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv",
+ "questions": [
+  {
+   "question": "What was the average monthly atmospheric carbon dioxide concentration across all twelve months of 2023, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "421.08",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\nresult = round(float(df[df['year'] == 2023]['average'].mean()), 2)",
+   "qid": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#1",
+   "pass1": true,
+   "result": 421.08,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total days of valid co2 data collected in 2024",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "280",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\nresult = int(df[df['year'] == 2024]['ndays'].sum())",
+   "qid": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#2",
+   "pass1": true,
+   "result": 280,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "months in 2023 with average co2 of 420 ppm or higher",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\nresult = int(((df['year'] == 2023) & (df['average'] >= 420.0)).sum())",
+   "qid": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#3",
+   "pass1": true,
+   "result": 8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many total days of valid observations were recorded across the whole year of 2025?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "282",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\nresult = int(df[df['year'] == 2025]['ndays'].sum())",
+   "qid": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#4",
+   "pass1": true,
+   "result": 282,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which month of 2024 did the atmospheric carbon dioxide level reach its annual peak?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2024-06",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\ndf_2024 = df[df['year'] == 2024]\nmax_row = df_2024.loc[df_2024['average'].idxmax()]\nresult = f\"{int(max_row['year'])}-{int(max_row['month']):02d}\"",
+   "qid": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#5",
+   "pass1": true,
+   "result": "2024-06",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did monthly co2 average top 430 ppm at all in 2025",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\nresult = 'yes' if (df[df['year'] == 2025]['average'] > 430.0).any() else 'no'",
+   "qid": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "file": "nr_data_virginia_gov_crmp_funding.xlsx",
+ "sheets": [
+  {
+   "name": "funding",
+   "rows": 97,
+   "cols": 21,
+   "shown_whole": false
+  }
+ ],
+ "chars": 78686
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20",
+ "answers": [
+  {
+   "id": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#1",
+   "answer": "1852264",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', skiprows=2)\ndf.columns = [str(c).strip() for c in df.columns]\nsubset = df[(df['Year'] >= 2010) & (df['Year'] <= 2019)]\nresult = int(subset['Total Deaths'].sum())"
+  },
+  {
+   "id": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#2",
+   "answer": "18.44",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', skiprows=2)\ndf.columns = [str(c).strip() for c in df.columns]\nsubset = df[(df['Year'] >= 1970) & (df['Year'] <= 1979)]\nresult = float(subset['Birth Rate'].mean())"
+  },
+  {
+   "id": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', skiprows=2)\ndf.columns = [str(c).strip() for c in df.columns]\nsubset = df[(df['Year'] >= 1970) & (df['Year'] <= 2019)]\nresult = int((subset['Total Births'] > 400000).sum())"
+  },
+  {
+   "id": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#4",
+   "answer": "2974320",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', skiprows=2)\ndf.columns = [str(c).strip() for c in df.columns]\nsubset = df[(df['Year'] >= 1980) & (df['Year'] <= 1989)]\nresult = int(subset['Total Births'].sum())"
+  },
+  {
+   "id": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#5",
+   "answer": "2007",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', skiprows=2)\ndf.columns = [str(c).strip() for c in df.columns]\nmax_row = df.loc[df['Total Births'].idxmax()]\nresult = str(int(max_row['Year']))"
+  },
+  {
+   "id": "nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_resident_births_and_deaths_texas_1970_20.xlsx', sheet_name='2019 Table 1', skiprows=2)\ndf.columns = [str(c).strip() for c in df.columns]\nsubset = df[df['Year'] < 2018]\nresult = 'yes' if (subset['Total Deaths'] > 200000).any() else 'no'"
+  }
+ ]
+}

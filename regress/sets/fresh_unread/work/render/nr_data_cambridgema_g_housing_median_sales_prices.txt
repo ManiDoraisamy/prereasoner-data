@@ -1,0 +1,28 @@
+FILE nr_data_cambridgema_g_housing_median_sales_prices.csv (CSV). pandas.read_csv gives 24 data rows x 9 columns.
+Columns and pandas dtypes: Calendar Year (int64); Single Family - Median Sales Price (int64); Single Family - Number of Sales (float64); Two Family - Median Sales Price (int64); Two Family - Number of Sales (float64); Three Family - Median Sales Price (int64); Three Family - Number of Sales (float64); Condominium - Median Sales Price (int64); Condominium - Number of Sales (float64)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=Calendar Year | B=Single Family - Median Sales Price | C=Single Family - Number of Sales | D=Two Family - Median Sales Price | E=Two Family - Number of Sales | F=Three Family - Median Sales Price | G=Three Family - Number of Sales | H=Condominium - Median Sales Price | I=Condominium - Number of Sales
+r2: A=2002 | B=649500 | D=619750 | F=743750 | H=359750
+r3: A=2003 | B=660000 | D=611250 | F=735000 | H=359000
+r4: A=2004 | B=647000 | D=652250 | F=760000 | H=375000
+r5: A=2005 | B=725000 | D=709000 | F=752500 | H=419500
+r6: A=2006 | B=795000 | D=687000 | F=705000 | H=420000
+r7: A=2007 | B=650000 | D=650000 | F=790570 | H=416500
+r8: A=2008 | B=790000 | D=711000 | F=827500 | H=419500
+r9: A=2009 | B=682500 | D=620000 | F=845000 | H=415000
+r10: A=2010 | B=760000 | D=705000 | F=822000 | H=424000
+r11: A=2011 | B=742500 | D=696125 | F=772500 | H=422000
+r12: A=2012 | B=810750 | D=775000 | F=907500 | H=445500
+r13: A=2013 | B=858300 | D=895000 | F=1165000 | H=510000
+r14: A=2014 | B=1200000 | D=937000 | F=1237500 | H=575000
+r15: A=2015 | B=1253000 | D=1130000 | F=1110000 | H=612250
+r16: A=2016 | B=1357500 | D=1150000 | F=1440000 | H=675000
+r17: A=2017 | B=1377500 | D=1385000 | F=1470000 | H=730000
+r18: A=2018 | B=1367500 | D=1500000 | F=1800000 | H=767500
+r19: A=2019 | B=1500000 | D=1412500 | F=1750000 | H=758000
+r20: A=2020 | B=1724000 | D=1545000 | F=1922500 | H=795000
+r21: A=2021 | B=1742000 | D=1430000 | F=1769000 | H=825000
+r22: A=2022 | B=1925000 | D=1630000 | F=2075000 | H=898000
+r23: A=2023 | B=1795000 | D=1625000 | F=1972500 | H=885000
+r24: A=2024 | B=2315000 | D=1542500 | F=1822500 | H=870000
+r25: A=2025 | B=2412500 | C=130 | D=1835000 | E=34 | F=2525000 | G=26 | H=940000 | I=483

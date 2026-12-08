@@ -1,0 +1,585 @@
+FILE nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx (Excel workbook) with 2 sheet(s): ["Rate Book Info", "Rate Book Report"]
+
+### Sheet "Rate Book Info": 487 rows x 9 columns (Excel rows 1..487, columns A..I)
+merged cells: H430:I430, A321:D321, A303:D303, A212:I212, A252:I252, A388:I388, A335:I335, A373:D373, F423:G423, A27:I27, C411:I411, A323:D323, A267:I267, A348:D348, A456:I456, C97:G97, A288:D288, F447:G447, A427:E427, A251:I251, A249:D249, F434:G434, A442:E442, A258:D258, A361:I361, A444:E444, A266:D266, A453:E453, A260:D260, A240:I240, F433:G433, A358:D358, H433:I433, H442:I442, B147:I147, A315:D315, A228:D228, C95:G95, A362:I362, A245:I245
+(whole sheet shown; Excel row numbers)
+r1: A=COMMONWEALTH OF KENTUCKY
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: A=PROPERTY TAX RATES
+r6: (blank)
+r7: (blank)
+r8: A=2025
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: (blank)
+r18: (blank)
+r19: (blank)
+r20: (blank)
+r21: (blank)
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: (blank)
+r26: A=Department of Revenue
+r27: A=Office of Property Valuation
+r28: (blank)
+r29: (blank)
+r30: (blank)
+r31: (blank)
+r32: (blank)
+r33: (blank)
+r34: (blank)
+r35: (blank)
+r36: (blank)
+r37: (blank)
+r38: (blank)
+r39: (blank)
+r40: (blank)
+r41: (blank)
+r42: (blank)
+r43: (blank)
+r44: (blank)
+r45: A=KENTUCKY PROPERTY TAX RATES
+r46: (blank)
+r47: A=2025
+r48: (blank)
+r49: (blank)
+r50: A=This is the annual publication of Kentucky Property Tax Rates.
+r51: (blank)
+r52: A=The Office of Property Valuation has compiled this listing to serve as a source of informa...
+r53: (blank)
+r54: A=All tax rates are expressed in terms of cents per $100 of the taxable value of properties ...
+r55: (blank)
+r56: (blank)
+r57: (blank)
+r58: (blank)
+r59: (blank)
+r60: (blank)
+r61: E=Office of Property Valuation
+r62: E=Department of Revenue
+r63: (blank)
+r64: (blank)
+r65: (blank)
+r66: (blank)
+r67: (blank)
+r68: (blank)
+r69: (blank)
+r70: (blank)
+r71: (blank)
+r72: (blank)
+r73: (blank)
+r74: (blank)
+r75: (blank)
+r76: (blank)
+r77: (blank)
+r78: (blank)
+r79: (blank)
+r80: (blank)
+r81: (blank)
+r82: (blank)
+r83: (blank)
+r84: (blank)
+r85: (blank)
+r86: (blank)
+r87: (blank)
+r88: A=TABLE OF CONTENTS
+r89: (blank)
+r90: (blank)
+r91: (blank)
+r92: (blank)
+r93: C=Explanation of Rate Tables | H=4
+r94: C=Classified Property Tax Rate Structure | H=5
+r95: C=TABLE I - State Property Tax Rates | H=6
+r96: C=TABLE II - Average Property Tax Rates | H=11
+r97: C=TABLE III - Local Property Tax Rates | H=12
+r98: (blank)
+r99: (blank)
+r100: (blank)
+r101: (blank)
+r102: (blank)
+r103: C=Printing Costs paid by the Department of Revenue
+r104: (blank)
+r105: (blank)
+r106: (blank)
+r107: (blank)
+r108: (blank)
+r109: (blank)
+r110: (blank)
+r111: (blank)
+r112: (blank)
+r113: (blank)
+r114: (blank)
+r115: (blank)
+r116: (blank)
+r117: (blank)
+r118: (blank)
+r119: (blank)
+r120: (blank)
+r121: (blank)
+r122: (blank)
+r123: (blank)
+r124: (blank)
+r125: (blank)
+r126: (blank)
+r127: (blank)
+r128: (blank)
+r129: (blank)
+r130: (blank)
+r131: (blank)
+r132: (blank)
+r133: (blank)
+r134: A=EXPLANATION OF RATE TABLES
+r135: (blank)
+r136: (blank)
+r137: (blank)
+r138: (blank)
+r139: A=This publication reports the 2025 ad valorem property tax rates of the state and local gov...
+r140: (blank)
+r141: A=Kentucky has a broadly-based classified property tax system. As shown in the tables on the...
+r142: (blank)
+r143: (blank)
+r144: (blank)
+r145: (blank)
+r146: (blank)
+r147: B=Table I is the state property tax rate.
+r148: (blank)
+r149: B=Table II provides the average tax rates for Kentucky for 2025. (The averages are shown for...
+r150: (blank)
+r151: B=Table III provides the basic rate table, showing on a county basis all available local rat...
+r152: (blank)
+r153: (blank)
+r154: (blank)
+r155: (blank)
+r156: (blank)
+r157: (blank)
+r158: (blank)
+r159: (blank)
+r160: (blank)
+r161: (blank)
+r162: (blank)
+r163: (blank)
+r164: (blank)
+r165: (blank)
+r166: (blank)
+r167: (blank)
+r168: (blank)
+r169: A=CLASSIFIED PROPERTY TAX RATE STRUCTURE
+r170: A=AS OF JANUARY 1, 2025
+r171: (blank)
+r172: (blank)
+r173: (blank)
+r174: (blank)
+r175: A=The following tables provide a breakdown of the major classes of property subject to ad va...
+r176: (blank)
+r177: (blank)
+r178: (blank)
+r179: (blank)
+r180: (blank)
+r181: (blank)
+r182: (blank)
+r183: (blank)
+r184: (blank)
+r185: (blank)
+r186: (blank)
+r187: (blank)
+r188: (blank)
+r189: (blank)
+r190: (blank)
+r191: (blank)
+r192: (blank)
+r193: (blank)
+r194: (blank)
+r195: (blank)
+r196: (blank)
+r197: (blank)
+r198: (blank)
+r199: (blank)
+r200: (blank)
+r201: (blank)
+r202: (blank)
+r203: (blank)
+r204: (blank)
+r205: (blank)
+r206: (blank)
+r207: (blank)
+r208: (blank)
+r209: (blank)
+r210: (blank)
+r211: (blank)
+r212: A=TABLE I
+r213: A=STATE PROPERTY TAX RATES
+r214: (blank)
+r215: (blank)
+r216: A=The following table provides a breakdown of the major classes of property subject to ad va...
+r217: (blank)
+r218: (blank)
+r219: A=2025 REAL ESTATE PROPERTY
+r220: A=Tax rates are expressed in cents per $100 of assessed value.
+r221: A=PROPERTY TYPE | E=STATUTE | F=STATE RATE | G=COUNTY RATE | H=SCHOOL RATE | I=CITY  RATE
+r222: A=COMMERCIAL | E=KRS 132.020 | F=10.6 | G=FULL | H=FULL | I=FULL
+r223: A=LAND & IMPROVEMENTS
+r224: (blank)
+r225: A=FARM | E=KRS 132.020 | F=10.6 | G=FULL | H=FULL | I=FULL
+r226: A=LAND & IMPROVEMENTS
+r227: (blank)
+r228: A=INTRASTATE RAILROADS | E=KRS 132.020 (1) (D) | F=10 | G=** | H=** | I=**
+r229: A=LOCAL 4-R MULTIPLIER APPLIED
+r230: (blank)
+r231: A=LEASEHOLD INTEREST | E=KRS 132.020 (1) (F) (1) | F=1.5 | G=NONE | H=NONE | I=NONE
+r232: A=OWNED & FINANCED BY TAX EXEMPT ORGANIZATION
+r233: (blank)
+r234: A=MOBILE HOMES | E=KRS 132.751 | F=10.6 | G=FULL | H=FULL | I=FULL
+r235: (blank)
+r236: A=NATURAL GAS PROPERTY | E=KRS 132.820 | F=10.6 | G=FULL | H=FULL | I=FULL
+r237: A=PRODUCING  & UNDEVELOPED
+r238: (blank)
+r239: A=OIL PROPERTY | E=KRS 132.820 | F=10.6 | G=FULL | H=FULL | I=FULL
+r240: A=PRODUCING  & UNDEVELOPED
+r241: (blank)
+r242: A=OTHER UNMINED MINERALS | E=KRS 132.820 | F=10.6 | G=FULL | H=FULL | I=FULL
+r243: (blank)
+r244: A=RESIDENTIAL | E=KRS 132.020 | F=10.6 | G=FULL | H=FULL | I=FULL
+r245: A=LAND & IMPROVEMENTS
+r246: (blank)
+r247: A=TIMBER PROPERTY | E=KRS 132.020 | F=10.6 | G=FULL | H=FULL | I=FULL
+r248: (blank)
+r249: A=UNMINED COAL | E=KRS 132.820 | F=10.6 | G=FULL | H=FULL | I=FULL
+r250: (blank)
+r251: A=2025 TANGIBLE PERSONAL PROPERTY
+r252: A=Tax rates are expressed in cents per $100 of assessed value.
+r253: A=PROPERTY TYPE | E=STATUTE | F=STATE RATE | G=COUNTY RATE | H=SCHOOL RATE | I=CITY  RATE
+r254: A=4-R ACT RATE - TANGIBLE STATE PORTION | E=136.18 | F=23.28 | G=** | H=** | I=**
+r255: (blank)
+r256: A=AGRICULTURAL PRODUCTS IN HANDS OF PRODUCER/AGENT | E=KRS 132.020(1) | F=1.5 | G=NONE | H=NONE | I=NONE
+r257: (blank)
+r258: A=AGRICULTURAL PRODUCTS IN STORAGE- NOT AT MFG | E=KRS 132.020(1) | F=1.5 | G=4.5 | H=NONE | I=4.5
+r259: (blank)
+r260: A=AGRICULTURAL PRODUCTS TOBACCO IN STORAGE | E=KRS 132.020(1) | F=1.5 | G=1.5 | H=NONE | I=4.5
+r261: (blank)
+r262: A=AIRCRAFT (COMMERCIAL - OTHER) | E=KRS 132.020 (1) | F=45 | G=FULL | H=FULL | I=FULL
+r263: (blank)
+r264: A=AIRCRAFT (PERSONAL - NOT FOR HIRE) | E=KRS 132.020 (1) (F) (5) | F=1.5 | G=***** | H=***** | I=*****
+r265: (blank)
+r266: A=AIRCRAFT (PUBLIC SERVICE - FOR HIRE) | E=KRS 136.120 | F=23.28 | G=** | H=** | I=**
+r267: A=LOCAL 4-R RATE & MULTIPLIER APPLIED
+r268: (blank)
+r269: A=ALCOHOL PRODUCTION FACILITIES | E=KRS 132.020(1) (E) | F=0.1 | G=NONE | H=NONE | I=NONE
+r270: (blank)
+r271: A=BUSINESS FURNITURE | E=KRS 132.020(1) | F=45 | G=FULL | H=FULL | I=FULL
+r272: (blank)
+r273: A=CAR LINES | E=KRS 136.180(4) | F=75.35 | G=*** | H=*** | I=***
+r274: (blank)
+r275: A=COMPUTER EQUIPMENT | E=KRS 132.020(1) | F=45 | G=FULL | H=FULL | I=FULL
+r276: (blank)
+r277: A=CONSTRUCTION EQUIPMENT | E=KRS 132.020(1) | F=45 | G=FULL | H=FULL | I=FULL
+r278: (blank)
+r279: A=DISTILLED SPIRITS | E=KRS 132.020(1) (E) | F=5 | G=FULL | H=FULL | I=FULL
+r280: (blank)
+r281: A=DRILLING & MINING EQUIPMENT | E=KRS 132.020(1) | F=45 | G=FULL | H=FULL | I=FULL
+r282: (blank)
+r283: A=ELECTRIC PLANT BOARDS | E=KRS 96.820 | F=110 | G=** | H=** | I=**
+r284: A=ELECTRIC PLANT BOARD ADJUSTMENT FACTOR
+r285: (blank)
+r286: A=FARM MACHINERY | E=132.096(1) | F=0 | G=NONE | H=NONE | I=NONE
+r287: (blank)
+r288: A=FLUIDIZED BED ENERGY FACILITY | E=KRS 132.020 | F=0.1 | G=NONE | H=NONE | I=NONE
+r289: (blank)
+r290: A=FOREIGN TRADE ZONES | E=132.096(3) | F=0 | G=NONE | H=NONE | I=NONE
+r291: (blank)
+r292: A=INTRASTATE RAILROADS | E=KRS 132.020(1)(D) | F=10 | G=** | H=** | I=**
+r293: A=LOCAL 4-R MULTIPLIER APPLIED
+r294: (blank)
+r295: A=INVENTORY IN TRANSIT | E=KRS 132.097 | F=0 | G=0 | H=0 | I=0
+r296: (blank)
+r297: (blank)
+r298: A=PROPERTY TYPE | E=STATUTE | F=STATE RATE | G=COUNTY RATE | H=SCHOOL RATE | I=CITY  RATE
+r299: (blank)
+r300: A=LEASEHOLD INTEREST | E=KRS 132.020 (1) (F) | F=1.5 | G=NONE | H=NONE | I=NONE
+r301: A=OWNED & FINANCED BY TAX EXEMPT ORGANIZATION. INDUSTRIAL REVENUE BOND PROPERTY  (IRB)
+r302: (blank)
+r303: A=LIVESTOCK & POULTRY | E=KRS 132.096(2) | F=0 | G=NONE | H=NONE | I=NONE
+r304: (blank)
+r305: A=LOCAL 4-R MULTIPLIER | E=KRS 136.180 | F=60 | G=** | H=** | I=**
+r306: (blank)
+r307: A=MANUFACTURERS FINISHED GOODS | E=KRS 132.020(E) | F=5 | G=FULL | H=FULL | I=FULL
+r308: (blank)
+r309: A=MANUFACTURERS MACHINERY | E=KRS 132.020(1) (I) | F=15 | G=NONE | H=NONE | I=NONE
+r310: (blank)
+r311: A=MANUFACTURERS RAW MATERIALS | E=KRS 132.020(1) | F=5 | G=NONE | H=NONE | I=NONE
+r312: (blank)
+r313: A=MERCHANTS INVENTORY | E=KRS 132.020(1) | F=5 | G=**** | H=FULL | I=****
+r314: (blank)
+r315: A=MOTOR VEHICLES - APPORTIONED | E=KRS 136.1877 | F=75.35 | G=*** | H=*** | I=***
+r316: (blank)
+r317: A=MOTOR VEHICLES - HELD FOR SALE | E=KRS132.020; 132.200 | F=5 | G=NONE | H=NONE | I=NONE
+r318: (blank)
+r319: A=MOTOR VEHICLES - HISTORIC | E=KRS 132.020(1) (B) | F=25 | G=NONE | H=NONE | I=NONE
+r320: (blank)
+r321: A=MOTOR VEHICLES - RECREATIONAL | E=KRS 132.487 | F=45 | G=FULL | H=FULL | I=FULL
+r322: (blank)
+r323: A=MOTOR VEHICLES - REGULAR | E=KRS 132.487 | F=45 | G=FULL | H=FULL | I=FULL
+r324: (blank)
+r325: A=POLLUTION CONTROL FACILITIES | E=KRS 132.020(1) (F) | F=15 | G=NONE | H=NONE | I=NONE
+r326: (blank)
+r327: A=PRECIOUS METALS | E=KRS 132.020(1) | F=45 | G=FULL | H=FULL | I=FULL
+r328: A=BULLION
+r329: (blank)
+r330: A=PROFESSIONAL TRADE TOOLS | E=KRS 132.020(1) | F=45 | G=FULL | H=FULL | I=FULL
+r331: (blank)
+r332: A=PUBLIC WAREHOUSES - GOODS IN STORAGE | E=KRS 132.020 (1) | F=5 | G=FULL | H=FULL | I=FULL
+r333: (blank)
+r334: A=PUBLIC WAREHOUSES - GOODS IN TRANSIT | E=KRS 132.095 | F=***** | G=***** | H=***** | I=*****
+r335: A=REPEALED IN 2000
+r336: (blank)
+r337: A=QUALIFYING ENVIRONMETNAL REMEDIATION PROPERTY | E=KRS 132.020(1) (F) (2) | F=1.5 | G=NONE | H=NONE | I=NONE
+r338: (blank)
+r339: A=RADIO-TELEVISION-TELEPHONIC | E=KRS 132.020(1) (C) | F=15 | G=NONE | H=NONE | I=NONE
+r340: (blank)
+r341: A=RECYCLING EQUIPMENT | E=KRS 132.020 | F=45 | G=NONE | H=NONE | I=NONE
+r342: (blank)
+r343: A=PROPERTY TYPE | E=STATUTE | F=STATE RATE | G=COUNTY RATE | H=SCHOOL RATE | I=CITY  RATE
+r344: A=TANGIBLE PROPERTY NOT ELSEWHERE SPECIFIED | E=KRS 132.020 (1) | F=45 | G=FULL | H=FULL | I=FULL
+r345: (blank)
+r346: A=WATERCRAFT - COMMERCIAL BARGE/TUGS STATE RATE | E=KRS 136.1802 | F=45 | G=NA | H=NA | I=NA
+r347: (blank)
+r348: A=WATERCRAFT - COMMERCIAL BARGE/TUGS WGT LOC RATE | E=KRS 136.1802 | F=106.851536 | G=NA | H=NA | I=NA
+r349: A=ANNUALLY CALCULATED LOCAL RATE
+r350: (blank)
+r351: A=WATERCRAFT - DOCUMENTED BOATS | E=KRS 132.020 (1) | F=1.5 | G=***** | H=***** | I=*****
+r352: (blank)
+r353: A=WATERCRAFT - OTHER BUSINESS | E=KRS 132.020 (1) | F=45 | G=FULL | H=FULL | I=FULL
+r354: A=COMMERCIAL DINING BOATS, EXCURSION BOATS, DREDGING AND CONSTRUCTION VESSELS, ETC.
+r355: (blank)
+r356: A=WATERCRAFT - PERSONAL | E=KRS 132.020 (1) | F=45 | G=FULL | H=FULL | I=FULL
+r357: (blank)
+r358: A=WEIGHTED AVERAGE STATE RATE | F=75.35 | G=*** | H=*** | I=***
+r359: A=INCLUDES STATE AND LOCAL RATES
+r360: (blank)
+r361: A=2025 INTANGIBLE PROPERTY
+r362: A=Tax rates are expressed in cents per $100 of assessed value.
+r363: A=PROPERTY TYPE | E=STATUTE | F=STATE RATE | G=COUNTY RATE | H=SCHOOL RATE | I=CITY  RATE
+r364: A=ACCOUNTS RECEIVABLE & OTHER CREDITS | E=KRS 132.096(9) | F=0 | G=NONE | H=NONE | I=NONE
+r365: (blank)
+r366: A=ACCOUNTS RECEIVABLE BETWEEN PARENT & SUB | E=KRS 132.096(9) | F=0 | G=NONE | H=NONE | I=NONE
+r367: (blank)
+r368: A=ANNUITIES | E=KRS 132.096(9) | F=0 | G=NONE | H=NONE | I=NONE
+r369: A=RIGHT TO RECEIVE INCOME
+r370: (blank)
+r371: A=BANK DEPOSITS - DOMESTIC | E=KRS 132.030(1) | F=0.1 | G=NONE | H=NONE | I=NONE
+r372: (blank)
+r373: A=BANK DEPOSITS - OUT 0F STATE | E=KRS 132.030(1) | F=0 | G=NONE | H=NONE | I=NONE
+r374: (blank)
+r375: A=BANK FOR COOPERATIVES | E=KRS 132.300(1) | F=10 | G=NONE | H=NONE | I=NONE
+r376: A=CAPITAL STOCK     -     REPEALED 2006
+r377: (blank)
+r378: A=BONDS, NOTES & MORTAGES | E=KRS 132.096(9) | F=0 | G=NONE | H=NONE | I=NONE
+r379: A=IN STATE BUSINESSES
+r380: (blank)
+r381: A=BROKERS ACCOUNTS RECEIVABLE | E=KRS 132.096(9) | F=0 | G=NONE | H=NONE | I=NONE
+r382: (blank)
+r383: A=DOMESTIC LIFE INSURANCE - CAPITAL | E=KRS 136.320 | F=0.1 | G=15 | H=NONE | I=15
+r384: (blank)
+r385: A=DOMESTIC LIFE INSURANCE - RESERVES | E=KRS 136.320 | F=0.1 | G=NONE | H=NONE | I=NONE
+r386: (blank)
+r387: A=DOMESTIC LIFE INSURANCE-POLICY PROCEEDS ON DEPOSIT | E=KRS 132.216 | F=0 | G=NONE | H=NONE | I=NONE
+r388: A=REPEALED 2006
+r389: (blank)
+r390: A=INTANGIBLE PROPERTY NOT ELSEWHERE SPECIFIED | E=KRS 132.096(9) | F=0 | G=NONE | H=NONE | I=NONE
+r391: (blank)
+r392: A=MARGINAL ACCOUNTS | E=KRS 132.096(9) | F=0 | G=NONE | H=NONE | I=NONE
+r393: (blank)
+r394: A=PRODUCTION CREDIT ASSOCIATION | E=KRS 136.300 | F=10 | G=NONE | H=NONE | I=NONE
+r395: (blank)
+r396: A=PROFIT SHARING PLANS | E=KRS 132.096(9) | F=0 | G=NONE | H=NONE | I=NONE
+r397: (blank)
+r398: A=RECEIVABLES, PATENTS, TRADEMARKS, & ROYALTIES | E=KRS 132.096(9) | F=0 | G=NONE | H=NONE | I=NONE
+r399: A=OUT-OF-STATE BUSINESSES
+r400: (blank)
+r401: A=RETIREMENT PLANS | E=KRS 132.096(9) | F=0 | G=NONE | H=NONE | I=NONE
+r402: (blank)
+r403: A=SAVINGS & LOAN ASSOCIATIONS | E=KRS 132.300(1) | F=10 | G=NONE | H=NONE | I=NONE
+r404: A=REPEALED 2006
+r405: (blank)
+r406: (blank)
+r407: (blank)
+r408: B=Glossary
+r409: B=NA | C=Not Applicable
+r410: B=* | C=In Lieu of Tax computed annually
+r411: B=** | C=Computed Annually
+r412: B=*** | C=Included in the State Rate Column
+r413: B=**** | C=Pursuant to KRS 132.028 and KRS 68.246, a City, County or Urban County Government may levy...
+r414: B=***** | C=All local districts have the option to exempt this property.
+r415: B=****** | C=Fire and other special districts have the option to tax property at the local level.
+r416: B=4-R ACT | C=This is a Federal mandate affecting the property tax rates of railroad companies and comme...
+r417: A=TABLE II
+r418: A=AVERAGE LOCAL PROPERTY TAX RATES
+r419: A=Tax rates are expressed in cents per $100 of assessed value.
+r420: A=TYPE OF DISTRICT
+r421: A=CLASS OF PROPERTY | F=TAX RATE * | H=NO. DISTRICTS REPORTING
+r422: A=COUNTIES
+r423: A=Average Real Estate Rate | F=32.7128 | H=120
+r424: (blank)
+r425: A=Average Tangible Rate | F=38.4373 | H=120
+r426: (blank)
+r427: A=Average Motor Vehicle Rate | F=25.3555 | H=120
+r428: (blank)
+r429: A=CITIES
+r430: A=Average Real Estate Rate(Zero Rates Excluded) | F=21.3698 | H=402
+r431: A=Average Real Estate Rate(Zero Rates Included) | F=21.2115 | H=405
+r432: (blank)
+r433: A=Average Tangible Rate(Zero Rates Excluded) | F=30.3946 | H=300
+r434: A=Average Tangible Rate(Zero Rates Included) | F=22.5145 | H=405
+r435: (blank)
+r436: A=Average Motor Vehicle Rate(Zero Rates Excluded) | F=24.7444 | H=273
+r437: A=Average Motor Vehicle Rate(Zero Rates Included) | F=16.6796 | H=405
+r438: (blank)
+r439: A=SCHOOL DISTRICTS
+r440: A=Average Real Estate Rate | F=65.1261 | H=176
+r441: (blank)
+r442: A=Average Tangible Rate | F=66.3875 | H=176
+r443: (blank)
+r444: A=Average Motor Vehicle Rate | F=55.8364 | H=176
+r445: (blank)
+r446: A=SPECIAL TAX DISTRICTS
+r447: A=Average Real Estate Rate(Zero Rates Excluded) | F=11.1131 | H=219
+r448: A=Average Real Estate Rate(Zero Rates Included) | F=10.7215 | H=227
+r449: (blank)
+r450: A=Average Tangible Rate(Zero Rates Excluded) | F=11.4533 | H=149
+r451: A=Average Tangible Rate(Zero Rates Included) | F=7.5178 | H=227
+r452: (blank)
+r453: A=Average Motor Vehicle Rate(Zero Rates Excluded) | F=10.8531 | H=143
+r454: A=Average Motor Vehicle Rate(Zero Rates Included) | F=6.837 | H=227
+r455: (blank)
+r456: A=TABLE III
+r457: A=LOCAL PROPERTY TAX RATES
+r458: A=Tax rates are expressed in cents per $100 of assessed value.
+r459: (blank)
+r460: (blank)
+r461: (blank)
+r462: (blank)
+r463: (blank)
+r464: (blank)
+r465: (blank)
+r466: (blank)
+r467: (blank)
+r468: B=* | C=Watersheds & Soil Conservation districts levy real estate rates only.
+r469: (blank)
+r470: B=* | C=Inventory-In-Transit is exempted from taxation by cities, counties, charter counties, urba...
+r471: (blank)
+r472: B=* | C=Commercial watercraft, commercial aircraft and public service (franchise) company properti...
+r473: (blank)
+r474: (blank)
+r475: (blank)
+r476: (blank)
+r477: (blank)
+r478: (blank)
+r479: (blank)
+r480: (blank)
+r481: (blank)
+r482: (blank)
+r483: (blank)
+r484: (blank)
+r485: C=Disclaimer on Accuracy and Completeness of Local Tax Information
+r486: (blank)
+r487: B=Although the information found in this document has been produced and processed from sourc...
+
+### Sheet "Rate Book Report": 2852 rows x 13 columns (Excel rows 1..2852, columns A..M)
+merged cells: C2465:F2465, C2585:F2585, C469:F469, C2610:F2610, C231:M231, C500:F500, C62:F62, C2612:F2612, C1884:F1884, A2510:B2510, C800:F800, C187:F187, C1123:F1123, C64:F64, C1880:F1880, C2184:F2184, C1125:F1125, C364:F364, A1661:B1661, A939:F939, A1968:B1968, C1579:M1579, C2642:F2642, C1881:F1881, C1519:M1519, C2088:M2088, C2246:M2246, C2667:F2667, C1299:F1299, C240:F240, C1064:M1064, A1991:F1991, C1599:F1599, C540:F540, C2535:F2535, C1593:F1593, C83:F83, C1136:F1136, C419:F419, C2326:F2326
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: (blank)
+r3: A=2025 Tax Year | C=ADAIR COUNTY 001
+r4: A=TDID | B=TD TYPE | C=TAXING JURISDICTIONS | G=REAL ESTATE | H=TANGIBLE PERSONAL | I=MERCHANTS INVENTORY | J=PERSONAL WATERCRAFT | K=DOCUMENTED WATERCRAFT | L=PERSONAL AIRCRAFT | M=INVENTORY IN TRANSIT
+r5: A=1001 | B=COUNTY | C=AMBULANCE | G=6.2 | H=6.2 | I=6.2 | J=8 | K=6.2 | L=6.2 | M=6.2
+r6: A=1002 | B=COUNTY | C=EXTENSION SERVICES | G=6.4 | H=9.71 | I=9.71 | J=2.9 | K=9.71 | L=9.71 | M=9.71
+r7: A=1003 | B=COUNTY | C=GENERAL FISCAL COURT | G=14 | H=18.15 | I=18.15 | J=11.2 | K=18.15 | L=18.15 | M=0
+r8: A=1004 | B=COUNTY | C=HEALTH CENTER | G=3 | H=3 | I=3 | J=3 | K=3 | L=3 | M=3
+r9: A=1005 | B=COUNTY | C=HOSPITAL DISTRICT | G=10 | H=10 | I=10 | J=10 | K=10 | L=10 | M=0
+r10: A=1007 | B=COUNTY | C=LIBRARY | G=4.6 | H=4.6 | I=4.6 | J=3.68 | K=4.6 | L=4.6 | M=4.6
+r11: A=1008 | B=COUNTY | C=SOIL CONSERVATION | G=1.8 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r12: A=COUNTY WIDE TOTAL | G=46 | H=51.66 | I=51.66 | J=38.78 | K=51.66 | L=51.66 | M=23.51
+r13: (blank)
+r14: A=1010 | B=SCHOOL | C=GENERAL ADAIR COUNTY | G=57.3 | H=57.3 | I=57.3 | J=56.3 | K=57.3 | L=57.3 | M=0
+r15: (blank)
+r16: A=1011 | B=CITY | C=COLUMBIA | G=18.6 | H=18.6 | I=18.6 | J=21.11 | K=0 | L=0 | M=0
+r17: (blank)
+r18: A=OTHER PROPERTY RELATED TAXES
+r19: C=TIMERBERLAND FIRE PROTECTION 2.0 CENTS PER ACRE
+r20: (blank)
+r21: (blank)
+r22: A=2025 Tax Year | C=ALLEN COUNTY 002
+r23: A=TDID | B=TD TYPE | C=TAXING JURISDICTIONS | G=REAL ESTATE | H=TANGIBLE PERSONAL | I=MERCHANTS INVENTORY | J=PERSONAL WATERCRAFT | K=DOCUMENTED WATERCRAFT | L=PERSONAL AIRCRAFT | M=INVENTORY IN TRANSIT
+r24: A=2001 | B=COUNTY | C=AMBULANCE | G=6.4 | H=6.4 | I=6.4 | J=8 | K=6.4 | L=6.4 | M=6.4
+r25: A=2002 | B=COUNTY | C=EXTENSION SERVICES | G=3 | H=4.45 | I=4.45 | J=1.97 | K=0 | L=0 | M=0
+r26: A=2003 | B=COUNTY | C=GENERAL FISCAL COURT | G=7.1 | H=7.1 | I=7.1 | J=9 | K=7.1 | L=0 | M=0
+r27: A=2004 | B=COUNTY | C=HEALTH | G=5 | H=5 | I=5 | J=5.5 | K=5 | L=5 | M=5
+r28: A=2005 | B=COUNTY | C=LIBRARY | G=5.8 | H=7.17 | I=7.17 | J=4 | K=7.17 | L=7.17 | M=7.17
+r29: A=2006 | B=COUNTY | C=SOIL CONSERVATION | G=2 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r30: A=COUNTY WIDE TOTAL | G=29.3 | H=30.12 | I=30.12 | J=28.47 | K=25.67 | L=18.57 | M=18.57
+r31: (blank)
+r32: A=2007 | B=SCHOOL | C=GENERAL ALLEN COUNTY | G=48 | H=53.3 | I=53.3 | J=51.8 | K=53.3 | L=53.3 | M=0
+r33: (blank)
+r34: A=2008 | B=CITY | C=SCOTTSVILLE | G=21.4 | H=21.4 | I=21.4 | J=26 | K=21.4 | L=21.4 | M=0
+r35: (blank)
+... sampled rows:
+r611: A=27004 | B=COUNTY | C=HEALTH | G=3.5 | H=3.5 | I=3.5 | J=3.5 | K=3.5 | L=3.5 | M=3.5
+r665: A=30004 | B=COUNTY | C=GENERAL FISCAL COURT | G=12.2 | H=13.8 | I=13.8 | J=17 | K=13.8 | L=13.8 | M=0
+r749: (blank)
+r751: A=34003 | B=SPECIAL | C=STREET CLEANING | G=0.9 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r773: A=35005 | B=COUNTY | C=LIBRARY | G=7.5 | H=11 | I=11 | J=5 | K=11 | L=11 | M=11
+r878: A=39005 | B=COUNTY | C=HEALTH | G=5.5 | H=5.5 | I=5.5 | J=5.5 | K=5.5 | L=5.5 | M=5.5
+r948: A=41012 | B=CITY | C=CORINTH | G=26.5 | H=32.6 | I=32.6 | J=24.6 | K=32.6 | L=32.6 | M=0
+r972: A=42016 | B=SPECIAL | C=OBION CREEK WATERSHED | G=5.47 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r1261: A=54006 | B=SCHOOL | C=GENERAL DAWSON SPRINGS INDEPENDENT | G=74.7 | H=74.7 | I=74.7 | J=68.7 | K=74.7 | L=74.7 | M=0
+r1343: A=56027 | B=CITY | C=CREEKSIDE | G=22 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r1376: A=TDID | B=TD TYPE | C=TAXING JURISDICTIONS | G=REAL ESTATE | H=TANGIBLE PERSONAL | I=MERCHANTS INVENTORY | J=PERSONAL WATERCRAFT | K=DOCUMENTED WATERCRAFT | L=PERSONAL AIRCRAFT | M=INVENTORY IN TRANSIT
+r1379: A=56060 | B=CITY | C=MIDDLETOWN | G=13.4 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0
+r1477: A=59016 | B=SCHOOL | C=GENERAL KENTON COUNTY | G=61.7 | H=63.5 | I=63.5 | J=63.5 | K=0 | L=0 | M=0
+r1564: A=2025 Tax Year | C=LARUE COUNTY 062
+r1677: A=OTHER PROPERTY RELATED TAXES
+r1684: A=68015 | B=COUNTY | C=AMBULANCE | G=10 | H=10 | I=10 | J=10 | K=10 | L=10 | M=10
+r1870: A=75007 | B=CITY | C=CALHOUN | G=10.6 | H=16.72 | I=16.72 | J=17 | K=0 | L=0 | M=0
+r1966: (blank)
+r2071: C=NOTE:  FIRE PROTECTION DISTRICT IS COUNTY WIDE EXCEPT CITIES OF HARRODSBURG & BURGIN
+r2213: A=COUNTY WIDE TOTAL | G=35.2 | H=38.33 | I=38.33 | J=28 | K=32.52 | L=32.52 | M=17.32
+r2220: (blank)
+r2254: A=93005 | B=COUNTY | C=HEALTH | G=2.5 | H=2.5 | I=2.5 | J=2.5 | K=2.5 | L=2.5 | M=2.5
+r2269: (blank)
+r2328: A=95007 | B=CITY | C=BOONEVILLE | G=30 | H=30 | I=30 | J=30 | K=30 | L=30 | M=0
+r2349: (blank)
+r2355: (blank)
+r2466: A=102010 | B=CITY | C=MOUNT VERNON | G=14.66 | H=14.66 | I=14.66 | J=16.7 | K=0 | L=0 | M=0
+r2676: (blank)
+r2744: (blank)
+r2840: A=TDID | B=TD TYPE | C=TAXING JURISDICTIONS | G=REAL ESTATE | H=TANGIBLE PERSONAL | I=MERCHANTS INVENTORY | J=PERSONAL WATERCRAFT | K=DOCUMENTED WATERCRAFT | L=PERSONAL AIRCRAFT | M=INVENTORY IN TRANSIT
+... last rows:
+r2845: A=COUNTY WIDE TOTAL | G=14.5 | H=14.5 | I=14.5 | J=15.33 | K=12.9 | L=12.9 | M=7
+r2846: (blank)
+r2847: A=120005 | B=SCHOOL | C=GENERAL WOODFORD COUNTY | G=63.3 | H=63.3 | I=63.3 | J=50.9 | K=63.3 | L=63.3 | M=0
+r2848: (blank)
+r2849: A=120008 | B=SPECIAL | C=FIRE PROTECTION DISTRICT | G=7.3 | H=7.3 | I=7.3 | J=3.7 | K=7.3 | L=7.3 | M=7.3
+r2850: (blank)
+r2851: A=120006 | B=CITY | C=MIDWAY | G=4 | H=4 | I=4 | J=5.5 | K=4 | L=4 | M=0
+r2852: A=120007 | B=CITY | C=VERSAILLES | G=4.9 | H=10 | I=10 | J=12 | K=0 | L=0 | M=0
+... column profiles (data rows below Excel row 4):
+  A [TDID]: {"non_empty": 1887, "distinct": 1400, "top_values": {"2025 Tax Year": 127, "TDID": 125, "COUNTY WIDE TOTAL": 120, "OTHER PROPERTY RELATED TAXES": 119, "100001": 1, "100002": 1}}
+  B [TD TYPE]: {"non_empty": 1521, "distinct": 5, "value_counts": {"COUNTY": 588, "CITY": 405, "SPECIAL": 227, "SCHOOL": 176, "TD TYPE": 125}}
+  C [TAXING JURISDICTIONS]: {"non_empty": 1921, "distinct": 1100, "top_values": {"TAXING JURISDICTIONS": 125, "GENERAL FISCAL COURT": 120, "HEALTH": 114, "EXTENSION SERVICES": 109, "LIBRARY": 108, "SOIL CONSERVATION": 74}}
+  D []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  E []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  F []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  G [REAL ESTATE]: {"non_empty": 1641, "numeric": 1516, "min": "0", "max": "111.8", "sum": "30332.993", "distinct": 578, "top_values": {"REAL ESTATE": 125, "10": 108, "20": 28, "6": 22, "4": 17, "7.5": 17}}
+  H [TANGIBLE PERSONAL]: {"non_empty": 1641, "numeric": 1516, "min": "0", "max": "241.4", "sum": "31748.757", "distinct": 757, "top_values": {"0": 261, "TANGIBLE PERSONAL": 125, "10": 96, "20": 24, "6": 17, "4": 14}}
+  I [MERCHANTS INVENTORY]: {"non_empty": 1641, "numeric": 1516, "min": "0", "max": "241.4", "sum": "31404.637", "distinct": 750, "top_values": {"0": 273, "MERCHANTS INVENTORY": 125, "10": 96, "20": 24, "6": 17, "4": 14}}
+  J [PERSONAL WATERCRAFT]: {"non_empty": 1641, "numeric": 1516, "min": "0", "max": "110", "sum": "24219.74", "distinct": 538, "top_values": {"0": 299, "PERSONAL WATERCRAFT": 125, "10": 100, "20": 34, "3": 29, "4": 26}}
+  K [DOCUMENTED WATERCRAFT]: {"non_empty": 1641, "numeric": 1516, "min": "0", "max": "184.2", "sum": "17271.614", "distinct": 513, "top_values": {"0": 688, "DOCUMENTED WATERCRAFT": 125, "10": 77, "20": 14, "4": 13, "3": 12}}
+  L [PERSONAL AIRCRAFT]: {"non_empty": 1641, "numeric": 1516, "min": "0", "max": "184.2", "sum": "16220.814", "distinct": 485, "top_values": {"0": 739, "PERSONAL AIRCRAFT": 125, "10": 75, "20": 15, "4": 13, "3": 12}}
+  M [INVENTORY IN TRANSIT]: {"non_empty": 1641, "numeric": 1516, "min": "0", "max": "45.23", "sum": "4926.37", "distinct": 271, "top_values": {"0": 1027, "INVENTORY IN TRANSIT": 125, "10": 67, "20": 15, "4": 12, "3": 11}}

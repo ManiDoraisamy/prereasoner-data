@@ -1,0 +1,30 @@
+{
+ "id": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2",
+ "answers": [
+  {
+   "id": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2#1",
+   "answer": "1100340",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx', sheet_name='MRS SFY 2026-27', header=None)\nrow = df[df[0] == 'Gainesville']\nresult = float(row[2].values[0]) if not pd.isna(row[2].values[0]) else 0.0"
+  },
+  {
+   "id": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2#2",
+   "answer": "472518.81127",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx', sheet_name='MRS SFY 2026-27', header=None)\nb_df = df[df[1] == 'Bradford']\nresult = float(pd.to_numeric(b_df[6]).sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2#4",
+   "answer": "939418.76351",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx', sheet_name='MRS SFY 2026-27', header=None)\nbay_df = df[df[1] == 'Bay']\nresult = float(pd.to_numeric(bay_df[6]).mean())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2#5",
+   "answer": "4576372.56",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx', sheet_name='MRS SFY 2026-27', header=None)\nalachua_df = df[df[1] == 'Alachua']\nresult = float(pd.to_numeric(alachua_df[4]).sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2#6",
+   "answer": "[\"Orlando\", \"Apopka\", \"Ocoee\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx', sheet_name='MRS SFY 2026-27', header=None)\norange_df = df[df[1] == 'Orange'].copy()\norange_df[6] = pd.to_numeric(orange_df[6])\ntop3 = orange_df.sort_values(by=6, ascending=False).head(3)\nresult = top3[0].tolist()"
+  }
+ ]
+}

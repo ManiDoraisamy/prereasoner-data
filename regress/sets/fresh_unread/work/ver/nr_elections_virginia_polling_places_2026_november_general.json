@@ -1,0 +1,35 @@
+{
+ "id": "nr_elections_virginia_polling_places_2026_november_general",
+ "answers": [
+  {
+   "id": "nr_elections_virginia_polling_places_2026_november_general#1",
+   "answer": "600",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['Polling Location Name'].notna()]\nresult = int(df['Polling Location Voting Room'].notna().sum())"
+  },
+  {
+   "id": "nr_elections_virginia_polling_places_2026_november_general#2",
+   "answer": "604",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['Locality Name'].notna()]\ncounts = df['Locality Name'].value_counts()\nresult = int(counts[counts >= 100].sum())"
+  },
+  {
+   "id": "nr_elections_virginia_polling_places_2026_november_general#3",
+   "answer": "28.17",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['HSE'].notna()]\nresult = float(df.groupby('HSE').size().mean())"
+  },
+  {
+   "id": "nr_elections_virginia_polling_places_2026_november_general#4",
+   "answer": "70.425",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['SEN'].notna()]\nresult = float(df.groupby('SEN').size().mean())"
+  },
+  {
+   "id": "nr_elections_virginia_polling_places_2026_november_general#5",
+   "answer": "[\"Fairfax County\", \"Loudoun County\", \"Virginia Beach City\", \"Prince William County\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['Locality Name'].notna()]\nresult = list(df['Locality Name'].value_counts().head(4).index)"
+  },
+  {
+   "id": "nr_elections_virginia_polling_places_2026_november_general#6",
+   "answer": "Fairfax County",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['Locality Name'].notna()]\nresult = str(df['Locality Name'].value_counts().idxmax())"
+  }
+ ]
+}

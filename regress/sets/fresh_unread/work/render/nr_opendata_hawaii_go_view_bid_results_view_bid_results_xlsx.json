@@ -1,0 +1,18 @@
+{
+ "file": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx",
+ "sheets": [
+  {
+   "name": "Sheet2",
+   "rows": 688,
+   "cols": 4,
+   "shown_whole": false
+  },
+  {
+   "name": "Sheet1",
+   "rows": 687,
+   "cols": 6,
+   "shown_whole": false
+  }
+ ],
+ "chars": 46266
+}

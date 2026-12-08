@@ -1,0 +1,127 @@
+{
+ "id": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr",
+ "file": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx",
+ "questions": [
+  {
+   "question": "What is the wage adjustment factor for the Boston school district in the FY26 foundation budget calculation?",
+   "sheet": "Summary",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1.084",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=4)\nboston_row = df[df['Operating District'] == 'Boston']\nresult = float(boston_row['Wage Adjustment Factor'].values[0])",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#1"
+  },
+  {
+   "question": "In the summary of operating districts, how many districts have an English Learner count greater than 1,000?",
+   "sheet": "Summary",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=4)\n# Filter out total row\ndf = df[df['Operating District'].notna() & ~df['Operating District'].str.contains('State Total', case=False, na=False)]\nresult = int((df['EL enro'] > 1000).sum())",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#2"
+  },
+  {
+   "question": "What is the total foundation enrollment across all operating districts that belong to low-income group 12?",
+   "sheet": "Summary",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "70685",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=4)\ndf = df[df['Operating District'].notna() & ~df['Operating District'].str.contains('State Total', case=False, na=False)]\n# low income group is numeric or str\ngroup_12 = df[df['Lowinc Group'].astype(str) == '12']\nresult = int(group_12['Foundation Enrollment'].sum())",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#3"
+  },
+  {
+   "question": "average foundation budget per pupil for districts in low-income group 11",
+   "sheet": "Summary",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "19946.99309625",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=4)\ndf = df[df['Operating District'].notna() & ~df['Operating District'].str.contains('State Total', case=False, na=False)]\ngroup_11 = df[df['Lowinc Group'].astype(str) == '11']\nresult = float(group_11['Foundation Budget per Pupil'].mean())",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#4"
+  },
+  {
+   "question": "sum of vocational enrollment for districts with wage adjustment factor above 1.05",
+   "sheet": "Summary",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5449",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=4)\ndf = df[df['Operating District'].notna() & ~df['Operating District'].str.contains('State Total', case=False, na=False)]\nwaf_gt_105 = df[df['Wage Adjustment Factor'] > 1.05]\nresult = int(waf_gt_105['Voc enro'].sum())",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#5"
+  },
+  {
+   "question": "Does the operating district of Brockton have a higher foundation enrollment than Fall River?",
+   "sheet": "Summary",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=4)\nbrockton_enro = df.loc[df['Operating District'] == 'Brockton', 'Foundation Enrollment'].values[0]\nfall_river_enro = df.loc[df['Operating District'] == 'Fall River', 'Foundation Enrollment'].values[0]\nresult = 'yes' if brockton_enro > fall_river_enro else 'no'",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#6"
+  },
+  {
+   "question": "operating districts with 100% vocational enrollment",
+   "sheet": "Summary",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "29",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=None)\ndata = df.iloc[5:324]\nresult = int((pd.to_numeric(data[6]) == 1.0).sum())",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#7"
+  },
+  {
+   "question": "total foundation enrollment in the New Bedford labor market area",
+   "sheet": "Summary",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "23565",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=None)\ndata = df.iloc[5:324]\nresult = int(pd.to_numeric(data[data[10] == 'New Bedford MA Metropolitan NECTA'][2]).sum())",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#8"
+  },
+  {
+   "question": "What is the average foundation budget per pupil across operating districts in the Vineyard Haven labor market area?",
+   "sheet": "Summary",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "15977.53511",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=None)\ndata = df.iloc[5:324]\nresult = float(pd.to_numeric(data[data[10] == 'Vineyard Haven MA Micropolitan NECTA'][13]).mean())",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#9"
+  },
+  {
+   "question": "What is the total count of low-income students across all operating school districts located in the Athol labor market area?",
+   "sheet": "Summary",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1893",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=None)\ndata = df.iloc[5:324]\nresult = int(pd.to_numeric(data[data[10] == 'Athol MA Micropolitan NECTA'][7]).sum())",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#10"
+  },
+  {
+   "question": "top 3 operating districts by foundation enrollment",
+   "sheet": "Summary",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Boston\", \"Springfield\", \"Worcester\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=None)\ndata = df.iloc[5:324].copy()\ndata[2] = pd.to_numeric(data[2])\ntop3 = data.sort_values(by=2, ascending=False).head(3)\nresult = top3[1].tolist()",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#11"
+  },
+  {
+   "question": "Between Cambridge and Somerville, which school district has the higher foundation budget per pupil in the FY26 calculations?",
+   "sheet": "Summary",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Somerville",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr.xlsx', sheet_name='Summary', header=None)\ndata = df.iloc[5:324].copy()\ndata[13] = pd.to_numeric(data[13])\ncambridge_val = data[data[1] == 'Cambridge'][13].values[0]\nsomerville_val = data[data[1] == 'Somerville'][13].values[0]\nresult = 'Cambridge' if cambridge_val > somerville_val else 'Somerville'",
+   "qid": "nr_doe_mass_edu_chapter_70_trends_in_aid_and_local_contr#12"
+  }
+ ],
+ "rounds": 2
+}

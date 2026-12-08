@@ -1,0 +1,818 @@
+FILE nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx (Excel workbook) with 19 sheet(s): ["Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Table 6", "Table 7", "Table 8", "Table 9", "Table 10", "Table 11", "Table 12", "Table 13", "Table 14", "Table 15", "Table 16", "Table 17", "Table 18", "Table 19"]
+
+### Sheet "Table 1": 42 rows x 4 columns (Excel rows 1..42, columns A..D)
+merged cells: A1:D1, A40:D40, A37:D37, A38:D38, A30:D30, A39:D39, A41:D41, A2:D2, A42:D42
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1. Transactions of State and Local Government Defined Benefit Pension Plans, New Yor...
+r2: A=[Millions of dollars]
+r3: A=Line | B=Description | C=2017 | D=2018
+r4: A=1 | B=Current receipts, accrual basis | C=74061 | D=73755
+r5: A=2 | B=Output | C=2101 | D=2364
+r6: A=3 | B=Contributions | C=46297 | D=45752
+r7: A=4 | B=Claims to benefits accrued through service to employers | C=20635 | D=20113
+r8: A=5 | B=Actual employer contributions | C=18028 | D=17966
+r9: A=6 | B=Imputed employer contributions | C=2942 | D=2752
+r10: A=7 | B=Actual household contributions | C=1767 | D=1759
+r11: A=8 | B=Less: Pension service charges | C=2101 | D=2364
+r12: A=9 | B=Household pension contribution supplements1 | C=25662 | D=25639
+r13: A=10 | B=Income receipts on assets (including plans' claims on employers) | C=25662 | D=25639
+r14: A=11 | B=Interest | C=20084 | D=20079
+r15: A=12 | B=Monetary interest | C=7899 | D=9239
+r16: A=13 | B=Imputed interest on plans' claims on employers2 | C=12185 | D=10839
+r17: A=14 | B=Dividends | C=5578 | D=5560
+r18: A=15 | B=Current expenditures, accrual basis | C=74061 | D=73755
+r19: A=16 | B=Administrative expenses | C=2101 | D=2364
+r20: A=17 | B=Imputed income payments on assets to persons | C=25662 | D=25639
+r21: A=18 | B=Interest | C=20084 | D=20079
+r22: A=19 | B=Dividends | C=5578 | D=5560
+r23: A=20 | B=Benefit payments and withdrawals | C=33498 | D=35168
+r24: A=21 | B=Net change in benefit entitlements3 | C=12799 | D=10583
+r25: A=22 | B=Cash flow | C=-2327 | D=-3008
+r26: A=23 | B=Actual employer and household contributions | C=19795 | D=19725
+r27: A=24 | B=Monetary income receipts on assets | C=13477 | D=14800
+r28: A=25 | B=Less: Benefit payments and withdrawals | C=33498 | D=35168
+r29: A=26 | B=Less: Administrative expenses | C=2101 | D=2364
+r30: A=Addenda:
+r31: A=27 | B=Employers' normal cost | C=18869 | D=18354
+r32: A=28 | B=Interest accrued on benefit entitlements | C=30955 | D=31908
+r33: A=29 | B=Benefit entitlements | C=805157 | D=830921
+r34: A=30 | B=Pension plan assets | C=534171 | D=513169
+r35: A=31 | B=Plans' claims on employers | C=270986 | D=317751
+r36: A=32 | B=Funded ratio4 | C=66.3 | D=61.8
+r37: A=1 Imputed income payments received by persons from the pension plans (line 17) are reinves...
+r38: A=2 Plans' claims on employers is the difference between benefit entitlements and assets hel...
+r39: A=3 Excludes implied funding of benefits from holding gains on assets and excludes effects o...
+r40: A=4 The funded ratio is pension plan assets divided by benefit entitlements times 100.
+r41: A=Note. The effects of participation in defined benefit pension plans on state personal inco...
+r42: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 2": 8 rows x 2 columns (Excel rows 1..8, columns A..B)
+merged cells: A8:B8, A2:B2, A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2. BEA Discount Rates for State and Local Government Defined Benefit Pension Plans
+r2: A=[Percent]
+r3: A=Years | B=Discount Rate
+r4: A=2000–2003 | B=6
+r5: A=2004–2009 | B=5.5
+r6: A=2010–2012 | B=5
+r7: A=2013–2018 | B=4
+r8: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 3": 57 rows x 3 columns (Excel rows 1..57, columns A..C)
+merged cells: A1:C1, A56:C56, A57:C57, A2:C2
+(whole sheet shown; Excel row numbers)
+r1: A=Table 3. Benefit Entitlements by State
+r2: A=[Millions of dollars]
+r3: A=State | B=2018 entitlements | C=Rank
+r4: A=Alabama | B=84131 | C=28
+r5: A=Alaska | B=34763 | C=39
+r6: A=Arizona | B=115702 | C=22
+r7: A=Arkansas | B=57771 | C=34
+r8: A=California | B=1857266 | C=1
+r9: A=Colorado | B=141506 | C=18
+r10: A=Connecticut | B=119934 | C=21
+r11: A=Delaware | B=18120 | C=46
+r12: A=District of Columbia | B=14833 | C=.,..
+r13: A=Florida | B=348330 | C=6
+r14: A=Georgia | B=210131 | C=9
+r15: A=Hawaii | B=44962 | C=37
+r16: A=Idaho | B=26941 | C=41
+r17: A=Illinois | B=563228 | C=3
+r18: A=Indiana | B=62797 | C=31
+r19: A=Iowa | B=62031 | C=32
+r20: A=Kansas | B=47683 | C=36
+r21: A=Kentucky | B=96247 | C=25
+r22: A=Louisiana | B=105397 | C=23
+r23: A=Maine | B=24247 | C=44
+r24: A=Maryland | B=157623 | C=15
+r25: A=Massachusetts | B=205489 | C=11
+r26: A=Michigan | B=208082 | C=10
+r27: A=Minnesota | B=131165 | C=19
+r28: A=Mississippi | B=70184 | C=29
+r29: A=Missouri | B=152238 | C=17
+r30: A=Montana | B=25080 | C=43
+r31: A=Nebraska | B=35156 | C=38
+r32: A=Nevada | B=85745 | C=27
+r33: A=New Hampshire | B=20667 | C=45
+r34: A=New Jersey | B=259863 | C=8
+r35: A=New Mexico | B=63930 | C=30
+r36: A=New York | B=830921 | C=2
+r37: A=North Carolina | B=158718 | C=14
+r38: A=North Dakota | B=13828 | C=49
+r39: A=Ohio | B=355166 | C=5
+r40: A=Oklahoma | B=59389 | C=33
+r41: A=Oregon | B=129160 | C=20
+r42: A=Pennsylvania | B=261530 | C=7
+r43: A=Rhode Island | B=26588 | C=42
+r44: A=South Carolina | B=87915 | C=26
+r45: A=South Dakota | B=17553 | C=47
+r46: A=Tennessee | B=98455 | C=24
+r47: A=Texas | B=526110 | C=4
+r48: A=Utah | B=52349 | C=35
+r49: A=Vermont | B=10488 | C=50
+r50: A=Virginia | B=173705 | C=12
+r51: A=Washington | B=159740 | C=13
+r52: A=West Virginia | B=28887 | C=40
+r53: A=Wisconsin | B=156345 | C=16
+r54: A=Wyoming | B=16117 | C=48
+r55: A=United States | B=8614206 | C=…
+r56: A=Note. Rankings do not include the District of Columbia.
+r57: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 4": 57 rows x 3 columns (Excel rows 1..57, columns A..C)
+merged cells: A1:C1, A56:C56, A57:C57, A2:C2
+(whole sheet shown; Excel row numbers)
+r1: A=Table 4. Funded Ratio by State
+r2: A=[Percent]
+r3: A=State | B=Percent funded in 2018 | C=Rank
+r4: A=Alabama | B=44 | C=31
+r5: A=Alaska | B=41.2 | C=38
+r6: A=Arizona | B=44 | C=30
+r7: A=Arkansas | B=50 | C=21
+r8: A=California | B=46.8 | C=26
+r9: A=Colorado | B=37.5 | C=43
+r10: A=Connecticut | B=36.6 | C=44
+r11: A=Delaware | B=56.6 | C=10
+r12: A=District of Columbia | B=58.6 | C=.....
+r13: A=Florida | B=53.6 | C=13
+r14: A=Georgia | B=47.4 | C=25
+r15: A=Hawaii | B=35.5 | C=45
+r16: A=Idaho | B=59.1 | C=4
+r17: A=Illinois | B=29.8 | C=49
+r18: A=Indiana | B=45.1 | C=29
+r19: A=Iowa | B=54.7 | C=11
+r20: A=Kansas | B=42.6 | C=34
+r21: A=Kentucky | B=32.8 | C=48
+r22: A=Louisiana | B=48.1 | C=24
+r23: A=Maine | B=56.9 | C=9
+r24: A=Maryland | B=45.5 | C=28
+r25: A=Massachusetts | B=38.7 | C=42
+r26: A=Michigan | B=41.7 | C=36
+r27: A=Minnesota | B=50.7 | C=18
+r28: A=Mississippi | B=38.8 | C=41
+r29: A=Missouri | B=48.6 | C=22
+r30: A=Montana | B=43.8 | C=32
+r31: A=Nebraska | B=51.1 | C=17
+r32: A=Nevada | B=45.7 | C=27
+r33: A=New Hampshire | B=41.9 | C=35
+r34: A=New Jersey | B=28.2 | C=50
+r35: A=New Mexico | B=42.8 | C=33
+r36: A=New York | B=61.8 | C=3
+r37: A=North Carolina | B=58.5 | C=6
+r38: A=North Dakota | B=40.1 | C=39
+r39: A=Ohio | B=50.2 | C=19
+r40: A=Oklahoma | B=52.4 | C=14
+r41: A=Oregon | B=51.9 | C=16
+r42: A=Pennsylvania | B=39.4 | C=40
+r43: A=Rhode Island | B=35.3 | C=46
+r44: A=South Carolina | B=33.7 | C=47
+r45: A=South Dakota | B=69.3 | C=1
+r46: A=Tennessee | B=58.6 | C=5
+r47: A=Texas | B=50.1 | C=20
+r48: A=Utah | B=58 | C=7
+r49: A=Vermont | B=41.5 | C=37
+r50: A=Virginia | B=52.3 | C=15
+r51: A=Washington | B=57.3 | C=8
+r52: A=West Virginia | B=53.7 | C=12
+r53: A=Wisconsin | B=69.1 | C=2
+r54: A=Wyoming | B=48.3 | C=23
+r55: A=United States | B=47.3 | C=.....
+r56: A=Note. Rankings do not include the District of Columbia.
+r57: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 5": 56 rows x 3 columns (Excel rows 1..56, columns A..C)
+merged cells: A1:C1, A56:C56, A2:C2
+(whole sheet shown; Excel row numbers)
+r1: A=Table 5. Cash Flow by State
+r2: A=[Millions of dollars]
+r3: A=State | B=2000 | C=2018
+r4: A=Alabama | B=959 | C=-464
+r5: A=Alaska | B=169 | C=-421
+r6: A=Arizona | B=266 | C=-596
+r7: A=Arkansas | B=465 | C=-606
+r8: A=California | B=7832 | C=10390
+r9: A=Colorado | B=469 | C=-1586
+r10: A=Connecticut | B=384 | C=-256
+r11: A=Delaware | B=150 | C=-192
+r12: A=District of Columbia | B=225 | C=159
+r13: A=Florida | B=3231 | C=-2872
+r14: A=Georgia | B=2271 | C=-730
+r15: A=Hawaii | B=-115 | C=165
+r16: A=Idaho | B=178 | C=153
+r17: A=Illinois | B=2308 | C=-1889
+r18: A=Indiana | B=681 | C=-217
+r19: A=Iowa | B=360 | C=-209
+r20: A=Kansas | B=90 | C=-100
+r21: A=Kentucky | B=847 | C=-137
+r22: A=Louisiana | B=588 | C=-448
+r23: A=Maine | B=53 | C=-309
+r24: A=Maryland | B=728 | C=1152
+r25: A=Massachusetts | B=1570 | C=107
+r26: A=Michigan | B=649 | C=-1886
+r27: A=Minnesota | B=-183 | C=-721
+r28: A=Mississippi | B=565 | C=-656
+r29: A=Missouri | B=926 | C=-847
+r30: A=Montana | B=289 | C=315
+r31: A=Nebraska | B=216 | C=62
+r32: A=Nevada | B=645 | C=212
+r33: A=New Hampshire | B=33 | C=-16
+r34: A=New Jersey | B=851 | C=-2642
+r35: A=New Mexico | B=493 | C=-536
+r36: A=New York | B=-935 | C=-3008
+r37: A=North Carolina | B=1323 | C=-290
+r38: A=North Dakota | B=98 | C=93
+r39: A=Ohio | B=2092 | C=-1959
+r40: A=Oklahoma | B=350 | C=-96
+r41: A=Oregon | B=1263 | C=-1003
+r42: A=Pennsylvania | B=902 | C=-1888
+r43: A=Rhode Island | B=150 | C=-239
+r44: A=South Carolina | B=1100 | C=-815
+r45: A=South Dakota | B=134 | C=-43
+r46: A=Tennessee | B=1168 | C=-45
+r47: A=Texas | B=4579 | C=-14
+r48: A=Utah | B=550 | C=265
+r49: A=Vermont | B=81 | C=40
+r50: A=Virginia | B=1088 | C=-223
+r51: A=Washington | B=731 | C=2660
+r52: A=West Virginia | B=105 | C=-430
+r53: A=Wisconsin | B=1089 | C=-1596
+r54: A=Wyoming | B=114 | C=-116
+r55: A=United States | B=44176 | C=-14328
+r56: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 6": 56 rows x 3 columns (Excel rows 1..56, columns A..C)
+merged cells: A1:C1, A56:C56, A55:C55
+(whole sheet shown; Excel row numbers)
+r1: A=Table 6. Benefit Entitlements as a Percentage of Personal Income, by State
+r2: A=State | B=2018 | C=Rank
+r3: A=Alabama | B=40.8 | C=26
+r4: A=Alaska | B=79.3 | C=1
+r5: A=Arizona | B=36.4 | C=34
+r6: A=Arkansas | B=44.3 | C=18
+r7: A=California | B=73.9 | C=3
+r8: A=Colorado | B=42.5 | C=23
+r9: A=Connecticut | B=43.9 | C=19
+r10: A=Delaware | B=35.7 | C=37
+r11: A=District of Columbia | B=25.7 | C=.....
+r12: A=Florida | B=32.7 | C=44
+r13: A=Georgia | B=43 | C=21
+r14: A=Hawaii | B=57.1 | C=10
+r15: A=Idaho | B=35 | C=39
+r16: A=Illinois | B=77.8 | C=2
+r17: A=Indiana | B=19.9 | C=50
+r18: A=Iowa | B=39.2 | C=29
+r19: A=Kansas | B=31.8 | C=46
+r20: A=Kentucky | B=50.7 | C=13
+r21: A=Louisiana | B=48.9 | C=15
+r22: A=Maine | B=37 | C=32
+r23: A=Maryland | B=41.2 | C=25
+r24: A=Massachusetts | B=41.5 | C=24
+r25: A=Michigan | B=43 | C=20
+r26: A=Minnesota | B=40.6 | C=27
+r27: A=Mississippi | B=62.1 | C=6
+r28: A=Missouri | B=52 | C=12
+r29: A=Montana | B=49.7 | C=14
+r30: A=Nebraska | B=34.2 | C=40
+r31: A=Nevada | B=57.5 | C=9
+r32: A=New Hampshire | B=24.9 | C=49
+r33: A=New Jersey | B=42.7 | C=22
+r34: A=New Mexico | B=73.3 | C=4
+r35: A=New York | B=61.9 | C=7
+r36: A=North Carolina | B=33.1 | C=42
+r37: A=North Dakota | B=32.8 | C=43
+r38: A=Ohio | B=62.3 | C=5
+r39: A=Oklahoma | B=32.6 | C=45
+r40: A=Oregon | B=60.6 | C=8
+r41: A=Pennsylvania | B=36.3 | C=35
+r42: A=Rhode Island | B=45.8 | C=17
+r43: A=South Carolina | B=39.6 | C=28
+r44: A=South Dakota | B=38.1 | C=31
+r45: A=Tennessee | B=31 | C=47
+r46: A=Texas | B=36.4 | C=33
+r47: A=Utah | B=35.8 | C=36
+r48: A=Vermont | B=30.9 | C=48
+r49: A=Virginia | B=35.3 | C=38
+r50: A=Washington | B=34.2 | C=41
+r51: A=West Virginia | B=39.1 | C=30
+r52: A=Wisconsin | B=52.1 | C=11
+r53: A=Wyoming | B=46.2 | C=16
+r54: A=United States | B=48.4 | C=.....
+r55: A=Note. Rankings do not include the District of Columbia.
+r56: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 7": 56 rows x 3 columns (Excel rows 1..56, columns A..C)
+merged cells: A1:C1, A56:C56, A55:C55
+(whole sheet shown; Excel row numbers)
+r1: A=Table 7. Claims to Benefits Accrued Through Service to Employers as a Percentage of the Wa...
+r2: A=State | B=2018 claims | C=Rank
+r3: A=Alabama | B=17.2 | C=26
+r4: A=Alaska | B=18.3 | C=23
+r5: A=Arizona | B=30.9 | C=4
+r6: A=Arkansas | B=16 | C=31
+r7: A=California | B=33.2 | C=1
+r8: A=Colorado | B=13.1 | C=46
+r9: A=Connecticut | B=21.2 | C=14
+r10: A=Delaware | B=13.9 | C=44
+r11: A=District of Columbia | B=16.2 | C=.....
+r12: A=Florida | B=11.6 | C=48
+r13: A=Georgia | B=19 | C=20
+r14: A=Hawaii | B=22.6 | C=10
+r15: A=Idaho | B=20.4 | C=16
+r16: A=Illinois | B=31.3 | C=3
+r17: A=Indiana | B=6.8 | C=50
+r18: A=Iowa | B=16.8 | C=29
+r19: A=Kansas | B=15 | C=40
+r20: A=Kentucky | B=16.2 | C=30
+r21: A=Louisiana | B=21.4 | C=13
+r22: A=Maine | B=15.8 | C=32
+r23: A=Maryland | B=19.9 | C=18
+r24: A=Massachusetts | B=27 | C=5
+r25: A=Michigan | B=10.1 | C=49
+r26: A=Minnesota | B=19.8 | C=19
+r27: A=Mississippi | B=19.9 | C=17
+r28: A=Missouri | B=21 | C=15
+r29: A=Montana | B=18.9 | C=21
+r30: A=Nebraska | B=15.5 | C=37
+r31: A=Nevada | B=32.2 | C=2
+r32: A=New Hampshire | B=14.4 | C=43
+r33: A=New Jersey | B=15.3 | C=38
+r34: A=New Mexico | B=22.2 | C=11
+r35: A=New York | B=22.1 | C=12
+r36: A=North Carolina | B=17.2 | C=25
+r37: A=North Dakota | B=17 | C=27
+r38: A=Ohio | B=24.2 | C=6
+r39: A=Oklahoma | B=14.8 | C=41
+r40: A=Oregon | B=17.7 | C=24
+r41: A=Pennsylvania | B=23.6 | C=8
+r42: A=Rhode Island | B=13.4 | C=45
+r43: A=South Carolina | B=15.5 | C=36
+r44: A=South Dakota | B=15.7 | C=33
+r45: A=Tennessee | B=15.7 | C=34
+r46: A=Texas | B=23.3 | C=9
+r47: A=Utah | B=15.1 | C=39
+r48: A=Vermont | B=12.5 | C=47
+r49: A=Virginia | B=16.9 | C=28
+r50: A=Washington | B=15.7 | C=35
+r51: A=West Virginia | B=14.7 | C=42
+r52: A=Wisconsin | B=23.8 | C=7
+r53: A=Wyoming | B=18.7 | C=22
+r54: A=United States | B=21.6 | C=.....
+r55: A=Note. Rankings do not include the District of Columbia.
+r56: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 8": 56 rows x 5 columns (Excel rows 1..56, columns A..E)
+merged cells: A55:E55, A1:E1, A56:E56
+(whole sheet shown; Excel row numbers)
+r1: A=Table 8. Actual Household Contributions as a Percentage of the Wages and Salaries of State...
+r2: A=State | B=2018 contributions | C=Rank | D=Change in contributions 2008-2018 | E=Rank
+r3: A=Alabama | B=5.8 | C=23 | D=1.1 | E=26
+r4: A=Alaska | B=3.6 | C=40 | D=-2.3 | E=49
+r5: A=Arizona | B=8.1 | C=5 | D=1.2 | E=22
+r6: A=Arkansas | B=3.2 | C=41 | D=0.9 | E=29
+r7: A=California | B=8.2 | C=4 | D=1.7 | E=10
+r8: A=Colorado | B=5.1 | C=30 | D=0.4 | E=38
+r9: A=Connecticut | B=5.3 | C=27 | D=2.1 | E=3
+r10: A=Delaware | B=2.7 | C=43 | D=0.6 | E=32
+r11: A=District of Columbia | B=2.5 | C=..... | D=0.1 | E=.....
+r12: A=Florida | B=2.4 | C=45 | D=1.6 | E=12
+r13: A=Georgia | B=4.1 | C=39 | D=1 | E=28
+r14: A=Hawaii | B=5.5 | C=24 | D=1.5 | E=15
+r15: A=Idaho | B=6 | C=19 | D=1.1 | E=24
+r16: A=Illinois | B=7.4 | C=6 | D=0.5 | E=35
+r17: A=Indiana | B=0.4 | C=49 | D=0.1 | E=43
+r18: A=Iowa | B=4.9 | C=32 | D=1.6 | E=13
+r19: A=Kansas | B=5 | C=31 | D=1.5 | E=14
+r20: A=Kentucky | B=6.4 | C=14 | D=0.5 | E=34
+r21: A=Louisiana | B=6.3 | C=16 | D=0.4 | E=39
+r22: A=Maine | B=5.8 | C=21 | D=1.1 | E=25
+r23: A=Maryland | B=5.3 | C=26 | D=1.8 | E=9
+r24: A=Massachusetts | B=8.9 | C=2 | D=0.6 | E=33
+r25: A=Michigan | B=2.7 | C=42 | D=0.4 | E=37
+r26: A=Minnesota | B=6.4 | C=13 | D=1.7 | E=11
+r27: A=Mississippi | B=6.9 | C=9 | D=1.2 | E=21
+r28: A=Missouri | B=6.8 | C=10 | D=1.4 | E=18
+r29: A=Montana | B=6.8 | C=11 | D=0.7 | E=31
+r30: A=Nebraska | B=5.2 | C=29 | D=1.4 | E=17
+r31: A=Nevada | B=1.9 | C=47 | D=0 | E=44
+r32: A=New Hampshire | B=6.2 | C=17 | D=1.5 | E=16
+r33: A=New Jersey | B=6.4 | C=12 | D=1.1 | E=23
+r34: A=New Mexico | B=8.5 | C=3 | D=2.1 | E=4
+r35: A=New York | B=1.9 | C=46 | D=0 | E=45
+r36: A=North Carolina | B=4.6 | C=33 | D=0.1 | E=42
+r37: A=North Dakota | B=6.3 | C=15 | D=2.5 | E=2
+r38: A=Ohio | B=10.9 | C=1 | D=1.4 | E=20
+r39: A=Oklahoma | B=4.2 | C=37 | D=-0.1 | E=47
+r40: A=Oregon | B=0.1 | C=50 | D=0 | E=46
+r41: A=Pennsylvania | B=5.8 | C=22 | D=0.7 | E=30
+r42: A=Rhode Island | B=4.6 | C=34 | D=-2.4 | E=50
+r43: A=South Carolina | B=7.2 | C=8 | D=2 | E=5
+r44: A=South Dakota | B=5.5 | C=25 | D=0.3 | E=41
+r45: A=Tennessee | B=2.7 | C=44 | D=0.4 | E=36
+r46: A=Texas | B=7.3 | C=7 | D=2 | E=6
+r47: A=Utah | B=0.5 | C=48 | D=-0.2 | E=48
+r48: A=Vermont | B=5.2 | C=28 | D=2 | E=7
+r49: A=Virginia | B=4.5 | C=35 | D=3.8 | E=1
+r50: A=Washington | B=4.3 | C=36 | D=1.4 | E=19
+r51: A=West Virginia | B=4.1 | C=38 | D=0.3 | E=40
+r52: A=Wisconsin | B=6.2 | C=18 | D=1.1 | E=27
+r53: A=Wyoming | B=6 | C=20 | D=1.9 | E=8
+r54: A=United States | B=5.6 | C=..... | D=1.1 | E=.....
+r55: A=Note. Rankings do not include the District of Columbia.
+r56: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 9": 56 rows x 2 columns (Excel rows 1..56, columns A..B)
+merged cells: A56:B56, A2:B2, A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=Table 9. Imputed Employer Contributions, by State
+r2: A=[Millions of dollars]
+r3: A=State | B=2018
+r4: A=Alabama | B=435
+r5: A=Alaska | B=13
+r6: A=Arizona | B=2033
+r7: A=Arkansas | B=217
+r8: A=California | B=2698
+r9: A=Colorado | B=26
+r10: A=Connecticut | B=-995
+r11: A=Delaware | B=107
+r12: A=District of Columbia | B=220
+r13: A=Florida | B=285
+r14: A=Georgia | B=713
+r15: A=Hawaii | B=103
+r16: A=Idaho | B=286
+r17: A=Illinois | B=-1640
+r18: A=Indiana | B=-805
+r19: A=Iowa | B=583
+r20: A=Kansas | B=100
+r21: A=Kentucky | B=-1382
+r22: A=Louisiana | B=-544
+r23: A=Maine | B=-3
+r24: A=Maryland | B=361
+r25: A=Massachusetts | B=729
+r26: A=Michigan | B=-2222
+r27: A=Minnesota | B=1301
+r28: A=Mississippi | B=206
+r29: A=Missouri | B=310
+r30: A=Montana | B=107
+r31: A=Nebraska | B=276
+r32: A=Nevada | B=797
+r33: A=New Hampshire | B=-82
+r34: A=New Jersey | B=-1213
+r35: A=New Mexico | B=295
+r36: A=New York | B=2752
+r37: A=North Carolina | B=1769
+r38: A=North Dakota | B=103
+r39: A=Ohio | B=842
+r40: A=Oklahoma | B=121
+r41: A=Oregon | B=978
+r42: A=Pennsylvania | B=-1778
+r43: A=Rhode Island | B=-304
+r44: A=South Carolina | B=-104
+r45: A=South Dakota | B=131
+r46: A=Tennessee | B=812
+r47: A=Texas | B=6870
+r48: A=Utah | B=221
+r49: A=Vermont | B=-28
+r50: A=Virginia | B=403
+r51: A=Washington | B=764
+r52: A=West Virginia | B=-149
+r53: A=Wisconsin | B=2012
+r54: A=Wyoming | B=222
+r55: A=United States | B=18952
+r56: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 10": 20 rows x 1 columns (Excel rows 1..20, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Table 10. Data Collected by the Bureau of Economic Analysis from the Financial Statements ...
+r2: A=Governmental Accounting Standards Board 25
+r3: A=Accrued actuarial liability (AAL)
+r4: A=AAL, retirees and beneficiaries
+r5: A=AAL, active members
+r6: A=Normal cost
+r7: A=Employers' normal cost
+r8: A=Member contributions
+r9: A=Investment rate of return
+r10: A=Actuarial cost method
+r11: A=Governmental Accounting Standards Board 67
+r12: A=Service cost
+r13: A=Total pension liability
+r14: A=Member contributions
+r15: A=Plan discount rate
+r16: A=Plan fiduciary net position
+r17: A=Net pension liability measured at the plan discount rate
+r18: A=Net pension liability measured at the plan discount rate less 1 percentage point
+r19: A=Net pension liability measured at the plan discount rate plus 1 percentage point
+r20: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 11": 10 rows x 2 columns (Excel rows 1..10, columns A..B)
+merged cells: A10:B10, A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=Table 11. Data from the Census of Governments and Annual Survey of Public Pensions
+r2: A=Census Bureau series | B=Bureau of Economic Analysis series
+r3: A=Employee contributions | B=Actual household contributions
+r4: A=Government contributions plus administrative expenses | B=Actual employer contributions
+r5: A=Benefits + withdrawals | B=Benefit payments and withdrawals
+r6: A=Total cash and investment holdings | B=Pension plan assets
+r7: A=Interest | B=Monetary interest
+r8: A=Dividends | B=Dividends
+r9: A=Administrative expenses | B=Pension service charges
+r10: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 12": 12 rows x 5 columns (Excel rows 1..12, columns A..E)
+merged cells: A11:E11, A1:E1, A12:E12, A10:E10
+(whole sheet shown; Excel row numbers)
+r1: A=Table 12. Ratio of the Edited Individual Unit File to the National Control
+r2: A=State | B=2002 | C=2007 | D=2012 | E=2017
+r3: A=Dividends | B=1.06 | C=1.1 | D=1.06 | E=0.97
+r4: A=Monetary interest | B=0.81 | C=0.74 | D=0.79 | E=0.58
+r5: A=Pension plan assets | B=1.12 | C=1.02 | D=0.97 | E=0.94
+r6: A=Pension service charges | B=0.81 | C=0.78 | D=1.08 | E=1.08
+r7: A=Benefits and withdrawals | B=0.96 | C=0.99 | D=0.99 | E=0.98
+r8: A=Actual employer contributions1 | B=0.91 | C=0.94 | D=1.01 | E=0.97
+r9: A=Actual household contributions | B=0.95 | C=0.97 | D=0.99 | E=0.91
+r10: A=Note. In this table, the edited Individual Unit File data are for fiscal years while the n...
+r11: A=1Includes pension service charges
+r12: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 13": 11 rows x 3 columns (Excel rows 1..11, columns A..C)
+merged cells: A1:C1, A11:C11
+(whole sheet shown; Excel row numbers)
+r1: A=Table 13. Frequency Distribution of Pension Plans' Discount Rates, Bureau of Economic Anal...
+r2: A=Range of discount rates | B=2000 | C=2018
+r3: A=6.50 or less | B=1 | C=20
+r4: A=6.51 to 7.00 | B=3 | C=49
+r5: A=7.01 to 7.50 | B=15 | C=96
+r6: A=7.51 to 8.00 | B=63 | C=18
+r7: A=8.01 to 8.50 | B=33 | C=0
+r8: A=8.51 or more | B=5 | C=0
+r9: A=Liability-weighted average | B=8.02 | C=7.14
+r10: A=Number of pension plans | B=120 | C=183
+r11: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 14": 56 rows x 3 columns (Excel rows 1..56, columns A..C)
+merged cells: A1:C1, A56:C56, A55:C55
+(whole sheet shown; Excel row numbers)
+r1: A=Table 14. Liability-Weighted Average Duration by State, Fiscal Year 2017
+r2: A=State | B=Duration | C=Rank
+r3: A=Alabama | B=10.7 | C=47
+r4: A=Alaska | B=11.4 | C=39
+r5: A=Arizona | B=9 | C=50
+r6: A=Arkansas | B=12.7 | C=19
+r7: A=California | B=13.7 | C=6
+r8: A=Colorado | B=13.8 | C=4
+r9: A=Connecticut | B=11 | C=44
+r10: A=Delaware | B=11.9 | C=31
+r11: A=District of Columbia | B=14.9 | C=.....
+r12: A=Florida | B=12.7 | C=17
+r13: A=Georgia | B=12.6 | C=22
+r14: A=Hawaii | B=13.6 | C=7
+r15: A=Idaho | B=12.3 | C=25
+r16: A=Illinois | B=13.7 | C=5
+r17: A=Indiana | B=12.9 | C=14
+r18: A=Iowa | B=12.2 | C=26
+r19: A=Kansas | B=11.8 | C=35
+r20: A=Kentucky | B=13.4 | C=9
+r21: A=Louisiana | B=10.2 | C=49
+r22: A=Maine | B=12.5 | C=23
+r23: A=Maryland | B=12.6 | C=20
+r24: A=Massachusetts | B=11.3 | C=42
+r25: A=Michigan | B=11.7 | C=37
+r26: A=Minnesota | B=14.4 | C=1
+r27: A=Mississippi | B=12 | C=30
+r28: A=Missouri | B=12.8 | C=15
+r29: A=Montana | B=12.1 | C=28
+r30: A=Nebraska | B=12.6 | C=21
+r31: A=Nevada | B=13.1 | C=12
+r32: A=New Hampshire | B=11.8 | C=33
+r33: A=New Jersey | B=13.3 | C=10
+r34: A=New Mexico | B=13.2 | C=11
+r35: A=New York | B=11.5 | C=38
+r36: A=North Carolina | B=11.2 | C=43
+r37: A=North Dakota | B=12.8 | C=16
+r38: A=Ohio | B=11.3 | C=41
+r39: A=Oklahoma | B=11.4 | C=40
+r40: A=Oregon | B=12 | C=29
+r41: A=Pennsylvania | B=10.8 | C=46
+r42: A=Rhode Island | B=11.8 | C=34
+r43: A=South Carolina | B=13.5 | C=8
+r44: A=South Dakota | B=14 | C=2
+r45: A=Tennessee | B=12.4 | C=24
+r46: A=Texas | B=12.2 | C=27
+r47: A=Utah | B=13 | C=13
+r48: A=Vermont | B=11.7 | C=36
+r49: A=Virginia | B=12.7 | C=18
+r50: A=Washington | B=14 | C=3
+r51: A=West Virginia | B=10.9 | C=45
+r52: A=Wisconsin | B=10.7 | C=48
+r53: A=Wyoming | B=11.8 | C=32
+r54: A=United States | B=12.5 | C=.....
+r55: A=Note. Based on 1,646 pension plans for which there are complete data. Rankings do not incl...
+r56: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 15": 8 rows x 2 columns (Excel rows 1..8, columns A..B)
+merged cells: A8:B8, A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=Table 15. Number of State and Local Government Defined Benefit Pension Plans in the Census...
+r2: A=Year | B=Pension plans
+r3: A=1997 | B=2264
+r4: A=2002 | B=2670
+r5: A=2007 | B=2547
+r6: A=2012 | B=3998
+r7: A=2017 | B=5529
+r8: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 16": 55 rows x 2 columns (Excel rows 1..55, columns A..B)
+merged cells: A55:B55, A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=Table 16. Revisions to the Estimates of Pension Plan Assets for 2000 Due to the Omission o...
+r2: A=State | B=Percent Revision
+r3: A=Alabama | B=0.8
+r4: A=Alaska | B=0.6
+r5: A=Arizona | B=0
+r6: A=Arkansas | B=4.4
+r7: A=California | B=0.3
+r8: A=Colorado | B=1.3
+r9: A=Connecticut | B=5.8
+r10: A=Delaware | B=2.7
+r11: A=District of Columbia | B=126.5
+r12: A=Florida | B=7.2
+r13: A=Georgia | B=5.4
+r14: A=Hawaii | B=0
+r15: A=Idaho | B=3
+r16: A=Illinois | B=2.1
+r17: A=Indiana | B=1.1
+r18: A=Iowa | B=0
+r19: A=Kansas | B=3
+r20: A=Kentucky | B=0.1
+r21: A=Louisiana | B=2.3
+r22: A=Maine | B=0
+r23: A=Maryland | B=8.6
+r24: A=Massachusetts | B=7.3
+r25: A=Michigan | B=0.5
+r26: A=Minnesota | B=0.6
+r27: A=Mississippi | B=0
+r28: A=Missouri | B=1.6
+r29: A=Montana | B=0.2
+r30: A=Nebraska | B=5.1
+r31: A=Nevada | B=0.3
+r32: A=New Hampshire | B=0.1
+r33: A=New Jersey | B=1.5
+r34: A=New Mexico | B=0
+r35: A=New York | B=9
+r36: A=North Carolina | B=1.2
+r37: A=North Dakota | B=4.4
+r38: A=Ohio | B=0
+r39: A=Oklahoma | B=0.4
+r40: A=Oregon | B=1.2
+r41: A=Pennsylvania | B=5.2
+r42: A=Rhode Island | B=1.8
+r43: A=South Carolina | B=1.2
+r44: A=South Dakota | B=0
+r45: A=Tennessee | B=2.5
+r46: A=Texas | B=2.1
+r47: A=Utah | B=9
+r48: A=Vermont | B=0.4
+r49: A=Virginia | B=1
+r50: A=Washington | B=0.1
+r51: A=West Virginia | B=0.3
+r52: A=Wisconsin | B=0.5
+r53: A=Wyoming | B=3.6
+r54: A=United States | B=2.8
+r55: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 17": 15 rows x 4 columns (Excel rows 1..15, columns A..D)
+merged cells: A1:D1, A12:D12, A15:D15, A13:D13, A14:D14
+(whole sheet shown; Excel row numbers)
+r1: A=Table 17. Actuarial Data for Converting Pension Plan Liabilities to the BEA Discount Rate,...
+r2: A=Group | B=Characterization of pension plans | C=Number of pension plans | D=Pension liability (4 percent discount rate), Millions of dollars
+r3: A=1 | B=Plans with complete actuarial data1 | C=1646 | D=7313600
+r4: A=2 | B=Plans missing interest rate sensitivity data or discount rate | C=877 | D=68937
+r5: A=3 | B=Plans missing total pension liability | C=2836 | D=53471
+r6: A=4 | B=Other plans2 | C=8 | D=739637
+r7: A=5 | B=Out of scope plans | C=68 | D=0
+r8: A=6 | B=No data available | C=147 | D=0
+r9: B=Total | C=5582 | D=8175645
+r10: B=of which:
+r11: B=Not in the 2017 Census of Governments3 | C=53 | D=553841
+r12: A=1For group 1 plans, the liability weighted averages were 12.4 (duration), 7.12 (discount r...
+r13: A=2The 8 plans are Arizona Public Safety, California Public Employees PERF A, Illinois Munic...
+r14: A=3The largest of these plans is California Public Employees PERF A with liabilities of $519...
+r15: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 18": 56 rows x 3 columns (Excel rows 1..56, columns A..C)
+merged cells: A1:C1, A56:C56, A55:C55
+(whole sheet shown; Excel row numbers)
+r1: A=Table 18. Liabilities of Pension Plans in the Bureau of Economic Analysis Subset as a Perc...
+r2: A=State | B=Percent | C=Rank
+r3: A=Alabama | B=92.5 | C=27
+r4: A=Alaska | B=96.5 | C=14
+r5: A=Arizona | B=72.8 | C=45
+r6: A=Arkansas | B=96.6 | C=12
+r7: A=California | B=80.4 | C=39
+r8: A=Colorado | B=94 | C=20
+r9: A=Connecticut | B=82.9 | C=35
+r10: A=Delaware | B=81 | C=38
+r11: A=District of Columbia | B=94.2 | C=.....
+r12: A=Florida | B=81.3 | C=37
+r13: A=Georgia | B=81.9 | C=36
+r14: A=Hawaii | B=100 | C=1
+r15: A=Idaho | B=97.7 | C=9
+r16: A=Illinois | B=78 | C=41
+r17: A=Indiana | B=93.9 | C=21
+r18: A=Iowa | B=97.7 | C=8
+r19: A=Kansas | B=93.3 | C=25
+r20: A=Kentucky | B=95.2 | C=17
+r21: A=Louisiana | B=88.5 | C=33
+r22: A=Maine | B=99.4 | C=4
+r23: A=Maryland | B=76.4 | C=44
+r24: A=Massachusetts | B=67.1 | C=49
+r25: A=Michigan | B=70.1 | C=47
+r26: A=Minnesota | B=93.3 | C=24
+r27: A=Mississippi | B=98.1 | C=7
+r28: A=Missouri | B=76.9 | C=43
+r29: A=Montana | B=93.6 | C=22
+r30: A=Nebraska | B=65.6 | C=50
+r31: A=Nevada | B=99.7 | C=2
+r32: A=New Hampshire | B=96.5 | C=13
+r33: A=New Jersey | B=96.1 | C=15
+r34: A=New Mexico | B=99.5 | C=3
+r35: A=New York | B=97.4 | C=10
+r36: A=North Carolina | B=96.8 | C=11
+r37: A=North Dakota | B=91.4 | C=30
+r38: A=Ohio | B=98.4 | C=6
+r39: A=Oklahoma | B=91.4 | C=29
+r40: A=Oregon | B=96.1 | C=16
+r41: A=Pennsylvania | B=88.1 | C=34
+r42: A=Rhode Island | B=69.6 | C=48
+r43: A=South Carolina | B=99.3 | C=5
+r44: A=South Dakota | B=94.4 | C=19
+r45: A=Tennessee | B=70.9 | C=46
+r46: A=Texas | B=77.1 | C=42
+r47: A=Utah | B=95.1 | C=18
+r48: A=Vermont | B=93.5 | C=23
+r49: A=Virginia | B=78.8 | C=40
+r50: A=Washington | B=92.4 | C=28
+r51: A=West Virginia | B=88.8 | C=32
+r52: A=Wisconsin | B=91.2 | C=31
+r53: A=Wyoming | B=93 | C=26
+r54: A=United States | B=85.8 | C=.....
+r55: A=Note. Rankings do not include the District of Columbia.
+r56: A=Source: U.S. Bureau of Economic Analysis
+
+### Sheet "Table 19": 55 rows x 3 columns (Excel rows 1..55, columns A..C)
+merged cells: A1:C1, A55:C55
+(whole sheet shown; Excel row numbers)
+r1: A=Table 19. Ratio of Pension Liabilities Based on 4 Percent Discount Rate to Liabilities Bas...
+r2: A=State | B=Ratio | C=Average plan discount rate (weighted by liabilities)
+r3: A=Alabama | B=1.46 | C=7.75
+r4: A=Alaska | B=1.54 | C=8
+r5: A=Arizona | B=1.39 | C=7.94
+r6: A=Arkansas | B=1.48 | C=7.3
+r7: A=California | B=1.5 | C=7.18
+r8: A=Colorado | B=1.23 | C=5.66
+r9: A=Connecticut | B=1.42 | C=7.49
+r10: A=Delaware | B=1.4 | C=7
+r11: A=District of Columbia | B=1.52 | C=7.03
+r12: A=Florida | B=1.46 | C=7.1
+r13: A=Georgia | B=1.52 | C=7.5
+r14: A=Hawaii | B=1.47 | C=7
+r15: A=Idaho | B=1.43 | C=7.1
+r16: A=Illinois | B=1.39 | C=6.67
+r17: A=Indiana | B=1.39 | C=6.75
+r18: A=Iowa | B=1.42 | C=7.04
+r19: A=Kansas | B=1.52 | C=7.75
+r20: A=Kentucky | B=1.13 | C=5.07
+r21: A=Louisiana | B=1.41 | C=7.59
+r22: A=Maine | B=1.4 | C=6.88
+r23: A=Maryland | B=1.52 | C=7.52
+r24: A=Massachusetts | B=1.46 | C=7.5
+r25: A=Michigan | B=1.47 | C=7.93
+r26: A=Minnesota | B=1.32 | C=6.21
+r27: A=Mississippi | B=1.53 | C=7.75
+r28: A=Missouri | B=1.51 | C=7.6
+r29: A=Montana | B=1.51 | C=7.69
+r30: A=Nebraska | B=1.54 | C=7.52
+r31: A=Nevada | B=1.54 | C=7.5
+r32: A=New Hampshire | B=1.44 | C=7.25
+r33: A=New Jersey | B=1.13 | C=5
+r34: A=New Mexico | B=1.38 | C=6.71
+r35: A=New York | B=1.39 | C=7.05
+r36: A=North Carolina | B=1.41 | C=7.2
+r37: A=North Dakota | B=1.44 | C=7.09
+r38: A=Ohio | B=1.46 | C=7.55
+r39: A=Oklahoma | B=1.44 | C=7.38
+r40: A=Oregon | B=1.48 | C=7.5
+r41: A=Pennsylvania | B=1.4 | C=7.28
+r42: A=Rhode Island | B=1.4 | C=7
+r43: A=South Carolina | B=1.51 | C=7.25
+r44: A=South Dakota | B=1.39 | C=6.5
+r45: A=Tennessee | B=1.49 | C=7.39
+r46: A=Texas | B=1.47 | C=7.44
+r47: A=Utah | B=1.48 | C=7.2
+r48: A=Vermont | B=1.47 | C=7.5
+r49: A=Virginia | B=1.44 | C=7.04
+r50: A=Washington | B=1.57 | C=7.5
+r51: A=West Virginia | B=1.42 | C=7.5
+r52: A=Wisconsin | B=1.39 | C=7.2
+r53: A=Wyoming | B=1.51 | C=7.75
+r54: A=United States | B=1.43 | C=7.11
+r55: A=Source: U.S. Bureau of Economic Analysis

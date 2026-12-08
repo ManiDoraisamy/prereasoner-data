@@ -1,0 +1,184 @@
+FILE nr_data_houstontx_gov_fiscal_year_2013_tirz_capital_improvemen.xlsx (Excel workbook) with 1 sheet(s): ["Master List"]
+
+### Sheet "Master List": 180 rows x 18 columns (Excel rows 1..180, columns A..R)
+(whole sheet shown; Excel row numbers)
+r1: A=TIRZ | B=CIP | C=Project | D=Through 2011 | E=Projected 2012 | F=2013 | G=2014 | H=2015 | I=2016 | J=2017 | K=Complete 1-0 | L=Ongoing 1-0 | M=Beginning FY13-17 1-0 | N=Other 1-0 | O=Complete | P=Ongoing | Q=Beginning FY13-17 | R=Other
+r2: A=TIRZ 01 | B=T-0101 | C=Intersection Reconstruction | D=138795 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Intersection Reconstruction
+r3: A=TIRZ 01 | B=T-0103 | C=McCulloch Circle/Fairdale Sound Barrier | D=0 | E=6720 | F=61680 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=McCulloch Circle/Fairdale Sound Barrier
+r4: A=TIRZ 01 | B=T-0104 | C=Park Noise Control | D=3045 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Park Noise Control
+r5: A=TIRZ 01 | B=T-0105 | C=Neighborhood Traffic Plan | D=0 | E=161320 | F=542918 | G=610556 | H=0 | I=0 | J=0 | M=1 | Q=Neighborhood Traffic Plan
+r6: A=TIRZ 02 | B=T-0202 | C=Land Acquisition - Midtown Parks* | D=2705483 | E=21710 | F=0 | G=0 | H=0 | I=3000000 | J=1500000 | N=1 | R=Land Acquisition - Midtown Parks*
+r7: A=TIRZ 02 | B=T-0204 | C=Enhanced Street Lights | D=936614 | E=12822 | F=150000 | G=0 | H=0 | I=0 | J=0 | N=1 | R=Enhanced Street Lights
+r8: A=TIRZ 02 | B=T-0206 | C=South East Neighborhood Street Reconstruction Project | D=0 | E=0 | F=500000 | G=500000 | H=5000000 | I=0 | J=0 | M=1 | Q=South East Neighborhood Street Reconstruction Project
+r9: A=TIRZ 02 | B=T-0210 | C=Main Street Enhancements | D=1674000 | E=3100 | F=300000 | G=100000 | H=200000 | I=0 | J=0 | L=1 | P=Main Street Enhancements
+r10: A=TIRZ 02 | B=T-0211 | C=HCC Academic Walk Holman (FTA) | D=342524 | E=125115 | F=1209500 | G=0 | H=0 | I=0 | J=0 | L=1 | P=HCC Academic Walk Holman (FTA)
+r11: A=TIRZ 02 | B=T-0212 | C=Gray Street Enhanced Pathways 500 - 1800 blocks | D=139408 | E=612978 | F=854000 | G=0 | H=0 | I=0 | J=0 | L=1 | P=Gray Street Enhanced Pathways 500 - 1800 blocks
+r12: A=TIRZ 02 | B=T-0213 | C=Alabama Street Reconstruction | D=0 | E=173042 | F=600000 | G=600000 | H=0 | I=0 | J=0 | L=1 | P=Alabama Street Reconstruction
+r13: A=TIRZ 02 | B=T-0214 | C=Caroline Street near HCCS ( Elgin to Holman) | D=35000 | E=75800 | F=1739500 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Caroline Street near HCCS ( Elgin to Holman)
+r14: A=TIRZ 02 | B=T-0217 | C=Bagby Street Reconstruction | D=0 | E=942543 | F=8100000 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Bagby Street Reconstruction
+r15: A=TIRZ 02 | B=T-0220 | C=Affordable Housing Land Banking Program ** | D=14424419 | E=3774420 | F=6000000 | G=2000000 | H=2000000 | I=0 | J=0 | N=1 | R=Affordable Housing Land Banking Program **
+r16: A=TIRZ 02 | B=T-0221 | C=Midtown Superblock Park | D=0 | E=161444 | F=2755500 | G=1700000 | H=0 | I=0 | J=0 | M=1 | Q=Midtown Superblock Park
+r17: A=TIRZ 02 | B=T-0222 | C=Street Overlay Program (Partnership with City of Houston) | D=0 | E=784718 | F=750000 | G=325000 | H=0 | I=0 | J=0 | L=1 | P=Street Overlay Program (Partnership with City of Houston)
+r18: A=TIRZ 02 | B=T-0223 | C=Safe Sidewalk Program (Partnership with City of Houston) | D=0 | E=46641 | F=500000 | G=500000 | H=0 | I=0 | J=0 | L=1 | P=Safe Sidewalk Program (Partnership with City of Houston)
+r19: A=TIRZ 02 | B=T-0224 | C=Alabama Street Reconstruction/HCC | D=0 | E=42401 | F=0 | G=3500000 | H=600000 | I=0 | J=0 | M=1 | Q=Alabama Street Reconstruction/HCC
+r20: A=TIRZ 02 | B=T-0225 | C=Caroline Street Enhancements (Pierce to Elgin) | D=0 | E=0 | F=2500000 | G=4650000 | H=0 | I=0 | J=0 | M=1 | Q=Caroline Street Enhancements (Pierce to Elgin)
+r21: A=TIRZ 02 | B=T-0228 | C=Houston Fire Museum Plaza | D=1896 | E=42467 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Houston Fire Museum Plaza
+r22: A=TIRZ 02 | B=T-0229 | C=Glover Park | D=0 | E=49640 | F=230000 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Glover Park
+r23: A=TIRZ 02 | B=T-0230 | C=Wheeler St. Pedestrian Enhancements | D=0 | E=0 | F=0 | G=0 | H=3000000 | I=0 | J=0 | M=1 | Q=Wheeler St. Pedestrian Enhancements
+r24: A=TIRZ 02 | B=T-0232 | C=Public and Cultural Facilities *** | D=0 | E=0 | F=0 | G=500000 | H=500000 | I=0 | J=0 | M=1 | Q=Public and Cultural Facilities ***
+r25: A=TIRZ 02 | B=T-0233 | C=Parking Garage Super Block | D=0 | E=14040 | F=1500000 | G=3100000 | H=0 | I=0 | J=0 | M=1 | Q=Parking Garage Super Block
+r26: A=TIRZ 02 | B=T-0234 | C=Entry Plazas | D=0 | E=0 | F=250000 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Entry Plazas
+r27: A=TIRZ 02 | B=T-0235 | C=Holman Pedestrian Enhancements (7 Blocks) | D=0 | E=20576 | F=1350000 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Holman Pedestrian Enhancements (7 Blocks)
+r28: A=TIRZ 02 | B=T-0236 | C=Midtown Park | D=0 | E=265171 | F=1000000 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Midtown Park
+r29: A=TIRZ 02 | B=T-0237 | C=Baldwin Park Upgrade | D=0 | E=16230 | F=450000 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Baldwin Park Upgrade
+r30: A=TIRZ 02 | B=T-0238 | C=3300 Main | D=0 | E=33162 | F=0 | G=0 | H=0 | I=0 | J=0 | N=1 | R=3300 Main
+r31: A=TIRZ 02 | B=T-0239 | C=Brazos Street Reconstruction | D=0 | E=0 | F=0 | G=0 | H=0 | I=3500000 | J=3500000 | M=1 | Q=Brazos Street Reconstruction
+r32: A=TIRZ 03 | B=T-0301 | C=Main Street Corridor E-W Improvements | D=333586 | E=900000 | F=2030908 | G=0 | H=0 | I=0 | J=0 | L=1 | P=Main Street Corridor E-W Improvements
+r33: A=TIRZ 03 | B=T-0302 | C=Market Square Park | D=2438593 | E=0 | F=558000 | G=0 | H=0 | I=0 | J=0 | L=1 | P=Market Square Park
+r34: A=TIRZ 03 | B=T-0304 | C=Julia Ideson - Phase II Renovation | D=10000041 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Julia Ideson - Phase II Renovation
+r35: A=TIRZ 03 | B=T-0305 | C=Pedestrian Bridge - Ballet Academy | D=3510 | E=1500000 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Pedestrian Bridge - Ballet Academy
+r36: A=TIRZ 03 | B=T-0307 | C=LED Lighting Upgrades | D=0 | E=0 | F=40000 | G=40000 | H=1040000 | I=1040000 | J=4540000 | M=1 | Q=LED Lighting Upgrades
+r37: A=TIRZ 03 | B=T-0308 | C=Jones Plaza | D=0 | E=0 | F=0 | G=0 | H=0 | I=728000 | J=6328000 | M=1 | Q=Jones Plaza
+r38: A=TIRZ 03 | B=T-0309 | C=City Hall Sidewalk Improvements | D=0 | E=0 | F=8067 | G=8067 | H=1218066 | I=0 | J=0 | M=1 | Q=City Hall Sidewalk Improvements
+r39: A=TIRZ 03 | B=T-0312 | C=Main Street Upgrades | D=0 | E=0 | F=510334 | G=1760333 | H=1760333 | I=0 | J=0 | M=1 | Q=Main Street Upgrades
+r40: A=TIRZ 03 | B=T-0313 | C=Julia Ideson Plaza | D=0 | E=51000 | F=507500 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Julia Ideson Plaza
+r41: A=TIRZ 03 | B=T-0314 | C=Walker Street Improvements | D=0 | E=0 | F=203000 | G=714000 | H=714000 | I=0 | J=0 | M=1 | Q=Walker Street Improvements
+r42: A=TIRZ 03 | B=T-0315 | C=Congress Street Bridge Lighting | D=0 | E=0 | F=51000 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Congress Street Bridge Lighting
+r43: A=TIRZ 03 | B=T-0316 | C=Main Street Transfer Station Enhancements | D=0 | E=0 | F=1516000 | G=516000 | H=0 | I=0 | J=0 | M=1 | Q=Main Street Transfer Station Enhancements
+r44: A=TIRZ 03 | B=T-0318 | C=Cotswold | D=0 | E=0 | F=0 | G=0 | H=1022800 | I=1022800 | J=2022800 | M=1 | Q=Cotswold
+r45: A=TIRZ 03 | B=T-0320 | C=Bayou Trail - Blocks 6 & 7 | D=0 | E=0 | F=24000 | G=24000 | H=24000 | I=384000 | J=5664000 | M=1 | Q=Bayou Trail - Blocks 6 & 7
+r46: A=TIRZ 03 | B=T-0321 | C=North of Texas Street Lighting | D=0 | E=0 | F=4000 | G=404000 | H=0 | I=0 | J=0 | M=1 | Q=North of Texas Street Lighting
+r47: A=TIRZ 03 | B=T-0322 | C=CBD Vision Public Amenities | D=0 | E=0 | F=0 | G=0 | H=50000 | I=1050000 | J=50000 | M=1 | Q=CBD Vision Public Amenities
+r48: A=TIRZ 03 | B=T-0323 | C=Metro-Full Block Curb Cut/Infrastructure | D=0 | E=0 | F=15800 | G=1190600 | H=1190600 | I=0 | J=0 | M=1 | Q=Metro-Full Block Curb Cut/Infrastructure
+r49: A=TIRZ 05 | B=T-0501 | C=Rosemont Pedestrian Bridge and Trails | D=5873364 | E=85000 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Rosemont Pedestrian Bridge and Trails
+r50: A=TIRZ 05 | B=T-0509 | C=Cottage Grove Pedestrian Bridge | D=0 | E=0 | F=1200000 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Cottage Grove Pedestrian Bridge
+r51: A=TIRZ 05 | B=T-0510 | C=Buffalo to White Oak Trail Trail Connector | D=0 | E=0 | F=765232 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Buffalo to White Oak Trail Trail Connector
+r52: A=TIRZ 05 | B=T-0511 | C=MKT East to Heights Connector Trail | D=0 | E=0 | F=956640 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=MKT East to Heights Connector Trail
+r53: A=TIRZ 05 | B=T-0512 | C=White Oak Improvements - Design Phase | D=0 | E=0 | F=366795 | G=366795 | H=0 | I=0 | J=0 | M=1 | Q=White Oak Improvements - Design Phase
+r54: A=TIRZ 05 | B=T-0512A | C=White Oak Improvements - Phase I Const | D=0 | E=0 | F=0 | G=0 | H=685740 | I=0 | J=0 | M=1 | Q=White Oak Improvements - Phase I Const
+r55: A=TIRZ 05 | B=T-0512B | C=White Oak Improvements - Phase II Const | D=0 | E=0 | F=0 | G=0 | H=735983 | I=0 | J=0 | M=1 | Q=White Oak Improvements - Phase II Const
+r56: A=TIRZ 05 | B=T-0512C | C=White Oak Improvements - Phase III Const | D=0 | E=0 | F=0 | G=0 | H=0 | I=779048 | J=0 | M=1 | Q=White Oak Improvements - Phase III Const
+r57: A=TIRZ 05 | B=T-0513 | C=Reclamation/Remediation Flood Reduction | D=0 | E=0 | F=0 | G=0 | H=0 | I=1500000 | J=2000000 | M=1 | Q=Reclamation/Remediation Flood Reduction
+r58: A=TIRZ 07 | B=T-0701A | C=OST & Griggs Landscape Project Phase II | D=20058 | E=923997 | F=2604757 | G=1495026 | H=468032 | I=0 | J=0 | L=1 | P=OST & Griggs Landscape Project Phase II
+r59: A=TIRZ 07 | B=T-0706 | C=Park @ Palm Center - Phase II | D=20604 | E=228720 | F=709503 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Park @ Palm Center - Phase II
+r60: A=TIRZ 07 | B=T-0710 | C=Real Property Land Assembly & Site Preparation | D=5171051.18 | E=60000 | F=2066100 | G=66100 | H=66100 | I=66100 | J=66100 | N=1 | R=Real Property Land Assembly & Site Preparation
+r61: A=TIRZ 07 | B=T-0711 | C=Historic Dowling Street Reconstruction | D=1155099 | E=0 | F=1785496 | G=0 | H=0 | I=0 | J=1792496 | M=1 | Q=Historic Dowling Street Reconstruction
+r62: A=TIRZ 07 | B=T-0712 | C=Emancipation Park Project | D=449671 | E=931913 | F=4849203 | G=10899753 | H=10407262 | I=6162199 | J=0 | M=1 | Q=Emancipation Park Project
+r63: A=TIRZ 07 | B=T-0718 | C=Almeda Corridor Improvements- Phase IV | D=0 | E=0 | F=463650 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Almeda Corridor Improvements- Phase IV
+r64: A=TIRZ 07 | B=T-0719 | C=Library on Griggs Road | D=872938 | E=45939 | F=7281123 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Library on Griggs Road
+r65: A=TIRZ 07 | B=T-0722 | C=Greater Third Ward Neighborhood Project | D=0 | E=0 | F=0 | G=0 | H=1072000 | I=0 | J=0 | M=1 | Q=Greater Third Ward Neighborhood Project
+r66: A=TIRZ 10 | B=T-1001 | C=North Park Drive | D=464169 | E=0 | F=0 | G=0 | H=0 | I=0 | K=1 | O=North Park Drive
+r67: A=TIRZ 10 | B=T-1002 | C=Kingwood Library | D=6717475 | E=0 | F=0 | G=0 | H=0 | I=0 | K=1 | O=Kingwood Library
+r68: A=TIRZ 10 | B=T-1003 | C=Kingwood Park and Community Center | D=0 | E=176000 | F=0 | G=0 | H=0 | I=0 | K=1 | O=Kingwood Park and Community Center
+r69: A=TIRZ 10 | B=T-1004 | C=Sidewalks in Kingwood area | D=165000 | E=0 | F=0 | G=0 | H=0 | I=0 | N=1 | R=Sidewalks in Kingwood area
+r70: A=TIRZ 10 | B=T-1005 | C=Kingwood West Fire Station Land Acquisition | D=0 | E=0 | F=400000 | G=0 | H=0 | I=0 | N=1 | R=Kingwood West Fire Station Land Acquisition
+r71: A=TIRZ 11 | B=T-1101 | C=I-45 Beltway 8 Underpass Erosion Control & Lighting | D=732182 | E=488000 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=I-45 Beltway 8 Underpass Erosion Control & Lighting
+r72: A=TIRZ 11 | B=T-1103 | C=Greenspoint Area Streetscape Improvements | D=507753 | E=6869 | F=100000 | G=100000 | H=0 | I=0 | J=0 | L=1 | P=Greenspoint Area Streetscape Improvements
+r73: A=TIRZ 11 | B=T-1104 | C=Buckboard Park | D=1300409 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Buckboard Park
+r74: A=TIRZ 11 | B=T-1105 | C=Airline Corridor Streetscape and Sidewalk | D=4476 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Airline Corridor Streetscape and Sidewalk
+r75: A=TIRZ 11 | B=T-1106 | C=Greenspoint Drive Improvements | D=3835538 | E=1908847 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Greenspoint Drive Improvements
+r76: A=TIRZ 11 | B=T-1107 | C=Greenspoint Drive Bridge | D=1115000 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Greenspoint Drive Bridge
+r77: A=TIRZ 11 | B=T-1108 | C=Benmar Park | D=4350 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Benmar Park
+r78: A=TIRZ 11 | B=T-1109 | C=Tire Dump Remediation | D=14081 | E=0 | F=0 | G=0 | H=600000 | I=0 | J=0 | M=1 | Q=Tire Dump Remediation
+r79: A=TIRZ 11 | B=T-1110 | C=Land Acquisition | D=2585000 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | N=1 | R=Land Acquisition
+r80: A=TIRZ 11 | B=T-1111 | C=Fire Station No. 84 | D=2000000 | E=660000 | F=6100000 | G=1200000 | H=0 | I=0 | J=0 | M=1 | Q=Fire Station No. 84
+r81: A=TIRZ 11 | B=T-1112 | C=Airline Drive Improvements and Intersecting Street Improvements | D=274725 | E=556415 | F=5775000 | G=1575000 | H=0 | I=0 | J=0 | M=1 | Q=Airline Drive Improvements and Intersecting Street Improvements
+r82: A=TIRZ 11 | B=T-1118 | C=Greens Parkway Street & Drainage Impvmnts | D=416199 | E=888000 | F=4000000 | G=0 | H=0 | I=0 | J=0 | L=1 | P=Greens Parkway Street & Drainage Impvmnts
+r83: A=TIRZ 11 | B=T-1119 | C=Spring Skate Park and Park Without Limits | D=302872 | E=27290 | F=4295000 | G=2475000 | H=0 | I=0 | J=0 | M=1 | Q=Spring Skate Park and Park Without Limits
+r84: A=TIRZ 11 | B=T-1123 | C=Greens Road Street & Drainage Improvements | D=0 | E=20000 | F=520000 | G=5260000 | H=0 | I=0 | J=0 | M=1 | Q=Greens Road Street & Drainage Improvements
+r85: A=TIRZ 11 | B=T-1124 | C=Spring Recreational  Area and Hike and Bike Trails | D=0 | E=0 | F=0 | G=354543 | H=2383884 | I=0 | J=0 | M=1 | Q=Spring Recreational  Area and Hike and Bike Trails
+r86: A=TIRZ 11 | B=T-1125 | C=Greenspoint Public Safety Campus Community Room | D=0 | E=0 | F=1000000 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Greenspoint Public Safety Campus Community Room
+r87: A=TIRZ 13 | B=T-1301 | C=Historic District Monumentation | D=57706 | E=6645 | F=120198 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Historic District Monumentation
+r88: A=TIRZ 13 | B=T-1302 | C=Street Lights | D=198383 | E=103992 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Street Lights
+r89: A=TIRZ 13 | B=T-1303 | C=Concrete Street Markers/Street Signs | D=121971 | E=0 | F=10000 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Concrete Street Markers/Street Signs
+r90: A=TIRZ 13 | B=T-1304 | C=Sanitary Sewer Rehabilitation/Substitute Service Program | D=1327792 | E=222369 | F=1528808 | G=0 | H=0 | I=0 | J=0 | L=1 | P=Sanitary Sewer Rehabilitation/Substitute Service Program
+r91: A=TIRZ 13 | B=T-1307 | C=Historic Sabine Street | D=13937 | E=63248 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Historic Sabine Street
+r92: A=TIRZ 13 | B=T-1308 | C=Washington & Sawyer and Washington and Silver | D=10406 | E=44246 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Washington & Sawyer and Washington and Silver
+r93: A=TIRZ 13 | B=T-1310 | C=Hemphill Road | D=14109 | E=56531 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Hemphill Road
+r94: A=TIRZ 13 | B=T-1311 | C=Sawyer Park | D=0 | E=0 | F=25000 | G=250000 | H=0 | I=0 | J=0 | M=1 | Q=Sawyer Park
+r95: A=TIRZ 13 | B=T-1312 | C=Sustainable Streetscapes | D=0 | E=0 | F=75000 | G=75000 | H=75000 | I=75000 | J=75000 | M=1 | Q=Sustainable Streetscapes
+r96: A=TIRZ 14 | B=T-1403 | C=Gillette - Genesse Street Reconstruction and | D=0 | E=663600 | F=1000000 | G=1836400 | H=0 | I=0 | J=0 | M=1 | Q=Gillette - Genesse Street Reconstruction and
+r97: A=TIRZ 14 | B=T-1409 | C=Fourth Ward Street Reconstruction Project | D=0 | E=302320 | F=2412560 | G=524533 | H=2707467 | I=550000 | J=2551427 | M=1 | Q=Fourth Ward Street Reconstruction Project
+r98: A=TIRZ 14 | B=T-1410 | C=Bethel Missionary Baptist Church Preservation | D=1133206 | E=0 | F=2801867 | G=0 | H=0 | I=0 | J=0 | L=1 | P=Bethel Missionary Baptist Church Preservation
+r99: A=TIRZ 14 | B=T-1411 | C=Carnegie Park | D=0 | E=2500000 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Carnegie Park
+r100: A=TIRZ 14 | B=T-1412 | C=Historical Monuments | D=0 | E=0 | F=100000 | G=250000 | H=250000 | I=150000 | J=0 | M=1 | Q=Historical Monuments
+r101: A=TIRZ 15 | B=T-1501 | C=East Downtown Roadway and Utility Improvements | D=0 | E=450211 | F=2226748 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=East Downtown Roadway and Utility Improvements
+r102: A=TIRZ 16 | B=T-1601 | C=San Felipe - Phases 2 and 3 Reconstruction | D=21303499.78 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=San Felipe - Phases 2 and 3 Reconstruction
+r103: A=TIRZ 16 | B=T-1602 | C=Rice/Sage Phase I Reconstruction | D=1046063.41 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Rice/Sage Phase I Reconstruction
+r104: A=TIRZ 16 | B=T-1603 | C=Rice/Sage Reconstruction | D=1045483.03 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Rice/Sage Reconstruction
+r105: A=TIRZ 16 | B=T-1604 | C=West Alabama Phase II Reconstruction | D=0 | E=0 | F=0 | G=700000 | H=1650000 | I=2000000 | J=3000000 | M=1 | Q=West Alabama Phase II Reconstruction
+r106: A=TIRZ 16 | B=T-1606 | C=Post Oak Boulevard Waterline | D=1094820.07 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Post Oak Boulevard Waterline
+r107: A=TIRZ 16 | B=T-1608 | C=Advance Traveler Information System | D=1844273.44 | E=0 | F=50000 | G=50000 | H=50000 | I=50000 | J=50000 | L=1 | P=Advance Traveler Information System
+r108: A=TIRZ 16 | B=T-1609 | C=Uptown Area Intersection and Signalization | D=3371003.41 | E=1934779.46 | F=2200000 | G=900000 | H=0 | I=0 | J=0 | L=1 | P=Uptown Area Intersection and Signalization
+r109: A=TIRZ 16 | B=T-1611 | C=Right-of-way Acquisition | D=1676065.45 | E=60848.6 | F=200000 | G=200000 | H=1200000 | I=250000 | J=200000 | N=1 | R=Right-of-way Acquisition
+r110: A=TIRZ 16 | B=T-1612 | C=McCue Phase 1 Reconstruction | D=3326636.15 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=McCue Phase 1 Reconstruction
+r111: A=TIRZ 16 | B=T-1613 | C=South Post Oak Lane Reconstruction | D=368726.6804 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=South Post Oak Lane Reconstruction
+r112: A=TIRZ 16 | B=T-1614 | C=Ambassador Way Reconstruction | D=233999.6241 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Ambassador Way Reconstruction
+r113: A=TIRZ 16 | B=T-1615 | C=Skylark - San Felipe to Post Oak Lane | D=106363.4655 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Skylark - San Felipe to Post Oak Lane
+r114: A=TIRZ 16 | B=T-1616 | C=Secondary Roadways | D=90865.09 | E=0 | F=0 | G=200000 | H=200000 | I=200000 | J=200000 | N=1 | R=Secondary Roadways
+r115: A=TIRZ 16 | B=T-1617 | C=Uptown Pedestrian Improvements | D=1284125.33 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Uptown Pedestrian Improvements
+r116: A=TIRZ 16 | B=T-1617segC | C=Uptown Pedestrian Network - (Segment C) | D=2491834 | E=1847033.86 | F=3009967 | G=1007116 | H=1060825 | I=0 | J=0 | L=1 | P=Uptown Pedestrian Network - (Segment C)
+r117: A=TIRZ 16 | B=T-1617segD | C=Uptown Pedestrian Network - (Segment D) | D=6577784.83 | E=100000 | F=1381218 | G=1201400 | H=0 | I=0 | J=0 | L=1 | P=Uptown Pedestrian Network - (Segment D)
+r118: A=TIRZ 16 | B=T-1618 | C=Westheimer / Area-Wide Pedestrian\nImprovements | D=0 | E=0 | F=1094350 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Westheimer / Area-Wide Pedestrian\nImprovements
+r119: A=TIRZ 16 | B=T-1619 | C=Post Oak Boulevard Reconstruction | D=916084.45 | E=796160.86 | F=100000 | G=550000 | H=550000 | I=450000 | J=5500000 | L=1 | P=Post Oak Boulevard Reconstruction
+r120: A=TIRZ 16 | B=T-1620 | C=Garrettson Reconstruction | D=2109214.02 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Garrettson Reconstruction
+r121: A=TIRZ 16 | B=T-1621 | C=North and South Wynden | D=276065.48 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=North and South Wynden
+r122: A=TIRZ 16 | B=T-1622 | C=Parks | D=8888626.85 | E=200000 | F=350000 | G=200000 | H=200000 | I=200000 | J=200000 | N=1 | R=Parks
+r123: A=TIRZ 16 | B=T-1623 | C=Guilford | D=254492 | E=10000 | F=1100000 | G=0 | H=0 | I=0 | J=0 | L=1 | P=Guilford
+r124: A=TIRZ 16 | B=T-1624 | C=Woodway Drainage | D=180934 | E=67000 | F=750000 | G=150000 | H=0 | I=0 | J=0 | M=1 | Q=Woodway Drainage
+r125: A=TIRZ 16 | B=T-1625 | C=Lynn Street | D=0 | E=10788 | F=75000 | G=200000 | H=1000000 | I=1000000 | J=0 | M=1 | Q=Lynn Street
+r126: A=TIRZ 16 | B=T-1626 | C=Richmond Phase I Reconstruction | D=0 | E=0 | F=0 | G=500000 | H=1500000 | I=2000000 | J=2000000 | M=1 | Q=Richmond Phase I Reconstruction
+r127: A=TIRZ 16 | B=T-1627 | C=Sage Reconstruction | D=0 | E=0 | F=0 | G=0 | H=350000 | I=1250000 | J=3000000 | M=1 | Q=Sage Reconstruction
+r128: A=TIRZ 17 | B=T-1701 | C=Gessner Widening | D=11029427.16 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Gessner Widening
+r129: A=TIRZ 17 | B=T-1702 | C=Bunker Hill Widening | D=6099258.65 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Bunker Hill Widening
+r130: A=TIRZ 17 | B=T-1709 | C=Improvement to Lumpkin from I-10 to Westview | D=59703 | E=52000 | F=3042000 | G=1346000 | H=0 | I=0 | J=0 | M=1 | Q=Improvement to Lumpkin from I-10 to Westview
+r131: A=TIRZ 17 | B=T-1712 | C=Bunker Hill South of IH 10 Mobility Improvements | D=0 | E=0 | F=0 | G=0 | H=400000 | I=0 | J=0 | M=1 | Q=Bunker Hill South of IH 10 Mobility Improvements
+r132: A=TIRZ 17 | B=T-1713 | C=Memorial near Beltway 8 Drainage Improvement | D=288065 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Memorial near Beltway 8 Drainage Improvement
+r133: A=TIRZ 17 | B=T-1714 | C=Frostwood Drive and Kingsride Drainage Improvements | D=0 | E=0 | F=2990000 | G=1400000 | H=0 | I=0 | J=0 | M=1 | Q=Frostwood Drive and Kingsride Drainage Improvements
+r134: A=TIRZ 17 | B=T-1715A | C=Barryknoll East Drainage Improvements | D=99973 | E=575000 | F=4795000 | G=2233920 | H=0 | I=0 | J=0 | M=1 | Q=Barryknoll East Drainage Improvements
+r135: A=TIRZ 17 | B=T-1715B | C=Barryknoll West Drainage Improvements | D=0 | E=0 | F=370000 | G=2100000 | H=1000000 | I=0 | J=0 | M=1 | Q=Barryknoll West Drainage Improvements
+r136: A=TIRZ 17 | B=T-1716 | C=Queensbury Drainage Improvements | D=545086 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Queensbury Drainage Improvements
+r137: A=TIRZ 17 | B=T-1717 | C=Town and Country West Drainage and Mobility Improvements | D=175691 | E=35000 | F=2000000 | G=150000 | H=2500000 | I=0 | J=0 | M=1 | Q=Town and Country West Drainage and Mobility Improvements
+r138: A=TIRZ 17 | B=T-1718 | C=Kimberly near Beltway 8 Drainage Improvements | D=331685 | E=1600000 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Kimberly near Beltway 8 Drainage Improvements
+r139: A=TIRZ 17 | B=T-1719 | C=Kingsride East Bound at Gessner | D=669166.55 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Kingsride East Bound at Gessner
+r140: A=TIRZ 17 | B=T-1722 | C=Town and Country Blvd at Queensbury Signalization | D=0 | E=0 | F=0 | G=0 | H=265000 | I=0 | J=0 | M=1 | Q=Town and Country Blvd at Queensbury Signalization
+r141: A=TIRZ 17 | B=T-1725 | C=Park and Green Space Improvements | D=60000 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Park and Green Space Improvements
+r142: A=TIRZ 17 | B=T-1726 | C=West Bough Roadway Improvements | D=0 | E=3000 | F=0 | G=0 | H=400000 | I=3200000 | J=0 | M=1 | Q=West Bough Roadway Improvements
+r143: A=TIRZ 17 | B=T-1731A | C=Detention Basin and W-140 Bridge Improvements | D=0 | E=7206000 | F=2230000 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Detention Basin and W-140 Bridge Improvements
+r144: A=TIRZ 17 | B=T-1731B | C=Memorial Dr. Drainage and Mobility Improvement Project | D=288065 | E=42000 | F=0 | G=0 | H=350000 | I=500000 | J=7000000 | M=1 | Q=Memorial Dr. Drainage and Mobility Improvement Project
+r145: A=TIRZ 17 | B=T-1732A | C=N. Gessner Drainage and Mobility Improvement - Phase 1 | D=69204 | E=10000 | F=470000 | G=4100000 | H=0 | I=0 | J=0 | M=1 | Q=N. Gessner Drainage and Mobility Improvement - Phase 1
+r146: A=TIRZ 17 | B=T-1732B | C=N. Gessner Drainage and Mobility Improvement - Phase 2 | D=69204 | E=0 | F=455000 | G=4700000 | H=0 | I=0 | J=0 | M=1 | Q=N. Gessner Drainage and Mobility Improvement - Phase 2
+r147: A=TIRZ 17 | B=T-1733A | C=N. Witte Drainage and Mobility Improvement - Phase 1 | D=69204 | E=0 | F=75000 | G=0 | H=0 | I=380000 | J=3600000 | M=1 | Q=N. Witte Drainage and Mobility Improvement - Phase 1
+r148: A=TIRZ 17 | B=T-1733B | C=N. Witte Drainage and Mobility Improvement - Phase 2 | D=69204 | E=0 | F=75000 | G=0 | H=0 | I=260000 | J=2600000 | M=1 | Q=N. Witte Drainage and Mobility Improvement - Phase 2
+r149: A=TIRZ 17 | B=T-1734 | C=W140 Channel Improvements | D=0 | E=0 | F=700000 | G=7000000 | H=0 | I=0 | J=0 | M=1 | Q=W140 Channel Improvements
+r150: A=TIRZ 18 | B=T-1801 | C=Land Acquisition - Affordable Housing | D=0 | E=146000 | F=200000 | G=0 | H=0 | I=0 | J=0 | N=1 | R=Land Acquisition - Affordable Housing
+r151: A=TIRZ 18 | B=T-1802 | C=Deluxe Theater | D=0 | E=250000 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Deluxe Theater
+r152: A=TIRZ 18 | B=T-1803 | C=Fifth Ward Jam | D=0 | E=0 | F=60000 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Fifth Ward Jam
+r153: A=TIRZ 18 | B=T-1804 | C=Lyons Avenue Streetscape | D=0 | E=0 | F=75000 | G=0 | H=0 | I=0 | J=0 | M=1 | Q=Lyons Avenue Streetscape
+r154: A=TIRZ 19 | B=T-1902 | C=Traffic Operational Improvements | D=38094.21 | E=0 | F=0 | G=0 | H=0 | I=200000 | J=610000 | M=1 | Q=Traffic Operational Improvements
+r155: A=TIRZ 19 | B=T-1903 | C=Richmond/Weslayan Intersection Improvements | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=245000 | M=1 | Q=Richmond/Weslayan Intersection Improvements
+r156: A=TIRZ 19 | B=T-1904 | C=Buffalo Speedway Reconstruction - US 59 to | D=2242676.65 | E=4692740.76 | F=720000 | G=0 | H=0 | I=0 | J=0 | L=1 | P=Buffalo Speedway Reconstruction - US 59 to
+r157: A=TIRZ 19 | B=T-1905 | C=Wakeforest Reconstruction Richmond to US 59 | D=1315756.74 | E=55096.08 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Wakeforest Reconstruction Richmond to US 59
+r158: A=TIRZ 19 | B=T-1907 | C=Pedestrian Accessibility | D=64749.38 | E=10000 | F=30000 | G=65000 | H=65000 | I=65000 | J=0 | N=1 | R=Pedestrian Accessibility
+r159: A=TIRZ 19 | B=T-1909 | C=Kirby Dr Improvements - San Felipe to Westheimer | D=94871.04 | E=0 | F=0 | G=0 | H=0 | I=0 | J=525000 | M=1 | Q=Kirby Dr Improvements - San Felipe to Westheimer
+r160: A=TIRZ 19 | B=T-1910 | C=Kirby Dr Paving & Drainage - US59 to Richmond | D=3275012.15 | E=4819471.94 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Kirby Dr Paving & Drainage - US59 to Richmond
+r161: A=TIRZ 19 | B=T-1911 | C=Kirby Drive Paving and Drainage Improvements | D=22122524.77 | E=250000 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Kirby Drive Paving and Drainage Improvements
+r162: A=TIRZ 19 | B=T-1912A | C=Westheimer Drainage System Improvements | D=163796.44 | E=308790.8 | F=7150000 | G=6740000 | H=8200000 | I=0 | J=0 | M=1 | Q=Westheimer Drainage System Improvements
+r163: A=TIRZ 19 | B=T-1912B | C=Richmond Avenue Drainage System Improvements | D=332021.94 | E=1316635.93 | F=5590002 | G=0 | H=0 | I=0 | J=0 | L=1 | P=Richmond Avenue Drainage System Improvements
+r164: A=TIRZ 19 | B=T-1913 | C=Greenbriar Drainage System Improvements | D=112776.56 | E=2000 | F=390000 | G=0 | H=0 | I=691000 | J=4210000 | M=1 | Q=Greenbriar Drainage System Improvements
+r165: A=TIRZ 19 | B=T-1914 | C=Shepherd Drainage System Improvements | D=120423.65 | E=868.25 | F=330000 | G=680000 | H=2400000 | I=3290000 | J=0 | M=1 | Q=Shepherd Drainage System Improvements
+r166: A=TIRZ 19 | B=T-1915 | C=University Line Urban Corridor Improvements | D=744 | E=0 | F=60000 | G=60000 | H=60000 | I=60000 | J=60000 | N=1 | R=University Line Urban Corridor Improvements
+r167: A=TIRZ 19 | B=T-1916 | C=Upper Kirby Wayfinding | D=15011 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | O=Upper Kirby Wayfinding
+r168: A=TIRZ 19 | B=T-1917 | C=Upper Kirby Civic Complex | D=13642286.4 | E=180000 | F=8230000 | G=3300000 | H=800000 | I=0 | J=0 | M=1 | Q=Upper Kirby Civic Complex
+r169: A=TIRZ 19 | B=T-1918 | C=Buffalo Speedway Improvements | D=68575.38 | E=5000 | F=340000 | G=0 | H=0 | I=76425 | J=1080000 | M=1 | Q=Buffalo Speedway Improvements
+r170: A=TIRZ 19 | B=T-1919 | C=Westpark Improvements - Kirby to Edloe | D=63462 | E=2000 | F=0 | G=0 | H=0 | I=34538 | J=1150000 | M=1 | Q=Westpark Improvements - Kirby to Edloe
+r171: A=TIRZ 19 | B=T-1920 | C=West Alabama Reconstruction | D=0 | E=85000 | F=15000 | G=750000 | H=2550000 | I=8100000 | J=3180000 | M=1 | Q=West Alabama Reconstruction
+r172: A=TIRZ 19 | B=T-1921 | C=Edloe Reconstruction | D=0 | E=20000 | F=0 | G=0 | H=0 | I=80000 | J=770000 | M=1 | Q=Edloe Reconstruction
+r173: A=TIRZ 19 | B=T-1922 | C=Bissonnet Reconstruction | D=0 | E=0 | F=120000 | G=3650000 | H=4700000 | I=2370000 | J=0 | M=1 | Q=Bissonnet Reconstruction
+r174: A=TIRZ 19 | B=T-1923 | C=US 59 Underpass Improvements | D=0 | E=0 | F=50000 | G=300000 | H=300000 | I=300000 | J=250000 | M=1 | Q=US 59 Underpass Improvements
+r175: A=TIRZ 19 | B=T-1924 | C=Eastside Reconstruction | D=0 | E=15000 | F=530000 | G=3100000 | H=2650000 | I=0 | J=0 | M=1 | Q=Eastside Reconstruction
+r176: A=TIRZ 19 | B=T-1925 | C=Public Art | D=0 | E=0 | F=310000 | G=340000 | H=340000 | I=280000 | J=280000 | M=1 | Q=Public Art
+r177: A=TIRZ 20 | B=T-2001 | C=Bellaire Access Management Mobility Improvements | D=1760934 | E=25150423.5 | F=290000 | G=0 | H=0 | I=0 | J=0 | L=1 | P=Bellaire Access Management Mobility Improvements
+r178: A=TIRZ 20 | B=T-2002 | C=Fondren Access Management Mobility Improvements | D=0 | E=0 | F=1550000 | G=0 | H=0 | I=2589154 | J=0 | M=1 | Q=Fondren Access Management Mobility Improvements
+r179: A=TIRZ 20 | B=T-2005 | C=Bellaire Drainage Hwy 59 to Fondren | D=178399 | E=0 | F=0 | G=0 | H=0 | I=3500000 | J=0 | M=1 | Q=Bellaire Drainage Hwy 59 to Fondren
+r180: A=TIRZ 21 | B=T-2101 | C=Pedestrian Pathways/Hike and Bike Trails | D=0 | E=138127 | F=220289 | G=486234 | H=0 | I=0 | J=0 | L=1 | P=Pedestrian Pathways/Hike and Bike Trails

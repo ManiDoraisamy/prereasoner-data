@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail",
+ "file": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx",
+ "questions": [
+  {
+   "question": "how many retail water suppliers reported for 2016 on a financial year basis?",
+   "sheet": "2016",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "82",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\nresult = int((df['REPORTING_YEAR_TYPE'].astype(str).str.strip() == 'Financial Year').sum())",
+   "qid": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#1",
+   "pass1": true,
+   "result": 82,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total volume of positive exported water error adjustments in acre-feet across 2016 audits",
+   "sheet": "2016",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7819.85",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\nvals = pd.to_numeric(df['WS_EXPORTED_ERR_VOL_AF'], errors='coerce')\nresult = float(round(vals[vals > 0].sum(), 2))",
+   "qid": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#2",
+   "pass1": true,
+   "result": 7819.85,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among urban water suppliers that reported a validity score in the 2016 audit, what was the average data validity score, rounded to two decimal places?",
+   "sheet": "2016",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "60.72",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\nscores = pd.to_numeric(df['WATER_AUDIT_VALIDITY_SCORE'], errors='coerce')\nresult = round(float(scores.mean()), 2)",
+   "qid": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#3",
+   "pass1": true,
+   "result": 60.72,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average number of service connections per water supplier across all retail utilities reporting in the 2016 audit, rounded to the nearest integer?",
+   "sheet": "2016",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "22062",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\nconn = pd.to_numeric(df['SD_NUM_SERVICE_CONN'], errors='coerce')\nresult = int(round(float(conn.mean())))",
+   "qid": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#4",
+   "pass1": true,
+   "result": 22062,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "more 2016 audits submitted for calendar year or financial year?",
+   "sheet": "2016",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Calendar Year",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\ncounts = df['REPORTING_YEAR_TYPE'].value_counts()\nresult = 'Calendar Year' if counts.get('Calendar Year', 0) > counts.get('Financial Year', 0) else 'Financial Year'",
+   "qid": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#5",
+   "pass1": true,
+   "result": "Calendar Year",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did any urban water supplier report an infrastructure leakage index greater than 40 in the 2016 audit data?",
+   "sheet": "2016",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx', sheet_name='2016')\nili = pd.to_numeric(df['PI_INFRASTRUCT_LEAKAGE_INDEX'], errors='coerce')\nresult = 'yes' if (ili > 40).any() else 'no'",
+   "qid": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally",
+ "answers": [
+  {
+   "id": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#1",
+   "answer": "1213.46",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', skiprows=3)\ndf['Month'] = pd.to_datetime(df.iloc[:, 0])\ncol = [c for c in df.columns if 'USA' in str(c) and 'NSA' in str(c)][0]\ndf_1991 = df[df['Month'].dt.year == 1991]\nresult = float(df_1991[col].sum())"
+  },
+  {
+   "id": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#2",
+   "answer": "99.5275",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', skiprows=3)\ndf['Month'] = pd.to_datetime(df.iloc[:, 0])\ncol = [c for c in df.columns if 'Middle Atlantic' in str(c) and '(SA)' in str(c)][0]\ndf_1991 = df[df['Month'].dt.year == 1991]\nresult = float(df_1991[col].mean())"
+  },
+  {
+   "id": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#3",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', skiprows=3)\ndf['Month'] = pd.to_datetime(df.iloc[:, 0])\ncol = [c for c in df.columns if 'USA' in str(c) and 'NSA' in str(c)][0]\ndf_1991 = df[df['Month'].dt.year == 1991]\nresult = int((df_1991[col] > 101).sum())"
+  },
+  {
+   "id": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#4",
+   "answer": "1217.47",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', skiprows=3)\ndf['Month'] = pd.to_datetime(df.iloc[:, 0])\ncol = [c for c in df.columns if 'Mountain' in str(c) and 'NSA' in str(c)][0]\ndf_1991 = df[df['Month'].dt.year == 1991]\nresult = float(df_1991[col].sum())"
+  },
+  {
+   "id": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#5",
+   "answer": "2026-05",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', skiprows=3)\ndf['Month'] = pd.to_datetime(df.iloc[:, 0])\ncol = [c for c in df.columns if 'USA' in str(c) and 'NSA' in str(c)][0]\npeak_row = df.loc[df[col].idxmax()]\nresult = peak_row['Month'].strftime('%Y-%m')"
+  },
+  {
+   "id": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', skiprows=3)\ndf['Month'] = pd.to_datetime(df.iloc[:, 0])\nne_col = [c for c in df.columns if 'New England' in str(c) and 'NSA' in str(c)][0]\npac_col = [c for c in df.columns if 'Pacific' in str(c) and 'NSA' in str(c)][0]\nrow = df[(df['Month'].dt.year == 2026) & (df['Month'].dt.month == 9)].iloc[0]\nresult = 'yes' if row[ne_col] > row[pac_col] else 'no'"
+  }
+ ]
+}

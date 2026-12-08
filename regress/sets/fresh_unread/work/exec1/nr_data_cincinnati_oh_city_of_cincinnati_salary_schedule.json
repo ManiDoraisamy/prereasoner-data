@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule",
+ "file": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv",
+ "questions": [
+  {
+   "question": "number of executive pay plan positions",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "80",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = len(df[df['SALARY PLAN DESC'] == 'Executives'])",
+   "qid": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#1",
+   "pass1": true,
+   "result": 80,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total maximum annual salary for all positions with a maximum annual pay exceeding $250,000?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "889558.37",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = round(float(df[df['MAX_ANNUAL'] > 250000]['MAX_ANNUAL'].sum()), 2)",
+   "qid": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#2",
+   "pass1": true,
+   "result": 889558.37,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average max annual salary for positions exceeding 255k",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "319546.03",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = round(float(df[df['MAX_ANNUAL'] > 255000]['MAX_ANNUAL'].mean()), 2)",
+   "qid": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#3",
+   "pass1": true,
+   "result": 319546.03,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the combined maximum annual salary for all positions that have a maximum annual pay of $10,000 or less?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "47348.15",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = round(float(df[df['MAX_ANNUAL'] <= 10000]['MAX_ANNUAL'].sum()), 2)",
+   "qid": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#4",
+   "pass1": true,
+   "result": 47348.15,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which job position has the highest maximum annual salary in the city's salary schedule?",
+   "sheet": "",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "City Manager",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = df.loc[df['MAX_ANNUAL'].idxmax(), 'DESCRIPTION']",
+   "qid": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#5",
+   "pass1": true,
+   "result": "City Manager",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 positions by max annual salary",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"City Manager\", \"Medical Director\", \"Director of Water and Sewers\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv')\nresult = df.nlargest(3, 'MAX_ANNUAL')['DESCRIPTION'].tolist()",
+   "qid": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule#6",
+   "pass1": true,
+   "result": [
+    "City Manager",
+    "Medical Director",
+    "Director of Water and Sewers"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

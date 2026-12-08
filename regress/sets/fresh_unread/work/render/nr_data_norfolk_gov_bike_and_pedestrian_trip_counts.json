@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 25020,
+   "cols": 7,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 11704
+}

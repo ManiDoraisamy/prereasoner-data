@@ -1,0 +1,13 @@
+{
+ "file": "nr_datacatalog_cookco_procurement_bid_tabulations.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 5689,
+   "cols": 13,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 22625
+}

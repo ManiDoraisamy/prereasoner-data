@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1996,
+   "cols": 4,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 5623
+}

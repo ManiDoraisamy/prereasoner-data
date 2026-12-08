@@ -1,0 +1,18 @@
+{
+ "file": "nr_sos_wa_gov_voter_participation_data.xlsx",
+ "sheets": [
+  {
+   "name": "README",
+   "rows": 5,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Table",
+   "rows": 10641,
+   "cols": 27,
+   "shown_whole": false
+  }
+ ],
+ "chars": 25249
+}

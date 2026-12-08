@@ -1,0 +1,40 @@
+{
+ "id": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by",
+ "answers": [
+  {
+   "id": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#9",
+   "answer": "13730",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx',\n    sheet_name='Table F-2.',\n    header=None,\n)\nfl_rows = df[df[0].astype(str).str.startswith('FL,')]\nresult = int(fl_rows[14].astype(int).sum())"
+  },
+  {
+   "id": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#10",
+   "answer": "862",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx',\n    sheet_name='Table F-2.',\n    header=None,\n)\nca_rows = df[df[0].astype(str).str.startswith('CA,')]\nresult = int(ca_rows[3].astype(int).sum())"
+  },
+  {
+   "id": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#11",
+   "answer": "NY,E",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx',\n    sheet_name='Table F-2.',\n    header=None,\n)\nny_e = int(df[df[0] == 'NY,E'][6].values[0])\nny_s = int(df[df[0] == 'NY,S'][6].values[0])\nresult = 'NY,E' if ny_e > ny_s else 'NY,S'"
+  },
+  {
+   "id": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#12",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx',\n    sheet_name='Table F-2. (9, 12, 15)',\n    header=None,\n)\ncircuits = {'Total', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th'}\ndata_rows = df.iloc[5:110]\ndistricts = data_rows[~data_rows[0].isin(circuits)]\nresult = 'yes' if (pd.to_numeric(districts[2], errors='coerce') > 1).any() else 'no'"
+  },
+  {
+   "id": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#1",
+   "answer": "1248.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\n\n# Locate start of 1st circuit and 2nd circuit\nidx_1st = df[df[0].astype(str).str.strip() == '1st'].index[0]\nidx_2nd = df[df[0].astype(str).str.strip() == '2nd'].index[0]\n\n# Districts between 1st and 2nd\n# Column 4 (E) is Total Chapter 13\ndistricts_ch13 = pd.to_numeric(df.iloc[idx_1st + 1:idx_2nd, 4], errors='coerce')\nresult = float(districts_ch13.mean())"
+  },
+  {
+   "id": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#3",
+   "answer": "23268",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\n\n# Locate 10th circuit row\nidx_10th = df[df[0].astype(str).str.strip() == '10th'].index[0]\n\n# Nonbusiness Chapter 7 is column M (index 12)\nresult = int(df.iloc[idx_10th, 12])"
+  },
+  {
+   "id": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#6",
+   "answer": "[\"TX,N\", \"TX,S\", \"TX,W\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\n\n# Locate 5th and 6th circuits\nidx_5th = df[df[0].astype(str).str.strip() == '5th'].index[0]\nidx_6th = df[df[0].astype(str).str.strip() == '6th'].index[0]\n\nfifth_districts = df.iloc[idx_5th + 1:idx_6th, [0, 1]].copy()\nfifth_districts.columns = ['District', 'Total']\nfifth_districts['Total'] = pd.to_numeric(fifth_districts['Total'], errors='coerce')\n\ntop3 = fifth_districts.sort_values(by='Total', ascending=False).head(3)\nresult = top3['District'].str.strip().tolist()"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1526,
+   "cols": 18,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 25464
+}

@@ -1,0 +1,495 @@
+FILE nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx (Excel workbook) with 4 sheet(s): ["General Fund", "Other General Fund Group", "Non-General Funds", "Forfeited Asset Funds"]
+
+### Sheet "General Fund": 98 rows x 6 columns (Excel rows 1..98, columns A..F)
+merged cells: B2:F2, B1:F1
+(whole sheet shown; Excel row numbers)
+r1: B=Harris County, Texas
+r2: B=Fiscal Year 2027 Adopted Budget - General Fund
+r3: (blank)
+r4: B=Dept. # | C=Department Name | D=FY2026 Adopted | E=FY2026 Actuals | F=FY2027 Adopted
+r5: B=91 | C=Appraisal District | D=21010000 | E=20284228 | F=22010000
+r6: B=100 | C=Harris County Judge's Office | D=11808736 | E=12562758.05 | F=12309324
+r7: B=101 | C=Commissioner Precinct 1 | D=45361205 | E=46192902.54 | F=47700193
+r8: B=102 | C=Commissioner Precinct 2 | D=45361205 | E=47020687.87 | F=47700193
+r9: B=103 | C=Commissioner Precinct 3 | D=45361205 | E=38435391.24 | F=47700193
+r10: B=104 | C=Commissioner Precinct 4 | D=45361205 | E=46006700.07 | F=47700193
+r11: B=200 | C=Office of County Administration | D=12825009 | E=10737067.24 | F=12535544
+r12: B=201 | C=Management & Budget | D=10467842 | E=9520199.82 | F=10314733
+r13: B=202 | C=General Administrative | D=193881962 | E=171476888.8 | F=221281484
+r14: B=204 | C=Intergovernmental & Global Affairs | D=3334146 | E=3111315.02 | F=3621141
+r15: B=205 | C=Economic Equity & Opportunity | D=7177050 | E=9364139.42 | F=12656278
+r16: B=208 | C=Engineering | D=78800251 | E=66824385.31 | F=84019453
+r17: B=212 | C=Human Resources & Talent | D=7700410 | E=7167620.45 | F=9476292
+r18: B=213 | C=Fire Marshal | D=13358086 | E=16694670.19 | F=16196228
+r19: B=270 | C=Institute of Forensic Sciences | D=47126655 | E=46141573.3 | F=47970026
+r20: B=272 | C=Pollution Control | D=9981380 | E=8989105.56 | F=12168589
+r21: B=275 | C=Public Health Services | D=59601461 | E=66977093.07 | F=76684444
+r22: B=283 | C=Veterans Services | D=1820859 | E=1970543.82 | F=2471316
+r23: B=285 | C=Library | D=43981134 | E=44003538.21 | F=49260284
+r24: B=286 | C=Domestic Relations | D=8507595 | E=8762736.9 | F=9381907
+r25: B=289 | C=Housing and Community Development | D=20987084 | E=20898596.71 | F=26756216
+r26: B=292 | C=Universal Services | D=92213017 | E=89909727.99 | F=99551707
+r27: B=293 | C=Universal Services Repair & Replacement | D=17200000 | E=21514973.87 | F=21200000
+r28: B=296 | C=The Harris Center for Mental Health | D=24067171 | E=24067171 | F=25467171
+r29: B=298 | C=Countywide Utilities | D=31794763 | E=24922477.69 | F=34912239
+r30: B=301 | C=Constable, Pct 1 | D=59629016 | E=71945494.29 | F=74554511
+r31: B=302 | C=Constable, Pct 2 | D=14784702 | E=17115440.87 | F=19169528
+r32: B=303 | C=Constable, Pct 3 | D=26510985 | E=32787473.78 | F=35010366
+r33: B=304 | C=Constable, Pct 4 | D=83231067 | E=103008325.2 | F=111365633
+r34: B=305 | C=Constable, Pct 5 | D=60010856 | E=68188529.72 | F=74188666
+r35: B=306 | C=Constable, Pct 6 | D=14777241 | E=15885244.53 | F=18891940
+r36: B=307 | C=Constable, Pct 7 | D=19374557 | E=19702178.51 | F=21864204
+r37: B=308 | C=Constable, Pct 8 | D=12373803 | E=13202064.9 | F=14935305
+r38: B=311 | C=Justice of the Peace, 1-1 | D=2592613 | E=1755855.72 | F=2908126
+r39: B=312 | C=Justice of the Peace, 1-2 | D=2681475 | E=1198128.89 | F=2865899
+r40: B=321 | C=Justice of the Peace, 2-1 | D=1146073 | E=249467.24 | F=1266352
+r41: B=322 | C=Justice of the Peace, 2-2 | D=1077548 | E=276562.82 | F=1319245
+r42: B=331 | C=Justice of the Peace, 3-1 | D=1998738 | E=1014841 | F=2246268
+r43: B=332 | C=Justice of the Peace, 3-2 | D=1326663 | E=377059.21 | F=1423138
+r44: B=341 | C=Justice of the Peace, 4-1 | D=3597515 | E=2375466.49 | F=3811625
+r45: B=342 | C=Justice of the Peace, 4-2 | D=1738068 | E=596230.73 | F=1825987
+r46: B=351 | C=Justice of the Peace, 5-1 | D=2673335 | E=1527957.25 | F=3094850
+r47: B=352 | C=Justice of the Peace, 5-2 | D=3556081 | E=2531082.5 | F=3867423
+r48: B=361 | C=Justice of the Peace, 6-1 | D=944836 | E=190256.8 | F=1018432
+r49: B=362 | C=Justice of the Peace, 6-2 | D=861451 | E=142103.13 | F=944309
+r50: B=371 | C=Justice of the Peace, 7-1 | D=1298152 | E=303329.7 | F=1422733
+r51: B=372 | C=Justice of the Peace, 7-2 | D=1129587 | E=246792.4 | F=1298497
+r52: B=381 | C=Justice of the Peace, 8-1 | D=1361623 | E=464223.98 | F=1530415
+r53: B=382 | C=Justice of the Peace, 8-2 | D=867232 | E=148259.95 | F=899732
+r54: B=510 | C=County Attorney | D=39676955 | E=41333238.85 | F=43055676
+r55: B=515 | C=County Clerk | D=43111039 | E=44019769.18 | F=48265274
+r56: B=516 | C=Elections Operations | D=34342236 | E=31484133.31 | F=24775474
+r57: B=517 | C=County Treasurer | D=1836768 | E=1543102.36 | F=2077983
+r58: B=530 | C=Tax Assessor-Collector | D=49439356 | E=51044014.9 | F=57995473
+r59: B=540 | C=Sheriff - Patrol & Administration | D=353965233 | E=357404262 | F=397965813
+r60: B=541 | C=Sheriff - Detention | D=324311202 | E=342592636.8 | F=353095959
+r61: B=542 | C=Sheriff - Medical | D=30068632 | E=16645913.81 | F=30968632
+r62: B=545 | C=District Attorney | D=141148855 | E=141770538.5 | F=155129983
+r63: B=550 | C=District Clerk | D=50897490 | E=56978816.75 | F=64219183
+r64: B=560 | C=Public Defender | D=69191863 | E=57659188.59 | F=86514636
+r65: B=601 | C=Community Supervision | D=4828874 | E=5114503.57 | F=4850312
+r66: B=605 | C=Pretrial Services | D=28961256 | E=27951321.11 | F=34115778
+r67: B=610 | C=County Auditor | D=30328978 | E=29593526.81 | F=31057939
+r68: B=615 | C=Purchasing Agent | D=16401710 | E=16185974.13 | F=20481251
+r69: B=700 | C=District Courts | D=40146476 | E=40907909.38 | F=45459063
+r70: B=701 | C=District Court Appointed Att Fees | D=87500000 | E=109612319.4 | F=72500000
+r71: B=821 | C=Texas A&M Agrilife | D=1189785 | E=1003027.01 | F=1308545
+r72: B=840 | C=Juvenile Probation | D=100888865 | E=96088460.07 | F=106602926
+r73: B=845 | C=Sheriff's Civil Service | D=323184 | E=324008.56 | F=362523
+r74: B=880 | C=Harris County Resources for Children and Adults | D=32359206 | E=33729577.05 | F=36722292
+r75: B=885 | C=Children's Assessment Center | D=13324693 | E=13356266.98 | F=14893474
+r76: B=930 | C=1st Court of Appeals | D=38881 | E=27901.58 | F=38881
+r77: B=931 | C=14th Court of Appeals | D=38881 | E=26109.49 | F=38881
+r78: B=940 | C=County Courts | D=23777794 | E=23706264.77 | F=27719640
+r79: B=941 | C=County Court Appointed Att Fees | D=15600000 | E=22258137.54 | F=13889982
+r80: B=945 | C=Office of Managed Assigned Counsel | D=3390094 | E=3513531.1 | F=4097603
+r81: B=991 | C=Probate Court No. 1 | D=2065217 | E=1958975.74 | F=2132389
+r82: B=992 | C=Probate Court No. 2 | D=1835715 | E=1828689.1 | F=1915601
+r83: B=993 | C=Probate Court No. 3 | D=5990940 | E=5739315.52 | F=6411105
+r84: B=994 | C=Probate Court No. 4 | D=2036380 | E=1939907.6 | F=2102626
+r85: B=995 | C=Probate Court No. 5 | D=1776118 | E=1727745.42 | F=1866771
+r86: C=Subtotal | D=2769425324 | E=2797857949 | F=3095400000
+r87: B=202 | C=Working Capital | D=345051887 | F=255976287
+r88: C=Total | D=3114477211 | E=2797857949 | F=3351376287
+r89: (blank)
+r90: (blank)
+r91: B=Commissioners Court Allocation Details
+r92: B=Dept # | C=Department Name | D=75% of Estimated Ending Balance | E=FY27\nNew Budget | F=FY27\nTotal Adopted
+r93: B=100 | C=County Judge | D=1123433 | E=12309324 | F=13432757
+r94: B=101 | C=Commissioner, Pct 1 | D=33666981 | E=47700193 | F=81367174
+r95: B=102 | C=Commissioner, Pct 2 | D=23413000 | E=47700193 | F=71113193
+r96: B=103 | C=Commissioner, Pct 3 | D=19152197 | E=47700193 | F=66852390
+r97: B=104 | C=Commissioner, Pct 4 | D=16067617 | E=47700193 | F=63767810
+r98: C=Total | D=93423228 | E=203110096 | F=296533324
+
+### Sheet "Other General Fund Group": 14 rows x 6 columns (Excel rows 1..14, columns A..F)
+merged cells: B15:C15
+(whole sheet shown; Excel row numbers)
+r1: B=Harris County, Texas
+r2: B=Fiscal Year 2027 Adopted Budget - Other General Fund Group Funds
+r3: (blank)
+r4: B=Fund | C=Other General Fund Group Funds | D=FY2026 Adopted | E=FY2026 Actuals | F=FY2027 Adopted
+r5: B=1015 | C=Integrated Justice Info System Fund | D=2192000 | E=2173593.06 | F=2366808
+r6: B=1020 | C=Public Improvement Contingency Fund | D=205918877 | E=11643215.9 | F=208319482
+r7: B=1030 | C=COVID Response and Recovery Fund | D=171592 | E=395 | F=202533
+r8: B=1035 | C=Facility Fund | D=20164031 | E=34033510.56 | F=20611785
+r9: B=1040 | C=Flex Fund | D=79253998 | E=32360299.28 | F=48922003
+r10: B=1045 | C=Energy Efficiency Fund | D=1394747 | E=712517.96 | F=1650507
+r11: B=1047 | C=IT Consulting Services Fund | D=0 | E=0 | F=31377
+r12: B=1070 | C=Mobility Fund | D=780375907 | E=308247561 | F=698737708
+r13: B=1080 | C=Infrastructure Fund | D=96760617 | E=34651207.58 | F=55403348
+r14: B=Total | D=1186231769 | E=423822300.4 | F=1036245551
+
+### Sheet "Non-General Funds": 319 rows x 6 columns (Excel rows 1..319, columns A..F)
+merged cells: B2:F2, B1:F1, B3:F3
+(whole sheet shown; Excel row numbers)
+r1: B=Harris County, Texas
+r2: B=Fiscal Year 2027
+r3: B=Various Fund Level Appropriations
+r4: (blank)
+r5: (blank)
+r6: B=Fund | C=Harris County Debt Service Funds | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r7: B=4110 | C=Road Refunding 2015A Debt Service | D=41675795 | E=38711486.65 | F=0
+r8: B=4111 | C=Road Refunding 2017 Debt Service | D=8406075 | E=4411948.25 | F=8232937
+r9: B=4113 | C=Road Refunding 2021 Debt Service | D=7580822 | E=4049097.12 | F=7567609
+r10: B=4114 | C=Road Refunding 2022A Debt Service | D=19267531 | E=10205268 | F=22455771
+r11: B=4115 | C=Road Refunding 2023A Debt Service | D=5592321 | E=5371426.83 | F=7073189
+r12: B=4116 | C=Road Refunding 2024A Debt Service | D=23427177 | E=22438639.68 | F=23486182
+r13: B=4117 | C=Road Refunding Series 2025A DS | D=46280840 | E=42966074.86 | F=45779671
+r14: B=4118 | C=Road Refunding Series 2026A DS | D=0 | E=109836083.7 | F=7078602
+r15: B=4374 | C=HC COI ROAD REF 2024A | D=6588 | E=0 | F=7203
+r16: B=4375 | C=Road Refunding Series 2025A COI | D=534672 | E=506084.35 | F=33935
+r17: B=4376 | C=HC COI ROAD REF 2026A | D=0 | E=0 | F=312538
+r18: B=4603 | C=HC/FC Agreement 2014A | D=1320624 | E=1715846.83 | F=0
+r19: B=4605 | C=HC/FC Agreement 2015B Refunding | D=79808 | E=242640.08 | F=0
+r20: B=4606 | C=HC/FC Agreement 2017A | D=15335993 | E=14919295.51 | F=16135185
+r21: B=4608 | C=HC/FC Agreement 2019A D1 | D=0 | E=0 | F=0
+r22: B=4609 | C=HC/FC Agreement Refunding Series 2025A | D=3283446 | E=3271542.38 | F=20847246
+r23: B=4701 | C=Commercial Paper Series A-1 - Technology | D=78939237 | E=76000715.51 | F=82364460
+r24: B=4702 | C=Commercial Paper Series B - Parks | D=1010996 | E=14875483.18 | F=543345
+r25: B=4703 | C=Commercial Paper Series C DS | D=3980338 | E=106668804.2 | F=4145739
+r26: B=4704 | C=Commercial Paper Series D/2002 - PIB | D=2744221 | E=114661023.7 | F=3159254
+r27: B=4706 | C=Commercial Paper Series D2 | D=4507241 | E=99565039.12 | F=3514103
+r28: B=4707 | C=Commercial Paper Series D3 | D=2316559 | E=36178146.88 | F=2343313
+r29: B=4708 | C=DS Commercial Paper J1 2020 | D=623729 | E=10617642.31 | F=584803
+r30: B=4709 | C=Commercial Paper Series C-2 DS | D=960768 | E=6156780.43 | F=750836
+r31: B=4812 | C=HC Tax PIB Ref Series 2015A Debt Service | D=9489170 | E=7258690.44 | F=0
+r32: B=4813 | C=HC Tax PIB Ref Series 2015B Debt Service | D=5478585 | E=5340180.19 | F=0
+r33: B=4814 | C=PIB Refunding 2017A Debt Service | D=23175200 | E=13341194.74 | F=20742225
+r34: B=4815 | C=PIB Refunding Series 2019 | D=3630388 | E=1779564.53 | F=3768371
+r35: B=4817 | C=HC PIB REF SER 2020A DS | D=43829381 | E=22290865.07 | F=44490809
+r36: B=4818 | C=HC PIB REF SER 2021 DS | D=3616497 | E=2083299.7 | F=3565209
+r37: B=4819 | C=HC PIB REF SER 2021A DS | D=11285180 | E=6488635.84 | F=11355097
+r38: B=4820 | C=HC PIB REF SER 2022A DS | D=32142312 | E=3820031.39 | F=31330478
+r39: B=4821 | C=HC PIB REF SER 2023A DS | D=9017504 | E=8697547.27 | F=9098359
+r40: B=4822 | C=HC PIB TAX&REV CO SER 2024 DS | D=28239961 | E=27286088.13 | F=28453393
+r41: B=4823 | C=HC PIB REF SER 2024A DS | D=5223872 | E=5063591.27 | F=7045097
+r42: B=4824 | C=PIB Refunding Series 2025A DS | D=15158191 | E=14604933.38 | F=25073815
+r43: B=4825 | C=HC PIB REF SER 2026A DS | D=0 | E=239154755.8 | F=14821936
+r44: B=4826 | C=HC PI TAX&REV CO SER 2026A DS | D=0 | E=160945873.5 | F=10380684
+r45: B=4827 | C=HC PI TAX&REV CO SER 2026B DS | D=0 | E=160930269.9 | F=10311112
+r46: B=4855 | C=HC PIB TAX&REV CO SER 2024 COI | D=10675 | E=0 | F=11681
+r47: B=4856 | C=HC PIB REF SER 2024A COI | D=4571 | E=0 | F=4323
+r48: B=4857 | C=PIB Refunding Series 2025A COI | D=580826 | E=549487.69 | F=36454
+r49: B=4858 | C=HC PIB REF SER 2026A COI | D=0 | E=0 | F=506883
+r50: B=4859 | C=HC PI TAX&REV CO SER 2026A COI | D=0 | E=0 | F=354946
+r51: B=4860 | C=HC PI TAX&REV CO SER 2026B COI | D=0 | E=0 | F=349763
+r52: B=4905 | C=HC HOT REV REF SER 2022A DS | D=19789759 | E=19416000 | F=20904234
+r53: B=4907 | C=HC HOT TAX  SUBORD REV 22 DS | D=4177144 | E=3849000 | F=5981420
+r54: B=4908 | C=HC HOT TAX  SUBORD REV 22 COI | D=0 | E=0 | F=0
+r55: B=4909 | C=HOT Revenue Taxable Series 2024 DS | D=1892692 | E=1860356.62 | F=2704785
+r56: B=4910 | C=HOT Revenue Taxable Series 2024 COI | D=7851 | E=7261.36 | F=0
+r57: B=4921 | C=Revenue Refunding Bonds, Series 2002 | D=415024 | E=0 | F=551535
+r58: B=Total | D=485039564 | E=1428136696 | F=508258530
+r59: (blank)
+r60: (blank)
+r61: B=Fund | C=HCTRA Debt Service Funds | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r62: B=5348 | C=Toll Road Rev Ref 1st Lien Series 2024A COI | D=119 | E=0 | F=10392
+r63: B=5349 | C=Toll Road Rev Ref 1st Lien Series 2025A COI | D=0 | E=797587.43 | F=14333
+r64: B=5731 | C=2004 A Debt Service Reserve | D=2100 | E=2012.71 | F=0
+r65: B=5732 | C=2005 A Debt Service Reserve | D=616231 | E=477652.05 | F=121
+r66: B=5733 | C=2006 A Debt Service Reserve | D=383358 | E=289092.04 | F=74
+r67: B=5734 | C=2008 B Sr Lien Revenue Debt Service | D=448481 | E=415919.07 | F=100
+r68: B=5735 | C=2009 A Sr. Lien Reserve | D=28236116 | E=17437255.42 | F=10538286
+r69: B=5736 | C=2009 C Sr Lien Reserve | D=26051823 | E=0 | F=26489606
+r70: B=5737 | C=2018 A Sr Lien Reserve | D=29869846 | E=0 | F=30442490
+r71: B=5738 | C=2021 Sr Lien Reserve | D=46819906 | E=0 | F=48751171
+r72: B=5740 | C=Toll Road Rev Ref 1st Lien Series 2025A RSV | D=0 | E=0 | F=985157
+r73: B=5749 | C=2022 Commercial Paper Series K | D=115475200 | E=46072413.68 | F=314392
+r74: B=5759 | C=2023 Commercial Paper Series K2 | D=92552477 | E=11917970.93 | F=123384
+r75: B=5811 | C=2015 B Sr Lien Revenue Debt Service | D=34837355 | E=948986.26 | F=19092540
+r76: B=5812 | C=2016 A Sr Lien Revenue Debt Service | D=77943461 | E=14318728.86 | F=66171874
+r77: B=5813 | C=2018 A Sr Lien Revenue Debt Service | D=45313834 | E=17367524.5 | F=55250106
+r78: B=5816 | C=2019 A Sr Lien Reserve | D=3631899 | E=2272960 | F=3631437
+r79: B=5820 | C=Toll Road Revenue Series 2021 | D=44549403 | E=10289129.26 | F=42745408
+r80: B=5821 | C=Toll Road Revenue Series 2022A | D=56453645 | E=4453854.07 | F=57569064
+r81: B=5822 | C=Toll Road Revenue Series 2023A | D=21414766 | E=3603392.53 | F=27816177
+r82: B=5823 | C=Toll Road Revenue Series 2024A | D=90143731 | E=40044451.27 | F=98924379
+r83: B=5824 | C=Toll Road Revenue Series 2025A | D=0 | E=271359483.3 | F=33662763
+r84: B=5852 | C=HCTRA - 2007C Tax Road Debt Service | D=32776374 | E=4518500.38 | F=31856093
+r85: B=Total | D=747520125 | E=446586913.8 | F=554389347
+r86: (blank)
+r87: (blank)
+r88: B=Fund | C=Harris County Capital Project Funds | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r89: B=3001 | C=METRO Street Improvement Project | D=1433785 | E=0 | F=1497668
+r90: B=3002 | C=METRO Designated Projects | D=191081566 | E=39915792.48 | F=169935968
+r91: B=3021 | C=Road Capital Projects | D=128035027 | E=54594669.13 | F=97363529
+r92: B=3103 | C=Roads Refunding 2006 B Construction | D=181729 | E=-90860.53 | F=64813
+r93: B=3109 | C=Commercial Paper Series C Roads & Bridge | D=345994325 | E=84766085.08 | F=352571880
+r94: B=3129 | C=Commercial Paper Capital Project Series C-2 | D=198792669 | E=12238473.28 | F=195193137
+r95: B=3201 | C=Building/Park/Library Capital Projects | D=7316269 | E=7513195.87 | F=16337482
+r96: B=3226 | C=HOT Tax SUB Revenue 22 Construction | D=4754291 | E=2835884.97 | F=1196257
+r97: B=3227 | C=PIB CO Series 2024 Construction | D=428502950 | E=80337160.95 | F=375386342
+r98: B=3228 | C=HOT Tax Revenue Construction Series 2024 | D=0 | E=13458371.63 | F=6157156
+r99: B=3229 | C=Commercial Paper Series A -1 | D=53157472 | E=45745994.3 | F=65152251
+r100: B=3230 | C=PI Tax & Rev CO Series 2026A Construction | D=0 | E=0 | F=160000000
+r101: B=3231 | C=PI Tax & Rev CO Series 2026B Construction | D=0 | E=0 | F=160000000
+r102: B=3239 | C=Commercial Paper Series B | D=45824057 | E=20550415.41 | F=39365125
+r103: B=3249 | C=PIB Commercial Paper Series D 2002 | D=191356539 | E=78356886.27 | F=214666581
+r104: B=3259 | C=Commercial Paper Series D-2 2018 | D=296921691 | E=61094492.11 | F=330506516
+r105: B=3269 | C=Commercial Paper Series D-3 2018 | D=197631546 | E=50828456.21 | F=198493180
+r106: B=3279 | C=Commercial Paper Series J1 2020 | D=51446691 | E=11348406.94 | F=51165711
+r107: B=Total | D=2142430607 | E=563493424.1 | F=2435053596
+r108: (blank)
+r109: (blank)
+r110: B=Fund | C=Harris County Special Revenue Funds | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r111: B=2091 | C=Forfeited Assets - Commissioners Court | D=512571 | E=42402.25 | F=473027
+r112: B=2101 | C=Hotel Occupancy Tax Revenue | D=140531338 | E=75389754.51 | F=114395511
+r113: B=2102 | C=Public Art Fund | D=1548088 | E=137549.95 | F=1245900
+r114: B=2103 | C=Advertise and Tourism HOT fund | D=0 | E=324507.36 | F=30948417
+r115: B=2106 | C=District Court Records Archive | D=27089 | E=0 | F=41988
+r116: B=2116 | C=DSRIP (Delivery Sys Reform Incent Pmt) Prog.-PHS | D=41372 | E=60521.35 | F=0
+r117: B=2117 | C=Charity Care Fund | D=33072053 | E=16338156.13 | F=29001370
+r118: B=2121 | C=Deed Restriction Enforcement | D=27577 | E=0 | F=28741
+r119: B=2126 | C=Concession Fee Commissioner Precinct 1 | D=3064242 | E=263551.39 | F=3391804
+r120: B=2127 | C=Concession Fee Commissioner Precinct 2 | D=278121 | E=37853.64 | F=264973
+r121: B=2128 | C=Concession Fee Commissioner Precinct 3 | D=4421106 | E=3632671.27 | F=1365575
+r122: B=2129 | C=Concession Fee Commissioner Precinct 4 | D=3251682 | E=776294.05 | F=2869151
+r123: B=2136 | C=Hay Center Youth Program | D=266396 | E=96236.31 | F=230547
+r124: B=2141 | C=Prep For Adult Living (PAL) | D=175686 | E=13245.81 | F=301761
+r125: B=2146 | C=Child Support Enforcement | D=342935 | E=0 | F=362028
+r126: B=2151 | C=Family Protection | D=242671 | E=253.53 | F=255284
+r127: B=2161 | C=Probate Court Support | D=2090952 | E=491423.68 | F=2827608
+r128: B=2162 | C=Probate Administrator | D=239479 | E=203514.96 | F=209388
+r129: B=2166 | C=Appellate Judicial System | D=704467 | E=925852.92 | F=1047828
+r130: B=2181 | C=Courthouse Security Justice Court | D=3172380 | E=0 | F=3543983
+r131: B=2186 | C=County Clerk Records Management | D=13527785 | E=4058384.95 | F=16247972
+r132: B=2187 | C=District Clerk Records Management | D=4456518 | E=3412524.01 | F=4893005
+r133: B=2188 | C=General Admin Records Management | D=134511 | E=16009.1 | F=109288
+r134: B=2190 | C=County Clerk Records Archive | D=22150350 | E=2033428.48 | F=27768921
+r135: B=2192 | C=District Clerk Court Technology | D=35244 | E=10373.2 | F=39953
+r136: B=2193 | C=County-Wide Records Mgt-Criminal Courts | D=80101 | E=0 | F=100483
+r137: B=2194 | C=County Clerk Records Mgt - SB41 | D=1418367 | E=709710.1 | F=1637794
+r138: B=2201 | C=Donation Fund | D=2246522 | E=485918.04 | F=1925471
+r139: B=2202 | C=Juror Donation Programs | D=137570 | E=810.68 | F=178961
+r140: B=2203 | C=Library Donation | D=2331033 | E=274576.46 | F=2169203
+r141: B=2210 | C=Court Facility Fee Fund | D=10254068 | E=0 | F=13354174
+r142: B=2211 | C=County Clerk of the Court Fund | D=4518203 | E=2401790.35 | F=5019231
+r143: B=2212 | C=District Clerk of the Court Fund | D=8180301 | E=5294347.32 | F=8099545
+r144: B=2213 | C=Language Access Fund | D=868389 | E=483132.17 | F=1574342
+r145: B=2214 | C=Judicial Education & Support Fund | D=130814 | E=62872.26 | F=98502
+r146: B=2215 | C=Justice Court Support Fund | D=19282151 | E=18376116.39 | F=8355028
+r147: B=2216 | C=Justice Court Technology | D=1454966 | E=1102629.88 | F=900327
+r148: B=2221 | C=Child Abuse Prevention | D=213280 | E=14643.11 | F=217434
+r149: B=2226 | C=Bail Bond Board | D=128701 | E=6156.98 | F=133509
+r150: B=2236 | C=Local Youth Diversion Fund | D=3316386 | E=1266800.45 | F=3154824
+r151: B=2237 | C=Local Youth Diversion Administration Fee | D=4310 | E=0 | F=21775
+r152: B=2246 | C=Specialty Court Program | D=1714325 | E=534201.1 | F=1281440
+r153: B=2251 | C=County and District Technology | D=425254 | E=36945.44 | F=427167
+r154: B=2261 | C=DA Divert Program | D=5693729 | E=1339370.71 | F=4673990
+r155: B=2266 | C=Gulf of Mexico Energy Security Act/GOMESA | D=23313464 | E=0 | F=29655971
+r156: B=2271 | C=Veterinary Public Health | D=1709227 | E=1388647.05 | F=1177068
+r157: B=2272 | C=VPH Donations Fund | D=47606 | E=14034.52 | F=55316
+r158: B=2296 | C=SEP Environmental Enforcement Con 1 | D=90489 | E=37688.88 | F=66916
+r159: B=2301 | C=Community Development Financial Sureties | D=4408472 | E=237328.96 | F=4619687
+r160: B=2311 | C=Criminal Courts Audio-Visual Equipment | D=73906 | E=0 | F=77697
+r161: B=2316 | C=Medicaid Admin Claim Reimburse | D=2334390 | E=1145954.72 | F=1978484
+r162: B=2321 | C=Dispute Resolution | D=6793084 | E=1480831.6 | F=8613274
+r163: B=2326 | C=Fire Code Fee | D=31916713 | E=13673747.1 | F=43632960
+r164: B=2327 | C=Boarding Home Fines & Fees | D=289895 | E=637.43 | F=387502
+r165: B=2328 | C=LEOSE Law Enforcement Fire Marshal | D=19732 | E=16746.84 | F=8295
+r166: B=2329 | C=LEOSE Law Enforcement District Attorney | D=4239 | E=400 | F=16761
+r167: B=2330 | C=LEOSE Law Enforcement County Attorney’s Office | D=1665 | E=0 | F=1758
+r168: B=2331 | C=LEOSE Law Enforcement Sheriff's Office | D=497354 | E=469608.33 | F=668345
+r169: B=2332 | C=LEOSE Law Enforcement Constable Precinct 1 | D=40905 | E=62895.41 | F=26665
+r170: B=2333 | C=LEOSE Law Enforcement Constable Precinct 2 | D=39820 | E=1680.72 | F=56285
+r171: B=2334 | C=LEOSE Law Enforcement Constable Precinct 3 | D=4895 | E=23968.52 | F=4788
+r172: B=2335 | C=LEOSE Law Enforcement Constable Precinct 4 | D=84482 | E=67763.99 | F=106072
+r173: B=2337 | C=LEOSE Law Enforcement Constable Precinct 5 | D=139342 | E=31332.28 | F=170988
+r174: B=2338 | C=LEOSE Law Enforcement Constable Precinct 6 | D=39083 | E=9264.7 | F=47726
+r175: B=2339 | C=LEOSE Law Enforcement Constable Precinct 7 | D=20567 | E=7256.75 | F=15212
+r176: B=2340 | C=LEOSE Law Enforcement Constable Precinct 8 | D=15067 | E=24261.24 | F=7936
+r177: B=2336 | C=Juvenile Probation Fee | D=689700 | E=0 | F=717628
+r178: B=2341 | C=Food Permit Fees | D=7706311 | E=5755756.86 | F=6750557
+r179: B=2346 | C=Court Reporter Service | D=8430570 | E=2960317.04 | F=9107537
+r180: B=2352 | C=Unclaimed Juvenile Restitution Fund | D=0 | E=0 | F=193431
+r181: B=2356 | C=Supplemental Guardianship | D=1931086 | E=334984.87 | F=2158170
+r182: B=2361 | C=Courthouse Security Fee | D=2802011 | E=2799981.69 | F=2985112
+r183: B=2376 | C=FPM Property Maintenance | D=80505 | E=0 | F=84586
+r184: B=2381 | C=IFS Training | D=2057 | E=0 | F=8729
+r185: B=2386 | C=County Law Library | D=10451500 | E=3063698.63 | F=12210489
+r186: B=2391 | C=Environmental Restitution | D=6334524 | E=0 | F=6673134
+r187: B=2402 | C=TIRZ Affordable Housing - Interest Bearing | D=4855729 | E=19450 | F=5545086
+r188: B=2411 | C=Pool Permit Fees | D=958757 | E=254707.42 | F=1176851
+r189: B=2416 | C=OPIOID Settlement | D=4690979 | E=0 | F=5511278
+r190: B=2417 | C=Child Safety Fee Fund | D=4558524 | E=4508524 | F=2489894
+r191: B=2418 | C=MVC Vector Diagnostic Services Fund | D=0 | E=0 | F=121700
+r192: B=2419 | C=Auto Inventory Tax P&I | D=0 | E=0 | F=1542943
+r193: B=2420 | C=County Jury Fund SB346 | D=2453358 | E=1581450.78 | F=2400752
+r194: B=2421 | C=Time Payment Fund SB346 | D=787804 | E=0 | F=935833
+r195: B=2430 | C=Harris County TIRZ1 Aldine TIF | D=0 | E=0 | F=2877286
+r196: B=2431 | C=Harris County TIRZ2 GenPark TIF | D=0 | E=345311.75 | F=390310
+r197: B=2701 | C=CAD/RMS Project | D=607453 | E=165277.11 | F=473321
+r198: B=2702 | C=Hester House Operating Costs | D=0 | E=876285.24 | F=2301296
+r199: B=2704 | C=El Franco Lee | D=216751 | E=43160.27 | F=151796
+r200: B=2705 | C=HC Partnership Fund | D=74777 | E=25000 | F=78997
+r201: B=Total | D=426229876 | E=182082485 | F=453469645
+r202: (blank)
+r203: (blank)
+r204: B=Fund | C=Harris County Flood Control District - Operations | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r205: B=2890 | C=Flood Control General Fund | D=393773604 | E=224526592.3 | F=423542422
+r206: B=2891 | C=Flood Control Maintenance Fund | D=257501057 | E=129634745.9 | F=305069556
+r207: B=3501 | C=Regional Flood Control Projects | D=13236037 | E=264101.33 | F=15401325
+r208: B=3502 | C=Flood Control Capital Projects | D=162539647 | E=34577488.94 | F=152149814
+r209: B=3601 | C=FC CONSTR SER 2004A | D=0 | E=0 | F=0
+r210: B=3602 | C=FC IMPR SER 2007 | D=0 | E=0 | F=0
+r211: B=3609 | C=FC COMM PAPER SER F | D=0 | E=0 | F=0
+r212: B=3619 | C=Commercial Paper 2017 Series H, Capital Projects | D=567022603 | E=98087219.52 | F=527228953
+r213: B=3629 | C=Commercial Paper 2017 Series H2, Capital Projects | D=172800770 | E=7891042.47 | F=199405565
+r214: B=Total | D=1566873718 | E=494981190.5 | F=1622797635
+r215: (blank)
+r216: (blank)
+r217: B=Fund | C=Harris County Flood Control Debt Service Funds | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r218: B=2811 | C=Contract Tax Ref Series 2025A COI | D=180797 | E=169703.1 | F=12067
+r219: B=4305 | C=IMPR Refunding 2023A COI | D=0 | E=0 | F=0
+r220: B=4306 | C=IMPR Refunding Series 2025 COI | D=218710 | E=208050.45 | F=12180
+r221: B=4307 | C=FC COI IMP REF 2026A | D=0 | E=0 | F=353609
+r222: B=4402 | C=IMPR Refunding Series 2014 DS | D=6232029 | E=5686763.05 | F=0
+r223: B=4403 | C=IMPR Refunding Series 2015A DS | D=1125751 | E=322590.36 | F=0
+r224: B=4404 | C=IMPR Refunding Series 2020A DS | D=28029074 | E=15935549.7 | F=28219042
+r225: B=4405 | C=IMPR Refunding Series 2021A DS | D=28958919 | E=16577931.45 | F=28945780
+r226: B=4406 | C=IMPR Refunding Series 2022A DS | D=18004889 | E=12833217.26 | F=16673448
+r227: B=4407 | C=IMPR Refunding Series 2023A DS | D=9625407 | E=9221530.61 | F=14963491
+r228: B=4408 | C=IMPR Refunding Series 2025 DS | D=24209950 | E=23263108.6 | F=16725610
+r229: B=4409 | C=FC IMPR REF SER 2026A DS | D=0 | E=104424128.1 | F=7106179
+r230: B=4450 | C=Commercial Paper Series H DS | D=29339025 | E=60121079.92 | F=30169967
+r231: B=4451 | C=Commercial Paper Series H2 DS | D=1716301 | E=47002546.65 | F=1544436
+r232: B=4503 | C=Contract Tax Ref Series 2014A DS | D=27048424 | E=26229750 | F=0
+r233: B=4504 | C=Contract Tax Ref Series 2014B DS | D=0 | E=0 | F=0
+r234: B=4505 | C=Contract Tax Ref Series 2015B DS | D=702886 | E=3248.27 | F=0
+r235: B=4506 | C=Contract Tax Ref Series 2017A DS | D=25033474 | E=13901175 | F=26497057
+r236: B=4508 | C=Contract Tax Ref Series 2019A DS | D=0 | E=0 | F=0
+r237: B=4509 | C=Contract Tax Ref Series 2025A DS | D=3161411 | E=3142415.27 | F=20352239
+r238: B=Total | D=203587047 | E=339042787.8 | F=191575105
+r239: (blank)
+r240: (blank)
+r241: B=Fund | C=Harris County Enterprise Proprietary Funds | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r242: B=5201 | C=Parking Facilities | D=17679157 | E=6255503.71 | F=16763993
+r243: B=5301 | C=TRA Revenue Collections | D=1865272239 | E=852442460 | F=2354427675
+r244: B=5302 | C=TRA Operation and Maintenance | D=420099164 | E=375279796.3 | F=517967301
+r245: B=5310 | C=TRA Tunnel/Ferry Operations & Maintenance | D=11284181 | E=7586404.79 | F=10863993
+r246: B=5315 | C=Flood Resilience Trust Reserve | D=80000000 | E=0 | F=80000000
+r247: B=5321 | C=TRA Renewal/Replacement | D=246326383 | E=40273820.56 | F=236679484
+r248: B=5501 | C=TRA Revenue Pool Construction | D=941402725 | E=3900614.87 | F=1075649613
+r249: B=5510 | C=TRA Tunnel Ferry Revenue PL Construction | D=43088970 | E=3505854.45 | F=44250500
+r250: B=Total | D=3625152819 | E=1289244455 | F=4336602559
+r251: (blank)
+r252: (blank)
+r253: B=Fund | C=Harris County Internal Service Proprietary Funds | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r254: B=5101 | C=Central Service - Vehicle Maintenance | D=60909534 | E=42368671.31 | F=56492474
+r255: B=5102 | C=Public Safety Technology Services | D=24317761 | E=8072224.91 | F=24890875
+r256: B=5103 | C=Inmate Industries | D=197780 | E=75559.86 | F=147088
+r257: B=5104 | C=Health Insurance Trust Management | D=512897065 | E=512876764.7 | F=613601061
+r258: B=5121 | C=Workers' Compensation | D=57672056 | E=19887782.11 | F=64975912
+r259: B=5122 | C=Risk Management | D=3854861 | E=383387.66 | F=3529218
+r260: B=5123 | C=Unemployment Insurance | D=8519153 | E=2295077.45 | F=8017911
+r261: B=Total | D=668368210 | E=585959468 | F=771654539
+r262: (blank)
+r263: (blank)
+r264: B=Fund | C=HCTRA Operations | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r265: B=5520 | C=TRA Series 2002 Tax/Revenue Construction | D=200135 | E=26942.68 | F=208183
+r266: B=5523 | C=HCTRA 2008 B Construction | D=2595639 | E=66550.53 | F=2622497
+r267: B=5524 | C=HCTRA 2009 A Construction | D=119048 | E=8595.74 | F=148835
+r268: B=5525 | C=HCTRA Series 2009 C Construction | D=2687074 | E=1391933.37 | F=1770380
+r269: B=5529 | C=HCTRA Commercial Paper Series E-1 | D=427455 | E=118253.32 | F=313220
+r270: B=5539 | C=HCTRA Commercial Paper Series E-2 | D=10838688 | E=966072.6 | F=10093093
+r271: B=5540 | C=HCTRA Series 2018A Construction | D=7595101 | E=1965221.43 | F=6013719
+r272: B=5541 | C=HCTRA Revenue Refunding 1st Lien Series 2021 Construction | D=5450191 | E=126950.66 | F=5577302
+r273: B=5542 | C=HCTRA Revenue Refunding 1st Lien Series 2024A Construction | D=426485093 | E=264175000.3 | F=239455220
+r274: B=5549 | C=HCTRA Commercial Paper Series 2022 K | D=111982470 | E=44806794.59 | F=167711427
+r275: B=5559 | C=HCTRA Commercial Paper Series 2023 K2 | D=90944212 | E=11224213.69 | F=141524657
+r276: B=Total | D=659325106 | E=324876528.9 | F=575438533
+r277: (blank)
+r278: (blank)
+r279: B=Fund | C=Harris County Grant Funds | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r280: B=2111 | C=Port Security Program | D=1019869 | E=386476.88 | F=1219773
+r281: B=2131 | C=Care For Elders | D=15662 | E=17750.86 | F=12198
+r282: B=2156 | C=Utility Bill Assistance Program | D=879 | E=0 | F=0
+r283: B=2306 | C=Election Services Fund | D=7652107 | E=16036990.3 | F=3074696
+r284: B=2403 | C=CSD Non-Grant Restricted Fund | D=2869327 | E=3078100.39 | F=2524219
+r285: B=2404 | C=CSD Transit Restricted Fund | D=2082593 | E=711193.96 | F=2312768
+r286: B=2601 | C=Federal Grants | D=860680639 | E=314970739.2 | F=946357607
+r287: B=2602 | C=State Grants | D=28821149 | E=46482264.72 | F=30496532
+r288: B=2603 | C=Local Grants | D=4419734 | E=561716.48 | F=458877
+r289: B=2604 | C=Other Grant Funds | D=9003507 | E=3896435.67 | F=5593213
+r290: B=2651 | C=ARPA | D=192674916 | E=136735765.9 | F=65864739
+r291: B=2688 | C=Grant Program Income | D=8688824 | E=9990379.42 | F=7402890
+r292: B=2699 | C=Grant Match | D=43457984 | E=24156697.57 | F=52713716
+r293: B=Total | D=1161387190 | E=557024511.3 | F=1118031228
+r294: (blank)
+r295: (blank)
+r296: B=Fund | C=Harris County Flood Control District Grants | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r297: B=2601 | C=Federal Grants | D=1492980354 | E=88513820.43 | F=1465154752
+r298: B=2602 | C=State Grants | D=70666127.87 | E=1765633.89 | F=87739109
+r299: B=2603 | C=Local Grants | D=38892356.23 | E=638058.68 | F=38051650
+r300: B=2699 | C=Grant Match | D=264390641.7 | E=7127676.34 | F=254609313
+r301: B=Total | D=1866929480 | E=98045189.34 | F=1845554824
+r302: (blank)
+r303: (blank)
+r304: B=Fund | C=Other Funds Not Requiring Commissioners Court Approval | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r305: B=2171 | C=County Attorney Admin Toll Road Fund | D=94301047 | E=19447038.44 | F=110808185
+r306: B=2176 | C=DA Hot Check Depository Fund | D=50062 | E=6006 | F=107713
+r307: B=2241 | C=Tax Office Chapter 19 Fund | D=980614 | E=524259.69 | F=703232
+r308: B=2451 | C=Law Enforcement Patrol Contracts Constable PCT. 1 | D=0 | E=135707.04 | F=1457395
+r309: B=5211 | C=Commissary Memo Only | D=22836001 | E=6269835.41 | F=19981495
+r310: B=5212 | C=Commissary Payroll | D=423101 | E=340820.66 | F=117080
+r311: B=Total | D=118590825 | E=26723667.24 | F=133175100
+r312: (blank)
+r313: (blank)
+r314: B=Fund | C=Harris County - Other Funds | D=FY26 Adopted | E=FY26 Actuals | F=FY27 Adopted
+r315: B=2191 | C=CTS Records Management | D=89 | E=0 | F=98
+r316: B=2277 | C=PCS TCEQ SEP Funds | D=3286 | E=0 | F=3286
+r317: B=2351 | C=Juvenile Delinquency Prevention Fee | D=270 | E=0 | F=283
+r318: B=2401 | C=TIRZ Affordable - Non Interest | D=2 | E=0 | F=2
+r319: B=Total | D=3647 | E=0 | F=3669
+
+### Sheet "Forfeited Asset Funds": 48 rows x 8 columns (Excel rows 1..48, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: C=Harris County, Texas
+r2: C=Fiscal Year 2027
+r3: C=Forfeited Assets Appropriations
+r4: C=Funds / Departments
+r5: C=Fund | D=Harris County Forfeited Assets Funds | E=Department | F=FY26 Adopted | G=FY26 Actuals | H=FY27 Adopted
+r6: C=2011 | D=DA Forfeited Assets Justice Department | E=District Attorney | F=246799 | G=0 | H=254950
+r7: C=2012 | D=Constable Forfeited Assets Justice | E=Constable Pct. 1 | F=137553 | G=0 | H=142903
+r8: C=2013 | D=Sheriff Forfeited Assets Justice | E=Sheriff's Department | F=389414 | G=39622.07 | H=1745680
+r9: C=2014 | D=Constable PCT 2 Forfeited Assets Justice | E=Constable Pct. 2 | F=276710 | G=121034.12 | H=614936
+r10: C=2015 | D=Constable PCT 3 Federal Forfeited Assets | E=Constable Pct. 3 | F=153849 | G=122884.36 | H=261267
+r11: C=2016 | D=Constable PCT 4 Federal Forfeited Assets-USJ | E=Constable Pct. 4 | F=83633 | G=0 | H=87292
+r12: C=2017 | D=Constable PCT 5 Federal Forfeited Assets Justice | E=Constable Pct. 5 | F=591348 | G=0 | H=1409007
+r13: C=2018 | D=Constable PCT 8 Federal Forfeited Assets Justice | E=Constable Pct. 8 | F=4962 | G=0 | H=5113
+r14: C=2019 | D=Constable PCT 6 Federal Forfeited Assets Justice | E=Constable Pct. 6 | F=9742 | G=0 | H=10080
+r15: C=2031 | D=Constable Forfeited Assets Treasury | E=Constable Pct. 1 | F=4772 | G=0 | H=313
+r16: C=2032 | D=Sheriff Forfeited Assets Treasury | E=Sheriff's Department | F=5466 | G=707.46 | H=321576
+r17: C=2033 | D=DA Forfeited Assets Treasury Department | E=District Attorney | F=102808 | G=0 | H=380497
+r18: C=2034 | D=County Attorney Forfeited Assets US Treasury Special Prosecutor | E=County Attorney | F=124361 | G=93718.49 | H=3
+r19: C=2035 | D=Constable PCT 2 Federal Forfeited Assets Treasury | E=Constable Pct. 2 | F=12 | G=0 | H=12
+r20: C=2036 | D=Constable PCT 4 Federal Forfeited Assets-UST | E=Constable Pct. 4 | F=1491 | G=0 | H=1510
+r21: C=2037 | D=Constable PCT 5 Federal Forfeited Assets Treasury | E=Constable Pct. 5 | F=1165 | G=0 | H=1201
+r22: C=2051 | D=Chapter 18 State Forfeited Sheriff | E=Sheriff | F=206779 | G=91644.95 | H=14596
+r23: C=2052 | D=Chapter 18 State Forfeited Constables | E=Constable Pct. 4 | F=1256027 | G=0 | H=1476605
+r24: C=2053 | D=Constable PCT 2 Ch18 State Forfeited | E=Constable Pct. 2 | F=76543 | G=0 | H=79298
+r25: C=2054 | D=DA Special Investigation Fund | E=District Attorney | F=1414624 | G=392872.93 | H=1636669
+r26: C=2055 | D=Chapter 18 State Forfeited Fire Marshal | E=Fire Marshal | F=105608 | G=71514.37 | H=178137
+r27: C=2056 | D=Constable 1 CH 18 State Forfeited | E=Constable Pct. 1 | F=754568 | G=417542.58 | H=1103404
+r28: C=2057 | D=Constable 3 CH 18 State Forfeited | E=Constable Pct. 3 | F=5778 | G=1316.77 | H=4518
+r29: C=2058 | D=Constable 5 CH 18 State Forfeited | E=Constable Pct. 5 | F=243186 | G=10575 | H=250797
+r30: C=2059 | D=Constable 6 CH 18 State Forfeited | E=Constable Pct. 6 | F=9979 | G=0 | H=10325
+r31: C=2071 | D=Constable PCT 2 State Forfeited Assets | E=Constable Pct. 2 | F=311828 | G=0 | H=334636
+r32: C=2072 | D=Constable PCT 3 State Forfeited Assets | E=Constable Pct. 3 | F=21404 | G=730 | H=2929
+r33: C=2073 | D=Constable PCT 4 State Forfeited Assets | E=Constable Pct. 4 | F=386808 | G=81881.94 | H=402278
+r34: C=2074 | D=Constable PCT 5 State Forfeited Assets | E=Constable Pct. 5 | F=1249106 | G=53633 | H=1322466
+r35: C=2075 | D=Sheriff Forfeited Assets State | E=Sheriff's Department | F=538110 | G=88899.91 | H=2080300
+r36: C=2076 | D=DA Forfeited Assets State | E=District Attorney | F=1796880 | G=376308.31 | H=4919036
+r37: C=2077 | D=Constable Forfeited Assets State | E=Constable Pct. 1 | F=148400 | G=0 | H=208953
+r38: C=2078 | D=Constable PCT 6 State Forfeited Assets | E=Constable Pct. 6 | F=49588 | G=15482.96 | H=51208
+r39: C=2079 | D=Constable PCT 7 State Forfeited Assets | E=Constable Pct. 7 | F=39326 | G=12783 | H=28079
+r40: C=2080 | D=Constable PCT 8 State Forfeited Assets | E=Constable Pct. 8 | F=159948 | G=32420.58 | H=182999
+r41: C=2081 | D=County Attorney Forfeited Assets State Special Unit | E=County Attorney | F=2445 | G=3611.23 | H=146
+r42: C=2082 | D=Constable PCT 1 CH59 Human Trafficking | E=Constable Pct. 1 | F=6061 | G=0 | H=6061
+r43: C=2083 | D=District Attorney CH59 Human Trafficking | E=District Attorney | F=73998 | G=0 | H=141756
+r44: C=2084 | D=Constable PCT 8 CH59 Human Trafficking | E=Constable Pct. 8 | F=3119 | G=0 | H=9351
+r45: C=2085 | D=HCSO CH59 Human Trafficking | E=Sheriff's Department | F=0 | G=0 | H=7956
+r46: C=2090 | D=HCSO State Forfeited Assets CH 47 | E=Sheriff's Department | F=105415 | G=0 | H=108455
+r47: C=2092 | D=Forfeited Assets Fire Marshal | E=Fire Marshal | F=2660 | G=2606 | H=1380
+r48: C=Total | F=11102273 | G=2031790.03 | H=19798678

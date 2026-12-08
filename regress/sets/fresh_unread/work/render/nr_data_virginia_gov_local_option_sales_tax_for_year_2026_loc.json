@@ -1,0 +1,18 @@
+{
+ "file": "nr_data_virginia_gov_local_option_sales_tax_for_year_2026_loc.xlsx",
+ "sheets": [
+  {
+   "name": "LOCAL SALES DIST",
+   "rows": 147,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet1",
+   "rows": 133,
+   "cols": 2,
+   "shown_whole": true
+  }
+ ],
+ "chars": 12288
+}

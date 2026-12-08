@@ -1,0 +1,60 @@
+{
+ "file": "nr_wsdot_wa_gov_state_highway_vmt_2025.xlsx",
+ "sheets": [
+  {
+   "name": "Notes",
+   "rows": 7,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "AVMT-All Vehicles (Thousands)",
+   "rows": 3848,
+   "cols": 13,
+   "shown_whole": false
+  },
+  {
+   "name": "AVMT-All Vehicles",
+   "rows": 864,
+   "cols": 11,
+   "shown_whole": false
+  },
+  {
+   "name": "MVMT-All Vehicles",
+   "rows": 766,
+   "cols": 15,
+   "shown_whole": false
+  },
+  {
+   "name": "AVMT-Single Unit Trucks & Buses",
+   "rows": 870,
+   "cols": 11,
+   "shown_whole": false
+  },
+  {
+   "name": "AVMT-Double Unit Trucks",
+   "rows": 868,
+   "cols": 11,
+   "shown_whole": false
+  },
+  {
+   "name": "AVMT-Triple Unit Trucks",
+   "rows": 868,
+   "cols": 11,
+   "shown_whole": false
+  },
+  {
+   "name": "AVMT-Total Trucks",
+   "rows": 869,
+   "cols": 11,
+   "shown_whole": false
+  },
+  {
+   "name": "AVMT Summary",
+   "rows": 54,
+   "cols": 4,
+   "shown_whole": true
+  }
+ ],
+ "chars": 98365
+}

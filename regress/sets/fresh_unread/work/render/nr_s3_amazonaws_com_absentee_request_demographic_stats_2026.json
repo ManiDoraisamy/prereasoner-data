@@ -1,0 +1,13 @@
+{
+ "file": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 63023,
+   "cols": 12,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 13602
+}

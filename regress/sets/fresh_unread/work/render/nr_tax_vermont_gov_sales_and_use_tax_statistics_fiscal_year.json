@@ -1,0 +1,36 @@
+{
+ "file": "nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year.xlsx",
+ "sheets": [
+  {
+   "name": "Cover",
+   "rows": 26,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "County",
+   "rows": 51,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Town",
+   "rows": 239,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Town Data",
+   "rows": 235,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "County Data",
+   "rows": 16,
+   "cols": 13,
+   "shown_whole": true
+  }
+ ],
+ "chars": 71957
+}

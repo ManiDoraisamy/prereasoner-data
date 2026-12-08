@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_kcmo_org_population_by_neighborhood",
+ "answers": [
+  {
+   "id": "nr_data_kcmo_org_population_by_neighborhood#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\nresult = int((df['2010 Census Population'] < 100).sum())"
+  },
+  {
+   "id": "nr_data_kcmo_org_population_by_neighborhood#2",
+   "answer": "5432",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\nhyde_park = df[df['Neighborhood Name'].str.contains('hyde park', case=False, na=False)]\nresult = int(hyde_park['2010 Census Population'].sum())"
+  },
+  {
+   "id": "nr_data_kcmo_org_population_by_neighborhood#3",
+   "answer": "[\"Shoal Creek\", \"Coves North\", \"South Indian Mound\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\ntop3 = df.sort_values(by='2010 Census Population', ascending=False).head(3)\nresult = top3['Neighborhood Name'].tolist()"
+  },
+  {
+   "id": "nr_data_kcmo_org_population_by_neighborhood#4",
+   "answer": "1241.25",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\nivanhoe = df[df['Neighborhood Name'].str.contains('Ivanhoe', case=False, na=False)]\nresult = float(ivanhoe['2010 Census Population'].mean())"
+  },
+  {
+   "id": "nr_data_kcmo_org_population_by_neighborhood#5",
+   "answer": "73660",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\nresult = int(df[df['2010 Census Population'] >= 5000]['2010 Census Population'].sum())"
+  },
+  {
+   "id": "nr_data_kcmo_org_population_by_neighborhood#6",
+   "answer": "West Plaza",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_population_by_neighborhood.csv')\nsubset = df[df['Neighborhood Name'].isin(['West Plaza', 'South Plaza'])]\nresult = subset.sort_values(by='2010 Census Population', ascending=False).iloc[0]['Neighborhood Name']"
+  }
+ ]
+}

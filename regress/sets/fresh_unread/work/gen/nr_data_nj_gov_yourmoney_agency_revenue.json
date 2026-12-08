@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_nj_gov_yourmoney_agency_revenue",
+ "file": "nr_data_nj_gov_yourmoney_agency_revenue.csv",
+ "questions": [
+  {
+   "question": "how many entries are for the gubernatorial elections fund",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "35",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nresult = int((df['REVENUE_FUND_DESC'] == 'GUBERNATORIAL ELECTIONS FUND').sum())",
+   "qid": "nr_data_nj_gov_yourmoney_agency_revenue#1"
+  },
+  {
+   "question": "total ytd revenue for casino control fund in fy 2027",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "26350025.31",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nsubset = df[(df['ACCOUNTING_FISCAL_YEAR'] == 2027) & (df['REVENUE_FUND_DESC'] == 'CASINO CONTROL FUND')]\nresult = round(float(subset['YTD_AMT'].sum()), 2)",
+   "qid": "nr_data_nj_gov_yourmoney_agency_revenue#2"
+  },
+  {
+   "question": "What was the average year-to-date revenue across all lines in the Casino Revenue Fund for fiscal year 2027?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "26259146.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nsubset = df[(df['ACCOUNTING_FISCAL_YEAR'] == 2027) & (df['REVENUE_FUND_DESC'] == 'CASINO REVENUE FUND')]\nresult = round(float(subset['YTD_AMT'].mean()), 2)",
+   "qid": "nr_data_nj_gov_yourmoney_agency_revenue#3"
+  },
+  {
+   "question": "Across all revenue categories in the Casino Revenue Fund, what was the total July revenue recorded for fiscal year 2027?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "205825.51",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nsubset = df[(df['ACCOUNTING_FISCAL_YEAR'] == 2027) & (df['REVENUE_FUND_DESC'] == 'CASINO REVENUE FUND')]\nresult = round(float(subset['AFY_MTH_01_JULY_AMT'].sum()), 2)",
+   "qid": "nr_data_nj_gov_yourmoney_agency_revenue#4"
+  },
+  {
+   "question": "Which fiscal year accounts for the largest number of recorded revenue line items in the dataset?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2013",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nresult = str(df['ACCOUNTING_FISCAL_YEAR'].value_counts().idxmax())",
+   "qid": "nr_data_nj_gov_yourmoney_agency_revenue#5"
+  },
+  {
+   "question": "top 3 revenue types by row count",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"MISC TAXES, FEES, REVENUES\", \"DEDICATED\", \"FEDERAL\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nresult = df['REVENUE_TYPE_DESC'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_nj_gov_yourmoney_agency_revenue#6"
+  }
+ ]
+}

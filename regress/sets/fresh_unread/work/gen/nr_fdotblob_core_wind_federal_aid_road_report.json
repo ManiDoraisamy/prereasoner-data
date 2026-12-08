@@ -1,0 +1,66 @@
+{
+ "id": "nr_fdotblob_core_wind_federal_aid_road_report",
+ "file": "nr_fdotblob_core_wind_federal_aid_road_report.xlsx",
+ "questions": [
+  {
+   "question": "According to the reference codes, what is the meaning of functional classification RMJC?",
+   "sheet": "Codes",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "07 - Rural Major Collector",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_federal_aid_road_report.xlsx', sheet_name='Codes', header=None)\nrow = df[df[1] == 'RMJC'].iloc[0]\nresult = str(row[2]).strip()",
+   "qid": "nr_fdotblob_core_wind_federal_aid_road_report#1"
+  },
+  {
+   "question": "how many road segments have federal aid system classified as stbg",
+   "sheet": "Data",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "14723",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_federal_aid_road_report.xlsx', sheet_name='Data')\nresult = int((df['FASYS'] == 'STBG').sum())",
+   "qid": "nr_fdotblob_core_wind_federal_aid_road_report#2"
+  },
+  {
+   "question": "What is the total net length in miles across all road segments in the report?",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "38350.556",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_federal_aid_road_report.xlsx', sheet_name='Data')\nresult = round(float(df['NETLNGTH'].sum()), 3)",
+   "qid": "nr_fdotblob_core_wind_federal_aid_road_report#3"
+  },
+  {
+   "question": "average net length in miles for segments in the national highway system",
+   "sheet": "Data",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1.3364",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_federal_aid_road_report.xlsx', sheet_name='Data')\nnhs_df = df[df['FASYS'] == 'NHS']\nresult = round(float(nhs_df['NETLNGTH'].mean()), 4)",
+   "qid": "nr_fdotblob_core_wind_federal_aid_road_report#4"
+  },
+  {
+   "question": "fema funded road miles total",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8641.52",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_federal_aid_road_report.xlsx', sheet_name='Data')\nfema_df = df[df['FUND'] == 'FEMA']\nresult = round(float(fema_df['NETLNGTH'].sum()), 2)",
+   "qid": "nr_fdotblob_core_wind_federal_aid_road_report#5"
+  },
+  {
+   "question": "What are the three most common counties by total number of road segment records in the dataset?",
+   "sheet": "Data",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Miami-Dade\", \"Broward\", \"Palm Beach\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_federal_aid_road_report.xlsx', sheet_name='Data')\nresult = df['COUNTYNAME'].value_counts().head(3).index.tolist()",
+   "qid": "nr_fdotblob_core_wind_federal_aid_road_report#6"
+  }
+ ]
+}

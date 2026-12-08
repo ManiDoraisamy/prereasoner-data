@@ -1,0 +1,108 @@
+{
+ "file": "nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab.xlsx",
+ "sheets": [
+  {
+   "name": "TOC",
+   "rows": 19,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 1",
+   "rows": 69,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 2",
+   "rows": 221,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 3",
+   "rows": 226,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 4",
+   "rows": 65,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 5",
+   "rows": 65,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 6",
+   "rows": 90,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 7",
+   "rows": 303,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 8",
+   "rows": 56,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 9",
+   "rows": 60,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 10",
+   "rows": 221,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 11",
+   "rows": 213,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 12",
+   "rows": 52,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "LPRSuppTable 1",
+   "rows": 189,
+   "cols": 58,
+   "shown_whole": null
+  },
+  {
+   "name": "LPRSuppTable 2",
+   "rows": 188,
+   "cols": 54,
+   "shown_whole": null
+  },
+  {
+   "name": "LPRSuppTable 3",
+   "rows": 532,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "LPRSuppTable 4",
+   "rows": 67,
+   "cols": 8,
+   "shown_whole": null
+  }
+ ],
+ "chars": 144385
+}

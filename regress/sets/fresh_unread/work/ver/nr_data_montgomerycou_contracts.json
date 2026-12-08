@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_montgomerycou_contracts",
+ "answers": [
+  {
+   "id": "nr_data_montgomerycou_contracts#1",
+   "answer": "517",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\nresult = int((df['Non-Profit'] == 'Yes').sum())"
+  },
+  {
+   "id": "nr_data_montgomerycou_contracts#2",
+   "answer": "107",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\nresult = int(df['ContractType'].isin(['Informal - Mini Contract', 'Informal - Small Purchase']).sum())"
+  },
+  {
+   "id": "nr_data_montgomerycou_contracts#3",
+   "answer": "48",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\nresult = int(df['ContractType'].isin(['RFP - Construction', 'IFB - Construction']).sum())"
+  },
+  {
+   "id": "nr_data_montgomerycou_contracts#4",
+   "answer": "30.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\npct = (df['Living Wage Contracts'] == 'Yes').mean() * 100\nresult = round(pct, 1)"
+  },
+  {
+   "id": "nr_data_montgomerycou_contracts#5",
+   "answer": "Department of Recreation",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\nresult = str(df['DeptName'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_data_montgomerycou_contracts#6",
+   "answer": "[\"Open Solicitation\", \"RFP - Non-Construction\", \"Non-Competitive - Council Resolution\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\nresult = df['ContractType'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural",
+ "answers": [
+  {
+   "id": "nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural#1",
+   "answer": "1145377",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural.xlsx', sheet_name='COH Nat Gas Bills Jan14-Dec14')\nresult = float(df['MMBtu Used'].sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural#3",
+   "answer": "1287",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural.xlsx', sheet_name='COH Nat Gas Bills Jan14-Dec14')\nresult = int((df['MMBtu Used'] == 0).sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural.xlsx', sheet_name='COH Nat Gas Bills Jan14-Dec14')\nresult = 'yes' if (df['Previous Balance ($)'] != 0).any() else 'no'"
+  },
+  {
+   "id": "nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural#7",
+   "answer": "50874.96",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural.xlsx', sheet_name='COH Nat Gas Bills Jan14-Dec14')\ncol = [c for c in df.columns if 'Applicable Taxes' in str(c)][0]\nresult = round(float(df[col].sum()), 2)"
+  },
+  {
+   "id": "nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural#12",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_natural_gas_consumption_cy_2014_natural.xlsx', sheet_name='COH Nat Gas Bills Jan14-Dec14')\ncol = [c for c in df.columns if 'Other Charges' in str(c)][0]\nresult = 'yes' if (df[col] != 0).any() else 'no'"
+  }
+ ]
+}

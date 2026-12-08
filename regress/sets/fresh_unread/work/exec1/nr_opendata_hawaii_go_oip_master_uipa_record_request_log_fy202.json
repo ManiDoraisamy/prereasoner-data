@@ -1,0 +1,90 @@
+{
+ "id": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202",
+ "file": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx",
+ "questions": [
+  {
+   "question": "how many agencies had one or more uipa lawsuits filed against them?",
+   "sheet": "UIPA Request Log",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\nlawsuit_col = [c for c in df.columns if 'Lawsuits' in str(c)][0]\nresult = int((df[lawsuit_col] > 0).sum())",
+   "qid": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#1",
+   "pass1": true,
+   "result": 3,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average number of requests received per division in accounting and general services",
+   "sheet": "UIPA Request Log",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\ndept_col = [c for c in df.columns if 'Department' in str(c)][0]\nreq_col = [c for c in df.columns if 'Received' in str(c)][0]\nsub = df[df[dept_col] == 'SOH_ACCOUNTING_AND_GENERAL_SERVICES']\nresult = int(sub[req_col].mean())",
+   "qid": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#2",
+   "pass1": true,
+   "result": 14,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total requests received across all divisions of the department of agriculture",
+   "sheet": "UIPA Request Log",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "67",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\ndept_col = [c for c in df.columns if 'Department' in str(c)][0]\nreq_col = [c for c in df.columns if 'Received' in str(c)][0]\nsub = df[df[dept_col] == 'SOH_AGRICULTURE']\nresult = int(sub[req_col].sum())",
+   "qid": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#3",
+   "pass1": true,
+   "result": 67,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many total record requests were categorized as complex across all divisions of the Department of Accounting and General Services?",
+   "sheet": "UIPA Request Log",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\ndept_col = [c for c in df.columns if 'Department' in str(c)][0]\ncplx_col = [c for c in df.columns if 'Complex' in str(c)][0]\nsub = df[df[dept_col] == 'SOH_ACCOUNTING_AND_GENERAL_SERVICES']\nresult = int(sub[cplx_col].sum())",
+   "qid": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#4",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which division within the Department of Agriculture received the highest number of public record requests?",
+   "sheet": "UIPA Request Log",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "SOH/ AGRICULTURE/ PESTICIDES BR/ AGRPIPEST",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\ndept_col = [c for c in df.columns if 'Department' in str(c)][0]\nagency_col = [c for c in df.columns if 'Agency' in str(c)][0]\nreq_col = [c for c in df.columns if 'Received' in str(c)][0]\nsub = df[df[dept_col] == 'SOH_AGRICULTURE']\nresult = str(sub.loc[sub[req_col].idxmax(), agency_col])",
+   "qid": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#5",
+   "pass1": true,
+   "result": "SOH/ AGRICULTURE/ PESTICIDES BR/ AGRPIPEST",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did any division within the Department of Agriculture receive requests for personal records?",
+   "sheet": "UIPA Request Log",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\ndept_col = [c for c in df.columns if 'Department' in str(c)][0]\npersonal_col = [c for c in df.columns if 'Personal Records' in str(c)][0]\nsub = df[df[dept_col] == 'SOH_AGRICULTURE']\nresult = 'yes' if (sub[personal_col] > 0).any() else 'no'",
+   "qid": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

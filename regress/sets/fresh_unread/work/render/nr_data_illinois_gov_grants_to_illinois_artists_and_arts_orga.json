@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 11286,
+   "cols": 9,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 17548
+}

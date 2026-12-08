@@ -1,0 +1,216 @@
+{
+ "file": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx",
+ "sheets": [
+  {
+   "name": "TOC",
+   "rows": 41,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "CBP Encounter by Type + Region",
+   "rows": 154,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "SWB Encounters by Citizenship",
+   "rows": 152,
+   "cols": 38,
+   "shown_whole": true
+  },
+  {
+   "name": "SWB Encounters by Family Status",
+   "rows": 157,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "SWB Enc by Sector+Field Ofc",
+   "rows": 152,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "Nationwide USBP",
+   "rows": 151,
+   "cols": 104,
+   "shown_whole": false
+  },
+  {
+   "name": "Nationwide OFO",
+   "rows": 151,
+   "cols": 104,
+   "shown_whole": null
+  },
+  {
+   "name": "SWB USBP",
+   "rows": 151,
+   "cols": 104,
+   "shown_whole": null
+  },
+  {
+   "name": "CBP One Appointments",
+   "rows": 35,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "CBP SWB Book-Outs by Agency",
+   "rows": 161,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "CBP SWB Book-Outs by Family",
+   "rows": 161,
+   "cols": 31,
+   "shown_whole": null
+  },
+  {
+   "name": "CBP SWB Book-Outs by Citp",
+   "rows": 161,
+   "cols": 107,
+   "shown_whole": null
+  },
+  {
+   "name": "ERO Arrests by Citizenship",
+   "rows": 151,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "ERO Arrests by Criminality",
+   "rows": 153,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "ICE Book-Ins by Citizenship",
+   "rows": 151,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "ICE Book-Ins by Criminality",
+   "rows": 101,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "ICE Book-Ins by Arrest Loc",
+   "rows": 151,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "ICE Book-Outs by Criminality",
+   "rows": 107,
+   "cols": 34,
+   "shown_whole": null
+  },
+  {
+   "name": "ICE Book-Outs by Arrest Loc",
+   "rows": 107,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "ICE ERO R&R by Citizenship",
+   "rows": 151,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "ICE ERO R&R by Criminality",
+   "rows": 153,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "ICE ERO R&R by Arrest Loc",
+   "rows": 151,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "DHS Repats by Type",
+   "rows": 162,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "DHS Removals by Criminality",
+   "rows": 86,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "DHS Removals by Arrest Loc",
+   "rows": 151,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "DHS Removals by Citizenship",
+   "rows": 151,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "DHS Enf Returns by Citizenship",
+   "rows": 151,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "DHS Adm Returns by Citizens",
+   "rows": 151,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "SWB CF Filed by Citp",
+   "rows": 151,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "SWB CF Completed by Result",
+   "rows": 151,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "Nationwide CF Filed by Citp",
+   "rows": 151,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "Nationwide CF by Result",
+   "rows": 151,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "CHNV I-134",
+   "rows": 35,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "CHNV Travel Authorization",
+   "rows": 35,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "CHNV Paroles",
+   "rows": 35,
+   "cols": 7,
+   "shown_whole": null
+  }
+ ],
+ "chars": 233212
+}

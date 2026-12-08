@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_boston_gov_boston_population_estimates_2025_neighbo",
+ "answers": [
+  {
+   "id": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\npop_col = [c for c in df.columns if 'Population' in c and c.endswith('001E')][0]\nresult = int((df[pop_col] > 40000).sum())"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#2",
+   "answer": "43599",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\nfiltered = df[df['Housing_AveHHSize'] > 2.5]\nresult = int(filtered['Housing_NbhdProj_3BR'].sum())"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#3",
+   "answer": "4711.78",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\nresult = round(float(df['Housing_NbhdProj_2BR'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#4",
+   "answer": "24671",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\npov_col = 'Income_B17001_002E'\nunit_col = 'Housing_NbhdProj_0_to_1BR'\nresult = int(df[df[pov_col] > 10000][unit_col].sum())"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#5",
+   "answer": "[\"Dorchester\", \"Roxbury\", \"Brighton\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\npop_col = 'Population_B01001_001E'\nresult = df.sort_values(by=pop_col, ascending=False).head(3)['nbhd'].tolist()"
+  },
+  {
+   "id": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#6",
+   "answer": "Fenway",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\nwalk_col = 'Labor_B08301_019E'\nsub = df[df['nbhd'].isin(['Fenway', 'Back Bay'])]\nresult = sub.loc[sub[walk_col].idxmax(), 'nbhd']"
+  }
+ ]
+}

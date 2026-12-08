@@ -1,0 +1,244 @@
+FILE nr_data_kcmo_org_population_by_neighborhood.csv (CSV). pandas.read_csv gives 240 data rows x 3 columns.
+Columns and pandas dtypes: Neighborhood Number (int64); Neighborhood Name (str); 2010 Census Population (int64)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=Neighborhood Number | B=Neighborhood Name | C=2010 Census Population
+r2: A=1 | B=Columbus Park Industrial | C=7
+r3: A=2 | B=River Market | C=1345
+r4: A=3 | B=Quality Hill | C=1709
+r5: A=4 | B=CBD Downtown | C=3380
+r6: A=5 | B=Paseo West | C=965
+r7: A=6 | B=Hospital Hill | C=378
+r8: A=7 | B=Crossroads | C=885
+r9: A=8 | B=Westside North | C=1922
+r10: A=9 | B=Westside South | C=1244
+r11: A=10 | B=Crown Center | C=494
+r12: A=11 | B=Union Hill | C=797
+r13: A=12 | B=Longfellow | C=1957
+r14: A=13 | B=Northeast Industrial District | C=366
+r15: A=14 | B=Columbus Park | C=1386
+r16: A=15 | B=Pendleton Heights | C=3620
+r17: A=16 | B=Independence Plaza | C=2607
+r18: A=17 | B=Lykins | C=4939
+r19: A=18 | B=Scarritt Point | C=5139
+r20: A=19 | B=North Indian Mound | C=5165
+r21: A=20 | B=South Indian Mound | C=5494
+r22: A=21 | B=Sheffield | C=2841
+r23: A=22 | B=North Blue Ridge | C=981
+r24: A=23 | B=Parkview | C=1588
+r25: A=24 | B=Forgotten Homes | C=515
+r26: A=25 | B=Beacon Hills | C=614
+r27: A=26 | B=18th And Vine And Downtown East | C=1317
+r28: A=27 | B=Wendell Phillips | C=1763
+r29: A=28 | B=Washington Wheatley | C=1977
+r30: A=29 | B=East Community Team North | C=3352
+r31: A=30 | B=East Community Team South | C=3962
+r32: A=31 | B=South Blue Valley | C=1664
+r33: A=32 | B=Central Blue Valley And Park Tower Gardens | C=1354
+r34: A=33 | B=West Blue Valley | C=2127
+r35: A=34 | B=East Blue Valley | C=2428
+r36: A=35 | B=Blue Valley Industrial | C=266
+r37: A=36 | B=Western Blue Township | C=1033
+r38: A=37 | B=Cunningham Ridge | C=135
+r39: A=38 | B=Ashland Ridge | C=1173
+r40: A=39 | B=Riss Lake | C=2628
+r41: A=40 | B=Sterling Acres | C=895
+r42: A=41 | B=Sterling Gardens | C=885
+r43: A=42 | B=Stayton Meadows | C=2330
+r44: A=43 | B=Eastwood Hills East | C=3632
+r45: A=44 | B=Coachlight Square | C=472
+r46: A=45 | B=Lewis Heights | C=808
+r47: A=46 | B=Leeds | C=643
+r48: A=47 | B=Eastwood Hills West | C=1429
+r49: A=48 | B=Vineyard Northwest | C=814
+r50: A=49 | B=Vineyard | C=2540
+r51: A=50 | B=Vineyard Estates | C=752
+r52: A=51 | B=Mount Hope | C=448
+r53: A=52 | B=Linwood Homeowners-Ivanhoe | C=1504
+r54: A=53 | B=Ivanhoe Southwest | C=1647
+r55: A=54 | B=Ivanhoe Southeast | C=1027
+r56: A=55 | B=Ivanhoe Northeast | C=787
+r57: A=56 | B=Key Coalition | C=1584
+r58: A=57 | B=Santa Fe | C=2050
+r59: A=58 | B=Oak Park Northwest | C=2652
+r60: A=59 | B=Oak Park Southwest | C=1943
+r61: A=60 | B=Oak Park Southeast | C=1681
+r62: A=61 | B=Palestine West And Oak Park Northeast | C=1142
+r63: A=62 | B=Palestine East | C=995
+r64: A=63 | B=Ingleside | C=903
+r65: A=64 | B=Knoches Park | C=1700
+r66: A=65 | B=Boulevard Village | C=350
+r67: A=66 | B=Dunbar | C=239
+r68: A=67 | B=Center City | C=495
+r69: A=68 | B=Squier Park | C=660
+r70: A=69 | B=Manheim Park | C=1357
+r71: A=70 | B=Volker | C=3760
+r72: A=71 | B=Coleman Highlands | C=596
+r73: A=72 | B=Roanoke | C=588
+r74: A=73 | B=Valentine | C=1098
+r75: A=74 | B=Hanover Place | C=2468
+r76: A=75 | B=Broadway Gillham | C=1055
+r77: A=76 | B=North Hyde Park | C=1695
+r78: A=77 | B=Central Hyde Park | C=1558
+r79: A=78 | B=South Hyde Park | C=2179
+r80: A=79 | B=Rockhill | C=273
+r81: A=80 | B=Southmoreland | C=2759
+r82: A=81 | B=Old Westport | C=1191
+r83: A=82 | B=Plaza Westport | C=1730
+r84: A=83 | B=West Plaza | C=3867
+r85: A=84 | B=Westwood | C=572
+r86: A=85 | B=Country Club Plaza | C=481
+r87: A=86 | B=Park Central-Research Park | C=818
+r88: A=87 | B=Sunset Hill West | C=221
+r89: A=88 | B=Sunset Hill | C=637
+r90: A=89 | B=Ward Estates | C=372
+r91: A=90 | B=Countryside | C=1239
+r92: A=91 | B=South Plaza | C=2520
+r93: A=92 | B=Western 49-63 | C=3287
+r94: A=93 | B=Crestwood | C=385
+r95: A=94 | B=Brookside Park | C=299
+r96: A=95 | B=Morningside | C=1472
+r97: A=96 | B=Wornall Homestead | C=835
+r98: A=97 | B=Country Club | C=745
+r99: A=98 | B=Greenway Fields | C=830
+r100: A=99 | B=Country Club District | C=647
+r101: A=100 | B=Stratford Gardens | C=617
+r102: A=101 | B=Romanelli West | C=745
+r103: A=102 | B=Armour Fields | C=1993
+r104: A=103 | B=Armour Hills | C=2316
+r105: A=104 | B=Oak Meyer Gardens | C=1156
+r106: A=105 | B=Holmes Park | C=852
+r107: A=106 | B=Tower Homes | C=4851
+r108: A=107 | B=Ward Parkway | C=3483
+r109: A=108 | B=Ward Parkway Plaza | C=303
+r110: A=109 | B=West Waldo | C=1325
+r111: A=110 | B=Waldo Homes | C=1242
+r112: A=111 | B=Rolling Meadows | C=754
+r113: A=112 | B=Rockhill Manor | C=1232
+r114: A=113 | B=Eastern 49-63 | C=3367
+r115: A=114 | B=Mount Cleveland | C=310
+r116: A=115 | B=Sheraton Estates | C=328
+r117: A=116 | B=Swope Parkway-Elmwood | C=2360
+r118: A=117 | B=South Town Fork Creek | C=1339
+r119: A=118 | B=North Town Fork Creek | C=3170
+r120: A=119 | B=Blue Hills | C=5311
+r121: A=120 | B=Citadel | C=1329
+r122: A=121 | B=Neighbors United For Action | C=1149
+r123: A=122 | B=Blenheim Square Research Hospital | C=1352
+r124: A=123 | B=Swope Park Campus | C=1252
+r125: A=124 | B=Self Help Neighborhood Council | C=1502
+r126: A=125 | B=Foxtown East | C=848
+r127: A=126 | B=Noble And Gregory Ridge | C=1866
+r128: A=127 | B=East Meyer 7 | C=1960
+r129: A=128 | B=East Meyer 6 | C=2453
+r130: A=129 | B=Marlborough Heights/Marlborough Pride | C=3462
+r131: A=130 | B=Marlborough East | C=1333
+r132: A=131 | B=Brown Estates | C=721
+r133: A=132 | B=Swope Park Ridge-Winchester | C=96
+r134: A=133 | B=Strupwood | C=370
+r135: A=134 | B=East Swope Highlands | C=841
+r136: A=135 | B=Park Farms | C=3090
+r137: A=136 | B=Oldham Farms | C=908
+r138: A=137 | B=Hillcrest | C=578
+r139: A=138 | B=Western Hills | C=1996
+r140: A=139 | B=Santa Fe Hills | C=2213
+r141: A=140 | B=Boone Hills | C=1930
+r142: A=141 | B=Legacy East | C=1002
+r143: A=142 | B=Linden Hills And Indian Heights | C=2080
+r144: A=143 | B=Willow Creek | C=3516
+r145: A=144 | B=Lea Manor | C=1887
+r146: A=145 | B=Country Lane Estates | C=1650
+r147: A=146 | B=Bridlespur | C=1204
+r148: A=147 | B=Red Bridge North | C=1152
+r149: A=148 | B=Red Bridge South | C=2656
+r150: A=149 | B=Foxcroft And Glen Arbor | C=734
+r151: A=150 | B=Verona Hills | C=1995
+r152: A=151 | B=Blue Hills Estates | C=1581
+r153: A=152 | B=Mission Lake | C=3095
+r154: A=153 | B=Woodbridge | C=766
+r155: A=154 | B=Hidden Valley | C=1269
+r156: A=155 | B=Sechrest | C=0
+r157: A=156 | B=Oakwood | C=515
+r158: A=157 | B=St | C=2881
+r159: A=158 | B=Royal Oaks | C=1370
+r160: A=159 | B=Terrace Lake Gardens | C=1430
+r161: A=160 | B=Calico Farms | C=1937
+r162: A=161 | B=Loma Vista | C=2708
+r163: A=162 | B=Fairlane | C=4932
+r164: A=163 | B=Stratford Estates | C=1938
+r165: A=164 | B=Hickman Mills | C=2059
+r166: A=165 | B=White Oak | C=2291
+r167: A=166 | B=Fairwood And Robandee | C=3596
+r168: A=167 | B=Robandee South | C=1375
+r169: A=168 | B=Bannister Acres | C=1456
+r170: A=169 | B=Hickman Mills South | C=1797
+r171: A=170 | B=Ruskin Hills | C=2703
+r172: A=171 | B=Ruskin Heights | C=3985
+r173: A=172 | B=Crossgates | C=1466
+r174: A=173 | B=Kirkside | C=1536
+r175: A=174 | B=Longview | C=431
+r176: A=175 | B=Highview Estates | C=1864
+r177: A=176 | B=Unity Ridge | C=651
+r178: A=177 | B=Country Valley-Hawthorn Square | C=1455
+r179: A=178 | B=Little Blue | C=3575
+r180: A=179 | B=Blue Vue Hills | C=1528
+r181: A=180 | B=Glen Lake | C=179
+r182: A=181 | B=Fairway Hills | C=2155
+r183: A=182 | B=Woodson Estates | C=727
+r184: A=183 | B=Timber Valley | C=510
+r185: A=184 | B=Martin City | C=1089
+r186: A=185 | B=Blue Ridge Farms | C=321
+r187: A=186 | B=Richards Gebaur | C=876
+r188: A=187 | B=Harlem | C=75
+r189: A=188 | B=Briarcliff West | C=689
+r190: A=189 | B=Briarcliff And Claymont | C=2307
+r191: A=190 | B=River View | C=1549
+r192: A=191 | B=Crestview | C=3455
+r193: A=192 | B=Davidson | C=5068
+r194: A=193 | B=Antioch Acres | C=1708
+r195: A=194 | B=Chaumiere | C=1629
+r196: A=195 | B=Colonial Square | C=768
+r197: A=196 | B=River Forest | C=1435
+r198: A=197 | B=Cooley Highlands S | C=1639
+r199: A=198 | B=Chouteau Estates | C=1860
+r200: A=199 | B=Holiday Hills | C=599
+r201: A=200 | B=Winnwood | C=2427
+r202: A=201 | B=Glenhaven | C=1193
+r203: A=202 | B=Sherwood Estates | C=1574
+r204: A=203 | B=Country Club Estates And Big Shoal | C=1190
+r205: A=204 | B=Foxwoods-Carriage Hills | C=881
+r206: A=205 | B=Ravenwood-Somerset | C=3379
+r207: A=206 | B=Maple Park West | C=1980
+r208: A=207 | B=Winnwood Gardens | C=805
+r209: A=208 | B=Hill Haven | C=1911
+r210: A=209 | B=Winnetonka | C=1237
+r211: A=210 | B=Maple Park | C=1477
+r212: A=211 | B=Gracemor-Randolph Corners | C=3339
+r213: A=212 | B=Minneville | C=354
+r214: A=213 | B=Birmingham Bottoms | C=130
+r215: A=214 | B=Clayton | C=4130
+r216: A=215 | B=Lakeview Terrace | C=1085
+r217: A=216 | B=Tanglewood And Regency North | C=3075
+r218: A=217 | B=Prairie Point-Wildberry | C=2908
+r219: A=218 | B=Coves North | C=7449
+r220: A=219 | B=Barry Harbour | C=4090
+r221: A=220 | B=Platte Brook North | C=2463
+r222: A=221 | B=The Coves | C=4020
+r223: A=222 | B=Platte Ridge | C=2406
+r224: A=223 | B=Park Forest | C=3810
+r225: A=224 | B=Royal Oaks North | C=1309
+r226: A=225 | B=Linden Park | C=978
+r227: A=226 | B=Hawthorne And Picture Hills | C=1229
+r228: A=227 | B=Parkdale And Walden | C=3474
+r229: A=228 | B=Breen Hills | C=3027
+r230: A=229 | B=Park Plaza | C=2422
+r231: A=230 | B=Line Creek And Northern Heights | C=2417
+r232: A=231 | B=KCI & 2nd Creek | C=4354
+r233: A=232 | B=Outer Gashland-Nashua | C=2336
+r234: A=233 | B=Nashua | C=4133
+r235: A=234 | B=Meadowbrook Heights | C=3923
+r236: A=235 | B=New Mark | C=5018
+r237: A=236 | B=Gashland | C=5347
+r238: A=237 | B=Sherrydale | C=1808
+r239: A=238 | B=Jefferson Highlands | C=2106
+r240: A=239 | B=Ridgefield | C=3859
+r241: A=240 | B=Shoal Creek | C=29669

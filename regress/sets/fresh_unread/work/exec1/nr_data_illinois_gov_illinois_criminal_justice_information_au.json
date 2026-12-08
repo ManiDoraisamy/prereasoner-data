@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_illinois_gov_illinois_criminal_justice_information_au",
+ "file": "nr_data_illinois_gov_illinois_criminal_justice_information_au.csv",
+ "questions": [
+  {
+   "question": "awards lasting exactly 364 days",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1594",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = int((df['Duration (days) (optional)'] == 364).sum())",
+   "qid": "nr_data_illinois_gov_illinois_criminal_justice_information_au#1",
+   "pass1": true,
+   "result": 1594,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total funding for grants of exactly $200,000",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "25600000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = int(df.loc[df['Grant Amount'] == 200000, 'Grant Amount'].sum())",
+   "qid": "nr_data_illinois_gov_illinois_criminal_justice_information_au#2",
+   "pass1": true,
+   "result": 25600000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all grants in the portfolio, what is the average project duration in days, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "463.68",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = round(float(df['Duration (days) (optional)'].mean()), 2)",
+   "qid": "nr_data_illinois_gov_illinois_criminal_justice_information_au#3",
+   "pass1": true,
+   "result": 463.68,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total dollar amount allocated to grant awards funded at exactly $500,000 each?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "38000000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = int(df.loc[df['Grant Amount'] == 500000, 'Grant Amount'].sum())",
+   "qid": "nr_data_illinois_gov_illinois_criminal_justice_information_au#4",
+   "pass1": true,
+   "result": 38000000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 grantees by number of awards",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"ILLINOIS CRIMINAL JUSTICE INFORMATION AUTHORITY\", \"COOK COUNTY STATE'S ATTORNEY'S OFFICE\", \"ILLINOIS DEPARTMENT OF CORRECTIONS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = df['Grantee'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_illinois_gov_illinois_criminal_justice_information_au#5",
+   "pass1": true,
+   "result": [
+    "ILLINOIS CRIMINAL JUSTICE INFORMATION AUTHORITY",
+    "COOK COUNTY STATE'S ATTORNEY'S OFFICE",
+    "ILLINOIS DEPARTMENT OF CORRECTIONS"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did any of the grant awards receive zero dollars in funding?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = \"yes\" if (df['Grant Amount'] == 0).any() else \"no\"",
+   "qid": "nr_data_illinois_gov_illinois_criminal_justice_information_au#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

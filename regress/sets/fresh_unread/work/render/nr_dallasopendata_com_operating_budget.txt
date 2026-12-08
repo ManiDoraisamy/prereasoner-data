@@ -1,0 +1,91 @@
+FILE nr_dallasopendata_com_operating_budget.csv (CSV). pandas.read_csv gives 1498 data rows x 12 columns.
+Columns and pandas dtypes: BFY (int64); FTYP (str); FUNDTYPE (str); APPR (str); DEPARTMENT (str); SVC (str); SERVICE (str); OBJECTGROUP (str); BUDCURR (float64); ENCBFY (float64); EXPBFY (float64); ENCEXP (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=BFY | B=FTYP | C=FUNDTYPE | D=APPR | E=DEPARTMENT | F=SVC | G=SERVICE | H=OBJECTGROUP | I=BUDCURR | J=ENCBFY | K=EXPBFY | L=ENCEXP
+r2: A=2026 | B=BP17 | C=2017 General Obligation Bond Program | D=1V22PBW | E=Street and Transportation Improvements 2017 bond program | F=6.20 | G=Thoroughfares | H=Capital Outlay | I=0 | J=0 | K=-274.31 | L=-274.31
+r3: A=2026 | B=BP24 | C=2024 General Obligation Bond Program | D=1Y00PKR | E=Park and Recreation Facilities (B) | F=0 | G=NONE | H=Capital Outlay | I=0 | J=0 | K=-49443.9 | L=-49443.9
+r4: A=2026 | B=CNPL | C=Consolidated Plan Funds | D=CD25PKR | E=CD25PKR | F=0 | G=NONE | H=Contractual & Other Services | I=0 | J=0 | K=122.87 | L=122.87
+r5: A=2026 | B=CVID | C=COVID-19 | D=0A72AA | E=City Council District Fund | F=5.16 | G=City Council Support | H=Capital Outlay | I=0 | J=0 | K=31348.43 | L=31348.43
+r6: A=2026 | B=CVID | C=COVID-19 | D=0A72PKR | E=ARPA Redevelopment | F=5.16 | G=City Council Support | H=Capital Outlay | I=0 | J=0 | K=15084.44 | L=15084.44
+r7: A=2026 | B=DSGO | C=General Obligation Debt Service | D=0981BMS | E=Debt Service BMS | F=0 | G=NONE | H=Contractual & Other Services | I=0 | J=0 | K=3490140.48 | L=3490140.48
+r8: A=2026 | B=DSGO | C=General Obligation Debt Service | D=0981BMS | E=Debt Service BMS | F=0 | G=NONE | H=Debt Svc-Principal | I=0 | J=0 | K=161220000 | L=161220000
+r9: A=2026 | B=DSGO | C=General Obligation Debt Service | D=0981BMS | E=Debt Service BMS | F=0 | G=NONE | H=Debt Svc-Principal | I=159653528 | J=0 | K=0 | L=0
+r10: A=2026 | B=DSGO | C=General Obligation Debt Service | D=0981BMS | E=Debt Service BMS | F=0 | G=NONE | H=Debt Svc-Interest On Bonds | I=0 | J=0 | K=66925339.57 | L=66925339.57
+r11: A=2026 | B=DSGO | C=General Obligation Debt Service | D=0981BMS | E=Debt Service BMS | F=0 | G=NONE | H=Debt Svc-Interest On Bonds | I=67765947 | J=0 | K=0 | L=0
+r12: A=2026 | B=DSGO | C=General Obligation Debt Service | D=0981BMS | E=Debt Service BMS | F=6.24 | G=Fleet Replacement | H=Debt Svc-Principal | I=14320000 | J=0 | K=14320000 | L=14320000
+r13: A=2026 | B=DSGO | C=General Obligation Debt Service | D=0981BMS | E=Debt Service BMS | F=6.24 | G=Fleet Replacement | H=Debt Svc-Interest On Bonds | I=1031040 | J=0 | K=1031040 | L=1031040
+r14: A=2026 | B=DSGO | C=General Obligation Debt Service | D=0981BMS | E=Debt Service BMS | F=8.88 | G=Debt Service | H=Contractual & Other Services | I=38281622 | J=0 | K=37056321.52 | L=37056321.52
+r15: A=2026 | B=DSGO | C=General Obligation Debt Service | D=0981BMS | E=Debt Service BMS | F=8.88 | G=Debt Service | H=Debt Svc-Principal | I=121265114 | J=0 | K=129337863.5 | L=129337863.5
+r16: A=2026 | B=DSGO | C=General Obligation Debt Service | D=0981BMS | E=Debt Service BMS | F=8.88 | G=Debt Service | H=Debt Svc-Interest On Bonds | I=88698081 | J=0 | K=77385906.41 | L=77385906.41
+r17: A=2026 | B=EFOP | C=Enterprise Operating Fund | F=2.53 | G=Water Production and Delivery | H=Personnel Services | I=0 | J=0 | K=0 | L=0
+r18: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=2.19 | G=Floodway Operations | H=Personnel Services | I=10073381 | J=0 | K=8820846.11 | L=8820846.11
+r19: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=2.19 | G=Floodway Operations | H=Supplies & Materials | I=4159805 | J=357709.58 | K=3253328.86 | L=3611038.44
+r20: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=2.19 | G=Floodway Operations | H=Contractual & Other Services | I=2269391 | J=221640.46 | K=1660287.86 | L=1881928.32
+r21: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=2.19 | G=Floodway Operations | H=Capital Outlay | I=582000 | J=388600 | K=833840 | L=1222440
+r22: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=2.19 | G=Floodway Operations | H=Reimbursements | I=-182331 | J=0 | K=0 | L=0
+r23: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=2.20 | G=Floodplain and Drainage Management | H=Personnel Services | I=5469635 | J=0 | K=4460684.47 | L=4460684.47
+r24: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=2.20 | G=Floodplain and Drainage Management | H=Supplies & Materials | I=30392 | J=0 | K=13904.42 | L=13904.42
+r25: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=2.20 | G=Floodplain and Drainage Management | H=Contractual & Other Services | I=424683 | J=7737.77 | K=267497.94 | L=275235.71
+r26: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=3.21 | G=SDM System Wide Expense | H=Personnel Services | I=173046 | J=0 | K=173046 | L=173046
+r27: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=3.21 | G=SDM System Wide Expense | H=Supplies & Materials | I=0 | J=4104.77 | K=22994.1 | L=27098.87
+r28: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=3.21 | G=SDM System Wide Expense | H=Contractual & Other Services | I=25459266 | J=50000 | K=15459120.92 | L=15509120.92
+r29: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=3.21 | G=SDM System Wide Expense | H=Capital Outlay | I=0 | J=163757.05 | K=0 | L=163757.05
+r30: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=3.21 | G=SDM System Wide Expense | H=Transfers Out | I=26509924 | J=0 | K=3480000 | L=3480000
+r31: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=3.21 | G=SDM System Wide Expense | H=Debt Svc-Principal | I=0 | J=0 | K=3480000 | L=3480000
+r32: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=3.21 | G=SDM System Wide Expense | H=Debt Svc-Interest On Bonds | I=0 | J=0 | K=9500 | L=9500
+r33: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=3.22 | G=Neighborhood Drainage Operations | H=Personnel Services | I=9430606 | J=0 | K=7865633.26 | L=7865633.26
+r34: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=3.22 | G=Neighborhood Drainage Operations | H=Supplies & Materials | I=1034750.4 | J=49433.76 | K=533420.07 | L=582853.83
+r35: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=0061SDM | E=Storm Drainage Mgmt Operations | F=3.22 | G=Neighborhood Drainage Operations | H=Contractual & Other Services | I=1566613 | J=164427.13 | K=1101454.4 | L=1265881.53
+... sampled rows:
+r323: A=2026 | B=GNFD | C=General Fund | D=0001DFD | E=Dallas Fire Rescue GF | F=0 | G=NONE | H=Contractual & Other Services | I=0 | J=0 | K=31326.34 | L=31326.34
+r392: A=2026 | B=GNFD | C=General Fund | D=0001DPD | E=Police Department GF | F=1.27 | G=Narcotics | H=Reimbursements | I=-135000 | J=0 | K=-145222.85 | L=-145222.85
+r393: A=2026 | B=GNFD | C=General Fund | D=0001DPD | E=Police Department GF | F=1.29 | G=Police Operational Support | H=Personnel Services | I=51313374 | J=0 | K=47630206.22 | L=47630206.22
+r404: A=2026 | B=GNFD | C=General Fund | D=0001DPD | E=Police Department GF | F=1.31 | G=Police Special Operations | H=Capital Outlay | I=243454 | J=0 | K=341914.64 | L=341914.64
+r457: A=2026 | B=GNFD | C=General Fund | D=0001FRM | E=Facilities and Real Estate Management | F=5.29 | G=Energy Procurement and Monitoring | H=Supplies & Materials | I=2596638 | J=0 | K=2614971.72 | L=2614971.72
+r492: A=2026 | B=GNFD | C=General Fund | D=0001LIB | E=Library GF | F=4.08 | G=Literacy Initiatives, Education & Community Engagement | H=Personnel Services | I=1330283 | J=0 | K=851218.19 | L=851218.19
+r504: A=2026 | B=GNFD | C=General Fund | D=0001MSH | E=City Marshal's Office | F=1.35 | G=Flowerdale Ln and Catamore Ln - Dundee Dr to Royal Chapel Dr | H=Contractual & Other Services | I=0 | J=0 | K=0 | L=0
+r648: A=2026 | B=GNFD | C=General Fund | D=0001PKR | E=Park and Recreation GF | F=4.09 | G=Park Land Maintained | H=Supplies & Materials | I=7154750.62 | J=389072.55 | K=6523894.4 | L=6912966.95
+r689: A=2026 | B=GNFD | C=General Fund | D=0001SEC | E=City Secretary's Office GF | F=5.50 | G=Records Management | H=Contractual & Other Services | I=277797 | J=2093.78 | K=220251.11 | L=222344.89
+r706: A=2026 | B=INSV | C=Internal Service Fund | D=0196EFM | E=Equipment and Fleet Management | F=5.F | G=City Fleet Paint and Body Shop Coordination | H=Personnel Services | I=257164 | J=0 | K=144712.95 | L=144712.95
+r707: A=2026 | B=INSV | C=Internal Service Fund | D=0196EFM | E=Equipment and Fleet Management | F=5.F | G=City Fleet Paint and Body Shop Coordination | H=Supplies & Materials | I=5102 | J=0 | K=4018.93 | L=4018.93
+r756: A=2026 | B=INSV | C=Internal Service Fund | D=0199POM | E=Express Business Center POM | F=5.B | G=Business Services | H=Supplies & Materials | I=1915823 | J=165510.37 | K=2015601.6 | L=2181111.97
+r800: A=2026 | B=OTHO | C=Other Operating Fund | D=0278PER | E=Employee Benefits Administration | F=5.J | G=Benefits Administration | H=Supplies & Materials | I=22755 | J=0 | K=3552.72 | L=3552.72
+r856: A=2027 | B=EFOP | C=Enterprise Operating Fund | D=0100DWU | E=Water Utilities DWU | F=2.53 | G=Water Production and Delivery | H=Transfers Out | I=3117786 | J=0 | K=0 | L=0
+r860: A=2027 | B=EFOP | C=Enterprise Operating Fund | D=0100DWU | E=Water Utilities DWU | F=2.54 | G=Water Utilities Capital Program Management | H=Reimbursements | I=-375000 | J=0 | K=0 | L=0
+r953: A=2027 | B=GNFD | C=General Fund | D=0001ATT | E=City Attorney's Office GF | F=1.28 | G=Police Legal Liaison | H=Personnel Services | I=684605 | J=0 | K=0 | L=0
+r1001: A=2027 | B=GNFD | C=General Fund | D=0001CCO | E=City Controller's Office GF | F=5.62 | G=Financial Compliance, Auditing and Monitoring | H=Personnel Services | I=379787 | J=0 | K=0 | L=0
+r1053: A=2027 | B=GNFD | C=General Fund | D=0001CTS | E=Court and Detention Services GF | F=1.06 | G=Dallas City Marshal | H=Contractual & Other Services | I=1647985 | J=0 | K=0 | L=0
+r1124: A=2027 | B=GNFD | C=General Fund | D=0001DPD | E=Police Department GF | F=1.21 | G=Police Administrative Support | H=Contractual & Other Services | I=5138947 | J=0 | K=0 | L=0
+r1128: A=2027 | B=GNFD | C=General Fund | D=0001DPD | E=Police Department GF | F=1.22 | G=Police Community Outreach | H=Supplies & Materials | I=149968 | J=0 | K=0 | L=0
+r1145: A=2027 | B=GNFD | C=General Fund | D=0001DPD | E=Police Department GF | F=1.26 | G=Police Investigation of Vice Related Crimes | H=Contractual & Other Services | I=408167 | J=0 | K=0 | L=0
+r1152: A=2027 | B=GNFD | C=General Fund | D=0001DPD | E=Police Department GF | F=1.29 | G=Police Operational Support | H=Contractual & Other Services | I=28703043 | J=3600 | K=0 | L=3600
+r1182: A=2027 | B=GNFD | C=General Fund | D=0001ECR | E=Office of Emergency Management | F=5.82 | G=Emergency Management and Crisis Response | H=Personnel Services | I=5018254 | J=0 | K=0 | L=0
+r1192: A=2027 | B=GNFD | C=General Fund | D=0001FRM | E=Facilities and Real Estate Management | F=2.07 | G=Capital Facilities | H=Contractual & Other Services | I=141983 | J=0 | K=0 | L=0
+r1195: A=2027 | B=GNFD | C=General Fund | D=0001FRM | E=Facilities and Real Estate Management | F=2.35 | G=Real Estate and Relocation | H=Contractual & Other Services | I=214018 | J=0 | K=0 | L=0
+r1251: A=2027 | B=GNFD | C=General Fund | D=0001OFS | E=Non-Departmental | F=2.46 | G=Tax Increment Financing Districts Payments | H=Contractual & Other Services | I=101740541 | J=0 | K=0 | L=0
+r1356: A=2027 | B=GNFD | C=General Fund | D=0001PKR | E=Park and Recreation GF | F=4.09 | G=Park Land Maintained | H=Contractual & Other Services | I=15758517 | J=12235.94 | K=0 | L=12235.94
+r1390: A=2027 | B=GNFD | C=General Fund | D=0001SEC | E=City Secretary's Office GF | F=5.23 | G=Customer Service | H=Supplies & Materials | I=1204 | J=0 | K=0 | L=0
+r1438: A=2027 | B=INSV | C=Internal Service Fund | D=0198DSV | E=Information Technology DSV | F=5.C | G=Business Technology Services | H=Transfers Out | I=494800 | J=0 | K=0 | L=0
+r1469: A=2027 | B=INSV | C=Internal Service Fund | D=0294PBW | E=Public Works - Office of the Bond Program | F=2.27 | G=Administration and Interagency Management | H=Personnel Services | I=1004309 | J=0 | K=0 | L=0
+... last rows:
+r1492: A=2027 | B=OTHO | C=Other Operating Fund | D=0278PER | E=Employee Benefits Administration | F=5.J | G=Benefits Administration | H=Personnel Services | I=1222334 | J=0 | K=0 | L=0
+r1493: A=2027 | B=OTHO | C=Other Operating Fund | D=0278PER | E=Employee Benefits Administration | F=5.J | G=Benefits Administration | H=Supplies & Materials | I=22755 | J=0 | K=0 | L=0
+r1494: A=2027 | B=OTHO | C=Other Operating Fund | D=0278PER | E=Employee Benefits Administration | F=5.J | G=Benefits Administration | H=Contractual & Other Services | I=848815 | J=0 | K=0 | L=0
+r1495: A=2027 | B=OTHO | C=Other Operating Fund | D=0278PER | E=Employee Benefits Administration | F=5.J | G=Benefits Administration | H=Transfers Out | I=88487 | J=0 | K=0 | L=0
+r1496: A=2027 | B=OTHS | C=Other - State Reimbursements | D=0164PBW | E=Transportation Regulation | F=2.36 | G=Regulation and Enforcement of For Hire Transportation | H=Personnel Services | I=498320 | J=0 | K=0 | L=0
+r1497: A=2027 | B=OTHS | C=Other - State Reimbursements | D=0164PBW | E=Transportation Regulation | F=2.36 | G=Regulation and Enforcement of For Hire Transportation | H=Supplies & Materials | I=5353 | J=0 | K=0 | L=0
+r1498: A=2027 | B=OTHS | C=Other - State Reimbursements | D=0164PBW | E=Transportation Regulation | F=2.36 | G=Regulation and Enforcement of For Hire Transportation | H=Contractual & Other Services | I=179995 | J=0 | K=0 | L=0
+r1499: A=2027 | B=OTHS | C=Other - State Reimbursements | D=0164PBW | E=Transportation Regulation | F=2.36 | G=Regulation and Enforcement of For Hire Transportation | H=Transfers Out | I=30405 | J=0 | K=0 | L=0
+... column profiles (data rows below Excel row 1):
+  A [BFY]: {"non_empty": 1498, "numeric": 1498, "min": "2026", "max": "2027", "sum": "3035637", "distinct": 2, "value_counts": {"2026": 809, "2027": 689}}
+  B [FTYP]: {"non_empty": 1498, "distinct": 12, "value_counts": {"GNFD": 975, "EFOP": 284, "INSV": 178, "OTHO": 28, "DSGO": 17, "OTHS": 8, "CVID": 2, "STGT": 2, "BP17": 1, "BP24": 1, "CNPL": 1, "OTPK": 1}}
+  C [FUNDTYPE]: {"non_empty": 1498, "distinct": 12, "value_counts": {"General Fund": 975, "Enterprise Operating Fund": 284, "Internal Service Fund": 178, "Other Operating Fund": 28, "General Obligation Debt Service": 17, "Other - State Reimbursements": 8, "COVID-19": 2, "State Grant": 2, "2017 General Obligation Bond Program": 1, "2024 General Obligation Bond Program": 1, "Consolidated Plan Funds": 1, "Other Park Recreation": 1}}
+  D [APPR]: {"non_empty": 1497, "distinct": 75, "top_values": {"0001PBW": 104, "0001DPD": 103, "0100DWU": 95, "0001PKR": 71, "0001DFD": 65, "0196EFM": 58}}
+  E [DEPARTMENT]: {"non_empty": 1497, "distinct": 73, "top_values": {"Public Works GF": 104, "Police Department GF": 103, "Water Utilities DWU": 95, "Park and Recreation GF": 71, "Dallas Fire Rescue GF": 65, "Planning and Development": 62}}
+  F [SVC]: {"non_empty": 1498, "distinct": 192, "top_values": {"0": 62, "9.99": 48, "2.27": 18, "5.84": 18, "2.12": 16, "5.43": 16}}
+  G [SERVICE]: {"non_empty": 1498, "distinct": 192, "top_values": {"NONE": 62, "Department Support": 48, "Administration and Interagency Management": 18, "Construction Management, Engineering, & Inspection": 18, "Dallas Love Field": 16, "Land Surveying Services": 16}}
+  H [OBJECTGROUP]: {"non_empty": 1498, "distinct": 9, "value_counts": {"Contractual & Other Services": 411, "Personnel Services": 366, "Supplies & Materials": 359, "Reimbursements": 162, "Transfers Out": 92, "Capital Outlay": 75, "Debt Svc-Interest On Bonds": 20, "Debt Svc-Principal": 11, "Interest On Notes-Debt Service": 2}}
+  I [BUDCURR]: {"non_empty": 1498, "numeric": 1498, "min": "-26819831", "max": "366439864", "sum": "8798063822", "distinct": 1323, "top_values": {"0": 104, "10000": 5, "2200": 4, "1000": 3, "3636": 3, "-107000": 2}}
+  J [ENCBFY]: {"non_empty": 1498, "numeric": 1498, "min": "-107184.92", "max": "14121203.81", "sum": "107239901.2", "distinct": 300, "top_values": {"0": 1198, "50000": 2, "-107184.92": 1, "100": 1, "100.73": 1, "100677.6": 1}}
+  K [EXPBFY]: {"non_empty": 1498, "numeric": 1498, "min": "-12058625.2", "max": "326624726.3", "sum": "4117308985", "distinct": 680, "top_values": {"0": 817, "2000000": 2, "3480000": 2, "-100769.1": 1, "-10164402.05": 1, "-1031511.36": 1}}
+  L [ENCEXP]: {"non_empty": 1498, "numeric": 1498, "min": "-12058625.2", "max": "326624726.3", "sum": "4224548886", "distinct": 717, "top_values": {"0": 780, "2000000": 2, "3480000": 2, "-100769.1": 1, "-10164402.05": 1, "-1031511.36": 1}}

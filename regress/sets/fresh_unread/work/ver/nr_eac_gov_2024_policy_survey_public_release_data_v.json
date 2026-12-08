@@ -1,0 +1,35 @@
+{
+ "id": "nr_eac_gov_2024_policy_survey_public_release_data_v",
+ "answers": [
+  {
+   "id": "nr_eac_gov_2024_policy_survey_public_release_data_v#1",
+   "answer": "26",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nresult = int((pd.to_numeric(df['Q12OE'], errors='coerce') == 16).sum())"
+  },
+  {
+   "id": "nr_eac_gov_2024_policy_survey_public_release_data_v#2",
+   "answer": "874.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nages = pd.to_numeric(df['Q12OE'], errors='coerce')\nresult = float(ages[ages > 0].sum())"
+  },
+  {
+   "id": "nr_eac_gov_2024_policy_survey_public_release_data_v#3",
+   "answer": "16.51",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nages = pd.to_numeric(df['Q12OE'], errors='coerce')\nvalid_ages = ages[ages > 0]\nresult = round(float(valid_ages.mean()), 2)"
+  },
+  {
+   "id": "nr_eac_gov_2024_policy_survey_public_release_data_v#4",
+   "answer": "33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nyears = pd.to_numeric(df['Q39CalendarYears'], errors='coerce')\nresult = int(years[years > 0].sum())"
+  },
+  {
+   "id": "nr_eac_gov_2024_policy_survey_public_release_data_v#5",
+   "answer": "[\"NEBRASKA\", \"NORTH DAKOTA\", \"WEST VIRGINIA\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nresult = df[df['Q12'].str.startswith('2', na=False)]['STATE_FULL'].tolist()"
+  },
+  {
+   "id": "nr_eac_gov_2024_policy_survey_public_release_data_v#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nak_excuse = df.loc[df['STATE'] == 'AK', 'Q24'].values[0]\nresult = 'yes' if ak_excuse.startswith('1') else 'no'"
+  }
+ ]
+}

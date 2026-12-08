@@ -1,0 +1,66 @@
+{
+ "id": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020",
+ "file": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx",
+ "questions": [
+  {
+   "question": "how many counties have 0 crp acres expiring in fy 2020?",
+   "sheet": "EXPIRECOUNTY",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "354",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df.iloc[:, 2].astype(str).str.contains('FIPS', na=False)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['STATE'].notna() & (data['STATE'].astype(str).str.upper() != 'TOTAL') & data['COUNTY'].notna()]\n\ncol_2020 = [c for c in data.columns if str(c).split('.')[0].strip() == '2020'][0]\nval_2020 = pd.to_numeric(data[col_2020], errors='coerce')\nresult = int((val_2020 == 0).sum())",
+   "qid": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#1"
+  },
+  {
+   "question": "total crp acres expiring nationwide in fiscal 2020",
+   "sheet": "EXPIRECOUNTY",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5350732",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df.iloc[:, 2].astype(str).str.contains('FIPS', na=False)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['STATE'].notna() & (data['STATE'].astype(str).str.upper() != 'TOTAL') & data['COUNTY'].notna()]\n\ncol_2020 = [c for c in data.columns if str(c).split('.')[0].strip() == '2020'][0]\nresult = int(pd.to_numeric(data[col_2020], errors='coerce').sum())",
+   "qid": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#2"
+  },
+  {
+   "question": "What is the average annual number of CRP acres scheduled to expire nationwide across the fiscal years from 2020 through 2030?",
+   "sheet": "EXPIRECOUNTY",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1812022",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df.iloc[:, 2].astype(str).str.contains('FIPS', na=False)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['STATE'].notna() & (data['STATE'].astype(str).str.upper() != 'TOTAL') & data['COUNTY'].notna()]\n\ntarget_years = [str(y) for y in range(2020, 2031)]\ncols = [c for c in data.columns if str(c).split('.')[0].strip() in target_years]\nyearly_sums = [pd.to_numeric(data[c], errors='coerce').sum() for c in cols]\nresult = int(round(sum(yearly_sums) / len(yearly_sums)))",
+   "qid": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#3"
+  },
+  {
+   "question": "Taking all reporting counties together, what is the total number of CRP acres scheduled to expire across all years through 2031 and beyond?",
+   "sheet": "EXPIRECOUNTY",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "21924930",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df.iloc[:, 2].astype(str).str.contains('FIPS', na=False)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['STATE'].notna() & (data['STATE'].astype(str).str.upper() != 'TOTAL') & data['COUNTY'].notna()]\n\nyear_cols = data.columns[3:]\nresult = int(sum(pd.to_numeric(data[c], errors='coerce').sum() for c in year_cols))",
+   "qid": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#4"
+  },
+  {
+   "question": "Between Beaver County and Cimarron County in Oklahoma, which had more CRP acreage expiring in fiscal year 2020?",
+   "sheet": "EXPIRECOUNTY",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "BEAVER",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df.iloc[:, 2].astype(str).str.contains('FIPS', na=False)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['STATE'].notna() & (data['STATE'].astype(str).str.upper() != 'TOTAL') & data['COUNTY'].notna()]\n\ncol_2020 = [c for c in data.columns if str(c).split('.')[0].strip() == '2020'][0]\nok_data = data[data['STATE'].astype(str).str.strip().str.upper() == 'OKLAHOMA']\nbeaver_val = pd.to_numeric(ok_data[ok_data['COUNTY'].astype(str).str.strip().str.upper() == 'BEAVER'][col_2020], errors='coerce').values[0]\ncimarron_val = pd.to_numeric(ok_data[ok_data['COUNTY'].astype(str).str.strip().str.upper() == 'CIMARRON'][col_2020], errors='coerce').values[0]\nresult = 'BEAVER' if beaver_val > cimarron_val else 'CIMARRON'",
+   "qid": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#5"
+  },
+  {
+   "question": "which fiscal year between 2020 and 2030 has the lowest total expiring crp acreage nationwide?",
+   "sheet": "EXPIRECOUNTY",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2028",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df.iloc[:, 2].astype(str).str.contains('FIPS', na=False)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['STATE'].notna() & (data['STATE'].astype(str).str.upper() != 'TOTAL') & data['COUNTY'].notna()]\n\ntarget_years = [str(y) for y in range(2020, 2031)]\ncols = [c for c in data.columns if str(c).split('.')[0].strip() in target_years]\nsums = {str(c).split('.')[0].strip(): pd.to_numeric(data[c], errors='coerce').sum() for c in cols}\nresult = min(sums, key=sums.get)",
+   "qid": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#6"
+  }
+ ]
+}

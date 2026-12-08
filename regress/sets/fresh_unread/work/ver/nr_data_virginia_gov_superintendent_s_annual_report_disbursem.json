@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\ngov_idx = df[df[1].astype(str).str.strip().str.upper() == \"GOVERNOR'S SCHOOLS\"].index[0]\nsped_idx = df[df[1].astype(str).str.strip().str.upper() == \"REGIONAL SPED PROGRAMS\"].index[0]\n\ngov_df = df.iloc[gov_idx + 1:sped_idx].copy()\ngov_df = gov_df.dropna(subset=[1])\ngov_df = gov_df[gov_df[1].astype(str).str.strip() != '']\ntotal_disb = pd.to_numeric(gov_df[18], errors='coerce')\nresult = int((total_disb > 2000000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#2",
+   "answer": "665.44",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\ntowns_idx = df[df[1].astype(str).str.strip().str.upper() == 'TOWNS'].index[0]\nsubtotal_idx = df[df[1].astype(str).str.strip().str.upper() == 'SCHOOL DIVISION SUBTOTAL'].index[0]\n\ntowns_df = df.iloc[towns_idx + 1:subtotal_idx].copy()\ntowns_df = towns_df.dropna(subset=[1])\ntowns_df = towns_df[towns_df[1].astype(str).str.strip() != '']\nadm = pd.to_numeric(towns_df[2], errors='coerce').dropna()\nresult = float(adm.mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#3",
+   "answer": "2846099.19",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\ncte_idx = df[df[1].astype(str).str.strip().str.upper() == 'REGIONAL CAREER/TECH PROGRAMS'].index[0]\nalt_idx = df[df[1].astype(str).str.strip().str.upper() == 'REGIONAL ALT ED PROGRAMS'].index[0]\n\ncte_df = df.iloc[cte_idx + 1:alt_idx].copy()\ncte_df = cte_df.dropna(subset=[1])\ncte_df = cte_df[cte_df[1].astype(str).str.strip() != '']\nadult_ed = pd.to_numeric(cte_df[12], errors='coerce').fillna(0)\nresult = float(adult_ed.sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#4",
+   "answer": "67005864.96",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\nsped_idx = df[df[1].astype(str).str.strip().str.upper() == 'REGIONAL SPED PROGRAMS'].index[0]\ncte_idx = df[df[1].astype(str).str.strip().str.upper() == 'REGIONAL CAREER/TECH PROGRAMS'].index[0]\n\nsped_df = df.iloc[sped_idx + 1:cte_idx].copy()\nsped_df = sped_df.dropna(subset=[1])\nsped_df = sped_df[sped_df[1].astype(str).str.strip() != '']\ninstruction = pd.to_numeric(sped_df[4], errors='coerce').fillna(0)\nresult = float(instruction.sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#5",
+   "answer": "[\"Thomas Jefferson High School\", \"Maggie L. Walker\", \"Appomattox Regional\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\ngov_idx = df[df[1].astype(str).str.strip().str.upper() == \"GOVERNOR'S SCHOOLS\"].index[0]\nsped_idx = df[df[1].astype(str).str.strip().str.upper() == \"REGIONAL SPED PROGRAMS\"].index[0]\n\ngov_df = df.iloc[gov_idx + 1:sped_idx].copy()\ngov_df = gov_df.dropna(subset=[1])\ngov_df = gov_df[gov_df[1].astype(str).str.strip() != '']\ngov_df['disb'] = pd.to_numeric(gov_df[18], errors='coerce')\ntop3 = gov_df.sort_values(by='disb', ascending=False).head(3)\nresult = [str(name).strip() for name in top3[1].tolist()]"
+  },
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#6",
+   "answer": "Massanutten",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\ncte_idx = df[df[1].astype(str).str.strip().str.upper() == 'REGIONAL CAREER/TECH PROGRAMS'].index[0]\nalt_idx = df[df[1].astype(str).str.strip().str.upper() == 'REGIONAL ALT ED PROGRAMS'].index[0]\n\ncte_df = df.iloc[cte_idx + 1:alt_idx].copy()\ncte_df = cte_df.dropna(subset=[1])\ncte_df = cte_df[cte_df[1].astype(str).str.strip() != '']\ncte_df['adult_ed'] = pd.to_numeric(cte_df[12], errors='coerce').fillna(0)\nmax_row = cte_df.loc[cte_df['adult_ed'].idxmax()]\nresult = str(max_row[1]).strip()"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20",
+ "file": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv",
+ "questions": [
+  {
+   "question": "number of affordable housing project sites located in council district 1",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "107",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nresult = int((df['SITE  COUNCIL DISTRICT'] == 1).sum())",
+   "qid": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#1"
+  },
+  {
+   "question": "total supportive housing units across all supportive housing developments",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "13070",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nresult = int(df[df['SUPPORTIVE HOUSING'] == 'Yes']['SH UNITS PER SITE'].sum())",
+   "qid": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#2"
+  },
+  {
+   "question": "What is the average number of supportive housing units per site among developments designated as supportive housing, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "46.02",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nresult = round(float(df[df['SUPPORTIVE HOUSING'] == 'Yes']['SH UNITS PER SITE'].mean()), 2)",
+   "qid": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#3"
+  },
+  {
+   "question": "For affordable housing projects that reported employment impacts, what was the average number of jobs created per project, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "195.81",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nresult = round(float(df['JOBS'].mean()), 2)",
+   "qid": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#4"
+  },
+  {
+   "question": "year with the most projects placed in service",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2008",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nvalid_dates = df[df['IN-SERVICE DATE'] != 'Development']['IN-SERVICE DATE']\nresult = str(valid_dates.value_counts().idxmax())",
+   "qid": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#5"
+  },
+  {
+   "question": "Which three construction types are most frequently used across the housing developments listed in the dataset?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"NEW CONSTRUCTION\", \"REHAB\", \"ACQUISITION + REHAB\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nresult = df['CONSTRUCTION TYPE'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#6"
+  }
+ ]
+}

@@ -1,0 +1,417 @@
+FILE nr_data_cnra_ca_gov_data_for_calculating_efficient_outdoor_w.xlsx (Excel workbook) with 1 sheet(s): ["2026_Fiscal_Year_Annual_Data"]
+
+### Sheet "2026_Fiscal_Year_Annual_Data": 413 rows x 7 columns (Excel rows 1..413, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=Supplier_Number | B=Supplier_ID | C=ORG_ID | D=Supplier_Name | E=2026_ETo_Inches | F=2026_Total_Precipitation_Inches | G=2026_Effective_Precipitation_Inches
+r2: A=1 | B=ADELANTOCITY001 | C=13 | D=City of Adelanto Water District | E=66.74 | F=6.25 | G=1.56
+r3: A=2 | B=ALAMEDACOUNT002 | C=23 | D=Alameda County Water District | E=45.34 | F=15.92 | G=3.98
+r4: A=3 | B=ALCOWATERSER003 | C=25 | D=Alco Water Service | E=48.07 | F=19.08 | G=4.77
+r5: A=4 | B=ALHAMBRACITY004 | C=30 | D=Alhambra City Of | E=54.1 | F=20.73 | G=4.72
+r6: A=5 | B=AMADORWATERA005 | C=55 | D=Amador Water Agency | E=52.85 | F=33.22 | G=7.51
+r7: A=6 | B=AMERICANCANY006 | C=57 | D=American Canyon City Of | E=47.48 | F=20.43 | G=5.11
+r8: A=7 | B=ANAHEIMCITYO007 | C=64 | D=Anaheim City Of | E=51.34 | F=15.07 | G=3.77
+r9: A=8 | B=CITYOFANDERS008 | C=66 | D=Anderson City Of | E=53.11 | F=32.04 | G=8.01
+r10: A=9 | B=ANTIOCHCITYO009 | C=82 | D=Antioch City Of | E=50.75 | F=12.81 | G=3.2
+r11: A=10 | B=APPLEVALLEYR010 | C=87 | D=Apple Valley Ranchos Water Company | E=66.6 | F=5.66 | G=1.42
+r12: A=11 | B=ARCADIACITYO011 | C=93 | D=Arcadia City Of | E=55.96 | F=22.28 | G=4.86
+r13: A=12 | B=CITYOFARCATA012 | C=94 | D=Arcata City Of | E=33 | F=40.96 | G=10.24
+r14: A=13 | B=ARROYOGRANDE013 | C=99 | D=Arroyo Grande City Of | E=47.67 | F=19.01 | G=4.75
+r15: A=14 | B=ARVINCOMMUNI014 | C=102 | D=Arvin Community Service District | E=66.04 | F=8.27 | G=2.07
+r16: A=15 | B=ATASCADEROMU015 | C=107 | D=Atascadero Mutual Water Company | E=51.58 | F=25.92 | G=6.23
+r17: A=16 | B=ATWATERCITYO016 | C=110 | D=Atwater City Of | E=55.1 | F=13.31 | G=3.33
+r18: A=17 | B=AZUSACITYOFW017 | C=117 | D=Azusa light and Water | E=56.63 | F=21.34 | G=5.16
+r19: A=18 | B=BAKERSFIELDC018 | C=123 | D=Bakersfield City Of | E=62.51 | F=8.45 | G=2.11
+r20: A=19 | B=BAKMANWATERC019 | C=124 | D=Bakman Water Company | E=57.07 | F=12.28 | G=3.07
+r21: A=20 | B=BANNINGCITYO020 | C=129 | D=Banning City Of | E=62.85 | F=13.06 | G=3.26
+r22: A=21 | B=BEAUMONTCHER021 | C=159 | D=Beaumont - Cherry Valley Water District | E=62.01 | F=12.91 | G=3.23
+r23: A=22 | B=BELLAVISTAWA022 | C=167 | D=Bella Vista Water District | E=52.56 | F=42.29 | G=10.2
+r24: A=23 | B=BELLFLOWERSO023 | C=170 | D=Bellflower - Somerset Mutual Water Company | E=49.57 | F=14.94 | G=3.74
+r25: A=24 | B=BENICIACITYO024 | C=178 | D=Benicia City Of | E=47.92 | F=17.49 | G=4.37
+r26: A=25 | B=BEVERLYHILLS025 | C=193 | D=Beverly Hills City Of | E=52.37 | F=21 | G=4.46
+r27: A=26 | B=BIGBEARCITYC026 | C=197 | D=Big Bear Community Services District | E=56.94 | F=18.08 | G=4.52
+r28: A=27 | B=BIGBEARLAKEC027 | C=198 | D=Big Bear Lake City Of. | E=55.99 | F=22.09 | G=5.52
+r29: A=28 | B=BLYTHECITYOF028 | C=241 | D=Blythe City Of | E=80.5 | F=3.3 | G=0.83
+r30: A=29 | B=BRAWLEYCITYO029 | C=262 | D=Brawley_ City of | E=80.33 | F=3.32 | G=0.83
+r31: A=30 | B=BREACITYOFWA030 | C=263 | D=Brea City Of | E=52.76 | F=17.79 | G=4.45
+r32: A=31 | B=BRENTWOODCIT031 | C=264 | D=Brentwood  City Of | E=51.23 | F=12.16 | G=3.04
+r33: A=32 | B=BUENAPARKCIT032 | C=283 | D=Buena Park City Of | E=50 | F=14.18 | G=3.55
+r34: A=33 | B=BURBANKCITYO033 | C=285 | D=Burbank City Of | E=55.22 | F=22.98 | G=4.4
+r35: A=34 | B=BURLINGAMECI034 | C=286 | D=Burlingame City Of | E=41.58 | F=21 | G=5.25
+r36: A=35 | B=CALAVERASWDI035 | C=351 | D=Calaveras County Water District | E=51.32 | F=34.68 | G=8.28
+r37: A=36 | B=CALEXICOCITY036 | C=353 | D=Calexico City Of | E=77.28 | F=3.11 | G=0.78
+r38: A=37 | B=LOSANGELESCA037 | C=368 | D=California American Water Company - Los Angeles Division | E=54.87 | F=21.14 | G=4.79
+r39: A=38 | B=MONTEREYDIST038 | C=369 | D=California American Water Company - Monterey District | E=41.23 | F=20.89 | G=5.22
+r40: A=39 | B=SACRAMENTODI039 | C=372 | D=California American Water Company - Sacramento District | E=54.78 | F=20.77 | G=5.19
+r41: A=40 | B=SANDIEGOCALI040 | C=373 | D=California American Water Company- San Diego District | E=49.57 | F=9.38 | G=2.35
+r42: A=41 | B=VENTURADISTI041 | C=376 | D=California American Water Company - Ventura District | E=51.79 | F=20.34 | G=4.82
+r43: A=42 | B=CALIFORNIACI042 | C=378 | D=California City | E=71.67 | F=7.81 | G=1.95
+r44: A=43 | B=BAKERSFIELDC043 | C=386 | D=California Water Service Company Bakersfield | E=63.22 | F=9.58 | G=2.39
+r45: A=44 | B=BEARGULCHCAL044 | C=387 | D=California Water Service Company Bear Gulch | E=39.72 | F=27.02 | G=6.75
+r46: A=45 | B=CHICOCALIFOR045 | C=388 | D=California Water Service Company Chico District | E=52.53 | F=28.42 | G=7.1
+r47: A=46 | B=DOMINGUEZCAL046 | C=391 | D=California Water Service Company Dominguez | E=47.19 | F=14.47 | G=3.62
+r48: A=47 | B=EASTLOSANGEL047 | C=392 | D=California Water Service Company East Los Angeles | E=52.58 | F=18.45 | G=4.61
+r49: A=48 | B=HERMOSAREDON048 | C=396 | D=California Water Service Company Hermosa/Redondo | E=46.45 | F=14.1 | G=3.52
+r50: A=49 | B=LIVERMORECAL049 | C=401 | D=California Water Service Company Livermore | E=48.55 | F=14.88 | G=3.72
+r51: A=50 | B=LOSALTOSCALI050 | C=402 | D=California Water Service Company Los Altos/Suburban | E=43.64 | F=18.25 | G=4.56
+r52: A=51 | B=MARYSVILLECA051 | C=405 | D=California Water Service Company Marysville | E=53.64 | F=21.77 | G=5.44
+r53: A=52 | B=CWSMEDPENINS052 | C=420 | D=California Water Service Company Mid Peninsula | E=41.73 | F=20.03 | G=5.01
+r54: A=53 | B=OROVILLECALI053 | C=412 | D=California Water Service Company Oroville | E=52.53 | F=28.54 | G=7.13
+r55: A=54 | B=PALOSVERDESC054 | C=413 | D=California Water Service Company Palos Verdes | E=43.79 | F=16.86 | G=4.21
+r56: A=55 | B=SALINASCALIF055 | C=417 | D=California Water Service Company Salinas District | E=46.65 | F=18.35 | G=4.59
+r57: A=56 | B=SELMACALIFOR056 | C=421 | D=California Water Service Company Selma | E=57.7 | F=12.24 | G=3.06
+r58: A=57 | B=SOUTHSANFRAN057 | C=422 | D=California Water Service Company South San Francisco | E=40.37 | F=22.75 | G=5.69
+r59: A=58 | B=STOCKTONCALI058 | C=424 | D=California Water Service Company Stockton | E=53.74 | F=17.98 | G=4.49
+r60: A=59 | B=VISALIACALIF059 | C=427 | D=California Water Service Company Visalia | E=57.62 | F=12.16 | G=3.04
+r61: A=60 | B=WESTLAKECALI060 | C=428 | D=California Water Service Company Westlake | E=52 | F=21.56 | G=4.57
+r62: A=61 | B=CAMARILLOCIT061 | C=443 | D=Camarillo City Of | E=51.7 | F=19.32 | G=4.63
+r63: A=62 | B=CAMBRIACOMMU062 | C=445 | D=Cambria Community Service Distr.ict | E=45.42 | F=19.52 | G=4.88
+r64: A=63 | B=CAMROSAWATER063 | C=467 | D=Camrosa Water District | E=52.93 | F=19.25 | G=4.61
+r65: A=64 | B=CARLSBADMUNI064 | C=478 | D=Carlsbad Municipal Water District | E=49.17 | F=11.41 | G=2.85
+r66: A=65 | B=CARMICHAELWA065 | C=481 | D=Carmichael Water District | E=54.82 | F=21.79 | G=5.45
+r67: A=66 | B=CARPINTERIAC066 | C=485 | D=Carpinteria Valley Water District | E=49.4 | F=31.91 | G=5.34
+r68: A=67 | B=SANTACLARITA067 | C=4993 | D=Castaic Lake Water Agency Santa Clarita Water Division | E=61.58 | F=22.77 | G=4.96
+r69: A=68 | B=CERESCITYOFW068 | C=522 | D=Ceres City Of | E=53.97 | F=14.33 | G=3.58
+r70: A=69 | B=CERRITOSCITY069 | C=524 | D=Cerritos City Of | E=49.74 | F=14.16 | G=3.54
+r71: A=70 | B=CHINOCITYOFW070 | C=545 | D=Chino City of | E=57.24 | F=14.12 | G=3.53
+r72: A=71 | B=CHINOHILLSCI071 | C=547 | D=Chino Hills City Of | E=55.29 | F=17.17 | G=4.29
+r73: A=72 | B=CITYOFCHOWCH072 | C=2979 | D=City of Chowchilla | E=56.61 | F=11.87 | G=2.97
+r74: A=73 | B=CITRUSHEIGHT073 | C=561 | D=Citrus Heights Water District | E=54.75 | F=23.34 | G=5.84
+r75: A=74 | B=CLOVERDALECI074 | C=572 | D=Cloverdale  City Of | E=45.74 | F=40.26 | G=7.45
+r76: A=75 | B=CLOVISCITYOF075 | C=574 | D=Clovis City Of | E=56.35 | F=13.01 | G=3.25
+r77: A=76 | B=COACHELLACIT076 | C=575 | D=Coachella City Of | E=79.15 | F=4.28 | G=1.07
+r78: A=77 | B=COACHELLAVAL077 | C=577 | D=Coachella Valley Water District | E=75.69 | F=4.9 | G=1.22
+r79: A=78 | B=COALINGACITY078 | C=578 | D=Coalinga City Of | E=63.34 | F=7.94 | G=1.99
+r80: A=79 | B=COASTSIDECOU079 | C=583 | D=Coastside County Water District | E=37.82 | F=25.98 | G=6.49
+r81: A=80 | B=COLTONCITYOF080 | C=596 | D=Colton City Of | E=62.14 | F=10.39 | G=2.6
+r82: A=81 | B=COMPTONCITYO081 | C=607 | D=Compton City Of | E=49.11 | F=15.66 | G=3.92
+r83: A=82 | B=CONTRACOSTAW082 | C=613 | D=Contra Costa Water District | E=48.4 | F=16.67 | G=4.17
+r84: A=83 | B=CORCORANCITY083 | C=618 | D=Corcoran City Of | E=59.21 | F=8.82 | G=2.21
+r85: A=84 | B=CORONACITYOF084 | C=624 | D=Corona City Of | E=56.3 | F=12.49 | G=3.12
+r86: A=85 | B=COVINACITYOF085 | C=644 | D=Covina City Of | E=56.09 | F=19.9 | G=4.73
+r87: A=87 | B=CITYOFCRESCE087 | C=649 | D=Crescent City | E=30.42 | F=52.7 | G=12.99
+r88: A=88 | B=CRESCENTAVAL088 | C=651 | D=Crescenta Valley Community Water District | E=55.48 | F=30.33 | G=4.78
+r89: A=89 | B=CRESTLINEVIL089 | C=654 | D=Crestline Village Water District | E=57.31 | F=31.35 | G=5.81
+r90: A=90 | B=CUCAMONGAVAL090 | C=664 | D=Cucamonga Valley Water District | E=59.07 | F=18.48 | G=4.1
+r91: A=91 | B=CUPERTINOCIT091 | C=2175 | D=Cupertino City Of | E=43.41 | F=21.09 | G=5.27
+r92: A=92 | B=DALYCITYWATE092 | C=673 | D=Daly City | E=39.3 | F=23.61 | G=5.9
+r93: A=93 | B=DAVISCITYOFW093 | C=678 | D=Davis City Of | E=54.21 | F=17.57 | G=4.39
+r94: A=94 | B=DELOROWATERC094 | C=699 | D=Del Oro Water Company | E=49 | F=58.41 | G=9.67
+r95: A=95 | B=DELANOCITYOF095 | C=711 | D=Delano City Of | E=59.61 | F=9.31 | G=2.33
+r96: A=96 | B=DESERTWATERA096 | C=727 | D=Desert Water Agency | E=67.71 | F=8.04 | G=2.01
+r97: A=97 | B=DIABLOWATERD097 | C=731 | D=Dlablo Water District | E=51.93 | F=12.98 | G=3.25
+r98: A=98 | B=DINUBACITYOF098 | C=737 | D=Dinuba City Of | E=56.91 | F=12.64 | G=3.16
+r99: A=99 | B=DISCOVERYBAY099 | C=739 | D=Discovery Bay Community Services District | E=52.02 | F=13.32 | G=3.33
+r100: A=100 | B=DOWNEYCITYOF100 | C=748 | D=Downey City Of | E=50.86 | F=16.65 | G=4.16
+r101: A=101 | B=DUBLINSANRAM101 | C=759 | D=Dublin San Ramon Services District | E=47.39 | F=17.86 | G=4.47
+r102: A=102 | B=EASTBAYMUNIC102 | C=775 | D=East Bay Municipal Utility District | E=44.83 | F=21.52 | G=5.38
+r103: A=103 | B=EASTNILESCOM103 | C=784 | D=East Niles Community Services District | E=63.66 | F=9.64 | G=2.41
+r104: A=105 | B=EASTPALOALTO105 | C=787 | D=East Palo Alto City Of | E=43.57 | F=16.58 | G=4.14
+r105: A=106 | B=EASTVALLEYWA106 | C=793 | D=East Valley Water District | E=63.5 | F=13 | G=3.25
+r106: A=107 | B=EASTERNMUNIC107 | C=794 | D=Eastern Municipal Water District | E=60.06 | F=10.15 | G=2.54
+r107: A=108 | B=ELCENTROCITY108 | C=814 | D=El Centro City Of | E=78.27 | F=2.94 | G=0.73
+r108: A=109 | B=ELDORADOIRRI109 | C=816 | D=El Dorado Irrigation District | E=52.82 | F=40.52 | G=8.18
+r109: A=110 | B=ELMONTECITYO110 | C=821 | D=El Monte City Of | E=54.96 | F=18.25 | G=4.54
+r110: A=111 | B=ELSEGUNDOCIT111 | C=827 | D=El Segundo City Of | E=47.94 | F=15.42 | G=3.86
+r111: A=112 | B=ELTOROWATERD112 | C=830 | D=El Toro Water District | E=48.15 | F=14.62 | G=3.66
+r112: A=113 | B=ELKGROVEWATE113 | C=835 | D=Elk Grove Water District | E=54.79 | F=19.86 | G=4.96
+r113: A=114 | B=ELSINOREVALL114 | C=842 | D=Elsinore Valley Municipal Water District | E=54.83 | F=11.9 | G=2.98
+r114: A=115 | B=ESCONDIDOCIT115 | C=851 | D=Escondido City Of | E=54.74 | F=10.69 | G=2.67
+r115: A=116 | B=ESTEROMUNICI116 | C=856 | D=Estero Municipal Improvement District | E=42.46 | F=17.78 | G=4.44
+r116: A=117 | B=HUMBOLDTBAYM117 | C=859 | D=Eureka City Of | E=32.2 | F=36.38 | G=9.1
+r117: A=118 | B=EXETERCITYOF118 | C=863 | D=Exeter, City of | E=57.67 | F=12.02 | G=3.01
+r118: A=119 | B=FAIROAKSWATE119 | C=866 | D=Fair Oaks Water District | E=54.7 | F=24.21 | G=6.05
+r119: A=120 | B=FAIRFIELDCIT120 | C=867 | D=Fairfield City Of | E=50.51 | F=20.44 | G=5.11
+r120: A=121 | B=FALLBROOKPUB121 | C=873 | D=Fallbrook Public Utilities District | E=52.6 | F=13.46 | G=3.37
+r121: A=122 | B=FILLMORECITY122 | C=890 | D=Fillmore City Of | E=56.74 | F=24.06 | G=4.4
+r122: A=123 | B=FOLSOMCITYOF123 | C=904 | D=Folsom City Of | E=54.48 | F=26.58 | G=6.65
+r123: A=124 | B=CITYOFFORTUN124 | C=920 | D=Fortuna City Of | E=33.88 | F=37.47 | G=9.23
+r124: A=125 | B=FOUNTAINVALL125 | C=924 | D=Fountain Valley City Of | E=47.17 | F=13.69 | G=3.42
+r125: A=126 | B=FRESNOCITYOF126 | C=934 | D=Fresno City Of | E=57.4 | F=12.06 | G=3.01
+r126: A=127 | B=FRUITRIDGEVI127 | C=966 | D=Fruitridge Vista Water Company | E=54.84 | F=18.93 | G=4.73
+r127: A=128 | B=FULLERTONCIT128 | C=967 | D=Fullerton City Of | E=51.23 | F=15.39 | G=3.85
+r128: A=129 | B=GALTCITYOFWA129 | C=972 | D=Galt City Of | E=54.51 | F=19.84 | G=4.96
+r129: A=130 | B=GARDENGROVEC130 | C=977 | D=Garden Grove City Of | E=48.63 | F=13.94 | G=3.49
+r130: A=131 | B=GEORGETOWNDI131 | C=990 | D=Georgetown Divide Public Utility District | E=52.55 | F=43.5 | G=8.23
+r131: A=132 | B=GILROYCITYOF132 | C=995 | D=Gilroy City Of | E=48.97 | F=19.96 | G=4.99
+r132: A=133 | B=GLENDALECITY133 | C=1004 | D=Glendale City Of | E=54.96 | F=24.18 | G=4.82
+r133: A=134 | B=GLENDORACITY134 | C=1005 | D=Glendora City Of | E=56.98 | F=23.32 | G=5.49
+r134: A=135 | B=ARTESIAGSWCW135 | C=1029 | D=Golden State Water Company Artesia | E=49.19 | F=13.73 | G=3.43
+r135: A=136 | B=BARSTOWGSWCW136 | C=1030 | D=Golden State Water Company - Barstow | E=72.9 | F=5.71 | G=1.43
+r136: A=137 | B=BAYPOINTGSWC137 | C=1031 | D=Golden State Water Company - Bay Point | E=49.87 | F=15.61 | G=3.9
+r137: A=138 | B=BELLBELLGARD138 | C=1032 | D=Golden State Water Company - Bell-Bell Gardens | E=51.29 | F=17.26 | G=4.05
+r138: A=139 | B=CLAREMONTGSW139 | C=1034 | D=Golden State Water Company - Claremont | E=57.41 | F=19.91 | G=3.81
+r139: A=140 | B=CORDOVAGSWCW140 | C=1036 | D=Golden State Water Company - Cordova | E=54.81 | F=23.09 | G=5.77
+r140: A=141 | B=CULVERCITYGS141 | C=1038 | D=Golden State Wat.er Company - Culver City | E=50.55 | F=18.29 | G=4.57
+r141: A=142 | B=GRAHAMGSWCWA142 | C=1041 | D=Golden State Water Company - Florence Graham | E=50.74 | F=17.03 | G=4.26
+r142: A=143 | B=NORWALKGSWCW143 | C=1049 | D=Golden State Water Company - Norwalk | E=51.15 | F=16.25 | G=4.06
+r143: A=144 | B=ORCUTTGSWCWA144 | C=1052 | D=Golden State Water Company - Orcutt | E=46.68 | F=18.96 | G=4.74
+r144: A=145 | B=PLACENTIAGSW145 | C=1053 | D=Golden State Water Company - Placentia | E=52.39 | F=15.53 | G=3.88
+r145: A=146 | B=SANDIMASGSWC146 | C=1054 | D=Golden State Water Company - San Dimas | E=56.57 | F=20.69 | G=5.06
+r146: A=147 | B=SIMIVALLEYGS147 | C=1057 | D=Golden State Water Company - Simi Valley | E=54.93 | F=21.29 | G=4.78
+r147: A=148 | B=SOUTHARCADIA148 | C=1058 | D=Golden State Water Company - South Arcadia | E=55.61 | F=19 | G=4.75
+r148: A=149 | B=SOUTHSANGABR149 | C=1059 | D=Golden State Water Company - South San Gabriel | E=54.02 | F=19.61 | G=4.68
+r149: A=150 | B=SOUTHWESTGSW150 | C=1060 | D=Golden State Water Company - Southwest | E=48.55 | F=15.8 | G=3.95
+r150: A=151 | B=WESTORANGEGS151 | C=1062 | D=Golden State Water Company - West Orange | E=48.48 | F=13.41 | G=3.35
+r151: A=152 | B=GOLETAWATERD152 | C=1068 | D=Goleta Water District | E=46.71 | F=29.96 | G=5
+r152: A=153 | B=GREATOAKSWAT153 | C=1083 | D=Great Oaks Water Company Incorporated | E=46.56 | F=18.48 | G=4.62
+r153: A=154 | B=GREENFIELDCI154 | C=1093 | D=Greenfield City Of | E=54.53 | F=13.26 | G=3.31
+r154: A=155 | B=GREENFIELDCO155 | C=1094 | D=Greenfield County Water District  · | E=63.73 | F=8.49 | G=2.12
+r155: A=156 | B=GROVELANDCOM156 | C=1109 | D=Groveland Community Services District | E=49.48 | F=29.03 | G=7.26
+r156: A=157 | B=GROVERBEACHC157 | C=1110 | D=Grover Beach City Of | E=46.98 | F=18.3 | G=4.58
+r157: A=158 | B=HANFORDCITYO158 | C=1125 | D=Hanford City Of | E=59.11 | F=10.17 | G=2.54
+r158: A=159 | B=HAWTHORNECIT159 | C=1142 | D=Hawthorne City Of | E=48.68 | F=16.13 | G=3.94
+r159: A=160 | B=HAYWARDCITYO160 | C=1143 | D=Hayward City Of | E=44.85 | F=17.95 | G=4.49
+r160: A=161 | B=HEALDSBURGCI161 | C=1144 | D=Healdsburg City Of | E=45.24 | F=37.9 | G=7.29
+r161: A=162 | B=HELIXWATERDI162 | C=1154 | D=Helix Water District | E=53.79 | F=11.03 | G=2.76
+r162: A=163 | B=HEMETCITYOFW163 | C=1157 | D=Hemet City Of | E=62.75 | F=9.78 | G=2.45
+r163: A=164 | B=HESPERIAWATE164 | C=1166 | D=Hesperia Water District | E=63.32 | F=8.43 | G=2.11
+r164: A=165 | B=HIDESERTWATE165 | C=1167 | D=Hi Desert Water District | E=68.32 | F=5.68 | G=1.42
+r165: A=166 | B=HILLSBOROUGH166 | C=1181 | D=Hillsborough Town Of | E=41.04 | F=23.08 | G=5.77
+r166: A=167 | B=HOLLISTERCIT167 | C=1188 | D=Hollister City Of | E=52.03 | F=15 | G=3.75
+r167: A=168 | B=HUMBOLDTCOMM168 | C=1210 | D=Humboldt Community Services District | E=32.37 | F=38.1 | G=9.52
+r168: A=169 | B=HUNTINGTONBE169 | C=1215 | D=Huntington Beach City Of | E=46.34 | F=13.43 | G=3.36
+r169: A=170 | B=HUNTINGTONPA170 | C=1217 | D=Huntington Park City Of | E=51.1 | F=17.24 | G=4.31
+r170: A=171 | B=IMPERIALCITY171 | C=1225 | D=Imperial City Of | E=78.7 | F=2.98 | G=0.75
+r171: A=172 | B=INDIANWELLSV172 | C=1234 | D=Indian Wells Valley Water District | E=75.64 | F=6.25 | G=1.56
+r172: A=173 | B=INDIOWATERAU173 | C=1236 | D=Indio City Of | E=78.35 | F=4.02 | G=1
+r173: A=174 | B=INGLEWOODCIT174 | C=1238 | D=Inglewood City Of | E=49.69 | F=17.51 | G=4.17
+r174: A=175 | B=IRVINERANCHW175 | C=1245 | D=Irvine Ranch Water District | E=49.45 | F=15.11 | G=3.78
+r175: A=176 | B=JOSHUABASINW176 | C=1270 | D=Joshua Basin Water District | E=71.33 | F=5.03 | G=1.26
+r176: A=177 | B=JURUPACOMMUN177 | C=1273 | D=Jurupa Community Service District | E=59.31 | F=10.86 | G=2.71
+r177: A=178 | B=KERMANCITYOF178 | C=1286 | D=Kerman City Of | E=59.92 | F=10.29 | G=2.57
+r178: A=179 | B=KINGSBURGCIT179 | C=1304 | D=Kingsburg City Of | E=57.55 | F=12.28 | G=3.07
+r179: A=180 | B=LAHABRACITYO180 | C=1324 | D=La Habra City Of | E=52 | F=17.29 | G=4.32
+r180: A=181 | B=LAPALMACITYO181 | C=1327 | D=La Palma City Of | E=49.76 | F=13.63 | G=3.41
+r181: A=182 | B=LAVERNECITYO182 | C=1333 | D=La Verne City Of | E=57.25 | F=21.15 | G=5.14
+r182: A=183 | B=LAGUNABEACHC183 | C=1335 | D=Laguna Beach County Water District | E=46.08 | F=14.18 | G=3.55
+r183: A=184 | B=LAKEARROWHEA184 | C=1343 | D=Lake Arrowhead Community Services District  . | E=57.79 | F=28.3 | G=6.57
+r184: A=185 | B=LAKEHEMETMUN185 | C=1352 | D=Lake Hemet Municipal Water District | E=63.5 | F=10.65 | G=2.66
+r185: A=186 | B=LAKESIDEWATE186 | C=1368 | D=Lakeside Water District | E=55.52 | F=11.38 | G=2.84
+r186: A=187 | B=LAKEWOODCITY187 | C=1370 | D=Lakewood City Of | E=48.65 | F=14.03 | G=3.51
+r187: A=188 | B=LAMONTPUBLIC188 | C=1371 | D=Lamont Public Utility District | E=64.53 | F=8.53 | G=2.13
+r188: A=189 | B=LASVIRGENESM189 | C=1384 | D=Las Virgenes Municipal Water District | E=49.98 | F=23.51 | G=4.38
+r189: A=190 | B=LATHROPCITYO190 | C=1388 | D=Lathrop City Of | E=53.32 | F=15.2 | G=3.8
+r190: A=191 | B=LEMOORECITYO191 | C=1415 | D=Lemoore City Of | E=60.33 | F=8.69 | G=2.17
+r191: A=192 | B=LIBERTYUTILI192 | C=1869 | D=Liberty Utilities | E=49.82 | F=15.49 | G=3.87
+r192: A=193 | B=LINCOLNAVENU193 | C=1425 | D=Lincoln Avenue Water Company | E=55.2 | F=32.81 | G=4.66
+r193: A=194 | B=LINCOLNCITYO194 | C=1424 | D=Lincoln City Of | E=54.33 | F=23.49 | G=5.87
+r194: A=195 | B=LINDACOUNTYW195 | C=1427 | D=Linda County Water District | E=53.78 | F=22.22 | G=5.56
+r195: A=196 | B=LIVERMORECIT196 | C=1443 | D=Livermore City Of | E=48.77 | F=14.49 | G=3.62
+r196: A=197 | B=LIVINGSTONCI197 | C=1444 | D=Livingston City Of | E=54.93 | F=13.37 | G=3.34
+r197: A=198 | B=LODICITYOFWA198 | C=1450 | D=Lodi City Of | E=54.19 | F=19.52 | G=4.88
+r198: A=199 | B=LOMALINDACIT199 | C=1452 | D=Loma Linda City Of | E=62.47 | F=10.15 | G=2.54
+r199: A=200 | B=LOMITACITYOF200 | C=1456 | D=Lomita City Of | E=45.5 | F=15.6 | G=3.9
+r200: A=201 | B=LOMPOCCITYOF201 | C=1459 | D=Lompoc City Of | E=42.08 | F=19.37 | G=4.84
+r201: A=202 | B=LONGBEACHCIT202 | C=1464 | D=Long Beach City Of | E=47.49 | F=13.72 | G=3.43
+r202: A=203 | B=LOSANGELESCI203 | C=1473 | D=Los Angeles City Department Of Water And P.ower | E=53.28 | F=21.43 | G=4.59
+r203: A=204 | B=MALIBUMARINA204 | C=1481 | D=Los Angeles County Waterworks District 29 - Malibu & Marina Del Rey | E=49.12 | F=22.88 | G=4.33
+r204: A=205 | B=ANTELOPEVALL205 | C=1484 | D=Los Angeles County Waterworks District 40 - Antelope Valley | E=66.23 | F=10.62 | G=2.66
+r205: A=206 | B=LOSBANOSCITY206 | C=1487 | D=Los Banos City Of | E=58.04 | F=10.52 | G=2.63
+r206: A=207 | B=LYNWOODCITYO207 | C=1506 | D=Lynwood City Of | E=50.1 | F=16.45 | G=4.11
+r207: A=208 | B=MADERACITYOF208 | C=1510 | D=Madera City Of | E=57.4 | F=11.77 | G=2.94
+r208: A=209 | B=MAMMOTHCOMMU209 | C=1533 | D=Mammoth Community Water District | E=47.67 | F=25.77 | G=6.44
+r209: A=210 | B=MANHATTANBEA210 | C=1536 | D=Manhattan Beach City Of | E=47.42 | F=14.71 | G=3.68
+r210: A=211 | B=MANTECACITYO211 | C=1539 | D=Manteca City Of | E=53.53 | F=15.18 | G=3.8
+r211: A=212 | B=MARINMUNICIP212 | C=1546 | D=Marin Municipal Water District | E=41.62 | F=31.7 | G=7.72
+r212: A=213 | B=MARINACOASTW213 | C=1547 | D=Marina Coast Water District | E=43.23 | F=17.46 | G=4.36
+r213: A=214 | B=MARTINEZCITY214 | C=1554 | D=Martinez City Of | E=47.69 | F=19.13 | G=4.78
+r214: A=215 | B=MCKINLEYVILL215 | C=1570 | D=McKinleyville Community Services District | E=32.68 | F=43.18 | G=10.79
+r215: A=216 | B=MENLOPARKMUN216 | C=1587 | D=Menlo Park City Of | E=43 | F=18.47 | G=4.62
+r216: A=217 | B=MERCEDCITYOF217 | C=1589 | D=Merced City Of | E=55.19 | F=13.28 | G=3.32
+r217: A=218 | B=MESAWATERDIS218 | C=1596 | D=Mesa Water District | E=46.66 | F=13.53 | G=3.38
+r218: A=219 | B=MIDPENINSULA219 | C=1605 | D=Mid-Peninsula  Water District | E=41.73 | F=20.01 | G=5
+r219: A=220 | B=MILLBRAECITY220 | C=1613 | D=Millbrae City Of | E=40.8 | F=24.14 | G=6.04
+r220: A=221 | B=MILPITASCITY221 | C=1619 | D=Milpitas City Of | E=46.39 | F=16.14 | G=4.03
+r221: A=222 | B=MISSIONSPRIN222 | C=1626 | D=Mission Springs Water District | E=69.07 | F=7.54 | G=1.89
+r222: A=223 | B=MODESTOCITYO223 | C=1631 | D=Modesto City Of | E=53.78 | F=14.63 | G=3.66
+r223: A=225 | B=MONROVIACITY225 | C=1639 | D=Monrovia City Of | E=55.7 | F=30.27 | G=4.98
+r224: A=226 | B=MONTEVISTACO226 | C=1642 | D=Monte Vista Water District | E=57.31 | F=16.84 | G=4.21
+r225: A=227 | B=MONTEBELLOLA227 | C=1644 | D=Montebello Land And Water Company | E=52.61 | F=18.39 | G=4.46
+r226: A=228 | B=MONTECITOWAT228 | C=1645 | D=Montecito Water District | E=48.35 | F=36.33 | G=5.28
+r227: A=229 | B=MONTEREYPARK229 | C=1650 | D=Monterey Park City Of | E=53.37 | F=19.48 | G=4.6
+r228: A=230 | B=MORGANHILLCI230 | C=1656 | D=Morgan Hill City Of | E=48.19 | F=19.43 | G=4.86
+r229: A=231 | B=MORROBAYCITY231 | C=1660 | D=Morro Bay City Of | E=46.91 | F=18.58 | G=4.64
+r230: A=232 | B=MOULTONNIGUE232 | C=1663 | D=Moulton Niguel Water District | E=47.07 | F=14.15 | G=3.54
+r231: A=233 | B=MOUNTAINHOUS233 | C=4231 | D=Mountain House Community Services District | E=51.71 | F=12.75 | G=3.19
+r232: A=234 | B=MOUNTAINVIEW234 | C=1671 | D=Mountain View City Of | E=44.03 | F=16.26 | G=4.06
+r233: A=235 | B=MYOMADUNESMU235 | C=1697 | D=Myoma Dunes Mutual Water Company | E=77.6 | F=3.79 | G=0.95
+r234: A=236 | B=NAPACITYOFWA236 | C=1701 | D=Napa City Of | E=48.08 | F=23.63 | G=5.91
+r235: A=237 | B=NEVADAIRRIGA237 | C=1718 | D=Nevada Irrigation District | E=51.94 | F=41.33 | G=8.74
+r236: A=238 | B=NEWHALLCOUNT238 | C=4993 | D=Newhall County Water District | E=61.92 | F=23.17 | G=4.84
+r237: A=239 | B=NEWMANCITYOF239 | C=1729 | D=Newman  City Of Service Area | E=55.01 | F=12.42 | G=3.11
+r238: A=240 | B=NEWPORTBEACH240 | C=1730 | D=Newport Beach City Of | E=46.03 | F=13.36 | G=3.34
+r239: A=241 | B=NIPOMOCOMMUN241 | C=1731 | D=Niporno Community Servite District | E=47.47 | F=20.35 | G=5.09
+r240: A=242 | B=NORCOCITYOFW242 | C=1732 | D=Norco City Of | E=58.18 | F=10.28 | G=2.57
+r241: A=243 | B=NORTHCOASTCO243 | C=1739 | D=North Coast County Water District | E=38.32 | F=25.52 | G=6.38
+r242: A=244 | B=NORTHMARINWA244 | C=1748 | D=North Marin Water District | E=42.97 | F=29.71 | G=7.43
+r243: A=245 | B=NORTHTAHOEPU245 | C=1752 | D=North Tahoe Public_ Utilities District | E=51.48 | F=30.75 | G=7.69
+r244: A=246 | B=NORWALKCITYO246 | C=1756 | D=Norwalk City Of | E=50.38 | F=15.04 | G=3.76
+r245: A=247 | B=OAKDALECITYO247 | C=1765 | D=Oakdale  City Of | E=53.56 | F=17.94 | G=4.49
+r246: A=248 | B=OCEANSIDECIT248 | C=1777 | D=Oceanside City Of | E=50.05 | F=11.45 | G=2.86
+r247: A=249 | B=OILDALEMUTUA249 | C=1782 | D=Oildale Mutual Water Company | E=62.29 | F=9.2 | G=2.3
+r248: A=250 | B=OLIVEHURSTPU250 | C=1792 | D=Olivehurst Public Utilities District | E=53.86 | F=22 | G=5.5
+r249: A=251 | B=OLIVENHAINMU251 | C=1793 | D=Olivenhain Municipal Water District | E=50.62 | F=10.71 | G=2.68
+r250: A=252 | B=ONTARIOCITYO252 | C=1795 | D=Ontario City Of | E=58.49 | F=13.64 | G=3.41
+r251: A=253 | B=ORANGECITYOF253 | C=1797 | D=Orange City Of | E=50.89 | F=15.25 | G=3.81
+r252: A=254 | B=ORANGEVALEWA254 | C=1803 | D=Orangevale Water Company | E=54.65 | F=25.47 | G=6.37
+r253: A=255 | B=ORCHARDDALEW255 | C=1804 | D=Orchard Dale Water District | E=51.54 | F=16.38 | G=4.1
+r254: A=256 | B=OTAYWATERDIS256 | C=1821 | D=Otay Water District | E=53.51 | F=10.52 | G=2.63
+r255: A=257 | B=OXNARDCITYOF257 | C=1827 | D=Oxnard City Of | E=48.93 | F=19.26 | G=4.81
+r256: A=258 | B=PADREDAMMUNI258 | C=1838 | D=Padre Dam Municipal Water District | E=56.1 | F=11.63 | G=2.91
+r257: A=259 | B=PALMDALEWATE259 | C=1849 | D=Palmdale Water District | E=64.88 | F=9.49 | G=2.37
+r258: A=260 | B=PALOALTOCITY260 | C=1851 | D=Palo Alto City Of | E=43 | F=18.61 | G=4.65
+r259: A=261 | B=PARADISEIRRD261 | C=1859 | D=Paradise Irrigation District | E=50.02 | F=52.9 | G=9.75
+r260: A=262 | B=PARAMOUNTCIT262 | C=1866 | D=Paramount City Of | E=49.61 | F=15.55 | G=3.89
+r261: A=263 | B=PASADENACITY263 | C=1873 | D=Pasadena City Of | E=55.34 | F=26.5 | G=4.93
+r262: A=264 | B=PASOROBLESCI264 | C=1875 | D=Paso Robles City Of | E=55.21 | F=15.52 | G=3.88
+r263: A=265 | B=PATTERSONCIT265 | C=1877 | D=Patterson City Of | E=53.64 | F=12.68 | G=3.17
+r264: A=266 | B=PETALUMACITY266 | C=1894 | D=Petaluma City Of | E=43.74 | F=22.84 | G=5.71
+r265: A=267 | B=PHELANPINONH267 | C=1896 | D=Phelan Pinon Hills Community Services District | E=62.47 | F=10.28 | G=2.57
+r266: A=268 | B=PICORIVERACI268 | C=1899 | D=Pico Rivera City Of | E=52.29 | F=17.99 | G=4.5
+r267: A=269 | B=PICOWATERDIS269 | C=1900 | D=Pico Water District | E=52.68 | F=18.33 | G=4.58
+r268: A=270 | B=PISMOBEACHCI270 | C=1923 | D=Pismo Beach City Of | E=46.68 | F=18.54 | G=4.63
+r269: A=271 | B=PITTSBURGCIT271 | C=1925 | D=Pittsburg City Of | E=50.12 | F=15.12 | G=3.78
+r270: A=272 | B=PLACERCOUNTY272 | C=1927 | D=Placer County Water Agency | E=52.81 | F=38.96 | G=8.3
+r271: A=274 | B=PLEASANTONCI274 | C=1940 | D=Pleasanton City Of | E=47.24 | F=17.2 | G=4.3
+r272: A=275 | B=POMONACITYOF275 | C=1945 | D=Pomona City Of | E=56.73 | F=18.4 | G=4.6
+r273: A=276 | B=PORTHUENEMEC276 | C=1953 | D=Port Hueneme City Of | E=47.67 | F=18.72 | G=4.32
+r274: A=277 | B=PORTERVILLEC277 | C=1956 | D=Porterville City Of | E=58.83 | F=11.64 | G=2.91
+r275: A=278 | B=POWAYCITYOFW278 | C=1964 | D=Poway City Of | E=53.7 | F=11.13 | G=2.78
+r276: A=279 | B=QUARTZHILLWA279 | C=1983 | D=Quartz Hill Water District | E=66.76 | F=9.54 | G=2.38
+r277: A=280 | B=RAINBOWMUNIC280 | C=1990 | D=Rainbow Municipal Water District | E=54.54 | F=11.8 | G=2.95
+r278: A=281 | B=RAMONAMUNICI281 | C=1996 | D=Ramona Municipal Water District | E=56.72 | F=12.03 | G=3.01
+r279: A=282 | B=RANCHOCALIFO282 | C=2000 | D=Rancho California Water District | E=55.9 | F=13.17 | G=3.29
+r280: A=283 | B=CITYOFREDBLU283 | C=2031 | D=Red Bluff City Of | E=53.41 | F=27.38 | G=6.84
+r281: A=284 | B=CITYOFREDDIN284 | C=2033 | D=Redding City Of | E=52.66 | F=40.89 | G=10.13
+r282: A=285 | B=REDLANDSCITY285 | C=2035 | D=Redlands City Of | E=63.23 | F=10.63 | G=2.66
+r283: A=286 | B=REDWOODCITYW286 | C=2037 | D=Redwood City | E=42.4 | F=19.13 | G=4.78
+r284: A=287 | B=REEDLEYCITYO287 | C=2042 | D=Reedley City Of | E=56.77 | F=12.74 | G=3.18
+r285: A=288 | B=RIALTOCITYOF288 | C=2049 | D=Rialto City Of | E=61.63 | F=13.25 | G=3.31
+r286: A=289 | B=RINCONDELDIA289 | C=2057 | D=Rincon Del Diablo Municipal Water District. | E=53.43 | F=10.73 | G=2.68
+r287: A=290 | B=RIOLINDAELVE290 | C=2060 | D=Rio Linda - Elverta Community Water District | E=54.79 | F=19.63 | G=4.91
+r288: A=291 | B=RIOVISTACITY291 | C=2063 | D=Rio Vista City Of | E=52.87 | F=16.3 | G=4.08
+r289: A=292 | B=RIPONCITYOFW292 | C=2065 | D=Ripon City Of | E=53.63 | F=15.21 | G=3.8
+r290: A=293 | B=RIVERBANKCIT293 | C=2074 | D=Riverbank City Of | E=53.68 | F=15.5 | G=3.87
+r291: A=294 | B=RIVERSIDECIT294 | C=2083 | D=Riverside  City of | E=59.6 | F=9.6 | G=2.4
+r292: A=295 | B=RIVERSIDEHIG295 | C=2087 | D=Riverside Highland Water Company | E=61.15 | F=10.13 | G=2.53
+r293: A=296 | B=ROHNERTPARKC296 | C=2103 | D=Rohnert Park City Of | E=43.83 | F=26.55 | G=6.64
+r294: A=297 | B=ROSAMONDCOMM297 | C=2107 | D=Rosamond Community Service District | E=68.72 | F=7.64 | G=1.91
+r295: A=298 | B=ROSEVILLECIT298 | C=2111 | D=Roseville City Of | E=54.66 | F=22.98 | G=5.75
+r296: A=299 | B=ROWLANDWATER299 | C=2115 | D=Rowland Water District | E=53.44 | F=19.27 | G=4.82
+r297: A=300 | B=RUBIDOUXCOMM300 | C=2118 | D=Rubidoux Community Service District | E=60.6 | F=10.28 | G=2.57
+r298: A=301 | B=RUBIOCANONLA301 | C=2119 | D=Rubio Canyon Land And Water Association | E=55.65 | F=30.94 | G=4.81
+r299: A=302 | B=SACRAMENTOCI302 | C=2130 | D=Sacramento City Of | E=54.85 | F=18.78 | G=4.7
+r300: A=303 | B=SACRAMENTOCO303 | C=2132 | D=Sacramento County Water Agency | E=54.74 | F=21.25 | G=5.31
+r301: A=304 | B=SACRAMENTOSU304 | C=2140 | D=Sacramento Suburban Water District | E=54.86 | F=20.72 | G=5.18
+r302: A=305 | B=SANBERNARDIN305 | C=2150 | D=San Bernardino City Of | E=62.54 | F=15.27 | G=3.82
+r303: A=306 | B=SPRINGVALLEY306 | C=2154 | D=San Bernardino County Service Area 64 Spring Valley Lake | E=66.03 | F=5.61 | G=1.4
+r304: A=307 | B=OAKHILLSSANB307 | C=2891 | D=San Bernardino County Service Area 70 J Oak Hills | E=61.65 | F=12.01 | G=3
+r305: A=308 | B=SANBRUNOCITY308 | C=2157 | D=San Bruno City Of | E=40.22 | F=23.42 | G=5.86
+r306: A=309 | B=SANBUENAVENT309 | C=2158 | D=San Buenaventura City Of (Ventura) | E=50.69 | F=22.41 | G=4.86
+r307: A=310 | B=SANCLEMENTEC310 | C=2159 | D=San Clemente City Of | E=46.46 | F=12.54 | G=3.13
+r308: A=311 | B=SANDIEGOCITY311 | C=2160 | D=San Diego City Of | E=50.41 | F=10.57 | G=2.64
+r309: A=312 | B=SANDIEGUITOW312 | C=2162 | D=San Dieguito Water District | E=48.2 | F=10.66 | G=2.67
+r310: A=313 | B=SANFERNANDOC313 | C=2163 | D=San Fernando City Of | E=57.63 | F=22.78 | G=4.8
+r311: A=314 | B=SANFRANCISCO314 | C=2164 | D=San Francisco Public Utilities Commision | E=40.84 | F=23.11 | G=5.78
+r312: A=315 | B=WDSANGABRIEL315 | C=2165 | D=San Gabriel Valley Municipal  Water District | E=54.69 | F=20.17 | G=4.75
+r313: A=316 | B=WCSANGABRIEL316 | C=2167 | D=San Gabriel Valley Water Company | E=53.95 | F=18.28 | G=4.57
+r314: A=317 | B=FONTANASANGA317 | C=2166 | D=San Gabriel Valley Water Company Fontana Division | E=60.44 | F=14.55 | G=3.64
+r315: A=318 | B=SANJACINTOCI318 | C=2169 | D=San Jacinto City Of | E=63.63 | F=9.84 | G=2.46
+r316: A=319 | B=SANJOSECITYO319 | C=2174 | D=San Jose City Of | E=46.27 | F=16.63 | G=4.16
+r317: A=320 | B=SANJOSEWATER320 | C=2175 | D=San Jose Water Company | E=45.44 | F=18.46 | G=4.62
+r318: A=321 | B=SANJUANCAPIS321 | C=2177 | D=San Juan Capistrano City Of | E=46.97 | F=13.39 | G=3.35
+r319: A=322 | B=SANJUANWATER322 | C=2179 | D=San Juan Water District | E=54.5 | F=26.46 | G=6.62
+r320: A=323 | B=SANLORENZOVA323 | C=2180 | D=San Lorenzo Valley Water District | E=40.61 | F=40.76 | G=8.13
+r321: A=324 | B=SANLUISOBISP324 | C=2182 | D=San. Luis Obispo City Of | E=48.82 | F=22.14 | G=5.54
+r322: A=325 | B=SANGERCITYOF325 | C=2184 | D=Sanger City Of | E=56.69 | F=12.71 | G=3.18
+r323: A=326 | B=SANTAANACITY326 | C=2207 | D=Santa Ana  City of | E=48.67 | F=14.32 | G=3.58
+r324: A=327 | B=SANTABARBARA327 | C=2209 | D=Santa Barbara City Of | E=47.71 | F=30.53 | G=4.88
+r325: A=328 | B=SANTACLARACI328 | C=2210 | D=Santa Clara City Of | E=45.33 | F=15.62 | G=3.91
+r326: A=329 | B=SANTACRUZCIT329 | C=2213 | D=Santa Cruz City Of | E=41.08 | F=29.33 | G=7.33
+r327: A=330 | B=SANTAFEIRRIG330 | C=2214 | D=Santa Fe Irrigation District | E=49.69 | F=10.43 | G=2.61
+r328: A=331 | B=SANTAFESPRIN331 | C=2215 | D=Santa Fe Springs City Of | E=51.23 | F=16.26 | G=4.07
+r329: A=332 | B=SANTAMARGARI332 | C=2217 | D=Santa Margarita Water District | E=48.88 | F=13.91 | G=3.48
+r330: A=333 | B=SANTAMARIACI333 | C=2218 | D=Santa Maria City Of | E=47.5 | F=17.89 | G=4.47
+r331: A=334 | B=SANTAMONICAC334 | C=2220 | D=Santa Monica City Of | E=50.52 | F=19.37 | G=4.13
+r332: A=335 | B=SANTAPAULACI335 | C=2222 | D=Santa Paula City Of | E=53.86 | F=23.3 | G=4.86
+r333: A=336 | B=SANTAROSACIT336 | C=2224 | D=Santa Rosa City Of | E=44.67 | F=29.11 | G=7.28
+r334: A=337 | B=SCOTTSVALLEY337 | C=2237 | D=Scotts Valley Water Oistrict | E=41.72 | F=38.82 | G=8.62
+r335: A=338 | B=SEALBEACHCIT338 | C=2241 | D=Seal Beach City Of | E=47.07 | F=13.22 | G=3.31
+r336: A=339 | B=SHAFTERCITYO339 | C=2260 | D=Shafter City Of | E=61.06 | F=8.54 | G=2.14
+r337: A=340 | B=CITYOFSHASTA340 | C=2273 | D=Shasta Lake City Of | E=51.91 | F=52.14 | G=10.7
+r338: A=341 | B=SIERRAMADREC341 | C=2290 | D=Sierra Madre City Of | E=55.26 | F=31.53 | G=4.9
+r339: A=342 | B=SOLEDADCITYO342 | C=2323 | D=Soledad City Of | E=53.5 | F=12.19 | G=3.05
+r340: A=343 | B=SONOMACITYOF343 | C=2326 | D=Sonoma City Of | E=46.21 | F=23.12 | G=5.78
+r341: A=344 | B=SOQUELCREEKW344 | C=2330 | D=Sequel Creek Water District | E=42.72 | F=27.06 | G=6.77
+r342: A=345 | B=SOUTHCOASTWA345 | C=2334 | D=South Coast Water District | E=45.86 | F=13.36 | G=3.34
+r343: A=346 | B=SOUTHFEATHER346 | C=2337 | D=South Feather Water and Power | E=52.02 | F=31.85 | G=7.96
+r344: A=347 | B=SOUTHGATECIT347 | C=2341 | D=South Gate City Of | E=50.57 | F=16.74 | G=4.18
+r345: A=348 | B=SOUTHPASADEN348 | C=2345 | D=South Pasadena City Of | E=54.31 | F=22.31 | G=4.63
+r346: A=349 | B=SOUTHTAHOEPU349 | C=2348 | D=South Tahoe Public Utility District | E=51.34 | F=31.4 | G=7.85
+r347: A=350 | B=STOCKTONCITY350 | C=2381 | D=Stockton City Of | E=53.76 | F=17.63 | G=4.41
+r348: A=351 | B=SANJOSEHILLS351 | C=2401 | D=Suburban Water Systems- San Jose Hills | E=54.94 | F=19.02 | G=4.57
+r349: A=352 | B=LAMIRADASUBU352 | C=2402 | D=Suburban Water Systems - Whittier/La  Mirada | E=51.47 | F=16.5 | G=4.13
+r350: A=353 | B=SOLANOIRRIGA353 | C=2405 | D=Suisun - Solano Water Authority | E=51.13 | F=19.05 | G=4.76
+r351: A=354 | B=SUNNYSLOPEWA354 | C=2419 | D=Sunny Slope Water Company | E=55.25 | F=20.39 | G=4.85
+r352: A=355 | B=SUNNYSLOPECO355 | C=2424 | D=Sunnyslope Community Water District | E=52.63 | F=15.74 | G=3.94
+r353: A=356 | B=SUNNYVALECIT356 | C=2425 | D=Sunnyvale City Of | E=44.63 | F=16 | G=4
+r354: A=357 | B=CITYOFSUSANV357 | C=2432 | D=Susanville City Of | E=45.5 | F=20.77 | G=5.19
+r355: A=358 | B=SWEETWATERAU358 | C=2437 | D=Sweetwater Authority | E=51 | F=9.81 | G=2.45
+r356: A=359 | B=TEHACHAPICIT359 | C=2451 | D=Tehachapi City Of | E=65.02 | F=15.55 | G=3.89
+r357: A=360 | B=TEMESCALVALL360 | C=1408 | D=Temescal Valley Water District | E=54.64 | F=13.01 | G=3.25
+r358: A=361 | B=THOUSANDOAKS361 | C=2469 | D=Thousand Oaks City Of | E=52.4 | F=20.65 | G=4.94
+r359: A=362 | B=TORRANCECITY362 | C=2487 | D=Torrance City Of | E=46.41 | F=14.78 | G=3.69
+r360: A=363 | B=TRABUCOCANYO363 | C=2490 | D=Trabuco Canyon Water District | E=50.39 | F=15.43 | G=3.86
+r361: A=364 | B=TRACYCITYOFW364 | C=2496 | D=Tracy City Of | E=52.09 | F=11.1 | G=2.78
+r362: A=365 | B=OAKPARKWATER365 | C=2510 | D=Triunfo Sanitation District/Oak Park Water Service | E=52.33 | F=22.68 | G=4.43
+r363: A=366 | B=TRUCKEEDONNE366 | C=2512 | D=Truckee - Donner Public Utilities District | E=50.04 | F=35.71 | G=8.93
+r364: A=367 | B=TULARECITYOF367 | C=2516 | D=Tulare City Of | E=58.07 | F=10.83 | G=2.71
+r365: A=368 | B=TUOLUMNEUTIL368 | C=2523 | D=Tuolumne Utilities District | E=50.2 | F=32.09 | G=8.02
+r366: A=369 | B=TURLOCKCITYO369 | C=2524 | D=Turlock City Of | E=54.35 | F=13.25 | G=3.31
+r367: A=370 | B=TUSTINCITYOF370 | C=2528 | D=Tustin City Of | E=49.98 | F=14.68 | G=3.67
+r368: A=371 | B=TWENTYNINEPA371 | C=2530 | D=Twentynine Palms Water District | E=75.53 | F=4.67 | G=1.17
+r369: A=372 | B=UKIAHCITYOFW372 | C=2536 | D=Ukiah City Of | E=47.12 | F=37.35 | G=8.61
+r370: A=373 | B=UPLANDCITYOF373 | C=2541 | D=Upland City Of | E=58.01 | F=18.87 | G=4
+r371: A=374 | B=VACAVILLECIT374 | C=2597 | D=Vacaville City Of | E=51.85 | F=21.44 | G=5.36
+r372: A=375 | B=VALENCIAWATE375 | C=4993 | D=Valencia Water Company | E=61.18 | F=20.81 | G=4.77
+r373: A=376 | B=VALLECITOSWA376 | C=2602 | D=Vallecitos Water 0istrict | E=51.98 | F=10.77 | G=2.69
+r374: A=377 | B=VALLEJOCITYO377 | C=2603 | D=Vallejo City Of | E=47.62 | F=20.68 | G=5.17
+r375: A=378 | B=VALLEYCENTER378 | C=2604 | D=Valley Center Municipal Water District | E=55.47 | F=12.36 | G=3.09
+r376: A=379 | B=VALLEYCOUNTY379 | C=2605 | D=Valley County Water District | E=56.03 | F=18.96 | G=4.74
+r377: A=380 | B=VALLEYOFTHEM380 | C=2610 | D=Valley Of The Moon Water District | E=45.82 | F=26.98 | G=6.75
+r378: A=381 | B=VALLEYWATERC381 | C=2618 | D=Valley Water Company | E=55.22 | F=27.56 | G=4.87
+r379: A=382 | B=VAUGHNWATERC382 | C=2626 | D=Vaughn Water Company | E=62.04 | F=8.5 | G=2.12
+r380: A=383 | B=MOORPARKVENT383 | C=2629 | D=Ventura County Waterworks District No 01-  Moorpark | E=54.77 | F=21 | G=4.66
+r381: A=384 | B=SIMIVALLEYVE384 | C=2631 | D=Ventura County Waterworks District No 08 - Simi Valley | E=54.96 | F=21.23 | G=4.49
+r382: A=385 | B=VERNONCITYOF385 | C=89809 | D=Vernon City Of | E=51.83 | F=17.79 | G=4.45
+r383: A=386 | B=VICTORVILLEW386 | C=2635 | D=Victorville Water District | E=65.75 | F=6.46 | G=1.62
+r384: A=387 | B=VISTAIRRIGAT387 | C=2649 | D=Vista Irrigation District | E=57.69 | F=13 | G=3.25
+r385: A=388 | B=WALNUTVALLEY388 | C=2661 | D=Walnut Valley Water District | E=54.75 | F=19.55 | G=4.89
+r386: A=389 | B=WASCOCITYOFW389 | C=2662 | D=Wasco City Of | E=59.98 | F=8.83 | G=2.21
+r387: A=390 | B=WATSONVILLEC390 | C=2669 | D=Watsonville City Of | E=44.97 | F=23.08 | G=5.77
+r388: A=391 | B=WESTKERNWATE391 | C=2679 | D=West Kern Water District | E=60.68 | F=8.52 | G=2.13
+r389: A=392 | B=WESTSACRAMEN392 | C=2683 | D=West Sacramento City Of | E=54.79 | F=17.87 | G=4.47
+r390: A=393 | B=WESTVALLEYWA393 | C=2690 | D=West Valley Water District | E=61.01 | F=15.99 | G=4
+r391: A=394 | B=WESTBOROUGHC394 | C=2691 | D=Westborough Water District | E=39.22 | F=24.08 | G=6.02
+r392: A=395 | B=WESTERNMUNIC395 | C=2697 | D=Western Municipal Water District Of Riverside | E=56.91 | F=10.01 | G=2.5
+r393: A=396 | B=WESTMINISTER396 | C=2704 | D=Westminister City Of | E=47.68 | F=13.61 | G=3.4
+r394: A=397 | B=WHITTIERCITY397 | C=2723 | D=Whittier City Of | E=52.43 | F=17.95 | G=4.49
+r395: A=398 | B=WINDSORTOWNO398 | C=2751 | D=Windsor Town Of | E=44.87 | F=32.25 | G=7.76
+r396: A=399 | B=WOODLANDCITY399 | C=2766 | D=Woodland City Of | E=54.25 | F=16.69 | G=4.17
+r397: A=400 | B=YORBALINDAWA400 | C=2782 | D=Yorba Linda Water District | E=53.68 | F=16.46 | G=4.12
+r398: A=401 | B=CITYOFYREKAW401 | C=2789 | D=Yreka City Of | E=46.11 | F=17.34 | G=4.33
+r399: A=402 | B=YUBACITYWATE402 | C=2790 | D=Yuba City | E=53.71 | F=21.42 | G=5.36
+r400: A=403 | B=YUCAIPAVALLE403 | C=2793 | D=Yucaipa Valley Water District | E=61.84 | F=13.05 | G=3.26
+r401: A=404 | B=CASITASCITYC404 | C=495 | D=Casita Municipal Water District | E=51.93 | F=30.16 | G=5.12
+r402: A=405 | B=BEARVALLEYWD405 | C=155 | D=Bear Valley Community Service District | E=62.92 | F=19.39 | G=4.85
+r403: A=406 | B=LINDSAYCITYO406 | C=1432 | D=Lindsay City of | E=57.98 | F=11.89 | G=2.97
+r404: A=407 | B=EASTPASADENA407 | C=368 | D=CalAM East Pasadena | E=55.43 | F=21.29 | G=4.95
+r405: A=408 | B=SOUTHMESAWCO408 | C=2343 | D=South Mesa Water Company | E=62.23 | F=12.15 | G=3.04
+r406: A=409 | B=RUNNINGSPRNG409 | C=2122 | D=Running Springs Water District | E=57.06 | F=28.04 | G=5.98
+r407: A=410 | B=SIGNALHILLCI410 | C=2298 | D=Signal Hill City of | E=47.18 | F=13.45 | G=3.36
+r408: A=411 | B=TEMPLETONCSD411 | C=2457 | D=Templeton CSD | E=52.72 | F=20.1 | G=5.03
+r409: A=412 | B=THERMALITOWD412 | C=2466 | D=Thermalito Water and Sewer District | E=52.06 | F=32 | G=8
+r410: A=413 | B=SWEETWATERSP413 | C=2438 | D=Sweetwater Springs CWD | E=42.19 | F=47.13 | G=7.98
+r411: A=414 | B=TAHOECITYPUD414 | C=2444 | D=Tahoe City Public Utility District | E=50.79 | F=39.26 | G=9.84
+r412: A=415 | B=DIXONCITYOFW415 | C=2998 | D=CIty of Dixon | E=53.54 | F=17.96 | G=4.49
+r413: A=416 | B=GOLDENHILCSD416 | C=1019 | D=Golden Hills Community Service District | E=64.87 | F=15.36 | G=3.84

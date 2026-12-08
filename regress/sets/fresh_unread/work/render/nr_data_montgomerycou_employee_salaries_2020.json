@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_montgomerycou_employee_salaries_2020.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 9958,
+   "cols": 8,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 10512
+}

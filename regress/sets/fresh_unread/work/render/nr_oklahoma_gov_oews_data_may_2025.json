@@ -1,0 +1,18 @@
+{
+ "file": "nr_oklahoma_gov_oews_data_may_2025.xlsx",
+ "sheets": [
+  {
+   "name": "Notes",
+   "rows": 11,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "May2025OEWS",
+   "rows": 4097,
+   "cols": 18,
+   "shown_whole": false
+  }
+ ],
+ "chars": 21657
+}

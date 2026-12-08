@@ -1,0 +1,18 @@
+{
+ "file": "nr_esd_wa_gov_labor_force_and_unemployment_current_est.xlsx",
+ "sheets": [
+  {
+   "name": "Index",
+   "rows": 13,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Labor Force - NSA",
+   "rows": 45,
+   "cols": 13,
+   "shown_whole": true
+  }
+ ],
+ "chars": 8475
+}

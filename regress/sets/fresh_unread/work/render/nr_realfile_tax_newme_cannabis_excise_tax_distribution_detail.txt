@@ -1,0 +1,472 @@
+FILE nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail.xlsx (Excel workbook) with 1 sheet(s): ["12-Nov-2026"]
+
+### Sheet "12-Nov-2026": 468 rows x 13 columns (Excel rows 1..468, columns A..M)
+(whole sheet shown; Excel row numbers)
+r1: C=New Mexico Taxation and Revenue Department
+r2: C=CAN Distribution Detail By Location Report
+r3: (blank)
+r4: K=Revenue Period: | M=Oct-2026
+r5: (blank)
+r6: E=Las Cruces, City of
+r7: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r8: D=45021.86 | F=1335.5 | G=602.85 | H=-1408.8 | I=0 | J=0 | L=45551.41
+r9: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=45551.41
+r10: (blank)
+r11: (blank)
+r12: E=Albuquerque, City of
+r13: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r14: D=299596.05 | F=2596.03 | G=1161.61 | H=-9100.62 | I=0 | J=0 | L=294253.07
+r15: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=294253.07
+r16: (blank)
+r17: (blank)
+r18: E=Gallup
+r19: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r20: D=33934.42 | F=1196.9 | G=412.78 | H=-1066.32 | I=0 | J=0 | L=34477.78
+r21: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=34477.78
+r22: (blank)
+r23: (blank)
+r24: E=Ruidoso, Village of
+r25: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r26: D=10318.24 | F=88.26 | G=96.11 | H=-315.08 | I=0 | J=0 | L=10187.53
+r27: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=10187.53
+r28: (blank)
+r29: (blank)
+r30: E=Alamogordo
+r31: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r32: D=15206.22 | F=237.43 | G=81.13 | H=-465.74 | I=0 | J=0 | L=15059.04
+r33: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=15059.04
+r34: (blank)
+r35: (blank)
+r36: E=Hobbs
+r37: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r38: D=90881.73 | F=1167.86 | G=1115.33 | H=-2794.94 | I=0 | J=0 | L=90369.98
+r39: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=90369.98
+r40: (blank)
+r41: (blank)
+r42: E=Roswell
+r43: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r44: D=26886.71 | F=593.96 | G=671.83 | H=-844.58 | I=0 | J=0 | L=27307.92
+r45: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=27307.92
+r46: (blank)
+r47: (blank)
+r48: E=Carlsbad
+r49: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r50: D=34200.54 | F=447.21 | G=464.61 | H=-1053.38 | I=0 | J=0 | L=34058.98
+r51: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=34058.98
+r52: (blank)
+r53: (blank)
+r54: E=Curry County
+r55: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r56: D=4291.76 | F=387.78 | G=434.03 | H=-153.4 | I=0 | J=0 | L=4960.17
+r57: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=4960.17
+r58: (blank)
+r59: (blank)
+r60: E=Artesia
+r61: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r62: D=5754.36 | F=287.32 | G=296.34 | H=-190.14 | I=0 | J=0 | L=6147.88
+r63: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=6147.88
+r64: (blank)
+r65: (blank)
+r66: E=Edgewood, Town of
+r67: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r68: D=6835.3 | F=236.99 | G=248.9 | H=-219.64 | I=0 | J=0 | L=7101.55
+r69: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=7101.55
+r70: (blank)
+r71: (blank)
+r72: E=Peralta
+r73: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r74: D=2419.12 | F=44.37 | G=25.03 | H=-74.66 | I=0 | J=0 | L=2413.86
+r75: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=2413.86
+r76: (blank)
+r77: (blank)
+r78: E=Grants
+r79: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r80: D=6567.97 | F=0.39 | G=0 | H=-197.06 | I=0 | J=0 | L=6371.3
+r81: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=6371.3
+r82: (blank)
+r83: (blank)
+r84: E=Taos
+r85: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r86: D=21444.15 | F=603.95 | G=128.17 | H=-665.28 | I=0 | J=0 | L=21510.99
+r87: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=21510.99
+r88: (blank)
+r89: (blank)
+r90: E=Santa Fe, City of
+r91: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r92: D=60068 | F=112.33 | G=17.07 | H=-1805.92 | I=0 | J=0 | L=58391.48
+r93: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=58391.48
+r94: (blank)
+r95: (blank)
+r96: E=Espanola
+r97: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r98: D=10859.71 | F=67.98 | G=83.44 | H=-330.34 | I=0 | J=0 | L=10680.79
+r99: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=10680.79
+r100: (blank)
+r101: (blank)
+r102: E=Sunland Park
+r103: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r104: D=198394.63 | F=8410.6 | G=1412.94 | H=-6246.54 | I=0 | J=0 | L=201971.63
+r105: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=201971.63
+r106: (blank)
+r107: (blank)
+r108: E=Las Vegas
+r109: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r110: D=11243.07 | F=21.99 | G=5.06 | H=-338.1 | I=0 | J=0 | L=10932.02
+r111: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=10932.02
+r112: (blank)
+r113: (blank)
+r114: E=Clovis
+r115: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r116: D=35808.84 | F=93.37 | G=0 | H=-1077.06 | I=0 | J=0 | L=34825.15
+r117: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=34825.15
+r118: (blank)
+r119: (blank)
+r120: E=Bernalillo County
+r121: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r122: D=24711.33 | F=0 | G=0 | H=-741.34 | I=0 | J=0 | L=23969.99
+r123: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=23969.99
+r124: (blank)
+r125: (blank)
+r126: E=Los Lunas, Village of
+r127: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r128: D=5602.36 | F=0 | G=0 | H=-168.08 | I=0 | J=0 | L=5434.28
+r129: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=5434.28
+r130: (blank)
+r131: (blank)
+r132: E=Angel Fire
+r133: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r134: D=3324.77 | F=0 | G=0 | H=-99.74 | I=0 | J=0 | L=3225.03
+r135: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=3225.03
+r136: (blank)
+r137: (blank)
+r138: E=Farmington
+r139: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r140: D=40015.23 | F=385.19 | G=14.72 | H=-1212.46 | I=0 | J=0 | L=39202.68
+r141: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=39202.68
+r142: (blank)
+r143: (blank)
+r144: E=Santa Fe County
+r145: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r146: D=4902.54 | F=255.68 | G=37.81 | H=-155.88 | I=0 | J=0 | L=5040.15
+r147: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=5040.15
+r148: (blank)
+r149: (blank)
+r150: E=CAN General Fund
+r151: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r152: D=2605099.5 | F=44558.64 | G=16905.77 | H=0 | I=0 | J=0 | L=2666563.91
+r153: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=2666563.91
+r154: (blank)
+r155: (blank)
+r156: E=Clayton
+r157: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r158: D=11886.96 | F=1418.3 | G=584.2 | H=-416.68 | I=0 | J=0 | L=13472.78
+r159: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=13472.78
+r160: (blank)
+r161: (blank)
+r162: E=Portales
+r163: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r164: D=5509.55 | F=255.2 | G=148.96 | H=-177.42 | I=0 | J=0 | L=5736.29
+r165: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=5736.29
+r166: (blank)
+r167: (blank)
+r168: E=Logan
+r169: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r170: D=2157.49 | F=0 | G=0 | H=-64.72 | I=0 | J=0 | L=2092.77
+r171: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=2092.77
+r172: (blank)
+r173: (blank)
+r174: E=Sandoval County
+r175: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r176: D=2791.06 | F=55.82 | G=13.92 | H=-85.82 | I=0 | J=0 | L=2774.98
+r177: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=2774.98
+r178: (blank)
+r179: (blank)
+r180: E=Corrales
+r181: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r182: D=186.25 | F=5 | G=0.4 | H=-5.74 | I=0 | J=0 | L=185.91
+r183: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=185.91
+r184: (blank)
+r185: (blank)
+r186: E=Lovington
+r187: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r188: D=15422.21 | F=1454.42 | G=222.88 | H=-512.98 | I=0 | J=0 | L=16586.53
+r189: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=16586.53
+r190: (blank)
+r191: (blank)
+r192: E=Belen
+r193: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r194: D=4072.72 | F=0 | G=0 | H=-122.18 | I=0 | J=0 | L=3950.54
+r195: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=3950.54
+r196: (blank)
+r197: (blank)
+r198: E=Socorro, City of
+r199: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r200: D=4906.64 | F=0 | G=0 | H=-147.2 | I=0 | J=0 | L=4759.44
+r201: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=4759.44
+r202: (blank)
+r203: (blank)
+r204: E=Milan
+r205: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r206: D=9886.6 | F=147.63 | G=27.15 | H=-301.84 | I=0 | J=0 | L=9759.54
+r207: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=9759.54
+r208: (blank)
+r209: (blank)
+r210: E=Dona Ana County
+r211: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r212: D=20910.92 | F=0 | G=0 | H=-627.32 | I=0 | J=0 | L=20283.6
+r213: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=20283.6
+r214: (blank)
+r215: (blank)
+r216: E=Rio Rancho
+r217: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r218: D=34409.31 | F=1426.36 | G=400.74 | H=-1087.1 | I=0 | J=0 | L=35149.31
+r219: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=35149.31
+r220: (blank)
+r221: (blank)
+r222: E=Deming
+r223: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r224: D=9489.53 | F=-2924.4 | G=-628.99 | H=-178.08 | I=0 | J=0 | L=5758.06
+r225: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=5758.06
+r226: (blank)
+r227: (blank)
+r228: E=Silver City
+r229: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r230: D=7811.12 | F=0 | G=0 | H=-234.34 | I=0 | J=0 | L=7576.78
+r231: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=7576.78
+r232: (blank)
+r233: (blank)
+r234: E=Grant County
+r235: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r236: D=305.36 | F=0 | G=0 | H=-9.16 | I=0 | J=0 | L=296.2
+r237: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=296.2
+r238: (blank)
+r239: (blank)
+r240: E=Bernalillo
+r241: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r242: D=17458.45 | F=723.93 | G=156.82 | H=-550.18 | I=0 | J=0 | L=17789.02
+r243: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=17789.02
+r244: (blank)
+r245: (blank)
+r246: E=Cloudcroft
+r247: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r248: D=512.23 | F=0 | G=0 | H=-15.36 | I=0 | J=0 | L=496.87
+r249: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=496.87
+r250: (blank)
+r251: (blank)
+r252: E=Texico
+r253: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r254: D=9037.75 | F=0 | G=0 | H=-271.14 | I=0 | J=0 | L=8766.61
+r255: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=8766.61
+r256: (blank)
+r257: (blank)
+r258: E=Questa
+r259: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r260: D=1182.16 | F=0 | G=0 | H=-35.46 | I=0 | J=0 | L=1146.7
+r261: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=1146.7
+r262: (blank)
+r263: (blank)
+r264: E=McKinley County
+r265: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r266: D=1403.64 | F=0 | G=0 | H=-42.1 | I=0 | J=0 | L=1361.54
+r267: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=1361.54
+r268: (blank)
+r269: (blank)
+r270: E=Rio Communities
+r271: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r272: D=3268.54 | F=0 | G=0 | H=-98.06 | I=0 | J=0 | L=3170.48
+r273: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=3170.48
+r274: (blank)
+r275: (blank)
+r276: E=Bayard
+r277: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r278: D=1524.58 | F=0 | G=0 | H=-45.74 | I=0 | J=0 | L=1478.84
+r279: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=1478.84
+r280: (blank)
+r281: (blank)
+r282: E=Cuba
+r283: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r284: D=2661.25 | F=53.22 | G=1.77 | H=-81.48 | I=0 | J=0 | L=2634.76
+r285: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=2634.76
+r286: (blank)
+r287: (blank)
+r288: E=Raton
+r289: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r290: D=10130.45 | F=0 | G=0 | H=-303.92 | I=0 | J=0 | L=9826.53
+r291: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=9826.53
+r292: (blank)
+r293: (blank)
+r294: E=Anthony, City of
+r295: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r296: D=4276.77 | F=80.43 | G=17.83 | H=-131.26 | I=0 | J=0 | L=4243.77
+r297: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=4243.77
+r298: (blank)
+r299: (blank)
+r300: E=Tucumcari
+r301: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r302: D=10305.22 | F=47.28 | G=7.71 | H=-310.8 | I=0 | J=0 | L=10049.41
+r303: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=10049.41
+r304: (blank)
+r305: (blank)
+r306: E=T or C
+r307: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r308: D=6469.39 | F=0 | G=0 | H=-194.08 | I=0 | J=0 | L=6275.31
+r309: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=6275.31
+r310: (blank)
+r311: (blank)
+r312: E=Los Alamos
+r313: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r314: D=2624.09 | F=0 | G=0 | H=-78.72 | I=0 | J=0 | L=2545.37
+r315: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=2545.37
+r316: (blank)
+r317: (blank)
+r318: E=Eunice
+r319: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r320: D=12162.46 | F=145.61 | G=19.1 | H=-369.82 | I=0 | J=0 | L=11957.35
+r321: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=11957.35
+r322: (blank)
+r323: (blank)
+r324: E=Jal
+r325: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r326: D=34926.13 | F=22.12 | G=2.54 | H=-1048.52 | I=0 | J=0 | L=33902.27
+r327: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=33902.27
+r328: (blank)
+r329: (blank)
+r330: E=Otero County
+r331: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r332: D=6349.84 | F=153.25 | G=45.77 | H=-196.46 | I=0 | J=0 | L=6352.4
+r333: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=6352.4
+r334: (blank)
+r335: (blank)
+r336: E=Quay County
+r337: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r338: D=17124.1 | F=0 | G=0 | H=-513.72 | I=0 | J=0 | L=16610.38
+r339: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=16610.38
+r340: (blank)
+r341: (blank)
+r342: E=Taos Ski Valley, Village of
+r343: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r344: D=265.74 | F=0 | G=0 | H=-7.98 | I=0 | J=0 | L=257.76
+r345: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=257.76
+r346: (blank)
+r347: (blank)
+r348: E=Carrizozo
+r349: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r350: D=552.97 | F=0 | G=0 | H=-16.58 | I=0 | J=0 | L=536.39
+r351: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=536.39
+r352: (blank)
+r353: (blank)
+r354: E=San Ysidro
+r355: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r356: D=464.44 | F=0 | G=0 | H=-13.94 | I=0 | J=0 | L=450.5
+r357: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=450.5
+r358: (blank)
+r359: (blank)
+r360: E=Mora County
+r361: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r362: D=735.44 | F=0 | G=0 | H=-22.06 | I=0 | J=0 | L=713.38
+r363: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=713.38
+r364: (blank)
+r365: (blank)
+r366: E=Bloomfield
+r367: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r368: D=3993.32 | F=0 | G=0 | H=-119.8 | I=0 | J=0 | L=3873.52
+r369: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=3873.52
+r370: (blank)
+r371: (blank)
+r372: E=Rio Arriba County
+r373: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r374: D=1492.21 | F=0 | G=0 | H=-44.76 | I=0 | J=0 | L=1447.45
+r375: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=1447.45
+r376: (blank)
+r377: (blank)
+r378: E=Red River
+r379: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r380: D=2954.71 | F=0 | G=0 | H=-88.64 | I=0 | J=0 | L=2866.07
+r381: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=2866.07
+r382: (blank)
+r383: (blank)
+r384: E=Santa Rosa
+r385: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r386: D=2429.09 | F=0 | G=0 | H=-72.88 | I=0 | J=0 | L=2356.21
+r387: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=2356.21
+r388: (blank)
+r389: (blank)
+r390: E=Moriarty
+r391: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r392: D=1255.31 | F=0 | G=0 | H=-37.66 | I=0 | J=0 | L=1217.65
+r393: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=1217.65
+r394: (blank)
+r395: (blank)
+r396: E=Tatum
+r397: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r398: D=4671.94 | F=0 | G=0 | H=-140.16 | I=0 | J=0 | L=4531.78
+r399: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=4531.78
+r400: (blank)
+r401: (blank)
+r402: E=Lordsburg
+r403: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r404: D=882.66 | F=0 | G=0 | H=-26.48 | I=0 | J=0 | L=856.18
+r405: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=856.18
+r406: (blank)
+r407: (blank)
+r408: E=Aztec
+r409: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r410: D=3440.87 | F=0 | G=0 | H=-103.22 | I=0 | J=0 | L=3337.65
+r411: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=3337.65
+r412: (blank)
+r413: (blank)
+r414: E=Elephant Butte, City of
+r415: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r416: D=1071.99 | F=0 | G=0 | H=-32.16 | I=0 | J=0 | L=1039.83
+r417: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=1039.83
+r418: (blank)
+r419: (blank)
+r420: E=Kirtland
+r421: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r422: D=2561.05 | F=0 | G=0 | H=-76.84 | I=0 | J=0 | L=2484.21
+r423: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=2484.21
+r424: (blank)
+r425: (blank)
+r426: E=Los Ranchosde Alb
+r427: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r428: D=1848.09 | F=181.86 | G=42.79 | H=-62.18 | I=0 | J=0 | L=2010.56
+r429: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=2010.56
+r430: (blank)
+r431: (blank)
+r432: E=Ft Sumner
+r433: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r434: D=239.07 | F=40.17 | G=0 | H=-8.38 | I=0 | J=0 | L=270.86
+r435: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=270.86
+r436: (blank)
+r437: (blank)
+r438: E=Lincoln County
+r439: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r440: D=232.52 | F=23.25 | G=5.53 | H=-7.84 | I=0 | J=0 | L=253.46
+r441: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=253.46
+r442: (blank)
+r443: (blank)
+r444: E=Chama
+r445: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r446: D=1255.45 | F=0 | G=0 | H=-37.66 | I=0 | J=0 | L=1217.79
+r447: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=1217.79
+r448: (blank)
+r449: (blank)
+r450: E=Tularosa
+r451: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r452: D=112.27 | F=31.59 | G=38.74 | H=-5.48 | I=0 | J=0 | L=177.12
+r453: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=177.12
+r454: (blank)
+r455: (blank)
+r456: E=Vaughn
+r457: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r458: D=594.08 | F=162.97 | G=59.52 | H=-24.5 | I=0 | J=0 | L=792.07
+r459: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=792.07
+r460: (blank)
+r461: (blank)
+r462: E=Capitan
+r463: D=Tax | F=Penalty | G=Interest | H=Admin | I=Payment Plans | J=Relief | L=Disbursement Amount
+r464: D=1849.7 | F=163.79 | G=41.02 | H=-61.64 | I=0 | J=0 | L=1992.87
+r465: A=Total | D=0 | F=0 | G=0 | H=0 | I=0 | J=0 | L=1992.87
+r466: (blank)
+r467: (blank)
+r468: J=Grand Total: | L=3959682.22

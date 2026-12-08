@@ -1,0 +1,30 @@
+{
+ "id": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary",
+ "answers": [
+  {
+   "id": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary#2",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv')\nresult = int((df['Homicide Offenses'] >= 15).sum())"
+  },
+  {
+   "id": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary#3",
+   "answer": "2016",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv')\nresult = str(df.groupby('Calendar Year')['Total Crimes Against Persons'].sum().idxmax())"
+  },
+  {
+   "id": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary#4",
+   "answer": "12.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv')\nresult = float(df[df['Calendar Year'] == 2017]['Homicide Offenses'].mean())"
+  },
+  {
+   "id": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary#5",
+   "answer": "1645",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv')\nresult = int(df[df['Calendar Year'] == 2014]['Robbery'].sum())"
+  },
+  {
+   "id": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv')\nresult = 'yes' if (df['Homicide Offenses'] > 20).any() else 'no'"
+  }
+ ]
+}

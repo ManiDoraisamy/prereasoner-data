@@ -1,0 +1,560 @@
+FILE nr_scvotes_gov_absentee_statistics_by_race_2026_general.xlsx (Excel workbook) with 9 sheet(s): ["Sheet1", "Sheet2", "Sheet3", "Sheet4", "Sheet5", "Sheet6", "Sheet7", "Sheet8", "Sheet9"]
+
+### Sheet "Sheet1": 59 rows x 29 columns (Excel rows 1..59, columns A..AC)
+merged cells: B11:D11, B42:D42, AA29:AB29, A7:A59, AA38:AB38, B57:D57, AA13:AB13, AA44:AB44, B44:D44, B53:D53, M9:T9, AA58:AB58, AA40:AB40, B34:D34, B28:D28, AA37:AB37, B37:D37, AA15:AB15, AA24:AB24, AA33:AB33, B30:D30, AA57:AB57, B20:D20, AA26:AB26, AA53:AB53, B7:AC7, AA16:AB16, AA25:AB25, M10:P10, E10:H10, B54:D54, AA18:AB18, AA50:AB50, AA11:AB11, AA42:AB42, B56:D56, AA47:AB47, B43:D43, AA22:AB22, B4:AA4
+(whole sheet shown; Excel row numbers)
+r1: C=RP0007
+r2: B=Absentee Statistics for Election By Race
+r3: (blank)
+r4: B=22596 Statewide General Election\nElection Date: 11/3/2026   ABS Deadline Date: 10/23/2026...
+r5: (blank)
+r6: (blank)
+r7: B=Race ALL
+r8: (blank)
+r9: E=Total | M=Non-UOCAVA | U=UOCAVA
+r10: E=Applications | I=Ballots | M=Applications | Q=Ballots | U=Applications | Y=Ballots
+r11: B=County | E=Issued | F=Returned Before Deadline | G=Returned After Deadline | H=Total \nReturned | I=Issued | J=Returned Before Deadline | K=Returned After Deadline | L=Total \nReturned | M=Issued | N=Returned Before  Deadline | O=Returned After Deadline | P=Total\nReturned | Q=Issued | R=Returned  Before Deadline | S=Returned After Deadline | T=Total\nReturned | U=Issued | V=Returned Before  Deadline | W=Returned After Deadline | X=Total\nReturned | Y=Issued | Z=Returned  Before Deadline | AA=Returned After Deadline | AC=Total\nReturned
+r12: B=01-ABBEVILLE | E=145 | F=124 | G=2 | H=126 | I=124 | J=106 | K=0 | L=106 | M=143 | N=122 | O=2 | P=124 | Q=122 | R=106 | S=0 | T=106 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=0 | AA=0 | AC=0
+r13: B=02-AIKEN | E=1482 | F=1260 | G=40 | H=1300 | I=1258 | J=1159 | K=0 | L=1159 | M=1318 | N=1096 | O=40 | P=1136 | Q=1095 | R=1014 | S=0 | T=1014 | U=164 | V=164 | W=0 | X=164 | Y=163 | Z=145 | AA=0 | AC=145
+r14: B=03-ALLENDALE | E=85 | F=54 | G=2 | H=56 | I=54 | J=35 | K=0 | L=35 | M=85 | N=54 | O=2 | P=56 | Q=54 | R=35 | S=0 | T=35 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r15: B=04-ANDERSON | E=1588 | F=1361 | G=82 | H=1443 | I=1362 | J=1272 | K=0 | L=1272 | M=1462 | N=1235 | O=82 | P=1317 | Q=1237 | R=1161 | S=0 | T=1161 | U=126 | V=126 | W=0 | X=126 | Y=125 | Z=111 | AA=0 | AC=111
+r16: B=05-BAMBERG | E=326 | F=265 | G=0 | H=265 | I=265 | J=250 | K=0 | L=250 | M=321 | N=260 | O=0 | P=260 | Q=260 | R=246 | S=0 | T=246 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=4 | AA=0 | AC=4
+r17: B=06-BARNWELL | E=169 | F=127 | G=9 | H=136 | I=127 | J=119 | K=0 | L=119 | M=160 | N=118 | O=9 | P=127 | Q=118 | R=113 | S=0 | T=113 | U=9 | V=9 | W=0 | X=9 | Y=9 | Z=6 | AA=0 | AC=6
+r18: B=07-BEAUFORT | E=3400 | F=2977 | G=119 | H=3096 | I=2974 | J=2522 | K=0 | L=2522 | M=3093 | N=2670 | O=119 | P=2789 | Q=2670 | R=2272 | S=0 | T=2272 | U=307 | V=307 | W=0 | X=307 | Y=304 | Z=250 | AA=0 | AC=250
+r19: B=08-BERKELEY | E=3174 | F=2649 | G=128 | H=2777 | I=2620 | J=2157 | K=0 | L=2157 | M=2918 | N=2394 | O=128 | P=2522 | Q=2385 | R=2149 | S=0 | T=2149 | U=256 | V=255 | W=0 | X=255 | Y=235 | Z=8 | AA=0 | AC=8
+r20: B=09-CALHOUN | E=141 | F=119 | G=9 | H=128 | I=119 | J=110 | K=1 | L=111 | M=134 | N=112 | O=9 | P=121 | Q=112 | R=104 | S=1 | T=105 | U=7 | V=7 | W=0 | X=7 | Y=7 | Z=6 | AA=0 | AC=6
+r21: B=10-CHARLESTON | E=7345 | F=6080 | G=0 | H=6080 | I=6080 | J=5463 | K=0 | L=5463 | M=6406 | N=5141 | O=0 | P=5141 | Q=5141 | R=4626 | S=0 | T=4626 | U=939 | V=939 | W=0 | X=939 | Y=939 | Z=837 | AA=0 | AC=837
+r22: B=11-CHEROKEE | E=166 | F=151 | G=1 | H=152 | I=151 | J=143 | K=0 | L=143 | M=157 | N=142 | O=1 | P=143 | Q=142 | R=135 | S=0 | T=135 | U=9 | V=9 | W=0 | X=9 | Y=9 | Z=8 | AA=0 | AC=8
+r23: B=12-CHESTER | E=290 | F=246 | G=1 | H=247 | I=245 | J=199 | K=0 | L=199 | M=278 | N=234 | O=1 | P=235 | Q=233 | R=199 | S=0 | T=199 | U=12 | V=12 | W=0 | X=12 | Y=12 | Z=0 | AA=0 | AC=0
+r24: B=13-CHESTERFIELD | E=201 | F=142 | G=26 | H=168 | I=141 | J=118 | K=0 | L=118 | M=190 | N=131 | O=26 | P=157 | Q=131 | R=109 | S=0 | T=109 | U=11 | V=11 | W=0 | X=11 | Y=10 | Z=9 | AA=0 | AC=9
+r25: B=14-CLARENDON | E=360 | F=296 | G=9 | H=305 | I=298 | J=258 | K=0 | L=258 | M=348 | N=284 | O=9 | P=293 | Q=286 | R=250 | S=0 | T=250 | U=12 | V=12 | W=0 | X=12 | Y=12 | Z=8 | AA=0 | AC=8
+r26: B=15-COLLETON | E=320 | F=276 | G=16 | H=292 | I=277 | J=249 | K=0 | L=249 | M=305 | N=261 | O=16 | P=277 | Q=262 | R=237 | S=0 | T=237 | U=15 | V=15 | W=0 | X=15 | Y=15 | Z=12 | AA=0 | AC=12
+r27: B=16-DARLINGTON | E=588 | F=521 | G=3 | H=524 | I=524 | J=485 | K=0 | L=485 | M=539 | N=472 | O=3 | P=475 | Q=475 | R=441 | S=0 | T=441 | U=49 | V=49 | W=0 | X=49 | Y=49 | Z=44 | AA=0 | AC=44
+r28: B=17-DILLON | E=406 | F=343 | G=19 | H=362 | I=342 | J=325 | K=0 | L=325 | M=397 | N=334 | O=19 | P=353 | Q=334 | R=317 | S=0 | T=317 | U=9 | V=9 | W=0 | X=9 | Y=8 | Z=8 | AA=0 | AC=8
+r29: B=18-DORCHESTER | E=1364 | F=1132 | G=58 | H=1190 | I=1128 | J=1039 | K=0 | L=1039 | M=1175 | N=943 | O=58 | P=1001 | Q=941 | R=870 | S=0 | T=870 | U=189 | V=189 | W=0 | X=189 | Y=187 | Z=169 | AA=0 | AC=169
+r30: B=19-EDGEFIELD | E=267 | F=236 | G=6 | H=242 | I=238 | J=222 | K=0 | L=222 | M=251 | N=220 | O=6 | P=226 | Q=222 | R=208 | S=0 | T=208 | U=16 | V=16 | W=0 | X=16 | Y=16 | Z=14 | AA=0 | AC=14
+r31: B=20-FAIRFIELD | E=151 | F=137 | G=2 | H=139 | I=136 | J=120 | K=0 | L=120 | M=140 | N=126 | O=2 | P=128 | Q=125 | R=114 | S=0 | T=114 | U=11 | V=11 | W=0 | X=11 | Y=11 | Z=6 | AA=0 | AC=6
+r32: B=21-FLORENCE | E=779 | F=614 | G=2 | H=616 | I=616 | J=501 | K=0 | L=501 | M=729 | N=564 | O=2 | P=566 | Q=566 | R=501 | S=0 | T=501 | U=50 | V=50 | W=0 | X=50 | Y=50 | Z=0 | AA=0 | AC=0
+r33: B=22-GEORGETOWN | E=982 | F=822 | G=30 | H=852 | I=822 | J=726 | K=0 | L=726 | M=922 | N=762 | O=30 | P=792 | Q=762 | R=673 | S=0 | T=673 | U=60 | V=60 | W=0 | X=60 | Y=60 | Z=53 | AA=0 | AC=53
+r34: B=23-GREENVILLE | E=5500 | F=4910 | G=3 | H=4913 | I=4913 | J=4416 | K=1 | L=4417 | M=4845 | N=4256 | O=3 | P=4259 | Q=4259 | R=3862 | S=1 | T=3863 | U=655 | V=654 | W=0 | X=654 | Y=654 | Z=554 | AA=0 | AC=554
+r35: B=24-GREENWOOD | E=672 | F=610 | G=17 | H=627 | I=609 | J=561 | K=0 | L=561 | M=642 | N=580 | O=17 | P=597 | Q=579 | R=535 | S=0 | T=535 | U=30 | V=30 | W=0 | X=30 | Y=30 | Z=26 | AA=0 | AC=26
+r36: B=25-HAMPTON | E=342 | F=282 | G=11 | H=293 | I=282 | J=263 | K=0 | L=263 | M=335 | N=275 | O=11 | P=286 | Q=275 | R=257 | S=0 | T=257 | U=7 | V=7 | W=0 | X=7 | Y=7 | Z=6 | AA=0 | AC=6
+r37: B=26-HORRY | E=4657 | F=3868 | G=87 | H=3955 | I=3865 | J=3542 | K=1 | L=3543 | M=4417 | N=3629 | O=87 | P=3716 | Q=3627 | R=3336 | S=1 | T=3337 | U=240 | V=239 | W=0 | X=239 | Y=238 | Z=206 | AA=0 | AC=206
+r38: B=27-JASPER | E=555 | F=487 | G=15 | H=502 | I=487 | J=439 | K=0 | L=439 | M=531 | N=463 | O=15 | P=478 | Q=463 | R=415 | S=0 | T=415 | U=24 | V=24 | W=0 | X=24 | Y=24 | Z=24 | AA=0 | AC=24
+r39: B=28-KERSHAW | E=511 | F=460 | G=6 | H=466 | I=460 | J=420 | K=0 | L=420 | M=454 | N=403 | O=6 | P=409 | Q=403 | R=374 | S=0 | T=374 | U=57 | V=57 | W=0 | X=57 | Y=57 | Z=46 | AA=0 | AC=46
+r40: B=29-LANCASTER | E=684 | F=609 | G=1 | H=610 | I=609 | J=556 | K=3 | L=559 | M=613 | N=538 | O=1 | P=539 | Q=539 | R=498 | S=0 | T=498 | U=71 | V=71 | W=0 | X=71 | Y=70 | Z=58 | AA=3 | AC=61
+r41: B=30-LAURENS | E=355 | F=297 | G=14 | H=311 | I=292 | J=260 | K=0 | L=260 | M=327 | N=270 | O=14 | P=284 | Q=270 | R=247 | S=0 | T=247 | U=28 | V=27 | W=0 | X=27 | Y=22 | Z=13 | AA=0 | AC=13
+r42: B=31-LEE | E=118 | F=102 | G=6 | H=108 | I=102 | J=88 | K=0 | L=88 | M=108 | N=94 | O=6 | P=100 | Q=94 | R=88 | S=0 | T=88 | U=10 | V=8 | W=0 | X=8 | Y=8 | Z=0 | AA=0 | AC=0
+r43: B=32-LEXINGTON | E=2749 | F=2408 | G=62 | H=2470 | I=2408 | J=2222 | K=0 | L=2222 | M=2520 | N=2179 | O=62 | P=2241 | Q=2179 | R=2010 | S=0 | T=2010 | U=229 | V=229 | W=0 | X=229 | Y=229 | Z=212 | AA=0 | AC=212
+r44: B=33-MCCORMICK | E=133 | F=113 | G=0 | H=113 | I=113 | J=111 | K=0 | L=111 | M=128 | N=108 | O=0 | P=108 | Q=108 | R=106 | S=0 | T=106 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=5 | AA=0 | AC=5
+r45: B=34-MARION | E=1271 | F=1096 | G=20 | H=1116 | I=1095 | J=952 | K=0 | L=952 | M=1250 | N=1077 | O=20 | P=1097 | Q=1076 | R=941 | S=0 | T=941 | U=21 | V=19 | W=0 | X=19 | Y=19 | Z=11 | AA=0 | AC=11
+r46: B=35-MARLBORO | E=400 | F=301 | G=11 | H=312 | I=301 | J=265 | K=0 | L=265 | M=397 | N=298 | O=11 | P=309 | Q=298 | R=262 | S=0 | T=262 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r47: B=36-NEWBERRY | E=216 | F=177 | G=2 | H=179 | I=176 | J=138 | K=0 | L=138 | M=201 | N=162 | O=2 | P=164 | Q=162 | R=138 | S=0 | T=138 | U=15 | V=15 | W=0 | X=15 | Y=14 | Z=0 | AA=0 | AC=0
+r48: B=37-OCONEE | E=966 | F=887 | G=19 | H=906 | I=887 | J=844 | K=0 | L=844 | M=902 | N=823 | O=19 | P=842 | Q=823 | R=783 | S=0 | T=783 | U=64 | V=64 | W=0 | X=64 | Y=64 | Z=61 | AA=0 | AC=61
+r49: B=38-ORANGEBURG | E=1543 | F=1303 | G=55 | H=1358 | I=1300 | J=1235 | K=0 | L=1235 | M=1483 | N=1243 | O=55 | P=1298 | Q=1242 | R=1185 | S=0 | T=1185 | U=60 | V=60 | W=0 | X=60 | Y=58 | Z=50 | AA=0 | AC=50
+r50: B=39-PICKENS | E=744 | F=673 | G=0 | H=673 | I=673 | J=627 | K=0 | L=627 | M=613 | N=542 | O=0 | P=542 | Q=542 | R=505 | S=0 | T=505 | U=131 | V=131 | W=0 | X=131 | Y=131 | Z=122 | AA=0 | AC=122
+r51: B=40-RICHLAND | E=5104 | F=4200 | G=144 | H=4344 | I=4197 | J=3915 | K=0 | L=3915 | M=4568 | N=3664 | O=144 | P=3808 | Q=3662 | R=3450 | S=0 | T=3450 | U=536 | V=536 | W=0 | X=536 | Y=535 | Z=465 | AA=0 | AC=465
+r52: B=41-SALUDA | E=71 | F=53 | G=0 | H=53 | I=52 | J=47 | K=0 | L=47 | M=70 | N=53 | O=0 | P=53 | Q=52 | R=47 | S=0 | T=47 | U=1 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r53: B=42-SPARTANBURG | E=2356 | F=2059 | G=64 | H=2123 | I=2058 | J=1812 | K=0 | L=1812 | M=2140 | N=1843 | O=64 | P=1907 | Q=1842 | R=1620 | S=0 | T=1620 | U=216 | V=216 | W=0 | X=216 | Y=216 | Z=192 | AA=0 | AC=192
+r54: B=43-SUMTER | E=1659 | F=1450 | G=13 | H=1463 | I=1446 | J=1279 | K=1 | L=1280 | M=1522 | N=1313 | O=13 | P=1326 | Q=1309 | R=1161 | S=1 | T=1162 | U=137 | V=137 | W=0 | X=137 | Y=137 | Z=118 | AA=0 | AC=118
+r55: B=44-UNION | E=112 | F=98 | G=3 | H=101 | I=98 | J=95 | K=1 | L=96 | M=103 | N=89 | O=3 | P=92 | Q=89 | R=87 | S=1 | T=88 | U=9 | V=9 | W=0 | X=9 | Y=9 | Z=8 | AA=0 | AC=8
+r56: B=45-WILLIAMSBURG | E=229 | F=183 | G=3 | H=186 | I=183 | J=170 | K=0 | L=170 | M=209 | N=163 | O=3 | P=166 | Q=163 | R=154 | S=0 | T=154 | U=20 | V=20 | W=0 | X=20 | Y=20 | Z=16 | AA=0 | AC=16
+r57: B=46-YORK | E=2686 | F=2407 | G=50 | H=2457 | I=2404 | J=2169 | K=2 | L=2171 | M=2448 | N=2169 | O=50 | P=2219 | Q=2166 | R=1966 | S=2 | T=1968 | U=238 | V=238 | W=0 | X=238 | Y=238 | Z=203 | AA=0 | AC=203
+r58: (blank)
+r59: B=Total | E=57362 | F=48965 | G=1170 | H=50135 | I=48911 | J=44004 | K=10 | L=44014 | M=52297 | N=43909 | O=1170 | P=45079 | Q=43895 | R=39907 | S=7 | T=39914 | U=5065 | V=5056 | W=0 | X=5056 | Y=5016 | Z=4097 | AA=3 | AC=4100
+
+### Sheet "Sheet2": 58 rows x 29 columns (Excel rows 1..58, columns A..AC)
+merged cells: B11:D11, B42:D42, AA29:AB29, AA38:AB38, B57:D57, AA13:AB13, AA44:AB44, B44:D44, B53:D53, AA58:AB58, AA40:AB40, B34:D34, B6:AC6, B28:D28, AA37:AB37, B37:D37, AA15:AB15, AA24:AB24, AA33:AB33, B30:D30, AA57:AB57, B20:D20, AA26:AB26, AA53:AB53, AA16:AB16, AA25:AB25, B54:D54, AA18:AB18, AA50:AB50, AA11:AB11, AA42:AB42, B56:D56, AA47:AB47, B43:D43, AA22:AB22, Q9:T9, B8:D8, B4:AA4, AA28:AB28, B17:D17
+(whole sheet shown; Excel row numbers)
+r1: C=RP0007
+r2: B=Absentee Statistics for Election By Race
+r3: (blank)
+r4: B=22596 Statewide General Election\nElection Date: 11/3/2026   ABS Deadline Date: 10/23/2026...
+r5: (blank)
+r6: B=Race Black/AA
+r7: (blank)
+r8: E=Total | M=Non-UOCAVA | U=UOCAVA
+r9: E=Applications | I=Ballots | M=Applications | Q=Ballots | U=Applications | Y=Ballots
+r10: B=County | E=Issued | F=Returned Before Deadline | G=Returned After Deadline | H=Total \nReturned | I=Issued | J=Returned Before Deadline | K=Returned After Deadline | L=Total \nReturned | M=Issued | N=Returned Before  Deadline | O=Returned After Deadline | P=Total\nReturned | Q=Issued | R=Returned  Before Deadline | S=Returned After Deadline | T=Total\nReturned | U=Issued | V=Returned Before  Deadline | W=Returned After Deadline | X=Total\nReturned | Y=Issued | Z=Returned  Before Deadline | AA=Returned After Deadline | AC=Total\nReturned
+r11: B=01-ABBEVILLE | E=64 | F=54 | G=0 | H=54 | I=54 | J=49 | K=0 | L=49 | M=64 | N=54 | O=0 | P=54 | Q=54 | R=49 | S=0 | T=49 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r12: B=02-AIKEN | E=325 | F=259 | G=8 | H=267 | I=258 | J=232 | K=0 | L=232 | M=300 | N=234 | O=8 | P=242 | Q=233 | R=211 | S=0 | T=211 | U=25 | V=25 | W=0 | X=25 | Y=25 | Z=21 | AA=0 | AC=21
+r13: B=03-ALLENDALE | E=66 | F=43 | G=0 | H=43 | I=43 | J=30 | K=0 | L=30 | M=66 | N=43 | O=0 | P=43 | Q=43 | R=30 | S=0 | T=30 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r14: B=04-ANDERSON | E=217 | F=171 | G=16 | H=187 | I=172 | J=163 | K=0 | L=163 | M=210 | N=164 | O=16 | P=180 | Q=165 | R=156 | S=0 | T=156 | U=7 | V=7 | W=0 | X=7 | Y=7 | Z=7 | AA=0 | AC=7
+r15: B=05-BAMBERG | E=280 | F=225 | G=0 | H=225 | I=225 | J=211 | K=0 | L=211 | M=275 | N=220 | O=0 | P=220 | Q=220 | R=207 | S=0 | T=207 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=4 | AA=0 | AC=4
+r16: B=06-BARNWELL | E=124 | F=89 | G=9 | H=98 | I=89 | J=84 | K=0 | L=84 | M=121 | N=86 | O=9 | P=95 | Q=86 | R=82 | S=0 | T=82 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=2 | AA=0 | AC=2
+r17: B=07-BEAUFORT | E=424 | F=377 | G=7 | H=384 | I=375 | J=324 | K=0 | L=324 | M=393 | N=346 | O=7 | P=353 | Q=346 | R=302 | S=0 | T=302 | U=31 | V=31 | W=0 | X=31 | Y=29 | Z=22 | AA=0 | AC=22
+r18: B=08-BERKELEY | E=899 | F=699 | G=50 | H=749 | I=691 | J=573 | K=0 | L=573 | M=846 | N=646 | O=50 | P=696 | Q=642 | R=573 | S=0 | T=573 | U=53 | V=53 | W=0 | X=53 | Y=49 | Z=0 | AA=0 | AC=0
+r19: B=09-CALHOUN | E=93 | F=81 | G=5 | H=86 | I=81 | J=73 | K=0 | L=73 | M=88 | N=76 | O=5 | P=81 | Q=76 | R=69 | S=0 | T=69 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=4 | AA=0 | AC=4
+r20: B=10-CHARLESTON | E=1588 | F=1276 | G=0 | H=1276 | I=1276 | J=1148 | K=0 | L=1148 | M=1518 | N=1206 | O=0 | P=1206 | Q=1206 | R=1085 | S=0 | T=1085 | U=70 | V=70 | W=0 | X=70 | Y=70 | Z=63 | AA=0 | AC=63
+r21: B=11-CHEROKEE | E=33 | F=26 | G=1 | H=27 | I=26 | J=25 | K=0 | L=25 | M=32 | N=25 | O=1 | P=26 | Q=25 | R=24 | S=0 | T=24 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r22: B=12-CHESTER | E=179 | F=153 | G=0 | H=153 | I=151 | J=127 | K=0 | L=127 | M=176 | N=150 | O=0 | P=150 | Q=148 | R=127 | S=0 | T=127 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=0 | AA=0 | AC=0
+r23: B=13-CHESTERFIELD | E=89 | F=55 | G=12 | H=67 | I=55 | J=45 | K=0 | L=45 | M=83 | N=49 | O=12 | P=61 | Q=49 | R=40 | S=0 | T=40 | U=6 | V=6 | W=0 | X=6 | Y=6 | Z=5 | AA=0 | AC=5
+r24: B=14-CLARENDON | E=237 | F=187 | G=7 | H=194 | I=189 | J=160 | K=0 | L=160 | M=229 | N=179 | O=7 | P=186 | Q=181 | R=155 | S=0 | T=155 | U=8 | V=8 | W=0 | X=8 | Y=8 | Z=5 | AA=0 | AC=5
+r25: B=15-COLLETON | E=162 | F=136 | G=9 | H=145 | I=136 | J=125 | K=0 | L=125 | M=152 | N=126 | O=9 | P=135 | Q=126 | R=118 | S=0 | T=118 | U=10 | V=10 | W=0 | X=10 | Y=10 | Z=7 | AA=0 | AC=7
+r26: B=16-DARLINGTON | E=401 | F=360 | G=1 | H=361 | I=361 | J=342 | K=0 | L=342 | M=382 | N=341 | O=1 | P=342 | Q=342 | R=324 | S=0 | T=324 | U=19 | V=19 | W=0 | X=19 | Y=19 | Z=18 | AA=0 | AC=18
+r27: B=17-DILLON | E=307 | F=255 | G=13 | H=268 | I=254 | J=243 | K=0 | L=243 | M=299 | N=247 | O=13 | P=260 | Q=247 | R=236 | S=0 | T=236 | U=8 | V=8 | W=0 | X=8 | Y=7 | Z=7 | AA=0 | AC=7
+r28: B=18-DORCHESTER | E=384 | F=279 | G=27 | H=306 | I=278 | J=261 | K=0 | L=261 | M=347 | N=242 | O=27 | P=269 | Q=242 | R=230 | S=0 | T=230 | U=37 | V=37 | W=0 | X=37 | Y=36 | Z=31 | AA=0 | AC=31
+r29: B=19-EDGEFIELD | E=147 | F=129 | G=2 | H=131 | I=129 | J=119 | K=0 | L=119 | M=146 | N=128 | O=2 | P=130 | Q=128 | R=118 | S=0 | T=118 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r30: B=20-FAIRFIELD | E=72 | F=64 | G=1 | H=65 | I=64 | J=53 | K=0 | L=53 | M=66 | N=58 | O=1 | P=59 | Q=58 | R=51 | S=0 | T=51 | U=6 | V=6 | W=0 | X=6 | Y=6 | Z=2 | AA=0 | AC=2
+r31: B=21-FLORENCE | E=342 | F=245 | G=1 | H=246 | I=246 | J=200 | K=0 | L=200 | M=326 | N=229 | O=1 | P=230 | Q=230 | R=200 | S=0 | T=200 | U=16 | V=16 | W=0 | X=16 | Y=16 | Z=0 | AA=0 | AC=0
+r32: B=22-GEORGETOWN | E=226 | F=186 | G=7 | H=193 | I=186 | J=158 | K=0 | L=158 | M=219 | N=179 | O=7 | P=186 | Q=179 | R=153 | S=0 | T=153 | U=7 | V=7 | W=0 | X=7 | Y=7 | Z=5 | AA=0 | AC=5
+r33: B=23-GREENVILLE | E=757 | F=637 | G=0 | H=637 | I=637 | J=556 | K=0 | L=556 | M=717 | N=597 | O=0 | P=597 | Q=597 | R=524 | S=0 | T=524 | U=40 | V=40 | W=0 | X=40 | Y=40 | Z=32 | AA=0 | AC=32
+r34: B=24-GREENWOOD | E=187 | F=165 | G=5 | H=170 | I=164 | J=155 | K=0 | L=155 | M=185 | N=163 | O=5 | P=168 | Q=162 | R=153 | S=0 | T=153 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r35: B=25-HAMPTON | E=274 | F=226 | G=10 | H=236 | I=225 | J=207 | K=0 | L=207 | M=268 | N=220 | O=10 | P=230 | Q=219 | R=202 | S=0 | T=202 | U=6 | V=6 | W=0 | X=6 | Y=6 | Z=5 | AA=0 | AC=5
+r36: B=26-HORRY | E=322 | F=240 | G=7 | H=247 | I=240 | J=216 | K=0 | L=216 | M=303 | N=221 | O=7 | P=228 | Q=221 | R=201 | S=0 | T=201 | U=19 | V=19 | W=0 | X=19 | Y=19 | Z=15 | AA=0 | AC=15
+r37: B=27-JASPER | E=173 | F=149 | G=6 | H=155 | I=149 | J=129 | K=0 | L=129 | M=163 | N=139 | O=6 | P=145 | Q=139 | R=119 | S=0 | T=119 | U=10 | V=10 | W=0 | X=10 | Y=10 | Z=10 | AA=0 | AC=10
+r38: B=28-KERSHAW | E=170 | F=159 | G=1 | H=160 | I=159 | J=147 | K=0 | L=147 | M=158 | N=147 | O=1 | P=148 | Q=147 | R=136 | S=0 | T=136 | U=12 | V=12 | W=0 | X=12 | Y=12 | Z=11 | AA=0 | AC=11
+r39: B=29-LANCASTER | E=110 | F=89 | G=0 | H=89 | I=88 | J=82 | K=0 | L=82 | M=100 | N=79 | O=0 | P=79 | Q=79 | R=75 | S=0 | T=75 | U=10 | V=10 | W=0 | X=10 | Y=9 | Z=7 | AA=0 | AC=7
+r40: B=30-LAURENS | E=114 | F=98 | G=4 | H=102 | I=95 | J=88 | K=0 | L=88 | M=109 | N=93 | O=4 | P=97 | Q=93 | R=86 | S=0 | T=86 | U=5 | V=5 | W=0 | X=5 | Y=2 | Z=2 | AA=0 | AC=2
+r41: B=31-LEE | E=79 | F=66 | G=4 | H=70 | I=66 | J=58 | K=0 | L=58 | M=75 | N=63 | O=4 | P=67 | Q=63 | R=58 | S=0 | T=58 | U=4 | V=3 | W=0 | X=3 | Y=3 | Z=0 | AA=0 | AC=0
+r42: B=32-LEXINGTON | E=349 | F=287 | G=12 | H=299 | I=287 | J=256 | K=0 | L=256 | M=321 | N=259 | O=12 | P=271 | Q=259 | R=232 | S=0 | T=232 | U=28 | V=28 | W=0 | X=28 | Y=28 | Z=24 | AA=0 | AC=24
+r43: B=33-MCCORMICK | E=47 | F=37 | G=0 | H=37 | I=37 | J=37 | K=0 | L=37 | M=44 | N=34 | O=0 | P=34 | Q=34 | R=34 | S=0 | T=34 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r44: B=34-MARION | E=1008 | F=865 | G=12 | H=877 | I=864 | J=741 | K=0 | L=741 | M=992 | N=851 | O=12 | P=863 | Q=850 | R=733 | S=0 | T=733 | U=16 | V=14 | W=0 | X=14 | Y=14 | Z=8 | AA=0 | AC=8
+r45: B=35-MARLBORO | E=308 | F=233 | G=8 | H=241 | I=233 | J=206 | K=0 | L=206 | M=306 | N=231 | O=8 | P=239 | Q=231 | R=204 | S=0 | T=204 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r46: B=36-NEWBERRY | E=51 | F=37 | G=1 | H=38 | I=37 | J=29 | K=0 | L=29 | M=49 | N=35 | O=1 | P=36 | Q=35 | R=29 | S=0 | T=29 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=0 | AA=0 | AC=0
+r47: B=37-OCONEE | E=69 | F=59 | G=2 | H=61 | I=59 | J=58 | K=0 | L=58 | M=66 | N=56 | O=2 | P=58 | Q=56 | R=55 | S=0 | T=55 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r48: B=38-ORANGEBURG | E=1347 | F=1131 | G=48 | H=1179 | I=1129 | J=1079 | K=0 | L=1079 | M=1312 | N=1096 | O=48 | P=1144 | Q=1096 | R=1050 | S=0 | T=1050 | U=35 | V=35 | W=0 | X=35 | Y=33 | Z=29 | AA=0 | AC=29
+r49: B=39-PICKENS | E=44 | F=41 | G=0 | H=41 | I=41 | J=38 | K=0 | L=38 | M=41 | N=38 | O=0 | P=38 | Q=38 | R=35 | S=0 | T=35 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r50: B=40-RICHLAND | E=2146 | F=1700 | G=63 | H=1763 | I=1700 | J=1586 | K=0 | L=1586 | M=1966 | N=1520 | O=63 | P=1583 | Q=1520 | R=1434 | S=0 | T=1434 | U=180 | V=180 | W=0 | X=180 | Y=180 | Z=152 | AA=0 | AC=152
+r51: B=41-SALUDA | E=27 | F=23 | G=0 | H=23 | I=23 | J=21 | K=0 | L=21 | M=27 | N=23 | O=0 | P=23 | Q=23 | R=21 | S=0 | T=21 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r52: B=42-SPARTANBURG | E=503 | F=417 | G=21 | H=438 | I=418 | J=352 | K=0 | L=352 | M=478 | N=392 | O=21 | P=413 | Q=393 | R=332 | S=0 | T=332 | U=25 | V=25 | W=0 | X=25 | Y=25 | Z=20 | AA=0 | AC=20
+r53: B=43-SUMTER | E=1099 | F=940 | G=9 | H=949 | I=935 | J=833 | K=0 | L=833 | M=1051 | N=892 | O=9 | P=901 | Q=887 | R=790 | S=0 | T=790 | U=48 | V=48 | W=0 | X=48 | Y=48 | Z=43 | AA=0 | AC=43
+r54: B=44-UNION | E=36 | F=32 | G=0 | H=32 | I=32 | J=31 | K=1 | L=32 | M=34 | N=30 | O=0 | P=30 | Q=30 | R=29 | S=1 | T=30 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r55: B=45-WILLIAMSBURG | E=183 | F=146 | G=2 | H=148 | I=146 | J=137 | K=0 | L=137 | M=167 | N=130 | O=2 | P=132 | Q=130 | R=125 | S=0 | T=125 | U=16 | V=16 | W=0 | X=16 | Y=16 | Z=12 | AA=0 | AC=12
+r56: B=46-YORK | E=421 | F=343 | G=12 | H=355 | I=342 | J=304 | K=0 | L=304 | M=403 | N=325 | O=12 | P=337 | Q=324 | R=290 | S=0 | T=290 | U=18 | V=18 | W=0 | X=18 | Y=18 | Z=14 | AA=0 | AC=14
+r57: (blank)
+r58: B=Total | E=16483 | F=13469 | G=403 | H=13872 | I=13445 | J=12091 | K=1 | L=12092 | M=15673 | N=12662 | O=403 | P=13065 | Q=12652 | R=11487 | S=1 | T=11488 | U=810 | V=807 | W=0 | X=807 | Y=793 | Z=604 | AA=0 | AC=604
+
+### Sheet "Sheet3": 58 rows x 29 columns (Excel rows 1..58, columns A..AC)
+merged cells: B11:D11, B42:D42, AA29:AB29, AA38:AB38, B57:D57, AA13:AB13, AA44:AB44, B44:D44, B53:D53, AA58:AB58, AA40:AB40, B34:D34, B6:AC6, B28:D28, AA37:AB37, B37:D37, AA15:AB15, AA24:AB24, AA33:AB33, B30:D30, AA57:AB57, B20:D20, AA26:AB26, AA53:AB53, AA16:AB16, AA25:AB25, B54:D54, AA18:AB18, AA50:AB50, AA11:AB11, AA42:AB42, B56:D56, AA47:AB47, B43:D43, AA22:AB22, Q9:T9, B8:D8, B4:AA4, AA28:AB28, B17:D17
+(whole sheet shown; Excel row numbers)
+r1: C=RP0007
+r2: B=Absentee Statistics for Election By Race
+r3: (blank)
+r4: B=22596 Statewide General Election\nElection Date: 11/3/2026   ABS Deadline Date: 10/23/2026...
+r5: (blank)
+r6: B=Race White
+r7: (blank)
+r8: E=Total | M=Non-UOCAVA | U=UOCAVA
+r9: E=Applications | I=Ballots | M=Applications | Q=Ballots | U=Applications | Y=Ballots
+r10: B=County | E=Issued | F=Returned Before Deadline | G=Returned After Deadline | H=Total \nReturned | I=Issued | J=Returned Before Deadline | K=Returned After Deadline | L=Total \nReturned | M=Issued | N=Returned Before  Deadline | O=Returned After Deadline | P=Total\nReturned | Q=Issued | R=Returned  Before Deadline | S=Returned After Deadline | T=Total\nReturned | U=Issued | V=Returned Before  Deadline | W=Returned After Deadline | X=Total\nReturned | Y=Issued | Z=Returned  Before Deadline | AA=Returned After Deadline | AC=Total\nReturned
+r11: B=01-ABBEVILLE | E=81 | F=70 | G=2 | H=72 | I=70 | J=57 | K=0 | L=57 | M=79 | N=68 | O=2 | P=70 | Q=68 | R=57 | S=0 | T=57 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=0 | AA=0 | AC=0
+r12: B=02-AIKEN | E=1106 | F=959 | G=29 | H=988 | I=959 | J=892 | K=0 | L=892 | M=985 | N=838 | O=29 | P=867 | Q=838 | R=781 | S=0 | T=781 | U=121 | V=121 | W=0 | X=121 | Y=121 | Z=111 | AA=0 | AC=111
+r13: B=03-ALLENDALE | E=18 | F=10 | G=2 | H=12 | I=10 | J=4 | K=0 | L=4 | M=18 | N=10 | O=2 | P=12 | Q=10 | R=4 | S=0 | T=4 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r14: B=04-ANDERSON | E=1314 | F=1142 | G=64 | H=1206 | I=1142 | J=1068 | K=0 | L=1068 | M=1212 | N=1040 | O=64 | P=1104 | Q=1041 | R=976 | S=0 | T=976 | U=102 | V=102 | W=0 | X=102 | Y=101 | Z=92 | AA=0 | AC=92
+r15: B=05-BAMBERG | E=46 | F=40 | G=0 | H=40 | I=40 | J=39 | K=0 | L=39 | M=46 | N=40 | O=0 | P=40 | Q=40 | R=39 | S=0 | T=39 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r16: B=06-BARNWELL | E=42 | F=37 | G=0 | H=37 | I=37 | J=34 | K=0 | L=34 | M=36 | N=31 | O=0 | P=31 | Q=31 | R=30 | S=0 | T=30 | U=6 | V=6 | W=0 | X=6 | Y=6 | Z=4 | AA=0 | AC=4
+r17: B=07-BEAUFORT | E=2855 | F=2496 | G=105 | H=2601 | I=2495 | J=2122 | K=0 | L=2122 | M=2623 | N=2264 | O=105 | P=2369 | Q=2264 | R=1927 | S=0 | T=1927 | U=232 | V=232 | W=0 | X=232 | Y=231 | Z=195 | AA=0 | AC=195
+r18: B=08-BERKELEY | E=2140 | F=1853 | G=66 | H=1919 | I=1840 | J=1526 | K=0 | L=1526 | M=1973 | N=1687 | O=66 | P=1753 | Q=1684 | R=1518 | S=0 | T=1518 | U=167 | V=166 | W=0 | X=166 | Y=156 | Z=8 | AA=0 | AC=8
+r19: B=09-CALHOUN | E=47 | F=37 | G=4 | H=41 | I=37 | J=36 | K=1 | L=37 | M=45 | N=35 | O=4 | P=39 | Q=35 | R=34 | S=1 | T=35 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r20: B=10-CHARLESTON | E=5485 | F=4609 | G=0 | H=4609 | I=4609 | J=4153 | K=0 | L=4153 | M=4716 | N=3840 | O=0 | P=3840 | Q=3840 | R=3463 | S=0 | T=3463 | U=769 | V=769 | W=0 | X=769 | Y=769 | Z=690 | AA=0 | AC=690
+r21: B=11-CHEROKEE | E=130 | F=123 | G=0 | H=123 | I=123 | J=116 | K=0 | L=116 | M=123 | N=116 | O=0 | P=116 | Q=116 | R=110 | S=0 | T=110 | U=7 | V=7 | W=0 | X=7 | Y=7 | Z=6 | AA=0 | AC=6
+r22: B=12-CHESTER | E=107 | F=89 | G=1 | H=90 | I=90 | J=68 | K=0 | L=68 | M=98 | N=80 | O=1 | P=81 | Q=81 | R=68 | S=0 | T=68 | U=9 | V=9 | W=0 | X=9 | Y=9 | Z=0 | AA=0 | AC=0
+r23: B=13-CHESTERFIELD | E=107 | F=82 | G=14 | H=96 | I=81 | J=69 | K=0 | L=69 | M=103 | N=78 | O=14 | P=92 | Q=78 | R=66 | S=0 | T=66 | U=4 | V=4 | W=0 | X=4 | Y=3 | Z=3 | AA=0 | AC=3
+r24: B=14-CLARENDON | E=116 | F=104 | G=1 | H=105 | I=104 | J=93 | K=0 | L=93 | M=113 | N=101 | O=1 | P=102 | Q=101 | R=91 | S=0 | T=91 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=2 | AA=0 | AC=2
+r25: B=15-COLLETON | E=155 | F=138 | G=7 | H=145 | I=139 | J=122 | K=0 | L=122 | M=150 | N=133 | O=7 | P=140 | Q=134 | R=117 | S=0 | T=117 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=5 | AA=0 | AC=5
+r26: B=16-DARLINGTON | E=183 | F=157 | G=2 | H=159 | I=159 | J=140 | K=0 | L=140 | M=156 | N=130 | O=2 | P=132 | Q=132 | R=117 | S=0 | T=117 | U=27 | V=27 | W=0 | X=27 | Y=27 | Z=23 | AA=0 | AC=23
+r27: B=17-DILLON | E=90 | F=80 | G=6 | H=86 | I=80 | J=75 | K=0 | L=75 | M=89 | N=79 | O=6 | P=85 | Q=79 | R=74 | S=0 | T=74 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r28: B=18-DORCHESTER | E=908 | F=801 | G=27 | H=828 | I=798 | J=730 | K=0 | L=730 | M=782 | N=675 | O=27 | P=702 | Q=673 | R=617 | S=0 | T=617 | U=126 | V=126 | W=0 | X=126 | Y=125 | Z=113 | AA=0 | AC=113
+r29: B=19-EDGEFIELD | E=115 | F=102 | G=4 | H=106 | I=104 | J=99 | K=0 | L=99 | M=103 | N=90 | O=4 | P=94 | Q=92 | R=88 | S=0 | T=88 | U=12 | V=12 | W=0 | X=12 | Y=12 | Z=11 | AA=0 | AC=11
+r30: B=20-FAIRFIELD | E=77 | F=71 | G=1 | H=72 | I=70 | J=66 | K=0 | L=66 | M=74 | N=68 | O=1 | P=69 | Q=67 | R=63 | S=0 | T=63 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r31: B=21-FLORENCE | E=416 | F=354 | G=1 | H=355 | I=355 | J=292 | K=0 | L=292 | M=384 | N=322 | O=1 | P=323 | Q=323 | R=292 | S=0 | T=292 | U=32 | V=32 | W=0 | X=32 | Y=32 | Z=0 | AA=0 | AC=0
+r32: B=22-GEORGETOWN | E=741 | F=623 | G=22 | H=645 | I=623 | J=557 | K=0 | L=557 | M=693 | N=575 | O=22 | P=597 | Q=575 | R=513 | S=0 | T=513 | U=48 | V=48 | W=0 | X=48 | Y=48 | Z=44 | AA=0 | AC=44
+r33: B=23-GREENVILLE | E=4476 | F=4041 | G=3 | H=4044 | I=4044 | J=3658 | K=1 | L=3659 | M=3967 | N=3533 | O=3 | P=3536 | Q=3536 | R=3226 | S=1 | T=3227 | U=509 | V=508 | W=0 | X=508 | Y=508 | Z=432 | AA=0 | AC=432
+r34: B=24-GREENWOOD | E=476 | F=437 | G=12 | H=449 | I=437 | J=399 | K=0 | L=399 | M=451 | N=412 | O=12 | P=424 | Q=412 | R=378 | S=0 | T=378 | U=25 | V=25 | W=0 | X=25 | Y=25 | Z=21 | AA=0 | AC=21
+r35: B=25-HAMPTON | E=66 | F=54 | G=1 | H=55 | I=55 | J=54 | K=0 | L=54 | M=66 | N=54 | O=1 | P=55 | Q=55 | R=54 | S=0 | T=54 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r36: B=26-HORRY | E=4187 | F=3509 | G=76 | H=3585 | I=3506 | J=3230 | K=1 | L=3231 | M=4006 | N=3328 | O=76 | P=3404 | Q=3326 | R=3065 | S=1 | T=3066 | U=181 | V=181 | W=0 | X=181 | Y=180 | Z=165 | AA=0 | AC=165
+r37: B=27-JASPER | E=360 | F=317 | G=9 | H=326 | I=317 | J=292 | K=0 | L=292 | M=350 | N=307 | O=9 | P=316 | Q=307 | R=282 | S=0 | T=282 | U=10 | V=10 | W=0 | X=10 | Y=10 | Z=10 | AA=0 | AC=10
+r38: B=28-KERSHAW | E=317 | F=279 | G=5 | H=284 | I=279 | J=255 | K=0 | L=255 | M=282 | N=244 | O=5 | P=249 | Q=244 | R=226 | S=0 | T=226 | U=35 | V=35 | W=0 | X=35 | Y=35 | Z=29 | AA=0 | AC=29
+r39: B=29-LANCASTER | E=543 | F=492 | G=1 | H=493 | I=493 | J=447 | K=3 | L=450 | M=493 | N=442 | O=1 | P=443 | Q=443 | R=406 | S=0 | T=406 | U=50 | V=50 | W=0 | X=50 | Y=50 | Z=41 | AA=3 | AC=44
+r40: B=30-LAURENS | E=232 | F=194 | G=8 | H=202 | I=192 | J=169 | K=0 | L=169 | M=211 | N=174 | O=8 | P=182 | Q=174 | R=158 | S=0 | T=158 | U=21 | V=20 | W=0 | X=20 | Y=18 | Z=11 | AA=0 | AC=11
+r41: B=31-LEE | E=38 | F=35 | G=2 | H=37 | I=35 | J=30 | K=0 | L=30 | M=33 | N=31 | O=2 | P=33 | Q=31 | R=30 | S=0 | T=30 | U=5 | V=4 | W=0 | X=4 | Y=4 | Z=0 | AA=0 | AC=0
+r42: B=32-LEXINGTON | E=2296 | F=2032 | G=46 | H=2078 | I=2032 | J=1889 | K=0 | L=1889 | M=2125 | N=1861 | O=46 | P=1907 | Q=1861 | R=1728 | S=0 | T=1728 | U=171 | V=171 | W=0 | X=171 | Y=171 | Z=161 | AA=0 | AC=161
+r43: B=33-MCCORMICK | E=85 | F=76 | G=0 | H=76 | I=76 | J=74 | K=0 | L=74 | M=83 | N=74 | O=0 | P=74 | Q=74 | R=72 | S=0 | T=72 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r44: B=34-MARION | E=246 | F=215 | G=8 | H=223 | I=215 | J=196 | K=0 | L=196 | M=243 | N=212 | O=8 | P=220 | Q=212 | R=194 | S=0 | T=194 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=2 | AA=0 | AC=2
+r45: B=35-MARLBORO | E=88 | F=66 | G=3 | H=69 | I=66 | J=57 | K=0 | L=57 | M=87 | N=65 | O=3 | P=68 | Q=65 | R=56 | S=0 | T=56 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r46: B=36-NEWBERRY | E=162 | F=138 | G=1 | H=139 | I=137 | J=108 | K=0 | L=108 | M=150 | N=126 | O=1 | P=127 | Q=126 | R=108 | S=0 | T=108 | U=12 | V=12 | W=0 | X=12 | Y=11 | Z=0 | AA=0 | AC=0
+r47: B=37-OCONEE | E=875 | F=807 | G=17 | H=824 | I=807 | J=767 | K=0 | L=767 | M=827 | N=759 | O=17 | P=776 | Q=759 | R=721 | S=0 | T=721 | U=48 | V=48 | W=0 | X=48 | Y=48 | Z=46 | AA=0 | AC=46
+r48: B=38-ORANGEBURG | E=184 | F=162 | G=6 | H=168 | I=161 | J=147 | K=0 | L=147 | M=165 | N=143 | O=6 | P=149 | Q=142 | R=131 | S=0 | T=131 | U=19 | V=19 | W=0 | X=19 | Y=19 | Z=16 | AA=0 | AC=16
+r49: B=39-PICKENS | E=671 | F=607 | G=0 | H=607 | I=607 | J=566 | K=0 | L=566 | M=557 | N=493 | O=0 | P=493 | Q=493 | R=459 | S=0 | T=459 | U=114 | V=114 | W=0 | X=114 | Y=114 | Z=107 | AA=0 | AC=107
+r50: B=40-RICHLAND | E=2751 | F=2327 | G=77 | H=2404 | I=2324 | J=2174 | K=0 | L=2174 | M=2468 | N=2044 | O=77 | P=2121 | Q=2042 | R=1922 | S=0 | T=1922 | U=283 | V=283 | W=0 | X=283 | Y=282 | Z=252 | AA=0 | AC=252
+r51: B=41-SALUDA | E=42 | F=29 | G=0 | H=29 | I=28 | J=26 | K=0 | L=26 | M=41 | N=29 | O=0 | P=29 | Q=28 | R=26 | S=0 | T=26 | U=1 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r52: B=42-SPARTANBURG | E=1744 | F=1558 | G=37 | H=1595 | I=1556 | J=1392 | K=0 | L=1392 | M=1581 | N=1395 | O=37 | P=1432 | Q=1393 | R=1242 | S=0 | T=1242 | U=163 | V=163 | W=0 | X=163 | Y=163 | Z=150 | AA=0 | AC=150
+r53: B=43-SUMTER | E=520 | F=472 | G=4 | H=476 | I=473 | J=415 | K=1 | L=416 | M=458 | N=410 | O=4 | P=414 | Q=411 | R=363 | S=1 | T=364 | U=62 | V=62 | W=0 | X=62 | Y=62 | Z=52 | AA=0 | AC=52
+r54: B=44-UNION | E=72 | F=63 | G=2 | H=65 | I=63 | J=62 | K=0 | L=62 | M=67 | N=58 | O=2 | P=60 | Q=58 | R=57 | S=0 | T=57 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=5 | AA=0 | AC=5
+r55: B=45-WILLIAMSBURG | E=44 | F=36 | G=1 | H=37 | I=36 | J=32 | K=0 | L=32 | M=41 | N=33 | O=1 | P=34 | Q=33 | R=29 | S=0 | T=29 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r56: B=46-YORK | E=2119 | F=1937 | G=35 | H=1972 | I=1935 | J=1761 | K=2 | L=1763 | M=1946 | N=1764 | O=35 | P=1799 | Q=1762 | R=1612 | S=2 | T=1614 | U=173 | V=173 | W=0 | X=173 | Y=173 | Z=149 | AA=0 | AC=149
+r57: (blank)
+r58: B=Total | E=38873 | F=33860 | G=712 | H=34572 | I=33839 | J=30558 | K=9 | L=30567 | M=35299 | N=30291 | O=712 | P=31003 | Q=30289 | R=27590 | S=6 | T=27596 | U=3574 | V=3569 | W=0 | X=3569 | Y=3550 | Z=2968 | AA=3 | AC=2971
+
+### Sheet "Sheet4": 58 rows x 29 columns (Excel rows 1..58, columns A..AC)
+merged cells: B11:D11, B42:D42, AA29:AB29, AA38:AB38, B57:D57, AA13:AB13, AA44:AB44, B44:D44, B53:D53, AA58:AB58, AA40:AB40, B34:D34, B6:AC6, B28:D28, AA37:AB37, B37:D37, AA15:AB15, AA24:AB24, AA33:AB33, B30:D30, AA57:AB57, B20:D20, AA26:AB26, AA53:AB53, AA16:AB16, AA25:AB25, B54:D54, AA18:AB18, AA50:AB50, AA11:AB11, AA42:AB42, B56:D56, AA47:AB47, B43:D43, AA22:AB22, Q9:T9, B8:D8, B4:AA4, AA28:AB28, B17:D17
+(whole sheet shown; Excel row numbers)
+r1: C=RP0007
+r2: B=Absentee Statistics for Election By Race
+r3: (blank)
+r4: B=22596 Statewide General Election\nElection Date: 11/3/2026   ABS Deadline Date: 10/23/2026...
+r5: (blank)
+r6: B=Race Asian
+r7: (blank)
+r8: E=Total | M=Non-UOCAVA | U=UOCAVA
+r9: E=Applications | I=Ballots | M=Applications | Q=Ballots | U=Applications | Y=Ballots
+r10: B=County | E=Issued | F=Returned Before Deadline | G=Returned After Deadline | H=Total \nReturned | I=Issued | J=Returned Before Deadline | K=Returned After Deadline | L=Total \nReturned | M=Issued | N=Returned Before  Deadline | O=Returned After Deadline | P=Total\nReturned | Q=Issued | R=Returned  Before Deadline | S=Returned After Deadline | T=Total\nReturned | U=Issued | V=Returned Before  Deadline | W=Returned After Deadline | X=Total\nReturned | Y=Issued | Z=Returned  Before Deadline | AA=Returned After Deadline | AC=Total\nReturned
+r11: B=01-ABBEVILLE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r12: B=02-AIKEN | E=16 | F=12 | G=0 | H=12 | I=12 | J=12 | K=0 | L=12 | M=15 | N=11 | O=0 | P=11 | Q=11 | R=11 | S=0 | T=11 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r13: B=03-ALLENDALE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r14: B=04-ANDERSON | E=17 | F=13 | G=1 | H=14 | I=13 | J=10 | K=0 | L=10 | M=12 | N=8 | O=1 | P=9 | Q=8 | R=6 | S=0 | T=6 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=4 | AA=0 | AC=4
+r15: B=05-BAMBERG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r16: B=06-BARNWELL | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r17: B=07-BEAUFORT | E=23 | F=22 | G=1 | H=23 | I=22 | J=19 | K=0 | L=19 | M=16 | N=15 | O=1 | P=16 | Q=15 | R=12 | S=0 | T=12 | U=7 | V=7 | W=0 | X=7 | Y=7 | Z=7 | AA=0 | AC=7
+r18: B=08-BERKELEY | E=39 | F=26 | G=4 | H=30 | I=26 | J=20 | K=0 | L=20 | M=34 | N=21 | O=4 | P=25 | Q=21 | R=20 | S=0 | T=20 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=0 | AA=0 | AC=0
+r19: B=09-CALHOUN | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r20: B=10-CHARLESTON | E=69 | F=46 | G=0 | H=46 | I=46 | J=34 | K=0 | L=34 | M=60 | N=37 | O=0 | P=37 | Q=37 | R=27 | S=0 | T=27 | U=9 | V=9 | W=0 | X=9 | Y=9 | Z=7 | AA=0 | AC=7
+r21: B=11-CHEROKEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r22: B=12-CHESTER | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r23: B=13-CHESTERFIELD | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r24: B=14-CLARENDON | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r25: B=15-COLLETON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r26: B=16-DARLINGTON | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r27: B=17-DILLON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r28: B=18-DORCHESTER | E=23 | F=14 | G=1 | H=15 | I=14 | J=12 | K=0 | L=12 | M=18 | N=9 | O=1 | P=10 | Q=9 | R=7 | S=0 | T=7 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=5 | AA=0 | AC=5
+r29: B=19-EDGEFIELD | E=3 | F=3 | G=0 | H=3 | I=3 | J=2 | K=0 | L=2 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=1 | AA=0 | AC=1
+r30: B=20-FAIRFIELD | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r31: B=21-FLORENCE | E=9 | F=8 | G=0 | H=8 | I=8 | J=4 | K=0 | L=4 | M=8 | N=7 | O=0 | P=7 | Q=7 | R=4 | S=0 | T=4 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=0 | AA=0 | AC=0
+r32: B=22-GEORGETOWN | E=3 | F=2 | G=1 | H=3 | I=2 | J=2 | K=0 | L=2 | M=2 | N=1 | O=1 | P=2 | Q=1 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r33: B=23-GREENVILLE | E=72 | F=63 | G=0 | H=63 | I=63 | J=52 | K=0 | L=52 | M=53 | N=44 | O=0 | P=44 | Q=44 | R=39 | S=0 | T=39 | U=19 | V=19 | W=0 | X=19 | Y=19 | Z=13 | AA=0 | AC=13
+r34: B=24-GREENWOOD | E=3 | F=3 | G=0 | H=3 | I=3 | J=2 | K=0 | L=2 | M=2 | N=2 | O=0 | P=2 | Q=2 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r35: B=25-HAMPTON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r36: B=26-HORRY | E=45 | F=37 | G=2 | H=39 | I=37 | J=33 | K=0 | L=33 | M=42 | N=34 | O=2 | P=36 | Q=34 | R=30 | S=0 | T=30 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r37: B=27-JASPER | E=4 | F=4 | G=0 | H=4 | I=4 | J=2 | K=0 | L=2 | M=3 | N=3 | O=0 | P=3 | Q=3 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r38: B=28-KERSHAW | E=3 | F=3 | G=0 | H=3 | I=3 | J=3 | K=0 | L=3 | M=3 | N=3 | O=0 | P=3 | Q=3 | R=3 | S=0 | T=3 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r39: B=29-LANCASTER | E=11 | F=10 | G=0 | H=10 | I=10 | J=10 | K=0 | L=10 | M=8 | N=7 | O=0 | P=7 | Q=7 | R=7 | S=0 | T=7 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r40: B=30-LAURENS | E=1 | F=1 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=0 | AA=0 | AC=0
+r41: B=31-LEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r42: B=32-LEXINGTON | E=30 | F=24 | G=2 | H=26 | I=24 | J=22 | K=0 | L=22 | M=21 | N=15 | O=2 | P=17 | Q=15 | R=15 | S=0 | T=15 | U=9 | V=9 | W=0 | X=9 | Y=9 | Z=7 | AA=0 | AC=7
+r43: B=33-MCCORMICK | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r44: B=34-MARION | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r45: B=35-MARLBORO | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r46: B=36-NEWBERRY | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r47: B=37-OCONEE | E=6 | F=6 | G=0 | H=6 | I=6 | J=6 | K=0 | L=6 | M=4 | N=4 | O=0 | P=4 | Q=4 | R=4 | S=0 | T=4 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r48: B=38-ORANGEBURG | E=3 | F=3 | G=0 | H=3 | I=3 | J=3 | K=0 | L=3 | M=2 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r49: B=39-PICKENS | E=10 | F=9 | G=0 | H=9 | I=9 | J=9 | K=0 | L=9 | M=8 | N=7 | O=0 | P=7 | Q=7 | R=7 | S=0 | T=7 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r50: B=40-RICHLAND | E=66 | F=53 | G=2 | H=55 | I=53 | J=49 | K=0 | L=49 | M=49 | N=36 | O=2 | P=38 | Q=36 | R=35 | S=0 | T=35 | U=17 | V=17 | W=0 | X=17 | Y=17 | Z=14 | AA=0 | AC=14
+r51: B=41-SALUDA | E=1 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r52: B=42-SPARTANBURG | E=26 | F=18 | G=3 | H=21 | I=18 | J=16 | K=0 | L=16 | M=21 | N=13 | O=3 | P=16 | Q=13 | R=12 | S=0 | T=12 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=4 | AA=0 | AC=4
+r53: B=43-SUMTER | E=11 | F=10 | G=0 | H=10 | I=10 | J=9 | K=0 | L=9 | M=5 | N=4 | O=0 | P=4 | Q=4 | R=3 | S=0 | T=3 | U=6 | V=6 | W=0 | X=6 | Y=6 | Z=6 | AA=0 | AC=6
+r54: B=44-UNION | E=2 | F=1 | G=1 | H=2 | I=1 | J=1 | K=0 | L=1 | M=1 | N=0 | O=1 | P=1 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r55: B=45-WILLIAMSBURG | E=1 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r56: B=46-YORK | E=57 | F=50 | G=0 | H=50 | I=50 | J=39 | K=0 | L=39 | M=46 | N=39 | O=0 | P=39 | Q=39 | R=31 | S=0 | T=31 | U=11 | V=11 | W=0 | X=11 | Y=11 | Z=8 | AA=0 | AC=8
+r57: (blank)
+r58: B=Total | E=559 | F=446 | G=18 | H=464 | I=446 | J=376 | K=0 | L=376 | M=440 | N=327 | O=18 | P=345 | Q=327 | R=283 | S=0 | T=283 | U=119 | V=119 | W=0 | X=119 | Y=119 | Z=93 | AA=0 | AC=93
+
+### Sheet "Sheet5": 58 rows x 29 columns (Excel rows 1..58, columns A..AC)
+merged cells: B11:D11, B42:D42, AA29:AB29, AA38:AB38, B57:D57, AA13:AB13, AA44:AB44, B44:D44, B53:D53, AA58:AB58, AA40:AB40, B34:D34, B6:AC6, B28:D28, AA37:AB37, B37:D37, AA15:AB15, AA24:AB24, AA33:AB33, B30:D30, AA57:AB57, B20:D20, AA26:AB26, AA53:AB53, AA16:AB16, AA25:AB25, B54:D54, AA18:AB18, AA50:AB50, AA11:AB11, AA42:AB42, B56:D56, AA47:AB47, B43:D43, AA22:AB22, Q9:T9, B8:D8, B4:AA4, AA28:AB28, B17:D17
+(whole sheet shown; Excel row numbers)
+r1: C=RP0007
+r2: B=Absentee Statistics for Election By Race
+r3: (blank)
+r4: B=22596 Statewide General Election\nElection Date: 11/3/2026   ABS Deadline Date: 10/23/2026...
+r5: (blank)
+r6: B=Race Hispanic
+r7: (blank)
+r8: E=Total | M=Non-UOCAVA | U=UOCAVA
+r9: E=Applications | I=Ballots | M=Applications | Q=Ballots | U=Applications | Y=Ballots
+r10: B=County | E=Issued | F=Returned Before Deadline | G=Returned After Deadline | H=Total \nReturned | I=Issued | J=Returned Before Deadline | K=Returned After Deadline | L=Total \nReturned | M=Issued | N=Returned Before  Deadline | O=Returned After Deadline | P=Total\nReturned | Q=Issued | R=Returned  Before Deadline | S=Returned After Deadline | T=Total\nReturned | U=Issued | V=Returned Before  Deadline | W=Returned After Deadline | X=Total\nReturned | Y=Issued | Z=Returned  Before Deadline | AA=Returned After Deadline | AC=Total\nReturned
+r11: B=01-ABBEVILLE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r12: B=02-AIKEN | E=9 | F=7 | G=2 | H=9 | I=6 | J=3 | K=0 | L=3 | M=6 | N=4 | O=2 | P=6 | Q=4 | R=2 | S=0 | T=2 | U=3 | V=3 | W=0 | X=3 | Y=2 | Z=1 | AA=0 | AC=1
+r13: B=03-ALLENDALE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r14: B=04-ANDERSON | E=17 | F=15 | G=1 | H=16 | I=15 | J=13 | K=0 | L=13 | M=12 | N=10 | O=1 | P=11 | Q=10 | R=10 | S=0 | T=10 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=3 | AA=0 | AC=3
+r15: B=05-BAMBERG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r16: B=06-BARNWELL | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r17: B=07-BEAUFORT | E=35 | F=26 | G=3 | H=29 | I=26 | J=18 | K=0 | L=18 | M=23 | N=14 | O=3 | P=17 | Q=14 | R=11 | S=0 | T=11 | U=12 | V=12 | W=0 | X=12 | Y=12 | Z=7 | AA=0 | AC=7
+r18: B=08-BERKELEY | E=27 | F=19 | G=4 | H=23 | I=17 | J=11 | K=0 | L=11 | M=19 | N=11 | O=4 | P=15 | Q=11 | R=11 | S=0 | T=11 | U=8 | V=8 | W=0 | X=8 | Y=6 | Z=0 | AA=0 | AC=0
+r19: B=09-CALHOUN | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r20: B=10-CHARLESTON | E=67 | F=46 | G=0 | H=46 | I=46 | J=38 | K=0 | L=38 | M=50 | N=29 | O=0 | P=29 | Q=29 | R=25 | S=0 | T=25 | U=17 | V=17 | W=0 | X=17 | Y=17 | Z=13 | AA=0 | AC=13
+r21: B=11-CHEROKEE | E=3 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=2 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r22: B=12-CHESTER | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r23: B=13-CHESTERFIELD | E=2 | F=2 | G=0 | H=2 | I=2 | J=1 | K=0 | L=1 | M=2 | N=2 | O=0 | P=2 | Q=2 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r24: B=14-CLARENDON | E=3 | F=3 | G=0 | H=3 | I=3 | J=3 | K=0 | L=3 | M=2 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r25: B=15-COLLETON | E=1 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r26: B=16-DARLINGTON | E=1 | F=1 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r27: B=17-DILLON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r28: B=18-DORCHESTER | E=15 | F=10 | G=2 | H=12 | I=10 | J=10 | K=0 | L=10 | M=10 | N=5 | O=2 | P=7 | Q=5 | R=5 | S=0 | T=5 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=5 | AA=0 | AC=5
+r29: B=19-EDGEFIELD | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r30: B=20-FAIRFIELD | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r31: B=21-FLORENCE | E=4 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=4 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r32: B=22-GEORGETOWN | E=5 | F=4 | G=0 | H=4 | I=4 | J=2 | K=0 | L=2 | M=4 | N=3 | O=0 | P=3 | Q=3 | R=2 | S=0 | T=2 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=0 | AA=0 | AC=0
+r33: B=23-GREENVILLE | E=84 | F=71 | G=0 | H=71 | I=71 | J=62 | K=0 | L=62 | M=63 | N=50 | O=0 | P=50 | Q=50 | R=43 | S=0 | T=43 | U=21 | V=21 | W=0 | X=21 | Y=21 | Z=19 | AA=0 | AC=19
+r34: B=24-GREENWOOD | E=3 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=2 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r35: B=25-HAMPTON | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r36: B=26-HORRY | E=40 | F=33 | G=1 | H=34 | I=33 | J=24 | K=0 | L=24 | M=27 | N=20 | O=1 | P=21 | Q=20 | R=17 | S=0 | T=17 | U=13 | V=13 | W=0 | X=13 | Y=13 | Z=7 | AA=0 | AC=7
+r37: B=27-JASPER | E=11 | F=11 | G=0 | H=11 | I=11 | J=11 | K=0 | L=11 | M=10 | N=10 | O=0 | P=10 | Q=10 | R=10 | S=0 | T=10 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r38: B=28-KERSHAW | E=4 | F=4 | G=0 | H=4 | I=4 | J=4 | K=0 | L=4 | M=3 | N=3 | O=0 | P=3 | Q=3 | R=3 | S=0 | T=3 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r39: B=29-LANCASTER | E=7 | F=6 | G=0 | H=6 | I=6 | J=5 | K=0 | L=5 | M=4 | N=3 | O=0 | P=3 | Q=3 | R=3 | S=0 | T=3 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=2 | AA=0 | AC=2
+r40: B=30-LAURENS | E=5 | F=2 | G=2 | H=4 | I=2 | J=1 | K=0 | L=1 | M=4 | N=1 | O=2 | P=3 | Q=1 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=0 | AA=0 | AC=0
+r41: B=31-LEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r42: B=32-LEXINGTON | E=41 | F=37 | G=1 | H=38 | I=37 | J=28 | K=0 | L=28 | M=30 | N=26 | O=1 | P=27 | Q=26 | R=18 | S=0 | T=18 | U=11 | V=11 | W=0 | X=11 | Y=11 | Z=10 | AA=0 | AC=10
+r43: B=33-MCCORMICK | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r44: B=34-MARION | E=14 | F=13 | G=0 | H=13 | I=13 | J=13 | K=0 | L=13 | M=14 | N=13 | O=0 | P=13 | Q=13 | R=13 | S=0 | T=13 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r45: B=35-MARLBORO | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r46: B=36-NEWBERRY | E=2 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=2 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r47: B=37-OCONEE | E=3 | F=3 | G=0 | H=3 | I=3 | J=2 | K=0 | L=2 | M=3 | N=3 | O=0 | P=3 | Q=3 | R=2 | S=0 | T=2 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r48: B=38-ORANGEBURG | E=2 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r49: B=39-PICKENS | E=7 | F=7 | G=0 | H=7 | I=7 | J=7 | K=0 | L=7 | M=3 | N=3 | O=0 | P=3 | Q=3 | R=3 | S=0 | T=3 | U=4 | V=4 | W=0 | X=4 | Y=4 | Z=4 | AA=0 | AC=4
+r50: B=40-RICHLAND | E=59 | F=55 | G=2 | H=57 | I=55 | J=48 | K=0 | L=48 | M=36 | N=32 | O=2 | P=34 | Q=32 | R=30 | S=0 | T=30 | U=23 | V=23 | W=0 | X=23 | Y=23 | Z=18 | AA=0 | AC=18
+r51: B=41-SALUDA | E=1 | F=1 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r52: B=42-SPARTANBURG | E=41 | F=31 | G=1 | H=32 | I=31 | J=25 | K=0 | L=25 | M=34 | N=24 | O=1 | P=25 | Q=24 | R=19 | S=0 | T=19 | U=7 | V=7 | W=0 | X=7 | Y=7 | Z=6 | AA=0 | AC=6
+r53: B=43-SUMTER | E=6 | F=5 | G=0 | H=5 | I=5 | J=5 | K=0 | L=5 | M=2 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=4 | V=4 | W=0 | X=4 | Y=4 | Z=4 | AA=0 | AC=4
+r54: B=44-UNION | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r55: B=45-WILLIAMSBURG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r56: B=46-YORK | E=32 | F=28 | G=1 | H=29 | I=28 | J=20 | K=0 | L=20 | M=24 | N=20 | O=1 | P=21 | Q=20 | R=15 | S=0 | T=15 | U=8 | V=8 | W=0 | X=8 | Y=8 | Z=5 | AA=0 | AC=5
+r57: (blank)
+r58: B=Total | E=555 | F=452 | G=20 | H=472 | I=449 | J=366 | K=0 | L=366 | M=402 | N=299 | O=20 | P=319 | Q=299 | R=255 | S=0 | T=255 | U=153 | V=153 | W=0 | X=153 | Y=150 | Z=111 | AA=0 | AC=111
+
+### Sheet "Sheet6": 58 rows x 29 columns (Excel rows 1..58, columns A..AC)
+merged cells: B11:D11, B42:D42, AA29:AB29, AA38:AB38, B57:D57, AA13:AB13, AA44:AB44, B44:D44, B53:D53, AA58:AB58, AA40:AB40, B34:D34, B6:AC6, B28:D28, AA37:AB37, B37:D37, AA15:AB15, AA24:AB24, AA33:AB33, B30:D30, AA57:AB57, B20:D20, AA26:AB26, AA53:AB53, AA16:AB16, AA25:AB25, B54:D54, AA18:AB18, AA50:AB50, AA11:AB11, AA42:AB42, B56:D56, AA47:AB47, B43:D43, AA22:AB22, Q9:T9, B8:D8, B4:AA4, AA28:AB28, B17:D17
+(whole sheet shown; Excel row numbers)
+r1: C=RP0007
+r2: B=Absentee Statistics for Election By Race
+r3: (blank)
+r4: B=22596 Statewide General Election\nElection Date: 11/3/2026   ABS Deadline Date: 10/23/2026...
+r5: (blank)
+r6: B=Race Native American
+r7: (blank)
+r8: E=Total | M=Non-UOCAVA | U=UOCAVA
+r9: E=Applications | I=Ballots | M=Applications | Q=Ballots | U=Applications | Y=Ballots
+r10: B=County | E=Issued | F=Returned Before Deadline | G=Returned After Deadline | H=Total \nReturned | I=Issued | J=Returned Before Deadline | K=Returned After Deadline | L=Total \nReturned | M=Issued | N=Returned Before  Deadline | O=Returned After Deadline | P=Total\nReturned | Q=Issued | R=Returned  Before Deadline | S=Returned After Deadline | T=Total\nReturned | U=Issued | V=Returned Before  Deadline | W=Returned After Deadline | X=Total\nReturned | Y=Issued | Z=Returned  Before Deadline | AA=Returned After Deadline | AC=Total\nReturned
+r11: B=01-ABBEVILLE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r12: B=02-AIKEN | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r13: B=03-ALLENDALE | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r14: B=04-ANDERSON | E=2 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=2 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r15: B=05-BAMBERG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r16: B=06-BARNWELL | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r17: B=07-BEAUFORT | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r18: B=08-BERKELEY | E=12 | F=10 | G=0 | H=10 | I=10 | J=9 | K=0 | L=9 | M=11 | N=9 | O=0 | P=9 | Q=9 | R=9 | S=0 | T=9 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=0 | AA=0 | AC=0
+r19: B=09-CALHOUN | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r20: B=10-CHARLESTON | E=6 | F=3 | G=0 | H=3 | I=3 | J=3 | K=0 | L=3 | M=4 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r21: B=11-CHEROKEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r22: B=12-CHESTER | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r23: B=13-CHESTERFIELD | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r24: B=14-CLARENDON | E=1 | F=0 | G=1 | H=1 | I=0 | J=0 | K=0 | L=0 | M=1 | N=0 | O=1 | P=1 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r25: B=15-COLLETON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r26: B=16-DARLINGTON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r27: B=17-DILLON | E=7 | F=7 | G=0 | H=7 | I=7 | J=7 | K=0 | L=7 | M=7 | N=7 | O=0 | P=7 | Q=7 | R=7 | S=0 | T=7 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r28: B=18-DORCHESTER | E=2 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=2 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r29: B=19-EDGEFIELD | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r30: B=20-FAIRFIELD | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r31: B=21-FLORENCE | E=2 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=2 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r32: B=22-GEORGETOWN | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r33: B=23-GREENVILLE | E=6 | F=4 | G=0 | H=4 | I=4 | J=4 | K=0 | L=4 | M=4 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r34: B=24-GREENWOOD | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r35: B=25-HAMPTON | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r36: B=26-HORRY | E=4 | F=3 | G=0 | H=3 | I=3 | J=2 | K=0 | L=2 | M=4 | N=3 | O=0 | P=3 | Q=3 | R=2 | S=0 | T=2 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r37: B=27-JASPER | E=1 | F=1 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r38: B=28-KERSHAW | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r39: B=29-LANCASTER | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r40: B=30-LAURENS | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r41: B=31-LEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r42: B=32-LEXINGTON | E=3 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=3 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r43: B=33-MCCORMICK | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r44: B=34-MARION | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r45: B=35-MARLBORO | E=2 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=2 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r46: B=36-NEWBERRY | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r47: B=37-OCONEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r48: B=38-ORANGEBURG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r49: B=39-PICKENS | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r50: B=40-RICHLAND | E=10 | F=8 | G=0 | H=8 | I=8 | J=7 | K=0 | L=7 | M=8 | N=6 | O=0 | P=6 | Q=6 | R=5 | S=0 | T=5 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r51: B=41-SALUDA | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r52: B=42-SPARTANBURG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r53: B=43-SUMTER | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r54: B=44-UNION | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r55: B=45-WILLIAMSBURG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r56: B=46-YORK | E=8 | F=8 | G=0 | H=8 | I=8 | J=7 | K=0 | L=7 | M=7 | N=7 | O=0 | P=7 | Q=7 | R=6 | S=0 | T=6 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r57: (blank)
+r58: B=Total | E=74 | F=59 | G=1 | H=60 | I=59 | J=54 | K=0 | L=54 | M=66 | N=51 | O=1 | P=52 | Q=51 | R=47 | S=0 | T=47 | U=8 | V=8 | W=0 | X=8 | Y=8 | Z=7 | AA=0 | AC=7
+
+### Sheet "Sheet7": 58 rows x 29 columns (Excel rows 1..58, columns A..AC)
+merged cells: B11:D11, B42:D42, AA29:AB29, AA38:AB38, B57:D57, AA13:AB13, AA44:AB44, B44:D44, B53:D53, AA58:AB58, AA40:AB40, B34:D34, B6:AC6, B28:D28, AA37:AB37, B37:D37, AA15:AB15, AA24:AB24, AA33:AB33, B30:D30, AA57:AB57, B20:D20, AA26:AB26, AA53:AB53, AA16:AB16, AA25:AB25, B54:D54, AA18:AB18, AA50:AB50, AA11:AB11, AA42:AB42, B56:D56, AA47:AB47, B43:D43, AA22:AB22, Q9:T9, B8:D8, B4:AA4, AA28:AB28, B17:D17
+(whole sheet shown; Excel row numbers)
+r1: C=RP0007
+r2: B=Absentee Statistics for Election By Race
+r3: (blank)
+r4: B=22596 Statewide General Election\nElection Date: 11/3/2026   ABS Deadline Date: 10/23/2026...
+r5: (blank)
+r6: B=Race Multiple
+r7: (blank)
+r8: E=Total | M=Non-UOCAVA | U=UOCAVA
+r9: E=Applications | I=Ballots | M=Applications | Q=Ballots | U=Applications | Y=Ballots
+r10: B=County | E=Issued | F=Returned Before Deadline | G=Returned After Deadline | H=Total \nReturned | I=Issued | J=Returned Before Deadline | K=Returned After Deadline | L=Total \nReturned | M=Issued | N=Returned Before  Deadline | O=Returned After Deadline | P=Total\nReturned | Q=Issued | R=Returned  Before Deadline | S=Returned After Deadline | T=Total\nReturned | U=Issued | V=Returned Before  Deadline | W=Returned After Deadline | X=Total\nReturned | Y=Issued | Z=Returned  Before Deadline | AA=Returned After Deadline | AC=Total\nReturned
+r11: B=01-ABBEVILLE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r12: B=02-AIKEN | E=6 | F=4 | G=1 | H=5 | I=4 | J=4 | K=0 | L=4 | M=4 | N=2 | O=1 | P=3 | Q=2 | R=2 | S=0 | T=2 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r13: B=03-ALLENDALE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r14: B=04-ANDERSON | E=6 | F=4 | G=0 | H=4 | I=4 | J=4 | K=0 | L=4 | M=5 | N=3 | O=0 | P=3 | Q=3 | R=3 | S=0 | T=3 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r15: B=05-BAMBERG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r16: B=06-BARNWELL | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r17: B=07-BEAUFORT | E=17 | F=14 | G=1 | H=15 | I=14 | J=8 | K=0 | L=8 | M=15 | N=12 | O=1 | P=13 | Q=12 | R=6 | S=0 | T=6 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r18: B=08-BERKELEY | E=21 | F=9 | G=3 | H=12 | I=8 | J=6 | K=0 | L=6 | M=18 | N=6 | O=3 | P=9 | Q=6 | R=6 | S=0 | T=6 | U=3 | V=3 | W=0 | X=3 | Y=2 | Z=0 | AA=0 | AC=0
+r19: B=09-CALHOUN | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r20: B=10-CHARLESTON | E=37 | F=18 | G=0 | H=18 | I=18 | J=15 | K=0 | L=15 | M=25 | N=6 | O=0 | P=6 | Q=6 | R=4 | S=0 | T=4 | U=12 | V=12 | W=0 | X=12 | Y=12 | Z=11 | AA=0 | AC=11
+r21: B=11-CHEROKEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r22: B=12-CHESTER | E=2 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=2 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r23: B=13-CHESTERFIELD | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r24: B=14-CLARENDON | E=2 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=2 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r25: B=15-COLLETON | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r26: B=16-DARLINGTON | E=2 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r27: B=17-DILLON | E=2 | F=1 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=2 | N=1 | O=0 | P=1 | Q=1 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r28: B=18-DORCHESTER | E=14 | F=11 | G=1 | H=12 | I=11 | J=10 | K=0 | L=10 | M=9 | N=6 | O=1 | P=7 | Q=6 | R=5 | S=0 | T=5 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=5 | AA=0 | AC=5
+r29: B=19-EDGEFIELD | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r30: B=20-FAIRFIELD | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r31: B=21-FLORENCE | E=3 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=3 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r32: B=22-GEORGETOWN | E=2 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r33: B=23-GREENVILLE | E=33 | F=26 | G=0 | H=26 | I=26 | J=23 | K=0 | L=23 | M=24 | N=17 | O=0 | P=17 | Q=17 | R=16 | S=0 | T=16 | U=9 | V=9 | W=0 | X=9 | Y=9 | Z=7 | AA=0 | AC=7
+r34: B=24-GREENWOOD | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r35: B=25-HAMPTON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r36: B=26-HORRY | E=14 | F=5 | G=1 | H=6 | I=5 | J=5 | K=0 | L=5 | M=12 | N=3 | O=1 | P=4 | Q=3 | R=3 | S=0 | T=3 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r37: B=27-JASPER | E=3 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=3 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r38: B=28-KERSHAW | E=4 | F=3 | G=0 | H=3 | I=3 | J=3 | K=0 | L=3 | M=3 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r39: B=29-LANCASTER | E=3 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=2 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r40: B=30-LAURENS | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r41: B=31-LEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r42: B=32-LEXINGTON | E=10 | F=7 | G=1 | H=8 | I=7 | J=6 | K=0 | L=6 | M=8 | N=5 | O=1 | P=6 | Q=5 | R=4 | S=0 | T=4 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r43: B=33-MCCORMICK | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r44: B=34-MARION | E=1 | F=1 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=0 | AA=0 | AC=0
+r45: B=35-MARLBORO | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r46: B=36-NEWBERRY | E=1 | F=1 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=0 | AA=0 | AC=0
+r47: B=37-OCONEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r48: B=38-ORANGEBURG | E=1 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r49: B=39-PICKENS | E=6 | F=3 | G=0 | H=3 | I=3 | J=3 | K=0 | L=3 | M=3 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r50: B=40-RICHLAND | E=28 | F=21 | G=0 | H=21 | I=21 | J=20 | K=0 | L=20 | M=19 | N=12 | O=0 | P=12 | Q=12 | R=11 | S=0 | T=11 | U=9 | V=9 | W=0 | X=9 | Y=9 | Z=9 | AA=0 | AC=9
+r51: B=41-SALUDA | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r52: B=42-SPARTANBURG | E=13 | F=8 | G=2 | H=10 | I=8 | J=6 | K=0 | L=6 | M=11 | N=6 | O=2 | P=8 | Q=6 | R=5 | S=0 | T=5 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=1 | AA=0 | AC=1
+r53: B=43-SUMTER | E=3 | F=3 | G=0 | H=3 | I=3 | J=2 | K=0 | L=2 | M=2 | N=2 | O=0 | P=2 | Q=2 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r54: B=44-UNION | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r55: B=45-WILLIAMSBURG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r56: B=46-YORK | E=16 | F=11 | G=1 | H=12 | I=11 | J=11 | K=0 | L=11 | M=9 | N=4 | O=1 | P=5 | Q=4 | R=4 | S=0 | T=4 | U=7 | V=7 | W=0 | X=7 | Y=7 | Z=7 | AA=0 | AC=7
+r57: (blank)
+r58: B=Total | E=254 | F=167 | G=11 | H=178 | I=166 | J=143 | K=0 | L=143 | M=187 | N=100 | O=11 | P=111 | Q=100 | R=85 | S=0 | T=85 | U=67 | V=67 | W=0 | X=67 | Y=66 | Z=58 | AA=0 | AC=58
+
+### Sheet "Sheet8": 58 rows x 29 columns (Excel rows 1..58, columns A..AC)
+merged cells: B11:D11, B42:D42, AA29:AB29, AA38:AB38, B57:D57, AA13:AB13, AA44:AB44, B44:D44, B53:D53, AA58:AB58, AA40:AB40, B34:D34, B6:AC6, B28:D28, AA37:AB37, B37:D37, AA15:AB15, AA24:AB24, AA33:AB33, B30:D30, AA57:AB57, B20:D20, AA26:AB26, AA53:AB53, AA16:AB16, AA25:AB25, B54:D54, AA18:AB18, AA50:AB50, AA11:AB11, AA42:AB42, B56:D56, AA47:AB47, B43:D43, AA22:AB22, Q9:T9, B8:D8, B4:AA4, AA28:AB28, B17:D17
+(whole sheet shown; Excel row numbers)
+r1: C=RP0007
+r2: B=Absentee Statistics for Election By Race
+r3: (blank)
+r4: B=22596 Statewide General Election\nElection Date: 11/3/2026   ABS Deadline Date: 10/23/2026...
+r5: (blank)
+r6: B=Race Other
+r7: (blank)
+r8: E=Total | M=Non-UOCAVA | U=UOCAVA
+r9: E=Applications | I=Ballots | M=Applications | Q=Ballots | U=Applications | Y=Ballots
+r10: B=County | E=Issued | F=Returned Before Deadline | G=Returned After Deadline | H=Total \nReturned | I=Issued | J=Returned Before Deadline | K=Returned After Deadline | L=Total \nReturned | M=Issued | N=Returned Before  Deadline | O=Returned After Deadline | P=Total\nReturned | Q=Issued | R=Returned  Before Deadline | S=Returned After Deadline | T=Total\nReturned | U=Issued | V=Returned Before  Deadline | W=Returned After Deadline | X=Total\nReturned | Y=Issued | Z=Returned  Before Deadline | AA=Returned After Deadline | AC=Total\nReturned
+r11: B=01-ABBEVILLE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r12: B=02-AIKEN | E=7 | F=6 | G=0 | H=6 | I=6 | J=6 | K=0 | L=6 | M=6 | N=5 | O=0 | P=5 | Q=5 | R=5 | S=0 | T=5 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r13: B=03-ALLENDALE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r14: B=04-ANDERSON | E=6 | F=6 | G=0 | H=6 | I=6 | J=6 | K=0 | L=6 | M=6 | N=6 | O=0 | P=6 | Q=6 | R=6 | S=0 | T=6 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r15: B=05-BAMBERG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r16: B=06-BARNWELL | E=2 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=2 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r17: B=07-BEAUFORT | E=24 | F=20 | G=2 | H=22 | I=20 | J=17 | K=0 | L=17 | M=19 | N=15 | O=2 | P=17 | Q=15 | R=12 | S=0 | T=12 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=5 | AA=0 | AC=5
+r18: B=08-BERKELEY | E=14 | F=13 | G=1 | H=14 | I=13 | J=9 | K=0 | L=9 | M=10 | N=9 | O=1 | P=10 | Q=9 | R=9 | S=0 | T=9 | U=4 | V=4 | W=0 | X=4 | Y=4 | Z=0 | AA=0 | AC=0
+r19: B=09-CALHOUN | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r20: B=10-CHARLESTON | E=26 | F=18 | G=0 | H=18 | I=18 | J=17 | K=0 | L=17 | M=18 | N=10 | O=0 | P=10 | Q=10 | R=9 | S=0 | T=9 | U=8 | V=8 | W=0 | X=8 | Y=8 | Z=8 | AA=0 | AC=8
+r21: B=11-CHEROKEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r22: B=12-CHESTER | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r23: B=13-CHESTERFIELD | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r24: B=14-CLARENDON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r25: B=15-COLLETON | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r26: B=16-DARLINGTON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r27: B=17-DILLON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r28: B=18-DORCHESTER | E=15 | F=12 | G=0 | H=12 | I=12 | J=11 | K=0 | L=11 | M=7 | N=4 | O=0 | P=4 | Q=4 | R=4 | S=0 | T=4 | U=8 | V=8 | W=0 | X=8 | Y=8 | Z=7 | AA=0 | AC=7
+r29: B=19-EDGEFIELD | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r30: B=20-FAIRFIELD | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r31: B=21-FLORENCE | E=2 | F=2 | G=0 | H=2 | I=2 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=0 | AA=0 | AC=0
+r32: B=22-GEORGETOWN | E=2 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r33: B=23-GREENVILLE | E=19 | F=17 | G=0 | H=17 | I=17 | J=15 | K=0 | L=15 | M=12 | N=10 | O=0 | P=10 | Q=10 | R=9 | S=0 | T=9 | U=7 | V=7 | W=0 | X=7 | Y=7 | Z=6 | AA=0 | AC=6
+r34: B=24-GREENWOOD | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r35: B=25-HAMPTON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r36: B=26-HORRY | E=15 | F=13 | G=0 | H=13 | I=13 | J=12 | K=0 | L=12 | M=14 | N=12 | O=0 | P=12 | Q=12 | R=11 | S=0 | T=11 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r37: B=27-JASPER | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r38: B=28-KERSHAW | E=3 | F=3 | G=0 | H=3 | I=3 | J=3 | K=0 | L=3 | M=3 | N=3 | O=0 | P=3 | Q=3 | R=3 | S=0 | T=3 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r39: B=29-LANCASTER | E=5 | F=5 | G=0 | H=5 | I=5 | J=5 | K=0 | L=5 | M=4 | N=4 | O=0 | P=4 | Q=4 | R=4 | S=0 | T=4 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r40: B=30-LAURENS | E=1 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r41: B=31-LEE | E=1 | F=1 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=0 | AA=0 | AC=0
+r42: B=32-LEXINGTON | E=8 | F=7 | G=0 | H=7 | I=7 | J=7 | K=0 | L=7 | M=8 | N=7 | O=0 | P=7 | Q=7 | R=7 | S=0 | T=7 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r43: B=33-MCCORMICK | E=1 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r44: B=34-MARION | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r45: B=35-MARLBORO | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r46: B=36-NEWBERRY | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r47: B=37-OCONEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r48: B=38-ORANGEBURG | E=2 | F=1 | G=1 | H=2 | I=1 | J=1 | K=0 | L=1 | M=2 | N=1 | O=1 | P=2 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r49: B=39-PICKENS | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r50: B=40-RICHLAND | E=26 | F=21 | G=0 | H=21 | I=21 | J=19 | K=0 | L=19 | M=18 | N=13 | O=0 | P=13 | Q=13 | R=12 | S=0 | T=12 | U=8 | V=8 | W=0 | X=8 | Y=8 | Z=7 | AA=0 | AC=7
+r51: B=41-SALUDA | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r52: B=42-SPARTANBURG | E=14 | F=13 | G=0 | H=13 | I=13 | J=9 | K=0 | L=9 | M=13 | N=12 | O=0 | P=12 | Q=12 | R=9 | S=0 | T=9 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=0 | AA=0 | AC=0
+r53: B=43-SUMTER | E=5 | F=5 | G=0 | H=5 | I=5 | J=5 | K=0 | L=5 | M=2 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r54: B=44-UNION | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r55: B=45-WILLIAMSBURG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r56: B=46-YORK | E=14 | F=12 | G=0 | H=12 | I=12 | J=10 | K=0 | L=10 | M=10 | N=8 | O=0 | P=8 | Q=8 | R=6 | S=0 | T=6 | U=4 | V=4 | W=0 | X=4 | Y=4 | Z=4 | AA=0 | AC=4
+r57: (blank)
+r58: B=Total | E=220 | F=185 | G=4 | H=189 | I=185 | J=163 | K=0 | L=163 | M=164 | N=129 | O=4 | P=133 | Q=129 | R=117 | S=0 | T=117 | U=56 | V=56 | W=0 | X=56 | Y=56 | Z=46 | AA=0 | AC=46
+
+### Sheet "Sheet9": 58 rows x 29 columns (Excel rows 1..58, columns A..AC)
+merged cells: B11:D11, B42:D42, AA29:AB29, AA38:AB38, B57:D57, AA13:AB13, AA44:AB44, B44:D44, B53:D53, AA58:AB58, AA40:AB40, B34:D34, B6:AC6, B28:D28, AA37:AB37, B37:D37, AA15:AB15, AA24:AB24, AA33:AB33, B30:D30, AA57:AB57, B20:D20, AA26:AB26, AA53:AB53, AA16:AB16, AA25:AB25, B54:D54, AA18:AB18, AA50:AB50, AA11:AB11, AA42:AB42, B56:D56, AA47:AB47, B43:D43, AA22:AB22, Q9:T9, B8:D8, B4:AA4, AA28:AB28, B17:D17
+(whole sheet shown; Excel row numbers)
+r1: C=RP0007
+r2: B=Absentee Statistics for Election By Race
+r3: (blank)
+r4: B=22596 Statewide General Election\nElection Date: 11/3/2026   ABS Deadline Date: 10/23/2026...
+r5: (blank)
+r6: B=Race Unknown
+r7: (blank)
+r8: E=Total | M=Non-UOCAVA | U=UOCAVA
+r9: E=Applications | I=Ballots | M=Applications | Q=Ballots | U=Applications | Y=Ballots
+r10: B=County | E=Issued | F=Returned Before Deadline | G=Returned After Deadline | H=Total \nReturned | I=Issued | J=Returned Before Deadline | K=Returned After Deadline | L=Total \nReturned | M=Issued | N=Returned Before  Deadline | O=Returned After Deadline | P=Total\nReturned | Q=Issued | R=Returned  Before Deadline | S=Returned After Deadline | T=Total\nReturned | U=Issued | V=Returned Before  Deadline | W=Returned After Deadline | X=Total\nReturned | Y=Issued | Z=Returned  Before Deadline | AA=Returned After Deadline | AC=Total\nReturned
+r11: B=01-ABBEVILLE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r12: B=02-AIKEN | E=12 | F=12 | G=0 | H=12 | I=12 | J=9 | K=0 | L=9 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=11 | V=11 | W=0 | X=11 | Y=11 | Z=8 | AA=0 | AC=8
+r13: B=03-ALLENDALE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r14: B=04-ANDERSON | E=9 | F=8 | G=0 | H=8 | I=8 | J=6 | K=0 | L=6 | M=3 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=6 | V=6 | W=0 | X=6 | Y=6 | Z=4 | AA=0 | AC=4
+r15: B=05-BAMBERG | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r16: B=06-BARNWELL | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r17: B=07-BEAUFORT | E=22 | F=22 | G=0 | H=22 | I=22 | J=14 | K=0 | L=14 | M=4 | N=4 | O=0 | P=4 | Q=4 | R=2 | S=0 | T=2 | U=18 | V=18 | W=0 | X=18 | Y=18 | Z=12 | AA=0 | AC=12
+r18: B=08-BERKELEY | E=22 | F=20 | G=0 | H=20 | I=15 | J=3 | K=0 | L=3 | M=7 | N=5 | O=0 | P=5 | Q=3 | R=3 | S=0 | T=3 | U=15 | V=15 | W=0 | X=15 | Y=12 | Z=0 | AA=0 | AC=0
+r19: B=09-CALHOUN | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r20: B=10-CHARLESTON | E=67 | F=64 | G=0 | H=64 | I=64 | J=55 | K=0 | L=55 | M=15 | N=12 | O=0 | P=12 | Q=12 | R=12 | S=0 | T=12 | U=52 | V=52 | W=0 | X=52 | Y=52 | Z=43 | AA=0 | AC=43
+r21: B=11-CHEROKEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r22: B=12-CHESTER | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r23: B=13-CHESTERFIELD | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r24: B=14-CLARENDON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r25: B=15-COLLETON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r26: B=16-DARLINGTON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r27: B=17-DILLON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r28: B=18-DORCHESTER | E=3 | F=3 | G=0 | H=3 | I=3 | J=3 | K=0 | L=3 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r29: B=19-EDGEFIELD | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r30: B=20-FAIRFIELD | E=2 | F=2 | G=0 | H=2 | I=2 | J=1 | K=0 | L=1 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=1 | AA=0 | AC=1
+r31: B=21-FLORENCE | E=1 | F=1 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r32: B=22-GEORGETOWN | E=3 | F=3 | G=0 | H=3 | I=3 | J=3 | K=0 | L=3 | M=2 | N=2 | O=0 | P=2 | Q=2 | R=2 | S=0 | T=2 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r33: B=23-GREENVILLE | E=53 | F=51 | G=0 | H=51 | I=51 | J=46 | K=0 | L=46 | M=5 | N=3 | O=0 | P=3 | Q=3 | R=3 | S=0 | T=3 | U=48 | V=48 | W=0 | X=48 | Y=48 | Z=43 | AA=0 | AC=43
+r34: B=24-GREENWOOD | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r35: B=25-HAMPTON | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r36: B=26-HORRY | E=30 | F=28 | G=0 | H=28 | I=28 | J=20 | K=0 | L=20 | M=9 | N=8 | O=0 | P=8 | Q=8 | R=7 | S=0 | T=7 | U=21 | V=20 | W=0 | X=20 | Y=20 | Z=13 | AA=0 | AC=13
+r37: B=27-JASPER | E=2 | F=2 | G=0 | H=2 | I=2 | J=2 | K=0 | L=2 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=2 | V=2 | W=0 | X=2 | Y=2 | Z=2 | AA=0 | AC=2
+r38: B=28-KERSHAW | E=9 | F=8 | G=0 | H=8 | I=8 | J=4 | K=0 | L=4 | M=1 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=8 | V=8 | W=0 | X=8 | Y=8 | Z=4 | AA=0 | AC=4
+r39: B=29-LANCASTER | E=4 | F=4 | G=0 | H=4 | I=4 | J=4 | K=0 | L=4 | M=1 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=3 | V=3 | W=0 | X=3 | Y=3 | Z=3 | AA=0 | AC=3
+r40: B=30-LAURENS | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r41: B=31-LEE | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r42: B=32-LEXINGTON | E=12 | F=12 | G=0 | H=12 | I=12 | J=12 | K=0 | L=12 | M=4 | N=4 | O=0 | P=4 | Q=4 | R=4 | S=0 | T=4 | U=8 | V=8 | W=0 | X=8 | Y=8 | Z=8 | AA=0 | AC=8
+r43: B=33-MCCORMICK | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r44: B=34-MARION | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r45: B=35-MARLBORO | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r46: B=36-NEWBERRY | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r47: B=37-OCONEE | E=13 | F=12 | G=0 | H=12 | I=12 | J=11 | K=0 | L=11 | M=2 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=11 | V=11 | W=0 | X=11 | Y=11 | Z=10 | AA=0 | AC=10
+r48: B=38-ORANGEBURG | E=4 | F=4 | G=0 | H=4 | I=4 | J=3 | K=0 | L=3 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=4 | V=4 | W=0 | X=4 | Y=4 | Z=3 | AA=0 | AC=3
+r49: B=39-PICKENS | E=5 | F=5 | G=0 | H=5 | I=5 | J=3 | K=0 | L=3 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=5 | V=5 | W=0 | X=5 | Y=5 | Z=3 | AA=0 | AC=3
+r50: B=40-RICHLAND | E=18 | F=15 | G=0 | H=15 | I=15 | J=12 | K=0 | L=12 | M=4 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=14 | V=14 | W=0 | X=14 | Y=14 | Z=11 | AA=0 | AC=11
+r51: B=41-SALUDA | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AC=0
+r52: B=42-SPARTANBURG | E=15 | F=14 | G=0 | H=14 | I=14 | J=12 | K=0 | L=12 | M=2 | N=1 | O=0 | P=1 | Q=1 | R=1 | S=0 | T=1 | U=13 | V=13 | W=0 | X=13 | Y=13 | Z=11 | AA=0 | AC=11
+r53: B=43-SUMTER | E=15 | F=15 | G=0 | H=15 | I=15 | J=10 | K=0 | L=10 | M=2 | N=2 | O=0 | P=2 | Q=2 | R=1 | S=0 | T=1 | U=13 | V=13 | W=0 | X=13 | Y=13 | Z=9 | AA=0 | AC=9
+r54: B=44-UNION | E=1 | F=1 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=0 | AA=0 | AC=0
+r55: B=45-WILLIAMSBURG | E=1 | F=1 | G=0 | H=1 | I=1 | J=1 | K=0 | L=1 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=1 | Y=1 | Z=1 | AA=0 | AC=1
+r56: B=46-YORK | E=19 | F=18 | G=1 | H=19 | I=18 | J=17 | K=0 | L=17 | M=3 | N=2 | O=1 | P=3 | Q=2 | R=2 | S=0 | T=2 | U=16 | V=16 | W=0 | X=16 | Y=16 | Z=15 | AA=0 | AC=15
+r57: (blank)
+r58: B=Total | E=344 | F=327 | G=1 | H=328 | I=322 | J=253 | K=0 | L=253 | M=66 | N=50 | O=1 | P=51 | Q=48 | R=43 | S=0 | T=43 | U=278 | V=277 | W=0 | X=277 | Y=274 | Z=210 | AA=0 | AC=210

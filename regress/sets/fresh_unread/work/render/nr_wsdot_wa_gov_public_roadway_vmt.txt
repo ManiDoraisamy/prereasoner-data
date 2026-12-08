@@ -1,0 +1,493 @@
+FILE nr_wsdot_wa_gov_public_roadway_vmt.xlsx (Excel workbook) with 23 sheet(s): ["Notes", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "2011", "2010", "2009", "2008", "2007", "2006", "2005", "2004", "2003", "2002"]
+
+### Sheet "Notes": 5 rows x 1 columns (Excel rows 1..5, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Vehicle Miles Traveled (VMT) is a statistic that represents the total number of miles trav...
+r2: A=provides historic VMT figures reflecting all public roadways in Washington State.
+r3: (blank)
+r4: (blank)
+r5: A=Questions regarding this workbook should be directed to Heath Bright at 360-570-2370 or Br...
+
+### Sheet "2023": 18 rows x 8 columns (Excel rows 1..18, columns A..H)
+merged cells: A4:H4, B6:C6, A3:H3, D6:E6
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2023  Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | B=Centerline Miles | D=Lane Miles | F=Daily Vehicle Miles | G=Annual Vehicle Miles | H=Percent
+r7: A=Level | B=Miles | C=Percent | D=Miles | E=Percent | F=Traveled (1,000s) | G=Traveled (Millions) | H=of VMT
+r8: A=State Total [1] | B=7053.5 | C=0.0886769019 | D=18759.46 | E=0.113266579 | F=96272.668 | G=35139.52237 | H=0.5875766294
+r9: A=(Interstate) | B=763.58 | C=0.009599760226 | D=4064.51 | E=0.02454085262 | F=47211.051 | G=17232.03411 | H=0.2881410767
+r10: A=City | B=17612.151 | C=0.2214207112 | D=36843.684 | E=0.2227954526 | F=40612.879 | G=14823.68744 | H=0.2478707514
+r11: A=County | B=39236.286 | C=0.4932802558 | D=78725.983 | E=0.4753347257 | F=24708.407 | G=9019 | H=0.1508017052
+r12: A=Other [2] | B=15639.634 | C=0.1966221436 | D=31293.073 | E=0.1889425029 | F=2253.02 | G=822.352962 | H=0.01375075528
+r13: A=Total | B=79541.57 | C=1 | D=165622.2 | E=1.00033926 | F=163847 | G=59804 | H=0.9999998413
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2022": 18 rows x 8 columns (Excel rows 1..18, columns A..H)
+merged cells: A4:H4, B6:C6, A3:H3, D6:E6
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2022  Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | B=Centerline Miles | D=Lane Miles | F=Daily Vehicle Miles | G=Annual Vehicle Miles | H=Percent
+r7: A=Level | B=Miles | C=Percent | D=Miles | E=Percent | F=Traveled (1,000s) | G=Traveled (Millions) | H=of VMT
+r8: A=State Total [1] | B=7052.32 | C=0.08870050429 | D=18716.93 | E=0.113 | F=93664.325 | G=34187.47862 | H=0.584573424
+r9: A=(Interstate) | B=763.58 | C=0.009603894745 | D=4064.3 | E=0.025 | F=45892.028 | G=16750.59022 | H=0.2864191883
+r10: A=City | B=17738.912 | C=0.2231104059 | D=37107.925 | E=0.224 | F=40018.645 | G=14606.80542 | H=0.2497625038
+r11: A=County | B=39129.629 | C=0.4921512328 | D=78511.621 | E=0.474 | F=24321.116 | G=8877.20734 | H=0.1517918167
+r12: A=Other [2] | B=15586.466 | C=0.1960381085 | D=31184.512 | E=0.189 | F=2222.707 | G=811.288055 | H=0.01387225543
+r13: A=Total | B=79507.327 | C=1 | D=165521 | E=1 | F=160226.793 | G=58482.77944 | H=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2021": 18 rows x 8 columns (Excel rows 1..18, columns A..H)
+merged cells: A4:H4, B6:C6, A3:H3, D6:E6
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2021  Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | B=Centerline Miles | D=Lane Miles | F=Daily Vehicle Miles | G=Annual Vehicle Miles | H=Percent
+r7: A=Level | B=Miles | C=Percent | D=Miles | E=Percent | F=Traveled (1,000s) | G=Traveled (Millions) | H=of VMT
+r8: A=State Total [1] | B=7052.3 | C=0.08879067939 | D=18706.45 | E=0.1117727691 | F=92540.62868 | G=33777.32947 | H=0.5844166841
+r9: A=(Interstate) | B=763.58 | C=0.009613658299 | D=4054.41 | E=0.02436320355 | F=44907.68113 | G=16391.30361 | H=0.2836029804
+r10: A=City | B=17514.313 | C=0.2205094692 | D=36655.834 | E=0.2220327696 | F=39446.41447 | G=14397.94128 | H=0.2491137468
+r11: A=County | B=39249.117 | C=0.4941559488 | D=78750.355 | E=0.4770089102 | F=24126.70053 | G=8806.245695 | H=0.1523660097
+r12: A=Other [2] | B=15610.813 | C=0.1965439403 | D=31233.206 | E=0.1891866717 | F=2233.11449 | G=815.0867888 | H=0.01410266371
+r13: A=Total | B=79426.58 | C=1 | D=165092 | E=1 | F=158347 | G=57797 | H=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2020": 18 rows x 8 columns (Excel rows 1..18, columns A..H)
+merged cells: A4:H4, B6:C6, A3:H3, D6:E6
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2020  Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | B=Centerline Miles | D=Lane Miles | F=Daily Vehicle Miles | G=Annual Vehicle Miles | H=Percent
+r7: A=Level | B=Miles | C=Percent | D=Miles | E=Percent | F=Traveled (1,000s) | G=Traveled (Millions) | H=of VMT
+r8: A=State Total [1] | B=7052.28 | C=0.087 | D=18696.73 | E=0.1109 | F=82060.73 | G=29952.17 | H=0.56
+r9: A=(Interstate) | B=763.58 | C=0.009 | D=4045.5 | E=0.024 | F=39393.72 | G=14378.71 | H=0.269
+r10: A=City | B=17427.58 | C=0.215 | D=36472.48 | E=0.2164 | F=38706.8 | G=14127.98 | H=0.264
+r11: A=County | B=39228.89 | C=0.484 | D=78710.76 | E=0.4671 | F=23680.69 | G=8643.45 | H=0.162
+r12: A=Other [2] | B=17313.46 | C=0.214 | D=34638.51 | E=0.2055 | F=2158.99 | G=788.03 | H=0.015
+r13: A=Total | B=81022.21 | C=1 | D=168271 | E=1 | F=146607 | G=53512 | H=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2019": 18 rows x 8 columns (Excel rows 1..18, columns A..H)
+merged cells: A4:H4, B6:C6, A3:H3, D6:E6
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2019 Miles and VMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | B=Centerline Miles | D=Lane Miles | F=Daily Vehicle Miles | G=Annual Vehicle Miles | H=Percent
+r7: A=Level | B=Miles | C=Percent | D=Miles | E=Percent | F=Traveled (1,000s) | G=Traveled (Millions) | H=of VMT
+r8: A=State Total [1] | B=7052.12 | C=0.087 | D=18695.31 | E=0.1113601757 | F=97052.85 | G=35424.29 | H=0.566
+r9: A=(Interstate) | B=763.58 | C=0.009 | D=4045.54 | E=0.02409759695 | F=47768 | G=17435.32 | H=0.279
+r10: A=City | B=17284.71 | C=0.213 | D=36186.06 | E=0.2155452892 | F=44846.72 | G=16369.05 | H=0.262
+r11: A=County | B=39199.88 | C=0.486 | D=78651.85 | E=0.4684963147 | F=26976.86 | G=9846.56 | H=0.157
+r12: A=Other [2] | B=17168.33 | C=0.213 | D=34348.25 | E=0.2045982204 | F=2458.36 | G=897.3 | H=0.014
+r13: A=Total | B=80705.04 | C=1 | D=167881.47 | E=1 | F=171334.79 | G=62537.2 | H=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2018": 18 rows x 8 columns (Excel rows 1..18, columns A..H)
+merged cells: A4:H4, B6:C6, A3:H3, D6:E6
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2018 Miles and VMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | B=Centerline Miles | D=Lane Miles | F=Daily Vehicle Miles | G=Annual Vehicle Miles | H=Percent
+r7: A=Level | B=Miles | C=Percent | D=Miles | E=Percent | F=Traveled (1,000s) | G=Traveled (Millions) | H=of VMT
+r8: A=State Total [1] | B=7051.52 | C=0.08743049069 | D=18698.6 | E=0.1114444696 | F=96919.671 | G=35375.698 | H=0.5672195554
+r9: A=(Interstate) | B=763.66 | C=0.009468478927 | D=4044.35 | E=0.02410450197 | F=47744 | G=17426.56 | H=0.2794203713
+r10: A=City | B=17179.99 | C=0.2130115147 | D=35976.16 | E=0.2144194789 | F=44638.74 | G=16293.14 | H=0.2612469275
+r11: A=County | B=39232.46 | C=0.4864360066 | D=78719.71 | E=0.4691728967 | F=26855.43 | G=9802.23 | H=0.1571706229
+r12: A=Other [2] | B=17188.9 | C=0.2131219881 | D=34389.54 | E=0.2049631547 | F=2454.159 | G=895.932 | H=0.01436289416
+r13: A=Total | B=80652.87 | C=1 | D=167784.01 | E=1 | F=170868 | G=62366.82 | H=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2017": 18 rows x 8 columns (Excel rows 1..18, columns A..H)
+merged cells: A4:H4, B6:C6, A3:H3, D6:E6
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2017 Miles and VMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | B=Centerline Miles | D=Lane Miles | F=Daily Vehicle Miles | G=Annual Vehicle Miles | H=Percent
+r7: A=Level | B=Miles | C=Percent | D=Miles | E=Percent | F=Traveled (1,000s) | G=Traveled (Millions) | H=of VMT
+r8: A=State Total [1] | B=7054.96 | C=0.08771667416 | D=18712 | E=0.112 | F=94868.113 | G=34626.856 | H=0.5637716641
+r9: A=(Interstate) | B=763.66 | C=0.009494839856 | D=4038 | E=0.02407947872 | F=46766 | G=17069.225 | H=0.2779157802
+r10: A=City | B=17108.034 | C=0.2127099011 | D=35829.38 | E=0.2144017876 | F=44230.68971 | G=16144.20175 | H=0.2628492204
+r11: A=County | B=39237.59 | C=0.4878540625 | D=78732.458 | E=0.4711323427 | F=26770.22892 | G=9771.133555 | H=0.1590871372
+r12: A=Other [2] | B=17028.366 | C=0.2117193622 | D=34040.80021 | E=0.203 | F=2404.968369 | G=877.8086997 | H=0.01429197837
+r13: A=Total | B=80428.95 | C=1 | D=167315 | E=1 | F=168274 | G=61420.01 | H=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2016": 18 rows x 8 columns (Excel rows 1..18, columns A..H)
+merged cells: A4:H4, B6:C6, A3:H3, D6:E6
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2016 Miles and VMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | B=Centerline Miles | D=Lane Miles | F=Daily Vehicle Miles | G=Annual Vehicle Miles | H=Percent
+r7: A=Level | B=Miles | C=Percent | D=Miles | E=Percent | F=Traveled (1,000s) | G=Traveled (Millions) | H=of VMT
+r8: A=State Total [1] | B=7056.32 | C=0.08777348204 | D=18715 | E=0.1119023702 | F=93773 | G=34227.145 | H=0.5624748823
+r9: A=(Interstate) | B=763.66 | C=0.009499157818 | D=4026 | E=0.02407261247 | F=46132 | G=16838.18 | H=0.2767117536
+r10: A=City | B=17028.47 | C=0.2118169394 | D=35671 | E=0.2132871732 | F=43878 | G=16015.47 | H=0.2631916744
+r11: A=County | B=39226.03 | C=0.4879321289 | D=78719 | E=0.4706835522 | F=26672 | G=9735.28 | H=0.1599856042
+r12: A=Other [2] | B=17081.57 | C=0.2124774497 | D=34139 | E=0.2041269044 | F=2392 | G=873.08 | H=0.01434783913
+r13: A=Total | B=80392.39 | C=1 | D=167244 | E=1 | F=166715 | G=60850.975 | H=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2015": 18 rows x 8 columns (Excel rows 1..18, columns A..H)
+merged cells: A4:H4, B6:C6, A3:H3, D6:E6
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2015 Miles and VMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | B=Centerline Miles | D=Lane Miles | F=Daily Vehicle Miles | G=Annual Vehicle Miles | H=Percent
+r7: A=Level | B=Miles | C=Percent | D=Miles | E=Percent | F=Traveled (1,000s) | G=Traveled (Millions) | H=of VMT
+r8: A=State Total [1] | B=7056.32 | C=0.08783261078 | D=18699.1 | E=0.1118821847 | F=91329.5 | G=33335.2675 | H=0.5588239973
+r9: A=(Interstate) | B=763.66 | C=0.009505556941 | D=4039.4 | E=0.0241689117 | F=45044.7 | G=16441.3155 | H=0.2756180567
+r10: A=City | B=16940.23 | C=0.2108612745 | D=35485.52 | E=0.2123202454 | F=43142.3 | G=15746.9395 | H=0.263977713
+r11: A=County | B=39273.03 | C=0.4888458514 | D=78805.87 | E=0.4715185704 | F=26652.3 | G=9728.0895 | H=0.1630792331
+r12: A=Other [2] | B=17068.69 | C=0.2124602633 | D=34141.57 | E=0.2042789995 | F=2307.5 | G=842.2375 | H=0.01411905653
+r13: A=Total | B=80338.27 | C=1 | D=167132.06 | E=1 | F=163431.6 | G=59652.534 | H=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2014": 18 rows x 8 columns (Excel rows 1..18, columns A..H)
+merged cells: A4:H4, B6:C6, A3:H3, D6:E6
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2014 Miles and VMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | B=Centerline Miles | D=Lane Miles | F=Daily Vehicle Miles | G=Annual Vehicle Miles | H=Percent
+r7: A=Level | B=Miles | C=Percent | D=Miles | E=Percent | F=Traveled (1,000s) | G=Traveled (Millions) | H=of VMT
+r8: A=State Total [1] | B=7055.09 | C=0.08665383396 | D=18679.7 | E=0.1103742859 | F=88156.5 | G=32177.1225 | H=0.5542063771
+r9: A=(Interstate) | B=764.26 | C=0.00938698998 | D=4028 | E=0.02380057622 | F=43591.8 | G=15911.007 | H=0.2740450625
+r10: A=City | B=18083.69 | C=0.2221121305 | D=37751.7 | E=0.2230665873 | F=42901.1 | G=15658.9015 | H=0.2697028944
+r11: A=County | B=39167.76 | C=0.4810762969 | D=78585.7 | E=0.464345815 | F=25784 | G=9411.16 | H=0.1620941987
+r12: A=Other [2] | B=17110.4 | C=0.2101577387 | D=34222.5 | E=0.2022133118 | F=2226.4 | G=812.636 | H=0.01399652979
+r13: A=Total | B=81416.94 | C=1 | D=169239.6 | E=1 | F=159068 | G=58059.82 | H=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2013": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2013 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7054.34 | C=0.08556179175 | D=18662 | E=0.1089697437 | F=86709.15289 | G=0.5531931442
+r9: A=(Interstate) | B=764.26 | C=0.009269677243 | D=4029 | E=0.02352583311 | F=42994.356 | G=0.2742984124
+r10: A=City | B=18671.69996 | C=0.2264682598 | D=38907.40192 | E=0.2271851686 | F=42336.2142 | G=0.2700995531
+r11: A=County | B=39231.60508 | C=0.4758384801 | D=78708.12716 | E=0.4595865634 | F=25501.37625 | G=0.1626954714
+r12: A=Other [2] | B=17489.67 | C=0.2121314683 | D=34981.01813 | E=0.2042585243 | F=2196.256455 | G=0.0140118312
+r13: A=Total | B=82447.31504 | C=1 | D=171258.5472 | E=1 | F=156742.9998 | G=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2012": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2012 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7054.4 | C=0.08410243033 | D=18659 | E=0.1071848426 | F=85518 | G=0.5514124148
+r9: A=(Interstate) | B=764.26 | C=0.009111494019 | D=4029 | E=0.02314420552 | F=42196 | G=0.2720760338
+r10: A=City | B=18525.69 | C=0.2208629441 | D=38598 | E=0.2217225229 | F=41953 | G=0.2705091915
+r11: A=County | B=39336.05 | C=0.4689636829 | D=78898.45 | E=0.4532246071 | F=25294 | G=0.1630934496
+r12: A=Other [2] | B=18962.53 | C=0.2260709427 | D=37927 | E=0.2178680275 | F=2324 | G=0.01498494413
+r13: A=Total | B=83878.67 | C=1 | D=174082.45 | E=1 | F=155089 | G=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2011": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2011 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7056.18 | C=0.084 | D=18642 | E=0.107 | F=86179 | G=0.552
+r9: A=(Interstate) | B=764.26 | C=0.009 | D=4026 | E=0.023 | F=42319 | G=0.271
+r10: A=City | B=18242.55 | C=0.218 | D=38014 | E=0.219 | F=42029 | G=0.269
+r11: A=County | B=39544.43 | C=0.472 | D=79344 | E=0.457 | F=25541 | G=0.164
+r12: A=Other [2] | B=18899.85 | C=0.226 | D=37800 | E=0.217 | F=2320 | G=0.0154
+r13: A=Total | B=83743.01 | C=1 | D=173800 | E=1 | F=156069 | G=1.0004
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2010": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2010 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7059.5 | C=0.084 | D=18630 | E=0.107 | F=87025 | G=0.556
+r9: A=(Interstate) | B=764.27 | C=0.009117680919 | D=4011.64 | E=0.02307055408 | F=42439 | G=0.2708517922
+r10: A=City | B=18045.79 | C=0.216 | D=37590 | E=0.216 | F=41573 | G=0.265
+r11: A=County | B=39747.71 | C=0.474 | D=79725 | E=0.459 | F=25870 | G=0.165
+r12: A=Other [2] | B=18969.85 | C=0.226 | D=37941 | E=0.218 | F=2219 | G=0.014
+r13: A=Total | B=83822.85 | C=1 | D=173886 | E=1 | F=156687 | G=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2009": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2009 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7061.66 | C=0.08456586157 | D=18571.44 | E=0.1062903376 | F=86179.47836 | G=0.5571144578
+r9: A=(Interstate) | B=764.27 | C=0.009152401988 | D=3984.61 | E=0.02280520747 | F=41936.74192 | G=0.2711035815
+r10: A=City | B=17696.69092 | C=0.2119240964 | D=37795.34 | E=0.2163149141 | F=41552 | G=0.2686153752
+r11: A=County | B=39868.64993 | C=0.4774411018 | D=80618.36 | E=0.462 | F=24928 | G=0.1611476017
+r12: A=Other [2] | B=18877.85405 | C=0.2260689402 | D=37738.55 | E=0.2159898867 | F=2030 | G=0.01312256533
+r13: A=Total | B=83504.8549 | C=1 | D=174723.69 | E=1 | F=154689.4784 | G=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2008": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2008 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7042.12 | C=0.08431057466 | D=18499.84 | E=0.1058755667 | F=84224 | G=0.5544335462
+r9: A=(Interstate) | B=764.27 | C=0.009150091576 | D=3979.09 | E=0.02277254338 | F=41184 | G=0.2711078928
+r10: A=City | B=17207.35 | C=0.2060120485 | D=36796.09 | E=0.2105859771 | F=40903 | G=0.2692564632
+r11: A=County | B=39825.49 | C=0.4768038528 | D=80548.16 | E=0.4609813972 | F=25036 | G=0.1648090817
+r12: A=Other [2] | B=19450.98 | C=0.2328735241 | D=38887.82 | E=0.222 | F=1747 | G=0.0115009089
+r13: A=Total | B=83525.94 | C=1 | D=174731.91 | E=1 | F=151910 | G=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2007": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2007 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7043.52 | C=0.08442259282 | D=18424.65 | E=0.1056257243 | F=87589.6 | G=0.561
+r9: A=(Interstate) | B=764.27 | C=0.0091604276 | D=3952.36 | E=0.0226582805 | F=42634.8 | G=0.273
+r10: A=City | B=16995.3 | C=0.2037031615 | D=36344.21 | E=0.2083558443 | F=41369.51333 | G=0.265
+r11: A=County | B=39858.32494 | C=0.4777360094 | D=80603.48 | E=0.4620875273 | F=25307.38704 | G=0.162
+r12: A=Other [2] | B=19534.54987 | C=0.2341382363 | D=39061.02 | E=0.223930904 | F=1798.499627 | G=0.01161906122
+r13: A=Total | B=83431.69482 | C=1 | D=174433.36 | E=1 | F=156065 | G=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2006": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2006 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7043.59 | C=0.08460143593 | D=18389.26 | E=0.105673703 | F=87024.87616 | G=0.5618785667
+r9: A=(Interstate) | B=764.27 | C=0.009179742069 | D=3948.51 | E=0.02269007416 | F=42273.47671 | G=0.2729398943
+r10: A=City | B=16654.30302 | C=0.2000369058 | D=35548.39907 | E=0.2042785281 | F=40459 | G=0.2612283668
+r11: A=County | B=39906.72154 | C=0.479324598 | D=80776.49766 | E=0.464181355 | F=25432.55778 | G=0.1642060264
+r12: A=Other [2] | B=19651.53734 | C=0.2360370602 | D=39305.10705 | E=0.2258664138 | F=1964.994141 | G=0.01268704008
+r13: A=Total | B=83256.15189 | C=1 | D=174019.27 | E=1 | F=154882 | G=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2005": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2005 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7045.78 | C=0.08450166418 | D=18362.67 | E=0.1055539 | F=86654 | G=0.570017103
+r9: A=(Interstate) | B=764.27 | C=0.009166066338 | D=3942.34 | E=0.02266170236 | F=42120 | G=0.2770688067
+r10: A=City | B=16421.41712 | C=0.196945842 | D=35038.70636 | E=0.2014125455 | F=40464.95851 | G=0.2661818084
+r11: A=County | B=39900.07323 | C=0.4785307785 | D=80535.93339 | E=0.4629436709 | F=23360.68664 | G=0.1536685083
+r12: A=Other [2] | B=20013.09935 | C=0.2400217152 | D=40027.55565 | E=0.2300898837 | F=1540.354851 | G=0.01013258026
+r13: A=Total | B=83380.3697 | C=1 | D=173964.8654 | E=1 | F=152020 | G=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2004": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2004 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7045.810001 | C=0.08675204005 | D=18314.86 | E=0.1079917961 | F=86222 | G=0.56836514
+r9: A=(Interstate) | B=764.27 | C=0.009410129089 | D=3930.38 | E=0.02317510457 | F=41762.9 | G=0.2752946745
+r10: A=City | B=16261.31995 | C=0.200218666 | D=34727.56689 | E=0.2047677309 | F=40972.49685 | G=0.2683839129
+r11: A=County | B=39832.39198 | C=0.4904391779 | D=80395.93297 | E=0.4740468234 | F=23443.58088 | G=0.1535634987
+r12: A=Other [2] | B=18078.27994 | C=0.222590116 | D=36156.55989 | E=0.2131936496 | F=1478.922271 | G=0.009687448326
+r13: A=Total | B=81217.80188 | C=1 | D=169594.9198 | E=1 | F=152117 | G=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2003": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2003 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7048.330001 | C=0.08567891166 | D=18297.33 | E=0.1065473225 | F=86749.9 | G=0.576
+r9: A=(Interstate) | B=764.27 | C=0.00929040238 | D=3910.62 | E=0.02280258101 | F=42185.3 | G=0.28
+r10: A=City | B=15650.863 | C=0.1902505853 | D=33384.457 | E=0.194662684 | F=38363.35281 | G=0.254
+r11: A=County | B=40353.514 | C=0.4905339507 | D=81418.27 | E=0.4747448479 | F=23996.07894 | G=0.159
+r12: A=Other [2] | B=19211.76 | C=0.2335365523 | D=38423.52 | E=0.2240451456 | F=1610.668249 | G=0.01084558002
+r13: A=Total | B=82264.467 | C=1 | D=171523.577 | E=1 | F=150720 | G=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...
+
+### Sheet "2002": 18 rows x 7 columns (Excel rows 1..18, columns A..G)
+merged cells: D7:E7, B7:C7, A3:G3, A4:G4, F6:G6, F7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: A=2002 Miles and DVMT Information - WA Public Roads
+r4: (blank)
+r5: (blank)
+r6: A=Jurisdiction | F=Daily Vehicle Miles
+r7: A=Level | B=Centerline Miles | D=Lane Miles | F=Traveled (1,000s)
+r8: A=State Total [1] | B=7,049.15 | C=0.08582103768 | D=18286.75 | E=0.1067927176 | F=86263 | G=0.5786822121
+r9: A=(Interstate) | B=764.27 | C=0.009292693596 | D=3940.749988 | E=0.02301356997 | F=41948 | G=0.2814017764
+r10: A=City | B=15273.61294 | C=0.1858564631 | D=32463.85688 | E=0.189585547 | F=38257.27327 | G=0.2524955054
+r11: A=County | B=40383.49399 | C=0.4914052352 | D=81545.65998 | E=0.4762181711 | F=23929.72673 | G=0.1579346339
+r12: A=Other [2] | B=19473.37 | C=0.236917264 | D=38939.66014 | E=0.2274035643 | F=1623 | G=0.01088764859
+r13: A=Total | B=82179.61694 | C=1 | D=171235.927 | E=1 | F=150073 | G=1
+r14: (blank)
+r15: (blank)
+r16: A=[1] Interstate figures are also included in the Total and State Total rows.
+r17: (blank)
+r18: A=[2] Other jurisdictions include state agencies (e.g., Natural Resources and  Parks), feder...

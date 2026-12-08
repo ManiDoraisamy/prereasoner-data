@@ -1,0 +1,35 @@
+{
+ "id": "nr_spc_noaa_gov_2025_tornadoes",
+ "answers": [
+  {
+   "id": "nr_spc_noaa_gov_2025_tornadoes#1",
+   "answer": "320",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_tornadoes.csv')\nresult = int(df['inj'].sum())"
+  },
+  {
+   "id": "nr_spc_noaa_gov_2025_tornadoes#2",
+   "answer": "82",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_tornadoes.csv')\nresult = int(df['fat'].sum())"
+  },
+  {
+   "id": "nr_spc_noaa_gov_2025_tornadoes#3",
+   "answer": "5.139614059269469",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_tornadoes.csv')\nresult = float(df['len'].mean())"
+  },
+  {
+   "id": "nr_spc_noaa_gov_2025_tornadoes#4",
+   "answer": "44",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_tornadoes.csv')\nresult = int((df['mag'] >= 3).sum())"
+  },
+  {
+   "id": "nr_spc_noaa_gov_2025_tornadoes#5",
+   "answer": "[\"IL\", \"TX\", \"OK\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_tornadoes.csv')\nresult = df['st'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_spc_noaa_gov_2025_tornadoes#6",
+   "answer": "2025-04-02",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_tornadoes.csv')\nresult = str(df['date'].value_counts().idxmax())"
+  }
+ ]
+}

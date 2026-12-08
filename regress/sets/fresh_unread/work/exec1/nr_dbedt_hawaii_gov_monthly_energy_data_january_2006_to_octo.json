@@ -1,0 +1,90 @@
+{
+ "id": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo",
+ "file": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx",
+ "questions": [
+  {
+   "question": "What was the total volume of foreign crude oil imported into Hawaii across all twelve months of 2021?",
+   "sheet": "State",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "24497",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx', sheet_name='State', header=None)\nheader_row = df.iloc[3]\ndates = pd.to_datetime(header_row[2:], errors='coerce')\nmask_2021 = dates.dt.year == 2021\n\n# Crude oil row under Foreign Imports\ncrude_row = df[(df[0] == 'Crude Oil') & (df[1] == '1000 Barrels')].iloc[0, 2:]\nresult = float(crude_row[mask_2021].sum())",
+   "qid": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo#1",
+   "pass1": false,
+   "result": 25002.0,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "average national regular gasoline price in 2022",
+   "sheet": "State",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3.962455822166667",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx', sheet_name='State', header=None)\nheader_row = df.iloc[3]\ndates = pd.to_datetime(header_row[2:], errors='coerce')\nmask_2022 = dates.dt.year == 2022\n\nrow = df[df[0] == 'Gasoline - Regular, National'].iloc[0, 2:]\nresult = float(row[mask_2022].mean())",
+   "qid": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo#2",
+   "pass1": true,
+   "result": 3.9620223938278993,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In how many months of 2023 did Europe Brent spot crude exceed $85 per barrel?",
+   "sheet": "State",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx', sheet_name='State', header=None)\nheader_row = df.iloc[3]\ndates = pd.to_datetime(header_row[2:], errors='coerce')\nmask_2023 = dates.dt.year == 2023\n\nrow = df[df[0] == 'Europe Brent Spot Price'].iloc[0, 2:]\nvals = row[mask_2023].astype(float)\nresult = int((vals > 85.0).sum())",
+   "qid": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo#3",
+   "pass1": true,
+   "result": 3,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total jet fuel kerosene imported in 2023",
+   "sheet": "State",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "12556",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx', sheet_name='State', header=None)\nheader_row = df.iloc[3]\ndates = pd.to_datetime(header_row[2:], errors='coerce')\nmask_2023 = dates.dt.year == 2023\n\nrow = df[df[0] == 'Jet Fuel, Kerosene'].iloc[0, 2:]\nresult = float(row[mask_2023].sum())",
+   "qid": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo#4",
+   "pass1": false,
+   "result": 12056.0,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "Which month in 2020 recorded the lowest national regular gasoline price?",
+   "sheet": "State",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2020-04",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx', sheet_name='State', header=None)\nheader_row = df.iloc[3]\ndates = pd.to_datetime(header_row[2:], errors='coerce')\nmask_2020 = dates.dt.year == 2020\n\nrow = df[df[0] == 'Gasoline - Regular, National'].iloc[0, 2:]\nsubset = row[mask_2020].astype(float)\nmin_date = dates[mask_2020].iloc[subset.argmin()]\nresult = min_date.strftime('%Y-%m')",
+   "qid": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo#5",
+   "pass1": true,
+   "result": "2020-04",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "were there more electric passenger vehicles than diesel passenger vehicles in hawaii in december 2023?",
+   "sheet": "State",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx', sheet_name='State', header=None)\nheader_row = df.iloc[3]\ncol_idx = None\nfor col in range(2, len(header_row)):\n    val = pd.to_datetime(header_row[col], errors='coerce')\n    if pd.notnull(val) and val.year == 2023 and val.month == 12:\n        col_idx = col\n        break\n\nev = float(df[df[0] == 'Passenger, Electric'][col_idx].values[0])\ndiesel = float(df[df[0] == 'Passenger, Diesel'][col_idx].values[0])\nresult = 'yes' if ev > diesel else 'no'",
+   "qid": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

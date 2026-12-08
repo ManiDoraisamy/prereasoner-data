@@ -1,0 +1,35 @@
+{
+ "id": "nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f",
+ "answers": [
+  {
+   "id": "nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f#1",
+   "answer": "849100",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f.xlsx', sheet_name='Table', header=None)\nyear_col = df.columns[(df.iloc[1] == 2020) | (df.iloc[1] == '2020')][0]\nfuncs = [\n    'Energy',\n    'Natural Resources and Environment',\n    'Commerce and Housing Credit',\n    'Transportation',\n    'Community and Regional Development'\n]\nmask = df[0].astype(str).str.strip().isin(funcs)\nresult = int(df.loc[mask, year_col].astype(float).sum())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f#2",
+   "answer": "69112.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f.xlsx', sheet_name='Table', header=None)\nyear_col = df.columns[(df.iloc[1] == 2022) | (df.iloc[1] == '2022')][0]\nfuncs = [\n    'International Affairs',\n    'General Science, Space, and Technology',\n    'Agriculture',\n    'Administration of Justice',\n    'General Government'\n]\nmask = df[0].astype(str).str.strip().isin(funcs)\nresult = float(df.loc[mask, year_col].astype(float).mean())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f.xlsx', sheet_name='Table', header=None)\nyear_col = df.columns[(df.iloc[1] == 2022) | (df.iloc[1] == '2022')][0]\nhr_funcs = [\n    'Education, Training, Employment, and Social Services',\n    'Health',\n    'Medicare',\n    'Income Security',\n    'Social Security',\n    'Veterans Benefits and Services'\n]\nmask = df[0].astype(str).str.strip().isin(hr_funcs)\nvals = df.loc[mask, year_col].astype(float)\nresult = int((vals > 500000).sum())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f#4",
+   "answer": "2386633",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f.xlsx', sheet_name='Table', header=None)\nyear_col = df.columns[(df.iloc[1] == 2010) | (df.iloc[1] == '2010')][0]\nmask = df[0].astype(str).str.strip() == 'Human resources'\nresult = int(df.loc[mask, year_col].values[0])"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f#5",
+   "answer": "Net interest",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f.xlsx', sheet_name='Table', header=None)\nyear_col = df.columns[(df.iloc[1] == 2024) | (df.iloc[1] == '2024')][0]\ndefense = float(df.loc[df[0].astype(str).str.strip() == 'National Defense', year_col].values[0])\ninterest = float(df.loc[df[0].astype(str).str.strip() == 'Net interest', year_col].values[0])\nresult = 'Net interest' if interest > defense else 'National Defense'"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f#6",
+   "answer": "[\"Administration of Justice\", \"International Affairs\", \"General Science, Space, and Technology\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_3_1_outlays_by_superfunction_and_f.xlsx', sheet_name='Table', header=None)\nyear_col = df.columns[(df.iloc[1] == 2023) | (df.iloc[1] == '2023')][0]\nfuncs = [\n    'International Affairs',\n    'General Science, Space, and Technology',\n    'Agriculture',\n    'Administration of Justice',\n    'General Government'\n]\nsub_df = df[df[0].astype(str).str.strip().isin(funcs)].copy()\nsub_df['val'] = sub_df[year_col].astype(float)\nresult = sub_df.sort_values(by='val', ascending=False)[0].head(3).tolist()"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s",
+ "answers": [
+  {
+   "id": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#1",
+   "answer": "11073",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\nresult = int(df[df['DATE'] == 'August 2026']['TOTAL (IN TONS)'].sum())"
+  },
+  {
+   "id": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#2",
+   "answer": "1197.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\nresult = float(df[df['DATE'] == 'September 2026']['TOTAL (IN TONS)'].mean())"
+  },
+  {
+   "id": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#3",
+   "answer": "336",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\nresult = int((df['TOTAL (IN TONS)'] == 0).sum())"
+  },
+  {
+   "id": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#4",
+   "answer": "10865",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\nresult = int(df[df['DATE'] == 'October 2026']['TOTAL (IN TONS)'].sum())"
+  },
+  {
+   "id": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#5",
+   "answer": "[\"Curb Garbage\", \"Curbside Recycling\", \"Misc.Garbage\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\noct = df[df['DATE'] == 'October 2026'].sort_values(by='TOTAL (IN TONS)', ascending=False)\nresult = oct['TYPE'].head(3).tolist()"
+  },
+  {
+   "id": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\nhaz = df[(df['DATE'] == 'October 2026') & (df['TYPE'] == 'Haz Waste')]['TOTAL (IN TONS)'].sum()\nresult = \"yes\" if haz > 0 else \"no\""
+  }
+ ]
+}

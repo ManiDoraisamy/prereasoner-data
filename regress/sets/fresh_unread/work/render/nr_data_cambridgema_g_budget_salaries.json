@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_cambridgema_g_budget_salaries.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 30478,
+   "cols": 7,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 11262
+}

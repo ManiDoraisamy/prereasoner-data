@@ -1,0 +1,66 @@
+{
+ "id": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first",
+ "file": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx",
+ "questions": [
+  {
+   "question": "number of entries for federal government ownership",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1274",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx', sheet_name='Sheet1')\nresult = int((df['ownership'] == 'Federal Government').sum())",
+   "qid": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first#1"
+  },
+  {
+   "question": "sum of private firms in nevada across natural resources and mining, construction, and manufacturing",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9749",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx', sheet_name='Sheet1')\ntarget_industries = ['Natural Resources and Mining', 'Construction', 'Manufacturing']\nsub = df[(df['areaname'] == 'Nevada') & (df['ownership'] == 'Private') & (df['codetitle'].isin(target_industries))]\nresult = int(sub['firms'].sum())",
+   "qid": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first#2"
+  },
+  {
+   "question": "What was the mean weekly wage between the local government natural resources and mining sector and construction sector in Nevada during the first quarter of 2026?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "885",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx', sheet_name='Sheet1')\nsectors = ['Natural Resources and Mining', 'Construction']\nsub = df[(df['areaname'] == 'Nevada') & (df['ownership'] == 'Local Government') & (df['codetitle'].isin(sectors))]\nresult = int(sub['average weekly wage'].mean())",
+   "qid": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first#3"
+  },
+  {
+   "question": "Across the federal, state, and local government branches, what was the total employment reported for all industries statewide in Nevada in the first quarter of 2026?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "174364",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx', sheet_name='Sheet1')\ngov_levels = ['Federal Government', 'State Government', 'Local Government']\nsub = df[(df['areaname'] == 'Nevada') & (df['codetitle'] == 'Total, All Industries') & (df['ownership'].isin(gov_levels))]\nresult = int(sub['employment'].sum())",
+   "qid": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first#4"
+  },
+  {
+   "question": "Statewide in Nevada across all industries, which public sector level had higher employment in the first quarter of 2026: State Government or Federal Government?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "State Government",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx', sheet_name='Sheet1')\nsub = df[(df['areaname'] == 'Nevada') & (df['codetitle'] == 'Total, All Industries') & (df['ownership'].isin(['State Government', 'Federal Government']))]\nresult = str(sub.sort_values(by='employment', ascending=False).iloc[0]['ownership'])",
+   "qid": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first#5"
+  },
+  {
+   "question": "top 3 ownership categories by number of rows",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Total of all types\", \"Private\", \"Total Government\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx', sheet_name='Sheet1')\nresult = df['ownership'].value_counts().head(3).index.tolist()",
+   "qid": "nr_nevadaworkforce_co_industry_employment_and_wages_2026_first#6"
+  }
+ ]
+}

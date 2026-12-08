@@ -1,0 +1,40 @@
+{
+ "id": "nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi",
+ "answers": [
+  {
+   "id": "nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi#1",
+   "answer": "35301",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi.xlsx', sheet_name='ER visits by County', header=None)\nheader_row = df.iloc[5]\ncol_2015 = [c for c, val in header_row.items() if str(val).strip() == '2015'][0]\n\ngrant_total = df[df[0].astype(str).str.strip().str.upper() == 'GRANT TOTAL']\nresult = int(grant_total.iloc[0][col_2015])"
+  },
+  {
+   "id": "nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi#3",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi.xlsx', sheet_name='ER visits by County', header=None)\nheader_row = df.iloc[5]\ncol_2015 = [c for c, val in header_row.items() if str(val).strip() == '2015'][0]\n\nking_hospitals = df[(df[0].astype(str).str.strip().str.upper() == 'KING') & (~df[0].astype(str).str.contains('Total', case=False)) & df[2].notna()]\nvisits = pd.to_numeric(king_hospitals[col_2015], errors='coerce')\nresult = int((visits > 50000).sum())"
+  },
+  {
+   "id": "nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi#13",
+   "answer": "29337",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi.xlsx', sheet_name='ER visits by County', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'County'].index[0]\nheaders = df.iloc[header_row].tolist()\ndf_data = df.iloc[header_row + 1:].copy()\ndf_data.columns = [str(h).strip() for h in headers]\n\nyear_col = [c for c in df_data.columns if c.startswith('2016')][0]\nskagit_total = df_data[df_data['County'].astype(str).str.upper().str.strip() == 'SKAGIT TOTAL']\nresult = int(skagit_total[year_col].values[0])"
+  },
+  {
+   "id": "nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi#14",
+   "answer": "18763.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi.xlsx', sheet_name='ER visits by County', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'County'].index[0]\nheaders = df.iloc[header_row].tolist()\ndf_data = df.iloc[header_row + 1:].copy()\ndf_data.columns = [str(h).strip() for h in headers]\n\nyear_col = [c for c in df_data.columns if c.startswith('2014')][0]\nlewis_hosp = df_data[(df_data['County'].astype(str).str.upper().str.strip() == 'LEWIS') & df_data['Hospital'].notna()]\nvals = pd.to_numeric(lewis_hosp[year_col], errors='coerce').dropna()\nresult = float(vals.mean())"
+  },
+  {
+   "id": "nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi#16",
+   "answer": "34624",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi.xlsx', sheet_name='ER visits by County', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'County'].index[0]\nheaders = df.iloc[header_row].tolist()\ndf_data = df.iloc[header_row + 1:].copy()\ndf_data.columns = [str(h).strip() for h in headers]\n\nyear_col = [c for c in df_data.columns if c.startswith('2017')][0]\nclallam_total = df_data[df_data['County'].astype(str).str.upper().str.strip() == 'CLALLAM TOTAL']\nresult = int(clallam_total[year_col].values[0])"
+  },
+  {
+   "id": "nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi#17",
+   "answer": "VIRGINIA MASON MEMORIAL HOSPITAL (formerly YAKIMA VALLEY MEM)",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi.xlsx', sheet_name='ER visits by County', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'County'].index[0]\nheaders = df.iloc[header_row].tolist()\ndf_data = df.iloc[header_row + 1:].copy()\ndf_data.columns = [str(h).strip() for h in headers]\n\nyear_col = [c for c in df_data.columns if c.startswith('2016')][0]\nyakima_hosp = df_data[(df_data['County'].astype(str).str.upper().str.strip() == 'YAKIMA') & df_data['Hospital'].notna()].copy()\nyakima_hosp['visits'] = pd.to_numeric(yakima_hosp[year_col], errors='coerce')\ntop_hosp = yakima_hosp.sort_values(by='visits', ascending=False).iloc[0]\nresult = str(top_hosp['Hospital']).strip()"
+  },
+  {
+   "id": "nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi#18",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_emergency_room_visits_by_county_by_hospi.xlsx', sheet_name='ER visits by County', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip() == 'County'].index[0]\nheaders = df.iloc[header_row].tolist()\ndf_data = df.iloc[header_row + 1:].copy()\ndf_data.columns = [str(h).strip() for h in headers]\n\nhosp_row = df_data[df_data['Hospital'].astype(str).str.upper().str.contains('PEACEHEALTH ST JOHN')]\ncol_2010 = [c for c in df_data.columns if c.startswith('2010')][0]\ncol_2000 = [c for c in df_data.columns if c.startswith('2000')][0]\n\nv_2010 = float(hosp_row[col_2010].values[0])\nv_2000 = float(hosp_row[col_2000].values[0])\nresult = 'yes' if v_2010 > v_2000 else 'no'"
+  }
+ ]
+}

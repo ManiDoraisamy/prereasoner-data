@@ -1,0 +1,91 @@
+FILE nr_data_lacity_org_ladot_traffic_counts_summary.csv (CSV). pandas.read_csv gives 5953 data rows x 12 columns.
+Columns and pandas dtypes: Primary Street (str); Dir (str); Cross Street (str); Type (str); Dist (str); Count Date (str); Day (str); W/B (float64); E/B (float64); N/B (float64); S/B (float64); Total (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Primary Street | B=Dir | C=Cross Street | D=Type | E=Dist | F=Count Date | G=Day | H=W/B | I=E/B | J=N/B | K=S/B | L=Total
+r2: A=1 st ST | B=AT | C=MC CADDEN PL | D=AUT | E=TUE | F=February 05 2013 | G=TUE | H=364 | I=763 | J=0 | K=0 | L=1127
+r3: A=1 st ST | B=AT | C=ALAMEDA ST | D=AUTO | E=CR | F=January 16 2014 | G=THU | H=6433 | I=11669 | J=0 | K=0 | L=18102
+r4: A=1 st ST | B=AT | C=MAIN ST | D=MIO | E=CR | F=March 27 2013 | G=WED | H=9221 | I=9811 | J=0 | K=0 | L=19032
+r5: A=1 st ST | B=AT | C=SPRING ST | D=MIO | E=CR | F=March 19 2013 | G=TUE | H=9365 | I=9884 | J=0 | K=0 | L=19249
+r6: A=1 st ST | B=AT | C=MAIN ST | D=MAN | E=CR | F=November 08 2011 | G=TUE | H=11400 | I=12497 | L=23897
+r7: A=10 th AV | B=AT | C=48 th ST | D=AUTO | E=SR | F=January 29 2014 | G=WED | H=0 | I=0 | J=285 | K=358 | L=643
+r8: A=10 th ST | B=AT | C=ALMA  ST | D=AUTO | E=SR | F=June 17 2013 | G=MON | H=428 | I=294 | J=0 | K=0 | L=722
+r9: A=102 nd ST | B=AT | C=BROADWAY | D=MAN | E=SR | F=November 09 2011 | G=WED | H=444 | I=268 | L=712
+r10: A=102 nd ST | B=AT | C=BROADWAY | D=AUTO | E=SR | F=December 09 2013 | G=MON | H=579 | I=326 | J=0 | K=0 | L=905
+r11: A=103 rd ST | B=AT | C=PALOMA ST | D=AUTO | E=SR | F=January 24 2011 | G=MON | H=3325 | I=2817 | L=6142
+r12: A=103 rd ST | B=AT | C=CLOVIS ST | D=AUTO | E=SR | F=January 24 2011 | G=MON | H=3716 | I=3496 | L=7212
+r13: A=103 rd ST | B=AT | C=WEIGARD AV | D=AUTO | E=SR | F=January 25 2011 | G=TUE | H=5887 | I=3805 | L=9692
+r14: A=103 rd ST | B=AT | C=LOU DILLON AV | D=AUTO | E=SR | F=January 25 2011 | G=TUE | H=6457 | I=4454 | L=10911
+r15: A=103 rd ST | B=AT | C=COMPTON AV | D=AUT | E=THU | F=January 31 2013 | G=THU | H=6165 | I=6298 | J=0 | K=0 | L=12463
+r16: A=103 rd ST | B=AT | C=BEACH ST | D=AUTO | E=SR | F=January 25 2011 | G=TUE | H=7133 | I=5360 | L=12493
+r17: A=103 rd ST | B=AT | C=SUCCESS AV | D=MAN | E=SR | F=January 10 2013 | G=THU | H=5786 | I=7008 | J=0 | K=0 | L=12794
+r18: A=103 rd ST | B=AT | C=FIRTH BL | D=AUTO | E=SR | F=October 17 2013 | G=THU | H=6562 | I=6400 | J=0 | K=0 | L=12962
+r19: A=103 rd ST | B=AT | C=SUCCESS ST | D=AUTO | E=SR | F=January 25 2011 | G=TUE | H=6557 | I=9215 | L=15772
+r20: A=103rd ST | B=AT | C=FIRTH BL | D=MAN | E=SR | F=May 19 2014 | G=MON | H=3682 | I=3614 | J=0 | K=0 | L=7396
+r21: A=104 th ST | B=AT | C=CENTRAL AV | D=MAN | E=SR | F=February 01 2013 | G=FRI | H=0 | I=533 | J=0 | K=0 | L=533
+r22: A=104 th ST | B=AT | C=DENVER AV | D=AUTO | E=SR | F=October 29 2013 | G=TUE | H=283 | I=281 | J=0 | K=0 | L=564
+r23: A=104 th ST | B=AT | C=CENTRAL AV | D=MAN | E=WED | F=January 30 2013 | G=WED | H=378 | I=244 | J=0 | K=0 | L=622
+r24: A=104 th ST | B=AT | C=WESTERN AV | D=MAN | E=SR | F=June 12 2013 | G=WED | H=421 | I=1711 | J=0 | K=0 | L=2132
+r25: A=104 th ST | B=AT | C=WESTERN AV | D=MAN | E=SR | F=June 12 2013 | G=WED | H=421 | I=1711 | J=0 | K=0 | L=2132
+r26: A=104 th ST | B=AT | C=WESTERN AV | D=AUT | E=SR | F=May 01 2013 | G=WED | H=508 | I=2163 | J=0 | K=0 | L=2671
+r27: A=104 th ST | B=E/O | C=AVIATION BL | D=AUTO | E=WR | F=September 27 2011 | G=TUES | H=1564 | I=2044 | L=3608
+r28: A=104 th ST | B=E/O | C=AVIATION BL | D=AUTO | E=WR | F=September 27 2011 | G=TUES | H=1564 | I=2044 | L=3608
+r29: A=105 th ST | B=AT | C=COMPTON AV | D=AUTO | E=SR | F=June 11 2013 | G=TUE | H=314 | I=294 | J=0 | K=0 | L=608
+r30: A=105 th ST | B=AT | C=COMPTON AV | D=AUTO | E=SR | F=June 11 2013 | G=TUE | H=314 | I=294 | J=0 | K=0 | L=608
+r31: A=105 th ST | B=AT | C=CENTRAL AV | D=MAN | E=SR | F=January 30 2013 | G=WED | H=378 | I=244 | J=0 | K=0 | L=622
+r32: A=105 th ST | B=AT | C=CENTRAL AV | D=MAN | E=SR | F=March 31 2011 | G=THU | H=193 | I=808 | L=1001
+r33: A=105 th ST | B=AT | C=CENTRAL AV | D=AUTO | E=SR | F=June 10 2011 | G=FRI | H=884 | I=3079 | L=3963
+r34: A=11 th ST | B=AT | C=ALMA ST | D=AUTO | E=SR | F=June 12 2013 | G=WED | H=412 | I=250 | J=0 | K=0 | L=662
+r35: A=11 th ST | B=AT | C=OXFORD AV | D=MAN | E=HW | F=January 14 2014 | G=TUE | H=1673 | I=1008 | J=0 | K=0 | L=2681
+... sampled rows:
+r1186: A=FRAMPTON AV | B=AT | C=253 rd ST | D=AUTO | E=HW | F=June 07 2011 | G=TUE | J=69 | L=69
+r1462: A=JEFFERSON BL. | B=AT | C=ROYAL ST. | D=AUTO | E=EV | F=March 31 2011 | G=THU | J=18122 | K=18476 | L=36598
+r1466: A=KENISTON AV | B=AT | C=OLYMPIC BL | D=MAN | E=HW | F=October 15 2013 | G=TUE | H=0 | I=0 | J=338 | K=204 | L=542
+r1510: A=LAKME AV | B=AT | C=DENNI ST | D=AUTO | E=SR | F=June 12 2013 | G=WED | H=0 | I=0 | J=690 | K=623 | L=1313
+r1861: A=NORMANDIE AV | B=AT | C=EXPOSITION BL | D=AUTO | E=EV | F=April 14 2011 | G=THU | H=10235 | I=8625 | L=18860
+r1909: A=OLYMPIC BL | B=AT | C=CRENSHAW BL | D=AUTO | E=HW | F=September 07 2011 | G=WED | H=9949 | I=12076 | L=22025
+r2486: A=UNION AV | B=AT | C=22 nd AV | D=MAN | E=EV | F=May 10 2011 | G=TUE | J=14088 | K=11907 | L=25996
+r2650: A=VARIEL AV | B=AT | C=OXNARD ST | D=MAN | E=WV | F=March 19 2014 | G=WED | H=0 | I=0 | J=1795 | K=2698 | L=4493
+r2716: A=VERMONT AV | B=AT | C=VENICE BL | D=AUTO | E=SR | F=February 12 2013 | G=TUE | H=0 | I=0 | J=20521 | K=14634 | L=35155
+r2722: A=VERMONT AV (N/B ONLY) | B=AT | C=110 th ST | D=AUTO | E=SR | F=September 26 2011 | G=MON | H=4288 | I=5485 | L=9773
+r2918: A=WESTMONT DR | B=AT | C=TAPER AV | D=AUTO | E=EV | F=March 12 2013 | G=TUE | H=0 | I=0 | J=17565 | K=7989 | L=25554
+r3092: A=SUNSET BL | B=AT | C=MARQUEZ AV | D=AUTO | E=WR | F=September 02 2014 | G=TUE | H=9854 | I=6868 | J=0 | K=0 | L=16722
+r3318: A=SAN PEDRO ST | B=N/O | C=116th ST | D=AUTO | E=SR | F=May 19 2016 | G=THU | H=0 | I=0 | J=4355 | K=4270 | L=8625
+r3333: A=MALGREN AV | B=W/O | C=BYNNER DR | D=AUTO | E=SR | F=November 05 2015 | G=THU | H=412 | I=140 | J=0 | K=0 | L=552
+r3704: A=BOYLSTON ST / EVERETT ST | B=AT | C=SUNSET BL | D=MAN | E=CR | F=December 01 2015 | G=TUE | H=776 | I=256 | J=0 | K=0 | L=1032
+r3896: A=GULANA AV | B=AT | C=MANCHESTER AV | D=MAN | E=WR | F=November 12 2015 | G=THU | H=0 | I=0 | J=837 | K=244 | L=1081
+r4106: A=3rd ST | B=AT | C=SANTA FE AV | D=MAN | E=CR | F=January 21 2016 | G=THU | H=0 | I=1154 | J=0 | K=0 | L=1154
+r4390: A=MANCHESTER AV | B=AT | C=SAN PEDRO ST | D=AUTO | E=CR | F=February 24 2015 | G=TUE | H=20981 | I=22234 | J=0 | K=0 | L=43215
+r4404: A=WASHINGTON BL | B=W/O | C=BURNSIDE AV | D=AUTO | E=HW | F=November 10 2015 | G=TUE | H=12761 | I=11134 | J=0 | K=0 | L=23895
+r4472: A=VERNON AV | B=AT | C=LONG BEACH BL | D=AUTO | E=CR | F=March 21 2016 | G=MON | H=8335 | I=7908 | J=0 | K=0 | L=16243
+r4503: A=FAIRFAX AV | B=AT | C=3rd ST | D=AUTO | E=WR | F=January 19 2015 | G=MON | H=0 | I=0 | J=14612 | K=20424 | L=35036
+r4620: A=SANTA MONICA BL | B=E/O | C=SERRANO AV | D=AUTO | E=HW | F=August 20 2014 | G=WED | H=12455 | I=15657 | J=0 | K=0 | L=28112
+r4662: A=RIMPAU BL | B=AT | C=17th ST | D=MAN | E=HW | F=June 16 2015 | G=TUE | H=0 | I=0 | J=418 | K=228 | L=646
+r4675: A=HOOVER ST | B=N/O | C=FLORENCE AV | D=AUTO | E=SR | F=July 22 2015 | G=WED | H=0 | I=0 | J=6941 | K=6353 | L=13294
+r4897: A=VALERIO ST | B=AT | C=DE SOTO AV | D=MAN | E=WV | F=June 16 2015 | G=TUE | H=672 | I=928 | J=0 | K=0 | L=1600
+r5316: A=LUCERNE BL | B=AT | C=10th ST | D=AUTO | E=HW | F=October 07 2014 | G=TUE | H=0 | I=0 | J=1527 | K=2049 | L=3576
+r5452: A=BUNDY DR | B=AT | C=SANTA MONICA BL | D=MAN | E=WR | F=April 22 2015 | G=WED | H=0 | I=0 | J=14295 | K=13442 | L=27737
+r5644: A=PICO BL | B=AT | C=HAUSER BL | D=AUTO | E=HW | F=January 05 2015 | G=MON | H=11054 | I=12313 | J=0 | K=0 | L=23367
+r5770: A=SAWTELLE BL | B=AT | C=PEARL ST | D=AUTO | E=WR | F=September 08 2016 | G=THU | H=0 | I=0 | J=13713 | K=16642 | L=30175
+r5916: A=PACIFIC AV | B=AT | C=26th ST | D=AUTO | E=SR | F=March 03 2015 | G=TUE | H=0 | I=0 | J=4654 | K=5181 | L=9835
+... last rows:
+r5947: A=GAMBIER ST | B=AT | C=EASTERN AV | D=MAN | E=CR | F=October 08 2015 | G=THU | H=1351 | I=1676 | J=0 | K=0 | L=3027
+r5948: A=AVOCADO ST | B=W/O | C=ROWENA AV | D=AUTO | E=HW | F=September 01 2015 | G=TUE | H=2413 | I=3121 | J=0 | K=0 | L=5534
+r5949: A=FIGUEROA ST | B=AT | C=9th ST / JAMES M WOOD  BL | D=MAN | E=CR | F=July 28 2015 | G=TUE | H=0 | I=0 | J=22870 | K=0 | L=22870
+r5950: A=CENTINELA AV | B=S/O | C=STANWOOD DR | D=AUTO | E=WR | F=November 06 2014 | G=THU | H=0 | I=0 | J=19804 | K=22631 | L=42435
+r5951: A=DEVONSHIRE ST | B=AT | C=TOPANGA CANYON BL | D=MAN | E=WV | F=April 09 2015 | G=THU | H=6242 | I=5318 | J=0 | K=0 | L=11560
+r5952: A=ORO VISTA AV | B=AT | C=FOOTHILL BL | D=MAN | E=EV | F=November 12 2015 | G=THU | H=0 | I=0 | J=1408 | K=3222 | L=4630
+r5953: A=ALSACE AV | B=S/O | C=COLISEUM ST | D=AUTO | E=HW | F=October 07 2015 | G=WED | H=0 | I=0 | J=84 | K=116 | L=200
+r5954: A=CURSON AV | B=AT | C=6th ST | D=MAN | E=HW | F=June 16 2015 | G=TUE | H=0 | I=0 | J=6117 | K=8460 | L=14577
+... column profiles (data rows below Excel row 1):
+  A [Primary Street]: {"non_empty": 5953, "distinct": 1412, "top_values": {"WESTERN AV": 127, "FIGUEROA ST": 116, "VAN NUYS BL": 94, "BROADWAY": 86, "SEPULVEDA BL": 79, "MAIN ST": 70}}
+  B [Dir]: {"non_empty": 5937, "distinct": 18, "value_counts": {"AT": 4494, "S/O": 363, "N/O": 352, "W/O": 329, "E/O": 302, "BTWN": 47, "TO": 29, "A": 6, "BETWEEN": 6, "AE/O": 1, "AND": 1, "AV": 1, "AY": 1, "E/I": 1, "NO": 1, "OVER": 1, "SO": 1, "WO": 1}}
+  C [Cross Street]: {"non_empty": 5953, "distinct": 1918, "top_values": {"VAN NUYS BL": 85, "WESTERN AV": 67, "FIGUEROA ST": 56, "HOOVER ST": 46, "VERMONT AV": 42, "NORMANDIE AV": 39}}
+  D [Type]: {"non_empty": 5953, "distinct": 6, "value_counts": {"AUTO": 3923, "MAN": 1811, "AUT": 203, "MIO": 14, "AMAN": 1, "AUTO`": 1}}
+  E [Dist]: {"non_empty": 5953, "distinct": 12, "value_counts": {"CR": 1410, "HW": 1293, "SR": 1246, "EV": 869, "WR": 589, "WV": 536, "THU": 3, "TUE": 2, "WED": 2, "S/O": 1, "W/V": 1, "WEV": 1}}
+  F [Count Date]: {"non_empty": 5947, "distinct": 959, "top_values": {"November 12 2015": 132, "November 10 2015": 129, "June 16 2015": 95, "November 05 2015": 79, "May 19 2016": 70, "April 29 2015": 64}}
+  G [Day]: {"non_empty": 5953, "distinct": 13, "value_counts": {"TUE": 1759, "THU": 1629, "WED": 1520, "MON": 615, "FRI": 215, "SUN": 102, "SAT": 99, "SR": 7, "TUES": 3, "11": 1, "CR": 1, "THUI": 1, "fri": 1}}
+  H [W/B]: {"non_empty": 5110, "numeric": 5110, "min": "0", "max": "41985", "sum": "22339396", "distinct": 2406, "top_values": {"0": 2268, "308": 6, "360": 5, "362": 5, "369": 5, "421": 5}}
+  I [E/B]: {"non_empty": 5115, "numeric": 5115, "min": "0", "max": "43040", "sum": "22396656", "distinct": 2386, "top_values": {"0": 2313, "263": 6, "185": 5, "268": 5, "294": 5, "315": 5}}
+  J [N/B]: {"non_empty": 5239, "numeric": 5239, "min": "0", "max": "52908", "sum": "23085778", "distinct": 2504, "top_values": {"0": 2301, "505": 6, "174": 5, "310": 5, "606": 5, "10326": 4}}
+  K [S/B]: {"non_empty": 5217, "numeric": 5217, "min": "0", "max": "311128", "sum": "23255544", "distinct": 2512, "top_values": {"0": 2292, "669": 5, "813": 5, "228": 4, "259": 4, "310": 4}}
+  L [Total]: {"non_empty": 5944, "numeric": 5944, "min": "11", "max": "94756", "sum": "90673560", "distinct": 5057, "top_values": {"1182": 6, "750": 6, "945": 6, "1135": 5, "1237": 5, "162": 5}}

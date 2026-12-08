@@ -1,0 +1,35 @@
+{
+ "id": "nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a",
+ "answers": [
+  {
+   "id": "nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Locality of Injury')].index[0]\nend_idx = df[df[0].astype(str).str.contains('Out of State')].index[0]\n\ntotal_deaths = pd.to_numeric(df.iloc[header_idx + 2:end_idx, 40], errors='coerce')\nresult = int((total_deaths >= 1000).sum())"
+  },
+  {
+   "id": "nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a#2",
+   "answer": "614",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Locality of Injury')].index[0]\nend_idx = df[df[0].astype(str).str.contains('Out of State')].index[0]\n\nlocalities = df.iloc[header_idx + 2:end_idx].copy()\nn_2022 = pd.to_numeric(localities[31], errors='coerce')\nrate_2022 = pd.to_numeric(localities[32], errors='coerce')\n\nresult = int(n_2022[rate_2022 > 100].sum())"
+  },
+  {
+   "id": "nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a#3",
+   "answer": "94",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Locality of Injury')].index[0]\nend_idx = df[df[0].astype(str).str.contains('Out of State')].index[0]\n\nlocalities = df.iloc[header_idx + 2:end_idx].copy()\nn_2023 = pd.to_numeric(localities[33], errors='coerce')\nn_2024 = pd.to_numeric(localities[35], errors='coerce')\n\nresult = float(n_2024[n_2023 > 100].mean())"
+  },
+  {
+   "id": "nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a#4",
+   "answer": "726",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Locality of Injury')].index[0]\nend_idx = df[df[0].astype(str).str.contains('Out of State')].index[0]\n\nlocalities = df.iloc[header_idx + 2:end_idx].copy()\nn_2024 = pd.to_numeric(localities[35], errors='coerce')\n\nresult = int(n_2024[n_2024 >= 50].sum())"
+  },
+  {
+   "id": "nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a#5",
+   "answer": "[\"Richmond City\", \"Fairfax County\", \"Virginia Beach City\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Locality of Injury')].index[0]\nend_idx = df[df[0].astype(str).str.contains('Out of State')].index[0]\n\nlocalities = df.iloc[header_idx + 2:end_idx].copy()\nlocalities['total_n'] = pd.to_numeric(localities[40], errors='coerce')\ntop3 = localities.sort_values(by='total_n', ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a#6",
+   "answer": "Accomack County",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_drug_overdose_deaths_by_locality_a.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[0].astype(str).str.contains('Locality of Injury')].index[0]\nend_idx = df[df[0].astype(str).str.contains('Out of State')].index[0]\n\nlocalities = df.iloc[header_idx + 2:end_idx].copy()\nlocalities['name'] = localities[0].astype(str).str.strip()\nlocalities['rate'] = pd.to_numeric(localities[41], errors='coerce')\n\nsub = localities[localities['name'].str.lower().isin(['accomack county', 'northampton county'])]\nresult = sub.sort_values(by='rate', ascending=False).iloc[0]['name']"
+  }
+ ]
+}

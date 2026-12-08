@@ -1,0 +1,120 @@
+{
+ "file": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx",
+ "sheets": [
+  {
+   "name": "Cover Sheet",
+   "rows": 34,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Yield CapRate",
+   "rows": 29,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Direct CapRates",
+   "rows": 64,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "S&D",
+   "rows": 86,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Market to Book Ratios",
+   "rows": 76,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Maintenance CapEx",
+   "rows": 76,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "Beta for CAPM",
+   "rows": 42,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Dividends ",
+   "rows": 38,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Earnings",
+   "rows": 38,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Debt",
+   "rows": 67,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Direct GCF",
+   "rows": 40,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "Direct NOPAT",
+   "rows": 75,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "CAPM",
+   "rows": 81,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Growth & Inflation Rates",
+   "rows": 108,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Indicated Yield Equity Rate ",
+   "rows": 60,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Single Stage Div Growth Model",
+   "rows": 52,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Two-Stage Dividend Growth Model",
+   "rows": 50,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Multiples",
+   "rows": 45,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Info",
+   "rows": 0,
+   "cols": 0,
+   "shown_whole": true
+  }
+ ],
+ "chars": 70741
+}

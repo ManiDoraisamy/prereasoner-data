@@ -1,0 +1,437 @@
+FILE nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx (Excel workbook) with 9 sheet(s): ["Note", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"]
+
+### Sheet "Note": 13 rows x 1 columns (Excel rows 1..13, columns A..A)
+merged cells: A10:L10, A7:L7, A11:L11, A5:L5, A13:L13, A8:L8, A6:L6, A9:L9
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: A=Advance Data Release of the
+r6: A=2022 Annual Tables
+r7: A=These tables are an advance data release of those to be incorporated in the USGS
+r8: A=Minerals Yearbook 2022, v. I, Metals and Minerals. The full report (text and
+r9: A=tables) will be released when publication layout is complete. Substantive changes
+r10: A=to tables are not anticipated, but would be incorporated into the full report, which
+r11: A=will replace these advance data release tables.
+r12: (blank)
+r13: A=Posted:  March 27, 2024
+
+### Sheet "T1": 49 rows x 12 columns (Excel rows 1..49, columns A..L)
+merged cells: A4:B4, A38:L38, A2:L2, A42:L42, A43:L43, A41:L41, A49:L49, A47:L47, A1:L1, A46:L46, A45:L45, A44:L44, A40:L40, A3:L3, A39:L39, A48:L48
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 1
+r2: A=SALIENT LIME STATISTICS1
+r3: (blank)
+r4: D=2018 | F=2019 | H=2020 | J=2021 | L=2022
+r5: A=United States:2
+r6: A=Number of plants3 | D=85 | E=r | F=86 | G=r | H=84 | I=r | J=83 | L=83
+r7: A=Lime sold or used by producers:
+r8: A=Quantity:
+r9: A=Quicklime:
+r10: A=High-calcium | B=thousand metric tons | D=12400 | F=11300 | H=10700 | J=11200 | L=11500
+r11: A=Dolomitic | B=do. | D=2810 | F=2700 | H=2390 | J=2700 | L=2640
+r12: A=Total | B=do. | D=15200 | F=14000 | H=13100 | J=13900 | L=14100
+r13: A=Hydrated lime:
+r14: A=High-calcium | B=do. | D=2430 | F=2430 | H=2320 | J=2430 | L=2410
+r15: A=Dolomitic | B=do. | D=265 | F=267 | H=252 | J=244 | L=244
+r16: A=Total | B=do. | D=2690 | F=2700 | H=2570 | J=2670 | L=2650
+r17: A=Dead-burned dolomite4 | B=do. | D=200 | F=200 | H=200 | J=200 | L=200
+r18: A=Total | B=do. | D=18000 | F=16900 | H=15800 | J=16800 | L=17000
+r19: A=Value5 | B=thousand dollars | D=2340000 | F=2250000 | H=2150000 | J=2320000 | L=2660000
+r20: A=Average value | B=dollars per metric ton | D=130.5 | F=133.2 | H=135.8 | J=138 | L=156.5
+r21: A=Lime sold by producers (commercial sales):
+r22: A=Quantity:
+r23: A=Quicklime6 | B=thousand  metric tons | D=14100 | F=13100 | H=12200 | J=13200 | L=13300
+r24: A=Hydrated lime | B=do. | D=2690 | F=2620 | H=2460 | J=2540 | L=2520
+r25: A=Total | B=do. | D=16800 | F=15700 | H=14700 | J=15700 | L=15800
+r26: A=Value5 | B=thousand dollars | D=2160000 | F=2090000 | H=2000000 | J=2180000 | L=2500000
+r27: A=Lime used by producers (captive consumption):
+r28: A=Quantity | B=thousand metric tons | D=1220 | F=1180 | H=1170 | J=1120 | L=1170
+r29: A=Value5 | B=thousand dollars | D=175000 | F=160000 | H=149000 | J=145000 | L=162000
+r30: A=Exports:7
+r31: A=Quantity | B=thousand metric tons | D=424 | F=347 | H=266 | J=335 | L=303
+r32: A=Value8 | B=thousand dollars | D=83600 | F=63500 | H=39100 | J=53400 | L=45700
+r33: A=Imports for consumption:7
+r34: A=Quantity | B=thousand metric tons | D=370 | F=342 | H=308 | J=323 | L=354
+r35: A=Value9 | B=thousand dollars | D=66700 | F=62500 | H=57100 | J=62100 | L=70200
+r36: A=Consumption, apparent10 | B=thousand metric tons | D=18000 | F=16900 | H=15900 | J=16800 | L=17000
+r37: A=World production11 | B=do. | D=420000 | F=430000 | H=420000 | J=430000 | L=430000
+r38: A=do. Ditto.  rRevised.
+r39: A=1Table includes data available through November 2, 2023. Data are rounded to no more than ...
+r40: A=2Includes Puerto Rico.
+r41: A=3Includes most producer-owned hydrating plants not located at lime plants.
+r42: A=4Data are rounded to no more than one significant digit to avoid disclosing company propri...
+r43: A=5Selling value, free on board plant.
+r44: A=6Includes dead-burned dolomite.
+r45: A=7Source: U.S. Census Bureau.
+r46: A=8Free alongside ship value.
+r47: A=9Cost, insurance, and freight value.
+r48: A=10Defined as sold or used plus imports minus exports.
+r49: A=11May include estimated data.
+
+### Sheet "T2": 33 rows x 13 columns (Excel rows 1..33, columns A..M)
+merged cells: A1:M1, A32:M32, A27:M27, K4:M4, A31:M31, C4:I4, A26:M26, A3:M3, A30:M30, A29:M29, A2:M2, A33:M33, A28:M28
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 2
+r2: A=LIME SOLD OR USED BY PRODUCERS IN THE UNITED STATES, BY U.S. CENSUS BUREAU REGIONS1
+r3: (blank)
+r4: C=Quantity | K=Value
+r5: C=Hydrated | E=Quicklime2 | G=Total | K=Total
+r6: C=(thousand | E=(thousand | G=(thousand | I=Percent | K=(thousand | M=Percent
+r7: A=Region or division and year | C=metric tons) | E=metric tons) | G=metric tons) | I=of total | K=dollars) | M=of total
+r8: A=2021:
+r9: A=Northeast3 | C=157 | E=853 | G=1010 | I=6 | K=126000 | M=6
+r10: A=Midwest4 | C=958 | E=6030 | G=6990 | I=42 | K=959000 | M=41
+r11: A=South:
+r12: A=South Atlantic5 | C=160 | E=787 | G=947 | I=6 | K=145000 | M=6
+r13: A=East South Central6 | C=274 | E=2960 | G=3240 | I=19 | K=474000 | M=21
+r14: A=West South Central7 | C=791 | E=1310 | G=2100 | I=12 | K=263000 | M=11
+r15: A=West8 | C=330 | E=2240 | G=2560 | I=15 | K=358000 | M=15
+r16: A=Total | C=2670 | E=14200 | G=16800 | I=100 | K=2320000 | M=100
+r17: A=2022:
+r18: A=Northeast3 | C=156 | E=787 | G=943 | I=5 | K=128000 | M=5
+r19: A=Midwest4 | C=920 | E=5910 | G=6830 | I=40 | K=1020000 | M=38
+r20: A=South:
+r21: A=South Atlantic5 | C=158 | E=639 | G=797 | I=5 | K=140000 | M=5
+r22: A=East South Central6 | C=287 | E=3280 | G=3560 | I=21 | K=630000 | M=24
+r23: A=West South Central7 | C=815 | E=1550 | G=2370 | I=14 | K=347000 | M=13
+r24: A=West8 | C=314 | E=2170 | G=2490 | I=15 | K=389000 | M=15
+r25: A=Total | C=2650 | E=14300 | G=17000 | I=100 | K=2660000 | M=100
+r26: A=1Table includes data available through November 2, 2023. Data are rounded to no more than ...
+r27: A=2Includes dead-burned dolomite.
+r28: A=3Production in Massachusetts and Pennsylvania.
+r29: A=4Production in Indiana, Iowa, Michigan, Minnesota, Missouri, Nebraska, North Dakota, Ohio,...
+r30: A=5Production in Florida, Georgia, Puerto Rico, Virginia, and West Virginia.
+r31: A=6Production in Alabama, Kentucky, and Tennessee.
+r32: A=7Production in Arkansas, Louisiana, Oklahoma, and Texas.
+r33: A=8Production in Arizona, California, Colorado, Idaho, Montana, Nevada, Oregon, Utah, Washin...
+
+### Sheet "T3": 57 rows x 5 columns (Excel rows 1..57, columns A..E)
+merged cells: A53:E53, A55:E55, A4:E4, A57:E57, A2:E2, A54:E54, A52:E52, A51:E51, A1:E1, A5:E5, C7:E7, A6:E6, A56:E56, A3:E3
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 3
+r2: A=LIME SOLD OR USED BY PRODUCERS IN THE
+r3: A=UNITED STATES, BY USE1, 2
+r4: (blank)
+r5: A=(Thousand metric tons)
+r6: (blank)
+r7: C=Quantity
+r8: A=Use | C=2021 | E=2022
+r9: A=Chemical and industrial:
+r10: A=Fertilizer, including aglime | C=67 | E=66
+r11: A=Glass | C=W | E=W
+r12: A=Paper and pulp3 | C=816 | E=795
+r13: A=Precipitated calcium carbonate3 | C=444 | E=531
+r14: A=Sugar refining3 | C=566 | E=663
+r15: A=Other chemical and industrial4 | C=1380 | E=1360
+r16: A=Total | C=3270 | E=3410
+r17: A=Metallurgical:
+r18: A=Steel and iron:
+r19: A=Basic oxygen furnaces3 | C=1960 | E=1840
+r20: A=Electric arc furnaces | C=3100 | E=2980
+r21: A=Other steel and iron | C=197 | E=204
+r22: A=Total | C=5250 | E=5030
+r23: A=Nonferrous metallurgy5 | C=998 | E=985
+r24: A=Total metallurgical | C=6250 | E=6020
+r25: A=Construction:
+r26: A=Asphalt | C=141 | E=139
+r27: A=Building Uses | C=244 | E=239
+r28: A=Soil stabilization | C=1640 | E=1890
+r29: A=Other construction | C=59 | E=50
+r30: A=Total | C=2080 | E=2310
+r31: A=Environmental:
+r32: A=Flue gas treatment:
+r33: A=Utility powerplants | C=2450 | E=2480
+r34: A=Incinerators | C=154 | E=190
+r35: A=Industrial boilers and other flue gas treatment | C=316 | E=294
+r36: A=Total | C=2920 | E=2970
+r37: A=Sludge treatment:
+r38: A=Sewage | C=130 | E=131
+r39: A=Other, industrial and hazardous | C=W | E=W
+r40: A=Total | C=130 | E=131
+r41: A=Water treatment:
+r42: A=Acid-mine drainage | C=W | E=W
+r43: A=Drinking water | C=816 | E=844
+r44: A=Wastewater | C=411 | E=396
+r45: A=Total | C=1230 | D=r | E=1240
+r46: A=Other environmental | C=112 | E=99
+r47: A=Total environmental | C=4390 | E=4440
+r48: A=Refractories (dead-burned dolomite)3, 6 | C=200 | E=200
+r49: A=Miscellaneous and unspecified | C=613 | E=597
+r50: A=Grand total | C=16800 | E=17000
+r51: A=rRevised.  W Withheld to avoid disclosing company proprietary data; included with “Miscell...
+r52: A=1Table includes data available through November 2, 2023. Data are rounded to no more than ...
+r53: A=2Includes Puerto Rico.
+r54: A=3Includes lime sold and used, where “used” denotes lime produced for internal company use.
+r55: A=4May include alkalis, calcium carbide and cyanamide, calcium hypochlorite, citric acid, fo...
+r56: A=5Includes alumina and bauxite, magnesium, metals concentration (copper and gold), and othe...
+r57: A=6Data are rounded to no more than one significant digit to avoid disclosing company propri...
+
+### Sheet "T4": 37 rows x 5 columns (Excel rows 1..37, columns A..E)
+merged cells: A34:E34, A35:E35, A4:E4, A2:E2, A1:E1, A5:E5, A37:E37, A36:E36, C7:E7, A6:E6, A3:E3
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 4
+r2: A=HYDRATED LIME SOLD OR USED IN THE
+r3: A=UNITED STATES, BY END USE1, 2, 3
+r4: (blank)
+r5: A=(Thousand metric tons)
+r6: (blank)
+r7: C=Quantity
+r8: A=Use | C=2021 | E=2022
+r9: A=Chemical and industrial | C=653 | E=643
+r10: A=Construction:
+r11: A=Asphalt | C=113 | E=114
+r12: A=Building uses | C=241 | E=236
+r13: A=Soil stabilization | C=W | E=W
+r14: A=Other construction | C=604 | E=610
+r15: A=Total | C=958 | E=959
+r16: A=Environmental:
+r17: A=Flue gas treatment:
+r18: A=Utility powerplants | C=363 | E=336
+r19: A=Incinerators | C=22 | E=24
+r20: A=Industrial boilers and other flue gas treatment | C=125 | E=135
+r21: A=Total | C=511 | E=495
+r22: A=Sludge treatment:
+r23: A=Sewage | C=17 | E=18
+r24: A=Other sludge treatment | C=108 | E=112
+r25: A=Total | C=125 | E=130
+r26: A=Water treatment:
+r27: A=Acid-mine drainage | C=43 | E=48
+r28: A=Drinking water | C=138 | E=139
+r29: A=Wastewater | C=113 | E=114
+r30: A=Total | C=293 | E=300
+r31: A=Other environmental | C=37 | E=35
+r32: A=Metallurgy | C=92 | E=87
+r33: A=Grand total | C=2670 | E=2650
+r34: A=W Withheld to avoid disclosing company proprietary data; included with “Other construction...
+r35: A=1Table includes data available through November 2, 2023. Data are rounded to no more than ...
+r36: A=2Includes Puerto Rico.
+r37: A=3Includes hydrated lime sold and used, where “used” denotes lime produced for internal com...
+
+### Sheet "T5": 24 rows x 9 columns (Excel rows 1..24, columns A..I)
+merged cells: A2:I2, A1:I1, A23:I23, C4:E4, G4:I4, A3:I3, A22:I22, A24:I24, A21:I21
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 5
+r2: A=LIME PRICES IN THE UNITED STATES, BY TYPE1, 2, 3
+r3: (blank)
+r4: C=2021 | G=2022
+r5: C=Dollars per | E=Dollars per | G=Dollars per | I=Dollars per
+r6: A=Type | C=metric ton | E=short ton | G=metric ton | I=short ton
+r7: A=Sold or used:
+r8: A=Quicklime4 | C=133.4 | E=121 | G=151.3 | I=137.3
+r9: A=Hydrated lime | C=159.6 | E=144.7 | G=183.1 | I=166.1
+r10: A=Weighted average all types | C=138 | E=125.2 | G=156.5 | I=142
+r11: A=Sold:
+r12: A=Quicklime:
+r13: A=High-calcium | C=132.6 | E=120.3 | G=151.5 | I=137.4
+r14: A=Dolomitic | C=140 | E=127 | G=156.7 | I=142.2
+r15: A=Average quicklime4 | C=133.9 | E=121.5 | G=152.4 | I=138.3
+r16: A=Hydrated lime:
+r17: A=High-calcium | C=157.9 | E=143.2 | G=180.7 | I=163.9
+r18: A=Dolomitic | C=189.5 | E=171.9 | G=220.2 | I=199.7
+r19: A=Average hydrated lime | C=160.9 | E=146 | G=184.5 | I=167.4
+r20: A=Weighted average all types | C=138.6 | E=125.8 | G=157.8 | I=143.2
+r21: A=1Table includes data available through November 2, 2023.
+r22: A=2Average value per ton, free on board plant, including cost of containers.
+r23: A=3Unit values in metric tons and short tons were rounded independently.
+r24: A=4Includes dead-burned dolomite.
+
+### Sheet "T6": 65 rows x 9 columns (Excel rows 1..65, columns A..I)
+merged cells: A64:I64, A65:I65, A2:I2, A63:I63, G6:I6, A5:I5, A1:I1, A3:I3, A61:I61, A4:I4, A62:I62, C6:E6
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 6
+r2: A=U.S. EXPORTS OF LIME, BY TYPE1
+r3: (blank)
+r4: A=(Metric tons and dollars)
+r5: (blank)
+r6: C=2021 | G=2022
+r7: A=Type and country or locality | C=Quantity | E=Value2 | G=Quantity | I=Value2
+r8: A=Calcined dolomite:
+r9: A=Argentina | C=-- | E=-- | G=36 | I=13500
+r10: A=Canada | C=68100 | E=10800000 | G=59800 | I=9900000
+r11: A=Colombia | C=7 | E=20000 | G=2 | I=5500
+r12: A=France | C=-- | E=-- | G=2780 | I=827000
+r13: A=Korea, Republic of | C=-- | E=-- | G=54 | I=26400
+r14: A=Mexico | C=5550 | E=4190000 | G=301 | I=206000
+r15: A=New Zealand | C=-- | E=-- | G=64 | I=15900
+r16: A=Singapore | C=24 | E=16300 | G=40 | I=13300
+r17: A=Taiwan | C=20 | E=5340 | G=99 | I=18400
+r18: A=United Arab Emirates | C=248 | E=127000 | G=1690 | I=422000
+r19: A=Other [5 countries and (or) localities] | C=291 | D=r | E=79200 | F=r | G=1 | I=2730
+r20: A=Total | C=74200 | E=15300000 | G=64800 | I=11500000
+r21: A=Hydraulic lime:
+r22: A=Antigua and Barbuda | C=-- | E=-- | G=6 | I=2900
+r23: A=Bahamas, The | C=124 | E=34600 | G=51 | I=18700
+r24: A=Canada | C=8530 | E=1660000 | G=1920 | I=520000
+r25: A=Costa Rica | C=-- | E=-- | G=1 | I=3400
+r26: A=Curacao | C=-- | E=-- | G=25 | I=5370
+r27: A=Guyana | C=154 | E=26800 | G=244 | I=72600
+r28: A=India | C=-- | E=-- | G=5 | I=6500
+r29: A=Jamaica | C=7 | E=2790 | G=11 | I=4940
+r30: A=Thailand | C=-- | E=-- | G=7 | I=4090
+r31: A=Trinidad and Tobago | C=-- | E=-- | F=r | G=1 | I=3180
+r32: A=Other [2 countries and (or) localities] | C=6 | E=7770 | G=-- | I=--
+r33: A=Total | C=8820 | E=1730000 | G=2270 | I=642000
+r34: A=Quicklime:
+r35: A=Bahamas, The | C=177 | E=48900 | G=60 | I=22100
+r36: A=Belgium | C=6 | E=4390 | G=37 | I=23300
+r37: A=Brazil | C=24 | E=27600 | G=51 | I=67900
+r38: A=Canada | C=225000 | E=28100000 | G=208000 | I=26900000
+r39: A=China | C=18 | E=22900 | G=776 | I=210000
+r40: A=Finland | C=55 | E=44000 | G=18 | I=14300
+r41: A=Israel | C=33 | E=30300 | G=16 | I=16200
+r42: A=Mexico | C=4430 | E=699000 | G=5390 | I=945000
+r43: A=Saudi Arabia | C=716 | E=757000 | G=84 | I=115000
+r44: A=United Kingdom | C=10 | E=12200 | G=18 | I=15900
+r45: A=Other [13 countries and (or) localities] | C=514 | D=r | E=377000 | F=r | G=13 | I=37900
+r46: A=Total | C=231000 | E=30100000 | G=215000 | I=28400000
+r47: A=Slaked lime, hydrate:
+r48: A=Bahamas, The | C=66 | E=21400 | G=69 | I=142000
+r49: A=Bermuda | C=17 | E=3860 | G=36 | I=12900
+r50: A=Canada | C=18800 | E=4990000 | G=20100 | I=4370000
+r51: A=Costa Rica | C=65 | E=33900 | G=147 | I=87000
+r52: A=Ecuador | C=50 | E=16100 | G=81 | I=26200
+r53: A=Guyana | C=259 | E=61900 | G=168 | I=36600
+r54: A=Ireland | C=312 | E=322000 | G=245 | I=243000
+r55: A=Mexico | C=203 | E=48600 | G=243 | I=62900
+r56: A=Poland | C=48 | E=22900 | G=30 | I=27300
+r57: A=Trinidad and Tobago | C=18 | E=3370 | G=95 | I=15000
+r58: A=Other [8 countries and (or) localities] | C=925 | D=r | E=720000 | F=r | G=68 | I=126000
+r59: A=Total | C=20800 | E=6240000 | G=21300 | I=5150000
+r60: A=Grand total | C=335000 | E=53400000 | G=303000 | I=45700000
+r61: A=rRevised.  -- Zero.
+r62: A=1Table includes data available through September 13, 2023. Data are rounded to no more tha...
+r63: A=2Free alongside ship value.
+r64: (blank)
+r65: A=Source: U.S. Census Bureau.
+
+### Sheet "T7": 60 rows x 9 columns (Excel rows 1..60, columns A..I)
+merged cells: A59:I59, A57:I57, A2:I2, G6:I6, A5:I5, A60:I60, A1:I1, A56:I56, A3:I3, A58:I58, A55:I55, A4:I4, C6:E6
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 7
+r2: A=U.S. IMPORTS FOR CONSUMPTION OF LIME, BY TYPE1
+r3: (blank)
+r4: A=(Metric tons and dollars)
+r5: (blank)
+r6: C=2021 | G=2022
+r7: A=Type and country or locality | C=Quantity | E=Value2 | G=Quantity | I=Value2
+r8: A=Calcined dolomite:
+r9: A=Canada | C=42000 | E=7530000 | G=36400 | I=6850000
+r10: A=China | C=448 | E=521000 | G=5 | I=5250
+r11: A=Germany | C=7 | E=3080 | G=15 | I=21100
+r12: A=Mexico | C=10 | E=4230 | G=-- | I=--
+r13: A=United Kingdom | C=165 | E=44500 | G=571 | I=194000
+r14: A=Total | C=42600 | E=8100000 | G=37000 | I=7070000
+r15: A=Hydraulic lime:
+r16: A=Belgium | C=7 | E=142000 | G=8 | I=137000
+r17: A=Bulgaria | C=-- | E=-- | G=8 | I=3470
+r18: A=Dominican Republic | C=-- | E=-- | G=114 | I=35800
+r19: A=France | C=740 | E=512000 | G=721 | I=406000
+r20: A=Germany | C=66 | E=50100 | G=23 | I=14400
+r21: A=Italy | C=-- | E=-- | G=20 | I=13100
+r22: A=Mexico | C=-- | E=-- | G=39 | I=5020
+r23: A=Portugal | C=13 | E=9220 | G=40 | I=14000
+r24: A=United Kingdom | C=-- | E=-- | G=1 | I=11900
+r25: A=Vietnam | C=-- | E=-- | G=(3) | I=2820
+r26: A=Other [2 countries and (or) localities] | C=(3) | E=14200 | G=-- | I=--
+r27: A=Total | C=825 | E=728000 | G=975 | I=644000
+r28: A=Quicklime:
+r29: A=Austria | C=30 | E=45400 | G=94 | I=196000
+r30: A=Canada | C=215000 | E=34900000 | G=218000 | I=37700000
+r31: A=China | C=125 | E=136000 | G=143 | I=139000
+r32: A=India | C=-- | E=-- | G=101 | I=89700
+r33: A=Italy | C=28 | E=120000 | G=(3) | I=60900
+r34: A=Malaysia | C=204 | E=125000 | G=-- | I=--
+r35: A=Mexico | C=7800 | D=r | E=1780000 | G=38500 | I=5710000
+r36: A=Spain | C=1180 | E=548000 | G=229 | I=159000
+r37: A=Thailand | C=25 | E=65100 | G=47 | I=170000
+r38: A=United Kingdom | C=1100 | E=947000 | G=1060 | I=1180000
+r39: A=Other [2 countries and (or) localities] | C=20 | D=r | E=56000 | F=r | G=-- | I=--
+r40: A=Total | C=226000 | E=38700000 | G=258000 | I=45500000
+r41: A=Slaked lime, hydrate:
+r42: A=Canada | C=26200 | E=5730000 | G=25700 | I=5990000
+r43: A=China | C=65 | E=46100 | G=90 | I=79700
+r44: A=Dominican Republic | C=9510 | E=2690000 | G=9390 | I=2930000
+r45: A=France | C=164 | E=276000 | G=119 | I=234000
+r46: A=Germany | C=110 | E=254000 | G=135 | I=273000
+r47: A=Guatemala | C=240 | E=55000 | G=326 | I=99000
+r48: A=Italy | C=73 | E=231000 | G=128 | I=277000
+r49: A=Mexico | C=15600 | E=3980000 | G=20200 | I=5890000
+r50: A=Netherlands | C=579 | E=505000 | G=754 | I=585000
+r51: A=Spain | C=314 | E=119000 | G=630 | I=237000
+r52: A=Other [11 countries and (or) localities] | C=579 | D=r | E=716000 | F=r | G=280 | I=441000
+r53: A=Total | C=53400 | E=14600000 | G=57700 | I=17000000
+r54: A=Grand total | C=323000 | E=62100000 | G=354000 | I=70200000
+r55: A=rRevised.  -- Zero.
+r56: A=1Table includes data available through September 13, 2023. Data are rounded to no more tha...
+r57: A=2Cost, insurance, and freight value.
+r58: A=3Less than ½ unit.
+r59: (blank)
+r60: A=Source: U.S. Census Bureau.
+
+### Sheet "T8": 62 rows x 12 columns (Excel rows 1..62, columns A..L)
+merged cells: A59:L59, A2:L2, A60:L60, A5:L5, A1:L1, A61:L61, A58:L58, A3:L3, A4:L4, A62:L62
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 8
+r2: A=QUICKLIME AND HYDRATED LIME, INCLUDING DEAD-BURNED DOLOMITE:WORLD PRODUCTION, BY COUNTRY O...
+r3: (blank)
+r4: A=(Thousand metric tons)
+r5: (blank)
+r6: A=Country or locality2 | C=2018 | E=2019 | G=2020 | I=2021 | K=2022
+r7: A=Angolae | C=830 | E=820 | G=800 | I=800 | K=800
+r8: A=Australia, salese | C=2000 | E=2000 | G=2000 | I=2000 | K=2000
+r9: A=Austria | C=905 | D=r | E=915 | F=r | G=863 | H=r | I=997 | J=r | K=950 | L=e
+r10: A=Belarus | C=476 | E=464 | G=484 | I=467 | J=r | K=470 | L=e
+r11: A=Belgium3 | C=1331 | E=1561 | G=1500 | H=e | I=1700 | J=r, e | K=1700 | L=e
+r12: A=Bosnia and Herzegovina | C=579 | E=655 | G=501 | I=574 | K=520 | L=e
+r13: A=Brazile | C=8300 | E=8100 | G=8000 | I=8400 | K=8300
+r14: A=Bulgaria, industrial | C=1545 | E=1457 | G=1278 | I=1521 | K=1416
+r15: A=Canada, shipments | C=1785 | E=1976 | F=r | G=1488 | H=r | I=1761 | J=r | K=1681
+r16: A=Chilee | C=930 | E=920 | G=930 | I=960 | K=920
+r17: A=Chinae | C=300000 | E=310000 | G=310000 | I=310000 | K=310000
+r18: A=Croatia | C=124 | E=154 | G=183 | I=205 | J=r | K=200 | L=e
+r19: A=Czechia | C=1038 | E=952 | G=921 | I=934 | K=930 | L=e
+r20: A=Egypte | C=800 | E=780 | G=810 | I=870 | K=860
+r21: A=Finlande | C=480 | E=460 | G=460 | I=490 | K=460
+r22: A=Francee | C=2600 | E=2600 | G=2600 | I=2600 | K=2500
+r23: A=Germany | C=7112 | E=6100 | G=5600 | I=5900 | J=r | K=5900 | L=e
+r24: A=Hungary | C=282 | E=280 | F=e | G=280 | H=e | I=194 | J=r | K=190 | L=e
+r25: A=Indiae | C=16000 | E=16000 | G=15000 | I=16000 | K=16000
+r26: A=Irane | C=3300 | E=3500 | G=3900 | I=3900 | K=4000
+r27: A=Irelande | C=300 | E=300 | G=300 | I=300 | K=300
+r28: A=Israel | C=614 | E=706 | G=675 | I=680 | K=680 | L=e
+r29: A=Italye, 3 | C=3600 | E=3500 | G=3400 | I=3600 | K=3500
+r30: A=Japan, quicklime | C=7575 | E=7321 | G=5821 | I=6653 | K=6235
+r31: A=Kazakhstan | C=886 | E=875 | G=831 | I=934 | J=r | K=930 | L=e
+r32: A=Korea, Republic ofe | C=5200 | E=5200 | G=5100 | I=5200 | K=5100
+r33: A=Libyae | C=220 | E=330 | G=300 | I=330 | K=350
+r34: A=Malaysia, sales | C=1447 | E=1628 | G=1478 | I=1500 | J=e | K=1500 | L=e
+r35: A=Perue | C=250 | E=250 | G=220 | I=250 | K=240
+r36: A=Poland | C=2684 | E=1777 | G=1677 | I=1832 | J=r | K=1800 | L=e
+r37: A=Romania | C=2249 | E=1991 | G=1275 | I=1428 | K=1104
+r38: A=Russia, industrial and construction | C=11305 | E=11577 | G=11364 | I=11000 | J=e | K=11000 | L=e
+r39: A=Serbia | C=390 | D=e | E=308 | G=166 | I=150 | J=r | K=150 | L=e
+r40: A=Slovakia | C=791 | E=747 | G=749 | I=849 | K=850 | L=e
+r41: A=Slovenia | C=1213 | E=1186 | G=1026 | I=1118 | K=1100
+r42: A=South Africa, burnt lime sales | C=1332 | E=1239 | G=1004 | I=1146 | J=r | K=1073
+r43: A=Spain, salese | C=1800 | E=1800 | G=1700 | I=1800 | K=1700
+r44: A=Swedene | C=640 | E=640 | G=640 | I=640 | K=640
+r45: A=Taiwan | C=279 | D=r | E=320 | F=r | G=314 | H=r | I=365 | J=r | K=368
+r46: A=Thailand, salese | C=810 | E=730 | G=740 | I=790 | K=780
+r47: A=Tunisia | C=149 | E=122 | G=115 | I=72 | K=60
+r48: A=Turkey, salese | C=4700 | E=4600 | G=4700 | I=4800 | K=4600
+r49: A=Ukraine | C=2298 | E=2245 | G=2341 | I=2622 | J=r | K=2600 | L=e
+r50: A=United Arab Emiratese | C=470 | E=470 | G=470 | I=480 | K=490
+r51: A=United Kingdome | C=1500 | E=1500 | G=1500 | I=1500 | K=1400
+r52: A=United States, including Puerto Rico | C=18000 | E=16900 | G=15800 | I=16800 | K=17000
+r53: A=Venezuelae | C=230 | E=190 | G=170 | I=170 | K=170
+r54: A=Vietname | C=700 | D=r | E=670 | F=r | G=540 | H=r | I=590 | J=r | K=530
+r55: A=Zambiae | C=320 | E=290 | G=320 | I=320 | K=320
+r56: A=Othere, 4 | C=2300 | E=2300 | F=r | G=2200 | H=r | I=2300 | J=r | K=2200
+r57: A=Total | C=420000 | E=430000 | G=420000 | I=430000 | K=430000
+r58: A=eEstimated.  rRevised.
+r59: A=1Table includes data available through October 12, 2023. All data are reported unless othe...
+r60: A=2In addition to the countries and (or) localities listed, Argentina, Chad, Iraq, Lebanon, ...
+r61: A=3Includes hydraulic lime.
+r62: A=4Includes Afghanistan, Albania, Algeria (hydraulic only), Armenia, Azerbaijan (constructio...

@@ -1,0 +1,368 @@
+FILE nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb.xlsx (Excel workbook) with 4 sheet(s): ["SB535 census tracts (2026)", "SB535 tribal areas (BIA)", "SB535 tribal areas (BAS)", "SB535 tribal areas (consults)"]
+
+### Sheet "SB535 census tracts (2026)": 2705 rows x 7 columns (Excel rows 1..2705, columns A..G)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Census Tract | B=CalEnviroScreen 5.0 Percentile | C=Pollution Burden Percentile | D=Total Population | E=California County | F=California Region | G=DAC category
+r2: A=6001400900 | B=56.61463523 | C=69.50362398 | D=2855 | E=Alameda | F=Bay Area | G=CES 4.0 Carry-Over DAC
+r3: A=6001401000 | B=55.81755784 | C=70.10762135 | D=6361 | E=Alameda | F=Bay Area | G=CES 4.0 Carry-Over DAC
+r4: A=6001401300 | B=47.47038636 | C=64.30924665 | D=4778 | E=Alameda | F=Bay Area | G=CES 4.0 Carry-Over DAC
+r5: A=6001401400 | B=87.22462083 | C=84.60355809 | D=4214 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r6: A=6001401500 | B=76.04339644 | C=80.8697562 | D=2739 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r7: A=6001401600 | B=70.35314956 | C=77.92664177 | D=2668 | E=Alameda | F=Bay Area | G=CES 4.0 Carry-Over DAC
+r8: A=6001401700 | B=62.55950404 | C=80.10103229 | D=3626 | E=Alameda | F=Bay Area | G=CES 4.0 Carry-Over DAC
+r9: A=6001401800 | B=65.79209565 | C=77.36657149 | D=1792 | E=Alameda | F=Bay Area | G=CES 4.0 Carry-Over DAC
+r10: A=6001402200 | B=67.6630134 | C=86.83285746 | D=2775 | E=Alameda | F=Bay Area | G=CES 4.0 Carry-Over DAC
+r11: A=6001402400 | B=86.8592937 | C=69.87700417 | D=2666 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r12: A=6001402500 | B=87.29104395 | C=82.40720404 | D=1943 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r13: A=6001402600 | B=81.51223292 | C=69.52558752 | D=1192 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r14: A=6001402801 | B=71.38270785 | C=55.65561168 | D=2891 | E=Alameda | F=Bay Area | G=CES 4.0 Carry-Over DAC
+r15: A=6001402802 | B=71.42698993 | C=53.59103888 | D=1602 | E=Alameda | F=Bay Area | G=CES 4.0 Carry-Over DAC
+r16: A=6001403000 | B=85.26513894 | C=67.90028553 | D=3387 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r17: A=6001403301 | B=80.07306543 | C=69.06435317 | D=1900 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r18: A=6001403302 | B=42.16760766 | C=71.65605096 | D=2819 | E=Alameda | F=Bay Area | G=CES 4.0 Carry-Over DAC
+r19: A=6001405402 | B=82.98461198 | C=62.89259829 | D=3212 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r20: A=6001405901 | B=84.46806155 | C=64.63869976 | D=4114 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r21: A=6001405902 | B=83.50492638 | C=58.92817922 | D=2969 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r22: A=6001406000 | B=87.6674416 | C=85.20755546 | D=5157 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r23: A=6001406100 | B=93.65659249 | C=87.56863606 | D=5810 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r24: A=6001406201 | B=83.56027898 | C=60.67428069 | D=5344 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r25: A=6001406202 | B=80.01771283 | C=68.1309027 | D=5257 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r26: A=6001407102 | B=79.24277649 | C=65.60509554 | D=3996 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r27: A=6001407200 | B=91.96280306 | C=84.07643312 | D=6672 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r28: A=6001407300 | B=95.09575999 | C=92.59828684 | D=2513 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r29: A=6001407400 | B=87.92206354 | C=78.67340215 | D=4311 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r30: A=6001407500 | B=73.76286948 | C=46.41994289 | D=3458 | E=Alameda | F=Bay Area | G=CES 4.0 Carry-Over DAC
+r31: A=6001407600 | B=76.80726226 | C=64.85833516 | D=6771 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r32: A=6001408800 | B=93.09199601 | C=79.37623545 | D=7461 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r33: A=6001408900 | B=90.61219971 | C=66.9119262 | D=3958 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r34: A=6001409000 | B=97.27665227 | C=94.37733363 | D=4204 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+r35: A=6001409100 | B=79.85165504 | C=78.66242038 | D=2455 | E=Alameda | F=Bay Area | G=CES 5.0 Top 25%
+... sampled rows:
+r611: A=6037139303 | B=70.87346397 | C=76.34526686 | D=4715 | E=Los Angeles | F=Southern California | G=CES 4.0 Carry-Over DAC
+r665: A=6037197300 | B=66.57810251 | C=86.9646387 | D=3792 | E=Los Angeles | F=Southern California | G=CES 4.0 Carry-Over DAC
+r700: A=6037204200 | B=92.95914978 | C=72.09532177 | D=3383 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r749: A=6037208902 | B=91.84102734 | C=87.60158137 | D=2373 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r751: A=6037208904 | B=91.0107384 | C=82.65978476 | D=3859 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r773: A=6037211310 | B=84.82231817 | C=72.83110037 | D=3672 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r878: A=6037229200 | B=94.02191963 | C=78.05842302 | D=4319 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r881: A=6037229420 | B=98.87080704 | C=90.39095102 | D=4796 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r948: A=6037239310 | B=97.04417137 | C=91.45618274 | D=3737 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r972: A=6037241001 | B=97.94088343 | C=95.66220075 | D=5690 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r1261: A=6037502100 | B=90.05867375 | C=95.08016692 | D=5996 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r1343: A=6037533603 | B=99.50182664 | C=97.73775533 | D=5897 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r1376: A=6037535200 | B=98.62725562 | C=96.66154184 | D=6155 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r1379: A=6037535501 | B=96.20281191 | C=95.13507577 | D=2964 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r1477: A=6037550901 | B=79.78523193 | C=79.24445421 | D=4446 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r1564: A=6037572500 | B=94.03299015 | C=84.64748517 | D=4011 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r1677: A=6037900602 | B=81.96612421 | C=69.77816824 | D=5367 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r1684: A=6037900806 | B=93.66766301 | C=77.65209752 | D=4171 | E=Los Angeles | F=Southern California | G=CES 5.0 Top 25%
+r1870: A=6059086404 | B=89.42765416 | C=98.03426312 | D=6508 | E=Orange | F=Southern California | G=CES 5.0 Top 25%
+r1966: A=6065031504 | B=86.82608214 | C=82.89040193 | D=4319 | E=Riverside | F=Southern California | G=CES 5.0 Top 25%
+r2071: A=6067004602 | B=90.7229049 | C=66.34087415 | D=5643 | E=Sacramento | F=Greater Sacramento | G=CES 5.0 Top 25%
+r2213: A=6071003609 | B=88.37595483 | C=76.48802987 | D=4293 | E=San Bernardino | F=Southern California | G=CES 5.0 Top 25%
+r2220: A=6071004001 | B=88.28739068 | C=82.92334724 | D=4448 | E=San Bernardino | F=Southern California | G=CES 5.0 Top 25%
+r2254: A=6071006301 | B=91.21000775 | C=78.82714694 | D=4732 | E=San Bernardino | F=Southern California | G=CES 5.0 Top 25%
+r2269: A=6071007112 | B=76.96224953 | C=68.73490007 | D=2977 | E=San Bernardino | F=Southern California | G=CES 5.0 Top 25%
+r2328: A=6073003303 | B=83.70419573 | C=68.22973863 | D=4406 | E=San Diego | F=San Diego/Imperial | G=CES 5.0 Top 25%
+r2349: A=6073005103 | B=94.79685597 | C=90.37996925 | D=2980 | E=San Diego | F=San Diego/Imperial | G=CES 5.0 Top 25%
+r2355: A=6073010103 | B=91.90745046 | C=88.6997584 | D=6497 | E=San Diego | F=San Diego/Imperial | G=CES 5.0 Top 25%
+r2466: A=6077003808 | B=73.29790767 | C=47.44124753 | D=4360 | E=San Joaquin | F=San Joaquin Valley | G=CES 4.0 Carry-Over DAC
+r2676: A=6107004301 | B=94.78578545 | C=77.10300901 | D=2722 | E=Tulare | F=San Joaquin Valley | G=CES 5.0 Top 25%
+... last rows:
+r2698: A=6113010103 | B=84.78910661 | C=65.95651219 | D=5388 | E=Yolo | F=Greater Sacramento | G=CES 5.0 Top 25%
+r2699: A=6113010104 | B=73.27576663 | C=67.54886888 | D=6192 | E=Yolo | F=Greater Sacramento | G=CES 4.0 Carry-Over DAC
+r2700: A=6113010105 | B=82.12111148 | C=62.1128926 | D=1759 | E=Yolo | F=Greater Sacramento | G=CES 5.0 Top 25%
+r2701: A=6113010203 | B=92.54954057 | C=94.33340655 | D=5188 | E=Yolo | F=Greater Sacramento | G=CES 5.0 Top 25%
+r2702: A=6113010204 | B=84.16915753 | C=82.23149572 | D=5691 | E=Yolo | F=Greater Sacramento | G=CES 5.0 Top 25%
+r2703: A=6115040100 | B=92.61596369 | C=95.23391171 | D=5226 | E=Yuba | F=Greater Sacramento | G=CES 5.0 Top 25%
+r2704: A=6115040302 | B=91.08823204 | C=73.79749616 | D=1994 | E=Yuba | F=Greater Sacramento | G=CES 5.0 Top 25%
+r2705: A=6115040400 | B=83.25030444 | C=60.12519218 | D=6802 | E=Yuba | F=Greater Sacramento | G=CES 5.0 Top 25%
+... column profiles (data rows below Excel row 1):
+  A [Census Tract]: {"non_empty": 2704, "numeric": 2704, "min": "6001400900", "max": "6115040400", "sum": "16353178793447", "distinct": 2704, "top_values": {"6001400900": 1, "6001401000": 1, "6001401300": 1, "6001401400": 1, "6001401500": 1, "6001401600": 1}}
+  B [CalEnviroScreen 5.0 Percentile]: {"non_empty": 2684, "numeric": 2684, "min": "6.84158087", "max": "100", "sum": "225698.4612", "distinct": 2684, "top_values": {"100": 1, "37.9275988": 1, "38.91287501": 1, "40.47381822": 1, "40.76165172": 1, "41.64729326": 1}}
+  C [Pollution Burden Percentile]: {"non_empty": 2704, "numeric": 2704, "min": "8.862288601", "max": "100", "sum": "210792.9277", "distinct": 2704, "top_values": {"10.07028333": 1, "100": 1, "16.41774654": 1, "22.36986602": 1, "22.78717329": 1, "23.21546233": 1}}
+  D [Total Population]: {"non_empty": 2704, "numeric": 2704, "min": "0", "max": "16455", "sum": "11562883", "distinct": 2122, "top_values": {"0": 11, "3363": 5, "3749": 5, "4517": 5, "2731": 4, "2785": 4}}
+  E [California County]: {"non_empty": 2704, "distinct": 36, "top_values": {"Los Angeles": 1302, "San Bernardino": 188, "Orange": 146, "Fresno": 137, "Kern": 122, "Riverside": 100}}
+  F [California Region]: {"non_empty": 2704, "distinct": 8, "value_counts": {"Southern California": 1752, "San Joaquin Valley": 552, "Bay Area": 162, "San Diego/Imperial": 115, "Greater Sacramento": 89, "Central Coast": 23, "Northern Sacramento Valley": 9, "Northern California": 2}}
+  G [DAC category]: {"non_empty": 2704, "distinct": 3, "value_counts": {"CES 5.0 Top 25%": 2259, "CES 4.0 Carry-Over DAC": 436, "CES 5.0 High Pollution/Low Population": 9}}
+
+### Sheet "SB535 tribal areas (BIA)": 115 rows x 3 columns (Excel rows 1..115, columns A..C)
+(whole sheet shown; Excel row numbers)
+r1: A=Name | B=RES_TYPE | C=Tribe
+r2: A=Agua Caliente | B=Reservation | C=Agua Caliente Band of Cahuilla Indians
+r3: A=Alturas | B=Rancheria | C=Alturas Indian Rancheria
+r4: A=Auburn | B=Rancheria | C=United Auburn Indian Community of the Auburn Rancheria
+r5: A=Augustine | B=Reservation | C=Augustine Band of Cahuilla Indians
+r6: A=Barona | B=Reservation | C=Barona Group of Capitan Grande Band of Mission Indians
+r7: A=Benton Paiute | B=Reservation | C=Utu Utu Gwaitu Paiute Tribe of the Benton Paiute Reservation
+r8: A=Berry Creek | B=Rancheria | C=Berry Creek Rancheria of Maidu Indians
+r9: A=Big Bend | B=Rancheria | C=Pit River Tribe
+r10: A=Big Lagoon | B=Rancheria | C=Big Lagoon Rancheria
+r11: A=Big Pine | B=Reservation | C=Big Pine Paiute Tribe of the Owens Valley
+r12: A=Big Sandy | B=Rancheria | C=Big Sandy Rancheria of Western Mono Indians
+r13: A=Big Valley | B=Rancheria | C=Big Valley Band of Pomo Indians
+r14: A=Bishop | B=Reservation | C=Bishop Paiute Tribe
+r15: A=Blue Lake | B=Rancheria | C=Blue Lake Rancheria
+r16: A=Bridgeport | B=Colony | C=Bridgeport Indian Colony
+r17: A=Buena Vista | B=Rancheria | C=Buena Vista Rancheria of Me-Wuk Indians
+r18: A=Cabazon | B=Reservation | C=Cabazon Band of Mission Indians
+r19: A=Cahuilla | B=Reservation | C=Cahuilla Band of Indians
+r20: A=Campo | B=Reservation | C=Campo Band of Diegueno Mission Indians
+r21: A=Capitan Grande | B=Reservation | C=Capitan Grande Band of Diegueno Mission Indians
+r22: A=Cedarville | B=Rancheria | C=Cedarville Rancheria
+r23: A=Chemehuevi | B=Reservation | C=Chemehuevi Indian Tribe
+r24: A=Chicken Ranch | B=Rancheria | C=Chicken Ranch Rancheria of Me-Wuk Indians
+r25: A=Chico | B=Rancheria | C=Mechoopda Tribe of Maidu Indians
+r26: A=Cloverdale | B=Rancheria | C=Cloverdale Rancheria of Pomo Indians
+r27: A=Cold Springs | B=Rancheria | C=Cold Springs Rancheria of Mono Indians
+r28: A=Colorado River | B=Reservation | C=Colorado River Indian Tribes
+r29: A=Colusa | B=Rancheria | C=Cachil DeHe Band of Wintun Indians of the Colusa Indian Community
+r30: A=Cortina | B=Rancheria | C=Kletsel Dehe Band of Wintun Indians
+r31: A=Coyote Valley | B=Rancheria | C=Coyote Valley Band of Pomo Indians
+r32: A=Cuyapaipe | B=Reservation | C=Ewiiaapaayp Band of Kumeyaay Indians
+r33: A=Dry Creek | B=Rancheria | C=Dry Creek Rancheria Band of Pomo Indians
+r34: A=Elk Valley | B=Rancheria | C=Elk Valley Rancheria
+r35: A=Enterprise | B=Rancheria | C=Enterprise Rancheria of Maidu Indians
+r36: A=Fort Bidwell | B=Reservation | C=Fort Bidwell Indian Community
+r37: A=Fort Independence | B=Reservation | C=Fort Independence Indian Community of Paiute Indians
+r38: A=Fort Mojave | B=Reservation | C=Fort Mojave Indian Tribe
+r39: A=Fort Yuma | B=Reservation | C=Fort Yuma Quechan Tribe
+r40: A=Graton | B=Rancheria | C=Federated Indians of Graton Rancheria
+r41: A=Greenville | B=Rancheria | C=Greenville Rancheria
+r42: A=Grindstone | B=Rancheria | C=Grindstone Indian Rancheria of Wintun-Wailaki Indians
+r43: A=Guidiville | B=Rancheria | C=Guidiville Rancheria
+r44: A=Hoopa Valley | B=Reservation | C=Hoopa Valley Tribe
+r45: A=Hopland | B=Rancheria | C=Hopland Band of Pomo Indians
+r46: A=Inaja & Cosmit | B=Reservation | C=Inaja Band of Diegueno Mission Indians
+r47: A=IoneRancheria | B=Rancheria
+r48: A=Jackson | B=Rancheria | C=Jackson Rancheria of Me-Wuk Indians
+r49: A=Jamul | B=Village | C=Jamul Indian Village
+r50: A=Karuk | B=Reservation | C=Karuk Tribe
+r51: A=La Jolla | B=Reservation | C=La Jolla Band of Luiseno Indians
+r52: A=La Posta | B=Reservation | C=La Posta Band of Diegueno Mission Indians
+r53: A=Laytonville | B=Rancheria | C=Cahto Tribe of the Laytonville Rancheria
+r54: A=Likely | B=Rancheria | C=Pit River Tribe
+r55: A=Lone Pine | B=Reservation | C=Lone Pine Paiute-Shoshone Tribe
+r56: A=Lookout | B=Rancheria | C=Pit River Tribe
+r57: A=Los Coyotes | B=Reservation | C=Los Coyotes Band of Cahuilla and Cupeno Indians
+r58: A=Lytton | B=Rancheria | C=Lytton Rancheria
+r59: A=Manchester Rancheria | B=Reservation | C=Manchester Band of Pomo Indians
+r60: A=Manzanita | B=Reservation | C=Manzanita Band of Diegueno Mission Indians
+r61: A=Mesa Grande | B=Reservation | C=Mesa Grande Band of Diegueno Mission Indians
+r62: A=Middletown | B=Rancheria | C=Middletown Rancheria of Pomo Indians
+r63: A=Montgomery Creek | B=Rancheria | C=Pit River Tribe
+r64: A=Mooretown | B=Rancheria | C=Mooretown Rancheria of Maidu Indians
+r65: A=Morongo | B=Reservation | C=Morongo Band of Mission Indians
+r66: A=North Fork | B=Rancheria | C=Northfork Rancheria of Mono Indians
+r67: A=Pala | B=Reservation | C=Pala Band of Luiseno Mission Indians
+r68: A=Paskenta | B=Rancheria | C=Paskenta Band of Nomlaki Indians
+r69: A=Pauma-Yuima | B=Reservation | C=Pauma Band of Luiseno Mission Indians of the Pauma & Yuima Reserv
+r70: A=Pechanga | B=Reservation | C=Pechanga Band of Luiseno Mission Indians
+r71: A=Picayune | B=Rancheria | C=Picayune Rancheria of Chukchansi Indians
+r72: A=Pinoleville | B=Rancheria | C=Pinoleville Pomo Nation
+r73: A=Potter Valley | B=Rancheria | C=Potter Valley Tribe
+r74: A=Quartz Valley | B=Reservation | C=Quartz Valley Indian Community
+r75: A=Ramona | B=Reservation | C=Ramona Band of Cahuilla
+r76: A=Redding | B=Rancheria | C=Redding Rancheria
+r77: A=Redwood Valley | B=Rancheria | C=Redwood Valley or Little River Band of Pomo Indian
+r78: A=Resighini | B=Rancheria | C=Resighini Rancheria
+r79: A=Rincon | B=Reservation | C=Rincon Band of Luiseno Mission Indians
+r80: A=Roaring Creek | B=Rancheria | C=Pit River Tribe
+r81: A=Robinson | B=Rancheria | C=Robinson Rancheria Band of Pomo Indians
+r82: A=Rohnerville | B=Rancheria | C=Bear River Band of the Rohnerville Rancheria
+r83: A=Round Valley | B=Reservation | C=Round Valley Indian Tribes
+r84: A=Rumsey | B=Rancheria | C=Yocha Dehe Wintun Nation
+r85: A=San Manuel | B=Reservation | C=San Manual Band of Mission Indians
+r86: A=San Pasqual | B=Reservation | C=San Pasqual Band of Diegueno Mission Indians
+r87: A=Santa Rosa | B=Rancheria | C=Santa Rosa Indian Community of the Santa Rosa Rancheria
+r88: A=Santa Rosa | B=Reservation | C=Santa Rosa Band of Cahuilla Indians
+r89: A=Santa Ynez | B=Reservation | C=Santa Ynez Band of Chumash Mission Indians
+r90: A=Santa Ysabel | B=Reservation | C=Iipay Nation of Santa Ysabel
+r91: A=Scotts Valley | B=Rancheria | C=Scotts Valley Band of Pomo Indians
+r92: A=Sheep Ranch | B=Rancheria | C=California Valley Miwok Tribe
+r93: A=Sherwood Valley | B=Rancheria | C=Sherwood Valley Rancheria of Pomo Indians
+r94: A=Shingle Springs | B=Rancheria | C=Shingle Springs Band of Miwok Indians
+r95: A=Smith River | B=Rancheria | C=Smith River Rancheria
+r96: A=Soboba | B=Reservation | C=Soboba Band of Luiseno Indians
+r97: A=Stewarts Point | B=Rancheria | C=Kashia Band of Pomo Indians of the Stewarts Point Rancheria
+r98: A=Sulphur Bank | B=Rancheria | C=Elem Indian Colony of Pomo Indians of the Sulphur Bank Rancheria
+r99: A=Susanville | B=Rancheria | C=Susanville Indian Rancheria
+r100: A=Sycuan | B=Reservation | C=Sycuan Band of the Kumeyaay Nation
+r101: A=Table Bluff | B=Reservation | C=Wiyot Tribe
+r102: A=Table Mountain | B=Rancheria | C=Table Mountain Rancheria
+r103: A=Tejon Indian Tribe | B=Reservation
+r104: A=Timbisha Shoshone | B=Reservation | C=Death Valley Timbi-Sha Shoshone Tribe
+r105: A=Torres-Martinez | B=Reservation | C=Torres Martinez Desert Cahuilla Indians
+r106: A=Trinidad | B=Rancheria | C=Cher-Ae Heights Indian Community of the Trinidad Rancheria
+r107: A=Tule River | B=Reservation | C=Tule River Indian Tribe
+r108: A=Tuolumne | B=Rancheria | C=Tuolumne Band of Me-Wuk Indians
+r109: A=Twenty-Nine Palms | B=Reservation | C=Twenty-Nine Palms Band of Mission Indians
+r110: A=Upper Lake | B=Rancheria | C=Habematolel Pomo of Upper Lake
+r111: A=Viejas | B=Reservation | C=Viejas (Baron Long) Group of Capitan Grande Band of Mission India
+r112: A=Washoe - Woodfords | B=Community | C=Washoe Tribe of Nevada & California
+r113: A=Wilton | B=Rancheria | C=Wilton Rancheria
+r114: A=XL Ranch | B=Reservation | C=Pit River Tribe
+r115: A=Yurok | B=Reservation | C=Yurok Tribe
+
+### Sheet "SB535 tribal areas (BAS)": 151 rows x 2 columns (Excel rows 1..151, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=GeoID | B=Name
+r2: A=0020R | B=Agua Caliente Indian Reservation
+r3: A=0020T | B=Agua Caliente Indian Reservation
+r4: A=0095R | B=Alturas Indian Rancheria
+r5: A=0120R | B=Auburn Rancheria
+r6: A=0120T | B=Auburn Rancheria
+r7: A=0125R | B=Augustine Reservation
+r8: A=0155R | B=Barona Reservation
+r9: A=0155T | B=Barona Reservation
+r10: A=0185R | B=Benton Paiute Reservation
+r11: A=0185T | B=Benton Paiute Reservation
+r12: A=0200R | B=Berry Creek Rancheria
+r13: A=0200T | B=Berry Creek Rancheria
+r14: A=0215R | B=Big Bend Rancheria
+r15: A=0240R | B=Big Lagoon Rancheria
+r16: A=0250R | B=Big Pine Reservation
+r17: A=0250T | B=Big Pine Reservation
+r18: A=0265R | B=Big Sandy Rancheria
+r19: A=0265T | B=Big Sandy Rancheria
+r20: A=0275R | B=Big Valley Rancheria
+r21: A=0290R | B=Bishop Reservation
+r22: A=0325R | B=Blue Lake Rancheria
+r23: A=0325T | B=Blue Lake Rancheria
+r24: A=0350R | B=Bridgeport Reservation
+r25: A=0350T | B=Bridgeport Reservation
+r26: A=0415R | B=Cabazon Reservation
+r27: A=0435R | B=Cahuilla Reservation
+r28: A=0450R | B=Campo Indian Reservation
+r29: A=0495R | B=Capitan Grande Reservation
+r30: A=0555R | B=Cedarville Rancheria
+r31: A=0555T | B=Cedarville Rancheria
+r32: A=0585R | B=Chemehuevi Reservation
+r33: A=0620R | B=Chicken Ranch Rancheria
+r34: A=0620T | B=Chicken Ranch Rancheria
+r35: A=0720R | B=Cold Springs Rancheria
+r36: A=0735R | B=Colorado River Indian Reservation
+r37: A=0750R | B=Colusa Rancheria
+r38: A=0780R | B=Cortina Indian Rancheria
+r39: A=0825R | B=Coyote Valley Reservation
+r40: A=0955R | B=Dry Creek Rancheria
+r41: A=0955T | B=Dry Creek Rancheria
+r42: A=1010R | B=Elk Valley Rancheria
+r43: A=1010T | B=Elk Valley Rancheria
+r44: A=1055R | B=Enterprise Rancheria
+r45: A=1055T | B=Enterprise Rancheria
+r46: A=1065R | B=Ewiiaapaayp Reservation
+r47: A=1170R | B=Fort Bidwell Reservation
+r48: A=1170T | B=Fort Bidwell Reservation
+r49: A=1195R | B=Fort Independence Reservation
+r50: A=1235R | B=Fort Mojave Reservation
+r51: A=1235T | B=Fort Mojave Reservation
+r52: A=1280R | B=Fort Yuma Indian Reservation
+r53: A=1380R | B=Greenville Rancheria
+r54: A=1395R | B=Grindstone Indian Rancheria
+r55: A=1400R | B=Guidiville Rancheria
+r56: A=1400T | B=Guidiville Rancheria
+r57: A=1490R | B=Hoopa Valley Reservation
+r58: A=1515R | B=Hopland Rancheria
+r59: A=1560R | B=Inaja and Cosmit Reservation
+r60: A=1640R | B=Jackson Rancheria
+r61: A=1670R | B=Jamul Indian Village
+r62: A=1750R | B=Karuk Reservation
+r63: A=1750T | B=Karuk Reservation
+r64: A=1850R | B=La Jolla Reservation
+r65: A=1850T | B=La Jolla Reservation
+r66: A=1895R | B=La Posta Indian Reservation
+r67: A=1925R | B=Laytonville Rancheria
+r68: A=1955R | B=Likely Rancheria
+r69: A=1970R | B=Lone Pine Reservation
+r70: A=1980R | B=Lookout Rancheria
+r71: A=1995R | B=Los Coyotes Reservation
+r72: A=2075R | B=Lytton Rancheria
+r73: A=2100R | B=Manchester-Point Arena Rancheria
+r74: A=2115R | B=Manzanita Reservation
+r75: A=2115T | B=Manzanita Reservation
+r76: A=2190R | B=Mesa Grande Reservation
+r77: A=2255R | B=Middletown Rancheria
+r78: A=2330R | B=Montgomery Creek Rancheria
+r79: A=2340R | B=Mooretown Rancheria
+r80: A=2340T | B=Mooretown Rancheria
+r81: A=2360R | B=Morongo Reservation
+r82: A=2360T | B=Morongo Reservation
+r83: A=2495R | B=North Fork Rancheria
+r84: A=2495T | B=North Fork Rancheria
+r85: A=2635R | B=Pala Reservation
+r86: A=2685R | B=Paskenta Rancheria
+r87: A=2715R | B=Pauma and Yuima Reservation
+r88: A=2745R | B=Pechanga Reservation
+r89: A=2745T | B=Pechanga Reservation
+r90: A=2775R | B=Picayune Rancheria
+r91: A=2775T | B=Picayune Rancheria
+r92: A=2820R | B=Pinoleville Rancheria
+r93: A=2835T | B=Pit River Trust Land
+r94: A=3020R | B=Quartz Valley Reservation
+r95: A=3020T | B=Quartz Valley Reservation
+r96: A=3070R | B=Ramona Village
+r97: A=3095R | B=Redding Rancheria
+r98: A=3115R | B=Redwood Valley Rancheria
+r99: A=3145R | B=Resighini Rancheria
+r100: A=3165R | B=Rincon Reservation
+r101: A=3165T | B=Rincon Reservation
+r102: A=3185R | B=Roaring Creek Rancheria
+r103: A=3195R | B=Robinson Rancheria
+r104: A=3195T | B=Robinson Rancheria
+r105: A=3220T | B=Rohnerville (Rancheria) Trust Land
+r106: A=3250R | B=Round Valley Reservation
+r107: A=3250T | B=Round Valley Reservation
+r108: A=3265R | B=Rumsey Indian Rancheria
+r109: A=3445R | B=San Manuel Reservation
+r110: A=3460R | B=San Pasqual Reservation
+r111: A=3460T | B=San Pasqual Reservation
+r112: A=3520R | B=Santa Rosa Rancheria
+r113: A=3525R | B=Santa Rosa Reservation
+r114: A=3540R | B=Santa Ynez Reservation
+r115: A=3550R | B=Santa Ysabel Reservation
+r116: A=3735R | B=Sherwood Valley Rancheria
+r117: A=3735T | B=Sherwood Valley Rancheria
+r118: A=3750R | B=Shingle Springs Rancheria
+r119: A=3750T | B=Shingle Springs Rancheria
+r120: A=3855R | B=Smith River Rancheria
+r121: A=3855T | B=Smith River Rancheria
+r122: A=3870R | B=Soboba Reservation
+r123: A=3870T | B=Soboba Reservation
+r124: A=3985R | B=Stewarts Point Rancheria
+r125: A=3985T | B=Stewarts Point Rancheria
+r126: A=4030R | B=Sulphur Bank Rancheria
+r127: A=4060R | B=Susanville Indian Rancheria
+r128: A=4060T | B=Susanville Indian Rancheria
+r129: A=4090R | B=Sycuan Reservation
+r130: A=4090T | B=Sycuan Reservation
+r131: A=4095R | B=Table Bluff Reservation
+r132: A=4110R | B=Table Mountain Rancheria
+r133: A=4110T | B=Table Mountain Rancheria
+r134: A=4180R | B=Timbi-Sha Shoshone Reservation
+r135: A=4180T | B=Timbi-Sha Shoshone Reservation
+r136: A=4255R | B=Torres-Martinez Reservation
+r137: A=4255T | B=Torres-Martinez Reservation
+r138: A=4275R | B=Trinidad Rancheria
+r139: A=4275T | B=Trinidad Rancheria
+r140: A=4300R | B=Tule River Reservation
+r141: A=4300T | B=Tule River Reservation
+r142: A=4330R | B=Tuolumne Rancheria
+r143: A=4375R | B=Twenty-Nine Palms Reservation
+r144: A=4375T | B=Twenty-Nine Palms Reservation
+r145: A=4430R | B=Upper Lake Rancheria
+r146: A=4500R | B=Viejas Reservation
+r147: A=4500T | B=Viejas Reservation
+r148: A=4560T | B=Washoe Ranches Trust Land
+r149: A=4665R | B=Woodfords Community
+r150: A=4680R | B=XL Ranch Rancheria
+r151: A=4760R | B=Yurok Reservation
+
+### Sheet "SB535 tribal areas (consults)": 6 rows x 2 columns (Excel rows 1..6, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Name | B=YearUpdate
+r2: A=Scotts Valley | B=2023
+r3: A=Bear River Band of Rohnerville Rancheria | B=2023
+r4: A=Santa Ynez Chumash | B=2024
+r5: A=Kashia Band of Pomo Indians of the Stewarts Point Rancheria | B=2024
+r6: A=Potter Valley Tribe | B=2024

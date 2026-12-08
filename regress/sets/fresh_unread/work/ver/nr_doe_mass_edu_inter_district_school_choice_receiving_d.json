@@ -1,0 +1,35 @@
+{
+ "id": "nr_doe_mass_edu_inter_district_school_choice_receiving_d",
+ "answers": [
+  {
+   "id": "nr_doe_mass_edu_inter_district_school_choice_receiving_d#1",
+   "answer": "13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_inter_district_school_choice_receiving_d.xlsx', sheet_name='status_post', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'LEA'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = data[data['District'].notna() & (data['LEA'] != 'Note:') & (data['LEA'] != 'End of Worksheet')]\n\nresult = int((data['Note'].astype(str).str.contains(r'\\*')).sum())"
+  },
+  {
+   "id": "nr_doe_mass_edu_inter_district_school_choice_receiving_d#2",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_inter_district_school_choice_receiving_d.xlsx', sheet_name='status_post', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'LEA'].index[0]\nheaders = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ndata = data[data['District'].notna() & ~data['LEA'].astype(str).str.contains('Note|End', case=False, na=False)]\n\nstatus_col = [c for c in data.columns if '2025-2026' in c and 'Status' in c][0]\nvoc = data[data['LEA'].astype(str).str.strip().str.startswith('08')]\nresult = int((voc[status_col].astype(str).str.strip().str.lower() == 'yes').sum())"
+  },
+  {
+   "id": "nr_doe_mass_edu_inter_district_school_choice_receiving_d#3",
+   "answer": "0",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_inter_district_school_choice_receiving_d.xlsx', sheet_name='status_post', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'LEA'].index[0]\nheaders = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ndata = data[data['District'].notna() & ~data['LEA'].astype(str).str.contains('Note|End', case=False, na=False)]\n\nstatus_col_26_27 = [c for c in data.columns if '2026-2027' in c and 'Status' in c][0]\nasterisk_districts = data[data['Note'].astype(str).str.contains(r'\\*')]\nparticipation_rate = (asterisk_districts[status_col_26_27].astype(str).str.strip().str.lower() == 'yes').mean()\nresult = float(participation_rate)"
+  },
+  {
+   "id": "nr_doe_mass_edu_inter_district_school_choice_receiving_d#4",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_inter_district_school_choice_receiving_d.xlsx', sheet_name='status_post', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'LEA'].index[0]\nheaders = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ndata = data[data['District'].notna() & ~data['LEA'].astype(str).str.contains('Note|End', case=False, na=False)]\n\nstatus_25_26 = [c for c in data.columns if '2025-2026' in c and 'Status' in c][0]\nstatus_26_27 = [c for c in data.columns if '2026-2027' in c and 'Status' in c][0]\n\nstopped = data[(data[status_25_26].astype(str).str.strip().str.lower() == 'yes') & (data[status_26_27].astype(str).str.strip().str.lower() == 'no')]\nresult = int(len(stopped))"
+  },
+  {
+   "id": "nr_doe_mass_edu_inter_district_school_choice_receiving_d#5",
+   "answer": "[\"Middleborough\", \"Hoosac Valley\", \"Bridgewater Raynham\", \"Pentucket\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_inter_district_school_choice_receiving_d.xlsx', sheet_name='status_post', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'LEA'].index[0]\nheaders = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ndata = data[data['District'].notna() & ~data['LEA'].astype(str).str.contains('Note|End', case=False, na=False)]\n\nstatus_25_26 = [c for c in data.columns if '2025-2026' in c and 'Status' in c][0]\nstatus_26_27 = [c for c in data.columns if '2026-2027' in c and 'Status' in c][0]\n\nstopped = data[(data[status_25_26].astype(str).str.strip().str.lower() == 'yes') & (data[status_26_27].astype(str).str.strip().str.lower() == 'no')]\nresult = stopped['District'].astype(str).str.strip().tolist()"
+  },
+  {
+   "id": "nr_doe_mass_edu_inter_district_school_choice_receiving_d#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_inter_district_school_choice_receiving_d.xlsx', sheet_name='status_post', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'LEA'].index[0]\nheaders = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ndata = data[data['District'].notna() & ~data['LEA'].astype(str).str.contains('Note|End', case=False, na=False)]\n\nstatus_col = [c for c in data.columns if '2025-2026' in c and 'Status' in c][0]\nboston_status = data[data['District'].astype(str).str.strip().str.lower() == 'boston'][status_col].values[0]\nresult = 'yes' if str(boston_status).strip().lower() == 'yes' else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "id": "nr_data_nj_gov_yourmoney_combined_expenditures",
+ "file": "nr_data_nj_gov_yourmoney_combined_expenditures.csv",
+ "questions": [
+  {
+   "question": "fy 2027 catastrophic illness in children commission total spending",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1221896.65",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_combined_expenditures.csv')\nfiltered = df[(df['BUDGET_FISCAL_YEAR'] == 2027) & (df['AGENCY_AUTHORITY_NAME'] == 'CATASTROPHIC ILLNESS IN CHILDREN COMMISSION')]\nresult = round(float(filtered['YTD_AMT'].sum()), 2)",
+   "qid": "nr_data_nj_gov_yourmoney_combined_expenditures#1",
+   "pass1": true,
+   "result": 1221896.65,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average expenditure per category for the Casino Control Commission in fiscal year 2027, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "245149.65",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_combined_expenditures.csv')\nfiltered = df[(df['BUDGET_FISCAL_YEAR'] == 2027) & (df['AGENCY_AUTHORITY_NAME'] == 'CASINO CONTROL COMMISSION')]\nresult = round(float(filtered['YTD_AMT'].mean()), 2)",
+   "qid": "nr_data_nj_gov_yourmoney_combined_expenditures#2",
+   "pass1": true,
+   "result": 245149.65,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "agriculture categories with spending over 1 million in fy 2027",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_combined_expenditures.csv')\nfiltered = df[(df['BUDGET_FISCAL_YEAR'] == 2027) & (df['AGENCY_AUTHORITY_NAME'] == 'AGRICULTURE') & (df['YTD_AMT'] > 1000000)]\nresult = int(len(filtered))",
+   "qid": "nr_data_nj_gov_yourmoney_combined_expenditures#3",
+   "pass1": true,
+   "result": 3,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total year-to-date spending across all categories for the Department of Banking and Insurance in fiscal year 2027?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "17143831.08",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_combined_expenditures.csv')\nfiltered = df[(df['BUDGET_FISCAL_YEAR'] == 2027) & (df['AGENCY_AUTHORITY_NAME'] == 'BANKING AND INSURANCE')]\nresult = round(float(filtered['YTD_AMT'].sum()), 2)",
+   "qid": "nr_data_nj_gov_yourmoney_combined_expenditures#4",
+   "pass1": true,
+   "result": 17143831.08,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What were the top two expenditure categories by spending for the Department of Agriculture in fiscal year 2027?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"STATE AID/GRANTS/LOANS\", \"PERSONAL SERVICE EXPENSE\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_combined_expenditures.csv')\nfiltered = df[(df['BUDGET_FISCAL_YEAR'] == 2027) & (df['AGENCY_AUTHORITY_NAME'] == 'AGRICULTURE')]\ntop2 = filtered.sort_values(by='YTD_AMT', ascending=False).head(2)\nresult = top2['EXPENDITURE_CATEGORY_DESC'].tolist()",
+   "qid": "nr_data_nj_gov_yourmoney_combined_expenditures#5",
+   "pass1": true,
+   "result": [
+    "STATE AID/GRANTS/LOANS",
+    "PERSONAL SERVICE EXPENSE"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "which spent more on personal services in fy 2027, agriculture or banking and insurance?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "BANKING AND INSURANCE",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_combined_expenditures.csv')\nfiltered = df[(df['BUDGET_FISCAL_YEAR'] == 2027) & (df['EXPENDITURE_CATEGORY_DESC'] == 'PERSONAL SERVICE EXPENSE') & (df['AGENCY_AUTHORITY_NAME'].isin(['AGRICULTURE', 'BANKING AND INSURANCE']))]\nresult = filtered.sort_values(by='YTD_AMT', ascending=False).iloc[0]['AGENCY_AUTHORITY_NAME']",
+   "qid": "nr_data_nj_gov_yourmoney_combined_expenditures#6",
+   "pass1": true,
+   "result": "BANKING AND INSURANCE",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_2019_commercially_reasonable_payments_da",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_2019_commercially_reasonable_payments_da#1",
+   "answer": "3848.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2019_commercially_reasonable_payments_da.xlsx', sheet_name='Anesthesia Conversion Factors')\nrating_areas = df[df['Geographic Area Type'] == 'Rating Area']\nresult = float(rating_areas['Number of Claims'].mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2019_commercially_reasonable_payments_da#2",
+   "answer": "33666",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2019_commercially_reasonable_payments_da.xlsx', sheet_name='Anesthesia Conversion Factors')\nrating_areas = df[df['Geographic Area Type'] == 'Rating Area']\nresult = int(rating_areas[rating_areas['Number of Claims'] > 5000]['Number of Claims'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2019_commercially_reasonable_payments_da#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2019_commercially_reasonable_payments_da.xlsx', sheet_name='Anesthesia Conversion Factors')\nrating_areas = df[df['Geographic Area Type'] == 'Rating Area']\nresult = int((rating_areas['Number of Claims'] > 2000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2019_commercially_reasonable_payments_da#4",
+   "answer": "1858308.39",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2019_commercially_reasonable_payments_da.xlsx', sheet_name='Anesthesia Conversion Factors')\nrating_areas = df[df['Geographic Area Type'] == 'Rating Area']\nfiltered = rating_areas[rating_areas['Number of Claims'] < 1000]\nresult = float(filtered['Total Allowed Amount'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2019_commercially_reasonable_payments_da#5",
+   "answer": "Central",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2019_commercially_reasonable_payments_da.xlsx', sheet_name='Anesthesia Conversion Factors')\nhpr = df[(df['Geographic Area Type'] == 'Health Planning Region') & (df['Geographic Area'].isin(['Central', 'Eastern']))]\ncol = [c for c in df.columns if '2025' in c and 'Billed' in c][0]\nresult = str(hpr.loc[hpr[col].idxmax(), 'Geographic Area'])"
+  },
+  {
+   "id": "nr_data_virginia_gov_2019_commercially_reasonable_payments_da#6",
+   "answer": "[\"Northern\", \"Central\", \"Eastern\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2019_commercially_reasonable_payments_da.xlsx', sheet_name='Anesthesia Conversion Factors')\nhpr = df[df['Geographic Area Type'] == 'Health Planning Region']\ntop3 = hpr.sort_values(by='Number of Claims', ascending=False).head(3)\nresult = top3['Geographic Area'].tolist()"
+  }
+ ]
+}

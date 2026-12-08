@@ -1,0 +1,66 @@
+{
+ "id": "nr_eac_gov_2024_policy_survey_public_release_data_v",
+ "file": "nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx",
+ "questions": [
+  {
+   "question": "how many states and territories have a minimum pre-registration age of 16",
+   "sheet": "2024_Policy_Survey_for_Public_R",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "26",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nresult = int((pd.to_numeric(df['Q12OE'], errors='coerce') == 16).sum())",
+   "qid": "nr_eac_gov_2024_policy_survey_public_release_data_v#1"
+  },
+  {
+   "question": "total sum of minimum pre-registration ages across all states that allow pre-registration",
+   "sheet": "2024_Policy_Survey_for_Public_R",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "874.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nmask = df['Q12'].astype(str).str.startswith('1:')\nages = pd.to_numeric(df.loc[mask, 'Q12OE'], errors='coerce')\nresult = round(float(ages.sum()), 1)",
+   "qid": "nr_eac_gov_2024_policy_survey_public_release_data_v#2"
+  },
+  {
+   "question": "What is the average minimum age required to pre-register to vote across all states and territories that allow pre-registration, rounded to two decimal places?",
+   "sheet": "2024_Policy_Survey_for_Public_R",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "16.51",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nmask = df['Q12'].astype(str).str.startswith('1:')\nages = pd.to_numeric(df.loc[mask, 'Q12OE'], errors='coerce')\nresult = round(float(ages.mean()), 2)",
+   "qid": "nr_eac_gov_2024_policy_survey_public_release_data_v#3"
+  },
+  {
+   "question": "Among jurisdictions that define the validity period of a Federal Post Card Application in calendar years, what is the total number of calendar years across all of them?",
+   "sheet": "2024_Policy_Survey_for_Public_R",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nyears = pd.to_numeric(df['Q39CalendarYears'], errors='coerce').dropna()\nresult = int(years.sum())",
+   "qid": "nr_eac_gov_2024_policy_survey_public_release_data_v#4"
+  },
+  {
+   "question": "which states do not allow pre-registration to vote",
+   "sheet": "2024_Policy_Survey_for_Public_R",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"NEBRASKA\", \"NORTH DAKOTA\", \"WEST VIRGINIA\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nmask = df['Q12'].astype(str).str.startswith('2:')\nresult = sorted(df.loc[mask, 'STATE_FULL'].tolist())",
+   "qid": "nr_eac_gov_2024_policy_survey_public_release_data_v#5"
+  },
+  {
+   "question": "Does Alaska require voters to provide an excuse when requesting an absentee ballot?",
+   "sheet": "2024_Policy_Survey_for_Public_R",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_policy_survey_public_release_data_v.xlsx', sheet_name='2024_Policy_Survey_for_Public_R')\nval = df.loc[df['STATE'] == 'AK', 'Q24'].values[0]\nresult = \"yes\" if str(val).startswith('1:') else \"no\"",
+   "qid": "nr_eac_gov_2024_policy_survey_public_release_data_v#6"
+  }
+ ]
+}

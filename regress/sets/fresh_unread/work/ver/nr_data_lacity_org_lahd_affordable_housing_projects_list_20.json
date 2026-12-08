@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20",
+ "answers": [
+  {
+   "id": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#1",
+   "answer": "107",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nresult = int((df['SITE  COUNCIL DISTRICT'] == 1).sum())"
+  },
+  {
+   "id": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#2",
+   "answer": "13070",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nresult = int(df[df['SUPPORTIVE HOUSING'].str.strip().str.lower() == 'yes']['SH UNITS PER SITE'].sum())"
+  },
+  {
+   "id": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#3",
+   "answer": "46.02",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nsh_devs = df[df['SUPPORTIVE HOUSING'].str.strip().str.lower() == 'yes']\nresult = round(float(sh_devs['SH UNITS PER SITE'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#4",
+   "answer": "195.81",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nresult = round(float(df['JOBS'].dropna().mean()), 2)"
+  },
+  {
+   "id": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#5",
+   "answer": "2008",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nyears = df['IN-SERVICE DATE'].dropna().astype(str)\nyears = years[years.str.match(r'^\\d{4}$')]\nresult = str(years.value_counts().index[0])"
+  },
+  {
+   "id": "nr_data_lacity_org_lahd_affordable_housing_projects_list_20#6",
+   "answer": "[\"NEW CONSTRUCTION\", \"REHAB\", \"ACQUISITION + REHAB\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_lahd_affordable_housing_projects_list_20.csv')\nresult = df['CONSTRUCTION TYPE'].dropna().value_counts().head(3).index.tolist()"
+  }
+ ]
+}

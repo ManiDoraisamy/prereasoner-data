@@ -1,0 +1,654 @@
+{
+ "file": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx",
+ "sheets": [
+  {
+   "name": "Table of Content",
+   "rows": 137,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "TABLE 1",
+   "rows": 170,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "TABLE 2",
+   "rows": 95,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "TABLE 3",
+   "rows": 67,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "TABLE 4",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "TABLE 5",
+   "rows": 97,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Tables 6 & 7",
+   "rows": 37,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 8 & 9",
+   "rows": 37,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "TABLE 10",
+   "rows": 69,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "TABLE 11",
+   "rows": 46,
+   "cols": 27,
+   "shown_whole": true
+  },
+  {
+   "name": "TABLE 12",
+   "rows": 47,
+   "cols": 27,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 13",
+   "rows": 46,
+   "cols": 27,
+   "shown_whole": true
+  },
+  {
+   "name": "TABLE 14",
+   "rows": 47,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 15",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 16",
+   "rows": 20,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 17",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 18",
+   "rows": 50,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 19",
+   "rows": 63,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 20",
+   "rows": 64,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 21",
+   "rows": 67,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 22",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 23",
+   "rows": 74,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 24",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 25",
+   "rows": 73,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 26",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 27",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 28",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": " TABLE 29",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 30",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 31",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 32",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 33",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 34",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 35",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 36",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 37",
+   "rows": 109,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 38",
+   "rows": 28,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 39",
+   "rows": 73,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 40",
+   "rows": 73,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 41",
+   "rows": 73,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 42",
+   "rows": 73,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 43",
+   "rows": 74,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 44",
+   "rows": 59,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 45",
+   "rows": 59,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 46",
+   "rows": 59,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 47",
+   "rows": 59,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 48",
+   "rows": 60,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 49",
+   "rows": 72,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 50",
+   "rows": 72,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 51",
+   "rows": 152,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 52",
+   "rows": 35,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 53",
+   "rows": 53,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 54",
+   "rows": 54,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 55",
+   "rows": 53,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 56",
+   "rows": 73,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 57",
+   "rows": 74,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 58",
+   "rows": 96,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 59",
+   "rows": 96,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 60",
+   "rows": 96,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 61",
+   "rows": 96,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 62",
+   "rows": 96,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 63",
+   "rows": 96,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 64",
+   "rows": 96,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 65",
+   "rows": 96,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 66",
+   "rows": 96,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 67",
+   "rows": 33,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 68",
+   "rows": 33,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 69",
+   "rows": 34,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 70",
+   "rows": 33,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 71",
+   "rows": 32,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 72",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 73",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 74",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 75",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 76",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 77",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 78",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 79",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 80",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 81",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 82",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 83",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 84",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 85",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 86",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 87",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 88",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 89",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 90",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 91",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 92",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 93",
+   "rows": 34,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 94",
+   "rows": 33,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 95",
+   "rows": 20,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 96",
+   "rows": 18,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 97",
+   "rows": 16,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 98",
+   "rows": 51,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 99",
+   "rows": 35,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 100 & 101",
+   "rows": 48,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 102",
+   "rows": 36,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 103 & 104",
+   "rows": 48,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 105",
+   "rows": 36,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 106 - 110",
+   "rows": 94,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 111",
+   "rows": 69,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 112",
+   "rows": 69,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 113",
+   "rows": 51,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "TABLE 114",
+   "rows": 68,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "ESRI_MAPINFO_SHEET",
+   "rows": 0,
+   "cols": 0,
+   "shown_whole": null
+  }
+ ],
+ "chars": 187861
+}

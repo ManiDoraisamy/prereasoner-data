@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report",
+ "file": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx",
+ "questions": [
+  {
+   "question": "how many po lines have a status of Complete",
+   "sheet": "Allowable Direct PO Lines",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1812",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\nresult = int((df['PO Status'] == 'Complete').sum())",
+   "qid": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#1",
+   "pass1": true,
+   "result": 1812,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total spend on lines of exactly 25000 dollars",
+   "sheet": "Allowable Direct PO Lines",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6225000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\nresult = int(df[df['PO Line Amount'] == 25000]['PO Line Amount'].sum())",
+   "qid": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#2",
+   "pass1": true,
+   "result": 6225000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all allowable purchase order lines in the report, what is the average line number, rounded to two decimal places?",
+   "sheet": "Allowable Direct PO Lines",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4.86",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\nresult = round(float(df['Line Nbr'].mean()), 2)",
+   "qid": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#3",
+   "pass1": true,
+   "result": 4.86,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the combined dollar amount of all purchase order lines that have an amount of exactly $10,000?",
+   "sheet": "Allowable Direct PO Lines",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3040000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\nresult = int(df[df['PO Line Amount'] == 10000]['PO Line Amount'].sum())",
+   "qid": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#4",
+   "pass1": true,
+   "result": 3040000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 order origins by number of po lines",
+   "sheet": "Allowable Direct PO Lines",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"EXC\", \"CHG\", \"OSF\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\nresult = df['Origin'].value_counts().nlargest(3).index.tolist()",
+   "qid": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#5",
+   "pass1": true,
+   "result": [
+    "EXC",
+    "CHG",
+    "OSF"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between the CHG and OSF order origins, which one accounts for a larger number of purchase order lines?",
+   "sheet": "Allowable Direct PO Lines",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "CHG",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\ncounts = df[df['Origin'].isin(['CHG', 'OSF'])]['Origin'].value_counts()\nresult = str(counts.idxmax())",
+   "qid": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#6",
+   "pass1": true,
+   "result": "CHG",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

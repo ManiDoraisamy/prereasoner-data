@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_delaware_gov_statewide_central_contract_spend",
+ "answers": [
+  {
+   "id": "nr_data_delaware_gov_statewide_central_contract_spend#1",
+   "answer": "1095743.66",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = float(df[df['Long Contract Number'] == 'GSA17008-FAC_MGMT']['Total Spend'].sum())"
+  },
+  {
+   "id": "nr_data_delaware_gov_statewide_central_contract_spend#2",
+   "answer": "64455.51",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = round(float(df[df['Long Contract Number'] == 'GSA17008-FAC_MGMT']['Total Spend'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_delaware_gov_statewide_central_contract_spend#3",
+   "answer": "129",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = int((df['Agency'] == 'GSA').sum())"
+  },
+  {
+   "id": "nr_data_delaware_gov_statewide_central_contract_spend#4",
+   "answer": "397520.47",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = float(df[df['Long Contract Number'] == 'GSA13010-MOBILE_DVR']['Total Spend'].sum())"
+  },
+  {
+   "id": "nr_data_delaware_gov_statewide_central_contract_spend#5",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = str(df['Calendar Year'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_delaware_gov_statewide_central_contract_spend#6",
+   "answer": "[\"GSA\", \"GSS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_delaware_gov_statewide_central_contract_spend.csv')\nresult = sorted(df['Agency'].dropna().unique().tolist())"
+  }
+ ]
+}

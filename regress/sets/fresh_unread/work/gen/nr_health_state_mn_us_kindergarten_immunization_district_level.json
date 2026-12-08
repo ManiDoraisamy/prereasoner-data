@@ -1,0 +1,66 @@
+{
+ "id": "nr_health_state_mn_us_kindergarten_immunization_district_level",
+ "file": "nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx",
+ "questions": [
+  {
+   "question": "total kindergarten enrollment across reporting school districts",
+   "sheet": "K_District",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "63258",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx', sheet_name='K_District', header=None)\ndf.columns = df.iloc[1]\ndata = df.iloc[2:].copy()\ndata = data[data['School District ID'] != 'Statewide']\nenrollment = pd.to_numeric(data['Kindergarten Enrollment'], errors='coerce')\nresult = int(enrollment.sum())",
+   "qid": "nr_health_state_mn_us_kindergarten_immunization_district_level#1"
+  },
+  {
+   "question": "Across all Minnesota school districts with reported enrollment data, what was the average number of kindergarteners per district, rounded to one decimal place?",
+   "sheet": "K_District",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "149.9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx', sheet_name='K_District', header=None)\ndf.columns = df.iloc[1]\ndata = df.iloc[2:].copy()\ndata = data[data['School District ID'] != 'Statewide']\nenrollment = pd.to_numeric(data['Kindergarten Enrollment'], errors='coerce')\nresult = round(float(enrollment.mean()), 1)",
+   "qid": "nr_health_state_mn_us_kindergarten_immunization_district_level#2"
+  },
+  {
+   "question": "how many districts had kindergarten enrollment masked for fewer than 10 students",
+   "sheet": "K_District",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "27",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx', sheet_name='K_District', header=None)\ndf.columns = df.iloc[1]\ndata = df.iloc[2:].copy()\ndata = data[data['School District ID'] != 'Statewide']\nresult = int((data['Kindergarten Enrollment'] == 'Enrollment < 10').sum())",
+   "qid": "nr_health_state_mn_us_kindergarten_immunization_district_level#3"
+  },
+  {
+   "question": "Across the five required childhood immunizations (DTaP, Polio, MMR, Hepatitis B, and Varicella), what was the average number of school districts that recorded zero medical exemptions?",
+   "sheet": "K_District",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "380",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx', sheet_name='K_District', header=None)\ndf.columns = df.iloc[1]\ndata = df.iloc[2:].copy()\ndata = data[data['School District ID'] != 'Statewide']\n\nmed_cols = ['DTaP % medical', 'Polio % medical', 'MMR % medical', 'Hep B % medical', 'Varicella % medical']\ncounts = [(pd.to_numeric(data[col], errors='coerce') == 0).sum() for col in med_cols]\nresult = int(sum(counts) / len(counts))",
+   "qid": "nr_health_state_mn_us_kindergarten_immunization_district_level#4"
+  },
+  {
+   "question": "Did Minnesota's overall kindergarten vaccination rate for Hepatitis B exceed 90% in the 2025-26 school year?",
+   "sheet": "K_District",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx', sheet_name='K_District', header=None)\ndf.columns = df.iloc[1]\ndata = df.iloc[2:].copy()\nstatewide = data[data['School District ID'] == 'Statewide']\nrate = float(statewide['Hep B % Vaccinated'].values[0])\nresult = 'yes' if rate > 0.90 else 'no'",
+   "qid": "nr_health_state_mn_us_kindergarten_immunization_district_level#5"
+  },
+  {
+   "question": "district name for id 11",
+   "sheet": "K_District",
+   "kind": "lookup",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "ANOKA-HENNEPIN",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx', sheet_name='K_District', header=None)\ndf.columns = df.iloc[1]\ndata = df.iloc[2:].copy()\nmatch = data[data['School District ID'].astype(str) == '11']\nresult = str(match['School District'].values[0])",
+   "qid": "nr_health_state_mn_us_kindergarten_immunization_district_level#6"
+  }
+ ]
+}

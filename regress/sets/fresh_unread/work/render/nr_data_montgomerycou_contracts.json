@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_montgomerycou_contracts.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 2384,
+   "cols": 22,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 40777
+}

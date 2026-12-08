@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_princegeorges_county_foreclosures",
+ "answers": [
+  {
+   "id": "nr_data_princegeorges_county_foreclosures#1",
+   "answer": "912",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv')\nresult = int((df['Address Occupied'] == 'YES').sum())"
+  },
+  {
+   "id": "nr_data_princegeorges_county_foreclosures#2",
+   "answer": "2516372340",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv')\nresult = int(df.loc[df['Property ID'] >= 121, 'Property ID'].sum())"
+  },
+  {
+   "id": "nr_data_princegeorges_county_foreclosures#3",
+   "answer": "31991.72",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv')\nresult = round(float(df['Property ID'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_princegeorges_county_foreclosures#4",
+   "answer": "19664.25",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv')\nresult = float(df['Property Description'].value_counts().mean())"
+  },
+  {
+   "id": "nr_data_princegeorges_county_foreclosures#5",
+   "answer": "[\"20772\", \"20744\", \"20774\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv', dtype={'Zip Code': str})\nresult = df['Zip Code'].dropna().value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_princegeorges_county_foreclosures#6",
+   "answer": "2010-06-28",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv')\ntop_date = df['Submitted Date'].value_counts().idxmax()\nresult = pd.to_datetime(top_date).strftime('%Y-%m-%d')"
+  }
+ ]
+}

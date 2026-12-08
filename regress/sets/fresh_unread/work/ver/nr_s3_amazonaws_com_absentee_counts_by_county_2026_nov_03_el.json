@@ -1,0 +1,35 @@
+{
+ "id": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el",
+ "answers": [
+  {
+   "id": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#1",
+   "answer": "22085",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nresult = int((df['0'] >= 1).sum())"
+  },
+  {
+   "id": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#2",
+   "answer": "5384",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nresult = int(df.loc[df['0'] == 2, '0'].sum())"
+  },
+  {
+   "id": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#3",
+   "answer": "128.48",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nnon_zero = df[df['0'] > 0]['0']\nresult = round(float(non_zero.mean()), 2)"
+  },
+  {
+   "id": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#4",
+   "answer": "2837524",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nresult = int(df.loc[df['0'] >= 1, '0'].sum())"
+  },
+  {
+   "id": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#5",
+   "answer": "[\"FEMALE\", \"MALE\", \"UNDESIGNATED\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nresult = sorted(df['gender'].dropna().unique().tolist())"
+  },
+  {
+   "id": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nresult = \"yes\" if (df['0'] >= 35000).any() else \"no\""
+  }
+ ]
+}

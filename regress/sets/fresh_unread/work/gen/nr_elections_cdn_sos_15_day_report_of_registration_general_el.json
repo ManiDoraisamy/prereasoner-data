@@ -1,0 +1,66 @@
+{
+ "id": "nr_elections_cdn_sos_15_day_report_of_registration_general_el",
+ "file": "nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx",
+ "questions": [
+  {
+   "question": "number of counties with more republicans than democrats",
+   "sheet": "By County",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County', header=None)\ncounties = df[df[0].notna() & (~df[0].isin(['County', 'Percent', 'State Total']))].copy()\nresult = int((counties[4].astype(int) > counties[3].astype(int)).sum())",
+   "qid": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#1"
+  },
+  {
+   "question": "total eligible voters in counties with over 1 million registered voters",
+   "sheet": "By County",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "15695523",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County', header=None)\ncounties = df[df[0].notna() & (~df[0].isin(['County', 'Percent', 'State Total']))].copy()\ncounties[1] = counties[1].astype(int)\ncounties[2] = counties[2].astype(int)\nresult = int(counties[counties[2] > 1000000][1].sum())",
+   "qid": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#2"
+  },
+  {
+   "question": "Among California counties with fewer than 10,000 eligible voters, what is the average number of registered Green Party voters?",
+   "sheet": "By County",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "27.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County', header=None)\ncounties = df[df[0].notna() & (~df[0].isin(['County', 'Percent', 'State Total']))].copy()\ncounties[1] = counties[1].astype(int)\ncounties[6] = counties[6].astype(int)\nresult = float(counties[counties[1] < 10000][6].mean())",
+   "qid": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#3"
+  },
+  {
+   "question": "What is the total count of voters registered with no party preference across all counties where Democratic registration exceeds 500,000?",
+   "sheet": "By County",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3213908",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County', header=None)\ncounties = df[df[0].notna() & (~df[0].isin(['County', 'Percent', 'State Total']))].copy()\ncounties[3] = counties[3].astype(int)\ncounties[11] = counties[11].astype(int)\nresult = int(counties[counties[3] > 500000][11].sum())",
+   "qid": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#4"
+  },
+  {
+   "question": "Which three counties have the highest proportion of their eligible population registered to vote?",
+   "sheet": "By County",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Marin\", \"El Dorado\", \"Nevada\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County', header=None)\ncounties = df[df[0].notna() & (~df[0].isin(['County', 'Percent', 'State Total']))].copy()\ncounties['reg_rate'] = counties[2].astype(float) / counties[1].astype(float)\nresult = counties.sort_values(by='reg_rate', ascending=False).head(3)[0].tolist()",
+   "qid": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#5"
+  },
+  {
+   "question": "more registered voters, fresno or kern?",
+   "sheet": "By County",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Fresno",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County', header=None)\ncounties = df[df[0].isin(['Fresno', 'Kern'])].set_index(0)[2].astype(int)\nresult = str(counties.idxmax())",
+   "qid": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#6"
+  }
+ ]
+}

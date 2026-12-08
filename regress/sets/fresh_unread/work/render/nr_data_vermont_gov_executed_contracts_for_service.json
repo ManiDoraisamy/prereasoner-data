@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_vermont_gov_executed_contracts_for_service.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 6614,
+   "cols": 15,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 18885
+}

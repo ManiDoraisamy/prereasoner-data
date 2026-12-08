@@ -1,0 +1,105 @@
+FILE nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx (Excel workbook) with 2 sheet(s): ["Notes", "Kindergarten"]
+
+### Sheet "Notes": 11 rows x 1 columns (Excel rows 1..11, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=2025-2026  Immunization Status of Maryland Students
+r2: (blank)
+r3: A=Background and Notes:
+r4: A=The immunization data is obtained through the Annual School Immunization Survey.  The Annu...
+r5: A=Parents provide student immunization information to the schools.  Schools aggregate this i...
+r6: A=Vaccine Requirements: For students in Kindergarten, the minimum immunization requirements ...
+r7: A=Coverage Rate:  The percentage of students that are fully immunized against a specific vac...
+r8: A=Schools may not have data represented in this spreadsheet.  The school may not have submit...
+r9: A=Data is omitted for schools with fewer than 10 students.  This is done to protect the priv...
+r10: A=For the Annual School Immunization Survey, information is not collected on the particular ...
+r11: A=NOTE: If you are a school representative and think that your information is incorrect, ple...
+
+### Sheet "Kindergarten": 1160 rows x 11 columns (Excel rows 1..1160, columns A..K)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Percent of Kindergarteners Vaccinated by School 2025-2026
+r2: A=To protect privacy, schools with kindergarten enrollment of fewer than 10 children have th...
+r3: A=Children with medical or religious exemptions are not included in the calculations for eac...
+r4: A=Note: Columns G-K do not include children with medical/religious exemptions
+r5: A=Last updated: October 2, 2026
+r6: A=School Name | B=County | C=Type of School | D=Total Number of Enrolled Kindergarten Students | E=% Medical Exemption | F=% Religious Exemption | G=% DTaP | H=% Polio | I=% MMR | J=% Hep B | K=% Varicella
+r7: A=Beall Elementary School | B=Allegany | C=Public | D=57 | E=0 | F=3.5 | G=96.5 | H=96.5 | I=96.5 | J=98.2 | K=96.5
+r8: A=Bel Air Elementary School | B=Allegany | C=Public | D=37 | E=0 | F=10.8 | G=89.2 | H=89.2 | I=91.9 | J=91.9 | K=91.9
+r9: A=Cash Valley Elementary School | B=Allegany | C=Public | D=44 | E=0 | F=0 | G=97.7 | H=97.7 | I=97.7 | J=97.7 | K=97.7
+r10: A=Cresaptown Elementary School | B=Allegany | C=Public | D=37 | E=0 | F=2.7 | G=100 | H=100 | I=97.3 | J=100 | K=97.3
+r11: A=Flintstone Elementary School | B=Allegany | C=Public | D=32 | E=0 | F=3.1 | G=93.8 | H=96.9 | I=96.9 | J=96.9 | K=96.9
+r12: A=Frost Elementary School | B=Allegany | C=Public | D=33 | E=0 | F=0 | G=93.9 | H=93.9 | I=100 | J=100 | K=100
+r13: A=George's Creek Elementary School | B=Allegany | C=Public | D=31 | E=3.2 | F=0 | G=96.8 | H=96.8 | I=96.8 | J=100 | K=96.8
+r14: A=John Humbird Elementary School | B=Allegany | C=Public | D=38 | E=0 | F=7.9 | G=84.2 | H=84.2 | I=84.2 | J=84.2 | K=84.2
+r15: A=Mt. Savage School | B=Allegany | C=Public | D=30 | E=0 | F=0 | G=96.7 | H=100 | I=100 | J=100 | K=100
+r16: A=Northeast School | B=Allegany | C=Public | D=40 | E=0 | F=5 | G=95 | H=95 | I=95 | J=95 | K=95
+r17: A=Parkside Elementary School | B=Allegany | C=Public | D=36 | E=0 | F=0 | G=100 | H=100 | I=100 | J=100 | K=100
+r18: A=South Penn Elementary School | B=Allegany | C=Public | D=75 | E=0 | F=10.7 | G=89.3 | H=93.3 | I=92 | J=94.7 | K=92
+r19: A=West Side Elementary School | B=Allegany | C=Public | D=40 | E=0 | F=2.5 | G=97.5 | H=95 | I=97.5 | J=100 | K=97.5
+r20: A=Westernport Elementary School | B=Allegany | C=Public | D=28 | E=0 | F=7.1 | G=92.9 | H=92.9 | I=92.9 | J=96.4 | K=92.9
+r21: A=Beginnings Montessori School | B=Allegany | C=Private (non-public) | D=<10 | E=** | F=** | G=** | H=** | I=** | J=** | K=**
+r22: A=Bishop Walsh School | B=Allegany | C=Private (non-public) | D=12 | E=0 | F=0 | G=100 | H=100 | I=100 | J=100 | K=100
+r23: A=Gortner Amish Church School | B=Allegany | C=Private (non-public) | D=<10 | E=** | F=** | G=** | H=** | I=** | J=** | K=**
+r24: A=Lighthouse Christian Academy | B=Allegany | C=Private (non-public) | D=12 | E=0 | F=16.7 | G=83.3 | H=83.3 | I=83.3 | J=83.3 | K=83.3
+r25: A=Annapolis Elementary School | B=Anne Arundel | C=Public | D=27 | E=0 | F=0 | G=96.3 | H=96.3 | I=96.3 | J=96.3 | K=96.3
+r26: A=Arnold Elementary School | B=Anne Arundel | C=Public | D=69 | E=0 | F=1.4 | G=98.6 | H=98.6 | I=98.6 | J=98.6 | K=98.6
+r27: A=Belle Grove Elementary School | B=Anne Arundel | C=Public | D=43 | E=0 | F=0 | G=102.3 | H=86 | I=100 | J=100 | K=100
+r28: A=Belvedere Elementary School | B=Anne Arundel | C=Public | D=71 | E=0 | F=1.4 | G=100 | H=100 | I=98.6 | J=100 | K=98.6
+r29: A=Benfield Elementary School | B=Anne Arundel | C=Public | D=68 | E=0 | F=0 | G=100 | H=100 | I=100 | J=100 | K=100
+r30: A=Bodkin Elementary School | B=Anne Arundel | C=Public | D=68 | E=0 | F=2.9 | G=97.1 | H=98.5 | I=97.1 | J=98.5 | K=97.1
+r31: A=Broadneck Elementary School | B=Anne Arundel | C=Public | D=89 | E=0 | F=1.1 | G=100 | H=98.9 | I=98.9 | J=100 | K=98.9
+r32: A=Brock Bridge Elementary School | B=Anne Arundel | C=Public | D=81 | E=1.2 | F=6.2 | G=102.5 | H=103.7 | I=93.8 | J=93.8 | K=93.8
+r33: A=Brooklyn Park Elementary School | B=Anne Arundel | C=Public | D=65 | E=1.5 | F=1.5 | G=98.5 | H=96.9 | I=98.5 | J=96.9 | K=98.5
+r34: A=Cape St. Claire Elementary School | B=Anne Arundel | C=Public | D=87 | E=1.1 | F=6.9 | G=97.7 | H=97.7 | I=93.1 | J=96.6 | K=93.1
+r35: A=Central Elementary School | B=Anne Arundel | C=Public | D=81 | E=1.2 | F=1.2 | G=98.8 | H=98.8 | I=97.5 | J=98.8 | K=97.5
+... sampled rows:
+r171: A=Furley Elementary | B=Baltimore City | C=Public | D=91 | E=0 | F=3.3 | G=98.9 | H=98.9 | I=96.7 | J=95.6 | K=96.7
+r184: A=Harford Heights Elementary | B=Baltimore City | C=Public | D=64 | E=0 | F=0 | G=96.9 | H=96.9 | I=96.9 | J=93.8 | K=98.4
+r323: A=Maiden Choice | B=Baltimore County | C=Public School | D=<10 | E=25 | F=0 | G=100 | H=100 | I=50 | J=75 | K=75
+r350: A=Riderwood Elem. | B=Baltimore County | C=Public School | D=55 | E=0 | F=1.8 | G=98.2 | H=98.2 | I=90.9 | J=92.7 | K=90.9
+r368: A=Villa Cresta Elem. | B=Baltimore County | C=Public School | D=80 | E=1.3 | F=1.3 | G=100 | H=100 | I=96.3 | J=96.3 | K=95
+r392: A=Havenwood Preschool Center | B=Baltimore County | C=Private (non-public) | D=10 | E=0 | F=0 | G=100 | H=100 | I=100 | J=100 | K=100
+r393: A=Immaculate Conception School | B=Baltimore County | C=Private (non-public) | D=53 | E=0 | F=1.9 | G=96.2 | H=96.2 | I=98.1 | J=98.1 | K=96.2
+r404: A=Redeemer Classical Christian School | B=Baltimore County | C=Private (non-public) | D=18 | E=0 | F=22.2 | G=94.4 | H=94.4 | I=77.8 | J=94.4 | K=77.8
+r457: A=Mechanicsville Elem. | B=Carroll | C=Public School | D=82 | E=0 | F=0 | G=100 | H=100 | I=100 | J=100 | K=100
+r458: A=Parr's Ridge Elem. | B=Carroll | C=Public School | D=116 | E=0.9 | F=0 | G=100 | H=100 | I=100 | J=100 | K=99.1
+r492: A=Rising Sun Elem. | B=Cecil | C=Public School | D=89 | E=0 | F=5.6 | G=97.8 | H=98.9 | I=95.5 | J=98.9 | K=95.5
+r504: A=Dr. Samuel A. Mudd Elem. | B=Charles | C=Public | D=54 | E=0 | F=0 | G=94.4 | H=100 | I=94.4 | J=94.4 | K=94.4
+r577: A=Banner School | B=Frederick | C=Private (non-public) | D=16 | E=0 | F=0 | G=93.8 | H=93.8 | I=93.8 | J=93.8 | K=87.5
+r648: A=Dayton Oaks Elementary | B=Howard | C=Public | D=78 | E=0 | F=0 | G=89.7 | H=84.6 | I=100 | J=100 | K=100
+r663: A=Longfellow Elementary School | B=Howard | C=Public | D=63 | E=0 | F=3.2 | G=95.2 | H=96.8 | I=96.8 | J=95.2 | K=96.8
+r689: A=Children's Manor Montessori School, Ellicott City | B=Howard | C=Private (non-public) | D=25 | E=0 | F=0 | G=96 | H=100 | I=100 | J=96 | K=100
+r706: A=Freindship Montessori School, Inc. | B=Kent | C=Private (non-public) | D=<10 | E=** | F=** | G=** | H=** | I=** | J=** | K=**
+r707: A=Kent School | B=Kent | C=Private (non-public) | D=12 | E=0 | F=0 | G=100 | H=100 | I=100 | J=100 | K=100
+r756: A=Gaithersburg Elementary School | B=Montgomery | C=Public | D=87 | E=0 | F=0 | G=97.7 | H=100 | I=97.7 | J=100 | K=95.4
+r800: A=Ronald A. McNair Elementary School | B=Montgomery | C=Public | D=77 | E=0 | F=1.3 | G=97.4 | H=97.4 | I=97.4 | J=97.4 | K=97.4
+r856: A=Diener School, The | B=Montgomery | C=Private (non-public) | D=<10 | E=** | F=** | G=** | H=** | I=** | J=** | K=**
+r860: A=Fernwood Montessori School | B=Montgomery | C=Private (non-public) | D=<10 | E=** | F=** | G=** | H=** | I=** | J=** | K=**
+r953: A=District Heights Elementary School | B=Prince George's | C=Public | D=59 | E=0 | F=0 | G=96.6 | H=96.6 | I=98.3 | J=94.9 | K=98.3
+r1001: A=Marlton Elementary School | B=Prince George's | C=Public | D=42 | E=0 | F=9.5 | G=95.2 | H=95.2 | I=90.5 | J=95.2 | K=90.5
+r1023: A=Robert Goddard Montessori | B=Prince George's | C=Public | D=57 | E=0 | F=1.8 | G=98.2 | H=98.2 | I=98.2 | J=98.2 | K=98.2
+r1053: A=Fairhaven School | B=Prince George's | C=Private (non-public) | D=2 | E=0 | F=0 | G=100 | H=100 | I=50 | J=100 | K=50
+r1124: A=Pleasant Valley Elementary | B=Washington | C=Public | D=16 | E=0 | F=6.3 | G=93.8 | H=93.8 | I=93.8 | J=93.8 | K=93.8
+r1128: A=Salem Avenue Elementary | B=Washington | C=Public | D=108 | E=0 | F=0 | G=100 | H=100 | I=100 | J=100 | K=100
+r1145: A=Prince Street School | B=Wicomico | C=Public | D=98 | E=1 | F=0 | G=99 | H=99 | I=100 | J=99 | K=99
+r1152: A=St. Francis de Sales School | B=Wicomico | C=Private (non-public) | D=26 | E=0 | F=0 | G=100 | H=100 | I=100 | J=100 | K=100
+... last rows:
+r1153: A=Wicomico Day School | B=Wicomico | C=Private (non-public) | D=37 | E=2.7 | F=0 | G=91.9 | H=91.9 | I=89.2 | J=100 | K=89.2
+r1154: A=Buckingham Elementary School | B=Worcester | C=Public | D=80 | E=0 | F=2.5 | G=98.8 | H=98.8 | I=98.8 | J=97.5 | K=97.5
+r1155: A=Cedar Chapel Special School | B=Worcester | C=Public | D=<10 | E=** | F=** | G=** | H=** | I=** | J=** | K=**
+r1156: A=Ocean City Elementary School | B=Worcester | C=Public | D=96 | E=2.1 | F=6.3 | G=96.9 | H=97.9 | I=94.8 | J=97.9 | K=93.8
+r1157: A=Pocomoke Elementary School | B=Worcester | C=Public | D=90 | E=1.1 | F=1.1 | G=97.8 | H=97.8 | I=97.8 | J=97.8 | K=97.8
+r1158: A=Showell Elementary School | B=Worcester | C=Public | D=94 | E=0 | F=5.3 | G=96.8 | H=96.8 | I=94.7 | J=96.8 | K=94.7
+r1159: A=Snow Hill Elementary School | B=Worcester | C=Public | D=58 | E=1.7 | F=5.2 | G=96.6 | H=96.6 | I=94.8 | J=96.6 | K=93.1
+r1160: A=Worcester Preparatory School | B=Worcester | C=Private (non-public) | D=31 | E=0 | F=6.5 | G=100 | H=100 | I=93.5 | J=100 | K=93.5
+... column profiles (data rows below Excel row 6):
+  A [School Name]: {"non_empty": 1154, "distinct": 1142, "top_values": {"Beall Elementary School": 2, "Calvert Elem.": 2, "Carroll Manor Elem.": 2, "Flintstone Elementary School": 2, "Germantown Elementary School": 2, "Hickory Elementary": 2}}
+  B [County]: {"non_empty": 1154, "distinct": 24, "value_counts": {"Montgomery": 209, "Baltimore County": 156, "Prince George's": 151, "Baltimore City": 137, "Anne Arundel": 107, "Howard": 65, "Frederick": 50, "Harford": 45, "Carroll": 31, "Charles": 31, "Washington": 31, "St. Mary's": 24, "Cecil": 20, "Allegany": 18, "Calvert": 16, "Wicomico": 16, "Garrett": 8, "Dorchester": 7, "Worcester": 7, "Queen Anne's": 6, "Talbot": 6, "Caroline": 5, "Kent": 5, "Somerset": 3}}
+  C [Type of School]: {"non_empty": 1154, "distinct": 3, "value_counts": {"Public": 696, "Private (non-public)": 278, "Public School": 180}}
+  D [Total Number of Enrolled Kindergarten Students]: {"non_empty": 1154, "numeric": 1063, "min": "1", "max": "195", "sum": "65023", "distinct": 137, "top_values": {"<10": 91, "67": 19, "43": 17, "73": 17, "32": 16, "53": 16}}
+  E [% Medical Exemption]: {"non_empty": 1154, "numeric": 1064, "min": "0", "max": "25", "sum": "402.5", "distinct": 50, "top_values": {"0": 902, "**": 90, "1.1": 14, "1.2": 11, "1.4": 9, "1.5": 9}}
+  F [% Religious Exemption]: {"non_empty": 1154, "numeric": 1064, "min": "0", "max": "97.2", "sum": "2565.3", "distinct": 116, "top_values": {"0": 452, "**": 90, "1.6": 23, "1.4": 22, "1.1": 20, "1.5": 17}}
+  G [% DTaP]: {"non_empty": 1154, "numeric": 1064, "min": "47.4", "max": "103", "sum": "102457.7", "distinct": 142, "top_values": {"100": 328, "**": 90, "98.8": 24, "95.7": 19, "98.9": 18, "97.9": 17}}
+  H [% Polio]: {"non_empty": 1154, "numeric": 1064, "min": "26.3", "max": "119.1", "sum": "102568.5", "distinct": 153, "top_values": {"100": 368, "**": 90, "98.8": 22, "98.9": 21, "98": 19, "98.6": 18}}
+  I [% MMR]: {"non_empty": 1154, "numeric": 1064, "min": "11.8", "max": "101.5", "sum": "102291.2", "distinct": 145, "top_values": {"100": 314, "**": 90, "98.6": 25, "98.1": 19, "97.4": 18, "98.8": 17}}
+  J [% Hep B]: {"non_empty": 1154, "numeric": 1064, "min": "53.8", "max": "100", "sum": "103145.9", "distinct": 121, "top_values": {"100": 384, "**": 90, "98.9": 23, "98.8": 22, "98.6": 20, "97.4": 19}}
+  K [% Varicella]: {"non_empty": 1154, "numeric": 1064, "min": "2.5", "max": "101.5", "sum": "101955.4", "distinct": 143, "top_values": {"100": 281, "**": 90, "98.6": 23, "98.9": 23, "98.1": 19, "98.5": 18}}

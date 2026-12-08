@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_houstontx_gov_archived_solicitations",
+ "answers": [
+  {
+   "id": "nr_data_houstontx_gov_archived_solicitations#1",
+   "answer": "3422",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_archived_solicitations.xlsx', sheet_name='solicitations')\nresult = int((df['Department'].str.upper() == 'HPW').sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_archived_solicitations#2",
+   "answer": "1049",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_archived_solicitations.xlsx', sheet_name='solicitations')\nbuyers = ['richard.brandt@houstontx.gov', 'darla.colomb@houstontx.gov']\nresult = int(df['Buyer Email'].str.lower().isin(buyers).sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_archived_solicitations#3",
+   "answer": "508",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_archived_solicitations.xlsx', sheet_name='solicitations')\nbuyers = ['richard.brandt@houstontx.gov', 'darla.colomb@houstontx.gov', 'murdock.smith@houstontx.gov']\ncounts = [df['Buyer Email'].str.lower().eq(b).sum() for b in buyers]\nresult = sum(counts) / len(counts)"
+  },
+  {
+   "id": "nr_data_houstontx_gov_archived_solicitations#4",
+   "answer": "108",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_archived_solicitations.xlsx', sheet_name='solicitations')\ntitles = ['Purchase of Parts', 'Veterinary Supplies']\nresult = int(df['Project Name'].isin(titles).sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_archived_solicitations#5",
+   "answer": "HPW",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_archived_solicitations.xlsx', sheet_name='solicitations')\nresult = str(df['Department'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_data_houstontx_gov_archived_solicitations#6",
+   "answer": "[\"HPW\", \"ARA\", \"FMD\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_archived_solicitations.xlsx', sheet_name='solicitations')\nresult = df['Department'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

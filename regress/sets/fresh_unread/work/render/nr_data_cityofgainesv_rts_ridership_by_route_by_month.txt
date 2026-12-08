@@ -1,0 +1,86 @@
+FILE nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv (CSV). pandas.read_csv gives 6501 data rows x 7 columns.
+Columns and pandas dtypes: Route ID (str); Route Name (str); Passengers (float64); Month (str); Year (int64); Date (str); Fiscal Year (int64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Route ID | B=Route Name | C=Passengers | D=Month | E=Year | F=Date | G=Fiscal Year
+r2: A=1 | B=Downtown Station to Butler Plaza | C=16351 | D=May | E=2021 | F=05/31/2021 | G=2021
+r3: A=2 | B=Downtown Station to NE Walmart Supercenter | C=2518 | D=May | E=2021 | F=05/31/2021 | G=2021
+r4: A=3 | B=Downtown Station to N Main Post Office | C=1332 | D=May | E=2021 | F=05/31/2021 | G=2021
+r5: A=5 | B=Downtown Station to Oaks Mall | C=12314 | D=May | E=2021 | F=05/31/2021 | G=2021
+r6: A=6 | B=Downtown Station to Plaza Verde | C=3167 | D=May | E=2021 | F=05/31/2021 | G=2021
+r7: A=7 | B=Downtown Station to Eastwood Meadows | C=2497 | D=May | E=2021 | F=05/31/2021 | G=2021
+r8: A=8 | B=Shands to North Walmart Supercenter | C=8116 | D=May | E=2021 | F=05/31/2021 | G=2021
+r9: A=9 | B=Reitz Union to Hunters Run | C=4805 | D=May | E=2021 | F=05/31/2021 | G=2021
+r10: A=10 | B=Downtown Station to Santa Fe | C=3005 | D=May | E=2021 | F=05/31/2021 | G=2021
+r11: A=11 | B=Downtown Station to Eastwood Meadows | C=4444 | D=May | E=2021 | F=05/31/2021 | G=2021
+r12: A=12 | B=Reitz Union to Butler Plaza | C=11519 | D=May | E=2021 | F=05/31/2021 | G=2021
+r13: A=13 | B=Beaty Towers to CareerSource | C=4518 | D=May | E=2021 | F=05/31/2021 | G=2021
+r14: A=15 | B=Downtown Station to NW 13th St (@ NW 23rd Ave) | C=11556 | D=May | E=2021 | F=05/31/2021 | G=2021
+r15: A=16 | B=Beaty Towers to Sugar Hill | C=2986 | D=May | E=2021 | F=05/31/2021 | G=2021
+r16: A=17 | B=Beaty Towers to Downtown Station | C=4350 | D=May | E=2021 | F=05/31/2021 | G=2021
+r17: A=20 | B=Reitz Union to Oaks Mall | C=15097 | D=May | E=2021 | F=05/31/2021 | G=2021
+r18: A=23 | B=Oaks Mall to Santa Fe | C=1951 | D=May | E=2021 | F=05/31/2021 | G=2021
+r19: A=24 | B=Downtown  Station to Job Corps | C=479 | D=May | E=2021 | F=05/31/2021 | G=2021
+r20: A=25 | B=UF Commuter Lot to Airport | C=1642 | D=May | E=2021 | F=05/31/2021 | G=2021
+r21: A=26 | B=Downtown Station to Airport | C=3882 | D=May | E=2021 | F=05/31/2021 | G=2021
+r22: A=27 | B=Downtown Station to NE Walmart Supercenter | C=512 | D=May | E=2021 | F=05/31/2021 | G=2021
+r23: A=33 | B=Butler Plaza to Midtown | C=4121 | D=May | E=2021 | F=05/31/2021 | G=2021
+r24: A=34 | B=The HUB to Lexington Crossing | C=3098 | D=May | E=2021 | F=05/31/2021 | G=2021
+r25: A=35 | B=Reitz Union to SW 35th Place | C=9688 | D=May | E=2021 | F=05/31/2021 | G=2021
+r26: A=37 | B=Reitz Union to Butler Plaza (via SW 35th Place) | C=2249 | D=May | E=2021 | F=05/31/2021 | G=2021
+r27: A=38 | B=The Hub to Gainesville Place | C=2877 | D=May | E=2021 | F=05/31/2021 | G=2021
+r28: A=43 | B=Shands to Santa Fe | C=4200 | D=May | E=2021 | F=05/31/2021 | G=2021
+r29: A=46 | B=Reitz Union to Downtown Station | C=491 | D=May | E=2021 | F=05/31/2021 | G=2021
+r30: A=75 | B=Oaks Mall to Butler Plaza | C=10462 | D=May | E=2021 | F=05/31/2021 | G=2021
+r31: A=711 | B=Downtown to E. Meadows | C=1626 | D=May | E=2021 | F=05/31/2021 | G=2021
+r32: A=600 | B=Microtransit E. University Avenue | C=587 | D=May | E=2021 | F=05/31/2021 | G=2021
+r33: A=601 | B=Microtransit Hawthorne Rd. | C=616 | D=May | E=2021 | F=05/31/2021 | G=2021
+r34: A=602 | B=Microtransit SE 15th Street-SE 35th Street | C=254 | D=May | E=2021 | F=05/31/2021 | G=2021
+r35: A=117 | B=Park-N-Ride 2 (SW 34th St.) | C=373 | D=May | E=2021 | F=05/31/2021 | G=2021
+... sampled rows:
+r1186: A=11 | B=Eastwood Meadows to Downtown via University Ave. | C=13023 | D=December | E=2012 | F=12/31/2012 | G=2013
+r1462: A=5 | B=Oaks Mall to Downtown via University Ave. | C=28734 | D=June | E=2012 | F=06/30/2012 | G=2012
+r1466: A=9 | B=Lexington Crossing to McCarty Hall | C=33652 | D=June | E=2012 | F=06/30/2012 | G=2012
+r1510: A=20 | B=Oaks Mall to McCarty Hall via SW 20th Ave. | C=59490 | D=May | E=2012 | F=05/31/2012 | G=2012
+r1861: A=43 | B=Downtown to Santa Fe via 43rd Street | C=26225 | D=October | E=2013 | F=10/31/2013 | G=2014
+r1909: A=43 | B=Downtown to Santa Fe via 43rd Street | C=23694 | D=September | E=2013 | F=09/30/2013 | G=2013
+r2486: A=17 | B=Shands to Downtown (Began August 2007) | C=13390 | D=August | E=2014 | F=08/31/2014 | G=2014
+r2650: A=21 | B=SW 43rd St. to McCarty Hall | C=47150 | D=April | E=2014 | F=04/30/2014 | G=2014
+r2716: A=300 | B=Later Gator A (Downtown to Reitz Union) | C=6700 | D=March | E=2014 | F=03/31/2014 | G=2014
+r2722: A=118 | B=Park-N-Ride 1 (Harn Museum) | C=34226 | D=March | E=2014 | F=03/31/2014 | G=2014
+r2918: A=76 | B=Santa Fe to Haile Square Market | C=3240 | D=November | E=2015 | F=11/30/2015 | G=2016
+r3092: A=121 | B=Commuter Lot | C=3923 | D=August | E=2015 | F=08/31/2015 | G=2015
+r3318: A=1 | B=Butler Plaza to Downtown via Archer Rd | C=54706 | D=February | E=2015 | F=02/28/2015 | G=2015
+r3333: A=21 | B=SW 43rd St. to McCarty Hall | C=46347 | D=February | E=2015 | F=02/28/2015 | G=2015
+r3704: A=711 | B=Downtown to E. Meadows | C=2388 | D=July | E=2016 | F=07/31/2016 | G=2016
+r3896: A=129 | B=W/E Circulator | C=2813 | D=March | E=2016 | F=03/31/2016 | G=2016
+r4390: A=128 | B=Lake Wauburg | C=192 | D=May | E=2017 | F=05/31/2017 | G=2017
+r4404: A=16 | B=Newell Dr./Museum Rd. to Sugar Hill via 16th Ave. | C=9398 | D=April | E=2017 | F=04/30/2017 | G=2017
+r4503: A=8 | B=Pine Ridge to Shands via NW 13th St. | C=25841 | D=February | E=2017 | F=02/28/2017 | G=2017
+r4620: A=21 | B=Reitz Union to Cabana Beach | C=9036 | D=December | E=2018 | F=12/31/2018 | G=2019
+r4675: A=23 | B=Oaks Mall to Santa Fe | C=7896 | D=November | E=2018 | F=11/30/2018 | G=2019
+r4897: A=35 | B=McCarty  to Homestead Apartments | C=38899 | D=July | E=2018 | F=07/31/2018 | G=2018
+r5316: A=119 | B=Family Housing | C=4952 | D=November | E=2019 | F=11/30/2019 | G=2020
+r5452: A=6 | B=Downtown Station to Plaza Verde | C=7832 | D=May | E=2019 | F=05/31/2019 | G=2019
+r5770: A=43 | B=Shands to Santa Fe | C=7173 | D=August | E=2019 | F=08/31/2019 | G=2019
+r5916: A=25 | B=UF Commuter Lot to Airport | C=5932 | D=January | E=2020 | F=01/31/2020 | G=2020
+r5968: A=17 | B=Beaty Towers to Downtown Station | C=3318 | D=November | E=2020 | F=11/30/2020 | G=2021
+r5994: A=24 | B=Downtown  Station to Job Corps | C=337 | D=December | E=2020 | F=12/31/2020 | G=2021
+r6005: A=39 | B=Santa Fe to Airport | C=163 | D=December | E=2020 | F=12/31/2020 | G=2021
+r6015: A=117 | B=Park-N-Ride 2 (SW 34th St.) | C=260 | D=December | E=2020 | F=12/31/2020 | G=2021
+... last rows:
+r6495: A=119 | B=Family Housing | C=2153 | D=October | E=2022 | F=10/31/2022 | G=2023
+r6496: A=121 | B=Commuter Lot | C=1326 | D=October | E=2022 | F=10/31/2022 | G=2023
+r6497: A=122 | B=UF North/South Circulator | C=8545 | D=October | E=2022 | F=10/31/2022 | G=2023
+r6498: A=125 | B=Lakeside | C=14824 | D=October | E=2022 | F=10/31/2022 | G=2023
+r6499: A=126 | B=UF East/West Circulator | C=3366 | D=October | E=2022 | F=10/31/2022 | G=2023
+r6500: A=127 | B=East Circulator (Sorority Row) | C=7020 | D=October | E=2022 | F=10/31/2022 | G=2023
+r6501: A=150 | B=UF Campus - Haile Plantation | C=1843 | D=October | E=2022 | F=10/31/2022 | G=2023
+r6502: A=198-250 | B=Gator Aider | C=14420 | D=October | E=2022 | F=10/31/2022 | G=2023
+... column profiles (data rows below Excel row 1):
+  A [Route ID]: {"non_empty": 6448, "distinct": 69, "top_values": {"1": 134, "10": 134, "11": 134, "12": 134, "13": 134, "15": 134}}
+  B [Route Name]: {"non_empty": 6501, "distinct": 113, "top_values": {"Oaks Mall to Santa Fe": 134, "East Circulator (Sorority Row)": 131, "Family Housing": 131, "Lakeside": 131, "UF North/South Circulator": 131, "Santa Fe to Airport": 118}}
+  C [Passengers]: {"non_empty": 6497, "numeric": 6497, "min": "2", "max": "206860", "sum": "93291213", "distinct": 5646, "top_values": {"585": 5, "638": 5, "100": 4, "1669": 4, "1789": 4, "2000": 4}}
+  D [Month]: {"non_empty": 6501, "distinct": 12, "value_counts": {"October": 617, "August": 609, "March": 572, "February": 571, "January": 571, "November": 571, "September": 568, "December": 564, "April": 561, "May": 477, "July": 417, "June": 403}}
+  E [Year]: {"non_empty": 6501, "numeric": 6501, "min": "2011", "max": "2022", "sum": "13111628", "distinct": 12, "value_counts": {"2019": 732, "2018": 606, "2017": 597, "2016": 590, "2015": 587, "2021": 578, "2020": 575, "2012": 562, "2014": 546, "2013": 539, "2022": 446, "2011": 143}}
+  F [Date]: {"non_empty": 6501, "distinct": 133, "top_values": {"08/31/2019": 105, "09/30/2019": 61, "10/31/2019": 61, "11/30/2019": 61, "12/31/2019": 61, "04/30/2019": 60}}
+  G [Fiscal Year]: {"non_empty": 6501, "numeric": 6501, "min": "2012", "max": "2023", "sum": "13113380", "distinct": 12, "value_counts": {"2019": 713, "2018": 606, "2020": 599, "2016": 597, "2021": 594, "2017": 591, "2015": 565, "2012": 561, "2013": 543, "2014": 543, "2022": 543, "2023": 46}}

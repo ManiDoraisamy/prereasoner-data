@@ -1,0 +1,13 @@
+{
+ "file": "nr_spc_noaa_gov_2025_tornadoes.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1451,
+   "cols": 31,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 26729
+}

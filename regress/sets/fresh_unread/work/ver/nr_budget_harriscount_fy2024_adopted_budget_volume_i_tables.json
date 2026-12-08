@@ -1,0 +1,55 @@
+{
+ "id": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables",
+ "answers": [
+  {
+   "id": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables#1",
+   "answer": "42285500",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx', sheet_name='General Fund', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.contains('Department Name', case=False, na=False)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = df.iloc[header_idx]\n\npcts = ['Commissioner, Pct 1', 'Commissioner, Pct 2', 'Commissioner, Pct 3', 'Commissioner, Pct 4']\nfiltered = data[data['Department Name'].isin(pcts)]\nresult = filtered['FY2024 Adopted'].astype(float).mean()"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables#2",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx', sheet_name='General Fund', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.contains('Department Name', case=False, na=False)].index[0]\nsubtotal_idx = df[df.iloc[:, 1].astype(str).str.strip().str.lower() == 'subtotal'].index[0]\n\ndepts = df.iloc[header_idx + 1:subtotal_idx].copy()\nfy24_col = depts.columns[4]\nresult = int((pd.to_numeric(depts[fy24_col], errors='coerce') == 0).sum())"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables#5",
+   "answer": "202-General Admin",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx', sheet_name='Other General Fund Group', header=None)\nstart_idx = df[df.iloc[:, 1].astype(str).str.contains('Mobility Fund \\(1070\\)', case=False, na=False)].index[0]\nheader_row = start_idx + 1\ntotal_idx = df.iloc[header_row + 1:][df.iloc[header_row + 1:, 1].astype(str).str.strip().str.lower() == 'total'].index[0]\n\nmobility_df = df.iloc[header_row + 1:total_idx].copy()\nmobility_df[8] = pd.to_numeric(mobility_df[8], errors='coerce')\nresult = mobility_df.loc[mobility_df[8].idxmax(), 1].strip()"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables#6",
+   "answer": "[\"Health Insurance Trust Management\", \"Central Service - Vehicle Maintenance\", \"Workers' Compensation\"]",
+   "program": "import pandas as pd\nimport json\n\ndf = pd.read_excel('nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx', sheet_name='Non-General Funds', header=None)\nstart_idx = df[df.iloc[:, 2].astype(str).str.contains('Internal Service Funds', case=False, na=False)].index[0]\ntotal_idx = df.iloc[start_idx + 1:][df.iloc[start_idx + 1:, 2].astype(str).str.strip().str.lower() == 'total'].index[0]\n\nfunds_df = df.iloc[start_idx + 1:total_idx].copy()\nfunds_df[12] = pd.to_numeric(funds_df[12], errors='coerce')\ntop3 = funds_df.sort_values(by=12, ascending=False).head(3)\nresult = [str(name).strip() for name in top3[2]]"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables#7",
+   "answer": "13457256",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx', sheet_name='General Fund', header=None)\n# Locate header\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Department Name'].index[0]\ndf_data = df.iloc[header_idx + 1:90].copy()\ndf_data.columns = [df.iloc[header_idx, i] for i in range(df.shape[1])]\n\nprobate = df_data[df_data['Department Name'].astype(str).str.contains('Probate Court', case=False, na=False)]\nresult = int(probate['FY2024 Adopted'].astype(float).sum())"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables#8",
+   "answer": "213592328.63",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx', sheet_name='General Fund', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Department Name'].index[0]\ndf_data = df.iloc[header_idx + 1:90].copy()\ndf_data.columns = [str(df.iloc[header_idx, i]).strip() for i in range(df.shape[1])]\n\nsheriff_divs = ['Sheriff - Patrol & Administration', 'Sheriff - Detention', 'Sheriff - Medical']\nsubset = df_data[df_data['Department Name'].isin(sheriff_divs)]\nresult = round(float(subset['FY2023 Actuals'].astype(float).mean()), 2)"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables#9",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx', sheet_name='Other General Fund Group', header=None)\n\n# Public Improvement Contingency Fund is between row 4 and row 25\n# Headers at row index 4 (Excel row 5): B=Department, E=FY2023 Adopted, G=FY2023 Actual, I=FY2024 Adopted\n# Data rows index 5 to 23 (Excel rows 6 to 24), row 24 is Total\ndf_pic = df.iloc[5:24, [1, 8]].copy()\ndf_pic.columns = ['Department', 'FY2024 Adopted']\ndf_pic['FY2024 Adopted'] = pd.to_numeric(df_pic['FY2024 Adopted'], errors='coerce').fillna(0)\n\nresult = int((df_pic['FY2024 Adopted'] > 0).sum())"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables#10",
+   "answer": "9676259",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx', sheet_name='Forfeited Asset Funds', header=None)\n\n# District Attorney rows: Dept code 545 or Department name contains District Attorney\n# Each account has a row with Dept code / Dept name followed by a Total row\n# In column A: HCNTY_..._545\n# Let's find rows where column C is 'Total' and column A ends with '_545' (or previous row has 'District Attorney')\nda_totals = []\nfor idx in range(len(df)):\n    if str(df.iloc[idx, 2]).strip() == 'Total':\n        code = str(df.iloc[idx, 0]).strip()\n        if code.endswith('_545'):\n            val = pd.to_numeric(df.iloc[idx, 8], errors='coerce')\n            if pd.notna(val):\n                da_totals.append(val)\n\nresult = int(sum(da_totals))"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables#11",
+   "answer": "Sheriff - Detention",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx', sheet_name='General Fund', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Department Name'].index[0]\ndf_data = df.iloc[header_idx + 1:90].copy()\ndf_data.columns = [str(df.iloc[header_idx, i]).strip() for i in range(df.shape[1])]\n\ndivs = ['Sheriff - Patrol & Administration', 'Sheriff - Detention']\nsubset = df_data[df_data['Department Name'].isin(divs)].copy()\nsubset['FY2024 Adopted'] = subset['FY2024 Adopted'].astype(float)\nresult = subset.sort_values(by='FY2024 Adopted', ascending=False).iloc[0]['Department Name']"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables#12",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx', sheet_name='General Fund', header=None)\nheader_idx = df[df.iloc[:, 1].astype(str).str.strip() == 'Department Name'].index[0]\ndf_data = df.iloc[header_idx + 1:90].copy()\ndf_data.columns = [str(df.iloc[header_idx, i]).strip() for i in range(df.shape[1])]\n\nrow = df_data[df_data['Department Name'].str.strip() == 'Constable, Pct 4'].iloc[0]\nactual = float(row['FY2023 Actuals'])\nadopted = float(row['FY2023 Adopted'])\nresult = 'yes' if actual > adopted else 'no'"
+  }
+ ]
+}

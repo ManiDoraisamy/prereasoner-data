@@ -1,0 +1,110 @@
+{
+ "id": "nr_data_providenceri_fy2015_city_employee_salary_schedule",
+ "file": "nr_data_providenceri_fy2015_city_employee_salary_schedule.csv",
+ "questions": [
+  {
+   "question": "how many positions in emergency management have a starting salary of at least 40000?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy2015_city_employee_salary_schedule.csv')\nsub = df[df['Department'] == 'Emergency Management']\nresult = int((sub['Minimum Salary'] >= 40000).sum())",
+   "qid": "nr_data_providenceri_fy2015_city_employee_salary_schedule#1",
+   "pass1": false,
+   "result": 0,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "average maximum salary for internal audit positions",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "93293.38",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy2015_city_employee_salary_schedule.csv')\nsub = df[df['Department'] == 'Internal Audit Office']\nresult = round(float(sub['Maximum Salary'].mean()), 2)",
+   "qid": "nr_data_providenceri_fy2015_city_employee_salary_schedule#2",
+   "pass1": false,
+   "result": null,
+   "error": null,
+   "reject1": "no result"
+  },
+  {
+   "question": "What is the total maximum salary of all positions listed under the Bureau of Licenses?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "255899.25",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy2015_city_employee_salary_schedule.csv')\nsub = df[df['Department'] == 'Bureau of Licenses']\nresult = round(float(sub['Maximum Salary'].sum()), 2)",
+   "qid": "nr_data_providenceri_fy2015_city_employee_salary_schedule#3",
+   "pass1": false,
+   "result": 0.0,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "What is the total minimum salary for all job titles in Arts, Culture & Tourism?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "278097.99",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy2015_city_employee_salary_schedule.csv')\nsub = df[df['Department'] == 'Arts, Culture & Tourism']\nresult = round(float(sub['Minimum Salary'].sum()), 2)",
+   "qid": "nr_data_providenceri_fy2015_city_employee_salary_schedule#4",
+   "pass1": false,
+   "result": 0.0,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "top 3 employee titles with the highest maximum salary",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Dir. of Economic Development\", \"General Manager, WSB\", \"Commissioner,Public Safety\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy2015_city_employee_salary_schedule.csv')\nresult = df.nlargest(3, 'Maximum Salary')['Employee Title'].tolist()",
+   "qid": "nr_data_providenceri_fy2015_city_employee_salary_schedule#5",
+   "pass1": true,
+   "result": [
+    "Dir. of Economic Development  ",
+    "General Manager, WSB          ",
+    "Commissioner,Public Safety    "
+   ],
+   "error": null,
+   "reject1": null,
+   "pass2": true,
+   "check_stated": "[\"Dir. of Economic Development\", \"General Manager, WSB\", \"Commissioner,Public Safety\"]",
+   "check_program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy2015_city_employee_salary_schedule.csv')\nresult = df.nlargest(3, 'Maximum Salary')['Employee Title'].tolist()",
+   "check_result": [
+    "Dir. of Economic Development  ",
+    "General Manager, WSB          ",
+    "Commissioner,Public Safety    "
+   ],
+   "check_error": null,
+   "reject2": null
+  },
+  {
+   "question": "Which municipal department has the highest number of job titles listed in the schedule?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Police",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy2015_city_employee_salary_schedule.csv')\nresult = str(df['Department'].value_counts().idxmax())",
+   "qid": "nr_data_providenceri_fy2015_city_employee_salary_schedule#6",
+   "pass1": true,
+   "result": "Police                        ",
+   "error": null,
+   "reject1": null,
+   "pass2": true,
+   "check_stated": "Police",
+   "check_program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy2015_city_employee_salary_schedule.csv')\nresult = df.groupby('Department')['Employee Title'].nunique().idxmax()",
+   "check_result": "Police                        ",
+   "check_error": null,
+   "reject2": null
+  }
+ ]
+}

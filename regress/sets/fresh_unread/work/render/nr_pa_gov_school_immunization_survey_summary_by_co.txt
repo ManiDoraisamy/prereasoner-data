@@ -1,0 +1,1358 @@
+FILE nr_pa_gov_school_immunization_survey_summary_by_co.xlsx (Excel workbook) with 69 sheet(s): ["Document map", "Sheet2", "Sheet3", "Sheet4", "Sheet5", "Sheet6", "Sheet7", "Sheet8", "Sheet9", "Sheet10", "Sheet11", "Sheet12", "Sheet13", "Sheet14", "Sheet15", "Sheet16", "Sheet17", "Sheet18", "Sheet19", "Sheet20", "Sheet21", "Sheet22", "Sheet23", "Sheet24", "Sheet25", "Sheet26", "Sheet27", "Sheet28", "Sheet29", "Sheet30", "Sheet31", "Sheet32", "Sheet33", "Sheet34", "Sheet35", "Sheet36", "Sheet37", "Sheet38", "Sheet39", "Sheet40", "Sheet41", "Sheet42", "Sheet43", "Sheet44", "Sheet45", "Sheet46", "Sheet47", "Sheet48", "Sheet49", "Sheet50", "Sheet51", "Sheet52", "Sheet53", "Sheet54", "Sheet55", "Sheet56", "Sheet57", "Sheet58", "Sheet59", "Sheet60", "Sheet61", "Sheet62", "Sheet63", "Sheet64", "Sheet65", "Sheet66", "Sheet67", "Sheet68", "Sheet69"]
+
+### Sheet "Document map": 68 rows x 2 columns (Excel rows 1..68, columns A..B)
+merged cells: A1:AG1, B5:AG5, B36:AG36, B45:AG45, B63:AG63, B41:AG41, B32:AG32, B4:AG4, B35:AG35, B26:AG26, B50:AG50, B62:AG62, B7:AG7, B25:AG25, B47:AG47, B3:AG3, B16:AG16, B54:AG54, B46:AG46, B59:AG59, B22:AG22, B66:AG66, B31:AG31, B27:AG27, B43:AG43, B12:AG12, B18:AG18, B56:AG56, B52:AG52, B21:AG21, B48:AG48, B58:AG58, B39:AG39, B11:AG11, B2:AG2, B42:AG42, B14:AG14, B60:AG60, B67:AG67, B23:AG23
+(whole sheet shown; Excel row numbers)
+r1: A=SurveySummaryCounty_2018up_External
+r2: B=01 - Adams
+r3: B=02 - Allegheny
+r4: B=03 - Armstrong
+r5: B=04 - Beaver
+r6: B=05 - Bedford
+r7: B=06 - Berks
+r8: B=07 - Blair
+r9: B=08 - Bradford
+r10: B=09 - Bucks
+r11: B=10 - Butler
+r12: B=11 - Cambria
+r13: B=12 - Cameron
+r14: B=13 - Carbon
+r15: B=14 - Centre
+r16: B=15 - Chester
+r17: B=16 - Clarion
+r18: B=17 - Clearfield
+r19: B=18 - Clinton
+r20: B=19 - Columbia
+r21: B=20 - Crawford
+r22: B=21 - Cumberland
+r23: B=22 - Dauphin
+r24: B=23 - Delaware
+r25: B=24 - Elk
+r26: B=25 - Erie
+r27: B=26 - Fayette
+r28: B=27 - Forest
+r29: B=28 - Franklin
+r30: B=29 - Fulton
+r31: B=30 - Greene
+r32: B=31 - Huntingdon
+r33: B=32 - Indiana
+r34: B=33 - Jefferson
+r35: B=34 - Juniata
+r36: B=35 - Lackawanna
+r37: B=36 - Lancaster
+r38: B=37 - Lawrence
+r39: B=38 - Lebanon
+r40: B=39 - Lehigh
+r41: B=40 - Luzerne
+r42: B=41 - Lycoming
+r43: B=42 - McKean
+r44: B=43 - Mercer
+r45: B=44 - Mifflin
+r46: B=45 - Monroe
+r47: B=46 - Montgomery
+r48: B=47 - Montour
+r49: B=48 - Northampton
+r50: B=49 - Northumberland
+r51: B=50 - Perry
+r52: B=51 - Philadelphia
+r53: B=52 - Pike
+r54: B=53 - Potter
+r55: B=54 - Schuylkill
+r56: B=55 - Snyder
+r57: B=56 - Somerset
+r58: B=57 - Sullivan
+r59: B=58 - Susquehanna
+r60: B=59 - Tioga
+r61: B=60 - Union
+r62: B=61 - Venango
+r63: B=62 - Warren
+r64: B=63 - Washington
+r65: B=64 - Wayne
+r66: B=65 - Westmoreland
+r67: B=66 - Wyoming
+r68: B=67 - York
+
+### Sheet "Sheet2": 17 rows x 22 columns (Excel rows 1..17, columns A..V)
+merged cells: V12:W12, D10:E10, A15:B15, A11:B11, G2:Q2, V14:W14, A1:D4, V13:W13, A16:E16, V10:W10, F13:H13, D11:E11, D13:E13, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, F11:H11, D12:E12, F10:H10, F16:H16, A17:W17, V16:W16, A8:W8, D15:E15, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: A=County: 01 - Adams
+r9: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r10: A=Kindergarten - Total | C=1023 | D=975 | F=973 | I=973 | J=981 | K=3 | L=976 | Q=3 | S=23 | T=9 | U=10 | V=0
+r11: A=Percentage: | D=0.9530791789 | F=0.9511241447 | I=0.9511241447 | J=0.9589442815 | K=0.00293255132 | L=0.954056696 | Q=0.00293255132 | S=0.02248289345 | T=0.008797653959 | U=0.009775171065
+r12: A=7th Grade - Total | C=1200 | D=1154 | F=1151 | I=1150 | J=1150 | K=6 | L=1145 | M=1126 | N=1122 | Q=8 | S=37 | T=18 | U=6 | V=0
+r13: A=Percentage: | D=0.9616666667 | F=0.9591666667 | I=0.9583333333 | J=0.9583333333 | K=0.005 | L=0.9541666667 | M=0.9383333333 | N=0.935 | Q=0.006666666667 | S=0.03083333333 | T=0.015 | U=0.005
+r14: A=12th Grade - Total | C=1175 | D=1140 | F=1132 | I=1135 | J=1134 | K=8 | L=1127 | M=1127 | O=136 | P=967 | Q=16 | S=42 | T=25 | U=10 | V=1
+r15: A=Percentage: | D=0.970212766 | F=0.9634042553 | I=0.9659574468 | J=0.965106383 | K=0.006808510638 | L=0.9591489362 | M=0.9591489362 | O=0.1157446809 | P=0.8229787234 | Q=0.01361702128 | S=0.03574468085 | T=0.02127659574 | U=0.008510638298
+r16: A=Number of schools reporting: | F=32
+r17: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet3": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 02 - Allegheny
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=11285 | D=10728 | F=10682 | I=10701 | J=10839 | K=34 | L=10626 | Q=131 | S=193 | T=151 | U=235 | V=3
+r10: A=Percentage: | D=0.9506424457 | F=0.9465662384 | I=0.9482498892 | J=0.9604785113 | K=0.003012848914 | L=0.941603899 | Q=0.01160832964 | S=0.01710234825 | T=0.01338059371 | U=0.02082410279
+r11: A=7th Grade - Total | C=11649 | D=11365 | F=11342 | I=11341 | J=11370 | K=42 | L=11288 | M=11047 | N=11019 | Q=76 | S=244 | T=159 | U=161 | V=10
+r12: A=Percentage: | D=0.9756202249 | F=0.9736458065 | I=0.9735599622 | J=0.9760494463 | K=0.003605459696 | L=0.9690102155 | M=0.9483217444 | N=0.9459181046 | Q=0.006524165164 | S=0.02094600395 | T=0.01364924028 | U=0.01382092884
+r13: A=12th Grade - Total | C=10915 | D=10618 | F=10557 | I=10620 | J=10651 | K=134 | L=10479 | M=10631 | O=685 | P=9592 | Q=132 | S=224 | T=170 | U=180 | V=11
+r14: A=Percentage: | D=0.9727897389 | F=0.9672010994 | I=0.972972973 | J=0.9758131012 | K=0.01227668346 | L=0.9600549702 | M=0.9739807604 | O=0.06275767293 | P=0.8787906551 | Q=0.01209344938 | S=0.02052221713 | T=0.01557489693 | U=0.01649106734
+r15: A=Number of schools reporting: | F=338
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet4": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 03 - Armstrong
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=613 | D=588 | F=587 | I=585 | J=593 | K=0 | L=583 | Q=3 | S=14 | T=9 | U=5 | V=0
+r10: A=Percentage: | D=0.9592169657 | F=0.9575856444 | I=0.9543230016 | J=0.9673735726 | L=0.9510603589 | Q=0.004893964111 | S=0.02283849918 | T=0.01468189233 | U=0.008156606852
+r11: A=7th Grade - Total | C=785 | D=721 | F=723 | I=725 | J=722 | K=0 | L=723 | M=704 | N=697 | Q=2 | S=56 | T=22 | U=11 | V=0
+r12: A=Percentage: | D=0.9184713376 | F=0.9210191083 | I=0.923566879 | J=0.9197452229 | L=0.9210191083 | M=0.8968152866 | N=0.8878980892 | Q=0.002547770701 | S=0.07133757962 | T=0.02802547771 | U=0.01401273885
+r13: A=12th Grade - Total | C=636 | D=619 | F=615 | I=610 | J=619 | K=2 | L=608 | M=604 | O=7 | P=565 | Q=5 | S=33 | T=18 | U=14 | V=0
+r14: A=Percentage: | D=0.9732704403 | F=0.9669811321 | I=0.9591194969 | J=0.9732704403 | K=0.003144654088 | L=0.9559748428 | M=0.9496855346 | O=0.01100628931 | P=0.8883647799 | Q=0.00786163522 | S=0.05188679245 | T=0.02830188679 | U=0.02201257862
+r15: A=Number of schools reporting: | F=34
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet5": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 04 - Beaver
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1883 | D=1759 | F=1769 | I=1770 | J=1786 | K=1 | L=1760 | Q=2 | S=90 | T=55 | U=21 | V=0
+r10: A=Percentage: | D=0.9341476367 | F=0.9394583112 | I=0.9399893787 | J=0.9484864578 | K=0.0005310674456 | L=0.9346787042 | Q=0.001062134891 | S=0.0477960701 | T=0.02920870951 | U=0.01115241636
+r11: A=7th Grade - Total | C=2616 | D=2544 | F=2534 | I=2541 | J=2538 | K=8 | L=2533 | M=2314 | N=2293 | Q=14 | S=122 | T=40 | U=42 | V=0
+r12: A=Percentage: | D=0.9724770642 | F=0.9686544343 | I=0.9713302752 | J=0.9701834862 | K=0.003058103976 | L=0.9682721713 | M=0.8845565749 | N=0.876529052 | Q=0.005351681957 | S=0.04663608563 | T=0.01529051988 | U=0.01605504587
+r13: A=12th Grade - Total | C=3122 | D=3066 | F=3064 | I=3061 | J=3055 | K=22 | L=3017 | M=3024 | O=259 | P=2450 | Q=24 | S=111 | T=55 | U=40 | V=0
+r14: A=Percentage: | D=0.9820627803 | F=0.9814221653 | I=0.9804612428 | J=0.9785393978 | K=0.007046764894 | L=0.966367713 | M=0.9686098655 | O=0.08295964126 | P=0.7847533632 | Q=0.007687379885 | S=0.03555413197 | T=0.01761691224 | U=0.01281229981
+r15: A=Number of schools reporting: | F=59
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet6": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 05 - Bedford
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=432 | D=417 | F=415 | I=414 | J=419 | K=0 | L=413 | Q=2 | S=9 | T=7 | U=1 | V=0
+r10: A=Percentage: | D=0.9652777778 | F=0.9606481481 | I=0.9583333333 | J=0.9699074074 | L=0.9560185185 | Q=0.00462962963 | S=0.02083333333 | T=0.0162037037 | U=0.002314814815
+r11: A=7th Grade - Total | C=490 | D=471 | F=467 | I=471 | J=476 | K=3 | L=466 | M=467 | N=464 | Q=2 | S=10 | T=9 | U=4 | V=0
+r12: A=Percentage: | D=0.9612244898 | F=0.9530612245 | I=0.9612244898 | J=0.9714285714 | K=0.00612244898 | L=0.9510204082 | M=0.9530612245 | N=0.9469387755 | Q=0.004081632653 | S=0.02040816327 | T=0.01836734694 | U=0.008163265306
+r13: A=12th Grade - Total | C=476 | D=467 | F=463 | I=462 | J=466 | K=6 | L=462 | M=464 | O=6 | P=453 | Q=6 | S=9 | T=12 | U=5 | V=1
+r14: A=Percentage: | D=0.981092437 | F=0.9726890756 | I=0.9705882353 | J=0.9789915966 | K=0.01260504202 | L=0.9705882353 | M=0.974789916 | O=0.01260504202 | P=0.9516806723 | Q=0.01260504202 | S=0.01890756303 | T=0.02521008403 | U=0.01050420168
+r15: A=Number of schools reporting: | F=26
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet7": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 06 - Berks
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=4916 | D=4621 | F=4608 | I=4619 | J=4662 | K=3 | L=4595 | Q=24 | S=89 | T=43 | U=92 | V=2
+r10: A=Percentage: | D=0.9399918633 | F=0.9373474369 | I=0.9395850285 | J=0.9483319772 | K=0.0006102522376 | L=0.9347030106 | Q=0.004882017901 | S=0.01810414972 | T=0.008746948739 | U=0.01871440195
+r11: A=7th Grade - Total | C=5606 | D=5417 | F=5390 | I=5402 | J=5403 | K=37 | L=5354 | M=5258 | N=5242 | Q=17 | S=94 | T=109 | U=95 | V=3
+r12: A=Percentage: | D=0.966286122 | F=0.9614698537 | I=0.9636104174 | J=0.9637887977 | K=0.006600071352 | L=0.9550481627 | M=0.9379236532 | N=0.9350695683 | Q=0.003032465216 | S=0.01676774884 | T=0.01944345344 | U=0.01694612915
+r13: A=12th Grade - Total | C=5509 | D=5397 | F=5360 | I=5388 | J=5337 | K=45 | L=5315 | M=5359 | O=116 | P=5036 | Q=22 | S=113 | T=85 | U=169 | V=40
+r14: A=Percentage: | D=0.9796696315 | F=0.9729533491 | I=0.9780359412 | J=0.9687783627 | K=0.008168451625 | L=0.9647848974 | M=0.9727718279 | O=0.02105645308 | P=0.9141404974 | Q=0.003993465239 | S=0.02051188964 | T=0.01542929751 | U=0.03067707388
+r15: A=Number of schools reporting: | F=143
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet8": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 07 - Blair
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1237 | D=1185 | F=1181 | I=1182 | J=1186 | K=13 | L=1166 | Q=2 | S=43 | T=13 | U=7 | V=0
+r10: A=Percentage: | D=0.9579628133 | F=0.9547291835 | I=0.9555375909 | J=0.9587712207 | K=0.01050929669 | L=0.9426030719 | Q=0.001616814875 | S=0.03476151981 | T=0.01050929669 | U=0.005658852061
+r11: A=7th Grade - Total | C=1498 | D=1425 | F=1422 | I=1420 | J=1425 | K=8 | L=1412 | M=1397 | N=1395 | Q=2 | S=38 | T=46 | U=10 | V=0
+r12: A=Percentage: | D=0.9512683578 | F=0.9492656876 | I=0.9479305741 | J=0.9512683578 | K=0.005340453939 | L=0.9425901202 | M=0.932576769 | N=0.9312416555 | Q=0.001335113485 | S=0.02536715621 | T=0.03070761015 | U=0.006675567423
+r13: A=12th Grade - Total | C=1334 | D=1315 | F=1312 | I=1310 | J=1310 | K=11 | L=1302 | M=1315 | O=3 | P=1230 | Q=8 | S=36 | T=11 | U=5 | V=0
+r14: A=Percentage: | D=0.9857571214 | F=0.9835082459 | I=0.9820089955 | J=0.9820089955 | K=0.008245877061 | L=0.976011994 | M=0.9857571214 | O=0.002248875562 | P=0.9220389805 | Q=0.005997001499 | S=0.02698650675 | T=0.008245877061 | U=0.003748125937
+r15: A=Number of schools reporting: | F=55
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet9": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 08 - Bradford
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=674 | D=624 | F=623 | I=619 | J=624 | K=0 | L=615 | Q=2 | S=37 | T=9 | U=8 | V=0
+r10: A=Percentage: | D=0.9258160237 | F=0.9243323442 | I=0.9183976261 | J=0.9258160237 | L=0.912462908 | Q=0.00296735905 | S=0.05489614243 | T=0.01335311573 | U=0.0118694362
+r11: A=7th Grade - Total | C=666 | D=627 | F=628 | I=627 | J=633 | K=1 | L=626 | M=609 | N=607 | Q=2 | S=44 | T=6 | U=4 | V=0
+r12: A=Percentage: | D=0.9414414414 | F=0.9429429429 | I=0.9414414414 | J=0.9504504505 | K=0.001501501502 | L=0.9399399399 | M=0.9144144144 | N=0.9114114114 | Q=0.003003003003 | S=0.06606606607 | T=0.009009009009 | U=0.006006006006
+r13: A=12th Grade - Total | C=648 | D=627 | F=623 | I=624 | J=627 | K=6 | L=620 | M=620 | O=2 | P=585 | Q=2 | S=36 | T=7 | U=10 | V=0
+r14: A=Percentage: | D=0.9675925926 | F=0.9614197531 | I=0.962962963 | J=0.9675925926 | K=0.009259259259 | L=0.9567901235 | M=0.9567901235 | O=0.003086419753 | P=0.9027777778 | Q=0.003086419753 | S=0.05555555556 | T=0.01080246914 | U=0.01543209877
+r15: A=Number of schools reporting: | F=22
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet10": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 09 - Bucks
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=6124 | D=5807 | F=5771 | I=5793 | J=5862 | K=54 | L=5726 | Q=27 | S=108 | T=103 | U=222 | V=3
+r10: A=Percentage: | D=0.9482364468 | F=0.942357936 | I=0.9459503592 | J=0.9572175049 | K=0.008817766166 | L=0.9350097975 | Q=0.004408883083 | S=0.01763553233 | T=0.0168190725 | U=0.03625081646
+r11: A=7th Grade - Total | C=7328 | D=7105 | F=7122 | I=7130 | J=7126 | K=84 | L=7047 | M=6901 | N=6901 | Q=80 | S=142 | T=101 | U=133 | V=1
+r12: A=Percentage: | D=0.9695687773 | F=0.9718886463 | I=0.9729803493 | J=0.9724344978 | K=0.0114628821 | L=0.9616539301 | M=0.9417303493 | N=0.9417303493 | Q=0.01091703057 | S=0.01937772926 | T=0.01378275109 | U=0.01814956332
+r13: A=12th Grade - Total | C=7705 | D=7485 | F=7456 | I=7490 | J=7490 | K=128 | L=7362 | M=7509 | O=180 | P=6743 | Q=141 | S=127 | T=133 | U=350 | V=0
+r14: A=Percentage: | D=0.9714471123 | F=0.9676833225 | I=0.9720960415 | J=0.9720960415 | K=0.01661258923 | L=0.9554834523 | M=0.9745619727 | O=0.0233614536 | P=0.8751460091 | Q=0.01829980532 | S=0.01648280337 | T=0.01726151849 | U=0.04542504867
+r15: A=Number of schools reporting: | F=170
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet11": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 10 - Butler
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1971 | D=1850 | F=1846 | I=1839 | J=1857 | K=8 | L=1832 | Q=7 | S=40 | T=56 | U=17 | V=0
+r10: A=Percentage: | D=0.9386098427 | F=0.936580416 | I=0.9330289193 | J=0.9421613394 | K=0.004058853374 | L=0.9294774226 | Q=0.003551496702 | S=0.02029426687 | T=0.02841197362 | U=0.00862506342
+r11: A=7th Grade - Total | C=1994 | D=1918 | F=1914 | I=1909 | J=1908 | K=8 | L=1903 | M=1839 | N=1837 | Q=4 | S=39 | T=68 | U=15 | V=0
+r12: A=Percentage: | D=0.961885657 | F=0.9598796389 | I=0.9573721163 | J=0.9568706118 | K=0.004012036108 | L=0.9543630893 | M=0.9222668004 | N=0.9212637914 | Q=0.002006018054 | S=0.01955867603 | T=0.03410230692 | U=0.007522567703
+r13: A=12th Grade - Total | C=2050 | D=1986 | F=1972 | I=1962 | J=1976 | K=17 | L=1955 | M=1959 | O=32 | P=1843 | Q=5 | S=44 | T=68 | U=13 | V=0
+r14: A=Percentage: | D=0.9687804878 | F=0.9619512195 | I=0.9570731707 | J=0.963902439 | K=0.008292682927 | L=0.9536585366 | M=0.9556097561 | O=0.0156097561 | P=0.8990243902 | Q=0.00243902439 | S=0.02146341463 | T=0.03317073171 | U=0.006341463415
+r15: A=Number of schools reporting: | F=51
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet12": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 11 - Cambria
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1229 | D=1175 | F=1177 | I=1173 | J=1185 | K=1 | L=1171 | Q=4 | S=15 | T=26 | U=16 | V=1
+r10: A=Percentage: | D=0.9560618389 | F=0.9576891782 | I=0.9544344996 | J=0.9641985354 | K=0.0008136696501 | L=0.9528071603 | Q=0.0032546786 | S=0.01220504475 | T=0.0211554109 | U=0.0130187144
+r11: A=7th Grade - Total | C=1328 | D=1299 | F=1297 | I=1297 | J=1301 | K=0 | L=1298 | M=1266 | N=1266 | Q=2 | S=13 | T=26 | U=20 | V=1
+r12: A=Percentage: | D=0.9781626506 | F=0.9766566265 | I=0.9766566265 | J=0.9796686747 | L=0.9774096386 | M=0.953313253 | N=0.953313253 | Q=0.001506024096 | S=0.009789156627 | T=0.01957831325 | U=0.01506024096
+r13: A=12th Grade - Total | C=1343 | D=1316 | F=1308 | I=1312 | J=1315 | K=3 | L=1311 | M=1308 | O=163 | P=1078 | Q=6 | S=30 | T=26 | U=18 | V=0
+r14: A=Percentage: | D=0.9798957558 | F=0.9739389427 | I=0.9769173492 | J=0.9791511541 | K=0.002233804914 | L=0.9761727476 | M=0.9739389427 | O=0.121370067 | P=0.8026805659 | Q=0.004467609829 | S=0.02233804914 | T=0.01935964259 | U=0.01340282949
+r15: A=Number of schools reporting: | F=47
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet13": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 12 - Cameron
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=38 | D=38 | F=38 | I=37 | J=38 | K=0 | L=37 | Q=0 | S=0 | T=0 | U=0 | V=0
+r10: A=Percentage: | D=1 | F=1 | I=0.9736842105 | J=1 | L=0.9736842105
+r11: A=7th Grade - Total | C=33 | D=33 | F=33 | I=33 | J=33 | K=0 | L=33 | M=33 | N=33 | Q=0 | S=0 | T=0 | U=0 | V=0
+r12: A=Percentage: | D=1 | F=1 | I=1 | J=1 | L=1 | M=1 | N=1
+r13: A=12th Grade - Total | C=32 | D=31 | F=32 | I=32 | J=31 | K=3 | L=29 | M=31 | O=1 | P=29 | Q=0 | S=0 | T=1 | U=0 | V=0
+r14: A=Percentage: | D=0.96875 | F=1 | I=1 | J=0.96875 | K=0.09375 | L=0.90625 | M=0.96875 | O=0.03125 | P=0.90625 | T=0.03125
+r15: A=Number of schools reporting: | F=2
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet14": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 13 - Carbon
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=630 | D=607 | F=607 | I=604 | J=607 | K=1 | L=604 | Q=1 | S=13 | T=9 | U=9 | V=0
+r10: A=Percentage: | D=0.9634920635 | F=0.9634920635 | I=0.9587301587 | J=0.9634920635 | K=0.001587301587 | L=0.9587301587 | Q=0.001587301587 | S=0.02063492063 | T=0.01428571429 | U=0.01428571429
+r11: A=7th Grade - Total | C=619 | D=605 | F=603 | I=606 | J=605 | K=1 | L=604 | M=586 | N=585 | Q=4 | S=13 | T=8 | U=1 | V=0
+r12: A=Percentage: | D=0.9773828756 | F=0.9741518578 | I=0.9789983845 | J=0.9773828756 | K=0.001615508885 | L=0.9757673667 | M=0.9466882068 | N=0.9450726979 | Q=0.006462035541 | S=0.02100161551 | T=0.01292407108 | U=0.001615508885
+r13: A=12th Grade - Total | C=666 | D=640 | F=643 | I=641 | J=641 | K=6 | L=634 | M=638 | O=101 | P=515 | Q=7 | S=21 | T=15 | U=10 | V=0
+r14: A=Percentage: | D=0.960960961 | F=0.9654654655 | I=0.9624624625 | J=0.9624624625 | K=0.009009009009 | L=0.951951952 | M=0.957957958 | O=0.1516516517 | P=0.7732732733 | Q=0.01051051051 | S=0.03153153153 | T=0.02252252252 | U=0.01501501502
+r15: A=Number of schools reporting: | F=22
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet15": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 14 - Centre
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1008 | D=969 | F=970 | I=965 | J=976 | K=6 | L=955 | Q=0 | S=12 | T=21 | U=12 | V=0
+r10: A=Percentage: | D=0.9613095238 | F=0.9623015873 | I=0.9573412698 | J=0.9682539683 | K=0.005952380952 | L=0.9474206349 | S=0.0119047619 | T=0.02083333333 | U=0.0119047619
+r11: A=7th Grade - Total | C=1190 | D=1081 | F=1064 | I=1068 | J=1066 | K=3 | L=1058 | M=1045 | N=1043 | Q=3 | S=25 | T=92 | U=21 | V=0
+r12: A=Percentage: | D=0.9084033613 | F=0.8941176471 | I=0.8974789916 | J=0.8957983193 | K=0.002521008403 | L=0.8890756303 | M=0.8781512605 | N=0.8764705882 | Q=0.002521008403 | S=0.02100840336 | T=0.07731092437 | U=0.01764705882
+r13: A=12th Grade - Total | C=1152 | D=1121 | F=1118 | I=1119 | J=1121 | K=14 | L=1102 | M=1112 | O=32 | P=989 | Q=9 | S=28 | T=25 | U=34 | V=0
+r14: A=Percentage: | D=0.9730902778 | F=0.9704861111 | I=0.9713541667 | J=0.9730902778 | K=0.01215277778 | L=0.9565972222 | M=0.9652777778 | O=0.02777777778 | P=0.8585069444 | Q=0.0078125 | S=0.02430555556 | T=0.02170138889 | U=0.02951388889
+r15: A=Number of schools reporting: | F=69
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet16": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 15 - Chester
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=6188 | D=5877 | F=5852 | I=5847 | J=5892 | K=10 | L=5815 | Q=26 | S=93 | T=140 | U=138 | V=0
+r10: A=Percentage: | D=0.949741435 | F=0.9457013575 | I=0.944893342 | J=0.9521654816 | K=0.001616031028 | L=0.9397220427 | Q=0.004201680672 | S=0.01502908856 | T=0.02262443439 | U=0.02230122818
+r11: A=7th Grade - Total | C=7525 | D=7043 | F=7010 | I=7037 | J=7030 | K=63 | L=6974 | M=6803 | N=6787 | Q=16 | S=138 | T=283 | U=122 | V=11
+r12: A=Percentage: | D=0.9359468439 | F=0.9315614618 | I=0.9351495017 | J=0.9342192691 | K=0.008372093023 | L=0.9267774086 | M=0.9040531561 | N=0.9019269103 | Q=0.002126245847 | S=0.01833887043 | T=0.03760797342 | U=0.01621262458
+r13: A=12th Grade - Total | C=8188 | D=8010 | F=8012 | I=8021 | J=8015 | K=433 | L=7587 | M=7971 | O=266 | P=7398 | Q=43 | S=102 | T=166 | U=271 | V=11
+r14: A=Percentage: | D=0.9782608696 | F=0.9785051295 | I=0.979604299 | J=0.9788715193 | K=0.05288226673 | L=0.9265999023 | M=0.9734978017 | O=0.03248656571 | P=0.9035173425 | Q=0.005251587689 | S=0.01245725452 | T=0.02027357108 | U=0.03309721544
+r15: A=Number of schools reporting: | F=212
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet17": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 16 - Clarion
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=426 | D=408 | F=406 | I=405 | J=415 | K=1 | L=402 | Q=0 | S=6 | T=5 | U=6 | V=0
+r10: A=Percentage: | D=0.9577464789 | F=0.9530516432 | I=0.9507042254 | J=0.9741784038 | K=0.00234741784 | L=0.9436619718 | S=0.01408450704 | T=0.0117370892 | U=0.01408450704
+r11: A=7th Grade - Total | C=430 | D=401 | F=396 | I=396 | J=403 | K=2 | L=395 | M=389 | N=388 | Q=1 | S=11 | T=23 | U=2 | V=0
+r12: A=Percentage: | D=0.9325581395 | F=0.9209302326 | I=0.9209302326 | J=0.9372093023 | K=0.004651162791 | L=0.9186046512 | M=0.9046511628 | N=0.9023255814 | Q=0.002325581395 | S=0.02558139535 | T=0.05348837209 | U=0.004651162791
+r13: A=12th Grade - Total | C=355 | D=350 | F=343 | I=341 | J=345 | K=4 | L=338 | M=339 | O=76 | P=258 | Q=0 | S=7 | T=9 | U=1 | V=0
+r14: A=Percentage: | D=0.985915493 | F=0.9661971831 | I=0.9605633803 | J=0.9718309859 | K=0.01126760563 | L=0.9521126761 | M=0.9549295775 | O=0.214084507 | P=0.7267605634 | S=0.01971830986 | T=0.02535211268 | U=0.002816901408
+r15: A=Number of schools reporting: | F=24
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet18": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 17 - Clearfield
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=855 | D=818 | F=813 | I=809 | J=826 | K=0 | L=809 | Q=1 | S=16 | T=28 | U=6 | V=0
+r10: A=Percentage: | D=0.9567251462 | F=0.950877193 | I=0.9461988304 | J=0.9660818713 | L=0.9461988304 | Q=0.001169590643 | S=0.01871345029 | T=0.03274853801 | U=0.00701754386
+r11: A=7th Grade - Total | C=901 | D=870 | F=865 | I=862 | J=872 | K=3 | L=860 | M=818 | N=813 | Q=8 | S=13 | T=54 | U=7 | V=0
+r12: A=Percentage: | D=0.9655937847 | F=0.9600443951 | I=0.9567147614 | J=0.9678135405 | K=0.00332963374 | L=0.9544950055 | M=0.9078801332 | N=0.9023307436 | Q=0.008879023307 | S=0.01442841287 | T=0.05993340733 | U=0.007769145394
+r13: A=12th Grade - Total | C=765 | D=754 | F=751 | I=754 | J=757 | K=10 | L=744 | M=746 | O=19 | P=701 | Q=8 | S=11 | T=38 | U=8 | V=0
+r14: A=Percentage: | D=0.985620915 | F=0.9816993464 | I=0.985620915 | J=0.9895424837 | K=0.01307189542 | L=0.9725490196 | M=0.9751633987 | O=0.02483660131 | P=0.9163398693 | Q=0.01045751634 | S=0.01437908497 | T=0.04967320261 | U=0.01045751634
+r15: A=Number of schools reporting: | F=35
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet19": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 18 - Clinton
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=308 | D=295 | F=292 | I=294 | J=298 | K=0 | L=294 | Q=0 | S=5 | T=4 | U=3 | V=0
+r10: A=Percentage: | D=0.9577922078 | F=0.9480519481 | I=0.9545454545 | J=0.9675324675 | L=0.9545454545 | S=0.01623376623 | T=0.01298701299 | U=0.00974025974
+r11: A=7th Grade - Total | C=378 | D=323 | F=323 | I=323 | J=322 | K=1 | L=321 | M=304 | N=303 | Q=3 | S=3 | T=56 | U=0 | V=0
+r12: A=Percentage: | D=0.8544973545 | F=0.8544973545 | I=0.8544973545 | J=0.8518518519 | K=0.002645502646 | L=0.8492063492 | M=0.8042328042 | N=0.8015873016 | Q=0.007936507937 | S=0.007936507937 | T=0.1481481481
+r13: A=12th Grade - Total | C=314 | D=310 | F=302 | I=309 | J=310 | K=5 | L=303 | M=310 | O=0 | P=289 | Q=4 | S=1 | T=5 | U=1 | V=0
+r14: A=Percentage: | D=0.9872611465 | F=0.9617834395 | I=0.9840764331 | J=0.9872611465 | K=0.01592356688 | L=0.9649681529 | M=0.9872611465 | P=0.9203821656 | Q=0.0127388535 | S=0.003184713376 | T=0.01592356688 | U=0.003184713376
+r15: A=Number of schools reporting: | F=33
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet20": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 19 - Columbia
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=731 | D=696 | F=693 | I=692 | J=703 | K=1 | L=690 | Q=1 | S=16 | T=6 | U=18 | V=0
+r10: A=Percentage: | D=0.952120383 | F=0.9480164159 | I=0.9466484268 | J=0.9616963064 | K=0.001367989056 | L=0.9439124487 | Q=0.001367989056 | S=0.0218878249 | T=0.008207934337 | U=0.02462380301
+r11: A=7th Grade - Total | C=780 | D=761 | F=759 | I=758 | J=760 | K=2 | L=758 | M=744 | N=741 | Q=2 | S=9 | T=10 | U=8 | V=1
+r12: A=Percentage: | D=0.9756410256 | F=0.9730769231 | I=0.9717948718 | J=0.9743589744 | K=0.002564102564 | L=0.9717948718 | M=0.9538461538 | N=0.95 | Q=0.002564102564 | S=0.01153846154 | T=0.01282051282 | U=0.01025641026
+r13: A=12th Grade - Total | C=800 | D=789 | F=784 | I=782 | J=785 | K=7 | L=776 | M=782 | O=4 | P=756 | Q=13 | S=13 | T=13 | U=4 | V=1
+r14: A=Percentage: | D=0.98625 | F=0.98 | I=0.9775 | J=0.98125 | K=0.00875 | L=0.97 | M=0.9775 | O=0.005 | P=0.945 | Q=0.01625 | S=0.01625 | T=0.01625 | U=0.005
+r15: A=Number of schools reporting: | F=30
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet21": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 20 - Crawford
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=599 | D=571 | F=572 | I=568 | J=573 | K=0 | L=568 | Q=1 | S=13 | T=13 | U=2 | V=0
+r10: A=Percentage: | D=0.9532554257 | F=0.9549248748 | I=0.9482470785 | J=0.9565943239 | L=0.9482470785 | Q=0.001669449082 | S=0.02170283806 | T=0.02170283806 | U=0.003338898164
+r11: A=7th Grade - Total | C=665 | D=620 | F=615 | I=616 | J=615 | K=1 | L=609 | M=596 | N=587 | Q=1 | S=10 | T=42 | U=6 | V=0
+r12: A=Percentage: | D=0.9323308271 | F=0.9248120301 | I=0.9263157895 | J=0.9248120301 | K=0.001503759398 | L=0.9157894737 | M=0.8962406015 | N=0.8827067669 | Q=0.001503759398 | S=0.01503759398 | T=0.06315789474 | U=0.009022556391
+r13: A=12th Grade - Total | C=593 | D=585 | F=584 | I=586 | J=586 | K=7 | L=579 | M=581 | O=17 | P=548 | Q=2 | S=4 | T=10 | U=11 | V=0
+r14: A=Percentage: | D=0.9865092749 | F=0.9848229342 | I=0.9881956155 | J=0.9881956155 | K=0.01180438449 | L=0.976391231 | M=0.9797639123 | O=0.02866779089 | P=0.9241146712 | Q=0.003372681282 | S=0.006745362563 | T=0.01686340641 | U=0.01854974705
+r15: A=Number of schools reporting: | F=37
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet22": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 21 - Cumberland
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=2797 | D=2610 | F=2608 | I=2615 | J=2655 | K=5 | L=2606 | Q=14 | S=64 | T=35 | U=36 | V=0
+r10: A=Percentage: | D=0.9331426528 | F=0.932427601 | I=0.9349302824 | J=0.9492313193 | K=0.001787629603 | L=0.9317125492 | Q=0.005005362889 | S=0.02288165892 | T=0.01251340722 | U=0.01287093314
+r11: A=7th Grade - Total | C=2762 | D=2641 | F=2637 | I=2642 | J=2646 | K=29 | L=2596 | M=2580 | N=2583 | Q=38 | S=57 | T=95 | U=42 | V=0
+r12: A=Percentage: | D=0.9561911658 | F=0.9547429399 | I=0.9565532223 | J=0.9580014482 | K=0.01049963794 | L=0.9398986242 | M=0.9341057205 | N=0.9351918899 | Q=0.01375814627 | S=0.02063721941 | T=0.03439536568 | U=0.01520637219
+r13: A=12th Grade - Total | C=2606 | D=2495 | F=2500 | I=2484 | J=2431 | K=14 | L=2453 | M=2472 | O=24 | P=2362 | Q=30 | S=38 | T=60 | U=42 | V=1
+r14: A=Percentage: | D=0.9574059862 | F=0.9593246355 | I=0.9531849578 | J=0.9328472755 | K=0.005372217959 | L=0.9412893323 | M=0.9485801995 | O=0.0092095165 | P=0.9063699156 | Q=0.01151189563 | S=0.01458173446 | T=0.02302379125 | U=0.01611665388
+r15: A=Number of schools reporting: | F=93
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet23": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 22 - Dauphin
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=4185 | D=3710 | F=3673 | I=3592 | J=3752 | K=1 | L=3581 | Q=14 | S=263 | T=37 | U=76 | V=0
+r10: A=Percentage: | D=0.8864994026 | F=0.8776583035 | I=0.8583034648 | J=0.8965352449 | K=0.000238948626 | L=0.8556750299 | Q=0.003345280765 | S=0.06284348865 | T=0.008841099164 | U=0.01816009558
+r11: A=7th Grade - Total | C=5802 | D=5432 | F=5442 | I=5420 | J=5452 | K=20 | L=5376 | M=4733 | N=4680 | Q=41 | S=317 | T=67 | U=124 | V=0
+r12: A=Percentage: | D=0.9362288866 | F=0.9379524302 | I=0.9341606343 | J=0.9396759738 | K=0.003447087211 | L=0.9265770424 | M=0.8157531886 | N=0.8066184074 | Q=0.007066528783 | S=0.0546363323 | T=0.01154774216 | U=0.02137194071
+r13: A=12th Grade - Total | C=6107 | D=5831 | F=5808 | I=5822 | J=5877 | K=51 | L=5796 | M=5765 | O=362 | P=4624 | Q=50 | S=287 | T=65 | U=111 | V=0
+r14: A=Percentage: | D=0.9548059604 | F=0.9510397904 | I=0.9533322417 | J=0.9623383003 | K=0.00835107254 | L=0.9490748322 | M=0.94399869 | O=0.05927624038 | P=0.7571639103 | Q=0.008187326019 | S=0.04699525135 | T=0.01064352383 | U=0.01817586376
+r15: A=Number of schools reporting: | F=112
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet24": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 23 - Delaware
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=6464 | D=6171 | F=6143 | I=6113 | J=6264 | K=7 | L=6085 | Q=12 | S=64 | T=45 | U=86 | V=1
+r10: A=Percentage: | D=0.9546720297 | F=0.9503403465 | I=0.9456992574 | J=0.9690594059 | K=0.001082920792 | L=0.9413675743 | Q=0.001856435644 | S=0.009900990099 | T=0.006961633663 | U=0.01330445545
+r11: A=7th Grade - Total | C=7088 | D=6897 | F=6894 | I=6913 | J=6902 | K=50 | L=6844 | M=6307 | N=6259 | Q=21 | S=58 | T=47 | U=99 | V=0
+r12: A=Percentage: | D=0.9730530474 | F=0.9726297968 | I=0.9753103837 | J=0.973758465 | K=0.007054176072 | L=0.9655756208 | M=0.8898137698 | N=0.8830417607 | Q=0.00296275395 | S=0.008182844244 | T=0.006630925508 | U=0.01396726862
+r13: A=12th Grade - Total | C=6704 | D=6551 | F=6540 | I=6598 | J=6576 | K=40 | L=6554 | M=6517 | O=195 | P=6080 | Q=31 | S=48 | T=31 | U=75 | V=2
+r14: A=Percentage: | D=0.9771778043 | F=0.9755369928 | I=0.9841885442 | J=0.9809069212 | K=0.005966587112 | L=0.9776252983 | M=0.9721062053 | O=0.02908711217 | P=0.9069212411 | Q=0.004624105012 | S=0.007159904535 | T=0.004624105012 | U=0.01118735084
+r15: A=Number of schools reporting: | F=158
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet25": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 24 - Elk
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=287 | D=278 | F=277 | I=276 | J=282 | K=1 | L=275 | Q=1 | S=4 | T=4 | U=3 | V=0
+r10: A=Percentage: | D=0.968641115 | F=0.9651567944 | I=0.9616724739 | J=0.9825783972 | K=0.003484320557 | L=0.9581881533 | Q=0.003484320557 | S=0.01393728223 | T=0.01393728223 | U=0.01045296167
+r11: A=7th Grade - Total | C=273 | D=270 | F=270 | I=269 | J=268 | K=0 | L=270 | M=267 | N=267 | Q=1 | S=1 | T=6 | U=0 | V=0
+r12: A=Percentage: | D=0.989010989 | F=0.989010989 | I=0.9853479853 | J=0.9816849817 | L=0.989010989 | M=0.978021978 | N=0.978021978 | Q=0.003663003663 | S=0.003663003663 | T=0.02197802198
+r13: A=12th Grade - Total | C=292 | D=289 | F=289 | I=289 | J=287 | K=3 | L=286 | M=287 | O=0 | P=284 | Q=1 | S=5 | T=2 | U=0 | V=0
+r14: A=Percentage: | D=0.9897260274 | F=0.9897260274 | I=0.9897260274 | J=0.9828767123 | K=0.0102739726 | L=0.9794520548 | M=0.9828767123 | P=0.9726027397 | Q=0.003424657534 | S=0.01712328767 | T=0.006849315068
+r15: A=Number of schools reporting: | F=14
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet26": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 25 - Erie
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=2978 | D=2804 | F=2817 | I=2818 | J=2843 | K=4 | L=2805 | Q=11 | S=85 | T=38 | U=52 | V=4
+r10: A=Percentage: | D=0.9415715245 | F=0.9459368704 | I=0.9462726662 | J=0.9546675621 | K=0.001343183345 | L=0.9419073203 | Q=0.003693754197 | S=0.02854264607 | T=0.01276024177 | U=0.01746138348
+r11: A=7th Grade - Total | C=3075 | D=2984 | F=2984 | I=2987 | J=2981 | K=9 | L=2972 | M=2866 | N=2864 | Q=21 | S=94 | T=61 | U=42 | V=3
+r12: A=Percentage: | D=0.9704065041 | F=0.9704065041 | I=0.9713821138 | J=0.9694308943 | K=0.002926829268 | L=0.966504065 | M=0.9320325203 | N=0.9313821138 | Q=0.006829268293 | S=0.03056910569 | T=0.01983739837 | U=0.01365853659
+r13: A=12th Grade - Total | C=2692 | D=2618 | F=2594 | I=2609 | J=2613 | K=28 | L=2576 | M=2608 | O=36 | P=2494 | Q=21 | S=48 | T=47 | U=36 | V=1
+r14: A=Percentage: | D=0.9725111441 | F=0.9635958395 | I=0.9691679049 | J=0.970653789 | K=0.01040118871 | L=0.9569093611 | M=0.9687964339 | O=0.01337295691 | P=0.926448737 | Q=0.00780089153 | S=0.01783060921 | T=0.01745913819 | U=0.01337295691
+r15: A=Number of schools reporting: | F=88
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet27": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 26 - Fayette
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1258 | D=1204 | F=1207 | I=1202 | J=1212 | K=1 | L=1201 | Q=5 | S=22 | T=27 | U=9 | V=0
+r10: A=Percentage: | D=0.9570747218 | F=0.9594594595 | I=0.9554848967 | J=0.9634340223 | K=0.0007949125596 | L=0.9546899841 | Q=0.003974562798 | S=0.01748807631 | T=0.02146263911 | U=0.007154213037
+r11: A=7th Grade - Total | C=1227 | D=1199 | F=1195 | I=1204 | J=1202 | K=1 | L=1195 | M=1170 | N=1174 | Q=4 | S=22 | T=37 | U=4 | V=1
+r12: A=Percentage: | D=0.9771801141 | F=0.9739201304 | I=0.9812550937 | J=0.9796251019 | K=0.000814995925 | L=0.9739201304 | M=0.9535452323 | N=0.956805216 | Q=0.0032599837 | S=0.01792991035 | T=0.03015484923 | U=0.0032599837
+r13: A=12th Grade - Total | C=1070 | D=1051 | F=1047 | I=1047 | J=1047 | K=8 | L=1040 | M=1039 | O=23 | P=968 | Q=2 | S=33 | T=24 | U=2 | V=0
+r14: A=Percentage: | D=0.9822429907 | F=0.9785046729 | I=0.9785046729 | J=0.9785046729 | K=0.007476635514 | L=0.9719626168 | M=0.9710280374 | O=0.0214953271 | P=0.9046728972 | Q=0.001869158879 | S=0.0308411215 | T=0.02242990654 | U=0.001869158879
+r15: A=Number of schools reporting: | F=48
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet28": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 27 - Forest
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=27 | D=23 | F=23 | I=23 | J=23 | K=0 | L=23 | Q=0 | S=0 | T=2 | U=2 | V=0
+r10: A=Percentage: | D=0.8518518519 | F=0.8518518519 | I=0.8518518519 | J=0.8518518519 | L=0.8518518519 | T=0.07407407407 | U=0.07407407407
+r11: A=7th Grade - Total | C=33 | D=32 | F=32 | I=32 | J=32 | K=0 | L=31 | M=31 | N=31 | Q=0 | S=0 | T=1 | U=1 | V=0
+r12: A=Percentage: | D=0.9696969697 | F=0.9696969697 | I=0.9696969697 | J=0.9696969697 | L=0.9393939394 | M=0.9393939394 | N=0.9393939394 | T=0.0303030303 | U=0.0303030303
+r13: A=12th Grade - Total | C=31 | D=29 | F=28 | I=30 | J=30 | K=0 | L=30 | M=27 | O=0 | P=27 | Q=0 | S=0 | T=2 | U=3 | V=0
+r14: A=Percentage: | D=0.935483871 | F=0.9032258065 | I=0.9677419355 | J=0.9677419355 | L=0.9677419355 | M=0.8709677419 | P=0.8709677419 | T=0.06451612903 | U=0.09677419355
+r15: A=Number of schools reporting: | F=4
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet29": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 28 - Franklin
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1525 | D=1434 | F=1429 | I=1426 | J=1448 | K=1 | L=1420 | Q=2 | S=47 | T=20 | U=26 | V=0
+r10: A=Percentage: | D=0.9403278689 | F=0.9370491803 | I=0.9350819672 | J=0.9495081967 | K=0.0006557377049 | L=0.931147541 | Q=0.00131147541 | S=0.03081967213 | T=0.0131147541 | U=0.01704918033
+r11: A=7th Grade - Total | C=1737 | D=1642 | F=1604 | I=1623 | J=1645 | K=34 | L=1594 | M=1596 | N=1580 | Q=10 | S=56 | T=85 | U=31 | V=0
+r12: A=Percentage: | D=0.9453080023 | F=0.9234312032 | I=0.9343696028 | J=0.947035118 | K=0.01957397812 | L=0.9176741508 | M=0.9188255613 | N=0.9096142775 | Q=0.005757052389 | S=0.03223949338 | T=0.04893494531 | U=0.01784686241
+r13: A=12th Grade - Total | C=1743 | D=1715 | F=1711 | I=1712 | J=1715 | K=44 | L=1671 | M=1676 | O=63 | P=1602 | Q=41 | S=30 | T=40 | U=29 | V=5
+r14: A=Percentage: | D=0.983935743 | F=0.9816408491 | I=0.9822145726 | J=0.983935743 | K=0.02524383247 | L=0.9586919105 | M=0.9615605278 | O=0.03614457831 | P=0.9191049914 | Q=0.02352266208 | S=0.01721170396 | T=0.02294893861 | U=0.01663798049
+r15: A=Number of schools reporting: | F=70
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet30": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 29 - Fulton
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=152 | D=148 | F=147 | I=139 | J=148 | K=0 | L=138 | Q=0 | S=4 | T=3 | U=3 | V=0
+r10: A=Percentage: | D=0.9736842105 | F=0.9671052632 | I=0.9144736842 | J=0.9736842105 | L=0.9078947368 | S=0.02631578947 | T=0.01973684211 | U=0.01973684211
+r11: A=7th Grade - Total | C=171 | D=165 | F=164 | I=166 | J=166 | K=2 | L=163 | M=158 | N=157 | Q=0 | S=7 | T=3 | U=0 | V=0
+r12: A=Percentage: | D=0.9649122807 | F=0.9590643275 | I=0.9707602339 | J=0.9707602339 | K=0.01169590643 | L=0.9532163743 | M=0.9239766082 | N=0.918128655 | S=0.04093567251 | T=0.01754385965
+r13: A=12th Grade - Total | C=140 | D=137 | F=137 | I=137 | J=137 | K=3 | L=134 | M=137 | O=6 | P=126 | Q=0 | S=2 | T=3 | U=0 | V=0
+r14: A=Percentage: | D=0.9785714286 | F=0.9785714286 | I=0.9785714286 | J=0.9785714286 | K=0.02142857143 | L=0.9571428571 | M=0.9785714286 | O=0.04285714286 | P=0.9 | S=0.01428571429 | T=0.02142857143
+r15: A=Number of schools reporting: | F=8
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet31": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 30 - Greene
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=393 | D=372 | F=371 | I=374 | J=375 | K=0 | L=373 | Q=0 | S=5 | T=12 | U=4 | V=0
+r10: A=Percentage: | D=0.9465648855 | F=0.9440203562 | I=0.951653944 | J=0.9541984733 | L=0.9491094148 | S=0.01272264631 | T=0.03053435115 | U=0.01017811705
+r11: A=7th Grade - Total | C=383 | D=369 | F=369 | I=368 | J=372 | K=1 | L=366 | M=351 | N=352 | Q=1 | S=7 | T=8 | U=16 | V=0
+r12: A=Percentage: | D=0.9634464752 | F=0.9634464752 | I=0.9608355091 | J=0.9712793734 | K=0.002610966057 | L=0.955613577 | M=0.9164490862 | N=0.9190600522 | Q=0.002610966057 | S=0.0182767624 | T=0.02088772846 | U=0.04177545692
+r13: A=12th Grade - Total | C=346 | D=341 | F=342 | I=340 | J=341 | K=1 | L=337 | M=339 | O=3 | P=316 | Q=4 | S=1 | T=10 | U=18 | V=0
+r14: A=Percentage: | D=0.9855491329 | F=0.9884393064 | I=0.9826589595 | J=0.9855491329 | K=0.00289017341 | L=0.9739884393 | M=0.9797687861 | O=0.008670520231 | P=0.9132947977 | Q=0.01156069364 | S=0.00289017341 | T=0.0289017341 | U=0.05202312139
+r15: A=Number of schools reporting: | F=15
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet32": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 31 - Huntingdon
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=345 | D=333 | F=333 | I=334 | J=334 | K=0 | L=334 | Q=0 | S=8 | T=3 | U=0 | V=1
+r10: A=Percentage: | D=0.9652173913 | F=0.9652173913 | I=0.968115942 | J=0.968115942 | L=0.968115942 | S=0.0231884058 | T=0.008695652174
+r11: A=7th Grade - Total | C=412 | D=396 | F=396 | I=396 | J=396 | K=0 | L=397 | M=391 | N=391 | Q=0 | S=17 | T=5 | U=3 | V=0
+r12: A=Percentage: | D=0.9611650485 | F=0.9611650485 | I=0.9611650485 | J=0.9611650485 | L=0.963592233 | M=0.9490291262 | N=0.9490291262 | S=0.04126213592 | T=0.01213592233 | U=0.007281553398
+r13: A=12th Grade - Total | C=452 | D=449 | F=449 | I=448 | J=448 | K=6 | L=442 | M=445 | O=17 | P=424 | Q=1 | S=6 | T=3 | U=7 | V=0
+r14: A=Percentage: | D=0.9933628319 | F=0.9933628319 | I=0.9911504425 | J=0.9911504425 | K=0.01327433628 | L=0.9778761062 | M=0.9845132743 | O=0.03761061947 | P=0.9380530973 | Q=0.002212389381 | S=0.01327433628 | T=0.006637168142 | U=0.01548672566
+r15: A=Number of schools reporting: | F=21
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet33": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 32 - Indiana
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=606 | D=576 | F=575 | I=575 | J=588 | K=0 | L=575 | Q=1 | S=5 | T=20 | U=6 | V=0
+r10: A=Percentage: | D=0.9504950495 | F=0.9488448845 | I=0.9488448845 | J=0.9702970297 | L=0.9488448845 | Q=0.001650165017 | S=0.008250825083 | T=0.03300330033 | U=0.009900990099
+r11: A=7th Grade - Total | C=901 | D=722 | F=722 | I=720 | J=722 | K=0 | L=720 | M=693 | N=687 | Q=9 | S=87 | T=117 | U=1 | V=0
+r12: A=Percentage: | D=0.8013318535 | F=0.8013318535 | I=0.7991120977 | J=0.8013318535 | L=0.7991120977 | M=0.769145394 | N=0.7624861265 | Q=0.009988901221 | S=0.09655937847 | T=0.1298557159 | U=0.001109877913
+r13: A=12th Grade - Total | C=709 | D=693 | F=691 | I=687 | J=693 | K=2 | L=685 | M=686 | O=18 | P=640 | Q=1 | S=20 | T=20 | U=0 | V=0
+r14: A=Percentage: | D=0.9774330042 | F=0.9746121298 | I=0.9689703808 | J=0.9774330042 | K=0.002820874471 | L=0.9661495063 | M=0.9675599436 | O=0.02538787024 | P=0.9026798307 | Q=0.001410437236 | S=0.02820874471 | T=0.02820874471
+r15: A=Number of schools reporting: | F=77
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet34": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 33 - Jefferson
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=358 | D=334 | F=334 | I=334 | J=337 | K=0 | L=334 | Q=2 | S=6 | T=14 | U=6 | V=0
+r10: A=Percentage: | D=0.9329608939 | F=0.9329608939 | I=0.9329608939 | J=0.9413407821 | L=0.9329608939 | Q=0.005586592179 | S=0.01675977654 | T=0.03910614525 | U=0.01675977654
+r11: A=7th Grade - Total | C=430 | D=368 | F=361 | I=363 | J=363 | K=1 | L=361 | M=354 | N=354 | Q=0 | S=20 | T=51 | U=3 | V=0
+r12: A=Percentage: | D=0.8558139535 | F=0.8395348837 | I=0.8441860465 | J=0.8441860465 | K=0.002325581395 | L=0.8395348837 | M=0.823255814 | N=0.823255814 | S=0.04651162791 | T=0.1186046512 | U=0.006976744186
+r13: A=12th Grade - Total | C=369 | D=363 | F=362 | I=364 | J=364 | K=1 | L=363 | M=361 | O=4 | P=361 | Q=0 | S=6 | T=4 | U=2 | V=0
+r14: A=Percentage: | D=0.9837398374 | F=0.9810298103 | I=0.9864498645 | J=0.9864498645 | K=0.0027100271 | L=0.9837398374 | M=0.9783197832 | O=0.0108401084 | P=0.9783197832 | S=0.0162601626 | T=0.0108401084 | U=0.005420054201
+r15: A=Number of schools reporting: | F=38
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet35": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 34 - Juniata
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=192 | D=180 | F=177 | I=176 | J=180 | K=0 | L=176 | Q=0 | S=11 | T=4 | U=2 | V=0
+r10: A=Percentage: | D=0.9375 | F=0.921875 | I=0.9166666667 | J=0.9375 | L=0.9166666667 | S=0.05729166667 | T=0.02083333333 | U=0.01041666667
+r11: A=7th Grade - Total | C=269 | D=217 | F=213 | I=221 | J=221 | K=4 | L=214 | M=204 | N=201 | Q=0 | S=16 | T=45 | U=3 | V=0
+r12: A=Percentage: | D=0.8066914498 | F=0.7918215613 | I=0.8215613383 | J=0.8215613383 | K=0.01486988848 | L=0.7955390335 | M=0.7583643123 | N=0.7472118959 | S=0.0594795539 | T=0.1672862454 | U=0.01115241636
+r13: A=12th Grade - Total | C=233 | D=224 | F=225 | I=226 | J=222 | K=1 | L=222 | M=223 | O=7 | P=210 | Q=2 | S=8 | T=7 | U=2 | V=0
+r14: A=Percentage: | D=0.9613733906 | F=0.9656652361 | I=0.9699570815 | J=0.9527896996 | K=0.004291845494 | L=0.9527896996 | M=0.9570815451 | O=0.03004291845 | P=0.9012875536 | Q=0.008583690987 | S=0.03433476395 | T=0.03004291845 | U=0.008583690987
+r15: A=Number of schools reporting: | F=23
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet36": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 35 - Lackawanna
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=2336 | D=2253 | F=2250 | I=2257 | J=2278 | K=3 | L=2241 | Q=9 | S=30 | T=12 | U=47 | V=0
+r10: A=Percentage: | D=0.9644691781 | F=0.9631849315 | I=0.9661815068 | J=0.9751712329 | K=0.001284246575 | L=0.9593321918 | Q=0.003852739726 | S=0.01284246575 | T=0.005136986301 | U=0.02011986301
+r11: A=7th Grade - Total | C=2375 | D=2337 | F=2327 | I=2333 | J=2327 | K=6 | L=2325 | M=2247 | N=2249 | Q=13 | S=32 | T=24 | U=41 | V=2
+r12: A=Percentage: | D=0.984 | F=0.9797894737 | I=0.9823157895 | J=0.9797894737 | K=0.002526315789 | L=0.9789473684 | M=0.9461052632 | N=0.9469473684 | Q=0.005473684211 | S=0.01347368421 | T=0.01010526316 | U=0.01726315789
+r13: A=12th Grade - Total | C=3564 | D=2276 | F=2277 | I=2269 | J=2282 | K=9 | L=2265 | M=2211 | O=28 | P=2128 | Q=12 | S=30 | T=23 | U=29 | V=8
+r14: A=Percentage: | D=0.6386083053 | F=0.6388888889 | I=0.63664422 | J=0.640291807 | K=0.002525252525 | L=0.6355218855 | M=0.6203703704 | O=0.00785634119 | P=0.5970819304 | Q=0.003367003367 | S=0.008417508418 | T=0.00645342312 | U=0.008136924804
+r15: A=Number of schools reporting: | F=69
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet37": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 36 - Lancaster
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=5433 | D=4938 | F=4913 | I=4946 | J=5041 | K=29 | L=4886 | Q=24 | S=260 | T=150 | U=291 | V=1
+r10: A=Percentage: | D=0.908890116 | F=0.9042886067 | I=0.9103625989 | J=0.9278483343 | K=0.005337750782 | L=0.8993189766 | Q=0.004417448923 | S=0.04785569667 | T=0.02760905577 | U=0.05356156819
+r11: A=7th Grade - Total | C=6998 | D=6026 | F=5883 | I=5944 | J=5979 | K=161 | L=5744 | M=5665 | N=5603 | Q=44 | S=297 | T=849 | U=74 | V=8
+r12: A=Percentage: | D=0.8611031723 | F=0.8406687625 | I=0.8493855387 | J=0.8543869677 | K=0.02300657331 | L=0.8208059446 | M=0.8095170049 | N=0.8006573307 | Q=0.006287510717 | S=0.04244069734 | T=0.1213203773 | U=0.01057444984
+r13: A=12th Grade - Total | C=5594 | D=5375 | F=5359 | I=5385 | J=5385 | K=149 | L=5226 | M=5327 | O=193 | P=4960 | Q=230 | S=189 | T=179 | U=49 | V=2
+r14: A=Percentage: | D=0.9608509117 | F=0.9579907043 | I=0.9626385413 | J=0.9626385413 | K=0.02663568109 | L=0.9342152306 | M=0.9522702896 | O=0.03450125134 | P=0.8866642832 | Q=0.04111548087 | S=0.0337861995 | T=0.0319985699 | U=0.008759385055
+r15: A=Number of schools reporting: | F=447
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet38": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 37 - Lawrence
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=894 | D=845 | F=845 | I=849 | J=863 | K=0 | L=846 | Q=1 | S=22 | T=17 | U=15 | V=0
+r10: A=Percentage: | D=0.9451901566 | F=0.9451901566 | I=0.9496644295 | J=0.9653243848 | L=0.9463087248 | Q=0.001118568233 | S=0.02460850112 | T=0.01901565996 | U=0.01677852349
+r11: A=7th Grade - Total | C=710 | D=642 | F=635 | I=635 | J=641 | K=4 | L=631 | M=620 | N=616 | Q=3 | S=24 | T=61 | U=2 | V=0
+r12: A=Percentage: | D=0.9042253521 | F=0.8943661972 | I=0.8943661972 | J=0.9028169014 | K=0.005633802817 | L=0.8887323944 | M=0.8732394366 | N=0.8676056338 | Q=0.004225352113 | S=0.0338028169 | T=0.08591549296 | U=0.002816901408
+r13: A=12th Grade - Total | C=862 | D=850 | F=850 | I=848 | J=852 | K=11 | L=835 | M=843 | O=13 | P=786 | Q=11 | S=14 | T=24 | U=21 | V=0
+r14: A=Percentage: | D=0.9860788863 | F=0.9860788863 | I=0.9837587007 | J=0.9883990719 | K=0.01276102088 | L=0.9686774942 | M=0.9779582367 | O=0.0150812065 | P=0.9118329466 | Q=0.01276102088 | S=0.0162412993 | T=0.02784222738 | U=0.02436194896
+r15: A=Number of schools reporting: | F=37
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet39": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 38 - Lebanon
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1345 | D=1258 | F=1254 | I=1252 | J=1272 | K=2 | L=1243 | Q=5 | S=49 | T=35 | U=28 | V=1
+r10: A=Percentage: | D=0.9353159851 | F=0.9323420074 | I=0.9308550186 | J=0.9457249071 | K=0.001486988848 | L=0.9241635688 | Q=0.003717472119 | S=0.03643122677 | T=0.02602230483 | U=0.02081784387
+r11: A=7th Grade - Total | C=1748 | D=1612 | F=1612 | I=1617 | J=1614 | K=31 | L=1571 | M=1586 | N=1577 | Q=11 | S=67 | T=52 | U=31 | V=0
+r12: A=Percentage: | D=0.9221967963 | F=0.9221967963 | I=0.9250572082 | J=0.9233409611 | K=0.01773455378 | L=0.8987414188 | M=0.9073226545 | N=0.902173913 | Q=0.006292906178 | S=0.03832951945 | T=0.02974828375 | U=0.01773455378
+r13: A=12th Grade - Total | C=1512 | D=1450 | F=1448 | I=1451 | J=1452 | K=21 | L=1431 | M=1447 | O=19 | P=1403 | Q=11 | S=50 | T=25 | U=21 | V=0
+r14: A=Percentage: | D=0.958994709 | F=0.9576719577 | I=0.9596560847 | J=0.9603174603 | K=0.01388888889 | L=0.9464285714 | M=0.957010582 | O=0.01256613757 | P=0.9279100529 | Q=0.007275132275 | S=0.03306878307 | T=0.01653439153 | U=0.01388888889
+r15: A=Number of schools reporting: | F=53
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet40": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 39 - Lehigh
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=4159 | D=3952 | F=3955 | I=3944 | J=4012 | K=5 | L=3922 | Q=9 | S=73 | T=73 | U=63 | V=3
+r10: A=Percentage: | D=0.9502284203 | F=0.9509497475 | I=0.948304881 | J=0.9646549651 | K=0.00120221207 | L=0.9430151479 | Q=0.002163981726 | S=0.01755229623 | T=0.01755229623 | U=0.01514787208
+r11: A=7th Grade - Total | C=4426 | D=4314 | F=4307 | I=4325 | J=4321 | K=23 | L=4291 | M=4223 | N=4204 | Q=19 | S=61 | T=42 | U=57 | V=1
+r12: A=Percentage: | D=0.9746949842 | F=0.9731134207 | I=0.9771802982 | J=0.9762765477 | K=0.005196565748 | L=0.9694984184 | M=0.9541346588 | N=0.9498418437 | Q=0.004292815183 | S=0.01378219611 | T=0.009489380931 | U=0.01287844555
+r13: A=12th Grade - Total | C=4190 | D=4089 | F=4094 | I=4096 | J=4125 | K=75 | L=4030 | M=4106 | O=162 | P=3898 | Q=28 | S=55 | T=60 | U=70 | V=5
+r14: A=Percentage: | D=0.9758949881 | F=0.9770883055 | I=0.9775656325 | J=0.9844868735 | K=0.01789976134 | L=0.9618138425 | M=0.9799522673 | O=0.03866348449 | P=0.9303102625 | Q=0.006682577566 | S=0.01312649165 | T=0.01431980907 | U=0.01670644391
+r15: A=Number of schools reporting: | F=102
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet41": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 40 - Luzerne
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=3991 | D=3781 | F=3779 | I=3783 | J=3847 | K=0 | L=3779 | Q=8 | S=91 | T=26 | U=64 | V=3
+r10: A=Percentage: | D=0.9473816086 | F=0.9468804811 | I=0.9478827362 | J=0.9639188173 | L=0.9468804811 | Q=0.002004510148 | S=0.02280130293 | T=0.00651465798 | U=0.01603608118
+r11: A=7th Grade - Total | C=3670 | D=3600 | F=3590 | I=3601 | J=3601 | K=9 | L=3577 | M=3462 | N=3463 | Q=12 | S=31 | T=23 | U=180 | V=3
+r12: A=Percentage: | D=0.9809264305 | F=0.9782016349 | I=0.9811989101 | J=0.9811989101 | K=0.002452316076 | L=0.9746594005 | M=0.9433242507 | N=0.9435967302 | Q=0.003269754768 | S=0.008446866485 | T=0.006267029973 | U=0.04904632153
+r13: A=12th Grade - Total | C=3420 | D=3385 | F=3379 | I=3380 | J=3385 | K=51 | L=3318 | M=3368 | O=241 | P=2856 | Q=7 | S=31 | T=34 | U=52 | V=0
+r14: A=Percentage: | D=0.9897660819 | F=0.9880116959 | I=0.9883040936 | J=0.9897660819 | K=0.0149122807 | L=0.9701754386 | M=0.9847953216 | O=0.07046783626 | P=0.8350877193 | Q=0.002046783626 | S=0.009064327485 | T=0.009941520468 | U=0.01520467836
+r15: A=Number of schools reporting: | F=79
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet42": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 41 - Lycoming
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1126 | D=1090 | F=1088 | I=1085 | J=1096 | K=0 | L=1082 | Q=2 | S=27 | T=9 | U=8 | V=0
+r10: A=Percentage: | D=0.9680284192 | F=0.9662522202 | I=0.9635879218 | J=0.973357016 | L=0.9609236234 | Q=0.001776198934 | S=0.02397868561 | T=0.007992895204 | U=0.007104795737
+r11: A=7th Grade - Total | C=1242 | D=1183 | F=1177 | I=1187 | J=1180 | K=176 | L=1009 | M=1149 | N=1148 | Q=6 | S=25 | T=53 | U=7 | V=4
+r12: A=Percentage: | D=0.9524959742 | F=0.9476650564 | I=0.9557165862 | J=0.9500805153 | K=0.1417069243 | L=0.8123993559 | M=0.9251207729 | N=0.92431562 | Q=0.004830917874 | S=0.02012882448 | T=0.04267310789 | U=0.005636070853
+r13: A=12th Grade - Total | C=1133 | D=1117 | F=1110 | I=1111 | J=1110 | K=9 | L=1101 | M=1108 | O=8 | P=1083 | Q=26 | S=8 | T=25 | U=2 | V=0
+r14: A=Percentage: | D=0.9858781995 | F=0.9796999117 | I=0.9805825243 | J=0.9796999117 | K=0.007943512798 | L=0.9717563989 | M=0.9779346867 | O=0.007060900265 | P=0.9558693733 | Q=0.02294792586 | S=0.007060900265 | T=0.02206531333 | U=0.001765225066
+r15: A=Number of schools reporting: | F=44
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet43": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 42 - McKean
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=396 | D=384 | F=384 | I=382 | J=384 | K=0 | L=382 | Q=0 | S=1 | T=2 | U=0 | V=0
+r10: A=Percentage: | D=0.9696969697 | F=0.9696969697 | I=0.9646464646 | J=0.9696969697 | L=0.9646464646 | S=0.002525252525 | T=0.005050505051
+r11: A=7th Grade - Total | C=467 | D=463 | F=462 | I=463 | J=463 | K=1 | L=461 | M=453 | N=453 | Q=0 | S=3 | T=9 | U=0 | V=0
+r12: A=Percentage: | D=0.9914346895 | F=0.9892933619 | I=0.9914346895 | J=0.9914346895 | K=0.002141327623 | L=0.9871520343 | M=0.9700214133 | N=0.9700214133 | S=0.006423982869 | T=0.01927194861
+r13: A=12th Grade - Total | C=417 | D=415 | F=415 | I=414 | J=414 | K=1 | L=413 | M=410 | O=5 | P=407 | Q=3 | S=3 | T=4 | U=1 | V=0
+r14: A=Percentage: | D=0.9952038369 | F=0.9952038369 | I=0.9928057554 | J=0.9928057554 | K=0.002398081535 | L=0.9904076739 | M=0.9832134293 | O=0.01199040767 | P=0.9760191847 | Q=0.007194244604 | S=0.007194244604 | T=0.009592326139 | U=0.002398081535
+r15: A=Number of schools reporting: | F=16
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet44": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 43 - Mercer
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1066 | D=1015 | F=1015 | I=1012 | J=1029 | K=0 | L=1014 | Q=2 | S=18 | T=21 | U=12 | V=0
+r10: A=Percentage: | D=0.9521575985 | F=0.9521575985 | I=0.9493433396 | J=0.9652908068 | L=0.9512195122 | Q=0.001876172608 | S=0.01688555347 | T=0.01969981238 | U=0.01125703565
+r11: A=7th Grade - Total | C=1219 | D=1103 | F=1099 | I=1101 | J=1100 | K=7 | L=1090 | M=1077 | N=1073 | Q=5 | S=66 | T=59 | U=12 | V=0
+r12: A=Percentage: | D=0.9048400328 | F=0.9015586546 | I=0.9031993437 | J=0.9023789992 | K=0.005742411813 | L=0.8941755537 | M=0.8835110747 | N=0.8802296965 | Q=0.004101722724 | S=0.05414273995 | T=0.04840032814 | U=0.009844134537
+r13: A=12th Grade - Total | C=1070 | D=1047 | F=1043 | I=1043 | J=1049 | K=10 | L=1035 | M=1035 | O=51 | P=966 | Q=15 | S=21 | T=17 | U=59 | V=0
+r14: A=Percentage: | D=0.9785046729 | F=0.9747663551 | I=0.9747663551 | J=0.9803738318 | K=0.009345794393 | L=0.9672897196 | M=0.9672897196 | O=0.0476635514 | P=0.9028037383 | Q=0.01401869159 | S=0.01962616822 | T=0.01588785047 | U=0.05514018692
+r15: A=Number of schools reporting: | F=66
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet45": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 44 - Mifflin
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=366 | D=340 | F=343 | I=340 | J=344 | K=0 | L=340 | Q=1 | S=15 | T=3 | U=6 | V=0
+r10: A=Percentage: | D=0.9289617486 | F=0.9371584699 | I=0.9289617486 | J=0.9398907104 | L=0.9289617486 | Q=0.002732240437 | S=0.04098360656 | T=0.008196721311 | U=0.01639344262
+r11: A=7th Grade - Total | C=499 | D=351 | F=350 | I=349 | J=350 | K=8 | L=343 | M=347 | N=348 | Q=0 | S=25 | T=131 | U=11 | V=0
+r12: A=Percentage: | D=0.7034068136 | F=0.7014028056 | I=0.6993987976 | J=0.7014028056 | K=0.01603206413 | L=0.6873747495 | M=0.6953907816 | N=0.6973947896 | S=0.0501002004 | T=0.2625250501 | U=0.02204408818
+r13: A=12th Grade - Total | C=373 | D=369 | F=368 | I=369 | J=369 | K=3 | L=365 | M=366 | O=11 | P=354 | Q=5 | S=9 | T=0 | U=1 | V=0
+r14: A=Percentage: | D=0.9892761394 | F=0.9865951743 | I=0.9892761394 | J=0.9892761394 | K=0.008042895442 | L=0.9785522788 | M=0.981233244 | O=0.02949061662 | P=0.9490616622 | Q=0.01340482574 | S=0.02412868633 | U=0.002680965147
+r15: A=Number of schools reporting: | F=59
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet46": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 45 - Monroe
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1644 | D=1523 | F=1519 | I=1515 | J=1551 | K=1 | L=1507 | Q=2 | S=63 | T=64 | U=43 | V=0
+r10: A=Percentage: | D=0.9263990268 | F=0.9239659367 | I=0.9215328467 | J=0.9434306569 | K=0.0006082725061 | L=0.9166666667 | Q=0.001216545012 | S=0.03832116788 | T=0.03892944039 | U=0.02615571776
+r11: A=7th Grade - Total | C=1935 | D=1864 | F=1862 | I=1865 | J=1869 | K=21 | L=1840 | M=1812 | N=1807 | Q=2 | S=65 | T=76 | U=11 | V=0
+r12: A=Percentage: | D=0.9633074935 | F=0.9622739018 | I=0.9638242894 | J=0.9658914729 | K=0.01085271318 | L=0.9509043928 | M=0.9364341085 | N=0.9338501292 | Q=0.001033591731 | S=0.03359173127 | T=0.03927648579 | U=0.005684754522
+r13: A=12th Grade - Total | C=2197 | D=2156 | F=2153 | I=2156 | J=2163 | K=20 | L=2128 | M=2144 | O=36 | P=2068 | Q=28 | S=106 | T=60 | U=2 | V=0
+r14: A=Percentage: | D=0.9813381884 | F=0.97997269 | I=0.9813381884 | J=0.9845243514 | K=0.009103322713 | L=0.9685935366 | M=0.9758761948 | O=0.01638598088 | P=0.9412835685 | Q=0.0127446518 | S=0.04824761038 | T=0.02730996814 | U=0.0009103322713
+r15: A=Number of schools reporting: | F=35
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet47": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 46 - Montgomery
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=9679 | D=9294 | F=9276 | I=9277 | J=9375 | K=15 | L=9258 | Q=41 | S=178 | T=136 | U=152 | V=2
+r10: A=Percentage: | D=0.9602231635 | F=0.9583634673 | I=0.9584667838 | J=0.9685917967 | K=0.001549746875 | L=0.9565037711 | Q=0.004235974791 | S=0.01839032958 | T=0.01405103833 | U=0.01570410166
+r11: A=7th Grade - Total | C=10721 | D=10449 | F=10479 | I=10490 | J=10492 | K=54 | L=10434 | M=10133 | N=10139 | Q=89 | S=210 | T=168 | U=111 | V=7
+r12: A=Percentage: | D=0.9746292323 | F=0.9774274788 | I=0.9784535025 | J=0.9786400522 | K=0.005036843578 | L=0.9732301091 | M=0.9451543699 | N=0.9457140192 | Q=0.008301464416 | S=0.01958772503 | T=0.01567018002 | U=0.0103535118
+r13: A=12th Grade - Total | C=11399 | D=11201 | F=11176 | I=11208 | J=11196 | K=122 | L=11066 | M=11214 | O=281 | P=10551 | Q=141 | S=272 | T=159 | U=142 | V=109
+r14: A=Percentage: | D=0.9826300553 | F=0.9804368804 | I=0.9832441442 | J=0.9821914203 | K=0.01070269322 | L=0.9707869111 | M=0.9837705062 | O=0.0246512852 | P=0.9256075094 | Q=0.0123695061 | S=0.02386174226 | T=0.01394859198 | U=0.01245723309
+r15: A=Number of schools reporting: | F=244
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet48": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 47 - Montour
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=213 | D=208 | F=207 | I=206 | J=210 | K=0 | L=206 | Q=0 | S=3 | T=1 | U=2 | V=0
+r10: A=Percentage: | D=0.9765258216 | F=0.9718309859 | I=0.9671361502 | J=0.985915493 | L=0.9671361502 | S=0.01408450704 | T=0.004694835681 | U=0.009389671362
+r11: A=7th Grade - Total | C=201 | D=179 | F=179 | I=176 | J=176 | K=4 | L=174 | M=174 | N=172 | Q=0 | S=3 | T=20 | U=4 | V=0
+r12: A=Percentage: | D=0.8905472637 | F=0.8905472637 | I=0.8756218905 | J=0.8756218905 | K=0.01990049751 | L=0.8656716418 | M=0.8656716418 | N=0.855721393 | S=0.01492537313 | T=0.09950248756 | U=0.01990049751
+r13: A=12th Grade - Total | C=162 | D=161 | F=161 | I=160 | J=161 | K=0 | L=160 | M=159 | O=2 | P=145 | Q=1 | S=3 | T=0 | U=11 | V=0
+r14: A=Percentage: | D=0.9938271605 | F=0.9938271605 | I=0.987654321 | J=0.9938271605 | L=0.987654321 | M=0.9814814815 | O=0.01234567901 | P=0.8950617284 | Q=0.006172839506 | S=0.01851851852 | U=0.06790123457
+r15: A=Number of schools reporting: | F=12
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet49": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 48 - Northampton
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=3082 | D=2963 | F=2956 | I=2956 | J=2978 | K=1 | L=2953 | Q=19 | S=63 | T=36 | U=41 | V=0
+r10: A=Percentage: | D=0.9613887086 | F=0.9591174562 | I=0.9591174562 | J=0.9662556781 | K=0.0003244646334 | L=0.9581440623 | Q=0.006164828034 | S=0.0204412719 | T=0.0116807268 | U=0.01330304997
+r11: A=7th Grade - Total | C=3607 | D=3519 | F=3507 | I=3512 | J=3522 | K=9 | L=3508 | M=3433 | N=3430 | Q=15 | S=52 | T=71 | U=20 | V=0
+r12: A=Percentage: | D=0.9756029942 | F=0.9722761297 | I=0.9736623233 | J=0.9764347103 | K=0.002495148323 | L=0.9725533685 | M=0.9517604658 | N=0.9509287497 | Q=0.004158580538 | S=0.01441641253 | T=0.01968394788 | U=0.00554477405
+r13: A=12th Grade - Total | C=3875 | D=3800 | F=3783 | I=3805 | J=3811 | K=37 | L=3774 | M=3793 | O=183 | P=3506 | Q=28 | S=106 | T=103 | U=91 | V=1
+r14: A=Percentage: | D=0.9806451613 | F=0.9762580645 | I=0.9819354839 | J=0.983483871 | K=0.009548387097 | L=0.9739354839 | M=0.9788387097 | O=0.04722580645 | P=0.9047741935 | Q=0.007225806452 | S=0.02735483871 | T=0.02658064516 | U=0.02348387097
+r15: A=Number of schools reporting: | F=83
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet50": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 49 - Northumberland
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=927 | D=874 | F=877 | I=877 | J=885 | K=2 | L=874 | Q=1 | S=17 | T=7 | U=30 | V=0
+r10: A=Percentage: | D=0.9428263215 | F=0.9460625674 | I=0.9460625674 | J=0.9546925566 | K=0.002157497303 | L=0.9428263215 | Q=0.001078748652 | S=0.01833872708 | T=0.007551240561 | U=0.03236245955
+r11: A=7th Grade - Total | C=1166 | D=1097 | F=1092 | I=1096 | J=1093 | K=5 | L=1092 | M=1025 | N=1023 | Q=7 | S=37 | T=39 | U=26 | V=0
+r12: A=Percentage: | D=0.9408233276 | F=0.936535163 | I=0.9399656947 | J=0.9373927959 | K=0.004288164666 | L=0.936535163 | M=0.8790737564 | N=0.8773584906 | Q=0.006003430532 | S=0.03173241852 | T=0.03344768439 | U=0.02229845626
+r13: A=12th Grade - Total | C=1093 | D=1068 | F=1054 | I=1061 | J=1050 | K=3 | L=1053 | M=1046 | O=40 | P=983 | Q=11 | S=27 | T=16 | U=50 | V=2
+r14: A=Percentage: | D=0.9771271729 | F=0.9643183898 | I=0.9707227813 | J=0.9606587374 | K=0.00274473925 | L=0.9634034767 | M=0.9569990851 | O=0.03659652333 | P=0.8993595608 | Q=0.01006404392 | S=0.02470265325 | T=0.01463860933 | U=0.04574565416
+r15: A=Number of schools reporting: | F=39
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet51": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 50 - Perry
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=437 | D=413 | F=413 | I=414 | J=416 | K=0 | L=413 | Q=2 | S=11 | T=10 | U=7 | V=0
+r10: A=Percentage: | D=0.9450800915 | F=0.9450800915 | I=0.9473684211 | J=0.9519450801 | L=0.9450800915 | Q=0.004576659039 | S=0.02517162471 | T=0.02288329519 | U=0.01601830664
+r11: A=7th Grade - Total | C=508 | D=453 | F=450 | I=456 | J=452 | K=4 | L=441 | M=448 | N=444 | Q=7 | S=24 | T=32 | U=2 | V=0
+r12: A=Percentage: | D=0.8917322835 | F=0.8858267717 | I=0.8976377953 | J=0.8897637795 | K=0.007874015748 | L=0.8681102362 | M=0.8818897638 | N=0.874015748 | Q=0.01377952756 | S=0.04724409449 | T=0.06299212598 | U=0.003937007874
+r13: A=12th Grade - Total | C=438 | D=418 | F=416 | I=418 | J=418 | K=4 | L=413 | M=416 | O=6 | P=402 | Q=7 | S=10 | T=10 | U=6 | V=1
+r14: A=Percentage: | D=0.9543378995 | F=0.9497716895 | I=0.9543378995 | J=0.9543378995 | K=0.009132420091 | L=0.9429223744 | M=0.9497716895 | O=0.01369863014 | P=0.9178082192 | Q=0.01598173516 | S=0.02283105023 | T=0.02283105023 | U=0.01369863014
+r15: A=Number of schools reporting: | F=30
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet52": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 51 - Philadelphia
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=15925 | D=14788 | F=14729 | I=14781 | J=14976 | K=127 | L=14574 | Q=20 | S=159 | T=109 | U=766 | V=10
+r10: A=Percentage: | D=0.9286028257 | F=0.9248979592 | I=0.9281632653 | J=0.9404081633 | K=0.007974882261 | L=0.9151648352 | Q=0.00125588697 | S=0.009984301413 | T=0.006844583987 | U=0.04810047096
+r11: A=7th Grade - Total | C=16039 | D=15235 | F=15222 | I=15278 | J=15297 | K=138 | L=15069 | M=14042 | N=13941 | Q=54 | S=103 | T=85 | U=1048 | V=5
+r12: A=Percentage: | D=0.9498721865 | F=0.9490616622 | I=0.9525531517 | J=0.9537377642 | K=0.008604027683 | L=0.9395224141 | M=0.8754909907 | N=0.86919384 | Q=0.003366793441 | S=0.006421846749 | T=0.005299582268 | U=0.06534073197
+r13: A=12th Grade - Total | C=13008 | D=12777 | F=12687 | I=12797 | J=12810 | K=69 | L=12709 | M=12794 | O=1573 | P=10444 | Q=122 | S=88 | T=89 | U=410 | V=30
+r14: A=Percentage: | D=0.9822416974 | F=0.9753228782 | I=0.9837792128 | J=0.9847785978 | K=0.005304428044 | L=0.9770141451 | M=0.9835485855 | O=0.1209255843 | P=0.8028905289 | Q=0.009378843788 | S=0.006765067651 | T=0.006841943419 | U=0.03151906519
+r15: A=Number of schools reporting: | F=381
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet53": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 52 - Pike
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=448 | D=414 | F=412 | I=411 | J=417 | K=0 | L=411 | Q=0 | S=26 | T=12 | U=6 | V=0
+r10: A=Percentage: | D=0.9241071429 | F=0.9196428571 | I=0.9174107143 | J=0.9308035714 | L=0.9174107143 | S=0.05803571429 | T=0.02678571429 | U=0.01339285714
+r11: A=7th Grade - Total | C=576 | D=561 | F=557 | I=560 | J=560 | K=1 | L=557 | M=540 | N=539 | Q=0 | S=8 | T=27 | U=0 | V=0
+r12: A=Percentage: | D=0.9739583333 | F=0.9670138889 | I=0.9722222222 | J=0.9722222222 | K=0.001736111111 | L=0.9670138889 | M=0.9375 | N=0.9357638889 | S=0.01388888889 | T=0.046875
+r13: A=12th Grade - Total | C=601 | D=585 | F=585 | I=586 | J=582 | K=5 | L=582 | M=590 | O=25 | P=545 | Q=1 | S=11 | T=23 | U=10 | V=0
+r14: A=Percentage: | D=0.9733777038 | F=0.9733777038 | I=0.9750415973 | J=0.9683860233 | K=0.008319467554 | L=0.9683860233 | M=0.9816971714 | O=0.04159733777 | P=0.9068219634 | Q=0.001663893511 | S=0.01830282862 | T=0.03826955075 | U=0.01663893511
+r15: A=Number of schools reporting: | F=10
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet54": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 53 - Potter
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=153 | D=137 | F=136 | I=136 | J=139 | K=0 | L=136 | Q=0 | S=11 | T=6 | U=0 | V=0
+r10: A=Percentage: | D=0.8954248366 | F=0.8888888889 | I=0.8888888889 | J=0.908496732 | L=0.8888888889 | S=0.07189542484 | T=0.03921568627
+r11: A=7th Grade - Total | C=190 | D=167 | F=165 | I=164 | J=167 | K=1 | L=164 | M=158 | N=156 | Q=0 | S=4 | T=16 | U=7 | V=0
+r12: A=Percentage: | D=0.8789473684 | F=0.8684210526 | I=0.8631578947 | J=0.8789473684 | K=0.005263157895 | L=0.8631578947 | M=0.8315789474 | N=0.8210526316 | S=0.02105263158 | T=0.08421052632 | U=0.03684210526
+r13: A=12th Grade - Total | C=168 | D=161 | F=158 | I=160 | J=160 | K=1 | L=157 | M=159 | O=1 | P=156 | Q=0 | S=2 | T=4 | U=0 | V=0
+r14: A=Percentage: | D=0.9583333333 | F=0.9404761905 | I=0.9523809524 | J=0.9523809524 | K=0.005952380952 | L=0.9345238095 | M=0.9464285714 | O=0.005952380952 | P=0.9285714286 | S=0.0119047619 | T=0.02380952381
+r15: A=Number of schools reporting: | F=17
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet55": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 54 - Schuylkill
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=1452 | D=1388 | F=1373 | I=1378 | J=1391 | K=0 | L=1375 | Q=4 | S=35 | T=11 | U=27 | V=0
+r10: A=Percentage: | D=0.955922865 | F=0.9455922865 | I=0.9490358127 | J=0.9579889807 | L=0.946969697 | Q=0.002754820937 | S=0.0241046832 | T=0.007575757576 | U=0.01859504132
+r11: A=7th Grade - Total | C=1485 | D=1439 | F=1439 | I=1435 | J=1434 | K=3 | L=1427 | M=1406 | N=1406 | Q=3 | S=35 | T=23 | U=112 | V=0
+r12: A=Percentage: | D=0.969023569 | F=0.969023569 | I=0.9663299663 | J=0.9656565657 | K=0.00202020202 | L=0.9609427609 | M=0.9468013468 | N=0.9468013468 | Q=0.00202020202 | S=0.02356902357 | T=0.01548821549 | U=0.07542087542
+r13: A=12th Grade - Total | C=1456 | D=1430 | F=1429 | I=1429 | J=1431 | K=16 | L=1415 | M=1386 | O=92 | P=1283 | Q=7 | S=19 | T=10 | U=12 | V=0
+r14: A=Percentage: | D=0.9821428571 | F=0.981456044 | I=0.981456044 | J=0.9828296703 | K=0.01098901099 | L=0.9718406593 | M=0.9519230769 | O=0.06318681319 | P=0.8811813187 | Q=0.004807692308 | S=0.01304945055 | T=0.006868131868 | U=0.008241758242
+r15: A=Number of schools reporting: | F=44
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet56": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 55 - Snyder
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=350 | D=324 | F=323 | I=325 | J=328 | K=2 | L=322 | Q=0 | S=11 | T=17 | U=3 | V=0
+r10: A=Percentage: | D=0.9257142857 | F=0.9228571429 | I=0.9285714286 | J=0.9371428571 | K=0.005714285714 | L=0.92 | S=0.03142857143 | T=0.04857142857 | U=0.008571428571
+r11: A=7th Grade - Total | C=445 | D=391 | F=387 | I=393 | J=389 | K=4 | L=389 | M=385 | N=380 | Q=4 | S=18 | T=40 | U=0 | V=0
+r12: A=Percentage: | D=0.8786516854 | F=0.8696629213 | I=0.8831460674 | J=0.8741573034 | K=0.008988764045 | L=0.8741573034 | M=0.8651685393 | N=0.8539325843 | Q=0.008988764045 | S=0.0404494382 | T=0.08988764045
+r13: A=12th Grade - Total | C=352 | D=338 | F=337 | I=338 | J=338 | K=6 | L=332 | M=331 | O=9 | P=319 | Q=2 | S=15 | T=9 | U=0 | V=0
+r14: A=Percentage: | D=0.9602272727 | F=0.9573863636 | I=0.9602272727 | J=0.9602272727 | K=0.01704545455 | L=0.9431818182 | M=0.9403409091 | O=0.02556818182 | P=0.90625 | Q=0.005681818182 | S=0.04261363636 | T=0.02556818182
+r15: A=Number of schools reporting: | F=28
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet57": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 56 - Somerset
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=694 | D=655 | F=654 | I=650 | J=657 | K=2 | L=649 | Q=5 | S=16 | T=12 | U=14 | V=0
+r10: A=Percentage: | D=0.9438040346 | F=0.9423631124 | I=0.9365994236 | J=0.946685879 | K=0.00288184438 | L=0.9351585014 | Q=0.007204610951 | S=0.02305475504 | T=0.01729106628 | U=0.02017291066
+r11: A=7th Grade - Total | C=754 | D=702 | F=700 | I=698 | J=704 | K=2 | L=698 | M=685 | N=683 | Q=1 | S=35 | T=43 | U=5 | V=0
+r12: A=Percentage: | D=0.9310344828 | F=0.9283819629 | I=0.925729443 | J=0.9336870027 | K=0.002652519894 | L=0.925729443 | M=0.9084880637 | N=0.9058355438 | Q=0.001326259947 | S=0.04641909814 | T=0.05702917772 | U=0.006631299735
+r13: A=12th Grade - Total | C=698 | D=687 | F=678 | I=678 | J=678 | K=1 | L=677 | M=676 | O=174 | P=496 | Q=4 | S=20 | T=9 | U=18 | V=0
+r14: A=Percentage: | D=0.9842406877 | F=0.9713467049 | I=0.9713467049 | J=0.9713467049 | K=0.001432664756 | L=0.9699140401 | M=0.9684813754 | O=0.2492836676 | P=0.7106017192 | Q=0.005730659026 | S=0.02865329513 | T=0.01289398281 | U=0.02578796562
+r15: A=Number of schools reporting: | F=47
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet58": 12 rows x 22 columns (Excel rows 1..12, columns A..V)
+merged cells: D10:E10, A11:E11, F8:H8, G2:Q2, V8:W8, A1:D4, V10:W10, A7:W7, F9:H9, V9:W9, A12:W12, V11:W11, D9:E9, A8:B8, F11:H11, D8:E8, F10:H10, A10:B10, A9:B9, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 57 - Sullivan
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=41 | D=41 | F=41 | I=41 | J=41 | K=0 | L=41 | Q=0 | S=0 | T=0 | U=0 | V=0
+r10: A=Percentage: | D=1 | F=1 | I=1 | J=1 | L=1
+r11: A=Number of schools reporting: | F=1
+r12: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet59": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 58 - Susquehanna
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=433 | D=401 | F=405 | I=402 | J=409 | K=1 | L=398 | Q=2 | S=16 | T=9 | U=13 | V=0
+r10: A=Percentage: | D=0.9260969977 | F=0.935334873 | I=0.9284064665 | J=0.9445727483 | K=0.002309468822 | L=0.9191685912 | Q=0.004618937644 | S=0.03695150115 | T=0.0207852194 | U=0.03002309469
+r11: A=7th Grade - Total | C=498 | D=477 | F=478 | I=478 | J=479 | K=1 | L=477 | M=463 | N=463 | Q=4 | S=23 | T=6 | U=2 | V=0
+r12: A=Percentage: | D=0.9578313253 | F=0.9598393574 | I=0.9598393574 | J=0.9618473896 | K=0.002008032129 | L=0.9578313253 | M=0.9297188755 | N=0.9297188755 | Q=0.008032128514 | S=0.04618473896 | T=0.01204819277 | U=0.004016064257
+r13: A=12th Grade - Total | C=430 | D=420 | F=419 | I=420 | J=420 | K=4 | L=414 | M=413 | O=5 | P=407 | Q=9 | S=11 | T=5 | U=0 | V=0
+r14: A=Percentage: | D=0.976744186 | F=0.9744186047 | I=0.976744186 | J=0.976744186 | K=0.009302325581 | L=0.9627906977 | M=0.9604651163 | O=0.01162790698 | P=0.9465116279 | Q=0.02093023256 | S=0.02558139535 | T=0.01162790698
+r15: A=Number of schools reporting: | F=15
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet60": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 59 - Tioga
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=412 | D=386 | F=385 | I=385 | J=386 | K=0 | L=384 | Q=2 | S=11 | T=5 | U=11 | V=0
+r10: A=Percentage: | D=0.9368932039 | F=0.9344660194 | I=0.9344660194 | J=0.9368932039 | L=0.932038835 | Q=0.004854368932 | S=0.02669902913 | T=0.01213592233 | U=0.02669902913
+r11: A=7th Grade - Total | C=455 | D=440 | F=440 | I=440 | J=437 | K=6 | L=433 | M=384 | N=385 | Q=2 | S=4 | T=13 | U=1 | V=1
+r12: A=Percentage: | D=0.967032967 | F=0.967032967 | I=0.967032967 | J=0.9604395604 | K=0.01318681319 | L=0.9516483516 | M=0.843956044 | N=0.8461538462 | Q=0.004395604396 | S=0.008791208791 | T=0.02857142857 | U=0.002197802198
+r13: A=12th Grade - Total | C=396 | D=381 | F=379 | I=380 | J=380 | K=3 | L=379 | M=375 | O=93 | P=279 | Q=0 | S=7 | T=9 | U=4 | V=0
+r14: A=Percentage: | D=0.9621212121 | F=0.9570707071 | I=0.9595959596 | J=0.9595959596 | K=0.007575757576 | L=0.9570707071 | M=0.946969697 | O=0.2348484848 | P=0.7045454545 | S=0.01767676768 | T=0.02272727273 | U=0.0101010101
+r15: A=Number of schools reporting: | F=16
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet61": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 60 - Union
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=276 | D=260 | F=260 | I=259 | J=260 | K=0 | L=259 | Q=2 | S=10 | T=2 | U=0 | V=0
+r10: A=Percentage: | D=0.9420289855 | F=0.9420289855 | I=0.9384057971 | J=0.9420289855 | L=0.9384057971 | Q=0.007246376812 | S=0.03623188406 | T=0.007246376812
+r11: A=7th Grade - Total | C=366 | D=308 | F=312 | I=306 | J=312 | K=0 | L=307 | M=297 | N=293 | Q=5 | S=15 | T=11 | U=3 | V=0
+r12: A=Percentage: | D=0.8415300546 | F=0.8524590164 | I=0.8360655738 | J=0.8524590164 | L=0.8387978142 | M=0.8114754098 | N=0.8005464481 | Q=0.01366120219 | S=0.04098360656 | T=0.03005464481 | U=0.008196721311
+r13: A=12th Grade - Total | C=312 | D=303 | F=303 | I=304 | J=302 | K=2 | L=301 | M=302 | O=1 | P=279 | Q=1 | S=6 | T=5 | U=7 | V=0
+r14: A=Percentage: | D=0.9711538462 | F=0.9711538462 | I=0.9743589744 | J=0.9679487179 | K=0.00641025641 | L=0.9647435897 | M=0.9679487179 | O=0.003205128205 | P=0.8942307692 | Q=0.003205128205 | S=0.01923076923 | T=0.01602564103 | U=0.02243589744
+r15: A=Number of schools reporting: | F=23
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet62": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 61 - Venango
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=755 | D=711 | F=712 | I=711 | J=719 | K=0 | L=711 | Q=3 | S=30 | T=9 | U=3 | V=0
+r10: A=Percentage: | D=0.9417218543 | F=0.9430463576 | I=0.9417218543 | J=0.9523178808 | L=0.9417218543 | Q=0.003973509934 | S=0.03973509934 | T=0.0119205298 | U=0.003973509934
+r11: A=7th Grade - Total | C=628 | D=612 | F=611 | I=610 | J=610 | K=5 | L=605 | M=514 | N=516 | Q=2 | S=15 | T=16 | U=4 | V=0
+r12: A=Percentage: | D=0.974522293 | F=0.9729299363 | I=0.9713375796 | J=0.9713375796 | K=0.007961783439 | L=0.9633757962 | M=0.8184713376 | N=0.821656051 | Q=0.003184713376 | S=0.02388535032 | T=0.02547770701 | U=0.006369426752
+r13: A=12th Grade - Total | C=541 | D=524 | F=526 | I=521 | J=524 | K=2 | L=516 | M=517 | O=60 | P=444 | Q=5 | S=20 | T=11 | U=10 | V=0
+r14: A=Percentage: | D=0.9685767098 | F=0.9722735675 | I=0.9630314233 | J=0.9685767098 | K=0.003696857671 | L=0.9537892791 | M=0.9556377079 | O=0.1109057301 | P=0.820702403 | Q=0.009242144177 | S=0.03696857671 | T=0.02033271719 | U=0.01848428835
+r15: A=Number of schools reporting: | F=22
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet63": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+r5: (blank)
+r6: (blank)
+r7: A=County: 62 - Warren
+r8: A=Grade | C=Total Students Enrolled | D=DTaP/\nDTP/DT\n4 Doses\nor More | F=Polio\n4 Doses or More | I=MMR\n2 Doses or More | J=HEPB\n3 Doses or More | K=Varicella\nHad\nDisease | L=Varicella 2 Doses | M=Tdap/Td\n   1 Dose | N=MCV\n1 Dose | O=MCV\n(16+)\n1 Dose | P=MCV\n2 Doses | Q=Number\nMedical\nExempt | S=Number\nReligious\nExempt | T=Number\nPhiloso-\nphical\nExempt | U=Number\nProvisionally\nEnrolled | V=Number\nDenied\nAdmission
+r9: A=Kindergarten - Total | C=312 | D=303 | F=301 | I=303 | J=306 | K=0 | L=302 | Q=0 | S=4 | T=5 | U=3 | V=0
+r10: A=Percentage: | D=0.9711538462 | F=0.9647435897 | I=0.9711538462 | J=0.9807692308 | L=0.9679487179 | S=0.01282051282 | T=0.01602564103 | U=0.009615384615
+r11: A=7th Grade - Total | C=321 | D=292 | F=292 | I=292 | J=292 | K=0 | L=292 | M=289 | N=289 | Q=0 | S=26 | T=5 | U=0 | V=0
+r12: A=Percentage: | D=0.9096573209 | F=0.9096573209 | I=0.9096573209 | J=0.9096573209 | L=0.9096573209 | M=0.9003115265 | N=0.9003115265 | S=0.08099688474 | T=0.01557632399
+r13: A=12th Grade - Total | C=344 | D=335 | F=334 | I=334 | J=336 | K=4 | L=329 | M=333 | O=3 | P=327 | Q=3 | S=8 | T=3 | U=2 | V=0
+r14: A=Percentage: | D=0.9738372093 | F=0.9709302326 | I=0.9709302326 | J=0.976744186 | K=0.01162790698 | L=0.9563953488 | M=0.9680232558 | O=0.008720930233 | P=0.9505813953 | Q=0.008720930233 | S=0.02325581395 | T=0.008720930233 | U=0.005813953488
+r15: A=Number of schools reporting: | F=20
+r16: A=Total numbers for each grade include all children enrolled in school for that county, incl...
+
+### Sheet "Sheet64": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+
+### Sheet "Sheet65": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+
+### Sheet "Sheet66": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+
+### Sheet "Sheet67": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+
+### Sheet "Sheet68": 16 rows x 22 columns (Excel rows 1..16, columns A..V)
+merged cells: V12:W12, D10:E10, A15:E15, A11:B11, F8:H8, G2:Q2, V8:W8, V14:W14, A1:D4, V13:W13, V10:W10, F13:H13, D11:E11, D13:E13, A16:W16, A7:W7, F9:H9, V9:W9, A12:B12, F14:H14, V15:W15, V11:W11, A14:B14, D9:E9, A8:B8, F11:H11, D12:E12, D8:E8, F10:H10, A10:B10, A13:B13, D14:E14, F12:H12, A9:B9, F15:H15, H4:W5
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: G=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: H=School Year: 2022 - 2023
+
+### Sheet "Sheet69": 4 rows x 5 columns (Excel rows 1..4, columns A..E)
+merged cells: E4:G5, A1:B4, D2:E2
+(not shown in detail: do NOT ask about this sheet)
+r1: (blank)
+r2: D=School Immunization Summary by County both Public and Private Schools
+r3: (blank)
+r4: E=School Year: 2022 - 2023

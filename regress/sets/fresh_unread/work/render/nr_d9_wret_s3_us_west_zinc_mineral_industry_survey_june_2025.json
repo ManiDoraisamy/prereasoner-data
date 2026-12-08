@@ -1,0 +1,72 @@
+{
+ "file": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx",
+ "sheets": [
+  {
+   "name": "Text",
+   "rows": 16,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "RemoveTextButton",
+   "rows": 18,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "T1",
+   "rows": 25,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T2",
+   "rows": 23,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "T3",
+   "rows": 21,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "T4",
+   "rows": 27,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "T5",
+   "rows": 55,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "T6",
+   "rows": 26,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "T7",
+   "rows": 36,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "T8",
+   "rows": 24,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T9",
+   "rows": 18,
+   "cols": 6,
+   "shown_whole": true
+  }
+ ],
+ "chars": 17762
+}

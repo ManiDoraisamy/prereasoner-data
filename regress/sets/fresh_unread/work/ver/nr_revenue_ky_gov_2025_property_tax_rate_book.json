@@ -1,0 +1,35 @@
+{
+ "id": "nr_revenue_ky_gov_2025_property_tax_rate_book",
+ "answers": [
+  {
+   "id": "nr_revenue_ky_gov_2025_property_tax_rate_book#1",
+   "answer": "106.9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\n# Section 2025 REAL ESTATE PROPERTY starts around row 219 (index 218) to 250 (index 249)\n# Column 0 is property type, Column 5 is state rate\nstart_idx = df[df[0] == '2025 REAL ESTATE PROPERTY'].index[0]\nend_idx = df[df[0] == '2025 TANGIBLE PERSONAL PROPERTY'].index[0]\n\nsub_df = df.iloc[start_idx:end_idx]\nrates = pd.to_numeric(sub_df[5], errors='coerce').dropna()\nresult = float(rates.sum())"
+  },
+  {
+   "id": "nr_revenue_ky_gov_2025_property_tax_rate_book#2",
+   "answer": "62.45",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\nschool_idx = df[df[0] == 'SCHOOL DISTRICTS'].index[0]\nrates = pd.to_numeric(df.iloc[school_idx+1:school_idx+6][5], errors='coerce').dropna()\nresult = round(float(rates.mean()), 4)"
+  },
+  {
+   "id": "nr_revenue_ky_gov_2025_property_tax_rate_book#3",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\nstart_idx = df[df[0] == '2025 INTANGIBLE PROPERTY'].index[0]\nend_idx = df[df[1] == 'Glossary'].index[0]\n\nsub_df = df.iloc[start_idx:end_idx]\nrates = pd.to_numeric(sub_df[5], errors='coerce').dropna()\nresult = int((rates > 0).sum())"
+  },
+  {
+   "id": "nr_revenue_ky_gov_2025_property_tax_rate_book#4",
+   "answer": "30.3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\nstart_idx = df[df[0] == '2025 INTANGIBLE PROPERTY'].index[0]\nend_idx = df[df[1] == 'Glossary'].index[0]\n\nsub_df = df.iloc[start_idx:end_idx]\nrates = pd.to_numeric(sub_df[5], errors='coerce').dropna()\nresult = round(float(rates.sum()), 4)"
+  },
+  {
+   "id": "nr_revenue_ky_gov_2025_property_tax_rate_book#5",
+   "answer": "[\"BANK FOR COOPERATIVES\", \"PRODUCTION CREDIT ASSOCIATION\", \"SAVINGS & LOAN ASSOCIATIONS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\nstart_idx = df[df[0] == '2025 INTANGIBLE PROPERTY'].index[0]\nend_idx = df[df[1] == 'Glossary'].index[0]\n\nsub_df = df.iloc[start_idx:end_idx][[0, 5]].dropna()\nsub_df['rate'] = pd.to_numeric(sub_df[5], errors='coerce')\nsub_df = sub_df.dropna(subset=['rate'])\ntop3 = sub_df.sort_values(by='rate', ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_revenue_ky_gov_2025_property_tax_rate_book#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\ncounties_idx = df[df[0] == 'COUNTIES'].index[0]\ncounty_re = float(df.iloc[counties_idx:counties_idx+5].loc[df[0] == 'Average Real Estate Rate', 5].values[0])\n\nschool_idx = df[df[0] == 'SCHOOL DISTRICTS'].index[0]\nschool_re = float(df.iloc[school_idx:school_idx+5].loc[df[0] == 'Average Real Estate Rate', 5].values[0])\n\nresult = 'yes' if school_re > county_re else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_vermont_gov_executed_contracts_for_service",
+ "file": "nr_data_vermont_gov_executed_contracts_for_service.csv",
+ "questions": [
+  {
+   "question": "How many service contracts were procured using the simplified bid process (code SMP)?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2205",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = int((df['Process'] == 'SMP').sum())",
+   "qid": "nr_data_vermont_gov_executed_contracts_for_service#1",
+   "pass1": true,
+   "result": 2205,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total spent across all contracts with positive expenditures",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "640815460.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = float(df[df['Amt Expended'] > 0]['Amt Expended'].sum())",
+   "qid": "nr_data_vermont_gov_executed_contracts_for_service#2",
+   "pass1": true,
+   "result": 640815460.54,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average maximum contract value for contracts with a listed cap, to 2 decimal places",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "881287.45",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = round(float(df['Max Amount'].dropna().mean()), 2)",
+   "qid": "nr_data_vermont_gov_executed_contracts_for_service#3",
+   "pass1": true,
+   "result": 881287.45,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among contracts where funds have actually been expended, what is the mean amount spent per contract, rounded to the nearest cent?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "147891.87",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = round(float(df[df['Amt Expended'] > 0]['Amt Expended'].mean()), 2)",
+   "qid": "nr_data_vermont_gov_executed_contracts_for_service#4",
+   "pass1": true,
+   "result": 147891.87,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "procurement process code with the most contracts",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "STD",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = str(df['Process'].value_counts().idxmax())",
+   "qid": "nr_data_vermont_gov_executed_contracts_for_service#5",
+   "pass1": true,
+   "result": "STD",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three state agencies or business units hold the greatest number of executed contracts?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Education Agency\", \"Children and Families\", \"Defender General's Office\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = df['BU Name'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_vermont_gov_executed_contracts_for_service#6",
+   "pass1": true,
+   "result": [
+    "Education Agency",
+    "Children and Families",
+    "Defender General's Office"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

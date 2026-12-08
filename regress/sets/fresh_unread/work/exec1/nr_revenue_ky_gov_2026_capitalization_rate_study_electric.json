@@ -1,0 +1,94 @@
+{
+ "id": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric",
+ "file": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx",
+ "questions": [
+  {
+   "question": "What is the total book value of long-term debt and finance leases across all guideline companies in the East electric utility group as of December 31, 2025?",
+   "sheet": "S&D",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "178459000000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx', sheet_name='S&D', header=None)\n# Guideline companies start at row index 21 (row 22) through index 35 (row 36)\nsub_df = df.iloc[21:36, [0, 2, 9]].copy()\nsub_df.columns = ['company', 'group', 'debt']\neast_debt = sub_df[sub_df['group'].str.strip() == 'Electric Utility - East']['debt'].astype(float).sum()\nresult = int(east_debt)",
+   "qid": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric#1",
+   "pass1": true,
+   "result": 178459000000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average projected 1-year dividend yield for electric utilities in the East industry group?",
+   "sheet": "Dividends ",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "0.03804366077",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx', sheet_name='Dividends ', header=None)\nsub_df = df.iloc[15:30, [0, 2, 7]].copy()\nsub_df.columns = ['company', 'group', 'proj_yield']\neast_yields = sub_df[sub_df['group'].str.strip() == 'Electric Utility - East']['proj_yield'].astype(float)\nresult = east_yields.mean()",
+   "qid": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric#2",
+   "pass1": true,
+   "result": 0.03804366076835206,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many central electric utilities have a current levered beta of at least 0.8?",
+   "sheet": "Beta for CAPM",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx', sheet_name='Beta for CAPM', header=None)\nsub_df = df.iloc[17:32, [0, 2, 7]].copy()\nsub_df.columns = ['company', 'group', 'beta']\nsub_df['beta'] = sub_df['beta'].astype(float)\ncent_ge_08 = sub_df[(sub_df['group'].str.strip() == 'Electric Utility - Cent') & (sub_df['beta'] >= 0.8)]\nresult = len(cent_ge_08)",
+   "qid": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric#3",
+   "pass1": true,
+   "result": 8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average current replacement cost for central electric utilities",
+   "sheet": "Maintenance CapEx",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2132003881.0454545",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx', sheet_name='Maintenance CapEx', header=None)\nsub_df = df.iloc[19:34, [0, 1, 10]].copy()\nsub_df.columns = ['company', 'ticker', 'rc']\n# Guideline companies from Central: LNT, AEE, AEP, CNP, CMS, DTE, ETR, EVRG, OGE, OTTR, WEC (11 companies)\n# Let's filter by checking against S&D Central group tickers or checking tickers\ncent_tickers = ['LNT', 'AEE', 'AEP', 'CNP', 'CMS', 'DTE', 'ETR', 'EVRG', 'OGE', 'OTTR', 'WEC']\nsub_df = sub_df[sub_df['ticker'].isin(cent_tickers)]\nresult = sub_df['rc'].astype(float).mean()",
+   "qid": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric#4",
+   "pass1": false,
+   "result": 1992684416.4116812,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "which three companies have the highest gross revenue multiples",
+   "sheet": "Multiples",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Otter Tail Corp\", \"Alliant Energy\", \"Duke Energy\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx', sheet_name='Multiples', header=None)\nsub_df = df.iloc[15:30, [1, 5]].copy()\nsub_df.columns = ['company', 'multiple']\nsub_df['multiple'] = sub_df['multiple'].astype(float)\ntop3 = sub_df.sort_values(by='multiple', ascending=False).head(3)\nresult = top3['company'].tolist()",
+   "qid": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric#5",
+   "pass1": true,
+   "result": [
+    "Otter Tail Corp",
+    "Alliant Energy",
+    "Duke Energy"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between American Electric Power and Duke Energy, which company had higher total common stock fair market value at year-end 2025?",
+   "sheet": "S&D",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Duke Energy",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx', sheet_name='S&D', header=None)\nsub_df = df.iloc[45:60, [0, 3]].copy()\nsub_df.columns = ['company', 'fmv']\nsub_df['fmv'] = sub_df['fmv'].astype(float)\naep_val = sub_df[sub_df['company'] == 'American Electric Power']['fmv'].values[0]\nduk_val = sub_df[sub_df['company'] == 'Duke Energy']['fmv'].values[0]\nresult = 'Duke Energy' if duk_val > aep_val else 'American Electric Power'",
+   "qid": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric#6",
+   "pass1": true,
+   "result": "Duke Energy",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+FILE nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun.csv (CSV). pandas.read_csv gives 28567 data rows x 13 columns.
+Columns and pandas dtypes: Local ID (str); County (str); Municipality (str); On (str); From (str); To (str); Approach (str); Direction (str); AADT Year (float64); AADT (float64); AADT Cars (float64); AADT Trucks (float64); Location (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Local ID | B=County | C=Municipality | D=On | E=From | F=To | G=Approach | H=Direction | I=AADT Year | J=AADT | K=AADT Cars | L=AADT Trucks | M=Location
+r2: A=543054 | B=Niagara | C=Niagara Falls | D=La Salle Expy | H=RAMP | I=2009 | J=1735 | M=(43.080004, -78.977593)
+r3: A=544216 | B=Niagara | C=Lockport | D=STATE RD | E=SUMMIT ST | F=HIGH ST | H=2-WAY | I=1976 | J=2800 | M=(43.159803, -78.704663)
+r4: A=536039 | B=Erie | C=West Seneca | D=NY 400 / 277 Bridge | H=2-WAY | I=2009 | J=9971 | M=(42.843117, -78.756554)
+r5: A=537106 | B=Erie | C=Concord | D=OLD GLENWOOD RD | E=NY 240 DAVIS RD | F=MORSE RD | H=2-WAY | M=(42.574543, -78.645221)
+r6: A=530263 | B=Erie | C=CLARENCE/AMHERST | D=TRANSIT RD | E=N FRENCH RD | F=WOLCOTT RD | G=BETWEEN | H=2-WAY | I=1993 | J=12000 | M=(43.044562, -78.696916)
+r7: A=536161 | B=Erie | C=Clarence | D=LAPP RD | E=STRICKLER RD | F=SALT RD | H=2-WAY | I=2010 | J=830 | M=(43.042381, -78.603958)
+r8: A=530279 | B=Erie | C=Aurora | D=ELLICOTT RD | E=DAVIS RD | F=POWERS RD | G=BETWEEN | H=2-WAY | I=1997 | J=4100 | M=(42.733404, -78.706033)
+r9: A=546021 | B=Niagara | C=Wheatfield | D=KLEMER RD | E=US62 | F=DELMER RD | H=2-WAY | I=2014 | J=1057 | M=(43.065799, -78.842956)
+r10: A=534619 | B=Erie | C=Amherst | D=N FOREST RD | E=MAPLE RD | F=HEIM RD | H=2-WAY | I=1979 | J=11500 | M=(43.005452, -78.763264)
+r11: A=537083 | B=Erie | C=Alden | D=PETERS CORNER RD | E=NORTH RD | F=NY 33 | H=2-WAY | I=2011 | J=700 | M=(42.938762, -78.51186)
+r12: A=533324 | B=Erie | C=Tonawanda | D=I-190 @ Grand Island Blvd | H=RAMP | I=2014 | J=3203 | M=(42.985541, -78.912815)
+r13: A=536145 | B=Erie | C=Amherst | D=YOUNGS RD | E=KLEIN RD | F=CASEY RD | H=2-WAY | I=2014 | J=5546 | M=(43.013363, -78.725141)
+r14: A=533405 | B=Erie | C=Amherst | D=I-990 @ Sweet Home Rd | H=RAMP | I=2008 | J=6500 | M=(43.018847, -78.796815)
+r15: A=530573 | B=Erie | C=Amherst | D=UNION RD | E=WEHRLE DR | F=RT 5 MAIN ST | G=BETWEEN | H=2-WAY | I=1985 | J=8750 | M=(42.955329, -78.75481)
+r16: A=530602 | B=Erie | C=Tonawanda | D=I-190 NB / I-290 EB | H=RAMP | I=2016 | J=23863 | M=(42.983547, -78.911199)
+r17: A=530923 | B=Erie | C=Buffalo | D=Rt 5 EB Exit Ramp | G=AT | H=RAMP | I=2012 | J=11715 | M=(42.879628, -78.878785)
+r18: A=530936 | B=Erie | C=Amherst | D=SWEET HOME RD | E=RENSCH RD | F=I-990 | H=2-WAY | I=2007 | J=16200 | M=(43.010323, -78.798934)
+r19: A=530944 | B=Erie | C=Orchard Park | D=ARMOR DUELLS RD | E=DUERR RD | F=RT 219 EXPWY SB | H=2-WAY | I=2003 | J=8500 | M=(42.749214, -78.76553)
+r20: A=530948 | B=Erie | C=Amherst | D=SWEET HOME RD | E=MAPLE RD | F=RENSCH RD | G=BETWEEN | H=2-WAY | I=1991 | J=17600 | M=(42.996389, -78.800401)
+r21: A=532066 | B=Erie | C=Aurora | D=JEWETT-HOLMWOOD | E=DAVIS RD | F=GROVER RD | H=2-WAY | I=2004 | J=8100 | M=(42.753094, -78.666787)
+r22: A=532240 | B=Erie | C=ALDEN | D=NORTH RD | E=WENDE RD | F=ALDEN-CRITTENDEN RD | G=BETWEEN | I=2023 | J=1235 | M=(42.920091, -78.510914)
+r23: A=534104 | B=Erie | C=Tonawanda | D=BRIGHTON RD | E=COLVIN BLVD | F=EGGERT RD | H=2-WAY | I=2008 | J=8300 | M=(42.9911, -78.847992)
+r24: A=534161 | B=Erie | C=HAMBURG | D=CLARK ST | E=MCKINLEY PKWY | F=ABBOTT RD | G=BETWEEN | I=2021 | J=8176 | M=(42.73507, -78.804809)
+r25: A=534361 | B=Erie | C=Amherst | D=GARRISON RD | E=WEHRLE DR | F=RT 5 MAIN ST | H=2-WAY | I=1994 | J=9000 | M=(42.96153, -78.738029)
+r26: A=534501 | B=Erie | C=Amherst | D=KLEIN RD | E=HOPKINS RD | F=YOUNGS RD | H=2-WAY | I=1986 | J=7900 | M=(43.001656, -78.734357)
+r27: A=534971 | B=Erie | C=EVANS | D=SOUTH CREEK RD | E=NY5 | F=EDEN TOWN LN | G=BETWEEN | I=2023 | J=1726 | M=(42.703993, -78.957801)
+r28: A=536265 | B=Erie | C=Holland | D=SAVAGE RD | E=HOLLAND TL | F=NY 16 | H=2-WAY | I=2007 | J=800 | M=(42.619549, -78.529735)
+r29: A=536285 | B=Erie | C=Colden | D=HEATH RD | E=NY 240 | F=HAYES HOLLOW RD | H=2-WAY | I=2013 | J=1049 | M=(42.644862, -78.678079)
+r30: A=536407 | B=Erie | C=Cheektowaga | D=I-90 & I-290 | H=RAMP | I=2012 | J=46075 | M=(42.947714, -78.763238)
+r31: A=536450 | B=Erie | C=Elma | D=BOWEN RD | E=CHAIRFACTORY RD | F=RT 354 CLINTON ST | H=2-WAY | I=2004 | J=7200 | M=(42.848852, -78.640536)
+r32: A=537057 | B=Erie | C=Elma | D=POUND RD | E=RT 16/78 SENECA ST | F=BULLIS RD | H=2-WAY | I=1981 | J=1100 | M=(42.82484, -78.67982)
+r33: A=537078 | B=Erie | C=Cheektowaga | D=SONWIL DR | E=DEAD END | F=NY 33 GENESEE ST | H=2-WAY | M=(42.930306, -78.714861)
+r34: A=539601 | B=Erie | C=Buffalo | D=Parkside Ave | E=Jewett Pkwy | F=Amherst St | H=2-WAY | I=2020 | J=14587 | K=14019 | L=567
+r35: A=540002 | B=Niagara | C=Lewiston | D=4TH ST (RT 18F) | E=CENTER ST | F=ONEIDA ST | H=2-WAY | I=2010 | J=2275 | M=(43.174863, -79.044321)
+... sampled rows:
+r4639: A=540604 | B=Niagara | C=Niagara Falls | D=Rainbow Blvd | E=J B Daly Blvd | F=4th St | H=2-WAY | I=2020 | J=5204 | K=4989 | L=214 | M=(43.083694, -79.053904)
+r5740: A=530033 | B=Erie | C=Amherst | D=N FOREST RD | E=N UNION RD | F=RT 324 SHERIDAN DR | G=BETWEEN | H=2-WAY | I=1975 | J=9000 | M=(42.973184, -78.762201)
+r5934: A=530449 | B=Erie | C=Buffalo | D=CLINTON ST | E=FILLMORE AV | F=RT 62 BAILEY AV | G=BETWEEN | H=2-WAY | I=1976 | J=9000 | M=(42.875878, -78.829951)
+r7529: A=530290 | B=Erie | C=Cheektowaga | D=UNION RD | E=FRENCH RD | F=LOSSON RD | G=BETWEEN | H=2-WAY | I=1978 | J=21800 | M=(42.875084, -78.753519)
+r9839: A=530478 | B=Erie | C=Buffalo | D=MAIN ST | E=NORTH ST | F=DELEVAN AV | G=BETWEEN | H=2-WAY | I=1989 | J=24000 | M=(42.913024, -78.865324)
+r10493: A=540340 | B=Niagara | C=Niagara Falls | D=LEWISTON RD | E=MCKOON AV | F=RT 31 COLLEGE AV | H=2-WAY | I=2002 | J=5400 | M=(43.119309, -79.056471)
+r10757: A=533036 | B=Erie | C=West Seneca | D=I-90 @ Exit 55 Ridge Rd | H=RAMP | I=2011 | J=3698 | K=3601 | L=96 | M=(42.830483, -78.792588)
+r10780: A=530002 | B=Erie | C=Buffalo | D=SCAJAQUADA EXPWY | E=GRANT ST | F=ELMWOOD AV | G=BETWEEN | H=2-WAY | I=2008 | J=37701 | M=(42.937197, -78.883123)
+r11567: A=533138 | B=Erie | C=Orchard Park | D=US 219 @ Milestrip Rd | H=RAMP | I=2014 | J=1401 | M=(42.791378, -78.776398)
+r12262: A=534071 | B=Erie | C=Buffalo | D=BERKSHIRE AVE | E=PARKRIDGE AV | F=RT 62 BAILEY AV | H=1-WAY | I=2004 | J=2700 | M=(42.940913, -78.816015)
+r13166: A=534334 | B=Erie | C=Buffalo | D=FILLMORE AVE | E=E UTICA ST | F=E FERRY ST | H=2-WAY | I=2004 | J=7800 | M=(42.912663, -78.839071)
+r13227: A=530545 | B=Erie | C=Buffalo | D=NIAGARA THRUWAY | E=RT 354 CLINTON ST (N2) | F=RT 16 SENECA ST/RT 62 BAILEY AV (N3) | G=BETWEEN | H=2-WAY | I=1976 | J=40700 | M=(42.870948, -78.817828)
+r14709: A=534633 | B=Erie | C=AMHERST | D=NEW RD | E=RT 263 MILLERSPORT HWY | F=NIAGARA CO LN | G=BETWEEN | I=2022 | J=3703 | M=(43.085743, -78.727553)
+r15477: A=530237 | B=Erie | C=Cheektowaga | D=HARLEM RD | E=RT 130 BROADWAY | F=WALDEN AV | G=BETWEEN | H=2-WAY | I=1991 | J=27700 | M=(42.904419, -78.784075)
+r17455: A=530281 | B=Erie | C=Amherst | D=GROVER CLEVELAND HWY | E=RT 62 BAILEY AV | F=EGGERT RD | G=BETWEEN | H=2-WAY | I=2014 | J=11119 | M=(42.9681, -78.809329)
+r17509: A=544152 | B=Niagara | C=Lockport | D=NIAGARA ST | E=SUNSET DR | F=W JACKSON ST | H=2-WAY | I=2006 | J=1700 | M=(43.180504, -78.730146)
+r17906: A=540340 | B=Niagara | C=Niagara Falls | D=LEWISTON RD | E=MCKOON AV | F=RT 31 COLLEGE AV | H=2-WAY | I=2003 | J=5200 | M=(43.119309, -79.056471)
+r18375: A=535174 | B=Erie | C=Tonawanda | D=Curwood Ct | E=Cowper Ave | F=Cowper Ave | H=2-WAY | I=2014 | J=60 | M=(42.982869, -78.889829)
+r18592: A=530578 | B=Erie | C=Grand Island | D=N GRAND ISLAND BRG | E=LONG RD (N20) | F=NIAGARA CO LN (LASALLE EXPWY) | G=BETWEEN | H=2-WAY | I=1986 | J=35900 | M=(43.056534, -78.990498)
+r19480: A=530118 | B=Erie | C=Buffalo | D=Rt 5 | E=TIFFT ST | F=OHIO ST | G=BETWEEN | H=2-WAY | I=1977 | J=28400 | M=(42.845631, -78.860239)
+r21159: A=534293 | B=Erie | C=Buffalo | D=ELMWOOD AVE | E=BRYANT ST | F=W FERRY ST | H=2-WAY | I=1986 | J=17000 | M=(42.912616, -78.877062)
+r21703: A=540326 | B=Niagara | C=Porter | D=YOUNGTN-LKPT RD | E=CR 36 YOUNGSTOWN RD | F=RANSOMVILLE RD | H=2-WAY | I=1978 | J=1200 | M=(43.244026, -78.932378)
+r22973: A=534648 | B=Erie | C=Buffalo | D=NORTH ST | E=MICHIGAN ST | F=MASTEN AV | H=2-WAY | I=2012 | J=2877 | M=(42.902166, -78.860939)
+r23556: A=531107 | B=Erie | C=Buffalo | D=HURON ST (EAST) | E=WASHINGTON ST | F=ELLICOTT ST | H=2-WAY | I=2010 | J=2375 | M=(42.888362, -78.871874)
+r23766: A=541221 | B=Niagara | C=Cambria | D=STONE RD | E=NY 104 RIDGE RD | F=NY 93 TOWNLINE RD | H=2-WAY | I=2008 | J=1605 | M=(43.215981, -78.755221)
+r23870: A=534580 | B=Erie | C=Buffalo | D=MCKINLEY PKWY | E=MCCLELLAN CIR | F=TIFFT ST | H=2-WAY | I=2011 | J=8469 | K=8314 | L=154 | M=(42.845938, -78.81712)
+r23954: A=530390 | B=Erie | C=Amherst | D=MILLERSPORT HWY | E=EGGERT RD | F=RT 324 SHERIDAN DR | G=BETWEEN | H=2-WAY | I=1978 | J=15100 | M=(42.975733, -78.802398)
+r26439: A=542000.0 | B=Niagara | C=Niagara Falls | D=10TH ST | E=BUFFALO AVE | F=NIAGARA ST | H=2-WAY | I=2024 | J=456 | M=(43.0850236199164, -79.049876332283)
+r26660: A=533067.0 | B=Erie | C=Buffalo | D=I-190 @ Clinton St/Bailey Ave | H=RAMP | I=2024 | J=2016 | M=(42.8704385563972, -78.8190856575966)
+r27527: A=544228.0 | B=Niagara | C=North Tonawanda | D=Old Falls Blvd | E=ROBINSON ST | F=Louisa St | H=2-WAY | I=2024 | J=5441 | M=(43.0439174303974, -78.8310563564301)
+... last rows:
+r28561: A=530108.0 | B=Erie | C=Buffalo | D=BAILEY AVE | E=RT 33 KENSINGTON EXPWY | F=KENSINGTON AVE | G=BETWEEN | H=2-WAY | I=2024 | J=19063 | M=(42.9353280572775, -78.8136434555054)
+r28562: A=536368.0 | B=Erie | C=Amherst | D=I-90 & I-290 | H=RAMP | I=2024 | J=21925 | M=(42.9505606117572, -78.7652617692947)
+r28563: A=533905.0 | B=Erie | C=Hamburg | D=I-90 @ Exit 56 Milestrip Rd | H=RAMP | I=2024 | J=7022 | M=(42.7960678567455, -78.8157624006271)
+r28564: A=534436.0 | B=Erie | C=Buffalo | D=HIGH ST | E=MICHIGAN AV | F=JEFFERSON AV | H=2-WAY | I=2024 | J=2557 | M=(42.9002616130769, -78.8593836588955)
+r28565: A=534937.0 | B=Erie | C=Buffalo | D=UPPER TERRACE | E=PEARL ST | F=W SENECA ST | H=1-WAY | I=2024 | J=1122 | M=(42.8801939263309, -78.8783705234528)
+r28566: A=546088.0 | B=Niagara | C=Wheatfield | D=WALMORE RD SO | E=JAGOW RD | F=US62 NIAGARA FALLS BLVD | G=BETWEEN | H=2-WAY | I=2024 | J=1131 | M=(43.098222, -78.927175)
+r28567: A=533440.0 | B=Erie | C=Amherst | D=I-290 @ I-990 | H=RAMP | I=2024 | J=14726 | M=(42.9964710721406, -78.8051354885101)
+r28568: A=536493.0 | B=Erie | C=Lackawanna | D=ELECTRIC AVE | E=LACKAWANA S CITY LN | F=KIRBY AVE | H=2-WAY | I=2024 | J=2891 | L=1.8 | M=(42.812695, -78.828305)
+... column profiles (data rows below Excel row 1):
+  A [Local ID]: {"non_empty": 28567, "distinct": 7982, "top_values": {"530014": 39, "540050": 39, "540111": 39, "540113": 39, "M4183": 22, "M4166": 21}}
+  B [County]: {"non_empty": 28567, "distinct": 3, "value_counts": {"Erie": 21169, "Niagara": 7394, "Chautauqua": 4}}
+  C [Municipality]: {"non_empty": 28567, "distinct": 129, "top_values": {"Buffalo": 6271, "Amherst": 2079, "Niagara Falls": 1889, "Cheektowaga": 1621, "Tonawanda": 1446, "Lockport": 1245}}
+  D [On]: {"non_empty": 28567, "distinct": 1772, "top_values": {"MAIN ST": 481, "NIAGARA THRUWAY": 322, "NIAGARA ST": 319, "TRANSIT RD": 285, "RIDGE RD": 255, "NYS THRUWAY": 248}}
+  E [From]: {"non_empty": 27219, "distinct": 1991, "top_values": {"RT 5 MAIN ST": 306, "RT 78 TRANSIT RD": 245, "RT 277 UNION RD": 239, "RT 324 SHERIDAN DR": 221, "ELMWOOD AV": 213, "I-190": 211}}
+  F [To]: {"non_empty": 27219, "distinct": 1950, "top_values": {"RT 5 MAIN ST": 386, "RT 78 TRANSIT RD": 309, "RT 62 NF BLVD": 248, "RT 324 SHERIDAN DR": 232, "RT 20 SOUTHWESTERN BLVD": 225, "RT 384 DELAWARE AV": 221}}
+  G [Approach]: {"non_empty": 9262, "distinct": 6, "value_counts": {"BETWEEN": 9235, "AT": 19, "EAST OF": 2, "NEAR": 2, "NORTH OF": 2, "OVER": 2}}
+  H [Direction]: {"non_empty": 27512, "distinct": 7, "value_counts": {"2-WAY": 25415, "RAMP": 1327, "1-WAY": 696, "EB": 24, "WB": 23, "NB": 15, "SB": 12}}
+  I [AADT Year]: {"non_empty": 28532, "numeric": 28532, "min": "1971", "max": "2024", "sum": "57199572", "distinct": 54, "top_values": {"2024": 3779, "2015": 1183, "2014": 1146, "2011": 1116, "2010": 1010, "2009": 999}}
+  J [AADT]: {"non_empty": 28511, "numeric": 28511, "min": "11", "max": "149900", "sum": "268403113", "distinct": 8809, "top_values": {"2500": 141, "2900": 129, "1400": 124, "2800": 123, "2400": 121, "2600": 117}}
+  K [AADT Cars]: {"non_empty": 4593, "numeric": 4593, "min": "29", "max": "83546", "sum": "22267661", "distinct": 3710, "top_values": {"540": 5, "1135": 4, "1325": 4, "1355": 4, "1431": 4, "1651": 4}}
+  L [AADT Trucks]: {"non_empty": 5792, "numeric": 5792, "min": "0", "max": "6426", "sum": "1473218.4", "distinct": 1131, "top_values": {"2.9": 42, "0": 35, "3": 35, "2.4": 32, "3.9": 32, "3.2": 30}}
+  M [Location]: {"non_empty": 28563, "distinct": 6138, "top_values": {"(42.906856, -78.905085)": 39, "(43.090411, -79.068238)": 39, "(43.109232, -79.058196)": 39, "(43.152953, -79.044313)": 39, "(42.950747, -78.724594)": 22, "(42.94914, -78.69031)": 21}}

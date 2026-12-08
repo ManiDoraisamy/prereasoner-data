@@ -1,0 +1,94 @@
+{
+ "id": "nr_ofm_wa_gov_annexation_detail",
+ "file": "nr_ofm_wa_gov_annexation_detail.xlsx",
+ "questions": [
+  {
+   "question": "number of municipal boundary changes classified as street annexations",
+   "sheet": "Annexations",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "216",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=None)\nh_idx = df_raw[df_raw.iloc[:, 0].astype(str).str.strip() == 'County Name'].index[0]\ndf = df_raw.iloc[h_idx + 1:].copy()\ndf.columns = df_raw.iloc[h_idx].astype(str).str.strip()\ncol = [c for c in df.columns if 'Street Annexation' in c][0]\nresult = int((pd.to_numeric(df[col], errors='coerce') == 1).sum())",
+   "qid": "nr_ofm_wa_gov_annexation_detail#1",
+   "pass1": true,
+   "result": 216,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all boundary changes for the town of Lind, what is the total land area annexed in acres?",
+   "sheet": "Annexations",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "34.82",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=None)\nh_idx = df_raw[df_raw.iloc[:, 0].astype(str).str.strip() == 'County Name'].index[0]\ndf = df_raw.iloc[h_idx + 1:].copy()\ndf.columns = df_raw.iloc[h_idx].astype(str).str.strip()\narea_col = [c for c in df.columns if 'Area' in c][0]\ncity_col = [c for c in df.columns if 'City Name' in c][0]\nlind_df = df[df[city_col].astype(str).str.strip() == 'Lind']\nresult = round(float(pd.to_numeric(lind_df[area_col], errors='coerce').sum()), 2)",
+   "qid": "nr_ofm_wa_gov_annexation_detail#2",
+   "pass1": true,
+   "result": 34.82,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average total population per boundary change across all records, rounded to two decimal places",
+   "sheet": "Annexations",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "156.86",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=None)\nh_idx = df_raw[df_raw.iloc[:, 0].astype(str).str.strip() == 'County Name'].index[0]\ndf = df_raw.iloc[h_idx + 1:].copy()\ndf.columns = df_raw.iloc[h_idx].astype(str).str.strip()\npop_col = [c for c in df.columns if 'Total Population' in c][0]\nresult = round(float(pd.to_numeric(df[pop_col], errors='coerce').mean()), 2)",
+   "qid": "nr_ofm_wa_gov_annexation_detail#3",
+   "pass1": true,
+   "result": 156.86,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total group quarter population across all municipal boundary changes that reported at least one group quarter resident?",
+   "sheet": "Annexations",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10112",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=None)\nh_idx = df_raw[df_raw.iloc[:, 0].astype(str).str.strip() == 'County Name'].index[0]\ndf = df_raw.iloc[h_idx + 1:].copy()\ndf.columns = df_raw.iloc[h_idx].astype(str).str.strip()\ngq_col = [c for c in df.columns if 'Group Quarter Population' in c][0]\ngq_series = pd.to_numeric(df[gq_col], errors='coerce')\nresult = int(gq_series[gq_series > 0].sum())",
+   "qid": "nr_ofm_wa_gov_annexation_detail#4",
+   "pass1": true,
+   "result": 10112,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 cities by number of annexation records",
+   "sheet": "Annexations",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Kennewick\", \"Wenatchee\", \"Walla Walla\"]",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=None)\nh_idx = df_raw[df_raw.iloc[:, 0].astype(str).str.strip() == 'County Name'].index[0]\ndf = df_raw.iloc[h_idx + 1:].copy()\ndf.columns = df_raw.iloc[h_idx].astype(str).str.strip()\ncity_col = [c for c in df.columns if 'City Name' in c][0]\nresult = df[city_col].astype(str).str.strip().value_counts().head(3).index.tolist()",
+   "qid": "nr_ofm_wa_gov_annexation_detail#5",
+   "pass1": true,
+   "result": [
+    "Kennewick",
+    "Wenatchee",
+    "Walla Walla"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did King County record more municipal boundary changes than Snohomish County?",
+   "sheet": "Annexations",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf_raw = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=None)\nh_idx = df_raw[df_raw.iloc[:, 0].astype(str).str.strip() == 'County Name'].index[0]\ndf = df_raw.iloc[h_idx + 1:].copy()\ndf.columns = df_raw.iloc[h_idx].astype(str).str.strip()\ncounty_col = [c for c in df.columns if 'County Name' in c][0]\ncounts = df[county_col].astype(str).str.strip().value_counts()\nresult = \"yes\" if counts.get('King', 0) > counts.get('Snohomish', 0) else \"no\"",
+   "qid": "nr_ofm_wa_gov_annexation_detail#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

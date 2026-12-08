@@ -1,0 +1,35 @@
+{
+ "id": "nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb",
+ "answers": [
+  {
+   "id": "nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb#1",
+   "answer": "11562883",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb.xlsx', sheet_name='SB535 census tracts (2026)')\nresult = int(df['Total Population'].sum())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb#2",
+   "answer": "77.96",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb.xlsx', sheet_name='SB535 census tracts (2026)')\nresult = round(float(df['Pollution Burden Percentile'].mean()), 2)"
+  },
+  {
+   "id": "nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb#3",
+   "answer": "552",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb.xlsx', sheet_name='SB535 census tracts (2026)')\nresult = int((df['California Region'] == 'San Joaquin Valley').sum())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb#4",
+   "answer": "84.09",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb.xlsx', sheet_name='SB535 census tracts (2026)')\nresult = round(float(df['CalEnviroScreen 5.0 Percentile'].dropna().mean()), 2)"
+  },
+  {
+   "id": "nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb#5",
+   "answer": "[\"Los Angeles\", \"San Bernardino\", \"Orange\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb.xlsx', sheet_name='SB535 census tracts (2026)')\nresult = df['California County'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb#6",
+   "answer": "Federated Indians of Graton Rancheria",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb.xlsx', sheet_name='SB535 tribal areas (BIA)')\nresult = str(df.loc[df['Name'] == 'Graton', 'Tribe'].iloc[0])"
+  }
+ ]
+}

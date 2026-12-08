@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_austintexas_g_affordable_housing_inventory.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 2432,
+   "cols": 68,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 65491
+}

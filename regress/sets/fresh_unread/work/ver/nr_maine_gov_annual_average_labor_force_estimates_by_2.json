@@ -1,0 +1,35 @@
+{
+ "id": "nr_maine_gov_annual_average_labor_force_estimates_by_2",
+ "answers": [
+  {
+   "id": "nr_maine_gov_annual_average_labor_force_estimates_by_2#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by_2.xlsx', sheet_name='2025', header=None)\n# Find Sagadahoc County section\nsag_idx = df[df[0] == 'Sagadahoc'].index[0]\n# End of section is either next county (Somerset) or blank/NaN\nsom_idx = df[df[0] == 'Somerset'].index[0]\n\nsub = df.iloc[sag_idx:som_idx].dropna(subset=[0, 1])\n# Exclude county total row\nsub = sub[~sub[0].str.contains('County', case=False, na=False)]\nresult = int((pd.to_numeric(sub[1], errors='coerce') >= 1000).sum())\n"
+  },
+  {
+   "id": "nr_maine_gov_annual_average_labor_force_estimates_by_2#2",
+   "answer": "932",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by_2.xlsx', sheet_name='2025', header=None)\nstart = df[df[0] == 'Androscoggin'].index[0]\nend = df[df[0] == 'Aroostook'].index[0]\n\nsub = df.iloc[start:end].dropna(subset=[0, 1])\nsub = sub[~sub[0].str.contains('County|Androscoggin', case=False, na=False)]\n\nsub[3] = pd.to_numeric(sub[3], errors='coerce')\nsub[4] = pd.to_numeric(sub[4], errors='coerce')\n\nresult = int(sub[sub[4] >= 3.5][3].sum())\n"
+  },
+  {
+   "id": "nr_maine_gov_annual_average_labor_force_estimates_by_2#3",
+   "answer": "4007.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by_2.xlsx', sheet_name='2025', header=None)\nstart = df[df[0] == 'Androscoggin'].index[0]\nend = df[df[0] == 'Aroostook'].index[0]\n\nsub = df.iloc[start:end].dropna(subset=[0, 1])\nsub = sub[~sub[0].str.contains('County|Androscoggin', case=False, na=False)]\n\nlf = pd.to_numeric(sub[1], errors='coerce')\nresult = float(lf.mean())\n"
+  },
+  {
+   "id": "nr_maine_gov_annual_average_labor_force_estimates_by_2#4",
+   "answer": "45175",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by_2.xlsx', sheet_name='2025', header=None)\nstart = df[df[0] == 'York'].index[0]\n\nsub = df.iloc[start:].dropna(subset=[0, 1])\nsub = sub[~sub[0].str.contains('County|York', case=False, na=False)]\n\nsub[2] = pd.to_numeric(sub[2], errors='coerce')\nsub[4] = pd.to_numeric(sub[4], errors='coerce')\n\nresult = int(sub[sub[4] <= 2.9][2].sum())\n"
+  },
+  {
+   "id": "nr_maine_gov_annual_average_labor_force_estimates_by_2#5",
+   "answer": "[\"Portland\", \"South Portland\", \"Scarborough\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by_2.xlsx', sheet_name='2025', header=None)\nstart = df[df[0] == 'Cumberland'].index[0]\nend = df[df[0] == 'Franklin'].index[0]\n\nsub = df.iloc[start:end].dropna(subset=[0, 1])\nsub = sub[~sub[0].str.contains('County|Cumberland', case=False, na=False)]\n\nsub[1] = pd.to_numeric(sub[1], errors='coerce')\ntop3 = sub.sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()\n"
+  },
+  {
+   "id": "nr_maine_gov_annual_average_labor_force_estimates_by_2#6",
+   "answer": "Lewiston",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by_2.xlsx', sheet_name='2025', header=None)\nsub = df[df[0].isin(['Lewiston', 'Auburn'])]\nresult = sub.sort_values(by=3, ascending=False).iloc[0][0]\n"
+  }
+ ]
+}

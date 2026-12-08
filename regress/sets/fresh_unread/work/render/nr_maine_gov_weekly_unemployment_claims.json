@@ -1,0 +1,12 @@
+{
+ "file": "nr_maine_gov_weekly_unemployment_claims.xlsx",
+ "sheets": [
+  {
+   "name": "Data",
+   "rows": 1261,
+   "cols": 18,
+   "shown_whole": false
+  }
+ ],
+ "chars": 16361
+}

@@ -1,0 +1,74 @@
+FILE nr_sos_alabama_gov_2018_general_election_totals_by_race.xlsx (Excel workbook) with 1 sheet(s): ["Race"]
+
+### Sheet "Race": 70 rows x 11 columns (Excel rows 1..70, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=County | B=Total Ballots Cast | C=Total Asian | D=Total American Indian | E=Total Black | F=Total Federally-Registered (may be of any race) | G=Total Hispanic | H=Total Korean | I=Total Other | J=Total Not Identified | K=Total White
+r2: C=A | D=AI | E=B | F=F | G=H | H=K | I=O | J=U | K=W
+r3: A=AUTAUGA | B=19862 | C=86 | D=44 | E=3691 | F=0 | G=102 | H=0 | I=150 | J=77 | K=15712
+r4: A=BALDWIN | B=78213 | C=245 | D=332 | E=5002 | F=1 | G=557 | H=0 | I=592 | J=131 | K=71353
+r5: A=BARBOUR | B=8448 | C=9 | D=11 | E=3757 | F=0 | G=15 | H=0 | I=12 | J=2 | K=4642
+r6: A=BIBB | B=6868 | C=3 | D=7 | E=1155 | F=1 | G=9 | H=0 | I=11 | J=1 | K=5681
+r7: A=BLOUNT | B=19578 | C=26 | D=47 | E=215 | F=1 | G=175 | H=1 | I=90 | J=12 | K=19011
+r8: A=BULLOCK | B=3708 | C=4 | D=4 | E=2748 | F=0 | G=1 | H=0 | I=5 | J=1 | K=945
+r9: A=BUTLER | B=8233 | C=17 | D=6 | E=3157 | F=0 | G=15 | H=0 | I=16 | J=5 | K=5017
+r10: A=CALHOUN | B=36992 | C=152 | D=82 | E=7093 | F=1 | G=247 | H=0 | I=248 | J=111 | K=29058
+r11: A=CHAMBERS | B=11433 | C=25 | D=12 | E=4075 | F=0 | G=25 | H=0 | I=43 | J=23 | K=7230
+r12: A=CHEROKEE | B=8605 | C=8 | D=22 | E=352 | F=0 | G=7 | H=0 | I=5 | J=3 | K=8208
+r13: A=CHILTON | B=13844 | C=17 | D=15 | E=1301 | F=2 | G=73 | H=0 | I=41 | J=12 | K=12382
+r14: A=CHOCTAW | B=6218 | C=2 | E=2610 | F=1 | G=4 | H=0 | I=7 | J=4 | K=3589
+r15: A=CLARKE | B=11402 | C=18 | D=14 | E=4629 | F=1 | G=17 | H=0 | I=22 | J=8 | K=6693
+r16: A=CLAY | B=5440 | C=5 | D=14 | E=651 | F=0 | G=25 | H=0 | I=15 | J=5 | K=4725
+r17: A=CLEBURNE | B=4827 | C=5 | D=6 | E=152 | F=0 | G=10 | H=0 | I=7 | J=4 | K=4643
+r18: A=COFFEE | B=16010 | C=78 | D=49 | E=2447 | F=0 | G=200 | H=1 | I=320 | J=68 | K=12847
+r19: A=COLBERT | B=21017 | C=48 | D=39 | E=3541 | F=0 | G=62 | H=1 | I=255 | J=44 | K=17027
+r20: A=CONECUH | B=4929 | C=14 | D=7 | E=2253 | F=0 | G=12 | H=0 | I=10 | J=5 | K=2628
+r21: A=COOSA | B=4318 | C=4 | D=14 | E=1271 | F=0 | G=3 | H=0 | I=6 | J=3 | K=3017
+r22: A=COVINGTON | B=12066 | C=16 | D=25 | E=1225 | F=0 | G=34 | H=0 | I=39 | J=12 | K=10715
+r23: A=CRENSHAW | B=5452 | C=4 | D=17 | E=1225 | F=0 | G=5 | H=0 | I=16 | J=2 | K=4183
+r24: A=CULLMAN | B=28813 | C=68 | D=53 | E=222 | F=0 | G=105 | H=0 | I=67 | J=31 | K=28267
+r25: A=DALE | B=14326 | C=54 | D=44 | E=2594 | F=0 | G=144 | H=0 | I=211 | J=25 | K=11254
+r26: A=DALLAS | B=15288 | C=27 | D=11 | E=10238 | F=0 | G=3 | H=0 | I=30 | J=9 | K=4970
+r27: A=DEKALB | B=21600 | C=40 | D=157 | E=300 | F=0 | G=261 | H=0 | I=138 | J=23 | K=20681
+r28: A=ELMORE | B=29591 | C=94 | D=74 | E=5086 | F=2 | G=146 | H=0 | I=154 | J=64 | K=23971
+r29: A=ESCAMBIA | B=11740 | C=26 | D=221 | E=3074 | F=0 | G=32 | H=0 | I=46 | J=3 | K=8338
+r30: A=ETOWAH | B=34794 | C=116 | D=68 | E=4863 | F=0 | G=138 | H=0 | I=80 | J=54 | K=29475
+r31: A=FAYETTE | B=7542 | C=5 | D=11 | E=852 | F=0 | G=15 | H=0 | I=27 | J=5 | K=6627
+r32: A=FRANKLIN | B=8983 | C=9 | D=16 | E=380 | F=0 | G=168 | H=0 | I=19 | J=6 | K=8385
+r33: A=GENEVA | B=9087 | C=10 | D=52 | E=698 | F=0 | G=45 | H=0 | I=16 | J=7 | K=8259
+r34: A=GREENE | B=4160 | C=1 | D=3 | E=3425 | F=0 | G=8 | H=0 | I=7 | J=9 | K=707
+r35: A=HALE | B=6589 | C=6 | D=13 | E=3856 | F=0 | G=4 | H=0 | I=23 | J=1 | K=2686
+r36: A=HENRY | B=6794 | C=10 | D=13 | E=1689 | F=0 | G=17 | H=0 | I=15 | J=4 | K=5046
+r37: A=HOUSTON | B=32352 | C=140 | D=58 | E=6450 | F=2 | G=200 | H=0 | I=147 | J=104 | K=25251
+r38: A=JACKSON | B=15814 | C=30 | D=162 | E=510 | F=1 | G=73 | H=0 | I=20 | J=18 | K=15000
+r39: A=JEFFERSON | B=258893 | C=1517 | D=277 | E=105088 | F=1102 | G=1461 | H=2 | I=1643 | J=886 | K=146917
+r40: A=LAMAR | B=5412 | C=2 | D=1 | E=514 | F=0 | G=7 | H=0 | I=7 | J=3 | K=4878
+r41: A=LAUDERDALE | B=31109 | C=90 | D=68 | E=2809 | F=1 | G=154 | H=0 | I=120 | J=88 | K=27779
+r42: A=LAWRENCE | B=12099 | C=12 | D=361 | E=1699 | F=0 | G=42 | H=0 | I=125 | J=12 | K=9848
+r43: A=LEE | B=49002 | C=424 | D=70 | E=11078 | F=1 | G=431 | H=5 | I=617 | J=267 | K=36108
+r44: A=LIMESTONE | B=33725 | C=172 | D=123 | E=4621 | F=0 | G=336 | H=4 | I=316 | J=135 | K=28018
+r45: A=LOWNDES | B=5073 | C=4 | D=3 | E=3599 | F=0 | G=5 | H=0 | I=11 | J=3 | K=1448
+r46: A=MACON | B=7246 | C=11 | D=2 | E=5878 | F=2 | G=6 | H=0 | I=50 | J=6 | K=1291
+r47: A=MADISON | B=142105 | C=1859 | D=550 | E=32503 | F=0 | G=1797 | H=0 | I=1806 | J=807 | K=102783
+r48: A=MARENGO | B=8813 | C=12 | D=4 | E=4438 | F=0 | G=18 | H=0 | I=5 | J=3 | K=4333
+r49: A=MARION | B=9970 | C=14 | D=20 | E=262 | F=0 | G=24 | H=0 | I=14 | J=10 | K=9626
+r50: A=MARSHALL | B=27399 | C=51 | D=79 | E=294 | F=1 | G=319 | H=0 | I=102 | J=39 | K=26514
+r51: A=MOBILE | B=132301 | C=601 | D=260 | E=46744 | F=3 | G=600 | H=0 | I=989 | J=253 | K=82851
+r52: A=MONROE | B=8972 | C=16 | D=33 | E=3547 | F=0 | G=8 | H=0 | I=23 | J=2 | K=5343
+r53: A=MONTGOMERY | B=77577 | C=528 | D=56 | E=42856 | F=3 | G=385 | H=0 | I=466 | J=286 | K=32997
+r54: A=MORGAN | B=39599 | C=108 | D=163 | E=4386 | F=0 | G=371 | H=1 | I=157 | J=58 | K=34355
+r55: A=PERRY | B=4354 | C=0 | D=4 | E=3197 | F=0 | G=4 | H=0 | I=4 | J=0 | K=1145
+r56: A=PICKENS | B=8315 | C=5 | D=3 | E=3291 | F=0 | G=8 | H=0 | I=19 | J=14 | K=4975
+r57: A=PIKE | B=9844 | C=29 | D=36 | E=3354 | F=0 | G=27 | H=0 | I=34 | J=14 | K=6350
+r58: A=RANDOLPH | B=7667 | C=8 | D=6 | E=1292 | F=0 | G=18 | H=0 | I=23 | J=6 | K=6314
+r59: A=RUSSELL | B=15059 | C=48 | D=20 | E=6993 | F=0 | G=169 | H=1 | I=183 | J=56 | K=7589
+r60: A=SHELBY | B=84264 | C=551 | D=122 | E=10356 | F=0 | G=767 | H=0 | I=760 | J=314 | K=71394
+r61: A=ST_CLAIR | B=30006 | C=74 | D=50 | E=2715 | F=1 | G=106 | H=0 | I=134 | J=52 | K=26874
+r62: A=SUMTER | B=5506 | C=2 | D=5 | E=4092 | F=0 | G=1 | H=0 | I=13 | J=4 | K=1389
+r63: A=TALLADEGA | B=26307 | C=39 | D=30 | E=8481 | F=2 | G=53 | H=0 | I=97 | J=35 | K=17570
+r64: A=TALLAPOOSA | B=15786 | C=25 | D=15 | E=3500 | F=0 | G=44 | H=0 | I=41 | J=17 | K=12144
+r65: A=TUSCALOOSA | B=69010 | C=238 | D=71 | E=20550 | F=1 | G=327 | H=2 | I=564 | J=210 | K=47046
+r66: A=WALKER | B=23188 | C=34 | D=28 | E=1398 | F=0 | G=63 | H=0 | I=175 | J=22 | K=21468
+r67: A=WASHINGTON | B=6974 | C=6 | D=262 | E=1596 | F=0 | G=11 | H=0 | I=10 | J=0 | K=5089
+r68: A=WILCOX | B=4760 | C=5 | D=6 | E=3264 | F=1 | G=1 | H=0 | I=7 | J=1 | K=1475
+r69: A=WINSTON | B=7693 | C=15 | D=20 | E=17 | F=0 | G=15 | H=1 | I=10 | J=2 | K=7613
+r70: A=TOTALS | B=1722964 | C=7922 | D=4471 | E=441199 | F=1131 | G=10535 | H=19 | I=11435 | J=4501 | K=1241747

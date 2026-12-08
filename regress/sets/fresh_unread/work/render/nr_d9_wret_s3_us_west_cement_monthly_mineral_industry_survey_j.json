@@ -1,0 +1,138 @@
+{
+ "file": "nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx",
+ "sheets": [
+  {
+   "name": "Text",
+   "rows": 15,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Front matter",
+   "rows": 21,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "T1AP1",
+   "rows": 43,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "T1AP2",
+   "rows": 43,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "T1BP1",
+   "rows": 34,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "T1BP2",
+   "rows": 34,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "T2AP1",
+   "rows": 70,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "T2AP2",
+   "rows": 70,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "T2BP1",
+   "rows": 69,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T2BP2",
+   "rows": 68,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "T2CP1",
+   "rows": 68,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T2CP2",
+   "rows": 68,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "T3",
+   "rows": 68,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "T4P1",
+   "rows": 39,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "T4P2",
+   "rows": 39,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "T5P1",
+   "rows": 38,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T5P2",
+   "rows": 38,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T5P3",
+   "rows": 38,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "T5P4",
+   "rows": 39,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "T6P1",
+   "rows": 20,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "T6P2",
+   "rows": 21,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "T7",
+   "rows": 13,
+   "cols": 9,
+   "shown_whole": true
+  }
+ ],
+ "chars": 82217
+}

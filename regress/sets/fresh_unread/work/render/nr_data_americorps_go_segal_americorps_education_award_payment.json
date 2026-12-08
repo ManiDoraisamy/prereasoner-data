@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_americorps_go_segal_americorps_education_award_payment.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 67637,
+   "cols": 8,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 10706
+}

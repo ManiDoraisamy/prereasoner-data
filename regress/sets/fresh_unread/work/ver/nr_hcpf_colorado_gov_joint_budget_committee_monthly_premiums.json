@@ -1,0 +1,30 @@
+{
+ "id": "nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums",
+ "answers": [
+  {
+   "id": "nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums#1",
+   "answer": "31817.375",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums.xlsx', sheet_name='ACC RAE County', header=None)\n\n# Counties in RAE 3 are rows 60 to 67 (Excel row 60 to 67, index 59 to 66)\n# Let's find RAE 3 and extract the counties up to Residence Outside RAE Area\nrae3_start = df[df[1] == 'RAE 3'].index[0]\n# Find next Total or next RAE\nsubset = df.iloc[rae3_start:rae3_start+15]\ncounties = []\nfor idx, row in subset.iterrows():\n    county_name = str(row[2]).strip()\n    if 'Residence Outside' in county_name or 'Total' in county_name:\n        break\n    counties.append(row[3]) # Jul 2026 is col D (index 3)\n\nresult = float(pd.Series(counties).mean())"
+  },
+  {
+   "id": "nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums#2",
+   "answer": "152729",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums.xlsx', sheet_name='ACC RAE County', header=None)\n\n# Find RAE 2\nrae2_start = df[df[1] == 'RAE 2'].index[0]\nsubset = df.iloc[rae2_start:rae2_start+25]\n\nvals = []\nfor idx, row in subset.iterrows():\n    county_name = str(row[2]).strip()\n    if 'Residence Outside' in county_name or 'Total' in county_name:\n        break\n    vals.append(float(row[6])) # Oct 2026 is column G (index 6)\n\nresult = int(sum(vals))"
+  },
+  {
+   "id": "nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums#4",
+   "answer": "21794676.6125",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums.xlsx', sheet_name='MMA Expend and Caseload', header=None)\n\nmonths = ['July', 'August', 'September', 'October']\nexpenditures = df[df[0].isin(months)][1].astype(float)\nresult = float(expenditures.mean())"
+  },
+  {
+   "id": "nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums.xlsx', sheet_name='Medicaid Caseload', header=None)\n\n# Row for 2026-09-01 is row 226 (Excel row 226, index 225)\nrow = df[df[1].astype(str).str.startswith('2026-09')]\ntotal_caseload = float(row.iloc[0, 19]) # Column T is index 19\nresult = 'yes' if total_caseload > 1250000 else 'no'"
+  },
+  {
+   "id": "nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums#6",
+   "answer": "[\"2026-10-01\", \"2026-09-01\", \"2026-07-01\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_hcpf_colorado_gov_joint_budget_committee_monthly_premiums.xlsx', sheet_name='CBHP Expend', header=None)\n\n# Rows 4 to 7 contain monthly data for FY 2026-27 (July to October 2026)\ndata_rows = df.iloc[3:7].copy()\ndata_rows[1] = data_rows[1].astype(float)\ntop_3 = data_rows.sort_values(by=1, ascending=False).head(3)\nresult = [str(x)[:10] for x in top_3[0].tolist()]"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+FILE nr_data_princegeorges_county_foreclosures.csv (CSV). pandas.read_csv gives 78657 data rows x 10 columns.
+Columns and pandas dtypes: Tax Account Number (str); Property ID (int64); Submitted Date (str); Street Address (str); Zip Code (str); City (str); State (str); Address Occupied (str); Property Description (str); Location (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Tax Account Number | B=Property ID | C=Submitted Date | D=Street Address | E=Zip Code | F=City | G=State | H=Address Occupied | I=Property Description | J=Location
+r2: A=17060464123 | B=129 | C=09/10/2009 | D=2625  Colebrooke, # 30 DR | E=20748 | F=Temple Hills | G=MD | H=Unavailable | I=Unavailable | J=2625  Colebrooke, # 30 DR Temple Hills MD,20748
+r3: A=2223246 | B=130 | C=09/14/2009 | D=9001 3RD  AVE | E=20706 | F=LANHAM | G=MD | H=Unavailable | I=Unavailable | J=9001 3RD  AVE LANHAM MD,20706
+r4: A=1839554 | B=131 | C=09/14/2009 | D=2211 BANNING PL | E=20783 | F=HYATTSVILLE | G=MD | H=Unavailable | I=Unavailable | J=2211 BANNING PL HYATTSVILLE MD,20783
+r5: A=2196392 | B=132 | C=09/14/2009 | D=7318 OACKCREST DR | E=20737 | F=NEW CARROLTON | G=MD | H=Unavailable | I=Unavailable | J=7318 OACKCREST DR NEW CARROLTON MD,20737
+r6: A=06-0606582 | B=133 | C=09/15/2009 | D=8825 East Grove RD | E=20774 | F=Upper Marlboro | G=MD | H=Unavailable | I=Unavailable | J=8825 East Grove RD Upper Marlboro MD,20774
+r7: A=2032324 | B=135 | C=09/22/2009 | D=606 Clovis  AVE | F=Capitol Heights | G=MD | H=Unavailable | I=Unavailable | J=606 Clovis  AVE Capitol Heights MD,
+r8: A=1480631 | B=136 | C=09/22/2009 | D=11221 Westport  DR | F=Bowie | G=MD | H=Unavailable | I=Unavailable | J=11221 Westport  DR Bowie MD,
+r9: A=1400928 | B=139 | C=09/22/2009 | D=10228 Prince 14 T2 PL | F=Upper Marlboro | G=MD | H=Unavailable | I=Unavailable | J=10228 Prince 14 T2 PL Upper Marlboro MD,
+r10: A=02 0141788 | B=151 | C=09/24/2009 | D=4203 54th PL | E=20710 | F=Bladensburg | G=MD | H=Unavailable | I=Unavailable | J=4203 54th PL Bladensburg MD,20710
+r11: A=02 0171058 | B=155 | C=09/24/2009 | D=7108 Greenvale PKWY | E=20784 | F=Hyatsville | G=MD | H=Unavailable | I=Unavailable | J=7108 Greenvale PKWY Hyatsville MD,20784
+r12: A=18 2110062 | B=160 | C=09/24/2009 | D=11 Gentry LN | E=20743 | F=Capitol Heights | G=MD | H=Unavailable | I=Unavailable | J=11 Gentry LN Capitol Heights MD,20743
+r13: A=17121209691 | B=163 | C=10/02/2009 | D=2400 kingsway  RD | E=20744 | F=fort washington | G=MD | H=Unavailable | I=Unavailable | J=2400 kingsway  RD fort washington MD,20744
+r14: A=1582295 | B=168 | C=10/06/2009 | D=12718 Hillmeade Station DR | E=20715 | F=Bowie | G=MD | H=Unavailable | I=Unavailable | J=12718 Hillmeade Station DR Bowie MD,20715
+r15: A=2045169 | B=169 | C=10/07/2009 | D=4813 Gunther ST | F=CAPITOL HEIGHTS | G=MD | H=Unavailable | I=Unavailable | J=4813 Gunther ST CAPITOL HEIGHTS  MD,
+r16: A=1554518 | B=170 | C=10/07/2009 | D=2317  COLUMBIA  PL | E=20785 | F=Landover | G=MD | H=Unavailable | I=Unavailable | J=2317  COLUMBIA  PL Landover MD,20785
+r17: A=1707072 | B=171 | C=10/08/2009 | D=12000 WIMBLETON LN | E=20774 | F=UPPER MARLBORO | G=MD | H=Unavailable | I=Unavailable | J=12000 WIMBLETON LN UPPER MARLBORO MD,20774
+r18: A=1701002 | B=172 | C=10/08/2009 | D=4917 Lexington AVE | E=20705 | F=Beltsville | G=MD | H=Unavailable | I=Unavailable | J=4917 Lexington AVE Beltsville MD,20705
+r19: A=1720222 | B=174 | C=10/09/2009 | D=9205 Roxanne DR | E=20706 | F=Lanham | G=MD | H=Unavailable | I=Unavailable | J=9205 Roxanne DR Lanham MD,20706
+r20: A=1720221 | B=176 | C=10/09/2009 | D=7917 Echols AVE | E=20706 | F=Glenarden | G=MD | H=Unavailable | I=Unavailable | J=7917 Echols AVE Glenarden MD,20706
+r21: A=2005056 | B=177 | C=10/14/2009 | D=703 Glacier AVE | E=20743 | F=Captial Heights | G=MD | H=Unavailable | I=Unavailable | J=703 Glacier AVE Captial Heights MD,20743
+r22: A=0654384 | B=178 | C=10/15/2009 | D=2405 Iverson ST | E=20748 | F=Temple Hills | G=MD | H=Unavailable | I=Unavailable | J=2405 Iverson ST Temple Hills MD,20748
+r23: A=1061258 | B=180 | C=10/20/2009 | D=9401  montpelier DR | E=20708 | F=Laurel | G=MD | H=Unavailable | I=Unavailable | J=9401  montpelier DR Laurel MD,20708
+r24: A=1703020 | B=181 | C=10/20/2009 | D=4014 Terry Town CT | E=20772 | F=Upper Marlboro | G=MD | H=Unavailable | I=Unavailable | J=4014 Terry Town CT Upper Marlboro MD,20772
+r25: A=0452490 | B=183 | C=10/21/2009 | D=3522 pinevale AVE | E=20747 | F=forestville | G=MD | H=Unavailable | I=Unavailable | J=3522 pinevale AVE forestville MD,20747
+r26: A=3728565 | B=184 | C=10/21/2009 | D=6308 Hill Mar DR | E=20747 | F=District Heights | G=MD | H=Unavailable | I=Unavailable | J=6308 Hill Mar DR District Heights MD,20747
+r27: A=2026615 | B=185 | C=10/21/2009 | D=1028 Fairford WAY | E=20743 | F=Capital Heights | G=MD | H=Unavailable | I=Unavailable | J=1028 Fairford WAY Capital Heights MD,20743
+r28: A=1571892 | B=186 | C=10/21/2009 | D=7006 PALAMAR TER | E=20706 | F=LANHAM | G=MD | H=Unavailable | I=Unavailable | J=7006 PALAMAR TER LANHAM MD,20706
+r29: A=1500040 | B=187 | C=10/21/2009 | D=11207 KETTERING PL | E=20774 | F=UPPER MARLBORO | G=MD | H=Unavailable | I=Unavailable | J=11207 KETTERING PL UPPER MARLBORO MD,20774
+r30: A=1017599 | B=190 | C=10/21/2009 | D=14310 DOVER CT | E=20708 | F=LAUREL | G=MD | H=Unavailable | I=Unavailable | J=14310 DOVER CT LAUREL MD,20708
+r31: A=2186963 | B=191 | C=10/21/2009 | D=9410 UTICA PL | E=20774 | F=SPRINGDALE | G=MD | H=Unavailable | I=Unavailable | J=9410 UTICA PL SPRINGDALE MD,20774
+r32: A=1641471 | B=193 | C=10/21/2009 | D=6905 96TH AVE | E=20706 | F=LANHAM | G=MD | H=Unavailable | I=Unavailable | J=6905 96TH AVE LANHAM MD,20706
+r33: A=2239374 | B=198 | C=10/22/2009 | D=9406 WOODBERRY ST | E=20706 | F=LAMHAM | G=MD | H=Unavailable | I=Unavailable | J=9406 WOODBERRY ST LAMHAM MD,20706
+r34: A=0200157 | B=201 | C=10/22/2009 | D=4102 71st AVE | E=20784 | F=Hyattsville | G=MD | H=Unavailable | I=Unavailable | J=4102 71st AVE Hyattsville MD,20784
+r35: A=1315389 | B=202 | C=10/22/2009 | D=7716 MUNCY RD | E=20785 | F=HYATTSVILLE | G=MD | H=Unavailable | I=Unavailable | J=7716 MUNCY RD HYATTSVILLE MD,20785
+... sampled rows:
+r18449: A=0418509 | B=21107 | C=03/19/2013 | D=6006 Cable AVE | E=20746 | F=Suitland | G=MD | H=Unavailable | I=Unavailable | J=6006 Cable AVE Suitland MD,20746
+r20193: A=2334324 | B=23280 | C=06/13/2013 | D=7732 Hanover Unit 203 PKWY | E=20770 | F=Greenbelt | G=MD | H=Unavailable | I=Unavailable | J=7732 Hanover Unit 203 PKWY Greenbelt MD,20770
+r21311: A=1968130 | B=24424 | C=02/07/2014 | D=6602 Medwick DR | F=Hyattsville | G=MD | H=NO | I=Unavailable | J=6602 Medwick DR Hyattsville MD,
+r22855: A=0297044 | B=8627 | C=07/16/2014 | D=10701 Bayview CT | E=20744 | F=Fort Washington | G=MD | H=NO | I=Unavailable | J=10701 Bayview CT Fort Washington MD,20744
+r22922: A=1596741 | B=3670 | C=07/16/2014 | D=8107 Quill Point DR | E=20720 | F=Bowie | G=MD | H=NO | I=Unavailable | J=8107 Quill Point DR Bowie MD,20720
+r23631: A=000 | B=26599 | C=07/28/2014 | D=3450 Toledo, #626 TER | E=20782 | F=Hyattsville | G=MD | H=NO | I=Unavailable | J=3450 Toledo, #626 TER Hyattsville MD,20782
+r27001: A=2013803 | B=29428 | C=12/22/2014 | D=826 BOOKER PL | E=20743 | F=CAPITOL HEIGHTS | G=MD | H=Unavailable | I=Unavailable | J=826 BOOKER PL CAPITOL HEIGHTS MD,20743
+r27080: A=3587938 | B=29475 | C=12/23/2014 | D=7701 MACGREGOR WAY | E=20707 | F=Laurel | G=MD | H=Unavailable | I=Residential | J=7701 MACGREGOR WAY Laurel MD,20707
+r29242: A=436286 | B=31144 | C=02/19/2015 | D=11004 ELON  DR | E=20720 | F=BOWIE | G=MD | H=Unavailable | I=Unavailable | J=11004 ELON  DR BOWIE  MD,20720
+r30008: A=1450907 | B=31741 | C=04/16/2015 | D=907 Lake Front DR | E=20721 | F=MITCHELLVILLE | G=MD | H=Unavailable | I=Residential | J=907 Lake Front DR MITCHELLVILLE  MD,20721
+r34715: A=3231826 | B=35292 | C=10/13/2015 | D=6116 Modupeola WAY | E=20743 | F=Capitol Heights | G=MD | H=Unavailable | I=Residential | J=6116 Modupeola WAY Capitol Heights MD,20743
+r39248: A=0976001 | B=38152 | C=06/13/2016 | D=6711 Birch LN | E=20748 | F=Temple Hills | G=MD | H=Unavailable | I=Residential | J=6711 Birch LN Temple Hills MD,20748
+r41867: A=2739332 | B=39783 | C=08/05/2016 | D=15208 Dalebrooke DR | E=20721 | F=Bowie | G=MD | H=Unavailable | I=Residential | J=15208 Dalebrooke DR Bowie MD,20721
+r42922: A=1197656 | B=27871 | C=09/19/2016 | D=7403 ABBINGTON DR | E=20745 | F=OXON HILL | G=MD | H=Unavailable | I=Unavailable | J=7403 ABBINGTON DR OXON HILL MD,20745
+r43013: A=092391 | B=40475 | C=09/22/2016 | D=5931 E BONIWOOD TPKE | E=20735 | F=CLINTON | G=MD | H=Unavailable | I=Residential | J=5931 E BONIWOOD TPKE CLINTON MD,20735
+r46163: A=1719426 | B=42392 | C=03/20/2017 | D=1822 METZEROTT RD | E=20783 | F=HYATTSVILLE | G=MD | H=Unavailable | I=Residential | J=1822 METZEROTT RD HYATTSVILLE MD,20783
+r48943: A=1243922 | B=44065 | C=08/10/2017 | D=2805 IVY BRIDGE RD | E=20744 | F=FT WASHINGTON | G=MD | H=Unavailable | I=Residential | J=2805 IVY BRIDGE RD  FT WASHINGTON  MD,20744
+r52558: A=2152312 | B=45138 | C=03/12/2018 | D=5727 Tennyson ST | E=20737 | F=RIVERDALE | G=MD | H=Unavailable | I=Residential | J=5727 Tennyson ST RIVERDALE MD,20737
+r52800: A=0454413 | B=9140 | C=03/29/2018 | D=6403 Foster ST | E=20747 | F=District Heights | G=MD | H=Unavailable | I=Unavailable | J=6403 Foster ST District Heights MD,20747
+r58728: A=0489013 | B=13094 | C=03/29/2019 | D=2513 Newglen AVE | E=20747 | F=District Heights | G=MD | H=Unavailable | I=Unavailable | J=2513 Newglen AVE District Heights MD,20747
+r61801: A=2943629 | B=534 | C=10/31/2019 | D=13912 Fareham LN | E=20772 | F=Upper Marlboro | G=MD | H=Unavailable | I=Unavailable | J=13912 Fareham LN Upper Marlboro MD,20772
+r65163: A=1298074 | B=53954 | C=09/14/2021 | D=7400 Jaffrey RD | E=20744 | F=Fort Washington | G=MD | H=Unavailable | I=Residential | J=7400 Jaffrey RD Fort Washington MD,20744
+r69714: A=2116606 | B=56859 | C=07/11/2023 | D=1009 Clovis AVE | E=20743 | F=Capitol Heights | G=MD | H=Unavailable | I=Residential | J=1009 Clovis AVE Capitol Heights MD,20743
+r69929: A=0605016 | B=54307 | C=08/02/2023 | D=1502 KAREN BLVD | E=20747 | F=DISTRICT HEIGHTS | G=MD | H=Unavailable | I=Residential | J=1502 KAREN BLVD DISTRICT HEIGHTS MD,20747
+r71018: A=1978634 | B=57659 | C=11/27/2023 | D=7914  24th PL | E=20783 | F=Hyattsville | G=MD | H=Unavailable | I=Unavailable | J=7914  24th PL Hyattsville MD,20783
+r71517: A=181981 | B=58010 | C=02/01/2024 | D=15404 E LETCHER RD | E=20613 | F=BRANDYWINE | G=MD | H=Unavailable | I=Residential | J=15404 E LETCHER RD BRANDYWINE MD,20613
+r73392: A=150341 | B=59184 | C=09/26/2024 | D=10602 TIMBERLINE  DR | E=20772 | F=UPPER MARLBORO | G=MD | H=Unavailable | I=Residential | J=10602 TIMBERLINE  DR UPPER MARLBORO MD,20772
+r74054: A=0201657 | B=59630 | C=01/06/2025 | D=4413  75TH AVE | E=20784 | F=HYATTSVILLE | G=MD | H=Unavailable | I=Residential | J=4413  75TH AVE HYATTSVILLE MD,20784
+r74262: A=0030585 | B=59762 | C=02/13/2025 | D=4304 Elmwood  RD | E=20705 | F=Beltsville | G=MD | H=Unavailable | I=Residential | J=4304 Elmwood  RD Beltsville MD,20705
+r77814: A=3687324 | B=62035 | C=05/06/2026 | D=5101 Saint Thomas Sancturary DR | E=20720 | F=Bowie | G=MD | H=Unavailable | I=Residential | J=5101 Saint Thomas Sancturary DR Bowie MD,20720
+... last rows:
+r78651: A=0606016 | B=62555 | C=07/27/2026 | D=4605 PISTACHIO LN | E=20743 | F=CAPITOL HEIGHTS | G=MD | H=Unavailable | I=Residential | J=4605 PISTACHIO LN CAPITOL HEIGHTS MD,20743
+r78652: A=1335751 | B=62556 | C=07/27/2026 | D=3816 CRYSTAL LN | E=20748 | F=TEMPLE HILLS | G=MD | H=Unavailable | I=Residential | J=3816 CRYSTAL LN TEMPLE HILLS MD,20748
+r78653: A=0624809 | B=62557 | C=07/27/2026 | D=6419 Bushy DR | E=20748 | F=Temple Hills | G=MD | H=Unavailable | I=Residential | J=6419 Bushy DR Temple Hills MD,20748
+r78654: A=0426106 | B=62558 | C=07/27/2026 | D=1910 Gaylord DR | E=20746 | F=Suitland | G=MD | H=Unavailable | I=Residential | J=1910 Gaylord DR Suitland MD,20746
+r78655: A=2050342 | B=62559 | C=07/27/2026 | D=402 brightseat RD | E=20785 | F=Hyattsville | G=MD | H=Unavailable | I=Unavailable | J=402 brightseat RD Hyattsville MD,20785
+r78656: A=884510 | B=62560 | C=07/27/2026 | D=9498 NOTTINGHAM  DR | E=20772 | F=UPPER MARLBORO | G=MD | H=Unavailable | I=Residential | J=9498 NOTTINGHAM  DR UPPER MARLBORO MD,20772
+r78657: A=1224450 | B=62533 | C=07/27/2026 | D=202 River Bend RD | E=20744 | F=Fort Washington | G=MD | H=Unavailable | I=Residential | J=202 River Bend RD Fort Washington MD,20744
+r78658: A=477067 | B=18823 | C=07/28/2026 | D=4111 Canterbury WAY | E=20748 | F=Temple Hills | G=MD | H=Unavailable | I=Unavailable | J=4111 Canterbury WAY Temple Hills MD,20748
+... column profiles (data rows below Excel row 1):
+  A [Tax Account Number]: {"non_empty": 78262, "distinct": 49728, "top_values": {"0000000": 408, "000": 63, "0000": 50, "0": 42, "1756026": 28, "4605449": 24}}
+  B [Property ID]: {"non_empty": 78657, "numeric": 78657, "min": "121", "max": "62560", "sum": "2516372340", "distinct": 62084, "top_values": {"603": 17, "23806": 16, "24086": 15, "29556": 13, "26942": 12, "38407": 12}}
+  C [Submitted Date]: {"non_empty": 78657, "distinct": 4101, "top_values": {"06/28/2010": 319, "06/23/2010": 236, "07/20/2015": 236, "06/25/2010": 233, "07/21/2014": 205, "07/24/2015": 204}}
+  D [Street Address]: {"non_empty": 78655, "distinct": 60848, "top_values": {"1836 Metzerott RD": 35, "1001 Chillum RD": 18, "9200 Edwards WAY": 17, "3450 Toledo TER": 16, "1005 Chillum RD": 15, "1009 Chillum RD": 14}}
+  E [Zip Code]: {"non_empty": 76805, "distinct": 636, "top_values": {"20772": 6178, "20744": 5850, "20774": 5839, "20743": 5346, "20735": 4705, "20748": 4237}}
+  F [City]: {"non_empty": 78615, "distinct": 1258, "top_values": {"Upper Marlboro": 9052, "Bowie": 6579, "Hyattsville": 6065, "Fort Washington": 4501, "Capitol Heights": 3880, "Clinton": 3753}}
+  G [State]: {"non_empty": 78652, "distinct": 14, "value_counts": {"MD": 78633, "OH": 5, "FL": 2, "OK": 2, "AL": 1, "CA": 1, "CO": 1, "IA": 1, "MA": 1, "ME": 1, "MH": 1, "MN": 1, "UT": 1, "VA": 1}}
+  H [Address Occupied]: {"non_empty": 78657, "distinct": 3, "value_counts": {"Unavailable": 75577, "NO": 2168, "YES": 912}}
+  I [Property Description]: {"non_empty": 78657, "distinct": 4, "value_counts": {"Residential": 39396, "Unavailable": 38843, "Other": 245, "Commercial": 173}}
+  J [Location]: {"non_empty": 78657, "distinct": 62072, "top_values": {"1836 Metzerott RD Hyattsville MD,20783": 17, "1001 Chillum RD Hyattsville MD,20782": 16, "1005 Chillum RD Hyattsville MD,20782": 15, "6100 Westchester Park DR College Park MD,20740": 13, "1009 Chillum RD hyattsville MD,20782": 12, "2801 FOREST RUN DR DISTRICT HEIGHTS MD,20747": 12}}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_fdotblob_core_wind_public_road_mileage_summary_since_1991",
+ "answers": [
+  {
+   "id": "nr_fdotblob_core_wind_public_road_mileage_summary_since_1991#1",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_public_road_mileage_summary_since_1991.xlsx', sheet_name='CLM', header=None)\nyear_row = df[df.isin([1991, '1991']).any(axis=1)].index[0]\nyear_col_idx = ((df.iloc[year_row] == 1991) | (df.iloc[year_row] == '1991')).idxmax()\n\nstate_total_idx = df[df[0].astype(str).str.strip().str.lower() == 'state total'].index[0]\ncounty_df = df.iloc[year_row + 1:state_total_idx].dropna(subset=[0])\n\nmiles = pd.to_numeric(county_df[year_col_idx], errors='coerce')\nresult = int((miles > 3000).sum())"
+  },
+  {
+   "id": "nr_fdotblob_core_wind_public_road_mileage_summary_since_1991#3",
+   "answer": "21061.99",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_public_road_mileage_summary_since_1991.xlsx', sheet_name='CLM', header=None)\nyear_row = df[df.isin([1991, '1991']).any(axis=1)].index[0]\nyear_col_idx = ((df.iloc[year_row] == 1991) | (df.iloc[year_row] == '1991')).idxmax()\n\nstate_total_idx = df[df[0].astype(str).str.strip().str.lower() == 'state total'].index[0]\ncounty_df = df.iloc[year_row + 1:state_total_idx].dropna(subset=[0])\n\nmiles = pd.to_numeric(county_df[year_col_idx], errors='coerce')\nresult = float(miles[miles > 4000].sum())"
+  },
+  {
+   "id": "nr_fdotblob_core_wind_public_road_mileage_summary_since_1991#4",
+   "answer": "147070652.54",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_public_road_mileage_summary_since_1991.xlsx', sheet_name='DVMT', header=None)\nyear_row = df[df.isin([1990, '1990']).any(axis=1)].index[0]\nyear_col_idx = ((df.iloc[year_row] == 1990) | (df.iloc[year_row] == '1990')).idxmax()\n\nstate_total_idx = df[df[0].astype(str).str.strip().str.lower() == 'state total'].index[0]\ncounty_df = df.iloc[year_row + 1:state_total_idx].dropna(subset=[0])\n\ndvmt = pd.to_numeric(county_df[year_col_idx], errors='coerce')\nresult = float(dvmt[dvmt > 15000000].sum())"
+  },
+  {
+   "id": "nr_fdotblob_core_wind_public_road_mileage_summary_since_1991#5",
+   "answer": "[\"Lee\", \"Marion\", \"Citrus\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_public_road_mileage_summary_since_1991.xlsx', sheet_name='1991', header=None)\ndf[0] = df[0].ffill()\nrural_df = df[df[1].astype(str).str.strip().str.lower() == 'rural'].copy()\nrural_df = rural_df[~rural_df[0].astype(str).str.strip().str.lower().str.contains('total')]\nrural_df['CLM'] = pd.to_numeric(rural_df[2], errors='coerce')\ntop3 = rural_df.sort_values(by='CLM', ascending=False).head(3)\nresult = top3[0].str.strip().tolist()"
+  },
+  {
+   "id": "nr_fdotblob_core_wind_public_road_mileage_summary_since_1991#2",
+   "answer": "243037",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_public_road_mileage_summary_since_1991.xlsx', sheet_name='LM', header=None)\n\nyears = pd.to_numeric(df.iloc[:, 3], errors='coerce')\nlane_miles = pd.to_numeric(df.iloc[:, 5], errors='coerce')\n\nmask = (years >= 1990) & (years <= 1999)\nresult = float(lane_miles[mask].mean())"
+  },
+  {
+   "id": "nr_fdotblob_core_wind_public_road_mileage_summary_since_1991#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdotblob_core_wind_public_road_mileage_summary_since_1991.xlsx', sheet_name='1990', header=None)\n\nh_val, d_val = None, None\nfor _, row in df.iterrows():\n    name0 = str(row[0]).strip().lower()\n    name3 = str(row[3]).strip().lower()\n    if 'hillsbo' in name0:\n        h_val = float(row[1])\n    elif 'hillsbo' in name3:\n        h_val = float(row[4])\n    if 'duval' in name0:\n        d_val = float(row[1])\n    elif 'duval' in name3:\n        d_val = float(row[4])\n\nresult = 'yes' if h_val > d_val else 'no'"
+  }
+ ]
+}

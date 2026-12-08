@@ -1,0 +1,94 @@
+{
+ "id": "nr_dallasopendata_com_revenue_budget",
+ "file": "nr_dallasopendata_com_revenue_budget.csv",
+ "questions": [
+  {
+   "question": "number of general fund revenue line items",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "647",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = int((df['FUNDTYPE'] == 'General Fund').sum())",
+   "qid": "nr_dallasopendata_com_revenue_budget#1",
+   "pass1": true,
+   "result": 647,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total 2027 current budget for other state reimbursements",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "714073",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = int(df[(df['BFY'] == 2027) & (df['FUNDTYPE'] == 'Other - State Reimbursements')]['BUDCURR'].sum())",
+   "qid": "nr_dallasopendata_com_revenue_budget#2",
+   "pass1": true,
+   "result": 714073,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total current budget allocated for General Obligation Debt Service in fiscal year 2026?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "477371642",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = int(df[(df['BFY'] == 2026) & (df['FUNDTYPE'] == 'General Obligation Debt Service')]['BUDCURR'].sum())",
+   "qid": "nr_dallasopendata_com_revenue_budget#3",
+   "pass1": true,
+   "result": 477371642,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average current budget for Other - State Reimbursements line items in fiscal year 2027?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "142814.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = float(df[(df['BFY'] == 2027) & (df['FUNDTYPE'] == 'Other - State Reimbursements')]['BUDCURR'].mean())",
+   "qid": "nr_dallasopendata_com_revenue_budget#4",
+   "pass1": true,
+   "result": 142814.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which department has the largest number of revenue budget entries?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Office of Budget and Management Services",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = str(df['DEPARTMENT'].value_counts().index[0])",
+   "qid": "nr_dallasopendata_com_revenue_budget#5",
+   "pass1": true,
+   "result": "Office of Budget and Management Services",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 departments by number of revenue line items",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Office of Budget and Management Services\", \"Planning and Development\", \"Park and Recreation\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = [str(x) for x in df['DEPARTMENT'].value_counts().head(3).index]",
+   "qid": "nr_dallasopendata_com_revenue_budget#6",
+   "pass1": true,
+   "result": [
+    "Office of Budget and Management Services",
+    "Planning and Development",
+    "Park and Recreation"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release",
+ "answers": [
+  {
+   "id": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#1",
+   "answer": "1260",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T2', header=None)\n# Southern divisions under 2022 (rows 21 to 23, col C)\n# r21: South Atlantic, r22: East South Central, r23: West South Central\nsouthern_divs = ['South Atlantic', 'East South Central', 'West South Central']\n\n# Find 2022 section\nyear_2022_idx = df[df[0].astype(str).str.contains('2022', na=False)].index[0]\ndf_2022 = df.iloc[year_2022_idx:]\n\ntotal_hydrated = 0\nfor div in southern_divs:\n    row = df_2022[df_2022[0].astype(str).str.contains(div, na=False)].iloc[0]\n    total_hydrated += float(row[2])\n\nresult = int(total_hydrated)"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#2",
+   "answer": "2186000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T1', header=None)\n# Row 26 corresponds to Value of Lime sold by producers (commercial sales)\n# Columns D, F, H, J, L correspond to 2018, 2019, 2020, 2021, 2022\ncomm_sales_idx = df[df[0].astype(str).str.contains('commercial sales', case=False, na=False)].index[0]\n# Find the 'Value' row following commercial sales\nvalue_row = df.iloc[comm_sales_idx:comm_sales_idx + 10]\nvalue_row = value_row[value_row[0].astype(str).str.contains('Value', case=False, na=False)].iloc[0]\n\nvals = [float(value_row[col]) for col in [3, 5, 7, 9, 11]]\nresult = sum(vals) / len(vals)"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#3",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T8', header=None)\n# Data rows start from row index 6 (r7 in Excel) to row 55 (r56)\n# Column K is index 10 (2022 production in thousand metric tons)\n# 5 million metric tons = 5000 thousand metric tons\ndata = df.iloc[6:56]\ncountries_5m = 0\nfor _, row in data.iterrows():\n    val = row[10]\n    if pd.notna(val):\n        try:\n            val_num = float(str(val).replace(',', '').strip())\n            if val_num >= 5000:\n                countries_5m += 1\n        except ValueError:\n            pass\n\nresult = countries_5m"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#4",
+   "answer": "495",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T4', header=None)\n# Flue gas treatment rows under Environmental\nfg_idx = df[df[0].astype(str).str.contains('Flue gas treatment', case=False, na=False)].index[0]\n# The Total row for flue gas treatment\ntotal_fg_row = df.iloc[fg_idx:].loc[lambda d: d[0].astype(str).str.strip().str.lower() == 'total'].iloc[0]\nresult = int(total_fg_row[4])"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#5",
+   "answer": "[\"Canada\", \"Mexico\", \"China\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T6', header=None)\n# Quicklime section is from r34 (index 33) to r46 (index 45)\nql_idx = df[df[0].astype(str).str.strip() == 'Quicklime:'].index[0]\ntotal_idx = df.iloc[ql_idx:].loc[lambda d: d[0].astype(str).str.strip() == 'Total'].index[0]\n\nsection = df.iloc[ql_idx + 1:total_idx]\n# Exclude 'Other'\nsection = section[~section[0].astype(str).str.startswith('Other')]\n\n# Column G is index 6 (2022 quantity)\nsection = section.copy()\nsection['qty_2022'] = pd.to_numeric(section[6].astype(str).str.replace(',', '').str.strip(), errors='coerce')\ntop3 = section.sort_values(by='qty_2022', ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx', sheet_name='T1', header=None)\nrow = df[df[0].astype(str).str.contains('Consumption, apparent', case=False, na=False)].iloc[0]\n# 2021 is column J (index 9), 2022 is column L (index 11)\ncons_2021 = float(row[9])\ncons_2022 = float(row[11])\nresult = 'yes' if cons_2022 > cons_2021 else 'no'"
+  }
+ ]
+}

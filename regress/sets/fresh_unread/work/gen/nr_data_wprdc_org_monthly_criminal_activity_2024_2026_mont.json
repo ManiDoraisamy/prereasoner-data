@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont",
+ "file": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx",
+ "questions": [
+  {
+   "question": "incidents reported in 2024",
+   "sheet": "AllMergedTables",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "38750",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = int((df['ReportedYear'] == 2024).sum())",
+   "qid": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#1"
+  },
+  {
+   "question": "What was the average hour of the day across all reported offenses in the dataset, rounded to two decimal places?",
+   "sheet": "AllMergedTables",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "13.18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = round(float(df['Hour'].mean()), 2)",
+   "qid": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#2"
+  },
+  {
+   "question": "total offenses during june, july, and august combined",
+   "sheet": "AllMergedTables",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "34207",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = int(df['ReportedMonth'].isin(['Jun', 'Jul', 'Aug']).sum())",
+   "qid": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#3"
+  },
+  {
+   "question": "How many total offenses were committed against either property or persons?",
+   "sheet": "AllMergedTables",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "65770",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = int(df['NIBRS_Crime_Against'].isin(['Property', 'Person']).sum())",
+   "qid": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#4"
+  },
+  {
+   "question": "Which three neighborhoods recorded the highest number of criminal incidents overall?",
+   "sheet": "AllMergedTables",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Central Business District\", \"South Side Flats\", \"Carrick\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = df['Neighborhood'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#5"
+  },
+  {
+   "question": "police zone with the most reported incidents",
+   "sheet": "AllMergedTables",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Zone 2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = str(df['Zone'].value_counts().idxmax())",
+   "qid": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#6"
+  }
+ ]
+}

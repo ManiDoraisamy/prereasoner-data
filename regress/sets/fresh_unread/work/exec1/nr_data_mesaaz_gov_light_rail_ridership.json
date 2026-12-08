@@ -1,0 +1,93 @@
+{
+ "id": "nr_data_mesaaz_gov_light_rail_ridership",
+ "file": "nr_data_mesaaz_gov_light_rail_ridership.csv",
+ "questions": [
+  {
+   "question": "total riders across all stations in april 2026",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "133159",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\nfiltered = df[(df['Month'] == 'Apr') & (df['Calendar Year'] == 2026)]\nresult = int(filtered['Riders'].sum())",
+   "qid": "nr_data_mesaaz_gov_light_rail_ridership#1",
+   "pass1": true,
+   "result": 133159,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "may 2026 average riders per station rounded to nearest integer",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "17833",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\nfiltered = df[(df['Month'] == 'May') & (df['Calendar Year'] == 2026)]\nresult = int(round(filtered['Riders'].mean()))",
+   "qid": "nr_data_mesaaz_gov_light_rail_ridership#2",
+   "pass1": true,
+   "result": 17833,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many monthly records are on file for the Sycamore transit stop?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "208",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\nresult = int((df['Station'] == 'Sycamore').sum())",
+   "qid": "nr_data_mesaaz_gov_light_rail_ridership#3",
+   "pass1": true,
+   "result": 208,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total light rail ridership across all Mesa stations in June 2026?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "119367",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\nfiltered = df[(df['Month'] == 'Jun') & (df['Calendar Year'] == 2026)]\nresult = int(filtered['Riders'].sum())",
+   "qid": "nr_data_mesaaz_gov_light_rail_ridership#4",
+   "pass1": true,
+   "result": 119367,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "busiest station in may 2026",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Gilbert Rd",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\nfiltered = df[(df['Month'] == 'May') & (df['Calendar Year'] == 2026)]\nresult = str(filtered.loc[filtered['Riders'].idxmax(), 'Station'])",
+   "qid": "nr_data_mesaaz_gov_light_rail_ridership#5",
+   "pass1": true,
+   "result": "Gilbert Rd",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which two transit stations have the fewest monthly records in the dataset?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Gilbert Rd\", \"Stapley\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\ncounts = df['Station'].value_counts()\nresult = sorted(counts.nsmallest(2).index.tolist())",
+   "qid": "nr_data_mesaaz_gov_light_rail_ridership#6",
+   "pass1": true,
+   "result": [
+    "Gilbert Rd",
+    "Stapley"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

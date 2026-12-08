@@ -1,0 +1,30 @@
+{
+ "id": "nr_d9_wret_s3_us_west_salt_2022_tables_only_release",
+ "answers": [
+  {
+   "id": "nr_d9_wret_s3_us_west_salt_2022_tables_only_release#1",
+   "answer": "31510",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_salt_2022_tables_only_release.xlsx', sheet_name='T5', header=None)\nstates = ['Kansas', 'Louisiana', 'New York', 'Texas', 'Utah']\ntotal = 0\nfor idx, row in df.iterrows():\n    name = str(row[0]).strip()\n    if name in states:\n        total += float(row[6])\nresult = total"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_salt_2022_tables_only_release#2",
+   "answer": "3266",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_salt_2022_tables_only_release.xlsx', sheet_name='T1', header=None)\nsolar_row = None\nfor idx, row in df.iterrows():\n    if str(row[0]).strip() == 'Solar':\n        solar_row = row\n        break\nyears_cols = [2, 4, 6, 8, 10]\nvals = [float(solar_row[c]) for c in years_cols]\nresult = sum(vals) / len(vals)"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_salt_2022_tables_only_release#4",
+   "answer": "2740",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_salt_2022_tables_only_release.xlsx', sheet_name='T4', header=None)\nis_2022 = False\ntarget_val = None\nfor idx, row in df.iterrows():\n    txt = str(row[0]).strip()\n    if '2022' in txt:\n        is_2022 = True\n    if is_2022 and '5-pound or larger' in txt:\n        target_val = float(row[18])\n        break\nresult = target_val"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_salt_2022_tables_only_release#5",
+   "answer": "[\"Chile\", \"Canada\", \"Mexico\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_salt_2022_tables_only_release.xlsx', sheet_name='T11', header=None)\ncountries = []\nfor idx in range(7, 30):\n    c_name = str(df.iloc[idx, 0]).strip()\n    val = df.iloc[idx, 6]\n    try:\n        val = float(val)\n        countries.append((c_name, val))\n    except (ValueError, TypeError):\n        pass\ncountries.sort(key=lambda x: x[1], reverse=True)\nresult = [c[0] for c in countries[:3]]"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_salt_2022_tables_only_release#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_salt_2022_tables_only_release.xlsx', sheet_name='T1', header=None)\nexp_row_idx = None\nfor idx, row in df.iterrows():\n    if 'Exports:' in str(row[0]):\n        exp_row_idx = idx + 1\n        break\nexp_2021 = float(df.iloc[exp_row_idx, 8])\nexp_2022 = float(df.iloc[exp_row_idx, 10])\nresult = 'yes' if exp_2021 > exp_2022 else 'no'"
+  }
+ ]
+}

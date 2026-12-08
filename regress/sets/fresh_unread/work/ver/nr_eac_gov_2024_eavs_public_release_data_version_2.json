@@ -1,0 +1,35 @@
+{
+ "id": "nr_eac_gov_2024_eavs_public_release_data_version_2",
+ "answers": [
+  {
+   "id": "nr_eac_gov_2024_eavs_public_release_data_version_2#1",
+   "answer": "114707",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_eavs_public_release_data_version_2.xlsx', sheet_name='Sheet1')\nal_df = df[df['State_Abbr'] == 'AL']\nd_counties = al_df[al_df['Jurisdiction_Name'].str.upper().str.startswith('D')]\nresult = int(pd.to_numeric(d_counties['A1a'], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_eac_gov_2024_eavs_public_release_data_version_2#2",
+   "answer": "45309",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_eavs_public_release_data_version_2.xlsx', sheet_name='Sheet1')\nal_df = df[df['State_Abbr'] == 'AL']\nb_counties = al_df[al_df['Jurisdiction_Name'].str.upper().str.startswith('B')]\nresult = float(pd.to_numeric(b_counties['A1b'], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_eac_gov_2024_eavs_public_release_data_version_2#3",
+   "answer": "1080",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_eavs_public_release_data_version_2.xlsx', sheet_name='Sheet1')\nresult = int((df['D8'].astype(str).str.strip().str.lower() == 'somewhat difficult').sum())"
+  },
+  {
+   "id": "nr_eac_gov_2024_eavs_public_release_data_version_2#4",
+   "answer": "15538",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_eavs_public_release_data_version_2.xlsx', sheet_name='Sheet1')\nal_df = df[df['State_Abbr'] == 'AL']\nf_counties = al_df[al_df['Jurisdiction_Name'].str.upper().str.startswith('F')]\nresult = float(pd.to_numeric(f_counties['A1b'], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_eac_gov_2024_eavs_public_release_data_version_2#5",
+   "answer": "WISCONSIN",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_eavs_public_release_data_version_2.xlsx', sheet_name='Sheet1')\nresult = str(df['State_Full'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_eac_gov_2024_eavs_public_release_data_version_2#6",
+   "answer": "[\"WISCONSIN\", \"MAINE\", \"MASSACHUSETTS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_eac_gov_2024_eavs_public_release_data_version_2.xlsx', sheet_name='Sheet1')\nresult = list(df['State_Full'].value_counts().head(3).index)"
+  }
+ ]
+}

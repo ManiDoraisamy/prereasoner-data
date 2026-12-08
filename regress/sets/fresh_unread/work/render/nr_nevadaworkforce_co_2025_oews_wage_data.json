@@ -1,0 +1,18 @@
+{
+ "file": "nr_nevadaworkforce_co_2025_oews_wage_data.xlsx",
+ "sheets": [
+  {
+   "name": "Sheet1",
+   "rows": 703,
+   "cols": 26,
+   "shown_whole": false
+  },
+  {
+   "name": "Field Descriptions",
+   "rows": 48,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 28662
+}

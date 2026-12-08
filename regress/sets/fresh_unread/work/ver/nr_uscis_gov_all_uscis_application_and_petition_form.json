@@ -1,0 +1,35 @@
+{
+ "id": "nr_uscis_gov_all_uscis_application_and_petition_form",
+ "answers": [
+  {
+   "id": "nr_uscis_gov_all_uscis_application_and_petition_form#1",
+   "answer": "237859",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\n\n# Find the index of 'Family Based' and 'Employment Based'\nstart_idx = df[df[0].astype(str).str.strip() == 'Family Based'].index[0] + 1\nend_idx = df[df[0].astype(str).str.strip() == 'Employment Based'].index[0]\n\nfamily_df = df.iloc[start_idx:end_idx]\nresult = int(pd.to_numeric(family_df[2], errors='coerce').sum())\n"
+  },
+  {
+   "id": "nr_uscis_gov_all_uscis_application_and_petition_form#2",
+   "answer": "18.3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\n\nstart_idx = df[df[0].astype(str).str.strip() == 'Family Based'].index[0] + 1\nend_idx = df[df[0].astype(str).str.strip() == 'Employment Based'].index[0]\n\nfamily_df = df.iloc[start_idx:end_idx]\nprocessing_times = pd.to_numeric(family_df[7], errors='coerce').dropna()\nresult = round(float(processing_times.mean()), 1)\n"
+  },
+  {
+   "id": "nr_uscis_gov_all_uscis_application_and_petition_form#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\n\nstart_idx = df[df[0].astype(str).str.strip() == 'Lawful Permanent Residence'].index[0] + 1\nend_idx = df[df[0].astype(str).str.strip() == 'Citizenship and Nationality'].index[0]\n\nlpr_df = df.iloc[start_idx:end_idx]\nfilings = pd.to_numeric(lpr_df[2], errors='coerce')\nresult = int((filings > 10000).sum())\n"
+  },
+  {
+   "id": "nr_uscis_gov_all_uscis_application_and_petition_form#4",
+   "answer": "16798",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\n\ni485_df = df[df[0].astype(str).str.strip().str.startswith('I-485')]\nresult = int(pd.to_numeric(i485_df[4], errors='coerce').sum())\n"
+  },
+  {
+   "id": "nr_uscis_gov_all_uscis_application_and_petition_form#5",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\n\nrow = df[df[0].astype(str).str.strip() == 'I-290B'].iloc[0]\napproved = float(row[3])\ndenied = float(row[4])\nresult = 'yes' if approved > denied else 'no'\n"
+  },
+  {
+   "id": "nr_uscis_gov_all_uscis_application_and_petition_form#6",
+   "answer": "Application for Naturalization (Military)",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\n\nn400_df = df[df[0].astype(str).str.strip() == 'N-400'].copy()\nn400_df['time'] = pd.to_numeric(n400_df[7], errors='coerce')\nmin_row = n400_df.loc[n400_df['time'].idxmin()]\nresult = str(min_row[1])\n"
+  }
+ ]
+}

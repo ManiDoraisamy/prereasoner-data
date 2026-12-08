@@ -1,0 +1,97 @@
+FILE nr_data_colorado_gov_unemployment_estimates_in_colorado.csv (CSV). pandas.read_csv gives 56486 data rows x 18 columns.
+Columns and pandas dtypes: stateabbrv (str); statename (str); stfips (int64); areaname (str); areatype (int64); areatyname (str); area (int64); periodyear (int64); periodtype (int64); pertypdesc (str); period (int64); adjusted (int64); prelim (int64); benchmark (int64); laborforce (float64); emplab (float64); unemp (float64); unemprate (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=stateabbrv | B=statename | C=stfips | D=areaname | E=areatype | F=areatyname | G=area | H=periodyear | I=periodtype | J=pertypdesc | K=period | L=adjusted | M=prelim | N=benchmark | O=laborforce | P=emplab | Q=unemp | R=unemprate
+r2: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=1 | J=Annual | K=0 | L=0 | M=0 | N=2025 | O=1241861 | P=1167716 | Q=74145 | R=6
+r3: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=1 | L=0 | M=0 | N=2025 | O=1213338 | P=1127469 | Q=85869 | R=7.1
+r4: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=1 | L=1 | M=0 | N=2025 | O=1232215 | P=1161075 | Q=71140 | R=5.8
+r5: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=2 | L=0 | M=0 | N=2025 | O=1211463 | P=1131774 | Q=79689 | R=6.6
+r6: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=2 | L=1 | M=0 | N=2025 | O=1231952 | P=1160975 | Q=70977 | R=5.8
+r7: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=3 | L=0 | M=0 | N=2025 | O=1212485 | P=1127665 | Q=84820 | R=7
+r8: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=3 | L=1 | M=0 | N=2025 | O=1231229 | P=1160933 | Q=70296 | R=5.7
+r9: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=4 | L=0 | M=0 | N=2025 | O=1212375 | P=1149982 | Q=62393 | R=5.1
+r10: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=4 | L=1 | M=0 | N=2025 | O=1230613 | P=1161132 | Q=69481 | R=5.6
+r11: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=5 | L=0 | M=0 | N=2025 | O=1207514 | P=1154755 | Q=52759 | R=4.4
+r12: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=5 | L=1 | M=0 | N=2025 | O=1230693 | P=1161582 | Q=69111 | R=5.6
+r13: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=6 | L=0 | M=0 | N=2025 | O=1247805 | P=1171824 | Q=75981 | R=6.1
+r14: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=6 | L=1 | M=0 | N=2025 | O=1232214 | P=1162710 | Q=69504 | R=5.6
+r15: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=7 | L=0 | M=0 | N=2025 | O=1267819 | P=1195433 | Q=72386 | R=5.7
+r16: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=7 | L=1 | M=0 | N=2025 | O=1235605 | P=1164564 | Q=71041 | R=5.7
+r17: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=8 | L=0 | M=0 | N=2025 | O=1263160 | P=1196103 | Q=67057 | R=5.3
+r18: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=8 | L=1 | M=0 | N=2025 | O=1240739 | P=1167336 | Q=73403 | R=5.9
+r19: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=9 | L=0 | M=0 | N=2025 | O=1266251 | P=1189674 | Q=76577 | R=6
+r20: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=9 | L=1 | M=0 | N=2025 | O=1247292 | P=1171308 | Q=75984 | R=6.1
+r21: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=10 | L=0 | M=0 | N=2025 | O=1265510 | P=1198166 | Q=67344 | R=5.3
+r22: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=10 | L=1 | M=0 | N=2025 | O=1254866 | P=1176460 | Q=78406 | R=6.2
+r23: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=11 | L=0 | M=0 | N=2025 | O=1265211 | P=1185295 | Q=79916 | R=6.3
+r24: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=11 | L=1 | M=0 | N=2025 | O=1262495 | P=1181817 | Q=80678 | R=6.4
+r25: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=12 | L=0 | M=0 | N=2025 | O=1269402 | P=1184451 | Q=84951 | R=6.7
+r26: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1976 | I=3 | J=Monthly | K=12 | L=1 | M=0 | N=2025 | O=1269197 | P=1186464 | Q=82733 | R=6.5
+r27: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1977 | I=1 | J=Annual | K=0 | L=0 | M=0 | N=2025 | O=1295181 | P=1213371 | Q=81810 | R=6.3
+r28: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1977 | I=3 | J=Monthly | K=1 | L=0 | M=0 | N=2025 | O=1250186 | P=1161396 | Q=88790 | R=7.1
+r29: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1977 | I=3 | J=Monthly | K=1 | L=1 | M=0 | N=2025 | O=1274854 | P=1190556 | Q=84298 | R=6.6
+r30: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1977 | I=3 | J=Monthly | K=2 | L=0 | M=0 | N=2025 | O=1263751 | P=1169061 | Q=94690 | R=7.5
+r31: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1977 | I=3 | J=Monthly | K=2 | L=1 | M=0 | N=2025 | O=1279680 | P=1194716 | Q=84964 | R=6.6
+r32: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1977 | I=3 | J=Monthly | K=3 | L=0 | M=0 | N=2025 | O=1265595 | P=1168673 | Q=96922 | R=7.7
+r33: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1977 | I=3 | J=Monthly | K=3 | L=1 | M=0 | N=2025 | O=1283396 | P=1198784 | Q=84612 | R=6.6
+r34: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1977 | I=3 | J=Monthly | K=4 | L=0 | M=0 | N=2025 | O=1259932 | P=1177044 | Q=82888 | R=6.6
+r35: A=CO | B=Colorado | C=8 | D=Colorado | E=1 | F=State | G=0 | H=1977 | I=3 | J=Monthly | K=4 | L=1 | M=0 | N=2025 | O=1286214 | P=1202775 | Q=83439 | R=6.5
+... sampled rows:
+r9242: A=CO | B=Colorado | C=8 | D=Denver County | E=4 | F=County | G=31 | H=2021 | I=3 | J=Monthly | K=9 | L=0 | M=0 | N=2025 | O=438256 | P=415944 | Q=22312 | R=5.1
+r11445: A=CO | B=Colorado | C=8 | D=El Paso County | E=4 | F=County | G=41 | H=2009 | I=3 | J=Monthly | K=3 | L=0 | M=0 | N=2025 | O=297626 | P=271740 | Q=25886 | R=8.7
+r11833: A=CO | B=Colorado | C=8 | D=Fremont County | E=4 | F=County | G=43 | H=2002 | I=3 | J=Monthly | K=9 | L=0 | M=0 | N=2025 | O=18901 | P=17742 | Q=1159 | R=6.1
+r15022: A=CO | B=Colorado | C=8 | D=Jackson County | E=4 | F=County | G=57 | H=1993 | I=3 | J=Monthly | K=4 | L=0 | M=0 | N=2025 | O=979 | P=888 | Q=91 | R=9.3
+r19642: A=CO | B=Colorado | C=8 | D=Logan County | E=4 | F=County | G=75 | H=2021 | I=3 | J=Monthly | K=3 | L=0 | M=0 | N=2025 | O=10831 | P=10274 | Q=557 | R=5.1
+r20951: A=CO | B=Colorado | C=8 | D=Moffat County | E=4 | F=County | G=81 | H=2012 | I=3 | J=Monthly | K=10 | L=0 | M=0 | N=2025 | O=7679 | P=7143 | Q=536 | R=7
+r21479: A=CO | B=Colorado | C=8 | D=Montezuma County | E=4 | F=County | G=83 | H=2017 | I=1 | J=Annual | K=0 | L=0 | M=0 | N=2025 | O=11775 | P=11311 | Q=464 | R=3.9
+r21524: A=CO | B=Colorado | C=8 | D=Montezuma County | E=4 | F=County | G=83 | H=2020 | I=3 | J=Monthly | K=6 | L=0 | M=0 | N=2025 | O=11891 | P=10676 | Q=1215 | R=10.2
+r23099: A=CO | B=Colorado | C=8 | D=Ouray County | E=4 | F=County | G=91 | H=1996 | I=3 | J=Monthly | K=1 | L=0 | M=0 | N=2025 | O=1676 | P=1533 | Q=143 | R=8.5
+r24489: A=CO | B=Colorado | C=8 | D=Pitkin County | E=4 | F=County | G=97 | H=1993 | I=3 | J=Monthly | K=11 | L=0 | M=0 | N=2025 | O=7829 | P=6932 | Q=897 | R=11.5
+r26297: A=CO | B=Colorado | C=8 | D=Rio Blanco County | E=4 | F=County | G=103 | H=2023 | I=3 | J=Monthly | K=10 | L=0 | M=0 | N=2025 | O=2979 | P=2891 | Q=88 | R=3
+r26418: A=CO | B=Colorado | C=8 | D=Rio Grande County | E=4 | F=County | G=105 | H=1996 | I=3 | J=Monthly | K=9 | L=0 | M=0 | N=2025 | O=5453 | P=4951 | Q=502 | R=9.2
+r29382: A=CO | B=Colorado | C=8 | D=Summit County | E=4 | F=County | G=117 | H=2006 | I=3 | J=Monthly | K=5 | L=0 | M=0 | N=2025 | O=14546 | P=13872 | Q=674 | R=4.6
+r30918: A=CO | B=Colorado | C=8 | D=Weld County | E=4 | F=County | G=123 | H=2015 | I=3 | J=Monthly | K=5 | L=0 | M=0 | N=2025 | O=148534 | P=142811 | Q=5723 | R=3.9
+r34875: A=CO | B=Colorado | C=8 | D=Castle Rock town | E=11 | F=City | G=12415 | H=2012 | I=3 | J=Monthly | K=4 | L=0 | M=0 | N=2025 | O=26598 | P=24808 | Q=1790 | R=6.7
+r34982: A=CO | B=Colorado | C=8 | D=Castle Rock town | E=11 | F=City | G=12415 | H=2020 | I=3 | J=Monthly | K=7 | L=0 | M=0 | N=2025 | O=38683 | P=36809 | Q=1874 | R=4.8
+r35776: A=CO | B=Colorado | C=8 | D=Colorado Springs city | E=11 | F=City | G=16000 | H=2018 | I=3 | J=Monthly | K=11 | L=0 | M=0 | N=2025 | O=240631 | P=232524 | Q=8107 | R=3.4
+r36714: A=CO | B=Colorado | C=8 | D=Englewood city | E=11 | F=City | G=24785 | H=1991 | I=3 | J=Monthly | K=11 | L=0 | M=0 | N=2025 | O=17153 | P=16312 | Q=841 | R=4.9
+r37149: A=CO | B=Colorado | C=8 | D=Englewood city | E=11 | F=City | G=24785 | H=2025 | I=3 | J=Monthly | K=4 | L=0 | M=0 | N=2025 | O=22758 | P=21881 | Q=877 | R=3.9
+r38925: A=CO | B=Colorado | C=8 | D=Lafayette city | E=11 | F=City | G=41835 | H=2001 | I=3 | J=Monthly | K=8 | L=0 | M=0 | N=2025 | O=14206 | P=13754 | Q=452 | R=3.2
+r42282: A=CO | B=Colorado | C=8 | D=Pueblo city | E=11 | F=City | G=62000 | H=2015 | I=3 | J=Monthly | K=2 | L=0 | M=0 | N=2025 | O=46070 | P=42894 | Q=3176 | R=6.9
+r43370: A=CO | B=Colorado | C=8 | D=Westminster city | E=11 | F=City | G=83835 | H=2026 | I=3 | J=Monthly | K=2 | L=0 | M=0 | N=2025 | O=68871 | P=65883 | Q=2988 | R=4.3
+r45910: A=CO | B=Colorado | C=8 | D=Denver-Aurora-Centennial MSA | E=21 | F=Metropolitan Statistical Area | G=19740 | H=1994 | I=3 | J=Monthly | K=11 | L=0 | M=0 | N=2025 | O=1091406 | P=1057002 | Q=34404 | R=3.2
+r47077: A=CO | B=Colorado | C=8 | D=Fort Collins-Loveland MSA | E=21 | F=Metropolitan Statistical Area | G=22660 | H=2005 | I=3 | J=Monthly | K=2 | L=0 | M=0 | N=2025 | O=162542 | P=154388 | Q=8154 | R=5
+r47496: A=CO | B=Colorado | C=8 | D=Fort Collins-Loveland MSA | E=21 | F=Metropolitan Statistical Area | G=22660 | H=2021 | I=3 | J=Monthly | K=11 | L=1 | M=0 | N=2025 | O=201191 | P=193206 | Q=7985 | R=4
+r47705: A=CO | B=Colorado | C=8 | D=Grand Junction MSA | E=21 | F=Metropolitan Statistical Area | G=24300 | H=1993 | I=3 | J=Monthly | K=11 | L=0 | M=0 | N=2025 | O=50611 | P=47501 | Q=3110 | R=6.1
+r47872: A=CO | B=Colorado | C=8 | D=Grand Junction MSA | E=21 | F=Metropolitan Statistical Area | G=24300 | H=2000 | I=3 | J=Monthly | K=7 | L=0 | M=0 | N=2025 | O=59084 | P=57102 | Q=1982 | R=3.4
+r52842: A=CO | B=Colorado | C=8 | D=Fort Morgan Micropolitan Statistical Area | E=32 | F=Micropolitan Statistical Area | G=22820 | H=2000 | I=3 | J=Monthly | K=8 | L=0 | M=0 | N=2025 | O=12479 | P=12080 | Q=399 | R=3.2
+r53285: A=CO | B=Colorado | C=8 | D=Montrose Micropolitan Statistical Area | E=32 | F=Micropolitan Statistical Area | G=33940 | H=1998 | I=3 | J=Monthly | K=4 | L=0 | M=0 | N=2025 | O=15828 | P=14434 | Q=1394 | R=8.8
+r55018: A=CO | B=Colorado | C=8 | D=Sterling Micropolitan Statistical Area | E=32 | F=Micropolitan Statistical Area | G=44540 | H=2022 | I=3 | J=Monthly | K=6 | L=0 | M=0 | N=2025 | O=10559 | P=10259 | Q=300 | R=2.8
+... last rows:
+r56480: A=CO | B=Colorado | C=8 | D=Pueblo-Canon City Combined Statistical Area | E=34 | F=Combined Statistical Area | G=444 | H=2025 | I=3 | J=Monthly | K=10 | L=0 | M=0 | N=2025
+r56481: A=CO | B=Colorado | C=8 | D=Pueblo-Canon City Combined Statistical Area | E=34 | F=Combined Statistical Area | G=444 | H=2025 | I=3 | J=Monthly | K=11 | L=0 | M=0 | N=2025 | O=88166 | P=83425 | Q=4741 | R=5.4
+r56482: A=CO | B=Colorado | C=8 | D=Pueblo-Canon City Combined Statistical Area | E=34 | F=Combined Statistical Area | G=444 | H=2025 | I=3 | J=Monthly | K=12 | L=0 | M=0 | N=2025 | O=87261 | P=82755 | Q=4506 | R=5.2
+r56483: A=CO | B=Colorado | C=8 | D=Pueblo-Canon City Combined Statistical Area | E=34 | F=Combined Statistical Area | G=444 | H=2026 | I=3 | J=Monthly | K=1 | L=0 | M=0 | N=2025 | O=86551 | P=81178 | Q=5373 | R=6.2
+r56484: A=CO | B=Colorado | C=8 | D=Pueblo-Canon City Combined Statistical Area | E=34 | F=Combined Statistical Area | G=444 | H=2026 | I=3 | J=Monthly | K=2 | L=0 | M=0 | N=2025 | O=86408 | P=81046 | Q=5362 | R=6.2
+r56485: A=CO | B=Colorado | C=8 | D=Pueblo-Canon City Combined Statistical Area | E=34 | F=Combined Statistical Area | G=444 | H=2026 | I=3 | J=Monthly | K=3 | L=0 | M=0 | N=2025 | O=86184 | P=81625 | Q=4559 | R=5.3
+r56486: A=CO | B=Colorado | C=8 | D=Pueblo-Canon City Combined Statistical Area | E=34 | F=Combined Statistical Area | G=444 | H=2026 | I=3 | J=Monthly | K=4 | L=0 | M=0 | N=2025 | O=85784 | P=81615 | Q=4169 | R=4.9
+r56487: A=CO | B=Colorado | C=8 | D=Pueblo-Canon City Combined Statistical Area | E=34 | F=Combined Statistical Area | G=444 | H=2026 | I=3 | J=Monthly | K=5 | L=0 | M=1 | N=2025 | O=86382 | P=82044 | Q=4338 | R=5
+... column profiles (data rows below Excel row 1):
+  A [stateabbrv]: {"non_empty": 56486, "distinct": 1, "value_counts": {"CO": 56486}}
+  B [statename]: {"non_empty": 56486, "distinct": 1, "value_counts": {"Colorado": 56486}}
+  C [stfips]: {"non_empty": 56486, "numeric": 56486, "min": "8", "max": "8", "sum": "451888", "distinct": 1, "value_counts": {"8": 56486}}
+  D [areaname]: {"non_empty": 56486, "distinct": 115, "top_values": {"Colorado": 1260, "Boulder MSA": 910, "Colorado Springs MSA": 910, "Denver-Aurora-Centennial MSA": 910, "Fort Collins-Loveland MSA": 910, "Grand Junction MSA": 910}}
+  E [areatype]: {"non_empty": 56486, "numeric": 56486, "min": "1", "max": "34", "sum": "591563", "distinct": 7, "value_counts": {"4": 30272, "11": 11489, "21": 6370, "32": 4730, "34": 1419, "1": 1260, "10": 946}}
+  F [areatyname]: {"non_empty": 56486, "distinct": 7, "value_counts": {"County": 30272, "City": 11489, "Metropolitan Statistical Area": 6370, "Micropolitan Statistical Area": 4730, "Combined Statistical Area": 1419, "State": 1260, "Labor Market Area": 946}}
+  G [area]: {"non_empty": 56486, "numeric": 56486, "min": "0", "max": "85485", "sum": "765315033", "distinct": 115, "top_values": {"0": 1260, "14500": 910, "17820": 910, "19740": 910, "22660": 910, "24300": 910}}
+  H [periodyear]: {"non_empty": 56486, "numeric": 56486, "min": "1976", "max": "2026", "sum": "113413528", "distinct": 51, "top_values": {"2018": 1591, "2019": 1591, "2020": 1591, "2021": 1591, "2022": 1591, "2023": 1591}}
+  I [periodtype]: {"non_empty": 56486, "numeric": 56486, "min": "1", "max": "3", "sum": "161420", "distinct": 2, "value_counts": {"3": 52467, "1": 4019}}
+  J [pertypdesc]: {"non_empty": 56486, "distinct": 2, "value_counts": {"Monthly": 52467, "Annual": 4019}}
+  K [period]: {"non_empty": 56486, "numeric": 56486, "min": "0", "max": "12", "sum": "338883", "distinct": 13, "value_counts": {"1": 4444, "2": 4444, "3": 4444, "4": 4444, "5": 4444, "10": 4321, "11": 4321, "12": 4321, "6": 4321, "7": 4321, "8": 4321, "9": 4321, "0": 4019}}
+  L [adjusted]: {"non_empty": 56486, "numeric": 56486, "min": "0", "max": "1", "sum": "3664", "distinct": 2, "value_counts": {"0": 52822, "1": 3664}}
+  M [prelim]: {"non_empty": 56486, "numeric": 56486, "min": "0", "max": "1", "sum": "123", "distinct": 2, "value_counts": {"0": 56363, "1": 123}}
+  N [benchmark]: {"non_empty": 56486, "numeric": 56486, "min": "2025", "max": "2025", "sum": "114384150", "distinct": 1, "value_counts": {"2025": 56486}}
+  O [laborforce]: {"non_empty": 56363, "numeric": 56363, "min": "179", "max": "3293009", "sum": "7921461403", "distinct": 34764, "top_values": {"1325": 12, "467": 12, "469": 12, "1033": 11, "1699": 11, "1783": 11}}
+  P [emplab]: {"non_empty": 56363, "numeric": 56363, "min": "129", "max": "3156622", "sum": "7534359281", "distinct": 34358, "top_values": {"396": 13, "1250": 12, "381": 12, "887": 12, "2197": 11, "344": 11}}
+  Q [unemp]: {"non_empty": 56363, "numeric": 56363, "min": "2", "max": "362709", "sum": "387102122", "distinct": 12768, "top_values": {"20": 122, "19": 107, "18": 105, "23": 104, "46": 103, "47": 102}}
+  R [unemprate]: {"non_empty": 56363, "numeric": 56363, "min": "0.4", "max": "59", "sum": "283111.1", "distinct": 259, "top_values": {"3.9": 1307, "3.1": 1292, "3.8": 1282, "3": 1274, "3.3": 1274, "3.4": 1270}}

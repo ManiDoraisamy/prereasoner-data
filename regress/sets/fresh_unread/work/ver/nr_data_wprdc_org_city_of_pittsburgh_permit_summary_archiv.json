@@ -1,0 +1,30 @@
+{
+ "id": "nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv",
+ "answers": [
+  {
+   "id": "nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv#1",
+   "answer": "340202998.9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv.xlsx', sheet_name='Grid')\nresult = float(pd.to_numeric(df['TOTAL PROJECT VALUE'], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv#2",
+   "answer": "325864.9414750958",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv.xlsx', sheet_name='Grid')\nresult = float(pd.to_numeric(df['TOTAL PROJECT VALUE'], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv#3",
+   "answer": "275",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv.xlsx', sheet_name='Grid')\nresult = int((df['TYPE OF WORK DESCRIPTION'].astype(str).str.strip().str.upper() == 'MINOR ALTERATION').sum())"
+  },
+  {
+   "id": "nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv#5",
+   "answer": "[\"Central Business District\", \"South Side Flats\", \"Squirrel Hill South\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv.xlsx', sheet_name='Grid')\nresult = df['NEIGHBORHOOD'].dropna().value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv#6",
+   "answer": "2023-04-28",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_city_of_pittsburgh_permit_summary_archiv.xlsx', sheet_name='Grid')\ntop_date = df['ISSUED DATE'].value_counts().idxmax()\nresult = pd.to_datetime(top_date).strftime('%Y-%m-%d')"
+  }
+ ]
+}

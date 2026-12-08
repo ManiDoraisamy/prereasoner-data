@@ -1,0 +1,30 @@
+{
+ "id": "nr_maine_gov_annual_average_labor_force_estimates_by",
+ "answers": [
+  {
+   "id": "nr_maine_gov_annual_average_labor_force_estimates_by#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by.xlsx', sheet_name='County', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County').any(), axis=1)].index[0]\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata[0] = data[0].ffill()\n\ncol_2020 = headers[headers.astype(str).str.contains('2020')].index[0]\ncounty_rates = data[(data[0].astype(str).str.strip() != 'Maine') & (data[1].astype(str).str.strip() == 'Unemployment Rate')]\nresult = int((pd.to_numeric(county_rates[col_2020]) >= 5.5).sum())"
+  },
+  {
+   "id": "nr_maine_gov_annual_average_labor_force_estimates_by#2",
+   "answer": "480668",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by.xlsx', sheet_name='County', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County').any(), axis=1)].index[0]\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata[0] = data[0].ffill()\n\ncol_2023 = headers[headers.astype(str).str.contains('2023')].index[0]\nclf_data = data[(data[0].astype(str).str.strip() != 'Maine') & (data[1].astype(str).str.strip() == 'Civilian Labor Force')].copy()\nclf_data[col_2023] = pd.to_numeric(clf_data[col_2023])\nresult = int(clf_data[clf_data[col_2023] > 50000][col_2023].sum())"
+  },
+  {
+   "id": "nr_maine_gov_annual_average_labor_force_estimates_by#3",
+   "answer": "42833",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by.xlsx', sheet_name='County', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County').any(), axis=1)].index[0]\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata[0] = data[0].ffill()\n\ncol_2025 = headers[headers.astype(str).str.contains('2025')].index[0]\nemp_data = data[(data[0].astype(str).str.strip() != 'Maine') & (data[1].astype(str).str.strip() == 'Employed')]\nresult = float(pd.to_numeric(emp_data[col_2025]).mean())"
+  },
+  {
+   "id": "nr_maine_gov_annual_average_labor_force_estimates_by#5",
+   "answer": "[\"Washington\", \"Piscataquis\", \"Aroostook\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by.xlsx', sheet_name='County', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County').any(), axis=1)].index[0]\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata[0] = data[0].ffill()\n\ncol_2025 = headers[headers.astype(str).str.contains('2025')].index[0]\nrate_data = data[(data[0].astype(str).str.strip() != 'Maine') & (data[1].astype(str).str.strip() == 'Unemployment Rate')].copy()\nrate_data[col_2025] = pd.to_numeric(rate_data[col_2025])\nresult = rate_data.sort_values(by=col_2025, ascending=False).head(3)[0].tolist()"
+  },
+  {
+   "id": "nr_maine_gov_annual_average_labor_force_estimates_by#6",
+   "answer": "2010",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_maine_gov_annual_average_labor_force_estimates_by.xlsx', sheet_name='County', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County').any(), axis=1)].index[0]\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata[0] = data[0].ffill()\n\nmaine_rates = data[(data[0].astype(str).str.strip() == 'Maine') & (data[1].astype(str).str.strip() == 'Unemployment Rate')].iloc[0]\nyear_cols = [c for c in headers.index if re.search(r'20\\d{2}', str(headers[c]))]\nrates_by_year = {re.search(r'20\\d{2}', str(headers[c])).group(0): pd.to_numeric(maine_rates[c]) for c in year_cols}\nresult = max(rates_by_year, key=rates_by_year.get)"
+  }
+ ]
+}

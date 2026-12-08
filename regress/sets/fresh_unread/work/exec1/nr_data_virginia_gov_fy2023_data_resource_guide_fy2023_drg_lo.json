@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo",
+ "file": "nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo.xlsx",
+ "questions": [
+  {
+   "question": "total fy 2023 felony juvenile complaints in csu 10",
+   "sheet": "Juvenile Intake Complaints",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "190",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo.xlsx', sheet_name='Juvenile Intake Complaints', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('CSU').any() and row.astype(str).str.contains('Intake Complaints').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].values\ncsu_col = [i for i, h in enumerate(headers) if str(h).strip() == 'CSU'][0]\ncomplaint_col = [i for i, h in enumerate(headers) if str(h).strip() == 'Intake Complaints'][0]\nfy23_col = [i for i, h in enumerate(headers) if str(h).strip() == 'FY23'][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ncsu_mask = data[csu_col].astype(str).str.strip().isin(['10', '10.0'])\ncomp_mask = data[complaint_col].astype(str).str.strip() == 'Felony'\nsubset = data[csu_mask & comp_mask]\nresult = int(pd.to_numeric(subset[fy23_col]).sum())",
+   "qid": "nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo#1",
+   "pass1": true,
+   "result": 190,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In Court Service Unit 28, what was the average number of desertion and support complaints per locality in FY 2023?",
+   "sheet": "DR&CW Intake Complaints",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "28",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo.xlsx', sheet_name='DR&CW Intake Complaints', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('CSU').any() and row.astype(str).str.contains('Intake Complaints').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].values\ncsu_col = [i for i, h in enumerate(headers) if str(h).strip() == 'CSU'][0]\ncomplaint_col = [i for i, h in enumerate(headers) if str(h).strip() == 'Intake Complaints'][0]\nfy23_num_col = [i for i, h in enumerate(headers) if 'FY23 #' in str(h)][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ncsu_mask = data[csu_col].astype(str).str.strip().isin(['28', '28.0'])\ncomp_mask = data[complaint_col].astype(str).str.strip().str.lower() == 'desertion/support'\nsubset = data[csu_mask & comp_mask]\navg_val = pd.to_numeric(subset[fy23_num_col]).mean()\nresult = int(avg_val) if avg_val.is_integer() else round(avg_val, 2)",
+   "qid": "nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo#2",
+   "pass1": true,
+   "result": 28,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of localities in csu 26 with more than 30 felony juvenile complaints in fy 2023",
+   "sheet": "Juvenile Intake Complaints",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo.xlsx', sheet_name='Juvenile Intake Complaints', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('CSU').any() and row.astype(str).str.contains('Intake Complaints').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].values\ncsu_col = [i for i, h in enumerate(headers) if str(h).strip() == 'CSU'][0]\ncomplaint_col = [i for i, h in enumerate(headers) if str(h).strip() == 'Intake Complaints'][0]\nfy23_col = [i for i, h in enumerate(headers) if str(h).strip() == 'FY23'][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ncsu_mask = data[csu_col].astype(str).str.strip().isin(['26', '26.0'])\ncomp_mask = data[complaint_col].astype(str).str.strip() == 'Felony'\nsubset = data[csu_mask & comp_mask]\ncounts = pd.to_numeric(subset[fy23_col])\nresult = int((counts > 30).sum())",
+   "qid": "nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo#3",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In Court Service Unit 30, what was the total number of custody complaints received across all localities in FY 2023?",
+   "sheet": "DR&CW Intake Complaints",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1518",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo.xlsx', sheet_name='DR&CW Intake Complaints', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('CSU').any() and row.astype(str).str.contains('Intake Complaints').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].values\ncsu_col = [i for i, h in enumerate(headers) if str(h).strip() == 'CSU'][0]\ncomplaint_col = [i for i, h in enumerate(headers) if str(h).strip() == 'Intake Complaints'][0]\nfy23_num_col = [i for i, h in enumerate(headers) if 'FY23 #' in str(h)][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ncsu_mask = data[csu_col].astype(str).str.strip().isin(['30', '30.0'])\ncomp_mask = data[complaint_col].astype(str).str.strip() == 'Custody'\nsubset = data[csu_mask & comp_mask]\nresult = int(pd.to_numeric(subset[fy23_num_col]).sum())",
+   "qid": "nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo#4",
+   "pass1": true,
+   "result": 1518,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "csu 18 more protective orders/eco or visitation complaints in fy23",
+   "sheet": "DR&CW Intake Complaints",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Protective Orders/ECO",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo.xlsx', sheet_name='DR&CW Intake Complaints', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('CSU').any() and row.astype(str).str.contains('Intake Complaints').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].values\ncsu_col = [i for i, h in enumerate(headers) if str(h).strip() == 'CSU'][0]\ncomplaint_col = [i for i, h in enumerate(headers) if str(h).strip() == 'Intake Complaints'][0]\nfy23_num_col = [i for i, h in enumerate(headers) if 'FY23 #' in str(h)][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ncsu_mask = data[csu_col].astype(str).str.strip().isin(['18', '18.0'])\npo_mask = data[complaint_col].astype(str).str.strip() == 'Protective Orders/ECO'\nvis_mask = data[complaint_col].astype(str).str.strip() == 'Visitation'\n\npo_val = pd.to_numeric(data[csu_mask & po_mask][fy23_num_col]).sum()\nvis_val = pd.to_numeric(data[csu_mask & vis_mask][fy23_num_col]).sum()\n\nresult = 'Protective Orders/ECO' if po_val > vis_val else 'Visitation'",
+   "qid": "nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo#5",
+   "pass1": true,
+   "result": "Protective Orders/ECO",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did the total number of juvenile intake complaints in Court Service Unit 2 increase every year from FY 2021 to FY 2023?",
+   "sheet": "Juvenile Intake Complaints",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo.xlsx', sheet_name='Juvenile Intake Complaints', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('CSU').any() and row.astype(str).str.contains('Intake Complaints').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].values\ncsu_col = [i for i, h in enumerate(headers) if str(h).strip() == 'CSU'][0]\ncomplaint_col = [i for i, h in enumerate(headers) if str(h).strip() == 'Intake Complaints'][0]\nfy21_col = [i for i, h in enumerate(headers) if str(h).strip() == 'FY21'][0]\nfy22_col = [i for i, h in enumerate(headers) if str(h).strip() == 'FY22'][0]\nfy23_col = [i for i, h in enumerate(headers) if str(h).strip() == 'FY23'][0]\n\ndata = df.iloc[header_idx + 1:].copy()\ncsu_mask = data[csu_col].astype(str).str.strip().isin(['2', '2.0'])\ntot_mask = data[complaint_col].astype(str).str.strip() == 'Total Juvenile Complaints'\n\nrow_csu2 = data[csu_mask & tot_mask].iloc[0]\nv21 = float(row_csu2[fy21_col])\nv22 = float(row_csu2[fy22_col])\nv23 = float(row_csu2[fy23_col])\n\nresult = 'yes' if (v21 < v22 < v23) else 'no'",
+   "qid": "nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

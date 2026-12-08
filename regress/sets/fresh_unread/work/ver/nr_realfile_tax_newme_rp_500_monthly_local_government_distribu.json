@@ -1,0 +1,35 @@
+{
+ "id": "nr_realfile_tax_newme_rp_500_monthly_local_government_distribu",
+ "answers": [
+  {
+   "id": "nr_realfile_tax_newme_rp_500_monthly_local_government_distribu#1",
+   "answer": "1686.48",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_rp_500_monthly_local_government_distribu.xlsx', sheet_name='GGR - RP - 500', header=None)\n# Header is at row 10 (0-indexed)\nheader_row = df[df[0] == 'Option'].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = df.iloc[header_row]\n\n# Filter out 'Total' and subsequent rows\ntotal_idx = data[data['Option'] == 'Total'].index[0]\nprograms = data.loc[:total_idx - 1].copy()\nprograms['Disbursement Amount'] = pd.to_numeric(programs['Disbursement Amount'])\nprograms['Interest'] = pd.to_numeric(programs['Interest'])\n\nresult = float(programs[programs['Disbursement Amount'] > 1000000]['Interest'].sum())"
+  },
+  {
+   "id": "nr_realfile_tax_newme_rp_500_monthly_local_government_distribu#2",
+   "answer": "1963.95",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_rp_500_monthly_local_government_distribu.xlsx', sheet_name='GGR - RP - 500', header=None)\nheader_row = df[df[0] == 'Option'].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = df.iloc[header_row]\n\ntotal_idx = data[data['Option'] == 'Total'].index[0]\nprograms = data.loc[:total_idx - 1].copy()\nprograms['Penalty'] = pd.to_numeric(programs['Penalty'])\n\nresult = float(programs['Penalty'].mean())"
+  },
+  {
+   "id": "nr_realfile_tax_newme_rp_500_monthly_local_government_distribu#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_rp_500_monthly_local_government_distribu.xlsx', sheet_name='LVT - RP - 500', header=None)\nheader_row = df[df[0] == 'Option'].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = df.iloc[header_row]\n\ntotal_idx = data[data['Option'] == 'Total'].index[0]\nprograms = data.loc[:total_idx - 1].copy()\nprograms['Disbursement Amount'] = pd.to_numeric(programs['Disbursement Amount'])\n\nresult = int((programs['Disbursement Amount'] > 200000).sum())"
+  },
+  {
+   "id": "nr_realfile_tax_newme_rp_500_monthly_local_government_distribu#4",
+   "answer": "1133784.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_rp_500_monthly_local_government_distribu.xlsx', sheet_name='LVT - RP - 500', header=None)\nheader_row = df[df[0] == 'Option'].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = df.iloc[header_row]\n\ntotal_idx = data[data['Option'] == 'Total'].index[0]\nprograms = data.loc[:total_idx - 1].copy()\nprograms['Disbursement Amount'] = pd.to_numeric(programs['Disbursement Amount'])\n\nresult = float(programs[programs['Disbursement Amount'] > 300000]['Disbursement Amount'].sum())"
+  },
+  {
+   "id": "nr_realfile_tax_newme_rp_500_monthly_local_government_distribu#5",
+   "answer": "Leased Vehicle -Infrastructure",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_rp_500_monthly_local_government_distribu.xlsx', sheet_name='LVT - RP - 500', header=None)\nheader_row = df[df[0] == 'Option'].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = df.iloc[header_row]\n\ntotal_idx = data[data['Option'] == 'Total'].index[0]\nprograms = data.loc[:total_idx - 1].copy()\nprograms['Disbursement Amount'] = pd.to_numeric(programs['Disbursement Amount'])\n\ntargets = programs[programs['Option'].str.contains('Infrastructure|County Road', case=False, na=False)]\nresult = str(targets.sort_values(by='Disbursement Amount', ascending=False).iloc[0]['Option'])"
+  },
+  {
+   "id": "nr_realfile_tax_newme_rp_500_monthly_local_government_distribu#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_rp_500_monthly_local_government_distribu.xlsx', sheet_name='GGR - RP - 500', header=None)\nheader_row = df[df[0] == 'Option'].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = df.iloc[header_row]\n\ntotal_idx = data[data['Option'] == 'Total'].index[0]\nprograms = data.loc[:total_idx - 1].copy()\nprograms['Admin'] = pd.to_numeric(programs['Admin'])\n\nresult = 'yes' if (programs['Admin'] != 0).any() else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent",
+ "answers": [
+  {
+   "id": "nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent#1",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent.xlsx', sheet_name='Transient Rentals-Taxable Sales', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.strip().str.lower().str.contains('total')]\ndata[1] = pd.to_numeric(data[1])\nresult = int((data[1] >= 1_000_000_000).sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent#2",
+   "answer": "9472731034",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent.xlsx', sheet_name='Transient Rentals-Taxable Sales', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.strip().str.lower().str.contains('total')]\ndata[1] = pd.to_numeric(data[1])\nresult = float(data[data[1] > 2_000_000_000][1].sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent#3",
+   "answer": "447471595.07",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent.xlsx', sheet_name='Transient Rentals-Taxable Sales', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.strip().str.lower().str.contains('total')]\ndata[1] = pd.to_numeric(data[1])\nresult = round(float(data[1].mean()), 2)"
+  },
+  {
+   "id": "nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent#4",
+   "answer": "10958515246",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent.xlsx', sheet_name='Transient Rentals-Taxable Sales', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.strip().str.lower().str.contains('total')]\ndata[1] = pd.to_numeric(data[1])\nresult = float(data[(data[1] >= 1_000_000_000) & (data[1] <= 2_000_000_000)][1].sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent#5",
+   "answer": "[\"Orange\", \"Broward\", \"Palm Beach\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent.xlsx', sheet_name='Transient Rentals-Taxable Sales', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.strip().str.lower().str.contains('total')]\ndata[1] = pd.to_numeric(data[1])\nresult = data.sort_values(by=1, ascending=False).head(3)[0].str.strip().tolist()"
+  },
+  {
+   "id": "nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent.xlsx', sheet_name='Transient Rentals-Taxable Sales', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0].notna() & ~data[0].astype(str).str.strip().str.lower().str.contains('total')]\nlookup = dict(zip(data[0].astype(str).str.strip().str.lower(), pd.to_numeric(data[1])))\nresult = 'yes' if lookup['miami-dade'] > lookup['hillsborough'] else 'no'"
+  }
+ ]
+}

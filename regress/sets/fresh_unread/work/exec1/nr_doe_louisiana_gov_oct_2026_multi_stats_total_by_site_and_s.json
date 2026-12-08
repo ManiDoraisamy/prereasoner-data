@@ -1,0 +1,94 @@
+{
+ "id": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s",
+ "file": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx",
+ "questions": [
+  {
+   "question": "how many school systems have more than 30,000 students enrolled?",
+   "sheet": "Total by School System",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\nheader_row = df[df.iloc[:, 1] == 'School System Name'].index[0]\ndata = df.iloc[header_row + 2:].copy()\ndata = data[data.iloc[:, 1] != 'State of Louisiana']\ndata = data.dropna(subset=[1])\nenrollment = pd.to_numeric(data.iloc[:, 3], errors='coerce')\nresult = int((enrollment > 30000).sum())",
+   "qid": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#1",
+   "pass1": true,
+   "result": 6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total enrollment across single site school systems",
+   "sheet": "Total by School System",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2942",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\nheader_row = df[df.iloc[:, 1] == 'School System Name'].index[0]\ndata = df.iloc[header_row + 2:].copy()\ndata = data[data.iloc[:, 1] != 'State of Louisiana']\ndata = data.dropna(subset=[1])\nsites = pd.to_numeric(data.iloc[:, 2], errors='coerce')\nenrollment = pd.to_numeric(data.iloc[:, 3], errors='coerce')\nresult = int(enrollment[sites == 1].sum())",
+   "qid": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#2",
+   "pass1": true,
+   "result": 2942,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average total enrollment among school systems that have exactly two reporting sites?",
+   "sheet": "Total by School System",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "658",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\nheader_row = df[df.iloc[:, 1] == 'School System Name'].index[0]\ndata = df.iloc[header_row + 2:].copy()\ndata = data[data.iloc[:, 1] != 'State of Louisiana']\ndata = data.dropna(subset=[1])\nsites = pd.to_numeric(data.iloc[:, 2], errors='coerce')\nenrollment = pd.to_numeric(data.iloc[:, 3], errors='coerce')\nresult = int(enrollment[sites == 2].mean())",
+   "qid": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#3",
+   "pass1": true,
+   "result": 658,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many Asian students in total are enrolled in school systems with an overall enrollment greater than 30,000?",
+   "sheet": "Total by School System",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5675",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\nheader_row = df[df.iloc[:, 1] == 'School System Name'].index[0]\ndata = df.iloc[header_row + 2:].copy()\ndata = data[data.iloc[:, 1] != 'State of Louisiana']\ndata = data.dropna(subset=[1])\nenrollment = pd.to_numeric(data.iloc[:, 3], errors='coerce')\nasian_col = [c for c in range(df.shape[1]) if str(df.iloc[header_row + 1, c]).strip() == 'Asian'][0]\nasian = pd.to_numeric(data.iloc[:, asian_col], errors='coerce')\nresult = int(asian[enrollment > 30000].sum())",
+   "qid": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#4",
+   "pass1": true,
+   "result": 5675,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Caddo Parish and Calcasieu Parish, which school system reported a higher count of ninth graders?",
+   "sheet": "Total by School System",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Caddo Parish",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\nheader_row = df[df.iloc[:, 1] == 'School System Name'].index[0]\ng9_col = [c for c in range(df.shape[1]) if str(df.iloc[header_row + 1, c]).strip() == 'Grade 9'][0]\ndata = df.iloc[header_row + 2:].copy()\ncaddo_g9 = pd.to_numeric(data.loc[data.iloc[:, 1] == 'Caddo Parish', g9_col].values[0])\ncalc_g9 = pd.to_numeric(data.loc[data.iloc[:, 1] == 'Calcasieu Parish', g9_col].values[0])\nresult = 'Caddo Parish' if caddo_g9 > calc_g9 else 'Calcasieu Parish'",
+   "qid": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#5",
+   "pass1": true,
+   "result": "Caddo Parish",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 school systems by total student enrollment",
+   "sheet": "Total by School System",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Jefferson Parish\", \"Orleans Parish\", \"Type 2 Charters\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\nheader_row = df[df.iloc[:, 1] == 'School System Name'].index[0]\ndata = df.iloc[header_row + 2:].copy()\ndata = data[data.iloc[:, 1] != 'State of Louisiana']\ndata = data.dropna(subset=[1])\ndata['enrollment'] = pd.to_numeric(data.iloc[:, 3], errors='coerce')\ntop3 = data.sort_values(by='enrollment', ascending=False).head(3)\nresult = list(top3.iloc[:, 1])",
+   "qid": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#6",
+   "pass1": true,
+   "result": [
+    "Jefferson Parish",
+    "Orleans Parish",
+    "Type 2 Charters"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

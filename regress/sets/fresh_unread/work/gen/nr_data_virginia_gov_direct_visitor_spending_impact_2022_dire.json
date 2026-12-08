@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire",
+ "file": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx",
+ "questions": [
+  {
+   "question": "Which locality in Northern Virginia had the highest lodging spending by visitors in 2022?",
+   "sheet": "2022",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "FAIRFAX",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx', sheet_name='2022', header=None)\n# Header starts at row 5/6 (index 4/5), data starts at row 7 (index 6)\n# Column A is Locality, Column B is Region, Column C is Lodging\ndata = df.iloc[6:160].copy()\ndata = data[data[1] == 'Northern Virginia']\ndata = data[~data[0].astype(str).str.contains('Regional Total|Total', case=False, na=False)]\ndata[2] = pd.to_numeric(data[2], errors='coerce')\ntop_locality = data.sort_values(by=2, ascending=False).iloc[0][0]\nresult = str(top_locality)",
+   "qid": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire#1"
+  },
+  {
+   "question": "How many localities in the Shenandoah Valley region generated at least $100 million in total direct visitor spending in 2022?",
+   "sheet": "2022",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx', sheet_name='2022', header=None)\ndata = df.iloc[6:160].copy()\ndata = data[data[1] == 'Shenandoah Valley']\ndata = data[~data[0].astype(str).str.contains('Regional Total|Total', case=False, na=False)]\ndata[7] = pd.to_numeric(data[7], errors='coerce')\nresult = int((data[7] >= 100.0).sum())",
+   "qid": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire#2"
+  },
+  {
+   "question": "chesapeake bay 2022 direct visitor food and beverage spending total",
+   "sheet": "2022",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "72.07418061",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx', sheet_name='2022', header=None)\ndata = df.iloc[6:160].copy()\ndata = data[data[1] == 'Chesapeake Bay']\ndata = data[~data[0].astype(str).str.contains('Regional Total|Total', case=False, na=False)]\nresult = float(pd.to_numeric(data[3], errors='coerce').sum())",
+   "qid": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire#3"
+  },
+  {
+   "question": "average local taxes collected per locality in southern virginia in 2022",
+   "sheet": "2022",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1.7741625927272727",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx', sheet_name='2022', header=None)\ndata = df.iloc[6:160].copy()\ndata = data[data[1] == 'Southern Virginia']\ndata = data[~data[0].astype(str).str.contains('Regional Total|Total', case=False, na=False)]\nresult = float(pd.to_numeric(data[13], errors='coerce').mean())",
+   "qid": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire#4"
+  },
+  {
+   "question": "top 3 localities by visitor-supported employment in virginia mountains 2021",
+   "sheet": "2021",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"ROANOKE CITY\", \"ROANOKE\", \"SALEM CITY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx', sheet_name='2021', header=None)\ndata = df.iloc[6:160].copy()\ndata = data[data[1] == 'Virginia Mountains']\ndata = data[~data[0].astype(str).str.contains('Regional Total|Total', case=False, na=False)]\ndata[10] = pd.to_numeric(data[10], errors='coerce')\ntop3 = data.sort_values(by=10, ascending=False).head(3)[0].tolist()\nresult = [str(x) for x in top3]",
+   "qid": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire#5"
+  },
+  {
+   "question": "In 2020, did any locality in the Southwest Virginia - Heart of Appalachia region see positive year-over-year total visitor spending growth compared to 2019?",
+   "sheet": "2020",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx', sheet_name='2020', header=None)\ndata = df.iloc[6:160].copy()\ndata = data[data[1] == 'Southwest Virginia - Heart of Appalachia']\ndata = data[~data[0].astype(str).str.contains('Regional Total|Total', case=False, na=False)]\ndata[8] = pd.to_numeric(data[8], errors='coerce')\nany_positive = (data[8] > 0).any()\nresult = 'yes' if any_positive else 'no'",
+   "qid": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire#6"
+  }
+ ]
+}

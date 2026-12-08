@@ -1,0 +1,42 @@
+{
+ "file": "nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen.xlsx",
+ "sheets": [
+  {
+   "name": "Table 1 Info",
+   "rows": 33,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 2  Demands",
+   "rows": 35,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 3 Supplies",
+   "rows": 31,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "Tables 4P & 4NP",
+   "rows": 32,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 5 Actions",
+   "rows": 28,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Drop Down Lists",
+   "rows": 41,
+   "cols": 10,
+   "shown_whole": true
+  }
+ ],
+ "chars": 12679
+}

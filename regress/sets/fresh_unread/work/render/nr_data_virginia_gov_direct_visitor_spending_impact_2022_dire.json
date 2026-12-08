@@ -1,0 +1,54 @@
+{
+ "file": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx",
+ "sheets": [
+  {
+   "name": "2022",
+   "rows": 163,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "2021",
+   "rows": 163,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "2020",
+   "rows": 163,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "2019",
+   "rows": 163,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "2018",
+   "rows": 163,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "2017",
+   "rows": 163,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "2016",
+   "rows": 163,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "2016-2022 Direct Spending",
+   "rows": 163,
+   "cols": 12,
+   "shown_whole": null
+  }
+ ],
+ "chars": 145402
+}

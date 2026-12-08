@@ -1,0 +1,66 @@
+{
+ "id": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2",
+ "file": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx",
+ "questions": [
+  {
+   "question": "What was the total taxable meals sales across all Vermont counties that had over 200 reporting meal accounts in January 2019?",
+   "sheet": "County Data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "57668615.12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx', sheet_name='County Data')\nfiltered = df[df['Meals Count'] > 200]\nresult = float(filtered['Meals'].sum())",
+   "qid": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2#1"
+  },
+  {
+   "question": "mean alcohol sales for towns with 30+ alcohol establishments jan 2019",
+   "sheet": "Town Data",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "944062.802",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx', sheet_name='Town Data')\nfiltered = df[df['Alcohol Count'] >= 30]\nresult = float(filtered['Alcohol'].mean())",
+   "qid": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2#2"
+  },
+  {
+   "question": "towns with meals tax receipts over 2m in jan 2019",
+   "sheet": "Town Data",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx', sheet_name='Town Data')\nresult = int((df['Meals'] > 2000000).sum())",
+   "qid": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2#3"
+  },
+  {
+   "question": "average room rent across all vermont counties in january 2019 excluding the other category",
+   "sheet": "County Data",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2609429.0257142857",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx', sheet_name='County Data')\nvalid_counties = df[df['County'] != 'Other']\nresult = float(valid_counties['Rent'].mean())",
+   "qid": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2#4"
+  },
+  {
+   "question": "Which three towns generated the highest taxable meals receipts in January 2019?",
+   "sheet": "Town Data",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"BURLINGTON\", \"SOUTH BURLINGTON\", \"STOWE\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx', sheet_name='Town Data')\ntop3 = df.nlargest(3, 'Meals')['Town'].tolist()\nresult = top3",
+   "qid": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2#5"
+  },
+  {
+   "question": "Between Burlington and South Burlington, which town reported greater room rent taxable receipts in January 2019?",
+   "sheet": "Town Data",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "BURLINGTON",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx', sheet_name='Town Data')\nburl_rent = df.loc[df['Town'] == 'BURLINGTON', 'Rent'].values[0]\nsburl_rent = df.loc[df['Town'] == 'SOUTH BURLINGTON', 'Rent'].values[0]\nresult = 'BURLINGTON' if burl_rent > sburl_rent else 'SOUTH BURLINGTON'",
+   "qid": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2#6"
+  }
+ ]
+}

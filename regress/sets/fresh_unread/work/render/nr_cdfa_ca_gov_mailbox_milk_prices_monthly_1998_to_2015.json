@@ -1,0 +1,132 @@
+{
+ "file": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx",
+ "sheets": [
+  {
+   "name": "1998",
+   "rows": 22,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "1999",
+   "rows": 22,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2000",
+   "rows": 16,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2001",
+   "rows": 24,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2002",
+   "rows": 24,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2003",
+   "rows": 24,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2004",
+   "rows": 25,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2005",
+   "rows": 23,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2006",
+   "rows": 26,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2007",
+   "rows": 26,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2008",
+   "rows": 26,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2009",
+   "rows": 26,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2010",
+   "rows": 26,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2011",
+   "rows": 26,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2012",
+   "rows": 26,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "2013",
+   "rows": 26,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "2014",
+   "rows": 26,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2015",
+   "rows": 26,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2016",
+   "rows": 26,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2017",
+   "rows": 26,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "2018",
+   "rows": 26,
+   "cols": 13,
+   "shown_whole": true
+  }
+ ],
+ "chars": 63862
+}

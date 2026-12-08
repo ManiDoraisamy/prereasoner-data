@@ -1,0 +1,66 @@
+{
+ "file": "nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx",
+ "sheets": [
+  {
+   "name": "2011-2026 Summary",
+   "rows": 10308,
+   "cols": 31,
+   "shown_whole": false
+  },
+  {
+   "name": "2026 State Summary",
+   "rows": 10308,
+   "cols": 45,
+   "shown_whole": false
+  },
+  {
+   "name": "2025 State Summary",
+   "rows": 10293,
+   "cols": 45,
+   "shown_whole": false
+  },
+  {
+   "name": "2024 State Summary",
+   "rows": 10290,
+   "cols": 45,
+   "shown_whole": false
+  },
+  {
+   "name": "2023 State Summary",
+   "rows": 10254,
+   "cols": 45,
+   "shown_whole": null
+  },
+  {
+   "name": "2022 State Summary",
+   "rows": 10174,
+   "cols": 41,
+   "shown_whole": null
+  },
+  {
+   "name": "2021 State Summary",
+   "rows": 10045,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "2020 State Summary",
+   "rows": 10069,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "2019 State Summary",
+   "rows": 10040,
+   "cols": 38,
+   "shown_whole": null
+  },
+  {
+   "name": "2018 State Summary",
+   "rows": 9960,
+   "cols": 36,
+   "shown_whole": null
+  }
+ ],
+ "chars": 164092
+}

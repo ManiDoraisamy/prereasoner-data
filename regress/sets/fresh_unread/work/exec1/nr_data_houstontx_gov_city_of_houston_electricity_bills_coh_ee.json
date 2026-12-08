@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee",
+ "file": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx",
+ "questions": [
+  {
+   "question": "number of electricity bills under business area 3600",
+   "sheet": "COH EE Bills July07-June08",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5159",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nresult = int((df['Business Area'] == 3600).sum())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#1",
+   "pass1": true,
+   "result": 5159,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total kwh usage for bills with positive consumption",
+   "sheet": "COH EE Bills July07-June08",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1254562078",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nresult = int(df.loc[df['kWh Usage'] > 0, 'kWh Usage'].sum())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#2",
+   "pass1": true,
+   "result": 1254562078,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average total amount due per bill across all accounts in the fiscal year 2008 dataset, rounded to two decimal places?",
+   "sheet": "COH EE Bills July07-June08",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2872.63",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nresult = round(float(df['Total Due ($)'].mean()), 2)",
+   "qid": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#3",
+   "pass1": true,
+   "result": 2872.63,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total billed peak demand in KVA across all bills that registered demand greater than zero?",
+   "sheet": "COH EE Bills July07-June08",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2728508",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nresult = int(df.loc[df['Billed KVA'] > 0, 'Billed KVA'].sum())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#4",
+   "pass1": true,
+   "result": 2728508,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "business area code with the highest number of bills",
+   "sheet": "COH EE Bills July07-June08",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "2000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nresult = str(df['Business Area'].value_counts().idxmax())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#5",
+   "pass1": true,
+   "result": "2000",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did municipal fund 1000 account for more than half of all electricity bills in the dataset?",
+   "sheet": "COH EE Bills July07-June08",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nresult = 'yes' if (df['Fund'] == 1000).sum() > len(df) / 2 else 'no'",
+   "qid": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

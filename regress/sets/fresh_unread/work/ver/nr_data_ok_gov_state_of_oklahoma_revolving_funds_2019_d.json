@@ -1,0 +1,25 @@
+{
+ "id": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d",
+ "answers": [
+  {
+   "id": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#5",
+   "answer": "CAPITOL IMPROVEMENT AUTHORITY",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = df['Agency Name'].value_counts().idxmax()"
+  },
+  {
+   "id": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nsubset = df[df['Agency Name'].astype(str).str.upper().str.contains('WILL ROGERS MEMORIAL COMMISSION')]\nresult = 'yes' if (subset['Balance'] > 0).any() else 'no'"
+  },
+  {
+   "id": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#9",
+   "answer": "449",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = int((df['Balance'] == 0).sum())"
+  },
+  {
+   "id": "nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d#11",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx', sheet_name='OCP_885_GL20373013')\nresult = 'yes' if (df['Balance'] < 0).any() else 'no'"
+  }
+ ]
+}

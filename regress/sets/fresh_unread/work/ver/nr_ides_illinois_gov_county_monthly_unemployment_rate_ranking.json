@@ -1,0 +1,30 @@
+{
+ "id": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking",
+ "answers": [
+  {
+   "id": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking#1",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx', sheet_name='COUNTYRANK', header=None)\ndata = df.iloc[10:112].copy()\nrates = pd.to_numeric(data[2], errors='coerce')\nresult = int((rates >= 4.0).sum())"
+  },
+  {
+   "id": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking#2",
+   "answer": "24.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx', sheet_name='COUNTYRANK', header=None)\ndata = df.iloc[10:112].copy()\nrates = pd.to_numeric(data[2], errors='coerce')\nresult = float(rates[rates >= 4.5].sum())"
+  },
+  {
+   "id": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking#3",
+   "answer": "5.35",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx', sheet_name='COUNTYRANK', header=None)\ndata = df.iloc[10:112].copy()\nrates = pd.to_numeric(data[2], errors='coerce')\nresult = float(rates[rates >= 5.0].mean())"
+  },
+  {
+   "id": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking#5",
+   "answer": "[\"Edwards\", \"Rock Island\", \"Alexander\", \"Pulaski\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx', sheet_name='COUNTYRANK', header=None)\ndata = df.iloc[10:112].copy()\ndata[2] = pd.to_numeric(data[2], errors='coerce')\ntop4 = data.sort_values(by=2, ascending=False).head(4)\nresult = top4[0].tolist()"
+  },
+  {
+   "id": "nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking#6",
+   "answer": "Cook",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_county_monthly_unemployment_rate_ranking.xlsx', sheet_name='COUNTYRANK', header=None)\ndata = df.iloc[10:112].copy()\ndata[2] = pd.to_numeric(data[2], errors='coerce')\nsubset = data[data[0].isin(['Cook', 'Du Page'])]\nresult = str(subset.loc[subset[2].idxmax(), 0])"
+  }
+ ]
+}

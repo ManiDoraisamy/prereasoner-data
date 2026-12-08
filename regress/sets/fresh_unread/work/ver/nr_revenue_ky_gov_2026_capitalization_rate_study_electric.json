@@ -1,0 +1,30 @@
+{
+ "id": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric",
+ "answers": [
+  {
+   "id": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric#1",
+   "answer": "178459000000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx', sheet_name='S&D', header=None)\n# Guideline companies are in rows 21 to 35 (0-indexed)\ncompanies_df = df.iloc[21:36]\neast_companies = companies_df[companies_df[2].astype(str).str.contains('East', case=False, na=False)]\nresult = int(east_companies[9].astype(float).sum())"
+  },
+  {
+   "id": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric#2",
+   "answer": "0.03804366077",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx', sheet_name='Dividends ', header=None)\n# Guideline companies are in rows 15 to 29 (0-indexed)\ncompanies_df = df.iloc[15:30]\neast_companies = companies_df[companies_df[2].astype(str).str.contains('East', case=False, na=False)]\nresult = float(east_companies[7].astype(float).mean())"
+  },
+  {
+   "id": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric#3",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx', sheet_name='Beta for CAPM', header=None)\n# Guideline companies are in rows 17 to 31 (0-indexed)\ncompanies_df = df.iloc[17:32]\ncent_companies = companies_df[companies_df[2].astype(str).str.contains('Cent', case=False, na=False)]\nresult = int((cent_companies[7].astype(float) >= 0.8).sum())"
+  },
+  {
+   "id": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric#5",
+   "answer": "[\"Otter Tail Corp\", \"Alliant Energy\", \"Duke Energy\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx', sheet_name='Multiples', header=None)\n# Guideline companies are in rows 15 to 29 (0-indexed), Column 1 is Company, Column 5 is Gross Revenue Multiple\ncompanies_df = df.iloc[15:30][[1, 5]].copy()\ncompanies_df[5] = companies_df[5].astype(float)\ntop_3 = companies_df.sort_values(by=5, ascending=False).iloc[:3]\nresult = top_3[1].tolist()"
+  },
+  {
+   "id": "nr_revenue_ky_gov_2026_capitalization_rate_study_electric#6",
+   "answer": "Duke Energy",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2026_capitalization_rate_study_electric.xlsx', sheet_name='S&D', header=None)\n# Fair market value of Common Stock is in column 3 (D) of the second table (rows 45 to 59, 0-indexed)\nmarket_val_df = df.iloc[45:60]\naep_val = float(market_val_df[market_val_df[0] == 'American Electric Power'][3].values[0])\nduk_val = float(market_val_df[market_val_df[0] == 'Duke Energy'][3].values[0])\nresult = 'Duke Energy' if duk_val > aep_val else 'American Electric Power'"
+  }
+ ]
+}

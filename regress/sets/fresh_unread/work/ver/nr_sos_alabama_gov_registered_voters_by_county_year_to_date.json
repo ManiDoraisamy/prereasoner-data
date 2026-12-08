@@ -1,0 +1,35 @@
+{
+ "id": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date",
+ "answers": [
+  {
+   "id": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='JANUARY', header=None)\ndata = df[df[0].notna() & (~df[0].astype(str).str.upper().isin(['TOTAL']))]\ndata = data[pd.to_numeric(data[1], errors='coerce').notnull()]\nresult = int((pd.to_numeric(data[1]) > 100000).sum())"
+  },
+  {
+   "id": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#2",
+   "answer": "20323",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='NOVEMBER', header=None)\ndata = df[df[0].notna() & (~df[0].astype(str).str.upper().isin(['TOTAL']))]\ndata = data[pd.to_numeric(data[1], errors='coerce').notnull()]\nover_200k = data[pd.to_numeric(data[1]) > 200000]\nresult = int(pd.to_numeric(over_200k[6]).sum())"
+  },
+  {
+   "id": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#3",
+   "answer": "7658.57",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='JANUARY', header=None)\ndata = df[df[0].notna() & (~df[0].astype(str).str.upper().isin(['TOTAL']))]\ndata = data[pd.to_numeric(data[1], errors='coerce').notnull()]\nresult = round(float(pd.to_numeric(data[21]).mean()), 2)"
+  },
+  {
+   "id": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#4",
+   "answer": "5416",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='NOVEMBER', header=None)\ndata = df[df[0].notna() & (~df[0].astype(str).str.upper().isin(['TOTAL']))]\ndata = data[pd.to_numeric(data[1], errors='coerce').notnull()]\nunder_10k = data[pd.to_numeric(data[1]) < 10000]\nresult = int(pd.to_numeric(under_10k[14]).sum())"
+  },
+  {
+   "id": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#5",
+   "answer": "[\"JEFFERSON\", \"MOBILE\", \"MONTGOMERY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='NOVEMBER', header=None)\ndata = df[df[0].notna() & (~df[0].astype(str).str.upper().isin(['TOTAL']))]\ndata = data[pd.to_numeric(data[1], errors='coerce').notnull()].copy()\ndata['active_black'] = pd.to_numeric(data[4])\ntop3 = data.sort_values(by='active_black', ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date#6",
+   "answer": "MADISON",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx', sheet_name='NOVEMBER', header=None)\ndata = df[df[0].notna() & (~df[0].astype(str).str.upper().isin(['TOTAL']))]\ndata = data[pd.to_numeric(data[1], errors='coerce').notnull()]\ntarget = data[data[0].astype(str).str.upper().isin(['BALDWIN', 'MADISON'])]\nresult = target.sort_values(by=21, ascending=False).iloc[0][0]"
+  }
+ ]
+}

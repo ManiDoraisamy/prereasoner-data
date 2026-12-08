@@ -1,0 +1,35 @@
+{
+ "id": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j",
+ "answers": [
+  {
+   "id": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T2', header=None)\n# Row 5 to 16 are the months of 2024 (indices 5 to 16)\n# Column D (index 3) is Total recoverable copper\nmonths_2024 = df.iloc[5:17, [0, 3]].copy()\nmonths_2024.columns = ['month', 'production']\nmonths_2024['production'] = pd.to_numeric(months_2024['production'], errors='coerce')\nresult = int((months_2024['production'] > 88000).sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#2",
+   "answer": "386.171",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T11', header=None)\n# Q1 2024 months: January, February, March (rows 4, 5, 6 in 0-indexed DataFrame)\n# Column B (index 1) is COMEX first position\nq1_prices = df.iloc[4:7, 1].astype(float)\nresult = round(float(q1_prices.mean()), 3)"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#3",
+   "answer": "76490",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T13', header=None)\n# Data rows for countries are rows 5 to 29 (indices 5 to 29)\n# Column A (index 0) is Country, Column I (index 8) is Refined copper for January 2025\ncountries_df = df.iloc[5:30, [0, 8]].copy()\ncountries_df.columns = ['country', 'imports']\ncountries_df['imports'] = pd.to_numeric(countries_df['imports'].astype(str).str.replace(',', '').str.strip(), errors='coerce').fillna(0)\nqualifying = countries_df[countries_df['imports'] > 1000]\nresult = int(qualifying['imports'].sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#4",
+   "answer": "274800",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T7', header=None)\n# Column C (index 2) is Wire-rod mills, Q4 months are October (row 13), November (row 14), December (row 15)\nq4_consumption = df.iloc[13:16, 2].astype(float)\nresult = int(q4_consumption.sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#5",
+   "answer": "[\"Mexico\", \"Canada\", \"Malaysia\"]",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T14', header=None)\n# Data rows for countries: rows 5 to 34 (indices 5 to 34)\n# Column A (0) is Country, Column H (7) is Refined exports for 2024\ncountries_df = df.iloc[5:35, [0, 7]].copy()\ncountries_df.columns = ['country', 'exports']\ndef clean_val(x):\n    s = re.sub(r'[^0-9.]', '', str(x))\n    return float(s) if s else 0.0\ncountries_df['exports'] = countries_df['exports'].apply(clean_val)\ntop3 = countries_df.sort_values(by='exports', ascending=False).head(3)\nresult = top3['country'].tolist()"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#6",
+   "answer": "Chile",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T13', header=None)\n# Column A is country, Column H (7) is Refined 2024\ndef clean_val(x):\n    s = re.sub(r'[^0-9.]', '', str(x))\n    return float(s) if s else 0.0\n\ncanada_row = df[df[0] == 'Canada']\nchile_row = df[df[0] == 'Chile']\n\ncanada_val = clean_val(canada_row.iloc[0, 7])\nchile_val = clean_val(chile_row.iloc[0, 7])\n\nresult = 'Chile' if chile_val > canada_val else 'Canada'"
+  }
+ ]
+}

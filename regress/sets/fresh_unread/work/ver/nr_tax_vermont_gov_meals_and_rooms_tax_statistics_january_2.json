@@ -1,0 +1,25 @@
+{
+ "id": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2",
+ "answers": [
+  {
+   "id": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2#1",
+   "answer": "57669135.12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx', sheet_name='County Data')\nresult = float(df[df['Meals Count'] > 200]['Meals'].sum())"
+  },
+  {
+   "id": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2#4",
+   "answer": "2609429.0257142856",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx', sheet_name='County Data')\nresult = float(df[df['County'] != 'Other']['Rent'].mean())"
+  },
+  {
+   "id": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2#5",
+   "answer": "[\"BURLINGTON\", \"SOUTH BURLINGTON\", \"STOWE\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx', sheet_name='Town Data')\nresult = df.nlargest(3, 'Meals')['Town'].tolist()"
+  },
+  {
+   "id": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2#6",
+   "answer": "BURLINGTON",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx', sheet_name='Town Data')\nsub = df[df['Town'].isin(['BURLINGTON', 'SOUTH BURLINGTON'])]\nresult = str(sub.loc[sub['Rent'].idxmax()]['Town'])"
+  }
+ ]
+}

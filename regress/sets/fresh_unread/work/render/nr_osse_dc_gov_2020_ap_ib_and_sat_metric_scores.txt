@@ -1,0 +1,595 @@
+FILE nr_osse_dc_gov_2020_ap_ib_and_sat_metric_scores.xlsx (Excel workbook) with 5 sheet(s): ["Data Notes", "Data Dictionary", "School Metric Scores", "LEA Metric Scores", "State Metric Scores"]
+
+### Sheet "Data Notes": 10 rows x 3 columns (Excel rows 1..10, columns A..C)
+merged cells: B2:C2, B7:C7, A1:C1, A7:A10, B10:C10, A3:A6, B9:C9, B8:C8
+(whole sheet shown; Excel row numbers)
+r1: A=Office of the State Superintendent of Education
+r2: A=Title | B=2020 AP/IB and SAT Metric Scores
+r3: A=Data Sheets | B=Sheet Name: | C=Description:
+r4: B=School Metric Scores | C=School Metric Scores: Metric scores by school and student group
+r5: B=LEA Metric Scores | C=LEA Metric Scores: Metric scores by LEA and student group
+r6: B=State Metric Scores | C=State Metric Scores: Metric scores by state and student group
+r7: A=Data Notes | B=Metric scores are not reported for n-sizes less than 10.
+r8: B=This file does not include aggregations by framework because all AP/IB and SAT metrics are...
+r9: B=In line with OSSE's suppression policy, secondary suppression is applied to all student gr...
+r10: B=Detailed information about the metrics and calculations for the DC School Report Card and ...
+
+### Sheet "Data Dictionary": 26 rows x 5 columns (Excel rows 1..26, columns A..E)
+merged cells: A21:E21, A1:E1, A13:E13, A27:E27, A3:E3
+(whole sheet shown; Excel row numbers)
+r1: A=Office of the State Superintendent of Education
+r2: A=Sheet | B=Field Name | C=Variable Type | D=Description | E=Allowable Values
+r3: (blank)
+r4: A=School Metric Scores | B=LEA Name | C=varchar | D=Name of the LEA
+r5: A=School Metric Scores | B=LEA Code | C=numeric | D=Unique, OSSE-assigned identifier for Local Education Agencies (LEAs), three to four digits
+r6: A=School Metric Scores | B=School Name | C=varchar | D=Name of the school
+r7: A=School Metric Scores | B=School Code | C=numeric | D=Unique, OSSE-assigned identifier for schools, three to four digits
+r8: A=School Metric Scores | B=Student Group | C=varchar | D=Name of the student group\n\nThe STAR Framework measures performance for 10 different stud... | E=All Students\nAmerican Indian/Alaskan Native\nAsian\nAt-Risk\nAt-Risk Students with Disabi...
+r9: A=School Metric Scores | B=Metric | C=varchar | D=Name of metric | E=AP/IB Participation\nAP/IB Performance\nSAT College and Career Ready Benchmark\nSAT DC Per...
+r10: A=School Metric Scores | B=Metric Score | C=numeric | D=Score earned by the school on a given metric for a given student group
+r11: A=School Metric Scores | B=Metric N | C=numeric | D=Number of students in a given student group that are included in the calculation for a giv...
+r12: A=School Metric Scores | B=School Year | C=numeric | D=The school year of data used in the metric calculations. "School year" means the period fr... | E=2020 = SY2019-20
+r13: (blank)
+r14: A=LEA Metric Scores | B=LEA Name | C=varchar | D=Name of the LEA
+r15: A=LEA Metric Scores | B=LEA Code | C=numeric | D=Unique, OSSE-assigned identifier for Local Education Agencies (LEAs), three to four digits
+r16: A=LEA Metric Scores | B=Student Group | C=varchar | D=Name of the student group\n\nThe STAR Framework measures performance for 10 different stud... | E=All Students\nAmerican Indian/Alaskan Native\nAsian\nAt-Risk\nAt-Risk Students with Disabi...
+r17: A=LEA Metric Scores | B=Metric | C=varchar | D=Name of metric | E=AP/IB Participation\nAP/IB Performance\nSAT College and Career Ready Benchmark\nSAT DC Per...
+r18: A=LEA Metric Scores | B=Metric Score | C=numeric | D=Score earned by the LEA on a given metric for a given school framework and student group
+r19: A=LEA Metric Scores | B=Metric N | C=numeric | D=Number of students in a given student group that are included in the calculation for a giv...
+r20: A=LEA Metric Scores | B=School Year | C=numeric | D=The school year of data used in the metric calculations. "School year" means the period fr... | E=2020 = SY2019-20
+r21: (blank)
+r22: A=State Metric Scores | B=Student Group | C=varchar | D=Name of the student or school group\n\nThe STAR Framework measures performance for 10 diff... | E=All Report Card Students\nAll Schools\nAmerican Indian/Alaskan Native\nAsian\nAt-Risk\nBla...
+r23: A=State Metric Scores | B=Metric | C=varchar | D=Name of metric | E=AP/IB Participation\nAP/IB Performance\nSAT College and Career Ready Benchmark\nSAT DC Per...
+r24: A=State Metric Scores | B=Metric Score | C=numeric | D=Score on a given metric for a given student group across all schools
+r25: A=State Metric Scores | B=Metric Score | C=numeric | D=Score earned by the LEA on a given metric for a given school framework and student group
+r26: A=State Metric Scores | B=School Year | C=numeric | D=The school year of data used in the metric calculations. "School year" means the period fr... | E=2020 = SY2019-20
+
+### Sheet "School Metric Scores": 12091 rows x 9 columns (Excel rows 1..12091, columns A..I)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=LEA Name | B=LEA Code | C=School Name | D=School Code | E=Student Group | F=Metric | G=Metric Score | H=Metric N | I=School Year
+r2: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=All Report Card Students | F=AP/IB Participation | G=23.4 | H=47 | I=2020
+r3: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=American Indian/Alaskan Native | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r4: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=American Indian/Alaskan Native - Female | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r5: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=American Indian/Alaskan Native - Male | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r6: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=Asian | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r7: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=Asian - Female | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r8: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=Asian - Male | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r9: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk | F=AP/IB Participation | G=20.58 | H=34 | I=2020
+r10: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk American Indian/Alaskan Native | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r11: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk Asian | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r12: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk Black/African-American | F=AP/IB Participation | G=21.21 | H=33 | I=2020
+r13: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk English Learners | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r14: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk Female | F=AP/IB Participation | G=27.77 | H=DS | I=2020
+r15: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk Hispanic/Latino of any race | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r16: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk Male | F=AP/IB Participation | G=12.5 | H=DS | I=2020
+r17: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk Native Hawaiian/Other Pacific Islander | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r18: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk Students with Disabilities | F=AP/IB Participation | G=<=10% | H=DS | I=2020
+r19: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk Students without Disabilities | F=AP/IB Participation | G=38.88 | H=DS | I=2020
+r20: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk Two or more races | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r21: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=At-Risk White | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r22: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=Black/African-American | F=AP/IB Participation | G=25 | H=44 | I=2020
+r23: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=Black/African-American - Female | F=AP/IB Participation | G=40 | H=20 | I=2020
+r24: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=Black/African-American - Male | F=AP/IB Participation | G=12.5 | H=24 | I=2020
+r25: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=CFSA | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r26: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=EL American Indian/Alaskan Native | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r27: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=EL Asian | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r28: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=EL Black/African-American | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r29: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=EL Hispanic/Latino of any race | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r30: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=EL Native Hawaiian/Other Pacific Islander | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r31: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=EL Two or more races | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r32: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=EL White | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r33: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=English Learners | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r34: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=English Learners Female | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r35: A=District of Columbia Public Schools | B=001 | C=Anacostia High School | D=450 | E=English Learners Male | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+... sampled rows:
+r2337: A=District of Columbia Public Schools | B=001 | C=Duke Ellington School of the Arts | D=471 | E=At-Risk Black/African-American | F=AP/IB Performance | G=17.39 | H=23 | I=2020
+r2888: A=District of Columbia Public Schools | B=001 | C=Dunbar High School | D=467 | E=American Indian/Alaskan Native - Male | F=SAT DC Percentile | G=n<10 | H=n<10 | I=2020
+r2896: A=District of Columbia Public Schools | B=001 | C=Dunbar High School | D=467 | E=At-Risk English Learners | F=SAT DC Percentile | G=n<10 | H=n<10 | I=2020
+r2985: A=District of Columbia Public Schools | B=001 | C=Eastern High School | D=457 | E=At-Risk | F=AP/IB Participation | G=56.96 | H=79 | I=2020
+r3686: A=District of Columbia Public Schools | B=001 | C=H.D. Woodson High School | D=464 | E=Not EL - Male | F=SAT DC Percentile | G=33.33 | H=DS | I=2020
+r3782: A=District of Columbia Public Schools | B=001 | C=McKinley Technology High School | D=458 | E=Not EL Black/African-American | F=AP/IB Participation | G=>95% | H=DS | I=2020
+r4937: A=District of Columbia Public Schools | B=001 | C=Roosevelt High School | D=459 | E=Asian - Male | F=AP/IB Performance | G=n<10 | H=n<10 | I=2020
+r5264: A=District of Columbia Public Schools | B=001 | C=School Without Walls High School | D=466 | E=Not At-Risk Two or more races | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r5396: A=District of Columbia Public Schools | B=001 | C=School Without Walls High School | D=466 | E=All Report Card Students | F=SAT College and Career Ready Benchmark | G=87.75 | H=147 | I=2020
+r5408: A=District of Columbia Public Schools | B=001 | C=School Without Walls High School | D=466 | E=At-Risk Female | F=SAT College and Career Ready Benchmark | G=n<10 | H=n<10 | I=2020
+r5801: A=District of Columbia Public Schools | B=001 | C=Woodrow Wilson High School | D=463 | E=English Learners Male | F=SAT College and Career Ready Benchmark | G=21.87 | H=32 | I=2020
+r6149: A=Capital City PCS | B=108 | C=Capital City PCS - High School | D=1207 | E=At-Risk Asian | F=SAT College and Career Ready Benchmark | G=n<10 | H=n<10 | I=2020
+r6601: A=Cesar Chavez PCS for Public Policy | B=109 | C=Cesar Chavez PCS for Public Policy - Parkside High School | D=109 | E=Two or more races - Male | F=SAT College and Career Ready Benchmark | G=n<10 | H=n<10 | I=2020
+r6631: A=Cesar Chavez PCS for Public Policy | B=109 | C=Cesar Chavez PCS for Public Policy - Parkside High School | D=109 | E=EL Black/African-American | F=SAT DC Percentile | G=n<10 | H=n<10 | I=2020
+r7372: A=Friendship PCS | B=120 | C=Friendship PCS - Collegiate Academy | D=186 | E=CFSA | F=SAT DC Percentile | G=n<10 | H=n<10 | I=2020
+r7756: A=Friendship PCS | B=120 | C=Friendship PCS - Technology Preparatory High School | D=1164 | E=Female | F=SAT DC Percentile | G=63.33 | H=30 | I=2020
+r8745: A=Paul PCS | B=138 | C=Paul PCS - International High School | D=222 | E=American Indian/Alaskan Native | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r8772: A=Paul PCS | B=138 | C=Paul PCS - International High School | D=222 | E=EL Native Hawaiian/Other Pacific Islander | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r8971: A=Paul PCS | B=138 | C=Paul PCS - International High School | D=222 | E=Military Family | F=SAT College and Career Ready Benchmark | G=n<10 | H=n<10 | I=2020
+r9205: A=SEED PCS of Washington, DC | B=142 | C=SEED PCS of Washington DC | D=174 | E=Two or more races - Male | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r9314: A=SEED PCS of Washington, DC | B=142 | C=SEED PCS of Washington DC | D=174 | E=At-Risk Female | F=SAT College and Career Ready Benchmark | G=<=10% | H=DS | I=2020
+r9758: A=Thurgood Marshall Academy PCS | B=146 | C=Thurgood Marshall Academy PCS | D=191 | E=Students with Disabilities | F=SAT College and Career Ready Benchmark | G=<=10% | H=DS | I=2020
+r10597: A=National Collegiate Preparatory PCHS | B=163 | C=National Collegiate Preparatory PCHS | D=1120 | E=Students without Disabilities | F=SAT DC Percentile | G=26.31 | H=DS | I=2020
+r10869: A=Richard Wright PCS for Journalism and Media Arts | B=167 | C=Richard Wright PCS for Journalism and Media Arts | D=3067 | E=SWD Hispanic/Latino of any race | F=SAT College and Career Ready Benchmark | G=n<10 | H=n<10 | I=2020
+r11504: A=District of Columbia International School | B=181 | C=District of Columbia International School | D=248 | E=Not EL Two or more races | F=AP/IB Performance | G=n<10 | H=n<10 | I=2020
+r11796: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=SWD Asian | F=AP/IB Participation | G=n<10 | H=n<10 | I=2020
+r11901: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=Two or more races - Female | F=AP/IB Performance | G=n<10 | H=n<10 | I=2020
+r11953: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=Not At-Risk - Male | F=SAT College and Career Ready Benchmark | G=22.22 | H=18 | I=2020
+r11975: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=Not SWD Asian | F=SAT College and Career Ready Benchmark | G=n<10 | H=n<10 | I=2020
+r11995: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=Two or more races - Male | F=SAT College and Career Ready Benchmark | G=n<10 | H=n<10 | I=2020
+... last rows:
+r12084: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=Students with Disabilities Not At-Risk | F=SAT DC Percentile | G=n<10 | H=n<10 | I=2020
+r12085: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=Students without Disabilities | F=SAT DC Percentile | G=62.5 | H=DS | I=2020
+r12086: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=Two or more races | F=SAT DC Percentile | G=n<10 | H=n<10 | I=2020
+r12087: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=Two or more races - Female | F=SAT DC Percentile | G=n<10 | H=n<10 | I=2020
+r12088: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=Two or more races - Male | F=SAT DC Percentile | G=n<10 | H=n<10 | I=2020
+r12089: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=White | F=SAT DC Percentile | G=n<10 | H=n<10 | I=2020
+r12090: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=White - Female | F=SAT DC Percentile | G=n<10 | H=n<10 | I=2020
+r12091: A=Washington Leadership Academy PCS | B=194 | C=Washington Leadership Academy PCS | D=283 | E=White - Male | F=SAT DC Percentile | G=n<10 | H=n<10 | I=2020
+... column profiles (data rows below Excel row 1):
+  A [LEA Name]: {"non_empty": 12090, "distinct": 16, "value_counts": {"District of Columbia Public Schools": 5952, "Friendship PCS": 744, "KIPP DC PCS": 651, "Basis DC PCS": 372, "Capital City PCS": 372, "Cesar Chavez PCS for Public Policy": 372, "District of Columbia International School": 372, "E.L. Haynes PCS": 372, "National Collegiate Preparatory PCHS": 372, "Paul PCS": 372, "Richard Wright PCS for Journalism and Media Arts": 372, "SEED PCS of Washington, DC": 372, "Thurgood Marshall Academy PCS": 372, "Washington Latin PCS": 372, "Washington Leadership Academy PCS": 372, "IDEA PCS": 279}}
+  B [LEA Code]: {"non_empty": 12090, "distinct": 16, "value_counts": {"001": 5952, "120": 744, "129": 651, "108": 372, "109": 372, "116": 372, "138": 372, "142": 372, "146": 372, "151": 372, "163": 372, "167": 372, "168": 372, "181": 372, "194": 372, "126": 279}}
+  C [School Name]: {"non_empty": 12090, "distinct": 33, "top_values": {"Anacostia High School": 372, "BASIS DC PCS": 372, "Ballou High School": 372, "Benjamin Banneker High School": 372, "Capital City PCS - High School": 372, "Cardozo Education Campus": 372}}
+  D [School Code]: {"non_empty": 12090, "distinct": 33, "top_values": {"109": 372, "1118": 372, "1120": 372, "1123": 372, "1138": 372, "1164": 372}}
+  E [Student Group]: {"non_empty": 12090, "distinct": 93, "top_values": {"All Report Card Students": 130, "American Indian/Alaskan Native": 130, "American Indian/Alaskan Native - Female": 130, "American Indian/Alaskan Native - Male": 130, "Asian": 130, "Asian - Female": 130}}
+  F [Metric]: {"non_empty": 12090, "distinct": 4, "value_counts": {"SAT College and Career Ready Benchmark": 3069, "SAT DC Percentile": 3069, "AP/IB Participation": 2976, "AP/IB Performance": 2976}}
+  G [Metric Score]: {"non_empty": 12090, "distinct": 1030, "top_values": {"n<10": 8355, "<5%": 357, "<=10%": 285, ">95%": 194, ">=90%": 130, "50": 51}}
+  H [Metric N]: {"non_empty": 12090, "distinct": 191, "top_values": {"n<10": 8355, "DS": 2342, "18": 43, "24": 35, "23": 31, "29": 30}}
+  I [School Year]: {"non_empty": 12090, "distinct": 1, "value_counts": {"2020": 12090}}
+
+### Sheet "LEA Metric Scores": 6418 rows x 7 columns (Excel rows 1..6418, columns A..G)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=LEA Name | B=LEA Code | C=Student Group | D=Metric | E=Metric Score | F=Metric N | G=School Year
+r2: A=District of Columbia Public Schools | B=001 | C=All Report Card Students | D=AP/IB Participation | E=68.59 | F=1971 | G=2020
+r3: A=District of Columbia Public Schools | B=001 | C=American Indian/Alaskan Native | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r4: A=District of Columbia Public Schools | B=001 | C=American Indian/Alaskan Native - Female | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r5: A=District of Columbia Public Schools | B=001 | C=American Indian/Alaskan Native - Male | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r6: A=District of Columbia Public Schools | B=001 | C=Asian | D=AP/IB Participation | E=93.75 | F=48 | G=2020
+r7: A=District of Columbia Public Schools | B=001 | C=Asian - Female | D=AP/IB Participation | E=>95% | F=DS | G=2020
+r8: A=District of Columbia Public Schools | B=001 | C=Asian - Male | D=AP/IB Participation | E=91.66 | F=DS | G=2020
+r9: A=District of Columbia Public Schools | B=001 | C=At-Risk | D=AP/IB Participation | E=51.88 | F=771 | G=2020
+r10: A=District of Columbia Public Schools | B=001 | C=At-Risk American Indian/Alaskan Native | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r11: A=District of Columbia Public Schools | B=001 | C=At-Risk Asian | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r12: A=District of Columbia Public Schools | B=001 | C=At-Risk Black/African-American | D=AP/IB Participation | E=49.46 | F=556 | G=2020
+r13: A=District of Columbia Public Schools | B=001 | C=At-Risk English Learners | D=AP/IB Participation | E=45.39 | F=163 | G=2020
+r14: A=District of Columbia Public Schools | B=001 | C=At-Risk Female | D=AP/IB Participation | E=59.63 | F=384 | G=2020
+r15: A=District of Columbia Public Schools | B=001 | C=At-Risk Hispanic/Latino of any race | D=AP/IB Participation | E=53.55 | F=183 | G=2020
+r16: A=District of Columbia Public Schools | B=001 | C=At-Risk Male | D=AP/IB Participation | E=44.18 | F=387 | G=2020
+r17: A=District of Columbia Public Schools | B=001 | C=At-Risk Native Hawaiian/Other Pacific Islander | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r18: A=District of Columbia Public Schools | B=001 | C=At-Risk Students with Disabilities | D=AP/IB Participation | E=18.95 | F=153 | G=2020
+r19: A=District of Columbia Public Schools | B=001 | C=At-Risk Students without Disabilities | D=AP/IB Participation | E=60.03 | F=618 | G=2020
+r20: A=District of Columbia Public Schools | B=001 | C=At-Risk Two or more races | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r21: A=District of Columbia Public Schools | B=001 | C=At-Risk White | D=AP/IB Participation | E=76.47 | F=17 | G=2020
+r22: A=District of Columbia Public Schools | B=001 | C=Black/African-American | D=AP/IB Participation | E=60.9 | F=1192 | G=2020
+r23: A=District of Columbia Public Schools | B=001 | C=Black/African-American - Female | D=AP/IB Participation | E=72.43 | F=624 | G=2020
+r24: A=District of Columbia Public Schools | B=001 | C=Black/African-American - Male | D=AP/IB Participation | E=48.23 | F=568 | G=2020
+r25: A=District of Columbia Public Schools | B=001 | C=CFSA | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r26: A=District of Columbia Public Schools | B=001 | C=EL American Indian/Alaskan Native | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r27: A=District of Columbia Public Schools | B=001 | C=EL Asian | D=AP/IB Participation | E=78.57 | F=DS | G=2020
+r28: A=District of Columbia Public Schools | B=001 | C=EL Black/African-American | D=AP/IB Participation | E=62.79 | F=DS | G=2020
+r29: A=District of Columbia Public Schools | B=001 | C=EL Hispanic/Latino of any race | D=AP/IB Participation | E=52.07 | F=DS | G=2020
+r30: A=District of Columbia Public Schools | B=001 | C=EL Native Hawaiian/Other Pacific Islander | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r31: A=District of Columbia Public Schools | B=001 | C=EL Two or more races | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r32: A=District of Columbia Public Schools | B=001 | C=EL White | D=AP/IB Participation | E=69.23 | F=DS | G=2020
+r33: A=District of Columbia Public Schools | B=001 | C=English Learners | D=AP/IB Participation | E=55.86 | F=290 | G=2020
+r34: A=District of Columbia Public Schools | B=001 | C=English Learners Female | D=AP/IB Participation | E=65.32 | F=124 | G=2020
+r35: A=District of Columbia Public Schools | B=001 | C=English Learners Male | D=AP/IB Participation | E=48.79 | F=166 | G=2020
+... sampled rows:
+r1186: A=E.L. Haynes PCS | B=116 | C=Not SWD American Indian/Alaskan Native | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r1462: A=E.L. Haynes PCS | B=116 | C=Not English Learners | D=SAT DC Percentile | E=64.06 | F=64 | G=2020
+r1466: A=E.L. Haynes PCS | B=116 | C=Not SWD Asian | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r1510: A=Friendship PCS | B=120 | C=Black/African-American | D=AP/IB Participation | E=45.18 | F=166 | G=2020
+r1861: A=Friendship PCS | B=120 | C=White - Male | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r1909: A=IDEA PCS | B=126 | C=Not At-Risk - Male | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r2486: A=KIPP DC PCS | B=129 | C=Not SWD - Female | D=SAT DC Percentile | E=14.28 | F=DS | G=2020
+r2650: A=Maya Angelou PCS | B=133 | C=Native Hawaiian/Other Pacific Islander - Male | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r2716: A=Paul PCS | B=138 | C=At-Risk Students without Disabilities | D=AP/IB Participation | E=55.55 | F=DS | G=2020
+r2722: A=Paul PCS | B=138 | C=CFSA | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r2918: A=Paul PCS | B=138 | C=English Learners Male | D=SAT College and Career Ready Benchmark | E=15.38 | F=DS | G=2020
+r3092: A=SEED PCS of Washington, DC | B=142 | C=Black/African-American - Female | D=AP/IB Participation | E=61.11 | F=18 | G=2020
+r3318: A=SEED PCS of Washington, DC | B=142 | C=Not EL Hispanic/Latino of any race | D=SAT College and Career Ready Benchmark | E=n<10 | F=n<10 | G=2020
+r3333: A=SEED PCS of Washington, DC | B=142 | C=SWD Asian | D=SAT College and Career Ready Benchmark | E=n<10 | F=n<10 | G=2020
+r3704: A=Thurgood Marshall Academy PCS | B=146 | C=SWD American Indian/Alaskan Native | D=SAT College and Career Ready Benchmark | E=n<10 | F=n<10 | G=2020
+r3896: A=Washington Latin PCS | B=151 | C=SWD Native Hawaiian/Other Pacific Islander | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r4390: A=National Collegiate Preparatory PCHS | B=163 | C=At-Risk Students without Disabilities | D=SAT College and Career Ready Benchmark | E=<5% | F=DS | G=2020
+r4404: A=National Collegiate Preparatory PCHS | B=163 | C=English Learners | D=SAT College and Career Ready Benchmark | E=n<10 | F=n<10 | G=2020
+r4503: A=National Collegiate Preparatory PCHS | B=163 | C=Hispanic/Latino of any race - Female | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r4620: A=Richard Wright PCS for Journalism and Media Arts | B=167 | C=Not EL Hispanic/Latino of any race | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r4675: A=Richard Wright PCS for Journalism and Media Arts | B=167 | C=CFSA | D=AP/IB Performance | E=n<10 | F=n<10 | G=2020
+r4897: A=Richard Wright PCS for Journalism and Media Arts | B=167 | C=Not EL Asian | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r5316: A=District of Columbia International School | B=181 | C=At-Risk Hispanic/Latino of any race | D=AP/IB Participation | E=n<10 | F=n<10 | G=2020
+r5452: A=District of Columbia International School | B=181 | C=Not EL - Female | D=AP/IB Performance | E=n<10 | F=n<10 | G=2020
+r5770: A=Kingsman Academy PCS | B=186 | C=American Indian/Alaskan Native - Female | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r5916: A=Goodwill Excel Center PCS | B=190 | C=Not At-Risk White | D=SAT College and Career Ready Benchmark | E=n<10 | F=n<10 | G=2020
+r5968: A=Goodwill Excel Center PCS | B=190 | C=At-Risk Male | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r5994: A=Goodwill Excel Center PCS | B=190 | C=Male | D=SAT DC Percentile | E=<=10% | F=DS | G=2020
+r6005: A=Goodwill Excel Center PCS | B=190 | C=Not At-Risk Hispanic/Latino of any race | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r6015: A=Goodwill Excel Center PCS | B=190 | C=Not EL Hispanic/Latino of any race | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+... last rows:
+r6411: A=Washington Leadership Academy PCS | B=194 | C=Students with Disabilities Not At-Risk | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r6412: A=Washington Leadership Academy PCS | B=194 | C=Students without Disabilities | D=SAT DC Percentile | E=62.5 | F=DS | G=2020
+r6413: A=Washington Leadership Academy PCS | B=194 | C=Two or more races | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r6414: A=Washington Leadership Academy PCS | B=194 | C=Two or more races - Female | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r6415: A=Washington Leadership Academy PCS | B=194 | C=Two or more races - Male | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r6416: A=Washington Leadership Academy PCS | B=194 | C=White | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r6417: A=Washington Leadership Academy PCS | B=194 | C=White - Female | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+r6418: A=Washington Leadership Academy PCS | B=194 | C=White - Male | D=SAT DC Percentile | E=n<10 | F=n<10 | G=2020
+... column profiles (data rows below Excel row 1):
+  A [LEA Name]: {"non_empty": 6417, "distinct": 19, "value_counts": {"Basis DC PCS": 372, "Capital City PCS": 372, "Cesar Chavez PCS for Public Policy": 372, "District of Columbia International School": 372, "District of Columbia Public Schools": 372, "E.L. Haynes PCS": 372, "Friendship PCS": 372, "KIPP DC PCS": 372, "National Collegiate Preparatory PCHS": 372, "Paul PCS": 372, "Richard Wright PCS for Journalism and Media Arts": 372, "SEED PCS of Washington, DC": 372, "Thurgood Marshall Academy PCS": 372, "Washington Latin PCS": 372, "Washington Leadership Academy PCS": 372, "IDEA PCS": 279, "Goodwill Excel Center PCS": 186, "Kingsman Academy PCS": 186, "Maya Angelou PCS": 186}}
+  B [LEA Code]: {"non_empty": 6417, "distinct": 19, "value_counts": {"001": 372, "108": 372, "109": 372, "116": 372, "120": 372, "129": 372, "138": 372, "142": 372, "146": 372, "151": 372, "163": 372, "167": 372, "168": 372, "181": 372, "194": 372, "126": 279, "133": 186, "186": 186, "190": 186}}
+  C [Student Group]: {"non_empty": 6417, "distinct": 93, "top_values": {"All Report Card Students": 69, "American Indian/Alaskan Native": 69, "American Indian/Alaskan Native - Female": 69, "American Indian/Alaskan Native - Male": 69, "Asian": 69, "Asian - Female": 69}}
+  D [Metric]: {"non_empty": 6417, "distinct": 4, "value_counts": {"SAT College and Career Ready Benchmark": 1767, "SAT DC Percentile": 1767, "AP/IB Participation": 1488, "AP/IB Performance": 1395}}
+  E [Metric Score]: {"non_empty": 6417, "distinct": 726, "top_values": {"n<10": 4443, "<=10%": 181, "<5%": 156, ">95%": 72, ">=90%": 53, "50": 34}}
+  F [Metric N]: {"non_empty": 6417, "distinct": 235, "top_values": {"n<10": 4443, "DS": 1130, "24": 25, "18": 23, "12": 22, "19": 19}}
+  G [School Year]: {"non_empty": 6417, "distinct": 1, "value_counts": {"2020": 6417}}
+
+### Sheet "State Metric Scores": 373 rows x 5 columns (Excel rows 1..373, columns A..E)
+(whole sheet shown; Excel row numbers)
+r1: A=Student Group | B=Metric | C=Metric Score | D=Metric N | E=School Year
+r2: A=All Report Card Students | B=AP/IB Participation | C=62.85 | D=3088 | E=2020
+r3: A=American Indian/Alaskan Native | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r4: A=American Indian/Alaskan Native - Female | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r5: A=American Indian/Alaskan Native - Male | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r6: A=Asian | B=AP/IB Participation | C=93.33 | D=60 | E=2020
+r7: A=Asian - Female | B=AP/IB Participation | C=>95% | D=DS | E=2020
+r8: A=Asian - Male | B=AP/IB Participation | C=90 | D=DS | E=2020
+r9: A=At-Risk | B=AP/IB Participation | C=46.11 | D=1301 | E=2020
+r10: A=At-Risk American Indian/Alaskan Native | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r11: A=At-Risk Asian | B=AP/IB Participation | C=84.61 | D=DS | E=2020
+r12: A=At-Risk Black/African-American | B=AP/IB Participation | C=42.46 | D=DS | E=2020
+r13: A=At-Risk English Learners | B=AP/IB Participation | C=48 | D=200 | E=2020
+r14: A=At-Risk Female | B=AP/IB Participation | C=51.35 | D=666 | E=2020
+r15: A=At-Risk Hispanic/Latino of any race | B=AP/IB Participation | C=55.06 | D=DS | E=2020
+r16: A=At-Risk Male | B=AP/IB Participation | C=40.62 | D=635 | E=2020
+r17: A=At-Risk Native Hawaiian/Other Pacific Islander | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r18: A=At-Risk Students with Disabilities | B=AP/IB Participation | C=14.43 | D=291 | E=2020
+r19: A=At-Risk Students without Disabilities | B=AP/IB Participation | C=55.24 | D=1010 | E=2020
+r20: A=At-Risk Two or more races | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r21: A=At-Risk White | B=AP/IB Participation | C=78.94 | D=DS | E=2020
+r22: A=Black/African-American | B=AP/IB Participation | C=54.16 | D=2051 | E=2020
+r23: A=Black/African-American - Female | B=AP/IB Participation | C=63.21 | D=1090 | E=2020
+r24: A=Black/African-American - Male | B=AP/IB Participation | C=43.91 | D=961 | E=2020
+r25: A=CFSA | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r26: A=EL American Indian/Alaskan Native | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r27: A=EL Asian | B=AP/IB Participation | C=73.33 | D=DS | E=2020
+r28: A=EL Black/African-American | B=AP/IB Participation | C=65.45 | D=DS | E=2020
+r29: A=EL Hispanic/Latino of any race | B=AP/IB Participation | C=52.83 | D=DS | E=2020
+r30: A=EL Native Hawaiian/Other Pacific Islander | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r31: A=EL Two or more races | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r32: A=EL White | B=AP/IB Participation | C=71.42 | D=DS | E=2020
+r33: A=English Learners | B=AP/IB Participation | C=56.77 | D=354 | E=2020
+r34: A=English Learners Female | B=AP/IB Participation | C=64.1 | D=156 | E=2020
+r35: A=English Learners Male | B=AP/IB Participation | C=51.01 | D=198 | E=2020
+r36: A=English Learners SWD | B=AP/IB Participation | C=16.32 | D=49 | E=2020
+r37: A=Female | B=AP/IB Participation | C=69.88 | D=1607 | E=2020
+r38: A=Hispanic/Latino of any race | B=AP/IB Participation | C=70.63 | D=613 | E=2020
+r39: A=Hispanic/Latino of any race - Female | B=AP/IB Participation | C=76.45 | D=310 | E=2020
+r40: A=Hispanic/Latino of any race - Male | B=AP/IB Participation | C=64.68 | D=303 | E=2020
+r41: A=Homeless | B=AP/IB Participation | C=41.5 | D=106 | E=2020
+r42: A=Male | B=AP/IB Participation | C=55.23 | D=1481 | E=2020
+r43: A=Military Family | B=AP/IB Participation | C=60 | D=10 | E=2020
+r44: A=Native Hawaiian/Other Pacific Islander | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r45: A=Native Hawaiian/Other Pacific Islander - Female | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r46: A=Native Hawaiian/Other Pacific Islander - Male | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r47: A=Not At-Risk | B=AP/IB Participation | C=75.04 | D=1787 | E=2020
+r48: A=Not At-Risk - Female | B=AP/IB Participation | C=82.99 | D=941 | E=2020
+r49: A=Not At-Risk - Male | B=AP/IB Participation | C=66.19 | D=846 | E=2020
+r50: A=Not At-Risk American Indian/Alaskan Native | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r51: A=Not At-Risk Asian | B=AP/IB Participation | C=>95% | D=DS | E=2020
+r52: A=Not At-Risk Black/African-American | B=AP/IB Participation | C=65.63 | D=DS | E=2020
+r53: A=Not At-Risk Hispanic/Latino of any race | B=AP/IB Participation | C=81.14 | D=DS | E=2020
+r54: A=Not At-Risk Native Hawaiian/Other Pacific Islander | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r55: A=Not At-Risk Students without Disabilities | B=AP/IB Participation | C=81.2 | D=1607 | E=2020
+r56: A=Not At-Risk Two or more races | B=AP/IB Participation | C=83.67 | D=DS | E=2020
+r57: A=Not At-Risk White | B=AP/IB Participation | C=96.46 | D=DS | E=2020
+r58: A=Not EL - Female | B=AP/IB Participation | C=70.5 | D=1451 | E=2020
+r59: A=Not EL - Male | B=AP/IB Participation | C=55.88 | D=1283 | E=2020
+r60: A=Not EL American Indian/Alaskan Native | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r61: A=Not EL Asian | B=AP/IB Participation | C=>95% | D=DS | E=2020
+r62: A=Not EL Black/African-American | B=AP/IB Participation | C=53.85 | D=DS | E=2020
+r63: A=Not EL Hispanic/Latino of any race | B=AP/IB Participation | C=84.19 | D=DS | E=2020
+r64: A=Not EL Native Hawaiian/Other Pacific Islander | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r65: A=Not EL Two or more races | B=AP/IB Participation | C=84 | D=DS | E=2020
+r66: A=Not EL White | B=AP/IB Participation | C=96.52 | D=DS | E=2020
+r67: A=Not English Learners | B=AP/IB Participation | C=63.64 | D=2734 | E=2020
+r68: A=Not SWD - Female | B=AP/IB Participation | C=75.96 | D=1444 | E=2020
+r69: A=Not SWD - Male | B=AP/IB Participation | C=65.3 | D=1173 | E=2020
+r70: A=Not SWD American Indian/Alaskan Native | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r71: A=Not SWD Asian | B=AP/IB Participation | C=>95% | D=DS | E=2020
+r72: A=Not SWD Black/African-American | B=AP/IB Participation | C=63.69 | D=DS | E=2020
+r73: A=Not SWD Hispanic/Latino of any race | B=AP/IB Participation | C=75.36 | D=DS | E=2020
+r74: A=Not SWD Native Hawaiian/Other Pacific Islander | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r75: A=Not SWD Two or more races | B=AP/IB Participation | C=88 | D=DS | E=2020
+r76: A=Not SWD White | B=AP/IB Participation | C=97.56 | D=DS | E=2020
+r77: A=SWD American Indian/Alaskan Native | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r78: A=SWD Asian | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r79: A=SWD Black/African-American | B=AP/IB Participation | C=13.58 | D=DS | E=2020
+r80: A=SWD Female | B=AP/IB Participation | C=15.95 | D=163 | E=2020
+r81: A=SWD Hispanic/Latino of any race | B=AP/IB Participation | C=27.86 | D=DS | E=2020
+r82: A=SWD Male | B=AP/IB Participation | C=16.88 | D=308 | E=2020
+r83: A=SWD Native Hawaiian/Other Pacific Islander | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r84: A=SWD Two or more races | B=AP/IB Participation | C=n<10 | D=n<10 | E=2020
+r85: A=SWD White | B=AP/IB Participation | C=50 | D=DS | E=2020
+r86: A=Students with Disabilities | B=AP/IB Participation | C=16.56 | D=471 | E=2020
+r87: A=Students with Disabilities Not At-Risk | B=AP/IB Participation | C=20 | D=180 | E=2020
+r88: A=Students without Disabilities | B=AP/IB Participation | C=71.18 | D=2617 | E=2020
+r89: A=Two or more races | B=AP/IB Participation | C=84.61 | D=52 | E=2020
+r90: A=Two or more races - Female | B=AP/IB Participation | C=81.48 | D=27 | E=2020
+r91: A=Two or more races - Male | B=AP/IB Participation | C=88 | D=25 | E=2020
+r92: A=White | B=AP/IB Participation | C=95.36 | D=302 | E=2020
+r93: A=White - Female | B=AP/IB Participation | C=97.22 | D=144 | E=2020
+r94: A=White - Male | B=AP/IB Participation | C=93.67 | D=158 | E=2020
+r95: A=All Report Card Students | B=AP/IB Performance | C=52.91 | D=3606 | E=2020
+r96: A=American Indian/Alaskan Native | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r97: A=American Indian/Alaskan Native - Female | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r98: A=American Indian/Alaskan Native - Male | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r99: A=Asian | B=AP/IB Performance | C=76.69 | D=133 | E=2020
+r100: A=Asian - Female | B=AP/IB Performance | C=81.53 | D=65 | E=2020
+r101: A=Asian - Male | B=AP/IB Performance | C=72.05 | D=68 | E=2020
+r102: A=At-Risk | B=AP/IB Performance | C=36.89 | D=984 | E=2020
+r103: A=At-Risk American Indian/Alaskan Native | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r104: A=At-Risk Asian | B=AP/IB Performance | C=76.47 | D=17 | E=2020
+r105: A=At-Risk Black/African-American | B=AP/IB Performance | C=26.27 | D=666 | E=2020
+r106: A=At-Risk English Learners | B=AP/IB Performance | C=50.35 | D=139 | E=2020
+r107: A=At-Risk Female | B=AP/IB Performance | C=35.83 | D=614 | E=2020
+r108: A=At-Risk Hispanic/Latino of any race | B=AP/IB Performance | C=51.75 | D=228 | E=2020
+r109: A=At-Risk Male | B=AP/IB Performance | C=38.64 | D=370 | E=2020
+r110: A=At-Risk Native Hawaiian/Other Pacific Islander | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r111: A=At-Risk Students with Disabilities | B=AP/IB Performance | C=34.84 | D=66 | E=2020
+r112: A=At-Risk Students without Disabilities | B=AP/IB Performance | C=37.03 | D=918 | E=2020
+r113: A=At-Risk Two or more races | B=AP/IB Performance | C=54.54 | D=11 | E=2020
+r114: A=At-Risk White | B=AP/IB Performance | C=91.07 | D=56 | E=2020
+r115: A=Black/African-American | B=AP/IB Performance | C=33.46 | D=1832 | E=2020
+r116: A=Black/African-American - Female | B=AP/IB Performance | C=34.87 | D=1170 | E=2020
+r117: A=Black/African-American - Male | B=AP/IB Performance | C=30.96 | D=662 | E=2020
+r118: A=CFSA | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r119: A=EL American Indian/Alaskan Native | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r120: A=EL Asian | B=AP/IB Performance | C=52.63 | D=19 | E=2020
+r121: A=EL Black/African-American | B=AP/IB Performance | C=28.81 | D=59 | E=2020
+r122: A=EL Hispanic/Latino of any race | B=AP/IB Performance | C=52.09 | D=215 | E=2020
+r123: A=EL Native Hawaiian/Other Pacific Islander | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r124: A=EL Two or more races | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r125: A=EL White | B=AP/IB Performance | C=61.11 | D=18 | E=2020
+r126: A=English Learners | B=AP/IB Performance | C=48.57 | D=315 | E=2020
+r127: A=English Learners Female | B=AP/IB Performance | C=48.31 | D=178 | E=2020
+r128: A=English Learners Male | B=AP/IB Performance | C=48.9 | D=137 | E=2020
+r129: A=English Learners SWD | B=AP/IB Performance | C=29.41 | D=17 | E=2020
+r130: A=Female | B=AP/IB Performance | C=51.87 | D=2134 | E=2020
+r131: A=Hispanic/Latino of any race | B=AP/IB Performance | C=53.91 | D=703 | E=2020
+r132: A=Hispanic/Latino of any race - Female | B=AP/IB Performance | C=52.91 | D=429 | E=2020
+r133: A=Hispanic/Latino of any race - Male | B=AP/IB Performance | C=55.47 | D=274 | E=2020
+r134: A=Homeless | B=AP/IB Performance | C=23.18 | D=69 | E=2020
+r135: A=Male | B=AP/IB Performance | C=54.41 | D=1472 | E=2020
+r136: A=Military Family | B=AP/IB Performance | C=56.25 | D=16 | E=2020
+r137: A=Native Hawaiian/Other Pacific Islander | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r138: A=Native Hawaiian/Other Pacific Islander - Female | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r139: A=Native Hawaiian/Other Pacific Islander - Male | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r140: A=Not At-Risk | B=AP/IB Performance | C=58.92 | D=2622 | E=2020
+r141: A=Not At-Risk - Female | B=AP/IB Performance | C=58.35 | D=1520 | E=2020
+r142: A=Not At-Risk - Male | B=AP/IB Performance | C=59.7 | D=1102 | E=2020
+r143: A=Not At-Risk American Indian/Alaskan Native | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r144: A=Not At-Risk Asian | B=AP/IB Performance | C=76.72 | D=116 | E=2020
+r145: A=Not At-Risk Black/African-American | B=AP/IB Performance | C=37.56 | D=1166 | E=2020
+r146: A=Not At-Risk Hispanic/Latino of any race | B=AP/IB Performance | C=54.94 | D=475 | E=2020
+r147: A=Not At-Risk Native Hawaiian/Other Pacific Islander | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r148: A=Not At-Risk Students without Disabilities | B=AP/IB Performance | C=59.36 | D=2564 | E=2020
+r149: A=Not At-Risk Two or more races | B=AP/IB Performance | C=87.23 | D=94 | E=2020
+r150: A=Not At-Risk White | B=AP/IB Performance | C=87.84 | D=765 | E=2020
+r151: A=Not EL - Female | B=AP/IB Performance | C=52.19 | D=1956 | E=2020
+r152: A=Not EL - Male | B=AP/IB Performance | C=54.98 | D=1335 | E=2020
+r153: A=Not EL American Indian/Alaskan Native | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r154: A=Not EL Asian | B=AP/IB Performance | C=80.7 | D=114 | E=2020
+r155: A=Not EL Black/African-American | B=AP/IB Performance | C=33.61 | D=1773 | E=2020
+r156: A=Not EL Hispanic/Latino of any race | B=AP/IB Performance | C=54.71 | D=488 | E=2020
+r157: A=Not EL Native Hawaiian/Other Pacific Islander | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r158: A=Not EL Two or more races | B=AP/IB Performance | C=84.15 | D=DS | E=2020
+r159: A=Not EL White | B=AP/IB Performance | C=88.66 | D=803 | E=2020
+r160: A=Not English Learners | B=AP/IB Performance | C=53.32 | D=3291 | E=2020
+r161: A=Not SWD - Female | B=AP/IB Performance | C=52.38 | D=2077 | E=2020
+r162: A=Not SWD - Male | B=AP/IB Performance | C=55.08 | D=1405 | E=2020
+r163: A=Not SWD American Indian/Alaskan Native | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r164: A=Not SWD Asian | B=AP/IB Performance | C=76.74 | D=DS | E=2020
+r165: A=Not SWD Black/African-American | B=AP/IB Performance | C=33.73 | D=1755 | E=2020
+r166: A=Not SWD Hispanic/Latino of any race | B=AP/IB Performance | C=54.5 | D=677 | E=2020
+r167: A=Not SWD Native Hawaiian/Other Pacific Islander | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r168: A=Not SWD Two or more races | B=AP/IB Performance | C=84.46 | D=DS | E=2020
+r169: A=Not SWD White | B=AP/IB Performance | C=88.22 | D=807 | E=2020
+r170: A=SWD American Indian/Alaskan Native | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r171: A=SWD Asian | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r172: A=SWD Black/African-American | B=AP/IB Performance | C=27.27 | D=77 | E=2020
+r173: A=SWD Female | B=AP/IB Performance | C=33.33 | D=57 | E=2020
+r174: A=SWD Hispanic/Latino of any race | B=AP/IB Performance | C=38.46 | D=26 | E=2020
+r175: A=SWD Male | B=AP/IB Performance | C=40.29 | D=67 | E=2020
+r176: A=SWD Native Hawaiian/Other Pacific Islander | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r177: A=SWD Two or more races | B=AP/IB Performance | C=n<10 | D=n<10 | E=2020
+r178: A=SWD White | B=AP/IB Performance | C=78.57 | D=14 | E=2020
+r179: A=Students with Disabilities | B=AP/IB Performance | C=37.09 | D=124 | E=2020
+r180: A=Students with Disabilities Not At-Risk | B=AP/IB Performance | C=39.65 | D=58 | E=2020
+r181: A=Students without Disabilities | B=AP/IB Performance | C=53.47 | D=3482 | E=2020
+r182: A=Two or more races | B=AP/IB Performance | C=83.8 | D=105 | E=2020
+r183: A=Two or more races - Female | B=AP/IB Performance | C=80 | D=55 | E=2020
+r184: A=Two or more races - Male | B=AP/IB Performance | C=88 | D=50 | E=2020
+r185: A=White | B=AP/IB Performance | C=88.06 | D=821 | E=2020
+r186: A=White - Female | B=AP/IB Performance | C=91.4 | D=407 | E=2020
+r187: A=White - Male | B=AP/IB Performance | C=84.78 | D=414 | E=2020
+r188: A=All Report Card Students | B=SAT College and Career Ready Benchmark | C=19.16 | D=3930 | E=2020
+r189: A=American Indian/Alaskan Native | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r190: A=American Indian/Alaskan Native - Female | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r191: A=American Indian/Alaskan Native - Male | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r192: A=Asian | B=SAT College and Career Ready Benchmark | C=43.93 | D=66 | E=2020
+r193: A=Asian - Female | B=SAT College and Career Ready Benchmark | C=40 | D=35 | E=2020
+r194: A=Asian - Male | B=SAT College and Career Ready Benchmark | C=48.38 | D=31 | E=2020
+r195: A=At-Risk | B=SAT College and Career Ready Benchmark | C=6.03 | D=1938 | E=2020
+r196: A=At-Risk American Indian/Alaskan Native | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r197: A=At-Risk Asian | B=SAT College and Career Ready Benchmark | C=25 | D=16 | E=2020
+r198: A=At-Risk Black/African-American | B=SAT College and Career Ready Benchmark | C=5.12 | D=1541 | E=2020
+r199: A=At-Risk English Learners | B=SAT College and Career Ready Benchmark | C=3.74 | D=267 | E=2020
+r200: A=At-Risk Female | B=SAT College and Career Ready Benchmark | C=5.94 | D=975 | E=2020
+r201: A=At-Risk Hispanic/Latino of any race | B=SAT College and Career Ready Benchmark | C=4.98 | D=341 | E=2020
+r202: A=At-Risk Male | B=SAT College and Career Ready Benchmark | C=6.12 | D=963 | E=2020
+r203: A=At-Risk Native Hawaiian/Other Pacific Islander | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r204: A=At-Risk Students with Disabilities | B=SAT College and Career Ready Benchmark | C=<1% | D=DS | E=2020
+r205: A=At-Risk Students without Disabilities | B=SAT College and Career Ready Benchmark | C=7.72 | D=DS | E=2020
+r206: A=At-Risk Two or more races | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r207: A=At-Risk White | B=SAT College and Career Ready Benchmark | C=59.25 | D=27 | E=2020
+r208: A=Black/African-American | B=SAT College and Career Ready Benchmark | C=11.81 | D=2726 | E=2020
+r209: A=Black/African-American - Female | B=SAT College and Career Ready Benchmark | C=12.51 | D=1414 | E=2020
+r210: A=Black/African-American - Male | B=SAT College and Career Ready Benchmark | C=11.05 | D=1312 | E=2020
+r211: A=CFSA | B=SAT College and Career Ready Benchmark | C=<=10% | D=DS | E=2020
+r212: A=EL American Indian/Alaskan Native | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r213: A=EL Asian | B=SAT College and Career Ready Benchmark | C=23.52 | D=17 | E=2020
+r214: A=EL Black/African-American | B=SAT College and Career Ready Benchmark | C=12.9 | D=62 | E=2020
+r215: A=EL Hispanic/Latino of any race | B=SAT College and Career Ready Benchmark | C=2.12 | D=330 | E=2020
+r216: A=EL Native Hawaiian/Other Pacific Islander | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r217: A=EL Two or more races | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r218: A=EL White | B=SAT College and Career Ready Benchmark | C=35.29 | D=17 | E=2020
+r219: A=English Learners | B=SAT College and Career Ready Benchmark | C=6.01 | D=432 | E=2020
+r220: A=English Learners Female | B=SAT College and Career Ready Benchmark | C=4.61 | D=195 | E=2020
+r221: A=English Learners Male | B=SAT College and Career Ready Benchmark | C=7.17 | D=237 | E=2020
+r222: A=English Learners SWD | B=SAT College and Career Ready Benchmark | C=<5% | D=DS | E=2020
+r223: A=Female | B=SAT College and Career Ready Benchmark | C=19.03 | D=2017 | E=2020
+r224: A=Hispanic/Latino of any race | B=SAT College and Career Ready Benchmark | C=13.97 | D=737 | E=2020
+r225: A=Hispanic/Latino of any race - Female | B=SAT College and Career Ready Benchmark | C=14.09 | D=376 | E=2020
+r226: A=Hispanic/Latino of any race - Male | B=SAT College and Career Ready Benchmark | C=13.85 | D=361 | E=2020
+r227: A=Homeless | B=SAT College and Career Ready Benchmark | C=2.75 | D=218 | E=2020
+r228: A=Male | B=SAT College and Career Ready Benchmark | C=19.28 | D=1913 | E=2020
+r229: A=Military Family | B=SAT College and Career Ready Benchmark | C=16.66 | D=12 | E=2020
+r230: A=Native Hawaiian/Other Pacific Islander | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r231: A=Native Hawaiian/Other Pacific Islander - Female | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r232: A=Native Hawaiian/Other Pacific Islander - Male | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r233: A=Not At-Risk | B=SAT College and Career Ready Benchmark | C=31.92 | D=1992 | E=2020
+r234: A=Not At-Risk - Female | B=SAT College and Career Ready Benchmark | C=31.28 | D=1042 | E=2020
+r235: A=Not At-Risk - Male | B=SAT College and Career Ready Benchmark | C=32.63 | D=950 | E=2020
+r236: A=Not At-Risk American Indian/Alaskan Native | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r237: A=Not At-Risk Asian | B=SAT College and Career Ready Benchmark | C=50 | D=50 | E=2020
+r238: A=Not At-Risk Black/African-American | B=SAT College and Career Ready Benchmark | C=20.5 | D=1185 | E=2020
+r239: A=Not At-Risk Hispanic/Latino of any race | B=SAT College and Career Ready Benchmark | C=21.71 | D=396 | E=2020
+r240: A=Not At-Risk Native Hawaiian/Other Pacific Islander | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r241: A=Not At-Risk Students without Disabilities | B=SAT College and Career Ready Benchmark | C=35.01 | D=DS | E=2020
+r242: A=Not At-Risk Two or more races | B=SAT College and Career Ready Benchmark | C=65.3 | D=DS | E=2020
+r243: A=Not At-Risk White | B=SAT College and Career Ready Benchmark | C=80.52 | D=303 | E=2020
+r244: A=Not EL - Female | B=SAT College and Career Ready Benchmark | C=20.58 | D=1822 | E=2020
+r245: A=Not EL - Male | B=SAT College and Career Ready Benchmark | C=21 | D=1676 | E=2020
+r246: A=Not EL American Indian/Alaskan Native | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r247: A=Not EL Asian | B=SAT College and Career Ready Benchmark | C=51.02 | D=49 | E=2020
+r248: A=Not EL Black/African-American | B=SAT College and Career Ready Benchmark | C=11.78 | D=2664 | E=2020
+r249: A=Not EL Hispanic/Latino of any race | B=SAT College and Career Ready Benchmark | C=23.58 | D=407 | E=2020
+r250: A=Not EL Native Hawaiian/Other Pacific Islander | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r251: A=Not EL Two or more races | B=SAT College and Career Ready Benchmark | C=58.18 | D=DS | E=2020
+r252: A=Not EL White | B=SAT College and Career Ready Benchmark | C=81.15 | D=313 | E=2020
+r253: A=Not English Learners | B=SAT College and Career Ready Benchmark | C=20.78 | D=3498 | E=2020
+r254: A=Not SWD - Female | B=SAT College and Career Ready Benchmark | C=21.37 | D=DS | E=2020
+r255: A=Not SWD - Male | B=SAT College and Career Ready Benchmark | C=23.96 | D=DS | E=2020
+r256: A=Not SWD American Indian/Alaskan Native | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r257: A=Not SWD Asian | B=SAT College and Career Ready Benchmark | C=46.03 | D=DS | E=2020
+r258: A=Not SWD Black/African-American | B=SAT College and Career Ready Benchmark | C=14.6 | D=DS | E=2020
+r259: A=Not SWD Hispanic/Latino of any race | B=SAT College and Career Ready Benchmark | C=15.06 | D=DS | E=2020
+r260: A=Not SWD Native Hawaiian/Other Pacific Islander | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r261: A=Not SWD Two or more races | B=SAT College and Career Ready Benchmark | C=61.11 | D=DS | E=2020
+r262: A=Not SWD White | B=SAT College and Career Ready Benchmark | C=80.95 | D=DS | E=2020
+r263: A=SWD American Indian/Alaskan Native | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r264: A=SWD Asian | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r265: A=SWD Black/African-American | B=SAT College and Career Ready Benchmark | C=<1% | D=DS | E=2020
+r266: A=SWD Female | B=SAT College and Career Ready Benchmark | C=<1% | D=DS | E=2020
+r267: A=SWD Hispanic/Latino of any race | B=SAT College and Career Ready Benchmark | C=<5% | D=DS | E=2020
+r268: A=SWD Male | B=SAT College and Career Ready Benchmark | C=2.62 | D=DS | E=2020
+r269: A=SWD Native Hawaiian/Other Pacific Islander | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r270: A=SWD Two or more races | B=SAT College and Career Ready Benchmark | C=n<10 | D=n<10 | E=2020
+r271: A=SWD White | B=SAT College and Career Ready Benchmark | C=33.33 | D=DS | E=2020
+r272: A=Students with Disabilities | B=SAT College and Career Ready Benchmark | C=1.86 | D=644 | E=2020
+r273: A=Students with Disabilities Not At-Risk | B=SAT College and Career Ready Benchmark | C=5.31 | D=DS | E=2020
+r274: A=Students without Disabilities | B=SAT College and Career Ready Benchmark | C=22.55 | D=3286 | E=2020
+r275: A=Two or more races | B=SAT College and Career Ready Benchmark | C=57.89 | D=57 | E=2020
+r276: A=Two or more races - Female | B=SAT College and Career Ready Benchmark | C=56.66 | D=30 | E=2020
+r277: A=Two or more races - Male | B=SAT College and Career Ready Benchmark | C=59.25 | D=27 | E=2020
+r278: A=White | B=SAT College and Career Ready Benchmark | C=78.78 | D=330 | E=2020
+r279: A=White - Female | B=SAT College and Career Ready Benchmark | C=77.41 | D=155 | E=2020
+r280: A=White - Male | B=SAT College and Career Ready Benchmark | C=80 | D=175 | E=2020
+r281: A=All Report Card Students | B=SAT DC Percentile | C=52.01 | D=3930 | E=2020
+r282: A=American Indian/Alaskan Native | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r283: A=American Indian/Alaskan Native - Female | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r284: A=American Indian/Alaskan Native - Male | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r285: A=Asian | B=SAT DC Percentile | C=84.84 | D=66 | E=2020
+r286: A=Asian - Female | B=SAT DC Percentile | C=85.71 | D=35 | E=2020
+r287: A=Asian - Male | B=SAT DC Percentile | C=83.87 | D=31 | E=2020
+r288: A=At-Risk | B=SAT DC Percentile | C=35.13 | D=1938 | E=2020
+r289: A=At-Risk American Indian/Alaskan Native | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r290: A=At-Risk Asian | B=SAT DC Percentile | C=81.25 | D=16 | E=2020
+r291: A=At-Risk Black/African-American | B=SAT DC Percentile | C=34.39 | D=1541 | E=2020
+r292: A=At-Risk English Learners | B=SAT DC Percentile | C=22.47 | D=267 | E=2020
+r293: A=At-Risk Female | B=SAT DC Percentile | C=37.23 | D=975 | E=2020
+r294: A=At-Risk Hispanic/Latino of any race | B=SAT DC Percentile | C=31.96 | D=341 | E=2020
+r295: A=At-Risk Male | B=SAT DC Percentile | C=33.02 | D=963 | E=2020
+r296: A=At-Risk Native Hawaiian/Other Pacific Islander | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r297: A=At-Risk Students with Disabilities | B=SAT DC Percentile | C=10.06 | D=437 | E=2020
+r298: A=At-Risk Students without Disabilities | B=SAT DC Percentile | C=42.43 | D=1501 | E=2020
+r299: A=At-Risk Two or more races | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r300: A=At-Risk White | B=SAT DC Percentile | C=74.07 | D=27 | E=2020
+r301: A=Black/African-American | B=SAT DC Percentile | C=46.33 | D=2726 | E=2020
+r302: A=Black/African-American - Female | B=SAT DC Percentile | C=49.71 | D=1414 | E=2020
+r303: A=Black/African-American - Male | B=SAT DC Percentile | C=42.68 | D=1312 | E=2020
+r304: A=CFSA | B=SAT DC Percentile | C=31.57 | D=19 | E=2020
+r305: A=EL American Indian/Alaskan Native | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r306: A=EL Asian | B=SAT DC Percentile | C=70.58 | D=17 | E=2020
+r307: A=EL Black/African-American | B=SAT DC Percentile | C=50 | D=62 | E=2020
+r308: A=EL Hispanic/Latino of any race | B=SAT DC Percentile | C=18.78 | D=330 | E=2020
+r309: A=EL Native Hawaiian/Other Pacific Islander | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r310: A=EL Two or more races | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r311: A=EL White | B=SAT DC Percentile | C=58.82 | D=17 | E=2020
+r312: A=English Learners | B=SAT DC Percentile | C=27.31 | D=432 | E=2020
+r313: A=English Learners Female | B=SAT DC Percentile | C=26.15 | D=195 | E=2020
+r314: A=English Learners Male | B=SAT DC Percentile | C=28.27 | D=237 | E=2020
+r315: A=English Learners SWD | B=SAT DC Percentile | C=7.01 | D=57 | E=2020
+r316: A=Female | B=SAT DC Percentile | C=54.43 | D=2017 | E=2020
+r317: A=Hispanic/Latino of any race | B=SAT DC Percentile | C=50.33 | D=737 | E=2020
+r318: A=Hispanic/Latino of any race - Female | B=SAT DC Percentile | C=52.65 | D=376 | E=2020
+r319: A=Hispanic/Latino of any race - Male | B=SAT DC Percentile | C=47.92 | D=361 | E=2020
+r320: A=Homeless | B=SAT DC Percentile | C=27.98 | D=218 | E=2020
+r321: A=Male | B=SAT DC Percentile | C=49.45 | D=1913 | E=2020
+r322: A=Military Family | B=SAT DC Percentile | C=50 | D=12 | E=2020
+r323: A=Native Hawaiian/Other Pacific Islander | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r324: A=Native Hawaiian/Other Pacific Islander - Female | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r325: A=Native Hawaiian/Other Pacific Islander - Male | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r326: A=Not At-Risk | B=SAT DC Percentile | C=68.42 | D=1992 | E=2020
+r327: A=Not At-Risk - Female | B=SAT DC Percentile | C=70.53 | D=1042 | E=2020
+r328: A=Not At-Risk - Male | B=SAT DC Percentile | C=66.1 | D=950 | E=2020
+r329: A=Not At-Risk American Indian/Alaskan Native | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r330: A=Not At-Risk Asian | B=SAT DC Percentile | C=86 | D=50 | E=2020
+r331: A=Not At-Risk Black/African-American | B=SAT DC Percentile | C=61.85 | D=1185 | E=2020
+r332: A=Not At-Risk Hispanic/Latino of any race | B=SAT DC Percentile | C=66.16 | D=396 | E=2020
+r333: A=Not At-Risk Native Hawaiian/Other Pacific Islander | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r334: A=Not At-Risk Students without Disabilities | B=SAT DC Percentile | C=73.66 | D=1785 | E=2020
+r335: A=Not At-Risk Two or more races | B=SAT DC Percentile | C=89.79 | D=DS | E=2020
+r336: A=Not At-Risk White | B=SAT DC Percentile | C=90.42 | D=303 | E=2020
+r337: A=Not EL - Female | B=SAT DC Percentile | C=57.46 | D=1822 | E=2020
+r338: A=Not EL - Male | B=SAT DC Percentile | C=52.44 | D=1676 | E=2020
+r339: A=Not EL American Indian/Alaskan Native | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r340: A=Not EL Asian | B=SAT DC Percentile | C=89.79 | D=49 | E=2020
+r341: A=Not EL Black/African-American | B=SAT DC Percentile | C=46.24 | D=2664 | E=2020
+r342: A=Not EL Hispanic/Latino of any race | B=SAT DC Percentile | C=75.92 | D=407 | E=2020
+r343: A=Not EL Native Hawaiian/Other Pacific Islander | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r344: A=Not EL Two or more races | B=SAT DC Percentile | C=85.45 | D=DS | E=2020
+r345: A=Not EL White | B=SAT DC Percentile | C=90.73 | D=313 | E=2020
+r346: A=Not English Learners | B=SAT DC Percentile | C=55.06 | D=3498 | E=2020
+r347: A=Not SWD - Female | B=SAT DC Percentile | C=59.82 | D=1792 | E=2020
+r348: A=Not SWD - Male | B=SAT DC Percentile | C=58.9 | D=1494 | E=2020
+r349: A=Not SWD American Indian/Alaskan Native | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r350: A=Not SWD Asian | B=SAT DC Percentile | C=87.3 | D=DS | E=2020
+r351: A=Not SWD Black/African-American | B=SAT DC Percentile | C=54.8 | D=2177 | E=2020
+r352: A=Not SWD Hispanic/Latino of any race | B=SAT DC Percentile | C=54.21 | D=664 | E=2020
+r353: A=Not SWD Native Hawaiian/Other Pacific Islander | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r354: A=Not SWD Two or more races | B=SAT DC Percentile | C=88.88 | D=DS | E=2020
+r355: A=Not SWD White | B=SAT DC Percentile | C=90.47 | D=315 | E=2020
+r356: A=SWD American Indian/Alaskan Native | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r357: A=SWD Asian | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r358: A=SWD Black/African-American | B=SAT DC Percentile | C=12.75 | D=549 | E=2020
+r359: A=SWD Female | B=SAT DC Percentile | C=11.55 | D=225 | E=2020
+r360: A=SWD Hispanic/Latino of any race | B=SAT DC Percentile | C=15.06 | D=73 | E=2020
+r361: A=SWD Male | B=SAT DC Percentile | C=15.75 | D=419 | E=2020
+r362: A=SWD Native Hawaiian/Other Pacific Islander | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r363: A=SWD Two or more races | B=SAT DC Percentile | C=n<10 | D=n<10 | E=2020
+r364: A=SWD White | B=SAT DC Percentile | C=60 | D=15 | E=2020
+r365: A=Students with Disabilities | B=SAT DC Percentile | C=14.28 | D=644 | E=2020
+r366: A=Students with Disabilities Not At-Risk | B=SAT DC Percentile | C=23.18 | D=207 | E=2020
+r367: A=Students without Disabilities | B=SAT DC Percentile | C=59.4 | D=3286 | E=2020
+r368: A=Two or more races | B=SAT DC Percentile | C=85.96 | D=57 | E=2020
+r369: A=Two or more races - Female | B=SAT DC Percentile | C=80 | D=30 | E=2020
+r370: A=Two or more races - Male | B=SAT DC Percentile | C=92.59 | D=27 | E=2020
+r371: A=White | B=SAT DC Percentile | C=89.09 | D=330 | E=2020
+r372: A=White - Female | B=SAT DC Percentile | C=88.38 | D=155 | E=2020
+r373: A=White - Male | B=SAT DC Percentile | C=89.71 | D=175 | E=2020

@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_nj_gov_yourmoney_combined_expenditures.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 11959,
+   "cols": 5,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 10518
+}

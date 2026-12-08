@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog",
+ "file": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv",
+ "questions": [
+  {
+   "question": "total crimes reported in may 2026",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "939",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\nresult = int(df[(df['Year'] == 2026) & (df['Month'] == 'May')]['Count'].sum())",
+   "qid": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#1"
+  },
+  {
+   "question": "What was the average monthly count of assaults reported in Buffalo during 2026?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "102",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\nresult = int(df[(df['Year'] == 2026) & (df['Type'] == 'Assault')]['Count'].mean())",
+   "qid": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#2"
+  },
+  {
+   "question": "number of crime categories with at least 100 incidents in april 2026",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\nresult = int(((df['Year'] == 2026) & (df['Month'] == 'April') & (df['Count'] >= 100)).sum())",
+   "qid": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#3"
+  },
+  {
+   "question": "How many total motor vehicle thefts were recorded in Buffalo across all available months of 2026?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "375",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\nresult = int(df[(df['Year'] == 2026) & (df['Type'] == 'Motor Vehicle Theft')]['Count'].sum())",
+   "qid": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#4"
+  },
+  {
+   "question": "top 3 offenses by count in january 2006",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Larceny\", \"Burglary\", \"Motor Vehicle Theft\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\njan_2006 = df[(df['Year'] == 2006) & (df['Month'] == 'January')]\nresult = jan_2006.sort_values('Count', ascending=False)['Type'].head(3).tolist()",
+   "qid": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#5"
+  },
+  {
+   "question": "Were there more motor vehicle thefts than burglaries reported in Buffalo in May 2026?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\nmvt = df[(df['Year'] == 2026) & (df['Month'] == 'May') & (df['Type'] == 'Motor Vehicle Theft')]['Count'].values[0]\nburg = df[(df['Year'] == 2026) & (df['Month'] == 'May') & (df['Type'] == 'Burglary')]['Count'].values[0]\nresult = 'yes' if mvt > burg else 'no'",
+   "qid": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#6"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s",
+ "file": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv",
+ "questions": [
+  {
+   "question": "august 2026 total waste tonnage",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "11073",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\nresult = int(df[df['DATE'] == 'August 2026']['TOTAL (IN TONS)'].sum())",
+   "qid": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#1"
+  },
+  {
+   "question": "average tons per material type in sept 2026",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1197.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\nresult = float(df[df['DATE'] == 'September 2026']['TOTAL (IN TONS)'].mean())",
+   "qid": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#2"
+  },
+  {
+   "question": "How many collection records across the entire dataset report zero tons?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "336",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\nresult = int((df['TOTAL (IN TONS)'] == 0).sum())",
+   "qid": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#3"
+  },
+  {
+   "question": "What was the total tonnage of all materials collected across all categories in October 2026?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10865",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\nresult = int(df[df['DATE'] == 'October 2026']['TOTAL (IN TONS)'].sum())",
+   "qid": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#4"
+  },
+  {
+   "question": "top 3 collection categories by volume in oct 2026",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Curb Garbage\", \"Curbside Recycling\", \"Misc.Garbage\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\noct_df = df[df['DATE'] == 'October 2026']\nresult = oct_df.sort_values(by='TOTAL (IN TONS)', ascending=False).head(3)['TYPE'].tolist()",
+   "qid": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#5"
+  },
+  {
+   "question": "Was any hazardous waste collected in October 2026?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv')\nhaz = df[(df['DATE'] == 'October 2026') & (df['TYPE'] == 'Haz Waste')]['TOTAL (IN TONS)'].iloc[0]\nresult = \"yes\" if haz > 0 else \"no\"",
+   "qid": "nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s#6"
+  }
+ ]
+}

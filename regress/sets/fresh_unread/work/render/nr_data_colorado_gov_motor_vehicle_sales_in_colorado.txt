@@ -1,0 +1,505 @@
+FILE nr_data_colorado_gov_motor_vehicle_sales_in_colorado.csv (CSV). pandas.read_csv gives 501 data rows x 4 columns.
+Columns and pandas dtypes: year (int64); quarter (int64); county (str); sales (int64)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=year | B=quarter | C=county | D=sales
+r2: A=2008 | B=1 | C=Adams | D=231609000
+r3: A=2008 | B=1 | C=Arapahoe | D=550378000
+r4: A=2008 | B=1 | C=Boulder/Broomfield | D=176771000
+r5: A=2008 | B=1 | C=Denver | D=200103000
+r6: A=2008 | B=1 | C=Douglas | D=93259000
+r7: A=2008 | B=1 | C=El Paso | D=325737000
+r8: A=2008 | B=1 | C=Fremont | D=9911000
+r9: A=2008 | B=1 | C=Garfield | D=55701000
+r10: A=2008 | B=1 | C=Jefferson | D=277611000
+r11: A=2008 | B=1 | C=La Plata | D=19558000
+r12: A=2008 | B=1 | C=Larimer | D=141852000
+r13: A=2008 | B=1 | C=Mesa | D=98293000
+r14: A=2008 | B=1 | C=Pueblo | D=68268000
+r15: A=2008 | B=1 | C=Weld | D=158501000
+r16: A=2008 | B=2 | C=Adams | D=241925000
+r17: A=2008 | B=2 | C=Arapahoe | D=585224000
+r18: A=2008 | B=2 | C=Boulder/Broomfield | D=181959000
+r19: A=2008 | B=2 | C=Denver | D=195965000
+r20: A=2008 | B=2 | C=Douglas | D=88128000
+r21: A=2008 | B=2 | C=El Paso | D=323709000
+r22: A=2008 | B=2 | C=Fremont | D=8924000
+r23: A=2008 | B=2 | C=Garfield | D=55206000
+r24: A=2008 | B=2 | C=Jefferson | D=257538000
+r25: A=2008 | B=2 | C=La Plata | D=28064000
+r26: A=2008 | B=2 | C=Larimer | D=145702000
+r27: A=2008 | B=2 | C=Mesa | D=93063000
+r28: A=2008 | B=2 | C=Pueblo | D=65405000
+r29: A=2008 | B=2 | C=Weld | D=157124000
+r30: A=2008 | B=3 | C=Adams | D=204716000
+r31: A=2008 | B=3 | C=Arapahoe | D=538296000
+r32: A=2008 | B=3 | C=Boulder/Broomfield | D=178686000
+r33: A=2008 | B=3 | C=Denver | D=189433000
+r34: A=2008 | B=3 | C=Douglas | D=89219000
+r35: A=2008 | B=3 | C=El Paso | D=299526000
+r36: A=2008 | B=3 | C=Fremont | D=8305000
+r37: A=2008 | B=3 | C=Garfield | D=53712000
+r38: A=2008 | B=3 | C=Jefferson | D=264152000
+r39: A=2008 | B=3 | C=La Plata | D=24572000
+r40: A=2008 | B=3 | C=Larimer | D=136008000
+r41: A=2008 | B=3 | C=Mesa | D=93417000
+r42: A=2008 | B=3 | C=Pueblo | D=70123000
+r43: A=2008 | B=3 | C=Weld | D=150376000
+r44: A=2008 | B=4 | C=Adams | D=162708000
+r45: A=2008 | B=4 | C=Arapahoe | D=419014000
+r46: A=2008 | B=4 | C=Boulder/Broomfield | D=139785000
+r47: A=2008 | B=4 | C=Denver | D=167851000
+r48: A=2008 | B=4 | C=Douglas | D=79520000
+r49: A=2008 | B=4 | C=El Paso | D=253344000
+r50: A=2008 | B=4 | C=Fremont | D=7421000
+r51: A=2008 | B=4 | C=Garfield | D=42038000
+r52: A=2008 | B=4 | C=Jefferson | D=202184000
+r53: A=2008 | B=4 | C=La Plata | D=18102000
+r54: A=2008 | B=4 | C=Larimer | D=105258000
+r55: A=2008 | B=4 | C=Mesa | D=67162000
+r56: A=2008 | B=4 | C=Pueblo | D=55708000
+r57: A=2008 | B=4 | C=Weld | D=109437000
+r58: A=2009 | B=1 | C=Adams | D=147150000
+r59: A=2009 | B=1 | C=Arapahoe | D=365064000
+r60: A=2009 | B=1 | C=Boulder | D=103053000
+r61: A=2009 | B=1 | C=Broomfield | D=22194000
+r62: A=2009 | B=1 | C=Denver | D=162119000
+r63: A=2009 | B=1 | C=Douglas | D=64458000
+r64: A=2009 | B=1 | C=El Paso | D=247017000
+r65: A=2009 | B=1 | C=Fremont | D=6274000
+r66: A=2009 | B=1 | C=Garfield | D=31249000
+r67: A=2009 | B=1 | C=Jefferson | D=181200000
+r68: A=2009 | B=1 | C=La Plata | D=16302000
+r69: A=2009 | B=1 | C=Larimer | D=95235000
+r70: A=2009 | B=1 | C=Mesa | D=64698000
+r71: A=2009 | B=1 | C=Pueblo | D=55351000
+r72: A=2009 | B=1 | C=Weld | D=95791000
+r73: A=2009 | B=2 | C=Adams | D=172276000
+r74: A=2009 | B=2 | C=Arapahoe | D=417140000
+r75: A=2009 | B=2 | C=Boulder | D=112752000
+r76: A=2009 | B=2 | C=Broomfield | D=28191000
+r77: A=2009 | B=2 | C=Denver | D=178819000
+r78: A=2009 | B=2 | C=Douglas | D=75080000
+r79: A=2009 | B=2 | C=El Paso | D=258889000
+r80: A=2009 | B=2 | C=Fremont | D=6770000
+r81: A=2009 | B=2 | C=Garfield | D=33571000
+r82: A=2009 | B=2 | C=Jefferson | D=196617000
+r83: A=2009 | B=2 | C=La Plata | D=17518000
+r84: A=2009 | B=2 | C=Larimer | D=100387000
+r85: A=2009 | B=2 | C=Mesa | D=63092000
+r86: A=2009 | B=2 | C=Pueblo | D=56701000
+r87: A=2009 | B=2 | C=Weld | D=109147000
+r88: A=2009 | B=3 | C=Adams | D=209599000
+r89: A=2009 | B=3 | C=Arapahoe | D=559316000
+r90: A=2009 | B=3 | C=Boulder | D=138918000
+r91: A=2009 | B=3 | C=Broomfield | D=31291000
+r92: A=2009 | B=3 | C=Denver | D=194231000
+r93: A=2009 | B=3 | C=Douglas | D=71260000
+r94: A=2009 | B=3 | C=El Paso | D=325340000
+r95: A=2009 | B=3 | C=Fremont | D=9879000
+r96: A=2009 | B=3 | C=Garfield | D=37634000
+r97: A=2009 | B=3 | C=Jefferson | D=227989000
+r98: A=2009 | B=3 | C=La Plata | D=19444000
+r99: A=2009 | B=3 | C=Larimer | D=138582000
+r100: A=2009 | B=3 | C=Mesa | D=69293000
+r101: A=2009 | B=3 | C=Pueblo | D=66050000
+r102: A=2009 | B=3 | C=Weld | D=124297000
+r103: A=2009 | B=4 | C=Adams | D=160889000
+r104: A=2009 | B=4 | C=Arapahoe | D=446441000
+r105: A=2009 | B=4 | C=Boulder | D=116696000
+r106: A=2009 | B=4 | C=Broomfield | D=25169000
+r107: A=2009 | B=4 | C=Denver | D=178906000
+r108: A=2009 | B=4 | C=Douglas | D=75200000
+r109: A=2009 | B=4 | C=El Paso | D=260771000
+r110: A=2009 | B=4 | C=Fremont | D=7676000
+r111: A=2009 | B=4 | C=Garfield | D=37662000
+r112: A=2009 | B=4 | C=Jefferson | D=196565000
+r113: A=2009 | B=4 | C=La Plata | D=13793000
+r114: A=2009 | B=4 | C=Larimer | D=112837000
+r115: A=2009 | B=4 | C=Mesa | D=56587000
+r116: A=2009 | B=4 | C=Pueblo | D=55988000
+r117: A=2009 | B=4 | C=Rest of State | D=103359000
+r118: A=2009 | B=4 | C=Weld | D=96733000
+r119: A=2010 | B=1 | C=Adams | D=162936000
+r120: A=2010 | B=1 | C=Arapahoe | D=424138000
+r121: A=2010 | B=1 | C=Boulder | D=114599000
+r122: A=2010 | B=1 | C=Broomfield | D=26093000
+r123: A=2010 | B=1 | C=Denver | D=173248000
+r124: A=2010 | B=1 | C=Douglas | D=64458000
+r125: A=2010 | B=1 | C=El Paso | D=263662000
+r126: A=2010 | B=1 | C=Fremont | D=7131000
+r127: A=2010 | B=1 | C=Garfield | D=33238000
+r128: A=2010 | B=1 | C=Jefferson | D=189394000
+r129: A=2010 | B=1 | C=La Plata | D=14969000
+r130: A=2010 | B=1 | C=Larimer | D=113568000
+r131: A=2010 | B=1 | C=Mesa | D=59703000
+r132: A=2010 | B=1 | C=Pueblo | D=57222000
+r133: A=2010 | B=1 | C=Rest of State | D=99930000
+r134: A=2010 | B=1 | C=Weld | D=100290000
+r135: A=2010 | B=2 | C=Adams | D=186061000
+r136: A=2010 | B=2 | C=Arapahoe | D=473095000
+r137: A=2010 | B=2 | C=Boulder | D=122586000
+r138: A=2010 | B=2 | C=Broomfield | D=31190000
+r139: A=2010 | B=2 | C=Denver | D=177831000
+r140: A=2010 | B=2 | C=Douglas | D=76050000
+r141: A=2010 | B=2 | C=El Paso | D=298879000
+r142: A=2010 | B=2 | C=Fremont | D=8805000
+r143: A=2010 | B=2 | C=Garfield | D=38899000
+r144: A=2010 | B=2 | C=Jefferson | D=205826000
+r145: A=2010 | B=2 | C=La Plata | D=19055000
+r146: A=2010 | B=2 | C=Larimer | D=128564000
+r147: A=2010 | B=2 | C=Mesa | D=63419000
+r148: A=2010 | B=2 | C=Pueblo | D=62284000
+r149: A=2010 | B=2 | C=Rest of State | D=109550000
+r150: A=2010 | B=2 | C=Weld | D=109448000
+r151: A=2010 | B=3 | C=Adams | D=209599000
+r152: A=2010 | B=3 | C=Arapahoe | D=533267000
+r153: A=2010 | B=3 | C=Boulder | D=138918000
+r154: A=2010 | B=3 | C=Broomfield | D=31291000
+r155: A=2010 | B=3 | C=Denver | D=194231000
+r156: A=2010 | B=3 | C=Douglas | D=71558000
+r157: A=2010 | B=3 | C=El Paso | D=325653000
+r158: A=2010 | B=3 | C=Fremont | D=9879000
+r159: A=2010 | B=3 | C=Garfield | D=37634000
+r160: A=2010 | B=3 | C=Jefferson | D=228001000
+r161: A=2010 | B=3 | C=La Plata | D=19444000
+r162: A=2010 | B=3 | C=Larimer | D=138622000
+r163: A=2010 | B=3 | C=Mesa | D=69293000
+r164: A=2010 | B=3 | C=Pueblo | D=66162000
+r165: A=2010 | B=3 | C=Rest of State | D=113584000
+r166: A=2010 | B=3 | C=Weld | D=124095000
+r167: A=2010 | B=4 | C=Adams | D=204953000
+r168: A=2010 | B=4 | C=Arapahoe | D=507461000
+r169: A=2010 | B=4 | C=Boulder | D=139359000
+r170: A=2010 | B=4 | C=Broomfield | D=31475000
+r171: A=2010 | B=4 | C=Denver | D=185413000
+r172: A=2010 | B=4 | C=Douglas | D=74958000
+r173: A=2010 | B=4 | C=El Paso | D=302807000
+r174: A=2010 | B=4 | C=Fremont | D=8884000
+r175: A=2010 | B=4 | C=Garfield | D=41261000
+r176: A=2010 | B=4 | C=Jefferson | D=221631000
+r177: A=2010 | B=4 | C=La Plata | D=18571000
+r178: A=2010 | B=4 | C=Larimer | D=134169000
+r179: A=2010 | B=4 | C=Mesa | D=63590000
+r180: A=2010 | B=4 | C=Pueblo | D=57896000
+r181: A=2010 | B=4 | C=Rest of State | D=113729000
+r182: A=2010 | B=4 | C=Weld | D=122579000
+r183: A=2011 | B=1 | C=Adams | D=331909000
+r184: A=2011 | B=1 | C=Arapahoe | D=579448000
+r185: A=2011 | B=1 | C=Boulder | D=160967000
+r186: A=2011 | B=1 | C=Broomfield | D=34361000
+r187: A=2011 | B=1 | C=Denver | D=275731000
+r188: A=2011 | B=1 | C=Douglas | D=105475000
+r189: A=2011 | B=1 | C=El Paso | D=391992000
+r190: A=2011 | B=1 | C=Fremont | D=10808000
+r191: A=2011 | B=1 | C=Garfield | D=42849000
+r192: A=2011 | B=1 | C=Jefferson | D=274646000
+r193: A=2011 | B=1 | C=La Plata | D=26433000
+r194: A=2011 | B=1 | C=Larimer | D=166547000
+r195: A=2011 | B=1 | C=Mesa | D=121092000
+r196: A=2011 | B=1 | C=Pueblo | D=78558000
+r197: A=2011 | B=1 | C=Rest of State | D=165769000
+r198: A=2011 | B=1 | C=Weld | D=190563000
+r199: A=2011 | B=2 | C=Adams | D=410532000
+r200: A=2011 | B=2 | C=Arapahoe | D=619123000
+r201: A=2011 | B=2 | C=Boulder | D=163277000
+r202: A=2011 | B=2 | C=Broomfield | D=36984000
+r203: A=2011 | B=2 | C=Denver | D=308349000
+r204: A=2011 | B=2 | C=Douglas | D=105964000
+r205: A=2011 | B=2 | C=El Paso | D=427489000
+r206: A=2011 | B=2 | C=Fremont | D=12926000
+r207: A=2011 | B=2 | C=Garfield | D=43098000
+r208: A=2011 | B=2 | C=Jefferson | D=299753000
+r209: A=2011 | B=2 | C=La Plata | D=28807000
+r210: A=2011 | B=2 | C=Larimer | D=186875000
+r211: A=2011 | B=2 | C=Mesa | D=114870000
+r212: A=2011 | B=2 | C=Pueblo | D=81983000
+r213: A=2011 | B=2 | C=Rest of State | D=178796000
+r214: A=2011 | B=2 | C=Weld | D=222828000
+r215: A=2011 | B=3 | C=Adams | D=404342000
+r216: A=2011 | B=3 | C=Arapahoe | D=686306000
+r217: A=2011 | B=3 | C=Boulder | D=175379000
+r218: A=2011 | B=3 | C=Broomfield | D=39120000
+r219: A=2011 | B=3 | C=Denver | D=320173000
+r220: A=2011 | B=3 | C=Douglas | D=119088000
+r221: A=2011 | B=3 | C=El Paso | D=459352000
+r222: A=2011 | B=3 | C=Fremont | D=13356000
+r223: A=2011 | B=3 | C=Garfield | D=51218000
+r224: A=2011 | B=3 | C=Jefferson | D=334221000
+r225: A=2011 | B=3 | C=La Plata | D=31513000
+r226: A=2011 | B=3 | C=Larimer | D=204500000
+r227: A=2011 | B=3 | C=Mesa | D=122092000
+r228: A=2011 | B=3 | C=Pueblo | D=91161000
+r229: A=2011 | B=3 | C=Rest of State | D=195498000
+r230: A=2011 | B=3 | C=Weld | D=223527000
+r231: A=2011 | B=4 | C=Adams | D=230135000
+r232: A=2011 | B=4 | C=Arapahoe | D=581209000
+r233: A=2011 | B=4 | C=Boulder | D=152905000
+r234: A=2011 | B=4 | C=Broomfield | D=34271000
+r235: A=2011 | B=4 | C=Denver | D=185077000
+r236: A=2011 | B=4 | C=Douglas | D=92434000
+r237: A=2011 | B=4 | C=El Paso | D=351527000
+r238: A=2011 | B=4 | C=Fremont | D=9465000
+r239: A=2011 | B=4 | C=Garfield | D=43466000
+r240: A=2011 | B=4 | C=Jefferson | D=251095000
+r241: A=2011 | B=4 | C=La Plata | D=19465000
+r242: A=2011 | B=4 | C=Larimer | D=147948000
+r243: A=2011 | B=4 | C=Mesa | D=70539000
+r244: A=2011 | B=4 | C=Pueblo | D=61482000
+r245: A=2011 | B=4 | C=Rest of State | D=130773000
+r246: A=2011 | B=4 | C=Weld | D=139002000
+r247: A=2012 | B=1 | C=Adams | D=286682000
+r248: A=2012 | B=1 | C=Arapahoe | D=574485000
+r249: A=2012 | B=1 | C=Boulder | D=152557000
+r250: A=2012 | B=1 | C=Broomfield | D=30505000
+r251: A=2012 | B=1 | C=Denver | D=191300000
+r252: A=2012 | B=1 | C=Douglas | D=84305000
+r253: A=2012 | B=1 | C=El Paso | D=355405000
+r254: A=2012 | B=1 | C=Fremont | D=9678000
+r255: A=2012 | B=1 | C=Garfield | D=37086000
+r256: A=2012 | B=1 | C=Jefferson | D=245028000
+r257: A=2012 | B=1 | C=La Plata | D=21305000
+r258: A=2012 | B=1 | C=Larimer | D=152529000
+r259: A=2012 | B=1 | C=Mesa | D=71829000
+r260: A=2012 | B=1 | C=Pueblo | D=67995000
+r261: A=2012 | B=1 | C=Rest of State | D=125758000
+r262: A=2012 | B=1 | C=Weld | D=140661000
+r263: A=2012 | B=2 | C=Adams | D=310793000
+r264: A=2012 | B=2 | C=Arapahoe | D=621944000
+r265: A=2012 | B=2 | C=Boulder | D=160128000
+r266: A=2012 | B=2 | C=Broomfield | D=37776000
+r267: A=2012 | B=2 | C=Denver | D=210181000
+r268: A=2012 | B=2 | C=Douglas | D=89074000
+r269: A=2012 | B=2 | C=El Paso | D=376307000
+r270: A=2012 | B=2 | C=Fremont | D=10261000
+r271: A=2012 | B=2 | C=Garfield | D=40443000
+r272: A=2012 | B=2 | C=Jefferson | D=268956000
+r273: A=2012 | B=2 | C=La Plata | D=21057000
+r274: A=2012 | B=2 | C=Larimer | D=161543000
+r275: A=2012 | B=2 | C=Mesa | D=71063000
+r276: A=2012 | B=2 | C=Pueblo | D=71054000
+r277: A=2012 | B=2 | C=Rest of State | D=133922000
+r278: A=2012 | B=2 | C=Weld | D=154341000
+r279: A=2012 | B=3 | C=Adams | D=293086000
+r280: A=2012 | B=3 | C=Arapahoe | D=680081000
+r281: A=2012 | B=3 | C=Boulder | D=174223000
+r282: A=2012 | B=3 | C=Broomfield | D=37534000
+r283: A=2012 | B=3 | C=Denver | D=222183000
+r284: A=2012 | B=3 | C=Douglas | D=96191000
+r285: A=2012 | B=3 | C=El Paso | D=392330000
+r286: A=2012 | B=3 | C=Fremont | D=9652000
+r287: A=2012 | B=3 | C=Garfield | D=44489000
+r288: A=2012 | B=3 | C=Jefferson | D=291732000
+r289: A=2012 | B=3 | C=La Plata | D=22079000
+r290: A=2012 | B=3 | C=Larimer | D=164928000
+r291: A=2012 | B=3 | C=Mesa | D=76565000
+r292: A=2012 | B=3 | C=Pueblo | D=73483000
+r293: A=2012 | B=3 | C=Rest of State | D=137973000
+r294: A=2012 | B=3 | C=Weld | D=168508000
+r295: A=2012 | B=4 | C=Adams | D=273786000
+r296: A=2012 | B=4 | C=Arapahoe | D=658145000
+r297: A=2012 | B=4 | C=Boulder | D=169503000
+r298: A=2012 | B=4 | C=Broomfield | D=36294000
+r299: A=2012 | B=4 | C=Denver | D=193805000
+r300: A=2012 | B=4 | C=Douglas | D=92536000
+r301: A=2012 | B=4 | C=El Paso | D=392140000
+r302: A=2012 | B=4 | C=Fremont | D=9754000
+r303: A=2012 | B=4 | C=Garfield | D=46093000
+r304: A=2012 | B=4 | C=Jefferson | D=290936000
+r305: A=2012 | B=4 | C=La Plata | D=22035000
+r306: A=2012 | B=4 | C=Larimer | D=161163000
+r307: A=2012 | B=4 | C=Mesa | D=72571000
+r308: A=2012 | B=4 | C=Pueblo | D=71642000
+r309: A=2012 | B=4 | C=Rest of State | D=140522000
+r310: A=2012 | B=4 | C=Weld | D=158963000
+r311: A=2013 | B=1 | C=Adams | D=273475000
+r312: A=2013 | B=1 | C=Arapahoe | D=620722000
+r313: A=2013 | B=1 | C=Boulder | D=159893000
+r314: A=2013 | B=1 | C=Broomfield | D=35785000
+r315: A=2013 | B=1 | C=Denver | D=178893000
+r316: A=2013 | B=1 | C=Douglas | D=88192000
+r317: A=2013 | B=1 | C=El Paso | D=378717000
+r318: A=2013 | B=1 | C=Fremont | D=7886000
+r319: A=2013 | B=1 | C=Garfield | D=45163000
+r320: A=2013 | B=1 | C=Jefferson | D=273998000
+r321: A=2013 | B=1 | C=La Plata | D=22401000
+r322: A=2013 | B=1 | C=Larimer | D=157853000
+r323: A=2013 | B=1 | C=Mesa | D=74136000
+r324: A=2013 | B=1 | C=Pueblo | D=72362000
+r325: A=2013 | B=1 | C=Rest of State | D=132631000
+r326: A=2013 | B=1 | C=Weld | D=153280000
+r327: A=2013 | B=2 | C=Adams | D=309945000
+r328: A=2013 | B=2 | C=Arapahoe | D=702107000
+r329: A=2013 | B=2 | C=Boulder | D=179695000
+r330: A=2013 | B=2 | C=Broomfield | D=42235000
+r331: A=2013 | B=2 | C=Denver | D=202713000
+r332: A=2013 | B=2 | C=Douglas | D=108345000
+r333: A=2013 | B=2 | C=El Paso | D=416659000
+r334: A=2013 | B=2 | C=Fremont | D=10006000
+r335: A=2013 | B=2 | C=Garfield | D=53088000
+r336: A=2013 | B=2 | C=Jefferson | D=314658000
+r337: A=2013 | B=2 | C=La Plata | D=27179000
+r338: A=2013 | B=2 | C=Larimer | D=180428000
+r339: A=2013 | B=2 | C=Mesa | D=81005000
+r340: A=2013 | B=2 | C=Pueblo | D=80198000
+r341: A=2013 | B=2 | C=Rest of State | D=143023000
+r342: A=2013 | B=2 | C=Weld | D=171209000
+r343: A=2013 | B=3 | C=Adams | D=316137000
+r344: A=2013 | B=3 | C=Arapahoe | D=745398000
+r345: A=2013 | B=3 | C=Boulder | D=188585000
+r346: A=2013 | B=3 | C=Broomfield | D=45406000
+r347: A=2013 | B=3 | C=Denver | D=213029000
+r348: A=2013 | B=3 | C=Douglas | D=116794000
+r349: A=2013 | B=3 | C=El Paso | D=435720000
+r350: A=2013 | B=3 | C=Fremont | D=10272000
+r351: A=2013 | B=3 | C=Garfield | D=57841000
+r352: A=2013 | B=3 | C=Jefferson | D=330794000
+r353: A=2013 | B=3 | C=La Plata | D=28799000
+r354: A=2013 | B=3 | C=Larimer | D=194820000
+r355: A=2013 | B=3 | C=Mesa | D=80959000
+r356: A=2013 | B=3 | C=Pueblo | D=83874000
+r357: A=2013 | B=3 | C=Rest of State | D=150001000
+r358: A=2013 | B=3 | C=Weld | D=184941000
+r359: A=2013 | B=4 | C=Adams | D=275255000
+r360: A=2013 | B=4 | C=Arapahoe | D=732627000
+r361: A=2013 | B=4 | C=Boulder | D=196900000
+r362: A=2013 | B=4 | C=Broomfield | D=40346000
+r363: A=2013 | B=4 | C=Denver | D=223955000
+r364: A=2013 | B=4 | C=Douglas | D=123295000
+r365: A=2013 | B=4 | C=El Paso | D=423492000
+r366: A=2013 | B=4 | C=Fremont | D=9673000
+r367: A=2013 | B=4 | C=Garfield | D=62683000
+r368: A=2013 | B=4 | C=Jefferson | D=324108000
+r369: A=2013 | B=4 | C=La Plata | D=30899000
+r370: A=2013 | B=4 | C=Larimer | D=195480000
+r371: A=2013 | B=4 | C=Mesa | D=79573000
+r372: A=2013 | B=4 | C=Pueblo | D=76429000
+r373: A=2013 | B=4 | C=Rest of State | D=146386000
+r374: A=2013 | B=4 | C=Weld | D=178264000
+r375: A=2014 | B=1 | C=Adams | D=283396000
+r376: A=2014 | B=1 | C=Arapahoe | D=675104000
+r377: A=2014 | B=1 | C=Boulder | D=185674000
+r378: A=2014 | B=1 | C=Broomfield | D=36051000
+r379: A=2014 | B=1 | C=Denver | D=202073000
+r380: A=2014 | B=1 | C=Douglas | D=107931000
+r381: A=2014 | B=1 | C=El Paso | D=401889000
+r382: A=2014 | B=1 | C=Fremont | D=10504000
+r383: A=2014 | B=1 | C=Garfield | D=55715000
+r384: A=2014 | B=1 | C=Jefferson | D=300816000
+r385: A=2014 | B=1 | C=La Plata | D=27358000
+r386: A=2014 | B=1 | C=Larimer | D=178962000
+r387: A=2014 | B=1 | C=Mesa | D=83340000
+r388: A=2014 | B=1 | C=Pueblo | D=80844000
+r389: A=2014 | B=1 | C=Rest of State | D=136362000
+r390: A=2014 | B=1 | C=Weld | D=170625000
+r391: A=2014 | B=2 | C=Adams | D=360030000
+r392: A=2014 | B=2 | C=Arapahoe | D=754420000
+r393: A=2014 | B=2 | C=Boulder | D=203849000
+r394: A=2014 | B=2 | C=Broomfield | D=42590000
+r395: A=2014 | B=2 | C=Denver | D=220982000
+r396: A=2014 | B=2 | C=Douglas | D=121608000
+r397: A=2014 | B=2 | C=El Paso | D=443721000
+r398: A=2014 | B=2 | C=Fremont | D=10861000
+r399: A=2014 | B=2 | C=Garfield | D=69082000
+r400: A=2014 | B=2 | C=Jefferson | D=344818000
+r401: A=2014 | B=2 | C=La Plata | D=29590000
+r402: A=2014 | B=2 | C=Larimer | D=208887000
+r403: A=2014 | B=2 | C=Mesa | D=86760000
+r404: A=2014 | B=2 | C=Pueblo | D=84645000
+r405: A=2014 | B=2 | C=Rest of State | D=154778000
+r406: A=2014 | B=2 | C=Weld | D=194421000
+r407: A=2014 | B=3 | C=Adams | D=376643000
+r408: A=2014 | B=3 | C=Arapahoe | D=841601000
+r409: A=2014 | B=3 | C=Boulder | D=218816000
+r410: A=2014 | B=3 | C=Broomfield | D=46039000
+r411: A=2014 | B=3 | C=Denver | D=242122000
+r412: A=2014 | B=3 | C=Douglas | D=130007000
+r413: A=2014 | B=3 | C=El Paso | D=469418000
+r414: A=2014 | B=3 | C=Fremont | D=11600000
+r415: A=2014 | B=3 | C=Garfield | D=76284000
+r416: A=2014 | B=3 | C=Jefferson | D=381093000
+r417: A=2014 | B=3 | C=La Plata | D=33303000
+r418: A=2014 | B=3 | C=Larimer | D=234870000
+r419: A=2014 | B=3 | C=Mesa | D=94968000
+r420: A=2014 | B=3 | C=Pueblo | D=93183000
+r421: A=2014 | B=3 | C=Rest of State | D=162490000
+r422: A=2014 | B=3 | C=Weld | D=211909000
+r423: A=2014 | B=4 | C=Adams | D=360045000
+r424: A=2014 | B=4 | C=Arapahoe | D=842332000
+r425: A=2014 | B=4 | C=Boulder | D=220250000
+r426: A=2014 | B=4 | C=Broomfield | D=38690000
+r427: A=2014 | B=4 | C=Denver | D=231237000
+r428: A=2014 | B=4 | C=Douglas | D=135400000
+r429: A=2014 | B=4 | C=El Paso | D=445584000
+r430: A=2014 | B=4 | C=Fremont | D=10579000
+r431: A=2014 | B=4 | C=Garfield | D=69763000
+r432: A=2014 | B=4 | C=Jefferson | D=360044000
+r433: A=2014 | B=4 | C=La Plata | D=34040000
+r434: A=2014 | B=4 | C=Larimer | D=224967000
+r435: A=2014 | B=4 | C=Mesa | D=87967000
+r436: A=2014 | B=4 | C=Pueblo | D=85225000
+r437: A=2014 | B=4 | C=Rest of State | D=164383000
+r438: A=2014 | B=4 | C=Weld | D=189949000
+r439: A=2015 | B=1 | C=Adams | D=333871000
+r440: A=2015 | B=1 | C=Arapahoe | D=775994000
+r441: A=2015 | B=1 | C=Boulder | D=202783000
+r442: A=2015 | B=1 | C=Broomfield | D=42272000
+r443: A=2015 | B=1 | C=Denver | D=219502000
+r444: A=2015 | B=1 | C=Douglas | D=124919000
+r445: A=2015 | B=1 | C=El Paso | D=433030000
+r446: A=2015 | B=1 | C=Fremont | D=11133000
+r447: A=2015 | B=1 | C=Garfield | D=59708000
+r448: A=2015 | B=1 | C=Jefferson | D=339280000
+r449: A=2015 | B=1 | C=La Plata | D=31148000
+r450: A=2015 | B=1 | C=Larimer | D=209631000
+r451: A=2015 | B=1 | C=Mesa | D=88637000
+r452: A=2015 | B=1 | C=Pueblo | D=94442000
+r453: A=2015 | B=1 | C=Rest of State | D=150149000
+r454: A=2015 | B=1 | C=Weld | D=174774000
+r455: A=2015 | B=2 | C=Adams | D=399131000
+r456: A=2015 | B=2 | C=Arapahoe | D=849884000
+r457: A=2015 | B=2 | C=Boulder | D=224158000
+r458: A=2015 | B=2 | C=Broomfield | D=46717000
+r459: A=2015 | B=2 | C=Denver | D=248344000
+r460: A=2015 | B=2 | C=Douglas | D=142661000
+r461: A=2015 | B=2 | C=El Paso | D=465224000
+r462: A=2015 | B=2 | C=Fremont | D=12722000
+r463: A=2015 | B=2 | C=Garfield | D=65984000
+r464: A=2015 | B=2 | C=Jefferson | D=378957000
+r465: A=2015 | B=2 | C=La Plata | D=33738000
+r466: A=2015 | B=2 | C=Larimer | D=223306000
+r467: A=2015 | B=2 | C=Mesa | D=94043000
+r468: A=2015 | B=2 | C=Pueblo | D=99510000
+r469: A=2015 | B=2 | C=Rest of State | D=160684000
+r470: A=2015 | B=2 | C=Weld | D=197771000
+r471: A=2015 | B=3 | C=Adams | D=404160000
+r472: A=2015 | B=3 | C=Arapahoe | D=916910000
+r473: A=2015 | B=3 | C=Boulder | D=237226000
+r474: A=2015 | B=3 | C=Broomfield | D=52778000
+r475: A=2015 | B=3 | C=Denver | D=249455000
+r476: A=2015 | B=3 | C=Douglas | D=167915000
+r477: A=2015 | B=3 | C=El Paso | D=506447000
+r478: A=2015 | B=3 | C=Fremont | D=13905000
+r479: A=2015 | B=3 | C=Garfield | D=71474000
+r480: A=2015 | B=3 | C=Jefferson | D=415789000
+r481: A=2015 | B=3 | C=La Plata | D=36524000
+r482: A=2015 | B=3 | C=Larimer | D=254019000
+r483: A=2015 | B=3 | C=Mesa | D=99615000
+r484: A=2015 | B=3 | C=Pueblo | D=104210000
+r485: A=2015 | B=3 | C=Rest of State | D=175061000
+r486: A=2015 | B=3 | C=Weld | D=210952000
+r487: A=2015 | B=4 | C=Adams | D=374341000
+r488: A=2015 | B=4 | C=Arapahoe | D=865649000
+r489: A=2015 | B=4 | C=Boulder | D=228883000
+r490: A=2015 | B=4 | C=Broomfield | D=44678000
+r491: A=2015 | B=4 | C=Denver | D=226359000
+r492: A=2015 | B=4 | C=Douglas | D=161211000
+r493: A=2015 | B=4 | C=El Paso | D=474267000
+r494: A=2015 | B=4 | C=Fremont | D=12039000
+r495: A=2015 | B=4 | C=Garfield | D=67262000
+r496: A=2015 | B=4 | C=Jefferson | D=388977000
+r497: A=2015 | B=4 | C=La Plata | D=35742000
+r498: A=2015 | B=4 | C=Larimer | D=244327000
+r499: A=2015 | B=4 | C=Mesa | D=88202000
+r500: A=2015 | B=4 | C=Pueblo | D=94606000
+r501: A=2015 | B=4 | C=Rest of State | D=157059000
+r502: A=2015 | B=4 | C=Weld | D=192583000

@@ -1,0 +1,30 @@
+{
+ "file": "nr_budget_harriscount_fy2024_adopted_budget_volume_i_tables.xlsx",
+ "sheets": [
+  {
+   "name": "General Fund",
+   "rows": 102,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Other General Fund Group",
+   "rows": 68,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Non-General Funds",
+   "rows": 305,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "Forfeited Asset Funds",
+   "rows": 163,
+   "cols": 9,
+   "shown_whole": true
+  }
+ ],
+ "chars": 47364
+}

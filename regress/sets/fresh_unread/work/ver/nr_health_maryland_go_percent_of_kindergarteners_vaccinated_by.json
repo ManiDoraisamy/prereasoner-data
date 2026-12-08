@@ -1,0 +1,35 @@
+{
+ "id": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by",
+ "answers": [
+  {
+   "id": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#1",
+   "answer": "558",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=5)\nallegany_public = df[(df['County'] == 'Allegany') & (df['Type of School'].str.contains('Public', case=False, na=False))]\nenrollment = pd.to_numeric(allegany_public['Total Number of Enrolled Kindergarten Students'], errors='coerce')\nresult = int(enrollment.sum())"
+  },
+  {
+   "id": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#2",
+   "answer": "83.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=5)\nworcester_public = df[(df['County'] == 'Worcester') & (df['Type of School'].str.contains('Public', case=False, na=False))].copy()\nworcester_public['Enrollment'] = pd.to_numeric(worcester_public['Total Number of Enrolled Kindergarten Students'], errors='coerce')\nresult = float(worcester_public['Enrollment'].dropna().mean())"
+  },
+  {
+   "id": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#3",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=5)\nallegany = df[df['County'] == 'Allegany'].copy()\nallegany['Hep_B_num'] = pd.to_numeric(allegany['% Hep B'], errors='coerce')\nresult = int((allegany['Hep_B_num'] == 100).sum())"
+  },
+  {
+   "id": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#4",
+   "answer": "449",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=5)\nworcester = df[df['County'] == 'Worcester']\nenrollment = pd.to_numeric(worcester['Total Number of Enrolled Kindergarten Students'], errors='coerce')\nresult = int(enrollment.sum())"
+  },
+  {
+   "id": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#5",
+   "answer": "Montgomery",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=5)\nresult = str(df['County'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by#6",
+   "answer": "[\"Ocean City Elementary School\", \"Showell Elementary School\", \"Pocomoke Elementary School\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_health_maryland_go_percent_of_kindergarteners_vaccinated_by.xlsx', sheet_name='Kindergarten', header=5)\nworcester = df[df['County'] == 'Worcester'].copy()\nworcester['Enrollment'] = pd.to_numeric(worcester['Total Number of Enrolled Kindergarten Students'], errors='coerce')\ntop3 = worcester.sort_values(by='Enrollment', ascending=False).head(3)\nresult = top3['School Name'].tolist()"
+  }
+ ]
+}

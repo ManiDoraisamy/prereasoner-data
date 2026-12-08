@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_nola_gov_municipal_building_energy_use.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 21204,
+   "cols": 59,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 57734
+}

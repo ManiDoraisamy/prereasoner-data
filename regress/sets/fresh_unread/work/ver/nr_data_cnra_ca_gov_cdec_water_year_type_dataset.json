@@ -1,0 +1,15 @@
+{
+ "id": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset",
+ "answers": [
+  {
+   "id": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#13",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nfiltered = df[(df['Area'] == 'Sacramento Valley') & (df['WY'] >= 2000) & (df['WY'] <= 2024) & (df['WYT'] == 'AN')]\nresult = len(filtered)"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset#16",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx', sheet_name='Sheet1')\nfiltered = df[(df['Area'] == 'San Joaquin Valley') & (df['WY'] >= 2000) & (df['WY'] <= 2024) & (df['WYT'] == 'BN')]\nresult = len(filtered)"
+  }
+ ]
+}

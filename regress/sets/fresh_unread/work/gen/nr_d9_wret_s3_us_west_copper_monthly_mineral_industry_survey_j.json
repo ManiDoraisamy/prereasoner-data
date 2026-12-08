@@ -1,0 +1,66 @@
+{
+ "id": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j",
+ "file": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx",
+ "questions": [
+  {
+   "question": "months in 2024 with total recoverable copper mine production above 88,000 metric tons",
+   "sheet": "T2",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T2', header=None)\nmonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']\nmask = df[0].astype(str).str.strip().isin(months)\ndf_2024 = df[mask].iloc[:12]\nval_col = pd.to_numeric(df_2024[3], errors='coerce')\nresult = int((val_col > 88000).sum())",
+   "qid": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#1"
+  },
+  {
+   "question": "What was the average monthly COMEX first position settlement price for refined copper during the first quarter of 2024, in cents per pound?",
+   "sheet": "T11",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "386.171",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T11', header=None)\nq1_months = ['January', 'February', 'March']\nmask = df[0].astype(str).str.strip().isin(q1_months)\ndf_q1 = df[mask].iloc[:3]\nprices = pd.to_numeric(df_q1[1], errors='coerce')\nresult = round(float(prices.mean()), 3)",
+   "qid": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#2"
+  },
+  {
+   "question": "In January 2025, what was the total volume of refined copper imported into the United States from individual countries that supplied more than 1,000 metric tons each?",
+   "sheet": "T13",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "76490",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T13', header=None)\ndata_rows = []\nfor idx in range(len(df)):\n    val = str(df.iloc[idx, 0]).strip()\n    if val in ['Other', 'Total']:\n        break\n    if idx >= 5 and val != 'nan':\n        data_rows.append(idx)\n\nrefined_vals = []\nfor r in data_rows:\n    raw = str(df.iloc[r, 8]).replace(',', '').strip()\n    clean = re.sub(r'[^\\d.]', '', raw)\n    if clean:\n        v = float(clean)\n        if v > 1000:\n            refined_vals.append(v)\n\nresult = int(sum(refined_vals))",
+   "qid": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#3"
+  },
+  {
+   "question": "total refined copper consumed by wire-rod mills in fourth quarter 2024",
+   "sheet": "T7",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "274800",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T7', header=None)\nq4_months = ['October', 'November', 'December']\nmask = df[0].astype(str).str.strip().isin(q4_months)\ndf_q4 = df[mask].iloc[:3]\nvals = pd.to_numeric(df_q4[2].astype(str).str.replace(',', '').str.extract(r'(\\d+)', expand=False), errors='coerce')\nresult = int(vals.sum())",
+   "qid": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#4"
+  },
+  {
+   "question": "top 3 export destinations for us refined copper in 2024",
+   "sheet": "T14",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Mexico\", \"Canada\", \"Malaysia\"]",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T14', header=None)\ndestinations = []\nfor idx in range(len(df)):\n    country = str(df.iloc[idx, 0]).strip()\n    if country in ['Other', 'Total']:\n        break\n    if idx >= 5 and country != 'nan':\n        val_str = str(df.iloc[idx, 7]).replace(',', '').strip()\n        clean = re.sub(r'[^\\d.]', '', val_str)\n        if clean:\n            destinations.append((country, float(clean)))\n\ndestinations.sort(key=lambda x: x[1], reverse=True)\nresult = [x[0] for x in destinations[:3]]",
+   "qid": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#5"
+  },
+  {
+   "question": "Did the United States import a greater volume of refined copper from Canada or Chile during 2024?",
+   "sheet": "T13",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Chile",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx', sheet_name='T13', header=None)\ntarget_countries = ['Canada', 'Chile']\nvolumes = {}\nfor idx in range(len(df)):\n    country = str(df.iloc[idx, 0]).strip()\n    if country in target_countries:\n        val_str = str(df.iloc[idx, 7]).replace(',', '').strip()\n        clean = re.sub(r'[^\\d.]', '', val_str)\n        volumes[country] = float(clean)\n\nresult = max(volumes, key=volumes.get)",
+   "qid": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j#6"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "nr_doh_wa_gov_hospital_financial_ratios",
+ "file": "nr_doh_wa_gov_hospital_financial_ratios.xlsx",
+ "questions": [
+  {
+   "question": "number of years swedish first hill had a negative operating margin between 1992 and 2017",
+   "sheet": "Ratios",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyear_row = df.iloc[2]\nyear_cols = {}\nfor col_idx, val in year_row.items():\n    try:\n        y = int(val)\n        if 1992 <= y <= 2017:\n            year_cols[y] = col_idx\n    except (ValueError, TypeError):\n        pass\n\nhosp_mask = df[1].astype(str).str.strip().str.upper() == 'SWEDISH FIRST HILL'\nhosp_idx = df[hosp_mask].index[0]\nsub_df = df.iloc[hosp_idx : hosp_idx + 32]\nop_margin_row = sub_df[sub_df[2].astype(str).str.strip().str.lower() == 'operating margin'].iloc[0]\n\nneg_count = 0\nfor y, col in year_cols.items():\n    val = float(op_margin_row[col])\n    if val < 0:\n        neg_count += 1\n\nresult = neg_count",
+   "qid": "nr_doh_wa_gov_hospital_financial_ratios#1"
+  },
+  {
+   "question": "What was the average financial viability index for Swedish First Hill from 2013 through 2017?",
+   "sheet": "Ratios",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "0.252",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyear_row = df.iloc[2]\nyear_cols = {int(val): col for col, val in year_row.items() if str(val).isdigit()}\n\nhosp_idx = df[df[1].astype(str).str.strip().str.upper() == 'SWEDISH FIRST HILL'].index[0]\nsub_df = df.iloc[hosp_idx : hosp_idx + 32]\nfvi_row = sub_df[sub_df[2].astype(str).str.strip().str.lower() == 'financial viability index'].iloc[0]\n\nvals = [float(fvi_row[year_cols[y]]) for y in range(2013, 2018)]\nresult = round(sum(vals) / len(vals), 4)",
+   "qid": "nr_doh_wa_gov_hospital_financial_ratios#2"
+  },
+  {
+   "question": "swedish first hill sum of financial viability index values above 1.5 from 1992 to 2017",
+   "sheet": "Ratios",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5.181",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyear_row = df.iloc[2]\nyear_cols = {int(val): col for col, val in year_row.items() if str(val).isdigit() and 1992 <= int(val) <= 2017}\n\nhosp_idx = df[df[1].astype(str).str.strip().str.upper() == 'SWEDISH FIRST HILL'].index[0]\nsub_df = df.iloc[hosp_idx : hosp_idx + 32]\nfvi_row = sub_df[sub_df[2].astype(str).str.strip().str.lower() == 'financial viability index'].iloc[0]\n\nvals = [float(fvi_row[col]) for y, col in year_cols.items() if float(fvi_row[col]) > 1.5]\nresult = round(sum(vals), 3)",
+   "qid": "nr_doh_wa_gov_hospital_financial_ratios#3"
+  },
+  {
+   "question": "What was the average financial viability index for Swedish First Hill across the four years from 1993 through 1996?",
+   "sheet": "Ratios",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1.1125",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyear_row = df.iloc[2]\nyear_cols = {int(val): col for col, val in year_row.items() if str(val).isdigit()}\n\nhosp_idx = df[df[1].astype(str).str.strip().str.upper() == 'SWEDISH FIRST HILL'].index[0]\nsub_df = df.iloc[hosp_idx : hosp_idx + 32]\nfvi_row = sub_df[sub_df[2].astype(str).str.strip().str.lower() == 'financial viability index'].iloc[0]\n\nvals = [float(fvi_row[year_cols[y]]) for y in range(1993, 1997)]\nresult = round(sum(vals) / len(vals), 4)",
+   "qid": "nr_doh_wa_gov_hospital_financial_ratios#4"
+  },
+  {
+   "question": "year swedish first hill had its lowest financial viability index",
+   "sheet": "Ratios",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2015",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyear_row = df.iloc[2]\nyear_cols = {int(val): col for col, val in year_row.items() if str(val).isdigit() and 1992 <= int(val) <= 2017}\n\nhosp_idx = df[df[1].astype(str).str.strip().str.upper() == 'SWEDISH FIRST HILL'].index[0]\nsub_df = df.iloc[hosp_idx : hosp_idx + 32]\nfvi_row = sub_df[sub_df[2].astype(str).str.strip().str.lower() == 'financial viability index'].iloc[0]\n\nmin_val = float('inf')\nmin_year = None\nfor y, col in year_cols.items():\n    val = float(fvi_row[col])\n    if val < min_val:\n        min_val = val\n        min_year = y\n\nresult = str(min_year)",
+   "qid": "nr_doh_wa_gov_hospital_financial_ratios#5"
+  },
+  {
+   "question": "Did Swedish First Hill record a positive total margin in 2016?",
+   "sheet": "Ratios",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyear_row = df.iloc[2]\nyear_col = [col for col, val in year_row.items() if str(val).strip() == '2016'][0]\n\nhosp_idx = df[df[1].astype(str).str.strip().str.upper() == 'SWEDISH FIRST HILL'].index[0]\nsub_df = df.iloc[hosp_idx : hosp_idx + 32]\nmargin_row = sub_df[sub_df[2].astype(str).str.strip().str.lower() == 'total margin'].iloc[0]\n\nval = float(margin_row[year_col])\nresult = 'yes' if val > 0 else 'no'",
+   "qid": "nr_doh_wa_gov_hospital_financial_ratios#6"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+FILE nr_data_milwaukee_gov_citizen_complaints_against_police_and_fi.xlsx (Excel workbook) with 2 sheet(s): ["Graph", "Table"]
+
+### Sheet "Table": 76 rows x 33 columns (Excel rows 1..76, columns A..AG)
+merged cells: AF49:AF50, A1:AG1, AB4:AB5, P34:P35, Q64:Q65, AC64:AC65, H34:H35, Y19:Y20, AE48:AG48, T64:T65, L4:L5, W18:Y18, S34:S35, E49:E50, AF64:AF65, G49:G50, AE19:AE20, G63:I63, Q49:Q50, AG19:AG20, S49:S50, S63:U63, C18:E18, D64:D65, K3:M3, O19:O20, O33:Q33, AE4:AE5, AG4:AG5, AE18:AG18, S3:U3, D34:D35, M34:M35, D49:D50, C4:C5, E4:E5, AA19:AA20, E64:E65, AA34:AA35, W64:W65
+(whole sheet shown; Excel row numbers)
+r1: A=Citizen complaints submitted to the Milwaukee Fire and Police Commission \nPending = numbe...
+r2: (blank)
+r3: C=2018 Q1 | G=2018 Q2 | K=2018 Q3 | O=2018 Q4 | S=2019 Q1 | W=2019 Q2 | AA=2019 Q3 | AE=2019 Q4
+r4: C=Pending | D=New | E=Closed | G=Pending | H=New | I=Closed | K=Pending | L=New | M=Closed | O=Pending | P=New | Q=Closed | S=Pending | T=New | U=Closed | W=Pending | X=New | Y=Closed | AA=Pending | AB=New | AC=Closed | AE=Pending | AF=New | AG=Closed
+r5: A=Race/Ethnicity based
+r6: A=Traffic Stop | C=0 | D=0 | E=0 | G=0 | H=1 | I=0 | K=1 | L=0 | M=0 | O=1 | P=0 | Q=1 | S=0 | T=0 | U=0 | W=0 | X=1 | Y=1 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r7: A=Field Interview | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=1 | AC=1 | AE=0 | AF=0 | AG=0
+r8: A=No-action encounter | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r9: A=Frisk | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r10: A=Search | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r11: A=Unjustified
+r12: A=Traffic Stop | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=1 | U=1 | W=0 | X=1 | Y=1 | AA=1 | AB=2 | AC=1 | AE=1 | AF=4 | AG=4
+r13: A=Field Interview | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r14: A=No-action encounter | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r15: A=Frisk | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r16: A=Search | C=0 | D=0 | E=0 | G=0 | H=1 | I=1 | K=0 | L=1 | M=1 | O=0 | P=1 | Q=1 | S=0 | T=1 | U=1 | W=0 | X=2 | Y=2 | AA=2 | AB=3 | AC=1 | AE=2 | AF=5 | AG=5
+r17: (blank)
+r18: C=2020 Q1 | G=2020 Q2 | K=2020 Q3 | O=2020 Q4 | S=2021 Q1 | W=2021 Q2 | AA=2021 Q3 | AE=2021 Q4
+r19: C=Pending | D=New | E=Closed | G=Pending | H=New | I=Closed | K=Pending | L=New | M=Closed | O=Pending | P=New | Q=Closed | S=Pending | T=New | U=Closed | W=Pending | X=New | Y=Closed | AA=Pending | AB=New | AC=Closed | AE=Pending | AF=New | AG=Closed
+r20: A=Race/Ethnicity based
+r21: A=Traffic Stop | C=0 | D=0 | E=0 | G=0 | H=1 | I=0 | K=1 | L=0 | M=0 | O=0 | P=1 | Q=1 | S=0 | T=0 | U=1 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r22: A=Field Interview | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=1 | AC=1 | AE=0 | AF=0 | AG=0
+r23: A=No-action encounter | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=1 | M=0 | O=0 | P=0 | Q=1 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r24: A=Frisk | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r25: A=Search | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r26: A=Unjustified
+r27: A=Traffic Stop | C=1 | D=4 | E=1 | G=1 | H=0 | I=3 | K=1 | L=3 | M=0 | O=3 | P=2 | Q=1 | S=0 | T=0 | U=5 | W=0 | X=3 | Y=0 | AA=1 | AB=1 | AC=2 | AE=1 | AF=0 | AG=1
+r28: A=Field Interview | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r29: A=No-action encounter | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r30: A=Frisk | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r31: A=Search | C=1 | D=3 | E=3 | G=1 | H=3 | I=4 | K=1 | L=3 | M=1 | O=2 | P=0 | Q=1 | S=0 | T=3 | U=4 | W=1 | X=1 | Y=0 | AA=0 | AB=1 | AC=2 | AE=0 | AF=3 | AG=2
+r32: (blank)
+r33: C=2022 Q1 | G=2022 Q2 | K=2022 Q3 | O=2022 Q4 | S=2023 Q1 | W=2023 Q2 | AA=2023 Q3 | AE=2023 Q4
+r34: C=Pending | D=New | E=Closed | G=Pending | H=New | I=Closed | K=Pending | L=New | M=Closed | O=Pending | P=New | Q=Closed | S=Pending | T=New | U=Closed | W=Pending | X=New | Y=Closed | AA=Pending | AB=New | AC=Closed | AE=Pending | AF=New | AG=Closed
+r35: A=Race/Ethnicity based
+r36: A=Traffic Stop | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=1 | Y=0 | AA=0 | AB=0 | AC=1 | AE=0 | AF=0 | AG=0
+r37: A=Field Interview | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r38: A=No-action encounter | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r39: A=Frisk | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r40: A=Search | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r41: A=Unjustified
+r42: A=Traffic Stop | C=1 | D=0 | E=0 | G=0 | H=0 | I=1 | K=0 | L=0 | M=0 | O=0 | P=1 | Q=1 | S=0 | T=3 | U=1 | W=1 | X=1 | Y=1 | AA=1 | AB=1 | AC=2 | AE=1 | AF=1 | AG=0
+r43: A=Field Interview | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r44: A=No-action encounter | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r45: A=Frisk | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r46: A=Search | C=2 | D=0 | E=0 | G=2 | H=2 | I=0 | K=3 | L=6 | M=6 | O=4 | P=0 | Q=1 | S=2 | T=5 | U=3 | W=4 | X=3 | Y=2 | AA=7 | AB=6 | AC=1 | AE=9 | AF=3 | AG=4
+r47: (blank)
+r48: C=2024 Q1 | G=2024 Q2 | K=2024 Q3 | O=2024 Q4 | S=2025 Q1 | W=2025 Q2 | AA=2025 Q3 | AE=2025 Q4
+r49: C=Pending | D=New | E=Closed | G=Pending | H=New | I=Closed | K=Pending | L=New | M=Closed | O=Pending | P=New | Q=Closed | S=Pending | T=New | U=Closed | W=Pending | X=New | Y=Closed | AA=Pending | AB=New | AC=Closed | AE=Pending | AF=New | AG=Closed
+r50: A=Race/Ethnicity based
+r51: A=Traffic Stop | C=0 | D=1 | E=0 | G=1 | H=0 | I=0 | K=0 | L=0 | M=1 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r52: A=Field Interview | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r53: A=No-action encounter | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r54: A=Frisk | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r55: A=Search | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r56: A=Unjustified
+r57: A=Traffic Stop | C=1 | D=1 | E=1 | G=2 | H=0 | I=0 | K=0 | L=1 | M=3 | O=0 | P=4 | Q=1 | S=1 | T=1 | U=3 | W=0 | X=2 | Y=2 | AA=0 | AB=3 | AC=2 | AE=0 | AF=0 | AG=0
+r58: A=Field Interview | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r59: A=No-action encounter | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r60: A=Frisk | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=1 | Y=1 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r61: A=Search | C=8 | D=5 | E=5 | G=10 | H=6 | I=1 | K=13 | L=2 | M=3 | O=10 | P=6 | Q=6 | S=9 | T=2 | U=6 | W=4 | X=8 | Y=11 | AA=3 | AB=3 | AC=5 | AE=0 | AF=0 | AG=0
+r62: (blank)
+r63: C=2026 Q1 | G=2026 Q2 | K=2026 Q3 | O=2026 Q4 | S=2027 Q1 | W=2027 Q2 | AA=2027 Q3 | AE=2027 Q4
+r64: C=Pending | D=New | E=Closed | G=Pending | H=New | I=Closed | K=Pending | L=New | M=Closed | O=Pending | P=New | Q=Closed | S=Pending | T=New | U=Closed | W=Pending | X=New | Y=Closed | AA=Pending | AB=New | AC=Closed | AE=Pending | AF=New | AG=Closed
+r65: A=Race/Ethnicity based
+r66: A=Traffic Stop | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r67: A=Field Interview | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r68: A=No-action encounter | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r69: A=Frisk | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r70: A=Search | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r71: A=Unjustified
+r72: A=Traffic Stop | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r73: A=Field Interview | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r74: A=No-action encounter | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r75: A=Frisk | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0
+r76: A=Search | C=0 | D=0 | E=0 | G=0 | H=0 | I=0 | K=0 | L=0 | M=0 | O=0 | P=0 | Q=0 | S=0 | T=0 | U=0 | W=0 | X=0 | Y=0 | AA=0 | AB=0 | AC=0 | AE=0 | AF=0 | AG=0

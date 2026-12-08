@@ -1,0 +1,35 @@
+{
+ "id": "nr_dallasopendata_com_revenue_budget",
+ "answers": [
+  {
+   "id": "nr_dallasopendata_com_revenue_budget#1",
+   "answer": "647",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = int((df['FUNDTYPE'] == 'General Fund').sum())"
+  },
+  {
+   "id": "nr_dallasopendata_com_revenue_budget#2",
+   "answer": "714073",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = float(df[(df['BFY'] == 2027) & (df['FUNDTYPE'] == 'Other - State Reimbursements')]['BUDCURR'].sum())"
+  },
+  {
+   "id": "nr_dallasopendata_com_revenue_budget#3",
+   "answer": "477371642",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = float(df[(df['BFY'] == 2026) & (df['FUNDTYPE'] == 'General Obligation Debt Service')]['BUDCURR'].sum())"
+  },
+  {
+   "id": "nr_dallasopendata_com_revenue_budget#4",
+   "answer": "142814.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = float(df[(df['BFY'] == 2027) & (df['FUNDTYPE'] == 'Other - State Reimbursements')]['BUDCURR'].mean())"
+  },
+  {
+   "id": "nr_dallasopendata_com_revenue_budget#5",
+   "answer": "Office of Budget and Management Services",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = str(df['DEPARTMENT'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_dallasopendata_com_revenue_budget#6",
+   "answer": "[\"Office of Budget and Management Services\", \"Planning and Development\", \"Park and Recreation\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_revenue_budget.csv')\nresult = df['DEPARTMENT'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

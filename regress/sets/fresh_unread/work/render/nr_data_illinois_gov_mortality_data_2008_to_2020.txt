@@ -1,0 +1,88 @@
+FILE nr_data_illinois_gov_mortality_data_2008_to_2020.csv (CSV). pandas.read_csv gives 220935 data rows x 9 columns.
+Columns and pandas dtypes: Cause of Death (str); County (str); sex (str); Race Ethnicity (str); Year (int64); Population Estimate (int64); Death (str); Crude Death Rate per 100,000 Population (str); Age Adjusted Death Rate per 100,000 Population (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Cause of Death | B=County | C=sex | D=Race Ethnicity | E=Year | F=Population Estimate | G=Death | H=Crude Death Rate per 100,000 Population | I=Age Adjusted Death Rate per 100,000 Population
+r2: A=All | B=Illinois | C=All | D=All | E=2008 | F=12901563 | G=103069 | H=798.89 | I=767.97
+r3: A=All | B=Illinois | C=All | D=All | E=2009 | F=12910409 | G=99896 | H=773.76 | I=742.34
+r4: A=All | B=Illinois | C=All | D=All | E=2010 | F=12944410 | G=99624 | H=769.63 | I=723.35
+r5: A=All | B=Illinois | C=All | D=All | E=2011 | F=12869257 | G=101291 | H=787.08 | I=732.98
+r6: A=All | B=Illinois | C=All | D=All | E=2012 | F=12875255 | G=102433 | H=795.58 | I=728.77
+r7: A=All | B=Illinois | C=All | D=All | E=2013 | F=12882135 | G=103409 | H=802.73 | I=724.04
+r8: A=All | B=Illinois | C=All | D=All | E=2014 | F=12880580 | G=105296 | H=817.48 | I=726.08
+r9: A=All | B=Illinois | C=All | D=All | E=2015 | F=12859995 | G=106879 | H=831.10 | I=728.41
+r10: A=All | B=Illinois | C=All | D=All | E=2016 | F=12801539 | G=107041 | H=836.16 | I=724.45
+r11: A=All | B=Illinois | C=All | D=All | E=2017 | F=12802023 | G=109726 | H=857.10 | I=724.22
+r12: A=All | B=Illinois | C=All | D=All | E=2018 | F=12741080 | G=110012 | H=863.44 | I=716.82
+r13: A=All | B=Illinois | C=All | D=All | E=2019 | F=12671821 | G=108937 | H=859.68 | I=703.35
+r14: A=All | B=Illinois | C=All | D=All | E=2020 | F=12587530 | G=132701 | H=1054.23 | I=850.92
+r15: A=All | B=Illinois | C=All | D=H | E=2008 | F=1967121 | G=3773 | H=191.80 | I=420.45
+r16: A=All | B=Illinois | C=All | D=H | E=2009 | F=1968599 | G=3834 | H=194.76 | I=413.86
+r17: A=All | B=Illinois | C=All | D=H | E=2010 | F=2001385 | G=3905 | H=195.11 | I=418.79
+r18: A=All | B=Illinois | C=All | D=H | E=2011 | F=2079697 | G=4187 | H=201.33 | I=463.93
+r19: A=All | B=Illinois | C=All | D=H | E=2012 | F=2101208 | G=4434 | H=211.02 | I=468.96
+r20: A=All | B=Illinois | C=All | D=H | E=2013 | F=2121248 | G=4511 | H=212.66 | I=455.57
+r21: A=All | B=Illinois | C=All | D=H | E=2014 | F=2152974 | G=4737 | H=220.02 | I=450.13
+r22: A=All | B=Illinois | C=All | D=H | E=2015 | F=2175116 | G=5029 | H=231.21 | I=452.49
+r23: A=All | B=Illinois | C=All | D=H | E=2016 | F=2181439 | G=5391 | H=247.13 | I=457.31
+r24: A=All | B=Illinois | C=All | D=H | E=2017 | F=2209337 | G=5493 | H=248.63 | I=443.49
+r25: A=All | B=Illinois | C=All | D=H | E=2018 | F=2214142 | G=5917 | H=267.24 | I=461.64
+r26: A=All | B=Illinois | C=All | D=H | E=2019 | F=2219882 | G=6087 | H=274.20 | I=455.01
+r27: A=All | B=Illinois | C=All | D=H | E=2020 | F=2219748 | G=9596 | H=432.30 | I=689.12
+r28: A=All | B=Illinois | C=All | D=NHB | E=2008 | F=1912310 | G=15287 | H=799.40 | I=994.60
+r29: A=All | B=Illinois | C=All | D=NHB | E=2009 | F=1919395 | G=15058 | H=784.52 | I=978.47
+r30: A=All | B=Illinois | C=All | D=NHB | E=2010 | F=1915110 | G=15031 | H=784.86 | I=961.01
+r31: A=All | B=Illinois | C=All | D=NHB | E=2011 | F=1895511 | G=15121 | H=797.73 | I=938.83
+r32: A=All | B=Illinois | C=All | D=NHB | E=2012 | F=1891609 | G=15516 | H=820.25 | I=940.37
+r33: A=All | B=Illinois | C=All | D=NHB | E=2013 | F=1887329 | G=15625 | H=827.89 | I=931.33
+r34: A=All | B=Illinois | C=All | D=NHB | E=2014 | F=1885164 | G=15940 | H=845.55 | I=928.94
+r35: A=All | B=Illinois | C=All | D=NHB | E=2015 | F=1882676 | G=16339 | H=867.86 | I=930.42
+... sampled rows:
+r36863: A=Diseases of heart (heart disease) | B=Pulaski | C=All | D=All | E=2014 | F=5815 | G=29 | H=498.71 | I=333.30
+r45674: A=Malignant neoplasms (cancer) | B=De Witt | C=All | D=NHO | E=2011 | F=110 | G=0 | H=0.00 | I=0.00
+r47226: A=Malignant neoplasms (cancer) | B=Franklin | C=All | D=NHB | E=2015 | F=374 | G=0 | H=0.00 | I=0.00
+r59981: A=Malignant neoplasms (cancer) | B=Wabash | C=F | D=NHO | E=2018 | F=72 | G=0 | H=0.00 | I=0.00
+r78461: A=Cerebrovascular diseases (stroke) | B=Shelby | C=F | D=All | E=2012 | F=11178 | G=- | H=- | I=-
+r83698: A=Chronic lower respiratory diseases | B=Christian | C=All | D=NHO | E=2010 | F=394 | G=0 | H=0.00 | I=0.00
+r85808: A=Chronic lower respiratory diseases | B=Du Page | C=All | D=All | E=2014 | F=932708 | G=315 | H=33.77 | I=31.23
+r85990: A=Chronic lower respiratory diseases | B=Du Page | C=M | D=NHW | E=2014 | F=314024 | G=117 | H=37.26 | I=35.09
+r92291: A=Chronic lower respiratory diseases | B=Macon | C=All | D=NHW | E=2010 | F=87566 | G=58 | H=66.24 | I=43.02
+r97851: A=Chronic lower respiratory diseases | B=Sangamon | C=M | D=H | E=2019 | F=2328 | G=0 | H=0.00 | I=0.00
+r105080: A=Accidents (unintentional injuries) | B=Cumberland | C=M | D=NHB | E=2020 | F=50 | G=0 | H=0.00 | I=0.00
+r105565: A=Accidents (unintentional injuries) | B=Douglas | C=F | D=All | E=2011 | F=10075 | G=- | H=- | I=-
+r117421: A=Accidents (unintentional injuries) | B=Saline | C=All | D=NHB | E=2011 | F=1187 | G=- | H=- | I=-
+r123567: A=Alzheimer's disease | B=Christian | C=M | D=All | E=2008 | F=17381 | G=- | H=- | I=-
+r139392: A=Alzheimer's disease | B=Vermilion | C=M | D=NHB | E=2012 | F=5770 | G=- | H=- | I=-
+r139822: A=Alzheimer's disease | B=Washington | C=All | D=All | E=2013 | F=14448 | G=- | H=- | I=-
+r142998: A=Diabetes mellitus (diabetes) | B=Cass | C=All | D=NHW | E=2017 | F=9536 | G=- | H=- | I=-
+r146749: A=Diabetes mellitus (diabetes) | B=Franklin | C=F | D=NHO | E=2011 | F=161 | G=- | H=- | I=-
+r148489: A=Diabetes mellitus (diabetes) | B=Henry | C=F | D=NHB | E=2009 | F=458 | G=0 | H=0.00 | I=0.00
+r155593: A=Diabetes mellitus (diabetes) | B=Perry | C=M | D=NHO | E=2015 | F=93 | G=0 | H=0.00 | I=0.00
+r169022: A=Nephritis, nephrotic syndrome and nephrosis (kidney disease) | B=Jasper | C=F | D=NHW | E=2014 | F=4720 | G=- | H=- | I=-
+r173373: A=Nephritis, nephrotic syndrome and nephrosis (kidney disease) | B=Mcdonough | C=M | D=NHO | E=2009 | F=479 | G=0 | H=0.00 | I=0.00
+r183534: A=Influenza and pneumonia | B=Clay | C=All | D=NHB | E=2013 | F=105 | G=0 | H=0.00 | I=0.00
+r188203: A=Influenza and pneumonia | B=Henry | C=All | D=All | E=2018 | F=49090 | G=11 | H=22.41 | I=-
+r189879: A=Influenza and pneumonia | B=Kane | C=F | D=NHW | E=2012 | F=157328 | G=41 | H=26.06 | I=17.65
+r190715: A=Influenza and pneumonia | B=Lake | C=M | D=NHO | E=2014 | F=26204 | G=- | H=- | I=-
+r191381: A=Influenza and pneumonia | B=Livingston | C=All | D=NHW | E=2015 | F=32906 | G=10 | H=30.39 | I=-
+r211263: A=Covid-19 | B=Livingston | C=All | D=NHW | E=2016 | F=32692 | G=0 | H=0.00 | I=0.00
+r213034: A=Covid-19 | B=Mcdonough | C=F | D=All | E=2019 | F=15121 | G=0 | H=0.00 | I=0.00
+r219967: A=Covid-19 | B=Whiteside | C=All | D=All | E=2013 | F=57557 | G=0 | H=0.00 | I=0.00
+... last rows:
+r220929: A=Covid-19 | B=Woodford | C=M | D=NHW | E=2013 | F=18781 | G=0 | H=0.00 | I=0.00
+r220930: A=Covid-19 | B=Woodford | C=M | D=NHW | E=2014 | F=18690 | G=0 | H=0.00 | I=0.00
+r220931: A=Covid-19 | B=Woodford | C=M | D=NHW | E=2015 | F=18672 | G=0 | H=0.00 | I=0.00
+r220932: A=Covid-19 | B=Woodford | C=M | D=NHW | E=2016 | F=18662 | G=0 | H=0.00 | I=0.00
+r220933: A=Covid-19 | B=Woodford | C=M | D=NHW | E=2017 | F=18479 | G=0 | H=0.00 | I=0.00
+r220934: A=Covid-19 | B=Woodford | C=M | D=NHW | E=2018 | F=18388 | G=0 | H=0.00 | I=0.00
+r220935: A=Covid-19 | B=Woodford | C=M | D=NHW | E=2019 | F=18394 | G=0 | H=0.00 | I=0.00
+r220936: A=Covid-19 | B=Woodford | C=M | D=NHW | E=2020 | F=18189 | G=18 | H=98.96 | I=-
+... column profiles (data rows below Excel row 1):
+  A [Cause of Death]: {"non_empty": 220935, "distinct": 11, "value_counts": {"Accidents (unintentional injuries)": 20085, "All": 20085, "Alzheimer's disease": 20085, "Cerebrovascular diseases (stroke)": 20085, "Chronic lower respiratory diseases": 20085, "Covid-19": 20085, "Diabetes mellitus (diabetes)": 20085, "Diseases of heart (heart disease)": 20085, "Influenza and pneumonia": 20085, "Malignant neoplasms (cancer)": 20085, "Nephritis, nephrotic syndrome and nephrosis (kidney disease)": 20085}}
+  B [County]: {"non_empty": 220935, "distinct": 103, "top_values": {"Adams": 2145, "Alexander": 2145, "Bond": 2145, "Boone": 2145, "Brown": 2145, "Bureau": 2145}}
+  C [sex]: {"non_empty": 220935, "distinct": 3, "value_counts": {"All": 73645, "F": 73645, "M": 73645}}
+  D [Race Ethnicity]: {"non_empty": 220935, "distinct": 5, "value_counts": {"All": 44187, "H": 44187, "NHB": 44187, "NHO": 44187, "NHW": 44187}}
+  E [Year]: {"non_empty": 220935, "numeric": 220935, "min": "2008", "max": "2020", "sum": "444963090", "distinct": 13, "value_counts": {"2008": 16995, "2009": 16995, "2010": 16995, "2011": 16995, "2012": 16995, "2013": 16995, "2014": 16995, "2015": 16995, "2016": 16995, "2017": 16995, "2018": 16995, "2019": 16995, "2020": 16995}}
+  F [Population Estimate]: {"non_empty": 220935, "numeric": 220935, "min": "0", "max": "12944410", "sum": "14672028536", "distinct": 10905, "top_values": {"29": 638, "35": 594, "42": 594, "64": 594, "51": 572, "55": 572}}
+  G [Death]: {"non_empty": 220935, "distinct": 2733, "top_values": {"0": 115422, "-": 52205, "10": 2246, "11": 1926, "12": 1799, "13": 1623}}
+  H [Crude Death Rate per 100,000 Population]: {"non_empty": 220935, "distinct": 31228, "top_values": {"0.00": 115400, "-": 52205, ".": 22, "30.59": 13, "31.81": 13, "29.68": 12}}
+  I [Age Adjusted Death Rate per 100,000 Population]: {"non_empty": 220935, "distinct": 23230, "top_values": {"0.00": 115400, "-": 71699, ".": 22, "17.05": 9, "33.55": 9, "13.05": 8}}

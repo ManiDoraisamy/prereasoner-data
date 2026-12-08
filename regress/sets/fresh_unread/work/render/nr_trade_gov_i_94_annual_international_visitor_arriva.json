@@ -1,0 +1,18 @@
+{
+ "file": "nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx",
+ "sheets": [
+  {
+   "name": "Annual",
+   "rows": 255,
+   "cols": 32,
+   "shown_whole": true
+  },
+  {
+   "name": "Annual Y-o-Y Change",
+   "rows": 255,
+   "cols": 29,
+   "shown_whole": false
+  }
+ ],
+ "chars": 111053
+}

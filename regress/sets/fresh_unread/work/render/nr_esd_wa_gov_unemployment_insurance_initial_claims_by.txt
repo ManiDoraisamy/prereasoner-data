@@ -1,0 +1,572 @@
+FILE nr_esd_wa_gov_unemployment_insurance_initial_claims_by.xlsx (Excel workbook) with 8 sheet(s): ["Definitions", "Weekly county initial claims", "2025 Archive", "2024 Archive", "2023 Archive", "2022 Archive", "2021 Archive", "2020 Archive"]
+
+### Sheet "Definitions": 3 rows x 1 columns (Excel rows 1..3, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Statewide versus County Initial Claims Differences
+r2: (blank)
+r3: A=The county totals and the industry totals don’t add up to the state Initial Claims totals ...
+
+### Sheet "Weekly county initial claims": 1834 rows x 8 columns (Excel rows 1..1834, columns A..H)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=CountyFips | B=County | C=Year | D=Week | E=Week ending | F=Initial claims | G=Change from prior week | H=% change
+r2: A=1 | B=ADAMS | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=19 | G=-32 | H=-0.6274509804
+r3: A=3 | B=ASOTIN | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=6 | G=-2 | H=-0.25
+r4: A=5 | B=BENTON | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=216 | G=-165 | H=-0.4330708661
+r5: A=7 | B=CHELAN | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=85 | G=-36 | H=-0.2975206612
+r6: A=9 | B=CLALLAM | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=63 | G=-35 | H=-0.3571428571
+r7: A=11 | B=CLARK | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=336 | G=-132 | H=-0.2820512821
+r8: A=13 | B=COLUMBIA | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=4 | G=-3 | H=-0.4285714286
+r9: A=15 | B=COWLITZ | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=95 | G=-108 | H=-0.5320197044
+r10: A=17 | B=DOUGLAS | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=34 | G=-47 | H=-0.5802469136
+r11: A=19 | B=FERRY | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=2 | G=-2 | H=-0.5
+r12: A=21 | B=FRANKLIN | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=86 | G=-104 | H=-0.5473684211
+r13: A=23 | B=GARFIELD | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=0 | G=0 | H=0
+r14: A=25 | B=GRANT | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=97 | G=-132 | H=-0.576419214
+r15: A=27 | B=GRAYS HARBOR | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=89 | G=-53 | H=-0.3732394366
+r16: A=29 | B=ISLAND | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=43 | G=-7 | H=-0.14
+r17: A=31 | B=JEFFERSON | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=13 | G=-16 | H=-0.5517241379
+r18: A=33 | B=KING | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=1610 | G=-81 | H=-0.0479006505
+r19: A=35 | B=KITSAP | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=144 | G=-24 | H=-0.1428571429
+r20: A=37 | B=KITTITAS | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=50 | G=-28 | H=-0.358974359
+r21: A=39 | B=KLICKITAT | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=6 | G=-21 | H=-0.7777777778
+r22: A=41 | B=LEWIS | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=108 | G=-118 | H=-0.5221238938
+r23: A=43 | B=LINCOLN | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=9 | G=-1 | H=-0.1
+r24: A=45 | B=MASON | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=60 | G=-23 | H=-0.2771084337
+r25: A=47 | B=OKANOGAN | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=37 | G=-34 | H=-0.4788732394
+r26: A=49 | B=PACIFIC | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=26 | G=-2 | H=-0.07142857143
+r27: A=51 | B=PEND OREILLE | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=13 | G=-1 | H=-0.07142857143
+r28: A=53 | B=PIERCE | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=786 | G=-430 | H=-0.3536184211
+r29: A=55 | B=SAN JUAN | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=11 | G=2 | H=0.2222222222
+r30: A=57 | B=SKAGIT | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=138 | G=-83 | H=-0.3755656109
+r31: A=59 | B=SKAMANIA | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=4 | G=-9 | H=-0.6923076923
+r32: A=61 | B=SNOHOMISH | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=628 | G=-218 | H=-0.2576832151
+r33: A=63 | B=SPOKANE | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=476 | G=-198 | H=-0.293768546
+r34: A=65 | B=STEVENS | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=47 | G=-29 | H=-0.3815789474
+r35: A=67 | B=THURSTON | C=2026 | D=Week 01 | E=01/04/26 - 01/10/26 | F=203 | G=-140 | H=-0.4081632653
+... sampled rows:
+r323: A=19 | B=FERRY | C=2026 | D=Week 09 | E=03/01/26 - 03/07/26 | F=1 | G=-4 | H=-0.8
+r392: A=1 | B=ADAMS | C=2026 | D=Week 11 | E=03/15/26 - 03/21/26 | F=13 | G=4 | H=0.4444444444
+r404: A=25 | B=GRANT | C=2026 | D=Week 11 | E=03/15/26 - 03/21/26 | F=61 | G=-11 | H=-0.1527777778
+r504: A=69 | B=WAHKIAKUM | C=2026 | D=Week 13 | E=03/29/26 - 04/04/26 | F=5 | G=4 | H=4
+r648: A=45 | B=MASON | C=2026 | D=Week 17 | E=04/26/26 - 05/02/26 | F=37 | G=-1 | H=-0.02631578947
+r689: A=49 | B=PACIFIC | C=2026 | D=Week 18 | E=05/03/26 - 05/09/26 | F=16 | G=6 | H=0.6
+r706: A=5 | B=BENTON | C=2026 | D=Week 19 | E=05/10/26 - 05/16/26 | F=144 | G=-7 | H=-0.04635761589
+r707: A=7 | B=CHELAN | C=2026 | D=Week 19 | E=05/10/26 - 05/16/26 | F=71 | G=8 | H=0.126984127
+r756: A=27 | B=GRAYS HARBOR | C=2026 | D=Week 20 | E=05/17/26 - 05/23/26 | F=45 | G=-2 | H=-0.04255319149
+r800: A=37 | B=KITTITAS | C=2026 | D=Week 21 | E=05/24/26 - 05/30/26 | F=36 | G=14 | H=0.6363636364
+r856: A=71 | B=WALLA WALLA | C=2026 | D=Week 22 | E=05/31/26 - 06/06/26 | F=26 | G=-11 | H=-0.2972972973
+r860: A=1 | B=ADAMS | C=2026 | D=Week 23 | E=06/07/26 - 06/13/26 | F=13 | G=1 | H=0.08333333333
+r953: A=31 | B=JEFFERSON | C=2026 | D=Week 25 | E=06/21/26 - 06/27/26 | F=9 | G=-2 | H=-0.1818181818
+r1001: A=49 | B=PACIFIC | C=2026 | D=Week 26 | E=06/28/26 - 07/04/26 | F=10 | G=1 | H=0.1111111111
+r1124: A=61 | B=SNOHOMISH | C=2026 | D=Week 29 | E=07/19/26 - 07/25/26 | F=446 | G=3 | H=0.006772009029
+r1128: A=69 | B=WAHKIAKUM | C=2026 | D=Week 29 | E=07/19/26 - 07/25/26 | F=1 | G=1 | H=1
+r1152: A=39 | B=KLICKITAT | C=2026 | D=Week 30 | E=07/26/26 - 08/01/26 | F=18 | G=-7 | H=-0.28
+r1182: A=21 | B=FRANKLIN | C=2026 | D=Week 31 | E=08/02/26 - 08/08/26 | F=59 | G=-5 | H=-0.078125
+r1195: A=47 | B=OKANOGAN | C=2026 | D=Week 31 | E=08/02/26 - 08/08/26 | F=46 | G=13 | H=0.3939393939
+r1251: A=3 | B=ASOTIN | C=2026 | D=Week 33 | E=08/16/26 - 08/22/26 | F=1 | G=-5 | H=-0.8333333333
+r1356: A=57 | B=SKAGIT | C=2026 | D=Week 35 | E=08/30/26 - 09/05/26 | F=123 | G=21 | H=0.2058823529
+r1390: A=47 | B=OKANOGAN | C=2026 | D=Week 36 | E=09/06/26 - 09/12/26 | F=18 | G=-6 | H=-0.25
+r1469: A=49 | B=PACIFIC | C=2026 | D=Week 38 | E=09/20/26 - 09/26/26 | F=7 | G=2 | H=0.4
+r1506: A=45 | B=MASON | C=2026 | D=Week 39 | E=09/27/26 - 10/03/26 | F=34 | G=0 | H=0
+r1519: A=71 | B=WALLA WALLA | C=2026 | D=Week 39 | E=09/27/26 - 10/03/26 | F=26 | G=3 | H=0.1304347826
+r1525: A=5 | B=BENTON | C=2026 | D=Week 40 | E=10/04/26 - 10/10/26 | F=156 | G=-1 | H=-0.006369426752
+r1530: A=15 | B=COWLITZ | C=2026 | D=Week 40 | E=10/04/26 - 10/10/26 | F=70 | G=-2 | H=-0.02777777778
+r1686: A=15 | B=COWLITZ | C=2026 | D=Week 44 | E=11/01/26 - 11/07/26 | F=86 | G=-30 | H=-0.2586206897
+r1700: A=43 | B=LINCOLN | C=2026 | D=Week 44 | E=11/01/26 - 11/07/26 | F=4 | G=-1 | H=-0.2
+r1754: A=73 | B=WHATCOM | C=2026 | D=Week 45 | E=11/08/26 - 11/14/26 | F=170 | G=7 | H=0.04294478528
+... last rows:
+r1827: A=63 | B=SPOKANE | C=2026 | D=Week 47 | E=11/22/26 - 11/28/26 | F=403 | G=-52 | H=-0.1142857143
+r1828: A=65 | B=STEVENS | C=2026 | D=Week 47 | E=11/22/26 - 11/28/26 | F=60 | G=13 | H=0.2765957447
+r1829: A=67 | B=THURSTON | C=2026 | D=Week 47 | E=11/22/26 - 11/28/26 | F=186 | G=-29 | H=-0.1348837209
+r1830: A=69 | B=WAHKIAKUM | C=2026 | D=Week 47 | E=11/22/26 - 11/28/26 | F=4 | G=3 | H=3
+r1831: A=71 | B=WALLA WALLA | C=2026 | D=Week 47 | E=11/22/26 - 11/28/26 | F=41 | G=3 | H=0.07894736842
+r1832: A=73 | B=WHATCOM | C=2026 | D=Week 47 | E=11/22/26 - 11/28/26 | F=195 | G=9 | H=0.04838709677
+r1833: A=75 | B=WHITMAN | C=2026 | D=Week 47 | E=11/22/26 - 11/28/26 | F=8 | G=2 | H=0.3333333333
+r1834: A=77 | B=YAKIMA | C=2026 | D=Week 47 | E=11/22/26 - 11/28/26 | F=490 | G=25 | H=0.05376344086
+... column profiles (data rows below Excel row 1):
+  A [CountyFips]: {"non_empty": 1833, "numeric": 1833, "min": "1", "max": "77", "sum": "71487", "distinct": 39, "top_values": {"1": 47, "11": 47, "13": 47, "15": 47, "17": 47, "19": 47}}
+  B [County]: {"non_empty": 1833, "distinct": 39, "top_values": {"ADAMS": 47, "ASOTIN": 47, "BENTON": 47, "CHELAN": 47, "CLALLAM": 47, "CLARK": 47}}
+  C [Year]: {"non_empty": 1833, "numeric": 1833, "min": "2026", "max": "2026", "sum": "3713658", "distinct": 1, "value_counts": {"2026": 1833}}
+  D [Week]: {"non_empty": 1833, "distinct": 47, "top_values": {"Week 01": 39, "Week 02": 39, "Week 03": 39, "Week 04": 39, "Week 05": 39, "Week 06": 39}}
+  E [Week ending]: {"non_empty": 1833, "distinct": 47, "top_values": {"01/04/26 - 01/10/26": 39, "01/11/26 - 01/17/26": 39, "01/18/26 - 01/24/26": 39, "01/25/26 - 01/31/26": 39, "02/01/26 - 02/07/26": 39, "02/08/26 - 02/14/26": 39}}
+  F [Initial claims]: {"non_empty": 1833, "numeric": 1833, "min": "0", "max": "1639", "sum": "231538", "distinct": 429, "top_values": {"3": 66, "1": 58, "2": 56, "0": 53, "6": 50, "7": 45}}
+  G [Change from prior week]: {"non_empty": 1833, "numeric": 1833, "min": "-430", "max": "440", "sum": "-3326", "distinct": 208, "top_values": {"0": 124, "-1": 120, "1": 117, "-2": 97, "3": 85, "2": 84}}
+  H [% change]: {"non_empty": 1833, "numeric": 1833, "min": "-1", "max": "10", "sum": "165.6680728", "distinct": 1031, "top_values": {"0": 124, "1": 56, "-0.5": 30, "-1": 26, "-0.25": 23, "0.3333333333": 23}}
+
+### Sheet "2025 Archive": 2146 rows x 8 columns (Excel rows 1..2146, columns A..H)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=CountyFips | B=County | C=Year | D=Week | E=Week ending | F=Initial claims | G=Change from prior week | H=% change
+r2: A=1 | B=ADAMS | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=12 | G=-15 | H=-0.5555555556
+r3: A=3 | B=ASOTIN | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=6 | G=-4 | H=-0.4
+r4: A=5 | B=BENTON | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=204 | G=-266 | H=-0.5659574468
+r5: A=7 | B=CHELAN | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=72 | G=-35 | H=-0.3271028037
+r6: A=9 | B=CLALLAM | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=62 | G=-39 | H=-0.3861386139
+r7: A=11 | B=CLARK | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=289 | G=-188 | H=-0.394129979
+r8: A=13 | B=COLUMBIA | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=3 | G=-5 | H=-0.625
+r9: A=15 | B=COWLITZ | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=111 | G=-92 | H=-0.4532019704
+r10: A=17 | B=DOUGLAS | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=42 | G=-32 | H=-0.4324324324
+r11: A=19 | B=FERRY | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=6 | G=1 | H=0.2
+r12: A=21 | B=FRANKLIN | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=103 | G=-149 | H=-0.5912698413
+r13: A=23 | B=GARFIELD | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=0 | G=0 | H=0
+r14: A=25 | B=GRANT | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=81 | G=-134 | H=-0.623255814
+r15: A=27 | B=GRAYS HARBOR | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=68 | G=-59 | H=-0.4645669291
+r16: A=29 | B=ISLAND | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=44 | G=-4 | H=-0.08333333333
+r17: A=31 | B=JEFFERSON | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=15 | G=-7 | H=-0.3181818182
+r18: A=33 | B=KING | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=1581 | G=-266 | H=-0.1440173254
+r19: A=35 | B=KITSAP | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=142 | G=-69 | H=-0.327014218
+r20: A=37 | B=KITTITAS | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=35 | G=-41 | H=-0.5394736842
+r21: A=39 | B=KLICKITAT | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=8 | G=-19 | H=-0.7037037037
+r22: A=41 | B=LEWIS | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=90 | G=-62 | H=-0.4078947368
+r23: A=43 | B=LINCOLN | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=6 | G=-2 | H=-0.25
+r24: A=45 | B=MASON | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=41 | G=-74 | H=-0.6434782609
+r25: A=47 | B=OKANOGAN | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=41 | G=-17 | H=-0.2931034483
+r26: A=49 | B=PACIFIC | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=14 | G=-8 | H=-0.3636363636
+r27: A=51 | B=PEND OREILLE | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=14 | G=-3 | H=-0.1764705882
+r28: A=53 | B=PIERCE | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=787 | G=-559 | H=-0.4153046062
+r29: A=55 | B=SAN JUAN | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=9 | G=0 | H=0
+r30: A=57 | B=SKAGIT | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=97 | G=-128 | H=-0.5688888889
+r31: A=59 | B=SKAMANIA | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=8 | G=-16 | H=-0.6666666667
+r32: A=61 | B=SNOHOMISH | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=585 | G=-349 | H=-0.3736616702
+r33: A=63 | B=SPOKANE | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=481 | G=-158 | H=-0.2472613459
+r34: A=65 | B=STEVENS | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=41 | G=-103 | H=-0.7152777778
+r35: A=67 | B=THURSTON | C=2025 | D=Week 1 | E=01/05/25 - 01/11/25 | F=189 | G=-182 | H=-0.4905660377
+... sampled rows:
+r245: A=19 | B=FERRY | C=2025 | D=Week 07 | E=02/16/25 - 02/22/25 | F=3 | G=2 | H=2
+r307: A=65 | B=STEVENS | C=2025 | D=Week 08 | E=02/23/25 - 03/01/25 | F=57 | G=16 | H=0.3902439024
+r332: A=37 | B=KITTITAS | C=2025 | D=Week 09 | E=03/02/25 - 03/08/25 | F=32 | G=-6 | H=-0.1578947368
+r370: A=35 | B=KITSAP | C=2025 | D=Week 10 | E=03/09/25 - 03/15/25 | F=115 | G=-15 | H=-0.1153846154
+r611: A=49 | B=PACIFIC | C=2025 | D=Week 16 | E=04/20/25 - 04/26/25 | F=11 | G=-6 | H=-0.3529411765
+r665: A=1 | B=ADAMS | C=2025 | D=Week 18 | E=05/04/25 - 05/10/25 | F=14 | G=2 | H=0.1666666667
+r700: A=71 | B=WALLA WALLA | C=2025 | D=Week 18 | E=05/04/25 - 05/10/25 | F=27 | G=12 | H=0.8
+r749: A=13 | B=COLUMBIA | C=2025 | D=Week 20 | E=05/18/25 - 05/24/25 | F=1 | G=0 | H=0
+r751: A=17 | B=DOUGLAS | C=2025 | D=Week 20 | E=05/18/25 - 05/24/25 | F=20 | G=-17 | H=-0.4594594595
+r773: A=61 | B=SNOHOMISH | C=2025 | D=Week 20 | E=05/18/25 - 05/24/25 | F=542 | G=23 | H=0.04431599229
+r794: A=25 | B=GRANT | C=2025 | D=Week 21 | E=05/25/25 - 05/31/25 | F=87 | G=-21 | H=-0.1944444444
+r878: A=37 | B=KITTITAS | C=2025 | D=Week 23 | E=06/08/25 - 06/14/25 | F=28 | G=-4 | H=-0.125
+r881: A=43 | B=LINCOLN | C=2025 | D=Week 23 | E=06/08/25 - 06/14/25 | F=2 | G=0 | H=0
+r948: A=21 | B=FRANKLIN | C=2025 | D=Week 25 | E=06/22/25 - 06/28/25 | F=77 | G=-2 | H=-0.0253164557
+r972: A=69 | B=WAHKIAKUM | C=2025 | D=Week 25 | E=06/22/25 - 06/28/25 | F=2 | G=1 | H=1
+r1119: A=51 | B=PEND OREILLE | C=2025 | D=Week 29 | E=07/20/25 - 07/26/25 | F=5 | G=-2 | H=-0.2857142857
+r1261: A=23 | B=GARFIELD | C=2025 | D=Week 33 | E=08/17/25 - 08/23/25 | F=2 | G=2 | H=1
+r1291: A=5 | B=BENTON | C=2025 | D=Week 34 | E=08/24/25 - 08/30/25 | F=157 | G=21 | H=0.1544117647
+r1343: A=31 | B=JEFFERSON | C=2025 | D=Week 35 | E=08/31/25 - 09/06/25 | F=12 | G=5 | H=0.7142857143
+r1376: A=19 | B=FERRY | C=2025 | D=Week 36 | E=09/07/25 - 09/13/25 | F=1 | G=-4 | H=-0.8
+r1379: A=25 | B=GRANT | C=2025 | D=Week 36 | E=09/07/25 - 09/13/25 | F=76 | G=6 | H=0.08571428571
+r1477: A=65 | B=STEVENS | C=2025 | D=Week 38 | E=09/21/25 - 09/27/25 | F=20 | G=-4 | H=-0.1666666667
+r1564: A=5 | B=BENTON | C=2025 | D=Week 41 | E=10/12/25 - 10/18/25 | F=204 | G=-6 | H=-0.02857142857
+r1623: A=45 | B=MASON | C=2025 | D=Week 42 | E=10/19/25 - 10/25/25 | F=43 | G=3 | H=0.075
+r1677: A=75 | B=WHITMAN | C=2025 | D=Week 43 | E=10/26/25 - 11/01/25 | F=12 | G=6 | H=1
+r1684: A=11 | B=CLARK | C=2025 | D=Week 44 | E=11/02/25 - 11/08/25 | F=342 | G=64 | H=0.2302158273
+r1870: A=71 | B=WALLA WALLA | C=2025 | D=Week 48 | E=11/30/25 - 12/06/25 | F=51 | G=12 | H=0.3076923077
+r1966: A=29 | B=ISLAND | C=2025 | D=Week 51 | E=12/21/25 - 12/27/25 | F=42 | G=7 | H=0.2
+r2010: A=39 | B=KLICKITAT | C=2025 | D=Week 52 | E=12/28/25 - 01/03/26 | F=27 | G=10 | H=0.5882352941
+r2071: A=5 | B=BENTON | C=2026 | D=Week 02 | E=01/11/26 - 01/17/26 | F=149 | G=-67 | H=-0.3101851852
+... last rows:
+r2139: A=63 | B=SPOKANE | C=2026 | D=Week 03 | E=01/18/26 - 01/24/26 | F=395 | G=-6 | H=-0.01496259352
+r2140: A=65 | B=STEVENS | C=2026 | D=Week 03 | E=01/18/26 - 01/24/26 | F=37 | G=5 | H=0.15625
+r2141: A=67 | B=THURSTON | C=2026 | D=Week 03 | E=01/18/26 - 01/24/26 | F=163 | G=-36 | H=-0.1809045226
+r2142: A=69 | B=WAHKIAKUM | C=2026 | D=Week 03 | E=01/18/26 - 01/24/26 | F=3 | G=1 | H=0.5
+r2143: A=71 | B=WALLA WALLA | C=2026 | D=Week 03 | E=01/18/26 - 01/24/26 | F=32 | G=-6 | H=-0.1578947368
+r2144: A=73 | B=WHATCOM | C=2026 | D=Week 03 | E=01/18/26 - 01/24/26 | F=174 | G=18 | H=0.1153846154
+r2145: A=75 | B=WHITMAN | C=2026 | D=Week 03 | E=01/18/26 - 01/24/26 | F=10 | G=1 | H=0.1111111111
+r2146: A=77 | B=YAKIMA | C=2026 | D=Week 03 | E=01/18/26 - 01/24/26 | F=252 | G=29 | H=0.130044843
+... column profiles (data rows below Excel row 1):
+  A [CountyFips]: {"non_empty": 2145, "numeric": 2145, "min": "1", "max": "77", "sum": "83655", "distinct": 39, "top_values": {"1": 55, "11": 55, "13": 55, "15": 55, "17": 55, "19": 55}}
+  B [County]: {"non_empty": 2145, "distinct": 39, "top_values": {"ADAMS": 55, "ASOTIN": 55, "BENTON": 55, "CHELAN": 55, "CLALLAM": 55, "CLARK": 55}}
+  C [Year]: {"non_empty": 2145, "numeric": 2145, "min": "2025", "max": "2026", "sum": "4343742", "distinct": 2, "value_counts": {"2025": 2028, "2026": 117}}
+  D [Week]: {"non_empty": 2145, "distinct": 53, "top_values": {"Week 02": 78, "Week 03": 78, "Week 01": 39, "Week 04": 39, "Week 05": 39, "Week 06": 39}}
+  E [Week ending]: {"non_empty": 2145, "distinct": 55, "top_values": {"01/04/26 - 01/10/26": 39, "01/05/25 - 01/11/25": 39, "01/11/26 - 01/17/26": 39, "01/12/25 - 01/18/25": 39, "01/18/26 - 01/24/26": 39, "01/19/25 - 01/25/25": 39}}
+  F [Initial claims]: {"non_empty": 2145, "numeric": 2145, "min": "0", "max": "1755", "sum": "299985", "distinct": 471, "top_values": {"1": 66, "8": 62, "2": 59, "4": 58, "5": 58, "6": 51}}
+  G [Change from prior week]: {"non_empty": 2145, "numeric": 2145, "min": "-559", "max": "586", "sum": "-4360", "distinct": 263, "top_values": {"-1": 137, "0": 130, "2": 109, "1": 103, "-2": 91, "-3": 71}}
+  H [% change]: {"non_empty": 2145, "numeric": 2145, "min": "-1", "max": "9", "sum": "181.2192601", "distinct": 1213, "top_values": {"0": 130, "1": 56, "-0.5": 42, "0.5": 31, "-1": 25, "-0.3333333333": 24}}
+
+### Sheet "2024 Archive": 2029 rows x 8 columns (Excel rows 1..2029, columns A..H)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=CountyFips | B=County | C=Year | D=Week | E=Week ending | F=Initial claims | G=Change from prior week | H=% change
+r2: A=1 | B=ADAMS | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=14 | G=-21 | H=-0.6
+r3: A=3 | B=ASOTIN | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=5 | G=2 | H=0.6666666667
+r4: A=5 | B=BENTON | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=227 | G=-80 | H=-0.2605863192
+r5: A=7 | B=CHELAN | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=106 | G=-2 | H=-0.01851851852
+r6: A=9 | B=CLALLAM | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=56 | G=-15 | H=-0.2112676056
+r7: A=11 | B=CLARK | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=294 | G=-92 | H=-0.2383419689
+r8: A=13 | B=COLUMBIA | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=8 | G=3 | H=0.6
+r9: A=15 | B=COWLITZ | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=102 | G=-69 | H=-0.4035087719
+r10: A=17 | B=DOUGLAS | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=54 | G=10 | H=0.2272727273
+r11: A=19 | B=FERRY | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=4 | G=-5 | H=-0.5555555556
+r12: A=21 | B=FRANKLIN | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=106 | G=-64 | H=-0.3764705882
+r13: A=23 | B=GARFIELD | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=0 | G=-1 | H=-1
+r14: A=25 | B=GRANT | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=100 | G=-46 | H=-0.3150684932
+r15: A=27 | B=GRAYS HARBOR | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=89 | G=-39 | H=-0.3046875
+r16: A=29 | B=ISLAND | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=30 | G=-25 | H=-0.4545454545
+r17: A=31 | B=JEFFERSON | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=15 | G=-10 | H=-0.4
+r18: A=33 | B=KING | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=1462 | G=-254 | H=-0.148018648
+r19: A=35 | B=KITSAP | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=139 | G=-42 | H=-0.2320441989
+r20: A=37 | B=KITTITAS | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=52 | G=-30 | H=-0.3658536585
+r21: A=39 | B=KLICKITAT | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=16 | G=-6 | H=-0.2727272727
+r22: A=41 | B=LEWIS | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=101 | G=-73 | H=-0.4195402299
+r23: A=43 | B=LINCOLN | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=5 | G=-5 | H=-0.5
+r24: A=45 | B=MASON | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=49 | G=-31 | H=-0.3875
+r25: A=47 | B=OKANOGAN | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=55 | G=7 | H=0.1458333333
+r26: A=49 | B=PACIFIC | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=20 | G=3 | H=0.1764705882
+r27: A=51 | B=PEND OREILLE | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=16 | G=3 | H=0.2307692308
+r28: A=53 | B=PIERCE | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=837 | G=-244 | H=-0.2257169288
+r29: A=55 | B=SAN JUAN | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=7 | G=2 | H=0.4
+r30: A=57 | B=SKAGIT | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=104 | G=-97 | H=-0.4825870647
+r31: A=59 | B=SKAMANIA | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=11 | G=1 | H=0.1
+r32: A=61 | B=SNOHOMISH | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=637 | G=-118 | H=-0.1562913907
+r33: A=63 | B=SPOKANE | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=467 | G=-89 | H=-0.1600719424
+r34: A=65 | B=STEVENS | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=44 | G=-6 | H=-0.12
+r35: A=67 | B=THURSTON | C=2024 | D=Week 01 | E=01/07/24 - 01/13/24 | F=222 | G=-35 | H=-0.1361867704
+... sampled rows:
+r323: A=19 | B=FERRY | C=2024 | D=Week 09 | E=03/03/24 - 03/09/24 | F=3 | G=-1 | H=-0.25
+r392: A=1 | B=ADAMS | C=2024 | D=Week 11 | E=03/17/24 - 03/23/24 | F=5 | G=-2 | H=-0.2857142857
+r404: A=25 | B=GRANT | C=2024 | D=Week 11 | E=03/17/24 - 03/23/24 | F=69 | G=-15 | H=-0.1785714286
+r504: A=69 | B=WAHKIAKUM | C=2024 | D=Week 13 | E=03/31/24 - 04/06/24 | F=3 | G=1 | H=0.5
+r648: A=45 | B=MASON | C=2024 | D=Week 17 | E=04/28/24 - 05/04/24 | F=41 | G=6 | H=0.1714285714
+r689: A=49 | B=PACIFIC | C=2024 | D=Week 18 | E=05/05/24 - 05/11/24 | F=12 | G=4 | H=0.5
+r706: A=5 | B=BENTON | C=2024 | D=Week 19 | E=05/12/24 - 05/18/24 | F=176 | G=34 | H=0.2394366197
+r707: A=7 | B=CHELAN | C=2024 | D=Week 19 | E=05/12/24 - 05/18/24 | F=55 | G=-25 | H=-0.3125
+r756: A=27 | B=GRAYS HARBOR | C=2024 | D=Week 20 | E=05/19/24 - 05/25/24 | F=55 | G=1 | H=0.01851851852
+r800: A=37 | B=KITTITAS | C=2024 | D=Week 21 | E=05/26/24 - 06/01/24 | F=19 | G=-16 | H=-0.4571428571
+r860: A=1 | B=ADAMS | C=2024 | D=Week 23 | E=06/09/24 - 06/15/24 | F=7 | G=1 | H=0.1666666667
+r953: A=31 | B=JEFFERSON | C=2024 | D=Week 25 | E=06/23/24 - 06/29/24 | F=9 | G=5 | H=1.25
+r1001: A=49 | B=PACIFIC | C=2024 | D=Week 26 | E=06/30/24 - 07/06/24 | F=19 | G=8 | H=0.7272727273
+r1124: A=61 | B=SNOHOMISH | C=2024 | D=Week 29 | E=07/21/24 - 07/27/24 | F=409 | G=64 | H=0.1855072464
+r1128: A=69 | B=WAHKIAKUM | C=2024 | D=Week 29 | E=07/21/24 - 07/27/24 | F=1 | G=-3 | H=-0.75
+r1152: A=39 | B=KLICKITAT | C=2024 | D=Week 30 | E=07/28/24 - 08/03/24 | F=9 | G=2 | H=0.2857142857
+r1182: A=21 | B=FRANKLIN | C=2024 | D=Week 31 | E=08/04/24 - 08/10/24 | F=63 | G=6 | H=0.1052631579
+r1195: A=47 | B=OKANOGAN | C=2024 | D=Week 31 | E=08/04/24 - 08/10/24 | F=19 | G=2 | H=0.1176470588
+r1251: A=3 | B=ASOTIN | C=2024 | D=Week 33 | E=08/18/24 - 08/24/24 | F=5 | G=2 | H=0.6666666667
+r1356: A=57 | B=SKAGIT | C=2024 | D=Week 35 | E=09/01/24 - 09/07/24 | F=85 | G=-10 | H=-0.1052631579
+r1390: A=47 | B=OKANOGAN | C=2024 | D=Week 36 | E=09/08/24 - 09/14/24 | F=19 | G=5 | H=0.3571428571
+r1469: A=49 | B=PACIFIC | C=2024 | D=Week 38 | E=09/22/24 - 09/28/24 | F=10 | G=-5 | H=-0.3333333333
+r1506: A=45 | B=MASON | C=2024 | D=Week 39 | E=09/29/24 - 10/05/24 | F=43 | G=15 | H=0.5357142857
+r1519: A=71 | B=WALLA WALLA | C=2024 | D=Week 39 | E=09/29/24 - 10/05/24 | F=17 | G=3 | H=0.2142857143
+r1525: A=5 | B=BENTON | C=2024 | D=Week 40 | E=10/06/24 - 10/12/24 | F=166 | G=19 | H=0.1292517007
+r1686: A=15 | B=COWLITZ | C=2024 | D=Week 44 | E=11/03/24 - 11/09/24 | F=113 | G=12 | H=0.1188118812
+r1754: A=73 | B=WHATCOM | C=2024 | D=Week 45 | E=11/10/24 - 11/16/24 | F=156 | G=-5 | H=-0.03105590062
+r1975: A=47 | B=OKANOGAN | C=2024 | D=Week 51 | E=12/22/24 - 12/28/24 | F=77 | G=28 | H=0.5714285714
+r1983: A=63 | B=SPOKANE | C=2024 | D=Week 51 | E=12/22/24 - 12/28/24 | F=536 | G=-37 | H=-0.06457242583
+r2017: A=53 | B=PIERCE | C=2024 | D=Week 52 | E=12/29/24 - 01/04/25 | F=1346 | G=393 | H=0.4123819517
+... last rows:
+r2022: A=63 | B=SPOKANE | C=2024 | D=Week 52 | E=12/29/24 - 01/04/25 | F=639 | G=103 | H=0.1921641791
+r2023: A=65 | B=STEVENS | C=2024 | D=Week 52 | E=12/29/24 - 01/04/25 | F=144 | G=51 | H=0.5483870968
+r2024: A=67 | B=THURSTON | C=2024 | D=Week 52 | E=12/29/24 - 01/04/25 | F=371 | G=88 | H=0.3109540636
+r2025: A=69 | B=WAHKIAKUM | C=2024 | D=Week 52 | E=12/29/24 - 01/04/25 | F=4 | G=0 | H=0
+r2026: A=71 | B=WALLA WALLA | C=2024 | D=Week 52 | E=12/29/24 - 01/04/25 | F=72 | G=-9 | H=-0.1111111111
+r2027: A=73 | B=WHATCOM | C=2024 | D=Week 52 | E=12/29/24 - 01/04/25 | F=325 | G=-16 | H=-0.04692082111
+r2028: A=75 | B=WHITMAN | C=2024 | D=Week 52 | E=12/29/24 - 01/04/25 | F=16 | G=-2 | H=-0.1111111111
+r2029: A=77 | B=YAKIMA | C=2024 | D=Week 52 | E=12/29/24 - 01/04/25 | F=576 | G=-89 | H=-0.1338345865
+... column profiles (data rows below Excel row 1):
+  A [CountyFips]: {"non_empty": 2028, "numeric": 2028, "min": "1", "max": "77", "sum": "79092", "distinct": 39, "top_values": {"1": 52, "11": 52, "13": 52, "15": 52, "17": 52, "19": 52}}
+  B [County]: {"non_empty": 2028, "distinct": 39, "top_values": {"ADAMS": 52, "ASOTIN": 52, "BENTON": 52, "CHELAN": 52, "CLALLAM": 52, "CLARK": 52}}
+  C [Year]: {"non_empty": 2028, "numeric": 2028, "min": "2024", "max": "2024", "sum": "4104672", "distinct": 1, "value_counts": {"2024": 2028}}
+  D [Week]: {"non_empty": 2028, "distinct": 52, "top_values": {"Week 01": 39, "Week 02": 39, "Week 03": 39, "Week 04": 39, "Week 05": 39, "Week 06": 39}}
+  E [Week ending]: {"non_empty": 2028, "distinct": 52, "top_values": {"01/07/24 - 01/13/24": 39, "01/14/24 - 01/20/24": 39, "01/21/24 - 01/27/24": 39, "01/28/24 - 02/03/24": 39, "02/04/24 - 02/10/24": 39, "02/11/24 - 02/17/24": 39}}
+  F [Initial claims]: {"non_empty": 2028, "numeric": 2028, "min": "0", "max": "2534", "sum": "275726", "distinct": 451, "top_values": {"2": 66, "7": 63, "1": 62, "4": 62, "3": 55, "5": 54}}
+  G [Change from prior week]: {"non_empty": 2028, "numeric": 2028, "min": "-497", "max": "637", "sum": "1626", "distinct": 246, "top_values": {"0": 133, "-1": 112, "1": 106, "-2": 97, "2": 91, "-3": 71}}
+  H [% change]: {"non_empty": 2028, "numeric": 2028, "min": "-1", "max": "6", "sum": "211.6172243", "distinct": 1141, "top_values": {"0": 133, "1": 69, "-0.5": 34, "-1": 34, "-0.3333333333": 33, "0.5": 30}}
+
+### Sheet "2023 Archive": 2029 rows x 8 columns (Excel rows 1..2029, columns A..H)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=CountyFips | B=County | C=Year | D=Week | E=Week ending | F=Initial claims | G=Change from prior week | H=% change
+r2: A=1 | B=ADAMS | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=19 | G=-8 | H=-0.2962962963
+r3: A=3 | B=ASOTIN | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=8 | G=1 | H=0.1428571429
+r4: A=5 | B=BENTON | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=192 | G=-46 | H=-0.1932773109
+r5: A=7 | B=CHELAN | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=58 | G=-32 | H=-0.3555555556
+r6: A=9 | B=CLALLAM | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=33 | G=-15 | H=-0.3125
+r7: A=11 | B=CLARK | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=244 | G=-65 | H=-0.2103559871
+r8: A=13 | B=COLUMBIA | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=0 | G=-4 | H=-1
+r9: A=15 | B=COWLITZ | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=73 | G=-36 | H=-0.3302752294
+r10: A=17 | B=DOUGLAS | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=43 | G=-13 | H=-0.2321428571
+r11: A=19 | B=FERRY | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=6 | G=-3 | H=-0.3333333333
+r12: A=21 | B=FRANKLIN | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=81 | G=-82 | H=-0.5030674847
+r13: A=23 | B=GARFIELD | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=1 | G=0 | H=0
+r14: A=25 | B=GRANT | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=96 | G=7 | H=0.07865168539
+r15: A=27 | B=GRAYS HARBOR | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=110 | G=-34 | H=-0.2361111111
+r16: A=29 | B=ISLAND | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=36 | G=-10 | H=-0.2173913043
+r17: A=31 | B=JEFFERSON | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=12 | G=-9 | H=-0.4285714286
+r18: A=33 | B=KING | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=1273 | G=-224 | H=-0.1496325985
+r19: A=35 | B=KITSAP | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=134 | G=-11 | H=-0.07586206897
+r20: A=37 | B=KITTITAS | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=48 | G=1 | H=0.02127659574
+r21: A=39 | B=KLICKITAT | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=10 | G=-9 | H=-0.4736842105
+r22: A=41 | B=LEWIS | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=80 | G=-43 | H=-0.3495934959
+r23: A=43 | B=LINCOLN | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=2 | G=-8 | H=-0.8
+r24: A=45 | B=MASON | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=38 | G=-20 | H=-0.3448275862
+r25: A=47 | B=OKANOGAN | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=28 | G=-34 | H=-0.5483870968
+r26: A=49 | B=PACIFIC | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=13 | G=-7 | H=-0.35
+r27: A=51 | B=PEND OREILLE | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=6 | G=-5 | H=-0.4545454545
+r28: A=53 | B=PIERCE | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=723 | G=-180 | H=-0.1993355482
+r29: A=55 | B=SAN JUAN | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=6 | G=-2 | H=-0.25
+r30: A=57 | B=SKAGIT | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=76 | G=-46 | H=-0.3770491803
+r31: A=59 | B=SKAMANIA | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=7 | G=-7 | H=-0.5
+r32: A=61 | B=SNOHOMISH | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=530 | G=-84 | H=-0.1368078176
+r33: A=63 | B=SPOKANE | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=362 | G=-144 | H=-0.2845849802
+r34: A=65 | B=STEVENS | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=24 | G=-28 | H=-0.5384615385
+r35: A=67 | B=THURSTON | C=2023 | D=Week 01 | E=01/08/23 - 01/14/23 | F=168 | G=-76 | H=-0.3114754098
+... sampled rows:
+r323: A=19 | B=FERRY | C=2023 | D=Week 09 | E=03/05/23 - 03/11/23 | F=6 | G=-1 | H=-0.1428571429
+r392: A=1 | B=ADAMS | C=2023 | D=Week 11 | E=03/19/23 - 03/25/23 | F=11 | G=-6 | H=-0.3529411765
+r404: A=25 | B=GRANT | C=2023 | D=Week 11 | E=03/19/23 - 03/25/23 | F=72 | G=10 | H=0.1612903226
+r504: A=69 | B=WAHKIAKUM | C=2023 | D=Week 13 | E=04/02/23 - 04/08/23 | F=1 | G=-2 | H=-0.6666666667
+r648: A=45 | B=MASON | C=2023 | D=Week 17 | E=04/30/23 - 05/06/23 | F=42 | G=-5 | H=-0.1063829787
+r689: A=49 | B=PACIFIC | C=2023 | D=Week 18 | E=05/07/23 - 05/13/23 | F=15 | G=1 | H=0.07142857143
+r706: A=5 | B=BENTON | C=2023 | D=Week 19 | E=05/14/23 - 05/20/23 | F=186 | G=-14 | H=-0.07
+r707: A=7 | B=CHELAN | C=2023 | D=Week 19 | E=05/14/23 - 05/20/23 | F=67 | G=2 | H=0.03076923077
+r756: A=27 | B=GRAYS HARBOR | C=2023 | D=Week 20 | E=05/21/23 - 05/27/23 | F=47 | G=4 | H=0.09302325581
+r800: A=37 | B=KITTITAS | C=2023 | D=Week 21 | E=05/28/23 - 06/03/23 | F=20 | G=-6 | H=-0.2307692308
+r860: A=1 | B=ADAMS | C=2023 | D=Week 23 | E=06/11/23 - 06/17/23 | F=16 | G=9 | H=1.285714286
+r953: A=31 | B=JEFFERSON | C=2023 | D=Week 25 | E=06/25/23 - 07/01/23 | F=9 | G=0 | H=0
+r1001: A=49 | B=PACIFIC | C=2023 | D=Week 26 | E=07/02/23 - 07/08/23 | F=13 | G=-2 | H=-0.1333333333
+r1124: A=61 | B=SNOHOMISH | C=2023 | D=Week 29 | E=07/23/23 - 07/29/23 | F=384 | G=-14 | H=-0.0351758794
+r1128: A=69 | B=WAHKIAKUM | C=2023 | D=Week 29 | E=07/23/23 - 07/29/23 | F=3 | G=1 | H=0.5
+r1152: A=39 | B=KLICKITAT | C=2023 | D=Week 30 | E=07/30/23 - 08/05/23 | F=12 | G=9 | H=3
+r1182: A=21 | B=FRANKLIN | C=2023 | D=Week 31 | E=08/06/23 - 08/12/23 | F=47 | G=-16 | H=-0.253968254
+r1195: A=47 | B=OKANOGAN | C=2023 | D=Week 31 | E=08/06/23 - 08/12/23 | F=25 | G=8 | H=0.4705882353
+r1251: A=3 | B=ASOTIN | C=2023 | D=Week 33 | E=08/20/23 - 08/26/23 | F=5 | G=0 | H=0
+r1356: A=57 | B=SKAGIT | C=2023 | D=Week 35 | E=09/03/23 - 09/09/23 | F=110 | G=0 | H=0
+r1390: A=47 | B=OKANOGAN | C=2023 | D=Week 36 | E=09/10/23 - 09/16/23 | F=14 | G=-13 | H=-0.4814814815
+r1469: A=49 | B=PACIFIC | C=2023 | D=Week 38 | E=09/24/23 - 09/30/23 | F=9 | G=-6 | H=-0.4
+r1506: A=45 | B=MASON | C=2023 | D=Week 39 | E=10/01/23 - 10/07/23 | F=44 | G=6 | H=0.1578947368
+r1519: A=71 | B=WALLA WALLA | C=2023 | D=Week 39 | E=10/01/23 - 10/07/23 | F=32 | G=1 | H=0.03225806452
+r1525: A=5 | B=BENTON | C=2023 | D=Week 40 | E=10/08/23 - 10/14/23 | F=154 | G=-4 | H=-0.0253164557
+r1686: A=15 | B=COWLITZ | C=2023 | D=Week 44 | E=11/05/23 - 11/11/23 | F=85 | G=-14 | H=-0.1414141414
+r1754: A=73 | B=WHATCOM | C=2023 | D=Week 45 | E=11/12/23 - 11/18/23 | F=174 | G=21 | H=0.137254902
+r1975: A=47 | B=OKANOGAN | C=2023 | D=Week 51 | E=12/24/23 - 12/30/23 | F=44 | G=5 | H=0.1282051282
+r1983: A=63 | B=SPOKANE | C=2023 | D=Week 51 | E=12/24/23 - 12/30/23 | F=484 | G=-66 | H=-0.12
+r2017: A=53 | B=PIERCE | C=2023 | D=Week 52 | E=12/31/23 - 01/06/24 | F=1081 | G=204 | H=0.2326111745
+... last rows:
+r2022: A=63 | B=SPOKANE | C=2023 | D=Week 52 | E=12/31/23 - 01/06/24 | F=556 | G=72 | H=0.1487603306
+r2023: A=65 | B=STEVENS | C=2023 | D=Week 52 | E=12/31/23 - 01/06/24 | F=50 | G=-2 | H=-0.03846153846
+r2024: A=67 | B=THURSTON | C=2023 | D=Week 52 | E=12/31/23 - 01/06/24 | F=257 | G=-9 | H=-0.03383458647
+r2025: A=69 | B=WAHKIAKUM | C=2023 | D=Week 52 | E=12/31/23 - 01/06/24 | F=3 | G=-1 | H=-0.25
+r2026: A=71 | B=WALLA WALLA | C=2023 | D=Week 52 | E=12/31/23 - 01/06/24 | F=60 | G=9 | H=0.1764705882
+r2027: A=73 | B=WHATCOM | C=2023 | D=Week 52 | E=12/31/23 - 01/06/24 | F=329 | G=67 | H=0.2557251908
+r2028: A=75 | B=WHITMAN | C=2023 | D=Week 52 | E=12/31/23 - 01/06/24 | F=20 | G=9 | H=0.8181818182
+r2029: A=77 | B=YAKIMA | C=2023 | D=Week 52 | E=12/31/23 - 01/06/24 | F=404 | G=-105 | H=-0.2062868369
+... column profiles (data rows below Excel row 1):
+  A [CountyFips]: {"non_empty": 2028, "numeric": 2028, "min": "1", "max": "77", "sum": "79092", "distinct": 39, "top_values": {"1": 52, "11": 52, "13": 52, "15": 52, "17": 52, "19": 52}}
+  B [County]: {"non_empty": 2028, "distinct": 39, "top_values": {"ADAMS": 52, "ASOTIN": 52, "BENTON": 52, "CHELAN": 52, "CLALLAM": 52, "CLARK": 52}}
+  C [Year]: {"non_empty": 2028, "numeric": 2028, "min": "2023", "max": "2023", "sum": "4102644", "distinct": 1, "value_counts": {"2023": 2028}}
+  D [Week]: {"non_empty": 2028, "distinct": 52, "top_values": {"Week 01": 39, "Week 02": 39, "Week 03": 39, "Week 04": 39, "Week 05": 39, "Week 06": 39}}
+  E [Week ending]: {"non_empty": 2028, "distinct": 52, "top_values": {"01/08/23 - 01/14/23": 39, "01/15/23 - 01/21/23": 39, "01/22/23 - 01/28/23": 39, "01/29/23 - 02/04/23": 39, "02/05/23 - 02/11/23": 39, "02/12/23 - 02/18/23": 39}}
+  F [Initial claims]: {"non_empty": 2028, "numeric": 2028, "min": "0", "max": "1716", "sum": "255169", "distinct": 429, "top_values": {"1": 69, "3": 61, "2": 57, "4": 56, "5": 56, "6": 55}}
+  G [Change from prior week]: {"non_empty": 2028, "numeric": 2028, "min": "-377", "max": "564", "sum": "1354", "distinct": 227, "top_values": {"0": 159, "-1": 124, "1": 120, "-2": 97, "2": 90, "3": 71}}
+  H [% change]: {"non_empty": 2028, "numeric": 2028, "min": "-1", "max": "8", "sum": "195.9195695", "distinct": 1103, "top_values": {"0": 159, "1": 63, "-0.5": 33, "-1": 31, "0.5": 30, "-0.3333333333": 27}}
+
+### Sheet "2022 Archive": 2107 rows x 8 columns (Excel rows 1..2107, columns A..H)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=CountyFips | B=County | C=Year | D=Week | E=Week ending | F=Initial claims | G=Change from prior week | H=% change
+r2: A=1 | B=ADAMS | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=30 | G=-9 | H=-0.2307692308
+r3: A=3 | B=ASOTIN | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=8 | G=-5 | H=-0.3846153846
+r4: A=5 | B=BENTON | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=355 | G=-130 | H=-0.2680412371
+r5: A=7 | B=CHELAN | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=164 | G=-6 | H=-0.03529411765
+r6: A=9 | B=CLALLAM | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=144 | G=-7 | H=-0.04635761589
+r7: A=11 | B=CLARK | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=425 | G=-29 | H=-0.06387665198
+r8: A=13 | B=COLUMBIA | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=5 | G=0 | H=0
+r9: A=15 | B=COWLITZ | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=205 | G=23 | H=0.1263736264
+r10: A=17 | B=DOUGLAS | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=90 | G=-16 | H=-0.1509433962
+r11: A=19 | B=FERRY | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=6 | G=-3 | H=-0.3333333333
+r12: A=21 | B=FRANKLIN | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=177 | G=-64 | H=-0.265560166
+r13: A=23 | B=GARFIELD | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=0 | G=-3 | H=-1
+r14: A=25 | B=GRANT | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=184 | G=-13 | H=-0.06598984772
+r15: A=27 | B=GRAYS HARBOR | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=184 | G=-41 | H=-0.1822222222
+r16: A=29 | B=ISLAND | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=90 | G=14 | H=0.1842105263
+r17: A=31 | B=JEFFERSON | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=46 | G=8 | H=0.2105263158
+r18: A=33 | B=KING | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=2069 | G=315 | H=0.1795895097
+r19: A=35 | B=KITSAP | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=280 | G=34 | H=0.1382113821
+r20: A=37 | B=KITTITAS | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=85 | G=2 | H=0.02409638554
+r21: A=39 | B=KLICKITAT | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=40 | G=5 | H=0.1428571429
+r22: A=41 | B=LEWIS | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=224 | G=2 | H=0.009009009009
+r23: A=43 | B=LINCOLN | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=21 | G=5 | H=0.3125
+r24: A=45 | B=MASON | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=132 | G=18 | H=0.1578947368
+r25: A=47 | B=OKANOGAN | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=69 | G=-17 | H=-0.1976744186
+r26: A=49 | B=PACIFIC | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=28 | G=-20 | H=-0.4166666667
+r27: A=51 | B=PEND OREILLE | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=18 | G=-1 | H=-0.05263157895
+r28: A=53 | B=PIERCE | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=1785 | G=73 | H=0.04264018692
+r29: A=55 | B=SAN JUAN | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=23 | G=5 | H=0.2777777778
+r30: A=57 | B=SKAGIT | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=298 | G=-26 | H=-0.08024691358
+r31: A=59 | B=SKAMANIA | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=22 | G=0 | H=0
+r32: A=61 | B=SNOHOMISH | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=1327 | G=50 | H=0.03915426782
+r33: A=63 | B=SPOKANE | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=604 | G=-62 | H=-0.09309309309
+r34: A=65 | B=STEVENS | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=86 | G=-8 | H=-0.08510638298
+r35: A=67 | B=THURSTON | C=2022 | D=Week 01 | E=01/02/22 - 01/08/22 | F=495 | G=53 | H=0.1199095023
+... sampled rows:
+r245: A=19 | B=FERRY | C=2022 | D=Week 07 | E=02/13/22 - 02/19/22 | F=9 | G=5 | H=1.25
+r307: A=65 | B=STEVENS | C=2022 | D=Week 08 | E=02/20/22 - 02/26/22 | F=25 | G=-2 | H=-0.07407407407
+r332: A=37 | B=KITTITAS | C=2022 | D=Week 09 | E=02/27/22 - 03/05/22 | F=30 | G=9 | H=0.4285714286
+r370: A=35 | B=KITSAP | C=2022 | D=Week 10 | E=03/06/22 - 03/12/22 | F=107 | G=-12 | H=-0.1008403361
+r611: A=49 | B=PACIFIC | C=2022 | D=Week 16 | E=04/17/22 - 04/23/22 | F=6 | G=-7 | H=-0.5384615385
+r665: A=1 | B=ADAMS | C=2022 | D=Week 18 | E=05/01/22 - 05/07/22 | F=18 | G=6 | H=0.5
+r700: A=71 | B=WALLA WALLA | C=2022 | D=Week 18 | E=05/01/22 - 05/07/22 | F=16 | G=-5 | H=-0.2380952381
+r749: A=13 | B=COLUMBIA | C=2022 | D=Week 20 | E=05/15/22 - 05/21/22 | F=1 | G=-2 | H=-0.6666666667
+r751: A=17 | B=DOUGLAS | C=2022 | D=Week 20 | E=05/15/22 - 05/21/22 | F=27 | G=4 | H=0.1739130435
+r773: A=61 | B=SNOHOMISH | C=2022 | D=Week 20 | E=05/15/22 - 05/21/22 | F=343 | G=-7 | H=-0.02
+r794: A=25 | B=GRANT | C=2022 | D=Week 21 | E=05/22/22 - 05/28/22 | F=48 | G=-11 | H=-0.186440678
+r878: A=37 | B=KITTITAS | C=2022 | D=Week 23 | E=06/05/22 - 06/11/22 | F=24 | G=-7 | H=-0.2258064516
+r881: A=43 | B=LINCOLN | C=2022 | D=Week 23 | E=06/05/22 - 06/11/22 | F=6 | G=2 | H=0.5
+r948: A=21 | B=FRANKLIN | C=2022 | D=Week 25 | E=06/19/22 - 06/25/22 | F=63 | G=0 | H=0
+r972: A=69 | B=WAHKIAKUM | C=2022 | D=Week 25 | E=06/19/22 - 06/25/22 | F=1 | G=0 | H=0
+r1119: A=51 | B=PEND OREILLE | C=2022 | D=Week 29 | E=07/17/22 - 07/23/22 | F=4 | G=2 | H=1
+r1261: A=23 | B=GARFIELD | C=2022 | D=Week 33 | E=08/14/22 - 08/20/22 | F=0 | G=-1 | H=-1
+r1291: A=5 | B=BENTON | C=2022 | D=Week 34 | E=08/21/22 - 08/27/22 | F=100 | G=-10 | H=-0.09090909091
+r1343: A=31 | B=JEFFERSON | C=2022 | D=Week 35 | E=08/28/22 - 09/03/22 | F=9 | G=2 | H=0.2857142857
+r1376: A=19 | B=FERRY | C=2022 | D=Week 36 | E=09/04/22 - 09/10/22 | F=1 | G=-2 | H=-0.6666666667
+r1379: A=25 | B=GRANT | C=2022 | D=Week 36 | E=09/04/22 - 09/10/22 | F=43 | G=9 | H=0.2647058824
+r1477: A=65 | B=STEVENS | C=2022 | D=Week 38 | E=09/18/22 - 09/24/22 | F=21 | G=11 | H=1.1
+r1564: A=5 | B=BENTON | C=2022 | D=Week 41 | E=10/09/22 - 10/15/22 | F=168 | G=34 | H=0.2537313433
+r1623: A=45 | B=MASON | C=2022 | D=Week 42 | E=10/16/22 - 10/22/22 | F=46 | G=9 | H=0.2432432432
+r1677: A=75 | B=WHITMAN | C=2022 | D=Week 43 | E=10/23/22 - 10/29/22 | F=10 | G=4 | H=0.6666666667
+r1684: A=11 | B=CLARK | C=2022 | D=Week 44 | E=10/30/22 - 11/05/22 | F=232 | G=4 | H=0.01754385965
+r1870: A=71 | B=WALLA WALLA | C=2022 | D=Week 47 | E=11/20/22 - 11/26/22 | F=58 | G=13 | H=0.2888888889
+r1966: A=29 | B=ISLAND | C=2022 | D=Week 50 | E=12/11/22 - 12/17/22 | F=28 | G=-9 | H=-0.2432432432
+r2010: A=39 | B=KLICKITAT | C=2022 | D=Week 51 | E=12/18/22 - 12/24/22 | F=27 | G=7 | H=0.35
+r2071: A=5 | B=BENTON | C=2022 | D=Week 53 | E=01/01/23 - 01/07/23 | F=238 | G=-89 | H=-0.2721712538
+... last rows:
+r2100: A=63 | B=SPOKANE | C=2022 | D=Week 53 | E=01/01/23 - 01/07/23 | F=506 | G=-32 | H=-0.0594795539
+r2101: A=65 | B=STEVENS | C=2022 | D=Week 53 | E=01/01/23 - 01/07/23 | F=52 | G=-16 | H=-0.2352941176
+r2102: A=67 | B=THURSTON | C=2022 | D=Week 53 | E=01/01/23 - 01/07/23 | F=244 | G=-36 | H=-0.1285714286
+r2103: A=69 | B=WAHKIAKUM | C=2022 | D=Week 53 | E=01/01/23 - 01/07/23 | F=3 | G=0 | H=0
+r2104: A=71 | B=WALLA WALLA | C=2022 | D=Week 53 | E=01/01/23 - 01/07/23 | F=50 | G=0 | H=0
+r2105: A=73 | B=WHATCOM | C=2022 | D=Week 53 | E=01/01/23 - 01/07/23 | F=170 | G=-133 | H=-0.4389438944
+r2106: A=75 | B=WHITMAN | C=2022 | D=Week 53 | E=01/01/23 - 01/07/23 | F=17 | G=6 | H=0.5454545455
+r2107: A=77 | B=YAKIMA | C=2022 | D=Week 53 | E=01/01/23 - 01/07/23 | F=328 | G=-202 | H=-0.3811320755
+... column profiles (data rows below Excel row 1):
+  A [CountyFips]: {"non_empty": 2106, "numeric": 2106, "min": "1", "max": "77", "sum": "82134", "distinct": 39, "top_values": {"1": 54, "11": 54, "13": 54, "15": 54, "17": 54, "19": 54}}
+  B [County]: {"non_empty": 2106, "distinct": 39, "top_values": {"ADAMS": 54, "ASOTIN": 54, "BENTON": 54, "CHELAN": 54, "CLALLAM": 54, "CLARK": 54}}
+  C [Year]: {"non_empty": 2106, "numeric": 2106, "min": "2022", "max": "2022", "sum": "4258332", "distinct": 1, "value_counts": {"2022": 2106}}
+  D [Week]: {"non_empty": 2106, "distinct": 53, "top_values": {"Week 44": 78, "Week 01": 39, "Week 02": 39, "Week 03": 39, "Week 04": 39, "Week 05": 39}}
+  E [Week ending]: {"non_empty": 2106, "distinct": 53, "top_values": {"10/30/22 - 11/05/22": 78, "01/01/23 - 01/07/23": 39, "01/02/22 - 01/08/22": 39, "01/09/22 - 01/15/22": 39, "01/16/22 - 01/22/22": 39, "01/23/22 - 01/29/22": 39}}
+  F [Initial claims]: {"non_empty": 2106, "numeric": 2106, "min": "0", "max": "2069", "sum": "239006", "distinct": 422, "top_values": {"2": 91, "1": 75, "5": 61, "4": 57, "3": 56, "7": 46}}
+  G [Change from prior week]: {"non_empty": 2106, "numeric": 2106, "min": "-1060", "max": "477", "sum": "-3665", "distinct": 233, "top_values": {"0": 144, "-1": 119, "2": 112, "1": 98, "-2": 93, "-3": 86}}
+  H [% change]: {"non_empty": 2106, "numeric": 2106, "min": "-1", "max": "8", "sum": "227.4358079", "distinct": 1127, "top_values": {"0": 144, "1": 70, "-0.5": 41, "-0.3333333333": 32, "-1": 32, "0.5": 32}}
+
+### Sheet "2021 Archive": 2029 rows x 8 columns (Excel rows 1..2029, columns A..H)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=CountyFips | B=County | C=Year | D=Week | E=Week ending | F=Initial claims | G=Change from prior week | H=% change
+r2: A=1 | B=ADAMS | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=105 | G=-47 | H=-0.3092105263
+r3: A=3 | B=ASOTIN | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=29 | G=-16 | H=-0.3555555556
+r4: A=5 | B=BENTON | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=690 | G=-315 | H=-0.3134328358
+r5: A=7 | B=CHELAN | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=330 | G=-46 | H=-0.1223404255
+r6: A=9 | B=CLALLAM | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=221 | G=-31 | H=-0.123015873
+r7: A=11 | B=CLARK | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=1348 | G=-118 | H=-0.08049113233
+r8: A=13 | B=COLUMBIA | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=16 | G=4 | H=0.3333333333
+r9: A=15 | B=COWLITZ | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=425 | G=-32 | H=-0.07002188184
+r10: A=17 | B=DOUGLAS | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=164 | G=-61 | H=-0.2711111111
+r11: A=19 | B=FERRY | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=24 | G=-7 | H=-0.2258064516
+r12: A=21 | B=FRANKLIN | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=355 | G=-123 | H=-0.2573221757
+r13: A=23 | B=GARFIELD | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=3 | G=0 | H=0
+r14: A=25 | B=GRANT | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=383 | G=-107 | H=-0.2183673469
+r15: A=27 | B=GRAYS HARBOR | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=332 | G=-17 | H=-0.04871060172
+r16: A=29 | B=ISLAND | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=195 | G=-6 | H=-0.02985074627
+r17: A=31 | B=JEFFERSON | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=115 | G=18 | H=0.1855670103
+r18: A=33 | B=KING | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=6598 | G=231 | H=0.03628082299
+r19: A=35 | B=KITSAP | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=764 | G=43 | H=0.05963938974
+r20: A=37 | B=KITTITAS | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=179 | G=-38 | H=-0.1751152074
+r21: A=39 | B=KLICKITAT | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=58 | G=-18 | H=-0.2368421053
+r22: A=41 | B=LEWIS | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=327 | G=2 | H=0.006153846154
+r23: A=43 | B=LINCOLN | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=23 | G=-18 | H=-0.4390243902
+r24: A=45 | B=MASON | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=228 | G=-2 | H=-0.008695652174
+r25: A=47 | B=OKANOGAN | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=174 | G=-42 | H=-0.1944444444
+r26: A=49 | B=PACIFIC | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=108 | G=23 | H=0.2705882353
+r27: A=51 | B=PEND OREILLE | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=51 | G=-6 | H=-0.1052631579
+r28: A=53 | B=PIERCE | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=3257 | G=-398 | H=-0.1088919289
+r29: A=55 | B=SAN JUAN | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=56 | G=-6 | H=-0.09677419355
+r30: A=57 | B=SKAGIT | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=452 | G=-24 | H=-0.05042016807
+r31: A=59 | B=SKAMANIA | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=44 | G=-12 | H=-0.2142857143
+r32: A=61 | B=SNOHOMISH | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=2811 | G=-135 | H=-0.04582484725
+r33: A=63 | B=SPOKANE | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=1880 | G=-264 | H=-0.1231343284
+r34: A=65 | B=STEVENS | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=168 | G=-22 | H=-0.1157894737
+r35: A=67 | B=THURSTON | C=2021 | D=Week 01 | E=01/03/21 - 01/09/21 | F=911 | G=-131 | H=-0.1257197697
+... sampled rows:
+r323: A=19 | B=FERRY | C=2021 | D=Week 09 | E=02/28/21 - 03/06/21 | F=10 | G=-1 | H=-0.09090909091
+r392: A=1 | B=ADAMS | C=2021 | D=Week 11 | E=03/14/21 - 03/20/21 | F=25 | G=-1 | H=-0.03846153846
+r404: A=25 | B=GRANT | C=2021 | D=Week 11 | E=03/14/21 - 03/20/21 | F=163 | G=5 | H=0.03164556962
+r504: A=69 | B=WAHKIAKUM | C=2021 | D=Week 13 | E=03/28/21 - 04/03/21 | F=4 | G=0 | H=0
+r648: A=45 | B=MASON | C=2021 | D=Week 17 | E=04/25/21 - 05/01/21 | F=91 | G=-32 | H=-0.2601626016
+r689: A=49 | B=PACIFIC | C=2021 | D=Week 18 | E=05/02/21 - 05/08/21 | F=50 | G=9 | H=0.2195121951
+r706: A=5 | B=BENTON | C=2021 | D=Week 19 | E=05/09/21 - 05/15/21 | F=467 | G=65 | H=0.1616915423
+r707: A=7 | B=CHELAN | C=2021 | D=Week 19 | E=05/09/21 - 05/15/21 | F=213 | G=11 | H=0.05445544554
+r756: A=27 | B=GRAYS HARBOR | C=2021 | D=Week 20 | E=05/16/21 - 05/22/21 | F=134 | G=-132 | H=-0.4962406015
+r800: A=37 | B=KITTITAS | C=2021 | D=Week 21 | E=05/23/21 - 05/29/21 | F=60 | G=-12 | H=-0.1666666667
+r860: A=1 | B=ADAMS | C=2021 | D=Week 23 | E=06/06/21 - 06/12/21 | F=18 | G=-19 | H=-0.5135135135
+r953: A=31 | B=JEFFERSON | C=2021 | D=Week 25 | E=06/20/21 - 06/26/21 | F=19 | G=-11 | H=-0.3666666667
+r1001: A=49 | B=PACIFIC | C=2021 | D=Week 26 | E=06/27/21 - 07/03/21 | F=13 | G=-1 | H=-0.07142857143
+r1124: A=61 | B=SNOHOMISH | C=2021 | D=Week 29 | E=07/18/21 - 07/24/21 | F=473 | G=-88 | H=-0.1568627451
+r1128: A=69 | B=WAHKIAKUM | C=2021 | D=Week 29 | E=07/18/21 - 07/24/21 | F=3 | G=2 | H=2
+r1152: A=39 | B=KLICKITAT | C=2021 | D=Week 30 | E=07/25/21 - 07/31/21 | F=6 | G=-3 | H=-0.3333333333
+r1182: A=21 | B=FRANKLIN | C=2021 | D=Week 31 | E=08/01/21 - 08/07/21 | F=108 | G=13 | H=0.1368421053
+r1195: A=47 | B=OKANOGAN | C=2021 | D=Week 31 | E=08/01/21 - 08/07/21 | F=35 | G=-3 | H=-0.07894736842
+r1251: A=3 | B=ASOTIN | C=2021 | D=Week 33 | E=08/15/21 - 08/21/21 | F=9 | G=6 | H=2
+r1356: A=57 | B=SKAGIT | C=2021 | D=Week 35 | E=08/29/21 - 09/04/21 | F=122 | G=5 | H=0.04273504274
+r1390: A=47 | B=OKANOGAN | C=2021 | D=Week 36 | E=09/05/21 - 09/11/21 | F=33 | G=4 | H=0.1379310345
+r1469: A=49 | B=PACIFIC | C=2021 | D=Week 38 | E=09/19/21 - 09/25/21 | F=18 | G=5 | H=0.3846153846
+r1506: A=45 | B=MASON | C=2021 | D=Week 39 | E=09/26/21 - 10/02/21 | F=66 | G=29 | H=0.7837837838
+r1519: A=71 | B=WALLA WALLA | C=2021 | D=Week 39 | E=09/26/21 - 10/02/21 | F=23 | G=-10 | H=-0.303030303
+r1525: A=5 | B=BENTON | C=2021 | D=Week 40 | E=10/03/21 - 10/09/21 | F=167 | G=14 | H=0.09150326797
+r1686: A=15 | B=COWLITZ | C=2021 | D=Week 44 | E=10/31/21 - 11/06/21 | F=89 | G=-3 | H=-0.03260869565
+r1754: A=73 | B=WHATCOM | C=2021 | D=Week 45 | E=11/07/21 - 11/13/21 | F=154 | G=-13 | H=-0.07784431138
+r1975: A=47 | B=OKANOGAN | C=2021 | D=Week 51 | E=12/19/21 - 12/25/21 | F=80 | G=22 | H=0.3793103448
+r1983: A=63 | B=SPOKANE | C=2021 | D=Week 51 | E=12/19/21 - 12/25/21 | F=539 | G=55 | H=0.1136363636
+r2017: A=53 | B=PIERCE | C=2021 | D=Week 52 | E=12/26/21 - 01/01/22 | F=1712 | G=879 | H=1.055222089
+... last rows:
+r2022: A=63 | B=SPOKANE | C=2021 | D=Week 52 | E=12/26/21 - 01/01/22 | F=666 | G=127 | H=0.2356215213
+r2023: A=65 | B=STEVENS | C=2021 | D=Week 52 | E=12/26/21 - 01/01/22 | F=94 | G=13 | H=0.1604938272
+r2024: A=67 | B=THURSTON | C=2021 | D=Week 52 | E=12/26/21 - 01/01/22 | F=442 | G=223 | H=1.01826484
+r2025: A=69 | B=WAHKIAKUM | C=2021 | D=Week 52 | E=12/26/21 - 01/01/22 | F=5 | G=1 | H=0.25
+r2026: A=71 | B=WALLA WALLA | C=2021 | D=Week 52 | E=12/26/21 - 01/01/22 | F=97 | G=-3 | H=-0.03
+r2027: A=73 | B=WHATCOM | C=2021 | D=Week 52 | E=12/26/21 - 01/01/22 | F=394 | G=225 | H=1.331360947
+r2028: A=75 | B=WHITMAN | C=2021 | D=Week 52 | E=12/26/21 - 01/01/22 | F=12 | G=5 | H=0.7142857143
+r2029: A=77 | B=YAKIMA | C=2021 | D=Week 52 | E=12/26/21 - 01/01/22 | F=938 | G=212 | H=0.2920110193
+... column profiles (data rows below Excel row 1):
+  A [CountyFips]: {"non_empty": 2028, "numeric": 2028, "min": "1", "max": "77", "sum": "79092", "distinct": 39, "top_values": {"1": 52, "11": 52, "13": 52, "15": 52, "17": 52, "19": 52}}
+  B [County]: {"non_empty": 2028, "distinct": 39, "top_values": {"ADAMS": 52, "ASOTIN": 52, "BENTON": 52, "CHELAN": 52, "CLALLAM": 52, "CLARK": 52}}
+  C [Year]: {"non_empty": 2028, "numeric": 2028, "min": "2021", "max": "2021", "sum": "4098588", "distinct": 1, "value_counts": {"2021": 2028}}
+  D [Week]: {"non_empty": 2028, "distinct": 52, "top_values": {"Week 01": 39, "Week 02": 39, "Week 03": 39, "Week 04": 39, "Week 05": 39, "Week 06": 39}}
+  E [Week ending]: {"non_empty": 2028, "distinct": 52, "top_values": {"01/03/21 - 01/09/21": 39, "01/10/21 - 01/16/21": 39, "01/17/21 - 01/23/21": 39, "01/24/21 - 01/30/21": 39, "01/31/21 - 02/06/21": 39, "02/07/21 - 02/13/21": 39}}
+  F [Initial claims]: {"non_empty": 2028, "numeric": 2028, "min": "0", "max": "6598", "sum": "447465", "distinct": 568, "top_values": {"3": 40, "9": 40, "8": 39, "6": 38, "4": 36, "5": 36}}
+  G [Change from prior week]: {"non_empty": 2028, "numeric": 2028, "min": "-1848", "max": "1279", "sum": "-16449", "distinct": 328, "top_values": {"0": 91, "2": 88, "1": 85, "-3": 75, "-1": 72, "-2": 65}}
+  H [% change]: {"non_empty": 2028, "numeric": 2028, "min": "-1", "max": "8.3", "sum": "144.0193751", "distinct": 1318, "top_values": {"0": 91, "1": 45, "-0.5": 26, "-1": 23, "0.3333333333": 23, "-0.3333333333": 20}}
+
+### Sheet "2020 Archive": 40 rows x 8 columns (Excel rows 1..40, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=CountyFips | B=County | C=Year | D=Week | E=Week ending | F=Initial claims | G=Change from prior week | H=% change
+r2: A=1 | B=ADAMS | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=152 | G=1 | H=0.04761904762
+r3: A=3 | B=ASOTIN | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=45 | G=-7 | H=-0.2916666667
+r4: A=5 | B=BENTON | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=1005 | G=-38 | H=-0.1085714286
+r5: A=7 | B=CHELAN | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=376 | G=50 | H=0.4901960784
+r6: A=9 | B=CLALLAM | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=252 | G=30 | H=0.3296703297
+r7: A=11 | B=CLARK | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=1466 | G=-9 | H=-0.02117647059
+r8: A=13 | B=COLUMBIA | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=12 | G=2 | H=0.6666666667
+r9: A=15 | B=COWLITZ | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=457 | G=10 | H=0.06329113924
+r10: A=17 | B=DOUGLAS | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=225 | G=-1 | H=-0.01470588235
+r11: A=19 | B=FERRY | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=31 | G=4 | H=0.3636363636
+r12: A=21 | B=FRANKLIN | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=478 | G=14 | H=0.1060606061
+r13: A=23 | B=GARFIELD | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=3 | G=5 | H=2.5
+r14: A=25 | B=GRANT | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=490 | G=88 | H=0.5945945946
+r15: A=27 | B=GRAYS HARBOR | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=349 | G=21 | H=0.185840708
+r16: A=29 | B=ISLAND | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=201 | G=5 | H=0.08771929825
+r17: A=31 | B=JEFFERSON | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=97 | G=4 | H=0.2352941176
+r18: A=33 | B=KING | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=6367 | G=529 | H=0.3889705882
+r19: A=35 | B=KITSAP | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=721 | G=61 | H=0.3244680851
+r20: A=37 | B=KITTITAS | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=217 | G=37 | H=0.7254901961
+r21: A=39 | B=KLICKITAT | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=76 | G=1 | H=0.05263157895
+r22: A=41 | B=LEWIS | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=325 | G=8 | H=0.05755395683
+r23: A=43 | B=LINCOLN | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=41 | G=0 | H=0
+r24: A=45 | B=MASON | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=230 | G=3 | H=0.03896103896
+r25: A=47 | B=OKANOGAN | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=216 | G=33 | H=0.4459459459
+r26: A=49 | B=PACIFIC | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=85 | G=-5 | H=-0.2173913043
+r27: A=51 | B=PEND OREILLE | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=57 | G=0 | H=0
+r28: A=53 | B=PIERCE | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=3655 | G=319 | H=0.3536585366
+r29: A=55 | B=SAN JUAN | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=62 | G=5 | H=0.3571428571
+r30: A=57 | B=SKAGIT | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=476 | G=49 | H=0.2768361582
+r31: A=59 | B=SKAMANIA | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=56 | G=7 | H=0.7777777778
+r32: A=61 | B=SNOHOMISH | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=2946 | G=203 | H=0.2847124825
+r33: A=63 | B=SPOKANE | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=2144 | G=129 | H=0.2034700315
+r34: A=65 | B=STEVENS | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=190 | G=-4 | H=-0.04819277108
+r35: A=67 | B=THURSTON | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=1042 | G=81 | H=0.3103448276
+r36: A=69 | B=WAHKIAKUM | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=11 | G=1 | H=1
+r37: A=71 | B=WALLA WALLA | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=187 | G=-10 | H=-0.1886792453
+r38: A=73 | B=WHATCOM | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=949 | G=22 | H=0.0777385159
+r39: A=75 | B=WHITMAN | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=76 | G=6 | H=0.5
+r40: A=77 | B=YAKIMA | C=2020 | D=Week 52 | E=12/27/20 - 01/02/21 | F=1699 | G=119 | H=0.2881355932

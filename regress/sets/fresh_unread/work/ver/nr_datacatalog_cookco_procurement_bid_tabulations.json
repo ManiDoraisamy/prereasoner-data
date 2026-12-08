@@ -1,0 +1,35 @@
+{
+ "id": "nr_datacatalog_cookco_procurement_bid_tabulations",
+ "answers": [
+  {
+   "id": "nr_datacatalog_cookco_procurement_bid_tabulations#1",
+   "answer": "183",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\nresult = int((df['Procurement Type'] == 'COVID-19').sum())"
+  },
+  {
+   "id": "nr_datacatalog_cookco_procurement_bid_tabulations#2",
+   "answer": "3672",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\nresult = int(df['Procurement Type'].isin(['Bid-Formal > $25K', 'Bid Formal > $25K']).sum())"
+  },
+  {
+   "id": "nr_datacatalog_cookco_procurement_bid_tabulations#3",
+   "answer": "448",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\nresult = int((df['Procurement Type'] == 'Bid-Small Order < $25K').sum())"
+  },
+  {
+   "id": "nr_datacatalog_cookco_procurement_bid_tabulations#4",
+   "answer": "0.2332571629460362",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\nresult = float((df['Procurement Type'] == 'RFP/RFQ/RFI').mean())"
+  },
+  {
+   "id": "nr_datacatalog_cookco_procurement_bid_tabulations#5",
+   "answer": "2020-06-03",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\ntop_date = df['Bid Opening Date'].value_counts().index[0]\nresult = pd.to_datetime(top_date).strftime('%Y-%m-%d')"
+  },
+  {
+   "id": "nr_datacatalog_cookco_procurement_bid_tabulations#6",
+   "answer": "[\"IL\", \"CA\", \"NY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\nresult = df['State'].dropna().value_counts().head(3).index.tolist()"
+  }
+ ]
+}

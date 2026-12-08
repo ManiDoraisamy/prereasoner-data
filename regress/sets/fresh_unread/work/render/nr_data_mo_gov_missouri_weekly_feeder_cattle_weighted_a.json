@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_mo_gov_missouri_weekly_feeder_cattle_weighted_a.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 801,
+   "cols": 5,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 59488
+}

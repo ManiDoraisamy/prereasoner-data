@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate",
+ "file": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx",
+ "questions": [
+  {
+   "question": "how many contractor records in the contractor directory are listed under article 21 delivery?",
+   "sheet": "SWP Contractor Table",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='SWP Contractor Table')\nresult = int((df['Delivery Type'].astype(str).str.strip() == 'Article 21').sum())",
+   "qid": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#1"
+  },
+  {
+   "question": "total 1922 calendar year deliveries to feather wd in taf under the historical 1995htd scenario, to two decimal places",
+   "sheet": "WSIP 1995HTD SWP Data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='WSIP 1995HTD SWP Data', header=None)\ncol_idx = [c for c in range(1, df.shape[1]) if str(df.iloc[4, c]).strip() == 'D206A_PAG'][0]\ndate_mask = df.iloc[5:, 0].astype(str).str.startswith('1922')\nresult = round(float(df.iloc[5:, col_idx][date_mask].astype(float).sum()), 2)",
+   "qid": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#2"
+  },
+  {
+   "question": "In the historical 1995HTD simulation, what was the average delivery in TAF per contractor across the five Feather River settlement contractors in October 1921, rounded to two decimal places?",
+   "sheet": "WSIP 1995HTD SWP Data",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3.99",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='WSIP 1995HTD SWP Data', header=None)\nfrsa_cols = [c for c in range(1, df.shape[1]) if str(df.iloc[2, c]).strip() == 'FRSA Contractor Delivery']\nrow_oct = df[df.iloc[:, 0].astype(str).str.startswith('1921-10')].index[0]\navg = df.iloc[row_oct, frsa_cols].astype(float).mean()\nresult = round(float(avg), 2)",
+   "qid": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#3"
+  },
+  {
+   "question": "What was the total simulated Table A delivery in TAF to Yuba City across all twelve months of calendar year 1922 under the historical 1995HTD scenario, rounded to two decimal places?",
+   "sheet": "WSIP 1995HTD SWP Data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9.62",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='WSIP 1995HTD SWP Data', header=None)\nyuba_col = [c for c in range(1, df.shape[1]) if str(df.iloc[4, c]).strip() == 'SWP_TA_YUBA'][0]\ndate_mask = df.iloc[5:, 0].astype(str).str.startswith('1922')\nresult = round(float(df.iloc[5:, yuba_col][date_mask].astype(float).sum()), 2)",
+   "qid": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#4"
+  },
+  {
+   "question": "which region has the largest number of contractor listings in the swp contractor directory?",
+   "sheet": "SWP Contractor Table",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Southern California Area",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='SWP Contractor Table')\nresult = str(df['Region'].value_counts().index[0])",
+   "qid": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#5"
+  },
+  {
+   "question": "In the contractor reference directory, does Solano County WA have an Article 21 delivery contract listed?",
+   "sheet": "SWP Contractor Table",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='SWP Contractor Table')\nhas_art21 = ((df['Contractor'].astype(str).str.strip() == 'Solano County WA') & (df['Delivery Type'].astype(str).str.strip() == 'Article 21')).any()\nresult = 'yes' if has_art21 else 'no'",
+   "qid": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#6"
+  }
+ ]
+}

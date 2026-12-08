@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_bloomington_i_annual_compensation",
+ "answers": [
+  {
+   "id": "nr_data_bloomington_i_annual_compensation#1",
+   "answer": "8734",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = int((df['department'].str.strip().str.lower() == 'parks & recreation').sum())"
+  },
+  {
+   "id": "nr_data_bloomington_i_annual_compensation#2",
+   "answer": "998016426",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = round(df[df['compensation'] > 0]['compensation'].sum())"
+  },
+  {
+   "id": "nr_data_bloomington_i_annual_compensation#3",
+   "answer": "32570.21",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = round(df[df['compensation'] > 0]['compensation'].mean(), 2)"
+  },
+  {
+   "id": "nr_data_bloomington_i_annual_compensation#4",
+   "answer": "32513.97",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = round(df['compensation'].mean(), 2)"
+  },
+  {
+   "id": "nr_data_bloomington_i_annual_compensation#5",
+   "answer": "Parks & Recreation",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = str(df['department'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_data_bloomington_i_annual_compensation#6",
+   "answer": "[\"Conversion\", \"Laborer\", \"Firefighter 1st Class\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = df['title'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "file": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx",
+ "sheets": [
+  {
+   "name": "Cover",
+   "rows": 16,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "State Order",
+   "rows": 496,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Size Order",
+   "rows": 444,
+   "cols": 11,
+   "shown_whole": true
+  }
+ ],
+ "chars": 47401
+}

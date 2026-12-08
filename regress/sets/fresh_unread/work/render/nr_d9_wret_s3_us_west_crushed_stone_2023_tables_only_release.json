@@ -1,0 +1,132 @@
+{
+ "file": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx",
+ "sheets": [
+  {
+   "name": "Note",
+   "rows": 13,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "T1",
+   "rows": 25,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "T2",
+   "rows": 23,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "T3",
+   "rows": 27,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T4",
+   "rows": 63,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "T5A",
+   "rows": 28,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "T5B",
+   "rows": 47,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "T6",
+   "rows": 65,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "T7",
+   "rows": 63,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "T8",
+   "rows": 64,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "T9",
+   "rows": 59,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "T10",
+   "rows": 58,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "T11",
+   "rows": 120,
+   "cols": 21,
+   "shown_whole": true
+  },
+  {
+   "name": "T12",
+   "rows": 60,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "T13",
+   "rows": 59,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "T14",
+   "rows": 61,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "T15",
+   "rows": 62,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "T16",
+   "rows": 60,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "T17",
+   "rows": 35,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "T18",
+   "rows": 29,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "T19",
+   "rows": 57,
+   "cols": 6,
+   "shown_whole": true
+  }
+ ],
+ "chars": 82628
+}

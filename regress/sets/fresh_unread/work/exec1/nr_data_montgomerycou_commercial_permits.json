@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_montgomerycou_commercial_permits",
+ "file": "nr_data_montgomerycou_commercial_permits.csv",
+ "questions": [
+  {
+   "question": "how many commercial permits have stop work status",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "444",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = int((df['Status'] == 'Stop Work').sum())",
+   "qid": "nr_data_montgomerycou_commercial_permits#1",
+   "pass1": true,
+   "result": 444,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total building area for permits with area above 0",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "119051749.4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = round(float(df[df['Building Area'] > 0]['Building Area'].sum()), 1)",
+   "qid": "nr_data_montgomerycou_commercial_permits#2",
+   "pass1": true,
+   "result": 119051749.4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average building area in square feet across all commercial permits in the dataset, rounded to the nearest whole number?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7550",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = round(float(df['Building Area'].mean()))",
+   "qid": "nr_data_montgomerycou_commercial_permits#3",
+   "pass1": true,
+   "result": 7550,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among commercial permits that reported a positive building area, what is the mean square footage rounded to the nearest integer?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "8530",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = round(float(df[df['Building Area'] > 0]['Building Area'].mean()))",
+   "qid": "nr_data_montgomerycou_commercial_permits#4",
+   "pass1": true,
+   "result": 8530,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 street suffixes for permit locations",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"RD\", \"AVE\", \"DR\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = df['Street Suffix'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_montgomerycou_commercial_permits#5",
+   "pass1": true,
+   "result": [
+    "RD",
+    "AVE",
+    "DR"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the current status of commercial permit number 1013426?",
+   "sheet": "",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Finaled",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = str(df.loc[df['Permit Number'] == 1013426, 'Status'].iloc[0])",
+   "qid": "nr_data_montgomerycou_commercial_permits#6",
+   "pass1": true,
+   "result": "Finaled",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

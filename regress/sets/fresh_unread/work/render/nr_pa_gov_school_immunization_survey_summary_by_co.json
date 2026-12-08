@@ -1,0 +1,420 @@
+{
+ "file": "nr_pa_gov_school_immunization_survey_summary_by_co.xlsx",
+ "sheets": [
+  {
+   "name": "Document map",
+   "rows": 68,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet2",
+   "rows": 17,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet3",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet4",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet5",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet6",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet7",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet8",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet9",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet10",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet11",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet12",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet13",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet14",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet15",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet16",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet17",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet18",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet19",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet20",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet21",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet22",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet23",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet24",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet25",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet26",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet27",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet28",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet29",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet30",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet31",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet32",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet33",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet34",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet35",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet36",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet37",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet38",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet39",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet40",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet41",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet42",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet43",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet44",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet45",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet46",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet47",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet48",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet49",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet50",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet51",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet52",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet53",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet54",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet55",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet56",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet57",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet58",
+   "rows": 12,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet59",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet60",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet61",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet62",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet63",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet64",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": null
+  },
+  {
+   "name": "Sheet65",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": null
+  },
+  {
+   "name": "Sheet66",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": null
+  },
+  {
+   "name": "Sheet67",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": null
+  },
+  {
+   "name": "Sheet68",
+   "rows": 16,
+   "cols": 22,
+   "shown_whole": null
+  },
+  {
+   "name": "Sheet69",
+   "rows": 4,
+   "cols": 5,
+   "shown_whole": null
+  }
+ ],
+ "chars": 142516
+}

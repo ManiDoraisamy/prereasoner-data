@@ -1,0 +1,35 @@
+{
+ "id": "nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali",
+ "answers": [
+  {
+   "id": "nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali#1",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali.xlsx', sheet_name='Sheet1', header=None)\n\n# Forward fill row 1 to get year for each column\nyears = df.iloc[1].ffill()\nmetrics = df.iloc[2]\n\n# Identify 2021 count ('n') column\ncol_2021_n = [c for c in df.columns if str(years[c]).strip().startswith('2021') and str(metrics[c]).strip() == 'n'][0]\n\n# Filter Virginia localities\nstop_idx = df[df[0] == 'Out of State'].index[0]\nloc_df = df.iloc[3:stop_idx].copy()\n\ncounts = pd.to_numeric(loc_df[col_2021_n], errors='coerce')\nresult = int((counts >= 50).sum())"
+  },
+  {
+   "id": "nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali#2",
+   "answer": "795",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali.xlsx', sheet_name='Sheet1', header=None)\n\nyears = df.iloc[1].ffill()\nmetrics = df.iloc[2]\n\ncol_2020_n = [c for c in df.columns if str(years[c]).strip().startswith('2020') and str(metrics[c]).strip() == 'n'][0]\n\nstop_idx = df[df[0] == 'Out of State'].index[0]\nloc_df = df.iloc[3:stop_idx].copy()\n\ncounts = pd.to_numeric(loc_df[col_2020_n], errors='coerce')\nresult = int(counts[counts >= 50].sum())"
+  },
+  {
+   "id": "nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali#3",
+   "answer": "46.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali.xlsx', sheet_name='Sheet1', header=None)\n\nyears = df.iloc[1].ffill()\nmetrics = df.iloc[2]\n\ncol_total_n = [c for c in df.columns if 'TOTAL' in str(years[c]) and str(metrics[c]).strip() == 'n'][0]\ncol_2025_n = [c for c in df.columns if str(years[c]).strip().startswith('2025') and str(metrics[c]).strip() == 'n'][0]\n\nstop_idx = df[df[0] == 'Out of State'].index[0]\nloc_df = df.iloc[3:stop_idx].copy()\n\nloc_df['total'] = pd.to_numeric(loc_df[col_total_n], errors='coerce')\nloc_df['n_2025'] = pd.to_numeric(loc_df[col_2025_n], errors='coerce')\n\ntop5 = loc_df.nlargest(5, 'total')\nresult = float(top5['n_2025'].mean())"
+  },
+  {
+   "id": "nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali#4",
+   "answer": "578",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali.xlsx', sheet_name='Sheet1', header=None)\n\nyears = df.iloc[1].ffill()\nmetrics = df.iloc[2]\n\ncol_2022_n = [c for c in df.columns if str(years[c]).strip().startswith('2022') and str(metrics[c]).strip() == 'n'][0]\ncol_2022_rate = [c for c in df.columns if str(years[c]).strip().startswith('2022') and str(metrics[c]).strip() == 'rate'][0]\n\nstop_idx = df[df[0] == 'Out of State'].index[0]\nloc_df = df.iloc[3:stop_idx].copy()\n\nrates = pd.to_numeric(loc_df[col_2022_rate], errors='coerce')\ncounts = pd.to_numeric(loc_df[col_2022_n], errors='coerce')\n\nresult = int(counts[rates >= 50].sum())"
+  },
+  {
+   "id": "nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali#5",
+   "answer": "[\"Richmond City\", \"Fairfax County\", \"Norfolk City\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali.xlsx', sheet_name='Sheet1', header=None)\n\nyears = df.iloc[1].ffill()\nmetrics = df.iloc[2]\n\ncol_total_n = [c for c in df.columns if 'TOTAL' in str(years[c]) and str(metrics[c]).strip() == 'n'][0]\n\nstop_idx = df[df[0] == 'Out of State'].index[0]\nloc_df = df.iloc[3:stop_idx].copy()\n\nloc_df['total'] = pd.to_numeric(loc_df[col_total_n], errors='coerce')\ntop3 = loc_df.nlargest(3, 'total')\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali#6",
+   "answer": "Accomack County",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vdh_virginia_gov_fatal_fentanyl_overdose_deaths_by_locali.xlsx', sheet_name='Sheet1', header=None)\n\nyears = df.iloc[1].ffill()\nmetrics = df.iloc[2]\n\ncol_total_n = [c for c in df.columns if 'TOTAL' in str(years[c]) and str(metrics[c]).strip() == 'n'][0]\n\nstop_idx = df[df[0] == 'Out of State'].index[0]\nloc_df = df.iloc[3:stop_idx].copy()\n\naccomack_val = pd.to_numeric(loc_df[loc_df[0] == 'Accomack County'][col_total_n].values[0])\nnorthampton_val = pd.to_numeric(loc_df[loc_df[0] == 'Northampton County'][col_total_n].values[0])\n\nresult = 'Accomack County' if accomack_val > northampton_val else 'Northampton County'"
+  }
+ ]
+}

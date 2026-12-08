@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_austintexas_g_affordable_housing_inventory",
+ "file": "nr_data_austintexas_g_affordable_housing_inventory.csv",
+ "questions": [
+  {
+   "question": "total project connect funding for developments receiving at least 1m from that program",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "31804497",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = int(df[df['Project_Connect'] >= 1000000]['Project_Connect'].sum())",
+   "qid": "nr_data_austintexas_g_affordable_housing_inventory#1"
+  },
+  {
+   "question": "average capital improvement program funding among projects that received cip funds",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2204981.3",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = float(df[df['CIP_Funds'] > 0]['CIP_Funds'].mean())",
+   "qid": "nr_data_austintexas_g_affordable_housing_inventory#2"
+  },
+  {
+   "question": "How many properties in the inventory currently have a development status of under construction?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "122",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = int((df['Development_Status'] == 'Under Construction').sum())",
+   "qid": "nr_data_austintexas_g_affordable_housing_inventory#3"
+  },
+  {
+   "question": "What is the total number of permanent supportive housing units across developments that have 50 or more such units?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1331",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = int(df[df['PSH_Units'] >= 50]['PSH_Units'].sum())",
+   "qid": "nr_data_austintexas_g_affordable_housing_inventory#4"
+  },
+  {
+   "question": "developer with the most projects in the inventory",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Catellus Austin LLC",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = str(df['Developer'].value_counts().idxmax())",
+   "qid": "nr_data_austintexas_g_affordable_housing_inventory#5"
+  },
+  {
+   "question": "Which three zip codes contain the greatest number of housing inventory records?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[78723, 78744, 78702]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_affordable_housing_inventory.csv')\nresult = [int(z) for z in df['ZIP'].value_counts().head(3).index]",
+   "qid": "nr_data_austintexas_g_affordable_housing_inventory#6"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+FILE nr_data_bloomington_i_animal_care_and_control_division_annual.csv (CSV). pandas.read_csv gives 22 data rows x 17 columns.
+Columns and pandas dtypes: Year (int64); Number of Employees (float64); Number of Division Vehicles (int64); Annual Budget (int64); Owner Surrenders (int64); Strays (int64); Impounds by ACO (Added in 2015) (float64); Total Intake of Animals (int64); Adoptions (int64); Return to Owner (int64); Euthanized (int64); Transported to other shelters and rescues (int64); Fostered Animals (float64); Service Calls (float64); Emergency Call-Outs (int64); Grants Received (int64); Annual Adoption Revenue (float64)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=Year | B=Number of Employees | C=Number of Division Vehicles | D=Annual Budget | E=Owner Surrenders | F=Strays | G=Impounds by ACO (Added in 2015) | H=Total Intake of Animals | I=Adoptions | J=Return to Owner | K=Euthanized | L=Transported to other shelters and rescues | M=Fostered Animals | N=Service Calls | O=Emergency Call-Outs | P=Grants Received | Q=Annual Adoption Revenue
+r2: A=2004 | B=15.15 | C=3 | D=782931 | E=2351 | F=3257 | H=5608 | I=1896 | J=558 | K=2277 | L=592 | O=150 | P=0 | Q=13146
+r3: A=2005 | B=16.6 | C=3 | D=760206 | E=2104 | F=3038 | H=5142 | I=1866 | J=542 | K=1724 | L=670 | M=380 | N=1525 | O=150 | P=18925 | Q=112649
+r4: A=2006 | B=16.6 | C=3 | D=1030661 | E=2361 | F=2800 | H=5161 | I=1737 | J=554 | K=1856 | L=657 | M=700 | N=2900 | O=150 | P=5555 | Q=105401
+r5: A=2007 | B=17.23 | C=3 | D=1062946 | E=2294 | F=2519 | H=4813 | I=1825 | J=523 | K=1753 | L=539 | M=800 | N=2950 | O=150 | P=0 | Q=100170
+r6: A=2008 | B=17.725 | C=3 | D=1132507 | E=2131 | F=2690 | H=4821 | I=1849 | J=544 | K=1721 | L=431 | M=600 | N=2700 | O=150 | P=11215 | Q=106627
+r7: A=2009 | B=17.975 | C=3 | D=1164248 | E=2203 | F=2316 | H=4591 | I=1893 | J=452 | K=1612 | L=275 | M=712 | N=2515 | O=97 | P=37498 | Q=112188
+r8: A=2010 | B=17.975 | C=3 | D=1139422 | E=2028 | F=2349 | H=4407 | I=1991 | J=513 | K=1363 | L=211 | M=760 | N=2512 | O=125 | P=7617 | Q=105464
+r9: A=2011 | B=17.93 | C=3 | D=1170555 | E=1821 | F=2170 | H=4036 | I=1959 | J=551 | K=1146 | L=152 | M=731 | N=2630 | O=143 | P=10000 | Q=113070
+r10: A=2012 | B=16.99 | C=3 | D=1176848 | E=2012 | F=2044 | H=4094 | I=2393 | J=519 | K=828 | L=140 | M=750 | N=2818 | O=152 | P=0 | Q=109161
+r11: A=2013 | B=16.99 | C=3 | D=1267035 | E=1817 | F=2116 | H=3988 | I=2216 | J=489 | K=850 | L=78 | M=566 | N=2510 | O=173 | P=0 | Q=102256
+r12: A=2014 | B=16.99 | C=3 | D=1313462 | E=1882 | F=1864 | H=3794 | I=2248 | J=529 | K=655 | L=108 | M=593 | N=2288 | O=169 | P=0 | Q=106851
+r13: A=2015 | B=17.3 | C=3 | D=1236617 | E=1797 | F=1418 | G=491 | H=3849 | I=2258 | J=561 | K=594 | L=170 | M=599 | N=2430 | O=233 | P=0 | Q=110228
+r14: A=2016 | B=17.3 | C=3 | D=1335530 | E=1763 | F=1393 | G=446 | H=3711 | I=2307 | J=562 | K=382 | L=177 | M=700 | N=2389 | O=263 | P=0 | Q=100994
+r15: A=2017 | B=17.5 | C=3 | D=1469719 | E=1706 | F=1335 | G=480 | H=3598 | I=2297 | J=562 | K=267 | L=215 | M=830 | N=2125 | O=238 | P=0 | Q=92226.75
+r16: A=2018 | B=17.7 | C=3 | D=1525425 | E=1637 | F=1348 | G=616 | H=3629 | I=2281 | J=615 | K=224 | L=207 | M=926 | N=1559 | O=290 | P=0 | Q=97930.5
+r17: A=2019 | B=17.75 | C=4 | D=1752669 | E=1927 | F=1354 | G=532 | H=3899 | I=2684 | J=548 | K=274 | L=62 | M=1159 | N=1440 | O=235 | P=0 | Q=108867
+r18: A=2020 | B=19.3 | C=4 | D=1903971 | E=1038 | F=1011 | G=655 | H=2760 | I=1946 | J=412 | K=103 | L=107 | M=972 | N=1571 | O=206 | P=3000 | Q=102622.5
+r19: A=2021 | B=19.3 | C=4 | D=1740034 | E=1261 | F=1110 | G=581 | H=3048 | I=2176 | J=419 | K=145 | L=37 | M=1101 | N=1632 | O=240 | P=5000 | Q=102637.5
+r20: A=2022 | B=19.3 | C=4 | D=1775752 | E=1294 | F=1238 | G=562 | H=3122 | I=2242 | J=434 | K=85 | L=66 | M=939 | N=1767 | O=217 | P=0 | Q=100558.5
+r21: A=2023 | B=19.3 | C=4 | D=1855277 | E=1095 | F=1330 | G=695 | H=3163 | I=2231 | J=515 | K=154 | L=36 | M=1503 | N=1769 | O=192 | P=0 | Q=97090.35
+r22: A=2024 | B=20.75 | C=4 | D=2199695 | E=1170 | F=1461 | G=647 | H=3328 | I=2408 | J=486 | K=124 | L=63 | M=1864 | N=1878 | O=164 | P=0 | Q=107579.5
+r23: A=2025 | B=21 | C=4 | D=2224715 | E=1316 | F=1275 | G=725 | H=3366 | I=2459 | J=463 | K=167 | L=72 | M=2140 | N=1904 | O=170 | P=14374 | Q=114278.94

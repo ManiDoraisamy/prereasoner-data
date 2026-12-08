@@ -1,0 +1,1388 @@
+FILE nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx (Excel workbook) with 11 sheet(s): ["TOC", "Table 33", "Table 34", "Table 35", "Table 36", "Table 37", "Table 38", "Table 39", "Table 40", "Table 41", "Table 42"]
+
+### Sheet "TOC": 13 rows x 2 columns (Excel rows 1..13, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Table of Contents
+r2: (blank)
+r3: A=Click link for corresponding tab:
+r4: A=Table 33 | B=DHS Initial Enforcement Actions: Fiscal Years 1925 to 2023
+r5: A=Table 34 | B=DHS Initial Enforcement Actions by Region and Country of Nationality: Fiscal Years 2014 to...
+r6: A=Table 35 | B=DHS Initial Enforcement Actions by Agency and Enforcement Region: Fiscal Years 2014 to 202...
+r7: A=Table 36 | B=CBP OFO Encounters: Fiscal Years 2005 to 2023
+r8: A=Table 37 | B=CBP OFO Inadmissibility Determinations by Region and Country of Nationality: Fiscal Years ...
+r9: A=Table 38 | B=CBP OFO Inadmissibility Determinations by Field Office: Fiscal Years 2014 to 2023
+r10: A=Table 39 | B=DHS Repatriations: Fiscal Years 1892 to 2023
+r11: A=Table 40 | B=DHS Administrative Returns by Region and Country of Nationality: Fiscal Years 2014 to 2023
+r12: A=Table 41 | B=DHS Enforcement Returns by Region and Country of Nationality: Fiscal Years 2014 to 2023
+r13: A=Table 42 | B=DHS Removals by Known Criminal Status and Region and Country of Nationality: Fiscal Years ...
+
+### Sheet "Table 33": 64 rows x 4 columns (Excel rows 1..64, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 33.
+r4: A=DHS INITIAL ENFORCEMENT ACTIONS: FISCAL YEARS 1925 TO 2023
+r5: (blank)
+r6: A=Year | B=Number | C=Year | D=Number
+r7: A=1925 | B=22200 | C=1981 | D=975780
+r8: A=1926 | B=12740 | C=1982 | D=970250
+r9: A=1927 | B=16390 | C=1983 | D=1251360
+r10: A=1928 | B=23570 | C=1984 | D=1246980
+r11: A=1929 | B=32710 | C=1985 | D=1348750
+r12: A=1930 | B=20880 | C=1986 | D=1767400
+r13: A=1931 | B=22280 | C=1987 | D=1190490
+r14: A=1932 | B=22740 | C=1988 | D=1008150
+r15: A=1933 | B=20950 | C=1989 | D=954240
+r16: A=1934 | B=10320 | C=1990 | D=1169940
+r17: A=1935 | B=11020 | C=1991 | D=1197880
+r18: A=1936 | B=11730 | C=1992 | D=1258480
+r19: A=1937 | B=13050 | C=1993 | D=1327260
+r20: A=1938 | B=12850 | C=1994 | D=1094720
+r21: A=1939 | B=12040 | C=1995 | D=1394550
+r22: A=1940 | B=10490 | C=1996 | D=1649990
+r23: A=1941 | B=11290 | C=1997 | D=1536520
+r24: A=1942 | B=11780 | C=1998 | D=1679440
+r25: A=1943 | B=11180 | C=1999 | D=1714040
+r26: A=1944 | B=31170 | C=2000 | D=1814730
+r27: A=1945 | B=69160 | C=2001 | D=1387490
+r28: A=1946 | B=99590 | C=2002 | D=1062270
+r29: A=1947 | B=193660 | C=2003 | D=1046420
+r30: A=1948 | B=192780 | C=2004 | D=1264230
+r31: A=1949 | B=288250 | C=2005 | D=1291070
+r32: A=1950 | B=468340 | C=2006 | D=1206410
+r33: A=1951 | B=509040 | C=2007 | D=960670
+r34: A=1952 | B=543540 | C=2008 | D=1043760
+r35: A=1953 | B=885590 | C=2009 | D=889210
+r36: A=1954 | B=1089580 | C=2010 | D=796590
+r37: A=1955 | B=254100 | C=2011 | D=678610
+r38: A=1956 | B=87700 | C=2012 | D=795740
+r39: A=1957 | B=59920 | C=2013 | D=786220
+r40: A=1958 | B=53470 | C=2014 | D=807320
+r41: A=1959 | B=45340 | C=2015 | D=598350
+r42: A=1960 | B=70680 | C=2016 | D=683780
+r43: A=1961 | B=88820 | C=2017 | D=607680
+r44: A=1962 | B=92760 | C=2018 | D=739490
+r45: A=1963 | B=88710 | C=2019 | D=1175840
+r46: A=1964 | B=86600 | C=2020 | D=609280
+r47: A=1965 | B=110370 | C=2021 | D=1865380
+r48: A=1966 | B=138520 | C=2022 | D=2584220
+r49: A=1967 | B=161610 | C=2023 | D=2818660
+r50: A=1968 | B=212060
+r51: A=1969 | B=283560
+r52: A=1970 | B=345350
+r53: A=1971 | B=420130
+r54: A=1972 | B=505950
+r55: A=1973 | B=655970
+r56: A=1974 | B=788150
+r57: A=1975 | B=766600
+r58: A=1976 | B=1097740
+r59: A=1977 | B=1042220
+r60: A=1978 | B=1057980
+r61: A=1979 | B=1076420
+r62: A=1980 | B=910360
+r63: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r64: A=Source: Office of Homeland Security Statistics.
+
+### Sheet "Table 34": 202 rows x 11 columns (Excel rows 1..202, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 34.
+r4: A=DHS INITIAL ENFORCEMENT ACTIONS BY REGION AND COUNTRY OF NATIONALITY: FISCAL YEARS 2014 TO...
+r5: (blank)
+r6: A=Region and country of nationality | B=2014 | C=2015 | D=2016 | E=2017 | F=2018 | G=2019 | H=2020 | I=2021 | J=2022 | K=2023
+r7: A=REGION
+r8: A=Total | B=807320 | C=598350 | D=683780 | E=607680 | F=739490 | G=1175840 | H=609280 | I=1865380 | J=2584220 | K=2818660
+r9: A=Africa | B=7600 | C=7970 | D=8070 | E=9200 | F=10360 | G=11020 | H=7230 | I=7370 | J=21590 | K=77890
+r10: A=Asia | B=23020 | C=23090 | D=24560 | E=26880 | F=34390 | G=31980 | H=16780 | I=17150 | J=80240 | K=193080
+r11: A=Europe | B=11660 | C=10290 | D=11220 | E=12510 | F=14700 | G=13510 | H=8220 | I=14400 | J=47770 | K=86670
+r12: A=North America | B=747690 | C=542560 | D=620740 | E=537730 | F=652480 | G=1059570 | H=541270 | I=1587570 | J=1923910 | K=1730600
+r13: A=Oceania | B=1000 | C=940 | D=1030 | E=1240 | F=1100 | G=1080 | H=780 | I=280 | J=750 | K=2050
+r14: A=South America | B=15650 | C=12980 | D=17700 | E=19060 | F=23630 | G=57220 | H=33710 | I=237310 | J=508810 | K=727450
+r15: A=Unknown | B=710 | C=510 | D=470 | E=1070 | F=2830 | G=1460 | H=1300 | I=1290 | J=1150 | K=930
+r16: A=COUNTRY
+r17: A=Total | B=807320 | C=598350 | D=683780 | E=607680 | F=739490 | G=1175840 | H=609280 | I=1865380 | J=2584220 | K=2818660
+r18: A=Afghanistan | B=140 | C=140 | D=180 | E=180 | F=130 | G=110 | H=60 | I=150 | J=1070 | K=6570
+r19: A=Albania | B=480 | C=160 | D=220 | E=230 | F=230 | G=170 | H=120 | I=70 | J=190 | K=560
+r20: A=Algeria | B=80 | C=90 | D=190 | E=130 | F=160 | G=100 | H=220 | I=510 | J=1290 | K=3160
+r21: A=Angola | B=60 | C=50 | D=50 | E=130 | F=220 | G=510 | H=530 | I=260 | J=2290 | K=4920
+r22: A=Antigua and Barbuda | B=50 | C=40 | D=40 | E=40 | F=30 | G=30 | H=20 | I=20 | J=20 | K=50
+r23: A=Argentina | B=350 | C=280 | D=250 | E=370 | F=340 | G=470 | H=420 | I=720 | J=1180 | K=1400
+r24: A=Armenia | B=260 | C=380 | D=590 | E=540 | F=710 | G=480 | H=210 | I=910 | J=3430 | K=3190
+r25: A=Australia | B=480 | C=520 | D=530 | E=630 | F=530 | G=540 | H=390 | I=130 | J=450 | K=1270
+r26: A=Austria | B=50 | C=50 | D=40 | E=70 | F=70 | G=70 | H=40 | I=30 | J=60 | K=240
+r27: A=Azerbaijan | B=60 | C=30 | D=40 | E=50 | F=90 | G=60 | H=30 | I=40 | J=360 | K=880
+r28: A=Bahamas | B=770 | C=670 | D=320 | E=380 | F=480 | G=500 | H=270 | I=640 | J=900 | K=720
+r29: A=Bahrain | B=20 | C=10 | D=10 | E=20 | F=10 | G=10 | H=0 | I=10 | J=0 | K=10
+r30: A=Bangladesh | B=980 | C=1330 | D=1050 | E=990 | F=1620 | G=1480 | H=800 | I=1100 | J=2760 | K=3230
+r31: A=Barbados | B=80 | C=60 | D=50 | E=50 | F=50 | G=60 | H=20 | I=20 | J=30 | K=70
+r32: A=Belarus | B=50 | C=40 | D=50 | E=70 | F=80 | G=90 | H=40 | I=440 | J=1860 | K=1500
+r33: A=Belgium | B=130 | C=90 | D=100 | E=130 | F=170 | G=130 | H=70 | I=40 | J=230 | K=740
+r34: A=Belize | B=350 | C=260 | D=300 | E=270 | F=290 | G=390 | H=170 | I=400 | J=980 | K=2310
+r35: A=Benin | B=40 | C=50 | D=30 | E=40 | F=60 | G=40 | H=40 | I=90 | J=200 | K=210
+r36: A=Bhutan | B=10 | C=20 | D=20 | E=30 | F=30 | G=30 | H=10 | I=20 | J=20 | K=50
+r37: A=Bolivia | B=270 | C=170 | D=190 | E=230 | F=230 | G=230 | H=140 | I=310 | J=1440 | K=3940
+r38: A=Bosnia and Herzegovina | B=170 | C=160 | D=140 | E=140 | F=120 | G=110 | H=80 | I=40 | J=60 | K=60
+r39: A=Botswana | B=10 | C=10 | D=20 | E=10 | F=10 | G=10 | H=10 | I=0 | J=10 | K=20
+r40: A=Brazil | B=2370 | C=2890 | D=6110 | E=6640 | F=8560 | G=22200 | H=9230 | I=58150 | J=60220 | K=33950
+r41: A=Bulgaria | B=120 | C=90 | D=90 | E=90 | F=100 | G=70 | H=50 | I=40 | J=60 | K=60
+r42: A=Burkina Faso | B=60 | C=90 | D=140 | E=60 | F=110 | G=60 | H=60 | I=220 | J=380 | K=1000
+r43: A=Burma | B=90 | C=70 | D=80 | E=90 | F=100 | G=90 | H=90 | I=50 | J=70 | K=140
+r44: A=Burundi | B=40 | C=30 | D=30 | E=50 | F=40 | G=30 | H=20 | I=20 | J=50 | K=80
+r45: A=Cabo Verde | B=60 | C=60 | D=50 | E=90 | F=100 | G=80 | H=60 | I=30 | J=30 | K=40
+r46: A=Cambodia | B=180 | C=160 | D=220 | E=140 | F=350 | G=190 | H=110 | I=40 | J=30 | K=50
+r47: A=Cameroon | B=380 | C=340 | D=600 | E=600 | F=840 | G=2170 | H=1310 | I=510 | J=1710 | K=3850
+r48: A=Canada | B=24450 | C=23480 | D=19280 | E=19400 | F=15720 | G=12100 | H=8690 | I=9450 | J=19850 | K=25720
+r49: A=Central African Republic | B=10 | C=10 | D=10 | E=10 | F=10 | G=20 | H=10 | I=10 | J=30 | K=20
+r50: A=Chad | B=40 | C=20 | D=20 | E=40 | F=20 | G=20 | H=10 | I=20 | J=20 | K=460
+r51: A=Chile | B=300 | C=430 | D=520 | E=690 | F=700 | G=1170 | H=1350 | I=7930 | J=10050 | K=11850
+r52: A=China, People's Republic | B=5170 | C=4740 | D=5690 | E=6360 | F=5370 | G=6110 | H=3870 | I=1470 | J=5770 | K=35410
+r53: A=Colombia | B=2580 | C=2820 | D=3260 | E=3490 | F=4070 | G=4710 | H=2970 | I=10380 | J=140060 | K=180100
+r54: A=Congo, Democratic Republic | B=90 | C=130 | D=150 | E=300 | F=410 | G=1500 | H=570 | I=410 | J=880 | K=1330
+r55: A=Congo, Republic | B=60 | C=30 | D=50 | E=100 | F=140 | G=320 | H=140 | I=180 | J=680 | K=610
+r56: A=Costa Rica | B=540 | C=380 | D=430 | E=470 | F=560 | G=540 | H=400 | I=780 | J=1170 | K=2430
+r57: A=Cote d'Ivoire | B=90 | C=90 | D=80 | E=80 | F=170 | G=100 | H=80 | I=170 | J=240 | K=520
+r58: A=Croatia | B=60 | C=50 | D=40 | E=50 | F=70 | G=40 | H=30 | I=30 | J=60 | K=260
+r59: A=Cuba | B=3740 | C=3030 | D=3740 | E=5080 | F=10070 | G=36080 | H=15050 | I=40550 | J=233600 | K=160820
+r60: A=Cyprus | B=10 | C=20 | D=10 | E=10 | F=10 | G=10 | H=10 | I=0 | J=0 | K=10
+r61: A=Czechia | B=180 | C=180 | D=130 | E=180 | F=220 | G=180 | H=90 | I=50 | J=120 | K=280
+r62: A=Denmark | B=70 | C=60 | D=50 | E=70 | F=60 | G=60 | H=50 | I=20 | J=40 | K=220
+r63: A=Djibouti | B=10 | C=10 | D=10 | E=40 | F=10 | G=0 | H=0 | I=10 | J=10 | K=200
+r64: A=Dominica | B=60 | C=40 | D=30 | E=30 | F=50 | G=50 | H=30 | I=30 | J=40 | K=70
+r65: A=Dominican Republic | B=4680 | C=3840 | D=3710 | E=3500 | F=3580 | G=3840 | H=3060 | I=3930 | J=8630 | K=42090
+r66: A=Ecuador | B=6660 | C=4010 | D=4220 | E=3310 | F=3280 | G=15450 | H=13810 | I=102580 | J=33260 | K=125040
+r67: A=Egypt | B=430 | C=370 | D=350 | E=460 | F=480 | G=360 | H=300 | I=210 | J=260 | K=3540
+r68: A=El Salvador | B=81790 | C=53460 | D=88100 | E=67500 | F=47990 | G=102480 | H=23890 | I=104590 | J=104260 | K=67150
+r69: A=Equatorial Guinea | B=10 | C=10 | D=10 | E=20 | F=30 | G=20 | H=30 | I=20 | J=50 | K=140
+r70: A=Eritrea | B=240 | C=300 | D=390 | E=710 | F=590 | G=390 | H=270 | I=130 | J=740 | K=1340
+r71: A=Estonia | B=50 | C=40 | D=40 | E=60 | F=60 | G=40 | H=20 | I=20 | J=20 | K=40
+r72: A=Ethiopia | B=450 | C=350 | D=240 | E=210 | F=180 | G=130 | H=130 | I=130 | J=320 | K=2110
+r73: A=Fiji | B=80 | C=70 | D=110 | E=100 | F=90 | G=70 | H=40 | I=10 | J=50 | K=90
+r74: A=Finland | B=30 | C=30 | D=30 | E=40 | F=50 | G=50 | H=20 | I=10 | J=50 | K=110
+r75: A=France | B=810 | C=670 | D=740 | E=860 | F=1520 | G=930 | H=560 | I=580 | J=3690 | K=11360
+r76: A=Gabon | B=20 | C=10 | D=10 | E=30 | F=40 | G=30 | H=20 | I=10 | J=20 | K=40
+r77: A=Gambia | B=90 | C=60 | D=160 | E=190 | F=150 | G=140 | H=70 | I=40 | J=110 | K=330
+r78: A=Georgia | B=80 | C=80 | D=90 | E=100 | F=120 | G=410 | H=130 | I=280 | J=6390 | K=6720
+r79: A=Germany | B=610 | C=530 | D=510 | E=660 | F=660 | G=620 | H=390 | I=240 | J=720 | K=2830
+r80: A=Ghana | B=560 | C=860 | D=890 | E=480 | F=490 | G=540 | H=520 | I=590 | J=2510 | K=3900
+r81: A=Greece | B=230 | C=200 | D=170 | E=190 | F=200 | G=190 | H=80 | I=50 | J=150 | K=510
+r82: A=Grenada | B=60 | C=50 | D=30 | E=30 | F=30 | G=30 | H=20 | I=10 | J=20 | K=20
+r83: A=Guatemala | B=101810 | C=73250 | D=97970 | E=93520 | F=153810 | G=292020 | H=62850 | I=293950 | J=243910 | K=232360
+r84: A=Guinea | B=130 | C=120 | D=250 | E=380 | F=260 | G=190 | H=150 | I=270 | J=620 | K=4440
+r85: A=Guinea-Bissau | B=0 | C=10 | D=10 | E=10 | F=10 | G=10 | H=10 | I=10 | J=50 | K=100
+r86: A=Guyana | B=340 | C=320 | D=270 | E=350 | F=430 | G=500 | H=280 | I=280 | J=300 | K=520
+r87: A=Haiti | B=2810 | C=1920 | D=7840 | E=10790 | F=1480 | G=4150 | H=6320 | I=50610 | J=60600 | K=78940
+r88: A=Honduras | B=112670 | C=45320 | D=68780 | E=67230 | F=103530 | G=276810 | H=52920 | I=331400 | J=230590 | K=226150
+r89: A=Hungary | B=290 | C=270 | D=200 | E=380 | F=310 | G=250 | H=170 | I=60 | J=180 | K=340
+r90: A=Iceland | B=20 | C=10 | D=20 | E=10 | F=20 | G=10 | H=0 | I=10 | J=20 | K=20
+r91: A=India | B=3930 | C=4690 | D=6460 | E=5690 | F=12720 | G=10830 | H=3410 | I=4820 | J=27290 | K=68190
+r92: A=Indonesia | B=170 | C=150 | D=180 | E=240 | F=240 | G=240 | H=250 | I=110 | J=310 | K=300
+r93: A=Iran | B=930 | C=790 | D=700 | E=850 | F=1000 | G=760 | H=440 | I=430 | J=2030 | K=3730
+r94: A=Iraq | B=440 | C=490 | D=470 | E=740 | F=340 | G=300 | H=180 | I=100 | J=150 | K=290
+r95: A=Ireland | B=210 | C=180 | D=200 | E=300 | F=580 | G=710 | H=340 | I=120 | J=570 | K=1010
+r96: A=Israel | B=580 | C=510 | D=300 | E=400 | F=610 | G=420 | H=320 | I=270 | J=330 | K=740
+r97: A=Italy | B=800 | C=770 | D=650 | E=910 | F=950 | G=1000 | H=660 | I=470 | J=1110 | K=2520
+r98: A=Jamaica | B=2530 | C=2150 | D=2010 | E=1990 | F=2020 | G=2110 | H=1900 | I=2130 | J=5310 | K=6360
+r99: A=Japan | B=440 | C=430 | D=330 | E=440 | F=340 | G=400 | H=350 | I=300 | J=480 | K=1270
+r100: A=Jordan | B=520 | C=740 | D=530 | E=730 | F=670 | G=580 | H=410 | I=240 | J=250 | K=530
+r101: A=Kazakhstan | B=110 | C=80 | D=70 | E=90 | F=150 | G=200 | H=140 | I=90 | J=510 | K=1560
+r102: A=Kenya | B=500 | C=490 | D=280 | E=300 | F=410 | G=400 | H=270 | I=230 | J=220 | K=380
+r103: A=Korea, South | B=1460 | C=1330 | D=1000 | E=1140 | F=1210 | G=1090 | H=1080 | I=780 | J=980 | K=3540
+r104: A=Kosovo | B=50 | C=40 | D=50 | E=80 | F=80 | G=70 | H=60 | I=40 | J=100 | K=170
+r105: A=Kuwait | B=60 | C=110 | D=100 | E=110 | F=100 | G=90 | H=60 | I=20 | J=30 | K=30
+r106: A=Kyrgyzstan | B=80 | C=50 | D=30 | E=90 | F=200 | G=90 | H=50 | I=70 | J=790 | K=5550
+r107: A=Laos | B=370 | C=210 | D=200 | E=230 | F=190 | G=170 | H=150 | I=80 | J=50 | K=60
+r108: A=Latvia | B=120 | C=130 | D=50 | E=80 | F=60 | G=70 | H=60 | I=20 | J=50 | K=120
+r109: A=Lebanon | B=280 | C=260 | D=210 | E=210 | F=250 | G=160 | H=180 | I=160 | J=290 | K=580
+r110: A=Liberia | B=250 | C=180 | D=180 | E=270 | F=260 | G=220 | H=150 | I=100 | J=90 | K=80
+r111: A=Libya | B=70 | C=60 | D=50 | E=50 | F=60 | G=40 | H=20 | I=20 | J=60 | K=60
+r112: A=Lithuania | B=130 | C=120 | D=90 | E=120 | F=150 | G=140 | H=80 | I=50 | J=110 | K=170
+r113: A=Luxembourg | B=0 | C=0 | D=0 | E=0 | F=0 | G=10 | H=10 | I=0 | J=10 | K=30
+r114: A=Macedonia | B=50 | C=50 | D=40 | E=50 | F=60 | G=50 | H=20 | I=20 | J=20 | K=40
+r115: A=Madagascar | B=10 | C=0 | D=10 | E=0 | F=20 | G=0 | H=10 | I=20 | J=10 | K=160
+r116: A=Malawi | B=20 | C=10 | D=10 | E=20 | F=20 | G=0 | H=0 | I=10 | J=20 | K=20
+r117: A=Malaysia | B=90 | C=60 | D=50 | E=60 | F=70 | G=60 | H=40 | I=20 | J=30 | K=110
+r118: A=Mali | B=120 | C=80 | D=90 | E=110 | F=120 | G=120 | H=60 | I=150 | J=350 | K=620
+r119: A=Malta | B=10 | C=0 | D=0 | E=0 | F=0 | G=10 | H=0 | I=0 | J=0 | K=20
+r120: A=Marshall Islands | B=80 | C=40 | D=40 | E=40 | F=60 | G=40 | H=50 | I=20 | J=30 | K=80
+r121: A=Mauritania | B=50 | C=30 | D=30 | E=40 | F=120 | G=110 | H=90 | I=100 | J=360 | K=15420
+r122: A=Mauritius | B=20 | C=10 | D=20 | E=20 | F=20 | G=20 | H=10 | I=20 | J=40 | K=190
+r123: A=Mexico | B=407100 | C=331910 | D=325350 | E=264720 | F=307540 | G=312130 | H=362120 | I=695580 | J=836840 | K=761490
+r124: A=Micronesia, Federated States | B=110 | C=90 | D=100 | E=140 | F=130 | G=100 | H=70 | I=50 | J=60 | K=110
+r125: A=Moldova | B=110 | C=120 | D=70 | E=130 | F=100 | G=90 | H=70 | I=70 | J=320 | K=360
+r126: A=Mongolia | B=110 | C=100 | D=90 | E=130 | F=120 | G=90 | H=70 | I=50 | J=80 | K=80
+r127: A=Montenegro | B=20 | C=30 | D=20 | E=50 | F=50 | G=60 | H=40 | I=10 | J=20 | K=60
+r128: A=Morocco | B=260 | C=190 | D=270 | E=210 | F=260 | G=150 | H=150 | I=380 | J=740 | K=2300
+r129: A=Mozambique | B=0 | C=0 | D=0 | E=10 | F=0 | G=10 | H=0 | I=0 | J=20 | K=50
+r130: A=Namibia | B=10 | C=10 | D=0 | E=10 | F=10 | G=10 | H=0 | I=10 | J=20 | K=20
+r131: A=Nepal | B=600 | C=620 | D=800 | E=730 | F=840 | G=450 | H=220 | I=480 | J=1620 | K=3490
+r132: A=Netherlands | B=360 | C=320 | D=250 | E=320 | F=340 | G=340 | H=190 | I=230 | J=440 | K=1320
+r133: A=New Zealand | B=140 | C=140 | D=120 | E=200 | F=190 | G=190 | H=140 | I=50 | J=120 | K=390
+r134: A=Nicaragua | B=3240 | C=1910 | D=2090 | E=2010 | F=4550 | G=15640 | H=3120 | I=52630 | J=175050 | K=121250
+r135: A=Niger | B=50 | C=30 | D=30 | E=20 | F=40 | G=40 | H=30 | I=50 | J=90 | K=90
+r136: A=Nigeria | B=1550 | C=1840 | D=1580 | E=2260 | F=2770 | G=1730 | H=830 | I=550 | J=1270 | K=5260
+r137: A=Norway | B=70 | C=50 | D=60 | E=80 | F=90 | G=80 | H=40 | I=20 | J=40 | K=160
+r138: A=Oman | B=10 | C=10 | D=10 | E=10 | F=10 | G=10 | H=10 | I=10 | J=10 | K=0
+r139: A=Pakistan | B=760 | C=890 | D=1060 | E=1040 | F=1010 | G=770 | H=560 | I=490 | J=870 | K=2310
+r140: A=Palau | B=30 | C=20 | D=30 | E=20 | F=10 | G=30 | H=10 | I=10 | J=10 | K=20
+r141: A=Panama | B=190 | C=190 | D=170 | E=170 | F=170 | G=190 | H=130 | I=620 | J=1690 | K=2070
+r142: A=Paraguay | B=40 | C=40 | D=40 | E=40 | F=60 | G=60 | H=70 | I=110 | J=90 | K=780
+r143: A=Peru | B=1960 | C=1270 | D=1420 | E=1420 | F=1630 | G=1820 | H=1120 | I=4050 | J=55680 | K=84630
+r144: A=Philippines | B=1400 | C=1020 | D=900 | E=1060 | F=1330 | G=1080 | H=790 | I=790 | J=1560 | K=4150
+r145: A=Poland | B=550 | C=610 | D=440 | E=520 | F=470 | G=430 | H=390 | I=140 | J=440 | K=820
+r146: A=Portugal | B=410 | C=360 | D=300 | E=330 | F=440 | G=390 | H=210 | I=130 | J=510 | K=1590
+r147: A=Qatar | B=20 | C=30 | D=20 | E=30 | F=20 | G=20 | H=10 | I=0 | J=0 | K=10
+r148: A=Romania | B=1240 | C=780 | D=2870 | E=1750 | F=1740 | G=1150 | H=770 | I=4600 | J=7110 | K=3470
+r149: A=Russia | B=500 | C=500 | D=450 | E=650 | F=1140 | G=1420 | H=890 | I=4340 | J=22300 | K=44090
+r150: A=Rwanda | B=60 | C=50 | D=40 | E=40 | F=60 | G=60 | H=50 | I=90 | J=110 | K=200
+r151: A=Saint Kitts and Nevis | B=50 | C=40 | D=20 | E=50 | F=30 | G=20 | H=10 | I=10 | J=20 | K=70
+r152: A=Saint Lucia | B=80 | C=70 | D=50 | E=60 | F=70 | G=50 | H=40 | I=40 | J=40 | K=40
+r153: A=Saint Vincent and the Grenadines | B=60 | C=40 | D=40 | E=40 | F=50 | G=30 | H=20 | I=30 | J=30 | K=30
+r154: A=Samoa | B=20 | C=20 | D=40 | E=30 | F=50 | G=30 | H=20 | I=10 | J=20 | K=40
+r155: A=Saudi Arabia | B=680 | C=860 | D=710 | E=680 | F=500 | G=370 | H=160 | I=90 | J=110 | K=130
+r156: A=Senegal | B=200 | C=160 | D=350 | E=200 | F=200 | G=160 | H=120 | I=750 | J=2850 | K=14190
+r157: A=Serbia | B=70 | C=80 | D=70 | E=110 | F=90 | G=110 | H=60 | I=60 | J=70 | K=170
+r158: A=Serbia and Montenegro (former)1 | B=60 | C=30 | D=20 | E=90 | F=20 | G=10 | H=10 | I=X | J=X | K=X
+r159: A=Sierra Leone | B=130 | C=90 | D=80 | E=130 | F=130 | G=140 | H=90 | I=150 | J=220 | K=280
+r160: A=Singapore | B=60 | C=60 | D=50 | E=50 | F=50 | G=40 | H=40 | I=10 | J=40 | K=210
+r161: A=Slovakia | B=110 | C=90 | D=70 | E=100 | F=120 | G=90 | H=50 | I=40 | J=50 | K=150
+r162: A=Slovenia | B=30 | C=30 | D=10 | E=30 | F=40 | G=20 | H=10 | I=10 | J=10 | K=60
+r163: A=Somalia | B=500 | C=1000 | D=590 | E=530 | F=330 | G=170 | H=160 | I=150 | J=1300 | K=2730
+r164: A=South Africa | B=180 | C=220 | D=160 | E=190 | F=190 | G=210 | H=120 | I=100 | J=160 | K=400
+r165: A=South Sudan | B=20 | C=20 | D=20 | E=40 | F=80 | G=40 | H=40 | I=20 | J=10 | K=20
+r166: A=Soviet Union (former)1 | B=50 | C=20 | D=20 | E=40 | F=20 | G=20 | H=10 | I=X | J=X | K=X
+r167: A=Spain | B=1200 | C=1190 | D=950 | E=1360 | F=1620 | G=1700 | H=1090 | I=930 | J=1850 | K=2800
+r168: A=Sri Lanka | B=200 | C=220 | D=130 | E=180 | F=330 | G=560 | H=300 | I=120 | J=390 | K=1410
+r169: A=Sudan | B=200 | C=130 | D=130 | E=190 | F=200 | G=140 | H=140 | I=60 | J=110 | K=600
+r170: A=Suriname | B=10 | C=10 | D=10 | E=40 | F=30 | G=20 | H=10 | I=10 | J=50 | K=40
+r171: A=Swaziland | B=10 | C=10 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10
+r172: A=Sweden | B=160 | C=160 | D=160 | E=200 | F=190 | G=210 | H=100 | I=50 | J=170 | K=370
+r173: A=Switzerland | B=100 | C=100 | D=70 | E=100 | F=110 | G=100 | H=60 | I=30 | J=100 | K=550
+r174: A=Syria | B=310 | C=290 | D=330 | E=470 | F=280 | G=180 | H=150 | I=100 | J=340 | K=610
+r175: A=Taiwan | B=460 | C=490 | D=400 | E=550 | F=460 | G=660 | H=390 | I=440 | J=640 | K=1050
+r176: A=Tajikistan | B=40 | C=40 | D=20 | E=20 | F=40 | G=40 | H=30 | I=40 | J=430 | K=2050
+r177: A=Tanzania | B=160 | C=80 | D=50 | E=50 | F=60 | G=50 | H=40 | I=30 | J=50 | K=90
+r178: A=Thailand | B=290 | C=220 | D=210 | E=270 | F=320 | G=370 | H=200 | I=260 | J=230 | K=280
+r179: A=Togo | B=50 | C=50 | D=80 | E=80 | F=60 | G=60 | H=60 | I=140 | J=290 | K=380
+r180: A=Tonga | B=60 | C=50 | D=60 | E=60 | F=40 | G=70 | H=50 | I=10 | J=20 | K=40
+r181: A=Trinidad and Tobago | B=470 | C=310 | D=280 | E=300 | F=280 | G=270 | H=160 | I=100 | J=230 | K=330
+r182: A=Tunisia | B=80 | C=60 | D=160 | E=100 | F=180 | G=90 | H=90 | I=330 | J=600 | K=1670
+r183: A=Turkey | B=370 | C=340 | D=340 | E=460 | F=650 | G=770 | H=390 | I=1640 | J=16000 | K=16630
+r184: A=Turkmenistan | B=30 | C=50 | D=50 | E=70 | F=40 | G=40 | H=0 | I=0 | J=10 | K=90
+r185: A=Uganda | B=60 | C=40 | D=40 | E=70 | F=110 | G=180 | H=90 | I=40 | J=60 | K=120
+r186: A=Ukraine | B=400 | C=530 | D=550 | E=560 | F=640 | G=630 | H=330 | I=830 | J=3450 | K=1680
+r187: A=United Arab Emirates | B=40 | C=40 | D=30 | E=40 | F=40 | G=30 | H=20 | I=10 | J=30 | K=20
+r188: A=United Kingdom | B=1660 | C=1520 | D=1280 | E=1460 | F=1780 | G=1700 | H=930 | I=530 | J=1500 | K=5900
+r189: A=Uruguay | B=120 | C=70 | D=70 | E=120 | F=100 | G=130 | H=60 | I=210 | J=420 | K=180
+r190: A=Uzbekistan | B=160 | C=100 | D=80 | E=170 | F=600 | G=730 | H=300 | I=740 | J=3640 | K=13200
+r191: A=Venezuela | B=640 | C=680 | D=1330 | E=2380 | F=4210 | G=10470 | H=4270 | I=52590 | J=206080 | K=285020
+r192: A=Vietnam | B=890 | C=730 | D=650 | E=860 | F=990 | G=1290 | H=720 | I=290 | J=690 | K=4500
+r193: A=Yemen | B=120 | C=120 | D=80 | E=530 | F=160 | G=100 | H=70 | I=60 | J=140 | K=140
+r194: A=Zambia | B=40 | C=30 | D=40 | E=70 | F=50 | G=50 | H=40 | I=10 | J=30 | K=40
+r195: A=Zimbabwe | B=70 | C=50 | D=50 | E=60 | F=70 | G=60 | H=30 | I=30 | J=70 | K=150
+r196: A=All other countries2 | B=30 | C=10 | D=30 | E=30 | F=30 | G=10 | H=20 | I=10 | J=20 | K=50
+r197: A=Unknown | B=710 | C=510 | D=470 | E=1070 | F=2830 | G=1460 | H=1300 | I=1290 | J=1150 | K=930
+r198: A=X Not applicable.
+r199: A=1 From the year 2021 onward, counts from Serbia and Montenegro (former) and the Soviet Uni...
+r200: A=2 Includes countries with fewer than 10 alien apprehensions or encounters in all years in ...
+r201: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r202: A=Source: Office of Homeland Security Statistics.
+
+### Sheet "Table 35": 131 rows x 11 columns (Excel rows 1..131, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 35.
+r4: A=DHS INITIAL ENFORCEMENT ACTIONS BY AGENCY AND ENFORCEMENT REGION: FISCAL YEARS 2014 TO 202...
+r5: (blank)
+r6: A=Agency and sector/field office/jurisdiction/area | B=2014 | C=2015 | D=2016 | E=2017 | F=2018 | G=2019 | H=2020 | I=2021 | J=2022 | K=2023
+r7: A=AGENCY
+r8: A=Total | B=807320 | C=598350 | D=683780 | E=607680 | F=739490 | G=1175840 | H=609280 | I=1865380 | J=2584220 | K=2818660
+r9: A=CBP U.S. Border Patrol (USBP) | B=486650 | C=337120 | D=415820 | E=310530 | F=404140 | G=859500 | H=405040 | I=1662170 | J=2214650 | K=2063690
+r10: A=CBP Office of Field Operations (OFO) | B=125340 | C=134170 | D=153530 | E=146140 | F=166920 | G=162300 | H=90670 | I=121580 | J=221450 | K=578010
+r11: A=ICE Homeland Security Investigations (HSI) | B=11630 | C=7290 | D=4330 | E=7540 | F=9840 | G=10940 | H=9970 | I=7550 | J=5370 | K=6370
+r12: A=ICE Enforcement and Removal Operations (ERO) | B=183700 | C=119770 | D=110100 | E=143470 | F=158580 | G=143100 | H=103600 | I=74080 | J=142750 | K=170590
+r13: A=BORDER PATROL SECTOR
+r14: A=Total apprehensions | B=486650 | C=337120 | D=415820 | E=310530 | F=404140 | G=859500 | H=405040 | I=1662170 | J=2214650 | K=2063690
+r15: A=Southwest sectors | B=479370 | C=331330 | D=408870 | E=303920 | F=396580 | G=851510 | H=400650 | I=1659210 | J=2206440 | K=2045840
+r16: A=Big Bend, TX | B=4100 | C=5030 | D=6370 | E=6000 | F=8050 | G=9640 | H=8630 | I=37270 | J=31950 | K=11820
+r17: A=Del Rio, TX | B=24260 | C=19010 | D=23080 | E=13480 | F=15830 | G=57270 | H=40340 | I=259290 | J=480930 | K=393230
+r18: A=El Centro, CA | B=14510 | C=12820 | D=19450 | E=18630 | F=29230 | G=35140 | H=27490 | I=59230 | J=72380 | K=50570
+r19: A=El Paso, TX | B=12340 | C=14500 | D=25630 | E=25190 | F=31560 | G=182140 | H=54400 | I=193920 | J=307840 | K=427470
+r20: A=Laredo, TX | B=44050 | C=35890 | D=36560 | E=25460 | F=32640 | G=38380 | H=51430 | I=112240 | J=106840 | K=45640
+r21: A=Rio Grande Valley, TX | B=256390 | C=147260 | D=186830 | E=137560 | F=162260 | G=339140 | H=90210 | I=549080 | J=468120 | K=338340
+r22: A=San Diego, CA | B=29910 | C=26290 | D=31890 | E=26090 | F=38590 | G=58050 | H=53280 | I=142460 | J=176290 | K=230940
+r23: A=Tucson, AZ | B=87920 | C=63400 | D=64890 | E=38660 | F=52170 | G=63490 | H=66080 | I=191230 | J=251980 | K=373630
+r24: A=Yuma, AZ | B=5900 | C=7140 | D=14170 | E=12850 | F=26240 | G=68270 | H=8800 | I=114490 | J=310090 | K=174200
+r25: A=Other sectors | B=7280 | C=5780 | D=6950 | E=6620 | F=7560 | G=7990 | H=4390 | I=2960 | J=8220 | K=17850
+r26: A=Blaine, WA | B=270 | C=280 | D=270 | E=290 | F=360 | G=520 | H=230 | I=110 | J=410 | K=1490
+r27: A=Buffalo, NY | B=740 | C=290 | D=230 | E=450 | F=380 | G=540 | H=300 | I=140 | J=90 | K=290
+r28: A=Detroit, MI | B=650 | C=640 | D=720 | E=1070 | F=1930 | G=1320 | H=460 | I=30 | J=130 | K=470
+r29: A=Grand Forks, ND | B=770 | C=790 | D=510 | E=500 | F=460 | G=410 | H=230 | I=90 | J=80 | K=300
+r30: A=Havre, MT | B=90 | C=60 | D=40 | E=40 | F=50 | G=80 | H=30 | I=60 | J=80 | K=80
+r31: A=Houlton, ME | B=50 | C=30 | D=30 | E=30 | F=50 | G=50 | H=100 | I=60 | J=300 | K=300
+r32: A=Miami, FL | B=2030 | C=1750 | D=3210 | E=2280 | F=2170 | G=1890 | H=1300 | I=1030 | J=4010 | K=5740
+r33: A=New Orleans, LA | B=950 | C=850 | D=760 | E=920 | F=800 | G=1130 | H=570 | I=340 | J=330 | K=490
+r34: A=Ramey, PR | B=960 | C=560 | D=690 | E=390 | F=280 | G=560 | H=360 | I=670 | J=1640 | K=1610
+r35: A=Spokane, WA | B=270 | C=190 | D=210 | E=210 | F=350 | G=430 | H=240 | I=50 | J=90 | K=170
+r36: A=Swanton, VT | B=510 | C=340 | D=290 | E=450 | F=740 | G=1060 | H=570 | I=370 | J=1070 | K=6930
+r37: A=OFFICE OF FIELD OPERATIONS FIELD OFFICE
+r38: A=Total enforcement encounters | B=125340 | C=134170 | D=153530 | E=146140 | F=166920 | G=162300 | H=90670 | I=121580 | J=221450 | K=578010
+r39: A=Southwest land ports of entry by field office | B=65300 | C=72140 | D=96220 | E=81280 | F=101810 | G=105900 | H=48580 | I=67740 | J=135060 | K=411430
+r40: A=El Paso, TX | B=8260 | C=9660 | D=16730 | E=15690 | F=22190 | G=25370 | H=8970 | I=8800 | J=13110 | K=52390
+r41: A=Laredo, TX | B=20550 | C=18090 | D=24600 | E=25010 | F=32860 | G=36910 | H=16750 | I=19950 | J=61940 | K=207570
+r42: A=San Diego, CA | B=28970 | C=36780 | D=44790 | E=29060 | F=32070 | G=29810 | H=16840 | I=33600 | J=52860 | K=125770
+r43: A=Tucson, AZ | B=7520 | C=7620 | D=10100 | E=11520 | F=14700 | G=13810 | H=6020 | I=5390 | J=7150 | K=25700
+r44: A=Other ports of entry by field office | B=59980 | C=61950 | D=57270 | E=64810 | F=65110 | G=56400 | H=42090 | I=53840 | J=86390 | K=166580
+r45: A=Atlanta, GA | B=2940 | C=3030 | D=2670 | E=2270 | F=1900 | G=2180 | H=1470 | I=2250 | J=1810 | K=1970
+r46: A=Baltimore, MD | B=2000 | C=1810 | D=870 | E=1060 | F=950 | G=840 | H=600 | I=590 | J=790 | K=810
+r47: A=Boston, MA | B=2930 | C=2870 | D=2040 | E=2570 | F=6000 | G=3130 | H=2130 | I=2690 | J=4200 | K=24930
+r48: A=Buffalo, NY | B=9700 | C=9020 | D=9810 | E=10120 | F=8690 | G=6340 | H=4550 | I=5780 | J=28580 | K=62950
+r49: A=Chicago, IL | B=2120 | C=3900 | D=2820 | E=5200 | F=4580 | G=4050 | H=2780 | I=3600 | J=3880 | K=3590
+r50: A=Detroit, MI | B=5650 | C=5700 | D=4900 | E=5270 | F=4240 | G=2110 | H=1570 | I=1350 | J=2660 | K=4780
+r51: A=El Paso, TX | B=0 | C=10 | D=0 | E=130 | F=300 | G=10 | H=0 | I=0 | J=0 | K=0
+r52: A=Houston, TX | B=3440 | C=4180 | D=4670 | E=4480 | F=4680 | G=4260 | H=3840 | I=7040 | J=6160 | K=5330
+r53: A=Laredo, TX | B=20 | C=20 | D=20 | E=20 | F=270 | G=50 | H=20 | I=90 | J=20 | K=0
+r54: A=Los Angeles, CA | B=3330 | C=4350 | D=4140 | E=5150 | F=4420 | G=5140 | H=4880 | I=7170 | J=6630 | K=4740
+r55: A=Miami, FL | B=3870 | C=3930 | D=4380 | E=4870 | F=5820 | G=6330 | H=4660 | I=5480 | J=5220 | K=4750
+r56: A=New Orleans, LA | B=40 | C=30 | D=40 | E=30 | F=70 | G=90 | H=60 | I=10 | J=90 | K=70
+r57: A=New York, NY | B=4370 | C=3920 | D=4060 | E=3990 | F=4220 | G=4970 | H=3190 | I=2690 | J=3190 | K=3070
+r58: A=Portland, OR | B=140 | C=240 | D=360 | E=380 | F=350 | G=210 | H=150 | I=360 | J=350 | K=420
+r59: A=San Diego, CA | B=70 | C=70 | D=50 | E=90 | F=350 | G=70 | H=40 | I=10 | J=30 | K=30
+r60: A=San Francisco, CA | B=1430 | C=1530 | D=2060 | E=4220 | F=3380 | G=4100 | H=3190 | I=3170 | J=2690 | K=2990
+r61: A=San Juan, PR | B=610 | C=650 | D=740 | E=750 | F=740 | G=980 | H=850 | I=1380 | J=1770 | K=1640
+r62: A=Seattle, WA | B=7600 | C=6800 | D=6270 | E=6420 | F=5220 | G=4420 | H=3240 | I=4640 | J=9820 | K=35220
+r63: A=Tampa, FL | B=410 | C=470 | D=830 | E=1040 | F=830 | G=990 | H=240 | I=180 | J=520 | K=470
+r64: A=Tucson, AZ | B=60 | C=70 | D=40 | E=50 | F=120 | G=60 | H=40 | I=110 | J=40 | K=40
+r65: A=Pre-clearance1 | B=9260 | C=9360 | D=6490 | E=6700 | F=7990 | G=6090 | H=4570 | I=5230 | J=7950 | K=8780
+r66: A=Unknown field offices | B=60 | C=90 | D=50 | E=50 | F=10 | G=0 | H=0 | I=0 | J=0 | K=0
+r67: A=HOMELAND SECURITY INVESTIGATIONS SAC JURISDICTION
+r68: A=Total administrative arrests | B=11630 | C=7290 | D=4330 | E=7540 | F=9840 | G=10940 | H=9970 | I=7550 | J=5370 | K=6370
+r69: A=Atlanta, GA | B=220 | C=170 | D=80 | E=230 | F=280 | G=230 | H=280 | I=60 | J=30 | K=60
+r70: A=Baltimore, MD | B=130 | C=130 | D=30 | E=130 | F=160 | G=90 | H=90 | I=30 | J=10 | K=40
+r71: A=Boston, MA | B=170 | C=160 | D=90 | E=140 | F=170 | G=170 | H=130 | I=70 | J=70 | K=30
+r72: A=Buffalo, NY | B=120 | C=90 | D=40 | E=130 | F=120 | G=70 | H=60 | I=20 | J=40 | K=740
+r73: A=Charlotte, NC | B=X | C=X | D=X | E=X | F=X | G=90 | H=100 | I=20 | J=10 | K=30
+r74: A=Chicago, IL | B=910 | C=750 | D=380 | E=850 | F=780 | G=580 | H=360 | I=220 | J=80 | K=170
+r75: A=Dallas, TX | B=330 | C=220 | D=130 | E=220 | F=640 | G=650 | H=470 | I=200 | J=40 | K=200
+r76: A=Denver, CO | B=130 | C=70 | D=90 | E=130 | F=260 | G=270 | H=230 | I=90 | J=20 | K=20
+r77: A=Detroit, MI | B=230 | C=230 | D=100 | E=170 | F=230 | G=190 | H=170 | I=50 | J=60 | K=60
+r78: A=El Paso, TX | B=450 | C=390 | D=340 | E=720 | F=1000 | G=1500 | H=2210 | I=4050 | J=2760 | K=3260
+r79: A=Honolulu, HI | B=70 | C=80 | D=60 | E=260 | F=170 | G=150 | H=120 | I=50 | J=0 | K=0
+r80: A=Houston, TX | B=920 | C=360 | D=250 | E=400 | F=450 | G=500 | H=220 | I=260 | J=160 | K=170
+r81: A=Kansas City, MO | B=X | C=X | D=X | E=X | F=X | G=230 | H=160 | I=20 | J=0 | K=0
+r82: A=Las Vegas, NV | B=X | C=X | D=X | E=X | F=X | G=80 | H=110 | I=130 | J=240 | K=90
+r83: A=Los Angeles, CA | B=400 | C=490 | D=210 | E=230 | F=550 | G=310 | H=270 | I=200 | J=170 | K=100
+r84: A=Miami, FL | B=980 | C=790 | D=400 | E=310 | F=380 | G=470 | H=410 | I=90 | J=20 | K=90
+r85: A=Nashville, TN | B=X | C=X | D=X | E=X | F=X | G=260 | H=110 | I=50 | J=60 | K=30
+r86: A=New Orleans, LA | B=420 | C=290 | D=220 | E=750 | F=1010 | G=280 | H=220 | I=100 | J=140 | K=30
+r87: A=New York, NY | B=250 | C=170 | D=160 | E=350 | F=310 | G=220 | H=300 | I=40 | J=40 | K=40
+r88: A=Newark, NJ | B=190 | C=160 | D=110 | E=310 | F=360 | G=400 | H=280 | I=90 | J=80 | K=30
+r89: A=Philadelphia, PA | B=230 | C=160 | D=90 | E=180 | F=250 | G=260 | H=80 | I=50 | J=20 | K=80
+r90: A=Phoenix, AZ | B=260 | C=210 | D=340 | E=350 | F=390 | G=730 | H=330 | I=380 | J=780 | K=690
+r91: A=Saint Paul, MN | B=180 | C=90 | D=50 | E=110 | F=320 | G=100 | H=30 | I=20 | J=20 | K=50
+r92: A=San Antonio, TX | B=3680 | C=1440 | D=660 | E=690 | F=960 | G=2150 | H=1520 | I=1020 | J=120 | K=90
+r93: A=San Diego, CA | B=310 | C=210 | D=150 | E=90 | F=60 | G=100 | H=1050 | I=20 | J=10 | K=30
+r94: A=San Francisco, CA | B=180 | C=100 | D=60 | E=200 | F=230 | G=210 | H=120 | I=70 | J=60 | K=20
+r95: A=San Juan, PR | B=70 | C=40 | D=20 | E=90 | F=110 | G=100 | H=70 | I=60 | J=110 | K=50
+r96: A=Seattle, WA | B=260 | C=210 | D=120 | E=160 | F=110 | G=140 | H=160 | I=60 | J=40 | K=50
+r97: A=Tampa, FL | B=180 | C=140 | D=50 | E=170 | F=330 | G=220 | H=220 | I=40 | J=20 | K=50
+r98: A=Washington, DC | B=300 | C=140 | D=70 | E=140 | F=90 | G=110 | H=60 | I=30 | J=40 | K=80
+r99: A=Other SAC jurisdictions abroad | B=70 | C=20 | D=50 | E=40 | F=150 | G=100 | H=50 | I=0 | J=130 | K=20
+r100: A=ENFORCEMENT AND REMOVAL OPERATIONS AREA OF RESPONSIBILITY
+r101: A=Total administrative arrests | B=183700 | C=119770 | D=110100 | E=143470 | F=158580 | G=143100 | H=103600 | I=74080 | J=142750 | K=170590
+r102: A=Atlanta, GA | B=14270 | C=10090 | D=8870 | E=13550 | F=15190 | G=13250 | H=10150 | I=5610 | J=8180 | K=7180
+r103: A=Baltimore, MD | B=2120 | C=1120 | D=1240 | E=1670 | F=1700 | G=1450 | H=900 | I=560 | J=2000 | K=2030
+r104: A=Boston, MA | B=2850 | C=1800 | D=1860 | E=2830 | F=2910 | G=2470 | H=1600 | I=1780 | J=6970 | K=8940
+r105: A=Buffalo, NY | B=1530 | C=1200 | D=1170 | E=1490 | F=1580 | G=1290 | H=930 | I=690 | J=1240 | K=1890
+r106: A=Chicago, IL | B=10140 | C=6970 | D=7060 | E=8600 | F=9240 | G=8430 | H=6210 | I=5190 | J=8550 | K=10160
+r107: A=Dallas, TX | B=13110 | C=8210 | D=9630 | E=16520 | F=17640 | G=16900 | H=14630 | I=8910 | J=13000 | K=16100
+r108: A=Denver, CO | B=3300 | C=2350 | D=2280 | E=2750 | F=2760 | G=2410 | H=1430 | I=1380 | J=2990 | K=8130
+r109: A=Detroit, MI | B=4600 | C=2570 | D=2240 | E=3410 | F=3600 | G=3320 | H=2510 | I=2030 | J=3560 | K=3640
+r110: A=El Paso, TX | B=2700 | C=1860 | D=1610 | E=1890 | F=2160 | G=2270 | H=1670 | I=1810 | J=1920 | K=2730
+r111: A=Houston, TX | B=16200 | C=13970 | D=12900 | E=13570 | F=14330 | G=11580 | H=10170 | I=6190 | J=8800 | K=13600
+r112: A=Los Angeles, CA | B=18750 | C=8670 | D=7650 | E=8420 | F=7850 | G=6660 | H=4380 | I=3220 | J=6600 | K=10050
+r113: A=Miami, FL | B=8510 | C=4840 | D=3520 | E=6190 | F=8470 | G=9510 | H=7400 | I=4480 | J=9620 | K=10050
+r114: A=New Orleans, LA | B=7430 | C=5240 | D=5170 | E=7970 | F=10270 | G=9830 | H=6340 | I=3600 | J=8640 | K=12790
+r115: A=New York, NY | B=4940 | C=2360 | D=1850 | E=2580 | F=3480 | G=2480 | H=1520 | I=3860 | J=10670 | K=9230
+r116: A=Newark, NJ | B=3830 | C=2540 | D=2250 | E=3190 | F=3410 | G=2900 | H=2100 | I=4000 | J=12140 | K=11130
+r117: A=Philadelphia, PA | B=4950 | C=4060 | D=3670 | E=4940 | F=5140 | G=4100 | H=2830 | I=1890 | J=2850 | K=3490
+r118: A=Phoenix, AZ | B=8480 | C=7200 | D=5370 | E=6460 | F=7160 | G=5900 | H=4260 | I=2380 | J=4290 | K=4970
+r119: A=Saint Paul, MN | B=3680 | C=2370 | D=2500 | E=4180 | F=4660 | G=4340 | H=3140 | I=1850 | J=3050 | K=4870
+r120: A=Salt Lake City, UT | B=5100 | C=4420 | D=4640 | E=5180 | F=5750 | G=5380 | H=3470 | I=1940 | J=4320 | K=5630
+r121: A=San Antonio, TX | B=18760 | C=11340 | D=8430 | E=8510 | F=10750 | G=11780 | H=7660 | I=5590 | J=6430 | K=6500
+r122: A=San Diego, CA | B=6370 | C=3800 | D=3680 | E=4550 | F=6000 | G=2280 | H=1310 | I=570 | J=1110 | K=1390
+r123: A=San Francisco, CA | B=10770 | C=6120 | D=6650 | E=7230 | F=6210 | G=5100 | H=3460 | I=2290 | J=2850 | K=3430
+r124: A=Seattle, WA | B=4720 | C=2980 | D=2700 | E=3380 | F=3070 | G=2550 | H=1530 | I=2010 | J=2450 | K=3740
+r125: A=Washington, DC | B=4430 | C=3150 | D=2880 | E=4160 | F=4360 | G=4280 | H=2890 | I=1160 | J=1670 | K=2630
+r126: A=Headquarters | B=10 | C=10 | D=10 | E=20 | F=10 | G=0 | H=0 | I=0 | J=0 | K=0
+r127: A=Unknown | B=2160 | C=540 | D=270 | E=250 | F=870 | G=2650 | H=1120 | I=1090 | J=8860 | K=6310
+r128: A=X Not applicable.
+r129: A=1 Pre-clearance refers to field offices abroad.
+r130: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r131: A=Source: Office of Homeland Security Statistics.
+
+### Sheet "Table 36": 30 rows x 4 columns (Excel rows 1..30, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 36.
+r4: A=CBP OFO ENCOUNTERS: FISCAL YEARS 2005 TO 2023
+r5: (blank)
+r6: A=Year | B=Total | C=Administrative1 | D=Enforcement2
+r7: A=2005 | B=251200 | C=NA | D=NA
+r8: A=2006 | B=207630 | C=NA | D=NA
+r9: A=2007 | B=202030 | C=NA | D=NA
+r10: A=2008 | B=222800 | C=NA | D=NA
+r11: A=2009 | B=223910 | C=NA | D=NA
+r12: A=2010 | B=229580 | C=NA | D=NA
+r13: A=2011 | B=213350 | C=NA | D=NA
+r14: A=2012 | B=195800 | C=71400 | D=124410
+r15: A=2013 | B=205620 | C=81880 | D=123740
+r16: A=2014 | B=225020 | C=99680 | D=125340
+r17: A=2015 | B=254710 | C=120540 | D=134170
+r18: A=2016 | B=274620 | C=121090 | D=153530
+r19: A=2017 | B=216260 | C=70120 | D=146140
+r20: A=2018 | B=281930 | C=115010 | D=166920
+r21: A=2019 | B=287980 | C=125680 | D=162300
+r22: A=2020 | B=241760 | C=151100 | D=90670
+r23: A=2021 | B=294350 | C=172770 | D=121580
+r24: A=2022 | B=551930 | C=330480 | D=221450
+r25: A=2023 | B=1137450 | C=559430 | D=578010
+r26: A=NA Not Available
+r27: A=1 OFO administrative encounters are inadmissibility determinations that do not reflect att...
+r28: A=2 OFO enforcement encounters are inadmissibility determinations that reflect an attempted ...
+r29: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r30: A=Source: Office of Homeland Security Statistics.
+
+### Sheet "Table 37": 201 rows x 11 columns (Excel rows 1..201, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 37.
+r4: A=CBP OFO INADMISSIBILITY DETERMINATIONS BY REGION AND COUNTRY OF NATIONALITY: FISCAL YEARS ...
+r5: (blank)
+r6: A=Region and country of nationality | B=2014 | C=2015 | D=2016 | E=2017 | F=2018 | G=2019 | H=2020 | I=2021 | J=2022 | K=2023
+r7: A=REGION
+r8: A=Total | B=225020 | C=254710 | D=274620 | E=216260 | F=281930 | G=287980 | H=241760 | I=294350 | J=551930 | K=1137450
+r9: A=Africa | B=4760 | C=6310 | D=6670 | E=6750 | F=7580 | G=8580 | H=7360 | I=5480 | J=12640 | K=24980
+r10: A=Asia | B=61050 | C=60710 | D=48340 | E=35880 | F=77820 | G=81150 | H=101500 | I=121830 | J=166520 | K=189950
+r11: A=Europe | B=17870 | C=18090 | D=16010 | E=15070 | F=22890 | G=22730 | H=28130 | I=32830 | J=156890 | K=204910
+r12: A=North America | B=135510 | C=162030 | D=192210 | E=146000 | F=155050 | G=153040 | H=91520 | I=119250 | J=190560 | K=537910
+r13: A=Oceania | B=920 | C=1020 | D=1190 | E=1340 | F=1130 | G=1140 | H=940 | I=270 | J=1090 | K=2400
+r14: A=South America | B=4720 | C=6380 | D=9950 | E=10960 | F=17230 | G=21100 | H=12280 | I=14480 | J=23900 | K=177060
+r15: A=Unknown | B=190 | C=180 | D=250 | E=260 | F=240 | G=230 | H=50 | I=220 | J=330 | K=230
+r16: A=COUNTRY
+r17: A=Total | B=225020 | C=254710 | D=274620 | E=216260 | F=281930 | G=287980 | H=241760 | I=294350 | J=551930 | K=1137450
+r18: A=Afghanistan | B=80 | C=90 | D=110 | E=120 | F=80 | G=90 | H=50 | I=1550 | J=940 | K=1170
+r19: A=Albania | B=80 | C=80 | D=80 | E=130 | F=160 | G=100 | H=80 | I=60 | J=200 | K=260
+r20: A=Algeria | B=40 | C=110 | D=230 | E=80 | F=200 | G=270 | H=710 | I=550 | J=1580 | K=3470
+r21: A=Angola | B=50 | C=40 | D=50 | E=120 | F=190 | G=280 | H=220 | I=30 | J=60 | K=70
+r22: A=Antigua and Barbuda | B=30 | C=20 | D=30 | E=20 | F=20 | G=20 | H=20 | I=20 | J=30 | K=50
+r23: A=Argentina | B=170 | C=230 | D=240 | E=250 | F=300 | G=410 | H=530 | I=600 | J=840 | K=970
+r24: A=Armenia | B=120 | C=300 | D=510 | E=460 | F=620 | G=410 | H=170 | I=410 | J=3100 | K=3090
+r25: A=Australia | B=560 | C=680 | D=760 | E=810 | F=650 | G=650 | H=580 | I=150 | J=690 | K=1590
+r26: A=Austria | B=80 | C=70 | D=70 | E=80 | F=80 | G=80 | H=50 | I=30 | J=80 | K=310
+r27: A=Azerbaijan | B=40 | C=30 | D=30 | E=30 | F=60 | G=60 | H=30 | I=60 | J=220 | K=430
+r28: A=Bahamas | B=600 | C=500 | D=190 | E=240 | F=350 | G=440 | H=1100 | I=1130 | J=870 | K=650
+r29: A=Bahrain | B=10 | C=10 | D=10 | E=20 | F=10 | G=10 | H=10 | I=10 | J=0 | K=20
+r30: A=Bangladesh | B=640 | C=980 | D=380 | E=330 | F=490 | G=510 | H=690 | I=590 | J=1160 | K=1190
+r31: A=Barbados | B=50 | C=40 | D=30 | E=30 | F=40 | G=40 | H=30 | I=20 | J=60 | K=120
+r32: A=Belarus | B=50 | C=50 | D=60 | E=70 | F=90 | G=100 | H=100 | I=490 | J=1810 | K=1430
+r33: A=Belgium | B=140 | C=110 | D=110 | E=140 | F=190 | G=160 | H=110 | I=60 | J=480 | K=1070
+r34: A=Belize | B=100 | C=140 | D=170 | E=130 | F=130 | G=110 | H=70 | I=100 | J=370 | K=280
+r35: A=Benin | B=30 | C=40 | D=30 | E=20 | F=60 | G=30 | H=70 | I=70 | J=200 | K=190
+r36: A=Bhutan | B=10 | C=0 | D=10 | E=10 | F=10 | G=0 | H=10 | I=0 | J=20 | K=40
+r37: A=Bolivia | B=80 | C=60 | D=110 | E=130 | F=90 | G=110 | H=70 | I=120 | J=130 | K=260
+r38: A=Bosnia and Herzegovina | B=60 | C=60 | D=50 | E=50 | F=70 | G=60 | H=70 | I=50 | J=90 | K=80
+r39: A=Botswana | B=0 | C=0 | D=10 | E=10 | F=0 | G=10 | H=10 | I=0 | J=20 | K=20
+r40: A=Brazil | B=880 | C=1160 | D=2540 | E=3080 | F=6230 | G=3550 | H=2130 | I=1290 | J=6010 | K=10760
+r41: A=Bulgaria | B=150 | C=230 | D=160 | E=110 | F=220 | G=260 | H=370 | I=340 | J=360 | K=220
+r42: A=Burkina Faso | B=40 | C=80 | D=130 | E=40 | F=80 | G=40 | H=60 | I=110 | J=150 | K=230
+r43: A=Burma | B=2030 | C=2070 | D=1550 | E=690 | F=2730 | G=3200 | H=3060 | I=3840 | J=4470 | K=4250
+r44: A=Burundi | B=20 | C=20 | D=10 | E=40 | F=20 | G=20 | H=10 | I=20 | J=50 | K=60
+r45: A=Cabo Verde | B=30 | C=30 | D=30 | E=30 | F=50 | G=40 | H=20 | I=20 | J=30 | K=30
+r46: A=Cambodia | B=20 | C=40 | D=30 | E=20 | F=20 | G=20 | H=10 | I=10 | J=30 | K=30
+r47: A=Cameroon | B=320 | C=290 | D=560 | E=550 | F=770 | G=1900 | H=1290 | I=270 | J=710 | K=1380
+r48: A=Canada | B=28100 | C=26350 | D=22120 | E=22350 | F=23920 | G=24700 | H=20580 | I=22170 | J=46970 | K=44520
+r49: A=Central African Republic | B=0 | C=0 | D=0 | E=0 | F=10 | G=10 | H=10 | I=10 | J=10 | K=10
+r50: A=Chad | B=30 | C=10 | D=20 | E=30 | F=10 | G=10 | H=20 | I=10 | J=20 | K=40
+r51: A=Chile | B=260 | C=410 | D=540 | E=610 | F=580 | G=860 | H=690 | I=1090 | J=4260 | K=10760
+r52: A=China, People's Republic | B=14600 | C=15640 | D=12180 | E=9150 | F=18580 | G=20300 | H=17170 | I=23180 | J=25890 | K=28800
+r53: A=Colombia | B=1390 | C=1860 | D=2420 | E=2460 | F=3220 | G=3840 | H=2390 | I=4620 | J=6380 | K=13110
+r54: A=Congo, Democratic Republic | B=70 | C=120 | D=120 | E=260 | F=380 | G=850 | H=250 | I=130 | J=320 | K=420
+r55: A=Congo, Republic | B=30 | C=20 | D=20 | E=80 | F=100 | G=100 | H=80 | I=60 | J=100 | K=70
+r56: A=Costa Rica | B=220 | C=250 | D=280 | E=290 | F=350 | G=340 | H=300 | I=410 | J=560 | K=550
+r57: A=Cote d'Ivoire | B=50 | C=60 | D=70 | E=50 | F=110 | G=80 | H=130 | I=180 | J=390 | K=560
+r58: A=Croatia | B=200 | C=190 | D=180 | E=170 | F=290 | G=310 | H=620 | I=390 | J=420 | K=510
+r59: A=Cuba | B=24300 | C=43150 | D=54230 | E=20260 | F=9420 | G=22370 | H=4110 | I=910 | J=1580 | K=79050
+r60: A=Cyprus | B=20 | C=20 | D=20 | E=10 | F=30 | G=20 | H=20 | I=30 | J=50 | K=40
+r61: A=Czechia | B=160 | C=170 | D=130 | E=180 | F=170 | G=150 | H=80 | I=50 | J=170 | K=340
+r62: A=Denmark | B=90 | C=90 | D=90 | E=100 | F=80 | G=90 | H=130 | I=90 | J=140 | K=290
+r63: A=Djibouti | B=10 | C=10 | D=10 | E=30 | F=10 | G=0 | H=0 | I=10 | J=10 | K=20
+r64: A=Dominica | B=30 | C=40 | D=60 | E=30 | F=40 | G=40 | H=30 | I=40 | J=50 | K=100
+r65: A=Dominican Republic | B=1320 | C=1250 | D=1240 | E=1180 | F=1410 | G=1230 | H=1200 | I=1880 | J=2160 | K=2620
+r66: A=Ecuador | B=460 | C=690 | D=1060 | E=960 | F=800 | G=1130 | H=940 | I=1330 | J=900 | K=3490
+r67: A=Egypt | B=350 | C=300 | D=300 | E=340 | F=380 | G=410 | H=440 | I=360 | J=520 | K=620
+r68: A=El Salvador | B=3160 | C=2830 | D=9740 | E=7930 | F=6310 | G=3370 | H=1090 | I=3460 | J=4540 | K=9400
+r69: A=Equatorial Guinea | B=10 | C=10 | D=10 | E=20 | F=20 | G=20 | H=20 | I=10 | J=20 | K=30
+r70: A=Eritrea | B=190 | C=260 | D=350 | E=670 | F=510 | G=300 | H=190 | I=60 | J=100 | K=130
+r71: A=Estonia | B=50 | C=70 | D=40 | E=50 | F=70 | G=50 | H=70 | I=60 | J=50 | K=70
+r72: A=Eswatini | B=10 | C=10 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10
+r73: A=Ethiopia | B=320 | C=300 | D=210 | E=180 | F=210 | G=180 | H=200 | I=190 | J=260 | K=220
+r74: A=Fiji | B=60 | C=50 | D=100 | E=120 | F=80 | G=80 | H=70 | I=40 | J=80 | K=110
+r75: A=Finland | B=50 | C=60 | D=140 | E=140 | F=90 | G=100 | H=70 | I=50 | J=110 | K=150
+r76: A=France | B=970 | C=930 | D=980 | E=1060 | F=1650 | G=1210 | H=1830 | I=710 | J=8660 | K=17880
+r77: A=Gabon | B=10 | C=10 | D=10 | E=20 | F=20 | G=10 | H=20 | I=10 | J=30 | K=40
+r78: A=Gambia | B=20 | C=30 | D=120 | E=100 | F=30 | G=20 | H=10 | I=10 | J=30 | K=160
+r79: A=Georgia | B=100 | C=120 | D=150 | E=80 | F=190 | G=610 | H=530 | I=1030 | J=1510 | K=1100
+r80: A=Germany | B=710 | C=710 | D=740 | E=780 | F=820 | G=680 | H=630 | I=300 | J=1150 | K=3770
+r81: A=Ghana | B=400 | C=780 | D=780 | E=350 | F=320 | G=400 | H=370 | I=460 | J=850 | K=980
+r82: A=Greece | B=570 | C=550 | D=520 | E=370 | F=770 | G=810 | H=980 | I=1010 | J=1520 | K=1900
+r83: A=Grenada | B=50 | C=70 | D=50 | E=30 | F=80 | G=60 | H=50 | I=40 | J=100 | K=80
+r84: A=Guatemala | B=4640 | C=6280 | D=13490 | E=11700 | F=18670 | G=7120 | H=1610 | I=5010 | J=4470 | K=7960
+r85: A=Guinea | B=60 | C=90 | D=200 | E=300 | F=110 | G=90 | H=100 | I=80 | J=160 | K=240
+r86: A=Guyana | B=130 | C=190 | D=190 | E=260 | F=520 | G=810 | H=520 | I=500 | J=400 | K=550
+r87: A=Haiti | B=1100 | C=970 | D=6970 | E=9920 | F=1060 | G=1860 | H=760 | I=2560 | J=25740 | K=161350
+r88: A=Honduras | B=5920 | C=3240 | D=8000 | E=7330 | F=13270 | G=8610 | H=2880 | I=11990 | J=15550 | K=34970
+r89: A=Hungary | B=250 | C=260 | D=180 | E=290 | F=230 | G=220 | H=210 | I=70 | J=250 | K=440
+r90: A=Iceland | B=20 | C=10 | D=20 | E=10 | F=20 | G=20 | H=10 | I=60 | J=60 | K=30
+r91: A=India | B=8590 | C=7210 | D=7120 | E=5640 | F=8600 | G=8530 | H=18660 | I=28060 | J=45450 | K=53560
+r92: A=Indonesia | B=850 | C=890 | D=680 | E=690 | F=1210 | G=1420 | H=1710 | I=2390 | J=5220 | K=7370
+r93: A=Iran | B=760 | C=740 | D=710 | E=810 | F=1270 | G=1900 | H=1290 | I=570 | J=2850 | K=3790
+r94: A=Iraq | B=310 | C=350 | D=350 | E=330 | F=230 | G=250 | H=130 | I=100 | J=180 | K=240
+r95: A=Ireland | B=220 | C=230 | D=260 | E=400 | F=690 | G=910 | H=490 | I=290 | J=770 | K=1130
+r96: A=Israel | B=360 | C=390 | D=380 | E=460 | F=490 | G=390 | H=330 | I=380 | J=690 | K=960
+r97: A=Italy | B=1110 | C=1280 | D=990 | E=1060 | F=1290 | G=1240 | H=1150 | I=1250 | J=1960 | K=3550
+r98: A=Jamaica | B=1000 | C=1250 | D=1240 | E=1180 | F=1180 | G=1330 | H=1510 | I=1730 | J=2260 | K=2440
+r99: A=Japan | B=600 | C=630 | D=560 | E=660 | F=530 | G=580 | H=470 | I=400 | J=720 | K=1560
+r100: A=Jordan | B=240 | C=460 | D=390 | E=500 | F=440 | G=320 | H=220 | I=200 | J=280 | K=430
+r101: A=Kazakhstan | B=40 | C=50 | D=50 | E=60 | F=80 | G=130 | H=110 | I=80 | J=270 | K=640
+r102: A=Kenya | B=80 | C=100 | D=110 | E=170 | F=210 | G=210 | H=170 | I=200 | J=320 | K=790
+r103: A=Kiribati | B=30 | C=40 | D=40 | E=20 | F=110 | G=60 | H=40 | I=10 | J=20 | K=30
+r104: A=Korea, North | B=0 | C=0 | D=10 | E=0 | F=0 | G=10 | H=0 | I=0 | J=0 | K=10
+r105: A=Korea, South | B=1670 | C=1760 | D=1510 | E=1390 | F=2010 | G=2090 | H=2660 | I=3120 | J=4250 | K=6750
+r106: A=Kosovo | B=30 | C=30 | D=20 | E=30 | F=30 | G=20 | H=20 | I=10 | J=30 | K=40
+r107: A=Kuwait | B=50 | C=70 | D=80 | E=70 | F=80 | G=70 | H=40 | I=20 | J=30 | K=30
+r108: A=Kyrgyzstan | B=30 | C=10 | D=10 | E=80 | F=180 | G=80 | H=40 | I=70 | J=470 | K=4460
+r109: A=Laos | B=10 | C=20 | D=20 | E=30 | F=10 | G=10 | H=10 | I=0 | J=0 | K=10
+r110: A=Latvia | B=160 | C=150 | D=90 | E=100 | F=170 | G=170 | H=640 | I=450 | J=340 | K=370
+r111: A=Lebanon | B=190 | C=220 | D=170 | E=160 | F=190 | G=200 | H=200 | I=150 | J=330 | K=590
+r112: A=Liberia | B=70 | C=40 | D=40 | E=40 | F=70 | G=50 | H=20 | I=40 | J=50 | K=50
+r113: A=Libya | B=40 | C=50 | D=40 | E=30 | F=40 | G=70 | H=60 | I=20 | J=70 | K=120
+r114: A=Lithuania | B=160 | C=130 | D=100 | E=100 | F=130 | G=150 | H=160 | I=110 | J=200 | K=240
+r115: A=Luxembourg | B=0 | C=0 | D=0 | E=0 | F=0 | G=10 | H=10 | I=0 | J=10 | K=40
+r116: A=Madagascar | B=10 | C=20 | D=10 | E=0 | F=20 | G=10 | H=20 | I=40 | J=110 | K=320
+r117: A=Malawi | B=10 | C=10 | D=10 | E=10 | F=20 | G=10 | H=0 | I=10 | J=20 | K=20
+r118: A=Malaysia | B=310 | C=370 | D=390 | E=470 | F=750 | G=850 | H=890 | I=720 | J=730 | K=570
+r119: A=Maldives | B=50 | C=10 | D=20 | E=10 | F=0 | G=20 | H=0 | I=0 | J=0 | K=0
+r120: A=Mali | B=40 | C=40 | D=60 | E=70 | F=60 | G=110 | H=80 | I=90 | J=150 | K=210
+r121: A=Malta | B=10 | C=10 | D=0 | E=10 | F=0 | G=10 | H=10 | I=0 | J=10 | K=20
+r122: A=Marshall Islands | B=10 | C=10 | D=20 | E=10 | F=10 | G=10 | H=10 | I=10 | J=10 | K=10
+r123: A=Mauritania | B=20 | C=20 | D=20 | E=20 | F=40 | G=50 | H=20 | I=10 | J=20 | K=50
+r124: A=Mauritius | B=60 | C=30 | D=40 | E=50 | F=50 | G=70 | H=150 | I=50 | J=420 | K=590
+r125: A=Mexico | B=63810 | C=74470 | D=73340 | E=62440 | F=77570 | G=78890 | H=54580 | I=66240 | J=83140 | K=151510
+r126: A=Micronesia, Federated States | B=20 | C=20 | D=20 | E=20 | F=20 | G=20 | H=10 | I=10 | J=20 | K=40
+r127: A=Moldova | B=60 | C=60 | D=40 | E=80 | F=60 | G=80 | H=60 | I=70 | J=380 | K=340
+r128: A=Mongolia | B=60 | C=90 | D=70 | E=100 | F=90 | G=80 | H=60 | I=40 | J=80 | K=80
+r129: A=Montenegro | B=30 | C=50 | D=40 | E=50 | F=100 | G=140 | H=260 | I=270 | J=270 | K=200
+r130: A=Morocco | B=130 | C=100 | D=220 | E=120 | F=240 | G=460 | H=560 | I=380 | J=980 | K=2320
+r131: A=Namibia | B=10 | C=0 | D=0 | E=10 | F=10 | G=10 | H=10 | I=10 | J=20 | K=30
+r132: A=Nepal | B=50 | C=200 | D=270 | E=100 | F=100 | G=100 | H=80 | I=80 | J=240 | K=440
+r133: A=Netherlands | B=420 | C=390 | D=330 | E=360 | F=420 | G=400 | H=370 | I=410 | J=770 | K=1730
+r134: A=New Zealand | B=160 | C=180 | D=190 | E=260 | F=200 | G=210 | H=140 | I=60 | J=180 | K=510
+r135: A=Nicaragua | B=420 | C=480 | D=510 | E=370 | F=680 | G=1840 | H=1010 | I=870 | J=1030 | K=40910
+r136: A=Niger | B=20 | C=10 | D=20 | E=10 | F=20 | G=30 | H=30 | I=30 | J=40 | K=50
+r137: A=Nigeria | B=1160 | C=1610 | D=1380 | E=1850 | F=2020 | G=960 | H=490 | I=380 | J=1580 | K=4910
+r138: A=North Macedonia | B=70 | C=60 | D=40 | E=60 | F=60 | G=50 | H=50 | I=30 | J=90 | K=80
+r139: A=Norway | B=100 | C=80 | D=100 | E=90 | F=100 | G=90 | H=100 | I=70 | J=80 | K=220
+r140: A=Oman | B=10 | C=10 | D=20 | E=20 | F=10 | G=20 | H=20 | I=20 | J=30 | K=30
+r141: A=Pakistan | B=580 | C=780 | D=690 | E=680 | F=860 | G=620 | H=690 | I=740 | J=1020 | K=1430
+r142: A=Palau | B=10 | C=10 | D=10 | E=20 | F=0 | G=20 | H=0 | I=0 | J=10 | K=10
+r143: A=Panama | B=130 | C=150 | D=120 | E=130 | F=130 | G=170 | H=190 | I=270 | J=300 | K=570
+r144: A=Papua New Guinea | B=20 | C=0 | D=10 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r145: A=Paraguay | B=30 | C=30 | D=40 | E=30 | F=40 | G=60 | H=50 | I=90 | J=50 | K=50
+r146: A=Peru | B=780 | C=730 | D=1040 | E=950 | F=1350 | G=2100 | H=1650 | I=2040 | J=2740 | K=3510
+r147: A=Philippines | B=24310 | C=22730 | D=15840 | E=8990 | F=31430 | G=31000 | H=45850 | I=46340 | J=55100 | K=51380
+r148: A=Poland | B=680 | C=710 | D=460 | E=490 | F=530 | G=570 | H=1350 | I=590 | J=960 | K=1210
+r149: A=Portugal | B=400 | C=350 | D=310 | E=280 | F=380 | G=370 | H=240 | I=140 | J=910 | K=1960
+r150: A=Qatar | B=10 | C=20 | D=20 | E=30 | F=20 | G=20 | H=0 | I=10 | J=10 | K=10
+r151: A=Romania | B=680 | C=750 | D=1040 | E=1150 | F=1450 | G=730 | H=1130 | I=1040 | J=1330 | K=1260
+r152: A=Russia | B=2330 | C=2100 | D=1480 | E=1080 | F=3810 | G=3910 | H=5920 | I=12730 | J=31060 | K=49770
+r153: A=Rwanda | B=50 | C=40 | D=20 | E=20 | F=50 | G=70 | H=50 | I=90 | J=160 | K=220
+r154: A=Saint Kitts and Nevis | B=30 | C=30 | D=20 | E=30 | F=20 | G=10 | H=20 | I=10 | J=20 | K=70
+r155: A=Saint Lucia | B=100 | C=110 | D=90 | E=50 | F=60 | G=60 | H=80 | I=60 | J=190 | K=200
+r156: A=Saint Vincent and the Grenadines | B=80 | C=100 | D=60 | E=70 | F=120 | G=150 | H=100 | I=130 | J=190 | K=190
+r157: A=Samoa | B=20 | C=10 | D=20 | E=10 | F=20 | G=30 | H=30 | I=10 | J=70 | K=50
+r158: A=Saudi Arabia | B=470 | C=610 | D=530 | E=400 | F=340 | G=280 | H=100 | I=70 | J=200 | K=160
+r159: A=Senegal | B=110 | C=120 | D=300 | E=150 | F=130 | G=120 | H=160 | I=190 | J=390 | K=650
+r160: A=Serbia | B=100 | C=140 | D=110 | E=130 | F=140 | G=170 | H=180 | I=110 | J=250 | K=350
+r161: A=Seychelles | B=10 | C=10 | D=10 | E=0 | F=10 | G=10 | H=10 | I=0 | J=10 | K=0
+r162: A=Sierra Leone | B=40 | C=30 | D=40 | E=60 | F=30 | G=40 | H=40 | I=20 | J=30 | K=30
+r163: A=Singapore | B=110 | C=120 | D=110 | E=130 | F=140 | G=110 | H=70 | I=30 | J=110 | K=280
+r164: A=Slovakia | B=90 | C=80 | D=70 | E=100 | F=100 | G=70 | H=60 | I=40 | J=70 | K=190
+r165: A=Slovenia | B=40 | C=40 | D=20 | E=40 | F=50 | G=30 | H=20 | I=10 | J=40 | K=90
+r166: A=Somalia | B=330 | C=880 | D=430 | E=190 | F=60 | G=50 | H=50 | I=40 | J=80 | K=90
+r167: A=South Africa | B=250 | C=300 | D=230 | E=250 | F=300 | G=390 | H=300 | I=220 | J=720 | K=1210
+r168: A=Spain | B=2070 | C=2600 | D=2490 | E=2410 | F=1670 | G=1720 | H=1230 | I=1060 | J=2030 | K=3120
+r169: A=Sri Lanka | B=210 | C=200 | D=200 | E=230 | F=560 | G=690 | H=890 | I=1340 | J=1810 | K=2410
+r170: A=Sudan | B=60 | C=60 | D=50 | E=100 | F=60 | G=60 | H=80 | I=30 | J=40 | K=90
+r171: A=Suriname | B=10 | C=10 | D=10 | E=30 | F=20 | G=10 | H=10 | I=0 | J=30 | K=30
+r172: A=Sweden | B=180 | C=220 | D=240 | E=260 | F=200 | G=240 | H=160 | I=110 | J=300 | K=520
+r173: A=Switzerland | B=120 | C=130 | D=90 | E=120 | F=130 | G=120 | H=80 | I=50 | J=180 | K=710
+r174: A=Syria | B=300 | C=270 | D=310 | E=440 | F=320 | G=300 | H=190 | I=130 | J=250 | K=270
+r175: A=Taiwan | B=670 | C=830 | D=680 | E=830 | F=750 | G=970 | H=790 | I=650 | J=990 | K=1510
+r176: A=Tajikistan | B=0 | C=10 | D=10 | E=10 | F=20 | G=20 | H=30 | I=10 | J=100 | K=1130
+r177: A=Tanzania | B=30 | C=40 | D=40 | E=40 | F=130 | G=120 | H=160 | I=480 | J=450 | K=480
+r178: A=Thailand | B=390 | C=320 | D=320 | E=290 | F=400 | G=620 | H=630 | I=560 | J=860 | K=740
+r179: A=Togo | B=30 | C=50 | D=80 | E=60 | F=50 | G=40 | H=60 | I=60 | J=150 | K=160
+r180: A=Tonga | B=40 | C=20 | D=30 | E=50 | F=20 | G=50 | H=40 | I=0 | J=10 | K=50
+r181: A=Trinidad and Tobago | B=200 | C=170 | D=120 | E=140 | F=140 | G=200 | H=130 | I=160 | J=270 | K=330
+r182: A=Tunisia | B=50 | C=40 | D=150 | E=80 | F=210 | G=340 | H=440 | I=350 | J=890 | K=1940
+r183: A=Turkey | B=1240 | C=1190 | D=1120 | E=600 | F=2570 | G=2740 | H=2500 | I=3620 | J=4110 | K=3520
+r184: A=Turkmenistan | B=50 | C=100 | D=110 | E=120 | F=100 | G=90 | H=0 | I=10 | J=20 | K=140
+r185: A=Uganda | B=40 | C=30 | D=30 | E=50 | F=90 | G=150 | H=70 | I=40 | J=70 | K=140
+r186: A=Ukraine | B=3420 | C=3120 | D=2610 | E=1350 | F=4380 | G=4990 | H=7680 | I=9340 | J=96790 | K=101730
+r187: A=United Arab Emirates | B=40 | C=30 | D=30 | E=30 | F=30 | G=40 | H=30 | I=20 | J=40 | K=40
+r188: A=United Kingdom | B=1900 | C=1900 | D=1670 | E=1750 | F=2100 | G=2290 | H=1440 | I=900 | J=2660 | K=7310
+r189: A=Uruguay | B=40 | C=40 | D=50 | E=60 | F=40 | G=70 | H=50 | I=60 | J=80 | K=100
+r190: A=Uzbekistan | B=60 | C=30 | D=40 | E=80 | F=500 | G=560 | H=220 | I=80 | J=210 | K=2690
+r191: A=Vanuatu | B=0 | C=0 | D=0 | E=10 | F=0 | G=10 | H=0 | I=0 | J=0 | K=10
+r192: A=Venezuela | B=500 | C=960 | D=1720 | E=2150 | F=4040 | G=8180 | H=3260 | I=2740 | J=2090 | K=133480
+r193: A=Vietnam | B=720 | C=660 | D=490 | E=500 | F=670 | G=790 | H=830 | I=1080 | J=2440 | K=2510
+r194: A=Yemen | B=50 | C=50 | D=60 | E=80 | F=70 | G=40 | H=20 | I=30 | J=60 | K=80
+r195: A=Zambia | B=20 | C=10 | D=20 | E=20 | F=30 | G=30 | H=20 | I=10 | J=40 | K=60
+r196: A=Zimbabwe | B=40 | C=40 | D=40 | E=40 | F=50 | G=70 | H=70 | I=40 | J=190 | K=1460
+r197: A=All other countries1 | B=20 | C=10 | D=20 | E=20 | F=10 | G=10 | H=20 | I=10 | J=40 | K=50
+r198: A=Unknown | B=190 | C=180 | D=250 | E=260 | F=240 | G=230 | H=50 | I=220 | J=330 | K=230
+r199: A=1 Includes countries with fewer than 10 alien inadmissibility determinations or encounters...
+r200: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r201: A=Source: Office of Homeland Security Statistics.
+
+### Sheet "Table 38": 32 rows x 11 columns (Excel rows 1..32, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 38.
+r4: A=CBP OFO INADMISSIBILITY DETERMINATIONS BY FIELD OFFICE: FISCAL YEARS 2014 TO 2023
+r5: (blank)
+r6: A=Field office | B=2014 | C=2015 | D=2016 | E=2017 | F=2018 | G=2019 | H=2020 | I=2021 | J=2022 | K=2023
+r7: A=Total | B=225020 | C=254710 | D=274620 | E=216260 | F=281930 | G=287980 | H=241760 | I=294350 | J=551930 | K=1137450
+r8: A=Atlanta, GA | B=10490 | C=8170 | D=6710 | E=6160 | F=8210 | G=8340 | H=12510 | I=12900 | J=15650 | K=14700
+r9: A=Baltimore, MD | B=2950 | C=2370 | D=1100 | E=1310 | F=3350 | G=5280 | H=4310 | I=11210 | J=15140 | K=18910
+r10: A=Boston, MA | B=4550 | C=5090 | D=3590 | E=4790 | F=10840 | G=9960 | H=9280 | I=10650 | J=23120 | K=45380
+r11: A=Buffalo, NY | B=13130 | C=11920 | D=11990 | E=11280 | F=11900 | G=11290 | H=13410 | I=9770 | J=63620 | K=84750
+r12: A=Chicago, IL | B=2310 | C=4290 | D=3040 | E=5440 | F=4870 | G=4220 | H=3440 | I=4950 | J=18220 | K=26040
+r13: A=Detroit, MI | B=6110 | C=6000 | D=5100 | E=5520 | F=5380 | G=6330 | H=4160 | I=2920 | J=9190 | K=14940
+r14: A=El Paso, TX | B=10190 | C=12060 | D=23550 | E=17740 | F=23610 | G=26490 | H=9690 | I=9670 | J=14950 | K=54620
+r15: A=Houston, TX | B=10490 | C=11220 | D=9820 | E=8930 | F=22630 | G=25230 | H=47320 | I=54570 | J=63590 | K=75090
+r16: A=Laredo, TX | B=39700 | C=52800 | D=68010 | E=49600 | F=49160 | G=49800 | H=22460 | I=25510 | J=69420 | K=215360
+r17: A=Los Angeles, CA | B=4190 | C=5750 | D=5470 | E=6360 | F=8530 | G=10770 | H=7830 | I=14020 | J=22320 | K=24160
+r18: A=Miami, FL | B=12310 | C=17710 | D=18760 | E=10760 | F=11960 | G=11060 | H=11440 | I=14870 | J=23430 | K=208410
+r19: A=New Orleans, LA | B=21220 | C=20560 | D=14600 | E=3520 | F=17670 | G=17280 | H=16700 | I=23360 | J=17120 | K=11560
+r20: A=New York, NY | B=4840 | C=4490 | D=4470 | E=4330 | F=9070 | G=9110 | H=7070 | I=14900 | J=31440 | K=52030
+r21: A=Portland, OR | B=1260 | C=1700 | D=1550 | E=1020 | F=4750 | G=3750 | H=3090 | I=2320 | J=4400 | K=6730
+r22: A=San Diego, CA | B=32560 | C=40450 | D=48160 | E=31720 | F=35930 | G=35130 | H=21050 | I=38490 | J=82600 | K=131650
+r23: A=San Francisco, CA | B=14090 | C=15860 | D=15540 | E=13820 | F=9090 | G=9200 | H=14390 | I=8290 | J=13410 | K=24760
+r24: A=San Juan, PR | B=1390 | C=1760 | D=2660 | E=2860 | F=4740 | G=5710 | H=5090 | I=5010 | J=6670 | K=8820
+r25: A=Seattle, WA | B=9150 | C=8050 | D=7100 | E=6940 | F=9990 | G=9340 | H=9510 | I=13530 | J=30170 | K=54580
+r26: A=Tampa, FL | B=3940 | C=3890 | D=3170 | E=2040 | F=2620 | G=3650 | H=2680 | I=2910 | J=7910 | K=22540
+r27: A=Tucson, AZ | B=9010 | C=9420 | D=11840 | E=13680 | F=17340 | G=16810 | H=7510 | I=6780 | J=10170 | K=29550
+r28: A=Pre-clearance1 | B=10710 | C=10760 | D=8070 | E=8370 | F=10260 | G=9240 | H=8820 | I=7710 | J=9410 | K=12900
+r29: A=Unknown field office | B=430 | C=400 | D=310 | E=80 | F=40 | G=0 | H=0 | I=0 | J=0 | K=0
+r30: A=1 Pre-clearance refers to field offices abroad.
+r31: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r32: A=Source: Office of Homeland Security Statistics.
+
+### Sheet "Table 39": 148 rows x 8 columns (Excel rows 1..148, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 39.
+r4: A=DHS REPATRIATIONS: FISCAL YEARS 1892 TO 2023
+r5: (blank)
+r6: A=Year | B=Administrative Returns1 | C=Enforcement Returns1 | D=Removals2 | E=Expulsions3 | F=Total removals and returns4 | G=Total enforcement repatriations5 | H=Total repatriations6
+r7: A=1892 | B=NA | C=NA | D=2800 | E=X | F=2800 | G=2800 | H=2800
+r8: A=1893 | B=NA | C=NA | D=1630 | E=X | F=1630 | G=1630 | H=1630
+r9: A=1894 | B=NA | C=NA | D=1810 | E=X | F=1810 | G=1810 | H=1810
+r10: A=1895 | B=NA | C=NA | D=2600 | E=X | F=2600 | G=2600 | H=2600
+r11: A=1896 | B=NA | C=NA | D=3040 | E=X | F=3040 | G=3040 | H=3040
+r12: A=1897 | B=NA | C=NA | D=1880 | E=X | F=1880 | G=1880 | H=1880
+r13: A=1898 | B=NA | C=NA | D=3230 | E=X | F=3230 | G=3230 | H=3230
+r14: A=1899 | B=NA | C=NA | D=4050 | E=X | F=4050 | G=4050 | H=4050
+r15: A=1900 | B=NA | C=NA | D=4600 | E=X | F=4600 | G=4600 | H=4600
+r16: A=1901 | B=NA | C=NA | D=3880 | E=X | F=3880 | G=3880 | H=3880
+r17: A=1902 | B=NA | C=NA | D=5440 | E=X | F=5440 | G=5440 | H=5440
+r18: A=1903 | B=NA | C=NA | D=9320 | E=X | F=9320 | G=9320 | H=9320
+r19: A=1904 | B=NA | C=NA | D=8770 | E=X | F=8770 | G=8770 | H=8770
+r20: A=1905 | B=NA | C=NA | D=12720 | E=X | F=12720 | G=12720 | H=12720
+r21: A=1906 | B=NA | C=NA | D=13110 | E=X | F=13110 | G=13110 | H=13110
+r22: A=1907 | B=NA | C=NA | D=14060 | E=X | F=14060 | G=14060 | H=14060
+r23: A=1908 | B=NA | C=NA | D=12970 | E=X | F=12970 | G=12970 | H=12970
+r24: A=1909 | B=NA | C=NA | D=12540 | E=X | F=12540 | G=12540 | H=12540
+r25: A=1910 | B=NA | C=NA | D=26970 | E=X | F=26970 | G=26970 | H=26970
+r26: A=1911 | B=NA | C=NA | D=25140 | E=X | F=25140 | G=25140 | H=25140
+r27: A=1912 | B=NA | C=NA | D=18510 | E=X | F=18510 | G=18510 | H=18510
+r28: A=1913 | B=NA | C=NA | D=23400 | E=X | F=23400 | G=23400 | H=23400
+r29: A=1914 | B=NA | C=NA | D=37650 | E=X | F=37650 | G=37650 | H=37650
+r30: A=1915 | B=NA | C=NA | D=26680 | E=X | F=26680 | G=26680 | H=26680
+r31: A=1916 | B=NA | C=NA | D=21650 | E=X | F=21650 | G=21650 | H=21650
+r32: A=1917 | B=NA | C=NA | D=17880 | E=X | F=17880 | G=17880 | H=17880
+r33: A=1918 | B=NA | C=NA | D=8870 | E=X | F=8870 | G=8870 | H=8870
+r34: A=1919 | B=NA | C=NA | D=11690 | E=X | F=11690 | G=11690 | H=11690
+r35: A=1920 | B=NA | C=NA | D=14560 | E=X | F=14560 | G=14560 | H=14560
+r36: A=1921 | B=NA | C=NA | D=18300 | E=X | F=18300 | G=18300 | H=18300
+r37: A=1922 | B=NA | C=NA | D=18080 | E=X | F=18080 | G=18080 | H=18080
+r38: A=1923 | B=NA | C=NA | D=24280 | E=X | F=24280 | G=24280 | H=24280
+r39: A=1924 | B=NA | C=NA | D=36690 | E=X | F=36690 | G=36690 | H=36690
+r40: A=1925 | B=NA | C=NA | D=34890 | E=X | F=34890 | G=34890 | H=34890
+r41: A=1926 | B=NA | C=NA | D=31450 | E=X | F=31450 | G=31450 | H=31450
+r42: A=1927 | B=NA | C=15010 | D=31420 | E=X | F=46430 | G=46430 | H=46430
+r43: A=1928 | B=NA | C=19950 | D=30460 | E=X | F=50410 | G=50410 | H=50410
+r44: A=1929 | B=NA | C=25890 | D=31040 | E=X | F=56920 | G=56920 | H=56920
+r45: A=1930 | B=NA | C=11390 | D=24860 | E=X | F=36250 | G=36250 | H=36250
+r46: A=1931 | B=NA | C=11720 | D=27890 | E=X | F=39610 | G=39610 | H=39610
+r47: A=1932 | B=NA | C=10780 | D=26490 | E=X | F=37270 | G=37270 | H=37270
+r48: A=1933 | B=NA | C=10350 | D=25390 | E=X | F=35740 | G=35740 | H=35740
+r49: A=1934 | B=NA | C=8010 | D=14260 | E=X | F=22270 | G=22270 | H=22270
+r50: A=1935 | B=NA | C=7980 | D=13880 | E=X | F=21860 | G=21860 | H=21860
+r51: A=1936 | B=NA | C=8250 | D=16200 | E=X | F=24450 | G=24450 | H=24450
+r52: A=1937 | B=NA | C=8790 | D=16910 | E=X | F=25690 | G=25690 | H=25690
+r53: A=1938 | B=NA | C=9280 | D=17340 | E=X | F=26620 | G=26620 | H=26620
+r54: A=1939 | B=NA | C=9590 | D=14700 | E=X | F=24290 | G=24290 | H=24290
+r55: A=1940 | B=NA | C=8590 | D=12250 | E=X | F=20850 | G=20850 | H=20850
+r56: A=1941 | B=NA | C=6530 | D=7340 | E=X | F=13870 | G=13870 | H=13870
+r57: A=1942 | B=NA | C=6900 | D=5540 | E=X | F=12450 | G=12450 | H=12450
+r58: A=1943 | B=NA | C=11950 | D=5700 | E=X | F=17650 | G=17650 | H=17650
+r59: A=1944 | B=NA | C=32270 | D=8820 | E=X | F=41090 | G=41090 | H=41090
+r60: A=1945 | B=NA | C=69490 | D=13610 | E=X | F=83100 | G=83100 | H=83100
+r61: A=1946 | B=NA | C=101950 | D=17320 | E=X | F=119260 | G=119260 | H=119260
+r62: A=1947 | B=NA | C=195880 | D=23430 | E=X | F=219310 | G=219310 | H=219310
+r63: A=1948 | B=NA | C=197180 | D=25280 | E=X | F=222460 | G=222460 | H=222460
+r64: A=1949 | B=NA | C=276300 | D=23870 | E=X | F=300170 | G=300170 | H=300170
+r65: A=1950 | B=NA | C=572480 | D=10200 | E=X | F=582680 | G=582680 | H=582680
+r66: A=1951 | B=NA | C=673170 | D=17330 | E=X | F=690500 | G=690500 | H=690500
+r67: A=1952 | B=NA | C=703780 | D=23130 | E=X | F=726900 | G=726900 | H=726900
+r68: A=1953 | B=NA | C=885390 | D=23480 | E=X | F=908870 | G=908870 | H=908870
+r69: A=1954 | B=NA | C=1074280 | D=30260 | E=X | F=1104540 | G=1104540 | H=1104540
+r70: A=1955 | B=NA | C=232770 | D=17700 | E=X | F=250460 | G=250460 | H=250460
+r71: A=1956 | B=NA | C=80890 | D=9010 | E=X | F=89900 | G=89900 | H=89900
+r72: A=1957 | B=NA | C=63380 | D=5990 | E=X | F=69370 | G=69370 | H=69370
+r73: A=1958 | B=NA | C=60600 | D=7880 | E=X | F=68480 | G=68480 | H=68480
+r74: A=1959 | B=NA | C=56610 | D=8470 | E=X | F=65080 | G=65080 | H=65080
+r75: A=1960 | B=NA | C=52800 | D=7240 | E=X | F=60040 | G=60040 | H=60040
+r76: A=1961 | B=NA | C=52380 | D=8180 | E=X | F=60560 | G=60560 | H=60560
+r77: A=1962 | B=NA | C=54160 | D=8030 | E=X | F=62190 | G=62190 | H=62190
+r78: A=1963 | B=NA | C=69390 | D=7760 | E=X | F=77160 | G=77160 | H=77160
+r79: A=1964 | B=NA | C=73040 | D=9170 | E=X | F=82210 | G=82210 | H=82210
+r80: A=1965 | B=NA | C=95260 | D=10570 | E=X | F=105840 | G=105840 | H=105840
+r81: A=1966 | B=NA | C=123680 | D=9680 | E=X | F=133360 | G=133360 | H=133360
+r82: A=1967 | B=NA | C=142340 | D=9730 | E=X | F=152070 | G=152070 | H=152070
+r83: A=1968 | B=NA | C=179950 | D=9590 | E=X | F=189540 | G=189540 | H=189540
+r84: A=1969 | B=NA | C=240960 | D=11030 | E=X | F=251990 | G=251990 | H=251990
+r85: A=1970 | B=NA | C=303350 | D=17470 | E=X | F=320820 | G=320820 | H=320820
+r86: A=1971 | B=NA | C=370070 | D=18290 | E=X | F=388370 | G=388370 | H=388370
+r87: A=1972 | B=NA | C=450930 | D=16880 | E=X | F=467810 | G=467810 | H=467810
+r88: A=1973 | B=NA | C=568010 | D=17350 | E=X | F=585350 | G=585350 | H=585350
+r89: A=1974 | B=NA | C=718740 | D=19410 | E=X | F=738150 | G=738150 | H=738150
+r90: A=1975 | B=NA | C=655810 | D=24430 | E=X | F=680250 | G=680250 | H=680250
+r91: A=1976 | B=NA | C=955370 | D=38470 | E=X | F=993850 | G=993850 | H=993850
+r92: A=1977 | B=NA | C=867020 | D=31260 | E=X | F=898280 | G=898280 | H=898280
+r93: A=1978 | B=NA | C=975520 | D=29280 | E=X | F=1004790 | G=1004790 | H=1004790
+r94: A=1979 | B=NA | C=966140 | D=26830 | E=X | F=992960 | G=992960 | H=992960
+r95: A=1980 | B=NA | C=719210 | D=18010 | E=X | F=737220 | G=737220 | H=737220
+r96: A=1981 | B=NA | C=823880 | D=17380 | E=X | F=841250 | G=841250 | H=841250
+r97: A=1982 | B=NA | C=812570 | D=15220 | E=X | F=827790 | G=827790 | H=827790
+r98: A=1983 | B=NA | C=931600 | D=19210 | E=X | F=950810 | G=950810 | H=950810
+r99: A=1984 | B=NA | C=909830 | D=18700 | E=X | F=928530 | G=928530 | H=928530
+r100: A=1985 | B=NA | C=1041300 | D=23110 | E=X | F=1064400 | G=1064400 | H=1064400
+r101: A=1986 | B=NA | C=1586320 | D=24590 | E=X | F=1610910 | G=1610910 | H=1610910
+r102: A=1987 | B=NA | C=1091200 | D=24340 | E=X | F=1115540 | G=1115540 | H=1115540
+r103: A=1988 | B=NA | C=911790 | D=25830 | E=X | F=937620 | G=937620 | H=937620
+r104: A=1989 | B=NA | C=830890 | D=34430 | E=X | F=865320 | G=865320 | H=865320
+r105: A=1990 | B=NA | C=1022530 | D=30040 | E=X | F=1052570 | G=1052570 | H=1052570
+r106: A=1991 | B=NA | C=1061110 | D=33190 | E=X | F=1094290 | G=1094290 | H=1094290
+r107: A=1992 | B=NA | C=1105830 | D=43670 | E=X | F=1149500 | G=1149500 | H=1149500
+r108: A=1993 | B=NA | C=1243410 | D=42540 | E=X | F=1285950 | G=1285950 | H=1285950
+r109: A=1994 | B=NA | C=1029110 | D=45670 | E=X | F=1074780 | G=1074780 | H=1074780
+r110: A=1995 | B=NA | C=1313760 | D=50920 | E=X | F=1364690 | G=1364690 | H=1364690
+r111: A=1996 | B=NA | C=1573430 | D=69680 | E=X | F=1643110 | G=1643110 | H=1643110
+r112: A=1997 | B=NA | C=1440680 | D=114430 | E=X | F=1555120 | G=1555120 | H=1555120
+r113: A=1998 | B=NA | C=1570130 | D=174810 | E=X | F=1744940 | G=1744940 | H=1744940
+r114: A=1999 | B=NA | C=1574860 | D=183110 | E=X | F=1757980 | G=1757980 | H=1757980
+r115: A=2000 | B=NA | C=1675880 | D=188470 | E=X | F=1864340 | G=1864340 | H=1864340
+r116: A=2001 | B=NA | C=1349370 | D=189030 | E=X | F=1538400 | G=1538400 | H=1538400
+r117: A=2002 | B=NA | C=1012120 | D=165170 | E=X | F=1177280 | G=1177280 | H=1177280
+r118: A=2003 | B=NA | C=945290 | D=211100 | E=X | F=1156390 | G=1156390 | H=1156390
+r119: A=2004 | B=NA | C=1166580 | D=240670 | E=X | F=1407240 | G=1407240 | H=1407240
+r120: A=2005 | B=NA | C=1096920 | D=246430 | E=X | F=1343350 | G=1343350 | H=1343350
+r121: A=2006 | B=NA | C=1043380 | D=280970 | E=X | F=1324360 | G=1324360 | H=1324360
+r122: A=2007 | B=NA | C=891390 | D=319380 | E=X | F=1210770 | G=1210770 | H=1210770
+r123: A=2008 | B=NA | C=811260 | D=359800 | E=X | F=1171060 | G=1171060 | H=1171060
+r124: A=2009 | B=59410 | C=523150 | D=379740 | E=X | F=962300 | G=902890 | H=962300
+r125: A=2010 | B=61900 | C=409900 | D=382450 | E=X | F=854240 | G=792350 | H=854240
+r126: A=2011 | B=60900 | C=261150 | D=390410 | E=X | F=712460 | G=651560 | H=712460
+r127: A=2012 | B=47360 | C=183740 | D=415580 | E=X | F=646680 | G=599320 | H=646680
+r128: A=2013 | B=44710 | C=134270 | D=432330 | E=X | F=611310 | G=566600 | H=611310
+r129: A=2014 | B=45670 | C=117890 | D=404700 | E=X | F=568250 | G=522590 | H=568250
+r130: A=2015 | B=43240 | C=86330 | D=323680 | E=X | F=453250 | G=410010 | H=453250
+r131: A=2016 | B=30340 | C=76110 | D=331550 | E=X | F=438000 | G=407660 | H=438000
+r132: A=2017 | B=15070 | C=85620 | D=286670 | E=X | F=387360 | G=372290 | H=387360
+r133: A=2018 | B=72530 | C=87170 | D=327280 | E=X | F=486980 | G=414450 | H=486980
+r134: A=2019 | B=89550 | C=81400 | D=347320 | E=X | F=518270 | G=428720 | H=518270
+r135: A=2020 | B=113430 | C=53390 | D=234510 | E=206790 | F=401330 | G=494690 | H=608120
+r136: A=2021 | B=128020 | C=49700 | D=85450 | E=1071070 | F=263160 | G=1206220 | H=1334240
+r137: A=2022 | B=179840 | C=80960 | D=103840 | E=1103970 | F=364640 | G=1288760 | H=1468600
+r138: A=2023 | B=154480 | C=289070 | D=183360 | E=579080 | F=626910 | G=1051510 | H=1205990
+r139: A=X Not applicable.
+r140: A=NA Not available.
+r141: A=1 Returns are the confirmed movement of an inadmissible or deportable alien out of the Uni...
+r142: A=2 Removals are the compulsory and confirmed movement of an inadmissible or deportable alie...
+r143: A=3 Expulsions on public health grounds under U.S. Code Title 42 in response to the COVID-19...
+r144: A=4 Total removals and returns include the sum of administrative returns, enforcement return...
+r145: A=5 Total enforcement repatriations include the sum of enforcement returns, removals, and Ti...
+r146: A=6 Total Repatriations include the sum of administrative returns, enforcement returns, remo...
+r147: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r148: A=Source: Office of Homeland Security Statistics.
+
+### Sheet "Table 40": 170 rows x 11 columns (Excel rows 1..170, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 40.
+r4: A=DHS ADMINISTRATIVE RETURNS BY REGION AND COUNTRY OF NATIONALITY: FISCAL YEARS 2014 TO 2023
+r5: (blank)
+r6: A=Region and country of nationality | B=2014 | C=2015 | D=2016 | E=2017 | F=2018 | G=2019 | H=2020 | I=2021 | J=2022 | K=2023
+r7: A=REGION
+r8: A=Total | B=45670 | C=43240 | D=30340 | E=15070 | F=72530 | G=89550 | H=113430 | I=128020 | J=179840 | K=154480
+r9: A=Africa | B=160 | C=210 | D=200 | E=110 | F=850 | G=1900 | H=2980 | I=1420 | J=4620 | K=4000
+r10: A=Asia | B=38640 | C=36730 | D=24800 | E=11790 | F=54290 | G=58990 | H=76820 | I=94060 | J=109250 | K=91640
+r11: A=Europe | B=6190 | C=5400 | D=3770 | E=1920 | F=8930 | G=9820 | H=17010 | I=19050 | J=30400 | K=31590
+r12: A=North America | B=250 | C=610 | D=1150 | E=830 | F=7130 | G=16290 | H=13910 | I=11620 | J=31020 | K=22890
+r13: A=Oceania | B=60 | C=50 | D=60 | E=60 | F=140 | G=180 | H=150 | I=30 | J=260 | K=340
+r14: A=South America | B=360 | C=240 | D=360 | E=360 | F=1170 | G=2310 | H=2560 | I=1770 | J=4120 | K=3960
+r15: A=Unknown | B=0 | C=0 | D=10 | E=0 | F=20 | G=60 | H=10 | I=60 | J=180 | K=70
+r16: A=COUNTRY
+r17: A=Total | B=45670 | C=43240 | D=30340 | E=15070 | F=72530 | G=89550 | H=113430 | I=128020 | J=179840 | K=154480
+r18: A=Afghanistan | B=0 | C=0 | D=0 | E=0 | F=10 | G=20 | H=10 | I=40 | J=90 | K=70
+r19: A=Albania | B=0 | C=0 | D=0 | E=0 | F=20 | G=10 | H=20 | I=10 | J=80 | K=30
+r20: A=Algeria | B=0 | C=40 | D=70 | E=0 | F=90 | G=210 | H=490 | I=60 | J=310 | K=330
+r21: A=Angola | B=0 | C=0 | D=0 | E=0 | F=0 | G=10 | H=10 | I=10 | J=20 | K=0
+r22: A=Argentina | B=0 | C=10 | D=0 | E=0 | F=10 | G=20 | H=70 | I=10 | J=50 | K=40
+r23: A=Armenia | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=10 | K=10
+r24: A=Australia | B=10 | C=10 | D=0 | E=0 | F=10 | G=40 | H=50 | I=10 | J=180 | K=220
+r25: A=Austria | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=10 | I=0 | J=20 | K=70
+r26: A=Azerbaijan | B=20 | C=20 | D=10 | E=10 | F=20 | G=20 | H=20 | I=40 | J=50 | K=40
+r27: A=Bahamas | B=0 | C=0 | D=0 | E=0 | F=10 | G=30 | H=940 | I=520 | J=60 | K=60
+r28: A=Bangladesh | B=60 | C=30 | D=30 | E=10 | F=160 | G=230 | H=420 | I=360 | J=660 | K=350
+r29: A=Barbados | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=10 | I=0 | J=30 | K=10
+r30: A=Belarus | B=10 | C=20 | D=10 | E=10 | F=30 | G=20 | H=60 | I=60 | J=70 | K=80
+r31: A=Belgium | B=0 | C=0 | D=0 | E=0 | F=10 | G=20 | H=50 | I=10 | J=250 | K=340
+r32: A=Belize | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10
+r33: A=Benin | B=0 | C=0 | D=0 | E=0 | F=20 | G=20 | H=50 | I=10 | J=50 | K=50
+r34: A=Bhutan | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=10 | I=0 | J=20 | K=0
+r35: A=Bosnia and Herzegovina | B=10 | C=0 | D=0 | E=0 | F=10 | G=20 | H=10 | I=0 | J=10 | K=10
+r36: A=Brazil | B=80 | C=10 | D=0 | E=0 | F=70 | G=150 | H=430 | I=120 | J=930 | K=730
+r37: A=Bulgaria | B=20 | C=100 | D=60 | E=20 | F=120 | G=160 | H=250 | I=170 | J=160 | K=80
+r38: A=Burkina Faso | B=0 | C=0 | D=0 | E=0 | F=0 | G=10 | H=20 | I=0 | J=60 | K=70
+r39: A=Burma | B=1880 | C=2000 | D=1440 | E=620 | F=2580 | G=3110 | H=2800 | I=3480 | J=3730 | K=3600
+r40: A=Burundi | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=10 | I=10 | J=10 | K=10
+r41: A=Cabo Verde | B=0 | C=0 | D=0 | E=0 | F=20 | G=10 | H=10 | I=0 | J=0 | K=0
+r42: A=Cambodia | B=0 | C=0 | D=0 | E=0 | F=0 | G=10 | H=0 | I=0 | J=10 | K=0
+r43: A=Cameroon | B=0 | C=0 | D=0 | E=0 | F=10 | G=30 | H=150 | I=20 | J=280 | K=220
+r44: A=Canada | B=20 | C=30 | D=0 | E=20 | F=3240 | G=7420 | H=6610 | I=4890 | J=21240 | K=12630
+r45: A=Chile | B=40 | C=10 | D=10 | E=0 | F=30 | G=40 | H=130 | I=40 | J=300 | K=440
+r46: A=China, People's Republic | B=10430 | C=10740 | D=7100 | E=3080 | F=14580 | G=16400 | H=14020 | I=20820 | J=19550 | K=12140
+r47: A=Colombia | B=20 | C=30 | D=10 | E=30 | F=100 | G=150 | H=210 | I=140 | J=930 | K=1160
+r48: A=Congo, Democratic Republic | B=0 | C=0 | D=0 | E=0 | F=10 | G=30 | H=40 | I=10 | J=110 | K=80
+r49: A=Congo, Republic | B=0 | C=0 | D=0 | E=0 | F=0 | G=10 | H=20 | I=10 | J=30 | K=10
+r50: A=Costa Rica | B=0 | C=0 | D=0 | E=0 | F=10 | G=10 | H=10 | I=20 | J=60 | K=30
+r51: A=Cote d'Ivoire | B=0 | C=0 | D=0 | E=0 | F=40 | G=60 | H=80 | I=70 | J=230 | K=130
+r52: A=Croatia | B=50 | C=70 | D=80 | E=30 | F=150 | G=190 | H=420 | I=200 | J=150 | K=150
+r53: A=Cuba | B=0 | C=10 | D=30 | E=0 | F=40 | G=30 | H=150 | I=120 | J=70 | K=40
+r54: A=Cyprus | B=0 | C=0 | D=10 | E=0 | F=20 | G=10 | H=10 | I=20 | J=50 | K=30
+r55: A=Czechia | B=0 | C=0 | D=0 | E=10 | F=0 | G=10 | H=20 | I=0 | J=40 | K=60
+r56: A=Denmark | B=0 | C=0 | D=10 | E=0 | F=10 | G=10 | H=60 | I=50 | J=80 | K=40
+r57: A=Dominica | B=0 | C=10 | D=30 | E=0 | F=20 | G=10 | H=10 | I=10 | J=0 | K=10
+r58: A=Dominican Republic | B=20 | C=50 | D=110 | E=110 | F=280 | G=90 | H=100 | I=30 | J=410 | K=470
+r59: A=Ecuador | B=10 | C=0 | D=0 | E=0 | F=10 | G=20 | H=20 | I=10 | J=60 | K=90
+r60: A=Egypt | B=80 | C=40 | D=20 | E=0 | F=40 | G=120 | H=200 | I=170 | J=250 | K=180
+r61: A=El Salvador | B=10 | C=10 | D=0 | E=0 | F=120 | G=40 | H=30 | I=40 | J=90 | K=230
+r62: A=Eritrea | B=0 | C=0 | D=0 | E=0 | F=10 | G=10 | H=10 | I=20 | J=30 | K=20
+r63: A=Estonia | B=10 | C=20 | D=0 | E=0 | F=30 | G=10 | H=40 | I=30 | J=20 | K=20
+r64: A=Ethiopia | B=10 | C=20 | D=30 | E=30 | F=100 | G=100 | H=90 | I=80 | J=150 | K=80
+r65: A=Fiji | B=10 | C=0 | D=10 | E=30 | F=20 | G=30 | H=30 | I=10 | J=10 | K=30
+r66: A=Finland | B=20 | C=20 | D=80 | E=80 | F=40 | G=40 | H=40 | I=30 | J=40 | K=40
+r67: A=France | B=60 | C=40 | D=40 | E=20 | F=70 | G=250 | H=1250 | I=250 | J=5050 | K=6440
+r68: A=Gabon | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=10 | I=0 | J=20 | K=10
+r69: A=Georgia | B=60 | C=70 | D=90 | E=20 | F=100 | G=250 | H=390 | I=810 | J=990 | K=630
+r70: A=Germany | B=20 | C=20 | D=40 | E=10 | F=150 | G=60 | H=180 | I=60 | J=360 | K=870
+r71: A=Ghana | B=10 | C=10 | D=20 | E=10 | F=60 | G=80 | H=150 | I=290 | J=520 | K=360
+r72: A=Greece | B=300 | C=290 | D=260 | E=100 | F=520 | G=570 | H=720 | I=700 | J=1100 | K=1220
+r73: A=Grenada | B=10 | C=0 | D=10 | E=10 | F=50 | G=30 | H=20 | I=10 | J=20 | K=10
+r74: A=Guatemala | B=10 | C=10 | D=0 | E=0 | F=90 | G=60 | H=10 | I=30 | J=60 | K=40
+r75: A=Guinea | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=30 | I=0 | J=30 | K=40
+r76: A=Guyana | B=10 | C=20 | D=30 | E=50 | F=250 | G=390 | H=280 | I=70 | J=70 | K=30
+r77: A=Haiti | B=20 | C=10 | D=20 | E=60 | F=100 | G=70 | H=70 | I=20 | J=130 | K=230
+r78: A=Honduras | B=80 | C=190 | D=210 | E=150 | F=490 | G=420 | H=280 | I=390 | J=540 | K=900
+r79: A=Hungary | B=0 | C=10 | D=0 | E=0 | F=0 | G=10 | H=50 | I=10 | J=50 | K=90
+r80: A=Iceland | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=60 | J=30 | K=10
+r81: A=India | B=1750 | C=1280 | D=850 | E=860 | F=3260 | G=4060 | H=13170 | I=21000 | J=30090 | K=23670
+r82: A=Indonesia | B=420 | C=500 | D=310 | E=250 | F=790 | G=820 | H=940 | I=1230 | J=1390 | K=1760
+r83: A=Iran | B=0 | C=0 | D=0 | E=0 | F=390 | G=1220 | H=920 | I=190 | J=1020 | K=500
+r84: A=Iraq | B=0 | C=0 | D=0 | E=0 | F=30 | G=100 | H=60 | I=30 | J=60 | K=60
+r85: A=Ireland | B=0 | C=10 | D=0 | E=0 | F=60 | G=130 | H=110 | I=70 | J=180 | K=170
+r86: A=Israel | B=0 | C=10 | D=0 | E=0 | F=30 | G=60 | H=70 | I=100 | J=360 | K=200
+r87: A=Italy | B=100 | C=170 | D=40 | E=20 | F=160 | G=140 | H=300 | I=250 | J=520 | K=760
+r88: A=Jamaica | B=10 | C=90 | D=110 | E=130 | F=260 | G=120 | H=160 | I=50 | J=290 | K=260
+r89: A=Japan | B=20 | C=10 | D=30 | E=10 | F=30 | G=60 | H=90 | I=40 | J=170 | K=170
+r90: A=Jordan | B=0 | C=0 | D=0 | E=0 | F=30 | G=30 | H=30 | I=10 | J=60 | K=70
+r91: A=Kazakhstan | B=0 | C=0 | D=0 | E=0 | F=0 | G=10 | H=20 | I=10 | J=30 | K=10
+r92: A=Kenya | B=0 | C=10 | D=0 | E=20 | F=10 | G=20 | H=20 | I=10 | J=70 | K=40
+r93: A=Kiribati | B=10 | C=30 | D=30 | E=10 | F=100 | G=60 | H=40 | I=10 | J=0 | K=0
+r94: A=Korea, South | B=300 | C=320 | D=210 | E=40 | F=890 | G=1070 | H=1650 | I=2210 | J=3070 | K=3070
+r95: A=Kyrgyzstan | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=10 | K=10
+r96: A=Latvia | B=40 | C=40 | D=30 | E=20 | F=90 | G=80 | H=460 | I=330 | J=250 | K=220
+r97: A=Lebanon | B=10 | C=30 | D=0 | E=0 | F=20 | G=70 | H=60 | I=10 | J=70 | K=120
+r98: A=Libya | B=0 | C=0 | D=0 | E=0 | F=10 | G=40 | H=40 | I=0 | J=10 | K=60
+r99: A=Lithuania | B=60 | C=30 | D=30 | E=10 | F=30 | G=40 | H=60 | I=50 | J=80 | K=70
+r100: A=Luxembourg | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10
+r101: A=Madagascar | B=0 | C=10 | D=10 | E=0 | F=0 | G=0 | H=10 | I=0 | J=30 | K=40
+r102: A=Malaysia | B=10 | C=20 | D=10 | E=30 | F=110 | G=90 | H=140 | I=90 | J=170 | K=110
+r103: A=Maldives | B=50 | C=10 | D=20 | E=0 | F=0 | G=20 | H=0 | I=0 | J=0 | K=0
+r104: A=Mali | B=0 | C=0 | D=0 | E=0 | F=10 | G=30 | H=40 | I=0 | J=30 | K=30
+r105: A=Mauritius | B=20 | C=20 | D=10 | E=10 | F=10 | G=20 | H=30 | I=0 | J=30 | K=50
+r106: A=Mexico | B=30 | C=130 | D=550 | E=270 | F=2250 | G=7420 | H=4900 | I=5210 | J=7690 | K=7750
+r107: A=Moldova | B=0 | C=0 | D=0 | E=0 | F=10 | G=20 | H=20 | I=20 | J=30 | K=30
+r108: A=Montenegro | B=20 | C=20 | D=20 | E=10 | F=50 | G=60 | H=160 | I=210 | J=90 | K=70
+r109: A=Morocco | B=0 | C=0 | D=0 | E=0 | F=70 | G=350 | H=460 | I=20 | J=270 | K=260
+r110: A=Nepal | B=0 | C=0 | D=0 | E=0 | F=10 | G=10 | H=10 | I=10 | J=100 | K=50
+r111: A=Netherlands | B=30 | C=30 | D=20 | E=10 | F=60 | G=50 | H=140 | I=120 | J=250 | K=370
+r112: A=New Zealand | B=10 | C=0 | D=10 | E=0 | F=0 | G=10 | H=10 | I=0 | J=60 | K=70
+r113: A=Nicaragua | B=10 | C=10 | D=20 | E=30 | F=80 | G=370 | H=450 | I=170 | J=210 | K=130
+r114: A=Niger | B=0 | C=0 | D=0 | E=0 | F=0 | G=20 | H=30 | I=0 | J=20 | K=10
+r115: A=Nigeria | B=0 | C=0 | D=0 | E=0 | F=70 | G=170 | H=170 | I=70 | J=920 | K=970
+r116: A=North Macedonia | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=20 | K=10
+r117: A=Norway | B=10 | C=0 | D=0 | E=0 | F=10 | G=10 | H=40 | I=20 | J=30 | K=50
+r118: A=Oman | B=0 | C=0 | D=10 | E=0 | F=10 | G=10 | H=10 | I=20 | J=20 | K=30
+r119: A=Pakistan | B=130 | C=110 | D=70 | E=30 | F=180 | G=190 | H=360 | I=380 | J=480 | K=390
+r120: A=Panama | B=10 | C=10 | D=20 | E=20 | F=10 | G=30 | H=40 | I=20 | J=30 | K=20
+r121: A=Papua New Guinea | B=20 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r122: A=Peru | B=200 | C=160 | D=300 | E=280 | F=640 | G=1350 | H=1120 | I=1200 | J=1450 | K=950
+r123: A=Philippines | B=21610 | C=19960 | D=13230 | E=6050 | F=27490 | G=27170 | H=37350 | I=37590 | J=39730 | K=38620
+r124: A=Poland | B=310 | C=230 | D=70 | E=30 | F=220 | G=230 | H=670 | I=170 | J=360 | K=290
+r125: A=Portugal | B=10 | C=10 | D=10 | E=0 | F=10 | G=30 | H=60 | I=30 | J=370 | K=360
+r126: A=Romania | B=260 | C=340 | D=190 | E=90 | F=420 | G=370 | H=700 | I=560 | J=490 | K=430
+r127: A=Russia | B=1790 | C=1340 | D=780 | E=340 | F=2620 | G=2450 | H=4410 | I=8090 | J=12300 | K=12080
+r128: A=Rwanda | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=30 | I=10 | J=60 | K=50
+r129: A=Saint Lucia | B=0 | C=0 | D=30 | E=10 | F=10 | G=10 | H=10 | I=0 | J=10 | K=10
+r130: A=Saint Vincent and the Grenadines | B=20 | C=20 | D=10 | E=10 | F=60 | G=90 | H=50 | I=30 | J=40 | K=40
+r131: A=Saudi Arabia | B=0 | C=0 | D=0 | E=0 | F=30 | G=30 | H=40 | I=30 | J=100 | K=40
+r132: A=Senegal | B=0 | C=0 | D=0 | E=0 | F=20 | G=30 | H=80 | I=10 | J=130 | K=160
+r133: A=Serbia | B=10 | C=20 | D=0 | E=10 | F=20 | G=30 | H=20 | I=10 | J=40 | K=70
+r134: A=Seychelles | B=10 | C=10 | D=10 | E=0 | F=10 | G=10 | H=10 | I=0 | J=10 | K=0
+r135: A=Sierra Leone | B=0 | C=0 | D=0 | E=0 | F=0 | G=10 | H=30 | I=10 | J=10 | K=0
+r136: A=Singapore | B=10 | C=0 | D=0 | E=10 | F=40 | G=20 | H=20 | I=10 | J=40 | K=40
+r137: A=Slovakia | B=0 | C=10 | D=10 | E=10 | F=10 | G=10 | H=10 | I=0 | J=10 | K=40
+r138: A=Slovenia | B=10 | C=0 | D=0 | E=0 | F=10 | G=0 | H=10 | I=0 | J=20 | K=20
+r139: A=Somalia | B=0 | C=0 | D=0 | E=0 | F=0 | G=20 | H=0 | I=10 | J=20 | K=10
+r140: A=South Africa | B=10 | C=30 | D=10 | E=10 | F=40 | G=60 | H=80 | I=50 | J=130 | K=50
+r141: A=Spain | B=40 | C=10 | D=20 | E=330 | F=100 | G=100 | H=160 | I=170 | J=270 | K=410
+r142: A=Sri Lanka | B=100 | C=80 | D=120 | E=110 | F=430 | G=600 | H=720 | I=1160 | J=1360 | K=1430
+r143: A=Sudan | B=0 | C=0 | D=0 | E=0 | F=10 | G=20 | H=20 | I=10 | J=10 | K=10
+r144: A=Sweden | B=0 | C=10 | D=0 | E=10 | F=10 | G=10 | H=40 | I=30 | J=90 | K=140
+r145: A=Switzerland | B=0 | C=0 | D=0 | E=0 | F=0 | G=10 | H=20 | I=10 | J=70 | K=140
+r146: A=Syria | B=30 | C=0 | D=0 | E=10 | F=70 | G=130 | H=60 | I=40 | J=60 | K=50
+r147: A=Taiwan | B=120 | C=170 | D=100 | E=100 | F=270 | G=280 | H=370 | I=220 | J=350 | K=430
+r148: A=Tanzania | B=0 | C=0 | D=10 | E=20 | F=110 | G=110 | H=150 | I=420 | J=370 | K=370
+r149: A=Thailand | B=190 | C=90 | D=90 | E=60 | F=180 | G=290 | H=430 | I=320 | J=420 | K=360
+r150: A=Togo | B=0 | C=0 | D=0 | E=0 | F=10 | G=10 | H=40 | I=0 | J=60 | K=40
+r151: A=Tonga | B=10 | C=0 | D=0 | E=10 | F=0 | G=10 | H=10 | I=0 | J=0 | K=20
+r152: A=Trinidad and Tobago | B=10 | C=20 | D=0 | E=0 | F=20 | G=20 | H=20 | I=50 | J=30 | K=20
+r153: A=Tunisia | B=0 | C=0 | D=0 | E=0 | F=60 | G=280 | H=370 | I=20 | J=260 | K=180
+r154: A=Turkey | B=1030 | C=990 | D=890 | E=310 | F=2110 | G=1950 | H=1960 | I=2890 | J=3170 | K=2280
+r155: A=Turkmenistan | B=0 | C=20 | D=0 | E=0 | F=10 | G=10 | H=0 | I=0 | J=0 | K=0
+r156: A=Uganda | B=0 | C=0 | D=0 | E=0 | F=0 | G=10 | H=10 | I=0 | J=20 | K=20
+r157: A=Ukraine | B=2960 | C=2490 | D=1930 | E=740 | F=3680 | G=4260 | H=6160 | I=7140 | J=6700 | K=5040
+r158: A=United Arab Emirates | B=0 | C=0 | D=0 | E=0 | F=10 | G=10 | H=10 | I=10 | J=10 | K=10
+r159: A=United Kingdom | B=40 | C=40 | D=50 | E=20 | F=230 | G=450 | H=320 | I=160 | J=730 | K=1300
+r160: A=Uruguay | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=10 | J=10 | K=10
+r161: A=Vanuatu | B=0 | C=0 | D=0 | E=10 | F=0 | G=10 | H=0 | I=0 | J=0 | K=0
+r162: A=Venezuela | B=0 | C=0 | D=10 | E=0 | F=60 | G=200 | H=310 | I=170 | J=300 | K=490
+r163: A=Vietnam | B=410 | C=260 | D=190 | E=190 | F=390 | G=600 | H=660 | I=910 | J=1740 | K=1270
+r164: A=Yemen | B=0 | C=0 | D=0 | E=0 | F=10 | G=10 | H=0 | I=0 | J=10 | K=0
+r165: A=Zimbabwe | B=0 | C=0 | D=0 | E=0 | F=0 | G=20 | H=10 | I=0 | J=20 | K=20
+r166: A=All other countries1 | B=10 | C=10 | D=10 | E=10 | F=40 | G=40 | H=60 | I=30 | J=110 | K=80
+r167: A=Unknown | B=0 | C=0 | D=10 | E=0 | F=20 | G=60 | H=10 | I=60 | J=180 | K=70
+r168: A=1 Includes countries with fewer than 10 aliens returned in all years in table.
+r169: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r170: A=Source: Office of Homeland Security Statistics.
+
+### Sheet "Table 41": 186 rows x 11 columns (Excel rows 1..186, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 41.
+r4: A=DHS ENFORCEMENT RETURNS BY REGION AND COUNTRY OF NATIONALITY: FISCAL YEARS 2014 TO 2023
+r5: (blank)
+r6: A=Region and country of nationality | B=2014 | C=2015 | D=2016 | E=2017 | F=2018 | G=2019 | H=2020 | I=2021 | J=2022 | K=2023
+r7: A=REGION
+r8: A=Total | B=117890 | C=86330 | D=76110 | E=85620 | F=87170 | G=81400 | H=53390 | I=49700 | J=80960 | K=289070
+r9: A=Africa | B=1550 | C=1990 | D=1900 | E=2300 | F=2930 | G=1510 | H=800 | I=360 | J=1190 | K=12710
+r10: A=Asia | B=7920 | C=8740 | D=7750 | E=9650 | F=9950 | G=7430 | H=5010 | I=3050 | J=7840 | K=45270
+r11: A=Europe | B=5970 | C=6110 | D=5220 | E=7150 | F=8750 | G=7950 | H=4610 | I=2720 | J=6960 | K=32810
+r12: A=North America | B=100200 | C=66690 | D=58400 | E=62530 | F=60560 | G=60190 | H=40010 | I=40880 | J=60710 | K=183220
+r13: A=Oceania | B=540 | C=620 | D=650 | E=840 | F=690 | G=700 | H=490 | I=140 | J=480 | K=1660
+r14: A=South America | B=1610 | C=2090 | D=2060 | E=3020 | F=4180 | G=3520 | H=2470 | I=2520 | J=3750 | K=13340
+r15: A=Unknown | B=100 | C=100 | D=140 | E=140 | F=110 | G=100 | H=10 | I=30 | J=20 | K=80
+r16: A=COUNTRY
+r17: A=Total | B=117890 | C=86330 | D=76110 | E=85620 | F=87170 | G=81400 | H=53390 | I=49700 | J=80960 | K=289070
+r18: A=Afghanistan | B=40 | C=50 | D=40 | E=60 | F=50 | G=40 | H=20 | I=10 | J=80 | K=370
+r19: A=Albania | B=30 | C=10 | D=30 | E=60 | F=70 | G=40 | H=20 | I=20 | J=30 | K=150
+r20: A=Algeria | B=30 | C=50 | D=130 | E=50 | F=100 | G=40 | H=30 | I=0 | J=150 | K=2250
+r21: A=Angola | B=30 | C=20 | D=10 | E=20 | F=30 | G=30 | H=10 | I=10 | J=10 | K=20
+r22: A=Antigua and Barbuda | B=10 | C=10 | D=10 | E=10 | F=10 | G=10 | H=0 | I=0 | J=0 | K=20
+r23: A=Argentina | B=80 | C=70 | D=60 | E=90 | F=70 | G=90 | H=100 | I=70 | J=110 | K=230
+r24: A=Armenia | B=0 | C=10 | D=10 | E=30 | F=20 | G=30 | H=30 | I=30 | J=20 | K=50
+r25: A=Australia | B=380 | C=450 | D=460 | E=560 | F=460 | G=480 | H=340 | I=100 | J=360 | K=1180
+r26: A=Austria | B=30 | C=30 | D=30 | E=50 | F=60 | G=60 | H=30 | I=20 | J=40 | K=230
+r27: A=Azerbaijan | B=10 | C=0 | D=10 | E=10 | F=10 | G=10 | H=0 | I=0 | J=0 | K=30
+r28: A=Bahamas | B=550 | C=450 | D=140 | E=220 | F=310 | G=290 | H=120 | I=470 | J=730 | K=550
+r29: A=Bahrain | B=10 | C=0 | D=10 | E=20 | F=10 | G=0 | H=0 | I=0 | J=0 | K=10
+r30: A=Bangladesh | B=110 | C=170 | D=90 | E=150 | F=170 | G=80 | H=50 | I=30 | J=80 | K=520
+r31: A=Barbados | B=20 | C=20 | D=10 | E=10 | F=10 | G=20 | H=10 | I=0 | J=10 | K=40
+r32: A=Belarus | B=10 | C=10 | D=10 | E=20 | F=10 | G=20 | H=10 | I=0 | J=0 | K=40
+r33: A=Belgium | B=110 | C=70 | D=80 | E=100 | F=140 | G=110 | H=50 | I=30 | J=90 | K=640
+r34: A=Belize | B=30 | C=30 | D=20 | E=30 | F=30 | G=30 | H=10 | I=10 | J=30 | K=50
+r35: A=Benin | B=20 | C=20 | D=20 | E=10 | F=30 | G=10 | H=10 | I=0 | J=0 | K=100
+r36: A=Bhutan | B=0 | C=0 | D=10 | E=10 | F=0 | G=0 | H=0 | I=0 | J=0 | K=30
+r37: A=Bolivia | B=40 | C=20 | D=30 | E=40 | F=40 | G=30 | H=20 | I=20 | J=20 | K=50
+r38: A=Bosnia and Herzegovina | B=10 | C=10 | D=20 | E=20 | F=20 | G=20 | H=10 | I=10 | J=10 | K=20
+r39: A=Brazil | B=410 | C=470 | D=380 | E=520 | F=780 | G=700 | H=610 | I=410 | J=690 | K=2190
+r40: A=Bulgaria | B=30 | C=30 | D=30 | E=40 | F=30 | G=30 | H=20 | I=10 | J=10 | K=30
+r41: A=Burkina Faso | B=20 | C=20 | D=40 | E=20 | F=60 | G=10 | H=10 | I=10 | J=0 | K=110
+r42: A=Burma | B=10 | C=10 | D=10 | E=10 | F=10 | G=10 | H=10 | I=0 | J=10 | K=60
+r43: A=Burundi | B=10 | C=10 | D=10 | E=10 | F=10 | G=10 | H=0 | I=0 | J=10 | K=30
+r44: A=Cabo Verde | B=10 | C=0 | D=0 | E=10 | F=20 | G=10 | H=10 | I=0 | J=10 | K=10
+r45: A=Cambodia | B=10 | C=10 | D=10 | E=10 | F=10 | G=0 | H=10 | I=0 | J=10 | K=10
+r46: A=Cameroon | B=30 | C=70 | D=70 | E=60 | F=100 | G=30 | H=10 | I=0 | J=30 | K=730
+r47: A=Canada | B=23250 | C=22510 | D=18410 | E=18520 | F=14900 | G=11100 | H=7440 | I=7090 | J=15680 | K=24160
+r48: A=Chad | B=10 | C=0 | D=10 | E=10 | F=0 | G=10 | H=0 | I=0 | J=0 | K=10
+r49: A=Chile | B=140 | C=260 | D=360 | E=490 | F=450 | G=550 | H=470 | I=790 | J=1380 | K=2420
+r50: A=China, People's Republic | B=1900 | C=2120 | D=1590 | E=2170 | F=1930 | G=1340 | H=900 | I=300 | J=1850 | K=9540
+r51: A=Colombia | B=370 | C=500 | D=590 | E=770 | F=720 | G=840 | H=490 | I=600 | J=930 | K=3110
+r52: A=Congo, Democratic Republic | B=30 | C=70 | D=40 | E=30 | F=50 | G=40 | H=10 | I=10 | J=30 | K=220
+r53: A=Congo, Republic | B=20 | C=10 | D=10 | E=10 | F=20 | G=10 | H=0 | I=0 | J=10 | K=30
+r54: A=Costa Rica | B=50 | C=60 | D=60 | E=80 | F=90 | G=80 | H=70 | I=70 | J=80 | K=130
+r55: A=Cote d'Ivoire | B=20 | C=30 | D=20 | E=20 | F=50 | G=10 | H=10 | I=10 | J=10 | K=290
+r56: A=Croatia | B=40 | C=30 | D=20 | E=30 | F=40 | G=20 | H=10 | I=10 | J=50 | K=240
+r57: A=Cuba | B=60 | C=50 | D=80 | E=200 | F=110 | G=110 | H=100 | I=20 | J=50 | K=220
+r58: A=Cyprus | B=10 | C=10 | D=10 | E=10 | F=10 | G=0 | H=10 | I=0 | J=0 | K=0
+r59: A=Czechia | B=100 | C=130 | D=90 | E=130 | F=130 | G=110 | H=50 | I=20 | J=100 | K=250
+r60: A=Denmark | B=40 | C=50 | D=40 | E=60 | F=50 | G=50 | H=50 | I=10 | J=40 | K=210
+r61: A=Djibouti | B=0 | C=10 | D=0 | E=10 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10
+r62: A=Dominica | B=10 | C=10 | D=10 | E=10 | F=10 | G=10 | H=10 | I=10 | J=10 | K=40
+r63: A=Dominican Republic | B=310 | C=330 | D=310 | E=420 | F=500 | G=550 | H=450 | I=410 | J=340 | K=420
+r64: A=Ecuador | B=180 | C=240 | D=200 | E=280 | F=250 | G=400 | H=360 | I=230 | J=190 | K=350
+r65: A=Egypt | B=110 | C=130 | D=150 | E=190 | F=240 | G=180 | H=110 | I=40 | J=60 | K=210
+r66: A=El Salvador | B=490 | C=420 | D=470 | E=590 | F=760 | G=1000 | H=760 | I=310 | J=220 | K=300
+r67: A=Eritrea | B=10 | C=20 | D=20 | E=20 | F=20 | G=10 | H=10 | I=10 | J=30 | K=70
+r68: A=Estonia | B=20 | C=20 | D=30 | E=30 | F=40 | G=30 | H=20 | I=10 | J=20 | K=20
+r69: A=Ethiopia | B=50 | C=40 | D=30 | E=50 | F=40 | G=20 | H=20 | I=20 | J=30 | K=60
+r70: A=Fiji | B=40 | C=30 | D=50 | E=60 | F=30 | G=30 | H=10 | I=0 | J=10 | K=40
+r71: A=Finland | B=20 | C=30 | D=20 | E=30 | F=40 | G=40 | H=20 | I=10 | J=40 | K=90
+r72: A=France | B=630 | C=550 | D=620 | E=710 | F=1370 | G=750 | H=380 | I=200 | J=510 | K=10040
+r73: A=Gabon | B=0 | C=10 | D=10 | E=20 | F=10 | G=10 | H=0 | I=0 | J=0 | K=30
+r74: A=Gambia | B=0 | C=0 | D=10 | E=10 | F=10 | G=10 | H=0 | I=0 | J=0 | K=10
+r75: A=Georgia | B=10 | C=0 | D=10 | E=10 | F=10 | G=10 | H=10 | I=10 | J=10 | K=50
+r76: A=Germany | B=400 | C=390 | D=370 | E=500 | F=500 | G=480 | H=300 | I=170 | J=500 | K=2670
+r77: A=Ghana | B=50 | C=80 | D=50 | E=90 | F=90 | G=70 | H=60 | I=20 | J=50 | K=330
+r78: A=Greece | B=150 | C=140 | D=110 | E=140 | F=140 | G=140 | H=60 | I=20 | J=80 | K=440
+r79: A=Grenada | B=10 | C=10 | D=10 | E=10 | F=10 | G=10 | H=10 | I=10 | J=0 | K=10
+r80: A=Guatemala | B=1120 | C=800 | D=900 | E=1340 | F=2130 | G=2620 | H=2150 | I=760 | J=520 | K=3340
+r81: A=Guinea | B=10 | C=20 | D=10 | E=20 | F=30 | G=20 | H=10 | I=0 | J=0 | K=130
+r82: A=Guyana | B=30 | C=60 | D=60 | E=70 | F=70 | G=80 | H=60 | I=50 | J=40 | K=90
+r83: A=Haiti | B=180 | C=180 | D=150 | E=150 | F=160 | G=110 | H=90 | I=70 | J=60 | K=330
+r84: A=Honduras | B=850 | C=550 | D=460 | E=730 | F=1070 | G=1530 | H=1230 | I=340 | J=330 | K=1680
+r85: A=Hungary | B=190 | C=170 | D=130 | E=220 | F=170 | G=160 | H=90 | I=40 | J=110 | K=300
+r86: A=Iceland | B=10 | C=10 | D=10 | E=10 | F=10 | G=10 | H=0 | I=0 | J=10 | K=10
+r87: A=India | B=1050 | C=1120 | D=1570 | E=1500 | F=2160 | G=1370 | H=940 | I=460 | J=1780 | K=18230
+r88: A=Indonesia | B=50 | C=60 | D=50 | E=60 | F=50 | G=60 | H=50 | I=40 | J=60 | K=120
+r89: A=Iran | B=560 | C=540 | D=520 | E=650 | F=770 | G=580 | H=280 | I=40 | J=700 | K=2610
+r90: A=Iraq | B=150 | C=200 | D=240 | E=260 | F=110 | G=90 | H=30 | I=20 | J=30 | K=110
+r91: A=Ireland | B=150 | C=130 | D=150 | E=240 | F=490 | G=660 | H=310 | I=90 | J=450 | K=880
+r92: A=Israel | B=180 | C=180 | D=130 | E=170 | F=330 | G=140 | H=100 | I=70 | J=70 | K=480
+r93: A=Italy | B=530 | C=580 | D=490 | E=720 | F=750 | G=790 | H=510 | I=340 | J=810 | K=2260
+r94: A=Jamaica | B=370 | C=460 | D=360 | E=380 | F=310 | G=300 | H=240 | I=190 | J=200 | K=860
+r95: A=Japan | B=330 | C=360 | D=260 | E=370 | F=290 | G=360 | H=310 | I=240 | J=380 | K=1200
+r96: A=Jordan | B=170 | C=340 | D=250 | E=350 | F=270 | G=170 | H=100 | I=80 | J=60 | K=210
+r97: A=Kazakhstan | B=20 | C=20 | D=30 | E=30 | F=40 | G=30 | H=30 | I=20 | J=30 | K=90
+r98: A=Kenya | B=70 | C=70 | D=50 | E=90 | F=110 | G=80 | H=50 | I=40 | J=50 | K=170
+r99: A=Korea, South | B=940 | C=870 | D=690 | E=870 | F=900 | G=810 | H=760 | I=580 | J=710 | K=3330
+r100: A=Kosovo | B=10 | C=10 | D=20 | E=10 | F=20 | G=10 | H=10 | I=0 | J=10 | K=20
+r101: A=Kuwait | B=30 | C=60 | D=50 | E=50 | F=50 | G=50 | H=30 | I=10 | J=10 | K=20
+r102: A=Kyrgyzstan | B=10 | C=10 | D=10 | E=10 | F=10 | G=10 | H=0 | I=10 | J=10 | K=30
+r103: A=Laos | B=0 | C=10 | D=0 | E=10 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r104: A=Latvia | B=70 | C=60 | D=40 | E=40 | F=30 | G=50 | H=40 | I=10 | J=30 | K=100
+r105: A=Lebanon | B=120 | C=110 | D=110 | E=110 | F=110 | G=70 | H=90 | I=50 | J=70 | K=320
+r106: A=Liberia | B=30 | C=20 | D=10 | E=20 | F=30 | G=10 | H=10 | I=0 | J=0 | K=10
+r107: A=Libya | B=20 | C=40 | D=30 | E=20 | F=40 | G=30 | H=10 | I=0 | J=10 | K=40
+r108: A=Lithuania | B=70 | C=80 | D=50 | E=70 | F=90 | G=80 | H=50 | I=30 | J=80 | K=150
+r109: A=Luxembourg | B=0 | C=0 | D=0 | E=0 | F=0 | G=10 | H=10 | I=0 | J=10 | K=20
+r110: A=Madagascar | B=10 | C=0 | D=10 | E=0 | F=20 | G=0 | H=0 | I=0 | J=0 | K=150
+r111: A=Malaysia | B=50 | C=40 | D=20 | E=40 | F=30 | G=20 | H=10 | I=10 | J=10 | K=70
+r112: A=Mali | B=10 | C=20 | D=10 | E=20 | F=40 | G=60 | H=20 | I=0 | J=10 | K=130
+r113: A=Malta | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10
+r114: A=Mauritania | B=0 | C=10 | D=0 | E=10 | F=0 | G=10 | H=0 | I=0 | J=0 | K=20
+r115: A=Mauritius | B=10 | C=0 | D=10 | E=10 | F=10 | G=0 | H=10 | I=0 | J=0 | K=160
+r116: A=Mexico | B=72560 | C=40470 | D=36740 | E=39530 | F=39890 | G=42100 | H=27120 | I=31000 | J=42220 | K=150550
+r117: A=Micronesia, Federated States | B=0 | C=10 | D=0 | E=20 | F=10 | G=10 | H=10 | I=0 | J=10 | K=20
+r118: A=Moldova | B=30 | C=40 | D=20 | E=50 | F=30 | G=20 | H=20 | I=10 | J=10 | K=30
+r119: A=Mongolia | B=40 | C=50 | D=30 | E=60 | F=50 | G=30 | H=30 | I=10 | J=20 | K=30
+r120: A=Montenegro | B=0 | C=10 | D=10 | E=20 | F=10 | G=10 | H=10 | I=0 | J=0 | K=30
+r121: A=Morocco | B=90 | C=70 | D=190 | E=90 | F=160 | G=80 | H=50 | I=10 | J=90 | K=1610
+r122: A=Nepal | B=30 | C=40 | D=30 | E=30 | F=40 | G=50 | H=30 | I=20 | J=30 | K=230
+r123: A=Netherlands | B=270 | C=240 | D=200 | E=260 | F=270 | G=260 | H=140 | I=200 | J=320 | K=1250
+r124: A=New Zealand | B=100 | C=100 | D=90 | E=170 | F=160 | G=160 | H=110 | I=30 | J=80 | K=370
+r125: A=Nicaragua | B=100 | C=80 | D=60 | E=80 | F=90 | G=190 | H=110 | I=50 | J=120 | K=310
+r126: A=Niger | B=10 | C=0 | D=0 | E=0 | F=10 | G=10 | H=0 | I=0 | J=10 | K=30
+r127: A=Nigeria | B=490 | C=790 | D=570 | E=1000 | F=1090 | G=390 | H=160 | I=60 | J=280 | K=3420
+r128: A=North Macedonia | B=10 | C=20 | D=10 | E=20 | F=20 | G=20 | H=10 | I=0 | J=0 | K=20
+r129: A=Norway | B=60 | C=40 | D=50 | E=70 | F=70 | G=60 | H=30 | I=20 | J=30 | K=150
+r130: A=Oman | B=10 | C=10 | D=10 | E=10 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r131: A=Pakistan | B=250 | C=350 | D=310 | E=410 | F=410 | G=260 | H=200 | I=140 | J=200 | K=740
+r132: A=Panama | B=30 | C=40 | D=20 | E=40 | F=40 | G=30 | H=20 | I=20 | J=30 | K=40
+r133: A=Paraguay | B=10 | C=10 | D=10 | E=10 | F=10 | G=20 | H=20 | I=10 | J=0 | K=10
+r134: A=Peru | B=170 | C=180 | D=140 | E=180 | F=200 | G=200 | H=120 | I=140 | J=160 | K=660
+r135: A=Philippines | B=550 | C=480 | D=370 | E=510 | F=700 | G=420 | H=250 | I=240 | J=620 | K=3340
+r136: A=Poland | B=190 | C=270 | D=180 | E=280 | F=180 | G=170 | H=180 | I=80 | J=290 | K=700
+r137: A=Portugal | B=250 | C=240 | D=190 | E=220 | F=300 | G=270 | H=140 | I=70 | J=340 | K=1410
+r138: A=Qatar | B=10 | C=20 | D=10 | E=20 | F=10 | G=10 | H=0 | I=0 | J=0 | K=10
+r139: A=Romania | B=120 | C=130 | D=110 | E=190 | F=310 | G=160 | H=90 | I=60 | J=100 | K=340
+r140: A=Russia | B=120 | C=150 | D=110 | E=170 | F=180 | G=170 | H=150 | I=60 | J=110 | K=310
+r141: A=Rwanda | B=20 | C=30 | D=10 | E=10 | F=30 | G=20 | H=10 | I=0 | J=20 | K=130
+r142: A=Saint Kitts and Nevis | B=10 | C=10 | D=0 | E=10 | F=10 | G=0 | H=10 | I=0 | J=0 | K=30
+r143: A=Saint Lucia | B=10 | C=20 | D=10 | E=10 | F=20 | G=10 | H=10 | I=10 | J=10 | K=20
+r144: A=Saint Vincent and the Grenadines | B=20 | C=10 | D=10 | E=20 | F=20 | G=10 | H=10 | I=0 | J=10 | K=10
+r145: A=Samoa | B=0 | C=0 | D=10 | E=10 | F=10 | G=10 | H=10 | I=0 | J=20 | K=30
+r146: A=Saudi Arabia | B=420 | C=510 | D=420 | E=330 | F=290 | G=210 | H=70 | I=40 | J=50 | K=80
+r147: A=Senegal | B=60 | C=60 | D=50 | E=40 | F=80 | G=50 | H=20 | I=10 | J=10 | K=340
+r148: A=Serbia | B=20 | C=40 | D=30 | E=50 | F=40 | G=40 | H=20 | I=10 | J=10 | K=90
+r149: A=Sierra Leone | B=0 | C=0 | D=0 | E=10 | F=10 | G=10 | H=10 | I=0 | J=10 | K=10
+r150: A=Singapore | B=40 | C=40 | D=30 | E=40 | F=40 | G=40 | H=30 | I=10 | J=30 | K=200
+r151: A=Slovakia | B=60 | C=70 | D=50 | E=60 | F=70 | G=50 | H=30 | I=20 | J=40 | K=130
+r152: A=Slovenia | B=20 | C=20 | D=10 | E=20 | F=30 | G=20 | H=0 | I=10 | J=10 | K=50
+r153: A=Somalia | B=20 | C=20 | D=20 | E=10 | F=20 | G=10 | H=10 | I=10 | J=20 | K=30
+r154: A=South Africa | B=90 | C=130 | D=80 | E=90 | F=90 | G=70 | H=50 | I=40 | J=60 | K=210
+r155: A=Spain | B=870 | C=910 | D=770 | E=1120 | F=1260 | G=1370 | H=890 | I=710 | J=1360 | K=2290
+r156: A=Sri Lanka | B=60 | C=60 | D=40 | E=50 | F=60 | G=50 | H=30 | I=20 | J=50 | K=670
+r157: A=Sudan | B=20 | C=20 | D=30 | E=60 | F=30 | G=30 | H=50 | I=10 | J=10 | K=30
+r158: A=Sweden | B=110 | C=130 | D=130 | E=160 | F=160 | G=190 | H=80 | I=40 | J=130 | K=330
+r159: A=Switzerland | B=70 | C=80 | D=60 | E=80 | F=90 | G=80 | H=50 | I=30 | J=50 | K=510
+r160: A=Syria | B=80 | C=90 | D=150 | E=310 | F=210 | G=120 | H=60 | I=10 | J=50 | K=170
+r161: A=Taiwan | B=340 | C=410 | D=310 | E=480 | F=400 | G=570 | H=340 | I=350 | J=500 | K=970
+r162: A=Tajikistan | B=0 | C=10 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10
+r163: A=Tanzania | B=20 | C=30 | D=20 | E=20 | F=10 | G=10 | H=0 | I=10 | J=20 | K=30
+r164: A=Thailand | B=90 | C=90 | D=70 | E=110 | F=80 | G=110 | H=60 | I=90 | J=90 | K=140
+r165: A=Togo | B=10 | C=10 | D=10 | E=20 | F=20 | G=0 | H=10 | I=0 | J=10 | K=80
+r166: A=Tonga | B=0 | C=10 | D=20 | E=10 | F=10 | G=10 | H=0 | I=0 | J=0 | K=10
+r167: A=Trinidad and Tobago | B=50 | C=40 | D=40 | E=40 | F=50 | G=50 | H=40 | I=10 | J=20 | K=90
+r168: A=Tunisia | B=30 | C=20 | D=120 | E=50 | F=130 | G=40 | H=30 | I=10 | J=110 | K=1320
+r169: A=Turkey | B=70 | C=110 | D=90 | E=130 | F=120 | G=170 | H=80 | I=70 | J=120 | K=430
+r170: A=Turkmenistan | B=10 | C=30 | D=30 | E=40 | F=30 | G=10 | H=0 | I=0 | J=0 | K=10
+r171: A=Uganda | B=20 | C=10 | D=10 | E=20 | F=30 | G=30 | H=10 | I=10 | J=10 | K=60
+r172: A=Ukraine | B=90 | C=180 | D=130 | E=150 | F=200 | G=100 | H=80 | I=50 | J=110 | K=1060
+r173: A=United Arab Emirates | B=20 | C=30 | D=30 | E=20 | F=30 | G=30 | H=20 | I=10 | J=20 | K=20
+r174: A=United Kingdom | B=1130 | C=1110 | D=920 | E=1100 | F=1360 | G=1370 | H=690 | I=340 | J=1090 | K=5330
+r175: A=Uruguay | B=10 | C=10 | D=10 | E=20 | F=10 | G=20 | H=10 | I=10 | J=10 | K=30
+r176: A=Uzbekistan | B=20 | C=20 | D=10 | E=20 | F=20 | G=10 | H=10 | I=0 | J=10 | K=20
+r177: A=Venezuela | B=180 | C=270 | D=230 | E=550 | F=1590 | G=590 | H=230 | I=180 | J=200 | K=4200
+r178: A=Vietnam | B=90 | C=110 | D=80 | E=90 | F=90 | G=60 | H=20 | I=10 | J=60 | K=710
+r179: A=Yemen | B=20 | C=20 | D=20 | E=40 | F=40 | G=10 | H=0 | I=0 | J=10 | K=30
+r180: A=Zambia | B=10 | C=10 | D=10 | E=10 | F=10 | G=20 | H=0 | I=10 | J=10 | K=20
+r181: A=Zimbabwe | B=30 | C=20 | D=10 | E=10 | F=20 | G=10 | H=0 | I=10 | J=20 | K=50
+r182: A=All other countries1 | B=50 | C=50 | D=40 | E=50 | F=40 | G=40 | H=20 | I=10 | J=20 | K=80
+r183: A=Unknown | B=100 | C=100 | D=140 | E=140 | F=110 | G=100 | H=10 | I=30 | J=20 | K=80
+r184: A=1 Includes countries with fewer than 10 aliens returned in all years in table.
+r185: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r186: A=Source: Office of Homeland Security Statistics.
+
+### Sheet "Table 42": 176 rows x 31 columns (Excel rows 1..176, columns A..AE)
+merged cells: H6:J6, W6:Y6, K6:M6, E6:G6, A6:A7, Z6:AB6, AC6:AE6, B6:D6, N6:P6, T6:V6, Q6:S6
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 42.
+r4: A=DHS REMOVALS BY KNOWN CRIMINAL STATUS AND REGION AND COUNTRY OF NATIONALITY: FISCAL YEARS ...
+r5: (blank)
+r6: A=Region and country of nationality | B=2014 | E=2015 | H=2016 | K=2017 | N=2018 | Q=2019 | T=2020 | W=2021 | Z=2022 | AC=2023
+r7: B=Total | C=Criminal | D=Non-Criminal | E=Total | F=Criminal | G=Non-Criminal | H=Total | I=Criminal | J=Non-Criminal | K=Total | L=Criminal | M=Non-Criminal | N=Total | O=Criminal | P=Non-Criminal | Q=Total | R=Criminal | S=Non-Criminal | T=Total | U=Criminal | V=Non-Criminal | W=Total | X=Criminal | Y=Non-Criminal | Z=Total | AA=Criminal | AB=Non-Criminal | AC=Total | AD=Criminal | AE=Non-Criminal
+r8: A=REGION
+r9: A=Total | B=404700 | C=172100 | D=232600 | E=323680 | F=137480 | G=186200 | H=331550 | I=135480 | J=196070 | K=286670 | L=121950 | M=164720 | N=327280 | O=137480 | P=189800 | Q=347320 | R=142440 | S=204880 | T=234510 | U=98330 | V=136170 | W=85450 | X=39370 | Y=46080 | Z=103840 | AA=39720 | AB=64120 | AC=183360 | AD=59590 | AE=123770
+r10: A=Africa | B=1280 | C=520 | D=750 | E=1360 | F=380 | G=980 | H=1530 | I=410 | J=1120 | K=2950 | L=890 | M=2070 | N=3340 | O=1260 | P=2080 | Q=2610 | R=1100 | S=1510 | T=1720 | U=750 | V=960 | W=1010 | X=420 | Y=590 | Z=760 | AA=210 | AB=550 | AC=1270 | AD=270 | AE=990
+r11: A=Asia | B=2970 | C=1090 | D=1870 | E=2660 | F=800 | G=1860 | H=3320 | I=790 | J=2530 | K=4920 | L=960 | M=3960 | N=4550 | O=1180 | P=3370 | Q=6310 | R=1130 | S=5180 | T=5680 | U=810 | V=4870 | W=2470 | X=430 | Y=2040 | Z=2780 | AA=330 | AB=2440 | AC=3940 | AD=410 | AE=3530
+r12: A=Europe | B=1750 | C=890 | D=870 | E=1470 | F=720 | G=750 | H=1500 | I=680 | J=820 | K=2020 | L=800 | M=1220 | N=2490 | O=840 | P=1650 | Q=2500 | R=830 | S=1670 | T=1870 | U=560 | V=1320 | W=1060 | X=410 | Y=650 | Z=1010 | AA=290 | AB=720 | AC=1540 | AD=370 | AE=1180
+r13: A=North America | B=393170 | C=166980 | D=226190 | E=312730 | F=133340 | G=179390 | H=318070 | I=131370 | J=186700 | K=268840 | L=117020 | M=151820 | N=307260 | O=131560 | P=175710 | Q=324230 | R=136350 | S=187880 | T=215600 | U=93430 | V=122170 | W=71510 | X=36950 | Y=34560 | Z=86260 | AA=37670 | AB=48580 | AC=149500 | AD=56320 | AE=93170
+r14: A=Oceania | B=230 | C=180 | D=40 | E=190 | F=150 | G=40 | H=240 | I=160 | J=80 | K=280 | L=190 | M=90 | N=320 | O=220 | P=100 | Q=290 | R=190 | S=100 | T=170 | U=70 | V=100 | W=40 | X=20 | Y=20 | Z=70 | AA=20 | AB=50 | AC=240 | AD=150 | AE=80
+r15: A=South America | B=5290 | C=2420 | D=2870 | E=5240 | F=2080 | G=3160 | H=6860 | I=2060 | J=4800 | K=7630 | L=2110 | M=5520 | N=9270 | O=2410 | P=6860 | Q=11350 | R=2840 | S=8500 | T=9430 | U=2710 | V=6720 | W=9350 | X=1140 | Y=8210 | Z=12950 | AA=1180 | AB=11770 | AC=26860 | AD=2060 | AE=24800
+r16: A=Unknown | B=20 | C=10 | D=10 | E=40 | F=10 | G=20 | H=40 | I=10 | J=30 | K=40 | L=0 | M=30 | N=60 | O=20 | P=40 | Q=40 | R=10 | S=30 | T=30 | U=10 | V=30 | W=20 | X=0 | Y=10 | Z=20 | AA=10 | AB=10 | AC=20 | AD=10 | AE=10
+r17: A=COUNTRY
+r18: A=Total | B=404700 | C=172100 | D=232600 | E=323680 | F=137480 | G=186200 | H=331550 | I=135480 | J=196070 | K=286670 | L=121950 | M=164720 | N=327280 | O=137480 | P=189800 | Q=347320 | R=142440 | S=204880 | T=234510 | U=98330 | V=136170 | W=85450 | X=39370 | Y=46080 | Z=103840 | AA=39720 | AB=64120 | AC=183360 | AD=59590 | AE=123770
+r19: A=Afghanistan | B=20 | C=10 | D=10 | E=10 | F=10 | G=0 | H=10 | I=0 | J=10 | K=50 | L=20 | M=30 | N=30 | O=10 | P=20 | Q=30 | R=20 | S=10 | T=30 | U=10 | V=20 | W=10 | X=10 | Y=10 | Z=10 | AA=0 | AB=10 | AC=40 | AD=0 | AE=40
+r20: A=Albania | B=50 | C=20 | D=30 | E=40 | F=20 | G=20 | H=40 | I=10 | J=30 | K=60 | L=30 | M=30 | N=100 | O=30 | P=70 | Q=80 | R=30 | S=60 | T=60 | U=10 | V=40 | W=20 | X=0 | Y=20 | Z=20 | AA=10 | AB=10 | AC=20 | AD=10 | AE=20
+r21: A=Algeria | B=10 | C=0 | D=0 | E=20 | F=0 | G=10 | H=20 | I=0 | J=10 | K=40 | L=20 | M=20 | N=30 | O=10 | P=20 | Q=30 | R=10 | S=20 | T=10 | U=0 | V=10 | W=10 | X=10 | Y=0 | Z=10 | AA=10 | AB=10 | AC=10 | AD=0 | AE=10
+r22: A=Angola | B=20 | C=0 | D=10 | E=10 | F=0 | G=10 | H=10 | I=0 | J=10 | K=10 | L=0 | M=10 | N=40 | O=0 | P=30 | Q=40 | R=0 | S=40 | T=40 | U=0 | V=40 | W=10 | X=0 | Y=10 | Z=20 | AA=0 | AB=20 | AC=70 | AD=0 | AE=70
+r23: A=Antigua and Barbuda | B=10 | C=10 | D=0 | E=20 | F=10 | G=10 | H=10 | I=10 | J=0 | K=20 | L=20 | M=0 | N=20 | O=20 | P=0 | Q=10 | R=10 | S=0 | T=10 | U=0 | V=10 | W=10 | X=0 | Y=10 | Z=10 | AA=0 | AB=10 | AC=10 | AD=0 | AE=0
+r24: A=Argentina | B=130 | C=60 | D=60 | E=140 | F=60 | G=80 | H=160 | I=50 | J=100 | K=180 | L=50 | M=130 | N=230 | O=70 | P=160 | Q=330 | R=70 | S=260 | T=300 | U=40 | V=260 | W=480 | X=20 | Y=460 | Z=460 | AA=30 | AB=440 | AC=420 | AD=30 | AE=400
+r25: A=Armenia | B=30 | C=30 | D=0 | E=20 | F=20 | G=0 | H=20 | I=10 | J=10 | K=30 | L=10 | M=20 | N=30 | O=20 | P=10 | Q=60 | R=30 | S=30 | T=40 | U=10 | V=30 | W=70 | X=10 | Y=50 | Z=40 | AA=10 | AB=30 | AC=50 | AD=10 | AE=40
+r26: A=Australia | B=40 | C=20 | D=30 | E=30 | F=20 | G=20 | H=40 | I=10 | J=30 | K=30 | L=10 | M=20 | N=50 | O=10 | P=40 | Q=40 | R=10 | S=30 | T=50 | U=10 | V=40 | W=20 | X=10 | Y=10 | Z=20 | AA=0 | AB=10 | AC=40 | AD=10 | AE=30
+r27: A=Azerbaijan | B=10 | C=0 | D=10 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10 | L=0 | M=10 | N=20 | O=10 | P=10 | Q=10 | R=0 | S=10 | T=10 | U=0 | V=10 | W=0 | X=0 | Y=0 | Z=10 | AA=0 | AB=10 | AC=10 | AD=0 | AE=10
+r28: A=Bahamas | B=100 | C=90 | D=20 | E=70 | F=70 | G=10 | H=100 | I=90 | J=10 | K=90 | L=70 | M=10 | N=90 | O=70 | P=20 | Q=100 | R=80 | S=30 | T=70 | U=50 | V=20 | W=100 | X=60 | Y=40 | Z=60 | AA=30 | AB=20 | AC=90 | AD=60 | AE=30
+r29: A=Bangladesh | B=80 | C=30 | D=50 | E=70 | F=10 | G=60 | H=140 | I=10 | J=130 | K=210 | L=30 | M=190 | N=150 | O=50 | P=100 | Q=160 | R=30 | S=120 | T=310 | U=30 | V=270 | W=30 | X=10 | Y=20 | Z=80 | AA=10 | AB=70 | AC=80 | AD=10 | AE=70
+r30: A=Barbados | B=20 | C=10 | D=0 | E=10 | F=10 | G=0 | H=10 | I=10 | J=0 | K=20 | L=20 | M=0 | N=20 | O=10 | P=0 | Q=30 | R=30 | S=10 | T=10 | U=10 | V=0 | W=10 | X=10 | Y=0 | Z=10 | AA=10 | AB=10 | AC=10 | AD=10 | AE=10
+r31: A=Belarus | B=20 | C=10 | D=10 | E=10 | F=0 | G=10 | H=10 | I=0 | J=10 | K=20 | L=10 | M=10 | N=20 | O=10 | P=10 | Q=30 | R=10 | S=20 | T=10 | U=10 | V=10 | W=10 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=10 | AD=0 | AE=10
+r32: A=Belgium | B=10 | C=0 | D=10 | E=10 | F=0 | G=0 | H=10 | I=10 | J=0 | K=10 | L=0 | M=10 | N=20 | O=10 | P=20 | Q=10 | R=0 | S=10 | T=10 | U=10 | V=10 | W=10 | X=0 | Y=0 | Z=10 | AA=0 | AB=10 | AC=10 | AD=0 | AE=10
+r33: A=Belize | B=130 | C=80 | D=50 | E=130 | F=80 | G=50 | H=150 | I=90 | J=60 | K=120 | L=60 | M=70 | N=130 | O=70 | P=70 | Q=110 | R=50 | S=60 | T=100 | U=40 | V=60 | W=80 | X=30 | Y=50 | Z=150 | AA=30 | AB=120 | AC=240 | AD=50 | AE=190
+r34: A=Benin | B=10 | C=0 | D=10 | E=10 | F=0 | G=10 | H=0 | I=0 | J=0 | K=10 | L=10 | M=0 | N=10 | O=0 | P=10 | Q=10 | R=0 | S=10 | T=10 | U=0 | V=10 | W=10 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=10 | AD=0 | AE=10
+r35: A=Bolivia | B=90 | C=50 | D=40 | E=70 | F=40 | G=30 | H=90 | I=30 | J=60 | K=130 | L=40 | M=80 | N=120 | O=30 | P=90 | Q=110 | R=30 | S=80 | T=80 | U=30 | V=50 | W=110 | X=30 | Y=80 | Z=110 | AA=10 | AB=100 | AC=210 | AD=30 | AE=190
+r36: A=Bosnia and Herzegovina | B=50 | C=50 | D=10 | E=60 | F=40 | G=10 | H=50 | I=40 | J=10 | K=40 | L=40 | M=0 | N=40 | O=30 | P=10 | Q=40 | R=20 | S=10 | T=30 | U=20 | V=10 | W=30 | X=20 | Y=0 | Z=20 | AA=10 | AB=10 | AC=10 | AD=10 | AE=0
+r37: A=Brazil | B=1000 | C=280 | D=720 | E=1020 | F=290 | G=740 | H=1500 | I=330 | J=1180 | K=1730 | L=410 | M=1320 | N=2130 | O=550 | P=1580 | Q=2410 | R=640 | S=1770 | T=2280 | U=760 | V=1530 | W=1990 | X=130 | Y=1860 | Z=2480 | AA=150 | AB=2330 | AC=2270 | AD=180 | AE=2090
+r38: A=Bulgaria | B=40 | C=20 | D=20 | E=40 | F=20 | G=20 | H=30 | I=10 | J=20 | K=30 | L=10 | M=10 | N=40 | O=10 | P=30 | Q=30 | R=10 | S=20 | T=30 | U=10 | V=20 | W=10 | X=0 | Y=10 | Z=10 | AA=10 | AB=10 | AC=10 | AD=0 | AE=0
+r39: A=Burkina Faso | B=10 | C=0 | D=10 | E=30 | F=0 | G=20 | H=20 | I=0 | J=20 | K=40 | L=0 | M=40 | N=40 | O=10 | P=30 | Q=20 | R=10 | S=20 | T=10 | U=0 | V=0 | W=10 | X=0 | Y=0 | Z=20 | AA=0 | AB=10 | AC=10 | AD=0 | AE=10
+r40: A=Burma | B=0 | C=0 | D=0 | E=10 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10 | L=10 | M=10 | N=40 | O=40 | P=0 | Q=30 | R=30 | S=0 | T=40 | U=20 | V=20 | W=10 | X=10 | Y=0 | Z=0 | AA=0 | AB=0 | AC=10 | AD=0 | AE=10
+r41: A=Burundi | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10 | L=0 | M=0 | N=10 | O=10 | P=10 | Q=10 | R=0 | S=0 | T=10 | U=10 | V=0 | W=10 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0
+r42: A=Cabo Verde | B=10 | C=10 | D=10 | E=10 | F=0 | G=0 | H=20 | I=10 | J=10 | K=40 | L=30 | M=10 | N=70 | O=60 | P=10 | Q=50 | R=40 | S=10 | T=10 | U=10 | V=0 | W=30 | X=30 | Y=0 | Z=10 | AA=0 | AB=0 | AC=10 | AD=10 | AE=10
+r43: A=Cambodia | B=70 | C=70 | D=10 | E=20 | F=20 | G=0 | H=70 | I=70 | J=0 | K=30 | L=30 | M=0 | N=110 | O=100 | P=10 | Q=80 | R=70 | S=10 | T=30 | U=30 | V=0 | W=0 | X=0 | Y=0 | Z=10 | AA=0 | AB=0 | AC=10 | AD=0 | AE=0
+r44: A=Cameroon | B=30 | C=20 | D=20 | E=30 | F=10 | G=20 | H=40 | I=10 | J=20 | K=70 | L=10 | M=60 | N=70 | O=20 | P=60 | Q=80 | R=20 | S=60 | T=60 | U=10 | V=50 | W=80 | X=10 | Y=80 | Z=30 | AA=10 | AB=30 | AC=30 | AD=10 | AE=20
+r45: A=Canada | B=730 | C=300 | D=420 | E=640 | F=260 | G=380 | H=710 | I=260 | J=450 | K=690 | L=200 | M=480 | N=640 | O=210 | P=430 | Q=860 | R=160 | S=700 | T=660 | U=160 | V=500 | W=450 | X=90 | Y=360 | Z=560 | AA=80 | AB=480 | AC=650 | AD=90 | AE=560
+r46: A=Chad | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=10 | I=0 | J=10 | K=10 | L=0 | M=10 | N=10 | O=10 | P=10 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0
+r47: A=Chile | B=80 | C=50 | D=40 | E=90 | F=40 | G=50 | H=120 | I=50 | J=70 | K=150 | L=70 | M=80 | N=170 | O=70 | P=100 | Q=220 | R=100 | S=110 | T=270 | U=90 | V=180 | W=170 | X=50 | Y=110 | Z=150 | AA=50 | AB=100 | AC=300 | AD=100 | AE=200
+r48: A=China, People's Republic | B=750 | C=150 | D=600 | E=730 | F=130 | G=600 | H=810 | I=110 | J=700 | K=1870 | L=120 | M=1750 | N=1040 | O=150 | P=890 | Q=1360 | R=100 | S=1260 | T=630 | U=40 | V=600 | W=190 | X=30 | Y=170 | Z=260 | AA=50 | AB=210 | AC=650 | AD=50 | AE=600
+r49: A=Colombia | B=1350 | C=850 | D=500 | E=1580 | F=780 | G=800 | H=2090 | I=760 | J=1320 | K=2060 | L=640 | M=1420 | N=2640 | O=640 | P=1990 | Q=2950 | R=610 | S=2340 | T=1880 | U=470 | V=1400 | W=3050 | X=360 | Y=2690 | Z=5840 | AA=460 | AB=5380 | AC=11310 | AD=780 | AE=10520
+r50: A=Congo, Democratic Republic | B=10 | C=0 | D=10 | E=10 | F=0 | G=10 | H=20 | I=10 | J=20 | K=40 | L=10 | M=30 | N=80 | O=20 | P=60 | Q=90 | R=40 | S=50 | T=100 | U=10 | V=80 | W=60 | X=20 | Y=40 | Z=40 | AA=10 | AB=30 | AC=40 | AD=10 | AE=30
+r51: A=Congo, Republic | B=10 | C=10 | D=0 | E=10 | F=0 | G=10 | H=0 | I=0 | J=0 | K=10 | L=0 | M=10 | N=20 | O=10 | P=10 | Q=20 | R=0 | S=10 | T=10 | U=0 | V=10 | W=10 | X=0 | Y=10 | Z=10 | AA=0 | AB=10 | AC=20 | AD=0 | AE=20
+r52: A=Costa Rica | B=280 | C=130 | D=160 | E=220 | F=90 | G=140 | H=250 | I=70 | J=180 | K=260 | L=70 | M=180 | N=320 | O=70 | P=250 | Q=360 | R=90 | S=260 | T=250 | U=40 | V=210 | W=300 | X=40 | Y=270 | Z=420 | AA=30 | AB=390 | AC=380 | AD=50 | AE=330
+r53: A=Cote d'Ivoire | B=10 | C=0 | D=10 | E=10 | F=0 | G=10 | H=20 | I=10 | J=10 | K=20 | L=10 | M=10 | N=80 | O=50 | P=30 | Q=40 | R=30 | S=10 | T=40 | U=20 | V=20 | W=10 | X=10 | Y=10 | Z=10 | AA=10 | AB=10 | AC=20 | AD=10 | AE=10
+r54: A=Croatia | B=10 | C=0 | D=0 | E=10 | F=10 | G=0 | H=10 | I=10 | J=0 | K=10 | L=0 | M=10 | N=20 | O=10 | P=10 | Q=20 | R=10 | S=10 | T=10 | U=0 | V=10 | W=10 | X=0 | Y=10 | Z=10 | AA=0 | AB=10 | AC=10 | AD=0 | AE=10
+r55: A=Cuba | B=40 | C=20 | D=20 | E=50 | F=20 | G=30 | H=50 | I=30 | J=20 | K=200 | L=80 | M=120 | N=500 | O=160 | P=330 | Q=1170 | R=140 | S=1030 | T=1530 | U=230 | V=1310 | W=100 | X=20 | Y=80 | Z=60 | AA=20 | AB=40 | AC=380 | AD=70 | AE=320
+r56: A=Czechia | B=40 | C=10 | D=30 | E=30 | F=20 | G=10 | H=20 | I=10 | J=10 | K=30 | L=10 | M=20 | N=50 | O=10 | P=40 | Q=50 | R=10 | S=50 | T=20 | U=10 | V=20 | W=10 | X=10 | Y=10 | Z=10 | AA=0 | AB=0 | AC=10 | AD=0 | AE=10
+r57: A=Dominica | B=10 | C=10 | D=0 | E=10 | F=10 | G=0 | H=10 | I=10 | J=0 | K=10 | L=10 | M=0 | N=20 | O=10 | P=10 | Q=20 | R=10 | S=10 | T=10 | U=10 | V=0 | W=10 | X=10 | Y=10 | Z=10 | AA=0 | AB=10 | AC=10 | AD=0 | AE=10
+r58: A=Dominican Republic | B=2080 | C=1640 | D=440 | E=1890 | F=1520 | G=360 | H=1990 | I=1490 | J=500 | K=2030 | L=1520 | M=520 | N=1870 | O=1290 | P=580 | Q=2220 | R=1340 | S=880 | T=1910 | U=1200 | V=710 | W=1730 | X=850 | Y=880 | Z=1710 | AA=790 | AB=920 | AC=4170 | AD=1060 | AE=3110
+r59: A=Ecuador | B=1560 | C=570 | D=990 | E=1440 | F=490 | G=950 | H=1430 | I=470 | J=960 | K=1400 | L=510 | M=890 | N=1440 | O=570 | P=870 | Q=2500 | R=960 | S=1540 | T=3090 | U=1110 | V=1970 | W=1870 | X=290 | Y=1580 | Z=1860 | AA=320 | AB=1540 | AC=5830 | AD=490 | AE=5340
+r60: A=Egypt | B=70 | C=20 | D=50 | E=60 | F=20 | G=40 | H=50 | I=20 | J=40 | K=70 | L=20 | M=40 | N=90 | O=30 | P=70 | Q=80 | R=20 | S=70 | T=100 | U=10 | V=90 | W=60 | X=10 | Y=60 | Z=40 | AA=0 | AB=40 | AC=60 | AD=10 | AE=50
+r61: A=El Salvador | B=26840 | C=8990 | D=17860 | E=21680 | F=7170 | G=14510 | H=20270 | I=6720 | J=13550 | K=18460 | L=6490 | M=11960 | N=14890 | O=6880 | P=8010 | Q=18190 | R=8650 | S=9540 | T=11940 | U=4920 | V=7020 | W=2840 | X=1870 | Y=980 | Z=7330 | AA=1830 | AB=5500 | AC=8320 | AD=2640 | AE=5680
+r62: A=Equatorial Guinea | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=10 | I=0 | J=0 | K=0 | L=0 | M=0 | N=10 | O=0 | P=10 | Q=10 | R=0 | S=0 | T=10 | U=0 | V=10 | W=0 | X=0 | Y=0 | Z=10 | AA=0 | AB=10 | AC=20 | AD=0 | AE=10
+r63: A=Eritrea | B=0 | C=0 | D=0 | E=10 | F=0 | G=10 | H=10 | I=0 | J=10 | K=40 | L=0 | M=40 | N=60 | O=0 | P=60 | Q=50 | R=0 | S=50 | T=40 | U=10 | V=30 | W=10 | X=0 | Y=10 | Z=20 | AA=0 | AB=20 | AC=20 | AD=0 | AE=20
+r64: A=Estonia | B=10 | C=10 | D=0 | E=10 | F=0 | G=0 | H=10 | I=10 | J=0 | K=10 | L=0 | M=10 | N=10 | O=0 | P=10 | Q=10 | R=0 | S=10 | T=0 | U=0 | V=0 | W=10 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0
+r65: A=Ethiopia | B=30 | C=20 | D=10 | E=40 | F=10 | G=20 | H=40 | I=20 | J=30 | K=50 | L=10 | M=40 | N=40 | O=10 | P=30 | Q=40 | R=10 | S=30 | T=50 | U=20 | V=30 | W=40 | X=20 | Y=20 | Z=10 | AA=0 | AB=10 | AC=10 | AD=10 | AE=10
+r66: A=Fiji | B=20 | C=10 | D=10 | E=20 | F=10 | G=10 | H=40 | I=10 | J=30 | K=40 | L=10 | M=30 | N=40 | O=20 | P=30 | Q=30 | R=10 | S=20 | T=30 | U=10 | V=30 | W=0 | X=0 | Y=0 | Z=30 | AA=0 | AB=30 | AC=30 | AD=10 | AE=30
+r67: A=France | B=70 | C=30 | D=40 | E=40 | F=20 | G=20 | H=50 | I=20 | J=30 | K=70 | L=20 | M=50 | N=90 | O=40 | P=50 | Q=80 | R=30 | S=50 | T=80 | U=20 | V=60 | W=20 | X=0 | Y=20 | Z=40 | AA=10 | AB=30 | AC=40 | AD=10 | AE=30
+r68: A=Gabon | B=10 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=10 | O=0 | P=10 | Q=10 | R=0 | S=10 | T=10 | U=0 | V=10 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0
+r69: A=Gambia | B=10 | C=0 | D=0 | E=10 | F=10 | G=0 | H=0 | I=0 | J=0 | K=60 | L=20 | M=30 | N=110 | O=70 | P=40 | Q=130 | R=70 | S=60 | T=40 | U=30 | V=20 | W=20 | X=10 | Y=0 | Z=10 | AA=10 | AB=0 | AC=20 | AD=0 | AE=10
+r70: A=Georgia | B=20 | C=10 | D=10 | E=20 | F=10 | G=10 | H=20 | I=10 | J=20 | K=30 | L=10 | M=20 | N=30 | O=10 | P=10 | Q=50 | R=10 | S=30 | T=50 | U=10 | V=40 | W=20 | X=10 | Y=10 | Z=20 | AA=0 | AB=20 | AC=40 | AD=10 | AE=30
+r71: A=Germany | B=80 | C=50 | D=30 | E=50 | F=40 | G=20 | H=70 | I=50 | J=20 | K=70 | L=40 | M=30 | N=80 | O=30 | P=50 | Q=70 | R=30 | S=40 | T=60 | U=30 | V=30 | W=30 | X=10 | Y=20 | Z=50 | AA=20 | AB=30 | AC=40 | AD=10 | AE=30
+r72: A=Ghana | B=110 | C=50 | D=70 | E=80 | F=30 | G=40 | H=110 | I=30 | J=70 | K=320 | L=60 | M=250 | N=280 | O=80 | P=210 | Q=290 | R=90 | S=200 | T=160 | U=60 | V=100 | W=90 | X=30 | Y=60 | Z=90 | AA=10 | AB=80 | AC=110 | AD=20 | AE=90
+r73: A=Greece | B=30 | C=10 | D=20 | E=10 | F=0 | G=10 | H=20 | I=10 | J=10 | K=20 | L=10 | M=10 | N=20 | O=10 | P=10 | Q=30 | R=10 | S=20 | T=10 | U=10 | V=10 | W=10 | X=0 | Y=10 | Z=20 | AA=0 | AB=10 | AC=30 | AD=0 | AE=30
+r74: A=Grenada | B=10 | C=10 | D=0 | E=10 | F=10 | G=10 | H=20 | I=10 | J=10 | K=20 | L=20 | M=0 | N=10 | O=10 | P=0 | Q=20 | R=10 | S=0 | T=10 | U=10 | V=0 | W=0 | X=0 | Y=0 | Z=10 | AA=0 | AB=10 | AC=10 | AD=10 | AE=0
+r75: A=Guatemala | B=54340 | C=13710 | D=40630 | E=33330 | F=10510 | G=22820 | H=33890 | I=10590 | J=23300 | K=33070 | L=11130 | M=21940 | N=49160 | O=19190 | P=29970 | Q=53210 | R=22450 | S=30760 | T=28220 | U=9980 | V=18240 | W=7740 | X=3910 | Y=3830 | Z=6830 | AA=3010 | AB=3810 | AC=20200 | AD=5230 | AE=14970
+r76: A=Guinea | B=10 | C=10 | D=10 | E=10 | F=0 | G=10 | H=20 | I=10 | J=10 | K=90 | L=30 | M=60 | N=220 | O=80 | P=140 | Q=100 | R=50 | S=50 | T=40 | U=20 | V=20 | W=30 | X=20 | Y=10 | Z=20 | AA=10 | AB=10 | AC=30 | AD=10 | AE=20
+r77: A=Guyana | B=140 | C=120 | D=20 | E=110 | F=90 | G=20 | H=120 | I=90 | J=30 | K=190 | L=100 | M=90 | N=240 | O=90 | P=150 | Q=350 | R=70 | S=280 | T=180 | U=50 | V=130 | W=170 | X=50 | Y=120 | Z=120 | AA=40 | AB=80 | AC=100 | AD=30 | AE=70
+r78: A=Haiti | B=400 | C=350 | D=50 | E=470 | F=270 | G=200 | H=380 | I=260 | J=120 | K=5770 | L=340 | M=5420 | N=990 | O=370 | P=610 | Q=730 | R=370 | S=350 | T=910 | U=340 | V=570 | W=400 | X=150 | Y=250 | Z=1540 | AA=110 | AB=1440 | AC=740 | AD=150 | AE=590
+r79: A=Honduras | B=40770 | C=14010 | D=26760 | E=20290 | F=8550 | G=11730 | H=22020 | I=8580 | J=13430 | K=22180 | L=9290 | M=12890 | N=28460 | O=12240 | P=16220 | Q=40760 | R=17550 | S=23210 | T=20290 | U=9230 | V=11060 | W=5110 | X=2760 | Y=2350 | Z=6550 | AA=3290 | AB=3260 | AC=22210 | AD=6050 | AE=16160
+r80: A=Hungary | B=60 | C=20 | D=40 | E=30 | F=10 | G=20 | H=30 | I=20 | J=10 | K=120 | L=10 | M=100 | N=80 | O=20 | P=60 | Q=70 | R=20 | S=40 | T=50 | U=10 | V=40 | W=20 | X=10 | Y=10 | Z=20 | AA=0 | AB=10 | AC=30 | AD=10 | AE=20
+r81: A=India | B=440 | C=110 | D=330 | E=530 | F=130 | G=390 | H=710 | I=100 | J=610 | K=700 | L=160 | M=540 | N=840 | O=140 | P=710 | Q=1820 | R=180 | S=1640 | T=2540 | U=210 | V=2330 | W=720 | X=80 | Y=640 | Z=730 | AA=60 | AB=670 | AC=840 | AD=80 | AE=760
+r82: A=Indonesia | B=60 | C=10 | D=50 | E=50 | F=10 | G=40 | H=40 | I=10 | J=30 | K=80 | L=20 | M=60 | N=120 | O=10 | P=100 | Q=90 | R=10 | S=80 | T=80 | U=10 | V=70 | W=50 | X=0 | Y=50 | Z=70 | AA=0 | AB=70 | AC=80 | AD=0 | AE=70
+r83: A=Iran | B=20 | C=10 | D=10 | E=20 | F=10 | G=10 | H=20 | I=10 | J=10 | K=20 | L=10 | M=10 | N=20 | O=10 | P=10 | Q=30 | R=10 | S=20 | T=20 | U=10 | V=10 | W=10 | X=10 | Y=10 | Z=20 | AA=0 | AB=20 | AC=40 | AD=0 | AE=40
+r84: A=Iraq | B=30 | C=20 | D=10 | E=30 | F=10 | G=20 | H=50 | I=10 | J=40 | K=60 | L=20 | M=40 | N=50 | O=30 | P=10 | Q=80 | R=60 | S=20 | T=40 | U=20 | V=20 | W=30 | X=20 | Y=10 | Z=20 | AA=10 | AB=10 | AC=20 | AD=10 | AE=10
+r85: A=Ireland | B=30 | C=20 | D=20 | E=20 | F=10 | G=10 | H=30 | I=20 | J=10 | K=30 | L=20 | M=20 | N=40 | O=20 | P=20 | Q=30 | R=10 | S=20 | T=20 | U=10 | V=10 | W=10 | X=10 | Y=10 | Z=10 | AA=0 | AB=10 | AC=40 | AD=10 | AE=30
+r86: A=Israel | B=110 | C=30 | D=80 | E=100 | F=20 | G=80 | H=80 | I=20 | J=70 | K=120 | L=40 | M=80 | N=140 | O=20 | P=120 | Q=160 | R=30 | S=130 | T=130 | U=20 | V=100 | W=120 | X=10 | Y=110 | Z=80 | AA=10 | AB=70 | AC=100 | AD=10 | AE=90
+r87: A=Italy | B=90 | C=40 | D=50 | E=70 | F=40 | G=30 | H=50 | I=20 | J=30 | K=110 | L=40 | M=70 | N=130 | O=40 | P=90 | Q=120 | R=40 | S=80 | T=120 | U=20 | V=100 | W=50 | X=20 | Y=30 | Z=50 | AA=10 | AB=40 | AC=90 | AD=20 | AE=60
+r88: A=Jamaica | B=1040 | C=830 | D=210 | E=860 | F=630 | G=230 | H=1080 | I=620 | J=460 | K=1110 | L=680 | M=430 | N=1100 | O=630 | P=460 | Q=1320 | R=570 | S=750 | T=1230 | U=400 | V=840 | W=1310 | X=320 | Y=990 | Z=970 | AA=260 | AB=720 | AC=810 | AD=300 | AE=510
+r89: A=Japan | B=40 | C=10 | D=30 | E=30 | F=10 | G=20 | H=30 | I=10 | J=20 | K=30 | L=10 | M=20 | N=40 | O=10 | P=30 | Q=30 | R=10 | S=20 | T=30 | U=10 | V=20 | W=10 | X=0 | Y=10 | Z=20 | AA=0 | AB=20 | AC=30 | AD=0 | AE=20
+r90: A=Jordan | B=70 | C=30 | D=40 | E=100 | F=30 | G=70 | H=130 | I=40 | J=90 | K=140 | L=40 | M=100 | N=130 | O=40 | P=90 | Q=140 | R=30 | S=110 | T=90 | U=20 | V=70 | W=90 | X=30 | Y=60 | Z=60 | AA=20 | AB=40 | AC=50 | AD=20 | AE=40
+r91: A=Kazakhstan | B=20 | C=10 | D=10 | E=10 | F=0 | G=10 | H=20 | I=10 | J=20 | K=30 | L=10 | M=20 | N=40 | O=10 | P=30 | Q=60 | R=10 | S=60 | T=50 | U=0 | V=50 | W=30 | X=0 | Y=30 | Z=30 | AA=0 | AB=30 | AC=30 | AD=0 | AE=30
+r92: A=Kenya | B=90 | C=60 | D=30 | E=80 | F=60 | G=30 | H=70 | I=30 | J=40 | K=110 | L=50 | M=60 | N=160 | O=70 | P=80 | Q=160 | R=70 | S=90 | T=120 | U=50 | V=80 | W=110 | X=20 | Y=90 | Z=100 | AA=10 | AB=90 | AC=50 | AD=10 | AE=40
+r93: A=Korea, South | B=230 | C=130 | D=100 | E=150 | F=70 | G=80 | H=150 | I=90 | J=60 | K=170 | L=80 | M=90 | N=160 | O=70 | P=90 | Q=180 | R=80 | S=100 | T=160 | U=40 | V=110 | W=80 | X=30 | Y=50 | Z=50 | AA=20 | AB=30 | AC=70 | AD=30 | AE=50
+r94: A=Kosovo | B=10 | C=10 | D=0 | E=10 | F=10 | G=0 | H=10 | I=10 | J=10 | K=10 | L=0 | M=10 | N=10 | O=10 | P=10 | Q=20 | R=10 | S=10 | T=20 | U=10 | V=10 | W=10 | X=10 | Y=10 | Z=10 | AA=10 | AB=0 | AC=10 | AD=0 | AE=0
+r95: A=Kuwait | B=0 | C=0 | D=0 | E=10 | F=0 | G=10 | H=20 | I=0 | J=20 | K=20 | L=0 | M=20 | N=20 | O=0 | P=20 | Q=20 | R=0 | S=20 | T=20 | U=0 | V=10 | W=10 | X=0 | Y=10 | Z=10 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0
+r96: A=Kyrgyzstan | B=20 | C=0 | D=20 | E=10 | F=0 | G=10 | H=10 | I=0 | J=10 | K=10 | L=0 | M=10 | N=10 | O=0 | P=10 | Q=20 | R=0 | S=20 | T=10 | U=0 | V=10 | W=20 | X=0 | Y=10 | Z=10 | AA=0 | AB=10 | AC=20 | AD=0 | AE=20
+r97: A=Laos | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10 | L=0 | M=10 | N=10 | O=0 | P=10 | Q=10 | R=0 | S=0 | T=10 | U=10 | V=0 | W=0 | X=0 | Y=0 | Z=10 | AA=10 | AB=0 | AC=0 | AD=0 | AE=0
+r98: A=Latvia | B=30 | C=20 | D=10 | E=30 | F=20 | G=10 | H=10 | I=10 | J=0 | K=20 | L=10 | M=10 | N=20 | O=10 | P=10 | Q=20 | R=10 | S=10 | T=20 | U=10 | V=10 | W=10 | X=10 | Y=0 | Z=10 | AA=10 | AB=0 | AC=10 | AD=0 | AE=10
+r99: A=Lebanon | B=60 | C=30 | D=30 | E=40 | F=20 | G=30 | H=40 | I=20 | J=20 | K=40 | L=10 | M=30 | N=60 | O=20 | P=40 | Q=50 | R=20 | S=30 | T=50 | U=10 | V=40 | W=40 | X=10 | Y=30 | Z=30 | AA=0 | AB=30 | AC=30 | AD=10 | AE=20
+r100: A=Liberia | B=20 | C=10 | D=10 | E=10 | F=0 | G=10 | H=30 | I=20 | J=10 | K=110 | L=100 | M=10 | N=120 | O=100 | P=20 | Q=120 | R=100 | S=20 | T=120 | U=110 | V=10 | W=40 | X=40 | Y=0 | Z=40 | AA=40 | AB=0 | AC=40 | AD=30 | AE=0
+r101: A=Lithuania | B=30 | C=20 | D=10 | E=20 | F=10 | G=10 | H=20 | I=10 | J=10 | K=30 | L=20 | M=10 | N=50 | O=20 | P=30 | Q=40 | R=20 | S=20 | T=20 | U=10 | V=10 | W=10 | X=0 | Y=0 | Z=10 | AA=0 | AB=10 | AC=10 | AD=10 | AE=10
+r102: A=Malaysia | B=20 | C=10 | D=10 | E=20 | F=10 | G=10 | H=20 | I=10 | J=10 | K=20 | L=10 | M=10 | N=20 | O=0 | P=10 | Q=20 | R=10 | S=20 | T=20 | U=0 | V=20 | W=10 | X=0 | Y=0 | Z=10 | AA=0 | AB=10 | AC=20 | AD=0 | AE=20
+r103: A=Mali | B=20 | C=10 | D=10 | E=10 | F=0 | G=10 | H=10 | I=10 | J=0 | K=40 | L=10 | M=30 | N=60 | O=30 | P=30 | Q=60 | R=30 | S=30 | T=20 | U=10 | V=10 | W=10 | X=0 | Y=10 | Z=10 | AA=0 | AB=10 | AC=10 | AD=0 | AE=0
+r104: A=Marshall Islands | B=30 | C=30 | D=0 | E=20 | F=20 | G=0 | H=40 | I=30 | J=0 | K=20 | L=20 | M=0 | N=40 | O=40 | P=0 | Q=30 | R=30 | S=0 | T=20 | U=20 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=30 | AD=30 | AE=0
+r105: A=Mauritania | B=10 | C=0 | D=10 | E=10 | F=0 | G=0 | H=10 | I=0 | J=10 | K=10 | L=0 | M=0 | N=100 | O=40 | P=60 | Q=40 | R=10 | S=30 | T=30 | U=10 | V=20 | W=10 | X=0 | Y=10 | Z=0 | AA=0 | AB=0 | AC=60 | AD=0 | AE=50
+r106: A=Mexico | B=264750 | C=125920 | D=138830 | E=231830 | F=103480 | G=128350 | H=235980 | I=101940 | J=134040 | K=183590 | L=86430 | M=97160 | N=207790 | O=89730 | P=118060 | Q=202550 | R=83780 | S=118770 | T=146810 | U=66220 | V=80590 | W=50000 | X=26500 | Y=23500 | Z=57150 | AA=27820 | AB=29330 | AC=88650 | AD=40010 | AE=48640
+r107: A=Micronesia, Federated States | B=60 | C=60 | D=0 | E=70 | F=60 | G=0 | H=60 | I=60 | J=0 | K=110 | L=110 | M=0 | N=100 | O=100 | P=0 | Q=90 | R=90 | S=0 | T=20 | U=20 | V=0 | W=0 | X=0 | Y=0 | Z=10 | AA=10 | AB=0 | AC=90 | AD=90 | AE=0
+r108: A=Moldova | B=40 | C=10 | D=20 | E=20 | F=10 | G=10 | H=20 | I=10 | J=10 | K=40 | L=20 | M=20 | N=40 | O=20 | P=20 | Q=40 | R=10 | S=30 | T=30 | U=10 | V=20 | W=10 | X=10 | Y=10 | Z=10 | AA=0 | AB=10 | AC=20 | AD=10 | AE=10
+r109: A=Mongolia | B=20 | C=10 | D=10 | E=20 | F=10 | G=20 | H=30 | I=0 | J=20 | K=50 | L=10 | M=30 | N=40 | O=10 | P=30 | Q=60 | R=10 | S=50 | T=40 | U=10 | V=30 | W=20 | X=0 | Y=20 | Z=50 | AA=0 | AB=50 | AC=20 | AD=0 | AE=20
+r110: A=Montenegro | B=10 | C=10 | D=10 | E=10 | F=10 | G=0 | H=10 | I=0 | J=0 | K=20 | L=10 | M=10 | N=30 | O=10 | P=20 | Q=40 | R=10 | S=30 | T=20 | U=0 | V=20 | W=10 | X=0 | Y=10 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0
+r111: A=Morocco | B=40 | C=20 | D=20 | E=30 | F=20 | G=10 | H=30 | I=10 | J=20 | K=70 | L=40 | M=30 | N=60 | O=30 | P=20 | Q=30 | R=10 | S=20 | T=30 | U=10 | V=10 | W=20 | X=10 | Y=10 | Z=20 | AA=10 | AB=10 | AC=20 | AD=10 | AE=20
+r112: A=Nepal | B=30 | C=20 | D=20 | E=20 | F=10 | G=20 | H=30 | I=0 | J=30 | K=50 | L=10 | M=50 | N=50 | O=0 | P=50 | Q=170 | R=10 | S=160 | T=100 | U=10 | V=100 | W=30 | X=0 | Y=30 | Z=40 | AA=10 | AB=30 | AC=40 | AD=10 | AE=30
+r113: A=Netherlands | B=40 | C=20 | D=20 | E=40 | F=30 | G=20 | H=20 | I=20 | J=10 | K=40 | L=20 | M=20 | N=40 | O=20 | P=20 | Q=50 | R=20 | S=30 | T=30 | U=10 | V=20 | W=10 | X=10 | Y=10 | Z=20 | AA=0 | AB=20 | AC=20 | AD=10 | AE=10
+r114: A=New Zealand | B=20 | C=10 | D=10 | E=20 | F=10 | G=0 | H=20 | I=10 | J=10 | K=20 | L=10 | M=20 | N=30 | O=10 | P=10 | Q=30 | R=10 | S=20 | T=10 | U=10 | V=10 | W=10 | X=0 | Y=10 | Z=10 | AA=0 | AB=0 | AC=10 | AD=0 | AE=10
+r115: A=Nicaragua | B=1300 | C=640 | D=660 | E=930 | F=440 | G=490 | H=880 | I=390 | J=490 | K=910 | L=380 | M=530 | N=960 | O=410 | P=550 | Q=2270 | R=880 | S=1390 | T=1450 | U=500 | V=950 | W=1100 | X=240 | Y=860 | Z=2630 | AA=290 | AB=2340 | AC=2330 | AD=480 | AE=1850
+r116: A=Niger | B=10 | C=10 | D=0 | E=10 | F=0 | G=0 | H=0 | I=0 | J=0 | K=20 | L=10 | M=10 | N=0 | O=0 | P=0 | Q=10 | R=10 | S=0 | T=10 | U=0 | V=0 | W=10 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=10 | AD=0 | AE=10
+r117: A=Nigeria | B=450 | C=120 | D=330 | E=590 | F=110 | G=480 | H=600 | I=110 | J=490 | K=710 | L=110 | M=600 | N=790 | O=150 | P=640 | Q=460 | R=130 | S=320 | T=230 | U=110 | V=120 | W=120 | X=50 | Y=70 | Z=80 | AA=30 | AB=50 | AC=200 | AD=90 | AE=110
+r118: A=North Macedonia | B=10 | C=0 | D=10 | E=10 | F=0 | G=10 | H=10 | I=0 | J=10 | K=10 | L=10 | M=10 | N=10 | O=10 | P=10 | Q=20 | R=10 | S=10 | T=10 | U=0 | V=10 | W=10 | X=0 | Y=0 | Z=10 | AA=0 | AB=0 | AC=10 | AD=0 | AE=0
+r119: A=Norway | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10 | L=0 | M=0 | N=10 | O=0 | P=0 | Q=10 | R=0 | S=10 | T=10 | U=0 | V=10 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=10 | AD=0 | AE=0
+r120: A=Pakistan | B=100 | C=50 | D=50 | E=90 | F=30 | G=60 | H=120 | I=20 | J=100 | K=220 | L=50 | M=170 | N=270 | O=70 | P=200 | Q=250 | R=80 | S=170 | T=240 | U=90 | V=150 | W=120 | X=30 | Y=90 | Z=100 | AA=10 | AB=90 | AC=120 | AD=30 | AE=90
+r121: A=Palau | B=20 | C=20 | D=0 | E=10 | F=10 | G=0 | H=10 | I=10 | J=0 | K=10 | L=10 | M=0 | N=10 | O=10 | P=0 | Q=10 | R=10 | S=0 | T=0 | U=0 | V=0 | W=10 | X=10 | Y=0 | Z=0 | AA=0 | AB=0 | AC=10 | AD=10 | AE=0
+r122: A=Panama | B=90 | C=60 | D=30 | E=100 | F=60 | G=40 | H=80 | I=50 | J=30 | K=90 | L=50 | M=40 | N=90 | O=50 | P=40 | Q=100 | R=40 | S=60 | T=60 | U=20 | V=40 | W=110 | X=20 | Y=90 | Z=130 | AA=20 | AB=110 | AC=160 | AD=30 | AE=130
+r123: A=Paraguay | B=20 | C=10 | D=10 | E=20 | F=0 | G=20 | H=20 | I=0 | J=20 | K=20 | L=0 | M=20 | N=20 | O=0 | P=20 | Q=30 | R=0 | S=30 | T=40 | U=0 | V=40 | W=70 | X=0 | Y=60 | Z=30 | AA=0 | AB=30 | AC=40 | AD=0 | AE=40
+r124: A=Peru | B=700 | C=330 | D=370 | E=520 | F=210 | G=310 | H=590 | I=210 | J=380 | K=620 | L=180 | M=440 | N=720 | O=260 | P=460 | Q=760 | R=250 | S=520 | T=490 | U=140 | V=350 | W=630 | X=120 | Y=510 | Z=1380 | AA=100 | AB=1270 | AC=5230 | AD=260 | AE=4980
+r125: A=Philippines | B=320 | C=200 | D=120 | E=210 | F=130 | G=90 | H=270 | I=120 | J=150 | K=330 | L=120 | M=210 | N=440 | O=120 | P=320 | Q=500 | R=90 | S=410 | T=320 | U=60 | V=260 | W=320 | X=50 | Y=270 | Z=450 | AA=60 | AB=400 | AC=340 | AD=60 | AE=280
+r126: A=Poland | B=190 | C=100 | D=100 | E=180 | F=70 | G=110 | H=190 | I=70 | J=120 | K=160 | L=80 | M=80 | N=170 | O=50 | P=120 | Q=170 | R=60 | S=120 | T=140 | U=30 | V=110 | W=50 | X=30 | Y=20 | Z=60 | AA=10 | AB=60 | AC=60 | AD=10 | AE=40
+r127: A=Portugal | B=60 | C=50 | D=10 | E=40 | F=30 | G=20 | H=40 | I=30 | J=20 | K=60 | L=30 | M=30 | N=100 | O=30 | P=70 | Q=100 | R=40 | S=50 | T=40 | U=10 | V=30 | W=20 | X=10 | Y=10 | Z=30 | AA=10 | AB=20 | AC=40 | AD=10 | AE=30
+r128: A=Romania | B=150 | C=70 | D=80 | E=150 | F=70 | G=80 | H=180 | I=70 | J=110 | K=270 | L=90 | M=180 | N=410 | O=120 | P=290 | Q=400 | R=160 | S=230 | T=270 | U=110 | V=160 | W=250 | X=100 | Y=150 | Z=220 | AA=100 | AB=120 | AC=380 | AD=130 | AE=250
+r129: A=Russia | B=110 | C=40 | D=60 | E=100 | F=40 | G=60 | H=130 | I=40 | J=90 | K=180 | L=60 | M=130 | N=200 | O=30 | P=170 | Q=260 | R=40 | S=220 | T=190 | U=20 | V=170 | W=130 | X=40 | Y=100 | Z=120 | AA=10 | AB=110 | AC=210 | AD=20 | AE=190
+r130: A=Rwanda | B=0 | C=0 | D=0 | E=10 | F=0 | G=10 | H=10 | I=0 | J=0 | K=10 | L=0 | M=10 | N=0 | O=0 | P=0 | Q=20 | R=0 | S=10 | T=10 | U=0 | V=10 | W=10 | X=0 | Y=10 | Z=10 | AA=0 | AB=0 | AC=10 | AD=0 | AE=0
+r131: A=Saint Kitts and Nevis | B=20 | C=20 | D=0 | E=20 | F=10 | G=0 | H=10 | I=10 | J=0 | K=20 | L=10 | M=0 | N=20 | O=10 | P=0 | Q=10 | R=10 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=10 | AA=0 | AB=0 | AC=10 | AD=0 | AE=0
+r132: A=Saint Lucia | B=20 | C=10 | D=10 | E=10 | F=0 | G=10 | H=20 | I=10 | J=10 | K=30 | L=20 | M=0 | N=30 | O=20 | P=10 | Q=20 | R=10 | S=10 | T=20 | U=10 | V=10 | W=20 | X=10 | Y=10 | Z=10 | AA=0 | AB=10 | AC=10 | AD=0 | AE=10
+r133: A=Saint Vincent and the Grenadines | B=20 | C=20 | D=0 | E=10 | F=10 | G=0 | H=10 | I=10 | J=0 | K=10 | L=10 | M=0 | N=20 | O=10 | P=10 | Q=20 | R=10 | S=10 | T=10 | U=0 | V=10 | W=20 | X=10 | Y=10 | Z=10 | AA=10 | AB=10 | AC=10 | AD=0 | AE=10
+r134: A=Samoa | B=10 | C=10 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10 | L=10 | M=0 | N=30 | O=30 | P=0 | Q=20 | R=20 | S=0 | T=10 | U=0 | V=0 | W=10 | X=10 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0
+r135: A=Saudi Arabia | B=70 | C=20 | D=50 | E=70 | F=20 | G=50 | H=140 | I=20 | J=120 | K=120 | L=30 | M=90 | N=120 | O=30 | P=80 | Q=80 | R=20 | S=60 | T=40 | U=10 | V=30 | W=20 | X=10 | Y=10 | Z=20 | AA=0 | AB=20 | AC=40 | AD=10 | AE=30
+r136: A=Senegal | B=20 | C=10 | D=20 | E=20 | F=10 | G=20 | H=20 | I=10 | J=10 | K=210 | L=40 | M=170 | N=130 | O=40 | P=100 | Q=60 | R=20 | S=40 | T=70 | U=20 | V=40 | W=20 | X=0 | Y=20 | Z=30 | AA=10 | AB=20 | AC=200 | AD=0 | AE=200
+r137: A=Serbia | B=10 | C=0 | D=10 | E=10 | F=0 | G=10 | H=30 | I=10 | J=20 | K=30 | L=10 | M=20 | N=30 | O=0 | P=30 | Q=30 | R=0 | S=30 | T=30 | U=0 | V=20 | W=20 | X=0 | Y=20 | Z=20 | AA=10 | AB=20 | AC=10 | AD=0 | AE=10
+r138: A=Serbia and Montenegro (former)1 | B=0 | C=0 | D=0 | E=10 | F=0 | G=10 | H=10 | I=10 | J=0 | K=10 | L=0 | M=0 | N=10 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=10 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0
+r139: A=Sierra Leone | B=10 | C=10 | D=0 | E=0 | F=0 | G=0 | H=20 | I=20 | J=0 | K=40 | L=30 | M=10 | N=80 | O=50 | P=30 | Q=90 | R=70 | S=20 | T=20 | U=10 | V=10 | W=30 | X=20 | Y=10 | Z=10 | AA=10 | AB=0 | AC=10 | AD=10 | AE=10
+r140: A=Singapore | B=10 | C=0 | D=10 | E=10 | F=0 | G=0 | H=10 | I=10 | J=0 | K=10 | L=0 | M=0 | N=10 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=10 | U=0 | V=10 | W=0 | X=0 | Y=0 | Z=10 | AA=0 | AB=10 | AC=0 | AD=0 | AE=0
+r141: A=Slovakia | B=20 | C=10 | D=10 | E=10 | F=0 | G=10 | H=10 | I=0 | J=10 | K=20 | L=10 | M=20 | N=30 | O=10 | P=20 | Q=20 | R=10 | S=10 | T=10 | U=0 | V=10 | W=10 | X=0 | Y=10 | Z=0 | AA=0 | AB=0 | AC=10 | AD=0 | AE=10
+r142: A=Somalia | B=60 | C=20 | D=30 | E=120 | F=0 | G=120 | H=200 | I=30 | J=180 | K=520 | L=180 | M=340 | N=230 | O=130 | P=100 | Q=150 | R=100 | S=60 | T=110 | U=90 | V=30 | W=50 | X=50 | Y=0 | Z=10 | AA=10 | AB=10 | AC=20 | AD=10 | AE=20
+r143: A=South Africa | B=40 | C=30 | D=20 | E=50 | F=20 | G=30 | H=40 | I=10 | J=30 | K=60 | L=10 | M=40 | N=60 | O=20 | P=40 | Q=80 | R=20 | S=60 | T=40 | U=10 | V=30 | W=40 | X=20 | Y=20 | Z=20 | AA=0 | AB=20 | AC=60 | AD=10 | AE=60
+r144: A=South Sudan | B=10 | C=10 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=60 | O=60 | P=0 | Q=70 | R=60 | S=0 | T=40 | U=40 | V=0 | W=20 | X=20 | Y=0 | Z=0 | AA=0 | AB=0 | AC=10 | AD=0 | AE=0
+r145: A=Spain | B=110 | C=30 | D=70 | E=100 | F=30 | G=70 | H=80 | I=30 | J=50 | K=160 | L=50 | M=100 | N=210 | O=60 | P=150 | Q=220 | R=50 | S=160 | T=190 | U=50 | V=140 | W=90 | X=10 | Y=70 | Z=100 | AA=20 | AB=80 | AC=160 | AD=30 | AE=140
+r146: A=Sri Lanka | B=30 | C=10 | D=30 | E=30 | F=0 | G=20 | H=30 | I=0 | J=30 | K=60 | L=10 | M=50 | N=40 | O=10 | P=40 | Q=110 | R=0 | S=110 | T=120 | U=10 | V=110 | W=70 | X=0 | Y=70 | Z=60 | AA=0 | AB=60 | AC=80 | AD=0 | AE=80
+r147: A=Sudan | B=10 | C=10 | D=0 | E=10 | F=10 | G=10 | H=0 | I=0 | J=0 | K=20 | L=10 | M=10 | N=50 | O=30 | P=20 | Q=20 | R=20 | S=0 | T=20 | U=10 | V=0 | W=0 | X=0 | Y=0 | Z=10 | AA=0 | AB=0 | AC=10 | AD=10 | AE=10
+r148: A=Suriname | B=10 | C=0 | D=0 | E=10 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10 | L=10 | M=0 | N=20 | O=20 | P=10 | Q=20 | R=10 | S=10 | T=0 | U=0 | V=0 | W=10 | X=10 | Y=0 | Z=10 | AA=0 | AB=10 | AC=10 | AD=10 | AE=0
+r149: A=Sweden | B=20 | C=10 | D=10 | E=20 | F=10 | G=10 | H=10 | I=10 | J=10 | K=20 | L=10 | M=10 | N=20 | O=10 | P=10 | Q=20 | R=10 | S=10 | T=10 | U=0 | V=10 | W=10 | X=0 | Y=10 | Z=10 | AA=0 | AB=10 | AC=20 | AD=0 | AE=20
+r150: A=Syria | B=10 | C=0 | D=10 | E=0 | F=0 | G=0 | H=10 | I=0 | J=10 | K=10 | L=0 | M=10 | N=10 | O=0 | P=10 | Q=10 | R=0 | S=10 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=10 | AD=0 | AE=10
+r151: A=Taiwan | B=40 | C=10 | D=40 | E=30 | F=10 | G=20 | H=40 | I=10 | J=30 | K=40 | L=10 | M=30 | N=30 | O=10 | P=20 | Q=60 | R=20 | S=30 | T=50 | U=10 | V=40 | W=20 | X=10 | Y=20 | Z=50 | AA=0 | AB=40 | AC=30 | AD=0 | AE=30
+r152: A=Tajikistan | B=10 | C=0 | D=0 | E=0 | F=0 | G=0 | H=10 | I=0 | J=10 | K=10 | L=0 | M=10 | N=10 | O=0 | P=10 | Q=10 | R=0 | S=10 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=0 | AD=0 | AE=0
+r153: A=Tanzania | B=30 | C=10 | D=10 | E=20 | F=10 | G=10 | H=20 | I=10 | J=10 | K=10 | L=10 | M=10 | N=20 | O=20 | P=0 | Q=20 | R=10 | S=10 | T=20 | U=10 | V=10 | W=10 | X=10 | Y=0 | Z=10 | AA=0 | AB=10 | AC=20 | AD=10 | AE=10
+r154: A=Thailand | B=60 | C=20 | D=40 | E=50 | F=20 | G=40 | H=70 | I=10 | J=60 | K=90 | L=10 | M=70 | N=130 | O=20 | P=110 | Q=200 | R=20 | S=180 | T=100 | U=10 | V=100 | W=130 | X=10 | Y=120 | Z=110 | AA=0 | AB=110 | AC=70 | AD=10 | AE=70
+r155: A=Togo | B=10 | C=0 | D=0 | E=10 | F=0 | G=10 | H=10 | I=0 | J=0 | K=20 | L=0 | M=20 | N=20 | O=10 | P=10 | Q=20 | R=10 | S=10 | T=10 | U=10 | V=10 | W=10 | X=10 | Y=10 | Z=10 | AA=0 | AB=0 | AC=10 | AD=0 | AE=10
+r156: A=Tonga | B=30 | C=30 | D=0 | E=20 | F=10 | G=10 | H=30 | I=20 | J=10 | K=30 | L=10 | M=20 | N=30 | O=10 | P=20 | Q=40 | R=10 | S=30 | T=40 | U=10 | V=30 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=30 | AD=10 | AE=20
+r157: A=Trinidad and Tobago | B=160 | C=140 | D=30 | E=130 | F=100 | G=30 | H=130 | I=110 | J=20 | K=140 | L=110 | M=30 | N=120 | O=80 | P=40 | Q=130 | R=80 | S=50 | T=90 | U=60 | V=30 | W=60 | X=40 | Y=10 | Z=80 | AA=30 | AB=50 | AC=90 | AD=30 | AE=60
+r158: A=Tunisia | B=10 | C=10 | D=0 | E=20 | F=10 | G=10 | H=20 | I=0 | J=20 | K=10 | L=0 | M=10 | N=20 | O=0 | P=10 | Q=30 | R=10 | S=20 | T=10 | U=0 | V=10 | W=10 | X=0 | Y=10 | Z=10 | AA=0 | AB=10 | AC=10 | AD=0 | AE=10
+r159: A=Turkey | B=60 | C=20 | D=40 | E=60 | F=20 | G=40 | H=70 | I=20 | J=50 | K=120 | L=20 | M=100 | N=120 | O=20 | P=100 | Q=170 | R=30 | S=140 | T=120 | U=20 | V=90 | W=100 | X=10 | Y=90 | Z=220 | AA=10 | AB=210 | AC=800 | AD=20 | AE=780
+r160: A=Turkmenistan | B=0 | C=0 | D=0 | E=10 | F=0 | G=0 | H=10 | I=0 | J=10 | K=20 | L=0 | M=20 | N=10 | O=0 | P=10 | Q=20 | R=0 | S=20 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=0 | Z=0 | AA=0 | AB=0 | AC=10 | AD=0 | AE=10
+r161: A=Uganda | B=30 | C=10 | D=10 | E=10 | F=0 | G=10 | H=10 | I=0 | J=10 | K=20 | L=0 | M=10 | N=30 | O=10 | P=20 | Q=40 | R=10 | S=30 | T=30 | U=0 | V=20 | W=10 | X=0 | Y=10 | Z=0 | AA=0 | AB=0 | AC=10 | AD=0 | AE=0
+r162: A=Ukraine | B=90 | C=50 | D=50 | E=90 | F=40 | G=50 | H=120 | I=30 | J=90 | K=140 | L=40 | M=100 | N=140 | O=40 | P=100 | Q=170 | R=50 | S=120 | T=140 | U=30 | V=100 | W=80 | X=30 | Y=60 | Z=40 | AA=0 | AB=40 | AC=70 | AD=0 | AE=60
+r163: A=United Kingdom | B=230 | C=150 | D=80 | E=180 | F=110 | G=70 | H=180 | I=110 | J=70 | K=180 | L=100 | M=80 | N=220 | O=130 | P=90 | Q=210 | R=120 | S=90 | T=170 | U=80 | V=100 | W=90 | X=60 | Y=30 | Z=90 | AA=40 | AB=60 | AC=170 | AD=70 | AE=100
+r164: A=Uruguay | B=50 | C=30 | D=20 | E=30 | F=20 | G=20 | H=50 | I=20 | J=30 | K=60 | L=20 | M=40 | N=60 | O=30 | P=30 | Q=70 | R=30 | S=40 | T=30 | U=20 | V=10 | W=40 | X=10 | Y=30 | Z=30 | AA=10 | AB=20 | AC=50 | AD=10 | AE=40
+r165: A=Uzbekistan | B=40 | C=10 | D=30 | E=20 | F=10 | G=10 | H=20 | I=10 | J=10 | K=30 | L=10 | M=20 | N=40 | O=10 | P=30 | Q=50 | R=20 | S=30 | T=40 | U=0 | V=40 | W=20 | X=10 | Y=10 | Z=50 | AA=10 | AB=50 | AC=90 | AD=10 | AE=90
+r166: A=Venezuela | B=180 | C=80 | D=100 | E=210 | F=60 | G=150 | H=700 | I=60 | J=650 | K=1090 | L=80 | M=1010 | N=1480 | O=90 | P=1390 | Q=1620 | R=70 | S=1550 | T=810 | U=10 | V=800 | W=770 | X=70 | Y=710 | Z=490 | AA=20 | AB=470 | AC=1100 | AD=150 | AE=940
+r167: A=Vietnam | B=50 | C=30 | D=10 | E=50 | F=20 | G=30 | H=50 | I=20 | J=30 | K=90 | L=60 | M=30 | N=120 | O=90 | P=20 | Q=90 | R=60 | S=30 | T=110 | U=60 | V=50 | W=40 | X=20 | Y=20 | Z=30 | AA=10 | AB=20 | AC=60 | AD=20 | AE=40
+r168: A=Yemen | B=20 | C=10 | D=10 | E=20 | F=10 | G=10 | H=10 | I=0 | J=10 | K=10 | L=0 | M=10 | N=20 | O=20 | P=10 | Q=50 | R=30 | S=20 | T=20 | U=10 | V=10 | W=10 | X=0 | Y=0 | Z=20 | AA=10 | AB=10 | AC=10 | AD=0 | AE=10
+r169: A=Zambia | B=10 | C=10 | D=10 | E=10 | F=10 | G=0 | H=10 | I=10 | J=10 | K=20 | L=10 | M=10 | N=10 | O=10 | P=10 | Q=20 | R=0 | S=20 | T=20 | U=0 | V=10 | W=10 | X=0 | Y=10 | Z=10 | AA=0 | AB=10 | AC=10 | AD=0 | AE=10
+r170: A=Zimbabwe | B=10 | C=10 | D=0 | E=10 | F=10 | G=10 | H=10 | I=10 | J=0 | K=20 | L=10 | M=10 | N=20 | O=10 | P=10 | Q=20 | R=10 | S=10 | T=20 | U=10 | V=10 | W=0 | X=0 | Y=0 | Z=10 | AA=0 | AB=10 | AC=10 | AD=0 | AE=10
+r171: A=All other countries2 | B=80 | C=40 | D=40 | E=50 | F=20 | G=30 | H=70 | I=20 | J=50 | K=90 | L=30 | M=60 | N=70 | O=20 | P=50 | Q=90 | R=30 | S=60 | T=50 | U=20 | V=30 | W=40 | X=10 | Y=30 | Z=50 | AA=10 | AB=50 | AC=60 | AD=10 | AE=50
+r172: A=Unknown | B=20 | C=10 | D=10 | E=40 | F=10 | G=20 | H=40 | I=10 | J=30 | K=40 | L=0 | M=30 | N=60 | O=20 | P=40 | Q=40 | R=10 | S=30 | T=30 | U=10 | V=30 | W=20 | X=0 | Y=10 | Z=20 | AA=10 | AB=10 | AC=20 | AD=10 | AE=10
+r173: A=1 Figures for Serbia and Montenegro (former) for 2021 and onward are assigned to Unknown.
+r174: A=2 Includes countries with fewer than 10 alien removals in all years in table.
+r175: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r176: A=Source: Office of Homeland Security Statistics.

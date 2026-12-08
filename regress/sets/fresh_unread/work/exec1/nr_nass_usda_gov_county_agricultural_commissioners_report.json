@@ -1,0 +1,94 @@
+{
+ "id": "nr_nass_usda_gov_county_agricultural_commissioners_report",
+ "file": "nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx",
+ "questions": [
+  {
+   "question": "number of counties with alfalfa total value at or above $100 million in 2022",
+   "sheet": "2022_data_by_commodity",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\nstart_idx = df[df[0].astype(str).str.contains('Alfalfa, All', na=False)].index[0]\nstate_total_idx = df.iloc[start_idx:].index[df.iloc[start_idx:][0].astype(str).str.strip() == 'State Total'][0]\nsection = df.iloc[start_idx + 1:state_total_idx].copy()\ncounties = section[~section[0].astype(str).str.strip().isin(['Sum of Others', 'State Total']) & section[0].notna()].copy()\ncounties[5] = pd.to_numeric(counties[5], errors='coerce')\nresult = int((counties[5] >= 100_000_000).sum())",
+   "qid": "nr_nass_usda_gov_county_agricultural_commissioners_report#1",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the combined total value of alfalfa in 2022 across all counties whose individual alfalfa value reached at least $100 million?",
+   "sheet": "2022_data_by_commodity",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "729057000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\nstart_idx = df[df[0].astype(str).str.contains('Alfalfa, All', na=False)].index[0]\nstate_total_idx = df.iloc[start_idx:].index[df.iloc[start_idx:][0].astype(str).str.strip() == 'State Total'][0]\nsection = df.iloc[start_idx + 1:state_total_idx].copy()\ncounties = section[~section[0].astype(str).str.strip().isin(['Sum of Others', 'State Total']) & section[0].notna()].copy()\ncounties[5] = pd.to_numeric(counties[5], errors='coerce')\nresult = int(counties[counties[5] >= 100_000_000][5].sum())",
+   "qid": "nr_nass_usda_gov_county_agricultural_commissioners_report#2",
+   "pass1": true,
+   "result": 729057000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average harvested acreage for counties reporting at least 40,000 acres of alfalfa in 2022",
+   "sheet": "2022_data_by_commodity",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "67950",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\nstart_idx = df[df[0].astype(str).str.contains('Alfalfa, All', na=False)].index[0]\nstate_total_idx = df.iloc[start_idx:].index[df.iloc[start_idx:][0].astype(str).str.strip() == 'State Total'][0]\nsection = df.iloc[start_idx + 1:state_total_idx].copy()\ncounties = section[~section[0].astype(str).str.strip().isin(['Sum of Others', 'State Total']) & section[0].notna()].copy()\ncounties[1] = pd.to_numeric(counties[1], errors='coerce')\nsub = counties[counties[1] >= 40000]\nresult = float(sub[1].mean())",
+   "qid": "nr_nass_usda_gov_county_agricultural_commissioners_report#3",
+   "pass1": true,
+   "result": 67950.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total harvested acreage of alfalfa in 2022 across all counties where alfalfa production value was at least $100 million?",
+   "sheet": "2022_data_by_commodity",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "300700",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\nstart_idx = df[df[0].astype(str).str.contains('Alfalfa, All', na=False)].index[0]\nstate_total_idx = df.iloc[start_idx:].index[df.iloc[start_idx:][0].astype(str).str.strip() == 'State Total'][0]\nsection = df.iloc[start_idx + 1:state_total_idx].copy()\ncounties = section[~section[0].astype(str).str.strip().isin(['Sum of Others', 'State Total']) & section[0].notna()].copy()\ncounties[1] = pd.to_numeric(counties[1], errors='coerce')\ncounties[5] = pd.to_numeric(counties[5], errors='coerce')\nresult = int(counties[counties[5] >= 100_000_000][1].sum())",
+   "qid": "nr_nass_usda_gov_county_agricultural_commissioners_report#4",
+   "pass1": true,
+   "result": 300700,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "higher alfalfa total value in 2022, fresno or kings",
+   "sheet": "2022_data_by_commodity",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Kings",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\nstart_idx = df[df[0].astype(str).str.contains('Alfalfa, All', na=False)].index[0]\nstate_total_idx = df.iloc[start_idx:].index[df.iloc[start_idx:][0].astype(str).str.strip() == 'State Total'][0]\nsection = df.iloc[start_idx + 1:state_total_idx].copy()\nfresno_val = float(section[section[0].astype(str).str.strip() == 'Fresno'][5].values[0])\nkings_val = float(section[section[0].astype(str).str.strip() == 'Kings'][5].values[0])\nresult = 'Kings' if kings_val > fresno_val else 'Fresno'",
+   "qid": "nr_nass_usda_gov_county_agricultural_commissioners_report#5",
+   "pass1": true,
+   "result": "Kings",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three counties recorded the highest total value for alfalfa production in 2022?",
+   "sheet": "2022_data_by_commodity",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Imperial\", \"Tulare\", \"Merced\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nass_usda_gov_county_agricultural_commissioners_report.xlsx', sheet_name='2022_data_by_commodity', header=None)\nstart_idx = df[df[0].astype(str).str.contains('Alfalfa, All', na=False)].index[0]\nstate_total_idx = df.iloc[start_idx:].index[df.iloc[start_idx:][0].astype(str).str.strip() == 'State Total'][0]\nsection = df.iloc[start_idx + 1:state_total_idx].copy()\ncounties = section[~section[0].astype(str).str.strip().isin(['Sum of Others', 'State Total']) & section[0].notna()].copy()\ncounties[5] = pd.to_numeric(counties[5], errors='coerce')\ntop3 = counties.sort_values(by=5, ascending=False).head(3)\nresult = top3[0].str.strip().tolist()",
+   "qid": "nr_nass_usda_gov_county_agricultural_commissioners_report#6",
+   "pass1": true,
+   "result": [
+    "Imperial",
+    "Tulare",
+    "Merced"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

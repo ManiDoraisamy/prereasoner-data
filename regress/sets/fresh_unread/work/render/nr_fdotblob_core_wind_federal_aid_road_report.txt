@@ -1,0 +1,169 @@
+FILE nr_fdotblob_core_wind_federal_aid_road_report.xlsx (Excel workbook) with 3 sheet(s): ["Title", "Codes", "Data"]
+
+### Sheet "Title": 27 rows x 3 columns (Excel rows 1..27, columns A..C)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: C=Florida Department of Transportation
+r17: C=Transportation Data & Analytics Office
+r18: (blank)
+r19: (blank)
+r20: (blank)
+r21: (blank)
+r22: (blank)
+r23: (blank)
+r24: C=Federal Aid Mileage Report
+r25: (blank)
+r26: (blank)
+r27: C=Created on October 08, 2026
+
+### Sheet "Codes": 38 rows x 5 columns (Excel rows 1..38, columns A..E)
+(whole sheet shown; Excel row numbers)
+r1: A=Legend
+r2: (blank)
+r3: (blank)
+r4: A=Geographic District | B=1 thru 7 | C=District Number by County Location
+r5: (blank)
+r6: A=Managing District | B=1 thru 8 | C=District Number by County Location, and Turnpike ("District 8")
+r7: (blank)
+r8: A=FUNCLASS | B=RPAI | C=01 - Rural Principal Arterial - Interstate
+r9: A=(Federal Functional Classification) | B=RPAO | C=02 - Rural Principal Arterial - Other Freeways & Expressways
+r10: B=RPAO | C=04 - Rural Principal Arterial - Other
+r11: B=RMA | C=06 - Rural Minor Arterial
+r12: B=RMJC | C=07 - Rural Major Collector
+r13: B=RMIC | C=08 - Rural Minor Collector
+r14: B=RL | C=09 - Rural Local
+r15: B=UPAI | C=11 - Urban Principal Arterial - Interstate
+r16: B=UPAF | C=12 - Urban Principal Arterial - Other Freeways & Expressways
+r17: B=UPAO | C=14 - Urban Principal Arterial - Other
+r18: B=UMA | C=16 - Urban Minor Arterial
+r19: B=UMJC | C=17 - UrbanMajor Collector
+r20: B=UMIC | C=18 - Urban Minor Collector
+r21: B=UL | C=19 - Urban Local
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: (blank)
+r26: A=FASYS | B=STBG | C=Surface Transportation Block Grant (formerly STP)
+r27: A=(Federal System) | B=NHS | C=National Highway System
+r28: B=FA-NONE | C=Federal Aid None
+r29: (blank)
+r30: A=Note:  When the "BEGIN_NAME" (From Local Name) or "END_NAME" (To Local Name) are blank, it...
+r31: (blank)
+r32: (blank)
+r33: A=For More Information
+r34: C=Write | E=Email
+r35: C=Florida Department of Transportation | E=CO-TDI@DOT.STATE.FL.US
+r36: C=Transportation Data and Analytics Office
+r37: C=605 Suwannee St, MS 27
+r38: C=Tallahassee, FL 32399-0450
+
+### Sheet "Data": 26731 rows x 18 columns (Excel rows 1..26731, columns A..R)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Managing District | B=Geographical District | C=COUNTY | D=ROADWAY | E=BEGIN_POST | F=END_POST | G=NETLNGTH | H=COUNTYNAME | I=FUND | J=ON_OFF | K=USROUTE | L=STROADNO | M=LOCALNAM | N=BEGIN_NAME | O=END_NAME | P=FUNCLASS | Q=FASYS | R=PLACECD
+r2: A=01 | B=01 | C=01 | D=01000002 | E=0 | F=0.801 | G=0.801 | H=Charlotte | I=FHWA-ER | J=OFF | M=PIPER ROAD | N=CR 768/JONES LOOP RD | P=UMA | Q=NHS
+r3: A=01 | B=01 | C=01 | D=01000002 | E=0.801 | F=2.186 | G=1.385 | H=Charlotte | I=FHWA-ER | J=OFF | M=PIPER ROAD | O=PIPER RD | P=UMA | Q=NHS | R=1820-PUNTA GORDA
+r4: A=01 | B=01 | C=01 | D=01000002 | E=2.186 | F=2.466 | G=0.28 | H=Charlotte | I=FHWA-ER | J=OFF | M=HENRY ST | N=PIPER RD | O=GULF COURSE BLVD | P=UMA | Q=STBG | R=1820-PUNTA GORDA
+r5: A=01 | B=01 | C=01 | D=01000002 | E=2.466 | F=3.503 | G=1.037 | H=Charlotte | I=FHWA-ER | J=OFF | M=GOLF COURSE BLVD | N=GULF COURSE BLVD | O=FAIRWAY DR S | P=UMA | Q=STBG | R=1820-PUNTA GORDA
+r6: A=01 | B=01 | C=01 | D=01000003 | E=0 | F=1.763 | G=1.763 | H=Charlotte | I=FHWA-ER | J=OFF | M=AIRPORT RD | N=TAYLOR RD | O=PIPER RD | P=UMJC | Q=STBG
+r7: A=01 | B=01 | C=01 | D=01000004 | E=0 | F=0.793 | G=0.793 | H=Charlotte | I=FHWA-ER | J=OFF | M=HENRY ST | N=FLORIDA ST | O=PIPER RD | P=UMJC | Q=STBG
+r8: A=01 | B=01 | C=01 | D=01000005 | E=0 | F=1.25 | G=1.25 | H=Charlotte | I=FHWA-ER | J=OFF | M=GASPARILLA RD | N=CHARLOTTE CO  LN | P=UMJC | Q=STBG
+r9: A=01 | B=01 | C=01 | D=01000005 | E=1.25 | F=3.234 | G=1.984 | H=Charlotte | I=FHWA-ER | J=OFF | M=BOCA GRANDE CAUSEWAY | O=CR-775/PLACIA RD | P=UMJC | Q=STBG
+r10: A=01 | B=01 | C=01 | D=01000006 | E=0 | F=2.281 | G=2.281 | H=Charlotte | I=FHWA-ER | J=OFF | M=ROTONDA BLVD WEST | N=CR 775/PLACIDA RD | O=PARADE CIR | P=UMJC | Q=STBG
+r11: A=01 | B=01 | C=01 | D=01000007 | E=0 | F=0.788 | G=0.788 | H=Charlotte | I=FHWA-ER | J=OFF | M=TUCKER'S GRADE BLVD | N=US-41/SR-45 | O=UNSIGNED | P=UMA | Q=STBG
+r12: A=01 | B=01 | C=01 | D=01000007 | E=0.788 | F=0.941 | G=0.153 | H=Charlotte | I=FHWA-ER | J=ON | L=SR  762 | M=TUCKER'S GRADE BLVD | N=UNSIGNED | O=I-75 OFRMP | P=UMA | Q=STBG
+r13: A=01 | B=01 | C=01 | D=01000007 | E=0.941 | F=1.18 | G=0.239 | H=Charlotte | I=FHWA-ER | J=ON | L=SR  762 | M=TUCKER'S GRADE BLVD | N=I-75 OFRMP | P=RMIA | Q=STBG
+r14: A=01 | B=01 | C=01 | D=01000007 | E=1.18 | F=1.517 | G=0.337 | H=Charlotte | I=FEMA | J=ON | L=SR  762 | M=TUCKER'S GRADE BLVD | O=26.85806, -81.96364 | P=RL | Q=FA-NONE
+r15: A=01 | B=01 | C=01 | D=01000009 | E=0 | F=0.037 | G=0.037 | H=Charlotte | I=FHWA-ER | J=OFF | M=MARLYMPIA WAY | N=SR-35/US-17/MARION | O=MARION AVE | P=UMJC | Q=STBG
+r16: A=01 | B=01 | C=01 | D=01000009 | E=0.037 | F=0.432 | G=0.395 | H=Charlotte | I=FHWA-ER | J=OFF | M=MARION AVE | N=MARION AVE | O=FLORIDA ST | P=UMJC | Q=STBG
+r17: A=01 | B=01 | C=01 | D=01000009 | E=0.432 | F=1.204 | G=0.772 | H=Charlotte | I=FHWA-ER | J=OFF | M=E MARION AVE | N=FLORIDA ST | P=UMJC | Q=STBG
+r18: A=01 | B=01 | C=01 | D=01000009 | E=1.204 | F=5.449 | G=4.245 | H=Charlotte | I=FHWA-ER | J=OFF | M=RIVERSIDE DR | O=US-17 | P=UMJC | Q=STBG
+r19: A=01 | B=01 | C=01 | D=01000010 | E=0 | F=0.465 | G=0.465 | H=Charlotte | I=FHWA-ER | J=OFF | M=GOLF COURSE BLVD | N=FAIRWAY DR S | O=SR 35/US 17 NB | P=UMA | Q=STBG
+r20: A=01 | B=01 | C=01 | D=01000011 | E=0 | F=3.701 | G=3.701 | H=Charlotte | I=FHWA-ER | J=OFF | M=WINCHESTER BLVD | N=CR-775/PLACIDA RD | O=SARASOTA CO  LINE | P=UMA | Q=STBG
+r21: A=01 | B=01 | C=01 | D=01000015 | E=0 | F=0.482 | G=0.482 | H=Charlotte | I=FHWA-ER | J=OFF | M=CARMALITA STREET | N=SR 45/US 41 | P=UMJC | Q=STBG | R=1820-PUNTA GORDA
+r22: A=01 | B=01 | C=01 | D=01000015 | E=0.482 | F=1.72 | G=1.238 | H=Charlotte | I=FHWA-ER | J=OFF | M=CARMALITA STREET | O=FLORIDA ST | P=UMJC | Q=STBG
+r23: A=01 | B=01 | C=01 | D=01000016 | E=0.438 | F=1.166 | G=0.728 | H=Charlotte | I=FHWA-ER | J=OFF | M=COOPER STREET | N=OLIPHANT LN | P=UMJC | Q=STBG
+r24: A=01 | B=01 | C=01 | D=01000016 | E=1.166 | F=1.496 | G=0.33 | H=Charlotte | I=FHWA-ER | J=OFF | M=COOPER STREET | P=UMJC | Q=STBG | R=1820-PUNTA GORDA
+r25: A=01 | B=01 | C=01 | D=01000016 | E=1.496 | F=2.282 | G=0.786 | H=Charlotte | I=FHWA-ER | J=OFF | M=COOPER STREET | O=US 17/E MARION AVE | P=UMJC | Q=STBG
+r26: A=01 | B=01 | C=01 | D=01000017 | E=0 | F=0.482 | G=0.482 | H=Charlotte | I=FHWA-ER | J=OFF | M=AIRPORT ROAD | N=US-41/SR-45 | P=UMJC | Q=STBG | R=1820-PUNTA GORDA
+r27: A=01 | B=01 | C=01 | D=01000017 | E=0.482 | F=0.857 | G=0.375 | H=Charlotte | I=FHWA-ER | J=OFF | M=AIRPORT ROAD | O=CR-765A/TAYLOR RD | P=UMJC | Q=STBG
+r28: A=01 | B=01 | C=01 | D=01000018 | E=0 | F=0.06 | G=0.06 | H=Charlotte | I=FHWA-ER | J=OFF | M=POMPANO TERR | N=US 41 | O=POMPANO TERR | P=UMIC | Q=STBG | R=1820-PUNTA GORDA
+r29: A=01 | B=01 | C=01 | D=01000018 | E=0.06 | F=0.692 | G=0.632 | H=Charlotte | I=FHWA-ER | J=OFF | M=SHREVE ST | N=POMPANO TERR | O=W HENRY ST | P=UMIC | Q=STBG | R=1820-PUNTA GORDA
+r30: A=01 | B=01 | C=01 | D=01000019 | E=0 | F=0.5 | G=0.5 | H=Charlotte | I=FHWA-ER | J=OFF | M=AQUI ESTA DRIVE | N=CORONADO DR | O=BAL HARBOR BLVD | P=UMJC | Q=STBG
+r31: A=01 | B=01 | C=01 | D=01000019 | E=0.5 | F=1.259 | G=0.759 | H=Charlotte | I=FHWA-ER | J=OFF | M=AQUI ESTA DRIVE | N=BAL HARBOR BLVD | P=UMJC | Q=STBG | R=1820-PUNTA GORDA
+r32: A=01 | B=01 | C=01 | D=01000019 | E=1.259 | F=2.19 | G=0.931 | H=Charlotte | I=FHWA-ER | J=OFF | M=AQUI ESTA DRIVE | P=UMJC | Q=STBG
+r33: A=01 | B=01 | C=01 | D=01000019 | E=2.19 | F=2.276 | G=0.086 | H=Charlotte | I=FHWA-ER | J=OFF | M=AQUI ESTA DRIVE | O=US41/SR45/TAMIAMI TR | P=UMJC | Q=STBG | R=1820-PUNTA GORDA
+r34: A=01 | B=01 | C=01 | D=01000020 | E=0 | F=1.033 | G=1.033 | H=Charlotte | I=FHWA-ER | J=OFF | M=BAL HARBOR BLVD | N=AQUI ESTA DR | O=W  MARION AVE | P=UMJC | Q=STBG | R=1820-PUNTA GORDA
+r35: A=01 | B=01 | C=01 | D=01000022 | E=0 | F=0.669 | G=0.669 | H=Charlotte | I=FHWA-ER | J=OFF | M=PONCE DE LEON PKWY | N=PONCE DE LEON PK | O=N  MARION CT | P=UMJC | Q=STBG | R=1820-PUNTA GORDA
+... sampled rows:
+r4639: A=07 | B=07 | C=14 | D=14000121 | E=0 | F=0.786 | G=0.786 | H=Pasco | I=FHWA-ER | J=OFF | M=COUNTY LINE RD | N=SR597/DALE MABRY HWY | O=US-41/LND O LKS BLVD | P=UMJC | Q=STBG
+r5740: A=07 | B=07 | C=15 | D=15070500 | E=1.931 | F=2.043 | G=0.112 | H=Pinellas | I=FHWA-ER | J=OFF | L=CR    1 | M=CR 1 | O=SR-586/CURLEW RD | P=UMA | Q=STBG | R=0530-DUNEDIN
+r5934: A=07 | B=07 | C=15 | D=15506000 | E=2.271 | F=2.382 | G=0.111 | H=Pinellas | I=FHWA-ER | J=OFF | L=CR  992 | M=SEMINOLE ST | N=WACASASSA ST | O=ANCLOTE BLVD GORE | P=UMJC | Q=STBG
+r7529: A=05 | B=05 | C=18 | D=18000062 | E=0 | F=0.275 | G=0.275 | H=Sumter | I=FEMA | J=OFF | L=CR  702 | M=CR-702/YOUTH CAMP RD | N=CR 48 | P=RMIC | Q=FA-NONE | R=0330-CENTER HILL
+r9839: A=05 | B=05 | C=36 | D=36900001 | E=0 | F=0.717 | G=0.717 | H=Marion | I=FEMA | J=LOCAL | M=SE 100 ST | N=SE 36 AVE | O=S HWY 441/301/27 | P=UL | Q=FA-NONE | R=0145-BELLEVIEW
+r10493: A=03 | B=03 | C=46 | D=46130000 | E=0.744 | F=2.387 | G=1.643 | H=Bay | I=FHWA-ER | J=ON | L=SR  389 | M=N EAST AVE | N=CR-28/11TH ST | O=DOUGLAS RD | P=UMJC | Q=STBG
+r10757: A=03 | B=03 | C=47 | D=47020000 | E=20.704 | F=21.068 | G=0.364 | H=Calhoun | I=FHWA-ER | J=ON | L=SR   71 | M=MAIN ST S | N=MAIN ST S | O=LT=NW ANGLE ST  RT=NE CLARK AVE | P=RMIA | Q=STBG | R=0175-BLOUNTSTOWN
+r10780: A=03 | B=03 | C=47 | D=47501001 | E=0.311 | F=0.433 | G=0.122 | H=Calhoun | I=FEMA | J=OFF | M=NE CHARLIE JOHN ST | P=RL | Q=FA-NONE
+r11567: A=03 | B=03 | C=49 | D=49900011 | E=0 | F=0.261 | G=0.261 | H=Franklin | I=FEMA | J=LOCAL | M=SE 5TH ST | N=SE AVE F | O=US-319/US-98/SR-30 | P=RL | Q=FA-NONE | R=0300-CARRABELLE
+r12262: A=03 | B=03 | C=53 | D=53000009 | E=0 | F=0.382 | G=0.382 | H=Jackson | I=FEMA | J=OFF | M=THREE RIVERS PARK RD | N=LAKESIDE RD | O=BOAT RAMP | P=RL | Q=FA-NONE
+r13166: A=03 | B=03 | C=55 | D=55590002 | E=0 | F=0.148 | G=0.148 | H=Leon | I=FHWA-ER | J=OFF | L=CR 1568 | M=BUCK LAKE RD | N=US-90/SR-10/MAHAN DR | O=SHOPPING CENTER | P=UMJC | Q=STBG
+r13227: A=03 | B=03 | C=56 | D=56000007 | E=10.641 | F=14.486 | G=3.845 | H=Liberty | I=FEMA | J=OFF | M=SW VILAS SUMNER RD | N=NFR 111 | O=SW SR-65 | P=RL | Q=FA-NONE
+r14709: A=05 | B=05 | C=70 | D=70000065 | E=0.325 | F=5.176 | G=4.851 | H=Brevard | I=FHWA-ER | J=OFF | M=N TROPICAL TRL | N=N TROPICAL TR | O=SR-3 | P=UMIC | Q=STBG
+r15477: A=02 | B=02 | C=71 | D=71590000 | E=0 | F=5.189 | G=5.189 | H=Clay | I=FHWA-ER | J=OFF | L=CR  315C | M=CR-315C | N=LT=CR-214  RT=CR-315C | O=SR-21 | P=RMJC | Q=STBG
+r17455: A=05 | B=05 | C=75 | D=75002000 | E=7.668 | F=7.717 | G=0.049 | H=Orange | I=FHWA-ER | J=ON | L=SR  482 | M=MCCOY RD | N=UNDPASNO: 750225 | P=UPAO | Q=STBG
+r17509: A=05 | B=05 | C=75 | D=75020000 | E=1.63 | F=1.675 | G=0.045 | H=Orange | I=FHWA-ER | J=ON | K=US  441 | L=SR  500 | M=N ORANGE BLOSSOM TRL | N=CANNERY WAY | P=UPAO | Q=NHS | R=1600-ORLANDO
+r17906: A=08 | B=05 | C=75 | D=75470000 | E=19.506 | F=20.582 | G=1.076 | H=Orange | I=FHWA-ER | J=ON | L=SR   91 | M=TPK MAINLINE SR 91 | P=UPAF | Q=NHS | R=2280-WINTER GARDEN
+r18375: A=05 | B=05 | C=77 | D=77000213 | E=1.408 | F=1.635 | G=0.227 | H=Seminole | I=FHWA-ER | J=OFF | M=WEST TOWN PKWY | N=WEST TOWN PKWY | O=SR-434 | P=UMJC | Q=STBG | R=0015-ALTAMONTE SPRINGS
+r18592: A=05 | B=05 | C=77 | D=77130500 | E=3.842 | F=5.692 | G=1.85 | H=Seminole | I=FHWA-ER | J=OFF | L=CR 4281 | M=TUSKAWILLA RD | P=UMA | Q=STBG | R=2291-WINTER SPRINGS
+r19480: A=05 | B=05 | C=79 | D=79000370 | E=0 | F=1.186 | G=1.186 | H=Volusia | I=FEMA | J=OFF | M=HULL RD | N=ORMOND SPORTS COMPLX | O=US-1 | P=UL | Q=FA-NONE | R=1605-ORMOND BEACH
+r21159: A=04 | B=04 | C=86 | D=86900023 | E=0 | F=0.227 | G=0.227 | H=Broward | I=FEMA | J=LOCAL | M=NW 71 ST | N=NW 82 ST | O=SOUTHGATE BLVD | P=UL | Q=FA-NONE | R=2072-TAMARAC
+r21703: A=06 | B=06 | C=87 | D=87000074 | E=0 | F=1.016 | G=1.016 | H=Miami-Dade | I=FHWA-ER | J=OFF | M=SW 82 AVE | N=SW 152 ST/CORAL REEF | O=SW 136 ST | P=UMJC | Q=STBG
+r22973: A=06 | B=06 | C=87 | D=87083500 | E=0 | F=1.325 | G=1.325 | H=Miami-Dade | I=FHWA-ER | J=OFF | M=S ROYAL POINCIANA BL | N=NW 42 AV | O=SECTION 87083501 | P=UMJC | Q=STBG | R=1385-MIAMI SPRINGS
+r23556: A=04 | B=04 | C=88 | D=88070000 | E=8.683 | F=13.952 | G=5.269 | H=Indian River | I=FHWA-ER | J=ON | L=SR  A1A | M=SR-A1A | N=SILVER SHORES RD | P=UMA | Q=STBG | R=0960-INDIAN RIVER SHORES
+r23766: A=04 | B=04 | C=89 | D=89030000 | E=20.301 | F=20.681 | G=0.38 | H=Martin | I=FHWA-ER | J=OFF | L=CR  A1A | M=SW DIXIE HWY | N=SW COLORADO AVE | O=UNDPASNO: 890152 | P=UMA | Q=STBG | R=2035-STUART
+r23870: A=04 | B=04 | C=89 | D=89900027 | E=0 | F=0.51 | G=0.51 | H=Martin | I=FEMA | J=LOCAL | M=SW SHAWNEE AVE/SW CH | N=SW 150 ST | O=SW FOX ST | P=UL | Q=FA-NONE
+r23914: A=04 | B=04 | C=89 | D=89900072 | E=0 | F=0.313 | G=0.313 | H=Martin | I=FEMA | J=LOCAL | M=SW JACKSON AVE | N=SW OSCEOLA ST | O=SW FOX ST | P=UL | Q=FA-NONE
+r23954: A=06 | B=06 | C=90 | D=90000015 | E=0.967 | F=1.243 | G=0.276 | H=Monroe | I=FHWA-ER | J=OFF | M=20 ST | N=DONALD AVE | O=FLAGLER AVE | P=UMJC | Q=STBG | R=1070-KEY WEST
+r26439: A=04 | B=04 | C=94 | D=94000096 | E=0 | F=0.496 | G=0.496 | H=St. Lucie | I=FEMA | J=OFF | M=MCCARTY RD | N=WILLIAMS RD | O=NEWELL RD | P=RL | Q=FA-NONE
+r26660: A=04 | B=04 | C=94 | D=94590000 | E=0 | F=3.224 | G=3.224 | H=St. Lucie | I=FHWA-ER | J=OFF | L=CR  607A | M=CR-607/ANGLE RD | N=SR-713/KINGS HWY | O=SR-68/ORANGE AVE | P=UMA | Q=STBG
+... last rows:
+r26724: A=04 | B=04 | C=94 | D=94900005 | E=0 | F=0.126 | G=0.126 | H=St. Lucie | I=FEMA | J=LOCAL | M=S 21 ST | N=KAUFMAN AVE | O=HAVANA AVE | P=UL | Q=FA-NONE | R=0665-FORT PIERCE
+r26725: A=04 | B=04 | C=94 | D=94900006 | E=0 | F=1.12 | G=1.12 | H=St. Lucie | I=FEMA | J=LOCAL | M=BIRCH ST/HAVANA AVE | N=NEBRASKA AVE | O=S 13 ST | P=UL | Q=FA-NONE | R=0665-FORT PIERCE
+r26726: A=04 | B=04 | C=94 | D=94900007 | E=0 | F=1.733 | G=1.733 | H=St. Lucie | I=FHWA-ER | J=OFF | M=SW CAMEO BLVD | N=PORT ST LUCIE BLVD | O=CROSSTOWN PKWY | P=UMIC | Q=STBG | R=1807-PORT ST. LUCIE
+r26727: A=04 | B=04 | C=94 | D=94900008 | E=0 | F=1.049 | G=1.049 | H=St. Lucie | I=FEMA | J=LOCAL | M=NW NORTH MACEDO BLVD | N=NW SELVITZ RD | O=NW ST JAMES DR | P=UL | Q=FA-NONE | R=1807-PORT ST. LUCIE
+r26728: A=04 | B=04 | C=94 | D=94900009 | E=0 | F=0.544 | G=0.544 | H=St. Lucie | I=FEMA | J=LOCAL | M=NW CURTIS ST | N=NW PRIMA VISTA BLVD | O=NW FLORESTA DR | P=UL | Q=FA-NONE | R=1807-PORT ST. LUCIE
+r26729: A=04 | B=04 | C=94 | D=94900010 | E=0 | F=1.399 | G=1.399 | H=St. Lucie | I=FEMA | J=LOCAL | M=SW KESTOR DR | N=SW DARWIN BLVD | O=SW BECKER RD | P=UL | Q=FA-NONE | R=1807-PORT ST. LUCIE
+r26730: A=04 | B=04 | C=94 | D=94900011 | E=0 | F=1.003 | G=1.003 | H=St. Lucie | I=FEMA | J=LOCAL | M=NW VOLUCIA DR | N=NW EAST TORINO PKWY | O=W BLANTON BLVD | P=UL | Q=FA-NONE | R=1807-PORT ST. LUCIE
+r26731: A=04 | B=04 | C=94 | D=94900012 | E=0 | F=0.625 | G=0.625 | H=St. Lucie | I=FEMA | J=LOCAL | M=TOM MACKE BLVD | N=BEGIN ROAD | O=SW DISCOVERY WY | P=UL | Q=FA-NONE | R=1807-PORT ST. LUCIE
+... column profiles (data rows below Excel row 1):
+  A [Managing District]: {"non_empty": 26730, "distinct": 8, "value_counts": {"05": 5958, "03": 4327, "04": 4179, "01": 3691, "02": 3288, "07": 3138, "06": 2030, "08": 119}}
+  B [Geographical District]: {"non_empty": 26730, "distinct": 7, "value_counts": {"05": 6016, "03": 4329, "04": 4216, "01": 3697, "02": 3290, "07": 3147, "06": 2035}}
+  C [COUNTY]: {"non_empty": 26730, "distinct": 67, "top_values": {"87": 1779, "86": 1627, "93": 1601, "75": 1421, "15": 1141, "16": 1072}}
+  D [ROADWAY]: {"non_empty": 26730, "distinct": 13788, "top_values": {"18010000": 39, "11010000": 34, "79580000": 31, "11090000": 29, "86100000": 28, "79010000": 27}}
+  E [BEGIN_POST]: {"non_empty": 26730, "numeric": 26730, "min": "0", "max": "49.263", "sum": "63751.366", "distinct": 7001, "top_values": {"0": 13467, "0.5": 28, "0.25": 22, "0.505": 18, "0.495": 15, "0.252": 14}}
+  F [END_POST]: {"non_empty": 26730, "numeric": 26730, "min": "0.001", "max": "63.676", "sum": "102101.922", "distinct": 9168, "top_values": {"1": 98, "0.5": 73, "0.25": 55, "0.248": 41, "0.505": 39, "2": 36}}
+  G [NETLNGTH]: {"non_empty": 26730, "numeric": 26730, "min": "0.001", "max": "47.324", "sum": "38350.556", "distinct": 5247, "top_values": {"1": 94, "0.25": 89, "0.5": 79, "0.125": 55, "0.505": 52, "0.005": 51}}
+  H [COUNTYNAME]: {"non_empty": 26730, "distinct": 67, "top_values": {"Miami-Dade": 1779, "Broward": 1627, "Palm Beach": 1601, "Orange": 1421, "Pinellas": 1141, "Polk": 1072}}
+  I [FUND]: {"non_empty": 26730, "distinct": 3, "value_counts": {"FHWA-ER": 18583, "FEMA": 8146, "UNKNOWN": 1}}
+  J [ON_OFF]: {"non_empty": 26729, "distinct": 3, "value_counts": {"OFF": 18509, "ON": 5458, "LOCAL": 2762}}
+  K [USROUTE]: {"non_empty": 2048, "distinct": 37, "top_values": {"US    1": 244, "US   17": 178, "US   27": 165, "US  441": 150, "US   41": 149, "US   98": 148}}
+  L [STROADNO]: {"non_empty": 10214, "distinct": 1605, "top_values": {"SR    5": 240, "SR  A1A": 191, "SR   25": 147, "SR   10": 140, "SR   15": 138, "SR   45": 122}}
+  M [LOCALNAM]: {"non_empty": 26717, "distinct": 13055, "top_values": {"I-95": 99, "I-75": 74, "MAIN ST": 71, "US-301": 64, "I-10": 59, "TPK MAINLINE SR 91": 57}}
+  N [BEGIN_NAME]: {"non_empty": 20313, "distinct": 12526, "top_values": {"DEAD END": 117, "US-90/SR-10": 91, "US-98/SR-30": 62, "UNSIGNED": 61, "US-1/SR-5": 53, "US-1": 45}}
+  O [END_NAME]: {"non_empty": 20253, "distinct": 12492, "top_values": {"DEAD END": 85, "US-1/SR-5": 82, "UNSIGNED": 77, "END OF PAVEMENT": 74, "US-90/SR-10": 74, "US-1": 58}}
+  P [FUNCLASS]: {"non_empty": 26729, "distinct": 14, "value_counts": {"UMJC": 6992, "UL": 4234, "UMA": 3289, "UMIC": 2940, "RL": 2871, "UPAO": 2751, "RMIC": 1067, "RMJC": 1013, "RPAO": 522, "RMIA": 458, "UPAF": 256, "UPAI": 233, "RPAI": 87, "RPAF": 16}}
+  Q [FASYS]: {"non_empty": 26729, "distinct": 3, "value_counts": {"STBG": 14723, "FA-NONE": 8146, "NHS": 3860}}
+  R [PLACECD]: {"non_empty": 13817, "distinct": 402, "top_values": {"1000-JACKSONVILLE": 617, "2075-TAMPA": 445, "1600-ORLANDO": 373, "2070-TALLAHASSEE": 300, "0645-FT. LAUDERDALE": 299, "1370-MIAMI": 271}}

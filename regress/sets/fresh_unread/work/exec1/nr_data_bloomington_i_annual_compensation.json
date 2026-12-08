@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_bloomington_i_annual_compensation",
+ "file": "nr_data_bloomington_i_annual_compensation.csv",
+ "questions": [
+  {
+   "question": "total records in parks and recreation",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8734",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = int((df['department'] == 'Parks & Recreation').sum())",
+   "qid": "nr_data_bloomington_i_annual_compensation#1",
+   "pass1": true,
+   "result": 8734,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total compensation for positive pay entries, nearest dollar",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "998016426",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = int(round(df[df['compensation'] > 0]['compensation'].sum()))",
+   "qid": "nr_data_bloomington_i_annual_compensation#2",
+   "pass1": true,
+   "result": 998016426,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average compensation among employees with positive earnings, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "32570.21",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = round(float(df[df['compensation'] > 0]['compensation'].mean()), 2)",
+   "qid": "nr_data_bloomington_i_annual_compensation#3",
+   "pass1": true,
+   "result": 32570.21,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all employee records in the dataset, what is the mean annual compensation rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "32513.97",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = round(float(df['compensation'].mean()), 2)",
+   "qid": "nr_data_bloomington_i_annual_compensation#4",
+   "pass1": true,
+   "result": 32513.97,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which city department accounts for the highest number of compensation records?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Parks & Recreation",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = str(df['department'].value_counts().index[0])",
+   "qid": "nr_data_bloomington_i_annual_compensation#5",
+   "pass1": true,
+   "result": "Parks & Recreation",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 job titles by record count",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Conversion\", \"Laborer\", \"Firefighter 1st Class\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_annual_compensation.csv')\nresult = df['title'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_bloomington_i_annual_compensation#6",
+   "pass1": true,
+   "result": [
+    "Conversion",
+    "Laborer",
+    "Firefighter 1st Class"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_nj_gov_traffic_counts_data.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 31747,
+   "cols": 15,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 18250
+}

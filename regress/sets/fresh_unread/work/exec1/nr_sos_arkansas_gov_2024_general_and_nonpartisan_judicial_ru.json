@@ -1,0 +1,94 @@
+{
+ "id": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru",
+ "file": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx",
+ "questions": [
+  {
+   "question": "total votes for jill stein and rudolph ware in arkansas county",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "22",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nfiltered = df[(df['county'] == 'ARKANSAS') & (df['choice'].str.contains('Jill Stein', na=False))]\nresult = int(filtered['total votes'].sum())",
+   "qid": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#1",
+   "pass1": true,
+   "result": 22,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average early votes per precinct for jill stein and rudolph ware in arkansas county",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "0.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nfiltered = df[(df['county'] == 'ARKANSAS') & (df['choice'].str.contains('Jill Stein', na=False))]\nresult = float(filtered['Early Vote'].mean())",
+   "qid": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#2",
+   "pass1": true,
+   "result": 0.5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all election contests and precincts statewide, how many individual precinct results recorded at least one provisional vote?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2735",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nresult = int((df['Provisional'] > 0).sum())",
+   "qid": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#3",
+   "pass1": true,
+   "result": 2735,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many in-person Election Day votes did the Jill Stein and Rudolph Ware ticket receive across all precincts in Arkansas County?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nfiltered = df[(df['county'] == 'ARKANSAS') & (df['choice'].str.contains('Jill Stein', na=False))]\nresult = int(filtered['Election Day'].sum())",
+   "qid": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#4",
+   "pass1": true,
+   "result": 7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which Arkansas county has the highest number of precinct contest records reported in the dataset?",
+   "sheet": "Sheet1",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "BENTON",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nresult = str(df['county'].value_counts().index[0])",
+   "qid": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#5",
+   "pass1": true,
+   "result": "BENTON",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 counties by number of precinct contest records",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"BENTON\", \"WASHINGTON\", \"SEBASTIAN\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx', sheet_name='Sheet1')\nresult = df['county'].value_counts().head(3).index.tolist()",
+   "qid": "nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru#6",
+   "pass1": true,
+   "result": [
+    "BENTON",
+    "WASHINGTON",
+    "SEBASTIAN"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

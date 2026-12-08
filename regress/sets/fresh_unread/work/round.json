@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-08",
+ "rule": "every fifth-round source downloaded and rendered with 3 or more questions that passed both checks; no split: the whole round is the never-read set",
+ "sources": 321,
+ "survivors": 311,
+ "dropped": {
+  "nr_education_alaska_g_dropout_rates_by_district_1991_2026": 0,
+  "nr_live_laborstats_al_ui_claimants_in_alaska_january_2015_to_o": 0,
+  "nr_elections_maryland_eligible_active_voters_by_county_2024_ge": 0,
+  "nr_tax_virginia_gov_transient_occupancy_tax_rates_by_localit": 0,
+  "nr_data_cnra_ca_gov_cdec_water_year_type_dataset": 0,
+  "nr_doe_louisiana_gov_2019_2020_per_pupil_expenditure_data": 0,
+  "nr_data_providenceri_fy2015_city_employee_salary_schedule": 2
+ },
+ "not_downloaded": [
+  "nr_outside_vermont_go_2026_general_election_constitutional_ame",
+  "nr_outside_vermont_go_2022_general_election_detailed_results_f",
+  "nr_city_milwaukee_gov_2016_nov_8_voter_turnout_by_ward_votertu"
+ ]
+}

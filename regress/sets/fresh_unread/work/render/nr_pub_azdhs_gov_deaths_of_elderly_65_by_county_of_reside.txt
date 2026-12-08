@@ -1,0 +1,34 @@
+FILE nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx (Excel workbook) with 1 sheet(s): ["T39"]
+
+### Sheet "T39": 29 rows x 18 columns (Excel rows 1..29, columns A..R)
+merged cells: A29:R29, B4:B5, A2:R2, A4:A5, C4:R4, A1:R1
+(whole sheet shown; Excel row numbers)
+r1: A=T39.  LEADING CAUSES OF DEATH AMONG ELDERLY (65 YEARS AND OLDER) BY COUNTY OF RESIDENCE,
+r2: A=ARIZONA, 2024
+r3: (blank)
+r4: A=Cause of death | B=ARIZONA | C=County of residence
+r5: C=Apache | D=Cochise | E=Coconino | F=Gila | G=Graham | H=Greenlee | I=La Paz | J=Maricopa | K=Mohave | L=Navajo | M=Pima | N=Pinal | O=Santa Cruz | P=Yavapai | Q=Yuma | R=Unknown
+r6: A=Diseases of heart | B=12514 | C=109 | D=268 | E=123 | F=176 | G=48 | H=16 | I=80 | J=6845 | K=754 | L=199 | M=1936 | N=836 | O=68 | P=701 | Q=338 | R=17
+r7: A=Malignant neoplasms | B=10385 | C=91 | D=259 | E=142 | F=126 | G=48 | H=8 | I=41 | J=5512 | K=645 | L=170 | M=1723 | N=652 | O=70 | P=624 | Q=264 | R=10
+r8: A=Malignant neoplasm of trachea, bronchus and lung | B=2,070† | C=6 | D=48 | E=20 | F=20 | G=11 | H=* | I=12 | J=1113 | K=166 | L=27 | M=310 | N=147 | O=9 | P=126 | Q=52 | R=*
+r9: A=Malignant neoplasm of lymphoid, hematopoietic and related tissue | B=1,070† | C=9 | D=34 | E=14 | F=12 | G=* | H=0 | I=* | J=596 | K=41 | L=12 | M=190 | N=69 | O=9 | P=55 | Q=22 | R=*
+r10: A=Malignant neoplasm of colon, rectum, and anus | B=880† | C=13 | D=18 | E=17 | F=10 | G=* | H=* | I=* | J=456 | K=64 | L=21 | M=148 | N=52 | O=8 | P=39 | Q=15 | R=*
+r11: A=Malignant neoplasm of pancreas | B=860† | C=8 | D=18 | E=10 | F=8 | G=* | H=* | I=* | J=511 | K=31 | L=13 | M=138 | N=50 | O=7 | P=34 | Q=23 | R=*
+r12: A=Malignant neoplasm of prostate | B=750† | C=8 | D=23 | E=11 | F=11 | G=* | H=0 | I=* | J=356 | K=64 | L=18 | M=132 | N=45 | O=* | P=64 | Q=8 | R=0
+r13: A=Malignant neoplasm of breast | B=640† | C=6 | D=20 | E=* | F=12 | G=* | H=0 | I=* | J=342 | K=28 | L=12 | M=124 | N=28 | O=6 | P=36 | Q=10 | R=*
+r14: A=Chronic lower respiratory diseases | B=3,270† | C=20 | D=116 | E=35 | F=51 | G=21 | H=* | I=21 | J=1611 | K=287 | L=84 | M=486 | N=236 | O=10 | P=214 | Q=72 | R=*
+r15: A=Cerebrovascular diseases | B=2,830† | C=26 | D=59 | E=29 | F=28 | G=14 | H=* | I=13 | J=1551 | K=129 | L=61 | M=518 | N=154 | O=20 | P=132 | Q=90 | R=*
+r16: A=Alzheimer's disease | B=2,630† | C=18 | D=44 | E=22 | F=26 | G=18 | H=* | I=* | J=1546 | K=133 | L=55 | M=365 | N=140 | O=16 | P=148 | Q=88 | R=*
+r17: A=Total accidents (unintentional injury) | B=2,110† | C=23 | D=49 | E=36 | F=21 | G=12 | H=* | I=16 | J=1154 | K=111 | L=38 | M=388 | N=99 | O=11 | P=96 | Q=46 | R=11
+r18: A=Falls | B=1,170† | C=7 | D=24 | E=18 | F=9 | G=6 | H=* | I=* | J=701 | K=37 | L=19 | M=217 | N=54 | O=* | P=55 | Q=10 | R=*
+r19: A=Motor vehicle accidents | B=260† | C=8 | D=11 | E=7 | F=* | G=* | H=0 | I=* | J=111 | K=8 | L=10 | M=62 | N=13 | O=* | P=18 | Q=* | R=*
+r20: A=Diabetes | B=1,720† | C=31 | D=40 | E=24 | F=26 | G=10 | H=* | I=11 | J=925 | K=65 | L=42 | M=270 | N=134 | O=14 | P=68 | Q=51 | R=*
+r21: A=Parkinson's disease | B=950† | C=6 | D=11 | E=10 | F=6 | G=* | H=* | I=* | J=559 | K=38 | L=13 | M=169 | N=54 | O=* | P=58 | Q=18 | R=*
+r22: A=Essential (primary) hypertension and hypertensive renal disease | B=900† | C=10 | D=11 | E=14 | F=6 | G=* | H=* | I=7 | J=524 | K=31 | L=19 | M=122 | N=76 | O=6 | P=48 | Q=21 | R=0
+r23: A=Influenza and pneumonia | B=750† | C=24 | D=30 | E=14 | F=11 | G=* | H=* | I=* | J=357 | K=33 | L=21 | M=132 | N=47 | O=* | P=36 | Q=27 | R=*
+r24: A=Nephritis, nephrotic syndrome and nephrosis | B=640† | C=6 | D=20 | E=9 | F=7 | G=* | H=0 | I=* | J=291 | K=50 | L=18 | M=132 | N=50 | O=7 | P=24 | Q=20 | R=*
+r25: A=COVID-19 | B=550† | C=* | D=15 | E=11 | F=6 | G=* | H=0 | I=* | J=298 | K=21 | L=9 | M=83 | N=37 | O=* | P=48 | Q=15 | R=*
+r26: A=Septicemia | B=340† | C=* | D=14 | E=* | F=* | G=* | H=* | I=0 | J=143 | K=8 | L=9 | M=80 | N=25 | O=* | P=10 | Q=31 | R=0
+r27: A=Total, all causes | B=53043 | C=538 | D=1267 | E=648 | F=673 | G=254 | H=53 | I=263 | J=28132 | K=3110 | L=957 | M=9069 | N=3272 | O=310 | P=2992 | Q=1390 | R=115
+r28: (blank)
+r29: A=Notes: * Cell suppressed due to count less than 6; † Sum rounded to nearest tens unit due ...

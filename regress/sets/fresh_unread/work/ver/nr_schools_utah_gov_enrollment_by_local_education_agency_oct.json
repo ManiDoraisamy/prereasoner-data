@@ -1,0 +1,35 @@
+{
+ "id": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct",
+ "answers": [
+  {
+   "id": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\nsd_idx = df[df[0] == 'School District'].index\n# First occurrence at row 2 (0-indexed) is Totals, second at row 14 is section header\nstart_idx = sd_idx[1] + 1\nend_idx = df[df[0] == 'Charter School'].index[1]\ndistricts_df = df.iloc[start_idx:end_idx].copy()\n\noct_col = df.iloc[1][df.iloc[1] == 'Oct 2025'].index[0]\nresult = int((districts_df[oct_col] > 50000).sum())"
+  },
+  {
+   "id": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#2",
+   "answer": "1689",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\nsd_idx = df[df[0] == 'School District'].index\nstart_idx = sd_idx[1] + 1\nend_idx = df[df[0] == 'Charter School'].index[1]\ndistricts_df = df.iloc[start_idx:end_idx].copy()\n\noct_col = df.iloc[1][df.iloc[1] == 'Oct 2025'].index[0]\nunder_1000 = districts_df[districts_df[oct_col] < 1000]\nresult = int(under_1000[oct_col].sum())"
+  },
+  {
+   "id": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#3",
+   "answer": "284",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\nsd_idx = df[df[0] == 'School District'].index\nstart_idx = sd_idx[1] + 1\nend_idx = df[df[0] == 'Charter School'].index[1]\ndistricts_df = df.iloc[start_idx:end_idx].copy()\n\noct21_col = df.iloc[1][df.iloc[1] == 'Oct 2021'].index[0]\nunder_500 = districts_df[districts_df[oct21_col] < 500]\nresult = float(under_500[oct21_col].mean())"
+  },
+  {
+   "id": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#4",
+   "answer": "261968",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\nsd_idx = df[df[0] == 'School District'].index\nstart_idx = sd_idx[1] + 1\nend_idx = df[df[0] == 'Charter School'].index[1]\ndistricts_df = df.iloc[start_idx:end_idx].copy()\n\noct_col = df.iloc[1][df.iloc[1] == 'Oct 2025'].index[0]\nresult = int(districts_df[districts_df[oct_col] > 50000][oct_col].sum())"
+  },
+  {
+   "id": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#5",
+   "answer": "[\"Alpine\", \"Davis\", \"Jordan\", \"Granite\", \"Nebo\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\nsd_idx = df[df[0] == 'School District'].index\nstart_idx = sd_idx[1] + 1\nend_idx = df[df[0] == 'Charter School'].index[1]\ndistricts_df = df.iloc[start_idx:end_idx].copy()\n\noct_col = df.iloc[1][df.iloc[1] == 'Oct 2025'].index[0]\ntop5 = districts_df.sort_values(by=oct_col, ascending=False).head(5)\nresult = top5[0].tolist()"
+  },
+  {
+   "id": "nr_schools_utah_gov_enrollment_by_local_education_agency_oct#6",
+   "answer": "Jordan",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx', sheet_name='Enrollment by LEA 2025', header=None)\nsd_idx = df[df[0] == 'School District'].index\nstart_idx = sd_idx[1] + 1\nend_idx = df[df[0] == 'Charter School'].index[1]\ndistricts_df = df.iloc[start_idx:end_idx].copy()\n\noct_col = df.iloc[1][df.iloc[1] == 'Oct 2025'].index[0]\nsubset = districts_df[districts_df[0].isin(['Granite', 'Jordan'])]\nresult = str(subset.sort_values(by=oct_col, ascending=False).iloc[0][0])"
+  }
+ ]
+}

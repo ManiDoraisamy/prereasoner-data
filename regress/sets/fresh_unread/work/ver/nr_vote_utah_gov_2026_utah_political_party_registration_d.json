@@ -1,0 +1,35 @@
+{
+ "id": "nr_vote_utah_gov_2026_utah_political_party_registration_d",
+ "answers": [
+  {
+   "id": "nr_vote_utah_gov_2026_utah_political_party_registration_d#1",
+   "answer": "38072",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vote_utah_gov_2026_utah_political_party_registration_d.xlsx', sheet_name='Sheet1', header=None)\n\n# Active voters section: rows 2 to 10 (pandas index 1 to 9)\n# Column C is index 2 (2026-01-05)\n# Exclude Unaffiliated (index 9) and Total Active Voters (index 10)\nactive_parties = df.iloc[1:9, [1, 2]].dropna()\nactive_parties.columns = ['party', 'count']\nactive_parties['count'] = pd.to_numeric(active_parties['count'])\n\nfiltered = active_parties[active_parties['count'] < 50000]\nresult = int(filtered['count'].sum())"
+  },
+  {
+   "id": "nr_vote_utah_gov_2026_utah_political_party_registration_d#2",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vote_utah_gov_2026_utah_political_party_registration_d.xlsx', sheet_name='Sheet1', header=None)\n\n# Date 2026-06-08 is column Z (index 25)\n# Active voters parties: rows 2 to 9 (indices 1 to 8)\n# Exclude Unaffiliated (index 9) and Total Active Voters (index 10)\nactive_parties = df.iloc[1:9, [1, 25]].copy()\nactive_parties.columns = ['party', 'count']\nactive_parties['count'] = pd.to_numeric(active_parties['count']).fillna(0)\n\nresult = int((active_parties['count'] > 10000).sum())"
+  },
+  {
+   "id": "nr_vote_utah_gov_2026_utah_political_party_registration_d#3",
+   "answer": "2026-04-06",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vote_utah_gov_2026_utah_political_party_registration_d.xlsx', sheet_name='Sheet1', header=None)\n\ndates = df.iloc[0, 2:]\ntotal_active = df.iloc[10, 2:]\n\ns = pd.Series(pd.to_numeric(total_active).values, index=pd.to_datetime(dates).dt.strftime('%Y-%m-%d'))\ns = s.dropna()\nresult = s[s > 1770000].index[0]"
+  },
+  {
+   "id": "nr_vote_utah_gov_2026_utah_political_party_registration_d#4",
+   "answer": "3190",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vote_utah_gov_2026_utah_political_party_registration_d.xlsx', sheet_name='Sheet1', header=None)\n\n# Active voters section: rows 2 to 9 (indices 1 to 8, excluding Unaffiliated and Total)\nactive_parties = df.iloc[1:9, [1, 2]].dropna()\nactive_parties.columns = ['party', 'count']\nactive_parties['count'] = pd.to_numeric(active_parties['count'])\n\nfiltered = active_parties[active_parties['count'] < 10000]\nresult = float(filtered['count'].mean())\nif result.is_integer():\n    result = int(result)"
+  },
+  {
+   "id": "nr_vote_utah_gov_2026_utah_political_party_registration_d#5",
+   "answer": "9956",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vote_utah_gov_2026_utah_political_party_registration_d.xlsx', sheet_name='Sheet1', header=None)\n\n# Inactive voters section: rows 12 to 19 (indices 11 to 18, excluding Unaffiliated and Total)\ninactive_parties = df.iloc[11:19, [1, 2]].dropna()\ninactive_parties.columns = ['party', 'count']\ninactive_parties['count'] = pd.to_numeric(inactive_parties['count'])\n\nfiltered = inactive_parties[inactive_parties['count'] < 10000]\nresult = int(filtered['count'].sum())"
+  },
+  {
+   "id": "nr_vote_utah_gov_2026_utah_political_party_registration_d#6",
+   "answer": "[\"Republican\", \"Democratic\", \"Independent American\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_vote_utah_gov_2026_utah_political_party_registration_d.xlsx', sheet_name='Sheet1', header=None)\n\n# Total section: rows 22 to 29 (indices 21 to 28, excluding Unaffiliated and Total)\ntotal_parties = df.iloc[21:29, [1, 25]].copy()\ntotal_parties.columns = ['party', 'count']\ntotal_parties['count'] = pd.to_numeric(total_parties['count']).fillna(0)\n\ntop3 = total_parties.sort_values(by='count', ascending=False).head(3)\nresult = top3['party'].tolist()"
+  }
+ ]
+}

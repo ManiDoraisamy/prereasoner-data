@@ -1,0 +1,90 @@
+{
+ "id": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio",
+ "file": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx",
+ "questions": [
+  {
+   "question": "how many congressional districts have 5,000 or more railroad clients?",
+   "sheet": "Size Order",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='Size Order', header=None)\ndistricts = df[pd.to_numeric(df[0], errors='coerce').notna()].copy()\nclients = pd.to_numeric(districts[6], errors='coerce')\nresult = int((clients >= 5000).sum())",
+   "qid": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#1",
+   "pass1": true,
+   "result": 13,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across the congressional districts in Nebraska, what was the average number of total railroad clients?",
+   "sheet": "State Order",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7964",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='State Order', header=None)\ndistricts = df[pd.to_numeric(df[0], errors='coerce').notna()].copy()\nne_districts = districts[districts[2].astype(str).str.strip() == 'NE']\nresult = int(pd.to_numeric(ne_districts[6]).mean())",
+   "qid": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#2",
+   "pass1": true,
+   "result": 7964,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total active railroad employees across all oregon districts",
+   "sheet": "State Order",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1829",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='State Order', header=None)\ndistricts = df[pd.to_numeric(df[0], errors='coerce').notna()].copy()\nor_districts = districts[districts[2].astype(str).str.strip() == 'OR']\nresult = int(pd.to_numeric(or_districts[10]).sum())",
+   "qid": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#3",
+   "pass1": true,
+   "result": 1829,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all congressional districts in New Mexico, what is the total number of railroad beneficiaries and active workers combined?",
+   "sheet": "State Order",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5046",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='State Order', header=None)\ndistricts = df[pd.to_numeric(df[0], errors='coerce').notna()].copy()\nnm_districts = districts[districts[2].astype(str).str.strip() == 'NM']\nresult = int(pd.to_numeric(nm_districts[6]).sum())",
+   "qid": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#4",
+   "pass1": true,
+   "result": 5046,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "state with the highest overall count of railroad clients",
+   "sheet": "State Order",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "TX",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='State Order', header=None)\ndistricts = df[pd.to_numeric(df[0], errors='coerce').notna()].copy()\ndistricts['state'] = districts[2].astype(str).str.strip()\ndistricts['clients'] = pd.to_numeric(districts[6], errors='coerce')\ntotals_by_state = districts.groupby('state')['clients'].sum()\nresult = str(totals_by_state.idxmax())",
+   "qid": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#5",
+   "pass1": true,
+   "result": "TX",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did Nebraska have more active railroad workers than New Jersey overall?",
+   "sheet": "State Order",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_rrb_gov_benefits_and_beneficiaries_by_congressio.xlsx', sheet_name='State Order', header=None)\ndistricts = df[pd.to_numeric(df[0], errors='coerce').notna()].copy()\ndistricts['state'] = districts[2].astype(str).str.strip()\ndistricts['workers'] = pd.to_numeric(districts[10], errors='coerce')\nworkers_by_state = districts.groupby('state')['workers'].sum()\nresult = 'yes' if workers_by_state.get('NE', 0) > workers_by_state.get('NJ', 0) else 'no'",
+   "qid": "nr_rrb_gov_benefits_and_beneficiaries_by_congressio#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

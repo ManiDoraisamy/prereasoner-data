@@ -1,0 +1,66 @@
+{
+ "id": "nr_elections_cdn_sos_general_election_november_5_2024_preside",
+ "file": "nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx",
+ "questions": [
+  {
+   "question": "how many counties did trump win over harris?",
+   "sheet": "SOV Statewide Contest Details",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\nharris_col = [c for c in df.columns if 'Harris' in str(df.iloc[0, c]).replace('\\n', ' ')][0]\ntrump_col = [c for c in df.columns if 'Trump' in str(df.iloc[0, c]).replace('\\n', ' ')][0]\ncounties = df[df[0].notna() & ~df[0].astype(str).str.strip().isin(['Percent', 'State Totals']) & (df.index >= 2)]\ntrump_wins = counties[pd.to_numeric(counties[trump_col]) > pd.to_numeric(counties[harris_col])]\nresult = len(trump_wins)",
+   "qid": "nr_elections_cdn_sos_general_election_november_5_2024_preside#1"
+  },
+  {
+   "question": "total votes for jill stein in counties where harris got over 500k votes",
+   "sheet": "SOV Statewide Contest Details",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "84076",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\nharris_col = [c for c in df.columns if 'Harris' in str(df.iloc[0, c]).replace('\\n', ' ')][0]\nstein_col = [c for c in df.columns if 'Stein' in str(df.iloc[0, c]).replace('\\n', ' ')][0]\ncounties = df[df[0].notna() & ~df[0].astype(str).str.strip().isin(['Percent', 'State Totals']) & (df.index >= 2)]\nfiltered = counties[pd.to_numeric(counties[harris_col]) > 500000]\nresult = int(pd.to_numeric(filtered[stein_col]).sum())",
+   "qid": "nr_elections_cdn_sos_general_election_november_5_2024_preside#2"
+  },
+  {
+   "question": "Across all California counties, what was the average number of votes cast for Robert F. Kennedy Jr., rounded to two decimal places?",
+   "sheet": "SOV Statewide Contest Details",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3407.67",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\nkennedy_col = [c for c in df.columns if 'Kennedy' in str(df.iloc[0, c]).replace('\\n', ' ')][0]\ncounties = df[df[0].notna() & ~df[0].astype(str).str.strip().isin(['Percent', 'State Totals']) & (df.index >= 2)]\nresult = round(float(pd.to_numeric(counties[kennedy_col]).mean()), 2)",
+   "qid": "nr_elections_cdn_sos_general_election_november_5_2024_preside#3"
+  },
+  {
+   "question": "What was the total number of votes cast for Donald J. Trump in counties where Kamala D. Harris received at least 70% of the vote?",
+   "sheet": "SOV Statewide Contest Details",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "395457",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\nharris_col = [c for c in df.columns if 'Harris' in str(df.iloc[0, c]).replace('\\n', ' ')][0]\ntrump_col = [c for c in df.columns if 'Trump' in str(df.iloc[0, c]).replace('\\n', ' ')][0]\ncounties = df[df[0].notna() & ~df[0].astype(str).str.strip().isin(['Percent', 'State Totals']) & (df.index >= 2)]\nvote_cols = list(range(1, 8))\ntotals = counties[vote_cols].apply(pd.to_numeric, errors='coerce').sum(axis=1)\nharris_pct = pd.to_numeric(counties[harris_col]) / totals\nresult = int(pd.to_numeric(counties.loc[harris_pct >= 0.70, trump_col]).sum())",
+   "qid": "nr_elections_cdn_sos_general_election_november_5_2024_preside#4"
+  },
+  {
+   "question": "Which three counties cast the highest number of votes for Green Party candidate Jill Stein?",
+   "sheet": "SOV Statewide Contest Details",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Los Angeles\", \"Orange\", \"San Diego\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\nstein_col = [c for c in df.columns if 'Stein' in str(df.iloc[0, c]).replace('\\n', ' ')][0]\ncounties = df[df[0].notna() & ~df[0].astype(str).str.strip().isin(['Percent', 'State Totals']) & (df.index >= 2)].copy()\ncounties['stein_votes'] = pd.to_numeric(counties[stein_col])\nresult = counties.sort_values(by='stein_votes', ascending=False).head(3)[0].tolist()",
+   "qid": "nr_elections_cdn_sos_general_election_november_5_2024_preside#5"
+  },
+  {
+   "question": "which county had more votes for trump, riverside or san bernardino?",
+   "sheet": "SOV Statewide Contest Details",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Riverside",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\ntrump_col = [c for c in df.columns if 'Trump' in str(df.iloc[0, c]).replace('\\n', ' ')][0]\ncounties = df[df[0].notna() & ~df[0].astype(str).str.strip().isin(['Percent', 'State Totals']) & (df.index >= 2)]\nr_votes = pd.to_numeric(counties[counties[0].str.strip() == 'Riverside'][trump_col]).values[0]\nsb_votes = pd.to_numeric(counties[counties[0].str.strip() == 'San Bernardino'][trump_col]).values[0]\nresult = 'Riverside' if r_votes > sb_votes else 'San Bernardino'",
+   "qid": "nr_elections_cdn_sos_general_election_november_5_2024_preside#6"
+  }
+ ]
+}

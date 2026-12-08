@@ -1,0 +1,102 @@
+FILE nr_pa_gov_2025_county_data_pursuant_to_the_judicia.xlsx (Excel workbook) with 7 sheet(s): ["Registered and Eligible Voters", "Confirmation Notices", "Returned_Undeliverable", "Returned_No Response", "Voters Removed", "Voters Removed_NoResponse", "Voters Removed_Death"]
+
+### Sheet "Registered and Eligible Voters": 7 rows x 4 columns (Excel rows 1..7, columns A..D)
+merged cells: A1:D1
+(whole sheet shown; Excel row numbers)
+r1: A=i. Total Number of Registered and Eligible Voters, including:\n\nA.     Total Number of Ac...
+r2: A=County Name | B=Active | C=Inactive | D=Total
+r3: A=CARBON | B=43231 | C=2281 | D=45512
+r4: A=CUMBERLAND | B=171993 | C=9660 | D=181653
+r5: A=INDIANA | B=48100 | C=1098 | D=49198
+r6: A=LUZERNE | B=194545 | C=11106 | D=205651
+r7: A=WASHINGTON | B=139732 | C=5328 | D=145060
+
+### Sheet "Confirmation Notices": 15 rows x 4 columns (Excel rows 1..15, columns A..D)
+merged cells: A1:D1, A9:D9, A2:D2
+(whole sheet shown; Excel row numbers)
+r1: A=ii.   Total number of confirmation notices sent to registered voters (response to EAVS Que...
+r2: A=NCOA
+r3: A=County Name | B=Title | C=Description | D=Total
+r4: A=CARBON | B=National Change of Address | C=Notices Mailed | D=2078
+r5: A=CUMBERLAND | B=National Change of Address | C=Notices Mailed | D=2578
+r6: A=INDIANA | B=National Change of Address | C=Notices Mailed | D=465
+r7: A=LUZERNE | B=National Change of Address | C=Notices Mailed | D=2249
+r8: A=WASHINGTON | B=National Change of Address | C=Notices Mailed | D=1534
+r9: A=AVN
+r10: A=County Name | B=Title | C=Description | D=Total
+r11: A=CARBON | B=Address Verification Notices | C=Notices Mailed | D=572
+r12: A=CUMBERLAND | B=Address Verification Notices | C=Notices Mailed | D=3335
+r13: A=INDIANA | B=Address Verification Notices | C=Notices Mailed | D=671
+r14: A=LUZERNE | B=Address Verification Notices | C=Notices Mailed | D=2770
+r15: A=WASHINGTON | B=Address Verification Notices | C=Notices Mailed | D=2532
+
+### Sheet "Returned_Undeliverable": 15 rows x 4 columns (Excel rows 1..15, columns A..D)
+merged cells: A1:D1, A9:D9, A2:D2
+(whole sheet shown; Excel row numbers)
+r1: A=iii.   Total number of confirmation notices returned as undeliverable (response to EAVS Qu...
+r2: A=NCOA
+r3: A=County Name | B=Title | C=Description | D=Total
+r4: A=CARBON | B=National Change of Address | C=Returned Undeliverable | D=2
+r5: A=CUMBERLAND | B=National Change of Address | C=Returned Undeliverable | D=84
+r6: A=INDIANA | B=National Change of Address | C=Returned Undeliverable | D=3
+r7: A=LUZERNE | B=National Change of Address | C=Returned Undeliverable | D=88
+r8: A=WASHINGTON | B=National Change of Address | C=Returned Undeliverable | D=52
+r9: A=AVN
+r10: A=County Name | B=Title | C=Description | D=Total
+r11: A=CARBON | B=Address Verification Notices | C=Returned Undeliverable | D=7
+r12: A=CUMBERLAND | B=Address Verification Notices | C=Returned Undeliverable | D=539
+r13: A=INDIANA | B=Address Verification Notices | C=Returned Undeliverable | D=31
+r14: A=LUZERNE | B=Address Verification Notices | C=Returned Undeliverable | D=340
+r15: A=WASHINGTON | B=Address Verification Notices | C=Returned Undeliverable | D=685
+
+### Sheet "Returned_No Response": 15 rows x 4 columns (Excel rows 1..15, columns A..D)
+merged cells: A1:D1, A9:D9, A2:D2
+(whole sheet shown; Excel row numbers)
+r1: A=iv.   Total number of confirmation notices returned for unknown reasons or no response (re...
+r2: A=NCOA
+r3: A=County Name | B=Title | C=Description | D=Total
+r4: A=CARBON | B=National Change of Address | C=Non Response | D=2019
+r5: A=CUMBERLAND | B=National Change of Address | C=Non Response | D=1895
+r6: A=INDIANA | B=National Change of Address | C=Non Response | D=0
+r7: A=LUZERNE | B=National Change of Address | C=Non Response | D=1804
+r8: A=WASHINGTON | B=National Change of Address | C=Non Response | D=1130
+r9: A=AVN
+r10: A=County Name | B=Title | C=Description | D=Total
+r11: A=CARBON | B=Address Verification Notices | C=Non Response | D=0
+r12: A=CUMBERLAND | B=Address Verification Notices | C=Non Response | D=0
+r13: A=INDIANA | B=Address Verification Notices | C=Non Response | D=0
+r14: A=LUZERNE | B=Address Verification Notices | C=Non Response | D=1656
+r15: A=WASHINGTON | B=Address Verification Notices | C=Non Response | D=0
+
+### Sheet "Voters Removed": 7 rows x 2 columns (Excel rows 1..7, columns A..B)
+merged cells: A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=v.   Total number of voters removed from the voter registration rolls (response to EAVS Qu...
+r2: A=County | B=Total Voters Removed
+r3: A=CARBON | B=1785
+r4: A=CUMBERLAND | B=7596
+r5: A=INDIANA | B=1830
+r6: A=LUZERNE | B=6252
+r7: A=WASHINGTON | B=4910
+
+### Sheet "Voters Removed_NoResponse": 7 rows x 4 columns (Excel rows 1..7, columns A..D)
+merged cells: A1:D1
+(whole sheet shown; Excel row numbers)
+r1: A=vi.   Total number of voters removed from the voter registration rolls for failure to resp...
+r2: A=County Name | B=Title | C=Description | D=Total
+r3: A=CARBON | B=Inactive Voters Cancelled | C=•   Inactive Status for Two Federal General Election Cycles | D=0
+r4: A=CUMBERLAND | B=Inactive Voters Cancelled | C=•   Inactive Status for Two Federal General Election Cycles | D=0
+r5: A=INDIANA | B=Inactive Voters Cancelled | C=•   Inactive Status for Two Federal General Election Cycles | D=0
+r6: A=LUZERNE | B=Inactive Voters Cancelled | C=•   Inactive Status for Two Federal General Election Cycles | D=0
+r7: A=WASHINGTON | B=Inactive Voters Cancelled | C=•   Inactive Status for Two Federal General Election Cycles | D=0
+
+### Sheet "Voters Removed_Death": 7 rows x 3 columns (Excel rows 1..7, columns A..C)
+merged cells: A1:C1
+(whole sheet shown; Excel row numbers)
+r1: A=vii.   Total number of voters removed from the voter registration rolls due to death (resp...
+r2: A=County Name | B=Description | C=Total
+r3: A=CARBON | B=Voter's Death | C=590
+r4: A=CUMBERLAND | B=Voter's Death | C=2001
+r5: A=INDIANA | B=Voter's Death | C=678
+r6: A=LUZERNE | B=Voter's Death | C=2665
+r7: A=WASHINGTON | B=Voter's Death | C=2013

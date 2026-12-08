@@ -1,0 +1,35 @@
+{
+ "id": "nr_budget_harriscount_fy2027_adopted_budget_volume_i",
+ "answers": [
+  {
+   "id": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#1",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='Other General Fund Group', header=None)\n# Header is at row 4 (index 3)\n# Columns: B=Fund, C=Name, D=FY2026 Adopted, E=FY2026 Actuals, F=FY2027 Adopted\ndf_data = df.iloc[4:13] # rows 5 to 13 (exclude total at row 14)\n# Column F is index 5\nfy27 = pd.to_numeric(df_data[5], errors='coerce')\nresult = int((fy27 > 50000000).sum())"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#2",
+   "answer": "2885698.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='General Fund', header=None)\n# Probate courts are rows 81-85 (indices 80-84)\nprobate_rows = df[df[2].astype(str).str.contains('Probate Court', case=False, na=False)]\n# Column F is index 5 (FY2027 Adopted)\nresult = float(pd.to_numeric(probate_rows[5]).mean())"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#3",
+   "answer": "350979883",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='General Fund', header=None)\n# Constable precincts are in column C (index 2), B is index 1\nconstables = df[df[2].astype(str).str.startswith('Constable, Pct')]\nresult = int(pd.to_numeric(constables[5]).sum())"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#4",
+   "answer": "7332908",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='Forfeited Asset Funds', header=None)\n# Department is column E (index 4), FY27 Adopted is column H (index 7)\nda_funds = df[df[4].astype(str).str.strip() == 'District Attorney']\nresult = int(pd.to_numeric(da_funds[7]).sum())"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#5",
+   "answer": "[\"Mobility Fund\", \"Public Improvement Contingency Fund\", \"Infrastructure Fund\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='Other General Fund Group', header=None)\ndf_data = df.iloc[4:13].copy()\ndf_data[5] = pd.to_numeric(df_data[5])\ntop3 = df_data.sort_values(by=5, ascending=False).head(3)\nresult = top3[2].tolist()"
+  },
+  {
+   "id": "nr_budget_harriscount_fy2027_adopted_budget_volume_i#6",
+   "answer": "Sheriff - Patrol & Administration",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_budget_harriscount_fy2027_adopted_budget_volume_i.xlsx', sheet_name='General Fund', header=None)\npatrol = df[df[2] == 'Sheriff - Patrol & Administration'][5].values[0]\ndetention = df[df[2] == 'Sheriff - Detention'][5].values[0]\nresult = 'Sheriff - Patrol & Administration' if patrol > detention else 'Sheriff - Detention'"
+  }
+ ]
+}

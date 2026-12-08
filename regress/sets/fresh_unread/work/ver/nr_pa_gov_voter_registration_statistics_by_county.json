@@ -1,0 +1,25 @@
+{
+ "id": "nr_pa_gov_voter_registration_statistics_by_county",
+ "answers": [
+  {
+   "id": "nr_pa_gov_voter_registration_statistics_by_county#1",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_voter_registration_statistics_by_county.xlsx', sheet_name='Reg Voter', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('CountyName', case=False, na=False).any():\n        header_row = idx\n        break\n\ndf_data = df.iloc[header_row + 1:].copy()\ndf_data.columns = df.iloc[header_row]\ndf_data = df_data[df_data['CountyName'].notna()]\ndf_data = df_data[~df_data['CountyName'].astype(str).str.contains('Total', case=False)]\nrep_voters = pd.to_numeric(df_data['Rep'], errors='coerce')\nresult = int((rep_voters > 100000).sum())"
+  },
+  {
+   "id": "nr_pa_gov_voter_registration_statistics_by_county#2",
+   "answer": "17983.880597014925",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_voter_registration_statistics_by_county.xlsx', sheet_name='Reg Voter', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('CountyName', case=False, na=False).any():\n        header_row = idx\n        break\n\ndf_data = df.iloc[header_row + 1:].copy()\ndf_data.columns = df.iloc[header_row]\ndf_data = df_data[df_data['CountyName'].notna()]\ndf_data = df_data[~df_data['CountyName'].astype(str).str.contains('Total', case=False)]\nresult = float(pd.to_numeric(df_data['No Aff'], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_pa_gov_voter_registration_statistics_by_county#5",
+   "answer": "[\"PHILADELPHIA\", \"ALLEGHENY\", \"MONTGOMERY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_voter_registration_statistics_by_county.xlsx', sheet_name='All by Age', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('18 to 24', case=False, na=False).any():\n        header_row = idx\n        break\n\ndf_data = df.iloc[header_row + 1:].copy()\ndf_data.columns = df.iloc[header_row]\ncounty_col = df_data.columns[0]\ndf_data = df_data[df_data[county_col].notna()]\ndf_data = df_data[~df_data[county_col].astype(str).str.contains('Total', case=False)]\ndf_data['18 to 24'] = pd.to_numeric(df_data['18 to 24'], errors='coerce')\ndf_sorted = df_data.sort_values(by='18 to 24', ascending=False)\nresult = df_sorted[county_col].head(3).tolist()"
+  },
+  {
+   "id": "nr_pa_gov_voter_registration_statistics_by_county#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_voter_registration_statistics_by_county.xlsx', sheet_name='Dem by Age', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('75\\\\+', case=False, na=False).any():\n        header_row = idx\n        break\n\ndf_data = df.iloc[header_row + 1:].copy()\ndf_data.columns = df.iloc[header_row]\ncounty_col = df_data.columns[0]\ncol_75 = [c for c in df_data.columns if '75' in str(c)][0]\n\nallegheny = pd.to_numeric(df_data[df_data[county_col].astype(str).str.strip().str.upper() == 'ALLEGHENY'][col_75].values[0])\nphilly = pd.to_numeric(df_data[df_data[county_col].astype(str).str.strip().str.upper() == 'PHILADELPHIA'][col_75].values[0])\n\nresult = \"yes\" if allegheny > philly else \"no\""
+  }
+ ]
+}

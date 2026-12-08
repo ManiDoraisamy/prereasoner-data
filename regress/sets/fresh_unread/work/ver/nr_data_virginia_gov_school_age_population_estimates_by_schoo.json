@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_school_age_population_estimates_by_schoo",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2024', header=None)\n# Header is at row 5 (Excel row 6)\ndata = df.iloc[6:141].copy()\ndata[1] = pd.to_numeric(data[1], errors='coerce')\nresult = int((data[1] >= 50000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#2",
+   "answer": "1543",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2024', header=None)\ndata = df.iloc[6:141].copy()\ntowns = data[data[0].astype(str).str.contains('town', case=False, na=False)]\nresult = int(pd.to_numeric(towns[3], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#3",
+   "answer": "1560",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2024', header=None)\ndata = df.iloc[6:141].copy()\ndata[2] = pd.to_numeric(data[2], errors='coerce')\ndata[3] = pd.to_numeric(data[3], errors='coerce')\nfiltered = data[data[3] >= 100000]\nresult = filtered[2].mean()\nif result.is_integer():\n    result = int(result)"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#4",
+   "answer": "600281",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2023', header=None)\ndata = df.iloc[6:141].copy()\ndata[1] = pd.to_numeric(data[1], errors='coerce')\ndata[2] = pd.to_numeric(data[2], errors='coerce')\nresult = int(data[data[2] >= 500][1].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#5",
+   "answer": "[\"Fairfax County\", \"Prince William County\", \"Loudoun County\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2024', header=None)\ndata = df.iloc[6:141].copy()\ndata[1] = pd.to_numeric(data[1], errors='coerce')\ntop3 = data.sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#6",
+   "answer": "Norfolk City",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2024', header=None)\ndata = df.iloc[6:141].copy()\ndata[3] = pd.to_numeric(data[3], errors='coerce')\nfiltered = data[data[0].isin(['Richmond City', 'Norfolk City'])]\nresult = filtered.sort_values(by=3, ascending=False).iloc[0][0]"
+  }
+ ]
+}

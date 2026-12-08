@@ -1,0 +1,35 @@
+{
+ "id": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025",
+ "answers": [
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#1",
+   "answer": "1360000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T3', header=None)\n# Find rows for 2024 months July through December\nmonths = ['July', 'August', 'September', 'October', 'November', 'December']\n# Year 2024 is at row index 3 (Excel row 4)\nmask = df[0].astype(str).str.strip().isin(months) & (df.index < 13)\nvals = pd.to_numeric(df.loc[mask, 1], errors='coerce')\nresult = float(vals.mean())\n"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#2",
+   "answer": "908025",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T9', header=None)\n# 2025 section starts around row 11 (Excel row 12 is '2025')\n# Months: January through June 2025 (Excel rows 13 to 18)\n# Column C is Asia (index 2)\nrow_2025 = df[df[0].astype(str).str.strip() == '2025'].index[0]\ndf_2025 = df.iloc[row_2025 + 1 : row_2025 + 7]\nresult = int(pd.to_numeric(df_2025[2], errors='coerce').sum())\n"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#3",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T7', header=None)\n# 'Ore and concentrate (zinc content)' is between Excel row 5 and row 15\nstart_idx = df[df[0].astype(str).str.contains('Ore and concentrate', na=False)].index[0] + 1\nend_idx = df[df[0].astype(str).str.strip() == 'Total'].index[0]\nore_df = df.iloc[start_idx:end_idx].copy()\nore_df = ore_df[~ore_df[0].astype(str).str.strip().str.lower().isin(['total', 'other'])]\n# Column D (index 3) is January-June 2025\nvals = pd.to_numeric(ore_df[3], errors='coerce')\nresult = int((vals > 1000).sum())\n"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#4",
+   "answer": "132844",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T6', header=None)\nchem_idx = df[df[0].astype(str).str.strip() == 'Chemicals'].index[0]\n# Chemicals are rows after 'Chemicals' up to footnote or next section\nchem_df = df.iloc[chem_idx + 1 : chem_idx + 6]\n# Column C (index 2) is 2024 Value (thousands)\nresult = int(pd.to_numeric(chem_df[2], errors='coerce').sum())\n"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#5",
+   "answer": "[\"Canada\", \"China\", \"Korea, Republic of\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T7', header=None)\nstart_idx = df[df[0].astype(str).str.contains('Ore and concentrate', na=False)].index[0] + 1\nend_idx = df[df[0].astype(str).str.strip() == 'Total'].index[0]\nore_df = df.iloc[start_idx:end_idx].copy()\nore_df = ore_df[~ore_df[0].astype(str).str.strip().str.lower().isin(['total', 'other'])]\nore_df['vol_2024'] = pd.to_numeric(ore_df[1], errors='coerce')\ntop3 = ore_df.sort_values(by='vol_2024', ascending=False).head(3)\nresult = [str(x).strip() for x in top3[0].tolist()]\n"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#6",
+   "answer": "2025-04",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T8', header=None)\nrow_2025 = df[df[0].astype(str).str.strip() == '2025'].index[0]\n# Months are rows 15-20 (Excel rows 16-21)\ndf_2025 = df.iloc[row_2025 + 1 : row_2025 + 7].copy()\n# Column E (index 4) or D (index 3) is LME cash price\ndf_2025['lme_price'] = pd.to_numeric(df_2025[4], errors='coerce')\nmin_row = df_2025.loc[df_2025['lme_price'].idxmin()]\nmonth_name = str(min_row[0]).strip()\nmonth_num = pd.to_datetime(month_name, format='%B').strftime('%m')\nresult = f'2025-{month_num}'\n"
+  }
+ ]
+}

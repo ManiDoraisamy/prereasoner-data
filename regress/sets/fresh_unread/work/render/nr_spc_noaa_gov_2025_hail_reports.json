@@ -1,0 +1,13 @@
+{
+ "file": "nr_spc_noaa_gov_2025_hail_reports.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 9367,
+   "cols": 30,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 24933
+}

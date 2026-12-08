@@ -1,0 +1,117 @@
+FILE nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx (Excel workbook) with 6 sheet(s): ["Data Notes", "All Students", "Compulsory Aged Students", "Adult Students", "Pre-K Students", "K-12 Students"]
+
+### Sheet "Data Notes": 17 rows x 2 columns (Excel rows 1..17, columns A..B)
+merged cells: A4:B4, A2:B2, A16:B16, A15:B15, A11:B11, A10:B10, A13:B13, A14:B14, A1:B1, A17:B17, A18:B18, A3:B3, A12:B12
+(whole sheet shown; Excel row numbers)
+r1: A=2024-25 Mid-Year Mobility Data\n            Office of the State Superintendent of Educatio...
+r2: A=Overview
+r3: A=Mobility of students refers to students moving into and out of a school during the school ...
+r4: A=Sheets
+r5: A=All Students | B=Counts for all student enrollments in a District public, public charter or juvenile justic...
+r6: A=Compulsory Aged Students | B=Counts for all students who were between the ages of 4 and 18 on October 5th of the school...
+r7: A=K-12 Students | B=Counts for all student enrollments where the student was enrolled in grades K-12
+r8: A=Pre-K Students | B=Counts for all student enrollments where the student was enrolled in PK3 or PK4
+r9: A=Adult Students | B=Counts for all student enrollments where the student was enrolled in an adult grade
+r10: A=Data Notes
+r11: A=•	 The Office of the State Superintendent of Education (OSSE) measures mobility from the a...
+r12: A=•	 One student may experience multiple transitions or types of transitions within a single...
+r13: A=•	 OSSE reports mobility based on student enrollment records including entry and exit date...
+r14: A=•	 Students enrolled at non-public schools are reported at the sector in which they are en...
+r15: A=•	 Exit counts do not include from a school with an exit code that indicates they earned a...
+r16: A=•	 Enrollments in Department of Corrections (DOC) and Department of Youth Rehabilitation S...
+r17: A=•	 The District of Columbia Public Schools (DCPS) serves as DC’s by-right local education ...
+
+### Sheet "All Students": 15 rows x 5 columns (Excel rows 1..15, columns A..E)
+merged cells: A2:E2, A6:E6, A10:E10, A14:E14
+(whole sheet shown; Excel row numbers)
+r1: A=Measure | B=Description | C=Charter | D=DCPS | E=TOTAL
+r2: A=Net Enrollment
+r3: A=# of Students in Enrollment Audit | B=Enrollment as of October 7 | C=47861 | D=52299 | E=100160
+r4: A=# of Students Enrolled in May | B=Enrollment as of May 15 | C=44832 | D=53047 | E=97879
+r5: A=Net Enrollment | B=The total change in enrollment: May Enrollment – Enrollment Audit | C=-3029 | D=748 | E=-2281
+r6: A=Mid-Year Entrances to Sector
+r7: A=# of Students who Entered School MidYear from Out of State | B=Entrances from a school in another state or country or a private school, or were not previ... | C=2049 | D=1870 | E=3919
+r8: A=# of Students who Transferred from a School in a Different Sector Mid-Year | B=Entrances from a school in a different sector | C=116 | D=637 | E=753
+r9: A=# of Students who Transferred from a Juvenile Justice Setting Mid-Year | B=Entrances from juvenile justice settings | C=50 | D=121 | E=171
+r10: A=Mid -Year Exits from Sector
+r11: A=# of Students who Exited DC School System Mid-Year | B=Exits to a school in another state or country or a private school or dropped out | C=3949 | D=1668 | E=5617
+r12: A=# of Students who Transferred to a School in a Different Sector Mid-Year | B=Exits to a school in a different sector | C=627 | D=123 | E=750
+r13: A=# of Students who Transferred into a Juvenile Justice Setting Mid-Year | B=Exits to juvenile justice settings | C=96 | D=169 | E=265
+r14: A=Mid-Year Transitions within Sector
+r15: A=# of Students who Transferred to a School within the Same Sector Mid-Year | B=Transfers to a new school within the same sector, including transfers to and from non-publ... | C=260 | D=1066 | E=1326
+
+### Sheet "Compulsory Aged Students": 15 rows x 5 columns (Excel rows 1..15, columns A..E)
+merged cells: A2:E2, A6:E6, A10:E10, A14:E14
+(whole sheet shown; Excel row numbers)
+r1: A=Measure | B=Description | C=Charter | D=DCPS | E=TOTAL
+r2: A=Net Enrollment
+r3: A=# of Students in Enrollment Audit | B=Enrollment as of October 7 | C=35072 | D=44850 | E=79922
+r4: A=# of Students Enrolled in May | B=Enrollment as of May 15 | C=33732 | D=45553 | E=79285
+r5: A=Net Enrollment | B=The total change in enrollment: May Enrollment – Enrollment Audit | C=-1340 | D=703 | E=-637
+r6: A=Mid-Year Entrances to Sector
+r7: A=# of Students who Entered School MidYear from Out of State | B=Entrances from a school in another state or country or a private school, or were not previ... | C=98 | D=1278 | E=1376
+r8: A=# of Students who Transferred from a School in a Different Sector Mid-Year | B=Entrances from a school in a different sector | C=73 | D=567 | E=640
+r9: A=# of Students who Transferred from a Juvenile Justice Setting Mid-Year | B=Entrances from juvenile justice settings | C=39 | D=113 | E=152
+r10: A=Mid -Year Exits from Sector
+r11: A=# of Students who Exited DC School System Mid-Year | B=Exits to a school in another state or country or a private school or dropped out | C=730 | D=1093 | E=1823
+r12: A=# of Students who Transferred to a School in a Different Sector Mid-Year | B=Exits to a school in a different sector | C=548 | D=75 | E=623
+r13: A=# of Students who Transferred into a Juvenile Justice Setting Mid-Year | B=Exits to juvenile justice settings | C=83 | D=152 | E=235
+r14: A=Mid-Year Transitions within Sector
+r15: A=# of Students who Transferred to a School within the Same Sector Mid-Year | B=Transfers to a new school within the same sector, including transfers to and from non-publ... | C=110 | D=975 | E=1085
+
+### Sheet "Adult Students": 15 rows x 5 columns (Excel rows 1..15, columns A..E)
+merged cells: A2:E2, A6:E6, A10:E10, A14:E14
+(whole sheet shown; Excel row numbers)
+r1: A=Measure | B=Description | C=Charter | D=DCPS | E=TOTAL
+r2: A=Net Enrollment
+r3: A=# of Students in Enrollment Audit | B=Enrollment as of October 7 | C=5724 | D=395 | E=6119
+r4: A=# of Students Enrolled in May | B=Enrollment as of May 15 | C=4448 | D=415 | E=4863
+r5: A=Net Enrollment | B=The total change in enrollment: May Enrollment – Enrollment Audit | C=-1276 | D=20 | E=-1256
+r6: A=Mid-Year Entrances to Sector
+r7: A=# of Students who Entered School MidYear from Out of State | B=Entrances from a school in another state or country or a private school, or were not previ... | C=1750 | D=141 | E=1891
+r8: A=# of Students who Transferred from a School in a Different Sector Mid-Year | B=Entrances from a school in a different sector | C=44 | D=9 | E=53
+r9: A=# of Students who Transferred from a Juvenile Justice Setting Mid-Year | B=Entrances from juvenile justice settings | C=11 | D=0 | E=11
+r10: A=Mid -Year Exits from Sector
+r11: A=# of Students who Exited DC School System Mid-Year | B=Exits to a school in another state or country or a private school or dropped out | C=2706 | D=139 | E=2845
+r12: A=# of Students who Transferred to a School in a Different Sector Mid-Year | B=Exits to a school in a different sector | C=30 | D=20 | E=50
+r13: A=# of Students who Transferred into a Juvenile Justice Setting Mid-Year | B=Exits to juvenile justice settings | C=7 | D=0 | E=7
+r14: A=Mid-Year Transitions within Sector
+r15: A=# of Students who Transferred to a School within the Same Sector Mid-Year | B=Transfers to a new school within the same sector, including transfers to and from non-publ... | C=118 | D=4 | E=122
+
+### Sheet "Pre-K Students": 15 rows x 5 columns (Excel rows 1..15, columns A..E)
+merged cells: A2:E2, A6:E6, A10:E10, A14:E14
+(whole sheet shown; Excel row numbers)
+r1: A=Measure | B=Description | C=Charter | D=DCPS | E=TOTAL
+r2: A=Net Enrollment
+r3: A=# of Students in Enrollment Audit | B=Enrollment as of October 7 | C=6282 | D=5759 | E=12041
+r4: A=# of Students Enrolled in May | B=Enrollment as of May 15 | C=6044 | D=5975 | E=12019
+r5: A=Net Enrollment | B=The total change in enrollment: May Enrollment – Enrollment Audit | C=-238 | D=216 | E=-22
+r6: A=Mid-Year Entrances to Sector
+r7: A=# of Students who Entered School MidYear from Out of State | B=Entrances from a school in another state or country or a private school, or were not previ... | C=32 | D=362 | E=394
+r8: A=# of Students who Transferred from a School in a Different Sector Mid-Year | B=Entrances from a school in a different sector | C=7 | D=51 | E=58
+r9: A=# of Students who Transferred from a Juvenile Justice Setting Mid-Year | B=Entrances from juvenile justice settings | C=0 | D=0 | E=0
+r10: A=Mid -Year Exits from Sector
+r11: A=# of Students who Exited DC School System Mid-Year | B=Exits to a school in another state or country or a private school or dropped out | C=231 | D=200 | E=431
+r12: A=# of Students who Transferred to a School in a Different Sector Mid-Year | B=Exits to a school in a different sector | C=50 | D=7 | E=57
+r13: A=# of Students who Transferred into a Juvenile Justice Setting Mid-Year | B=Exits to juvenile justice settings | C=0 | D=0 | E=0
+r14: A=Mid-Year Transitions within Sector
+r15: A=# of Students who Transferred to a School within the Same Sector Mid-Year | B=Transfers to a new school within the same sector, including transfers to and from non-publ... | C=15 | D=66 | E=81
+
+### Sheet "K-12 Students": 15 rows x 5 columns (Excel rows 1..15, columns A..E)
+merged cells: A2:E2, A6:E6, A10:E10, A14:E14
+(whole sheet shown; Excel row numbers)
+r1: A=Measure | B=Description | C=Charter | D=DCPS | E=TOTAL
+r2: A=Net Enrollment
+r3: A=# of Students in Enrollment Audit | B=Enrollment as of October 7 | C=35855 | D=46145 | E=82000
+r4: A=# of Students Enrolled in May | B=Enrollment as of May 15 | C=34340 | D=46657 | E=80997
+r5: A=Net Enrollment | B=The total change in enrollment: May Enrollment – Enrollment Audit | C=-1515 | D=512 | E=-1003
+r6: A=Mid-Year Entrances to Sector
+r7: A=# of Students who Entered School MidYear from Out of State | B=Entrances from a school in another state or country or a private school, or were not previ... | C=267 | D=1366 | E=1633
+r8: A=# of Students who Transferred from a School in a Different Sector Mid-Year | B=Entrances from a school in a different sector | C=65 | D=577 | E=642
+r9: A=# of Students who Transferred from a Juvenile Justice Setting Mid-Year | B=Entrances from juvenile justice settings | C=39 | D=121 | E=160
+r10: A=Mid -Year Exits from Sector
+r11: A=# of Students who Exited DC School System Mid-Year | B=Exits to a school in another state or country or a private school or dropped out | C=1012 | D=1328 | E=2340
+r12: A=# of Students who Transferred to a School in a Different Sector Mid-Year | B=Exits to a school in a different sector | C=547 | D=96 | E=643
+r13: A=# of Students who Transferred into a Juvenile Justice Setting Mid-Year | B=Exits to juvenile justice settings | C=89 | D=169 | E=258
+r14: A=Mid-Year Transitions within Sector
+r15: A=# of Students who Transferred to a School within the Same Sector Mid-Year | B=Transfers to a new school within the same sector, including transfers to and from non-publ... | C=127 | D=996 | E=1123

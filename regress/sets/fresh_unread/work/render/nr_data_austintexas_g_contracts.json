@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_austintexas_g_contracts.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 625,
+   "cols": 28,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 40788
+}

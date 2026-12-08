@@ -1,0 +1,66 @@
+{
+ "id": "nr_datacatalog_cookco_procurement_bid_tabulations",
+ "file": "nr_datacatalog_cookco_procurement_bid_tabulations.csv",
+ "questions": [
+  {
+   "question": "How many solicitations in the tabulations were designated under the COVID-19 procurement category?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "183",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\nresult = int((df['Procurement Type'] == 'COVID-19').sum())",
+   "qid": "nr_datacatalog_cookco_procurement_bid_tabulations#1"
+  },
+  {
+   "question": "total formal bids over 25k counting both formatting variants",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3672",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\nresult = int(df['Procurement Type'].isin(['Bid-Formal > $25K', 'Bid Formal > $25K']).sum())",
+   "qid": "nr_datacatalog_cookco_procurement_bid_tabulations#2"
+  },
+  {
+   "question": "small order procurements under 25k count",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "448",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\nresult = int((df['Procurement Type'] == 'Bid-Small Order < $25K').sum())",
+   "qid": "nr_datacatalog_cookco_procurement_bid_tabulations#3"
+  },
+  {
+   "question": "What proportion of all recorded procurement entries are classified as requests for proposals, qualifications, or information?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "0.2332571629460362",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\nresult = float((df['Procurement Type'] == 'RFP/RFQ/RFI').mean())",
+   "qid": "nr_datacatalog_cookco_procurement_bid_tabulations#4"
+  },
+  {
+   "question": "On which calendar date did the highest number of bid openings take place?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2020-06-03",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\ntop_date = df['Bid Opening Date'].value_counts().idxmax()\nresult = pd.to_datetime(top_date).strftime('%Y-%m-%d')",
+   "qid": "nr_datacatalog_cookco_procurement_bid_tabulations#5"
+  },
+  {
+   "question": "top 3 vendor states by bid count",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"IL\", \"CA\", \"NY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_datacatalog_cookco_procurement_bid_tabulations.csv')\nresult = df['State'].value_counts().head(3).index.tolist()",
+   "qid": "nr_datacatalog_cookco_procurement_bid_tabulations#6"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga",
+ "file": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv",
+ "questions": [
+  {
+   "question": "grant count for fiscal year 2026",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1781",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nresult = int((df['Fiscal Year'] == 2026).sum())",
+   "qid": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#1"
+  },
+  {
+   "question": "total funding disbursed for 10k grants",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6150000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nresult = int(df[df['Awarded Amount'] == 10000]['Awarded Amount'].sum())",
+   "qid": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#2"
+  },
+  {
+   "question": "fiscal year with the most grant awards",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2026",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nresult = str(df['Fiscal Year'].value_counts().idxmax())",
+   "qid": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#3"
+  },
+  {
+   "question": "What was the total amount of grant funding awarded across all records from fiscal year 2019 through fiscal year 2027, rounded to the nearest dollar?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "182810762",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nfiltered = df[df['Fiscal Year'].between(2019, 2027)]\nresult = round(filtered['Awarded Amount'].sum())",
+   "qid": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#4"
+  },
+  {
+   "question": "What was the average grant amount awarded across all recipients from fiscal year 2019 through 2027, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "16200.88",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nfiltered = df[df['Fiscal Year'].between(2019, 2027)]\nresult = round(filtered['Awarded Amount'].mean(), 2)",
+   "qid": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#5"
+  },
+  {
+   "question": "Which three applicants received the largest number of grant awards across all years?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Board of Trustees of the University of Illinois\", \"Art Institute of Chicago\", \"Springfield Area Arts Council\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nresult = df['Applicant: Applicant Name'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#6"
+  }
+ ]
+}

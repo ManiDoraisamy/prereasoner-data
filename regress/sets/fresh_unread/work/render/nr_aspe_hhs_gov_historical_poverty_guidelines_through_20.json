@@ -1,0 +1,42 @@
+{
+ "file": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx",
+ "sheets": [
+  {
+   "name": "48 Contiguous States--Nonfarm",
+   "rows": 65,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "48 Contiguous States--Farm",
+   "rows": 20,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Alaska--Nonfarm",
+   "rows": 61,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Alaska--Farm",
+   "rows": 17,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Hawaii--Nonfarm",
+   "rows": 61,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Hawaii--Farm",
+   "rows": 17,
+   "cols": 14,
+   "shown_whole": true
+  }
+ ],
+ "chars": 54210
+}

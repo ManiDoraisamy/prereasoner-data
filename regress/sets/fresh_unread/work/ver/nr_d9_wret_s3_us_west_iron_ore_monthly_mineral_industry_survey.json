@@ -1,0 +1,30 @@
+{
+ "id": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey",
+ "answers": [
+  {
+   "id": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey#1",
+   "answer": "23030",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx', sheet_name='T1', header=None)\n# Row 5 is '2025', rows 6 to 15 are March to December 2025\n# Column 0 is Period, Column 3 is Shipments Monthly\nmonths = ['July', 'August', 'September', 'October', 'November', 'December']\nmask = df[0].isin(months) & (df.index < 16)\nresult = int(df.loc[mask, 3].sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey#2",
+   "answer": "154",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx', sheet_name='T5', header=None)\n# 2026 months are rows 19 to 21 (January, February, March)\n# Column 0 is month, Column 1 is Exports Quantity\nexports_2026 = df.iloc[18:21, 1].astype(float)\nresult = float(exports_2026.mean())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey#3",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx', sheet_name='T6', header=None)\n# 2025 months are rows 5 to 16 (index 5 to 16)\n# Column 1 is Price, spot market\nprices_2025 = df.iloc[5:17, 1].astype(float)\nresult = int((prices_2025 > 100).sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey#4",
+   "answer": "1239",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx', sheet_name='T5', header=None)\n# Row indices for April, May, June 2025: 7, 8, 9\n# Column 3 is Imports Quantity\nq2_imports = df.iloc[7:10, 3].astype(float)\nresult = int(q2_imports.sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey#6",
+   "answer": "Brazil",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx', sheet_name='T3', header=None)\n# Column 0 is Country, Column 4 is Year-to-date Value\ncountries = ['Brazil', 'Canada']\ndf_filtered = df[df[0].isin(countries)].copy()\ndf_filtered[4] = df_filtered[4].astype(float)\nleading = df_filtered.loc[df_filtered[4].idxmax(), 0]\nresult = str(leading)"
+  }
+ ]
+}

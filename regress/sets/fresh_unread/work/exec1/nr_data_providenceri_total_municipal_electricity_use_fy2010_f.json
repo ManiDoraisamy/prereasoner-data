@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f",
+ "file": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv",
+ "questions": [
+  {
+   "question": "total electricity consumption in kwh for fire department facilities in fiscal year 2016",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "904093",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\ndf['year'] = pd.to_datetime(df['Fiscal Year Ending']).dt.year\nresult = int(df[(df['Department'] == 'Fire') & (df['year'] == 2016)]['Energy use (kwh)'].sum())",
+   "qid": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#1",
+   "pass1": true,
+   "result": 904093,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the mean electricity consumption in kilowatt-hours across all Traffic Engineering Department locations in fiscal year 2016?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "525841",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\ndf['year'] = pd.to_datetime(df['Fiscal Year Ending']).dt.year\nresult = int(df[(df['Department'].str.startswith('Traffic Engineering')) & (df['year'] == 2016)]['Energy use (kwh)'].mean())",
+   "qid": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#2",
+   "pass1": true,
+   "result": 525841,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many properties had zero electricity use in fiscal year 2016",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\ndf['year'] = pd.to_datetime(df['Fiscal Year Ending']).dt.year\nresult = len(df[(df['year'] == 2016) & (df['Energy use (kwh)'] == 0)])",
+   "qid": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#3",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total electricity consumption in kilowatt-hours across all Police Department properties in fiscal year 2016?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3058698",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\ndf['year'] = pd.to_datetime(df['Fiscal Year Ending']).dt.year\nresult = int(df[(df['Department'] == 'Police') & (df['year'] == 2016)]['Energy use (kwh)'].sum())",
+   "qid": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#4",
+   "pass1": true,
+   "result": 3058698,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between the Fire and Police departments, which consumed more electricity overall in fiscal year 2016?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Police",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\ndf['year'] = pd.to_datetime(df['Fiscal Year Ending']).dt.year\nfy16 = df[df['year'] == 2016]\npolice = fy16[fy16['Department'] == 'Police']['Energy use (kwh)'].sum()\nfire = fy16[fy16['Department'] == 'Fire']['Energy use (kwh)'].sum()\nresult = 'Police' if police > fire else 'Fire'",
+   "qid": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#5",
+   "pass1": true,
+   "result": "Police",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did city hall use over 500,000 kwh of electricity in fiscal year 2016",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\ndf['year'] = pd.to_datetime(df['Fiscal Year Ending']).dt.year\nkwh = df[(df['Property'] == 'City Hall') & (df['year'] == 2016)]['Energy use (kwh)'].iloc[0]\nresult = 'yes' if kwh > 500000 else 'no'",
+   "qid": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

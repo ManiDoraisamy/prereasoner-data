@@ -1,0 +1,25 @@
+{
+ "id": "nr_data_virginia_gov_virginia_breeze_performance_data",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_virginia_breeze_performance_data#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_breeze_performance_data.xlsx', sheet_name='OTP')\nresult = int(((df['FiscalYr'] == 2024) & (df['OTP'] < 0.60)).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_virginia_breeze_performance_data#3",
+   "answer": "2021-11-01",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_breeze_performance_data.xlsx', sheet_name='OTP')\nhr = df[df['Route'] == 'Highlands Rhythm']\nmin_row = hr.loc[hr['OTP'].idxmin()]\nresult = pd.to_datetime(min_row['Date']).strftime('%Y-%m-%d')"
+  },
+  {
+   "id": "nr_data_virginia_gov_virginia_breeze_performance_data#4",
+   "answer": "3.23",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_breeze_performance_data.xlsx', sheet_name='OTP')\nsubset = df[(df['Route'] == 'Capital Connector') & (df['FiscalYr'] == 2024)]\nresult = round(float(subset['OTP'].sum()), 2)"
+  },
+  {
+   "id": "nr_data_virginia_gov_virginia_breeze_performance_data#6",
+   "answer": "Piedmont Express",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_breeze_performance_data.xlsx', sheet_name='OTP')\nsubset = df[df['FiscalYr'] == 2022]\nresult = str(subset.groupby('Route')['OTP'].mean().idxmax())"
+  }
+ ]
+}

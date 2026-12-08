@@ -1,0 +1,35 @@
+{
+ "id": "nr_maine_gov_governor_final_results_by_municipality",
+ "answers": [
+  {
+   "id": "nr_maine_gov_governor_final_results_by_municipality#1",
+   "answer": "5001",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\nheader_row = 0\ncounty_col = 0\nmuni_col = 1\ncharles_col = 3\n\npis_towns = df[(df[county_col] == 'PIS') & (~df[muni_col].astype(str).str.contains('Total', case=False, na=False))]\nresult = int(pis_towns[charles_col].sum())"
+  },
+  {
+   "id": "nr_maine_gov_governor_final_results_by_municipality#2",
+   "answer": "334",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\ncounty_col = 0\nmuni_col = 1\nbennett_col = 2\n\nand_towns = df[(df[county_col] == 'AND') & (~df[muni_col].astype(str).str.contains('Total', case=False, na=False))]\nresult = float(and_towns[bennett_col].mean())"
+  },
+  {
+   "id": "nr_maine_gov_governor_final_results_by_municipality#3",
+   "answer": "18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\ncounty_col = 0\nmuni_col = 1\ncharles_col = 3\npingree_col = 4\n\nyor_towns = df[(df[county_col] == 'YOR') & (~df[muni_col].astype(str).str.contains('Total', case=False, na=False))]\nresult = int((yor_towns[pingree_col] > yor_towns[charles_col]).sum())"
+  },
+  {
+   "id": "nr_maine_gov_governor_final_results_by_municipality#4",
+   "answer": "10621",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\ncounty_col = 0\nmuni_col = 1\ncharles_col = 3\npingree_col = 4\ntbc_col = 7\n\nfra_towns = df[(df[county_col] == 'FRA') & (~df[muni_col].astype(str).str.contains('Total', case=False, na=False))]\nfiltered = fra_towns[fra_towns[charles_col] > fra_towns[pingree_col]]\nresult = int(filtered[tbc_col].sum())"
+  },
+  {
+   "id": "nr_maine_gov_governor_final_results_by_municipality#5",
+   "answer": "[\"Portland\", \"South Portland\", \"Scarborough\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\ncounty_col = 0\nmuni_col = 1\ntbc_col = 7\n\ncum_towns = df[(df[county_col] == 'CUM') & (~df[muni_col].astype(str).str.contains('Total', case=False, na=False))].copy()\ncum_towns[tbc_col] = pd.to_numeric(cum_towns[tbc_col])\ntop3 = cum_towns.sort_values(by=tbc_col, ascending=False).head(3)\nresult = top3[muni_col].tolist()"
+  },
+  {
+   "id": "nr_maine_gov_governor_final_results_by_municipality#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\ncounty_col = 0\nmuni_col = 1\ncharles_col = 3\npingree_col = 4\n\naro_towns = df[(df[county_col] == 'ARO') & (~df[muni_col].astype(str).str.contains('Total', case=False, na=False))]\npingree_votes = aro_towns[pingree_col].sum()\ncharles_votes = aro_towns[charles_col].sum()\nresult = 'yes' if pingree_votes > charles_votes else 'no'"
+  }
+ ]
+}

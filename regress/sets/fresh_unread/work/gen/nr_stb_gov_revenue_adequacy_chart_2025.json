@@ -1,0 +1,66 @@
+{
+ "id": "nr_stb_gov_revenue_adequacy_chart_2025",
+ "file": "nr_stb_gov_revenue_adequacy_chart_2025.xlsx",
+ "questions": [
+  {
+   "question": "years from 2000 to 2025 where csx return on investment met or exceeded the industry cost of capital",
+   "sheet": "Revenue Adequacy",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\n\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Industry Cost of Capital').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].tolist()\nyear_col = [i for i, h in enumerate(headers) if 'Year' in str(h)][0]\ncost_col = [i for i, h in enumerate(headers) if 'Industry Cost of Capital' in str(h)][0]\ncsx_col = [i for i, h in enumerate(headers) if 'CSX' in str(h)][0]\n\ndata = df.iloc[header_idx + 1:].copy()\n\ndef parse_year(val):\n    try:\n        return int(float(val))\n    except:\n        return None\n\ndata['year_clean'] = data[year_col].apply(parse_year)\ndata = data[data['year_clean'].between(2000, 2025)]\n\ndata['cost_clean'] = pd.to_numeric(data[cost_col], errors='coerce')\ndata['csx_clean'] = pd.to_numeric(data[csx_col], errors='coerce')\n\nresult = int((data['csx_clean'] >= data['cost_clean']).sum())",
+   "qid": "nr_stb_gov_revenue_adequacy_chart_2025#1"
+  },
+  {
+   "question": "average industry cost of capital from 2021 through 2025",
+   "sheet": "Revenue Adequacy",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "0.10258",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\n\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Industry Cost of Capital').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].tolist()\nyear_col = [i for i, h in enumerate(headers) if 'Year' in str(h)][0]\ncost_col = [i for i, h in enumerate(headers) if 'Industry Cost of Capital' in str(h)][0]\n\ndata = df.iloc[header_idx + 1:].copy()\n\ndef parse_year(val):\n    try:\n        return int(float(val))\n    except:\n        return None\n\ndata['year_clean'] = data[year_col].apply(parse_year)\ndata = data[data['year_clean'].between(2021, 2025)]\ndata['cost_clean'] = pd.to_numeric(data[cost_col], errors='coerce')\n\nresult = float(round(data['cost_clean'].mean(), 5))",
+   "qid": "nr_stb_gov_revenue_adequacy_chart_2025#2"
+  },
+  {
+   "question": "What is the total combined return on investment for Union Pacific across the five-year period from 2021 through 2025?",
+   "sheet": "Revenue Adequacy",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "0.8425",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\n\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Industry Cost of Capital').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].tolist()\nyear_col = [i for i, h in enumerate(headers) if 'Year' in str(h)][0]\nup_col = [i for i, h in enumerate(headers) if 'Union Pacific' in str(h)][0]\n\ndata = df.iloc[header_idx + 1:].copy()\n\ndef parse_year(val):\n    try:\n        return int(float(val))\n    except:\n        return None\n\ndata['year_clean'] = data[year_col].apply(parse_year)\ndata = data[data['year_clean'].between(2021, 2025)]\ndata['up_clean'] = pd.to_numeric(data[up_col], errors='coerce')\n\nresult = float(round(data['up_clean'].sum(), 4))",
+   "qid": "nr_stb_gov_revenue_adequacy_chart_2025#3"
+  },
+  {
+   "question": "What was the average return on investment for Grand Trunk Corporation from 2021 through 2025?",
+   "sheet": "Revenue Adequacy",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "0.07464",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\n\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Industry Cost of Capital').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].tolist()\nyear_col = [i for i, h in enumerate(headers) if 'Year' in str(h)][0]\ngt_col = [i for i, h in enumerate(headers) if 'Grand Trunk' in str(h)][0]\n\ndata = df.iloc[header_idx + 1:].copy()\n\ndef parse_year(val):\n    try:\n        return int(float(val))\n    except:\n        return None\n\ndata['year_clean'] = data[year_col].apply(parse_year)\ndata = data[data['year_clean'].between(2021, 2025)]\ndata['gt_clean'] = pd.to_numeric(data[gt_col], errors='coerce')\n\nresult = float(round(data['gt_clean'].mean(), 5))",
+   "qid": "nr_stb_gov_revenue_adequacy_chart_2025#4"
+  },
+  {
+   "question": "In which year between 2000 and 2025 did Union Pacific achieve its highest return on investment?",
+   "sheet": "Revenue Adequacy",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2022",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\n\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Industry Cost of Capital').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].tolist()\nyear_col = [i for i, h in enumerate(headers) if 'Year' in str(h)][0]\nup_col = [i for i, h in enumerate(headers) if 'Union Pacific' in str(h)][0]\n\ndata = df.iloc[header_idx + 1:].copy()\n\ndef parse_year(val):\n    try:\n        return int(float(val))\n    except:\n        return None\n\ndata['year_clean'] = data[year_col].apply(parse_year)\ndata = data[data['year_clean'].between(2000, 2025)]\ndata['up_clean'] = pd.to_numeric(data[up_col], errors='coerce')\n\nbest_row = data.loc[data['up_clean'].idxmax()]\nresult = str(int(best_row['year_clean']))",
+   "qid": "nr_stb_gov_revenue_adequacy_chart_2025#5"
+  },
+  {
+   "question": "did union pacific have a higher return on investment than csx in 2025",
+   "sheet": "Revenue Adequacy",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\n\nheader_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('Industry Cost of Capital').any():\n        header_idx = idx\n        break\n\nheaders = df.iloc[header_idx].tolist()\nyear_col = [i for i, h in enumerate(headers) if 'Year' in str(h)][0]\ncsx_col = [i for i, h in enumerate(headers) if 'CSX' in str(h)][0]\nup_col = [i for i, h in enumerate(headers) if 'Union Pacific' in str(h)][0]\n\ndata = df.iloc[header_idx + 1:].copy()\n\ndef parse_year(val):\n    try:\n        return int(float(val))\n    except:\n        return None\n\ndata['year_clean'] = data[year_col].apply(parse_year)\nrow_2025 = data[data['year_clean'] == 2025].iloc[0]\n\nup_val = float(row_2025[up_col])\ncsx_val = float(row_2025[csx_col])\n\nresult = 'yes' if up_val > csx_val else 'no'",
+   "qid": "nr_stb_gov_revenue_adequacy_chart_2025#6"
+  }
+ ]
+}

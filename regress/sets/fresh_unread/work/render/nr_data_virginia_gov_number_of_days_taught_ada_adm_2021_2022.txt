@@ -1,0 +1,145 @@
+FILE nr_data_virginia_gov_number_of_days_taught_ada_adm_2021_2022.xlsx (Excel workbook) with 1 sheet(s): ["Table 8"]
+
+### Sheet "Table 8": 140 rows x 13 columns (Excel rows 1..140, columns A..M)
+merged cells: A6:M6
+(whole sheet shown; Excel row numbers)
+r1: A=Number of Days Taught, Average Daily Membership, Average Daily Attendance and Percent Atte...
+r2: A=2021-2022
+r3: A=(Revised 09/29/2022)
+r4: (blank)
+r5: (blank)
+r6: A=Notes: Fairfax County data include Fairfax City.  Greensville County Data include Emporia ...
+r7: A=Division No. | B=Division Name | C=Number of Days Taught  (End-of-Year) Elem. | D=Number of Days Taught  (End-of-Year) Sec. | E=Average Daily Membership  (End-of-Year) Elem. | F=Average Daily Membership  (End-of-Year) Sec. | G=Average Daily Membership  (End-of-Year) Total | H=Average Daily Attendance  (End-of-Year) Elem. | I=Average Daily Attendance  (End-of-Year) Sec. | J=Average Daily Attendance  (End-of-Year) Total | K=Percent Attendance (End-of-Year) Elem. | L=Percent Attendance (End-of-Year) Sec. | M=Percent Attendance (End-of-Year) Total
+r8: A=1 | B=Accomack County | C=169 | D=169 | E=2696 | F=1885 | G=4581 | H=2545 | I=1753 | J=4298 | K=94 | L=93 | M=94
+r9: A=2 | B=Albemarle County | C=171 | D=171 | E=8091 | F=5444 | G=13535 | H=7621 | I=5085 | J=12706 | K=94 | L=93 | M=94
+r10: A=101 | B=Alexandria City | C=176 | D=176 | E=9762 | F=5404 | G=15166 | H=8975 | I=5151 | J=14126 | K=92 | L=95 | M=93
+r11: A=3 | B=Alleghany County | C=172 | D=172 | E=1121 | F=721 | G=1842 | H=996 | I=645 | J=1641 | K=89 | L=89 | M=89
+r12: A=4 | B=Amelia County | C=174 | D=174 | E=926 | F=646 | G=1572 | H=862 | I=595 | J=1457 | K=93 | L=92 | M=93
+r13: A=5 | B=Amherst County | C=168 | D=169 | E=2296 | F=1533 | G=3829 | H=2154 | I=1379 | J=3533 | K=94 | L=90 | M=92
+r14: A=6 | B=Appomattox County | C=172 | D=172 | E=1384 | F=872 | G=2256 | H=1302 | I=799 | J=2101 | K=94 | L=92 | M=93
+r15: A=7 | B=Arlington County | C=170 | D=170 | E=16206 | F=9930 | G=26136 | H=15627 | I=9399 | J=25026 | K=96 | L=95 | M=96
+r16: A=8 | B=Augusta County | C=172 | D=172 | E=5699 | F=3908 | G=9607 | H=5370 | I=3648 | J=9018 | K=94 | L=93 | M=94
+r17: A=9 | B=Bath County | C=178 | D=178 | E=293 | F=187 | G=480 | H=270 | I=176 | J=446 | K=92 | L=94 | M=93
+r18: A=10 | B=Bedford County | C=174 | D=174 | E=5209 | F=3604 | G=8813 | H=4926 | I=3377 | J=8303 | K=95 | L=94 | M=94
+r19: A=11 | B=Bland County | C=177 | D=177 | E=387 | F=322 | G=709 | H=362 | I=309 | J=671 | K=94 | L=96 | M=95
+r20: A=12 | B=Botetourt County | C=175 | D=175 | E=2590 | F=1779 | G=4369 | H=2475 | I=1692 | J=4167 | K=96 | L=95 | M=95
+r21: A=102 | B=Bristol City | C=175 | D=175 | E=1320 | F=796 | G=2116 | H=1200 | I=706 | J=1906 | K=91 | L=89 | M=90
+r22: A=13 | B=Brunswick County | C=176 | D=176 | E=833 | F=554 | G=1387 | H=759 | I=521 | J=1280 | K=91 | L=94 | M=92
+r23: A=14 | B=Buchanan County | C=177 | D=178 | E=1356 | F=967 | G=2323 | H=1234 | I=881 | J=2115 | K=91 | L=91 | M=91
+r24: A=15 | B=Buckingham County | C=172 | D=172 | E=1068 | F=780 | G=1848 | H=983 | I=707 | J=1690 | K=92 | L=91 | M=91
+r25: A=103 | B=Buena Vista City | C=166 | D=166 | E=494 | F=344 | G=838 | H=460 | I=313 | J=773 | K=93 | L=91 | M=92
+r26: A=16 | B=Campbell County | C=172 | D=172 | E=4472 | F=3086 | G=7558 | H=4218 | I=2854 | J=7072 | K=94 | L=92 | M=94
+r27: A=17 | B=Caroline County | C=168 | D=168 | E=2563 | F=1505 | G=4068 | H=2374 | I=1362 | J=3736 | K=93 | L=90 | M=92
+r28: A=18 | B=Carroll County | C=180 | D=180 | E=2043 | F=1301 | G=3344 | H=1927 | I=1231 | J=3158 | K=94 | L=95 | M=94
+r29: A=19 | B=Charles City County | C=176 | D=176 | E=319 | F=191 | G=510 | H=292 | I=166 | J=458 | K=92 | L=87 | M=90
+r30: A=20 | B=Charlotte County | C=176 | D=176 | E=997 | F=633 | G=1630 | H=930 | I=577 | J=1507 | K=93 | L=91 | M=92
+r31: A=104 | B=Charlottesville City | C=173 | D=173 | E=2524 | F=1554 | G=4078 | H=2382 | I=1429 | J=3811 | K=94 | L=92 | M=93
+r32: A=136 | B=Chesapeake City | C=177 | D=177 | E=23285 | F=16350 | G=39635 | H=21747 | I=15225 | J=36972 | K=93 | L=93 | M=93
+r33: A=21 | B=Chesterfield County | C=170 | D=170 | E=36664 | F=24987 | G=61651 | H=34564 | I=22964 | J=57528 | K=94 | L=92 | M=93
+r34: A=22 | B=Clarke County | C=175 | D=175 | E=990 | F=830 | G=1820 | H=920 | I=757 | J=1677 | K=93 | L=91 | M=92
+r35: A=202 | B=Colonial Beach | C=172 | D=172 | E=348 | F=227 | G=575 | H=330 | I=210 | J=540 | K=95 | L=93 | M=94
+r36: A=106 | B=Colonial Heights City | C=170 | D=170 | E=1653 | F=1064 | G=2717 | H=1547 | I=999 | J=2546 | K=94 | L=94 | M=94
+r37: A=107 | B=Covington City | C=180 | D=180 | E=553 | F=324 | G=877 | H=477 | I=286 | J=763 | K=86 | L=88 | M=87
+r38: A=23 | B=Craig County | C=169 | D=169 | E=269 | F=220 | G=489 | H=239 | I=194 | J=433 | K=89 | L=88 | M=89
+r39: A=24 | B=Culpeper County | C=175 | D=175 | E=4790 | F=3425 | G=8215 | H=4397 | I=3055 | J=7452 | K=92 | L=89 | M=91
+r40: A=25 | B=Cumberland County | C=176 | D=176 | E=673 | F=478 | G=1151 | H=603 | I=438 | J=1041 | K=90 | L=92 | M=90
+r41: A=108 | B=Danville City | C=183 | D=183 | E=3442 | F=1978 | G=5420 | H=3182 | I=1790 | J=4972 | K=92 | L=90 | M=92
+r42: A=26 | B=Dickenson County | C=178 | D=178 | E=1132 | F=735 | G=1867 | H=1012 | I=644 | J=1656 | K=89 | L=88 | M=89
+r43: A=27 | B=Dinwiddie County | C=170 | D=170 | E=2520 | F=1603 | G=4123 | H=2349 | I=1440 | J=3789 | K=93 | L=90 | M=92
+r44: A=28 | B=Essex County | C=178 | D=178 | E=942 | F=501 | G=1443 | H=894 | I=453 | J=1347 | K=95 | L=90 | M=93
+r45: A=29 | B=Fairfax County | C=175 | D=175 | E=102002 | F=73434 | G=175436 | H=96520 | I=68762 | J=165282 | K=95 | L=94 | M=94
+r46: A=109 | B=Falls Church City | C=178 | D=178 | E=1367 | F=1074 | G=2441 | H=1311 | I=1023 | J=2334 | K=96 | L=95 | M=96
+r47: A=30 | B=Fauquier County | C=176 | D=176 | E=6107 | F=4581 | G=10688 | H=5768 | I=4287 | J=10055 | K=94 | L=94 | M=94
+r48: A=31 | B=Floyd County | C=174 | D=174 | E=950 | F=749 | G=1699 | H=860 | I=691 | J=1551 | K=91 | L=92 | M=91
+r49: A=32 | B=Fluvanna County | C=170 | D=170 | E=1828 | F=1453 | G=3281 | H=1655 | I=1271 | J=2926 | K=91 | L=87 | M=89
+r50: A=135 | B=Franklin City | C=179 | D=179 | E=576 | F=373 | G=949 | H=497 | I=323 | J=820 | K=86 | L=87 | M=86
+r51: A=33 | B=Franklin County | C=173 | D=173 | E=3626 | F=2409 | G=6035 | H=3410 | I=2242 | J=5652 | K=94 | L=93 | M=94
+r52: A=34 | B=Frederick County | C=179 | D=179 | E=8080 | F=5667 | G=13747 | H=7585 | I=5227 | J=12812 | K=94 | L=92 | M=93
+r53: A=110 | B=Fredericksburg City | C=171 | D=171 | E=2152 | F=1282 | G=3434 | H=1925 | I=1173 | J=3098 | K=89 | L=91 | M=90
+r54: A=111 | B=Galax City | C=174 | D=174 | E=821 | F=462 | G=1283 | H=773 | I=430 | J=1203 | K=94 | L=93 | M=94
+r55: A=35 | B=Giles County | C=179 | D=179 | E=2342 | F=1122 | G=3464 | H=2246 | I=1065 | J=3311 | K=96 | L=95 | M=96
+r56: A=36 | B=Gloucester County | C=178 | D=178 | E=2961 | F=1919 | G=4880 | H=2799 | I=1808 | J=4607 | K=95 | L=94 | M=94
+r57: A=37 | B=Goochland County | C=179 | D=179 | E=1415 | F=1091 | G=2506 | H=1346 | I=1029 | J=2375 | K=95 | L=94 | M=95
+r58: A=38 | B=Grayson County | C=171 | D=171 | E=917 | F=559 | G=1476 | H=861 | I=522 | J=1383 | K=94 | L=93 | M=94
+r59: A=39 | B=Greene County | C=175 | D=175 | E=1649 | F=1165 | G=2814 | H=1535 | I=1086 | J=2621 | K=93 | L=93 | M=93
+r60: A=40 | B=Greensville County | C=175 | D=175 | E=1196 | F=773 | G=1969 | H=1091 | I=719 | J=1810 | K=91 | L=93 | M=92
+r61: A=41 | B=Halifax County | C=167 | D=167 | E=2540 | F=1768 | G=4308 | H=2272 | I=1557 | J=3829 | K=89 | L=88 | M=89
+r62: A=112 | B=Hampton City | C=175 | D=175 | E=11369 | F=7484 | G=18853 | H=10672 | I=6946 | J=17618 | K=94 | L=93 | M=93
+r63: A=42 | B=Hanover County | C=174 | D=174 | E=9671 | F=7034 | G=16705 | H=9271 | I=6693 | J=15964 | K=96 | L=95 | M=96
+r64: A=113 | B=Harrisonburg City | C=180 | D=180 | E=3896 | F=2389 | G=6285 | H=3616 | I=2157 | J=5773 | K=93 | L=90 | M=92
+r65: A=43 | B=Henrico County | C=170 | D=170 | E=29026 | F=20123 | G=49149 | H=27395 | I=18618 | J=46013 | K=94 | L=93 | M=94
+r66: A=44 | B=Henry County | C=176 | D=176 | E=4025 | F=2728 | G=6753 | H=3770 | I=2488 | J=6258 | K=94 | L=91 | M=93
+r67: A=45 | B=Highland County | C=178 | D=178 | E=103 | F=74 | G=177 | H=97 | I=67 | J=164 | K=94 | L=91 | M=93
+r68: A=114 | B=Hopewell City | C=172 | D=172 | E=2349 | F=1457 | G=3806 | H=2089 | I=1336 | J=3425 | K=89 | L=92 | M=90
+r69: A=46 | B=Isle of Wight County | C=167 | D=168 | E=3191 | F=2284 | G=5475 | H=2931 | I=2067 | J=4998 | K=92 | L=90 | M=91
+r70: A=48 | B=King George County | C=172 | D=172 | E=2568 | F=1805 | G=4373 | H=2393 | I=1675 | J=4068 | K=93 | L=93 | M=93
+r71: A=50 | B=King William County | C=176 | D=176 | E=1154 | F=844 | G=1998 | H=1096 | I=782 | J=1878 | K=95 | L=93 | M=94
+r72: A=49 | B=King and Queen County | C=172 | D=172 | E=588 | F=227 | G=815 | H=558 | I=209 | J=767 | K=95 | L=92 | M=94
+r73: A=51 | B=Lancaster County | C=169 | D=169 | E=539 | F=422 | G=961 | H=502 | I=387 | J=889 | K=93 | L=92 | M=93
+r74: A=52 | B=Lee County | C=178 | D=178 | E=1738 | F=1056 | G=2794 | H=1595 | I=953 | J=2548 | K=92 | L=90 | M=91
+r75: A=137 | B=Lexington City | C=178 | D=178 | E=420 | F=51 | G=471 | H=402 | I=49 | J=451 | K=96 | L=96 | M=96
+r76: A=53 | B=Loudoun County | C=171 | D=171 | E=47271 | F=33822 | G=81093 | H=44935 | I=31723 | J=76658 | K=95 | L=94 | M=95
+r77: A=54 | B=Louisa County | C=175 | D=175 | E=2954 | F=2064 | G=5018 | H=2807 | I=1949 | J=4756 | K=95 | L=94 | M=95
+r78: A=55 | B=Lunenburg County | C=174 | D=174 | E=910 | F=612 | G=1522 | H=854 | I=579 | J=1433 | K=94 | L=95 | M=94
+r79: A=115 | B=Lynchburg City | C=176 | D=176 | E=4554 | F=2972 | G=7526 | H=4183 | I=2680 | J=6863 | K=92 | L=90 | M=91
+r80: A=56 | B=Madison County | C=173 | D=173 | E=929 | F=686 | G=1615 | H=874 | I=634 | J=1508 | K=94 | L=92 | M=93
+r81: A=143 | B=Manassas City | C=173 | D=173 | E=4456 | F=2811 | G=7267 | H=4170 | I=2550 | J=6720 | K=94 | L=91 | M=92
+r82: A=144 | B=Manassas Park City | C=176 | D=176 | E=1966 | F=1388 | G=3354 | H=1831 | I=1260 | J=3091 | K=93 | L=91 | M=92
+r83: A=116 | B=Martinsville City | C=177 | D=177 | E=1026 | F=681 | G=1707 | H=943 | I=624 | J=1567 | K=92 | L=92 | M=92
+r84: A=57 | B=Mathews County | C=171 | D=171 | E=509 | F=373 | G=882 | H=472 | I=341 | J=813 | K=93 | L=91 | M=92
+r85: A=58 | B=Mecklenburg County | C=175 | D=175 | E=2246 | F=1930 | G=4176 | H=2051 | I=1735 | J=3786 | K=91 | L=90 | M=91
+r86: A=59 | B=Middlesex County | C=174 | D=174 | E=699 | F=418 | G=1117 | H=648 | I=381 | J=1029 | K=93 | L=91 | M=92
+r87: A=60 | B=Montgomery County | C=173 | D=173 | E=5671 | F=3813 | G=9484 | H=5342 | I=3529 | J=8871 | K=94 | L=93 | M=94
+r88: A=62 | B=Nelson County | C=174 | D=174 | E=818 | F=658 | G=1476 | H=745 | I=592 | J=1337 | K=91 | L=90 | M=91
+r89: A=63 | B=New Kent County | C=175 | D=175 | E=1886 | F=1332 | G=3218 | H=1735 | I=1227 | J=2962 | K=92 | L=92 | M=92
+r90: A=117 | B=Newport News City | C=176 | D=176 | E=15970 | F=9601 | G=25571 | H=14706 | I=8671 | J=23377 | K=92 | L=90 | M=91
+r91: A=118 | B=Norfolk City | C=173 | D=173 | E=16613 | F=9211 | G=25824 | H=15342 | I=8513 | J=23855 | K=92 | L=92 | M=92
+r92: A=65 | B=Northampton County | C=176 | D=176 | E=727 | F=519 | G=1246 | H=666 | I=461 | J=1127 | K=92 | L=89 | M=90
+r93: A=66 | B=Northumberland County | C=170 | D=170 | E=663 | F=466 | G=1129 | H=613 | I=423 | J=1036 | K=92 | L=91 | M=92
+r94: A=119 | B=Norton City | C=177 | D=177 | E=475 | F=322 | G=797 | H=445 | I=267 | J=712 | K=94 | L=83 | M=89
+r95: A=67 | B=Nottoway County | C=172 | D=172 | E=1052 | F=674 | G=1726 | H=967 | I=612 | J=1579 | K=92 | L=91 | M=91
+r96: A=68 | B=Orange County | C=175 | D=175 | E=2901 | F=1855 | G=4756 | H=2649 | I=1620 | J=4269 | K=91 | L=87 | M=90
+r97: A=69 | B=Page County | C=165 | D=165 | E=1720 | F=1298 | G=3018 | H=1584 | I=1182 | J=2766 | K=92 | L=91 | M=92
+r98: A=70 | B=Patrick County | C=177 | D=177 | E=1538 | F=852 | G=2390 | H=1471 | I=790 | J=2261 | K=96 | L=93 | M=95
+r99: A=120 | B=Petersburg City | C=175 | D=175 | E=2545 | F=1306 | G=3851 | H=2310 | I=1112 | J=3422 | K=91 | L=85 | M=89
+r100: A=71 | B=Pittsylvania County | C=176 | D=176 | E=4324 | F=3267 | G=7591 | H=4062 | I=3010 | J=7072 | K=94 | L=92 | M=93
+r101: A=142 | B=Poquoson City | C=180 | D=180 | E=1178 | F=865 | G=2043 | H=1115 | I=816 | J=1931 | K=95 | L=94 | M=95
+r102: A=121 | B=Portsmouth City | C=176 | D=176 | E=8161 | F=4620 | G=12781 | H=7515 | I=4109 | J=11624 | K=92 | L=89 | M=91
+r103: A=72 | B=Powhatan County | C=172 | D=172 | E=2404 | F=1778 | G=4182 | H=2280 | I=1653 | J=3933 | K=95 | L=93 | M=94
+r104: A=73 | B=Prince Edward County | C=179 | D=179 | E=1088 | F=705 | G=1793 | H=997 | I=617 | J=1614 | K=92 | L=88 | M=90
+r105: A=74 | B=Prince George County | C=175 | D=175 | E=3718 | F=2245 | G=5963 | H=3411 | I=2006 | J=5417 | K=92 | L=89 | M=91
+r106: A=75 | B=Prince William County | C=174 | D=174 | E=52616 | F=35973 | G=88589 | H=49516 | I=32787 | J=82303 | K=94 | L=91 | M=93
+r107: A=77 | B=Pulaski County | C=174 | D=174 | E=2327 | F=1552 | G=3879 | H=2179 | I=1422 | J=3601 | K=94 | L=92 | M=93
+r108: A=122 | B=Radford City | C=179 | D=179 | E=1537 | F=1096 | G=2633 | H=1487 | I=1058 | J=2545 | K=97 | L=97 | M=97
+r109: A=78 | B=Rappahannock County | C=171 | D=171 | E=414 | F=306 | G=720 | H=382 | I=279 | J=661 | K=92 | L=91 | M=92
+r110: A=123 | B=Richmond City | C=173 | D=173 | E=13210 | F=6945 | G=20155 | H=12106 | I=6313 | J=18419 | K=92 | L=91 | M=91
+r111: A=79 | B=Richmond County | C=169 | D=170 | E=758 | F=536 | G=1294 | H=717 | I=503 | J=1220 | K=95 | L=94 | M=94
+r112: A=124 | B=Roanoke City | C=176 | D=176 | E=8301 | F=4905 | G=13206 | H=7731 | I=4410 | J=12141 | K=93 | L=90 | M=92
+r113: A=80 | B=Roanoke County | C=176 | D=176 | E=7769 | F=5601 | G=13370 | H=7388 | I=5239 | J=12627 | K=95 | L=94 | M=94
+r114: A=81 | B=Rockbridge County | C=171 | D=171 | E=1293 | F=1219 | G=2512 | H=1194 | I=1072 | J=2266 | K=92 | L=88 | M=90
+r115: A=82 | B=Rockingham County | C=174 | D=174 | E=6419 | F=4478 | G=10897 | H=5968 | I=4066 | J=10034 | K=93 | L=91 | M=92
+r116: A=83 | B=Russell County | C=180 | D=180 | E=1898 | F=1351 | G=3249 | H=1755 | I=1230 | J=2985 | K=92 | L=91 | M=92
+r117: A=139 | B=Salem City | C=176 | D=176 | E=2175 | F=1532 | G=3707 | H=2042 | I=1420 | J=3462 | K=94 | L=93 | M=93
+r118: A=84 | B=Scott County | C=175 | D=175 | E=2026 | F=1296 | G=3322 | H=1903 | I=1188 | J=3091 | K=94 | L=92 | M=93
+r119: A=85 | B=Shenandoah County | C=174 | D=174 | E=3200 | F=2274 | G=5474 | H=2909 | I=2039 | J=4948 | K=91 | L=90 | M=90
+r120: A=86 | B=Smyth County | C=179 | D=179 | E=2283 | F=1605 | G=3888 | H=2129 | I=1484 | J=3613 | K=93 | L=92 | M=93
+r121: A=87 | B=Southampton County | C=169 | D=169 | E=1482 | F=987 | G=2469 | H=1387 | I=923 | J=2310 | K=94 | L=94 | M=94
+r122: A=88 | B=Spotsylvania County | C=173 | D=173 | E=13559 | F=9748 | G=23307 | H=12639 | I=8850 | J=21489 | K=93 | L=91 | M=92
+r123: A=89 | B=Stafford County | C=180 | D=180 | E=16780 | F=12043 | G=28823 | H=15825 | I=11198 | J=27023 | K=94 | L=93 | M=94
+r124: A=126 | B=Staunton City | C=170 | D=170 | E=1556 | F=1052 | G=2608 | H=1437 | I=940 | J=2377 | K=92 | L=89 | M=91
+r125: A=127 | B=Suffolk City | C=179 | D=179 | E=8207 | F=5498 | G=13705 | H=7638 | I=4945 | J=12583 | K=93 | L=90 | M=92
+r126: A=90 | B=Surry County | C=177 | D=177 | E=366 | F=262 | G=628 | H=336 | I=238 | J=574 | K=92 | L=91 | M=91
+r127: A=91 | B=Sussex County | C=173 | D=173 | E=587 | F=381 | G=968 | H=543 | I=350 | J=893 | K=93 | L=92 | M=92
+r128: A=92 | B=Tazewell County | C=185 | D=185 | E=3103 | F=2116 | G=5219 | H=2726 | I=1835 | J=4561 | K=88 | L=87 | M=87
+r129: A=128 | B=Virginia Beach City | C=179 | D=179 | E=38416 | F=25493 | G=63909 | H=36136 | I=23614 | J=59750 | K=94 | L=93 | M=93
+r130: A=93 | B=Warren County | C=174 | D=174 | E=2858 | F=2137 | G=4995 | H=2626 | I=1892 | J=4518 | K=92 | L=89 | M=90
+r131: A=94 | B=Washington County | C=179 | D=179 | E=3789 | F=2663 | G=6452 | H=3548 | I=2433 | J=5981 | K=94 | L=91 | M=93
+r132: A=130 | B=Waynesboro City | C=172 | D=172 | E=1743 | F=1130 | G=2873 | H=1624 | I=1010 | J=2634 | K=93 | L=89 | M=92
+r133: A=207 | B=West Point | C=176 | D=176 | E=444 | F=356 | G=800 | H=418 | I=332 | J=750 | K=94 | L=93 | M=94
+r134: A=95 | B=Westmoreland County | C=175 | D=175 | E=856 | F=594 | G=1450 | H=800 | I=543 | J=1343 | K=93 | L=91 | M=93
+r135: A=131 | B=Williamsburg-James City County | C=174 | D=174 | E=6457 | F=4564 | G=11021 | H=6124 | I=4234 | J=10358 | K=95 | L=93 | M=94
+r136: A=132 | B=Winchester City | C=180 | D=180 | E=2339 | F=1650 | G=3989 | H=2178 | I=1484 | J=3662 | K=93 | L=90 | M=92
+r137: A=96 | B=Wise County | C=176 | D=176 | E=3377 | F=2028 | G=5405 | H=3181 | I=1874 | J=5055 | K=94 | L=92 | M=94
+r138: A=97 | B=Wythe County | C=180 | D=180 | E=2174 | F=1479 | G=3653 | H=2001 | I=1333 | J=3334 | K=92 | L=90 | M=91
+r139: A=98 | B=York County | C=177 | D=176 | E=7514 | F=5109 | G=12623 | H=7124 | I=4791 | J=11915 | K=95 | L=94 | M=94
+r140: B=State Totals | E=725881 | F=491630 | G=1217511 | H=680766 | I=453847 | J=1134613 | K=93.78479393 | L=92.3147489 | M=93.19119088

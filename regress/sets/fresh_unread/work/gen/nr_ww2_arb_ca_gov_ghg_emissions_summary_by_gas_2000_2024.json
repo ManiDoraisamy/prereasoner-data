@@ -1,0 +1,66 @@
+{
+ "id": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024",
+ "file": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx",
+ "questions": [
+  {
+   "question": "top 3 included greenhouse gases by 2024 emissions",
+   "sheet": "Inventory by Gas",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"CO2\", \"CH4\", \"High-GWP\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\nyears = df.iloc[4, 1:].tolist()\ncol_2024 = 1 + years.index(2024)\ngases_df = df.iloc[6:11, [0, col_2024]].copy()\ngases_df.columns = ['gas', 'emissions']\ngases_df['emissions'] = pd.to_numeric(gases_df['emissions'])\ntop3 = gases_df.sort_values(by='emissions', ascending=False).head(3)\nresult = top3['gas'].tolist()",
+   "qid": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#1"
+  },
+  {
+   "question": "In which year did California record its highest total included greenhouse gas emissions?",
+   "sheet": "Inventory by Gas",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2004",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\nyears = [int(y) for y in df.iloc[4, 1:].tolist()]\nemissions = pd.to_numeric(df.iloc[5, 1:]).tolist()\nseries = pd.Series(emissions, index=years)\nresult = str(series.idxmax())",
+   "qid": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#2"
+  },
+  {
+   "question": "How many of the individual included greenhouse gases generated more than 20 million metric tons of CO2 equivalent in 2024?",
+   "sheet": "Inventory by Gas",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\ncol_2024 = 1 + df.iloc[4, 1:].tolist().index(2024)\ngases_df = df.iloc[6:11, [0, col_2024]].copy()\ngases_df.columns = ['gas', 'emissions']\ngases_df['emissions'] = pd.to_numeric(gases_df['emissions'])\nresult = int((gases_df['emissions'] > 20).sum())",
+   "qid": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#3"
+  },
+  {
+   "question": "total 2024 emissions from included gases that each produced under 20 million metric tons",
+   "sheet": "Inventory by Gas",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "13.3612084637",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\ncol_2024 = 1 + df.iloc[4, 1:].tolist().index(2024)\ngases_df = df.iloc[6:11, [0, col_2024]].copy()\ngases_df.columns = ['gas', 'emissions']\ngases_df['emissions'] = pd.to_numeric(gases_df['emissions'])\nresult = float(round(gases_df[gases_df['emissions'] < 20]['emissions'].sum(), 10))",
+   "qid": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#4"
+  },
+  {
+   "question": "average 2024 emissions across the 5 included gas types, rounded to two decimal places",
+   "sheet": "Inventory by Gas",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "69.21",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\ncol_2024 = 1 + df.iloc[4, 1:].tolist().index(2024)\ngases_df = df.iloc[6:11, [0, col_2024]].copy()\ngases_df.columns = ['gas', 'emissions']\ngases_df['emissions'] = pd.to_numeric(gases_df['emissions'])\nresult = round(float(gases_df['emissions'].mean()), 2)",
+   "qid": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#5"
+  },
+  {
+   "question": "What was the total volume of emissions in 2024 from non-CO2 gases within the included emissions inventory, rounded to four decimal places?",
+   "sheet": "Inventory by Gas",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "71.0486",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\ncol_2024 = 1 + df.iloc[4, 1:].tolist().index(2024)\ngases_df = df.iloc[6:11, [0, col_2024]].copy()\ngases_df.columns = ['gas', 'emissions']\ngases_df['emissions'] = pd.to_numeric(gases_df['emissions'])\nresult = round(float(gases_df[gases_df['gas'] != 'CO2']['emissions'].sum()), 4)",
+   "qid": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#6"
+  }
+ ]
+}

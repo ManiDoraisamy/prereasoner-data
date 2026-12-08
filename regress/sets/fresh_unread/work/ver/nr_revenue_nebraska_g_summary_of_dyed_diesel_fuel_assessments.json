@@ -1,0 +1,35 @@
+{
+ "id": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments",
+ "answers": [
+  {
+   "id": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#1",
+   "answer": "15",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df.dropna().iloc[:, 0].astype(str))\nmatch = re.search(r'assessed\\s+(\\d+)\\s+dyed diesel', text, re.IGNORECASE)\nresult = int(match.group(1))"
+  },
+  {
+   "id": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#2",
+   "answer": "1375",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df.dropna().iloc[:, 0].astype(str))\npenalties = [float(x.replace(',', '')) for x in re.findall(r'\\$([0-9,]+)', text)]\nresult = (min(penalties) + max(penalties)) / 2"
+  },
+  {
+   "id": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#3",
+   "answer": "2750",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df.dropna().iloc[:, 0].astype(str))\npenalties = [float(x.replace(',', '')) for x in re.findall(r'\\$([0-9,]+)', text)]\nresult = min(penalties) + max(penalties)"
+  },
+  {
+   "id": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#4",
+   "answer": "2024.5",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df.dropna().iloc[:, 0].astype(str))\nmatch = re.search(r'(\\d{4})/(\\d{4})', text)\ny1, y2 = int(match.group(1)), int(match.group(2))\nresult = (y1 + y2) / 2"
+  },
+  {
+   "id": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#5",
+   "answer": "2024",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df.dropna().iloc[:, 0].astype(str))\nmatch = re.search(r'(\\d{4})/\\d{4}', text)\nresult = match.group(1)"
+  },
+  {
+   "id": "nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments#6",
+   "answer": "yes",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx', sheet_name='Sheet1', header=None)\ntext = ' '.join(df.dropna().iloc[:, 0].astype(str))\npenalties = [float(x.replace(',', '')) for x in re.findall(r'\\$([0-9,]+)', text)]\nresult = 'yes' if max(penalties) >= 2000 else 'no'"
+  }
+ ]
+}

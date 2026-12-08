@@ -1,0 +1,36 @@
+{
+ "file": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx",
+ "sheets": [
+  {
+   "name": "Front matter",
+   "rows": 23,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "T1",
+   "rows": 24,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T2",
+   "rows": 23,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "T3",
+   "rows": 36,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "T4",
+   "rows": 36,
+   "cols": 11,
+   "shown_whole": true
+  }
+ ],
+ "chars": 11379
+}

@@ -1,0 +1,94 @@
+{
+ "id": "nr_trade_gov_i_94_monthly_international_visitor_arriv",
+ "file": "nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx",
+ "questions": [
+  {
+   "question": "How many of the nine world regions recorded fewer than 1,000 visitor arrivals in April 2020?",
+   "sheet": "Monthly",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_idx = [c for c in df.columns if '2020-04' in str(df.iloc[0, c])][0]\nregions = ['AFRICA', 'ASIA', 'CARIBBEAN', 'CENTRAL AMERICA', 'EASTERN EUROPE', 'WESTERN EUROPE', 'MIDDLE EAST', 'OCEANIA', 'SOUTH AMERICA']\nsub = df[df[1].isin(regions)]\nresult = int((pd.to_numeric(sub[col_idx]) < 1000).sum())",
+   "qid": "nr_trade_gov_i_94_monthly_international_visitor_arriv#1",
+   "pass1": true,
+   "result": 6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average arrivals across the 9 world regions in april 2020",
+   "sheet": "Monthly",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1683",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_idx = [c for c in df.columns if '2020-04' in str(df.iloc[0, c])][0]\nregions = ['AFRICA', 'ASIA', 'CARIBBEAN', 'CENTRAL AMERICA', 'EASTERN EUROPE', 'WESTERN EUROPE', 'MIDDLE EAST', 'OCEANIA', 'SOUTH AMERICA']\nsub = df[df[1].isin(regions)]\nmean_val = pd.to_numeric(sub[col_idx]).mean()\nresult = int(mean_val) if mean_val.is_integer() else round(float(mean_val), 2)",
+   "qid": "nr_trade_gov_i_94_monthly_international_visitor_arriv#2",
+   "pass1": true,
+   "result": 1683,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In April 2020, what was the total visitor arrivals across all world regions that had at least 1,000 visitors?",
+   "sheet": "Monthly",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "12358",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_idx = [c for c in df.columns if '2020-04' in str(df.iloc[0, c])][0]\nregions = ['AFRICA', 'ASIA', 'CARIBBEAN', 'CENTRAL AMERICA', 'EASTERN EUROPE', 'WESTERN EUROPE', 'MIDDLE EAST', 'OCEANIA', 'SOUTH AMERICA']\nsub = df[df[1].isin(regions)]\nvals = pd.to_numeric(sub[col_idx])\nresult = int(vals[vals >= 1000].sum())",
+   "qid": "nr_trade_gov_i_94_monthly_international_visitor_arriv#3",
+   "pass1": true,
+   "result": 12358,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total arrivals from the caribbean, central america, and south america combined in january 2020",
+   "sheet": "Monthly",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "636362",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_idx = [c for c in df.columns if '2020-01' in str(df.iloc[0, c])][0]\ntarget_regions = ['CARIBBEAN', 'CENTRAL AMERICA', 'SOUTH AMERICA']\nsub = df[df[1].isin(target_regions)]\nresult = int(pd.to_numeric(sub[col_idx]).sum())",
+   "qid": "nr_trade_gov_i_94_monthly_international_visitor_arriv#4",
+   "pass1": true,
+   "result": 636362,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three world regions had the highest number of visitor arrivals in January 2020?",
+   "sheet": "Monthly",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"ASIA\", \"WESTERN EUROPE\", \"SOUTH AMERICA\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_idx = [c for c in df.columns if '2020-01' in str(df.iloc[0, c])][0]\nregions = ['AFRICA', 'ASIA', 'CARIBBEAN', 'CENTRAL AMERICA', 'EASTERN EUROPE', 'WESTERN EUROPE', 'MIDDLE EAST', 'OCEANIA', 'SOUTH AMERICA']\nsub = df[df[1].isin(regions)].copy()\nsub['val'] = pd.to_numeric(sub[col_idx])\nresult = sub.sort_values(by='val', ascending=False).head(3)[1].tolist()",
+   "qid": "nr_trade_gov_i_94_monthly_international_visitor_arriv#5",
+   "pass1": true,
+   "result": [
+    "ASIA",
+    "WESTERN EUROPE",
+    "SOUTH AMERICA"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "between central america and the caribbean, which region had more visitor arrivals in january 2020?",
+   "sheet": "Monthly",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "CENTRAL AMERICA",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_idx = [c for c in df.columns if '2020-01' in str(df.iloc[0, c])][0]\nca_val = pd.to_numeric(df[df[1] == 'CENTRAL AMERICA'][col_idx].values[0])\ncarib_val = pd.to_numeric(df[df[1] == 'CARIBBEAN'][col_idx].values[0])\nresult = 'CENTRAL AMERICA' if ca_val > carib_val else 'CARIBBEAN'",
+   "qid": "nr_trade_gov_i_94_monthly_international_visitor_arriv#6",
+   "pass1": true,
+   "result": "CENTRAL AMERICA",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

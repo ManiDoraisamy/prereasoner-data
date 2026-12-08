@@ -1,0 +1,35 @@
+{
+ "id": "nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022",
+ "answers": [
+  {
+   "id": "nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022#1",
+   "answer": "81816.98",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022.xlsx', sheet_name='Biosolids quality and use 2021', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Beneficial Use/Disposal').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\nresult = float(df[df['Beneficial Use/Disposal'].str.strip() == 'Beneficial Use']['Units'].astype(float).sum())"
+  },
+  {
+   "id": "nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022#2",
+   "answer": "17189.67",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022.xlsx', sheet_name='Biosolids quality and use 2021', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Beneficial Use/Disposal').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\nresult = float(df[df['Beneficial Use/Disposal'].str.strip() == 'Disposal']['Units'].astype(float).sum())"
+  },
+  {
+   "id": "nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022#3",
+   "answer": "8594.835",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022.xlsx', sheet_name='Biosolids quality and use 2021', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Beneficial Use/Disposal').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\nresult = float(df[df['Beneficial Use/Disposal'].str.strip() == 'Disposal']['Units'].astype(float).mean())"
+  },
+  {
+   "id": "nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022#4",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022.xlsx', sheet_name='Biosolids quality and use 2021', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Beneficial Use/Disposal').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\nresult = int((df['Units'].astype(float) > 10000).sum())"
+  },
+  {
+   "id": "nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022#5",
+   "answer": "[\"Class B biosolids land applied\", \"EQ biosolids sold or given away\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022.xlsx', sheet_name='Biosolids quality and use 2021', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Beneficial Use/Disposal').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\ndf['Units'] = df['Units'].astype(float)\nresult = df.sort_values(by='Units', ascending=False).head(2)['Material'].str.strip().tolist()"
+  },
+  {
+   "id": "nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022#6",
+   "answer": "Incinerated",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022.xlsx', sheet_name='Biosolids quality and use 2021', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Beneficial Use/Disposal').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\ndf['Units'] = df['Units'].astype(float)\ninc = df[df['Material'].str.strip() == 'Incinerated']['Units'].values[0]\nland = df[df['Material'].str.strip() == 'Landfilled']['Units'].values[0]\nresult = 'Incinerated' if inc > land else 'Landfilled'"
+  }
+ ]
+}

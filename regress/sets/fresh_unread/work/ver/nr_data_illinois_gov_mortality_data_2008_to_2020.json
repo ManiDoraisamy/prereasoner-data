@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_illinois_gov_mortality_data_2008_to_2020",
+ "answers": [
+  {
+   "id": "nr_data_illinois_gov_mortality_data_2008_to_2020#1",
+   "answer": "32484",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nfiltered = df[\n    (df['Cause of Death'] == 'All') &\n    (df['County'] == 'Illinois') &\n    (df['sex'] == 'All') &\n    (df['Race Ethnicity'] == 'H') &\n    (df['Year'].between(2016, 2020))\n]\nresult = int(pd.to_numeric(filtered['Death'], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_mortality_data_2008_to_2020#2",
+   "answer": "101262.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nfiltered = df[\n    (df['Cause of Death'] == 'All') &\n    (df['County'] == 'Illinois') &\n    (df['sex'] == 'All') &\n    (df['Race Ethnicity'] == 'All') &\n    (df['Year'].between(2008, 2012))\n]\nresult = float(pd.to_numeric(filtered['Death'], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_data_illinois_gov_mortality_data_2008_to_2020#3",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nfiltered = df[\n    (df['Cause of Death'] == 'All') &\n    (df['County'] == 'Illinois') &\n    (df['sex'] == 'All') &\n    (df['Race Ethnicity'] == 'H') &\n    (df['Year'].between(2008, 2020))\n].copy()\nfiltered['Death_num'] = pd.to_numeric(filtered['Death'], errors='coerce')\nresult = int((filtered['Death_num'] > 5000).sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_mortality_data_2008_to_2020#4",
+   "answer": "76013",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nfiltered = df[\n    (df['Cause of Death'] == 'All') &\n    (df['County'] == 'Illinois') &\n    (df['sex'] == 'All') &\n    (df['Race Ethnicity'] == 'NHB') &\n    (df['Year'].between(2008, 2012))\n]\nresult = int(pd.to_numeric(filtered['Death'], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_mortality_data_2008_to_2020#5",
+   "answer": "2010",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nfiltered = df[\n    (df['Cause of Death'] == 'All') &\n    (df['County'] == 'Illinois') &\n    (df['sex'] == 'All') &\n    (df['Race Ethnicity'] == 'All') &\n    (df['Year'].between(2008, 2020))\n].copy()\nfiltered['Death_num'] = pd.to_numeric(filtered['Death'], errors='coerce')\nmin_row = filtered.loc[filtered['Death_num'].idxmin()]\nresult = str(int(min_row['Year']))"
+  },
+  {
+   "id": "nr_data_illinois_gov_mortality_data_2008_to_2020#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_mortality_data_2008_to_2020.csv')\nfiltered = df[\n    (df['Cause of Death'] == 'All') &\n    (df['County'] == 'Illinois') &\n    (df['sex'] == 'All') &\n    (df['Race Ethnicity'] == 'All') &\n    (df['Year'] == 2020)\n]\nrate = pd.to_numeric(filtered['Crude Death Rate per 100,000 Population'], errors='coerce').iloc[0]\nresult = 'yes' if rate > 1000 else 'no'"
+  }
+ ]
+}

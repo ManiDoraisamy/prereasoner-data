@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su",
+ "answers": [
+  {
+   "id": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#1",
+   "answer": "656710",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='SWSrisk_DWR2020')\nvalid = df[pd.to_numeric(df['SVCConnectTotal'], errors='coerce') >= 1]\nresult = int(valid['SVCConnectTotal'].sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#2",
+   "answer": "271.48",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='SWSrisk_DWR2020')\nvalid = df[pd.to_numeric(df['SVCConnectTotal'], errors='coerce') >= 1]\nresult = round(float(valid['SVCConnectTotal'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#3",
+   "answer": "1621",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='SWSrisk_DWR2020')\nresult = int((df['OwnerType'] == 'P').sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#4",
+   "answer": "2470862",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='SWSrisk_DWR2020')\nvalid = df[pd.to_numeric(df['TOTAL_POP'], errors='coerce') > 0]\nresult = int(valid['TOTAL_POP'].sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#5",
+   "answer": "[\"Scale\", \"Ordinal\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='Data Dictionary', header=2)\nresult = df['Measure'].value_counts().nlargest(2).index.tolist()"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='SWSrisk_DWR2020')\nval = pd.to_numeric(df['rSC5b_curtailorder2014'], errors='coerce')\nresult = 'yes' if (val == 1).any() else 'no'"
+  }
+ ]
+}

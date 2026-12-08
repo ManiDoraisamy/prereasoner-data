@@ -1,0 +1,35 @@
+{
+ "id": "nr_dor_ms_gov_county_and_city_millage_rates_2012_2025",
+ "answers": [
+  {
+   "id": "nr_dor_ms_gov_county_and_city_millage_rates_2012_2025#1",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_county_and_city_millage_rates_2012_2025.xlsx', sheet_name='per County', header=None)\nheader_idx = df[df[0] == 'COUNTY'].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = df.iloc[header_idx]\ndf_data = df_data[df_data['COUNTY'].notna()]\ndf_data = df_data[~df_data['COUNTY'].str.contains('AVERAGE|MANY OF THE FIGURES', case=False, na=False)]\n\ncol_2024 = [c for c in df_data.columns if '2024-2025' in str(c)][0]\nrates = pd.to_numeric(df_data[col_2024], errors='coerce')\nresult = int((rates > 140).sum())"
+  },
+  {
+   "id": "nr_dor_ms_gov_county_and_city_millage_rates_2012_2025#2",
+   "answer": "149.627",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_county_and_city_millage_rates_2012_2025.xlsx', sheet_name='per County', header=None)\nheader_idx = df[df[0] == 'COUNTY'].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = df.iloc[header_idx]\ndf_data = df_data[df_data['COUNTY'].notna()]\ndf_data = df_data[~df_data['COUNTY'].str.contains('AVERAGE|MANY OF THE FIGURES', case=False, na=False)]\n\ncol_2024 = [c for c in df_data.columns if '2024-2025' in str(c)][0]\nrates = pd.to_numeric(df_data[col_2024], errors='coerce')\nresult = float(rates[rates > 140].mean())"
+  },
+  {
+   "id": "nr_dor_ms_gov_county_and_city_millage_rates_2012_2025#3",
+   "answer": "345.18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_county_and_city_millage_rates_2012_2025.xlsx', sheet_name='per County', header=None)\nheader_idx = df[df[0] == 'COUNTY'].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = df.iloc[header_idx]\ndf_data = df_data[df_data['COUNTY'].notna()]\ndf_data = df_data[~df_data['COUNTY'].str.contains('AVERAGE|MANY OF THE FIGURES', case=False, na=False)]\n\ncol_2024 = [c for c in df_data.columns if '2024-2025' in str(c)][0]\nrates = pd.to_numeric(df_data[col_2024], errors='coerce')\nresult = float(rates[rates < 90].sum())"
+  },
+  {
+   "id": "nr_dor_ms_gov_county_and_city_millage_rates_2012_2025#4",
+   "answer": "176.99",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_county_and_city_millage_rates_2012_2025.xlsx', sheet_name='per HE Report')\nchoctaw_rows = df[df['County'].astype(str).str.strip().str.upper() == 'CHOCTAW']\nresult = float(pd.to_numeric(choctaw_rows['2024-2025'], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_dor_ms_gov_county_and_city_millage_rates_2012_2025#5",
+   "answer": "[\"QUITMAN\", \"HOLMES\", \"HUMPHREYS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_county_and_city_millage_rates_2012_2025.xlsx', sheet_name='per County', header=None)\nheader_idx = df[df[0] == 'COUNTY'].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = df.iloc[header_idx]\ndf_data = df_data[df_data['COUNTY'].notna()]\ndf_data = df_data[~df_data['COUNTY'].str.contains('AVERAGE|MANY OF THE FIGURES', case=False, na=False)]\n\ncol_2024 = [c for c in df_data.columns if '2024-2025' in str(c)][0]\ndf_data['rate'] = pd.to_numeric(df_data[col_2024], errors='coerce')\ntop3 = df_data.sort_values(by='rate', ascending=False).head(3)\nresult = top3['COUNTY'].tolist()"
+  },
+  {
+   "id": "nr_dor_ms_gov_county_and_city_millage_rates_2012_2025#6",
+   "answer": "FORREST",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_county_and_city_millage_rates_2012_2025.xlsx', sheet_name='per County', header=None)\nheader_idx = df[df[0] == 'COUNTY'].index[0]\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = df.iloc[header_idx]\ncol_2024 = [c for c in df_data.columns if '2024-2025' in str(c)][0]\n\ntargets = df_data[df_data['COUNTY'].isin(['FORREST', 'LAMAR'])].copy()\ntargets['rate'] = pd.to_numeric(targets[col_2024], errors='coerce')\nresult = targets.sort_values(by='rate', ascending=False).iloc[0]['COUNTY']"
+  }
+ ]
+}

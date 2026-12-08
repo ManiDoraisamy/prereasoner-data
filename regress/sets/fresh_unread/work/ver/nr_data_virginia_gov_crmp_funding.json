@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_crmp_funding",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_crmp_funding#1",
+   "answer": "223351781",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\nresult = int(df['funding_maximum_per_project'].dropna().sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_crmp_funding#2",
+   "answer": "3436181",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\nresult = round(df['funding_maximum_per_project'].dropna().mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_crmp_funding#3",
+   "answer": "36",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\nresult = int((df['underserved_communities_component'] == 'Yes').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_crmp_funding#4",
+   "answer": "0.36",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\nnumeric_match = pd.to_numeric(df['applicant_match_cost_share'], errors='coerce')\nresult = round(numeric_match.dropna().mean(), 2)"
+  },
+  {
+   "id": "nr_data_virginia_gov_crmp_funding#5",
+   "answer": "EPA",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\nresult = df['funding_source'].value_counts().idxmax()"
+  },
+  {
+   "id": "nr_data_virginia_gov_crmp_funding#6",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_crmp_funding.xlsx', sheet_name='funding')\ndeadlines = pd.to_datetime(df['pre_proposal_deadline'].dropna())\nresult = str(deadlines.dt.year.value_counts().idxmax())"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+FILE nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx (Excel workbook) with 1 sheet(s): ["Data"]
+
+### Sheet "Data": 3602 rows x 15 columns (Excel rows 1..3602, columns A..O)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Term | B=Branch | C=District | D=First | E=Last | F=Race Ethnicity | G=Gender | H=Party | I=BirthMonth | J=BirthDate | K=BirthYear | L=BirthState | M=BirthNation | N=BirthNote | O=Start/End
+r2: A=1919-20 | B=Assembly | C=7 | D=Elizabeth | E=Hughes | F=White | G=Female | H=R | I=3 | J=19 | K=1875 | L=CA | M=USA
+r3: A=1919-20 | B=Assembly | C=41 | D=Anna | E=Saylor | F=White | G=Female | H=R | I=5 | J=1 | K=1871 | L=IN | M=USA
+r4: A=1919-20 | B=Assembly | C=46 | D=Esto | E=Broughton | F=White | G=Female | H=D | I=1 | J=9 | K=1890 | L=CA | M=USA
+r5: A=1919-20 | B=Assembly | C=56 | D=Grace | E=Dorris | F=White | G=Female | H=R | I=3 | J=14 | K=1887 | L=CA | M=USA
+r6: A=1919-20 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=Start
+r7: A=1919-20 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=End
+r8: A=1921-22 | B=Assembly | C=7 | D=Elizabeth | E=Hughes | F=White | G=Female | H=R | I=3 | J=19 | K=1875 | L=CA | M=USA
+r9: A=1921-22 | B=Assembly | C=41 | D=Anna | E=Saylor | F=White | G=Female | H=R | I=5 | J=1 | K=1871 | L=IN | M=USA
+r10: A=1921-22 | B=Assembly | C=46 | D=Esto | E=Broughton | F=White | G=Female | H=D | I=1 | J=9 | K=1890 | L=CA | M=USA
+r11: A=1921-22 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=Start
+r12: A=1921-22 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=End
+r13: A=1923-24 | B=Assembly | C=9 | D=Cora | E=Woodbridge | F=White | G=Female | H=R | I=9 | J=30 | K=1862 | L=CA | M=USA
+r14: A=1923-24 | B=Assembly | C=41 | D=Anna | E=Saylor | F=White | G=Female | H=R | I=5 | J=1 | K=1871 | L=IN | M=USA
+r15: A=1923-24 | B=Assembly | C=46 | D=Esto | E=Broughton | F=White | G=Female | H=D | I=1 | J=9 | K=1890 | L=CA | M=USA
+r16: A=1923-24 | B=Assembly | C=56 | D=Grace | E=Dorris | F=White | G=Female | H=R | I=3 | J=14 | K=1887 | L=CA | M=USA
+r17: A=1923-24 | B=Assembly | C=67 | D=Eleanor | E=Miller | F=White | G=Female | H=R | I=3 | J=7 | K=1868 | L=IL | M=USA
+r18: A=1923-24 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=Start
+r19: A=1923-24 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=End
+r20: A=1925-26 | B=Assembly | C=9 | D=Cora | E=Woodbridge | F=White | G=Female | H=R | I=9 | J=30 | K=1862 | L=CA | M=USA
+r21: A=1925-26 | B=Assembly | C=41 | D=Anna | E=Saylor | F=White | G=Female | H=R | I=5 | J=1 | K=1871 | L=IN | M=USA
+r22: A=1925-26 | B=Assembly | C=46 | D=Esto | E=Broughton | F=White | G=Female | H=D | I=1 | J=9 | K=1890 | L=CA | M=USA
+r23: A=1925-26 | B=Assembly | C=56 | D=Grace | E=Dorris | F=White | G=Female | H=R | I=3 | J=14 | K=1887 | L=CA | M=USA
+r24: A=1925-26 | B=Assembly | C=67 | D=Eleanor | E=Miller | F=White | G=Female | H=R | I=3 | J=7 | K=1868 | L=IL | M=USA
+r25: A=1925-26 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=Start
+r26: A=1925-26 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=End
+r27: A=1927-28 | B=Assembly | C=9 | D=Cora | E=Woodbridge | F=White | G=Female | H=R | I=9 | J=30 | K=1862 | L=CA | M=USA
+r28: A=1927-28 | B=Assembly | C=67 | D=Eleanor | E=Miller | F=White | G=Female | H=R | I=3 | J=7 | K=1868 | L=IL | M=USA
+r29: A=1927-28 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=Start
+r30: A=1927-28 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=End
+r31: A=1929-30 | B=Assembly | C=67 | D=Eleanor | E=Miller | F=White | G=Female | H=R | I=3 | J=7 | K=1868 | L=IL | M=USA
+r32: A=1929-30 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=Start
+r33: A=1929-30 | B=Assembly | C=74 | D=Frederick Mason | E=Roberts | F=AA | G=Male | H=R | I=9 | J=14 | K=1879 | L=UH | M=USA | O=End
+r34: A=1931-32 | B=Assembly | C=51 | D=Sarah | E=Kellogg | F=White | G=Female | H=R | I=6 | J=21 | K=1870 | L=NY | M=USA
+r35: A=1931-32 | B=Assembly | C=52 | D=Eleanor | E=Miller | F=White | G=Female | H=R | I=3 | J=7 | K=1868 | L=IL | M=USA
+... sampled rows:
+r611: A=1991-92 | B=Assembly | C=60 | D=Sally | E=Tanner | F=White | G=Female | H=D | I=12 | J=28 | K=1926 | L=IN | M=USA | O=End
+r749: A=1995-96 | B=Assembly | C=48 | D=Marguerite | E=Archie-Hudson | F=AA | G=Female | H=D | I=11 | J=18 | K=1937 | L=SC | M=USA | O=Start
+r773: A=1995-96 | B=Assembly | C=76 | D=Susan | E=Davis | F=White | G=Female | H=D | I=4 | J=13 | K=1944 | L=MA | M=USA | O=Start
+r972: A=1999-00 | B=Senate | C=32 | D=Joe | E=Baca | F=Hispanic | G=Male | H=D | I=1 | J=23 | K=1947 | L=NM | M=USA | O=Start
+r1261: A=2005-06 | B=Assembly | C=53 | D=Ted | E=Lieu | F=API | G=Male | H=D | I=3 | J=29 | K=1969 | M=Taiwan | O=End
+r1343: A=2007-08 | B=Assembly | C=18 | D=Mary | E=Hayashi | F=API | G=Female | H=D | I=8 | J=13 | K=1967 | M=South Korea | O=End
+r1376: A=2007-08 | B=Assembly | C=49 | D=Mike | E=Eng | F=API | G=Male | H=D | I=9 | J=14 | K=1946 | L=CA | M=USA | O=End
+r1379: A=2007-08 | B=Assembly | C=51 | D=Curren | E=Price Jr. | F=AA | G=Male | H=D | I=12 | J=16 | K=1950 | L=CA | M=USA | O=Start
+r1477: A=2009-10 | B=Assembly | C=34 | D=Connie | E=Conway | F=White | G=Female | H=R | I=9 | J=25 | K=1950 | L=CA | M=USA | O=End
+r1564: A=2011-12 | B=Assembly | C=1 | D=Wesley | E=Chesbro | F=White | G=Male | H=D | I=8 | J=20 | K=1951 | L=CA | M=USA | O=Start
+r1677: A=2011-12 | B=Assembly | C=57 | D=Roger | E=Hernández | F=Hispanic | G=Male | H=D | I=7 | J=29 | K=1975 | L=CA | M=USA | O=End
+r1684: A=2011-12 | B=Assembly | C=61 | D=Norma | E=Torres | F=Hispanic | G=Female | H=D | I=4 | J=4 | K=1965 | M=Guatemala | O=Start
+r1870: A=2013-14 | B=Assembly | C=34 | D=Shannon | E=Grove | F=White | G=Female | H=R | I=3 | J=18 | K=1965 | L=CA | M=USA | O=Start
+r1966: A=2013-14 | B=Senate | C=2 | D=Noreen | E=Evans | F=White | G=Female | H=D | I=4 | J=22 | K=1955 | L=CA | M=USA | O=Start
+r2213: A=2015-16 | B=Senate | C=6 | D=Richard | E=Pan | F=API | G=Male | H=D | I=10 | J=28 | K=1965 | L=PA | M=USA | O=Start
+r2220: A=2015-16 | B=Senate | C=9 | D=Loni | E=Hancock | F=White | G=Female | H=D | I=4 | J=10 | K=1940 | L=IL | M=USA | O=End
+r2269: A=2015-16 | B=Senate | C=34 | D=Janet | E=Nguyen | F=API | G=Female | H=R | I=5 | J=1 | K=1976 | M=Vietnam | N=Republic of Vietnam | O=Start
+r2328: A=2017-18 | B=Assembly | C=23 | D=Jim | E=Patterson | F=White | G=Male | H=R | I=2 | J=18 | K=1948 | L=CA | M=USA | O=End
+r2355: A=2017-18 | B=Assembly | C=37 | D=Monique | E=Limón | F=Hispanic | G=Female | H=D | I=10 | J=30 | K=1979 | L=CA | M=USA | O=Start
+r2466: A=2017-18 | B=Senate | C=12 | D=Anthony | E=Cannella | F=White | G=Male | H=R | I=3 | J=22 | K=1969 | L=CA | M=USA | O=End
+r2676: A=2019-20 | B=Assembly | C=77 | D=Brian | E=Maienschein | F=White | G=Male | H=D | I=5 | J=22 | K=1969 | L=MO | M=USA | O=End
+r2744: A=2019-20 | B=Senate | C=31 | D=Richard | E=Roth | F=White | G=Male | H=D | I=11 | J=11 | K=1950 | L=OH | M=USA | O=End
+r2903: A=2021-22 | B=Assembly | C=71 | D=Randy | E=Voepel | F=White | G=Male | H=R | I=9 | J=21 | K=1950 | L=MO | M=USA | O=Start
+r2976: A=2021-22 | B=Senate | C=27 | D=Henry | E=Stern | F=White | G=Male | H=D | I=4 | J=12 | K=1982 | L=CA | M=USA | O=End
+r3002: A=2021-22 | B=Senate | C=40 | D=Ben | E=Hueso | F=Hispanic | G=Male | H=D | I=9 | J=2 | K=1969 | L=CA | M=USA | O=End
+r3015: A=2023-24 | B=Assembly | C=7 | D=Josh | E=Hoover | F=Hispanic | G=Male | H=R | I=4 | J=11 | K=1988 | L=CA | M=USA | O=Start
+r3025: A=2023-24 | B=Assembly | C=12 | D=Damon | E=Connolly | F=White | G=Male | H=D | I=6 | J=19 | K=1963 | L=CA | M=USA | O=Start
+r3336: A=2025-26 | B=Assembly | C=47 | D=Greg | E=Wallis | F=White | G=Male | H=R | I=5 | J=15 | K=1990 | L=CA | M=USA | O=End
+r3364: A=2025-26 | B=Assembly | C=61 | D=Tina | E=Simone McKinnor | F=AA | G=Female | H=D | L=CA | M=USA | O=End
+r3472: A=2025-26 | B=Senate | C=35 | D=Laura | E=Richardson | F=AA | G=Female | H=D | I=4 | J=14 | K=1962 | L=CA | M=USA | O=End
+... last rows:
+r3595: A=2027-28 | B=Senate | C=33 | D=Lena | E=Gonzalez | F=Hispanic | G=Female | H=D | I=1 | J=26 | K=1981 | L=CA | M=USA | O=Start
+r3596: A=2027-28 | B=Senate | C=34 | D=Avelino | E=Valencia | F=Hispanic | G=Male | H=D | I=11 | J=12 | K=1988 | L=CA | M=USA | O=Start
+r3597: A=2027-28 | B=Senate | C=35 | D=Laura | E=Richardson | F=AA | G=Female | H=D | I=4 | J=14 | K=1962 | L=CA | M=USA | O=Start
+r3598: A=2027-28 | B=Senate | C=36 | D=Chris | E=Duncan | F=White | G=Male | H=D | O=Start
+r3599: A=2027-28 | B=Senate | C=37 | D=Steven | E=Choi | F=API | G=Male | H=R | I=1 | J=15 | K=1944 | M=South Korea | O=Start
+r3600: A=2027-28 | B=Senate | C=38 | D=Catherine | E=Blakespear | F=White | G=Female | H=D | I=2 | J=29 | K=1976 | L=CA | M=USA | O=Start
+r3601: A=2027-28 | B=Senate | C=39 | D=Akilah | E=Weber | F=AA | G=Female | H=D | I=7 | J=2 | K=1978 | L=CA | M=USA | O=Start
+r3602: A=2027-28 | B=Senate | C=40 | D=Mara | E=Elliott | F=Hispanic | G=Female | H=D | O=Start
+... column profiles (data rows below Excel row 1):
+  A [Term]: {"non_empty": 3601, "distinct": 56, "top_values": {"2011-12": 240, "2015-16": 240, "2017-18": 240, "2019-20": 240, "2021-22": 240, "2023-24": 240}}
+  B [Branch]: {"non_empty": 3601, "distinct": 2, "value_counts": {"Assembly": 2536, "Senate": 1065}}
+  C [District]: {"non_empty": 3601, "numeric": 3601, "min": "1", "max": "80", "sum": "129733", "distinct": 80, "top_values": {"17": 88, "24": 79, "28": 78, "26": 74, "13": 68, "39": 68}}
+  D [First]: {"non_empty": 3594, "distinct": 346, "top_values": {"Mike": 64, "Jim": 63, "Richard": 62, "Bill": 54, "Kevin": 52, "Tom": 46}}
+  E [Last]: {"non_empty": 3594, "distinct": 448, "top_values": {"Calderon": 55, "Garcia": 43, "Allen": 33, "Brown, Jr.": 31, "Wright": 31, "Hawkins": 28}}
+  F [Race Ethnicity]: {"non_empty": 3587, "distinct": 7, "value_counts": {"White": 1631, "Hispanic": 1022, "AA": 556, "API": 327, "Multi": 35, "NA": 9, "Vacant": 7}}
+  G [Gender]: {"non_empty": 3601, "distinct": 3, "value_counts": {"Male": 2072, "Female": 1522, "Vacant": 7}}
+  H [Party]: {"non_empty": 3601, "distinct": 4, "value_counts": {"D": 2767, "R": 818, "I": 9, "Vacant": 7}}
+  I [BirthMonth]: {"non_empty": 3529, "numeric": 3529, "min": "1", "max": "26", "sum": "21724", "distinct": 14, "value_counts": {"3": 494, "9": 397, "1": 327, "8": 316, "10": 306, "4": 293, "5": 254, "6": 249, "2": 248, "7": 248, "11": 202, "12": 193, "22": 1, "26": 1}}
+  J [BirthDate]: {"non_empty": 3529, "numeric": 3529, "min": "1", "max": "1977", "sum": "60038", "distinct": 33, "top_values": {"12": 213, "17": 166, "18": 156, "4": 151, "15": 147, "10": 145}}
+  K [BirthYear]: {"non_empty": 3549, "numeric": 3548, "min": "1862", "max": "1995", "sum": "6935664", "distinct": 87, "top_values": {"1950": 147, "1957": 120, "1954": 119, "1965": 107, "1953": 100, "1969": 97}}
+  L [BirthState]: {"non_empty": 3314, "distinct": 45, "top_values": {"CA": 2082, "TX": 142, "NY": 105, "IL": 95, "PA": 91, "MO": 77}}
+  M [BirthNation]: {"non_empty": 3554, "distinct": 21, "value_counts": {"USA": 3306, "Mexico": 49, "Taiwan": 25, "Vietnam": 23, "Trinidad and Tobago": 18, "South Korea": 17, "China": 13, "Japan": 12, "Philippines": 12, "Canada": 11, "Germany": 11, "Iran": 11, "France": 8, "El Salvador": 7, "Guatemala": 6, "Lebanon": 6, "Portuguese Macau": 6, "US": 6, "Netherlands": 5, "Australia": 1, "DR Congo": 1}}
+  N [BirthNote]: {"non_empty": 59, "distinct": 7, "value_counts": {"Territory of Hawaii": 16, "Okinawa": 12, "British Hong Kong": 9, "Indian Reservation": 9, "Republic of Vietnam": 8, "Father Egyptian": 4, "As Republic of Zaire": 1}}
+  O [Start/End]: {"non_empty": 3523, "distinct": 2, "value_counts": {"Start": 1819, "End": 1704}}

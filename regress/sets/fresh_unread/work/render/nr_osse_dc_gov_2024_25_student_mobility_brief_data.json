@@ -1,0 +1,42 @@
+{
+ "file": "nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx",
+ "sheets": [
+  {
+   "name": "Data Notes",
+   "rows": 17,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "All Students",
+   "rows": 15,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Compulsory Aged Students",
+   "rows": 15,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Adult Students",
+   "rows": 15,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Pre-K Students",
+   "rows": 15,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "K-12 Students",
+   "rows": 15,
+   "cols": 5,
+   "shown_whole": true
+  }
+ ],
+ "chars": 11028
+}

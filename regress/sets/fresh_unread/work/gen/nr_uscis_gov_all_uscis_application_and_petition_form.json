@@ -1,0 +1,66 @@
+{
+ "id": "nr_uscis_gov_all_uscis_application_and_petition_form",
+ "file": "nr_uscis_gov_all_uscis_application_and_petition_form.xlsx",
+ "questions": [
+  {
+   "question": "total family-based petitions received in q3",
+   "sheet": "FY26Q3_All_Forms",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "237859",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\nstart_idx = df[df[0] == 'Family Based'].index[0] + 1\nend_idx = df[df[0] == 'Employment Based'].index[0]\nfamily_df = df.iloc[start_idx:end_idx]\nresult = int(family_df[2].astype(int).sum())",
+   "qid": "nr_uscis_gov_all_uscis_application_and_petition_form#1"
+  },
+  {
+   "question": "mean processing time in months across family-based forms in q3",
+   "sheet": "FY26Q3_All_Forms",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "18.3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\nstart_idx = df[df[0] == 'Family Based'].index[0] + 1\nend_idx = df[df[0] == 'Employment Based'].index[0]\nfamily_df = df.iloc[start_idx:end_idx]\nresult = round(float(family_df[7].astype(float).mean()), 1)",
+   "qid": "nr_uscis_gov_all_uscis_application_and_petition_form#2"
+  },
+  {
+   "question": "How many lawful permanent residence application categories received more than 10,000 filings in the third quarter of FY 2026?",
+   "sheet": "FY26Q3_All_Forms",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\nstart_idx = df[df[0] == 'Lawful Permanent Residence'].index[0] + 1\nend_idx = df[df[0] == 'Citizenship and Nationality'].index[0]\nlpr_df = df.iloc[start_idx:end_idx]\nresult = int((lpr_df[2].astype(int) > 10000).sum())",
+   "qid": "nr_uscis_gov_all_uscis_application_and_petition_form#3"
+  },
+  {
+   "question": "How many total applications were denied across all adjustment of status categories under Form I-485 during the third quarter of fiscal year 2026?",
+   "sheet": "FY26Q3_All_Forms",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "16798",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\nstart_idx = df[df[0] == 'Lawful Permanent Residence'].index[0] + 1\nend_idx = df[df[0] == 'Citizenship and Nationality'].index[0]\nlpr_df = df.iloc[start_idx:end_idx]\ni485_df = lpr_df[lpr_df[0].str.startswith('I-485', na=False)]\nresult = int(i485_df[4].astype(int).sum())",
+   "qid": "nr_uscis_gov_all_uscis_application_and_petition_form#4"
+  },
+  {
+   "question": "did q3 approvals exceed denials for form i-290b",
+   "sheet": "FY26Q3_All_Forms",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\nrow = df[df[0].astype(str).str.strip() == 'I-290B'].iloc[0]\napproved = int(row[3])\ndenied = int(row[4])\nresult = 'yes' if approved > denied else 'no'",
+   "qid": "nr_uscis_gov_all_uscis_application_and_petition_form#5"
+  },
+  {
+   "question": "Between the military and general categories of Form N-400, which application recorded a shorter processing time in the third quarter of FY 2026?",
+   "sheet": "FY26Q3_All_Forms",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Application for Naturalization (Military)",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_all_uscis_application_and_petition_form.xlsx', sheet_name='FY26Q3_All_Forms', header=None)\nn400_rows = df[df[0].astype(str).str.startswith('N-400') & df[1].astype(str).str.contains('Naturalization')]\nmil_row = n400_rows[n400_rows[1].str.contains('Military')].iloc[0]\ngen_row = n400_rows[~n400_rows[1].str.contains('Military')].iloc[0]\nresult = str(mil_row[1]) if float(mil_row[7]) < float(gen_row[7]) else str(gen_row[1])",
+   "qid": "nr_uscis_gov_all_uscis_application_and_petition_form#6"
+  }
+ ]
+}

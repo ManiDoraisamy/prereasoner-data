@@ -1,0 +1,191 @@
+FILE nr_schools_utah_gov_enrollment_by_local_education_agency_oct.xlsx (Excel workbook) with 1 sheet(s): ["Enrollment by LEA 2025"]
+
+### Sheet "Enrollment by LEA 2025": 187 rows x 9 columns (Excel rows 1..187, columns A..I)
+(whole sheet shown; Excel row numbers)
+r1: A=Enrollment by Local Education Agency (LEA): October 2021 - Projected October 2026
+r2: A=Totals | B=Oct 2021 | C=Oct 2022 | D=Oct 2023 | E=Oct 2024 | F=Oct 2025 | G=Proj. Oct 2026 | H=Projected Growth
+r3: A=School District | B=597461 | C=596899 | D=593950 | E=586962 | F=571106 | G=554992 | H=-16114 | I=-0.02821542761
+r4: A=District Student Growth Count | B=10107 | C=-562 | D=-2949 | E=-6988 | F=-15856 | G=-16114
+r5: A=District Growth Percent | B=0.01720768055 | C=-0.0009406471719 | D=-0.004940534328 | E=-0.01176530011 | F=-0.0270136738 | G=-0.02821542761
+r6: A=Charter School | B=77786 | C=78761 | D=79823 | E=81855 | F=85204 | G=88681 | H=3477 | I=0.04080794329
+r7: A=Charter Student Growth Count | B=-1469 | C=975 | D=1062 | E=2032 | F=3349 | G=3477
+r8: A=Charter Growth Percent | B=-0.0185351082 | C=0.01253438922 | D=0.01348383083 | E=0.02545632211 | F=0.04091381101 | G=0.04080794329
+r9: A=State | B=675247 | C=675660 | D=673773 | E=668817 | F=656310 | G=643673 | H=-12637 | I=-0.01925462053
+r10: A=Statewide Student Growth Count | B=8638 | C=413 | D=-1887 | E=-4956 | F=-12507 | G=-12637
+r11: A=Statewide Growth Percent | B=0.01295812088 | C=0.0006116280413 | D=-0.002792824794 | E=-0.007355593056 | F=-0.01870018256 | G=-0.01925462053
+r12: A=Growth Accounted For
+r13: A=by Charter | B=-0.1700625145 | C=2.360774818 | D=-0.5627980922 | E=-0.410008071 | F=-0.2677700488 | G=-0.2751444172
+r14: A=by District | B=1.170062514 | C=-1.360774818 | D=1.562798092 | E=1.410008071 | F=1.267770049 | G=1.275144417
+r15: A=School District
+r16: A=Alpine | B=83999 | C=84666 | D=84710 | E=84757 | F=84215 | G=83000 | H=-1215 | I=-0.01442735855
+r17: A=Beaver | B=1528 | C=1507 | D=1468 | E=1434 | F=1452 | G=1419 | H=-33 | I=-0.02272727273
+r18: A=Box Elder | B=12296 | C=12338 | D=12268 | E=12244 | F=12087 | G=11900 | H=-187 | I=-0.01547116737
+r19: A=Cache | B=19554 | C=19731 | D=19794 | E=19847 | F=19720 | G=19250 | H=-470 | I=-0.0238336714
+r20: A=Canyons | B=33252 | C=32933 | D=32733 | E=32289 | F=31499 | G=30331 | H=-1168 | I=-0.03708054224
+r21: A=Carbon | B=3362 | C=3334 | D=3178 | E=3186 | F=3135 | G=3094 | H=-41 | I=-0.01307814992
+r22: A=Daggett | B=187 | C=177 | D=177 | E=161 | F=140 | G=130 | H=-10 | I=-0.07142857143
+r23: A=Davis | B=72540 | C=71564 | D=70703 | E=69602 | F=67466 | G=65305 | H=-2161 | I=-0.03203094892
+r24: A=Duchesne | B=5133 | C=5224 | D=5143 | E=5104 | F=4942 | G=4800 | H=-142 | I=-0.02873330635
+r25: A=Emery | B=2136 | C=2085 | D=2058 | E=1986 | F=1907 | G=1826 | H=-81 | I=-0.04247509177
+r26: A=Garfield | B=1267 | C=1243 | D=1511 | E=1561 | F=1319 | G=1275 | H=-44 | I=-0.033358605
+r27: A=Grand | B=1448 | C=1435 | D=1397 | E=1371 | F=1376 | G=1340 | H=-36 | I=-0.0261627907
+r28: A=Granite | B=60371 | C=59121 | D=58312 | E=57038 | F=54467 | G=51948 | H=-2519 | I=-0.04624818698
+r29: A=Iron | B=11830 | C=12421 | D=14479 | E=13883 | F=13407 | G=12817 | H=-590 | I=-0.04400686209
+r30: A=Jordan | B=57840 | C=57829 | D=57436 | E=57083 | F=55820 | G=53250 | H=-2570 | I=-0.04604084558
+r31: A=Juab | B=2676 | C=2705 | D=2686 | E=2705 | F=2654 | G=2550 | H=-104 | I=-0.03918613414
+r32: A=Kane | B=1402 | C=1424 | D=1426 | E=1408 | F=1386 | G=1350 | H=-36 | I=-0.02597402597
+r33: A=Logan | B=5278 | C=5143 | D=5130 | E=5056 | F=5075 | G=5000 | H=-75 | I=-0.01477832512
+r34: A=Millard | B=3074 | C=3120 | D=3109 | E=3064 | F=2997 | G=2950 | H=-47 | I=-0.01568234902
+r35: A=Morgan | B=3334 | C=3290 | D=3181 | E=3110 | F=3021 | G=2875 | H=-146 | I=-0.04832836809
+r36: A=Murray | B=5991 | C=5768 | D=5601 | E=5539 | F=5404 | G=5217 | H=-187 | I=-0.03460399704
+r37: A=Nebo | B=35454 | C=36229 | D=43672 | E=42946 | F=41675 | G=41000 | H=-675 | I=-0.01619676065
+r38: A=North Sanpete | B=2531 | C=2534 | D=2473 | E=2486 | F=2485 | G=2425 | H=-60 | I=-0.02414486922
+r39: A=North Summit | B=1027 | C=1026 | D=1043 | E=1041 | F=1024 | G=980 | H=-44 | I=-0.04296875
+r40: A=Ogden | B=10475 | C=10246 | D=10151 | E=10045 | F=9798 | G=9458 | H=-340 | I=-0.03470095938
+r41: A=Park City | B=4592 | C=4350 | D=4246 | E=4117 | F=4049 | G=3900 | H=-149 | I=-0.03679920968
+r42: A=Piute | B=283 | C=260 | D=262 | E=431 | F=408 | G=400 | H=-8 | I=-0.01960784314
+r43: A=Provo | B=13623 | C=13612 | D=13455 | E=13463 | F=13010 | G=12750 | H=-260 | I=-0.01998462721
+r44: A=Rich | B=510 | C=511 | D=522 | E=499 | F=485 | G=470 | H=-15 | I=-0.03092783505
+r45: A=Salt Lake | B=19833 | C=19449 | D=18966 | E=18535 | F=17649 | G=16937 | H=-712 | I=-0.04034222902
+r46: A=San Juan | B=2880 | C=2881 | D=2831 | E=2768 | F=2725 | G=2650 | H=-75 | I=-0.02752293578
+r47: A=Sevier | B=4567 | C=4563 | D=4502 | E=4432 | F=4272 | G=4150 | H=-122 | I=-0.02855805243
+r48: A=South Sanpete | B=3194 | C=3189 | D=3171 | E=3173 | F=3101 | G=3050 | H=-51 | I=-0.01644630764
+r49: A=South Summit | B=1654 | C=1669 | D=1632 | E=1573 | F=1516 | G=1450 | H=-66 | I=-0.04353562005
+r50: A=Tintic | B=225 | C=254 | D=262 | E=262 | F=250 | G=245 | H=-5 | I=-0.02
+r51: A=Tooele | B=22939 | C=23828 | D=15588 | E=15619 | F=15737 | G=15500 | H=-237 | I=-0.01506004956
+r52: A=Uintah | B=6820 | C=6829 | D=6749 | E=6486 | F=6350 | G=6243 | H=-107 | I=-0.0168503937
+r53: A=Wasatch | B=8731 | C=8793 | D=8667 | E=8485 | F=8214 | G=7916 | H=-298 | I=-0.03627952277
+r54: A=Washington | B=36453 | C=36623 | D=36753 | E=36006 | F=34396 | G=33300 | H=-1096 | I=-0.03186417025
+r55: A=Wayne | B=441 | C=438 | D=402 | E=420 | F=406 | G=390 | H=-16 | I=-0.039408867
+r56: A=Weber | B=32731 | C=32557 | D=32103 | E=31747 | F=30968 | G=30151 | H=-817 | I=-0.02638207182
+r57: A=Charter School
+r58: A=Academy for Math Engineering & Science | B=472 | C=454 | D=469 | E=458 | F=466 | G=466 | H=0 | I=0
+r59: A=Advantage Arts Academy | B=349 | C=332 | D=469 | E=354 | F=369 | G=369 | H=0 | I=0
+r60: A=American Academy of Innovation | B=373 | C=408 | D=323 | E=374 | F=341 | G=371 | H=30 | I=0.08797653959
+r61: A=American International School of Utah | D=366 | H=0 | I=#DIV/0!
+r62: A=American Leadership Academy | B=1640 | C=1627 | D=1618 | E=1592 | F=1639 | G=1639 | H=0 | I=0
+r63: A=American Preparatory Academy | B=5202 | C=5196 | D=5047 | E=5186 | F=5451 | G=5764 | H=313 | I=0.05742065676
+r64: A=American Principles Academy | E=209 | H=0 | I=#DIV/0!
+r65: A=Ascent Academies | B=2080 | C=2639 | D=2754 | E=2857 | F=2939 | G=3040 | H=101 | I=0.03436543042
+r66: A=Athenian eAcademy | B=567 | C=507 | D=518 | E=573 | F=748 | G=786 | H=38 | I=0.05080213904
+r67: A=Athlos Academy | B=482 | C=462 | D=494 | E=458 | H=0 | I=#DIV/0!
+r68: A=Azure Fields Charter High School | G=99 | H=99 | I=#DIV/0!
+r69: A=Bear River Charter School | B=178 | C=170 | D=166 | E=162 | F=187 | G=201 | H=14 | I=0.07486631016
+r70: A=Beehive Science & Technology Academy | B=293 | C=635 | D=760 | E=861 | F=893 | G=963 | H=70 | I=0.07838745801
+r71: A=Bonneville Academy | B=546 | C=424 | D=365 | E=337 | F=299 | G=299 | H=0 | I=0
+r72: A=Bridge Elementary | B=496 | C=533 | D=539 | E=558 | F=544 | G=556 | H=12 | I=0.02205882353
+r73: A=C.S. Lewis Academy | B=302 | C=291 | D=245 | E=224 | F=221 | G=224 | H=3 | I=0.01357466063
+r74: A=Canyon Grove Academy | B=693 | C=655 | D=692 | E=1069 | F=1110 | G=1173 | H=63 | I=0.05675675676
+r75: A=Canyon Rim Academy | B=514 | C=519 | D=520 | E=524 | F=514 | G=524 | H=10 | I=0.01945525292
+r76: A=Career Academy of Utah | C=64 | D=176 | H=0 | I=#DIV/0!
+r77: A=Channing Hall | B=533 | C=568 | D=542 | E=604 | F=612 | G=612 | H=0 | I=0
+r78: A=City Academy | B=110 | C=117 | D=99 | E=93 | F=130 | G=131 | H=1 | I=0.007692307692
+r79: A=Custom Class Charter School | G=218 | H=218 | I=#DIV/0!
+r80: A=DaVinci Academy | B=1266 | C=1199 | D=1271 | E=1278 | F=1286 | G=1286 | H=0 | I=0
+r81: A=Dixie Montesorri Academy | D=232 | E=210 | G=235 | H=235 | I=#DIV/0!
+r82: A=Dual Immersion Academy | B=437 | C=471 | D=460 | E=434 | F=415 | G=426 | H=11 | I=0.0265060241
+r83: A=Early Light Academy | B=944 | C=972 | D=1001 | F=1035 | G=1035 | H=0 | I=0
+r84: A=East Hollywood High | B=306 | C=287 | D=275 | E=325 | F=331 | G=331 | H=0 | I=0
+r85: A=Edith Bowen Laboratory School | B=358 | C=359 | D=358 | E=359 | F=358 | G=358 | H=0 | I=0
+r86: A=Elevated Charter School | E=234 | F=386 | G=386 | H=0 | I=0
+r87: A=Endeavor Hall | B=306 | C=291 | D=265 | E=257 | F=216 | G=230 | H=14 | I=0.06481481481
+r88: A=Entheos Academy | B=1069 | C=1056 | D=1073 | E=1054 | F=1091 | G=1091 | H=0 | I=0
+r89: A=Esperanza Elementary | B=537 | C=529 | D=539 | E=576 | F=581 | G=581 | H=0 | I=0
+r90: A=Excelsior Academy | B=1353 | C=1398 | D=1362 | E=1406 | F=1409 | G=1409 | H=0 | I=0
+r91: A=Fast Forward High | B=313 | C=420 | D=448 | E=442 | F=491 | G=491 | H=0 | I=0
+r92: A=Franklin Discovery Academy | B=639 | C=659 | D=725 | E=720 | F=791 | G=791 | H=0 | I=0
+r93: A=Freedom Preparatory Academy | B=1998 | C=2061 | D=2156 | E=2158 | F=2145 | G=2176 | H=31 | I=0.01445221445
+r94: A=Gateway Preparatory Academy | B=691 | C=690 | D=677 | E=737 | F=2223 | G=2223 | H=0 | I=0
+r95: A=George Washington Academy | B=1017 | C=1003 | D=996 | E=1014 | F=1030 | G=1031 | H=1 | I=0.0009708737864
+r96: A=Good Foundations Academy | B=403 | C=431 | D=434 | E=443 | F=443 | G=443 | H=0 | I=0
+r97: A=Greenwood Charter School | B=355 | C=368 | D=337 | E=354 | F=360 | G=364 | H=4 | I=0.01111111111
+r98: A=Guadalupe School | B=258 | C=286 | D=291 | E=292 | F=258 | G=280 | H=22 | I=0.08527131783
+r99: A=Hawthorn Academy | B=1320 | C=1346 | D=1402 | E=1364 | F=1337 | G=1439 | H=102 | I=0.07629020194
+r100: A=HighMark Charter School | B=651 | C=681 | D=666 | E=668 | F=671 | G=670 | H=-1 | I=-0.001490312966
+r101: A=Ignite Entrepreneurship Academy | B=542 | C=524 | D=460 | E=489 | F=450 | G=470 | H=20 | I=0.04444444444
+r102: A=InTech Collegiate High School | B=199 | C=218 | D=199 | E=197 | F=194 | G=196 | H=2 | I=0.01030927835
+r103: A=Itineris Early College High School | B=365 | C=329 | D=385 | E=366 | F=370 | G=370 | H=0 | I=0
+r104: A=Jefferson Academy | B=620 | C=591 | D=571 | E=505 | F=480 | G=502 | H=22 | I=0.04583333333
+r105: A=John Hancock Charter School | B=186 | C=184 | D=932 | E=1046 | F=1089 | G=1519 | H=430 | I=0.3948576676
+r106: A=Karl G. Maeser Preparatory Academy | B=625 | C=623 | D=635 | E=654 | F=672 | G=780 | H=108 | I=0.1607142857
+r107: A=Lakeview Academy | B=1009 | C=1010 | D=1011 | E=1061 | F=1103 | G=1163 | H=60 | I=0.05439709882
+r108: A=Leadership Academy of Utah | B=490 | C=471 | D=493 | E=508 | F=526 | G=526 | H=0 | I=0
+r109: A=Leadership Learning Academy | B=860 | C=865 | D=898 | E=907 | F=875 | G=907 | H=32 | I=0.03657142857
+r110: A=Legacy Preparatory Academy | B=908 | C=940 | D=986 | E=1020 | F=958 | G=959 | H=1 | I=0.001043841336
+r111: A=Lincoln Academy | B=902 | C=915 | D=911 | E=911 | F=909 | G=911 | H=2 | I=0.002200220022
+r112: A=Lumen Scholar Institute | B=371 | C=382 | D=476 | E=460 | F=448 | G=458 | H=10 | I=0.02232142857
+r113: A=Mana Academy | B=293 | C=297 | D=295 | E=301 | F=301 | G=301 | H=0 | I=0
+r114: A=Maria Montessori Academy | B=370 | C=379 | D=407 | E=402 | F=402 | G=402 | H=0 | I=0
+r115: A=Merit Preparatory Academy | B=466 | C=464 | D=495 | E=453 | F=403 | G=428 | H=25 | I=0.06203473945
+r116: A=Moab Charter School | B=80 | C=62 | D=75 | E=71 | H=0 | I=#DIV/0!
+r117: A=Monticello Academy | B=961 | C=1083 | D=1116 | E=1132 | F=1166 | G=1264 | H=98 | I=0.08404802744
+r118: A=Mountain Heights Academy | B=971 | C=974 | D=923 | E=901 | F=878 | G=905 | H=27 | I=0.03075170843
+r119: A=Mountain Sunrise Academy | B=430 | C=507 | D=479 | E=493 | F=487 | G=493 | H=6 | I=0.01232032854
+r120: A=Mountain View Montessori | B=236 | C=227 | D=232 | F=235 | G=467 | H=232 | I=0.9872340426
+r121: A=Mountain West Montessori | B=461 | C=463 | D=463 | E=451 | F=456 | H=-456 | I=-1
+r122: A=Mountainville Academy | B=691 | C=752 | D=683 | E=661 | F=690 | G=700 | H=10 | I=0.01449275362
+r123: A=Navigator Pointe Academy | B=424 | C=411 | D=406 | E=375 | F=368 | G=375 | H=7 | I=0.01902173913
+r124: A=Noah Webster Academy | B=512 | C=537 | D=1166 | E=520 | F=529 | G=529 | H=0 | I=0
+r125: A=North Davis Preparatory Academy | B=981 | C=956 | D=534 | E=967 | F=933 | G=967 | H=34 | I=0.03644158628
+r126: A=North Star Academy | B=530 | C=526 | D=972 | E=522 | F=520 | G=523 | H=3 | I=0.005769230769
+r127: A=No. UT. Acad. for Math Engineering & Science | B=1134 | C=1120 | D=520 | E=1132 | F=1145 | G=1155 | H=10 | I=0.008733624454
+r128: A=Odyssey Charter School | B=384 | C=362 | D=410 | E=420 | F=455 | G=455 | H=0 | I=0
+r129: A=Ogden Preparatory Academy | B=1037 | C=1023 | D=1015 | E=987 | F=974 | G=1019 | H=45 | I=0.04620123203
+r130: A=Open Classroom | B=297 | C=286 | D=265 | E=279 | F=270 | G=296 | H=26 | I=0.0962962963
+r131: A=Pacific Heritage Academy | B=322 | C=316 | D=300 | E=328 | F=356 | G=355 | H=-1 | I=-0.002808988764
+r132: A=Paradigm High | B=406 | C=347 | D=382 | E=353 | F=365 | G=486 | H=121 | I=0.3315068493
+r133: A=Pinnacle Canyon Academy | B=416 | C=408 | D=382 | E=349 | F=358 | G=358 | H=0 | I=0
+r134: A=Promontory School of Expeditionary Learning | B=448 | C=449 | D=452 | E=445 | F=408 | G=408 | H=0 | I=0
+r135: A=Providence Hall | B=2040 | C=2148 | D=2099 | E=2040 | F=2055 | G=2066 | H=11 | I=0.005352798054
+r136: A=Quest Academy | B=1012 | C=1019 | D=1011 | E=1010 | F=1002 | G=1010 | H=8 | I=0.007984031936
+r137: A=Ranches Academy | B=370 | C=368 | D=367 | E=361 | F=361 | G=361 | H=0 | I=0
+r138: A=Reagan Academy | B=656 | C=687 | D=681 | E=683 | F=675 | G=683 | H=8 | I=0.01185185185
+r139: A=Real Salt Lake Academy | B=411 | C=376 | D=788 | E=397 | G=940 | H=940 | I=#DIV/0!
+r140: A=Renaissance Academy | B=759 | C=768 | D=251 | E=742 | F=760 | G=761 | H=1 | I=0.001315789474
+r141: A=Rockwell Charter High School | B=250 | C=246 | D=215 | E=287 | F=212 | G=265 | H=53 | I=0.25
+r142: A=Roots Charter High School | B=184 | C=214 | D=410 | E=224 | F=250 | G=250 | H=0 | I=0
+r143: A=Salt Lake Academy High School | F=888 | H=-888 | I=-1
+r144: A=Salt Lake Arts Academy | B=407 | C=404 | D=406 | E=415 | F=409 | G=415 | H=6 | I=0.01466992665
+r145: A=Salt Lake Center for Science Education | B=358 | C=342 | D=361 | E=366 | F=346 | G=356 | H=10 | I=0.0289017341
+r146: A=Salt Lake School for Performing Arts | B=208 | C=202 | D=164 | H=0 | I=#DIV/0!
+r147: A=Scholar Academy | B=664 | C=666 | D=647 | E=692 | F=680 | G=685 | H=5 | I=0.007352941176
+r148: A=Soldier Hollow Charter School | B=280 | C=335 | D=334 | E=330 | F=322 | G=330 | H=8 | I=0.0248447205
+r149: A=Spectrum Academy | B=1508 | C=1562 | D=1575 | E=1561 | F=1572 | G=1577 | H=5 | I=0.003180661578
+r150: A=St. George Academy | B=255 | C=222 | D=205 | E=224 | F=292 | G=292 | H=0 | I=0
+r151: A=Success Academy | B=520 | C=484 | D=522 | E=538 | F=528 | G=538 | H=10 | I=0.01893939394
+r152: A=Summit Academy | B=2027 | C=2018 | D=2564 | E=2568 | F=2562 | G=2569 | H=7 | I=0.002732240437
+r153: A=Summit Academy High School | B=532 | C=510 | H=0 | I=#DIV/0!
+r154: A=Syracuse Arts Academy | B=1744 | C=1740 | D=1740 | E=1718 | F=2050 | G=2162 | H=112 | I=0.05463414634
+r155: A=Terra Academy | B=650 | C=646 | D=622 | E=597 | F=585 | G=596 | H=11 | I=0.0188034188
+r156: A=The Center for Creativity, Innovation & Discovery | B=485 | C=464 | D=365 | E=332 | F=279 | G=279 | H=0 | I=0
+r157: A=The Early Light Academy | D=1001 | E=1023 | H=0 | I=#DIV/0!
+r158: A=Thomas Edison | B=1206 | C=1218 | D=1203 | E=1189 | F=1148 | G=1160 | H=12 | I=0.01045296167
+r159: A=Thrive Point Academy | F=107 | G=147 | H=40 | I=0.3738317757
+r160: A=Timpanogos Academy | B=520 | C=520 | D=514 | E=490 | F=489 | G=491 | H=2 | I=0.00408997955
+r161: A=Treeside Charter School | B=405 | C=409 | D=399 | E=437 | F=364 | G=397 | H=33 | I=0.09065934066
+r162: A=Uintah River High | B=72 | C=75 | D=79 | E=82 | F=102 | G=105 | H=3 | I=0.02941176471
+r163: A=Utah Arts Academy | B=281 | C=274 | D=280 | E=311 | F=364 | G=385 | H=21 | I=0.05769230769
+r164: A=Utah Career Academy | H=0 | I=#DIV/0!
+r165: A=Utah Career Path High School | B=173 | C=182 | D=168 | E=148 | F=136 | G=146 | H=10 | I=0.07352941176
+r166: A=Utah Connections Academy | B=1104 | C=1035 | D=962 | E=1070 | F=1208 | G=1240 | H=32 | I=0.02649006623
+r167: A=Utah County Academy of Science | B=639 | C=552 | D=548 | E=509 | F=463 | G=500 | H=37 | I=0.07991360691
+r168: A=Utah International Charter School | B=191 | C=236 | D=224 | E=245 | F=190 | G=233 | H=43 | I=0.2263157895
+r169: A=Utah Military Academy | B=961 | C=912 | D=906 | E=954 | F=1163 | G=1200 | H=37 | I=0.03181427343
+r170: A=Utah Virtual Academy | B=2126 | C=1794 | D=1745 | E=1897 | F=1875 | G=1892 | H=17 | I=0.009066666667
+r171: A=Valley Academy | B=514 | C=531 | D=573 | E=643 | F=696 | G=700 | H=4 | I=0.005747126437
+r172: A=Vanguard Academy | B=507 | C=538 | D=568 | E=623 | F=661 | G=836 | H=175 | I=0.2647503782
+r173: A=Venture Academy | B=755 | C=778 | D=804 | E=801 | F=784 | G=824 | H=40 | I=0.05102040816
+r174: A=Virtual Horizons Charter School | F=141 | G=223 | H=82 | I=0.5815602837
+r175: A=Vista School | B=1099 | C=1113 | D=1117 | E=1115 | F=1088 | G=1115 | H=27 | I=0.02481617647
+r176: A=Voyage Academy | B=529 | C=522 | D=532 | E=529 | F=529 | G=550 | H=21 | I=0.03969754253
+r177: A=Walden School of Liberal Arts | B=418 | C=420 | D=378 | E=386 | F=397 | G=401 | H=4 | I=0.01007556675
+r178: A=Wallace Stegner Academy | B=1218 | C=1346 | D=1425 | E=2166 | F=2848 | G=3009 | H=161 | I=0.05653089888
+r179: A=Wasatch Peak Academy | B=463 | C=485 | D=505 | E=520 | F=502 | G=525 | H=23 | I=0.04581673307
+r180: A=Wasatch Waldorf Charter School | B=631 | C=635 | D=625 | E=628 | F=643 | G=643 | H=0 | I=0
+r181: A=Weber State University Charter School | B=28 | C=16 | F=12 | G=20 | H=8 | I=0.6666666667
+r182: A=Weilenmann School of Discovery | B=537 | C=535 | D=477 | E=422 | F=348 | G=348 | H=0 | I=0
+r183: A=Winter Sports School | B=111 | C=105 | D=106 | E=98 | F=89 | G=98 | H=9 | I=0.1011235955
+r184: A=Notes
+r185: A=Data Source: State Common Data Committee via Utah State Board of Education, USBE Financial...
+r186: A=Table: Utah State Board of Education, Data and Statistics.
+r187: A=Version: 12/5/2025

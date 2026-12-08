@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_mesaaz_gov_light_rail_ridership.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 892,
+   "cols": 7,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 10848
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_elections_cdn_sos_general_election_november_5_2024_preside",
+ "answers": [
+  {
+   "id": "nr_elections_cdn_sos_general_election_november_5_2024_preside#1",
+   "answer": "33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\n# Find county rows: column 0 is not null, not 'Percent', not 'State Totals'\ncounties = []\nfor i, val in df[0].items():\n    if pd.notna(val) and str(val).strip() not in ['Percent', 'State Totals'] and i >= 2:\n        counties.append(i)\n\ncounty_df = df.iloc[counties]\nharris = pd.to_numeric(county_df[1])\ntrump = pd.to_numeric(county_df[2])\nresult = int((trump > harris).sum())\n"
+  },
+  {
+   "id": "nr_elections_cdn_sos_general_election_november_5_2024_preside#2",
+   "answer": "84076",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\ncounties = [i for i, val in df[0].items() if pd.notna(val) and str(val).strip() not in ['Percent', 'State Totals'] and i >= 2]\ncounty_df = df.iloc[counties].copy()\ncounty_df[1] = pd.to_numeric(county_df[1])\ncounty_df[4] = pd.to_numeric(county_df[4])\nresult = int(county_df[county_df[1] > 500000][4].sum())\n"
+  },
+  {
+   "id": "nr_elections_cdn_sos_general_election_november_5_2024_preside#3",
+   "answer": "3407.67",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\ncounties = [i for i, val in df[0].items() if pd.notna(val) and str(val).strip() not in ['Percent', 'State Totals'] and i >= 2]\nrfk_votes = pd.to_numeric(df.iloc[counties][3])\nresult = round(float(rfk_votes.mean()), 2)\n"
+  },
+  {
+   "id": "nr_elections_cdn_sos_general_election_november_5_2024_preside#4",
+   "answer": "395457",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\n# Look at percent rows (row right after county row)\ncounties = [i for i, val in df[0].items() if pd.notna(val) and str(val).strip() not in ['Percent', 'State Totals'] and i >= 2]\ntrump_votes = 0\nfor c_idx in counties:\n    pct_val = df.iloc[c_idx + 1, 1]\n    pct = float(str(pct_val).replace('%', '').strip())\n    if pct >= 70.0:\n        trump_votes += int(df.iloc[c_idx, 2])\nresult = trump_votes\n"
+  },
+  {
+   "id": "nr_elections_cdn_sos_general_election_november_5_2024_preside#5",
+   "answer": "[\"Los Angeles\", \"Orange\", \"San Diego\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\ncounties = [i for i, val in df[0].items() if pd.notna(val) and str(val).strip() not in ['Percent', 'State Totals'] and i >= 2]\ncounty_df = df.iloc[counties].copy()\ncounty_df['stein'] = pd.to_numeric(county_df[4])\ntop3 = county_df.sort_values(by='stein', ascending=False).head(3)\nresult = top3[0].str.strip().tolist()\n"
+  },
+  {
+   "id": "nr_elections_cdn_sos_general_election_november_5_2024_preside#6",
+   "answer": "Riverside",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx', sheet_name='SOV Statewide Contest Details', header=None)\ncounties = [i for i, val in df[0].items() if pd.notna(val) and str(val).strip() in ['Riverside', 'San Bernardino']]\nsub = df.iloc[counties].set_index(0)[2].astype(int)\nresult = str(sub.idxmax()).strip()\n"
+  }
+ ]
+}

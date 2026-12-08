@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 66,
+   "cols": 28,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 16294
+}

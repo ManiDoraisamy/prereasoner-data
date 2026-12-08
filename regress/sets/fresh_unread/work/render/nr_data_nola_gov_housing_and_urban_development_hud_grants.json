@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_nola_gov_housing_and_urban_development_hud_grants.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 342,
+   "cols": 6,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 40450
+}

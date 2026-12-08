@@ -1,0 +1,90 @@
+{
+ "id": "nr_oklahoma_gov_2026_apportionment_dollar_chart",
+ "file": "nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx",
+ "questions": [
+  {
+   "question": "What was the total amount apportioned to the Education Reform Revolving Fund from revenue sources that individually contributed more than $50 million to it for fiscal year 2026?",
+   "sheet": "26$chart",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "881549628.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\nrev_row = df[df.apply(lambda row: row.astype(str).str.contains('SOURCE OF REVENUE').any(), axis=1)].index[0]\nsource_col = df.iloc[rev_row].tolist().index('SOURCE OF REVENUE')\ntotals_row = df[df[source_col].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\n\ncol_text = {c: ' '.join(str(df.iloc[r, c]) for r in range(rev_row + 1) if pd.notna(df.iloc[r, c])) for c in range(df.shape[1])}\ned_col = [c for c, txt in col_text.items() if 'EDUCATION' in txt.upper() and 'REFORM' in txt.upper()][0]\n\ndata = df.iloc[rev_row + 1:totals_row]\nvals = pd.to_numeric(data[ed_col], errors='coerce')\nresult = float(vals[vals > 50000000].sum())",
+   "qid": "nr_oklahoma_gov_2026_apportionment_dollar_chart#1",
+   "pass1": true,
+   "result": 881549628.36,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average aeronautics revolving fund allocation among sources funding it",
+   "sheet": "26$chart",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1774625.33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\nrev_row = df[df.apply(lambda row: row.astype(str).str.contains('SOURCE OF REVENUE').any(), axis=1)].index[0]\nsource_col = df.iloc[rev_row].tolist().index('SOURCE OF REVENUE')\ntotals_row = df[df[source_col].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\n\ncol_text = {c: ' '.join(str(df.iloc[r, c]) for r in range(rev_row + 1) if pd.notna(df.iloc[r, c])) for c in range(df.shape[1])}\naero_col = [c for c, txt in col_text.items() if 'AERONAUTICS' in txt.upper()][0]\n\ndata = df.iloc[rev_row + 1:totals_row]\nvals = pd.to_numeric(data[aero_col], errors='coerce')\nresult = float(vals[vals > 0].mean())",
+   "qid": "nr_oklahoma_gov_2026_apportionment_dollar_chart#2",
+   "pass1": true,
+   "result": 1774625.33,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many revenue sources distribute money to the teacher retirement system?",
+   "sheet": "26$chart",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\nrev_row = df[df.apply(lambda row: row.astype(str).str.contains('SOURCE OF REVENUE').any(), axis=1)].index[0]\nsource_col = df.iloc[rev_row].tolist().index('SOURCE OF REVENUE')\ntotals_row = df[df[source_col].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\n\ncol_text = {c: ' '.join(str(df.iloc[r, c]) for r in range(rev_row + 1) if pd.notna(df.iloc[r, c])) for c in range(df.shape[1])}\nretire_col = [c for c, txt in col_text.items() if 'TEACHER' in txt.upper() and 'RETIREMENT' in txt.upper()][0]\n\ndata = df.iloc[rev_row + 1:totals_row]\nvals = pd.to_numeric(data[retire_col], errors='coerce')\nresult = int((vals > 0).sum())",
+   "qid": "nr_oklahoma_gov_2026_apportionment_dollar_chart#3",
+   "pass1": true,
+   "result": 6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total teacher retirement system apportionments from streams giving over 10 million dollars",
+   "sheet": "26$chart",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "462689383.34",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\nrev_row = df[df.apply(lambda row: row.astype(str).str.contains('SOURCE OF REVENUE').any(), axis=1)].index[0]\nsource_col = df.iloc[rev_row].tolist().index('SOURCE OF REVENUE')\ntotals_row = df[df[source_col].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\n\ncol_text = {c: ' '.join(str(df.iloc[r, c]) for r in range(rev_row + 1) if pd.notna(df.iloc[r, c])) for c in range(df.shape[1])}\nretire_col = [c for c, txt in col_text.items() if 'TEACHER' in txt.upper() and 'RETIREMENT' in txt.upper()][0]\n\ndata = df.iloc[rev_row + 1:totals_row]\nvals = pd.to_numeric(data[retire_col], errors='coerce')\nresult = float(vals[vals > 10000000].sum())",
+   "qid": "nr_oklahoma_gov_2026_apportionment_dollar_chart#4",
+   "pass1": true,
+   "result": 462689383.26,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between corporate income tax and use tax, which revenue source provided a greater apportionment to the Education Reform Revolving Fund for fiscal year 2026?",
+   "sheet": "26$chart",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "INCOME TAX - CORPORATE",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\nrev_row = df[df.apply(lambda row: row.astype(str).str.contains('SOURCE OF REVENUE').any(), axis=1)].index[0]\nsource_col = df.iloc[rev_row].tolist().index('SOURCE OF REVENUE')\ntotals_row = df[df[source_col].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\n\ncol_text = {c: ' '.join(str(df.iloc[r, c]) for r in range(rev_row + 1) if pd.notna(df.iloc[r, c])) for c in range(df.shape[1])}\ned_col = [c for c, txt in col_text.items() if 'EDUCATION' in txt.upper() and 'REFORM' in txt.upper()][0]\n\ndata = df.iloc[rev_row + 1:totals_row]\ncorp_row = data[data[source_col].astype(str).str.strip().str.upper() == 'INCOME TAX - CORPORATE']\nuse_row = data[data[source_col].astype(str).str.strip().str.upper() == 'USE TAX']\n\ncorp_val = pd.to_numeric(corp_row[ed_col].values[0])\nuse_val = pd.to_numeric(use_row[ed_col].values[0])\n\nresult = str(corp_row[source_col].values[0]) if corp_val > use_val else str(use_row[source_col].values[0])",
+   "qid": "nr_oklahoma_gov_2026_apportionment_dollar_chart#5",
+   "pass1": true,
+   "result": "INCOME TAX - CORPORATE",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did any portion of the aircraft excise tax get apportioned to the General Revenue Fund for the period July 1, 2025 to June 30, 2026?",
+   "sheet": "26$chart",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\nrev_row = df[df.apply(lambda row: row.astype(str).str.contains('SOURCE OF REVENUE').any(), axis=1)].index[0]\nsource_col = df.iloc[rev_row].tolist().index('SOURCE OF REVENUE')\ntotals_row = df[df[source_col].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\n\ncol_text = {c: ' '.join(str(df.iloc[r, c]) for r in range(rev_row + 1) if pd.notna(df.iloc[r, c])) for c in range(df.shape[1])}\ngen_col = [c for c, txt in col_text.items() if 'GENERAL' in txt.upper() and 'REVENUE' in txt.upper()][0]\n\ndata = df.iloc[rev_row + 1:totals_row]\naircraft_row = data[data[source_col].astype(str).str.strip().str.upper() == 'AIRCRAFT EXCISE']\nval = pd.to_numeric(aircraft_row[gen_col].values[0], errors='coerce')\n\nresult = 'yes' if pd.notna(val) and val > 0 else 'no'",
+   "qid": "nr_oklahoma_gov_2026_apportionment_dollar_chart#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

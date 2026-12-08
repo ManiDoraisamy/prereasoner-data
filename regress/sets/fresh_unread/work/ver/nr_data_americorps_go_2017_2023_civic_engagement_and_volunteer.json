@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer",
+ "answers": [
+  {
+   "id": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\ncol = 'State 2023 Voting in Local Elections Rate'\nresult = int((df[col] > 0.65).sum())"
+  },
+  {
+   "id": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#2",
+   "answer": "1.067",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\ncol = 'State 2023 Taking Action with Neighbors Rate'\nresult = float(df.loc[df[col] >= 0.30, col].sum())"
+  },
+  {
+   "id": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#3",
+   "answer": "0.41925",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\ncol = 'State 2023 Formal Volunteering Rate'\nresult = float(df.loc[df[col] >= 0.40, col].mean())"
+  },
+  {
+   "id": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#4",
+   "answer": "2.353",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\nfilter_col = 'State 2023 Formal Volunteering Rate'\ntarget_col = 'State 2023 Charitable Giving Rate'\nresult = float(df.loc[df[filter_col] >= 0.40, target_col].sum())"
+  },
+  {
+   "id": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#5",
+   "answer": "[\"UT\", \"VT\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\ncol = 'State 2023 Formal Volunteering Rate'\nresult = df.nlargest(2, col)['State'].tolist()"
+  },
+  {
+   "id": "nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer#6",
+   "answer": "TX",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_americorps_go_2017_2023_civic_engagement_and_volunteer.csv')\ncol = 'State 2023 Formal Volunteering Rate'\nsubset = df[df['State'].isin(['CA', 'TX'])]\nresult = str(subset.loc[subset[col].idxmax(), 'State'])"
+  }
+ ]
+}

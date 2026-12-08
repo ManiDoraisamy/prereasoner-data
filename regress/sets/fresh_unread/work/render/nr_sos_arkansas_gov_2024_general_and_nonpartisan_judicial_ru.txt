@@ -1,0 +1,90 @@
+FILE nr_sos_arkansas_gov_2024_general_and_nonpartisan_judicial_ru.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 69356 rows x 10 columns (Excel rows 1..69356, columns A..J)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=county | B=precinct | C=contest | D=choice | E=party | F=Election Day | G=Early Vote | H=Absentee | I=Provisional | J=total votes
+r2: A=ARKANSAS | B=MCFALL | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r3: A=ARKANSAS | B=CROCKETT | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r4: A=ARKANSAS | B=KEATON | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r5: A=ARKANSAS | B=MILL BAYOU | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r6: A=ARKANSAS | B=ALMYRA | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r7: A=ARKANSAS | B=PRAIRIE | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=1 | G=0 | H=0 | I=0 | J=1
+r8: A=ARKANSAS | B=LAGRUE | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r9: A=ARKANSAS | B=ST. CHARLES | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r10: A=ARKANSAS | B=CHESTER | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r11: A=ARKANSAS | B=ARKANSAS | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r12: A=ARKANSAS | B=STANLEY | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r13: A=ARKANSAS | B=GILLETT WARD 1 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r14: A=ARKANSAS | B=GILLETT WARD 2 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=1 | G=0 | H=0 | I=0 | J=1
+r15: A=ARKANSAS | B=GILLETT WARD 3 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=1 | H=0 | I=0 | J=1
+r16: A=ARKANSAS | B=PT DELUCE | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=1 | H=0 | I=0 | J=1
+r17: A=ARKANSAS | B=BAYOU METO | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r18: A=ARKANSAS | B=MORRIS | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=1 | G=1 | H=0 | I=0 | J=2
+r19: A=ARKANSAS | B=GUM POND | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r20: A=ARKANSAS | B=BARTON | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r21: A=ARKANSAS | B=HENTON | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r22: A=ARKANSAS | B=BREWER | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r23: A=ARKANSAS | B=GARLAND | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r24: A=ARKANSAS | B=HUMPHREY WARD 1 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r25: A=ARKANSAS | B=HUMPHREY WARD 3 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r26: A=ARKANSAS | B=DEWITT WARD 1 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r27: A=ARKANSAS | B=DEWITT WARD 2 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=1 | G=1 | H=0 | I=0 | J=2
+r28: A=ARKANSAS | B=DEWITT WARD 3 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=0 | I=0 | J=0
+r29: A=ARKANSAS | B=STUTTGART WARD 1 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=2 | H=0 | I=0 | J=2
+r30: A=ARKANSAS | B=STUTTGART WARD 2 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=2 | G=5 | H=0 | I=0 | J=7
+r31: A=ARKANSAS | B=STUTTGART WARD 3 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=1 | G=4 | H=0 | I=0 | J=5
+r32: A=ASHLEY | B=CW1 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=0 | H=1 | I=0 | J=1
+r33: A=ASHLEY | B=CW2 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=1 | G=1 | H=0 | I=0 | J=2
+r34: A=ASHLEY | B=CW3 | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=0 | G=1 | H=0 | I=0 | J=1
+r35: A=ASHLEY | B=NCE | C=U.S. President | D=Jill Stein/Rudolph Ware | E=GRN | F=1 | G=1 | H=0 | I=0 | J=2
+... sampled rows:
+r6725: A=HOT SPRING | B=BROWN SPRINGS | C=U.S. President | D=Donald J. Trump/JD Vance | E=REP | F=32 | G=49 | H=2 | I=0 | J=83
+r8716: A=BENTON | B=PRECINCT 121 | C=U.S. President | D=Chase Oliver/Mike ter Maat | E=LIB | F=0 | G=0 | H=0 | I=0 | J=0
+r9509: A=GARLAND | B=134 | C=U.S. President | D=Chase Oliver/Mike ter Maat | E=LIB | F=2 | G=2 | H=0 | I=0 | J=4
+r10755: A=SEBASTIAN | B=2GW93.8 | C=U.S. President | D=Chase Oliver/Mike ter Maat | E=LIB | F=0 | G=0 | H=0 | I=0 | J=0
+r18449: A=LAWRENCE | B=Campbell 1 | C=U.S. President | D=Michael Wood/John G. Pietrowski | E=NAP | F=0 | G=0 | H=0 | I=0 | J=0
+r20193: A=JACKSON | B=Newport Ward 2-A | C=U.S. Congress District 01 | D=Steve G. Parsons | E=LIB | F=0 | G=0 | H=0 | I=0 | J=0
+r21311: A=BOONE | B=District 8 | C=U.S. Congress District 01 | D=Congressman Rick Crawford | E=REP | F=263 | G=1054 | H=32 | I=0 | J=1349
+r22855: A=FRANKLIN | B=6-A Altus Rural | C=State Treasurer | D=Secretary of State John Thurston | E=REP | F=78 | G=120 | H=4 | I=0 | J=202
+r22922: A=GARLAND | B=104 07 | C=State Treasurer | D=Secretary of State John Thurston | E=REP | F=15 | G=67 | H=10 | I=2 | J=94
+r23631: A=MONTGOMERY | B=Sims | C=State Treasurer | D=Secretary of State John Thurston | E=REP | F=35 | G=64 | H=1 | I=0 | J=100
+r24298: A=SEBASTIAN | B=9F127.1 | C=State Treasurer | D=Secretary of State John Thurston | E=REP | F=5 | G=36 | H=6 | I=0 | J=47
+r27001: A=SEBASTIAN | B=2GW91.1 | C=State Treasurer | D=Michael Pakko | E=LIB | F=3 | G=3 | H=1 | I=0 | J=7
+r27080: A=SEBASTIAN | B=3SC73.7 | C=State Treasurer | D=Michael Pakko | E=LIB | F=3 | G=2 | H=0 | I=0 | J=5
+r29242: A=MILLER | B=College Hill | C=State Treasurer | D=John Pagan | E=DEM | F=115 | G=198 | H=7 | I=1 | J=321
+r30008: A=SHARP | B=Richwood | C=State Treasurer | D=John Pagan | E=DEM | F=14 | G=91 | H=10 | I=0 | J=115
+r34715: A=FAULKNER | B=Pct 9 | C=State Supreme Court Chief Justice Position 1 | D=Supreme Court Justice Rhonda Wood | E=NON | F=73 | G=484 | H=10 | I=0 | J=567
+r39248: A=WASHINGTON | B=258 Fay 65 | C=Issue No. 1: A Constitutional Amendment to Provide that Lottery Proceeds May Be Used to Fu... | D=FOR | E=NON | F=4 | G=22 | H=0 | I=0 | J=26
+r40212: A=CLEVELAND | B=Miller | C=Issue No. 1: A Constitutional Amendment to Provide that Lottery Proceeds May Be Used to Fu... | D=AGAINST | E=NON | F=15 | G=13 | H=0 | I=0 | J=28
+r41867: A=SEBASTIAN | B=4F366.1 | C=Issue No. 1: A Constitutional Amendment to Provide that Lottery Proceeds May Be Used to Fu... | D=AGAINST | E=NON | F=9 | G=45 | H=1 | I=0 | J=55
+r42922: A=BOONE | B=District 2 | C=Issue No. 2: An amendment requiring local voter approval in a countywide special election ... | D=FOR | E=NON | F=96 | G=731 | H=14 | I=1 | J=842
+r43013: A=CLEBURNE | B=SOUTH CADRON OUTSIDE | C=Issue No. 2: An amendment requiring local voter approval in a countywide special election ... | D=FOR | E=NON | F=58 | G=101 | H=4 | I=0 | J=163
+r46163: A=FRANKLIN | B=6-A Altus Rural | C=Issue No. 2: An amendment requiring local voter approval in a countywide special election ... | D=AGAINST | E=NON | F=45 | G=64 | H=3 | I=0 | J=112
+r48943: A=UNION | B=Ward 3 City/SR97 | C=U.S. Congress District 04 | D=Risie Howard | E=DEM | F=208 | G=571 | H=24 | I=0 | J=803
+r50821: A=BENTON | B=PRECINCT 423 | C=U.S. Congress District 03 | D=Congressman Steve Womack | E=REP | F=18 | G=143 | H=4 | I=0 | J=165
+r52558: A=BENTON | B=PRECINCT 408 | C=U.S. Congress District 03 | D=Bobby Wilson | E=LIB | F=4 | G=24 | H=0 | I=0 | J=28
+r52800: A=WASHINGTON | B=062 Cane Hill-3 | C=U.S. Congress District 03 | D=Bobby Wilson | E=LIB | F=0 | G=0 | H=0 | I=0 | J=0
+r58728: A=JEFFERSON | B=51 | C=State Representative District 93 | D=State Representative Mike Holcomb | E=REP | F=221 | G=127 | H=1 | I=0 | J=349
+r61801: A=LOGAN | B=Ratcliff City | C=State Representative District 46 | D=State Representative Jon S. Eubanks | E=REP | F=33 | G=29 | H=0 | I=0 | J=62
+r63222: A=JEFFERSON | B=733 | C=Justice of the Peace District 12 | D=DEM Raymond E. Washington, Sr | E=DEM | F=15 | G=16 | H=1 | I=0 | J=32
+r65163: A=POPE | B=Russellville 4D/ | C=REFERRED QUESTION TO ANNEX 479 ACRES TO THE CITY | D=FOR annexation of the territory desc | E=NON | F=9 | G=70 | H=2 | I=0 | J=81
+... last rows:
+r69349: A=YELL | B=Riley | C=Justice of the Peace District 5 | D=REP Robert Caldwell | E=REP | F=115 | G=111 | H=2 | I=0 | J=228
+r69350: A=YELL | B=Lamar | C=Plainview City Council Ward 2 Pos. 2 | D=Theogene B. Wideman | E=NON | F=76 | G=40 | H=2 | I=0 | J=118
+r69351: A=YELL | B=Lamar | C=Plainview City Council Ward 2 Pos. 2 | D=Barbara Tippy | E=NON | F=21 | G=22 | H=2 | I=0 | J=45
+r69352: A=YELL | B=Riley | C=Havana City Council Ward 1 Pos. | D=Tommy Greenfield | E=NON | F=20 | G=24 | H=1 | I=0 | J=45
+r69353: A=YELL | B=Riley | C=Havana City Council Ward 1 Pos. | D=Christy L. Gorman-Over | E=NON | F=7 | G=8 | H=0 | I=0 | J=15
+r69354: A=YELL | B=Riley | C=Havana City Council Ward 1 Pos. | D=Robin Duvall | E=NON | F=15 | G=18 | H=0 | I=0 | J=33
+r69355: A=YELL | B=Riley | C=Havana City Council Ward 1 Pos. 2 | D=Lisa Dawson | E=NON | F=23 | G=23 | H=0 | I=0 | J=46
+r69356: A=YELL | B=Riley | C=Havana City Council Ward 1 Pos. 2 | D=Roseann Koch | E=NON | F=19 | G=26 | H=1 | I=0 | J=46
+... column profiles (data rows below Excel row 1):
+  A [county]: {"non_empty": 69355, "distinct": 75, "top_values": {"BENTON": 11862, "WASHINGTON": 6029, "SEBASTIAN": 4916, "PULASKI": 4310, "JEFFERSON": 3755, "WHITE": 2031}}
+  B [precinct]: {"non_empty": 69355, "distinct": 2616, "top_values": {"11": 155, "Washington": 137, "7": 133, "6": 126, "8": 119, "10": 117}}
+  C [contest]: {"non_empty": 69355, "distinct": 669, "top_values": {"U.S. President": 19887, "State Treasurer": 8523, "Issue No. 1: A Constitutional Amendment to Provide that Lottery Proceeds May Be Used to Fu...": 5682, "Issue No. 2: An amendment requiring local voter approval in a countywide special election ...": 5682, "State Supreme Court Chief Justice Position 1": 5682, "U.S. Congress District 03": 2628}}
+  D [choice]: {"non_empty": 69355, "distinct": 1290, "top_values": {"AGAINST": 6268, "FOR": 6268, "Arkansas Supreme Court Justice Karen Baker": 2841, "Chase Oliver/Mike ter Maat": 2841, "Donald J. Trump/JD Vance": 2841, "Jill Stein/Rudolph Ware": 2841}}
+  E [party]: {"non_empty": 69355, "distinct": 12, "value_counts": {"NON": 23970, "REP": 13442, "DEM": 11365, "LIB": 7966, "IND": 3766, "ASP": 2841, "GRN": 2841, "NAP": 2841, "N": 129, "R": 127, "D": 63, "L": 4}}
+  F [Election Day]: {"non_empty": 69355, "numeric": 69355, "min": "0", "max": "746", "sum": "2706843", "distinct": 530, "top_values": {"0": 15041, "1": 4437, "2": 2873, "3": 2002, "4": 1653, "5": 1471}}
+  G [Early Vote]: {"non_empty": 69355, "numeric": 69355, "min": "0", "max": "3303", "sum": "7815995", "distinct": 1315, "top_values": {"0": 12248, "1": 3740, "2": 2382, "3": 1710, "4": 1362, "5": 1174}}
+  H [Absentee]: {"non_empty": 69355, "numeric": 69355, "min": "0", "max": "99", "sum": "230805", "distinct": 79, "top_values": {"0": 35264, "1": 7088, "2": 5024, "3": 3463, "4": 2760, "5": 2130}}
+  I [Provisional]: {"non_empty": 69355, "numeric": 69355, "min": "0", "max": "9", "sum": "5066", "distinct": 10, "value_counts": {"0": 66620, "1": 1431, "2": 720, "3": 316, "4": 145, "5": 81, "6": 35, "7": 5, "8": 1, "9": 1}}
+  J [total votes]: {"non_empty": 69355, "numeric": 69355, "min": "0", "max": "3857", "sum": "10758709", "distinct": 1594, "top_values": {"0": 10061, "1": 3524, "2": 2235, "3": 1554, "4": 1234, "5": 1041}}

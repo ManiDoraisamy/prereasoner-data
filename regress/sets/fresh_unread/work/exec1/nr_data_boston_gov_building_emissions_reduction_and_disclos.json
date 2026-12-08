@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_boston_gov_building_emissions_reduction_and_disclos",
+ "file": "nr_data_boston_gov_building_emissions_reduction_and_disclos.xlsx",
+ "questions": [
+  {
+   "question": "how many building portfolios have emissions compliance status pending review from berdo team",
+   "sheet": "Building Portfolios",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_building_emissions_reduction_and_disclos.xlsx', sheet_name='Building Portfolios')\nresult = int((df['Emissions Compliance Status'].str.strip() == 'Pending Review from BERDO Team').sum())",
+   "qid": "nr_data_boston_gov_building_emissions_reduction_and_disclos#1",
+   "pass1": true,
+   "result": 16,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total gross floor area across all approved building portfolios designated with assembly as their primary property type?",
+   "sheet": "Building Portfolios",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2327891",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_building_emissions_reduction_and_disclos.xlsx', sheet_name='Building Portfolios')\nassembly_df = df[df['Largest Property Type'].str.strip().str.lower() == 'assembly']\nresult = int(assembly_df['Gross Floor Area (sq ft)'].sum())",
+   "qid": "nr_data_boston_gov_building_emissions_reduction_and_disclos#2",
+   "pass1": true,
+   "result": 2327891,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average gfa for assembly property type portfolios",
+   "sheet": "Building Portfolios",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "465578.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_building_emissions_reduction_and_disclos.xlsx', sheet_name='Building Portfolios')\nassembly_df = df[df['Largest Property Type'].str.strip().str.lower() == 'assembly']\nresult = float(assembly_df['Gross Floor Area (sq ft)'].mean())",
+   "qid": "nr_data_boston_gov_building_emissions_reduction_and_disclos#3",
+   "pass1": true,
+   "result": 465578.2,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the combined gross floor area in square feet for all portfolios whose primary use is healthcare?",
+   "sheet": "Building Portfolios",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "19254357",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_building_emissions_reduction_and_disclos.xlsx', sheet_name='Building Portfolios')\nhc_df = df[df['Largest Property Type'].str.strip().str.lower() == 'healthcare']\nresult = int(hc_df['Gross Floor Area (sq ft)'].sum())",
+   "qid": "nr_data_boston_gov_building_emissions_reduction_and_disclos#4",
+   "pass1": true,
+   "result": 19254357,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "date with the most portfolio approvals",
+   "sheet": "Building Portfolios",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2025-03-10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_building_emissions_reduction_and_disclos.xlsx', sheet_name='Building Portfolios')\ncounts = pd.to_datetime(df['Portfolio Approval Date']).dt.strftime('%Y-%m-%d').value_counts()\nresult = str(counts.idxmax())",
+   "qid": "nr_data_boston_gov_building_emissions_reduction_and_disclos#5",
+   "pass1": true,
+   "result": "2025-03-10",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Boston Properties Limited Partnership and Wentworth Institute of Technology Inc, which portfolio owner represents a larger gross floor area?",
+   "sheet": "Building Portfolios",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Boston Properties Limited Partnership",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_building_emissions_reduction_and_disclos.xlsx', sheet_name='Building Portfolios')\nowners = ['Boston Properties Limited Partnership', 'Wentworth Institute of Technology Inc']\nsub = df[df['Portfolio Owner Name'].isin(owners)]\nmax_row = sub.loc[sub['Gross Floor Area (sq ft)'].idxmax()]\nresult = str(max_row['Portfolio Owner Name'])",
+   "qid": "nr_data_boston_gov_building_emissions_reduction_and_disclos#6",
+   "pass1": true,
+   "result": "Boston Properties Limited Partnership",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

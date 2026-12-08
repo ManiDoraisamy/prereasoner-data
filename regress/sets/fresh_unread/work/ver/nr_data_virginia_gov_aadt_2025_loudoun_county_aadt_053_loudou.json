@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#1",
+   "answer": "11645670",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\nheader_row = 6\nheaders = df.iloc[header_row].tolist()\naawdt_col = [i for i, h in enumerate(headers) if str(h).strip() == 'AAWDT'][0]\ndata = df.iloc[header_row + 1 : -1]\nresult = int(pd.to_numeric(data[aawdt_col], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#2",
+   "answer": "3347",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\nheader_row = 6\nheaders = df.iloc[header_row].tolist()\naadt_col = [i for i, h in enumerate(headers) if str(h).strip() == 'AADT'][0]\ndata = df.iloc[header_row + 1 : -1]\naadt_series = pd.to_numeric(data[aadt_col], errors='coerce').dropna()\nresult = round(aadt_series.mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#3",
+   "answer": "127",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[7:-1]\nresult = int((data[5].astype(str).str.strip() == 'Town of Leesburg').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#4",
+   "answer": "896000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\nheader_row = 6\nheaders = df.iloc[header_row].tolist()\nparallel_aadt_col = [i for i, h in enumerate(headers) if str(h).strip() == 'AADT'][1]\ndata = df.iloc[header_row + 1 : -1]\nresult = int(pd.to_numeric(data[parallel_aadt_col], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#5",
+   "answer": "Town of Leesburg",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[7:-1]\njurisdictions = data[5].dropna().astype(str).str.strip()\njurisdictions = jurisdictions[jurisdictions != 'Loudoun County']\nresult = jurisdictions.value_counts().index[0]"
+  },
+  {
+   "id": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\ndata = df.iloc[7:-1]\njurisdictions = data[5].dropna().astype(str).str.strip()\nlovettsville_cnt = (jurisdictions == 'Town of Lovettsville').sum()\nmiddleburg_cnt = (jurisdictions == 'Town of Middleburg').sum()\nresult = 'yes' if lovettsville_cnt > middleburg_cnt else 'no'"
+  }
+ ]
+}

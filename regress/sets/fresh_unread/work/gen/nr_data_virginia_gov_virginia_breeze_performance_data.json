@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_virginia_breeze_performance_data",
+ "file": "nr_data_virginia_gov_virginia_breeze_performance_data.xlsx",
+ "questions": [
+  {
+   "question": "fy 2024 monthly route records with on-time performance below 60%",
+   "sheet": "OTP",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_breeze_performance_data.xlsx', sheet_name='OTP')\nresult = int(((df['FiscalYr'] == 2024) & (df['OTP'] < 0.6)).sum())",
+   "qid": "nr_data_virginia_gov_virginia_breeze_performance_data#1"
+  },
+  {
+   "question": "valley flyer average on-time performance in fy 2020 rounded to two decimal places",
+   "sheet": "OTP",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "0.83",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_breeze_performance_data.xlsx', sheet_name='OTP')\nsub = df[(df['Route'] == 'Valley Flyer') & (df['FiscalYr'] == 2020)]\nresult = round(float(sub['OTP'].mean()), 2)",
+   "qid": "nr_data_virginia_gov_virginia_breeze_performance_data#2"
+  },
+  {
+   "question": "date of lowest on-time performance for highlands rhythm",
+   "sheet": "OTP",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2021-11-01",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_breeze_performance_data.xlsx', sheet_name='OTP')\nsub = df[df['Route'] == 'Highlands Rhythm']\nmin_row = sub.loc[sub['OTP'].idxmin()]\nresult = pd.to_datetime(min_row['Date']).strftime('%Y-%m-%d')",
+   "qid": "nr_data_virginia_gov_virginia_breeze_performance_data#3"
+  },
+  {
+   "question": "What is the sum of the monthly on-time performance rates recorded for the Capital Connector in fiscal year 2024, rounded to two decimal places?",
+   "sheet": "OTP",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3.23",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_breeze_performance_data.xlsx', sheet_name='OTP')\nsub = df[(df['Route'] == 'Capital Connector') & (df['FiscalYr'] == 2024)]\nresult = round(float(sub['OTP'].sum()), 2)",
+   "qid": "nr_data_virginia_gov_virginia_breeze_performance_data#4"
+  },
+  {
+   "question": "What was the average on-time performance for the Piedmont Express during fiscal year 2022, rounded to two decimal places?",
+   "sheet": "OTP",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "0.89",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_breeze_performance_data.xlsx', sheet_name='OTP')\nsub = df[(df['Route'] == 'Piedmont Express') & (df['FiscalYr'] == 2022)]\nresult = round(float(sub['OTP'].mean()), 2)",
+   "qid": "nr_data_virginia_gov_virginia_breeze_performance_data#5"
+  },
+  {
+   "question": "Which route achieved the highest average on-time performance across all reported months in fiscal year 2022?",
+   "sheet": "OTP",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Piedmont Express",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_virginia_breeze_performance_data.xlsx', sheet_name='OTP')\nsub = df[df['FiscalYr'] == 2022]\nresult = str(sub.groupby('Route')['OTP'].mean().idxmax())",
+   "qid": "nr_data_virginia_gov_virginia_breeze_performance_data#6"
+  }
+ ]
+}

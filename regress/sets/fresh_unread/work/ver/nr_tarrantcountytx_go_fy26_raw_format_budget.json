@@ -1,0 +1,35 @@
+{
+ "id": "nr_tarrantcountytx_go_fy26_raw_format_budget",
+ "answers": [
+  {
+   "id": "nr_tarrantcountytx_go_fy26_raw_format_budget#7",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\n# Header row is at index 9\nhdr = df.iloc[9]\nfund_ctr_col = hdr[hdr.astype(str).str.contains('Budgeting Funds Ctr', case=False, na=False)].index[0]\nitem_col = hdr[hdr.astype(str).str.contains('Commitment Item', case=False, na=False)].index[0]\ndiff_col = hdr[hdr.astype(str).str.contains('2026 Budget vs. 2025 Budget', case=False, na=False)].index[0]\n\ndata = df.iloc[10:].copy()\ndata = data[data[fund_ctr_col].astype(str).str.strip() == 'County Judge']\ndata = data[data[item_col].astype(str).str.strip() != 'Result']\n\nincreases = data[pd.to_numeric(data[diff_col], errors='coerce') > 0]\nresult = len(increases)"
+  },
+  {
+   "id": "nr_tarrantcountytx_go_fy26_raw_format_budget#8",
+   "answer": "23849",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nhdr = df.iloc[9]\nfund_ctr_col = hdr[hdr.astype(str).str.contains('Budgeting Funds Ctr', case=False, na=False)].index[0]\nitem_col = hdr[hdr.astype(str).str.contains('Commitment Item', case=False, na=False)].index[0]\ndiff_col = hdr[hdr.astype(str).str.contains('2026 Budget vs. 2025 Budget', case=False, na=False)].index[0]\n\ndata = df.iloc[10:].copy()\ndata = data[data[fund_ctr_col].astype(str).str.strip() == 'County Judge']\ndata = data[data[item_col].astype(str).str.strip() != 'Result']\n\nincreases = pd.to_numeric(data[diff_col], errors='coerce')\nresult = int(increases[increases > 0].sum())"
+  },
+  {
+   "id": "nr_tarrantcountytx_go_fy26_raw_format_budget#9",
+   "answer": "351532",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nhdr = df.iloc[9]\nfund_ctr_col = hdr[hdr.astype(str).str.contains('Budgeting Funds Ctr', case=False, na=False)].index[0]\nitem_col = hdr[hdr.astype(str).str.contains('Commitment Item', case=False, na=False)].index[0]\nreq_col = hdr[hdr.astype(str).str.contains('2026 Tot Request', case=False, na=False)].index[0]\nappr_col = hdr[hdr.astype(str).str.contains('2026  Approved', case=False, na=False)].index[0]\n\ndata = df.iloc[10:].copy()\ndata = data[data[fund_ctr_col].astype(str).str.strip() == 'County Judge']\ndata = data[data[item_col].astype(str).str.strip() != 'Result']\n\nreq = pd.to_numeric(data[req_col], errors='coerce')\nappr = pd.to_numeric(data[appr_col], errors='coerce')\n\nsubset = appr[appr > req]\nresult = subset.mean()"
+  },
+  {
+   "id": "nr_tarrantcountytx_go_fy26_raw_format_budget#10",
+   "answer": "1146039",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nhdr = df.iloc[9]\nfund_ctr_col = hdr[hdr.astype(str).str.contains('Budgeting Funds Ctr', case=False, na=False)].index[0]\nitem_col = hdr[hdr.astype(str).str.contains('Commitment Item', case=False, na=False)].index[0]\nappr_2025_col = hdr[hdr.astype(str).str.contains('2025 Appropriations', case=False, na=False)].index[0]\n\ndata = df.iloc[10:].copy()\ndata = data[data[fund_ctr_col].astype(str).str.strip() == 'County Judge']\ndata = data[data[item_col].astype(str).str.strip() != 'Result']\n\nappr_2025 = pd.to_numeric(data[appr_2025_col], errors='coerce')\nresult = int(appr_2025[appr_2025 >= 10000].sum())"
+  },
+  {
+   "id": "nr_tarrantcountytx_go_fy26_raw_format_budget#11",
+   "answer": "Retirement",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nhdr = df.iloc[9]\nfund_ctr_col = hdr[hdr.astype(str).str.contains('Budgeting Funds Ctr', case=False, na=False)].index[0]\nitem_col = hdr[hdr.astype(str).str.contains('Commitment Item', case=False, na=False)].index[0]\nact_2024_col = hdr[hdr.astype(str).str.contains('2024  Actuals', case=False, na=False)].index[0]\n\ndata = df.iloc[10:].copy()\ndata = data[data[fund_ctr_col].astype(str).str.strip() == 'County Judge']\n\nret_val = pd.to_numeric(data[data[item_col].astype(str).str.strip() == 'Retirement'][act_2024_col].iloc[0])\nins_val = pd.to_numeric(data[data[item_col].astype(str).str.strip() == 'Employee Group Ins'][act_2024_col].iloc[0])\n\nresult = 'Retirement' if ret_val > ins_val else 'Employee Group Ins'"
+  },
+  {
+   "id": "nr_tarrantcountytx_go_fy26_raw_format_budget#12",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx', sheet_name='Sheet1', header=None)\nhdr = df.iloc[9]\nfund_ctr_col = hdr[hdr.astype(str).str.contains('Budgeting Funds Ctr', case=False, na=False)].index[0]\nitem_col = hdr[hdr.astype(str).str.contains('Commitment Item', case=False, na=False)].index[0]\nreq_col = hdr[hdr.astype(str).str.contains('2026 Tot Request', case=False, na=False)].index[0]\nappr_col = hdr[hdr.astype(str).str.contains('2026  Approved', case=False, na=False)].index[0]\n\ndata = df.iloc[10:].copy()\ntot_row = data[(data[fund_ctr_col].astype(str).str.strip() == 'County Judge') & (data[item_col].astype(str).str.strip() == 'Result')].iloc[0]\n\nreq = float(tot_row[req_col])\nappr = float(tot_row[appr_col])\nresult = 'yes' if appr > req else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an",
+ "answers": [
+  {
+   "id": "nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an#1",
+   "answer": "21726446",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an.xlsx', sheet_name='Table', header=None)\nyears = [str(y) for y in range(2020, 2025)]\nmask = df[0].astype(str).str.strip().isin(years)\nresult = int(df.loc[mask, 1].astype(float).sum())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an#2",
+   "answer": "2023086",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an.xlsx', sheet_name='Table', header=None)\nyears = [str(y) for y in range(2000, 2005)]\nmask = df[0].astype(str).str.strip().isin(years)\nresult = float(df.loc[mask, 2].astype(float).mean())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an#3",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an.xlsx', sheet_name='Table', header=None)\nyears = [str(y) for y in range(1950, 2000)]\nmask = df[0].astype(str).str.strip().isin(years)\nsurpluses = pd.to_numeric(df.loc[mask, 3], errors='coerce')\nresult = int((surpluses > 0).sum())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an#4",
+   "answer": "3314500",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an.xlsx', sheet_name='Table', header=None)\nyears = [str(y) for y in range(2011, 2016)]\nmask = df[0].astype(str).str.strip().isin(years)\nresult = int(df.loc[mask, 7].astype(float).sum())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an#5",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an.xlsx', sheet_name='Table', header=None)\n# Rows with 4-digit years\nmask = df[0].astype(str).str.strip().str.match(r'^\\d{4}$')\nvalid = df[mask].copy()\nvalid[3] = pd.to_numeric(valid[3], errors='coerce')\nmin_row = valid.loc[valid[3].idxmin()]\nresult = str(int(float(min_row[0])))"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_1_1_summary_of_receipts_outlays_an.xlsx', sheet_name='Table', header=None)\nrow = df[df[0].astype(str).str.strip() == '2001']\nval = float(row[3].values[0])\nresult = 'yes' if val > 0 else 'no'"
+  }
+ ]
+}

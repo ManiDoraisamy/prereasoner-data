@@ -1,0 +1,35 @@
+{
+ "id": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr",
+ "answers": [
+  {
+   "id": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#3",
+   "answer": "[\"United Kingdom\", \"Canada\", \"Switzerland\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T4', header=None)\nidx_apr = df[df[0] == 'April'].index[0]\nidx_tot = df[(df.index > idx_apr) & (df[0] == 'Total')].index[0]\ndf_apr = df.iloc[idx_apr + 1 : idx_tot].copy()\ndf_apr = df_apr[~df_apr[0].isin(['Other', 'Total'])]\ndf_apr[5] = pd.to_numeric(df_apr[5].astype(str).str.replace('<', ''), errors='coerce')\ntop3 = df_apr.sort_values(by=5, ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#4",
+   "answer": "2288",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T4', header=None)\nidx_apr = df[df[0] == 'April'].index[0]\nidx_tot = df[(df.index > idx_apr) & (df[0] == 'Total')].index[0]\ndf_apr = df.iloc[idx_apr + 1 : idx_tot].copy()\ndf_apr = df_apr[~df_apr[0].isin(['Total'])]\ndf_apr[5] = pd.to_numeric(df_apr[5].astype(str).str.replace('<', ''), errors='coerce').fillna(0)\nresult = float(df_apr[df_apr[5] >= 500][5].sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#5",
+   "answer": "359900",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T3', header=None)\nidx_apr = df[df[0] == 'April'].index[0]\nidx_tot = df[(df.index > idx_apr) & (df[0] == 'Total')].index[0]\ndf_apr = df.iloc[idx_apr + 1 : idx_tot].copy()\ndf_apr = df_apr[~df_apr[0].isin(['Total'])]\ndf_apr[3] = pd.to_numeric(df_apr[3].astype(str).str.replace('<', ''), errors='coerce').fillna(0)\ndf_apr[4] = pd.to_numeric(df_apr[4].astype(str).str.replace('<', ''), errors='coerce').fillna(0)\nresult = float(df_apr[df_apr[3] >= 500][4].sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#1",
+   "answer": "2485",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T1', header=None)\n\nstart_idx = None\nfor idx, val in df[0].items():\n    if str(val).strip().startswith('2025'):\n        start_idx = idx\n        break\n\nmonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']\nalaska_col = 1\nfor col in df.columns:\n    if 'alaska' in str(df.iloc[2, col]).lower():\n        alaska_col = col\n        break\n\nsub_df = df.iloc[start_idx + 1:start_idx + 13]\nsub_df = sub_df[sub_df[0].astype(str).str.strip().isin(months)]\nresult = float(pd.to_numeric(sub_df[alaska_col]).mean())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#2",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T2', header=None)\n\nstart_idx = None\nfor idx, val in df[0].items():\n    if str(val).strip().startswith('2025'):\n        start_idx = idx\n        break\n\nmonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']\navg_col = 5\nfor col in df.columns:\n    if 'average' in str(df.iloc[2, col]).lower():\n        avg_col = col\n        break\n\nsub_df = df.iloc[start_idx + 1:start_idx + 13]\nsub_df = sub_df[sub_df[0].astype(str).str.strip().isin(months)]\nprices = pd.to_numeric(sub_df[avg_col])\nresult = int((prices > 3500).sum())"
+  },
+  {
+   "id": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#6",
+   "answer": "2025-12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T2', header=None)\n\nstart_idx = None\nfor idx, val in df[0].items():\n    if str(val).strip().startswith('2025'):\n        start_idx = idx\n        break\n\nmonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']\nmonth_map = {m: f'{i+1:02d}' for i, m in enumerate(months)}\n\navg_col = 5\nfor col in df.columns:\n    if 'average' in str(df.iloc[2, col]).lower():\n        avg_col = col\n        break\n\nsub_df = df.iloc[start_idx + 1:start_idx + 13].copy()\nsub_df = sub_df[sub_df[0].astype(str).str.strip().isin(months)]\nsub_df[avg_col] = pd.to_numeric(sub_df[avg_col])\nmax_row = sub_df.loc[sub_df[avg_col].idxmax()]\nmonth_name = str(max_row[0]).strip()\nresult = f'2025-{month_map[month_name]}'"
+  }
+ ]
+}

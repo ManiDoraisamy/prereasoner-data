@@ -1,0 +1,50 @@
+{
+ "id": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut",
+ "answers": [
+  {
+   "id": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#1",
+   "answer": "162423.69",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name=0, header=6)\ndf.columns = df.columns.str.strip()\nfiltered = df[(df['TYP'] == 'CO2') & (df['COUNTY'].astype(str).str.contains('Harding')) & (pd.to_datetime(df['DSTRB CYCLE']) == '2014-01-01')]\nresult = float(filtered['SCHOOL TAX'].sum())"
+  },
+  {
+   "id": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#2",
+   "answer": "85494.11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name=0, header=6)\ndf.columns = df.columns.str.strip()\nfiltered = df[(df['TYP'] == 'CO2') & (df['COUNTY'].astype(str).str.contains('Harding')) & (pd.to_datetime(df['DSTRB CYCLE']) == '2013-01-01')]\nresult = float(filtered['SEVERANCE TAX'].mean())"
+  },
+  {
+   "id": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#4",
+   "answer": "184870.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name=0, header=6)\ndf.columns = df.columns.str.strip()\nfiltered = df[(df['TYP'] == 'CO2') & (df['COUNTY'].astype(str).str.contains('Harding')) & (pd.to_datetime(df['DSTRB CYCLE']) == '2012-01-01')]\nresult = float(filtered['SEVERANCE TAX'].sum())"
+  },
+  {
+   "id": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#7",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', skiprows=6)\nresult = int((df['TYP'].astype(str).str.strip() == 'HEL').sum())"
+  },
+  {
+   "id": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#8",
+   "answer": "77645.69",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', skiprows=6)\ndf['DSTRB CYCLE'] = pd.to_datetime(df['DSTRB CYCLE'])\nfiltered = df[(df['TYP'] == 'CO2') & (df['COUNTY'].astype(str).str.contains('Harding')) & (df['DSTRB CYCLE'] == '2012-01-01')]\nresult = float(filtered['SCHOOL TAX'].mean())"
+  },
+  {
+   "id": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#9",
+   "answer": "86922.24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', skiprows=6)\ndf['DSTRB CYCLE'] = pd.to_datetime(df['DSTRB CYCLE'])\nfiltered = df[(df['TYP'] == 'CO2') & (df['COUNTY'].astype(str).str.contains('Harding')) & (df['DSTRB CYCLE'] == '2016-01-01')]\nresult = float(filtered['SEVERANCE TAX'].sum())"
+  },
+  {
+   "id": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#10",
+   "answer": "9442.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', skiprows=6)\ndf['DSTRB CYCLE'] = pd.to_datetime(df['DSTRB CYCLE'])\nfiltered = df[(df['TYP'] == 'CO2') & (df['COUNTY'].astype(str).str.contains('Harding')) & (df['DSTRB CYCLE'] == '2012-02-01')]\nresult = float(filtered['CONSERVATION TAX'].sum())"
+  },
+  {
+   "id": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#11",
+   "answer": "37-Quay",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', skiprows=6)\ncounts = df['COUNTY'].dropna().value_counts()\nquay_matches = [c for c in counts.index if 'Quay' in str(c)]\nunion_matches = [c for c in counts.index if 'Union' in str(c)]\nquay_count = counts[quay_matches[0]]\nunion_count = counts[union_matches[0]]\nresult = quay_matches[0] if quay_count < union_count else union_matches[0]"
+  },
+  {
+   "id": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#12",
+   "answer": "1995-05-01",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', skiprows=6)\nsale_period = pd.to_datetime(df['SALE PERIOD'], errors='coerce')\nresult = sale_period.min().strftime('%Y-%m-%d')"
+  }
+ ]
+}

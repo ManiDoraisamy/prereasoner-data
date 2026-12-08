@@ -1,0 +1,66 @@
+{
+ "id": "nr_revenue_ky_gov_2025_property_tax_rate_book",
+ "file": "nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx",
+ "questions": [
+  {
+   "question": "total 2025 state property tax rate across all real estate categories",
+   "sheet": "Rate Book Info",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "106.9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\nstart_idx = df[df[0].astype(str).str.contains('2025 REAL ESTATE PROPERTY', na=False)].index[0]\nend_idx = df[df[0].astype(str).str.contains('2025 TANGIBLE PERSONAL PROPERTY', na=False)].index[0]\nsub = df.iloc[start_idx:end_idx]\nrates = pd.to_numeric(sub[5], errors='coerce').dropna()\nresult = round(float(rates.sum()), 4)",
+   "qid": "nr_revenue_ky_gov_2025_property_tax_rate_book#1"
+  },
+  {
+   "question": "Based on the statewide average local rates for 2025, what is the mean of the three property tax rates reported for school districts?",
+   "sheet": "Rate Book Info",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "62.45",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\nschools_idx = df[df[0].astype(str).str.strip() == 'SCHOOL DISTRICTS'].index[0]\nspecial_idx = df[df[0].astype(str).str.strip() == 'SPECIAL TAX DISTRICTS'].index[0]\nrates = pd.to_numeric(df.loc[schools_idx:special_idx, 5], errors='coerce').dropna()\nresult = round(float(rates.mean()), 4)",
+   "qid": "nr_revenue_ky_gov_2025_property_tax_rate_book#2"
+  },
+  {
+   "question": "number of intangible property categories with a 2025 state tax rate above zero",
+   "sheet": "Rate Book Info",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\nstart_idx = df[df[0].astype(str).str.contains('2025 INTANGIBLE PROPERTY', na=False)].index[0]\nend_idx = df[df[1].astype(str).str.contains('Glossary', na=False)].index[0]\nrates = pd.to_numeric(df.loc[start_idx:end_idx, 5], errors='coerce').dropna()\nresult = int((rates > 0).sum())",
+   "qid": "nr_revenue_ky_gov_2025_property_tax_rate_book#3"
+  },
+  {
+   "question": "What is the sum of all state property tax rates levied across the intangible property categories in 2025?",
+   "sheet": "Rate Book Info",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "30.3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\nstart_idx = df[df[0].astype(str).str.contains('2025 INTANGIBLE PROPERTY', na=False)].index[0]\nend_idx = df[df[1].astype(str).str.contains('Glossary', na=False)].index[0]\nrates = pd.to_numeric(df.loc[start_idx:end_idx, 5], errors='coerce').dropna()\nresult = round(float(rates.sum()), 4)",
+   "qid": "nr_revenue_ky_gov_2025_property_tax_rate_book#4"
+  },
+  {
+   "question": "Which three intangible property categories have the highest state tax rates in the 2025 rate schedule?",
+   "sheet": "Rate Book Info",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"BANK FOR COOPERATIVES\", \"PRODUCTION CREDIT ASSOCIATION\", \"SAVINGS & LOAN ASSOCIATIONS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\nstart_idx = df[df[0].astype(str).str.contains('2025 INTANGIBLE PROPERTY', na=False)].index[0]\nend_idx = df[df[1].astype(str).str.contains('Glossary', na=False)].index[0]\nsub = df.loc[start_idx:end_idx].copy()\nsub['rate'] = pd.to_numeric(sub[5], errors='coerce')\nsub = sub.dropna(subset=['rate'])\ntop3 = sub.nlargest(3, 'rate', keep='all')\nresult = sorted(top3[0].str.strip().tolist())",
+   "qid": "nr_revenue_ky_gov_2025_property_tax_rate_book#5"
+  },
+  {
+   "question": "is the 2025 average real estate tax rate higher for school districts than for counties?",
+   "sheet": "Rate Book Info",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx', sheet_name='Rate Book Info', header=None)\ncounties_idx = df[df[0].astype(str).str.strip() == 'COUNTIES'].index[0]\nschools_idx = df[df[0].astype(str).str.strip() == 'SCHOOL DISTRICTS'].index[0]\ncounty_rate = pd.to_numeric(df.loc[counties_idx:schools_idx, 5], errors='coerce').dropna().iloc[0]\nschool_rate = pd.to_numeric(df.loc[schools_idx:, 5], errors='coerce').dropna().iloc[0]\nresult = 'yes' if school_rate > county_rate else 'no'",
+   "qid": "nr_revenue_ky_gov_2025_property_tax_rate_book#6"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+FILE nr_nevadaworkforce_co_industry_employment_and_wages_2026_first.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 30220 rows x 12 columns (Excel rows 1..30220, columns A..L)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=areaname | B=area | C=areatype | D=periodyear | E=period | F=indcode | G=codetitle | H=ownership | I=employment | J=firms | K=estab | L=average weekly wage
+r2: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=000000 | G=Total, All Industries | H=Total of all types | I=1571506 | J=97994 | K=112476 | L=1392
+r3: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=101 | G=Goods-Producing | H=Total Government | I=43 | J=9 | K=11 | L=1165
+r4: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=000000 | G=Total, All Industries | H=Total Government | I=174363 | J=358 | K=1456 | L=1521
+r5: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=000000 | G=Total, All Industries | H=Private | I=1397143 | J=97636 | K=111020 | L=1376
+r6: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=000000 | G=Total, All Industries | H=Local Government | I=116465 | J=242 | K=464 | L=1423
+r7: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=101 | G=Goods-Producing | H=Federal Government | I=1 | J=2 | K=2 | L=2877
+r8: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=000000 | G=Total, All Industries | H=Federal Government | I=20786 | J=43 | K=390 | L=2091
+r9: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1012 | G=Construction | H=Local Government | I=22 | J=4 | K=4 | L=994
+r10: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1011 | G=Natural Resources and Mining | H=Private | I=19310 | J=594 | K=640 | L=2491
+r11: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1013 | G=Manufacturing | H=Total of all types | I=69041 | J=2057 | K=2134 | L=1509
+r12: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1011 | G=Natural Resources and Mining | H=Local Government | I=6 | J=2 | K=2 | L=776
+r13: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1012 | G=Construction | H=Total Government | I=22 | J=4 | K=4 | L=994
+r14: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=000000 | G=Total, All Industries | H=State Government | I=37113 | J=73 | K=602 | L=1510
+r15: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1011 | G=Natural Resources and Mining | H=State Government | I=14 | J=1 | K=3 | L=1436
+r16: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=101 | G=Goods-Producing | H=Private | I=200581 | J=9723 | K=9999 | L=1693
+r17: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1012 | G=Construction | H=Private | I=112231 | J=7100 | K=7227 | L=1670
+r18: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1013 | G=Manufacturing | H=Private | I=69040 | J=2055 | K=2132 | L=1509
+r19: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1021 | G=Trade, Transportation and Utilities | H=Private | I=291972 | J=12517 | K=16400 | L=1197
+r20: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1011 | G=Natural Resources and Mining | H=Total of all types | I=19330 | J=597 | K=645 | L=2490
+r21: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=102 | G=Service-Providing | H=Local Government | I=116437 | J=240 | K=458 | L=1423
+r22: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=101 | G=Goods-Producing | H=Local Government | I=28 | J=6 | K=6 | L=947
+r23: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1011 | G=Natural Resources and Mining | H=Total Government | I=20 | J=3 | K=5 | L=1238
+r24: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1012 | G=Construction | H=Total of all types | I=112253 | J=7104 | K=7231 | L=1670
+r25: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1013 | G=Manufacturing | H=Total Government | I=1 | J=2 | K=2 | L=2877
+r26: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1021 | G=Trade, Transportation and Utilities | H=Federal Government | I=5272 | J=6 | K=135 | L=1495
+r27: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1023 | G=Financial Activities | H=State Government | I=65 | J=2 | K=4 | L=1525
+r28: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1013 | G=Manufacturing | H=Federal Government | I=1 | J=2 | K=2 | L=2877
+r29: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=102 | G=Service-Providing | H=Total Government | I=174320 | J=356 | K=1445 | L=1521
+r30: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=101 | G=Goods-Producing | H=State Government | I=14 | J=1 | K=3 | L=1436
+r31: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=102 | G=Service-Providing | H=Private | I=1196562 | J=88002 | K=101021 | L=1323
+r32: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=102 | G=Service-Providing | H=State Government | I=37099 | J=73 | K=599 | L=1510
+r33: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1024 | G=Professional and Business Services | H=State Government | I=478 | J=9 | K=10 | L=1570
+r34: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1022 | G=Information | H=State Government | I=187 | J=1 | K=6 | L=1469
+r35: A=Nevada | B=000000 | C=01 | D=2026 | E=01 | F=1025 | G=Education and Health Services | H=Private | I=180087 | J=10114 | K=12021 | L=1257
+... sampled rows:
+r4639: A=Churchill County | B=000001 | C=04 | D=2026 | E=01 | F=491110 | G=Postal Service | H=Federal Government | I=26 | J=1 | K=1 | L=1565
+r5740: A=Clark County | B=000003 | C=04 | D=2026 | E=01 | F=3322 | G=Cutlery and Handtool Manufacturing | H=Total of all types | I=29 | J=4 | K=4 | L=1142
+r5934: A=Clark County | B=000003 | C=04 | D=2026 | E=01 | F=4232 | G=Furniture & Furnishings Merchant Whsle | H=Total of all types | I=415 | J=86 | K=88 | L=1679
+r7529: A=Clark County | B=000003 | C=04 | D=2026 | E=01 | F=61 | G=Educational Services | H=Total of all types | I=66498 | J=1033 | K=1119 | L=1256
+r9839: A=Douglas County | B=000005 | C=04 | D=2026 | E=01 | F=812112 | G=Beauty Salons | H=Private | I=34 | J=6 | K=7 | L=645
+r10493: A=Elko County | B=000007 | C=04 | D=2026 | E=01 | F=52211 | G=Commercial Banking | H=Private | I=50 | J=5 | K=9 | L=1271
+r10757: A=Elko County | B=000007 | C=04 | D=2026 | E=01 | F=62132 | G=Offices of Optometrists | H=Total of all types | I=58 | J=3 | K=3 | L=1038
+r10780: A=Elko County | B=000007 | C=04 | D=2026 | E=01 | F=6214 | G=Outpatient Care Centers | H=Private | I=146 | J=5 | K=7 | L=1157
+r11567: A=Humboldt County | B=000013 | C=04 | D=2026 | E=01 | F=457 | G=Gasoline Stations and Fuel Dealers | H=Total of all types | I=199 | J=12 | K=15 | L=665
+r12262: A=Lincoln County | B=000017 | C=04 | D=2026 | E=01 | F=1013 | G=Manufacturing | H=Total of all types | I=51 | J=6 | K=6 | L=943
+r13166: A=Lyon County | B=000019 | C=04 | D=2026 | E=01 | F=541512 | G=Computer Systems Design Services | H=Private | I=36 | J=15 | K=15 | L=2236
+r13227: A=Lyon County | B=000019 | C=04 | D=2026 | E=01 | F=53 | G=Real Estate and Rental and Leasing | H=Total of all types | I=167 | J=53 | K=54 | L=866
+r14709: A=Pershing County | B=000027 | C=04 | D=2026 | E=01 | F=1021 | G=Trade, Transportation and Utilities | H=Federal Government | I=7 | J=1 | K=2 | L=1310
+r15477: A=Washoe County | B=000031 | C=04 | D=2026 | E=01 | F=212220 | G=Gold Ore and Silver Ore Mining | H=Private | I=32 | J=5 | K=5 | L=4643
+r17455: A=Washoe County | B=000031 | C=04 | D=2026 | E=01 | F=562920 | G=Materials Recovery Facilities | H=Private | I=17 | J=4 | K=4 | L=1798
+r17509: A=Washoe County | B=000031 | C=04 | D=2026 | E=01 | F=722515 | G=Snack and Nonalcoholic Beverage Bars | H=Private | I=1889 | J=98 | K=150 | L=481
+r17906: A=Washoe County | B=000031 | C=04 | D=2026 | E=01 | F=812320 | G=Drycleaning and Laundry Services (except Coin | H=Private | I=119 | J=15 | K=25 | L=724
+r18375: A=White Pine County | B=000033 | C=04 | D=2026 | E=01 | F=48-49 | G=Transportation and Warehousing | H=Federal Government | I=14 | J=1 | K=4 | L=1413
+r18592: A=White Pine County | B=000033 | C=04 | D=2026 | E=01 | F=721110 | G=Hotels (except Casino Hotels) and Motels | H=Private | I=108 | J=8 | K=8 | L=450
+r19480: A=Carson City | B=000510 | C=04 | D=2026 | E=01 | F=5416 | G=Management & Technical Consulting Svc | H=Private | I=84 | J=48 | K=48 | L=1989
+r21159: A=Carson City MSA | B=016180 | C=21 | D=2026 | E=01 | F=23833 | G=Flooring Contractors | H=Private | I=13 | J=4 | K=4 | L=1030
+r21703: A=Carson City MSA | B=016180 | C=21 | D=2026 | E=01 | F=541213 | G=Tax Preparation Services | H=Total of all types | I=41 | J=9 | K=12 | L=825
+r22973: A=Las Vegas-Henderson-North Las Vegas | B=029820 | C=21 | D=2026 | E=01 | F=32732 | G=Ready-Mix Concrete Manufacturing | H=Private | I=1002 | J=15 | K=22 | L=1350
+r23556: A=Las Vegas-Henderson-North Las Vegas | B=029820 | C=21 | D=2026 | E=01 | F=44-45 | G=Retail Trade | H=Total Government | I=517 | J=5 | K=6 | L=798
+r23766: A=Las Vegas-Henderson-North Las Vegas | B=029820 | C=21 | D=2026 | E=01 | F=45999 | G=All Other Miscellaneous Retailers | H=Total Government | I=200 | J=2 | K=3 | L=860
+r23870: A=Las Vegas-Henderson-North Las Vegas | B=029820 | C=21 | D=2026 | E=01 | F=45 | G=Retail Trade | H=Total of all types | I=64731 | J=2457 | K=4153 | L=738
+r23954: A=Las Vegas-Henderson-North Las Vegas | B=029820 | C=21 | D=2026 | E=01 | F=481111 | G=Scheduled Passenger Air Transportation | H=Total of all types | I=9385 | J=21 | K=21 | L=2368
+r26439: A=Reno - Sparks MSA | B=039900 | C=21 | D=2026 | E=01 | F=311920 | G=Coffee and Tea Manufacturing | H=Private | I=17 | J=4 | K=4 | L=543
+r26660: A=Reno - Sparks MSA | B=039900 | C=21 | D=2026 | E=01 | F=332710 | G=Machine Shops | H=Private | I=299 | J=20 | K=20 | L=1435
+r27527: A=Reno - Sparks MSA | B=039900 | C=21 | D=2026 | E=01 | F=513210 | G=Software Publishers | H=Total of all types | I=1331 | J=479 | K=481 | L=3562
+... last rows:
+r30213: A=Elko, NV Micropolitan Statistical Area | B=021220 | C=32 | D=2026 | E=01 | F=924120 | G=Administration of Conservation Programs | H=State Government | I=72 | J=1 | K=4 | L=1132
+r30214: A=Elko, NV Micropolitan Statistical Area | B=021220 | C=32 | D=2026 | E=01 | F=926 | G=Administration of Economic Programs | H=Total of all types | I=242 | J=9 | K=15 | L=1387
+r30215: A=Elko, NV Micropolitan Statistical Area | B=021220 | C=32 | D=2026 | E=01 | F=92612 | G=Transportation Program Administration | H=Total Government | I=165 | J=4 | K=7 | L=1517
+r30216: A=Elko, NV Micropolitan Statistical Area | B=021220 | C=32 | D=2026 | E=01 | F=926120 | G=Transportation Program Administration | H=State Government | I=155 | J=2 | K=5 | L=1505
+r30217: A=Elko, NV Micropolitan Statistical Area | B=021220 | C=32 | D=2026 | E=01 | F=926130 | G=Utility Regulation and Administration | H=Local Government | I=6 | J=1 | K=1 | L=154
+r30218: A=Elko, NV Micropolitan Statistical Area | B=021220 | C=32 | D=2026 | E=01 | F=92615 | G=Licensing/Regulating Commercial Sectors | H=Total Government | I=15 | J=2 | K=2 | L=1941
+r30219: A=Elko, NV Micropolitan Statistical Area | B=021220 | C=32 | D=2026 | E=01 | F=9281 | G=National Security & International Affair | H=Total Government | I=33 | J=1 | K=1 | L=1161
+r30220: A=Elko, NV Micropolitan Statistical Area | B=021220 | C=32 | D=2026 | E=01 | F=928110 | G=National Security | H=Total Government | I=33 | J=1 | K=1 | L=1161
+... column profiles (data rows below Excel row 1):
+  A [areaname]: {"non_empty": 30219, "distinct": 25, "value_counts": {"Nevada": 4314, "Clark County": 3627, "Las Vegas-Henderson-North Las Vegas": 3627, "Reno - Sparks MSA": 2976, "Washoe County": 2828, "Carson City": 1384, "Carson City MSA": 1384, "Douglas County": 1262, "Elko County": 1205, "Elko, NV Micropolitan Statistical Area": 1203, "Lyon County": 1018, "Statewide, multiple counties, no primary county": 887, "Nye County": 864, "Churchill County": 776, "Humboldt County": 616, "White Pine County": 523, "Pershing County": 339, "Storey County": 320, "Lincoln County": 303, "Mineral County": 259, "Lander County": 251, "Eureka County": 128, "Esmeralda County": 67, "Out of State locations": 38, "International Firms": 20}}
+  B [area]: {"non_empty": 30219, "distinct": 25, "value_counts": {"000000": 4314, "000003": 3627, "029820": 3627, "039900": 2976, "000031": 2828, "000510": 1384, "016180": 1384, "000005": 1262, "000007": 1205, "021220": 1203, "000019": 1018, "000995": 887, "000023": 864, "000001": 776, "000013": 616, "000033": 523, "000027": 339, "000029": 320, "000017": 303, "000021": 259, "000015": 251, "000011": 128, "000009": 67, "000998": 38, "000996": 20}}
+  C [areatype]: {"non_empty": 30219, "distinct": 5, "value_counts": {"04": 15770, "21": 7987, "01": 4314, "32": 1203, "07": 945}}
+  D [periodyear]: {"non_empty": 30219, "distinct": 1, "value_counts": {"2026": 30219}}
+  E [period]: {"non_empty": 30219, "distinct": 1, "value_counts": {"01": 30219}}
+  F [indcode]: {"non_empty": 30219, "distinct": 1686, "top_values": {"000000": 141, "102": 141, "1025": 115, "1021": 111, "1028": 107, "92": 107}}
+  G [codetitle]: {"non_empty": 30219, "distinct": 1139, "top_values": {"Transportation and Warehousing": 221, "Public Administration": 214, "Retail Trade": 213, "Postal Service": 196, "Educational Services": 178, "Elementary and Secondary Schools": 174}}
+  H [ownership]: {"non_empty": 30219, "distinct": 6, "value_counts": {"Total of all types": 11780, "Private": 11167, "Total Government": 2984, "Local Government": 1657, "State Government": 1357, "Federal Government": 1274}}
+  I [employment]: {"non_empty": 30219, "numeric": 30219, "min": "0", "max": "1571506", "sum": "78466863", "distinct": 2815, "top_values": {"1": 495, "2": 374, "8": 371, "4": 324, "6": 309, "10": 290}}
+  J [firms]: {"non_empty": 30219, "numeric": 30219, "min": "0", "max": "97994", "sum": "4464935", "distinct": 896, "top_values": {"1": 4494, "3": 2227, "4": 2117, "5": 1668, "6": 1360, "2": 1305}}
+  K [estab]: {"non_empty": 30219, "numeric": 30219, "min": "0", "max": "112476", "sum": "5079660", "distinct": 956, "top_values": {"1": 3157, "3": 2186, "4": 2144, "5": 1647, "6": 1379, "2": 1279}}
+  L [average weekly wage]: {"non_empty": 30219, "numeric": 30219, "min": "0", "max": "41981", "sum": "44857084", "distinct": 2542, "top_values": {"0": 161, "1392": 75, "1428": 59, "917": 59, "649": 56, "1299": 55}}

@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_kingcounty_go_2011_general_election_results_by_precinc",
+ "file": "nr_data_kingcounty_go_2011_general_election_results_by_precinc.csv",
+ "questions": [
+  {
+   "question": "how many rows in the dataset track blank votes",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "51481",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kingcounty_go_2011_general_election_results_by_precinc.csv')\nresult = int((df['CounterType'] == 'Times Blank Voted').sum())",
+   "qid": "nr_data_kingcounty_go_2011_general_election_results_by_precinc#1",
+   "pass1": true,
+   "result": 51481,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "adair precinct total votes for mark greene and sherril huff",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "483",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kingcounty_go_2011_general_election_results_by_precinc.csv')\nresult = int(df[(df['Precinct'] == 'ADAIR') & (df['CounterType'].isin(['Mark Greene', 'Sherril Huff']))]['SumOfCount'].sum())",
+   "qid": "nr_data_kingcounty_go_2011_general_election_results_by_precinc#2",
+   "pass1": true,
+   "result": 483,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In precinct ADAIR, what was the average number of votes received per candidate between Mark Greene and Sherril Huff in the Director of Elections contest?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "241.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kingcounty_go_2011_general_election_results_by_precinc.csv')\nsub = df[(df['Precinct'] == 'ADAIR') & (df['CounterType'].isin(['Mark Greene', 'Sherril Huff']))]\nresult = float(sub['SumOfCount'].mean())",
+   "qid": "nr_data_kingcounty_go_2011_general_election_results_by_precinc#3",
+   "pass1": true,
+   "result": 241.5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across both Position 1 and Position 3 for King County Fire Protection District No. 34 in precinct ADAIR, what was the total number of blank votes submitted?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "311",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kingcounty_go_2011_general_election_results_by_precinc.csv')\nsub = df[(df['Precinct'] == 'ADAIR') & (df['Race'].str.contains('Fire Protection District No. 34')) & (df['CounterType'] == 'Times Blank Voted')]\nresult = int(sub['SumOfCount'].sum())",
+   "qid": "nr_data_kingcounty_go_2011_general_election_results_by_precinc#4",
+   "pass1": true,
+   "result": 311,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 county council districts by number of result records",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[4, 2, 1]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kingcounty_go_2011_general_election_results_by_precinc.csv')\nresult = [int(x) for x in df['CC'].value_counts().head(3).index]",
+   "qid": "nr_data_kingcounty_go_2011_general_election_results_by_precinc#5",
+   "pass1": true,
+   "result": [
+    4,
+    2,
+    1
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Are all recorded political party designations across the election results dataset listed as nonpartisan ('NP')?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kingcounty_go_2011_general_election_results_by_precinc.csv')\nresult = 'yes' if (df['Party'] == 'NP').all() else 'no'",
+   "qid": "nr_data_kingcounty_go_2011_general_election_results_by_precinc#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

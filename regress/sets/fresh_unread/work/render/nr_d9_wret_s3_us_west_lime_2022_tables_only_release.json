@@ -1,0 +1,60 @@
+{
+ "file": "nr_d9_wret_s3_us_west_lime_2022_tables_only_release.xlsx",
+ "sheets": [
+  {
+   "name": "Note",
+   "rows": 13,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "T1",
+   "rows": 49,
+   "cols": 12,
+   "shown_whole": true
+  },
+  {
+   "name": "T2",
+   "rows": 33,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "T3",
+   "rows": 57,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T4",
+   "rows": 37,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T5",
+   "rows": 24,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T6",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T7",
+   "rows": 60,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T8",
+   "rows": 62,
+   "cols": 12,
+   "shown_whole": true
+  }
+ ],
+ "chars": 22921
+}

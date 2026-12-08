@@ -1,0 +1,35 @@
+{
+ "id": "nr_sos_alabama_gov_2018_general_election_totals_by_age",
+ "answers": [
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_age#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_age.xlsx', sheet_name='Ages_Crosstab')\ncounties = df[df['County'] != 'TOTAL']\nresult = int((counties['Total Ballots Cast'] > 50000).sum())"
+  },
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_age#2",
+   "answer": "62319",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_age.xlsx', sheet_name='Ages_Crosstab')\ncounties = df[df['County'] != 'TOTAL']\nresult = int(counties[counties['Total Ballots Cast'] > 100000]['Age 18-29'].sum())"
+  },
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_age#3",
+   "answer": "3636.09",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_age.xlsx', sheet_name='Ages_Crosstab')\ncounties = df[df['County'] != 'TOTAL']\nresult = round(float(counties['Age 70-79'].mean()), 2)"
+  },
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_age#4",
+   "answer": "5089",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_age.xlsx', sheet_name='Ages_Crosstab')\ncounties = df[df['County'] != 'TOTAL']\nresult = int(counties[counties['Total Ballots Cast'] > 70000]['Age 90-99'].sum())"
+  },
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_age#5",
+   "answer": "[\"JEFFERSON\", \"MADISON\", \"MOBILE\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_age.xlsx', sheet_name='Ages_Crosstab')\ncounties = df[df['County'] != 'TOTAL']\nresult = counties.nlargest(3, 'Age 18-29')['County'].tolist()"
+  },
+  {
+   "id": "nr_sos_alabama_gov_2018_general_election_totals_by_age#6",
+   "answer": "MOBILE",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_alabama_gov_2018_general_election_totals_by_age.xlsx', sheet_name='Ages_Crosstab')\nsubset = df[df['County'].isin(['MOBILE', 'BALDWIN'])]\nresult = subset.loc[subset['Age 60-69'].idxmax(), 'County']"
+  }
+ ]
+}

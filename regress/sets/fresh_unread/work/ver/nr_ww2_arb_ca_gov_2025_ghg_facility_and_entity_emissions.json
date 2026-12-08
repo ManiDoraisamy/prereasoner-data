@@ -1,0 +1,40 @@
+{
+ "id": "nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions",
+ "answers": [
+  {
+   "id": "nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions.xlsx', sheet_name='2025 Emissions by GHG', header=None)\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(row.dropna().astype(str))\n    if 'AEL' in row_str and 'ARB ID' in row_str:\n        header_row_idx = idx\n        break\n\nael_col = None\nfor col in df.columns:\n    val = str(df.iloc[header_row_idx, col])\n    if 'AEL' in val:\n        ael_col = col\n        break\n\nvals = df.iloc[header_row_idx + 1:, ael_col].dropna().astype(str).str.strip().str.lower()\nhas_yes = any(v in ['yes', 'y'] for v in vals)\nresult = 'yes' if has_yes else 'no'"
+  },
+  {
+   "id": "nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions#7",
+   "answer": "AES Huntington Beach, LLC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions.xlsx', sheet_name='2025 Emissions by GHG', header=None)\nheader_idx = None\nfor i in range(15):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if 'Facility Name' in row_vals and 'CO2' in row_vals:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\nfacs = ['AES Alamitos, LLC', 'AES Huntington Beach, LLC']\nsub = df[df['Facility Name'].isin(facs)].copy()\nsub['CO2'] = pd.to_numeric(sub['CO2'], errors='coerce')\nresult = sub.sort_values(by='CO2', ascending=False).iloc[0]['Facility Name']"
+  },
+  {
+   "id": "nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions#8",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions.xlsx', sheet_name='2025 Emissions by GHG', header=None)\nheader_idx = None\nfor i in range(15):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if 'Facility Name' in row_vals and 'CH4' in row_vals:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\nch4 = pd.to_numeric(df['CH4'], errors='coerce')\nresult = 'yes' if (ch4 > 50000).any() else 'no'"
+  },
+  {
+   "id": "nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions#9",
+   "answer": "5134.747681",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions.xlsx', sheet_name='2025 Emissions by GHG', header=None)\nheader_idx = None\nfor i in range(15):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if 'Facility Name' in row_vals and 'N2O' in row_vals:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\nn2o = pd.to_numeric(df['N2O'], errors='coerce')\nresult = float(n2o[n2o > 500].sum())"
+  },
+  {
+   "id": "nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions#10",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions.xlsx', sheet_name='2025 Emissions by GHG', header=None)\nheader_idx = None\nfor i in range(15):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if 'Facility Name' in row_vals and 'CH4' in row_vals:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\nch4 = pd.to_numeric(df['CH4'], errors='coerce')\nresult = int((ch4 > 1000).sum())"
+  },
+  {
+   "id": "nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions#11",
+   "answer": "87356.25401",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions.xlsx', sheet_name='2025 Emissions by GHG', header=None)\nheader_idx = None\nfor i in range(15):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if 'Facility Name' in row_vals and 'CH4' in row_vals:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\nch4 = pd.to_numeric(df['CH4'], errors='coerce')\nresult = float(ch4[ch4 > 10000].sum())"
+  },
+  {
+   "id": "nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions#12",
+   "answer": "1618.942383",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions.xlsx', sheet_name='2025 Emissions by GHG', header=None)\nheader_idx = None\nfor i in range(15):\n    row_vals = [str(x).strip() for x in df.iloc[i].dropna()]\n    if 'Facility Name' in row_vals and 'N2O' in row_vals:\n        header_idx = i\n        break\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\nn2o = pd.to_numeric(df['N2O'], errors='coerce')\nresult = float(n2o[n2o > 1000].mean())"
+  }
+ ]
+}

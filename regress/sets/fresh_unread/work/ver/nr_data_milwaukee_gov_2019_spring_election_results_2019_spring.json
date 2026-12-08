@@ -1,0 +1,45 @@
+{
+ "id": "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring",
+ "answers": [
+  {
+   "id": "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring#5",
+   "answer": "Danielle Shelton",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_data_milwaukee_gov_2019_spring_election_results_2019_spring.xlsx',\n    sheet_name='Circuit Court Judge Branch 40',\n)\njones_votes = df['Andrew Jones'].sum()\nshelton_votes = df['Danielle Shelton'].sum()\nresult = 'Danielle Shelton' if shelton_votes > jones_votes else 'Andrew Jones'"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring#6",
+   "answer": "[33, 4, 6]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_data_milwaukee_gov_2019_spring_election_results_2019_spring.xlsx',\n    sheet_name='School Board Director District1',\n)\ntop3 = df.sort_values(by='Marva Herndon', ascending=False).head(3)\nresult = [int(w) for w in top3['Ward'].tolist()]"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring#7",
+   "answer": "27",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_2019_spring_election_results_2019_spring.xlsx', sheet_name='Voter Turnout by Ward')\nresult = int((df['Ballots Cast Blank'] >= 1).sum())"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring#8",
+   "answer": "1372",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_2019_spring_election_results_2019_spring.xlsx', sheet_name='School Board Director District2')\ncol = [c for c in df.columns if 'Wendell Harris' in str(c)][0]\nresult = int(df.loc[df[col] > 100, col].sum())"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring#9",
+   "answer": "1116.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_2019_spring_election_results_2019_spring.xlsx', sheet_name='Voter Turnout by Ward')\nturnout_col = [c for c in df.columns if 'Turnout' in str(c)][0]\nreg_col = [c for c in df.columns if 'Registered' in str(c)][0]\nsub = df[df[turnout_col] >= 0.45]\nresult = float(sub[reg_col].mean())"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring#10",
+   "answer": "624",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_2019_spring_election_results_2019_spring.xlsx', sheet_name='School Board Director District1')\ndeacon_col = [c for c in df.columns if 'Deacon' in str(c)][0]\nunder_col = [c for c in df.columns if 'UNDER' in str(c).upper()][0]\nresult = int(df.loc[df[deacon_col] >= 100, under_col].sum())"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring#11",
+   "answer": "Marva Herndon",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_2019_spring_election_results_2019_spring.xlsx', sheet_name='School Board Director District1')\nmarva_col = [c for c in df.columns if 'Marva' in str(c)][0]\nshyla_col = [c for c in df.columns if 'Shyla' in str(c)][0]\nmarva_total = df[marva_col].sum()\nshyla_total = df[shyla_col].sum()\nresult = marva_col if marva_total > shyla_total else shyla_col"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_2019_spring_election_results_2019_spring#12",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_2019_spring_election_results_2019_spring.xlsx', sheet_name='School Board Director District2')\nward_col = [c for c in df.columns if 'Ward' in str(c)][0]\nharris_col = [c for c in df.columns if 'Harris' in str(c)][0]\nsiemsen_col = [c for c in df.columns if 'Siemsen' in str(c)][0]\nrow = df[df[ward_col] == 70].iloc[0]\nresult = 'yes' if row[harris_col] > row[siemsen_col] else 'no'"
+  }
+ ]
+}

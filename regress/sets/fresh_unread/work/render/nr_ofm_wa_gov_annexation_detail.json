@@ -1,0 +1,18 @@
+{
+ "file": "nr_ofm_wa_gov_annexation_detail.xlsx",
+ "sheets": [
+  {
+   "name": "Readme",
+   "rows": 43,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Annexations",
+   "rows": 6655,
+   "cols": 25,
+   "shown_whole": false
+  }
+ ],
+ "chars": 22793
+}

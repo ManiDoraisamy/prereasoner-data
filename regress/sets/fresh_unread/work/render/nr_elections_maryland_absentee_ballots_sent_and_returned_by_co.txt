@@ -1,0 +1,522 @@
+FILE nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx (Excel workbook) with 2 sheet(s): ["Sheet1", "Sheet2"]
+
+### Sheet "Sheet1": 139 rows x 20 columns (Excel rows 1..139, columns A..T)
+merged cells: M135:P135, C21:E21, M72:P72, C123:E123, C23:E23, T62:U62, T133:U133, M59:P59, T127:U127, M113:P113, T64:U64, T135:U135, M88:P88, T51:U51, M82:P82, C18:E18, T128:U128, M54:P54, C34:E34, M90:P90, C74:E74, C128:E128, C113:E113, T67:U67, C103:E103, M85:P85, C94:E94, T33:U33, T82:U82, C118:E118, T35:U35, M103:P103, T10:U10, M118:P118, T110:U110, C131:E131, C87:E87, C24:E24, C89:E89, C116:E116
+(whole sheet shown; Excel row numbers)
+r1: D=Mail-in Sent and Returned
+r2: E=Election: 2026 Gubernatorial General Election
+r3: E=As of: November 22, 2026 \nNote: Data includes Print at Home ballots, Replacement ballots ...
+r4: (blank)
+r5: (blank)
+r6: A=CATEGORY | B=COUNTY NAME | C=DISTRICT | F=DEM SENT | G=REP SENT | H=OTH SENT | I=TOTAL SENT | J=DEM RECEIVED | K=REP RECEIVED | L=OTH RECEIVED | M=TOTAL RECEIVED | Q=DEM ACCEPTED | R=REP ACCEPTED | S=OTH ACCEPTED | T=TOTAL ACCEPTED
+r7: A=ALL | B=ALLEGANY | C=Statewide | F=2189 | G=1842 | H=795 | I=4826 | J=1773 | K=1381 | L=551 | M=3705 | Q=1759 | R=1368 | S=548 | T=3675
+r8: A=ALL | B=ANNE ARUNDEL | C=Statewide | F=39350 | G=14182 | H=15646 | I=69178 | J=32972 | K=10568 | L=11594 | M=55134 | Q=32888 | R=10541 | S=11551 | T=54980
+r9: A=ALL | B=BALTIMORE CITY | C=Statewide | F=46430 | G=2640 | H=6458 | I=55528 | J=34269 | K=1466 | L=3687 | M=39422 | Q=34072 | R=1463 | S=3644 | T=39179
+r10: A=ALL | B=BALTIMORE COUNTY | C=Statewide | F=62448 | G=16830 | H=15910 | I=95188 | J=50118 | K=11966 | L=10999 | M=73083 | Q=49930 | R=11911 | S=10938 | T=72779
+r11: A=ALL | B=CALVERT | C=Statewide | F=5342 | G=2858 | H=2189 | I=10389 | J=4528 | K=2175 | L=1632 | M=8335 | Q=4519 | R=2167 | S=1625 | T=8311
+r12: A=ALL | B=CAROLINE | C=Statewide | F=836 | G=621 | H=341 | I=1798 | J=667 | K=495 | L=243 | M=1405 | Q=665 | R=493 | S=240 | T=1398
+r13: A=ALL | B=CARROLL | C=Statewide | F=8222 | G=5841 | H=3549 | I=17612 | J=6799 | K=4471 | L=2617 | M=13887 | Q=6770 | R=4452 | S=2599 | T=13821
+r14: A=ALL | B=CECIL | C=Statewide | F=3348 | G=2888 | H=1579 | I=7815 | J=2633 | K=2103 | L=1100 | M=5836 | Q=2627 | R=2099 | S=1094 | T=5820
+r15: A=ALL | B=CHARLES | C=Statewide | F=11267 | G=2087 | H=2568 | I=15922 | J=8790 | K=1450 | L=1687 | M=11927 | Q=8756 | R=1445 | S=1681 | T=11882
+r16: A=ALL | B=DORCHESTER | C=Statewide | F=1450 | G=721 | H=369 | I=2540 | J=1241 | K=601 | L=255 | M=2097 | Q=1236 | R=600 | S=255 | T=2091
+r17: A=ALL | B=FREDERICK | C=Statewide | F=18593 | G=6357 | H=6923 | I=31873 | J=15470 | K=4637 | L=4937 | M=25044 | Q=15400 | R=4620 | S=4902 | T=24922
+r18: A=ALL | B=GARRETT | C=Statewide | F=779 | G=950 | H=309 | I=2038 | J=654 | K=724 | L=224 | M=1602 | Q=653 | R=723 | S=224 | T=1600
+r19: A=ALL | B=HARFORD | C=Statewide | F=11516 | G=6733 | H=4806 | I=23055 | J=9516 | K=5101 | L=3476 | M=18093 | Q=9464 | R=5076 | S=3451 | T=17991
+r20: A=ALL | B=HOWARD | C=Statewide | F=26850 | G=5518 | H=9246 | I=41614 | J=21809 | K=3966 | L=6571 | M=32346 | Q=21731 | R=3944 | S=6523 | T=32198
+r21: A=ALL | B=KENT | C=Statewide | F=1192 | G=480 | H=328 | I=2000 | J=1022 | K=373 | L=257 | M=1652 | Q=1017 | R=371 | S=256 | T=1644
+r22: A=ALL | B=MONTGOMERY | C=Statewide | F=100091 | G=13495 | H=28270 | I=141856 | J=81834 | K=9143 | L=19828 | M=110805 | Q=81456 | R=9100 | S=19709 | T=110265
+r23: A=ALL | B=PRINCE GEORGE'S | C=Statewide | F=73576 | G=4214 | H=11217 | I=89007 | J=59535 | K=2719 | L=7434 | M=69688 | Q=59186 | R=2698 | S=7378 | T=69262
+r24: A=ALL | B=QUEEN ANNE'S | C=Statewide | F=2266 | G=1509 | H=959 | I=4734 | J=1864 | K=1157 | L=709 | M=3730 | Q=1857 | R=1146 | S=705 | T=3708
+r25: A=ALL | B=SAINT MARY'S | C=Statewide | F=4648 | G=2557 | H=1841 | I=9046 | J=3876 | K=1952 | L=1321 | M=7149 | Q=3857 | R=1943 | S=1313 | T=7113
+r26: A=ALL | B=SOMERSET | C=Statewide | F=680 | G=459 | H=218 | I=1357 | J=549 | K=363 | L=159 | M=1071 | Q=548 | R=363 | S=158 | T=1069
+r27: A=ALL | B=TALBOT | C=Statewide | F=2464 | G=1190 | H=908 | I=4562 | J=2134 | K=974 | L=728 | M=3836 | Q=2127 | R=971 | S=724 | T=3822
+r28: A=ALL | B=WASHINGTON | C=Statewide | F=6167 | G=3645 | H=2473 | I=12285 | J=5092 | K=2714 | L=1751 | M=9557 | Q=5058 | R=2695 | S=1743 | T=9496
+r29: A=ALL | B=WICOMICO | C=Statewide | F=4078 | G=1962 | H=1296 | I=7336 | J=3318 | K=1535 | L=921 | M=5774 | Q=3310 | R=1529 | S=919 | T=5758
+r30: A=ALL | B=WORCESTER | C=Statewide | F=2789 | G=1990 | H=1050 | I=5829 | J=2309 | K=1517 | L=773 | M=4599 | Q=2291 | R=1513 | S=769 | T=4573
+r31: B=Total | F=436571 | G=101569 | H=119248 | I=657388 | J=352772 | K=73551 | L=83454 | M=509777 | Q=351177 | R=73231 | S=82949 | T=507357
+r32: (blank)
+r33: A=CATEGORY | B=COUNTY NAME | C=DISTRICT | F=DEM SENT | G=REP_SENT | H=OTH_SENT | I=TOTAL SENT | J=DEM RECEIVED | K=REP RECEIVED | L=OTH RECEIVED | M=TOTAL RECEIVED | Q=DEM ACCEPTED | R=REP ACCEPTED | S=OTH ACCEPTED | T=TOTAL ACCEPTED
+r34: A=Civilian Overseas | B=ALLEGANY | C=Statewide | F=32 | G=4 | H=8 | I=44 | J=18 | K=1 | L=3 | M=22 | Q=16 | R=1 | S=3 | T=20
+r35: A=Civilian Overseas | B=ANNE ARUNDEL | C=Statewide | F=633 | G=88 | H=256 | I=977 | J=378 | K=32 | L=144 | M=554 | Q=372 | R=32 | S=142 | T=546
+r36: A=Civilian Overseas | B=BALTIMORE CITY | C=Statewide | F=813 | G=125 | H=240 | I=1178 | J=445 | K=17 | L=76 | M=538 | Q=423 | R=16 | S=69 | T=508
+r37: A=Civilian Overseas | B=BALTIMORE COUNTY | C=Statewide | F=695 | G=86 | H=211 | I=992 | J=363 | K=32 | L=94 | M=489 | Q=360 | R=32 | S=94 | T=486
+r38: A=Civilian Overseas | B=CALVERT | C=Statewide | F=74 | G=14 | H=18 | I=106 | J=45 | K=10 | L=11 | M=66 | Q=45 | R=10 | S=11 | T=66
+r39: A=Civilian Overseas | B=CAROLINE | C=Statewide | F=10 | G=3 | H=3 | I=16 | J=6 | K=3 | L=0 | M=9 | Q=6 | R=3 | S=0 | T=9
+r40: A=Civilian Overseas | B=CARROLL | C=Statewide | F=93 | G=17 | H=35 | I=145 | J=48 | K=9 | L=17 | M=74 | Q=48 | R=9 | S=17 | T=74
+r41: A=Civilian Overseas | B=CECIL | C=Statewide | F=41 | G=12 | H=13 | I=66 | J=20 | K=2 | L=9 | M=31 | Q=20 | R=2 | S=9 | T=31
+r42: A=Civilian Overseas | B=CHARLES | C=Statewide | F=60 | G=11 | H=23 | I=94 | J=26 | K=6 | L=9 | M=41 | Q=25 | R=6 | S=9 | T=40
+r43: A=Civilian Overseas | B=DORCHESTER | C=Statewide | F=13 | G=2 | H=1 | I=16 | J=8 | K=0 | L=0 | M=8 | Q=8 | R=0 | S=0 | T=8
+r44: A=Civilian Overseas | B=FREDERICK | C=Statewide | F=295 | G=39 | H=93 | I=427 | J=166 | K=20 | L=49 | M=235 | Q=162 | R=20 | S=47 | T=229
+r45: A=Civilian Overseas | B=GARRETT | C=Statewide | F=15 | G=1 | H=6 | I=22 | J=11 | K=1 | L=4 | M=16 | Q=11 | R=1 | S=4 | T=16
+r46: A=Civilian Overseas | B=HARFORD | C=Statewide | F=145 | G=22 | H=63 | I=230 | J=89 | K=12 | L=33 | M=134 | Q=89 | R=12 | S=32 | T=133
+r47: A=Civilian Overseas | B=HOWARD | C=Statewide | F=517 | G=40 | H=180 | I=737 | J=293 | K=23 | L=78 | M=394 | Q=291 | R=23 | S=78 | T=392
+r48: A=Civilian Overseas | B=KENT | C=Statewide | F=16 | G=0 | H=3 | I=19 | J=12 | K=0 | L=3 | M=15 | Q=11 | R=0 | S=3 | T=14
+r49: A=Civilian Overseas | B=MONTGOMERY | C=Statewide | F=3819 | G=332 | H=1182 | I=5333 | J=2078 | K=92 | L=499 | M=2669 | Q=2005 | R=88 | S=479 | T=2572
+r50: A=Civilian Overseas | B=PRINCE GEORGE'S | C=Statewide | F=621 | G=44 | H=195 | I=860 | J=353 | K=19 | L=93 | M=465 | Q=341 | R=19 | S=89 | T=449
+r51: A=Civilian Overseas | B=QUEEN ANNE'S | C=Statewide | F=47 | G=4 | H=24 | I=75 | J=27 | K=3 | L=13 | M=43 | Q=24 | R=2 | S=11 | T=37
+r52: A=Civilian Overseas | B=SAINT MARY'S | C=Statewide | F=70 | G=15 | H=20 | I=105 | J=48 | K=5 | L=10 | M=63 | Q=48 | R=5 | S=10 | T=63
+r53: A=Civilian Overseas | B=SOMERSET | C=Statewide | F=3 | G=0 | H=1 | I=4 | J=0 | K=0 | L=0 | M=0 | Q=0 | R=0 | S=0 | T=0
+r54: A=Civilian Overseas | B=TALBOT | C=Statewide | F=64 | G=3 | H=12 | I=79 | J=38 | K=1 | L=6 | M=45 | Q=38 | R=1 | S=6 | T=45
+r55: A=Civilian Overseas | B=WASHINGTON | C=Statewide | F=62 | G=11 | H=23 | I=96 | J=35 | K=4 | L=13 | M=52 | Q=35 | R=4 | S=13 | T=52
+r56: A=Civilian Overseas | B=WICOMICO | C=Statewide | F=37 | G=4 | H=8 | I=49 | J=23 | K=2 | L=3 | M=28 | Q=23 | R=2 | S=3 | T=28
+r57: A=Civilian Overseas | B=WORCESTER | C=Statewide | F=37 | G=9 | H=5 | I=51 | J=28 | K=2 | L=1 | M=31 | Q=28 | R=2 | S=1 | T=31
+r58: B=Total | F=8212 | G=886 | H=2623 | I=11721 | J=4558 | K=296 | L=1168 | M=6022 | Q=4429 | R=290 | S=1130 | T=5849
+r59: (blank)
+r60: A=CATEGORY | B=COUNTY NAME | C=DISTRICT | F=DEM SENT | G=REP_SENT | H=OTH_SENT | I=TOTAL SENT | J=DEM RECEIVED | K=REP RECEIVED | L=OTH RECEIVED | M=TOTAL RECEIVED | Q=DEM ACCEPTED | R=REP ACCEPTED | S=OTH ACCEPTED | T=TOTAL ACCEPTED
+r61: A=Domestic Civilian | B=ALLEGANY | C=Statewide | F=2153 | G=1837 | H=783 | I=4773 | J=1752 | K=1380 | L=544 | M=3676 | Q=1740 | R=1367 | S=541 | T=3648
+r62: A=Domestic Civilian | B=ANNE ARUNDEL | C=Statewide | F=38441 | G=13997 | H=15219 | I=67657 | J=32419 | K=10487 | L=11351 | M=54257 | Q=32341 | R=10460 | S=11312 | T=54113
+r63: A=Domestic Civilian | B=BALTIMORE CITY | C=Statewide | F=45569 | G=2505 | H=6186 | I=54260 | J=33798 | K=1446 | L=3597 | M=38841 | Q=33624 | R=1444 | S=3561 | T=38629
+r64: A=Domestic Civilian | B=BALTIMORE COUNTY | C=Statewide | F=61683 | G=16718 | H=15657 | I=94058 | J=49714 | K=11922 | L=10889 | M=72525 | Q=49530 | R=11868 | S=10828 | T=72226
+r65: A=Domestic Civilian | B=CALVERT | C=Statewide | F=5238 | G=2822 | H=2145 | I=10205 | J=4463 | K=2154 | L=1609 | M=8226 | Q=4454 | R=2146 | S=1602 | T=8202
+r66: A=Domestic Civilian | B=CAROLINE | C=Statewide | F=823 | G=616 | H=336 | I=1775 | J=659 | K=491 | L=242 | M=1392 | Q=658 | R=489 | S=239 | T=1386
+r67: A=Domestic Civilian | B=CARROLL | C=Statewide | F=8109 | G=5808 | H=3497 | I=17414 | J=6742 | K=4457 | L=2589 | M=13788 | Q=6713 | R=4439 | S=2571 | T=13723
+r68: A=Domestic Civilian | B=CECIL | C=Statewide | F=3297 | G=2868 | H=1560 | I=7725 | J=2607 | K=2096 | L=1088 | M=5791 | Q=2601 | R=2092 | S=1082 | T=5775
+r69: A=Domestic Civilian | B=CHARLES | C=Statewide | F=11121 | G=2051 | H=2497 | I=15669 | J=8722 | K=1436 | L=1654 | M=11812 | Q=8689 | R=1431 | S=1649 | T=11769
+r70: A=Domestic Civilian | B=DORCHESTER | C=Statewide | F=1435 | G=719 | H=366 | I=2520 | J=1232 | K=601 | L=255 | M=2088 | Q=1227 | R=600 | S=255 | T=2082
+r71: A=Domestic Civilian | B=FREDERICK | C=Statewide | F=18241 | G=6287 | H=6799 | I=31327 | J=15274 | K=4599 | L=4876 | M=24749 | Q=15208 | R=4583 | S=4843 | T=24634
+r72: A=Domestic Civilian | B=GARRETT | C=Statewide | F=763 | G=946 | H=299 | I=2008 | J=642 | K=722 | L=220 | M=1584 | Q=641 | R=721 | S=220 | T=1582
+r73: A=Domestic Civilian | B=HARFORD | C=Statewide | F=11326 | G=6677 | H=4707 | I=22710 | J=9399 | K=5071 | L=3424 | M=17894 | Q=9347 | R=5046 | S=3400 | T=17793
+r74: A=Domestic Civilian | B=HOWARD | C=Statewide | F=26247 | G=5451 | H=9023 | I=40721 | J=21465 | K=3930 | L=6469 | M=31864 | Q=21389 | R=3908 | S=6421 | T=31718
+r75: A=Domestic Civilian | B=KENT | C=Statewide | F=1173 | G=479 | H=321 | I=1973 | J=1010 | K=373 | L=251 | M=1634 | Q=1006 | R=371 | S=250 | T=1627
+r76: A=Domestic Civilian | B=MONTGOMERY | C=Statewide | F=96038 | G=13112 | H=26951 | I=136101 | J=79603 | K=9031 | L=19264 | M=107898 | Q=79299 | R=8992 | S=19165 | T=107456
+r77: A=Domestic Civilian | B=PRINCE GEORGE'S | C=Statewide | F=72700 | G=4141 | H=10907 | I=87748 | J=59026 | K=2689 | L=7283 | M=68998 | Q=58691 | R=2668 | S=7232 | T=68591
+r78: A=Domestic Civilian | B=QUEEN ANNE'S | C=Statewide | F=2211 | G=1489 | H=930 | I=4630 | J=1830 | K=1148 | L=694 | M=3672 | Q=1826 | R=1139 | S=692 | T=3657
+r79: A=Domestic Civilian | B=SAINT MARY'S | C=Statewide | F=4538 | G=2520 | H=1801 | I=8859 | J=3801 | K=1935 | L=1297 | M=7033 | Q=3784 | R=1927 | S=1290 | T=7001
+r80: A=Domestic Civilian | B=SOMERSET | C=Statewide | F=674 | G=459 | H=217 | I=1350 | J=546 | K=363 | L=159 | M=1068 | Q=545 | R=363 | S=158 | T=1066
+r81: A=Domestic Civilian | B=TALBOT | C=Statewide | F=2397 | G=1186 | H=893 | I=4476 | J=2093 | K=973 | L=720 | M=3786 | Q=2086 | R=970 | S=716 | T=3772
+r82: A=Domestic Civilian | B=WASHINGTON | C=Statewide | F=6088 | G=3621 | H=2436 | I=12145 | J=5044 | K=2705 | L=1732 | M=9481 | Q=5010 | R=2687 | S=1724 | T=9421
+r83: A=Domestic Civilian | B=WICOMICO | C=Statewide | F=4031 | G=1954 | H=1283 | I=7268 | J=3289 | K=1530 | L=916 | M=5735 | Q=3281 | R=1524 | S=914 | T=5719
+r84: A=Domestic Civilian | B=WORCESTER | C=Statewide | F=2746 | G=1975 | H=1041 | I=5762 | J=2277 | K=1514 | L=770 | M=4561 | Q=2259 | R=1510 | S=766 | T=4535
+r85: B=Total | F=427042 | G=100238 | H=115854 | I=643134 | J=347407 | K=73053 | L=81893 | M=502353 | Q=345949 | R=72745 | S=81431 | T=500125
+r86: (blank)
+r87: A=CATEGORY | B=COUNTY NAME | C=DISTRICT | F=DEM SENT | G=REP_SENT | H=OTH_SENT | I=TOTAL SENT | J=DEM RECEIVED | K=REP RECEIVED | L=OTH RECEIVED | M=TOTAL RECEIVED | Q=DEM ACCEPTED | R=REP ACCEPTED | S=OTH ACCEPTED | T=TOTAL ACCEPTED
+r88: A=Military Overseas | B=ALLEGANY | C=Statewide | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | Q=0 | R=0 | S=0 | T=0
+r89: A=Military Overseas | B=ANNE ARUNDEL | C=Statewide | F=82 | G=33 | H=45 | I=160 | J=49 | K=18 | L=28 | M=95 | Q=49 | R=18 | S=27 | T=94
+r90: A=Military Overseas | B=BALTIMORE CITY | C=Statewide | F=23 | G=4 | H=16 | I=43 | J=17 | K=2 | L=9 | M=28 | Q=16 | R=2 | S=9 | T=27
+r91: A=Military Overseas | B=BALTIMORE COUNTY | C=Statewide | F=30 | G=10 | H=26 | I=66 | J=17 | K=7 | L=12 | M=36 | Q=17 | R=7 | S=12 | T=36
+r92: A=Military Overseas | B=CALVERT | C=Statewide | F=10 | G=7 | H=7 | I=24 | J=8 | K=3 | L=4 | M=15 | Q=8 | R=3 | S=4 | T=15
+r93: A=Military Overseas | B=CAROLINE | C=Statewide | F=2 | G=0 | H=1 | I=3 | J=2 | K=0 | L=1 | M=3 | Q=1 | R=0 | S=1 | T=2
+r94: A=Military Overseas | B=CARROLL | C=Statewide | F=13 | G=7 | H=8 | I=28 | J=6 | K=2 | L=3 | M=11 | Q=6 | R=1 | S=3 | T=10
+r95: A=Military Overseas | B=CECIL | C=Statewide | F=6 | G=4 | H=2 | I=12 | J=3 | K=2 | L=1 | M=6 | Q=3 | R=2 | S=1 | T=6
+r96: A=Military Overseas | B=CHARLES | C=Statewide | F=33 | G=10 | H=19 | I=62 | J=17 | K=4 | L=8 | M=29 | Q=17 | R=4 | S=8 | T=29
+r97: A=Military Overseas | B=DORCHESTER | C=Statewide | F=2 | G=0 | H=0 | I=2 | J=1 | K=0 | L=0 | M=1 | Q=1 | R=0 | S=0 | T=1
+r98: A=Military Overseas | B=FREDERICK | C=Statewide | F=22 | G=13 | H=11 | I=46 | J=8 | K=9 | L=3 | M=20 | Q=8 | R=8 | S=3 | T=19
+r99: A=Military Overseas | B=GARRETT | C=Statewide | F=0 | G=1 | H=1 | I=2 | J=0 | K=0 | L=0 | M=0 | Q=0 | R=0 | S=0 | T=0
+r100: A=Military Overseas | B=HARFORD | C=Statewide | F=23 | G=12 | H=19 | I=54 | J=14 | K=5 | L=9 | M=28 | Q=14 | R=5 | S=9 | T=28
+r101: A=Military Overseas | B=HOWARD | C=Statewide | F=31 | G=9 | H=16 | I=56 | J=19 | K=3 | L=7 | M=29 | Q=19 | R=3 | S=7 | T=29
+r102: A=Military Overseas | B=KENT | C=Statewide | F=2 | G=1 | H=3 | I=6 | J=0 | K=0 | L=3 | M=3 | Q=0 | R=0 | S=3 | T=3
+r103: A=Military Overseas | B=MONTGOMERY | C=Statewide | F=97 | G=14 | H=48 | I=159 | J=66 | K=6 | L=25 | M=97 | Q=65 | R=6 | S=25 | T=96
+r104: A=Military Overseas | B=PRINCE GEORGE'S | C=Statewide | F=114 | G=10 | H=39 | I=163 | J=74 | K=4 | L=19 | M=97 | Q=73 | R=4 | S=19 | T=96
+r105: A=Military Overseas | B=QUEEN ANNE'S | C=Statewide | F=5 | G=7 | H=0 | I=12 | J=4 | K=3 | L=0 | M=7 | Q=4 | R=3 | S=0 | T=7
+r106: A=Military Overseas | B=SAINT MARY'S | C=Statewide | F=19 | G=9 | H=6 | I=34 | J=15 | K=6 | L=4 | M=25 | Q=13 | R=6 | S=3 | T=22
+r107: A=Military Overseas | B=SOMERSET | C=Statewide | F=3 | G=0 | H=0 | I=3 | J=3 | K=0 | L=0 | M=3 | Q=3 | R=0 | S=0 | T=3
+r108: A=Military Overseas | B=TALBOT | C=Statewide | F=1 | G=1 | H=0 | I=2 | J=1 | K=0 | L=0 | M=1 | Q=1 | R=0 | S=0 | T=1
+r109: A=Military Overseas | B=WASHINGTON | C=Statewide | F=7 | G=10 | H=6 | I=23 | J=7 | K=4 | L=2 | M=13 | Q=7 | R=3 | S=2 | T=12
+r110: A=Military Overseas | B=WICOMICO | C=Statewide | F=4 | G=1 | H=4 | I=9 | J=2 | K=1 | L=2 | M=5 | Q=2 | R=1 | S=2 | T=5
+r111: A=Military Overseas | B=WORCESTER | C=Statewide | F=4 | G=0 | H=2 | I=6 | J=3 | K=0 | L=2 | M=5 | Q=3 | R=0 | S=2 | T=5
+r112: B=Total | F=533 | G=163 | H=279 | I=975 | J=336 | K=79 | L=142 | M=557 | Q=330 | R=76 | S=140 | T=546
+r113: (blank)
+r114: A=CATEGORY | B=COUNTY NAME | C=DISTRICT | F=DEM SENT | G=REP_SENT | H=OTH_SENT | I=TOTAL SENT | J=DEM RECEIVED | K=REP RECEIVED | L=OTH RECEIVED | M=TOTAL RECEIVED | Q=DEM ACCEPTED | R=REP ACCEPTED | S=OTH ACCEPTED | T=TOTAL ACCEPTED
+r115: A=Military US | B=ALLEGANY | C=Statewide | F=4 | G=1 | H=4 | I=9 | J=3 | K=0 | L=4 | M=7 | Q=3 | R=0 | S=4 | T=7
+r116: A=Military US | B=ANNE ARUNDEL | C=Statewide | F=194 | G=64 | H=126 | I=384 | J=126 | K=31 | L=71 | M=228 | Q=126 | R=31 | S=70 | T=227
+r117: A=Military US | B=BALTIMORE CITY | C=Statewide | F=25 | G=6 | H=16 | I=47 | J=9 | K=1 | L=5 | M=15 | Q=9 | R=1 | S=5 | T=15
+r118: A=Military US | B=BALTIMORE COUNTY | C=Statewide | F=40 | G=16 | H=16 | I=72 | J=24 | K=5 | L=4 | M=33 | Q=23 | R=4 | S=4 | T=31
+r119: A=Military US | B=CALVERT | C=Statewide | F=20 | G=15 | H=19 | I=54 | J=12 | K=8 | L=8 | M=28 | Q=12 | R=8 | S=8 | T=28
+r120: A=Military US | B=CAROLINE | C=Statewide | F=1 | G=2 | H=1 | I=4 | J=0 | K=1 | L=0 | M=1 | Q=0 | R=1 | S=0 | T=1
+r121: A=Military US | B=CARROLL | C=Statewide | F=7 | G=9 | H=9 | I=25 | J=3 | K=3 | L=8 | M=14 | Q=3 | R=3 | S=8 | T=14
+r122: A=Military US | B=CECIL | C=Statewide | F=4 | G=4 | H=4 | I=12 | J=3 | K=3 | L=2 | M=8 | Q=3 | R=3 | S=2 | T=8
+r123: A=Military US | B=CHARLES | C=Statewide | F=53 | G=15 | H=29 | I=97 | J=25 | K=4 | L=16 | M=45 | Q=25 | R=4 | S=15 | T=44
+r124: A=Military US | B=DORCHESTER | C=Statewide | F=0 | G=0 | H=2 | I=2 | J=0 | K=0 | L=0 | M=0 | Q=0 | R=0 | S=0 | T=0
+r125: A=Military US | B=FREDERICK | C=Statewide | F=35 | G=18 | H=20 | I=73 | J=22 | K=9 | L=9 | M=40 | Q=22 | R=9 | S=9 | T=40
+r126: A=Military US | B=GARRETT | C=Statewide | F=1 | G=2 | H=3 | I=6 | J=1 | K=1 | L=0 | M=2 | Q=1 | R=1 | S=0 | T=2
+r127: A=Military US | B=HARFORD | C=Statewide | F=22 | G=22 | H=17 | I=61 | J=14 | K=13 | L=10 | M=37 | Q=14 | R=13 | S=10 | T=37
+r128: A=Military US | B=HOWARD | C=Statewide | F=55 | G=18 | H=27 | I=100 | J=32 | K=10 | L=17 | M=59 | Q=32 | R=10 | S=17 | T=59
+r129: A=Military US | B=KENT | C=Statewide | F=1 | G=0 | H=1 | I=2 | J=0 | K=0 | L=0 | M=0 | Q=0 | R=0 | S=0 | T=0
+r130: A=Military US | B=MONTGOMERY | C=Statewide | F=137 | G=37 | H=89 | I=263 | J=87 | K=14 | L=40 | M=141 | Q=87 | R=14 | S=40 | T=141
+r131: A=Military US | B=PRINCE GEORGE'S | C=Statewide | F=141 | G=19 | H=76 | I=236 | J=82 | K=7 | L=39 | M=128 | Q=81 | R=7 | S=38 | T=126
+r132: A=Military US | B=QUEEN ANNE'S | C=Statewide | F=3 | G=9 | H=5 | I=17 | J=3 | K=3 | L=2 | M=8 | Q=3 | R=2 | S=2 | T=7
+r133: A=Military US | B=SAINT MARY'S | C=Statewide | F=21 | G=13 | H=14 | I=48 | J=12 | K=6 | L=10 | M=28 | Q=12 | R=5 | S=10 | T=27
+r134: A=Military US | B=SOMERSET | C=Statewide | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | Q=0 | R=0 | S=0 | T=0
+r135: A=Military US | B=TALBOT | C=Statewide | F=2 | G=0 | H=3 | I=5 | J=2 | K=0 | L=2 | M=4 | Q=2 | R=0 | S=2 | T=4
+r136: A=Military US | B=WASHINGTON | C=Statewide | F=10 | G=3 | H=8 | I=21 | J=6 | K=1 | L=4 | M=11 | Q=6 | R=1 | S=4 | T=11
+r137: A=Military US | B=WICOMICO | C=Statewide | F=6 | G=3 | H=1 | I=10 | J=4 | K=2 | L=0 | M=6 | Q=4 | R=2 | S=0 | T=6
+r138: A=Military US | B=WORCESTER | C=Statewide | F=2 | G=6 | H=2 | I=10 | J=1 | K=1 | L=0 | M=2 | Q=1 | R=1 | S=0 | T=2
+r139: B=Total | F=784 | G=282 | H=492 | I=1558 | J=471 | K=123 | L=251 | M=845 | Q=469 | R=120 | S=248 | T=837
+
+### Sheet "Sheet2": 375 rows x 15 columns (Excel rows 1..375, columns A..O)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: A=CATEGORY | B=COUNTY NAME | C=DISTRICT | D=DEM SENT | E=REP SENT | F=OTH SENT | G=TOTAL SENT | H=DEM RECEIVED | I=REP RECEIVED | J=OTH RECEIVED | K=TOTAL RECEIVED | L=DEM ACCEPTED | M=REP ACCEPTED | N=OTH ACCEPTED | O=TOTAL ACCEPTED
+r3: A=Civilian Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 001 | D=65 | E=12 | F=25 | G=102 | H=44 | I=5 | J=12 | K=61 | L=42 | M=5 | N=12 | O=59
+r4: A=Civilian Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 002 | D=33 | E=6 | F=21 | G=60 | H=13 | I=4 | J=14 | K=31 | L=13 | M=4 | N=13 | O=30
+r5: A=Civilian Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 003 | D=54 | E=10 | F=14 | G=78 | H=27 | I=4 | J=7 | K=38 | L=26 | M=4 | N=7 | O=37
+r6: A=Civilian Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 004 | D=77 | E=14 | F=40 | G=131 | H=37 | I=4 | J=23 | K=64 | L=36 | M=4 | N=23 | O=63
+r7: A=Civilian Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 005 | D=123 | E=19 | F=43 | G=185 | H=68 | I=7 | J=28 | K=103 | L=68 | M=7 | N=28 | O=103
+r8: A=Civilian Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 006 | D=196 | E=16 | F=79 | G=291 | H=134 | I=3 | J=47 | K=184 | L=132 | M=3 | N=46 | O=181
+r9: A=Civilian Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 007 | D=85 | E=11 | F=34 | G=130 | H=55 | I=5 | J=13 | K=73 | L=55 | M=5 | N=13 | O=73
+r10: B=ANNE ARUNDEL Total | D=633 | E=88 | F=256 | G=977 | H=378 | I=32 | J=144 | K=554 | L=372 | M=32 | N=142 | O=546
+r11: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 001 | D=71 | E=8 | F=21 | G=100 | H=40 | I=1 | J=9 | K=50 | L=39 | M=1 | N=6 | O=46
+r12: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 002 | D=10 | E=0 | F=5 | G=15 | H=5 | I=0 | J=0 | K=5 | L=5 | M=0 | N=0 | O=5
+r13: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 003 | D=49 | E=3 | F=5 | G=57 | H=31 | I=0 | J=1 | K=32 | L=28 | M=0 | N=1 | O=29
+r14: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 004 | D=58 | E=2 | F=6 | G=66 | H=35 | I=0 | J=4 | K=39 | L=33 | M=0 | N=3 | O=36
+r15: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 005 | D=143 | E=89 | F=70 | G=302 | H=51 | I=8 | J=11 | K=70 | L=50 | M=7 | N=10 | O=67
+r16: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 006 | D=41 | E=3 | F=11 | G=55 | H=22 | I=0 | J=3 | K=25 | L=21 | M=0 | N=3 | O=24
+r17: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 007 | D=42 | E=1 | F=5 | G=48 | H=30 | I=1 | J=3 | K=34 | L=28 | M=1 | N=3 | O=32
+r18: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 008 | D=21 | E=0 | F=5 | G=26 | H=7 | I=0 | J=1 | K=8 | L=6 | M=0 | N=1 | O=7
+r19: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 009 | D=10 | E=0 | F=3 | G=13 | H=6 | I=0 | J=2 | K=8 | L=6 | M=0 | N=2 | O=8
+r20: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 010 | D=23 | E=1 | F=5 | G=29 | H=15 | I=0 | J=0 | K=15 | L=15 | M=0 | N=0 | O=15
+r21: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 011 | D=108 | E=6 | F=26 | G=140 | H=65 | I=1 | J=14 | K=80 | L=63 | M=1 | N=13 | O=77
+r22: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 012 | D=55 | E=1 | F=24 | G=80 | H=33 | I=1 | J=12 | K=46 | L=32 | M=1 | N=12 | O=45
+r23: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 013 | D=34 | E=2 | F=10 | G=46 | H=20 | I=1 | J=4 | K=25 | L=19 | M=1 | N=4 | O=24
+r24: A=Civilian Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 014 | D=148 | E=9 | F=44 | G=201 | H=85 | I=4 | J=12 | K=101 | L=78 | M=4 | N=11 | O=93
+r25: B=BALTIMORE CITY Total | D=813 | E=125 | F=240 | G=1178 | H=445 | I=17 | J=76 | K=538 | L=423 | M=16 | N=69 | O=508
+r26: A=Civilian Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 001 | D=87 | E=8 | F=17 | G=112 | H=48 | I=2 | J=10 | K=60 | L=48 | M=2 | N=10 | O=60
+r27: A=Civilian Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 002 | D=58 | E=5 | F=14 | G=77 | H=30 | I=4 | J=6 | K=40 | L=30 | M=4 | N=6 | O=40
+r28: A=Civilian Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 003 | D=58 | E=2 | F=15 | G=75 | H=29 | I=1 | J=5 | K=35 | L=29 | M=1 | N=5 | O=35
+r29: A=Civilian Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 004 | D=136 | E=29 | F=57 | G=222 | H=49 | I=5 | J=26 | K=80 | L=48 | M=5 | N=26 | O=79
+r30: A=Civilian Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 005 | D=139 | E=10 | F=25 | G=174 | H=76 | I=6 | J=14 | K=96 | L=76 | M=6 | N=14 | O=96
+r31: A=Civilian Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 006 | D=106 | E=14 | F=45 | G=165 | H=62 | I=7 | J=20 | K=89 | L=61 | M=7 | N=20 | O=88
+r32: A=Civilian Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 007 | D=70 | E=12 | F=20 | G=102 | H=47 | I=7 | J=8 | K=62 | L=46 | M=7 | N=8 | O=61
+r33: A=Civilian Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 008 | D=18 | E=2 | F=10 | G=30 | H=10 | I=0 | J=4 | K=14 | L=10 | M=0 | N=4 | O=14
+r34: A=Civilian Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 009 | D=23 | E=4 | F=8 | G=35 | H=12 | I=0 | J=1 | K=13 | L=12 | M=0 | N=1 | O=13
+r35: B=BALTIMORE COUNTY Total | D=695 | E=86 | F=211 | G=992 | H=363 | I=32 | J=94 | K=489 | L=360 | M=32 | N=94 | O=486
+r36: A=Civilian Overseas | B=CECIL | C=Councilmanic District Code 001 | D=5 | E=3 | F=3 | G=11 | H=2 | I=0 | J=3 | K=5 | L=2 | M=0 | N=3 | O=5
+r37: A=Civilian Overseas | B=CECIL | C=Councilmanic District Code 002 | D=7 | E=1 | F=3 | G=11 | H=3 | I=1 | J=1 | K=5 | L=3 | M=1 | N=1 | O=5
+r38: A=Civilian Overseas | B=CECIL | C=Councilmanic District Code 003 | D=13 | E=4 | F=2 | G=19 | H=7 | I=0 | J=1 | K=8 | L=7 | M=0 | N=1 | O=8
+r39: A=Civilian Overseas | B=CECIL | C=Councilmanic District Code 004 | D=8 | E=3 | F=3 | G=14 | H=5 | I=1 | J=2 | K=8 | L=5 | M=1 | N=2 | O=8
+r40: A=Civilian Overseas | B=CECIL | C=Councilmanic District Code 005 | D=8 | E=1 | F=2 | G=11 | H=3 | I=0 | J=2 | K=5 | L=3 | M=0 | N=2 | O=5
+r41: B=CECIL Total | D=41 | E=12 | F=13 | G=66 | H=20 | I=2 | J=9 | K=31 | L=20 | M=2 | N=9 | O=31
+r42: A=Civilian Overseas | B=DORCHESTER | C=Councilmanic District Code 001 | D=4 | E=2 | F=0 | G=6 | H=4 | I=0 | J=0 | K=4 | L=4 | M=0 | N=0 | O=4
+r43: A=Civilian Overseas | B=DORCHESTER | C=Councilmanic District Code 002 | D=3 | E=0 | F=0 | G=3 | H=3 | I=0 | J=0 | K=3 | L=3 | M=0 | N=0 | O=3
+r44: A=Civilian Overseas | B=DORCHESTER | C=Councilmanic District Code 003 | D=5 | E=0 | F=1 | G=6 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r45: A=Civilian Overseas | B=DORCHESTER | C=Councilmanic District Code 004 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r46: A=Civilian Overseas | B=DORCHESTER | C=Councilmanic District Code 005 | D=1 | E=0 | F=0 | G=1 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r47: B=DORCHESTER Total | D=13 | E=2 | F=1 | G=16 | H=8 | I=0 | J=0 | K=8 | L=8 | M=0 | N=0 | O=8
+r48: A=Civilian Overseas | B=FREDERICK | C=Councilmanic District Code 001 | D=56 | E=7 | F=28 | G=91 | H=31 | I=4 | J=15 | K=50 | L=31 | M=4 | N=14 | O=49
+r49: A=Civilian Overseas | B=FREDERICK | C=Councilmanic District Code 002 | D=56 | E=9 | F=16 | G=81 | H=23 | I=5 | J=10 | K=38 | L=22 | M=5 | N=10 | O=37
+r50: A=Civilian Overseas | B=FREDERICK | C=Councilmanic District Code 003 | D=72 | E=7 | F=19 | G=98 | H=45 | I=2 | J=9 | K=56 | L=43 | M=2 | N=8 | O=53
+r51: A=Civilian Overseas | B=FREDERICK | C=Councilmanic District Code 004 | D=68 | E=8 | F=20 | G=96 | H=39 | I=5 | J=11 | K=55 | L=38 | M=5 | N=11 | O=54
+r52: A=Civilian Overseas | B=FREDERICK | C=Councilmanic District Code 005 | D=43 | E=8 | F=10 | G=61 | H=28 | I=4 | J=4 | K=36 | L=28 | M=4 | N=4 | O=36
+r53: B=FREDERICK Total | D=295 | E=39 | F=93 | G=427 | H=166 | I=20 | J=49 | K=235 | L=162 | M=20 | N=47 | O=229
+r54: A=Civilian Overseas | B=HARFORD | C=Councilmanic District Code A | D=11 | E=2 | F=4 | G=17 | H=7 | I=1 | J=2 | K=10 | L=7 | M=1 | N=2 | O=10
+r55: A=Civilian Overseas | B=HARFORD | C=Councilmanic District Code B | D=24 | E=3 | F=13 | G=40 | H=17 | I=3 | J=9 | K=29 | L=17 | M=3 | N=8 | O=28
+r56: A=Civilian Overseas | B=HARFORD | C=Councilmanic District Code C | D=19 | E=4 | F=9 | G=32 | H=8 | I=3 | J=6 | K=17 | L=8 | M=3 | N=6 | O=17
+r57: A=Civilian Overseas | B=HARFORD | C=Councilmanic District Code D | D=21 | E=3 | F=11 | G=35 | H=16 | I=2 | J=4 | K=22 | L=16 | M=2 | N=4 | O=22
+r58: A=Civilian Overseas | B=HARFORD | C=Councilmanic District Code E | D=35 | E=7 | F=12 | G=54 | H=25 | I=3 | J=4 | K=32 | L=25 | M=3 | N=4 | O=32
+r59: A=Civilian Overseas | B=HARFORD | C=Councilmanic District Code F | D=35 | E=3 | F=14 | G=52 | H=16 | I=0 | J=8 | K=24 | L=16 | M=0 | N=8 | O=24
+r60: B=HARFORD Total | D=145 | E=22 | F=63 | G=230 | H=89 | I=12 | J=33 | K=134 | L=89 | M=12 | N=32 | O=133
+r61: A=Civilian Overseas | B=HOWARD | C=Councilmanic District Code 001 | D=93 | E=4 | F=25 | G=122 | H=46 | I=2 | J=9 | K=57 | L=46 | M=2 | N=9 | O=57
+r62: A=Civilian Overseas | B=HOWARD | C=Councilmanic District Code 002 | D=93 | E=12 | F=44 | G=149 | H=54 | I=8 | J=21 | K=83 | L=54 | M=8 | N=21 | O=83
+r63: A=Civilian Overseas | B=HOWARD | C=Councilmanic District Code 003 | D=85 | E=14 | F=35 | G=134 | H=41 | I=6 | J=15 | K=62 | L=40 | M=6 | N=15 | O=61
+r64: A=Civilian Overseas | B=HOWARD | C=Councilmanic District Code 004 | D=150 | E=6 | F=37 | G=193 | H=91 | I=4 | J=14 | K=109 | L=90 | M=4 | N=14 | O=108
+r65: A=Civilian Overseas | B=HOWARD | C=Councilmanic District Code 005 | D=96 | E=4 | F=39 | G=139 | H=61 | I=3 | J=19 | K=83 | L=61 | M=3 | N=19 | O=83
+r66: B=HOWARD Total | D=517 | E=40 | F=180 | G=737 | H=293 | I=23 | J=78 | K=394 | L=291 | M=23 | N=78 | O=392
+r67: A=Civilian Overseas | B=MONTGOMERY | C=Councilmanic District Code 001 | D=1239 | E=84 | F=381 | G=1704 | H=675 | I=24 | J=161 | K=860 | L=650 | M=24 | N=152 | O=826
+r68: A=Civilian Overseas | B=MONTGOMERY | C=Councilmanic District Code 002 | D=266 | E=22 | F=98 | G=386 | H=149 | I=9 | J=37 | K=195 | L=146 | M=9 | N=36 | O=191
+r69: A=Civilian Overseas | B=MONTGOMERY | C=Councilmanic District Code 003 | D=427 | E=35 | F=162 | G=624 | H=225 | I=11 | J=77 | K=313 | L=216 | M=9 | N=72 | O=297
+r70: A=Civilian Overseas | B=MONTGOMERY | C=Councilmanic District Code 004 | D=835 | E=46 | F=204 | G=1085 | H=493 | I=15 | J=89 | K=597 | L=476 | M=15 | N=88 | O=579
+r71: A=Civilian Overseas | B=MONTGOMERY | C=Councilmanic District Code 005 | D=282 | E=46 | F=96 | G=424 | H=147 | I=9 | J=32 | K=188 | L=141 | M=9 | N=31 | O=181
+r72: A=Civilian Overseas | B=MONTGOMERY | C=Councilmanic District Code 006 | D=492 | E=80 | F=146 | G=718 | H=252 | I=18 | J=63 | K=333 | L=244 | M=16 | N=61 | O=321
+r73: A=Civilian Overseas | B=MONTGOMERY | C=Councilmanic District Code 007 | D=278 | E=19 | F=95 | G=392 | H=137 | I=6 | J=40 | K=183 | L=132 | M=6 | N=39 | O=177
+r74: B=MONTGOMERY Total | D=3819 | E=332 | F=1182 | G=5333 | H=2078 | I=92 | J=499 | K=2669 | L=2005 | M=88 | N=479 | O=2572
+r75: A=Civilian Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 001 | D=84 | E=9 | F=30 | G=123 | H=49 | I=2 | J=15 | K=66 | L=49 | M=2 | N=14 | O=65
+r76: A=Civilian Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 002 | D=88 | E=3 | F=17 | G=108 | H=56 | I=2 | J=10 | K=68 | L=52 | M=2 | N=10 | O=64
+r77: A=Civilian Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 003 | D=93 | E=6 | F=26 | G=125 | H=50 | I=2 | J=13 | K=65 | L=47 | M=2 | N=12 | O=61
+r78: A=Civilian Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 004 | D=134 | E=12 | F=45 | G=191 | H=85 | I=4 | J=22 | K=111 | L=83 | M=4 | N=20 | O=107
+r79: A=Civilian Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 005 | D=47 | E=1 | F=15 | G=63 | H=20 | I=0 | J=9 | K=29 | L=20 | M=0 | N=9 | O=29
+r80: A=Civilian Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 006 | D=60 | E=2 | F=13 | G=75 | H=31 | I=2 | J=7 | K=40 | L=30 | M=2 | N=7 | O=39
+r81: A=Civilian Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 007 | D=19 | E=1 | F=11 | G=31 | H=7 | I=0 | J=3 | K=10 | L=7 | M=0 | N=3 | O=10
+r82: A=Civilian Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 008 | D=32 | E=5 | F=12 | G=49 | H=16 | I=3 | J=5 | K=24 | L=15 | M=3 | N=5 | O=23
+r83: A=Civilian Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 009 | D=64 | E=5 | F=26 | G=95 | H=39 | I=4 | J=9 | K=52 | L=38 | M=4 | N=9 | O=51
+r84: B=PRINCE GEORGE'S Total | D=621 | E=44 | F=195 | G=860 | H=353 | I=19 | J=93 | K=465 | L=341 | M=19 | N=89 | O=449
+r85: A=Civilian Overseas | B=TALBOT | C=Councilmanic District Code 000 | D=64 | E=3 | F=12 | G=79 | H=38 | I=1 | J=6 | K=45 | L=38 | M=1 | N=6 | O=45
+r86: B=TALBOT Total | D=64 | E=3 | F=12 | G=79 | H=38 | I=1 | J=6 | K=45 | L=38 | M=1 | N=6 | O=45
+r87: A=Civilian Overseas | B=WICOMICO | C=Councilmanic District Code 001 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r88: A=Civilian Overseas | B=WICOMICO | C=Councilmanic District Code 002 | D=6 | E=0 | F=2 | G=8 | H=3 | I=0 | J=0 | K=3 | L=3 | M=0 | N=0 | O=3
+r89: A=Civilian Overseas | B=WICOMICO | C=Councilmanic District Code 003 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r90: A=Civilian Overseas | B=WICOMICO | C=Councilmanic District Code 004 | D=7 | E=0 | F=2 | G=9 | H=6 | I=0 | J=0 | K=6 | L=6 | M=0 | N=0 | O=6
+r91: A=Civilian Overseas | B=WICOMICO | C=Councilmanic District Code 005 | D=3 | E=0 | F=4 | G=7 | H=2 | I=0 | J=3 | K=5 | L=2 | M=0 | N=3 | O=5
+r92: A=Civilian Overseas | B=WICOMICO | C=Councilmanic District Code 006 | D=5 | E=2 | F=0 | G=7 | H=4 | I=0 | J=0 | K=4 | L=4 | M=0 | N=0 | O=4
+r93: A=Civilian Overseas | B=WICOMICO | C=Councilmanic District Code 007 | D=16 | E=2 | F=0 | G=18 | H=8 | I=2 | J=0 | K=10 | L=8 | M=2 | N=0 | O=10
+r94: B=WICOMICO Total | D=37 | E=4 | F=8 | G=49 | H=23 | I=2 | J=3 | K=28 | L=23 | M=2 | N=3 | O=28
+r95: A=Civilian Overseas Total | D=7693 | E=797 | F=2454 | G=10944 | H=4254 | I=252 | J=1084 | K=5590 | L=4132 | M=247 | N=1048 | O=5427
+r96: A=Domestic Civilian | B=ANNE ARUNDEL | C=Councilmanic District Code 001 | D=4519 | E=1337 | F=1736 | G=7592 | H=3656 | I=971 | J=1254 | K=5881 | L=3643 | M=968 | N=1248 | O=5859
+r97: A=Domestic Civilian | B=ANNE ARUNDEL | C=Councilmanic District Code 002 | D=4194 | E=1438 | F=1619 | G=7251 | H=3449 | I=1035 | J=1133 | K=5617 | L=3443 | M=1030 | N=1129 | O=5602
+r98: A=Domestic Civilian | B=ANNE ARUNDEL | C=Councilmanic District Code 003 | D=4150 | E=2163 | F=1755 | G=8068 | H=3427 | I=1611 | J=1266 | K=6304 | L=3423 | M=1610 | N=1260 | O=6293
+r99: A=Domestic Civilian | B=ANNE ARUNDEL | C=Councilmanic District Code 004 | D=5513 | E=1197 | F=2196 | G=8906 | H=4606 | I=879 | J=1590 | K=7075 | L=4598 | M=878 | N=1585 | O=7061
+r100: A=Domestic Civilian | B=ANNE ARUNDEL | C=Councilmanic District Code 005 | D=6666 | E=2912 | F=2772 | G=12350 | H=5697 | I=2212 | J=2110 | K=10019 | L=5674 | M=2203 | N=2105 | O=9982
+r101: A=Domestic Civilian | B=ANNE ARUNDEL | C=Councilmanic District Code 006 | D=7790 | E=2556 | F=2692 | G=13038 | H=6742 | I=1977 | J=2106 | K=10825 | L=6725 | M=1974 | N=2100 | O=10799
+r102: A=Domestic Civilian | B=ANNE ARUNDEL | C=Councilmanic District Code 007 | D=5609 | E=2394 | F=2449 | G=10452 | H=4842 | I=1802 | J=1892 | K=8536 | L=4835 | M=1797 | N=1885 | O=8517
+r103: B=ANNE ARUNDEL Total | D=38441 | E=13997 | F=15219 | G=67657 | H=32419 | I=10487 | J=11351 | K=54257 | L=32341 | M=10460 | N=11312 | O=54113
+r104: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 001 | D=2866 | E=272 | F=587 | G=3725 | H=2082 | I=156 | J=339 | K=2577 | L=2071 | M=156 | N=337 | O=2564
+r105: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 002 | D=2765 | E=181 | F=330 | G=3276 | H=2019 | I=117 | J=162 | K=2298 | L=2004 | M=117 | N=161 | O=2282
+r106: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 003 | D=3726 | E=263 | F=497 | G=4486 | H=2864 | I=175 | J=337 | K=3376 | L=2851 | M=174 | N=332 | O=3357
+r107: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 004 | D=4336 | E=170 | F=535 | G=5041 | H=3376 | I=106 | J=346 | K=3828 | L=3363 | M=105 | N=342 | O=3810
+r108: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 005 | D=4707 | E=318 | F=418 | G=5443 | H=3513 | I=158 | J=228 | K=3899 | L=3490 | M=158 | N=226 | O=3874
+r109: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 006 | D=3465 | E=128 | F=363 | G=3956 | H=2553 | I=85 | J=208 | K=2846 | L=2541 | M=85 | N=202 | O=2828
+r110: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 007 | D=3102 | E=104 | F=394 | G=3600 | H=2270 | I=61 | J=239 | K=2570 | L=2261 | M=61 | N=238 | O=2560
+r111: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 008 | D=3235 | E=118 | F=384 | G=3737 | H=2434 | I=62 | J=228 | K=2724 | L=2424 | M=62 | N=226 | O=2712
+r112: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 009 | D=2053 | E=130 | F=254 | G=2437 | H=1389 | I=65 | J=116 | K=1570 | L=1385 | M=65 | N=115 | O=1565
+r113: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 010 | D=1513 | E=201 | F=329 | G=2043 | H=1018 | I=104 | J=160 | K=1282 | L=1011 | M=104 | N=159 | O=1274
+r114: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 011 | D=3893 | E=252 | F=727 | G=4872 | H=2904 | I=148 | J=423 | K=3475 | L=2882 | M=148 | N=421 | O=3451
+r115: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 012 | D=2648 | E=98 | F=464 | G=3210 | H=1869 | I=46 | J=273 | K=2188 | L=1858 | M=46 | N=266 | O=2170
+r116: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 013 | D=2508 | E=97 | F=314 | G=2919 | H=1741 | I=53 | J=156 | K=1950 | L=1730 | M=53 | N=155 | O=1938
+r117: A=Domestic Civilian | B=BALTIMORE CITY | C=Councilmanic District Code 014 | D=4752 | E=173 | F=590 | G=5515 | H=3766 | I=110 | J=382 | K=4258 | L=3753 | M=110 | N=381 | O=4244
+r118: B=BALTIMORE CITY Total | D=45569 | E=2505 | F=6186 | G=54260 | H=33798 | I=1446 | J=3597 | K=38841 | L=33624 | M=1444 | N=3561 | O=38629
+r119: A=Domestic Civilian | B=BALTIMORE COUNTY | C=Councilmanic District Code 001 | D=6086 | E=1563 | F=1660 | G=9309 | H=4985 | I=1060 | J=1190 | K=7235 | L=4967 | M=1055 | N=1184 | O=7206
+r120: A=Domestic Civilian | B=BALTIMORE COUNTY | C=Councilmanic District Code 002 | D=6649 | E=841 | F=1333 | G=8823 | H=5325 | I=578 | J=898 | K=6801 | L=5312 | M=573 | N=893 | O=6778
+r121: A=Domestic Civilian | B=BALTIMORE COUNTY | C=Councilmanic District Code 003 | D=7961 | E=992 | F=1465 | G=10418 | H=6576 | I=680 | J=999 | K=8255 | L=6551 | M=674 | N=993 | O=8218
+r122: A=Domestic Civilian | B=BALTIMORE COUNTY | C=Councilmanic District Code 004 | D=10910 | E=1596 | F=1754 | G=14260 | H=8832 | I=1091 | J=1195 | K=11118 | L=8807 | M=1087 | N=1189 | O=11083
+r123: A=Domestic Civilian | B=BALTIMORE COUNTY | C=Councilmanic District Code 005 | D=8501 | E=3875 | F=2924 | G=15300 | H=7011 | I=2883 | J=2166 | K=12060 | L=6986 | M=2873 | N=2155 | O=12014
+r124: A=Domestic Civilian | B=BALTIMORE COUNTY | C=Councilmanic District Code 006 | D=7635 | E=1569 | F=1870 | G=11074 | H=6093 | I=1088 | J=1294 | K=8475 | L=6052 | M=1081 | N=1287 | O=8420
+r125: A=Domestic Civilian | B=BALTIMORE COUNTY | C=Councilmanic District Code 007 | D=6797 | E=3250 | F=2245 | G=12292 | H=5523 | I=2451 | J=1620 | K=9594 | L=5507 | M=2445 | N=1612 | O=9564
+r126: A=Domestic Civilian | B=BALTIMORE COUNTY | C=Councilmanic District Code 008 | D=3855 | E=1682 | F=1309 | G=6846 | H=2855 | I=1206 | J=857 | K=4918 | L=2844 | M=1201 | N=849 | O=4894
+r127: A=Domestic Civilian | B=BALTIMORE COUNTY | C=Councilmanic District Code 009 | D=3289 | E=1350 | F=1097 | G=5736 | H=2514 | I=885 | J=670 | K=4069 | L=2504 | M=879 | N=666 | O=4049
+r128: B=BALTIMORE COUNTY Total | D=61683 | E=16718 | F=15657 | G=94058 | H=49714 | I=11922 | J=10889 | K=72525 | L=49530 | M=11868 | N=10828 | O=72226
+r129: A=Domestic Civilian | B=CECIL | C=Councilmanic District Code 001 | D=667 | E=537 | F=268 | G=1472 | H=532 | I=401 | J=175 | K=1108 | L=532 | M=399 | N=173 | O=1104
+r130: A=Domestic Civilian | B=CECIL | C=Councilmanic District Code 002 | D=615 | E=347 | F=235 | G=1197 | H=472 | I=224 | J=160 | K=856 | L=471 | M=224 | N=159 | O=854
+r131: A=Domestic Civilian | B=CECIL | C=Councilmanic District Code 003 | D=637 | E=713 | F=339 | G=1689 | H=524 | I=543 | J=259 | K=1326 | L=520 | M=542 | N=259 | O=1321
+r132: A=Domestic Civilian | B=CECIL | C=Councilmanic District Code 004 | D=709 | E=584 | F=329 | G=1622 | H=571 | I=424 | J=228 | K=1223 | L=570 | M=424 | N=226 | O=1220
+r133: A=Domestic Civilian | B=CECIL | C=Councilmanic District Code 005 | D=669 | E=687 | F=389 | G=1745 | H=508 | I=504 | J=266 | K=1278 | L=508 | M=503 | N=265 | O=1276
+r134: B=CECIL Total | D=3297 | E=2868 | F=1560 | G=7725 | H=2607 | I=2096 | J=1088 | K=5791 | L=2601 | M=2092 | N=1082 | O=5775
+r135: A=Domestic Civilian | B=DORCHESTER | C=Councilmanic District Code 001 | D=266 | E=197 | F=90 | G=553 | H=244 | I=166 | J=60 | K=470 | L=244 | M=166 | N=60 | O=470
+r136: A=Domestic Civilian | B=DORCHESTER | C=Councilmanic District Code 002 | D=291 | E=45 | F=43 | G=379 | H=233 | I=32 | J=35 | K=300 | L=232 | M=31 | N=35 | O=298
+r137: A=Domestic Civilian | B=DORCHESTER | C=Councilmanic District Code 003 | D=444 | E=171 | F=113 | G=728 | H=397 | I=145 | J=79 | K=621 | L=393 | M=145 | N=79 | O=617
+r138: A=Domestic Civilian | B=DORCHESTER | C=Councilmanic District Code 004 | D=211 | E=150 | F=53 | G=414 | H=164 | I=127 | J=34 | K=325 | L=164 | M=127 | N=34 | O=325
+r139: A=Domestic Civilian | B=DORCHESTER | C=Councilmanic District Code 005 | D=223 | E=156 | F=67 | G=446 | H=194 | I=131 | J=47 | K=372 | L=194 | M=131 | N=47 | O=372
+r140: B=DORCHESTER Total | D=1435 | E=719 | F=366 | G=2520 | H=1232 | I=601 | J=255 | K=2088 | L=1227 | M=600 | N=255 | O=2082
+r141: A=Domestic Civilian | B=FREDERICK | C=Councilmanic District Code 001 | D=3870 | E=1435 | F=1582 | G=6887 | H=3232 | I=1059 | J=1147 | K=5438 | L=3209 | M=1057 | N=1143 | O=5409
+r142: A=Domestic Civilian | B=FREDERICK | C=Councilmanic District Code 002 | D=3389 | E=1464 | F=1524 | G=6377 | H=2836 | I=1091 | J=1104 | K=5031 | L=2821 | M=1085 | N=1101 | O=5007
+r143: A=Domestic Civilian | B=FREDERICK | C=Councilmanic District Code 003 | D=4101 | E=984 | F=1249 | G=6334 | H=3464 | I=717 | J=883 | K=5064 | L=3455 | M=716 | N=873 | O=5044
+r144: A=Domestic Civilian | B=FREDERICK | C=Councilmanic District Code 004 | D=4657 | E=1164 | F=1527 | G=7348 | H=3885 | I=822 | J=1088 | K=5795 | L=3874 | M=820 | N=1078 | O=5772
+r145: A=Domestic Civilian | B=FREDERICK | C=Councilmanic District Code 005 | D=2224 | E=1240 | F=917 | G=4381 | H=1857 | I=910 | J=654 | K=3421 | L=1849 | M=905 | N=648 | O=3402
+r146: B=FREDERICK Total | D=18241 | E=6287 | F=6799 | G=31327 | H=15274 | I=4599 | J=4876 | K=24749 | L=15208 | M=4583 | N=4843 | O=24634
+r147: A=Domestic Civilian | B=HARFORD | C=Councilmanic District Code A | D=1657 | E=579 | F=535 | G=2771 | H=1310 | I=420 | J=345 | K=2075 | L=1306 | M=420 | N=344 | O=2070
+r148: A=Domestic Civilian | B=HARFORD | C=Councilmanic District Code B | D=1898 | E=1257 | F=862 | G=4017 | H=1598 | I=962 | J=632 | K=3192 | L=1587 | M=955 | N=629 | O=3171
+r149: A=Domestic Civilian | B=HARFORD | C=Councilmanic District Code C | D=2134 | E=1435 | F=946 | G=4515 | H=1782 | I=1097 | J=701 | K=3580 | L=1777 | M=1092 | N=696 | O=3565
+r150: A=Domestic Civilian | B=HARFORD | C=Councilmanic District Code D | D=1523 | E=1384 | F=658 | G=3565 | H=1297 | I=1078 | J=497 | K=2872 | L=1291 | M=1070 | N=495 | O=2856
+r151: A=Domestic Civilian | B=HARFORD | C=Councilmanic District Code E | D=1886 | E=968 | F=803 | G=3657 | H=1559 | I=718 | J=580 | K=2857 | L=1552 | M=716 | N=574 | O=2842
+r152: A=Domestic Civilian | B=HARFORD | C=Councilmanic District Code F | D=2228 | E=1054 | F=903 | G=4185 | H=1853 | I=796 | J=669 | K=3318 | L=1834 | M=793 | N=662 | O=3289
+r153: B=HARFORD Total | D=11326 | E=6677 | F=4707 | G=22710 | H=9399 | I=5071 | J=3424 | K=17894 | L=9347 | M=5046 | N=3400 | O=17793
+r154: A=Domestic Civilian | B=HOWARD | C=Councilmanic District Code 001 | D=5035 | E=1180 | F=1798 | G=8013 | H=4150 | I=857 | J=1263 | K=6270 | L=4134 | M=851 | N=1255 | O=6240
+r155: A=Domestic Civilian | B=HOWARD | C=Councilmanic District Code 002 | D=5003 | E=730 | F=1469 | G=7202 | H=4032 | I=512 | J=1062 | K=5606 | L=4024 | M=511 | N=1058 | O=5593
+r156: A=Domestic Civilian | B=HOWARD | C=Councilmanic District Code 003 | D=4769 | E=810 | F=1409 | G=6988 | H=3865 | I=552 | J=1007 | K=5424 | L=3853 | M=547 | N=999 | O=5399
+r157: A=Domestic Civilian | B=HOWARD | C=Councilmanic District Code 004 | D=6278 | E=984 | F=2002 | G=9264 | H=5171 | I=718 | J=1446 | K=7335 | L=5151 | M=714 | N=1435 | O=7300
+r158: A=Domestic Civilian | B=HOWARD | C=Councilmanic District Code 005 | D=5162 | E=1747 | F=2345 | G=9254 | H=4247 | I=1291 | J=1691 | K=7229 | L=4227 | M=1285 | N=1674 | O=7186
+r159: B=HOWARD Total | D=26247 | E=5451 | F=9023 | G=40721 | H=21465 | I=3930 | J=6469 | K=31864 | L=21389 | M=3908 | N=6421 | O=31718
+r160: A=Domestic Civilian | B=MONTGOMERY | C=Councilmanic District Code 001 | D=19624 | E=2597 | F=5367 | G=27588 | H=16180 | I=1789 | J=3787 | K=21756 | L=16112 | M=1777 | N=3768 | O=21657
+r161: A=Domestic Civilian | B=MONTGOMERY | C=Councilmanic District Code 002 | D=10912 | E=2032 | F=4309 | G=17253 | H=8768 | I=1367 | J=3045 | K=13180 | L=8733 | M=1362 | N=3030 | O=13125
+r162: A=Domestic Civilian | B=MONTGOMERY | C=Councilmanic District Code 003 | D=14540 | E=1875 | F=4465 | G=20880 | H=12024 | I=1320 | J=3199 | K=16543 | L=11981 | M=1316 | N=3185 | O=16482
+r163: A=Domestic Civilian | B=MONTGOMERY | C=Councilmanic District Code 004 | D=16130 | E=1236 | F=3518 | G=20884 | H=13630 | I=846 | J=2594 | K=17070 | L=13583 | M=843 | N=2577 | O=17003
+r164: A=Domestic Civilian | B=MONTGOMERY | C=Councilmanic District Code 005 | D=12493 | E=1612 | F=2869 | G=16974 | H=10455 | I=1116 | J=2006 | K=13577 | L=10421 | M=1115 | N=1997 | O=13533
+r165: A=Domestic Civilian | B=MONTGOMERY | C=Councilmanic District Code 006 | D=10287 | E=1280 | F=2617 | G=14184 | H=8604 | I=860 | J=1916 | K=11380 | L=8559 | M=855 | N=1903 | O=11317
+r166: A=Domestic Civilian | B=MONTGOMERY | C=Councilmanic District Code 007 | D=12052 | E=2480 | F=3806 | G=18338 | H=9942 | I=1733 | J=2717 | K=14392 | L=9910 | M=1724 | N=2705 | O=14339
+r167: B=MONTGOMERY Total | D=96038 | E=13112 | F=26951 | G=136101 | H=79603 | I=9031 | J=19264 | K=107898 | L=79299 | M=8992 | N=19165 | O=107456
+r168: A=Domestic Civilian | B=PRINCE GEORGE'S | C=Councilmanic District Code 001 | D=6247 | E=768 | F=1551 | G=8566 | H=4842 | I=475 | J=1008 | K=6325 | L=4806 | M=469 | N=1005 | O=6280
+r169: A=Domestic Civilian | B=PRINCE GEORGE'S | C=Councilmanic District Code 002 | D=4397 | E=252 | F=716 | G=5365 | H=3451 | I=140 | J=454 | K=4045 | L=3434 | M=138 | N=450 | O=4022
+r170: A=Domestic Civilian | B=PRINCE GEORGE'S | C=Councilmanic District Code 003 | D=4939 | E=391 | F=984 | G=6314 | H=3807 | I=247 | J=651 | K=4705 | L=3789 | M=247 | N=643 | O=4679
+r171: A=Domestic Civilian | B=PRINCE GEORGE'S | C=Councilmanic District Code 004 | D=9657 | E=970 | F=2078 | G=12705 | H=7938 | I=695 | J=1480 | K=10113 | L=7879 | M=691 | N=1477 | O=10047
+r172: A=Domestic Civilian | B=PRINCE GEORGE'S | C=Councilmanic District Code 005 | D=7780 | E=311 | F=927 | G=9018 | H=6380 | I=173 | J=613 | K=7166 | L=6341 | M=172 | N=608 | O=7121
+r173: A=Domestic Civilian | B=PRINCE GEORGE'S | C=Councilmanic District Code 006 | D=12761 | E=368 | F=1494 | G=14623 | H=10596 | I=244 | J=1021 | K=11861 | L=10549 | M=239 | N=1014 | O=11802
+r174: A=Domestic Civilian | B=PRINCE GEORGE'S | C=Councilmanic District Code 007 | D=6672 | E=164 | F=638 | G=7474 | H=5189 | I=99 | J=361 | K=5649 | L=5156 | M=98 | N=358 | O=5612
+r175: A=Domestic Civilian | B=PRINCE GEORGE'S | C=Councilmanic District Code 008 | D=8913 | E=343 | F=1016 | G=10272 | H=7453 | I=229 | J=681 | K=8363 | L=7416 | M=229 | N=674 | O=8319
+r176: A=Domestic Civilian | B=PRINCE GEORGE'S | C=Councilmanic District Code 009 | D=11334 | E=574 | F=1503 | G=13411 | H=9370 | I=387 | J=1014 | K=10771 | L=9321 | M=385 | N=1003 | O=10709
+r177: B=PRINCE GEORGE'S Total | D=72700 | E=4141 | F=10907 | G=87748 | H=59026 | I=2689 | J=7283 | K=68998 | L=58691 | M=2668 | N=7232 | O=68591
+r178: A=Domestic Civilian | B=TALBOT | C=Councilmanic District Code 000 | D=2397 | E=1186 | F=893 | G=4476 | H=2093 | I=973 | J=720 | K=3786 | L=2086 | M=970 | N=716 | O=3772
+r179: B=TALBOT Total | D=2397 | E=1186 | F=893 | G=4476 | H=2093 | I=973 | J=720 | K=3786 | L=2086 | M=970 | N=716 | O=3772
+r180: A=Domestic Civilian | B=WICOMICO | C=Councilmanic District Code 001 | D=716 | E=164 | F=131 | G=1011 | H=574 | I=127 | J=88 | K=789 | L=569 | M=126 | N=87 | O=782
+r181: A=Domestic Civilian | B=WICOMICO | C=Councilmanic District Code 002 | D=628 | E=350 | F=231 | G=1209 | H=537 | I=277 | J=169 | K=983 | L=537 | M=277 | N=169 | O=983
+r182: A=Domestic Civilian | B=WICOMICO | C=Councilmanic District Code 003 | D=338 | E=73 | F=87 | G=498 | H=259 | I=55 | J=52 | K=366 | L=258 | M=55 | N=52 | O=365
+r183: A=Domestic Civilian | B=WICOMICO | C=Councilmanic District Code 004 | D=662 | E=392 | F=223 | G=1277 | H=553 | I=298 | J=157 | K=1008 | L=553 | M=297 | N=156 | O=1006
+r184: A=Domestic Civilian | B=WICOMICO | C=Councilmanic District Code 005 | D=558 | E=335 | F=191 | G=1084 | H=438 | I=273 | J=136 | K=847 | L=437 | M=271 | N=136 | O=844
+r185: A=Domestic Civilian | B=WICOMICO | C=Councilmanic District Code 006 | D=480 | E=354 | F=206 | G=1040 | H=389 | I=266 | J=156 | K=811 | L=389 | M=264 | N=156 | O=809
+r186: A=Domestic Civilian | B=WICOMICO | C=Councilmanic District Code 007 | D=649 | E=286 | F=214 | G=1149 | H=539 | I=234 | J=158 | K=931 | L=538 | M=234 | N=158 | O=930
+r187: B=WICOMICO Total | D=4031 | E=1954 | F=1283 | G=7268 | H=3289 | I=1530 | J=916 | K=5735 | L=3281 | M=1524 | N=914 | O=5719
+r188: A=Domestic Civilian Total | D=381405 | E=75615 | F=99551 | G=556571 | H=309919 | I=54375 | J=70132 | K=434426 | L=308624 | M=54155 | N=69729 | O=432508
+r189: A=Military Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 001 | D=11 | E=4 | F=6 | G=21 | H=7 | I=3 | J=4 | K=14 | L=7 | M=3 | N=4 | O=14
+r190: A=Military Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 002 | D=8 | E=2 | F=6 | G=16 | H=3 | I=1 | J=3 | K=7 | L=3 | M=1 | N=3 | O=7
+r191: A=Military Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 003 | D=3 | E=2 | F=6 | G=11 | H=0 | I=2 | J=3 | K=5 | L=0 | M=2 | N=3 | O=5
+r192: A=Military Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 004 | D=20 | E=3 | F=8 | G=31 | H=11 | I=2 | J=5 | K=18 | L=11 | M=2 | N=4 | O=17
+r193: A=Military Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 005 | D=15 | E=11 | F=6 | G=32 | H=10 | I=6 | J=4 | K=20 | L=10 | M=6 | N=4 | O=20
+r194: A=Military Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 006 | D=15 | E=4 | F=9 | G=28 | H=10 | I=1 | J=7 | K=18 | L=10 | M=1 | N=7 | O=18
+r195: A=Military Overseas | B=ANNE ARUNDEL | C=Councilmanic District Code 007 | D=10 | E=7 | F=4 | G=21 | H=8 | I=3 | J=2 | K=13 | L=8 | M=3 | N=2 | O=13
+r196: B=ANNE ARUNDEL Total | D=82 | E=33 | F=45 | G=160 | H=49 | I=18 | J=28 | K=95 | L=49 | M=18 | N=27 | O=94
+r197: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 001 | D=3 | E=0 | F=3 | G=6 | H=3 | I=0 | J=1 | K=4 | L=3 | M=0 | N=1 | O=4
+r198: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 002 | D=1 | E=0 | F=1 | G=2 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r199: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 003 | D=1 | E=3 | F=1 | G=5 | H=1 | I=1 | J=1 | K=3 | L=1 | M=1 | N=1 | O=3
+r200: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 004 | D=2 | E=0 | F=0 | G=2 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r201: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 005 | D=2 | E=1 | F=1 | G=4 | H=2 | I=1 | J=0 | K=3 | L=2 | M=1 | N=0 | O=3
+r202: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 006 | D=1 | E=0 | F=2 | G=3 | H=1 | I=0 | J=2 | K=3 | L=1 | M=0 | N=2 | O=3
+r203: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 007 | D=2 | E=0 | F=0 | G=2 | H=2 | I=0 | J=0 | K=2 | L=2 | M=0 | N=0 | O=2
+r204: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 008 | D=2 | E=0 | F=2 | G=4 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r205: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 009 | D=1 | E=0 | F=0 | G=1 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r206: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 010 | D=0 | E=0 | F=2 | G=2 | H=0 | I=0 | J=2 | K=2 | L=0 | M=0 | N=2 | O=2
+r207: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 011 | D=3 | E=0 | F=0 | G=3 | H=2 | I=0 | J=0 | K=2 | L=2 | M=0 | N=0 | O=2
+r208: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 012 | D=1 | E=0 | F=1 | G=2 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r209: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 013 | D=1 | E=0 | F=2 | G=3 | H=1 | I=0 | J=2 | K=3 | L=1 | M=0 | N=2 | O=3
+r210: A=Military Overseas | B=BALTIMORE CITY | C=Councilmanic District Code 014 | D=3 | E=0 | F=1 | G=4 | H=1 | I=0 | J=1 | K=2 | L=0 | M=0 | N=1 | O=1
+r211: B=BALTIMORE CITY Total | D=23 | E=4 | F=16 | G=43 | H=17 | I=2 | J=9 | K=28 | L=16 | M=2 | N=9 | O=27
+r212: A=Military Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 001 | D=6 | E=2 | F=0 | G=8 | H=5 | I=2 | J=0 | K=7 | L=5 | M=2 | N=0 | O=7
+r213: A=Military Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 002 | D=5 | E=0 | F=4 | G=9 | H=3 | I=0 | J=3 | K=6 | L=3 | M=0 | N=3 | O=6
+r214: A=Military Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 003 | D=2 | E=0 | F=5 | G=7 | H=1 | I=0 | J=3 | K=4 | L=1 | M=0 | N=3 | O=4
+r215: A=Military Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 004 | D=6 | E=1 | F=1 | G=8 | H=3 | I=0 | J=0 | K=3 | L=3 | M=0 | N=0 | O=3
+r216: A=Military Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 005 | D=2 | E=2 | F=3 | G=7 | H=0 | I=2 | J=1 | K=3 | L=0 | M=2 | N=1 | O=3
+r217: A=Military Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 006 | D=1 | E=0 | F=1 | G=2 | H=0 | I=0 | J=1 | K=1 | L=0 | M=0 | N=1 | O=1
+r218: A=Military Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 007 | D=4 | E=2 | F=5 | G=11 | H=3 | I=1 | J=1 | K=5 | L=3 | M=1 | N=1 | O=5
+r219: A=Military Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 008 | D=4 | E=3 | F=1 | G=8 | H=2 | I=2 | J=0 | K=4 | L=2 | M=2 | N=0 | O=4
+r220: A=Military Overseas | B=BALTIMORE COUNTY | C=Councilmanic District Code 009 | D=0 | E=0 | F=6 | G=6 | H=0 | I=0 | J=3 | K=3 | L=0 | M=0 | N=3 | O=3
+r221: B=BALTIMORE COUNTY Total | D=30 | E=10 | F=26 | G=66 | H=17 | I=7 | J=12 | K=36 | L=17 | M=7 | N=12 | O=36
+r222: A=Military Overseas | B=CECIL | C=Councilmanic District Code 001 | D=3 | E=1 | F=1 | G=5 | H=2 | I=1 | J=0 | K=3 | L=2 | M=1 | N=0 | O=3
+r223: A=Military Overseas | B=CECIL | C=Councilmanic District Code 002 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r224: A=Military Overseas | B=CECIL | C=Councilmanic District Code 003 | D=1 | E=0 | F=0 | G=1 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r225: A=Military Overseas | B=CECIL | C=Councilmanic District Code 004 | D=1 | E=2 | F=1 | G=4 | H=1 | I=1 | J=1 | K=3 | L=1 | M=1 | N=1 | O=3
+r226: A=Military Overseas | B=CECIL | C=Councilmanic District Code 005 | D=1 | E=1 | F=0 | G=2 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r227: B=CECIL Total | D=6 | E=4 | F=2 | G=12 | H=3 | I=2 | J=1 | K=6 | L=3 | M=2 | N=1 | O=6
+r228: A=Military Overseas | B=DORCHESTER | C=Councilmanic District Code 001 | D=1 | E=0 | F=0 | G=1 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r229: A=Military Overseas | B=DORCHESTER | C=Councilmanic District Code 002 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r230: A=Military Overseas | B=DORCHESTER | C=Councilmanic District Code 003 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r231: A=Military Overseas | B=DORCHESTER | C=Councilmanic District Code 004 | D=1 | E=0 | F=0 | G=1 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r232: A=Military Overseas | B=DORCHESTER | C=Councilmanic District Code 005 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r233: B=DORCHESTER Total | D=2 | E=0 | F=0 | G=2 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r234: A=Military Overseas | B=FREDERICK | C=Councilmanic District Code 001 | D=7 | E=1 | F=3 | G=11 | H=2 | I=0 | J=0 | K=2 | L=2 | M=0 | N=0 | O=2
+r235: A=Military Overseas | B=FREDERICK | C=Councilmanic District Code 002 | D=2 | E=1 | F=5 | G=8 | H=1 | I=1 | J=2 | K=4 | L=1 | M=0 | N=2 | O=3
+r236: A=Military Overseas | B=FREDERICK | C=Councilmanic District Code 003 | D=7 | E=1 | F=1 | G=9 | H=3 | I=1 | J=1 | K=5 | L=3 | M=1 | N=1 | O=5
+r237: A=Military Overseas | B=FREDERICK | C=Councilmanic District Code 004 | D=2 | E=6 | F=2 | G=10 | H=1 | I=4 | J=0 | K=5 | L=1 | M=4 | N=0 | O=5
+r238: A=Military Overseas | B=FREDERICK | C=Councilmanic District Code 005 | D=4 | E=4 | F=0 | G=8 | H=1 | I=3 | J=0 | K=4 | L=1 | M=3 | N=0 | O=4
+r239: B=FREDERICK Total | D=22 | E=13 | F=11 | G=46 | H=8 | I=9 | J=3 | K=20 | L=8 | M=8 | N=3 | O=19
+r240: A=Military Overseas | B=HARFORD | C=Councilmanic District Code A | D=5 | E=0 | F=5 | G=10 | H=2 | I=0 | J=2 | K=4 | L=2 | M=0 | N=2 | O=4
+r241: A=Military Overseas | B=HARFORD | C=Councilmanic District Code B | D=1 | E=2 | F=2 | G=5 | H=1 | I=1 | J=1 | K=3 | L=1 | M=1 | N=1 | O=3
+r242: A=Military Overseas | B=HARFORD | C=Councilmanic District Code C | D=2 | E=3 | F=4 | G=9 | H=0 | I=2 | J=2 | K=4 | L=0 | M=2 | N=2 | O=4
+r243: A=Military Overseas | B=HARFORD | C=Councilmanic District Code D | D=2 | E=3 | F=1 | G=6 | H=1 | I=0 | J=1 | K=2 | L=1 | M=0 | N=1 | O=2
+r244: A=Military Overseas | B=HARFORD | C=Councilmanic District Code E | D=5 | E=1 | F=0 | G=6 | H=4 | I=1 | J=0 | K=5 | L=4 | M=1 | N=0 | O=5
+r245: A=Military Overseas | B=HARFORD | C=Councilmanic District Code F | D=8 | E=3 | F=7 | G=18 | H=6 | I=1 | J=3 | K=10 | L=6 | M=1 | N=3 | O=10
+r246: B=HARFORD Total | D=23 | E=12 | F=19 | G=54 | H=14 | I=5 | J=9 | K=28 | L=14 | M=5 | N=9 | O=28
+r247: A=Military Overseas | B=HOWARD | C=Councilmanic District Code 001 | D=8 | E=3 | F=2 | G=13 | H=5 | I=2 | J=2 | K=9 | L=5 | M=2 | N=2 | O=9
+r248: A=Military Overseas | B=HOWARD | C=Councilmanic District Code 002 | D=1 | E=2 | F=5 | G=8 | H=0 | I=0 | J=2 | K=2 | L=0 | M=0 | N=2 | O=2
+r249: A=Military Overseas | B=HOWARD | C=Councilmanic District Code 003 | D=7 | E=2 | F=3 | G=12 | H=4 | I=0 | J=0 | K=4 | L=4 | M=0 | N=0 | O=4
+r250: A=Military Overseas | B=HOWARD | C=Councilmanic District Code 004 | D=7 | E=0 | F=4 | G=11 | H=5 | I=0 | J=2 | K=7 | L=5 | M=0 | N=2 | O=7
+r251: A=Military Overseas | B=HOWARD | C=Councilmanic District Code 005 | D=8 | E=2 | F=2 | G=12 | H=5 | I=1 | J=1 | K=7 | L=5 | M=1 | N=1 | O=7
+r252: B=HOWARD Total | D=31 | E=9 | F=16 | G=56 | H=19 | I=3 | J=7 | K=29 | L=19 | M=3 | N=7 | O=29
+r253: A=Military Overseas | B=MONTGOMERY | C=Councilmanic District Code 001 | D=17 | E=3 | F=7 | G=27 | H=11 | I=1 | J=5 | K=17 | L=11 | M=1 | N=5 | O=17
+r254: A=Military Overseas | B=MONTGOMERY | C=Councilmanic District Code 002 | D=14 | E=2 | F=5 | G=21 | H=8 | I=0 | J=3 | K=11 | L=8 | M=0 | N=3 | O=11
+r255: A=Military Overseas | B=MONTGOMERY | C=Councilmanic District Code 003 | D=8 | E=1 | F=7 | G=16 | H=6 | I=1 | J=4 | K=11 | L=6 | M=1 | N=4 | O=11
+r256: A=Military Overseas | B=MONTGOMERY | C=Councilmanic District Code 004 | D=20 | E=4 | F=7 | G=31 | H=12 | I=3 | J=5 | K=20 | L=12 | M=3 | N=5 | O=20
+r257: A=Military Overseas | B=MONTGOMERY | C=Councilmanic District Code 005 | D=13 | E=0 | F=10 | G=23 | H=10 | I=0 | J=2 | K=12 | L=9 | M=0 | N=2 | O=11
+r258: A=Military Overseas | B=MONTGOMERY | C=Councilmanic District Code 006 | D=12 | E=2 | F=5 | G=19 | H=9 | I=1 | J=3 | K=13 | L=9 | M=1 | N=3 | O=13
+r259: A=Military Overseas | B=MONTGOMERY | C=Councilmanic District Code 007 | D=13 | E=2 | F=7 | G=22 | H=10 | I=0 | J=3 | K=13 | L=10 | M=0 | N=3 | O=13
+r260: B=MONTGOMERY Total | D=97 | E=14 | F=48 | G=159 | H=66 | I=6 | J=25 | K=97 | L=65 | M=6 | N=25 | O=96
+r261: A=Military Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 001 | D=12 | E=1 | F=7 | G=20 | H=8 | I=0 | J=2 | K=10 | L=8 | M=0 | N=2 | O=10
+r262: A=Military Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 002 | D=6 | E=2 | F=3 | G=11 | H=5 | I=0 | J=1 | K=6 | L=5 | M=0 | N=1 | O=6
+r263: A=Military Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 003 | D=10 | E=0 | F=4 | G=14 | H=6 | I=0 | J=2 | K=8 | L=6 | M=0 | N=2 | O=8
+r264: A=Military Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 004 | D=12 | E=2 | F=2 | G=16 | H=6 | I=2 | J=1 | K=9 | L=6 | M=2 | N=1 | O=9
+r265: A=Military Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 005 | D=6 | E=0 | F=6 | G=12 | H=4 | I=0 | J=5 | K=9 | L=4 | M=0 | N=5 | O=9
+r266: A=Military Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 006 | D=24 | E=1 | F=5 | G=30 | H=16 | I=1 | J=3 | K=20 | L=16 | M=1 | N=3 | O=20
+r267: A=Military Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 007 | D=7 | E=1 | F=1 | G=9 | H=4 | I=0 | J=1 | K=5 | L=4 | M=0 | N=1 | O=5
+r268: A=Military Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 008 | D=20 | E=2 | F=4 | G=26 | H=11 | I=1 | J=2 | K=14 | L=11 | M=1 | N=2 | O=14
+r269: A=Military Overseas | B=PRINCE GEORGE'S | C=Councilmanic District Code 009 | D=17 | E=1 | F=7 | G=25 | H=14 | I=0 | J=2 | K=16 | L=13 | M=0 | N=2 | O=15
+r270: B=PRINCE GEORGE'S Total | D=114 | E=10 | F=39 | G=163 | H=74 | I=4 | J=19 | K=97 | L=73 | M=4 | N=19 | O=96
+r271: A=Military Overseas | B=TALBOT | C=Councilmanic District Code 000 | D=1 | E=1 | F=0 | G=2 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r272: B=TALBOT Total | D=1 | E=1 | F=0 | G=2 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r273: A=Military Overseas | B=WICOMICO | C=Councilmanic District Code 001 | D=0 | E=0 | F=2 | G=2 | H=0 | I=0 | J=1 | K=1 | L=0 | M=0 | N=1 | O=1
+r274: A=Military Overseas | B=WICOMICO | C=Councilmanic District Code 002 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r275: A=Military Overseas | B=WICOMICO | C=Councilmanic District Code 003 | D=1 | E=0 | F=1 | G=2 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r276: A=Military Overseas | B=WICOMICO | C=Councilmanic District Code 004 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r277: A=Military Overseas | B=WICOMICO | C=Councilmanic District Code 005 | D=2 | E=1 | F=0 | G=3 | H=1 | I=1 | J=0 | K=2 | L=1 | M=1 | N=0 | O=2
+r278: A=Military Overseas | B=WICOMICO | C=Councilmanic District Code 006 | D=1 | E=0 | F=0 | G=1 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r279: A=Military Overseas | B=WICOMICO | C=Councilmanic District Code 007 | D=0 | E=0 | F=1 | G=1 | H=0 | I=0 | J=1 | K=1 | L=0 | M=0 | N=1 | O=1
+r280: B=WICOMICO Total | D=4 | E=1 | F=4 | G=9 | H=2 | I=1 | J=2 | K=5 | L=2 | M=1 | N=2 | O=5
+r281: A=Military Overseas Total | D=435 | E=111 | F=226 | G=772 | H=271 | I=57 | J=115 | K=443 | L=268 | M=56 | N=114 | O=438
+r282: A=Military US | B=ANNE ARUNDEL | C=Councilmanic District Code 001 | D=33 | E=3 | F=18 | G=54 | H=22 | I=3 | J=11 | K=36 | L=22 | M=3 | N=11 | O=36
+r283: A=Military US | B=ANNE ARUNDEL | C=Councilmanic District Code 002 | D=15 | E=3 | F=10 | G=28 | H=11 | I=2 | J=7 | K=20 | L=11 | M=2 | N=7 | O=20
+r284: A=Military US | B=ANNE ARUNDEL | C=Councilmanic District Code 003 | D=23 | E=13 | F=11 | G=47 | H=12 | I=10 | J=7 | K=29 | L=12 | M=10 | N=7 | O=29
+r285: A=Military US | B=ANNE ARUNDEL | C=Councilmanic District Code 004 | D=59 | E=14 | F=38 | G=111 | H=40 | I=8 | J=18 | K=66 | L=40 | M=8 | N=18 | O=66
+r286: A=Military US | B=ANNE ARUNDEL | C=Councilmanic District Code 005 | D=22 | E=15 | F=25 | G=62 | H=16 | I=3 | J=16 | K=35 | L=16 | M=3 | N=15 | O=34
+r287: A=Military US | B=ANNE ARUNDEL | C=Councilmanic District Code 006 | D=25 | E=7 | F=16 | G=48 | H=15 | I=3 | J=8 | K=26 | L=15 | M=3 | N=8 | O=26
+r288: A=Military US | B=ANNE ARUNDEL | C=Councilmanic District Code 007 | D=17 | E=9 | F=8 | G=34 | H=10 | I=2 | J=4 | K=16 | L=10 | M=2 | N=4 | O=16
+r289: B=ANNE ARUNDEL Total | D=194 | E=64 | F=126 | G=384 | H=126 | I=31 | J=71 | K=228 | L=126 | M=31 | N=70 | O=227
+r290: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 001 | D=4 | E=1 | F=1 | G=6 | H=1 | I=0 | J=1 | K=2 | L=1 | M=0 | N=1 | O=2
+r291: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 002 | D=1 | E=0 | F=0 | G=1 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r292: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 003 | D=2 | E=1 | F=1 | G=4 | H=1 | I=1 | J=0 | K=2 | L=1 | M=1 | N=0 | O=2
+r293: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 004 | D=1 | E=0 | F=0 | G=1 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r294: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 005 | D=2 | E=1 | F=1 | G=4 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r295: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 006 | D=2 | E=0 | F=2 | G=4 | H=1 | I=0 | J=1 | K=2 | L=1 | M=0 | N=1 | O=2
+r296: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 007 | D=2 | E=0 | F=3 | G=5 | H=2 | I=0 | J=1 | K=3 | L=2 | M=0 | N=1 | O=3
+r297: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 008 | D=2 | E=0 | F=0 | G=2 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r298: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 009 | D=3 | E=0 | F=1 | G=4 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r299: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 010 | D=0 | E=0 | F=2 | G=2 | H=0 | I=0 | J=1 | K=1 | L=0 | M=0 | N=1 | O=1
+r300: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 011 | D=4 | E=2 | F=3 | G=9 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r301: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 012 | D=0 | E=1 | F=1 | G=2 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r302: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 013 | D=0 | E=0 | F=1 | G=1 | H=0 | I=0 | J=1 | K=1 | L=0 | M=0 | N=1 | O=1
+r303: A=Military US | B=BALTIMORE CITY | C=Councilmanic District Code 014 | D=2 | E=0 | F=0 | G=2 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r304: B=BALTIMORE CITY Total | D=25 | E=6 | F=16 | G=47 | H=9 | I=1 | J=5 | K=15 | L=9 | M=1 | N=5 | O=15
+r305: A=Military US | B=BALTIMORE COUNTY | C=Councilmanic District Code 001 | D=9 | E=2 | F=1 | G=12 | H=8 | I=1 | J=1 | K=10 | L=8 | M=1 | N=1 | O=10
+r306: A=Military US | B=BALTIMORE COUNTY | C=Councilmanic District Code 002 | D=3 | E=3 | F=2 | G=8 | H=1 | I=0 | J=1 | K=2 | L=1 | M=0 | N=1 | O=2
+r307: A=Military US | B=BALTIMORE COUNTY | C=Councilmanic District Code 003 | D=5 | E=2 | F=2 | G=9 | H=5 | I=2 | J=0 | K=7 | L=5 | M=1 | N=0 | O=6
+r308: A=Military US | B=BALTIMORE COUNTY | C=Councilmanic District Code 004 | D=3 | E=0 | F=3 | G=6 | H=2 | I=0 | J=0 | K=2 | L=2 | M=0 | N=0 | O=2
+r309: A=Military US | B=BALTIMORE COUNTY | C=Councilmanic District Code 005 | D=6 | E=2 | F=2 | G=10 | H=2 | I=0 | J=0 | K=2 | L=1 | M=0 | N=0 | O=1
+r310: A=Military US | B=BALTIMORE COUNTY | C=Councilmanic District Code 006 | D=1 | E=2 | F=4 | G=7 | H=1 | I=0 | J=2 | K=3 | L=1 | M=0 | N=2 | O=3
+r311: A=Military US | B=BALTIMORE COUNTY | C=Councilmanic District Code 007 | D=3 | E=2 | F=0 | G=5 | H=2 | I=0 | J=0 | K=2 | L=2 | M=0 | N=0 | O=2
+r312: A=Military US | B=BALTIMORE COUNTY | C=Councilmanic District Code 008 | D=7 | E=2 | F=1 | G=10 | H=3 | I=1 | J=0 | K=4 | L=3 | M=1 | N=0 | O=4
+r313: A=Military US | B=BALTIMORE COUNTY | C=Councilmanic District Code 009 | D=3 | E=1 | F=1 | G=5 | H=0 | I=1 | J=0 | K=1 | L=0 | M=1 | N=0 | O=1
+r314: B=BALTIMORE COUNTY Total | D=40 | E=16 | F=16 | G=72 | H=24 | I=5 | J=4 | K=33 | L=23 | M=4 | N=4 | O=31
+r315: A=Military US | B=CECIL | C=Councilmanic District Code 001 | D=0 | E=1 | F=2 | G=3 | H=0 | I=1 | J=2 | K=3 | L=0 | M=1 | N=2 | O=3
+r316: A=Military US | B=CECIL | C=Councilmanic District Code 002 | D=1 | E=1 | F=1 | G=3 | H=1 | I=1 | J=0 | K=2 | L=1 | M=1 | N=0 | O=2
+r317: A=Military US | B=CECIL | C=Councilmanic District Code 003 | D=1 | E=1 | F=0 | G=2 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r318: A=Military US | B=CECIL | C=Councilmanic District Code 004 | D=1 | E=1 | F=1 | G=3 | H=1 | I=1 | J=0 | K=2 | L=1 | M=1 | N=0 | O=2
+r319: A=Military US | B=CECIL | C=Councilmanic District Code 005 | D=1 | E=0 | F=0 | G=1 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r320: B=CECIL Total | D=4 | E=4 | F=4 | G=12 | H=3 | I=3 | J=2 | K=8 | L=3 | M=3 | N=2 | O=8
+r321: A=Military US | B=DORCHESTER | C=Councilmanic District Code 001 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r322: A=Military US | B=DORCHESTER | C=Councilmanic District Code 002 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r323: A=Military US | B=DORCHESTER | C=Councilmanic District Code 003 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r324: A=Military US | B=DORCHESTER | C=Councilmanic District Code 004 | D=0 | E=0 | F=2 | G=2 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r325: A=Military US | B=DORCHESTER | C=Councilmanic District Code 005 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r326: B=DORCHESTER Total | D=0 | E=0 | F=2 | G=2 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r327: A=Military US | B=FREDERICK | C=Councilmanic District Code 001 | D=9 | E=7 | F=6 | G=22 | H=6 | I=4 | J=2 | K=12 | L=6 | M=4 | N=2 | O=12
+r328: A=Military US | B=FREDERICK | C=Councilmanic District Code 002 | D=4 | E=1 | F=4 | G=9 | H=1 | I=0 | J=2 | K=3 | L=1 | M=0 | N=2 | O=3
+r329: A=Military US | B=FREDERICK | C=Councilmanic District Code 003 | D=5 | E=1 | F=3 | G=9 | H=2 | I=0 | J=2 | K=4 | L=2 | M=0 | N=2 | O=4
+r330: A=Military US | B=FREDERICK | C=Councilmanic District Code 004 | D=11 | E=5 | F=4 | G=20 | H=7 | I=3 | J=2 | K=12 | L=7 | M=3 | N=2 | O=12
+r331: A=Military US | B=FREDERICK | C=Councilmanic District Code 005 | D=6 | E=4 | F=3 | G=13 | H=6 | I=2 | J=1 | K=9 | L=6 | M=2 | N=1 | O=9
+r332: B=FREDERICK Total | D=35 | E=18 | F=20 | G=73 | H=22 | I=9 | J=9 | K=40 | L=22 | M=9 | N=9 | O=40
+r333: A=Military US | B=HARFORD | C=Councilmanic District Code A | D=2 | E=1 | F=1 | G=4 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r334: A=Military US | B=HARFORD | C=Councilmanic District Code B | D=1 | E=3 | F=2 | G=6 | H=1 | I=2 | J=2 | K=5 | L=1 | M=2 | N=2 | O=5
+r335: A=Military US | B=HARFORD | C=Councilmanic District Code C | D=2 | E=1 | F=3 | G=6 | H=0 | I=0 | J=2 | K=2 | L=0 | M=0 | N=2 | O=2
+r336: A=Military US | B=HARFORD | C=Councilmanic District Code D | D=2 | E=5 | F=0 | G=7 | H=0 | I=3 | J=0 | K=3 | L=0 | M=3 | N=0 | O=3
+r337: A=Military US | B=HARFORD | C=Councilmanic District Code E | D=7 | E=3 | F=4 | G=14 | H=7 | I=1 | J=3 | K=11 | L=7 | M=1 | N=3 | O=11
+r338: A=Military US | B=HARFORD | C=Councilmanic District Code F | D=8 | E=9 | F=7 | G=24 | H=5 | I=7 | J=3 | K=15 | L=5 | M=7 | N=3 | O=15
+r339: B=HARFORD Total | D=22 | E=22 | F=17 | G=61 | H=14 | I=13 | J=10 | K=37 | L=14 | M=13 | N=10 | O=37
+r340: A=Military US | B=HOWARD | C=Councilmanic District Code 001 | D=11 | E=5 | F=3 | G=19 | H=7 | I=5 | J=0 | K=12 | L=7 | M=5 | N=0 | O=12
+r341: A=Military US | B=HOWARD | C=Councilmanic District Code 002 | D=12 | E=6 | F=7 | G=25 | H=7 | I=1 | J=5 | K=13 | L=7 | M=1 | N=5 | O=13
+r342: A=Military US | B=HOWARD | C=Councilmanic District Code 003 | D=12 | E=2 | F=3 | G=17 | H=6 | I=2 | J=2 | K=10 | L=6 | M=2 | N=2 | O=10
+r343: A=Military US | B=HOWARD | C=Councilmanic District Code 004 | D=12 | E=3 | F=8 | G=23 | H=7 | I=0 | J=6 | K=13 | L=7 | M=0 | N=6 | O=13
+r344: A=Military US | B=HOWARD | C=Councilmanic District Code 005 | D=8 | E=2 | F=6 | G=16 | H=5 | I=2 | J=4 | K=11 | L=5 | M=2 | N=4 | O=11
+r345: B=HOWARD Total | D=55 | E=18 | F=27 | G=100 | H=32 | I=10 | J=17 | K=59 | L=32 | M=10 | N=17 | O=59
+r346: A=Military US | B=MONTGOMERY | C=Councilmanic District Code 001 | D=23 | E=5 | F=15 | G=43 | H=13 | I=2 | J=5 | K=20 | L=13 | M=2 | N=5 | O=20
+r347: A=Military US | B=MONTGOMERY | C=Councilmanic District Code 002 | D=20 | E=9 | F=10 | G=39 | H=11 | I=3 | J=6 | K=20 | L=11 | M=3 | N=6 | O=20
+r348: A=Military US | B=MONTGOMERY | C=Councilmanic District Code 003 | D=19 | E=6 | F=12 | G=37 | H=18 | I=2 | J=6 | K=26 | L=18 | M=2 | N=6 | O=26
+r349: A=Military US | B=MONTGOMERY | C=Councilmanic District Code 004 | D=29 | E=3 | F=8 | G=40 | H=18 | I=1 | J=3 | K=22 | L=18 | M=1 | N=3 | O=22
+r350: A=Military US | B=MONTGOMERY | C=Councilmanic District Code 005 | D=11 | E=6 | F=11 | G=28 | H=6 | I=3 | J=5 | K=14 | L=6 | M=3 | N=5 | O=14
+r351: A=Military US | B=MONTGOMERY | C=Councilmanic District Code 006 | D=20 | E=4 | F=14 | G=38 | H=11 | I=2 | J=7 | K=20 | L=11 | M=2 | N=7 | O=20
+r352: A=Military US | B=MONTGOMERY | C=Councilmanic District Code 007 | D=15 | E=4 | F=19 | G=38 | H=10 | I=1 | J=8 | K=19 | L=10 | M=1 | N=8 | O=19
+r353: B=MONTGOMERY Total | D=137 | E=37 | F=89 | G=263 | H=87 | I=14 | J=40 | K=141 | L=87 | M=14 | N=40 | O=141
+r354: A=Military US | B=PRINCE GEORGE'S | C=Councilmanic District Code 001 | D=10 | E=2 | F=8 | G=20 | H=4 | I=0 | J=3 | K=7 | L=4 | M=0 | N=3 | O=7
+r355: A=Military US | B=PRINCE GEORGE'S | C=Councilmanic District Code 002 | D=1 | E=0 | F=1 | G=2 | H=1 | I=0 | J=1 | K=2 | L=1 | M=0 | N=1 | O=2
+r356: A=Military US | B=PRINCE GEORGE'S | C=Councilmanic District Code 003 | D=10 | E=1 | F=7 | G=18 | H=5 | I=1 | J=5 | K=11 | L=5 | M=1 | N=5 | O=11
+r357: A=Military US | B=PRINCE GEORGE'S | C=Councilmanic District Code 004 | D=22 | E=5 | F=18 | G=45 | H=13 | I=2 | J=9 | K=24 | L=13 | M=2 | N=8 | O=23
+r358: A=Military US | B=PRINCE GEORGE'S | C=Councilmanic District Code 005 | D=11 | E=1 | F=3 | G=15 | H=5 | I=0 | J=0 | K=5 | L=5 | M=0 | N=0 | O=5
+r359: A=Military US | B=PRINCE GEORGE'S | C=Councilmanic District Code 006 | D=25 | E=2 | F=11 | G=38 | H=16 | I=1 | J=6 | K=23 | L=16 | M=1 | N=6 | O=23
+r360: A=Military US | B=PRINCE GEORGE'S | C=Councilmanic District Code 007 | D=8 | E=0 | F=4 | G=12 | H=4 | I=0 | J=1 | K=5 | L=4 | M=0 | N=1 | O=5
+r361: A=Military US | B=PRINCE GEORGE'S | C=Councilmanic District Code 008 | D=25 | E=3 | F=16 | G=44 | H=16 | I=0 | J=11 | K=27 | L=15 | M=0 | N=11 | O=26
+r362: A=Military US | B=PRINCE GEORGE'S | C=Councilmanic District Code 009 | D=29 | E=5 | F=8 | G=42 | H=18 | I=3 | J=3 | K=24 | L=18 | M=3 | N=3 | O=24
+r363: B=PRINCE GEORGE'S Total | D=141 | E=19 | F=76 | G=236 | H=82 | I=7 | J=39 | K=128 | L=81 | M=7 | N=38 | O=126
+r364: A=Military US | B=TALBOT | C=Councilmanic District Code 000 | D=2 | E=0 | F=3 | G=5 | H=2 | I=0 | J=2 | K=4 | L=2 | M=0 | N=2 | O=4
+r365: B=TALBOT Total | D=2 | E=0 | F=3 | G=5 | H=2 | I=0 | J=2 | K=4 | L=2 | M=0 | N=2 | O=4
+r366: A=Military US | B=WICOMICO | C=Councilmanic District Code 001 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r367: A=Military US | B=WICOMICO | C=Councilmanic District Code 002 | D=1 | E=2 | F=0 | G=3 | H=0 | I=2 | J=0 | K=2 | L=0 | M=2 | N=0 | O=2
+r368: A=Military US | B=WICOMICO | C=Councilmanic District Code 003 | D=3 | E=0 | F=0 | G=3 | H=3 | I=0 | J=0 | K=3 | L=3 | M=0 | N=0 | O=3
+r369: A=Military US | B=WICOMICO | C=Councilmanic District Code 004 | D=1 | E=0 | F=0 | G=1 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r370: A=Military US | B=WICOMICO | C=Councilmanic District Code 005 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r371: A=Military US | B=WICOMICO | C=Councilmanic District Code 006 | D=1 | E=1 | F=0 | G=2 | H=1 | I=0 | J=0 | K=1 | L=1 | M=0 | N=0 | O=1
+r372: A=Military US | B=WICOMICO | C=Councilmanic District Code 007 | D=0 | E=0 | F=1 | G=1 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0
+r373: B=WICOMICO Total | D=6 | E=3 | F=1 | G=10 | H=4 | I=2 | J=0 | K=6 | L=4 | M=2 | N=0 | O=6
+r374: A=Military US Total | D=661 | E=207 | F=397 | G=1265 | H=405 | I=95 | J=199 | K=699 | L=403 | M=94 | N=197 | O=694
+r375: A=Grand Total | D=390194 | E=76730 | F=102628 | G=569552 | H=314849 | I=54779 | J=71530 | K=441158 | L=313427 | M=54552 | N=71088 | O=439067

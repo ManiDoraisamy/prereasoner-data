@@ -1,0 +1,90 @@
+{
+ "id": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces",
+ "file": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx",
+ "questions": [
+  {
+   "question": "in fy 2024, how many months did tucson sector border patrol encounters top 50,000?",
+   "sheet": "SWB Enc by Sector+Field Ofc",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='SWB Enc by Sector+Field Ofc', header=None)\ndf[0] = df[0].ffill()\nfy_mask = (df[0].astype(str).str.strip() == '2024') & (df[1].astype(str).str.strip() != 'Total')\ndf_fy24 = df[fy_mask]\n\ntucson_col = None\nfor col in range(3, 13):\n    if 'Tucson' in str(df.iloc[3, col]):\n        tucson_col = col\n        break\n\nresult = int((pd.to_numeric(df_fy24[tucson_col], errors='coerce') > 50000).sum())",
+   "qid": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#1",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average monthly number of Border Patrol encounters in the Yuma sector during the first quarter of fiscal year 2024 (October through December 2023)?",
+   "sheet": "SWB Enc by Sector+Field Ofc",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6390",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='SWB Enc by Sector+Field Ofc', header=None)\ndf[0] = df[0].ffill()\nq1_months = ['October', 'November', 'December']\nmask = (df[0].astype(str).str.strip() == '2024') & (df[1].astype(str).str.strip().isin(q1_months))\ndf_q1 = df[mask]\n\nyuma_col = None\nfor col in range(3, 13):\n    if 'Yuma' in str(df.iloc[3, col]):\n        yuma_col = col\n        break\n\nvals = pd.to_numeric(df_q1[yuma_col], errors='coerce')\nresult = int(vals.mean())",
+   "qid": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#2",
+   "pass1": true,
+   "result": 6390,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In fiscal year 2024, what was the total number of nationwide CBP enforcement encounters across all months where total encounters exceeded 250,000?",
+   "sheet": "CBP Encounter by Type + Region",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1041350",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='CBP Encounter by Type + Region', header=None)\ndf[0] = df[0].ffill()\nfy_mask = (df[0].astype(str).str.strip() == '2024') & (df[1].astype(str).str.strip() != 'Total')\ndf_fy24 = df[fy_mask]\n\ntotal_cbp = pd.to_numeric(df_fy24[2], errors='coerce')\nenf_total = pd.to_numeric(df_fy24[7], errors='coerce')\nresult = int(enf_total[total_cbp > 250000].sum())",
+   "qid": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#3",
+   "pass1": true,
+   "result": 1041350,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total usbp family unit encounters on the southwest border in fy 2024 months with fewer than 150,000 total encounters",
+   "sheet": "SWB Encounters by Family Status",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "73040",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='SWB Encounters by Family Status', header=None)\ndf[0] = df[0].ffill()\nfy_mask = (df[0].astype(str).str.strip() == '2024') & (df[1].astype(str).str.strip() != 'Total')\ndf_fy24 = df[fy_mask]\n\ntotal_encounters = pd.to_numeric(df_fy24[2], errors='coerce')\nusbp_fam = pd.to_numeric(df_fy24[9], errors='coerce')\nresult = int(usbp_fam[total_encounters < 150000].sum())",
+   "qid": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#4",
+   "pass1": true,
+   "result": 73040,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In fiscal year 2023, did total nationwide CBP enforcement encounters exceed 2.5 million?",
+   "sheet": "CBP Encounter by Type + Region",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='CBP Encounter by Type + Region', header=None)\nrow = df[(df[0].astype(str).str.strip() == '2023') & (df[1].astype(str).str.strip() == 'Total')]\nval = pd.to_numeric(row[7].values[0], errors='coerce')\nresult = 'yes' if val > 2500000 else 'no'",
+   "qid": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#5",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "highest encounter usbp sector on the southwest border in fy 2024",
+   "sheet": "SWB Enc by Sector+Field Ofc",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Tucson, AZ",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='SWB Enc by Sector+Field Ofc', header=None)\nrow_2024 = df[(df[0].astype(str).str.strip() == '2024') & (df[1].astype(str).str.strip() == 'Total')].iloc[0]\n\nsectors = {}\nfor col in range(4, 13):\n    sector_name = str(df.iloc[3, col]).strip()\n    sectors[sector_name] = pd.to_numeric(row_2024[col], errors='coerce')\n\nresult = max(sectors, key=sectors.get)",
+   "qid": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#6",
+   "pass1": true,
+   "result": "Tucson, AZ",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

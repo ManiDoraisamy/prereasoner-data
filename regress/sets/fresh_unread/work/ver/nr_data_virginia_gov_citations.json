@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_citations",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_citations#1",
+   "answer": "14205",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\nresult = int((df['Released'] == 'Y').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_citations#2",
+   "answer": "17302",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\noz = pd.to_numeric(df['Weight (oz)'], errors='coerce')\nresult = int(oz[oz >= 10].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_citations#3",
+   "answer": "43.33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\nlengths = pd.to_numeric(df['Length'], errors='coerce').dropna()\nresult = round(float(lengths.mean()), 2)"
+  },
+  {
+   "id": "nr_data_virginia_gov_citations#4",
+   "answer": "21.13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\nweights = pd.to_numeric(df['Weight (lb)'], errors='coerce').dropna()\nresult = round(float(weights.mean()), 2)"
+  },
+  {
+   "id": "nr_data_virginia_gov_citations#5",
+   "answer": "[\"RED DRUM\", \"SPECKLED TROUT\", \"STRIPED BASS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\nresult = df['Species'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_citations#6",
+   "answer": "BAIT FISHING",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\nresult = str(df['Fishing Type'].value_counts().idxmax())"
+  }
+ ]
+}

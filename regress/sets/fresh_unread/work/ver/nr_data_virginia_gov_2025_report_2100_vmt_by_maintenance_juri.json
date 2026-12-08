@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None)\nsalem_rows = df[(df[1] == 'Salem District') & (df[3].astype(str).str.contains('County'))]\nresult = int((salem_rows[21].fillna(0).astype(float) == 0).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#2",
+   "answer": "111.797",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None)\nnova_rows = df[(df[1] == 'Northern Virginia District') & (~df[3].astype(str).str.contains('Total')) & (df[3].notna())]\nresult = float(nova_rows[18].astype(float).mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#3",
+   "answer": "3919921.769",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None)\nstaunton_rows = df[(df[1] == 'Staunton District') & (df[3].astype(str).str.contains('County'))]\nprimary_dvmt = staunton_rows[15].astype(float)\nresult = float(primary_dvmt[primary_dvmt > 1000000].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#4",
+   "answer": "2607.743",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None)\nbristol_rows = df[(df[1] == 'Bristol District') & (df[3].astype(str).str.contains('County'))]\nfiltered = bristol_rows[bristol_rows[9].astype(float) > 200000]\nresult = float(filtered[29].astype(float).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#5",
+   "answer": "[\"Albemarle County\", \"Fauquier County\", \"Louisa County\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None)\nculpeper_rows = df[(df[1] == 'Culpeper District') & (df[3].astype(str).str.contains('County'))].copy()\nculpeper_rows['total_dvmt'] = culpeper_rows[27].astype(float)\ntop3 = culpeper_rows.sort_values(by='total_dvmt', ascending=False).head(3)\nresult = top3[3].tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri#6",
+   "answer": "Henrico County",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx', sheet_name='Report_2100', header=None)\nrichmond_rows = df[(df[1] == 'Richmond District') & (df[3].isin(['Henrico County', 'Chesterfield County']))].copy()\nrichmond_rows['interstate_dvmt'] = richmond_rows[21].astype(float)\nresult = str(richmond_rows.loc[richmond_rows['interstate_dvmt'].idxmax(), 3])"
+  }
+ ]
+}

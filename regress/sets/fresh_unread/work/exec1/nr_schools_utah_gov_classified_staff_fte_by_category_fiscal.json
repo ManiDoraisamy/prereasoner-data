@@ -1,0 +1,94 @@
+{
+ "id": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal",
+ "file": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx",
+ "questions": [
+  {
+   "question": "how many school districts reported over 1,000 total classified staff fte in fy 2025?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nagency_row = df[df[0].astype(str).str.strip() == 'Agency'].index[0]\ncols = [str(c).strip() for c in df.iloc[agency_row]]\n\nsd_idx = df[df[0].astype(str).str.strip() == 'School Districts'].index[0]\ncs_idx = df[(df.index > sd_idx) & (df[0].astype(str).str.strip() == 'Charter Schools')].index[0]\n\ndistricts = df.iloc[sd_idx + 1:cs_idx].copy()\ndistricts.columns = cols\n\ntotal_col = [c for c in districts.columns if 'Total' in c][0]\ndistricts[total_col] = pd.to_numeric(districts[total_col])\n\nresult = int((districts[total_col] > 1000).sum())",
+   "qid": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#1",
+   "pass1": true,
+   "result": 9,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total district administration fte for school districts with over 1,000 total classified staff in fy 2025",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "224.74",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nagency_row = df[df[0].astype(str).str.strip() == 'Agency'].index[0]\ncols = [str(c).strip() for c in df.iloc[agency_row]]\n\nsd_idx = df[df[0].astype(str).str.strip() == 'School Districts'].index[0]\ncs_idx = df[(df.index > sd_idx) & (df[0].astype(str).str.strip() == 'Charter Schools')].index[0]\n\ndistricts = df.iloc[sd_idx + 1:cs_idx].copy()\ndistricts.columns = cols\n\ntotal_col = [c for c in districts.columns if 'Total' in c][0]\nadmin_col = [c for c in districts.columns if 'LEA Administration' in c][0]\n\ndistricts[total_col] = pd.to_numeric(districts[total_col])\ndistricts[admin_col] = pd.to_numeric(districts[admin_col])\n\nfiltered = districts[districts[total_col] > 1000]\nresult = float(round(filtered[admin_col].sum(), 2))",
+   "qid": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#2",
+   "pass1": true,
+   "result": 224.74,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among school districts with more than 1,000 total classified staff FTE in fiscal year 2025, what was the average total classified staff FTE, rounded to two decimal places?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1911.36",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nagency_row = df[df[0].astype(str).str.strip() == 'Agency'].index[0]\ncols = [str(c).strip() for c in df.iloc[agency_row]]\n\nsd_idx = df[df[0].astype(str).str.strip() == 'School Districts'].index[0]\ncs_idx = df[(df.index > sd_idx) & (df[0].astype(str).str.strip() == 'Charter Schools')].index[0]\n\ndistricts = df.iloc[sd_idx + 1:cs_idx].copy()\ndistricts.columns = cols\n\ntotal_col = [c for c in districts.columns if 'Total' in c][0]\ndistricts[total_col] = pd.to_numeric(districts[total_col])\n\nfiltered = districts[districts[total_col] > 1000]\nresult = float(round(filtered[total_col].mean(), 2))",
+   "qid": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#3",
+   "pass1": true,
+   "result": 1911.36,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the combined instructional paraprofessional FTE for all school districts that reported no library paraprofessionals in fiscal year 2025?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1197.418",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nagency_row = df[df[0].astype(str).str.strip() == 'Agency'].index[0]\ncols = [str(c).strip() for c in df.iloc[agency_row]]\n\nsd_idx = df[df[0].astype(str).str.strip() == 'School Districts'].index[0]\ncs_idx = df[(df.index > sd_idx) & (df[0].astype(str).str.strip() == 'Charter Schools')].index[0]\n\ndistricts = df.iloc[sd_idx + 1:cs_idx].copy()\ndistricts.columns = cols\n\nlib_col = [c for c in districts.columns if 'Library Paraprofessionals' in c][0]\ninst_col = [c for c in districts.columns if 'Instructional Paraprofessionals' in c][0]\n\ndistricts[lib_col] = pd.to_numeric(districts[lib_col])\ndistricts[inst_col] = pd.to_numeric(districts[inst_col])\n\nfiltered = districts[districts[lib_col] == 0]\nresult = float(round(filtered[inst_col].sum(), 3))",
+   "qid": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#4",
+   "pass1": true,
+   "result": 1197.418,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three school districts reported the largest total classified staff FTE in fiscal year 2025?",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Davis District\", \"Jordan District\", \"Granite District\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nagency_row = df[df[0].astype(str).str.strip() == 'Agency'].index[0]\ncols = [str(c).strip() for c in df.iloc[agency_row]]\n\nsd_idx = df[df[0].astype(str).str.strip() == 'School Districts'].index[0]\ncs_idx = df[(df.index > sd_idx) & (df[0].astype(str).str.strip() == 'Charter Schools')].index[0]\n\ndistricts = df.iloc[sd_idx + 1:cs_idx].copy()\ndistricts.columns = cols\n\ntotal_col = [c for c in districts.columns if 'Total' in c][0]\ndistricts[total_col] = pd.to_numeric(districts[total_col])\n\ntop3 = districts.sort_values(by=total_col, ascending=False).head(3)\nresult = top3['Agency'].tolist()",
+   "qid": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#5",
+   "pass1": true,
+   "result": [
+    "Davis District",
+    "Jordan District",
+    "Granite District"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "between davis district and granite district, which had more student support fte in fy 2025?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Granite District",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_classified_staff_fte_by_category_fiscal.xlsx', sheet_name='Sheet1', header=None)\nagency_row = df[df[0].astype(str).str.strip() == 'Agency'].index[0]\ncols = [str(c).strip() for c in df.iloc[agency_row]]\n\nsd_idx = df[df[0].astype(str).str.strip() == 'School Districts'].index[0]\ncs_idx = df[(df.index > sd_idx) & (df[0].astype(str).str.strip() == 'Charter Schools')].index[0]\n\ndistricts = df.iloc[sd_idx + 1:cs_idx].copy()\ndistricts.columns = cols\n\nstudent_col = [c for c in districts.columns if 'Student Support' in c][0]\ndistricts[student_col] = pd.to_numeric(districts[student_col])\n\ndavis_val = districts.loc[districts['Agency'] == 'Davis District', student_col].values[0]\ngranite_val = districts.loc[districts['Agency'] == 'Granite District', student_col].values[0]\n\nresult = 'Granite District' if granite_val > davis_val else 'Davis District'",
+   "qid": "nr_schools_utah_gov_classified_staff_fte_by_category_fiscal#6",
+   "pass1": true,
+   "result": "Granite District",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

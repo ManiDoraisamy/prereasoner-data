@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_austintexas_g_contracts",
+ "answers": [
+  {
+   "id": "nr_data_austintexas_g_contracts#1",
+   "answer": "63",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = int((df['CAT_DSCR'] == 'Commodities (Goods)').sum())"
+  },
+  {
+   "id": "nr_data_austintexas_g_contracts#2",
+   "answer": "162856.49",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = float(df[df['DOC_DEPT_CD'] == 9300]['MA_ITD_ORD_AM'].sum())"
+  },
+  {
+   "id": "nr_data_austintexas_g_contracts#3",
+   "answer": "777400",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = float(df[df['DOC_DEPT_CD'] == 9300]['MA_PRCH_LMT_AM'].mean())"
+  },
+  {
+   "id": "nr_data_austintexas_g_contracts#4",
+   "answer": "13.184",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = float(df['DOC_VERS_NO'].mean())"
+  },
+  {
+   "id": "nr_data_austintexas_g_contracts#5",
+   "answer": "Capital Contracting Office",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = str(df['CONTRACT_CONTACT_NM'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_austintexas_g_contracts#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = 'yes' if (df['SO_DOC_CD'] == 'CSP').any() else 'no'"
+  }
+ ]
+}

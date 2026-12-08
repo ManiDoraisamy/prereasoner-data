@@ -1,0 +1,334 @@
+FILE nr_doe_mass_edu_inter_district_school_choice_receiving_d.xlsx (Excel workbook) with 1 sheet(s): ["status_post"]
+
+### Sheet "status_post": 330 rows x 7 columns (Excel rows 1..330, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=School Choice Receiving District Status
+r2: A=Each year, school committees decide whether their district will participate in the school ...
+r3: A=If they choose not to participate, they must take a vote prior to June 1. Districts report...
+r4: A=the results are listed below. Some districts choose to accept new students, but only in ce...
+r5: A=If districts do not formally restrict enrollment to certain grades, assume that all grades...
+r6: A=asterisk enroll school choice students who were accepted in prior years, but are not plann...
+r7: (blank)
+r8: A=LEA | B=District | C=Note | D=2025-2026\nStatus | E=2025-2026 \nSpecified grades | F=2026-2027\nStatus | G=2026-20027 \nSpecified grades
+r9: A=0001 | B=Abington | C=0 | D=No | E=0 | F=No | G=0
+r10: A=0003 | B=Acushnet | C=0 | D=No | E=0 | F=No | G=0
+r11: A=0005 | B=Agawam | C=0 | D=Yes | E=1, 7, 9 | F=Yes | G=1, 7, 9
+r12: A=0007 | B=Amesbury | C=0 | D=Yes | E=K02, 6011 | F=Yes | G=Not specified0 Contact the district
+r13: A=0008 | B=Amherst | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r14: A=0009 | B=Andover | C=0 | D=No | E=0 | F=No | G=0
+r15: A=0010 | B=Arlington | C=0 | D=No | E=0 | F=No | G=0
+r16: A=0014 | B=Ashland | C=0 | D=Yes | E=K012 | F=Yes | G=K04, 7, 9012
+r17: A=0016 | B=Attleboro | C=0 | D=No | E=0 | F=No | G=0
+r18: A=0017 | B=Auburn | C=0 | D=Yes | E=6011 | F=Yes | G=6012
+r19: A=0018 | B=Avon | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r20: A=0020 | B=Barnstable | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r21: A=0023 | B=Bedford | C=0 | D=No | E=0 | F=No | G=0
+r22: A=0024 | B=Belchertown | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K010
+r23: A=0025 | B=Bellingham | C=0 | D=Yes | E=2, 4, 6, 8, 10012 | F=Yes | G=Not specified0 Contact the district
+r24: A=0026 | B=Belmont | C=0 | D=No | E=0 | F=No | G=0
+r25: A=0027 | B=Berkley | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r26: A=0030 | B=Beverly | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r27: A=0031 | B=Billerica | C=0 | D=No | E=0 | F=No | G=0
+r28: A=0035 | B=Boston | C=0 | D=No | E=0 | F=No | G=0
+r29: A=0036 | B=Bourne | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r30: A=0038 | B=Boxford | C=0 | D=No | E=0 | F=No | G=0
+r31: A=0040 | B=Braintree | C=0 | D=No | E=0 | F=No | G=0
+r32: A=0041 | B=Brewster | C=0 | D=No | E=0 | F=No | G=0
+r33: A=0043 | B=Brimfield | C=0 | D=No | E=0 | F=No | G=0
+r34: A=0044 | B=Brockton | C=0 | D=Yes | E=8012 | F=Yes | G=6, 9012
+r35: A=0045 | B=Brookfield | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K04
+r36: A=0046 | B=Brookline | C=0 | D=No | E=0 | F=No | G=0
+r37: A=0048 | B=Burlington | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r38: A=0049 | B=Cambridge | C=0 | D=No | E=0 | F=No | G=0
+r39: A=0050 | B=Canton | C=0 | D=No | E=0 | F=No | G=0
+r40: A=0051 | B=Carlisle | C=0 | D=No | E=0 | F=No | G=0
+r41: A=0052 | B=Carver | C=0 | D=Yes | E=K, 9012 | F=Yes | G=K01, 9012
+r42: A=0056 | B=Chelmsford | C=0 | D=Yes | E=9 | F=Yes | G=9
+r43: A=0057 | B=Chelsea | C=0 | D=No | E=0 | F=No | G=0
+r44: A=0061 | B=Chicopee | C=0 | D=Yes | E=105 | F=Yes | G=105
+r45: A=0063 | B=Clarksburg | C=0 | D=Yes | E=1 | F=Yes | G=Not specified0 Contact the district
+r46: A=0064 | B=Clinton | C=0 | D=Yes | E=K, 5012 | F=Yes | G=K, 5012
+r47: A=0065 | B=Cohasset | C=0 | D=No | E=0 | F=No | G=0
+r48: A=0067 | B=Concord | C=0 | D=No | E=0 | F=No | G=0
+r49: A=0068 | B=Conway | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r50: A=0071 | B=Danvers | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=1011
+r51: A=0072 | B=Dartmouth | C=0 | D=Yes | E=9012 | F=Yes | G=9012
+r52: A=0073 | B=Dedham | C=0 | D=No | E=0 | F=No | G=0
+r53: A=0074 | B=Deerfield | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r54: A=0077 | B=Douglas | C=0 | D=Yes | E=K, 2012 | F=Yes | G=K012
+r55: A=0078 | B=Dover | C=0 | D=No | E=0 | F=No | G=0
+r56: A=0079 | B=Dracut | C=0 | D=Yes | E=K012 | F=Yes | G=K012
+r57: A=0082 | B=Duxbury | C=0 | D=No | E=0 | F=No | G=0
+r58: A=0083 | B=East Bridgewater | C=0 | D=Yes | E=7012 | F=Yes | G=7012
+r59: A=0085 | B=Eastham | C=0 | D=No | E=0 | F=No | G=0
+r60: A=0086 | B=Easthampton | C=0 | D=Yes | E=K01, 9012 | F=Yes | G=Not specified0 Contact the district
+r61: A=0087 | B=East Longmeadow | C=0 | D=Yes | E=6, 9 | F=Yes | G=1, 3, 6, 9
+r62: A=0088 | B=Easton | C=0 | D=No | E=0 | F=No | G=0
+r63: A=0089 | B=Edgartown | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r64: A=0091 | B=Erving | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K, 306
+r65: A=0093 | B=Everett | C=0 | D=No | E=0 | F=No | G=0
+r66: A=0094 | B=Fairhaven | C=0 | D=No | E=0 | F=Yes | G=K, 12
+r67: A=0095 | B=Fall River | C=0 | D=Yes | E=6012 | F=Yes | G=Not specified0 Contact the district
+r68: A=0096 | B=Falmouth | C=0 | D=Yes | E=K011 | F=Yes | G=K011
+r69: A=0097 | B=Fitchburg | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r70: A=0098 | B=Florida | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K04
+r71: A=0099 | B=Foxborough | C=0 | D=No | E=0 | F=No | G=0
+r72: A=0100 | B=Framingham | C=0 | D=No | E=0 | F=No | G=0
+r73: A=0101 | B=Franklin | C=0 | D=No | E=0 | F=No
+r74: A=0103 | B=Gardner | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r75: A=0105 | B=Georgetown | C=0 | D=Yes | E=8011 | F=Yes | G=6011
+r76: A=0107 | B=Gloucester | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r77: A=0109 | B=Gosnold | C=0 | D=No | E=0 | F=No | G=0
+r78: A=0110 | B=Grafton | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r79: A=0111 | B=Granby | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=102, 4012
+r80: A=0114 | B=Greenfield | C=0 | D=Yes | E=K, 2, 4, 9010 | F=Yes | G=Not specified0 Contact the district
+r81: A=0117 | B=Hadley | C=0 | D=Yes | E=K012 | F=Yes | G=K02, 405, 7012
+r82: A=0118 | B=Halifax | C=0 | D=No | E=0 | F=No | G=0
+r83: A=0121 | B=Hancock | C=* | D=No | E=0 | F=No | G=0
+r84: A=0122 | B=Hanover | C=0 | D=No | E=0 | F=No | G=0
+r85: A=0125 | B=Harvard | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=7012
+r86: A=0127 | B=Hatfield | C=0 | D=Yes | E=K012 | F=Yes | G=Not specified0 Contact the district
+r87: A=0128 | B=Haverhill | C=* | D=No | E=0 | F=No | G=0
+r88: A=0131 | B=Hingham | C=0 | D=No | E=0 | F=No | G=0
+r89: A=0133 | B=Holbrook | C=0 | D=Yes | E=9011 | F=Yes | G=9011
+r90: A=0135 | B=Holland | C=0 | D=Yes | E=K01, 304, 6 | F=Yes | G=K03, 5
+r91: A=0136 | B=Holliston | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K01, 307, 9011
+r92: A=0137 | B=Holyoke | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r93: A=0138 | B=Hopedale | C=0 | D=Yes | E=K, 203, 7010 | F=Yes | G=Not specified0 Contact the district
+r94: A=0139 | B=Hopkinton | C=0 | D=No | E=0 | F=No | G=0
+r95: A=0141 | B=Hudson | C=0 | D=Yes | E=102, 507 | F=Yes | G=Not specified0 Contact the district
+r96: A=0142 | B=Hull | C=0 | D=No | E=0 | F=Yes | G=Not specified0 Contact the district
+r97: A=0144 | B=Ipswich | C=0 | D=Yes | E=105 | F=Yes | G=2, 4, 6, 9
+r98: A=0145 | B=Kingston | C=0 | D=No | E=0 | F=No | G=0
+r99: A=0149 | B=Lawrence | C=0 | D=No | E=0 | F=No | G=0
+r100: A=0150 | B=Lee | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K012
+r101: A=0151 | B=Leicester | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r102: A=0152 | B=Lenox | C=0 | D=Yes | E=K, 40 6, 9 | F=Yes | G=K03, 506, 8, 10
+r103: A=0153 | B=Leominster | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r104: A=0154 | B=Leverett | C=0 | D=Yes | E=K03, 506 | F=Yes | G=Not specified0 Contact the district
+r105: A=0155 | B=Lexington | C=0 | D=No | E=0 | F=No | G=0
+r106: A=0157 | B=Lincoln | C=0 | D=No | E=0 | F=No | G=0
+r107: A=0158 | B=Littleton | C=0 | D=Yes | E=K, 203, 507, 9012 | F=Yes | G=K01, 304, 6, 8012
+r108: A=0159 | B=Longmeadow | C=0 | D=Yes | E=5 | F=Yes | G=Not specified0 Contact the district
+r109: A=0160 | B=Lowell | C=0 | D=No | E=0 | F=No | G=0
+r110: A=0161 | B=Ludlow | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r111: A=0162 | B=Lunenburg | C=0 | D=Yes | E=2, 5, 809 | F=Yes | G=9010
+r112: A=0163 | B=Lynn | C=0 | D=No | E=0 | F=No | G=0
+r113: A=0164 | B=Lynnfield | C=0 | D=No | E=0 | F=No | G=0
+r114: A=0165 | B=Malden | C=0 | D=No | E=0 | F=No | G=0
+r115: A=0167 | B=Mansfield | C=0 | D=Yes | E=6010 | F=Yes | G=6, 9010
+r116: A=0168 | B=Marblehead | C=0 | D=No | E=0 | F=No | G=0
+r117: A=0169 | B=Marion | C=0 | D=No | E=0 | F=No | G=0
+r118: A=0170 | B=Marlborough | C=0 | D=No | E=0 | F=No | G=0
+r119: A=0171 | B=Marshfield | C=0 | D=No | E=0 | F=No | G=0
+r120: A=0172 | B=Mashpee | C=0 | D=Yes | E=102, 4010 | F=Yes | G=Not specified0 Contact the district
+r121: A=0173 | B=Mattapoisett | C=0 | D=Yes | E=506 | F=Yes | G=1, 6
+r122: A=0174 | B=Maynard | C=0 | D=Yes | E=K01, 3, 607, 9010 | F=Yes | G=K02, 4010
+r123: A=0175 | B=Medfield | C=0 | D=No | E=0 | F=No | G=0
+r124: A=0176 | B=Medford | C=0 | D=No | E=0 | F=No | G=0
+r125: A=0177 | B=Medway | C=0 | D=Yes | E=K05, 7012 | F=Yes | G=K, 3, 8012
+r126: A=0178 | B=Melrose | C=0 | D=No | E=0 | F=No | G=0
+r127: A=0181 | B=Methuen | C=0 | D=No | E=0 | F=Yes | G=1, 2, 4
+r128: A=0182 | B=Middleborough | C=* | D=Yes | E=K | F=No | G=0
+r129: A=0184 | B=Middleton | C=0 | D=No | E=0 | F=No | G=0
+r130: A=0185 | B=Milford | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r131: A=0186 | B=Millbury | C=0 | D=Yes | E=7012 | F=Yes | G=7012
+r132: A=0187 | B=Millis | C=0 | D=Yes | E=K05, 708, 10012 | F=Yes | G=K012
+r133: A=0189 | B=Milton | C=0 | D=No | E=0 | F=No | G=0
+r134: A=0191 | B=Monson | C=0 | D=Yes | E=K05, 709 | F=Yes | G=K02, 506, 8011
+r135: A=0196 | B=Nahant | C=0 | D=No | E=0 | F=No | G=0
+r136: A=0197 | B=Nantucket | C=0 | D=No | E=0 | F=No | G=0
+r137: A=0198 | B=Natick | C=* | D=No | E=0 | F=No | G=0
+r138: A=0199 | B=Needham | C=0 | D=No | E=0 | F=No | G=0
+r139: A=0201 | B=New Bedford | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r140: A=0204 | B=Newburyport | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r141: A=0207 | B=Newton | C=0 | D=No | E=0 | F=No | G=0
+r142: A=0208 | B=Norfolk | C=0 | D=No | E=0 | F=No | G=0
+r143: A=0209 | B=North Adams | C=0 | D=Yes | E=K03, 7012 | F=Yes | G=Not specified0 Contact the district
+r144: A=0210 | B=Northampton | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r145: A=0211 | B=North Andover | C=0 | D=No | E=0 | F=No | G=0
+r146: A=0212 | B=North Attleborough | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r147: A=0213 | B=Northborough | C=0 | D=No | E=0 | F=No | G=0
+r148: A=0214 | B=Northbridge | C=0 | D=Yes | E=6012 | F=Yes | G=8012
+r149: A=0215 | B=North Brookfield | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r150: A=0217 | B=North Reading | C=0 | D=No | E=0 | F=No | G=0
+r151: A=0218 | B=Norton | C=0 | D=Yes | E=7, 9010 | F=Yes | G=9010
+r152: A=0219 | B=Norwell | C=0 | D=No | E=0 | F=No | G=0
+r153: A=0220 | B=Norwood | C=0 | D=No | E=0 | F=No | G=0
+r154: A=0221 | B=Oak Bluffs | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r155: A=0223 | B=Orange | C=* | D=No | E=0 | F=No | G=0
+r156: A=0224 | B=Orleans | C=0 | D=No | E=0 | F=Yes | G=K
+r157: A=0226 | B=Oxford | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K012
+r158: A=0227 | B=Palmer | C=0 | D=Yes | E=6012 | F=Yes | G=4, 7012
+r159: A=0229 | B=Peabody | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r160: A=0230 | B=Pelham | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r161: A=0231 | B=Pembroke | C=0 | D=No | E=0 | F=No | G=0
+r162: A=0234 | B=Petersham | C=0 | D=Yes | E=K, 12 | F=Yes | G=K03, 5
+r163: A=0236 | B=Pittsfield | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r164: A=0238 | B=Plainville | C=0 | D=No | E=0 | F=No | G=0
+r165: A=0239 | B=Plymouth | C=0 | D=No | E=0 | F=No | G=0
+r166: A=0240 | B=Plympton | C=0 | D=No | E=0 | F=No | G=0
+r167: A=0242 | B=Provincetown | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r168: A=0243 | B=Quincy | C=0 | D=No | E=0 | F=No | G=0
+r169: A=0244 | B=Randolph | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r170: A=0246 | B=Reading | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r171: A=0248 | B=Revere | C=0 | D=No | E=0 | F=No | G=0
+r172: A=0249 | B=Richmond | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K02, 4
+r173: A=0250 | B=Rochester | C=0 | D=No | E=0 | F=No | G=0
+r174: A=0251 | B=Rockland | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r175: A=0252 | B=Rockport | C=0 | D=Yes | E=K, 3, 607, 9 | F=Yes | G=K01, 3, 5, 7, 9
+r176: A=0253 | B=Rowe | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K06
+r177: A=0258 | B=Salem | C=0 | D=Yes | E=K05, 9012 | F=Yes | G=K05, 9012
+r178: A=0261 | B=Sandwich | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K, 2, 405, 7011
+r179: A=0262 | B=Saugus | C=0 | D=No | E=0 | F=No | G=0
+r180: A=0263 | B=Savoy | C=0 | D=Yes | E=K | F=Yes | G=K05
+r181: A=0264 | B=Scituate | C=0 | D=No | E=0 | F=No | G=0
+r182: A=0265 | B=Seekonk | C=0 | D=Yes | E=9012 | F=Yes | G=9012
+r183: A=0266 | B=Sharon | C=0 | D=No | E=0 | F=No | G=0
+r184: A=0269 | B=Sherborn | C=0 | D=No | E=0 | F=No | G=0
+r185: A=0271 | B=Shrewsbury | C=* | D=No | E=0 | F=No
+r186: A=0272 | B=Shutesbury | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=1, 4, 6
+r187: A=0273 | B=Somerset | C=0 | D=No | E=0 | F=No | G=0
+r188: A=0274 | B=Somerville | C=0 | D=No | E=0 | F=No | G=0
+r189: A=0275 | B=Southampton | C=0 | D=Yes | E=K | F=Yes | G=Not specified0 Contact the district
+r190: A=0276 | B=Southborough | C=0 | D=No | E=0 | F=No | G=0
+r191: A=0277 | B=Southbridge | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r192: A=0278 | B=South Hadley | C=0 | D=Yes | E=203, 506, 8011 | F=Yes | G=K02, 4, 607, 9011
+r193: A=0281 | B=Springfield | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r194: A=0284 | B=Stoneham | C=0 | D=No | E=0 | F=No | G=0
+r195: A=0285 | B=Stoughton | C=0 | D=No | E=0 | F=No | G=0
+r196: A=0287 | B=Sturbridge | C=0 | D=No | E=0 | F=No | G=0
+r197: A=0288 | B=Sudbury | C=0 | D=No | E=0 | F=No | G=0
+r198: A=0289 | B=Sunderland | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r199: A=0290 | B=Sutton | C=0 | D=Yes | E=6, 9011 | F=Yes | G=6, 9011
+r200: A=0291 | B=Swampscott | C=0 | D=No | E=0 | F=No | G=0
+r201: A=0292 | B=Swansea | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=9012
+r202: A=0293 | B=Taunton | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r203: A=0295 | B=Tewksbury | C=0 | D=No | E=0 | F=No | G=0
+r204: A=0296 | B=Tisbury | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r205: A=0298 | B=Topsfield | C=0 | D=No | E=0 | F=No | G=0
+r206: A=0300 | B=Truro | C=0 | D=Yes | E=K06 | F=Yes | G=K06
+r207: A=0301 | B=Tyngsborough | C=0 | D=Yes | E=K012 | F=Yes | G=K012
+r208: A=0304 | B=Uxbridge | C=0 | D=Yes | E=1, 3012 | F=Yes | G=8012
+r209: A=0305 | B=Wakefield | C=0 | D=Yes | E=9012 | F=Yes | G=9012
+r210: A=0306 | B=Wales | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=106
+r211: A=0307 | B=Walpole | C=0 | D=No | E=0 | F=No | G=0
+r212: A=0308 | B=Waltham | C=0 | D=No | E=0 | F=No | G=0
+r213: A=0309 | B=Ware | C=0 | D=Yes | E=K012 | F=Yes | G=K, 4, 6012
+r214: A=0310 | B=Wareham | C=0 | D=Yes | E=K012 | F=Yes | G=Not specified0 Contact the district
+r215: A=0312 | B=Warwick | C=0 | D=Yes | E=K04 | F=Yes | G=K04
+r216: A=0314 | B=Watertown | C=0 | D=No | E=0 | F=No
+r217: A=0315 | B=Wayland | C=0 | D=No | E=0 | F=No | G=0
+r218: A=0316 | B=Webster | C=0 | D=Yes | E=K, 2, 9012 | F=Yes | G=Not specified0 Contact the district
+r219: A=0317 | B=Wellesley | C=0 | D=No | E=0 | F=No | G=0
+r220: A=0318 | B=Wellfleet | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K04
+r221: A=0321 | B=Westborough | C=0 | D=No | E=0 | F=No | G=0
+r222: A=0322 | B=West Boylston | C=0 | D=Yes | E=6012 | F=Yes | G=6012
+r223: A=0323 | B=West Bridgewater | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r224: A=0325 | B=Westfield | C=0 | D=Yes | E=K05, 9012 | F=Yes | G=K012
+r225: A=0326 | B=Westford | C=0 | D=Yes | E=K01, 3010 | F=Yes | G=K, 2, 408
+r226: A=0327 | B=Westhampton | C=0 | D=Yes | E=K, 12 | F=Yes | G=Not specified0 Contact the district
+r227: A=0330 | B=Weston | C=0 | D=No | E=0 | F=No | G=0
+r228: A=0331 | B=Westport | C=0 | D=Yes | E=4, 9010 | F=Yes | G=9, 10
+r229: A=0332 | B=West Springfield | C=* | D=No | E=0 | F=No | G=0
+r230: A=0335 | B=Westwood | C=0 | D=No | E=0 | F=No | G=0
+r231: A=0336 | B=Weymouth | C=0 | D=No | E=0 | F=No | G=0
+r232: A=0337 | B=Whately | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r233: A=0340 | B=Williamsburg | C=0 | D=Yes | E=K03, 5 | F=Yes | G=K04, 6
+r234: A=0342 | B=Wilmington | C=0 | D=No | E=0 | F=No | G=0
+r235: A=0343 | B=Winchendon | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K03, 6012
+r236: A=0344 | B=Winchester | C=0 | D=No | E=0 | F=No | G=0
+r237: A=0346 | B=Winthrop | C=0 | D=No | E=0 | F=No | G=0
+r238: A=0347 | B=Woburn | C=0 | D=No | E=0 | F=No | G=0
+r239: A=0348 | B=Worcester | C=0 | D=Yes | E=0 | F=Yes | G=Not specified0 Contact the district
+r240: A=0349 | B=Worthington | C=0 | D=Yes | E=1, 2, 4 | F=Yes | G=K, 2, 305
+r241: A=0350 | B=Wrentham | C=0 | D=No | E=0 | F=No | G=0
+r242: A=0406 | B=Northampton Smith | C=0 | D=No | E=0 | F=No | G=0
+r243: A=0600 | B=Acton Boxborough | C=* | D=No | E=0 | F=No | G=0
+r244: A=0603 | B=Hoosac Valley | C=* | D=Yes | E=K02, 5, 7012 | F=No | G=0
+r245: A=0605 | B=Amherst Pelham | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r246: A=0610 | B=Ashburnham Westminster | C=0 | D=Yes | E=9012 | F=Yes | G=9012
+r247: A=0615 | B=Athol Royalston | C=0 | D=Yes | E=K, 2, 405, 9012 | F=Yes | G=Not specified0 Contact the district
+r248: A=0616 | B=Ayer Shirley | C=0 | D=Yes | E=K09 | F=Yes | G=9012
+r249: A=0618 | B=Berkshire Hills | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r250: A=0620 | B=Berlin Boylston | C=0 | D=Yes | E=7, 10 | F=Yes | G=K012
+r251: A=0622 | B=Blackstone Millville | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r252: A=0625 | B=Bridgewater Raynham | C=* | D=Yes | E=9 | F=No | G=0
+r253: A=0632 | B=Chesterfield Goshen | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r254: A=0635 | B=Central Berkshire | C=0 | D=Yes | E=K05, 7,  9012 | F=Yes | G=K06, 8010
+r255: A=0640 | B=Concord Carlisle | C=0 | D=No | E=0 | F=No | G=0
+r256: A=0645 | B=Dennis Yarmouth | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r257: A=0650 | B=Dighton Rehoboth | C=0 | D=Yes | E=9012 | F=Yes | G=9012
+r258: A=0655 | B=Dover Sherborn | C=0 | D=No | E=0 | F=No | G=0
+r259: A=0658 | B=Dudley Charlton | C=0 | D=Yes | E=5012 | F=Yes | G=5012
+r260: A=0660 | B=Nauset | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=7, 9012
+r261: A=0662 | B=Farmington River | C=0 | D=Yes | E=K06 | F=Yes | G=K06
+r262: A=0665 | B=Freetown Lakeville | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r263: A=0670 | B=Frontier | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r264: A=0672 | B=Gateway | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r265: A=0673 | B=Groton Dunstable | C=0 | D=Yes | E=9, 10 | F=Yes | G=9010
+r266: A=0674 | B=Gill Montague | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=K012
+r267: A=0675 | B=Hamilton Wenham | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r268: A=0680 | B=Hampden Wilbraham | C=0 | D=Yes | E=1, 5, 9 | F=Yes | G=9
+r269: A=0683 | B=Hampshire | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r270: A=0685 | B=Hawlemont | C=0 | D=Yes | E=K06 | F=Yes | G=Not specified0 Contact the district
+r271: A=0690 | B=King Philip | C=0 | D=No | E=0 | F=No | G=0
+r272: A=0695 | B=Lincoln Sudbury | C=0 | D=No | E=0 | F=No | G=0
+r273: A=0698 | B=Manchester Essex | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=6, 9
+r274: A=0700 | B=Marthas Vineyard | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r275: A=0705 | B=Masconomet | C=0 | D=Yes | E=7, 9 | F=Yes | G=9
+r276: A=0710 | B=Mendon Upton | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r277: A=0712 | B=Monomoy | C=0 | D=Yes | E=K, 209 | F=Yes | G=K, 309, 11
+r278: A=0715 | B=Mount Greylock | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r279: A=0717 | B=Mohawk Trail | C=0 | D=Yes | E=K012 | F=Yes | G=Not specified0 Contact the district
+r280: A=0720 | B=Narragansett | C=0 | D=Yes | E=206, 8011 | F=Yes | G=5, 6, 9
+r281: A=0725 | B=Nashoba | C=0 | D=Yes | E=308, 10012 | F=Yes | G=4, 6012
+r282: A=0728 | B=New Salem Wendell | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=203
+r283: A=0730 | B=Northboro Southboro | C=0 | D=No | E=0 | F=No | G=0
+r284: A=0735 | B=North Middlesex | C=0 | D=No | E=0 | F=Yes | G=9011
+r285: A=0740 | B=Old Rochester | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r286: A=0745 | B=Pentucket | C=* | D=Yes | E=9012 | F=No | G=0
+r287: A=0750 | B=Pioneer Valley | C=0 | D=Yes | E=7, 9010 | F=Yes | G=1012
+r288: A=0753 | B=Quabbin | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r289: A=0755 | B=Ralph C Mahar | C=0 | D=Yes | E=7012 | F=Yes | G=7,9,10,12
+r290: A=0760 | B=Silver Lake | C=* | D=No | E=0 | F=No | G=0
+r291: A=0763 | B=Somerset Berkley | C=0 | D=Yes | E=9 | F=Yes | G=9
+r292: A=0765 | B=Southern Berkshire | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r293: A=0766 | B=Southwick Tolland Granville | C=0 | D=Yes | E=K02, 5, 7012 | F=Yes | G=K02, 4012
+r294: A=0767 | B=Spencer East Brookfield | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r295: A=0770 | B=Tantasqua | C=0 | D=Yes | E=708 | F=Yes | G=709
+r296: A=0773 | B=Triton | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r297: A=0774 | B=Upisland | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r298: A=0775 | B=Wachusett | C=0 | D=Yes | E=9010 | F=Yes | G=Not specified0 Contact the district
+r299: A=0778 | B=Quaboag | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r300: A=0780 | B=Whitman Hanson | C=0 | D=Yes | E=K, 11 | F=Yes | G=K010
+r301: A=0801 | B=Assabet Valley | C=0 | D=No | E=0 | F=No | G=0
+r302: A=0805 | B=Blackstone Valley | C=0 | D=No | E=0 | F=No | G=0
+r303: A=0806 | B=Blue Hills | C=0 | D=No | E=0 | F=No | G=0
+r304: A=0810 | B=Bristol Plymouth | C=0 | D=No | E=0 | F=No | G=0
+r305: A=0815 | B=Cape Cod | C=0 | D=No | E=0 | F=No | G=0
+r306: A=0817 | B=Essex North Shore | C=0 | D=No | E=0 | F=No | G=0
+r307: A=0818 | B=Franklin County | C=0 | D=No | E=0 | F=No | G=0
+r308: A=0821 | B=Greater Fall River | C=0 | D=No | E=0 | F=No | G=0
+r309: A=0823 | B=Greater Lawrence | C=0 | D=No | E=0 | F=No | G=0
+r310: A=0825 | B=Greater New Bedford | C=0 | D=No | E=0 | F=No | G=0
+r311: A=0828 | B=Greater Lowell | C=0 | D=No | E=0 | F=No | G=0
+r312: A=0829 | B=South Middlesex | C=0 | D=No | E=0 | F=No | G=0
+r313: A=0830 | B=Minuteman | C=0 | D=No | E=0 | F=No | G=0
+r314: A=0832 | B=Montachusett | C=0 | D=Yes | E=10012 | F=Yes | G=10012
+r315: A=0851 | B=Northern Berkshire | C=0 | D=No | E=0 | F=No | G=0
+r316: A=0852 | B=Nashoba Valley | C=0 | D=No | E=0 | F=No | G=0
+r317: A=0853 | B=Northeast Metropolitan | C=0 | D=No | E=0 | F=No | G=0
+r318: A=0855 | B=Old Colony | C=0 | D=No | E=0 | F=No | G=0
+r319: A=0860 | B=Pathfinder | C=0 | D=Yes | E=Not specified0 Contact the district | F=Yes | G=Not specified0 Contact the district
+r320: A=0871 | B=Shawsheen Valley | C=0 | D=No | E=0 | F=No | G=0
+r321: A=0872 | B=Southeastern | C=0 | D=No | E=0 | F=No | G=0
+r322: A=0873 | B=South Shore | C=0 | D=No | E=0 | F=No | G=0
+r323: A=0876 | B=Southern Worcester | C=0 | D=No | E=0 | F=No | G=0
+r324: A=0878 | B=Tri County | C=0 | D=No | E=0 | F=No | G=0
+r325: A=0879 | B=Upper Cape Cod | C=0 | D=No | E=0 | F=No | G=0
+r326: A=0885 | B=Whittier | C=* | D=No | E=0 | F=No | G=0
+r327: A=0910 | B=Bristol County | C=0 | D=No | E=0 | F=No | G=0
+r328: A=0915 | B=Norfolk County | C=0 | D=No | E=0 | F=No | G=0
+r329: A=Note: | B=The * means that the district is not accepting new enrollment, but they have school choice...
+r330: A=End of Worksheet

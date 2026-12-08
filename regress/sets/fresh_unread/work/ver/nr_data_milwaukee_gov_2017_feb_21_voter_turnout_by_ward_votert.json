@@ -1,0 +1,30 @@
+{
+ "id": "nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert",
+ "answers": [
+  {
+   "id": "nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert#1",
+   "answer": "16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert.xlsx', sheet_name='Sheet1')\nresult = int((df['Percent Voter Turnout'] > 20).sum())"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert#2",
+   "answer": "16611",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert.xlsx', sheet_name='Sheet1')\nresult = int(df.loc[df['Ballots Cast Total'] > 300, 'Registered Voters Total'].sum())"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert#4",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert.xlsx', sheet_name='Sheet1')\nblank_col = [c for c in df.columns if 'Blank' in str(c)][0]\nresult = int(df.loc[df['Registered Voters Total'] > 2000, blank_col].sum())"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert#5",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert.xlsx', sheet_name='Sheet1')\nresult = 'yes' if (df['Percent Voter Turnout'] >= 30).any() else 'no'"
+  },
+  {
+   "id": "nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert#6",
+   "answer": "[\"138\", \"132\", \"168\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_milwaukee_gov_2017_feb_21_voter_turnout_by_ward_votert.xlsx', sheet_name='Sheet1')\ntop_wards = df.sort_values(by='Ballots Cast Total', ascending=False).head(3)['Ward'].astype(str).tolist()\nresult = top_wards"
+  }
+ ]
+}

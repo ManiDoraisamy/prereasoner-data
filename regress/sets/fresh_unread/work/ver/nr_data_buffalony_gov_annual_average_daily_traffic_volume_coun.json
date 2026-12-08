@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun",
+ "answers": [
+  {
+   "id": "nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun#1",
+   "answer": "7394",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun.csv')\nresult = int((df['County'].str.strip() == 'Niagara').sum())"
+  },
+  {
+   "id": "nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun#2",
+   "answer": "22267661",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun.csv')\nresult = int(df['AADT Cars'].dropna().sum())"
+  },
+  {
+   "id": "nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun#3",
+   "answer": "9414",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun.csv')\nresult = int(round(df['AADT'].dropna().mean()))"
+  },
+  {
+   "id": "nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun#4",
+   "answer": "4848",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun.csv')\nresult = int(round(df['AADT Cars'].dropna().mean()))"
+  },
+  {
+   "id": "nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun#5",
+   "answer": "2024",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun.csv')\nresult = str(int(df['AADT Year'].dropna().value_counts().index[0]))"
+  },
+  {
+   "id": "nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun#6",
+   "answer": "[\"Erie\", \"Niagara\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun.csv')\nresult = df['County'].value_counts().head(2).index.tolist()"
+  }
+ ]
+}

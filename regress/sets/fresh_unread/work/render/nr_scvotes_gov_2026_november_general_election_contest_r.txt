@@ -1,0 +1,88 @@
+FILE nr_scvotes_gov_2026_november_general_election_contest_r.xlsx (Excel workbook) with 1 sheet(s): ["Report"]
+
+### Sheet "Report": 4463 rows x 8 columns (Excel rows 1..4463, columns A..H)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=County | B=ContestId | C=ContestName | D=DetailId | E=DetailName | F=OriginalCount | G=AuditCount | H=Difference
+r2: A=Abbeville County | B=Straight Party_:1 | C=Straight Party | D=BC | E=Ballots Cast | F=9082 | G=9082 | H=0
+r3: A=Abbeville County | B=Straight Party_:1 | C=Straight Party | D=United Citizens1 | E=United Citizens | F=12 | G=12 | H=0
+r4: A=Abbeville County | B=Straight Party_:1 | C=Straight Party | D=Green2 | E=Green | F=14 | G=14 | H=0
+r5: A=Abbeville County | B=Straight Party_:1 | C=Straight Party | D=Republican3 | E=Republican | F=3719 | G=3719 | H=0
+r6: A=Abbeville County | B=Straight Party_:1 | C=Straight Party | D=Libertarian4 | E=Libertarian | F=19 | G=19 | H=0
+r7: A=Abbeville County | B=Straight Party_:1 | C=Straight Party | D=Democratic5 | E=Democratic | F=2276 | G=2276 | H=0
+r8: A=Abbeville County | B=Straight Party_:1 | C=Straight Party | D=Constitution6 | E=Constitution | F=1 | G=1 | H=0
+r9: A=Abbeville County | B=Governor and Lieutenant Governor_:2 | C=Governor and Lieutenant Governor | D=BC | E=Ballots Cast | F=9082 | G=9082 | H=0
+r10: A=Abbeville County | B=Governor and Lieutenant Governor_:2 | C=Governor and Lieutenant Governor | D=Michael Addison / Candace Brewer1 | E=Michael Addison / Candace Brewer | F=72 | G=72 | H=0
+r11: A=Abbeville County | B=Governor and Lieutenant Governor_:2 | C=Governor and Lieutenant Governor | D=Walid Hakim / Arnold E Karr2 | E=Walid Hakim / Arnold E Karr | F=36 | G=36 | H=0
+r12: A=Abbeville County | B=Governor and Lieutenant Governor_:2 | C=Governor and Lieutenant Governor | D=Alan Wilson / Mike Reichenbach3 | E=Alan Wilson / Mike Reichenbach | F=5739 | G=5739 | H=0
+r13: A=Abbeville County | B=Governor and Lieutenant Governor_:2 | C=Governor and Lieutenant Governor | D=Jermaine Johnson / Sam Skardon4 | E=Jermaine Johnson / Sam Skardon | F=3158 | G=3158 | H=0
+r14: A=Abbeville County | B=Secretary of State_:3 | C=Secretary of State | D=BC | E=Ballots Cast | F=9082 | G=9082 | H=0
+r15: A=Abbeville County | B=Secretary of State_:3 | C=Secretary of State | D=Mark Hammond1 | E=Mark Hammond | F=5831 | G=5831 | H=0
+r16: A=Abbeville County | B=Secretary of State_:3 | C=Secretary of State | D=Jason Belton2 | E=Jason Belton | F=3144 | G=3144 | H=0
+r17: A=Abbeville County | B=State Treasurer_:4 | C=State Treasurer | D=BC | E=Ballots Cast | F=9082 | G=9082 | H=0
+r18: A=Abbeville County | B=State Treasurer_:4 | C=State Treasurer | D=Curtis Loftis1 | E=Curtis Loftis | F=5835 | G=5835 | H=0
+r19: A=Abbeville County | B=State Treasurer_:4 | C=State Treasurer | D=Vincent Coe2 | E=Vincent Coe | F=3131 | G=3131 | H=0
+r20: A=Abbeville County | B=Attorney General_:5 | C=Attorney General | D=BC | E=Ballots Cast | F=9082 | G=9082 | H=0
+r21: A=Abbeville County | B=Attorney General_:5 | C=Attorney General | D=David Stumbo1 | E=David Stumbo | F=5933 | G=5933 | H=0
+r22: A=Abbeville County | B=Attorney General_:5 | C=Attorney General | D=Richard Hricik2 | E=Richard Hricik | F=3049 | G=3049 | H=0
+r23: A=Abbeville County | B=Comptroller General_:6 | C=Comptroller General | D=BC | E=Ballots Cast | F=9082 | G=9082 | H=0
+r24: A=Abbeville County | B=Comptroller General_:6 | C=Comptroller General | D=Mike Burkhold1 | E=Mike Burkhold | F=5744 | G=5744 | H=0
+r25: A=Abbeville County | B=Comptroller General_:6 | C=Comptroller General | D=Tiffany Boozer2 | E=Tiffany Boozer | F=3207 | G=3207 | H=0
+r26: A=Abbeville County | B=State Superintendent of Education_:7 | C=State Superintendent of Education | D=BC | E=Ballots Cast | F=9082 | G=9082 | H=0
+r27: A=Abbeville County | B=State Superintendent of Education_:7 | C=State Superintendent of Education | D=Baba Amin Ojuok1 | E=Baba Amin Ojuok | F=65 | G=65 | H=0
+r28: A=Abbeville County | B=State Superintendent of Education_:7 | C=State Superintendent of Education | D=Ellen Weaver2 | E=Ellen Weaver | F=5645 | G=5645 | H=0
+r29: A=Abbeville County | B=State Superintendent of Education_:7 | C=State Superintendent of Education | D=Sylvia Wright3 | E=Sylvia Wright | F=3275 | G=3275 | H=0
+r30: A=Abbeville County | B=Commissioner of Agriculture_:8 | C=Commissioner of Agriculture | D=BC | E=Ballots Cast | F=9082 | G=9082 | H=0
+r31: A=Abbeville County | B=Commissioner of Agriculture_:8 | C=Commissioner of Agriculture | D=Chris Nelums1 | E=Chris Nelums | F=51 | G=51 | H=0
+r32: A=Abbeville County | B=Commissioner of Agriculture_:8 | C=Commissioner of Agriculture | D=Cody Simpson2 | E=Cody Simpson | F=5738 | G=5738 | H=0
+r33: A=Abbeville County | B=Commissioner of Agriculture_:8 | C=Commissioner of Agriculture | D=Michael Sullens3 | E=Michael Sullens | F=123 | G=123 | H=0
+r34: A=Abbeville County | B=Commissioner of Agriculture_:8 | C=Commissioner of Agriculture | D=DeShawn Blanding4 | E=DeShawn Blanding | F=3082 | G=3082 | H=0
+r35: A=Abbeville County | B=U.S. Senate_:9 | C=U.S. Senate | D=BC | E=Ballots Cast | F=9082 | G=9082 | H=0
+... sampled rows:
+r454: A=Bamberg County | B=Straight Party_:1 | C=Straight Party | D=Libertarian4 | E=Libertarian | F=6 | G=6 | H=0
+r578: A=Barnwell County | B=School Trustee District 2_:17 | C=SCHOOL TRUSTEE DIST 2 | D=BC | E=Ballots Cast | F=1468 | G=1468 | H=0
+r628: A=Beaufort County | B=State House of Representatives District 120_:11 | C=STATE HOUSE OF REPS. DISTRICT 120 | D=Weston Newton1 | E=Weston Newton | F=11236 | G=11236 | H=0
+r705: A=Beaufort County | B=Public Service District Hilton Head District 5_:19 | C=Public Service District Hilton Head District 5 | D=BC | E=Ballots Cast | F=2555 | G=2555 | H=0
+r1186: A=Chester County | B=U.S. House of Representatives District 5_:10 | C=U.S. HOR DIST 5 | D=Wes Climer1 | E=Wes Climer | F=5893 | G=5893 | H=0
+r1295: A=Chesterfield County | B=Soil and Water District Commission_:15 | C=Soil and Water District Commission | D=Roger Smith2 | E=Roger Smith | F=4496 | G=4495 | H=-1
+r1365: A=Clarendon County | B=County Council District 1_:15 | C=COUNTY COUNCIL DIST 1 | D=BC | E=Ballots Cast | F=3725 | G=3725 | H=0
+r1462: A=Colleton County | B=Soil and Water District Commission_:17 | C=SOIL AND WATER DISTRICT COMMISSION | D=Calvin Bailey1 | E=Calvin Bailey | F=4256 | G=4256 | H=0
+r1466: A=Colleton County | B=School Board District 2_:18 | C=SCHOOL BOARD DIST 2 | D=Donna Miller2 | E=Donna Miller | F=371 | G=371 | H=0
+r1510: A=Darlington County | B=Commissioner of Agriculture_:8 | C=Commissioner of Agriculture | D=Michael Sullens3 | E=Michael Sullens | F=273 | G=273 | H=0
+r1721: A=Edgefield County | B=Straight Party_:1 | C=Straight Party | D=Libertarian4 | E=Libertarian | F=8 | G=8 | H=0
+r1726: A=Edgefield County | B=Governor and Lieutenant Governor_:2 | C=Governor and Lieutenant Governor | D=Walid Hakim / Arnold E Karr2 | E=Walid Hakim / Arnold E Karr | F=41 | G=41 | H=0
+r1861: A=Fairfield County | B=County Council District 5_:16 | C=County Council DIST 5 | D=Shana L Harper1 | E=Shana L Harper | F=270 | G=270 | H=0
+r1909: A=Florence County | B=State Superintendent of Education_:7 | C=State Superintendent of Education | D=Ellen Weaver2 | E=Ellen Weaver | F=21871 | G=21872 | H=1
+r2203: A=Greenville County | B=County Council District 26_:16 | C=County Council District 26 | D=BC | E=Ballots Cast | F=18800 | G=18800 | H=0
+r2486: A=Horry County | B=State House of Representatives District 58_:11 | C=STATE HOUSE DIST 58 | D=BC | E=Ballots Cast | F=15720 | G=15720 | H=0
+r2547: A=Horry County | B=Board of Education District 7_:18 | C=BOARD OF EDUC DIST 7 | D=Sonya Sasser1 | E=Sonya Sasser | F=5348 | G=5347 | H=-1
+r2650: A=Kershaw County | B=Governor and Lieutenant Governor_:2 | C=Governor and Lieutenant Governor | D=Alan Wilson/ Mike Reichenbach3 | E=Alan Wilson/ Mike Reichenbach | F=14047 | G=14046 | H=-1
+r2716: A=Kershaw County | B=Soil and Water District Commission_:20 | C=SOIL AND WATER DISTRICT COMMISSION | D=Jack LaFrage2 | E=Jack LaFrage | F=6597 | G=6597 | H=0
+r2722: A=Kershaw County | B=School Board District 6_:21 | C=SCHOOL BOARD DIST 6 | D=BC | E=Ballots Cast | F=2140 | G=2140 | H=0
+r2918: A=Laurens County | B=Beaverdam-Warrior Creek Watershed Conservation District Beaverdam -  Warrior Creek_:18 | C=Beaverdam-Warrior Creek Watershed Conservation District Beaverdam -  Warrior Creek | D=Maxcy P Hunter Jr1 | E=Maxcy P Hunter Jr | F=893 | G=893 | H=0
+r3092: A=Lexington County | B=School Trustee District 2_:14 | C=School Trustee District 2 | D=Linda Alford- Wooten1 | E=Linda Alford- Wooten | F=8846 | G=8844 | H=-2
+r3318: A=McCormick County | B=Soil and Water District Commission_:15 | C=SOIL AND WATER DISTRICT COMMISSION | D=Edward Deason2 | E=Edward Deason | F=2343 | G=2343 | H=0
+r3333: A=Newberry County | B=Straight Party_:1 | C=Straight Party | D=Republican3 | E=Republican | F=4696 | G=4696 | H=0
+r3704: A=Richland County | B=Straight Party_:1 | C=Straight Party | D=Constitution6 | E=Constitution | F=24 | G=24 | H=0
+r3896: A=Saluda County | B=School Trustee District 3_:17 | C=School Trustee District 3 | D=Gariane P Gunter2 | E=Gariane P Gunter | F=351 | G=351 | H=0
+r3985: A=Spartanburg County | B=State House of Representatives District 36_:11 | C=State HOR DIST 36 | D=Virginia McLean2 | E=Virginia McLean | F=6329 | G=6329 | H=0
+r4106: A=Sumter County | B=State House of Representatives District 51_:11 | C=STATE HOUSE DIST 51 | D=David Weeks1 | E=David Weeks | F=10122 | G=10122 | H=0
+r4390: A=York County | B=State House of Representatives District 26_:11 | C=STATE HOUSE OF REPS. DISTRICT 26 | D=David W Martin1 | E=David W Martin | F=9730 | G=9730 | H=0
+r4404: A=York County | B=State House of Representatives District 47_:11 | C=STATE HOUSE OF REPS. DISTRICT 47 | D=Justin Bennett2 | E=Justin Bennett | F=5816 | G=5816 | H=0
+... last rows:
+r4456: A=York County | B=Fort Mill School District Trustees_:15 | C=Fort Mill School District Trustees | D=Brandon Langford5 | E=Brandon Langford | F=11169 | G=11169 | H=0
+r4457: A=York County | B=Fort Mill School District Trustees_:15 | C=Fort Mill School District Trustees | D=Melissa M Maynard6 | E=Melissa M Maynard | F=11092 | G=11092 | H=0
+r4458: A=York County | B=Fort Mill School District Trustees_:15 | C=Fort Mill School District Trustees | D=Lipi Pratt7 | E=Lipi Pratt | F=12023 | G=12022 | H=-1
+r4459: A=York County | B=Tinker's Creek Watershed Conservation District_:15 | C=TINKERS CREEK WATERSHED | D=BC | E=Ballots Cast | F=1055 | G=1055 | H=0
+r4460: A=York County | B=Tinker's Creek Watershed Conservation District_:15 | C=TINKERS CREEK WATERSHED | D=David J Wilson1 | E=David J Wilson | F=434 | G=434 | H=0
+r4461: A=York County | B=Tinker's Creek Watershed Conservation District_:15 | C=TINKERS CREEK WATERSHED | D=Cheryl Wylie2 | E=Cheryl Wylie | F=307 | G=307 | H=0
+r4462: A=York County | B=Fishing Creek Watershed Conservation District_:18 | C=FISHING CREEK WATERSHED | D=BC | E=Ballots Cast | F=3241 | G=3241 | H=0
+r4463: A=York County | B=Fishing Creek Watershed Conservation District_:18 | C=FISHING CREEK WATERSHED | D=Tim Whitson1 | E=Tim Whitson | F=1839 | G=1839 | H=0
+... column profiles (data rows below Excel row 1):
+  A [County]: {"non_empty": 4462, "distinct": 46, "top_values": {"Anderson County": 169, "Greenville County": 169, "Beaufort County": 157, "Charleston County": 147, "Spartanburg County": 142, "Florence County": 141}}
+  B [ContestId]: {"non_empty": 4462, "distinct": 597, "top_values": {"Straight Party_:1": 324, "Commissioner of Agriculture_:8": 230, "Governor and Lieutenant Governor_:2": 230, "U.S. Senate_:9": 230, "State Superintendent of Education_:7": 184, "Attorney General_:5": 138}}
+  C [ContestName]: {"non_empty": 4462, "distinct": 560, "top_values": {"Straight Party": 324, "Commissioner of Agriculture": 230, "Governor and Lieutenant Governor": 230, "U.S. Senate": 230, "State Superintendent of Education": 180, "Attorney General": 138}}
+  D [DetailId]: {"non_empty": 4462, "distinct": 1364, "top_values": {"BC": 1397, "Annie Andrews3": 46, "Baba Amin Ojuok1": 46, "Chris Nelums1": 46, "Cody Simpson2": 46, "Curtis Loftis1": 46}}
+  E [DetailName]: {"non_empty": 4462, "distinct": 1360, "top_values": {"Ballots Cast": 1397, "Annie Andrews": 46, "Baba Amin Ojuok": 46, "Chris Nelums": 46, "Cody Simpson": 46, "Constitution": 46}}
+  F [OriginalCount]: {"non_empty": 4462, "numeric": 4462, "min": "0", "max": "216633", "sum": "66462549", "distinct": 3044, "top_values": {"17790": 18, "2545": 18, "26064": 18, "6740": 18, "9499": 18, "5531": 17}}
+  G [AuditCount]: {"non_empty": 4462, "numeric": 4462, "min": "0", "max": "216633", "sum": "66456457", "distinct": 3034, "top_values": {"17790": 18, "2545": 18, "26064": 18, "6740": 18, "9499": 18, "5531": 17}}
+  H [Difference]: {"non_empty": 4462, "numeric": 4462, "min": "-3633", "max": "3632", "sum": "-6092", "distinct": 32, "top_values": {"0": 3821, "-1": 314, "-2": 101, "1": 57, "-3": 55, "-4": 36}}

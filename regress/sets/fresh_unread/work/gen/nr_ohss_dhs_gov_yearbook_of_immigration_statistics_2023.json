@@ -1,0 +1,127 @@
+{
+ "id": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023",
+ "file": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx",
+ "questions": [
+  {
+   "question": "During the five-year span from 2019 through 2023, what was the average annual number of defensive asylum grants?",
+   "sheet": "Table 16",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "19110",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 16', header=None)\ndf = df.dropna(how='all')\n# Row 6 (index 5) has headers: Year, Total, Affirmative, Defensive\n# Data starts at row 7 (index 6) through row 40 (index 39)\ndata = df.iloc[6:40].copy()\ndata.columns = ['Year', 'Total', 'Affirmative', 'Defensive']\ndata['Year'] = pd.to_numeric(data['Year'])\ndata['Defensive'] = pd.to_numeric(data['Defensive'])\nspan = data[(data['Year'] >= 2019) & (data['Year'] <= 2023)]\nresult = span['Defensive'].mean()",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#1"
+  },
+  {
+   "question": "How many individual countries in South America accounted for at least 50 affirmative asylum approvals in 2023?",
+   "sheet": "Table 17",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 17', header=None)\n# Region rows are 8 to 14, Country rows start at row 17 (index 16) up to 122 (index 121)\n# South American countries in the table: Brazil, Colombia, Ecuador, Guyana, Peru, Venezuela, Chile, Bolivia (check which appear in Table 17)\nsa_countries = ['Brazil', 'Colombia', 'Ecuador', 'Guyana', 'Peru', 'Venezuela', 'Bolivia', 'Chile', 'Argentina', 'Paraguay', 'Uruguay', 'Suriname']\ncountries_df = df.iloc[17:120][[0, 10]].copy()\ncountries_df.columns = ['Country', '2023']\ncountries_df['2023'] = pd.to_numeric(countries_df['2023'], errors='coerce')\nsa_df = countries_df[countries_df['Country'].isin(sa_countries)]\nresult = int((sa_df['2023'] >= 50).sum())",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#2"
+  },
+  {
+   "question": "total affirmative asylum grants to children across all detailed age brackets under 15 in 2023",
+   "sheet": "Table 18",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4410",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 18', header=None)\n# Age rows: index 14 is 'Under 1 year', 15 is '1 to 4 years', 16 is '5 to 9 years', 17 is '10 to 14 years'\nage_df = df.iloc[14:18].copy()\n# Column 4 (index 4) is Children\nresult = int(pd.to_numeric(age_df[4]).sum())",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#3"
+  },
+  {
+   "question": "total defensive asylum grants in 2023 for the three northern triangle nations",
+   "sheet": "Table 19",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7190",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 19', header=None)\nnt_countries = ['El Salvador', 'Guatemala', 'Honduras']\ncountries_df = df.iloc[17:108][[0, 10]].copy()\ncountries_df.columns = ['Country', '2023']\ncountries_df['2023'] = pd.to_numeric(countries_df['2023'], errors='coerce')\nnt_df = countries_df[countries_df['Country'].isin(nt_countries)]\nresult = int(nt_df['2023'].sum())",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#4"
+  },
+  {
+   "question": "top 3 nationalities with the most defensive asylum grants in 2023",
+   "sheet": "Table 19",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"China, People's Republic\", \"Venezuela\", \"El Salvador\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 19', header=None)\n# Country rows start at index 17 (row 18) and end before 'All other countries1' (row 108, index 107)\ncountries_df = df.iloc[17:107][[0, 10]].copy()\ncountries_df.columns = ['Country', '2023']\ncountries_df['2023'] = pd.to_numeric(countries_df['2023'], errors='coerce')\ntop3 = countries_df.sort_values(by='2023', ascending=False).head(3)\nresult = top3['Country'].tolist()",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#5"
+  },
+  {
+   "question": "In fiscal year 2023, which broad relationship category received more affirmative asylum approvals: principal applicants or spouses?",
+   "sheet": "Table 18",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Principal applicants",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 18', header=None)\n# Row 9 (index 8) is Total row: col 2 is Principal applicants, col 3 is Spouses\nprincipal = pd.to_numeric(df.iloc[8, 2])\nspouses = pd.to_numeric(df.iloc[8, 3])\nresult = 'Principal applicants' if principal > spouses else 'Spouses'",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#6"
+  },
+  {
+   "question": "average affirmative asylum grants per year from 2000 to 2009",
+   "sheet": "Table 16",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "17130",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 16', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if any('Year' in str(val) for val in row.values):\n        header_idx = i\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata = data.dropna(subset=[0])\ndata[0] = pd.to_numeric(data[0], errors='coerce')\ndata[2] = pd.to_numeric(data[2], errors='coerce')\nsub = data[(data[0] >= 2000) & (data[0] <= 2009)]\nresult = int(sub[2].mean())",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#7"
+  },
+  {
+   "question": "In fiscal year 2023, how many affirmative asylum grants were awarded to principal applicants who were 50 years of age or older?",
+   "sheet": "Table 18",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1400",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 18', header=None)\nbrackets = ['50 to 54 years', '55 to 59 years', '60 to 64 years', '65 to 74 years', '75 years and over']\nsub = df[df[0].astype(str).str.strip().isin(brackets)]\nresult = int(pd.to_numeric(sub[2], errors='coerce').sum())",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#8"
+  },
+  {
+   "question": "number of countries with at least 1,000 affirmative asylum grants in 2023",
+   "sheet": "Table 17",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 17', header=None)\nheader_row = None\nfor i, row in df.iterrows():\n    if any(str(v).strip() == '2023' for v in row.values):\n        header_row = i\n        break\n\ncol_2023 = None\nfor j in range(df.shape[1]):\n    if str(df.iloc[header_row, j]).strip() == '2023':\n        col_2023 = j\n        break\n\nstart_idx = None\nend_idx = None\nfor i in range(header_row + 1, len(df)):\n    val = str(df.iloc[i, 0]).strip()\n    if val == 'COUNTRY':\n        start_idx = i + 2\n    elif 'All other countries' in val:\n        end_idx = i\n        break\n\ncountry_df = df.iloc[start_idx:end_idx].copy()\nvals = pd.to_numeric(country_df[col_2023], errors='coerce')\nresult = int((vals >= 1000).sum())",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#9"
+  },
+  {
+   "question": "Among countries that had more than 1,000 defensive asylum grants in fiscal year 2023, what was the combined total number of grants awarded?",
+   "sheet": "Table 19",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "20100",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 19', header=None)\nheader_row = None\nfor i, row in df.iterrows():\n    if any(str(v).strip() == '2023' for v in row.values):\n        header_row = i\n        break\n\ncol_2023 = None\nfor j in range(df.shape[1]):\n    if str(df.iloc[header_row, j]).strip() == '2023':\n        col_2023 = j\n        break\n\nstart_idx = None\nend_idx = None\nfor i in range(header_row + 1, len(df)):\n    val = str(df.iloc[i, 0]).strip()\n    if val == 'COUNTRY':\n        start_idx = i + 2\n    elif 'All other countries' in val:\n        end_idx = i\n        break\n\ncountry_df = df.iloc[start_idx:end_idx].copy()\nvals = pd.to_numeric(country_df[col_2023], errors='coerce')\nresult = int(vals[vals > 1000].sum())",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#10"
+  },
+  {
+   "question": "Which fiscal year between 2010 and 2020 recorded the highest total number of affirmative asylum approvals?",
+   "sheet": "Table 16",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2019",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 16', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if any('Year' in str(val) for val in row.values):\n        header_idx = i\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata = data.dropna(subset=[0])\ndata[0] = pd.to_numeric(data[0], errors='coerce')\ndata[2] = pd.to_numeric(data[2], errors='coerce')\nsub = data[(data[0] >= 2010) & (data[0] <= 2020)]\nbest_row = sub.loc[sub[2].idxmax()]\nresult = str(int(best_row[0]))",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#11"
+  },
+  {
+   "question": "did male principal applicants outnumber female principal applicants for affirmative asylum in 2023?",
+   "sheet": "Table 18",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx', sheet_name='Table 18', header=None)\nsex_idx = None\nfor i, row in df.iterrows():\n    if str(row[0]).strip() == 'SEX':\n        sex_idx = i\n        break\n\nmale_val = None\nfemale_val = None\nfor i in range(sex_idx + 1, sex_idx + 10):\n    val = str(df.iloc[i, 0]).strip()\n    if val == 'Male':\n        male_val = float(df.iloc[i, 2])\n    elif val == 'Female':\n        female_val = float(df.iloc[i, 2])\n    elif val == 'AGE':\n        break\n\nresult = 'yes' if male_val > female_val else 'no'",
+   "qid": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023#12"
+  }
+ ],
+ "rounds": 2
+}

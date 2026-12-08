@@ -1,0 +1,96 @@
+{
+ "id": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra",
+ "file": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx",
+ "questions": [
+  {
+   "question": "number of counties with a 0% current county government surtax rate in 2027",
+   "sheet": "2027 Rates",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\n# Column index 29 corresponds to AD (Current Tax Rate for County Government Levies)\nresult = int((counties[29] == 0).sum())",
+   "qid": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#1",
+   "pass1": true,
+   "result": 8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total 2026 estimated population in counties levying the emergency fire rescue services surtax",
+   "sheet": "2027 Rates",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "42692",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\n# Column index 1 is population, column index 24 (Col Y) is Emergency Fire Rescue Services Surtax\nmask = counties[24].notna() & (counties[24] > 0)\nresult = int(counties.loc[mask, 1].sum())",
+   "qid": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#2",
+   "pass1": true,
+   "result": 42692,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average 2026 estimated population of the counties currently levying the voter-approved indigent care surtax?",
+   "sheet": "2027 Rates",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "197345.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\n# Column index 1 is population, column index 18 (Col S) is Voter-Approved Indigent Care Surtax\nmask = counties[18].notna() & (counties[18] > 0)\nresult = float(counties.loc[mask, 1].mean())",
+   "qid": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#3",
+   "pass1": true,
+   "result": 197345.4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across Florida counties levying the charter county and regional transportation system surtax, what is their combined 2026 estimated population?",
+   "sheet": "2027 Rates",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5931231",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\n# Column index 1 is population, column index 3 (Col D) is Charter County and Regional Transportation System Surtax\nmask = counties[3].notna() & (counties[3] > 0)\nresult = int(counties.loc[mask, 1].sum())",
+   "qid": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#4",
+   "pass1": true,
+   "result": 5931231,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which five Florida counties have the highest 2026 estimated population?",
+   "sheet": "2027 Rates",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Miami-Dade\", \"Broward\", \"Hillsborough\", \"Orange\", \"Palm Beach\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\ncounties[1] = pd.to_numeric(counties[1])\ntop5 = counties.sort_values(by=1, ascending=False).head(5)\nresult = top5[0].tolist()",
+   "qid": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#5",
+   "pass1": true,
+   "result": [
+    "Miami-Dade",
+    "Broward",
+    "Hillsborough",
+    "Orange",
+    "Palm Beach"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "larger 2026 estimated population, orange or hillsborough?",
+   "sheet": "2027 Rates",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Hillsborough",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra.xlsx', sheet_name='2027 Rates', header=None)\ncounties = df.iloc[11:78].copy()\npop_orange = counties.loc[counties[0] == 'Orange', 1].values[0]\npop_hills = counties.loc[counties[0] == 'Hillsborough', 1].values[0]\nresult = 'Hillsborough' if pop_hills > pop_orange else 'Orange'",
+   "qid": "nr_edr_state_fl_us_2027_local_discretionary_sales_surtax_ra#6",
+   "pass1": true,
+   "result": "Hillsborough",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

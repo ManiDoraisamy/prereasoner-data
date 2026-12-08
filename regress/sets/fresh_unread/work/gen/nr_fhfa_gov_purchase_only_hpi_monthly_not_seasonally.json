@@ -1,0 +1,66 @@
+{
+ "id": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally",
+ "file": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx",
+ "questions": [
+  {
+   "question": "sum of unadjusted national home price index for 1991",
+   "sheet": "HPI_PO_monthly_hist",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1213.46",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', header=None)\nheaders = df.iloc[3].astype(str)\nusa_nsa_col, month_col = None, None\nfor col_idx, h in enumerate(headers):\n    h_clean = ' '.join(h.split()).upper()\n    if 'MONTH' in h_clean:\n        month_col = col_idx\n    elif 'USA' in h_clean and 'NSA' in h_clean:\n        usa_nsa_col = col_idx\n\ndata = df.iloc[4:].copy()\ndata[month_col] = pd.to_datetime(data[month_col])\ndata_1991 = data[data[month_col].dt.year == 1991]\nresult = round(float(data_1991[usa_nsa_col].astype(float).sum()), 2)",
+   "qid": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#1"
+  },
+  {
+   "question": "What was the average seasonally adjusted house price index for the Middle Atlantic division across the twelve months of 1991?",
+   "sheet": "HPI_PO_monthly_hist",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "99.5275",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', header=None)\nheaders = df.iloc[3].astype(str)\nmid_atl_sa_col, month_col = None, None\nfor col_idx, h in enumerate(headers):\n    h_clean = ' '.join(h.split()).upper()\n    if 'MONTH' in h_clean:\n        month_col = col_idx\n    elif 'MIDDLE ATLANTIC' in h_clean and '(SA)' in h_clean:\n        mid_atl_sa_col = col_idx\n\ndata = df.iloc[4:].copy()\ndata[month_col] = pd.to_datetime(data[month_col])\ndata_1991 = data[data[month_col].dt.year == 1991]\nresult = round(float(data_1991[mid_atl_sa_col].astype(float).mean()), 4)",
+   "qid": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#2"
+  },
+  {
+   "question": "how many months in 1991 had unadjusted national home price index above 101",
+   "sheet": "HPI_PO_monthly_hist",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', header=None)\nheaders = df.iloc[3].astype(str)\nusa_nsa_col, month_col = None, None\nfor col_idx, h in enumerate(headers):\n    h_clean = ' '.join(h.split()).upper()\n    if 'MONTH' in h_clean:\n        month_col = col_idx\n    elif 'USA' in h_clean and 'NSA' in h_clean:\n        usa_nsa_col = col_idx\n\ndata = df.iloc[4:].copy()\ndata[month_col] = pd.to_datetime(data[month_col])\ndata_1991 = data[data[month_col].dt.year == 1991]\nresult = int((data_1991[usa_nsa_col].astype(float) > 101).sum())",
+   "qid": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#3"
+  },
+  {
+   "question": "What is the total of the unadjusted purchase-only house price index for the Mountain division across all months of 1991?",
+   "sheet": "HPI_PO_monthly_hist",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1217.47",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', header=None)\nheaders = df.iloc[3].astype(str)\nmtn_nsa_col, month_col = None, None\nfor col_idx, h in enumerate(headers):\n    h_clean = ' '.join(h.split()).upper()\n    if 'MONTH' in h_clean:\n        month_col = col_idx\n    elif 'MOUNTAIN' in h_clean and 'NSA' in h_clean:\n        mtn_nsa_col = col_idx\n\ndata = df.iloc[4:].copy()\ndata[month_col] = pd.to_datetime(data[month_col])\ndata_1991 = data[data[month_col].dt.year == 1991]\nresult = round(float(data_1991[mtn_nsa_col].astype(float).sum()), 2)",
+   "qid": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#4"
+  },
+  {
+   "question": "month when unadjusted national home price index peaked",
+   "sheet": "HPI_PO_monthly_hist",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2026-05",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', header=None)\nheaders = df.iloc[3].astype(str)\nusa_nsa_col, month_col = None, None\nfor col_idx, h in enumerate(headers):\n    h_clean = ' '.join(h.split()).upper()\n    if 'MONTH' in h_clean:\n        month_col = col_idx\n    elif 'USA' in h_clean and 'NSA' in h_clean:\n        usa_nsa_col = col_idx\n\ndata = df.iloc[4:].copy()\ndata[usa_nsa_col] = data[usa_nsa_col].astype(float)\nmax_idx = data[usa_nsa_col].idxmax()\npeak_date = pd.to_datetime(data.loc[max_idx, month_col])\nresult = peak_date.strftime('%Y-%m')",
+   "qid": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#5"
+  },
+  {
+   "question": "In September 2026, was the unadjusted purchase-only house price index for the New England division higher than that for the Pacific division?",
+   "sheet": "HPI_PO_monthly_hist",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally.xlsx', sheet_name='HPI_PO_monthly_hist', header=None)\nheaders = df.iloc[3].astype(str)\nmonth_col, ne_col, pac_col = None, None, None\nfor col_idx, h in enumerate(headers):\n    h_clean = ' '.join(h.split()).upper()\n    if 'MONTH' in h_clean:\n        month_col = col_idx\n    elif 'NEW ENGLAND' in h_clean and 'NSA' in h_clean:\n        ne_col = col_idx\n    elif 'PACIFIC' in h_clean and 'NSA' in h_clean:\n        pac_col = col_idx\n\ndata = df.iloc[4:].copy()\ndata[month_col] = pd.to_datetime(data[month_col])\nrow_target = data[data[month_col] == '2026-09-01'].iloc[0]\nne_val = float(row_target[ne_col])\npac_val = float(row_target[pac_col])\nresult = 'yes' if ne_val > pac_val else 'no'",
+   "qid": "nr_fhfa_gov_purchase_only_hpi_monthly_not_seasonally#6"
+  }
+ ]
+}

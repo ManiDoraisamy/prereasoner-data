@@ -1,0 +1,35 @@
+{
+ "id": "nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta",
+ "answers": [
+  {
+   "id": "nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta#4",
+   "answer": "4.46",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta.xlsx', sheet_name='combined statistical areas')\nrates = pd.to_numeric(df[df['Data Type'] == 'Unemployment Rate']['AVG 2025'], errors='coerce')\nresult = round(float(rates.mean()), 2)"
+  },
+  {
+   "id": "nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta#1",
+   "answer": "2",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta.xlsx', sheet_name='combined statistical areas')\ndf.columns = [re.sub(r'\\s+', ' ', str(c)).strip() for c in df.columns]\ncol_2024 = [c for c in df.columns if '2024' in c][0]\ncol_type = [c for c in df.columns if 'data type' in c.lower()][0]\n\ndf_ur = df[df[col_type].astype(str).str.strip().str.lower() == 'unemployment rate'].copy()\ndf_ur[col_2024] = pd.to_numeric(df_ur[col_2024], errors='coerce')\nresult = int((df_ur[col_2024] > 5.0).sum())"
+  },
+  {
+   "id": "nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta#2",
+   "answer": "22666",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta.xlsx', sheet_name='micropolitan areas')\ndf.columns = [re.sub(r'\\s+', ' ', str(c)).strip() for c in df.columns]\ncol_2023 = [c for c in df.columns if '2023' in c][0]\ncol_type = [c for c in df.columns if 'data type' in c.lower()][0]\n\ndf_unemp = df[df[col_type].astype(str).str.strip().str.lower() == 'unemployment'].copy()\nresult = int(pd.to_numeric(df_unemp[col_2023], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta#3",
+   "answer": "316501",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta.xlsx', sheet_name='combined statistical areas')\ndf.columns = [re.sub(r'\\s+', ' ', str(c)).strip() for c in df.columns]\ncol_2024 = [c for c in df.columns if '2024' in c][0]\ncol_area = [c for c in df.columns if 'area' in c.lower()][0]\ncol_type = [c for c in df.columns if 'data type' in c.lower()][0]\n\ndf[col_2024] = pd.to_numeric(df[col_2024], errors='coerce')\nur = df[df[col_type].astype(str).str.strip().str.lower() == 'unemployment rate']\nqualifying_areas = ur[ur[col_2024] < 4.5][col_area].unique()\n\nlf = df[(df[col_type].astype(str).str.strip().str.lower() == 'labor force') & (df[col_area].isin(qualifying_areas))]\nresult = int(lf[col_2024].sum())"
+  },
+  {
+   "id": "nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta#5",
+   "answer": "[\"Ottawa Micropolitan Statistical Area\", \"Quincy-MO Micropolitan Statistical Area\", \"Marion-Herrin Micropolitan Statistical Area\"]",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta.xlsx', sheet_name='micropolitan areas')\ndf.columns = [re.sub(r'\\s+', ' ', str(c)).strip() for c in df.columns]\ncol_2024 = [c for c in df.columns if '2024' in c][0]\ncol_area = [c for c in df.columns if 'area' in c.lower()][0]\ncol_type = [c for c in df.columns if 'data type' in c.lower()][0]\n\nlf = df[df[col_type].astype(str).str.strip().str.lower() == 'labor force'].copy()\nlf[col_2024] = pd.to_numeric(lf[col_2024], errors='coerce')\ntop3 = lf.sort_values(by=col_2024, ascending=False).head(3)\nresult = top3[col_area].astype(str).str.strip().tolist()"
+  },
+  {
+   "id": "nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta#6",
+   "answer": "2010",
+   "program": "import pandas as pd\nimport re\n\ndf = pd.read_excel('nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta.xlsx', sheet_name='State_US_MSAs')\ndf.columns = [re.sub(r'\\s+', ' ', str(c)).strip() for c in df.columns]\ncol_area = [c for c in df.columns if 'area' in c.lower()][0]\ncol_type = [c for c in df.columns if 'data type' in c.lower()][0]\n\nrow = df[(df[col_area].astype(str).str.strip() == 'United States') & (df[col_type].astype(str).str.strip().str.lower() == 'unemployment rate')]\n\nyear_cols = {}\nfor c in df.columns:\n    m = re.search(r'\\b(19\\d\\d|20\\d\\d)\\b', str(c))\n    if m:\n        year = int(m.group(1))\n        if 1990 <= year <= 2025:\n            year_cols[c] = str(year)\n\ns = row[list(year_cols.keys())].iloc[0]\ns = pd.to_numeric(s, errors='coerce')\nmax_col = s.idxmax()\nresult = year_cols[max_col]"
+  }
+ ]
+}

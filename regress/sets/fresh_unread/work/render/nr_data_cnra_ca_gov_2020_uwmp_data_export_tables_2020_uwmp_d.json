@@ -1,0 +1,606 @@
+{
+ "file": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx",
+ "sheets": [
+  {
+   "name": "Notes",
+   "rows": 7,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "2-1_Retail",
+   "rows": 544,
+   "cols": 10,
+   "shown_whole": false
+  },
+  {
+   "name": "2-2",
+   "rows": 445,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "2-3",
+   "rows": 445,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "2-4_Retail",
+   "rows": 339,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "2-4_Wholesale",
+   "rows": 248,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "2-4_Wholesale_(addl)",
+   "rows": 52,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "3-1_Retail",
+   "rows": 412,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "3-1_Wholesale",
+   "rows": 52,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "4-1_Retail",
+   "rows": 2850,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "4-1_Wholesale",
+   "rows": 178,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "4-2_Retail",
+   "rows": 2776,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "4-2_Wholesale",
+   "rows": 173,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "4-3_Retail",
+   "rows": 1234,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "4-3_Wholesale",
+   "rows": 63,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "4-4_Retail",
+   "rows": 2116,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "4-4_Wholesale",
+   "rows": 171,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "4-5_Retail",
+   "rows": 412,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "5-1",
+   "rows": 412,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "5-1_(addl)",
+   "rows": 412,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "5-2",
+   "rows": 412,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "5-2_(addl)",
+   "rows": 412,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "6-1_Retail",
+   "rows": 478,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "6-1_Retail_(addl)",
+   "rows": 412,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "6-1_Wholesale",
+   "rows": 21,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "6-1_Wholesale_(addl)",
+   "rows": 52,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "6-2_Retail",
+   "rows": 640,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "6-2_Retail_(addl)",
+   "rows": 412,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "6-3_Retail",
+   "rows": 399,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "6-3_Retail_(addl)",
+   "rows": 412,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "6-3_Wholesale",
+   "rows": 11,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "6-3_Wholesale_(addl)",
+   "rows": 52,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "6-4_Retail",
+   "rows": 5426,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "6-4_Retail_(addl)",
+   "rows": 418,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "6-4_Wholesale",
+   "rows": 32,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "6-4_Wholesale_(addl)",
+   "rows": 52,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "6-5_Retail",
+   "rows": 5344,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "6-5_Retail_(addl)",
+   "rows": 412,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "6-5_Wholesale",
+   "rows": 28,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "6-5_Wholesale_(addl)",
+   "rows": 52,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "6-6_Retail",
+   "rows": 371,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "6-6_Retail_(addl)",
+   "rows": 412,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "6-7_Retail",
+   "rows": 458,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "6-7_Retail_(addl)",
+   "rows": 412,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "6-7_Wholesale",
+   "rows": 54,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "6-7_Wholesale_(addl)",
+   "rows": 52,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "6-8_Retail",
+   "rows": 1177,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "6-8_Wholesale",
+   "rows": 129,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "6-8",
+   "rows": 18,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "6-9_Retail",
+   "rows": 1283,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "6-9_Wholesale",
+   "rows": 117,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "7-1_Retail",
+   "rows": 3993,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "7-1_Retail_(addl)",
+   "rows": 500,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "7-1_Wholesale",
+   "rows": 505,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "7-1_Wholesale_(addl)",
+   "rows": 64,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "7-2_Retail",
+   "rows": 823,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "7-2_Wholesale",
+   "rows": 101,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "7-3_Retail",
+   "rows": 823,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "7-3_Wholesale",
+   "rows": 103,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "7-4_Retail",
+   "rows": 4933,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "7-4_Wholesale",
+   "rows": 613,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "7-5",
+   "rows": 444,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "8-1",
+   "rows": 2659,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "8-2",
+   "rows": 10574,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "8-3",
+   "rows": 3703,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "10-1_Retail",
+   "rows": 1826,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "10-1_Wholesale",
+   "rows": 180,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "10-1_Wholesale_(addl)",
+   "rows": 52,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Introduction",
+   "rows": 412,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_0",
+   "rows": 445,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_1",
+   "rows": 455,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_2",
+   "rows": 96,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_3",
+   "rows": 9081,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_4",
+   "rows": 9081,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_4-A",
+   "rows": 2878,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_4-B",
+   "rows": 9535,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_5",
+   "rows": 9081,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_6",
+   "rows": 455,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_7",
+   "rows": 94,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_7-A",
+   "rows": 70,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_7-E",
+   "rows": 1011,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_VF_Table_7-F",
+   "rows": 70,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_CF_Introduction",
+   "rows": 412,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_CF_Table_0",
+   "rows": 445,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_CF_Table_2",
+   "rows": 412,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_CF_Table_3",
+   "rows": 412,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_CF_Table_4",
+   "rows": 455,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_CF_Table_4-A",
+   "rows": 817,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_CF_Table_4-B",
+   "rows": 455,
+   "cols": 15,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_CF_Table_5",
+   "rows": 455,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "SB_X7-7_CF_Table_9",
+   "rows": 455,
+   "cols": 15,
+   "shown_whole": null
+  },
+  {
+   "name": "0-1A",
+   "rows": 432,
+   "cols": 40,
+   "shown_whole": null
+  },
+  {
+   "name": "0-1B",
+   "rows": 441,
+   "cols": 25,
+   "shown_whole": null
+  },
+  {
+   "name": "0-1C",
+   "rows": 5209,
+   "cols": 20,
+   "shown_whole": null
+  },
+  {
+   "name": "0-1C_(addl)",
+   "rows": 436,
+   "cols": 14,
+   "shown_whole": null
+  },
+  {
+   "name": "0-2",
+   "rows": 431,
+   "cols": 39,
+   "shown_whole": null
+  },
+  {
+   "name": "Regional_Alliance_UWMP_Question",
+   "rows": 11,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "Regional_Alliance_Summary",
+   "rows": 108,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "UWMP_Note_Fields",
+   "rows": 5834,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "Supplemental_Water_Supplier_Inf",
+   "rows": 491,
+   "cols": 4,
+   "shown_whole": null
+  }
+ ],
+ "chars": 231970
+}

@@ -1,0 +1,66 @@
+{
+ "id": "nr_doe_mass_edu_chapter_70_district_profiles",
+ "file": "nr_doe_mass_edu_chapter_70_district_profiles.xlsx",
+ "questions": [
+  {
+   "question": "In the summary profile for Abington, what was the foundation enrollment reported for fiscal year 2020?",
+   "sheet": "Summary",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2105",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_district_profiles.xlsx', sheet_name='Summary', header=None)\nrow = df[(df[0] == 2020) | (df[2] == 'FY20')]\nresult = int(row.iloc[0, 3])",
+   "qid": "nr_doe_mass_edu_chapter_70_district_profiles#1"
+  },
+  {
+   "question": "How many years in Abington's summary table from FY93 through FY26 had foundation enrollment strictly greater than 2,200?",
+   "sheet": "Summary",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_district_profiles.xlsx', sheet_name='Summary', header=None)\ndata_rows = df.iloc[6:40]\nvalid = data_rows[pd.to_numeric(data_rows[3], errors='coerce') > 2200]\nresult = len(valid)",
+   "qid": "nr_doe_mass_edu_chapter_70_district_profiles#2"
+  },
+  {
+   "question": "abington sum of ch 70 aid from fy20 to fy25",
+   "sheet": "Summary",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "71467334",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_district_profiles.xlsx', sheet_name='Summary', header=None)\ndata_rows = df.iloc[6:40].copy()\ndata_rows[0] = pd.to_numeric(data_rows[0], errors='coerce')\nsubset = data_rows[(data_rows[0] >= 2020) & (data_rows[0] <= 2025)]\nresult = int(subset[8].sum())",
+   "qid": "nr_doe_mass_edu_chapter_70_district_profiles#3"
+  },
+  {
+   "question": "abington mean foundation enrollment across fy15 to fy19",
+   "sheet": "Summary",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1963.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_district_profiles.xlsx', sheet_name='Summary', header=None)\ndata_rows = df.iloc[6:40].copy()\ndata_rows[0] = pd.to_numeric(data_rows[0], errors='coerce')\nsubset = data_rows[(data_rows[0] >= 2015) & (data_rows[0] <= 2019)]\nresult = float(subset[3].mean())",
+   "qid": "nr_doe_mass_edu_chapter_70_district_profiles#4"
+  },
+  {
+   "question": "abington total required local contribution from fy10 to fy14",
+   "sheet": "Summary",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "61457426",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_district_profiles.xlsx', sheet_name='Summary', header=None)\ndata_rows = df.iloc[6:40].copy()\ndata_rows[0] = pd.to_numeric(data_rows[0], errors='coerce')\nsubset = data_rows[(data_rows[0] >= 2010) & (data_rows[0] <= 2014)]\nresult = int(subset[7].sum())",
+   "qid": "nr_doe_mass_edu_chapter_70_district_profiles#5"
+  },
+  {
+   "question": "In the Codes sheet, how many entries list an operational code (opcode15) equal to 1, excluding the state total?",
+   "sheet": "Codes",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "319",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_district_profiles.xlsx', sheet_name='Codes', header=None)\ndata_rows = df.iloc[3:448]\nresult = int((data_rows[6] == 1).sum())",
+   "qid": "nr_doe_mass_edu_chapter_70_district_profiles#6"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate",
+ "answers": [
+  {
+   "id": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#1",
+   "answer": "13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='SWP Contractor Table')\nresult = int((df['Delivery Type'].astype(str).str.strip() == 'Article 21').sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#2",
+   "answer": "16.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='WSIP 1995HTD SWP Data', header=None)\ndates = pd.to_datetime(df.iloc[5:, 0], errors='coerce')\n# Feather WD is column index 1 (B)\ncol_feather = None\nfor c in range(df.shape[1]):\n    if str(df.iloc[1, c]).strip() == 'Feather WD':\n        col_feather = c\n        break\nvals = pd.to_numeric(df.iloc[5:, col_feather], errors='coerce')\nmask = dates.dt.year == 1922\nresult = round(float(vals[mask].sum()), 2)"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#3",
+   "answer": "3.99",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='WSIP 1995HTD SWP Data', header=None)\n# Row 5 (Excel row 6) is 1921-10-31\nfrsa_cols = [c for c in range(df.shape[1]) if str(df.iloc[2, c]).strip() == 'FRSA Contractor Delivery']\noct_1921_idx = df.index[pd.to_datetime(df.iloc[:, 0], errors='coerce') == pd.Timestamp('1921-10-31')][0]\nvals = pd.to_numeric(df.iloc[oct_1921_idx, frsa_cols], errors='coerce')\nresult = round(float(vals.mean()), 2)"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#4",
+   "answer": "9.62",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='WSIP 1995HTD SWP Data', header=None)\ndates = pd.to_datetime(df.iloc[5:, 0], errors='coerce')\ncol_yuba = [c for c in range(df.shape[1]) if str(df.iloc[1, c]).strip() == 'Yuba City' and str(df.iloc[2, c]).strip() == 'Table A'][0]\nvals = pd.to_numeric(df.iloc[5:, col_yuba], errors='coerce')\nmask = dates.dt.year == 1922\nresult = round(float(vals[mask].sum()), 2)"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#5",
+   "answer": "Southern California Area",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='SWP Contractor Table')\nresult = str(df['Region'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx', sheet_name='SWP Contractor Table')\nmask = (df['Contractor'].astype(str).str.strip() == 'Solano County WA') & (df['Delivery Type'].astype(str).str.strip() == 'Article 21')\nresult = 'yes' if mask.any() else 'no'"
+  }
+ ]
+}

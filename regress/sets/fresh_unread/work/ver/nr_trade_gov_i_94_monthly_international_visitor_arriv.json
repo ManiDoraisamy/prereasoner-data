@@ -1,0 +1,35 @@
+{
+ "id": "nr_trade_gov_i_94_monthly_international_visitor_arriv",
+ "answers": [
+  {
+   "id": "nr_trade_gov_i_94_monthly_international_visitor_arriv#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_2020_04 = [c for c in df.columns if '2020-04' in str(df.iloc[0, c])][0]\nregions = ['AFRICA', 'ASIA', 'CARIBBEAN', 'CENTRAL AMERICA', 'EASTERN EUROPE', 'WESTERN EUROPE', 'MIDDLE EAST', 'OCEANIA', 'SOUTH AMERICA']\nsub = df[df[1].astype(str).str.strip().str.upper().isin(regions)]\nvals = pd.to_numeric(sub[col_2020_04], errors='coerce')\nresult = int((vals < 1000).sum())"
+  },
+  {
+   "id": "nr_trade_gov_i_94_monthly_international_visitor_arriv#2",
+   "answer": "1683",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_2020_04 = [c for c in df.columns if '2020-04' in str(df.iloc[0, c])][0]\nregions = ['AFRICA', 'ASIA', 'CARIBBEAN', 'CENTRAL AMERICA', 'EASTERN EUROPE', 'WESTERN EUROPE', 'MIDDLE EAST', 'OCEANIA', 'SOUTH AMERICA']\nsub = df[df[1].astype(str).str.strip().str.upper().isin(regions)]\nvals = pd.to_numeric(sub[col_2020_04], errors='coerce')\nresult = float(vals.mean())"
+  },
+  {
+   "id": "nr_trade_gov_i_94_monthly_international_visitor_arriv#3",
+   "answer": "12358",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_2020_04 = [c for c in df.columns if '2020-04' in str(df.iloc[0, c])][0]\nregions = ['AFRICA', 'ASIA', 'CARIBBEAN', 'CENTRAL AMERICA', 'EASTERN EUROPE', 'WESTERN EUROPE', 'MIDDLE EAST', 'OCEANIA', 'SOUTH AMERICA']\nsub = df[df[1].astype(str).str.strip().str.upper().isin(regions)]\nvals = pd.to_numeric(sub[col_2020_04], errors='coerce')\nresult = int(vals[vals >= 1000].sum())"
+  },
+  {
+   "id": "nr_trade_gov_i_94_monthly_international_visitor_arriv#4",
+   "answer": "636362",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_2020_01 = [c for c in df.columns if '2020-01' in str(df.iloc[0, c])][0]\ntarget_regions = ['CARIBBEAN', 'CENTRAL AMERICA', 'SOUTH AMERICA']\nsub = df[df[1].astype(str).str.strip().str.upper().isin(target_regions)]\nresult = int(pd.to_numeric(sub[col_2020_01], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_trade_gov_i_94_monthly_international_visitor_arriv#5",
+   "answer": "[\"ASIA\", \"WESTERN EUROPE\", \"SOUTH AMERICA\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_2020_01 = [c for c in df.columns if '2020-01' in str(df.iloc[0, c])][0]\nregions = ['AFRICA', 'ASIA', 'CARIBBEAN', 'CENTRAL AMERICA', 'EASTERN EUROPE', 'WESTERN EUROPE', 'MIDDLE EAST', 'OCEANIA', 'SOUTH AMERICA']\nsub = df[df[1].astype(str).str.strip().str.upper().isin(regions)].copy()\nsub['val'] = pd.to_numeric(sub[col_2020_01], errors='coerce')\nsub = sub.sort_values(by='val', ascending=False)\nresult = list(sub[1].iloc[:3])"
+  },
+  {
+   "id": "nr_trade_gov_i_94_monthly_international_visitor_arriv#6",
+   "answer": "CENTRAL AMERICA",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx', sheet_name='Monthly', header=None)\ncol_2020_01 = [c for c in df.columns if '2020-01' in str(df.iloc[0, c])][0]\nsub = df[df[1].astype(str).str.strip().str.upper().isin(['CENTRAL AMERICA', 'CARIBBEAN'])].copy()\nsub['val'] = pd.to_numeric(sub[col_2020_01], errors='coerce')\nresult = str(sub.sort_values(by='val', ascending=False)[1].iloc[0])"
+  }
+ ]
+}

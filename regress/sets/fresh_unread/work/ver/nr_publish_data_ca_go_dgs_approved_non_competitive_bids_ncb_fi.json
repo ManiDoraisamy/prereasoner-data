@@ -1,0 +1,35 @@
+{
+ "id": "nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi",
+ "answers": [
+  {
+   "id": "nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi#1",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi.xlsx', sheet_name='Sheet1', skiprows=2)\nmatches = df[df['Requesting Organization'].str.contains('Delta Stewardship Council', case=False, na=False)]\nresult = len(matches)"
+  },
+  {
+   "id": "nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi#2",
+   "answer": "6858061.92",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi.xlsx', sheet_name='Sheet1', skiprows=2)\nmatches = df[df['Requesting Organization'].str.contains('Child Support Services', case=False, na=False)]\nresult = matches['Total Original Contract Amount'].sum()"
+  },
+  {
+   "id": "nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi#3",
+   "answer": "2300000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi.xlsx', sheet_name='Sheet1', skiprows=2)\nmatches = df[df['Requesting Organization'].str.contains('Science Center', case=False, na=False)]\nresult = matches['Total Original Contract Amount'].mean()"
+  },
+  {
+   "id": "nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi#4",
+   "answer": "8503637",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi.xlsx', sheet_name='Sheet1', skiprows=2)\nmatches = df[df['Requesting Organization'].str.contains('Emergency Services', case=False, na=False)]\nresult = matches['Total Original Contract Amount'].sum()"
+  },
+  {
+   "id": "nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi#5",
+   "answer": "Ravacons LLC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi.xlsx', sheet_name='Sheet1', skiprows=2)\nmatches = df[df['Requesting Organization'].str.contains('Privacy Protection', case=False, na=False)]\nresult = matches['Contractor or Commodity'].iloc[0]"
+  },
+  {
+   "id": "nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi#6",
+   "answer": "[\"Everpark, Inc.\", \"Torti Gallas + Partners Inc.\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi.xlsx', sheet_name='Sheet1', skiprows=2)\nmatches = df[df['Requesting Organization'].str.contains('Exposition Park Management', case=False, na=False)]\nsorted_matches = matches.sort_values(by='Total Original Contract Amount', ascending=False)\nresult = sorted_matches['Contractor or Commodity'].head(2).tolist()"
+  }
+ ]
+}

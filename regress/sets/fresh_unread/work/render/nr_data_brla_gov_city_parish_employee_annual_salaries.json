@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_brla_gov_city_parish_employee_annual_salaries.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 37539,
+   "cols": 39,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 39704
+}

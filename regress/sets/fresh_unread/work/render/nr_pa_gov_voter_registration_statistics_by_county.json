@@ -1,0 +1,66 @@
+{
+ "file": "nr_pa_gov_voter_registration_statistics_by_county.xlsx",
+ "sheets": [
+  {
+   "name": "Reg Voter",
+   "rows": 70,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Party-to-Party(2026)",
+   "rows": 71,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Party-to-Party (past)",
+   "rows": 71,
+   "cols": 76,
+   "shown_whole": true
+  },
+  {
+   "name": "Change to Other (2026)",
+   "rows": 70,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Change to Other (past)",
+   "rows": 70,
+   "cols": 34,
+   "shown_whole": true
+  },
+  {
+   "name": "All by Age",
+   "rows": 72,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Dem by Age",
+   "rows": 73,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Rep by Age",
+   "rows": 72,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Active-Inactive",
+   "rows": 73,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Lib by Age",
+   "rows": 73,
+   "cols": 9,
+   "shown_whole": true
+  }
+ ],
+ "chars": 108218
+}

@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa",
+ "file": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx",
+ "questions": [
+  {
+   "question": "federal maintenance jurisdiction link count",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "86",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\ndata = df[pd.to_numeric(df[0], errors='coerce').notna()]\nresult = int((data[7].astype(str).str.strip() == 'Federal').sum())",
+   "qid": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#1",
+   "pass1": true,
+   "result": 86,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total parallel facilities combined aadt",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "29179000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\ndata = df[pd.to_numeric(df[0], errors='coerce').notna()]\nresult = int(pd.to_numeric(data[27], errors='coerce').sum())",
+   "qid": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#2",
+   "pass1": true,
+   "result": 29179000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average annual average weekday traffic volume for roadway sections that report weekday traffic, rounded to the nearest whole number?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "19413",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\ndata = df[pd.to_numeric(df[0], errors='coerce').notna()]\naawdt = pd.to_numeric(data[23], errors='coerce')\nresult = int(round(aawdt.mean()))",
+   "qid": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#3",
+   "pass1": true,
+   "result": 19413,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total combined parallel facilities weekday traffic volume across all roadway segments where it is reported?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "23960000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\ndata = df[pd.to_numeric(df[0], errors='coerce').notna()]\nresult = int(pd.to_numeric(data[39], errors='coerce').sum())",
+   "qid": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#4",
+   "pass1": true,
+   "result": 23960000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three physical jurisdictions contain the largest number of roadway sections in this inventory?",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Fairfax County\", \"City of Fairfax\", \"City of Falls Church\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\ndata = df[pd.to_numeric(df[0], errors='coerce').notna()]\nresult = data[5].dropna().str.strip().value_counts().head(3).index.tolist()",
+   "qid": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#5",
+   "pass1": true,
+   "result": [
+    "Fairfax County",
+    "City of Fairfax",
+    "City of Falls Church"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "maintenance jurisdiction with most links after fairfax county",
+   "sheet": "Sheet1",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Federal",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa.xlsx', sheet_name='Sheet1', header=None)\ndata = df[pd.to_numeric(df[0], errors='coerce').notna()]\ncounts = data[7].dropna().str.strip().value_counts()\ncounts = counts[counts.index != 'Fairfax County']\nresult = counts.index[0]",
+   "qid": "nr_data_virginia_gov_aadt_2025_fairfax_county_aadt_029_fairfa#6",
+   "pass1": true,
+   "result": "Federal",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

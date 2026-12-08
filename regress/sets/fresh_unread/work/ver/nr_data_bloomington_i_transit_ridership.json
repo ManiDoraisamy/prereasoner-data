@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_bloomington_i_transit_ridership",
+ "answers": [
+  {
+   "id": "nr_data_bloomington_i_transit_ridership#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_transit_ridership.csv')\nresult = int((df['passes'] >= 1).sum())"
+  },
+  {
+   "id": "nr_data_bloomington_i_transit_ridership#2",
+   "answer": "43",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_transit_ridership.csv')\nresult = int(df[df['passes'] > 10]['passes'].sum())"
+  },
+  {
+   "id": "nr_data_bloomington_i_transit_ridership#3",
+   "answer": "9.2",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_transit_ridership.csv')\nresult = float(df[df['passes'] > 0]['passes'].mean())"
+  },
+  {
+   "id": "nr_data_bloomington_i_transit_ridership#4",
+   "answer": "21.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_transit_ridership.csv')\nresult = float(df[df['passes'] > 10]['passes'].mean())"
+  },
+  {
+   "id": "nr_data_bloomington_i_transit_ridership#5",
+   "answer": "[3, 6, 9]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_transit_ridership.csv')\nresult = df['route'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_bloomington_i_transit_ridership#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_bloomington_i_transit_ridership.csv')\nresult = 'yes' if (df['tokens'] > 0).any() else 'no'"
+  }
+ ]
+}

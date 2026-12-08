@@ -1,0 +1,184 @@
+FILE nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county.xlsx (Excel workbook) with 2 sheet(s): ["Table F-5A", "Table F-5A (9, 12, 15)"]
+
+### Sheet "Table F-5A": 5149 rows x 16 columns (Excel rows 1..5149, columns A..P)
+merged cells: M4:P4, A5149:P5149, C3:C5, G3:G5, A3:A5, E3:E5, F3:F5, D3:D5, B3:B5, H3:P3, H4:L4, A2:P2
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: A=Report F-5A.\nU.S. Bankruptcy Courts—Business and Nonbusiness Bankruptcy Cases Commenced, ...
+r3: A=Circuit,\nDistrict, and\nCounty | B=County\nCode ¹ | C=Total\nAll\nChapters | D=Total\nChapter\n7 | E=Total\nChapter\n11 | F=Total\nChapter\n13 | G=Total\nOther\nChapters ² | H=Predominant Nature of Debt
+r4: H=Business | M=Nonbusiness
+r5: H=All\nChapters | I=Chapter\n7 | J=Chapter\n11 | K=Chapter\n13 | L=Other\nChapters ² | M=All\nChapters | N=Chapter\n7 | O=Chapter\n11 | P=Chapter\n13
+r6: A=Total | C=621111 | D=391386 | E=9986 | F=219116 | G=623 | H=27054 | I=15602 | J=9453 | K=1376 | L=623 | M=594057 | N=375784 | O=533 | P=217740
+r7: A=DC | C=685 | D=483 | E=71 | F=131 | G=0 | H=104 | I=39 | J=64 | K=1 | L=0 | M=581 | N=444 | O=7 | P=130
+r8: A=DISTRICT OF COLUMBIA | B=11001 | C=637 | D=457 | E=57 | F=123 | G=0 | H=83 | I=32 | J=50 | K=1 | L=0 | M=554 | N=425 | O=7 | P=122
+r9: A=MIAMI-DADE | B=12086* | C=1 | D=0 | E=1 | F=0 | G=0 | H=1 | I=0 | J=1 | K=0 | L=0 | M=0 | N=- | O=- | P=-
+r10: A=SANTA ROSA | B=12113* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r11: A=EAST BATON ROUGE | B=22033* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r12: A=CUMBERLAND | B=23005* | C=5 | D=0 | E=5 | F=0 | G=0 | H=5 | I=0 | J=5 | K=0 | L=0 | M=0 | N=- | O=- | P=-
+r13: A=HOWARD | B=24027* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r14: A=MONTGOMERY | B=24031* | C=7 | D=4 | E=2 | F=1 | G=0 | H=5 | I=3 | J=2 | K=0 | L=0 | M=2 | N=1 | O=0 | P=1
+r15: A=PRINCE GEORGE'S | B=24033* | C=16 | D=10 | E=1 | F=5 | G=0 | H=2 | I=1 | J=1 | K=0 | L=0 | M=14 | N=9 | O=0 | P=5
+r16: A=BALTIMORE (CITY) | B=24510* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r17: A=UTAH | B=49049* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r18: A=ALBEMARLE | B=51003* | C=1 | D=1 | E=0 | F=0 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=0 | N=- | O=- | P=-
+r19: A=CHESTERFIELD | B=51041* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r20: A=FAIRFAX | B=51059* | C=3 | D=1 | E=2 | F=0 | G=0 | H=2 | I=0 | J=2 | K=0 | L=0 | M=1 | N=1 | O=0 | P=0
+r21: A=FREDERICK | B=51069* | C=1 | D=1 | E=0 | F=0 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=0 | N=- | O=- | P=-
+r22: A=HENRICO | B=51087* | C=1 | D=0 | E=0 | F=1 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=0 | O=0 | P=1
+r23: A=LOUDOUN | B=51107* | C=1 | D=0 | E=1 | F=0 | G=0 | H=1 | I=0 | J=1 | K=0 | L=0 | M=0 | N=- | O=- | P=-
+r24: A=PAGE | B=51139* | C=1 | D=0 | E=0 | F=1 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=0 | O=0 | P=1
+r25: A=PRINCE WILLIAM | B=51153* | C=2 | D=2 | E=0 | F=0 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=1 | N=1 | O=0 | P=0
+r26: A=ALEXANDRIA (CITY) | B=51510* | C=1 | D=0 | E=1 | F=0 | G=0 | H=1 | I=0 | J=1 | K=0 | L=0 | M=0 | N=- | O=- | P=-
+r27: A=COLONIAL HEIGHTS (CITY) | B=51570* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r28: A=MANASSAS (CITY) | B=51683* | C=1 | D=0 | E=1 | F=0 | G=0 | H=1 | I=0 | J=1 | K=0 | L=0 | M=0 | N=- | O=- | P=-
+r29: A=1st | C=14792 | D=8285 | E=252 | F=6242 | G=13 | H=756 | I=449 | J=233 | K=61 | L=13 | M=14036 | N=7836 | O=19 | P=6181
+r30: A=ME | C=710 | D=517 | E=45 | F=144 | G=4 | H=84 | I=31 | J=45 | K=4 | L=4 | M=626 | N=486 | O=0 | P=140
+r31: A=BREVARD | B=12009* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r32: A=ANDROSCOGGIN | B=23001 | C=65 | D=46 | E=3 | F=16 | G=0 | H=7 | I=4 | J=3 | K=0 | L=0 | M=58 | N=42 | O=0 | P=16
+r33: A=AROOSTOOK | B=23003 | C=32 | D=29 | E=3 | F=0 | G=0 | H=6 | I=3 | J=3 | K=0 | L=0 | M=26 | N=26 | O=0 | P=0
+r34: A=CUMBERLAND | B=23005 | C=165 | D=102 | E=22 | F=41 | G=0 | H=33 | I=8 | J=22 | K=3 | L=0 | M=132 | N=94 | O=0 | P=38
+r35: A=FRANKLIN | B=23007 | C=11 | D=10 | E=0 | F=1 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=10 | N=9 | O=0 | P=1
+... sampled rows:
+r1186: A=HIGHLAND | B=51091 | C=2 | D=1 | E=0 | F=1 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=2 | N=1 | O=0 | P=1
+r1295: A=RANDOLPH | B=54083 | C=15 | D=10 | E=0 | F=5 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=15 | N=10 | O=0 | P=5
+r1365: A=IBERIA | B=22045* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r1462: A=CHOCTAW | B=28019 | C=29 | D=3 | E=0 | F=26 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=29 | N=3 | O=0 | P=26
+r1466: A=GRENADA | B=28043 | C=105 | D=52 | E=0 | F=53 | G=0 | H=2 | I=1 | J=0 | K=1 | L=0 | M=103 | N=51 | O=0 | P=52
+r1510: A=HANCOCK | B=28045 | C=83 | D=51 | E=1 | F=31 | G=0 | H=1 | I=0 | J=1 | K=0 | L=0 | M=82 | N=51 | O=0 | P=31
+r1721: A=RUNNELS | B=48399 | C=9 | D=7 | E=0 | F=2 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=9 | N=7 | O=0 | P=2
+r1726: A=SOMERVELL | B=48425* | C=5 | D=3 | E=0 | F=2 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=5 | N=3 | O=0 | P=2
+r1861: A=DOUGLAS | B=08035* | C=27 | D=0 | E=27 | F=0 | G=0 | H=27 | I=0 | J=27 | K=0 | L=0 | M=0 | N=- | O=- | P=-
+r1909: A=MOORE | B=37125* | C=1 | D=0 | E=1 | F=0 | G=0 | H=1 | I=0 | J=1 | K=0 | L=0 | M=0 | N=- | O=- | P=-
+r2203: A=MASON | B=21161 | C=45 | D=19 | E=0 | F=25 | G=1 | H=1 | I=0 | J=0 | K=0 | L=1 | M=44 | N=19 | O=0 | P=25
+r2486: A=KNOX | B=39083 | C=86 | D=68 | E=0 | F=18 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=85 | N=67 | O=0 | P=18
+r2650: A=LINCOLN | B=47103* | C=6 | D=4 | E=0 | F=2 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=6 | N=4 | O=0 | P=2
+r2716: A=WEAKLEY | B=47183 | C=66 | D=19 | E=0 | F=47 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=66 | N=19 | O=0 | P=47
+r2722: A=7th | C=57485 | D=34369 | E=381 | F=22698 | G=37 | H=1473 | I=980 | J=364 | K=92 | L=37 | M=56012 | N=33389 | O=17 | P=22606
+r2918: A=JACKSON | B=18071 | C=110 | D=33 | E=0 | F=77 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=110 | N=33 | O=0 | P=77
+r3092: A=MADISON | B=05087 | C=39 | D=16 | E=1 | F=22 | G=0 | H=1 | I=0 | J=1 | K=0 | L=0 | M=38 | N=16 | O=0 | P=22
+r3318: A=DAKOTA | B=27037 | C=971 | D=747 | E=5 | F=219 | G=0 | H=39 | I=33 | J=4 | K=2 | L=0 | M=932 | N=714 | O=1 | P=217
+r3333: A=KANDIYOHI | B=27067 | C=55 | D=45 | E=0 | F=9 | G=1 | H=2 | I=1 | J=0 | K=0 | L=1 | M=53 | N=44 | O=0 | P=9
+r3704: A=GRANT | B=46051 | C=5 | D=4 | E=0 | F=1 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=5 | N=4 | O=0 | P=1
+r3896: A=SAN LUIS OBISPO | B=06079 | C=273 | D=229 | E=5 | F=39 | G=0 | H=29 | I=24 | J=4 | K=1 | L=0 | M=244 | N=205 | O=1 | P=38
+r4106: A=OUTSIDE U.S. | B=99999* | C=2 | D=0 | E=0 | F=0 | G=2 | H=2 | I=0 | J=0 | K=0 | L=2 | M=0 | N=- | O=- | P=-
+r4390: A=MORRIS | B=20127 | C=3 | D=1 | E=0 | F=2 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=3 | N=1 | O=0 | P=2
+r4404: A=REPUBLIC | B=20157 | C=5 | D=3 | E=0 | F=2 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=5 | N=3 | O=0 | P=2
+r4472: A=ROOSEVELT | B=35041 | C=21 | D=19 | E=0 | F=1 | G=1 | H=1 | I=0 | J=0 | K=0 | L=1 | M=20 | N=19 | O=0 | P=1
+r4503: A=MAYES | B=40097 | C=91 | D=83 | E=0 | F=8 | G=0 | H=4 | I=4 | J=0 | K=0 | L=0 | M=87 | N=79 | O=0 | P=8
+r4620: A=WASHINGTON | B=41067* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r4662: A=SAN JUAN | B=49037 | C=7 | D=5 | E=0 | F=2 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=7 | N=5 | O=0 | P=2
+r4675: A=BANNOCK | B=16005* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r4897: A=ALBANY | B=36001* | C=1 | D=1 | E=0 | F=0 | G=0 | H=1 | I=1 | J=0 | K=0 | L=0 | M=0 | N=- | O=- | P=-
+... last rows:
+r5142: A=WARREN | B=13301 | C=12 | D=3 | E=0 | F=9 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=12 | N=3 | O=0 | P=9
+r5143: A=WASHINGTON | B=13303* | C=1 | D=0 | E=0 | F=1 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=0 | O=0 | P=1
+r5144: A=WAYNE | B=13305 | C=72 | D=11 | E=2 | F=59 | G=0 | H=3 | I=1 | J=2 | K=0 | L=0 | M=69 | N=10 | O=0 | P=59
+r5145: A=WHEELER | B=13309 | C=6 | D=0 | E=0 | F=6 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=6 | N=0 | O=0 | P=6
+r5146: A=WILKES | B=13317 | C=25 | D=7 | E=0 | F=18 | G=0 | H=1 | I=0 | J=0 | K=1 | L=0 | M=24 | N=7 | O=0 | P=17
+r5147: A=LAFAYETTE | B=28071* | C=1 | D=0 | E=0 | F=1 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=0 | O=0 | P=1
+r5148: A=AIKEN | B=45003* | C=1 | D=1 | E=0 | F=0 | G=0 | H=0 | I=- | J=- | K=- | L=- | M=1 | N=1 | O=0 | P=0
+r5149: A=NOTE: The nature of debt is business if the debtor is a corporation or partnership, or if ...
+... column profiles (data rows below Excel row 1):
+  A []: {"non_empty": 5146, "distinct": 1977, "top_values": {"WASHINGTON": 54, "MONTGOMERY": 48, "JEFFERSON": 42, "JACKSON": 39, "OUTSIDE U.S.": 39, "FRANKLIN": 36}}
+  B []: {"non_empty": 5039, "distinct": 4177, "top_values": {"99999*": 39, "06037*": 19, "12086*": 17, "48113*": 16, "04013*": 14, "32003*": 13}}
+  C []: {"non_empty": 5144, "numeric": 5143, "min": "0", "max": "621111", "sum": "2483759", "distinct": 715, "top_values": {"1": 1331, "2": 313, "3": 170, "4": 138, "5": 118, "6": 80}}
+  D []: {"non_empty": 5144, "numeric": 4515, "min": "1", "max": "391386", "sum": "1565061", "distinct": 574, "top_values": {"1": 1064, "0": 628, "2": 271, "3": 171, "4": 156, "5": 120}}
+  E []: {"non_empty": 5144, "distinct": 124, "top_values": {"0": 3673, "1": 606, "2": 243, "3": 110, "5": 71, "4": 70}}
+  F []: {"non_empty": 5144, "distinct": 464, "top_values": {"0": 1601, "1": 591, "2": 262, "3": 141, "5": 125, "4": 109}}
+  G []: {"non_empty": 5144, "distinct": 38, "top_values": {"0": 4794, "1": 191, "2": 58, "3": 28, "4": 15, "5": 10}}
+  H []: {"non_empty": 5146, "distinct": 198, "top_values": {"0": 2472, "1": 986, "2": 473, "3": 213, "4": 149, "5": 113}}
+  I []: {"non_empty": 5144, "distinct": 153, "top_values": {"-": 2470, "1": 842, "0": 674, "2": 308, "3": 155, "4": 99}}
+  J []: {"non_empty": 5144, "distinct": 123, "top_values": {"-": 2470, "0": 1244, "1": 583, "2": 243, "3": 99, "4": 80}}
+  K []: {"non_empty": 5144, "distinct": 52, "top_values": {"-": 2470, "0": 1961, "1": 358, "2": 131, "3": 55, "4": 28}}
+  L []: {"non_empty": 5144, "distinct": 39, "top_values": {"-": 2470, "0": 2324, "1": 191, "2": 58, "3": 28, "4": 15}}
+  M []: {"non_empty": 5145, "numeric": 4660, "min": "0", "max": "594057", "sum": "2375647", "distinct": 704, "top_values": {"1": 1083, "0": 484, "2": 243, "3": 146, "4": 118, "5": 97}}
+  N []: {"non_empty": 5144, "numeric": 4307, "min": "1", "max": "375784", "sum": "1502692", "distinct": 566, "top_values": {"1": 949, "-": 484, "0": 352, "2": 248, "3": 166, "4": 143}}
+  O []: {"non_empty": 5144, "distinct": 36, "top_values": {"0": 4357, "-": 484, "1": 166, "2": 39, "3": 16, "4": 16}}
+  P []: {"non_empty": 5144, "distinct": 458, "top_values": {"0": 1126, "1": 594, "-": 484, "2": 257, "3": 140, "5": 127}}
+
+### Sheet "Table F-5A (9, 12, 15)": 5149 rows x 7 columns (Excel rows 1..5149, columns A..G)
+merged cells: A2:H2, C3:C5, G3:G5, A3:A5, E3:E5, F3:F5, D3:D5, B3:B5, A5149:H5149
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: A=Report F-5A.\nU.S. Bankruptcy Courts—Business and Nonbusiness Bankruptcy Cases Commenced, ...
+r3: A=Circuit,\nDistrict, and\nCounty | B=County\nCode ¹ | C=Total\nAll\nChapters | D=Total\nChapter\n9 | E=Total\nChapter\n12 | F=Total\nChapter\n15 ² | G=All\nOther\nChapters
+r4: (blank)
+r5: (blank)
+r6: A=Total | C=621111 | D=3 | E=361 | F=259 | G=620488
+r7: A=DC | C=685 | D=0 | E=0 | F=0 | G=685
+r8: A=DISTRICT OF COLUMBIA | B=11001 | C=637 | D=0 | E=0 | F=0 | G=637
+r9: A=MIAMI-DADE | B=12086* | C=1 | D=0 | E=0 | F=0 | G=1
+r10: A=SANTA ROSA | B=12113* | C=1 | D=0 | E=0 | F=0 | G=1
+r11: A=EAST BATON ROUGE | B=22033* | C=1 | D=0 | E=0 | F=0 | G=1
+r12: A=CUMBERLAND | B=23005* | C=5 | D=0 | E=0 | F=0 | G=5
+r13: A=HOWARD | B=24027* | C=1 | D=0 | E=0 | F=0 | G=1
+r14: A=MONTGOMERY | B=24031* | C=7 | D=0 | E=0 | F=0 | G=7
+r15: A=PRINCE GEORGE'S | B=24033* | C=16 | D=0 | E=0 | F=0 | G=16
+r16: A=BALTIMORE (CITY) | B=24510* | C=1 | D=0 | E=0 | F=0 | G=1
+r17: A=UTAH | B=49049* | C=1 | D=0 | E=0 | F=0 | G=1
+r18: A=ALBEMARLE | B=51003* | C=1 | D=0 | E=0 | F=0 | G=1
+r19: A=CHESTERFIELD | B=51041* | C=1 | D=0 | E=0 | F=0 | G=1
+r20: A=FAIRFAX | B=51059* | C=3 | D=0 | E=0 | F=0 | G=3
+r21: A=FREDERICK | B=51069* | C=1 | D=0 | E=0 | F=0 | G=1
+r22: A=HENRICO | B=51087* | C=1 | D=0 | E=0 | F=0 | G=1
+r23: A=LOUDOUN | B=51107* | C=1 | D=0 | E=0 | F=0 | G=1
+r24: A=PAGE | B=51139* | C=1 | D=0 | E=0 | F=0 | G=1
+r25: A=PRINCE WILLIAM | B=51153* | C=2 | D=0 | E=0 | F=0 | G=2
+r26: A=ALEXANDRIA (CITY) | B=51510* | C=1 | D=0 | E=0 | F=0 | G=1
+r27: A=COLONIAL HEIGHTS (CITY) | B=51570* | C=1 | D=0 | E=0 | F=0 | G=1
+r28: A=MANASSAS (CITY) | B=51683* | C=1 | D=0 | E=0 | F=0 | G=1
+r29: A=1st | C=14792 | D=0 | E=12 | F=1 | G=14779
+r30: A=ME | C=710 | D=0 | E=4 | F=0 | G=706
+r31: A=BREVARD | B=12009* | C=1 | D=0 | E=0 | F=0 | G=1
+r32: A=ANDROSCOGGIN | B=23001 | C=65 | D=0 | E=0 | F=0 | G=65
+r33: A=AROOSTOOK | B=23003 | C=32 | D=0 | E=0 | F=0 | G=32
+r34: A=CUMBERLAND | B=23005 | C=165 | D=0 | E=0 | F=0 | G=165
+r35: A=FRANKLIN | B=23007 | C=11 | D=0 | E=0 | F=0 | G=11
+... sampled rows:
+r1186: A=HIGHLAND | B=51091 | C=2 | D=0 | E=0 | F=0 | G=2
+r1295: A=RANDOLPH | B=54083 | C=15 | D=0 | E=0 | F=0 | G=15
+r1365: A=IBERIA | B=22045* | C=1 | D=0 | E=0 | F=0 | G=1
+r1462: A=CHOCTAW | B=28019 | C=29 | D=0 | E=0 | F=0 | G=29
+r1466: A=GRENADA | B=28043 | C=105 | D=0 | E=0 | F=0 | G=105
+r1510: A=HANCOCK | B=28045 | C=83 | D=0 | E=0 | F=0 | G=83
+r1721: A=RUNNELS | B=48399 | C=9 | D=0 | E=0 | F=0 | G=9
+r1726: A=SOMERVELL | B=48425* | C=5 | D=0 | E=0 | F=0 | G=5
+r1861: A=DOUGLAS | B=08035* | C=27 | D=0 | E=0 | F=0 | G=27
+r1909: A=MOORE | B=37125* | C=1 | D=0 | E=0 | F=0 | G=1
+r2203: A=MASON | B=21161 | C=45 | D=0 | E=1 | F=0 | G=44
+r2486: A=KNOX | B=39083 | C=86 | D=0 | E=0 | F=0 | G=86
+r2650: A=LINCOLN | B=47103* | C=6 | D=0 | E=0 | F=0 | G=6
+r2716: A=WEAKLEY | B=47183 | C=66 | D=0 | E=0 | F=0 | G=66
+r2722: A=7th | C=57485 | D=0 | E=36 | F=1 | G=57448
+r2918: A=JACKSON | B=18071 | C=110 | D=0 | E=0 | F=0 | G=110
+r3092: A=MADISON | B=05087 | C=39 | D=0 | E=0 | F=0 | G=39
+r3318: A=DAKOTA | B=27037 | C=971 | D=0 | E=0 | F=0 | G=971
+r3333: A=KANDIYOHI | B=27067 | C=55 | D=0 | E=1 | F=0 | G=54
+r3704: A=GRANT | B=46051 | C=5 | D=0 | E=0 | F=0 | G=5
+r3896: A=SAN LUIS OBISPO | B=06079 | C=273 | D=0 | E=0 | F=0 | G=273
+r4106: A=OUTSIDE U.S. | B=99999* | C=2 | D=0 | E=0 | F=2 | G=0
+r4390: A=MORRIS | B=20127 | C=3 | D=0 | E=0 | F=0 | G=3
+r4404: A=REPUBLIC | B=20157 | C=5 | D=0 | E=0 | F=0 | G=5
+r4472: A=ROOSEVELT | B=35041 | C=21 | D=0 | E=1 | F=0 | G=20
+r4503: A=MAYES | B=40097 | C=91 | D=0 | E=0 | F=0 | G=91
+r4620: A=WASHINGTON | B=41067* | C=1 | D=0 | E=0 | F=0 | G=1
+r4662: A=SAN JUAN | B=49037 | C=7 | D=0 | E=0 | F=0 | G=7
+r4675: A=BANNOCK | B=16005* | C=1 | D=0 | E=0 | F=0 | G=1
+r4897: A=ALBANY | B=36001* | C=1 | D=0 | E=0 | F=0 | G=1
+... last rows:
+r5142: A=WARREN | B=13301 | C=12 | D=0 | E=0 | F=0 | G=12
+r5143: A=WASHINGTON | B=13303* | C=1 | D=0 | E=0 | F=0 | G=1
+r5144: A=WAYNE | B=13305 | C=72 | D=0 | E=0 | F=0 | G=72
+r5145: A=WHEELER | B=13309 | C=6 | D=0 | E=0 | F=0 | G=6
+r5146: A=WILKES | B=13317 | C=25 | D=0 | E=0 | F=0 | G=25
+r5147: A=LAFAYETTE | B=28071* | C=1 | D=0 | E=0 | F=0 | G=1
+r5148: A=AIKEN | B=45003* | C=1 | D=0 | E=0 | F=0 | G=1
+r5149: A=¹ An asterisk indicates that the county is outside the corresponding District.\n² Total Ch...
+... column profiles (data rows below Excel row 3):
+  A [Circuit,\nDistrict, and\nCounty]: {"non_empty": 5144, "distinct": 1975, "top_values": {"WASHINGTON": 54, "MONTGOMERY": 48, "JEFFERSON": 42, "JACKSON": 39, "OUTSIDE U.S.": 39, "FRANKLIN": 36}}
+  B [County\nCode ¹]: {"non_empty": 5038, "distinct": 4176, "top_values": {"99999*": 39, "06037*": 19, "12086*": 17, "48113*": 16, "04013*": 14, "32003*": 13}}
+  C [Total\nAll\nChapters]: {"non_empty": 5143, "numeric": 5143, "min": "0", "max": "621111", "sum": "2483759", "distinct": 714, "top_values": {"1": 1331, "2": 313, "3": 170, "4": 138, "5": 118, "6": 80}}
+  D [Total\nChapter\n9]: {"non_empty": 5143, "distinct": 3, "value_counts": {"0": 5133, "1": 9, "3": 1}}
+  E [Total\nChapter\n12]: {"non_empty": 5143, "distinct": 25, "value_counts": {"0": 4825, "1": 178, "2": 55, "3": 23, "4": 16, "5": 8, "7": 6, "6": 4, "10": 3, "11": 3, "19": 3, "8": 3, "9": 3, "12": 2, "101": 1, "13": 1, "14": 1, "17": 1, "22": 1, "31": 1, "34": 1, "36": 1, "361": 1, "40": 1, "53": 1}}
+  F [Total\nChapter\n15 ²]: {"non_empty": 5143, "distinct": 17, "value_counts": {"0": 5091, "1": 23, "2": 7, "3": 4, "4": 3, "70": 3, "25": 2, "112": 1, "122": 1, "123": 1, "17": 1, "19": 1, "21": 1, "259": 1, "29": 1, "6": 1, "7": 1}}
+  G [All\nOther\nChapters]: {"non_empty": 5143, "numeric": 5133, "min": "0", "max": "620488", "sum": "2481267", "distinct": 714, "top_values": {"1": 1327, "2": 315, "3": 168, "4": 142, "5": 118, "6": 76}}

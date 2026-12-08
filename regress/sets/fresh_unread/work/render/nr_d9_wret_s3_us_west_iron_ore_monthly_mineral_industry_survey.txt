@@ -1,0 +1,155 @@
+FILE nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx (Excel workbook) with 7 sheet(s): ["Front Matter", "T1", "T2", "T3", "T4", "T5", "T6"]
+
+### Sheet "Front Matter": 26 rows x 1 columns (Excel rows 1..26, columns A..A)
+merged cells: A16:L16, A7:L7, A25:L25, A18:L18, A3:L3, A21:L21, A12:L12, A26:L26, A2:L2, A5:L5, A23:L23, A8:L8, A14:L14, A22:L22, A17:L17, A4:L4, A20:L20, A10:L10, A19:L19, A13:L13, A9:L9, A24:L24, A15:L15, A11:L11, A1:L1, A6:L6
+(whole sheet shown; Excel row numbers)
+r1: A=#VALUE!
+r2: A=Iron Ore in March 2026
+r3: A=This workbook includes 6 tables.
+r4: A=GENERAL INFORMATION
+r5: A=This publication is provided by the National Minerals Information Center (NMIC), U.S. Geol...
+r6: A=Includes data available through August 31, 2026, unless otherwise noted.
+r7: A=NMIC data included in Excel tables of the Minerals Yearbook Chapters and Minerals Industry...
+r8: A=for informational purposes only.
+r9: A=Comprehensive data releases and list services for NMIC publications are available at https...
+r10: A=Data in these tables may not include granular footnotes.
+r11: A=Unless otherwise noted, totals, United States (U.S.) data, and estimated data are rounded ...
+r12: A=may not add to totals shown. Data may include revisions to previously published data.
+r13: A=FOOTNOTES AND TERMINOLOGY
+r14: A=Year-to-date indicates the sum of all months or quarters for the given year to the given p...
+r15: A=Estimated data contained in a row or column are marked with a superscript “e.” Preliminary...
+r16: A=Do, ditto. NA, not available. No., number. W, withheld to avoid disclosing company proprie...
+r17: A=TRADE DATA
+r18: A=Trade data are sourced from the U.S. Census Bureau (https://usatrade.census.gov/). "HTS" i...
+r19: A="Schedule B" indicates the Schedule B of the United States number.
+r20: A=Only the leading trade partners are listed individually in the table. Data for all countri...
+r21: A=Mineral Industry Surveys Data Release (Provisional) - ScienceBase-Catalog.
+r22: A=Imports refers to "imports for consumption." Import valuation is customs value, free-along...
+r23: A=Exports refers to "domestic exports." Export valuation is on a free-alongside-ship basis.
+r24: A=CONTACT
+r25: A=For questions on this report, please contact Candice Tuck, ctuck@usgs.gov.
+r26: A=If you are an industry producer or consumer and would like to contribute to NMIC industry ...
+
+### Sheet "T1": 20 rows x 6 columns (Excel rows 1..20, columns A..F)
+merged cells: A16:F16, A2:F2, B3:C3, A1:F1, A3:A4, A5:F5, A20:F20, D3:E3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1. Salient statistics for U.S. production, shipments, and stocks of iron ore.
+r2: A=[Data are in thousand metric tons. Data are estimated based on publicly reported data, emp...
+r3: A=Period | B=Production | D=Shipments1 | F=Stocks
+r4: B=Monthly | C=Year-to-date | D=Monthly | E=Year-to-date | F=End of month
+r5: A=2025
+r6: A=March | B=3220 | C=9680 | D=890 | E=2760 | F=11300
+r7: A=April | B=3200 | C=12900 | D=3250 | E=6010 | F=11200
+r8: A=May | B=3340 | C=16200 | D=4320 | E=10300 | F=10300
+r9: A=June | B=3370 | C=19600 | D=4240 | E=14600 | F=9380
+r10: A=July | B=3170 | C=22800 | D=4390 | E=19000 | F=8160
+r11: A=August | B=2980 | C=25700 | D=4270 | E=23200 | F=6870
+r12: A=September | B=3010 | C=28800 | D=4040 | E=27300 | F=5840
+r13: A=October | B=2740 | C=31500 | D=3810 | E=31100 | F=4770
+r14: A=November | B=2670 | C=34200 | D=3300 | E=34400 | F=4140
+r15: A=December | B=2630 | C=36800 | D=3220 | E=37600 | F=3550
+r16: A=2026
+r17: A=January | B=2920 | C=2920 | D=1820 | E=1820 | F=3550
+r18: A=February | B=2960 | C=5880 | D=0 | E=1820 | F=6510
+r19: A=March | B=3190 | C=9070 | D=750 | E=2570 | F=8950
+r20: A=1Source: Lake Carriers Association.
+
+### Sheet "T2": 10 rows x 5 columns (Excel rows 1..10, columns A..E)
+merged cells: A2:E2, B3:C3, A10:E10, A3:A4, A1:E1, D3:E3, A9:E9
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2. U.S. exports of iron ore, by country or locality and type in 2026.
+r2: A=[Data are in thousand metric tons and thousand dollars.]
+r3: A=Country or locality1 | B=March | D=Year-to-date
+r4: B=Quantity | C=Value | D=Quantity | E=Value
+r5: A=Germany | B=45 | C=1580 | D=45 | E=1580
+r6: A=Turkey | B=21 | C=2000 | D=21 | E=2000
+r7: A=Other2 | B=0 | C=0 | D=396 | E=41800
+r8: A=Total | B=66 | C=3580 | D=462 | E=45400
+r9: A=1Includes Schedule B numbers under heading 2601.11 and 2601.12.
+r10: A=2Countries with quantities less than 1,000 metric tons for the current month included in “...
+
+### Sheet "T3": 10 rows x 5 columns (Excel rows 1..10, columns A..E)
+merged cells: A2:E2, B3:C3, A10:E10, A3:A4, A1:E1, D3:E3, A9:E9
+(whole sheet shown; Excel row numbers)
+r1: A=Table 3. U.S. imports of iron ore, by country or locality in 2026.
+r2: A=[Data are in thousand metric tons and thousand dollars.]
+r3: A=Country or locality of origin1 | B=March | D=Year-to-date
+r4: B=Quantity | C=Value | D=Quantity | E=Value
+r5: A=Brazil | B=106 | C=14500 | D=572 | E=80400
+r6: A=Canada | B=31 | C=3950 | D=208 | E=25600
+r7: A=Other2 | B=0 | C=0 | D=15 | E=1340
+r8: A=Total | B=137 | C=18500 | D=796 | E=107000
+r9: A=1Includes HTS codes under header 2601.11 and 2601.12.
+r10: A=2Countries with quantities less than 1,000 metric tons for the current month included in “...
+
+### Sheet "T4": 13 rows x 10 columns (Excel rows 1..13, columns A..J)
+merged cells: G4:H4, E4:F4, A1:J1, I4:J4, C3:F3, G3:J3, A3:A5, B3:B5, A2:J2, A13:J13, C4:D4
+(whole sheet shown; Excel row numbers)
+r1: A=Table 4. U.S imports of iron ore, by type of product.
+r2: A=[Data are in thousand metric tons and thousand dollars.]
+r3: A=Product1 | B=Code1 | C=March | G=Year-to-date
+r4: C=Exports | E=Imports | G=Exports | I=Imports
+r5: C=Quantity | D=Value | E=Quantity | F=Value | G=Quantity | H=Value | I=Quantity | J=Value
+r6: A=Concentrates | B=2601.11.0030 | C=0 | D=0 | E=0 | F=0 | G=76 | H=7950 | I=15 | J=1340
+r7: A=Briquettes | B=2601.11.0060 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0
+r8: A=Fine ores | B=2601.11.0090 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0
+r9: A=Pellets | B=2601.12.0030 | C=21 | D=2000 | E=137 | F=18500 | G=341 | H=35900 | I=781 | J=106000
+r10: A=Coarse ores | B=2601.12.0060 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0
+r11: A=Other agglomerates | B=2601.12.0090 | C=45 | D=1580 | E=0 | F=0 | G=45 | H=1580 | I=0 | J=0
+r12: A=Total | B=— | C=66 | D=3580 | E=137 | F=18500 | G=462 | H=45400 | I=796 | J=107000
+r13: A=1Refers to HTS codes (imports) and Schedule B numbers (exports).
+
+### Sheet "T5": 23 rows x 5 columns (Excel rows 1..23, columns A..E)
+merged cells: A2:E2, B3:C3, A3:A4, A1:E1, A5:E5, A23:E23, D3:E3, A18:E18
+(whole sheet shown; Excel row numbers)
+r1: A=Table 5. U.S. iron ore trade summary.
+r2: A=[Data are in thousand metric tons and thousand dollars.]
+r3: A=Period | B=Exports1 | D=Imports1
+r4: B=Quantity | C=Value | D=Quantity | E=Value
+r5: A=2025
+r6: A=January-March | B=890 | C=88800 | D=748 | E=110000
+r7: A=March | B=244 | C=26000 | D=467 | E=66700
+r8: A=April | B=324 | C=48100 | D=464 | E=54200
+r9: A=May | B=773 | C=75500 | D=238 | E=34800
+r10: A=June | B=544 | C=55800 | D=537 | E=77100
+r11: A=July | B=878 | C=85900 | D=325 | E=43600
+r12: A=August | B=580 | C=57900 | D=264 | E=31800
+r13: A=September | B=583 | C=56100 | D=265 | E=33800
+r14: A=October | B=243 | C=24200 | D=282 | E=37900
+r15: A=November | B=157 | C=13900 | D=440 | E=60900
+r16: A=December | B=182 | C=14900 | D=404 | E=54300
+r17: A=Total | B=5160 | C=521000 | D=3970 | E=538000
+r18: A=2026
+r19: A=January | B=299 | C=31800 | D=173 | E=22300
+r20: A=February | B=97 | C=10100 | D=486 | E=66600
+r21: A=March | B=66 | C=3580 | D=137 | E=18500
+r22: A=Year-to-date | B=462 | C=45400 | D=795 | E=107000
+r23: A=1Includes HTS codes and Schedule B numbers under heading 2601.11 and 2601.12.
+
+### Sheet "T6": 24 rows x 4 columns (Excel rows 1..24, columns A..D)
+merged cells: A1:D1, A23:D23, A5:D5, B3:B4, A3:A4, A24:D24, A2:D2, A19:D19, C3:D3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 6. Composite prices for iron ore.
+r2: A=[Data are in dollars per metric ton.]
+r3: A=Period | B=Price, spot market1 | C=Unit value, domestic2
+r4: C=Exports | D=Imports
+r5: A=2025
+r6: A=January | B=99.6 | C=95.23 | D=143.87
+r7: A=February | B=105.1 | C=103.87 | D=148.36
+r8: A=March | B=100.1 | C=106.6 | D=142.83
+r9: A=April | B=97.2 | C=148.41 | D=116.85
+r10: A=May | B=97 | C=97.64 | D=146.05
+r11: A=June | B=92.3 | C=102.56 | D=143.61
+r12: A=July | B=97.3 | C=97.82 | D=134.2
+r13: A=August | B=99.7 | C=99.75 | D=120.45
+r14: A=September | B=103.3 | C=96.14 | D=127.43
+r15: A=October | B=103.5 | C=99.43 | D=134.26
+r16: A=November | B=102.5 | C=88.78 | D=138.45
+r17: A=December | B=104.6 | C=81.67 | D=134.46
+r18: A=Average | B=100.2 | C=101.16 | D=135.75
+r19: A=2026
+r20: A=January | B=105.5 | C=106.11 | D=129.09
+r21: A=February | B=98.8 | C=104.07 | D=137.05
+r22: A=March | B=104.5 | C=54.55 | D=134.9
+r23: A=1Spot prices for 62% Fe, all forms, imported into Tianjin Port, China, cost and freight. S...
+r24: A=2Includes HTS codes and Schedule B numbers under heading 2601.11 and 2601.12.

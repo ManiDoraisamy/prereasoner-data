@@ -1,0 +1,200 @@
+FILE nr_sos_ks_gov_2024_presidential_election_results_data.xlsx (Excel workbook) with 2 sheet(s): ["2024 Presidential Results", "2024 Turnout"]
+
+### Sheet "2024 Presidential Results": 18269 rows x 10 columns (Excel rows 1..18269, columns A..J)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=U.S Congressional District | B=Kansas Senate District | C=Kansas House of Representatives District | D=Location | E=County | F=Precinct | G=Race | H=Candidate | I=Party | J=Votes
+r2: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Bassett City Enclave | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=0
+r3: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Bassett City Enclave | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=0
+r4: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Bassett City Enclave | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=0
+r5: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Bassett City Enclave | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=0
+r6: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Carlyle Township | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=32
+r7: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Carlyle Township | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=136
+r8: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Carlyle Township | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=3
+r9: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Carlyle Township | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=5
+r10: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Cottage Grove Township | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=17
+r11: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Cottage Grove Township | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=100
+r12: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Cottage Grove Township | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=0
+r13: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Cottage Grove Township | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=0
+r14: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Deer Creek Township | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=9
+r15: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Deer Creek Township | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=47
+r16: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Deer Creek Township | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=0
+r17: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Deer Creek Township | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=1
+r18: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=East Elm | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=50
+r19: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=East Elm | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=216
+r20: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=East Elm | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=1
+r21: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=East Elm | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=4
+r22: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Geneva Township | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=13
+r23: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Geneva Township | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=67
+r24: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Geneva Township | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=0
+r25: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Geneva Township | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=1
+r26: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Humboldt Township | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=18
+r27: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Humboldt Township | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=143
+r28: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Humboldt Township | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=1
+r29: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Humboldt Township | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=2
+r30: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Humboldt Township Rural Enclave | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=0
+r31: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Humboldt Township Rural Enclave | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=0
+r32: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Humboldt Township Rural Enclave | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=0
+r33: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Humboldt Township Rural Enclave | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=0
+r34: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Humboldt Township Rural Enclave 2 | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=0
+r35: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 9 | D=Allen County, Kansas | E=Allen | F=Humboldt Township Rural Enclave 2 | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=0
+... sampled rows:
+r2206: A=U.S. Congressional District 4 | B=Kansas Senate 32 | C=Kansas House of Representatives 79 | D=Cowley County, Kansas | E=Cowley | F=Winfield Ward 5 East | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=231
+r2404: A=U.S. Congressional District 2 | B=Kansas Senate 13 | C=Kansas House of Representatives 3 | D=Crawford County, Kansas | E=Crawford | F=Pittsburg Ward 1 Precinct 1 | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=2
+r4639: A=U.S. Congressional District 1 | B=Kansas Senate 40 | C=Kansas House of Representatives 118 | D=Gove County, Kansas | E=Gove | F=Jerome Township | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=61
+r5075: A=U.S. Congressional District 4 | B=Kansas Senate 31 | C=Kansas House of Representatives 74 | D=Harvey County, Kansas | E=Harvey | F=Lakin Township | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=116
+r5354: A=U.S. Congressional District 1 | B=Kansas Senate 1 | C=Kansas House of Representatives 62 | D=Jackson County, Kansas | E=Jackson | F=Garfield Township | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=71
+r5740: A=U.S. Congressional District 3 | B=Kansas Senate 37 | C=Kansas House of Representatives 5 | D=Johnson County, Kansas | E=Johnson | F=Gardner Precinct 02 | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=0
+r5757: A=U.S. Congressional District 3 | B=Kansas Senate 37 | C=Kansas House of Representatives 43 | D=Johnson County, Kansas | E=Johnson | F=Gardner Precinct 06 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=26
+r5934: A=U.S. Congressional District 3 | B=Kansas Senate 7 | C=Kansas House of Representatives 19 | D=Johnson County, Kansas | E=Johnson | F=Leawood Ward 1 Precinct 02 | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=629
+r6777: A=U.S. Congressional District 3 | B=Kansas Senate 35 | C=Kansas House of Representatives 78 | D=Johnson County, Kansas | E=Johnson | F=Olathe Ward 3 Precinct 17 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=16
+r6797: A=U.S. Congressional District 3 | B=Kansas Senate 23 | C=Kansas House of Representatives 78 | D=Johnson County, Kansas | E=Johnson | F=Olathe Ward 3 Precinct 22 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=12
+r7337: A=U.S. Congressional District 3 | B=Kansas Senate 8 | C=Kansas House of Representatives 29 | D=Johnson County, Kansas | E=Johnson | F=Overland Park Ward 5 Precinct 15 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=14
+r7529: A=U.S. Congressional District 3 | B=Kansas Senate 7 | C=Kansas House of Representatives 21 | D=Johnson County, Kansas | E=Johnson | F=Prairie Village Ward 3 Precinct 02 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=7
+r8705: A=U.S. Congressional District 2 | B=Kansas Senate 12 | C=Kansas House of Representatives 4 | D=Linn County, Kansas | E=Linn | F=Mound City Township | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=7
+r9839: A=U.S. Congressional District 1 | B=Kansas Senate 36 | C=Kansas House of Representatives 107 | D=Mitchell County, Kansas | E=Mitchell | F=Beloit Township Enclave B | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=0
+r10080: A=U.S. Congressional District 2 | B=Kansas Senate 15 | C=Kansas House of Representatives 11 | D=Montgomery County, Kansas | E=Montgomery | F=Coffeyville Ward 1 Precinct 07 | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=0
+r10493: A=U.S. Congressional District 2 | B=Kansas Senate 1 | C=Kansas House of Representatives 62 | D=Nemaha County, Kansas | E=Nemaha | F=Home Township | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=1
+r10757: A=U.S. Congressional District 1 | B=Kansas Senate 33 | C=Kansas House of Representatives 118 | D=Ness County, Kansas | E=Ness | F=Highpoint Township | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=0
+r10780: A=U.S. Congressional District 1 | B=Kansas Senate 33 | C=Kansas House of Representatives 118 | D=Ness County, Kansas | E=Ness | F=Waring Township | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=3
+r11567: A=U.S. Congressional District 4 | B=Kansas Senate 33 | C=Kansas House of Representatives 116 | D=Pratt County, Kansas | E=Pratt | F=Pratt Ward 3 | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=535
+r12262: A=U.S. Congressional District 1 | B=Kansas Senate 33 | C=Kansas House of Representatives 113 | D=Rice County, Kansas | E=Rice | F=Raymond Township | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=11
+r13166: A=U.S. Congressional District 1 | B=Kansas Senate 24 | C=Kansas House of Representatives 69 | D=Saline County, Kansas | E=Saline | F=Smolan H69 Enclave | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=0
+r13227: A=U.S. Congressional District 1 | B=Kansas Senate 24 | C=Kansas House of Representatives 69 | D=Saline County, Kansas | E=Saline | F=X8 - GPM | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=0
+r14709: A=U.S. Congressional District 4 | B=Kansas Senate 26 | C=Kansas House of Representatives 93 | D=Sedgwick County, Kansas | E=Sedgwick | F=HA33 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=2
+r15477: A=U.S. Congressional District 1 | B=Kansas Senate 38 | C=Kansas House of Representatives 125 | D=Seward County, Kansas | E=Seward | F=Liberal Township Exclave 2 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=0
+r15832: A=U.S. Congressional District 2 | B=N/A | C=N/A | D=Shawnee County, Kansas | E=Shawnee | F=KSA 25-2701(a)(2) | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=0
+r16317: A=U.S. Congressional District 2 | B=Kansas Senate 20 | C=Kansas House of Representatives 53 | D=Shawnee County, Kansas | E=Shawnee | F=Ward Pct 1103 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=5
+r17455: A=U.S. Congressional District 1 | B=Kansas Senate 36 | C=Kansas House of Representatives 106 | D=Washington County, Kansas | E=Washington | F=Lowe Township | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=29
+r17509: A=U.S. Congressional District 1 | B=Kansas Senate 39 | C=Kansas House of Representatives 118 | D=Wichita County, Kansas | E=Wichita | F=Leoti Precinct 3 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=0
+r17781: A=U.S. Congressional District 2 | B=Kansas Senate 4 | C=Kansas House of Representatives 32 | D=Wyandotte County, Kansas | E=Wyandotte | F=KC04-01 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=6
+r17906: A=U.S. Congressional District 2 | B=Kansas Senate 4 | C=Kansas House of Representatives 37 | D=Wyandotte County, Kansas | E=Wyandotte | F=KC09-06 | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=325
+... last rows:
+r18262: A=U.S. Congressional District 2 | B=Kansas Senate 5 | C=Kansas House of Representatives 36 | D=Wyandotte County, Kansas | E=Wyandotte | F=KC14-17 | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=357
+r18263: A=U.S. Congressional District 2 | B=Kansas Senate 5 | C=Kansas House of Representatives 36 | D=Wyandotte County, Kansas | E=Wyandotte | F=KC14-17 | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=327
+r18264: A=U.S. Congressional District 2 | B=Kansas Senate 5 | C=Kansas House of Representatives 36 | D=Wyandotte County, Kansas | E=Wyandotte | F=KC14-17 | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=3
+r18265: A=U.S. Congressional District 2 | B=Kansas Senate 5 | C=Kansas House of Representatives 36 | D=Wyandotte County, Kansas | E=Wyandotte | F=KC14-17 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=10
+r18266: A=U.S. Congressional District 3 | B=Kansas Senate 6 | C=Kansas House of Representatives 33 | D=Wyandotte County, Kansas | E=Wyandotte | F=QC01-01 | G=President / Vice President | H=Kamala D. Harris / Tim Walz | I=Democratic | J=13
+r18267: A=U.S. Congressional District 3 | B=Kansas Senate 6 | C=Kansas House of Representatives 33 | D=Wyandotte County, Kansas | E=Wyandotte | F=QC01-01 | G=President / Vice President | H=Donald J. Trump / JD Vance | I=Republican | J=15
+r18268: A=U.S. Congressional District 3 | B=Kansas Senate 6 | C=Kansas House of Representatives 33 | D=Wyandotte County, Kansas | E=Wyandotte | F=QC01-01 | G=President / Vice President | H=Chase Oliver / Mike ter Maat | I=Libertarian | J=0
+r18269: A=U.S. Congressional District 3 | B=Kansas Senate 6 | C=Kansas House of Representatives 33 | D=Wyandotte County, Kansas | E=Wyandotte | F=QC01-01 | G=President / Vice President | H=Robert F. Kennedy Jr./ Nicole Shanahan | I=Independent | J=0
+... column profiles (data rows below Excel row 1):
+  A [U.S Congressional District]: {"non_empty": 18268, "distinct": 4, "value_counts": {"U.S. Congressional District 1": 6152, "U.S. Congressional District 2": 4920, "U.S. Congressional District 4": 4088, "U.S. Congressional District 3": 3108}}
+  B [Kansas Senate District]: {"non_empty": 18268, "distinct": 41, "top_values": {"Kansas Senate 36": 1484, "Kansas Senate 40": 960, "Kansas Senate 33": 872, "Kansas Senate 15": 836, "Kansas Senate 12": 788, "Kansas Senate 32": 672}}
+  C [Kansas House of Representatives District]: {"non_empty": 18268, "distinct": 126, "top_values": {"Kansas House of Representatives 109": 560, "Kansas House of Representatives 106": 468, "Kansas House of Representatives 120": 420, "Kansas House of Representatives 107": 376, "Kansas House of Representatives 12": 372, "Kansas House of Representatives 110": 368}}
+  D [Location]: {"non_empty": 18268, "distinct": 105, "top_values": {"Johnson County, Kansas": 2324, "Sedgwick County, Kansas": 2156, "Shawnee County, Kansas": 992, "Wyandotte County, Kansas": 592, "Douglas County, Kansas": 556, "Riley County, Kansas": 396}}
+  E [County]: {"non_empty": 18268, "distinct": 105, "top_values": {"Johnson": 2324, "Sedgwick": 2156, "Shawnee": 992, "Wyandotte": 592, "Douglas": 556, "Riley": 396}}
+  F [Precinct]: {"non_empty": 18268, "distinct": 4186, "top_values": {"Lincoln Township": 88, "Grant Township": 80, "Logan Township": 76, "Liberty Township": 68, "Center Township": 64, "Union Township": 56}}
+  G [Race]: {"non_empty": 18268, "distinct": 1, "value_counts": {"President / Vice President": 18268}}
+  H [Candidate]: {"non_empty": 18268, "distinct": 4, "value_counts": {"Chase Oliver / Mike ter Maat": 4567, "Donald J. Trump / JD Vance": 4567, "Kamala D. Harris / Tim Walz": 4567, "Robert F. Kennedy Jr./ Nicole Shanahan": 4567}}
+  I [Party]: {"non_empty": 18268, "distinct": 4, "value_counts": {"Democratic": 4567, "Independent": 4567, "Libertarian": 4567, "Republican": 4567}}
+  J [Votes]: {"non_empty": 18268, "numeric": 18268, "min": "0", "max": "2271", "sum": "1327591", "distinct": 832, "top_values": {"0": 6035, "1": 1315, "2": 928, "3": 700, "4": 595, "5": 447}}
+
+### Sheet "2024 Turnout": 107 rows x 4 columns (Excel rows 1..107, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=County | B=Ballots Cast | C=Registered Voters | D=Turnout %
+r2: A=Allen | B=5648 | C=8938 | D=0.6319087044
+r3: A=Anderson | B=3843 | C=5769 | D=0.6661466459
+r4: A=Atchison | B=7400 | C=11952 | D=0.6191432396
+r5: A=Barber | B=2184 | C=2988 | D=0.7309236948
+r6: A=Barton | B=10684 | C=16859 | D=0.6337267928
+r7: A=Bourbon | B=6588 | C=12661 | D=0.520338046
+r8: A=Brown | B=4301 | C=6682 | D=0.64366956
+r9: A=Butler | B=32547 | C=48914 | D=0.6653923212
+r10: A=Chase | B=1475 | C=1872 | D=0.7879273504
+r11: A=Chautauqua | B=1543 | C=2575 | D=0.599223301
+r12: A=Cherokee | B=8785 | C=15522 | D=0.56597088
+r13: A=Cheyenne | B=1448 | C=2028 | D=0.7140039448
+r14: A=Clark | B=1016 | C=1570 | D=0.647133758
+r15: A=Clay | B=4145 | C=5976 | D=0.6936077644
+r16: A=Cloud | B=4086 | C=6079 | D=0.6721500247
+r17: A=Coffey | B=4421 | C=6235 | D=0.7090617482
+r18: A=Comanche | B=874 | C=1109 | D=0.788097385
+r19: A=Cowley | B=13704 | C=20815 | D=0.6583713668
+r20: A=Crawford | B=16536 | C=27735 | D=0.5962141698
+r21: A=Decatur | B=1474 | C=2025 | D=0.7279012346
+r22: A=Dickinson | B=9214 | C=13798 | D=0.6677779388
+r23: A=Doniphan | B=3614 | C=5029 | D=0.7186319348
+r24: A=Douglas | B=59054 | C=83157 | D=0.7101506788
+r25: A=Edwards | B=1286 | C=1864 | D=0.6899141631
+r26: A=Elk | B=1356 | C=1901 | D=0.7133087849
+r27: A=Ellis | B=13634 | C=20436 | D=0.6671559992
+r28: A=Ellsworth | B=2796 | C=3884 | D=0.7198764161
+r29: A=Finney | B=10888 | C=22217 | D=0.4900751677
+r30: A=Ford | B=8304 | C=16651 | D=0.4987087863
+r31: A=Franklin | B=12825 | C=19212 | D=0.6675515303
+r32: A=Geary | B=9232 | C=20385 | D=0.4528820211
+r33: A=Gove | B=1418 | C=1923 | D=0.7373894956
+r34: A=Graham | B=1306 | C=1808 | D=0.7223451327
+r35: A=Grant | B=2245 | C=3787 | D=0.5928175337
+r36: A=Gray | B=2217 | C=3400 | D=0.6520588235
+r37: A=Greeley | B=598 | C=889 | D=0.6726659168
+r38: A=Greenwood | B=2917 | C=4633 | D=0.6296136413
+r39: A=Hamilton | B=828 | C=1336 | D=0.619760479
+r40: A=Harper | B=2585 | C=3870 | D=0.6679586563
+r41: A=Harvey | B=16273 | C=23495 | D=0.6926154501
+r42: A=Haskell | B=1326 | C=2195 | D=0.6041002278
+r43: A=Hodgeman | B=969 | C=1295 | D=0.7482625483
+r44: A=Jackson | B=6596 | C=9428 | D=0.6996181587
+r45: A=Jefferson | B=10047 | C=13881 | D=0.7237951156
+r46: A=Jewell | B=1587 | C=2175 | D=0.7296551724
+r47: A=Johnson | B=348594 | C=478877 | D=0.7279405776
+r48: A=Kearny | B=1315 | C=2276 | D=0.5777680141
+r49: A=Kingman | B=3947 | C=5584 | D=0.7068409742
+r50: A=Kiowa | B=1120 | C=1564 | D=0.716112532
+r51: A=Labette | B=8003 | C=13660 | D=0.5858711567
+r52: A=Lane | B=875 | C=1132 | D=0.7729681979
+r53: A=Leavenworth | B=36917 | C=56529 | D=0.6530630296
+r54: A=Lincoln | B=1513 | C=2152 | D=0.7030669145
+r55: A=Linn | B=5045 | C=7703 | D=0.6549396339
+r56: A=Logan | B=1428 | C=1933 | D=0.73874806
+r57: A=Lyon | B=13391 | C=20704 | D=0.6467832303
+r58: A=Marion | B=5968 | C=8226 | D=0.7255044979
+r59: A=Marshall | B=5022 | C=7234 | D=0.6942217307
+r60: A=McPherson | B=14228 | C=19448 | D=0.7315919375
+r61: A=Meade | B=1714 | C=3475 | D=0.4932374101
+r62: A=Miami | B=18824 | C=26980 | D=0.6977020015
+r63: A=Mitchell | B=3189 | C=4262 | D=0.7482402628
+r64: A=Montgomery | B=12441 | C=21249 | D=0.5854863758
+r65: A=Morris | B=2831 | C=4009 | D=0.7061611374
+r66: A=Morton | B=1065 | C=2027 | D=0.5254070054
+r67: A=Nemaha | B=5702 | C=7511 | D=0.7591532419
+r68: A=Neosho | B=6835 | C=11614 | D=0.5885138626
+r69: A=Ness | B=1381 | C=1945 | D=0.7100257069
+r70: A=Norton | B=2296 | C=3438 | D=0.6678301338
+r71: A=Osage | B=7892 | C=12555 | D=0.6285941856
+r72: A=Osborne | B=1789 | C=2658 | D=0.673062453
+r73: A=Ottawa | B=3026 | C=3882 | D=0.7794951056
+r74: A=Pawnee | B=2690 | C=3933 | D=0.6839562675
+r75: A=Phillips | B=2758 | C=4004 | D=0.6888111888
+r76: A=Pottawatomie | B=13673 | C=18354 | D=0.7449602267
+r77: A=Pratt | B=4113 | C=5695 | D=0.7222124671
+r78: A=Rawlins | B=1421 | C=2000 | D=0.7105
+r79: A=Reno | B=27178 | C=43224 | D=0.6287710531
+r80: A=Republic | B=2448 | C=3533 | D=0.6928955562
+r81: A=Rice | B=4015 | C=6641 | D=0.6045776239
+r82: A=Riley | B=24670 | C=40438 | D=0.6100697364
+r83: A=Rooks | B=2534 | C=3697 | D=0.6854206113
+r84: A=Rush | B=1626 | C=2215 | D=0.7340857788
+r85: A=Russell | B=3350 | C=4690 | D=0.7142857143
+r86: A=Saline | B=23468 | C=37354 | D=0.6282593564
+r87: A=Scott | B=2155 | C=3507 | D=0.6144853151
+r88: A=Sedgwick | B=216621 | C=344690 | D=0.6284516522
+r89: A=Seward | B=4598 | C=11123 | D=0.4133776859
+r90: A=Shawnee | B=82702 | C=118792 | D=0.6961916627
+r91: A=Sheridan | B=1386 | C=1862 | D=0.7443609023
+r92: A=Sherman | B=2616 | C=3887 | D=0.6730126061
+r93: A=Smith | B=2006 | C=2829 | D=0.7090844821
+r94: A=Stafford | B=1939 | C=2661 | D=0.728673431
+r95: A=Stanton | B=671 | C=1065 | D=0.6300469484
+r96: A=Stevens | B=1843 | C=3348 | D=0.5504778973
+r97: A=Sumner | B=10621 | C=17267 | D=0.6151039555
+r98: A=Thomas | B=3691 | C=5436 | D=0.6789919058
+r99: A=Trego | B=1607 | C=2091 | D=0.768531803
+r100: A=Wabaunsee | B=3888 | C=5349 | D=0.7268648345
+r101: A=Wallace | B=751 | C=1133 | D=0.6628420124
+r102: A=Washington | B=2732 | C=3623 | D=0.7540712117
+r103: A=Wichita | B=868 | C=1364 | D=0.6363636364
+r104: A=Wilson | B=3603 | C=5070 | D=0.7106508876
+r105: A=Woodson | B=1506 | C=2235 | D=0.6738255034
+r106: A=Wyandotte | B=51104 | C=94430 | D=0.5411839458
+r107: A=Total | B=1343020 | C=2031120 | D=0.6612213951

@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho",
+ "file": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx",
+ "questions": [
+  {
+   "question": "How many tax increment reinvestment zones were established in the base year 1999?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\nbase_yr_col = [c for c in df.columns if 'Base Year' in str(c)][0]\nresult = int((df[base_yr_col] == 1999).sum())",
+   "qid": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#1",
+   "pass1": true,
+   "result": 7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total projected municipal service deductions across all zones created in 1999",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2245000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\nbase_yr_col = [c for c in df.columns if 'Base Year' in str(c)][0]\nmun_col = [c for c in df.columns if 'Municipal Services' in str(c)][0]\nresult = float(df[df[base_yr_col] == 1999][mun_col].sum())",
+   "qid": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#2",
+   "pass1": true,
+   "result": 2245000.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average projected fiscal year 2013 gross increment across the zones established in 1997?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2127007.758325",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\nbase_yr_col = [c for c in df.columns if 'Base Year' in str(c)][0]\ngross_col = [c for c in df.columns if 'Gross Increment' in str(c)][0]\nresult = float(df[df[base_yr_col] == 1997][gross_col].mean())",
+   "qid": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#3",
+   "pass1": true,
+   "result": 2127007.758186358,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "mean base value of zones created prior to 1997",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "116145085.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\nbase_yr_col = [c for c in df.columns if 'Base Year' in str(c)][0]\nbase_val_col = [c for c in df.columns if 'Base Value' in str(c)][0]\nresult = float(df[df[base_yr_col] < 1997][base_val_col].mean())",
+   "qid": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#4",
+   "pass1": true,
+   "result": 116146085.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which zone had the highest projected FY13 current year value?",
+   "sheet": "Sheet1",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "16 Uptown",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\ncurr_val_col = [c for c in df.columns if 'Current Year Value' in str(c)][0]\ntirz_col = [c for c in df.columns if 'TIRZ' in str(c)][0]\nresult = str(df.loc[df[curr_val_col].idxmax(), tirz_col])",
+   "qid": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#5",
+   "pass1": true,
+   "result": "16 Uptown",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 zones by projected fy13 total remaining funds",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"19 Upper Kirby\", \"17 Memorial City\", \"04 Village Enclave\"]",
+   "program": "import pandas as pd\nimport json\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\nrem_col = [c for c in df.columns if 'Total Remaining' in str(c)][0]\ntirz_col = [c for c in df.columns if 'TIRZ' in str(c)][0]\ntop3 = df.sort_values(by=rem_col, ascending=False).head(3)[tirz_col].tolist()\nresult = top3",
+   "qid": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#6",
+   "pass1": true,
+   "result": [
+    "19 Upper Kirby",
+    "17 Memorial City",
+    "04 Village Enclave"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

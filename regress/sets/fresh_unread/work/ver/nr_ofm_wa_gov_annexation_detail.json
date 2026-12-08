@@ -1,0 +1,35 @@
+{
+ "id": "nr_ofm_wa_gov_annexation_detail",
+ "answers": [
+  {
+   "id": "nr_ofm_wa_gov_annexation_detail#1",
+   "answer": "216",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=3)\nresult = int(df['Type: Street Annexation'].sum())"
+  },
+  {
+   "id": "nr_ofm_wa_gov_annexation_detail#2",
+   "answer": "34.82",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=3)\nlind_df = df[df['City Name'].str.strip() == 'Lind']\nresult = round(float(lind_df['Area (Acres)'].sum()), 2)"
+  },
+  {
+   "id": "nr_ofm_wa_gov_annexation_detail#3",
+   "answer": "156.86",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=3)\nresult = round(float(df['Total Population'].mean()), 2)"
+  },
+  {
+   "id": "nr_ofm_wa_gov_annexation_detail#4",
+   "answer": "10112",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=3)\nresult = int(df[df['Group Quarter Population'] >= 1]['Group Quarter Population'].sum())"
+  },
+  {
+   "id": "nr_ofm_wa_gov_annexation_detail#5",
+   "answer": "[\"Kennewick\", \"Wenatchee\", \"Walla Walla\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=3)\nresult = df['City Name'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_ofm_wa_gov_annexation_detail#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ofm_wa_gov_annexation_detail.xlsx', sheet_name='Annexations', header=3)\nking_count = (df['County Name'] == 'King').sum()\nsnohomish_count = (df['County Name'] == 'Snohomish').sum()\nresult = 'yes' if king_count > snohomish_count else 'no'"
+  }
+ ]
+}

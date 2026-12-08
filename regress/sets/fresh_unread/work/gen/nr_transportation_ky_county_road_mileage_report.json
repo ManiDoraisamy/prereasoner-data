@@ -1,0 +1,66 @@
+{
+ "id": "nr_transportation_ky_county_road_mileage_report",
+ "file": "nr_transportation_ky_county_road_mileage_report.xlsx",
+ "questions": [
+  {
+   "question": "how many counties have under 100 miles of county roads",
+   "sheet": "xna_hpms_ui",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County Mileage').any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['county_num', 'county_name', 'mileage']\ndata['mileage'] = pd.to_numeric(data['mileage'], errors='coerce')\nresult = int((data['mileage'] < 100).sum())",
+   "qid": "nr_transportation_ky_county_road_mileage_report#1"
+  },
+  {
+   "question": "total county road mileage for counties with at least 700 miles",
+   "sheet": "xna_hpms_ui",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2633.531",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County Mileage').any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['county_num', 'county_name', 'mileage']\ndata['mileage'] = pd.to_numeric(data['mileage'], errors='coerce')\nresult = round(float(data.loc[data['mileage'] >= 700, 'mileage'].sum()), 3)",
+   "qid": "nr_transportation_ky_county_road_mileage_report#2"
+  },
+  {
+   "question": "What is the average county road mileage among counties that have between 600 and 700 miles of county roads?",
+   "sheet": "xna_hpms_ui",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "648.7035",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County Mileage').any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['county_num', 'county_name', 'mileage']\ndata['mileage'] = pd.to_numeric(data['mileage'], errors='coerce')\nsubset = data[(data['mileage'] >= 600) & (data['mileage'] <= 700)]\nresult = round(float(subset['mileage'].mean()), 4)",
+   "qid": "nr_transportation_ky_county_road_mileage_report#3"
+  },
+  {
+   "question": "What is the combined county road mileage of all counties with fewer than 100 miles of county roads?",
+   "sheet": "xna_hpms_ui",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "232.021",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County Mileage').any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['county_num', 'county_name', 'mileage']\ndata['mileage'] = pd.to_numeric(data['mileage'], errors='coerce')\nresult = round(float(data.loc[data['mileage'] < 100, 'mileage'].sum()), 3)",
+   "qid": "nr_transportation_ky_county_road_mileage_report#4"
+  },
+  {
+   "question": "top 3 counties by road mileage",
+   "sheet": "xna_hpms_ui",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Pulaski\", \"Laurel\", \"Warren\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County Mileage').any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['county_num', 'county_name', 'mileage']\ndata['mileage'] = pd.to_numeric(data['mileage'], errors='coerce')\nresult = data.sort_values(by='mileage', ascending=False).head(3)['county_name'].tolist()",
+   "qid": "nr_transportation_ky_county_road_mileage_report#5"
+  },
+  {
+   "question": "Between Boone and Kenton, which county has the greater amount of county road mileage?",
+   "sheet": "xna_hpms_ui",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Boone",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('County Mileage').any(), axis=1)].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = ['county_num', 'county_name', 'mileage']\ndata['mileage'] = pd.to_numeric(data['mileage'], errors='coerce')\nboone = data.loc[data['county_name'] == 'Boone', 'mileage'].values[0]\nkenton = data.loc[data['county_name'] == 'Kenton', 'mileage'].values[0]\nresult = 'Boone' if boone > kenton else 'Kenton'",
+   "qid": "nr_transportation_ky_county_road_mileage_report#6"
+  }
+ ]
+}

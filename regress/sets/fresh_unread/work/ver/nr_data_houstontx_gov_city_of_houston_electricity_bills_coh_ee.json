@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee",
+ "answers": [
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#1",
+   "answer": "5159",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nresult = int((df['Business Area'] == 3600).sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#2",
+   "answer": "1254562078",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nresult = int(df.loc[df['kWh Usage'] > 0, 'kWh Usage'].sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#3",
+   "answer": "2872.63",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nresult = round(float(df['Total Due ($)'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#4",
+   "answer": "2728508",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nresult = int(df.loc[df['Billed KVA'] > 0, 'Billed KVA'].sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#5",
+   "answer": "2000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nresult = str(df['Business Area'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_electricity_bills_coh_ee.xlsx', sheet_name='COH EE Bills July07-June08')\nfund_1000_count = (df['Fund'] == 1000).sum()\ntotal_bills = len(df)\nresult = 'yes' if fund_1000_count > total_bills / 2 else 'no'"
+  }
+ ]
+}

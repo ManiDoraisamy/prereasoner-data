@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_cityofgainesv_rts_ridership_by_route_by_month",
+ "file": "nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv",
+ "questions": [
+  {
+   "question": "total passengers across all route entries with at least 1 rider",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "93291213",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\nresult = int(df[df['Passengers'] >= 1]['Passengers'].sum())",
+   "qid": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#1"
+  },
+  {
+   "question": "Across all route records with reported ridership, what was the average monthly passenger count per route, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "14359.12",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\nresult = round(float(df['Passengers'].dropna().mean()), 2)",
+   "qid": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#2"
+  },
+  {
+   "question": "number of route records in calendar year 2019",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "732",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\nresult = int((df['Year'] == 2019).sum())",
+   "qid": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#3"
+  },
+  {
+   "question": "Across the 12 calendar years covered in the dataset, what was the average number of route reports logged per year, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "541.75",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\nresult = round(float(df.groupby('Year').size().mean()), 2)",
+   "qid": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#4"
+  },
+  {
+   "question": "Which transit route name appears most frequently among the monthly service records?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Oaks Mall to Santa Fe",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\nresult = str(df['Route Name'].value_counts().index[0])",
+   "qid": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#5"
+  },
+  {
+   "question": "service date with the most route records",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2019-08-31",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\ntop_date = df['Date'].value_counts().index[0]\nresult = pd.to_datetime(top_date).strftime('%Y-%m-%d')",
+   "qid": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#6"
+  }
+ ]
+}

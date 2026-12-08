@@ -1,0 +1,35 @@
+{
+ "id": "nr_trade_gov_i_94_annual_international_visitor_arriva",
+ "answers": [
+  {
+   "id": "nr_trade_gov_i_94_annual_international_visitor_arriva#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\nheader_row = df.iloc[0]\nyear_col = [col for col, val in header_row.items() if str(val).split('.')[0].strip() == '2024'][0]\n\ncaribbean_df = df[df[1].astype(str).str.strip().str.lower() == 'caribbean']\narrivals_2024 = pd.to_numeric(caribbean_df[year_col], errors='coerce')\nresult = int((arrivals_2024 > 100000).sum())"
+  },
+  {
+   "id": "nr_trade_gov_i_94_annual_international_visitor_arriva#2",
+   "answer": "3152934",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\nheader_row = df.iloc[0]\nyear_2023_col = [col for col, val in header_row.items() if str(val).split('.')[0].strip() == '2023'][0]\n\nsa_df = df[df[1].astype(str).str.strip().str.lower() == 'south america'].copy()\nsa_df['arrivals_2023'] = pd.to_numeric(sa_df[year_2023_col], errors='coerce')\nresult = int(sa_df[sa_df['arrivals_2023'] > 500000]['arrivals_2023'].sum())"
+  },
+  {
+   "id": "nr_trade_gov_i_94_annual_international_visitor_arriva#3",
+   "answer": "230215",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\nheader_row = df.iloc[0]\nyear_2024_col = [col for col, val in header_row.items() if str(val).split('.')[0].strip() == '2024'][0]\n\nca_df = df[df[1].astype(str).str.strip().str.lower() == 'central america'].copy()\nca_df['arrivals_2024'] = pd.to_numeric(ca_df[year_2024_col], errors='coerce')\nresult = int(round(ca_df['arrivals_2024'].mean()))"
+  },
+  {
+   "id": "nr_trade_gov_i_94_annual_international_visitor_arriva#4",
+   "answer": "1611508",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\nheader_row = df.iloc[0]\nyear_2024_col = [col for col, val in header_row.items() if str(val).split('.')[0].strip() == '2024'][0]\n\nca_df = df[df[1].astype(str).str.strip().str.lower() == 'central america'].copy()\nca_df['arrivals_2024'] = pd.to_numeric(ca_df[year_2024_col], errors='coerce')\nresult = int(ca_df['arrivals_2024'].sum())"
+  },
+  {
+   "id": "nr_trade_gov_i_94_annual_international_visitor_arriva#5",
+   "answer": "[\"Brazil\", \"Colombia\", \"Argentina\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\nheader_row = df.iloc[0]\nyear_2024_col = [col for col, val in header_row.items() if str(val).split('.')[0].strip() == '2024'][0]\n\nsa_df = df[df[1].astype(str).str.strip().str.lower() == 'south america'].copy()\nsa_df['arrivals_2024'] = pd.to_numeric(sa_df[year_2024_col], errors='coerce')\ntop3 = sa_df.sort_values(by='arrivals_2024', ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_trade_gov_i_94_annual_international_visitor_arriva#6",
+   "answer": "Germany",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_trade_gov_i_94_annual_international_visitor_arriva.xlsx', sheet_name='Annual', header=None)\nheader_row = df.iloc[0]\nyear_2023_col = [col for col, val in header_row.items() if str(val).split('.')[0].strip() == '2023'][0]\n\nfrance_val = df[df[0].astype(str).str.strip() == 'France'][year_2023_col].values[0]\ngermany_val = df[df[0].astype(str).str.strip() == 'Germany'][year_2023_col].values[0]\nresult = 'Germany' if germany_val > france_val else 'France'"
+  }
+ ]
+}

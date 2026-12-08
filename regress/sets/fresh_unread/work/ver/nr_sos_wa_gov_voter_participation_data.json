@@ -1,0 +1,35 @@
+{
+ "id": "nr_sos_wa_gov_voter_participation_data",
+ "answers": [
+  {
+   "id": "nr_sos_wa_gov_voter_participation_data#1",
+   "answer": "26618",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_voter_participation_data.xlsx', sheet_name='Table')\nfiltered = df[(df['County'] == 'Benton') & (df['Year'] == 2026) & (df['Election Type'] == 'General')]\nage_groups = ['45-54', '55-64', '65-']\nresult = int(filtered[filtered['Age'].isin(age_groups)]['Female Ballots'].sum())"
+  },
+  {
+   "id": "nr_sos_wa_gov_voter_participation_data#2",
+   "answer": "6016.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_voter_participation_data.xlsx', sheet_name='Table')\nfiltered = df[(df['County'] == 'Chelan') & (df['Year'] == 2026) & (df['Election Type'] == 'General')]\nfiltered = filtered[filtered['Age'] != '0TOTAL']\nresult = float(filtered['Total Ballots'].mean())"
+  },
+  {
+   "id": "nr_sos_wa_gov_voter_participation_data#3",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_voter_participation_data.xlsx', sheet_name='Table')\nfiltered = df[(df['County'] == 'Benton') & (df['Year'] == 2026) & (df['Election Type'] == 'General')]\nfiltered = filtered[filtered['Age'] != '0TOTAL']\nresult = int((filtered['Total Ballots'] > 10000).sum())"
+  },
+  {
+   "id": "nr_sos_wa_gov_voter_participation_data#4",
+   "answer": "2883",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_voter_participation_data.xlsx', sheet_name='Table')\nfiltered = df[(df['County'] == 'Adams') & (df['Year'] == 2026) & (df['Election Type'] == 'General')]\nage_groups = ['45-54', '55-64', '65-']\nresult = int(filtered[filtered['Age'].isin(age_groups)]['Total Ballots'].sum())"
+  },
+  {
+   "id": "nr_sos_wa_gov_voter_participation_data#5",
+   "answer": "[\"65-\", \"55-64\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_voter_participation_data.xlsx', sheet_name='Table')\nfiltered = df[(df['County'] == 'Chelan') & (df['Year'] == 2026) & (df['Election Type'] == 'General')]\nfiltered = filtered[filtered['Age'] != '0TOTAL'].copy()\nfiltered['Total Voter Turnout'] = pd.to_numeric(filtered['Total Voter Turnout'], errors='coerce')\ntop2 = filtered.sort_values(by='Total Voter Turnout', ascending=False).head(2)\nresult = top2['Age'].tolist()"
+  },
+  {
+   "id": "nr_sos_wa_gov_voter_participation_data#6",
+   "answer": "18-24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_voter_participation_data.xlsx', sheet_name='Table')\nfiltered = df[(df['County'] == 'Asotin') & (df['Year'] == 2026) & (df['Election Type'] == 'General')]\nfiltered = filtered[filtered['Age'] != '0TOTAL'].copy()\nfiltered['Total Voter Turnout'] = pd.to_numeric(filtered['Total Voter Turnout'], errors='coerce')\nlowest = filtered.sort_values(by='Total Voter Turnout', ascending=True).iloc[0]\nresult = str(lowest['Age'])"
+  }
+ ]
+}

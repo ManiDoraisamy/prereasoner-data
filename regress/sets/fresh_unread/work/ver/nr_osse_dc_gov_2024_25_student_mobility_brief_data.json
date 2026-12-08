@@ -1,0 +1,25 @@
+{
+ "id": "nr_osse_dc_gov_2024_25_student_mobility_brief_data",
+ "answers": [
+  {
+   "id": "nr_osse_dc_gov_2024_25_student_mobility_brief_data#2",
+   "answer": "137.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx', sheet_name='Pre-K Students')\nentrance_measures = [\n    '# of Students who Entered School MidYear from Out of State',\n    '# of Students who Transferred from a School in a Different Sector Mid-Year',\n    '# of Students who Transferred from a Juvenile Justice Setting Mid-Year'\n]\nsubset = df[df['Measure'].isin(entrance_measures)]\nresult = round(float(subset['DCPS'].mean()), 1)"
+  },
+  {
+   "id": "nr_osse_dc_gov_2024_25_student_mobility_brief_data#4",
+   "answer": "1805",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx', sheet_name='Adult Students')\nentrance_measures = [\n    '# of Students who Entered School MidYear from Out of State',\n    '# of Students who Transferred from a School in a Different Sector Mid-Year',\n    '# of Students who Transferred from a Juvenile Justice Setting Mid-Year'\n]\nsubset = df[df['Measure'].isin(entrance_measures)]\nresult = int(subset['Charter'].sum())"
+  },
+  {
+   "id": "nr_osse_dc_gov_2024_25_student_mobility_brief_data#5",
+   "answer": "DCPS",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx', sheet_name='K-12 Students')\nrow = df[df['Measure'] == '# of Students who Transferred into a Juvenile Justice Setting Mid-Year'].iloc[0]\nresult = 'DCPS' if row['DCPS'] > row['Charter'] else 'Charter'"
+  },
+  {
+   "id": "nr_osse_dc_gov_2024_25_student_mobility_brief_data#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx', sheet_name='Pre-K Students')\noct = df[df['Measure'] == '# of Students in Enrollment Audit']['DCPS'].values[0]\nmay = df[df['Measure'] == '# of Students Enrolled in May']['DCPS'].values[0]\nresult = 'yes' if may > oct else 'no'"
+  }
+ ]
+}

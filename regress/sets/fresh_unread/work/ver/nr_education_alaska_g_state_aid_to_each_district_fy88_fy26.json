@@ -1,0 +1,35 @@
+{
+ "id": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26",
+ "answers": [
+  {
+   "id": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(h).strip() for h in headers]\ndata = data[~data['DISTRICT'].astype(str).str.upper().str.contains('TOTAL')]\ndata = data[~data['DISTRICT'].astype(str).str.upper().str.contains('END OF')]\ncol_fy26 = [c for c in data.columns if 'FY2026' in c.upper()][0]\ns = pd.to_numeric(data[col_fy26], errors='coerce')\nresult = int((s >= 50000000).sum())"
+  },
+  {
+   "id": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#2",
+   "answer": "[\"ANCHORAGE\", \"MATSU\", \"FAIRBANKS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(h).strip() for h in headers]\ndata = data[~data['DISTRICT'].astype(str).str.upper().str.contains('TOTAL')]\ndata = data[~data['DISTRICT'].astype(str).str.upper().str.contains('END OF')]\ncol_fy26 = [c for c in data.columns if 'FY2026' in c.upper()][0]\ndata['val'] = pd.to_numeric(data[col_fy26], errors='coerce')\ntop3 = data.sort_values(by='val', ascending=False).head(3)\nresult = top3['DISTRICT'].tolist()"
+  },
+  {
+   "id": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#3",
+   "answer": "826018848",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(h).strip() for h in headers]\ndata = data[~data['DISTRICT'].astype(str).str.upper().str.contains('TOTAL')]\ndata = data[~data['DISTRICT'].astype(str).str.upper().str.contains('END OF')]\ncol_fy26 = [c for c in data.columns if 'FY2026' in c.upper()][0]\ns = pd.to_numeric(data[col_fy26], errors='coerce')\nresult = int(s[s > 50000000].sum())"
+  },
+  {
+   "id": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#4",
+   "answer": "58511953",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(h).strip() for h in headers]\ndata = data[~data['DISTRICT'].astype(str).str.upper().str.contains('TOTAL')]\ndata = data[~data['DISTRICT'].astype(str).str.upper().str.contains('END OF')]\ncol_fy90 = [c for c in data.columns if 'FY1990' in c.upper()][0]\ns = pd.to_numeric(data[col_fy90], errors='coerce')\nresult = float(s[s >= 20000000].mean())"
+  },
+  {
+   "id": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#5",
+   "answer": "253556659",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\nheaders = df.iloc[header_idx].tolist()\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(h).strip() for h in headers]\ndata = data[~data['DISTRICT'].astype(str).str.upper().str.contains('TOTAL')]\ndata = data[~data['DISTRICT'].astype(str).str.upper().str.contains('END OF')]\ncol_fy88 = [c for c in data.columns if 'FY1988' in c.upper()][0]\ns = pd.to_numeric(data[col_fy88], errors='coerce')\nresult = int(s[s >= 25000000].sum())"
+  },
+  {
+   "id": "nr_education_alaska_g_state_aid_to_each_district_fy88_fy26#6",
+   "answer": "JUNEAU",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_state_aid_to_each_district_fy88_fy26.xlsx', sheet_name='State Aid thru FY2026', header=None)\n\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if row.astype(str).str.contains('DISTRICT', case=False, na=False).any():\n        header_row_idx = idx\n        break\n\ndf.columns = [str(c).strip() for c in df.iloc[header_row_idx]]\ndf = df.iloc[header_row_idx + 1:]\n\ndist_col = [c for c in df.columns if c.upper() == 'DISTRICT'][0]\nfy2026_col = [c for c in df.columns if '2026' in c.upper()][0]\n\njuneau_row = df[df[dist_col].astype(str).str.strip().str.upper() == 'JUNEAU']\nketchikan_row = df[df[dist_col].astype(str).str.strip().str.upper() == 'KETCHIKAN']\n\njuneau_val = float(juneau_row[fy2026_col].values[0])\nketchikan_val = float(ketchikan_row[fy2026_col].values[0])\n\nif juneau_val > ketchikan_val:\n    result = str(juneau_row[dist_col].values[0]).strip()\nelse:\n    result = str(ketchikan_row[dist_col].values[0]).strip()"
+  }
+ ]
+}

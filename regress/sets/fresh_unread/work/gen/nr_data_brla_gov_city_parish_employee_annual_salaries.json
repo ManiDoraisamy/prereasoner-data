@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_brla_gov_city_parish_employee_annual_salaries",
+ "file": "nr_data_brla_gov_city_parish_employee_annual_salaries.csv",
+ "questions": [
+  {
+   "question": "Which department has the highest number of recorded employee entries across all years in the dataset?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "POLICE DEPARTMENT",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_brla_gov_city_parish_employee_annual_salaries.csv')\nresult = df['DEPARTMENT NAME'].value_counts().index[0]",
+   "qid": "nr_data_brla_gov_city_parish_employee_annual_salaries#1"
+  },
+  {
+   "question": "Across the entire dataset, what is the combined amount of all car allowances paid out?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3955788.7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_brla_gov_city_parish_employee_annual_salaries.csv')\nresult = float(df['CAR ALLOWANCE'].sum())",
+   "qid": "nr_data_brla_gov_city_parish_employee_annual_salaries#2"
+  },
+  {
+   "question": "average gross pay across all employee records in 2025",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "43075.98",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_brla_gov_city_parish_employee_annual_salaries.csv')\nres = df[df['YEAR'] == 2025]['GROSS PAY'].mean()\nresult = round(float(res), 2)",
+   "qid": "nr_data_brla_gov_city_parish_employee_annual_salaries#3"
+  },
+  {
+   "question": "count of records where employment status is inactive",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10071",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_brla_gov_city_parish_employee_annual_salaries.csv')\nresult = int((df['EMPLOYMENT STATUS'] == 'I').sum())",
+   "qid": "nr_data_brla_gov_city_parish_employee_annual_salaries#4"
+  },
+  {
+   "question": "total meal allowances paid out across all records",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "572670.0",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_brla_gov_city_parish_employee_annual_salaries.csv')\nresult = float(df['MEAL ALLOWANCE'].sum())",
+   "qid": "nr_data_brla_gov_city_parish_employee_annual_salaries#5"
+  },
+  {
+   "question": "Did the overall total overtime pay exceed $150,000,000 across all recorded years?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_brla_gov_city_parish_employee_annual_salaries.csv')\ntotal_ot = df['TOTAL OT PAY'].sum()\nresult = 'yes' if total_ot > 150000000 else 'no'",
+   "qid": "nr_data_brla_gov_city_parish_employee_annual_salaries#6"
+  }
+ ]
+}

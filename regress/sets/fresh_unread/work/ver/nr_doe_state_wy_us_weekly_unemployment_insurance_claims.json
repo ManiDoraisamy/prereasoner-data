@@ -1,0 +1,35 @@
+{
+ "id": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims",
+ "answers": [
+  {
+   "id": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#1",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Demographics', header=None)\n# Continued claims are in rows 17-23 (Excel rows 18-24)\n# Age is col 0, Female N is col 1\nsub_df = df.iloc[17:23, [0, 1]].dropna()\nsub_df.columns = ['Age', 'Female_Continued']\nsub_df['Female_Continued'] = pd.to_numeric(sub_df['Female_Continued'])\nresult = int((sub_df['Female_Continued'] > 200).sum())"
+  },
+  {
+   "id": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#2",
+   "answer": "141",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Demographics', header=None)\n# Initial claims: Age in col 0, Male N in col 4\nsub_df = df.iloc[6:12, [0, 4]].dropna()\nsub_df.columns = ['Age', 'Male_Initial']\nsub_df['Male_Initial'] = pd.to_numeric(sub_df['Male_Initial'])\nolder_35 = sub_df[sub_df['Age'].isin(['35-44', '45-54', '55-64', '65+'])]\nresult = int(older_35['Male_Initial'].sum())"
+  },
+  {
+   "id": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#3",
+   "answer": "246.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Industry', header=None)\n# Continued Weeks Claimed section: rows 50-65 (Excel rows 51-66)\n# Industry in col 0, 2026 Week 47 in col 1, Over-the-week change N in col 4\nsub_df = df.iloc[50:66, [0, 1, 4]].copy()\nsub_df.columns = ['Industry', 'Claims', 'Change']\nsub_df['Claims'] = pd.to_numeric(sub_df['Claims'], errors='coerce')\nsub_df['Change'] = pd.to_numeric(sub_df['Change'], errors='coerce')\nincreased = sub_df[sub_df['Change'] > 0]\nresult = float(increased['Claims'].mean())"
+  },
+  {
+   "id": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#4",
+   "answer": "531",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Demographics', header=None)\n# Continued Claims: Age in col 0, Female N in col 1\nsub_df = df.iloc[17:23, [0, 1]].dropna()\nsub_df.columns = ['Age', 'Female_Continued']\nsub_df['Female_Continued'] = pd.to_numeric(sub_df['Female_Continued'])\nunder_45 = sub_df[sub_df['Age'].isin(['<25', '25-34', '35-44'])]\nresult = int(under_45['Female_Continued'].sum())"
+  },
+  {
+   "id": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#5",
+   "answer": "[\"71, 72 - Leisure and Hospitality\", \"23-Construction (23)\", \"54, 55, 56 - Professional and Business Services\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Industry', header=None)\n# Continued Claims section: rows 50 to 65 (Excel rows 51 to 66)\nsub_df = df.iloc[50:66, [0, 1]].copy()\nsub_df.columns = ['Industry', 'Claims']\nsub_df['Claims'] = pd.to_numeric(sub_df['Claims'], errors='coerce')\ntop3 = sub_df.sort_values(by='Claims', ascending=False).head(3)\nresult = top3['Industry'].tolist()"
+  },
+  {
+   "id": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#6",
+   "answer": "25-34",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Demographics', header=None)\n# Initial claims: Age in col 0, Male N in col 4\nsub_df = df.iloc[6:12, [0, 4]].dropna()\nsub_df.columns = ['Age', 'Male_Initial']\nsub_df['Male_Initial'] = pd.to_numeric(sub_df['Male_Initial'])\ntop_age = sub_df.sort_values(by='Male_Initial', ascending=False).iloc[0]\nresult = str(top_age['Age'])"
+  }
+ ]
+}

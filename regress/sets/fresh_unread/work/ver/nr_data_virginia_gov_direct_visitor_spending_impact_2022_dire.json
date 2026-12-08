@@ -1,0 +1,30 @@
+{
+ "id": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire#1",
+   "answer": "FAIRFAX",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx', sheet_name='2022', header=None)\nsub = df[(df[1] == 'Northern Virginia') & (df[0] != 'Regional Total')]\nmax_row = sub.loc[pd.to_numeric(sub[2], errors='coerce').idxmax()]\nresult = str(max_row[0])"
+  },
+  {
+   "id": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire#3",
+   "answer": "72.07418061",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx', sheet_name='2022', header=None)\nsub = df[(df[1] == 'Chesapeake Bay') & (df[0] == 'Regional Total')]\nresult = float(sub[3].values[0])"
+  },
+  {
+   "id": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire#4",
+   "answer": "1.7741625924909088",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx', sheet_name='2022', header=None)\nsub = df[(df[1] == 'Southern Virginia') & (df[0] != 'Regional Total')]\nresult = float(pd.to_numeric(sub[13], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire#5",
+   "answer": "[\"ROANOKE CITY\", \"ROANOKE\", \"SALEM CITY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx', sheet_name='2021', header=None)\nsub = df[(df[1] == 'Virginia Mountains') & (df[0] != 'Regional Total')].copy()\nsub['emp'] = pd.to_numeric(sub[10], errors='coerce')\ntop3 = sub.sort_values(by='emp', ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_direct_visitor_spending_impact_2022_dire.xlsx', sheet_name='2020', header=None)\nsub = df[(df[1] == 'Southwest Virginia - Heart of Appalachia') & (df[0] != 'Regional Total')].copy()\ngrowth = pd.to_numeric(sub[8], errors='coerce')\nresult = \"yes\" if (growth > 0).any() else \"no\""
+  }
+ ]
+}

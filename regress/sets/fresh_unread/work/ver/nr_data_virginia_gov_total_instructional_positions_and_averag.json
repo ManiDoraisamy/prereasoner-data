@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_total_instructional_positions_and_averag",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_total_instructional_positions_and_averag#1",
+   "answer": "494.21",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.contains('REGIONAL SPECIAL EDUCATION PROGRAMS', case=False, na=False)].index[0]\nend_idx = df[df[1].astype(str).str.contains('REGIONAL CAREER AND TECHNICAL', case=False, na=False)].index[0]\nsection = df.iloc[start_idx+1:end_idx]\nsection_valid = section[pd.to_numeric(section[0], errors='coerce').notna()]\nresult = float(pd.to_numeric(section_valid[22], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_total_instructional_positions_and_averag#2",
+   "answer": "21.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.contains(\"GOVERNOR'S SCHOOLS\", case=False, na=False)].index[0]\nend_idx = df[df[1].astype(str).str.contains('REGIONAL SPECIAL EDUCATION', case=False, na=False)].index[0]\nsection = df.iloc[start_idx+1:end_idx]\nsection_valid = section[pd.to_numeric(section[0], errors='coerce').notna()]\nresult = float(pd.to_numeric(section_valid[18], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_total_instructional_positions_and_averag#3",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.strip() == 'CITIES'].index[0]\nend_idx = df[df[1].astype(str).str.strip() == 'TOWNS'].index[0]\nsection = df.iloc[start_idx+1:end_idx]\nsection_valid = section[pd.to_numeric(section[0], errors='coerce').notna()]\npositions = pd.to_numeric(section_valid[20], errors='coerce')\nresult = int((positions > 1000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_total_instructional_positions_and_averag#4",
+   "answer": "156.55",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.contains('CAREER AND TECHNICAL', case=False, na=False)].index[0]\nend_idx = df[df[1].astype(str).str.contains('REGIONAL ALTERNATIVE', case=False, na=False)].index[0]\nsection = df.iloc[start_idx+1:end_idx]\nsection_valid = section[pd.to_numeric(section[0], errors='coerce').notna()]\nresult = float(pd.to_numeric(section_valid[20], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_total_instructional_positions_and_averag#5",
+   "answer": "West Point",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.strip() == 'TOWNS'].index[0]\nend_idx = df[df[1].astype(str).str.contains('SCHOOL DIVISION SUBTOTAL', case=False, na=False)].index[0]\nsection = df.iloc[start_idx+1:end_idx]\nsection_valid = section[pd.to_numeric(section[0], errors='coerce').notna()]\nsalaries = pd.to_numeric(section_valid[15], errors='coerce')\nmax_idx = salaries.idxmax()\nresult = str(section_valid.loc[max_idx, 1]).strip()"
+  },
+  {
+   "id": "nr_data_virginia_gov_total_instructional_positions_and_averag#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.contains('REGIONAL SPECIAL EDUCATION PROGRAMS', case=False, na=False)].index[0]\nend_idx = df[df[1].astype(str).str.contains('REGIONAL CAREER AND TECHNICAL', case=False, na=False)].index[0]\nsection = df.iloc[start_idx+1:end_idx]\nsection_valid = section[pd.to_numeric(section[0], errors='coerce').notna()]\naides = pd.to_numeric(section_valid[22], errors='coerce')\nresult = \"yes\" if (aides > 100).any() else \"no\""
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report",
+ "answers": [
+  {
+   "id": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#1",
+   "answer": "1812",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\nresult = int((df['PO Status'] == 'Complete').sum())"
+  },
+  {
+   "id": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#2",
+   "answer": "6225000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\nresult = float(df[df['PO Line Amount'] == 25000]['PO Line Amount'].sum())"
+  },
+  {
+   "id": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#3",
+   "answer": "4.86",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\nresult = round(float(df['Line Nbr'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#4",
+   "answer": "3040000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\nresult = float(df[df['PO Line Amount'] == 10000]['PO Line Amount'].sum())"
+  },
+  {
+   "id": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#5",
+   "answer": "[\"EXC\", \"CHG\", \"OSF\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\nresult = df['Origin'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report#6",
+   "answer": "CHG",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_ok_gov_12_1_25_to_11_30_26_four_types_of_report.xlsx', sheet_name='Allowable Direct PO Lines')\ncounts = df['Origin'].value_counts()\nresult = 'CHG' if counts.get('CHG', 0) > counts.get('OSF', 0) else 'OSF'"
+  }
+ ]
+}

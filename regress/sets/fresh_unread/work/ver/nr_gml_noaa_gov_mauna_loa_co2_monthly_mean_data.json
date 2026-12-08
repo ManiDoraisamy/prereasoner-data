@@ -1,0 +1,35 @@
+{
+ "id": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data",
+ "answers": [
+  {
+   "id": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#1",
+   "answer": "421.08",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\ndf_2023 = df[df['year'] == 2023]\nresult = round(df_2023['average'].mean(), 2)"
+  },
+  {
+   "id": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#2",
+   "answer": "280",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\ndf_2024 = df[df['year'] == 2024]\nresult = int(df_2024['ndays'].sum())"
+  },
+  {
+   "id": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#3",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\ndf_2023 = df[(df['year'] == 2023) & (df['average'] >= 420)]\nresult = len(df_2023)"
+  },
+  {
+   "id": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#4",
+   "answer": "282",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\ndf_2025 = df[df['year'] == 2025]\nresult = int(df_2025['ndays'].sum())"
+  },
+  {
+   "id": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#5",
+   "answer": "2024-06",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\ndf_2024 = df[df['year'] == 2024]\nmax_row = df_2024.loc[df_2024['average'].idxmax()]\nresult = f\"{int(max_row['year'])}--{int(max_row['month']):02d}\".replace('--', '-')"
+  },
+  {
+   "id": "nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_gml_noaa_gov_mauna_loa_co2_monthly_mean_data.csv', skiprows=40)\ndf_2025 = df[df['year'] == 2025]\nresult = \"yes\" if (df_2025['average'] > 430).any() else \"no\""
+  }
+ ]
+}

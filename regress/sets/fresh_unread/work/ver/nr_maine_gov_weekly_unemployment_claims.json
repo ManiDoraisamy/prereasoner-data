@@ -1,0 +1,35 @@
+{
+ "id": "nr_maine_gov_weekly_unemployment_claims",
+ "answers": [
+  {
+   "id": "nr_maine_gov_weekly_unemployment_claims#1",
+   "answer": "10313",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\n# Header is rows 0 and 1, data starts at row 2\ndata = df.iloc[2:].copy()\ndata[0] = pd.to_datetime(data[0], errors='coerce')\ndata[1] = pd.to_numeric(data[1], errors='coerce')\n\njan_2003 = data[(data[0].dt.year == 2003) & (data[0].dt.month == 1)]\nresult = int(jan_2003[1].sum())"
+  },
+  {
+   "id": "nr_maine_gov_weekly_unemployment_claims#2",
+   "answer": "1800.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\ndata = df.iloc[2:].copy()\ndata[0] = pd.to_datetime(data[0], errors='coerce')\ndata[1] = pd.to_numeric(data[1], errors='coerce')\n\nfeb_2003 = data[(data[0].dt.year == 2003) & (data[0].dt.month == 2)]\nresult = float(feb_2003[1].mean())"
+  },
+  {
+   "id": "nr_maine_gov_weekly_unemployment_claims#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\ndata = df.iloc[2:].copy()\ndata[0] = pd.to_datetime(data[0], errors='coerce')\ndata[1] = pd.to_numeric(data[1], errors='coerce')\n\nmar_2003 = data[(data[0].dt.year == 2003) & (data[0].dt.month == 3)]\nresult = int((mar_2003[1] > 1300).sum())"
+  },
+  {
+   "id": "nr_maine_gov_weekly_unemployment_claims#4",
+   "answer": "67260",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\ndata = df.iloc[2:].copy()\ndata[0] = pd.to_datetime(data[0], errors='coerce')\ndata[4] = pd.to_numeric(data[4], errors='coerce')\n\napr_2003 = data[(data[0].dt.year == 2003) & (data[0].dt.month == 4)]\nresult = int(apr_2003[4].sum())"
+  },
+  {
+   "id": "nr_maine_gov_weekly_unemployment_claims#5",
+   "answer": "2003-01-11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\ndata = df.iloc[2:].copy()\ndata[0] = pd.to_datetime(data[0], errors='coerce')\ndata[1] = pd.to_numeric(data[1], errors='coerce')\n\njan_2003 = data[(data[0].dt.year == 2003) & (data[0].dt.month == 1)]\nmax_row = jan_2003.loc[jan_2003[1].idxmax()]\nresult = max_row[0].strftime('%Y-%m-%d')"
+  },
+  {
+   "id": "nr_maine_gov_weekly_unemployment_claims#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\ndata = df.iloc[2:].copy()\ndata[0] = pd.to_datetime(data[0], errors='coerce')\ndata[1] = pd.to_numeric(data[1], errors='coerce')\n\njul_2003 = data[(data[0].dt.year == 2003) & (data[0].dt.month == 7)]\nresult = 'yes' if (jul_2003[1] < 1000).any() else 'no'"
+  }
+ ]
+}

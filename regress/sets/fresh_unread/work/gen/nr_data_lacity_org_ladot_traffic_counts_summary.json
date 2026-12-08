@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_lacity_org_ladot_traffic_counts_summary",
+ "file": "nr_data_lacity_org_ladot_traffic_counts_summary.csv",
+ "questions": [
+  {
+   "question": "manual count surveys labeled as MAN",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1811",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_ladot_traffic_counts_summary.csv')\nresult = int((df['Type'] == 'MAN').sum())",
+   "qid": "nr_data_lacity_org_ladot_traffic_counts_summary#1"
+  },
+  {
+   "question": "What is the mean total vehicle count per survey across all recorded counts in the dataset, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "15254.64",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_ladot_traffic_counts_summary.csv')\nresult = round(float(df['Total'].mean()), 2)",
+   "qid": "nr_data_lacity_org_ladot_traffic_counts_summary#2"
+  },
+  {
+   "question": "total westbound traffic volume across all survey records",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "22339396",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_ladot_traffic_counts_summary.csv')\nresult = int(df['W/B'].sum())",
+   "qid": "nr_data_lacity_org_ladot_traffic_counts_summary#3"
+  },
+  {
+   "question": "What is the total eastbound traffic volume recorded across all survey counts in the dataset?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "22396656",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_ladot_traffic_counts_summary.csv')\nresult = int(df['E/B'].sum())",
+   "qid": "nr_data_lacity_org_ladot_traffic_counts_summary#4"
+  },
+  {
+   "question": "Which three primary streets have the greatest number of traffic count records in the dataset?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"WESTERN AV\", \"FIGUEROA ST\", \"VAN NUYS BL\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_ladot_traffic_counts_summary.csv')\nresult = df['Primary Street'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_lacity_org_ladot_traffic_counts_summary#5"
+  },
+  {
+   "question": "district with the most traffic counts",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "CR",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_lacity_org_ladot_traffic_counts_summary.csv')\nresult = str(df['Dist'].value_counts().index[0])",
+   "qid": "nr_data_lacity_org_ladot_traffic_counts_summary#6"
+  }
+ ]
+}

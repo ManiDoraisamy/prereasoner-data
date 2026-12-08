@@ -1,0 +1,94 @@
+{
+ "id": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025",
+ "file": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx",
+ "questions": [
+  {
+   "question": "average monthly us shipments of galvanized sheet and strip from july through december 2024",
+   "sheet": "T3",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1360000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T3', header=None)\nmonths = ['July', 'August', 'September', 'October', 'November', 'December']\nin_2024 = False\nvals = []\nfor idx, row in df.iterrows():\n    val_a = str(row[0]).strip()\n    if '2024' in val_a:\n        in_2024 = True\n        continue\n    if '2025' in val_a:\n        in_2024 = False\n    if in_2024 and val_a in months:\n        vals.append(float(row[1]))\n\nresult = sum(vals) / len(vals)",
+   "qid": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#1",
+   "pass1": true,
+   "result": 1360000.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "sum of end-of-month lme zinc stocks in asia for january through june 2025",
+   "sheet": "T9",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "908025",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T9', header=None)\nasia_col = None\nfor col_idx in range(df.shape[1]):\n    if 'Asia' in str(df.iloc[2, col_idx]):\n        asia_col = col_idx\n        break\n\nin_2025 = False\nstocks = []\nfor idx, row in df.iterrows():\n    val_a = str(row[0]).strip()\n    if '2025' in val_a:\n        in_2025 = True\n        continue\n    if in_2025:\n        try:\n            val = float(str(row[asia_col]).replace(',', '').strip())\n            stocks.append(val)\n        except ValueError:\n            pass\n\nresult = sum(stocks)",
+   "qid": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#2",
+   "pass1": true,
+   "result": 908025.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many countries received more than 1,000 metric tons of U.S. zinc ore and concentrate exports in the first half of 2025?",
+   "sheet": "T7",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T7', header=None)\nin_ore = False\ncount = 0\nfor idx, row in df.iterrows():\n    val_a = str(row[0]).strip()\n    if 'Ore and concentrate' in val_a:\n        in_ore = True\n        continue\n    if in_ore:\n        if 'Total' in val_a or 'Refined zinc' in val_a:\n            break\n        if val_a.lower() != 'other':\n            try:\n                qty = float(str(row[3]).replace(',', '').strip())\n                if qty > 1000:\n                    count += 1\n            except ValueError:\n                pass\n\nresult = count",
+   "qid": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#3",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total export value, in thousands of dollars, of all zinc chemicals exported by the United States in 2024?",
+   "sheet": "T6",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "132844",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T6', header=None)\nin_chem = False\nvals = []\nfor idx, row in df.iterrows():\n    val_a = str(row[0]).strip()\n    if 'Chemicals' in val_a:\n        in_chem = True\n        continue\n    if in_chem:\n        if val_a.startswith('1') or val_a.startswith('2') or 'Total' in val_a:\n            break\n        try:\n            val = float(str(row[2]).replace(',', '').strip())\n            vals.append(val)\n        except ValueError:\n            pass\n\nresult = int(sum(vals))",
+   "qid": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#4",
+   "pass1": true,
+   "result": 132844,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three countries were the leading export destinations for U.S. zinc ore and concentrate by volume in 2024?",
+   "sheet": "T7",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Canada\", \"China\", \"Korea, Republic of\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T7', header=None)\nin_ore = False\ncountry_vols = []\nfor idx, row in df.iterrows():\n    val_a = str(row[0]).strip()\n    if 'Ore and concentrate' in val_a:\n        in_ore = True\n        continue\n    if in_ore:\n        if 'Total' in val_a or 'Refined zinc' in val_a:\n            break\n        if val_a.lower() != 'other':\n            try:\n                vol = float(str(row[1]).replace(',', '').strip())\n                country_vols.append((val_a, vol))\n            except ValueError:\n                pass\n\ncountry_vols.sort(key=lambda x: x[1], reverse=True)\nresult = [c[0] for c in country_vols[:3]]",
+   "qid": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#5",
+   "pass1": true,
+   "result": [
+    "Canada",
+    "China",
+    "Korea, Republic of"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "month in early 2025 with the lowest average london metal exchange cash price for zinc",
+   "sheet": "T8",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2025-04",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx', sheet_name='T8', header=None)\nmonth_map = {\n    'january': '01', 'february': '02', 'march': '03',\n    'april': '04', 'may': '05', 'june': '06'\n}\nin_2025 = False\nprices = []\nfor idx, row in df.iterrows():\n    val_a = str(row[0]).strip()\n    if '2025' in val_a:\n        in_2025 = True\n        continue\n    if in_2025:\n        m_lower = val_a.lower()\n        if m_lower in month_map:\n            try:\n                p = float(str(row[4]).replace(',', '').strip())\n                prices.append((f'2025-{month_map[m_lower]}', p))\n            except ValueError:\n                pass\n\nprices.sort(key=lambda x: x[1])\nresult = prices[0][0]",
+   "qid": "nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025#6",
+   "pass1": true,
+   "result": "2025-04",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "file": "nr_trade_gov_i_94_monthly_international_visitor_arriv.xlsx",
+ "sheets": [
+  {
+   "name": "Monthly",
+   "rows": 255,
+   "cols": 328,
+   "shown_whole": false
+  },
+  {
+   "name": "Monthly Y-o-Y % Change",
+   "rows": 255,
+   "cols": 328,
+   "shown_whole": null
+  }
+ ],
+ "chars": 281133
+}

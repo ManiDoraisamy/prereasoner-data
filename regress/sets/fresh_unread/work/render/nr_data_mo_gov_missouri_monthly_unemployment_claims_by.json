@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_mo_gov_missouri_monthly_unemployment_claims_by.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 161,
+   "cols": 23,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 34910
+}

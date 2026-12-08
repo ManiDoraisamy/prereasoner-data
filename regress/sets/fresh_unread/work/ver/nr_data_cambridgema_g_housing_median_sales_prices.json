@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cambridgema_g_housing_median_sales_prices",
+ "answers": [
+  {
+   "id": "nr_data_cambridgema_g_housing_median_sales_prices#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nresult = int((df['Single Family - Median Sales Price'] >= 1500000).sum())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_housing_median_sales_prices#2",
+   "answer": "854600",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nsub = df[(df['Calendar Year'] >= 2020) & (df['Calendar Year'] <= 2024)]\nresult = float(sub['Condominium - Median Sales Price'].mean())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_housing_median_sales_prices#3",
+   "answer": "673",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nsales_cols = [c for c in df.columns if 'Number of Sales' in c]\nresult = int(df[sales_cols].sum().sum())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_housing_median_sales_prices#4",
+   "answer": "801625",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nsub = df[(df['Calendar Year'] >= 2010) & (df['Calendar Year'] <= 2014)]\nresult = float(sub['Two Family - Median Sales Price'].mean())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_housing_median_sales_prices#5",
+   "answer": "2022",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nsub = df[df['Three Family - Median Sales Price'] > 2000000]\nresult = str(sub['Calendar Year'].iloc[0])"
+  },
+  {
+   "id": "nr_data_cambridgema_g_housing_median_sales_prices#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_housing_median_sales_prices.csv')\nresult = 'yes' if (df['Condominium - Median Sales Price'] > 1000000).any() else 'no'"
+  }
+ ]
+}

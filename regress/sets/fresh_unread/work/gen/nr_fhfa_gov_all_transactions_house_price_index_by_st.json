@@ -1,0 +1,66 @@
+{
+ "id": "nr_fhfa_gov_all_transactions_house_price_index_by_st",
+ "file": "nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx",
+ "questions": [
+  {
+   "question": "average home price index for alaska across 1975",
+   "sheet": "HPI_AT_state",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "68.3125",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Area'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\ndf['Year'] = pd.to_numeric(df['Year'])\ndf['Quarter'] = pd.to_numeric(df['Quarter'])\ndf['Index (NSA)'] = pd.to_numeric(df['Index (NSA)'])\n\nak_1975 = df[(df['Area'] == 'AK') & (df['Year'] == 1975)]\nresult = float(ak_1975['Index (NSA)'].mean())",
+   "qid": "nr_fhfa_gov_all_transactions_house_price_index_by_st#1"
+  },
+  {
+   "question": "sum of quarterly index figures for alaska in 1976",
+   "sheet": "HPI_AT_state",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "289.07",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Area'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\ndf['Year'] = pd.to_numeric(df['Year'])\ndf['Quarter'] = pd.to_numeric(df['Quarter'])\ndf['Index (NSA)'] = pd.to_numeric(df['Index (NSA)'])\n\nak_1976 = df[(df['Area'] == 'AK') & (df['Year'] == 1976)]\nresult = float(ak_1976['Index (NSA)'].sum())",
+   "qid": "nr_fhfa_gov_all_transactions_house_price_index_by_st#2"
+  },
+  {
+   "question": "How many state quarterly entries in the dataset correspond to the fourth quarter?",
+   "sheet": "HPI_AT_state",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2601",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Area'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\ndf['Quarter'] = pd.to_numeric(df['Quarter'])\n\nresult = int((df['Quarter'] == 4).sum())",
+   "qid": "nr_fhfa_gov_all_transactions_house_price_index_by_st#3"
+  },
+  {
+   "question": "What was the average unadjusted house price index for Wyoming across all four quarters of 2025?",
+   "sheet": "HPI_AT_state",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "507.5575",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Area'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\ndf['Year'] = pd.to_numeric(df['Year'])\ndf['Quarter'] = pd.to_numeric(df['Quarter'])\ndf['Index (NSA)'] = pd.to_numeric(df['Index (NSA)'])\n\nwy_2025 = df[(df['Area'] == 'WY') & (df['Year'] == 2025)]\nresult = float(wy_2025['Index (NSA)'].mean())",
+   "qid": "nr_fhfa_gov_all_transactions_house_price_index_by_st#4"
+  },
+  {
+   "question": "In which year did Alaska's quarterly house price index first reach 100 or higher?",
+   "sheet": "HPI_AT_state",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "1980",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Area'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\ndf['Year'] = pd.to_numeric(df['Year'])\ndf['Quarter'] = pd.to_numeric(df['Quarter'])\ndf['Index (NSA)'] = pd.to_numeric(df['Index (NSA)'])\n\nak_ge_100 = df[(df['Area'] == 'AK') & (df['Index (NSA)'] >= 100)].sort_values(['Year', 'Quarter'])\nresult = str(int(ak_ge_100.iloc[0]['Year']))",
+   "qid": "nr_fhfa_gov_all_transactions_house_price_index_by_st#5"
+  },
+  {
+   "question": "did wyoming's home price index exceed 500 in the fourth quarter of 2024?",
+   "sheet": "HPI_AT_state",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Area'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].reset_index(drop=True)\ndf['Year'] = pd.to_numeric(df['Year'])\ndf['Quarter'] = pd.to_numeric(df['Quarter'])\ndf['Index (NSA)'] = pd.to_numeric(df['Index (NSA)'])\n\nval = df[(df['Area'] == 'WY') & (df['Year'] == 2024) & (df['Quarter'] == 4)]['Index (NSA)'].iloc[0]\nresult = 'yes' if val > 500 else 'no'",
+   "qid": "nr_fhfa_gov_all_transactions_house_price_index_by_st#6"
+  }
+ ]
+}

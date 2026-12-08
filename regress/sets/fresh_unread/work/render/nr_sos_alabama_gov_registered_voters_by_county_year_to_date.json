@@ -1,0 +1,72 @@
+{
+ "file": "nr_sos_alabama_gov_registered_voters_by_county_year_to_date.xlsx",
+ "sheets": [
+  {
+   "name": "JANUARY",
+   "rows": 70,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "FEBRUARY",
+   "rows": 70,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "MARCH",
+   "rows": 70,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "APRIL",
+   "rows": 70,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "MAY",
+   "rows": 70,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "JUNE",
+   "rows": 70,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "JULY",
+   "rows": 70,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "AUGUST",
+   "rows": 70,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "SEPTEMBER",
+   "rows": 70,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "OCTOBER",
+   "rows": 70,
+   "cols": 22,
+   "shown_whole": true
+  },
+  {
+   "name": "NOVEMBER",
+   "rows": 70,
+   "cols": 22,
+   "shown_whole": true
+  }
+ ],
+ "chars": 122738
+}

@@ -1,0 +1,12 @@
+{
+ "file": "nr_data_virginia_gov_license_sales_data.xlsx",
+ "sheets": [
+  {
+   "name": "License Sales Data",
+   "rows": 1159,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 57089
+}

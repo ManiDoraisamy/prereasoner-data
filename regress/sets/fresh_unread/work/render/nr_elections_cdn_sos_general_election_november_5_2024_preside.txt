@@ -1,0 +1,182 @@
+FILE nr_elections_cdn_sos_general_election_november_5_2024_preside.xlsx (Excel workbook) with 1 sheet(s): ["SOV Statewide Contest Details"]
+
+### Sheet "SOV Statewide Contest Details": 178 rows x 8 columns (Excel rows 1..178, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: B=Kamala D.\nHarris | C=Donald J.\nTrump | D=Robert F. \nKennedy Jr. | E=Jill\nStein | F=Chase\nOliver | G=Claudia\nDe la Cruz | H=Peter\nSonski
+r2: B=DEM | C=REP | D=AI | E=GRN | F=LIB | G=PF | H=(W/I)
+r3: A=Alameda | B=499551 | C=140789 | D=6786 | E=13916 | F=2524 | G=6234 | H=107
+r4: A=Percent | B=74.6% | C=21.0% | D=1.0% | E=2.1% | F=0.4% | G=0.9% | H=0.0%
+r5: (blank)
+r6: A=Alpine | B=479 | C=243 | D=7 | E=5 | F=2 | G=2 | H=0
+r7: A=Percent | B=64.9% | C=32.9% | D=0.9% | E=0.7% | F=0.3% | G=0.3% | H=0.0%
+r8: (blank)
+r9: A=Amador | B=7783 | C=14018 | D=329 | E=74 | F=130 | G=68 | H=1
+r10: A=Percent | B=34.7% | C=62.6% | D=1.5% | E=0.3% | F=0.6% | G=0.3% | H=0.0%
+r11: (blank)
+r12: A=Butte | B=44228 | C=47179 | D=1590 | E=692 | F=505 | G=329 | H=33
+r13: A=Percent | B=46.8% | C=49.9% | D=1.7% | E=0.7% | F=0.5% | G=0.3% | H=0.0%
+r14: (blank)
+r15: A=Calaveras | B=9181 | C=16625 | D=389 | E=108 | F=121 | G=55 | H=1
+r16: A=Percent | B=34.7% | C=62.8% | D=1.5% | E=0.4% | F=0.5% | G=0.2% | H=0.0%
+r17: (blank)
+r18: A=Colusa | B=2431 | C=4414 | D=100 | E=21 | F=22 | G=33
+r19: A=Percent | B=34.6% | C=62.9% | D=1.4% | E=0.3% | F=0.3% | G=0.5% | H=0.0%
+r20: (blank)
+r21: A=Contra Costa | B=356008 | C=155308 | D=6545 | E=6701 | F=2356 | G=1986 | H=83
+r22: A=Percent | B=67.3% | C=29.4% | D=1.2% | E=1.3% | F=0.4% | G=0.4% | H=0.0%
+r23: (blank)
+r24: A=Del Norte | B=4266 | C=5999 | D=157 | E=63 | F=38 | G=41 | H=1
+r25: A=Percent | B=40.4% | C=56.8% | D=1.5% | E=0.6% | F=0.4% | G=0.4% | H=0.0%
+r26: (blank)
+r27: A=El Dorado | B=47703 | C=61109 | D=1479 | E=700 | F=733 | G=166 | H=18
+r28: A=Percent | B=42.6% | C=54.6% | D=1.3% | E=0.6% | F=0.7% | G=0.1% | H=0.0%
+r29: (blank)
+r30: A=Fresno | B=151628 | C=165924 | D=3934 | E=1983 | F=1117 | G=1408 | H=55
+r31: A=Percent | B=46.5% | C=50.9% | D=1.2% | E=0.6% | F=0.3% | G=0.4% | H=0.0%
+r32: (blank)
+r33: A=Glenn | B=3260 | C=6904 | D=167 | E=33 | F=47 | G=31
+r34: A=Percent | B=31.2% | C=66.1% | D=1.6% | E=0.3% | F=0.5% | G=0.3% | H=0.0%
+r35: (blank)
+r36: A=Humboldt | B=39800 | C=21559 | D=976 | E=1096 | F=329 | G=468 | H=4
+r37: A=Percent | B=62.0% | C=33.6% | D=1.5% | E=1.7% | F=0.5% | G=0.7% | H=0.0%
+r38: (blank)
+r39: A=Imperial | B=26083 | C=26546 | D=768 | E=239 | F=90 | G=299 | H=13
+r40: A=Percent | B=48.3% | C=49.1% | D=1.4% | E=0.4% | F=0.2% | G=0.6% | H=0.0%
+r41: (blank)
+r42: A=Inyo | B=4201 | C=4468 | D=131 | E=71 | F=40 | G=40 | H=2
+r43: A=Percent | B=46.9% | C=49.9% | D=1.5% | E=0.8% | F=0.4% | G=0.4% | H=0.0%
+r44: (blank)
+r45: A=Kern | B=108241 | C=167879 | D=3735 | E=1344 | F=1039 | G=1008 | H=38
+r46: A=Percent | B=38.2% | C=59.3% | D=1.3% | E=0.5% | F=0.4% | G=0.4% | H=0.0%
+r47: (blank)
+r48: A=Kings | B=15519 | C=25074 | D=535 | E=118 | F=130 | G=125 | H=7
+r49: A=Percent | B=37.4% | C=60.4% | D=1.3% | E=0.3% | F=0.3% | G=0.3% | H=0.0%
+r50: (blank)
+r51: A=Lake | B=12794 | C=13161 | D=441 | E=177 | F=98 | G=88 | H=2
+r52: A=Percent | B=47.8% | C=49.2% | D=1.6% | E=0.7% | F=0.4% | G=0.3% | H=0.0%
+r53: (blank)
+r54: A=Lassen | B=2478 | C=8619 | D=170 | E=23 | F=53 | G=28 | H=0
+r55: A=Percent | B=21.8% | C=75.8% | D=1.5% | E=0.2% | F=0.5% | G=0.2% | H=0.0%
+r56: (blank)
+r57: A=Los Angeles | B=2417109 | C=1189862 | D=45984 | E=41171 | F=12870 | G=21431 | H=662
+r58: A=Percent | B=64.8% | C=31.9% | D=1.2% | E=1.1% | F=0.3% | G=0.6% | H=0.0%
+r59: (blank)
+r60: A=Madera | B=20981 | C=32344 | D=672 | E=268 | F=181 | G=178 | H=8
+r61: A=Percent | B=38.4% | C=59.2% | D=1.2% | E=0.5% | F=0.3% | G=0.3% | H=0.0%
+r62: (blank)
+r63: A=Marin | B=116152 | C=24054 | D=1374 | E=1598 | F=637 | G=298 | H=16
+r64: A=Percent | B=80.6% | C=16.7% | D=1.0% | E=1.1% | F=0.4% | G=0.2% | H=0.0%
+r65: (blank)
+r66: A=Mariposa | B=3622 | C=5625 | D=137 | E=60 | F=42 | G=23
+r67: A=Percent | B=38.1% | C=59.2% | D=1.4% | E=0.6% | F=0.4% | G=0.2% | H=0.0%
+r68: (blank)
+r69: A=Mendocino | B=24049 | C=13528 | D=752 | E=507 | F=202 | G=178 | H=3
+r70: A=Percent | B=61.3% | C=34.5% | D=1.9% | E=1.3% | F=0.5% | G=0.5% | H=0.0%
+r71: (blank)
+r72: A=Merced | B=40190 | C=43955 | D=1196 | E=427 | F=267 | G=357 | H=19
+r73: A=Percent | B=46.5% | C=50.9% | D=1.4% | E=0.5% | F=0.3% | G=0.4% | H=0.0%
+r74: (blank)
+r75: A=Modoc | B=1008 | C=2884 | D=86 | E=14 | F=17 | G=7 | H=0
+r76: A=Percent | B=25.1% | C=71.8% | D=2.1% | E=0.3% | F=0.4% | G=0.2% | H=0.0%
+r77: (blank)
+r78: A=Mono | B=3522 | C=2294 | D=112 | E=60 | F=52 | G=24 | H=0
+r79: A=Percent | B=58.1% | C=37.8% | D=1.8% | E=1.0% | F=0.9% | G=0.4% | H=0.0%
+r80: (blank)
+r81: A=Monterey | B=93060 | C=49226 | D=1957 | E=1214 | F=676 | G=585 | H=36
+r82: A=Percent | B=63.4% | C=33.5% | D=1.3% | E=0.8% | F=0.5% | G=0.4% | H=0.0%
+r83: (blank)
+r84: A=Napa | B=43212 | C=20357 | D=979 | E=477 | F=297 | G=227 | H=12
+r85: A=Percent | B=65.9% | C=31.1% | D=1.5% | E=0.7% | F=0.5% | G=0.3% | H=0.0%
+r86: (blank)
+r87: A=Nevada | B=33784 | C=26177 | D=1046 | E=611 | F=341 | G=173 | H=12
+r88: A=Percent | B=54.4% | C=42.1% | D=1.7% | E=1.0% | F=0.5% | G=0.3% | H=0.0%
+r89: (blank)
+r90: A=Orange | B=691731 | C=654815 | D=16407 | E=16534 | F=6748 | G=4730 | H=342
+r91: A=Percent | B=49.7% | C=47.1% | D=1.2% | E=1.2% | F=0.5% | G=0.3% | H=0.0%
+r92: (blank)
+r93: A=Placer | B=103958 | C=123941 | D=3274 | E=1645 | F=1546 | G=445 | H=62
+r94: A=Percent | B=44.3% | C=52.8% | D=1.4% | E=0.7% | F=0.7% | G=0.2% | H=0.0%
+r95: (blank)
+r96: A=Plumas | B=4020 | C=5725 | D=181 | E=57 | F=54 | G=30 | H=3
+r97: A=Percent | B=39.9% | C=56.9% | D=1.8% | E=0.6% | F=0.5% | G=0.3% | H=0.0%
+r98: (blank)
+r99: A=Riverside | B=451782 | C=463677 | D=11160 | E=7350 | F=3121 | G=3315 | H=105
+r100: A=Percent | B=48.0% | C=49.3% | D=1.2% | E=0.8% | F=0.3% | G=0.4% | H=0.0%
+r101: (blank)
+r102: A=Sacramento | B=381564 | C=252140 | D=9042 | E=7669 | F=3237 | G=2974 | H=121
+r103: A=Percent | B=58.1% | C=38.4% | D=1.4% | E=1.2% | F=0.5% | G=0.5% | H=0.0%
+r104: (blank)
+r105: A=San Benito | B=15179 | C=11702 | D=423 | E=158 | F=91 | G=96 | H=3
+r106: A=Percent | B=54.9% | C=42.3% | D=1.5% | E=0.6% | F=0.3% | G=0.3% | H=0.0%
+r107: (blank)
+r108: A=San Bernardino | B=362114 | C=378416 | D=10158 | E=5711 | F=2405 | G=2910 | H=132
+r109: A=Percent | B=47.5% | C=49.7% | D=1.3% | E=0.7% | F=0.3% | G=0.4% | H=0.0%
+r110: (blank)
+r111: A=San Diego | B=841372 | C=593270 | D=16387 | E=14207 | F=7487 | G=5063 | H=242
+r112: A=Percent | B=56.9% | C=40.1% | D=1.1% | E=1.0% | F=0.5% | G=0.3% | H=0.0%
+r113: (blank)
+r114: A=San Francisco | B=323719 | C=62594 | D=4239 | E=6896 | F=1871 | G=3645 | H=33
+r115: A=Percent | B=80.3% | C=15.5% | D=1.1% | E=1.7% | F=0.5% | G=0.9% | H=0.0%
+r116: (blank)
+r117: A=San Joaquin | B=126647 | C=128996 | D=3413 | E=2583 | F=755 | G=1277 | H=38
+r118: A=Percent | B=48.0% | C=48.9% | D=1.3% | E=1.0% | F=0.3% | G=0.5% | H=0.0%
+r119: (blank)
+r120: A=San Luis Obispo | B=81314 | C=64932 | D=2188 | E=1055 | F=880 | G=397 | H=46
+r121: A=Percent | B=53.9% | C=43.1% | D=1.5% | E=0.7% | F=0.6% | G=0.3% | H=0.0%
+r122: (blank)
+r123: A=San Mateo | B=242957 | C=76616 | D=3751 | E=4124 | F=1687 | G=1375 | H=55
+r124: A=Percent | B=73.5% | C=23.2% | D=1.1% | E=1.2% | F=0.5% | G=0.4% | H=0.0%
+r125: (blank)
+r126: A=Santa Barbara | B=114149 | C=64870 | D=2571 | E=1427 | F=899 | G=799 | H=66
+r127: A=Percent | B=61.8% | C=35.1% | D=1.4% | E=0.8% | F=0.5% | G=0.4% | H=0.0%
+r128: (blank)
+r129: A=Santa Clara | B=510744 | C=210924 | D=9231 | E=12164 | F=4090 | G=3280 | H=173
+r130: A=Percent | B=68.0% | C=28.1% | D=1.2% | E=1.6% | F=0.5% | G=0.4% | H=0.0%
+r131: (blank)
+r132: A=Santa Cruz | B=100998 | C=27978 | D=2059 | E=1762 | F=608 | G=730 | H=20
+r133: A=Percent | B=75.3% | C=20.9% | D=1.5% | E=1.3% | F=0.5% | G=0.5% | H=0.0%
+r134: (blank)
+r135: A=Shasta | B=27130 | C=59539 | D=1256 | E=348 | F=407 | G=220 | H=19
+r136: A=Percent | B=30.5% | C=67.0% | D=1.4% | E=0.4% | F=0.5% | G=0.2% | H=0.0%
+r137: (blank)
+r138: A=Sierra | B=641 | C=1066 | D=27 | E=5 | F=13 | G=2 | H=1
+r139: A=Percent | B=36.5% | C=60.7% | D=1.5% | E=0.3% | F=0.7% | G=0.1% | H=0.1%
+r140: (blank)
+r141: A=Siskiyou | B=8329 | C=12461 | D=397 | E=138 | F=99 | G=65 | H=9
+r142: A=Percent | B=38.7% | C=58.0% | D=1.8% | E=0.6% | F=0.5% | G=0.3% | H=0.0%
+r143: (blank)
+r144: A=Solano | B=113997 | C=70345 | D=2436 | E=1478 | F=801 | G=777 | H=49
+r145: A=Percent | B=60.0% | C=37.0% | D=1.3% | E=0.8% | F=0.4% | G=0.4% | H=0.0%
+r146: (blank)
+r147: A=Sonoma | B=179600 | C=63426 | D=3855 | E=2354 | F=1128 | G=1063 | H=39
+r148: A=Percent | B=71.4% | C=25.2% | D=1.5% | E=0.9% | F=0.4% | G=0.4% | H=0.0%
+r149: (blank)
+r150: A=Stanislaus | B=85347 | C=106986 | D=2817 | E=984 | F=622 | G=716 | H=53
+r151: A=Percent | B=43.2% | C=54.2% | D=1.4% | E=0.5% | F=0.3% | G=0.4% | H=0.0%
+r152: (blank)
+r153: A=Sutter | B=13016 | C=25372 | D=519 | E=199 | F=141 | G=89 | H=3
+r154: A=Percent | B=33.1% | C=64.5% | D=1.3% | E=0.5% | F=0.4% | G=0.2% | H=0.0%
+r155: (blank)
+r156: A=Tehama | B=7415 | C=18503 | D=383 | E=77 | F=94 | G=60 | H=4
+r157: A=Percent | B=27.9% | C=69.7% | D=1.4% | E=0.3% | F=0.4% | G=0.2% | H=0.0%
+r158: (blank)
+r159: A=Trinity | B=2449 | C=2979 | D=114 | E=64 | F=25 | G=14 | H=1
+r160: A=Percent | B=43.4% | C=52.8% | D=2.0% | E=1.1% | F=0.4% | G=0.2% | H=0.0%
+r161: (blank)
+r162: A=Tulare | B=53221 | C=81854 | D=1747 | E=589 | F=452 | G=408 | H=38
+r163: A=Percent | B=38.5% | C=59.2% | D=1.3% | E=0.4% | F=0.3% | G=0.3% | H=0.0%
+r164: (blank)
+r165: A=Tuolumne | B=10909 | C=17210 | D=391 | E=115 | F=128 | G=57 | H=6
+r166: A=Percent | B=37.9% | C=59.7% | D=1.4% | E=0.4% | F=0.4% | G=0.2% | H=0.0%
+r167: (blank)
+r168: A=Ventura | B=217424 | C=158901 | D=5000 | E=3025 | F=1745 | G=1500 | H=109
+r169: A=Percent | B=56.1% | C=41.0% | D=1.3% | E=0.8% | F=0.5% | G=0.4% | H=0.0%
+r170: (blank)
+r171: A=Yolo | B=61405 | C=27844 | D=1216 | E=1176 | F=440 | G=508 | H=32
+r172: A=Percent | B=66.3% | C=30.1% | D=1.3% | E=1.3% | F=0.5% | G=0.5% | H=0.0%
+r173: (blank)
+r174: A=Yuba | B=10725 | C=18491 | D=469 | E=149 | F=132 | G=104 | H=2
+r175: A=Percent | B=35.7% | C=61.5% | D=1.6% | E=0.5% | F=0.4% | G=0.3% | H=0.0%
+r176: (blank)
+r177: A=State Totals | B=9276179 | C=6081697 | D=197645 | E=167814 | F=66662 | G=72539 | H=2939
+r178: A=Percent | B=58.5% | C=38.3% | D=1.2% | E=1.1% | F=0.4% | G=0.5% | H=0.0%

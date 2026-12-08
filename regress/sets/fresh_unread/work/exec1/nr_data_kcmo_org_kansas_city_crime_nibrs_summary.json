@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary",
+ "file": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv",
+ "questions": [
+  {
+   "question": "total homicides in calendar year 2016",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "128",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv')\nresult = int(df[df['Calendar Year'] == 2016]['Homicide Offenses'].sum())",
+   "qid": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary#1",
+   "pass1": false,
+   "result": 132,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "how many months had 15 or more homicides",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv')\nresult = int((df['Homicide Offenses'] >= 15).sum())",
+   "qid": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary#2",
+   "pass1": true,
+   "result": 8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "year with highest total crimes against persons",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2016",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv')\nresult = str(df.groupby('Calendar Year')['Total Crimes Against Persons'].sum().idxmax())",
+   "qid": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary#3",
+   "pass1": true,
+   "result": "2016",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average number of homicides per month recorded in calendar year 2017?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "12.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv')\nresult = float(df[df['Calendar Year'] == 2017]['Homicide Offenses'].mean())",
+   "qid": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary#4",
+   "pass1": true,
+   "result": 12.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total number of robbery offenses recorded across Kansas City in calendar year 2014?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1645",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv')\nresult = int(df[df['Calendar Year'] == 2014]['Robbery'].sum())",
+   "qid": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary#5",
+   "pass1": true,
+   "result": 1645,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did any single month record more than 20 homicides?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_kcmo_org_kansas_city_crime_nibrs_summary.csv')\nresult = 'yes' if (df['Homicide Offenses'] > 20).any() else 'no'",
+   "qid": "nr_data_kcmo_org_kansas_city_crime_nibrs_summary#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

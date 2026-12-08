@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_mo_gov_licensee_excise_tax_reported",
+ "answers": [
+  {
+   "id": "nr_data_mo_gov_licensee_excise_tax_reported#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = int((df['Festival Gallons'] > 0).sum())"
+  },
+  {
+   "id": "nr_data_mo_gov_licensee_excise_tax_reported#2",
+   "answer": "392.84",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = float(df[df['Festival Gallons'] >= 25]['Festival Gallons'].sum())"
+  },
+  {
+   "id": "nr_data_mo_gov_licensee_excise_tax_reported#3",
+   "answer": "98.21",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = float(df[df['Festival Gallons'] >= 25]['Festival Gallons'].mean())"
+  },
+  {
+   "id": "nr_data_mo_gov_licensee_excise_tax_reported#4",
+   "answer": "30.81",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = round(float(df[(df['Festival Gallons'] > 0) & (df['Festival Gallons'] < 25)]['Festival Gallons'].sum()), 2)"
+  },
+  {
+   "id": "nr_data_mo_gov_licensee_excise_tax_reported#5",
+   "answer": "[\"California\", \"Florida\", \"Texas\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = df[df['State'] != 'Missouri']['State'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_mo_gov_licensee_excise_tax_reported#6",
+   "answer": "2026-07-01",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = str(df['Reporting Period'].value_counts().idxmax())"
+  }
+ ]
+}

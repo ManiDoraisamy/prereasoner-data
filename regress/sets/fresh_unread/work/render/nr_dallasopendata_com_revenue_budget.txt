@@ -1,0 +1,87 @@
+FILE nr_dallasopendata_com_revenue_budget.csv (CSV). pandas.read_csv gives 1158 data rows x 8 columns.
+Columns and pandas dtypes: BFY (int64); FTYP (str); FUNDTYPE (str); DEPARTMENT (str); RSRC (str); REVSOURCE (str); BUDCURR (float64); REVBFY (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=BFY | B=FTYP | C=FUNDTYPE | D=DEPARTMENT | E=RSRC | F=REVSOURCE | G=BUDCURR | H=REVBFY
+r2: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=6001 | F=Prop.Taxs-Real Est-Current | G=423376703 | H=429104261.9
+r3: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=6002 | F=Prop.Taxs-Rl Est-Pr Rolls | G=-1560302 | H=-8518434.8
+r4: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=6007 | F=Prop.Taxs-Penalty & Interest | G=2805208 | H=3309378.27
+r5: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=8100 | F=Interest On Pooled Invest-Cash | G=0 | H=3980468.02
+r6: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=8103 | F=Interest-Miscelleaneous | G=0 | H=50422.6
+r7: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=8104 | F=Accrued Interest On Poold Inv | G=0 | H=-812291.82
+r8: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=8116 | F=Amortized Discount/Premium Int | G=0 | H=1083582.67
+r9: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=8125 | F=Interest On Pooled Invest-Coup | G=2500000 | H=0
+r10: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=8585 | F=Revenue-GO 2010B BABS Subsidy | G=639015 | H=352262.76
+r11: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=9201 | F=Intfd Rev-Tran Fr Othr Fds-Rev | G=30083920 | H=0
+r12: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=9204 | F=Interfund Transfer-Pension Obligation Bond | G=19527098 | H=0
+r13: A=2026 | B=DSGO | C=General Obligation Debt Service | D=Office of Budget and Management Services | E=R114 | F=Gain/Loss Sale Of Investment | G=0 | H=226320.23
+r14: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7277 | F=Chg Serv-Interest On Del Accts | G=0 | H=10.43
+r15: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7437 | F=Facility Maintenance Charge-Tenants | G=0 | H=40800
+r16: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7701 | F=CBP International Arrival Fee | G=1400000 | H=1487366.65
+r17: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7702 | F=TNC Revenues | G=4638284 | H=4163250.85
+r18: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7703 | F=Badging Fees | G=540000 | H=870555.07
+r19: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7704 | F=Conference Room  Rental Fee | G=9500 | H=653
+r20: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7705 | F=Non-Signatory Airlines Landing Fee | G=876565 | H=1681373.93
+r21: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7706 | F=GA Landing Fee | G=7500000 | H=8055668.83
+r22: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7707 | F=DAL Ground/Field Rental | G=12850710 | H=13693126.24
+r23: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7708 | F=DAL Terminal Rental | G=56292896 | H=61809854.04
+r24: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7709 | F=DEA Ground/Field Rental | G=1205409 | H=1185849.98
+r25: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7710 | F=Concession Revenue: Food/Beverage | G=14240091 | H=12481852.49
+r26: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7711 | F=Concession Revenue: Retail | G=5688241 | H=4999996.53
+r27: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7712 | F=Concession Revenue: Advertising & Misc | G=2151199 | H=3222417.69
+r28: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7713 | F=Concession Revenue: NTTA (Unpaid Trip Fees) | G=0 | H=3570
+r29: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7714 | F=Concession Revenue: DEA Concession Revenue | G=12500 | H=17220.79
+r30: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7715 | F=Concession Revenue: Garage Parking | G=22051867 | H=17990899.21
+r31: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7716 | F=Concession Revenue: Valet | G=4265868 | H=3964829.68
+r32: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7717 | F=Concession Revenues: NTTA | G=23381529 | H=20326133.24
+r33: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7718 | F=Concession Revenue: Love Connection & Others | G=1008128 | H=1188052.87
+r34: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7808 | F=Chgs Serv-Rental-Off Airport | G=1291825 | H=769634.04
+r35: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7809 | F=Chgs Serv-Aviation Landing Fee | G=30680212 | H=32687656.45
+... sampled rows:
+r140: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Planning and Development | E=7040 | F=Certificate Of Occupancy | G=1817272 | H=1658276
+r171: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Planning and Development | E=705D | F=Zoning Determination Letter | G=46114 | H=96071
+r184: A=2026 | B=EFOP | C=Enterprise Operating Fund | D=Planning and Development | E=7527 | F=Mobile Unit & Kiosk/Coffee Cart Plan Review Fee | G=52375 | H=76600
+r323: A=2026 | B=GNFD | C=General Fund | D=City Controller's Office | E=8420 | F=Misc-Handling Charges | G=45000 | H=40391.5
+r350: A=2026 | B=GNFD | C=General Fund | D=Code Compliance | E=7490 | F=Annual Food Inspection Permit Fee | G=2762715 | H=2675514.44
+r368: A=2026 | B=GNFD | C=General Fund | D=Code Compliance | E=8575 | F=Civil Penalities- Rehab | G=2000 | H=586793.75
+r392: A=2026 | B=GNFD | C=General Fund | D=Dallas Municipal Court | E=8045 | F=Fines/For-Civil Fines | G=1100000 | H=1605196.33
+r393: A=2026 | B=GNFD | C=General Fund | D=Dallas Municipal Court | E=8530 | F=Court Cost-Child Safety/School | G=130000 | H=126909.09
+r404: A=2026 | B=GNFD | C=General Fund | D=Dallas Fire-Rescue | E=7456 | F=Misc for Services | G=3263956 | H=3097184
+r457: A=2026 | B=GNFD | C=General Fund | D=Facilities and Real Estate Management | E=8218 | F=Naming/Pouring Rights/Sponsors | G=6300 | H=585
+r458: A=2026 | B=GNFD | C=General Fund | D=Facilities and Real Estate Management | E=8410 | F=Misc-Rental Othr Properties | G=366359 | H=249784.21
+r492: A=2026 | B=GNFD | C=General Fund | D=Office of Arts and Culture | E=7219 | F=Chgs Serv-Bldg Use Fee | G=731690 | H=748674.57
+r504: A=2026 | B=GNFD | C=General Fund | D=Transportation and Public Works | E=6313 | F=Lics/Pmts-Dance Halls | G=91867 | H=10792
+r577: A=2026 | B=GNFD | C=General Fund | D=Park and Recreation | E=7282 | F=Recreation Center Id 06?11 | G=0 | H=1956.71
+r648: A=2026 | B=INSV | C=Internal Service Fund | D=Procurement Services | E=8446 | F=Misc-Sale Cty Surp Prp/Txbl Sl | G=85000 | H=109087.17
+r663: A=2026 | B=OTHO | C=Other Operating Fund | D=Human Resources | E=8496 | F=City Contribution To Health Fund | G=2316406 | H=0
+r689: A=2027 | B=EFOP | C=Enterprise Operating Fund | D=Aviation | E=7716 | F=Concession Revenue: Valet | G=4300659 | H=0
+r706: A=2027 | B=EFOP | C=Enterprise Operating Fund | D=Convention And Event Services | E=7456 | F=Misc for Services | G=525005 | H=0
+r707: A=2027 | B=EFOP | C=Enterprise Operating Fund | D=Convention And Event Services | E=7815 | F=Chgs Serv-Telephone Rental | G=1243800 | H=0
+r756: A=2027 | B=EFOP | C=Enterprise Operating Fund | D=Dallas Water Utilities | E=8451 | F=Misc-Laterals-Sewer Permits | G=500000 | H=0
+r800: A=2027 | B=EFOP | C=Enterprise Operating Fund | D=Planning and Development | E=7065 | F=PDV Sidewalk Waiver Fee | G=55848 | H=0
+r856: A=2027 | B=GNFD | C=General Fund | D=Office of Budget and Management Services | E=6520 | F=Igovt Rev-Euless | G=8000000 | H=0
+r860: A=2027 | B=GNFD | C=General Fund | D=Office of Budget and Management Services | E=7457 | F=Demolition Service Fees | G=9000 | H=0
+r953: A=2027 | B=GNFD | C=General Fund | D=Dallas Municipal Court | E=751A | F=Chg Serv.-Open Records Requests. | G=10000 | H=0
+r1001: A=2027 | B=GNFD | C=General Fund | D=Dallas Police Department | E=7565 | F=PEB-Police Equipment Billing Program | G=450468 | H=0
+r1023: A=2027 | B=GNFD | C=General Fund | D=Office of Housing & Community Empowerment | E=6511 | F=Igovt Rev-Dallas County | G=1300000 | H=0
+r1053: A=2027 | B=GNFD | C=General Fund | D=Transportation and Public Works | E=7047 | F=Miscellaneous Bldg Insp | G=4470000 | H=156168.58
+r1124: A=2027 | B=INSV | C=Internal Service Fund | D=Equipment and Fleet Management | E=8100 | F=Interest On Pooled Invest-Cash | G=20000 | H=0
+r1128: A=2027 | B=INSV | C=Internal Service Fund | D=Equipment and Fleet Management | E=9401 | F=Intfd Rev-Fuel | G=22008736 | H=0
+r1145: A=2027 | B=INSV | C=Internal Service Fund | D=Procurement Services | E=7543 | F=Sales Non Taxable | G=5500 | H=0
+... last rows:
+r1152: A=2027 | B=OTHO | C=Other Operating Fund | D=Information and Technology Services | E=8100 | F=Interest On Pooled Invest-Cash | G=500000 | H=0
+r1153: A=2027 | B=OTHO | C=Other Operating Fund | D=Office of Risk Management | E=9201 | F=Intfd Rev-Tran Fr Othr Fds-Rev | G=7933016 | H=0
+r1154: A=2027 | B=OTHO | C=Other Operating Fund | D=Human Resources | E=8496 | F=City Contribution To Health Fund | G=2182391 | H=0
+r1155: A=2027 | B=OTHS | C=Other - State Reimbursements | D=Transportation and Public Works | E=6390 | F=Lics/Pmts-Ambulance | G=104096 | H=0
+r1156: A=2027 | B=OTHS | C=Other - State Reimbursements | D=Transportation and Public Works | E=6391 | F=Lics/Pmts-Vehicle Immobilization | G=1820 | H=0
+r1157: A=2027 | B=OTHS | C=Other - State Reimbursements | D=Transportation and Public Works | E=6392 | F=Lics/Pmts-Motor Vehicle Tow | G=90403 | H=0
+r1158: A=2027 | B=OTHS | C=Other - State Reimbursements | D=Transportation and Public Works | E=6393 | F=Lics/Pmts-Emergency Wrecker Fee | G=117434 | H=0
+r1159: A=2027 | B=OTHS | C=Other - State Reimbursements | D=Transportation and Public Works | E=6394 | F=Lics/Pmts-Transportation for Hire | G=400320 | H=0
+... column profiles (data rows below Excel row 1):
+  A [BFY]: {"non_empty": 1158, "numeric": 1158, "min": "2026", "max": "2027", "sum": "2346599", "distinct": 2, "value_counts": {"2026": 667, "2027": 491}}
+  B [FTYP]: {"non_empty": 1158, "distinct": 6, "value_counts": {"GNFD": 647, "EFOP": 379, "INSV": 84, "DSGO": 19, "OTHO": 19, "OTHS": 10}}
+  C [FUNDTYPE]: {"non_empty": 1158, "distinct": 6, "value_counts": {"General Fund": 647, "Enterprise Operating Fund": 379, "Internal Service Fund": 84, "General Obligation Debt Service": 19, "Other Operating Fund": 19, "Other - State Reimbursements": 10}}
+  D [DEPARTMENT]: {"non_empty": 1158, "distinct": 34, "top_values": {"Office of Budget and Management Services": 167, "Planning and Development": 136, "Park and Recreation": 109, "Code Compliance": 85, "Dallas Water Utilities": 79, "Aviation": 67}}
+  E [RSRC]: {"non_empty": 1158, "distinct": 447, "top_values": {"8428": 37, "8100": 27, "8104": 16, "8116": 16, "7550": 15, "R114": 14}}
+  F [REVSOURCE]: {"non_empty": 1158, "distinct": 447, "top_values": {"Misc-Misc Revenue": 37, "Interest On Pooled Invest-Cash": 27, "Accrued Interest On Poold Inv": 16, "Amortized Discount/Premium Int": 16, "Service Charge Nsf Checks": 15, "Gain/Loss Sale Of Investment": 14}}
+  G [BUDCURR]: {"non_empty": 1158, "numeric": 1158, "min": "-6305230", "max": "1174891209", "sum": "8702677561", "distinct": 701, "top_values": {"0": 185, "10000": 12, "100000": 11, "15000": 9, "20000": 9, "1000": 7}}
+  H [REVBFY]: {"non_empty": 1158, "numeric": 1158, "min": "-23173046.63", "max": "1138962484", "sum": "3852900138", "distinct": 585, "top_values": {"0": 571, "1": 2, "2000": 2, "75.12": 2, "-102788.45": 1, "-1075.56": 1}}

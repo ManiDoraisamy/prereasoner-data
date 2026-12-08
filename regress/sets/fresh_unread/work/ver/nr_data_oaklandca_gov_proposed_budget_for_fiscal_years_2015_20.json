@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20",
+ "answers": [
+  {
+   "id": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#1",
+   "answer": "1144",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = int((df['Expense or Revenue'] == 'Revenue').sum())"
+  },
+  {
+   "id": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#2",
+   "answer": "4789402727",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = int(df['Value'].sum())"
+  },
+  {
+   "id": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#3",
+   "answer": "231910.12",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = round(float(df['Value'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#4",
+   "answer": "1032.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = round(float(df.groupby('Department').size().mean()), 1)"
+  },
+  {
+   "id": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#5",
+   "answer": "Oakland Public Works",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = str(df['Department'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20#6",
+   "answer": "[\"Oakland Public Works\", \"Police\", \"Human Services\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv')\nresult = df['Department'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

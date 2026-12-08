@@ -1,0 +1,141 @@
+FILE nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx (Excel workbook) with 1 sheet(s): ["2021-2022"]
+
+### Sheet "2021-2022": 136 rows x 12 columns (Excel rows 1..136, columns A..L)
+merged cells: A3:L3, A2:L2, A1:L1
+(whole sheet shown; Excel row numbers)
+r1: A=Virginia Department of Education
+r2: A=Home-Schooled Students and Religious Exemptions
+r3: A=2021 - 2022
+r4: A=(Posted 11/15/2021)
+r5: A=Div. No. | B=Division Name | C=Home Instruction K-5 | D=Home Instruction 6-8 | E=Home Instruction 9-12 | F=Home Instruction Other | G=Total Home Instruction | H=Religious Exemptions K-5 | I=Religious Exemptions 6-8 | J=Religious Exemptions 9-12 | K=Religious Exemptions Other | L=Total Religious Exemptions
+r6: A=1 | B=Accomack County Public Schools | C=88 | D=28 | E=13 | F=0 | G=129 | H=10 | I=0 | J=0 | K=0 | L=10
+r7: A=2 | B=Albemarle County Public Schools | C=450 | D=171 | E=150 | F=0 | G=771 | H=20 | I=6 | J=7 | K=0 | L=33
+r8: A=3 | B=Alleghany County Public Schools | C=76 | D=44 | E=36 | F=0 | G=156 | H=5 | I=5 | J=4 | K=0 | L=14
+r9: A=4 | B=Amelia County Public Schools | C=77 | D=31 | E=37 | F=0 | G=145 | H=10 | I=4 | J=2 | K=0 | L=16
+r10: A=5 | B=Amherst County Public Schools | C=155 | D=63 | E=59 | F=0 | G=277 | H=17 | I=1 | J=7 | K=0 | L=25
+r11: A=6 | B=Appomattox County Public Schools | C=90 | D=40 | E=42 | F=0 | G=172 | H=7 | I=2 | J=4 | K=4 | L=17
+r12: A=7 | B=Arlington County Public Schools | C=151 | D=38 | E=35 | F=0 | G=224 | H=0 | I=2 | J=2 | K=0 | L=4
+r13: A=8 | B=Augusta County Public Schools | C=439 | D=198 | E=250 | F=0 | G=887 | H=100 | I=69 | J=95 | K=19 | L=283
+r14: A=9 | B=Bath County Public Schools | C=21 | D=11 | E=8 | F=0 | G=40 | H=0 | I=0 | J=0 | K=0 | L=0
+r15: A=10 | B=Bedford County Public Schools | C=667 | D=355 | E=362 | F=3 | G=1387 | H=63 | I=48 | J=20 | K=42 | L=173
+r16: A=11 | B=Bland County Public Schools | C=12 | D=4 | E=10 | F=0 | G=26 | H=1 | I=2 | J=1 | K=0 | L=4
+r17: A=12 | B=Botetourt County Public Schools | C=160 | D=95 | E=75 | F=0 | G=330 | H=21 | I=20 | J=34 | K=0 | L=75
+r18: A=13 | B=Brunswick County Public Schools | C=37 | D=16 | E=23 | F=0 | G=76 | H=2 | I=2 | J=1 | K=0 | L=5
+r19: A=14 | B=Buchanan County Public Schools | C=54 | D=25 | E=17 | F=0 | G=96 | H=0 | I=0 | J=0 | K=0 | L=0
+r20: A=15 | B=Buckingham County Public Schools | C=42 | D=18 | E=21 | F=0 | G=81 | H=31 | I=18 | J=16 | K=0 | L=65
+r21: A=16 | B=Campbell County Public Schools | C=352 | D=149 | E=140 | F=2 | G=643 | H=52 | I=34 | J=60 | K=0 | L=146
+r22: A=17 | B=Caroline County Public Schools | C=202 | D=75 | E=89 | F=0 | G=366 | H=2 | I=2 | J=2 | K=0 | L=6
+r23: A=18 | B=Carroll County Public Schools | C=116 | D=57 | E=83 | F=0 | G=256 | H=15 | I=10 | J=28 | K=0 | L=53
+r24: A=19 | B=Charles City County Public Schools | C=2 | D=0 | E=1 | F=0 | G=3 | H=3 | I=0 | J=2 | K=0 | L=5
+r25: A=20 | B=Charlotte County Public Schools | C=66 | D=29 | E=35 | F=0 | G=130 | H=18 | I=8 | J=3 | K=0 | L=29
+r26: A=21 | B=Chesterfield County Public Schools | C=1802 | D=810 | E=771 | F=10 | G=3393 | H=23 | I=4 | J=2 | K=0 | L=29
+r27: A=22 | B=Clarke County Public Schools | C=112 | D=56 | E=62 | F=0 | G=230 | H=5 | I=14 | J=11 | K=20 | L=50
+r28: A=23 | B=Craig County Public Schools | C=51 | D=11 | E=18 | F=0 | G=80 | H=6 | I=0 | J=0 | K=0 | L=6
+r29: A=24 | B=Culpeper County Public Schools | C=394 | D=155 | E=154 | F=0 | G=703 | H=73 | I=55 | J=80 | K=0 | L=208
+r30: A=25 | B=Cumberland County Public Schools | C=39 | D=22 | E=21 | F=0 | G=82 | H=10 | I=3 | J=0 | K=0 | L=13
+r31: A=26 | B=Dickenson County Public Schools | C=67 | D=33 | E=29 | F=0 | G=129 | H=6 | I=2 | J=0 | K=0 | L=8
+r32: A=27 | B=Dinwiddie County Public Schools | C=114 | D=45 | E=34 | F=10 | G=203 | H=15 | I=13 | J=13 | K=13 | L=54
+r33: A=28 | B=Essex County Public Schools | C=34 | D=18 | E=21 | F=0 | G=73 | H=3 | I=2 | J=0 | K=0 | L=5
+r34: A=29 | B=Fairfax County Public Schools | C=2688 | D=973 | E=843 | F=0 | G=4504 | H=63 | I=59 | J=143 | K=0 | L=265
+r35: A=30 | B=Fauquier County Public Schools | C=461 | D=178 | E=166 | F=0 | G=805 | H=45 | I=43 | J=84 | K=0 | L=172
+r36: A=31 | B=Floyd County Public Schools | C=98 | D=38 | E=52 | F=0 | G=188 | H=44 | I=19 | J=46 | K=0 | L=109
+r37: A=32 | B=Fluvanna County Public Schools | C=166 | D=59 | E=60 | F=0 | G=285 | H=17 | I=10 | J=31 | K=0 | L=58
+r38: A=33 | B=Franklin County Public Schools | C=432 | D=284 | E=281 | F=0 | G=997 | H=32 | I=48 | J=65 | K=0 | L=145
+r39: A=34 | B=Frederick County Public Schools | C=445 | D=154 | E=185 | F=0 | G=784 | H=99 | I=73 | J=115 | K=0 | L=287
+r40: A=35 | B=Giles County Public Schools | C=61 | D=22 | E=31 | F=0 | G=114 | H=41 | I=22 | J=25 | K=0 | L=88
+r41: A=36 | B=Gloucester County Public Schools | C=215 | D=105 | E=113 | F=0 | G=433 | H=13 | I=16 | J=35 | K=6 | L=70
+r42: A=37 | B=Goochland County Public Schools | C=113 | D=59 | E=41 | F=0 | G=213 | H=13 | I=24 | J=21 | K=0 | L=58
+r43: A=38 | B=Grayson County Public Schools | C=61 | D=23 | E=29 | F=0 | G=113 | H=6 | I=7 | J=15 | K=6 | L=34
+r44: A=39 | B=Greene County Public Schools | C=154 | D=50 | E=66 | F=0 | G=270 | H=12 | I=10 | J=14 | K=0 | L=36
+r45: A=40 | B=Greensville County Public Schools | C=41 | D=17 | E=14 | F=0 | G=72 | H=0 | I=0 | J=0 | K=0 | L=0
+r46: A=41 | B=Halifax County Public Schools | C=122 | D=44 | E=59 | F=0 | G=225 | H=11 | I=5 | J=18 | K=0 | L=34
+r47: A=42 | B=Hanover County Public Schools | C=548 | D=237 | E=254 | F=0 | G=1039 | H=40 | I=24 | J=38 | K=0 | L=102
+r48: A=43 | B=Henrico County Public Schools | C=703 | D=294 | E=286 | F=0 | G=1283 | H=3 | I=3 | J=2 | K=0 | L=8
+r49: A=44 | B=Henry County Public Schools | C=119 | D=60 | E=56 | F=52 | G=287 | H=8 | I=3 | J=2 | K=1 | L=14
+r50: A=45 | B=Highland County Public Schools | C=18 | D=12 | E=2 | F=0 | G=32 | H=0 | I=0 | J=1 | K=0 | L=1
+r51: A=46 | B=Isle of Wight County Public Schools | C=204 | D=92 | E=83 | F=0 | G=379 | H=13 | I=11 | J=11 | K=0 | L=35
+r52: A=48 | B=King George County Public Schools | C=139 | D=64 | E=62 | F=122 | G=387 | H=0 | I=0 | J=0 | K=17 | L=17
+r53: A=49 | B=King and Queen County Public Schools | C=35 | D=23 | E=38 | F=0 | G=96 | H=2 | I=1 | J=4 | K=0 | L=7
+r54: A=50 | B=King William County Public Schools | C=93 | D=42 | E=52 | F=0 | G=187 | H=15 | I=5 | J=9 | K=0 | L=29
+r55: A=51 | B=Lancaster County Public Schools | C=52 | D=17 | E=7 | F=0 | G=76 | H=6 | I=4 | J=9 | K=0 | L=19
+r56: A=52 | B=Lee County Public Schools | C=63 | D=30 | E=41 | F=8 | G=142 | H=4 | I=2 | J=5 | K=4 | L=15
+r57: A=53 | B=Loudoun County Public Schools | C=1733 | D=651 | E=495 | F=0 | G=2879 | H=18 | I=6 | J=2 | K=0 | L=26
+r58: A=54 | B=Louisa County Public Schools | C=165 | D=45 | E=89 | F=0 | G=299 | H=14 | I=4 | J=1 | K=0 | L=19
+r59: A=55 | B=Lunenburg County Public Schools | C=47 | D=14 | E=21 | F=4 | G=86 | H=9 | I=2 | J=7 | K=0 | L=18
+r60: A=56 | B=Madison County Public Schools | C=116 | D=48 | E=53 | F=0 | G=217 | H=25 | I=17 | J=28 | K=0 | L=70
+r61: A=57 | B=Mathews County Public Schools | C=40 | D=21 | E=26 | F=0 | G=87 | H=2 | I=0 | J=1 | K=0 | L=3
+r62: A=58 | B=Mecklenburg County Public Schools | C=100 | D=40 | E=65 | F=0 | G=205 | H=16 | I=9 | J=65 | K=15 | L=105
+r63: A=59 | B=Middlesex County Public Schools | C=45 | D=12 | E=8 | F=0 | G=65 | H=0 | I=0 | J=0 | K=9 | L=9
+r64: A=60 | B=Montgomery County Public Schools | C=291 | D=138 | E=117 | F=202 | G=748 | H=9 | I=2 | J=0 | K=0 | L=11
+r65: A=62 | B=Nelson County Public Schools | C=98 | D=34 | E=43 | F=0 | G=175 | H=16 | I=12 | J=20 | K=0 | L=48
+r66: A=63 | B=New Kent County Public Schools | C=155 | D=73 | E=65 | F=0 | G=293 | H=3 | I=0 | J=1 | K=0 | L=4
+r67: A=65 | B=Northampton County Public Schools | C=28 | D=14 | E=30 | F=0 | G=72 | H=7 | I=6 | J=10 | K=0 | L=23
+r68: A=66 | B=Northumberland County Public Schools | C=54 | D=16 | E=31 | F=0 | G=101 | H=0 | I=1 | J=2 | K=0 | L=3
+r69: A=67 | B=Nottoway County Public Schools | C=60 | D=32 | E=41 | F=0 | G=133 | H=38 | I=30 | J=35 | K=0 | L=103
+r70: A=68 | B=Orange County Public Schools | C=254 | D=122 | E=129 | F=0 | G=505 | H=34 | I=23 | J=42 | K=0 | L=99
+r71: A=69 | B=Page County Public Schools | C=93 | D=33 | E=39 | F=0 | G=165 | H=8 | I=7 | J=13 | K=0 | L=28
+r72: A=70 | B=Patrick County Public Schools | C=78 | D=34 | E=47 | F=0 | G=159 | H=16 | I=19 | J=18 | K=0 | L=53
+r73: A=71 | B=Pittsylvania County Public Schools | C=202 | D=117 | E=125 | F=0 | G=444 | H=0 | I=0 | J=0 | K=161 | L=161
+r74: A=72 | B=Powhatan County Public Schools | C=270 | D=97 | E=100 | F=0 | G=467 | H=17 | I=12 | J=25 | K=15 | L=69
+r75: A=73 | B=Prince Edward County Public Schools | C=99 | D=64 | E=41 | F=0 | G=204 | H=11 | I=5 | J=1 | K=4 | L=21
+r76: A=74 | B=Prince George County Public Schools | C=162 | D=84 | E=55 | F=12 | G=313 | H=17 | I=12 | J=15 | K=16 | L=60
+r77: A=75 | B=Prince William County Public Schools | C=1701 | D=631 | E=558 | F=0 | G=2890 | H=7 | I=1 | J=4 | K=0 | L=12
+r78: A=77 | B=Pulaski County Public Schools | C=76 | D=40 | E=41 | F=0 | G=157 | H=12 | I=4 | J=0 | K=0 | L=16
+r79: A=78 | B=Rappahannock County Public Schools | C=43 | D=26 | E=19 | F=0 | G=88 | H=12 | I=3 | J=0 | K=0 | L=15
+r80: A=79 | B=Richmond County Public Schools | C=16 | D=20 | E=12 | F=0 | G=48 | H=8 | I=4 | J=1 | K=0 | L=13
+r81: A=80 | B=Roanoke County Public Schools | C=384 | D=183 | E=172 | F=0 | G=739 | H=62 | I=45 | J=57 | K=0 | L=164
+r82: A=81 | B=Rockbridge County Public Schools | C=133 | D=58 | E=73 | F=21 | G=285 | H=7 | I=6 | J=6 | K=8 | L=27
+r83: A=82 | B=Rockingham County Public Schools | C=485 | D=180 | E=181 | F=5 | G=851 | H=91 | I=55 | J=162 | K=2 | L=310
+r84: A=83 | B=Russell County Public Schools | C=0 | D=0 | E=0 | F=88 | G=88 | H=0 | I=0 | J=0 | K=165 | L=165
+r85: A=84 | B=Scott County Public Schools | C=44 | D=29 | E=33 | F=0 | G=106 | H=1 | I=0 | J=3 | K=0 | L=4
+r86: A=85 | B=Shenandoah County Public Schools | C=234 | D=117 | E=119 | F=0 | G=470 | H=77 | I=42 | J=51 | K=0 | L=170
+r87: A=86 | B=Smyth County Public Schools | C=75 | D=48 | E=68 | F=0 | G=191 | H=29 | I=10 | J=13 | K=0 | L=52
+r88: A=87 | B=Southampton County Public Schools | C=94 | D=49 | E=40 | F=0 | G=183 | H=7 | I=8 | J=10 | K=0 | L=25
+r89: A=88 | B=Spotsylvania County Public Schools | C=797 | D=367 | E=338 | F=14 | G=1516 | H=22 | I=27 | J=15 | K=41 | L=105
+r90: A=89 | B=Stafford County Public Schools | C=597 | D=254 | E=207 | F=109 | G=1167 | H=0 | I=0 | J=0 | K=41 | L=41
+r91: A=90 | B=Surry County Public Schools | C=33 | D=19 | E=14 | F=0 | G=66 | H=12 | I=6 | J=11 | K=0 | L=29
+r92: A=91 | B=Sussex County Public Schools | C=29 | D=15 | E=17 | F=0 | G=61 | H=4 | I=2 | J=0 | K=0 | L=6
+r93: A=92 | B=Tazewell County Public Schools | C=96 | D=46 | E=43 | F=0 | G=185 | H=8 | I=2 | J=0 | K=0 | L=10
+r94: A=93 | B=Warren County Public Schools | C=345 | D=134 | E=135 | F=0 | G=614 | H=58 | I=38 | J=81 | K=0 | L=177
+r95: A=94 | B=Washington County Public Schools | C=202 | D=114 | E=118 | F=2 | G=436 | H=63 | I=56 | J=68 | K=0 | L=187
+r96: A=95 | B=Westmoreland County Public Schools | C=51 | D=17 | E=21 | F=0 | G=89 | H=5 | I=2 | J=6 | K=0 | L=13
+r97: A=96 | B=Wise County Public Schools | C=71 | D=34 | E=46 | F=0 | G=151 | H=53 | I=44 | J=28 | K=0 | L=125
+r98: A=97 | B=Wythe County Public Schools | C=69 | D=42 | E=54 | F=0 | G=165 | H=7 | I=2 | J=2 | K=0 | L=11
+r99: A=98 | B=York County Public Schools | C=349 | D=141 | E=110 | F=0 | G=600 | H=22 | I=21 | J=24 | K=25 | L=92
+r100: A=101 | B=Alexandria City Public Schools | C=223 | D=73 | E=46 | F=0 | G=342 | H=0 | I=0 | J=0 | K=0 | L=0
+r101: A=102 | B=Bristol City Public Schools | C=26 | D=7 | E=17 | F=0 | G=50 | H=1 | I=2 | J=0 | K=0 | L=3
+r102: A=103 | B=Buena Vista City Public Schools | C=64 | D=20 | E=18 | F=0 | G=102 | H=2 | I=0 | J=2 | K=0 | L=4
+r103: A=104 | B=Charlottesville City Public Schools | C=77 | D=27 | E=9 | F=0 | G=113 | H=8 | I=7 | J=1 | K=0 | L=16
+r104: A=106 | B=Colonial Heights City Public Schools | C=70 | D=33 | E=50 | F=0 | G=153 | H=4 | I=8 | J=6 | K=0 | L=18
+r105: A=107 | B=Covington City Public Schools | C=14 | D=8 | E=12 | F=0 | G=34 | H=0 | I=2 | J=3 | K=0 | L=5
+r106: A=108 | B=Danville City Public Schools | C=61 | D=28 | E=38 | F=0 | G=127 | H=0 | I=0 | J=0 | K=0 | L=0
+r107: A=109 | B=Falls Church City Public Schools | C=22 | D=7 | E=6 | F=0 | G=35 | H=0 | I=0 | J=0 | K=0 | L=0
+r108: A=110 | B=Fredericksburg City Public Schools | C=72 | D=36 | E=35 | F=0 | G=143 | H=1 | I=3 | J=1 | K=0 | L=5
+r109: A=111 | B=Galax City Public Schools | C=15 | D=9 | E=8 | F=0 | G=32 | H=3 | I=1 | J=6 | K=0 | L=10
+r110: A=112 | B=Hampton City Public Schools | C=227 | D=81 | E=99 | F=3 | G=410 | H=0 | I=2 | J=5 | K=2 | L=9
+r111: A=113 | B=Harrisonburg City Public Schools | C=94 | D=36 | E=36 | F=0 | G=166 | H=5 | I=3 | J=7 | K=0 | L=15
+r112: A=114 | B=Hopewell City Public Schools | C=59 | D=32 | E=38 | F=0 | G=129 | H=6 | I=1 | J=7 | K=0 | L=14
+r113: A=115 | B=Lynchburg City Public Schools | C=0 | D=0 | E=0 | F=350 | G=350 | H=0 | I=0 | J=0 | K=9 | L=9
+r114: A=116 | B=Martinsville City Public Schools | C=27 | D=20 | E=14 | F=0 | G=61 | H=2 | I=1 | J=1 | K=0 | L=4
+r115: A=117 | B=Newport News City Public Schools | C=434 | D=210 | E=154 | F=0 | G=798 | H=22 | I=15 | J=9 | K=0 | L=46
+r116: A=118 | B=Norfolk City Public Schools | C=497 | D=201 | E=156 | F=0 | G=854 | H=10 | I=3 | J=0 | K=2 | L=15
+r117: A=119 | B=Norton City Public Schools | C=0 | D=0 | E=1 | F=0 | G=1 | H=1 | I=2 | J=0 | K=0 | L=3
+r118: A=120 | B=Petersburg City Public Schools | C=57 | D=20 | E=19 | F=1 | G=97 | H=3 | I=4 | J=0 | K=0 | L=7
+r119: A=121 | B=Portsmouth City Public Schools | C=284 | D=110 | E=94 | F=1 | G=489 | H=0 | I=0 | J=0 | K=9 | L=9
+r120: A=122 | B=Radford City Public Schools | C=37 | D=19 | E=12 | F=1 | G=69 | H=0 | I=1 | J=1 | K=2 | L=4
+r121: A=123 | B=Richmond City Public Schools | C=546 | D=179 | E=111 | F=2 | G=838 | H=12 | I=6 | J=4 | K=3 | L=25
+r122: A=124 | B=Roanoke City Public Schools | C=299 | D=99 | E=114 | F=0 | G=512 | H=3 | I=0 | J=2 | K=0 | L=5
+r123: A=126 | B=Staunton City Public Schools | C=95 | D=27 | E=41 | F=0 | G=163 | H=16 | I=8 | J=6 | K=0 | L=30
+r124: A=127 | B=Suffolk City Public Schools | C=502 | D=187 | E=212 | F=11 | G=912 | H=30 | I=21 | J=17 | K=0 | L=68
+r125: A=128 | B=Virginia Beach City Public Schools | C=1535 | D=569 | E=454 | F=56 | G=2614 | H=4 | I=1 | J=0 | K=6 | L=11
+r126: A=130 | B=Waynesboro City Public Schools | C=110 | D=38 | E=70 | F=0 | G=218 | H=14 | I=11 | J=9 | K=0 | L=34
+r127: A=131 | B=Williamsburg-James City County Public Schools | C=320 | D=128 | E=140 | F=0 | G=588 | H=25 | I=17 | J=14 | K=2 | L=58
+r128: A=132 | B=Winchester City Public Schools | C=49 | D=25 | E=28 | F=0 | G=102 | H=0 | I=2 | J=2 | K=0 | L=4
+r129: A=135 | B=Franklin City Public Schools | C=22 | D=7 | E=7 | F=0 | G=36 | H=0 | I=1 | J=2 | K=0 | L=3
+r130: A=136 | B=Chesapeake City Public Schools | C=976 | D=469 | E=454 | F=0 | G=1899 | H=13 | I=1 | J=2 | K=0 | L=16
+r131: A=139 | B=Salem City Public Schools | C=69 | D=28 | E=40 | F=0 | G=137 | H=7 | I=2 | J=1 | K=0 | L=10
+r132: A=142 | B=Poquoson City Public Schools | C=51 | D=23 | E=17 | F=0 | G=91 | H=4 | I=0 | J=3 | K=0 | L=7
+r133: A=143 | B=Manassas City Public Schools | C=139 | D=44 | E=47 | F=2 | G=232 | H=1 | I=0 | J=0 | K=0 | L=1
+r134: A=144 | B=Manassas Park City Public Schools | C=33 | D=22 | E=13 | F=4 | G=72 | H=4 | I=2 | J=0 | K=0 | L=6
+r135: A=207 | B=West Point Public Schools | C=11 | D=2 | E=5 | F=0 | G=18 | H=2 | I=3 | J=4 | K=0 | L=9
+r136: A=State Totals | C=30032 | D=12551 | E=12071 | F=1095 | G=55749 | H=2035 | I=1390 | J=2030 | K=669 | L=6124

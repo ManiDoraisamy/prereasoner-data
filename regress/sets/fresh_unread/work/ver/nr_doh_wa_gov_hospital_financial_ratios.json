@@ -1,0 +1,35 @@
+{
+ "id": "nr_doh_wa_gov_hospital_financial_ratios",
+ "answers": [
+  {
+   "id": "nr_doh_wa_gov_hospital_financial_ratios#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyears = df.iloc[2, 3:].dropna().astype(int).tolist()\n# Find Swedish First Hill Operating Margin row\n#Swedish First Hill is ID 1\nmask = (df.iloc[:, 1] == 1) & (df.iloc[:, 2].astype(str).str.strip() == 'Operating Margin')\nrow = df[mask].iloc[0, 3:3+len(years)]\nvals = pd.to_numeric(row, errors='coerce')\nresult = int((vals < 0).sum())"
+  },
+  {
+   "id": "nr_doh_wa_gov_hospital_financial_ratios#2",
+   "answer": "0.252",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyears = df.iloc[2, 3:].values\nmask = (df.iloc[:, 1] == 1) & (df.iloc[:, 2].astype(str).str.strip() == 'Financial Viability Index')\nsrow = df[mask].iloc[0, 3:]\ns = pd.Series(pd.to_numeric(srow, errors='coerce').values, index=pd.to_numeric(years, errors='coerce'))\nresult = float(s.loc[2013:2017].mean())"
+  },
+  {
+   "id": "nr_doh_wa_gov_hospital_financial_ratios#3",
+   "answer": "5.181",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyears = df.iloc[2, 3:].values\nmask = (df.iloc[:, 1] == 1) & (df.iloc[:, 2].astype(str).str.strip() == 'Financial Viability Index')\nsrow = df[mask].iloc[0, 3:]\ns = pd.Series(pd.to_numeric(srow, errors='coerce').values, index=pd.to_numeric(years, errors='coerce'))\nvals = s.loc[1992:2017]\nresult = float(vals[vals > 1.5].sum())"
+  },
+  {
+   "id": "nr_doh_wa_gov_hospital_financial_ratios#4",
+   "answer": "1.1125",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyears = df.iloc[2, 3:].values\nmask = (df.iloc[:, 1] == 1) & (df.iloc[:, 2].astype(str).str.strip() == 'Financial Viability Index')\nsrow = df[mask].iloc[0, 3:]\ns = pd.Series(pd.to_numeric(srow, errors='coerce').values, index=pd.to_numeric(years, errors='coerce'))\nresult = float(s.loc[1993:1996].mean())"
+  },
+  {
+   "id": "nr_doh_wa_gov_hospital_financial_ratios#5",
+   "answer": "2015",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyears = df.iloc[2, 3:].values\nmask = (df.iloc[:, 1] == 1) & (df.iloc[:, 2].astype(str).str.strip() == 'Financial Viability Index')\nsrow = df[mask].iloc[0, 3:]\ns = pd.Series(pd.to_numeric(srow, errors='coerce').values, index=pd.to_numeric(years, errors='coerce'))\ns = s.loc[1992:2017].dropna()\nresult = str(int(s.idxmin()))"
+  },
+  {
+   "id": "nr_doh_wa_gov_hospital_financial_ratios#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_hospital_financial_ratios.xlsx', sheet_name='Ratios', header=None)\nyears = df.iloc[2, 3:].values\nmask = (df.iloc[:, 1] == 1) & (df.iloc[:, 2].astype(str).str.strip() == 'Total Margin')\nsrow = df[mask].iloc[0, 3:]\ns = pd.Series(pd.to_numeric(srow, errors='coerce').values, index=pd.to_numeric(years, errors='coerce'))\nval_2016 = s.loc[2016]\nresult = 'yes' if val_2016 > 0 else 'no'"
+  }
+ ]
+}

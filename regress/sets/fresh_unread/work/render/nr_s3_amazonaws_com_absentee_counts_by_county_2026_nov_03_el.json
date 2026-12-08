@@ -1,0 +1,13 @@
+{
+ "file": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 324000,
+   "cols": 7,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 9260
+}

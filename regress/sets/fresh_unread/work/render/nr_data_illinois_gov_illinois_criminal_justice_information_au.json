@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_illinois_gov_illinois_criminal_justice_information_au.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 3878,
+   "cols": 8,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 19561
+}

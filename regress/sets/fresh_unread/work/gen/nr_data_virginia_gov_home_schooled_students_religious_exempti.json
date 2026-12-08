@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_home_schooled_students_religious_exempti",
+ "file": "nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx",
+ "questions": [
+  {
+   "question": "how many school divisions have 1,000 or more home-schooled students?",
+   "sheet": "2021-2022",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if 'Division Name' in [str(x) for x in row.values]:\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['Div. No.'].notna() & (data['Div. No.'] != 'State Totals')]\ndata['Total Home Instruction'] = pd.to_numeric(data['Total Home Instruction'], errors='coerce')\nresult = int((data['Total Home Instruction'] >= 1000).sum())",
+   "qid": "nr_data_virginia_gov_home_schooled_students_religious_exempti#1"
+  },
+  {
+   "question": "total 9-12 home instruction students across divisions with at least 2,000 total home-schooled students",
+   "sheet": "2021-2022",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3121",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if 'Division Name' in [str(x) for x in row.values]:\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['Div. No.'].notna() & (data['Div. No.'] != 'State Totals')]\ndata['Total Home Instruction'] = pd.to_numeric(data['Total Home Instruction'], errors='coerce')\ndata['Home Instruction 9-12'] = pd.to_numeric(data['Home Instruction 9-12'], errors='coerce')\nresult = int(data[data['Total Home Instruction'] >= 2000]['Home Instruction 9-12'].sum())",
+   "qid": "nr_data_virginia_gov_home_schooled_students_religious_exempti#2"
+  },
+  {
+   "question": "Among school divisions that had more than 200 total religious exemptions in 2021-2022, what was the average number of religious exemptions?",
+   "sheet": "2021-2022",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "270.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if 'Division Name' in [str(x) for x in row.values]:\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['Div. No.'].notna() & (data['Div. No.'] != 'State Totals')]\ndata['Total Religious Exemptions'] = pd.to_numeric(data['Total Religious Exemptions'], errors='coerce')\nresult = float(data[data['Total Religious Exemptions'] > 200]['Total Religious Exemptions'].mean())",
+   "qid": "nr_data_virginia_gov_home_schooled_students_religious_exempti#3"
+  },
+  {
+   "question": "How many total students had religious exemptions across school divisions with at least 1,000 home-schooled students in the 2021-2022 school year?",
+   "sheet": "2021-2022",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "788",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if 'Division Name' in [str(x) for x in row.values]:\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['Div. No.'].notna() & (data['Div. No.'] != 'State Totals')]\ndata['Total Home Instruction'] = pd.to_numeric(data['Total Home Instruction'], errors='coerce')\ndata['Total Religious Exemptions'] = pd.to_numeric(data['Total Religious Exemptions'], errors='coerce')\nresult = int(data[data['Total Home Instruction'] >= 1000]['Total Religious Exemptions'].sum())",
+   "qid": "nr_data_virginia_gov_home_schooled_students_religious_exempti#4"
+  },
+  {
+   "question": "top 3 divisions by total home-schooled students",
+   "sheet": "2021-2022",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Fairfax County Public Schools\", \"Chesterfield County Public Schools\", \"Prince William County Public Schools\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if 'Division Name' in [str(x) for x in row.values]:\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['Div. No.'].notna() & (data['Div. No.'] != 'State Totals')]\ndata['Total Home Instruction'] = pd.to_numeric(data['Total Home Instruction'], errors='coerce')\nresult = data.sort_values(by='Total Home Instruction', ascending=False).head(3)['Division Name'].tolist()",
+   "qid": "nr_data_virginia_gov_home_schooled_students_religious_exempti#5"
+  },
+  {
+   "question": "Between Loudoun County Public Schools and Prince William County Public Schools, which school division reported more home-instructed students in 2021-2022?",
+   "sheet": "2021-2022",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Prince William County Public Schools",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_home_schooled_students_religious_exempti.xlsx', sheet_name='2021-2022', header=None)\nheader_row = None\nfor idx, row in df.iterrows():\n    if 'Division Name' in [str(x) for x in row.values]:\n        header_row = idx\n        break\n\ndf.columns = df.iloc[header_row]\ndata = df.iloc[header_row + 1:].copy()\ndata = data[data['Div. No.'].notna() & (data['Div. No.'] != 'State Totals')]\ndata['Total Home Instruction'] = pd.to_numeric(data['Total Home Instruction'], errors='coerce')\nloudoun = data[data['Division Name'] == 'Loudoun County Public Schools']['Total Home Instruction'].values[0]\npw = data[data['Division Name'] == 'Prince William County Public Schools']['Total Home Instruction'].values[0]\nresult = 'Prince William County Public Schools' if pw > loudoun else 'Loudoun County Public Schools'",
+   "qid": "nr_data_virginia_gov_home_schooled_students_religious_exempti#6"
+  }
+ ]
+}

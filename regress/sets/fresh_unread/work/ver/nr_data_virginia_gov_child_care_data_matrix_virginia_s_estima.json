@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Accomack')\nsubsidy_col = [c for c in df.columns if 'subsidy' in str(c).lower()][0]\nresult = int((df[subsidy_col].astype(str).str.strip().str.upper() == 'Y').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#2",
+   "answer": "85",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Accomack')\nfac_col = [c for c in df.columns if 'fac type' in str(c).lower()][0]\ncap_col = [c for c in df.columns if 'capacity' in str(c).lower()][0]\ncdc_df = df[df[fac_col].astype(str).str.strip().str.upper() == 'CDC']\nresult = float(pd.to_numeric(cdc_df[cap_col], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#3",
+   "answer": "241",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Alleghany-Covington')\nsub_col = [c for c in df.columns if 'subsidy' in str(c).lower()][0]\ncap_col = [c for c in df.columns if 'capacity' in str(c).lower()][0]\nfac_col = [c for c in df.columns if 'facility' in str(c).lower()][0]\nvalid_df = df[df[fac_col].notna()]\nsub_df = valid_df[valid_df[sub_col].astype(str).str.strip().str.upper() == 'Y']\nresult = int(pd.to_numeric(sub_df[cap_col], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#4",
+   "answer": "256",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Amelia')\nfac_type_col = [c for c in df.columns if 'fac type' in str(c).lower()][0]\ncap_col = [c for c in df.columns if 'capacity' in str(c).lower()][0]\nfac_col = [c for c in df.columns if 'facility' in str(c).lower()][0]\nvalid_df = df[df[fac_col].notna()]\ncdc_df = valid_df[valid_df[fac_type_col].astype(str).str.strip().str.upper() == 'CDC']\nresult = int(pd.to_numeric(cdc_df[cap_col], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#5",
+   "answer": "Boys & Girls Club of the Mountain Empire -Virginia Unit",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Bristol')\nfac_col = [c for c in df.columns if 'facility' in str(c).lower()][0]\ncap_col = [c for c in df.columns if 'capacity' in str(c).lower()][0]\nvalid_df = df[df[fac_col].notna()].copy()\nvalid_df[cap_col] = pd.to_numeric(valid_df[cap_col], errors='coerce')\nmax_row = valid_df.loc[valid_df[cap_col].idxmax()]\nresult = str(max_row[fac_col]).strip()"
+  },
+  {
+   "id": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx', sheet_name='Accomack')\nfac_col = [c for c in df.columns if 'facility' in str(c).lower()][0]\nsub_col = [c for c in df.columns if 'subsidy' in str(c).lower()][0]\nrow = df[df[fac_col].astype(str).str.strip() == 'Belle Croft Preschool'].iloc[0]\nval = str(row[sub_col]).strip().upper()\nresult = 'yes' if val == 'Y' else 'no'"
+  }
+ ]
+}

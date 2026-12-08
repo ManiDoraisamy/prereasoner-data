@@ -1,0 +1,66 @@
+{
+ "id": "nr_scvotes_gov_2026_november_general_election_contest_r",
+ "file": "nr_scvotes_gov_2026_november_general_election_contest_r.xlsx",
+ "questions": [
+  {
+   "question": "total votes cast for all candidates in abbeville county's commissioner of agriculture race",
+   "sheet": "Report",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8994",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_2026_november_general_election_contest_r.xlsx', sheet_name='Report')\nsub = df[(df['County'] == 'Abbeville County') & (df['ContestName'] == 'Commissioner of Agriculture') & (df['DetailId'] != 'BC')]\nresult = int(sub['OriginalCount'].sum())",
+   "qid": "nr_scvotes_gov_2026_november_general_election_contest_r#1"
+  },
+  {
+   "question": "average votes per candidate in abbeville county for state superintendent of education",
+   "sheet": "Report",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2995",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_2026_november_general_election_contest_r.xlsx', sheet_name='Report')\nsub = df[(df['County'] == 'Abbeville County') & (df['ContestName'] == 'State Superintendent of Education') & (df['DetailId'] != 'BC')]\nresult = int(round(sub['OriginalCount'].mean()))",
+   "qid": "nr_scvotes_gov_2026_november_general_election_contest_r#2"
+  },
+  {
+   "question": "In Abbeville County, how many political parties received fewer than 20 straight-party votes?",
+   "sheet": "Report",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_2026_november_general_election_contest_r.xlsx', sheet_name='Report')\nsub = df[(df['County'] == 'Abbeville County') & (df['ContestName'] == 'Straight Party') & (df['DetailId'] != 'BC')]\nresult = int((sub['OriginalCount'] < 20).sum())",
+   "qid": "nr_scvotes_gov_2026_november_general_election_contest_r#3"
+  },
+  {
+   "question": "total straight party votes in abbeville county across all parties",
+   "sheet": "Report",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6041",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_2026_november_general_election_contest_r.xlsx', sheet_name='Report')\nsub = df[(df['County'] == 'Abbeville County') & (df['ContestName'] == 'Straight Party') & (df['DetailId'] != 'BC')]\nresult = int(sub['OriginalCount'].sum())",
+   "qid": "nr_scvotes_gov_2026_november_general_election_contest_r#4"
+  },
+  {
+   "question": "Which two candidates received the highest number of votes for Governor and Lieutenant Governor in Abbeville County?",
+   "sheet": "Report",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Alan Wilson / Mike Reichenbach\", \"Jermaine Johnson / Sam Skardon\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_2026_november_general_election_contest_r.xlsx', sheet_name='Report')\nsub = df[(df['County'] == 'Abbeville County') & (df['ContestName'] == 'Governor and Lieutenant Governor') & (df['DetailId'] != 'BC')]\ntop2 = sub.sort_values(by='OriginalCount', ascending=False).head(2)\nresult = top2['DetailName'].tolist()",
+   "qid": "nr_scvotes_gov_2026_november_general_election_contest_r#5"
+  },
+  {
+   "question": "In the Abbeville County contest for State Treasurer, between Curtis Loftis and Vincent Coe, who received more votes?",
+   "sheet": "Report",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Curtis Loftis",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_2026_november_general_election_contest_r.xlsx', sheet_name='Report')\nsub = df[(df['County'] == 'Abbeville County') & (df['ContestName'] == 'State Treasurer') & (df['DetailId'] != 'BC')]\ntop = sub.sort_values(by='OriginalCount', ascending=False).iloc[0]\nresult = str(top['DetailName'])",
+   "qid": "nr_scvotes_gov_2026_november_general_election_contest_r#6"
+  }
+ ]
+}

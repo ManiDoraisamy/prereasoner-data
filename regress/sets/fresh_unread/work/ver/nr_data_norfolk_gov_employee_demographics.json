@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_norfolk_gov_employee_demographics",
+ "answers": [
+  {
+   "id": "nr_data_norfolk_gov_employee_demographics#1",
+   "answer": "529",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_employee_demographics.csv')\nresult = int((df['Veteran Status'] == 'Veteran').sum())"
+  },
+  {
+   "id": "nr_data_norfolk_gov_employee_demographics#2",
+   "answer": "50114",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_employee_demographics.csv')\nhired_before_2026 = df[df['Start Year'] < 2026]\nresult = int((2026 - hired_before_2026['Start Year']).sum())"
+  },
+  {
+   "id": "nr_data_norfolk_gov_employee_demographics#3",
+   "answer": "1982.03",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_employee_demographics.csv')\nresult = round(float(df['Birth Year'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_norfolk_gov_employee_demographics#4",
+   "answer": "2015.81",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_employee_demographics.csv')\nresult = round(float(df['Start Year'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_norfolk_gov_employee_demographics#5",
+   "answer": "[\"Police\", \"Fire-Rescue\", \"Sheriff and Jail\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_employee_demographics.csv')\nresult = df['Department'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_norfolk_gov_employee_demographics#6",
+   "answer": "Norfolk",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_employee_demographics.csv')\nresult = str(df['City'].value_counts().idxmax())"
+  }
+ ]
+}

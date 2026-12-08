@@ -1,0 +1,45 @@
+{
+ "id": "nr_txdot_gov_fy_2026_district_and_county_statistics",
+ "answers": [
+  {
+   "id": "nr_txdot_gov_fy_2026_district_and_county_statistics#12",
+   "answer": "Houston",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Contact Info', header=None)\nfor idx, row in df.iterrows():\n    if str(row[2]).strip().lower() == 'po box 1386':\n        result = str(row[0]).strip()\n        break"
+  },
+  {
+   "id": "nr_txdot_gov_fy_2026_district_and_county_statistics#9",
+   "answer": "405.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Employees', header=None)\n\n# Find header row containing 'Construction Employees'\nheader_idx = None\nfor idx, row in df.iterrows():\n    if any('Construction Employees' in str(val) for val in row.values):\n        header_idx = idx\n        break\n\nheader_row = df.iloc[header_idx]\ndist_col = None\nconst_col = None\n\nfor col_idx, val in enumerate(header_row):\n    val_str = str(val).strip()\n    if val_str == 'District':\n        dist_col = col_idx\n    elif 'Construction Employees' in val_str:\n        const_col = col_idx\n\ndata_df = df.iloc[header_idx + 1:].copy()\ndata_df = data_df[data_df[dist_col].notna()]\n\n# Exclude totals and notes\ndata_df = data_df[~data_df[dist_col].astype(str).str.contains('Total|Note', case=False, na=False)]\n\n# Convert to numeric\nconst_employees = pd.to_numeric(data_df[const_col], errors='coerce').dropna()\n\nfiltered = const_employees[const_employees >= 275]\nresult = float(filtered.mean())\n"
+  },
+  {
+   "id": "nr_txdot_gov_fy_2026_district_and_county_statistics#13",
+   "answer": "15",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='County Statistics', header=None)\n# Header row is at index 2 (row 3)\nheaders = df.iloc[2]\ncounty_col = headers[headers.str.contains('County Name', na=False)].index[0]\ndistrict_col = headers[headers.str.contains('District Name', na=False)].index[0]\n\ndata = df.iloc[3:].copy()\n# Filter out total rows or footnote rows\ndata = data[data[district_col].notna() & (data[district_col] != 'Not applicable')]\nsjt_counties = data[data[district_col].str.strip() == 'San Angelo']\nresult = len(sjt_counties)"
+  },
+  {
+   "id": "nr_txdot_gov_fy_2026_district_and_county_statistics#14",
+   "answer": "191079577.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Expenditures', header=None)\nheaders = df.iloc[2]\ndist_col = headers[headers.str.contains('District', na=False)].index[0]\nnon_contract_col = headers[headers.str.contains('Non-Contracted Maintenance', na=False) & ~headers.str.contains('Percent', na=False)].index[0]\ncontract_col = headers[headers.str.contains('^Contracted Maintenance', na=False)].index[0]\n\ndata = df.iloc[3:28].copy()\ndata[non_contract_col] = pd.to_numeric(data[non_contract_col])\ndata[contract_col] = pd.to_numeric(data[contract_col])\n\nfiltered = data[data[contract_col] > 200000000]\nresult = float(filtered[non_contract_col].sum())"
+  },
+  {
+   "id": "nr_txdot_gov_fy_2026_district_and_county_statistics#15",
+   "answer": "84.3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Employees', header=None)\nheaders = df.iloc[2]\nconst_col = headers[headers.str.contains('Construction Employees', na=False)].index[0]\nmaint_col = headers[headers.str.contains('Maintenance Employees', na=False)].index[0]\n\ndata = df.iloc[3:28].copy()\ndata[const_col] = pd.to_numeric(data[const_col])\ndata[maint_col] = pd.to_numeric(data[maint_col])\n\nfiltered = data[data[maint_col] < 200]\nresult = float(filtered[const_col].mean())"
+  },
+  {
+   "id": "nr_txdot_gov_fy_2026_district_and_county_statistics#16",
+   "answer": "664",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='Division Employees', header=None)\nheaders = df.iloc[2]\nconst_col = headers[headers.str.contains('Construction Employees', na=False)].index[0]\n\ndata = df.iloc[3:22].copy()\ndata[const_col] = pd.to_numeric(data[const_col])\n\nfiltered = data[data[const_col] >= 100]\nresult = int(filtered[const_col].sum())"
+  },
+  {
+   "id": "nr_txdot_gov_fy_2026_district_and_county_statistics#17",
+   "answer": "[\"Atlanta\", \"Dallas\", \"Houston\", \"Paris\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Square Miles - Vehicle', header=None)\nheaders = df.iloc[2]\ndist_col = headers[headers.str.contains('^District$', na=False)].index[0]\nsq_col = headers[headers.str.contains('Square Miles', na=False) & ~headers.str.contains('Percent', na=False)].index[0]\n\ndata = df.iloc[3:28].copy()\ndata[sq_col] = pd.to_numeric(data[sq_col])\n\nsmallest_4 = data.sort_values(by=sq_col).head(4)\nresult = sorted(list(smallest_4[dist_col].str.strip()))"
+  },
+  {
+   "id": "nr_txdot_gov_fy_2026_district_and_county_statistics#18",
+   "answer": "Fort Worth",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx', sheet_name='District Statistics', header=None)\nheaders = df.iloc[2]\ndist_col = headers[headers.str.contains('District Name', na=False)].index[0]\npop_col = headers[headers.str.contains('Population Estimate', na=False) & ~headers.str.contains('Percent', na=False)].index[0]\n\ndata = df.iloc[3:28].copy()\ndata[pop_col] = pd.to_numeric(data[pop_col])\n\nfw_pop = data[data[dist_col].str.strip() == 'Fort Worth'][pop_col].values[0]\naus_pop = data[data[dist_col].str.strip() == 'Austin'][pop_col].values[0]\n\nresult = 'Fort Worth' if fw_pop > aus_pop else 'Austin'"
+  }
+ ]
+}

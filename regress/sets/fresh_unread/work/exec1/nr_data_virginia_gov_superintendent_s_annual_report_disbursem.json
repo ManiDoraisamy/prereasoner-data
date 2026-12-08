@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem",
+ "file": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx",
+ "questions": [
+  {
+   "question": "count of governor's schools with over 2M in total disbursements, fy23",
+   "sheet": "Table 13 ",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\ngov_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == \"GOVERNOR'S SCHOOLS\"].index[0]\nsped_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == 'REGIONAL SPED PROGRAMS'].index[0]\n\ngov_df = df.iloc[gov_start + 1:sped_start].copy()\ngov_df = gov_df[pd.to_numeric(gov_df.iloc[:, 0], errors='coerce').notna()]\ntot_disb = pd.to_numeric(gov_df.iloc[:, 18], errors='coerce')\nresult = int((tot_disb > 2000000).sum())",
+   "qid": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#1",
+   "pass1": true,
+   "result": 7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average end of year adm for town school divisions in fy 2023",
+   "sheet": "Table 13 ",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "665.44",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\ntowns_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == 'TOWNS'].index[0]\nsubtotal_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == 'SCHOOL DIVISION SUBTOTAL'].index[0]\n\ntowns_df = df.iloc[towns_start + 1:subtotal_start].copy()\ntowns_df = towns_df[pd.to_numeric(towns_df.iloc[:, 0], errors='coerce').notna()]\nadm = pd.to_numeric(towns_df.iloc[:, 2], errors='coerce')\nresult = float(adm.mean())",
+   "qid": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#2",
+   "pass1": true,
+   "result": 665.44,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total expenditure on adult education across all regional career and technical education programs in fiscal year 2023?",
+   "sheet": "Table 13 ",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2846099.19",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\ncte_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == 'REGIONAL CAREER/TECH PROGRAMS'].index[0]\nalt_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == 'REGIONAL ALT ED PROGRAMS'].index[0]\n\ncte_df = df.iloc[cte_start + 1:alt_start].copy()\ncte_df = cte_df[pd.to_numeric(cte_df.iloc[:, 0], errors='coerce').notna()]\nadult_ed = pd.to_numeric(cte_df.iloc[:, 12], errors='coerce')\nresult = float(adult_ed.sum())",
+   "qid": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#3",
+   "pass1": true,
+   "result": 2846099.19,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total amount spent on instruction across all regional special education programs in fiscal year 2023?",
+   "sheet": "Table 13 ",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "67005864.96",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\nsped_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == 'REGIONAL SPED PROGRAMS'].index[0]\ncte_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == 'REGIONAL CAREER/TECH PROGRAMS'].index[0]\n\nsped_df = df.iloc[sped_start + 1:cte_start].copy()\nsped_df = sped_df[pd.to_numeric(sped_df.iloc[:, 0], errors='coerce').notna()]\ninstruction = pd.to_numeric(sped_df.iloc[:, 4], errors='coerce')\nresult = float(instruction.sum())",
+   "qid": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#4",
+   "pass1": true,
+   "result": 67005864.96000001,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 governor's schools by total disbursements fy23",
+   "sheet": "Table 13 ",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Thomas Jefferson High School\", \"Maggie L. Walker\", \"Appomattox Regional\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\ngov_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == \"GOVERNOR'S SCHOOLS\"].index[0]\nsped_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == 'REGIONAL SPED PROGRAMS'].index[0]\n\ngov_df = df.iloc[gov_start + 1:sped_start].copy()\ngov_df = gov_df[pd.to_numeric(gov_df.iloc[:, 0], errors='coerce').notna()]\ngov_df['disb'] = pd.to_numeric(gov_df.iloc[:, 18], errors='coerce')\ntop3 = gov_df.sort_values(by='disb', ascending=False).head(3)\nresult = top3.iloc[:, 1].str.strip().tolist()",
+   "qid": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#5",
+   "pass1": true,
+   "result": [
+    "Thomas Jefferson High School",
+    "Maggie L. Walker",
+    "Appomattox Regional"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which regional career and technical education center had the highest disbursement for adult education in fiscal year 2023?",
+   "sheet": "Table 13 ",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Massanutten",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_disbursem.xlsx', sheet_name='Table 13 ', header=None)\ncte_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == 'REGIONAL CAREER/TECH PROGRAMS'].index[0]\nalt_start = df[df.iloc[:, 1].astype(str).str.strip().str.upper() == 'REGIONAL ALT ED PROGRAMS'].index[0]\n\ncte_df = df.iloc[cte_start + 1:alt_start].copy()\ncte_df = cte_df[pd.to_numeric(cte_df.iloc[:, 0], errors='coerce').notna()]\ncte_df['adult_ed'] = pd.to_numeric(cte_df.iloc[:, 12], errors='coerce')\nmax_row = cte_df.loc[cte_df['adult_ed'].idxmax()]\nresult = str(max_row.iloc[1]).strip()",
+   "qid": "nr_data_virginia_gov_superintendent_s_annual_report_disbursem#6",
+   "pass1": true,
+   "result": "Massanutten",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

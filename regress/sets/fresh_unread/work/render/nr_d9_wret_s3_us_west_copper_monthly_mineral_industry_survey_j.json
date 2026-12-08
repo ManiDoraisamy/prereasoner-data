@@ -1,0 +1,114 @@
+{
+ "file": "nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx",
+ "sheets": [
+  {
+   "name": "Text",
+   "rows": 15,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "RemoveTextButton",
+   "rows": 18,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "T1",
+   "rows": 44,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "T2",
+   "rows": 23,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "T3",
+   "rows": 22,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "T4",
+   "rows": 22,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "T5",
+   "rows": 23,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "T6",
+   "rows": 20,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "T7",
+   "rows": 20,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T8",
+   "rows": 22,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "T9",
+   "rows": 22,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "T10",
+   "rows": 22,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T11",
+   "rows": 22,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "T12",
+   "rows": 20,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T13",
+   "rows": 37,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T14",
+   "rows": 42,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T15",
+   "rows": 53,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T16",
+   "rows": 40,
+   "cols": 8,
+   "shown_whole": true
+  }
+ ],
+ "chars": 36823
+}

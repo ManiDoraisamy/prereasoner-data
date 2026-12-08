@@ -1,0 +1,48 @@
+{
+ "file": "nr_data_cnra_ca_gov_sgma_climate_change_resources_state_wate.xlsx",
+ "sheets": [
+  {
+   "name": "ReadMe",
+   "rows": 15,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "SWP Contractor Table",
+   "rows": 47,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "WSIP 1995HTD SWP Data",
+   "rows": 990,
+   "cols": 47,
+   "shown_whole": false
+  },
+  {
+   "name": "WSIP 2030 SWP Data",
+   "rows": 990,
+   "cols": 47,
+   "shown_whole": false
+  },
+  {
+   "name": "WSIP 2070 SWP Data",
+   "rows": 989,
+   "cols": 50,
+   "shown_whole": false
+  },
+  {
+   "name": "Updated 2070DEW SWP Data",
+   "rows": 989,
+   "cols": 50,
+   "shown_whole": null
+  },
+  {
+   "name": "Updated 2070WMW SWP Data",
+   "rows": 989,
+   "cols": 50,
+   "shown_whole": null
+  }
+ ],
+ "chars": 190417
+}

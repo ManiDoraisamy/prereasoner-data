@@ -1,0 +1,35 @@
+{
+ "id": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024",
+ "answers": [
+  {
+   "id": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#1",
+   "answer": "[\"CO2\", \"CH4\", \"High-GWP\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Summary of Emissions by Gas', na=False)].index[0]\nyears = df.iloc[header_row, 1:].astype(float).astype(int).tolist()\ncol_2024 = years.index(2024) + 1\n\nincluded_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Included Emissions'].index[0]\n# Included gases are the rows following 'Included Emissions' until a blank row\ngases = []\nfor r in range(included_idx + 1, len(df)):\n    val = df.iloc[r, 0]\n    if pd.isna(val) or str(val).strip() == '':\n        break\n    gases.append((str(val).strip(), float(df.iloc[r, col_2024])))\n\ngases.sort(key=lambda x: x[1], reverse=True)\nresult = [g[0] for g in gases[:3]]"
+  },
+  {
+   "id": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#2",
+   "answer": "2004",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Summary of Emissions by Gas', na=False)].index[0]\nyears = [str(int(float(x))) for x in df.iloc[header_row, 1:].dropna()]\n\nincluded_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Included Emissions'].index[0]\nemissions = df.iloc[included_idx, 1:len(years) + 1].astype(float).tolist()\n\nmax_year = years[emissions.index(max(emissions))]\nresult = max_year"
+  },
+  {
+   "id": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Summary of Emissions by Gas', na=False)].index[0]\nyears = df.iloc[header_row, 1:].astype(float).astype(int).tolist()\ncol_2024 = years.index(2024) + 1\n\nincluded_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Included Emissions'].index[0]\ncount = 0\nfor r in range(included_idx + 1, len(df)):\n    val = df.iloc[r, 0]\n    if pd.isna(val) or str(val).strip() == '':\n        break\n    if float(df.iloc[r, col_2024]) > 20:\n        count += 1\nresult = count"
+  },
+  {
+   "id": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#4",
+   "answer": "13.3612084637",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Summary of Emissions by Gas', na=False)].index[0]\nyears = df.iloc[header_row, 1:].astype(float).astype(int).tolist()\ncol_2024 = years.index(2024) + 1\n\nincluded_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Included Emissions'].index[0]\ntotal = 0.0\nfor r in range(included_idx + 1, len(df)):\n    val = df.iloc[r, 0]\n    if pd.isna(val) or str(val).strip() == '':\n        break\n    em = float(df.iloc[r, col_2024])\n    if em < 20:\n        total += em\nresult = total"
+  },
+  {
+   "id": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#5",
+   "answer": "69.21",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Summary of Emissions by Gas', na=False)].index[0]\nyears = df.iloc[header_row, 1:].astype(float).astype(int).tolist()\ncol_2024 = years.index(2024) + 1\n\nincluded_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Included Emissions'].index[0]\nemissions = []\nfor r in range(included_idx + 1, len(df)):\n    val = df.iloc[r, 0]\n    if pd.isna(val) or str(val).strip() == '':\n        break\n    emissions.append(float(df.iloc[r, col_2024]))\n\nresult = round(sum(emissions) / len(emissions), 2)"
+  },
+  {
+   "id": "nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024#6",
+   "answer": "71.0486",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ww2_arb_ca_gov_ghg_emissions_summary_by_gas_2000_2024.xlsx', sheet_name='Inventory by Gas', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.contains('Summary of Emissions by Gas', na=False)].index[0]\nyears = df.iloc[header_row, 1:].astype(float).astype(int).tolist()\ncol_2024 = years.index(2024) + 1\n\nincluded_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'Included Emissions'].index[0]\ntotal_non_co2 = 0.0\nfor r in range(included_idx + 1, len(df)):\n    val = df.iloc[r, 0]\n    if pd.isna(val) or str(val).strip() == '':\n        break\n    gas_name = str(val).strip()\n    if gas_name != 'CO2':\n        total_non_co2 += float(df.iloc[r, col_2024])\n\nresult = round(total_non_co2, 4)"
+  }
+ ]
+}

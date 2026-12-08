@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_mo_gov_licensee_excise_tax_reported",
+ "file": "nr_data_mo_gov_licensee_excise_tax_reported.csv",
+ "questions": [
+  {
+   "question": "count of filings with festival gallons greater than zero",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = int((df['Festival Gallons'] > 0).sum())",
+   "qid": "nr_data_mo_gov_licensee_excise_tax_reported#1",
+   "pass1": true,
+   "result": 7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total festival gallons for entries reporting at least 25 gallons",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "392.84",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = round(float(df[df['Festival Gallons'] >= 25]['Festival Gallons'].sum()), 2)",
+   "qid": "nr_data_mo_gov_licensee_excise_tax_reported#2",
+   "pass1": true,
+   "result": 392.84,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average festival volume in gallons among all records that reported 25 or more festival gallons?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "98.21",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = round(float(df[df['Festival Gallons'] >= 25]['Festival Gallons'].mean()), 2)",
+   "qid": "nr_data_mo_gov_licensee_excise_tax_reported#3",
+   "pass1": true,
+   "result": 98.21,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total number of festival gallons reported across records where festival volume is greater than zero but under 25 gallons?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "30.81",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = round(float(df[(df['Festival Gallons'] > 0) & (df['Festival Gallons'] < 25)]['Festival Gallons'].sum()), 2)",
+   "qid": "nr_data_mo_gov_licensee_excise_tax_reported#4",
+   "pass1": true,
+   "result": 30.81,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 out-of-state jurisdictions by number of filings",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"California\", \"Florida\", \"Texas\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = df[df['State'] != 'Missouri']['State'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_mo_gov_licensee_excise_tax_reported#5",
+   "pass1": true,
+   "result": [
+    "California",
+    "Florida",
+    "Texas"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which reporting period logged the single highest count of tax report filings?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2026-07-01",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mo_gov_licensee_excise_tax_reported.csv')\nresult = str(df['Reporting Period'].value_counts().idxmax())",
+   "qid": "nr_data_mo_gov_licensee_excise_tax_reported#6",
+   "pass1": true,
+   "result": "2026-07-01",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

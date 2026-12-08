@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_bloomington_i_animal_care_and_control_division_annual",
+ "file": "nr_data_bloomington_i_animal_care_and_control_division_annual.csv",
+ "questions": [
+  {
+   "question": "What is the total number of animals adopted across all years where the annual budget exceeded $1.5 million?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "16147",
+   "program": "import pandas as pd\ndf = pd.read_csv('nr_data_bloomington_i_animal_care_and_control_division_annual.csv')\nresult = int(df[df['Annual Budget'] > 1500000]['Adoptions'].sum())",
+   "qid": "nr_data_bloomington_i_animal_care_and_control_division_annual#1"
+  },
+  {
+   "question": "average annual service calls from 2016 through 2020",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1817",
+   "program": "import pandas as pd\ndf = pd.read_csv('nr_data_bloomington_i_animal_care_and_control_division_annual.csv')\nsubset = df[(df['Year'] >= 2016) & (df['Year'] <= 2020)]\nresult = float(subset['Service Calls'].mean())",
+   "qid": "nr_data_bloomington_i_animal_care_and_control_division_annual#2"
+  },
+  {
+   "question": "how many years had at least 200 emergency call-outs?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\ndf = pd.read_csv('nr_data_bloomington_i_animal_care_and_control_division_annual.csv')\nresult = int((df['Emergency Call-Outs'] >= 200).sum())",
+   "qid": "nr_data_bloomington_i_animal_care_and_control_division_annual#3"
+  },
+  {
+   "question": "total animals fostered in years with 4 vehicles",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9679",
+   "program": "import pandas as pd\ndf = pd.read_csv('nr_data_bloomington_i_animal_care_and_control_division_annual.csv')\nresult = int(df[df['Number of Division Vehicles'] == 4]['Fostered Animals'].sum())",
+   "qid": "nr_data_bloomington_i_animal_care_and_control_division_annual#4"
+  },
+  {
+   "question": "Which calendar year recorded the fewest euthanized animals?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2022",
+   "program": "import pandas as pd\ndf = pd.read_csv('nr_data_bloomington_i_animal_care_and_control_division_annual.csv')\nmin_row = df.loc[df['Euthanized'].idxmin()]\nresult = str(int(min_row['Year']))",
+   "qid": "nr_data_bloomington_i_animal_care_and_control_division_annual#5"
+  },
+  {
+   "question": "Did the shelter take in more stray animals than owner surrenders over the entire recorded period?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\ndf = pd.read_csv('nr_data_bloomington_i_animal_care_and_control_division_annual.csv')\ntotal_strays = df['Strays'].sum()\ntotal_surrenders = df['Owner Surrenders'].sum()\nresult = 'yes' if total_strays > total_surrenders else 'no'",
+   "qid": "nr_data_bloomington_i_animal_care_and_control_division_annual#6"
+  }
+ ]
+}

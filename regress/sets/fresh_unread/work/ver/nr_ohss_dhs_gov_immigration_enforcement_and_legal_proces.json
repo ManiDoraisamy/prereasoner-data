@@ -1,0 +1,35 @@
+{
+ "id": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces",
+ "answers": [
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='SWB Enc by Sector+Field Ofc', header=None)\nfy_idx = df[df[0] == 2024].index[0]\nfy_rows = df.iloc[fy_idx + 1:fy_idx + 13]\n# Column H (index 7) is Tucson, AZ under USBP\nresult = int((fy_rows[7] > 50000).sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#2",
+   "answer": "6390",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='SWB Enc by Sector+Field Ofc', header=None)\nfy_idx = df[df[0] == 2024].index[0]\n# Column G (index 6) is Yuma, AZ under USBP; rows fy_idx+1 to fy_idx+3 are Oct, Nov, Dec\nq1_rows = df.iloc[fy_idx + 1:fy_idx + 4]\nresult = float(q1_rows[6].mean())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#3",
+   "answer": "1041350",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='CBP Encounter by Type + Region', header=None)\nfy_idx = df[df[0] == 2024].index[0]\n# Months for FY 2024\nfy_months = df.iloc[fy_idx + 1:fy_idx + 13]\n# Column C (index 2) is Total encounters, Column H (index 7) is Total Enforcement Encounters\nqualifying = fy_months[fy_months[2] > 250000]\nresult = int(qualifying[7].sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#4",
+   "answer": "73040",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='SWB Encounters by Family Status', header=None)\nfy_idx = df[df[0] == 2024].index[0]\n# Months for FY 2024\nfy_months = df.iloc[fy_idx + 1:fy_idx + 13]\n# Column C (index 2) is Total CBP encounters, Column J (index 9) is USBP Family Unit Individuals\nqualifying = fy_months[fy_months[2] < 150000]\nresult = int(qualifying[9].sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='CBP Encounter by Type + Region', header=None)\nfy_idx = df[df[0] == 2023].index[0]\n# Column H (index 7) is Total Enforcement Encounters\nval = df.iloc[fy_idx, 7]\nresult = 'yes' if val > 2500000 else 'no'"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces#6",
+   "answer": "Tucson, AZ",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_and_legal_proces.xlsx', sheet_name='SWB Enc by Sector+Field Ofc', header=None)\nfy_idx = df[df[0] == 2024].index[0]\n# USBP sectors are in columns E to M (indices 4 to 12)\nsector_values = df.iloc[fy_idx, 4:13]\nmax_col = sector_values.astype(float).idxmax()\nresult = str(df.iloc[3, max_col])"
+  }
+ ]
+}

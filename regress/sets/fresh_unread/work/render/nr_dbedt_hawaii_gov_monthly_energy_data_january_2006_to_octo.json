@@ -1,0 +1,48 @@
+{
+ "file": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx",
+ "sheets": [
+  {
+   "name": "State",
+   "rows": 117,
+   "cols": 252,
+   "shown_whole": false
+  },
+  {
+   "name": "Oahu",
+   "rows": 109,
+   "cols": 252,
+   "shown_whole": null
+  },
+  {
+   "name": "Maui",
+   "rows": 107,
+   "cols": 252,
+   "shown_whole": null
+  },
+  {
+   "name": "Lanai",
+   "rows": 68,
+   "cols": 252,
+   "shown_whole": null
+  },
+  {
+   "name": "Molokai",
+   "rows": 68,
+   "cols": 252,
+   "shown_whole": null
+  },
+  {
+   "name": "Hawaii",
+   "rows": 107,
+   "cols": 252,
+   "shown_whole": null
+  },
+  {
+   "name": "Kauai",
+   "rows": 100,
+   "cols": 252,
+   "shown_whole": null
+  }
+ ],
+ "chars": 264825
+}

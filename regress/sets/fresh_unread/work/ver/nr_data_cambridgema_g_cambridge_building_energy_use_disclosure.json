@@ -1,0 +1,50 @@
+{
+ "id": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure",
+ "answers": [
+  {
+   "id": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure#3",
+   "answer": "1154",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_cambridge_building_energy_use_disclosure.csv')\nresult = int((df['Compliance Status'] == 'Non-Compliant').sum())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure#5",
+   "answer": "Non-Residential",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_cambridge_building_energy_use_disclosure.csv')\nsectors = ['Non-Residential', 'Residential', 'Municipal']\ncounts = df[df['BEUDO Category'].isin(sectors)]['BEUDO Category'].value_counts()\nresult = str(counts.idxmax())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_cambridge_building_energy_use_disclosure.csv')\nused_fuel_oil_1 = df['Fuel Oil #1 Use (kBtu)'].dropna()\nresult = 'yes' if (used_fuel_oil_1 > 0).any() else 'no'"
+  },
+  {
+   "id": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure#7",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_cambridge_building_energy_use_disclosure.csv')\nresult = int((df['Compliance Status'] == 'Exempt').sum())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure#8",
+   "answer": "3.79",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_cambridge_building_energy_use_disclosure.csv')\nmultiple_bldgs = df[df['Buildings Included Count'] > 1]['Buildings Included Count']\nresult = round(float(multiple_bldgs.mean()), 2)"
+  },
+  {
+   "id": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure#9",
+   "answer": "629.51",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_cambridge_building_energy_use_disclosure.csv')\npos_emissions = df[df['Kerosene Emissions (Metric Tons CO2e)'] > 0]['Kerosene Emissions (Metric Tons CO2e)']\nresult = round(float(pos_emissions.sum()), 2)"
+  },
+  {
+   "id": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure#10",
+   "answer": "1120",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_cambridge_building_energy_use_disclosure.csv')\nresult = int(df[df['Buildings Included Count'] >= 10]['Buildings Included Count'].sum())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure#11",
+   "answer": "[\"PRESIDENT & FELLOWS OF HARVARD COLLEGE\", \"MASSACHUSETTS INSTITUTE OF TECHNOLOGY\", \"CAMBRIDGE CITY OF\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_cambridge_building_energy_use_disclosure.csv')\nresult = df['Owner'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure#12",
+   "answer": "2021",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_cambridge_building_energy_use_disclosure.csv')\nresult = str(df['Data Year'].value_counts().idxmax())"
+  }
+ ]
+}

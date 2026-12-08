@@ -1,0 +1,88 @@
+FILE nr_data_mo_gov_licensee_excise_tax_reported.csv (CSV). pandas.read_csv gives 38436 data rows x 9 columns.
+Columns and pandas dtypes: License Number (int64); License Type (str); Business Name (str); State (str); Reporting Period (str); Category (str); Gallons (float64); Festival Gallons (float64); On Premise Gallons  (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=License Number | B=License Type | C=Business Name | D=State | E=Reporting Period | F=Category | G=Gallons | H=Festival Gallons | I=On Premise Gallons
+r2: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-10-01 | F=W | G=373.27 | H=0 | I=0
+r3: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-09-01 | F=L | G=0 | H=0 | I=0
+r4: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-07-01 | F=MD | G=0 | H=0 | I=0
+r5: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-07-01 | F=L | G=0 | H=0 | I=0
+r6: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-06-01 | F=MD | G=0 | H=0 | I=0
+r7: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-06-01 | F=M | G=0 | H=0 | I=0
+r8: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-09-01 | F=W | G=0 | H=0 | I=0
+r9: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-09-01 | F=MD | G=0 | H=0 | I=0
+r10: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-11-01 | F=W | G=0 | H=0 | I=0
+r11: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-11-01 | F=M | G=0 | H=0 | I=0
+r12: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-06-01 | F=W | G=0 | H=0 | I=0
+r13: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-07-01 | F=M | G=0 | H=0 | I=0
+r14: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-07-01 | F=W | G=0 | H=0 | I=0
+r15: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-08-01 | F=MD | G=0 | H=0 | I=0
+r16: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-10-01 | F=M | G=0 | H=0 | I=0
+r17: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-08-01 | F=W | G=0 | H=0 | I=0
+r18: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-08-01 | F=L | G=0 | H=0 | I=0
+r19: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-10-01 | F=L | G=0 | H=0 | I=0
+r20: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-11-01 | F=L | G=0 | H=0 | I=0
+r21: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-06-01 | F=L | G=0 | H=0 | I=0
+r22: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-10-01 | F=MD | G=0 | H=0 | I=0
+r23: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-08-01 | F=M | G=0 | H=0 | I=0
+r24: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-11-01 | F=MD | G=0 | H=0 | I=0
+r25: A=102340 | B=22SO | C=NEW PARROTT & COMPANY | D=Missouri | E=2026-09-01 | F=M | G=0 | H=0 | I=0
+r26: A=103336 | B=22SO | C=BROADBENT SELECTIONS INC. | D=Missouri | E=2026-08-01 | F=W | G=546.87 | H=0 | I=0
+r27: A=103336 | B=22SO | C=BROADBENT SELECTIONS INC. | D=Missouri | E=2026-07-01 | F=W | G=469.59 | H=0 | I=0
+r28: A=103336 | B=22SO | C=BROADBENT SELECTIONS INC. | D=Missouri | E=2026-09-01 | F=W | G=443.65 | H=0 | I=0
+r29: A=103336 | B=22SO | C=BROADBENT SELECTIONS INC. | D=Missouri | E=2026-10-01 | F=W | G=366.96 | H=0 | I=0
+r30: A=103336 | B=22SO | C=BROADBENT SELECTIONS INC. | D=Missouri | E=2026-06-01 | F=W | G=244.9 | H=0 | I=0
+r31: A=103336 | B=22SO | C=BROADBENT SELECTIONS INC. | D=Missouri | E=2026-09-01 | F=MD | G=0 | H=0 | I=0
+r32: A=103336 | B=22SO | C=BROADBENT SELECTIONS INC. | D=Missouri | E=2026-09-01 | F=M | G=0 | H=0 | I=0
+r33: A=103336 | B=22SO | C=BROADBENT SELECTIONS INC. | D=Missouri | E=2026-11-01 | F=MD | G=0 | H=0 | I=0
+r34: A=103336 | B=22SO | C=BROADBENT SELECTIONS INC. | D=Missouri | E=2026-11-01 | F=W | G=0 | H=0 | I=0
+r35: A=103336 | B=22SO | C=BROADBENT SELECTIONS INC. | D=Missouri | E=2026-06-01 | F=L | G=0 | H=0 | I=0
+... sampled rows:
+r4376: A=195418 | B=LS | C=OTT ENTERPRISES LLC | D=Missouri | E=2026-06-01 | F=L | G=0 | H=0 | I=0
+r9242: A=237586 | B=22WS | C=WELPMAN SPRINGS BREWING COMPANY LLC | D=Missouri | E=2026-09-01 | F=W | G=0 | H=0 | I=0
+r10114: A=240883 | B=22SO | C=SKINNER VINEYARDS LLC | D=Missouri | E=2026-11-01 | F=M | G=0 | H=0 | I=0
+r10673: A=244241 | B=LMS | C=WEISS HOLDINGS LLC | D=Missouri | E=2026-09-01 | F=L | G=0 | H=0 | I=6.93
+r11445: A=248286 | B=LSO | C=COLORADO SPIRITS IMPORTERS LLC | D=Missouri | E=2026-07-01 | F=W | G=0 | H=0 | I=0
+r11479: A=248293 | B=22SO | C=SPARKLING OREGON LLC | D=Missouri | E=2026-06-01 | F=L | G=0 | H=0 | I=0
+r11833: A=250342 | B=22MS | C=STRANGE DAYS BREWING CO., LLC | D=Missouri | E=2026-09-01 | F=MD | G=0 | H=0 | I=0
+r13518: A=258724 | B=LS | C=MCINTOSH AGRICULTURAL CONSORTIUM LLC | D=Missouri | E=2026-10-01 | F=L | G=0 | H=0 | I=0
+r13558: A=258725 | B=LWS | C=MCINTOSH AGRICULTURAL CONSORTIUM LLC | D=Missouri | E=2026-11-01 | F=MD | G=0 | H=0 | I=0
+r14639: A=262636 | B=22SO | C=MONTAGU WINES LLC | D=Missouri | E=2026-07-01 | F=W | G=0 | H=0 | I=0
+r15022: A=264165 | B=22SO | C=MCBRIDE SISTERS COLLECTIONS INC. | D=Missouri | E=2026-09-01 | F=MD | G=0 | H=0 | I=0
+r17375: A=270912 | B=22WS | C=HEMMAN WINERY LLC | D=Missouri | E=2026-09-01 | F=MD | G=0 | H=0 | I=0
+r19642: A=276154 | B=22MS | C=TWO PLUMBERS BREWERY LLC | D=Missouri | E=2026-07-01 | F=L | G=0 | H=0 | I=0
+r20951: A=280031 | B=22SO | C=PEPPER BRIDGE WINERY LLC | D=Missouri | E=2026-07-01 | F=W | G=0 | H=0 | I=0
+r21479: A=280996 | B=LWS | C=GRELLNER SALES & SERVICE INC. | D=Missouri | E=2026-08-01 | F=MD | G=64511.45 | H=0 | I=0
+r21524: A=280999 | B=LWS | C=GRELLNER SALES & SERVICE INC. | D=Missouri | E=2026-11-01 | F=M | G=0 | H=0 | I=0
+r23099: A=285025 | B=22SO | C=DOMAINE SERENE VINEYARDS & WINERY INC | D=Missouri | E=2026-08-01 | F=W | G=0 | H=0 | I=0
+r24489: A=288944 | B=LSO | C=MONSIEUR TOUTON SELECTION LTD. | D=Missouri | E=2026-09-01 | F=L | G=19.14 | H=0 | I=0
+r26297: A=293141 | B=MICB | C=LILY KA LUNA, LLC | D=Missouri | E=2026-10-01 | F=M | G=0 | H=0 | I=0
+r26418: A=293579 | B=LS | C=STL SPIRITS LLC | D=Missouri | E=2026-10-01 | F=M | G=0 | H=0 | I=0
+r29382: A=301291 | B=22SO | C=DNA VINEYARDS & WINES, LLC | D=Missouri | E=2026-07-01 | F=L | G=0 | H=0 | I=0
+r30918: A=304746 | B=22SO | C=FRICTION BEER SHAWNEE LLC | D=Missouri | E=2026-11-01 | F=L | G=0 | H=0 | I=0
+r32599: A=307558 | B=22SO | C=JUST ENOUGH WINES INC. | D=Missouri | E=2026-06-01 | F=W | G=0 | H=0 | I=0
+r34875: A=313324 | B=22SO | C=FIELD DAY BREWING COMPANY LLC | D=Missouri | E=2026-06-01 | F=M | G=0 | H=0 | I=0
+r34982: A=313468 | B=LSO | C=OKIE SHINE LLC | D=Missouri | E=2026-06-01 | F=MD | G=0 | H=0 | I=0
+r35527: A=314713 | B=22SO | C=DUCKHORN WINE COMPANY | D=California | E=2026-07-01 | F=MD | G=0 | H=0 | I=0
+r35776: A=315550 | B=22MS | C=WALNUT CREEK OF WESTON LLC | D=Missouri | E=2026-08-01 | F=MD | G=0 | H=0 | I=0
+r36714: A=319169 | B=LMS | C=MEAN MULE DISTILLING CO LLC | D=Missouri | E=2026-11-01 | F=W | G=0 | H=0 | I=0
+r37045: A=320571 | B=LSO | C=HANDCRAFTED WINES, LLC | D=Kansas | E=2026-10-01 | F=L | G=433.7 | H=0 | I=0
+r37149: A=321217 | B=22SO | C=SIDECAR CIDER LLC | D=Nebraska | E=2026-11-01 | F=MD | G=0 | H=0 | I=0
+... last rows:
+r38430: A=99681 | B=22SO | C=MERCHANT DU VIN CORPORATION | D=Missouri | E=2026-06-01 | F=MD | G=0 | H=0 | I=0
+r38431: A=99681 | B=22SO | C=MERCHANT DU VIN CORPORATION | D=Missouri | E=2026-09-01 | F=L | G=0 | H=0 | I=0
+r38432: A=99681 | B=22SO | C=MERCHANT DU VIN CORPORATION | D=Missouri | E=2026-11-01 | F=W | G=0 | H=0 | I=0
+r38433: A=99681 | B=22SO | C=MERCHANT DU VIN CORPORATION | D=Missouri | E=2026-11-01 | F=M | G=0 | H=0 | I=0
+r38434: A=99681 | B=22SO | C=MERCHANT DU VIN CORPORATION | D=Missouri | E=2026-10-01 | F=L | G=0 | H=0 | I=0
+r38435: A=99681 | B=22SO | C=MERCHANT DU VIN CORPORATION | D=Missouri | E=2026-07-01 | F=L | G=0 | H=0 | I=0
+r38436: A=99681 | B=22SO | C=MERCHANT DU VIN CORPORATION | D=Missouri | E=2026-10-01 | F=MD | G=0 | H=0 | I=0
+r38437: A=99681 | B=22SO | C=MERCHANT DU VIN CORPORATION | D=Missouri | E=2026-11-01 | F=MD | G=0 | H=0 | I=0
+... column profiles (data rows below Excel row 1):
+  A [License Number]: {"non_empty": 38436, "numeric": 38436, "min": "3001", "max": "324331", "sum": "9828023868", "distinct": 1999, "top_values": {"102340": 24, "103336": 24, "105629": 24, "107437": 24, "109462": 24, "110242": 24}}
+  B [License Type]: {"non_empty": 38436, "distinct": 12, "value_counts": {"22SO": 14624, "LSO": 8568, "LWS": 3668, "22MS": 3652, "22WS": 2572, "LMS": 2316, "LS": 1164, "MICB": 800, "DOMW": 584, "22S": 232, "WDS": 170, "5SO": 86}}
+  C [Business Name]: {"non_empty": 38436, "distinct": 1676, "top_values": {"BREAKTHRU BEVERAGE MISSOURI LLC": 168, "SOUTHERN GLAZER'S WINE AND SPIRITS OF MISSOURI, LLC": 144, "FRONT ROW PROPERTY, LLC": 120, "GOOD NEWS BREWING LLC": 120, "4 BY 4 BREWING COMPANY LLC": 96, "4 HANDS BREWING COMPANY LLC": 96}}
+  D [State]: {"non_empty": 38436, "distinct": 29, "value_counts": {"Missouri": 35301, "California": 1003, "Florida": 380, "Texas": 224, "Kansas": 204, "Washington": 185, "New York": 180, "Illinois": 172, "Kentucky": 140, "Oregon": 61, "Connecticut": 60, "New Jersey": 60, "Georgia": 52, "Iowa": 52, "North Carolina": 52, "Colorado": 48, "Pennsylvania": 48, "Tennessee": 40, "Virginia": 25, "Louisiana": 24, "Massachusetts": 24, "Minnesota": 24, "Arkansas": 16, "Nebraska": 16, "Oklahoma": 16, "Michigan": 12, "Nevada": 12, "Maine": 4, "Idaho": 1}}
+  E [Reporting Period]: {"non_empty": 38436, "distinct": 7, "value_counts": {"2026-07-01": 6794, "2026-06-01": 6786, "2026-11-01": 6220, "2026-10-01": 6182, "2026-09-01": 6164, "2026-08-01": 6120, "2026-12-01": 170}}
+  F [Category]: {"non_empty": 38436, "distinct": 4, "value_counts": {"W": 9661, "M": 9642, "MD": 9642, "L": 9491}}
+  G [Gallons]: {"non_empty": 38436, "numeric": 38436, "min": "0", "max": "61364592.84", "sum": "401701320.9", "distinct": 4099, "top_values": {"0": 33300, "33.29": 55, "16.64": 41, "11.89": 29, "9.51": 26, "66.57": 23}}
+  H [Festival Gallons]: {"non_empty": 38436, "numeric": 38436, "min": "0", "max": "237", "sum": "423.65", "distinct": 8, "value_counts": {"0": 38429, "1": 1, "22.68": 1, "237": 1, "25.17": 1, "61.33": 1, "69.34": 1, "7.13": 1}}
+  I [On Premise Gallons]: {"non_empty": 38436, "numeric": 38436, "min": "0", "max": "27764.81", "sum": "528736.88", "distinct": 960, "top_values": {"0": 37336, "31": 13, "93": 9, "10": 6, "3": 6, "5": 6}}

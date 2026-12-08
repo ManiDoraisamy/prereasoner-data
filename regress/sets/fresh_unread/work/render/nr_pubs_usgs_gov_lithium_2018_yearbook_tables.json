@@ -1,0 +1,36 @@
+{
+ "file": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx",
+ "sheets": [
+  {
+   "name": "Text",
+   "rows": 21,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "T1",
+   "rows": 17,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "T2",
+   "rows": 63,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T3",
+   "rows": 43,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "T4",
+   "rows": 26,
+   "cols": 12,
+   "shown_whole": true
+  }
+ ],
+ "chars": 9270
+}

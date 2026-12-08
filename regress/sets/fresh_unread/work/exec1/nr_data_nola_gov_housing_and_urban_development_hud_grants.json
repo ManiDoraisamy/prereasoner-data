@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_nola_gov_housing_and_urban_development_hud_grants",
+ "file": "nr_data_nola_gov_housing_and_urban_development_hud_grants.csv",
+ "questions": [
+  {
+   "question": "how many properties are listed under the concerned citizens partnership?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nresult = int((df['Partnership'] == 'Concerned Citizens').sum())",
+   "qid": "nr_data_nola_gov_housing_and_urban_development_hud_grants#1",
+   "pass1": true,
+   "result": 12,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "sum of latitudes for broadmoor performance award, rounded to two decimal places",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "149.74",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nsub = df[df['Partnership'] == 'Broadmoor Performance Award']\nresult = round(float(sub['Latitude'].sum()), 2)",
+   "qid": "nr_data_nola_gov_housing_and_urban_development_hud_grants#2",
+   "pass1": true,
+   "result": 149.74,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average latitude of all properties associated with the Hoffman Triangle partnership, rounded to four decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "29.9448",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nsub = df[df['Partnership'] == 'Hoffman Triangle']\nresult = round(float(sub['Latitude'].mean()), 4)",
+   "qid": "nr_data_nola_gov_housing_and_urban_development_hud_grants#3",
+   "pass1": true,
+   "result": 29.9448,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average longitude of the properties funded through the VA Relocation partnership, rounded to four decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "-90.0781",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nsub = df[df['Partnership'] == 'VA Relocation']\nresult = round(float(sub['Longitude'].mean()), 4)",
+   "qid": "nr_data_nola_gov_housing_and_urban_development_hud_grants#4",
+   "pass1": true,
+   "result": -90.0781,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "partnership with the most grant properties",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "St Bernard Project",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nresult = str(df['Partnership'].value_counts().index[0])",
+   "qid": "nr_data_nola_gov_housing_and_urban_development_hud_grants#5",
+   "pass1": true,
+   "result": "St Bernard Project",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Are all housing grant properties under the Hoffman Triangle partnership marked with an Active status?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nsub = df[df['Partnership'] == 'Hoffman Triangle']\nresult = 'yes' if (sub['Status'] == 'Active').all() else 'no'",
+   "qid": "nr_data_nola_gov_housing_and_urban_development_hud_grants#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

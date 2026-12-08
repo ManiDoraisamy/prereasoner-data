@@ -1,0 +1,30 @@
+{
+ "id": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax",
+ "answers": [
+  {
+   "id": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax#1",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Type of Tax').any(), axis=1)].index[0]\ntotal_idx = df[df.apply(lambda r: r.astype(str).str.strip().str.lower().eq('total:').any(), axis=1)].index[0]\n\ndata = df.iloc[header_idx + 1:total_idx].copy()\n# column 1 is Type of Tax, column 9 is Total\ntotals = pd.to_numeric(data.iloc[:, 9], errors='coerce').fillna(0)\ntax_types = data.iloc[:, 1]\nvalid = data[(totals > 0) & tax_types.notna() & (tax_types.astype(str).str.strip() != '')]\nresult = len(valid)"
+  },
+  {
+   "id": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax#2",
+   "answer": "176512.41",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Type of Tax').any(), axis=1)].index[0]\ntotal_idx = df[df.apply(lambda r: r.astype(str).str.strip().str.lower().eq('total:').any(), axis=1)].index[0]\n\ndata = df.iloc[header_idx + 1:total_idx].copy()\ndor_transfers = pd.to_numeric(data.iloc[:, 2], errors='coerce')\npositive_transfers = dor_transfers[dor_transfers > 0]\nresult = positive_transfers.mean()"
+  },
+  {
+   "id": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax#3",
+   "answer": "63195.3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Type of Tax').any(), axis=1)].index[0]\ntotal_idx = df[df.apply(lambda r: r.astype(str).str.strip().str.lower().eq('total:').any(), axis=1)].index[0]\n\ndata = df.iloc[header_idx + 1:total_idx].copy()\ntotals = pd.to_numeric(data.iloc[:, 9], errors='coerce').fillna(0)\ntax_types = data.iloc[:, 1]\nfiltered = data[(totals >= 1000) & (totals <= 50000) & tax_types.notna()]\nresult = pd.to_numeric(filtered.iloc[:, 9]).sum()"
+  },
+  {
+   "id": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax#4",
+   "answer": "11281928.42",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Type of Tax').any(), axis=1)].index[0]\ntotal_idx = df[df.apply(lambda r: r.astype(str).str.strip().str.lower().eq('total:').any(), axis=1)].index[0]\n\ndata = df.iloc[header_idx + 1:total_idx].copy()\ntotals = pd.to_numeric(data.iloc[:, 9], errors='coerce').fillna(0)\ntax_types = data.iloc[:, 1]\nfiltered = data[(totals > 100000) & tax_types.notna()]\nresult = pd.to_numeric(filtered.iloc[:, 9]).sum()"
+  },
+  {
+   "id": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax#5",
+   "answer": "[\"Ad Valorem\", \"Petroleum / Fuel Tax Diversions\", \"Privilege License\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Type of Tax').any(), axis=1)].index[0]\ntotal_idx = df[df.apply(lambda r: r.astype(str).str.strip().str.lower().eq('total:').any(), axis=1)].index[0]\n\ndata = df.iloc[header_idx + 1:total_idx].copy()\ndata = data[data.iloc[:, 1].notna() & (data.iloc[:, 1].astype(str).str.strip() != '')]\ndata['Total_Amt'] = pd.to_numeric(data.iloc[:, 9], errors='coerce').fillna(0)\ntop3 = data.sort_values(by='Total_Amt', ascending=False).head(3)\nresult = top3.iloc[:, 1].str.strip().tolist()"
+  }
+ ]
+}

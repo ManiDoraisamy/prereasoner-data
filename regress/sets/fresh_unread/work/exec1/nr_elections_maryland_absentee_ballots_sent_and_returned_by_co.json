@@ -1,0 +1,94 @@
+{
+ "id": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co",
+ "file": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx",
+ "questions": [
+  {
+   "question": "how many counties had over 10,000 total mail-in ballots sent out overall?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\nall_df = df[(df[0] == 'ALL') & (df[1] != 'Total') & (df[1].notna())]\nresult = int((pd.to_numeric(all_df[8]) > 10000).sum())",
+   "qid": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#1",
+   "pass1": true,
+   "result": 12,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total dem mail-in ballots accepted overall in counties that sent more than 5,000 republican ballots",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "217639",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\nall_df = df[(df[0] == 'ALL') & (df[1] != 'Total') & (df[1].notna())]\nrep_sent = pd.to_numeric(all_df[6])\ndem_acc = pd.to_numeric(all_df[16])\nresult = int(dem_acc[rep_sent > 5000].sum())",
+   "qid": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#2",
+   "pass1": true,
+   "result": 217639,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all 24 Maryland counties, what was the average number of military overseas ballots received for the 2026 general election, rounded to two decimal places?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "23.21",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\nmil_df = df[(df[0] == 'Military Overseas') & (df[1] != 'Total') & (df[1].notna())]\ntot_rec = pd.to_numeric(mil_df[12])\nresult = round(float(tot_rec.mean()), 2)",
+   "qid": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#3",
+   "pass1": true,
+   "result": 23.21,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total number of domestic civilian ballots received from third-party and unaffiliated voters across counties that sent more than 20,000 total domestic civilian ballots?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "67153",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\ndom_df = df[(df[0] == 'Domestic Civilian') & (df[1] != 'Total') & (df[1].notna())]\ntot_sent = pd.to_numeric(dom_df[8])\noth_rec = pd.to_numeric(dom_df[11])\nresult = int(oth_rec[tot_sent > 20000].sum())",
+   "qid": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#4",
+   "pass1": true,
+   "result": 67153,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three Maryland counties had the highest total number of mail-in ballots sent out for the 2026 general election?",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"MONTGOMERY\", \"BALTIMORE COUNTY\", \"PRINCE GEORGE'S\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\nall_df = df[(df[0] == 'ALL') & (df[1] != 'Total') & (df[1].notna())].copy()\nall_df['total_sent'] = pd.to_numeric(all_df[8])\ntop3 = all_df.sort_values(by='total_sent', ascending=False).head(3)\nresult = top3[1].tolist()",
+   "qid": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#5",
+   "pass1": true,
+   "result": [
+    "MONTGOMERY",
+    "BALTIMORE COUNTY",
+    "PRINCE GEORGE'S"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "between baltimore city and baltimore county which had more civilian overseas ballots sent to democratic voters?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "BALTIMORE CITY",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx', sheet_name='Sheet1', header=None)\nciv_df = df[(df[0] == 'Civilian Overseas') & (df[1].isin(['BALTIMORE CITY', 'BALTIMORE COUNTY']))]\ncity_sent = pd.to_numeric(civ_df[civ_df[1] == 'BALTIMORE CITY'][5]).iloc[0]\ncounty_sent = pd.to_numeric(civ_df[civ_df[1] == 'BALTIMORE COUNTY'][5]).iloc[0]\nresult = 'BALTIMORE CITY' if city_sent > county_sent else 'BALTIMORE COUNTY'",
+   "qid": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co#6",
+   "pass1": true,
+   "result": "BALTIMORE CITY",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_txdot_gov_roadway_data_tables_2005_2025",
+ "answers": [
+  {
+   "id": "nr_txdot_gov_roadway_data_tables_2005_2025#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\nheader_row = df.iloc[1]\ndistrict_col = header_row[header_row.str.contains('District', na=False, case=False)].index[0]\ncode_col = header_row[header_row.str.contains('County Code', na=False, case=False)].index[0]\n\ndata = df.iloc[2:].copy()\ndata = data[pd.to_numeric(data[code_col], errors='coerce').notna()]\nresult = int((data[district_col].astype(str).str.strip() == 'Pharr').sum())"
+  },
+  {
+   "id": "nr_txdot_gov_roadway_data_tables_2005_2025#2",
+   "answer": "327817.597",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\nheader_row = df.iloc[1]\ncol_2025_cl = header_row[header_row.str.contains('2025 Centerline Miles', na=False, case=False)].index[0]\nstatewide_row = df[df[0].astype(str).str.contains('STATEWIDE TOTAL', na=False)].index[0]\nresult = float(df.iloc[statewide_row, col_2025_cl])"
+  },
+  {
+   "id": "nr_txdot_gov_roadway_data_tables_2005_2025#3",
+   "answer": "1290.62",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\nheader_row = df.iloc[1]\ncol_2025_cl = header_row[header_row.str.contains('2025 Centerline Miles', na=False, case=False)].index[0]\ncode_col = header_row[header_row.str.contains('County Code', na=False, case=False)].index[0]\n\ndata = df.iloc[2:].copy()\ndata = data[pd.to_numeric(data[code_col], errors='coerce').notna()]\nresult = round(float(data[col_2025_cl].astype(float).mean()), 2)"
+  },
+  {
+   "id": "nr_txdot_gov_roadway_data_tables_2005_2025#4",
+   "answer": "711798.492",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\nheader_row = df.iloc[1]\ncol_2025_lane = header_row[header_row.str.contains('2025 Lane Miles', na=False, case=False)].index[0]\nstatewide_row = df[df[0].astype(str).str.contains('STATEWIDE TOTAL', na=False)].index[0]\nresult = float(df.iloc[statewide_row, col_2025_lane])"
+  },
+  {
+   "id": "nr_txdot_gov_roadway_data_tables_2005_2025#5",
+   "answer": "[\"Amarillo\", \"Lubbock\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\nheader_row = df.iloc[1]\ndistrict_col = header_row[header_row.str.contains('District', na=False, case=False)].index[0]\ncode_col = header_row[header_row.str.contains('County Code', na=False, case=False)].index[0]\n\ndata = df.iloc[2:].copy()\ndata = data[pd.to_numeric(data[code_col], errors='coerce').notna()]\ncounts = data[district_col].astype(str).str.strip().value_counts()\nresult = counts.nlargest(2).index.tolist()"
+  },
+  {
+   "id": "nr_txdot_gov_roadway_data_tables_2005_2025#6",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_txdot_gov_roadway_data_tables_2005_2025.xlsx', sheet_name='A1 Summary by CO', header=None)\nheader_row = df.iloc[1]\nstatewide_row = df[df[0].astype(str).str.contains('STATEWIDE TOTAL', na=False)].iloc[0]\n\nyears = [str(y) for y in range(2018, 2023)]\ndvmts = {}\nfor y in years:\n    col = header_row[header_row.str.contains(f'{y} Total DVMT', na=False, case=False)].index[0]\n    dvmts[y] = float(statewide_row[col])\n\nresult = min(dvmts, key=dvmts.get)"
+  }
+ ]
+}

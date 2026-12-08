@@ -1,0 +1,35 @@
+{
+ "id": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall",
+ "answers": [
+  {
+   "id": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#1",
+   "answer": "77",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\ndf_counties = df[df['County Name'].astype(str).str.contains('County', na=False)]\nlf = pd.to_numeric(df_counties['Labor Force'], errors='coerce')\nresult = int(lf.isna().sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#2",
+   "answer": "1040709",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\ndf_counties = df[df['County Name'].astype(str).str.contains('County', na=False)]\nunemp = pd.to_numeric(df_counties['Unemployed'], errors='coerce')\nresult = int(unemp.sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#3",
+   "answer": "4.09",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\ndf_counties = df[df['County Name'].astype(str).str.contains('County', na=False)]\nrate = pd.to_numeric(df_counties['Unemployment Rate (%)'], errors='coerce')\nresult = round(float(rate.mean()), 2)"
+  },
+  {
+   "id": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#4",
+   "answer": "25024593",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\ndf_counties = df[df['County Name'].astype(str).str.contains('County', na=False)]\nemp = pd.to_numeric(df_counties['Employed'], errors='coerce')\nresult = int(emp.sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#5",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\ndf_counties = df[df['County Name'].astype(str).str.contains('County', na=False)]\nrate = pd.to_numeric(df_counties['Unemployment Rate (%)'], errors='coerce')\nresult = 'yes' if (rate >= 8.0).any() else 'no'"
+  },
+  {
+   "id": "nr_oklahoma_gov_labor_force_data_by_county_not_seasonall#6",
+   "answer": "Cleveland County, OK",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_labor_force_data_by_county_not_seasonall.xlsx', sheet_name='ok_laucntycur14')\ndf_filtered = df[\n    df['County Name'].astype(str).str.contains('Canadian County|Cleveland County', na=False) &\n    df['Period'].astype(str).str.contains('Jul-25', na=False)\n].copy()\ndf_filtered['Unemployed'] = pd.to_numeric(df_filtered['Unemployed'], errors='coerce')\nresult = df_filtered.sort_values(by='Unemployed', ascending=False).iloc[0]['County Name']"
+  }
+ ]
+}

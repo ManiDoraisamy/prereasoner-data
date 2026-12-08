@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_colorado_gov_unemployment_estimates_in_colorado.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 56486,
+   "cols": 18,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 16697
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_publish_data_ca_go_demographics_in_the_california_legislatu",
+ "answers": [
+  {
+   "id": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#1",
+   "answer": "818",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nresult = int((df['Party'] == 'R').sum())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#2",
+   "answer": "298",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nresult = int(df[df['Term'] == '1919-20']['District'].sum())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#3",
+   "answer": "1872",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nresult = float(pd.to_numeric(df[df['Term'] == '1927-28']['BirthYear'], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#4",
+   "answer": "367",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nresult = int(df[df['Term'] == '1923-24']['District'].sum())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#5",
+   "answer": "Assembly",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nresult = df['Branch'].value_counts().idxmax()"
+  },
+  {
+   "id": "nr_publish_data_ca_go_demographics_in_the_california_legislatu#6",
+   "answer": "[\"CA\", \"TX\", \"NY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_demographics_in_the_california_legislatu.xlsx', sheet_name='Data')\nresult = df['BirthState'].dropna().value_counts().head(3).index.tolist()"
+  }
+ ]
+}

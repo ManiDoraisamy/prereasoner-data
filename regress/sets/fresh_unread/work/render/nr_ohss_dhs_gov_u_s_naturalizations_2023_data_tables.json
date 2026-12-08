@@ -1,0 +1,60 @@
+{
+ "file": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx",
+ "sheets": [
+  {
+   "name": "TOC",
+   "rows": 11,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 20",
+   "rows": 131,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 21",
+   "rows": 223,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 22",
+   "rows": 65,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 23",
+   "rows": 65,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 24",
+   "rows": 51,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "NATZSuppTable1",
+   "rows": 189,
+   "cols": 58,
+   "shown_whole": true
+  },
+  {
+   "name": "NATZSuppTable2",
+   "rows": 188,
+   "cols": 54,
+   "shown_whole": true
+  },
+  {
+   "name": "NATZSuppTable3",
+   "rows": 358,
+   "cols": 9,
+   "shown_whole": null
+  }
+ ],
+ "chars": 204723
+}

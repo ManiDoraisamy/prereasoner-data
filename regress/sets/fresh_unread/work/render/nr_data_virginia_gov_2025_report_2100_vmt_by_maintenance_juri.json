@@ -1,0 +1,18 @@
+{
+ "file": "nr_data_virginia_gov_2025_report_2100_vmt_by_maintenance_juri.xlsx",
+ "sheets": [
+  {
+   "name": "Report_2100",
+   "rows": 135,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "Report_2100_Wide",
+   "rows": 135,
+   "cols": 61,
+   "shown_whole": true
+  }
+ ],
+ "chars": 91035
+}

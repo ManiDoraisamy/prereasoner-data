@@ -1,0 +1,42 @@
+{
+ "file": "nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx",
+ "sheets": [
+  {
+   "name": "Jan 15",
+   "rows": 35,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "February 15",
+   "rows": 35,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Mar 15",
+   "rows": 35,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "April 15",
+   "rows": 35,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "May 15",
+   "rows": 35,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "June 15",
+   "rows": 35,
+   "cols": 7,
+   "shown_whole": true
+  }
+ ],
+ "chars": 20818
+}

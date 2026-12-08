@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_illinois_gov_mortality_data_2008_to_2020.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 220935,
+   "cols": 9,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 9885
+}

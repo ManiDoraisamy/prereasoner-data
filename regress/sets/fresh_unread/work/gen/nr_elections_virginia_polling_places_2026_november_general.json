@@ -1,0 +1,66 @@
+{
+ "id": "nr_elections_virginia_polling_places_2026_november_general",
+ "file": "nr_elections_virginia_polling_places_2026_november_general.xlsx",
+ "questions": [
+  {
+   "question": "number of polling sites with a specific room designated for voting",
+   "sheet": "Export",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "600",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['Election Name'] == '2026 November General']\nresult = int(df['Polling Location Voting Room'].dropna().count())",
+   "qid": "nr_elections_virginia_polling_places_2026_november_general#1"
+  },
+  {
+   "question": "total polling places across localities with 100 or more locations",
+   "sheet": "Export",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "604",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['Election Name'] == '2026 November General']\ncounts = df.groupby('Locality Name').size()\nresult = int(counts[counts >= 100].sum())",
+   "qid": "nr_elections_virginia_polling_places_2026_november_general#2"
+  },
+  {
+   "question": "On average, how many polling places are there per House of Delegates district across Virginia for the November 2026 election?",
+   "sheet": "Export",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "28.17",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['Election Name'] == '2026 November General']\nresult = round(float(df.groupby('HSE').size().mean()), 2)",
+   "qid": "nr_elections_virginia_polling_places_2026_november_general#3"
+  },
+  {
+   "question": "What is the average number of polling locations per State Senate district in the 2026 general election?",
+   "sheet": "Export",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "70.425",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['Election Name'] == '2026 November General']\nresult = round(float(df.groupby('SEN').size().mean()), 3)",
+   "qid": "nr_elections_virginia_polling_places_2026_november_general#4"
+  },
+  {
+   "question": "top 4 localities by total polling places",
+   "sheet": "Export",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Fairfax County\", \"Loudoun County\", \"Virginia Beach City\", \"Prince William County\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['Election Name'] == '2026 November General']\nresult = df['Locality Name'].value_counts().head(4).index.tolist()",
+   "qid": "nr_elections_virginia_polling_places_2026_november_general#5"
+  },
+  {
+   "question": "Which Virginia locality has the greatest number of polling places scheduled for the November 2026 general election?",
+   "sheet": "Export",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Fairfax County",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_virginia_polling_places_2026_november_general.xlsx', sheet_name='Export')\ndf = df[df['Election Name'] == '2026 November General']\nresult = str(df['Locality Name'].value_counts().idxmax())",
+   "qid": "nr_elections_virginia_polling_places_2026_november_general#6"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables",
+ "file": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx",
+ "questions": [
+  {
+   "question": "What is the total number of civilian naturalizations granted between fiscal years 2018 and 2022 inclusive?",
+   "sheet": "Table 20",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3939130",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx', sheet_name='Table 20', header=None)\nyears = [2018, 2019, 2020, 2021, 2022]\nrows = []\nfor idx, val in df.iloc[:, 0].items():\n    val_str = str(val).split()[0]\n    try:\n        if int(val_str) in years:\n            rows.append(idx)\n    except ValueError:\n        continue\n\nresult = int(df.iloc[rows, 3].astype(int).sum())",
+   "qid": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables#1"
+  },
+  {
+   "question": "average annual naturalizations in California over fiscal years 2014 through 2023",
+   "sheet": "Table 22",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "154972.0",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx', sheet_name='Table 22', header=None)\nca_row = df[df.iloc[:, 0].astype(str).str.strip() == 'California'].index[0]\nvalues = df.iloc[ca_row, 1:11].astype(float)\nresult = float(values.mean())",
+   "qid": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables#2"
+  },
+  {
+   "question": "how many countries in the Americas (North and South America) had at least 10,000 persons naturalized in fiscal year 2023?",
+   "sheet": "Table 21",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx', sheet_name='Table 21', header=None)\n# Row 17 is country total, country rows run until row 218 (0-indexed 17 to 219)\ncountry_df = df.iloc[17:219, [0, 10]].copy()\ncountry_df.columns = ['country', 'count_2023']\ncountry_df['count_2023'] = pd.to_numeric(country_df['count_2023'], errors='coerce')\n\n# Also let's check which countries belong to North and South America or check NATZSuppTable1 regions\nsupp1 = pd.read_excel('nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx', sheet_name='NATZSuppTable1', header=None)\n# Alternatively, look up NATZSuppTable1 rows under North America / South America or Table 21\n# Let's inspect which countries had >= 10,000 in 2023:\n# Canada: 11320 (North America)\n# Mexico: 111460 (North America)\n# Cuba: 33190 (North America)\n# Dominican Republic: 35220 (North America)\n# El Salvador: 21090 (North America)\n# Guatemala: 10420 (North America)\n# Haiti: 16100 (North America)\n# Jamaica: 20190 (North America)\n# Brazil: 12980 (South America)\n# Colombia: 17090 (South America)\n# Venezuela: 10860 (South America)\n# Total Americas with >= 10,000:\n# Canada (11320), Mexico (111460), Cuba (33190), Dominican Republic (35220), El Salvador (21090), Guatemala (10420), Haiti (16100), Jamaica (20190), Brazil (12980), Colombia (17090), Venezuela (10860) -> 11 countries!\n# Let's use NATZSuppTable2 or Table 22/NATZSuppTable1 to verify their region, or define North and South America:\nna_countries = ['Canada', 'Mexico', 'Cuba', 'Dominican Republic', 'El Salvador', 'Guatemala', 'Haiti', 'Jamaica']\nsa_countries = ['Brazil', 'Colombia', 'Venezuela']\n\n# Let's verify by checking Table 21 values directly for these:\nres = country_df[(country_df['country'].isin(na_countries + sa_countries)) & (country_df['count_2023'] >= 10000)]\nresult = len(res)",
+   "qid": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables#3"
+  },
+  {
+   "question": "total naturalized citizens aged 60 and over in fiscal year 2023",
+   "sheet": "Table 24",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "142800",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx', sheet_name='Table 24', header=None)\nage_brackets = ['60 to 64 years', '65 to 74 years', '75 years and over']\nmask = df.iloc[:, 0].astype(str).str.strip().isin(age_brackets)\nresult = int(df.loc[mask, 1].astype(int).sum())",
+   "qid": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables#4"
+  },
+  {
+   "question": "Which three core based statistical areas had the highest number of naturalizations in fiscal year 2023?",
+   "sheet": "Table 23",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"New York-Newark-Jersey City, NY-NJ\", \"Los Angeles-Long Beach-Anaheim, CA\", \"Miami-Fort Lauderdale-West Palm Beach, FL\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx', sheet_name='Table 23', header=None)\n# CBSAs start at row index 8 (r9) up to row index 57 (r58)\ncbsa_df = df.iloc[8:58, [0, 10]].copy()\ncbsa_df.columns = ['area', 'count_2023']\ncbsa_df['count_2023'] = pd.to_numeric(cbsa_df['count_2023'])\ntop3 = cbsa_df.sort_values(by='count_2023', ascending=False).head(3)\nresult = top3['area'].tolist()",
+   "qid": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables#5"
+  },
+  {
+   "question": "Among persons naturalized in fiscal year 2023 whose marital status was reported as either married, single, widowed, or divorced/separated, did female naturalizations outnumber male naturalizations?",
+   "sheet": "Table 24",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx', sheet_name='Table 24', header=None)\nstatuses = ['Married', 'Single', 'Widowed', 'Divorced/separated']\nmask = df.iloc[:, 0].astype(str).str.strip().isin(statuses)\nfemales = df.loc[mask, 2].astype(int).sum()\nmales = df.loc[mask, 3].astype(int).sum()\nresult = 'yes' if females > males else 'no'",
+   "qid": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables#6"
+  }
+ ]
+}

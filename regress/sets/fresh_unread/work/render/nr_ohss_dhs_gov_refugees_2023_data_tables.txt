@@ -1,0 +1,207 @@
+FILE nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx (Excel workbook) with 4 sheet(s): ["TOC", "Table 13", "Table 14", "Table 15"]
+
+### Sheet "TOC": 6 rows x 2 columns (Excel rows 1..6, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Table of Contents
+r2: (blank)
+r3: A=Click link for corresponding tab:
+r4: A=Table 13 | B=Refugee Arrivals: Fiscal Years 1980 to 2023
+r5: A=Table 14 | B=Refugee Arrivals by Region and Country of Nationality: Fiscal Years 2014 to 2023
+r6: A=Table 15 | B=Refugee Arrivals by Relationship to Principal Applicant and Sex, Age, and Marital Status: ...
+
+### Sheet "Table 13": 52 rows x 2 columns (Excel rows 1..52, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 13.
+r4: A=REFUGEE ARRIVALS: FISCAL YEARS 1980 TO 2023
+r5: (blank)
+r6: A=Year | B=Number
+r7: A=1980 | B=207120
+r8: A=1981 | B=159250
+r9: A=1982 | B=98100
+r10: A=1983 | B=61220
+r11: A=1984 | B=70390
+r12: A=1985 | B=67700
+r13: A=1986 | B=62150
+r14: A=1987 | B=64530
+r15: A=1988 | B=76480
+r16: A=1989 | B=107070
+r17: A=1990 | B=122070
+r18: A=1991 | B=113390
+r19: A=1992 | B=115550
+r20: A=1993 | B=114180
+r21: A=1994 | B=111680
+r22: A=1995 | B=98970
+r23: A=1996 | B=75420
+r24: A=1997 | B=69650
+r25: A=1998 | B=76710
+r26: A=1999 | B=85290
+r27: A=2000 | B=72170
+r28: A=2001 | B=68920
+r29: A=2002 | B=26790
+r30: A=2003 | B=28290
+r31: A=2004 | B=52840
+r32: A=2005 | B=53740
+r33: A=2006 | B=41090
+r34: A=2007 | B=48220
+r35: A=2008 | B=60110
+r36: A=2009 | B=74600
+r37: A=2010 | B=73290
+r38: A=2011 | B=56380
+r39: A=2012 | B=58180
+r40: A=2013 | B=69910
+r41: A=2014 | B=69980
+r42: A=2015 | B=69920
+r43: A=2016 | B=84990
+r44: A=2017 | B=53690
+r45: A=2018 | B=22410
+r46: A=2019 | B=29920
+r47: A=2020 | B=11840
+r48: A=2021 | B=11450
+r49: A=2022 | B=25520
+r50: A=2023 | B=60050
+r51: A=Notes: To protect privacy, table cells are rounded to the nearest ten. Data series began f...
+r52: A=Source: Office of Homeland Security Statistics.
+
+### Sheet "Table 14": 90 rows x 11 columns (Excel rows 1..90, columns A..K)
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 14.
+r4: A=REFUGEE ARRIVALS BY REGION AND COUNTRY OF NATIONALITY: FISCAL YEARS 2014 TO 2023
+r5: (blank)
+r6: A=Region and country of nationality | B=2014 | C=2015 | D=2016 | E=2017 | F=2018 | G=2019 | H=2020 | I=2021 | J=2022 | K=2023
+r7: A=REGION
+r8: A=Total | B=69980 | C=69920 | D=84990 | E=53690 | F=22410 | G=29920 | H=11840 | I=11450 | J=25520 | K=60050
+r9: A=Africa | B=17510 | C=22500 | D=31640 | E=20250 | F=10460 | G=16370 | H=4170 | I=6260 | J=11410 | K=24530
+r10: A=Asia | B=47170 | C=43090 | D=48270 | E=26650 | F=7520 | G=7850 | H=4240 | I=3830 | J=9470 | K=26890
+r11: A=Europe | B=830 | C=2180 | D=3680 | E=5020 | F=3460 | G=4850 | H=2480 | I=920 | J=2140 | K=2260
+r12: A=North America | B=4070 | C=1530 | D=810 | E=1460 | F=830 | G=510 | H=710 | I=350 | J=2060 | K=3720
+r13: A=Oceania | B=0 | C=0 | D=0 | E=0 | F=10 | G=0 | H=0 | I=0 | J=0 | K=0
+r14: A=South America | B=250 | C=520 | D=530 | E=230 | F=130 | G=300 | H=240 | I=50 | J=420 | K=2600
+r15: A=Unknown | B=160 | C=100 | D=60 | E=90 | F=0 | G=30 | H=0 | I=30 | J=20 | K=60
+r16: A=COUNTRY
+r17: A=Total | B=69980 | C=69920 | D=84990 | E=53690 | F=22410 | G=29920 | H=11840 | I=11450 | J=25520 | K=60050
+r18: A=Afghanistan | B=760 | C=910 | D=2740 | E=1320 | F=800 | G=1200 | H=600 | I=870 | J=1620 | K=6590
+r19: A=Armenia | B=10 | C=50 | D=60 | E=60 | F=60 | G=30 | H=60 | I=30 | J=200 | K=190
+r20: A=Azerbaijan | B=20 | C=20 | D=30 | E=20 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r21: A=Belarus | B=40 | C=100 | D=190 | E=80 | F=180 | G=100 | H=0 | I=0 | J=0 | K=130
+r22: A=Bhutan | B=8320 | C=5560 | D=5460 | E=3340 | F=2020 | G=30 | H=10 | I=0 | J=10 | K=20
+r23: A=Burma | B=14580 | C=18320 | D=12290 | E=5050 | F=3530 | G=4930 | H=2110 | I=770 | J=2140 | K=6130
+r24: A=Burundi | B=80 | C=1220 | D=730 | E=300 | F=220 | G=260 | H=50 | I=130 | J=220 | K=360
+r25: A=Cambodia | B=50 | C=0 | D=20 | E=10 | F=0 | G=0 | H=0 | I=0 | J=30 | K=10
+r26: A=Cameroon | B=10 | C=20 | D=10 | E=20 | F=10 | G=30 | H=10 | I=0 | J=0 | K=30
+r27: A=Central African Republic | B=30 | C=260 | D=400 | E=270 | F=140 | G=240 | H=90 | I=20 | J=180 | K=630
+r28: A=Chad | B=20 | C=20 | D=10 | E=10 | F=0 | G=10 | H=0 | I=0 | J=0 | K=10
+r29: A=China, People's Republic | B=60 | C=30 | D=60 | E=30 | F=10 | G=0 | H=0 | I=0 | J=10 | K=20
+r30: A=Colombia | B=240 | C=500 | D=520 | E=230 | F=130 | G=300 | H=220 | I=50 | J=250 | K=1160
+r31: A=Congo, Democratic Republic | B=4500 | C=7820 | D=16280 | E=9330 | F=7840 | G=12880 | H=2860 | I=4880 | J=7740 | K=18080
+r32: A=Congo, Republic | B=30 | C=50 | D=20 | E=10 | F=10 | G=0 | H=0 | I=0 | J=10 | K=0
+r33: A=Cote d'Ivoire | B=40 | C=30 | D=80 | E=50 | F=20 | G=70 | H=30 | I=30 | J=0 | K=20
+r34: A=Cuba | B=4060 | C=1530 | D=350 | E=180 | F=0 | G=0 | H=10 | I=0 | J=0 | K=40
+r35: A=Ecuador | B=10 | C=20 | D=10 | E=0 | F=0 | G=0 | H=0 | I=0 | J=10 | K=60
+r36: A=Egypt | B=30 | C=10 | D=20 | E=10 | F=0 | G=10 | H=0 | I=0 | J=10 | K=10
+r37: A=El Salvador | B=0 | C=0 | D=360 | E=1120 | F=720 | G=310 | H=360 | I=200 | J=520 | K=1050
+r38: A=Eritrea | B=1450 | C=1580 | D=1920 | E=1910 | F=1260 | G=1750 | H=480 | I=190 | J=320 | K=970
+r39: A=Ethiopia | B=750 | C=650 | D=1150 | E=790 | F=390 | G=260 | H=120 | I=80 | J=270 | K=450
+r40: A=Georgia | B=10 | C=10 | D=20 | E=0 | F=0 | G=30 | H=0 | I=0 | J=0 | K=0
+r41: A=Guatemala | B=0 | C=0 | D=10 | E=50 | F=40 | G=120 | H=250 | I=60 | J=1080 | K=1760
+r42: A=Guinea | B=10 | C=0 | D=10 | E=10 | F=10 | G=10 | H=0 | I=0 | J=0 | K=30
+r43: A=Haiti | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=30
+r44: A=Honduras | B=0 | C=0 | D=80 | E=100 | F=60 | G=70 | H=90 | I=80 | J=450 | K=600
+r45: A=India | B=30 | C=20 | D=90 | E=50 | F=30 | G=0 | H=0 | I=0 | J=0 | K=0
+r46: A=Indonesia | B=20 | C=50 | D=40 | E=30 | F=20 | G=0 | H=0 | I=0 | J=10 | K=50
+r47: A=Iran | B=2830 | C=3100 | D=3740 | E=2580 | F=40 | G=200 | H=140 | I=180 | J=260 | K=740
+r48: A=Iraq | B=19650 | C=12610 | D=9840 | E=6860 | F=140 | G=460 | H=540 | I=500 | J=500 | K=1220
+r49: A=Jordan | B=40 | C=20 | D=10 | E=10 | F=0 | G=10 | H=0 | I=0 | J=10 | K=10
+r50: A=Kazakhstan | B=20 | C=60 | D=90 | E=40 | F=50 | G=10 | H=30 | I=20 | J=10 | K=80
+r51: A=Kenya | B=20 | C=10 | D=10 | E=10 | F=0 | G=20 | H=0 | I=0 | J=0 | K=10
+r52: A=Korea, North | B=10 | C=20 | D=10 | E=10 | F=10 | G=0 | H=0 | I=0 | J=0 | K=0
+r53: A=Kuwait | B=10 | C=10 | D=0 | E=10 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r54: A=Kyrgyzstan | B=10 | C=20 | D=40 | E=30 | F=10 | G=50 | H=0 | I=0 | J=0 | K=150
+r55: A=Latvia | B=0 | C=0 | D=0 | E=10 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r56: A=Lebanon | B=10 | C=10 | D=10 | E=0 | F=0 | G=0 | H=10 | I=0 | J=0 | K=0
+r57: A=Liberia | B=30 | C=10 | D=20 | E=10 | F=10 | G=30 | H=30 | I=20 | J=10 | K=10
+r58: A=Mali | B=0 | C=0 | D=10 | E=10 | F=0 | G=0 | H=0 | I=0 | J=0 | K=30
+r59: A=Moldova | B=140 | C=320 | D=460 | E=290 | F=200 | G=120 | H=350 | I=80 | J=510 | K=480
+r60: A=Nepal | B=150 | C=220 | D=310 | E=200 | F=190 | G=20 | H=0 | I=20 | J=10 | K=20
+r61: A=Nicaragua | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=10 | K=210
+r62: A=Pakistan | B=240 | C=160 | D=550 | E=350 | F=440 | G=270 | H=170 | I=130 | J=40 | K=490
+r63: A=Peru | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=20
+r64: A=Russia | B=150 | C=300 | D=490 | E=380 | F=440 | G=200 | H=190 | I=40 | J=40 | K=300
+r65: A=Rwanda | B=60 | C=190 | D=170 | E=120 | F=120 | G=100 | H=10 | I=50 | J=110 | K=110
+r66: A=Senegal | B=0 | C=0 | D=20 | E=20 | F=10 | G=10 | H=10 | I=0 | J=0 | K=90
+r67: A=Somalia | B=9010 | C=8850 | D=9030 | E=6120 | F=260 | G=230 | H=150 | I=200 | J=490 | K=1410
+r68: A=South Sudan | B=50 | C=80 | D=200 | E=180 | F=10 | G=50 | H=40 | I=100 | J=290 | K=590
+r69: A=Sri Lanka | B=60 | C=90 | D=90 | E=10 | F=60 | G=20 | H=40 | I=20 | J=20 | K=30
+r70: A=Sudan | B=1310 | C=1580 | D=1440 | E=960 | F=70 | G=380 | H=260 | I=510 | J=1670 | K=1630
+r71: A=Syria | B=130 | C=1690 | D=12580 | E=6570 | F=60 | G=560 | H=490 | I=1260 | J=4560 | K=10780
+r72: A=Tajikistan | B=0 | C=0 | D=20 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10
+r73: A=Thailand | B=10 | C=20 | D=30 | E=10 | F=10 | G=0 | H=10 | I=0 | J=0 | K=0
+r74: A=Togo | B=30 | C=0 | D=20 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0
+r75: A=Trinidad and Tobago | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=10
+r76: A=Turkey | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=10 | K=10
+r77: A=Turkmenistan | B=0 | C=0 | D=0 | E=0 | F=10 | G=20 | H=0 | I=0 | J=0 | K=10
+r78: A=Uganda | B=10 | C=70 | D=70 | E=60 | F=40 | G=30 | H=30 | I=30 | J=70 | K=50
+r79: A=Ukraine | B=490 | C=1450 | D=2530 | E=4250 | F=2640 | G=4430 | H=1940 | I=800 | J=1590 | K=1340
+r80: A=Uzbekistan | B=70 | C=40 | D=40 | E=40 | F=30 | G=10 | H=10 | I=0 | J=0 | K=80
+r81: A=Venezuela | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=20 | I=0 | J=160 | K=1370
+r82: A=Vietnam | B=70 | C=20 | D=60 | E=20 | F=10 | G=10 | H=10 | I=0 | J=10 | K=50
+r83: A=Yemen | B=0 | C=20 | D=20 | E=20 | F=0 | G=0 | H=0 | I=10 | J=20 | K=210
+r84: A=Zimbabwe | B=0 | C=10 | D=10 | E=0 | F=10 | G=0 | H=0 | I=0 | J=0 | K=0
+r85: A=All other countries1 | B=50 | C=60 | D=70 | E=70 | F=40 | G=30 | H=20 | I=30 | J=40 | K=70
+r86: A=Unknown2 | B=160 | C=100 | D=60 | E=90 | F=0 | G=30 | H=0 | I=30 | J=20 | K=60
+r87: A=1 Includes countries with fewer than 10 refugee arrivals per year.
+r88: A=2 Includes admissions from Palestinian Territory.
+r89: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r90: A=Source: Office of Homeland Security Statistics and U.S. Department of State.
+
+### Sheet "Table 15": 45 rows x 6 columns (Excel rows 1..45, columns A..F)
+merged cells: D6:F6, B6:B7, C6:C7, A6:A7
+(whole sheet shown; Excel row numbers)
+r1: A=Return to Table of Contents
+r2: (blank)
+r3: A=Table 15.
+r4: A=REFUGEE ARRIVALS BY RELATIONSHIP TO PRINCIPAL APPLICANT AND SEX, AGE, AND MARITAL STATUS: ...
+r5: (blank)
+r6: A=Characteristic | B=Total | C=Principal applicants | D=Dependents
+r7: D=Spouses1 | E=Children | F=Other
+r8: A=SEX
+r9: A=Total | B=60050 | C=21760 | D=7750 | E=30360 | F=180
+r10: A=Female | B=29800 | C=9370 | D=5690 | E=14660 | F=90
+r11: A=Male | B=30260 | C=12400 | D=2060 | E=15710 | F=90
+r12: A=AGE
+r13: A=Total | B=60050 | C=21760 | D=7750 | E=30360 | F=180
+r14: A=Under 1 year | B=750 | C=30 | D=0 | E=710 | F=10
+r15: A=1 to 4 years | B=6000 | C=100 | D=0 | E=5800 | F=90
+r16: A=5 to 9 years | B=8520 | C=100 | D=0 | E=8390 | F=30
+r17: A=10 to 14 years | B=7810 | C=170 | D=0 | E=7630 | F=10
+r18: A=15 to 19 years | B=6450 | C=460 | D=20 | E=5950 | F=20
+r19: A=20 to 24 years | B=5810 | C=3670 | D=380 | E=1750 | F=20
+r20: A=25 to 29 years | B=5260 | C=3920 | D=1210 | E=130 | F=0
+r21: A=30 to 34 years | B=4670 | C=3090 | D=1580 | E=0 | F=0
+r22: A=35 to 39 years | B=4360 | C=2830 | D=1530 | E=0 | F=0
+r23: A=40 to 44 years | B=3450 | C=2330 | D=1120 | E=0 | F=0
+r24: A=45 to 49 years | B=2370 | C=1670 | D=700 | E=0 | F=0
+r25: A=50 to 54 years | B=1650 | C=1170 | D=480 | E=0 | F=0
+r26: A=55 to 59 years | B=1080 | C=760 | D=320 | E=0 | F=0
+r27: A=60 to 64 years | B=820 | C=590 | D=230 | E=0 | F=0
+r28: A=65 to 74 years | B=820 | C=650 | D=170 | E=0 | F=0
+r29: A=75 years and over | B=250 | C=220 | D=30 | E=0 | F=0
+r30: A=BROAD AGE GROUPS
+r31: A=Total | B=60050 | C=21760 | D=7750 | E=30360 | F=180
+r32: A=Under 16 years | B=24600 | C=460 | D=0 | E=24000 | F=150
+r33: A=16 to 20 years | B=6050 | C=620 | D=50 | E=5360 | F=20
+r34: A=21 years and over | B=29410 | C=20690 | D=7700 | E=1010 | F=20
+r35: A=MARITAL STATUS
+r36: A=Total | B=60050 | C=21760 | D=7750 | E=30360 | F=180
+r37: A=Married2 | B=17690 | C=9960 | D=7720 | E=10 | F=0
+r38: A=Single | B=40310 | C=9760 | D=20 | E=30350 | F=180
+r39: A=Widowed | B=1260 | C=1260 | D=0 | E=0 | F=0
+r40: A=Divorced/separated | B=780 | C=780 | D=0 | E=0 | F=0
+r41: A=Unknown | B=0 | C=0 | D=0 | E=0 | F=0
+r42: A=1 Includes persons in a civil union.
+r43: A=2 Includes persons in common law marriage.
+r44: A=Notes: To protect privacy, table cells are rounded to the nearest ten. The totals may not ...
+r45: A=Source: Office of Homeland Security Statistics and U.S. Department of State.

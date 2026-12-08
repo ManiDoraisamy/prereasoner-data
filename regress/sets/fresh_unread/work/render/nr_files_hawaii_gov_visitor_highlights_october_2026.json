@@ -1,0 +1,72 @@
+{
+ "file": "nr_files_hawaii_gov_visitor_highlights_october_2026.xlsx",
+ "sheets": [
+  {
+   "name": "HL",
+   "rows": 316,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "US Total",
+   "rows": 103,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "US West",
+   "rows": 103,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "US East",
+   "rows": 103,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Japan",
+   "rows": 103,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Canada",
+   "rows": 103,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Glance",
+   "rows": 201,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Island",
+   "rows": 217,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Seats",
+   "rows": 164,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "Flights",
+   "rows": 164,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "Cruise",
+   "rows": 56,
+   "cols": 7,
+   "shown_whole": null
+  }
+ ],
+ "chars": 150807
+}

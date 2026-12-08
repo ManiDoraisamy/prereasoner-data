@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper",
+ "file": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx",
+ "questions": [
+  {
+   "question": "number of revenue line items",
+   "sheet": "FY19 Adopted",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1386",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx', sheet_name='FY19 Adopted')\nresult = int((df['Revenue or Expenditure'] == 'Revenues').sum())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper#1"
+  },
+  {
+   "question": "average fy19 budget across all line items rounded to nearest dollar",
+   "sheet": "FY19 Adopted",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "403907",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx', sheet_name='FY19 Adopted')\nresult = round(df['FY19_Budget'].mean())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper#2"
+  },
+  {
+   "question": "What is the total FY19 budget allocated across all line items in the Long Term Disability fund?",
+   "sheet": "FY19 Adopted",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1695233",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx', sheet_name='FY19 Adopted')\nresult = int(df[df['Fund Name'] == 'Long Term Disability']['FY19_Budget'].sum())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper#3"
+  },
+  {
+   "question": "What was the total adopted budget for fiscal year 2018 across all line items in the Long Term Disability fund?",
+   "sheet": "FY19 Adopted",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1664771",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx', sheet_name='FY19 Adopted')\nresult = int(df[df['Fund Name'] == 'Long Term Disability']['FY18_Adpt'].sum())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper#4"
+  },
+  {
+   "question": "Which municipal department accounts for the highest number of line items in the budget?",
+   "sheet": "FY19 Adopted",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Houston Public Works",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx', sheet_name='FY19 Adopted')\nresult = str(df['Department Name'].value_counts().idxmax())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper#5"
+  },
+  {
+   "question": "top 3 departments by number of line items",
+   "sheet": "FY19 Adopted",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Houston Public Works\", \"Police Department\", \"Parks and Recreation\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx', sheet_name='FY19 Adopted')\nresult = df['Department Name'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper#6"
+  }
+ ]
+}

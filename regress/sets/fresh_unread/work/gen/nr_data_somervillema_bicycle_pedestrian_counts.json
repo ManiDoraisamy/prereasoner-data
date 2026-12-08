@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_somervillema_bicycle_pedestrian_counts",
+ "file": "nr_data_somervillema_bicycle_pedestrian_counts.csv",
+ "questions": [
+  {
+   "question": "number of count records that equal 0 across the dataset",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "190",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nresult = int((df['Count'] == 0).sum())",
+   "qid": "nr_data_somervillema_bicycle_pedestrian_counts#1"
+  },
+  {
+   "question": "total pedestrian count at community path & grove st in 2025",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1106",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nsub = df[(df['Year'] == 2025) & (df['Location Name'] == 'Community Path & Grove St') & (df['Mode'] == 'Ped')]\nresult = int(sub['Count'].sum())",
+   "qid": "nr_data_somervillema_bicycle_pedestrian_counts#2"
+  },
+  {
+   "question": "earliest year in the dataset",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2010",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nresult = str(df['Year'].min())",
+   "qid": "nr_data_somervillema_bicycle_pedestrian_counts#3"
+  },
+  {
+   "question": "What was the average volume recorded per session across all modes and times of day at Willow Ave & Elm St in 2025?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "178",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nsub = df[(df['Year'] == 2025) & (df['Location Name'] == 'Willow Ave & Elm St')]\nresult = round(float(sub['Count'].mean()), 2)",
+   "qid": "nr_data_somervillema_bicycle_pedestrian_counts#4"
+  },
+  {
+   "question": "In 2025, what was the combined total of all bicycle and pedestrian counts recorded at Webster Ave & Prospect St?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "902",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nsub = df[(df['Year'] == 2025) & (df['Location Name'] == 'Webster Ave & Prospect St')]\nresult = int(sub['Count'].sum())",
+   "qid": "nr_data_somervillema_bicycle_pedestrian_counts#5"
+  },
+  {
+   "question": "Between pedestrians and bicyclists, which group had the higher total count at Community Path & Cedar St in 2025?",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Ped",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nsub = df[(df['Year'] == 2025) & (df['Location Name'] == 'Community Path & Cedar St')]\nmode_totals = sub.groupby('Mode')['Count'].sum()\nresult = str(mode_totals.idxmax())",
+   "qid": "nr_data_somervillema_bicycle_pedestrian_counts#6"
+  }
+ ]
+}

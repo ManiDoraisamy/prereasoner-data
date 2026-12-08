@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_somervillema_bicycle_pedestrian_counts",
+ "answers": [
+  {
+   "id": "nr_data_somervillema_bicycle_pedestrian_counts#1",
+   "answer": "190",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nresult = int((df['Count'] == 0).sum())"
+  },
+  {
+   "id": "nr_data_somervillema_bicycle_pedestrian_counts#2",
+   "answer": "1106",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nfiltered = df[(df['Year'] == 2025) & (df['Location Name'].str.strip().str.lower() == 'community path & grove st') & (df['Mode'].str.strip().str.lower() == 'ped')]\nresult = int(filtered['Count'].sum())"
+  },
+  {
+   "id": "nr_data_somervillema_bicycle_pedestrian_counts#3",
+   "answer": "2010",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nresult = str(int(df['Year'].min()))"
+  },
+  {
+   "id": "nr_data_somervillema_bicycle_pedestrian_counts#4",
+   "answer": "178",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nfiltered = df[(df['Year'] == 2025) & (df['Location Name'].str.strip().str.lower() == 'willow ave & elm st')]\nresult = float(filtered['Count'].mean())"
+  },
+  {
+   "id": "nr_data_somervillema_bicycle_pedestrian_counts#5",
+   "answer": "902",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nfiltered = df[(df['Year'] == 2025) & (df['Location Name'].str.strip().str.lower() == 'webster ave & prospect st')]\nresult = int(filtered['Count'].sum())"
+  },
+  {
+   "id": "nr_data_somervillema_bicycle_pedestrian_counts#6",
+   "answer": "Ped",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_somervillema_bicycle_pedestrian_counts.csv')\nfiltered = df[(df['Year'] == 2025) & (df['Location Name'].str.strip().str.lower() == 'community path & cedar st')]\nmode_counts = filtered.groupby('Mode')['Count'].sum()\nresult = str(mode_counts.idxmax())"
+  }
+ ]
+}

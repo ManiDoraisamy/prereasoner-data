@@ -1,0 +1,126 @@
+{
+ "file": "nr_nd_gov_enrollment_history_public_school_distric.xlsx",
+ "sheets": [
+  {
+   "name": "2026-27",
+   "rows": 168,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "2025-26",
+   "rows": 169,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "2024-25",
+   "rows": 170,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "2023-24",
+   "rows": 171,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "2022-23",
+   "rows": 172,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "2021-22",
+   "rows": 174,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "2020-21",
+   "rows": 176,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "2019-20",
+   "rows": 177,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2018-19",
+   "rows": 180,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2017-18",
+   "rows": 179,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2016-17",
+   "rows": 179,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2015-16",
+   "rows": 179,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2014-15",
+   "rows": 180,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2013-14",
+   "rows": 180,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2012-13",
+   "rows": 182,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2011-12",
+   "rows": 182,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2010-11",
+   "rows": 184,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2009-10",
+   "rows": 186,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2008-09",
+   "rows": 195,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "2007-08",
+   "rows": 198,
+   "cols": 16,
+   "shown_whole": null
+  }
+ ],
+ "chars": 159923
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_nd_gov_enrollment_history_public_school_distric",
+ "answers": [
+  {
+   "id": "nr_nd_gov_enrollment_history_public_school_distric#1",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2026-27', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('DistrictName').any(), axis=1)].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\ndf = df[~df['DistrictName'].astype(str).str.strip().str.lower().isin(['total', 'statewide', 'nan'])]\ndf['Total'] = pd.to_numeric(df['Total'], errors='coerce')\nresult = int((df['Total'] >= 1000).sum())"
+  },
+  {
+   "id": "nr_nd_gov_enrollment_history_public_school_distric#2",
+   "answer": "[\"Bismarck 1\", \"West Fargo 6\", \"Fargo 1\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2023-24', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('DistrictName').any(), axis=1)].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\ndf = df[~df['DistrictName'].astype(str).str.strip().str.lower().isin(['total', 'statewide', 'nan'])]\ndf['Total'] = pd.to_numeric(df['Total'], errors='coerce')\ntop3 = df.sort_values(by='Total', ascending=False).head(3)\nresult = top3['DistrictName'].tolist()"
+  },
+  {
+   "id": "nr_nd_gov_enrollment_history_public_school_distric#3",
+   "answer": "4442",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2024-25', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('DistrictName').any(), axis=1)].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\ndf = df[~df['DistrictName'].astype(str).str.strip().str.lower().isin(['total', 'statewide', 'nan'])]\ndf['Total'] = pd.to_numeric(df['Total'], errors='coerce')\ndf['K'] = pd.to_numeric(df['K'], errors='coerce')\nresult = int(df[df['Total'] >= 5000]['K'].sum())"
+  },
+  {
+   "id": "nr_nd_gov_enrollment_history_public_school_distric#4",
+   "answer": "12675",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2024-25', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('DistrictName').any(), axis=1)].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\ndf = df[~df['DistrictName'].astype(str).str.strip().str.lower().isin(['total', 'statewide', 'nan'])]\ndf['Total'] = pd.to_numeric(df['Total'], errors='coerce')\nresult = float(df[df['Total'] >= 10000]['Total'].mean())"
+  },
+  {
+   "id": "nr_nd_gov_enrollment_history_public_school_distric#5",
+   "answer": "4202",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2021-22', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('DistrictName').any(), axis=1)].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\ndf = df[~df['DistrictName'].astype(str).str.strip().str.lower().isin(['total', 'statewide', 'nan'])]\ndf['Total'] = pd.to_numeric(df['Total'], errors='coerce')\ndf['Gr12'] = pd.to_numeric(df['Gr12'], errors='coerce')\nresult = int(df[df['Total'] >= 4000]['Gr12'].sum())"
+  },
+  {
+   "id": "nr_nd_gov_enrollment_history_public_school_distric#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2020-21', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('DistrictName').any(), axis=1)].index[0]\ndf.columns = [str(x).strip() for x in df.iloc[header_idx]]\ndf = df.iloc[header_idx + 1:].copy()\ndf['Total'] = pd.to_numeric(df['Total'], errors='coerce')\nbismarck = df[df['DistrictName'].astype(str).str.contains('Bismarck 1')]['Total'].values[0]\nfargo = df[df['DistrictName'].astype(str).str.contains('Fargo 1')]['Total'].values[0]\nresult = 'yes' if bismarck > fargo else 'no'"
+  }
+ ]
+}

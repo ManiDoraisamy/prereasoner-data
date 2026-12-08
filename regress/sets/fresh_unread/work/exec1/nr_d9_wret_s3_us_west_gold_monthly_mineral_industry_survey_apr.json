@@ -1,0 +1,94 @@
+{
+ "id": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr",
+ "file": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx",
+ "questions": [
+  {
+   "question": "average monthly gold mine output in alaska during 2025, in kilograms",
+   "sheet": "T1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2485",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T1', header=None)\nmonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']\nr_2026 = df[df[0].astype(str).str.contains('2026')].index[0]\nmask = df[0].isin(months) & (df.index < r_2026)\nalaska_vals = pd.to_numeric(df.loc[mask, 1])\nresult = int(alaska_vals.mean())",
+   "qid": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#1",
+   "pass1": true,
+   "result": 2485,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many months in 2025 had an average gold price over 3500 dollars",
+   "sheet": "T2",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T2', header=None)\nmonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']\nr_2026 = df[df[0].astype(str).str.contains('2026')].index[0]\nmask = df[0].isin(months) & (df.index < r_2026)\navg_prices = pd.to_numeric(df.loc[mask, 5])\nresult = int((avg_prices > 3500).sum())",
+   "qid": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#2",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 export destinations for us refined gold bullion by quantity in april 2026",
+   "sheet": "T4",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"United Kingdom\", \"Canada\", \"Switzerland\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T4', header=None)\napr_idx = df[df[0].astype(str).str.strip() == 'April'].index[0]\ntotal_idx = df[(df.index > apr_idx) & (df[0].astype(str).str.strip() == 'Total')].index[0]\nsub = df.loc[apr_idx + 1:total_idx - 1, [0, 5]].copy()\nsub[5] = pd.to_numeric(sub[5].astype(str).str.replace('<', '').str.strip())\ntop3 = sub.sort_values(by=5, ascending=False).head(3)\nresult = top3[0].str.strip().tolist()",
+   "qid": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#3",
+   "pass1": true,
+   "result": [
+    "United Kingdom",
+    "Canada",
+    "Switzerland"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total volume of refined bullion exported to countries that each received at least 500 kilograms in April 2026, in kilograms?",
+   "sheet": "T4",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2288",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T4', header=None)\napr_idx = df[df[0].astype(str).str.strip() == 'April'].index[0]\ntotal_idx = df[(df.index > apr_idx) & (df[0].astype(str).str.strip() == 'Total')].index[0]\nsub = df.loc[apr_idx + 1:total_idx - 1, [0, 5]].copy()\nsub[5] = pd.to_numeric(sub[5].astype(str).str.replace('<', '').str.strip())\nresult = int(sub.loc[sub[5] >= 500, 5].sum())",
+   "qid": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#4",
+   "pass1": true,
+   "result": 2288,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total value of gold dor\u00e9 and precipitates imported into the United States in April 2026 from countries providing at least 500 kilograms, in thousands of dollars?",
+   "sheet": "T3",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "359900",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T3', header=None)\napr_idx = df[df[0].astype(str).str.strip() == 'April'].index[0]\ntotal_idx = df[(df.index > apr_idx) & (df[0].astype(str).str.strip() == 'Total')].index[0]\nsub = df.loc[apr_idx + 1:total_idx - 1, [0, 3, 4]].copy()\nsub[3] = pd.to_numeric(sub[3].astype(str).str.replace('<', '').str.strip())\nsub[4] = pd.to_numeric(sub[4].astype(str).str.replace('<', '').str.strip())\nresult = int(sub.loc[sub[3] >= 500, 4].sum())",
+   "qid": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#5",
+   "pass1": true,
+   "result": 359900,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which month of 2025 did the average Engelhard gold price reach its highest value?",
+   "sheet": "T2",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2025-12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx', sheet_name='T2', header=None)\nmonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']\nr_2026 = df[df[0].astype(str).str.contains('2026')].index[0]\nmask = df[0].isin(months) & (df.index < r_2026)\nsub = df.loc[mask, [0, 5]].copy()\nsub[5] = pd.to_numeric(sub[5])\nmax_row = sub.loc[sub[5].idxmax()]\nmonth_name = str(max_row[0]).strip()\nmonth_map = {\n    'January': '2025-01', 'February': '2025-02', 'March': '2025-03',\n    'April': '2025-04', 'May': '2025-05', 'June': '2025-06',\n    'July': '2025-07', 'August': '2025-08', 'September': '2025-09',\n    'October': '2025-10', 'November': '2025-11', 'December': '2025-12'\n}\nresult = month_map[month_name]",
+   "qid": "nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr#6",
+   "pass1": true,
+   "result": "2025-12",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

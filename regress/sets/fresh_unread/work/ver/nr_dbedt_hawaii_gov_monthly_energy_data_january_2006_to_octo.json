@@ -1,0 +1,25 @@
+{
+ "id": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo",
+ "answers": [
+  {
+   "id": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo#2",
+   "answer": "3.96202239401525",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx', sheet_name='State', header=None)\ndates = pd.to_datetime(df.iloc[3, 2:], errors='coerce')\ncols_2022 = dates[dates.dt.year == 2022].index\n\nrow_mask = df.iloc[:, 0].astype(str).str.strip() == 'Gasoline - Regular, National'\nvals = pd.to_numeric(df.loc[row_mask, cols_2022].values.flatten())\nresult = float(vals.mean())"
+  },
+  {
+   "id": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx', sheet_name='State', header=None)\ndates = pd.to_datetime(df.iloc[3, 2:], errors='coerce')\ncols_2023 = dates[dates.dt.year == 2023].index\n\nrow_mask = df.iloc[:, 0].astype(str).str.strip() == 'Europe Brent Spot Price'\nvals = pd.to_numeric(df.loc[row_mask, cols_2023].values.flatten())\nresult = int((vals > 85).sum())"
+  },
+  {
+   "id": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo#5",
+   "answer": "2020-04",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx', sheet_name='State', header=None)\ndates = pd.to_datetime(df.iloc[3, 2:], errors='coerce')\ncols_2020 = dates[dates.dt.year == 2020].index\n\nrow_mask = df.iloc[:, 0].astype(str).str.strip() == 'Gasoline - Regular, National'\ns = pd.to_numeric(df.loc[row_mask, cols_2020].iloc[0])\nmin_col = s.idxmin()\nresult = dates[min_col].strftime('%Y-%m')"
+  },
+  {
+   "id": "nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dbedt_hawaii_gov_monthly_energy_data_january_2006_to_octo.xlsx', sheet_name='State', header=None)\ndates = pd.to_datetime(df.iloc[3, 2:], errors='coerce')\ncol_dec_2023 = dates[(dates.dt.year == 2023) & (dates.dt.month == 12)].index[0]\n\nev_row = df[df.iloc[:, 0].astype(str).str.strip() == 'Passenger, Electric'].index[0]\ndiesel_row = df[df.iloc[:, 0].astype(str).str.strip() == 'Passenger, Diesel'].index[0]\n\nev_count = float(df.iat[ev_row, col_dec_2023])\ndiesel_count = float(df.iat[diesel_row, col_dec_2023])\nresult = 'yes' if ev_count > diesel_count else 'no'"
+  }
+ ]
+}

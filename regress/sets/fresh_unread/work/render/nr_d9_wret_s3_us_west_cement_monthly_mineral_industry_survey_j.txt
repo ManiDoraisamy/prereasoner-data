@@ -1,0 +1,1043 @@
+FILE nr_d9_wret_s3_us_west_cement_monthly_mineral_industry_survey_j.xlsx (Excel workbook) with 22 sheet(s): ["Text", "Front matter", "T1AP1", "T1AP2", "T1BP1", "T1BP2", "T2AP1", "T2AP2", "T2BP1", "T2BP2", "T2CP1", "T2CP2", "T3", "T4P1", "T4P2", "T5P1", "T5P2", "T5P3", "T5P4", "T6P1", "T6P2", "T7"]
+
+### Sheet "Text": 15 rows x 1 columns (Excel rows 1..15, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: A=Cement in January 2026
+r8: A=This workbook includes an embedded Word document and 7 tables (See tabs below).
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: A=This icon is linked to an embedded text document.
+
+### Sheet "Front matter": 21 rows x 1 columns (Excel rows 1..21, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=GENERAL INFORMATION
+r2: A=This publication is provided by the National Minerals Information Center (NMIC), U.S. Geol...
+r3: A=Includes data available through July 08, 2026, unless otherwise noted.
+r4: A=NMIC data included in Excel tables of the Minerals Yearbook Chapters and Minerals Industry...
+r5: A=for informational purposes only.
+r6: A=Comprehensive data releases and list services for NMIC publications are available at https...
+r7: A=Data in these tables may not include granular footnotes.
+r8: A=Unless otherwise noted, totals, United States (U.S.) data, and estimated data are rounded ...
+r9: A=may not add to totals shown. Data may include revisions to previously published data.
+r10: A=FOOTNOTES AND TERMINOLOGY
+r11: A=Year-to-date indicates the sum of all months or quarters for the given year to the given p...
+r12: A=Estimated data contained in a row or column are marked with a superscript “e.” Preliminary...
+r13: A=with a superscript “p.”
+r14: A=Do, ditto. NA, not available. No., number. W, withheld to avoid disclosing company proprie...
+r15: A=TRADE DATA
+r16: A=Trade data is sourced from the U.S. Census Bureau (https://usatrade.census.gov/). "HTS" in...
+r17: A=Schedule B indicates the Schedule B of the United States number.
+r18: A=Imports refers to "imports for consumption." Import valuation is cost, insurance, and frei...
+r19: A=CONTACT
+r20: A=For questions on this report, please contact Ashley Hatfield, ahatfield@usgs.gov
+r21: A=If you are an industry producer or consumer and would like to contribute to NMIC industry ...
+
+### Sheet "T1AP1": 43 rows x 8 columns (Excel rows 1..43, columns A..H)
+merged cells: A12:H12, A1:H1, A30:H30, A23:H23, A7:H7, A25:H25, A43:H43, A3:A4, A2:H2, C3:H3, A42:H42, A41:H41, A17:H17, A5:H5, A37:H37, A40:H40
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1a. Portland and blended cement shipments, by district of origin, January 2025–Janua...
+r2: A=[Includes cement manufactured from imported clinker. Data are in metric tons.]
+r3: A=District | B=2026 | C=20251
+r4: B=January | C=January | D=February | E=March | F=April | G=May | H=June
+r5: A=New England and Middle Atlantic
+r6: A=Maine, New York, Pennsylvania | B=211236 | C=194247 | D=207239 | E=334581 | F=396122 | G=393957 | H=419142
+r7: A=East North Central
+r8: A=Illinois | B=58609 | C=64582 | D=52663 | E=70648 | F=108051 | G=117479 | H=121235
+r9: A=Indiana and Ohio | B=156179 | C=121210 | D=171796 | E=287660 | F=360462 | G=370842 | H=388684
+r10: A=Michigan | B=115128 | C=116443 | D=106874 | E=174978 | F=304270 | G=381856 | H=380922
+r11: A=District subtotal2 | B=329916 | C=302235 | D=331333 | E=533286 | F=772783 | G=870176 | H=890842
+r12: A=West North Central
+r13: A=Iowa, Nebraska, South Dakota | B=104052 | C=117092 | D=113194 | E=175757 | F=240365 | G=304772 | H=325620
+r14: A=Kansas | B=134759 | C=102408 | D=89779 | E=201029 | F=209921 | G=235014 | H=237373
+r15: A=Missouri | B=494501 | C=338558 | D=436486 | E=774670 | F=830449 | G=871332 | H=879985
+r16: A=District subtotal2 | B=733312 | C=558058 | D=639459 | E=1151455 | F=1280734 | G=1411119 | H=1442978
+r17: A=South Atlantic
+r18: A=Floridae | B=471991 | C=433876 | D=500347 | E=535521 | F=535725 | G=518776 | H=495770
+r19: A=Georgia, Maryland, Virginia, West Virginia | B=312635 | C=271749 | D=316353 | E=460902 | F=503426 | G=460939 | H=527043
+r20: A=Puerto Rico | B=23814 | C=22548 | D=23394 | E=25557 | F=29790 | G=29601 | H=24625
+r21: A=South Carolina | B=181663 | C=169163 | D=220451 | E=295520 | F=287508 | G=226489 | H=239265
+r22: A=District subtotale, 2 | B=990102 | C=897335 | D=1060545 | E=1317500 | F=1356449 | G=1235805 | H=1286704
+r23: A=East South Central
+r24: A=Alabama, Kentucky, Tennessee | B=457906 | C=444215 | D=519867 | E=661534 | F=646209 | G=602287 | H=673130
+r25: A=West South Central
+r26: A=Arkansas and Oklahoma | B=113641 | C=101181 | D=131995 | E=171469 | F=152142 | G=144320 | H=143279
+r27: A=Texas, northerne | B=466490 | C=405835 | D=428217 | E=620075 | F=556659 | G=525203 | H=565931
+r28: A=Texas, southerne | B=367264 | C=380219 | D=382535 | E=439951 | F=471185 | G=459436 | H=411816
+r29: A=District subtotale, 2 | B=947395 | C=887235 | D=942747 | E=1231495 | F=1179986 | G=1128960 | H=1121025
+r30: A=Mountain and Pacific
+r31: A=Arizona and New Mexico | B=212370 | C=204804 | D=204501 | E=203198 | F=242394 | G=209466 | H=207285
+r32: A=California | B=621712 | C=687850 | D=593092 | E=683714 | F=772481 | G=734308 | H=715934
+r33: A=Colorado and Wyoming | B=120545 | C=122312 | D=127837 | E=192676 | F=276933 | G=308526 | H=307187
+r34: A=Montana, Nevada, Oregon, Utah, Washington | B=256263 | C=243724 | D=199918 | E=285032 | F=365550 | G=399034 | H=415809
+r35: A=District subtotal2 | B=1210890 | C=1258691 | D=1125348 | E=1364620 | F=1657358 | G=1651335 | H=1646216
+r36: A=U.S. totale, 2 | B=4880757 | C=4542016 | D=4826539 | E=6594470 | F=7289642 | G=7293638 | H=7480037
+r37: A=Imports
+r38: A=Imports3,4 | B=1086325 | C=1222983 | D=1287487 | E=1497436 | F=1793433 | G=1619145 | H=1716667
+r39: A=Grand totale, 2 | B=5967082 | C=5764999 | D=6114026 | E=8091906 | F=9083076 | G=8912783 | H=9196704
+r40: A=1May include revisions to previously published data.
+r41: A=2Data may not add to totals shown because of independent rounding.
+r42: A=3As reported by domestic and Canadian cement manufacturers and other importers.
+r43: A=4Based on trade data (Table 5), an estimated additional 1.9 Mt (full year 2025) and an est...
+
+### Sheet "T1AP2": 43 rows x 8 columns (Excel rows 1..43, columns A..H)
+merged cells: A12:H12, A1:H1, A30:H30, A23:H23, A7:H7, A25:H25, A43:H43, A2:H2, A3:A4, A40:H40, A42:H42, A41:H41, A5:H5, A37:H37, B3:H3, A17:H17
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1a—Continued. Portland and blended cement shipments, by district of origin, January ...
+r2: A=[Includes cement manufactured from imported clinker. Data are in metric tons.]
+r3: A=District | B=20251
+r4: B=July | C=August | D=September | E=October | F=November | G=December | H=January–December
+r5: A=New England and Middle Atlantic
+r6: A=Maine, New York, Pennsylvania | B=442556 | C=427553 | D=418603 | E=460568 | F=339823 | G=267553 | H=4301944
+r7: A=East North Central
+r8: A=Illinois | B=131920 | C=137116 | D=135591 | E=135845 | F=99476 | G=71426 | H=1246033
+r9: A=Indiana and Ohio | B=397156 | C=412582 | D=416246 | E=453843 | F=329160 | G=189945 | H=3899587
+r10: A=Michigan | B=411211 | C=431044 | D=436477 | E=470554 | F=284029 | G=136389 | H=3635046
+r11: A=District subtotal2 | B=940287 | C=980742 | D=988314 | E=1060242 | F=712665 | G=397761 | H=8780666
+r12: A=West North Central
+r13: A=Iowa, Nebraska, South Dakota | B=380938 | C=372977 | D=355855 | E=404026 | F=263305 | G=123555 | H=3177456
+r14: A=Kansas | B=262388 | C=257136 | D=257447 | E=290576 | F=225917 | G=179845 | H=2548833
+r15: A=Missouri | B=987811 | C=998210 | D=1038262 | E=1017017 | F=820573 | G=571480 | H=9564832
+r16: A=District subtotal2 | B=1631136 | C=1628323 | D=1651564 | E=1711618 | F=1309795 | G=874880 | H=15291120
+r17: A=South Atlantic
+r18: A=Floridae | B=544040 | C=522624 | D=500461 | E=568832 | F=445708.9346 | G=522620.0569 | H=6124301
+r19: A=Georgia, Maryland, Virginia, West Virginia | B=589757 | C=565727 | D=594890 | E=622802 | F=487821 | G=356576 | H=5757986
+r20: A=Puerto Rico | B=27400 | C=25806 | D=24263 | E=27782 | F=24331 | G=23068 | H=308163
+r21: A=South Carolina | B=291654 | C=224891 | D=273783 | E=271228 | F=226216 | G=190199 | H=2916367
+r22: A=District subtotale, 2 | B=1452851 | C=1339047 | D=1393397 | E=1490644 | F=1184076.574 | G=1092462.708 | H=15106817
+r23: A=East South Central
+r24: A=Alabama, Kentucky, Tennessee | B=702821 | C=643960 | D=704216 | E=734112 | F=595914 | G=500896 | H=7429160
+r25: A=West South Central
+r26: A=Arkansas and Oklahoma | B=173716 | C=156898 | D=175668 | E=187744 | F=146050 | G=146293 | H=1830755
+r27: A=Texas, northerne | B=644686 | C=623655 | D=614570 | E=683328 | F=514964 | G=568619 | H=6751741
+r28: A=Texas, southerne | B=447458 | C=424093 | D=430216 | E=510799 | F=390245 | G=414158 | H=5162112
+r29: A=District subtotale, 2 | B=1265860 | C=1204645 | D=1220454 | E=1381870 | F=1051260 | G=1129069 | H=13744607
+r30: A=Mountain and Pacific
+r31: A=Arizona and New Mexico | B=203789 | C=195645 | D=202253 | E=206233 | F=164411 | G=198901 | H=2442882
+r32: A=California | B=782802 | C=740640 | D=722060 | E=767489 | F=555141 | G=687039 | H=8442551
+r33: A=Colorado and Wyoming | B=335200 | C=318485 | D=276811 | E=284937 | F=207489 | G=148885 | H=2907279
+r34: A=Montana, Nevada, Oregon, Utah, Washington | B=438322 | C=422436 | D=452436 | E=461659 | F=341238 | G=285438 | H=4310596
+r35: A=District subtotal2 | B=1760113 | C=1677207 | D=1653560 | E=1720318 | F=1268280 | G=1320263 | H=18103309
+r36: A=U.S. totale, 2 | B=8195624 | C=7901477 | D=8030108 | E=8559372 | F=6461814 | G=5582885 | H=82757622
+r37: A=Imports
+r38: A=Imports3,4 | B=1794401 | C=1683562 | D=1801992 | E=1778638 | F=1429294 | G=1238750 | H=18863790
+r39: A=Grand totale, 2 | B=9990025 | C=9585038 | D=9832100 | E=10338011 | F=7891108 | G=6821635 | H=101621412
+r40: A=1May include revisions to previously published data.
+r41: A=2Data may not add to totals shown because of independent rounding.
+r42: A=3As reported by domestic and Canadian cement manufacturers and other importers.
+r43: A=4Based on trade data (Table 5), an estimated additional 1.9 Mt (full year 2025) and an est...
+
+### Sheet "T1BP1": 34 rows x 8 columns (Excel rows 1..34, columns A..H)
+merged cells: A1:H1, A21:H21, A7:H7, A25:H25, A3:A4, A2:H2, C3:H3, A13:H13, A11:H11, A19:H19, A33:H33, A5:H5, A32:H32, A34:H34
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1b. Masonry cement shipments, by district of origin, January 2025–January 2026.
+r2: A=[Includes cement manufactured from imported clinker. Data are in metric tons.]
+r3: A=District | B=2026 | C=20251
+r4: B=January | C=January | D=February | E=March | F=April | G=May | H=June
+r5: A=New England and Middle Atlantic
+r6: A=Maine, New York, Pennsylvania | B=6601 | C=7402 | D=8381 | E=13744 | F=16602 | G=14422 | H=15081
+r7: A=East North Central
+r8: A=Illinois, Indiana, Ohio | B=9031 | C=7384 | D=9006 | E=14713 | F=15043 | G=13928 | H=15108
+r9: A=Michigan | B=2667 | C=2507 | D=2834 | E=5073 | F=6011 | G=6417 | H=5365
+r10: A=District subtotal2 | B=11698 | C=9891 | D=11840 | E=19786 | F=21054 | G=20345 | H=20473
+r11: A=West North Central
+r12: A=Iowa, Kansas, Missouri, Nebraska, South Dakota | B=1389 | C=2535 | D=1677 | E=1858 | F=1799 | G=1533 | H=1743
+r13: A=South Atlantic
+r14: A=Floridae | B=39124 | C=39044 | D=44353 | E=45374 | F=43830 | G=48113 | H=46323
+r15: A=Georgia, Maryland, Virginia, West Virginia | B=18440 | C=15811 | D=16719 | E=22284 | F=23281 | G=20569 | H=20695
+r16: A=Puerto Rico | B=272 | C=66 | D=86 | E=126 | F=168 | G=186 | H=283
+r17: A=South Carolina | B=13896 | C=12701 | D=14111 | E=16920 | F=16673 | G=15593 | H=13478
+r18: A=District subtotale,2 | B=71733 | C=67623 | D=75270 | E=84704 | F=83952 | G=84461 | H=80778
+r19: A=East South Central
+r20: A=Alabama, Kentucky, Tennessee | B=13031 | C=14412 | D=14889 | E=18621 | F=20213 | G=17019 | H=17371
+r21: A=West South Central
+r22: A=Arkansas and Oklahoma | B=4635 | C=4915 | D=4476 | E=6114 | F=6892 | G=5363 | H=6243
+r23: A=Texase | B=12588 | C=15334 | D=15116 | E=17307 | F=16773 | G=17479 | H=16446
+r24: A=District subtotale, 2 | B=17223 | C=20249 | D=19592 | E=23422 | F=23665 | G=22842 | H=22690
+r25: A=Mountain and Pacific
+r26: A=Arizona, Colorado, Montana, Nevada, New Mexico, Utah, Wyoming | B=8502 | C=9114 | D=8005 | E=9111 | F=10258 | G=14646 | H=16944
+r27: A=California, Oregon, Washington | B=10968 | C=12231 | D=9779 | E=10836 | F=13016 | G=12807 | H=10927
+r28: A=District subtotal2 | B=19470 | C=21345 | D=17784 | E=19947 | F=23275 | G=27453 | H=27871
+r29: A=U.S. totale, 2 | B=141144 | C=143457 | D=149433 | E=182081 | F=190560 | G=188076 | H=186007
+r30: A=Imports3 | B=1067 | C=768 | D=822 | E=1494 | F=1393 | G=1654 | H=1853
+r31: A=Grand totale, 2 | B=142211 | C=144225 | D=150255 | E=183575 | F=191952 | G=189730 | H=187861
+r32: A=1May include revisions to previously published data.
+r33: A=2Data may not add to totals shown because of independent rounding.
+r34: A=3As reported by domestic and Canadian cement manufacturers and other importers.
+
+### Sheet "T1BP2": 34 rows x 8 columns (Excel rows 1..34, columns A..H)
+merged cells: A21:H21, A5:H5, A34:H34, A7:H7, A25:H25, A3:A4, A2:H2, A33:H33, A11:H11, A13:H13, A19:H19, A1:H1, A32:H32, B3:H3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1b—Continued. Masonry cement shipments, by district of origin, January 2025–January ...
+r2: A=[Includes cement manufactured from imported clinker. Data are in metric tons.]
+r3: A=District | B=20251
+r4: B=July | C=August | D=September | E=October | F=November | G=December | H=January–December
+r5: A=New England and Middle Atlantic
+r6: A=Maine, New York, Pennsylvania | B=14843 | C=15991 | D=15108 | E=16031 | F=10357 | G=7769 | H=155733
+r7: A=East North Central
+r8: A=Illinois, Indiana, Ohio | B=15206 | C=14213 | D=14965 | E=15117 | F=10968 | G=8353 | H=154005
+r9: A=Michigan | B=6334 | C=5967 | D=5937 | E=6383 | F=4276 | G=2392 | H=59496
+r10: A=District subtotal2 | B=21540 | C=20180 | D=20902 | E=21500 | F=15243 | G=10746 | H=213500
+r11: A=West North Central
+r12: A=Iowa, Kansas, Missouri, Nebraska, South Dakota | B=1889 | C=1998 | D=1926 | E=1807 | F=1367 | G=1381 | H=21512
+r13: A=South Atlantic
+r14: A=Floridae | B=52085 | C=51179 | D=47822 | E=47231 | F=36584.94619 | G=37832.32521 | H=539771
+r15: A=Georgia, Maryland, Virginia, West Virginia | B=23116 | C=23215 | D=23768 | E=25477 | F=18787 | G=17303 | H=251025
+r16: A=Puerto Rico | B=278 | C=261 | D=242 | E=261 | F=216 | G=266 | H=2439
+r17: A=South Carolina | B=16717 | C=13383 | D=14963 | E=14861 | F=12499 | G=12667 | H=174566
+r18: A=District subtotale, 2 | B=92195 | C=88038 | D=86796 | E=87830 | F=68086.93629 | G=68067.88541 | H=967802
+r19: A=East South Central
+r20: A=Alabama, Kentucky, Tennessee | B=19747 | C=14518 | D=15474 | E=16210 | F=12356 | G=12679 | H=193506
+r21: A=West South Central
+r22: A=Arkansas and Oklahoma | B=6763 | C=6610 | D=5478 | E=6227 | F=3855 | G=3991 | H=66927
+r23: A=Texase | B=17393 | C=18134 | D=15719 | E=16030 | F=11730 | G=12172 | H=189632
+r24: A=District subtotale, 2 | B=24157 | C=24743 | D=21196 | E=22257 | F=15585 | G=16162 | H=256559
+r25: A=Mountain and Pacific
+r26: A=Arizona, Colorado, Montana, Nevada, New Mexico, Utah, Wyoming | B=11851 | C=9543 | D=11266 | E=10090 | F=7330 | G=8291 | H=126451
+r27: A=California, Oregon, Washington | B=12620 | C=11215 | D=11806 | E=11918 | F=8607 | G=9436 | H=135198
+r28: A=District subtotal2 | B=24471 | C=20757 | D=23072 | E=22007 | F=15937 | G=17726 | H=261648
+r29: A=U.S. totale, 2 | B=198842 | C=186225 | D=184474 | E=187642 | F=138933 | G=134531 | H=2070261
+r30: A=Imports3 | B=1608 | C=1988 | D=1586 | E=1760 | F=1390 | G=1041 | H=17357
+r31: A=Grand totale, 2 | B=200451 | C=188213 | D=186060 | E=189402 | F=140322 | G=135572 | H=2087618
+r32: A=1May include revisions to previously published data.
+r33: A=2Data may not add to totals shown because of independent rounding.
+r34: A=3As reported by domestic and Canadian cement manufacturers and other importers.
+
+### Sheet "T2AP1": 70 rows x 8 columns (Excel rows 1..70, columns A..H)
+merged cells: A70:H70, A67:H67, A69:H69, A65:H65, A3:A4, A2:H2, C3:H3, A68:H68, A66:H66, A1:H1
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2a. Portland cement shipments, by destination, January 2025–January 2026.
+r2: A=[Includes imported cement and cement manufactured from imported clinker. Data are in metri...
+r3: A=Destination | B=2026 | C=20251
+r4: B=January | C=January | D=February | E=March | F=April | G=May | H=June
+r5: A=Alabama | B=2103 | C=1551 | D=1428 | E=1335 | F=1423 | G=1280 | H=1446
+r6: A=Alaska | B=4820 | C=5278 | D=5643 | E=6324 | F=8397 | G=16973 | H=13562
+r7: A=Arizona | B=222341 | C=243976 | D=234224 | E=236035 | F=283949 | G=239842 | H=236067
+r8: A=Arkansas | B=10408 | C=18424 | D=20149 | E=32193 | F=27924 | G=26455 | H=22004
+r9: A=California, northern | B=193024 | C=212594 | D=160902 | E=194789 | F=243513 | G=235363 | H=251548
+r10: A=California, southern | B=333424 | C=386269 | D=342682 | E=376173 | F=451175 | G=428252 | H=414234
+r11: A=Colorado | B=2837 | C=4559 | D=4472 | E=5567 | F=6847 | G=2517 | H=1687
+r12: A=Connecticut | B=8409 | C=16299 | D=11794 | E=20543 | F=26634 | G=28746 | H=23926
+r13: A=Delaware | B=4346 | C=1535 | D=1981 | E=3668 | F=5041 | G=4826 | H=5101
+r14: A=District of Columbia | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r15: A=Floridae | B=172740 | C=128219 | D=128309 | E=145033 | F=161139 | G=140820 | H=136315
+r16: A=Georgiae | B=32991 | C=31692 | D=38761 | E=39034 | F=61704 | G=29230 | H=52658
+r17: A=Hawaii | B=23858 | C=23227 | D=27379 | E=30320 | F=26668 | G=27827 | H=28712
+r18: A=Idaho | B=1012 | C=1320 | D=1380 | E=1783 | F=2875 | G=1446 | H=1601
+r19: A=Illinois, excluding Chicago | B=17543 | C=21752 | D=22450 | E=27175 | F=37345 | G=45783 | H=48441
+r20: A=Illinois, metropolitan Chicago | B=17130 | C=11704 | D=13274 | E=26863 | F=47246 | G=49243 | H=57461
+r21: A=Indiana | B=8061 | C=10306 | D=10269 | E=10120 | F=11109 | G=10805 | H=18637
+r22: A=Iowa | B=6007 | C=5350 | D=5411 | E=15379 | F=29859 | G=37318 | H=37301
+r23: A=Kansas | B=20201 | C=12228 | D=14973 | E=30309 | F=30982 | G=32830 | H=32892
+r24: A=Kentucky | B=4171 | C=6057 | D=8370 | E=12706 | F=12359 | G=14950 | H=13855
+r25: A=Louisianae | B=22098 | C=28996 | D=33728 | E=37196 | F=38385 | G=34354 | H=41499
+r26: A=Maine | B=4432 | C=5862 | D=4481 | E=6680 | F=9390 | G=12943 | H=14605
+r27: A=Maryland | B=3360 | C=4774 | D=5871 | E=9140 | F=7695 | G=5933 | H=5595
+r28: A=Massachusetts | B=20214 | C=35471 | D=30350 | E=45620 | F=54877 | G=50871 | H=45511
+r29: A=Michigan | B=10475 | C=16677 | D=10973 | E=13608 | F=27148 | G=26303 | H=27587
+r30: A=Minnesota | B=6278 | C=2833 | D=3080 | E=5045 | F=5095 | G=4881 | H=5175
+r31: A=Mississippi | B=8835 | C=3824 | D=3488 | E=3088 | F=3786 | G=3975 | H=4547
+r32: A=Missouri | B=14102 | C=11607 | D=12742 | E=24098 | F=38044 | G=31666 | H=30012
+r33: A=Montana | B=2010 | C=1400 | D=436 | E=1293 | F=1285 | G=1331 | H=2148
+r34: A=Nebraska | B=2029 | C=1969 | D=1587 | E=1712 | F=8493 | G=7421 | H=4054
+r35: A=Nevada | B=90224 | C=113850 | D=98323 | E=107428 | F=130670 | G=119659 | H=118492
+r36: A=New Hampshire | B=5583 | C=6690 | D=4718 | E=7306 | F=11416 | G=12975 | H=14020
+r37: A=New Jersey | B=45836 | C=22659 | D=26481 | E=50741 | F=59120 | G=55166 | H=57308
+r38: A=New Mexico | B=34245 | C=45691 | D=46676 | E=38701 | F=44722 | G=36857 | H=38943
+r39: A=New York, eastern | B=13397 | C=21416 | D=19445 | E=29376 | F=40635 | G=39206 | H=38688
+r40: A=New York, metropolitan | B=41560 | C=44592 | D=47964 | E=70784 | F=74865 | G=54001 | H=52238
+r41: A=New York, western | B=7910 | C=5004 | D=6075 | E=10414 | F=17265 | G=20604 | H=20745
+r42: A=North Carolina | B=23511 | C=42380 | D=43771 | E=61036 | F=88787 | G=59506 | H=88147
+r43: A=North Dakota | B=4770 | C=4426 | D=4591 | E=4809 | F=6032 | G=13427 | H=17227
+r44: A=Ohio | B=21605 | C=18469 | D=17672 | E=27064 | F=31259 | G=43162 | H=34690
+r45: A=Oklahoma | B=8686 | C=10082 | D=10014 | E=13036 | F=11306 | G=10574 | H=11425
+r46: A=Oregon | B=3730 | C=4291 | D=3434 | E=3984 | F=4523 | G=3895 | H=4694
+r47: A=Pennsylvania, eastern | B=52507 | C=48606 | D=52654 | E=81819 | F=100958 | G=86144 | H=102643
+r48: A=Pennsylvania, western | B=12868 | C=11835 | D=12877 | E=21242 | F=22994 | G=22423 | H=23854
+r49: A=Rhode Island | B=3734 | C=5991 | D=4353 | E=6336 | F=8082 | G=4690 | H=3459
+r50: A=South Carolina | B=33674 | C=35619 | D=45392 | E=50322 | F=45963 | G=38251 | H=41420
+r51: A=South Dakota | B=948 | C=1330 | D=1271 | E=1537 | F=1524 | G=1530 | H=1502
+r52: A=Tennessee | B=1728 | C=7090 | D=7966 | E=10070 | F=7080 | G=5181 | H=4975
+r53: A=Texas, northerne | B=148343 | C=189352 | D=191808 | E=213618 | F=207051 | G=184093 | H=178595
+r54: A=Texas, southern2, 3 | B=541000 | C=520000 | D=520000 | E=650000 | F=669000 | G=621000 | H=568000
+r55: A=Utah | B=10267 | C=5953 | D=6573 | E=7381 | F=9241 | G=9056 | H=9105
+r56: A=Vermont | B=952 | C=2087 | D=1911 | E=2469 | F=4032 | G=5015 | H=4273
+r57: A=Virginia | B=17574 | C=23892 | D=22505 | E=29811 | F=27280 | G=24797 | H=26207
+r58: A=Washington | B=12817 | C=7598 | D=6730 | E=7983 | F=14756 | G=13621 | H=14886
+r59: A=West Virginia | B=4314 | C=4070 | D=3546 | E=4935 | F=6290 | G=6619 | H=5554
+r60: A=Wisconsin | B=4773 | C=6300 | D=5305 | E=7829 | F=15751 | G=16144 | H=15451
+r61: A=Wyoming | B=6695 | C=2252 | D=2157 | E=3465 | F=5909 | G=7714 | H=4639
+r62: A=Puerto Rico | B=29775 | C=29331 | D=36565 | E=37333 | F=33922 | G=33922 | H=36331
+r63: A=Foreign countries4 | B=12011 | C=6117 | D=34469 | E=4075 | F=8494 | G=6307 | H=6418
+r64: A=Total shipmentse, 5, 6 | B=2373974 | C=2502538 | D=2446191 | E=2928034 | F=3379661 | G=3109307 | H=3122465
+r65: A=1May include revisions to previously published data.
+r66: A=2Does not include sales of imported cement likely destined to “Texas, southern” by compani...
+r67: A=3Includes estimates for nonrespondents or facilities that provided incomplete information;...
+r68: A=4As reported by domestic and Canadian cement manufacturers and other importers. Includes U...
+r69: A=5Data may not add to totals shown because of independent rounding.
+r70: A=6Based on trade data (Table 5), an estimated additional 1.9 Mt (full year 2025) and an est...
+
+### Sheet "T2AP2": 70 rows x 8 columns (Excel rows 1..70, columns A..H)
+merged cells: A70:H70, A67:H67, A69:H69, A65:H65, A2:H2, A3:A4, A68:H68, A66:H66, A1:H1, B3:H3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2a—Continued. Portland cement shipments, by destination, January 2025–January 2026.
+r2: A=[Includes imported cement and cement manufactured from imported clinker. Data are in metri...
+r3: A=Destination | B=20251
+r4: B=July | C=August | D=September | E=October | F=November | G=December | H=January–December
+r5: A=Alabama | B=1264 | C=2105 | D=2251 | E=2369 | F=2320 | G=2154 | H=20925
+r6: A=Alaska | B=20665 | C=15894 | D=16824 | E=21801 | F=5523 | G=5373 | H=142256
+r7: A=Arizona | B=238589 | C=224848 | D=225689 | E=241892 | F=184757 | G=218090 | H=2807957
+r8: A=Arkansas | B=19137 | C=16415 | D=17647 | E=19444 | F=30229 | G=13825 | H=263847
+r9: A=California, northern | B=263612 | C=249280 | D=234349 | E=246822 | F=168526 | G=204330 | H=2665627
+r10: A=California, southern | B=445408 | C=421825 | D=405450 | E=432020 | F=292629 | G=371245 | H=4767362
+r11: A=Colorado | B=3847 | C=4630 | D=9313 | E=9352 | F=3869 | G=3566 | H=60227
+r12: A=Connecticut | B=21273 | C=19693 | D=17950 | E=22257 | F=15820 | G=11671 | H=236608
+r13: A=Delaware | B=4895 | C=4025 | D=3977 | E=5702 | F=4476 | G=4926 | H=50154
+r14: A=District of Columbia | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r15: A=Floridae | B=158848 | C=144113 | D=162459 | E=183194 | F=153658 | G=172923 | H=1815029
+r16: A=Georgiae | B=35052 | C=26489 | D=49293 | E=30881 | F=28234 | G=69798 | H=492827
+r17: A=Hawaii | B=28759 | C=27677 | D=25658 | E=28630 | F=25038 | G=25649 | H=325543
+r18: A=Idaho | B=1002 | C=828 | D=820 | E=1343 | F=1082 | G=914 | H=16394
+r19: A=Illinois, excluding Chicago | B=45981 | C=45646 | D=42162 | E=34930 | F=28287 | G=20546 | H=420497
+r20: A=Illinois, metropolitan Chicago | B=61502 | C=58048 | D=56249 | E=50561 | F=50123 | G=26736 | H=509010
+r21: A=Indiana | B=20808 | C=24000 | D=26230 | E=27782 | F=20744 | G=12051 | H=202862
+r22: A=Iowa | B=37399 | C=44665 | D=41032 | E=43690 | F=34975 | G=8961 | H=341339
+r23: A=Kansas | B=32675 | C=33260 | D=31772 | E=42740 | F=32628 | G=28971 | H=356261
+r24: A=Kentucky | B=15853 | C=13329 | D=9862 | E=12929 | F=9293 | G=6542 | H=136106
+r25: A=Louisianae | B=44741 | C=37792 | D=46647 | E=63310 | F=42665 | G=32670 | H=481983
+r26: A=Maine | B=14858 | C=13266 | D=13428 | E=12042 | F=9178 | G=6974 | H=123706
+r27: A=Maryland | B=8208 | C=7981 | D=6505 | E=6708 | F=4580 | G=4680 | H=77670
+r28: A=Massachusetts | B=44979 | C=47798 | D=43406 | E=44418 | F=35569 | G=28150 | H=507019
+r29: A=Michigan | B=31458 | C=35761 | D=36333 | E=41251 | F=31507 | G=17130 | H=315736
+r30: A=Minnesota | B=5114 | C=4962 | D=5840 | E=6457 | F=6442 | G=5555 | H=60478
+r31: A=Mississippi | B=4909 | C=5601 | D=7760 | E=9725 | F=8705 | G=7974 | H=67382
+r32: A=Missouri | B=41219 | C=30114 | D=63439 | E=31663 | F=19481 | G=21137 | H=355222
+r33: A=Montana | B=3428 | C=3514 | D=3916 | E=1696 | F=1855 | G=1790 | H=24093
+r34: A=Nebraska | B=5658 | C=5257 | D=4812 | E=3299 | F=2734 | G=5670 | H=52666
+r35: A=Nevada | B=113947 | C=108443 | D=113810 | E=107604 | F=91641 | G=99278 | H=1323144
+r36: A=New Hampshire | B=15187 | C=15821 | D=14535 | E=15328 | F=12480 | G=7127 | H=137603
+r37: A=New Jersey | B=59558 | C=67084 | D=83290 | E=100729 | F=83635 | G=69013 | H=734784
+r38: A=New Mexico | B=31330 | C=31274 | D=36115 | E=28555 | F=27230 | G=32495 | H=438590
+r39: A=New York, eastern | B=37215 | C=33173 | D=34966 | E=34807 | F=29079 | G=18741 | H=376746
+r40: A=New York, metropolitan | B=54725 | C=53944 | D=68350 | E=77046 | F=63368 | G=57455 | H=719331
+r41: A=New York, western | B=20264 | C=23105 | D=28178 | E=25288 | F=16879 | G=8628 | H=202448
+r42: A=North Carolina | B=110783 | C=50247 | D=75490 | E=42424 | F=25945 | G=26282 | H=714797
+r43: A=North Dakota | B=25170 | C=22253 | D=25496 | E=25409 | F=22249 | G=9500 | H=180591
+r44: A=Ohio | B=31285 | C=34014 | D=19681 | E=36281 | F=39026 | G=27847 | H=360450
+r45: A=Oklahoma | B=11277 | C=8798 | D=10293 | E=9520 | F=6753 | G=7640 | H=120720
+r46: A=Oregon | B=6081 | C=5448 | D=6711 | E=10854 | F=4390 | G=3387 | H=61693
+r47: A=Pennsylvania, eastern | B=106071 | C=111513 | D=111093 | E=123940 | F=90428 | G=65512 | H=1081380
+r48: A=Pennsylvania, western | B=26140 | C=26631 | D=24593 | E=26062 | F=11071 | G=13980 | H=243701
+r49: A=Rhode Island | B=6563 | C=7472 | D=8031 | E=8590 | F=8296 | G=4925 | H=76788
+r50: A=South Carolina | B=41908 | C=40089 | D=36821 | E=41114 | F=37274 | G=34036 | H=488210
+r51: A=South Dakota | B=1768 | C=1297 | D=1475 | E=1222 | F=1488 | G=813 | H=16758
+r52: A=Tennessee | B=5413 | C=4880 | D=2792 | E=2348 | F=1918 | G=1969 | H=61680
+r53: A=Texas, northerne | B=191445 | C=183644 | D=187698 | E=199923 | F=135835 | G=166715 | H=2229777
+r54: A=Texas, southern2, 3 | B=622000 | C=628000 | D=608000 | E=688000 | F=620000 | G=598000 | H=7310000
+r55: A=Utah | B=9075 | C=11222 | D=9953 | E=13425 | F=10458 | G=11944 | H=113384
+r56: A=Vermont | B=4970 | C=4141 | D=4582 | E=5360 | F=2960 | G=1477 | H=43278
+r57: A=Virginia | B=31002 | C=27440 | D=30439 | E=32800 | F=28323 | G=26767 | H=331262
+r58: A=Washington | B=16159 | C=14773 | D=14238 | E=16323 | F=13439 | G=12729 | H=153235
+r59: A=West Virginia | B=6617 | C=6236 | D=5596 | E=6983 | F=5602 | G=6531 | H=68578
+r60: A=Wisconsin | B=14954 | C=13649 | D=13262 | E=16990 | F=11215 | G=5469 | H=142319
+r61: A=Wyoming | B=9040 | C=10209 | D=9075 | E=8092 | F=7998 | G=7777 | H=78327
+r62: A=Puerto Rico | B=35252 | C=32793 | D=30734 | E=39360 | F=27421 | G=27487 | H=400452
+r63: A=Foreign countries4 | B=8200 | C=5937 | D=4181 | E=10223 | F=4481 | G=11386 | H=110289
+r64: A=Total shipmentse, 5, 6 | B=3314223 | C=3152693 | D=3230057 | E=3433328 | F=2696139 | G=2705271 | H=36019904
+r65: A=1May include revisions to previously published data.
+r66: A=2Does not include sales of imported cement likely destined to “Texas, southern” by compani...
+r67: A=3Includes estimates for nonrespondents or facilities that provided incomplete information;...
+r68: A=4As reported by domestic and Canadian cement manufacturers and other importers. Includes U...
+r69: A=5Data may not add to totals shown because of independent rounding.
+r70: A=6Based on trade data (Table 5), an estimated additional 1.9 Mt (full year 2025) and an est...
+
+### Sheet "T2BP1": 69 rows x 9 columns (Excel rows 1..69, columns A..I)
+merged cells: A65:I65, A2:I2, A68:I68, B3:C3, A3:A4, A66:I66, A1:I1, A67:I67, D3:I3, A69:I69
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2b. Blended cement shipments, by destination, January 2025–January 2026.
+r2: A=[Includes imported cement and cement manufactured from imported clinker. Data are in metri...
+r3: A=Destination | B=2026 | D=20251
+r4: B=January | C=Type IL YTD2 | D=January | E=February | F=March | G=April | H=May | I=June
+r5: A=Alabama | B=110997.682 | C=110998 | D=109149 | E=131490 | F=152409 | G=138509 | H=123748 | I=126288
+r6: A=Alaska | B=1914.16 | C=1914 | D=2536 | E=2638 | F=3228 | G=3760 | H=3634 | I=3202
+r7: A=Arizona | B=12676.092 | C=7774 | D=3623 | E=3744 | F=3657 | G=5231 | H=5755 | I=6318
+r8: A=Arkansas | B=48578.836 | C=48579 | D=34489 | E=35413 | F=60938 | G=54202 | H=55369 | I=52984
+r9: A=California, northern | B=12367.65 | C=4826 | D=16409 | E=19286 | F=16837 | G=15678 | H=17470 | I=12720
+r10: A=California, southern | B=47245.274 | C=31277 | D=49873 | E=41936 | F=52818 | G=58502 | H=58901 | I=56139
+r11: A=Colorado | B=118928.291 | C=118928 | D=93365 | E=102333 | F=146479 | G=188419 | H=185510 | I=203284
+r12: A=Connecticut | B=16092.55 | C=13690 | D=13549 | E=11469 | F=17937 | G=20488 | H=17575 | I=27996
+r13: A=Delaware | B=7185.81 | C=2751 | D=7003 | E=10366 | F=15546 | G=14465 | H=11460 | I=12942
+r14: A=District of Columbia | B=3600.616 | C=3601 | D=2821 | E=3591 | F=5716 | G=4306 | H=4971 | I=4318
+r15: A=Floridae | B=460320.959 | C=439878 | D=470679 | E=552397 | F=592856 | G=587870 | H=567945 | I=542292
+r16: A=Georgiae | B=177159.572 | C=177160 | D=164963 | E=208287 | F=241504 | G=248138 | H=197590 | I=225519
+r17: A=Hawaii | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r18: A=Idaho | B=42401.815 | C=42284 | D=35341 | E=24566 | F=56092 | G=78742 | H=83865 | I=90484
+r19: A=Illinois, excluding Chicago | B=34231.709 | C=33235 | D=21613 | E=32572 | F=79369 | G=96643 | H=98157 | I=107463
+r20: A=Illinois, metropolitan Chicago | B=22074.526 | C=22075 | D=25542 | E=27392 | F=46496 | G=69610 | H=71988 | I=72356
+r21: A=Indiana | B=84139.57 | C=84044 | D=60435 | E=81897 | F=155995 | G=189557 | H=201666 | I=191804
+r22: A=Iowa | B=60689.752 | C=60269 | D=46570 | E=43906 | F=81667 | G=105800 | H=148090 | I=164190
+r23: A=Kansas | B=44453.867 | C=43827 | D=39348 | E=42478 | F=91436 | G=100305 | H=96351 | I=102346
+r24: A=Kentucky | B=59175.661 | C=59176 | D=36517 | E=53118 | F=91500 | G=86861 | H=84123 | I=97080
+r25: A=Louisiana | B=108068.382 | C=108068 | D=63185 | E=79755 | F=95041 | G=114956 | H=108565 | I=116398
+r26: A=Maine | B=4248.346 | C=4066 | D=4047 | E=3124 | F=4500 | G=8892 | H=13715 | I=15552
+r27: A=Maryland | B=48067.183 | C=48067 | D=46980 | E=60351 | F=86417 | G=88341 | H=76678 | I=86614
+r28: A=Massachusetts | B=17897.848 | C=16541 | D=13143 | E=9964 | F=16561 | G=27915 | H=38484 | I=40815
+r29: A=Michigan | B=48601.515 | C=45266 | D=44497 | E=42659 | F=67283 | G=133637 | H=180662 | I=186748
+r30: A=Minnesota | B=34926.612 | C=34927 | D=44361 | E=40938 | F=54255 | G=87307 | H=158766 | I=171352
+r31: A=Mississippi | B=56982.995 | C=55383 | D=47751 | E=52950 | F=72054 | G=69313 | H=57301 | I=65085
+r32: A=Missouri | B=86545.424 | C=86545 | D=46237 | E=62391 | F=144612 | G=147955 | H=146517 | I=159684
+r33: A=Montana | B=11527.596 | C=10796 | D=8600 | E=4547 | F=16865 | G=28784 | H=39892 | I=40762
+r34: A=Nebraska | B=39838.111 | C=34897 | D=33838 | E=26288 | F=63653 | G=120687 | H=115070 | I=114173
+r35: A=Nevada | B=17786.264 | C=16185 | D=19180 | E=12667 | F=16981 | G=18605 | H=22475 | I=18562
+r36: A=New Hampshire | B=4381.702 | C=4055 | D=3093 | E=1969 | F=3354 | G=5148 | H=4939 | I=5385
+r37: A=New Jersey | B=24194.617 | C=17989 | D=38855 | E=41348 | F=54542 | G=59256 | H=58244 | I=65038
+r38: A=New Mexico | B=24964.817 | C=17400 | D=20086 | E=21257 | F=27234 | G=32964 | H=32797 | I=31798
+r39: A=New York, eastern | B=11789.773 | C=11743 | D=8613 | E=10082 | F=18110 | G=22700 | H=21546 | I=25632
+r40: A=New York, metropolitan | B=42577.809 | C=31871 | D=41154 | E=39058 | F=56834 | G=62619 | H=73849 | I=84768
+r41: A=New York, western | B=6904.583 | C=6279 | D=8868 | E=9387 | F=15338 | G=23889 | H=35944 | I=45386
+r42: A=North Carolina | B=150550.029 | C=150550 | D=135997 | E=152171 | F=217997 | G=208553 | H=173381 | I=196213
+r43: A=North Dakota | B=8573.803 | C=8574 | D=8010 | E=9550 | F=13982 | G=14796 | H=32572 | I=56965
+r44: A=Ohio | B=98251.736 | C=97726 | D=88981 | E=123529 | F=211486 | G=265010 | H=258410 | I=291857
+r45: A=Oklahoma | B=95135.556 | C=94815 | D=89194 | E=94513 | F=148692 | G=122707 | H=124197 | I=127641
+r46: A=Oregon | B=44951.004 | C=44951 | D=53307 | E=40216 | F=69619 | G=79002 | H=67466 | I=68839
+r47: A=Pennsylvania, eastern | B=19255.903 | C=17464 | D=22751 | E=28522 | F=47007 | G=50768 | H=44451 | I=51286
+r48: A=Pennsylvania, western | B=15266.105 | C=14632 | D=14880 | E=18654 | F=39402 | G=50580 | H=52805 | I=54514
+r49: A=Rhode Island | B=4311.849 | C=4235 | D=474 | E=502 | F=2221 | G=4985 | H=8176 | I=9829
+r50: A=South Carolina | B=84033.43 | C=84033 | D=73396 | E=101985 | F=133931 | G=133002 | H=115716 | I=130333
+r51: A=South Dakota | B=14374.342 | C=14374 | D=11904 | E=9127 | F=21337 | G=40939 | H=51583 | I=55914
+r52: A=Tennessee | B=122005.461 | C=122005 | D=99155 | E=137369 | F=179811 | G=168702 | H=208233 | I=164192
+r53: A=Texas, northern | B=376780.131 | C=376780 | D=331440 | E=366785 | F=514411 | G=459331 | H=461459 | I=472563
+r54: A=Texas, southern3 | B=195461.117 | C=185142 | D=212937 | E=244709 | F=289692 | G=310938 | H=270059 | I=268453
+r55: A=Utah | B=100406.3 | C=97289 | D=91305 | E=90202 | F=108136 | G=134810 | H=145890 | I=150930
+r56: A=Vermont | B=2036.63 | C=1749 | D=2004 | E=1505 | F=2515 | G=3231 | H=4068 | I=5268
+r57: A=Virginia | B=115110.857 | C=115111 | D=98490 | E=112641 | F=173768 | G=176726 | H=149962 | I=171551
+r58: A=Washington | B=88079.474 | C=87105 | D=83166 | E=72900 | F=102763 | G=130956 | H=128109 | I=126577
+r59: A=West Virginia | B=18525.62 | C=18526 | D=11837 | E=21674 | F=39671 | G=37461 | H=31377 | I=37017
+r60: A=Wisconsin | B=40136.574 | C=38819 | D=47885 | E=42241 | F=56634 | G=111235 | H=164224 | I=182174
+r61: A=Wyoming | B=8678.129 | C=8253 | D=6064 | E=6832 | F=9862 | G=14764 | H=20007 | I=22265
+r62: A=Puerto Rico | B=23813.599 | C=0 | D=22548 | E=23394 | F=25557 | G=29790 | H=29601 | I=24625
+r63: A=Foreign countries4 | B=13832.753 | C=13308 | D=30419 | E=21201 | F=29264 | G=35073 | H=42118 | I=31756
+r64: A=Total shipmentse, 5 | B=3593108 | C=3451803 | D=3262461 | E=3667835 | F=5163872 | G=5703415 | H=5803477 | I=6074240
+r65: A=1May include revisions to previously published data.
+r66: A=2Of total blended tonnage reported, sales of portland-limestone cement (Type IL) year-to-d...
+r67: A=3Does not include sales of imported cement likely destined to “Texas, southern” by compani...
+r68: A=4Includes U.S. possessions and territories.
+r69: A=5Data may not add to totals shown because of independent rounding.
+
+### Sheet "T2BP2": 68 rows x 8 columns (Excel rows 1..68, columns A..H)
+merged cells: A67:H67, A65:H65, A3:A4, A2:H2, A68:H68, A66:H66, A1:H1, B3:H3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2b—Continued. Blended cement shipments, by destination, January 2025–January 2026.
+r2: A=[Includes imported cement and cement manufactured from imported clinker. Data are in metri...
+r3: A=Destination | B=20251
+r4: B=July | C=August | D=September | E=October | F=November | G=December | H=January–December
+r5: A=Alabama | B=144361 | C=135804 | D=140400 | E=150199 | F=128770 | G=115062 | H=1596190
+r6: A=Alaska | B=3459 | C=2901 | D=3281 | E=3449 | F=2348 | G=2575 | H=37013
+r7: A=Arizona | B=6082 | C=4956 | D=5485 | E=6716 | F=5756 | G=8036 | H=65358
+r8: A=Arkansas | B=74741 | C=67586 | D=66853 | E=77483 | F=61065 | G=61129 | H=702254
+r9: A=California, northern | B=17898 | C=14947 | D=15806 | E=14065 | F=10603 | G=11692 | H=183410
+r10: A=California, southern | B=46440 | C=50238 | D=49034 | E=56827 | F=37704 | G=56623 | H=615036
+r11: A=Colorado | B=231439 | C=210619 | D=200584 | E=235586 | F=160180 | G=126647 | H=2084445
+r12: A=Connecticut | B=32875 | C=35749 | D=37674 | E=39522 | F=31474 | G=21956 | H=308262
+r13: A=Delaware | B=12916 | C=12992 | D=12288 | E=11316 | F=10269 | G=8179 | H=139743
+r14: A=District of Columbia | B=4984 | C=4514 | D=4061 | E=5870 | F=4924 | G=5224 | H=55301
+r15: A=Floridae | B=573697 | C=537756 | D=531790 | E=556683 | F=442674 | G=478220.6213 | H=6434862
+r16: A=Georgiae | B=245131 | C=221119 | D=256227 | E=255067 | F=214468 | G=191220.0282 | H=2669233
+r17: A=Hawaii | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r18: A=Idaho | B=87853 | C=85766 | D=90270 | E=97950 | F=69819 | G=49094 | H=849842
+r19: A=Illinois, excluding Chicago | B=117691 | C=131647 | D=134711 | E=128582 | F=84577 | G=44863 | H=1077888
+r20: A=Illinois, metropolitan Chicago | B=74895 | C=79055 | D=96915 | E=108516 | F=65150 | G=26469 | H=764384
+r21: A=Indiana | B=200493 | C=204646 | D=207636 | E=229273 | F=172525 | G=98527 | H=1994454
+r22: A=Iowa | B=193488 | C=178134 | D=201481 | E=206604 | F=157124 | G=60178 | H=1587232
+r23: A=Kansas | B=105160 | C=117252 | D=93741 | E=108879 | F=90406 | G=65353 | H=1053046
+r24: A=Kentucky | B=119141 | C=129403 | D=127509 | E=140532 | F=84248 | G=72572 | H=1122614
+r25: A=Louisiana | B=136168 | C=132926 | D=141617 | E=130274 | F=116591 | G=99275 | H=1334751
+r26: A=Maine | B=16767 | C=18323 | D=16971 | E=16744 | F=11509 | G=6518 | H=136661
+r27: A=Maryland | B=92337 | C=92325 | D=88221 | E=93147 | F=74608 | G=61182 | H=947202
+r28: A=Massachusetts | B=43463 | C=44141 | D=42713 | E=44483 | F=35378 | G=26985 | H=384045
+r29: A=Michigan | B=195393 | C=195188 | D=201241 | E=207698 | F=130747 | G=60105 | H=1645858
+r30: A=Minnesota | B=193281 | C=181917 | D=198647 | E=204628 | F=109093 | G=45598 | H=1490143
+r31: A=Mississippi | B=71182 | C=74623 | D=77124 | E=76020 | F=67167 | G=59382 | H=789953
+r32: A=Missouri | B=165710 | C=174833 | D=190059 | E=199465 | F=164894 | G=111347 | H=1713701
+r33: A=Montana | B=40565 | C=43904 | D=44530 | E=45554 | F=28134 | G=14204 | H=356340
+r34: A=Nebraska | B=131415 | C=139656 | D=136412 | E=149657 | F=125618 | G=58600 | H=1215066
+r35: A=Nevada | B=25503 | C=20206 | D=19514 | E=23411 | F=20556 | G=18670 | H=236327
+r36: A=New Hampshire | B=5883 | C=6201 | D=6518 | E=8262 | F=7075 | G=4978 | H=62804
+r37: A=New Jersey | B=66911 | C=49334 | D=42164 | E=35272 | F=21107 | G=15953 | H=548023
+r38: A=New Mexico | B=33165 | C=30969 | D=30975 | E=34891 | F=27441 | G=26571 | H=350150
+r39: A=New York, eastern | B=29562 | C=30318 | D=31344 | E=31537 | F=21950 | G=14508 | H=265902
+r40: A=New York, metropolitan | B=92259 | C=91963 | D=74694 | E=67968 | F=58187 | G=47246 | H=790601
+r41: A=New York, western | B=44088 | C=41467 | D=43857 | E=44470 | F=25744 | G=11659 | H=350097
+r42: A=North Carolina | B=223420 | C=180374 | D=219013 | E=214025 | F=189336 | G=164228 | H=2274707
+r43: A=North Dakota | B=62267 | C=56274 | D=66881 | E=61083 | F=33344 | G=9041 | H=424767
+r44: A=Ohio | B=306163 | C=316974 | D=322014 | E=346434 | F=243178 | G=127752 | H=2901788
+r45: A=Oklahoma | B=150687 | C=124305 | D=149851 | E=143482 | F=117784 | G=133986 | H=1527040
+r46: A=Oregon | B=68288 | C=65057 | D=72292 | E=76098 | F=47759 | G=53172 | H=761115
+r47: A=Pennsylvania, eastern | B=61320 | C=52659 | D=50967 | E=52588 | F=38808 | G=26163 | H=527290
+r48: A=Pennsylvania, western | B=64056 | C=62636 | D=61699 | E=68062 | F=45270 | G=21404 | H=553962
+r49: A=Rhode Island | B=6419 | C=7727 | D=7128 | E=7987 | F=7194 | G=4935 | H=67577
+r50: A=South Carolina | B=148296 | C=110618 | D=139207 | E=133061 | F=110243 | G=93429 | H=1423218
+r51: A=South Dakota | B=66146 | C=71620 | D=65027 | E=67676 | F=44299 | G=18118 | H=523690
+r52: A=Tennessee | B=200187 | C=188368 | D=203126 | E=178685 | F=171943 | G=152617 | H=2052388
+r53: A=Texas, northern | B=547162 | C=552366 | D=519918 | E=582450 | F=430756 | G=475010 | H=5713651
+r54: A=Texas, southern2 | B=293698 | C=264072 | D=267767 | E=267473 | F=198789 | G=203426 | H=3092015
+r55: A=Utah | B=155250 | C=148450 | D=158553 | E=163421 | F=134782 | G=120563 | H=1602294
+r56: A=Vermont | B=7156 | C=7021 | D=6385 | E=6795 | F=4658 | G=3150 | H=53755
+r57: A=Virginia | B=173935 | C=174609 | D=177982 | E=201349 | F=161768 | G=120866 | H=1893648
+r58: A=Washington | B=126271 | C=129218 | D=132336 | E=131163 | F=90970 | G=73252 | H=1327681
+r59: A=West Virginia | B=36694 | C=36583 | D=35186 | E=45625 | F=35181 | G=21509 | H=389815
+r60: A=Wisconsin | B=199607 | C=200929 | D=204269 | E=219088 | F=137702 | G=53990 | H=1619978
+r61: A=Wyoming | B=22394 | C=20993 | D=23361 | E=23541 | F=17529 | G=10907 | H=198519
+r62: A=Puerto Rico | B=27400 | C=25806 | D=24263 | E=27782 | F=24331 | G=22404 | H=307499
+r63: A=Foreign countries3 | B=52589 | C=42307 | D=32473 | E=40215 | F=29463 | G=20042 | H=406920
+r64: A=Total shipmentse, 4 | B=6675803 | C=6432345 | D=6602043 | E=6904683 | F=5194970 | G=4116363 | H=65601508
+r65: A=1May include revisions to previously published data.
+r66: A=2Does not include sales of imported cement likely destined to “Texas, southern” by compani...
+r67: A=3Includes U.S. possessions and territories.
+r68: A=4Data may not add to totals shown because of independent rounding.
+
+### Sheet "T2CP1": 68 rows x 9 columns (Excel rows 1..68, columns A..I)
+merged cells: A65:I65, A2:I2, A68:I68, C3:I3, A3:A4, A66:I66, A1:I1, A67:I67
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2c. Masonry cement shipments, by destination, January 2025–January 2026.
+r2: A=[Includes imported cement and cement manufactured from imported clinker. Data are in metri...
+r3: A=Destination | B=2026 | C=20251
+r4: B=January | C=January | D=February | E=March | F=April | G=May | H=June | I=July
+r5: A=Alabama | B=4820 | C=4075 | D=4886 | E=5580 | F=5938 | G=5321 | H=4598 | I=5411
+r6: A=Alaska | B=0 | C=0 | D=93 | E=0 | F=0 | G=188 | H=93 | I=0
+r7: A=Arizona | B=3035 | C=3918 | D=3731 | E=3943 | F=4410 | G=4084 | H=4219 | I=4027
+r8: A=Arkansas | B=1814 | C=1747 | D=1693 | E=2336 | F=2737 | G=2028 | H=2672 | I=2537
+r9: A=California, northern | B=1212 | C=1582 | D=1581 | E=1270 | F=2038 | G=1801 | H=1172 | I=2081
+r10: A=California, southern | B=9476 | C=10485 | D=7922 | E=8925 | F=10718 | G=10585 | H=9288 | I=10164
+r11: A=Colorado | B=1935 | C=1432 | D=1467 | E=1569 | F=1381 | G=3243 | H=4683 | I=3260
+r12: A=Connecticut | B=495 | C=986 | D=318 | E=1370 | F=1614 | G=1330 | H=1402 | I=1652
+r13: A=Delaware | B=218 | C=191 | D=178 | E=413 | F=317 | G=297 | H=287 | I=339
+r14: A=District of Columbia | B=0 | C=0 | D=0 | E=22 | F=0 | G=0 | H=0 | I=0
+r15: A=Floridae | B=40949 | C=40450 | D=45287 | E=46579 | F=45007 | G=49537 | H=47142 | I=53160
+r16: A=Georgia | B=9593 | C=8755 | D=9556 | E=11865 | F=13259 | G=10954 | H=12154 | I=11255
+r17: A=Hawaii | B=34 | C=132 | D=117 | E=91 | F=97 | G=102 | H=95 | I=103
+r18: A=Idaho | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r19: A=Illinois, excluding Chicago | B=139 | C=45 | D=289 | E=219 | F=306 | G=148 | H=373 | I=247
+r20: A=Illinois, metropolitan Chicago | B=320 | C=426 | D=310 | E=1169 | F=1080 | G=1161 | H=1063 | I=1227
+r21: A=Indiana | B=2429 | C=1506 | D=2710 | E=3975 | F=3663 | G=4585 | H=4108 | I=3408
+r22: A=Iowa | B=70 | C=70 | D=71 | E=94 | F=73 | G=120 | H=47 | I=72
+r23: A=Kansas | B=91 | C=171 | D=88 | E=114 | F=115 | G=184 | H=131 | I=184
+r24: A=Kentucky | B=2891 | C=2118 | D=2418 | E=4764 | F=4336 | G=5004 | H=4095 | I=4357
+r25: A=Louisiana | B=1678 | C=1814 | D=1788 | E=1919 | F=2050 | G=2087 | H=2323 | I=2200
+r26: A=Maine | B=0 | C=8 | D=0 | E=5 | F=9 | G=8 | H=28 | I=20
+r27: A=Maryland | B=1643 | C=1295 | D=1956 | E=2151 | F=2502 | G=2645 | H=2528 | I=2631
+r28: A=Massachusetts | B=60 | C=207 | D=329 | E=435 | F=642 | G=721 | H=715 | I=370
+r29: A=Michigan | B=1748 | C=2008 | D=2181 | E=2840 | F=4213 | G=3852 | H=3990 | I=4309
+r30: A=Minnesota | B=0 | C=0 | D=0 | E=0 | F=27 | G=190 | H=27 | I=30
+r31: A=Mississippi | B=1483 | C=1754 | D=1485 | E=1948 | F=2087 | G=1485 | H=1613 | I=2470
+r32: A=Missouri | B=263 | C=278 | D=173 | E=367 | F=335 | G=355 | H=357 | I=359
+r33: A=Montana | B=0 | C=34 | D=35 | E=103 | F=141 | G=35 | H=0 | I=104
+r34: A=Nebraska | B=0 | C=0 | D=0 | E=0 | F=23 | G=0 | H=23 | I=0
+r35: A=Nevada | B=142 | C=23 | D=166 | E=119 | F=96 | G=144 | H=191 | I=98
+r36: A=New Hampshire | B=0 | C=58 | D=67 | E=336 | F=299 | G=405 | H=479 | I=291
+r37: A=New Jersey | B=1756 | C=1569 | D=1639 | E=2896 | F=3329 | G=2678 | H=3031 | I=3037
+r38: A=New Mexico | B=572 | C=542 | D=321 | E=380 | F=209 | G=365 | H=557 | I=374
+r39: A=New York, eastern | B=177 | C=260 | D=240 | E=614 | F=663 | G=573 | H=629 | I=628
+r40: A=New York, metropolitan | B=990 | C=1357 | D=1334 | E=2448 | F=3061 | G=2840 | H=2547 | I=2752
+r41: A=New York, western | B=139 | C=276 | D=311 | E=472 | F=591 | G=674 | H=639 | I=872
+r42: A=North Carolina | B=10685 | C=9481 | D=10594 | E=13146 | F=12958 | G=11247 | H=11046 | I=13359
+r43: A=North Dakota | B=0 | C=22 | D=0 | E=22 | F=21 | G=21 | H=63 | I=21
+r44: A=Ohio | B=3638 | C=2687 | D=3605 | E=5786 | F=6638 | G=3561 | H=6312 | I=6724
+r45: A=Oklahoma | B=2244 | C=3674 | D=2171 | E=2527 | F=2712 | G=2329 | H=2451 | I=2955
+r46: A=Oregon | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r47: A=Pennsylvania, eastern | B=1217 | C=1557 | D=1677 | E=3585 | F=3764 | G=3337 | H=3160 | I=3409
+r48: A=Pennsylvania, western | B=394 | C=568 | D=538 | E=1271 | F=1446 | G=1861 | H=1232 | I=1589
+r49: A=Rhode Island | B=3 | C=11 | D=0 | E=4 | F=24 | G=15 | H=9 | I=11
+r50: A=South Carolina | B=5213 | C=5711 | D=5938 | E=6484 | F=7003 | G=6460 | H=5117 | I=6895
+r51: A=South Dakota | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r52: A=Tennessee | B=7835 | C=7482 | D=8554 | E=11924 | F=11617 | G=10435 | H=10745 | I=12170
+r53: A=Texas, northerne | B=5659 | C=7283 | D=8070 | E=9014 | F=8586 | G=8696 | H=8283 | I=8512
+r54: A=Texas, southerne, 2 | B=8130 | C=9392 | D=8299 | E=9595 | F=9825 | G=10111 | H=9319 | I=10359
+r55: A=Utah | B=1129 | C=2006 | D=1308 | E=1407 | F=2129 | G=2826 | H=2577 | I=2708
+r56: A=Vermont | B=0 | C=0 | D=0 | E=0 | F=13 | G=2 | H=0 | I=0
+r57: A=Virginia | B=2838 | C=3197 | D=3099 | E=4361 | F=4656 | G=3898 | H=4102 | I=4590
+r58: A=Washington | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r59: A=West Virginia | B=187 | C=103 | D=241 | E=389 | F=429 | G=460 | H=425 | I=471
+r60: A=Wisconsin | B=189 | C=73 | D=146 | E=266 | F=326 | G=293 | H=192 | I=562
+r61: A=Wyoming | B=2266 | C=1201 | D=1054 | E=1816 | F=2091 | G=3987 | H=4971 | I=1508
+r62: A=Puerto Rico | B=272 | C=66 | D=86 | E=126 | F=168 | G=186 | H=283 | I=278
+r63: A=Foreign countries3 | B=138 | C=140 | D=130 | E=523 | F=184 | G=277 | H=276 | I=298
+r64: A=Total shipmentse, 4 | B=142211 | C=144225 | D=150255 | E=183575 | F=191952 | G=189730 | H=187861 | I=200451
+r65: A=1May include revisions to previously published data.
+r66: A=2Does not include sales of imported cement likely destined to “Texas, southern” by compani...
+r67: A=3Includes U.S. possessions and territories.
+r68: A=4Data may not add to totals shown because of independent rounding.
+
+### Sheet "T2CP2": 68 rows x 7 columns (Excel rows 1..68, columns A..G)
+merged cells: B3:G3, A66:G66, A1:G1, A67:G67, A3:A4, A2:G2, A65:G65, A68:G68
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2c—Continued. Masonry cement shipments, by destination, January 2025–January 2026.
+r2: A=[Includes imported cement and cement manufactured from imported clinker. Data are in metri...
+r3: A=Destination | B=20251
+r4: B=August | C=September | D=October | E=November | F=December | G=January–December
+r5: A=Alabama | B=4867 | C=5156 | D=5621 | E=4320 | F=5239 | G=61012
+r6: A=Alaska | B=93 | C=187 | D=93 | E=0 | F=93 | G=840
+r7: A=Arizona | B=2920 | C=3803 | D=3186 | E=2224 | F=1970 | G=42435
+r8: A=Arkansas | B=2680 | C=2038 | D=2648 | E=1686 | F=1349 | G=26151
+r9: A=California, northern | B=1653 | C=1542 | D=1652 | E=694 | F=1410 | G=18477
+r10: A=California, southern | B=9279 | C=9957 | D=9882 | E=7624 | F=7769 | G=112599
+r11: A=Colorado | B=2266 | C=2678 | D=2297 | E=1674 | F=2456 | G=28405
+r12: A=Connecticut | B=1737 | C=1901 | D=1680 | E=847 | F=541 | G=15379
+r13: A=Delaware | B=286 | C=297 | D=331 | E=197 | F=245 | G=3376
+r14: A=District of Columbia | B=0 | C=0 | D=0 | E=0 | F=0 | G=22
+r15: A=Floridae | B=50558 | C=47257 | D=46569 | E=38498 | F=39833 | G=549876
+r16: A=Georgia | B=9924 | C=11440 | D=11920 | E=8807 | F=8604 | G=128495
+r17: A=Hawaii | B=117 | C=105 | D=87 | E=81 | F=91 | G=1218
+r18: A=Idaho | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r19: A=Illinois, excluding Chicago | B=373 | C=370 | D=289 | E=235 | F=103 | G=2996
+r20: A=Illinois, metropolitan Chicago | B=1149 | C=1102 | D=1328 | E=889 | F=372 | G=11278
+r21: A=Indiana | B=4062 | C=2888 | D=4434 | E=2698 | F=2312 | G=40350
+r22: A=Iowa | B=191 | C=71 | D=46 | E=0 | F=0 | G=855
+r23: A=Kansas | B=164 | C=165 | D=171 | E=138 | F=87 | G=1712
+r24: A=Kentucky | B=3846 | C=4011 | D=4081 | E=3256 | F=2892 | G=45177
+r25: A=Louisiana | B=2129 | C=2030 | D=1956 | E=1784 | F=1266 | G=23346
+r26: A=Maine | B=5 | C=5 | D=13 | E=0 | F=11 | G=113
+r27: A=Maryland | B=2650 | C=2478 | D=2893 | E=1950 | F=2035 | G=27714
+r28: A=Massachusetts | B=772 | C=581 | D=652 | E=339 | F=433 | G=6197
+r29: A=Michigan | B=4171 | C=4360 | D=4548 | E=3060 | F=1774 | G=41306
+r30: A=Minnesota | B=29 | C=18 | D=3 | E=15 | F=0 | G=338
+r31: A=Mississippi | B=1562 | C=1656 | D=2051 | E=1379 | F=1144 | G=20633
+r32: A=Missouri | B=525 | C=411 | D=252 | E=386 | F=346 | G=4144
+r33: A=Montana | B=35 | C=0 | D=0 | E=0 | F=0 | G=489
+r34: A=Nebraska | B=0 | C=0 | D=0 | E=0 | F=23 | G=68
+r35: A=Nevada | B=119 | C=95 | D=165 | E=72 | F=119 | G=1407
+r36: A=New Hampshire | B=486 | C=445 | D=324 | E=347 | F=112 | G=3650
+r37: A=New Jersey | B=3328 | C=3465 | D=3307 | E=2596 | F=2030 | G=32906
+r38: A=New Mexico | B=297 | C=332 | D=347 | E=325 | F=401 | G=4449
+r39: A=New York, eastern | B=621 | C=513 | D=563 | E=383 | F=204 | G=5892
+r40: A=New York, metropolitan | B=3144 | C=3246 | D=2810 | E=2163 | F=1288 | G=28992
+r41: A=New York, western | B=780 | C=634 | D=679 | E=408 | F=230 | G=6565
+r42: A=North Carolina | B=11067 | C=12639 | D=12093 | E=8860 | F=8266 | G=134757
+r43: A=North Dakota | B=61 | C=62 | D=0 | E=44 | F=0 | G=335
+r44: A=Ohio | B=6321 | C=6765 | D=6895 | E=4476 | F=3612 | G=63382
+r45: A=Oklahoma | B=2785 | C=2403 | D=2662 | E=1687 | F=2033 | G=30389
+r46: A=Oregon | B=200 | C=164 | D=0 | E=0 | F=0 | G=365
+r47: A=Pennsylvania, eastern | B=3338 | C=3725 | D=4162 | E=2694 | F=1350 | G=35759
+r48: A=Pennsylvania, western | B=1340 | C=1226 | D=1057 | E=938 | F=559 | G=13624
+r49: A=Rhode Island | B=0 | C=8 | D=4 | E=12 | F=4 | G=100
+r50: A=South Carolina | B=5781 | C=6011 | D=6734 | E=4459 | F=4734 | G=71325
+r51: A=South Dakota | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r52: A=Tennessee | B=10992 | C=10938 | D=10652 | E=8100 | F=7795 | G=121403
+r53: A=Texas, northerne | B=8693 | C=7987 | D=7846 | E=4772 | F=6430 | G=94171
+r54: A=Texas, southerne, 2 | B=10805 | C=8852 | D=9671 | E=7713 | F=6821 | G=110761
+r55: A=Utah | B=2529 | C=2845 | D=2275 | E=1546 | F=1725 | G=25882
+r56: A=Vermont | B=0 | C=3 | D=8 | E=0 | F=0 | G=25
+r57: A=Virginia | B=4611 | C=4323 | D=4890 | E=3108 | F=2928 | G=47763
+r58: A=Washington | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r59: A=West Virginia | B=457 | C=523 | D=489 | E=372 | F=155 | G=4513
+r60: A=Wisconsin | B=365 | C=346 | D=483 | E=290 | F=49 | G=3390
+r61: A=Wyoming | B=1623 | C=1549 | D=2125 | E=1725 | F=1928 | G=25577
+r62: A=Puerto Rico | B=261 | C=242 | D=261 | E=216 | F=266 | G=2439
+r63: A=Foreign countries3 | B=164 | C=211 | D=218 | E=238 | F=138 | G=2795
+r64: A=Total shipmentse, 4 | B=188213 | C=186060 | D=189402 | E=140322 | F=135572 | G=2087618
+r65: A=1May include revisions to previously published data.
+r66: A=2Does not include sales of imported cement likely destined to “Texas, southern” by compani...
+r67: A=3Includes U.S. possessions and territories.
+r68: A=4Data may not add to totals shown because of independent rounding.
+
+### Sheet "T3": 68 rows x 10 columns (Excel rows 1..68, columns A..J)
+merged cells: A1:J1, I3:J4, A67:J67, A3:A5, A2:J2, A68:J68, A66:J66
+(whole sheet shown; Excel row numbers)
+r1: A=Table 3. Shipments of portland plus blended cement by destination for January (2021–2026).
+r2: A=[Data are in thousand metric tons.]
+r3: A=Destination | I=Percent rate of change to current year from
+r4: (blank)
+r5: B=2026 | C=2021 | D=2022 | E=2023 | F=2024 | G=20251 | H=5-Year average | I=2025 | J=5-Year average
+r6: A=Alabama | B=113 | C=105 | D=125 | E=117 | F=103 | G=111 | H=112 | I=2.2 | J=0.6
+r7: A=Alaska | B=7 | C=5 | D=6 | E=7 | F=6 | G=8 | H=7 | I=-13.8 | J=3.3
+r8: A=Arizona | B=235 | C=198 | D=273 | E=262 | F=265 | G=248 | H=249 | I=-5.1 | J=-5.6
+r9: A=Arkansas | B=59 | C=71 | D=62 | E=70 | F=46 | G=53 | H=61 | I=11.5 | J=-2.5
+r10: A=California, northern | B=205 | C=264 | D=276 | E=146 | F=199 | G=229 | H=223 | I=-10.3 | J=-7.8
+r11: A=California, southern | B=381 | C=418 | D=504 | E=352 | F=471 | G=436 | H=436 | I=-12.7 | J=-12.7
+r12: A=Colorado | B=122 | C=146 | D=133 | E=104 | F=111 | G=98 | H=118 | I=24.3 | J=2.8
+r13: A=Connecticut | B=25 | C=34 | D=24 | E=31 | F=30 | G=30 | H=30 | I=-17.9 | J=-17.3
+r14: A=Delaware | B=12 | C=21 | D=10 | E=17 | F=12 | G=9 | H=14 | I=35.1 | J=-16
+r15: A=District of Columbia | B=4 | C=17 | D=10 | E=15 | F=7 | G=3 | H=10 | I=27.6 | J=-65.4
+r16: A=Florida | B=633 | C=664 | D=772 | E=730 | F=734 | G=599 | H=700 | I=5.7 | J=-9.6
+r17: A=Georgia | B=210 | C=235 | D=279 | E=291 | F=239 | G=197 | H=248 | I=6.9 | J=-15.4
+r18: A=Hawaii | B=24 | C=21 | D=18 | E=24 | F=23 | G=23 | H=22 | I=2.7 | J=9.3
+r19: A=Idaho | B=43 | C=35 | D=31 | E=31 | F=29 | G=37 | H=32 | I=18.4 | J=33.9
+r20: A=Illinois, excluding Chicago | B=52 | C=43 | D=47 | E=58 | F=45 | G=43 | H=47 | I=19.4 | J=9.5
+r21: A=Illinois, metropolitan Chicago | B=39 | C=71 | D=40 | E=57 | F=37 | G=37 | H=48 | I=5.3 | J=-18.8
+r22: A=Indiana | B=92 | C=109 | D=88 | E=119 | F=77 | G=71 | H=93 | I=30.3 | J=-0.7
+r23: A=Iowa | B=67 | C=48 | D=55 | E=58 | F=43 | G=52 | H=51 | I=28.5 | J=30.1
+r24: A=Kansas | B=65 | C=78 | D=63 | E=75 | F=39 | G=52 | H=61 | I=25.4 | J=5.6
+r25: A=Kentucky | B=63 | C=76 | D=67 | E=83 | F=54 | G=43 | H=64 | I=48.8 | J=-1.7
+r26: A=Louisiana | B=130 | C=128 | D=170 | E=136 | F=95 | G=92 | H=124 | I=41.2 | J=4.7
+r27: A=Maine | B=9 | C=13 | D=8 | E=10 | F=10 | G=10 | H=10 | I=-12.4 | J=-16.4
+r28: A=Maryland | B=51 | C=94 | D=68 | E=90 | F=72 | G=52 | H=75 | I=-0.6 | J=-31.6
+r29: A=Massachusetts | B=38 | C=66 | D=56 | E=65 | F=52 | G=49 | H=58 | I=-21.6 | J=-34
+r30: A=Michigan | B=59 | C=81 | D=61 | E=82 | F=60 | G=61 | H=69 | I=-3.4 | J=-14.2
+r31: A=Minnesota | B=41 | C=59 | D=42 | E=40 | F=46 | G=47 | H=47 | I=-12.7 | J=-12
+r32: A=Mississippi | B=66 | C=60 | D=54 | E=47 | F=41 | G=52 | H=51 | I=27.6 | J=29.8
+r33: A=Missouri | B=101 | C=111 | D=85 | E=111 | F=67 | G=58 | H=86 | I=74 | J=16.4
+r34: A=Montana | B=14 | C=17 | D=12 | E=15 | F=11 | G=10 | H=13 | I=35.4 | J=4.8
+r35: A=Nebraska | B=42 | C=37 | D=37 | E=38 | F=27 | G=36 | H=35 | I=16.9 | J=19.4
+r36: A=Nevada | B=108 | C=134 | D=133 | E=109 | F=125 | G=133 | H=127 | I=-18.8 | J=-14.8
+r37: A=New Hampshire | B=10 | C=11 | D=8 | E=11 | F=10 | G=10 | H=10 | I=1.8 | J=-0.7
+r38: A=New Jersey | B=70 | C=98 | D=93 | E=104 | F=74 | G=62 | H=86 | I=13.8 | J=-18.6
+r39: A=New Mexico | B=59 | C=54 | D=63 | E=59 | F=50 | G=66 | H=58 | I=-10 | J=1.2
+r40: A=New York, eastern | B=25 | C=24 | D=26 | E=41 | F=33 | G=30 | H=31 | I=-16.1 | J=-17.9
+r41: A=New York, metropolitan | B=84 | C=116 | D=86 | E=114 | F=104 | G=86 | H=101 | I=-1.9 | J=-16.7
+r42: A=New York, western | B=15 | C=24 | D=15 | E=31 | F=23 | G=14 | H=21 | I=6.8 | J=-30.7
+r43: A=North Carolina | B=174 | C=195 | D=189 | E=224 | F=208 | G=178 | H=199 | I=-2.4 | J=-12.5
+r44: A=North Dakota | B=13 | C=8 | D=13 | E=15 | F=13 | G=12 | H=12 | I=7.3 | J=9.9
+r45: A=Ohio | B=120 | C=153 | D=128 | E=145 | F=126 | G=107 | H=132 | I=11.5 | J=-9.2
+r46: A=Oklahoma | B=104 | C=131 | D=123 | E=121 | F=71 | G=99 | H=109 | I=4.6 | J=-4.9
+r47: A=Oregon | B=49 | C=54 | D=72 | E=60 | F=43 | G=58 | H=57 | I=-15.5 | J=-15
+r48: A=Pennsylvania, eastern | B=72 | C=124 | D=91 | E=106 | F=83 | G=71 | H=95 | I=0.6 | J=-24.5
+r49: A=Pennsylvania, western | B=28 | C=47 | D=31 | E=45 | F=36 | G=27 | H=37 | I=5.3 | J=-24.4
+r50: A=Rhode Island | B=8 | C=6 | D=5 | E=7 | F=6 | G=6 | H=6 | I=24.5 | J=30.8
+r51: A=South Carolina | B=118 | C=126 | D=123 | E=151 | F=127 | G=109 | H=127 | I=8 | J=-7.4
+r52: A=South Dakota | B=15 | C=14 | D=13 | E=11 | F=12 | G=13 | H=13 | I=15.8 | J=20.6
+r53: A=Tennessee | B=124 | C=179 | D=143 | E=158 | F=94 | G=106 | H=136 | I=16.5 | J=-9
+r54: A=Texas, northern | B=525 | C=583 | D=651 | E=661 | F=454 | G=521 | H=574 | I=0.8 | J=-8.5
+r55: A=Texas, southern | B=736 | C=713 | D=707 | E=823 | F=649 | G=733 | H=725 | I=0.5 | J=1.5
+r56: A=Utah | B=111 | C=116 | D=120 | E=72 | F=92 | G=97 | H=99 | I=13.8 | J=11.4
+r57: A=Vermont | B=3 | C=4 | D=3 | E=6 | F=5 | G=4 | H=4 | I=-27 | J=-30.2
+r58: A=Virginia | B=133 | C=157 | D=124 | E=165 | F=141 | G=122 | H=142 | I=8.4 | J=-6.5
+r59: A=Washington | B=101 | C=142 | D=106 | E=122 | F=90 | G=91 | H=110 | I=11.2 | J=-8.5
+r60: A=West Virginia | B=23 | C=22 | D=17 | E=25 | F=18 | G=16 | H=20 | I=43.6 | J=15.7
+r61: A=Wisconsin | B=45 | C=52 | D=45 | E=59 | F=46 | G=54 | H=51 | I=-17.1 | J=-12.3
+r62: A=Wyoming | B=15 | C=9 | D=11 | E=8 | F=9 | G=8 | H=9 | I=84.9 | J=67.7
+r63: A=Puerto Rico | B=54 | C=52 | D=46 | E=49 | F=45 | G=52 | H=49 | I=3.3 | J=9.4
+r64: A=Foreign countries2 | B=26 | C=19 | D=31 | E=73 | F=73 | G=37 | H=47 | I=-26.1 | J=-44.4
+r65: A=Total3 | B=5967 | C=6695 | D=6692 | E=6855 | F=5914 | G=5765 | H=6384 | I=3.5 | J=-6.5
+r66: A=1May include revisions to previously published data.
+r67: A=2Includes U.S. possessions and territories.
+r68: A=3Data may not add to totals shown because of independent rounding.
+
+### Sheet "T4P1": 39 rows x 8 columns (Excel rows 1..39, columns A..H)
+merged cells: A12:H12, A1:H1, A30:H30, A39:H39, A23:H23, A7:H7, A25:H25, A38:H38, A3:A4, A2:H2, C3:H3, A5:H5, A37:H37, A17:H17
+(whole sheet shown; Excel row numbers)
+r1: A=Table 4. Clinker production, by district, January 2025–January 2026.
+r2: A=[Data are in metric tons.]
+r3: A=District | B=2026 | C=20251
+r4: B=January | C=January | D=February | E=March | F=April | G=May | H=June
+r5: A=New England and Middle Atlantic
+r6: A=Maine, New York, Pennsylvania | B=146084.8659 | C=137865 | D=94012 | E=184383 | F=331512 | G=444474 | H=345262
+r7: A=East North Central
+r8: A=Illinois | B=108090.1546 | C=62869 | D=57230 | E=65815 | F=40143 | G=99974 | H=100454
+r9: A=Indiana, Ohio | B=210740.8295 | C=210611 | D=139865 | E=305371 | F=204293 | G=313169 | H=268553
+r10: A=Michigan | B=173996.2188 | C=255884 | D=145424 | E=171154 | F=225483 | G=263827 | H=314755
+r11: A=District subtotal2 | B=492827.2028 | C=529364 | D=342519 | E=542340 | F=469918 | G=676970 | H=683762
+r12: A=West North Central
+r13: A=Iowa, Nebraska, South Dakota | B=214882 | C=214731 | D=161135 | E=117481 | F=70053 | G=251096 | H=269990
+r14: A=Kansas | B=108476 | C=108350 | D=94986 | E=178886 | F=145453 | G=213059 | H=179780
+r15: A=Missouri | B=746493 | C=628533 | D=377201 | E=271316 | F=452985 | G=755417 | H=731331
+r16: A=District subtotal2 | B=1069851 | C=951613 | D=633322 | E=567684 | F=668492 | G=1219572 | H=1181101
+r17: A=South Atlantic
+r18: A=Florida | B=375370 | C=429836 | D=490740 | E=429255 | F=363554 | G=504886 | H=475333
+r19: A=Georgia, Maryland, Virginia, West Virginia | B=177935 | C=128803 | D=278624 | E=373616 | F=393833 | G=441791 | H=468791
+r20: A=Puerto Rico | B=W | C=W | D=W | E=W | F=W | G=W | H=W
+r21: A=South Carolina | B=195995 | C=126056 | D=217822 | E=197960 | F=241993 | G=166190 | H=208394
+r22: A=District subtotale, 2, 3 | B=749301 | C=684695 | D=987186 | E=1000832 | F=999381 | G=1112866 | H=1152518
+r23: A=East South Central
+r24: A=Alabama, Kentucky, Tennessee | B=353981 | C=355504 | D=280371 | E=540840 | F=568356 | G=608082 | H=527500
+r25: A=West South Central
+r26: A=Arkansas and Oklahoma | B=126891.5583 | C=89456 | D=83072 | E=198665 | F=183517 | G=163780 | H=173843
+r27: A=Texas, northern | B=359663.3692 | C=229459 | D=204724 | E=484256 | F=492579 | G=373100 | H=441907
+r28: A=Texas, southerne | B=366845.5508 | C=287158 | D=219384 | E=292706 | F=322734 | G=307668 | H=312286
+r29: A=District subtotale, 2 | B=853400.4783 | C=606073 | D=507181 | E=975627 | F=998829 | G=844548 | H=928035
+r30: A=Mountain and Pacific
+r31: A=Arizona and New Mexico | B=127341.522 | C=123096 | D=171384 | E=118819 | F=168657 | G=216828 | H=159665
+r32: A=California | B=502115.8674 | C=533038 | D=488478 | E=536326 | F=530025 | G=759272 | H=725888
+r33: A=Colorado and Wyoming | B=126225.6847 | C=112761 | D=33745 | E=239516 | F=253326 | G=216552 | H=266976
+r34: A=Idaho, Montana, Nevada, Oregon, Utah, Washington | B=284553.9158 | C=219366 | D=149677 | E=214269 | F=259847 | G=306599 | H=324326
+r35: A=District subtotal2 | B=1040236.99 | C=988262 | D=843284 | E=1108930 | F=1211855 | G=1499251 | H=1476856
+r36: A=Grand totale, 2, 3 | B=4705682 | C=4253376 | D=3687875.612 | E=4920635 | F=5248342 | G=6405764 | H=6295035
+r37: A=1May include revisions to previously published data.
+r38: A=2Data may not add to totals shown because of independent rounding.
+r39: A=3Excludes Puerto Rico.
+
+### Sheet "T4P2": 39 rows x 8 columns (Excel rows 1..39, columns A..H)
+merged cells: A12:H12, A1:H1, A30:H30, A39:H39, A7:H7, A25:H25, A38:H38, A2:H2, A3:A4, A37:H37, A5:H5, A23:H23, B3:H3, A17:H17
+(whole sheet shown; Excel row numbers)
+r1: A=Table 4—Continued. Clinker production, by district, January 2025–January 2026.
+r2: A=[Data are in metric tons.]
+r3: A=District | B=20251
+r4: B=July | C=August | D=September | E=October | F=November | G=December | H=January–December
+r5: A=New England and Middle Atlantic
+r6: A=Maine, New York, Pennsylvania | B=358359 | C=403363 | D=364695 | E=451394 | F=396013 | G=318876 | H=3830208
+r7: A=East North Central
+r8: A=Illinois | B=109226 | C=97934 | D=104412 | E=110968 | F=95711 | G=112289 | H=1057024
+r9: A=Indiana, Ohio | B=334407 | C=296838 | D=311818 | E=367446 | F=348578 | G=290296 | H=3391247
+r10: A=Michigan | B=266691 | C=231047 | D=285502 | E=286270 | F=283033 | G=279114 | H=3008185
+r11: A=District subtotal2 | B=710324 | C=625820 | D=701732 | E=764684 | F=727323 | G=681699 | H=7456455
+r12: A=West North Central
+r13: A=Iowa, Nebraska, South Dakota | B=228776 | C=291942 | D=220782 | E=286555 | F=251566 | G=274831 | H=2638937
+r14: A=Kansas | B=220229 | C=193469 | D=196082 | E=209922 | F=196872 | G=221676 | H=2158763
+r15: A=Missouri | B=818730 | C=804129 | D=781049 | E=764284 | F=775114 | G=763424 | H=7923514
+r16: A=District subtotal2 | B=1267734 | C=1289540 | D=1197912 | E=1260761 | F=1223552 | G=1259931 | H=12721214
+r17: A=South Atlantic
+r18: A=Florida | B=514863 | C=404849 | D=484192 | E=451596 | F=471147 | G=488731 | H=5508982
+r19: A=Georgia, Maryland, Virginia, West Virginia | B=401151 | C=469207 | D=449823 | E=441665 | F=426599 | G=404380 | H=4678283
+r20: A=Puerto Rico | B=W | C=W | D=W | E=W | F=W | G=W | H=W
+r21: A=South Carolina | B=272339 | C=247897 | D=189070 | E=256202 | F=237116 | G=229823 | H=2590862
+r22: A=District subtotale, 2, 3 | B=1188352 | C=1121953 | D=1123085 | E=1149462 | F=1134863 | G=1122934 | H=12778127
+r23: A=East South Central
+r24: A=Alabama, Kentucky, Tennessee | B=575619 | C=577505 | D=572381 | E=570704 | F=665317 | G=519322 | H=6361500
+r25: A=West South Central
+r26: A=Arkansas and Oklahoma | B=209207 | C=193717 | D=182720 | E=185076 | F=200501 | G=162894 | H=2026447
+r27: A=Texas, northern | B=444932 | C=460035 | D=436031 | E=405218 | F=485904 | G=407603 | H=4865747
+r28: A=Texas, southerne | B=308759 | C=333852 | D=322762 | E=323996 | F=306794 | G=312570 | H=3650669
+r29: A=District subtotale, 2 | B=962899 | C=987604 | D=941513 | E=914290 | F=993199 | G=883066 | H=10542864
+r30: A=Mountain and Pacific
+r31: A=Arizona and New Mexico | B=214511 | C=213137 | D=170446 | E=174960 | F=224646 | G=235897 | H=2192046
+r32: A=California | B=771251 | C=681689 | D=737808 | E=675477 | F=628898 | G=683890 | H=7752041
+r33: A=Colorado and Wyoming | B=261264 | C=180250 | D=159179 | E=243429 | F=260279 | G=244362 | H=2471640
+r34: A=Idaho, Montana, Nevada, Oregon, Utah, Washington | B=333989 | C=291601 | D=315571 | E=351755 | F=302101 | G=299013 | H=3368113
+r35: A=District subtotal2 | B=1581015 | C=1366677 | D=1383005 | E=1445620 | F=1415924 | G=1463162 | H=15783840
+r36: A=Grand totale, 2, 3 | B=6644302 | C=6372462 | D=6284322 | E=6556914 | F=6556190 | G=6248991 | H=69474208
+r37: A=1May include revisions to previously published data.
+r38: A=2Data may not add to totals shown because of independent rounding.
+r39: A=3Excludes Puerto Rico.
+
+### Sheet "T5P1": 38 rows x 9 columns (Excel rows 1..38, columns A..I)
+merged cells: A2:I2, A37:I37, A1:I1, A34:I34, A38:I38
+(whole sheet shown; Excel row numbers)
+r1: A=Table 5. Hydraulic cement and clinker imported in the United States by customs district an...
+r2: A=[Includes white cement and clinker. Data are in metric tons, unless otherwise specified]
+r3: A=Customs district | B=Algeria | C=Canada | D=China | E=Colombia | F=Croatia | G=Denmark | H=Egypt | I=France
+r4: A=Buffalo, NY | B=0 | C=14262 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r5: A=Charleston, SC | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r6: A=Chicago, IL | B=0 | C=0 | D=160 | E=0 | F=0 | G=0 | H=0 | I=38
+r7: A=Cleveland, OH | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r8: A=Columbia-Snake, OR | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r9: A=Detroit, MI1 | B=0 | C=28923 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r10: A=El Paso, TX | B=0 | C=0 | D=16 | E=0 | F=0 | G=0 | H=0 | I=0
+r11: A=Great Falls, MT | B=0 | C=7780 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r12: A=Honolulu, HI | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r13: A=Houston-Galveston, TX | B=0 | C=0 | D=108 | E=0 | F=114 | G=0 | H=99646 | I=0
+r14: A=Laredo, TX | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r15: A=Los Angeles, CA | B=0 | C=0 | D=0 | E=0 | F=137 | G=0 | H=7616 | I=0
+r16: A=Miami, FL | B=19590 | C=0 | D=0 | E=0 | F=0 | G=172 | H=0 | I=0
+r17: A=Mobile, AL | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r18: A=New Orleans, LA | B=0 | C=0 | D=0 | E=0 | F=4963 | G=0 | H=0 | I=38
+r19: A=New York City, NY | B=0 | C=40286 | D=27 | E=0 | F=0 | G=0 | H=0 | I=0
+r20: A=Nogales, AZ | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r21: A=Norfolk, VA | B=0 | C=0 | D=18 | E=22049 | F=0 | G=0 | H=0 | I=19211
+r22: A=Ogdensburg, NY | B=0 | C=8603 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r23: A=Pembina, ND | B=0 | C=10723 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r24: A=Philadelphia, PA | B=7910 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r25: A=Portland, ME | B=0 | C=11517 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r26: A=Providence, RI | B=0 | C=7502 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r27: A=San Francisco, CA | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r28: A=San Juan, PR | B=0 | C=0 | D=20 | E=17703 | F=0 | G=0 | H=1395 | I=0
+r29: A=Savannah, GA | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r30: A=Seattle, WA1 | B=0 | C=30604 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r31: A=St. Albans, VT | B=0 | C=9974 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r32: A=St. Louis, MO | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r33: A=Tampa, FL | B=48880 | C=0 | D=0 | E=21063 | F=0 | G=0 | H=33000 | I=0
+r34: A=Total
+r35: A=Quantity | B=76380 | C=170174 | D=349 | E=60815 | F=5214 | G=172 | H=141657 | I=19287
+r36: A=Value2 (dollars) | B=5699168 | C=22267289 | D=117779 | E=5694707 | F=1929747 | G=31356 | H=15156297 | I=6283350
+r37: A=1Clinker data for the Detroit, MI, and Seattle, WA, districts from Canada are thought to b...
+r38: A=2Value = c.i.f. (cost, insurance, and freight).
+
+### Sheet "T5P2": 38 rows x 9 columns (Excel rows 1..38, columns A..I)
+merged cells: A2:I2, A37:I37, A1:I1, A34:I34, A38:I38
+(whole sheet shown; Excel row numbers)
+r1: A=Table 5—Continued. Hydraulic cement and clinker imported in the United States by customs d...
+r2: A=[Includes white cement and clinker. Data are in metric tons, unless otherwise specified]
+r3: A=Customs district | B=Ghana | C=Greece | D=Korea, Republic of | E=Mexico | F=Netherlands | G=Pakistan | H=Poland | I=Spain
+r4: A=Buffalo, NY | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r5: A=Charleston, SC | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r6: A=Chicago, IL | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=21 | I=0
+r7: A=Cleveland, OH | B=0 | C=0 | D=20 | E=0 | F=0 | G=0 | H=60 | I=0
+r8: A=Columbia-Snake, OR | B=0 | C=0 | D=30800 | E=0 | F=0 | G=0 | H=0 | I=0
+r9: A=Detroit, MI1 | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r10: A=El Paso, TX | B=0 | C=0 | D=0 | E=53113 | F=0 | G=0 | H=0 | I=0
+r11: A=Great Falls, MT | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r12: A=Honolulu, HI | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r13: A=Houston-Galveston, TX | B=0 | C=0 | D=0 | E=0 | F=0 | G=43312 | H=168 | I=0
+r14: A=Laredo, TX | B=0 | C=0 | D=0 | E=8646 | F=0 | G=0 | H=0 | I=0
+r15: A=Los Angeles, CA | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r16: A=Miami, FL | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=5
+r17: A=Mobile, AL | B=0 | C=0 | D=19 | E=0 | F=0 | G=0 | H=0 | I=0
+r18: A=New Orleans, LA | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r19: A=New York City, NY | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r20: A=Nogales, AZ | B=0 | C=0 | D=0 | E=7146 | F=0 | G=0 | H=0 | I=0
+r21: A=Norfolk, VA | B=0 | C=0 | D=0 | E=0 | F=18 | G=0 | H=0 | I=0
+r22: A=Ogdensburg, NY | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r23: A=Pembina, ND | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r24: A=Philadelphia, PA | B=0 | C=0 | D=0 | E=0 | F=56 | G=0 | H=0 | I=0
+r25: A=Portland, ME | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r26: A=Providence, RI | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r27: A=San Francisco, CA | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r28: A=San Juan, PR | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r29: A=Savannah, GA | B=16 | C=0 | D=0 | E=0 | F=0 | G=0 | H=240 | I=0
+r30: A=Seattle, WA1 | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r31: A=St. Albans, VT | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r32: A=St. Louis, MO | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=21 | I=0
+r33: A=Tampa, FL | B=0 | C=88041 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r34: A=Total
+r35: A=Quantity | B=16 | C=88041 | D=30839 | E=68905 | F=74 | G=43312 | H=510 | I=5
+r36: A=Value1, 2 (dollars) | B=2780 | C=6996000 | D=2383857 | E=9816932 | F=76812 | G=2190600 | H=683497 | I=8320
+r37: A=1Clinker data for the Detroit, MI, and Seattle, WA, districts from Canada are thought to b...
+r38: A=2Value = c.i.f. (cost, insurance, and freight).
+
+### Sheet "T5P3": 38 rows x 8 columns (Excel rows 1..38, columns A..H)
+merged cells: A38:H38, A2:H2, A1:H1, A37:H37, A34:H34
+(whole sheet shown; Excel row numbers)
+r1: A=Table 5—Continued. Hydraulic cement and clinker imported in the United States by customs d...
+r2: A=[Includes white cement and clinker. Data are in metric tons, unless otherwise specified.]
+r3: A=Customs district | B=Sweden | C=Thailand | D=Tunisia | E=Turkey | F=United Arab Emirates | G=United Kingdom | H=Vietnam
+r4: A=Buffalo, NY | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r5: A=Charleston, SC | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=2867
+r6: A=Chicago, IL | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r7: A=Cleveland, OH | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r8: A=Columbia-Snake, OR | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r9: A=Detroit, MI1 | B=0 | C=0 | D=0 | E=486 | F=0 | G=0 | H=0
+r10: A=El Paso, TX | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r11: A=Great Falls, MT | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r12: A=Honolulu, HI | B=0 | C=32000 | D=0 | E=0 | F=0 | G=0 | H=0
+r13: A=Houston-Galveston, TX | B=43 | C=0 | D=0 | E=333485 | F=0 | G=0 | H=42600
+r14: A=Laredo, TX | B=0 | C=0 | D=0 | E=41001 | F=0 | G=0 | H=0
+r15: A=Los Angeles, CA | B=0 | C=0 | D=0 | E=0 | F=0 | G=7 | H=4231
+r16: A=Miami, FL | B=0 | C=0 | D=0 | E=93270 | F=0 | G=0 | H=0
+r17: A=Mobile, AL | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r18: A=New Orleans, LA | B=0 | C=0 | D=0 | E=36760 | F=0 | G=0 | H=38501
+r19: A=New York City, NY | B=0 | C=0 | D=0 | E=35601 | F=0 | G=1 | H=0
+r20: A=Nogales, AZ | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r21: A=Norfolk, VA | B=0 | C=0 | D=0 | E=47350 | F=0 | G=0 | H=0
+r22: A=Ogdensburg, NY | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r23: A=Pembina, ND | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r24: A=Philadelphia, PA | B=0 | C=0 | D=0 | E=93670 | F=0 | G=14 | H=0
+r25: A=Portland, ME | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r26: A=Providence, RI | B=0 | C=0 | D=0 | E=22046 | F=0 | G=0 | H=0
+r27: A=San Francisco, CA | B=0 | C=209 | D=0 | E=0 | F=0 | G=0 | H=86698
+r28: A=San Juan, PR | B=0 | C=0 | D=7701 | E=49500 | F=0 | G=0 | H=0
+r29: A=Savannah, GA | B=0 | C=0 | D=0 | E=52 | F=45502 | G=0 | H=0
+r30: A=Seattle, WA1 | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r31: A=St. Albans, VT | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r32: A=St. Louis, MO | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0
+r33: A=Tampa, FL | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=83155
+r34: A=Total
+r35: A=Quantity | B=43 | C=32209 | D=7701 | E=753221 | F=45502 | G=22 | H=258052
+r36: A=Value2 (dollars) | B=55388 | C=3327427 | D=1285931 | E=52590945 | F=3838094 | G=37551 | H=22119874
+r37: A=1Clinker data for the Detroit, MI, and Seattle, WA, districts from Canada are thought to b...
+r38: A=2Value = c.i.f. (cost, insurance, and freight).
+
+### Sheet "T5P4": 39 rows x 6 columns (Excel rows 1..39, columns A..F)
+merged cells: A38:F38, A2:F2, C3:C4, A3:A4, A1:F1, B3:B4, D3:D4, A35:C35, A39:F39, E3:F3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 5—Continued. Hydraulic cement and clinker imported in the United States by customs d...
+r2: A=[Includes white cement and clinker. Data are in metric tons, unless otherwise specified]
+r3: A=Customs district | B=January Total | C=January | D=Country or locality | E=January
+r4: E=Quantity | F=Value2(dollars)
+r5: A=Buffalo, NY | B=14262 | C=14262 | D=Algeria | E=76380 | F=5699168
+r6: A=Charleston, SC | B=2867 | C=2867 | D=Canada1 | E=170174 | F=22267289
+r7: A=Chicago, IL | B=219 | C=219 | D=China | E=349 | F=117779
+r8: A=Cleveland, OH | B=80 | C=80 | D=Colombia | E=60815 | F=5694707
+r9: A=Columbia-Snake, OR | B=30800 | C=30800 | D=Croatia | E=5214 | F=1929747
+r10: A=Detroit, MI1 | B=29409 | C=29409 | D=Denmark | E=172 | F=31356
+r11: A=El Paso, TX | B=53129 | C=53129 | D=Egypt | E=141657 | F=15156297
+r12: A=Great Falls, MT | B=7780 | C=7780 | D=France | E=19287 | F=6283350
+r13: A=Honolulu, HI | B=32000 | C=32000 | D=Ghana | E=16 | F=2780
+r14: A=Houston-Galveston, TX | B=519476 | C=519476 | D=Greece | E=88041 | F=6996000
+r15: A=Laredo, TX | B=49647 | C=49647 | D=Korea, Republic of | E=30839 | F=2383857
+r16: A=Los Angeles, CA | B=11991 | C=11991 | D=Mexico | E=68905 | F=9816932
+r17: A=Miami, FL | B=113037 | C=113037 | D=Netherlands | E=74 | F=76812
+r18: A=Mobile, AL | B=19 | C=19 | D=Pakistan | E=43312 | F=2190600
+r19: A=New Orleans, LA | B=80262 | C=80262 | D=Poland | E=510 | F=683497
+r20: A=New York City, NY | B=75915 | C=75915 | D=Spain | E=5 | F=8320
+r21: A=Nogales, AZ | B=7146 | C=7146 | D=Sweden | E=43 | F=55388
+r22: A=Norfolk, VA | B=88646 | C=88646 | D=Thailand | E=32209 | F=3327427
+r23: A=Ogdensburg, NY | B=8603 | C=8603 | D=Tunisia | E=7701 | F=1285931
+r24: A=Pembina, ND | B=10723 | C=10723 | D=Turkey | E=753221 | F=52590945
+r25: A=Philadelphia, PA | B=101650 | C=101650 | D=United Arab Emirates | E=45502 | F=3838094
+r26: A=Portland, ME | B=11517 | C=11517 | D=United Kingdom | E=22 | F=37551
+r27: A=Providence, RI | B=29548 | C=29548 | D=Vietnam | E=258052 | F=22119874
+r28: A=San Francisco, CA | B=86907 | C=86907 | D=Total1, 2 | E=1802500 | F=162593701
+r29: A=San Juan, PR | B=76319 | C=76319 | D=— | E=— | F=—
+r30: A=Savannah, GA | B=45810 | C=45810 | D=— | E=— | F=—
+r31: A=Seattle, WA1 | B=30604 | C=30604 | D=— | E=— | F=—
+r32: A=St. Albans, VT | B=9974 | C=9974 | D=— | E=— | F=—
+r33: A=St. Louis, MO | B=21 | C=21 | D=— | E=— | F=—
+r34: A=Tampa, FL | B=274139 | C=274139 | D=— | E=— | F=—
+r35: A=Total | D=— | E=— | F=—
+r36: A=Quantity | B=1802500 | C=1802500 | D=— | E=— | F=—
+r37: A=Value2 (dollars) | B=162593701 | C=162593701 | D=— | E=— | F=—
+r38: A=1Clinker data for the Detroit, MI, and Seattle, WA, districts from Canada are thought to b...
+r39: A=2Value = c.i.f. (cost, insurance, and freight).
+
+### Sheet "T6P1": 20 rows x 10 columns (Excel rows 1..20, columns A..J)
+merged cells: A1:J1, A17:J17, A20:J20, A2:J2
+(whole sheet shown; Excel row numbers)
+r1: A=Table 6. White cement imported in the United States by customs district and country or loc...
+r2: A=[Data included in table 5. Imports calculating to less than about $125 per metric ton like...
+r3: A=Customs district | B=Algeria | C=Canada | D=Egypt | E=Ghana | F=Mexico | G=Pakistan | H=Thailand | I=Tunisia | J=Turkey
+r4: A=Buffalo, NY | B=0 | C=6407 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0
+r5: A=Detroit, MI | B=0 | C=14451 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0
+r6: A=El Paso, TX | B=0 | C=0 | D=0 | E=0 | F=482 | G=0 | H=0 | I=0 | J=0
+r7: A=Houston-Galveston, TX | B=0 | C=0 | D=9198 | E=0 | F=0 | G=43312 | H=0 | I=0 | J=0
+r8: A=Laredo, TX | B=0 | C=0 | D=0 | E=0 | F=8646 | G=0 | H=0 | I=0 | J=0
+r9: A=Los Angeles, CA | B=0 | C=0 | D=7616 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0
+r10: A=Miami, FL | B=19590 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=33610
+r11: A=Ogdensburg, NY | B=0 | C=2393 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0
+r12: A=Philadelphia, PA | B=7910 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0
+r13: A=San Francisco, CA | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=209 | I=0 | J=0
+r14: A=San Juan, PR | B=0 | C=0 | D=1395 | E=0 | F=0 | G=0 | H=0 | I=7701 | J=0
+r15: A=Savannah, GA | B=0 | C=0 | D=0 | E=16 | F=0 | G=0 | H=0 | I=0 | J=52
+r16: A=Tampa, FL | B=0 | C=0 | D=33000 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0
+r17: A=Total
+r18: A=Quantity | B=27500 | C=23251 | D=51209 | E=16 | F=9128 | G=43312 | H=209 | I=7701 | J=33662
+r19: A=Value1 (dollars) | B=2040500 | C=2219032 | D=7384078 | E=2780 | F=1678598 | G=2190600 | H=48067 | I=1285931 | J=1722783
+r20: A=1Value = c.i.f. (cost, insurance, and freight).
+
+### Sheet "T6P2": 21 rows x 6 columns (Excel rows 1..21, columns A..F)
+merged cells: A2:F2, C3:C4, A3:A4, A1:F1, B3:B4, A18:C18, D3:D4, A21:F21, E3:F3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 6—Continued. White cement imported in the United States by customs district and coun...
+r2: A=[Data included in table 5. Imports calculating to less than about $125 per metric ton like...
+r3: A=Customs district | B=January Total | C=January | D=Country or locality | E=January
+r4: E=Quantity | F=Value1 (dollars)
+r5: A=Buffalo, NY | B=6407 | C=6407 | D=Algeria | E=27500 | F=2040500
+r6: A=Detroit, MI | B=14451 | C=14451 | D=Canada | E=23251 | F=2219032
+r7: A=El Paso, TX | B=482 | C=482 | D=Egypt | E=51209 | F=7384078
+r8: A=Houston-Galveston, TX | B=52510 | C=52510 | D=Ghana | E=16 | F=2780
+r9: A=Laredo, TX | B=8646 | C=8646 | D=Mexico | E=9128 | F=1678598
+r10: A=Los Angeles, CA | B=7616 | C=7616 | D=Pakistan | E=43312 | F=2190600
+r11: A=Miami, FL | B=53200 | C=53200 | D=Thailand | E=209 | F=48067
+r12: A=Ogdensburg, NY | B=2393 | C=2393 | D=Tunisia | E=7701 | F=1285931
+r13: A=Philadelphia, PA | B=7910 | C=7910 | D=Turkey | E=33662 | F=1722783
+r14: A=San Francisco, CA | B=209 | C=209 | D=Total | E=195988 | F=18572369
+r15: A=San Juan, PR | B=9096 | C=9096 | D=— | E=— | F=—
+r16: A=Savannah, GA | B=68 | C=68 | D=— | E=— | F=—
+r17: A=Tampa, FL | B=33000 | C=33000 | D=— | E=— | F=—
+r18: A=Total | D=— | E=— | F=—
+r19: A=Quantity | B=195988 | C=195988 | D=— | E=— | F=—
+r20: A=Value1 (dollars) | B=18572369 | C=18572369 | D=— | E=— | F=—
+r21: A=1Value = c.i.f. (cost, insurance, and freight).
+
+### Sheet "T7": 13 rows x 9 columns (Excel rows 1..13, columns A..I)
+merged cells: A10:F10, A2:I2, C3:C4, A3:A4, A13:I13, G3:G4, E3:E4, A1:I1, F3:F4, B3:B4, D3:D4, H3:I3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 7. Clinker imported in the United States by customs district and country or locality...
+r2: A=[Data are included in table 5. Data are in metric tons, unless otherwise specified.]
+r3: A=Customs district | B=Canada | C=China | D=France | E=Turkey | F=January | G=Country or locality | H=January
+r4: H=Quantity | I=Value1 (dollars)
+r5: A=Chicago, IL | B=0 | C=160 | D=0 | E=0 | F=160 | G=Canada | H=2340 | I=249528
+r6: A=Houston-Galveston, TX | B=0 | C=0 | D=0 | E=45600 | F=45600 | G=China | H=160 | I=55808
+r7: A=Norfolk, VA | B=0 | C=0 | D=19096 | E=0 | F=19096 | G=France | H=19096 | I=6019760
+r8: A=San Juan, PR | B=0 | C=0 | D=0 | E=49500 | F=49500 | G=Turkey | H=95100 | I=5836005
+r9: A=Seattle, WA | B=2340 | C=0 | D=0 | E=0 | F=2340 | G=Total | H=116696 | I=12161101
+r10: A=Total | G=— | H=— | I=—
+r11: A=Quantity | B=2340 | C=160 | D=19096 | E=95100 | F=116696 | G=— | H=— | I=—
+r12: A=Value1 (dollars) | B=249528 | C=55808 | D=6019760 | E=5836005 | F=12161101 | G=— | H=— | I=—
+r13: A=1Value = c.i.f. (cost, insurance, and freight).

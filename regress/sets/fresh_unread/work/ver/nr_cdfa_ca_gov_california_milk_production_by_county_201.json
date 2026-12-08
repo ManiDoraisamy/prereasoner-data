@@ -1,0 +1,30 @@
+{
+ "id": "nr_cdfa_ca_gov_california_milk_production_by_county_201",
+ "answers": [
+  {
+   "id": "nr_cdfa_ca_gov_california_milk_production_by_county_201#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx', sheet_name='Jan 15', header=None)\nstart_idx = df[df[0] == 'Del Norte'].index[0]\nend_idx = df[df[0].astype(str).str.startswith('Other Counties')].index[0]\nnorcal_df = df.iloc[start_idx:end_idx]\nresult = int((pd.to_numeric(norcal_df[3]) > 200000000).sum())"
+  },
+  {
+   "id": "nr_cdfa_ca_gov_california_milk_production_by_county_201#3",
+   "answer": "48053749.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx', sheet_name='April 15', header=None)\nnamed_socal = ['Imperial', 'Riverside', 'San Bernardino', 'San Diego']\nsocal_df = df[df[0].isin(named_socal)]\nresult = float(pd.to_numeric(socal_df[3]).mean())"
+  },
+  {
+   "id": "nr_cdfa_ca_gov_california_milk_production_by_county_201#4",
+   "answer": "517998716",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx', sheet_name='May 15', header=None)\nexclude = ['Northern California', 'Southern California', 'State Total']\ncounties_df = df[df[0].notna() & ~df[0].astype(str).str.startswith('Other Counties') & ~df[0].isin(exclude)]\ncounties_df = counties_df[pd.to_numeric(counties_df[3], errors='coerce').notna()]\n\nchange = pd.to_numeric(counties_df[4])\ndeclined = counties_df[change < -0.05]\nresult = int(pd.to_numeric(declined[3]).sum())"
+  },
+  {
+   "id": "nr_cdfa_ca_gov_california_milk_production_by_county_201#5",
+   "answer": "[\"Tulare\", \"Merced\", \"Kings\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx', sheet_name='Mar 15', header=None)\nstart_idx = df[df[0] == 'Del Norte'].index[0]\nend_idx = df[df[0].astype(str).str.startswith('Other Counties')].index[0]\nnorcal_df = df.iloc[start_idx:end_idx].copy()\nnorcal_df[3] = pd.to_numeric(norcal_df[3])\nresult = norcal_df.sort_values(by=3, ascending=False).iloc[:3][0].tolist()"
+  },
+  {
+   "id": "nr_cdfa_ca_gov_california_milk_production_by_county_201#6",
+   "answer": "San Bernardino",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_california_milk_production_by_county_201.xlsx', sheet_name='Jan 15', header=None)\ncomp_df = df[df[0].isin(['Riverside', 'San Bernardino'])].copy()\ncomp_df[3] = pd.to_numeric(comp_df[3])\nresult = str(comp_df.sort_values(by=3, ascending=False).iloc[0][0])"
+  }
+ ]
+}

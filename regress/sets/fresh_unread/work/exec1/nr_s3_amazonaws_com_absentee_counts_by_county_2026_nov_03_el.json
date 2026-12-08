@@ -1,0 +1,94 @@
+{
+ "id": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el",
+ "file": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv",
+ "questions": [
+  {
+   "question": "how many demographic breakdowns reported at least one ballot?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "22085",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nresult = int((df['0'] > 0).sum())",
+   "qid": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#1",
+   "pass1": true,
+   "result": 22085,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total number of ballots represented by demographic records that show exactly two ballots?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5384",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nresult = int(df[df['0'] == 2]['0'].sum())",
+   "qid": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#2",
+   "pass1": true,
+   "result": 5384,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average ballots per entry for records with non-zero counts, to two decimal places",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "128.48",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nresult = round(float(df[df['0'] > 0]['0'].mean()), 2)",
+   "qid": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#3",
+   "pass1": true,
+   "result": 128.48,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total number of ballots cast across all categories that had at least one ballot recorded?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2837524",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nresult = int(df[df['0'] >= 1]['0'].sum())",
+   "qid": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#4",
+   "pass1": true,
+   "result": 2837524,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which distinct gender categories are tracked in this dataset?",
+   "sheet": "",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"FEMALE\", \"MALE\", \"UNDESIGNATED\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nresult = sorted(df['gender'].dropna().unique().tolist())",
+   "qid": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#5",
+   "pass1": true,
+   "result": [
+    "FEMALE",
+    "MALE",
+    "UNDESIGNATED"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did any demographic group record 35000 or more ballots?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el.csv')\nresult = 'yes' if (df['0'] >= 35000).any() else 'no'",
+   "qid": "nr_s3_amazonaws_com_absentee_counts_by_county_2026_nov_03_el#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "nr_osse_dc_gov_2024_25_student_mobility_brief_data",
+ "file": "nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx",
+ "questions": [
+  {
+   "question": "total dcps exits across all three mid-year exit types for all students",
+   "sheet": "All Students",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1960",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx', sheet_name='All Students', header=None)\nheaders = list(df.iloc[0].astype(str).str.strip())\ndcps_col = headers.index('DCPS')\n\nstart_idx = None\nend_idx = None\nfor idx, val in df[0].items():\n    s = str(val).strip().lower()\n    if 'mid' in s and 'exit' in s:\n        start_idx = idx + 1\n    elif 'transitions within' in s:\n        end_idx = idx\n        break\n\nexit_df = df.iloc[start_idx:end_idx]\nresult = int(pd.to_numeric(exit_df[dcps_col]).sum())",
+   "qid": "nr_osse_dc_gov_2024_25_student_mobility_brief_data#1",
+   "pass1": false,
+   "result": 292,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "Across the three mid-year entrance categories for Pre-K students, what was the average number of DCPS student entrances, rounded to one decimal place?",
+   "sheet": "Pre-K Students",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "137.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx', sheet_name='Pre-K Students', header=None)\nheaders = list(df.iloc[0].astype(str).str.strip())\ndcps_col = headers.index('DCPS')\n\nstart_idx = None\nend_idx = None\nfor idx, val in df[0].items():\n    s = str(val).strip().lower()\n    if 'entrance' in s:\n        start_idx = idx + 1\n    elif 'exit' in s:\n        end_idx = idx\n        break\n\nentrance_df = df.iloc[start_idx:end_idx]\navg_val = pd.to_numeric(entrance_df[dcps_col]).mean()\nresult = round(float(avg_val), 1)",
+   "qid": "nr_osse_dc_gov_2024_25_student_mobility_brief_data#2",
+   "pass1": true,
+   "result": 137.7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of mid-year exit categories where charter exits exceeded dcps exits for all students",
+   "sheet": "All Students",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx', sheet_name='All Students', header=None)\nheaders = list(df.iloc[0].astype(str).str.strip())\ncharter_col = headers.index('Charter')\ndcps_col = headers.index('DCPS')\n\nstart_idx = None\nend_idx = None\nfor idx, val in df[0].items():\n    s = str(val).strip().lower()\n    if 'mid' in s and 'exit' in s:\n        start_idx = idx + 1\n    elif 'transitions within' in s:\n        end_idx = idx\n        break\n\nexit_df = df.iloc[start_idx:end_idx]\ncharter_vals = pd.to_numeric(exit_df[charter_col])\ndcps_vals = pd.to_numeric(exit_df[dcps_col])\nresult = int((charter_vals > dcps_vals).sum())",
+   "qid": "nr_osse_dc_gov_2024_25_student_mobility_brief_data#3",
+   "pass1": false,
+   "result": 1,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "For adult students, what was the total number of charter school entrances across all three mid-year entrance categories?",
+   "sheet": "Adult Students",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1805",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx', sheet_name='Adult Students', header=None)\nheaders = list(df.iloc[0].astype(str).str.strip())\ncharter_col = headers.index('Charter')\n\nstart_idx = None\nend_idx = None\nfor idx, val in df[0].items():\n    s = str(val).strip().lower()\n    if 'entrance' in s:\n        start_idx = idx + 1\n    elif 'exit' in s:\n        end_idx = idx\n        break\n\nentrance_df = df.iloc[start_idx:end_idx]\nresult = int(pd.to_numeric(entrance_df[charter_col]).sum())",
+   "qid": "nr_osse_dc_gov_2024_25_student_mobility_brief_data#4",
+   "pass1": true,
+   "result": 1805,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "which sector had more mid-year transfers into juvenile justice settings among k-12 students",
+   "sheet": "K-12 Students",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "DCPS",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx', sheet_name='K-12 Students', header=None)\nheaders = list(df.iloc[0].astype(str).str.strip())\ncharter_col = headers.index('Charter')\ndcps_col = headers.index('DCPS')\n\ntarget_row = None\nfor idx, val in df[0].items():\n    s = str(val).strip().lower()\n    if 'juvenile justice' in s and 'transferred into' in s:\n        target_row = idx\n        break\n\ncharter_val = float(df.iloc[target_row, charter_col])\ndcps_val = float(df.iloc[target_row, dcps_col])\nresult = 'Charter' if charter_val > dcps_val else 'DCPS'",
+   "qid": "nr_osse_dc_gov_2024_25_student_mobility_brief_data#5",
+   "pass1": true,
+   "result": "DCPS",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did DCPS experience an increase in student enrollment between the October audit and May for Pre-K students?",
+   "sheet": "Pre-K Students",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_osse_dc_gov_2024_25_student_mobility_brief_data.xlsx', sheet_name='Pre-K Students', header=None)\nheaders = list(df.iloc[0].astype(str).str.strip())\ndcps_col = headers.index('DCPS')\n\nnet_row = None\nfor idx, val in df[0].items():\n    if str(val).strip() == 'Net Enrollment' and idx > 1:\n        net_row = idx\n        break\n\nnet_change = float(df.iloc[net_row, dcps_col])\nresult = 'yes' if net_change > 0 else 'no'",
+   "qid": "nr_osse_dc_gov_2024_25_student_mobility_brief_data#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

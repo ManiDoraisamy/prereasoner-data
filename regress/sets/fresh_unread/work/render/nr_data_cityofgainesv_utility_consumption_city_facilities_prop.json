@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 123538,
+   "cols": 11,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 16442
+}

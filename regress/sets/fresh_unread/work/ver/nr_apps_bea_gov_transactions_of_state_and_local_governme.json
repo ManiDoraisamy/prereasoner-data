@@ -1,0 +1,25 @@
+{
+ "id": "nr_apps_bea_gov_transactions_of_state_and_local_governme",
+ "answers": [
+  {
+   "id": "nr_apps_bea_gov_transactions_of_state_and_local_governme#1",
+   "answer": "[\"California\", \"New York\", \"Illinois\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 3', header=None)\n# Header at row index 2 (row 3 in Excel): State, 2018 entitlements, Rank\ndata = df.iloc[3:54].copy() # 50 states + DC, or exclude United States\ndata = data[~data[0].astype(str).str.contains('United States', case=False, na=False)]\ndata[1] = pd.to_numeric(data[1], errors='coerce')\ntop3 = data.sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_apps_bea_gov_transactions_of_state_and_local_governme#4",
+   "answer": "66.73333333333333",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 4', header=None)\n# States rows: 3 to 53 (Alabama to Wyoming, plus DC if applicable; exclude United States)\ndata = df.iloc[3:54].copy()\ndata = data[~data[0].astype(str).str.contains('United States', case=False, na=False)]\n# Check if DC is included or states only; typically states only or including DC\n# Let's inspect funded ratio column (col index 1)\ndata[1] = pd.to_numeric(data[1], errors='coerce')\n# Filter for states (excluding DC if 'states' strictly, but let's check DC value: 58.6 < 60)\n# Those >= 60 are South Dakota (69.3), Wisconsin (69.1), New York (61.8)\nabove_60 = data[data[1] >= 60]\nresult = float(above_60[1].mean())"
+  },
+  {
+   "id": "nr_apps_bea_gov_transactions_of_state_and_local_governme#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 14', header=None)\n\nalabama_val = None\nalaska_val = None\n\nfor _, row in df.iterrows():\n    state = str(row[0]).strip()\n    if state == 'Alabama':\n        alabama_val = float(row[1])\n    elif state == 'Alaska':\n        alaska_val = float(row[1])\n\nresult = 'yes' if alaska_val is not None and alabama_val is not None and alaska_val > alabama_val else 'no'"
+  },
+  {
+   "id": "nr_apps_bea_gov_transactions_of_state_and_local_governme#11",
+   "answer": "District of Columbia",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx', sheet_name='Table 16', header=None)\n\n# Header is at row index 1 (Excel row 2)\ndata = df.iloc[2:53, [0, 1]].copy()\ndata.columns = ['State', 'Percent Revision']\ndata['Percent Revision'] = pd.to_numeric(data['Percent Revision'], errors='coerce')\n\n# Exclude total row 'United States' if present\ndata = data[~data['State'].astype(str).str.contains('United States', case=False, na=False)]\n\nmax_row = data.loc[data['Percent Revision'].idxmax()]\nresult = str(max_row['State']).strip()"
+  }
+ ]
+}

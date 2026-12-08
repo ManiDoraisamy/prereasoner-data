@@ -1,0 +1,66 @@
+{
+ "id": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2",
+ "file": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx",
+ "questions": [
+  {
+   "question": "What is the projected guaranteed distribution for the city of Gainesville in SFY 2026-27?",
+   "sheet": "MRS SFY 2026-27",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1100340",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx', sheet_name='MRS SFY 2026-27', header=None)\nmunicipalities = df.iloc[5:416, [0, 2]]\nmunicipalities.columns = ['Municipality', 'Guaranteed']\nval = municipalities[municipalities['Municipality'] == 'Gainesville']['Guaranteed'].values[0]\nresult = int(val)",
+   "qid": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2#1"
+  },
+  {
+   "question": "bradford county total yearly distribution 2026-27",
+   "sheet": "MRS SFY 2026-27",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "472518.81127",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx', sheet_name='MRS SFY 2026-27', header=None)\ndata = df.iloc[5:416, [0, 1, 6]].copy()\ndata.columns = ['Municipality', 'County', 'YearlyTotal']\ndata['YearlyTotal'] = pd.to_numeric(data['YearlyTotal'], errors='coerce')\nresult = float(round(data[data['County'] == 'Bradford']['YearlyTotal'].sum(), 5))",
+   "qid": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2#2"
+  },
+  {
+   "question": "How many municipalities receive zero growth money in the SFY 2026-27 revenue sharing estimates?",
+   "sheet": "MRS SFY 2026-27",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "27",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx', sheet_name='MRS SFY 2026-27', header=None)\ndata = df.iloc[5:416, [0, 4]].copy()\ndata.columns = ['Municipality', 'GrowthMoney']\ndata['GrowthMoney'] = pd.to_numeric(data['GrowthMoney'], errors='coerce')\nresult = int((data['GrowthMoney'] == 0).sum())",
+   "qid": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2#3"
+  },
+  {
+   "question": "mean yearly total across all bay county municipalities",
+   "sheet": "MRS SFY 2026-27",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "938562.9063957143",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx', sheet_name='MRS SFY 2026-27', header=None)\ndata = df.iloc[5:416, [0, 1, 6]].copy()\ndata.columns = ['Municipality', 'County', 'YearlyTotal']\ndata['YearlyTotal'] = pd.to_numeric(data['YearlyTotal'], errors='coerce')\nresult = float(data[data['County'] == 'Bay']['YearlyTotal'].mean())",
+   "qid": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2#4"
+  },
+  {
+   "question": "alachua county municipalities total growth money",
+   "sheet": "MRS SFY 2026-27",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4574343.32",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx', sheet_name='MRS SFY 2026-27', header=None)\ndata = df.iloc[5:416, [0, 1, 4]].copy()\ndata.columns = ['Municipality', 'County', 'GrowthMoney']\ndata['GrowthMoney'] = pd.to_numeric(data['GrowthMoney'], errors='coerce')\nresult = float(round(data[data['County'] == 'Alachua']['GrowthMoney'].sum(), 2))",
+   "qid": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2#5"
+  },
+  {
+   "question": "Which three municipalities in Orange County have the highest projected yearly total distributions?",
+   "sheet": "MRS SFY 2026-27",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Orlando\", \"Apopka\", \"Ocoee\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2.xlsx', sheet_name='MRS SFY 2026-27', header=None)\ndata = df.iloc[5:416, [0, 1, 6]].copy()\ndata.columns = ['Municipality', 'County', 'YearlyTotal']\ndata['YearlyTotal'] = pd.to_numeric(data['YearlyTotal'], errors='coerce')\norange = data[data['County'] == 'Orange'].sort_values(by='YearlyTotal', ascending=False)\nresult = list(orange.head(3)['Municipality'])",
+   "qid": "nr_edr_state_fl_us_municipal_revenue_sharing_program_2026_2#6"
+  }
+ ]
+}

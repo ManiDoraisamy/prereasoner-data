@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_texas_gov_tca_all_approved_grants_fy25",
+ "file": "nr_data_texas_gov_tca_all_approved_grants_fy25.csv",
+ "questions": [
+  {
+   "question": "how many fy25 grants went to big bend country",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "57",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nresult = int((df['Region'] == 'Big Bend Country').sum())",
+   "qid": "nr_data_texas_gov_tca_all_approved_grants_fy25#1",
+   "pass1": true,
+   "result": 57,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total funding for grants at the 8000 level",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1216000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nresult = int(df.loc[df['Amount'] == 8000, 'Amount'].sum())",
+   "qid": "nr_data_texas_gov_tca_all_approved_grants_fy25#2",
+   "pass1": true,
+   "result": 1216000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average grant amount awarded across all approved grants in fiscal year 2025, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9687.78",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nresult = round(float(df['Amount'].mean()), 2)",
+   "qid": "nr_data_texas_gov_tca_all_approved_grants_fy25#3",
+   "pass1": true,
+   "result": 9687.78,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total dollar amount awarded across all approved grants in fiscal year 2025?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "16759857",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nresult = int(df['Amount'].sum())",
+   "qid": "nr_data_texas_gov_tca_all_approved_grants_fy25#4",
+   "pass1": true,
+   "result": 16759857,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three cities received the highest number of approved grants in fiscal year 2025?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Houston\", \"Austin\", \"Dallas\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nresult = df['City'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_texas_gov_tca_all_approved_grants_fy25#5",
+   "pass1": true,
+   "result": [
+    "Houston",
+    "Austin",
+    "Dallas"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "more fy25 grants in houston or austin",
+   "sheet": "",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Houston",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_tca_all_approved_grants_fy25.csv')\nhouston = (df['City'] == 'Houston').sum()\naustin = (df['City'] == 'Austin').sum()\nresult = 'Houston' if houston > austin else 'Austin'",
+   "qid": "nr_data_texas_gov_tca_all_approved_grants_fy25#6",
+   "pass1": true,
+   "result": "Houston",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

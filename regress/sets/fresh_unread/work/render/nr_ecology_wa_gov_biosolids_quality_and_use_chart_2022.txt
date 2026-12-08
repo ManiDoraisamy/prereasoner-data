@@ -1,0 +1,11 @@
+FILE nr_ecology_wa_gov_biosolids_quality_and_use_chart_2022.xlsx (Excel workbook) with 1 sheet(s): ["Biosolids quality and use 2021"]
+
+### Sheet "Biosolids quality and use 2021": 7 rows x 3 columns (Excel rows 1..7, columns A..C)
+(whole sheet shown; Excel row numbers)
+r1: A=How Washington's biosolids are managed: 2021 (dry tons)
+r2: A=Beneficial Use/Disposal | B=Material | C=Units
+r3: A=Beneficial Use | B=Class B biosolids land applied | C=60781.83
+r4: A=Beneficial Use | B=Septage land applied | C=2866.51
+r5: A=Beneficial Use | B=EQ biosolids sold or given away | C=18168.64
+r6: A=Disposal | B=Incinerated | C=15418.02
+r7: A=Disposal | B=Landfilled | C=1771.65

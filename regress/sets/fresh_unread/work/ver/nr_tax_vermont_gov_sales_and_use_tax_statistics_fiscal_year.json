@@ -1,0 +1,25 @@
+{
+ "id": "nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year",
+ "answers": [
+  {
+   "id": "nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year#1",
+   "answer": "4233186151.92",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year.xlsx', sheet_name='County Data')\nresult = float(df[df['County'] != 'Other']['Retail'].sum())"
+  },
+  {
+   "id": "nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year#2",
+   "answer": "1639.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year.xlsx', sheet_name='County Data')\nresult = float(df[df['County'] != 'Other']['Use Count'].mean())"
+  },
+  {
+   "id": "nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year#5",
+   "answer": "[\"Chittenden\", \"Rutland\", \"Washington\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year.xlsx', sheet_name='County Data')\nresult = df[df['County'] != 'Other'].nlargest(3, 'Retail')['County'].tolist()"
+  },
+  {
+   "id": "nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year#6",
+   "answer": "SOUTH BURLINGTON",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_vermont_gov_sales_and_use_tax_statistics_fiscal_year.xlsx', sheet_name='Town Data')\ntowns = df[df['Town'].isin(['BURLINGTON', 'SOUTH BURLINGTON'])]\nresult = str(towns.sort_values(by='Retail', ascending=False).iloc[0]['Town'])"
+  }
+ ]
+}

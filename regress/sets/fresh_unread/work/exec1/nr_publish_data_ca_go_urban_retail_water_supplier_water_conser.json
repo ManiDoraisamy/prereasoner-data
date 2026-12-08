@@ -1,0 +1,90 @@
+{
+ "id": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser",
+ "file": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx",
+ "questions": [
+  {
+   "question": "How many rows in the dataset indicate that no conservation measures were enacted?",
+   "sheet": "Listed responses",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1282",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\nresult = int((df['Enacted any measures'] == 'No').sum())",
+   "qid": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#1",
+   "pass1": true,
+   "result": 1282,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total number of water waste incidents identified or reported across all reporting suppliers in the dataset?",
+   "sheet": "Listed responses",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "340118",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\nresult = int(df['Number of Water Waste incidents identified or reported'].dropna().astype(float).sum())",
+   "qid": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#2",
+   "pass1": true,
+   "result": 340118,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "mean population served across all reported supplier records",
+   "sheet": "Listed responses",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "102729.03",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\nresult = round(float(df['Total Population Served'].dropna().astype(float).mean()), 2)",
+   "qid": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#3",
+   "pass1": true,
+   "result": 102729.03,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the combined sum of water waste incidents that resulted in penalties across all records?",
+   "sheet": "Listed responses",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "743230",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\nresult = int(df['Number of water waste incidents resulting in penalties'].dropna().astype(float).sum())",
+   "qid": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#4",
+   "pass1": true,
+   "result": 743230,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which hydrologic region accounts for the highest number of submitted conservation reports in the dataset?",
+   "sheet": "Listed responses",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "South Coast",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\nresult = str(df['Hydrologic Region'].value_counts().idxmax())",
+   "qid": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#5",
+   "pass1": true,
+   "result": "South Coast",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which single reporting month had the highest number of submissions in this dataset?",
+   "sheet": "Listed responses",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2022-02-15",
+   "program": "import pandas as pd\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\nmonth_counts = df['Reporting Month'].value_counts()\nresult = str(pd.to_datetime(month_counts.idxmax()).strftime('%Y-%m-%d'))",
+   "qid": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#6",
+   "pass1": true,
+   "result": "2022-02-15",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

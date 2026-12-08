@@ -1,0 +1,90 @@
+{
+ "id": "nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun",
+ "file": "nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun.xlsx",
+ "questions": [
+  {
+   "question": "how many schools qualify for 2026-27 high poverty lap funding",
+   "sheet": "FINAL - School",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1189",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun.xlsx', sheet_name='FINAL - School', header=None)\nheader_idx = None\nfor i in range(5):\n    if any('Eligible for LAP High Poverty Funding' in str(v) for v in df.iloc[i]):\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ncol = [c for c in data.columns if 'Eligible for LAP High Poverty Funding' in str(c)][0]\nresult = int((data[col].astype(str).str.strip().str.lower() == 'yes').sum())",
+   "qid": "nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun#1",
+   "pass1": true,
+   "result": 1189,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "12th grade enrollment in arlington schools eligible for 2026-27 high poverty lap",
+   "sheet": "FINAL - School",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "112",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun.xlsx', sheet_name='FINAL - School', header=None)\nheader_idx = None\nfor i in range(5):\n    if any('School Name' in str(v) for v in df.iloc[i]):\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\n\nlea_col = [c for c in data.columns if 'LEA Name' in str(c)][0]\nhp_col = [c for c in data.columns if 'Eligible for LAP High Poverty Funding' in str(c)][0]\ngrade12_col_idx = 18\n\narlington = data[data[lea_col].astype(str).str.strip().str.lower() == 'arlington']\neligible = arlington[arlington[hp_col].astype(str).str.strip().str.lower() == 'yes']\nresult = int(pd.to_numeric(eligible.iloc[:, grade12_col_idx], errors='coerce').sum())",
+   "qid": "nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun#2",
+   "pass1": true,
+   "result": 112,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "higher 2026-27 lap funding rate, auburn or bellevue",
+   "sheet": "FINAL - LEA",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Auburn",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun.xlsx', sheet_name='FINAL - LEA', header=None)\nheader_idx = None\nfor i in range(5):\n    if any('Local Educational Agency' in str(v) for v in df.iloc[i]):\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\n\nlea_col = [c for c in data.columns if 'Local Educational Agency' in str(c)][0]\nrate_col = [c for c in data.columns if '% Used for 2026-27 LAP Funding' in str(c)][0]\n\nauburn = float(data[data[lea_col].astype(str).str.strip().str.lower() == 'auburn'][rate_col].values[0])\nbellevue = float(data[data[lea_col].astype(str).str.strip().str.lower() == 'bellevue'][rate_col].values[0])\nresult = 'Auburn' if auburn > bellevue else 'Bellevue'",
+   "qid": "nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun#3",
+   "pass1": true,
+   "result": "Auburn",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average final 2026-27 free and reduced-price lunch percentage across the schools in the Adna School District?",
+   "sheet": "FINAL - School",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "0.2074",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun.xlsx', sheet_name='FINAL - School', header=None)\nheader_idx = None\nfor i in range(5):\n    if any('School Name' in str(v) for v in df.iloc[i]):\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\n\nlea_col = [c for c in data.columns if 'LEA Name' in str(c)][0]\nfrpl_col = [c for c in data.columns if '2026-27 FINAL FRPL %' in str(c)][0]\n\nadna = data[data[lea_col].astype(str).str.strip().str.lower() == 'adna']\nresult = float(round(pd.to_numeric(adna[frpl_col], errors='coerce').mean(), 4))",
+   "qid": "nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun#4",
+   "pass1": true,
+   "result": 0.2074,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total twelfth-grade enrollment across all schools in the Anacortes School District that qualify for 2026-27 LAP High Poverty funding?",
+   "sheet": "FINAL - School",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "30",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun.xlsx', sheet_name='FINAL - School', header=None)\nheader_idx = None\nfor i in range(5):\n    if any('School Name' in str(v) for v in df.iloc[i]):\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\n\nlea_col = [c for c in data.columns if 'LEA Name' in str(c)][0]\nhp_col = [c for c in data.columns if 'Eligible for LAP High Poverty Funding' in str(c)][0]\ngrade12_col_idx = 18\n\nanacortes = data[data[lea_col].astype(str).str.strip().str.lower() == 'anacortes']\neligible = anacortes[anacortes[hp_col].astype(str).str.strip().str.lower() == 'yes']\nresult = int(pd.to_numeric(eligible.iloc[:, grade12_col_idx], errors='coerce').sum())",
+   "qid": "nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun#5",
+   "pass1": true,
+   "result": 30,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Is Central Park Elementary in the Aberdeen School District eligible for LAP High Poverty funding for the 2026-27 school year?",
+   "sheet": "FINAL - School",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun.xlsx', sheet_name='FINAL - School', header=None)\nheader_idx = None\nfor i in range(5):\n    if any('School Name' in str(v) for v in df.iloc[i]):\n        header_idx = i\n        break\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\n\nschool_col = [c for c in data.columns if 'School Name' in str(c)][0]\nlea_col = [c for c in data.columns if 'LEA Name' in str(c)][0]\nhp_col = [c for c in data.columns if 'Eligible for LAP High Poverty Funding' in str(c)][0]\n\nschool = data[(data[lea_col].astype(str).str.strip().str.lower() == 'aberdeen') & (data[school_col].astype(str).str.strip().str.lower() == 'central park elementary')]\nval = school[hp_col].values[0]\nresult = 'yes' if str(val).strip().lower() == 'yes' else 'no'",
+   "qid": "nr_ospi_k12_wa_us_2026_27_final_free_and_reduced_price_lun#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

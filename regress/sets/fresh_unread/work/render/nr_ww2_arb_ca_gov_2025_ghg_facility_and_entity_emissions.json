@@ -1,0 +1,30 @@
+{
+ "file": "nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions.xlsx",
+ "sheets": [
+  {
+   "name": "Introduction",
+   "rows": 23,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Column Descriptions",
+   "rows": 77,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "2025 GHG Data",
+   "rows": 833,
+   "cols": 32,
+   "shown_whole": false
+  },
+  {
+   "name": "2025 Emissions by GHG",
+   "rows": 831,
+   "cols": 9,
+   "shown_whole": true
+  }
+ ],
+ "chars": 129569
+}

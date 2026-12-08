@@ -1,0 +1,35 @@
+{
+ "id": "nr_transportation_ky_county_road_mileage_report",
+ "answers": [
+  {
+   "id": "nr_transportation_ky_county_road_mileage_report#1",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', skiprows=3)\nresult = int((df['County Mileage'] < 100).sum())"
+  },
+  {
+   "id": "nr_transportation_ky_county_road_mileage_report#2",
+   "answer": "2633.531",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', skiprows=3)\nresult = float(df[df['County Mileage'] >= 700]['County Mileage'].sum())"
+  },
+  {
+   "id": "nr_transportation_ky_county_road_mileage_report#3",
+   "answer": "648.7035",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', skiprows=3)\nsubset = df[(df['County Mileage'] >= 600) & (df['County Mileage'] <= 700)]\nresult = float(subset['County Mileage'].mean())"
+  },
+  {
+   "id": "nr_transportation_ky_county_road_mileage_report#4",
+   "answer": "232.021",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', skiprows=3)\nresult = float(df[df['County Mileage'] < 100]['County Mileage'].sum())"
+  },
+  {
+   "id": "nr_transportation_ky_county_road_mileage_report#5",
+   "answer": "[\"Pulaski\", \"Laurel\", \"Warren\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', skiprows=3)\nresult = df.sort_values(by='County Mileage', ascending=False).head(3)['County Name'].tolist()"
+  },
+  {
+   "id": "nr_transportation_ky_county_road_mileage_report#6",
+   "answer": "Boone",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_county_road_mileage_report.xlsx', sheet_name='xna_hpms_ui', skiprows=3)\nsubset = df[df['County Name'].isin(['Boone', 'Kenton'])]\nresult = subset.loc[subset['County Mileage'].idxmax()]['County Name']"
+  }
+ ]
+}

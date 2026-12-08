@@ -1,0 +1,36 @@
+{
+ "file": "nr_tax_vermont_gov_meals_and_rooms_tax_statistics_january_2.xlsx",
+ "sheets": [
+  {
+   "name": "Cover",
+   "rows": 24,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "County",
+   "rows": 227,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Town",
+   "rows": 351,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Town Data",
+   "rows": 65,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "County Data",
+   "rows": 16,
+   "cols": 13,
+   "shown_whole": true
+  }
+ ],
+ "chars": 45160
+}

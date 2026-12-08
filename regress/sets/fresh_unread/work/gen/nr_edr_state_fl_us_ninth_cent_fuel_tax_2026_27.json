@@ -1,0 +1,66 @@
+{
+ "id": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27",
+ "file": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx",
+ "questions": [
+  {
+   "question": "how many counties have a 0 tax rate on motor fuel in lfy 2026-27",
+   "sheet": "NFT LFY 2026-27",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata_df = df.iloc[header_idx + 1:].copy()\ntotals_idx = data_df[data_df[0].astype(str).str.strip().str.lower() == 'totals'].index[0]\ncounties_df = data_df.loc[:totals_idx - 1].copy()\nmf_rate = pd.to_numeric(counties_df[2])\nresult = int((mf_rate == 0).sum())",
+   "qid": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#1"
+  },
+  {
+   "question": "total projected motor fuel gallons in lfy 2026-27 for counties with over 500 million gallons",
+   "sheet": "NFT LFY 2026-27",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3656449515.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata_df = df.iloc[header_idx + 1:].copy()\ntotals_idx = data_df[data_df[0].astype(str).str.strip().str.lower() == 'totals'].index[0]\ncounties_df = data_df.loc[:totals_idx - 1].copy()\ngallons = pd.to_numeric(counties_df[1])\nresult = float(gallons[gallons > 500000000].sum())",
+   "qid": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#2"
+  },
+  {
+   "question": "What is the average projected motor fuel gallonage across Florida counties that do not levy the ninth-cent tax on motor fuel for local fiscal year 2026-27, rounded to two decimal places?",
+   "sheet": "NFT LFY 2026-27",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "106859421.66",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata_df = df.iloc[header_idx + 1:].copy()\ntotals_idx = data_df[data_df[0].astype(str).str.strip().str.lower() == 'totals'].index[0]\ncounties_df = data_df.loc[:totals_idx - 1].copy()\nmf_rate = pd.to_numeric(counties_df[2])\ngallons = pd.to_numeric(counties_df[1])\nresult = round(float(gallons[mf_rate == 0].mean()), 2)",
+   "qid": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#3"
+  },
+  {
+   "question": "What is the total estimated diesel fuel tax revenue for local fiscal year 2026-27 across all counties where the motor fuel tax rate is zero, rounded to two decimal places?",
+   "sheet": "NFT LFY 2026-27",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4955353.99",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata_df = df.iloc[header_idx + 1:].copy()\ntotals_idx = data_df[data_df[0].astype(str).str.strip().str.lower() == 'totals'].index[0]\ncounties_df = data_df.loc[:totals_idx - 1].copy()\nmf_rate = pd.to_numeric(counties_df[2])\ndiesel_tax = pd.to_numeric(counties_df[5])\nresult = round(float(diesel_tax[mf_rate == 0].sum()), 2)",
+   "qid": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#4"
+  },
+  {
+   "question": "Which three counties have the highest total estimated ninth-cent fuel tax receipts for local fiscal year 2026-27?",
+   "sheet": "NFT LFY 2026-27",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Miami-Dade\", \"Broward\", \"Hillsborough\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata_df = df.iloc[header_idx + 1:].copy()\ntotals_idx = data_df[data_df[0].astype(str).str.strip().str.lower() == 'totals'].index[0]\ncounties_df = data_df.loc[:totals_idx - 1].copy()\ncounties_df['county'] = counties_df[0].astype(str).str.strip()\ncounties_df['total_tax'] = pd.to_numeric(counties_df[6])\ntop3 = counties_df.sort_values(by='total_tax', ascending=False).head(3)\nresult = top3['county'].tolist()",
+   "qid": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#5"
+  },
+  {
+   "question": "did broward or palm beach have higher total estimated fuel tax receipts in lfy 2026-27?",
+   "sheet": "NFT LFY 2026-27",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Broward",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.lower() == 'county'].index[0]\ndata_df = df.iloc[header_idx + 1:].copy()\ntotals_idx = data_df[data_df[0].astype(str).str.strip().str.lower() == 'totals'].index[0]\ncounties_df = data_df.loc[:totals_idx - 1].copy()\ncounties_df['county'] = counties_df[0].astype(str).str.strip()\ncounties_df['total_tax'] = pd.to_numeric(counties_df[6])\nbroward_tax = counties_df.loc[counties_df['county'] == 'Broward', 'total_tax'].values[0]\npalm_tax = counties_df.loc[counties_df['county'] == 'Palm Beach', 'total_tax'].values[0]\nresult = 'Broward' if broward_tax > palm_tax else 'Palm Beach'",
+   "qid": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#6"
+  }
+ ]
+}

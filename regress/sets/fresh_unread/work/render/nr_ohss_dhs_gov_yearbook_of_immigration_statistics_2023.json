@@ -1,0 +1,36 @@
+{
+ "file": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023.xlsx",
+ "sheets": [
+  {
+   "name": "TOC",
+   "rows": 7,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 16",
+   "rows": 42,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 17",
+   "rows": 128,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 18",
+   "rows": 44,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 19",
+   "rows": 113,
+   "cols": 11,
+   "shown_whole": true
+  }
+ ],
+ "chars": 25705
+}

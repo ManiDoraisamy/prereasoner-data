@@ -1,0 +1,50 @@
+{
+ "id": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat",
+ "answers": [
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat#3",
+   "answer": "6",
+   "program": "import pandas as pd\n\n# Table 34 lists regions and countries\nt34 = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx', sheet_name='Table 34', header=None)\n# Find South American countries\nsa_idx = t34[t34[0].astype(str).str.strip() == 'South America'].index[0]\nunknown_idx = t34[t34[0].astype(str).str.strip() == 'Unknown'].index[0]\n# South American countries are listed under COUNTRY or we can identify them\n# Standard South American countries:\nsa_countries = [\n    'Argentina', 'Bolivia', 'Brazil', 'Chile', 'Colombia', 'Ecuador',\n    'Guyana', 'Paraguay', 'Peru', 'Suriname', 'Uruguay', 'Venezuela'\n]\n\nt42 = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx', sheet_name='Table 42', header=None)\n# In Table 42, 2023 Total is column AC (index 28)\n# Let's verify column 2023 Total:\n# Row 6 has years, Row 7 has Total / Criminal / Non-Criminal\nfor c in range(1, t42.shape[1]):\n    val_y = t42.iloc[5, c]\n    val_t = t42.iloc[6, c]\n    if pd.notna(val_y) and '2023' in str(val_y):\n        col_2023_total = c\n        break\n\n# Filter for countries in sa_countries\ncountry_rows = t42[t42[0].astype(str).str.strip().isin(sa_countries)]\ncounts = pd.to_numeric(country_rows[col_2023_total], errors='coerce')\nresult = int((counts >= 1000).sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat#4",
+   "answer": "93170",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx', sheet_name='Table 42', header=None)\n\n# Find column for 2023 Non-Criminal\n# Row 6 (index 5) has year '2023' in column AC (index 28)\n# Column AC is Total, AD is Criminal, AE is Non-Criminal (index 30)\ncol_idx = None\ncurr_year = None\nfor c in range(1, df.shape[1]):\n    if pd.notna(df.iloc[5, c]):\n        curr_year = str(df.iloc[5, c]).strip()\n    if curr_year == '2023' and str(df.iloc[6, c]).strip().lower() == 'non-criminal':\n        col_idx = c\n        break\n\n# Row for North America under REGION\nna_row = df[(df[0].astype(str).str.strip() == 'North America')].index[0]\nresult = int(df.iloc[na_row, col_idx])"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat#7",
+   "answer": "2022",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx', sheet_name='Table 39', header=None)\nheader_row = df[df.apply(lambda row: row.astype(str).str.contains('Expulsions', case=False).any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndata = df.iloc[header_row+1:].copy()\ndata = data[pd.to_numeric(data.iloc[:, 0], errors='coerce').notna()]\ndata['Year'] = data.iloc[:, 0].astype(int)\n\nexp_col = [c for c in data.columns if 'expulsion' in c.lower()][0]\ndata[exp_col] = pd.to_numeric(data[exp_col], errors='coerce')\nsub = data[(data['Year'] >= 2020) & (data['Year'] <= 2023)]\npeak_year = sub.loc[sub[exp_col].idxmax(), 'Year']\nresult = str(peak_year)"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat#8",
+   "answer": "895040",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx', sheet_name='Table 36', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('Administrative', case=False).any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx+1:].copy()\ndata = data[pd.to_numeric(data.iloc[:, 0], errors='coerce').notna()]\ndata['Year'] = data.iloc[:, 0].astype(int)\nadmin_col = [c for c in data.columns if 'administrative' in c.lower()][0]\ndata[admin_col] = pd.to_numeric(data[admin_col], errors='coerce')\nsub = data[(data['Year'] >= 2018) & (data['Year'] <= 2022)]\nresult = int(sub[admin_col].sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat#11",
+   "answer": "1414438",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx', sheet_name='Table 33', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('Year').any(), axis=1)].index[0]\ndata = df.iloc[header_idx+1:].copy()\n# Table 33 has two sets of Year / Number columns: A & B, C & D\npart1 = data.iloc[:, [0, 1]].dropna().rename(columns={0: 'Year', 1: 'Number'})\npart2 = data.iloc[:, [2, 3]].dropna().rename(columns={2: 'Year', 3: 'Number'})\ncombined = pd.concat([part1, part2], ignore_index=True)\ncombined['Year'] = pd.to_numeric(combined['Year'], errors='coerce')\ncombined['Number'] = pd.to_numeric(combined['Number'], errors='coerce')\ncombined = combined.dropna()\nsub = combined[(combined['Year'] >= 1990) & (combined['Year'] <= 1999)]\nresult = float(sub['Number'].mean())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat#2",
+   "answer": "13379.09090909091",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx', sheet_name='Table 38', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('Field office').any():\n        header_idx = i\n        break\n\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:]\ncol_2021 = [c for c in df.columns if str(c).strip() == '2021'][0]\nfo_col = df.columns[0]\n\ndf = df.dropna(subset=[col_2021])\ndf = df[~df[fo_col].astype(str).str.lower().str.contains('total')]\nresult = float(pd.to_numeric(df[col_2021]).mean())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat#5",
+   "answer": "[\"Laredo, TX\", \"Miami, FL\", \"San Diego, CA\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx', sheet_name='Table 38', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('Field office').any():\n        header_idx = i\n        break\n\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:]\ncol_2023 = [c for c in df.columns if str(c).strip() == '2023'][0]\nfo_col = df.columns[0]\n\ndf = df.dropna(subset=[col_2023])\ndf = df[~df[fo_col].astype(str).str.lower().str.contains('total')]\ndf[col_2023] = pd.to_numeric(df[col_2023])\ntop3 = df.sort_values(by=col_2023, ascending=False).head(3)\nresult = [str(x).strip() for x in top3[fo_col].tolist()]"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat#6",
+   "answer": "CBP U.S. Border Patrol (USBP)",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx', sheet_name='Table 35', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if 2023 in row.values or '2023' in row.astype(str).values:\n        header_idx = i\n        break\n\ndf.columns = df.iloc[header_idx]\nagency_col = df.columns[0]\ncol_2023 = [c for c in df.columns if str(c).strip() == '2023'][0]\n\nbp_row = df[df[agency_col].astype(str).str.contains('Border Patrol', case=False, na=False)].iloc[0]\nofo_row = df[df[agency_col].astype(str).str.contains('Field Operations', case=False, na=False)].iloc[0]\n\nbp_val = pd.to_numeric(bp_row[col_2023])\nofo_val = pd.to_numeric(ofo_row[col_2023])\n\nif bp_val > ofo_val:\n    result = str(bp_row[agency_col]).strip()\nelse:\n    result = str(ofo_row[agency_col]).strip()"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat#9",
+   "answer": "145220",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_immigration_enforcement_actions_2023_dat.xlsx', sheet_name='Table 36', header=None)\nheader_idx = None\nfor i, row in df.iterrows():\n    if row.astype(str).str.contains('Year').any():\n        header_idx = i\n        break\n\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:]\nyear_col = [c for c in df.columns if str(c).strip() == 'Year'][0]\nenf_col = [c for c in df.columns if str(c).strip().startswith('Enforcement')][0]\n\ndf[year_col] = pd.to_numeric(df[year_col], errors='coerce')\nsub = df[(df[year_col] >= 2014) & (df[year_col] <= 2018)]\nresult = float(pd.to_numeric(sub[enf_col]).mean())"
+  }
+ ]
+}

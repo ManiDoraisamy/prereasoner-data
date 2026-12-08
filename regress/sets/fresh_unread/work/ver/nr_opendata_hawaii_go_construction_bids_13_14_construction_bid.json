@@ -1,0 +1,35 @@
+{
+ "id": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid",
+ "answers": [
+  {
+   "id": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#1",
+   "answer": "2014-06-20",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\ndate_counts = df['Bid Opening'].value_counts()\nresult = str(pd.to_datetime(date_counts.idxmax()).strftime('%Y-%m-%d'))"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#2",
+   "answer": "[\"12-10-0464\", \"12-10-0736\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\ntop2 = df['JobNumber'].value_counts().head(2).index.tolist()\nresult = [str(x) for x in top2]"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#3",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\nresult = int(df['Version'].str.contains('bid clarification', case=False, na=False).sum())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#4",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\nis_corr = df['Description'].str.contains('correctional facility', case=False, na=False)\nis_add = df['Version'].str.contains('addendum', case=False, na=False)\nresult = int((is_corr & is_add).sum())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#5",
+   "answer": "2.48",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\ndf['Bid Opening'] = pd.to_datetime(df['Bid Opening'])\ndf_2014 = df[df['Bid Opening'].dt.year == 2014]\nresult = float(len(df_2014) / df_2014['JobNumber'].nunique())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_construction_bids_13_14_construction_bid#6",
+   "answer": "7.44",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_construction_bids_13_14_construction_bid.xlsx', sheet_name='Sheet1')\ndf['Bid Opening'] = pd.to_datetime(df['Bid Opening'])\ndf_2014 = df[df['Bid Opening'].dt.year == 2014]\nresult = float(len(df_2014) / df_2014['Bid Opening'].nunique())"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+FILE nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv (CSV). pandas.read_csv gives 2395 data rows x 20 columns.
+Columns and pandas dtypes: Fiscal Year (int64); Local Government Type (str); Local Government Name (str); Website (str); Tax Code Ch. 351 Rate (float64); Tax Code Ch. 351 Revenue (float64); Information Centers Revenue (float64); Information Centers Percentages (float64); Registration Revenue (float64); Registration Percentages (float64); Advertising Revenue (float64); Advertising Percentages (float64); Arts Revenue (float64); Arts Percentages (float64); Historical Projects Revenue (float64); Historical Projects Percentages (float64); Signage Revenue (float64); Signage Percentages (float64); Local Govt Code Ch. 334 Rate (float64); Local Govt Code Ch. 334 Revenue  (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Fiscal Year | B=Local Government Type | C=Local Government Name | D=Website | E=Tax Code Ch. 351 Rate | F=Tax Code Ch. 351 Revenue | G=Information Centers Revenue | H=Information Centers Percentages | I=Registration Revenue | J=Registration Percentages | K=Advertising Revenue | L=Advertising Percentages | M=Arts Revenue | N=Arts Percentages | O=Historical Projects Revenue | P=Historical Projects Percentages | Q=Signage Revenue | R=Signage Percentages | S=Local Govt Code Ch. 334 Rate | T=Local Govt Code Ch. 334 Revenue
+r2: A=2021 | B=city | C=City of City of Hallsville
+r3: A=2017 | B=city | C=City of COLEMAN | E=0.06 | F=41335 | H=0 | J=0 | L=0 | N=0 | P=0 | R=0
+r4: A=2019 | B=city | C=City of Forney | D=https://www.forneytx.gov/588/Taxes
+r5: A=2019 | B=city | C=City of Abilene | E=0.07 | F=3538033.51 | G=1238647.64 | H=0.35 | J=0 | K=1769496.68 | L=0.5 | M=530848.95 | N=0.15 | P=0 | R=0 | S=0.02 | T=1015370.6
+r6: A=2021 | B=city | C=City of Abilene | E=0.07 | F=3740165.11 | G=1308826.21 | H=0.35 | J=0 | K=1869751.78 | L=0.5 | M=560925.48 | N=0.15 | P=0 | R=0 | S=0.02 | T=1042657.05
+r7: A=2020 | B=city | C=City of Abilene | E=0.07 | F=2956384.34 | G=1034751.11 | H=0.35 | J=0 | K=1478215.87 | L=0.5 | M=443464.71 | N=0.15 | P=0 | R=0 | S=0.02 | T=846528.21
+r8: A=2017 | B=city | C=City of Abilene | D=http://abilenetx.gov/home/showdocument?id=8916
+r9: A=2022 | B=city | C=City of Abilene | E=0.07 | F=4488049.51 | G=1417879.52 | H=0.32 | J=0 | K=1810200.45 | L=0.4 | M=607662.6 | N=0.14 | P=0 | R=0 | S=0.02 | T=1232641.04
+r10: A=2019 | B=city | C=City of Addison | E=0.07 | F=5427585.47 | G=956507.48 | H=0.18 | J=0 | K=3709691.68 | L=0.68 | M=761386.31 | N=0.14 | P=0 | R=0
+r11: A=2022 | B=city | C=City of Addison | E=0.07 | F=4353355.09 | G=186485.35 | H=0.04 | J=0 | K=3629409.81 | L=0.83 | M=537459.93 | N=0.12 | P=0 | R=0
+r12: A=2017 | B=city | C=City of Addison | E=0.07 | F=5954703.46 | G=1211293.25 | H=0.2 | I=0 | J=0 | K=3599542.77 | L=0.6 | M=871971.44 | N=0.15 | O=0 | P=0 | Q=0 | R=0
+r13: A=2021 | B=city | C=City of Addison | E=0.07 | F=2523560.47 | G=242198.51 | H=0.1 | J=0 | K=1729053.18 | L=0.69 | M=552308.78 | N=0.22 | P=0 | R=0
+r14: A=2018 | B=city | C=City of Addison | E=0.07 | F=5552084.09 | G=960041.47 | H=0.17 | I=0 | J=0 | K=3780153.74 | L=0.68 | M=797603.32 | N=0.14 | O=0 | P=0 | Q=0 | R=0
+r15: A=2020 | B=city | C=City of Addison | E=0.07 | F=3240946.23 | G=796480.45 | H=0.25 | J=0 | K=1707727.4 | L=0.53 | M=736738.38 | N=0.23 | P=0 | R=0
+r16: A=2018 | B=city | C=City of Alamo | E=0.07 | F=87344.68 | H=0 | J=0 | L=0 | M=23000 | N=0.26 | P=0 | Q=63928.28 | R=0.73
+r17: A=2019 | B=city | C=City of Albany | E=0.07 | F=27709.43 | G=9000 | H=0.32 | I=0 | J=0 | K=5000 | L=0.18 | M=4000 | N=0.14 | O=4000 | P=0.14 | Q=0 | R=0
+r18: A=2021 | B=city | C=City of Albany | E=0.07 | F=41932 | G=15000 | H=0.36 | I=0 | J=0 | K=16000 | L=0.38 | M=4000 | N=0.1 | O=0 | P=0 | Q=0 | R=0
+r19: A=2020 | B=city | C=City of Albany | E=0.07 | F=22089.12 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r20: A=2018 | B=city | C=City of Albany | E=0.07 | F=25719.44 | G=9000 | H=0.35 | J=0 | K=14000 | L=0.54 | M=2000 | N=0.08 | P=0 | R=0
+r21: A=2017 | B=city | C=City of Albany | E=0.0169 | F=19819.73 | G=5500 | H=0.28 | J=0 | K=13500 | L=0.68 | M=1000 | N=0.05 | P=0 | R=0
+r22: A=2017 | B=city | C=City of Alice | E=0.06 | F=249552 | H=0 | J=0 | K=160000 | L=0.64 | N=0 | P=0 | R=0
+r23: A=2021 | B=city | C=City of Alice | E=0.06 | F=270647.75 | H=0 | J=0 | K=117700.1 | L=0.43 | N=0 | P=0 | R=0
+r24: A=2019 | B=city | C=City of Alice | E=0.06 | F=324475 | H=0 | J=0 | K=135470 | L=0.42 | M=50838 | N=0.16 | P=0 | R=0
+r25: A=2020 | B=city | C=City of Alice | E=0.06 | F=157796.15 | H=0 | J=0 | L=0 | N=0 | P=0 | R=0 | S=0.02 | T=108086.39
+r26: A=2022 | B=city | C=City of Alice | E=0.06 | F=272125 | H=0 | J=0 | K=24430 | L=0.09 | M=33733 | N=0.12 | P=0 | R=0
+r27: A=2018 | B=city | C=City of Alice | E=0.06 | F=279725 | H=0 | J=0 | K=181000 | L=0.65 | M=41000 | N=0.15 | P=0 | R=0
+r28: A=2018 | B=city | C=City of Allen | D=https://www.cityofallen.org/DocumentCenter/View/18171/2017-2018-Annual-HOT-Report
+r29: A=2020 | B=city | C=City of Allen | D=https://www.cityofallen.org/DocumentCenter/View/18171/Annual-HOT-Report-FY-2021?bidId=
+r30: A=2021 | B=city | C=City of Allen | D=https://www.cityofallen.org/DocumentCenter/View/18171/Annual-HOT-Report-FY2021?bidId=
+r31: A=2022 | B=city | C=City of Allen | D=https://www.cityofallen.org/DocumentCenter/View/18171/Annual-HOT-Report-FY2022?bidId=
+r32: A=2017 | B=city | C=City of Allen | E=0.07 | F=1578123.34 | H=0 | J=0 | K=988651.51 | L=0.63 | M=46200 | N=0.03 | O=1873.83 | P=0 | R=0
+r33: A=2017 | B=city | C=City of Alpine | E=0.07 | F=571413.4 | G=166492.45 | H=0.29 | J=0 | K=228959.35 | L=0.4 | M=37444.84 | N=0.07 | O=1593.27 | P=0 | Q=1593.27 | R=0
+r34: A=2022 | B=city | C=City of Alpine | E=0.07 | F=784500 | G=323326 | H=0.41 | J=0 | K=437393 | L=0.56 | M=75379.84 | N=0.1 | O=3670 | P=0 | Q=539 | R=0
+r35: A=2018 | B=city | C=City of Alpine | E=0.07 | F=743702.9 | G=109306.04 | H=0.15 | J=0 | K=278606.92 | L=0.37 | M=105819.37 | N=0.14 | P=0 | R=0
+... sampled rows:
+r307: A=2017 | B=city | C=City of Cedar Hill | E=0.07 | F=301690 | G=19013 | H=0.06 | J=0 | K=156635 | L=0.52 | M=8358 | N=0.03 | O=2271 | P=0.01 | R=0
+r611: A=2019 | B=city | C=City of City of West Columbia | E=0.07 | F=43185.34 | G=21592.68 | H=0.5 | J=0 | K=6411.17 | L=0.15 | N=0 | O=12366.76 | P=0.29 | R=0
+r665: A=2019 | B=city | C=City of Coleman | E=0.07 | F=48840 | G=16279 | H=0.33 | J=0 | L=0 | N=0 | P=0 | R=0
+r700: A=2019 | B=city | C=City of Coppell | E=0.07 | F=330562.41 | G=323914.74 | H=0.98 | J=0 | L=0 | N=0 | P=0 | R=0
+r749: A=2022 | B=city | C=City of Crosbyton | E=0.07 | F=6265.35 | H=0 | J=0 | L=0 | N=0 | P=0 | Q=800 | R=0.13
+r751: A=2022 | B=city | C=City of Cross Plains | E=0.07 | F=2585.88 | G=2400 | H=0.93 | J=0 | K=185.88 | L=0.07 | N=0 | P=0 | R=0
+r773: A=2019 | B=city | C=City of Jourdanton | E=0.07 | F=400043.24 | H=0 | J=0 | L=0 | N=0 | P=0 | R=0
+r878: A=2018 | B=city | C=City of Emory | E=0.07 | F=55557 | G=1473 | H=0.03 | J=0 | K=13540 | L=0.24 | N=0 | O=1402 | P=0.03 | Q=1040 | R=0.02
+r881: A=2017 | B=city | C=City of Ennis | E=0.07 | F=346009.51 | G=190839.43 | H=0.55 | J=0 | K=87564.77 | L=0.25 | M=12800 | N=0.04 | O=15000 | P=0.04 | R=0
+r948: A=2022 | B=county | C=Franklin County | E=0.07 | F=94891.43
+r972: A=2022 | B=city | C=City of Galveston | E=0.09 | F=29633424 | G=13581887 | H=0.46 | J=0 | K=9877709 | L=0.33 | M=2469353 | N=0.08 | O=411608 | P=0.01 | R=0
+r1119: A=2022 | B=city | C=City of Hico | E=0.06 | F=28036.58 | G=3080 | H=0.11 | I=0 | J=0 | K=4902 | L=0.17 | M=1500 | N=0.05 | O=0 | P=0 | Q=0 | R=0
+r1261: A=2021 | B=city | C=City of Keller | E=0.07 | F=168906.65 | H=0 | J=0 | L=0 | N=0 | P=0 | R=0
+r1343: A=2017 | B=city | C=City of LAGO VISTA | E=0.06 | F=114283.57 | G=48000 | H=0.42 | J=0 | K=15003 | L=0.13 | N=0 | P=0 | R=0
+r1376: A=2020 | B=city | C=City of Lampasas | E=0.007 | F=144766.54 | H=0 | J=0 | K=80288.26 | L=0.55 | M=26542.06 | N=0.18 | P=0 | R=0
+r1379: A=2018 | B=city | C=City of Lancaster | D=http://www.lancaster-tx.com/DocumentCenter/View/12342/2018-Hotel-Occupancy-Tax-Report
+r1477: A=2020 | B=city | C=City of Lumberton | E=0.07 | F=109392.2 | G=0 | H=0 | I=0 | J=0 | K=45000 | L=0.41 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0
+r1564: A=2018 | B=city | C=City of MEMPHIS | E=0.04 | F=14039 | H=0 | J=0 | K=9000 | L=0.64 | M=2639 | N=0.19 | O=2400 | P=0.17 | R=0
+r1677: A=2022 | B=city | C=City of Nederland | E=0.07 | F=87699 | G=82951 | H=0.95 | J=0 | K=4748 | L=0.05 | N=0 | P=0 | R=0
+r1684: A=2017 | B=city | C=City of New Braunfels | E=0.07 | F=3957417.66 | G=1674012.49 | H=0.42 | I=0 | J=0 | K=75530.13 | L=0.02 | M=565185.03 | N=0.14 | O=0 | P=0 | Q=15470 | R=0
+r1870: A=2017 | B=city | C=City of Richardson | D=http://www.cor.net/government/transparency-initiative/traditional-finances
+r1966: A=2018 | B=city | C=City of San Saba | E=0.07 | F=43271.83 | G=12981 | H=0.3 | J=0 | K=30290 | L=0.7 | N=0 | P=0 | R=0
+r2071: A=2022 | B=city | C=City of Snyder | E=0.09 | F=609761 | G=410777 | H=0.67 | J=0 | K=84866 | L=0.14 | M=40500 | N=0.07 | P=0 | Q=11087 | R=0.02
+r2213: A=2019 | B=city | C=City of Trinidad | E=0.07
+r2220: A=2019 | B=city | C=City of Troy | E=0.007
+r2254: A=2021 | B=city | C=City of Victoria | D=https://www.victoriatx.gov/DocumentCenter/View/897/Texas-Comptrollers-Annual-Hotel-Occupan...
+r2269: A=2020 | B=village | C=Village of Tiki Island | E=0.06 | F=8563.19 | H=0 | J=0 | L=0 | N=0 | P=0 | R=0
+r2328: A=2019 | B=city | C=City of White Settlement | D=https://www.wstx.us/172/Finance
+r2349: A=2017 | B=city | C=City of Wills Point | E=0.07 | F=811.47 | H=0 | J=0 | L=0 | N=0 | O=437.24 | P=0.54 | R=0
+r2355: A=2022 | B=city | C=City of Wilson | E=0 | F=0 | G=0 | I=0 | K=0 | M=0 | O=0 | Q=0
+... last rows:
+r2389: A=2017 | B=city | C=City of Yoakum | E=0.07 | F=51819.35 | H=0 | J=0 | K=32588.52 | L=0.63 | M=16515.79 | N=0.32 | O=1559.36 | P=0.03 | R=0
+r2390: A=2018 | B=city | C=City of Yoakum | E=0.07 | F=53706.23 | G=19924.93 | H=0.37 | J=0 | K=8539.26 | L=0.16 | M=3759.44 | N=0.07 | P=0 | R=0
+r2391: A=2019 | B=city | C=City of Yoakum | E=0.07 | F=68509.36 | H=0 | J=0 | K=31595.52 | L=0.46 | M=17034.16 | N=0.25 | O=1490.31 | P=0.02 | Q=18389.36 | R=0.27
+r2392: A=2018 | B=city | C=City of Yorktown | E=0.07 | F=59325.75 | H=0 | J=0 | K=56952.73 | L=0.96 | N=0 | O=2373.02 | P=0.04 | R=0
+r2393: A=2017 | B=city | C=City of Yorktown | E=0.04 | F=28835.08 | G=438.17 | H=0.02 | J=0 | L=0 | N=0 | O=225 | P=0.01 | R=0
+r2394: A=2019 | B=city | C=City of Yorktown | E=0.07 | F=76727.58 | H=0 | J=0 | K=73658.76 | L=0.96 | N=0 | O=3069.11 | P=0.04 | R=0
+r2395: A=2021 | B=county | C=Young County | E=0.0005 | F=69985.38
+r2396: A=2022 | B=county | C=Young County | E=0.0005 | F=99880.84
+... column profiles (data rows below Excel row 1):
+  A [Fiscal Year]: {"non_empty": 2395, "numeric": 2395, "min": "2016", "max": "2022", "sum": "4836983", "distinct": 7, "value_counts": {"2022": 455, "2021": 452, "2017": 397, "2020": 382, "2019": 356, "2018": 340, "2016": 13}}
+  B [Local Government Type]: {"non_empty": 2395, "distinct": 4, "value_counts": {"city": 2242, "county": 74, "town": 68, "village": 11}}
+  C [Local Government Name]: {"non_empty": 2395, "distinct": 914, "top_values": {"City of San Antonio": 7, "Village of Tiki Island": 7, "City of Addison": 6, "City of Alice": 6, "City of Amarillo": 6, "City of Arlington": 6}}
+  D [Website]: {"non_empty": 253, "distinct": 209, "top_values": {"http://www.ci.sealy.tx.us/page/hot_report": 5, "https://www.cor.net/government/transparency-initiative/traditional-finances": 5, "https://www.bryantx.gov/financial-transparency/": 4, "https://www.woodville-tx.gov/vertical/sites/%7B5E66A38A-188A-4196-A941-D6529818A788%7D/upl...": 4, "https://www.wylietexas.gov/departments/finance/sales_tax.php": 4, "https://www.ci.boerne.tx.us/1161/Hotel-Occupancy-Tax": 3}}
+  E [Tax Code Ch. 351 Rate]: {"non_empty": 2129, "numeric": 2129, "min": "0", "max": "0.09", "sum": "138.9395", "distinct": 38, "top_values": {"0.07": 1710, "0.06": 104, "0.04": 66, "0.09": 46, "0.02": 40, "0.05": 35}}
+  F [Tax Code Ch. 351 Revenue]: {"non_empty": 2031, "numeric": 2031, "min": "0", "max": "1659596310", "sum": "5684555869", "distinct": 1980, "top_values": {"0": 47, "1936.05": 2, "2220": 2, "46944": 2, "53717": 2, "924047": 2}}
+  G [Information Centers Revenue]: {"non_empty": 1244, "numeric": 1244, "min": "0", "max": "74519759", "sum": "1382850926", "distinct": 1002, "top_values": {"0": 127, "30000": 14, "20000": 13, "60000": 7, "100000": 6, "15000": 6}}
+  H [Information Centers Percentages]: {"non_empty": 1919, "numeric": 1919, "min": "0", "max": "4.22", "sum": "500.75", "distinct": 121, "top_values": {"0": 815, "1": 50, "0.5": 29, "0.32": 25, "0.36": 22, "0.35": 20}}
+  I [Registration Revenue]: {"non_empty": 448, "numeric": 448, "min": "0", "max": "3895493.44", "sum": "54456382", "distinct": 187, "top_values": {"0": 257, "20000": 4, "10000": 2, "2000": 2, "1": 1, "100": 1}}
+  J [Registration Percentages]: {"non_empty": 1919, "numeric": 1919, "min": "0", "max": "0.92", "sum": "20.42", "distinct": 40, "top_values": {"0": 1764, "0.01": 34, "0.02": 21, "0.03": 11, "0.04": 8, "0.08": 7}}
+  K [Advertising Revenue]: {"non_empty": 1511, "numeric": 1511, "min": "0", "max": "39512237.98", "sum": "792809951.6", "distinct": 1335, "top_values": {"0": 89, "20000": 11, "5000": 8, "12500": 6, "40000": 6, "45000": 5}}
+  L [Advertising Percentages]: {"non_empty": 1919, "numeric": 1919, "min": "0", "max": "3.79", "sum": "477.23", "distinct": 115, "top_values": {"0": 529, "1": 71, "0.01": 46, "0.04": 39, "0.1": 36, "0.17": 35}}
+  M [Arts Revenue]: {"non_empty": 1022, "numeric": 1022, "min": "0", "max": "16284876", "sum": "342693425.1", "distinct": 740, "top_values": {"0": 144, "10000": 12, "2500": 12, "15000": 10, "50000": 8, "20000": 7}}
+  N [Arts Percentages]: {"non_empty": 1919, "numeric": 1919, "min": "0", "max": "3.87", "sum": "144.5", "distinct": 80, "top_values": {"0": 1062, "0.03": 53, "0.02": 50, "0.15": 49, "0.01": 45, "0.04": 43}}
+  O [Historical Projects Revenue]: {"non_empty": 897, "numeric": 897, "min": "0", "max": "12870914", "sum": "167200679.2", "distinct": 541, "top_values": {"0": 199, "10000": 20, "5000": 14, "20000": 12, "3000": 11, "15000": 10}}
+  P [Historical Projects Percentages]: {"non_empty": 1919, "numeric": 1919, "min": "0", "max": "1", "sum": "105.06", "distinct": 73, "top_values": {"0": 1264, "0.01": 73, "0.02": 66, "0.03": 47, "0.04": 45, "0.05": 32}}
+  Q [Signage Revenue]: {"non_empty": 619, "numeric": 619, "min": "0", "max": "340000", "sum": "7479769.11", "distinct": 332, "top_values": {"0": 231, "10000": 10, "5000": 7, "6000": 7, "700": 6, "15000": 5}}
+  R [Signage Percentages]: {"non_empty": 1919, "numeric": 1919, "min": "0", "max": "1.09", "sum": "39.83", "distinct": 49, "top_values": {"0": 1593, "0.01": 52, "0.02": 43, "0.03": 34, "0.04": 24, "0.06": 15}}
+  S [Local Govt Code Ch. 334 Rate]: {"non_empty": 66, "numeric": 66, "min": "0.0002", "max": "0.03", "sum": "1.1752", "distinct": 6, "value_counts": {"0.02": 54, "0.0025": 6, "0.0075": 2, "0.0175": 2, "0.0002": 1, "0.03": 1}}
+  T [Local Govt Code Ch. 334 Revenue]: {"non_empty": 66, "numeric": 66, "min": "3532.21", "max": "24501907", "sum": "335515521.1", "distinct": 66, "top_values": {"1015370.6": 1, "1042657.05": 1, "108086.39": 1, "11008166.44": 1, "111062.23": 1, "1180205.11": 1}}

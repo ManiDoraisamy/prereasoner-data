@@ -1,0 +1,142 @@
+FILE nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv (CSV). pandas.read_csv gives 138 data rows x 10 columns.
+Columns and pandas dtypes: Year (int64); Neighborhood (str); Count (float64); Count Display (str); Count Plot Value (float64); Suppressed (bool); Neighborhood ID (float64); Neighborhood Centroid Coordinates (str); Neighborhood Centroid Latitude (float64); Neighborhood Centroid Longitude (float64)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=Year | B=Neighborhood | C=Count | D=Count Display | E=Count Plot Value | F=Suppressed | G=Neighborhood ID | H=Neighborhood Centroid Coordinates | I=Neighborhood Centroid Latitude | J=Neighborhood Centroid Longitude
+r2: A=2020 | C=59 | D=59 | E=59 | F=False
+r3: A=2021 | B=The Port | C=14 | D=14 | E=14 | F=False | G=4 | H=POINT (-71.096823 42.365754) | I=42.3658 | J=-71.0968
+r4: A=2024 | B=Area 2/MIT | D=1 - 4 | E=2.5 | F=True | G=2 | H=POINT (-71.091379 42.357979) | I=42.358 | J=-71.0914
+r5: A=2016 | B=Area 2/MIT | D=1 - 4 | E=2.5 | F=True | G=2 | H=POINT (-71.091379 42.357979) | I=42.358 | J=-71.0914
+r6: A=2023 | B=Baldwin | D=1 - 4 | E=2.5 | F=True | G=8 | H=POINT (-71.11535 42.380721) | I=42.3807 | J=-71.1154
+r7: A=2025 | B=Cambridge Highlands | D=1 - 4 | E=2.5 | F=True | G=12 | H=POINT (-71.149909 42.390044) | I=42.39 | J=-71.1499
+r8: A=2016 | B=Neighborhood Nine | C=7 | D=7 | E=7 | F=False | G=9 | H=POINT (-71.128291 42.385157) | I=42.3852 | J=-71.1283
+r9: A=2025 | B=North Cambridge | C=12 | D=12 | E=12 | F=False | G=11 | H=POINT (-71.13607 42.395315) | I=42.3953 | J=-71.1361
+r10: A=2016 | B=Wellington-Harrington | C=9 | D=9 | E=9 | F=False | G=3 | H=POINT (-71.093037 42.371027) | I=42.371 | J=-71.093
+r11: A=2020 | B=The Port | C=14 | D=14 | E=14 | F=False | G=4 | H=POINT (-71.096823 42.365754) | I=42.3658 | J=-71.0968
+r12: A=2019 | B=North Cambridge | C=8 | D=8 | E=8 | F=False | G=11 | H=POINT (-71.13607 42.395315) | I=42.3953 | J=-71.1361
+r13: A=2018 | B=Area 2/MIT | D=1 - 4 | E=2.5 | F=True | G=2 | H=POINT (-71.091379 42.357979) | I=42.358 | J=-71.0914
+r14: A=2019 | B=Cambridge Highlands | D=1 - 4 | E=2.5 | F=True | G=12 | H=POINT (-71.149909 42.390044) | I=42.39 | J=-71.1499
+r15: A=2018 | B=Baldwin | D=1 - 4 | E=2.5 | F=True | G=8 | H=POINT (-71.11535 42.380721) | I=42.3807 | J=-71.1154
+r16: A=2020 | B=Mid-Cambridge | C=10 | D=10 | E=10 | F=False | G=6 | H=POINT (-71.108359 42.372506) | I=42.3725 | J=-71.1084
+r17: A=2017 | B=Cambridgeport | C=24 | D=24 | E=24 | F=False | G=5 | H=POINT (-71.107799 42.359186) | I=42.3592 | J=-71.1078
+r18: A=2024 | B=The Port | D=1 - 4 | E=2.5 | F=True | G=4 | H=POINT (-71.096823 42.365754) | I=42.3658 | J=-71.0968
+r19: A=2025 | B=West Cambridge | D=1 - 4 | E=2.5 | F=True | G=10 | H=POINT (-71.136168 42.376682) | I=42.3767 | J=-71.1362
+r20: A=2017 | B=The Port | D=1 - 4 | E=2.5 | F=True | G=4 | H=POINT (-71.096823 42.365754) | I=42.3658 | J=-71.0968
+r21: A=2019 | C=63 | D=63 | E=63 | F=False
+r22: A=2023 | B=Neighborhood Nine | D=1 - 4 | E=2.5 | F=True | G=9 | H=POINT (-71.128291 42.385157) | I=42.3852 | J=-71.1283
+r23: A=2020 | B=Wellington-Harrington | D=1 - 4 | E=2.5 | F=True | G=3 | H=POINT (-71.093037 42.371027) | I=42.371 | J=-71.093
+r24: A=2022 | B=Mid-Cambridge | C=26 | D=26 | E=26 | F=False | G=6 | H=POINT (-71.108359 42.372506) | I=42.3725 | J=-71.1084
+r25: A=2018 | B=Neighborhood Nine | D=1 - 4 | E=2.5 | F=True | G=9 | H=POINT (-71.128291 42.385157) | I=42.3852 | J=-71.1283
+r26: A=2024 | B=Mid-Cambridge | C=8 | D=8 | E=8 | F=False | G=6 | H=POINT (-71.108359 42.372506) | I=42.3725 | J=-71.1084
+r27: A=2025 | B=Riverside | C=10 | D=10 | E=10 | F=False | G=7 | H=POINT (-71.114048 42.367352) | I=42.3674 | J=-71.114
+r28: A=2022 | B=Wellington-Harrington | C=10 | D=10 | E=10 | F=False | G=3 | H=POINT (-71.093037 42.371027) | I=42.371 | J=-71.093
+r29: A=2021 | B=Cambridge Highlands | D=1 - 4 | E=2.5 | F=True | G=12 | H=POINT (-71.149909 42.390044) | I=42.39 | J=-71.1499
+r30: A=2026 | B=North Cambridge | C=11 | D=11 | E=11 | F=False | G=11 | H=POINT (-71.13607 42.395315) | I=42.3953 | J=-71.1361
+r31: A=2023 | B=Cambridge Highlands | D=1 - 4 | E=2.5 | F=True | G=12 | H=POINT (-71.149909 42.390044) | I=42.39 | J=-71.1499
+r32: A=2026 | B=Riverside | C=11 | D=11 | E=11 | F=False | G=7 | H=POINT (-71.114048 42.367352) | I=42.3674 | J=-71.114
+r33: A=2025 | B=Cambridgeport | D=1 - 4 | E=2.5 | F=True | G=5 | H=POINT (-71.107799 42.359186) | I=42.3592 | J=-71.1078
+r34: A=2016 | B=Cambridge Highlands | C=7 | D=7 | E=7 | F=False | G=12 | H=POINT (-71.149909 42.390044) | I=42.39 | J=-71.1499
+r35: A=2022 | B=Baldwin | D=1 - 4 | E=2.5 | F=True | G=8 | H=POINT (-71.11535 42.380721) | I=42.3807 | J=-71.1154
+r36: A=2016 | B=North Cambridge | C=16 | D=16 | E=16 | F=False | G=11 | H=POINT (-71.13607 42.395315) | I=42.3953 | J=-71.1361
+r37: A=2021 | B=Area 2/MIT | D=1 - 4 | E=2.5 | F=True | G=2 | H=POINT (-71.091379 42.357979) | I=42.358 | J=-71.0914
+r38: A=2025 | B=East Cambridge | C=7 | D=7 | E=7 | F=False | G=1 | H=POINT (-71.079074 42.368232) | I=42.3682 | J=-71.0791
+r39: A=2022 | B=West Cambridge | C=7 | D=7 | E=7 | F=False | G=10 | H=POINT (-71.136168 42.376682) | I=42.3767 | J=-71.1362
+r40: A=2024 | B=Baldwin | D=1 - 4 | E=2.5 | F=True | G=8 | H=POINT (-71.11535 42.380721) | I=42.3807 | J=-71.1154
+r41: A=2018 | B=Mid-Cambridge | C=8 | D=8 | E=8 | F=False | G=6 | H=POINT (-71.108359 42.372506) | I=42.3725 | J=-71.1084
+r42: A=2019 | B=Cambridgeport | C=13 | D=13 | E=13 | F=False | G=5 | H=POINT (-71.107799 42.359186) | I=42.3592 | J=-71.1078
+r43: A=2021 | B=Wellington-Harrington | C=6 | D=6 | E=6 | F=False | G=3 | H=POINT (-71.093037 42.371027) | I=42.371 | J=-71.093
+r44: A=2017 | B=Wellington-Harrington | D=1 - 4 | E=2.5 | F=True | G=3 | H=POINT (-71.093037 42.371027) | I=42.371 | J=-71.093
+r45: A=2026 | C=40 | D=40 | E=40 | F=False
+r46: A=2018 | B=Wellington-Harrington | D=1 - 4 | E=2.5 | F=True | G=3 | H=POINT (-71.093037 42.371027) | I=42.371 | J=-71.093
+r47: A=2023 | B=Mid-Cambridge | C=15 | D=15 | E=15 | F=False | G=6 | H=POINT (-71.108359 42.372506) | I=42.3725 | J=-71.1084
+r48: A=2021 | B=Neighborhood Nine | C=6 | D=6 | E=6 | F=False | G=9 | H=POINT (-71.128291 42.385157) | I=42.3852 | J=-71.1283
+r49: A=2023 | B=The Port | C=12 | D=12 | E=12 | F=False | G=4 | H=POINT (-71.096823 42.365754) | I=42.3658 | J=-71.0968
+r50: A=2016 | B=The Port | C=11 | D=11 | E=11 | F=False | G=4 | H=POINT (-71.096823 42.365754) | I=42.3658 | J=-71.0968
+r51: A=2020 | B=Neighborhood Nine | D=1 - 4 | E=2.5 | F=True | G=9 | H=POINT (-71.128291 42.385157) | I=42.3852 | J=-71.1283
+r52: A=2024 | B=Riverside | C=12 | D=12 | E=12 | F=False | G=7 | H=POINT (-71.114048 42.367352) | I=42.3674 | J=-71.114
+r53: A=2025 | B=Wellington-Harrington | D=1 - 4 | E=2.5 | F=True | G=3 | H=POINT (-71.093037 42.371027) | I=42.371 | J=-71.093
+r54: A=2022 | B=East Cambridge | C=14 | D=14 | E=14 | F=False | G=1 | H=POINT (-71.079074 42.368232) | I=42.3682 | J=-71.0791
+r55: A=2023 | B=Strawberry Hill | D=1 - 4 | E=2.5 | F=True | G=13 | H=POINT (-71.152822 42.38067) | I=42.3807 | J=-71.1528
+r56: A=2017 | B=Baldwin | D=1 - 4 | E=2.5 | F=True | G=8 | H=POINT (-71.11535 42.380721) | I=42.3807 | J=-71.1154
+r57: A=2026 | B=Cambridgeport | C=6 | D=6 | E=6 | F=False | G=5 | H=POINT (-71.107799 42.359186) | I=42.3592 | J=-71.1078
+r58: A=2019 | B=Neighborhood Nine | C=5 | D=5 | E=5 | F=False | G=9 | H=POINT (-71.128291 42.385157) | I=42.3852 | J=-71.1283
+r59: A=2026 | B=Strawberry Hill | D=1 - 4 | E=2.5 | F=True | G=13 | H=POINT (-71.152822 42.38067) | I=42.3807 | J=-71.1528
+r60: A=2022 | B=Area 2/MIT | D=1 - 4 | E=2.5 | F=True | G=2 | H=POINT (-71.091379 42.357979) | I=42.358 | J=-71.0914
+r61: A=2026 | B=Baldwin | D=1 - 4 | E=2.5 | F=True | G=8 | H=POINT (-71.11535 42.380721) | I=42.3807 | J=-71.1154
+r62: A=2024 | B=East Cambridge | C=7 | D=7 | E=7 | F=False | G=1 | H=POINT (-71.079074 42.368232) | I=42.3682 | J=-71.0791
+r63: A=2016 | B=Cambridgeport | C=72 | D=72 | E=72 | F=False | G=5 | H=POINT (-71.107799 42.359186) | I=42.3592 | J=-71.1078
+r64: A=2018 | B=The Port | C=7 | D=7 | E=7 | F=False | G=4 | H=POINT (-71.096823 42.365754) | I=42.3658 | J=-71.0968
+r65: A=2018 | B=West Cambridge | C=8 | D=8 | E=8 | F=False | G=10 | H=POINT (-71.136168 42.376682) | I=42.3767 | J=-71.1362
+r66: A=2019 | B=West Cambridge | D=1 - 4 | E=2.5 | F=True | G=10 | H=POINT (-71.136168 42.376682) | I=42.3767 | J=-71.1362
+r67: A=2021 | B=Mid-Cambridge | C=18 | D=18 | E=18 | F=False | G=6 | H=POINT (-71.108359 42.372506) | I=42.3725 | J=-71.1084
+r68: A=2017 | B=Neighborhood Nine | D=1 - 4 | E=2.5 | F=True | G=9 | H=POINT (-71.128291 42.385157) | I=42.3852 | J=-71.1283
+r69: A=2017 | B=West Cambridge | C=10 | D=10 | E=10 | F=False | G=10 | H=POINT (-71.136168 42.376682) | I=42.3767 | J=-71.1362
+r70: A=2019 | B=The Port | C=6 | D=6 | E=6 | F=False | G=4 | H=POINT (-71.096823 42.365754) | I=42.3658 | J=-71.0968
+r71: A=2025 | B=Mid-Cambridge | C=8 | D=8 | E=8 | F=False | G=6 | H=POINT (-71.108359 42.372506) | I=42.3725 | J=-71.1084
+r72: A=2018 | B=East Cambridge | D=1 - 4 | E=2.5 | F=True | G=1 | H=POINT (-71.079074 42.368232) | I=42.3682 | J=-71.0791
+r73: A=2021 | B=West Cambridge | C=10 | D=10 | E=10 | F=False | G=10 | H=POINT (-71.136168 42.376682) | I=42.3767 | J=-71.1362
+r74: A=2016 | C=18 | D=18 | E=18 | F=False
+r75: A=2020 | B=North Cambridge | C=13 | D=13 | E=13 | F=False | G=11 | H=POINT (-71.13607 42.395315) | I=42.3953 | J=-71.1361
+r76: A=2025 | C=38 | D=38 | E=38 | F=False
+r77: A=2020 | B=Cambridge Highlands | D=1 - 4 | E=2.5 | F=True | G=12 | H=POINT (-71.149909 42.390044) | I=42.39 | J=-71.1499
+r78: A=2022 | C=68 | D=68 | E=68 | F=False
+r79: A=2024 | C=32 | D=32 | E=32 | F=False
+r80: A=2022 | B=Riverside | C=23 | D=23 | E=23 | F=False | G=7 | H=POINT (-71.114048 42.367352) | I=42.3674 | J=-71.114
+r81: A=2022 | B=Cambridgeport | C=21 | D=21 | E=21 | F=False | G=5 | H=POINT (-71.107799 42.359186) | I=42.3592 | J=-71.1078
+r82: A=2016 | B=Riverside | C=36 | D=36 | E=36 | F=False | G=7 | H=POINT (-71.114048 42.367352) | I=42.3674 | J=-71.114
+r83: A=2019 | B=East Cambridge | C=12 | D=12 | E=12 | F=False | G=1 | H=POINT (-71.079074 42.368232) | I=42.3682 | J=-71.0791
+r84: A=2023 | B=Wellington-Harrington | D=1 - 4 | E=2.5 | F=True | G=3 | H=POINT (-71.093037 42.371027) | I=42.371 | J=-71.093
+r85: A=2024 | B=Cambridge Highlands | D=1 - 4 | E=2.5 | F=True | G=12 | H=POINT (-71.149909 42.390044) | I=42.39 | J=-71.1499
+r86: A=2023 | B=East Cambridge | C=7 | D=7 | E=7 | F=False | G=1 | H=POINT (-71.079074 42.368232) | I=42.3682 | J=-71.0791
+r87: A=2021 | B=North Cambridge | C=16 | D=16 | E=16 | F=False | G=11 | H=POINT (-71.13607 42.395315) | I=42.3953 | J=-71.1361
+r88: A=2024 | B=North Cambridge | C=15 | D=15 | E=15 | F=False | G=11 | H=POINT (-71.13607 42.395315) | I=42.3953 | J=-71.1361
+r89: A=2026 | B=East Cambridge | C=5 | D=5 | E=5 | F=False | G=1 | H=POINT (-71.079074 42.368232) | I=42.3682 | J=-71.0791
+r90: A=2026 | B=The Port | D=1 - 4 | E=2.5 | F=True | G=4 | H=POINT (-71.096823 42.365754) | I=42.3658 | J=-71.0968
+r91: A=2016 | B=East Cambridge | C=23 | D=23 | E=23 | F=False | G=1 | H=POINT (-71.079074 42.368232) | I=42.3682 | J=-71.0791
+r92: A=2022 | B=North Cambridge | C=21 | D=21 | E=21 | F=False | G=11 | H=POINT (-71.13607 42.395315) | I=42.3953 | J=-71.1361
+r93: A=2018 | C=59 | D=59 | E=59 | F=False
+r94: A=2024 | B=West Cambridge | C=5 | D=5 | E=5 | F=False | G=10 | H=POINT (-71.136168 42.376682) | I=42.3767 | J=-71.1362
+r95: A=2025 | B=The Port | C=6 | D=6 | E=6 | F=False | G=4 | H=POINT (-71.096823 42.365754) | I=42.3658 | J=-71.0968
+r96: A=2020 | B=Baldwin | D=1 - 4 | E=2.5 | F=True | G=8 | H=POINT (-71.11535 42.380721) | I=42.3807 | J=-71.1154
+r97: A=2021 | B=East Cambridge | C=13 | D=13 | E=13 | F=False | G=1 | H=POINT (-71.079074 42.368232) | I=42.3682 | J=-71.0791
+r98: A=2017 | B=North Cambridge | D=1 - 4 | E=2.5 | F=True | G=11 | H=POINT (-71.13607 42.395315) | I=42.3953 | J=-71.1361
+r99: A=2023 | B=Riverside | C=24 | D=24 | E=24 | F=False | G=7 | H=POINT (-71.114048 42.367352) | I=42.3674 | J=-71.114
+r100: A=2020 | B=Cambridgeport | C=16 | D=16 | E=16 | F=False | G=5 | H=POINT (-71.107799 42.359186) | I=42.3592 | J=-71.1078
+r101: A=2021 | B=Riverside | C=28 | D=28 | E=28 | F=False | G=7 | H=POINT (-71.114048 42.367352) | I=42.3674 | J=-71.114
+r102: A=2017 | B=Mid-Cambridge | D=1 - 4 | E=2.5 | F=True | G=6 | H=POINT (-71.108359 42.372506) | I=42.3725 | J=-71.1084
+r103: A=2026 | B=Area 2/MIT | D=1 - 4 | E=2.5 | F=True | G=2 | H=POINT (-71.091379 42.357979) | I=42.358 | J=-71.0914
+r104: A=2018 | B=Riverside | C=7 | D=7 | E=7 | F=False | G=7 | H=POINT (-71.114048 42.367352) | I=42.3674 | J=-71.114
+r105: A=2016 | B=West Cambridge | C=18 | D=18 | E=18 | F=False | G=10 | H=POINT (-71.136168 42.376682) | I=42.3767 | J=-71.1362
+r106: A=2021 | C=87 | D=87 | E=87 | F=False
+r107: A=2019 | B=Riverside | C=11 | D=11 | E=11 | F=False | G=7 | H=POINT (-71.114048 42.367352) | I=42.3674 | J=-71.114
+r108: A=2023 | B=West Cambridge | C=13 | D=13 | E=13 | F=False | G=10 | H=POINT (-71.136168 42.376682) | I=42.3767 | J=-71.1362
+r109: A=2023 | B=Area 2/MIT | D=1 - 4 | E=2.5 | F=True | G=2 | H=POINT (-71.091379 42.357979) | I=42.358 | J=-71.0914
+r110: A=2024 | B=Cambridgeport | C=21 | D=21 | E=21 | F=False | G=5 | H=POINT (-71.107799 42.359186) | I=42.3592 | J=-71.1078
+r111: A=2019 | B=Mid-Cambridge | C=7 | D=7 | E=7 | F=False | G=6 | H=POINT (-71.108359 42.372506) | I=42.3725 | J=-71.1084
+r112: A=2018 | B=Cambridgeport | C=17 | D=17 | E=17 | F=False | G=5 | H=POINT (-71.107799 42.359186) | I=42.3592 | J=-71.1078
+r113: A=2020 | B=Riverside | C=28 | D=28 | E=28 | F=False | G=7 | H=POINT (-71.114048 42.367352) | I=42.3674 | J=-71.114
+r114: A=2025 | B=Baldwin | D=1 - 4 | E=2.5 | F=True | G=8 | H=POINT (-71.11535 42.380721) | I=42.3807 | J=-71.1154
+r115: A=2017 | C=72 | D=72 | E=72 | F=False
+r116: A=2016 | B=Strawberry Hill | D=1 - 4 | E=2.5 | F=True | G=13 | H=POINT (-71.152822 42.38067) | I=42.3807 | J=-71.1528
+r117: A=2022 | B=Cambridge Highlands | D=1 - 4 | E=2.5 | F=True | G=12 | H=POINT (-71.149909 42.390044) | I=42.39 | J=-71.1499
+r118: A=2025 | B=Neighborhood Nine | D=1 - 4 | E=2.5 | F=True | G=9 | H=POINT (-71.128291 42.385157) | I=42.3852 | J=-71.1283
+r119: A=2020 | B=West Cambridge | C=10 | D=10 | E=10 | F=False | G=10 | H=POINT (-71.136168 42.376682) | I=42.3767 | J=-71.1362
+r120: A=2022 | B=Strawberry Hill | D=1 - 4 | E=2.5 | F=True | G=13 | H=POINT (-71.152822 42.38067) | I=42.3807 | J=-71.1528
+r121: A=2019 | B=Area 2/MIT | D=1 - 4 | E=2.5 | F=True | G=2 | H=POINT (-71.091379 42.357979) | I=42.358 | J=-71.0914
+r122: A=2018 | B=North Cambridge | C=5 | D=5 | E=5 | F=False | G=11 | H=POINT (-71.13607 42.395315) | I=42.3953 | J=-71.1361
+r123: A=2020 | B=East Cambridge | C=8 | D=8 | E=8 | F=False | G=1 | H=POINT (-71.079074 42.368232) | I=42.3682 | J=-71.0791
+r124: A=2017 | B=Riverside | C=17 | D=17 | E=17 | F=False | G=7 | H=POINT (-71.114048 42.367352) | I=42.3674 | J=-71.114
+r125: A=2024 | B=Neighborhood Nine | C=5 | D=5 | E=5 | F=False | G=9 | H=POINT (-71.128291 42.385157) | I=42.3852 | J=-71.1283
+r126: A=2016 | B=Mid-Cambridge | C=14 | D=14 | E=14 | F=False | G=6 | H=POINT (-71.108359 42.372506) | I=42.3725 | J=-71.1084
+r127: A=2026 | B=West Cambridge | D=1 - 4 | E=2.5 | F=True | G=10 | H=POINT (-71.136168 42.376682) | I=42.3767 | J=-71.1362
+r128: A=2022 | B=Neighborhood Nine | D=1 - 4 | E=2.5 | F=True | G=9 | H=POINT (-71.128291 42.385157) | I=42.3852 | J=-71.1283
+r129: A=2023 | B=North Cambridge | C=16 | D=16 | E=16 | F=False | G=11 | H=POINT (-71.13607 42.395315) | I=42.3953 | J=-71.1361
+r130: A=2026 | B=Mid-Cambridge | D=1 - 4 | E=2.5 | F=True | G=6 | H=POINT (-71.108359 42.372506) | I=42.3725 | J=-71.1084
+r131: A=2020 | B=Area 2/MIT | D=1 - 4 | E=2.5 | F=True | G=2 | H=POINT (-71.091379 42.357979) | I=42.358 | J=-71.0914
+r132: A=2017 | B=East Cambridge | D=1 - 4 | E=2.5 | F=True | G=1 | H=POINT (-71.079074 42.368232) | I=42.3682 | J=-71.0791
+r133: A=2021 | B=Strawberry Hill | D=1 - 4 | E=2.5 | F=True | G=13 | H=POINT (-71.152822 42.38067) | I=42.3807 | J=-71.1528
+r134: A=2021 | B=Cambridgeport | C=33 | D=33 | E=33 | F=False | G=5 | H=POINT (-71.107799 42.359186) | I=42.3592 | J=-71.1078
+r135: A=2023 | B=Cambridgeport | C=21 | D=21 | E=21 | F=False | G=5 | H=POINT (-71.107799 42.359186) | I=42.3592 | J=-71.1078
+r136: A=2024 | B=Wellington-Harrington | D=1 - 4 | E=2.5 | F=True | G=3 | H=POINT (-71.093037 42.371027) | I=42.371 | J=-71.093
+r137: A=2025 | B=Strawberry Hill | D=1 - 4 | E=2.5 | F=True | G=13 | H=POINT (-71.152822 42.38067) | I=42.3807 | J=-71.1528
+r138: A=2022 | B=The Port | C=18 | D=18 | E=18 | F=False | G=4 | H=POINT (-71.096823 42.365754) | I=42.3658 | J=-71.0968
+r139: A=2023 | C=43 | D=43 | E=43 | F=False

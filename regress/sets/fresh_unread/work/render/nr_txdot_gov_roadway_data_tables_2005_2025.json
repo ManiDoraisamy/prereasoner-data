@@ -1,0 +1,228 @@
+{
+ "file": "nr_txdot_gov_roadway_data_tables_2005_2025.xlsx",
+ "sheets": [
+  {
+   "name": "Data Overview",
+   "rows": 161,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Table Overview",
+   "rows": 164,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "A1 Summary by CO",
+   "rows": 258,
+   "cols": 87,
+   "shown_whole": false
+  },
+  {
+   "name": "A2 CL Miles by CO",
+   "rows": 258,
+   "cols": 24,
+   "shown_whole": null
+  },
+  {
+   "name": "A3 Lane Miles by CO",
+   "rows": 258,
+   "cols": 24,
+   "shown_whole": null
+  },
+  {
+   "name": "A4 Truck DVMT by CO",
+   "rows": 258,
+   "cols": 24,
+   "shown_whole": null
+  },
+  {
+   "name": "A5 Total DVMT by CO",
+   "rows": 258,
+   "cols": 24,
+   "shown_whole": null
+  },
+  {
+   "name": "B1 CL Miles Pop Class",
+   "rows": 258,
+   "cols": 66,
+   "shown_whole": null
+  },
+  {
+   "name": "B2 Lane Miles Pop Class",
+   "rows": 258,
+   "cols": 66,
+   "shown_whole": null
+  },
+  {
+   "name": "B3 Truck DVMT Pop Class",
+   "rows": 258,
+   "cols": 66,
+   "shown_whole": null
+  },
+  {
+   "name": "B4 Total DVMT Pop Class",
+   "rows": 258,
+   "cols": 66,
+   "shown_whole": null
+  },
+  {
+   "name": "C1 CL Miles Rte Class, Year",
+   "rows": 1782,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "C2 Lane Miles Rte Class, Year",
+   "rows": 1782,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "C3 Truck DVMT Rte Class, Year",
+   "rows": 1782,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "C4 Total DVMT Rte Class, Year",
+   "rows": 1782,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "D1 CL Miles Year, Rte Class",
+   "rows": 258,
+   "cols": 187,
+   "shown_whole": null
+  },
+  {
+   "name": "D2 Lane Miles Year, Rte Class",
+   "rows": 258,
+   "cols": 187,
+   "shown_whole": null
+  },
+  {
+   "name": "D3 Truck DVMT Year, Rte Class",
+   "rows": 258,
+   "cols": 187,
+   "shown_whole": null
+  },
+  {
+   "name": "D4 Total DVMT Year, Rte Class",
+   "rows": 258,
+   "cols": 187,
+   "shown_whole": null
+  },
+  {
+   "name": "E1 CL Miles HWY System",
+   "rows": 5846,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "E2 Lane Miles HWY System",
+   "rows": 5846,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "E3 Truck DVMT HWY System",
+   "rows": 5846,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "E4 Total DVMT HWY System",
+   "rows": 5846,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "F1 CL Miles Pop Class, FC",
+   "rows": 3560,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "F2 Lane Miles Pop Class, FC",
+   "rows": 3560,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "F3 Truck DVMT Pop Class, FC",
+   "rows": 3560,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "F4 Total DVMT Pop Class, FC",
+   "rows": 3560,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "G1 On-System CL Miles Route",
+   "rows": 6630,
+   "cols": 28,
+   "shown_whole": null
+  },
+  {
+   "name": "G2 On-System Lane Miles Route",
+   "rows": 6630,
+   "cols": 28,
+   "shown_whole": null
+  },
+  {
+   "name": "G3 On-System Truck DVMT Route",
+   "rows": 6630,
+   "cols": 28,
+   "shown_whole": null
+  },
+  {
+   "name": "G4 On-System Total DVMT Route",
+   "rows": 6630,
+   "cols": 28,
+   "shown_whole": null
+  },
+  {
+   "name": "H1 Miles DVMT by MPO",
+   "rows": 516,
+   "cols": 49,
+   "shown_whole": null
+  },
+  {
+   "name": "I1 CL Miles MPO, Rte Class",
+   "rows": 76,
+   "cols": 106,
+   "shown_whole": null
+  },
+  {
+   "name": "I2 Lane Miles MPO, Rte Class",
+   "rows": 76,
+   "cols": 106,
+   "shown_whole": null
+  },
+  {
+   "name": "I3 Truck DVMT MPO, Rte Class",
+   "rows": 76,
+   "cols": 106,
+   "shown_whole": null
+  },
+  {
+   "name": "I4 Total DVMT MPO, Rte Class",
+   "rows": 76,
+   "cols": 106,
+   "shown_whole": null
+  },
+  {
+   "name": "J1 Fuel and CO2",
+   "rows": 11,
+   "cols": 12,
+   "shown_whole": null
+  }
+ ],
+ "chars": 250255
+}

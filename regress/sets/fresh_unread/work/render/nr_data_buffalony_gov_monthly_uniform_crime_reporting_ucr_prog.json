@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1715,
+   "cols": 5,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 5988
+}

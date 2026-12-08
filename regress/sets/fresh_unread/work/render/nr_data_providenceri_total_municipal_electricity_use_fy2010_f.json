@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1104,
+   "cols": 4,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 89644
+}

@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_citations",
+ "file": "nr_data_virginia_gov_citations.xlsx",
+ "questions": [
+  {
+   "question": "how many catches were marked as released",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "14205",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\nresult = int((df['Released'] == 'Y').sum())",
+   "qid": "nr_data_virginia_gov_citations#1"
+  },
+  {
+   "question": "What is the combined weight in ounces across all catch records where the ounce measurement was at least 10 ounces?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "17302",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\noz = pd.to_numeric(df['Weight (oz)'], errors='coerce')\nresult = int(oz[oz >= 10].sum())",
+   "qid": "nr_data_virginia_gov_citations#2"
+  },
+  {
+   "question": "mean length of catches with a recorded length, rounded to 2 decimal places",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "43.33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\nlength = pd.to_numeric(df['Length'], errors='coerce')\nresult = round(float(length.mean()), 2)",
+   "qid": "nr_data_virginia_gov_citations#3"
+  },
+  {
+   "question": "What was the average weight in pounds across all fish citations with a pound weight entered, rounded to two decimal places?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "21.13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\nweight_lb = pd.to_numeric(df['Weight (lb)'], errors='coerce')\nresult = round(float(weight_lb.mean()), 2)",
+   "qid": "nr_data_virginia_gov_citations#4"
+  },
+  {
+   "question": "top 3 caught species by number of citations",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"RED DRUM\", \"SPECKLED TROUT\", \"STRIPED BASS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\nresult = df['Species'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_virginia_gov_citations#5"
+  },
+  {
+   "question": "Which fishing method accounted for the greatest number of citations overall?",
+   "sheet": "Sheet1",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "BAIT FISHING",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_citations.xlsx', sheet_name='Sheet1')\nresult = str(df['Fishing Type'].value_counts().idxmax())",
+   "qid": "nr_data_virginia_gov_citations#6"
+  }
+ ]
+}

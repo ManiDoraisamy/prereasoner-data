@@ -1,0 +1,35 @@
+{
+ "id": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside",
+ "answers": [
+  {
+   "id": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\ncounty_cols = df.iloc[4, 2:17].values\ntotal_deaths = pd.to_numeric(df.iloc[26, 2:17], errors='coerce')\nresult = int((total_deaths > 1000).sum())"
+  },
+  {
+   "id": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#2",
+   "answer": "11072",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\ntotals = pd.to_numeric(df.iloc[26, 2:17], errors='coerce')\nheart_deaths = pd.to_numeric(df.iloc[5, 2:17], errors='coerce')\nresult = int(heart_deaths[totals > 2000].sum())"
+  },
+  {
+   "id": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#3",
+   "answer": "53",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\ntotals = pd.to_numeric(df.iloc[26, 2:17], errors='coerce')\nheart_deaths = pd.to_numeric(df.iloc[5, 2:17], errors='coerce')\nresult = float(heart_deaths[totals < 500].mean())"
+  },
+  {
+   "id": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#4",
+   "answer": "2694",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\ncerebro = pd.to_numeric(df.iloc[14, 2:17], errors='coerce')\nresult = int(cerebro[cerebro >= 50].sum())"
+  },
+  {
+   "id": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#5",
+   "answer": "[\"Maricopa\", \"Pima\", \"Pinal\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\ncounties = df.iloc[4, 2:17].values\ntotals = pd.to_numeric(df.iloc[26, 2:17], errors='coerce').values\ns = pd.Series(totals, index=counties)\nresult = list(s.nlargest(3).index)"
+  },
+  {
+   "id": "nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pub_azdhs_gov_deaths_of_elderly_65_by_county_of_reside.xlsx', sheet_name='T39', header=None)\nmaricopa_col = list(df.iloc[4].values).index('Maricopa')\nfalls = pd.to_numeric(df.iloc[17, maricopa_col])\nmva = pd.to_numeric(df.iloc[18, maricopa_col])\nresult = 'yes' if falls > mva else 'no'"
+  }
+ ]
+}

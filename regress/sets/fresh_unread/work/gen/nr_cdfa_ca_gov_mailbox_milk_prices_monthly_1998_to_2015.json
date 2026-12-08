@@ -1,0 +1,66 @@
+{
+ "id": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015",
+ "file": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx",
+ "questions": [
+  {
+   "question": "What was the average mailbox milk price in California across all twelve months of 2014?",
+   "sheet": "2014",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "21.790833333333334",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx', sheet_name='2014', header=None)\n\n# find California row\nca_row = df[df[0].astype(str).str.strip() == 'California'].iloc[0]\nprices = pd.to_numeric(ca_row[1:13], errors='coerce')\nresult = float(prices.mean())",
+   "qid": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015#1"
+  },
+  {
+   "question": "how many reporting areas had a mailbox milk price above $17 per hundredweight in january 2008?",
+   "sheet": "2008",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "20",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx', sheet_name='2008', header=None)\n\n# Exclude 'All Federal Order Areas' aggregate line and non-data rows\ndata_rows = df.iloc[3:23] # rows 4 to 23 are individual areas, row 24 is 'All Federal Order Areas'\njan_prices = pd.to_numeric(data_rows[1], errors='coerce')\nresult = int((jan_prices > 17.0).sum())",
+   "qid": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015#2"
+  },
+  {
+   "question": "sum of june 2010 mailbox milk prices across all individual reporting regions",
+   "sheet": "2010",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "321.39",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx', sheet_name='2010', header=None)\n\n# Individual regions are rows 3 to 22 (0-indexed)\nregions = df.iloc[3:23]\njune_col = 6 # June is column G (index 6)\nprices = pd.to_numeric(regions[june_col], errors='coerce')\nresult = float(round(prices.sum(), 2))",
+   "qid": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015#3"
+  },
+  {
+   "question": "average mailbox milk price across all individual reporting areas in december 2017",
+   "sheet": "2017",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "17.086",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx', sheet_name='2017', header=None)\n\n# Rows 3 to 22 are individual regions, row 23 is 'All Federal Order Areas'\nregions = df.iloc[3:23]\ndec_col = 12 # Dec is column M (index 12)\nprices = pd.to_numeric(regions[dec_col], errors='coerce')\nresult = float(round(prices.mean(), 3))",
+   "qid": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015#4"
+  },
+  {
+   "question": "In 2000, which reporting area had the highest mailbox milk price in December?",
+   "sheet": "2000",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Florida",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx', sheet_name='2000', header=None)\n\n# Rows 3 to 13 are the reporting areas\nareas = df.iloc[3:14].copy()\nareas[12] = pd.to_numeric(areas[12], errors='coerce')\nmax_row = areas.loc[areas[12].idxmax()]\nresult = str(max_row[0]).strip()",
+   "qid": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015#5"
+  },
+  {
+   "question": "Which three reporting regions posted the highest mailbox milk prices in September 2014?",
+   "sheet": "2014",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Florida\", \"Southeast States\", \"Southern Missouri\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015.xlsx', sheet_name='2014', header=None)\n\n# Rows 3 to 22 are individual areas (excluding row 23 'All Federal Order Areas')\nareas = df.iloc[3:23].copy()\nareas[9] = pd.to_numeric(areas[9], errors='coerce') # Sept is index 9\ntop3 = areas.sort_values(by=9, ascending=False).head(3)\nresult = [str(x).strip() for x in top3[0].tolist()]",
+   "qid": "nr_cdfa_ca_gov_mailbox_milk_prices_monthly_1998_to_2015#6"
+  }
+ ]
+}

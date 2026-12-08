@@ -1,0 +1,30 @@
+{
+ "id": "nr_doe_mass_edu_chapter_70_district_profiles",
+ "answers": [
+  {
+   "id": "nr_doe_mass_edu_chapter_70_district_profiles#1",
+   "answer": "2105",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_district_profiles.xlsx', sheet_name='Summary', header=None)\nrow = df[(df[0] == 2020) | (df[2] == 'FY20')]\nresult = int(row.iloc[0, 3])"
+  },
+  {
+   "id": "nr_doe_mass_edu_chapter_70_district_profiles#3",
+   "answer": "71467334",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_district_profiles.xlsx', sheet_name='Summary', header=None)\nrows = df[df[0].isin(range(2020, 2026))]\nresult = int(rows[8].sum())"
+  },
+  {
+   "id": "nr_doe_mass_edu_chapter_70_district_profiles#4",
+   "answer": "1963.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_district_profiles.xlsx', sheet_name='Summary', header=None)\nrows = df[df[0].isin(range(2015, 2020))]\nresult = float(rows[3].mean())"
+  },
+  {
+   "id": "nr_doe_mass_edu_chapter_70_district_profiles#5",
+   "answer": "61401326",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_district_profiles.xlsx', sheet_name='Summary', header=None)\nrows = df[df[0].isin(range(2010, 2015))]\nresult = int(rows[7].sum())"
+  },
+  {
+   "id": "nr_doe_mass_edu_chapter_70_district_profiles#6",
+   "answer": "320",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_mass_edu_chapter_70_district_profiles.xlsx', sheet_name='Codes', header=None)\nheader_idx = df[df.isin(['opcode15']).any(axis=1)].index[0]\nheaders = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = headers\ndata = data[data['DistrictName'] != 'STATE TOTAL']\nresult = int((pd.to_numeric(data['opcode15'], errors='coerce') == 1).sum())"
+  }
+ ]
+}

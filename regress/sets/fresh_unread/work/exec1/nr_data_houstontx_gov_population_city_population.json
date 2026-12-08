@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_houstontx_gov_population_city_population",
+ "file": "nr_data_houstontx_gov_population_city_population.xlsx",
+ "questions": [
+  {
+   "question": "how many years had a population over 2.3 million?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_population_city_population.xlsx', sheet_name='Sheet1')\nresult = int((df['population'] > 2300000).sum())",
+   "qid": "nr_data_houstontx_gov_population_city_population#1",
+   "pass1": true,
+   "result": 11,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average population from 2011 to 2014",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2182210.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_population_city_population.xlsx', sheet_name='Sheet1')\nsub = df[(df['Year'] >= 2011) & (df['Year'] <= 2014)]\nresult = float(sub['population'].mean())",
+   "qid": "nr_data_houstontx_gov_population_city_population#2",
+   "pass1": true,
+   "result": 2182210.5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the combined population for all projected years whose source notes using the previous year until updated by census data?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9380054",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_population_city_population.xlsx', sheet_name='Sheet1')\nsub = df[df['Source'].str.contains('Using year before', case=False, na=False)]\nresult = int(sub['population'].sum())",
+   "qid": "nr_data_houstontx_gov_population_city_population#3",
+   "pass1": true,
+   "result": 9380054,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the cumulative city population recorded across the five-year period from 2010 through 2014?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10828293",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_population_city_population.xlsx', sheet_name='Sheet1')\nsub = df[(df['Year'] >= 2010) & (df['Year'] <= 2014)]\nresult = int(sub['population'].sum())",
+   "qid": "nr_data_houstontx_gov_population_city_population#4",
+   "pass1": true,
+   "result": 10828293,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which year did the city's population first surpass 2.2 million?",
+   "sheet": "Sheet1",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2014",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_population_city_population.xlsx', sheet_name='Sheet1')\nsub = df[df['population'] > 2200000].sort_values('Year')\nresult = str(int(sub.iloc[0]['Year']))",
+   "qid": "nr_data_houstontx_gov_population_city_population#5",
+   "pass1": true,
+   "result": "2014",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did the population increase from 2021 to 2022?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_population_city_population.xlsx', sheet_name='Sheet1')\npop_2021 = df.loc[df['Year'] == 2021, 'population'].values[0]\npop_2022 = df.loc[df['Year'] == 2022, 'population'].values[0]\nresult = 'yes' if pop_2022 > pop_2021 else 'no'",
+   "qid": "nr_data_houstontx_gov_population_city_population#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

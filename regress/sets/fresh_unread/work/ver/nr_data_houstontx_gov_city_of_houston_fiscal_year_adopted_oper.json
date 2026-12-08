@@ -1,0 +1,25 @@
+{
+ "id": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper",
+ "answers": [
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper#1",
+   "answer": "1386",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx', sheet_name='FY19 Adopted')\nresult = int(df['Revenue or Expenditure'].str.strip().str.lower().str.startswith('revenue').sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper#2",
+   "answer": "403907",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx', sheet_name='FY19 Adopted')\nresult = round(df['FY19_Budget'].mean())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper#5",
+   "answer": "Houston Public Works",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx', sheet_name='FY19 Adopted')\nresult = str(df['Department Name'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper#6",
+   "answer": "[\"Houston Public Works\", \"Police Department\", \"Parks and Recreation\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_fiscal_year_adopted_oper.xlsx', sheet_name='FY19 Adopted')\nresult = list(df['Department Name'].value_counts().head(3).index)"
+  }
+ ]
+}

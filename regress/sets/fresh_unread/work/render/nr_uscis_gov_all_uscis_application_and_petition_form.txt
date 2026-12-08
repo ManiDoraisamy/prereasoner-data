@@ -1,0 +1,126 @@
+FILE nr_uscis_gov_all_uscis_application_and_petition_form.xlsx (Excel workbook) with 1 sheet(s): ["FY26Q3_All_Forms"]
+
+### Sheet "FY26Q3_All_Forms": 122 rows x 13 columns (Excel rows 1..122, columns A..M)
+(whole sheet shown; Excel row numbers)
+r1: A=Number of Service-wide Forms
+r2: A=By Quarter, Form Status, and Processing Time
+r3: A=April 1, 2026 - June 30, 2026
+r4: C=3rd Quarter | I=Fiscal Year - To Date
+r5: A=Category and Form Number | B=Form Title | C=Forms Received1 | D=Approved2 | E=Denied3 | F=Total Completions4 | G=Pending5 | H=Processing Time6 | I=Forms Received | J=Approved | K=Denied | L=Total Completions | M=Pending
+r6: A=TOTAL | C=2176844 | D=1301896 | E=245471 | F=1583671 | G=12807907 | H=N/A | I=6451429 | J=4107194 | K=638105 | L=4913720 | M=12807907
+r7: A=Family Based
+r8: A=I-129F | B=Petition for Alien Fiancé(e) | C=9737 | D=6966 | E=2307 | F=9273 | G=35871 | H=9 | I=27798 | J=24182 | K=8065 | L=32247 | M=35871
+r9: A=I-130 | B=Petition for Alien Relative (Immediate Relative) | C=126417 | D=82636 | E=16661 | F=99297 | G=786723 | H=13 | I=399808 | J=382993 | K=49806 | L=432799 | M=786723
+r10: A=I-130 | B=Petition for Alien Relative (All Other Relative) | C=39905 | D=7951 | E=8883 | F=16834 | G=1617823 | H=43.3 | I=125362 | J=42386 | K=30032 | L=72418 | M=1617823
+r11: A=I-6007 | B=Petition to Classify Orphan as an Immediate Relative | C=103 | D=101 | E=66 | F=167 | G=556 | H=12.2 | I=321 | J=230 | K=134 | L=364 | M=556
+r12: A=I-601A | B=Application for Provisional Unlawful Presence Waiver | C=9993 | D=3556 | E=576 | F=4132 | G=77755 | H=25.4 | I=27866 | J=20826 | K=2612 | L=23438 | M=77755
+r13: A=I-751 | B=Petition to Remove Conditions on Residence | C=51225 | D=10368 | E=626 | F=10994 | G=339830 | H=22.6 | I=129647 | J=49606 | K=1850 | L=51456 | M=339830
+r14: A=I-8008 | B=Petition to Classify Convention Adoptee as an Immediate Relative | C=479 | D=486 | E=18 | F=504 | G=356 | H=2.6 | I=1306 | J=1230 | K=78 | L=1308 | M=356
+r15: A=Employment Based
+r16: A=I-129 | B=Petition for a Nonimmigrant Worker | C=220566 | D=143748 | E=39560 | F=183308 | G=192712 | H=9.5 | I=447537 | J=391573 | K=76592 | L=468165 | M=192712
+r17: A=I-140 | B=Immigrant Petition for Alien Workers | C=62932 | D=37975 | E=7069 | F=45044 | G=203204 | H=3.9 | I=173446 | J=132869 | K=20695 | L=153564 | M=203204
+r18: A=I-5269 | B=Immigrant Petition by Alien Investor (Legacy) | C=0 | D=17 | E=80 | F=97 | G=960 | H=99.2 | I=0 | J=61 | K=178 | L=239 | M=960
+r19: A=I-526 | B=Immigrant Petition by Standalone Investor | C=66 | D=5 | E=11 | F=16 | G=858 | H=32.3 | I=238 | J=21 | K=28 | L=49 | M=858
+r20: A=I-526E | B=Immigrant Petition by Regional Center Investor | C=1599 | D=687 | E=217 | F=904 | G=11192 | H=13.6 | I=4986 | J=2258 | K=592 | L=2850 | M=11192
+r21: A=I-765 | B=Application for Employment Authorization (Asylum) | C=125663 | D=117965 | E=10986 | F=128951 | G=108565 | H=0.8 | I=488625 | J=581820 | K=52620 | L=634440 | M=108565
+r22: A=I-765 | B=Application for Employment Authorization (Adjustment Of Status) | C=153039 | D=46405 | E=35767 | F=82172 | G=671362 | H=6.4 | I=462314 | J=147956 | K=70239 | L=218195 | M=671362
+r23: A=I-765 | B=Application for Employment Authorization (DACA) | C=81835 | D=76053 | E=482 | F=76535 | G=231872 | H=4.1 | I=232216 | J=130194 | K=1564 | L=131758 | M=231872
+r24: A=I-765 | B=Application for Employment Authorization (All Other) | C=212410 | D=125656 | E=19787 | F=145443 | G=1098913 | H=3.3 | I=569566 | J=376284 | K=47957 | L=424241 | M=1098913
+r25: A=I-829 | B=Petition by Investor to Remove Conditions on Permanent Resident Status | C=1944 | D=767 | E=78 | F=845 | G=8244 | H=12.8 | I=4103 | J=2450 | K=206 | L=2656 | M=8244
+r26: A=I-92410 | B=Application For Regional Center Designation Under the Immigrant Investor Program | C=0 | D=0 | E=2 | F=2 | G=2 | H=189.4 | I=0 | J=1 | K=29 | L=30 | M=2
+r27: A=I-95611 | B=Application for Regional Center Designation | C=9 | D=9 | E=1 | F=10 | G=46 | H=11.4 | I=34 | J=33 | K=11 | L=44 | M=46
+r28: A=I-956F | B=Application for Approval of Investment in a Commercial Enterprise | C=77 | D=60 | E=22 | F=82 | G=177 | H=5.4 | I=225 | J=146 | K=46 | L=192 | M=177
+r29: A=I-956G | B=Regional Center Annual Statement | C=6 | D=0 | E=0 | F=0 | G=0 | H=0 | I=529 | J=0 | K=0 | L=0 | M=0
+r30: A=I-956H | B=Bona Fides of Person Involved in Regional Center Program | C=630 | D=0 | E=0 | F=0 | G=0 | H=0 | I=1885 | J=0 | K=0 | L=0 | M=0
+r31: A=I-956K | B=Registration for Direct and Third-Party Promoters | C=300 | D=51 | E=27 | F=78 | G=746 | H=0 | I=827 | J=521 | K=127 | L=648 | M=746
+r32: A=Humanitarian
+r33: A=I-58912 | B=Application for Asylum and for Withholding of Removal | C=20159 | D=1620 | E=18779 | F=47654 | G=1392782 | H=0 | I=103001 | J=4358 | K=28683 | L=161687 | M=1392782
+r34: A=Legalization13 | B=Legalization/SAW | C=4 | D=0 | E=10 | F=10 | G=150 | H=0 | I=8 | J=0 | K=18 | L=18 | M=150
+r35: A=I-730 | B=Refugee/Asylee Relative Petition | C=2401 | D=151 | E=89 | F=240 | G=23562 | H=N/A | I=9432 | J=591 | K=169 | L=760 | M=23562
+r36: A=I-817 | B=Application for Family Unity Benefits | C=34 | D=41 | E=2 | F=43 | G=63 | H=2.5 | I=147 | J=154 | K=14 | L=168 | M=63
+r37: A=I-821 | B=Application for Temporary Protected Status | C=657 | D=7400 | E=706 | F=8106 | G=567110 | H=15.5 | I=2913 | J=25615 | K=2582 | L=28197 | M=567110
+r38: A=I-821D | B=Consideration of Deferred Action for Childhood Arrivals | C=81975 | D=76158 | E=471 | F=76629 | G=228969 | H=4.1 | I=230053 | J=129966 | K=1501 | L=131528 | M=228969
+r39: A=I-87014 | B=Record of Determination/Credible Fear Worksheet | C=2715 | D=453 | E=1014 | F=4191 | G=0 | H=0 | I=7093 | J=2367 | K=3962 | L=12791 | M=0
+r40: A=I-88115 | B=App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-10... | C=21 | D=3 | E=0 | F=7 | G=868 | H=0 | I=63 | J=15 | K=2 | L=23 | M=868
+r41: A=I-89916 | B=Record of Determination/Reasonable Fear Worksheet | C=1249 | D=33 | E=755 | F=1623 | G=0 | H=0 | I=3749 | J=148 | K=2291 | L=4692 | M=0
+r42: A=I-91417 | B=Application for T Nonimmigrant Status | C=12088 | D=252 | E=283 | F=535 | G=122593 | H=31.2 | I=42242 | J=906 | K=884 | L=1790 | M=122593
+r43: A=I-91818 | B=Petition for U Nonimmigrant Status | C=15170 | D=4476 | E=2039 | F=6515 | G=480114 | H=15.2 | I=49144 | J=13573 | K=6210 | L=19783 | M=480114
+r44: A=I-929 | B=Petition for Qualifying Family Member of a U-1 Nonimmigrant | C=414 | D=117 | E=36 | F=153 | G=2265 | H=26 | I=1027 | J=505 | K=137 | L=642 | M=2265
+r45: A=G-325A | B=Biographic Information (for Deferred Action) | C=6002 | D=150 | E=5 | F=155 | G=18522 | H=4.2 | I=10912 | J=647 | K=2081 | L=2728 | M=18522
+r46: A=Lawful Permanent Residence
+r47: A=I-485 | B=Application to Register Permanent Residence or Adjust Status (Family) | C=95175 | D=54678 | E=12240 | F=66918 | G=611067 | H=7 | I=325552 | J=220547 | K=36384 | L=256931 | M=611067
+r48: A=I-485 | B=Application to Register Permanent Residence or Adjust Status (Employment) | C=97501 | D=42076 | E=3160 | F=45236 | G=268408 | H=6 | I=210738 | J=105979 | K=7953 | L=113932 | M=268408
+r49: A=I-485 | B=Application to Register Permanent Residence or Adjust Status (Asylum) | C=15141 | D=2350 | E=292 | F=2642 | G=126267 | H=25.6 | I=40344 | J=7899 | K=761 | L=8660 | M=126267
+r50: A=I-485 | B=Application to Register Permanent Residence or Adjust Status (Refugee) | C=16819 | D=103 | E=45 | F=148 | G=149470 | H=17.6 | I=66013 | J=3570 | K=235 | L=3805 | M=149470
+r51: A=I-485 | B=Application to Register Permanent Residence or Adjust Status (Cuban) | C=6279 | D=139 | E=447 | F=586 | G=342360 | H=16.3 | I=46500 | J=4287 | K=865 | L=5152 | M=342360
+r52: A=I-485 | B=Application to Register Permanent Residence or Adjust Status (Other) | C=12074 | D=2222 | E=614 | F=2836 | G=62718 | H=21 | I=33531 | J=10645 | K=2337 | L=12982 | M=62718
+r53: A=Citizenship and Nationality
+r54: A=N-336 | B=Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA) | C=1072 | D=243 | E=418 | F=661 | G=3975 | H=4.9 | I=3384 | J=1048 | K=1318 | L=2366 | M=3975
+r55: A=N-400 | B=Application for Naturalization (Military) | C=5693 | D=2723 | E=251 | F=2974 | G=14767 | H=2.6 | I=15224 | J=8671 | K=693 | L=9364 | M=14767
+r56: A=N-400 | B=Application for Naturalization | C=140179 | D=54974 | E=12591 | F=67565 | G=727371 | H=9.5 | I=523605 | J=279685 | K=45482 | L=325167 | M=727371
+r57: A=N-565 | B=Application for Replacement Naturalization/Citizenship Document | C=8524 | D=7976 | E=702 | F=8678 | G=25286 | H=7.6 | I=27437 | J=22574 | K=2140 | L=24714 | M=25286
+r58: A=N-60019 | B=Application for Certificate of Citizenship | C=12660 | D=9199 | E=831 | F=10030 | G=58165 | H=6.9 | I=43889 | J=30531 | K=2137 | L=32668 | M=58165
+r59: A=N-648 | B=Medical Certification for Disability Exceptions | C=13001 | D=N/A | E=N/A | F=5427 | G=9302 | H=0 | I=38117 | J=N/A | K=N/A | L=30828 | M=9302
+r60: A=Other
+r61: A=I-90 | B=Application to Replace Permanent Resident Card | C=208311 | D=247819 | E=6408 | F=254227 | G=506891 | H=5.5 | I=602266 | J=569684 | K=22488 | L=592172 | M=506891
+r62: A=I-102 | B=Application for Replacement/Initial Nonimmigrant Arrival-Departure Document | C=689 | D=338 | E=180 | F=518 | G=3845 | H=8.4 | I=2235 | J=1186 | K=419 | L=1605 | M=3845
+r63: A=I-131 | B=Application for Travel Documents, Parole Documents, and Arrival/Departure Records | C=21904 | D=13551 | E=1255 | F=14806 | G=120768 | H=14.4 | I=59929 | J=39164 | K=4256 | L=43420 | M=120768
+r64: A=I-131 | B=Application for Advance Parole Document for Aliens Inside the United States | C=113627 | D=43791 | E=18200 | F=61991 | G=425511 | H=5.8 | I=324903 | J=120182 | K=42353 | L=162535 | M=425511
+r65: A=I-131 | B=Application for Travel Document, Parole Documents, and Arrival/Departure Records (Parole i... | C=5352 | D=845 | E=535 | F=1380 | G=29022 | H=14.6 | I=15754 | J=2048 | K=1545 | L=3593 | M=29022
+r66: A=I-13120 | B=Application for Initial Parole Document for Aliens Outside the United States | C=644 | D=102 | E=469 | F=630 | G=32373 | H=0 | I=2455 | J=136 | K=1712 | L=2013 | M=32373
+r67: A=I-360 | B=Petition for Amerasian, Widow(er), or Special Immigrant | C=30129 | D=14604 | E=1827 | F=16431 | G=311184 | H=6.4 | I=129355 | J=45512 | K=5457 | L=50969 | M=311184
+r68: A=I-539 | B=Application To Extend/Change Nonimmigrant Status | C=70011 | D=38751 | E=8163 | F=46914 | G=133056 | H=5.7 | I=192059 | J=127468 | K=20589 | L=148057 | M=133056
+r69: A=I-824 | B=Application for Action on an Approved Application or Petition | C=4469 | D=2222 | E=336 | F=2558 | G=17141 | H=5.6 | I=12866 | J=7890 | K=1038 | L=8928 | M=17141
+r70: A=I-941 | B=Application for Entrepreneur Parole | C=1 | D=0 | E=0 | F=0 | G=29 | H=0 | I=6 | J=0 | K=1 | L=1 | M=29
+r71: A=Waivers21 | B=Waivers | C=45621 | D=7907 | E=4170 | F=12077 | G=575908 | H=36.3 | I=149161 | J=22575 | K=11941 | L=34516 | M=575908
+r72: A=I-290B | B=Notice of Appeal or Motion | C=10144 | D=2967 | E=4922 | F=7889 | G=28258 | H=2.9 | I=27683 | J=9428 | K=14006 | L=23434 | M=28258
+r73: A=Supplemental Processing
+r74: A=DS-23022 | B=Application for Immigrant Visa and Alien Registration (IV) | C=78997 | D=N/A | E=N/A | F=91482 | G=25445 | H=N/A | I=310228 | J=N/A | K=N/A | L=334967 | M=25445
+r75: A=EOIR Adjustment22 | B=EOIR Adjustment | C=50 | D=N/A | E=N/A | F=1797 | G=93370 | H=N/A | I=2325 | J=N/A | K=N/A | L=4851 | M=93370
+r76: A=Table Key:
+r77: A=N/A  Not available
+r78: A=- Represents zero or rounds to 0.0
+r79: A=References:
+r80: A=1 Forms Received are the number of new applications or petitions received and entered into...
+r81: A=2 The number of applications or petitions approved during the reporting period.
+r82: A=3 The number of applications or petitions that were denied during the reporting period. Ou...
+r83: A=4 Total Completions on the 'Total - All Forms' line are approvals plus denials with three ...
+r84: A=5 The number of applications or petitions awaiting a decision as of the end of the reporti...
+r85: A=6 Processing times are defined as the number of months it took for an application, petitio...
+r86: A=7 Includes I-600A, Application for Advance Processing of an Orphan Petition.
+r87: A=8 Includes I-800A, Application for Determination of Suitability to Adopt a Child from a Co...
+r88: A=9 This refers to all I-526 form editions that predate Edition 06/01/22.
+r89: A=10 Form I-924 has been decommissioned. Applicants now use Form I-956 to request or amend U...
+r90: A=annual statement. I-924 approvals may continue to include certain regional center reaffirm...
+r91: A=11 I-956 approvals may  include certain regional center reaffirmations and I-956 denials m...
+r92: A=12 Data are for affirmatively filed I-589 asylum applications and do not include defensive...
+r93: A=an immigration judge. Previous reports did not include referrals in the denied counts. Dis...
+r94: A=13 Includes the following applications for persons applying for benefits under the Immigra...
+r95: A=14 Credible fear cases approved indicate fear established. Credible fear cases denied indi...
+r96: A=15 NACARA cases approved indicate a grant of suspension of deportation or special rule can...
+r97: A=Administratively closed and dismissed cases are not included in approvals or denials, but ...
+r98: A=16 Reasonable fear cases approved indicate fear established. Reasonable fear cases denied ...
+r99: A=17 Includes I-914A, Application for Derivative T Nonimmigrant Status.
+r100: A=18 Includes I-918A, Petition for Qualifying Family Member of U-1 Recipient. Processing tim...
+r101: A=19 Includes N-600K, Application for Citizenship and Issuance of Certificate Under Section ...
+r102: A=20 This report reflects data for requests filed for individuals outside of the United Stat...
+r103: A=21 Includes the following applications filed to waive exclusionary grounds:  Forms I-191, ...
+r104: A=22 Application for Immigrant Visa and Alien Registration and EOIR Adjustment are not inclu...
+r105: A=Notes:
+r106: A=1) Some applications or petitions approved, denied, or pending a decision may have been re...
+r107: A=2) The report reflects the most up-to-date estimate available at the time the database is ...
+r108: A=3) Forms received, completed (approved and denied), and pending counts may differ from cou...
+r109: A=4) Completed are the number of applications or petitions approved or denied. Some benefit ...
+r110: A=5) Forms where a processing time is unavailable are shown with an N/A. Processing times ma...
+r111: A=6) Summing the six I-485 types and the four I-765 types results in the overall totals for ...
+r112: A=7) Credible Fear and Reasonable Fear screenings (and their respective forms I-870 and I-89...
+r113: A=Asylum Officers do not adjudicate the actual asylum applications during the screening proc...
+r114: A=8) For the I-131, Application for Initial Parole Document for Aliens Outside the United St...
+r115: A=A request for parole may be counted as closed for a number of reasons, including if the be...
+r116: A=beneficiary is in a location with a U.S. embassy or consulate.
+r117: A=9) Starting in FY 2026, I-730 forms received, total completions, and pending include cases...
+r118: A=10) For a complete list of USCIS forms and descriptions, visit https://www.uscis.gov/forms
+r119: A=Source:
+r120: A=All data except I-589, I-870, I-899 and I-881 - Department of Homeland Security, U.S. Citi...
+r121: A=I-589, I-870, I-899, I-881, I-131 (Application for Initial Parole Document for Aliens Outs...
+r122: A=NPD, ELIS, CLAIMS3, queried 7/2026, PAER0021786

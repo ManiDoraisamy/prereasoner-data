@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_school_age_population_estimates_by_schoo",
+ "file": "nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx",
+ "questions": [
+  {
+   "question": "divisions with 2024 school-age population (5-19) at 50k or more",
+   "sheet": "DIVISIONS 2024",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2024', header=None)\nhdr_idx = df[df[0].astype(str).str.strip().str.upper() == 'NAME'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.startswith('*')]\ndata[1] = pd.to_numeric(data[1], errors='coerce')\nresult = int((data[1] >= 50000).sum())",
+   "qid": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#1"
+  },
+  {
+   "question": "total 2024 sales tax population estimate for towns",
+   "sheet": "DIVISIONS 2024",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1543",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2024', header=None)\nhdr_idx = df[df[0].astype(str).str.strip().str.upper() == 'NAME'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.startswith('*')]\ntowns = data[data[0].astype(str).str.contains(r'\\btown\\b', case=False)]\nresult = int(pd.to_numeric(towns[3], errors='coerce').sum())",
+   "qid": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#2"
+  },
+  {
+   "question": "Among Virginia school divisions with a total 2024 sales tax population estimate of 100,000 or greater, what was the average special education child count?",
+   "sheet": "DIVISIONS 2024",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1560",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2024', header=None)\nhdr_idx = df[df[0].astype(str).str.strip().str.upper() == 'NAME'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.startswith('*')]\ndata[2] = pd.to_numeric(data[2], errors='coerce')\ndata[3] = pd.to_numeric(data[3], errors='coerce')\nfiltered = data[data[3] >= 100000]\nresult = int(filtered[2].mean())",
+   "qid": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#3"
+  },
+  {
+   "question": "What was the combined July 1, 2023 school-age population (ages 5-19) for all school divisions that had a special education child count of at least 500 in 2023?",
+   "sheet": "DIVISIONS 2023",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "600281",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2023', header=None)\nhdr_idx = df[df[0].astype(str).str.strip().str.upper() == 'NAME'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.startswith('*')]\ndata[1] = pd.to_numeric(data[1], errors='coerce')\ndata[2] = pd.to_numeric(data[2], errors='coerce')\nfiltered = data[data[2] >= 500]\nresult = int(filtered[1].sum())",
+   "qid": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#4"
+  },
+  {
+   "question": "top 3 divisions by 2024 school-age population (ages 5-19)",
+   "sheet": "DIVISIONS 2024",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Fairfax County\", \"Prince William County\", \"Loudoun County\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2024', header=None)\nhdr_idx = df[df[0].astype(str).str.strip().str.upper() == 'NAME'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.startswith('*')]\ndata[1] = pd.to_numeric(data[1], errors='coerce')\ntop3 = data.sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#5"
+  },
+  {
+   "question": "Between Richmond City and Norfolk City, which school division had the larger total population estimate for sales tax distribution in 2024?",
+   "sheet": "DIVISIONS 2024",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Norfolk City",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx', sheet_name='DIVISIONS 2024', header=None)\nhdr_idx = df[df[0].astype(str).str.strip().str.upper() == 'NAME'].index[0]\ndata = df.iloc[hdr_idx + 1:].copy()\ndata = data[data[0].notna()]\ndata = data[~data[0].astype(str).str.startswith('*')]\ndata[3] = pd.to_numeric(data[3], errors='coerce')\nrichmond = data[data[0].str.strip() == 'Richmond City'][3].values[0]\nnorfolk = data[data[0].str.strip() == 'Norfolk City'][3].values[0]\nresult = 'Richmond City' if richmond > norfolk else 'Norfolk City'",
+   "qid": "nr_data_virginia_gov_school_age_population_estimates_by_schoo#6"
+  }
+ ]
+}

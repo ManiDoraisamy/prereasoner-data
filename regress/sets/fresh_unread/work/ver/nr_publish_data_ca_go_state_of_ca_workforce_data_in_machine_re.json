@@ -1,0 +1,25 @@
+{
+ "id": "nr_publish_data_ca_go_state_of_ca_workforce_data_in_machine_re",
+ "answers": [
+  {
+   "id": "nr_publish_data_ca_go_state_of_ca_workforce_data_in_machine_re#2",
+   "answer": "0.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_state_of_ca_workforce_data_in_machine_re.xlsx', sheet_name='5102 Inline Report')\ndept_df = df[df['Dept'].str.contains('Achieving a Better Life Experience', case=False, na=False)]\nresult = float(dept_df['Record Count'].mean())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_state_of_ca_workforce_data_in_machine_re#3",
+   "answer": "18447",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_state_of_ca_workforce_data_in_machine_re.xlsx', sheet_name='5102 Inline Report')\nresult = int((df['Record Count'] == 0).sum())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_state_of_ca_workforce_data_in_machine_re#5",
+   "answer": "ATTORNEY III",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_state_of_ca_workforce_data_in_machine_re.xlsx', sheet_name='5102 Inline Report')\ndept_df = df[df['Dept'].str.contains('Administrative Law', case=False, na=False)]\ngrouped = dept_df.groupby('Class Title')['Record Count'].sum()\nresult = str(grouped.idxmax())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_state_of_ca_workforce_data_in_machine_re#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_state_of_ca_workforce_data_in_machine_re.xlsx', sheet_name='5102 Inline Report')\ndept_df = df[df['Dept'].str.contains('Achieving a Better Life Experience', case=False, na=False)]\nmale_count = dept_df[dept_df['Gender'] == 'Male']['Record Count'].sum()\nresult = 'yes' if male_count > 0 else 'no'"
+  }
+ ]
+}

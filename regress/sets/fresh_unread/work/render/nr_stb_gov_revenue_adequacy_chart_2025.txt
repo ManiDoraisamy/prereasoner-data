@@ -1,0 +1,41 @@
+FILE nr_stb_gov_revenue_adequacy_chart_2025.xlsx (Excel workbook) with 1 sheet(s): ["Revenue Adequacy"]
+
+### Sheet "Revenue Adequacy": 36 rows x 10 columns (Excel rows 1..36, columns A..J)
+merged cells: C4:J4, A1:J1, H2:H3, C2:C3, A32:F32, A34:J34, A35:J35, A2:A3, B2:B3, D2:D3, A36:J37, F2:F3, E2:E3, J2:J3, I2:I3, G2:G3
+(whole sheet shown; Excel row numbers)
+r1: A=Docket No. Ex Parte 552 - Railroad Revenue Adequacy
+r2: A=Year | B=Industry Cost of Capital | C=BNSF Railway | D=CSX Transp. Inc. | E=Grand Trunk Corp. (CN) | F=KCS Railway | G=NS Railway | H=Soo Line Railroad (CP) | I=Soo Line / KCS Railway (SOO/KCSR) | J=Union Pacific
+r3: (blank)
+r4: C=Based on Individual Railroad's Return on Investment
+r5: A=2025 | B=0.0979 | C=0.1091 | D=0.114 | E=0.0609 | G=0.1029 | I=0.053 | J=0.1709
+r6: A=2024 | B=0.1068 | C=0.1017 | D=0.1372 | E=0.0664 | G=0.1052 | I=0.0568 | J=0.1619
+r7: A=2023 | B=0.0987 | C=0.1063 | D=0.1427 | E=0.0781 | G=0.0803 | I=0.051 | J=0.1598
+r8: A=2022 | B=0.1058 | C=0.1289 | D=0.1617 | E=0.0899 | F=0.0919 | G=0.1455 | H=0.1331 | J=0.1796
+r9: A=2021 | B=0.1037 | C=0.1319 | D=0.1551 | E=0.0779 | F=0.0825 | G=0.1318 | H=0.1351 | J=0.1703
+r10: A=2020 | B=0.0789 | C=0.116 | D=0.1135 | E=0.072 | F=0.0806 | G=0.0752 | H=0.1068 | J=0.1444
+r11: A=2019 | B=0.0934 | C=0.1204 | D=0.1284 | E=0.0747 | F=0.062 | G=0.1159 | H=0.1134 | J=0.1555
+r12: A=2018 | B=0.1222 | C=0.1189 | D=0.1318 | E=0.0769 | F=0.0803 | G=0.1163 | H=0.1349 | J=0.158
+r13: A=2017 | B=0.1004 | C=0.107 | D=0.0884 | E=0.0769 | F=0.0709 | G=0.1005 | H=0.1071 | J=0.1408
+r14: A=2016 | B=0.0888 | C=0.1011 | D=0.0862 | E=0.086 | F=0.0623 | G=0.092 | H=0.0958 | J=0.1339
+r15: A=2015 | B=0.0961 | C=0.1282 | D=0.09 | E=0.1077 | F=0.072 | G=0.0903 | H=0.145 | J=0.1554
+r16: A=2014 | B=0.1065 | C=0.1288 | D=0.1018 | E=0.113 | F=0.0818 | G=0.1169 | H=†   .-42% | J=0.1735
+r17: A=2013 | B=0.1132 | C=0.1401 | D=0.1 | E=0.1184 | F=0.0867 | G=0.1207 | H=0.1203 | J=0.1539
+r18: A=2012 | B=0.1112 | C=*13.47% | D=0.1081 | E=0.1019 | F=0.09541 | G=0.1148 | H=0.0515 | J=0.1469
+r19: A=2011 | B=0.1157 | C=*12.39% | D=0.1154 | E=0.0874 | F=0.1076 | G=0.1287 | H=0.0713 | J=0.1311
+r20: A=2010 | B=0.1103 | C=*10.28% | D=0.1085 | E=0.0921 | F=0.0977 | G=0.1096 | H=0.0801 | J=0.1154
+r21: A=2009 | B=0.1043 | C=0.0867 | D=0.073 | E=0.0604 | F=0.0651 | G=0.0769 | H=0.0628 | J=0.0862
+r22: A=2008 | B=0.1175 | C=0.1051 | D=0.0934 | E=0.0989 | F=0.0772 | G=0.1375 | H=0.0929 | J=0.1046
+r23: A=2007 | B=0.1133 | C=0.0997 | D=0.0761 | E=0.1011 | F=0.0937 | G=0.1355 | H=0.1525 | J=0.089
+r24: A=2006 | B=0.0994 | C=0.1143 | D=0.0815 | E=0.0947 | F=0.0931 | G=0.1436 | H=0.116 | J=0.0821
+r25: A=2005 | B=0.1219 | C=**9.76% | D=0.0623 | E=0.0807 | F=0.0589 | G=0.1321 | H=0.0889 | J=0.0634
+r26: A=2004 | B=0.1011 | C=0.0584 | D=0.0443 | E=0.0595 | F=0.083 | G=0.1164 | H=0.0328 | J=0.0454
+r27: A=2003 | B=0.094 | C=0.062 | D=0.04 | E=0.045 | F=0.037 | G=0.091 | H=0.009 | J=0.073
+r28: A=2002 | B=0.0975 | C=0.064 | D=0.052 | E=0.031 | F=0.065 | G=0.091 | H=0.057 | J=0.086
+r29: A=2001 | B=0.1019 | C=0.071 | D=0.046 | E=0.049 | F=0.07 | G=0.083 | H=0.059 | J=0.076
+r30: A=2000 | B=0.1103 | C=0.088 | D=0.036 | E=0.059 | F=0.063 | G=0.055 | H=0.056 | J=0.069
+r31: (blank)
+r32: A=Colored cells indicates year in which railroad was Revenue Adequate
+r33: (blank)
+r34: A=* indicates that figure was revised from original calculation, based on decision in FD-355...
+r35: A=**  Indicates that figure was corrected from original calculation, based on notice in EP 5...
+r36: A=† The negative ROI of the Soo Line Corp. is attributable, in part, to the sale of the Dako...

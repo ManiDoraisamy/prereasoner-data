@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum",
+ "file": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv",
+ "questions": [
+  {
+   "question": "the port total overdose incidents 2019 through 2023",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "64",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\nsubset = df[(df['Neighborhood'] == 'The Port') & (df['Year'] >= 2019) & (df['Year'] <= 2023)]\nresult = int(subset['Count'].sum())",
+   "qid": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#1",
+   "pass1": true,
+   "result": 64,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average annual number of opioid overdose incidents in Riverside from 2020 to 2024?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "23",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\nsubset = df[(df['Neighborhood'] == 'Riverside') & (df['Year'] >= 2020) & (df['Year'] <= 2024)]\nresult = float(subset['Count'].mean())",
+   "qid": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#2",
+   "pass1": true,
+   "result": 23.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of neighborhoods with at least 15 overdose incidents in 2022",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\nsubset = df[(df['Year'] == 2022) & (df['Neighborhood'].notna()) & (df['Count'] >= 15)]\nresult = int(len(subset))",
+   "qid": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#3",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total number of overdose incidents recorded in North Cambridge from 2020 through 2025?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "93",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\nsubset = df[(df['Neighborhood'] == 'North Cambridge') & (df['Year'] >= 2020) & (df['Year'] <= 2025)]\nresult = int(subset['Count'].sum())",
+   "qid": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#4",
+   "pass1": true,
+   "result": 93,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "year with highest overdose incidents in cambridgeport",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2016",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\nc_df = df[df['Neighborhood'] == 'Cambridgeport']\nresult = str(int(c_df.loc[c_df['Count'].idxmax(), 'Year']))",
+   "qid": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#5",
+   "pass1": true,
+   "result": "2016",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which neighborhood had the highest number of EMS overdose incidents in 2021?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Cambridgeport",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\ndf_2021 = df[(df['Year'] == 2021) & (df['Neighborhood'].notna())]\nresult = str(df_2021.loc[df_2021['Count'].idxmax(), 'Neighborhood'])",
+   "qid": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#6",
+   "pass1": true,
+   "result": "Cambridgeport",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

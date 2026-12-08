@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d",
+ "answers": [
+  {
+   "id": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#1",
+   "answer": "7743",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-1_Retail')\nsub = df[df['WATER_SUPPLIER_NAME'].str.strip() == 'Amador Water Agency']\nresult = float(sub['VOLUME_OF_WATER_SUPPLIED_AF'].sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#2",
+   "answer": "1477.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-1_Retail')\nsub = df[df['WATER_SUPPLIER_NAME'].str.strip() == 'Amador Water Agency']\nresult = float(sub['NUMBER_MUNICIPAL_CONNECTIONS'].mean())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#3",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-2')\nresult = int((df['WATER_SUPPLIER_RA_NAME'].str.strip() == 'Gateway Regional Alliance').sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#4",
+   "answer": "6555",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-1_Retail')\nsub = df[df['WATER_SUPPLIER_NAME'].str.contains('Arcata', case=False, na=False)]\nresult = int(sub['NUMBER_MUNICIPAL_CONNECTIONS'].sum())"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#5",
+   "answer": "CA0300002",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-1_Retail')\nsub = df[df['PUBLIC_WATER_SYSTEM_NAME'].str.strip().str.lower() == 'lake camanche village']\nresult = str(sub['PUBLIC_WATER_SYSTEM_NUMBER'].iloc[0]).strip()"
+  },
+  {
+   "id": "nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_2020_uwmp_data_export_tables_2020_uwmp_d.xlsx', sheet_name='2-2')\nsub = df[df['WATER_SUPPLIER_NAME'].str.contains('Anderson', case=False, na=False)]\nreviewed = sub['REVIEWED_BY_DWR'].iloc[0].strip().lower()\nresult = 'yes' if reviewed == 'yes' else 'no'"
+  }
+ ]
+}

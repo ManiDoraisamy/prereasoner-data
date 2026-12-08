@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_honolulu_gov_adopted_fy25_budget",
+ "answers": [
+  {
+   "id": "nr_data_honolulu_gov_adopted_fy25_budget#1",
+   "answer": "3295",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_honolulu_gov_adopted_fy25_budget.csv')\ncounts = df['Department Name'].value_counts()\nresult = int(counts[counts >= 1000].sum())"
+  },
+  {
+   "id": "nr_data_honolulu_gov_adopted_fy25_budget#2",
+   "answer": "589",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_honolulu_gov_adopted_fy25_budget.csv')\ncounts = df['Department Name'].value_counts()\nresult = int(counts[counts < 200].sum())"
+  },
+  {
+   "id": "nr_data_honolulu_gov_adopted_fy25_budget#3",
+   "answer": "508.04",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_honolulu_gov_adopted_fy25_budget.csv')\ncounts = df['Department Name'].value_counts()\nresult = round(float(counts.mean()), 2)"
+  },
+  {
+   "id": "nr_data_honolulu_gov_adopted_fy25_budget#4",
+   "answer": "6390",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_honolulu_gov_adopted_fy25_budget.csv')\nresult = int((df['Fund Name'] == 'General Fund').sum())"
+  },
+  {
+   "id": "nr_data_honolulu_gov_adopted_fy25_budget#5",
+   "answer": "[\"Facility Maintenance\", \"Community Services\", \"Fire\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_honolulu_gov_adopted_fy25_budget.csv')\nresult = df['Department Name'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_honolulu_gov_adopted_fy25_budget#6",
+   "answer": "Facility Maintenance",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_honolulu_gov_adopted_fy25_budget.csv')\nresult = str(df['Department Name'].value_counts().index[0])"
+  }
+ ]
+}

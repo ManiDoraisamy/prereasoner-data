@@ -1,0 +1,126 @@
+FILE nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 2526 rows x 45 columns (Excel rows 1..2526, columns A..AS)
+merged cells: R4:R5, C4:C5, T4:T5, V4:V5, AB4:AB5, O4:O5, AH4:AH5, Q4:Q5, J4:J5, AA4:AA5, AR4:AR5, AM4:AO4, AI4:AI5, L4:L5, X4:Z4, AQ4:AQ5, AC4:AD4, A4:A5, I4:I5, K4:K5, F4:H4, AJ4:AJ5, D4:E4, S4:S5, AL4:AL5, U4:U5, M4:M5, B4:B5, W4:W5, AP4:AP5, N4:N5, AG4:AG5, P4:P5, AS4:AS5, AK4:AK5, AE4:AF4
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=CONSERVATION PRACTICES INSTALLED ON CRP (ACRES)
+r2: A=CUMULATIVE, AS OF JANUARY 2017
+r3: (blank)
+r4: A=FIPS | B=STATE | C=COUNTY | D=GRASS PLANTINGS | F=TREE PLANTINGS | I=WILDLIFE\nHABITAT\n(CP4D) 2/ | J=WILDLIFE\nCORRIDORS\n(CP4B) | K=FIELD\nWINDBREAKS\n(CP5) | L=DIVERSIONS\n& EROSION\nCONTROL\nSTRUC.\n(CP6&CP7) | M=GRASS\nWATERWAYS\n(CP8) | N=SHALLOW\nWATER FOR\nWILDLIFE\n(CP9) | O=EXISTING\nGRASS\n(CP10) | P=EXISTING\nTREES\n(CP11) | Q=WILDLIFE\nFOOD\nPLOTS\n(CP12) | R=CONTOUR\nGRASS\nSTRIPS\n(CP15) | S=SHELTER-\nBELTS\n(CP16) | T=LIVING\nSNOW\nFENCES\n(CP17) | U=SALINITY\nREDUCING\nVEGETATION\n(CP18) | V=FILTER-\nSTRIPS\n(CP21) | W=RIPARIAN\nBUFFERS\n3/\n(CP22) | X=WETLAND RESTORATION | AA=CROSS\nWIND TRAP\nSTRIPS\n(CP24) | AB=RARE AND\nDECLINING\nHABITAT\n(CP25) | AC=FARMABLE WETLAND\nPROGRAM 6/ | AE=MARGINAL PASTURE\nBUFFERS | AG=BOTTOMLAND\nHARDWOOD\nTREES\n(CP31) | AH=EXPIRED\nHARDWOOD\nTREES\n(CP32) | AI=UPLAND\nBIRD\nHABITAT\nBUFFERS\n(CP33) | AJ=LONGLEAF\nPINE\n(CP36) | AK=DUCK\nNESTING\nHABITAT\n(CP37) | AL=STATE\nACRES FOR\nWILDLIFE\nENHANCEMENT\n(CP38) | AM=FARMABLE WETLAND PROGRAM | AP=POLLINATOR\nHABITAT 8/\n(CP42) | AQ=CRP\nGRASSLANDS - \nINTRODUCED\nGRASSES\n(CP87) | AR=CRP\nGRASSLANDS - \nNATIVE\nGRASSES\n(CP88) | AS=TOTAL
+r5: D=INTROD.\n(CP1) | E=NATIVE \n(CP2) | F=SOFTWOODS (CP3) | G=LONGLEAF PINE \n(CP3A) 1/ | H=HARDWOODS (CP3A) | X=(CP23) 4/ | Y=FLOODPLAIN\n(CP23) 5/ | Z=NON-\nFLOODPLAIN\n(CP23A) 5/ | AC=WETLAND\n(CP27) | AD=BUFFER\n(CP28) | AE=WILDLIFE\n(CP29) | AF=WETLAND\n(CP30) | AM=CONSTRUC-\nTED\nWETLANDS\n(CP39) 7/ | AN=AQUACUL-\nTURE\nWETLANDS\n(CP40) | AO=FLOODED\nPRAIRIE\nWETLANDS\n(CP41) 7/
+r6: A=1001 | B=ALABAMA | C=AUTAUGA | F=882.5 | G=271.2 | H=32.9 | P=87.7 | Q=9.5 | AI=98 | AJ=748.44 | AS=2130.24
+r7: A=1003 | B=ALABAMA | C=BALDWIN | D=36.5 | F=1771.44 | G=326.89 | H=261.82 | O=53.5 | P=799.42 | Q=52.31 | V=3.9 | W=51.3 | AJ=66.5 | AS=3423.58
+r8: A=1005 | B=ALABAMA | C=BARBOUR | D=7.4 | F=9498.11 | G=119.2 | H=0 | O=128.6 | P=1760.4 | AJ=852.61 | AS=12366.32
+r9: A=1007 | B=ALABAMA | C=BIBB | D=24.6 | F=52.6 | G=87 | H=0 | O=172.9 | P=79 | Q=3.9 | W=21.55 | AS=441.55
+r10: A=1009 | B=ALABAMA | C=BLOUNT | D=121.4 | F=371 | G=0 | H=27.1 | O=60.7 | P=57.9 | W=1.6 | AJ=147 | AS=786.7
+r11: A=1011 | B=ALABAMA | C=BULLOCK | D=874.1 | E=413.3 | F=2376.6 | G=48.9 | H=0 | I=130.2 | J=31.8 | O=3100.3 | P=1405.9 | Q=80.8 | W=26.1 | AB=157.9 | AS=8645.9
+r12: A=1013 | B=ALABAMA | C=BUTLER | F=1089.13 | G=97.1 | H=186.61 | P=402.3 | Q=17.2 | W=296.98 | AJ=211.64 | AS=2300.96
+r13: A=1015 | B=ALABAMA | C=CALHOUN | P=37 | AS=37
+r14: A=1017 | B=ALABAMA | C=CHAMBERS | D=7.4 | F=1031.7 | G=0 | H=0 | O=4.7 | P=317 | Q=4 | W=9.8 | AS=1374.6
+r15: A=1019 | B=ALABAMA | C=CHEROKEE | D=125.6 | F=1316.7 | G=2 | H=0 | I=25 | O=349.9 | P=548.3 | W=26 | AS=2393.5
+r16: A=1021 | B=ALABAMA | C=CHILTON | F=492.3 | G=0 | H=6.8 | P=73.2 | AI=23 | AJ=50.7 | AS=646
+r17: A=1023 | B=ALABAMA | C=CHOCTAW | F=40.2 | G=0 | H=0 | W=96.59 | AD=0 | AJ=16.8 | AN=13.8 | AS=167.39
+r18: A=1025 | B=ALABAMA | C=CLARKE | F=23.6 | G=0 | H=0 | P=27 | AS=50.6
+r19: A=1027 | B=ALABAMA | C=CLAY | O=13.5 | W=8.26 | AS=21.76
+r20: A=1029 | B=ALABAMA | C=CLEBURNE | D=6.3 | F=163.5 | G=0 | H=0 | AS=169.8
+r21: A=1031 | B=ALABAMA | C=COFFEE | D=261.9 | F=7672.8 | G=482.2 | H=5.9 | O=157.7 | P=1991.04 | Q=31.9 | AB=11.85 | AJ=809.8 | AS=11425.09
+r22: A=1033 | B=ALABAMA | C=COLBERT | D=133.16 | F=641.09 | G=91.2 | H=45.7 | P=91.4 | W=211.6 | AI=39.7 | AS=1253.85
+r23: A=1035 | B=ALABAMA | C=CONECUH | F=1617.36 | G=556.6 | H=34.6 | O=7.5 | P=1576.56 | Q=23.9 | AJ=327.7 | AS=4144.22
+r24: A=1037 | B=ALABAMA | C=COOSA | W=27 | AS=27
+r25: A=1039 | B=ALABAMA | C=COVINGTON | D=161.6 | F=7904.89 | G=702.6 | H=30.9 | O=74.3 | P=2247.2 | Q=1 | AI=18.2 | AJ=1137.35 | AS=12278.04
+r26: A=1041 | B=ALABAMA | C=CRENSHAW | D=25.47 | F=6455.49 | G=33.4 | H=0 | P=570.83 | Q=44.65 | W=17.92 | AJ=95.9 | AS=7243.66
+r27: A=1043 | B=ALABAMA | C=CULLMAN | D=111.1 | F=394.7 | G=0 | H=0 | O=273.2 | P=258.5 | W=27.7 | AI=8.3 | AS=1073.5
+r28: A=1045 | B=ALABAMA | C=DALE | F=1710.51 | G=776.29 | H=63.1 | O=2 | P=288.4 | Q=6.85 | W=39.2 | AJ=914.56 | AP=8 | AS=3808.91
+r29: A=1047 | B=ALABAMA | C=DALLAS | D=657.9 | E=740.2 | F=2212.4 | G=1236.8 | H=101.2 | I=150.7 | N=63.2 | O=1801.9 | P=1760.9 | Q=12 | V=20.65 | W=1099.23 | AB=61.7 | AG=611.6 | AI=156.88 | AJ=494.83 | AL=1535 | AS=12717.09
+r30: A=1049 | B=ALABAMA | C=DE KALB | D=189.7 | E=17.9 | F=684.7 | G=44.1 | H=76.5 | O=130.7 | P=247.2 | Q=14.7 | W=116.81 | AS=1522.31
+r31: A=1051 | B=ALABAMA | C=ELMORE | D=36 | F=291.4 | G=114.3 | H=0 | P=96.6 | Q=5.5 | W=154.41 | AS=698.21
+r32: A=1053 | B=ALABAMA | C=ESCAMBIA | D=74.3 | E=53.5 | F=1638.4 | G=595.5 | H=0 | M=0.8 | O=10.6 | P=917.3 | Q=30.9 | V=0.8 | W=9 | AJ=282.2 | AS=3613.3
+r33: A=1055 | B=ALABAMA | C=ETOWAH | D=18.1 | E=8.2 | F=213.1 | G=213.1 | H=0 | P=179.7 | W=77.8 | AJ=86.3 | AS=796.3
+r34: A=1057 | B=ALABAMA | C=FAYETTE | D=45.4 | F=628.5 | G=0 | H=0 | O=19.3 | P=377.7 | Q=16.9 | W=262.2 | AS=1350
+r35: A=1059 | B=ALABAMA | C=FRANKLIN | D=79.3 | F=382.4 | G=0 | H=16.4 | N=0.9 | O=139.3 | P=598.6 | Q=1 | W=835.43 | AS=2053.33
+... sampled rows:
+r611: A=19077 | B=IOWA | C=GUTHRIE | D=6375.22 | E=2914.85 | F=0 | G=0 | H=247.27 | I=2419.74 | K=1.1 | M=1232.25 | N=45.4 | O=4465.4 | P=15.51 | Q=115.67 | R=299.89 | S=60.1 | T=0.8 | V=1784.14 | W=141.2 | X=7.4 | Y=277.22 | Z=7.5 | AB=1998.53 | AC=175.36 | AD=446.17 | AE=21.73 | AF=20.4 | AG=143.95 | AI=311.2 | AL=3184.07 | AP=3758.6 | AQ=113.61 | AR=29 | AS=30613.58
+r665: A=19185 | B=IOWA | C=WAYNE | D=13010.07 | E=4085.17 | F=33.9 | G=0 | H=350.33 | I=93.67 | N=8.5 | O=11836.41 | P=64 | Q=61.94 | R=16.4 | V=1493.74 | W=1638.29 | X=213.49 | Y=1412.07 | Z=52.4 | AB=3457.98 | AE=273.29 | AF=7.1 | AG=3.5 | AI=31.43 | AL=1647.41 | AP=694.59 | AQ=30.82 | AS=40516.5
+r700: A=20057 | B=KANSAS | C=FORD | E=1732.37 | I=13487.73 | K=64.3 | M=617.98 | O=1744.26 | Q=15.3 | S=31.34 | T=1.6 | V=127.66 | X=21 | Z=400.23 | AB=7682.08 | AC=29.6 | AD=59.4 | AI=159.74 | AL=5228.02 | AP=31.9 | AS=31434.51
+r749: A=20155 | B=KANSAS | C=RENO | D=265.1 | E=38290.71 | F=0 | G=0 | H=13.8 | I=4765.96 | K=66.89 | M=12.03 | N=8.6 | O=4632.38 | P=4.1 | Q=232.29 | R=2.2 | V=66.16 | W=14.47 | Z=173.66 | AA=1.6 | AB=18747.9 | AC=231.18 | AD=484.18 | AI=542.99 | AL=1030.17 | AS=69586.37
+r751: A=20159 | B=KANSAS | C=RICE | E=4086.89 | I=154.7 | K=5.1 | M=92.49 | N=4.81 | O=1009.38 | P=28.3 | Q=60.42 | R=13.8 | V=116.65 | Y=91.75 | AB=4504.86 | AC=0.4 | AD=1.2 | AI=238.06 | AL=390.25 | AP=42 | AS=10841.06
+r773: A=20203 | B=KANSAS | C=WICHITA | E=1414.58 | I=1971.35 | O=62.3 | R=10.49 | V=25.17 | Z=107.89 | AB=13132.6 | AI=44.41 | AL=2112.28 | AS=18881.07
+r878: A=22025 | B=LOUISIANA | C=CATAHOULA | D=72.23 | F=662.4 | G=0 | H=2353.91 | I=474.2 | N=64.4 | P=45.8 | Q=38.28 | V=180.81 | W=1004.75 | X=58 | Y=14299.26 | Z=1161.66 | AD=0 | AF=25.28 | AG=4315.55 | AN=136.2 | AS=24892.73
+r881: A=22033 | B=LOUISIANA | C=EAST BATON ROUGE | W=32.92 | AS=32.92
+r948: A=26023 | B=MICHIGAN | C=BRANCH | D=1216.95 | E=380.08 | F=26.62 | G=0 | H=165.79 | I=841.61 | K=12.61 | M=12.26 | O=643.33 | P=98.05 | Q=39.51 | S=8.88 | V=314.06 | W=64.72 | X=4.5 | Z=140.13 | AB=10.7 | AI=116.84 | AL=376.99 | AP=57.26 | AS=4530.89
+r972: A=26087 | B=MICHIGAN | C=LAPEER | D=49.8 | E=212.29 | F=28.51 | G=0 | H=21.06 | I=86.8 | K=7.7 | Q=7.3 | V=128.22 | X=22.9 | Z=43.6 | AC=6.5 | AD=12.5 | AI=47.6 | AL=26.2 | AP=33.1 | AS=734.08
+r1119: A=28069 | B=MISSISSIPPI | C=KEMPER | D=16.52 | E=412 | F=1714.85 | G=0 | H=20.74 | I=125.5 | O=155.3 | P=913.3 | Q=1.5 | W=794.87 | AD=0 | AL=48.25 | AN=9.3 | AS=4212.13
+r1261: A=29187 | B=MISSOURI | C=ST. FRANCOIS | E=151.8 | O=151.4 | V=17.5 | W=120.37 | AP=120 | AS=561.07
+r1343: A=31033 | B=NEBRASKA | C=CHEYENNE | D=625.89 | E=4573.64 | F=0 | G=0 | H=12.54 | I=11586.92 | K=3696.26 | O=3691.82 | Q=2 | S=17.95 | V=121.82 | W=3.57 | Z=237.19 | AB=31667.16 | AC=19.1 | AD=20.49 | AL=931.53 | AP=29.15 | AR=1490.57 | AS=58727.6
+r1376: A=31101 | B=NEBRASKA | C=KEITH | D=16.6 | E=3840.12 | I=9.8 | K=1782.91 | M=5.1 | O=1791.27 | Q=2.5 | R=18.9 | S=7.11 | Z=159.1 | AB=1324.75 | AC=49.95 | AD=44.84 | AF=72.28 | AL=314.49 | AS=9439.72
+r1379: A=31107 | B=NEBRASKA | C=KNOX | D=149.7 | E=5360.57 | F=0 | G=0 | H=37.8 | I=0.8 | K=519.15 | M=2.2 | O=841.1 | Q=1 | S=91.89 | T=47.04 | V=39.59 | W=3.9 | Y=53.5 | AB=234.3 | AC=78.33 | AD=163.79 | AF=88.02 | AI=132.28 | AL=7415.17 | AP=106.48 | AQ=130.06 | AR=62.89 | AS=15559.56
+r1477: A=36065 | B=NEW YORK | C=ONEIDA | D=209.6 | O=744.12 | P=2 | V=0.4 | W=7.23 | AE=86.31 | AF=48.6 | AL=194.45 | AS=1292.71
+r1564: A=37147 | B=NORTH CAROLINA | C=PITT | F=0 | G=0 | H=103.8 | M=3.4 | V=26.6 | W=333.2 | X=24.7 | AI=23.9 | AJ=37.3 | AS=552.9
+r1677: A=39079 | B=OHIO | C=JACKSON | D=231.76 | E=39.2 | F=40.51 | G=0 | H=22.26 | M=2.3 | O=52.5 | Q=2.4 | V=112.88 | W=203.51 | AE=162.92 | AF=1.5 | AI=34.64 | AP=10.52 | AS=916.9
+r1684: A=39095 | B=OHIO | C=LUCAS | D=1.4 | E=25.8 | F=0 | G=0 | H=1 | I=19.5 | K=50.17 | M=0.6 | O=5 | P=29.5 | V=170.27 | W=9.58 | X=0.8 | Y=27.8 | Z=125.78 | AB=32.31 | AL=161.43 | AP=1.9 | AS=662.84
+r1870: A=42133 | B=PENNSYLVANIA | C=YORK | D=593.4 | E=681.7 | F=4.5 | G=0 | H=29.4 | I=220.5 | M=8.8 | N=8.9 | O=200.8 | P=70 | Q=47.9 | V=63.8 | W=372 | Y=3.9 | AE=0.3 | AF=4.8 | AS=2310.7
+r1966: A=46105 | B=SOUTH DAKOTA | C=PERKINS | D=9134.82 | E=4057.3 | I=88.6 | K=301.89 | O=2576.92 | Q=1 | S=86.21 | T=14.4 | V=4.81 | Z=918.78 | AC=9.85 | AD=31.54 | AL=26616.08 | AP=98 | AS=43940.2
+r2071: A=48023 | B=TEXAS | C=BAYLOR | E=367.4 | M=9.5 | O=88.8 | Z=91.5 | AS=557.2
+r2213: A=48421 | B=TEXAS | C=SHERMAN | D=8424.78 | E=37226.21 | I=455.8 | K=5.4 | O=16382.97 | AI=4445.81 | AP=128.5 | AS=67069.47
+r2220: A=48441 | B=TEXAS | C=TAYLOR | D=442.7 | E=3561.6 | M=3 | O=2067.1 | Q=35.9 | W=264 | AI=151.13 | AP=295.9 | AS=6821.33
+r2254: A=50003 | B=VERMONT | C=BENNINGTON | O=45 | V=1.9 | W=7.1 | AS=54
+r2269: A=51007 | B=VIRGINIA | C=AMELIA | D=408.87 | E=17 | F=670.32 | G=0 | H=0 | I=118.8 | M=2.1 | O=864.6 | P=895.8 | Q=10 | W=194.95 | AI=40 | AS=3222.44
+r2328: A=51137 | B=VIRGINIA | C=ORANGE | E=10.1 | I=74.29 | Q=7.29 | V=36.2 | W=205.01 | Y=4 | AE=1.7 | AP=53.15 | AS=391.74
+r2349: A=51181 | B=VIRGINIA | C=SURRY | O=23 | P=26 | Q=1 | V=5.6 | W=6.9 | AL=8.6 | AS=71.1
+r2355: A=51197 | B=VIRGINIA | C=WYTHE | W=288.48 | AI=19.5 | AS=307.98
+r2466: A=55081 | B=WISCONSIN | C=MONROE | D=1161.73 | E=339.82 | F=202.8 | G=0 | H=531.16 | I=38.91 | L=0.5 | M=12.21 | N=8.4 | O=819.38 | P=88.22 | Q=15.93 | V=325.56 | W=351.66 | X=19.1 | Y=33.1 | Z=1.5 | AE=33.9 | AF=2.7 | AS=3986.58
+... last rows:
+r2519: A=1/ See also CP36.
+r2520: A=2/ Seedings that meet multiple seasonal requirements for wildlife of local or regional con...
+r2521: A=3/ Includes cropland and marginal pasture.
+r2522: A=4/ Acres enrolled under general sign-up and CREP through 2003.
+r2523: A=5/ Acres enrolled under continuous CREP and non-CREP sign-up after 2003.
+r2524: A=6/ For more FWP see practices CP39, CP40, and CP41.
+r2525: A=7/ Includes buffers.
+r2526: A=8/ Does not include about 40,000 acres from signup 39 before CP42 was implemented.
+... column profiles (data rows below Excel row 4):
+  A [FIPS]: {"non_empty": 2520, "numeric": 2511, "min": "1001", "max": "72141", "sum": "77611029", "distinct": 2520, "top_values": {"1/ See also CP36.": 1, "10001": 1, "10003": 1, "10005": 1, "1001": 1, "1003": 1}}
+  B [STATE]: {"non_empty": 2511, "distinct": 50, "top_values": {"TEXAS": 179, "GEORGIA": 125, "MISSOURI": 112, "KANSAS": 104, "ILLINOIS": 100, "IOWA": 99}}
+  C [COUNTY]: {"non_empty": 2511, "distinct": 1469, "top_values": {"WASHINGTON": 27, "FRANKLIN": 23, "JACKSON": 21, "JEFFERSON": 21, "LINCOLN": 19, "MADISON": 19}}
+  D [GRASS PLANTINGS]: {"non_empty": 1533, "numeric": 1532, "min": "0.2", "max": "3272751.52", "sum": "6545503.04", "distinct": 1432, "top_values": {"7.4": 5, "13.6": 4, "2.2": 4, "34.3": 4, "8": 4, "104.3": 3}}
+  E []: {"non_empty": 1456, "numeric": 1455, "min": "0.3", "max": "5638513.31", "sum": "11277026.62", "distinct": 1407, "top_values": {"2": 4, "1.6": 3, "10": 3, "209": 3, "27.4": 3, "310.8": 3}}
+  F [TREE PLANTINGS]: {"non_empty": 1354, "numeric": 1353, "min": "0", "max": "492636.4", "sum": "985272.8", "distinct": 777, "top_values": {"0": 436, "1": 12, "2": 10, "0.5": 4, "1.2": 4, "10": 4}}
+  G []: {"non_empty": 1354, "numeric": 1353, "min": "0", "max": "69037.04", "sum": "138074.08", "distinct": 213, "top_values": {"0": 1138, "41": 3, "100": 2, "25.1": 2, "101.2": 1, "1036.36": 1}}
+  H []: {"non_empty": 1354, "numeric": 1353, "min": "0", "max": "261045.81", "sum": "522091.62", "distinct": 847, "top_values": {"0": 375, "2": 7, "5": 5, "5.2": 5, "5.4": 5, "1": 4}}
+  I [WILDLIFE\nHABITAT\n(CP4D) 2/]: {"non_empty": 1190, "numeric": 1190, "min": "0.4", "max": "1659090.07", "sum": "3318180.14", "distinct": 1047, "top_values": {"1": 6, "2": 6, "3": 5, "3.5": 5, "5": 5, "8": 5}}
+  J [WILDLIFE\nCORRIDORS\n(CP4B)]: {"non_empty": 119, "numeric": 119, "min": "0.2", "max": "2874.96", "sum": "5749.92", "distinct": 93, "top_values": {"0.5": 4, "2": 4, "3": 4, "0.6": 3, "1.6": 3, "5": 3}}
+  K [FIELD\nWINDBREAKS\n(CP5)]: {"non_empty": 682, "numeric": 682, "min": "0.3", "max": "80747.69", "sum": "161495.38", "distinct": 583, "top_values": {"1": 7, "1.6": 6, "0.8": 5, "0.4": 4, "0.6": 4, "1.1": 4}}
+  L [DIVERSIONS\n& EROSION\nCONTROL\nSTRUC.\n(CP6&CP7)]: {"non_empty": 20, "numeric": 20, "min": "0.3", "max": "151.71", "sum": "303.42", "distinct": 17, "value_counts": {"0.5": 3, "1.5": 2, "0.3": 1, "0.4": 1, "0.98": 1, "1": 1, "1.6": 1, "1.9": 1, "11.7": 1, "12": 1, "151.71": 1, "19.5": 1, "2.3": 1, "3": 1, "38.68": 1, "4.1": 1, "49.75": 1}}
+  M [GRASS\nWATERWAYS\n(CP8)]: {"non_empty": 952, "numeric": 952, "min": "0.1", "max": "124925.95", "sum": "249851.9", "distinct": 787, "top_values": {"0.5": 9, "1": 9, "0.8": 8, "2.9": 7, "1.4": 6, "2.1": 6}}
+  N [SHALLOW\nWATER FOR\nWILDLIFE\n(CP9)]: {"non_empty": 620, "numeric": 620, "min": "0.1", "max": "27358.67", "sum": "54717.34", "distinct": 464, "top_values": {"10": 29, "5": 15, "20": 8, "7.5": 6, "2.4": 5, "7": 5}}
+  O [EXISTING\nGRASS\n(CP10)]: {"non_empty": 1594, "numeric": 1594, "min": "0.4", "max": "3713984.25", "sum": "7427968.5", "distinct": 1496, "top_values": {"13.5": 4, "5": 4, "10.3": 3, "10.8": 3, "12.5": 3, "14": 3}}
+  P [EXISTING\nTREES\n(CP11)]: {"non_empty": 1041, "numeric": 1041, "min": "0.3", "max": "290647.22", "sum": "581294.44", "distinct": 839, "top_values": {"12": 8, "2": 8, "3.5": 6, "5": 6, "1": 5, "12.9": 5}}
+  Q [WILDLIFE\nFOOD\nPLOTS\n(CP12)]: {"non_empty": 1217, "numeric": 1217, "min": "0.1", "max": "35484.64", "sum": "70969.28", "distinct": 744, "top_values": {"1": 43, "2": 23, "5": 20, "0.3": 18, "0.5": 14, "10": 12}}
+  R [CONTOUR\nGRASS\nSTRIPS\n(CP15)]: {"non_empty": 327, "numeric": 327, "min": "0.02", "max": "61918.11", "sum": "123836.22", "distinct": 283, "top_values": {"0.5": 4, "1": 4, "1.4": 3, "1.5": 3, "16.9": 3, "2": 3}}
+  S [SHELTER-\nBELTS\n(CP16)]: {"non_empty": 489, "numeric": 489, "min": "0.1", "max": "26872.48", "sum": "53744.96", "distinct": 412, "top_values": {"1.5": 8, "0.8": 6, "2.2": 5, "0.3": 4, "0.9": 4, "1.2": 4}}
+  T [LIVING\nSNOW\nFENCES\n(CP17)]: {"non_empty": 247, "numeric": 247, "min": "0.4", "max": "5473.35", "sum": "10946.7", "distinct": 192, "top_values": {"5.1": 5, "1.5": 4, "1.6": 4, "2": 4, "6.8": 4, "1": 3}}
+  U [SALINITY\nREDUCING\nVEGETATION\n(CP18)]: {"non_empty": 141, "numeric": 141, "min": "1.4", "max": "221337.79", "sum": "442675.58", "distinct": 140, "top_values": {"18.6": 2, "1.4": 1, "101.43": 1, "1017.3": 1, "102.66": 1, "1034.99": 1}}
+  V [FILTER-\nSTRIPS\n(CP21)]: {"non_empty": 1262, "numeric": 1262, "min": "0.05", "max": "765441.25", "sum": "1530882.5", "distinct": 1173, "top_values": {"14.3": 6, "6.7": 5, "1.2": 4, "2.3": 4, "3.4": 4, "6.4": 4}}
+  W [RIPARIAN\nBUFFERS\n3/\n(CP22)]: {"non_empty": 1760, "numeric": 1760, "min": "0.1", "max": "713286.15", "sum": "1426572.3", "distinct": 1530, "top_values": {"2": 7, "0.6": 5, "1.4": 5, "10.7": 5, "12.6": 5, "2.7": 5}}
+  X [WETLAND RESTORATION]: {"non_empty": 382, "numeric": 381, "min": "0.1", "max": "226189.31", "sum": "452378.62", "distinct": 353, "top_values": {"3": 5, "10": 3, "2": 3, "2.5": 3, "4": 3, "1": 2}}
+  Y []: {"non_empty": 719, "numeric": 718, "min": "0.4", "max": "396867.25", "sum": "793734.5", "distinct": 675, "top_values": {"6": 4, "16.7": 3, "19.9": 3, "2.7": 3, "20": 3, "40.5": 3}}
+  Z []: {"non_empty": 496, "numeric": 495, "min": "0.8", "max": "515764.19", "sum": "1031528.38", "distinct": 482, "top_values": {"33.8": 3, "6": 3, "10": 2, "13.4": 2, "14.5": 2, "15.6": 2}}
+  AA [CROSS\nWIND TRAP\nSTRIPS\n(CP24)]: {"non_empty": 10, "numeric": 10, "min": "1.3", "max": "59.67", "sum": "119.34", "distinct": 10, "value_counts": {"1.3": 1, "1.6": 1, "20.3": 1, "4.02": 1, "4.05": 1, "5.05": 1, "59.67": 1, "6.7": 1, "8.05": 1, "8.6": 1}}
+  AB [RARE AND\nDECLINING\nHABITAT\n(CP25)]: {"non_empty": 652, "numeric": 652, "min": "1", "max": "1416200.77", "sum": "2832401.54", "distinct": 640, "top_values": {"5": 3, "10.4": 2, "102.9": 2, "103.5": 2, "18.9": 2, "25.7": 2}}
+  AC [FARMABLE WETLAND\nPROGRAM 6/]: {"non_empty": 385, "numeric": 384, "min": "0.28", "max": "98147.03", "sum": "196294.06", "distinct": 360, "top_values": {"2.3": 3, "3.5": 3, "4.8": 3, "5": 3, "0.4": 2, "1.2": 2}}
+  AD []: {"non_empty": 418, "numeric": 417, "min": "0", "max": "220330.98", "sum": "440661.96", "distinct": 365, "top_values": {"0": 34, "0.5": 3, "0.9": 2, "1.7": 2, "1.9": 2, "11.4": 2}}
+  AE [MARGINAL PASTURE\nBUFFERS]: {"non_empty": 583, "numeric": 582, "min": "0.2", "max": "118828.92", "sum": "237657.84", "distinct": 471, "top_values": {"1.3": 5, "1.6": 5, "4": 5, "1.9": 4, "2": 4, "3.3": 4}}
+  AF []: {"non_empty": 340, "numeric": 339, "min": "0.2", "max": "43235.39", "sum": "86470.78", "distinct": 282, "top_values": {"11.4": 4, "8.5": 4, "0.7": 3, "11.7": 3, "12.5": 3, "2": 3}}
+  AG [BOTTOMLAND\nHARDWOOD\nTREES\n(CP31)]: {"non_empty": 347, "numeric": 347, "min": "0.8", "max": "155452.01", "sum": "310904.02", "distinct": 330, "top_values": {"4.1": 3, "1.7": 2, "17.1": 2, "18.5": 2, "2.6": 2, "22": 2}}
+  AH [EXPIRED\nHARDWOOD\nTREES\n(CP32)]: {"non_empty": 2, "numeric": 2, "min": "1.03", "max": "1.03", "sum": "2.06", "distinct": 1, "value_counts": {"1.03": 2}}
+  AI [UPLAND\nBIRD\nHABITAT\nBUFFERS\n(CP33)]: {"non_empty": 966, "numeric": 966, "min": "0.6", "max": "234806.4", "sum": "469612.8", "distinct": 911, "top_values": {"10.4": 4, "11": 4, "10.2": 3, "23.9": 3, "3.9": 3, "6.5": 3}}
+  AJ [LONGLEAF\nPINE\n(CP36)]: {"non_empty": 188, "numeric": 188, "min": "0.7", "max": "164218.68", "sum": "328437.36", "distinct": 187, "top_values": {"24.7": 2, "0.7": 1, "101.37": 1, "103.04": 1, "104.69": 1, "1050.02": 1}}
+  AK [DUCK\nNESTING\nHABITAT\n(CP37)]: {"non_empty": 111, "numeric": 111, "min": "3.6", "max": "399011.28", "sum": "798022.56", "distinct": 111, "top_values": {"1053.76": 1, "1069.7": 1, "1120.05": 1, "1174.06": 1, "1178.16": 1, "11893.01": 1}}
+  AL [STATE\nACRES FOR\nWILDLIFE\nENHANCEMENT\n(CP38)]: {"non_empty": 1030, "numeric": 1030, "min": "2", "max": "1457567.25", "sum": "2915134.5", "distinct": 1012, "top_values": {"13.1": 3, "26.3": 3, "5": 3, "13": 2, "20.7": 2, "29.3": 2}}
+  AM [FARMABLE WETLAND PROGRAM]: {"non_empty": 22, "numeric": 21, "min": "6.77", "max": "494.78", "sum": "989.56", "distinct": 22, "value_counts": {"13.1": 1, "14.34": 1, "15.77": 1, "18.9": 1, "20.61": 1, "20.99": 1, "23": 1, "24": 1, "30.5": 1, "31.08": 1, "37.9": 1, "40": 1, "44.9": 1, "494.78": 1, "50.4": 1, "6.77": 1, "65.7": 1, "8.01": 1, "9.06": 1, "9.85": 1, "9.9": 1, "CONSTRUC-\\nTED\\nWETLANDS\\n(CP39) 7/": 1}}
+  AN []: {"non_empty": 32, "numeric": 31, "min": "9.3", "max": "17092.25", "sum": "34184.5", "distinct": 32, "top_values": {"1027.1": 1, "113.6": 1, "114.7": 1, "119.27": 1, "12.13": 1, "13.8": 1}}
+  AO []: {"non_empty": 64, "numeric": 63, "min": "2", "max": "59547.7", "sum": "119095.4", "distinct": 64, "top_values": {"102.61": 1, "103.3": 1, "1129.67": 1, "114.58": 1, "118.58": 1, "12407.29": 1}}
+  AP [POLLINATOR\nHABITAT 8/\n(CP42)]: {"non_empty": 957, "numeric": 957, "min": "0.5", "max": "412819.07", "sum": "825638.14", "distinct": 888, "top_values": {"1": 8, "5": 5, "2": 4, "3.8": 4, "6": 4, "0.5": 3}}
+  AQ [CRP\nGRASSLANDS - \nINTRODUCED\nGRASSES\n(CP87)]: {"non_empty": 31, "numeric": 31, "min": "4.92", "max": "4996.89", "sum": "9993.78", "distinct": 31, "top_values": {"10.95": 1, "113.61": 1, "1153.08": 1, "122.62": 1, "1239.98": 1, "130.06": 1}}
+  AR [CRP\nGRASSLANDS - \nNATIVE\nGRASSES\n(CP88)]: {"non_empty": 56, "numeric": 56, "min": "1.16", "max": "77670.24", "sum": "155340.48", "distinct": 56, "top_values": {"1.16": 1, "1.32": 1, "10.32": 1, "1031.17": 1, "1036.51": 1, "104.53": 1}}
+  AS [TOTAL]: {"non_empty": 2512, "numeric": 2512, "min": "0.1", "max": "23484128.94", "sum": "46968257.88", "distinct": 2447, "top_values": {"12.6": 5, "2": 5, "0.1": 3, "13.1": 3, "3.4": 3, "4": 3}}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f",
+ "answers": [
+  {
+   "id": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#1",
+   "answer": "904093",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\nmask = (df['Department'] == 'Fire') & (df['Fiscal Year Ending'].str.contains('2016'))\nresult = int(df.loc[mask, 'Energy use (kwh)'].sum())"
+  },
+  {
+   "id": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#2",
+   "answer": "525841",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\nmask = (df['Department'].str.contains('Traffic', case=False, na=False)) & (df['Fiscal Year Ending'].str.contains('2016'))\nresult = float(df.loc[mask, 'Energy use (kwh)'].mean())"
+  },
+  {
+   "id": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#3",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\nmask = (df['Fiscal Year Ending'].str.contains('2016')) & (df['Energy use (kwh)'] == 0)\nresult = int(mask.sum())"
+  },
+  {
+   "id": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#4",
+   "answer": "3058698",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\nmask = (df['Department'] == 'Police') & (df['Fiscal Year Ending'].str.contains('2016'))\nresult = int(df.loc[mask, 'Energy use (kwh)'].sum())"
+  },
+  {
+   "id": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#5",
+   "answer": "Police",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\nfy16 = df[df['Fiscal Year Ending'].str.contains('2016')]\nfire_use = fy16.loc[fy16['Department'] == 'Fire', 'Energy use (kwh)'].sum()\npolice_use = fy16.loc[fy16['Department'] == 'Police', 'Energy use (kwh)'].sum()\nresult = 'Fire' if fire_use > police_use else 'Police'"
+  },
+  {
+   "id": "nr_data_providenceri_total_municipal_electricity_use_fy2010_f#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv')\nmask = (df['Property'] == 'City Hall') & (df['Fiscal Year Ending'].str.contains('2016'))\nuse = df.loc[mask, 'Energy use (kwh)'].values[0]\nresult = 'yes' if use > 500000 else 'no'"
+  }
+ ]
+}

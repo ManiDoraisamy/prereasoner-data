@@ -259,6 +259,26 @@
    "restore": "repo",
    "weights": "only"
   },
+  "fresh-unread-workbooks": {
+   "bytes": 476561843,
+   "exclude": [],
+   "files": 311,
+   "note": "the never-read set's 311 workbooks (regress/sets/fresh_unread, 2026-12-08): fresh dev's fifth round on public US federal, state, county and city spreadsheets, each pinned by sha256 in the set's manifest; walled whole, read for totals only by regress/run_frozen.py --set unread",
+   "packed": "2026-12-08",
+   "packed_from": [
+    "regress/sets/fresh_unread/workbooks"
+   ],
+   "parts": [
+    {
+     "bytes": 233807880,
+     "path": "fresh-unread-workbooks/part-0000.tar.zst",
+     "revision": "131e9ecb556303d9b315fc8f85e8d714db32935c",
+     "sha256": "1560ce4fe8021a443ca097999eb1682ede6c305316582845173721b74f55e803"
+    }
+   ],
+   "restore": "repo",
+   "weights": "all"
+  },
   "gate-20261206": {
    "bytes": 1699285,
    "exclude": [

@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_nj_gov_yourmoney_agency_revenue",
+ "answers": [
+  {
+   "id": "nr_data_nj_gov_yourmoney_agency_revenue#1",
+   "answer": "35",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nresult = int((df['REVENUE_FUND_DESC'] == 'GUBERNATORIAL ELECTIONS FUND').sum())"
+  },
+  {
+   "id": "nr_data_nj_gov_yourmoney_agency_revenue#2",
+   "answer": "26350025.31",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nsubset = df[(df['ACCOUNTING_FISCAL_YEAR'] == 2027) & (df['REVENUE_FUND_DESC'] == 'CASINO CONTROL FUND')]\nresult = float(subset['YTD_AMT'].sum())"
+  },
+  {
+   "id": "nr_data_nj_gov_yourmoney_agency_revenue#3",
+   "answer": "26194488.24",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nsubset = df[(df['ACCOUNTING_FISCAL_YEAR'] == 2027) & (df['REVENUE_FUND_DESC'] == 'CASINO REVENUE FUND')]\nresult = float(subset['YTD_AMT'].mean())"
+  },
+  {
+   "id": "nr_data_nj_gov_yourmoney_agency_revenue#4",
+   "answer": "205018.81",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nsubset = df[(df['ACCOUNTING_FISCAL_YEAR'] == 2027) & (df['REVENUE_FUND_DESC'] == 'CASINO REVENUE FUND')]\nresult = float(subset['AFY_MTH_01_JULY_AMT'].sum())"
+  },
+  {
+   "id": "nr_data_nj_gov_yourmoney_agency_revenue#5",
+   "answer": "2013",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nresult = str(df['ACCOUNTING_FISCAL_YEAR'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_nj_gov_yourmoney_agency_revenue#6",
+   "answer": "[\"MISC TAXES, FEES, REVENUES\", \"DEDICATED\", \"FEDERAL\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nj_gov_yourmoney_agency_revenue.csv')\nresult = df['REVENUE_TYPE_DESC'].value_counts().nlargest(3).index.tolist()"
+  }
+ ]
+}

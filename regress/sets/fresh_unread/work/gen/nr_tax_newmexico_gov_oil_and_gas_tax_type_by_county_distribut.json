@@ -1,0 +1,127 @@
+{
+ "id": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut",
+ "file": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx",
+ "questions": [
+  {
+   "question": "What is the total school tax reported for carbon dioxide production in Harding County for the January 2014 distribution cycle?",
+   "sheet": "results636563690127742531",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "162423.69",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'TYP' in row_str and 'COUNTY' in row_str and 'SCHOOL TAX' in row_str:\n        header_idx = idx\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = data[data['TYP'].isin(['GAS', 'OIL', 'CO2', 'HEL'])]\ndata['DSTRB CYCLE'] = pd.to_datetime(data['DSTRB CYCLE'])\ndata['SCHOOL TAX'] = pd.to_numeric(data['SCHOOL TAX'])\n\nsub = data[(data['TYP'] == 'CO2') & (data['COUNTY'] == '21-Harding') & (data['DSTRB CYCLE'] == '2014-01-01')]\nresult = float(round(sub['SCHOOL TAX'].sum(), 2))",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#1"
+  },
+  {
+   "question": "mean severance tax for harding co2, 2013-01 distribution cycle",
+   "sheet": "results636563690127742531",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "85494.11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'TYP' in row_str and 'COUNTY' in row_str and 'SEVERANCE TAX' in row_str:\n        header_idx = idx\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = data[data['TYP'].isin(['GAS', 'OIL', 'CO2', 'HEL'])]\ndata['DSTRB CYCLE'] = pd.to_datetime(data['DSTRB CYCLE'])\ndata['SEVERANCE TAX'] = pd.to_numeric(data['SEVERANCE TAX'])\n\nsub = data[(data['TYP'] == 'CO2') & (data['COUNTY'] == '21-Harding') & (data['DSTRB CYCLE'] == '2013-01-01')]\nresult = float(round(sub['SEVERANCE TAX'].mean(), 2))",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#2"
+  },
+  {
+   "question": "number of distribution entries for colfax county",
+   "sheet": "results636563690127742531",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "89",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'TYP' in row_str and 'COUNTY' in row_str:\n        header_idx = idx\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = data[data['TYP'].isin(['GAS', 'OIL', 'CO2', 'HEL'])]\n\nresult = int((data['COUNTY'] == '7-COLFAX').sum())",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#3"
+  },
+  {
+   "question": "What was the combined severance tax for carbon dioxide in Harding County across all sales periods distributed in January 2012?",
+   "sheet": "results636563690127742531",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "184870.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'TYP' in row_str and 'COUNTY' in row_str and 'SEVERANCE TAX' in row_str:\n        header_idx = idx\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = data[data['TYP'].isin(['GAS', 'OIL', 'CO2', 'HEL'])]\ndata['DSTRB CYCLE'] = pd.to_datetime(data['DSTRB CYCLE'])\ndata['SEVERANCE TAX'] = pd.to_numeric(data['SEVERANCE TAX'])\n\nsub = data[(data['TYP'] == 'CO2') & (data['COUNTY'] == '21-Harding') & (data['DSTRB CYCLE'] == '2012-01-01')]\nresult = float(round(sub['SEVERANCE TAX'].sum(), 2))",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#4"
+  },
+  {
+   "question": "Which three counties have the greatest number of records in this tax distribution report?",
+   "sheet": "results636563690127742531",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"25-Lea\", \"15-Eddy\", \"45-San Juan\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'TYP' in row_str and 'COUNTY' in row_str:\n        header_idx = idx\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = data[data['TYP'].isin(['GAS', 'OIL', 'CO2', 'HEL'])]\n\nresult = data['COUNTY'].value_counts().head(3).index.tolist()",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#5"
+  },
+  {
+   "question": "county with the most distribution records",
+   "sheet": "results636563690127742531",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "25-Lea",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    row_str = ' '.join(str(val) for val in row.values)\n    if 'TYP' in row_str and 'COUNTY' in row_str:\n        header_idx = idx\n        break\n\ndata = df.iloc[header_idx + 1:].copy()\ndata.columns = [str(val).strip() for val in df.iloc[header_idx]]\ndata = data[data['TYP'].isin(['GAS', 'OIL', 'CO2', 'HEL'])]\n\nresult = str(data['COUNTY'].value_counts().idxmax())",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#6"
+  },
+  {
+   "question": "number of helium distribution records",
+   "sheet": "results636563690127742531",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_row = df[df[0] == 'TYP'].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\ndf = df[df['TYP'].notna()]\nresult = int((df['TYP'] == 'HEL').sum())",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#7"
+  },
+  {
+   "question": "average school tax for harding co2, 2012-01 distribution cycle",
+   "sheet": "results636563690127742531",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "77645.69",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_row = df[df[0] == 'TYP'].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\ndf = df[df['TYP'].notna()]\nsub = df[(df['TYP'] == 'CO2') & (df['COUNTY'] == '21-Harding') & (pd.to_datetime(df['DSTRB CYCLE']) == pd.to_datetime('2012-01-01'))]\nresult = round(float(sub['SCHOOL TAX'].astype(float).mean()), 2)",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#8"
+  },
+  {
+   "question": "total severance tax for harding county co2 in 2016-01 cycle",
+   "sheet": "results636563690127742531",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "86922.24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_row = df[df[0] == 'TYP'].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\ndf = df[df['TYP'].notna()]\nsub = df[(df['TYP'] == 'CO2') & (df['COUNTY'] == '21-Harding') & (pd.to_datetime(df['DSTRB CYCLE']) == pd.to_datetime('2016-01-01'))]\nresult = round(float(sub['SEVERANCE TAX'].astype(float).sum()), 2)",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#9"
+  },
+  {
+   "question": "What was the total conservation tax reported for carbon dioxide in Harding County for the February 2012 distribution cycle?",
+   "sheet": "results636563690127742531",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9442.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_row = df[df[0] == 'TYP'].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\ndf = df[df['TYP'].notna()]\nsub = df[(df['TYP'] == 'CO2') & (df['COUNTY'] == '21-Harding') & (pd.to_datetime(df['DSTRB CYCLE']) == pd.to_datetime('2012-02-01'))]\nresult = round(float(sub['CONSERVATION TAX'].astype(float).sum()), 2)",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#10"
+  },
+  {
+   "question": "Between Quay and Union counties, which had fewer distribution records in the report?",
+   "sheet": "results636563690127742531",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "37-Quay",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_row = df[df[0] == 'TYP'].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\ndf = df[df['COUNTY'].notna()]\ncounts = df[df['COUNTY'].isin(['37-Quay', '59-Union'])]['COUNTY'].value_counts()\nresult = str(counts.idxmin())",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#11"
+  },
+  {
+   "question": "What is the earliest sale period reported across all distribution records in the dataset?",
+   "sheet": "results636563690127742531",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "1995-05-01",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut.xlsx', sheet_name='results636563690127742531', header=None)\nheader_row = df[df[0] == 'TYP'].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\ndf = df[df['SALE PERIOD'].notna() & df['COUNTY'].notna()]\nearliest = pd.to_datetime(df['SALE PERIOD']).min()\nresult = earliest.strftime('%Y-%m-%d')",
+   "qid": "nr_tax_newmexico_gov_oil_and_gas_tax_type_by_county_distribut#12"
+  }
+ ],
+ "rounds": 2
+}

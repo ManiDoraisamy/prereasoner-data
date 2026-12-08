@@ -1,0 +1,558 @@
+FILE nr_d9_wret_s3_us_west_copper_monthly_mineral_industry_survey_j.xlsx (Excel workbook) with 18 sheet(s): ["Text", "RemoveTextButton", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16"]
+
+### Sheet "Text": 15 rows x 1 columns (Excel rows 1..15, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: A=Copper in January 2025
+r8: A=This workbook includes an embedded Word document and 16 tables (See tabs below).
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: A=This icon is linked to an embedded text document.
+
+### Sheet "RemoveTextButton": 18 rows x 1 columns (Excel rows 1..18, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Purpose:
+r2: A=Remove text or numerical footnotes within data cells
+r3: A=Example:
+r4: A=A cell contains "1,234 e" but only "1,234" is needed for calculative purposes. The "Remove...
+r5: A="e" within the cell and keep the "1,234" within the cell. The button can be used on one ce...
+r6: A=How to use:
+r7: A=If you do not have the "RemoveTextButton" file saved on your computer, follow these instru...
+r8: A=Click "Enable Content" above, if needed
+r9: A=Double click the "Remove Text Button for Publications" box located to the right
+r10: A=If a pop-up displays, close it out by selecting “Enable Macros” or “X” if “Enable Macros” ...
+r11: A=A new Excel file should appear. Save this Excel file as "RemoveTextButton" as an Excel Mac...
+r12: A=Close out the recently saved "RemoveTextButton" file
+r13: A=Open the "RemoveTextButton" file and follow the instructions in the file to remove unwante...
+r14: A=If you already have the "RemoveTextButton" file saved on your computer, follow these instr...
+r15: A=Click "Enable Content" above, if needed
+r16: A=Open the previously saved "RemoveTextButton" file and follow the instructions in the file ...
+r17: A=Contact:
+r18: A=Sdeloach-overton@usgs.gov
+
+### Sheet "T1": 44 rows x 7 columns (Excel rows 1..44, columns A..G)
+merged cells: A32:G32, A16:F16, B3:B4, A35:G35, A38:G38, A26:F26, A43:G43, A44:G44, A40:G40, A39:G39, G3:G4, A34:G34, A3:A4, A23:F23, A5:F5, D3:F3, A20:F20, A29:F29, A36:G36, A1:G1, A41:G41, A37:G37, A11:F11, C3:C4, A2:G2, A33:G33, A42:G42
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1. Salient statistics of the copper industry in the United States.
+r2: A=[Data are rounded to no more than three significant digits, except prices; may not add to ...
+r3: A=Copper statistic | B=Source table1 | C=2023 | D=2024 | G=2025 January
+r4: D=November | E=December | F=January–December
+r5: A=Primary production (from ore)
+r6: A=Mine, recoverable2 | B=(2) | C=1130000 | D=86300 | E=91600 | F=1060000 | G=87800
+r7: A=Smelter3, 4 | B=(3) | C=378000 | D=35900 | E=35900 | F=456000 | G=36,000 e
+r8: A=Refinery, electrolytic4 | B=(4) | C=327000 | D=37600 | E=37600 | F=423000 | G=35,000 e
+r9: A=Refinery, electrowon | B=(4) | C=516000 | D=36700 | E=40000 | F=459000 | G=39300
+r10: A=Total refinery | B=(4) | C=843000 | D=74300 | E=77600 | F=882000 | G=74300
+r11: A=Secondary production (from copper-base scrap)5
+r12: A=Refineries6 | B=(5) | C=38900 | D=3240 | E=3400 | F=39000 | G=3440
+r13: A=Ingot makers7 | B=(5) | C=28,300 r | D=2,360 r, e | E=2,360 r, e | F=28,300 r, e | G=2,360 e
+r14: A=Brass and wire-rod mills | B=(5) | C=668000 | D=61800 | E=52500 | F=698000 | G=55200
+r15: A=Foundries, etc.7 | B=(5) | C=34,300 r | D=2,860 r, e | E=2,860 r, e | F=34,300 r, e | G=2,860 e
+r16: A=Consumption
+r17: A=Reported, refined copper | B=(7) | C=1,580,000 r | D=130000 | E=110000 | F=1,580,000 r | G=132000
+r18: A=Apparent, primary refined copper and copper from old scrap8 | B=(8) | C=1680000 | D=145,000 r | E=164,000 r | F=1,860,000 r | G=149000
+r19: A=Reported, purchased copper-base scrap (gross weight) | B=(9) | C=926,000 r | D=83,200 r | E=74,000 r | F=955,000 r | G=76800
+r20: A=Stocks at end of period
+r21: A=Blister and anodes | B=(10) | C=10500 | D=7950 | E=10300 | F=10300 | G=15300
+r22: A=Refined9 | B=(10) | C=128,000 r | D=116000 | E=123,000 r | F=123,000 r | G=128000
+r23: A=Prices (cents per pound)10
+r24: A=Commodity Exchange Inc. (COMEX) | B=(11) | C=385.749 | D=417.455 | E=410.843 | F=421.606 | G=424.829
+r25: A=U.S. producers cathode11 | B=(11) | C=395.297 | D=428.455 | E=421.843 | F=431.767 | G=435.829
+r26: A=Imports for consumption12
+r27: A=Ore and concentrates | B=(13) | C=3300 | D=0 | E=0 | F=40 | G=(13)
+r28: A=Refined | B=(13) | C=771000 | D=63400 | E=89,700 r | F=903,000 r | G=77400
+r29: A=Exports12
+r30: A=Ore and concentrates | B=(14) | C=339000 | D=26,600 r | E=32700 | F=326,000 r | G=20600
+r31: A=Refined | B=(14) | C=28,900 r | D=8,850 r | E=7,460 r | F=72,200 r | G=8250
+r32: A=1Numbers in this column refer to the tables where data are located.
+r33: A=2Includes the recoverable copper content of concentrates (of copper and other metals), cop...
+r34: A=3Primary and secondary production.
+r35: A=4To avoid disclosing company proprietary data, monthly smelter and electrolytic refinery p...
+r36: A=5Copper recovered from copper-base scrap and converted to refined metal, alloys, and other...
+r37: A=6Electrolytically refined and fire refined from scrap based on the source of copper at the...
+r38: A=7Plants are surveyed by the U.S. Geological Survey on an annual basis; data after 2023 wer...
+r39: A=8Primary refined copper production plus copper recovered from old scrap plus refined impor...
+r40: A=9Stocks of refined copper at brass mills, exchanges, refineries, wire-rod mills, and other...
+r41: A=10Source: S&P Global Platts Metals Week.
+r42: A=11Sum of the monthly average COMEX price and monthly average New York dealers cathode prem...
+r43: A=12Source: U.S. Census Bureau (https://usatrade.census.gov). See tables 13 and 14 for the r...
+r44: A=13Less than ½ unit.
+
+### Sheet "T2": 23 rows x 7 columns (Excel rows 1..23, columns A..G)
+merged cells: B3:D3, A1:G1, A21:G21, A3:A4, A22:G22, A2:G2, E3:G3, A19:G19, A5:G5, A23:G23
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2. Mine production of copper in the United States.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Period | B=Recoverable copper1 | E=Contained copper
+r4: B=Arizona | C=Others2 | D=Total | E=Electrowon | F=Concentrates3 | G=Total
+r5: A=2024
+r6: A=January | B=64800 | C=28100 | D=92900 | E=40000 | F=55000 | G=95000
+r7: A=February | B=60800 | C=27600 | D=88400 | E=36900 | F=53500 | G=90400
+r8: A=March | B=60900 | C=28200 | D=89200 | E=38300 | F=52800 | G=91200
+r9: A=April | B=61500 | C=26500 | D=88000 | E=37100 | F=53000 | G=90100
+r10: A=May | B=59800 | C=25200 | D=85000 | E=37500 | F=49300 | G=86800
+r11: A=June | B=60700 | C=23600 | D=84300 | E=37400 | F=48700 | G=86100
+r12: A=July | B=62500 | C=23500 | D=86000 | E=38900 | F=49000 | G=87900
+r13: A=August | B=63500 | C=25300 | D=88800 | E=39200 | F=51600 | G=90800
+r14: A=September | B=62300 | C=25100 | D=87400 | E=38300 | F=51000 | G=89300
+r15: A=October | B=61700 | C=25900 | D=87600 | E=39100 | F=50400 | G=89500
+r16: A=November | B=60000 | C=26300 | D=86300 | E=36700 | F=51500 | G=88300
+r17: A=December | B=64500 | C=27100 | D=91600 | E=40000 | F=53600 | G=93600
+r18: A=January–December | B=743000 | C=312000 | D=1060000 | E=459000 | F=619000 | G=1080000
+r19: A=2025
+r20: A=January | B=62200 | C=25600 | D=87800 | E=39300 | F=50400 | G=89700
+r21: A=1Includes the recoverable copper content of concentrates (of copper and other metals), cop...
+r22: A=2Includes production from Michigan, Missouri, Montana, Nevada, New Mexico, and Utah.
+r23: A=3Includes the contained copper content of concentrates (of copper and other metals) and co...
+
+### Sheet "T3": 22 rows x 2 columns (Excel rows 1..22, columns A..B)
+merged cells: A4:B4, A20:B20, A21:B21, A2:B2, A1:B1, A18:B18, A22:B22
+(whole sheet shown; Excel row numbers)
+r1: A=Table 3. Copper produced at smelters in the United States.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Period | B=Anode production1
+r4: A=20242
+r5: A=January | B=40400
+r6: A=February | B=40400
+r7: A=March | B=40400
+r8: A=April | B=39700
+r9: A=May | B=39700
+r10: A=June | B=39700
+r11: A=July | B=35800
+r12: A=August | B=35800
+r13: A=September | B=35800
+r14: A=October | B=35900
+r15: A=November | B=35900
+r16: A=December | B=35900
+r17: A=January–December | B=456000
+r18: A=2025e, 3
+r19: A=January | B=36000
+r20: A=1Primary and secondary production.
+r21: A=2Data in 2024 consist of primary production from company reports and an estimated 3,000 me...
+r22: A=3To avoid disclosing company proprietary data, monthly anode production in 2025 is estimat...
+
+### Sheet "T4": 22 rows x 6 columns (Excel rows 1..22, columns A..F)
+merged cells: A2:F2, B3:D3, A19:F19, A1:F1, A5:F5, E3:E4, A3:A4, F3:F4, A22:F22, A21:F21
+(whole sheet shown; Excel row numbers)
+r1: A=Table 4. U.S. production of refined copper.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Period | B=From primary materials | E=From scrap2 | F=Total refined
+r4: B=Electrolytic1 | C=Electrowon | D=Total primary
+r5: A=2024
+r6: A=January | B=35100 | C=40000 | D=75100 | E=3220 | F=78300
+r7: A=February | B=35100 | C=36900 | D=72000 | E=3220 | F=75200
+r8: A=March | B=35100 | C=38300 | D=73400 | E=3220 | F=76700
+r9: A=April | B=35000 | C=37100 | D=72100 | E=3230 | F=75300
+r10: A=May | B=35000 | C=37500 | D=72500 | E=3220 | F=75700
+r11: A=June | B=35000 | C=37400 | D=72400 | E=3220 | F=75600
+r12: A=July | B=33300 | C=38900 | D=72200 | E=3240 | F=75400
+r13: A=August | B=33300 | C=39200 | D=72500 | E=3250 | F=75700
+r14: A=September | B=33300 | C=38300 | D=71600 | E=3260 | F=74900
+r15: A=October | B=37600 | C=39100 | D=76700 | E=3260 | F=80000
+r16: A=November | B=37600 | C=36700 | D=74300 | E=3240 | F=77600
+r17: A=December | B=37600 | C=40000 | D=77600 | E=3400 | F=81000
+r18: A=January–December | B=423000 | C=459000 | D=882000 | E=39000 | F=921000
+r19: A=2025
+r20: A=January | B=35,000 e | C=39300 | D=74300 | E=3440 | F=77700
+r21: A=1Data in 2024 are from company reports. To avoid disclosing company proprietary data, mont...
+r22: A=2Electrolytically refined and fire refined from scrap based on the source of copper at the...
+
+### Sheet "T5": 23 rows x 10 columns (Excel rows 1..23, columns A..J)
+merged cells: F3:G3, A1:J1, A23:J23, A5:J5, A22:J22, B3:C3, A3:A4, A21:J21, J3:J4, A2:J2, D3:E3, A19:J19, H3:I3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 5. Copper recovered as refined copper and in alloys and other forms from purchased c...
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Period | B=Refineries1 | D=Ingot makerse, 2 | F=Brass and wire-rod mills | H=Foundries, etc.e, 2 | J=Total3
+r4: B=New scrape | C=Old scrap | D=New scrap | E=Old scrap | F=New scrap | G=Old scrap | H=New scrap | I=Old scrap
+r5: A=2024
+r6: A=January | B=1680 | C=1540 | D=390 r | E=1,970 r | F=52400 | G=4070 | H=710 r | I=2,150 r | J=64,900 r
+r7: A=February | B=1680 | C=1540 | D=390 r | E=1,970 r | F=52600 | G=3330 | H=710 r | I=2,150 r | J=64,400 r
+r8: A=March | B=1680 | C=1550 | D=390 r | E=1,970 r | F=50800 | G=3360 | H=710 r | I=2,150 r | J=62,600 r
+r9: A=April | B=1680 | C=1550 | D=390 r | E=1,970 r | F=54500 | G=3530 | H=710 r | I=2,150 r | J=66,500 r
+r10: A=May | B=1680 | C=1540 | D=390 r | E=1,970 r | F=57500 | G=3650 | H=710 r | I=2,150 r | J=69,600 r
+r11: A=June | B=1680 | C=1550 | D=390 r | E=1,970 r | F=57300 | G=2690 | H=710 r | I=2,150 r | J=68,500 r
+r12: A=July | B=1680 | C=1570 | D=390 r | E=1,970 r | F=55400 | G=2640 | H=710 r | I=2,150 r | J=66,500 r
+r13: A=August | B=1680 | C=1570 | D=390 r | E=1,970 r | F=56100 | G=3520 | H=710 r | I=2,150 r | J=68,100 r
+r14: A=September | B=1680 | C=1580 | D=390 r | E=1,970 r | F=55100 | G=3410 | H=710 r | I=2,150 r | J=67,000 r
+r15: A=October | B=1680 | C=1580 | D=390 r | E=1,970 r | F=57200 | G=4200 | H=710 r | I=2,150 r | J=69,900 r
+r16: A=November | B=1680 | C=1570 | D=390 r | E=1,970 r | F=57600 | G=4210 | H=710 r | I=2,150 r | J=70,200 r
+r17: A=December | B=1680 | C=1730 | D=390 r | E=1,970 r | F=50300 | G=2220 | H=710 r | I=2,150 r | J=61,200 r
+r18: A=January–December | B=20100 | C=18900 | D=4,680 r | E=23,600 r | F=657000 | G=40800 | H=8,520 r | I=25,800 r | J=799,000 r
+r19: A=2025
+r20: A=January | B=1680 | C=1760 | D=390 | E=1970 | F=53000 | G=2240 | H=710 | I=2150 | J=63900
+r21: A=1Electrolytically refined and fire refined from scrap based on the source of copper at the...
+r22: A=2Plants are surveyed by the U.S. Geological Survey on an annual basis; data after 2023 wer...
+r23: A=3Does not include an estimate, based on 2023 annual data, of 2,880 tons per month from new...
+
+### Sheet "T6": 20 rows x 7 columns (Excel rows 1..20, columns A..G)
+merged cells: F3:G3, A19:G19, A1:G1, B3:C3, A3:A4, A2:G2, D3:E3, A5:G5
+(whole sheet shown; Excel row numbers)
+r1: A=Table 6. U.S. production, shipments, and stocks of brass and wire-rod semifabricates.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Period | B=Production | D=Shipments | F=Stocks, end of period
+r4: B=Brass mills | C=Wire-rod mills | D=Brass mills | E=Wire-rod mills | F=Brass mills | G=Wire-rod mills
+r5: A=2024
+r6: A=January | B=72000 | C=105000 | D=72600 | E=105000 | F=32600 | G=20000
+r7: A=February | B=73800 | C=103000 | D=74000 | E=107000 | F=32500 | G=16200
+r8: A=March | B=74000 | C=102000 | D=73700 | E=98500 | F=32800 | G=19400
+r9: A=April | B=74100 | C=107000 | D=74100 | E=111000 | F=32700 | G=16100
+r10: A=May | B=73400 | C=116000 | D=74100 | E=112000 | F=32100 | G=19800
+r11: A=June | B=72100 | C=96000 | D=73200 | E=96000 | F=31000 | G=19900
+r12: A=July | B=73700 | C=98500 | D=74100 | E=102000 | F=30600 | G=16300
+r13: A=August | B=78100 | C=111000 | D=77900 | E=110000 | F=30800 | G=17000
+r14: A=September | B=76400 | C=108000 | D=75800 | E=103000 | F=31400 | G=22400
+r15: A=October | B=77100 | C=109000 | D=77100 | E=105000 | F=31300 | G=25600
+r16: A=November | B=76300 | C=101000 | D=76600 | E=100000 | F=31000 | G=26500
+r17: A=December | B=76500 | C=81100 | D=75,800 r | E=80900 | F=31,700 r | G=26700
+r18: A=January–December | B=897000 | C=1240000 | D=899000 | E=1230000 | F=31,700 r | G=26700
+r19: A=2025
+r20: A=January | B=76000 | C=96500 | D=76400 | E=105000 | F=31300 | G=18700
+
+### Sheet "T7": 20 rows x 5 columns (Excel rows 1..20, columns A..E)
+merged cells: A4:E4, A20:E20, A2:E2, A1:E1, A18:E18
+(whole sheet shown; Excel row numbers)
+r1: A=Table 7. U.S. consumption of refined copper.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Period | B=Brass mills | C=Wire-rod mills | D=Other plantse, 1 | E=Total
+r4: A=2024
+r5: A=January | B=32800 | C=103000 | D=3,700 r | E=140000
+r6: A=February | B=32900 | C=97400 | D=3,700 r | E=134000
+r7: A=March | B=28100 | C=95200 | D=3,700 r | E=127000
+r8: A=April | B=28300 | C=101000 | D=3,700 r | E=133000
+r9: A=May | B=28800 | C=105000 | D=3,700 r | E=138,000 r
+r10: A=June | B=30700 | C=91700 | D=3,700 r | E=126000
+r11: A=July | B=28400 | C=93400 | D=3,700 r | E=126,000 r
+r12: A=August | B=29300 | C=110000 | D=3,700 r | E=143000
+r13: A=September | B=27400 | C=102000 | D=3,700 r | E=133000
+r14: A=October | B=30300 | C=101000 | D=3,700 r | E=135000
+r15: A=November | B=30000 | C=96700 | D=3,700 r | E=130000
+r16: A=December | B=29200 | C=77100 | D=3,700 r | E=110000
+r17: A=January–December | B=356000 | C=1180000 | D=44,400 r | E=1,580,000 r
+r18: A=2025
+r19: A=January | B=30300 | C=97900 | D=3700 | E=132000
+r20: A=1Chemical plants, foundries, ingot makers, and miscellaneous manufacturers. These plants a...
+
+### Sheet "T8": 22 rows x 7 columns (Excel rows 1..22, columns A..G)
+merged cells: A1:G1, A18:G18, A21:G21, A22:G22, A4:G4, A20:G20, A2:G2
+(whole sheet shown; Excel row numbers)
+r1: A=Table 8. U.S. apparent consumption of copper.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Period | B=Primary refined copper production | C=Copper in old scrap1 | D=Refined imports for consumption2 | E=Refined exports2 | F=Refined stock change during period | G=Apparent consumption3
+r4: A=2024
+r5: A=January | B=75100 | C=12,300 r | D=90100 | E=4540 | F=-25800 | G=199,000 r
+r6: A=February | B=72000 | C=11,600 r | D=39700 | E=4,880 r | F=-7080 | G=125,000 r
+r7: A=March | B=73400 | C=11,600 r | D=48,600 r | E=4780 | F=-6400 | G=135,000 r
+r8: A=April | B=72100 | C=11,800 r | D=45,300 r | E=5880 | F=-22700 | G=146,000 r
+r9: A=May | B=72500 | C=11,900 r | D=70000 | E=4430 | F=-14100 | G=164,000 r
+r10: A=June | B=72400 | C=10,900 r | D=52500 | E=3320 | F=-11700 | G=144,000 r
+r11: A=July | B=72200 | C=10,900 r | D=106000 | E=6450 | F=8310 | G=174,000 r
+r12: A=August | B=72500 | C=11,800 r | D=117000 | E=8020 | F=24600 | G=168,000 r
+r13: A=September | B=71600 | C=11,700 r | D=121000 | E=7,500 r | F=25800 | G=171,000 r
+r14: A=October | B=76700 | C=12,500 r | D=59900 | E=6,110 r | F=20700 | G=122,000 r
+r15: A=November | B=74300 | C=12,500 r | D=63400 | E=8,850 r | F=-3440 | G=145,000 r
+r16: A=December | B=77600 | C=10,600 r | D=89,700 r | E=7,460 r | F=6660 | G=164,000 r
+r17: A=January–December | B=882000 | C=140,000 r | D=903,000 r | E=72,200 r | F=-5270 | G=1,860,000 r
+r18: A=2025
+r19: A=January | B=74300 | C=10700 | D=77400 | E=8250 | F=5010 | G=149000
+r20: A=1Copper recovered from old scrap (of copper-base and non-copper-base) and converted to ref...
+r21: A=2Source: U.S. Census Bureau (https://usatrade.census.gov). Includes Harmonized Tariff Sche...
+r22: A=3Primary refined copper production plus copper in old scrap plus refined imports for consu...
+
+### Sheet "T9": 22 rows x 10 columns (Excel rows 1..22, columns A..J)
+merged cells: F3:G3, A1:J1, A5:J5, A22:J22, B3:C3, A3:A4, A21:J21, J3:J4, A2:J2, D3:E3, A19:J19, H3:I3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 9. U.S. consumption of purchased copper-base scrap.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Period | B=Smelters and refineries | D=Ingot makerse, 1 | F=Brass and wire-rod mills2 | H=Foundries, etc.e, 1 | J=Total
+r4: B=New scrape | C=Old scrap | D=New scrap | E=Old scrap | F=New scrap | G=Old scrap | H=New scrap | I=Old scrap
+r5: A=2024
+r6: A=January | B=4,960 r | C=1590 | D=1,030 r | E=2,320 r | F=60500 | G=4260 | H=830 r | I=2,530 r | J=78,000 r
+r7: A=February | B=4,960 r | C=1590 | D=1,030 r | E=2,320 r | F=60600 | G=3440 | H=830 r | I=2,530 r | J=77,300 r
+r8: A=March | B=4,960 r | C=1600 | D=1,030 r | E=2,320 r | F=58800 | G=3500 | H=830 r | I=2,530 r | J=75,600 r
+r9: A=April | B=4,960 r | C=1600 | D=1,030 r | E=2,320 r | F=62600 | G=3680 | H=830 r | I=2,530 r | J=79,600 r
+r10: A=May | B=4,960 r | C=1590 | D=1,030 r | E=2,320 r | F=65700 | G=3800 | H=830 r | I=2,530 r | J=82,700 r
+r11: A=June | B=4,960 r | C=1600 | D=1,030 r | E=2,320 r | F=65400 | G=2780 | H=830 r | I=2,530 r | J=81,400 r
+r12: A=July | B=4,960 r | C=1620 | D=1,030 r | E=2,320 r | F=63500 | G=2720 | H=830 r | I=2,530 r | J=79,400 r
+r13: A=August | B=4,960 r | C=1620 | D=1,030 r | E=2,320 r | F=64100 | G=3640 | H=830 r | I=2,530 r | J=81,100 r
+r14: A=September | B=4,960 r | C=1630 | D=1,030 r | E=2,320 r | F=63300 | G=3590 | H=830 r | I=2,530 r | J=80,200 r
+r15: A=October | B=4,960 r | C=1630 | D=1,030 r | E=2,320 r | F=65300 | G=4320 | H=830 r | I=2,530 r | J=82,900 r
+r16: A=November | B=4,960 r | C=1620 | D=1,030 r | E=2,320 r | F=65600 | G=4290 | H=830 r | I=2,530 r | J=83,200 r
+r17: A=December | B=4,960 r | C=1780 | D=1,030 r | E=2,320 r | F=58300 | G=2290 | H=830 r | I=2,530 r | J=74,000 r
+r18: A=January–December | B=59,500 r | C=19400 | D=12,400 r | E=27,800 r | F=754000 | G=42300 | H=9,960 r | I=30,300 r | J=955,000 r
+r19: A=2025
+r20: A=January | B=4960 | C=1820 | D=1030 | E=2320 | F=61000 | G=2320 | H=830 | I=2530 | J=76800
+r21: A=1Plants are surveyed by the U.S. Geological Survey on an annual basis; data after 2023 wer...
+r22: A=2Consumption at brass and wire-rod mills assumed equal to receipts.
+
+### Sheet "T10": 22 rows x 9 columns (Excel rows 1..22, columns A..I)
+merged cells: A2:I2, C3:I3, A5:I5, A3:A4, B3:B4, A1:I1, A18:I18, A22:I22, A20:I20, A21:I21
+(whole sheet shown; Excel row numbers)
+r1: A=Table 10. Copper stocks in the United States at end of period.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Period | B=Blister and anodes | C=Refined copper
+r4: C=Refineries | D=Wire-rod mills | E=Brass mills | F=Othere, 1 | G=COMEX2 | H=LME3 | I=Total refined
+r5: A=2024
+r6: A=January | B=13100 | C=1870 | D=13100 | E=9160 | F=7,860 r | G=21500 | H=49000 | I=103,000 r
+r7: A=February | B=12800 | C=816 | D=11500 | E=9810 | F=7,860 r | G=26200 | H=39300 | I=95,400 r
+r8: A=March | B=15200 | C=1030 | D=12500 | E=9680 | F=7,860 r | G=27100 | H=30900 | I=89,000 r
+r9: A=April | B=18100 | C=1910 | D=10400 | E=9330 | F=7,860 r | G=21500 | H=15300 | I=66,300 r
+r10: A=May | B=18600 | C=2420 | D=13700 | E=8980 | F=7,860 r | G=14800 | H=4530 | I=52,200 r
+r11: A=June | B=10200 | C=2460 | D=12600 | E=8400 | F=7,860 r | G=8120 | H=1130 | I=40,500 r
+r12: A=July | B=12500 | C=3050 | D=14500 | E=9180 | F=7,860 r | G=13600 | H=575 | I=48,800 r
+r13: A=August | B=9250 | C=3550 | D=16100 | E=8980 | F=7,860 r | G=36400 | H=525 | I=73,400 r
+r14: A=September | B=14300 | C=6880 | D=14000 | E=11400 | F=7,860 r | G=58500 | H=525 | I=99,200 r
+r15: A=October | B=13400 | C=5890 | D=12900 | E=11900 | F=7,860 r | G=80800 | H=525 | I=120,000 r
+r16: A=November | B=7950 | C=3080 | D=10600 | E=11800 | F=7,860 r | G=82500 | H=525 | I=116000
+r17: A=December | B=10300 | C=4950 | D=12800 | E=12200 | F=7,860 r | G=84700 | H=525 | I=123,000 r
+r18: A=2025
+r19: A=January | B=15300 | C=1290 | D=17100 | E=12200 | F=7860 | G=89600 | H=100 | I=128000
+r20: A=1Chemical plants, foundries, ingot makers, and miscellaneous manufacturers. These plants a...
+r21: A=2Commodity Exchange Inc.
+r22: A=3London Metal Exchange Ltd., U.S. warehouses.
+
+### Sheet "T11": 22 rows x 4 columns (Excel rows 1..22, columns A..D)
+merged cells: A1:D1, A23:D23, A18:D18, A22:D22, A4:D4, A20:D20, A21:D21, A2:D2
+(whole sheet shown; Excel row numbers)
+r1: A=Table 11. Average prices for refined copper in the United States and on the London Metal E...
+r2: A=[Data are in cents per pound. Source: S&P Global Platts Metals Week.]
+r3: A=Period | B=COMEX first position1 | C=U.S. producers cathode2 | D=LME grade A cash3
+r4: A=2024
+r5: A=January | B=381.207 | C=389.107 | D=378.455
+r6: A=February | B=379.663 | C=388.038 | D=376.937
+r7: A=March | B=397.643 | C=406.143 | D=393.496
+r8: A=April | B=436.091 | C=444.991 | D=430.075
+r9: A=May | B=477.507 | C=487.757 | D=459.417
+r10: A=June | B=452.313 | C=464.313 | D=437.296
+r11: A=July | B=435.248 | C=446.248 | D=426.067
+r12: A=August | B=409.561 | C=420.561 | D=406.566
+r13: A=September | B=423.28 | C=434.28 | D=419.748
+r14: A=October | B=438.463 | C=449.463 | D=432.672
+r15: A=November | B=417.455 | C=428.455 | D=411.602
+r16: A=December | B=410.843 | C=421.843 | D=404.566
+r17: A=January–December | B=421.606 | C=431.767 | D=414.741
+r18: A=2025
+r19: A=January | B=424.829 | C=435.829 | D=407.2
+r20: A=1Listed as “COMEX high grade first position.” COMEX refers to the Commodity Exchange Inc.
+r21: A=2Sum of  “COMEX high grade first position” and “NY dealer premium cathode.” Reflects the d...
+r22: A=3LME refers to the London Metal Exchange Ltd.
+
+### Sheet "T12": 20 rows x 5 columns (Excel rows 1..20, columns A..E)
+merged cells: A2:E2, C3:C4, B3:B4, A3:A4, A19:E19, A1:E1, A5:E5, D3:E3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 12. Average buying prices for copper scrap in the United States.
+r2: A=[Data are in cents per pound. Source: Fastmarkets-AMM.]
+r3: A=Period | B=Brass mills no. 1 scrap | C=Refiners no. 2 scrap | D=Dealers
+r4: D=No. 2 scrap | E=Red brass turnings and borings
+r5: A=2024
+r6: A=January | B=373.21 | C=346.79 | D=294 | E=185.5
+r7: A=February | B=371.2 | C=346.55 | D=297.5 | E=181.5
+r8: A=March | B=390.05 | C=368.18 | D=300.5 | E=189
+r9: A=April | B=427.39 | C=405.77 | D=315 | E=194
+r10: A=May | B=467.27 | C=445.55 | D=345 | E=208
+r11: A=June | B=440.95 | C=412.97 | D=356.5 | E=212.5
+r12: A=July | B=425.39 | C=394.64 | D=350 | E=199
+r13: A=August | B=400.3 | C=370.5 | D=312.5 | E=194
+r14: A=September | B=417.25 | C=391.4 | D=318.5 | E=205
+r15: A=October | B=430.39 | C=404.46 | D=327.5 | E=209.5
+r16: A=November | B=407.63 | C=381.63 | D=321 | E=212
+r17: A=December | B=402.48 | C=375.33 | D=316 | E=209
+r18: A=January–December | B=412.79 | C=386.98 | D=321.17 | E=199.92
+r19: A=2025
+r20: A=January | B=413.81 | C=386.81 | D=316.5 | E=209
+
+### Sheet "T13": 37 rows x 9 columns (Excel rows 1..37, columns A..I)
+merged cells: F3:G3, A33:I33, A2:I2, B4:B5, A37:I37, F4:F5, A36:I36, D4:D5, H4:H5, A3:A5, A1:I1, B3:C3, A34:I34, A35:I35, D3:E3, H3:I3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 13. U.S. imports for consumption of unmanufactured copper.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Country or locality | B=Ore and concentrates1 | D=Matte, ash, and precipitates2 | F=Blister and anodes3 | H=Refined4
+r4: B=2024 | C=2025 | D=2024 | E=2025 | F=2024 | G=2025 | H=2024 | I=2025
+r5: C=January | E=January | G=January | I=January
+r6: A=Australia | B=0 | C=0 | D=0 | E=0 | F=(5) | G=0 | H=499 | I=0
+r7: A=Belgium | B=0 | C=0 | D=420 | E=0 | F=0 | G=0 | H=353 | I=0
+r8: A=Bolivia | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=192 | I=0
+r9: A=Bulgaria | B=0 | C=0 | D=1 | E=0 | F=0 | G=0 | H=0 | I=0
+r10: A=Canada | B=8 | C=0 | D=750 | E=12 | F=(5) | G=0 | H=139000 | I=16400
+r11: A=Chile | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=645,000 r | I=45200
+r12: A=China | B=0 | C=0 | D=(5) | E=(5) | F=8 | G=0 | H=91 | I=1
+r13: A=Congo (Brazzaville) | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=1400 | I=311
+r14: A=Congo (Kinshasa) | B=3 | C=0 | D=0 | E=0 | F=(5) | G=0 | H=31600 | I=2620
+r15: A=Finland | B=0 | C=0 | D=0 | E=0 | F=(5) | G=0 | H=27 | I=0
+r16: A=France | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=9 | I=2
+r17: A=Germany | B=0 | C=0 | D=16 | E=0 | F=1 | G=0 | H=716 | I=19
+r18: A=Hungary | B=29 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0
+r19: A=India | B=0 | C=0 | D=1 | E=0 | F=0 | G=0 | H=2 | I=0
+r20: A=Italy | B=0 | C=0 | D=(5) | E=0 | F=(5) | G=0 | H=2 | I=0
+r21: A=Japan | B=(5) | C=(5) | D=0 | E=0 | F=(5) | G=0 | H=1520 | I=190
+r22: A=Korea, Republic of | B=0 | C=0 | D=0 | E=0 | F=1 | G=0 | H=17 | I=0
+r23: A=Mexico | B=0 | C=0 | D=11 | E=1 | F=0 | G=0 | H=17300 | I=3020
+r24: A=Netherlands | B=0 | C=0 | D=0 | E=0 | F=1 | G=0 | H=3 | I=0
+r25: A=Peru | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=62,300 r | I=9250
+r26: A=Spain | B=0 | C=0 | D=52 | E=0 | F=(5) | G=0 | H=(5) | I=0
+r27: A=Sweden | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=26 | I=0
+r28: A=United Kingdom | B=0 | C=0 | D=(5) | E=1 | F=2 | G=0 | H=12 | I=4
+r29: A=Vietnam | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=4 | I=0
+r30: A=Zambia | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=2760 | I=477
+r31: A=Other | B=(5) | C=0 | D=(5) r | E=190 | F=(5) r | G=0 | H=1 r | I=(5)
+r32: A=Total | B=40 | C=(5) | D=1250 | E=204 | F=14 | G=0 | H=903,000 r | I=77400
+r33: A=1Harmonized Tariff Schedule of the United States (HTS) code 2603.00.0010. Includes copper ...
+r34: A=2HTS codes 2620.30.0010 and 7401.00.0000. Includes copper matte, ash, and precipitates onl...
+r35: A=3HTS code 7402.00.0000.
+r36: A=4HTS codes 7403.11.0000, 7403.12.0000, 7403.13.0000, and 7403.19.0000.
+r37: A=5Less than ½ unit.
+
+### Sheet "T14": 42 rows x 9 columns (Excel rows 1..42, columns A..I)
+merged cells: F3:G3, A41:I41, A2:I2, B4:B5, A42:I42, B3:C3, F4:F5, D4:D5, H4:H5, A3:A5, A1:I1, A40:I40, A39:I39, D3:E3, A38:I38, H3:I3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 14. U.S. exports of unmanufactured copper.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Country or locality | B=Ore and concentrates1 | D=Matte, ash, and precipitates2 | F=Blister and anodes3 | H=Refined4
+r4: B=2024 | C=2025 | D=2024 | E=2025 | F=2024 | G=2025 | H=2024 | I=2025
+r5: C=January | E=January | G=January | I=January
+r6: A=Barbados | B=0 | C=0 | D=48 | E=0 | F=0 | G=0 | H=0 | I=0
+r7: A=Belgium | B=357 | C=11 | D=5,220 r | E=550 | F=87 | G=0 | H=79 | I=0
+r8: A=Cambodia | B=40 | C=0 | D=0 | E=0 | F=15 | G=0 | H=0 | I=0
+r9: A=Canada | B=39,000 r | C=3130 | D=7,270 r | E=1260 | F=47800 | G=348 | H=17,500 r | I=1660
+r10: A=China | B=48200 | C=2380 | D=5 | E=(5) | F=71 | G=0 | H=1,200 r | I=20
+r11: A=Costa Rica | B=0 | C=0 | D=0 | E=0 | F=37 | G=0 | H=5 | I=0
+r12: A=Dominican Republic | B=92 | C=(5) | D=111 | E=0 | F=0 | G=0 | H=31 | I=5
+r13: A=France | B=1 | C=(5) | D=24 | E=0 | F=182 | G=0 | H=3 | I=0
+r14: A=Georgia | B=0 | C=0 | D=3480 | E=71 | F=0 | G=0 | H=0 | I=0
+r15: A=Germany | B=3 | C=0 | D=449 | E=79 | F=51 | G=0 | H=131 | I=60
+r16: A=Honduras | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=78 | I=0
+r17: A=Hong Kong | B=0 | C=0 | D=0 | E=0 | F=100 | G=40 | H=6 | I=0
+r18: A=India | B=566 | C=0 | D=0 | E=0 | F=127 | G=0 | H=16 | I=0
+r19: A=Indonesia | B=1 | C=0 | D=49 | E=129 | F=20 | G=0 | H=0 | I=0
+r20: A=Israel | B=0 | C=0 | D=0 | E=0 | F=69 | G=0 | H=25 | I=2
+r21: A=Italy | B=0 | C=0 | D=7 | E=0 | F=153 | G=2 | H=9 | I=1
+r22: A=Japan | B=0 | C=0 | D=34 | E=0 | F=30 | G=0 | H=5 | I=0
+r23: A=Korea, Republic of | B=65 | C=0 | D=989 | E=137 | F=1180 | G=59 | H=67 | I=0
+r24: A=Malaysia | B=1230 | C=43 | D=265 | E=16 | F=600 r | G=131 | H=5,680 r | I=261
+r25: A=Mexico | B=230,000 r | C=15100 | D=40 | E=2 | F=19 | G=1 | H=46200 | I=6180
+r26: A=Netherlands | B=0 | C=0 | D=49 | E=3 | F=0 | G=0 | H=997 | I=0
+r27: A=Peru | B=0 | C=0 | D=0 | E=0 | F=26 | G=0 | H=(5) | I=0
+r28: A=Philippines | B=24 | C=0 | D=0 | E=0 | F=25 | G=1 | H=(5) | I=0
+r29: A=Poland | B=(5) | C=0 | D=581 | E=78 | F=0 | G=0 | H=0 | I=0
+r30: A=Slovakia | B=0 | C=0 | D=225 r | E=17 | F=0 | G=0 | H=0 | I=0
+r31: A=Spain | B=4960 | C=0 | D=1,880 r | E=133 | F=212 | G=44 | H=38 | I=0
+r32: A=Taiwan | B=953 | C=0 | D=15 | E=0 | F=20 | G=0 | H=0 | I=0
+r33: A=Thailand | B=530 | C=0 | D=0 | E=0 | F=28 | G=0 | H=36 | I=19
+r34: A=Turkey | B=0 | C=0 | D=159 | E=40 | F=40 | G=0 | H=20 | I=0
+r35: A=United Kingdom | B=0 | C=0 | D=9 | E=0 | F=59 | G=0 | H=3 | I=0
+r36: A=Other | B=3 r | C=(5) | D=75 r | E=20 | F=101 r | G=33 | H=109 r | I=47
+r37: A=Total | B=326,000 r | C=20600 | D=21,000 r | E=2530 | F=51100 | G=659 | H=72,200 r | I=8250
+r38: A=1Schedule B of the United States code 2603.00.0010. Includes copper ore and concentrates o...
+r39: A=2Schedule B codes 2620.30.0000, 7401.00.0010, and 7401.00.0050. Includes copper matte, ash...
+r40: A=3Schedule B code 7402.00.0000.
+r41: A=4Schedule B codes 7403.11.0000, 7403.12.0000, 7403.13.0000, and 7403.19.0000.
+r42: A=5Less than ½ unit.
+
+### Sheet "T15": 53 rows x 5 columns (Excel rows 1..53, columns A..E)
+merged cells: A53:E53, B4:B5, A2:E2, A52:E52, B3:C3, D4:D5, A3:A5, A51:E51, A1:E1, D3:E3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 15. U.S. imports for consumption of copper scrap.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Country or locality | B=Unalloyed1 | D=Alloyed2
+r4: B=2024 | C=2025 | D=2024 | E=2025
+r5: C=January | E=January
+r6: A=Anguilla | B=0 | C=0 | D=54 | E=4
+r7: A=Antigua and Barbuda | B=0 | C=0 | D=234 | E=13
+r8: A=Bahamas, The | B=1 | C=0 | D=563 | E=67
+r9: A=Barbados | B=0 | C=0 | D=212 | E=19
+r10: A=Bermuda | B=20 | C=19 | D=103 | E=9
+r11: A=Bolivia | B=489 | C=0 | D=258 | E=0
+r12: A=Brazil | B=42 | C=0 | D=21 | E=0
+r13: A=Canada | B=16800 | C=1580 | D=43200 | E=3380
+r14: A=Cayman Islands | B=4 | C=0 | D=233 | E=7
+r15: A=Chile | B=0 | C=0 | D=237 | E=18
+r16: A=Colombia | B=344 | C=14 | D=119 | E=0
+r17: A=Costa Rica | B=830 | C=57 | D=1480 | E=174
+r18: A=Curacao | B=0 | C=0 | D=277 | E=12
+r19: A=Dominican Republic | B=784 | C=43 | D=1270 | E=57
+r20: A=Ecuador | B=239 | C=0 | D=358 | E=0
+r21: A=El Salvador | B=73 | C=11 | D=817 | E=67
+r22: A=Germany | B=628 r | C=3 | D=168 | E=0
+r23: A=Grenada | B=0 | C=0 | D=255 | E=18
+r24: A=Guatemala | B=0 | C=0 | D=253 | E=16
+r25: A=Guyana | B=0 | C=0 | D=156 | E=8
+r26: A=Haiti | B=0 | C=0 | D=288 | E=78
+r27: A=Honduras | B=138 | C=3 | D=1460 | E=89
+r28: A=Israel | B=0 | C=0 | D=144 | E=0
+r29: A=Italy | B=145 | C=51 | D=31 | E=0
+r30: A=Jamaica | B=1 | C=0 | D=314 | E=45
+r31: A=Japan | B=265 | C=83 | D=23 | E=0
+r32: A=Malaysia | B=26 | C=0 | D=0 | E=0
+r33: A=Mexico | B=14300 | C=1140 | D=46100 | E=4030
+r34: A=Nicaragua | B=0 | C=0 | D=64 | E=0
+r35: A=Panama | B=1570 | C=125 | D=1260 | E=140
+r36: A=Paraguay | B=0 | C=0 | D=25 | E=0
+r37: A=Peru | B=99 | C=0 | D=195 | E=0
+r38: A=Poland | B=50 | C=0 | D=0 | E=0
+r39: A=Sint Maarten | B=0 | C=0 | D=445 | E=33
+r40: A=Spain | B=94 | C=0 | D=(3) | E=0
+r41: A=Saint Lucia | B=4 | C=0 | D=175 | E=6
+r42: A=Saint Vincent and the Grenadines | B=0 | C=0 | D=97 | E=9
+r43: A=Suriname | B=183 | C=24 | D=144 | E=22
+r44: A=Taiwan | B=0 | C=0 | D=418 | E=9
+r45: A=Trinidad and Tobago | B=0 | C=0 | D=81 | E=0
+r46: A=United Kingdom | B=0 | C=0 | D=65 | E=0
+r47: A=Uruguay | B=69 | C=0 | D=14 | E=0
+r48: A=Venezuela | B=0 | C=0 | D=468 | E=73
+r49: A=Other | B=59 r | C=2 | D=78 r | E=13
+r50: A=Total | B=37,300 r | C=3150 | D=102000 | E=8410
+r51: A=1Harmonized Tariff Schedule of the United States (HTS) codes 7404.00.3020 and 7404.00.6020...
+r52: A=2HTS codes 7404.00.3045, 7404.00.3055, 7404.00.3065, 7404.00.3090, 7404.00.6045, 7404.00.6...
+r53: A=3Less than ½ unit.
+
+### Sheet "T16": 40 rows x 8 columns (Excel rows 1..40, columns A..H)
+merged cells: G4:H4, A39:H39, B4:B6, A38:H38, A2:H2, A40:H40, A3:A6, C4:E4, B3:E3, A1:H1, F3:H3, F4:F6
+(whole sheet shown; Excel row numbers)
+r1: A=Table 16. U.S. exports of copper scrap.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Country or locality | B=Unalloyed1 | F=Alloyed2
+r4: B=2024 | C=2025 | F=2024 | G=2025
+r5: C=No. 1 | D=No. 2 | E=Other | G=Segregated | H=Unsegregated
+r6: C=January | D=January | E=January | G=January | H=January
+r7: A=Austria | B=2470 | C=0 | D=202 | E=0 | F=371 | G=0 | H=0
+r8: A=Belgium | B=27500 | C=796 | D=813 | E=398 | F=10,200 r | G=0 | H=818
+r9: A=Cambodia | B=0 | C=0 | D=0 | E=0 | F=1010 | G=0 | H=0
+r10: A=Canada | B=75,700 r | C=0 | D=0 | E=6430 | F=28,200 r | G=0 | H=2070
+r11: A=China | B=357,000 r | C=6990 | D=3190 | E=9950 | F=35,700 r | G=1710 | H=1350
+r12: A=Germany | B=13100 | C=411 | D=0 | E=553 | F=9,280 r | G=19 | H=461
+r13: A=Greece | B=3290 | C=318 | D=20 | E=746 | F=421 r | G=0 | H=177
+r14: A=Hong Kong | B=19800 | C=637 | D=884 | E=657 | F=2280 | G=19 | H=44
+r15: A=India | B=19,900 r | C=660 | D=207 | E=685 | F=54,900 r | G=1050 | H=2600
+r16: A=Indonesia | B=152 | C=0 | D=0 | E=19 | F=435 | G=0 | H=108
+r17: A=Italy | B=361 | C=20 | D=0 | E=49 | F=81 | G=0 | H=0
+r18: A=Japan | B=19400 | C=530 | D=408 | E=712 | F=5,600 r | G=257 | H=333
+r19: A=Korea, Republic of | B=19500 | C=437 | D=256 | E=823 | F=8,440 r | G=509 | H=448
+r20: A=Malaysia | B=35,300 r | C=1310 | D=418 | E=161 | F=34,800 r | G=154 | H=286
+r21: A=Mexico | B=3220 | C=321 | D=(3) | E=7 | F=749 r | G=11 | H=7
+r22: A=Netherlands | B=1,870 r | C=50 | D=55 | E=195 | F=1940 | G=0 | H=38
+r23: A=Pakistan | B=1,690 r | C=0 | D=107 | E=6 | F=20,600 r | G=0 | H=1920
+r24: A=Philippines | B=77 r | C=0 | D=0 | E=0 | F=602 r | G=13 | H=0
+r25: A=Poland | B=8790 | C=59 | D=0 | E=779 | F=665 r | G=0 | H=271
+r26: A=Singapore | B=147 r | C=0 | D=0 | E=0 | F=660 r | G=0 | H=0
+r27: A=Slovakia | B=694 | C=3 | D=0 | E=0 | F=2,100 r | G=0 | H=57
+r28: A=Spain | B=1760 | C=0 | D=0 | E=0 | F=3,960 r | G=54 | H=82
+r29: A=Sweden | B=3 | C=0 | D=0 | E=0 | F=768 | G=0 | H=0
+r30: A=Taiwan | B=10,200 r | C=465 | D=83 | E=597 | F=4,270 r | G=82 | H=368
+r31: A=Thailand | B=49,500 r | C=967 | D=524 | E=3290 | F=46300 | G=522 | H=5810
+r32: A=Turkey | B=1110 | C=155 | D=0 | E=0 | F=1580 | G=16 | H=227
+r33: A=United Arab Emirates | B=85 | C=0 | D=0 | E=0 | F=373 | G=0 | H=0
+r34: A=United Kingdom | B=127 | C=0 | D=78 | E=0 | F=424 | G=20 | H=0
+r35: A=Vietnam | B=1270 | C=1080 | D=42 | E=404 | F=139 | G=20 | H=20
+r36: A=Other | B=765 r | C=79 | D=0 | E=0 | F=834 r | G=21 | H=(3)
+r37: A=Total | B=675,000 r | C=15300 | D=7290 | E=26500 | F=278,000 r | G=4470 | H=17500
+r38: A=1Schedule B of the United States codes 7404.00.0010 and 7404.00.0015 (no. 1), 7404.00.0025...
+r39: A=2Schedule B codes for segregated copper-alloy scrap are 7404.00.0041, 7404.00.0046, 7404.0...
+r40: A=3Less than ½ unit.

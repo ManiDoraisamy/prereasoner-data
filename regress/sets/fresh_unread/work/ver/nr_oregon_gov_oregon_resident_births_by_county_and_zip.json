@@ -1,0 +1,35 @@
+{
+ "id": "nr_oregon_gov_oregon_resident_births_by_county_and_zip",
+ "answers": [
+  {
+   "id": "nr_oregon_gov_oregon_resident_births_by_county_and_zip#7",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_oregon_resident_births_by_county_and_zip.xlsx', sheet_name='Hood River', header=None)\nheader_row = df.iloc[1].astype(str).str.strip().tolist()\ncol_2022 = [i for i, v in enumerate(header_row) if '2022' in v][0]\ndata = df.iloc[3:].copy()\ndata = data[data[0].astype(str).str.strip() != 'End of worksheet']\nresult = int((pd.to_numeric(data[col_2022], errors='coerce') >= 10).sum())"
+  },
+  {
+   "id": "nr_oregon_gov_oregon_resident_births_by_county_and_zip#8",
+   "answer": "27",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_oregon_resident_births_by_county_and_zip.xlsx', sheet_name='Tillamook', header=None)\nheader_row = df.iloc[1].astype(str).str.strip().tolist()\ncol_2024 = [i for i, v in enumerate(header_row) if '2024' in v][0]\ndata = df.iloc[3:].copy()\ndata = data[data[0].astype(str).str.strip() != 'End of worksheet']\nvals = pd.to_numeric(data[col_2024], errors='coerce').fillna(0)\nresult = int(vals[vals < 10].sum())"
+  },
+  {
+   "id": "nr_oregon_gov_oregon_resident_births_by_county_and_zip#9",
+   "answer": "79",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_oregon_resident_births_by_county_and_zip.xlsx', sheet_name='Lake', header=None)\ntotal_row = df[df[0].astype(str).str.strip() == 'Total'].iloc[0]\nbirths = pd.to_numeric(total_row.iloc[1:7], errors='coerce')\nresult = float(births.mean())"
+  },
+  {
+   "id": "nr_oregon_gov_oregon_resident_births_by_county_and_zip#10",
+   "answer": "264",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_oregon_resident_births_by_county_and_zip.xlsx', sheet_name='Crook', header=None)\nheader_row = df.iloc[1].astype(str).str.strip().tolist()\ncol_2025 = [i for i, v in enumerate(header_row) if '2025' in v][0]\ndata = df.iloc[3:].copy()\ndata = data[data[0].astype(str).str.strip() != 'End of worksheet']\nvals = pd.to_numeric(data[col_2025], errors='coerce').fillna(0)\nresult = int(vals[vals > 10].sum())"
+  },
+  {
+   "id": "nr_oregon_gov_oregon_resident_births_by_county_and_zip#11",
+   "answer": "[\"97828\", \"97846\", \"97885\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_oregon_resident_births_by_county_and_zip.xlsx', sheet_name='Wallowa', header=None)\nheader_row = df.iloc[1].astype(str).str.strip().tolist()\ncol_2025 = [i for i, v in enumerate(header_row) if '2025' in v][0]\ndata = df.iloc[3:].copy()\ndata = data[data[0].astype(str).str.strip() != 'End of worksheet'].copy()\ndata['births_2025'] = pd.to_numeric(data[col_2025], errors='coerce').fillna(0)\ntop3 = data.sort_values(by='births_2025', ascending=False).head(3)\nresult = top3[0].astype(str).str.strip().tolist()"
+  },
+  {
+   "id": "nr_oregon_gov_oregon_resident_births_by_county_and_zip#12",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_oregon_resident_births_by_county_and_zip.xlsx', sheet_name='Malheur', header=None)\nheader_row = df.iloc[1].iloc[1:7].astype(str).str.split('.').str[0].tolist()\ntotal_row = df[df[0].astype(str).str.strip() == 'Total'].iloc[0]\nbirths = pd.to_numeric(total_row.iloc[1:7], errors='coerce').tolist()\nyear_births = dict(zip(header_row, births))\nresult = str(min(year_births, key=year_births.get))"
+  }
+ ]
+}

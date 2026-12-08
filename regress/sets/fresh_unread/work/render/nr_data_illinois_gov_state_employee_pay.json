@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_illinois_gov_state_employee_pay.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 104110,
+   "cols": 6,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 10627
+}

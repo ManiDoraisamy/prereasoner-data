@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_administrative_service_and_support_perso",
+ "file": "nr_data_virginia_gov_administrative_service_and_support_perso.xlsx",
+ "questions": [
+  {
+   "question": "How many Virginia cities reported more than 500 total administrative, service, and support positions in FY 2023?",
+   "sheet": "Table 18",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_data_virginia_gov_administrative_service_and_support_perso.xlsx',\n    sheet_name='Table 18',\n    header=None,\n)\ncities_start = df[df[1] == 'CITIES'].index[0] + 1\ncities_end = df[df[1] == 'TOWNS'].index[0]\ncities_df = df.iloc[cities_start:cities_end].copy()\ntotals = pd.to_numeric(cities_df[28], errors='coerce')\nresult = int((totals > 500).sum())",
+   "qid": "nr_data_virginia_gov_administrative_service_and_support_perso#1"
+  },
+  {
+   "question": "average total positions across vocational technical centers in fy 2023",
+   "sheet": "Table 18",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8.537",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_data_virginia_gov_administrative_service_and_support_perso.xlsx',\n    sheet_name='Table 18',\n    header=None,\n)\nstart_idx = df[df[1] == 'VOCATIONAL TECHNICAL CENTERS'].index[0] + 1\nend_idx = df[df[1] == 'OTHER PROGRAMS'].index[0]\nvtc_df = df.iloc[start_idx:end_idx]\ntotals = pd.to_numeric(vtc_df[28], errors='coerce')\nresult = float(totals.mean())",
+   "qid": "nr_data_virginia_gov_administrative_service_and_support_perso#2"
+  },
+  {
+   "question": "total support and administrative staff across governor's schools, fy 2023",
+   "sheet": "Table 18",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "95.27",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_data_virginia_gov_administrative_service_and_support_perso.xlsx',\n    sheet_name='Table 18',\n    header=None,\n)\nstart_idx = df[df[1] == \"GOVERNOR'S SCHOOLS\"].index[0] + 1\nend_idx = df[df[1] == 'SPECIAL EDUCATION PROGRAMS'].index[0]\ngov_df = df.iloc[start_idx:end_idx]\ntotals = pd.to_numeric(gov_df[28], errors='coerce')\nresult = round(float(totals.sum()), 2)",
+   "qid": "nr_data_virginia_gov_administrative_service_and_support_perso#3"
+  },
+  {
+   "question": "In fiscal year 2023, what was the combined total of administrative, service, and support staff across all regional special education programs?",
+   "sheet": "Table 18",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "195.92",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_data_virginia_gov_administrative_service_and_support_perso.xlsx',\n    sheet_name='Table 18',\n    header=None,\n)\nstart_idx = df[df[1] == 'SPECIAL EDUCATION PROGRAMS'].index[0] + 1\nend_idx = df[df[1] == 'VOCATIONAL TECHNICAL CENTERS'].index[0]\nsped_df = df.iloc[start_idx:end_idx]\ntotals = pd.to_numeric(sped_df[28], errors='coerce')\nresult = round(float(totals.sum()), 2)",
+   "qid": "nr_data_virginia_gov_administrative_service_and_support_perso#4"
+  },
+  {
+   "question": "top 3 cities by total personnel in fy 2023",
+   "sheet": "Table 18",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Virginia Beach\", \"Chesapeake\", \"Newport News\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_data_virginia_gov_administrative_service_and_support_perso.xlsx',\n    sheet_name='Table 18',\n    header=None,\n)\ncities_start = df[df[1] == 'CITIES'].index[0] + 1\ncities_end = df[df[1] == 'TOWNS'].index[0]\ncities_df = df.iloc[cities_start:cities_end].copy()\ncities_df[28] = pd.to_numeric(cities_df[28], errors='coerce')\ntop3 = cities_df.sort_values(by=28, ascending=False).head(3)\nresult = top3[1].tolist()",
+   "qid": "nr_data_virginia_gov_administrative_service_and_support_perso#5"
+  },
+  {
+   "question": "Between Colonial Beach and West Point, which town had a higher total number of administrative, service, and support positions in FY 2023?",
+   "sheet": "Table 18",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "West Point",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_data_virginia_gov_administrative_service_and_support_perso.xlsx',\n    sheet_name='Table 18',\n    header=None,\n)\ntowns_start = df[df[1] == 'TOWNS'].index[0] + 1\ntowns_end = df[df[1].str.contains('State', na=False)].index[0]\ntowns_df = df.iloc[towns_start:towns_end].copy()\ntowns_df[28] = pd.to_numeric(towns_df[28], errors='coerce')\nresult = towns_df.sort_values(by=28, ascending=False).iloc[0][1]",
+   "qid": "nr_data_virginia_gov_administrative_service_and_support_perso#6"
+  }
+ ]
+}

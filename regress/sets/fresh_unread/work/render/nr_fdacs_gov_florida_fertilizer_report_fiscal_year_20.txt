@@ -1,0 +1,492 @@
+FILE nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx (Excel workbook) with 1 sheet(s): ["Tons_Dist_List"]
+
+### Sheet "Tons_Dist_List": 488 rows x 7 columns (Excel rows 1..488, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=Tonnage distributed in Florida based on public information of State Inspection Fees as rep...
+r2: E=Florida Department of Agriculture and Consumer Services
+r3: C=FISCAL YEAR:  2025-2026
+r4: A=Licensee # | B=Reporting Plant | C=Jul - Sep\n2025 | D=Oct - Dec \n2025 | E=Jan - Mar\n2026 | F=Apr - Jun\n2026 | G=Year Total
+r5: A=F001770 | B=3 TIER TECHNOLOGIES, LLC | C=5 | D=3 | E=0 | F=1 | G=9
+r6: A=F001380 | B=ACCESS BUSINESS GROUP INTERNATIONAL, LLC | C=1 | D=1 | E=0 | F=2.49 | G=4.49
+r7: A=F003769 | B=Activium | C=0 | D=100 | E=0 | F=0 | G=100
+r8: A=F003108 | B=ADVANCED NUTRIENTS | C=12 | D=4 | E=2 | F=4 | G=22
+r9: A=F003481 | B=Advancing Eco Agriculture, Inc. | C=0 | D=0 | E=4 | F=4.4 | G=8.4
+r10: A=F003838 | B=AFNY FARMS LLC | C=0 | D=0 | E=72 | F=0 | G=72
+r11: A=F002837 | B=Ag Concepts Corp | C=9.24 | D=55.13 | E=35.72 | F=0 | G=100.09
+r12: A=F002750 | B=Ag Nubio, Inc. | C=2.4 | D=2.06 | E=2.89 | F=2.66 | G=10.01
+r13: A=F000616 | B=AGLIME SALES, INC. | C=211.35 | D=709.49 | E=1076.67 | F=676.13 | G=2673.64
+r14: A=F002444 | B=AgMax LLC | C=20.49 | D=22.6 | E=39.75 | F=31.8 | G=114.64
+r15: A=F003145 | B=AGRAUXINE, CORP. | C=0.1 | D=3.02 | E=1 | F=0 | G=4.12
+r16: A=F001285 | B=AGRI-BUSINESS TECHNOLOGIES, INC. | C=1.49 | D=0 | E=25 | F=1.82 | G=28.31
+r17: A=F003063 | B=Agricultura, Biologia y Servicios SA de CV | C=0 | D=0 | E=0.91 | F=1.1 | G=2.01
+r18: A=F000682 | B=AGRI-GRO MARKETING, INC. | C=0 | D=0 | E=6 | F=0 | G=6
+r19: A=F003223 | B=AGRINOS INC | C=2.4 | D=4.4 | E=8.4 | F=3.21 | G=18.41
+r20: A=F003548 | B=Agritec International | C=21.09 | D=19.96 | E=45.21 | F=53.26 | G=139.52
+r21: A=F003674 | B=Agro Bio USA | C=2.87 | D=0 | E=5.89 | F=0 | G=8.76
+r22: A=F003719 | B=Agro Supply and Services Inc. | C=0 | D=0 | E=6.78 | F=15.6 | G=22.38
+r23: A=F003822 | B=Agro-K LLC | C=0 | D=0 | E=115.87 | F=131.3 | G=247.17
+r24: A=F002354 | B=AgroLiquid Div. Of COG Marketers, Ltd. | C=93.04 | D=72.38 | E=20.8 | F=56.39 | G=242.61
+r25: A=F002314 | B=Agroplasma, Inc. | C=28.5 | D=3.52 | E=0.13 | F=2.6 | G=34.75
+r26: A=F000219 | B=AGROPLUS OPERATING, LP | C=0 | D=0 | E=0.34 | F=0 | G=0.34
+r27: A=F002520 | B=AgroThrive, Inc. | C=0 | D=0 | E=23.24 | F=1.05 | G=24.29
+r28: A=F003077 | B=AgStone, LLC | C=0 | D=0 | E=0 | F=1.34 | G=1.34
+r29: A=F003612 | B=AG-USA, LLC | C=0 | D=0.1 | E=0 | F=0.09 | G=0.19
+r30: A=F003028 | B=AgXplore International, LLC | C=24.25 | D=33.15 | E=58.2 | F=16.7 | G=132.3
+r31: A=F000062 | B=ALBION LABORATORIES, INC. | C=0.23 | D=1.13 | E=0.19 | F=0.5 | G=2.05
+r32: A=F002183 | B=ALLIED IMPORTS AND LOGISTICS, INC. | C=1.11 | D=1.84 | E=1.4 | F=0.91 | G=5.26
+r33: A=F002919 | B=American Pipe & Tank, Inc. | C=279.43 | D=295 | E=129.17 | F=119 | G=822.6
+r34: A=F002396 | B=Amerigrow Soils | C=1 | D=1.5 | E=1.9 | F=0 | G=4.4
+r35: A=F003070 | B=Aminorganix | C=176 | D=66 | E=86 | F=88 | G=416
+r36: A=F003652 | B=AMP Liquids Inc. | C=37 | D=264 | E=34.7 | F=34.7 | G=370.4
+r37: A=F001911 | B=ANDALUSIA FARMERS COOPERATIVE, INC. | C=161.05 | D=97.73 | E=153.62 | F=250.99 | G=663.39
+r38: A=F002507 | B=APC, Inc. | C=4 | D=0 | E=0 | F=0 | G=4
+r39: A=F003564 | B=APTUS USA, LLC | C=0.18 | D=9.49 | E=1.35 | F=18.83 | G=29.85
+r40: A=F002498 | B=AQUA YIELD OPERATIONS LLC | C=2.8 | D=1.7 | E=0 | F=4 | G=8.5
+r41: A=F001435 | B=AQUA-AID SOLUTIONS | C=20 | D=24 | E=25 | F=16 | G=85
+r42: A=F003411 | B=AquaLabs Ltd. | C=0 | D=18.74 | E=19.4 | F=0 | G=38.14
+r43: A=F003636 | B=Aquascape Inc. | C=0.01 | D=0.03 | E=0.02 | F=0.01 | G=0.07
+r44: A=F002833 | B=Aquatrols | C=0 | D=0 | E=0.24 | F=0 | G=0.24
+r45: A=F002933 | B=Aqueus LLC | C=0 | D=3.27 | E=1.34 | F=0 | G=4.61
+r46: A=F001813 | B=ARBORJET, INC. | C=0.66 | D=1 | E=0.7 | F=0.72 | G=3.08
+r47: A=F003369 | B=Athena Ag, Inc. | C=67.23 | D=109.68 | E=168.55 | F=133.84 | G=479.3
+r48: A=F000239 | B=ATMORE TRUCKERS ASSOCIATION, INC. | C=26 | D=57 | E=38 | F=68 | G=189
+r49: A=F003600 | B=Aurora Innvoations | C=0.39 | D=0.54 | E=0.35 | F=1 | G=2.28
+r50: A=F002359 | B=AZOMITE Mineral Products, Inc. | C=49.82 | D=82.5 | E=0 | F=29.5 | G=161.82
+r51: A=F003025 | B=Back to the Roots, Inc. | C=100.3 | D=442.76 | E=941.3 | F=685.57 | G=2169.93
+r52: A=F002633 | B=BAICOR, L.C. | C=0 | D=2.96 | E=0 | F=0 | G=2.96
+r53: A=F002448 | B=Bainbridge Terminal Services, LLC | C=0 | D=0 | E=51.03 | F=0 | G=51.03
+r54: A=F003661 | B=Banner Biologicals | C=0 | D=0.02 | E=0 | F=0 | G=0.02
+r55: A=F002662 | B=Beanstalk Agriculture, LLC | C=0 | D=0 | E=20 | F=0 | G=20
+r56: A=F002201 | B=Bertels B.V | C=0.75 | D=0.91 | E=0.66 | F=0.94 | G=3.26
+r57: A=F003202 | B=Bethel Farms, LLLP | C=0.14 | D=0.13 | E=0.95 | F=0.39 | G=1.61
+r58: A=F000696 | B=BIG BEND AGRI-SERVICES, INC. | C=246.38 | D=311.89 | E=400.99 | F=311.31 | G=1270.57
+r59: A=F003452 | B=Big Value Garden Center | C=0.48 | D=0.44 | E=0.75 | F=1.22 | G=2.89
+r60: A=F002042 | B=Bio Basics, LLC | C=0 | D=0 | E=21 | F=21 | G=42
+r61: A=F003083 | B=Bio365 LLC | C=122 | D=230 | E=275 | F=143.8 | G=770.8
+r62: A=F002953 | B=Biodel Ag, Inc. | C=0 | D=0 | E=0 | F=0.02 | G=0.02
+r63: A=F003093 | B=Bio-Gro, Inc. | C=26.3 | D=51.62 | E=42.01 | F=35.71 | G=155.64
+r64: A=F003699 | B=BioSystems LLC | C=5.12 | D=3 | E=8.12 | F=16.24 | G=32.48
+r65: A=F003622 | B=Biotech Innovations | C=3.67 | D=1.2 | E=1.51 | F=2.19 | G=8.57
+r66: A=F003682 | B=Biotrop LLC | C=0 | D=1 | E=1 | F=0 | G=2
+r67: A=F000117 | B=BLACK GOLD COMPOST CO. | C=3408.35 | D=2641.66 | E=2832.42 | F=0 | G=8882.43
+r68: A=F002957 | B=Bonide Products LLC | C=0.9 | D=0.64 | E=0.7 | F=0.01 | G=2.25
+r69: A=F003080 | B=Bonus Crop Fertilizer, Inc. | C=0 | D=0 | E=0 | F=22 | G=22
+r70: A=F003018 | B=Borregaard USA, Inc. | C=49 | D=85 | E=57 | F=64 | G=255
+r71: A=F002753 | B=Botanicare | C=1.61 | D=0 | E=0 | F=0 | G=1.61
+r72: A=F001557 | B=BOUGAINVILLEA GROWERS INTERNATIONAL | C=43.91 | D=37.17 | E=387.86 | F=42.11 | G=511.05
+r73: A=F000076 | B=BRANDT CONSOLIDATED, INC. | C=119.53 | D=109.96 | E=119.22 | F=473.38 | G=822.09
+r74: A=F002711 | B=Brett-Young Seeds Limited | C=0 | D=21 | E=21 | F=0 | G=42
+r75: A=F001806 | B=BRIDGEWELL AGRIBUSINESS LLC | C=176.4 | D=88 | E=66 | F=139.27 | G=469.67
+r76: A=F003277 | B=Brut Worm Farms, Inc. | C=1.5 | D=3.16 | E=6.29 | F=6.48 | G=17.43
+r77: A=F001579 | B=BULLOCH FERTILIZER CO., INC. | C=168.6 | D=66.38 | E=160.08 | F=186.98 | G=582.04
+r78: A=F003259 | B=Bunnydoo | C=1 | D=1 | E=1 | F=1 | G=4
+r79: A=F003599 | B=Busy Bee Lawn & Garden Center, Inc. | C=1 | D=1 | E=1 | F=2 | G=5
+r80: A=F001776 | B=C.R. BROWN ENTERPRISES | C=23 | D=0 | E=41 | F=42 | G=106
+r81: A=F001279 | B=C.S.I. CHEMICAL CORPORATION | C=10.17 | D=57.82 | E=22.73 | F=52.56 | G=143.28
+r82: A=F001712 | B=CALCO MARKETING, INC. | C=0 | D=1 | E=0 | F=0 | G=1
+r83: A=F003286 | B=Campofert USA LLC | C=3.5 | D=5.5 | E=6 | F=0 | G=15
+r84: A=F001670 | B=CANNA CONTINENTAL | C=13.76 | D=16.45 | E=9.55 | F=9.55 | G=49.31
+r85: A=F003112 | B=Canopy Crop Management | C=0.67 | D=1.9 | E=0 | F=0 | G=2.57
+r86: A=F002509 | B=Cape fear chemicals inc. | C=3 | D=3 | E=6 | F=13 | G=25
+r87: A=F002855 | B=Catalyst | C=1.84 | D=2.06 | E=1.8 | F=2.95 | G=8.65
+r88: A=F000013 | B=CENTRAL FLORIDA FERN COOPERATIVE | C=350.9 | D=411.89 | E=427.49 | F=364.56 | G=1554.84
+r89: A=F002063 | B=Central Garden & Pet Garden Division | C=5.94 | D=10.74 | E=22.35 | F=13.63 | G=52.66
+r90: A=F003385 | B=CF Industries Sales, LLC | C=0 | D=198.25 | E=317.93 | F=853.51 | G=1369.69
+r91: A=F001195 | B=CHATTAHOOCHEE RIVER TERMINAL, INC. | C=543.64 | D=0 | E=0 | F=0 | G=543.64
+r92: A=F000910 | B=CHEMICAL DYNAMICS | C=362 | D=3625 | E=3520 | F=1732 | G=9239
+r93: A=F002480 | B=Chemport Inc. | C=0.84 | D=10.8 | E=11.1 | F=13.01 | G=35.75
+r94: A=F002071 | B=City of Tallahassee | C=800.85 | D=680.07 | E=962.62 | F=817.16 | G=3260.7
+r95: A=F003772 | B=CJF AG LLC | C=1.19 | D=0.03 | E=0 | F=0 | G=1.22
+r96: A=F003815 | B=Classic Caladiums | C=0 | D=0.25 | E=0.1 | F=0 | G=0.35
+r97: A=F001252 | B=CNI AGRIMINERALS LLC | C=363.81 | D=394.36 | E=758.17 | F=148.56 | G=1664.9
+r98: A=F002755 | B=Coast of Maine Organic Products Inc. | C=152 | D=45.85 | E=119.5 | F=92 | G=409.35
+r99: A=F003162 | B=COASTAL FERTILIZER & SUPPLY INC | C=28.06 | D=29.86 | E=30.56 | F=17.38 | G=105.86
+r100: A=F002030 | B=Coggins Farm Supply Georgia, LLC | C=1428.95 | D=863.94 | E=1132.81 | F=6598.49 | G=10024.19
+r101: A=F003256 | B=Compass Minerals Ogden Inc. | C=3466 | D=5232 | E=3987 | F=0 | G=12685
+r102: A=F003254 | B=Compass Minerals Wynyard Inc. | C=287 | D=764 | E=105 | F=0 | G=1156
+r103: A=F003791 | B=CompostUSA of Highlands County, LLC | C=0 | D=16531.77 | E=6812.54 | F=9383.83 | G=32728.14
+r104: A=F003304 | B=Coop Gro LLC | C=2 | D=5 | E=7 | F=0 | G=14
+r105: A=F003868 | B=Council-Oxford, Inc. | C=0 | D=0 | E=0 | F=16.5 | G=16.5
+r106: A=F001325 | B=CROWN TECHNOLOGY, INC. | C=41 | D=24 | E=0 | F=0 | G=65
+r107: A=F002251 | B=Cultured Solutions | C=0 | D=0 | E=1 | F=0 | G=1
+r108: A=F002875 | B=Custom Ag Formulators TX Inc | C=9.42 | D=8 | E=12 | F=4 | G=33.42
+r109: A=F003006 | B=Custom Simple Solutions, LLC | C=11.22 | D=15.11 | E=20.97 | F=21.73 | G=69.03
+r110: A=F003163 | B=Cutting Edge Solutions, LLC | C=23.15 | D=12.5 | E=10.91 | F=3.6 | G=50.16
+r111: A=F003012 | B=Danstar Ferment AG/Lallemand Plant Care | C=0.04 | D=0.09 | E=0.26 | F=0.86 | G=1.25
+r112: A=F001024 | B=Darling Ingredients Inc. | C=1495 | D=2913 | E=1959 | F=548 | G=6915
+r113: A=F000307 | B=DAVEY TREE EXPERT COMPANY (THE) | C=0 | D=2.25 | E=1.43 | F=0.08 | G=3.76
+r114: A=F002760 | B=DCM USA LLC | C=20.4 | D=20.4 | E=20.4 | F=61.2 | G=122.4
+r115: A=F002713 | B=DFP Ag Services, LLC | C=143.56 | D=264.9 | E=61.2 | F=662.6 | G=1132.26
+r116: A=F002051 | B=DIAMOND K GYPSUM, INC. | C=50.5 | D=60.98 | E=128 | F=73.5 | G=312.98
+r117: A=F000159 | B=DIAMOND R FERTILIZER | C=848.8 | D=867.47 | E=868.91 | F=932.47 | G=3517.65
+r118: A=F000609 | B=DIAMOND R FERTILIZER CO., INC. | C=10035.13 | D=25617.13 | E=21276.39 | F=18728.14 | G=75656.79
+r119: A=F001553 | B=DIAMOND R FERTILIZER CO., INC. | C=0 | D=0 | E=70 | F=0 | G=70
+r120: A=F001573 | B=DIAMOND R FERTILIZER CO., INC. | C=29.82 | D=38.58 | E=39.65 | F=62.29 | G=170.34
+r121: A=F000065 | B=DOGGETT CORPORATION (THE) | C=0 | D=3 | E=5 | F=3 | G=11
+r122: A=F002174 | B=DOWN TO EARTH DISTRIBUTORS, INC. | C=5.2 | D=3.8 | E=7.3 | F=0 | G=16.3
+r123: A=F001832 | B=DR. EARTH CO., a Subsidiary of Dr. Earth, Inc. | C=10.5 | D=10 | E=95.5 | F=0 | G=116
+r124: A=F001743 | B=DREXEL CHEMICAL COMPANY | C=5 | D=19.78 | E=24.78 | F=14.55 | G=64.11
+r125: A=F000244 | B=DYNA-GRO | C=0 | D=2 | E=16 | F=30 | G=48
+r126: A=F001399 | B=EARTH WORKS | C=242.85 | D=444.12 | E=147.81 | F=365.99 | G=1200.77
+r127: A=F003609 | B=Earthy Vibes Garden Products LLC | C=0 | D=0 | E=0 | F=1.08 | G=1.08
+r128: A=F003362 | B=Eaton Worms | C=0 | D=1 | E=0 | F=0 | G=1
+r129: A=F001910 | B=ECOLOGICAL LABORATORIES, INC. | C=0 | D=0 | E=2 | F=1 | G=3
+r130: A=F002369 | B=EDEN SOLUTIONS LLC | C=0 | D=0.19 | E=0 | F=0 | G=0.19
+r131: A=F003196 | B=Elemental Enzymes Ag & Turf, LLC | C=0 | D=12.4 | E=0 | F=0 | G=12.4
+r132: A=F003184 | B=Elm Dirt | C=2.03 | D=3.64 | E=0.01 | F=3.52 | G=9.2
+r133: A=F002000 | B=Emerald Coast Utilities Authority | C=716.22 | D=132.68 | E=340.38 | F=648.7 | G=1837.98
+r134: A=F002274 | B=Emerald Harvest | C=4.04 | D=2.26 | E=6.71 | F=3.19 | G=16.2
+r135: A=F001502 | B=ENP Investments, LLC | C=65 | D=37 | E=0 | F=10 | G=112
+r136: A=F003351 | B=EnviroFlight, LLC | C=21 | D=0 | E=1 | F=5 | G=27
+r137: A=F003667 | B=Epoch Science, LLC | C=0.5 | D=0 | E=3.08 | F=3.83 | G=7.41
+r138: A=F001381 | B=ESPOMA COMPANY, THE | C=40 | D=0 | E=76 | F=86 | G=202
+r139: A=F002215 | B=Etimine USA Inc | C=0 | D=21 | E=21 | F=0 | G=42
+r140: A=F002840 | B=EUROCHEM NORTH AMERICA CORP. | C=132 | D=86 | E=218 | F=66 | G=502
+r141: A=F001877 | B=EVERRIS NA, INC. | C=619.68 | D=493.57 | E=347.86 | F=877.62 | G=2338.73
+r142: A=F003279 | B=Evonik Corporation | C=0 | D=0 | E=2.21 | F=1.17 | G=3.38
+r143: A=F001442 | B=EXCELAG CORPORATION | C=1 | D=2 | E=2.5 | F=1 | G=6.5
+r144: A=F000061 | B=FARMERS COOPERATIVE INC. | C=583.67 | D=302 | E=584.93 | F=1589.59 | G=3060.19
+r145: A=F000202 | B=FARMERS COOPERATIVE, INC. OF LIVE OAK | C=1700.81 | D=407.67 | E=1113.49 | F=3935.36 | G=7157.33
+r146: A=F002852 | B=Farmers Organic | C=1.61 | D=18.14 | E=0 | F=0 | G=19.75
+r147: A=F001837 | B=FBSCIENCES, INC. | C=0 | D=0 | E=1 | F=0 | G=1
+r148: A=F002898 | B=Ferti Technologies | C=0 | D=4 | E=0 | F=0 | G=4
+r149: A=F002367 | B=Ferti Technologies NC | C=47.7 | D=73.6 | E=40.1 | F=37.5 | G=198.9
+r150: A=F002376 | B=Fertile Peat Products LLC | C=0.18 | D=0.18 | E=22.27 | F=0.46 | G=23.09
+r151: A=F002161 | B=Field 16, LLC. | C=0.22 | D=1.73 | E=0.14 | F=0.3 | G=2.39
+r152: A=F003365 | B=FISH SH!T | C=2 | D=2 | E=1 | F=1 | G=6
+r153: A=F000181 | B=FLORALA FARMERS & BUILDERS CO-OP | C=134.46 | D=203.76 | E=205.45 | F=392.6 | G=936.27
+r154: A=F001008 | B=FLORATINE PRODUCTS GROUP, INC. | C=289 | D=214 | E=184 | F=190 | G=877
+r155: A=F000236 | B=FLORIDA FERTILIZER COMPANY, INC. | C=2646.85 | D=2566.14 | E=4925.86 | F=5584.61 | G=15723.46
+r156: A=F001886 | B=FLORIDA ORGANIX | C=0 | D=0 | E=51.64 | F=0 | G=51.64
+r157: A=F003547 | B=Florikan E.S.A. | C=7759 | D=10746 | E=0 | F=0 | G=18505
+r158: A=F001260 | B=FoxFarm Soil & Fertilizer Company | C=271 | D=292 | E=455 | F=551 | G=1569
+r159: A=F003299 | B=FR, LLC dba The Mulch & Soil Company | C=19.7 | D=31.61 | E=39.15 | F=37.07 | G=127.53
+r160: A=F002280 | B=Galaxy Sulfur, LLC | C=5819.63 | D=7535.46 | E=833.35 | F=2820.18 | G=17008.62
+r161: A=F003594 | B=GCI Turf | C=1 | D=3 | E=0 | F=3 | G=7
+r162: A=F002262 | B=GENERAL HYDROPONICS | C=8.05 | D=1.05 | E=4.08 | F=5.58 | G=18.76
+r163: A=F001120 | B=GILES CHEMICAL, DIV. OF PREMIER MAGNESIA, LLC | C=22 | D=78 | E=66 | F=66 | G=232
+r164: A=F001769 | B=GILES CHEMICAL, DIV. OF PREMIER MAGNESIA, LLC. | C=189.3 | D=200.8 | E=0 | F=0 | G=390.1
+r165: A=F002034 | B=Gonzalez Enterprises | C=418.56 | D=113.32 | E=56.51 | F=140.72 | G=729.11
+r166: A=F000316 | B=GRACO FERTILIZER COMPANY | C=149 | D=82 | E=222 | F=267 | G=720
+r167: A=F001338 | B=GREEN TECHNOLOGIES, LLC. | C=224 | D=194.18 | E=116 | F=93 | G=627.18
+r168: A=F001159 | B=GREENCARE FERTILIZERS, INC. | C=10.5 | D=10.62 | E=21.12 | F=0 | G=42.24
+r169: A=F002735 | B=Greene County Fertilizer Company, Inc. | C=45 | D=141.42 | E=98.95 | F=0 | G=285.37
+r170: A=F001119 | B=Greener World, LLC | C=3234.04 | D=3944.16 | E=6285.14 | F=4458.07 | G=17921.41
+r171: A=F001927 | B=GreenPoint AG | C=1705.1 | D=809.43 | E=2941.26 | F=1767.13 | G=7222.92
+r172: A=F001880 | B=Greenpoint Ag | C=81.66 | D=37.39 | E=145.2 | F=36.26 | G=300.51
+r173: A=F002850 | B=Greenpoint Ag | C=87.35 | D=130.76 | E=121.7 | F=127.76 | G=467.57
+r174: A=F002849 | B=Greenpoint Ag | C=3.78 | D=3.78 | E=1.33 | F=9.25 | G=18.14
+r175: A=F001754 | B=Greenpoint Ag Holdings, LLC | C=15 | D=8 | E=25.68 | F=8 | G=56.68
+r176: A=F003673 | B=Greenpoint Ag Holdings, LLC | C=0 | D=159.27 | E=0 | F=0 | G=159.27
+r177: A=F000192 | B=Greenpoint Ag Holdings, LLC | C=154.02 | D=0 | E=0 | F=2341.44 | G=2495.46
+r178: A=F001095 | B=GREENSMITHS, INC. | C=0 | D=44.21 | E=43.46 | F=0 | G=87.67
+r179: A=F001665 | B=Greenstar Plant Products, Inc. | C=2.27 | D=2.31 | E=2.34 | F=0.28 | G=7.2
+r180: A=F003506 | B=GreenTech America Inc | C=1 | D=0.83 | E=1.62 | F=1.83 | G=5.28
+r181: A=F000994 | B=GREEN-WAY INC. | C=62 | D=0 | E=13 | F=33 | G=108
+r182: A=F000328 | B=GRIFFIN FERTILIZER COMPANY | C=7068.64 | D=6242.09 | E=8680.53 | F=7660.32 | G=29651.58
+r183: A=F002043 | B=Griffin Fertilizer Company | C=3339.86 | D=4075.15 | E=4677.41 | F=5305.17 | G=17397.59
+r184: A=F001786 | B=Griffins Warehouse - Douglas, LLC | C=0 | D=0 | E=147.45 | F=369.52 | G=516.97
+r185: A=F000525 | B=GRO TEC, INC. | C=237.76 | D=1286.64 | E=3333.06 | F=549.35 | G=5406.81
+r186: A=F003514 | B=GroPro | C=0 | D=0 | E=1.19 | F=0 | G=1.19
+r187: A=F002763 | B=GRO-PRO | C=2.87 | D=7.1 | E=4.63 | F=1.77 | G=16.37
+r188: A=F003350 | B=Groundwork BioAg, Ltd. | C=1 | D=0 | E=0.9 | F=0 | G=1.9
+r189: A=F002986 | B=Gro-Well Brands, Inc. | C=8.62 | D=7.29 | E=15.45 | F=12.56 | G=43.92
+r190: A=F001624 | B=GROWERS MINERAL CORP. | C=0 | D=2.98 | E=0 | F=1.37 | G=4.35
+r191: A=F000920 | B=GROWERS SUPPLY CENTER | C=1.06 | D=1.04 | E=1.03 | F=0.3 | G=3.43
+r192: A=F000691 | B=GROWERS SUPPLY SERVICE, INC. | C=13.95 | D=13 | E=15.2 | F=25.9 | G=68.05
+r193: A=F002277 | B=Growing Solutions, Inc. | C=1.24 | D=0 | E=0 | F=0 | G=1.24
+r194: A=F003157 | B=Growmark Inc | C=0 | D=0 | E=3 | F=0 | G=3
+r195: A=F003717 | B=GS Plant Foods, LLC | C=3 | D=2 | E=3 | F=12 | G=20
+r196: A=F001753 | B=H & H LIQUID SLUDGE DISPOSAL, INC. | C=0 | D=0 | E=0 | F=40.76 | G=40.76
+r197: A=F003563 | B=Haifa North America Inc | C=615 | D=502 | E=788 | F=903 | G=2808
+r198: A=F003500 | B=Harmony Outdoor Brands, LLC | C=12.62 | D=0.6 | E=0 | F=11.01 | G=24.23
+r199: A=F000352 | B=HARRELL''S, LLC | C=12001.3 | D=13065 | E=14793.42 | F=12349.48 | G=52209.2
+r200: A=F003253 | B=Harrison Gypsum LLC | C=170 | D=274 | E=437 | F=290 | G=1171
+r201: A=F002473 | B=Hartford Farmer''s Co-op | C=6.62 | D=74.39 | E=201.51 | F=381.1 | G=663.62
+r202: A=F003082 | B=Harvest Heritage, LLC. | C=0 | D=0 | E=0 | F=2.15 | G=2.15
+r203: A=F003702 | B=Hawthorne Hydroponics LLC | C=0 | D=30.76 | E=23.35 | F=13.45 | G=67.56
+r204: A=F002670 | B=Hawthorne Hydroponics LLC | C=2.68 | D=0 | E=0 | F=0 | G=2.68
+r205: A=F002593 | B=Helena Agri-Enterprises, LLC | C=0 | D=6963 | E=0 | F=6026 | G=12989
+r206: A=F002594 | B=HELENA AGRI-ENTERPRISES, LLC | C=0 | D=519 | E=0 | F=13 | G=532
+r207: A=F001491 | B=HELENA CHEMICAL CO. | C=690 | D=0 | E=62 | F=0 | G=752
+r208: A=F000224 | B=HELENA CHEMICAL COMPANY | C=6115 | D=0 | E=7965 | F=0 | G=14080
+r209: A=F002407 | B=Hello Nature USA, Inc. | C=29.01 | D=8.66 | E=0 | F=2.65 | G=40.32
+r210: A=F003310 | B=HELM Agro US, Inc. | C=0 | D=0 | E=25.01 | F=0 | G=25.01
+r211: A=F003313 | B=Heritage Landscape Supply Group | C=67.05 | D=82.64 | E=281 | F=318.94 | G=749.63
+r212: A=F003470 | B=HGS Bioscience | C=29 | D=19 | E=18 | F=0 | G=66
+r213: A=F003147 | B=HGV Opco LLC | C=0.03 | D=0.03 | E=0.11 | F=2.77 | G=2.94
+r214: A=F002059 | B=HIT Manufacturing | C=7 | D=1.92 | E=2.52 | F=5.3 | G=16.74
+r215: A=F001994 | B=Holganix | C=8.54 | D=11 | E=0 | F=0 | G=19.54
+r216: A=F002772 | B=Horticultural Alliance, LLC. | C=1 | D=0 | E=0 | F=1 | G=2
+r217: A=F000387 | B=HOWARD FERTILIZER & CHEMICAL CO., INC. | C=5836.99 | D=16412.54 | E=11678.61 | F=13390.64 | G=47318.78
+r218: A=F001925 | B=HOWARD FERTILIZER & CHEMICAL CO., INC. | C=12233.92 | D=16908.13 | E=11519.55 | F=14044.26 | G=54705.86
+r219: A=F001261 | B=HOWARD FERTILIZER & CHEMICAL CO., INC. | C=8253.8 | D=11818.02 | E=8814.98 | F=10047.3 | G=38934.1
+r220: A=F003537 | B=Huma, Inc. | C=0 | D=9 | E=16.1 | F=0 | G=25.1
+r221: A=F000650 | B=HUMATE INTERNATIONAL, INC. | C=18 | D=7 | E=0 | F=0 | G=25
+r222: A=F003821 | B=HydraSmart | C=0 | D=0 | E=0.4 | F=0.72 | G=1.12
+r223: A=F001507 | B=HYDRODYNAMICS INTERNATIONAL | C=0.72 | D=0.84 | E=0 | F=0 | G=1.56
+r224: A=F003177 | B=Hydrofarm | C=0 | D=0 | E=0 | F=1.57 | G=1.57
+r225: A=F002024 | B=HydroGro LLC | C=0 | D=1 | E=1 | F=1 | G=3
+r226: A=F001609 | B=HYDRO-STACKER LLC | C=5 | D=0 | E=0 | F=0 | G=5
+r227: A=F000399 | B=HYPONEX CORPORATION | C=0 | D=0 | E=93.65 | F=0 | G=93.65
+r228: A=F001789 | B=ICL PREMIUM FERTILIZERS NA | C=43.61 | D=152 | E=118 | F=121 | G=434.61
+r229: A=F002672 | B=ICL Specialty Products Inc. | C=288.35 | D=219 | E=202 | F=185.83 | G=895.18
+r230: A=F003128 | B=Ike''s LLC | C=0 | D=0.01 | E=0.13 | F=0.06 | G=0.2
+r231: A=F002089 | B=Immokalee Water and Sewer District | C=169.53 | D=217.54 | E=227.02 | F=215.63 | G=829.72
+r232: A=F003239 | B=Indian River Organics LLC | C=0 | D=0 | E=0 | F=12 | G=12
+r233: A=F003366 | B=INNOVAhort | C=0.08 | D=14.81 | E=4.24 | F=18.67 | G=37.8
+r234: A=F003851 | B=International Minerals Carlsbad, LLC | C=0 | D=0 | E=0 | F=51.3 | G=51.3
+r235: A=F002792 | B=IonX LLC | C=83.07 | D=212.3 | E=236.85 | F=77.16 | G=609.38
+r236: A=F002609 | B=J AND J BAGGING LLC | C=134 | D=61 | E=45 | F=33 | G=273
+r237: A=F001313 | B=J. R. PETERS, INC. | C=20 | D=23 | E=31 | F=2 | G=76
+r238: A=F003731 | B=JABB of the Carolinas, Inc. | C=0.08 | D=0 | E=0 | F=0 | G=0.08
+r239: A=F000045 | B=JAY PEANUT FARMERS COOPERATIVE, INC. | C=1871.46 | D=293.06 | E=0 | F=0 | G=2164.52
+r240: A=F001184 | B=JAY-MAR, INC. | C=0 | D=0 | E=2.43 | F=0 | G=2.43
+r241: A=F001416 | B=JH BIOTECH, INC. | C=16.4 | D=75.18 | E=0 | F=0 | G=91.58
+r242: A=F002946 | B=JONATHAN GREEN INC | C=17 | D=12 | E=14 | F=23 | G=66
+r243: A=F003733 | B=Joyful Dirt Organics | C=0.01 | D=0 | E=0 | F=0 | G=0.01
+r244: A=F003480 | B=JUMA-AGRO FERTILIZER LLC | C=0 | D=2.1 | E=0 | F=0.12 | G=2.22
+r245: A=F003483 | B=JVH Consumer Products Inc. | C=0.5 | D=0 | E=0 | F=1 | G=1.5
+r246: A=F001725 | B=KEEN FARM & GROVE SERVICE, INC. | C=518.03 | D=530.23 | E=390.18 | F=981.25 | G=2419.69
+r247: A=F001755 | B=Keg River Chemical Corporation | C=0 | D=193.6 | E=0 | F=0 | G=193.6
+r248: A=F002146 | B=Kellogg Garden Products | C=1824.25 | D=1499.9 | E=6166.75 | F=4601.8 | G=14092.7
+r249: A=F001696 | B=KELLY AG OF HARTFORD LLC | C=830.53 | D=900.8 | E=1192.9 | F=1951.03 | G=4875.26
+r250: A=F000528 | B=KEYPLEX | C=53 | D=81 | E=185 | F=45 | G=364
+r251: A=F001492 | B=KNOX FERTILIZER COMPANY, INC. | C=1 | D=0 | E=0 | F=0 | G=1
+r252: A=F001912 | B=KOCH AGRONOMIC SERVICES, LLC. | C=0 | D=4 | E=0 | F=0 | G=4
+r253: A=F002504 | B=KOCH FERTILIZER, LLC | C=0 | D=0 | E=409 | F=0 | G=409
+r254: A=F003632 | B=Kreher Enterprises, Inc. | C=44 | D=22 | E=32 | F=66 | G=164
+r255: A=F003360 | B=Kula Bio, Inc. | C=0 | D=5.36 | E=0 | F=0 | G=5.36
+r256: A=F000115 | B=LAKE BUTLER FARM CENTER | C=24.22 | D=0 | E=24.54 | F=123.02 | G=171.78
+r257: A=F003678 | B=Lawn & Garden, LLC | C=0.56 | D=1.12 | E=19.99 | F=9.3 | G=30.97
+r258: A=F001766 | B=LAWN AND GARDEN PRODUCTS, INC. | C=0 | D=0.66 | E=0.76 | F=0 | G=1.42
+r259: A=F000699 | B=LEBANON SEABOARD CORPORATION | C=129.7 | D=452.96 | E=488.9 | F=419.64 | G=1491.2
+r260: A=F001827 | B=LEE COUNTY | C=2717.7 | D=3746.95 | E=3735.3 | F=4324.2 | G=14524.15
+r261: A=F001560 | B=LESCO, INC. | C=6336.49 | D=10078.28 | E=9266.9 | F=0 | G=25681.67
+r262: A=F003824 | B=LESCO, INC. | C=0 | D=0 | E=0 | F=7582.27 | G=7582.27
+r263: A=F000723 | B=Lhoist North America of Tennessee, Inc. | C=47 | D=0 | E=0 | F=0 | G=47
+r264: A=F001495 | B=LIBERTY ACRES FERTILIZER CORP. | C=4.44 | D=0 | E=15.01 | F=23.17 | G=42.62
+r265: A=F002795 | B=Liberty Agro, LLC | C=1 | D=1 | E=1 | F=1 | G=4
+r266: A=F001129 | B=LIDOCHEM, LLC | C=79 | D=98 | E=95 | F=75 | G=347
+r267: A=F001475 | B=LILLY MILLER BRANDS | C=9.77 | D=24.3 | E=25.65 | F=16.38 | G=76.1
+r268: A=F003377 | B=Live Oak Ag Services LLC | C=0.25 | D=0.25 | E=0.25 | F=0 | G=0.75
+r269: A=F002455 | B=Locus Agricultural Solutions | C=0 | D=0 | E=0 | F=1 | G=1
+r270: A=F002771 | B=Lotus Gardening Solutions | C=0.11 | D=0.16 | E=0.12 | F=0 | G=0.39
+r271: A=F003212 | B=LPC Naturals LLC | C=0 | D=0.01 | E=0 | F=0 | G=0.01
+r272: A=F002379 | B=M&S Fertilizer and Farm Inc. | C=292.4 | D=0 | E=17.01 | F=341.6 | G=651.01
+r273: A=F002747 | B=MacroSource, LLC | C=302.69 | D=0 | E=755.32 | F=0 | G=1058.01
+r274: A=F003662 | B=Mammoth Ag, Inc. | C=0 | D=0 | E=0 | F=4.27 | G=4.27
+r275: A=F002366 | B=MAR Green | C=0 | D=0 | E=1.95 | F=0 | G=1.95
+r276: A=F000661 | B=MARTIN OPERATING PARTNERSHIP LP | C=84 | D=172 | E=187 | F=162.48 | G=605.48
+r277: A=F003156 | B=Master Garden Nutrients LTD | C=3.65 | D=0.28 | E=0 | F=0.72 | G=4.65
+r278: A=F000941 | B=MASTERBLEND INTERNATIONAL, LLC | C=0 | D=0.93 | E=6.93 | F=6.25 | G=14.11
+r279: A=F003495 | B=Maxicrop USA Inc | C=2 | D=4 | E=0 | F=0 | G=6
+r280: A=F001667 | B=MAYO Ag Services (Lcity) | C=13123.35 | D=11065.12 | E=18370.71 | F=32869.23 | G=75428.41
+r281: A=F001701 | B=MAYO AG SERVICES (LEE) | C=2143.9 | D=2205.41 | E=11366.36 | F=12650.9 | G=28366.57
+r282: A=F000395 | B=MAYO FERTILIZER, INC. | C=1272.03 | D=1116.84 | E=2201.93 | F=2886.32 | G=7477.12
+r283: A=F003741 | B=MB Distribution, LLC | C=208 | D=13.66 | E=166 | F=465 | G=852.66
+r284: A=F001958 | B=Mears Fertilizer, Inc. | C=0 | D=0 | E=3.15 | F=4.2 | G=7.35
+r285: A=F003691 | B=Meherrin Ag & Chem Co - Campbellton | C=10.05 | D=1 | E=13.17 | F=94.71 | G=118.93
+r286: A=F000612 | B=MEHERRIN AGRICULTURAL & CHEMICAL CO. | C=0 | D=0 | E=25.17 | F=50.11 | G=75.28
+r287: A=F002257 | B=Merrell Bros. Inc. | C=1665.69 | D=1557 | E=1561 | F=2091 | G=6874.69
+r288: A=F001764 | B=MICHIGAN PEAT | C=18 | D=49 | E=89 | F=26 | G=182
+r289: A=F001969 | B=Micronomix, LLC | C=1 | D=1 | E=1 | F=1 | G=4
+r290: A=F000501 | B=MILLER CHEMICAL & FERTILIZER, LLC | C=156.7 | D=145.5 | E=158 | F=117.3 | G=577.5
+r291: A=F000648 | B=MILWAUKEE METROPOLITAN SEWERAGE DISTRICT | C=426.52 | D=0 | E=0 | F=0 | G=426.52
+r292: A=F001144 | B=MIRACLE-GRO LAWN PRODUCTS, INC. | C=8637.49 | D=24565.62 | E=43899.25 | F=34256.08 | G=111358.44
+r293: A=F001329 | B=MITCHELL COUNTY FARM SERVICE, LLC | C=10.28 | D=0 | E=0 | F=23.66 | G=33.94
+r294: A=F003850 | B=MitoGrow, LLC | C=0 | D=0 | E=0 | F=2 | G=2
+r295: A=F001360 | B=MONTY''S PLANT FOOD CO. | C=0.37 | D=10.4 | E=0 | F=0 | G=10.77
+r296: A=F003835 | B=MORR, Inc. | C=0 | D=0 | E=2.75 | F=1.58 | G=4.33
+r297: A=F003404 | B=Mr.Fulvic | C=0 | D=0 | E=1 | F=1 | G=2
+r298: A=F003761 | B=Nachurs Alpine Solutions | C=2.5 | D=0 | E=0 | F=0 | G=2.5
+r299: A=F002221 | B=Natural Ag Inc | C=2 | D=2 | E=2 | F=2 | G=8
+r300: A=F001765 | B=NATURAL AG SOLUTIONS, LLC | C=48.26 | D=9.5 | E=18.66 | F=46 | G=122.42
+r301: A=F003836 | B=Nature Coast Soils | C=0 | D=0 | E=129 | F=920.81 | G=1049.81
+r302: A=F002358 | B=Nature’s Source | C=19.12 | D=0 | E=0.92 | F=1.47 | G=21.51
+r303: A=F002878 | B=Nelson Plant Food | C=0 | D=0 | E=0 | F=0.5 | G=0.5
+r304: A=F002985 | B=New Generation Ag LLC | C=50.87 | D=78.73 | E=83.02 | F=73.27 | G=285.89
+r305: A=F002824 | B=Nousbo USA, Inc. | C=0 | D=0 | E=38.16 | F=10.48 | G=48.64
+r306: A=F001639 | B=NOVELTY MANUFACTURING CO. | C=0.17 | D=0.34 | E=0.48 | F=0.3 | G=1.29
+r307: A=F003382 | B=NSKO Trading LLC | C=18 | D=12 | E=12 | F=0 | G=42
+r308: A=F000121 | B=NURSERYMEN''S SURE-GRO CORP. | C=35.77 | D=45.1 | E=43.05 | F=42.54 | G=166.46
+r309: A=F002613 | B=Nutrien Ag Solutions, Inc. | C=8310 | D=10419.4 | E=12832.9 | F=9112.69 | G=40674.99
+r310: A=F002615 | B=Nutrien Ag Solutions, Inc. | C=373.01 | D=44.96 | E=11063.1 | F=859.71 | G=12340.78
+r311: A=F002616 | B=Nutrien Ag Solutions, Inc. | C=2332.53 | D=1502.37 | E=3666.6 | F=7104.49 | G=14605.99
+r312: A=F002611 | B=Nutrien Ag Solutions, Inc. | C=7633.13 | D=10797.22 | E=3609.2 | F=9870.67 | G=31910.22
+r313: A=F002614 | B=Nutrien Ag Solutions, Inc. | C=5385 | D=2471.79 | E=385.6 | F=2895.66 | G=11138.05
+r314: A=F002612 | B=Nutrien Ag Solutions, Inc. | C=1090.69 | D=175.47 | E=270.1 | F=955.58 | G=2491.84
+r315: A=F001132 | B=NUTRIENT TECHNOLOGIES, INC. | C=0 | D=0 | E=0.27 | F=3.11 | G=3.38
+r316: A=F003413 | B=Nutrients PLUS, LLC | C=20 | D=22 | E=0 | F=0 | G=42
+r317: A=F003217 | B=N-Vizion Products Group, Inc. | C=6.44 | D=9.15 | E=4.46 | F=10.4 | G=30.45
+r318: A=F003657 | B=Oberland Agriscience Inc. | C=0 | D=0 | E=0 | F=21 | G=21
+r319: A=F001249 | B=OCEAN CREST SEAFOODS, INC. | C=2.62 | D=10.87 | E=13.49 | F=26.98 | G=53.96
+r320: A=F001762 | B=OCEAN ORGANICS | C=0 | D=0 | E=1 | F=0.5 | G=1.5
+r321: A=F001632 | B=OLDCASTLE LAWN & GARDEN, INC. | C=7157.78 | D=18243.7 | E=4454 | F=29919 | G=59774.48
+r322: A=F003813 | B=Omex Agrifluids, Inc. | C=0 | D=1.8 | E=0 | F=0 | G=1.8
+r323: A=F003236 | B=Omnia Specialties, Inc. | C=9.75 | D=1.43 | E=0 | F=0 | G=11.18
+r324: A=F002101 | B=Omya Inc. | C=0 | D=0 | E=496 | F=0 | G=496
+r325: A=F003334 | B=ORGANIC GROWING SOLUTIONS, LLC | C=362.55 | D=0 | E=0 | F=0 | G=362.55
+r326: A=F001763 | B=ORGANIC PRODUCTS CO/TURF PRO USA | C=153 | D=171 | E=180.5 | F=242.5 | G=747
+r327: A=F003758 | B=Origin Solutions LLC | C=0 | D=0 | E=1 | F=1 | G=2
+r328: A=F002559 | B=Oro Agri, Inc | C=8 | D=6.4 | E=29.26 | F=7.64 | G=51.3
+r329: A=F003575 | B=Ostara Inc. | C=41.84 | D=0 | E=42.09 | F=104.57 | G=188.5
+r330: A=F003544 | B=P & L Development, LLC | C=282 | D=271 | E=331 | F=256 | G=1140
+r331: A=F003306 | B=Para Siempre B.V. | C=1.45 | D=1.37 | E=0.87 | F=1.06 | G=4.75
+r332: A=F003318 | B=Parker Pomelo Imports,LLC dba Ocean''s Bounty | C=0 | D=3.25 | E=0 | F=0 | G=3.25
+r333: A=F000987 | B=PBI/GORDON CORPORATION | C=6 | D=3 | E=7.01 | F=8.45 | G=24.46
+r334: A=F003075 | B=PCS Sales (USA), Inc - A Subsidiary of Nutrien Ltd. | C=1085.33 | D=2671.17 | E=2946.43 | F=406.88 | G=7109.81
+r335: A=F001986 | B=Pearl Valey Farms DBA Pearl Valley Organix, Inc. | C=0 | D=0 | E=0 | F=13.93 | G=13.93
+r336: A=F003671 | B=Pelton Shepherd | C=287 | D=637.23 | E=591.7 | F=522 | G=2037.93
+r337: A=F001171 | B=PENNINGTON SEED, INC. | C=24.64 | D=64.18 | E=60.79 | F=54.21 | G=203.82
+r338: A=F003688 | B=Perfect Plants Nursery | C=2 | D=1 | E=1 | F=0 | G=4
+r339: A=F003234 | B=PERLASUR DISTRIBUTOR, LLC | C=61.35 | D=81 | E=79.45 | F=25 | G=246.8
+r340: A=F003130 | B=PhoSul, LLC | C=0.09 | D=0.1 | E=0 | F=0 | G=0.19
+r341: A=F001627 | B=Pierce Ag Services | C=22.43 | D=0 | E=27.79 | F=54.13 | G=104.35
+r342: A=F001336 | B=PIERSON SUPPLY COMPANY, INC. | C=102.5 | D=249.4 | E=239.85 | F=256.62 | G=848.37
+r343: A=F002392 | B=Plant Food Company, Inc. | C=117 | D=161 | E=126 | F=123 | G=527
+r344: A=F000248 | B=PLANT FOOD SYSTEMS, INC. | C=109.88 | D=60.89 | E=150.48 | F=87.78 | G=409.03
+r345: A=F000572 | B=PLANT FOODS, INC. | C=404 | D=479 | E=544 | F=673 | G=2100
+r346: A=F003400 | B=PLANT LIFE 360 LLC | C=0 | D=1 | E=0 | F=0 | G=1
+r347: A=F000593 | B=PLANT MARVEL LABORATORIES, INC. | C=18.2 | D=23.7 | E=12.92 | F=18 | G=72.82
+r348: A=F002880 | B=Plant Products | C=146 | D=109 | E=138 | F=112 | G=505
+r349: A=F001574 | B=PLANT REVOLUTION, INC. | C=0.01 | D=0 | E=0.02 | F=0 | G=0.03
+r350: A=F002528 | B=Plantation Products LLC | C=0 | D=1 | E=0 | F=0 | G=1
+r351: A=F002184 | B=Plantation Products, LLC | C=0 | D=0 | E=2 | F=3 | G=5
+r352: A=F003291 | B=PRAG LLC | C=3.67 | D=38.32 | E=31.8 | F=20.63 | G=94.42
+r353: A=F003566 | B=Precision Laboratories LLC | C=9.85 | D=38.37 | E=0 | F=0 | G=48.22
+r354: A=F002989 | B=Premier Horticulture Inc. | C=0 | D=23.1 | E=10.5 | F=9.5 | G=43.1
+r355: A=F002683 | B=Prime Source, A Division of Albaugh, LLC | C=1.65 | D=1 | E=0 | F=0 | G=2.65
+r356: A=F001752 | B=PRO PRODUCTS LLC | C=0.79 | D=0.65 | E=1.97 | F=0 | G=3.41
+r357: A=F003120 | B=Profile Products LLC | C=1 | D=0 | E=0 | F=0 | G=1
+r358: A=F002018 | B=ProPlus Products, Inc. | C=676 | D=1387 | E=1280 | F=754 | G=4097
+r359: A=F001799 | B=PROVEN WINNERS NA LLC | C=1 | D=0 | E=3 | F=3 | G=7
+r360: A=F002190 | B=Purely Organic Products, LLC | C=1.5 | D=1.12 | E=1.01 | F=1 | G=4.63
+r361: A=F003388 | B=Purple Cow Organics, LLC | C=44.1 | D=22.05 | E=22.05 | F=0 | G=88.2
+r362: A=F003347 | B=Pursell | C=3721 | D=4537 | E=6737 | F=6402 | G=21397
+r363: A=F001439 | B=QUALITY BORATE CO., LLC | C=6.39 | D=7 | E=48.15 | F=5.7 | G=67.24
+r364: A=F002490 | B=Quality Green Specialists, Inc. | C=12.02 | D=5.84 | E=0 | F=0 | G=17.86
+r365: A=F001852 | B=QUEST PRODUCTS CORP | C=2 | D=2 | E=2 | F=1 | G=7
+r366: A=F001433 | B=R.W. GRIFFIN INDUSTRIES, LLC | C=780.12 | D=1473.81 | E=1049.1 | F=301.46 | G=3604.49
+r367: A=F003224 | B=Rainbow Fertilizer, LLC, A Division of Timac Agro USA | C=53.22 | D=1526.34 | E=509.45 | F=0 | G=2089.01
+r368: A=F003222 | B=Rapid Plant Nutrients, LLC | C=4.13 | D=29.29 | E=16.92 | F=0 | G=50.34
+r369: A=F001388 | B=REDOX BIO-NUTRIENTS, LLC | C=17.42 | D=57.06 | E=6.1 | F=0.7 | G=81.28
+r370: A=F000968 | B=REGAL CHEMICAL COMPANY | C=77.35 | D=107.55 | E=85.82 | F=109.61 | G=380.33
+r371: A=F003118 | B=Resilient Earth, Inc. | C=1.37 | D=1.37 | E=0 | F=0 | G=2.74
+r372: A=F003683 | B=RICHLAWN TURF FOOD LLC | C=0 | D=0 | E=0 | F=24 | G=24
+r373: A=F003264 | B=RightLine, LLC | C=0 | D=0 | E=0 | F=1.44 | G=1.44
+r374: A=F003300 | B=Rose Agri-Seed, Inc. DBA Pure Seed | C=0.69 | D=0.25 | E=0.21 | F=0.06 | G=1.21
+r375: A=F003297 | B=Rosy Soil PBC | C=4 | D=2 | E=4 | F=2 | G=12
+r376: A=F003779 | B=S2 Agribusiness, LLC. | C=0 | D=0 | E=4.74 | F=0 | G=4.74
+r377: A=F003654 | B=SAVIOLIFE S .R.L. | C=0 | D=0 | E=0 | F=41.88 | G=41.88
+r378: A=F003372 | B=SBM Life Science Corp | C=0.3 | D=3.14 | E=1.88 | F=0.58 | G=5.9
+r379: A=F002414 | B=SBM Life Science Corp. | C=7.77 | D=14.25 | E=12.74 | F=14.82 | G=49.58
+r380: A=F002316 | B=Schaeffer Manufacturing Co. | C=0 | D=0.25 | E=0 | F=0 | G=0.25
+r381: A=F001198 | B=SCOTTS MIRACLE-GRO PRODUCTS, INC. | C=51.16 | D=126.64 | E=599.62 | F=116.17 | G=893.59
+r382: A=F001414 | B=SDT INDUSTRIES, INC. | C=17.5 | D=21 | E=11 | F=23 | G=72.5
+r383: A=F001506 | B=SEACHEM LABORATORIES, INC. | C=0.96 | D=0.62 | E=0.96 | F=0.72 | G=3.26
+r384: A=F002300 | B=Seminole Merrell Compost, LLC | C=1078.55 | D=2320 | E=1647 | F=12286 | G=17331.55
+r385: A=F001871 | B=SHELLEY''S ENVIRONMENTAL SYSTEMS | C=689.9 | D=434.02 | E=574 | F=635.51 | G=2333.43
+r386: A=F001874 | B=Showcase of Citrus | C=200 | D=200 | E=200 | F=20 | G=620
+r387: A=F003276 | B=Sigma AgriScience, LLC | C=119.39 | D=43.03 | E=53.05 | F=177.76 | G=393.23
+r388: A=F002311 | B=Simplot AB Retail, Inc. dba Simplot Grower Solutions | C=195.89 | D=104.43 | E=4103.86 | F=5204.43 | G=9608.61
+r389: A=F003237 | B=Simplot Turf & Horticulture | C=150.35 | D=305.83 | E=1011.36 | F=1024.86 | G=2492.4
+r390: A=F002759 | B=SimplyGro LLC | C=0 | D=3.37 | E=4.6 | F=3.23 | G=11.2
+r391: A=F002014 | B=Sims Bark Co. Inc. | C=2.19 | D=7.52 | E=6.06 | F=6.63 | G=22.4
+r392: A=F002220 | B=Sipcam Agro USA, Inc. | C=5.4 | D=4.48 | E=10.76 | F=5.57 | G=26.21
+r393: A=F002050 | B=SJ Enterprises PTY LTD | C=1 | D=8 | E=1 | F=3 | G=13
+r394: A=F002948 | B=Skyline Encap Holdings, LLC | C=2.3 | D=7.2 | E=10 | F=3 | G=22.5
+r395: A=F002565 | B=SoilBiotics | C=114 | D=0 | E=69 | F=0 | G=183
+r396: A=F003559 | B=Sol Soils LLC | C=0.04 | D=0 | E=0.01 | F=0.01 | G=0.06
+r397: A=F003523 | B=SoluSil, LLC. | C=0.05 | D=0 | E=0 | F=0 | G=0.05
+r398: A=F002602 | B=South Coast Horticultural Supply, Inc. | C=0.22 | D=0.08 | E=0.03 | F=0.05 | G=0.38
+r399: A=F001666 | B=SOUTHEAST PARTNERS, INC. | C=10.81 | D=10.59 | E=11.64 | F=25.64 | G=58.68
+r400: A=F000672 | B=SOUTHERN AGRICULTURAL INSECTICIDES, INC. | C=157 | D=103 | E=232 | F=223 | G=715
+r401: A=F001074 | B=Spectrum Group, Division of United Industries Corporation | C=0 | D=2 | E=3 | F=2 | G=7
+r402: A=F000232 | B=SPRAY-N-GROW, INC. | C=0.16 | D=0 | E=0 | F=0 | G=0.16
+r403: A=F001367 | B=SQM  NORTH AMERICA | C=76.5 | D=18.61 | E=795.87 | F=3334.29 | G=4225.27
+r404: A=F003736 | B=Star Group Solutions, LLC | C=0 | D=0 | E=0 | F=2.71 | G=2.71
+r405: A=F001928 | B=Stark Bros Nurseries & Orchards Co | C=1 | D=0 | E=1 | F=0 | G=2
+r406: A=F002399 | B=Stoller Enterprises, Inc. | C=1 | D=2 | E=0 | F=3.76 | G=6.76
+r407: A=F003557 | B=Summerfield Harvest Corp. | C=25 | D=31 | E=31 | F=9 | G=96
+r408: A=F003090 | B=Summit Nutrients, LLC | C=72.99 | D=18.99 | E=23.69 | F=116.78 | G=232.45
+r409: A=F003387 | B=Summit Sales Company, LLC | C=10.1 | D=8.1 | E=12.1 | F=13.08 | G=43.38
+r410: A=F000707 | B=SUN BULB COMPANY, INC | C=18 | D=30 | E=21 | F=38 | G=107
+r411: A=F001971 | B=Sun Gro Horticulture Distribution Inc. | C=29 | D=63 | E=92 | F=90 | G=274
+r412: A=F000099 | B=SUNNILAND  CORPORATION | C=3961.73 | D=6089.78 | E=0 | F=0 | G=10051.51
+r413: A=F002866 | B=Sunshine Boosters | C=1 | D=1 | E=1 | F=1 | G=4
+r414: A=F003847 | B=Sunshine Worm Farm | C=0 | D=0 | E=0.5 | F=0 | G=0.5
+r415: A=F002671 | B=SustainScape, Inc. | C=114 | D=114 | E=74 | F=142 | G=444
+r416: A=F000689 | B=SUSTANE NATURAL FERTILIZER, INC. | C=32.77 | D=15 | E=9.97 | F=44 | G=101.74
+r417: A=F001305 | B=SWISS FARMS PRODUCTS, INC. | C=2360.82 | D=3050.39 | E=6014.66 | F=3007.83 | G=14433.7
+r418: A=F003511 | B=Synsus Private Label Partners | C=1.18 | D=21.32 | E=7.27 | F=23.63 | G=53.4
+r419: A=F003138 | B=Tara Solutions | C=102.89 | D=64.45 | E=97.93 | F=122.67 | G=387.94
+r420: A=F002956 | B=Target Specialty Products | C=928 | D=1001 | E=1325 | F=1129 | G=4383
+r421: A=F001499 | B=Technaflora Plant Products, LTD. | C=0 | D=0 | E=0.04 | F=0 | G=0.04
+r422: A=F003768 | B=Tecna Fert, LLC | C=0 | D=0.45 | E=1.73 | F=1.86 | G=4.04
+r423: A=F002008 | B=Ted Vickers Farms | C=5 | D=2 | E=4 | F=0 | G=11
+r424: A=F003869 | B=Teraganix Holdings LLC | C=0 | D=0 | E=0 | F=0.08 | G=0.08
+r425: A=F001804 | B=TERRA TECH INTERNATIONAL INC. | C=0 | D=58 | E=0 | F=0 | G=58
+r426: A=F002571 | B=TERRACE BRANDS | C=0 | D=0 | E=16.72 | F=0 | G=16.72
+r427: A=F003205 | B=Terraform Ag | C=19.2 | D=0 | E=0 | F=0 | G=19.2
+r428: A=F001480 | B=TETRA TECHNOLOGIES, INC. | C=0 | D=23 | E=40 | F=14 | G=77
+r429: A=F001748 | B=TEVA CORP | C=0 | D=0 | E=17 | F=0 | G=17
+r430: A=F002091 | B=The Andersons, Inc. | C=112.19 | D=202.52 | E=215 | F=277.45 | G=807.16
+r431: A=F003289 | B=The Fertrell Company | C=10.25 | D=17.65 | E=8.39 | F=9 | G=45.29
+r432: A=F002153 | B=The Hawthorne Gardening Company | C=4.45 | D=0 | E=0 | F=0 | G=4.45
+r433: A=F002533 | B=The Organic Mechanics Soil Company, LLC | C=1 | D=1 | E=7 | F=3 | G=12
+r434: A=F001386 | B=The Sanctuary | C=2 | D=2 | E=0 | F=2 | G=6
+r435: A=F000643 | B=THE SCOTTS COMPANY | C=1528.95 | D=3240.95 | E=5065.93 | F=3101.02 | G=12936.85
+r436: A=F002845 | B=The Yard Stop Garden Center | C=1.09 | D=0.82 | E=2.26 | F=2.26 | G=6.43
+r437: A=F002690 | B=This Land Inc. | C=63.05 | D=13.39 | E=96.51 | F=32.19 | G=205.14
+r438: A=F003428 | B=Tidal Vision Products, Inc. DBA Tidal Grow AgriScience | C=0 | D=20.43 | E=1 | F=3.55 | G=24.98
+r439: A=F003188 | B=Tierra Supply Co. | C=2 | D=0 | E=0 | F=0 | G=2
+r440: A=F001550 | B=TIMAC AGRO USA, INC. | C=35.17 | D=20.53 | E=24.3 | F=42.56 | G=122.56
+r441: A=F003473 | B=Top Turf Pro LLC | C=2 | D=1 | E=2 | F=1 | G=6
+r442: A=F002705 | B=Topbuxus Growing Solutions | C=0.23 | D=0 | E=0.27 | F=0.54 | G=1.04
+r443: A=F002004 | B=Tower Garden, LLC | C=9.6 | D=7.8 | E=7.9 | F=11.5 | G=36.8
+r444: A=F002936 | B=Tree Saver | C=3 | D=3 | E=3 | F=3 | G=12
+r445: A=F001486 | B=TRIANGLE CHEMICAL COMPANY | C=170 | D=197 | E=182 | F=175 | G=724
+r446: A=F002625 | B=Trigon Turf Sciences, LLC | C=10.5 | D=26.75 | E=10.25 | F=19.2 | G=66.7
+r447: A=F003773 | B=Tri-Link Solutions | C=72 | D=0 | E=120 | F=0 | G=192
+r448: A=F002791 | B=TriYield LLC | C=21.17 | D=18.19 | E=13.8 | F=16.65 | G=69.81
+r449: A=F002192 | B=True Organic Products, Inc. | C=43.52 | D=262.38 | E=83.02 | F=7.56 | G=396.48
+r450: A=F003052 | B=TRUENATURAL LLC | C=3.15 | D=4.19 | E=2.59 | F=2.5 | G=12.43
+r451: A=F003208 | B=Turf Aid LLC | C=10 | D=10 | E=12 | F=12 | G=44
+r452: A=F001612 | B=TURF CARE SUPPLY, LLC | C=536 | D=0 | E=0 | F=0 | G=536
+r453: A=F003191 | B=Turf Solutions of Florida, Inc | C=3 | D=2 | E=3 | F=2 | G=10
+r454: A=F003356 | B=Tycowa,LLC | C=5 | D=0 | E=0 | F=0 | G=5
+r455: A=F001142 | B=UAS of America, Inc. | C=6.67 | D=4.81 | E=3.85 | F=9.4 | G=24.73
+r456: A=F001006 | B=UNCO INDUSTRIES, INC. | C=33 | D=17 | E=52 | F=70 | G=172
+r457: A=F000768 | B=UNITED STATES GYPSUM COMPANY | C=8238.47 | D=5396.29 | E=6982.88 | F=6224.23 | G=26841.87
+r458: A=F003359 | B=US Borax Inc | C=0 | D=6 | E=0 | F=0 | G=6
+r459: A=F002574 | B=Valagro USA, Inc. | C=18 | D=25.53 | E=10.43 | F=7.8 | G=61.76
+r460: A=F001718 | B=VALUDOR PRODUCTS, LLC | C=0 | D=22 | E=0 | F=71 | G=93
+r461: A=F002331 | B=Verdesian Life Sciences U.S., LLC | C=14 | D=13 | E=8 | F=85 | G=120
+r462: A=F003228 | B=Vereens Fertilizer DBA Vereen Stores, Inc. | C=137 | D=179.32 | E=194.38 | F=159.9 | G=670.6
+r463: A=F002634 | B=Verti-Gro, Inc | C=0 | D=0 | E=0 | F=8 | G=8
+r464: A=F003664 | B=Viatrac Fertilizer LLC | C=0 | D=44 | E=0 | F=22 | G=66
+r465: A=F001099 | B=Vibrantz Erachem Mexico S.A DE C.V. | C=358 | D=858 | E=328 | F=0 | G=1544
+r466: A=F003448 | B=Vigiron LLC | C=20 | D=28 | E=1 | F=505 | G=554
+r467: A=F003718 | B=Vi-Jon, LLC | C=55 | D=65 | E=35 | F=54 | G=209
+r468: A=F003745 | B=Visjon Biologics | C=0 | D=0.76 | E=0.75 | F=0.12 | G=1.63
+r469: A=F002259 | B=Vogel Seed & Fertilizer, LLC | C=20.72 | D=12.11 | E=5978.75 | F=3408.8 | G=9420.38
+r470: A=F000370 | B=VOLUNTARY PURCHASING GROUPS, INC. | C=102 | D=351 | E=111 | F=41 | G=605
+r471: A=F001607 | B=WAUKEENAH FERTILIZER & FARM SUPPLY, INC. | C=437.75 | D=1025.9 | E=641.38 | F=1552.7 | G=3657.73
+r472: A=F003474 | B=We the Wild USA | C=0 | D=0.32 | E=2.27 | F=0 | G=2.59
+r473: A=F003610 | B=WeCare Denali LLC | C=33.5 | D=24.9 | E=49 | F=56 | G=163.4
+r474: A=F001622 | B=WEDGWORTH''S INC | C=27781.99 | D=73710.96 | E=68581.47 | F=66888.33 | G=236962.75
+r475: A=F000538 | B=Wedgworth''s, Inc | C=8801.79 | D=22920.87 | E=25713.24 | F=18793.15 | G=76229.05
+r476: A=F002121 | B=Weldon''s Chemical LLC | C=1.48 | D=1.26 | E=0.73 | F=1.12 | G=4.59
+r477: A=F003644 | B=Wellspring Gardens | C=1 | D=1 | E=1 | F=0.2 | G=3.2
+r478: A=F001894 | B=WEST GENEVA COUNTY COOP. | C=324.54 | D=535.76 | E=726.22 | F=1263.48 | G=2850
+r479: A=F003576 | B=WestMET Group Canada LTD | C=0 | D=0 | E=21 | F=21 | G=42
+r480: A=F001704 | B=WESTWAY FEED PRODUCTS, LLC | C=218.7 | D=218.7 | E=437.4 | F=133.73 | G=1008.53
+r481: A=F002544 | B=Wilbur-Ellis Company LLC | C=0 | D=0 | E=0 | F=7.89 | G=7.89
+r482: A=F001683 | B=WINFIELD SOLUTIONS, LLC | C=20.21 | D=28.25 | E=3.97 | F=13.81 | G=66.24
+r483: A=F002896 | B=WOERNER LANDSCAPE SOURCE, INC. | C=4.43 | D=1.89 | E=4.03 | F=8.93 | G=19.28
+r484: A=F003505 | B=Worm Nerd | C=0.27 | D=0.22 | E=0.38 | F=1.5 | G=2.37
+r485: A=F002288 | B=Worm Power, LLC | C=3.5 | D=2.1 | E=0 | F=1.1 | G=6.7
+r486: A=F001106 | B=YARA NORTH AMERICA, INC. | C=401.76 | D=277.54 | E=693.29 | F=703.51 | G=2076.1
+r487: A=F003684 | B=ZymeCo. | C=7 | D=1 | E=4 | F=1 | G=13
+r488: B=Total of All Plants | C=255662.65 | D=414980.5 | E=431747.26 | F=454851.22 | G=1557241.63

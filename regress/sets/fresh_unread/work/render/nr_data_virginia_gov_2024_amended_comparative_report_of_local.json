@@ -1,0 +1,126 @@
+{
+ "file": "nr_data_virginia_gov_2024_amended_comparative_report_of_local.xlsx",
+ "sheets": [
+  {
+   "name": "Amended Report",
+   "rows": 8,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Table of Contents",
+   "rows": 158,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Exhibit A",
+   "rows": 312,
+   "cols": 28,
+   "shown_whole": true
+  },
+  {
+   "name": "Exhibit B",
+   "rows": 201,
+   "cols": 35,
+   "shown_whole": true
+  },
+  {
+   "name": "Exhibit B1",
+   "rows": 201,
+   "cols": 13,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit B2",
+   "rows": 198,
+   "cols": 20,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit C",
+   "rows": 204,
+   "cols": 50,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit C1",
+   "rows": 201,
+   "cols": 33,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit C2",
+   "rows": 201,
+   "cols": 23,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit C3",
+   "rows": 201,
+   "cols": 41,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit C4",
+   "rows": 201,
+   "cols": 28,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit C5",
+   "rows": 200,
+   "cols": 30,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit C6",
+   "rows": 206,
+   "cols": 44,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit C7",
+   "rows": 200,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit C8",
+   "rows": 201,
+   "cols": 26,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit D",
+   "rows": 201,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit E",
+   "rows": 201,
+   "cols": 18,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit F",
+   "rows": 201,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit G",
+   "rows": 201,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Exhibit H",
+   "rows": 150,
+   "cols": 12,
+   "shown_whole": null
+  }
+ ],
+ "chars": 149181
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn",
+ "answers": [
+  {
+   "id": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#1",
+   "answer": "2505",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\nheader_row = df[df[0] == 'Demographics'].index[0]\nheaders = df.iloc[header_row].tolist()\n\nmale_row = df[(df.index > header_row) & (df[0] == 'MALE')].iloc[0]\nunder_20_cols = ['Less\\nthan 1\\nYear', '1-4 Years', '5-9 Years', '10-14\\nYears', '15-19\\nYears']\ncol_indices = [headers.index(c) for c in under_20_cols]\nresult = int(male_row[col_indices].astype(float).sum())"
+  },
+  {
+   "id": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#2",
+   "answer": "26830",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\nmale_groups = ['Non-Hispanic White Male', 'Non-Hispanic Black Male', 'Hispanic Male', 'Non-Hispanic Other Male']\nfirst_section = df.iloc[5:16]\nsubset = first_section[first_section[0].isin(male_groups)]\nresult = subset[1].astype(float).mean()\nif result.is_integer():\n    result = int(result)"
+  },
+  {
+   "id": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#3",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\nheader_row = df[df[0] == 'Demographics'].index[0]\ncol_80 = [i for i, v in enumerate(df.iloc[header_row]) if '80' in str(v)][0]\nmale_row = df[(df.index > header_row) & (df[0] == 'MALE')].iloc[0]\nfemale_row = df[(df.index > header_row) & (df[0] == 'FEMALE')].iloc[0]\nresult = 'yes' if float(female_row[col_80]) > float(male_row[col_80]) else 'no'"
+  },
+  {
+   "id": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#4",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\ndetailed_groups = [\n    'Non-Hispanic White Male', 'Non-Hispanic White Female',\n    'Non-Hispanic Black Male', 'Non-Hispanic Black Female',\n    'Hispanic Male', 'Hispanic Female',\n    'Non-Hispanic Other Male', 'Non-Hispanic Other Female'\n]\nfirst_section = df.iloc[5:16]\nsubset = first_section[first_section[0].isin(detailed_groups)]\nresult = int((subset[1].astype(float) > 20000).sum())"
+  },
+  {
+   "id": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#5",
+   "answer": "2879",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\nheader_row = df[df[0] == 'Demographics'].index[0]\nheaders = df.iloc[header_row].tolist()\n\nfemale_row = df[(df.index > header_row) & (df[0] == 'FEMALE')].iloc[0]\nage_cols = ['20-24\\nYears', '25-29\\nYears', '30-34\\nYears', '35-39\\nYears']\ncol_indices = [headers.index(c) for c in age_cols]\nresult = int(female_row[col_indices].astype(float).sum())"
+  },
+  {
+   "id": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn#6",
+   "answer": "[\"Non-Hispanic White Male\", \"Hispanic Male\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx', sheet_name='2019 Table 20', header=None)\nmale_groups = ['Non-Hispanic White Male', 'Non-Hispanic Black Male', 'Hispanic Male', 'Non-Hispanic Other Male']\nfirst_section = df.iloc[5:16]\nsubset = first_section[first_section[0].isin(male_groups)].copy()\nsubset[1] = subset[1].astype(float)\ntop_2 = subset.sort_values(by=1, ascending=False).head(2)\nresult = top_2[0].tolist()"
+  }
+ ]
+}

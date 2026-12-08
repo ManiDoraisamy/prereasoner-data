@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex",
+ "file": "nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex.xlsx",
+ "questions": [
+  {
+   "question": "years where february pass rate was below 50%",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex.xlsx', sheet_name='Sheet1')\ncol_feb = [c for c in df.columns if 'february' in str(c).lower()][0]\nresult = int((df[col_feb] < 0.50).sum())",
+   "qid": "nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex#1",
+   "pass1": true,
+   "result": 3,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average july pass rate 2015 to 2024",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "0.75083",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex.xlsx', sheet_name='Sheet1')\ncol_year = [c for c in df.columns if 'year' in str(c).lower()][0]\ncol_july = [c for c in df.columns if 'july' in str(c).lower()][0]\nsubset = df[(df[col_year] >= 2015) & (df[col_year] <= 2024)]\nresult = round(float(subset[col_july].mean()), 5)",
+   "qid": "nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex#2",
+   "pass1": true,
+   "result": 0.75083,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the sum of the February bar exam pass rates for all administrations between 2020 and 2025 inclusive?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3.7403",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex.xlsx', sheet_name='Sheet1')\ncol_year = [c for c in df.columns if 'year' in str(c).lower()][0]\ncol_feb = [c for c in df.columns if 'february' in str(c).lower()][0]\nsubset = df[(df[col_year] >= 2020) & (df[col_year] <= 2025)]\nresult = round(float(subset[col_feb].sum()), 4)",
+   "qid": "nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex#3",
+   "pass1": true,
+   "result": 3.7403,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average February exam pass rate during the decade from 2000 through 2009?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "0.5478",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex.xlsx', sheet_name='Sheet1')\ncol_year = [c for c in df.columns if 'year' in str(c).lower()][0]\ncol_feb = [c for c in df.columns if 'february' in str(c).lower()][0]\nsubset = df[(df[col_year] >= 2000) & (df[col_year] <= 2009)]\nresult = round(float(subset[col_feb].mean()), 4)",
+   "qid": "nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex#4",
+   "pass1": true,
+   "result": 0.5478,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which year was the July bar exam pass rate the highest?",
+   "sheet": "Sheet1",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex.xlsx', sheet_name='Sheet1')\ncol_year = [c for c in df.columns if 'year' in str(c).lower()][0]\ncol_july = [c for c in df.columns if 'july' in str(c).lower()][0]\nbest_row = df.loc[df[col_july].idxmax()]\nresult = str(int(best_row[col_year]))",
+   "qid": "nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex#5",
+   "pass1": true,
+   "result": "2020",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 years by february pass rate",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[2024, 2022, 2023]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex.xlsx', sheet_name='Sheet1')\ncol_year = [c for c in df.columns if 'year' in str(c).lower()][0]\ncol_feb = [c for c in df.columns if 'february' in str(c).lower()][0]\nresult = [int(x) for x in df.nlargest(3, col_feb)[col_year]]",
+   "qid": "nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex#6",
+   "pass1": true,
+   "result": [
+    2024,
+    2022,
+    2023
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

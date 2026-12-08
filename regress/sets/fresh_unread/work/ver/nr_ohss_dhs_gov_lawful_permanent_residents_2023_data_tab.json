@@ -1,0 +1,25 @@
+{
+ "id": "nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab",
+ "answers": [
+  {
+   "id": "nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab#2",
+   "answer": "101838",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab.xlsx', sheet_name='Table 4', header=None)\ntx_row = df[df[0].astype(str).str.strip() == 'Texas'].iloc[0]\nvalues = pd.to_numeric(tx_row[1:11], errors='coerce')\nresult = float(values.mean())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab#4",
+   "answer": "75770",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab.xlsx', sheet_name='Table 8', header=None)\ntarget_groups = ['Under 1 year', '1 to 4 years', '5 to 9 years', '10 to 14 years']\nsub = df[df[0].astype(str).str.strip().isin(target_groups)]\nresult = int(pd.to_numeric(sub[2], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab#5",
+   "answer": "[\"Mexico\", \"Cuba\", \"India\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab.xlsx', sheet_name='Table 3', header=None)\ncountry_idx = df[df[0].astype(str).str.strip() == 'COUNTRY'].index[0]\ncountries_df = df.iloc[country_idx + 2:].copy()\nexclude = ['Total', 'All other countries1', 'Unknown', 'Notes:', 'Source:']\ncountries_df = countries_df[~countries_df[0].astype(str).str.strip().isin(exclude)]\ncountries_df = countries_df.dropna(subset=[0, 10])\ncountries_df[10] = pd.to_numeric(countries_df[10], errors='coerce')\ntop3 = countries_df.nlargest(3, 10)\nresult = top3[0].astype(str).str.strip().tolist()"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_lawful_permanent_residents_2023_data_tab.xlsx', sheet_name='Table 7', header=None)\ntotals_row = df[df[0].astype(str).str.contains('Total, all immigrants', na=False, case=False)].iloc[0]\nadjustments = pd.to_numeric(totals_row[2])\nnew_arrivals = pd.to_numeric(totals_row[3])\nresult = 'yes' if adjustments > new_arrivals else 'no'"
+  }
+ ]
+}

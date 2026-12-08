@@ -1,0 +1,18 @@
+{
+ "file": "nr_data_virginia_gov_virginia_breeze_performance_data.xlsx",
+ "sheets": [
+  {
+   "name": "Ridership",
+   "rows": 8935,
+   "cols": 6,
+   "shown_whole": false
+  },
+  {
+   "name": "OTP",
+   "rows": 161,
+   "cols": 4,
+   "shown_whole": true
+  }
+ ],
+ "chars": 19253
+}

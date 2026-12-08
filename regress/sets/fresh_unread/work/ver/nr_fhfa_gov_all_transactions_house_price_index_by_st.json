@@ -1,0 +1,35 @@
+{
+ "id": "nr_fhfa_gov_all_transactions_house_price_index_by_st",
+ "answers": [
+  {
+   "id": "nr_fhfa_gov_all_transactions_house_price_index_by_st#1",
+   "answer": "68.3125",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', skiprows=2)\nresult = float(df[(df['Area'] == 'AK') & (df['Year'] == 1975)]['Index (NSA)'].mean())"
+  },
+  {
+   "id": "nr_fhfa_gov_all_transactions_house_price_index_by_st#2",
+   "answer": "289.07",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', skiprows=2)\nresult = float(df[(df['Area'] == 'AK') & (df['Year'] == 1976)]['Index (NSA)'].sum())"
+  },
+  {
+   "id": "nr_fhfa_gov_all_transactions_house_price_index_by_st#3",
+   "answer": "2601",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', skiprows=2)\nresult = int((df['Quarter'] == 4).sum())"
+  },
+  {
+   "id": "nr_fhfa_gov_all_transactions_house_price_index_by_st#4",
+   "answer": "507.5575",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', skiprows=2)\nresult = float(df[(df['Area'] == 'WY') & (df['Year'] == 2025)]['Index (NSA)'].mean())"
+  },
+  {
+   "id": "nr_fhfa_gov_all_transactions_house_price_index_by_st#5",
+   "answer": "1980",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', skiprows=2)\nak_df = df[(df['Area'] == 'AK') & (df['Index (NSA)'] >= 100)]\nresult = str(int(ak_df.iloc[0]['Year']))"
+  },
+  {
+   "id": "nr_fhfa_gov_all_transactions_house_price_index_by_st#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fhfa_gov_all_transactions_house_price_index_by_st.xlsx', sheet_name='HPI_AT_state', skiprows=2)\nval = df[(df['Area'] == 'WY') & (df['Year'] == 2024) & (df['Quarter'] == 4)]['Index (NSA)'].values[0]\nresult = 'yes' if val > 500 else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_boston_gov_residential_displacement_risk_map_scores",
+ "answers": [
+  {
+   "id": "nr_data_boston_gov_residential_displacement_risk_map_scores#1",
+   "answer": "49",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\nresult = int((df['DRI_Category'].astype(str).str.strip() == 'High').sum())"
+  },
+  {
+   "id": "nr_data_boston_gov_residential_displacement_risk_map_scores#2",
+   "answer": "6.3461279015",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\ntract_506 = df[df['Census Tract'].astype(str).str.strip().isin(['506', '506.0'])]\nresult = float(tract_506['DRI_Score'].mean())"
+  },
+  {
+   "id": "nr_data_boston_gov_residential_displacement_risk_map_scores#3",
+   "answer": "19.717961161",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\ntract_507 = df[df['Census Tract'].astype(str).str.strip().isin(['507', '507.0'])]\nresult = float(tract_507['DRI_Score'].sum())"
+  },
+  {
+   "id": "nr_data_boston_gov_residential_displacement_risk_map_scores#4",
+   "answer": "1.8530862765",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\ntract_506 = df[df['Census Tract'].astype(str).str.strip().isin(['506', '506.0'])]\nresult = float(tract_506['DRI_Market Score'].mean())"
+  },
+  {
+   "id": "nr_data_boston_gov_residential_displacement_risk_map_scores#5",
+   "answer": "Moderately Low",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\nresult = str(df['DRI_Category'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_boston_gov_residential_displacement_risk_map_scores#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_residential_displacement_risk_map_scores.xlsx', sheet_name='DRI_Scores')\nresult = 'yes' if (df['DRI_Demographics Score'] == 0).any() else 'no'"
+  }
+ ]
+}

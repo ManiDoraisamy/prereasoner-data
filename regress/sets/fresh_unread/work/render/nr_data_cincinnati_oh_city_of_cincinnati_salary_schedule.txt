@@ -1,0 +1,88 @@
+FILE nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv (CSV). pandas.read_csv gives 856 data rows x 9 columns.
+Columns and pandas dtypes: DESCRIPTION (str); EFFECTIVE_DATE (str); SALARY PLAN (str); SALARY PLAN DESC (str); GRADE (int64); MIN_HOUR (float64); MAX_HOUR (float64); MIN_ANNUAL (float64); MAX_ANNUAL (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=DESCRIPTION | B=EFFECTIVE_DATE | C=SALARY PLAN | D=SALARY PLAN DESC | E=GRADE | F=MIN_HOUR | G=MAX_HOUR | H=MIN_ANNUAL | I=MAX_ANNUAL
+r2: A=City Manager | B=06/21/2026 | C=D5 | D=Executives | E=20 | F=143.55 | G=182.46 | H=298577.68 | I=379523.63
+r3: A=Medical Director | B=06/21/2026 | C=D8 | D=Senior Management | E=178 | F=88.26 | G=124.79 | H=183572.41 | I=259568.43
+r4: A=Director of Water and Sewers | B=06/21/2026 | C=D5 | D=Executives | E=982 | F=80.08 | G=120.42 | H=166571.01 | I=250466.31
+r5: A=Dental Director | B=06/21/2026 | C=D8 | D=Senior Management | E=227 | F=98.29 | G=117.84 | H=204444.7 | I=245103.48
+r6: A=Executive Project Director | B=06/21/2026 | C=D5 | D=Executives | E=991 | F=65.09 | G=116.39 | H=135388.56 | I=242100.69
+r7: A=Assistant City Manager | B=06/21/2026 | C=D5 | D=Executives | E=891 | F=73.68 | G=113.93 | H=153258.81 | I=236984.64
+r8: A=City Solicitor | B=06/21/2026 | C=D5 | D=Executives | E=170 | F=73.68 | G=113.93 | H=153258.8 | I=236984.64
+r9: A=Health Commissioner | B=06/21/2026 | C=D5 | D=Executives | E=205 | F=73.68 | G=113.93 | H=153259.02 | I=236984.64
+r10: A=Public Health Practitioner | B=06/21/2026 | C=D8 | D=Senior Management | E=249 | F=78.86 | G=106.46 | H=164023.98 | I=221432.37
+r11: A=Public Health Internist | B=06/21/2026 | C=D8 | D=Senior Management | E=261 | F=78.86 | G=106.46 | H=164023.98 | I=221432.37
+r12: A=Public Health Physician | B=06/21/2026 | C=D8 | D=Senior Management | E=263 | F=78.86 | G=106.46 | H=164023.98 | I=221432.37
+r13: A=Public Health Pediatrician | B=06/21/2026 | C=D8 | D=Senior Management | E=262 | F=78.86 | G=106.46 | H=164023.98 | I=221432.37
+r14: A=Law Chief of Staff | B=06/21/2026 | C=LAW | D=Law | E=187 | F=68.78 | G=105.26 | H=143056.34 | I=218946.96
+r15: A=Deputy City Solicitor | B=06/21/2026 | C=LAW | D=Law | E=169 | F=68.78 | G=105.26 | H=143056.34 | I=218946.96
+r16: A=Chief Of Staff - CMO | B=06/21/2026 | C=D5 | D=Executives | E=60 | F=68.78 | G=105.26 | H=143056.34 | I=218946.95
+r17: A=Dentist | B=06/21/2026 | C=D8 | D=Senior Management | E=252 | F=81.83 | G=104.88 | H=170208.6 | I=218142.09
+r18: A=Finance Director | B=06/21/2026 | C=D5 | D=Executives | E=115 | F=63.06 | G=103.15 | H=131168.56 | I=214559.6
+r19: A=Police Chief | B=06/21/2026 | C=D5 | D=Executives | E=389 | F=73.68 | G=100.55 | H=153258.81 | I=209138.84
+r20: A=Fire Chief | B=06/21/2026 | C=D5 | D=Executives | E=365 | F=73.68 | G=100.55 | H=153258.81 | I=209138.84
+r21: A=Chief Counsel | B=06/21/2026 | C=LAW | D=Law | E=157 | F=56.1 | G=96.43 | H=116691.75 | I=200564.19
+r22: A=Emergency Comm Center Director | B=06/21/2026 | C=D5 | D=Executives | E=828 | F=63.06 | G=95.11 | H=131168.56 | I=197822.35
+r23: A=Transportation & Eng Director | B=06/21/2026 | C=D5 | D=Executives | E=970 | F=63.06 | G=95.11 | H=131168.56 | I=197822.34
+r24: A=Parks Director | B=06/21/2026 | C=D5 | D=Executives | E=865 | F=67.32 | G=95.11 | H=140025.92 | I=197822.34
+r25: A=Recreation Director | B=06/21/2026 | C=D5 | D=Executives | E=560 | F=63.06 | G=95.11 | H=131168.56 | I=197822.34
+r26: A=Human Resources Director | B=06/21/2026 | C=D5 | D=Executives | E=155 | F=63.06 | G=95.11 | H=131168.56 | I=197822.34
+r27: A=Budget Director | B=06/21/2026 | C=D5 | D=Executives | E=40 | F=63.06 | G=95.11 | H=131168.56 | I=197822.34
+r28: A=Dir of Ofc of Strategic Growth | B=11/22/2026 | C=D5 | D=Executives | E=229 | F=69.69 | G=95.11 | H=144948.05 | I=197822.34
+r29: A=Director of Procurement | B=06/21/2026 | C=D5 | D=Executives | E=993 | F=69.69 | G=95.11 | H=144948.05 | I=197822.34
+r30: A=Dir of Perform & Data Analytic | B=06/21/2026 | C=D5 | D=Executives | E=59 | F=63.06 | G=95.11 | H=131168.56 | I=197822.34
+r31: A=Sewers Director | B=06/21/2026 | C=D5 | D=Executives | E=530 | F=63.06 | G=95.11 | H=131168.56 | I=197822.34
+r32: A=Director - DORS | B=06/21/2026 | C=D5 | D=Executives | E=984 | F=69.69 | G=95.11 | H=144948.05 | I=197822.34
+r33: A=CCA Director | B=06/21/2026 | C=D5 | D=Executives | E=74 | F=63.06 | G=95.11 | H=131168.56 | I=197822.34
+r34: A=Public Services Director | B=06/21/2026 | C=D5 | D=Executives | E=888 | F=63.06 | G=95.11 | H=131168.56 | I=197822.34
+r35: A=Water Works Director | B=06/21/2026 | C=D5 | D=Executives | E=735 | F=76.76 | G=95.11 | H=159659.8 | I=197822.34
+... sampled rows:
+r179: A=Public Wks Opr Asst Supt | B=06/21/2026 | C=D8 | D=Senior Management | E=202 | F=44.72 | G=60.37 | H=93017.01 | I=125572.96
+r214: A=Senior Accountant | B=03/15/2026 | C=D0C | D=CODE | E=111 | F=41.74 | G=56.09 | H=86818.66 | I=116677.03
+r220: A=Alt Response Supervisor | B=03/15/2026 | C=D0C | D=CODE | E=830 | F=41.74 | G=56.09 | H=86818.66 | I=116677.03
+r264: A=Public Works Director | B=01/01/1951 | C=D5 | D=Executives | E=17 | F=38.11 | G=51.45 | H=79268.8 | I=107012.88
+r270: A=Supvg Environ Hth Specialist | B=03/15/2026 | C=D0C | D=CODE | E=458 | F=37.92 | G=50.96 | H=78870.58 | I=105995.47
+r342: A=City Planner | B=06/21/2026 | C=D0 | D=Non-represented Middle Management/Admin Staff | E=265 | F=30.22 | G=45.94 | H=62851.22 | I=95553.68
+r362: A=Supervising Sanitarian | B=03/20/2022 | C=D0C | D=CODE | E=458 | F=32.42 | G=43.56 | H=67425.14 | I=90613.75
+r371: A=Plumbing Inspector 2 | B=08/02/2026 | C=D1 | D=AFSCME | E=415 | F=41.37 | G=42.63 | H=86059.66 | I=88660.82
+r396: A=Deputy Clerk | B=06/21/2026 | C=D9 | D=Council and Related Staff | E=35 | F=28.12 | G=40.62 | H=58500 | I=84500
+r418: A=Water Works Maint Crew Leader | B=08/02/2026 | C=D1 | D=AFSCME | E=754 | F=36.48 | G=39.39 | H=75875.81 | I=81925.45
+r446: A=Supvg Comm Development Analyst | B=12/22/2003 | C=D8 | D=Senior Management | E=185 | F=28.11 | G=37.95 | H=58474.67 | I=78940.81
+r448: A=Health  Caseworker | B=03/15/2026 | C=D0C | D=CODE | E=215 | F=28.09 | G=37.75 | H=58426.78 | I=78520.69
+r494: A=Nurse Practitioner | B=12/17/2006 | C=D0 | D=Non-represented Middle Management/Admin Staff | E=274 | F=25.35 | G=34.9 | H=52718 | I=72592.69
+r518: A=Permit Technician 2 | B=08/02/2026 | C=D1 | D=AFSCME | E=123 | F=29.01 | G=34 | H=60336.74 | I=70716.95
+r580: A=Senior Environ/Safety Spec | B=12/22/2003 | C=D0 | D=Non-represented Middle Management/Admin Staff | E=130 | F=23.46 | G=31.67 | H=48795.59 | I=65874.03
+r582: A=Senior Contract Compliance Spc | B=11/20/2004 | C=D0C | D=CODE | E=800 | F=23.46 | G=31.67 | H=48795.59 | I=65874.03
+r594: A=Water Customer Service Rep 1 | B=08/02/2026 | C=D1 | D=AFSCME | E=767 | F=29.01 | G=30.83 | H=60336.74 | I=64125.76
+r609: A=Podiatrist-Part Time | B=03/22/2009 | C=D4 | D=Part-time | E=246 | F=24.48 | G=30.6 | H=50918.4 | I=63648
+r614: A=Supvr of Water Customer Serv | B=11/20/2004 | C=D0C | D=CODE | E=750 | F=22.23 | G=30.01 | H=46241.39 | I=62425.88
+r615: A=Utilities Constructn Insp Spvr | B=12/22/2003 | C=D0 | D=Non-represented Middle Management/Admin Staff | E=195 | F=22.23 | G=30.01 | H=46241.39 | I=62425.88
+r643: A=Electrical Maintenance Helper | B=08/02/2026 | C=D1 | D=AFSCME | E=612 | F=28.01 | G=29.01 | H=58267.37 | I=60336.74
+r696: A=Reproduction Machine Oper 2 | B=08/02/2026 | C=D1 | D=AFSCME | E=877 | F=25.59 | G=26.71 | H=53229.24 | I=55552.62
+r713: A=Casework Associate | B=08/02/2026 | C=D1 | D=AFSCME | E=267 | F=24.96 | G=26.46 | H=51926 | I=55036.3
+r737: A=Water Works Maint Field Supvr | B=12/22/2003 | C=D0 | D=Non-represented Middle Management/Admin Staff | E=759 | F=18.54 | G=25.03 | H=38562.78 | I=52059.75
+r752: A=Dentist-Part Time | B=03/22/2009 | C=D4 | D=Part-time | E=240 | F=13.77 | G=23.97 | H=28641.6 | I=49857.6
+r771: A=Support Specialist | B=12/23/2001 | C=LAW | D=Law | E=193 | F=13.04 | G=22.67 | H=27121.68 | I=47162.56
+r777: A=Police Criminalist | B=12/22/2003 | C=D0 | D=Non-represented Middle Management/Admin Staff | E=375 | F=16.69 | G=22.53 | H=34713.65 | I=46863.42
+r780: A=Co-Op/Student Intern 3 | B=01/04/2013 | C=D4 | D=Part-time | E=313 | F=15.75 | G=22.17 | H=32760 | I=46113.6
+r782: A=Fire Apparatus Operator Param | B=01/01/1951 | C=F40 | D=40 Hour Fire Staff | E=366 | F=21.61 | G=22.06 | H=44948.8 | I=45882.72
+r783: A=Home Health Aide | B=08/02/2026 | C=D1 | D=AFSCME | E=214 | F=22 | G=22 | H=45760.86 | I=45760.86
+... last rows:
+r850: A=Recreation Leader | B=06/27/1999 | C=D4 | D=Part-time | E=581 | F=5.15 | G=7 | H=10712 | I=14560
+r851: A=Municipal Facilities Worker 2 | B=01/01/1951 | C=D4 | D=Part-time | E=934 | F=5.15 | G=6 | H=10712 | I=12480
+r852: A=Municipal Facilities Worker 1 | B=01/01/1951 | C=D4 | D=Part-time | E=933 | F=5.15 | G=5.15 | H=10712 | I=10712
+r853: A=Member Cit Police Review Com | B=06/13/1999 | C=D6 | D=Appointments | E=6 | F=0.05 | G=4.81 | H=100 | I=10000
+r854: A=Member Ctzn Cmplt Athrty Bd | B=07/10/2002 | C=D6 | D=Appointments | E=11 | F=0.05 | G=4.81 | H=100 | I=10000
+r855: A=Civil Service Commissioner | B=12/10/2023 | C=D6 | D=Appointments | E=21 | F=4.4 | G=4.4 | H=9148.15 | I=9148.15
+r856: A=Bd of Engineering Appeals Memb | B=01/01/1951 | C=D6 | D=Appointments | E=2 | F=4.38 | G=4.38 | H=9100 | I=9100
+r857: A=Bd of Examiners of PlumbersMem | B=01/01/1951 | C=D6 | D=Appointments | E=3 | F=4.38 | G=4.38 | H=9100 | I=9100
+... column profiles (data rows below Excel row 1):
+  A [DESCRIPTION]: {"non_empty": 856, "distinct": 722, "top_values": {"City Planner": 3, "Senior Architect": 3, "Senior Contract Compliance Spc": 3, "Senior Engineer": 3, "Accountant": 2, "Administrative Hearing Officer": 2}}
+  B [EFFECTIVE_DATE]: {"non_empty": 856, "distinct": 58, "top_values": {"06/21/2026": 212, "08/02/2026": 210, "03/15/2026": 115, "12/22/2003": 74, "01/01/1951": 33, "12/10/2000": 28}}
+  C [SALARY PLAN]: {"non_empty": 856, "distinct": 15, "value_counts": {"D1": 243, "D0": 164, "D0C": 135, "D8": 103, "D5": 80, "D4": 41, "LAW": 28, "F40": 15, "F48": 15, "D3": 8, "D6": 8, "POL": 8, "D9": 6, "D1T": 1, "D4M": 1}}
+  D [SALARY PLAN DESC]: {"non_empty": 856, "distinct": 15, "value_counts": {"AFSCME": 243, "Non-represented Middle Management/Admin Staff": 164, "CODE": 135, "Senior Management": 103, "Executives": 80, "Part-time": 41, "Law": 28, "40 Hour Fire Staff": 15, "48 Hour Fire Staff": 15, "Appointments": 8, "Building Trades": 8, "Police": 8, "Council and Related Staff": 6, "AFSCME Municipal Workers": 1, "Teamsters": 1}}
+  E [GRADE]: {"non_empty": 856, "numeric": 856, "min": "1", "max": "999", "sum": "362571", "distinct": 625, "top_values": {"120": 4, "154": 4, "39": 4, "437": 4, "465": 4, "578": 4}}
+  F [MIN_HOUR]: {"non_empty": 856, "numeric": 856, "min": "0.05", "max": "143.55", "sum": "29148.92", "distinct": 385, "top_values": {"41.73": 27, "35.19": 25, "41.74": 22, "29.01": 19, "19.78": 16, "35.85": 16}}
+  G [MAX_HOUR]: {"non_empty": 856, "numeric": 856, "min": "4.38", "max": "182.46", "sum": "37663.87", "distinct": 389, "top_values": {"47.29": 27, "60.69": 26, "56.09": 23, "95.11": 18, "54.5": 17, "26.7": 15}}
+  H [MIN_ANNUAL]: {"non_empty": 856, "numeric": 856, "min": "100", "max": "298577.68", "sum": "60761078.58", "distinct": 425, "top_values": {"73185.21": 25, "86804.55": 25, "86818.66": 22, "60336.74": 17, "131168.56": 15, "41133.04": 15}}
+  I [MAX_ANNUAL]: {"non_empty": 856, "numeric": 856, "min": "9100", "max": "379523.63", "sum": "78477879.47", "distinct": 425, "top_values": {"126228.29": 25, "98354.81": 24, "116677.03": 23, "197822.34": 17, "113354.09": 16, "55529.6": 15}}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_pa_gov_2025_county_data_pursuant_to_the_judicia",
+ "answers": [
+  {
+   "id": "nr_pa_gov_2025_county_data_pursuant_to_the_judicia#1",
+   "answer": "26094",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_2025_county_data_pursuant_to_the_judicia.xlsx', sheet_name='Registered and Eligible Voters', header=1)\nresult = int(df[df['Active'] > 100000]['Inactive'].sum())"
+  },
+  {
+   "id": "nr_pa_gov_2025_county_data_pursuant_to_the_judicia#2",
+   "answer": "1589.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_2025_county_data_pursuant_to_the_judicia.xlsx', sheet_name='Voters Removed_Death', header=1)\nresult = float(df['Total'].mean())"
+  },
+  {
+   "id": "nr_pa_gov_2025_county_data_pursuant_to_the_judicia#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_2025_county_data_pursuant_to_the_judicia.xlsx', sheet_name='Returned_Undeliverable', header=None)\navn_df = df.iloc[10:15, [0, 1, 2, 3]].copy()\navn_df.columns = ['County', 'Title', 'Description', 'Total']\navn_df['Total'] = pd.to_numeric(avn_df['Total'])\nresult = int((avn_df['Total'] > 100).sum())"
+  },
+  {
+   "id": "nr_pa_gov_2025_county_data_pursuant_to_the_judicia#4",
+   "answer": "8904",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_2025_county_data_pursuant_to_the_judicia.xlsx', sheet_name='Confirmation Notices', header=None)\nncoa_df = df.iloc[3:8, [0, 1, 2, 3]].copy()\nncoa_df.columns = ['County', 'Title', 'Description', 'Total']\nresult = int(pd.to_numeric(ncoa_df['Total']).sum())"
+  },
+  {
+   "id": "nr_pa_gov_2025_county_data_pursuant_to_the_judicia#5",
+   "answer": "[\"CUMBERLAND\", \"LUZERNE\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_2025_county_data_pursuant_to_the_judicia.xlsx', sheet_name='Voters Removed', header=1)\nresult = df.sort_values(by='Total Voters Removed', ascending=False)['County'].head(2).tolist()"
+  },
+  {
+   "id": "nr_pa_gov_2025_county_data_pursuant_to_the_judicia#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_2025_county_data_pursuant_to_the_judicia.xlsx', sheet_name='Voters Removed_NoResponse', header=None)\nheader_idx = df[df.apply(lambda row: row.astype(str).str.contains('County Name', case=False).any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\n\ntotal_col = [c for c in data.columns if c.lower() == 'total'][0]\ntotals = pd.to_numeric(data[total_col], errors='coerce').fillna(0)\n\nresult = 'yes' if (totals > 0).any() else 'no'"
+  }
+ ]
+}

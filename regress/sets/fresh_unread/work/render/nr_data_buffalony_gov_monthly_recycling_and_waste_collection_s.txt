@@ -1,0 +1,83 @@
+FILE nr_data_buffalony_gov_monthly_recycling_and_waste_collection_s.csv (CSV). pandas.read_csv gives 1996 data rows x 4 columns.
+Columns and pandas dtypes: DATE (str); MONTH (str); TYPE (str); TOTAL (IN TONS) (int64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=DATE | B=MONTH | C=TYPE | D=TOTAL (IN TONS)
+r2: A=October 2026 | B=October | C=Curbside Recycling | D=1319
+r3: A=October 2026 | B=October | C=Recycled Tires | D=17
+r4: A=October 2026 | B=October | C=Scrap Metal | D=332
+r5: A=October 2026 | B=October | C=Haz Waste | D=0
+r6: A=October 2026 | B=October | C=Bottle Bill | D=317
+r7: A=October 2026 | B=October | C=Misc. Recycling | D=10
+r8: A=October 2026 | B=October | C=E Waste | D=20
+r9: A=October 2026 | B=October | C=Curb Garbage | D=7439
+r10: A=October 2026 | B=October | C=Misc.Garbage | D=1294
+r11: A=October 2026 | B=October | C=Yard Waste | D=117
+r12: A=September 2026 | B=September | C=Curbside Recycling | D=1365
+r13: A=September 2026 | B=September | C=Recycled Tires | D=28
+r14: A=September 2026 | B=September | C=Scrap Metal | D=332
+r15: A=September 2026 | B=September | C=Haz Waste | D=0
+r16: A=September 2026 | B=September | C=Bottle Bill | D=317
+r17: A=September 2026 | B=September | C=Misc. Recycling | D=10
+r18: A=September 2026 | B=September | C=E Waste | D=14
+r19: A=September 2026 | B=September | C=Curb Garbage | D=7945
+r20: A=September 2026 | B=September | C=Misc.Garbage | D=1550
+r21: A=September 2026 | B=September | C=Yard Waste | D=414
+r22: A=August 2026 | B=August | C=Curbside Recycling | D=1319
+r23: A=August 2026 | B=August | C=Recycled Tires | D=18
+r24: A=August 2026 | B=August | C=Scrap Metal | D=332
+r25: A=August 2026 | B=August | C=Haz Waste | D=0
+r26: A=August 2026 | B=August | C=Bottle Bill | D=317
+r27: A=August 2026 | B=August | C=Misc. Recycling | D=10
+r28: A=August 2026 | B=August | C=E Waste | D=15
+r29: A=August 2026 | B=August | C=Curb Garbage | D=7693
+r30: A=August 2026 | B=August | C=Misc.Garbage | D=1369
+r31: A=August 2026 | B=August | C=Yard Waste | D=0
+r32: A=July 2026 | B=July | C=Curbside Recycling | D=1461
+r33: A=July 2026 | B=July | C=Recycled Tires | D=38
+r34: A=July 2026 | B=July | C=Scrap Metal | D=332
+r35: A=July 2026 | B=July | C=Haz Waste | D=0
+... sampled rows:
+r323: A=February 2024 | B=February | C=Misc.Garbage | D=1051
+r392: A=July 2023 | B=July | C=Curb Recycling | D=1343
+r404: A=June 2023 | B=June | C=Curb Garbage | D=9235
+r504: A=August 2022 | B=August | C=Curb Garbage | D=8675
+r648: A=June 2021 | B=June | C=Recycled Tires | D=13
+r689: A=February 2021 | B=February | C=Scrap Metal | D=332
+r706: A=December 2020 | B=December | C=Yard Waste | D=519
+r707: A=December 2020 | B=December | C=Recycled Tires | D=22
+r756: A=July 2020 | B=July | C=Haz Waste | D=0
+r800: A=March 2020 | B=March | C=Misc. Recycling | D=10
+r860: A=September 2019 | B=September | C=Misc. Recycling | D=10
+r953: A=November 2018 | B=November | C=Misc. Garbage | D=468
+r1001: A=July 2018 | B=July | C=Misc. Recycling | D=10
+r1124: A=June 2017 | B=June | C=Curb Garbage | D=8582
+r1128: A=June 2017 | B=June | C=Recycled Tires | D=13
+r1152: A=March 2017 | B=March | C=Curb Recycling | D=1363
+r1182: A=December 2016 | B=December | C=Curb Recycling | D=1420
+r1195: A=November 2016 | B=November | C=E Waste | D=20
+r1251: A=June 2016 | B=June | C=Curb Recycling | D=1342
+r1356: A=July 2015 | B=July | C=Haz Waste | D=12
+r1390: A=April 2015 | B=April | C=Misc. Recycling | D=4
+r1469: A=September 2014 | B=September | C=Misc. Recycling | D=2
+r1506: A=May 2014 | B=May | C=Curb Recycling | D=1311
+r1519: A=April 2014 | B=April | C=Misc. Garbage | D=171
+r1525: A=April 2014 | B=April | C=Curb Recycling | D=1253
+r1530: A=March 2014 | B=March | C=Sidewalk Debris | D=417
+r1686: A=February 2013 | B=February | C=Bottle Bill | D=317
+r1754: A=September 2012 | B=September | C=Asphalt Debris | D=9000
+r1975: A=February 2011 | B=February | C=Misc. Garbage | D=459
+r1983: A=February 2011 | B=February | C=Scrap Metal | D=0
+... last rows:
+r1990: A=January 2011 | B=January | C=Haz Waste | D=0
+r1991: A=January 2011 | B=January | C=Curb Recycling | D=699
+r1992: A=January 2011 | B=January | C=Scrap Metal | D=0
+r1993: A=January 2011 | B=January | C=Bottle Bill | D=307
+r1994: A=January 2011 | B=January | C=Misc. Recycling | D=0
+r1995: A=January 2011 | B=January | C=Sidewalk Debris | D=0
+r1996: A=January 2011 | B=January | C=Asphalt Debris | D=0
+r1997: A=January 2011 | B=January | C=Recycled Tires | D=14
+... column profiles (data rows below Excel row 1):
+  A [DATE]: {"non_empty": 1996, "distinct": 190, "top_values": {"April 2011": 12, "April 2012": 12, "April 2013": 12, "April 2014": 12, "August 2011": 12, "August 2012": 12}}
+  B [MONTH]: {"non_empty": 1996, "distinct": 12, "value_counts": {"May": 178, "April": 168, "August": 168, "February": 168, "January": 168, "July": 168, "March": 168, "October": 168, "September": 168, "December": 158, "June": 158, "November": 158}}
+  C [TYPE]: {"non_empty": 1996, "distinct": 14, "value_counts": {"Bottle Bill": 190, "Curb Garbage": 190, "E Waste": 190, "Haz Waste": 190, "Misc. Recycling": 190, "Recycled Tires": 190, "Scrap Metal": 190, "Yard Waste": 190, "Curb Recycling": 156, "Misc. Garbage": 156, "Asphalt Debris": 48, "Sidewalk Debris": 48, "Curbside Recycling": 34, "Misc.Garbage": 34}}
+  D [TOTAL (IN TONS)]: {"non_empty": 1996, "numeric": 1996, "min": "0", "max": "12594", "sum": "2540728", "distinct": 693, "top_values": {"0": 336, "317": 178, "10": 138, "332": 108, "336": 25, "417": 24}}

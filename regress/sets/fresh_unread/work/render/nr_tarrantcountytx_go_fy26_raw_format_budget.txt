@@ -1,0 +1,93 @@
+FILE nr_tarrantcountytx_go_fy26_raw_format_budget.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 6126 rows x 13 columns (Excel rows 1..6126, columns A..M)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Version D – Budget Request (Approved) | K=Status of Data | L=9/30/2025 08:05:31
+r2: A=Budget Year | B=2026 | K=Last Refreshed | L=1/13/2026 14:13:56
+r3: A=Version
+r4: A=Fund | B=LIKE TC01/*
+r5: A=Budgeting Funds Ctr.
+r6: A=Commitment Item
+r7: A=Program
+r8: A=Status
+r9: (blank)
+r10: A=Fund | C=Budgeting Funds Ctr. | E=Pers.Resp.Name | F=Commitment Item | H=2024  Actuals | I=2025  YTD | J=2025 Appropriations | K=2026 Tot Request | L=2026  Approved | M=2026 Budget vs. 2025 Budget
+r11: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Salaries | G=511011 | H=785250.03 | I=847081.63 | J=861169 | K=854237 | L=879766 | M=18597
+r12: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Temp/Part Time Sal | G=511021 | H=2784 | I=3072
+r13: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=FICA | G=513011 | H=54003.53 | I=59151.33 | J=64018 | K=64158 | L=65316 | M=1298
+r14: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Retirement | G=513021 | H=159259.37 | I=119610.99 | J=107784 | K=106446 | L=109514 | M=1730
+r15: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Employee Group Ins | G=513031 | H=58425 | I=66500 | J=68400 | K=68400 | L=68400
+r16: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Mileage Allowance | G=514011 | H=168.1 | I=470.93 | J=2100 | K=2100 | L=2100
+r17: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Car Allowance | G=514021 | H=27573 | I=26746 | J=27168 | K=28392 | L=28392 | M=1224
+r18: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Mobile Phone Allow | G=514041 | H=2785 | I=3160 | J=2940 | K=2940 | L=2940
+r19: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Supplies | G=521011 | H=822.05 | I=948.7 | J=2000 | K=3000 | L=3000 | M=1000
+r20: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Subscriptions | G=522069 | H=2463.76 | I=3267.2 | J=3268 | K=3000 | L=3000 | M=-268
+r21: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Dues | G=524001 | H=150 | I=200 | J=400 | K=400 | L=400
+r22: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Equipment Maint | G=526021 | H=800 | I=959.5 | J=1232 | K=900 | L=900 | M=-332
+r23: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Bonds | G=529151 | I=71 | J=100 | K=100 | L=100
+r24: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Professional Service | G=569011 | H=5000 | J=17500 | K=17500 | L=17500
+r25: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Meeting Expenses | G=576285 | H=130.33 | I=128.65 | J=1000 | K=750 | L=750 | M=-250
+r26: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Liaison Expense | G=576345 | J=150 | K=150 | L=150
+r27: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Education | G=588261 | H=698 | I=532.85 | J=5000 | K=5000 | L=5000
+r28: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Travel | G=588291 | H=1428.86 | I=2847.88 | J=5000 | K=5000 | L=5000
+r29: A=General Fund | B=10000 | C=County Judge | D=1110100000 | E=Hon. Timothy O'Hare | F=Result | H=1101741.03 | I=1134748.66 | J=1169229 | K=1162473 | L=1192228 | M=22999
+r30: A=General Fund | B=10000 | C=County Administrator | D=1120100000 | E=Chandler M. Merritt | F=Salaries | G=511011 | H=2240180.22 | I=1541919.83 | J=1850432 | K=1561424 | L=1577436 | M=-272996
+r31: A=General Fund | B=10000 | C=County Administrator | D=1120100000 | E=Chandler M. Merritt | F=Temp/Part Time Sal | G=511021 | H=1845
+r32: A=General Fund | B=10000 | C=County Administrator | D=1120100000 | E=Chandler M. Merritt | F=Compensation Alloc | G=512052 | L=23039 | M=23039
+r33: A=General Fund | B=10000 | C=County Administrator | D=1120100000 | E=Chandler M. Merritt | F=FICA | G=513011 | H=154010.86 | I=102185.17 | J=129803 | K=108374 | L=109198 | M=-20605
+r34: A=General Fund | B=10000 | C=County Administrator | D=1120100000 | E=Chandler M. Merritt | F=Retirement | G=513021 | H=439886.51 | I=210142.57 | J=223670 | K=189301 | L=191226 | M=-32444
+r35: A=General Fund | B=10000 | C=County Administrator | D=1120100000 | E=Chandler M. Merritt | F=Employee Group Ins | G=513031 | H=179550 | I=102600 | J=136800 | K=114000 | L=114000 | M=-22800
+... sampled rows:
+r1186: A=General Fund | B=10000 | C=Administration Bldg | D=3110200000 | E=Vacant | F=Capital Outlay | G=540000 | K=5547500
+r1462: A=General Fund | B=10000 | C=Cold Springs Bldg | D=3110303000 | E=Vacant | F=Landscaping Expense | G=532051 | H=460.5 | J=2500 | K=2500 | L=2500
+r1466: A=General Fund | B=10000 | C=Cold Springs Bldg | D=3110303000 | E=Vacant | F=Result | H=388135.79 | I=326865.97 | J=442218 | K=460673 | L=412308 | M=-29910
+r1510: A=General Fund | B=10000 | C=Corrections Ctr Bldg | D=3110307000 | E=Vacant | F=Equipment Rentals | G=578051 | H=2793.59
+r1861: A=General Fund | B=10000 | C=17th District Court | D=4111100000 | E=Hon.Melody Wilkinson | F=Visit Court Reporter | G=575614 | H=520.23 | I=7501.62 | J=7600 | K=13000 | L=13000 | M=5400
+r1909: A=General Fund | B=10000 | C=141st District Court | D=4113100000 | E=Hon. John P Chupp | F=FICA | G=513011 | H=16597.51 | I=17743.04 | J=18017 | K=18019 | L=18237 | M=220
+r2486: A=General Fund | B=10000 | C=324th District Court | D=4133100000 | E=Hon. Beth Poulos | F=Reporter's Records | G=585031 | H=2690 | I=5173 | J=3000 | K=3000 | L=3000
+r2650: A=General Fund | B=10000 | C=County Ct at Law #2 | D=4210200000 | E=Hon. Jennifer Rymell | F=Result | H=685339.86 | I=664886.64 | J=683834 | K=653053 | L=673246 | M=-10588
+r2716: A=General Fund | B=10000 | C=County Crim Ct #3 | D=4220300000 | E=Hon. Robert McCoy | F=Employee Group Ins | G=513031 | H=33250 | I=34200 | J=34200 | K=34200 | L=34200
+r2722: A=General Fund | B=10000 | C=County Crim Ct #3 | D=4220300000 | E=Hon. Robert McCoy | F=Cnsl Fees-Crim Appls | G=584051 | I=1800 | J=3000 | K=3000 | L=3000
+r2918: A=General Fund | B=10000 | C=JP Precinct #1 | D=4410100000 | E=Hon Ralph Swearingin | F=Counsel Fees-Courts | G=584011 | H=1850 | I=425 | J=350 | K=350 | L=350
+r3092: A=General Fund | B=10000 | C=Crim DA Civil | D=4510200000 | E=Hon. Phil Sorrells | F=Temp/Part Time Sal | G=511021 | I=13920
+r3318: A=General Fund | B=10000 | C=DRO Administration | D=4830100000 | E=Clint Dupew | F=Result | H=397347.38 | I=890547.03 | J=413331 | K=678225 | L=691242 | M=277911
+r3333: A=General Fund | B=10000 | C=DRO Family Ct Svcs | D=4830300000 | E=Clint Dupew | F=FICA | G=513011 | H=140411.06 | I=133292.71 | J=154384 | K=152491 | L=154498 | M=114
+r3704: A=Records Pres & Resor | B=21300 | C=Cty Clk Preservation | D=4820111000 | E=Hon. M. L. Nicholson | F=Retirement | G=513021 | H=22877.21 | I=21246.66 | J=92627 | K=48076 | L=47475 | M=-45152
+r3896: A=Law Library | B=24100 | C=Law Library | D=4860100000 | E=Cara Sitton | F=On-line Service | G=524153 | H=161624.21 | I=230817.91 | J=250000 | K=250000 | L=300000 | M=50000
+r4390: A=Non-Debt Capital | B=45100 | C=GF Non-Departmental | D=1140100000 | E=Helen Giese | F=Undesignated | G=595055 | J=7015026 | K=6084768 | L=8800406 | M=1785380
+r4404: A=Non-Debt Capital | B=45100 | C=Tax Administration | D=1310100000 | E=Hon. Ricky D. Barnes | F=Cap Out-LVComp(Mod) | G=542810 | H=3475
+r4503: A=Non-Debt Capital | B=45100 | C=Sheriff Confinemnt | D=2120910000 | E=Hon. Bill Waybourn | F=CapOut-FurOffEq(Mod) | G=542300 | H=830829.86 | I=14268.86
+r4620: A=Non-Debt Capital | B=45100 | C=Green Bay Bldg | D=3110302000 | E=Vacant | F=Cap Out-Hvy Eq (Mod) | G=542320 | I=372818.68
+r4675: A=Non-Debt Capital | B=45100 | C=Vandergriff Civil Ct | D=3110407000 | E=Vacant | F=Capital Outlay | G=540000 | J=263883 | L=218880 | M=-45003
+r4897: A=Capital Replacement | B=45400 | C=IT Network Ops/Comm | D=1810201000 | E=Andre' V Mendes | F=Capital Outlay | G=540000 | J=4813238 | M=-4813238
+r5316: A=GRANT | B=GRANT | C=Sheriff Investig | D=2110410000 | E=Hon. Bill Waybourn | F=Employee Group Ins | G=513031 | K=22800 | L=22800 | M=22800
+r5452: A=CNET Forfeiture | B=S9300 | C=SO-CNET | D=2110730000 | E=Hon. Bill Waybourn | F=Range Supplies | G=522035 | J=500 | K=500 | L=500
+r5770: A=PH-1115 Waiver OPSub | B=T0452 | C=Public Health | D=5100011000 | E=William B. Byrd | F=Oper Tnsfer-Othr Fd | G=591002 | I=15455.07
+r5916: A=TC Emer Svc Dist#1 | B=T3100 | C=Fire Marshal | D=2410100000 | E=Kenneth L. Wilson | F=Result | H=88738.68 | I=88405.77 | J=91577 | K=178165 | M=-91577
+r5968: A=PMC Insured - 340B | B=T4100 | C=Public Health | D=5100011000 | E=William B. Byrd | F=Retirement | G=513021 | H=229210.36 | I=147078.14 | K=190828 | L=176607 | M=176607
+r5994: A=PMC Insured - 340B | B=T4100 | C=Public Health | D=5100011000 | E=William B. Byrd | F=Contract Labor | G=575611 | H=15138.54 | I=1508.82
+r6005: A=Misc Donate-JuvProvb | B=T5200 | C=Result | H=2663.08 | J=18847 | K=18847 | L=18307 | M=-540
+r6015: A=Human Serv-Reliant | B=T5640 | C=Human Services | D=5210100000 | E=Vacant | F=Result | H=23841 | I=20326 | J=20326 | K=5045 | L=5045 | M=-15281
+... last rows:
+r6119: A=Opioid Settlement | B=T8500 | C=Public Assistance | D=5410100000 | E=Helen Giese | F=Result | I=670840 | J=670840 | K=670840 | M=-670840
+r6120: A=Opioid Settlement | B=T8500 | C=Community Outreach | D=5920100000 | E=Helen Giese | F=Donations | G=566030 | L=670840 | M=670840
+r6121: A=Opioid Settlement | B=T8500 | C=Community Outreach | D=5920100000 | E=Helen Giese | F=Result | L=670840 | M=670840
+r6122: A=Opioid Settlement | B=T8500 | C=Result | H=1007889.63 | I=963115.02 | J=4280649 | K=4280649 | L=7967798 | M=3687149
+r6123: A=PUBL Improvement Dst | B=T8600 | C=PID-Bonds Ranch | D=5940100000 | E=Chandler Merritt | F=Professional Service | G=569011 | H=9665.42 | I=10495.04 | J=31937 | K=31937 | L=34758 | M=2821
+r6124: A=PUBL Improvement Dst | B=T8600 | C=PID-Bonds Ranch | D=5940100000 | E=Chandler Merritt | F=Result | H=9665.42 | I=10495.04 | J=31937 | K=31937 | L=34758 | M=2821
+r6125: A=PUBL Improvement Dst | B=T8600 | C=Result | H=9665.42 | I=10495.04 | J=31937 | K=31937 | L=34758 | M=2821
+r6126: A=Overall Result | H=1137667559 | I=1052290920 | J=1641538575 | K=1636866981 | L=1634875566 | M=-6663009
+... column profiles (data rows below Excel row 10):
+  A [Fund]: {"non_empty": 6116, "distinct": 95, "top_values": {"General Fund": 3618, "Non-Debt Capital": 509, "Road & Bridge": 377, "Public Health": 114, "GRANT": 106, "American Rescue Plan": 85}}
+  B []: {"non_empty": 6115, "distinct": 94, "top_values": {"10000": 3618, "45100": 509, "26100": 377, "T0400": 114, "GRANT": 106, "45400": 85}}
+  C [Budgeting Funds Ctr.]: {"non_empty": 6115, "distinct": 225, "top_values": {"Public Health": 263, "GF Non-Departmental": 103, "Crim DA Admin": 101, "Result": 94, "Sheriff Confinemnt": 93, "Elections": 85}}
+  D []: {"non_empty": 6021, "distinct": 224, "top_values": {"5100011000": 263, "1140100000": 103, "4510100000": 101, "2120910000": 93, "1420000000": 85, "2610110000": 75}}
+  E [Pers.Resp.Name]: {"non_empty": 6021, "distinct": 99, "top_values": {"Vacant": 1181, "Hon. Bill Waybourn": 507, "Helen Giese": 358, "William B. Byrd": 263, "Hon. Phil Sorrells": 245, "Hon. M. L. Nicholson": 208}}
+  F [Commitment Item]: {"non_empty": 6021, "distinct": 322, "top_values": {"Result": 526, "Capital Outlay": 235, "Retirement": 221, "FICA": 220, "Salaries": 216, "Employee Group Ins": 215}}
+  G []: {"non_empty": 5495, "distinct": 322, "top_values": {"540000": 235, "513021": 221, "513011": 220, "511011": 216, "513031": 215, "588261": 178}}
+  H [2024  Actuals]: {"non_empty": 4483, "numeric": 4483, "min": "-4010.8", "max": "1137667559", "sum": "4550670237", "distinct": 3962, "top_values": {"34200": 20, "480": 20, "71": 16, "40": 13, "22800": 11, "239.4": 10}}
+  I [2025  YTD]: {"non_empty": 4439, "numeric": 4439, "min": "-222057", "max": "1052290920", "sum": "4209163680", "distinct": 3966, "top_values": {"34200": 22, "480": 15, "71": 14, "120": 12, "40": 11, "217.3": 8}}
+  J [2025 Appropriations]: {"non_empty": 4140, "numeric": 4140, "min": "-147600", "max": "1641538575", "sum": "6566154300", "distinct": 2121, "top_values": {"1000": 84, "500": 83, "5000": 82, "10000": 67, "3000": 61, "2000": 57}}
+  K [2026 Tot Request]: {"non_empty": 4099, "numeric": 4099, "min": "10", "max": "1636866981", "sum": "6547467924", "distinct": 1931, "top_values": {"5000": 105, "1000": 98, "500": 87, "3000": 85, "10000": 70, "2000": 67}}
+  L [2026  Approved]: {"non_empty": 4153, "numeric": 4153, "min": "10", "max": "1634875566", "sum": "6539502264", "distinct": 1925, "top_values": {"5000": 105, "1000": 102, "3000": 87, "500": 86, "2000": 72, "10000": 65}}
+  M [2026 Budget vs. 2025 Budget]: {"non_empty": 2773, "numeric": 2773, "min": "-60493457", "max": "159683267", "sum": "-26652036", "distinct": 1914, "top_values": {"1000": 25, "-1000": 24, "-500": 24, "-5000": 21, "500": 21, "11400": 18}}

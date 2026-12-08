@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_virginia_gov_license_sales_data",
+ "file": "nr_data_virginia_gov_license_sales_data.xlsx",
+ "questions": [
+  {
+   "question": "2024 total license sales across categories with 500 or more licenses",
+   "sheet": "License Sales Data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9237",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\nsub = df[(df['Year Licensed'] == 2024) & (df['Total Licenses'] >= 500)]\nresult = int(sub['Total Licenses'].sum())",
+   "qid": "nr_data_virginia_gov_license_sales_data#1",
+   "pass1": true,
+   "result": 9237,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of license types with only 1 license sold in 2024",
+   "sheet": "License Sales Data",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\nsub = df[(df['Year Licensed'] == 2024) & (df['Total Licenses'] == 1)]\nresult = int(len(sub))",
+   "qid": "nr_data_virginia_gov_license_sales_data#2",
+   "pass1": true,
+   "result": 10,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among license types in 2024 that had more than 1,000 sales, what was the average number of licenses issued, rounded to two decimal places?",
+   "sheet": "License Sales Data",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1560.33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\nsub = df[(df['Year Licensed'] == 2024) & (df['Total Licenses'] > 1000)]\nresult = round(float(sub['Total Licenses'].mean()), 2)",
+   "qid": "nr_data_virginia_gov_license_sales_data#3",
+   "pass1": true,
+   "result": 1560.33,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In 2018, what was the total number of licenses issued across all categories that had at least 1,000 sales?",
+   "sheet": "License Sales Data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "18703",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\nsub = df[(df['Year Licensed'] == 2018) & (df['Total Licenses'] >= 1000)]\nresult = int(sub['Total Licenses'].sum())",
+   "qid": "nr_data_virginia_gov_license_sales_data#4",
+   "pass1": true,
+   "result": 18703,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 license titles by total sales in 2024",
+   "sheet": "License Sales Data",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"COMMERCIAL REGISTRATION\", \"GILL NETS-600 OR LESS\", \"GILL NETS-1200 OR LESS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\ndf_2024 = df[df['Year Licensed'] == 2024]\nresult = df_2024.sort_values(by='Total Licenses', ascending=False).head(3)['Title of License'].tolist()",
+   "qid": "nr_data_virginia_gov_license_sales_data#5",
+   "pass1": true,
+   "result": [
+    "COMMERCIAL REGISTRATION",
+    "GILL NETS-600 OR LESS",
+    "GILL NETS-1200 OR LESS"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which year did the Commercial Registration license category record its highest number of sales?",
+   "sheet": "License Sales Data",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2018",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\ndf_comm = df[df['Title of License'] == 'COMMERCIAL REGISTRATION']\nresult = str(int(df_comm.loc[df_comm['Total Licenses'].idxmax()]['Year Licensed']))",
+   "qid": "nr_data_virginia_gov_license_sales_data#6",
+   "pass1": true,
+   "result": "2018",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

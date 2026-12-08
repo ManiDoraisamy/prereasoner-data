@@ -1,0 +1,18 @@
+{
+ "file": "nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx",
+ "sheets": [
+  {
+   "name": "2019 Table 20",
+   "rows": 1784,
+   "cols": 21,
+   "shown_whole": false
+  },
+  {
+   "name": "Footnotes",
+   "rows": 5,
+   "cols": 1,
+   "shown_whole": true
+  }
+ ],
+ "chars": 16402
+}

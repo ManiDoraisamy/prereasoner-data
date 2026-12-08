@@ -1,0 +1,484 @@
+FILE nr_data_virginia_gov_2019_commercially_reasonable_payments_da.xlsx (Excel workbook) with 4 sheet(s): ["Methodology and Notes", "Data by Code", "Anesthesia Conversion Factors", "Zip Code Assignment"]
+
+### Sheet "Methodology and Notes": 0 rows x 0 columns (Excel rows 1..0, columns A..A)
+(whole sheet shown; Excel row numbers)
+
+
+### Sheet "Data by Code": 29836 rows x 17 columns (Excel rows 1..29836, columns A..Q)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Type of Claim | B=Service Category | C=Type of Code | D=Service Code | E=Service Description | F=Modifier Grouping\n (Not Applicable for Facility, Inpatient, or Anesthesia) | G=Type of Facility \n(applicable for Facility Outpatient only) | H=Geographic Area Type | I=Geographic Area | J=Median Allowed Amount | K=Median Billed Amount | L=Median Allowed Amount (CPI Adjustment for 2024) | M=Median Billed Amount (CPI Adjustment for 2024) | N=Median Allowed Amount (CPI Adjustment for 2025) | O=Median Billed Amount (CPI Adjustment for 2025) | P=Median Allowed to Billed Ratio | Q=Number of Claims
+r2: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00100 | E=Anesth, procedures on spit glands | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Eastern | J=617.04 | K=1730 | L=709.4348151 | M=1989.048084 | N=728.1072 | O=2041.4 | P=0.3566705202 | Q=34
+r3: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00100 | E=Anesth, procedures on spit glands | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northern | J=551.25 | K=2054.7 | L=633.7935009 | M=2362.368265 | N=650.475 | O=2424.546 | P=0.2682873412 | Q=38
+r4: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00103 | E=Anesth, plastic surgery on eyelid | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Central | J=354.065 | K=658.5 | L=407.0822601 | M=757.1029848 | N=417.7967 | O=777.03 | P=0.5376841306 | Q=54
+r5: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00103 | E=Anesth, plastic surgery on eyelid | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Eastern | J=512.16 | K=1022.5 | L=588.8502121 | M=1175.6079 | N=604.3488 | O=1206.55 | P=0.5008899756 | Q=94
+r6: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00103 | E=Anesth, plastic surgery on eyelid | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northern | J=367.5 | K=1575 | L=422.5290006 | M=1810.838574 | N=433.65 | O=1858.5 | P=0.2333333333 | Q=141
+r7: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00104 | E=Anesth, electroshock | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Central | J=441 | K=762 | L=507.0348007 | M=876.1009482 | N=520.38 | O=899.16 | P=0.5787401575 | Q=352
+r8: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00104 | E=Anesth, electroshock | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Eastern | J=238.14 | K=1122 | L=273.7987924 | M=1290.006908 | N=281.0052 | O=1323.96 | P=0.2122459893 | Q=112
+r9: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00104 | E=Anesth, electroshock | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northern | J=422.1 | K=1717.2 | L=485.3047378 | M=1974.331428 | N=498.078 | O=2026.296 | P=0.2458071279 | Q=277
+r10: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00104 | E=Anesth, electroshock | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northwestern | J=418.95 | K=500 | L=481.6830607 | M=574.8693886 | N=494.361 | O=590 | P=0.8379 | Q=112
+r11: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00104 | E=Anesth, electroshock | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Southwest | J=238.14 | K=612 | L=273.7987924 | M=703.6401316 | N=281.0052 | O=722.16 | P=0.3891176471 | Q=76
+r12: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00120 | E=Anesth, ear surgery | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Central | J=512 | K=1016 | L=588.6662539 | M=1168.134598 | N=604.16 | O=1198.88 | P=0.5039370079 | Q=151
+r13: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00120 | E=Anesth, ear surgery | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Eastern | J=588 | K=1309 | L=676.046401 | M=1505.008059 | N=693.84 | O=1544.62 | P=0.449197861 | Q=124
+r14: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00120 | E=Anesth, ear surgery | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northern | J=372 | K=1224.3 | L=427.7028251 | M=1407.625185 | N=438.96 | O=1444.674 | P=0.3038470963 | Q=246
+r15: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00120 | E=Anesth, ear surgery | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northwestern | J=760.36 | K=1470 | L=874.2153766 | M=1690.116002 | N=897.2248 | O=1734.6 | P=0.5172517007 | Q=60
+r16: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00120 | E=Anesth, ear surgery | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Southwest | J=682.5 | K=1106 | L=784.6967154 | M=1271.611088 | N=805.35 | O=1305.08 | P=0.6170886076 | Q=31
+r17: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00126 | E=Anesth, tympanotomy | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Central | J=293.4 | K=810 | L=337.3333572 | M=931.2884095 | N=346.212 | O=955.8 | P=0.3622222222 | Q=261
+r18: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00126 | E=Anesth, tympanotomy | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Eastern | J=385 | K=480 | L=442.6494292 | M=551.874613 | N=454.3 | O=566.4 | P=0.8020833333 | Q=253
+r19: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00126 | E=Anesth, tympanotomy | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northern | J=183.75 | K=874.5 | L=211.2645003 | M=1005.446561 | N=216.825 | O=1031.91 | P=0.2101200686 | Q=824
+r20: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00126 | E=Anesth, tympanotomy | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northwestern | J=367.5 | K=540 | L=422.5290006 | M=620.8589397 | N=433.65 | O=637.2 | P=0.6805555556 | Q=231
+r21: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00126 | E=Anesth, tympanotomy | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Southwest | J=257.25 | K=560 | L=295.7703004 | M=643.8537152 | N=303.555 | O=660.8 | P=0.459375 | Q=198
+r22: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00140 | E=Anesth, procedures on eye | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Central | J=352 | K=573.5 | L=404.7080496 | M=659.3751887 | N=415.36 | O=676.73 | P=0.6137750654 | Q=174
+r23: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00140 | E=Anesth, procedures on eye | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Eastern | J=357.21 | K=770 | L=410.6981886 | M=885.2988584 | N=421.5078 | O=908.6 | P=0.4639090909 | Q=277
+r24: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00140 | E=Anesth, procedures on eye | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northern | J=360 | K=1399.2 | L=413.9059598 | M=1608.714497 | N=424.8 | O=1651.056 | P=0.2572898799 | Q=359
+r25: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00140 | E=Anesth, procedures on eye | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northwestern | J=418.95 | K=900 | L=481.6830607 | M=1034.764899 | N=494.361 | O=1062 | P=0.4655 | Q=93
+r26: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00140 | E=Anesth, procedures on eye | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Southwest | J=404.25 | K=900 | L=464.7819007 | M=1034.764899 | N=477.015 | O=1062 | P=0.4491666667 | Q=95
+r27: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00142 | E=Anesth, lens surgery | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Central | J=224 | K=487 | L=257.5414861 | M=559.9227845 | N=264.32 | O=574.66 | P=0.4599589322 | Q=1076
+r28: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00142 | E=Anesth, lens surgery | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Eastern | J=252 | K=660 | L=289.7341718 | M=758.8275929 | N=297.36 | O=778.8 | P=0.3818181818 | Q=1511
+r29: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00142 | E=Anesth, lens surgery | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northern | J=257.25 | K=1050 | L=295.7703004 | M=1207.225716 | N=303.555 | O=1239 | P=0.245 | Q=1984
+r30: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00142 | E=Anesth, lens surgery | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northwestern | J=224 | K=752 | L=257.5414861 | M=864.6035604 | N=264.32 | O=887.36 | P=0.2978723404 | Q=461
+r31: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00142 | E=Anesth, lens surgery | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Southwest | J=220.5 | K=540 | L=253.5174004 | M=620.8589397 | N=260.19 | O=637.2 | P=0.4083333333 | Q=300
+r32: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00144 | E=Anesth, corneal transplant | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Central | J=320 | K=497 | L=367.9164087 | M=571.4201722 | N=377.6 | O=586.46 | P=0.6438631791 | Q=34
+r33: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00145 | E=Anesth, vitreoretinal surg | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Central | J=384 | K=674 | L=441.4996904 | M=774.9239358 | N=453.12 | O=795.32 | P=0.5697329377 | Q=177
+r34: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00145 | E=Anesth, vitreoretinal surg | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Eastern | J=538.125 | K=1314.5 | L=618.7031795 | M=1511.331623 | N=634.9875 | O=1551.11 | P=0.4093761887 | Q=164
+r35: A=Professional | B=Anesthesia | C=CPT/HCPCS | D=00145 | E=Anesth, vitreoretinal surg | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Northern | J=514.5 | K=2003.4 | L=591.5406008 | M=2303.386666 | N=607.11 | O=2364.012 | P=0.2568134172 | Q=373
+... sampled rows:
+r4639: A=Facility | B=Lab and Path | C=CPT/HCPCS | D=82085 | E=Assay of aldolase | F=Other | G=Outpatient | H=Rating Area | I=Rating Area 9 | J=46 | K=46 | L=52.88798375 | M=52.88798375 | N=54.28 | O=54.28 | P=1 | Q=38
+r5740: A=Facility | B=Lab and Path | C=CPT/HCPCS | D=86360 | E=T cell absolute count/ratio | F=Other | G=Outpatient | H=Rating Area | I=Rating Area 2 | J=82.48 | K=583 | L=94.83045434 | M=670.2977071 | N=97.3264 | O=687.94 | P=0.1414751286 | Q=236
+r5934: A=Facility | B=Lab and Path | C=CPT/HCPCS | D=86812 | E=Hla typing a b or c | F=Other | G=Outpatient | H=Rating Area | I=Rating Area 10 | J=186.49 | K=418.1 | L=214.4147846 | M=480.7057827 | N=220.0582 | O=493.358 | P=0.4460416168 | Q=35
+r7529: A=Professional | B=Lab and Path | C=CPT/HCPCS | D=81420 | E=Fetal chrmoml aneuploidy | F=Other | G=Not Applicable | H=Health Planning Region | I=Northern | J=645.19 | K=2000 | L=741.7999616 | M=2299.477554 | N=761.3242 | O=2360 | P=0.322595 | Q=163
+r9839: A=Professional | B=Lab and Path | C=CPT/HCPCS | D=82330 | E=Assay of calcium | F=26 | G=Not Applicable | H=Rating Area | I=Rating Area 10 | J=20.68 | K=25 | L=23.77659791 | M=28.74346943 | N=24.4024 | O=29.5 | P=0.8272 | Q=94
+r10493: A=Professional | B=Lab and Path | C=CPT/HCPCS | D=84443 | E=Assay thyroid stim hormone | F=Other | G=Not Applicable | H=Rating Area | I=Rating Area 11 | J=14.72 | K=46 | L=16.9241548 | M=52.88798375 | N=17.3696 | O=54.28 | P=0.32 | Q=4831
+r10757: A=Professional | B=Lab and Path | C=CPT/HCPCS | D=85379 | E=Fibrin degradation quant | F=Other | G=Not Applicable | H=Rating Area | I=Rating Area 9 | J=9.71 | K=35.75 | L=11.16396353 | M=41.10316128 | N=11.4578 | O=42.185 | P=0.2716083916 | Q=259
+r10780: A=Professional | B=Lab and Path | C=CPT/HCPCS | D=85610 | E=Prothrombin time | F=Other | G=Not Applicable | H=Rating Area | I=Rating Area 11 | J=3.75 | K=11 | L=4.311520414 | M=12.64712655 | N=4.425 | O=12.98 | P=0.3409090909 | Q=821
+r11567: A=Professional | B=Lab and Path | C=CPT/HCPCS | D=87536 | E=Hiv-1 quant&revrse trnscrpj | F=Other | G=Not Applicable | H=Rating Area | I=Rating Area 10 | J=40 | K=269 | L=45.98955109 | M=309.2797311 | N=47.2 | O=317.42 | P=0.1486988848 | Q=511
+r12262: A=Professional | B=Lab and Path | C=CPT/HCPCS | D=83520 | E=Immunoassay quant nos nonab | F=Other | G=Not Applicable | H=Statewide | I=Statewide | J=9.39 | K=103.62 | L=10.79604712 | M=119.1359321 | N=11.0802 | O=122.2716 | P=0.09061957151 | Q=1268
+r13166: A=Professional | B=Other | C=CPT/HCPCS | D=90833 | E=Psytx w pt w e/m 30 min | F=Other | G=Not Applicable | H=Health Planning Region | I=Eastern | J=65.71 | K=131 | L=75.54933505 | M=150.6157798 | N=77.5378 | O=154.58 | P=0.5016030534 | Q=168
+r13227: A=Professional | B=Other | C=CPT/HCPCS | D=92960 | E=Cardioversion electric ext | F=Other | G=Not Applicable | H=Health Planning Region | I=Southwest | J=143.05 | K=321 | L=164.4701321 | M=369.0661475 | N=168.799 | O=378.78 | P=0.4456386293 | Q=135
+r14709: A=Professional | B=Other | C=CPT/HCPCS | D=99292 | E=Critical care addl 30 min | F=Other | G=Not Applicable | H=Health Planning Region | I=Northern | J=305.84 | K=751 | L=351.6361076 | M=863.4538216 | N=360.8912 | O=886.18 | P=0.4072436751 | Q=99
+r15477: A=Facility | B=Other | C=CPT/HCPCS | D=90471 | E=Immunization admin | F=Other | G=Outpatient | H=Rating Area | I=Rating Area 7 | J=24.65 | K=118 | L=28.34106086 | M=135.6691757 | N=29.087 | O=139.24 | P=0.2088983051 | Q=764
+r17455: A=Facility | B=Radiology | C=CPT/HCPCS | D=74740 | E=X-ray female genital tract | F=Other | G=Outpatient | H=Health Planning Region | I=Northwestern | J=210.92 | K=592 | L=242.5029029 | M=680.6453561 | N=248.8856 | O=698.56 | P=0.3562837838 | Q=61
+r17509: A=Facility | B=Radiology | C=CPT/HCPCS | D=76604 | E=Us exam chest | F=Other | G=Outpatient | H=Health Planning Region | I=Central | J=244.21 | K=759 | L=280.7777068 | M=872.6517319 | N=288.1678 | O=895.62 | P=0.3217523057 | Q=56
+r17906: A=Facility | B=Radiology | C=CPT/HCPCS | D=78226 | E=Hepatobiliary system imaging | F=Other | G=Outpatient | H=Health Planning Region | I=Central | J=1659.14 | K=4315 | L=1907.577595 | M=4961.122823 | N=1957.7852 | O=5091.7 | P=0.3845052144 | Q=52
+r18375: A=Facility | B=Radiology | C=CPT/HCPCS | D=72158 | E=Mri lumbar spine w/o & w/dye | F=Other | G=Outpatient | H=Rating Area | I=Rating Area 1 | J=2607.8 | K=5128 | L=2998.288783 | M=5895.860449 | N=3077.204 | O=6051.04 | P=0.5085413417 | Q=45
+r18592: A=Facility | B=Radiology | C=CPT/HCPCS | D=73521 | E=X-ray exam hips bi 2 views | F=Other | G=Outpatient | H=Rating Area | I=Rating Area 12 | J=122.62 | K=427.56 | L=140.9809689 | M=491.5823116 | N=144.6916 | O=504.5208 | P=0.2867901581 | Q=59
+r19480: A=Facility | B=Radiology | C=CPT/HCPCS | D=77412 | E=Radiation treatment delivery | F=Other | G=Outpatient | H=Rating Area | I=Rating Area 1 | J=4064.8 | K=19433.4 | L=4673.458181 | M=22343.33355 | N=4796.464 | O=22931.412 | P=0.2091656632 | Q=53
+r21159: A=Professional | B=Radiology | C=CPT/HCPCS | D=77062 | E=Breast tomosynthesis bi | F=26 | G=Not Applicable | H=Health Planning Region | I=Central | J=60 | K=60 | L=68.98432663 | M=68.98432663 | N=70.8 | O=70.8 | P=1 | Q=1072
+r21703: A=Professional | B=Radiology | C=CPT/HCPCS | D=72100 | E=X-ray exam l-s spine 2/3 vws | F=Other | G=Not Applicable | H=Rating Area | I=Rating Area 9 | J=39.69 | K=88.5 | L=45.63313206 | M=101.7518818 | N=46.8342 | O=104.43 | P=0.4484745763 | Q=143
+r22973: A=Professional | B=Radiology | C=CPT/HCPCS | D=78264 | E=Gastric emptying imag study | F=26 | G=Not Applicable | H=Rating Area | I=Rating Area 7 | J=63.14 | K=130 | L=72.59450639 | M=149.466041 | N=74.5052 | O=153.4 | P=0.4856923077 | Q=419
+r23556: A=Professional | B=Surgery | C=CPT/HCPCS | D=27650 | E=Repair achilles tendon | F=Not Applicable | G=Not Applicable | H=Health Planning Region | I=Eastern | J=1102.24 | K=3162 | L=1267.28807 | M=3635.474013 | N=1300.6432 | O=3731.16 | P=0.3485895003 | Q=71
+r23766: A=Professional | B=Surgery | C=CPT/HCPCS | D=27096 | E=Inject sacroiliac joint | F=Not Applicable | G=Not Applicable | H=Statewide | I=Statewide | J=185.9 | K=692 | L=213.7364387 | M=795.6192338 | N=219.362 | O=816.56 | P=0.2686416185 | Q=1524
+r23870: A=Facility | B=Surgery | C=CPT/HCPCS | D=19085 | E=Bx breast 1st lesion mr imag | F=Other | G=Outpatient | H=Health Planning Region | I=Central | J=1999.62 | K=5481 | L=2299.040654 | M=6301.718238 | N=2359.5516 | O=6467.58 | P=0.3648275862 | Q=74
+r23954: A=Facility | B=Surgery | C=CPT/HCPCS | D=26055 | E=Incise finger tendon sheath | F=Other | G=Outpatient | H=Health Planning Region | I=Northwestern | J=1664.04 | K=3749 | L=1913.211315 | M=4310.370676 | N=1963.5672 | O=4423.82 | P=0.4438623633 | Q=73
+r26439: A=Professional | B=Surgery | C=CPT/HCPCS | D=22845 | E=Insert spine fixation device | F=Other | G=Not Applicable | H=Health Planning Region | I=Northern | J=997.38 | K=3541 | L=1146.726462 | M=4071.22501 | N=1176.9084 | O=4178.38 | P=0.281666196 | Q=245
+r26660: A=Professional | B=Surgery | C=CPT/HCPCS | D=29879 | E=Knee arthroscopy/surgery | F=Other | G=Not Applicable | H=Health Planning Region | I=Northern | J=825.3 | K=2800 | L=948.8794128 | M=3219.268576 | N=973.854 | O=3304 | P=0.29475 | Q=84
+r27527: A=Professional | B=Surgery | C=CPT/HCPCS | D=11730 | E=Removal of nail plate | F=Other | G=Not Applicable | H=Rating Area | I=Rating Area 10 | J=58.885 | K=292 | L=67.70236789 | M=335.7237229 | N=69.4843 | O=344.56 | P=0.2016609589 | Q=38
+... last rows:
+r29829: A=Professional | B=Surgery | C=CPT/HCPCS | D=10005 | E=Fna Bx W/Us Gdn 1St Les | F=Other | G=Not Applicable | H=Health Planning Region | I=Northwestern | J=103.42 | K=324 | L=118.9059843 | M=372.5153638 | N=122.0356 | O=382.32 | P=0.3191975309 | Q=320
+r29830: A=Professional | B=Surgery | C=CPT/HCPCS | D=10005 | E=Fna Bx W/Us Gdn 1St Les | F=Other | G=Not Applicable | H=Health Planning Region | I=Southwest | J=85.05 | K=284 | L=97.785283 | M=326.5258127 | N=100.359 | O=335.12 | P=0.299471831 | Q=123
+r29831: A=Professional | B=Surgery | C=CPT/HCPCS | D=11102 | E=Tangntl Bx Skin Single Les | F=Other | G=Not Applicable | H=Health Planning Region | I=Northwestern | J=96.96 | K=200 | L=111.4786718 | M=229.9477554 | N=114.4128 | O=236 | P=0.4848 | Q=48
+r29832: A=Professional | B=Surgery | C=CPT/HCPCS | D=36573 | E=Insj Picc Rs&I 5 Yr+ | F=Other | G=Not Applicable | H=Health Planning Region | I=Central | J=153.51 | K=253.48 | L=176.4963997 | M=291.4357852 | N=181.1418 | O=299.1064 | P=0.6056099101 | Q=196
+r29833: A=Professional | B=Surgery | C=CPT/HCPCS | D=36573 | E=Insj Picc Rs&I 5 Yr+ | F=Other | G=Not Applicable | H=Health Planning Region | I=Eastern | J=147.47 | K=306 | L=169.5519775 | M=351.8200658 | N=174.0146 | O=361.08 | P=0.4819281046 | Q=286
+r29834: A=Professional | B=Surgery | C=CPT/HCPCS | D=36573 | E=Insj Picc Rs&I 5 Yr+ | F=Other | G=Not Applicable | H=Health Planning Region | I=Northern | J=108.6 | K=2000 | L=124.8616312 | M=2299.477554 | N=128.148 | O=2360 | P=0.0543 | Q=202
+r29835: A=Professional | B=Surgery | C=CPT/HCPCS | D=36573 | E=Insj Picc Rs&I 5 Yr+ | F=Other | G=Not Applicable | H=Health Planning Region | I=Northwestern | J=158.025 | K=1010 | L=181.6874703 | M=1161.236165 | N=186.4695 | O=1191.8 | P=0.156460396 | Q=312
+r29836: A=Professional | B=Surgery | C=CPT/HCPCS | D=36573 | E=Insj Picc Rs&I 5 Yr+ | F=Other | G=Not Applicable | H=Health Planning Region | I=Southwest | J=99.23 | K=306 | L=114.0885789 | M=351.8200658 | N=117.0914 | O=361.08 | P=0.3242810458 | Q=56
+... column profiles (data rows below Excel row 1):
+  A [Type of Claim]: {"non_empty": 29835, "distinct": 2, "value_counts": {"Professional": 16294, "Facility": 13541}}
+  B [Service Category]: {"non_empty": 29835, "distinct": 8, "value_counts": {"Lab and Path": 10279, "Radiology": 6891, "Surgery": 6287, "Other": 3810, "Anesthesia": 1180, "Inpatient": 912, "Hospitalist": 308, "ED": 168}}
+  C [Type of Code]: {"non_empty": 29835, "distinct": 2, "value_counts": {"CPT/HCPCS": 28923, "MS-DRG": 912}}
+  D [Service Code]: {"non_empty": 29835, "distinct": 2663, "top_values": {"88305": 85, "76942": 78, "71046": 75, "88304": 70, "88342": 68, "73630": 66}}
+  E [Service Description]: {"non_empty": 29835, "distinct": 2470, "top_values": {"Tissue exam by pathologist": 270, "Emergency dept visit": 165, "Knee arthroscopy/surgery": 155, "Office/outpatient visit est": 133, "X-ray exam of foot": 98, "Breast tomosynthesis bi": 90}}
+  F [Modifier Grouping\n (Not Applicable for Facility, Inpatient, or Anesthesia)]: {"non_empty": 29835, "distinct": 4, "value_counts": {"Other": 21898, "26": 4692, "Not Applicable": 2396, "TC": 849}}
+  G [Type of Facility \n(applicable for Facility Outpatient only)]: {"non_empty": 29835, "distinct": 3, "value_counts": {"Not Applicable": 17296, "Outpatient": 11602, "Ambulatory Surgery Center": 937}}
+  H [Geographic Area Type]: {"non_empty": 29835, "distinct": 3, "value_counts": {"Rating Area": 13732, "Health Planning Region": 11158, "Statewide": 4945}}
+  I [Geographic Area]: {"non_empty": 29835, "distinct": 20, "value_counts": {"Statewide": 4945, "Rating Area 10": 2723, "Northern": 2599, "Central": 2432, "Rating Area 7": 2387, "Northwestern": 2321, "Eastern": 2191, "Rating Area 9": 2152, "Rating Area 2": 1703, "Southwest": 1615, "Rating Area 12": 1356, "Rating Area 8": 662, "Rating Area 4": 596, "Rating Area 1": 591, "Rating Area 6": 528, "Rating Area 11": 444, "Rating Area 5": 336, "Rating Area 3": 201, "NA": 49, "0": 4}}
+  J [Median Allowed Amount]: {"non_empty": 29835, "numeric": 29835, "min": "0", "max": "247170.955", "sum": "32896916.14", "distinct": 15067, "top_values": {"0": 254, "20": 100, "16": 98, "25": 57, "15": 46, "40": 39}}
+  K [Median Billed Amount]: {"non_empty": 29835, "numeric": 29833, "min": "0", "max": "345463.685", "sum": "65956568.72", "distinct": 7259, "top_values": {"20": 472, "25": 237, "40": 156, "30": 155, "45": 148, "15": 131}}
+  L [Median Allowed Amount (CPI Adjustment for 2024)]: {"non_empty": 29835, "numeric": 29835, "min": "0", "max": "284182.0315", "sum": "37822860.14", "distinct": 15067, "top_values": {"0": 254, "22.99477554": 100, "18.39582043": 98, "28.74346943": 57, "17.24608166": 46, "45.98955109": 39}}
+  M [Median Billed Amount (CPI Adjustment for 2024)]: {"non_empty": 29835, "numeric": 29833, "min": "0", "max": "397192.9947", "sum": "75832824.66", "distinct": 7259, "top_values": {"22.99477554": 472, "28.74346943": 237, "45.98955109": 156, "34.49216331": 155, "51.73824497": 148, "17.24608166": 131}}
+  N [Median Allowed Amount (CPI Adjustment for 2025)]: {"non_empty": 29835, "numeric": 29835, "min": "0", "max": "291661.7269", "sum": "38818361.05", "distinct": 15067, "top_values": {"0": 254, "23.6": 100, "18.88": 98, "29.5": 57, "17.7": 46, "47.2": 39}}
+  O [Median Billed Amount (CPI Adjustment for 2025)]: {"non_empty": 29835, "numeric": 29833, "min": "0", "max": "407647.1483", "sum": "77828751.09", "distinct": 7259, "top_values": {"23.6": 472, "29.5": 237, "47.2": 156, "35.4": 155, "53.1": 148, "17.7": 131}}
+  P [Median Allowed to Billed Ratio]: {"non_empty": 29835, "numeric": 29830, "min": "0", "max": "12.13320312", "sum": "12563.40004", "distinct": 21115, "top_values": {"1": 513, "0": 253, "0.8": 166, "0.58": 120, "0.5": 80, "0.6": 60}}
+  Q [Number of Claims]: {"non_empty": 29835, "numeric": 29835, "min": "30", "max": "257492", "sum": "24034993", "distinct": 3470, "top_values": {"30": 466, "31": 444, "33": 433, "34": 416, "32": 407, "37": 363}}
+
+### Sheet "Anesthesia Conversion Factors": 294 rows x 13 columns (Excel rows 1..294, columns A..M)
+(whole sheet shown; Excel row numbers)
+r1: A=Type of Claim | B=Geographic Area Type | C=Geographic Area | D=Total Allowed Amount | E=Total Billed Amount | F=Total Units | G=Number of Claims | H=Median Allowed Conversion Factor | I=Median Billed Conversion Factor | J=Median Allowed Conversion Factor (CPI Adjustment for 2024) | K=Median Billed Conversion Factor (CPI Adjustment for 2024) | L=Median Allowed Conversion Factor (CPI Adjustment for 2025) | M=Median Billed Conversion Factor (CPI Adjustment for 2025)
+r2: A=Professional | B=Rating Area | C=Rating Area 1 | D=158507.7 | E=300339.5 | F=2895.933333 | G=306 | H=54.73458183 | I=103.7107783 | J=62.9447691 | K=119.2673951 | L=64.58680656 | M=122.3787184
+r3: A=Professional | B=Rating Area | C=Rating Area 10 | D=15245159.09 | E=40164626.03 | F=175347.3333 | G=16444 | H=86.94263437 | I=229.0575241 | J=99.98402953 | K=263.4161527 | L=102.5923086 | M=270.2878784
+r4: A=Professional | B=Rating Area | C=Rating Area 11 | D=564357.89 | E=765430 | F=7624.133333 | G=732 | H=74.022563 | I=100.3956734 | J=85.12594745 | K=115.4550244 | L=87.34662434 | M=118.4668946
+r5: A=Professional | B=Rating Area | C=Rating Area 12 | D=1330049.88 | E=2150123.19 | F=19762.66667 | G=1845 | H=67.30113412 | I=108.7972198 | J=77.39630424 | K=125.1168028 | L=79.41533827 | M=128.3807194
+r6: A=Professional | B=Rating Area | C=Rating Area 2 | D=4374315.84 | E=5704294.6 | F=52934.26667 | G=3684 | H=82.63675149 | I=107.7618518 | J=95.03226422 | K=123.9261296 | L=97.51136676 | M=127.1589851
+r7: A=Professional | B=Rating Area | C=Rating Area 3 | D=24097.44 | E=43503 | F=330.3333333 | G=35 | H=72.94885974 | I=131.6942482 | J=83.8911887 | K=151.4483855 | L=86.07965449 | M=155.3992129
+r8: A=Professional | B=Rating Area | C=Rating Area 4 | D=984325.18 | E=1274204.5 | F=13896 | G=1201 | H=70.83514537 | I=91.69577576 | J=81.46041717 | K=105.4501421 | L=83.58547153 | M=108.2010154
+r9: A=Professional | B=Rating Area | C=Rating Area 5 | D=437218.1 | E=682957.38 | F=5686.133333 | G=587 | H=76.8919887 | I=120.1092799 | J=88.425787 | K=138.1256719 | L=90.73254666 | M=141.7289503
+r10: A=Professional | B=Rating Area | C=Rating Area 6 | D=674127.26 | E=1842836.24 | F=10613.13333 | G=862 | H=63.51821265 | I=173.6373399 | J=73.04594455 | K=199.6829409 | L=74.95149093 | M=204.8920611
+r11: A=Professional | B=Rating Area | C=Rating Area 7 | D=9706824.88 | E=18349300.45 | F=98501.6 | G=8538 | H=98.54484475 | I=186.2842883 | J=113.3265715 | K=214.2269315 | L=116.2829168 | M=219.8154602
+r12: A=Professional | B=Rating Area | C=Rating Area 8 | D=3279198.22 | E=4593611.5 | F=44987.4 | G=3267 | H=72.89148117 | I=102.108846 | J=83.82520335 | K=117.4251729 | L=86.01194778 | M=120.4884383
+r13: A=Professional | B=Rating Area | C=Rating Area 9 | D=7860131.32 | E=17035254.59 | F=101463.2 | G=8684 | H=77.46780429 | I=167.8958932 | J=89.08797493 | K=193.0802772 | L=91.41200906 | M=198.117154
+r14: A=Professional | B=Statewide | C=Statewide | D=44638312.8 | E=92906480.98 | F=534042.1333 | G=46185 | H=83.58575104 | I=173.9684478 | J=96.12361369 | K=200.0637149 | L=98.63118622 | M=205.2827684
+r15: A=Professional | B=Health Planning Region | C=Central | D=9992879.48 | E=18892158.45 | F=103132.1333 | G=8998 | H=96.89394718 | I=183.1840168 | J=111.4280393 | K=210.6616194 | L=114.3348577 | M=216.1571399
+r16: A=Professional | B=Health Planning Region | C=Eastern | D=7931503.12 | E=17241159.54 | F=102467.7333 | G=8804 | H=77.40488505 | I=168.259402 | J=89.01561781 | K=193.4983124 | L=91.33776436 | M=198.5460944
+r17: A=Professional | B=Health Planning Region | C=Northern | D=14839368.82 | E=39069998.42 | F=170907.1333 | G=15987 | H=86.82708867 | I=228.603673 | J=99.85115197 | K=262.8942239 | L=102.4559646 | M=269.7523341
+r18: A=Professional | B=Health Planning Region | C=Northwestern | D=6966298.37 | E=9629704.81 | F=87611.93333 | G=6846 | H=79.5131223 | I=109.9131642 | J=91.44009064 | K=126.4001388 | L=93.82548431 | M=129.6975337
+r19: A=Professional | B=Health Planning Region | C=Southwest | D=4908263.01 | E=8073459.76 | F=69923.2 | G=5550 | H=70.19505701 | I=115.4618175 | J=80.72431556 | K=132.7810902 | L=82.83016727 | M=136.2449447
+r20: (blank)
+r21: E=Base Units per Procedure Table
+r22: E=CPT | F=Base Units for 2018
+r23: E=00100 | F=5
+r24: E=00102 | F=6
+r25: E=00103 | F=5
+r26: E=00104 | F=4
+r27: E=00120 | F=5
+r28: E=00124 | F=4
+r29: E=00126 | F=4
+r30: E=00140 | F=5
+r31: E=00142 | F=4
+r32: E=00144 | F=6
+r33: E=00145 | F=6
+r34: E=00147 | F=4
+r35: E=00148 | F=4
+r36: E=00160 | F=5
+r37: E=00162 | F=7
+r38: E=00164 | F=4
+r39: E=00170 | F=5
+r40: E=00172 | F=6
+r41: E=00174 | F=6
+r42: E=00176 | F=7
+r43: E=00190 | F=5
+r44: E=00192 | F=7
+r45: E=00210 | F=11
+r46: E=00211 | F=10
+r47: E=00212 | F=5
+r48: E=00214 | F=9
+r49: E=00215 | F=9
+r50: E=00216 | F=15
+r51: E=00218 | F=13
+r52: E=00220 | F=10
+r53: E=00222 | F=6
+r54: E=00300 | F=5
+r55: E=00320 | F=6
+r56: E=00322 | F=3
+r57: E=00326 | F=7
+r58: E=00350 | F=10
+r59: E=00352 | F=5
+r60: E=00400 | F=3
+r61: E=00402 | F=5
+r62: E=00404 | F=5
+r63: E=00406 | F=13
+r64: E=00410 | F=4
+r65: E=00450 | F=5
+r66: E=00454 | F=3
+r67: E=00470 | F=6
+r68: E=00472 | F=10
+r69: E=00474 | F=13
+r70: E=00500 | F=15
+r71: E=00520 | F=6
+r72: E=00522 | F=4
+r73: E=00524 | F=4
+r74: E=00528 | F=8
+r75: E=00529 | F=11
+r76: E=00530 | F=4
+r77: E=00532 | F=4
+r78: E=00534 | F=7
+r79: E=00537 | F=7
+r80: E=00539 | F=18
+r81: E=00540 | F=12
+r82: E=00541 | F=15
+r83: E=00542 | F=15
+r84: E=00546 | F=15
+r85: E=00548 | F=17
+r86: E=00550 | F=10
+r87: E=00560 | F=15
+r88: E=00561 | F=25
+r89: E=00562 | F=20
+r90: E=00563 | F=25
+r91: E=00566 | F=25
+r92: E=00567 | F=18
+r93: E=00580 | F=20
+r94: E=00600 | F=10
+r95: E=00604 | F=13
+r96: E=00620 | F=10
+r97: E=00625 | F=13
+r98: E=00626 | F=15
+r99: E=00630 | F=8
+r100: E=00632 | F=7
+r101: E=00635 | F=4
+r102: E=00640 | F=3
+r103: E=00670 | F=13
+r104: E=00700 | F=4
+r105: E=00702 | F=4
+r106: E=00730 | F=5
+r107: E=00740 | F=5
+r108: E=00750 | F=4
+r109: E=00752 | F=6
+r110: E=00754 | F=7
+r111: E=00756 | F=7
+r112: E=00770 | F=15
+r113: E=00790 | F=7
+r114: E=00792 | F=13
+r115: E=00794 | F=8
+r116: E=00796 | F=30
+r117: E=00797 | F=11
+r118: E=00800 | F=4
+r119: E=00802 | F=5
+r120: E=00810 | F=5
+r121: E=00820 | F=5
+r122: E=00830 | F=4
+r123: E=00832 | F=6
+r124: E=00834 | F=5
+r125: E=00836 | F=6
+r126: E=00840 | F=6
+r127: E=00842 | F=4
+r128: E=00844 | F=7
+r129: E=00846 | F=8
+r130: E=00848 | F=8
+r131: E=00851 | F=6
+r132: E=00860 | F=6
+r133: E=00862 | F=7
+r134: E=00864 | F=8
+r135: E=00865 | F=7
+r136: E=00866 | F=10
+r137: E=00868 | F=10
+r138: E=00870 | F=5
+r139: E=00872 | F=7
+r140: E=00873 | F=5
+r141: E=00880 | F=15
+r142: E=00882 | F=10
+r143: E=00902 | F=5
+r144: E=00904 | F=7
+r145: E=00906 | F=4
+r146: E=00908 | F=6
+r147: E=00910 | F=3
+r148: E=00912 | F=5
+r149: E=00914 | F=5
+r150: E=00916 | F=5
+r151: E=00918 | F=5
+r152: E=00920 | F=3
+r153: E=00921 | F=3
+r154: E=00922 | F=6
+r155: E=00924 | F=4
+r156: E=00926 | F=4
+r157: E=00928 | F=6
+r158: E=00930 | F=4
+r159: E=00932 | F=4
+r160: E=00934 | F=6
+r161: E=00936 | F=8
+r162: E=00938 | F=4
+r163: E=00940 | F=3
+r164: E=00942 | F=4
+r165: E=00944 | F=6
+r166: E=00948 | F=4
+r167: E=00950 | F=5
+r168: E=00952 | F=4
+r169: E=01112 | F=5
+r170: E=01120 | F=6
+r171: E=01130 | F=3
+r172: E=01140 | F=15
+r173: E=01150 | F=10
+r174: E=01160 | F=4
+r175: E=01170 | F=8
+r176: E=01173 | F=12
+r177: E=01180 | F=3
+r178: E=01190 | F=4
+r179: E=01200 | F=4
+r180: E=01202 | F=4
+r181: E=01210 | F=6
+r182: E=01212 | F=10
+r183: E=01214 | F=8
+r184: E=01215 | F=10
+r185: E=01220 | F=4
+r186: E=01230 | F=6
+r187: E=01232 | F=5
+r188: E=01234 | F=8
+r189: E=01250 | F=4
+r190: E=01260 | F=3
+r191: E=01270 | F=8
+r192: E=01272 | F=4
+r193: E=01274 | F=6
+r194: E=01320 | F=4
+r195: E=01340 | F=4
+r196: E=01360 | F=5
+r197: E=01380 | F=3
+r198: E=01382 | F=3
+r199: E=01390 | F=3
+r200: E=01392 | F=4
+r201: E=01400 | F=4
+r202: E=01402 | F=7
+r203: E=01404 | F=5
+r204: E=01420 | F=3
+r205: E=01430 | F=3
+r206: E=01432 | F=6
+r207: E=01440 | F=8
+r208: E=01442 | F=8
+r209: E=01444 | F=8
+r210: E=01462 | F=3
+r211: E=01464 | F=3
+r212: E=01470 | F=3
+r213: E=01472 | F=5
+r214: E=01474 | F=5
+r215: E=01480 | F=3
+r216: E=01482 | F=4
+r217: E=01484 | F=4
+r218: E=01486 | F=7
+r219: E=01490 | F=3
+r220: E=01500 | F=8
+r221: E=01502 | F=6
+r222: E=01520 | F=3
+r223: E=01522 | F=5
+r224: E=01610 | F=5
+r225: E=01620 | F=4
+r226: E=01622 | F=4
+r227: E=01630 | F=5
+r228: E=01634 | F=9
+r229: E=01636 | F=15
+r230: E=01638 | F=10
+r231: E=01650 | F=6
+r232: E=01652 | F=10
+r233: E=01654 | F=8
+r234: E=01656 | F=10
+r235: E=01670 | F=4
+r236: E=01680 | F=3
+r237: E=01682 | F=4
+r238: E=01710 | F=3
+r239: E=01712 | F=5
+r240: E=01714 | F=5
+r241: E=01716 | F=5
+r242: E=01730 | F=3
+r243: E=01732 | F=3
+r244: E=01740 | F=4
+r245: E=01742 | F=5
+r246: E=01744 | F=5
+r247: E=01756 | F=6
+r248: E=01758 | F=5
+r249: E=01760 | F=7
+r250: E=01770 | F=6
+r251: E=01772 | F=6
+r252: E=01780 | F=3
+r253: E=01782 | F=4
+r254: E=01810 | F=3
+r255: E=01820 | F=3
+r256: E=01829 | F=3
+r257: E=01830 | F=3
+r258: E=01832 | F=6
+r259: E=01840 | F=6
+r260: E=01842 | F=6
+r261: E=01844 | F=6
+r262: E=01850 | F=3
+r263: E=01852 | F=4
+r264: E=01860 | F=3
+r265: E=01916 | F=5
+r266: E=01920 | F=7
+r267: E=01922 | F=7
+r268: E=01924 | F=5
+r269: E=01925 | F=7
+r270: E=01926 | F=8
+r271: E=01930 | F=5
+r272: E=01931 | F=7
+r273: E=01932 | F=6
+r274: E=01933 | F=7
+r275: E=01935 | F=5
+r276: E=01936 | F=5
+r277: E=01951 | F=3
+r278: E=01952 | F=5
+r279: E=01953 | F=1
+r280: E=01958 | F=5
+r281: E=01960 | F=5
+r282: E=01961 | F=7
+r283: E=01962 | F=8
+r284: E=01963 | F=8
+r285: E=01965 | F=4
+r286: E=01966 | F=4
+r287: E=01967 | F=5
+r288: E=01968 | F=2
+r289: E=01969 | F=5
+r290: E=01990 | F=7
+r291: E=01991 | F=3
+r292: E=01992 | F=5
+r293: E=01996 | F=3
+r294: E=01999 | F=0
+
+### Sheet "Zip Code Assignment": 1212 rows x 7 columns (Excel rows 1..1212, columns A..G)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Zip (5-digit) | B=County ID | C=County | D=MSA | E=Rating Area Number | F=Rating Area Name | G=VHI Health Planning Region
+r2: A=24277 | B=105 | C=LEE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r3: A=24279 | B=195 | C=WISE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r4: A=24280 | B=167 | C=RUSSELL | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r5: A=24281 | B=105 | C=LEE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r6: A=24282 | B=105 | C=LEE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r7: A=24283 | B=195 | C=WISE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r8: A=24290 | B=169 | C=SCOTT | D=Kingsport-Bristol-Bristol, TN-VA | E=5 | F=Rating Area 5 | G=Southwest
+r9: A=24292 | B=77 | C=GRAYSON | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r10: A=24293 | B=195 | C=WISE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r11: A=24301 | B=155 | C=PULASKI | D=Blacksburg-Christiansburg-Radford, VA | E=1 | F=Rating Area 1 | G=Southwest
+r12: A=24311 | B=173 | C=SMYTH | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r13: A=24312 | B=197 | C=WYTHE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r14: A=24313 | B=197 | C=WYTHE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r15: A=24314 | B=21 | C=BLAND | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r16: A=24315 | B=21 | C=BLAND | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r17: A=24316 | B=185 | C=TAZEWELL | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r18: A=24317 | B=35 | C=CARROLL | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r19: A=24318 | B=21 | C=BLAND | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r20: A=24319 | B=173 | C=SMYTH | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r21: A=24322 | B=197 | C=WYTHE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r22: A=24323 | B=197 | C=WYTHE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r23: A=24324 | B=155 | C=PULASKI | D=Blacksburg-Christiansburg-Radford, VA | E=1 | F=Rating Area 1 | G=Southwest
+r24: A=24325 | B=35 | C=CARROLL | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r25: A=24326 | B=77 | C=GRAYSON | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r26: A=24327 | B=191 | C=WASHINGTON | D=Kingsport-Bristol-Bristol, TN-VA | E=5 | F=Rating Area 5 | G=Southwest
+r27: A=24328 | B=35 | C=CARROLL | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r28: A=24330 | B=77 | C=GRAYSON | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r29: A=24333 | B=640 | C=GALAX CITY | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r30: A=24340 | B=191 | C=WASHINGTON | D=Kingsport-Bristol-Bristol, TN-VA | E=5 | F=Rating Area 5 | G=Southwest
+r31: A=24343 | B=35 | C=CARROLL | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r32: A=24347 | B=155 | C=PULASKI | D=Blacksburg-Christiansburg-Radford, VA | E=1 | F=Rating Area 1 | G=Southwest
+r33: A=24348 | B=77 | C=GRAYSON | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r34: A=24350 | B=197 | C=WYTHE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r35: A=24351 | B=35 | C=CARROLL | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+... sampled rows:
+r171: A=24612 | B=185 | C=TAZEWELL | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r323: A=22151 | B=59 | C=FAIRFAX | D=Washington-Arlington-Alexandria, DC-VA-MD-WV | E=10 | F=Rating Area 10 | G=Northern
+r350: A=22209 | B=13 | C=ARLINGTON | D=Washington-Arlington-Alexandria, DC-VA-MD-WV | E=10 | F=Rating Area 10 | G=Northern
+r368: A=22302 | B=510 | C=ALEXANDRIA CITY | D=Washington-Arlington-Alexandria, DC-VA-MD-WV | E=10 | F=Rating Area 10 | G=Northern
+r392: A=22405 | B=179 | C=STAFFORD | D=Washington-Arlington-Alexandria, DC-VA-MD-WV | E=10 | F=Rating Area 10 | G=Northwestern
+r393: A=22406 | B=179 | C=STAFFORD | D=Washington-Arlington-Alexandria, DC-VA-MD-WV | E=10 | F=Rating Area 10 | G=Northwestern
+r404: A=22437 | B=57 | C=ESSEX | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Eastern
+r457: A=22556 | B=179 | C=STAFFORD | D=Washington-Arlington-Alexandria, DC-VA-MD-WV | E=10 | F=Rating Area 10 | G=Northwestern
+r458: A=22558 | B=193 | C=WESTMORELAND | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Eastern
+r492: A=22646 | B=43 | C=CLARKE | D=Washington-Arlington-Alexandria, DC-VA-MD-WV | E=10 | F=Rating Area 10 | G=Northern
+r504: A=22709 | B=113 | C=MADISON | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Northwestern
+r577: A=22907 | B=540 | C=CHARLOTTESVILLE CITY | D=Charlottesville, VA | E=2 | F=Rating Area 2 | G=Northwestern
+r648: A=23056 | B=115 | C=MATHEWS | D=Virginia Beach-Norfolk-Newport News, VA-NC | E=9 | F=Rating Area 9 | G=Eastern
+r689: A=23115 | B=57 | C=ESSEX | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Eastern
+r706: A=23141 | B=127 | C=NEW KENT | D=Richmond, VA | E=7 | F=Rating Area 7 | G=Central
+r707: A=23146 | B=85 | C=HANOVER | D=Richmond, VA | E=7 | F=Rating Area 7 | G=Central
+r756: A=23236 | B=41 | C=CHESTERFIELD | D=Richmond, VA | E=7 | F=Rating Area 7 | G=Central
+r800: A=23322 | B=550 | C=CHESAPEAKE CITY | D=Virginia Beach-Norfolk-Newport News, VA-NC | E=9 | F=Rating Area 9 | G=Eastern
+r856: A=23440 | B=1 | C=ACCOMACK | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Eastern
+r860: A=23450 | B=810 | C=VIRGINIA BEACH CITY | D=Virginia Beach-Norfolk-Newport News, VA-NC | E=9 | F=Rating Area 9 | G=Eastern
+r953: A=23821 | B=25 | C=BRUNSWICK | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Central
+r1001: A=23891 | B=183 | C=SUSSEX | D=Richmond, VA | E=7 | F=Rating Area 7 | G=Central
+r1053: A=24010 | B=770 | C=ROANOKE CITY | D=Roanoke, VA | E=8 | F=Rating Area 8 | G=Southwest
+r1124: A=24111 | B=121 | C=MONTGOMERY | D=Blacksburg-Christiansburg-Radford, VA | E=1 | F=Rating Area 1 | G=Southwest
+r1128: A=24115 | B=690 | C=MARTINSVILLE CITY | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r1145: A=24139 | B=143 | C=PITTSYLVANIA | D=Non-MSA Area, VA | E=3 | F=Rating Area 3 | G=Southwest
+r1152: A=24149 | B=121 | C=MONTGOMERY | D=Blacksburg-Christiansburg-Radford, VA | E=1 | F=Rating Area 1 | G=Southwest
+r1182: A=24217 | B=51 | C=DICKENSON | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r1192: A=24236 | B=191 | C=WASHINGTON | D=Kingsport-Bristol-Bristol, TN-VA | E=5 | F=Rating Area 5 | G=Southwest
+r1195: A=24243 | B=105 | C=LEE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+... last rows:
+r1205: A=24263 | B=105 | C=LEE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r1206: A=24265 | B=105 | C=LEE | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r1207: A=24266 | B=167 | C=RUSSELL | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r1208: A=24269 | B=51 | C=DICKENSON | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r1209: A=24270 | B=191 | C=WASHINGTON | D=Kingsport-Bristol-Bristol, TN-VA | E=5 | F=Rating Area 5 | G=Southwest
+r1210: A=24271 | B=169 | C=SCOTT | D=Kingsport-Bristol-Bristol, TN-VA | E=5 | F=Rating Area 5 | G=Southwest
+r1211: A=24272 | B=51 | C=DICKENSON | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+r1212: A=24273 | B=720 | C=NORTON CITY | D=Non-MSA Area, VA | E=12 | F=Rating Area 12 | G=Southwest
+... column profiles (data rows below Excel row 1):
+  A [Zip (5-digit)]: {"non_empty": 1211, "distinct": 1211, "top_values": {"20101": 1, "20102": 1, "20103": 1, "20104": 1, "20105": 1, "20106": 1}}
+  B [County ID]: {"non_empty": 1210, "numeric": 1210, "min": "1", "max": "840", "sum": "258319", "distinct": 132, "top_values": {"59": 75, "1": 39, "770": 37, "107": 34, "760": 31, "13": 24}}
+  C [County]: {"non_empty": 1211, "distinct": 133, "top_values": {"FAIRFAX": 75, "ACCOMACK": 39, "ROANOKE CITY": 37, "LOUDOUN": 34, "RICHMOND CITY": 31, "ARLINGTON": 24}}
+  D [MSA]: {"non_empty": 1211, "distinct": 12, "value_counts": {"Non-MSA Area, VA": 412, "Washington-Arlington-Alexandria, DC-VA-MD-WV": 248, "Virginia Beach-Norfolk-Newport News, VA-NC": 147, "Richmond, VA": 130, "Roanoke, VA": 69, "Charlottesville, VA": 53, "Lynchburg, VA": 38, "Blacksburg-Christiansburg-Radford, VA": 36, "Harrisonburg, VA": 23, "Staunton-Waynesboro, VA": 23, "Kingsport-Bristol-Bristol, TN-VA": 20, "Winchester, VA-WV": 12}}
+  E [Rating Area Number]: {"non_empty": 1210, "numeric": 1210, "min": "1", "max": "12", "sum": "11074", "distinct": 12, "value_counts": {"12": 427, "10": 228, "9": 152, "7": 146, "8": 69, "2": 47, "6": 38, "1": 31, "4": 23, "5": 20, "3": 17, "11": 12}}
+  F [Rating Area Name]: {"non_empty": 1210, "distinct": 12, "value_counts": {"Rating Area 12": 427, "Rating Area 10": 228, "Rating Area 9": 152, "Rating Area 7": 146, "Rating Area 8": 69, "Rating Area 2": 47, "Rating Area 6": 38, "Rating Area 1": 31, "Rating Area 4": 23, "Rating Area 5": 20, "Rating Area 3": 17, "Rating Area 11": 12}}
+  G [VHI Health Planning Region]: {"non_empty": 1211, "distinct": 5, "value_counts": {"Southwest": 303, "Eastern": 279, "Northwestern": 259, "Central": 190, "Northern": 180}}

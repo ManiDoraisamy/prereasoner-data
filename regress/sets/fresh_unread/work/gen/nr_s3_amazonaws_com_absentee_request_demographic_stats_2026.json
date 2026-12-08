@@ -1,0 +1,66 @@
+{
+ "id": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026",
+ "file": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv",
+ "questions": [
+  {
+   "question": "total absentee requests for the nov 2026 election",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "169290",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv')\nresult = int(df[df['election_dt'] == '11/03/2026']['group_count'].sum())",
+   "qid": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026#1"
+  },
+  {
+   "question": "Across all demographic categories recorded for the November 2026 general election, what was the average number of absentee ballot requests per record, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2.69",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv')\nresult = round(float(df[df['election_dt'] == '11/03/2026']['group_count'].mean()), 2)",
+   "qid": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026#2"
+  },
+  {
+   "question": "how many demographic rows are for green party voters",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "144",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv')\nresult = int((df['party_desc'] == 'GREEN').sum())",
+   "qid": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026#3"
+  },
+  {
+   "question": "How many total absentee ballots were requested across all demographic groups that logged exactly two requests?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "19246",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv')\nresult = int(df[df['group_count'] == 2]['group_count'].sum())",
+   "qid": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026#4"
+  },
+  {
+   "question": "age group with the most demographic records",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Age Over 65",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv')\nresult = str(df.groupby('age_range').size().idxmax())",
+   "qid": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026#5"
+  },
+  {
+   "question": "Are there any records in the file where a primary ballot party is specified?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_s3_amazonaws_com_absentee_request_demographic_stats_2026.csv')\nresult = 'yes' if df['primary_ballot_party'].notna().any() else 'no'",
+   "qid": "nr_s3_amazonaws_com_absentee_request_demographic_stats_2026#6"
+  }
+ ]
+}

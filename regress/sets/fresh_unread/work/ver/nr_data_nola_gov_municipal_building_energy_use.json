@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_nola_gov_municipal_building_energy_use",
+ "answers": [
+  {
+   "id": "nr_data_nola_gov_municipal_building_energy_use#1",
+   "answer": "3192",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\nresult = int((df['ZIP Code'] == 70119).sum())"
+  },
+  {
+   "id": "nr_data_nola_gov_municipal_building_energy_use#2",
+   "answer": "1963.65",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\nresult = round(float(df['Year Built'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_nola_gov_municipal_building_energy_use#3",
+   "answer": "145715.88",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\ncol = 'Direct GHG Emissions (Metric Tons CO2e)'\nresult = round(float(df[df[col] > 0][col].sum()), 2)"
+  },
+  {
+   "id": "nr_data_nola_gov_municipal_building_energy_use#4",
+   "answer": "39.8",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\nresult = round(float(df['ENERGY STAR Score'].dropna().mean()), 1)"
+  },
+  {
+   "id": "nr_data_nola_gov_municipal_building_energy_use#5",
+   "answer": "70119",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\nresult = str(df['ZIP Code'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_nola_gov_municipal_building_energy_use#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_municipal_building_energy_use.csv')\nresult = 'yes' if (df['City'].dropna() == 'New Orleans').all() else 'no'"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+FILE nr_stb_gov_rsam_tables_2021_2024.xlsx (Excel workbook) with 7 sheet(s): ["RSAM", "Table 1 - RSAM", "Table 2 - RVC>180", "RSAM 2024", "RSAM 2023", "RSAM 2022", "RSAM 2021"]
+
+### Sheet "RSAM": 1 rows x 2 columns (Excel rows 1..1, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Year for RSAM Study | B=2024
+
+### Sheet "Table 1 - RSAM": 22 rows x 7 columns (Excel rows 1..22, columns A..G)
+merged cells: B2:G2, K14:K15, F14:F15, B22:G22, B1:G1, G14:G15, E14:E15
+(whole sheet shown; Excel row numbers)
+r1: B=Table 1
+r2: B=RSAM Mark-Up Percentages 2024 - 2021
+r3: (blank)
+r4: A=RR No. | B=Railroad | C=4-Year\nAverage | D=2024 | E=2023 | F=2022 | G=2021
+r5: A=777 | B=BNSF | C=1.996800519 | D=2.385963215 | E=2.038042532 | F=1.815946114 | G=1.747250215
+r6: A=712 | B=CSXT | C=2.015479154 | D=2.253455442 | E=2.078744275 | F=1.940609295 | G=1.789107602
+r7: A=103 | B=GTC | C=3.359049151 | D=3.679069399 | E=3.226199036 | F=3.149869225 | G=3.381058944
+r8: A=555 | B=NS | C=2.370690965 | D=2.572301452 | E=2.870890783 | F=1.954346826 | G=2.085224799
+r9: B=SOO/KCSR | D=4.339495821 | E=4.3
+r10: A=802 | B=UP | C=1.836713756 | D=1.948302282 | E=1.849955885 | F=1.751305596 | G=1.797291262
+r11: (blank)
+r12: B=Contents of Decision
+r13: (blank)
+r14: C=4-Year | E=2023 | F=2022 | G=2021
+r15: B=Railroad | C=Average | D=2024
+r16: B=BNSF | C=1.996800519 | D=2.385963215 | E=2.038042532 | F=1.815946114 | G=1.747250215
+r17: B=CSXT | C=2.015479154 | D=2.253455442 | E=2.078744275 | F=1.940609295 | G=1.789107602
+r18: B=GTC | C=3.359049151 | D=3.679069399 | E=3.226199036 | F=3.149869225 | G=3.381058944
+r19: B=NS | C=2.370690965 | D=2.572301452 | E=2.870890783 | F=1.954346826 | G=2.085224799
+r20: B=SOO/KCSR* | D=4.339495821 | E=4.3
+r21: B=UP | C=1.836713756 | D=1.948302282 | E=1.849955885 | F=1.751305596 | G=1.797291262
+r22: B=* In Canadian Pacific Railway Limited—Control—Kansas City Southern, FD 36500 (STB served M...
+
+### Sheet "Table 2 - RVC>180": 22 rows x 7 columns (Excel rows 1..22, columns A..G)
+merged cells: B22:G22, B2:G2, K14:K15, B1:G1
+(whole sheet shown; Excel row numbers)
+r1: B=Table 2
+r2: B=RVC>180 Percentages 2024 - 2021
+r3: (blank)
+r4: A=RR No. | B=Railroad | C=4-Year\nAverage | D=2024 | E=2023 | F=2022 | G=2021
+r5: A=777 | B=BNSF | C=2.260252817 | D=2.244277471 | E=2.227472451 | F=2.257922092 | G=2.311339252
+r6: A=712 | B=CSXT | C=2.746374235 | D=2.716564527 | E=2.739226307 | F=2.809948972 | G=2.719757132
+r7: A=103 | B=GTC | C=2.847857781 | D=2.897902002 | E=2.883499792 | F=2.877271618 | G=2.732757712
+r8: A=555 | B=NS | C=2.532946225 | D=2.539165265 | E=2.517997603 | F=2.542486032 | G=2.532136
+r9: B=SOO/KCSR | D=2.547895383 | E=2.767841558
+r10: A=802 | B=UP | C=2.505892241 | D=2.525418004 | E=2.48427784 | F=2.474546074 | G=2.539327044
+r11: (blank)
+r12: B=Contents of Decision
+r13: (blank)
+r14: C=4-Year
+r15: B=Railroad | C=Average | D=2024 | E=2023 | F=2022 | G=2021
+r16: B=BNSF | C=2.260252817 | D=2.244277471 | E=2.227472451 | F=2.257922092 | G=2.311339252
+r17: B=CSXT | C=2.746374235 | D=2.716564527 | E=2.739226307 | F=2.809948972 | G=2.719757132
+r18: B=GTC | C=2.847857781 | D=2.897902002 | E=2.883499792 | F=2.877271618 | G=2.732757712
+r19: B=NS | C=2.532946225 | D=2.539165265 | E=2.517997603 | F=2.542486032 | G=2.532136
+r20: B=SOO/KCSR* | D=2.547895383 | E=2.767841558
+r21: B=UP | C=2.505892241 | D=2.525418004 | E=2.48427784 | F=2.474546074 | G=2.539327044
+r22: B=* In Canadian Pacific Railway Limited—Control—Kansas City Southern, FD 36500 (STB served M...
+
+### Sheet "RSAM 2024": 16 rows x 7 columns (Excel rows 1..16, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=2024 RSAM Calculation
+r2: (blank)
+r3: A=(A) | B=(B) | C=(C) | D=(D) | E=(E)=(C)/(D) | F=(F) | G=(G)=[(C)+(F)]/(D)
+r4: C=RVC GE 180
+r5: A=RR No. | B=Railroad | C=Revenue | D=Variable Costs | E=RVC>180 | F=Tax-Adj Shortfall (Surplus) | G=RSAM
+r6: A=103 | B=CN/GTC | C=2509120.081 | D=865840.211 | E=2.897902002 | F=676366.1435 | G=3.679069399
+r7: B=SOO/KCSR | C=1419892.273 | D=557280.445 | E=2.547895383 | F=998423.8891 | G=4.339495821
+r8: A=555 | B=NS | C=4335011.118 | D=1707258.357 | E=2.539165265 | F=56572.03298 | G=2.572301452
+r9: A=712 | B=CSXT | C=6200920.754 | D=2282633.338 | E=2.716564527 | F=-1057108.236 | G=2.253455442
+r10: A=777 | B=BNSF | C=5912705.887 | D=2634569.906 | E=2.244277471 | F=373280.9955 | G=2.385963215
+r11: A=802 | B=UP | C=14115340.23 | D=5589308.466 | E=2.525418004 | F=-3225677.793 | G=1.948302282
+r12: (blank)
+r13: A=Source(s):
+r14: A=Column C:  2024 Carload Waybill Sample.
+r15: A=Column D:  2024 Carload Waybill Sample.
+r16: A=Column F:  '2024 Shortfall (Surplus)' tab.
+
+### Sheet "RSAM 2023": 16 rows x 7 columns (Excel rows 1..16, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=2023 RSAM Calculation
+r2: (blank)
+r3: A=(A) | B=(B) | C=(C) | D=(D) | E=(E)=(C)/(D) | F=(F) | G=(G)=[(C)+(F)]/(D)
+r4: C=RVC GE 180
+r5: A=RR No. | B=Railroad | C=Revenue | D=Variable Costs | E=RVC>180 | F=Tax-Adj Shortfall (Surplus) | G=RSAM
+r6: A=103 | B=CN/GTC | C=2843636.024 | D=986175.214 | E=2.883499792 | F=337961.5002 | G=3.226199036
+r7: B=SOO/KCSR | C=1679644.616 | D=606842.762 | E=2.767841558 | F=930732.0671 | G=4.301570104
+r8: A=555 | B=NS | C=4461486.521 | D=1771839.066 | E=2.517997603 | F=625269.923 | G=2.870890783
+r9: A=712 | B=CSXT | C=6219215.786 | D=2270427.883 | E=2.739226307 | F=-1499576.822 | G=2.078744275
+r10: A=777 | B=BNSF | C=6243015.099 | D=2802735.044 | E=2.227472451 | F=-530921.8727 | G=2.038042532
+r11: A=802 | B=UP | C=13726161.84 | D=5525212.042 | E=2.48427784 | F=-3504763.307 | G=1.849955885
+r12: (blank)
+r13: A=Source(s):
+r14: A=Column C:  2023 Carload Waybill Sample.
+r15: A=Column D:  2023 Carload Waybill Sample.
+r16: A=Column F:  '2023 Shortfall (Surplus)' tab.
+
+### Sheet "RSAM 2022": 17 rows x 7 columns (Excel rows 1..17, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=2022 RSAM Calculation
+r2: (blank)
+r3: A=(A) | B=(B) | C=(C) | D=(D) | E=(E)=(C)/(D) | F=(F) | G=(G)=[(C)+(F)]/(D)
+r4: C=RVC GE 180
+r5: A=RR No. | B=Railroad | C=Revenue | D=Variable Costs | E=RVC>180 | F=Tax-Adj Shortfall (Surplus) | G=RSAM
+r6: A=103 | B=CN/GTC | C=2755858.087 | D=957802.548 | E=2.877271618 | F=261094.683 | G=3.149869225
+r7: A=105 | B=CP/SOO | C=1111311.796 | D=446313.711 | E=2.489979063 | F=-148173.4358 | G=2.157985149
+r8: A=400 | B=KCS | C=512996.875 | D=210230.393 | E=2.440165133 | F=89623.70445 | G=2.866476968
+r9: A=555 | B=NS | C=5610313.293 | D=2206625.021 | E=2.542486032 | F=-1297802.687 | G=1.954346826
+r10: A=712 | B=CSXT | C=5939304.739 | D=2113669.963 | E=2.809948972 | F=-1837497.162 | G=1.940609295
+r11: A=777 | B=BNSF | C=8022327.885 | D=3552969.304 | E=2.257922092 | F=-1570327.085 | G=1.815946114
+r12: A=802 | B=UP | C=14142898.89 | D=5715350.801 | E=2.474546074 | F=-4133573.046 | G=1.751305596
+r13: (blank)
+r14: A=Source(s):
+r15: A=Column C:  2022 Carload Waybill Sample.
+r16: A=Column D:  2022 Carload Waybill Sample.
+r17: A=Column F:  '2022 Shortfall (Surplus)' tab.
+
+### Sheet "RSAM 2021": 17 rows x 7 columns (Excel rows 1..17, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=2021 RSAM Calculation
+r2: (blank)
+r3: A=(A) | B=(B) | C=(C) | D=(D) | E=(E)=(C)/(D) | F=(F) | G=(G)=[(C)+(F)]/(D)
+r4: C=RVC GE 180
+r5: A=RR No. | B=Railroad | C=Revenue | D=Variable Costs | E=RVC>180 | F=Tax-Adj Shortfall (Surplus) | G=RSAM
+r6: A=103 | B=CN/GTC | C=1792627.102 | D=655977.328 | E=2.732757712 | F=425270.91 | G=3.381058944
+r7: A=105 | B=CP/SOO | C=922668.031 | D=359008.621 | E=2.570044219 | F=-165579.9141 | G=2.108829907
+r8: A=400 | B=KCS | C=455365.763 | D=191339.382 | E=2.379885198 | F=133151.4646 | G=3.075776777
+r9: A=555 | B=NS | C=5161326.709 | D=2038329.185 | E=2.532136 | F=-910952.1442 | G=2.085224799
+r10: A=712 | B=CSXT | C=4766795.371 | D=1752654.792 | E=2.719757132 | F=-1631107.358 | G=1.789107602
+r11: A=777 | B=BNSF | C=7735409.345 | D=3346721.75 | E=2.311339252 | F=-1887849.049 | G=1.747250215
+r12: A=802 | B=UP | C=12591383.85 | D=4958551.472 | E=2.539327044 | F=-3679422.619 | G=1.797291262
+r13: (blank)
+r14: A=Source(s):
+r15: A=Column C:  2021 Carload Waybill Sample.
+r16: A=Column D:  2021 Carload Waybill Sample.
+r17: A=Column F:  '2021 Shortfall (Surplus)' tab.

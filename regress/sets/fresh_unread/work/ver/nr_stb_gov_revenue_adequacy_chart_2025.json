@@ -1,0 +1,35 @@
+{
+ "id": "nr_stb_gov_revenue_adequacy_chart_2025",
+ "answers": [
+  {
+   "id": "nr_stb_gov_revenue_adequacy_chart_2025#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\nheader_row = df.iloc[1]\nyear_col = 0\ncost_col = [c for c in df.columns if 'Cost of Capital' in str(header_row[c])][0]\ncsx_col = [c for c in df.columns if 'CSX' in str(header_row[c])][0]\n\ndata = df.iloc[4:30].copy()\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[cost_col] = pd.to_numeric(data[cost_col], errors='coerce')\ndata[csx_col] = pd.to_numeric(data[csx_col], errors='coerce')\n\nfiltered = data[(data[year_col] >= 2000) & (data[year_col] <= 2025)]\nresult = int((filtered[csx_col] >= filtered[cost_col]).sum())"
+  },
+  {
+   "id": "nr_stb_gov_revenue_adequacy_chart_2025#2",
+   "answer": "0.10258",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\nheader_row = df.iloc[1]\nyear_col = 0\ncost_col = [c for c in df.columns if 'Cost of Capital' in str(header_row[c])][0]\n\ndata = df.iloc[4:30].copy()\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[cost_col] = pd.to_numeric(data[cost_col], errors='coerce')\n\nfiltered = data[(data[year_col] >= 2021) & (data[year_col] <= 2025)]\nresult = float(filtered[cost_col].mean())"
+  },
+  {
+   "id": "nr_stb_gov_revenue_adequacy_chart_2025#3",
+   "answer": "0.8425",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\nheader_row = df.iloc[1]\nyear_col = 0\nup_col = [c for c in df.columns if 'Union Pacific' in str(header_row[c])][0]\n\ndata = df.iloc[4:30].copy()\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[up_col] = pd.to_numeric(data[up_col], errors='coerce')\n\nfiltered = data[(data[year_col] >= 2021) & (data[year_col] <= 2025)]\nresult = float(filtered[up_col].sum())"
+  },
+  {
+   "id": "nr_stb_gov_revenue_adequacy_chart_2025#4",
+   "answer": "0.07464",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\nheader_row = df.iloc[1]\nyear_col = 0\ngt_col = [c for c in df.columns if 'Grand Trunk' in str(header_row[c])][0]\n\ndata = df.iloc[4:30].copy()\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[gt_col] = pd.to_numeric(data[gt_col], errors='coerce')\n\nfiltered = data[(data[year_col] >= 2021) & (data[year_col] <= 2025)]\nresult = float(filtered[gt_col].mean())"
+  },
+  {
+   "id": "nr_stb_gov_revenue_adequacy_chart_2025#5",
+   "answer": "2022",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\nheader_row = df.iloc[1]\nyear_col = 0\nup_col = [c for c in df.columns if 'Union Pacific' in str(header_row[c])][0]\n\ndata = df.iloc[4:30].copy()\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[up_col] = pd.to_numeric(data[up_col], errors='coerce')\n\nfiltered = data[(data[year_col] >= 2000) & (data[year_col] <= 2025)]\nbest_year = filtered.loc[filtered[up_col].idxmax(), year_col]\nresult = str(int(best_year))"
+  },
+  {
+   "id": "nr_stb_gov_revenue_adequacy_chart_2025#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_revenue_adequacy_chart_2025.xlsx', sheet_name='Revenue Adequacy', header=None)\nheader_row = df.iloc[1]\nyear_col = 0\nup_col = [c for c in df.columns if 'Union Pacific' in str(header_row[c])][0]\ncsx_col = [c for c in df.columns if 'CSX' in str(header_row[c])][0]\n\ndata = df.iloc[4:30].copy()\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[up_col] = pd.to_numeric(data[up_col], errors='coerce')\ndata[csx_col] = pd.to_numeric(data[csx_col], errors='coerce')\n\nrow_2025 = data[data[year_col] == 2025].iloc[0]\nresult = 'yes' if row_2025[up_col] > row_2025[csx_col] else 'no'"
+  }
+ ]
+}

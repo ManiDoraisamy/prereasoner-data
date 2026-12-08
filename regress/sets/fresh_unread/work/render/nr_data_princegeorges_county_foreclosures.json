@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_princegeorges_county_foreclosures.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 78657,
+   "cols": 10,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 14898
+}

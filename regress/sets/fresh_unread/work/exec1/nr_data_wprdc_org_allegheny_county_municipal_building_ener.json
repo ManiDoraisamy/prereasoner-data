@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_wprdc_org_allegheny_county_municipal_building_ener",
+ "file": "nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx",
+ "questions": [
+  {
+   "question": "number of entries with area greater than 0 sq ft",
+   "sheet": "Municipal Building Energy and W",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "230",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nresult = int((df['Area (SqFt)'] > 0).sum())",
+   "qid": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#1",
+   "pass1": true,
+   "result": 230,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average area in square feet for buildings with size above zero",
+   "sheet": "Municipal Building Energy and W",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "74592",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nresult = float(df[df['Area (SqFt)'] > 0]['Area (SqFt)'].mean())",
+   "qid": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#2",
+   "pass1": true,
+   "result": 74592.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total energy cost for allegheny county medical examiner 2010 through 2014",
+   "sheet": "Municipal Building Energy and W",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2120919",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nresult = int(df[df['Site'] == 'Allegheny County Medical Examiner']['Total Energy Cost ($)'].sum())",
+   "qid": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#3",
+   "pass1": true,
+   "result": 2120919,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average annual water expenditure in dollars for the Allegheny County Medical Examiner facility between 2010 and 2014?",
+   "sheet": "Municipal Building Energy and W",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "14820.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nresult = round(float(df[df['Site'] == 'Allegheny County Medical Examiner']['Water Cost ($)'].mean()), 2)",
+   "qid": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#4",
+   "pass1": true,
+   "result": 14820.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three county departments have the greatest number of facility listings in the dataset?",
+   "sheet": "Municipal Building Energy and W",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Public Works\", \"Parks\", \"Facilities\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nresult = df['Department'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#5",
+   "pass1": true,
+   "result": [
+    "Public Works",
+    "Parks",
+    "Facilities"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In which year did the Allegheny County Medical Examiner facility record its highest total energy cost?",
+   "sheet": "Municipal Building Energy and W",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2010",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_allegheny_county_municipal_building_ener.xlsx', sheet_name='Municipal Building Energy and W')\nmed = df[df['Site'] == 'Allegheny County Medical Examiner']\nresult = str(med.loc[med['Total Energy Cost ($)'].idxmax(), 'Year'])",
+   "qid": "nr_data_wprdc_org_allegheny_county_municipal_building_ener#6",
+   "pass1": true,
+   "result": "2010",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

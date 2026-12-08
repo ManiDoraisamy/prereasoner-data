@@ -1,0 +1,35 @@
+{
+ "id": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020",
+ "answers": [
+  {
+   "id": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#4",
+   "answer": "21924930",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df[0].astype(str).str.strip().str.upper() == 'STATE'].index[0]\nheaders = df.iloc[header_idx].astype(str).str.strip().tolist()\ndf_data = df.iloc[header_idx + 1:].copy()\ndf_data.columns = headers\ntotal_row = df_data[df_data['STATE'].astype(str).str.strip().str.upper() == 'TOTAL']\nyear_cols = [c for c in headers if c not in ['STATE', 'COUNTY', 'FIPS'] and c != 'nan']\nresult = int(total_row[year_cols].apply(pd.to_numeric).sum(axis=1).values[0])"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#1",
+   "answer": "354",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('COUNTY').any() and r.astype(str).str.contains('STATE').any(), axis=1)].index[0]\ncols = [str(x).strip()[:-2] if str(x).strip().endswith('.0') else str(x).strip() for x in df.iloc[header_idx]]\ndf_data = df.iloc[header_idx+1:].copy()\ndf_data.columns = cols\n\ndf_counties = df_data[df_data['COUNTY'].notna() & (df_data['STATE'].astype(str).str.upper().str.strip() != 'TOTAL')]\nresult = int((pd.to_numeric(df_counties['2020'], errors='coerce') == 0).sum())"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#2",
+   "answer": "5350732",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('COUNTY').any() and r.astype(str).str.contains('STATE').any(), axis=1)].index[0]\ncols = [str(x).strip()[:-2] if str(x).strip().endswith('.0') else str(x).strip() for x in df.iloc[header_idx]]\ndf_data = df.iloc[header_idx+1:].copy()\ndf_data.columns = cols\n\ntotal_row = df_data[df_data['STATE'].astype(str).str.upper().str.strip() == 'TOTAL']\nresult = int(pd.to_numeric(total_row['2020'].values[0]))"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#3",
+   "answer": "1812022",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('COUNTY').any() and r.astype(str).str.contains('STATE').any(), axis=1)].index[0]\ncols = [str(x).strip()[:-2] if str(x).strip().endswith('.0') else str(x).strip() for x in df.iloc[header_idx]]\ndf_data = df.iloc[header_idx+1:].copy()\ndf_data.columns = cols\n\ntotal_row = df_data[df_data['STATE'].astype(str).str.upper().str.strip() == 'TOTAL']\nyears = [str(y) for y in range(2020, 2031)]\nvalues = [pd.to_numeric(total_row[y].values[0]) for y in years]\nresult = float(sum(values) / len(values))"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#5",
+   "answer": "BEAVER",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('COUNTY').any() and r.astype(str).str.contains('STATE').any(), axis=1)].index[0]\ncols = [str(x).strip()[:-2] if str(x).strip().endswith('.0') else str(x).strip() for x in df.iloc[header_idx]]\ndf_data = df.iloc[header_idx+1:].copy()\ndf_data.columns = cols\n\nok = df_data[df_data['STATE'].astype(str).str.upper().str.strip() == 'OKLAHOMA']\nbeaver = pd.to_numeric(ok[ok['COUNTY'].astype(str).str.upper().str.strip() == 'BEAVER']['2020'].values[0])\ncimarron = pd.to_numeric(ok[ok['COUNTY'].astype(str).str.upper().str.strip() == 'CIMARRON']['2020'].values[0])\nresult = 'BEAVER' if beaver > cimarron else 'CIMARRON'"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_contract_expirations_by_county_2020#6",
+   "answer": "2028",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_contract_expirations_by_county_2020.xlsx', sheet_name='EXPIRECOUNTY', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('COUNTY').any() and r.astype(str).str.contains('STATE').any(), axis=1)].index[0]\ncols = [str(x).strip()[:-2] if str(x).strip().endswith('.0') else str(x).strip() for x in df.iloc[header_idx]]\ndf_data = df.iloc[header_idx+1:].copy()\ndf_data.columns = cols\n\ntotal_row = df_data[df_data['STATE'].astype(str).str.upper().str.strip() == 'TOTAL']\nyears = [str(y) for y in range(2020, 2031)]\ntotals = {y: pd.to_numeric(total_row[y].values[0]) for y in years}\nresult = min(totals, key=totals.get)"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax",
+ "file": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx",
+ "questions": [
+  {
+   "question": "number of tax categories with over one million dollars in revenue",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[1] == 'Type of Tax'].index[0]\ntotal_idx = df[df[1] == 'Total:'].index[0]\ndata = df.iloc[header_idx + 1:total_idx].dropna(subset=[1])\ntotals = pd.to_numeric(data[9], errors='coerce').fillna(0)\nresult = int((totals > 1000000).sum())",
+   "qid": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#1"
+  },
+  {
+   "question": "total revenue from tax categories generating under 500,000 dollars",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1484747.83",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[1] == 'Type of Tax'].index[0]\ntotal_idx = df[df[1] == 'Total:'].index[0]\ndata = df.iloc[header_idx + 1:total_idx].dropna(subset=[1])\ntotals = pd.to_numeric(data[9], errors='coerce').fillna(0)\nresult = round(float(totals[totals < 500000].sum()), 2)",
+   "qid": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#2"
+  },
+  {
+   "question": "What was the average revenue collected across all tax categories that brought in at least one million dollars?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6714744.16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[1] == 'Type of Tax'].index[0]\ntotal_idx = df[df[1] == 'Total:'].index[0]\ndata = df.iloc[header_idx + 1:total_idx].dropna(subset=[1])\ntotals = pd.to_numeric(data[9], errors='coerce').fillna(0)\nover_1m = totals[totals >= 1000000]\nresult = round(float(over_1m.mean()), 2)",
+   "qid": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#3"
+  },
+  {
+   "question": "What was the total revenue collected from tax sources that generated between $100,000 and $1,000,000?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2262997.88",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[1] == 'Type of Tax'].index[0]\ntotal_idx = df[df[1] == 'Total:'].index[0]\ndata = df.iloc[header_idx + 1:total_idx].dropna(subset=[1])\ntotals = pd.to_numeric(data[9], errors='coerce').fillna(0)\nfiltered = totals[(totals >= 100000) & (totals <= 1000000)]\nresult = round(float(filtered.sum()), 2)",
+   "qid": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#4"
+  },
+  {
+   "question": "top 3 tax types by revenue",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Sales Tax\", \"Ad Valorem\", \"Local Sales Tax\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[1] == 'Type of Tax'].index[0]\ntotal_idx = df[df[1] == 'Total:'].index[0]\ndata = df.iloc[header_idx + 1:total_idx].dropna(subset=[1]).copy()\ndata[9] = pd.to_numeric(data[9], errors='coerce').fillna(0)\ntop3 = data.sort_values(by=9, ascending=False).head(3)\nresult = top3[1].tolist()",
+   "qid": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#5"
+  },
+  {
+   "question": "Between Homestead and TVA, which tax source generated higher revenue for the city?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Homestead",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\nheader_idx = df[df[1] == 'Type of Tax'].index[0]\ntotal_idx = df[df[1] == 'Total:'].index[0]\ndata = df.iloc[header_idx + 1:total_idx].dropna(subset=[1]).copy()\ndata[9] = pd.to_numeric(data[9], errors='coerce').fillna(0)\ntax_dict = dict(zip(data[1].str.strip(), data[9]))\nresult = \"Homestead\" if tax_dict.get(\"Homestead\", 0) > tax_dict.get(\"TVA\", 0) else \"TVA\"",
+   "qid": "nr_dor_ms_gov_columbus_city_fy24_annual_report_of_tax#6"
+  }
+ ]
+}

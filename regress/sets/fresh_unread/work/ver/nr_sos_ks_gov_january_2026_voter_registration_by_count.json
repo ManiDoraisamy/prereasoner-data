@@ -1,0 +1,35 @@
+{
+ "id": "nr_sos_ks_gov_january_2026_voter_registration_by_count",
+ "answers": [
+  {
+   "id": "nr_sos_ks_gov_january_2026_voter_registration_by_count#1",
+   "answer": "581138",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By Congressional District')\nresult = int(df[df['Party'] == 'Unaffiliated']['Registered Voters'].sum())"
+  },
+  {
+   "id": "nr_sos_ks_gov_january_2026_voter_registration_by_count#2",
+   "answer": "89705.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By State Board of Ed.')\nreps = df[(df['Party'] == 'Republican') & (df['KS State Board of Education District'].str.startswith('State Board of Education'))]\nresult = float(reps['Registered Voters'].mean())"
+  },
+  {
+   "id": "nr_sos_ks_gov_january_2026_voter_registration_by_count#3",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By KS Senate')\nfiltered = df[(df['KS State Senate District'].str.startswith('Kansas Senate')) & (df['Party'] == 'Democratic') & (df['Registered Voters'] > 15000)]\nresult = len(filtered)"
+  },
+  {
+   "id": "nr_sos_ks_gov_january_2026_voter_registration_by_count#4",
+   "answer": "1024",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By State Board of Ed.')\nresult = int(df[(df['Party'] == 'United Kansas') & (df['KS State Board of Education District'].str.startswith('State Board of Education'))]['Registered Voters'].sum())"
+  },
+  {
+   "id": "nr_sos_ks_gov_january_2026_voter_registration_by_count#5",
+   "answer": "U.S. Representative 3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By Congressional District')\ndems = df[(df['Party'] == 'Democratic') & (df['U.S. Congressional District'].str.startswith('U.S. Representative'))]\nresult = str(dems.loc[dems['Registered Voters'].idxmax()]['U.S. Congressional District'])"
+  },
+  {
+   "id": "nr_sos_ks_gov_january_2026_voter_registration_by_count#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx', sheet_name='By State Board of Ed.')\nd2 = df[df['KS State Board of Education District'] == 'State Board of Education 2']\ndem = d2[d2['Party'] == 'Democratic']['Registered Voters'].values[0]\nrep = d2[d2['Party'] == 'Republican']['Registered Voters'].values[0]\nresult = 'yes' if dem > rep else 'no'"
+  }
+ ]
+}

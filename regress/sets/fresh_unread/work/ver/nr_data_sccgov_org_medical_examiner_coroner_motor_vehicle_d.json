@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d",
+ "answers": [
+  {
+   "id": "nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d#1",
+   "answer": "47.15",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d.csv')\nresult = round(float(df['Age'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d#2",
+   "answer": "71944",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d.csv')\nresult = int(df['Age'].sum())"
+  },
+  {
+   "id": "nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d#3",
+   "answer": "64",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d.csv')\nresult = int((df['Case Status'] == 'Open').sum())"
+  },
+  {
+   "id": "nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d#4",
+   "answer": "71",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d.csv')\nresult = int(df['Manner of Death'].isin(['Suicide', 'Homicide']).sum())"
+  },
+  {
+   "id": "nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d#5",
+   "answer": "[\"San Jose\", \"Stanford\", \"Gilroy\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d.csv')\nresult = df['Death City'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d#6",
+   "answer": "Accident",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_sccgov_org_medical_examiner_coroner_motor_vehicle_d.csv')\nresult = df['Manner of Death'].value_counts().index[0]"
+  }
+ ]
+}

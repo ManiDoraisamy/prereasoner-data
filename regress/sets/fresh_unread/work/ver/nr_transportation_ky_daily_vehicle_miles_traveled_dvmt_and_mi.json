@@ -1,0 +1,30 @@
+{
+ "id": "nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi",
+ "answers": [
+  {
+   "id": "nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi#1",
+   "answer": "16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi.xlsx', sheet_name='2025', header=None)\ncounties = df.iloc[7:127].copy()\nresult = int((pd.to_numeric(counties[3]) >= 2000).sum())"
+  },
+  {
+   "id": "nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi#3",
+   "answer": "[\"JEFFERSON\", \"FAYETTE\", \"WARREN\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi.xlsx', sheet_name='2025', header=None)\ncounties = df.iloc[7:127].copy()\ncounties[3] = pd.to_numeric(counties[3])\ntop3 = counties.sort_values(by=3, ascending=False).iloc[:3]\nresult = list(top3[1])"
+  },
+  {
+   "id": "nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi#4",
+   "answer": "667.761",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi.xlsx', sheet_name='2025', header=None)\ncounties = df.iloc[7:127].copy()\nresult = float(pd.to_numeric(counties[33]).mean())"
+  },
+  {
+   "id": "nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi#5",
+   "answer": "18970",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi.xlsx', sheet_name='2025', header=None)\ncounties = df.iloc[7:127].copy()\nsub = counties[counties[2].astype(str).str.strip() == 'R/U/Uz']\nresult = int(pd.to_numeric(sub[3]).sum())"
+  },
+  {
+   "id": "nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi#6",
+   "answer": "PULASKI",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_transportation_ky_daily_vehicle_miles_traveled_dvmt_and_mi.xlsx', sheet_name='2025', header=None)\ncounties = df.iloc[7:127].copy()\nhardin_miles = pd.to_numeric(counties[counties[1] == 'HARDIN'][33]).iloc[0]\npulaski_miles = pd.to_numeric(counties[counties[1] == 'PULASKI'][33]).iloc[0]\nresult = 'HARDIN' if hardin_miles > pulaski_miles else 'PULASKI'"
+  }
+ ]
+}

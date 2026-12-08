@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025",
+ "file": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx",
+ "questions": [
+  {
+   "question": "total taxable sales across all statewide retail trade industries (naics starting with 44 or 45) in 2025",
+   "sheet": "State",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "71652976052",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='State', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('NAICS Classification').any(), axis=1)].index[0]\nnaics_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('NAICS')].index[0]\namt_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Amount')].index[0]\n\ndata = df.iloc[header_idx + 1:].copy()\nvalid = data[naics_col].astype(str).str.strip().str.match(r'^\\d{3}$').fillna(False)\ndata = data[valid]\nretail = data[data[naics_col].astype(str).str.startswith(('44', '45'))]\nresult = int(retail[amt_col].astype(float).sum())",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#1"
+  },
+  {
+   "question": "number of statewide business categories with more than 1,000 dealers in 2025",
+   "sheet": "State",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='State', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('NAICS Classification').any(), axis=1)].index[0]\nnaics_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('NAICS')].index[0]\ndealers_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Number of Dealers')].index[0]\n\ndata = df.iloc[header_idx + 1:].copy()\nvalid = data[naics_col].astype(str).str.strip().str.match(r'^\\d{3}$').fillna(False)\ndata = data[valid]\nresult = int((data[dealers_col].astype(float) > 1000).sum())",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#2"
+  },
+  {
+   "question": "What was the average number of dealers per wholesale trade classification (NAICS codes starting with 42) in Virginia cities during 2025?",
+   "sheet": "Virginia Cities",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "332.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='Virginia Cities', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('NAICS Classification').any(), axis=1)].index[0]\nnaics_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('NAICS')].index[0]\ndealers_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Number of Dealers')].index[0]\n\ndata = df.iloc[header_idx + 1:].copy()\nvalid = data[naics_col].astype(str).str.strip().str.match(r'^\\d{3}$').fillna(False)\ndata = data[valid]\nwholesale = data[data[naics_col].astype(str).str.startswith('42')]\nresult = float(wholesale[dealers_col].astype(float).mean())",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#3"
+  },
+  {
+   "question": "total dealers across all wholesale trade categories (naics 421 through 425) in virginia counties in 2025",
+   "sheet": "Virginia Counties",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3224",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='Virginia Counties', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('NAICS Classification').any(), axis=1)].index[0]\nnaics_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('NAICS')].index[0]\ndealers_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Number of Dealers')].index[0]\n\ndata = df.iloc[header_idx + 1:].copy()\nvalid = data[naics_col].astype(str).str.strip().str.match(r'^\\d{3}$').fillna(False)\ndata = data[valid]\nwholesale = data[data[naics_col].astype(str).str.startswith('42')]\nresult = int(wholesale[dealers_col].astype(float).sum())",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#4"
+  },
+  {
+   "question": "Which three business classifications had the highest taxable sales amounts statewide in 2025?",
+   "sheet": "State",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Food and Beverage Stores (includes VA ABC Stores)\", \"Food Services and Drinking Places\", \"General Merchandise Stores\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='State', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('NAICS Classification').any(), axis=1)].index[0]\nnaics_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('NAICS')].index[0]\nclass_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Business Classification')].index[0]\namt_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Amount')].index[0]\n\ndata = df.iloc[header_idx + 1:].copy()\nvalid = data[naics_col].astype(str).str.strip().str.match(r'^\\d{3}$').fillna(False)\ndata = data[valid].copy()\ndata[amt_col] = data[amt_col].astype(float)\ntop3 = data.sort_values(by=amt_col, ascending=False).head(3)\nresult = top3[class_col].str.strip().tolist()",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#5"
+  },
+  {
+   "question": "Between Gasoline Stations and Clothing and Clothing Accessories Stores, which sector generated a higher taxable sales amount statewide in 2025?",
+   "sheet": "State",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Clothing and Clothing Accessories Stores",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx', sheet_name='State', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('NAICS Classification').any(), axis=1)].index[0]\nclass_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Business Classification')].index[0]\namt_col = df.iloc[header_idx][df.iloc[header_idx].astype(str).str.contains('Amount')].index[0]\n\ngas_amt = df.loc[df[class_col].astype(str).str.strip() == 'Gasoline Stations', amt_col].values[0]\nclothing_amt = df.loc[df[class_col].astype(str).str.strip() == 'Clothing and Clothing Accessories Stores', amt_col].values[0]\nresult = 'Clothing and Clothing Accessories Stores' if float(clothing_amt) > float(gas_amt) else 'Gasoline Stations'",
+   "qid": "nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025#6"
+  }
+ ]
+}

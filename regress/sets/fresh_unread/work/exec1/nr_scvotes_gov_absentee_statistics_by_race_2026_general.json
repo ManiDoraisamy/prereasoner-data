@@ -1,0 +1,94 @@
+{
+ "id": "nr_scvotes_gov_absentee_statistics_by_race_2026_general",
+ "file": "nr_scvotes_gov_absentee_statistics_by_race_2026_general.xlsx",
+ "questions": [
+  {
+   "question": "counties where over 1,000 total ballots were issued for all voters",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "15",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_absentee_statistics_by_race_2026_general.xlsx', sheet_name='Sheet1', header=None)\ncounties = df[df[1].astype(str).str.match(r'^\\d{2}-')].copy()\nresult = int((counties[8] > 1000).sum())",
+   "qid": "nr_scvotes_gov_absentee_statistics_by_race_2026_general#1",
+   "pass1": true,
+   "result": 15,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total military and overseas (uocava) ballots returned before deadline in counties issuing at least 100 uocava ballots",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3592",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_absentee_statistics_by_race_2026_general.xlsx', sheet_name='Sheet1', header=None)\ncounties = df[df[1].astype(str).str.match(r'^\\d{2}-')].copy()\nsub = counties[counties[24] >= 100]\nresult = int(sub[25].sum())",
+   "qid": "nr_scvotes_gov_absentee_statistics_by_race_2026_general#2",
+   "pass1": true,
+   "result": 3592,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 counties by total absentee applications issued",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"10-CHARLESTON\", \"23-GREENVILLE\", \"40-RICHLAND\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_absentee_statistics_by_race_2026_general.xlsx', sheet_name='Sheet1', header=None)\ncounties = df[df[1].astype(str).str.match(r'^\\d{2}-')].copy()\ntop3 = counties.sort_values(by=4, ascending=False).head(3)\nresult = top3[1].tolist()",
+   "qid": "nr_scvotes_gov_absentee_statistics_by_race_2026_general#3",
+   "pass1": true,
+   "result": [
+    "10-CHARLESTON",
+    "23-GREENVILLE",
+    "40-RICHLAND"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In counties where more than 500 absentee applications were issued to Black voters, what was the total number of ballots returned before the deadline by Black voters?",
+   "sheet": "Sheet2",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6868",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_absentee_statistics_by_race_2026_general.xlsx', sheet_name='Sheet2', header=None)\ncounties = df[df[1].astype(str).str.match(r'^\\d{2}-')].copy()\nsub = counties[counties[4] > 500]\nresult = int(sub[9].sum())",
+   "qid": "nr_scvotes_gov_absentee_statistics_by_race_2026_general#4",
+   "pass1": true,
+   "result": 6868,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average number of total absentee ballots issued per county across the state, rounded to two decimal places?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1063.28",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_absentee_statistics_by_race_2026_general.xlsx', sheet_name='Sheet1', header=None)\ncounties = df[df[1].astype(str).str.match(r'^\\d{2}-')].copy()\nresult = round(float(counties[8].mean()), 2)",
+   "qid": "nr_scvotes_gov_absentee_statistics_by_race_2026_general#5",
+   "pass1": true,
+   "result": 1063.28,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Aiken and Anderson counties, which had more absentee applications issued to White voters?",
+   "sheet": "Sheet3",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "04-ANDERSON",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_scvotes_gov_absentee_statistics_by_race_2026_general.xlsx', sheet_name='Sheet3', header=None)\ncounties = df[df[1].astype(str).str.match(r'^\\d{2}-')].copy()\ntarget = counties[counties[1].str.contains('AIKEN') | counties[1].str.contains('ANDERSON')]\nresult = str(target.sort_values(by=4, ascending=False).iloc[0][1])",
+   "qid": "nr_scvotes_gov_absentee_statistics_by_race_2026_general#6",
+   "pass1": true,
+   "result": "04-ANDERSON",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

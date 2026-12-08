@@ -1,0 +1,35 @@
+{
+ "id": "nr_oklahoma_gov_2026_apportionment_dollar_chart",
+ "answers": [
+  {
+   "id": "nr_oklahoma_gov_2026_apportionment_dollar_chart#1",
+   "answer": "881549628.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\ntotals_idx = df[df[7].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\ndata = df.iloc[8:totals_idx]\nag_col = 32  # Column AG: Education Reform Revolving Fund\nvals = pd.to_numeric(data[ag_col], errors='coerce').dropna()\nresult = float(vals[vals > 50000000].sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_2026_apportionment_dollar_chart#2",
+   "answer": "1774625.33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\ntotals_idx = df[df[7].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\ndata = df.iloc[8:totals_idx]\nw_col = 22  # Column W: Oklahoma Aeronautics Revolving Fund\nvals = pd.to_numeric(data[w_col], errors='coerce').dropna()\nresult = float(vals[vals > 0].mean())"
+  },
+  {
+   "id": "nr_oklahoma_gov_2026_apportionment_dollar_chart#3",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\ntotals_idx = df[df[7].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\ndata = df.iloc[8:totals_idx]\nak_col = 36  # Column AK: Teacher Retirement System\nvals = pd.to_numeric(data[ak_col], errors='coerce').dropna()\nresult = int((vals > 0).sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_2026_apportionment_dollar_chart#4",
+   "answer": "462689383.34",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\ntotals_idx = df[df[7].astype(str).str.strip().str.upper() == 'TOTALS'].index[0]\ndata = df.iloc[8:totals_idx]\nak_col = 36  # Column AK: Teacher Retirement System\nvals = pd.to_numeric(data[ak_col], errors='coerce').dropna()\nresult = float(vals[vals > 10000000].sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_2026_apportionment_dollar_chart#5",
+   "answer": "INCOME TAX - CORPORATE",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\nag_col = 32\nh_col = 7\ncorp_val = df[df[h_col].astype(str).str.strip() == 'INCOME TAX - CORPORATE'][ag_col].values[0]\nuse_val = df[df[h_col].astype(str).str.strip() == 'USE TAX'][ag_col].values[0]\nresult = 'INCOME TAX - CORPORATE' if float(corp_val) > float(use_val) else 'USE TAX'"
+  },
+  {
+   "id": "nr_oklahoma_gov_2026_apportionment_dollar_chart#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_2026_apportionment_dollar_chart.xlsx', sheet_name='26$chart', header=None)\nh_col = 7\nm_col = 12  # General Revenue Fund\nrow = df[df[h_col].astype(str).str.strip() == 'AIRCRAFT EXCISE']\nval = float(row[m_col].values[0])\nresult = 'yes' if val > 0 else 'no'"
+  }
+ ]
+}

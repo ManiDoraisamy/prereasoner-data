@@ -1,0 +1,88 @@
+FILE nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv (CSV). pandas.read_csv gives 11286 data rows x 9 columns.
+Columns and pandas dtypes: Fiscal Year (int64); Applicant: Applicant Name (str); Applicant: Zip (str); Application: Application Name (str); Grant Program (str); Awarded Amount (float64); Payment Authorization Date (str); Term Start Date (str); Term End Date (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Fiscal Year | B=Applicant: Applicant Name | C=Applicant: Zip | D=Application: Application Name | E=Grant Program | F=Awarded Amount | G=Payment Authorization Date | H=Term Start Date | I=Term End Date
+r2: A=2025 | B=Dominican University Performing Arts Center | C=60305 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=20450 | G=12/2/24 | H=12/15/24 | I=8/31/25
+r3: A=2025 | B=Open Space Arts | C=60625 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=2500 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r4: A=2025 | B=Quad City Symphony Orchestra Association | C=61265 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=50000 | G=12/3/24 | H=12/1/24 | I=8/31/25
+r5: A=2025 | B=McLean County Arts Center | C=61701 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=15000 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r6: A=2025 | B=Carbondale Community Arts Inc | C=62901 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=20000 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r7: A=2025 | B=The Morton Arboretum | C=60532 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=55000 | G=11/27/24 | H=12/15/24 | I=8/31/25
+r8: A=2025 | B=Danville Light Opera Company, Inc. | C=61834 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=5250 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r9: A=2025 | B=Kokandy Productions | C=60622 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=10000 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r10: A=2025 | B=Third Coast Percussion, NFP | C=60618 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=25000 | G=11/27/24 | H=12/15/24 | I=8/31/25
+r11: A=2025 | B=Governors State University | C=60484 | D=CPA: General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=30000 | G=11/27/24 | H=12/15/24 | I=8/31/25
+r12: A=2025 | B=Arts Connection of Central IL | C=62401 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=50000 | G=11/26/24 | H=12/15/24 | I=8/31/25
+r13: A=2025 | B=COLUMBIA COLLEGE | C=60605 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=40000 | G=12/3/24 | H=12/15/24 | I=8/31/25
+r14: A=2025 | B=Governors State University | C=60484 | D=theNATE: General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=12950 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r15: A=2025 | B=Beyond This Point Performing | C=60618 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=2500 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r16: A=2025 | B=Union Street Gallery | C=60411 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=5000 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r17: A=2025 | B=Tall Grass Arts Association | C=60466 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=10000 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r18: A=2025 | B=Hub-Arts and Cultural Center | C=62681 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=5000 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r19: A=2025 | B=Kaufherr Members Resource Center | C=60611 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=5000 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r20: A=2025 | B=Yang and Olivia Arts | C=60452 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=2500 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r21: A=2025 | B=Erasing the Distance | C=60622 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=6250 | G=12/10/24 | H=12/1/24 | I=8/31/25
+r22: A=2025 | B=Lawyers for the Creative Arts | C=60601 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=16650 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r23: A=2025 | B=Chicago Independent Radio Project | C=60618 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=11950 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r24: A=2025 | B=Thompson Street Opera Company | C=60660 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=2500 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r25: A=2025 | B=Roman Susan Art Foundation NFP | C=60640 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=2500 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r26: A=2025 | B=HYDE PARK SCHOOL OF DANCE | C=60637 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=35000 | G=11/27/24 | H=12/15/24 | I=8/31/25
+r27: A=2025 | B=Glen Ellyn-Wheaton Community Chorale | C=60138 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=2500 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r28: A=2025 | B=Uprising Theater | C=60656 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=5000 | G=12/6/24 | H=12/15/24 | I=8/31/25
+r29: A=2025 | B=Strategy for Access Foundation NFP | C=60615 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=20000 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r30: A=2025 | B=Ballet Folklorico de Chicago | C=60641 | D=General Operating Support & Youth Employment-2025 5/30/2024 | E=General Operating Support & Youth Employment-2025 | F=10000 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r31: A=2025 | B=Crystal Lake Community Band | C=60039 | D=General Operating Support & Youth Employment-2025 5/31/2024 | E=General Operating Support & Youth Employment-2025 | F=2500 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r32: A=2025 | B=Rendezvous Arts | C=60618 | D=General Operating Support & Youth Employment-2025 5/31/2024 | E=General Operating Support & Youth Employment-2025 | F=2500 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r33: A=2025 | B=Further Jazz, Inc. | C=61761 | D=General Operating Support & Youth Employment-2025 5/31/2024 | E=General Operating Support & Youth Employment-2025 | F=2500 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r34: A=2025 | B=Acting Out Theatre Co | C=60915 | D=General Operating Support & Youth Employment-2025 5/31/2024 | E=General Operating Support & Youth Employment-2025 | F=2500 | G=12/10/24 | H=11/15/24 | I=8/31/25
+r35: A=2025 | B=MUSIC THEATER WORKS | C=60091 | D=General Operating Support & Youth Employment-2025 5/31/2024 | E=General Operating Support & Youth Employment-2025 | F=50000 | G=12/5/24 | H=12/15/24 | I=8/31/25
+... sampled rows:
+r2337: A=2024 | B=WQPT-TV Western Illinois University | C=61455 | D=PRTV Operating FY24 2/29/2024 | E=PRTV Operating Grant FY24 | F=41000 | G=6/11/24 | H=6/20/24 | I=8/31/24
+r2555: A=2023 | B=The Joffrey Ballet | C=60601 | D=Rebuild - Construction Ready 8/8/2022 | E=Rebuild - Construction Ready | F=250000 | G=12/14/22 | H=12/20/22 | I=9/30/23
+r2888: A=2023 | B=First Floor Theater | C=60622 | D=General Operating Support - 2023 2/14/2022 | E=General Operating Support - 2023 | F=5300 | G=8/31/22 | H=10/1/22 | I=8/31/23
+r2896: A=2023 | B=Midwest Film Inc. | C=60608 | D=General Operating Support - 2023 3/2/2022 | E=General Operating Support - 2023 | F=2700 | G=9/12/22 | H=10/1/22 | I=8/31/23
+r2985: A=2023 | B=WQPT-TV Western Illinois University | C=61455 | D=General Operating Support - 2023 2/24/2022 | E=General Operating Support - 2023 | F=18900 | G=9/14/22 | H=10/1/22 | I=8/31/23
+r3406: A=2023 | B=Galena Center for the Arts Inc | C=61036 | D=Summer Youth Employment - 2023 11/23/2022 | E=Summer Youth Employment - 2023 | F=4500 | G=4/24/23 | H=5/15/23 | I=9/15/23
+r3686: A=2022 | B=Chicago Theatre Group Inc | C=60601 | D=Partners in Excellence - 2022 - 2021-03-08 | E=Partners in Excellence - 2022 | F=48800 | G=10/28/21 | H=11/1/21 | I=8/31/22
+r3782: A=2022 | B=Board of Trustees of Northern Illinois University | C=60115 | D=General Operating Support - 2022 | E=General Operating Support - 2022 | F=8900 | G=11/3/21 | H=11/15/21 | I=8/31/22
+r4937: A=2021 | B=Acappellago NFP | C=60546 | D=for general operating support | F=1900 | G=10/27/20 0:00 | H=10/16/20 0:00 | I=8/31/21 0:00
+r5264: A=2021 | B=Illinois Music Education Association | C=60452-2748 | D=for general operating support | F=17000 | G=11/30/20 0:00 | H=10/16/20 0:00 | I=8/31/21 0:00
+r5396: A=2021 | B=Christian Mejia | C=60618 | D=for an IAS project grant | F=4000 | G=12/10/20 0:00 | H=10/26/20 0:00 | I=3/1/21 0:00
+r5408: A=2021 | B=Cecil McDonald Jr | C=60643 | D=for an IAS project grant | F=4000 | G=12/11/20 0:00 | H=10/26/20 0:00 | I=3/1/21 0:00
+r5801: A=2021 | B=Chicago Human Rhythm Project | C=60605 | D=for general operating support | F=18700 | G=2/17/21 0:00 | H=10/16/20 0:00 | I=8/31/21 0:00
+r6149: A=2020 | B=Central Illinois Childrens Chorus | C=61826 | D=for general operating support | F=2700 | G=10/30/19 0:00 | H=9/16/19 0:00 | I=8/31/20 0:00
+r6601: A=2027 | B=Downstage Arts | C=60016 | D=YOUTH EMPLOYMENT- 2027 3/8/2026 | E=YOUTH EMPLOYMENT- 2027 | F=2600 | G=8/21/2026 | H=9/15/2026 | I=8/31/2027
+r6631: A=2020 | B=Jennifer  Mannebach | C=60304 | D=A Seam, a Tear, an Opening | F=1500 | G=12/23/19 0:00 | H=6/14/20 0:00 | I=6/26/20 0:00
+r7372: A=2019 | B=Young Naperville Singers | C=60540 | D=for general operating support | F=12900 | G=11/8/18 0:00 | H=9/15/18 0:00 | I=8/31/19 0:00
+r7756: A=2019 | B=Buttercup Park Advisory Council | C=60640 | D=for a performance by Crossing Borders Music | F=275 | G=11/8/18 0:00 | H=10/7/18 0:00 | I=10/15/18 0:00
+r8176: A=2025 | B=Bitter Jester Foundation for the Arts, NFP | C=60035 | D=YOUTH EMPLOYMENT- 2025 7/16/2024 | E=YOUTH EMPLOYMENT- 2025 | F=3420 | G=1/14/2025 | H=1/20/2025 | I=9/30/2025
+r8745: A=2026 | B=Chamber Music on the Fox | C=60120 | D=Returning General Operating Support & Youth Employment-2026 3/13/2025 | E=Returning General Operating Support & Youth Employment-2026 | F=5000 | G=8/20/2025 | H=9/1/2025 | I=8/31/2026
+r8772: A=2026 | B=The Firehouse Dream Inc. | C=60153 | D=YOUTH EMPLOYMENT- 2026 3/12/2025 | E=YOUTH EMPLOYMENT- 2026 | F=3710 | G=8/28/2025 | H=10/1/2025 | I=8/31/2026
+r8908: A=2026 | B=Naperville Art League | C=60563 | D=Returning General Operating Support & Youth Employment-2026 3/17/2025 | E=Returning General Operating Support & Youth Employment-2026 | F=5000 | G=8/25/2025 | H=9/1/2025 | I=8/31/2026
+r8971: A=2026 | B=Natya Dance Theatre | C=60605 | D=YOUTH EMPLOYMENT- 2026 3/6/2025 | E=YOUTH EMPLOYMENT- 2026 | F=3780 | G=8/26/2025 | H=10/1/2025 | I=8/31/2026
+r9205: A=2026 | B=Lifeline Productions, Inc. | C=60626 | D=Returning General Operating Support & Youth Employment-2026 3/10/2025 | E=Returning General Operating Support & Youth Employment-2026 | F=20000 | G=9/2/2025 | H=10/1/2025 | I=8/31/2026
+r9288: A=2026 | B=Silent Theatre Company NFP | C=60641 | D=Returning General Operating Support & Youth Employment-2026 2/16/2025 | E=Returning General Operating Support & Youth Employment-2026 | F=2500 | G=8/15/2025 | H=9/1/2025 | I=8/31/2026
+r9314: A=2026 | B=Beverly Theatre Guild | C=60643 | D=YOUTH EMPLOYMENT- 2026 3/18/2025 | E=YOUTH EMPLOYMENT- 2026 | F=3760 | G=8/26/2025 | H=10/1/2025 | I=8/31/2026
+r9758: A=2026 | B=Elgin Youth Symphony Orchestras | C=60123 | D=New General Operating Support & Youth Employment-2026 3/18/2025 | E=Returning General Operating Support & Youth Employment-2026 | F=25000 | G=10/9/2025 | H=11/1/2025 | I=8/31/2026
+r10597: A=2027 | B=Chicago Sculpture International | C=60640 | D=General Operating Support- 2027 2/18/2026 | E=General Operating Support- 2027 | F=7500 | G=8/26/2026 | H=10/1/2026 | I=8/31/2027
+r10869: A=2027 | B=Pro Musica Youth Chorus | C=60303 | D=General Operating Support- 2027 3/10/2026 | E=General Operating Support- 2027 | F=2500 | G=9/1/2026 | H=10/1/2026 | I=8/31/2027
+r11252: A=2027 | B=Beverly Area Arts Alliance | C=60643 | D=General Operating Support- 2027 3/3/2026 | E=General Operating Support- 2027 | F=2500 | G=9/5/2026 | H=10/15/2026 | I=8/31/2027
+... last rows:
+r11280: A=2027 | B=Chicago Cultural Performing Arts and Media Alliance | C=60639 | D=YOUTH EMPLOYMENT- 2027 3/9/2026 | E=YOUTH EMPLOYMENT- 2027 | F=2400 | G=9/30/2026 | H=9/15/2026 | I=8/31/2027
+r11281: A=2027 | B=Akojopo Incorporated | C=60645 | D=YOUTH EMPLOYMENT- 2027 3/15/2026 | E=YOUTH EMPLOYMENT- 2027 | F=2340 | G=9/30/2026 | H=10/15/2026 | I=8/31/2027
+r11282: A=2027 | B=Khecari | C=60645 | D=General Operating Support- 2027 3/9/2026 | E=General Operating Support- 2027 | F=7500 | G=9/30/2026 | H=10/1/2026 | I=8/31/2027
+r11283: A=2027 | B=Creative Reuse Marketplace | C=62704 | D=General Operating Support- 2027 2/8/2026 | E=General Operating Support- 2027 | F=2500 | G=9/30/2026 | H=10/1/2026 | I=8/31/2027
+r11284: A=2027 | B=Genesius Theatre Foundation | C=61201 | D=General Operating Support- 2027 3/1/2026 | E=General Operating Support- 2027 | F=2500 | G=9/30/2026 | H=10/1/2026 | I=8/31/2027
+r11285: A=2027 | B=Board of Trustees of the University of Illinois | C=61820 | D=FY27 WILL | E=General Operating Support- 2027 | F=50000 | G=9/30/2026 | H=10/1/2026 | I=8/31/2027
+r11286: A=2027 | B=SoundBridge Foundation Inc | C=61820 | D=General Operating Support- 2027 2/23/2026 | E=General Operating Support- 2027 | F=2500 | G=9/30/2026 | H=10/15/2026 | I=8/31/2027
+r11287: A=2027 | B=City of Danville | C=61832 | D=Creative Projects 2027 - Organization Application 7/1/2026 | E=Creative Projects 2027 - Organization Application | F=12000 | G=9/30/2026 | H=10/1/2026 | I=8/31/2027
+... column profiles (data rows below Excel row 1):
+  A [Fiscal Year]: {"non_empty": 11286, "numeric": 11286, "min": "2019", "max": "2027", "sum": "22833880", "distinct": 9, "value_counts": {"2026": 1781, "2025": 1736, "2022": 1319, "2023": 1209, "2020": 1204, "2024": 1096, "2021": 1043, "2019": 1023, "2027": 875}}
+  B [Applicant: Applicant Name]: {"non_empty": 11286, "distinct": 3286, "top_values": {"Board of Trustees of the University of Illinois": 56, "Art Institute of Chicago": 39, "Springfield Area Arts Council": 37, "Rockford Area Arts Council": 36, "Buchanan Center for the Arts": 27, "Carbondale Community Arts Inc": 26}}
+  C [Applicant: Zip]: {"non_empty": 11282, "distinct": 628, "top_values": {"60640": 340, "60625": 320, "60618": 273, "60660": 264, "60647": 241, "60605": 215}}
+  D [Application: Application Name]: {"non_empty": 11286, "distinct": 3031, "top_values": {"for general operating support": 1677, "for CARES Act Emergency Relief Fund": 188, "For general operating support": 130, "Returning General Operating Support & Youth Employment-2026 3/18/2025": 84, "General Operating Support & Youth Employment-2025 7/19/2024": 68, "Returning General Operating Support & Youth Employment-2026 3/19/2025": 67}}
+  E [Grant Program]: {"non_empty": 8016, "distinct": 111, "top_values": {"General Operating Support & Youth Employment-2025": 931, "Returning General Operating Support & Youth Employment-2026": 896, "General Operating Support - 2022": 680, "General Operating Support - 2023": 657, "General Operating Support Returning Applicants 2024": 630, "General Operating Support- 2027": 498}}
+  F [Awarded Amount]: {"non_empty": 11284, "numeric": 11284, "min": "0", "max": "8000000", "sum": "182810761.9", "distinct": 1071, "top_values": {"2500": 770, "10000": 615, "5000": 520, "4000": 332, "3000": 321, "15000": 304}}
+  G [Payment Authorization Date]: {"non_empty": 11286, "distinct": 908, "top_values": {"12/10/24": 576, "8/20/2025": 187, "10/30/19 0:00": 171, "11/8/19 0:00": 153, "11/8/18 0:00": 152, "9/3/2026": 148}}
+  H [Term Start Date]: {"non_empty": 10944, "distinct": 699, "top_values": {"10/1/22": 711, "10/16/20 0:00": 674, "9/15/18 0:00": 645, "9/16/19 0:00": 603, "9/1/23": 560, "10/1/2025": 508}}
+  I [Term End Date]: {"non_empty": 10944, "distinct": 290, "top_values": {"8/31/2026": 1630, "8/31/25": 1120, "8/31/22": 1061, "8/31/23": 978, "8/31/24": 978, "8/31/2027": 874}}

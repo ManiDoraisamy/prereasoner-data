@@ -1,0 +1,90 @@
+{
+ "id": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20",
+ "file": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx",
+ "questions": [
+  {
+   "question": "total 48 contiguous nonfarm 4-person poverty line from 2011 to 2020",
+   "sheet": "48 Contiguous States--Nonfarm",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "243000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='48 Contiguous States--Nonfarm', header=None)\nheader_row = 3\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\nyear_col = [c for c in headers if 'Year' in c][0]\ncol_4p = [c for c in headers if '4 Person' in c][0]\n\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[col_4p] = pd.to_numeric(data[col_4p], errors='coerce')\n\nsubset = data[(data[year_col] >= 2011) & (data[year_col] <= 2020)]\nresult = int(subset[col_4p].sum())",
+   "qid": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#1",
+   "pass1": true,
+   "result": 243000,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average poverty line for an individual living alone in Alaska (nonfarm) over the five-year period from 2021 to 2025?",
+   "sheet": "Alaska--Nonfarm",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "17930",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='Alaska--Nonfarm', header=None)\nheader_row = 3\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\nyear_col = [c for c in headers if 'Year' in c][0]\ncol_1p = [c for c in headers if '1 Person' in c][0]\n\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[col_1p] = pd.to_numeric(data[col_1p], errors='coerce')\n\nsubset = data[(data[year_col] >= 2021) & (data[year_col] <= 2025)]\nresult = int(round(subset[col_1p].mean()))",
+   "qid": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#2",
+   "pass1": true,
+   "result": 17930,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many years had the extra person allowance at or above $4,000 in the contiguous 48 nonfarm tables",
+   "sheet": "48 Contiguous States--Nonfarm",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='48 Contiguous States--Nonfarm', header=None)\nheader_row = 3\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\nadd_col = [c for c in headers if 'Additional Person' in c][0]\ndata[add_col] = pd.to_numeric(data[add_col], errors='coerce')\n\nresult = int((data[add_col] >= 4000).sum())",
+   "qid": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#3",
+   "pass1": true,
+   "result": 14,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the cumulative total of the poverty thresholds for a single individual in Hawaii (nonfarm) across the calendar years 2016 through 2020?",
+   "sheet": "Hawaii--Nonfarm",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "70550",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='Hawaii--Nonfarm', header=None)\nheader_row = 3\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\nyear_col = [c for c in headers if 'Year' in c][0]\ncol_1p = [c for c in headers if '1 Person' in c][0]\n\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[col_1p] = pd.to_numeric(data[col_1p], errors='coerce')\n\nsubset = data[(data[year_col] >= 2016) & (data[year_col] <= 2020)]\nresult = int(subset[col_1p].sum())",
+   "qid": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#4",
+   "pass1": true,
+   "result": 70550,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "year 4-person poverty line first hit $30,000 in contiguous 48 nonfarm",
+   "sheet": "48 Contiguous States--Nonfarm",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='48 Contiguous States--Nonfarm', header=None)\nheader_row = 3\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = headers\nyear_col = [c for c in headers if 'Year' in c][0]\ncol_4p = [c for c in headers if '4 Person' in c][0]\n\ndata[year_col] = pd.to_numeric(data[year_col], errors='coerce')\ndata[col_4p] = pd.to_numeric(data[col_4p], errors='coerce')\n\nhitting_years = data[data[col_4p] >= 30000][year_col]\nresult = str(int(hitting_years.min()))",
+   "qid": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#5",
+   "pass1": true,
+   "result": "2023",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Alaska and Hawaii, which state had the higher nonfarm poverty threshold for a four-person family in 2026?",
+   "sheet": "Alaska--Nonfarm",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Alaska",
+   "program": "import pandas as pd\n\ndf_ak = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='Alaska--Nonfarm', header=None)\ndf_hi = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='Hawaii--Nonfarm', header=None)\n\nh_ak = [str(x).strip() for x in df_ak.iloc[3]]\nd_ak = df_ak.iloc[4:].copy()\nd_ak.columns = h_ak\ncol_yr_ak = [c for c in h_ak if 'Year' in c][0]\ncol_4p_ak = [c for c in h_ak if '4 Person' in c][0]\nval_ak = d_ak[pd.to_numeric(d_ak[col_yr_ak], errors='coerce') == 2026][col_4p_ak].values[0]\n\nh_hi = [str(x).strip() for x in df_hi.iloc[3]]\nd_hi = df_hi.iloc[4:].copy()\nd_hi.columns = h_hi\ncol_yr_hi = [c for c in h_hi if 'Year' in c][0]\ncol_4p_hi = [c for c in h_hi if '4 Person' in c][0]\nval_hi = d_hi[pd.to_numeric(d_hi[col_yr_hi], errors='coerce') == 2026][col_4p_hi].values[0]\n\nresult = 'Alaska' if val_ak > val_hi else 'Hawaii'",
+   "qid": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#6",
+   "pass1": true,
+   "result": "Alaska",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

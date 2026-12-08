@@ -1,0 +1,489 @@
+FILE nr_publish_data_ca_go_dgs_approved_non_competitive_bids_ncb_fi.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 485 rows x 8 columns (Excel rows 1..485, columns A..H)
+(whole sheet shown; Excel row numbers)
+r1: A=The attached data dictionary provides a complete description of what each column represent...
+r2: (blank)
+r3: A=Number | B=Type | C=Approved on | D=Requesting Organization | E=Contractor or Commodity | F=Total Original Contract Amount | G=Amended Contract Amount | H=Acquisition Type
+r4: A=NCB20263347 | B=NCB | C=2026-10-27 | D=Franchise Tax Board | E=Software AG, LLC | F=21700629.36 | G=0 | H=IT Godds and Services
+r5: A=NCB20253304 | B=SCR | C=2026-10-23 | D=Forestry & Fire Protection, Department of | E=Sikorsky Commercial, Inc. | F=0 | G=0 | H=Non-IT Goods
+r6: A=NCB20263315 | B=NCB | C=2026-10-21 | D=Treasurer, State | E=TIAA-CREF Tuition Financing, Inc. | F=7156969.15 | G=16156969.15 | H=Non-IT Services
+r7: A=NCB20263331 | B=NCB | C=2026-08-25 | D=General Services, Department of - PD Acquisitions | E=California  Surveying & Drafting Supply, Inc | F=37436851.99 | G=38726320.93 | H=IT Goods
+r8: A=NCB20263327 | B=NCB | C=2026-08-14 | D=California Privacy Protection Agency | E=Ravacons LLC | F=1200000 | G=0 | H=IT Services
+r9: A=NCB20253292 | B=SCR | C=2026-07-29 | D=Rehabilitation, Department of | E=Various - Please see attachment 2, Vendor List | F=0 | G=0 | H=Non-IT Services
+r10: A=NCB20253280 | B=NCB | C=2026-07-23 | D=Public Utilities Commission, California | E=Filsinger Energy Partners, Inc. | F=3006234 | G=4539278 | H=Non-IT Services
+r11: A=NCB20253290 | B=NCB | C=2026-06-26 | D=Transportation, Department of | E=University of Southern California | F=8645000 | G=0 | H=Non-IT Services
+r12: A=NCB20253269 | B=SCR | C=2026-05-29 | D=Delta Stewardship Council | E=Various Technical Science Experts | F=0 | G=0 | H=Non-IT Services
+r13: A=NCB20253286 | B=SCR | C=2026-05-22 | D=Food & Agriculture, Department of | E=Professional Biological Company / Colorado Serum Company | F=0 | G=0 | H=Non-IT Goods
+r14: A=NCB20253253 | B=NCB | C=2026-05-05 | D=Business and Economic Development, Governor's Office of (GO-Biz) | E=GHD Services | F=2204171 | G=2204171 | H=Non-IT Services
+r15: A=NCB20253266 | B=NCB | C=2026-05-04 | D=Water Resources Control Board, State | E=Bend Genetics, LLC | F=3017967 | G=3017967 | H=Non-IT Services
+r16: A=NCB20253237 | B=NCB | C=2026-05-04 | D=Controller's Office, State | E=Böwe Systec North America Inc. | F=4178324.84 | G=0 | H=IT Goods and Services
+r17: A=NCB20253247 | B=LTB | C=2026-05-01 | D=Highway Patrol, California | E=redaction software | F=2043360 | G=0 | H=IT Goods
+r18: A=NCB20253261 | B=LTB | C=2026-04-13 | D=General Services, Department of - PD Acquisitions | E=Fire fighting bulldozers | F=7000000 | G=0 | H=Non-IT Goods
+r19: A=NCB20253258 | B=NCB | C=2026-04-08 | D=Department of Health Care Access and Information | E=Unleashing Leaders, Inc. | F=204602494 | G=0 | H=Non-IT Services
+r20: A=NCB20253226 | B=NCB | C=2026-03-30 | D=Corrections & Rehabilitation, Department of | E=The Anti-Recidivism Coalition | F=8000000 | G=8000000 | H=Non-IT Services
+r21: A=NCB20253243 | B=NCB | C=2026-03-27 | D=Corrections & Rehabilitation, Department of | E=Johnson Controls Fire Protection LP | F=5974961 | G=0 | H=Non-IT Services
+r22: A=NCB20253234 | B=LTB | C=2026-03-02 | D=General Services, Department of - PD Acquisitions | E=Auto parts | F=16329578 | G=0 | H=Non-IT Goods
+r23: A=NCB20253183 | B=NCB | C=2026-02-27 | D=Transportation, Department of | E=InfoTech | F=1370880 | G=0 | H=IT Services
+r24: A=NCB20253231 | B=NCB | C=2026-02-23 | D=Housing & Community Development, Department of | E=BDO Government Services, LLC | F=23982104.4 | G=23982104.4 | H=Non-IT Services
+r25: A=NCB20253239 | B=LTB | C=2026-02-17 | D=General Services, Department of | E=Daikin Applied Centrifugal Water Chiller | F=1000000 | G=0 | H=Non-IT Goods
+r26: A=NCB20253238 | B=NCB | C=2026-02-12 | D=General Services, Department of - PD Acquisitions | E=EAN Services, LLC | F=19511925.53 | G=19511925.53 | H=Non-IT Services
+r27: A=NCB20253221 | B=NCB | C=2026-02-06 | D=Civil Rights Department | E=Relativity Oda LLC | F=980000 | G=1073286.12 | H=IT Services
+r28: A=NCB20253202 | B=SCR | C=2026-01-27 | D=Highway Patrol, California | E=LC Action Police Supply | F=1265363.25 | G=0 | H=Non-IT Goods
+r29: A=NCB20253207 | B=NCB | C=2026-01-23 | D=Education, Department of | E=Human Resources Research Organization | F=2149130.7 | G=2149130.63 | H=Non-IT Services
+r30: A=NCB20253188 | B=NCB | C=2026-01-21 | D=Forestry & Fire Protection, Department of | E=Creative Thinking, Inc. dba The Idea Cooperative | F=1155200 | G=1649600 | H=Non-IT Services
+r31: A=NCB20253215 | B=NCB | C=2025-12-23 | D=Public Health, Department of | E=Long Term Care Consultants, LLC | F=1777860 | G=0 | H=IT Services
+r32: A=NCB20253191 | B=NCB | C=2025-12-17 | D=Insurance, Department of | E=Milliman, Inc. | F=2837500 | G=3599733.64 | H=Non-IT Services
+r33: A=NCB20253208 | B=NCB | C=2025-12-08 | D=General Services, Department of - PD Acquisitions | E=Perimeter Solutions | F=222682939.4 | G=0 | H=Non-IT Goods
+r34: A=NCB20253184 | B=SCR | C=2025-12-01 | D=Controller's Office, State | E=TBD | F=129865045 | G=0 | H=Non-IT Services
+r35: A=NCB20253187 | B=NCB | C=2025-11-21 | D=Treasurer, State | E=Ascensus College Savings Recordkeeping Services LLC | F=28187421 | G=43572868 | H=Non-IT Services
+r36: A=NCB20253159 | B=NCB | C=2025-11-17 | D=Children & Families Commission | E=Child Care Alliance of Los Angeles | F=7400000 | G=7400000 | H=IT Services
+r37: A=NCB20253157 | B=NCB | C=2025-11-14 | D=Health Care Services, Department of | E=Maximus US Services, Inc. | F=10997338 | G=11464541.84 | H=Non-IT Services
+r38: A=NCB20253167 | B=NCB | C=2025-11-12 | D=Transportation, Department of | E=AASHTO | F=1392000 | G=0 | H=IT Services
+r39: A=NCB20253162 | B=SCR | C=2025-10-06 | D=Highway Patrol, California | E=Axon Enterprise, Inc. | F=3543039.78 | G=0 | H=Non-IT Goods
+r40: A=NCB20253163 | B=NCB | C=2025-09-30 | D=Insurance, Department of | E=Vertafore, Inc. | F=1104830 | G=1524830 | H=IT Services
+r41: A=NCB20253151 | B=NCB | C=2025-09-26 | D=Water Resources Control Board, State | E=Bend Genetics, LLC | F=2857467 | G=3017967 | H=Non-IT Services
+r42: A=NCB20253155 | B=NCB | C=2025-09-23 | D=Industrial Relations, Department of | E=Garment Worker Center | F=4036530 | G=4036530 | H=Non-IT Services
+r43: A=NCB20243137 | B=NCB | C=2025-09-23 | D=General Services, Department of | E=DMT Solutions Global Corporation DBA BlueCrest | F=7570461.12 | G=0 | H=IT Services
+r44: A=NCB20253143 | B=NCB | C=2025-07-30 | D=Insurance, Department of | E=Vertafore, Inc. | F=999830 | G=1104830 | H=IT Services
+r45: A=NCB20243132 | B=NCB | C=2025-07-25 | D=Motor Vehicles, Department of | E=Intellectual Technology Inc. | F=96665201.35 | G=131097362.4 | H=IT Services
+r46: A=NCB20243106 | B=NCB | C=2025-07-09 | D=Children & Families Commission | E=Child Care Alliance of Los Angeles | F=7400000 | G=7400000 | H=IT Services
+r47: A=NCB20243116 | B=NCB | C=2025-07-03 | D=Fish & Wildlife, Department of | E=AB Sciex LLC | F=1192930.13 | G=0 | H=IT Goods
+r48: A=NCB20243110 | B=NCB | C=2025-06-16 | D=Franchise Tax Board | E=Software AG, LLC | F=10980850 | G=10980850 | H=IT Goods
+r49: A=NCB20243122 | B=NCB | C=2025-06-12 | D=Food & Agriculture, Department of | E=Professional Biological Company (Colorado Serum) | F=1053400 | G=0 | H=Non-IT Goods
+r50: A=NCB20243118 | B=NCB | C=2025-06-03 | D=General Services, Department of - PD Acquisitions | E=Standard Fusee Corporation, Inc., dba Orion Safety Products | F=6015563 | G=0 | H=Non-IT Goods
+r51: A=NCB20243073 | B=NCB | C=2025-05-15 | D=Corrections & Rehabilitation, Department of | E=Camchino Leasing LLC | F=37483114 | G=0 | H=Non-IT Services
+r52: A=NCB20243090 | B=NCB | C=2025-05-13 | D=General Services, Department of - PD Acquisitions | E=Life Technologies Corporation | F=38400000 | G=0 | H=Non-IT Goods
+r53: A=NCB20243089 | B=NCB | C=2025-05-01 | D=Military Department, Office of the Adjutant General | E=Shotover Systems | F=1705000 | G=0 | H=IT Goods and Services
+r54: A=NCB20243086 | B=NCB | C=2025-04-28 | D=Government Operations Agency | E=National Student Clearinghouse | F=2423800 | G=0 | H=Non-IT Services
+r55: A=NCB20243068 | B=NCB | C=2025-04-23 | D=Corrections & Rehabilitation, Department of | E=The Anti-Recidivism Coalition | F=8000000 | G=0 | H=Non-IT Services
+r56: A=NCB20243023 | B=NCB | C=2025-04-14 | D=Industrial Relations, Department of | E=Sensis, Inc. | F=14493750 | G=14493750 | H=Non-IT Services
+r57: A=NCB20243031 | B=NCB | C=2025-04-11 | D=Community Services & Development, Department of | E=Richard Heath and Associates, Inc. | F=5000000 | G=5700000 | H=Non-IT Services
+r58: A=NCB20243061 | B=SCR | C=2025-04-10 | D=Veterans Affairs, Department of | E=Various Ambulance Services that Charge Medicare/Medi-Cal Rates | F=3806880 | G=0 | H=Non-IT Services
+r59: A=NCB20243060 | B=SCR | C=2025-04-10 | D=Veterans Affairs, Department of | E=Various - paid at 100% Medicare Rates | F=4956507 | G=0 | H=Non-IT Services
+r60: A=NCB20243064 | B=NCB | C=2025-04-09 | D=Transportation, Department of | E=Cambridge Systematics, Inc. | F=2499626.49 | G=2499626.49 | H=IT Services
+r61: A=NCB20243065 | B=NCB | C=2025-03-25 | D=Veterans Affairs, Department of | E=NPH Medical Services | F=1300000 | G=1690000 | H=Non-IT Services
+r62: A=NCB20243059 | B=SCR | C=2025-03-20 | D=Veterans Affairs, Department of | E=Various Physicians who charge Medicare/Med-Cal Rates | F=2394370 | G=0 | H=Non-IT Services
+r63: A=NCB20243041 | B=NCB | C=2025-03-05 | D=Corrections & Rehabilitation, Department of | E=Center Point Inc. | F=84441668.11 | G=93300307.83 | H=Non-IT Services
+r64: A=NCB20243040 | B=NCB | C=2025-03-05 | D=Corrections & Rehabilitation, Department of | E=Center Point Inc. | F=97483405.07 | G=107663474.8 | H=Non-IT Services
+r65: A=NCB20243039 | B=NCB | C=2025-03-05 | D=Corrections & Rehabilitation, Department of | E=Phoenix Houses of California, Inc. | F=67759632.46 | G=75047435.9 | H=Non-IT Services
+r66: A=NCB20243038 | B=NCB | C=2025-03-05 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=95509483.5 | G=105752464.3 | H=Non-IT Services
+r67: A=NCB20243037 | B=NCB | C=2025-03-05 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=85186248.32 | G=94374541.5 | H=Non-IT Services
+r68: A=NCB20243036 | B=NCB | C=2025-03-05 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=94516270.09 | G=104594677.5 | H=Non-IT Services
+r69: A=NCB20243022 | B=NCB | C=2025-02-28 | D=State Hospitals, Department of | E=ARxium, Inc | F=1214026.09 | G=0 | H=IT Services
+r70: A=NCB20242939 | B=NCB | C=2025-02-26 | D=Business and Economic Development, Governor's Office of (GO-Biz) | E=ARCHES H2, LLC | F=2100000 | G=2600000 | H=Non-IT Services
+r71: A=NCB20242967 | B=NCB | C=2025-02-04 | D=Corrections & Rehabilitation, Department of | E=Axon Enterprise, Inc. | F=1556826.99 | G=0 | H=Non-IT Goods
+r72: A=NCB20243011 | B=NCB | C=2025-02-04 | D=General Services, Department of | E=Vestis Services, LLC | F=3199918.8 | G=3199918.8 | H=Non-IT Services
+r73: A=NCB20242984 | B=NCB | C=2025-01-17 | D=Developmental Services, Department of | E=Disability Rights California | F=29998859 | G=30368653 | H=Non-IT Services
+r74: A=NCB20242991 | B=NCB | C=2025-01-14 | D=Energy Commission, California | E=Touchstone IQ LLC | F=1014000 | G=0 | H=IT Services
+r75: A=NCB20243012 | B=NCB | C=2025-01-09 | D=Health Care Services, Department of | E=Optum Government Solutions, Inc. | F=7697073.88 | G=8330683.32 | H=IT Goods
+r76: A=NCB20242926 | B=NCB | C=2025-01-02 | D=Transportation, Department of | E=Honeywell International, Inc. | F=1611360.79 | G=0 | H=IT Services
+r77: A=NCB20242985 | B=NCB | C=2024-12-24 | D=Controller's Office, State | E=Ernst & Young LLP | F=3194292 | G=5194108 | H=Non-IT Services
+r78: A=NCB20242954 | B=NCB | C=2024-12-24 | D=Water Resources Control Board, State | E=Naviant Inc. | F=1082006.51 | G=0 | H=IT Services
+r79: A=NCB20242941 | B=NCB | C=2024-12-20 | D=Air Resources Board | E=Celer Systems, Inc. | F=1190640 | G=1974720 | H=IT Services
+r80: A=NCB20242993 | B=NCB | C=2024-12-17 | D=Conservation, Department of | E=California Institute of Technology | F=529880 | G=1059760 | H=IT Services
+r81: A=NCB20242970 | B=NCB | C=2024-12-17 | D=State Hospitals, Department of | E=Gartner, Inc. | F=5641839 | G=0 | H=IT Services
+r82: A=NCB20242994 | B=NCB | C=2024-12-11 | D=Controller's Office, State | E=Kelmar Associates, LLC | F=30420863 | G=30420863 | H=Non-IT Services
+r83: A=NCB20242979 | B=NCB | C=2024-12-11 | D=Controller's Office, State | E=Treasury Services Group, LLC | F=14872423 | G=14872423 | H=Non-IT Services
+r84: A=NCB20242980 | B=NCB | C=2024-12-11 | D=Controller's Office, State | E=Kroll Government Solutions, LLC | F=20618585 | G=20618585 | H=Non-IT Services
+r85: A=NCB20242976 | B=NCB | C=2024-12-11 | D=Controller's Office, State | E=Audit Services, U.S., LLC | F=1690048 | G=1690048 | H=Non-IT Services
+r86: A=NCB20242977 | B=NCB | C=2024-12-11 | D=Controller's Office, State | E=EECS, LLC | F=2366068 | G=2366068 | H=Non-IT Services
+r87: A=NCB20242934 | B=NCB | C=2024-11-25 | D=Air Resources Board | E=AVL Test Systems, Inc | F=17571636.5 | G=0 | H=IT Services
+r88: A=NCB20242960 | B=NCB | C=2024-10-11 | D=Health & Human Services Agency | E=Third Sector Intelligence, Inc. dba 3Si | F=4942662 | G=4942662 | H=IT Services
+r89: A=NCB20242932 | B=NCB | C=2024-10-08 | D=General Services, Department of | E=Ricoh USA, Inc. | F=3244920.38 | G=0 | H=IT Services
+r90: A=NCB20232810 | B=NCB | C=2024-10-01 | D=Children & Families Commission | E=University of Southern California | F=3000000 | G=0 | H=Non-IT Services
+r91: A=NCB20232891 | B=LTB | C=2024-08-23 | D=Transportation, Department of | E=Enterprise license, server, and desktop | F=5851000 | G=0 | H=IT Goods
+r92: A=NCB20242920 | B=NCB | C=2024-08-15 | D=Motor Vehicles, Department of | E=Canon Solutions America, Inc. | F=1777872.25 | G=0 | H=IT Services
+r93: A=NCB20242927 | B=NCB | C=2024-08-13 | D=Controller's Office, State | E=Ernst & Young LLP | F=1194476 | G=3194292 | H=Non-IT Services
+r94: A=NCB20232906 | B=NCB | C=2024-08-07 | D=High-Speed Rail Authority | E=KPMG | F=26800375 | G=30150422 | H=Non-IT Services
+r95: A=NCB20242912 | B=NCB | C=2024-08-02 | D=General Services, Department of - PD Acquisitions | E=Bio-Oregon | F=8000000 | G=0 | H=Non-IT Goods
+r96: A=NCB20232858 | B=NCB | C=2024-08-01 | D=Air Resources Board | E=Southwest Research Institute (SwRI) | F=1065000 | G=1190000 | H=IT Services
+r97: A=NCB20232902 | B=NCB | C=2024-07-29 | D=General Services, Department of | E=Ricoh USA, Inc. | F=1327290 | G=0 | H=IT Services
+r98: A=NCB20232875 | B=NCB | C=2024-07-03 | D=Children & Families Commission | E=Rescue Agency Public Benefit, LLC | F=55841190 | G=65841190 | H=Non-IT Services
+r99: A=NCB20232892 | B=NCB | C=2024-07-03 | D=General Services, Department of | E=Vestis Services, LLC | F=5265386.88 | G=5265386.88 | H=Non-IT Services
+r100: A=NCB20232846 | B=NCB | C=2024-06-26 | D=Justice, Department of | E=Leeds Precision Instruments, Inc | F=2380186.35 | G=0 | H=IT Goods and Services
+r101: A=NCB20232872 | B=NCB | C=2024-06-26 | D=General Services, Department of | E=Ricoh USA, Inc. | F=18586147.82 | G=18586147.82 | H=IT Services
+r102: A=NCB20232803 | B=NCB | C=2024-06-26 | D=Housing & Community Development, Department of | E=Horne, LLP | F=22827030.4 | G=23982104.4 | H=Non-IT Services
+r103: A=NCB20232886 | B=NCB | C=2024-06-24 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=74359455.27 | G=94516270.09 | H=Non-IT Services
+r104: A=NCB20232888 | B=NCB | C=2024-06-18 | D=Corrections & Rehabilitation, Department of | E=Center Point INC | F=77123265.55 | G=97483405.07 | H=Non-IT Services
+r105: A=NCB20232887 | B=NCB | C=2024-06-18 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=66809662 | G=85186248.32 | H=Non-IT Services
+r106: A=NCB20232885 | B=NCB | C=2024-06-18 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=75023521.86 | G=95509483.5 | H=Non-IT Services
+r107: A=NCB20232884 | B=NCB | C=2024-06-18 | D=Corrections & Rehabilitation, Department of | E=Phoenix House of California, INC | F=53184025.6 | G=67759632.46 | H=Non-IT Services
+r108: A=NCB20232883 | B=NCB | C=2024-06-17 | D=Corrections & Rehabilitation, Department of | E=Center Point INC | F=66724388.67 | G=84441668.11 | H=Non-IT Services
+r109: A=NCB20232851 | B=NCB | C=2024-06-17 | D=Air Resources Board | E=Southwest Research Institute (SwRI or Contractor) | F=1150000 | G=1570000 | H=Non-IT Services
+r110: A=NCB20232868 | B=NCB | C=2024-06-11 | D=General Services, Department of | E=Honeywell International | F=2457469.67 | G=0 | H=IT Services
+r111: A=NCB20232867 | B=LTB | C=2024-06-07 | D=General Services, Department of | E=DG-Vision Hybrid Business Forms Press | F=12459275 | G=0 | H=IT Goods
+r112: A=NCB20232880 | B=NCB | C=2024-05-31 | D=Insurance, Department of | E=Milliman, Inc. | F=2837500 | G=0 | H=Non-IT Services
+r113: A=NCB20232804 | B=NCB | C=2024-05-30 | D=Science Center, California | E=Everpark, Inc. | F=3500000 | G=4500000 | H=Non-IT Services
+r114: A=NCB20232809 | B=NCB | C=2024-05-30 | D=Library, California State | E=Gawain Weaver Art Conservation | F=2148850 | G=0 | H=Non-IT Services
+r115: A=NCB20232827 | B=NCB | C=2024-05-30 | D=Fish & Wildlife, Department of | E=Hubbs Sea World Research Institute | F=7222388.49 | G=0 | H=Non-IT Services
+r116: A=NCB20232856 | B=NCB | C=2024-05-28 | D=General Services, Department of | E=TK Elevator Corporation | F=4576413.62 | G=4900765.06 | H=Non-IT Services
+r117: A=NCB20232794 | B=SCR | C=2024-05-28 | D=Veterans Affairs, Department of | E=Various Hospitals | F=1742465.01 | G=0 | H=Non-IT Services
+r118: A=NCB20232855 | B=NCB | C=2024-05-28 | D=General Services, Department of | E=TK Elevator Corporation | F=12024675.06 | G=12956186.37 | H=Non-IT Services
+r119: A=NCB20232854 | B=NCB | C=2024-05-20 | D=General Services, Department of | E=TK Elevator Corporation | F=5523087.77 | G=5966041.88 | H=Non-IT Services
+r120: A=NCB20222637 | B=NCB | C=2024-05-15 | D=Library, California State | E=Ex Libris, Inc. | F=1985287 | G=0 | H=IT Services
+r121: A=NCB20232833 | B=NCB | C=2024-05-07 | D=Summer School for the Arts | E=California Institute for the Arts | F=4350265 | G=5258775 | H=Non-IT Services
+r122: A=NCB20232772 | B=NCB | C=2024-04-30 | D=Employment Development Department | E=DMT Solutions Global Corporation dba BlueCrest | F=5136101 | G=0 | H=IT Services
+r123: A=NCB20222524 | B=NCB | C=2024-04-30 | D=Veterans Affairs, Department of | E=VitaWerks, Inc. | F=19600000 | G=0 | H=Non-IT Services
+r124: A=NCB20222522 | B=NCB | C=2024-04-30 | D=General Services, Department of | E=TK Elevator Corporation | F=4808752.55 | G=5575163.33 | H=Non-IT Services
+r125: A=NCB20222514 | B=NCB | C=2024-04-30 | D=General Services, Department of | E=TK Elevator Corporation | F=10361262 | G=12024675.06 | H=Non-IT Services
+r126: A=NCB20222521 | B=NCB | C=2024-04-30 | D=General Services, Department of | E=TK Elevator Corporation | F=4000797.3 | G=4579996.3 | H=Non-IT Services
+r127: A=NCB20232779 | B=NCB | C=2024-04-30 | D=Water Resources Control Board, State | E=Bend Genetics | F=1984000 | G=2857467 | H=Non-IT Services
+r128: A=NCB20232816 | B=NCB | C=2024-04-22 | D=Housing & Community Development, Department of | E=ICF Consulting, L.L.C. | F=6683969.29 | G=9779946.45 | H=Non-IT Services
+r129: A=NCB20232825 | B=NCB | C=2024-04-03 | D=State Hospitals, Department of | E=Port City Operating Company, LLC dba St. Joseph's Medical Center an affiliate of Dignity H... | F=3409950 | G=3328570 | H=Non-IT Services
+r130: A=NCB20232784 | B=NCB | C=2024-04-03 | D=Toxic Substances Control, Department of | E=Environmental Science Associates | F=2476593.25 | G=2476593.25 | H=Non-IT Services
+r131: A=NCB20232843 | B=NCB | C=2024-03-27 | D=General Services, Department of - PD Acquisitions | E=Various | F=167011957.8 | G=167011957.8 | H=IT Goods and Services
+r132: A=NCB20232759 | B=NCB | C=2024-03-27 | D=Justice, Department of | E=Integrated Justice Information Systems Institute, Inc. | F=3671637 | G=7129210.6 | H=IT Services
+r133: A=NCB20232688 | B=NCB | C=2024-03-26 | D=Health Care Services, Department of | E=Deloitte Consulting LLP | F=2355840 | G=7619040 | H=IT Services
+r134: A=NCB20232805 | B=NCB | C=2024-03-20 | D=Housing & Community Development, Department of | E=ICF Consulting, L.L.C. | F=7606963.81 | G=8105094.37 | H=Non-IT Services
+r135: A=NCB20232802 | B=NCB | C=2024-03-01 | D=Energy Commission, California | E=Cohen Ventures, Inc. DBA Energy Solutions | F=96685000 | G=0 | H=Non-IT Services
+r136: A=NCB20232789 | B=NCB | C=2024-02-16 | D=General Services, Department of | E=Aramark Uniform & Career Apparel, LLC | F=3199918.8 | G=3199918.8 | H=Non-IT Services
+r137: A=NCB20232761 | B=NCB | C=2024-01-31 | D=General Services, Department of | E=Eco-Alpha Environmental and Engineering Services, Inc. | F=8497053 | G=10903231.5 | H=Non-IT Services
+r138: A=NCB20232783 | B=NCB | C=2024-01-19 | D=General Services, Department of | E=City of Sacramento | F=1188000 | G=1188000 | H=IT Services
+r139: A=NCB20232787 | B=NCB | C=2024-01-18 | D=Parks & Recreation, Department of | E=Axon Enterprise, Inc. | F=1051873.88 | G=0 | H=IT Services
+r140: A=NCB20232773 | B=NCB | C=2024-01-18 | D=Controller's Office, State | E=Ernst & Young LLP | F=2818583 | G=3093583 | H=Non-IT Services
+r141: A=NCB20232778 | B=LTB | C=2024-01-16 | D=General Services, Department of - PD Acquisitions | E=Setina Manufacturing replacement parts | F=7902403.37 | G=15902403.37 | H=Non-IT Goods
+r142: A=NCB20232785 | B=NCB | C=2024-01-05 | D=General Services, Department of - PD Acquisitions | E=Western Utility Telecom, Inc. | F=2457266 | G=0 | H=Non-IT Goods
+r143: A=NCB20232701 | B=NCB | C=2023-12-14 | D=Franchise Tax Board | E=OnCore Consulting, LLC | F=2610605 | G=0 | H=IT Services
+r144: A=NCB20232768 | B=NCB | C=2023-12-06 | D=Forestry & Fire Protection, Department of | E=SKC Company | F=3659493.51 | G=3692094.51 | H=Non-IT Goods
+r145: A=NCB20232675 | B=NCB | C=2023-12-05 | D=Parks & Recreation, Department of | E=Axon Enterprise, Inc. | F=2150584.74 | G=0 | H=Non-IT Goods
+r146: A=NCB20232754 | B=NCB | C=2023-12-04 | D=Controller's Office, State | E=Ernst & Young LLP | F=2158583 | G=2818583 | H=Non-IT Services
+r147: A=NCB20222641 | B=NCB | C=2023-11-09 | D=Children & Families Commission | E=Rescue Agency Public Benefit, LLC | F=55841190 | G=65841190 | H=Non-IT Services
+r148: A=NCB20232715 | B=LTB | C=2023-11-07 | D=General Services, Department of - PD Acquisitions | E=Truck Mounted  Attenuators (TMA | F=32625000 | G=0 | H=Non-IT Goods
+r149: A=NCB20222385 | B=NCB | C=2023-10-16 | D=Technology, Department of | E=George S. Hall, Inc. | F=20092758.26 | G=17356462.65 | H=Non-IT Services
+r150: A=NCB20232714 | B=NCB | C=2023-10-16 | D=Water Resources, Department of | E=Ecosystem Investment Partners (EIP) | F=96999875 | G=107821217 | H=Non-IT Services
+r151: A=NCB20232703 | B=NCB | C=2023-09-19 | D=Veterans Affairs, Department of | E=Nurses and Professional Healthcare (NPH) | F=1300000 | G=0 | H=Non-IT Services
+r152: A=NCB20222601 | B=NCB | C=2023-09-19 | D=Technology, Department of | E=George S. Hall, Inc. | F=17356462.65 | G=16723899.45 | H=Non-IT Services
+r153: A=NCB20222588 | B=NCB | C=2023-09-19 | D=Teacher Credentialing, California Commission on | E=Evaluation System Group of Pearson, A business of NCS Pearson, Inc. | F=17615107 | G=25615107 | H=Non-IT Services
+r154: A=NCB20222604 | B=NCB | C=2023-09-18 | D=Housing & Community Development, Department of | E=Horne, LLP | F=17514770.4 | G=22827030.4 | H=Non-IT Services
+r155: A=NCB20222629 | B=LTB | C=2023-08-30 | D=Health & Human Services Agency | E=ArcGIS software | F=10894824.15 | G=0 | H=IT Goods
+r156: A=NCB20222567 | B=NCB | C=2023-08-25 | D=Health & Human Services Agency | E=Third Sector Intelligence, Inc. dba 3Si | F=4942662 | G=0 | H=IT Services
+r157: A=NCB20232689 | B=NCB | C=2023-08-24 | D=Controller's Office, State | E=Ernst & Young LLP | F=1625083 | G=2158583 | H=Non-IT Services
+r158: A=NCB20222606 | B=NCB | C=2023-08-18 | D=Children & Families Commission | E=Child Care Alliance of Los Angeles | F=7400000 | G=0 | H=IT Services
+r159: A=NCB20222499 | B=NCB | C=2023-06-28 | D=Technology, Department of | E=iBridge Cloud Technologies, Inc | F=2518069.32 | G=0 | H=IT Goods
+r160: A=NCB20222584 | B=SCR | C=2023-06-23 | D=Highway Patrol, California | E=LC Action Police Supply | F=1133425.59 | G=0 | H=Non-IT Goods
+r161: A=NCB20222650 | B=NCB | C=2023-06-23 | D=Health & Human Services Agency | E=Fidelity Information Services, LLC | F=510092349 | G=784439968 | H=Non-IT Services
+r162: A=NCB20222611 | B=NCB | C=2023-06-20 | D=Justice, Department of | E=Identity Theft Guard Solutions, Inc. dba IDX | F=4900000 | G=0 | H=Non-IT Services
+r163: A=NCB20222565 | B=LTB | C=2023-06-07 | D=Highway Patrol, California | E=Push Bumpers and Partitions | F=7902403.37 | G=0 | H=Non-IT Goods
+r164: A=NCB20222624 | B=NCB | C=2023-06-06 | D=Treasurer, State | E=Fidelity Information Services LLC | F=4868927.05 | G=0 | H=IT Services
+r165: A=NCB20222472 | B=NCB | C=2023-06-02 | D=Social Services, Department of | E=Evident Change | F=1274310 | G=0 | H=IT Services
+r166: A=NCB20222586 | B=NCB | C=2023-05-31 | D=Food & Agriculture, Department of | E=DUDEK | F=3293593.06 | G=3293593.06 | H=Non-IT Services
+r167: A=NCB20222439 | B=NCB | C=2023-05-25 | D=Business, Consumer Services, & Housing Agency | E=Technical Assistance Collaborative | F=1250000 | G=2250000 | H=Non-IT Services
+r168: A=NCB20222572 | B=NCB | C=2023-05-22 | D=Toxic Substances Control, Department of | E=Environmental Science Associates | F=2476593.25 | G=2476593.25 | H=Non-IT Services
+r169: A=NCB20222594 | B=NCB | C=2023-05-11 | D=Parks & Recreation, Department of | E=Lux Bus | F=26835243 | G=41585243 | H=Non-IT Services
+r170: A=NCB20222537 | B=NCB | C=2023-04-13 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=72267490 | G=74359455.27 | H=Non-IT Services
+r171: A=NCB20222536 | B=NCB | C=2023-04-13 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=63742921 | G=66809662 | H=Non-IT Services
+r172: A=NCB20222534 | B=NCB | C=2023-04-13 | D=Corrections & Rehabilitation, Department of | E=Center Point INC | F=75755207.95 | G=77123265.55 | H=Non-IT Services
+r173: A=NCB20222533 | B=NCB | C=2023-04-13 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=72343095 | G=75023521.86 | H=Non-IT Services
+r174: A=NCB20222479 | B=NCB | C=2023-04-10 | D=Corrections & Rehabilitation, Department of | E=Center Point INC | F=64972645.95 | G=66724388.67 | H=Non-IT Services
+r175: A=NCB20222478 | B=NCB | C=2023-04-10 | D=Corrections & Rehabilitation, Department of | E=Phoenix House of California, INC | F=51116850.81 | G=53184025.6 | H=Non-IT Services
+r176: A=NCB20222525 | B=NCB | C=2023-03-17 | D=Treasurer, State | E=Ascensus College Savings Recordkeeping Services LLC | F=22400000 | G=37700000 | H=Non-IT Services
+r177: A=NCB20222498 | B=NCB | C=2023-03-09 | D=Veterans Affairs, Department of | E=Maxim Healthcare Staffing | F=5302720 | G=0 | H=Non-IT Services
+r178: A=NCB20222492 | B=NCB | C=2023-03-03 | D=General Services, Department of | E=TravelStore, Inc. | F=4963080 | G=5637816 | H=IT Services
+r179: A=NCB20222404 | B=NCB | C=2023-02-24 | D=Fish & Wildlife, Department of | E=Hubbs Sea World Research Institute | F=4753542 | G=5012952.03 | H=Non-IT Services
+r180: A=NCB20222419 | B=NCB | C=2023-02-24 | D=Forestry & Fire Protection, Department of | E=SKC Company | F=2819256.79 | G=3657010.16 | H=Non-IT Goods
+r181: A=NCB20222452 | B=NCB | C=2023-02-23 | D=Science Center, California | E=Everpark, Inc. | F=1500000 | G=2000000 | H=Non-IT Services
+r182: A=NCB20222414 | B=NCB | C=2023-02-08 | D=Transportation, Department of | E=The Nature Conservancy | F=7319541 | G=7319541 | H=Non-IT Services
+r183: A=NCB20222465 | B=NCB | C=2023-02-03 | D=Justice, Department of | E=Integrated Justice Information Systems Institute, Inc. | F=3671637 | G=0 | H=IT Services
+r184: A=NCB20222485 | B=NCB | C=2023-02-02 | D=Transportation, Department of | E=University of Southern California (USC) | F=13413858 | G=13413858 | H=Non-IT Services
+r185: A=NCB20222470 | B=SCR | C=2023-02-01 | D=Veterans Affairs, Department of | E=Various | F=1500000 | G=0 | H=Non-IT Services
+r186: A=NCB20222449 | B=LTB | C=2023-01-24 | D=Transportation, Department of | E=Truck Mounted  Attenuators (TMA) | F=8312850 | G=0 | H=Non-IT Goods
+r187: A=NCB20222436 | B=SCR | C=2022-12-28 | D=Highway Patrol, California | E=Axon Enterprise, Inc | F=2997808.98 | G=0 | H=Non-IT Goods
+r188: A=NCB20222365 | B=SCR | C=2022-12-28 | D=Treasurer, State | E=Various Contractors | F=1972500 | G=0 | H=Non-IT Services
+r189: A=NCB20222402 | B=NCB | C=2022-12-23 | D=Industrial Relations, Department of | E=Reed Group, Ltd. | F=5000000 | G=0 | H=IT Services
+r190: A=NCB20222352 | B=NCB | C=2022-12-20 | D=Corrections & Rehabilitation, Department of | E=Johnson Controls Fire Protection LP | F=10233140 | G=0 | H=Non-IT Services
+r191: A=NCB20222382 | B=NCB | C=2022-12-05 | D=General Services, Department of - PD Acquisitions | E=Bio-Oregon | F=4000000 | G=6500000 | H=Non-IT Goods
+r192: A=NCB20212286 | B=NCB | C=2022-11-07 | D=Corrections & Rehabilitation, Department of | E=Parole Justice Works | F=1745797 | G=1525882 | H=Non-IT Services
+r193: A=NCB20222369 | B=NCB | C=2022-11-07 | D=Teacher Credentialing, California Commission on | E=Evaluation System group of Pearson, a business of NCS Pearson, Inc. | F=615107 | G=17615107 | H=Non-IT Services
+r194: A=NCB20222379 | B=NCB | C=2022-11-01 | D=General Services, Department of | E=BlueCrest | F=2805389.5 | G=0 | H=IT Goods and Services
+r195: A=NCB20222387 | B=NCB | C=2022-10-31 | D=Toxic Substances Control, Department of | E=Environmental Science Associates | F=1479523 | G=2476593.25 | H=Non-IT Services
+r196: A=NCB20222358 | B=NCB | C=2022-10-18 | D=High-Speed Rail Authority | E=Project Finance Advisory Limited (PFAL) | F=4000000 | G=4000000 | H=Non-IT Services
+r197: A=NCB20222345 | B=NCB | C=2022-09-28 | D=General Services, Department of | E=EPS US, LLC | F=1356351.13 | G=1356351.13 | H=IT Goods and Services
+r198: A=NCB20222336 | B=NCB | C=2022-09-28 | D=Highway Patrol, California | E=ARTELIA | F=1280000 | G=0 | H=Non-IT Services
+r199: A=NCB20222357 | B=NCB | C=2022-09-26 | D=Health Care Services, Department of | E=Edifecs, Inc. | F=1245625.91 | G=1596907.1 | H=IT Services
+r200: A=NCB20212326 | B=NCB | C=2022-09-12 | D=Employment Development Department | E=Canon Solutions America Inc | F=1875463.98 | G=0 | H=IT Services
+r201: A=NCB20222371 | B=NCB | C=2022-09-12 | D=Consumer Affairs, Department of | E=Mythics, Inc. | F=2122590.54 | G=2885855.07 | H=IT Services
+r202: A=NCB20212195 | B=NCB | C=2022-08-26 | D=Corrections & Rehabilitation, Department of | E=Turning Point of Central California, INC. | F=4171111.82 | G=4340355.25 | H=Non-IT Services
+r203: A=NCB20212300 | B=NCB | C=2022-08-03 | D=Food & Agriculture, Department of | E=DUDEK | F=3293593.06 | G=0 | H=Non-IT Services
+r204: A=NCB20212222 | B=NCB | C=2022-07-22 | D=Air Resources Board | E=Southwest Research Institute | F=1150000 | G=1420000 | H=Non-IT Services
+r205: A=NCB20212320 | B=NCB | C=2022-07-06 | D=General Services, Department of - PD Acquisitions | E=West Publishing Corporation dba Thomson West (Westlaw) | F=46462970.53 | G=46462970.53 | H=IT Services
+r206: A=NCB20212249 | B=NCB | C=2022-07-01 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=8843687.44 | G=11069853.68 | H=Non-IT Services
+r207: A=NCB20212250 | B=NCB | C=2022-07-01 | D=Corrections & Rehabilitation, Department of | E=The Anti-Recidivism Coalition | F=3127813 | G=4075583 | H=Non-IT Services
+r208: A=NCB20212216 | B=NCB | C=2022-06-28 | D=Transportation, Department of | E=Cambridge Systematics, Inc. | F=2499626.49 | G=0 | H=IT Services
+r209: A=NCB20212210 | B=SCR | C=2022-06-21 | D=Veterans Affairs, Department of | E=Various | F=2022000 | G=0 | H=Non-IT Services
+r210: A=NCB20212166 | B=SCR | C=2022-06-21 | D=Transportation, Department of | E=Various | F=65000000 | G=0 | H=Non-IT Services
+r211: A=NCB20212186 | B=NCB | C=2022-06-10 | D=Library, California State | E=Smart Horizons Career Online Education | F=3000000 | G=0 | H=IT Services
+r212: A=NCB20212183 | B=NCB | C=2022-06-03 | D=Education, Department of | E=Human Resources Research Organization | F=2241694.2 | G=2241099.48 | H=Non-IT Services
+r213: A=NCB20212205 | B=NCB | C=2022-06-02 | D=Fish & Wildlife, Department of | E=Magic Valley Heli-Arc & Mfg., Inc. | F=1094405.32 | G=0 | H=IT Goods
+r214: A=NCB20212158 | B=NCB | C=2022-05-24 | D=Air Resources Board | E=Energy and Environmental Economics, Inc. | F=675000 | G=1325000 | H=Non-IT Services
+r215: A=NCB20212119 | B=NCB | C=2022-04-19 | D=Children & Families Commission | E=ALOM Technologies Corporation | F=11498280 | G=11498280 | H=Non-IT Services
+r216: A=NCB20212172 | B=NCB | C=2022-04-19 | D=General Services, Department of - PD Acquisitions | E=Beam Global | F=38000000 | G=0 | H=Non-IT Goods
+r217: A=NCB20212194 | B=NCB | C=2022-03-30 | D=Justice, Department of | E=Imperial Parking (U.S.), LLC | F=1080000 | G=0 | H=Non-IT Services
+r218: A=NCB20212148 | B=NCB | C=2022-03-29 | D=General Services, Department of - PD Acquisitions | E=Standard Fusee Corporation dba. Orion Safety Products | F=6989676.79 | G=8480240.89 | H=Non-IT Goods
+r219: A=NCB20212127 | B=NCB | C=2022-03-24 | D=Energy Commission, California | E=Aspen Environmental Group | F=3999999.79 | G=3999999.79 | H=Non-IT Services
+r220: A=NCB20212102 | B=NCB | C=2022-03-22 | D=Energy Commission, California | E=Aspen Environmental Group (Aspen) | F=2500000 | G=2500000 | H=Non-IT Services
+r221: A=NCB20212090 | B=SCR | C=2022-03-22 | D=Veterans Affairs, Department of | E=Various | F=1585920 | G=0 | H=Non-IT Services
+r222: A=NCB20212164 | B=NCB | C=2022-03-16 | D=Energy Commission, California | E=ADM Associates, Inc. | F=12990063 | G=12990063 | H=Non-IT Services
+r223: A=NCB20212111 | B=NCB | C=2022-02-10 | D=Health Care Services, Department of | E=Edifecs, Inc. | F=911072.29 | G=1245625.91 | H=IT Services
+r224: A=NCB20212117 | B=NCB | C=2022-02-09 | D=General Services, Department of | E=CITY OF SACRAMENTO | F=1188000 | G=0 | H=IT Services
+r225: A=NCB20212120 | B=NCB | C=2022-02-04 | D=Housing & Community Development, Department of | E=SLSCO, Ltd. | F=47627500 | G=210027500 | H=Non-IT Services
+r226: A=NCB20212178 | B=NCB | C=2022-02-01 | D=General Services, Department of | E=TK Elevator Corporation | F=4808752.55 | G=4808752.55 | H=Non-IT Services
+r227: A=NCB20212177 | B=NCB | C=2022-02-01 | D=General Services, Department of | E=TK Elevator Corporation | F=10361262 | G=10361262 | H=Non-IT Services
+r228: A=NCB20212176 | B=NCB | C=2022-02-01 | D=General Services, Department of | E=TK Elevator Corporation | F=4000797.3 | G=4000797.3 | H=Non-IT Services
+r229: A=NCB20212093 | B=NCB | C=2022-01-06 | D=Transportation, Department of | E=Aspen Aerials (Time Manufacturing Company) | F=1004181.13 | G=0 | H=Non-IT Goods
+r230: A=NCB20212061 | B=NCB | C=2021-12-30 | D=Industrial Relations, Department of | E=U.S. Bank, N.A. | F=1097600 | G=1313600 | H=IT Services
+r231: A=NCB20212094 | B=NCB | C=2021-12-29 | D=Correctional Health Care Services, California | E=AMN Healthcare Services, Inc., dba Merritt Hawkins & Associates, LLC. | F=5210400 | G=5210400 | H=Non-IT Services
+r232: A=NCB20212057 | B=NCB | C=2021-12-29 | D=Employment Development Department | E=Xerox Corporation | F=6431606.65 | G=0 | H=IT Services
+r233: A=NCB20212024 | B=NCB | C=2021-12-29 | D=Food & Agriculture, Department of | E=Dudek | F=3293593.06 | G=3293593.06 | H=Non-IT Services
+r234: A=NCB20212058 | B=NCB | C=2021-12-21 | D=Industrial Relations, Department of | E=Reed Group, Ltd. | F=4500000 | G=6000000 | H=IT Services
+r235: A=NCB20212074 | B=NCB | C=2021-12-20 | D=Corrections & Rehabilitation, Department of | E=Anti-Recidivism Coalition | F=10211000 | G=0 | H=Non-IT Services
+r236: A=NCB20212083 | B=LTB | C=2021-12-20 | D=Fish & Wildlife, Department of | E=ArcGIS Software Renewal | F=1118827.53 | G=0 | H=IT Goods
+r237: A=NCB20212042 | B=LTB | C=2021-12-01 | D=Health Care Services, Department of | E=Teradata LTB | F=7537000 | G=0 | H=IT Goods
+r238: A=NCB20212063 | B=LTB | C=2021-12-01 | D=General Services, Department of - PD Acquisitions | E=Statewide Contract - CHP Mopar Auto Parts | F=11000000 | G=0 | H=Non-IT Goods
+r239: A=NCB20211990 | B=NCB | C=2021-11-24 | D=General Services, Department of - PD Acquisitions | E=TravelStore, Inc. | F=4308000 | G=4963080 | H=Non-IT Services
+r240: A=NCB20201859 | B=NCB | C=2021-11-17 | D=Teacher Credentialing, California Commission on | E=BMI Imaging | F=1178667.38 | G=1279243.26 | H=IT Services
+r241: A=NCB20212041 | B=LTB | C=2021-11-16 | D=General Services, Department of - PD Acquisitions | E=Self Contained Breathing Appartus | F=30000000 | G=0 | H=Non-IT Goods
+r242: A=NCB20212012 | B=NCB | C=2021-11-15 | D=Justice, Department of | E=Broadway Spring Center (L & R Auto Parks) | F=2115750 | G=0 | H=Non-IT Services
+r243: A=NCB20212070 | B=NCB | C=2021-10-21 | D=Energy Infrastructure Safety, Office of | E=Arup | F=913797 | G=1262109 | H=Non-IT Services
+r244: A=NCB20212022 | B=NCB | C=2021-10-18 | D=High-Speed Rail Authority | E=Project Finance Advisory Limited (PFAL) | F=4000000 | G=4000000 | H=Non-IT Services
+r245: A=NCB20212053 | B=NCB | C=2021-10-14 | D=Consumer Affairs, Department of | E=Mythics, Inc. | F=1363989.04 | G=2122590.54 | H=IT Goods and Services
+r246: A=NCB20211998 | B=NCB | C=2021-10-14 | D=Air Resources Board | E=Ricardo, Inc. | F=2999960 | G=2999960 | H=Non-IT Services
+r247: A=NCB20212005 | B=NCB | C=2021-10-04 | D=General Services, Department of - PD Acquisitions | E=Beam Global | F=5000000 | G=17000000 | H=Non-IT Goods
+r248: A=NCB20212055 | B=NCB | C=2021-09-30 | D=Franchise Tax Board | E=Software AG USA, Inc. | F=10980850 | G=0 | H=IT Goods and Services
+r249: A=NCB20212014 | B=NCB | C=2021-09-30 | D=Highway Patrol, California | E=SAFRAN Helicopter Engines USA, Inc. | F=13420000 | G=0 | H=Non-IT Services
+r250: A=NCB20201968 | B=NCB | C=2021-09-08 | D=General Services, Department of | E=Honeywell International Inc. | F=2064889.59 | G=0 | H=IT Services
+r251: A=NCB20201917 | B=NCB | C=2021-08-19 | D=Children & Families Commission | E=American Institutes For Research | F=7496015 | G=7496015 | H=Non-IT Services
+r252: A=NCB20201951 | B=NCB | C=2021-08-16 | D=Transportation, Department of | E=Cambria Solutions, Inc. | F=1229490 | G=1229490 | H=IT Services
+r253: A=NCB20201981 | B=NCB | C=2021-08-11 | D=General Services, Department of | E=AMANO MCGANN | F=2126541 | G=0 | H=IT Goods and Services
+r254: A=NCB20201985 | B=SCR | C=2021-07-30 | D=Water Resources, Department of | E=EG SOLUTIONS | F=1290000 | G=0 | H=Non-IT Goods
+r255: A=NCB20201974 | B=NCB | C=2021-07-28 | D=General Services, Department of - PD Acquisitions | E=Global Environmental Products | F=17000000 | G=0 | H=Non-IT Goods
+r256: A=NCB20201956 | B=NCB | C=2021-07-26 | D=Consumer Affairs, Department of | E=Mythics, Inc. | F=1363989.04 | G=1363989.04 | H=IT Goods and Services
+r257: A=NCB20201847 | B=NCB | C=2021-07-22 | D=Parks & Recreation, Department of | E=Conduent State & Local Solutions, Inc. | F=85037500 | G=85037500 | H=Non-IT Services
+r258: A=NCB20201878 | B=NCB | C=2021-07-08 | D=Corrections & Rehabilitation, Department of | E=The Anti-Recidivism Coalition | F=2180043 | G=3127813 | H=Non-IT Services
+r259: A=NCB20201876 | B=NCB | C=2021-07-02 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=3256684.16 | G=4885026.24 | H=Non-IT Services
+r260: A=NCB20201963 | B=NCB | C=2021-07-02 | D=Correctional Health Care Services, California | E=GPS West, LLC. | F=1135392.6 | G=1135392.6 | H=Non-IT Services
+r261: A=NCB20201886 | B=NCB | C=2021-06-30 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=6617521.2 | G=8843687.44 | H=Non-IT Services
+r262: A=NCB20201924 | B=NCB | C=2021-06-30 | D=Emergency Services, Governor's Office of | E=California Institute of Technology | F=3100000 | G=5930000 | H=IT Goods and Services
+r263: A=NCB20201879 | B=NCB | C=2021-06-30 | D=Corrections & Rehabilitation, Department of | E=Turning Point of Central California, Inc. | F=2771153.86 | G=4171111.82 | H=Non-IT Services
+r264: A=NCB20201918 | B=NCB | C=2021-06-30 | D=Housing & Community Development, Department of | E=Prosio Communications, Inc. | F=3197163 | G=15000000 | H=Non-IT Services
+r265: A=NCB20201874 | B=NCB | C=2021-06-30 | D=Corrections & Rehabilitation, Department of | E=HealthRIGHT 360 | F=3200000 | G=4800000 | H=Non-IT Services
+r266: A=NCB20201867 | B=NCB | C=2021-06-29 | D=Corrections & Rehabilitation, Department of | E=Center Point, Inc. | F=6936764 | G=10405146 | H=Non-IT Services
+r267: A=NCB20201860 | B=NCB | C=2021-06-29 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=6933580 | G=10400370.96 | H=Non-IT Services
+r268: A=NCB20201883 | B=NCB | C=2021-06-29 | D=Employment Development Department | E=DMT Solutions Global Corporation dba Bluecrest | F=4250490.79 | G=4714653.79 | H=IT Services
+r269: A=NCB20201972 | B=LTB | C=2021-06-29 | D=General Services, Department of - PD Acquisitions | E=Survey Equipment | F=32000000 | G=33500000 | H=IT Goods
+r270: A=NCB20201944 | B=NCB | C=2021-06-28 | D=Government Operations Agency | E=California Council on Science and Technology | F=1040000 | G=0 | H=Non-IT Services
+r271: A=NCB20201854 | B=NCB | C=2021-06-25 | D=Corrections & Rehabilitation, Department of | E=WestCare California, Inc. | F=3200000 | G=4800000 | H=Non-IT Services
+r272: A=NCB20201869 | B=NCB | C=2021-06-24 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=3950996.52 | G=5926494.78 | H=Non-IT Services
+r273: A=NCB20201868 | B=NCB | C=2021-06-24 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=7476691.92 | G=11215037.88 | H=Non-IT Services
+r274: A=NCB20201866 | B=NCB | C=2021-06-24 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=3249910.52 | G=4874865.78 | H=Non-IT Services
+r275: A=NCB20201865 | B=NCB | C=2021-06-24 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=3796757.62 | G=5966333.4 | H=Non-IT Services
+r276: A=NCB20201849 | B=NCB | C=2021-06-24 | D=Parks & Recreation, Department of | E=Lux Bus America Co. | F=21835243 | G=26835243 | H=Non-IT Services
+r277: A=NCB20201870 | B=NCB | C=2021-06-23 | D=Corrections & Rehabilitation, Department of | E=Behavioral Systems Southwest, Inc. | F=4898480 | G=7394112 | H=Non-IT Services
+r278: A=NCB20201861 | B=NCB | C=2021-06-23 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=3197212.28 | G=4795818.42 | H=Non-IT Services
+r279: A=NCB20201858 | B=NCB | C=2021-06-23 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=6696528.4 | G=10044792.6 | H=Non-IT Services
+r280: A=NCB20201902 | B=NCB | C=2021-06-22 | D=Industrial Relations, Department of | E=U.S. Bank, N.A. | F=1007600 | G=1097600 | H=Non-IT Services
+r281: A=NCB20201916 | B=NCB | C=2021-06-18 | D=Energy Commission, California | E=Aspen Environmental Group | F=3999999.79 | G=3999999.79 | H=Non-IT Services
+r282: A=NCB20201895 | B=NCB | C=2021-06-16 | D=Fish & Wildlife, Department of | E=Hubbs Sea World Research Institute | F=4753542 | G=0 | H=Non-IT Services
+r283: A=NCB20201943 | B=NCB | C=2021-06-13 | D=Air Resources Board | E=Southwest Research Institute | F=1150000 | G=0 | H=Non-IT Services
+r284: A=NCB20201914 | B=NCB | C=2021-06-13 | D=Health Care Services, Department of | E=InterVision Systems, LLC | F=11088000 | G=12357000 | H=IT Services
+r285: A=NCB20201840 | B=NCB | C=2021-06-13 | D=Employment Development Department | E=DMT Solutions Global Corporation dba BlueCrest | F=4875813.8 | G=0 | H=IT Services
+r286: A=NCB20201768 | B=NCB | C=2021-06-13 | D=Public Utilities Commission, California | E=California Communications Access Foundation (CCAF) | F=93344500 | G=154816000 | H=Non-IT Services
+r287: A=NCB20201802 | B=NCB | C=2021-06-10 | D=Air Resources Board | E=Southwest Research Institute (SwRI) | F=1065000 | G=0 | H=IT Goods and Services
+r288: A=NCB20201940 | B=LTB | C=2021-06-01 | D=General Services, Department of - PD Acquisitions | E=Survey Equipment | F=20000000 | G=32000000 | H=IT Goods
+r289: A=NCB20201851 | B=LTB | C=2021-05-25 | D=Highway Patrol, California | E=Emergency Lighting | F=21999260 | G=0 | H=Non-IT Goods
+r290: A=NCB20201789 | B=SCR | C=2021-05-07 | D=High-Speed Rail Authority | E=Various | F=17375026.95 | G=0 | H=Non-IT Services
+r291: A=NCB20201672 | B=NCB | C=2021-05-04 | D=General Services, Department of | E=AMANO MCGANN | F=2126541 | G=0 | H=IT Goods and Services
+r292: A=NCB20201817 | B=NCB | C=2021-05-03 | D=Forestry & Fire Protection, Department of | E=Peraton, Inc. | F=26777586.89 | G=26777586.89 | H=IT Services
+r293: A=NCB20201673 | B=NCB | C=2021-04-27 | D=General Services, Department of | E=CITY OF SACRAMENTO | F=1620000 | G=0 | H=IT Services
+r294: A=NCB20201763 | B=NCB | C=2021-04-26 | D=Health Care Services, Department of | E=MAXIMUS Health Services, Inc. | F=72878556 | G=96472100 | H=Non-IT Services
+r295: A=NCB20201745 | B=LTB | C=2021-04-19 | D=General Services, Department of - PD Acquisitions | E=Survey Equipment | F=20000000 | G=0 | H=IT Goods
+r296: A=NCB20201824 | B=NCB | C=2021-04-14 | D=Health & Human Services Agency | E=County Welfare Directors Association (CWDA) | F=2266716 | G=0 | H=Non-IT Services
+r297: A=NCB20201765 | B=NCB | C=2021-04-14 | D=Housing & Community Development, Department of | E=eCivis, Inc. | F=1260603.31 | G=1637531.93 | H=IT Goods and Services
+r298: A=NCB20201819 | B=NCB | C=2021-04-13 | D=State Hospitals, Department of | E=Correctional Healthcare Associates | F=45829766.4 | G=0 | H=Non-IT Services
+r299: A=NCB20201784 | B=NCB | C=2021-04-12 | D=Water Resources, Department of | E=Airborne Snow Observatories, Inc. | F=499714 | G=2300000 | H=Non-IT Services
+r300: A=NCB20201852 | B=NCB | D=Forestry & Fire Protection, Department of | E=SKC Company | F=2706226.3 | G=2819256.79 | H=Non-IT Goods
+r301: A=NCB20201805 | B=NCB | C=2021-03-29 | D=General Services, Department of | E=Canon Solutions America | F=3471237.56 | G=0 | H=IT Goods and Services
+r302: A=NCB20201825 | B=NCB | C=2021-03-07 | D=Technology, Department of | E=Equinix LLC | F=1455284.61 | G=0 | H=IT Goods and Services
+r303: A=NCB20201783 | B=NCB | C=2021-03-04 | D=General Services, Department of - PD Acquisitions | E=Perimeter Solutions LP | F=100986835 | G=0 | H=Non-IT Goods
+r304: A=NCB20201772 | B=SCR | C=2021-02-24 | D=Veterans Affairs, Department of | E=Various | F=1092000 | G=0 | H=Non-IT Services
+r305: A=NCB20201721 | B=NCB | C=2021-02-18 | D=Children & Families Commission | E=Child Care Alliance of Los Angeles | F=7198886.96 | G=0 | H=IT Services
+r306: A=NCB20201644 | B=NCB | C=2021-02-18 | D=Health Care Services, Department of | E=lnfiniti Consulting Group, LLC | F=11088000 | G=12973500 | H=IT Services
+r307: A=NCB20201700 | B=NCB | C=2021-02-18 | D=Correctional Health Care Services, California | E=Maxor National Pharmacy Services LLC | F=4286004 | G=0 | H=IT Services
+r308: A=NCB20201628 | B=NCB | C=2021-02-18 | D=Health Care Services, Department of | E=Optum Government Solutions, Inc | F=173519415.3 | G=198509210.2 | H=IT Goods and Services
+r309: A=NCB20201799 | B=LTB | C=2021-02-18 | D=General Services, Department of - PD Acquisitions | E=Firefighting Bulldozers | F=19500000 | G=19500000 | H=Non-IT Goods
+r310: A=NCB20201775 | B=LTB | C=2021-02-17 | D=General Services, Department of - PD Acquisitions | E=General Motors Auto Parts | F=9000000 | G=0 | H=Non-IT Goods
+r311: A=NCB20201774 | B=LTB | C=2021-02-17 | D=General Services, Department of - PD Acquisitions | E=OEM Ford Auto Parts | F=11000000 | G=0 | H=Non-IT Goods
+r312: A=NCB20201761 | B=SCR | C=2021-02-16 | D=Veterans Affairs, Department of | E=Various hospitals | F=1500000 | G=0 | H=Non-IT Services
+r313: A=NCB20201697 | B=NCB | C=2021-02-01 | D=Peace Officer Standards & Training, Commission on | E=Allen Communications Learnin Services | F=1374842.2 | G=2999575.2 | H=IT Services
+r314: A=NCB20201696 | B=NCB | C=2021-01-29 | D=Child Support Services, Department of | E=TALX Corporation | F=1977799.92 | G=0 | H=IT Services
+r315: A=NCB20201713 | B=NCB | C=2020-12-30 | D=Justice, Department of | E=Integrated Justice Information Systems Institute | F=5544668 | G=0 | H=IT Services
+r316: A=NCB20201702 | B=NCB | C=2020-12-21 | D=Military Department, Office of the Adjutant General | E=MedCorp Distributing, Inc. | F=1849316.88 | G=1301083.2 | H=Non-IT Services
+r317: A=NCB20201701 | B=LTB | C=2020-12-17 | D=General Services, Department of - PD Acquisitions | E=Firefighting Bulldozers | F=19500000 | G=0 | H=Non-IT Goods
+r318: A=NCB20201706 | B=LTB | C=2020-12-11 | D=Highway Patrol, California | E=Airplane Engines | F=4278495.79 | G=0 | H=Non-IT Goods
+r319: A=NCB20201669 | B=NCB | C=2020-11-10T16:20:15 | D=General Services, Department of | E=Ricoh USA, Inc. | F=500000 | G=1500000 | H=IT Services
+r320: A=NCB20201646 | B=NCB | C=2020-11-09T10:50:46 | D=Energy Commission, California | E=ADM Associates, Inc. | F=12990063 | G=12990063 | H=Non-IT Services
+r321: A=NCB20201632 | B=NCB | C=2020-11-09T10:50:11 | D=Energy Commission, California | E=Aspen Environmental Group | F=4000000 | G=3999999.79 | H=Non-IT Services
+r322: A=NCB20201645 | B=NCB | C=2020-10-27T15:52:05 | D=Children & Families Commission | E=James Bell Associates, Inc. | F=1000000 | G=0 | H=Non-IT Services
+r323: A=NCB20201659 | B=NCB | C=2020-10-26T08:24:28 | D=Controller's Office, State | E=Avenu Insights & Analytics LLC | F=2301543.29 | G=1180294.8 | H=IT Services
+r324: A=NCB20201641 | B=NCB | C=2020-10-12T08:17:36 | D=Children & Families Commission | E=Child Trends, Incorporated | F=1862469 | G=1862469 | H=Non-IT Services
+r325: A=NCB20201665 | B=NCB | C=2020-10-08T08:41:17 | D=Justice, Department of | E=NEC Corporation of America | F=1900800 | G=2100197.31 | H=IT Goods and Services
+r326: A=NCB20201639 | B=NCB | C=2020-10-02T09:52:33 | D=Education, Department of | E=Human Resources Research Organization | F=1799646.88 | G=2241694.2 | H=Non-IT Services
+r327: A=NCB20191526 | B=NCB | C=2020-09-25T12:26:50 | D=Water Resources Control Board, State | E=EcoInteractive, Incorporated | F=2655383 | G=3357435 | H=IT Services
+r328: A=NCB20191604 | B=NCB | C=2020-09-23T16:12:53 | D=High-Speed Rail Authority | E=Westervelt Ecological Services | F=21015000 | G=21015000 | H=Non-IT Services
+r329: A=NCB20201614 | B=NCB | C=2020-09-23T16:12:22 | D=Children & Families Commission | E=American Institutes for Research | F=7496015 | G=7496015 | H=Non-IT Services
+r330: A=NCB20201630 | B=SCR | C=2020-09-23T15:30:31 | D=Delta Stewardship Council | E=Various Technical Science Experts | F=3240000 | G=0 | H=Non-IT Services
+r331: A=NCB20201633 | B=NCB | C=2020-09-23T15:09:41 | D=Children & Families Commission | E=Golin/Harris International, Inc. | F=1893934 | G=1893934 | H=Non-IT Services
+r332: A=NCB20201616 | B=NCB | C=2020-09-21T13:09:39 | D=Highway Patrol, California | E=D. Augustine & Associates | F=1176800 | G=1176800 | H=Non-IT Services
+r333: A=NCB20191572 | B=SCR | C=2020-09-17T08:08:29 | D=Justice, Department of | E=Various Instructors | F=1501539 | G=0 | H=Non-IT Services
+r334: A=NCB20191584 | B=LTB | C=2020-09-04T16:29:52 | D=General Services, Department of - PD Acquisitions | E=Survey Equipment | F=8928000 | G=13000000 | H=Non-IT Goods
+r335: A=NCB20191527 | B=NCB | C=2020-09-02T09:13:49 | D=Water Resources Control Board, State | E=EcoInteractive, Inc. | F=1507898 | G=1907277 | H=IT Services
+r336: A=NCB20191530 | B=NCB | C=2020-08-20T08:05:05 | D=Transportation Agency, California State | E=Prosio Communications Inc | F=14500000 | G=20000000 | H=Non-IT Services
+r337: A=NCB20191588 | B=NCB | C=2020-07-20T09:03:48 | D=Correctional Health Care Services, California | E=GPS West, LLC | F=543360 | G=1135392.6 | H=Non-IT Services
+r338: A=NCB20191522 | B=NCB | C=2020-07-20T08:56:46 | D=Justice, Department of | E=Life Technologies Corporation | F=1255388.83 | G=0 | H=IT Goods and Services
+r339: A=NCB20191331 | B=NCB | C=2020-07-10T15:08:51 | D=Alcoholic Beverage Control, Department of | E=Computronix (U.S.A.), Inc. | F=1154500 | G=0 | H=IT Services
+r340: A=NCB20191502 | B=NCB | C=2020-07-08T15:28:45 | D=Air Resources Board | E=Ricardo, Inc. | F=3000000 | G=2999960 | H=Non-IT Services
+r341: A=NCB20191490 | B=NCB | C=2020-07-02T15:15:12 | D=Toxic Substances Control, Department of | E=Tetra Tech, Inc. | F=11513435 | G=15513435 | H=IT Services
+r342: A=NCB20191414 | B=SCR | C=2020-07-01T11:19:16 | D=Rehabilitation, Department of | E=Various - Please See Attachment E, Vehicle Modifiers List | F=3600000 | G=0 | H=Non-IT Services
+r343: A=NCB20191551 | B=NCB | C=2020-06-26T14:50:14 | D=Toxic Substances Control, Department of | E=Environmental Science Associates | F=1479523 | G=0 | H=Non-IT Services
+r344: A=NCB20191459 | B=NCB | C=2020-06-26T10:16:06 | D=Correctional Health Care Services, California | E=Cornerstone Automation Systems Inc. | F=1754999.92 | G=0 | H=IT Services
+r345: A=NCB20191476 | B=NCB | C=2020-06-22T16:48:08 | D=Public Utilities Commission, California | E=Communication Service for the Deaf | F=30150446.85 | G=35150446.85 | H=Non-IT Services
+r346: A=NCB20191579 | B=NCB | C=2020-06-17T10:19:34 | D=Finance, Department of | E=Filsinger Energy Partners, Inc. | F=2200000 | G=4700000 | H=Non-IT Services
+r347: A=NCB20191413 | B=NCB | C=2020-06-16T09:54:55 | D=Peace Officer Standards & Training, Commission on | E=Allen Communications | F=1222697.2 | G=1374842.2 | H=IT Services
+r348: A=NCB20191481 | B=NCB | C=2020-06-12T13:41:30 | D=General Services, Department of - PD Acquisitions | E=Applied Biosystems (Life Technologies Corporation), a brand of ThermoFisher | F=27000000 | G=0 | H=Non-IT Goods
+r349: A=NCB20191484 | B=NCB | C=2020-06-11T11:24:35 | D=Education, Department of | E=Human Resources Research Organization | F=1799646.88 | G=1799646.88 | H=Non-IT Services
+r350: A=NCB20191557 | B=NCB | C=2020-05-29T07:32:08 | D=Consumer Affairs, Department of | E=Mythics, Inc. | F=668610 | G=1363989.04 | H=IT Services
+r351: A=NCB20191453 | B=NCB | C=2020-05-19T10:12:17 | D=General Services, Department of - PD Acquisitions | E=Standard Fusee Corporation dba. Orion Safety Products | F=6989676.79 | G=0 | H=Non-IT Goods
+r352: A=NCB20191486 | B=LTB | C=2020-05-18T11:22:37 | D=General Services, Department of - PD Acquisitions | E=Herbicides - Sonar One, PR, Q and H4C | F=25000000 | G=0 | H=Non-IT Goods
+r353: A=NCB20191439 | B=NCB | C=2020-04-30T13:20:02 | D=Exposition Park Management | E=Everpark, Inc. | F=1500000 | G=2500000 | H=Non-IT Services
+r354: A=NCB20191400 | B=NCB | C=2020-04-13T09:18:24 | D=Corrections & Rehabilitation, Department of | E=Johnson Controls Fire Protection LP | F=8477400 | G=0 | H=Non-IT Services
+r355: A=NCB20191415 | B=NCB | C=2020-04-13T08:55:49 | D=Correctional Health Care Services, California | E=AMN Healthcare SErvices, Inc. dba Merritt Hawkins & Associates, LLC | F=4800000 | G=5210400 | H=Non-IT Services
+r356: A=NCB20191411 | B=NCB | C=2020-03-27T16:18:37 | D=Motor Vehicles, Department of | E=Intellectual Technology, Inc. (ITI) | F=37350000 | G=68365201.35 | H=IT Services
+r357: A=NCB20191477 | B=NCB | C=2020-03-27T15:02:17 | D=Exposition Park Management | E=Torti Gallas + Partners Inc. | F=1300000 | G=1300000 | H=Non-IT Services
+r358: A=NCB20191500 | B=NCB | C=2020-03-27T13:08:00 | D=Corrections & Rehabilitation, Department of | E=Axon Enterprise Inc. | F=1411559.58 | G=0 | H=Non-IT Goods
+r359: A=NCB20191404 | B=NCB | C=2020-03-27T09:33:21 | D=Emergency Services, Governor's Office of | E=California Institute of Technology (Caltech) | F=2303637 | G=0 | H=IT Services
+r360: A=NCB20191403 | B=NCB | C=2020-03-27T09:27:38 | D=Emergency Services, Governor's Office of | E=California Institute of Technology | F=3100000 | G=0 | H=IT Services
+r361: A=NCB20191470 | B=NCB | C=2020-03-26T13:35:19 | D=High-Speed Rail Authority | E=KPMG LLP | F=40000000 | G=43500000 | H=Non-IT Services
+r362: A=NCB20191346 | B=NCB | C=2020-03-18T14:47:56 | D=State Hospitals, Department of | E=Port City Operating Company, LLC dba St. Joseph's Medical Center an affiliate of Dignity H... | F=3409950 | G=0 | H=Non-IT Services
+r363: A=NCB20191446 | B=NCB | C=2020-03-18T12:56:28 | D=Developmental Services, Department of | E=Burns and Associates, Inc. | F=2572661 | G=3214146 | H=Non-IT Services
+r364: A=NCB20191382 | B=SCR | C=2020-03-17T10:52:39 | D=Veterans Affairs, Department of | E=Various Physicians /Physician Groups/Specialty Medical Services | F=1325000 | G=0 | H=Non-IT Services
+r365: A=NCB20191387 | B=NCB | C=2020-03-10T14:02:57 | D=Fish & Wildlife, Department of | E=Hubbs Sea World Research Institute | F=2539028 | G=2629028 | H=Non-IT Services
+r366: A=NCB20191434 | B=NCB | C=2020-03-06T08:30:44 | D=Corrections & Rehabilitation, Department of | E=Mythics, Inc. | F=730842.66 | G=1535656.74 | H=IT Services
+r367: A=NCB20191394 | B=SCR | C=2020-02-24T09:37:42 | D=Veterans Affairs, Department of | E=Varioius Physicains and Physicians Groups | F=1200000 | G=0 | H=Non-IT Services
+r368: A=NCB20191345 | B=SCR | C=2020-02-11T14:13:28 | D=Corrections & Rehabilitation, Department of | E=Ingram Library Services LLC | F=1350000 | G=0 | H=Non-IT Services
+r369: A=NCB20191389 | B=SCR | C=2020-01-30T08:36:06 | D=Highway Patrol, California | E=Axon Enterprises, Inc. | F=8267320.54 | G=0 | H=Non-IT Goods
+r370: A=NCB20191338 | B=NCB | C=2020-01-23T08:40:28 | D=Transportation, Department of | E=Delegata Corporation | F=3155685 | G=5000000 | H=IT Services
+r371: A=NCB20191308 | B=NCB | C=2020-01-21T12:23:46 | D=Transportation, Department of | E=The Nature Conservancy | F=7319541 | G=7319541 | H=Non-IT Services
+r372: A=NCB20191381 | B=NCB | C=2020-01-15T07:22:52 | D=General Services, Department of | E=BlueCrest, Inc. | F=2190711 | G=0 | H=IT Goods and Services
+r373: A=NCB20191384 | B=NCB | C=2020-01-08T16:16:34 | D=Finance, Department of | E=Filsinger Energy Partners, Inc. | F=2200000 | G=0 | H=Non-IT Services
+r374: A=NCB20191350 | B=NCB | C=2020-01-06T10:37:13 | D=Child Support Services, Department of | E=TALX Corporation | F=2044000 | G=0 | H=Non-IT Services
+r375: A=NCB20191348 | B=SCR | C=2019-12-24T08:09:04 | D=Justice, Department of | E=QIAGEN, LLC | F=2184500.01 | G=0 | H=Non-IT Goods
+r376: A=NCB20191349 | B=NCB | C=2019-12-19T16:04:19 | D=Corrections & Rehabilitation, Department of | E=The Parole Justice and Education Project | F=1745797 | G=0 | H=Non-IT Services
+r377: A=NCB20191356 | B=NCB | C=2019-12-19T16:02:14 | D=Fish & Wildlife, Department of | E=Deloitte Consulting, LLP | F=3000000 | G=0 | H=Non-IT Services
+r378: A=NCB20191315 | B=NCB | C=2019-11-26T08:54:08 | D=Air Resources Board | E=ProPose LLC, dba Sagent | F=1000000 | G=0 | H=Non-IT Services
+r379: A=NCB20191274 | B=SCR | C=2019-10-21T13:44:13 | D=Transportation, Department of | E=Various | F=65000000 | G=0 | H=Non-IT Services
+r380: A=NCB20181239 | B=NCB | C=2019-09-23T16:06:15 | D=Health Care Services, Department of | E=Health Services Advisory Group, Inc. | F=26100000 | G=29872000 | H=Non-IT Services
+r381: A=NCB20191285 | B=NCB | C=2019-09-23T15:46:27 | D=Justice, Department of | E=NEC Corporation of America | F=1990800 | G=0 | H=IT Goods and Services
+r382: A=NCB20181088 | B=NCB | C=2019-09-17T13:22:36 | D=General Services, Department of | E=Canon Solutions America | F=2923793.8 | G=0 | H=IT Goods and Services
+r383: A=NCB20181207 | B=NCB | C=2019-09-04T07:28:48 | D=Employment Development Department | E=Xerox Corporation | F=4114635.42 | G=4114635.42 | H=IT Services
+r384: A=NCB20181236 | B=NCB | C=2019-08-29T10:23:05 | D=Forestry & Fire Protection, Department of | E=Ascent Environmental, Inc. | F=797600 | G=1322600 | H=Non-IT Services
+r385: A=NCB20191266 | B=NCB | C=2019-08-27T15:12:04 | D=Fish & Wildlife, Department of | E=Deloitte Consulting, LLP | F=1500000 | G=3000000 | H=Non-IT Services
+r386: A=NCB20191267 | B=NCB | C=2019-08-27T08:17:27 | D=Secretary of State | E=CGI Technologies and Solutions | F=2953152 | G=0 | H=IT Services
+r387: A=NCB20181247 | B=NCB | C=2019-08-08T14:58:55 | D=Correctional Health Care Services, California | E=AMN Healthcare Services, Inc. dba Merritt Hawkins & Associates, LLC | F=4800000 | G=0 | H=Non-IT Services
+r388: A=498 | B=LTB | C=2019-08-08 | D=Highway Patrol, California | E=Helicopter | F=110500000 | G=0 | H=Non-IT Goods
+r389: A=497 | B=LTB | C=2019-08-06 | D=Justice, Department of | E=Gas Chromatograph & Mass Spectrometer | F=2242588.37 | G=0 | H=IT Goods
+r390: A=NCB20181081 | B=NCB | C=2019-08-05T13:15:49 | D=General Services, Department of | E=Electronics for Imaging (EFI) | F=1356351.13 | G=0 | H=IT Goods and Services
+r391: A=NCB20181127 | B=NCB | C=2019-06-28T11:58:10 | D=Transportation, Department of | E=Bentley Systems, Incorporated | F=5815972 | G=0 | H=IT Services
+r392: A=NCB20181149 | B=NCB | C=2019-06-27T16:23:05 | D=Water Resources Control Board, State | E=EcoInteractive, Inc. | F=1968969 | G=2655383 | H=IT Services
+r393: A=NCB20181222 | B=NCB | C=2019-06-27T16:04:10 | D=Justice, Department of | E=NEC Corporation of America | F=4389396 | G=0 | H=IT Goods and Services
+r394: A=NCB20181233 | B=NCB | C=2019-06-27T12:50:20 | D=General Services, Department of | E=B & L Machine & Design | F=4322169 | G=0 | H=IT Goods and Services
+r395: A=NCB20181184 | B=NCB | C=2019-06-25T14:10:49 | D=Justice, Department of | E=Hamilton Company | F=2878420.4 | G=0 | H=IT Goods and Services
+r396: A=NCB20181166 | B=NCB | C=2019-06-25T09:36:00 | D=Corrections & Rehabilitation, Department of | E=Phoenix House of California, Inc. | F=4000943.83 | G=5906107.22 | H=Non-IT Services
+r397: A=NCB20181137 | B=NCB | C=2019-06-25T09:34:32 | D=Corrections & Rehabilitation, Department of | E=Phoenix Houses of California, Inc. | F=3819117.68 | G=5244537.58 | H=Non-IT Services
+r398: A=NCB20181140 | B=NCB | C=2019-06-25T08:51:39 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=3521103.93 | G=4694805.24 | H=Non-IT Services
+r399: A=NCB20181163 | B=NCB | C=2019-06-21T13:36:09 | D=Fish & Wildlife, Department of | E=Bio-Oregon | F=4000000 | G=0 | H=Non-IT Goods
+r400: A=NCB20181103 | B=NCB | C=2019-06-21T13:22:39 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=3645897.1 | G=5019481.51 | H=Non-IT Services
+r401: A=NCB20181101 | B=NCB | C=2019-06-21T13:17:35 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity foundation | F=3921585.22 | G=5351248.57 | H=Non-IT Services
+r402: A=504 | B=SCR | C=2019-06-21 | D=General Services, Department of | E=Various | F=73180906 | G=0 | H=Non-IT Services
+r403: A=NCB20181123 | B=NCB | C=2019-06-12T14:25:58 | D=Corrections & Rehabilitation, Department of | E=WestCare of California, Inc. | F=3787839.5 | G=5288756.28 | H=Non-IT Services
+r404: A=NCB20181141 | B=NCB | C=2019-06-12T14:19:54 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=3248324.75 | G=4408703.75 | H=Non-IT Services
+r405: A=NCB20181142 | B=NCB | C=2019-06-12T14:14:59 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=3737631.65 | G=5038776.54 | H=Non-IT Services
+r406: A=NCB20181143 | B=NCB | C=2019-06-12T14:10:07 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=5316438.01 | G=7332397.18 | H=Non-IT Services
+r407: A=NCB20181144 | B=NCB | C=2019-06-12T14:00:00 | D=Corrections & Rehabilitation, Department of | E=GEO Reentry Services, LLC | F=3669903.36 | G=5257929.19 | H=Non-IT Services
+r408: A=NCB20181150 | B=NCB | C=2019-06-12T13:45:13 | D=Corrections & Rehabilitation, Department of | E=WestCare of California, Inc. | F=3740049.77 | G=5104797.98 | H=Non-IT Services
+r409: A=NCB20181151 | B=NCB | C=2019-06-12T12:22:40 | D=Corrections & Rehabilitation, Department of | E=WestCare of California, Inc. | F=3372771.99 | G=4551535.18 | H=Non-IT Services
+r410: A=492 | B=LTB | C=2019-06-12 | D=Correctional Health Care Services, California | E=Dental Operatory Units | F=6750480 | G=0 | H=Non-IT Goods
+r411: A=NCB20181136 | B=NCB | C=2019-06-11T11:48:19 | D=Corrections & Rehabilitation, Department of | E=Phoenix Houses of California, Inc. | F=4114132.71 | G=5566062.86 | H=Non-IT Services
+r412: A=NCB20181170 | B=NCB | C=2019-06-10T14:39:48 | D=Water Resources Control Board, State | E=EcoInteractive, Inc. | F=1117689 | G=1507898 | H=IT Services
+r413: A=NCB20181133 | B=NCB | C=2019-06-10T14:10:45 | D=Corrections & Rehabilitation, Department of | E=HealthRight 360 | F=1854997.16 | G=2639287.63 | H=Non-IT Services
+r414: A=NCB20181132 | B=NCB | C=2019-06-10T14:10:01 | D=Corrections & Rehabilitation, Department of | E=HealthRight 360 | F=4065548.38 | G=5762091.46 | H=Non-IT Services
+r415: A=NCB20181131 | B=NCB | C=2019-06-10T14:09:14 | D=Corrections & Rehabilitation, Department of | E=HealthRight 360 | F=3166515.97 | G=4433594.72 | H=Non-IT Services
+r416: A=NCB20181115 | B=NCB | C=2019-06-10T14:08:02 | D=Corrections & Rehabilitation, Department of | E=Center Point, Inc. | F=3785282.53 | G=5294108.67 | H=Non-IT Services
+r417: A=NCB20181112 | B=NCB | C=2019-06-10T14:06:38 | D=Corrections & Rehabilitation, Department of | E=Center Point, Inc. | F=2654700.42 | G=3740291.01 | H=Non-IT Services
+r418: A=NCB20181134 | B=NCB | C=2019-06-10T14:05:09 | D=Corrections & Rehabilitation, Department of | E=Phoenix Houses of California, Inc. | F=3243368.92 | G=4400896.02 | H=Non-IT Services
+r419: A=NCB20181196 | B=NCB | C=2019-06-10T11:16:20 | D=Highway Patrol, California | E=Peacekeeper Products International, LLC. | F=1630796.11 | G=0 | H=Non-IT Goods
+r420: A=NCB20181148 | B=NCB | C=2019-05-24T12:56:27 | D=Corrections & Rehabilitation, Department of | E=WestCare of California, Inc. | F=2817920.99 | G=3755982.92 | H=Non-IT Services
+r421: A=NCB20181147 | B=NCB | C=2019-05-24T12:55:20 | D=Corrections & Rehabilitation, Department of | E=WestCare of California, Inc. | F=3675334.1 | G=4978916.9 | H=Non-IT Services
+r422: A=NCB20181130 | B=NCB | C=2019-05-24T12:08:33 | D=Corrections & Rehabilitation, Department of | E=HealthRight 360 | F=3640378.51 | G=5160767.09 | H=Non-IT Services
+r423: A=NCB20181116 | B=NCB | C=2019-05-24T12:07:14 | D=Corrections & Rehabilitation, Department of | E=Center Point, Inc. | F=4070324.93 | G=5676096.08 | H=Non-IT Services
+r424: A=NCB20181114 | B=NCB | C=2019-05-24T12:05:46 | D=Corrections & Rehabilitation, Department of | E=Center Point, Inc. | F=3307957.28 | G=4573771.56 | H=Non-IT Services
+r425: A=NCB20181135 | B=NCB | C=2019-05-14T12:29:57 | D=Corrections & Rehabilitation, Department of | E=Phoenix Houses of California, Inc. | F=4088631.42 | G=5537416.9 | H=Non-IT Services
+r426: A=NCB20181110 | B=NCB | C=2019-05-14T12:22:59 | D=Health Care Services, Department of | E=Optum Government Solutions, Inc. | F=174274029.3 | G=173519415.3 | H=IT Services
+r427: A=NCB20181099 | B=NCB | C=2019-05-14T12:07:19 | D=Corrections & Rehabilitation, Department of | E=Epidaurus DBA Amity Foundation | F=3911432.5 | G=5583492.59 | H=Non-IT Services
+r428: A=NCB20181055 | B=NCB | C=2019-05-09T14:04:37 | D=Corrections & Rehabilitation, Department of | E=Mental Health Systems, Inc. | F=10525568.67 | G=13115684.67 | H=Non-IT Services
+r429: A=NCB20181082 | B=NCB | C=2019-05-06T15:02:46 | D=High-Speed Rail Authority | E=Westervelt Ecological Services | F=48895000 | G=73955943 | H=Non-IT Services
+r430: A=NCB20181165 | B=NCB | C=2019-05-01T15:52:24 | D=Financial Information System for California - FI$Cal | E=LCS Technologies, Inc. | F=1500000 | G=3500000 | H=IT Services
+r431: A=496 | B=SCR | C=2019-04-30 | D=High-Speed Rail Authority | E=Various Contractors | F=17500000 | G=0 | H=Non-IT Services
+r432: A=498 | B=SCR | C=2019-04-12 | D=Justice, Department of | E=Various Instructors | F=1466800 | G=0 | H=Non-IT Services
+r433: A=NCB20181075 | B=NCB | C=2019-04-02T11:56:08 | D=Corrections & Rehabilitation, Department of | E=Center for Restorative Justice Works | F=1350000 | G=0 | H=Non-IT Services
+r434: A=NCB20181085 | B=NCB | C=2019-03-28T16:45:56 | D=Air Resources Board | E=Automotive Testing and Development Services, Inc. (ATDS) | F=1900000 | G=1900000 | H=Non-IT Services
+r435: A=487 | B=LTB | C=2019-03-20 | D=Highway Patrol, California | E=Vehicle Mounted Radars | F=1200000 | G=0 | H=Non-IT Goods
+r436: A=493 | B=SCR | C=2019-03-08 | D=General Services, Department of | E=Various Providers | F=2278932.6 | G=0 | H=Non-IT Goods
+r437: A=491 | B=LTB | C=2019-03-01 | D=Forestry & Fire Protection, Department of | E=Self Contained Breathing Apparatus Parts | F=2716000 | G=0 | H=Non-IT Goods
+r438: A=NCB20181071 | B=NCB | C=2019-02-14T08:40:31 | D=Library, California State | E=Cengage Learning | F=3000000 | G=4000000 | H=IT Services
+r439: A=7242 | B=NCB | C=2019-02-14 | D=Fish & Wildlife, Department of | E=Hubbs Sea World Research Institute | F=2539028 | G=0 | H=Non-IT Services
+r440: A=7241 | B=NCB | C=2019-01-28 | D=Justice, Department of | E=Epiq eDiscovery Solutions | F=2000000 | G=0 | H=Non-IT Services
+r441: A=491 | B=SCR | C=2018-12-21 | D=Justice, Department of | E=GE Healthcare Bio Sciences Corporation | F=1728325 | G=0 | H=Non-IT Goods
+r442: A=7222 | B=NCB | C=2018-12-21 | D=Correctional Health Care Services, California | E=ZOLL Services, LLC | F=1147182 | G=0 | H=Non-IT Services
+r443: A=7224 | B=NCB | C=2018-12-21 | D=Energy Commission, California | E=California Clean Energy Fund dba CalCEF Ventures | F=33000000 | G=0 | H=Non-IT Services
+r444: A=7228 | B=NCB | C=2018-12-21 | D=Child Support Services, Department of | E=Talx Corporation | F=2836262 | G=0 | H=Non-IT Services
+r445: A=7221 | B=NCB | C=2018-12-04 | D=Industrial Relations, Department of | E=Reed Group, Ltd | F=4500000 | G=0 | H=Non-IT Services
+r446: A=7202 | B=NCB | C=2018-11-20 | D=General Services, Department of | E=Honeywell International, Inc | F=2001026.4 | G=0 | H=IT Services
+r447: A=7207 | B=NCB | C=2018-11-19 | D=Employment Development Department | E=DMT Solutions Global Corporation | F=4250491 | G=0 | H=Non-IT Services
+r448: A=7227 | B=NCB | C=2018-11-19 | D=General Services, Department of | E=TravelStore, Inc | F=3036000 | G=0 | H=Non-IT Services
+r449: A=7203 | B=NCB | C=2018-11-09 | D=Employment Development Department | E=Xerox Corporation | F=4114635.42 | G=0 | H=Non-IT Services
+r450: A=7216 | B=NCB | C=2018-11-02 | D=Fish & Wildlife, Department of | E=Deloitte Consulting, LLP | F=1500000 | G=0 | H=Non-IT Services
+r451: A=NCB20181038 | B=NCB | C=2018-11-01T09:26:53 | D=Veterans Affairs, Department of | E=Providence St. John's Health Center | F=1200000 | G=0 | H=Non-IT Services
+r452: A=NCB20181039 | B=NCB | C=2018-10-31T11:58:56 | D=Health Care Services, Department of | E=Health Services Advisory Group, Inc. | F=25400000 | G=26100000 | H=Non-IT Services
+r453: A=488 | B=SCR | C=2018-10-30 | D=Technology, Department of | E=IBM Corporation | F=24000000 | G=0 | H=IT Goods and Services
+r454: A=NCB20181041 | B=NCB | C=2018-10-24T09:18:46 | D=Health & Human Services Agency | E=County Welfare Directors Association of California (CWDA) | F=3570000 | G=0 | H=Non-IT Services
+r455: A=7196 | B=NCB | C=2018-10-15 | D=Education, Department of | E=Educational Testing Service | F=37081796.25 | G=0 | H=Non-IT Services
+r456: A=7208 | B=NCB | C=2018-09-27 | D=High-Speed Rail Authority | E=Project Finance Advisory Limited (PFAL) | F=4000000 | G=0 | H=Non-IT Services
+r457: A=485 | B=SCR | C=2018-09-18 | D=Correctional Health Care Services, California | E=Biologics, Inc | F=5985000 | G=0 | H=Non-IT Goods
+r458: A=7190 | B=NCB | C=2018-09-18 | D=Highway Patrol, California | E=SAFRAN Helicopter Engines USA, Inc | F=8000000 | G=0 | H=Non-IT Services
+r459: A=7195 | B=NCB | C=2018-09-18 | D=Controller's Office, State | E=Conduent Unclaimed Property Systems, Inc | F=2301543.29 | G=0 | H=IT Services
+r460: A=7191 | B=NCB | C=2018-08-29 | D=Transportation, Department of | E=The Wildlands Conservancy | F=1800000 | G=0 | H=Non-IT Services
+r461: A=7197 | B=NCB | C=2018-08-23 | D=General Services, Department of | E=Delta Web Printing, Inc | F=5387605.5 | G=0 | H=Non-IT Services
+r462: A=7183 | B=NCB | C=2018-08-16 | D=Education, Department of | E=Comprehensive Adult Student Assessment Systems | F=3288154.44 | G=0 | H=Non-IT Services
+r463: A=7188 | B=NCB | C=2018-08-16 | D=Justice, Department of | E=Bode Cellmark Forensics, Inc | F=1178000 | G=0 | H=Non-IT Services
+r464: A=NCB20181015 | B=NCB | C=2018-08-15T09:04:11 | D=Health Care Services, Department of | E=Optum Government Solutions, Inc. | F=90052941.45 | G=174274029.3 | H=IT Goods and Services
+r465: A=7176 | B=NCB | C=2018-08-15 | D=Water Resources, Department of | E=Ecosystem Investment Partners (EIP) | F=97000000 | G=0 | H=Non-IT Services
+r466: A=479 | B=LTB | C=2018-08-14 | D=Justice, Department of | E=Gas Chromatograph Mass Spectrometer | F=1330621.73 | G=0 | H=IT Goods
+r467: A=7189 | B=NCB | C=2018-08-13 | D=Justice, Department of | E=Sorenson Forensics, LLC | F=1016600 | G=0 | H=Non-IT Services
+r468: A=NCB20181035 | B=NCB | C=2018-07-24T15:00:09 | D=Health Care Services, Department of | E=International Business Machines Corporation (IBM) | F=350000000 | G=0 | H=IT Services
+r469: A=7173 | B=NCB | C=2018-07-19 | D=Justice, Department of | E=Broadway Spring Center (L&R Auto Parks) | F=1953000 | G=0 | H=Non-IT Services
+r470: A=NCB20181030 | B=NCB | C=2018-07-16T10:22:03 | D=Corrections & Rehabilitation, Department of | E=HP, Inc. | F=46260029 | G=46260029 | H=IT Goods and Services
+r471: A=486 | B=SCR | C=2018-07-13 | D=Forestry & Fire Protection, Department of | E=Various Tanker Providers | F=39360000 | G=0 | H=Non-IT Services
+r472: A=7169 | B=NCB | C=2018-07-13 | D=Forestry & Fire Protection, Department of | E=Perimeter Solutions | F=38640932.38 | G=0 | H=Non-IT Goods
+r473: A=7172 | B=NCB | C=2018-06-29 | D=Science Center, California | E=Classic Parking, Inc | F=1900000 | G=0 | H=Non-IT Services
+r474: A=7177 | B=NCB | C=2018-06-29 | D=Victim Compensation Board | E=Cyber Pro MDX | F=1404150 | G=0 | H=Non-IT Services
+r475: A=7149 | B=NCB | C=2018-06-25 | D=Transportation, Department of | E=University of Southern California | F=13413858 | G=0 | H=Non-IT Services
+r476: A=7152 | B=NCB | C=2018-06-25 | D=Parks & Recreation, Department of | E=Axon Enterprise, Inc | F=1198468.97 | G=0 | H=Non-IT Goods
+r477: A=7155 | B=NCB | C=2018-06-25 | D=Planning & Research, Governor's Office of | E=Teledyne Scientific & Imaging, LLC | F=1000000 | G=0 | H=Non-IT Goods
+r478: A=7165 | B=NCB | C=2018-06-21 | D=Social Services, Department of | E=Praed Foundation | F=3195165 | G=0 | H=Non-IT Services
+r479: A=7128 | B=NCB | C=2018-06-14 | D=Education, Department of | E=Educational Testing Service | F=22508000 | G=0 | H=Non-IT Services
+r480: A=448 | B=SCR | C=2018-06-01 | D=Veterans Affairs, Department of | E=Various Medical/Dental/Hospital Groups | F=2175994 | G=0 | H=Non-IT Services
+r481: A=450 | B=SCR | C=2018-06-01 | D=Veterans Affairs, Department of | E=Various Hospitals | F=2250000 | G=0 | H=Non-IT Services
+r482: A=449 | B=SCR | C=2018-05-31 | D=Veterans Affairs, Department of | E=Various Physicians and Medical Groups | F=1722000 | G=0 | H=Non-IT Services
+r483: A=7140 | B=NCB | C=2018-05-22 | D=Forestry & Fire Protection, Department of | E=Global Blue DVBE, Inc | F=4719976.5 | G=0 | H=IT Services
+r484: A=7121 | B=NCB | C=2018-05-17 | D=Health Care Services, Department of | E=Mercer Health & Benefits, LLC | F=51366000 | G=0 | H=Non-IT Services
+r485: A=7127 | B=NCB | C=2018-05-02 | D=Air Resources Board | E=Automotive Testing and Development Services, Inc | F=1000000 | G=0 | H=Non-IT Services

@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_princegeorges_county_foreclosures",
+ "file": "nr_data_princegeorges_county_foreclosures.csv",
+ "questions": [
+  {
+   "question": "how many filings show the property is currently occupied?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "912",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv')\nresult = int((df['Address Occupied'] == 'YES').sum())",
+   "qid": "nr_data_princegeorges_county_foreclosures#1",
+   "pass1": true,
+   "result": 912,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total of all property ids for records with an id of at least 121",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2516372340",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv')\nresult = int(df.loc[df['Property ID'] >= 121, 'Property ID'].sum())",
+   "qid": "nr_data_princegeorges_county_foreclosures#2",
+   "pass1": true,
+   "result": 2516372340,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average property identifier across all foreclosure records in the registry, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "31991.72",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv')\nresult = round(float(df['Property ID'].mean()), 2)",
+   "qid": "nr_data_princegeorges_county_foreclosures#3",
+   "pass1": true,
+   "result": 31991.72,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across the four property description categories, what is the average number of foreclosure records per category?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "19664.25",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv')\nresult = float(df['Property Description'].value_counts().mean())",
+   "qid": "nr_data_princegeorges_county_foreclosures#4",
+   "pass1": true,
+   "result": 19664.25,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 zip codes with the most foreclosures",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"20772\", \"20744\", \"20774\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv')\nresult = df['Zip Code'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_princegeorges_county_foreclosures#5",
+   "pass1": true,
+   "result": [
+    "20772",
+    "20744",
+    "20774"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "On which date was the single highest volume of foreclosure submissions recorded?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2010-06-28",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_princegeorges_county_foreclosures.csv')\ntop_date = df['Submitted Date'].value_counts().idxmax()\nresult = pd.to_datetime(top_date).strftime('%Y-%m-%d')",
+   "qid": "nr_data_princegeorges_county_foreclosures#6",
+   "pass1": true,
+   "result": "2010-06-28",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

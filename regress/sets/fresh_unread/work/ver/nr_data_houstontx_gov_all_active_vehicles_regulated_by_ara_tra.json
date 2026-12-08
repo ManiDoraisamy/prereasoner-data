@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra",
+ "answers": [
+  {
+   "id": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#1",
+   "answer": "177",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\nresult = int(((df['Vehicle Status'] == 'Active') & (df['Applicant Type'] == 'School Bus')).sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#2",
+   "answer": "25032",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\nresult = int(pd.to_numeric(df[df['Vehicle Status'] == 'Active']['Capacity'], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#3",
+   "answer": "10.59",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\ncap = pd.to_numeric(df[df['Vehicle Status'] == 'Active']['Capacity'], errors='coerce').dropna()\nresult = round(float(cap.mean()), 2)"
+  },
+  {
+   "id": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#4",
+   "answer": "443599553",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\nresult = int(pd.to_numeric(df[df['Vehicle Status'] == 'Active']['Mileage'], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#5",
+   "answer": "[\"Taxi\", \"Limo\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\nresult = df[df['Vehicle Status'] == 'Active']['Applicant Type'].value_counts().head(2).index.tolist()"
+  },
+  {
+   "id": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#6",
+   "answer": "2014-04-30",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\nactive_df = df[df['Vehicle Status'] == 'Active']\nmode_date = pd.to_datetime(active_df['Permit Expiration Date'], errors='coerce').dt.strftime('%Y-%m-%d')\nresult = str(mode_date.value_counts().index[0])"
+  }
+ ]
+}

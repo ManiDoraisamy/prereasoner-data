@@ -1,0 +1,93 @@
+{
+ "id": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra",
+ "file": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx",
+ "questions": [
+  {
+   "question": "active school buses count",
+   "sheet": "gdView",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "177",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\nresult = int((df['Applicant Type'] == 'School Bus').sum())",
+   "qid": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#1",
+   "pass1": true,
+   "result": 177,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total passenger capacity for active vehicles with reported capacity",
+   "sheet": "gdView",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "25032",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\nresult = int(pd.to_numeric(df[df['Vehicle Status'] == 'Active']['Capacity'], errors='coerce').sum())",
+   "qid": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#2",
+   "pass1": true,
+   "result": 25032,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average passenger seating capacity for active vehicles that have a numeric capacity listed, rounded to two decimal places?",
+   "sheet": "gdView",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10.59",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\nactive = df[df['Vehicle Status'] == 'Active']\ncap = pd.to_numeric(active['Capacity'], errors='coerce').dropna()\nresult = round(float(cap.mean()), 2)",
+   "qid": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#3",
+   "pass1": true,
+   "result": 10.59,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total cumulative mileage recorded across all active regulated vehicles in the registry?",
+   "sheet": "gdView",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "443599553",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\nresult = int(pd.to_numeric(df[df['Vehicle Status'] == 'Active']['Mileage'], errors='coerce').sum())",
+   "qid": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#4",
+   "pass1": true,
+   "result": 443599553,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 2 vehicle categories by active registrations",
+   "sheet": "gdView",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Taxi\", \"Limo\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\nresult = df[df['Vehicle Status'] == 'Active']['Applicant Type'].value_counts().head(2).index.tolist()",
+   "qid": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#5",
+   "pass1": true,
+   "result": [
+    "Taxi",
+    "Limo"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which permit expiration date is shared by the largest number of registered active vehicles?",
+   "sheet": "gdView",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "date",
+   "answer": "2014-04-30",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra.xlsx', sheet_name='gdView')\ndates = df['Permit Expiration Date'].dropna().astype(str).str[:10]\nresult = str(dates.value_counts().index[0])",
+   "qid": "nr_data_houstontx_gov_all_active_vehicles_regulated_by_ara_tra#6",
+   "pass1": true,
+   "result": "2014-04-30",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

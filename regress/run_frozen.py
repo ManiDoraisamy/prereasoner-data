@@ -6,7 +6,9 @@ other sets do not draw on, each key reached again by a blind check); --set froze
 212 its review found right, read on 2026-11-28 and spent). A launch gate reads a set once; neither is read for
 development. --set judge reads regress/sets/fresh_judge (the judge halves of fresh dev's third and fourth rounds, 296 questions on
 52 workbooks): the totals a change written from a find half is judged by, read for every such change and never
-for development. --upload sends each workbook as a client does (run_dev_decisions.uploaded_tables): sidebar, the Google
+for development. --set unread reads regress/sets/fresh_unread (the never-read set, 2026-12-08: fresh dev's fifth round
+on public federal, state, county and city workbooks, moved there whole before any question was read): the accuracy
+table's never-read row. --upload sends each workbook as a client does (run_dev_decisions.uploaded_tables): sidebar, the Google
 Sheets sidebar's payload, the tab the question was written on first and eight tabs at most; web, the web upload's,
 which refuses a workbook of more than eight worksheets. Without it the engine is given the whole file.
 
@@ -30,8 +32,8 @@ the Decisions API and kept in regress/sets/calls, and the retry model's answers 
 read can be replayed. The messy benchmark's frozen split is read by its own owner (python -m regress.run_messy
 --split frozen), which also reports totals only.
 
-usage: python -X utf8 -m regress.run_frozen --set unseen|frozen|judge --tag NAME [--upload [sidebar|web]] [--threads 4] [--resume]
-       python -X utf8 -m regress.run_frozen --set unseen|judge --tag NAME --system neon|opus|neon-answer|opus-answer [--cap 15] [--resume]
+usage: python -X utf8 -m regress.run_frozen --set unseen|frozen|judge|unread --tag NAME [--upload [sidebar|web]] [--threads 4] [--resume]
+       python -X utf8 -m regress.run_frozen --set unseen|judge|unread --tag NAME --system neon|opus|neon-answer|opus-answer [--cap 15] [--resume]
 """
 from __future__ import annotations
 
@@ -52,7 +54,7 @@ from regress import eval_sets
 
 READS = eval_sets.SETS / "frozen_reads"
 SETS = {"unseen": ("freshunseen", "fresh_unseen", eval_sets.fresh_unseen), "frozen": ("freshfrozen", "fresh_frozen", eval_sets.fresh_frozen),
-        "judge": ("freshjudge", "fresh_judge", eval_sets.fresh_judge)}
+        "judge": ("freshjudge", "fresh_judge", eval_sets.fresh_judge), "unread": ("freshunread", "fresh_unread", eval_sets.fresh_unread)}
 UPLOADS = {"sidebar": "sidebar", "web": "file"}     # --upload -> the way run_dev_decisions.uploaded_tables sends a file
 
 

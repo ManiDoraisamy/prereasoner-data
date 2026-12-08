@@ -1,0 +1,30 @@
+{
+ "id": "nr_schools_utah_gov_average_administrator_and_teacher_salari",
+ "answers": [
+  {
+   "id": "nr_schools_utah_gov_average_administrator_and_teacher_salari#3",
+   "answer": "1063175.67",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_average_administrator_and_teacher_salari.xlsx', sheet_name='LEA', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Local Education Agency', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\n\ntype_col = [c for c in df.columns if 'LEA Type' in str(c)][0]\nadmin_col = [c for c in df.columns if 'Administrator Salary' in str(c)][0]\nteacher_col = [c for c in df.columns if 'Teacher Salary' in str(c)][0]\n\ndf[admin_col] = pd.to_numeric(df[admin_col], errors='coerce')\ndf[teacher_col] = pd.to_numeric(df[teacher_col], errors='coerce')\n\ndistricts = df[(df[type_col].astype(str).str.strip().str.lower() == 'district') & (df[teacher_col] > 80000)]\nresult = float(districts[admin_col].sum())\n"
+  },
+  {
+   "id": "nr_schools_utah_gov_average_administrator_and_teacher_salari#5",
+   "answer": "[\"Park City District\", \"Salt Lake District\", \"South Summit District\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_average_administrator_and_teacher_salari.xlsx', sheet_name='LEA', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Local Education Agency', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\n\ntype_col = [c for c in df.columns if 'LEA Type' in str(c)][0]\nlea_col = [c for c in df.columns if 'Local Education Agency' in str(c)][0]\nteacher_col = [c for c in df.columns if 'Teacher Salary' in str(c)][0]\n\ndf[teacher_col] = pd.to_numeric(df[teacher_col], errors='coerce')\ndistricts = df[df[type_col].astype(str).str.strip().str.lower() == 'district'].copy()\ntop3 = districts.sort_values(by=teacher_col, ascending=False).head(3)\nresult = top3[lea_col].astype(str).str.strip().tolist()\n"
+  },
+  {
+   "id": "nr_schools_utah_gov_average_administrator_and_teacher_salari#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_average_administrator_and_teacher_salari.xlsx', sheet_name='LEA', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('Local Education Agency', case=False).any(), axis=1)].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\n\ntype_col = [c for c in df.columns if 'LEA Type' in str(c)][0]\nadmin_col = [c for c in df.columns if 'Administrator Salary' in str(c)][0]\n\ndf[admin_col] = pd.to_numeric(df[admin_col], errors='coerce')\ndistricts = df[df[type_col].astype(str).str.strip().str.lower() == 'district']\nresult = \"yes\" if (districts[admin_col] > 150000).any() else \"no\"\n"
+  },
+  {
+   "id": "nr_schools_utah_gov_average_administrator_and_teacher_salari#8",
+   "answer": "[\"Open Classroom\", \"Utah Career Path High School\", \"Utah Schools for the Deaf and the Blind\", \"Voyage Academy\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_average_administrator_and_teacher_salari.xlsx', sheet_name='LEA', skiprows=1)\ncharters_above_80k = df[(df['LEA Type'] == 'Charter') & (df['Mean Teacher Salary in Dollars'] > 80000)]\nresult = charters_above_80k['Local Education Agency (LEA)'].tolist()"
+  },
+  {
+   "id": "nr_schools_utah_gov_average_administrator_and_teacher_salari#12",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_average_administrator_and_teacher_salari.xlsx', sheet_name='LEA', skiprows=1)\ncharters = df[df['LEA Type'] == 'Charter']\nhigher_teacher = charters[(charters['Mean School Administrator Salary in dollars'] > 0) & (charters['Mean Teacher Salary in Dollars'] > charters['Mean School Administrator Salary in dollars'])]\nresult = 'yes' if len(higher_teacher) > 0 else 'no'"
+  }
+ ]
+}

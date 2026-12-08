@@ -1,0 +1,66 @@
+{
+ "id": "nr_sos_wa_gov_ballot_reconciliation_report_all_years",
+ "file": "nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx",
+ "questions": [
+  {
+   "question": "how many records are for presidential primary elections?",
+   "sheet": "Data",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "160",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx', sheet_name='Data')\nresult = int((df['Election Type'] == 'Presidential Primary').sum())",
+   "qid": "nr_sos_wa_gov_ballot_reconciliation_report_all_years#1"
+  },
+  {
+   "question": "total ballots counted in king, pierce, and snohomish counties in the november 2026 general election",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1631912",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx', sheet_name='Data')\ncounties = ['King', 'Pierce', 'Snohomish']\nsub = df[(pd.to_datetime(df['Election Date']) == '2026-11-03') & (df['County'].isin(counties))]\nresult = int(sub['Ballots Counted'].sum())",
+   "qid": "nr_sos_wa_gov_ballot_reconciliation_report_all_years#2"
+  },
+  {
+   "question": "In the November 2026 general election, what was the average number of ballots counted across Clallam and Jefferson counties?",
+   "sheet": "Data",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "32071",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx', sheet_name='Data')\ncounties = ['Clallam', 'Jefferson']\nsub = df[(pd.to_datetime(df['Election Date']) == '2026-11-03') & (df['County'].isin(counties))]\nresult = int(sub['Ballots Counted'].mean())",
+   "qid": "nr_sos_wa_gov_ballot_reconciliation_report_all_years#3"
+  },
+  {
+   "question": "In the November 2026 general election, how many total ballots were rejected because of a missing signature in Adams, Asotin, and Columbia counties?",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "28",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx', sheet_name='Data')\ncounties = ['Adams', 'Asotin', 'Columbia']\nsub = df[(pd.to_datetime(df['Election Date']) == '2026-11-03') & (df['County'].isin(counties))]\nresult = int(sub['Ballots Rejected - Missing Signature'].sum())",
+   "qid": "nr_sos_wa_gov_ballot_reconciliation_report_all_years#4"
+  },
+  {
+   "question": "Between Clark and Kitsap, which county had more ballots rejected due to signature mismatches in the November 2026 general election?",
+   "sheet": "Data",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Clark",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx', sheet_name='Data')\nsub = df[(pd.to_datetime(df['Election Date']) == '2026-11-03') & (df['County'].isin(['Clark', 'Kitsap']))]\nresult = str(sub.sort_values(by='Ballots Rejected - Mismatched Signature', ascending=False).iloc[0]['County'])",
+   "qid": "nr_sos_wa_gov_ballot_reconciliation_report_all_years#5"
+  },
+  {
+   "question": "top 2 counties by drop box ballots among clark, cowlitz, lewis, and thurston in november 2026 general election",
+   "sheet": "Data",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Clark\", \"Thurston\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx', sheet_name='Data')\ncounties = ['Clark', 'Cowlitz', 'Lewis', 'Thurston']\nsub = df[(pd.to_datetime(df['Election Date']) == '2026-11-03') & (df['County'].isin(counties))]\nresult = sub.sort_values(by='Received by dropbox', ascending=False).head(2)['County'].tolist()",
+   "qid": "nr_sos_wa_gov_ballot_reconciliation_report_all_years#6"
+  }
+ ]
+}

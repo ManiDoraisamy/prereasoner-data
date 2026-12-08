@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_virginia_gov_total_instructional_positions_and_averag",
+ "file": "nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx",
+ "questions": [
+  {
+   "question": "teacher aides in regional special education programs, 2023",
+   "sheet": "Table 19",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "494.21",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.contains('REGIONAL SPECIAL EDUCATION', na=False)].index[0] + 1\nend_idx = df[df[1].astype(str).str.contains('REGIONAL CAREER AND TECHNICAL', na=False)].index[0]\nsub_df = df.iloc[start_idx:end_idx]\nsub_df = sub_df[pd.to_numeric(sub_df[0], errors='coerce').notna()]\nresult = round(float(pd.to_numeric(sub_df[22], errors='coerce').sum()), 2)",
+   "qid": "nr_data_virginia_gov_total_instructional_positions_and_averag#1",
+   "pass1": true,
+   "result": 494.21,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average teaching positions per governor's school in 2023",
+   "sheet": "Table 19",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "21.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.contains(\"GOVERNOR'S SCHOOLS\", na=False)].index[0] + 1\nend_idx = df[df[1].astype(str).str.contains('REGIONAL SPECIAL EDUCATION', na=False)].index[0]\nsub_df = df.iloc[start_idx:end_idx]\nsub_df = sub_df[pd.to_numeric(sub_df[0], errors='coerce').notna()]\nresult = round(float(pd.to_numeric(sub_df[18], errors='coerce').mean()), 2)",
+   "qid": "nr_data_virginia_gov_total_instructional_positions_and_averag#2",
+   "pass1": true,
+   "result": 21.91,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "cities with over 1,000 total instructional positions in 2023",
+   "sheet": "Table 19",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.strip() == 'CITIES'].index[0] + 1\nend_idx = df[df[1].astype(str).str.strip() == 'TOWNS'].index[0]\nsub_df = df.iloc[start_idx:end_idx]\nsub_df = sub_df[pd.to_numeric(sub_df[0], errors='coerce').notna()]\npositions = pd.to_numeric(sub_df[20], errors='coerce')\nresult = int((positions > 1000).sum())",
+   "qid": "nr_data_virginia_gov_total_instructional_positions_and_averag#3",
+   "pass1": true,
+   "result": 10,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total number of instructional positions across all regional career and technical education programs in fiscal year 2023?",
+   "sheet": "Table 19",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "156.55",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.contains('REGIONAL CAREER AND TECHNICAL', na=False)].index[0] + 1\nend_idx = df[df[1].astype(str).str.contains('REGIONAL ALTERNATIVE', na=False)].index[0]\nsub_df = df.iloc[start_idx:end_idx]\nsub_df = sub_df[pd.to_numeric(sub_df[0], errors='coerce').notna()]\nresult = round(float(pd.to_numeric(sub_df[20], errors='coerce').sum()), 2)",
+   "qid": "nr_data_virginia_gov_total_instructional_positions_and_averag#4",
+   "pass1": true,
+   "result": 156.55,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which of the two Virginia towns reported a higher average annual salary for elementary school teachers in fiscal year 2023?",
+   "sheet": "Table 19",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "West Point",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.strip() == 'TOWNS'].index[0] + 1\nend_idx = df[df[1].astype(str).str.contains('SCHOOL DIVISION SUBTOTAL', na=False)].index[0]\nsub_df = df.iloc[start_idx:end_idx]\nsub_df = sub_df[pd.to_numeric(sub_df[0], errors='coerce').notna()].copy()\nsub_df[15] = pd.to_numeric(sub_df[15], errors='coerce')\ntop_row = sub_df.sort_values(by=15, ascending=False).iloc[0]\nresult = str(top_row[1]).strip()",
+   "qid": "nr_data_virginia_gov_total_instructional_positions_and_averag#5",
+   "pass1": true,
+   "result": "West Point",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did any regional special education program employ more than 100 teacher aides in fiscal year 2023?",
+   "sheet": "Table 19",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_total_instructional_positions_and_averag.xlsx', sheet_name='Table 19', header=None)\nstart_idx = df[df[1].astype(str).str.contains('REGIONAL SPECIAL EDUCATION', na=False)].index[0] + 1\nend_idx = df[df[1].astype(str).str.contains('REGIONAL CAREER AND TECHNICAL', na=False)].index[0]\nsub_df = df.iloc[start_idx:end_idx]\nsub_df = sub_df[pd.to_numeric(sub_df[0], errors='coerce').notna()]\naides = pd.to_numeric(sub_df[22], errors='coerce')\nresult = 'yes' if (aides > 100).any() else 'no'",
+   "qid": "nr_data_virginia_gov_total_instructional_positions_and_averag#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

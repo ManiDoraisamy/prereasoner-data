@@ -1,0 +1,66 @@
+{
+ "id": "nr_maine_gov_labor_force_participation_and_employment",
+ "file": "nr_maine_gov_labor_force_participation_and_employment.xlsx",
+ "questions": [
+  {
+   "question": "total employed 65+ (in thousands) from 2020 through 2024",
+   "sheet": "Maine",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "304",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_labor_force_participation_and_employment.xlsx', sheet_name='Maine', header=None)\nyears = pd.to_numeric(df[0], errors='coerce')\ndf_sub = df[years.isin([2020, 2021, 2022, 2023, 2024]) & (df[1] == '65+') & (df[2] == 'Total')]\nresult = int(pd.to_numeric(df_sub[6]).sum())",
+   "qid": "nr_maine_gov_labor_force_participation_and_employment#1"
+  },
+  {
+   "question": "average labor force participation rate for 55-64 year olds from 2015 through 2019",
+   "sheet": "Maine",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "69.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_labor_force_participation_and_employment.xlsx', sheet_name='Maine', header=None)\nyears = pd.to_numeric(df[0], errors='coerce')\ndf_sub = df[years.isin(range(2015, 2020)) & (df[1] == '55-64') & (df[2] == 'Total')]\nresult = round(float(pd.to_numeric(df_sub[5]).mean()), 2)",
+   "qid": "nr_maine_gov_labor_force_participation_and_employment#2"
+  },
+  {
+   "question": "Between 2015 and 2024, in how many years did the unemployment rate for men aged 25 to 34 exceed 4.0%?",
+   "sheet": "Maine",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_labor_force_participation_and_employment.xlsx', sheet_name='Maine', header=None)\nyears = pd.to_numeric(df[0], errors='coerce')\ndf_sub = df[years.isin(range(2015, 2025)) & (df[1] == '25-34') & (df[2] == 'Male')]\nrates = pd.to_numeric(df_sub[9], errors='coerce')\nresult = int((rates > 4.0).sum())",
+   "qid": "nr_maine_gov_labor_force_participation_and_employment#3"
+  },
+  {
+   "question": "What was the average unemployment rate for youth aged 16 to 24 in Maine over the four-year period from 2016 through 2019?",
+   "sheet": "Maine",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9.35",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_labor_force_participation_and_employment.xlsx', sheet_name='Maine', header=None)\nyears = pd.to_numeric(df[0], errors='coerce')\ndf_sub = df[years.isin(range(2016, 2020)) & (df[1] == '16-24') & (df[2] == 'Total')]\nresult = round(float(pd.to_numeric(df_sub[9]).mean()), 2)",
+   "qid": "nr_maine_gov_labor_force_participation_and_employment#4"
+  },
+  {
+   "question": "year with highest female labor force participation rate for ages 25-34 between 2015 and 2024",
+   "sheet": "Maine",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2021",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_labor_force_participation_and_employment.xlsx', sheet_name='Maine', header=None)\nyears = pd.to_numeric(df[0], errors='coerce')\ndf_sub = df[years.isin(range(2015, 2025)) & (df[1] == '25-34') & (df[2] == 'Female')].copy()\ndf_sub['rate'] = pd.to_numeric(df_sub[5], errors='coerce')\nmax_year = df_sub.loc[df_sub['rate'].idxmax(), 0]\nresult = str(int(max_year))",
+   "qid": "nr_maine_gov_labor_force_participation_and_employment#5"
+  },
+  {
+   "question": "In 2024, did Maine men aged 25 to 34 have a higher labor force participation rate than women in that same age group?",
+   "sheet": "Maine",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_labor_force_participation_and_employment.xlsx', sheet_name='Maine', header=None)\nyears = pd.to_numeric(df[0], errors='coerce')\nmale_rate = float(pd.to_numeric(df[(years == 2024) & (df[1] == '25-34') & (df[2] == 'Male')][5]).iloc[0])\nfemale_rate = float(pd.to_numeric(df[(years == 2024) & (df[1] == '25-34') & (df[2] == 'Female')][5]).iloc[0])\nresult = 'yes' if male_rate > female_rate else 'no'",
+   "qid": "nr_maine_gov_labor_force_participation_and_employment#6"
+  }
+ ]
+}

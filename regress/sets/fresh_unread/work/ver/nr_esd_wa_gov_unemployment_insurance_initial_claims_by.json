@@ -1,0 +1,45 @@
+{
+ "id": "nr_esd_wa_gov_unemployment_insurance_initial_claims_by",
+ "answers": [
+  {
+   "id": "nr_esd_wa_gov_unemployment_insurance_initial_claims_by#5",
+   "answer": "[\"KING\", \"PIERCE\", \"SNOHOMISH\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_unemployment_insurance_initial_claims_by.xlsx', sheet_name='2020 Archive')\nw52 = df[(df['Year'] == 2020) & (df['Week'].astype(str).str.contains('52'))]\ntop3 = w52.sort_values(by='Initial claims', ascending=False).head(3)\nresult = top3['County'].tolist()"
+  },
+  {
+   "id": "nr_esd_wa_gov_unemployment_insurance_initial_claims_by#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_unemployment_insurance_initial_claims_by.xlsx', sheet_name='2020 Archive')\nw52 = df[(df['Year'] == 2020) & (df['Week'].astype(str).str.contains('52'))]\nking_claims = w52[w52['County'].str.upper() == 'KING']['Initial claims'].iloc[0]\npierce_claims = w52[w52['County'].str.upper() == 'PIERCE']['Initial claims'].iloc[0]\nresult = 'yes' if king_claims > pierce_claims else 'no'"
+  },
+  {
+   "id": "nr_esd_wa_gov_unemployment_insurance_initial_claims_by#7",
+   "answer": "1847",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_unemployment_insurance_initial_claims_by.xlsx', sheet_name='2020 Archive')\nresult = int(df[df['Change from prior week'] > 0]['Change from prior week'].sum())"
+  },
+  {
+   "id": "nr_esd_wa_gov_unemployment_insurance_initial_claims_by#8",
+   "answer": "3778",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_unemployment_insurance_initial_claims_by.xlsx', sheet_name='2020 Archive')\nresult = float(df[df['Initial claims'] >= 2000]['Initial claims'].mean())"
+  },
+  {
+   "id": "nr_esd_wa_gov_unemployment_insurance_initial_claims_by#9",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_unemployment_insurance_initial_claims_by.xlsx', sheet_name='2020 Archive')\nresult = int((df['Initial claims'] < 50).sum())"
+  },
+  {
+   "id": "nr_esd_wa_gov_unemployment_insurance_initial_claims_by#10",
+   "answer": "652",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_unemployment_insurance_initial_claims_by.xlsx', sheet_name='2020 Archive')\nresult = int(df[df['Initial claims'] < 100]['Initial claims'].sum())"
+  },
+  {
+   "id": "nr_esd_wa_gov_unemployment_insurance_initial_claims_by#11",
+   "answer": "SNOHOMISH",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_unemployment_insurance_initial_claims_by.xlsx', sheet_name='2020 Archive')\nsub = df[df['County'].isin(['SPOKANE', 'SNOHOMISH'])]\nresult = sub.sort_values(by='Change from prior week', ascending=False).iloc[0]['County']"
+  },
+  {
+   "id": "nr_esd_wa_gov_unemployment_insurance_initial_claims_by#12",
+   "answer": "[\"GARFIELD\", \"WAHKIAKUM\", \"SKAMANIA\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_esd_wa_gov_unemployment_insurance_initial_claims_by.xlsx', sheet_name='2020 Archive')\nresult = df.nlargest(3, '% change')['County'].tolist()"
+  }
+ ]
+}

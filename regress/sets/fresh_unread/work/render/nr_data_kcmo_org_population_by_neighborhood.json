@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_kcmo_org_population_by_neighborhood.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 240,
+   "cols": 3,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 9860
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_labor_maryland_gov_occupational_employment_and_wage_statist",
+ "answers": [
+  {
+   "id": "nr_labor_maryland_gov_occupational_employment_and_wage_statist#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_maryland_gov_occupational_employment_and_wage_statist.xlsx', sheet_name='Carroll')\nmajors = df[df['Occupation Group'] == 'Major']\nresult = int((majors['Employment'] >= 3000).sum())"
+  },
+  {
+   "id": "nr_labor_maryland_gov_occupational_employment_and_wage_statist#2",
+   "answer": "9150",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_maryland_gov_occupational_employment_and_wage_statist.xlsx', sheet_name='Carroll')\nmajors = df[df['Occupation Group'] == 'Major']\ncol_annual_mean = [c for c in df.columns if 'Annual' in c and 'Mean' in c][0]\nresult = int(majors[majors[col_annual_mean] > 100000]['Employment'].sum())"
+  },
+  {
+   "id": "nr_labor_maryland_gov_occupational_employment_and_wage_statist#3",
+   "answer": "19.44",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_maryland_gov_occupational_employment_and_wage_statist.xlsx', sheet_name='Carroll')\nmajors = df[df['Occupation Group'] == 'Major']\nsubset = majors[majors['Employment'] > 5000]\nresult = float(subset['Hourly Median Wage'].mean())"
+  },
+  {
+   "id": "nr_labor_maryland_gov_occupational_employment_and_wage_statist#4",
+   "answer": "23880",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_maryland_gov_occupational_employment_and_wage_statist.xlsx', sheet_name='Carroll')\nmajors = df[df['Occupation Group'] == 'Major']\nresult = int(majors[majors['Hourly Mean Wage'] < 25]['Employment'].sum())"
+  },
+  {
+   "id": "nr_labor_maryland_gov_occupational_employment_and_wage_statist#5",
+   "answer": "[\"Office and Administrative Support Occupations\", \"Sales and Related Occupations\", \"Food Preparation and Serving Related Occupations\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_maryland_gov_occupational_employment_and_wage_statist.xlsx', sheet_name='Carroll')\nmajors = df[df['Occupation Group'] == 'Major']\ntop3 = majors.sort_values(by='Employment', ascending=False).head(3)\nresult = top3['Occupation Name'].tolist()"
+  },
+  {
+   "id": "nr_labor_maryland_gov_occupational_employment_and_wage_statist#6",
+   "answer": "Management Occupations",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_maryland_gov_occupational_employment_and_wage_statist.xlsx', sheet_name='Carroll')\nmajors = df[df['Occupation Group'] == 'Major']\ntarget = majors[majors['Occupation Name'].isin(['Management Occupations', 'Construction and Extraction Occupations'])]\nresult = target.sort_values(by='Employment', ascending=False).iloc[0]['Occupation Name']"
+  }
+ ]
+}

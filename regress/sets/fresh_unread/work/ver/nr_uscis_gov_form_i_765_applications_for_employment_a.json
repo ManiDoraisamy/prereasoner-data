@@ -1,0 +1,35 @@
+{
+ "id": "nr_uscis_gov_form_i_765_applications_for_employment_a",
+ "answers": [
+  {
+   "id": "nr_uscis_gov_form_i_765_applications_for_employment_a#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\n# Find header row where column A is 'EAD Eligibility Category'\nheader_idx = df[df[0].astype(str).str.contains('EAD Eligibility Category', na=False)].index[0]\n# Categories are rows after 'Total'\ntotal_idx = df[df[0].astype(str).str.strip().str.lower() == 'total'].index[0]\n\n# Data rows end before Reference(s)\nref_idx = df[df[0].astype(str).str.startswith('Reference', na=False)].index[0]\n\ndata = df.iloc[total_idx + 1:ref_idx].copy()\n# Total pending is in column V (index 21)\npending = pd.to_numeric(data[21], errors='coerce')\nresult = int((pending > 100000).sum())"
+  },
+  {
+   "id": "nr_uscis_gov_form_i_765_applications_for_employment_a#2",
+   "answer": "50240",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower() == 'total'].index[0]\nref_idx = df[df[0].astype(str).str.startswith('Reference', na=False)].index[0]\n\ndata = df.iloc[total_idx + 1:ref_idx].copy()\nc03_mask = data[0].astype(str).str.strip().str.startswith('C03')\n# Initial approvals is column D (index 3)\nresult = int(pd.to_numeric(data.loc[c03_mask, 3], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_uscis_gov_form_i_765_applications_for_employment_a#3",
+   "answer": "2.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower() == 'total'].index[0]\nref_idx = df[df[0].astype(str).str.startswith('Reference', na=False)].index[0]\n\ndata = df.iloc[total_idx + 1:ref_idx].copy()\nabused_mask = data[1].astype(str).str.upper().str.contains('ABUSED SPOUSE')\n# Renewal pending is column J (index 9)\npending_renewals = pd.to_numeric(data.loc[abused_mask, 9], errors='coerce')\nresult = float(pending_renewals.mean())"
+  },
+  {
+   "id": "nr_uscis_gov_form_i_765_applications_for_employment_a#4",
+   "answer": "44212",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower() == 'total'].index[0]\nref_idx = df[df[0].astype(str).str.startswith('Reference', na=False)].index[0]\n\ndata = df.iloc[total_idx + 1:ref_idx].copy()\n# Initial receipts: col C (index 2); Initial denials: col E (index 4)\nreceipts = pd.to_numeric(data[2], errors='coerce')\ndenials = pd.to_numeric(data[4], errors='coerce')\nresult = int(denials[receipts >= 10000].sum())"
+  },
+  {
+   "id": "nr_uscis_gov_form_i_765_applications_for_employment_a#5",
+   "answer": "[\"FILED I-485, APPL FOR ADJSTMNT/SEC 245\", \"APPLICANT FOR ASYLUM/PENDING ASYLUM APP\", \"DEFERRED ACTION FOR CHILDHOOD ARRIVALS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\ntotal_idx = df[df[0].astype(str).str.strip().str.lower() == 'total'].index[0]\nref_idx = df[df[0].astype(str).str.startswith('Reference', na=False)].index[0]\n\ndata = df.iloc[total_idx + 1:ref_idx].copy()\n# Total receipts is column S (index 18)\ndata['total_receipts'] = pd.to_numeric(data[18], errors='coerce')\ntop3 = data.sort_values(by='total_receipts', ascending=False).head(3)\nresult = top3[1].str.strip().tolist()"
+  },
+  {
+   "id": "nr_uscis_gov_form_i_765_applications_for_employment_a#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\nc09_row = df[df[0].astype(str).str.strip() == 'C09'].iloc[0]\n# Initial approvals: col D (index 3); Initial denials: col E (index 4)\napprovals = pd.to_numeric(c09_row[3])\ndenials = pd.to_numeric(c09_row[4])\nresult = 'yes' if approvals > denials else 'no'"
+  }
+ ]
+}

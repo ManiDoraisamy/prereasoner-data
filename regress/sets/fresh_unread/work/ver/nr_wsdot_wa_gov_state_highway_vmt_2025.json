@@ -1,0 +1,30 @@
+{
+ "id": "nr_wsdot_wa_gov_state_highway_vmt_2025",
+ "answers": [
+  {
+   "id": "nr_wsdot_wa_gov_state_highway_vmt_2025#2",
+   "answer": "22563616.489",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_state_highway_vmt_2025.xlsx', sheet_name='AVMT Summary', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    vals = [str(v).strip() for v in row.values]\n    if 'Year' in vals and 'Urban' in vals:\n        header_idx = idx\n        break\n\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Urban'] = pd.to_numeric(data['Urban'], errors='coerce')\nsubset = data[(data['Year'] >= 2015) & (data['Year'] <= 2024)]\nresult = float(subset['Urban'].mean())"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_state_highway_vmt_2025#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_state_highway_vmt_2025.xlsx', sheet_name='AVMT Summary', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    vals = [str(v).strip() for v in row.values]\n    if 'Year' in vals and 'Urban' in vals and 'Rural' in vals:\n        header_idx = idx\n        break\n\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Urban'] = pd.to_numeric(data['Urban'], errors='coerce')\ndata['Rural'] = pd.to_numeric(data['Rural'], errors='coerce')\nrow_2025 = data[data['Year'] == 2025].iloc[0]\nresult = 'yes' if row_2025['Urban'] > row_2025['Rural'] else 'no'"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_state_highway_vmt_2025#6",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_state_highway_vmt_2025.xlsx', sheet_name='AVMT Summary', header=None)\nheader_idx = None\nfor idx, row in df.iterrows():\n    vals = [str(v).strip() for v in row.values]\n    if 'Year' in vals and 'Total' in vals:\n        header_idx = idx\n        break\n\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\nsubset = data[(data['Year'] >= 2000) & (data['Year'] <= 2025)]\nmin_row = subset.loc[subset['Total'].idxmin()]\nresult = str(int(min_row['Year']))"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_state_highway_vmt_2025#8",
+   "answer": "33696098.456",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_state_highway_vmt_2025.xlsx', sheet_name='AVMT Summary', header=None)\n# Header is at row index 7 (Excel row 8)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'year'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\n\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\n\nsubset = data[(data['Year'] >= 2020) & (data['Year'] <= 2024)]\nresult = float(subset['Total'].mean())"
+  },
+  {
+   "id": "nr_wsdot_wa_gov_state_highway_vmt_2025#12",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_state_highway_vmt_2025.xlsx', sheet_name='AVMT Summary', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip().str.lower() == 'year'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\n\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\n\nvmt_2007 = data.loc[data['Year'] == 2007, 'Total'].values[0]\nvmt_2008 = data.loc[data['Year'] == 2008, 'Total'].values[0]\n\nresult = 'yes' if vmt_2008 < vmt_2007 else 'no'"
+  }
+ ]
+}

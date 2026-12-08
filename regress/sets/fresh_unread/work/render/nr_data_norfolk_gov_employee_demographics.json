@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_norfolk_gov_employee_demographics.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 4916,
+   "cols": 10,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 15906
+}

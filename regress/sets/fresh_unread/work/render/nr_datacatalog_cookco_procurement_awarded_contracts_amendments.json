@@ -1,0 +1,13 @@
+{
+ "file": "nr_datacatalog_cookco_procurement_awarded_contracts_amendments.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 8359,
+   "cols": 12,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 29092
+}

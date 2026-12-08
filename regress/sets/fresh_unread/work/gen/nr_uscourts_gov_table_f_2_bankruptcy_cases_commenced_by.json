@@ -1,0 +1,127 @@
+{
+ "id": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by",
+ "file": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx",
+ "questions": [
+  {
+   "question": "What is the average number of Chapter 13 bankruptcy filings across the districts in the First Circuit?",
+   "sheet": "Table F-2.",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1248.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\n\n# Districts in 1st circuit: ME, MA, NH, RI, PR (rows 9 to 13, index 8 to 12)\n# Chapter 13 total is column E (index 4)\nfirst_circuit_districts = ['ME', 'MA', 'NH', 'RI', 'PR']\nsub_df = df[df[0].isin(first_circuit_districts)]\nresult = float(sub_df[4].mean())",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#1"
+  },
+  {
+   "question": "How many judicial districts reported 500 or more Chapter 11 bankruptcy filings?",
+   "sheet": "Table F-2.",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\n\ncircuits_and_totals = ['Total', 'DC', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th']\n# Districts are rows starting after row 6 (index 5) excluding totals and circuit rows\ndistricts = df.iloc[5:110]\ndistricts = districts[~districts[0].isin(circuits_and_totals) | (districts[0] == 'DC')]\n# Total Chapter 11 is column D (index 3)\ncount = (districts[3].astype(int) >= 500).sum()\nresult = int(count)",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#2"
+  },
+  {
+   "question": "total nonbusiness chapter 7 filings across all districts in the tenth circuit",
+   "sheet": "Table F-2.",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "23268",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\n\ntenth_circuit_districts = ['CO', 'KS', 'NM', 'OK,N', 'OK,E', 'OK,W', 'UT', 'WY']\nsub_df = df[df[0].isin(tenth_circuit_districts)]\n# Nonbusiness Chapter 7 is column M (index 12)\nresult = int(sub_df[12].astype(int).sum())",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#3"
+  },
+  {
+   "question": "total chapter 12 filings in eighth circuit districts",
+   "sheet": "Table F-2. (9, 12, 15)",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "101",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2. (9, 12, 15)', header=None)\n\neighth_districts = ['AR rr', 'IA,N', 'IA,S', 'MN', 'MO,E', 'MO,W', 'NE', 'ND', 'SD']\n# Handle footnote marker 'rr' or normalize district names\ndf_districts = df.iloc[6:110].copy()\ndf_districts['clean_name'] = df_districts[0].astype(str).str.replace(r'[^A-Za-z,]', '', regex=True)\neighth_clean = ['AR', 'IAN', 'IAS', 'MN', 'MOE', 'MOW', 'NE', 'ND', 'SD']\nsub_df = df_districts[df_districts['clean_name'].isin(eighth_clean)]\n# Column D is Total Chapter 12 (index 3)\nresult = int(sub_df[3].astype(int).sum())",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#4"
+  },
+  {
+   "question": "Which judicial district had the highest number of Chapter 15 cases commenced?",
+   "sheet": "Table F-2. (9, 12, 15)",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "NY,S",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2. (9, 12, 15)', header=None)\n\ncircuits_and_totals = ['Total', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th']\ndistricts = df.iloc[5:110].copy()\ndistricts = districts[~districts[0].isin(circuits_and_totals)]\n# Column E is Total Chapter 15 (index 4)\ndistricts[4] = districts[4].astype(int)\nmax_row = districts.sort_values(by=4, ascending=False).iloc[0]\nresult = str(max_row[0])",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#5"
+  },
+  {
+   "question": "top 3 districts in fifth circuit by total bankruptcy filings",
+   "sheet": "Table F-2.",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"TX,N\", \"TX,S\", \"TX,W\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\n\nfifth_circuit_districts = ['LA,E', 'LA,M', 'LA,W', 'MS,N', 'MS,S', 'TX,N', 'TX,E', 'TX,S', 'TX,W']\nsub_df = df[df[0].isin(fifth_circuit_districts)].copy()\nsub_df[1] = sub_df[1].astype(int)\ntop3 = sub_df.sort_values(by=1, ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#6"
+  },
+  {
+   "question": "number of districts in the third circuit with more than 1,000 chapter 13 filings",
+   "sheet": "Table F-2.",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\nstart_idx = df[df[0] == '3rd'].index[0] + 1\nend_idx = df[df[0] == '4th'].index[0]\ncircuit_3rd = df.iloc[start_idx:end_idx]\nresult = int((circuit_3rd[4].astype(int) > 1000).sum())",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#7"
+  },
+  {
+   "question": "What was the average number of business bankruptcy cases filed per district across the Second Circuit?",
+   "sheet": "Table F-2.",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "377.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\nstart_idx = df[df[0] == '2nd'].index[0] + 1\nend_idx = df[df[0] == '3rd'].index[0]\ncircuit_2nd = df.iloc[start_idx:end_idx]\nresult = float(circuit_2nd[6].astype(float).mean())",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#8"
+  },
+  {
+   "question": "total nonbusiness chapter 13 filings in florida districts",
+   "sheet": "Table F-2.",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "13730",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\nfl_districts = df[df[0].isin(['FL,N', 'FL,M', 'FL,S'])]\nresult = int(fl_districts[14].astype(int).sum())",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#9"
+  },
+  {
+   "question": "Across all districts in the Ninth Circuit, what was the total number of Chapter 11 bankruptcy filings in the state of California?",
+   "sheet": "Table F-2.",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "862",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\nca_districts = df[df[0].isin(['CA,N', 'CA,E', 'CA,C', 'CA,S'])]\nresult = int(ca_districts[3].astype(int).sum())",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#10"
+  },
+  {
+   "question": "Between the Eastern District of New York and the Southern District of New York, which had more business bankruptcy filings?",
+   "sheet": "Table F-2.",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "NY,E",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2.', header=None)\nny_e = df[df[0] == 'NY,E'][6].values[0]\nny_s = df[df[0] == 'NY,S'][6].values[0]\nresult = 'NY,E' if ny_e > ny_s else 'NY,S'",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#11"
+  },
+  {
+   "question": "any district with more than one chapter 9 filing",
+   "sheet": "Table F-2. (9, 12, 15)",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by.xlsx', sheet_name='Table F-2. (9, 12, 15)', header=None)\ncircuits = {'Total', 'DC', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th'}\ndata = df.iloc[5:110].copy()\ndistricts = data[~data[0].isin(circuits)]\nresult = 'yes' if (districts[2].astype(int) > 1).any() else 'no'",
+   "qid": "nr_uscourts_gov_table_f_2_bankruptcy_cases_commenced_by#12"
+  }
+ ],
+ "rounds": 2
+}

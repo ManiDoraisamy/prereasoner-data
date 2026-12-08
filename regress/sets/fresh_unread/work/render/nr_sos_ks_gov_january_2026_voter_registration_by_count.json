@@ -1,0 +1,42 @@
+{
+ "file": "nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx",
+ "sheets": [
+  {
+   "name": "By County",
+   "rows": 632,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "By Congressional District",
+   "rows": 26,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "By KS Senate",
+   "rows": 242,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "By KS House Districts",
+   "rows": 752,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "By State Board of Ed.",
+   "rows": 62,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Judicial District",
+   "rows": 176,
+   "cols": 4,
+   "shown_whole": true
+  }
+ ],
+ "chars": 124942
+}

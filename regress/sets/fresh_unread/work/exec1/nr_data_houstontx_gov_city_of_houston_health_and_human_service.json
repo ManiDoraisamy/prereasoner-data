@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_houstontx_gov_city_of_houston_health_and_human_service",
+ "file": "nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx",
+ "questions": [
+  {
+   "question": "how many inspections failed?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2435",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\nresult = int((df['InspectionStatus'] == 'FAIL').sum())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#1",
+   "pass1": true,
+   "result": 2435,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total risk score for facilities with risk score 10 or above",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7596",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\nresult = int(df.loc[df['FacilityRiskScore'] >= 10, 'FacilityRiskScore'].sum())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#2",
+   "pass1": true,
+   "result": 7596,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "more inspections with medium or low risk profile?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "MEDIUM",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\nmedium_count = (df['FacilityRiskProfile'] == 'MEDIUM').sum()\nlow_count = (df['FacilityRiskProfile'] == 'LOW').sum()\nresult = 'MEDIUM' if medium_count > low_count else 'LOW'",
+   "qid": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#3",
+   "pass1": true,
+   "result": "MEDIUM",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average inspection score among inspections that received a score of 3 or higher, rounded to two decimal places?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3.68",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\nfiltered = df.loc[df['InspectionScore'] >= 3, 'InspectionScore']\nresult = round(float(filtered.mean()), 2)",
+   "qid": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#4",
+   "pass1": true,
+   "result": 3.68,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the sum of all inspection scores for inspections that scored 4 or higher?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6843",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\nresult = int(df.loc[df['InspectionScore'] >= 4, 'InspectionScore'].sum())",
+   "qid": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#5",
+   "pass1": true,
+   "result": 6843,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Were there any facility inspections where smoking was permitted on the premises?",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_city_of_houston_health_and_human_service.xlsx', sheet_name='Sheet1')\nresult = 'yes' if (df['InspectionSmoking'] == 'YES').any() else 'no'",
+   "qid": "nr_data_houstontx_gov_city_of_houston_health_and_human_service#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

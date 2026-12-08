@@ -1,0 +1,30 @@
+{
+ "id": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20",
+ "answers": [
+  {
+   "id": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20#2",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx', sheet_name='Tons_Dist_List', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Reporting Plant').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Reporting Plant'].notna() & ~data['Reporting Plant'].astype(str).str.startswith('Total')]\nyear_total_col = [c for c in data.columns if 'Year Total' in str(c)][0]\ndata[year_total_col] = pd.to_numeric(data[year_total_col], errors='coerce')\nresult = 'yes' if (data[year_total_col] > 200000).any() else 'no'"
+  },
+  {
+   "id": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20#3",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx', sheet_name='Tons_Dist_List', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Reporting Plant').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Reporting Plant'].notna() & ~data['Reporting Plant'].astype(str).str.startswith('Total')]\nyear_total_col = [c for c in data.columns if 'Year Total' in str(c)][0]\ndata[year_total_col] = pd.to_numeric(data[year_total_col], errors='coerce')\nresult = int((data[year_total_col] > 50000).sum())"
+  },
+  {
+   "id": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20#4",
+   "answer": "18860.31",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx', sheet_name='Tons_Dist_List', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Reporting Plant').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Reporting Plant'].notna() & ~data['Reporting Plant'].astype(str).str.startswith('Total')]\nyear_total_col = [c for c in data.columns if 'Year Total' in str(c)][0]\nnutrien_plants = data[data['Reporting Plant'].astype(str).str.contains('Nutrien Ag Solutions', case=False, na=False)]\nresult = round(pd.to_numeric(nutrien_plants[year_total_col], errors='coerce').mean(), 2)"
+  },
+  {
+   "id": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20#5",
+   "answer": "742324.98",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx', sheet_name='Tons_Dist_List', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Reporting Plant').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Reporting Plant'].notna() & ~data['Reporting Plant'].astype(str).str.startswith('Total')]\nyear_total_col = [c for c in data.columns if 'Year Total' in str(c)][0]\ndata[year_total_col] = pd.to_numeric(data[year_total_col], errors='coerce')\nresult = round(float(data[data[year_total_col] > 50000][year_total_col].sum()), 2)"
+  },
+  {
+   "id": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20#6",
+   "answer": "140958.74",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx', sheet_name='Tons_Dist_List', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.contains('Reporting Plant').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['Reporting Plant'].notna() & ~data['Reporting Plant'].astype(str).str.startswith('Total')]\nyear_total_col = [c for c in data.columns if 'Year Total' in str(c)][0]\nhoward_facilities = data[data['Reporting Plant'].astype(str).str.contains('Howard Fertilizer', case=False, na=False)]\nresult = round(float(pd.to_numeric(howard_facilities[year_total_col], errors='coerce').sum()), 2)"
+  }
+ ]
+}

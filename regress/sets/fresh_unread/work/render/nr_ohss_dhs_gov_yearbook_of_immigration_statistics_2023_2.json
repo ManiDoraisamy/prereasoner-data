@@ -1,0 +1,78 @@
+{
+ "file": "nr_ohss_dhs_gov_yearbook_of_immigration_statistics_2023_2.xlsx",
+ "sheets": [
+  {
+   "name": "TOC",
+   "rows": 14,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 25",
+   "rows": 101,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 26",
+   "rows": 224,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 27",
+   "rows": 262,
+   "cols": 11,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 28",
+   "rows": 218,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 29",
+   "rows": 65,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 30",
+   "rows": 70,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 31",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 32",
+   "rows": 165,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "NISuppTable1",
+   "rows": 85,
+   "cols": 174,
+   "shown_whole": false
+  },
+  {
+   "name": "NISuppTable2",
+   "rows": 77,
+   "cols": 197,
+   "shown_whole": null
+  },
+  {
+   "name": "NISuppTable3",
+   "rows": 76,
+   "cols": 58,
+   "shown_whole": null
+  }
+ ],
+ "chars": 248001
+}

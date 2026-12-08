@@ -1,0 +1,35 @@
+{
+ "id": "nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail",
+ "answers": [
+  {
+   "id": "nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail#1",
+   "answer": "644986.16",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail.xlsx', sheet_name='12-Nov-2026', header=None)\n\nrecords = []\nfor i in range(len(df)):\n    if df.iloc[i, 3] == 'Tax':\n        entity = str(df.iloc[i - 1, 4]).strip()\n        disbursement = float(df.iloc[i + 1, 11])\n        records.append({'entity': entity, 'disbursement': disbursement})\n\nres_df = pd.DataFrame(records)\nres_df = res_df[res_df['entity'] != 'CAN General Fund']\nresult = float(res_df[res_df['disbursement'] > 50000]['disbursement'].sum())"
+  },
+  {
+   "id": "nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail#2",
+   "answer": "7005.31",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail.xlsx', sheet_name='12-Nov-2026', header=None)\n\nrecords = []\nfor i in range(len(df)):\n    if df.iloc[i, 3] == 'Tax':\n        entity = str(df.iloc[i - 1, 4]).strip()\n        disbursement = float(df.iloc[i + 1, 11])\n        if 'County' in entity:\n            records.append({'entity': entity, 'disbursement': disbursement})\n\ncounty_df = pd.DataFrame(records)\nresult = round(float(county_df['disbursement'].mean()), 2)"
+  },
+  {
+   "id": "nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail.xlsx', sheet_name='12-Nov-2026', header=None)\n\nrecords = []\nfor i in range(len(df)):\n    if df.iloc[i, 3] == 'Tax':\n        entity = str(df.iloc[i - 1, 4]).strip()\n        disbursement = float(df.iloc[i + 1, 11])\n        if 'County' in entity:\n            records.append({'entity': entity, 'disbursement': disbursement})\n\ncounty_df = pd.DataFrame(records)\nresult = int((county_df['disbursement'] < 1000).sum())"
+  },
+  {
+   "id": "nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail#4",
+   "answer": "875.78",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail.xlsx', sheet_name='12-Nov-2026', header=None)\n\nrecords = []\nfor i in range(len(df)):\n    if df.iloc[i, 3] == 'Tax':\n        entity = str(df.iloc[i - 1, 4]).strip()\n        penalty = float(df.iloc[i + 1, 5])\n        if 'County' in entity:\n            records.append({'entity': entity, 'penalty': penalty})\n\ncounty_df = pd.DataFrame(records)\nresult = round(float(county_df['penalty'].sum()), 2)"
+  },
+  {
+   "id": "nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail#5",
+   "answer": "[\"Albuquerque, City of\", \"Sunland Park\", \"Hobbs\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail.xlsx', sheet_name='12-Nov-2026', header=None)\n\nrecords = []\nfor i in range(len(df)):\n    if df.iloc[i, 3] == 'Tax':\n        entity = str(df.iloc[i - 1, 4]).strip()\n        disbursement = float(df.iloc[i + 1, 11])\n        records.append({'entity': entity, 'disbursement': disbursement})\n\nres_df = pd.DataFrame(records)\nres_df = res_df[res_df['entity'] != 'CAN General Fund']\nresult = res_df.sort_values(by='disbursement', ascending=False)['entity'].head(3).tolist()"
+  },
+  {
+   "id": "nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_realfile_tax_newme_cannabis_excise_tax_distribution_detail.xlsx', sheet_name='12-Nov-2026', header=None)\n\ngf_disbursement = None\ngrand_total = None\n\nfor i in range(len(df)):\n    if df.iloc[i, 3] == 'Tax' and str(df.iloc[i - 1, 4]).strip() == 'CAN General Fund':\n        gf_disbursement = float(df.iloc[i + 1, 11])\n    if 'Grand Total:' in [str(val).strip() for val in df.iloc[i].dropna()]:\n        grand_total = float(df.iloc[i, 11])\n\nresult = 'yes' if gf_disbursement > grand_total / 2 else 'no'"
+  }
+ ]
+}

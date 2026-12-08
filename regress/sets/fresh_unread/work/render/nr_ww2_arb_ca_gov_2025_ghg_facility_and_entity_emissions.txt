@@ -1,0 +1,1055 @@
+FILE nr_ww2_arb_ca_gov_2025_ghg_facility_and_entity_emissions.xlsx (Excel workbook) with 4 sheet(s): ["Introduction", "Column Descriptions", "2025 GHG Data", "2025 Emissions by GHG"]
+
+### Sheet "Introduction": 23 rows x 3 columns (Excel rows 1..23, columns A..C)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: C=Annual Summary of Greenhouse Gas Emissions Data \nReported to the California Air Resources...
+r6: B=Released November 4, 2026.
+r7: B= | C=This spreadsheet includes four tabs: \n   1) "Introduction" (this tab), provides an overvi...
+r8: (blank)
+r9: B= | C=The summary data shown were submitted to the California Air Resources Board to comply with...
+r10: (blank)
+r11: B= | C=MRR includes applicability, reporting requirements, estimation methods, and verification r...
+r12: (blank)
+r13: B= | C=A majority of the emissions data reports were subject to verification by CARB-accredited t...
+r14: (blank)
+r15: B= | C=Listed facilities and entities can change from year to year due to shutdowns, startups, an...
+r16: (blank)
+r17: B= | C=Product data is required to be reported for specific industrial sectors. Product data is n...
+r18: (blank)
+r19: B= | C=Data summarized in this spreadsheet are from facilities and entities subject to MRR and do...
+r20: (blank)
+r21: B= | C=The data displayed as "covered emissions" may not represent compliance obligations in the ...
+r22: B= | C=The total 2025 emissions subject to a compliance obligation in the Cap-and-Invest Program ...
+r23: B= | C=For some electricity importers (designated with an asterisk in Column A of the GHG Data ta...
+
+### Sheet "Column Descriptions": 77 rows x 4 columns (Excel rows 1..77, columns A..D)
+merged cells: B30:C30, B59:C59, B63:C63, B9:C9, B73:C73, B2:D2, B12:C12
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: B=Column Descriptions\nAnnual Summary of GHG Mandatory Reporting Non-Confidential Data
+r3: B=Column ID | C=Column Name | D=Description and Notes
+r4: B=B | C=ARB ID | D=This column displays ARB facility or entity identification code
+r5: B=C | C=Facility Name | D=This column displays the name of the facility or entity
+r6: B=D | C=Report Year | D=This column displays the calendar year corresponding to displayed emissions data
+r7: (blank)
+r8: C=Emissions Units Overview | D=Emissions shown are typically provided in units of metric tons of carbon dioxide equivalen...
+r9: B=Total Emissions (Metric Tons CO2e)
+r10: B=F | C=Total CO2e  (combustion, process, vented, and supplier) | D=This column shows: a) total reported CO2 from stationary combustion of fossil fuels and bi...
+r11: B=G | C=AEL (Assigned Emissions Level) | D=If AEL = "No," the Total CO2e displayed is strictly based on data submitted by the reporte...
+r12: B=Facility Reported GHG Data
+r13: C=NOTE: | D=Emissions shown are as entered into the Cal e-GGRT reporting tool by the reporter. If CARB...
+r14: B=I | C=Emitter CO2e from Non-Biogenic Sources and CH4 and N2O from Biogenic Fuels | D=This column displays direct emissions resulting from the combustion of fossil fuels, chemi...
+r15: B=J | C=Emitter CO2 from Biogenic Fuels | D=This column displays direct CO2 emissions resulting from combustion of biogenic fuels such...
+r16: B=K | C=Emitter CO2 from Non-Exempt Biogenic Fuels | D=This column displays direct CO2 emissions resulting from combustion of biogenic fuels that...
+r17: B=L | C=Fuel Supplier CO2e from Non-Biogenic Fuels and CH4 and N2O from Biogenic Fuels | D=This column displays non-biogenic (fossil fuel) emissions that would result from the compl...
+r18: B=M | C=Fuel Supplier CO2 from Biogenic Fuels | D=This column displays biogenic CO2 emissions that would result from the complete combustion...
+r19: B=N | C=Fuel Supplier CO2 from Non-Exempt Biogenic Fuels | D=This column displays biogenic CO2 emissions that would result from the complete combustion...
+r20: B=O | C=Electricity Importer CO2e | D=This column displays emissions reported by electricity importers, which represents the tot...
+r21: B=CARB-Calculated Covered Emissions (metric tons CO2e)
+r22: C=NOTES: | D=The following five columns display "covered" and "non-covered" emissions as they pertain t...
+r23: D=CARB-Calculated Covered Emissions provide an estimate of the quantity of emissions having ...
+r24: B=Q | C=Emitter Covered Emissions | D=This column displays covered emissions resulting from the combustion of fossil fuels, chem...
+r25: B=R | C=Fuel Supplier Covered Emissions | D=This column displays covered emissions reported by suppliers of transportation fuels, natu...
+r26: B=S | C=Electricity Importer Covered Emissions | D=This column displays covered emissions reported by electricity importers (i.e., electric p...
+r27: B=T | C=Total Covered Emissions | D=This column displays the summed total of the covered emissions in columns Q, R, and S.  Th...
+r28: B=U | C=Total Non-Covered Emissions | D=This column displays non-covered emissions, i.e., emissions that are excluded from having ...
+r29: (blank)
+r30: B=Verification Statements
+r31: B=W | C=Verification Statement for Emissions Data | D=This column displays the verification status for a certified facility emissions data repor...
+r32: (blank)
+r33: D=A finding of “Positive” means the verification body has attested that it can say with reas...
+r34: (blank)
+r35: D=A finding of “Qualified Positive” means the verification body has attested that it can say...
+r36: (blank)
+r37: D=Designations of "Positive (late verif.)" or "Qualified Positive (late verif.)" mean that t...
+r38: (blank)
+r39: D=A finding of “Adverse” means a verification body has attested that it cannot say with reas...
+r40: (blank)
+r41: D=Not Verified means that the emissions data report was required to be verified by an CARB-a...
+r42: (blank)
+r43: D=N/A means that the emissions data report was not required to be verified. Typically, this ...
+r44: (blank)
+r45: B=X | C=Verification Statement for Product Data | D=This column displays the verification status for certified reported product data, based on...
+r46: (blank)
+r47: D=A finding of “Positive” means the verification body has attested that it can say with reas...
+r48: (blank)
+r49: D=A finding of “Qualified Positive” means the verification body has attested that it can say...
+r50: (blank)
+r51: D=Designations of "Positive (late verif.)" or "Qualified Positive (late verif.)" mean that t...
+r52: (blank)
+r53: D=A finding of “Adverse” means a verification body has attested that it cannot say with reas...
+r54: (blank)
+r55: D=Not Verified means that required product data was required to be verified by a CARB-accred...
+r56: (blank)
+r57: D=N/A means that product data were not required to be reported by the facility or entity. Th...
+r58: B=Y | C=Verification Body | D=This column displays the CARB-accredited verification body that verified the GHG emissions...
+r59: B=Facility or Entity Address
+r60: B=AA | C=City | D=This column displays city location of facility or reporting entity, as reported.
+r61: B=AB | C=State | D=This column displays state location of facility or reporting entity, as reported.
+r62: B=AC | C=Zip Code | D=This column displays zip code of facility or reporting entity, as reported.
+r63: B=Industry Classifications
+r64: B=AD | C=NAICS code | D=This column displays the North American Industry Classification System code and descriptio...
+r65: B=AE | C=U.S.EPA/CARB Subparts | D=Displays the emissions categories, or subparts, that were reported. The names for the indi...
+r66: B=AF | C=Industry Sector | D=This column displays general industry sectors included by CARB to aid in grouping and summ...
+r67: (blank)
+r68: B=Emissions by GHG
+r69: B=Column ID | C=Column Name | D=Description and Notes
+r70: B=B | C=ARB ID | D=This column displays ARB facility or entity identification code
+r71: B=C | C=Facility Name | D=This column displays the name of the facility or entity
+r72: B=D | C=Reporting Year | D=This column displays the calendar year corresponding to displayed emissions data
+r73: B=Total Emissions
+r74: B=F | C=CO2 | D=This column shows: a) total reported CO2 from stationary combustion of fossil fuels and bi...
+r75: B=G | C=CH4 | D=This column shows: a) total reported CH4 from stationary combustion of fossil fuels and bi...
+r76: B=H | C=N2O | D=This column shows: a) total reported N2O from stationary combustion of fossil fuels and bi...
+r77: B=I | C=AEL (Assigned Emissions Level) | D=If AEL = "No," the emissions displayed are strictly based on data submitted by the reporte...
+
+### Sheet "2025 GHG Data": 833 rows x 32 columns (Excel rows 1..833, columns A..AF)
+merged cells: AA7:AC7, Q7:U7, B3:D3, B5:D5, I7:O7, B7:D7, W7:Y7, F7:G7, AD7:AF7
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: B=Released November 4, 2026.
+r2: (blank)
+r3: B=California Air Resources Board | Q=The total 2025 emissions subject to a compliance obligation in the Cap-and-Invest Program ... | R=246216128 | S=metric tons CO2e, which includes emissions associated with fuel suppliers.
+r4: (blank)
+r5: B=Annual Summary of GHG Mandatory Reporting\nNon-Confidential Data for Calendar Year 2025
+r6: (blank)
+r7: B=See the "Introduction" tab and the "Column Descriptions" tab for important information abo... | F=Total Emissions\n(metric tons CO2e) | I=Entity-Reported GHG Data\n(metric tons CO2e) | Q=CARB-Calculated Covered Emissions\n(metric tons CO2e) | W=Verification Statements | AA=Facility Physical Address | AD=Industry Classifications
+r8: B=ARB ID | C=Facility Name | D=Report\nYear | F=Total CO2e \n(combustion, process, vented, and supplier) | G=AEL | I=Emitter CO2e from Non-Biogenic Sources and CH4 and N2O from Biogenic Fuels | J=Emitter CO2 from Biogenic Fuels | K=Emitter CO2 from Non-Exempt Biogenic Fuels | L=Fuel Supplier CO2e from Non-Biogenic Fuels and CH4 and N2O from Biogenic Fuels | M=Fuel Supplier CO2 from Biogenic Fuels | N=Fuel Supplier CO2 from Non-Exempt Biogenic Fuels | O=Electricity Importer CO2e | Q=Emitter Covered\nEmissions | R=Fuel Supplier Covered\nEmissions | S=Electricity Importer Covered Emissions | T=Total Covered Emissions | U=Total Non-Covered Emissions | W=Emissions Data | X=Product Data | Y=Verification Body | AA=City | AB=State | AC=Zip Code | AD=North American Industry Classification System (NAICS) \nCode and Description | AE=U.S.EPA/ARB Subparts | AF=Industry Sector
+r9: B=104974 | C=1281823 Alberta Ltd | D=2025 | F=20562.19068 | G=No | I=0 | J=0 | K=0 | L=20562.19068 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=20562 | W=N/A | X=N/A | AD=424720 - Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and T... | AE=NN | AF=Supplier of Natural Gas, NGL, or LPG
+r10: B=104977 | C=2484272 Alberta Ltd. | D=2025 | F=24008.93584 | G=No | I=0 | J=0 | K=0 | L=24008.93584 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=24009 | W=N/A | X=N/A | AA=Calgary | AB=AB | AC=T3A 5B6 | AD=425120 - Wholesale Trade Agents and Brokers | AE=NN | AF=Supplier of Natural Gas, NGL, or LPG
+r11: B=3006 | C=3 Phases Renewables - EPE | D=2025 | F=0 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | W=N/A | X=N/A | AA=El Segundo | AB=CA | AC=90245 | AD=221122 - Electric Power Distribution | AE=EPE | AF=Electricity Importer
+r12: B=104356 | C=3M Corona | D=2025 | F=15604.2035 | G=No | I=15604.2035 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=15604 | W=N/A | X=N/A | AA=Corona | AB=CA | AC=92881 | AD=212319 - Other Crushed and Broken Stone Mining and Quarrying | AE=C | AF=Other Combustion Source
+r13: B=104903 | C=3PR Trading - EPE | D=2025 | F=181617.2546 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=181617.2546 | Q=0 | R=0 | S=4095.26664 | T=4095 | U=177522 | W=Positive | X=N/A | Y=Onterris USA, Inc. (f/k/a Montrose Environmental Solutions, Inc.) | AA=El Segundo | AB=CA | AC=90245 | AD=221118 - Other Electric Power Generation | AE=EPE | AF=Electricity Importer
+r14: B=104927 | C=4J Energy, LLC | D=2025 | F=24054.16948 | G=No | I=0 | J=0 | K=0 | L=24054.16948 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=24054 | W=N/A | X=N/A | AA=Houston | AB=TX | AC=77079 | AD=454312 - Liquefied Petroleum Gas (Bottled Gas) Dealers | AE=NN | AF=Supplier of Natural Gas, NGL, or LPG
+r15: B=104796 | C=AAK Richmond | D=2025 | F=12779.89171 | G=No | I=12779.89171 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=12780 | W=N/A | X=N/A | AA=Richmond | AB=CA | AC=94804 | AD=311225 - Fats and Oils Refining and Blending | AE=C | AF=Other Combustion Source
+r16: B=104937 | C=Abel Road Bioenergy | D=2025 | F=42780.52575 | G=No | I=730.0562181 | J=42050.46953 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=42781 | W=Positive | X=N/A | Y=Locus Environmental, Inc. | AA=Williams | AB=CA | AC=95987 | AD=221117 - Biomass Electric Power Generation | AE=C | AF=In-State Electricity Generation
+r17: B=104347 | C=Aemetis Advanced Fuels Keyes, Inc. | D=2025 | F=137853.4546 | G=No | I=67316.59461 | J=70536.86 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=67316.59461 | R=0 | S=0 | T=67317 | U=70537 | W=Positive | X=N/A | Y=Cameron-Cole, LLC | AA=Ceres | AB=CA | AC=95307 | AD=325193 - Ethyl Alcohol Manufacturing | AE=C,PP | AF=Other Combustion Source
+r18: B=104018 | C=Aera Energy Coastal Basins | D=2025 | F=226085.2747 | G=No | I=226085.2747 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=225831.7063 | R=0 | S=0 | T=225832 | U=254 | W=Positive | X=Positive | Y=Ashworth Leininger Group | AA=San Ardo | AB=CA | AC=93450 | AD=211111 - Crude Petroleum and Natural Gas Extraction | AE=C,W | AF=Oil and Gas Production
+r19: B=104017 | C=Aera Energy Ventura Basin | D=2025 | F=35143.25983 | G=No | I=35143.25983 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=33493.64547 | R=0 | S=0 | T=33494 | U=1650 | W=Positive | X=Positive | Y=Ashworth Leininger Group | AA=Ventura | AB=CA | AC=93301 | AD=211111 - Crude Petroleum and Natural Gas Extraction | AE=C,W | AF=Oil and Gas Production
+r20: B=101321 | C=AES Alamitos, LLC | D=2025 | F=580435.7123 | G=No | I=580435.7123 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=580435.7123 | R=0 | S=0 | T=580436 | U=0 | W=Positive | X=N/A | Y=Trinity Consultants, Inc. | AA=Long Beach | AB=CA | AC=90803 | AD=221112 - Fossil Fuel Electric Power Generation | AE=C,D | AF=In-State Electricity Generation
+r21: B=100194 | C=AES Huntington Beach, LLC | D=2025 | F=699538.7843 | G=No | I=699538.7843 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=699538.7843 | R=0 | S=0 | T=699539 | U=0 | W=Positive | X=N/A | Y=Trinity Consultants, Inc. | AA=Huntington Beach | AB=CA | AC=92646 | AD=221112 - Fossil Fuel Electric Power Generation | AE=C,D | AF=In-State Electricity Generation
+r22: B=104952 | C=AILM Advisory Group Inc. | D=2025 | F=23426.74041 | G=No | I=0 | J=0 | K=0 | L=23426.74041 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=23427 | W=N/A | X=N/A | AA=Calgary | AB=AB | AC=T3R 1C1 | AD=424720 - Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and T... | AE=NN | AF=Supplier of Natural Gas, NGL, or LPG
+r23: B=101701 | C=Air Liquide El Segundo Hydrogen Plant | D=2025 | F=598861.8134 | G=No | I=598861.8134 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=598861.8134 | R=0 | S=0 | T=598862 | U=0 | W=Qualified Positive | X=Positive | Y=Locus Environmental, Inc. | AA=El Segundo | AB=CA | AC=90245 | AD=325120 - Industrial Gas Manufacturing | AE=C,P | AF=Hydrogen Plant
+r24: B=101749 | C=Air Liquide Large Industries US L.P. - Rodeo Hydrogen Plant | D=2025 | F=737024.8632 | G=No | I=561934.9632 | J=175089.9 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=561934.9632 | R=0 | S=0 | T=561935 | U=175090 | W=Positive | X=Positive | Y=Locus Environmental, Inc. | AA=Rodeo | AB=CA | AC=94572 | AD=325120 - Industrial Gas Manufacturing | AE=C,P | AF=Hydrogen Plant
+r25: B=101017 | C=Air Products & Chemicals, Inc., Martinez | D=2025 | F=273133.3239 | G=No | I=273133.3239 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=273133.3239 | R=0 | S=0 | T=273133 | U=0 | W=Positive | X=Positive | Y=Tetra Tech, Inc. and Subsidiaries | AA=Martinez | AB=CA | AC=94553 | AD=325120 - Industrial Gas Manufacturing | AE=P | AF=Hydrogen Plant
+r26: B=101248 | C=Air Products Carson Hydrogen Plant | D=2025 | F=745660.6095 | G=No | I=745660.6095 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=745660.6095 | R=0 | S=0 | T=745661 | U=0 | W=Positive | X=Positive | Y=Tetra Tech, Inc. and Subsidiaries | AA=Carson | AB=CA | AC=90810 | AD=325120 - Industrial Gas Manufacturing | AE=C,P | AF=Hydrogen Plant
+r27: B=101512 | C=Air Products Manufacturing Corporation, Sacramento | D=2025 | F=27689.618 | G=No | I=27689.618 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=27689.618 | R=0 | S=0 | T=27690 | U=0 | W=Positive | X=Positive | Y=Tetra Tech, Inc. and Subsidiaries | AA=Sacramento | AB=CA | AC=95826 | AD=325120 - Industrial Gas Manufacturing | AE=P | AF=Hydrogen Plant
+r28: B=101056 | C=Air Products Manufacturing LLC | D=2025 | F=12658.83158 | G=No | I=7269.222478 | J=5389.6091 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=12659 | W=Positive | X=N/A | Y=Locus Environmental, Inc. | AA=Paramount | AB=CA | AC=90723 | AD=325199 - All Other Basic Organic Chemical Manufacturing | AE=C | AF=Refinery
+r29: B=104917 | C=Air Products West Coast Hydrogen LLC - Torrance | D=2025 | F=738546.5845 | G=No | I=738546.5845 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=738546.5845 | R=0 | S=0 | T=738547 | U=0 | W=Qualified Positive | X=Positive | Y=Locus Environmental, Inc. | AA=Torrance | AB=CA | AC=90504 | AD=325120 - Industrial Gas Manufacturing | AE=C,P,PP | AF=Hydrogen Plant / CO2 Supplier
+r30: B=100127 | C=Air Products Wilmington Hydrogen Plant | D=2025 | F=665731.3099 | G=No | I=665731.3099 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=665731.3099 | R=0 | S=0 | T=665731 | U=0 | W=Positive | X=Positive | Y=Tetra Tech, Inc. and Subsidiaries | AA=Wilmington | AB=CA | AC=90744 | AD=325120 - Industrial Gas Manufacturing | AE=C,P | AF=Hydrogen Plant
+r31: B=3022 | C=Alameda Municipal Power - RSO | D=2025 | F=0 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | W=N/A | X=N/A | AA=Alameda | AB=CA | AC=94501 | AD=221122 - Electric Power Distribution | AE=EPE | AF=Electricity Importer
+r32: B=104345 | C=All American Asphalt - Corona | D=2025 | F=14865.54028 | G=No | I=14865.54028 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=14866 | W=N/A | X=N/A | AA=Corona | AB=CA | AC=92879 | AD=324121 - Asphalt Paving Mixture and Block Manufacturing | AE=C | AF=Other Combustion Source
+r33: B=104926 | C=Alliance Energy Services | D=2025 | F=23176.57523 | G=No | I=0 | J=0 | K=0 | L=23176.57523 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=23177 | W=N/A | X=N/A | AA=North Kansas City | AB=MO | AC=64116 | AD=424720 - Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and T... | AE=NN | AF=Supplier of Natural Gas, NGL, or LPG
+r34: B=104759 | C=AltAir Paramount LLC - Fuel Supplier | D=2025 | F=108829.6737 | G=No | I=0 | J=0 | K=0 | L=2687.240436 | M=106142.4333 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=108830 | W=Positive | X=N/A | Y=SCS Global Services | AA=Paramount | AB=CA | AC=90723 | AD=325199 - All Other Basic Organic Chemical Manufacturing | AE=MM | AF=Transportation Fuel Supplier
+r35: B=104899 | C=Altman Specialty Plants | D=2025 | F=8767.877348 | G=No | I=8767.877348 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=8768 | W=N/A | X=N/A | AA=Salinas | AB=CA | AC=93907 | AD=111421 - Nursery and Tree Production | AE=C | AF=Other Combustion Source
+... sampled rows:
+r179: B=104707 | C=Chemtrade West US, LLC | D=2025 | F=11130.40609 | G=No | I=11130.40609 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=11130 | W=N/A | X=N/A | AA=Richmond | AB=CA | AC=94801 | AD=325180 - Other Basic Inorganic Chemical Manufacturing | AE=C | AF=Other Combustion Source
+r214: B=101733 | C=Corteva agriscience - Pittsburg Operations | D=2025 | F=13313.25629 | G=No | I=13313.25629 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=13313.25629 | R=0 | S=0 | T=13313 | U=0 | W=Positive | X=N/A | Y=SCS Engineers | AA=Pittsburg | AB=CA | AC=94565 | AD=325199 - All Other Basic Organic Chemical Manufacturing | AE=C | AF=Other Combustion Source
+r220: B=101519 | C=CP Kelco San Diego | D=2025 | F=101168.2815 | G=No | I=101168.2815 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=101168.2815 | R=0 | S=0 | T=101168 | U=0 | W=Positive | X=N/A | Y=Yorke Engineering, LLC | AA=San Diego | AB=CA | AC=92113 | AD=325194 - Cyclic Crude, Intermediate, and Gum and Wood Chemical Manufacturing | AE=C | AF=Other Combustion Source
+r264: B=104921 | C=El Centro Nacional de Control de Energia (CENACE) - EPE | D=2025 | F=1236.77448 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=1236.77448 | Q=0 | R=0 | S=1236.77448 | T=1237 | U=0 | W=Positive | X=N/A | Y=Yorke Engineering, LLC | AA=Ciudad de Mexico (Mexico City) | AB=DF | AC=01010 | AD=221122 - Electric Power Distribution | AE=EPE | AF=Electricity Importer
+r270: B=101607 | C=Energy Center San Francisco LLC | D=2025 | F=56119.7755 | G=No | I=56119.7755 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=56120 | W=Positive | X=N/A | Y=Ashworth Leininger Group | AA=San Francisco | AB=CA | AC=94103 | AD=221330 - Steam and Air-Conditioning Supply | AE=C | AF=Other Combustion Source
+r342: B=100162 | C=Imperial Irrigation District (IID), El Centro Generating Station | D=2025 | F=497902.6394 | G=No | I=497902.6394 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=497902.6394 | R=0 | S=0 | T=497903 | U=0 | W=Positive | X=N/A | Y=Davenport Engineering, Inc. | AA=El Centro | AB=CA | AC=92245 | AD=221112 - Fossil Fuel Electric Power Generation | AE=D | AF=In-State Electricity Generation
+r362: B=104421 | C=K2 Pure Solutions, Inc | D=2025 | F=912.7061057 | G=No | I=912.7061057 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=913 | W=N/A | X=N/A | AA=Pittsburg | AB=CA | AC=94565 | AD=325180 - Other Basic Inorganic Chemical Manufacturing | AE=C | AF=Other Combustion Source
+r371: B=100202 | C=Kern Front Limited | D=2025 | F=3095.802132 | G=No | I=3095.802132 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=3096 | W=N/A | X=N/A | AA=Bakersfield | AB=CA | AC=93308 | AD=221112 - Fossil Fuel Electric Power Generation | AE=C | AF=In-State Electricity Generation
+r396: B=3039 | C=Lassen Municipal Utility District - RSO | D=2025 | F=0 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | W=N/A | X=N/A | AA=Susanville | AB=CA | AC=96130 | AD=221122 - Electric Power Distribution | AE=EPE | AF=Electricity Importer
+r418: B=3042 | C=Los Angeles Department of Water & Power (LADWP) - EPE | D=2025 | F=3953231.364 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=3953231.364 | Q=0 | R=0 | S=3564456.708 | T=3564457 | U=388775 | W=Positive | X=N/A | Y=Ashworth Leininger Group | AA=Los Angeles | AB=CA | AC=90012 | AD=221121 - Electric Bulk Power Transmission and Control | AE=EPE | AF=Electricity Importer
+r446: B=100296 | C=McKittrick Limited | D=2025 | F=2694.236072 | G=No | I=2694.236072 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=2694 | W=N/A | X=N/A | AA=McKittrick | AB=CA | AC=93251 | AD=221112 - Fossil Fuel Electric Power Generation | AE=C | AF=Cogeneration
+r448: B=104878 | C=Mercuria Energy America - EPE | D=2025 | F=205502.3254 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=205502.3254 | Q=0 | R=0 | S=4485.27736 | T=4485 | U=201017 | W=Positive | X=N/A | Y=SCS Engineers | AA=Houston | AB=TX | AC=77046 | AD=221122 - Electric Power Distribution | AE=EPE | AF=Electricity Importer
+r494: B=104866 | C=NGL Supply Co. Ltd. | D=2025 | F=17619.3585 | G=No | I=0 | J=0 | K=0 | L=17619.3585 | M=0 | N=0 | O=0 | Q=0 | R=17619.3585 | S=0 | T=17619 | U=0 | W=Positive | X=N/A | Y=Carbon Verification Service, LLC | AA=Calgary | AB=AB | AC=T2P 1N2 | AD=424720 - Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and T... | AE=NN | AF=Supplier of Natural Gas, NGL, or LPG
+r518: B=104495 | C=Ormat Nevada, Inc. / ORNI 18 North Brawley - Geothermal | D=2025 | F=17293.41221 | G=No | I=17293.41221 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=17293 | W=N/A | X=N/A | AA=Brawley | AB=CA | AC=92227 | AD=221116 - Geothermal Electric Power Generation | AE=C | AF=In-State Electricity Generation
+r580: B=104948 | C=Primex Farms LLC | D=2025 | F=16659.94619 | G=No | I=16659.94619 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=16660 | W=N/A | X=N/A | AA=Wasco | AB=CA | AC=93280 | AD=115114 - Postharvest Crop Activities (except Cotton Ginning) | AE=C | AF=Other Combustion Source
+r582: B=104625 | C=Public Service Company of Colorado (PSCo) - EPE | D=2025 | F=0 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | W=N/A | X=N/A | AA=denver | AB=CO | AC=80202 | AD=221112 - Fossil Fuel Electric Power Generation | AE=EPE | AF=Electricity Importer
+r594: B=104712 | C=Redwood Coast Energy Authority (RCEA) - RSO | D=2025 | F=0 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | W=N/A | X=N/A | AA=Eureka | AB=CA | AC=95501 | AD=221122 - Electric Power Distribution | AE=EPE | AF=Electricity Importer
+r609: B=104828 | C=RWE Clean Energy Wholesale Services, Inc. - EPE | D=2025 | F=0 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | W=Qualified Positive | X=N/A | Y=Rincon Consultants, Inc. | AA=Chicago | AB=IL | AC=60654 | AD=221114 - Solar Electric Power Generation | AE=EPE | AF=Electricity Importer
+r614: B=100365 | C=Sacramento Municipal Utility District (SMUD) , Cosumnes Power Plant | D=2025 | F=1367519.101 | G=No | I=1344835.101 | J=22684 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=1344835.101 | R=0 | S=0 | T=1344835 | U=22684 | W=Positive | X=N/A | Y=TUV SUD America, Inc. - Ruby Canyon | AA=Herald | AB=CA | AC=95638 | AD=221112 - Fossil Fuel Electric Power Generation | AE=D | AF=In-State Electricity Generation
+r615: B=100252 | C=Sacramento Municipal Utility District (SMUD) , Procter & Gamble Power Plant | D=2025 | F=279241.2867 | G=No | I=279241.2867 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=279241.2867 | R=0 | S=0 | T=279241 | U=0 | W=Positive | X=N/A | Y=TUV SUD America, Inc. - Ruby Canyon | AA=Sacramento | AB=CA | AC=95826 | AD=221112 - Fossil Fuel Electric Power Generation | AE=C,D | AF=Cogeneration
+r643: B=104929 | C=SBR Marketing LLC | D=2025 | F=684294.1718 | G=No | I=0 | J=0 | K=0 | L=553.867844 | M=683740.304 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=684294 | W=Positive | X=N/A | Y=Locus Environmental, Inc. | AA=Chalmette | AB=LA | AC=70043 | AD=424720 - Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and T... | AE=MM | AF=Transportation Fuel Supplier
+r696: B=104326 | C=Southern California Edison (SCE) - McGrath Peaker | D=2025 | F=2377.013885 | G=No | I=2377.013885 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=2377 | W=N/A | X=N/A | AA=Oxnard | AB=CA | AC=93035 | AD=221112 - Fossil Fuel Electric Power Generation | AE=D | AF=In-State Electricity Generation
+r713: B=100263 | C=SRI International Cogen Project | D=2025 | F=21454.24648 | G=No | I=21454.24648 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=21454 | W=N/A | X=N/A | AA=Menlo Park | AB=CA | AC=94025 | AD=221112 - Fossil Fuel Electric Power Generation | AE=C | AF=Cogeneration
+r737: B=104194 | C=Tenaska Power Services Co. - EPE | D=2025 | F=37134.24542 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=37134.24542 | Q=0 | R=0 | S=29435.83962 | T=29436 | U=7698 | W=Positive | X=N/A | Y=Carbon Verification Service, LLC | AA=Irving | AB=TX | AC=75062 | AD=221122 - Electric Power Distribution | AE=EPE | AF=Electricity Importer
+r752: B=104230 | C=TransCanada Energy Sales Ltd. - EPE | D=2025 | F=1556.3364 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=1556.3364 | Q=0 | R=0 | S=1556.3364 | T=1556 | U=0 | W=Positive | X=N/A | Y=First Environment, Inc. | AA=Calgary | AB=AB | AC=T2P 5H1 | AD=221122 - Electric Power Distribution | AE=EPE | AF=Electricity Importer
+r771: B=104775 | C=U.S. Venture, Inc. | D=2025 | F=19931.96047 | G=No | I=0 | J=0 | K=0 | L=19931.96047 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=19932 | W=N/A | X=N/A | AA=Appleton | AB=WI | AC=54915 | AD=424710 - Petroleum Bulk Stations and Terminals | AE=MM | AF=Transportation Fuel Supplier
+r777: B=104958 | C=United Energy Trading, LLC | D=2025 | F=22674.47068 | G=No | I=0 | J=0 | K=0 | L=22674.47068 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=22674 | W=N/A | X=N/A | AA=Lakewood | AB=CO | AC=80226 | AD=424720 - Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and T... | AE=NN | AF=Supplier of Natural Gas, NGL, or LPG
+r780: B=104514 | C=University of California, Berkeley | D=2025 | F=113910.9119 | G=No | I=113910.9119 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=113910.6096 | R=0 | S=0 | T=113911 | U=0 | W=Positive | X=N/A | Y=Cameron-Cole, LLC | AA=Berkeley | AB=CA | AC=94720 | AD=611310 - Colleges, Universities, and Professional Schools | AE=C | AF=Other Combustion Source
+r782: B=101296 | C=University of California, Irvine | D=2025 | F=75997.06928 | G=No | I=75997.06928 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=75990.83904 | R=0 | S=0 | T=75991 | U=6 | W=Positive | X=N/A | Y=Yorke Engineering, LLC | AA=Irvine | AB=CA | AC=92697 | AD=611310 - Colleges, Universities, and Professional Schools | AE=C | AF=Other Combustion Source
+r783: B=100997 | C=University of California, Los Angeles, UCLA | D=2025 | F=200057.8621 | G=No | I=200057.8621 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=200057.1159 | R=0 | S=0 | T=200057 | U=1 | W=Positive | X=N/A | Y=Cameron-Cole, LLC | AA=Los Angeles | AB=CA | AC=90095 | AD=611310 - Colleges, Universities, and Professional Schools | AE=C | AF=Other Combustion Source
+... last rows:
+r826: B=104972 | C=Windstar LPG, Inc | D=2025 | F=14806.26899 | G=No | I=0 | J=0 | K=0 | L=14806.26899 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=14806 | W=N/A | X=N/A | AA=El Paso | AB=TX | AC=79901 | AD=424720 - Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and T... | AE=NN | AF=Supplier of Natural Gas, NGL, or LPG
+r827: B=101493 | C=Woodland Biomass Power, LLC | D=2025 | F=218819.5046 | G=No | I=5268.925616 | J=213550.579 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=218820 | W=Positive | X=N/A | Y=Locus Environmental, Inc. | AA=Woodland | AB=CA | AC=95776 | AD=221117 - Biomass Electric Power Generation | AE=C | AF=In-State Electricity Generation
+r828: B=104679 | C=WP&A Firebaugh | D=2025 | F=19415.7278 | G=No | I=19415.7278 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=19416 | W=N/A | X=N/A | AA=Firebaugh | AB=CA | AC=93622 | AD=311911 - Roasted Nuts and Peanut Butter Manufacturing | AE=C | AF=Other Combustion Source
+r829: B=104678 | C=WP&A King | D=2025 | F=9144.501542 | G=No | I=9144.501542 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=9145 | W=N/A | X=N/A | AA=Lost Hills | AB=CA | AC=93727 | AD=311911 - Roasted Nuts and Peanut Butter Manufacturing | AE=C | AF=Other Combustion Source
+r830: B=101736 | C=WP&A Lost Hills | D=2025 | F=56674.7689 | G=No | I=56674.7689 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=56674.7689 | R=0 | S=0 | T=56675 | U=0 | W=Positive | X=Positive | Y=Yorke Engineering, LLC | AA=Lost Hills | AB=CA | AC=93249 | AD=311911 - Roasted Nuts and Peanut Butter Manufacturing | AE=C | AF=Other Combustion Source
+r831: B=104618 | C=WWF Operating Company, LLC | D=2025 | F=17102.04866 | G=No | I=17102.04866 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0 | R=0 | S=0 | T=0 | U=17102 | W=N/A | X=N/A | AA=City of Industry | AB=CA | AC=91748 | AD=311511 - Fluid Milk Manufacturing | AE=C | AF=Other Combustion Source
+r832: B=100322 | C=Yuba City Cogeneration Partners LP | D=2025 | F=7375.544889 | G=No | I=7375.544889 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=7375.544889 | R=0 | S=0 | T=7376 | U=0 | W=Positive | X=N/A | Y=Locus Environmental, Inc. | AA=Yuba City | AB=CA | AC=95993 | AD=221112 - Fossil Fuel Electric Power Generation | AE=C | AF=Cogeneration
+r833: B=104946 | C=Yuma Cogeneration Associates - EPE | D=2025 | F=7339.190774 | G=No | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=7339.190774 | Q=0 | R=0 | S=7339.190774 | T=7339 | U=0 | W=Positive | X=N/A | Y=Locus Environmental, Inc. | AA=Yuma | AB=AZ | AC=85364 | AD=221122 - Electric Power Distribution | AE=EPE | AF=Electricity Importer
+... column profiles (data rows below Excel row 8):
+  A []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  B [ARB ID]: {"non_empty": 825, "numeric": 825, "min": "2044", "max": "105757", "sum": "75715066", "distinct": 825, "top_values": {"100011": 1, "100013": 1, "100018": 1, "100029": 1, "100036": 1, "100040": 1}}
+  C [Facility Name]: {"non_empty": 825, "distinct": 825, "top_values": {"1281823 Alberta Ltd": 1, "2484272 Alberta Ltd.": 1, "3 Phases Renewables - EPE": 1, "3M Corona": 1, "3PR Trading - EPE": 1, "4J Energy, LLC": 1}}
+  D [Report\nYear]: {"non_empty": 825, "numeric": 825, "min": "2025", "max": "2025", "sum": "1670625", "distinct": 1, "value_counts": {"2025": 825}}
+  E []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  F [Total CO2e \n(combustion, process, vented, and supplier)]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "38073145.49", "sum": "337707208.9", "distinct": 712, "top_values": {"0": 114, "0.209531998": 1, "10001.90891": 1, "10048.51266": 1, "10104.8323": 1, "10110.58002": 1}}
+  G [AEL]: {"non_empty": 825, "distinct": 1, "value_counts": {"No": 825}}
+  H []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  I [Emitter CO2e from Non-Biogenic Sources and CH4 and N2O from Biogenic Fuels]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "5532598.993", "sum": "80507986.56", "distinct": 524, "top_values": {"0": 302, "10001.90891": 1, "10048.51266": 1, "10110.58002": 1, "101168.2815": 1, "10130.96559": 1}}
+  J [Emitter CO2 from Biogenic Fuels]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "512327.5134", "sum": "6619680.497", "distinct": 81, "top_values": {"0": 745, "1.7516348": 1, "10.11293444": 1, "110069.4421": 1, "11121.95073": 1, "113271.6369": 1}}
+  K [Emitter CO2 from Non-Exempt Biogenic Fuels]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "0", "sum": "0", "distinct": 1, "value_counts": {"0": 825}}
+  L [Fuel Supplier CO2e from Non-Biogenic Fuels and CH4 and N2O from Biogenic Fuels]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "38073145.49", "sum": "202602468.7", "distinct": 112, "top_values": {"0": 714, "0.209531998": 1, "1001728.357": 1, "10299.74537": 1, "10575.85755": 1, "10772.05613": 1}}
+  M [Fuel Supplier CO2 from Biogenic Fuels]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "6180233.225", "sum": "31952335.84", "distinct": 43, "top_values": {"0": 783, "106142.4333": 1, "1068526.466": 1, "125238.489": 1, "1278742.524": 1, "128354.2009": 1}}
+  N [Fuel Supplier CO2 from Non-Exempt Biogenic Fuels]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "9541.2141", "sum": "10925.77838", "distinct": 3, "value_counts": {"0": 823, "1384.56428": 1, "9541.2141": 1}}
+  O [Electricity Importer CO2e]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "3953231.364", "sum": "16013811.55", "distinct": 88, "top_values": {"0": 738, "10104.8323": 1, "111441.9809": 1, "11270.84982": 1, "119.18088": 1, "12159.19963": 1}}
+  P []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  Q [Emitter Covered\nEmissions]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "5531201.936", "sum": "74495430.31", "distinct": 229, "top_values": {"0": 597, "101168.2815": 1, "103025.086": 1, "1080835.132": 1, "111.020518": 1, "11143.91885": 1}}
+  R [Fuel Supplier Covered\nEmissions]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "29125847.17", "sum": "160447904.1", "distinct": 54, "top_values": {"0": 772, "10772.05613": 1, "10814714.05": 1, "11953.27877": 1, "11974.35911": 1, "12049841.98": 1}}
+  S [Electricity Importer Covered Emissions]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "3564456.708", "sum": "11272794.22", "distinct": 81, "top_values": {"0": 745, "11270.84982": 1, "119.18088": 1, "12001.0344": 1, "121666.0198": 1, "1236.77448": 1}}
+  T [Total Covered Emissions]: {"non_empty": 825, "numeric": 825, "min": "0", "max": "29125847", "sum": "246216128", "distinct": 356, "top_values": {"0": 470, "101168": 1, "103025": 1, "10772": 1, "1080835": 1, "10814714": 1}}
+  U [Total Non-Covered Emissions]: {"non_empty": 824, "numeric": 824, "min": "0", "max": "21083904", "sum": "91491081", "distinct": 497, "top_values": {"0": 324, "1": 3, "11": 2, "348": 2, "10": 1, "10002": 1}}
+  V []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  W [Emissions Data]: {"non_empty": 825, "distinct": 3, "value_counts": {"Positive": 452, "N/A": 362, "Qualified Positive": 11}}
+  X [Product Data]: {"non_empty": 825, "distinct": 3, "value_counts": {"N/A": 712, "Positive": 110, "Qualified Positive": 3}}
+  Y [Verification Body]: {"non_empty": 463, "distinct": 20, "value_counts": {"Ashworth Leininger Group": 78, "Locus Environmental, Inc.": 76, "Yorke Engineering, LLC": 41, "Lincus, Inc.": 40, "SCS Engineers": 36, "Cameron-Cole, LLC": 30, "GHD Services, Inc.": 26, "Tetra Tech, Inc. and Subsidiaries": 23, "Trinity Consultants, Inc.": 23, "Davenport Engineering, Inc.": 17, "Carbon Verification Service, LLC": 13, "TUV SUD America, Inc. - Ruby Canyon": 13, "First Environment, Inc.": 11, "Rincon Consultants, Inc.": 10, "SCS Global Services": 10, "WZI Inc.": 7, "Onterris USA, Inc. (f/k/a Montrose Environmental Solutions, Inc.)": 4, "Christianson PLLP": 3, "EcoCira, Inc.": 1, "Ramboll Americas Engineering Solutions, Inc.": 1}}
+  Z []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  AA [City]: {"non_empty": 821, "distinct": 370, "top_values": {"Houston": 31, "Bakersfield": 27, "San Diego": 27, "Los Angeles": 20, "Sacramento": 15, "Calgary": 12}}
+  AB [State]: {"non_empty": 822, "distinct": 40, "top_values": {"CA": 669, "TX": 39, "AB": 13, "AZ": 12, "NV": 8, "OR": 6}}
+  AC [Zip Code]: {"non_empty": 822, "numeric": 799, "min": "10003", "max": "99220", "sum": "71555269", "distinct": 524, "top_values": {"93308": 16, "77002": 8, "90058": 7, "90744": 7, "94565": 7, "90245": 6}}
+  AD [North American Industry Classification System (NAICS) \nCode and Description]: {"non_empty": 825, "distinct": 139, "top_values": {"221112 - Fossil Fuel Electric Power Generation": 125, "221122 - Electric Power Distribution": 114, "424720 - Petroleum and Petroleum Products Merchant Wholesalers (except Bulk Stations and T...": 58, "211111 - Crude Petroleum and Natural Gas Extraction": 34, "221210 - Natural Gas Distribution": 23, "622110 - General Medical and Surgical Hospitals": 19}}
+  AE [U.S.EPA/ARB Subparts]: {"non_empty": 825, "distinct": 23, "value_counts": {"C": 370, "EPE": 174, "NN": 63, "MM": 46, "D": 41, "C,W": 36, "C,D": 26, "C,NN,W": 10, "C,N": 9, "C,H": 7, "C,P": 6, "C,Y": 6, "MM,NN": 6, "C,P,PP,Y": 5, "W": 5, "C,P,Y": 4, "C,P,PP": 2, "C,PP": 2, "C,S": 2, "P": 2, "C,NN": 1, "C,R": 1, "C,V": 1}}
+  AF [Industry Sector]: {"non_empty": 825, "distinct": 15, "value_counts": {"Other Combustion Source": 263, "Electricity Importer": 174, "In-State Electricity Generation": 166, "Supplier of Natural Gas, NGL, or LPG": 67, "Transportation Fuel Supplier": 48, "Oil and Gas Production": 46, "Cogeneration": 18, "Oil and Gas Production / Supplier of Natural Gas, NGL, or LPG": 9, "Refinery and Hydrogen Plant / CO2 Supplier": 8, "Cement Plant": 7, "Hydrogen Plant": 7, "Refinery": 7, "Refinery and Hydrogen Plant": 3, "Hydrogen Plant / CO2 Supplier": 1, "Supplier of Natural Gas, NGL, or LPG / Other Combustion Source": 1}}
+
+### Sheet "2025 Emissions by GHG": 831 rows x 9 columns (Excel rows 1..831, columns A..I)
+merged cells: B3:D3, B5:D5, F1:I1, B4:D4, F5:I5
+(whole sheet shown; Excel row numbers)
+r1: B=Released November 4, 2026.
+r2: F=* Entities with Assigned Emissions Levels (AEL) are not assigned individual GHG emissions ...
+r3: B=California Air Resources Board
+r4: B=GHG Mandatory Reporting\nEmission Totals by GHG for Calendar Year 2025
+r5: B=See the "Introduction" tab and the "Column Descriptions" tab for important information abo... | F=Total Emissions\n(metric tons)
+r6: B=ARB ID | C=Facility Name | D=Reporting Year | F=CO2 | G=CH4 | H=N2O | I=AEL*
+r7: B=104974 | C=1281823 Alberta Ltd | D=2025 | F=20479.676 | G=0.97535088 | H=0.195070176 | I=No
+r8: B=104977 | C=2484272 Alberta Ltd. | D=2025 | F=23912.5896 | G=1.138844448 | H=0.2277688896 | I=No
+r9: B=3006 | C=3 Phases Renewables - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r10: B=104356 | C=3M Corona | D=2025 | F=15588.09208 | G=0.294004 | H=0.0294004 | I=No
+r11: B=104903 | C=3PR Trading - EPE | D=2025 | F=181617.2546 | G=0 | H=0 | I=No
+r12: B=104927 | C=4J Energy, LLC | D=2025 | F=23957.64172 | G=1.140990069 | H=0.2281980138 | I=No
+r13: B=104796 | C=AAK Richmond | D=2025 | F=12766.6964 | G=0.2407902 | H=0.02407902 | I=No
+r14: B=101321 | C=AES Alamitos, LLC | D=2025 | F=579836.8095 | G=10.928883 | H=1.0928883 | I=No
+r15: B=100194 | C=AES Huntington Beach, LLC | D=2025 | F=698816.5808 | G=13.1788959 | H=1.31788959 | I=No
+r16: B=104952 | C=AILM Advisory Group Inc. | D=2025 | F=23332.73048 | G=1.111228479 | H=0.2222456957 | I=No
+r17: B=104937 | C=Abel Road Bioenergy | D=2025 | F=42050.46953 | G=11.387112 | H=1.49455845 | I=No
+r18: B=104347 | C=Aemetis Advanced Fuels Keyes, Inc. | D=2025 | F=137783.9499 | G=1.2683344 | H=0.12683344 | I=No
+r19: B=104018 | C=Aera Energy Coastal Basins | D=2025 | F=225586.8656 | G=14.87843742 | H=0.424322794 | I=No
+r20: B=104017 | C=Aera Energy Ventura Basin | D=2025 | F=31160.6004 | G=158.4866864 | H=0.06876600959 | I=No
+r21: B=101701 | C=Air Liquide El Segundo Hydrogen Plant | D=2025 | F=598487.4068 | G=4.859753978 | H=0.8487008244 | I=No
+r22: B=101749 | C=Air Liquide Large Industries US L.P. - Rodeo Hydrogen Plant | D=2025 | F=736378.3066 | G=7.257246107 | H=1.560823629 | I=No
+r23: B=101017 | C=Air Products & Chemicals, Inc., Martinez | D=2025 | F=272522.26 | G=5.16832162 | H=1.61696584 | I=No
+r24: B=101248 | C=Air Products Carson Hydrogen Plant | D=2025 | F=745435.8885 | G=2.192026188 | H=0.5702026188 | I=No
+r25: B=101512 | C=Air Products Manufacturing Corporation, Sacramento | D=2025 | F=27678.77 | G=0.124 | H=0.026 | I=No
+r26: B=101056 | C=Air Products Manufacturing LLC | D=2025 | F=12622.49815 | G=0.4664298942 | H=0.08279421915 | I=No
+r27: B=104917 | C=Air Products West Coast Hydrogen LLC - Torrance | D=2025 | F=738022.3105 | G=6.062388375 | H=1.25071929 | I=No
+r28: B=100127 | C=Air Products Wilmington Hydrogen Plant | D=2025 | F=664939.6953 | G=8.8879322 | H=1.91079322 | I=No
+r29: B=3022 | C=Alameda Municipal Power - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r30: B=104345 | C=All American Asphalt - Corona | D=2025 | F=14850.19153 | G=0.2800866 | H=0.02800866 | I=No
+r31: B=104926 | C=Alliance Energy Services | D=2025 | F=23083.5692 | G=1.099362096 | H=0.2198724192 | I=No
+r32: B=104759 | C=AltAir Paramount LLC - Fuel Supplier | D=2025 | F=106142.4333 | G=11.128552 | H=8.083982 | I=No
+r33: B=104899 | C=Altman Specialty Plants | D=2025 | F=8758.82447 | G=0.1651985 | H=0.01651985 | I=No
+r34: B=104935 | C=Altop Energy Trading LLC - EPE | D=2025 | F=27740.02282 | G=0 | H=0 | I=No
+r35: B=104027 | C=Ameresco Chiquita Energy LLC | D=2025 | F=0 | G=0 | H=0 | I=No
+r36: B=104637 | C=Ameresco Forward LLC | D=2025 | F=16095.90775 | G=0.9891858038 | H=0.1947459551 | I=No
+r37: B=101657 | C=Ameresco Half Moon Bay | D=2025 | F=44194.34411 | G=2.715995797 | H=0.5347116726 | I=No
+r38: B=101748 | C=Ameresco Keller Canyon | D=2025 | F=8775.834353 | G=0.5393253299 | H=0.1061796743 | I=No
+r39: B=104636 | C=Ameresco San Joaquin LLC | D=2025 | F=13575.58083 | G=0.8342972665 | H=0.1642522743 | I=No
+r40: B=101656 | C=Ameresco Santa Cruz | D=2025 | F=9422.787149 | G=0.579084288 | H=0.1140072192 | I=No
+r41: B=104634 | C=Ameresco Vasco Road | D=2025 | F=17447.28242 | G=1.072235524 | H=0.2110963688 | I=No
+r42: B=104544 | C=AmeriGas Propane, L.P. | D=2025 | F=93413.269 | G=4.44883572 | H=0.889767144 | I=No
+r43: B=101179 | C=Amgen Inc. | D=2025 | F=20927.92185 | G=0.3947175 | H=0.03947175 | I=No
+r44: B=3023 | C=Anaheim, City of PUD - EPE | D=2025 | F=536663.4143 | G=0 | H=0 | I=No
+r45: B=100943 | C=Anheuser-Busch LLC - Fairfield | D=2025 | F=11158.78052 | G=0.28652 | H=0.04325 | I=No
+r46: B=101473 | C=Anheuser-Busch LLC - Los Angeles Brewery | D=2025 | F=31681.71265 | G=0.7726662889 | H=0.1017437853 | I=No
+r47: B=104578 | C=Anza Electric Cooperative - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r48: B=104003 | C=Apex Oil Company, Inc. | D=2025 | F=0 | G=0 | H=0 | I=No
+r49: B=104833 | C=Apple Inc - Bloom Energy Servers | D=2025 | F=12310.9805 | G=0.2321950301 | H=0.02321950301 | I=No
+r50: B=104725 | C=Apple Valley Choice Energy - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r51: B=104761 | C=Applied Natural Gas Fuels | D=2025 | F=76739.61042 | G=1.447371 | H=0.1447371 | I=No
+r52: B=104042 | C=Archer Daniels Midland | D=2025 | F=43032.68986 | G=0.2175015914 | H=0.1087507957 | I=No
+r53: B=101715 | C=Arcosa LWFP LLC | D=2025 | F=14639.74659 | G=0.258309218 | H=0.0267686324 | I=No
+r54: B=101342 | C=Ardagh Glass Inc. | D=2025 | F=87415.52611 | G=1.1519507 | H=0.11519507 | I=No
+r55: B=2098 | C=Arizona Electric Power Cooperative (AEPCo) - EPE | D=2025 | F=7111.451952 | G=0 | H=0 | I=No
+r56: B=104131 | C=Arizona Public Service Company (APSC) - EPE | D=2025 | F=259248.8825 | G=0 | H=0 | I=No
+r57: B=104783 | C=Asphalta LLC - Santa Barbara County | D=2025 | F=15532.97441 | G=9.335217074 | H=0.0285217074 | I=No
+r58: B=104758 | C=Ava Community Energy - EPE | D=2025 | F=2913.015609 | G=0 | H=0 | I=No
+r59: B=2292 | C=Avangrid Power, LLC - EPE | D=2025 | F=164561.8787 | G=0 | H=0 | I=No
+r60: B=101696 | C=Avenal State Prison | D=2025 | F=6942.969 | G=0.13095 | H=0.013095 | I=No
+r61: B=104677 | C=Avista Utilities - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r62: B=104379 | C=Azteca Milling, L.P. | D=2025 | F=9542.134527 | G=0.17997236 | H=0.017997236 | I=No
+r63: B=3024 | C=Azusa Light & Water - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r64: B=104867 | C=BB Energy USA LLC | D=2025 | F=130148.192 | G=7.636899 | H=7.273514 | I=No
+r65: B=104054 | C=BNSF Railway - Barstow/Commerce/Richmond | D=2025 | F=931336.7136 | G=4.335832 | H=2.167916 | I=No
+r66: B=2113 | C=BP Energy Company - EPE | D=2025 | F=80860.13936 | G=0 | H=0 | I=No
+r67: B=104452 | C=BP Energy Retail Company California LLC - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r68: B=104001 | C=BP Products North America Inc - Terminals | D=2025 | F=7245719.095 | G=367.2773754 | H=347.3991572 | I=No
+r69: B=104950 | C=BRCC EDH Cogen | D=2025 | F=5230.6881 | G=0.098655 | H=0.0098655 | I=No
+r70: B=104961 | C=BTG Energy Corp. | D=2025 | F=18200.7218 | G=0.866814984 | H=0.1733629968 | I=No
+r71: B=104077 | C=BWP/MPP Electricity Generating Facilities at 164 W. Magnolia | D=2025 | F=505522.5244 | G=9.3766027 | H=0.93766027 | I=No
+r72: B=100897 | C=Badger Creek Limited | D=2025 | F=3327.519294 | G=0.0627597 | H=0.00627597 | I=No
+r73: B=104334 | C=Baker Commodities, Inc., Kerman Division | D=2025 | F=13387.20007 | G=0.2524934 | H=0.02524934 | I=No
+r74: B=104621 | C=Baker Commodities, Inc., Vernon Division | D=2025 | F=5199.348525 | G=0.09806391032 | H=0.009806391032 | I=No
+r75: B=3025 | C=Banning, City of Electric Department - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r76: B=104419 | C=Basalite Building Products, LLC, dba Gladding McBean | D=2025 | F=8557.105221 | G=0.1613939121 | H=0.01613939121 | I=No
+r77: B=104984 | C=Basin Electric Power Cooperative - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r78: B=104165 | C=Bayer Healthcare | D=2025 | F=11433.84783 | G=0.2156516 | H=0.02156516 | I=No
+r79: B=100890 | C=Bear Mountain Limited | D=2025 | F=18353.88038 | G=0.346169 | H=0.0346169 | I=No
+r80: B=3000 | C=Bear Valley Electric Service - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r81: B=104094 | C=Berry Petroleum Company - San Joaquin Basin | D=2025 | F=882416.7336 | G=65.25052718 | H=1.640264849 | I=No
+r82: B=3026 | C=Biggs Municipal Utilities - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r83: B=104871 | C=BioMarin Pharmaceutical Inc. | D=2025 | F=11629.06747 | G=0.2193336 | H=0.02193336 | I=No
+r84: B=104848 | C=BlueScope Coated Products | D=2025 | F=7500.021827 | G=0.141456466 | H=0.0141456466 | I=No
+r85: B=100342 | C=Blythe Energy | D=2025 | F=131011.2 | G=2.430031 | H=0.2430031 | I=No
+r86: B=4000 | C=Bonneville Power Administration (BPA) - ACS | D=2025 | F=0 | G=0 | H=0 | I=No
+r87: B=2044 | C=Bonneville Power Administration (BPA) - EPE | D=2025 | F=55469.51829 | G=0 | H=0 | I=No
+r88: B=104692 | C=Boston Energy Trading & Marketing - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r89: B=104680 | C=Bowerman Power LFG, LLC | D=2025 | F=81257.96435 | G=4.993767734 | H=0.9831480227 | I=No
+r90: B=104074 | C=Boyett Petroleum | D=2025 | F=144048.0745 | G=3.190259 | H=2.832348 | I=No
+r91: B=100389 | C=Braun Medical Inc | D=2025 | F=32036.81096 | G=0.6042401161 | H=0.06042401161 | I=No
+r92: B=100061 | C=Brea Power Facility | D=2025 | F=113271.6371 | G=6.961191444 | H=1.370484563 | I=No
+r93: B=100904 | C=Bridge Energy, LLC | D=2025 | F=33388.46075 | G=6.629679703 | H=0.07595719604 | I=No
+r94: B=104120 | C=Brookfield Renewable Trading & Marketing LP - EPE | D=2025 | F=14852.22355 | G=0 | H=0 | I=No
+r95: B=104911 | C=Building Materials Manufacturing LLC (AKA GAF) | D=2025 | F=7386.696031 | G=0.13931905 | H=0.013931905 | I=No
+r96: B=3027 | C=Burbank Water & Power - EPE | D=2025 | F=190081.9143 | G=0 | H=0 | I=No
+r97: B=100018 | C=Burney Forest Products | D=2025 | F=219880.2778 | G=71.89068966 | H=9.429943968 | I=No
+r98: B=104957 | C=C&H Sugar Company Inc. | D=2025 | F=2783.57598 | G=0.05250049 | H=0.005250049 | I=No
+r99: B=104581 | C=CALNRG - Lynch Canyon Field | D=2025 | F=679.167786 | G=0.05760927894 | H=0.00128093 | I=No
+r100: B=104033 | C=CALNRG - Ventura Basin 755 incl. SCVGP Gas Plant | D=2025 | F=57234.41892 | G=40.65769507 | H=0.393032872 | I=No
+r101: B=104485 | C=CMO Inc | D=2025 | F=95.749089 | G=0.76004 | H=0.000181 | I=No
+r102: B=3102 | C=CP Energy Marketing (US) Inc. (Capital Power) - EPE | D=2025 | F=19735.67478 | G=0 | H=0 | I=No
+r103: B=101519 | C=CP Kelco San Diego | D=2025 | F=101063.8247 | G=1.906145317 | H=0.1906145317 | I=No
+r104: B=104674 | C=CWP Energy - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r105: B=104826 | C=CalEnergy LLC - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r106: B=100692 | C=CalEnergy Operating Corporation - J J Elmore - Geothermal | D=2025 | F=9516 | G=24.7 | H=0 | I=No
+r107: B=100703 | C=CalEnergy Operating Corporation - J M Leathers - Geothermal | D=2025 | F=21168.64 | G=46.92 | H=0 | I=No
+r108: B=100712 | C=CalEnergy Operating Corporation - Region 1 - Geothermal | D=2025 | F=83738.15886 | G=63.83217274 | H=0.00843454794 | I=No
+r109: B=100716 | C=CalEnergy Operating Corporation - Region 2 - Geothermal | D=2025 | F=35116.05 | G=125.49 | H=0 | I=No
+r110: B=101405 | C=CalPeak Power - Border | D=2025 | F=5436 | G=0.101998 | H=0.0101998 | I=No
+r111: B=101662 | C=CalPeak Power - Enterprise | D=2025 | F=1307.7 | G=0.024639 | H=0.0024639 | I=No
+r112: B=100376 | C=CalPeak Power - Panoche, LLC | D=2025 | F=1105.2 | G=0.020761 | H=0.0020761 | I=No
+r113: B=100377 | C=CalPeak Power - Vaca Dixon, LLC | D=2025 | F=3951.6 | G=0.074804 | H=0.0074804 | I=No
+r114: B=101029 | C=CalPortland Company, Mojave Plant | D=2025 | F=864933.0845 | G=8.7832902 | H=1.09129352 | I=No
+r115: B=100013 | C=CalPortland Company, Oro Grande Plant | D=2025 | F=1409759.194 | G=64.5430283 | H=9.18860633 | I=No
+r116: B=101381 | C=CalPortland Redding Cement Plant | D=2025 | F=145757.9285 | G=11.66484617 | H=1.597758617 | I=No
+r117: B=100959 | C=California Dairies, Inc. Fresno | D=2025 | F=33229.31002 | G=0.626731611 | H=0.0626731611 | I=No
+r118: B=104410 | C=California Dairies, Inc. Los Banos | D=2025 | F=0 | G=0 | H=0 | I=No
+r119: B=101509 | C=California Dairies, Inc. Tipton | D=2025 | F=44890.13588 | G=0.8466642 | H=0.08466642 | I=No
+r120: B=101190 | C=California Dairies, Inc. Turlock | D=2025 | F=42656.72671 | G=0.8045403 | H=0.08045403 | I=No
+r121: B=101197 | C=California Dairies, Inc. Visalia | D=2025 | F=62623.06723 | G=1.1811216 | H=0.11811216 | I=No
+r122: B=104711 | C=California Dairies, Inc., Turlock North | D=2025 | F=18093.5999 | G=0.3412599 | H=0.03412599 | I=No
+r123: B=3072 | C=California Department of Water Resources (DWR) - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r124: B=100327 | C=California Institute of Technology (CalTech) | D=2025 | F=42316.03079 | G=0.7981145 | H=0.07981145 | I=No
+r125: B=104662 | C=California Medical Facility | D=2025 | F=12769.58069 | G=0.2408446 | H=0.02408446 | I=No
+r126: B=104353 | C=California Natural Products | D=2025 | F=21167.79911 | G=0.3992417787 | H=0.03992417787 | I=No
+r127: B=104908 | C=California Paper Products, LLC | D=2025 | F=11788.32365 | G=0.2223373 | H=0.02223373 | I=No
+r128: B=104362 | C=California Polytechnic State University | D=2025 | F=13172.07169 | G=0.2488846923 | H=0.02496160866 | I=No
+r129: B=101060 | C=California Power Holdings, LLC-Chowchilla Facility, 95360 | D=2025 | F=7669.708838 | G=0.1446569 | H=0.01446569 | I=No
+r130: B=100368 | C=California Power Holdings, LLC-Red Bluff Facility, 96080 | D=2025 | F=1880.948124 | G=0.0354762 | H=0.00354762 | I=No
+r131: B=104014 | C=California Resources Elk Hills, LLC - 35R Gas Plant | D=2025 | F=2405038.807 | G=192.9165946 | H=11.68065892 | I=No
+r132: B=104072 | C=California Resources Production Corporation - 760 Los Angeles Basin | D=2025 | F=153350.8443 | G=132.4630706 | H=0.2890691 | I=No
+r133: B=104029 | C=California Resources Production Corporation - Sacramento Valley Basin 730 | D=2025 | F=25625.0963 | G=976.5698092 | H=0.04973922715 | I=No
+r134: B=104030 | C=California Resources Production Corporation - San Joaquin Valley Basin 745 | D=2025 | F=2728970.97 | G=1164.231833 | H=4.69612 | I=No
+r135: B=104657 | C=California State Prison - Corcoran | D=2025 | F=17059.71835 | G=0.3217600594 | H=0.03217600594 | I=No
+r136: B=104736 | C=California State Prison - Sacramento | D=2025 | F=16990.49229 | G=0.3204544 | H=0.03204544 | I=No
+r137: B=104350 | C=California State University, Fullerton | D=2025 | F=18731.47716 | G=0.35329078 | H=0.035329078 | I=No
+r138: B=101399 | C=California State University, San Diego | D=2025 | F=45618.63599 | G=0.8604043 | H=0.08604043 | I=No
+r139: B=100131 | C=California State University, San Jose | D=2025 | F=29175.99406 | G=0.5502828 | H=0.05502828 | I=No
+r140: B=100954 | C=California Steel Industries | D=2025 | F=143891.6726 | G=2.7139131 | H=0.27139131 | I=No
+r141: B=104916 | C=California Sugar Refiners, LLC | D=2025 | F=20608.69373 | G=0.3886966 | H=0.03886966 | I=No
+r142: B=101496 | C=Calpine - CCFC Sutter Energy, LLC | D=2025 | F=714925.7851 | G=13.48407743 | H=1.348407743 | I=No
+r143: B=104332 | C=Calpine - CPN Pipeline | D=2025 | F=64618.07198 | G=1.218749 | H=0.1218749 | I=No
+r144: B=101525 | C=Calpine - Creed Energy Center, LLC | D=2025 | F=2023.158368 | G=0.0381584 | H=0.00381584 | I=No
+r145: B=101526 | C=Calpine - Delta Energy Center, LLC | D=2025 | F=1606820.684 | G=30.3059352 | H=3.03059352 | I=No
+r146: B=101527 | C=Calpine - Geysers Power Company, LLC - Geothermal | D=2025 | F=127373.1516 | G=3577.464593 | H=0.0049185318 | I=No
+r147: B=100178 | C=Calpine - Gilroy Cogen, L.P., Gilroy Cogen_Peaker | D=2025 | F=29268.17463 | G=0.5520214 | H=0.05520214 | I=No
+r148: B=100337 | C=Calpine - Gilroy Energy Center, LLC, Feather River | D=2025 | F=20193.58955 | G=0.3808674 | H=0.03808674 | I=No
+r149: B=101528 | C=Calpine - Gilroy Energy Center, LLC, Riverview Peaker | D=2025 | F=6720.44406 | G=0.126753 | H=0.0126753 | I=No
+r150: B=100383 | C=Calpine - Goose Haven Energy Center, Peaker | D=2025 | F=3028.894748 | G=0.0571274 | H=0.00571274 | I=No
+r151: B=101300 | C=Calpine - King City Cogen, LLC, King City Cogen_Peaker | D=2025 | F=14973.1131 | G=0.282405 | H=0.0282405 | I=No
+r152: B=101143 | C=Calpine - Los Esteros Critical Energy Facility, LLC | D=2025 | F=73898.70338 | G=1.3937892 | H=0.13937892 | I=No
+r153: B=100338 | C=Calpine - Los Medanos Energy Center, LLC | D=2025 | F=982356.3113 | G=18.52803303 | H=1.852803303 | I=No
+r154: B=100343 | C=Calpine - Metcalf Energy Center, LLC | D=2025 | F=916435.5151 | G=17.2847136 | H=1.72847136 | I=No
+r155: B=101426 | C=Calpine - O.L.S. Energy - Agnews Inc. 95134 | D=2025 | F=4703.001248 | G=0.0887024 | H=0.00887024 | I=No
+r156: B=101746 | C=Calpine - Otay Mesa Energy Center | D=2025 | F=627790.7434 | G=11.8406402 | H=1.18406402 | I=No
+r157: B=100345 | C=Calpine - Pastoria Energy Facility L.L.C. | D=2025 | F=1364664.761 | G=25.738679 | H=2.5738679 | I=No
+r158: B=104456 | C=Calpine - Russell City Energy Center | D=2025 | F=618274.6502 | G=11.661159 | H=1.1661159 | I=No
+r159: B=101211 | C=Calpine - Yuba City Energy Center (Gilroy Energy Center, LLC) | D=2025 | F=13917.31524 | G=0.2624918 | H=0.02624918 | I=No
+r160: B=3018 | C=Calpine Energy Solutions, LLC - EPE | D=2025 | F=43580.91168 | G=0 | H=0 | I=No
+r161: B=3010 | C=Calpine Energy Solutions, LP - EPE | D=2025 | F=37328.81511 | G=0 | H=0 | I=No
+r162: B=100236 | C=Camchino Leasing LLC | D=2025 | F=6363.93758 | G=0.120029 | H=0.0120029 | I=No
+r163: B=100936 | C=Campbell Soup Supply Company, L.L.C. - Dixon | D=2025 | F=36866.88261 | G=0.695353061 | H=0.0695375705 | I=No
+r164: B=104199 | C=Campbell Soup Supply Company, L.L.C. - Stockton | D=2025 | F=24820.66085 | G=0.4681377 | H=0.04681377 | I=No
+r165: B=104008 | C=Canyon Power Project (CPP) | D=2025 | F=7461.72 | G=0.13840248 | H=0.013840248 | I=No
+r166: B=104748 | C=Carlsbad Energy Center Project | D=2025 | F=118788.203 | G=2.2404414 | H=0.22404414 | I=No
+r167: B=101734 | C=Carlton Forge Works | D=2025 | F=31606.87 | G=0.5961 | H=0.0596 | I=No
+r168: B=100129 | C=Carson Hybrid Energy Storage LLC | D=2025 | F=1302 | G=0.0260948 | H=0.00260948 | I=No
+r169: B=104660 | C=Cedars-Sinai Medical Center | D=2025 | F=16410.80342 | G=0.309521 | H=0.0309521 | I=No
+r170: B=101476 | C=Cemex Construction Materials Pacific LLC - Victorville Plant | D=2025 | F=1938920.502 | G=103.3983399 | H=14.35772962 | I=No
+r171: B=104755 | C=Centennial Energy LLC | D=2025 | F=22620.379 | G=1.07730252 | H=0.215460504 | I=No
+r172: B=104726 | C=Central Coast Community Energy (3CE) - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r173: B=101015 | C=Central Contra Costa Sanitary District | D=2025 | F=68305.28726 | G=13.19614997 | H=1.735411213 | I=No
+r174: B=104743 | C=Central Valley Meat | D=2025 | F=26917.94648 | G=0.5076942 | H=0.05076942 | I=No
+r175: B=101237 | C=Central Valley Renewable Fuels - Area 1 & 2 | D=2025 | F=243289.8154 | G=51.02133231 | H=0.9568249015 | I=No
+r176: B=104499 | C=Central Valley Renewable Fuels - Areas 1&2 - Fuel Supplier | D=2025 | F=0 | G=0 | H=0 | I=No
+r177: B=3029 | C=Cerritos Electric Utility - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r178: B=100917 | C=CertainTeed Corporation | D=2025 | F=59951.26888 | G=1.0228738 | H=0.10228738 | I=No
+r179: B=101520 | C=Chalk Cliff Limited | D=2025 | F=1782.527628 | G=0.03361991 | H=0.003361991 | I=No
+r180: B=104802 | C=Chase Inc. | D=2025 | F=0 | G=0 | H=0 | I=No
+r181: B=104707 | C=Chemtrade West US, LLC | D=2025 | F=11118.91389 | G=0.2097116916 | H=0.02097116916 | I=No
+r182: B=104011 | C=Chevron AAPG 740 Coastal Basin | D=2025 | F=231906.8 | G=35.63 | H=0.412 | I=No
+r183: B=104012 | C=Chevron AAPG 745 San Joaquin Basin | D=2025 | F=1245982.45 | G=435.69 | H=2.254 | I=No
+r184: B=100138 | C=Chevron Products Company - El Segundo Refinery, 90245 | D=2025 | F=3064948.342 | G=2541.446215 | H=20.03969455 | I=No
+r185: B=104223 | C=Chevron Products Company - Headquarters Fuel Supplier | D=2025 | F=33594510.93 | G=1729.877645 | H=1616.637821 | I=No
+r186: B=101384 | C=Chevron Products Company - Richmond Refinery, 94802 | D=2025 | F=4400841.15 | G=225.8519076 | H=29.76604975 | I=No
+r187: B=104195 | C=Chevron SJVBU Natural Gas Sales | D=2025 | F=518.64 | G=0.00948719 | H=0.000948719 | I=No
+r188: B=104393 | C=Children's Hospital Los Angeles | D=2025 | F=12681.42434 | G=0.2391819 | H=0.02391819 | I=No
+r189: B=101252 | C=Chula Vista Energy Center | D=2025 | F=348 | G=0.006456 | H=0.0006456 | I=No
+r190: B=104963 | C=Citadel Energy Marketing - EPE | D=2025 | F=9016.759404 | G=0 | H=0 | I=No
+r191: B=2428 | C=Citigroup Energy Inc. - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r192: B=101667 | C=City of Colton - Generation | D=2025 | F=2231.67 | G=0.041395 | H=0.0041395 | I=No
+r193: B=104642 | C=City of Hope National Medical Center | D=2025 | F=14662.77644 | G=0.2765518 | H=0.02765518 | I=No
+r194: B=5011 | C=City of Palo Alto - Gas Utility | D=2025 | F=135062.8299 | G=2.547394 | H=0.2547394 | I=No
+r195: B=101564 | C=City of San Diego, Public Utilities Dept, Point Loma Treatment Plant | D=2025 | F=18305.12441 | G=1.120185887 | H=0.220332029 | I=No
+r196: B=104330 | C=City of San Diego, Public Utilities Dept, Pump Station 2 | D=2025 | F=8163.70148 | G=0.153974 | H=0.0153974 | I=No
+r197: B=5036 | C=City of Susanville Gas Utility | D=2025 | F=38834.2339 | G=0.732445 | H=0.0732445 | I=No
+r198: B=100328 | C=Civic Center Cogen, LA County | D=2025 | F=23479.97593 | G=0.4428513 | H=0.04428513 | I=No
+r199: B=104536 | C=Clean Energy | D=2025 | F=169308.8473 | G=3.193301615 | H=0.3193301615 | I=No
+r200: B=104907 | C=Clean Energy Alliance (CEA) - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r201: B=104749 | C=Clean Power Alliance (CPA) - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r202: B=104705 | C=CleanPowerSF - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r203: B=104890 | C=Clear Power - EPE | D=2025 | F=65.484 | G=0 | H=0 | I=No
+r204: B=101433 | C=Clearlight Energy Sanger, LLC | D=2025 | F=1731.718138 | G=0.032661602 | H=0.0032661602 | I=No
+r205: B=101250 | C=Collins Pine Co. | D=2025 | F=3731.9 | G=18.440668 | H=2.420337675 | I=No
+r206: B=3031 | C=Colton, City of - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r207: B=104646 | C=Commercial Energy of California - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r208: B=101503 | C=ConAgra - Oakdale | D=2025 | F=64927.54972 | G=1.224586 | H=0.1224586 | I=No
+r209: B=104940 | C=Concord Energy LLC | D=2025 | F=23916.16515 | G=1.139014734 | H=0.2278029469 | I=No
+r210: B=104902 | C=ConocoPhillips Company - EPE | D=2025 | F=7168.050369 | G=0 | H=0 | I=No
+r211: B=2078 | C=Constellation Energy Generation, LLC - EPE | D=2025 | F=12718.92233 | G=0 | H=0 | I=No
+r212: B=3012 | C=Constellation NewEnergy, Inc. - EPE | D=2025 | F=111441.9809 | G=0 | H=0 | I=No
+r213: B=104962 | C=Copia Power - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r214: B=3032 | C=Corona, City Utilities Department - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r215: B=101733 | C=Corteva agriscience - Pittsburg Operations | D=2025 | F=13299.51029 | G=0.2508395 | H=0.02508395 | I=No
+r216: B=100690 | C=Coso Energy Developers (BLM E&W) - Geothermal | D=2025 | F=96816.95 | G=40.488 | H=0 | I=No
+r217: B=101670 | C=Coso Finance Partners (Navy I) - Geothermal | D=2025 | F=65358.46 | G=34.148 | H=0 | I=No
+r218: B=101669 | C=Coso Power Developers (Navy II) - Geothermal | D=2025 | F=95950.12 | G=66.459 | H=0 | I=No
+r219: B=101264 | C=Covanta - Stanislaus, Inc | D=2025 | F=0 | G=0 | H=0 | I=No
+r220: B=104901 | C=Crimson Renewable Energy - Bakersfield Plant | D=2025 | F=5438.250796 | G=0.1025698 | H=0.01025698 | I=No
+r221: B=104488 | C=Crimson Resource Management Corp | D=2025 | F=242479.5766 | G=59.40123988 | H=0.4381029367 | I=No
+r222: B=101263 | C=Crockett Cogeneration Project, LP | D=2025 | F=618078.2323 | G=11.6574544 | H=1.16574544 | I=No
+r223: B=104541 | C=Crystal Creamery, Inc. | D=2025 | F=17154.30288 | G=0.323544 | H=0.0323544 | I=No
+r224: B=104349 | C=Custom Alloy Sales, Inc. | D=2025 | F=9698.084374 | G=0.1829137 | H=0.01829137 | I=No
+r225: B=104934 | C=DBW Power Inc. | D=2025 | F=14641.37915 | G=0.27614823 | H=0.027614823 | I=No
+r226: B=104983 | C=DRL Garnett, Inc. | D=2025 | F=19411.3934 | G=0.924473592 | H=0.1848947184 | I=No
+r227: B=104982 | C=DRW Energy Trading LLC - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r228: B=104663 | C=DSH-Napa State Hospital | D=2025 | F=13817.59522 | G=0.260611 | H=0.0260611 | I=No
+r229: B=104742 | C=DTE Energy Trading, Inc. - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r230: B=104455 | C=DTE Stockton, LLC | D=2025 | F=506005.4882 | G=137.0013216 | H=17.98061143 | I=No
+r231: B=104337 | C=Darling Ingredients Inc - Los Angeles | D=2025 | F=23379.34397 | G=0.4409533 | H=0.04409533 | I=No
+r232: B=104339 | C=Darling Ingredients Inc - Turlock | D=2025 | F=21783.90324 | G=0.410862 | H=0.0410862 | I=No
+r233: B=101260 | C=Dart Container Corporation of California | D=2025 | F=7353.932322 | G=0.1387011 | H=0.01387011 | I=No
+r234: B=101709 | C=DeMenno/Kerdoon | D=2025 | F=25909.70756 | G=0.488678 | H=0.0488678 | I=No
+r235: B=101214 | C=Del Monte - Hanford | D=2025 | F=0 | G=0 | H=0 | I=No
+r236: B=104489 | C=Delano Energy Center, LLC | D=2025 | F=1539.9 | G=0.028568 | H=0.0028568 | I=No
+r237: B=104655 | C=Delano Growers Grape Products | D=2025 | F=14621.00852 | G=0.2757640235 | H=0.02757640235 | I=No
+r238: B=104856 | C=Desert Community Energy (DCCE) - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r239: B=104433 | C=Diamond Pet Food Processors of California, LLC - Lathrop | D=2025 | F=11830.55408 | G=0.2231338 | H=0.02231338 | I=No
+r240: B=104690 | C=Diamond Pet Food Processors of California, LLC - Ripon | D=2025 | F=18633.67222 | G=0.3514461 | H=0.03514461 | I=No
+r241: B=101243 | C=Dicalite Minerals Corp. | D=2025 | F=27139.73674 | G=1.105470171 | H=0.2210940342 | I=No
+r242: B=2264 | C=Direct Energy Business, LLC (fka Strategic Energy) - EPE | D=2025 | F=2419.41552 | G=0 | H=0 | I=No
+r243: B=101218 | C=Disneyland Resort | D=2025 | F=20346.88269 | G=0.3901191561 | H=0.03922231401 | I=No
+r244: B=100157 | C=Double C Limited | D=2025 | F=3144.046235 | G=0.05929925 | H=0.005929925 | I=No
+r245: B=104897 | C=Dynasty Power, Inc. - EPE | D=2025 | F=163819.2816 | G=0 | H=0 | I=No
+r246: B=100958 | C=E & J Gallo Winery - Fresno | D=2025 | F=40381.3127 | G=0.8369743275 | H=0.09422918186 | I=No
+r247: B=104640 | C=E & J Gallo Winery - Livingston | D=2025 | F=17012.86944 | G=0.472197518 | H=0.0686708059 | I=No
+r248: B=104215 | C=E&B Natural Resources - San Joaquin Valley | D=2025 | F=315134.3104 | G=77.33331424 | H=0.597562848 | I=No
+r249: B=101355 | C=E.F. Oxnard LLC | D=2025 | F=2603.86 | G=0.04912171608 | H=0.004912171608 | I=No
+r250: B=104067 | C=EDF Trading North America, LLC - EPE | D=2025 | F=2.1828 | G=0 | H=0 | I=No
+r251: B=104896 | C=EDPO LLC dba Dassel's Petroleum | D=2025 | F=23853.2 | G=1.136016 | H=0.2272032 | I=No
+r252: B=104976 | C=Eagle Valley Energy, LLC | D=2025 | F=21019.31814 | G=1.001051503 | H=0.2002103006 | I=No
+r253: B=101511 | C=East Bay Municipal Utility District | D=2025 | F=35271.30569 | G=2.126686116 | H=0.417202434 | I=No
+r254: B=3033 | C=Eastside Power Authority - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r255: B=100259 | C=Eco Services - Dominguez | D=2025 | F=33680.30285 | G=0.6352377 | H=0.06352377 | I=No
+r256: B=100258 | C=Eco Services - Martinez | D=2025 | F=12123.44981 | G=0.228706558 | H=0.0228797224 | I=No
+r257: B=104197 | C=Ecobat Resources California, Inc. | D=2025 | F=44465.5423 | G=0.2580404 | H=0.02580404 | I=No
+r258: B=104546 | C=Ed Staub & Sons Petroleum, Inc. | D=2025 | F=36978.4138 | G=1.311199648 | H=0.2958161296 | I=No
+r259: B=104204 | C=Edwards Air Force Base | D=2025 | F=17747.0166 | G=0.427557283 | H=0.0591396166 | I=No
+r260: B=104374 | C=Eisenhower Medical Center | D=2025 | F=17846.05482 | G=0.336591 | H=0.0336591 | I=No
+r261: B=104079 | C=El Cajon Energy, LLC | D=2025 | F=12234.4 | G=0.226923 | H=0.0226923 | I=No
+r262: B=104921 | C=El Centro Nacional de Control de Energia (CENACE) - EPE | D=2025 | F=1236.77448 | G=0 | H=0 | I=No
+r263: B=100164 | C=El Segundo Energy Center, LLC | D=2025 | F=22625.59044 | G=0.4267369 | H=0.04267369 | I=No
+r264: B=104735 | C=Elbow River Marketing Ltd. | D=2025 | F=7874.1384 | G=0.036658 | H=0.018329 | I=No
+r265: B=104964 | C=Element Americas Inc. | D=2025 | F=23604.88575 | G=1.124189958 | H=0.2248379915 | I=No
+r266: B=100167 | C=Encina Water Pollution Control Facility | D=2025 | F=15435.95078 | G=0.7648731542 | H=0.1427021172 | I=No
+r267: B=101738 | C=Energy 2001, Placer WRSL | D=2025 | F=15450.09069 | G=0.949496643 | H=0.1869321516 | I=No
+r268: B=101607 | C=Energy Center San Francisco LLC | D=2025 | F=56061.82945 | G=1.057390297 | H=0.1057425694 | I=No
+r269: B=104898 | C=Energy Keepers, Inc. - EPE | D=2025 | F=139.0872 | G=0 | H=0 | I=No
+r270: B=104969 | C=Energy ONE LLC. | D=2025 | F=21680.85987 | G=1.032557632 | H=0.2065115264 | I=No
+r271: B=104924 | C=Energy for Palmdale's Independent Choice (EPIC) - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r272: B=104973 | C=Engelhart CTP (US) LLC - EPE | D=2025 | F=87.312 | G=0 | H=0 | I=No
+r273: B=104954 | C=EnviroPro Energy Company LLC | D=2025 | F=19715.60689 | G=0.9389618532 | H=0.1877923706 | I=No
+r274: B=104823 | C=Equinix Caspian - Bloom Energy Servers | D=2025 | F=14707.12644 | G=0.2773882768 | H=0.02773882768 | I=No
+r275: B=104824 | C=Equinix Duane - Bloom Energy Servers | D=2025 | F=12367.60748 | G=0.2332630607 | H=0.02332630607 | I=No
+r276: B=104787 | C=Equinix Great Oaks - Bloom Energy Servers | D=2025 | F=54330.33628 | G=1.024714 | H=0.1024714 | I=No
+r277: B=104788 | C=Equinix Lundy - Bloom Energy Servers | D=2025 | F=11846.76607 | G=0.2234395714 | H=0.02234395714 | I=No
+r278: B=104200 | C=Escalon Premier Brands, a Division of Kraft Heinz Company | D=2025 | F=14597.04224 | G=0.275312 | H=0.0275312 | I=No
+r279: B=104078 | C=Escondido Energy Center, LLC | D=2025 | F=1669 | G=0.03096 | H=0.003096 | I=No
+r280: B=104519 | C=Ferrellgas, LP | D=2025 | F=13118.2864 | G=0.624762432 | H=0.1249524864 | I=No
+r281: B=104939 | C=Flashpoint Energy Partners LLC | D=2025 | F=21441.89948 | G=1.02117707 | H=0.204235414 | I=No
+r282: B=104041 | C=Flint Hills Resources LP | D=2025 | F=0 | G=0 | H=0 | I=No
+r283: B=104102 | C=Flyers Energy | D=2025 | F=975579.5125 | G=37.285009 | H=34.671933 | I=No
+r284: B=104548 | C=Foster Farms Porterville Plant | D=2025 | F=9108.417142 | G=0.1717921 | H=0.01717921 | I=No
+r285: B=101575 | C=Foster Poultry Farms - Livingston Complex, 95334 | D=2025 | F=49936.95707 | G=0.9418513217 | H=0.09418513217 | I=No
+r286: B=104868 | C=Freedom Fuels & Commodities | D=2025 | F=6214.71 | G=0.2964648204 | H=0.05929296408 | I=No
+r287: B=104966 | C=Freepoint Commodities LLC | D=2025 | F=37338.59725 | G=2.213642167 | H=2.10892531 | I=No
+r288: B=101544 | C=Fresno Cogeneration Partners, LP | D=2025 | F=1117.59652 | G=0.020565 | H=0.0020565 | I=No
+r289: B=101235 | C=Frito Lay - Kern Plant | D=2025 | F=32056.92024 | G=0.6046193934 | H=0.06046193934 | I=No
+r290: B=104207 | C=Frito Lay - Modesto | D=2025 | F=26433.83677 | G=0.4985635 | H=0.04985635 | I=No
+r291: B=101683 | C=G2 Energy Ostrom Road, LLC | D=2025 | F=15510.55248 | G=0.9532123668 | H=0.1876636847 | I=No
+r292: B=104364 | C=GH Camarillo, LLC | D=2025 | F=35465.20142 | G=0.686316908 | H=0.0718866416 | I=No
+r293: B=103018 | C=Gallo Glass Company | D=2025 | F=147322.7693 | G=2.00134689 | H=0.200140968 | I=No
+r294: B=104763 | C=Garberville Gas Corporation | D=2025 | F=29064.1506 | G=1.384189128 | H=0.2768378256 | I=No
+r295: B=104474 | C=GenPower Lincoln Landfill Power Plant | D=2025 | F=17166.09693 | G=1.054955064 | H=0.2076942782 | I=No
+r296: B=104858 | C=Genentech - Bloom Energy Servers | D=2025 | F=12126.39307 | G=0.2287135622 | H=0.02287135622 | I=No
+r297: B=101451 | C=Genentech Inc South San Francisco | D=2025 | F=20201.87816 | G=0.38102373 | H=0.038102373 | I=No
+r298: B=101700 | C=Georgia-Pacific Gypsum LLC - Antioch | D=2025 | F=36002.75382 | G=0.679041 | H=0.0679041 | I=No
+r299: B=104507 | C=Gexa Energy California, LLC - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r300: B=3034 | C=Glendale Water & Power - EPE | D=2025 | F=182348.2497 | G=0 | H=0 | I=No
+r301: B=101697 | C=Gold Bond Building Products, LLC - Long Beach | D=2025 | F=0 | G=0 | H=0 | I=No
+r302: B=104415 | C=Gold Bond Building Products, LLC - Richmond | D=2025 | F=22818.34465 | G=0.4303724 | H=0.04303724 | I=No
+r303: B=104730 | C=Goodrich Corporation | D=2025 | F=10667.89003 | G=0.2012397371 | H=0.02012870089 | I=No
+r304: B=101231 | C=Grade 6 Oil, LLC | D=2025 | F=59929.93238 | G=15.40002889 | H=0.1068843484 | I=No
+r305: B=100181 | C=Grayson Power Plant | D=2025 | F=8445.9 | G=0.1565938572 | H=0.01565938572 | I=No
+r306: B=100182 | C=Greenleaf Energy Unit 2, LLC | D=2025 | F=20312.59824 | G=0.383112 | H=0.0383112 | I=No
+r307: B=3035 | C=Gridley Electric Utility - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r308: B=101721 | C=Guardian Industries, LLC | D=2025 | F=102980.2844 | G=1.430051142 | H=0.1431641583 | I=No
+r309: B=104965 | C=Gulfstream Trading Ltd. | D=2025 | F=10533.41734 | G=0.5016572467 | H=0.1003314493 | I=No
+r310: B=104473 | C=Guzman Energy - EPE | D=2025 | F=34735.76952 | G=0 | H=0 | I=No
+r311: B=104716 | C=Guzman Renewables Energy Partners - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r312: B=100029 | C=HL Power Company LP | D=2025 | F=278114.4028 | G=93.94915521 | H=12.33022752 | I=No
+r313: B=104747 | C=HTP Energy | D=2025 | F=0 | G=0 | H=0 | I=No
+r314: B=101542 | C=Hanford Energy Park Peaker | D=2025 | F=1687 | G=0.031297192 | H=0.0031297192 | I=No
+r315: B=104887 | C=Hanford Grain Company, LLC | D=2025 | F=8143.099484 | G=0.1535854297 | H=0.01535854297 | I=No
+r316: B=100186 | C=Harbor Cogeneration Company, LLC | D=2025 | F=5992.092414 | G=0.1130157 | H=0.01130157 | I=No
+r317: B=104672 | C=Harris Ranch Beef Company | D=2025 | F=11164.89604 | G=0.316512587 | H=0.04645768089 | I=No
+r318: B=3036 | C=Healdsburg Electric Department - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r319: B=101364 | C=Henrietta Peaker Plant | D=2025 | F=2009.92 | G=0.03727689 | H=0.003727689 | I=No
+r320: B=104910 | C=Heritage Distributing Company DBA Ninth Avenue Foods | D=2025 | F=11836.9695 | G=0.2232548 | H=0.02232548 | I=No
+r321: B=101478 | C=High Desert Power Project, LLC | D=2025 | F=1297572.365 | G=24.0677513 | H=2.40677513 | I=No
+r322: B=104987 | C=High Desert State Prison | D=2025 | F=9991.581886 | G=0.1884493 | H=0.01884493 | I=No
+r323: B=104009 | C=High Sierra Cogeneration | D=2025 | F=17459.85714 | G=0.329307 | H=0.0329307 | I=No
+r324: B=100189 | C=High Sierra Limited | D=2025 | F=3136.785146 | G=0.0591623 | H=0.00591623 | I=No
+r325: B=101288 | C=Hilmar Cheese Company | D=2025 | F=80926.27922 | G=1.894660846 | H=0.2409472659 | I=No
+r326: B=104368 | C=Hoag Memorial Hospital Presbyterian | D=2025 | F=23791.41748 | G=0.4487253392 | H=0.04487253392 | I=No
+r327: B=104426 | C=Holmes Western Oil Corporation | D=2025 | F=51401.00223 | G=84.32603945 | H=0.09131 | I=No
+r328: B=104580 | C=Hood Dairy | D=2025 | F=18027.52412 | G=0.012 | H=0.001 | I=No
+r329: B=104346 | C=Hudson Ranch Power I - Geothermal | D=2025 | F=20247.66 | G=29 | H=0 | I=No
+r330: B=100040 | C=Humboldt Sawmill Company | D=2025 | F=256417.8336 | G=87.3543541 | H=11.46639958 | I=No
+r331: B=104377 | C=Huntington Memorial Hospital | D=2025 | F=14734.67868 | G=0.282603618 | H=0.0291469236 | I=No
+r332: B=104713 | C=Hyperion Water Reclamation Plant | D=2025 | F=97570.41496 | G=4.683739306 | H=0.8658095764 | I=No
+r333: B=104834 | C=IBE Project - Bloom Energy Servers | D=2025 | F=17488.18573 | G=0.3298413 | H=0.03298413 | I=No
+r334: B=104968 | C=IEP Holdings, LLC | D=2025 | F=22925.96283 | G=1.091856044 | H=0.2183712088 | I=No
+r335: B=104708 | C=Idaho Power - EPE | D=2025 | F=30556.89207 | G=0 | H=0 | I=No
+r336: B=104229 | C=Idemitsu Apollo Corporation | D=2025 | F=2077840.917 | G=42.010419 | H=36.877873 | I=No
+r337: B=104857 | C=Illumina - Bloom Energy Servers | D=2025 | F=10100.1408 | G=0.1904968087 | H=0.01904968087 | I=No
+r338: B=101318 | C=Imerys Filtration Minerals, Inc. | D=2025 | F=23041.77946 | G=0.438741412 | H=0.0446507224 | I=No
+r339: B=3038 | C=Imperial Irrigation District (IID) - EPE | D=2025 | F=310635.1411 | G=0 | H=0 | I=No
+r340: B=100162 | C=Imperial Irrigation District (IID), El Centro Generating Station | D=2025 | F=497397.06 | G=9.22590231 | H=0.922590231 | I=No
+r341: B=101307 | C=Imperial Irrigation District (IID), Niland Gas Turbine Plant | D=2025 | F=18253.86 | G=0.33854344 | H=0.033854344 | I=No
+r342: B=101343 | C=Indigo Generation, LLC | D=2025 | F=3523 | G=0.065357 | H=0.0065357 | I=No
+r343: B=3030 | C=Industry, City of - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r344: B=101008 | C=Ingomar Packing Company | D=2025 | F=88505.88835 | G=1.669292 | H=0.166929 | I=No
+r345: B=101297 | C=Irwindale Brewyard LLC | D=2025 | F=8332.57018 | G=0.157159 | H=0.0157159 | I=No
+r346: B=104465 | C=Ivanpah Solar Electric Generating System | D=2025 | F=59794.84258 | G=1.127779 | H=0.1127779 | I=No
+r347: B=104335 | C=J. Aron & Company LLC - EPE | D=2025 | F=31961.33239 | G=0 | H=0 | I=No
+r348: B=101705 | C=J. G. Boswell Company - Kern Tomato | D=2025 | F=28873.78536 | G=0.5445829 | H=0.05445829 | I=No
+r349: B=104224 | C=J.G. Boswell Company West Processing Townsite | D=2025 | F=10528.7063 | G=0.1985799 | H=0.01985799 | I=No
+r350: B=101504 | C=J.G.Boswell Company - Kings Tomato | D=2025 | F=24803.8217 | G=0.4678201 | H=0.04678201 | I=No
+r351: B=104538 | C=JP Oil | D=2025 | F=14125.01968 | G=21.86035113 | H=0.04107022606 | I=No
+r352: B=104004 | C=JR Simplot Company | D=2025 | F=6527.236583 | G=0.291353222 | H=7.436531684 | I=No
+r353: B=104562 | C=JS West and Companies | D=2025 | F=0 | G=0 | H=0 | I=No
+r354: B=104978 | C=JWatkins Energy, LLC | D=2025 | F=10835.4433 | G=0.660455 | H=0.629905 | I=No
+r355: B=104320 | C=Jaco Oil Company | D=2025 | F=1598614.747 | G=89.974353 | H=85.541932 | I=No
+r356: B=104216 | C=John Wayne Airport Orange County | D=2025 | F=7795.091324 | G=0.1470217149 | H=0.01470217149 | I=No
+r357: B=104122 | C=Johns Manville | D=2025 | F=13452.64798 | G=0.187549 | H=0.0187549 | I=No
+r358: B=104944 | C=Johnston's Grain Connected Ltd. | D=2025 | F=11693.6662 | G=0.556914456 | H=0.1113828912 | I=No
+r359: B=3011 | C=Just Energy Solutions Inc. - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r360: B=104421 | C=K2 Pure Solutions, Inc | D=2025 | F=911.763732 | G=0.0171966 | H=0.00171966 | I=No
+r361: B=100199 | C=KES Kingsburg L.P.--Kingsburg Cogeneration Facility | D=2025 | F=2686.698366 | G=0.0506733 | H=0.00506733 | I=No
+r362: B=104975 | C=KLPG, LLC | D=2025 | F=22631.50481 | G=1.07783239 | H=0.2155664781 | I=No
+r363: B=104376 | C=Kaiser Aluminum Fabricated Products, LLC | D=2025 | F=15878.32356 | G=0.299478 | H=0.0299478 | I=No
+r364: B=104909 | C=Kaiser LA Medical Center - Bloom Energy Servers | D=2025 | F=13107.22433 | G=0.2472128315 | H=0.02472128315 | I=No
+r365: B=104832 | C=Kaiser Permanente - Bloom Energy Servers | D=2025 | F=14570.02551 | G=0.2748024427 | H=0.02748024427 | I=No
+r366: B=104945 | C=Kaiser Permanente Fontana | D=2025 | F=9456.93641 | G=0.178567682 | H=0.0178945664 | I=No
+r367: B=104355 | C=Kaweah Delta Medical Center | D=2025 | F=17498.82684 | G=0.330042 | H=0.0330042 | I=No
+r368: B=104949 | C=Kern Delta Company | D=2025 | F=10125.20819 | G=0.1909696 | H=0.01909696 | I=No
+r369: B=104498 | C=Kern Energy (fuel supplier) | D=2025 | F=2285303.23 | G=79.93143 | H=73.900682 | I=No
+r370: B=101507 | C=Kern Energy (refinery) | D=2025 | F=114591.1294 | G=14.49883791 | H=1.042085064 | I=No
+r371: B=100202 | C=Kern Front Limited | D=2025 | F=3092.605701 | G=0.05832904 | H=0.005832904 | I=No
+r372: B=5044 | C=Kern Front Natural Gas Pipeline (WCAC) | D=2025 | F=23073.34964 | G=0.435182 | H=0.0435182 | I=No
+r373: B=5017 | C=Kern River Gas Transmission Company | D=2025 | F=0 | G=0 | H=0 | I=No
+r374: B=104808 | C=Keyera Energy Inc. | D=2025 | F=2651.232066 | G=0.1262657441 | H=0.02525314882 | I=No
+r375: B=104831 | C=Keysight Technologies Inc - Bloom Energy Servers | D=2025 | F=13370.17241 | G=0.2521722446 | H=0.02521722446 | I=No
+r376: B=101100 | C=Kiefer Landfill, Department of Waste Management and Recycling | D=2025 | F=84985.4428 | G=5.222835582 | H=1.028245841 | I=No
+r377: B=104925 | C=Kinder Morgan Transmix Company LLC | D=2025 | F=0 | G=0 | H=0 | I=No
+r378: B=104047 | C=Kinergy Marketing, LLC | D=2025 | F=0 | G=0 | H=0 | I=No
+r379: B=104774 | C=King City Community Power - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r380: B=104425 | C=Kirby Hills Compressor Station | D=2025 | F=8105.793851 | G=61.85284975 | H=0.0152849752 | I=No
+r381: B=3001 | C=Kirkwood Meadows PUD Powerhouse - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r382: B=104849 | C=Kiros Energy Marketing ULC | D=2025 | F=2903.681678 | G=0.1382887346 | H=0.02765774693 | I=No
+r383: B=104545 | C=Kiva United Energy (formerly United Pacific Energy) | D=2025 | F=87254.44407 | G=4.21566717 | H=0.8431334339 | I=No
+r384: B=101447 | C=Knauf Insulation | D=2025 | F=20617.87314 | G=0.3690772 | H=0.03690772 | I=No
+r385: B=101487 | C=LACSD - A.K. Warren Water Resource Facility | D=2025 | F=122700.6824 | G=7.002633596 | H=1.355564436 | I=No
+r386: B=101327 | C=LACSD - Calabasas Landfill | D=2025 | F=25675.20429 | G=1.57787775 | H=0.3106448116 | I=No
+r387: B=100071 | C=LACSD - Puente Hills Landfill | D=2025 | F=95830.77215 | G=5.887709248 | H=1.159074006 | I=No
+r388: B=104551 | C=LF Energy, LLC | D=2025 | F=144219.6854 | G=22.031909 | H=16.077339 | I=No
+r389: B=100339 | C=La Paloma Generating Plant - GHG | D=2025 | F=690278.2067 | G=13.0192042 | H=1.30192042 | I=No
+r390: B=104211 | C=La Rosita Power - EPE | D=2025 | F=412802.4136 | G=0 | H=0 | I=No
+r391: B=104354 | C=Lactalis Heritage Dairy, Inc. | D=2025 | F=20079.2042 | G=0.37871 | H=0.037871 | I=No
+r392: B=104641 | C=Lancaster, City of - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r393: B=101465 | C=Land O' Lakes, Inc. | D=2025 | F=60172.91031 | G=1.134909662 | H=0.1134909663 | I=No
+r394: B=100353 | C=Larkspur Energy, LLC | D=2025 | F=13423 | G=0.248974 | H=0.0248974 | I=No
+r395: B=3039 | C=Lassen Municipal Utility District - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r396: B=104656 | C=Lathrop Irrigation District - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r397: B=101708 | C=Lawrence Livermore National Laboratory (LLNL) | D=2025 | F=19802.1607 | G=0.373484736 | H=0.0373484736 | I=No
+r398: B=104106 | C=Leprino Foods - Lemoore East | D=2025 | F=23318.55654 | G=0.4398068 | H=0.04398068 | I=No
+r399: B=101716 | C=Leprino Foods - Lemoore West | D=2025 | F=51034.50704 | G=0.962552 | H=0.0962552 | I=No
+r400: B=104105 | C=Leprino Foods - Tracy | D=2025 | F=16413.83086 | G=0.3095781 | H=0.03095781 | I=No
+r401: B=104052 | C=Lhoist North America - Natividad Plant | D=2025 | F=860.1041264 | G=0.01622225814 | H=0.001622225814 | I=No
+r402: B=101499 | C=Liberty Packing - Los Banos (Morning Star) | D=2025 | F=123868.7221 | G=2.33626409 | H=0.233626409 | I=No
+r403: B=104099 | C=Liberty Utilities (CalPeco Electric) LLC - EPE | D=2025 | F=12159.19963 | G=0 | H=0 | I=No
+r404: B=101053 | C=Linde Inc. | D=2025 | F=66843.26688 | G=1.732281026 | H=0.3430473866 | I=No
+r405: B=101044 | C=Live Oak Limited | D=2025 | F=11132.4127 | G=0.20996629 | H=0.020996629 | I=No
+r406: B=101574 | C=Lockheed Martin Aeronautics Company - Palmdale | D=2025 | F=18672.51494 | G=0.352178705 | H=0.0352178705 | I=No
+r407: B=101623 | C=Lockheed Martin Corporation - Sunnyvale | D=2025 | F=19424.02932 | G=0.3664791266 | H=0.03667151066 | I=No
+r408: B=104424 | C=Lodi Compressor Station | D=2025 | F=8861.709933 | G=36.64401565 | H=0.01440156532 | I=No
+r409: B=3040 | C=Lodi Electric Utility - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r410: B=104172 | C=Lodi Energy Center | D=2025 | F=225873.3842 | G=4.1900949 | H=0.41900949 | I=No
+r411: B=100207 | C=Loma Linda University | D=2025 | F=60268.29187 | G=1.136920365 | H=0.1137316108 | I=No
+r412: B=3041 | C=Lompoc, City of - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r413: B=5003 | C=Long Beach Gas & Oil Dept (LBGO) | D=2025 | F=418743.2611 | G=7.896353 | H=0.7896353 | I=No
+r414: B=100208 | C=Long Beach Generating Station | D=2025 | F=5275.62 | G=0.097855 | H=0.0097855 | I=No
+r415: B=104559 | C=Lonza Manufacturing LLC - Vacaville | D=2025 | F=11554.81826 | G=0.2179332 | H=0.02179332 | I=No
+r416: B=3042 | C=Los Angeles Department of Water & Power (LADWP) - EPE | D=2025 | F=3953231.364 | G=0 | H=0 | I=No
+r417: B=100185 | C=Los Angeles Department of Water & Power-Harbor Generating Station (LADWP) | D=2025 | F=52459.1 | G=0.989443614 | H=0.0989884128 | I=No
+r418: B=100187 | C=Los Angeles Department of Water & Power-Haynes Generating Station (LADWP) | D=2025 | F=678385.433 | G=12.79200116 | H=1.279200116 | I=No
+r419: B=101004 | C=Los Angeles Department of Water & Power-Scattergood Generating Station (LADWP) | D=2025 | F=688509.67 | G=12.94503591 | H=1.294503591 | I=No
+r420: B=101325 | C=Los Angeles Department of Water & Power-Valley Generating Station (LADWP) | D=2025 | F=403963.7548 | G=7.617544269 | H=0.7617882969 | I=No
+r421: B=104569 | C=Los Angeles General Medical Center | D=2025 | F=16120.21671 | G=0.3040403 | H=0.03040403 | I=No
+r422: B=101323 | C=Los Angeles International Airport (LAX) | D=2025 | F=27838.83496 | G=0.5250629 | H=0.05250629 | I=No
+r423: B=101246 | C=Los Angeles Refinery (LAR) | D=2025 | F=5515728.509 | G=263.5255448 | H=34.50451284 | I=No
+r424: B=100972 | C=Los Gatos Tomato Products | D=2025 | F=63035.25001 | G=1.1888957 | H=0.11888957 | I=No
+r425: B=101162 | C=Lunday-Thagard Company, DBA World Oil Refining | D=2025 | F=35118.462 | G=6.945030371 | H=0.2661771899 | I=No
+r426: B=104573 | C=MAG Energy Solutions, Inc. - EPE | D=2025 | F=11270.84982 | G=0 | H=0 | I=No
+r427: B=101192 | C=MAGTFTC MCAGCC Twentynine Palms | D=2025 | F=53620.26617 | G=1.011321505 | H=0.1011321505 | I=No
+r428: B=104805 | C=MATRIX OIL CORP | D=2025 | F=9230.542077 | G=49.6927059 | H=0.0342415 | I=No
+r429: B=104951 | C=MFT Energy - EPE | D=2025 | F=119.18088 | G=0 | H=0 | I=No
+r430: B=100088 | C=MM Lopez Energy LLC | D=2025 | F=12804.73649 | G=0.7869244628 | H=0.1549257536 | I=No
+r431: B=101484 | C=MM West Covina LLC | D=2025 | F=36656.61576 | G=2.248010477 | H=0.4423733636 | I=No
+r432: B=101209 | C=MM Yolo Power LLC | D=2025 | F=11436.56998 | G=0.7028427872 | H=0.1383721737 | I=No
+r433: B=104322 | C=MP Mine Operations LLC | D=2025 | F=90899.12848 | G=1.720200532 | H=0.1729752064 | I=No
+r434: B=2112 | C=Macquarie Energy LLC - EPE | D=2025 | F=3895.42488 | G=0 | H=0 | I=No
+r435: B=101687 | C=Malaga Power, LLC | D=2025 | F=4023.97 | G=0.0746397 | H=0.00746397 | I=No
+r436: B=100314 | C=Malburg Generating Station | D=2025 | F=148544.7 | G=2.755342 | H=0.2755342 | I=No
+r437: B=104676 | C=Mansfield Oil Company of Gainesville, Inc | D=2025 | F=23078.2776 | G=0.107514 | H=0.053757 | I=No
+r438: B=5012 | C=Marathon Petroleum Company LP - Fuel Supplier | D=2025 | F=33415900.76 | G=1716.965603 | H=1621.246945 | I=No
+r439: B=104463 | C=Marin Clean Energy - EPE | D=2025 | F=47553.39052 | G=0 | H=0 | I=No
+r440: B=104169 | C=Mariposa Energy LLC | D=2025 | F=16184.8 | G=0.3002018 | H=0.03002018 | I=No
+r441: B=104217 | C=Marsh Landing Generating Station | D=2025 | F=14900.77201 | G=0.2810405887 | H=0.02810405887 | I=No
+r442: B=100914 | C=Martinez Refining Company LLC | D=2025 | F=2214259.495 | G=3891.745325 | H=13.94771147 | I=No
+r443: B=101331 | C=Martinez Renewable Fuel Facility | D=2025 | F=1056101.241 | G=34.06530169 | H=3.412465446 | I=No
+r444: B=104932 | C=Maruchan, Inc. - Irvine | D=2025 | F=10038.13752 | G=0.1893273768 | H=0.01893273768 | I=No
+r445: B=104384 | C=Maruchan, Inc. - Laguna Canyon | D=2025 | F=23531.89139 | G=0.4438304676 | H=0.04438304676 | I=No
+r446: B=104633 | C=Matchmaster Dyeing & Finishing | D=2025 | F=22152.12714 | G=0.417807 | H=0.0417807 | I=No
+r447: B=104613 | C=Matsui Nursery, Inc. | D=2025 | F=9090.11994 | G=0.171447 | H=0.0171447 | I=No
+r448: B=104970 | C=Max Renewables LLC | D=2025 | F=21537.63844 | G=1.025736667 | H=0.2051473334 | I=No
+r449: B=100296 | C=McKittrick Limited | D=2025 | F=2691.45426 | G=0.050763 | H=0.0050763 | I=No
+r450: B=3044 | C=Merced Irrigation District - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r451: B=104878 | C=Mercuria Energy America - EPE | D=2025 | F=205502.3254 | G=0 | H=0 | I=No
+r452: B=2046 | C=Metropolitan Water District of Southern California (MWD) - EPE | D=2025 | F=1938.3264 | G=0 | H=0 | I=No
+r453: B=101703 | C=Midstream Energy Partners, USA, LLC | D=2025 | F=905461.8808 | G=45.4369431 | H=8.045150229 | I=No
+r454: B=101744 | C=Midway Peaking, LLC | D=2025 | F=4067.9 | G=0.075446 | H=0.0075446 | I=No
+r455: B=100215 | C=Midway-Sunset Cogeneration | D=2025 | F=29656.12579 | G=0.559338472 | H=0.0559338472 | I=No
+r456: B=104737 | C=Milk Specialties Global | D=2025 | F=20576.81281 | G=0.3880953 | H=0.03880953 | I=No
+r457: B=104709 | C=Millennium Pacific Farms Inc. | D=2025 | F=11739.58236 | G=0.221418 | H=0.0221418 | I=No
+r458: B=104397 | C=Mira Loma Metal Container Corp | D=2025 | F=9162.22714 | G=0.172807 | H=0.0172807 | I=No
+r459: B=100036 | C=Miramar - MM and Miramar Energy | D=2025 | F=40646.96724 | G=2.497989152 | H=0.4917916144 | I=No
+r460: B=104629 | C=Mission Bell Winery | D=2025 | F=4034.007882 | G=0.080181536 | H=0.0086974172 | I=No
+r461: B=104658 | C=Mission Foods Corporation | D=2025 | F=7506.454956 | G=0.1415778 | H=0.01415778 | I=No
+r462: B=101010 | C=Mitsubishi Cement 2000 | D=2025 | F=958962.9898 | G=58.37983917 | H=8.038089817 | I=No
+r463: B=3045 | C=Modesto Irrigation District (MID) - EPE | D=2025 | F=596697.9416 | G=0 | H=0 | I=No
+r464: B=101028 | C=Modesto Irrigation District (MID) - Woodland Generation Station, 95351 | D=2025 | F=148604.2602 | G=2.76124177 | H=0.276124177 | I=No
+r465: B=101359 | C=Modesto Irrigation District - Ripon Generation Station, 95366 | D=2025 | F=3102.9 | G=0.057554 | H=0.0057554 | I=No
+r466: B=5019 | C=Mojave Pipeline Operating Company (MPOC) | D=2025 | F=0 | G=0 | H=0 | I=No
+r467: B=101329 | C=Monterey Regional Waste Management District | D=2025 | F=7757.235146 | G=0.4767265694 | H=0.09385554335 | I=No
+r468: B=3046 | C=Moreno Valley Utility - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r469: B=2369 | C=Morgan Stanley Capital Group Inc. - EPE | D=2025 | F=483845.2472 | G=0 | H=0 | I=No
+r470: B=101498 | C=Morning Star Packing Company - Los Banos | D=2025 | F=72341.559 | G=1.3644202 | H=0.13644202 | I=No
+r471: B=101536 | C=Morning Star Packing Company - Williams | D=2025 | F=133251.3295 | G=2.51322764 | H=0.251322764 | I=No
+r472: B=100221 | C=Moss Landing Power Plant | D=2025 | F=788126.8481 | G=15.4311949 | H=1.54311949 | I=No
+r473: B=101228 | C=Mt. Poso Cogeneration Company | D=2025 | F=0 | G=0 | H=0 | I=No
+r474: B=104438 | C=Musket Corporation | D=2025 | F=741593.5043 | G=4.128384 | H=2.396294 | I=No
+r475: B=104405 | C=NASA Ames Research Center | D=2025 | F=7599.295097 | G=0.14332884 | H=0.014332884 | I=No
+r476: B=104732 | C=NCPA - CT1 Alameda | D=2025 | F=2587.805462 | G=0.0488081 | H=0.00488081 | I=No
+r477: B=104866 | C=NGL Supply Co. Ltd. | D=2025 | F=17548.6532 | G=0.835760016 | H=0.1671520032 | I=No
+r478: B=104928 | C=NGL Supply Wholesale, LLC | D=2025 | F=3259.6128 | G=0.155240064 | H=0.0310480128 | I=No
+r479: B=104097 | C=Naftex Operating Company | D=2025 | F=20706.78726 | G=1.342115979 | H=0.03921617176 | I=No
+r480: B=101314 | C=National Cement Company - Lebec | D=2025 | F=609524.6319 | G=56.70984065 | H=7.595560565 | I=No
+r481: B=104408 | C=Naval Air Station Lemoore | D=2025 | F=8254.408636 | G=0.2852016399 | H=0.05223679797 | I=No
+r482: B=104214 | C=Naval Air Weapons Station China Lake | D=2025 | F=9019.434916 | G=0.1923456652 | H=0.02300874304 | I=No
+r483: B=104035 | C=Naval Medical Center - San Diego | D=2025 | F=22695.92908 | G=0.4281047399 | H=0.04281817397 | I=No
+r484: B=104971 | C=Neal Energy Group LLC | D=2025 | F=13735.85305 | G=0.654174234 | H=0.1308348468 | I=No
+r485: B=3047 | C=Needles, City of - EPE | D=2025 | F=25958.73072 | G=0 | H=0 | I=No
+r486: B=104717 | C=Neste US, Inc. | D=2025 | F=2224663.634 | G=10.35690705 | H=5.178453524 | I=No
+r487: B=2388 | C=Nevada Power Company (dba NV Energy) - EPE | D=2025 | F=121666.0198 | G=0 | H=0 | I=No
+r488: B=101693 | C=New Carrot Farms LLC; DBA Bolthouse Fresh Foods | D=2025 | F=31614.01 | G=0.596 | H=0.06 | I=No
+r489: B=100195 | C=New-Indy Ontario, LLC Linerboard Mill | D=2025 | F=213720.2797 | G=4.030937 | H=0.4030937 | I=No
+r490: B=101356 | C=New-Indy Oxnard LLC | D=2025 | F=90406.86909 | G=1.705146531 | H=0.1705146531 | I=No
+r491: B=104136 | C=Newark Pacific Paperboard | D=2025 | F=6909.465662 | G=0.1303181 | H=0.01303181 | I=No
+r492: B=104611 | C=Newport Fab, LLC (DBA TowerJazz Semiconductor) | D=2025 | F=12100.43118 | G=0.2282239 | H=0.02282239 | I=No
+r493: B=104225 | C=Nextera Energy Marketing, LLC - EPE | D=2025 | F=1298.766 | G=0 | H=0 | I=No
+r494: B=104895 | C=Nissin Foods USA | D=2025 | F=10416.8447 | G=0.1964701 | H=0.01964701 | I=No
+r495: B=104420 | C=Nong Shim America, Inc. | D=2025 | F=15535.73483 | G=0.2930165 | H=0.02930165 | I=No
+r496: B=104323 | C=North Baja Pipeline | D=2025 | F=0 | G=0 | H=0 | I=No
+r497: B=104959 | C=NorthWestern Energy - EPE | D=2025 | F=24168.2565 | G=0 | H=0 | I=No
+r498: B=2215 | C=Northern California Power Agency (NCPA) - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r499: B=101529 | C=Northern California Power Agency - Geothermal Plant No. 1 | D=2025 | F=3866.9 | G=556.444 | H=0 | I=No
+r500: B=101530 | C=Northern California Power Agency - Geothermal Plant No. 2 | D=2025 | F=6221.01 | G=958.7 | H=0 | I=No
+r501: B=101358 | C=Northrop Grumman - Palmdale | D=2025 | F=13395.09363 | G=0.252642279 | H=0.0252642279 | I=No
+r502: B=104227 | C=Northrop Grumman Marine Systems - Sunnyvale | D=2025 | F=50389.45512 | G=0.9503858 | H=0.09503858 | I=No
+r503: B=104369 | C=Northrop Grumman Systems Corp. - El Segundo | D=2025 | F=8267.233838 | G=0.1559267038 | H=0.01559267038 | I=No
+r504: B=104324 | C=Northrop Grumman Systems Corp. - Redondo Beach | D=2025 | F=11758.14997 | G=0.2217682002 | H=0.02217682002 | I=No
+r505: B=104912 | C=OWB Packers | D=2025 | F=13534.87467 | G=0.2552786622 | H=0.02552786622 | I=No
+r506: B=101351 | C=Oakland Power Plant | D=2025 | F=2389.378307 | G=0.1020079204 | H=0.02039638354 | I=No
+r507: B=3051 | C=Oakland, Port of - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r508: B=104069 | C=Olam West Coast, Inc. - Firebaugh | D=2025 | F=30.624352 | G=0.0005776 | H=5.776e-05 | I=No
+r509: B=101284 | C=Olam West Coast, Inc. - Gilroy | D=2025 | F=44543.88347 | G=0.8401336 | H=0.08401336 | I=No
+r510: B=104378 | C=Olive View Medical Center, Los Angeles County Department of Health Services | D=2025 | F=8343.076093 | G=0.15735715 | H=0.015735715 | I=No
+r511: B=101745 | C=Orange County Central Utility Facility | D=2025 | F=30458.49484 | G=0.5744718 | H=0.05744718 | I=No
+r512: B=104933 | C=Orange County Power Authority (OCPA) - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r513: B=100255 | C=Orange County Sanitation District - Plant 1 | D=2025 | F=25486.81651 | G=1.327850399 | H=0.2511916048 | I=No
+r514: B=101280 | C=Orange County Sanitation District - Plant 2 | D=2025 | F=34793.83314 | G=1.797789081 | H=0.3393340948 | I=No
+r515: B=104053 | C=Orange Grove Energy Center | D=2025 | F=5147.1 | G=0.095465 | H=0.0095465 | I=No
+r516: B=2427 | C=Ormat Dixie Valley, LLC - EPE | D=2025 | F=10104.8323 | G=0 | H=0 | I=No
+r517: B=104495 | C=Ormat Nevada, Inc. / ORNI 18 North Brawley - Geothermal | D=2025 | F=17293.20382 | G=0.0024632517 | H=0.00049265034 | I=No
+r518: B=101357 | C=Ormond Beach Power, LLC | D=2025 | F=17264.23989 | G=0.3211114955 | H=0.03211114955 | I=No
+r519: B=101475 | C=Owens-Brockway Glass Container Inc. Vernon | D=2025 | F=54050.94239 | G=0.7672093 | H=0.07672093 | I=No
+r520: B=101183 | C=Owens-Brockway Glass Container, Tracy | D=2025 | F=58694.43884 | G=0.8496122 | H=0.08496122 | I=No
+r521: B=104733 | C=PABCO Gypsum Newark | D=2025 | F=29188.53859 | G=0.5505194 | H=0.0550522 | I=No
+r522: B=104383 | C=PABCO Paper | D=2025 | F=14832.47853 | G=0.2797525184 | H=0.02797525184 | I=No
+r523: B=104476 | C=PBF Energy Western Region LLC | D=2025 | F=9954522.099 | G=586.9969515 | H=553.5669339 | I=No
+r524: B=104022 | C=PG&E Burney Compressor Station | D=2025 | F=61537.50745 | G=11.86555633 | H=0.1160641508 | I=No
+r525: B=101758 | C=PG&E Colusa Generating Station | D=2025 | F=1079737.629 | G=20.02743268 | H=2.002743268 | I=No
+r526: B=101562 | C=PG&E Delevan Compressor Station | D=2025 | F=12345.16987 | G=120.4232551 | H=0.02327781287 | I=No
+r527: B=101741 | C=PG&E Gateway Generating Station | D=2025 | F=1145897.078 | G=21.25467915 | H=2.125467915 | I=No
+r528: B=101747 | C=PG&E Gerber Compressor Station | D=2025 | F=27746.57565 | G=98.93499858 | H=0.05232723973 | I=No
+r529: B=101290 | C=PG&E Hinkley Compressor Station | D=2025 | F=44454.59399 | G=167.4223949 | H=0.08383768333 | I=No
+r530: B=100192 | C=PG&E Humboldt Bay Generating Station | D=2025 | F=165830.2866 | G=3.146870569 | H=0.3182715138 | I=No
+r531: B=101563 | C=PG&E Kettleman Compressor Station | D=2025 | F=17035.85462 | G=61.72869444 | H=0.03212832558 | I=No
+r532: B=104021 | C=PG&E McDonald Island Underground Storage Station | D=2025 | F=8792.801804 | G=226.8169032 | H=0.04051072789 | I=No
+r533: B=104023 | C=PG&E Tionesta Compressor Station | D=2025 | F=236.1553738 | G=44.94955104 | H=0.0004431071663 | I=No
+r534: B=101031 | C=PG&E Topock Compressor Station | D=2025 | F=30664.40804 | G=99.2643657 | H=0.05798062963 | I=No
+r535: B=3003 | C=PacifiCorp - MJRP | D=2025 | F=503756.9157 | G=0 | H=0 | I=No
+r536: B=104616 | C=Pacific Clay Products | D=2025 | F=9029.62412 | G=0.170306 | H=0.0170306 | I=No
+r537: B=101674 | C=Pacific Coast Energy Company LP | D=2025 | F=50424.39008 | G=47.1213571 | H=0.081027 | I=No
+r538: B=101207 | C=Pacific Coast Producers | D=2025 | F=52323.15814 | G=0.986857 | H=0.0986857 | I=No
+r539: B=3002 | C=Pacific Gas & Electric Company (PG&E) - EPE | D=2025 | F=896536.836 | G=0 | H=0 | I=No
+r540: B=104025 | C=Pacific Gas and Electric Company (PG&E) - Gas Distribution System Fugitive Emissions (Oakl... | D=2025 | F=705.0742719 | G=23497.38584 | H=0 | I=No
+r541: B=104024 | C=Pacific Gas and Electric Company (PG&E) - Supplier of Natural Gas | D=2025 | F=38033834.77 | G=717.3488263 | H=71.73488263 | I=No
+r542: B=101298 | C=Pacific Ultrapower Chinese Station | D=2025 | F=262293 | G=88.661015 | H=11.6373912 | I=No
+r543: B=104738 | C=Palo Alto V.A. Health Care System Division | D=2025 | F=10694.29306 | G=0.201703 | H=0.0201703 | I=No
+r544: B=3048 | C=Palo Alto, City of - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r545: B=101740 | C=Panoche Energy Center, LLC | D=2025 | F=376057.8002 | G=7.077176886 | H=0.7077235472 | I=No
+r546: B=3049 | C=Pasadena Water & Power - EPE | D=2025 | F=286309.6089 | G=0 | H=0 | I=No
+r547: B=100179 | C=Pasadena Water and Power, Glenarm | D=2025 | F=95883.58682 | G=1.788036119 | H=0.1788036119 | I=No
+r548: B=104904 | C=Pattern Energy Management Services LLC - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r549: B=104574 | C=Patua Project - EPE | D=2025 | F=739.09608 | G=0 | H=0 | I=No
+r550: B=104801 | C=Peet's Coffee | D=2025 | F=7957.782404 | G=0.1500902 | H=0.01500902 | I=No
+r551: B=104089 | C=Petro-Diamond | D=2025 | F=2088096.097 | G=80.37955843 | H=78.82880731 | I=No
+r552: B=104979 | C=PetroLama Energy Canada Inc | D=2025 | F=22728.9354 | G=1.082472552 | H=0.2164945104 | I=No
+r553: B=104936 | C=Petrogas, Inc. | D=2025 | F=12762.5868 | G=0.622970712 | H=0.1245941424 | I=No
+r554: B=104010 | C=Phillips 66 Company - Fuel Supplier | D=2025 | F=17075965.46 | G=807.1768059 | H=756.0122344 | I=No
+r555: B=100913 | C=Phillips 66 Company - Los Angeles Refinery - Carson Plant | D=2025 | F=822566.8459 | G=63.09618135 | H=7.402120974 | I=No
+r556: B=100329 | C=Phillips 66 Company - Los Angeles Refinery - Wilmington Plant | D=2025 | F=1407796.585 | G=123.5318716 | H=12.50439948 | I=No
+r557: B=100303 | C=Phillips 66 Company - Rodeo Renewable Energy Complex | D=2025 | F=539144.0991 | G=43.23980097 | H=3.876129397 | I=No
+r558: B=104981 | C=Phillips 66 Energy Trading LLC - EPE | D=2025 | F=949.518 | G=0 | H=0 | I=No
+r559: B=104942 | C=Phoenix Park Energy Marketing LLC | D=2025 | F=20900.94542 | G=0.9954139658 | H=0.1990827932 | I=No
+r560: B=104728 | C=Pico Rivera Innovative Municipal Energy - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r561: B=3016 | C=Pilot Power Group, LLC - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r562: B=104494 | C=Pilot Travel Centers, LLC | D=2025 | F=1482543.084 | G=15.97998086 | H=12.40632611 | I=No
+r563: B=104667 | C=Pio Pico Energy Center | D=2025 | F=23991.1 | G=0.445014 | H=0.0445014 | I=No
+r564: B=104773 | C=Pioneer Community Energy - EPE | D=2025 | F=27426.882 | G=0 | H=0 | I=No
+r565: B=100151 | C=Pitchess Cogeneration Station | D=2025 | F=9198.100472 | G=0.1734836 | H=0.01734836 | I=No
+r566: B=5024 | C=Pittsburg Power Company - DBA Island Energy - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r567: B=101685 | C=Pixley Cogeneration Partners / Calgren Renewable Fuels | D=2025 | F=129410.428 | G=1.44917494 | H=0.1507093256 | I=No
+r568: B=104731 | C=Plains Midstream Canada ULC | D=2025 | F=1743.4742 | G=0.083033496 | H=0.0166066992 | I=No
+r569: B=3100 | C=Plumas-Sierra REC - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r570: B=104881 | C=Pom Wonderful LLC | D=2025 | F=13018.32402 | G=0.2455361 | H=0.02455361 | I=No
+r571: B=104870 | C=Pomona Choice Energy - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r572: B=2127 | C=Portland General Electric Company (PGE) - EPE | D=2025 | F=496120.4709 | G=0 | H=0 | I=No
+r573: B=104681 | C=Potrero Hills Energy Producers, LLC | D=2025 | F=30913.05129 | G=1.899784216 | H=0.3740200175 | I=No
+r574: B=3053 | C=Power and Water Resources Pooling Authority (PWRPA) - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r575: B=2243 | C=Powerex Corp. - EPE | D=2025 | F=92801.79829 | G=0 | H=0 | I=No
+r576: B=104777 | C=Praxair Plainfield, Inc. - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r577: B=104394 | C=Press Forge Co | D=2025 | F=24219.5254 | G=0.4567998 | H=0.04567998 | I=No
+r578: B=104948 | C=Primex Farms LLC | D=2025 | F=16642.74471 | G=0.3138956 | H=0.03138956 | I=No
+r579: B=104423 | C=Procter & Gamble Manufacturing Co. - Sacramento Plant | D=2025 | F=20003.58165 | G=0.3772836977 | H=0.03772836977 | I=No
+r580: B=104625 | C=Public Service Company of Colorado (PSCo) - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r581: B=104744 | C=Public Service Company of New Mexico (PNM) - EPE | D=2025 | F=20117.066 | G=0 | H=0 | I=No
+r582: B=104462 | C=Puget Sound Energy - EPE | D=2025 | F=5363.035407 | G=0 | H=0 | I=No
+r583: B=101400 | C=Qualcomm, Inc. - Morehouse Facility | D=2025 | F=2060.447334 | G=0.0388617 | H=0.00388617 | I=No
+r584: B=101523 | C=Qualcomm, Inc. - Pacific Center Facility | D=2025 | F=18568.30922 | G=0.350213301 | H=0.0350213301 | I=No
+r585: B=104922 | C=Quintessence, LLC - EPE | D=2025 | F=7650.27744 | G=0 | H=0 | I=No
+r586: B=104560 | C=REG Marketing & Logistics Group, LLC | D=2025 | F=240467.0156 | G=1.14079781 | H=0.5703989048 | I=No
+r587: B=104828 | C=RWE Clean Energy Wholesale Services, Inc. - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r588: B=104391 | C=Rady Children's Hospital San Diego | D=2025 | F=21547.10532 | G=0.4063958 | H=0.04063958 | I=No
+r589: B=104203 | C=Rainbow Energy Marketing Corporation (REMC) - EPE | D=2025 | F=2137.078398 | G=0 | H=0 | I=No
+r590: B=3054 | C=Rancho Cucamonga Municipal Utility - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r591: B=104767 | C=Rancho Mirage Energy Authority - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r592: B=3055 | C=Redding Electric Utility - EPE | D=2025 | F=44690.30009 | G=0 | H=0 | I=No
+r593: B=100256 | C=Redding Electric Utility - Redding Power Generation | D=2025 | F=94670.54346 | G=1.743277812 | H=0.1743277812 | I=No
+r594: B=104712 | C=Redwood Coast Energy Authority (RCEA) - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r595: B=104669 | C=Reynolds Consumer Products - Red Bluff | D=2025 | F=10277.137 | G=0.1938351 | H=0.01938351 | I=No
+r596: B=104198 | C=Richard J Donovan Correctional Facility | D=2025 | F=6936.65962 | G=0.130831 | H=0.0130831 | I=No
+r597: B=100265 | C=Rio Bravo Fresno | D=2025 | F=0 | G=0 | H=0 | I=No
+r598: B=100055 | C=Rio Bravo Rocklin | D=2025 | F=253467 | G=95.800719 | H=12.5729269 | I=No
+r599: B=104691 | C=Rio Tinto - Wilmington | D=2025 | F=10120.50532 | G=0.1908809 | H=0.01908809 | I=No
+r600: B=104056 | C=River City Petroleum | D=2025 | F=429454.063 | G=24.608326 | H=23.413978 | I=No
+r601: B=100387 | C=Riverside Public Utilities - Clearwater Facility | D=2025 | F=1688.188612 | G=0.0318406 | H=0.00318406 | I=No
+r602: B=100392 | C=Riverside Public Utilities - Riverside Energy Resource Center | D=2025 | F=9535 | G=0.176883 | H=0.0176883 | I=No
+r603: B=3056 | C=Riverside, City of Public Utilities - EPE | D=2025 | F=421676.4182 | G=0 | H=0 | I=No
+r604: B=104037 | C=Robinson Oil Supply & Transport | D=2025 | F=190463.8212 | G=10.159285 | H=9.634888 | I=No
+r605: B=101702 | C=Roseburg Forest Products | D=2025 | F=115774.3002 | G=39.39894294 | H=5.172231868 | I=No
+r606: B=3057 | C=Roseville Electric - EPE | D=2025 | F=2833.9374 | G=0 | H=0 | I=No
+r607: B=101270 | C=Roseville Electric, Roseville Energy Park | D=2025 | F=207192.8661 | G=3.845571 | H=0.3845571 | I=No
+r608: B=104929 | C=SBR Marketing LLC | D=2025 | F=683740.304 | G=3.183148529 | H=1.591574264 | I=No
+r609: B=101663 | C=SDG&E - Cuyamaca Peak Energy Plant | D=2025 | F=5701.8 | G=0.107406 | H=0.0107406 | I=No
+r610: B=101401 | C=SDG&E - Miramar Energy Facility | D=2025 | F=3916.2 | G=0.072626 | H=0.0072626 | I=No
+r611: B=104221 | C=SDG&E - Moreno Compressor Station | D=2025 | F=3709.006323 | G=0.06995485331 | H=0.006995485331 | I=No
+r612: B=100362 | C=SDG&E - Palomar Energy Center | D=2025 | F=556971.9925 | G=10.3309311 | H=1.03309311 | I=No
+r613: B=104503 | C=SEI Fuel Services, Inc. | D=2025 | F=3103147.887 | G=182.334523 | H=173.633506 | I=No
+r614: B=104202 | C=SFPP L.P. - Colton Terminal | D=2025 | F=10862.51705 | G=0.5578440255 | H=0.1091570352 | I=No
+r615: B=100263 | C=SRI International Cogen Project | D=2025 | F=21432.0942 | G=0.404232578 | H=0.0404243756 | I=No
+r616: B=104460 | C=Sable LFC Facility | D=2025 | F=30850.52936 | G=73.72915184 | H=0.05871255918 | I=No
+r617: B=104861 | C=Sacramento Energy Resources, LLC | D=2025 | F=3919.163516 | G=0.1866513701 | H=0.03733027402 | I=No
+r618: B=100125 | C=Sacramento Municipal Utility District (SMUD) , Campbell Power Plant | D=2025 | F=253004.6503 | G=4.6928191 | H=0.46928191 | I=No
+r619: B=100130 | C=Sacramento Municipal Utility District (SMUD) , Carson Power Plant | D=2025 | F=55185.72 | G=1.0794864 | H=0.1145886 | I=No
+r620: B=100365 | C=Sacramento Municipal Utility District (SMUD) , Cosumnes Power Plant | D=2025 | F=1366088 | G=25.6489 | H=2.6506 | I=No
+r621: B=100252 | C=Sacramento Municipal Utility District (SMUD) , Procter & Gamble Power Plant | D=2025 | F=278957.3356 | G=5.181589191 | H=0.518158899 | I=No
+r622: B=3058 | C=Sacramento Municipal Utility District (SMUD) - EPE | D=2025 | F=50544.74003 | G=0 | H=0 | I=No
+r623: B=104352 | C=Sacramento Municipal Utility District (SMUD) - Gas Pipeline | D=2025 | F=1887001.508 | G=35.4381201 | H=3.54381201 | I=No
+r624: B=104632 | C=Sacramento Rendering Company | D=2025 | F=12355.37785 | G=0.2330324 | H=0.02330324 | I=No
+r625: B=101035 | C=Safety-Kleen of California Inc. | D=2025 | F=0 | G=0 | H=0 | I=No
+r626: B=104357 | C=Saint Agnes Medical Center | D=2025 | F=30907.97227 | G=0.5829552987 | H=0.05829664974 | I=No
+r627: B=104436 | C=Saint Bernardine Medical Center | D=2025 | F=8215.716751 | G=0.15495505 | H=0.015495505 | I=No
+r628: B=104461 | C=Salt River Project - EPE | D=2025 | F=205853.3401 | G=0 | H=0 | I=No
+r629: B=104398 | C=San Benito Foods | D=2025 | F=12959.32561 | G=0.2444233423 | H=0.02444233423 | I=No
+r630: B=104906 | C=San Diego Community Power (SDCP) - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r631: B=3004 | C=San Diego Gas & Electric (SDG&E) - EPE | D=2025 | F=185427.9581 | G=0 | H=0 | I=No
+r632: B=104085 | C=San Diego Gas and Electric (SDG&E) - Local Distribution | D=2025 | F=4793393.73 | G=90.40727518 | H=9.040727518 | I=No
+r633: B=104115 | C=San Diego Gas and Electric (SDG&E) - Natural Gas Distribution Sub W | D=2025 | F=143.10397 | G=4748.651701 | H=0 | I=No
+r634: B=104380 | C=San Francisco General Hospital | D=2025 | F=10266.75569 | G=0.1936393 | H=0.01936393 | I=No
+r635: B=3028 | C=San Francisco Hetch Hetchy Water and Power (CCSF) - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r636: B=104367 | C=San Francisco International Airport (SFO) | D=2025 | F=16795.30446 | G=0.316773 | H=0.0316773 | I=No
+r637: B=104768 | C=San Jacinto Power - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r638: B=104930 | C=San Joaquin Facilities Management | D=2025 | F=12531.40368 | G=21.6551679 | H=0.02322789 | I=No
+r639: B=101239 | C=San Joaquin Refining Company | D=2025 | F=94347.70887 | G=19.65922442 | H=0.2645215193 | I=No
+r640: B=104497 | C=San Joaquin Refining Company - Fuel Supplier | D=2025 | F=230974.7925 | G=1.079164 | H=0.539582 | I=No
+r641: B=104793 | C=San Jose Clean Energy - EPE | D=2025 | F=231.3768 | G=0 | H=0 | I=No
+r642: B=101140 | C=San Jose/Santa Clara Regional Wastewater Facility | D=2025 | F=40515.72086 | G=1.569003911 | H=0.2693941291 | I=No
+r643: B=104905 | C=Santa Barbara Clean Energy (SBCE) - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r644: B=104670 | C=Santa Barbara Cottage Hospital | D=2025 | F=11601.17826 | G=0.2188075869 | H=0.02188075869 | I=No
+r645: B=104626 | C=Santa Clara Valley Medical Center | D=2025 | F=0 | G=0 | H=0 | I=No
+r646: B=3061 | C=Santa Clara, City of (SVP) - EPE | D=2025 | F=68608.02336 | G=0 | H=0 | I=No
+r647: B=101186 | C=Saputo Cheese USA Inc. - Paige | D=2025 | F=65465.25205 | G=1.2347275 | H=0.12347275 | I=No
+r648: B=104396 | C=Saputo Cheese USA Inc.- Levin | D=2025 | F=12021.25111 | G=0.2267305 | H=0.02267305 | I=No
+r649: B=104358 | C=Schlosser Forge Company | D=2025 | F=23890.09623 | G=0.4505865 | H=0.04505865 | I=No
+r650: B=104862 | C=Seaboard Energy Marketing, Inc. | D=2025 | F=339024.8595 | G=1.663694 | H=0.831847 | I=No
+r651: B=100011 | C=Searles Valley Minerals Inc. | D=2025 | F=1223658.138 | G=135.2669371 | H=19.60603535 | I=No
+r652: B=104960 | C=Seattle City Light - ACS | D=2025 | F=0 | G=0 | H=0 | I=No
+r653: B=104885 | C=Seattle City Light - EPE | D=2025 | F=617.3369348 | G=0 | H=0 | I=No
+r654: B=104956 | C=Second Foundation US Trading LLC - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r655: B=2060 | C=Sempra Gas & Power Marketing, LLC - EPE | D=2025 | F=1345061.332 | G=0 | H=0 | I=No
+r656: B=101315 | C=Sensient Natural Ingredients LLC | D=2025 | F=53008.44694 | G=0.9997821 | H=0.09997821 | I=No
+r657: B=104219 | C=Sentinel Energy Center, LLC | D=2025 | F=73439 | G=1.362149 | H=0.1362149 | I=No
+r658: B=104888 | C=Sentinel Peak Resources - Los Angeles Basin | D=2025 | F=13985.80952 | G=8.165139102 | H=0.02792783466 | I=No
+r659: B=104081 | C=Sentinel Peak Resources - SJV Basin Facility | D=2025 | F=850097.5337 | G=147.9983965 | H=1.70256243 | I=No
+r660: B=103016 | C=Sentinel Peak Resources- AG Facility | D=2025 | F=97905.9338 | G=14.69590024 | H=0.2093097376 | I=No
+r661: B=104792 | C=Setton Pistachio of Terra Bella, Inc | D=2025 | F=12881.04994 | G=0.242947 | H=0.0242947 | I=No
+r662: B=100895 | C=Shadow Wolf Energy - Placerita | D=2025 | F=7609.400517 | G=0.8150062804 | H=0.01434624122 | I=No
+r663: B=104615 | C=Sharp Grossmont Hospital | D=2025 | F=21993.30043 | G=0.4148114 | H=0.04148114 | I=No
+r664: B=3059 | C=Shasta Lake, City of - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r665: B=100282 | C=Shasta Sustainable Resource Management | D=2025 | F=513520.5218 | G=53.0031011 | H=22.94228808 | I=No
+r666: B=104340 | C=Shell Catalysts & Technologies | D=2025 | F=0 | G=0 | H=0 | I=No
+r667: B=104325 | C=Shell Chemical LP - Martinez Catalyst Plant | D=2025 | F=6550.578584 | G=0.1235492 | H=0.01235492 | I=No
+r668: B=3081 | C=Shell Energy North America (US), L.P. - EPE | D=2025 | F=184394.017 | G=0 | H=0 | I=No
+r669: B=104051 | C=Shell Oil Products US - Supply - Fuel Supplier | D=2025 | F=6583291.183 | G=384.7099 | H=365.840494 | I=No
+r670: B=104543 | C=Shell Trading US Company - Fuel Supplier | D=2025 | F=292591.0927 | G=14.080561 | H=10.04475 | I=No
+r671: B=104511 | C=Shiralian Enterprises | D=2025 | F=2238588.85 | G=129.8395841 | H=123.5848901 | I=No
+r672: B=104329 | C=Shultz Steel Company | D=2025 | F=19630.41111 | G=0.3702454 | H=0.03702454 | I=No
+r673: B=104614 | C=Sierra Aluminum, a Division of Samuel, Son & Co. (USA) Inc. | D=2025 | F=11873.04961 | G=0.2239 | H=0.02239 | I=No
+r674: B=100090 | C=Sierra Pacific Industries (SPI) - Anderson, 96007 | D=2025 | F=214922.9 | G=86.02016862 | H=11.28458557 | I=No
+r675: B=100043 | C=Sierra Pacific Industries (SPI) - Burney | D=2025 | F=211949 | G=74.093033 | H=9.72462045 | I=No
+r676: B=101680 | C=Sierra Pacific Industries (SPI) - Lincoln | D=2025 | F=246510 | G=71.46598438 | H=9.379799728 | I=No
+r677: B=101378 | C=Sierra Pacific Industries (SPI) - Quincy Division | D=2025 | F=435222.88 | G=141.6551211 | H=18.5926094 | I=No
+r678: B=101681 | C=Sierra Pacific Industries (SPI) - Shasta Lake | D=2025 | F=44834.86689 | G=14.95660855 | H=1.966835716 | I=No
+r679: B=101682 | C=Sierra Pacific Industries (SPI) - Sonora | D=2025 | F=136936.44 | G=42.02158252 | H=5.515335552 | I=No
+r680: B=2438 | C=Sierra Pacific Power Company (dba NV Energy) - EPE | D=2025 | F=133704.1896 | G=0 | H=0 | I=No
+r681: B=104766 | C=Sierra Resources Santa Barbara Basin | D=2025 | F=6.508648406 | G=0.000122758363 | H=1.22758363e-05 | I=No
+r682: B=104090 | C=Signal Hill Petroleum Facilities | D=2025 | F=41907.20056 | G=7.112358481 | H=0.07292217048 | I=No
+r683: B=104720 | C=Silicon Valley Clean Energy Authority (SVCEA) - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r684: B=101436 | C=Silicon Valley Power (SVP), City of Santa Clara, DVR | D=2025 | F=336950.0044 | G=6.546005 | H=0.6546005 | I=No
+r685: B=104986 | C=Silicon Valley Power (SVP), City of Santa Clara, Gianera Power Plant | D=2025 | F=12069.85985 | G=0.2276473 | H=0.02276473 | I=No
+r686: B=104967 | C=Smith-Bell Petroleum, Inc. | D=2025 | F=22740.4534 | G=1.373347 | H=1.315237 | I=No
+r687: B=101118 | C=Solar Turbines Incorporated - Kearny Mesa | D=2025 | F=37486.87715 | G=0.737265818 | H=0.0793630136 | I=No
+r688: B=104537 | C=Sonoma Clean Power - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r689: B=100096 | C=Sonoma County Landfill Gas to Energy | D=2025 | F=2227.207888 | G=0.1368746925 | H=0.02694720509 | I=No
+r690: B=100063 | C=Southeast Resource Recovery Facility (SERRF) | D=2025 | F=0 | G=0 | H=0 | I=No
+r691: B=101539 | C=Southern California Edison (SCE) - Barre Peaker | D=2025 | F=3385.8 | G=0.062799 | H=0.0062799 | I=No
+r692: B=101537 | C=Southern California Edison (SCE) - Center Hybrid | D=2025 | F=2107 | G=0.039072 | H=0.0039072 | I=No
+r693: B=3005 | C=Southern California Edison (SCE) - EPE | D=2025 | F=1556111.944 | G=0 | H=0 | I=No
+r694: B=101538 | C=Southern California Edison (SCE) - Grapeland Hybrid | D=2025 | F=2238.1 | G=0.041528 | H=0.0041528 | I=No
+r695: B=104326 | C=Southern California Edison (SCE) - McGrath Peaker | D=2025 | F=2374.6 | G=0.044049 | H=0.0044049 | I=No
+r696: B=100394 | C=Southern California Edison (SCE) - Mira Loma Peaker | D=2025 | F=1233 | G=0.022874 | H=0.0022874 | I=No
+r697: B=100344 | C=Southern California Edison (SCE) - Mountainview | D=2025 | F=552904.7432 | G=10.2554666 | H=1.02554666 | I=No
+r698: B=101673 | C=Southern California Edison (SCE) - Pebbly Beach | D=2025 | F=24035.97557 | G=0.420926991 | H=0.0512393391 | I=No
+r699: B=101675 | C=Southern California Gas Co - Blythe Facility | D=2025 | F=33250.25918 | G=159.5142526 | H=0.06270855773 | I=No
+r700: B=104082 | C=Southern California Gas Co - Distribution | D=2025 | F=1921.129625 | G=63858.86817 | H=0 | I=No
+r701: B=100915 | C=Southern California Gas Co - Honor Rancho Facility | D=2025 | F=18586.38743 | G=82.00805711 | H=0.03505296217 | I=No
+r702: B=101348 | C=Southern California Gas Co - Newberry Springs Facility | D=2025 | F=15207.09193 | G=0.2868180296 | H=0.02868180296 | I=No
+r703: B=101346 | C=Southern California Gas Co - South Needles Facility | D=2025 | F=8779.076314 | G=0.1655804661 | H=0.01655804661 | I=No
+r704: B=104220 | C=Southern California Gas Co - Wheeler Ridge Compressor Station | D=2025 | F=10271.18501 | G=85.03807401 | H=0.01936860142 | I=No
+r705: B=5002 | C=Southern California Gas Company - End User Emissions | D=2025 | F=34914111.66 | G=658.4678436 | H=65.84678436 | I=No
+r706: B=104212 | C=Southern Counties Oil Co., A California Limited Partnership | D=2025 | F=1426936.708 | G=66.400895 | H=62.564361 | I=No
+r707: B=104893 | C=Southwest Biogas - EPE | D=2025 | F=3067.266006 | G=0 | H=0 | I=No
+r708: B=104915 | C=Southwest Gas - Natural Gas Distribution Emissions - Subpart W | D=2025 | F=13.178 | G=1219.461 | H=0 | I=No
+r709: B=5013 | C=Southwest Gas Distribution Facilities | D=2025 | F=731839.0324 | G=13.803075 | H=1.3803075 | I=No
+r710: B=104886 | C=Specialty Granules LLC | D=2025 | F=11829.25492 | G=0.272962636 | H=0.0366143272 | I=No
+r711: B=101241 | C=Spreckels Sugar Company, Inc.- Brawley | D=2025 | F=95540.56721 | G=2.282445267 | H=0.269236775 | I=No
+r712: B=104635 | C=Stanford University | D=2025 | F=25541.79599 | G=0.4822830438 | H=0.04833001176 | I=No
+r713: B=101025 | C=Stanislaus Food Products | D=2025 | F=67380.37687 | G=1.2708483 | H=0.12708483 | I=No
+r714: B=104853 | C=Stanton Energy Reliability Center | D=2025 | F=1198.88824 | G=0.022612 | H=0.0022612 | I=No
+r715: B=104409 | C=State of California Central Utility Plant - General Services | D=2025 | F=10404.80386 | G=0.196243 | H=0.0196243 | I=No
+r716: B=104370 | C=Steelscape Inc. | D=2025 | F=19103.12882 | G=0.3603004304 | H=0.03603004304 | I=No
+r717: B=3052 | C=Stockton, Port of - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r718: B=104619 | C=Suburban Propane | D=2025 | F=0.20869116 | G=9.9389808e-06 | H=1.98779616e-06 | I=No
+r719: B=104837 | C=Sun Streams LLC - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r720: B=104891 | C=Sun Valley Energy, Inc. | D=2025 | F=22064.4052 | G=1.345892 | H=1.283732 | I=No
+r721: B=104797 | C=SunOpta Aseptic | D=2025 | F=11904.4928 | G=0.224528344 | H=0.0224528344 | I=No
+r722: B=100948 | C=Sunrise Power Company | D=2025 | F=690162.9847 | G=12.801489 | H=1.2801489 | I=No
+r723: B=104550 | C=Sunshine Gas Producers, LLC | D=2025 | F=91345.7013 | G=5.613707806 | H=1.105198835 | I=No
+r724: B=104892 | C=Sunsweet Growers Inc | D=2025 | F=16836.38966 | G=0.3175479 | H=0.03175479 | I=No
+r725: B=104579 | C=Surprise Valley Electrification Corp. - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r726: B=104884 | C=Swisstex California | D=2025 | F=7849.752033 | G=0.14805266 | H=0.014805266 | I=No
+r727: B=101684 | C=Sycamore Energy LLC | D=2025 | F=25980.80282 | G=1.596665737 | H=0.3143436096 | I=No
+r728: B=104804 | C=TACenergy, LLC | D=2025 | F=49459.848 | G=0.23026 | H=0.11513 | I=No
+r729: B=104827 | C=TEC Energy Inc. - EPE | D=2025 | F=21.39144 | G=0 | H=0 | I=No
+r730: B=101460 | C=TRC Cypress Group, LLC | D=2025 | F=26646.95399 | G=19.81252602 | H=0.04657215736 | I=No
+r731: B=100952 | C=TST, Inc. | D=2025 | F=13401.48366 | G=0.2527628 | H=0.02527628 | I=No
+r732: B=104567 | C=Tacoma Power - ACS | D=2025 | F=0 | G=0 | H=0 | I=No
+r733: B=105757 | C=Tacoma Power - EPE | D=2025 | F=467.44866 | G=0 | H=0 | I=No
+r734: B=104859 | C=Targa Liquids Marketing and Trade LLC | D=2025 | F=10728.8286 | G=0.510963768 | H=0.1021927536 | I=No
+r735: B=104920 | C=Tauber Oil Company | D=2025 | F=20436.593 | G=0.16485068 | H=0.059247136 | I=No
+r736: B=101461 | C=Tehachapi Cement Plant | D=2025 | F=545812.9935 | G=23.208653 | H=3.377313 | I=No
+r737: B=104194 | C=Tenaska Power Services Co. - EPE | D=2025 | F=37134.24542 | G=0 | H=0 | I=No
+r738: B=104516 | C=Tesla, Inc. | D=2025 | F=40992.11715 | G=0.77314442 | H=0.077314442 | I=No
+r739: B=104762 | C=The Andersons Inc. | D=2025 | F=68676.79 | G=3.319157412 | H=0.6638310878 | I=No
+r740: B=2278 | C=The Energy Authority, Inc. (TEA) - EPE | D=2025 | F=238841.448 | G=0 | H=0 | I=No
+r741: B=101582 | C=The P&G Paper Products Co. | D=2025 | F=278482.3051 | G=5.252401077 | H=0.5252401077 | I=No
+r742: B=104518 | C=The Regents of the University of California - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r743: B=5047 | C=Tiger Natural Gas, Inc. - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r744: B=104620 | C=Timber Products Company Yreka Veneer | D=2025 | F=9160.718112 | G=3.12519168 | H=0.410181408 | I=No
+r745: B=101502 | C=Tomatek / Neil Jones Food Companies | D=2025 | F=33107.16493 | G=0.624427856 | H=0.0624427856 | I=No
+r746: B=100217 | C=Torrance Refinery | D=2025 | F=1590296.952 | G=177.6872061 | H=13.73119893 | I=No
+r747: B=100358 | C=Tracy Combined Cycle Plant | D=2025 | F=413383.9273 | G=7.668442354 | H=0.7668442354 | I=No
+r748: B=104955 | C=Trafigura Commodities Marketing Ltd. | D=2025 | F=31260.21271 | G=1.494092978 | H=0.2988185957 | I=No
+r749: B=104855 | C=Trafigura Trading LLC | D=2025 | F=0 | G=0 | H=0 | I=No
+r750: B=104980 | C=Trafigura Trading LLC - EPE | D=2025 | F=8.29464 | G=0 | H=0 | I=No
+r751: B=2312 | C=TransAlta Energy Marketing (US), Inc. - EPE | D=2025 | F=95834.4212 | G=0 | H=0 | I=No
+r752: B=104230 | C=TransCanada Energy Sales Ltd. - EPE | D=2025 | F=1556.3364 | G=0 | H=0 | I=No
+r753: B=104760 | C=Transwestern - Topock | D=2025 | F=22391.8264 | G=1.066417632 | H=0.2132835264 | I=No
+r754: B=104005 | C=Tricor Refining, LLC | D=2025 | F=35485.02294 | G=12.80841475 | H=0.05715247 | I=No
+r755: B=104639 | C=Trinity PUD - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r756: B=104914 | C=Tristar Dyeing and Finishing | D=2025 | F=4070.66352 | G=0.076776 | H=0.0076776 | I=No
+r757: B=3063 | C=Truckee Donner PUD - EPE | D=2025 | F=53204.48005 | G=0 | H=0 | I=No
+r758: B=104854 | C=Tucson Electric Power - EPE | D=2025 | F=41429.38804 | G=0 | H=0 | I=No
+r759: B=104931 | C=Tulare Water Pollution Control Facility | D=2025 | F=7713.328392 | G=0.1454796 | H=0.01454796 | I=No
+r760: B=3064 | C=Turlock Irrigation District (TID) - EPE | D=2025 | F=141264.8596 | G=0 | H=0 | I=No
+r761: B=100111 | C=Turlock Irrigation District (TID), Almond Power Plant | D=2025 | F=77921.72 | G=1.445371 | H=0.1445371 | I=No
+r762: B=100371 | C=Turlock Irrigation District/ Walnut Energy Center | D=2025 | F=727805.47 | G=13.499606 | H=1.3499606 | I=No
+r763: B=104714 | C=Tuscarora Gas Transmission - Shoetree Compressor Station | D=2025 | F=10440.80396 | G=235.3502138 | H=0.0196799528 | I=No
+r764: B=5010 | C=Tuscarora Gas Transmission Pipeline | D=2025 | F=0 | G=0 | H=0 | I=No
+r765: B=104515 | C=Twin Eagle Resource Management, LLC - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r766: B=104941 | C=Twin Feathers Advisors, Inc. | D=2025 | F=24049.137 | G=1.14534756 | H=0.229069512 | I=No
+r767: B=100300 | C=U.S. Borax, 93516 | D=2025 | F=371693.4122 | G=7.011436312 | H=0.7013302624 | I=No
+r768: B=101271 | C=U.S. Gypsum Co Plaster City Plant | D=2025 | F=67206.63563 | G=1.2675714 | H=0.12675714 | I=No
+r769: B=104775 | C=U.S. Venture, Inc. | D=2025 | F=19849.9896 | G=0.968922864 | H=0.1937845728 | I=No
+r770: B=104068 | C=UC Davis Medical Center | D=2025 | F=57415.42747 | G=1.08496003 | H=0.108880476 | I=No
+r771: B=101068 | C=USS-UPI, LLC | D=2025 | F=0 | G=0 | H=0 | I=No
+r772: B=3065 | C=Ukiah, City of Electric Utilities Division - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r773: B=101205 | C=Ultramar Inc - Valero Wilmington | D=2025 | F=962703.1601 | G=85.60202039 | H=7.575641665 | I=No
+r774: B=104062 | C=Union Pacific Railroad Company | D=2025 | F=208344.8304 | G=0.969948 | H=0.484974 | I=No
+r775: B=101124 | C=United Airlines, Inc. - San Francisco Maintenance Center | D=2025 | F=26891.38207 | G=0.6077622072 | H=0.07919689144 | I=No
+r776: B=104958 | C=United Energy Trading, LLC | D=2025 | F=22583.47956 | G=1.075545173 | H=0.2151090346 | I=No
+r777: B=101469 | C=United States Pipe & Foundry Co. LLC | D=2025 | F=48425.09779 | G=3.328322673 | H=0.4716180273 | I=No
+r778: B=104372 | C=University of California Santa Barbara | D=2025 | F=17476.17579 | G=0.332380749 | H=0.0337532598 | I=No
+r779: B=104514 | C=University of California, Berkeley | D=2025 | F=113793.2975 | G=2.146240633 | H=0.2146253497 | I=No
+r780: B=100305 | C=University of California, Davis | D=2025 | F=47301.11865 | G=0.8996697315 | H=0.091211179 | I=No
+r781: B=101296 | C=University of California, Irvine | D=2025 | F=75918.58593 | G=1.432033782 | H=0.1432298833 | I=No
+r782: B=100997 | C=University of California, Los Angeles, UCLA | D=2025 | F=199851.2996 | G=3.769372977 | H=0.3769403141 | I=No
+r783: B=104173 | C=University of California, Riverside, UCR | D=2025 | F=22095.60252 | G=0.4167409 | H=0.04167409 | I=No
+r784: B=101305 | C=University of California, San Diego, UCSD | D=2025 | F=163563.3491 | G=3.0849368 | H=0.30849368 | I=No
+r785: B=101416 | C=University of California, San Francisco | D=2025 | F=52490.79004 | G=0.990250138 | H=0.0990682768 | I=No
+r786: B=100273 | C=University of California, Santa Cruz, UCSC EH&S Office | D=2025 | F=27152.21531 | G=0.5124842623 | H=0.05130898036 | I=No
+r787: B=104361 | C=University of Southern California (USC) - University Park Campus (UPC) | D=2025 | F=22415.23359 | G=0.4227694 | H=0.04227694 | I=No
+r788: B=104923 | C=Utah Municipal Power Agency (UMPA) - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r789: B=104617 | C=VA Greater Los Angeles Healthcare System | D=2025 | F=0 | G=0 | H=0 | I=No
+r790: B=104661 | C=VA San Diego Healthcare System | D=2025 | F=16236.3146 | G=0.30623 | H=0.030623 | I=No
+r791: B=104071 | C=Valero Marketing and Supply Company - Fuel Supplier | D=2025 | F=14265245.39 | G=641.1225393 | H=587.2837467 | I=No
+r792: B=100372 | C=Valero Refining Company - California, Benicia Refinery and Benicia Asphalt Plant | D=2025 | F=2832462.153 | G=2926.080232 | H=21.33889734 | I=No
+r793: B=104444 | C=Valero Wilmington Asphalt Plant | D=2025 | F=18388.61013 | G=7.142135633 | H=0.09235074829 | I=No
+r794: B=104750 | C=Valley Clean Energy Alliance (VCEA) - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r795: B=104510 | C=Valley Electric Association (VEA) - EPE | D=2025 | F=1429.829607 | G=0 | H=0 | I=No
+r796: B=104844 | C=Valley Milk, LLC | D=2025 | F=1473.892376 | G=0.0277988 | H=0.00277988 | I=No
+r797: B=104205 | C=Vandenberg Space Force Base | D=2025 | F=16081.96276 | G=0.316467968 | H=0.0337913936 | I=No
+r798: B=104643 | C=Ventura Coastal | D=2025 | F=12070.72407 | G=0.2276636 | H=0.02276636 | I=No
+r799: B=104836 | C=Ventura Coastal LLC | D=2025 | F=14105.33476 | G=0.266038 | H=0.0266038 | I=No
+r800: B=3066 | C=Vernon Public Utilities - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r801: B=5008 | C=Vernon Public Utilities, Gas Municipal Utility | D=2025 | F=288759.3267 | G=5.446234 | H=0.5446234 | I=No
+r802: B=104882 | C=Victor Packing | D=2025 | F=8846.9172 | G=0.16686 | H=0.016686 | I=No
+r803: B=3067 | C=Victorville Municipal Utility Services - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r804: B=104571 | C=Victorville Municipal Utility Services - Gas Utility | D=2025 | F=12905.77317 | G=0.2434133 | H=0.02434133 | I=No
+r805: B=100953 | C=Vista Metals Corp. | D=2025 | F=23418.144 | G=0.4416851 | H=0.04416851 | I=No
+r806: B=5014 | C=Vitol - Fuel Supplier | D=2025 | F=0 | G=0 | H=0 | I=No
+r807: B=104947 | C=Vitol Americas Corp. | D=2025 | F=1068526.466 | G=4.974518 | H=2.487259 | I=No
+r808: B=104467 | C=Vitol Inc. - EPE | D=2025 | F=142830.3378 | G=0 | H=0 | I=No
+r809: B=101513 | C=Vitro Flat Glass LLC | D=2025 | F=87904.45141 | G=1.1405253 | H=0.11405253 | I=No
+r810: B=104745 | C=WAPA - Colorado River Storage Project (CRSP) - EPE | D=2025 | F=0 | G=0 | H=0 | I=No
+r811: B=3078 | C=WAPA - Desert Southwest Region (DSR) - EPE | D=2025 | F=227.44776 | G=0 | H=0 | I=No
+r812: B=3079 | C=WAPA - Sierra Nevada Region (SNR) - EPE | D=2025 | F=277161.6418 | G=0 | H=0 | I=No
+r813: B=104075 | C=WG Holdings SPV, LLC - Los Angeles Basin Facility | D=2025 | F=6190.955017 | G=30.43894322 | H=0.01068466958 | I=No
+r814: B=104679 | C=WP&A Firebaugh | D=2025 | F=19395.68096 | G=0.3658182 | H=0.03658182 | I=No
+r815: B=104678 | C=WP&A King | D=2025 | F=9135.059798 | G=0.172294602 | H=0.0172294602 | I=No
+r816: B=101736 | C=WP&A Lost Hills | D=2025 | F=56618.61199 | G=1.024761227 | H=0.1024761227 | I=No
+r817: B=104618 | C=WWF Operating Company, LLC | D=2025 | F=17084.39071 | G=0.3222254 | H=0.03222254 | I=No
+r818: B=100058 | C=Wadham Energy Ltd Partnership | D=2025 | F=163300.508 | G=44.126921 | H=5.791437875 | I=No
+r819: B=104218 | C=Walnut Creek Energy, LLC | D=2025 | F=24529.26824 | G=0.4626418 | H=0.04626418 | I=No
+r820: B=100060 | C=Waste Management - Altamont Landfill | D=2025 | F=37495.35773 | G=2.304304681 | H=0.453659984 | I=No
+r821: B=104746 | C=Waste Management - Redwood Landfill, Inc. | D=2025 | F=13151.89587 | G=0.8082593964 | H=0.1591260687 | I=No
+r822: B=104363 | C=Weber Metals | D=2025 | F=20046.70086 | G=0.3780969608 | H=0.03780969608 | I=No
+r823: B=5007 | C=West Coast Gas Company Inc | D=2025 | F=7598.50828 | G=0.143314 | H=0.0143314 | I=No
+r824: B=104698 | C=WestLight Energy - RSO | D=2025 | F=0 | G=0 | H=0 | I=No
+r825: B=104360 | C=Western Digital Technologies, Inc. | D=2025 | F=17284.14356 | G=0.3259929 | H=0.03259929 | I=No
+r826: B=104392 | C=Wild Goose Storage LLC | D=2025 | F=21448.07316 | G=57.93749827 | H=0.04044982679 | I=No
+r827: B=104359 | C=Windset Farms | D=2025 | F=34645.55962 | G=0.6533901918 | H=0.06533901918 | I=No
+r828: B=104972 | C=Windstar LPG, Inc | D=2025 | F=14745.3777 | G=0.719755218 | H=0.1439510436 | I=No
+r829: B=101493 | C=Woodland Biomass Power, LLC | D=2025 | F=214270.0594 | G=70.9623012 | H=9.313381623 | I=No
+r830: B=100322 | C=Yuba City Cogeneration Partners LP | D=2025 | F=7367.929602 | G=0.1389651 | H=0.01389651 | I=No
+r831: B=104946 | C=Yuma Cogeneration Associates - EPE | D=2025 | F=7339.190774 | G=0 | H=0 | I=No

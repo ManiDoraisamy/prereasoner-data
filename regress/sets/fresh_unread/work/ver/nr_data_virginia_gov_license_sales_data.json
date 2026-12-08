@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_license_sales_data",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_license_sales_data#1",
+   "answer": "9237",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\ndf_2024 = df[df['Year Licensed'] == 2024]\nresult = int(df_2024[df_2024['Total Licenses'] >= 500]['Total Licenses'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_license_sales_data#2",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\ndf_2024 = df[df['Year Licensed'] == 2024]\nresult = int((df_2024['Total Licenses'] == 1).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_license_sales_data#3",
+   "answer": "1560.33",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\ndf_2024 = df[df['Year Licensed'] == 2024]\nresult = round(float(df_2024[df_2024['Total Licenses'] > 1000]['Total Licenses'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_virginia_gov_license_sales_data#4",
+   "answer": "18703",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\ndf_2018 = df[df['Year Licensed'] == 2018]\nresult = int(df_2018[df_2018['Total Licenses'] >= 1000]['Total Licenses'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_license_sales_data#5",
+   "answer": "[\"COMMERCIAL REGISTRATION\", \"GILL NETS-600 OR LESS\", \"GILL NETS-1200 OR LESS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\ndf_2024 = df[df['Year Licensed'] == 2024]\ntop3 = df_2024.sort_values(by='Total Licenses', ascending=False).head(3)\nresult = top3['Title of License'].tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_license_sales_data#6",
+   "answer": "2018",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_license_sales_data.xlsx', sheet_name='License Sales Data')\ncomm_reg = df[df['Title of License'] == 'COMMERCIAL REGISTRATION']\nbest_row = comm_reg.loc[comm_reg['Total Licenses'].idxmax()]\nresult = str(int(best_row['Year Licensed']))"
+  }
+ ]
+}

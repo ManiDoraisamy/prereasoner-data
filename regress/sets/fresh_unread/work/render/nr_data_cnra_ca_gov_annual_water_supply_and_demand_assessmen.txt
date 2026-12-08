@@ -1,0 +1,223 @@
+FILE nr_data_cnra_ca_gov_annual_water_supply_and_demand_assessmen.xlsx (Excel workbook) with 6 sheet(s): ["Table 1 Info", "Table 2  Demands", "Table 3 Supplies", "Tables 4P & 4NP", "Table 5 Actions", "Drop Down Lists"]
+
+### Sheet "Table 1 Info": 33 rows x 2 columns (Excel rows 1..33, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1. Annual Assessment Information
+r2: (blank)
+r3: A=Annual Assessment Information (Required)
+r4: A=Year Covered By This Shortage Report
+r5: A=Start: July 1, | B=2022
+r6: A=End: June 30, | B=2023
+r7: A=Supplier's Annual Assessment Planning Cycle
+r8: A=Start Month: | B=MONTH
+r9: A=End Month: | B=MONTH
+r10: A=Data Reporting Interval Used: | B=MONTHLY, Bi-MONTHLY, QUARTERLY, or ANNUALLY
+r11: A=Volume Unit for Reported Supply and Demand:\n(Must use the same unit throughout) | B=AF
+r12: A=Water Supplier's Contact Information
+r13: A=Water Supplier's Name: | B=Water_Supply_Name
+r14: A=Contact Name:
+r15: A=Contact Title:
+r16: A=Street Address:
+r17: A=ZIP Code:
+r18: A=Phone Number:
+r19: A=Email Address:
+r20: A=Report Preparer's Contact Information \n(if different from above)
+r21: A=Preparer's Organization Name:
+r22: A=Preparer's Contact Name:
+r23: A=Phone Number:
+r24: A=Email Address:
+r25: A=Supplier's Water Shortage Contingency Plan
+r26: A=WSCP Title
+r27: A=WSCP Adoption Date | B=MM/DD/YYYY
+r28: A=Other Annual Assessment Related Activities (Optional)
+r29: A=Activity | B=Timeline/ Outcomes / Links  / Notes
+r30: A=Annual Assessment/  Shortage Report Title: | B=Optional
+r31: A=Annual Assessment / Shortage Report Approval Date: | B=MM/DD/YYYY
+r32: A=Other Annual Assessment Related Activities: | B=Optional
+r33: A=(Add rows as needed)
+
+### Sheet "Table 2  Demands": 35 rows x 16 columns (Excel rows 1..35, columns A..P)
+merged cells: B5:B8, A28:P28, A33:C33, C5:C8, A32:C32, A9:P9, A31:C31, D6:P6, A27:C27, A5:A8, A3:P3, A21:P21, A34:C34, A35:C35, A29:P29, A20:C20
+(whole sheet shown; Excel row numbers)
+r1: O== From prior tables
+r2: O== Auto calculated
+r3: A=Table 2: Water Demands1
+r4: A=Use Type | E=Start Year: | G=2022 | J=Volumetric Unit Used2: | M=AF
+r5: A=Drop-down list\nMay select each use multiple times\nThese are the only Use Types that will... | B=Additional Description \n(as needed) | C=Level of Treatment for Non-Potable Supplies\nDrop-down list
+r6: D=Projected Water Demands - Volume3
+r7: (blank)
+r8: D=Jul | E=Aug | F=Sep | G=Oct | H=Nov | I=Dec | J=Jan | K=Feb | L=Mar | M=Apr | N=May | O=Jun | P=Total by Water Demand Type
+r9: A=Demands Served by Potable Supplies
+r10: P=0
+r11: P=0
+r12: P=0
+r13: P=0
+r14: P=0
+r15: P=0
+r16: P=0
+r17: P=0
+r18: P=0
+r19: P=0
+r20: A=Total by Month (Potable) | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0
+r21: A=Demands Served by Non-Potable Supplies
+r22: P=0
+r23: P=0
+r24: P=0
+r25: P=0
+r26: P=0
+r27: A=Total by Month (Non-Potable) | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0
+r28: A=Notes:  List considered factors impacting demands
+r29: A=1Projections are based on best available data at time of submitting the report and actual ...
+r30: (blank)
+r31: A=Optional (for comparison purposes) | D=Jul | E=Aug | F=Sep | G=Oct | H=Nov | I=Dec | J=Jan | K=Feb | L=Mar | M=Apr | N=May | O=Jun | P=Total
+r32: A=Last year's total demand | P=0
+r33: A=Two years ago total demand | P=0
+r34: A=Three years ago total demand | P=0
+r35: A=Four years ago total demand | P=0
+
+### Sheet "Table 3 Supplies": 31 rows x 17 columns (Excel rows 1..31, columns A..Q)
+merged cells: A8:Q8, A26:B26, A30:B30, A27:Q27, A3:Q3, A19:B19, A20:Q20, A5:A7, P5:P7, A28:Q28, A31:B31, C6:O6, B5:B7, Q5:Q7
+(whole sheet shown; Excel row numbers)
+r1: P== From prior tables
+r2: P== Auto calculated
+r3: A=Table 3:  Water Supplies1
+r4: A=Water Supply | C=Start Year: | E=2022 | I=Volumetric Unit Used2: | L=AF
+r5: A=Drop-down List\nMay use each category multiple times.These are the only water supply categ... | B=Additional Detail on Water Supply | P=Water Quality\n\nDrop-down List | Q=Total Right or Safe Yield* (optional)
+r6: C=Projected Water Supplies - Volume3
+r7: C=Jul | D=Aug | E=Sep | F=Oct | G=Nov | H=Dec | I=Jan | J=Feb | K=Mar | L=Apr | M=May | N=Jun | O=Total by Water Supply Type
+r8: A=Potable Supplies
+r9: O=0
+r10: O=0
+r11: O=0
+r12: O=0
+r13: O=0
+r14: O=0
+r15: O=0
+r16: O=0
+r17: O=0
+r18: O=0
+r19: A=Total by Month (Potable) | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0
+r20: A=Non-Potable Supplies
+r21: O=0
+r22: O=0
+r23: O=0
+r24: O=0
+r25: O=0
+r26: A=Total by Month (Non-Potable) | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | Q=0
+r27: A=Notes: List hydrological and regulatory conditions, infrastructure capabilities, and plaus...
+r28: A=1Projections are based on best available data at time of submitting the report and actual ...
+r29: (blank)
+r30: A=Optional (for comparison purposes) | C=Jul | D=Aug | E=Sep | F=Oct | G=Nov | H=Dec | I=Jan | J=Feb | K=Mar | L=Apr | M=May | N=Jun | O=Total
+r31: A=eAR Reported Total Water Supplies | O=0
+
+### Sheet "Tables 4P & 4NP": 32 rows x 17 columns (Excel rows 1..32, columns A..Q)
+merged cells: A27:N27, A1:J2, Q10:V12, A16:N16, L19:N19, Q26:V28, A11:N11, R5:W7, L2:N2, A32:N32, Q13:V15, Q29:V31, A18:J19
+(whole sheet shown; Excel row numbers)
+r1: L== Auto calculated
+r2: L== From prior tables
+r3: L== For manual input
+r4: A=Table 4(P): Potable Water Shortage Assessment1 | E=Start Year: | F=2022 | H=Volumetric Unit Used2: | L=AF
+r5: B=Jul | C=Aug | D=Sep | E=Oct | F=Nov | G=Dec | H=Jan | I=Feb | J=Mar | K=Apr | L=May | M=Jun3 | N=Total
+r6: A=Anticipated Unconstrained Demand | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r7: A=Anticipated Total Water Supply | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r8: A=Surplus/Shortage w/o WSCP Action | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r9: A=% Surplus/Shortage w/o WSCP Action
+r10: A=State Standard Shortage Level | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | Q=This row would allow Supplier to include a supply augmentation action that may ONLY trigge...
+r11: A=Planned WSCP Actions
+r12: A=Benefit from WSCP:  Supply Augmentation | N=0 | P=<------
+r13: A=Benefit from WSCP:  Demand Reduction | N=0 | P=<------ | Q=This row would allow Supplier to represent the likely reduction in water use expected by t...
+r14: A=Revised Surplus/Shortage with WSCP | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r15: A=% Revised Surplus/Shortage with WSCP
+r16: A=1Assessments are based on best available data at time of submitting the report and actual ...
+r17: (blank)
+r18: L== Auto calculated
+r19: L== From prior tables
+r20: L== For manual input
+r21: A=Table 4(NP): Non-Potable Water Shortage Assessment1 | F=Start Year: | G=2022 | I=Volumetric Unit Used2: | M=AF
+r22: B=Jul | C=Aug | D=Sep | E=Oct | F=Nov | G=Dec | H=Jan | I=Feb | J=Mar | K=Apr | L=May | M=Jun3 | N=Total
+r23: A=Anticipated Unconstrained Demand: Non-Potable | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r24: A=Anticipated Total Water Supply: Non-Potable | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r25: A=Surplus/Shortage w/o WSCP Action: Non-Potable | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r26: A=% Surplus/Shortage w/o WSCP Action: Non-Potable | Q=This row would allow Supplier to include a supply augmentation action that may ONLY trigge...
+r27: A=Planned WSCP Actions
+r28: A=Benefit from WSCP:  Supply Augmentation | N=0 | P=<------
+r29: A=Benefit from WSCP:  Demand Reduction | N=0 | P=<------ | Q=This row would allow Supplier to represent the likely reduction in water use expected by t...
+r30: A=Revised Surplus/Shortage with WSCP | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0
+r31: A=% Revised Surplus/Shortage with WSCP
+r32: A=1Assessments are based on best available data at time of submitting the report and actual ...
+
+### Sheet "Table 5 Actions": 28 rows x 7 columns (Excel rows 1..28, columns A..G)
+merged cells: A1:C1, A2:A4, D2:E3, F2:G3, C2:C4, A5:G5, B2:B4, A28:G28
+(whole sheet shown; Excel row numbers)
+r1: A=Table 5: Planned Water Shortage Response Actions | D=July 1, | E=2022 | F=to    June 30, | G=2023
+r2: A=Anticipated Shortage\nLevel\nDrop-down List of\nState Standard Levels (1 - 6) and Level 0 ... | B=ACTIONS: Demand Reduction, Supply Augmentation,  and Other Actions.\n(Drop-down List)\nThe... | C=Is action  already being implemented?\n(Y/N) | D=How much is action going to reduce the shortage gap? | F=When is shortage response action anticipated to be implemented?
+r3: (blank)
+r4: D=Enter Amount | E=(Drop-down List)\nSelect % or Volume Unit | F=Start Month | G=End Month
+r5: A=Add additional rows as needed
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: (blank)
+r10: (blank)
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: (blank)
+r18: (blank)
+r19: (blank)
+r20: (blank)
+r21: (blank)
+r22: (blank)
+r23: (blank)
+r24: (blank)
+r25: (blank)
+r26: (blank)
+r27: (blank)
+r28: A=NOTES:
+
+### Sheet "Drop Down Lists": 41 rows x 10 columns (Excel rows 1..41, columns A..J)
+(whole sheet shown; Excel row numbers)
+r1: A=95 | B=Table 2 (1) | C=Table 2 (2) | D=Table 3 (1) | E=Table 3 (2) | F=Table 5 (1) | G=Table 5- (2) | H=Table 5 (3) | I=Table 5 (4) | J=Table 5 (5)
+r2: A=Units | B=Demands | C=NP_Treat_LVL | D=Supplies | E=NP_Quality | F=Shortage_LVL | G=Actions | H=Yes/No | I=% vs. Volume | J=Months
+r3: A=AF | B=All Demands | C=Primary | D=Purchased/Imported  Water | E=Primary | F=0 (No Shortage) | G=No Actions | H=Yes | I=% | J=January
+r4: A=MG | B=Single Family | C=Secondary | D=Supply from Storage | E=Secondary | F=1 | G=CII - Commercial kitchens required to use pre-rinse spray valves | H=No | I=AF | J=February
+r5: A=CCF (HCF) | B=Multi-Family | C=Tertiary | D=Groundwater (not desal.) | E=Tertiary | F=2 | G=CII - Lodging establishment must offer opt out of linen service | I=MG | J=March
+r6: B=Commercial | C=Advanced | D=Surface water (not desal.) | E=Advanced | F=3 | G=CII - Other CII restriction or prohibition | I=CCF (HCF) | J=April
+r7: B=Industrial | D=Recycled Water | F=4 | G=CII - Restaurants may only serve water upon request | J=May
+r8: B=Institutional/Governmental | D=Desalinated Groundwater | F=5 | G=Decrease Line Flushing | J=June
+r9: B=Landscape | D=Desalinated Surfacewater | F=6 | G=Exchanges | J=July
+r10: B=Groundwater recharge | D=Stormwater Use | G=Expand Public Information Campaign | J=August
+r11: B=Saline water intrusion barrier | D=Transfers | G=Implement or Modify Drought Rate Structure or Surcharge | J=September
+r12: B=Agricultural irrigation | D=Exchanges | G=Improve Customer Billing | J=October
+r13: B=Wetlands or wildlife habitat | D=Other | G=Increase Frequency of Meter Reading | J=November
+r14: B=Sales to other agencies | G=Increase Water Waste Patrols | J=December
+r15: B=Transfers to other agencies | G=Landscape - Limit landscape irrigation to specific days
+r16: B=Exchanges to other agencies | G=Landscape - Limit landscape irrigation to specific times
+r17: B=Losses | G=Landscape - Other landscape restriction or prohibition
+r18: B=Other Potable | G=Landscape - Prohibit all landscape irrigation
+r19: B=Other Nonpotable | G=Landscape - Prohibit certain types of landscape irrigation
+r20: G=Landscape - Restrict or prohibit runoff from landscape irrigation
+r21: G=Moratorium or Net Zero Demand Increase on New Connections
+r22: G=New Recycled Water
+r23: G=Offer Water Use Surveys
+r24: G=Other - Customers must repair leaks, breaks, and malfunctions in a timely manner
+r25: G=Other - Prohibit use of potable water for construction and dust control
+r26: G=Other - Prohibit use of potable water for washing hard surfaces
+r27: G=Other - Prohibit vehicle washing except at facilities using recycled or recirculating wate...
+r28: G=Other - Require automatic shut of hoses
+r29: G=Other Actions (describe in Notes at bottom of Table)
+r30: G=Other Purchases
+r31: G=Other water feature or swimming pool restriction
+r32: G=Pools - Allow filling of swimming pools only when an appropriate cover is in place.
+r33: G=Pools and Spas - Require covers for pools and spas
+r34: G=Provide Rebates for Landscape Irrigation Efficiency
+r35: G=Provide Rebates for Turf Replacement
+r36: G=Provide Rebates on Plumbing Fixtures and Devices
+r37: G=Rain Seeding
+r38: G=Reduce System Water Loss
+r39: G=Stored Emergency Supply
+r40: G=Transfers
+r41: G=Water Features - Restrict water use for decorative water features, such as fountains

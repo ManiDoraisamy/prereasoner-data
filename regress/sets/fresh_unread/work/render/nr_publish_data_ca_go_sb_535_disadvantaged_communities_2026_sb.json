@@ -1,0 +1,30 @@
+{
+ "file": "nr_publish_data_ca_go_sb_535_disadvantaged_communities_2026_sb.xlsx",
+ "sheets": [
+  {
+   "name": "SB535 census tracts (2026)",
+   "rows": 2705,
+   "cols": 7,
+   "shown_whole": false
+  },
+  {
+   "name": "SB535 tribal areas (BIA)",
+   "rows": 115,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "SB535 tribal areas (BAS)",
+   "rows": 151,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "SB535 tribal areas (consults)",
+   "rows": 6,
+   "cols": 2,
+   "shown_whole": true
+  }
+ ],
+ "chars": 25228
+}

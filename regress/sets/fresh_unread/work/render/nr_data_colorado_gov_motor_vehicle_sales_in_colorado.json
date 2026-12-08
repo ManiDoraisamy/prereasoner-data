@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_colorado_gov_motor_vehicle_sales_in_colorado.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 501,
+   "cols": 4,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 22649
+}

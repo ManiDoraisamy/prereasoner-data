@@ -1,0 +1,65 @@
+FILE nr_esd_wa_gov_labor_force_and_unemployment_current_est.xlsx (Excel workbook) with 2 sheet(s): ["Index", "Labor Force - NSA"]
+
+### Sheet "Index": 13 rows x 1 columns (Excel rows 1..13, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Current resident Labor Force, Employment, Unemployment and Unemployment Rate, not seasonal...
+r2: A=Washington state and labor market areas, 2026
+r3: A=Source: Employment Security Department/LMIR; U.S. Bureau of Labor Statistics, Local Area U...
+r4: A=Last updated: 11/20/2026
+r5: (blank)
+r6: (blank)
+r7: (blank)
+r8: (blank)
+r9: A=Notes/Key:
+r10: A=Detail may not add due to rounding.
+r11: A=Metropolitan Statistical Area: at least one urbanized area of 50,000 or more population, p...
+r12: A=Metropolitan Divisions: smaller groups of counties or equivalent entities defined within a...
+r13: A=Micropolitan Statistical Area: at least one urban cluster of at least 10,000 but less than...
+
+### Sheet "Labor Force - NSA": 45 rows x 13 columns (Excel rows 1..45, columns A..M)
+(whole sheet shown; Excel row numbers)
+r1: A=Labor market areas | B=October 2026 Labor Force | C=October 2026 Employment | D=October 2026 Unemployment | E=October 2026 Unemployment rate | F=September 2026 Labor Force | G=September 2026 Employment | H=September 2026 Unemployment | I=September 2026 Unemployment rate | J=October 2025 Labor Force | K=October 2025 Employment | L=October 2025 Unemployment | M=October 2025 Unemployment rate
+r2: A=Washington | B=4084587 | C=3906255 | D=178332 | E=4.4 | F=4076906 | G=3901956 | H=174950 | I=4.3 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r3: A=Kennewick-Richland, WA Metropolitan Statistical Area | B=152160 | C=146676 | D=5484 | E=3.6 | F=152481 | G=147115 | H=5366 | I=3.5 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r4: A=Benton County, WA | B=105006 | C=101265 | D=3741 | E=3.6 | F=105447 | G=101812 | H=3635 | I=3.4 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r5: A=Franklin County, WA | B=47154 | C=45411 | D=1743 | E=3.7 | F=47034 | G=45303 | H=1731 | I=3.7 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r6: A=Seattle-Tacoma-Bellevue, WA Metropolitan Statistical Area | B=2358268 | C=2243570 | D=114698 | E=4.9 | F=2339902 | G=2226650 | H=113252 | I=4.8 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r7: A=Seattle-Bellevue-Kent, WA Metropolitan Division (King County) | B=1385247 | C=1319008 | D=66239 | E=4.8 | F=1374641 | G=1309398 | H=65243 | I=4.7 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r8: A=Everett, WA Metropolitan Division (Snohomish County) | B=469974 | C=447284 | D=22690 | E=4.8 | F=466721 | G=444181 | H=22540 | I=4.8 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r9: A=Tacoma-Lakewood, WA Metropolitan Division (Pierce County) | B=503047 | C=477278 | D=25769 | E=5.1 | F=498541 | G=473072 | H=25469 | I=5.1 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r10: A=Wenatchee-East Wenatchee, WA Metropolitan Statistical Area | B=63251 | C=61099 | D=2152 | E=3.4 | F=62878 | G=60858 | H=2020 | I=3.2 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r11: A=Chelan County, WA | B=42133 | C=40749 | D=1384 | E=3.3 | F=42189 | G=40896 | H=1293 | I=3.1 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r12: A=Douglas County, WA | B=21118 | C=20350 | D=768 | E=3.6 | F=20689 | G=19962 | H=727 | I=3.5 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r13: A=Spokane-Spokane Valley, WA Metropolitan Statistical Area | B=276564 | C=267093 | D=9471 | E=3.4 | F=279448 | G=270315 | H=9133 | I=3.3 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r14: A=Spokane County, WA | B=258271 | C=249558 | D=8713 | E=3.4 | F=261014 | G=252585 | H=8429 | I=3.2 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r15: A=Pend Oreille County, WA | B=4933 | C=4719 | D=214 | E=4.3 | F=4964 | G=4762 | H=202 | I=4.1 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r16: A=Stevens County, WA | B=18293 | C=17535 | D=758 | E=4.1 | F=18434 | G=17730 | H=704 | I=3.8 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r17: A=Walla Walla, WA Metropolitan Staistical Area (Walla Walla County) | B=29584 | C=28613 | D=971 | E=3.3 | F=29206 | G=28261 | H=945 | I=3.2 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r18: A=Columbia County, WA | B=1727 | C=1661 | D=66 | E=3.8 | F=1716 | G=1661 | H=55 | I=3.2 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r19: A=Othello, WA Micropolitan Statistical Area (Adams County) | B=10691 | C=10356 | D=335 | E=3.1 | F=10240 | G=9898 | H=342 | I=3.3 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r20: A=Lewiston, ID-WA Metropolitan Statistical Area, WA part (Asotin County) | B=9599 | C=9350 | D=249 | E=2.6 | F=9685 | G=9449 | H=236 | I=2.4 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r21: A=Port Angeles, WA Micropolitan Statistical Area (Clallam County) | B=30127 | C=28988 | D=1139 | E=3.8 | F=30450 | G=29409 | H=1041 | I=3.4 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r22: A=Clark County, WA | B=250320 | C=240995 | D=9325 | E=3.7 | F=252904 | G=243753 | H=9151 | I=3.6 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r23: A=Longview, WA Metropolitan Statistical Area (Cowlitz County) | B=46417 | C=44494 | D=1923 | E=4.1 | F=46714 | G=44846 | H=1868 | I=4 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r24: A=Ferry County, WA | B=2340 | C=2217 | D=123 | E=5.3 | F=2385 | G=2255 | H=130 | I=5.5 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r25: A=Garfield County, WA | B=814 | C=785 | D=29 | E=3.6 | F=818 | G=793 | H=25 | I=3.1 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r26: A=Moses Lake, WA Micropolitan Statistical Area (Grant County) | B=46744 | C=44857 | D=1887 | E=4 | F=47415 | G=45542 | H=1873 | I=4 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r27: A=Aberdeen, WA Micropolitan Statistical Area (Grays Harbor County) | B=28777 | C=27473 | D=1304 | E=4.5 | F=29063 | G=27792 | H=1271 | I=4.4 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r28: A=Oak Harbor, WA Micropolitan Statistical Area (Island County) | B=34985 | C=33727 | D=1258 | E=3.6 | F=35718 | G=34526 | H=1192 | I=3.3 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r29: A=Port Townsend, WA Micropolitan Statisical Area (Jefferson County) | B=12243 | C=11763 | D=480 | E=3.9 | F=12278 | G=11846 | H=432 | I=3.5 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r30: A=Bremerton-Silverdale, WA Metropolitan Statistical Area (Kitsap County) | B=119479 | C=115138 | D=4341 | E=3.6 | F=120046 | G=115880 | H=4166 | I=3.5 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r31: A=Ellensburg, WA Micropolitan Statistical Area (Kittitas County) | B=23014 | C=22152 | D=862 | E=3.7 | F=23614 | G=22785 | H=829 | I=3.5 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r32: A=Klickitat County, WA | B=9582 | C=9229 | D=353 | E=3.7 | F=9538 | G=9208 | H=330 | I=3.5 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r33: A=Centralia, WA Micropolitan Statistical Area (Lewis County) | B=33714 | C=32192 | D=1522 | E=4.5 | F=33863 | G=32394 | H=1469 | I=4.3 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r34: A=Lincoln County, WA | B=3911 | C=3741 | D=170 | E=4.3 | F=3970 | G=3813 | H=157 | I=4 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r35: A=Shelton, WA Micropolitan Statistical Area (Mason County | B=25539 | C=24445 | D=1094 | E=4.3 | F=25542 | G=24481 | H=1061 | I=4.2 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r36: A=Okanogan County, WA | B=20295 | C=19593 | D=702 | E=3.5 | F=20026 | G=19351 | H=675 | I=3.4 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r37: A=Pacific County, WA | B=7808 | C=7420 | D=388 | E=5 | F=7901 | G=7539 | H=362 | I=4.6 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r38: A=San Juan County, WA | B=8065 | C=7823 | D=242 | E=3 | F=8362 | G=8140 | H=222 | I=2.7 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r39: A=Mount Vernon-Anacortes, WA Metropolitan Statistical Area (Skagit County) | B=60075 | C=57773 | D=2302 | E=3.8 | F=60299 | G=58066 | H=2233 | I=3.7 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r40: A=Skamania County, WA | B=5768 | C=5563 | D=205 | E=3.6 | F=5816 | G=5610 | H=206 | I=3.5 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r41: A=Olympia-Tumwater, WA Metropolitan Statistical Area (Thurston County) | B=142714 | C=137739 | D=4975 | E=3.5 | F=143782 | G=138932 | H=4850 | I=3.4 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r42: A=Wahkiakum County, WA | B=1172 | C=1101 | D=71 | E=6.1 | F=1182 | G=1115 | H=67 | I=5.7 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r43: A=Bellingham, WA Metropolitan Statistical Area (Whatcom County) | B=113561 | C=109493 | D=4068 | E=3.6 | F=113375 | G=109392 | H=3983 | I=3.5 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r44: A=Pullman, WA Micropolitan Statistical Area (Whitman County) | B=21589 | C=20871 | D=718 | E=3.3 | F=22098 | G=21379 | H=719 | I=3.3 | J=#N/A | K=#N/A | L=#N/A | M=#N/A
+r45: A=Yakima, WA Metropolitan Statistical Area (Yakima County) | B=128758 | C=123544 | D=5214 | E=4 | F=129227 | G=124140 | H=5087 | I=3.9 | J=#N/A | K=#N/A | L=#N/A | M=#N/A

@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_montgomerycou_commercial_permits.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 15769,
+   "cols": 20,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 31443
+}

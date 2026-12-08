@@ -1,0 +1,15 @@
+{
+ "id": "nr_data_providenceri_fy2015_city_employee_salary_schedule",
+ "answers": [
+  {
+   "id": "nr_data_providenceri_fy2015_city_employee_salary_schedule#5",
+   "answer": "[\"Dir. of Economic Development\", \"General Manager, WSB\", \"Commissioner,Public Safety\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy2015_city_employee_salary_schedule.csv')\nresult = df.nlargest(3, 'Maximum Salary')['Employee Title'].tolist()"
+  },
+  {
+   "id": "nr_data_providenceri_fy2015_city_employee_salary_schedule#6",
+   "answer": "Police",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy2015_city_employee_salary_schedule.csv')\nresult = df.groupby('Department')['Employee Title'].nunique().idxmax()"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_montgomerycou_contracts",
+ "file": "nr_data_montgomerycou_contracts.csv",
+ "questions": [
+  {
+   "question": "non-profit contracts count",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "517",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\nresult = int((df['Non-Profit'] == 'Yes').sum())",
+   "qid": "nr_data_montgomerycou_contracts#1",
+   "pass1": true,
+   "result": 517,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "informal contracts total (mini contract and small purchase)",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "107",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\nresult = int(df['ContractType'].isin(['Informal - Mini Contract', 'Informal - Small Purchase']).sum())",
+   "qid": "nr_data_montgomerycou_contracts#2",
+   "pass1": true,
+   "result": 107,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total number of construction contracts, combining both RFP and IFB construction solicitations?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "48",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\nresult = int(df['ContractType'].isin(['RFP - Construction', 'IFB - Construction']).sum())",
+   "qid": "nr_data_montgomerycou_contracts#3",
+   "pass1": true,
+   "result": 48,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What percentage of all county contracts are subject to living wage requirements, rounded to one decimal place?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "30.6",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\nresult = round(float((df['Living Wage Contracts'] == 'Yes').mean() * 100), 1)",
+   "qid": "nr_data_montgomerycou_contracts#4",
+   "pass1": true,
+   "result": 30.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "department with most contracts",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Department of Recreation",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\nresult = str(df['DeptName'].value_counts().idxmax())",
+   "qid": "nr_data_montgomerycou_contracts#5",
+   "pass1": true,
+   "result": "Department of Recreation",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three contract types appear most frequently in the county records?",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Open Solicitation\", \"RFP - Non-Construction\", \"Non-Competitive - Council Resolution\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_contracts.csv')\nresult = df['ContractType'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_montgomerycou_contracts#6",
+   "pass1": true,
+   "result": [
+    "Open Solicitation",
+    "RFP - Non-Construction",
+    "Non-Competitive - Council Resolution"
+   ],
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

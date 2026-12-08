@@ -1,0 +1,18 @@
+{
+ "file": "nr_health_state_mn_us_kindergarten_immunization_district_level.xlsx",
+ "sheets": [
+  {
+   "name": "Notes",
+   "rows": 16,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "K_District",
+   "rows": 452,
+   "cols": 24,
+   "shown_whole": false
+  }
+ ],
+ "chars": 30168
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_mesaaz_gov_light_rail_ridership",
+ "answers": [
+  {
+   "id": "nr_data_mesaaz_gov_light_rail_ridership#1",
+   "answer": "133159",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\nresult = int(df[(df['Month'] == 'Apr') & (df['Calendar Year'] == 2026)]['Riders'].sum())"
+  },
+  {
+   "id": "nr_data_mesaaz_gov_light_rail_ridership#2",
+   "answer": "17833",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\nresult = int(round(df[(df['Month'] == 'May') & (df['Calendar Year'] == 2026)]['Riders'].mean()))"
+  },
+  {
+   "id": "nr_data_mesaaz_gov_light_rail_ridership#3",
+   "answer": "208",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\nresult = int((df['Station'] == 'Sycamore').sum())"
+  },
+  {
+   "id": "nr_data_mesaaz_gov_light_rail_ridership#4",
+   "answer": "119367",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\nresult = int(df[(df['Month'] == 'Jun') & (df['Calendar Year'] == 2026)]['Riders'].sum())"
+  },
+  {
+   "id": "nr_data_mesaaz_gov_light_rail_ridership#5",
+   "answer": "Gilbert Rd",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\nmay_2026 = df[(df['Month'] == 'May') & (df['Calendar Year'] == 2026)]\nresult = str(may_2026.sort_values(by='Riders', ascending=False).iloc[0]['Station'])"
+  },
+  {
+   "id": "nr_data_mesaaz_gov_light_rail_ridership#6",
+   "answer": "[\"Gilbert Rd\", \"Stapley\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_mesaaz_gov_light_rail_ridership.csv')\nresult = list(df['Station'].value_counts().nsmallest(2).index)"
+  }
+ ]
+}

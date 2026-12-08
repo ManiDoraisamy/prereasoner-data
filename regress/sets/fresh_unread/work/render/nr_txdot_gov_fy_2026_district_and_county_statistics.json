@@ -1,0 +1,228 @@
+{
+ "file": "nr_txdot_gov_fy_2026_district_and_county_statistics.xlsx",
+ "sheets": [
+  {
+   "name": "County Statistics",
+   "rows": 260,
+   "cols": 33,
+   "shown_whole": false
+  },
+  {
+   "name": "District Statistics",
+   "rows": 31,
+   "cols": 31,
+   "shown_whole": true
+  },
+  {
+   "name": "District Contact Info",
+   "rows": 28,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "District Square Miles - Vehicle",
+   "rows": 31,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "Square Miles Detail",
+   "rows": 257,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Population and Vehicle Miles",
+   "rows": 34,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "District Centerline Miles",
+   "rows": 32,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "District Expenditures",
+   "rows": 30,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "District Employees",
+   "rows": 32,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Division Employees",
+   "rows": 27,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Texas Counties",
+   "rows": 257,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "County Square Miles and Vehicle",
+   "rows": 260,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "County Population Vehicle Miles",
+   "rows": 263,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "County Centerline - Lane Miles ",
+   "rows": 261,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "County Expenditures",
+   "rows": 259,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "Aviation Grants Summary",
+   "rows": 3,
+   "cols": 1,
+   "shown_whole": null
+  },
+  {
+   "name": "Airport Capital Improvement",
+   "rows": 103,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Routine Airport Maintenance",
+   "rows": 275,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Public Transportations Grants",
+   "rows": 18,
+   "cols": 1,
+   "shown_whole": null
+  },
+  {
+   "name": "Public Transportation Awards",
+   "rows": 96,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "State Infrastructure Bank (SIB)",
+   "rows": 7,
+   "cols": 1,
+   "shown_whole": null
+  },
+  {
+   "name": "County SIB Loans",
+   "rows": 15,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "County SIB Loan Detail",
+   "rows": 80,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "District SIB Loans",
+   "rows": 11,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "District SIB Loan Detail",
+   "rows": 27,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Traffic Safety Program",
+   "rows": 9,
+   "cols": 1,
+   "shown_whole": null
+  },
+  {
+   "name": "Traffic Safety Program Grants",
+   "rows": 17,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "Pass Through Toll Agreements",
+   "rows": 46,
+   "cols": 5,
+   "shown_whole": null
+  },
+  {
+   "name": "State Highway Fund",
+   "rows": 85,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "TX Mobility Fund",
+   "rows": 41,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Construction Completed on Time",
+   "rows": 204,
+   "cols": 7,
+   "shown_whole": null
+  },
+  {
+   "name": "Construction Complete on Budget",
+   "rows": 203,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Eminent Domain",
+   "rows": 274,
+   "cols": 16384,
+   "shown_whole": null
+  },
+  {
+   "name": "Appraisal Fees By County",
+   "rows": 57,
+   "cols": 2,
+   "shown_whole": null
+  },
+  {
+   "name": "Right of Way Acquisition Fees",
+   "rows": 102,
+   "cols": 2,
+   "shown_whole": null
+  },
+  {
+   "name": "Public Relations Contracts",
+   "rows": 7,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "Travel Information Programs",
+   "rows": 13,
+   "cols": 1,
+   "shown_whole": null
+  }
+ ],
+ "chars": 287223
+}

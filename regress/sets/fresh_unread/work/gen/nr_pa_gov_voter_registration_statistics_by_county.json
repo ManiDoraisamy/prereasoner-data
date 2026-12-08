@@ -1,0 +1,66 @@
+{
+ "id": "nr_pa_gov_voter_registration_statistics_by_county",
+ "file": "nr_pa_gov_voter_registration_statistics_by_county.xlsx",
+ "questions": [
+  {
+   "question": "How many Pennsylvania counties have more than 100,000 registered Republican voters?",
+   "sheet": "Reg Voter",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_voter_registration_statistics_by_county.xlsx', sheet_name='Reg Voter', skiprows=1)\ndf = df[df['CountyName'].notna() & (df['CountyName'] != 'Totals:')]\nresult = int((df['Rep'] > 100000).sum())",
+   "qid": "nr_pa_gov_voter_registration_statistics_by_county#1"
+  },
+  {
+   "question": "pa registered voters no affiliation county average",
+   "sheet": "Reg Voter",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "17983.88",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_voter_registration_statistics_by_county.xlsx', sheet_name='Reg Voter', skiprows=1)\ndf = df[df['CountyName'].notna() & (df['CountyName'] != 'Totals:')]\nresult = round(float(df['No Aff'].mean()), 2)",
+   "qid": "nr_pa_gov_voter_registration_statistics_by_county#2"
+  },
+  {
+   "question": "Across counties where Democratic voters outnumber Republican voters, what is the combined count of voters with no party affiliation?",
+   "sheet": "Reg Voter",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "544976",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_voter_registration_statistics_by_county.xlsx', sheet_name='Reg Voter', skiprows=1)\ndf = df[df['CountyName'].notna() & (df['CountyName'] != 'Totals:')]\ndem_greater = df[df['Dem'] > df['Rep']]\nresult = int(dem_greater['No Aff'].sum())",
+   "qid": "nr_pa_gov_voter_registration_statistics_by_county#3"
+  },
+  {
+   "question": "total inactive rep voters in counties with over 5000 inactive dems",
+   "sheet": "Active-Inactive",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "97920",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_voter_registration_statistics_by_county.xlsx', sheet_name='Active-Inactive', skiprows=1)\n# Columns: County, Active (Dem), Inactive (Dem), Active (Rep), Inactive (Rep), Active (Other), Inactive (Other)\ndf.columns = ['County', 'Dem_Active', 'Dem_Inactive', 'Rep_Active', 'Rep_Inactive', 'Other_Active', 'Other_Inactive']\ndf = df[df['County'].notna() & ~df['County'].str.contains('Total', case=False, na=False)]\nfiltered = df[df['Dem_Inactive'] > 5000]\nresult = int(filtered['Rep_Inactive'].sum())",
+   "qid": "nr_pa_gov_voter_registration_statistics_by_county#4"
+  },
+  {
+   "question": "top 3 counties by young voters aged 18 to 24",
+   "sheet": "All by Age",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"PHILADELPHIA\", \"ALLEGHENY\", \"MONTGOMERY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_voter_registration_statistics_by_county.xlsx', sheet_name='All by Age')\ndf = df[df['County'].notna() & ~df['County'].str.contains('Total', case=False, na=False)]\ntop3 = df.sort_values(by='18 to 24', ascending=False).head(3)['County'].tolist()\nresult = [str(c).strip() for c in top3]",
+   "qid": "nr_pa_gov_voter_registration_statistics_by_county#5"
+  },
+  {
+   "question": "Did Allegheny County have more registered Democrats than Philadelphia in the 75 and older age bracket?",
+   "sheet": "Dem by Age",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_voter_registration_statistics_by_county.xlsx', sheet_name='Dem by Age')\ndf = df[df['County'].notna()]\nallegheny_val = df.loc[df['County'] == 'ALLEGHENY', '75+'].values[0]\nphilly_val = df.loc[df['County'] == 'PHILADELPHIA', '75+'].values[0]\nresult = 'yes' if allegheny_val > philly_val else 'no'",
+   "qid": "nr_pa_gov_voter_registration_statistics_by_county#6"
+  }
+ ]
+}

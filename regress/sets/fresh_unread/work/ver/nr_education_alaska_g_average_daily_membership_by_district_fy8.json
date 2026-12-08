@@ -1,0 +1,35 @@
+{
+ "id": "nr_education_alaska_g_average_daily_membership_by_district_fy8",
+ "answers": [
+  {
+   "id": "nr_education_alaska_g_average_daily_membership_by_district_fy8#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_average_daily_membership_by_district_fy8.xlsx', sheet_name='ADM History thru FY2026', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndf = df.iloc[header_row + 1:].copy()\n\n# Exclude totals / non-district rows\ntotals_idx = df[df['DISTRICT'].astype(str).str.strip().str.upper().isin(['TOTALS', 'END OF TABLE'])].index\nif len(totals_idx) > 0:\n    df = df.loc[:totals_idx[0] - 1]\n\nfy2026_col = [c for c in df.columns if 'FY2026' in c][0]\ndf[fy2026_col] = pd.to_numeric(df[fy2026_col], errors='coerce')\nresult = int((df[fy2026_col] >= 5000).sum())"
+  },
+  {
+   "id": "nr_education_alaska_g_average_daily_membership_by_district_fy8#2",
+   "answer": "87860.45",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_average_daily_membership_by_district_fy8.xlsx', sheet_name='ADM History thru FY2026', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndf = df.iloc[header_row + 1:].copy()\n\ntotals_idx = df[df['DISTRICT'].astype(str).str.strip().str.upper().isin(['TOTALS', 'END OF TABLE'])].index\nif len(totals_idx) > 0:\n    df = df.loc[:totals_idx[0] - 1]\n\nfy2026_col = [c for c in df.columns if 'FY2026' in c][0]\ndf[fy2026_col] = pd.to_numeric(df[fy2026_col], errors='coerce')\nresult = float(df[df[fy2026_col] > 5000][fy2026_col].sum())"
+  },
+  {
+   "id": "nr_education_alaska_g_average_daily_membership_by_district_fy8#3",
+   "answer": "1816.55625",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_average_daily_membership_by_district_fy8.xlsx', sheet_name='ADM History thru FY2026', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndf = df.iloc[header_row + 1:].copy()\n\ntotals_idx = df[df['DISTRICT'].astype(str).str.strip().str.upper().isin(['TOTALS', 'END OF TABLE'])].index\nif len(totals_idx) > 0:\n    df = df.loc[:totals_idx[0] - 1]\n\nfy2024_col = [c for c in df.columns if 'FY2024' in c][0]\ndf[fy2024_col] = pd.to_numeric(df[fy2024_col], errors='coerce')\nfiltered = df[(df[fy2024_col] >= 1000) & (df[fy2024_col] <= 3000)][fy2024_col]\nresult = float(filtered.mean())"
+  },
+  {
+   "id": "nr_education_alaska_g_average_daily_membership_by_district_fy8#4",
+   "answer": "1024.83",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_average_daily_membership_by_district_fy8.xlsx', sheet_name='ADM History thru FY2026', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndf = df.iloc[header_row + 1:].copy()\n\ntotals_idx = df[df['DISTRICT'].astype(str).str.strip().str.upper().isin(['TOTALS', 'END OF TABLE'])].index\nif len(totals_idx) > 0:\n    df = df.loc[:totals_idx[0] - 1]\n\nfy2015_col = [c for c in df.columns if 'FY2015' in c][0]\ndf[fy2015_col] = pd.to_numeric(df[fy2015_col], errors='coerce')\nfiltered = df[(df[fy2015_col] >= 100) & (df[fy2015_col] <= 200)][fy2015_col]\nresult = float(filtered.sum())"
+  },
+  {
+   "id": "nr_education_alaska_g_average_daily_membership_by_district_fy8#5",
+   "answer": "[\"ANCHORAGE\", \"MATSU\", \"FAIRBANKS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_average_daily_membership_by_district_fy8.xlsx', sheet_name='ADM History thru FY2026', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndf = df.iloc[header_row + 1:].copy()\n\ntotals_idx = df[df['DISTRICT'].astype(str).str.strip().str.upper().isin(['TOTALS', 'END OF TABLE'])].index\nif len(totals_idx) > 0:\n    df = df.loc[:totals_idx[0] - 1]\n\nfy2026_col = [c for c in df.columns if 'FY2026' in c][0]\ndf[fy2026_col] = pd.to_numeric(df[fy2026_col], errors='coerce')\ntop3 = df.nlargest(3, fy2026_col)\nresult = top3['DISTRICT'].tolist()"
+  },
+  {
+   "id": "nr_education_alaska_g_average_daily_membership_by_district_fy8#6",
+   "answer": "MATSU",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_education_alaska_g_average_daily_membership_by_district_fy8.xlsx', sheet_name='ADM History thru FY2026', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'DISTRICT'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndf = df.iloc[header_row + 1:].copy()\n\nfy2026_col = [c for c in df.columns if 'FY2026' in c][0]\ndf[fy2026_col] = pd.to_numeric(df[fy2026_col], errors='coerce')\n\nsubset = df[df['DISTRICT'].astype(str).str.strip().str.upper().isin(['FAIRBANKS', 'MATSU'])]\nwinner = subset.loc[subset[fy2026_col].idxmax(), 'DISTRICT']\nresult = str(winner)"
+  }
+ ]
+}

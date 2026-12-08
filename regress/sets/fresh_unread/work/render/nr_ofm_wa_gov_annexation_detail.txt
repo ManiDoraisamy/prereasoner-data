@@ -1,0 +1,151 @@
+FILE nr_ofm_wa_gov_annexation_detail.xlsx (Excel workbook) with 2 sheet(s): ["Readme", "Annexations"]
+
+### Sheet "Readme": 43 rows x 1 columns (Excel rows 1..43, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Annexations, Incorporations and Other Municipal Boundary Changes
+r2: A=Office of Financial Management, Forecasting and Research Division
+r3: (blank)
+r4: (blank)
+r5: A=For revenue distribution purposes, OFM's April 1 population estimates are updated quarterl...
+r6: (blank)
+r7: A=Annexation filing dates are the last working day of November (1st quarter), February (2nd ...
+r8: A=quarter).
+r9: (blank)
+r10: A=Revenue disbursement starts the following calendar quarter.
+r11: (blank)
+r12: (blank)
+r13: A=Definitions:
+r14: (blank)
+r15: A=.... Federal Information Processing Standards (FIPS). A code that uniquely identifies geog...
+r16: (blank)
+r17: A=.... Boundary and Annexation Survey (BAS): A survey conducted by the U.S. Census Bureau us...
+r18: A=data sets.
+r19: (blank)
+r20: A=.... Amending Ordinance: An ordinance that amends a previously enacted ordinance. OFM only...
+r21: A=boundary changes and changes to the effective date.
+r22: (blank)
+r23: A=.... Annexation Parcel Number: Identifier for each non-contiguous area annexed under a sin...
+r24: (blank)
+r25: A=.... Incorporation: New incorporation of a city or town.
+r26: (blank)
+r27: A=.... Historical Annexation: An annexation whose land area was already within the city/town...
+r28: (blank)
+r29: A=.... Boundary Line Adjustment: A boundary change between two or more governmental entities...
+r30: (blank)
+r31: A=.... Street Annexation: A boundary change that consists entirely of roadway right-of-way.
+r32: (blank)
+r33: A=.... Deannexation: A boundary change resulting in the removal of land area from an incorpo...
+r34: (blank)
+r35: (blank)
+r36: A=Notes:
+r37: (blank)
+r38: A=.... An area measurement can sometimes be negative due to deannexation or boundary line ad...
+r39: (blank)
+r40: A=.... Areas less than 0.005 square miles are shown as 0.00 square miles in this table due t...
+r41: (blank)
+r42: (blank)
+r43: A=Last modified: 2026-03-23
+
+### Sheet "Annexations": 6655 rows x 25 columns (Excel rows 1..6655, columns A..Y)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Annexations, Incorporations and Other Municipal Boundary Changes
+r2: A=Office of Financial Management, Forecasting and Research Division
+r3: (blank)
+r4: A=County Name | B=County FIPS Code | C=City Name | D=City FIPS Code | E=BAS Entity Code | F=Original Ordinance | G=Amending Ordinance | H=Annexation Parcel Number | I=Area (Acres) | J=Effective Date | K=OFM Approval Date | L=OFM April 1 Estimate Year | M=OFM April 1 Estimate Decade | N=OFM File Number | O=Total Population | P=Household Population | Q=Group Quarter Population | R=Total Housing Units | S=Occupied Housing Units | T=Type: Incorporation | U=Type: Historical Annexation | V=Type: Boundary Line Adjustment | W=Type: Street Annexation | X=Type: Deannexation | Y=Comments
+r5: A=Adams | B=001 | C=Lind | D=39510 | E=1530039510 | F=07-01 | G=. | H=1 | I=0.45 | J=2007-04-05 | K=2009-02-24 | L=2009 | M=2000 | N=2009-25 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r6: A=Adams | B=001 | C=Lind | D=39510 | E=1530039510 | F=11-03 | G=. | H=1 | I=34.37 | J=2011-11-01 | K=2012-01-06 | L=2012 | M=2010 | N=2012-2 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r7: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=647 | G=. | H=1 | I=40 | J=1982-02-16 | K=1982-03-31 | L=1982 | M=1980 | N=1982-29 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r8: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=774 | G=. | H=1 | I=11.73 | J=1988-04-04 | K=1988-05-27 | L=1989 | M=1980 | N=1988-42 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r9: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=821 | G=. | H=1 | I=20 | J=1990-03-26 | K=1990-03-26 | L=1990 | M=1980 | N=1990-50 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r10: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=841 | G=. | H=1 | I=20 | J=1991-04-01 | K=1991-04-03 | L=1992 | M=1990 | N=1991-84 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r11: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=893 | G=. | H=1 | I=269 | J=1993-03-01 | K=1993-03-31 | L=1993 | M=1990 | N=1993-42 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r12: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=931 | G=. | H=1 | I=20 | J=1994-10-17 | K=1994-11-29 | L=1995 | M=1990 | N=1994-157 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r13: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=984 | G=. | H=1 | I=44.6 | J=1996-07-22 | K=1996-08-29 | L=1997 | M=1990 | N=1996-135 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r14: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=984 | G=. | H=2 | I=15 | J=1996-07-22 | K=1996-08-29 | L=1997 | M=1990 | N=1996-135 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r15: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=977 | G=. | H=1 | I=22 | J=1996-02-19 | K=1996-05-29 | L=1997 | M=1990 | N=1996-67 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r16: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1016 | G=. | H=1 | I=52.81 | J=1998-06-08 | K=1998-08-27 | L=1999 | M=1990 | N=1998-71 | O=2 | P=2 | Q=0 | R=1 | S=1 | T=0 | U=0 | V=0 | W=0 | X=0
+r17: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1068 | G=. | H=1 | I=12 | J=2000-09-11 | K=2000-09-29 | L=2001 | M=2000 | N=2000-102 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r18: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1068 | G=. | H=2 | I=60 | J=2000-09-11 | K=2000-09-29 | L=2001 | M=2000 | N=2000-102 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r19: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1050 | G=. | H=1 | I=31.37 | J=2000-02-07 | K=2000-02-11 | L=2000 | M=1990 | N=2000-12 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r20: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1053 | G=. | H=1 | I=83 | J=2000-04-10 | K=2000-05-30 | L=2001 | M=2000 | N=2000-51 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r21: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1086 | G=. | H=1 | I=1.05 | J=2001-04-09 | K=2001-05-30 | L=2002 | M=2000 | N=2001-104 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=1 | X=0
+r22: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1097 | G=. | H=1 | I=20.8 | J=2001-10-30 | K=2001-11-29 | L=2002 | M=2000 | N=2001-167 | O=2 | P=2 | Q=0 | R=1 | S=1 | T=0 | U=0 | V=0 | W=0 | X=0
+r23: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1139 | G=. | H=1 | I=34.8 | J=2003-01-21 | K=2003-02-25 | L=2003 | M=2000 | N=2003-20 | O=2 | P=2 | Q=0 | R=1 | S=1 | T=0 | U=0 | V=0 | W=0 | X=0
+r24: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1242 | G=. | H=1 | I=77 | J=2007-08-01 | K=2007-08-31 | L=2008 | M=2000 | N=2007-175 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r25: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1262 | G=. | H=1 | I=153.07 | J=2007-12-19 | K=2008-02-25 | L=2008 | M=2000 | N=2008-11 | O=2 | P=2 | Q=0 | R=1 | S=1 | T=0 | U=0 | V=0 | W=0 | X=0
+r26: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1149 | G=. | H=1 | I=0.7 | J=2003-04-01 | K=2012-06-21 | L=2013 | M=2010 | N=2012-40 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=1 | W=0 | X=0 | Y=County agreement is in a letter.
+r27: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1362 | G=. | H=1 | I=39 | J=2012-05-29 | K=2012-08-27 | L=2013 | M=2010 | N=2012-57 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r28: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1345 | G=. | H=1 | I=40 | J=2011-07-12 | K=2012-08-29 | L=2013 | M=2010 | N=2012-65 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r29: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1426 | G=. | H=1 | I=3.79 | J=2015-02-24 | K=2015-03-09 | L=2015 | M=2010 | N=2015-14 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=1 | X=0
+r30: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1429 | G=. | H=1 | I=20 | J=2015-04-28 | K=2015-05-14 | L=2016 | M=2010 | N=2015-26 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r31: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1439 | G=. | H=1 | I=16.4 | J=2015-10-13 | K=2016-02-02 | L=2016 | M=2010 | N=2016-8 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r32: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1439 | G=1460 | H=1 | I=0 | J=2016-01-26 | K=2016-02-02 | L=2016 | M=2010 | N=2016-8 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=Amends legal description.
+r33: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1530 | G=. | H=1 | I=0.97 | J=2019-06-21 | K=2019-06-26 | L=2020 | M=2010 | N=2019-37 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r34: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1583 | G=. | H=1 | I=38.69 | J=2022-11-11 | K=2022-11-11 | L=2023 | M=2020 | N=2022-48 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r35: A=Adams | B=001 | C=Othello | D=52215 | E=1530052215 | F=1583 | G=. | H=2 | I=18.42 | J=2022-11-11 | K=2022-11-11 | L=2023 | M=2020 | N=2022-48 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+... sampled rows:
+r1186: A=Clark | B=011 | C=Vancouver | D=74060 | E=1530074060 | F=M-3742 | G=. | H=4 | I=47.46 | J=2006-05-18 | K=2006-08-03 | L=2007 | M=2000 | N=2006-96 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r1462: A=Franklin | B=021 | C=Connell | D=14485 | E=1530014485 | F=456 | G=. | H=1 | I=4 | J=1981-03-31 | K=1981-03-31 | L=1981 | M=1980 | N=1981-21 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r1510: A=Franklin | B=021 | C=Pasco | D=53545 | E=1530053545 | F=2783 | G=. | H=1 | I=1.7 | J=1990-08-30 | K=1990-11-13 | L=1991 | M=1990 | N=1990-144 | O=5 | P=5 | Q=0 | R=2 | S=2 | T=0 | U=0 | V=0 | W=0 | X=0
+r1861: A=Grant | B=025 | C=Soap Lake | D=65345 | E=1530065345 | F=807 | G=. | H=1 | I=1 | J=1993-08-20 | K=1993-11-30 | L=1994 | M=1990 | N=1993-162 | O=3 | P=3 | Q=0 | R=1 | S=1 | T=0 | U=0 | V=0 | W=0 | X=0
+r1909: A=Grays Harbor | B=027 | C=Elma | D=21450 | E=1530021450 | F=926 | G=. | H=1 | I=13.04 | J=1994-05-17 | K=1994-08-31 | L=1995 | M=1990 | N=1994-140 | O=3 | P=3 | Q=0 | R=2 | S=1 | T=0 | U=0 | V=0 | W=0 | X=0
+r2486: A=King | B=033 | C=Issaquah | D=33805 | E=1530033805 | F=1881 | G=. | H=1 | I=260 | J=1991-02-19 | K=1991-03-28 | L=1991 | M=1990 | N=1991-76 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r2650: A=King | B=033 | C=North Bend | D=49485 | E=1530049485 | F=1287 | G=. | H=3 | I=30.54 | J=2007-10-15 | K=2009-02-10 | L=2009 | M=2000 | N=2009-7 | O=20 | P=20 | Q=0 | R=12 | S=12 | T=0 | U=0 | V=0 | W=0 | X=0
+r2716: A=King | B=033 | C=Redmond | D=57535 | E=1530057535 | F=2048 | G=2133 | H=1 | I=0 | J=2002-08-29 | K=2002-10-25 | L=2003 | M=2000 | N=2002-75 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=Amends legal description.
+r2722: A=King | B=033 | C=Redmond | D=57535 | E=1530057535 | F=2247 | G=. | H=1 | I=13 | J=2005-01-15 | K=2005-02-23 | L=2005 | M=2000 | N=2005-23 | O=282 | P=282 | Q=0 | R=96 | S=96 | T=0 | U=0 | V=0 | W=0 | X=0
+r2918: A=King | B=033 | C=Woodinville | D=79590 | E=1530079590 | F=90 | G=. | H=1 | I=2.6 | J=1994-06-25 | K=1996-11-25 | L=1997 | M=1990 | N=1996-157 | O=18 | P=18 | Q=0 | R=6 | S=6 | T=0 | U=0 | V=0 | W=0 | X=0
+r3092: A=Kittitas | B=037 | C=Cle Elum | D=12945 | E=1530012945 | F=1045 | G=. | H=1 | I=10.12 | J=1996-10-22 | K=1997-02-19 | L=1997 | M=1990 | N=1997-24 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r3318: A=Klickitat | B=039 | C=White Salmon | D=78330 | E=1530078330 | F=1987-12-494 | G=. | H=1 | I=2.66 | J=1988-02-16 | K=1988-02-29 | L=1988 | M=1980 | N=1988-15 | O=4 | P=4 | Q=0 | R=1 | S=1 | T=0 | U=0 | V=0 | W=0 | X=0
+r3333: A=Klickitat | B=039 | C=White Salmon | D=78330 | E=1530078330 | F=1999-12-690 | G=. | H=1 | I=3.91 | J=1999-12-28 | K=2000-02-02 | L=2000 | M=1990 | N=2000-7 | O=7 | P=7 | Q=0 | R=3 | S=3 | T=0 | U=0 | V=0 | W=0 | X=0
+r3704: A=Okanogan | B=047 | C=Oroville | D=51970 | E=1530051970 | F=558 | G=. | H=1 | I=1.49 | J=1999-07-18 | K=1999-08-30 | L=2000 | M=1990 | N=1999-80 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r3896: A=Pierce | B=053 | C=Auburn | D=03180 | E=1530003180 | F=5487 | G=5501 | H=1 | I=0 | J=2001-01-24 | K=2001-07-06 | L=2002 | M=2000 | N=2001-116 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=Amends legal description.
+r4390: A=Skamania | B=059 | C=Stevenson | D=67875 | E=1530067875 | F=940 | G=. | H=1 | I=4.55 | J=1998-02-02 | K=1998-02-27 | L=1998 | M=1990 | N=1998-34 | O=4 | P=4 | Q=0 | R=2 | S=2 | T=0 | U=0 | V=0 | W=0 | X=0
+r4404: A=Snohomish | B=061 | C=Arlington | D=02585 | E=1530002585 | F=933-A | G=. | H=1 | I=7.67 | J=1988-08-29 | K=1988-11-27 | L=1989 | M=1980 | N=1988-76 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r4503: A=Snohomish | B=061 | C=Edmonds | D=20750 | E=1530020750 | F=2123 | G=. | H=1 | I=64.4 | J=1980-02-25 | K=1980-02-28 | L=1980 | M=1970 | N=1980-41 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r4620: A=Snohomish | B=061 | C=Granite Falls | D=27995 | E=1530027995 | F=576 | G=. | H=1 | I=59.38 | J=1997-02-03 | K=1997-02-18 | L=1997 | M=1990 | N=1997-18 | O=7 | P=7 | Q=0 | R=3 | S=3 | T=0 | U=0 | V=0 | W=0 | X=0
+r4675: A=Snohomish | B=061 | C=Lake Stevens | D=37900 | E=1530037900 | F=1053 | G=. | H=1 | I=37 | J=2019-05-20 | K=2020-01-23 | L=2020 | M=2010 | N=2020-5 | O=141 | P=141 | Q=0 | R=46 | S=38 | T=0 | U=0 | V=0 | W=0 | X=0
+r4897: A=Snohomish | B=061 | C=Monroe | D=46685 | E=1530046685 | F=970 | G=. | H=1 | I=6 | J=1991-06-10 | K=1991-06-11 | L=1992 | M=1990 | N=1991-185 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r5316: A=Stevens | B=065 | C=Marcus | D=43395 | E=1530043395 | F=422 | G=. | H=1 | I=0.84 | J=2006-07-24 | K=2013-11-22 | L=2014 | M=2010 | N=2013-40 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=0 | W=0 | X=0
+r5452: A=Thurston | B=067 | C=Rainier | D=57220 | E=1530057220 | F=407 | G=. | H=1 | I=19.3 | J=1999-04-29 | K=2000-11-30 | L=2001 | M=2000 | N=2000-124 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=1 | V=0 | W=0 | X=0 | Y=Pop/HU edited to zero. Included in Census 2000 boundaries.
+r5770: A=Walla Walla | B=071 | C=Walla Walla | D=75775 | E=1530075775 | F=A3522 | G=A3522Correct | H=1 | I=1.13 | J=1989-12-15 | K=1989-12-30 | L=1990 | M=1980 | N=1987-136 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0 | Y=Correction.
+r5916: A=Whatcom | B=073 | C=Blaine | D=06505 | E=1530006505 | F=14-2857 | G=. | H=1 | I=15 | J=2014-08-07 | K=2016-08-29 | L=2017 | M=2010 | N=2016-49 | O=14 | P=14 | Q=0 | R=2 | S=2 | T=0 | U=0 | V=0 | W=0 | X=0
+r5968: A=Whatcom | B=073 | C=Ferndale | D=23620 | E=1530023620 | F=1072 | G=. | H=1 | I=136 | J=1995-01-03 | K=1995-03-28 | L=1995 | M=1990 | N=1995-67 | O=42 | P=42 | Q=0 | R=19 | S=19 | T=0 | U=0 | V=0 | W=0 | X=0
+r5994: A=Whatcom | B=073 | C=Ferndale | D=23620 | E=1530023620 | F=2228 | G=. | H=1 | I=110 | J=2023-08-15 | K=2023-10-27 | L=2024 | M=2020 | N=2023-48 | O=11 | P=11 | Q=0 | R=7 | S=4 | T=0 | U=0 | V=0 | W=0 | X=0
+r6005: A=Whatcom | B=073 | C=Lynden | D=40805 | E=1530040805 | F=849 | G=. | H=1 | I=30 | J=1990-08-13 | K=1990-09-14 | L=1991 | M=1990 | N=1990-108 | O=6 | P=6 | Q=0 | R=2 | S=1 | T=0 | U=0 | V=0 | W=0 | X=0
+r6015: A=Whatcom | B=073 | C=Lynden | D=40805 | E=1530040805 | F=897 | G=. | H=1 | I=48.2 | J=1991-11-26 | K=1991-11-26 | L=1992 | M=1990 | N=1991-229 | O=10 | P=10 | Q=0 | R=3 | S=3 | T=0 | U=0 | V=0 | W=0 | X=0
+r6636: A=Yakima | B=077 | C=Zillah | D=80500 | E=1530080500 | F=473 | G=. | H=1 | I=29 | J=1981-05-18 | K=1982-05-28 | L=1983 | M=1980 | N=1982-47 | O=9 | P=9 | Q=0 | R=3 | S=3 | T=0 | U=0 | V=0 | W=0 | X=0
+... last rows:
+r6648: A=Yakima | B=077 | C=Zillah | D=80500 | E=1530080500 | F=1056 | G=. | H=1 | I=38.23 | J=2005-09-26 | K=2005-10-19 | L=2006 | M=2000 | N=2005-131 | O=15 | P=15 | Q=0 | R=6 | S=6 | T=0 | U=0 | V=0 | W=0 | X=0
+r6649: A=Yakima | B=077 | C=Zillah | D=80500 | E=1530080500 | F=1057 | G=. | H=1 | I=30.75 | J=2005-09-26 | K=2005-10-19 | L=2006 | M=2000 | N=2005-132 | O=12 | P=12 | Q=0 | R=4 | S=4 | T=0 | U=0 | V=0 | W=0 | X=0
+r6650: A=Yakima | B=077 | C=Zillah | D=80500 | E=1530080500 | F=1208 | G=. | H=1 | I=2.63 | J=2009-10-12 | K=2009-11-13 | L=2010 | M=2000 | N=2009-143 | O=6 | P=6 | Q=0 | R=3 | S=3 | T=0 | U=0 | V=0 | W=0 | X=0
+r6651: A=Yakima | B=077 | C=Zillah | D=80500 | E=1530080500 | F=1183 | G=. | H=1 | I=23.94 | J=2008-12-22 | K=2009-02-24 | L=2009 | M=2000 | N=2009-21 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r6652: A=Yakima | B=077 | C=Zillah | D=80500 | E=1530080500 | F=1266 | G=. | H=1 | I=0.96 | J=2011-06-20 | K=2011-07-26 | L=2012 | M=2010 | N=2011-37 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r6653: A=Yakima | B=077 | C=Zillah | D=80500 | E=1530080500 | F=1267 | G=. | H=1 | I=2.07 | J=2011-06-20 | K=2011-07-26 | L=2012 | M=2010 | N=2011-38 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0 | V=0 | W=0 | X=0
+r6654: A=Yakima | B=077 | C=Zillah | D=80500 | E=1530080500 | F=1304 | G=. | H=1 | I=2.07 | J=2012-05-28 | K=2012-08-27 | L=2013 | M=2010 | N=2012-58 | O=8 | P=8 | Q=0 | R=4 | S=3 | T=0 | U=0 | V=0 | W=0 | X=0
+r6655: A=Yakima | B=077 | C=Zillah | D=80500 | E=1530080500 | F=1315 | G=. | H=1 | I=40.24 | J=2012-12-11 | K=2013-02-04 | L=2013 | M=2010 | N=2013-2 | O=48 | P=48 | Q=0 | R=20 | S=20 | T=0 | U=0 | V=0 | W=0 | X=0
+... column profiles (data rows below Excel row 4):
+  A [County Name]: {"non_empty": 6651, "distinct": 38, "top_values": {"King": 834, "Snohomish": 708, "Yakima": 431, "Benton": 354, "Clark": 346, "Pierce": 337}}
+  B [County FIPS Code]: {"non_empty": 6651, "distinct": 38, "top_values": {"033": 834, "061": 708, "077": 431, "005": 354, "011": 346, "053": 337}}
+  C [City Name]: {"non_empty": 6651, "distinct": 264, "top_values": {"Kennewick": 196, "Wenatchee": 178, "Walla Walla": 142, "Ellensburg": 129, "Yakima": 124, "Moses Lake": 123}}
+  D [City FIPS Code]: {"non_empty": 6651, "distinct": 264, "top_values": {"35275": 196, "77105": 178, "75775": 142, "21240": 129, "80010": 124, "47245": 123}}
+  E [BAS Entity Code]: {"non_empty": 6651, "distinct": 264, "top_values": {"1530035275": 196, "1530077105": 178, "1530075775": 142, "1530021240": 129, "1530080010": 124, "1530047245": 123}}
+  F [Original Ordinance]: {"non_empty": 6651, "distinct": 4022, "top_values": {"2025-94": 12, "732": 12, "1153": 11, "796": 11, "O2022-001": 11, "17-51": 10}}
+  G [Amending Ordinance]: {"non_empty": 6651, "distinct": 552, "top_values": {".": 6034, "894": 8, "2249-97": 6, "2012-03AMD": 5, "691": 4, "1710": 3}}
+  H [Annexation Parcel Number]: {"non_empty": 6651, "numeric": 6651, "min": "0", "max": "11", "sum": "7471", "distinct": 12, "value_counts": {"1": 6274, "2": 199, "3": 71, "4": 39, "5": 27, "6": 15, "7": 9, "8": 7, "9": 5, "10": 3, "0": 1, "11": 1}}
+  I [Area (Acres)]: {"non_empty": 6651, "numeric": 6651, "min": "-1128", "max": "24458", "sum": "567245.33", "distinct": 2749, "top_values": {"0": 548, "1": 81, "5": 69, "20": 62, "10": 60, "40": 55}}
+  J [Effective Date]: {"non_empty": 6651, "date_min": "1957-01-24", "date_max": "2026-02-27", "distinct": 4378, "top_values": {"2017-10-27": 20, "1979-09-22": 14, "2022-05-24": 11, "1988-07-17": 10, "1976-04-06": 9, "1995-01-01": 9}}
+  K [OFM Approval Date]: {"non_empty": 6651, "date_min": "1958-04-18", "date_max": "2026-03-18", "distinct": 1708, "top_values": {"1979-08-28": 82, "1979-11-28": 77, "1995-02-28": 62, "1981-08-31": 59, "1980-02-28": 54, "1994-05-31": 54}}
+  L [OFM April 1 Estimate Year]: {"non_empty": 6651, "numeric": 6651, "min": "1959", "max": "2026", "sum": "13297206", "distinct": 58, "top_values": {"1980": 281, "1992": 251, "1996": 247, "1997": 226, "2001": 224, "2008": 221}}
+  M [OFM April 1 Estimate Decade]: {"non_empty": 6651, "numeric": 6651, "min": "1950", "max": "2020", "sum": "13260820", "distinct": 8, "value_counts": {"1990": 1910, "2000": 1664, "1980": 1487, "2010": 935, "2020": 361, "1970": 286, "1960": 7, "1950": 1}}
+  N [OFM File Number]: {"non_empty": 6651, "distinct": 5708, "top_values": {"1998-38": 12, "2022-41": 11, "2018-36": 10, "2018-37": 10, "2014-32": 9, "2019-10": 9}}
+  O [Total Population]: {"non_empty": 6651, "numeric": 6651, "min": "-1282", "max": "80708", "sum": "1043275", "distinct": 487, "top_values": {"0": 3572, "2": 415, "4": 233, "3": 215, "1": 170, "5": 165}}
+  P [Household Population]: {"non_empty": 6651, "numeric": 6651, "min": "-1282", "max": "79677", "sum": "1033163", "distinct": 482, "top_values": {"0": 3574, "2": 415, "4": 233, "3": 216, "1": 170, "5": 166}}
+  Q [Group Quarter Population]: {"non_empty": 6651, "numeric": 6651, "min": "0", "max": "1973", "sum": "10112", "distinct": 49, "top_values": {"0": 6591, "6": 5, "8": 3, "12": 2, "13": 2, "42": 2}}
+  R [Total Housing Units]: {"non_empty": 6651, "numeric": 6651, "min": "-379", "max": "34386", "sum": "427139", "distinct": 349, "top_values": {"0": 3395, "1": 1007, "2": 416, "3": 213, "4": 185, "5": 116}}
+  S [Occupied Housing Units]: {"non_empty": 6651, "numeric": 6651, "min": "-372", "max": "32318", "sum": "400524", "distinct": 340, "top_values": {"0": 3575, "1": 942, "2": 375, "3": 220, "4": 170, "5": 104}}
+  T [Type: Incorporation]: {"non_empty": 6651, "numeric": 6651, "min": "0", "max": "1", "sum": "16", "distinct": 2, "value_counts": {"0": 6635, "1": 16}}
+  U [Type: Historical Annexation]: {"non_empty": 6651, "numeric": 6651, "min": "0", "max": "1", "sum": "442", "distinct": 2, "value_counts": {"0": 6209, "1": 442}}
+  V [Type: Boundary Line Adjustment]: {"non_empty": 6651, "numeric": 6651, "min": "0", "max": "1", "sum": "148", "distinct": 2, "value_counts": {"0": 6503, "1": 148}}
+  W [Type: Street Annexation]: {"non_empty": 6651, "numeric": 6651, "min": "0", "max": "1", "sum": "216", "distinct": 2, "value_counts": {"0": 6435, "1": 216}}
+  X [Type: Deannexation]: {"non_empty": 6651, "numeric": 6651, "min": "0", "max": "1", "sum": "25", "distinct": 2, "value_counts": {"0": 6626, "1": 25}}
+  Y [Comments]: {"non_empty": 721, "distinct": 278, "top_values": {"Amends legal description.": 230, "Included in Census 2000 boundaries.": 93, "Correction.": 22, "Pop/HU edited to zero. Included in Census 2000 boundaries.": 17, "Pop/HU edited to zero. Included in Census 2010 boundaries.": 11, "Incorporation.": 7}}

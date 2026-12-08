@@ -1,0 +1,30 @@
+{
+ "id": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27",
+ "answers": [
+  {
+   "id": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27#1",
+   "answer": "9940897.313",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx', sheet_name='LOFT LFY 2026-27', header=None)\norlando_val = df.loc[df[0] == 'Orlando', 4].iloc[0]\nresult = float(orlando_val)"
+  },
+  {
+   "id": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27#2",
+   "answer": "16938604.13",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx', sheet_name='LOFT LFY 2026-27', header=None)\nbocc_idx = df[df[0] == 'ORANGE BOCC'].index[0]\ntotal_idx = df[(df.index > bocc_idx) & (df[0] == 'Countywide Total')].index[0]\nmuni_df = df.loc[bocc_idx + 1 : total_idx - 1]\nresult = float(muni_df[4].sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27#3",
+   "answer": "320080.6846666667",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx', sheet_name='LOFT LFY 2026-27', header=None)\nbocc_idx = df[df[0] == 'ALACHUA BOCC'].index[0]\ntotal_idx = df[(df.index > bocc_idx) & (df[0] == 'Countywide Total')].index[0]\nmuni_df = df.loc[bocc_idx + 1 : total_idx - 1]\nresult = float(muni_df[8].mean())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27#5",
+   "answer": "5442850.94",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx', sheet_name='LOFT LFY 2026-27', header=None)\nbocc_idx = df[df[0] == 'POLK BOCC'].index[0]\ntotal_idx = df[(df.index > bocc_idx) & (df[0] == 'Countywide Total')].index[0]\nmuni_df = df.loc[bocc_idx + 1 : total_idx - 1]\nresult = float(muni_df[8].sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_local_option_fuel_taxes_2026_27#6",
+   "answer": "[\"West Palm Beach\", \"Boca Raton\", \"Wellington\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_option_fuel_taxes_2026_27.xlsx', sheet_name='LOFT LFY 2026-27', header=None)\nbocc_idx = df[df[0] == 'PALM BEACH BOCC'].index[0]\ntotal_idx = df[(df.index > bocc_idx) & (df[0] == 'Countywide Total')].index[0]\nmuni_df = df.loc[bocc_idx + 1 : total_idx - 1]\ntop3 = muni_df.sort_values(by=4, ascending=False).head(3)\nresult = list(top3[0])"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_cincinnati_oh_city_of_cincinnati_salary_schedule.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 856,
+   "cols": 9,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 11757
+}

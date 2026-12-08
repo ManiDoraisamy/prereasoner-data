@@ -1,0 +1,30 @@
+{
+ "id": "nr_sos_wa_gov_ballot_reconciliation_report_all_years",
+ "answers": [
+  {
+   "id": "nr_sos_wa_gov_ballot_reconciliation_report_all_years#1",
+   "answer": "160",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx', sheet_name='Data')\nresult = int((df['Election Type'] == 'Presidential Primary').sum())"
+  },
+  {
+   "id": "nr_sos_wa_gov_ballot_reconciliation_report_all_years#2",
+   "answer": "1631912",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx', sheet_name='Data')\nfiltered = df[(df['Year'] == 2026) & (df['Election Type'] == 'General') & (df['County'].isin(['King', 'Pierce', 'Snohomish']))]\nresult = int(filtered['Ballots Counted'].sum())"
+  },
+  {
+   "id": "nr_sos_wa_gov_ballot_reconciliation_report_all_years#3",
+   "answer": "32071",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx', sheet_name='Data')\nfiltered = df[(df['Year'] == 2026) & (df['Election Type'] == 'General') & (df['County'].isin(['Clallam', 'Jefferson']))]\nresult = float(filtered['Ballots Counted'].mean())"
+  },
+  {
+   "id": "nr_sos_wa_gov_ballot_reconciliation_report_all_years#4",
+   "answer": "28",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx', sheet_name='Data')\nfiltered = df[(df['Year'] == 2026) & (df['Election Type'] == 'General') & (df['County'].isin(['Adams', 'Asotin', 'Columbia']))]\nresult = int(filtered['Ballots Rejected - Missing Signature'].sum())"
+  },
+  {
+   "id": "nr_sos_wa_gov_ballot_reconciliation_report_all_years#5",
+   "answer": "Clark",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_wa_gov_ballot_reconciliation_report_all_years.xlsx', sheet_name='Data')\nfiltered = df[(df['Year'] == 2026) & (df['Election Type'] == 'General') & (df['County'].isin(['Clark', 'Kitsap']))]\nresult = filtered.loc[filtered['Ballots Rejected - Mismatched Signature'].idxmax(), 'County']"
+  }
+ ]
+}

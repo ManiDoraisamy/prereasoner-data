@@ -1,0 +1,18 @@
+{
+ "file": "nr_twdb_texas_gov_historical_water_use_and_demand_projecti.xlsx",
+ "sheets": [
+  {
+   "name": "README",
+   "rows": 8,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "wateruse",
+   "rows": 81025,
+   "cols": 6,
+   "shown_whole": false
+  }
+ ],
+ "chars": 6879
+}

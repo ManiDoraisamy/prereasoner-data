@@ -1,0 +1,48 @@
+{
+ "file": "nr_pa_gov_2025_county_data_pursuant_to_the_judicia.xlsx",
+ "sheets": [
+  {
+   "name": "Registered and Eligible Voters",
+   "rows": 7,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Confirmation Notices",
+   "rows": 15,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Returned_Undeliverable",
+   "rows": 15,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Returned_No Response",
+   "rows": 15,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Voters Removed",
+   "rows": 7,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Voters Removed_NoResponse",
+   "rows": 7,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Voters Removed_Death",
+   "rows": 7,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 6043
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx",
+ "answers": [
+  {
+   "id": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#1",
+   "answer": "623",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nresult = int(df['Sublisting'].iloc[:, 0].dropna().count()) if isinstance(df['Sublisting'], pd.DataFrame) else int(df['Sublisting'].dropna().count())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#2",
+   "answer": "63",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nsublisting_col = df['Sublisting'].iloc[:, 0] if isinstance(df['Sublisting'], pd.DataFrame) else df['Sublisting']\nresult = int(len(df) - sublisting_col.dropna().count())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#3",
+   "answer": "90.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nsublisting_col = df['Sublisting'].iloc[:, 0] if isinstance(df['Sublisting'], pd.DataFrame) else df['Sublisting']\nresult = round(sublisting_col.dropna().count() / len(df) * 100, 1)"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#4",
+   "answer": "9.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nsublisting_col = df['Sublisting'].iloc[:, 0] if isinstance(df['Sublisting'], pd.DataFrame) else df['Sublisting']\nlacking = len(df) - sublisting_col.dropna().count()\nresult = round(lacking / len(df) * 100, 1)"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#5",
+   "answer": "12-10-0736",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nmatch = df[df['Project'].str.contains('ALOHA STADIUM', case=False, na=False) & df['Project'].str.contains('PHASE 3', case=False, na=False)]\nresult = str(match['Job#'].values[0])"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nmatch = df[df['Project'].str.contains('KEELIKOLANI BUILDING', case=False, na=False) & df['Project'].str.contains('LIGHT SENSOR', case=False, na=False)]\nsublisting_val = match['Sublisting'].iloc[0, 0] if isinstance(match['Sublisting'], pd.DataFrame) else match['Sublisting'].iloc[0]\nresult = 'no' if pd.isna(sublisting_val) else 'yes'"
+  }
+ ]
+}

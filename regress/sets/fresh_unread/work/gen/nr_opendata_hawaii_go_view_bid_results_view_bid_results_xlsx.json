@@ -1,0 +1,66 @@
+{
+ "id": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx",
+ "file": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx",
+ "questions": [
+  {
+   "question": "number of projects with an available subcontractor listing",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "623",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nresult = int(df.iloc[:, 4].dropna().count())",
+   "qid": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#1"
+  },
+  {
+   "question": "What is the total number of project bids in the registry that lack an uploaded subcontractor listing document?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "63",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nresult = int(df.iloc[:, 4].isna().sum())",
+   "qid": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#2"
+  },
+  {
+   "question": "percentage of projects with sublistings rounded to 1 decimal place",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "90.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nresult = round(float(df.iloc[:, 4].notna().mean() * 100), 1)",
+   "qid": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#3"
+  },
+  {
+   "question": "On average, what percentage of the cataloged project bids lack a subcontractor listing document, rounded to one decimal place?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "9.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nresult = round(float(df.iloc[:, 4].isna().mean() * 100), 1)",
+   "qid": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#4"
+  },
+  {
+   "question": "job number for aloha stadium phase 3 health and safety improvements",
+   "sheet": "Sheet1",
+   "kind": "lookup",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "12-10-0736",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nmatch = df[df['Project'].str.contains('ALOHA STADIUM - HEALTH AND SAFETY IMPROVEMENTS, PHASE 3', case=False, na=False)]\nresult = str(match['Job#'].iloc[0]).strip()",
+   "qid": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#5"
+  },
+  {
+   "question": "Does the project entry for installing light sensor switches at the Keelikolani Building include a subcontractor listing link?",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx.xlsx', sheet_name='Sheet1')\nmatch = df[df['Project'].str.contains('KEELIKOLANI BUILDING - INSTALL LIGHT SENSOR SWITCHES', case=False, na=False)]\nval = match.iloc[0, 4]\nresult = 'yes' if pd.notna(val) and str(val).strip() != '' else 'no'",
+   "qid": "nr_opendata_hawaii_go_view_bid_results_view_bid_results_xlsx#6"
+  }
+ ]
+}

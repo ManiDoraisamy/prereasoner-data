@@ -1,0 +1,88 @@
+FILE nr_data_ok_gov_state_of_oklahoma_revolving_funds_2019_d.xlsx (Excel workbook) with 1 sheet(s): ["OCP_885_GL20373013"]
+
+### Sheet "OCP_885_GL20373013": 1188 rows x 8 columns (Excel rows 1..1188, columns A..H)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Agency Number | B=Agency Name | C=Class-Fund Number | D=Class-Fund Description | E=Statutory Reference | F=Calendar Year | G=Calendar Month | H=Balance
+r2: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=290 | D=Educational & Gen Operations | E=TITLE 70; SEC. 3901 | F=2019 | G=1 | H=6766833.64
+r3: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=293 | D=Comp Univ Capital Projects Rev | E=TITLE 62 SECTION 46.1 | F=2019 | G=1 | H=0
+r4: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=295 | D=Capital Improvements Rev Fund | E=TITLE 70; SEC. 3901 | F=2019 | G=1 | H=4037284.89
+r5: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=340 | D=Bond Transfer Fund | E=TITLE 62; SEC. 7.5 | F=2019 | G=1 | H=0
+r6: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=430 | D=Agency Relationship Fund | E=TITLE 62; SEC. 41.8 | F=2019 | G=1 | H=1393594.31
+r7: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=450 | D=Master Lease Purchase Fund | E=TITLE 70; SECTION 3206.6 | F=2019 | G=1 | H=1752900.16
+r8: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=470 | D=Const. Energy Research Bldg | E=TITLE 70; SEC. 3412 | F=2019 | G=1 | H=8823266
+r9: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=479 | D=Capital Bond Project | E=62 O.S. §34.9 | F=2019 | G=1 | H=3336288.48
+r10: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=485 | D=Rev Bond Funds '85 Cap Imprvmt | E=TITLE 70; SECTION 4006 | F=2019 | G=1 | H=13736366.97
+r11: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=486 | D=1998 Athletic Fac Reven Bd Fd | E=TITLE 70; SEC. 4004 | F=2019 | G=1 | H=11640.85
+r12: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=487 | D=1998 ODFA Athletic Fac Pjt Fd | E=TITLE 70; SEC. 4004 | F=2019 | G=1 | H=3717.47
+r13: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=488 | D=1998 Utility Sys Revenue Bd Fd | E=TITLE 70; SEC. 4004 | F=2019 | G=1 | H=0
+r14: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=490 | D=American Recov. & Reinv. Act | E=TITLE 62; § 34.9 | F=2019 | G=1 | H=0
+r15: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=495 | D=Federal Construction Fund | F=2019 | G=1 | H=109122.91
+r16: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=600 | D=Section 13-Const & Purch Bldg | E=TITLE 70; SEC. 3904 | F=2019 | G=1 | H=2657930.55
+r17: A=1000 | B=OKLAHOMA STATE UNIVERSITY | C=650 | D=New College-Const & Purch Bldg | E=TITLE 70; SEC. 3904 | F=2019 | G=1 | H=5962429.36
+r18: A=1100 | B=OSU-EXPERIMENT STATION | C=290 | D=Educational & Gen Operations | E=TITLE 70; SEC. 3901 | F=2019 | G=1 | H=6285037.22
+r19: A=1100 | B=OSU-EXPERIMENT STATION | C=293 | D=Higher Ed Capital Excellence F | F=2019 | G=1 | H=0
+r20: A=1100 | B=OSU-EXPERIMENT STATION | C=295 | D=Ok St Univ Agric Expe Station | E=TITLE 70; SEC. 3901 | F=2019 | G=1 | H=50000
+r21: A=1100 | B=OSU-EXPERIMENT STATION | C=430 | D=Agency Relationship Fund | E=TITLE 62; SEC. 41.8 | F=2019 | G=1 | H=810781.33
+r22: A=1100 | B=OSU-EXPERIMENT STATION | C=450 | D=Master Lease Purchase Fund | F=2019 | G=1 | H=0
+r23: A=1100 | B=OSU-EXPERIMENT STATION | C=490 | D=American Recov. & Reinv. Act | E=TITLE 62; § 34.9 | F=2019 | G=1 | H=0
+r24: A=1100 | B=OSU-EXPERIMENT STATION | C=495 | D=Federal Construction Fund | F=2019 | G=1 | H=271.29
+r25: A=1200 | B=OSU-EXTENSION DIVISION | C=225 | D=OSU Extension Service License | E=TITLE 47; CH 74; SEC 1136 | F=2019 | G=1 | H=10010
+r26: A=1200 | B=OSU-EXTENSION DIVISION | C=290 | D=Educational & Gen Operations | E=TITLE 70; SEC. 3901 | F=2019 | G=1 | H=12620817.08
+r27: A=1200 | B=OSU-EXTENSION DIVISION | C=295 | D=Capital Revolving Fund | F=2019 | G=1 | H=95870.11
+r28: A=1200 | B=OSU-EXTENSION DIVISION | C=430 | D=Agency Relationship Fund | E=TITLE 62; SEC. 41.8 | F=2019 | G=1 | H=329869.42
+r29: A=1200 | B=OSU-EXTENSION DIVISION | C=490 | D=American Recov. & Reinv. Act | E=TITLE 62; § 34.9 | F=2019 | G=1 | H=0
+r30: A=1200 | B=OSU-EXTENSION DIVISION | C=495 | D=Botanical Garden Research Ctr | F=2019 | G=1 | H=3000
+r31: A=1300 | B=OSU-TECHNICAL BRANCH; OKMULGEE | C=290 | D=Educational & Gen Operations | E=TITLE 70; SEC. 3901 | F=2019 | G=1 | H=751149.88
+r32: A=1300 | B=OSU-TECHNICAL BRANCH; OKMULGEE | C=295 | D=Capital Improvements Rev Fund | E=TITLE 70; SEC 3901 | F=2019 | G=1 | H=903235.16
+r33: A=1300 | B=OSU-TECHNICAL BRANCH; OKMULGEE | C=430 | D=Agency Relationship Fund | E=TITLE 62; SEC. 41.8 | F=2019 | G=1 | H=1927049.87
+r34: A=1300 | B=OSU-TECHNICAL BRANCH; OKMULGEE | C=450 | D=Master Lease Funding | F=2019 | G=1 | H=0
+r35: A=1300 | B=OSU-TECHNICAL BRANCH; OKMULGEE | C=479 | D=Capital Bond Projects | E=62 O.S. §34.9 | F=2019 | G=1 | H=0
+... sampled rows:
+r171: A=9000 | B=OFFICE OF MANAGEMENT AND ENTERPRISE | C=231 | D=Postal Service Revolving Fund | E=74 O.S. §76C | F=2019 | G=1 | H=313047.48
+r184: A=9000 | B=OFFICE OF MANAGEMENT AND ENTERPRISE | C=275 | D=St Recycling Revolv Fund | F=2019 | G=1 | H=282072.78
+r323: A=12000 | B=UNIV. OF CENTRAL OKLA. | C=479 | D=Capital Bond Projects | E=62 O.S. §34.9 | F=2019 | G=1 | H=0
+r350: A=15000 | B=UNIV.OF SCIENCE & ARTS OF OK | C=340 | D=Bond Transfer Fund | E=TITLE 62; SECTION 7.5 | F=2019 | G=1 | H=0
+r368: A=16000 | B=DEPARTMENT OF COMMERCE | C=250 | D=Oklahoma Main Street Fund | E=SB 210; SECTION 36 | F=2019 | G=1 | H=4513.5
+r392: A=17000 | B=CONSTRUCTION INDUSTRIES BOARD | C=215 | D=Oklahoma Inspectors Rev Fund | E=TITLE 59; SECTION 1042; AS AMENDED BY SB 1211 | F=2019 | G=1 | H=93461.65
+r393: A=17000 | B=CONSTRUCTION INDUSTRIES BOARD | C=217 | D=Home Inspec Lic Act Revol Fund | E=TITLE 59; § 858-626 | F=2019 | G=1 | H=428041.81
+r404: A=18500 | B=CORPORATION COMMISSION | C=230 | D=Oil & Gas Division Fund | E=TITLE 17; SEC 57 | F=2019 | G=1 | H=3645644.65
+r457: A=26500 | B=DEPARTMENT OF EDUCATION | C=200 | D=Transportation Revolving Fund | E=TITLE 70; SEC. 9-110 | F=2019 | G=1 | H=6034.94
+r458: A=26500 | B=DEPARTMENT OF EDUCATION | C=210 | D=Ok Natl Bd Cert Revolving Fund | E=TITLE 70; SEC. 6-204.4 | F=2019 | G=1 | H=2631684.99
+r492: A=27000 | B=STATE ELECTION BOARD | C=210 | D=HAVA Special Depository Fund | E=TITLE 26; SEC 3-107.2 | F=2019 | G=1 | H=4591543.95
+r504: A=29000 | B=EMPLOYMENT SECURITY COMMISSION | C=400 | D=Emplmt Security Admw Fund | E=TITLE 40; SEC. 4-602 | F=2019 | G=1 | H=3950035
+r577: A=34000 | B=OKLAHOMA STATE DEPARTMENT OF HEALTH | C=229 | D=MS Society Revolving Fund | E=TITLE 68; SEC 2368.21 | F=2019 | G=1 | H=163.35
+r648: A=36100 | B=NATIVE AMER.CULTURAL & EDUC. AUTH-O | C=206 | D=Native Am Cul & Edu Auth Fund | E=TITLE 74; SEC. 1226.17 | F=2019 | G=1 | H=1897.75
+r663: A=39100 | B=MULTIPLE INJURY TRUST FUND | C=200 | D=MITF Revolving Fund | F=2019 | G=1 | H=83951.31
+r689: A=41500 | B=COUNCIL ON LAW ENFC. ED. & TRNG. | C=215 | D=Cleet Training Center Rev Fund | E=TITLE 70; SECTION 3311.6 | F=2019 | G=1 | H=338178.66
+r706: A=42100 | B=OKLAHOMA STATE SENATE | C=200 | D=State Senate Revolving Fund | E=TITLE 62; SECTION 159.1 | F=2019 | G=1 | H=546643.67
+r707: A=42200 | B=OK. HOUSE OF REPRESENTATIVES | C=200 | D=House Of Rep Revolving Fund | E=TITLE 62; SECTION 159.2 | F=2019 | G=1 | H=3396284.12
+r756: A=47000 | B=MURRAY STATE COLLEGE | C=490 | D=American Recov. & Reinv. Act | E=TITLE 62; § 34.9 | F=2019 | G=1 | H=0
+r800: A=50900 | B=BD. OF EXAM. FOR LT CARE ADMIN. | C=200 | D=Bd Of Exam For Long-Term Care | E=TITLE 63; SEC. 330.62 | F=2019 | G=1 | H=535896.41
+r856: A=58000 | B=DCAM-OMES | C=231 | D=Postal Service Revolving Fund | E=TITLE 74; SEC. 76 C | F=2019 | G=1 | H=0
+r860: A=58000 | B=DCAM-OMES | C=250 | D=State Fleet Management Fund | E=TITLE 47; SECTION 78C | F=2019 | G=1 | H=0
+r953: A=63500 | B=COMM. ON CONSUMER CREDIT | C=200 | D=Cons Cred Investigation Fund | E=TITLE 14A; SEC. 6-106 A | F=2019 | G=1 | H=0
+r1001: A=66500 | B=S. W. OKLA. ST. UNIV. | C=650 | D=New College-Const & Purch Bldg | E=TITLE 70; SEC. 3904 | F=2019 | G=1 | H=1317979.43
+r1023: A=71500 | B=TEACHERS RETIREMENT SYSTEM | C=340 | D=Teachers Retirement System Ded | E=TITLE 62 SECTION 34.93 | F=2019 | G=1 | H=29645099.36
+r1053: A=76000 | B=UNIVERSITY OF OKLAHOMA | C=495 | D=Federal Construction Fund | E=TITLE 70; SEC. 3305 | F=2019 | G=1 | H=0
+r1124: A=81500 | B=EMPLOYEES BENEFITS DEPARTMENT | C=220 | D=EBC Administration Rev. Fund | E=TITLE 74; CH 38A; SEC 1368 | F=2019 | G=1 | H=0
+r1128: A=82500 | B=UNIV. HOSPITALS AUTHORITY | C=400 | D=Federal Funds | E=TITLE 62; CH1; SEC 34.9 & 34.48 | F=2019 | G=1 | H=6.67
+r1145: A=83000 | B=DEPARTMENT OF HUMAN SERVICES | C=323 | D=Fy13 Human Services Disb Fund | E=TITLE 56; SEC 224 | F=2019 | G=1 | H=0
+r1152: A=83000 | B=DEPARTMENT OF HUMAN SERVICES | C=340 | D=Human Sev Medical & Assistance | E=TITLE 56; SEC. 223 | F=2019 | G=1 | H=38334474.83
+... last rows:
+r1181: A=83500 | B=WATER RESOURCES BOARD | C=472 | D=Clean Water St Rev Fund Loan | E=TITLE 82; SEC. 1085.33 & 1085.53(A) | F=2019 | G=1 | H=102999598.3
+r1182: A=83500 | B=WATER RESOURCES BOARD | C=473 | D=Drinking Wtr Trmt Rev Loan Fd | E=TITLE 82;SEC 1085.73 | F=2019 | G=1 | H=67215129.06
+r1183: A=83500 | B=WATER RESOURCES BOARD | C=490 | D=CW/DW State Revolving Fd ARRA | F=2019 | G=1 | H=0
+r1184: A=86500 | B=WORKER'S COMP. COMMISSION | C=200 | D=Workers' Compensation Fund | F=2019 | G=1 | H=4712.54
+r1185: A=86500 | B=WORKER'S COMP. COMMISSION | C=210 | D=Workers' Comp Com Revolving Fd | F=2019 | G=1 | H=2997035.41
+r1186: A=87500 | B=OKLAHOMA WHEAT COMMISSION | C=200 | D=Revolving Fund | E=TITLE 62; SEC. 155 | F=2019 | G=1 | H=0
+r1187: A=88000 | B=WILL ROGERS MEMORIAL COMMISSION | C=200 | D=W Rogers Memorial Comm Rev Fun | E=TITLE 53; SEC. 47.4A | F=2019 | G=1 | H=0
+r1188: A=97800 | B=OKLAHOMA TURNPIKE AUTHORITY | C=200 | D=Payroll Transfer Fund | E=69 O.S. §1736 | F=2019 | G=1 | H=5000
+... column profiles (data rows below Excel row 1):
+  A [Agency Number]: {"non_empty": 1187, "numeric": 1187, "min": "1000", "max": "97800", "sum": "44140400", "distinct": 171, "top_values": {"10500": 93, "34000": 47, "9000": 46, "83000": 34, "26500": 31, "58000": 29}}
+  B [Agency Name]: {"non_empty": 1187, "distinct": 171, "top_values": {"CAPITOL IMPROVEMENT AUTHORITY": 93, "OKLAHOMA STATE DEPARTMENT OF HEALTH": 47, "OFFICE OF MANAGEMENT AND ENTERPRISE": 46, "DEPARTMENT OF HUMAN SERVICES": 34, "DEPARTMENT OF EDUCATION": 31, "DCAM-OMES": 29}}
+  C [Class-Fund Number]: {"non_empty": 1187, "numeric": 1187, "min": "200", "max": "650", "sum": "394584", "distinct": 208, "top_values": {"200": 103, "490": 64, "210": 53, "290": 44, "205": 43, "295": 39}}
+  D [Class-Fund Description]: {"non_empty": 1187, "distinct": 860, "top_values": {"American Recov. & Reinv. Act": 60, "Agency Relationship Fund": 35, "Capital Bond Projects": 30, "Educational & Gen Operation": 28, "Revolving Fund": 26, "Capitol Improvements Rev Fund": 24}}
+  E [Statutory Reference]: {"non_empty": 1017, "distinct": 595, "top_values": {"TITLE 62; § 34.9": 66, "TITLE 70; SEC. 3901": 61, "62 O.S. §34.9": 40, "TITLE 62; SEC. 41.8": 33, "TITLE 70; SEC. 3904": 25, "TITLE 62; SEC 34.48; 34.9": 23}}
+  F [Calendar Year]: {"non_empty": 1187, "numeric": 1187, "min": "2019", "max": "2019", "sum": "2396553", "distinct": 1, "value_counts": {"2019": 1187}}
+  G [Calendar Month]: {"non_empty": 1187, "numeric": 1187, "min": "1", "max": "1", "sum": "1187", "distinct": 1, "value_counts": {"1": 1187}}
+  H [Balance]: {"non_empty": 1187, "numeric": 1187, "min": "-49.15", "max": "211105496.2", "sum": "2789954523", "distinct": 733, "top_values": {"0": 449, "0.03": 2, "0.42": 2, "0.72": 2, "1": 2, "5000": 2}}

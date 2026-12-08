@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_nj_gov_yourmoney_agency_revenue.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 55288,
+   "cols": 22,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 28843
+}

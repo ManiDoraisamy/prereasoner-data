@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_illinois_gov_state_employee_pay",
+ "answers": [
+  {
+   "id": "nr_data_illinois_gov_state_employee_pay#1",
+   "answer": "11922",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_state_employee_pay.csv')\nresult = int((df['Agency'].str.strip().str.upper() == 'CORRECTIONS').sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_state_employee_pay#2",
+   "answer": "320882400",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_state_employee_pay.csv')\nresult = int(df.loc[df['Period Pay Rate'] > 0, 'Period Pay Rate'].sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_state_employee_pay#3",
+   "answer": "3082.15",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_state_employee_pay.csv')\nresult = round(float(df['Period Pay Rate'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_illinois_gov_state_employee_pay#4",
+   "answer": "6619725800",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_state_employee_pay.csv')\nresult = int(df.loc[df['YTD Gross'] > 0, 'YTD Gross'].sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_state_employee_pay#5",
+   "answer": "[\"HUMAN SERVICES\", \"CORRECTIONS\", \"TRANSPORTATION\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_state_employee_pay.csv')\nresult = df['Agency'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_illinois_gov_state_employee_pay#6",
+   "answer": "CORRECTIONS",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_state_employee_pay.csv')\ncounts = df[df['Agency'].str.upper().isin(['CORRECTIONS', 'TRANSPORTATION'])]['Agency'].value_counts()\nresult = counts.idxmax()"
+  }
+ ]
+}

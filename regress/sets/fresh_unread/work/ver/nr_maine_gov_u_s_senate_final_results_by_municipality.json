@@ -1,0 +1,35 @@
+{
+ "id": "nr_maine_gov_u_s_senate_final_results_by_municipality",
+ "answers": [
+  {
+   "id": "nr_maine_gov_u_s_senate_final_results_by_municipality#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_u_s_senate_final_results_by_municipality.xlsx', sheet_name='US Senate', header=None)\nsag_rows = df[(df[0] == 'SAG') & df[1].notna()]\ncollins = pd.to_numeric(sag_rows[2], errors='coerce')\njackson = pd.to_numeric(sag_rows[3], errors='coerce')\nresult = int((jackson > collins).sum())"
+  },
+  {
+   "id": "nr_maine_gov_u_s_senate_final_results_by_municipality#2",
+   "answer": "1269",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_u_s_senate_final_results_by_municipality.xlsx', sheet_name='US Senate', header=None)\nsag_rows = df[(df[0] == 'SAG') & df[1].notna()]\njackson = pd.to_numeric(sag_rows[3], errors='coerce')\nresult = float(jackson.mean())"
+  },
+  {
+   "id": "nr_maine_gov_u_s_senate_final_results_by_municipality#3",
+   "answer": "11432",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_u_s_senate_final_results_by_municipality.xlsx', sheet_name='US Senate', header=None)\ncum_rows = df[(df[0] == 'CUM') & df[1].notna()]\ncollins = pd.to_numeric(cum_rows[2], errors='coerce')\njackson = pd.to_numeric(cum_rows[3], errors='coerce')\nresult = int(collins[collins > jackson].sum())"
+  },
+  {
+   "id": "nr_maine_gov_u_s_senate_final_results_by_municipality#4",
+   "answer": "14541",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_u_s_senate_final_results_by_municipality.xlsx', sheet_name='US Senate', header=None)\nand_rows = df[(df[0] == 'AND') & df[1].notna()]\ncollins = pd.to_numeric(and_rows[2], errors='coerce')\njackson = pd.to_numeric(and_rows[3], errors='coerce')\nresult = int(jackson[jackson > collins].sum())"
+  },
+  {
+   "id": "nr_maine_gov_u_s_senate_final_results_by_municipality#5",
+   "answer": "[\"Portland\", \"South Portland\", \"Scarborough\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_u_s_senate_final_results_by_municipality.xlsx', sheet_name='US Senate', header=None)\ncum_rows = df[(df[0] == 'CUM') & df[1].notna()].copy()\ncum_rows['tbc'] = pd.to_numeric(cum_rows[6], errors='coerce')\ntop3 = cum_rows.sort_values(by='tbc', ascending=False).head(3)\nresult = top3[1].tolist()"
+  },
+  {
+   "id": "nr_maine_gov_u_s_senate_final_results_by_municipality#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_u_s_senate_final_results_by_municipality.xlsx', sheet_name='US Senate', header=None)\nbangor_row = df[df[1] == 'Bangor'].iloc[0]\ncollins = pd.to_numeric(bangor_row[2])\njackson = pd.to_numeric(bangor_row[3])\nresult = 'yes' if jackson > collins else 'no'"
+  }
+ ]
+}

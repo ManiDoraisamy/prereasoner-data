@@ -1,0 +1,25 @@
+{
+ "id": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl",
+ "answers": [
+  {
+   "id": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl#1",
+   "answer": "21677.30714",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx', sheet_name='TABLE 1', header=None)\nrow = df[df[0].astype(str).str.strip() == 'Visitor arrivals by air'].iloc[0]\nresult = float(row[1])"
+  },
+  {
+   "id": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl#4",
+   "answer": "5759278.18075",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx', sheet_name='Tables 6 & 7', header=None)\nmonths = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER']\ndf_months = df[df[0].astype(str).str.strip().str.upper().isin(months)]\nresult = float(df_months[4].mean())"
+  },
+  {
+   "id": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl#5",
+   "answer": "345595.79804",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx', sheet_name='TABLE 11', header=None)\n# Total row for international flights is row index 45, columns 5 to 9 (UK, France, Germany, Italy, Switzerland)\nresult = float(df.iloc[45, 5:10].sum())"
+  },
+  {
+   "id": "nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl#6",
+   "answer": "O\u2018ahu",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2025_annual_visitor_research_report_tabl.xlsx', sheet_name='TABLE 1', header=None)\ncensus_idx = df[df[0].astype(str).str.strip() == 'AVERAGE DAILY CENSUS'].index[-1]\nislands = ['O\u2018ahu', 'Maui', 'Moloka\u2018i', 'L\u0101na\u2018i', 'Kaua\u2018i', 'Hawai\u2018i Island']\ndf_islands = df.loc[census_idx:census_idx+10]\ndf_islands = df_islands[df_islands[0].astype(str).str.strip().isin(islands)]\nresult = str(df_islands.sort_values(by=1, ascending=False).iloc[0, 0]).strip()"
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "file": "nr_oregon_gov_oregon_resident_births_by_county_and_zip.xlsx",
+ "sheets": [
+  {
+   "name": "Baker",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Benton",
+   "rows": 19,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Clackamas",
+   "rows": 104,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Clatsop",
+   "rows": 20,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Columbia",
+   "rows": 32,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Coos",
+   "rows": 29,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Crook",
+   "rows": 21,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Curry",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Deschutes",
+   "rows": 33,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Douglas",
+   "rows": 57,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Gilliam",
+   "rows": 9,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Grant",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Harney",
+   "rows": 13,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Hood River",
+   "rows": 12,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Jackson",
+   "rows": 38,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Jefferson",
+   "rows": 20,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Josephine",
+   "rows": 39,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Klamath",
+   "rows": 30,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Lake",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Lane",
+   "rows": 77,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Lincoln",
+   "rows": 30,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Linn",
+   "rows": 45,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Malheur",
+   "rows": 20,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Marion",
+   "rows": 73,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Morrow",
+   "rows": 14,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Multnomah",
+   "rows": 125,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Polk",
+   "rows": 38,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Sherman",
+   "rows": 11,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Tillamook",
+   "rows": 21,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Umatilla",
+   "rows": 27,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Union",
+   "rows": 14,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Wallowa",
+   "rows": 11,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Wasco",
+   "rows": 17,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Washington",
+   "rows": 109,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Wheeler",
+   "rows": 10,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Yamhill",
+   "rows": 45,
+   "cols": 7,
+   "shown_whole": true
+  }
+ ],
+ "chars": 68976
+}

@@ -1,0 +1,32 @@
+FILE nr_data_virginia_gov_pass_rate_statistics_for_previous_bar_ex.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 28 rows x 4 columns (Excel rows 1..28, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Year | B=February Exam Pass Rate | C=July Exam Pass Rate | D=September Exam Pass Rate
+r2: A=2025 | B=0.6111
+r3: A=2024 | B=0.6608 | C=0.739
+r4: A=2023 | B=0.6327 | C=0.7491
+r5: A=2022 | B=0.6583 | C=0.7548
+r6: A=2021 | B=0.5991 | C=0.7477
+r7: A=2020 | B=0.5783 | C=0.8747 | D=0.7551
+r8: A=2019 | B=0.6264 | C=0.752
+r9: A=2018 | B=0.4985 | C=0.734
+r10: A=2017 | B=0.5319 | C=0.7156
+r11: A=2016 | B=0.5764 | C=0.7309
+r12: A=2015 | B=0.593 | C=0.7105
+r13: A=2014 | B=0.5941 | C=0.68
+r14: A=2013 | B=0.5745 | C=0.7506
+r15: A=2012 | B=0.5568 | C=0.741
+r16: A=2011 | B=0.6071 | C=0.764
+r17: A=2010 | B=0.572 | C=0.752
+r18: A=2009 | B=0.493 | C=0.754
+r19: A=2008 | B=0.556 | C=0.797
+r20: A=2007 | B=0.542 | C=0.7186
+r21: A=2006 | B=0.58 | C=0.719
+r22: A=2005 | B=0.6281 | C=0.7045
+r23: A=2004 | B=0.5279 | C=0.68
+r24: A=2003 | B=0.52 | C=0.7
+r25: A=2002 | B=0.4828 | C=0.7
+r26: A=2001 | B=0.5842 | C=0.71
+r27: A=2000 | B=0.564 | C=0.69
+r28: A=1999 | B=0.6 | C=0.7065

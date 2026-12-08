@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cityofgainesv_rts_ridership_by_route_by_month",
+ "answers": [
+  {
+   "id": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#1",
+   "answer": "93291213",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\nresult = int(df[df['Passengers'] >= 1]['Passengers'].sum())"
+  },
+  {
+   "id": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#2",
+   "answer": "14359.12",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\nresult = round(float(df['Passengers'].dropna().mean()), 2)"
+  },
+  {
+   "id": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#3",
+   "answer": "732",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\nresult = int((df['Year'] == 2019).sum())"
+  },
+  {
+   "id": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#4",
+   "answer": "541.75",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\nresult = round(len(df) / df['Year'].nunique(), 2)"
+  },
+  {
+   "id": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#5",
+   "answer": "Oaks Mall to Santa Fe",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\nresult = str(df['Route Name'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_data_cityofgainesv_rts_ridership_by_route_by_month#6",
+   "answer": "2019-08-31",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_rts_ridership_by_route_by_month.csv')\ntop_date = df['Date'].value_counts().index[0]\nresult = pd.to_datetime(top_date).strftime('%Y-%m-%d')"
+  }
+ ]
+}

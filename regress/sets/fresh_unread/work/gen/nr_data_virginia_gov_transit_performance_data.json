@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_transit_performance_data",
+ "file": "nr_data_virginia_gov_transit_performance_data.xlsx",
+ "questions": [
+  {
+   "question": "four county transit bus ridership total fy2019",
+   "sheet": "FY19-FY24",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "155198",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nresult = int(df[(df['Grantee'] == 'Four County Transit') & (df['Year'] == 2019) & (df['Transit Mode'] == 'Bus')]['Ridership'].sum())",
+   "qid": "nr_data_virginia_gov_transit_performance_data#1"
+  },
+  {
+   "question": "average monthly revenue hours for bay transit bus service in fy 2019",
+   "sheet": "FY19-FY24",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5039.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nresult = float(df[(df['Grantee'] == 'Bay Transit') & (df['Year'] == 2019) & (df['Transit Mode'] == 'Bus')]['Revenue Hours'].mean())",
+   "qid": "nr_data_virginia_gov_transit_performance_data#2"
+  },
+  {
+   "question": "How many monthly performance reporting rows in the dataset represent paratransit service?",
+   "sheet": "FY19-FY24",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1389",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nresult = int((df['Transit Mode'] == 'Paratransit').sum())",
+   "qid": "nr_data_virginia_gov_transit_performance_data#3"
+  },
+  {
+   "question": "What was the total bus ridership recorded by Bay Transit across all months of fiscal year 2019?",
+   "sheet": "FY19-FY24",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "141357",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nresult = int(df[(df['Grantee'] == 'Bay Transit') & (df['Year'] == 2019) & (df['Transit Mode'] == 'Bus')]['Ridership'].sum())",
+   "qid": "nr_data_virginia_gov_transit_performance_data#4"
+  },
+  {
+   "question": "Which three transit grantees account for the greatest number of monthly performance records in the dataset?",
+   "sheet": "FY19-FY24",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Hampton Roads Transit (HRT)\", \"WMATA\", \"Greater Richmond Transit Company (GRTC)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nresult = df['Grantee'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_virginia_gov_transit_performance_data#5"
+  },
+  {
+   "question": "which provider had higher bus ridership in fy 2019, four county transit or bay transit?",
+   "sheet": "FY19-FY24",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Four County Transit",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nfct_ridership = df[(df['Grantee'] == 'Four County Transit') & (df['Year'] == 2019) & (df['Transit Mode'] == 'Bus')]['Ridership'].sum()\nbt_ridership = df[(df['Grantee'] == 'Bay Transit') & (df['Year'] == 2019) & (df['Transit Mode'] == 'Bus')]['Ridership'].sum()\nresult = 'Four County Transit' if fct_ridership > bt_ridership else 'Bay Transit'",
+   "qid": "nr_data_virginia_gov_transit_performance_data#6"
+  }
+ ]
+}

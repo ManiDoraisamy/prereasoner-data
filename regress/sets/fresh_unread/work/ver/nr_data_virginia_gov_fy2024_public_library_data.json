@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_fy2024_public_library_data",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_fy2024_public_library_data#1",
+   "answer": "26",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2024_public_library_data.xlsx', sheet_name='MainData', header=None)\n# Row 1 (index 0) has question numbers, Row 2 (index 1) has descriptions\n# Find the column for Bookmobile (Bkm, 3.3)\ncol_idx = None\nfor c in range(df.shape[1]):\n    if df.iloc[1, c] == 'Bkm' or df.iloc[0, c] == 3.3 or df.iloc[0, c] == '3.3':\n        col_idx = c\n        break\n\n# Data rows start from row index 3 (Excel row 4) up to before summary rows (row index 96, where A starts with VA or similar)\n# In the sheet, data rows have VA... in col A\nmask = df[0].astype(str).str.startswith('VA')\ndata = df[mask][col_idx]\nbkm_counts = pd.to_numeric(data, errors='coerce').fillna(0)\nresult = int((bkm_counts >= 1).sum())\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_fy2024_public_library_data#2",
+   "answer": "11.64",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2024_public_library_data.xlsx', sheet_name='MainData', header=None)\ncol_idx = None\nfor c in range(df.shape[1]):\n    if df.iloc[1, c] == '#Trustees' or df.iloc[0, c] == 2.7 or df.iloc[0, c] == '2.7':\n        col_idx = c\n        break\n\nmask = df[0].astype(str).str.startswith('VA')\ntrustees = pd.to_numeric(df[mask][col_idx], errors='coerce')\nfiltered = trustees[trustees >= 10]\nresult = round(float(filtered.mean()), 2)\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_fy2024_public_library_data#3",
+   "answer": "291",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2024_public_library_data.xlsx', sheet_name='MainData', header=None)\ncol_idx = None\nfor c in range(df.shape[1]):\n    if df.iloc[1, c] == '#Trustees' or df.iloc[0, c] == 2.7 or df.iloc[0, c] == '2.7':\n        col_idx = c\n        break\n\nmask = df[0].astype(str).str.startswith('VA')\ntrustees = pd.to_numeric(df[mask][col_idx], errors='coerce')\nresult = int(trustees[trustees >= 10].sum())\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_fy2024_public_library_data#4",
+   "answer": "24",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2024_public_library_data.xlsx', sheet_name='MainData', header=None)\ncol_idx = None\nfor c in range(df.shape[1]):\n    if df.iloc[1, c] == 'Station' or df.iloc[0, c] == 3.5 or df.iloc[0, c] == '3.5':\n        col_idx = c\n        break\n\nmask = df[0].astype(str).str.startswith('VA')\nstations = pd.to_numeric(df[mask][col_idx], errors='coerce').fillna(0)\nresult = int(stations.sum())\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_fy2024_public_library_data#5",
+   "answer": "Arlington Hospital/Department of Libraries",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2024_public_library_data.xlsx', sheet_name='MainData', header=None)\nname_col = 1\ncirc_col = None\nfor c in range(df.shape[1]):\n    if df.iloc[1, c] == 'TotCirc' or df.iloc[0, c] == 8.1 or df.iloc[0, c] == '8.1':\n        circ_col = c\n        break\n\nmask = df[0].astype(str).str.startswith('VA')\nsub_df = df[mask][[name_col, circ_col]].copy()\nsub_df.columns = ['name', 'circ']\nsub_df['circ'] = pd.to_numeric(sub_df['circ'], errors='coerce')\n\nalex = sub_df[sub_df['name'].str.contains('Alexandria', case=False, na=False)].iloc[0]\narl = sub_df[sub_df['name'].str.contains('Arlington', case=False, na=False)].iloc[0]\n\nif arl['circ'] > alex['circ']:\n    result = arl['name']\nelse:\n    result = alex['name']\n"
+  },
+  {
+   "id": "nr_data_virginia_gov_fy2024_public_library_data#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2024_public_library_data.xlsx', sheet_name='MainData', header=None)\nname_col = 1\nauto_renew_col = None\nfor c in range(df.shape[1]):\n    if df.iloc[1, c] == 'AutoRenew' or df.iloc[0, c] == 8.11 or df.iloc[0, c] == '8.1.1':\n        auto_renew_col = c\n        break\n\nmask = df[name_col].astype(str).str.contains('Fairfax County', case=False, na=False)\nval = df.loc[mask, auto_renew_col].values[0]\nresult = 'yes' if str(val).strip().lower() == 'yes' else 'no'\n"
+  }
+ ]
+}

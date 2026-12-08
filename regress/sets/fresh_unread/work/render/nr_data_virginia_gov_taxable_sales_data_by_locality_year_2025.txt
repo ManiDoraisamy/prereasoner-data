@@ -1,0 +1,542 @@
+FILE nr_data_virginia_gov_taxable_sales_data_by_locality_year_2025.xlsx (Excel workbook) with 5 sheet(s): ["State", "County", "City", "Virginia Counties", "Virginia Cities"]
+
+### Sheet "State": 110 rows x 16 columns (Excel rows 1..110, columns A..P)
+merged cells: N23:S23, B88:G88, K56:M56, H17:J17, B82:G82, H11:J11, H84:J84, H22:J22, H19:J19, H75:J75, B65:G65, H86:J86, N34:S34, N99:S99, H104:J104, N49:S49, D110:I110, N36:S36, N101:S101, K34:M34, K25:M25, N100:S100, C107:H107, N94:S94, K36:M36, B12:G12, K29:M29, K100:M100, N77:S77, K94:M94, B14:G14, K44:M44, K31:M31, K102:M102, B13:G13, B78:G78, H7:J7, H99:J99, K97:M97, H101:J101
+(whole sheet shown; Excel row numbers)
+r1: G=Commonwealth of Virginia
+r2: E=Taxable Sales by  Business Classification made During the Calendar Year Ending  December 3...
+r3: F=As Reflected by Deposits of Sales Tax Revenue Made During  the Period  Beginning February ...
+r4: (blank)
+r5: B=NAICS Classification | H=Business Classification | K=Number of Dealers | N=Amount ($)
+r6: B=000 | H=No NAICS Information or Unknown | K=8359 | N=9481333263
+r7: B=111 | H=Crop Production | K=1102 | N=263277204
+r8: B=112 | H=Animal Production | K=630 | N=60408054
+r9: B=113 | H=Forestry and Logging | K=31 | N=6062712
+r10: B=114 | H=Fishing, Hunting and Trapping | K=27 | N=25234233
+r11: B=115 | H=Support Activities for Agriculture and Forestry | K=133 | N=46042494
+r12: B=212 | H=Mining (except Oil and Gas) | K=91 | N=728858640
+r13: B=213 | H=Support Activities for Mining | K=22 | N=5036835
+r14: B=221 | H=Utilities | K=65 | N=378760180
+r15: B=233 | H=Building, Developing, and General Contracting | K=18 | N=27226874
+r16: B=235 | H=Special Trade Contractors | K=46 | N=40027401
+r17: B=236 | H=Construction of Buildings | K=302 | N=189913181
+r18: B=237 | H=Heavy and Civil Engineering Construction | K=131 | N=459788994
+r19: B=238 | H=Specialty Trade Contractors | K=1778 | N=1159937273
+r20: B=311 | H=Food Manufacturing | K=1390 | N=354927587
+r21: B=312 | H=Beverage and Tobacco Product Manufacturing | K=533 | N=345613196
+r22: B=313 | H=Textile Mills | K=65 | N=29817015
+r23: B=314 | H=Textile Product Mills | K=231 | N=5422169
+r24: B=315 | H=Apparel Manufacturing | K=269 | N=27349034
+r25: B=316 | H=Leather and Allied Product Manufacturing | K=77 | N=8573886
+r26: B=321 | H=Wood Product Manufacturing | K=412 | N=283523405
+r27: B=322 | H=Paper Manufacturing | K=60 | N=47265603
+r28: B=323 | H=Printing and Related Support Activities | K=636 | N=211254411
+r29: B=324 | H=Petroleum and Coal Products Manufacturing | K=23 | N=309518303
+r30: B=325 | H=Chemical Manufacturing | K=352 | N=500576250
+r31: B=326 | H=Plastics and Rubber Products Manufacturing | K=98 | N=212044010
+r32: B=327 | H=Nonmetallic Mineral Product Manufacturing | K=368 | N=1280805753
+r33: B=331 | H=Primary Metal Manufacturing | K=63 | N=208552823
+r34: B=332 | H=Fabricated Metal Product Manufacturing | K=528 | N=510721428
+r35: B=333 | H=Machinery Manufacturing | K=215 | N=243215422
+r36: B=334 | H=Computer and Electronic Product Manufacturing | K=109 | N=322147250
+r37: B=335 | H=Electrical Equipment, Appliance, and Component Manufacturing | K=83 | N=194466957
+r38: B=336 | H=Transportation Equipment Manufacturing | K=134 | N=161120635
+r39: B=337 | H=Furniture and Related Product Manufacturing | K=237 | N=72442139
+r40: B=339 | H=Miscellaneous Manufacturing | K=1089 | N=960741621
+r41: B=421 | H=Wholesale Trade, Durable Goods | K=54 | N=423642742
+r42: B=422 | H=Wholesale Trade, Nondurable Goods | K=54 | N=280977253
+r43: B=423 | H=Merchant Wholesalers, Durable Goods | K=2625 | N=9001262157
+r44: B=424 | H=Merchant Wholesalers, Nondurable Goods | K=1653 | N=1987337404
+r45: B=425 | H=Wholesale Electronic Markets and Agents and Brokers | K=127 | N=92198206
+r46: B=441 | H=Motor Vehicle and Parts Dealers | K=2107 | N=4616204611
+r47: B=442 | H=Furniture and Home Furnishings Stores | K=848 | N=1462187593
+r48: B=443 | H=Electronics and Appliance Stores | K=355 | N=1002235444
+r49: B=444 | H=Building Material and Garden Equipment and Supplies Dealers | K=1088 | N=9328872483
+r50: B=445 | H=Food and Beverage Stores (includes VA ABC Stores) | K=5068 | N=2.369630856e+10
+r51: B=446 | H=Health and Personal Care Stores | K=763 | N=1651954802
+r52: B=447 | H=Gasoline Stations | K=1283 | N=2394268000
+r53: B=448 | H=Clothing and Clothing Accessories Stores | K=2308 | N=4011879800
+r54: B=451 | H=Sporting Goods, Hobby, Book, and Music Stores | K=1842 | N=1705202199
+r55: B=452 | H=General Merchandise Stores | K=727 | N=18371611860
+r56: B=453 | H=Miscellaneous Store Retailers | K=5119 | N=2448076067
+r57: B=454 | H=Nonstore Retailers | K=3346 | N=964174633
+r58: B=481 | H=Air Transportation | K=30 | N=13894481
+r59: B=483 | H=Water Transportation | K=9 | N=3551005
+r60: B=484 | H=Truck Transportation | K=156 | N=72693457
+r61: B=485 | H=Transit and Ground Passenger Transportation | K=25 | N=9831562
+r62: B=487 | H=Scenic and Sightseeing Transportation | K=13 | N=4179781
+r63: B=488 | H=Support Activities for Transportation | K=190 | N=139625300
+r64: B=492 | H=Couriers and Messengers | K=51 | N=8468971
+r65: B=493 | H=Warehousing and Storage | K=65 | N=125213814
+r66: B=511 | H=Publishing Industries | K=214 | N=16977276
+r67: B=512 | H=Motion Picture and Sound Recording Industries | K=90 | N=125948580
+r68: B=515 | H=Broadcasting (except Internet) | K=17 | N=54030334
+r69: B=516 | H=Internet Publishing and Broadcasting | K=5 | N=17451
+r70: B=517 | H=Telecommunications | K=220 | N=1039102075
+r71: B=518 | H=Internet Service Providers, Web Search Portals, and Data Processing Services | K=62 | N=29301549
+r72: B=519 | H=Other Information Services | K=74 | N=25014630
+r73: B=522 | H=Credit Intermediation and Related Activities | K=101 | N=79372980
+r74: B=523 | H=Securities, Commodity Contracts, and Other Financial Investments and Related Activities | K=64 | N=50984738
+r75: B=524 | H=Insurance Carriers and Related Activities | K=30 | N=3670285
+r76: B=525 | H=Funds, Trusts, and Other Financial Vehicles | K=12 | N=5691814
+r77: B=531 | H=Real Estate | K=1480 | N=697406733
+r78: B=532 | H=Rental and Leasing Services | K=1644 | N=1634539336
+r79: B=533 | H=Lessors of Nonfinancial Intangible Assets (except Copyrighted Works) | K=11 | N=1493962
+r80: B=541 | H=Professional, Scientific, and Technical Services | K=4929 | N=1137332852
+r81: B=551 | H=Management of Companies and Enterprises | K=68 | N=166210827
+r82: B=561 | H=Administrative and Support Services | K=932 | N=322340122
+r83: B=562 | H=Waste Management and Remediation Services | K=110 | N=73474020
+r84: B=611 | H=Educational Services | K=577 | N=69326814
+r85: B=621 | H=Ambulatory Health Care Services | K=1596 | N=95590980
+r86: B=622 | H=Hospitals | K=66 | N=236906306
+r87: B=623 | H=Nursing and Residential Care Facilities | K=196 | N=13437193
+r88: B=624 | H=Social Assistance | K=125 | N=54056070
+r89: B=711 | H=Performing Arts, Spectator Sports, and Related Industries | K=1879 | N=100870875
+r90: B=712 | H=Museums, Historical Sites, and Similar Institutions | K=133 | N=79298561
+r91: B=713 | H=Amusement, Gambling, and Recreation Industries | K=1547 | N=789755026
+r92: B=721 | H=Accommodation | K=2212 | N=4464486492
+r93: B=722 | H=Food Services and Drinking Places | K=16471 | N=22096344323
+r94: B=811 | H=Repair and Maintenance | K=5502 | N=2454333484
+r95: B=812 | H=Personal and Laundry Services | K=5007 | N=815112156
+r96: B=813 | H=Religious, Grantmaking, Civic, Professional, and Similar Organizations | K=574 | N=85603896
+r97: B=814 | H=Private Households | K=133 | N=9569901
+r98: B=921 | H=Executive, Legislative, and Other General Government Support | K=110 | N=23600530
+r99: B=922 | H=Justice, Public Order, and Safety Activities | K=6 | N=215648
+r100: B=923 | H=Administration of Human Resource Programs | K=7 | N=317167
+r101: B=924 | H=Administration of Environmental Quality Programs | K=13 | N=2823467
+r102: B=926 | H=Administration of Economic Programs | K=14 | N=1448319
+r103: (blank)
+r104: H=Total: | K=95844 | N=1.398338652e+11
+r105: (blank)
+r106: (blank)
+r107: I=Miscellaneous and Unidentifiable  Total: | L=19 | O=9350927
+r108: (blank)
+r109: (blank)
+r110: J=Grand Total: | M=95863 | P=1.398432161e+11
+
+### Sheet "County": 4450 rows x 26 columns (Excel rows 1..4450, columns A..Z)
+merged cells: B3249:H3249, B1164:H1164, B1158:H1158, B745:H745, I2848:S2848, T3842:X3842, I406:S406, T1294:X1294, B3618:H3618, O4198:Q4198, T1840:X1840, Y731:AD731, T2057:X2057, B2677:H2677, Y4219:AD4219, I575:S575, T4300:X4300, T1594:X1594, B129:H129, B3918:H3918, Y3604:AD3604, T3837:X3837, T55:X55, Y4278:AD4278, T1683:X1683, M4448:O4448, B734:H734, I2418:S2418, T2357:X2357, B2977:H2977, I416:S416, B2672:H2672, T2052:X2052, Y1362:AD1362, I2718:S2718, B1192:H1192, Y2582:AD2582, O2212:Q2212, I2876:S2876, Y2119:AD2119
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: O=Accomack
+r3: (blank)
+r4: F=Taxable Sales by  Business Classification made During the Calendar Year Ending  December 3...
+r5: A=As Reflected by Deposits of Sales Tax Revenue Made During  the Period  Beginning February ...
+r6: (blank)
+r7: B=NAICS Classification | I=Business Classification | T=Number of Dealers | Y=Amount ($)
+r8: B=000 | I=No NAICS Information or Unknown | T=80 | Y=30628712
+r9: B=111 | I=Crop Production | T=8 | Y=555015
+r10: B=238 | I=Specialty Trade Contractors | T=16 | Y=2466772
+r11: B=311 | I=Food Manufacturing | T=15 | Y=3819263
+r12: B=323 | I=Printing and Related Support Activities | T=8 | Y=455687
+r13: B=325 | I=Chemical Manufacturing | T=6 | Y=176160
+r14: B=332 | I=Fabricated Metal Product Manufacturing | T=5 | Y=492693
+r15: B=335 | I=Electrical Equipment, Appliance, and Component Manufacturing | T=5 | Y=125785
+r16: B=339 | I=Miscellaneous Manufacturing | T=13 | Y=1749141
+r17: B=423 | I=Merchant Wholesalers, Durable Goods | T=35 | Y=8413329
+r18: B=424 | I=Merchant Wholesalers, Nondurable Goods | T=23 | Y=4903708
+r19: B=441 | I=Motor Vehicle and Parts Dealers | T=10 | Y=6855033
+r20: B=442 | I=Furniture and Home Furnishings Stores | T=14 | Y=3266317
+r21: B=443 | I=Electronics and Appliance Stores | T=5 | Y=1327508
+r22: B=444 | I=Building Material and Garden Equipment and Supplies Dealers | T=18 | Y=38537660
+r23: B=445 | I=Food and Beverage Stores (includes VA ABC Stores) | T=44 | Y=96038301.12
+r24: B=446 | I=Health and Personal Care Stores | T=9 | Y=1234711
+r25: B=447 | I=Gasoline Stations | T=17 | Y=7063250
+r26: B=448 | I=Clothing and Clothing Accessories Stores | T=29 | Y=8804082
+r27: B=451 | I=Sporting Goods, Hobby, Book, and Music Stores | T=20 | Y=1384628
+r28: B=452 | I=General Merchandise Stores | T=9 | Y=82953979
+r29: B=453 | I=Miscellaneous Store Retailers | T=58 | Y=8044108
+r30: B=454 | I=Nonstore Retailers | T=38 | Y=4239824
+r31: B=517 | I=Telecommunications | T=6 | Y=100486
+r32: B=531 | I=Real Estate | T=24 | Y=20777729
+r33: B=532 | I=Rental and Leasing Services | T=28 | Y=2466273
+r34: B=541 | I=Professional, Scientific, and Technical Services | T=26 | Y=1360065
+r35: B=561 | I=Administrative and Support Services | T=10 | Y=135071
+... sampled rows:
+r454: B=444 | I=Building Material and Garden Equipment and Supplies Dealers | T=17 | Y=76566031
+r578: B=445 | I=Food and Beverage Stores (includes VA ABC Stores) | T=15 | Y=20147623.23
+r628: (blank)
+r705: B=517 | I=Telecommunications | T=13 | Y=4784637
+r1186: (blank)
+r1295: B=622 | I=Hospitals | T=5 | Y=1045632
+r1365: B=813 | I=Religious, Grantmaking, Civic, Professional, and Similar Organizations | T=5 | Y=266729
+r1462: (blank)
+r1466: B=NAICS Classification | I=Business Classification | T=Number of Dealers | Y=Amount ($)
+r1510: I=Franklin County  Total: | T=1084 | Y=656576664.4
+r1721: B=000 | I=No NAICS Information or Unknown | T=24 | Y=5331685
+r1726: B=424 | I=Merchant Wholesalers, Nondurable Goods | T=5 | Y=3163973
+r1861: B=721 | I=Accommodation | T=18 | Y=13855898
+r1909: B=445 | I=Food and Beverage Stores (includes VA ABC Stores) | T=70 | Y=372330916.4
+r2203: B=812 | I=Personal and Laundry Services | T=79 | Y=5204342
+r2486: (blank)
+r2547: B=111 | I=Crop Production | T=8 | Y=161158
+r2650: (blank)
+r2716: B=451 | I=Sporting Goods, Hobby, Book, and Music Stores | T=10 | Y=106715
+r2722: B=532 | I=Rental and Leasing Services | T=12 | Y=111767
+r2918: B=722 | I=Food Services and Drinking Places | T=48 | Y=32262773
+r3092: B=722 | I=Food Services and Drinking Places | T=53 | Y=27620109
+r3318: B=812 | I=Personal and Laundry Services | T=17 | Y=678776
+r3333: B=111 | I=Crop Production | T=28 | Y=3060100
+r3704: B=339 | I=Miscellaneous Manufacturing | T=7 | Y=97296
+r3896: B=517 | I=Telecommunications | T=5 | Y=36518
+r3985: B=321 | I=Wood Product Manufacturing | T=13 | Y=4323687
+r4106: B=323 | I=Printing and Related Support Activities | T=9 | Y=299693
+r4390: A=As Reflected by Deposits of Sales Tax Revenue Made During  the Period  Beginning February ...
+r4404: B=325 | I=Chemical Manufacturing | T=9 | Y=7818324
+... last rows:
+r4443: (blank)
+r4444: K=Total: | S=1406 | X=1182157062
+r4445: (blank)
+r4446: N=All Counties Total: | P=92069 | V=8.832733712e+10
+r4447: (blank)
+r4448: M=Miscellaneous and Unidentifiable  Total: | P=6751 | V=2896764250
+r4449: (blank)
+r4450: L=Grand  Total: | Q=98820 | W=9.122410137e+10
+... column profiles (data rows below Excel row 1):
+  A []: {"non_empty": 95, "distinct": 1, "value_counts": {"As Reflected by Deposits of Sales Tax Revenue Made During  the Period  Beginning February ...": 95}}
+  B []: {"non_empty": 3304, "distinct": 84, "top_values": {"000": 95, "423": 95, "424": 95, "448": 95, "454": 95, "722": 95}}
+  C []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  D []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  E []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  F []: {"non_empty": 95, "distinct": 1, "value_counts": {"Taxable Sales by  Business Classification made During the Calendar Year Ending  December 3...": 95}}
+  G []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  H []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  I []: {"non_empty": 3399, "distinct": 179, "top_values": {"Business Classification": 95, "Clothing and Clothing Accessories Stores": 95, "Food Services and Drinking Places": 95, "Merchant Wholesalers, Durable Goods": 95, "Merchant Wholesalers, Nondurable Goods": 95, "No NAICS Information or Unknown": 95}}
+  J []: {"non_empty": 95, "distinct": 1, "value_counts": {"Miscellaneous and Unidentifiable  Total:": 95}}
+  K []: {"non_empty": 95, "distinct": 1, "value_counts": {"Total:": 95}}
+  L []: {"non_empty": 1, "distinct": 1, "value_counts": {"Grand  Total:": 1}}
+  M []: {"non_empty": 1, "distinct": 1, "value_counts": {"Miscellaneous and Unidentifiable  Total:": 1}}
+  N []: {"non_empty": 1, "distinct": 1, "value_counts": {"All Counties Total:": 1}}
+  O []: {"non_empty": 95, "distinct": 95, "top_values": {"Accomack": 1, "Albemarle": 1, "Alleghany": 1, "Amelia": 1, "Amherst": 1, "Appomattox": 1}}
+  P []: {"non_empty": 2, "numeric": 2, "min": "6751", "max": "92069", "sum": "98820", "distinct": 2, "value_counts": {"6751": 1, "92069": 1}}
+  Q []: {"non_empty": 1, "numeric": 1, "min": "98820", "max": "98820", "sum": "98820", "distinct": 1, "value_counts": {"98820": 1}}
+  R []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  S []: {"non_empty": 95, "numeric": 95, "min": "161", "max": "11334", "sum": "98820", "distinct": 93, "top_values": {"1598": 2, "461": 2, "1041": 1, "1132": 1, "11334": 1, "1136": 1}}
+  T []: {"non_empty": 3399, "numeric": 3304, "min": "5", "max": "11301", "sum": "184138", "distinct": 279, "top_values": {"5": 305, "6": 232, "7": 220, "8": 210, "9": 187, "10": 148}}
+  U []: {"non_empty": 95, "numeric": 95, "min": "33", "max": "95", "sum": "6751", "distinct": 36, "top_values": {"76": 7, "69": 6, "70": 6, "71": 6, "73": 6, "77": 6}}
+  V []: {"non_empty": 2, "numeric": 2, "min": "2896764250", "max": "8.832733712e+10", "sum": "9.122410137e+10", "distinct": 2, "value_counts": {"2896764250": 1, "8.832733712e+10": 1}}
+  W []: {"non_empty": 1, "numeric": 1, "min": "9.122410137e+10", "max": "9.122410137e+10", "sum": "9.122410137e+10", "distinct": 1, "value_counts": {"9.122410137e+10": 1}}
+  X []: {"non_empty": 95, "numeric": 95, "min": "15529050.67", "max": "1.850193205e+10", "sum": "9.122410137e+10", "distinct": 95, "top_values": {"1.850193205e+10": 1, "100739154.6": 1, "106190793.9": 1, "111454072.7": 1, "1125131030": 1, "113562209.3": 1}}
+  Y []: {"non_empty": 3399, "numeric": 3304, "min": "1020", "max": "1.833215921e+10", "sum": "176654674239", "distinct": 3303, "top_values": {"Amount ($)": 95, "226387": 2, "26059": 2, "1.833215921e+10": 1, "100002011": 1, "100021": 1}}
+  Z []: {"non_empty": 95, "numeric": 95, "min": "5247100", "max": "191540279", "sum": "2896764250", "distinct": 95, "top_values": {"10258823": 1, "10327108": 1, "10423789": 1, "10779116": 1, "10986742": 1, "11290757": 1}}
+
+### Sheet "City": 1931 rows x 24 columns (Excel rows 1..1931, columns A..X)
+merged cells: J522:S522, T1749:W1749, T52:W52, X307:AC307, G1637:X1637, T1838:W1838, T1417:W1417, J1279:S1279, X1095:AC1095, X638:AC638, C1888:I1888, C1882:I1882, J1147:S1147, J1122:S1122, X365:AC365, C97:I97, J1910:S1910, T1103:W1103, J963:S963, X366:AC366, T80:W80, T1891:W1891, X998:AC998, J875:S875, T411:W411, C244:I244, J1480:S1480, J1175:S1175, C544:I544, J1475:S1475, X1139:AC1139, C456:I456, X834:AC834, T1919:W1919, X1439:AC1439, X1597:AC1597, T1456:W1456, X1140:AC1140, X1134:AC1134, D1180:J1180
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: (blank)
+r2: P=Alexandria
+r3: (blank)
+r4: G=Taxable Sales by  Business Classification made During the Calendar Year Ending  December 3...
+r5: B=As Reflected by Deposits of Sales Tax Revenue Made During  the Period  Beginning February ...
+r6: (blank)
+r7: C=NAICS Classification | J=Business Classification | T=Number of Dealers | X=Amount ($)
+r8: C=000 | J=No NAICS Information or Unknown | T=217 | X=188140024
+r9: C=111 | J=Crop Production | T=18 | X=758942
+r10: C=236 | J=Construction of Buildings | T=5 | X=501430
+r11: C=238 | J=Specialty Trade Contractors | T=23 | X=7714035
+r12: C=311 | J=Food Manufacturing | T=52 | X=10887542
+r13: C=312 | J=Beverage and Tobacco Product Manufacturing | T=7 | X=3870618
+r14: C=315 | J=Apparel Manufacturing | T=11 | X=2505307
+r15: C=316 | J=Leather and Allied Product Manufacturing | T=7 | X=465073
+r16: C=321 | J=Wood Product Manufacturing | T=5 | X=1343402
+r17: C=323 | J=Printing and Related Support Activities | T=18 | X=7980450
+r18: C=325 | J=Chemical Manufacturing | T=14 | X=5175788
+r19: C=327 | J=Nonmetallic Mineral Product Manufacturing | T=9 | X=418334
+r20: C=332 | J=Fabricated Metal Product Manufacturing | T=12 | X=3546329
+r21: C=333 | J=Machinery Manufacturing | T=8 | X=452031
+r22: C=335 | J=Electrical Equipment, Appliance, and Component Manufacturing | T=8 | X=1778210
+r23: C=336 | J=Transportation Equipment Manufacturing | T=5 | X=199744
+r24: C=339 | J=Miscellaneous Manufacturing | T=40 | X=20470753
+r25: C=423 | J=Merchant Wholesalers, Durable Goods | T=79 | X=194843501
+r26: C=424 | J=Merchant Wholesalers, Nondurable Goods | T=42 | X=14767537
+r27: C=425 | J=Wholesale Electronic Markets and Agents and Brokers | T=5 | X=236973
+r28: C=441 | J=Motor Vehicle and Parts Dealers | T=32 | X=116937528
+r29: C=442 | J=Furniture and Home Furnishings Stores | T=46 | X=31607034
+r30: C=443 | J=Electronics and Appliance Stores | T=10 | X=25180608
+r31: C=444 | J=Building Material and Garden Equipment and Supplies Dealers | T=24 | X=102049978
+r32: C=445 | J=Food and Beverage Stores (includes VA ABC Stores) | T=129 | X=607694824.3
+r33: C=446 | J=Health and Personal Care Stores | T=28 | X=65632612
+r34: C=447 | J=Gasoline Stations | T=18 | X=8181696
+r35: C=448 | J=Clothing and Clothing Accessories Stores | T=99 | X=87128102
+... sampled rows:
+r323: C=323 | J=Printing and Related Support Activities | T=5 | X=52703
+r392: C=713 | J=Amusement, Gambling, and Recreation Industries | T=12 | X=1792501
+r404: (blank)
+r504: C=441 | J=Motor Vehicle and Parts Dealers | T=10 | X=21150137
+r648: C=452 | J=General Merchandise Stores | T=8 | X=106683713
+r689: C=424 | J=Merchant Wholesalers, Nondurable Goods | T=39 | X=8515533
+r706: C=541 | J=Professional, Scientific, and Technical Services | T=67 | X=5357126
+r707: C=561 | J=Administrative and Support Services | T=16 | X=1266092
+r756: C=451 | J=Sporting Goods, Hobby, Book, and Music Stores | T=34 | X=44085090
+r800: C=447 | J=Gasoline Stations | T=6 | X=5734148
+r856: L=Total: | S=387 | W=102874662
+r860: G=Taxable Sales by  Business Classification made During the Calendar Year Ending  December 3...
+r953: C=531 | J=Real Estate | T=11 | X=640525
+r1001: J=Manassas Park Total: | T=286 | X=193063853
+r1124: C=237 | J=Heavy and Civil Engineering Construction | T=8 | X=15255340
+r1128: C=314 | J=Textile Product Mills | T=7 | X=65030
+r1152: C=451 | J=Sporting Goods, Hobby, Book, and Music Stores | T=37 | X=44611247
+r1182: L=Total: | S=3159 | W=3680428395
+r1195: C=444 | J=Building Material and Garden Equipment and Supplies Dealers | T=5 | X=1151165
+r1251: C=722 | J=Food Services and Drinking Places | T=112 | X=55290512
+r1356: C=111 | J=Crop Production | T=5 | X=199047
+r1390: B=As Reflected by Deposits of Sales Tax Revenue Made During  the Period  Beginning February ...
+r1469: C=000 | J=No NAICS Information or Unknown | T=203 | X=198865279
+r1506: C=517 | J=Telecommunications | T=18 | X=26631945
+r1519: C=811 | J=Repair and Maintenance | T=99 | X=36412214
+r1525: (blank)
+r1530: P=Salem
+r1686: C=813 | J=Religious, Grantmaking, Civic, Professional, and Similar Organizations | T=5 | X=71537
+r1700: C=000 | J=No NAICS Information or Unknown | T=563 | X=615676335
+r1754: C=561 | J=Administrative and Support Services | T=73 | X=23203476
+... last rows:
+r1924: (blank)
+r1925: L=Total: | S=1194 | W=1084144717
+r1926: (blank)
+r1927: N=All Cities Total: | Q=48353 | U=4.728754595e+10
+r1928: (blank)
+r1929: O=Miscellaneous and Unidentifiable  Total: | R=2558 | V=1329111232
+r1930: (blank)
+r1931: M=Grand  Total: | R=50911 | V=4.861665718e+10
+... column profiles (data rows below Excel row 1):
+  A []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  B []: {"non_empty": 38, "distinct": 1, "value_counts": {"As Reflected by Deposits of Sales Tax Revenue Made During  the Period  Beginning February ...": 38}}
+  C []: {"non_empty": 1469, "distinct": 76, "top_values": {"000": 38, "423": 38, "424": 38, "445": 38, "448": 38, "453": 38}}
+  D []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  E []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  F []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  G []: {"non_empty": 38, "distinct": 1, "value_counts": {"Taxable Sales by  Business Classification made During the Calendar Year Ending  December 3...": 38}}
+  H []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  I []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  J []: {"non_empty": 1507, "distinct": 114, "top_values": {"Business Classification": 38, "Clothing and Clothing Accessories Stores": 38, "Food Services and Drinking Places": 38, "Food and Beverage Stores (includes VA ABC Stores)": 38, "Merchant Wholesalers, Durable Goods": 38, "Merchant Wholesalers, Nondurable Goods": 38}}
+  K []: {"non_empty": 38, "distinct": 1, "value_counts": {"Miscellaneous and Unidentifiable  Total:": 38}}
+  L []: {"non_empty": 38, "distinct": 1, "value_counts": {"Total:": 38}}
+  M []: {"non_empty": 1, "distinct": 1, "value_counts": {"Grand  Total:": 1}}
+  N []: {"non_empty": 1, "distinct": 1, "value_counts": {"All Cities Total:": 1}}
+  O []: {"non_empty": 1, "distinct": 1, "value_counts": {"Miscellaneous and Unidentifiable  Total:": 1}}
+  P []: {"non_empty": 38, "distinct": 38, "top_values": {"Alexandria": 1, "Bristol": 1, "Buena Vista": 1, "Charlottesville": 1, "Chesapeake": 1, "Colonial Heights": 1}}
+  Q []: {"non_empty": 1, "numeric": 1, "min": "48353", "max": "48353", "sum": "48353", "distinct": 1, "value_counts": {"48353": 1}}
+  R []: {"non_empty": 2, "numeric": 2, "min": "2558", "max": "50911", "sum": "53469", "distinct": 2, "value_counts": {"2558": 1, "50911": 1}}
+  S []: {"non_empty": 38, "numeric": 38, "min": "227", "max": "6184", "sum": "50911", "distinct": 38, "top_values": {"1073": 1, "1194": 1, "1201": 1, "1209": 1, "1268": 1, "1452": 1}}
+  T []: {"non_empty": 1545, "numeric": 1507, "min": "5", "max": "6133", "sum": "99264", "distinct": 191, "top_values": {"5": 134, "6": 105, "9": 86, "8": 75, "7": 74, "10": 58}}
+  U []: {"non_empty": 1, "numeric": 1, "min": "4.728754595e+10", "max": "4.728754595e+10", "sum": "4.728754595e+10", "distinct": 1, "value_counts": {"4.728754595e+10": 1}}
+  V []: {"non_empty": 2, "numeric": 2, "min": "1329111232", "max": "4.861665718e+10", "sum": "4.994576841e+10", "distinct": 2, "value_counts": {"1329111232": 1, "4.861665718e+10": 1}}
+  W []: {"non_empty": 38, "numeric": 38, "min": "43561490", "max": "7370019719", "sum": "4.861665718e+10", "distinct": 38, "top_values": {"100674451.7": 1, "102874662": 1, "1040934537": 1, "1084144717": 1, "1087509718": 1, "1169025976": 1}}
+  X []: {"non_empty": 1545, "numeric": 1507, "min": "1465", "max": "7343365956", "sum": "9.590420313e+10", "distinct": 1508, "top_values": {"Amount ($)": 38, "1000176": 1, "100034": 1, "10005505": 1, "10035793": 1, "10042598": 1}}
+
+### Sheet "Virginia Counties": 107 rows x 14 columns (Excel rows 1..107, columns A..N)
+merged cells: N42:P42, B74:E74, F32:K32, B68:E68, F26:K26, N17:P17, F50:K50, N44:P44, B76:E76, F90:K90, N19:P19, F27:K27, L102:M102, L29:M29, B21:E21, N95:P95, L31:M31, B23:E23, F103:K103, N32:P32, B69:E69, A4:Q4, N97:P97, B87:E87, N96:P96, F55:K55, N98:P98, B64:E64, F70:K70, L57:M57, B51:E51, F23:K23, L42:M42, B16:E16, F71:K71, F58:K58, F52:K52, F37:K37, B18:E18, K105:L105
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: I=Virginia Counties
+r3: D=Taxable Sales by  Business Classification made During the Calendar Year Ending  December 3...
+r4: A=As Reflected by Deposits of Sales Tax Revenue Made During  the Period  Beginning February ...
+r5: (blank)
+r6: B=NAICS Classification | F=Business Classification | L=Number of Dealers | N=Amount ($)
+r7: B=000 | F=No NAICS Information or Unknown | L=5588 | N=5862249848
+r8: B=111 | F=Crop Production | L=994 | N=226564608
+r9: B=112 | F=Animal Production | L=585 | N=45022566
+r10: B=113 | F=Forestry and Logging | L=30 | N=6062675
+r11: B=114 | F=Fishing, Hunting and Trapping | L=18 | N=24700594
+r12: B=115 | F=Support Activities for Agriculture and Forestry | L=118 | N=40267887
+r13: B=212 | F=Mining (except Oil and Gas) | L=79 | N=589790663
+r14: B=213 | F=Support Activities for Mining | L=19 | N=4057472
+r15: B=221 | F=Utilities | L=56 | N=126964595
+r16: B=233 | F=Building, Developing, and General Contracting | L=12 | N=23320873
+r17: B=235 | F=Special Trade Contractors | L=33 | N=37055428
+r18: B=236 | F=Construction of Buildings | L=224 | N=152065078
+r19: B=237 | F=Heavy and Civil Engineering Construction | L=97 | N=300265708
+r20: B=238 | F=Specialty Trade Contractors | L=1268 | N=816043287
+r21: B=311 | F=Food Manufacturing | L=1011 | N=212150113
+r22: B=312 | F=Beverage and Tobacco Product Manufacturing | L=418 | N=250386802
+r23: B=313 | F=Textile Mills | L=49 | N=29407787
+r24: B=314 | F=Textile Product Mills | L=183 | N=3528780
+r25: B=315 | F=Apparel Manufacturing | L=191 | N=16264877
+r26: B=316 | F=Leather and Allied Product Manufacturing | L=56 | N=4959272
+r27: B=321 | F=Wood Product Manufacturing | L=341 | N=216840705
+r28: B=322 | F=Paper Manufacturing | L=47 | N=29878058
+r29: B=323 | F=Printing and Related Support Activities | L=439 | N=142727156
+r30: B=324 | F=Petroleum and Coal Products Manufacturing | L=15 | N=186436469
+r31: B=325 | F=Chemical Manufacturing | L=273 | N=348576742
+r32: B=326 | F=Plastics and Rubber Products Manufacturing | L=66 | N=158157519
+r33: B=327 | F=Nonmetallic Mineral Product Manufacturing | L=249 | N=848428986
+r34: B=331 | F=Primary Metal Manufacturing | L=48 | N=154728429
+r35: B=332 | F=Fabricated Metal Product Manufacturing | L=388 | N=319911407
+r36: B=333 | F=Machinery Manufacturing | L=149 | N=165130449
+r37: B=334 | F=Computer and Electronic Product Manufacturing | L=85 | N=272456911
+r38: B=335 | F=Electrical Equipment, Appliance, and Component Manufacturing | L=53 | N=136477896
+r39: B=336 | F=Transportation Equipment Manufacturing | L=88 | N=75024942
+r40: B=337 | F=Furniture and Related Product Manufacturing | L=180 | N=34528541
+r41: B=339 | F=Miscellaneous Manufacturing | L=795 | N=756726964
+r42: B=421 | F=Wholesale Trade, Durable Goods | L=36 | N=189891374
+r43: B=422 | F=Wholesale Trade, Nondurable Goods | L=39 | N=222738409
+r44: B=423 | F=Merchant Wholesalers, Durable Goods | L=1874 | N=5821665930
+r45: B=424 | F=Merchant Wholesalers, Nondurable Goods | L=1181 | N=1372506845
+r46: B=425 | F=Wholesale Electronic Markets and Agents and Brokers | L=94 | N=82417175
+r47: B=441 | F=Motor Vehicle and Parts Dealers | L=1498 | N=2921467573
+r48: B=442 | F=Furniture and Home Furnishings Stores | L=570 | N=920423829
+r49: B=443 | F=Electronics and Appliance Stores | L=226 | N=627288339
+r50: B=444 | F=Building Material and Garden Equipment and Supplies Dealers | L=828 | N=6184646138
+r51: B=445 | F=Food and Beverage Stores (includes VA ABC Stores) | L=3267 | N=1.60372327e+10
+r52: B=446 | F=Health and Personal Care Stores | L=513 | N=958214816
+r53: B=447 | F=Gasoline Stations | L=944 | N=1753228935
+r54: B=448 | F=Clothing and Clothing Accessories Stores | L=1535 | N=2679998977
+r55: B=451 | F=Sporting Goods, Hobby, Book, and Music Stores | L=1306 | N=1039859184
+r56: B=452 | F=General Merchandise Stores | L=530 | N=12663477405
+r57: B=453 | F=Miscellaneous Store Retailers | L=3538 | N=1435866673
+r58: B=454 | F=Nonstore Retailers | L=2505 | N=628014419
+r59: B=481 | F=Air Transportation | L=21 | N=11953905
+r60: B=484 | F=Truck Transportation | L=123 | N=61011635
+r61: B=485 | F=Transit and Ground Passenger Transportation | L=19 | N=6136029
+r62: B=487 | F=Scenic and Sightseeing Transportation | L=7 | N=1622570
+r63: B=488 | F=Support Activities for Transportation | L=121 | N=112732135
+r64: B=492 | F=Couriers and Messengers | L=38 | N=5708293
+r65: B=493 | F=Warehousing and Storage | L=46 | N=105857503
+r66: B=511 | F=Publishing Industries | L=169 | N=12748452
+r67: B=512 | F=Motion Picture and Sound Recording Industries | L=57 | N=75310896
+r68: B=515 | F=Broadcasting (except Internet) | L=11 | N=1725046
+r69: B=516 | F=Internet Publishing and Broadcasting | L=5 | N=16731
+r70: B=517 | F=Telecommunications | L=168 | N=577558291
+r71: B=518 | F=Internet Service Providers, Web Search Portals, and Data Processing Services | L=45 | N=27122844
+r72: B=519 | F=Other Information Services | L=59 | N=19914457
+r73: B=522 | F=Credit Intermediation and Related Activities | L=74 | N=28557234
+r74: B=523 | F=Securities, Commodity Contracts, and Other Financial Investments and Related Activities | L=37 | N=20721150
+r75: B=524 | F=Insurance Carriers and Related Activities | L=24 | N=1669788
+r76: B=525 | F=Funds, Trusts, and Other Financial Vehicles | L=10 | N=1142226
+r77: B=531 | F=Real Estate | L=1091 | N=526975160
+r78: B=532 | F=Rental and Leasing Services | L=1189 | N=1022301551
+r79: B=533 | F=Lessors of Nonfinancial Intangible Assets (except Copyrighted Works) | L=6 | N=248624
+r80: B=541 | F=Professional, Scientific, and Technical Services | L=3568 | N=808937104
+r81: B=551 | F=Management of Companies and Enterprises | L=51 | N=85227463
+r82: B=561 | F=Administrative and Support Services | L=688 | N=216287357
+r83: B=562 | F=Waste Management and Remediation Services | L=88 | N=54538698
+r84: B=611 | F=Educational Services | L=393 | N=43578135
+r85: B=621 | F=Ambulatory Health Care Services | L=1109 | N=62596093
+r86: B=622 | F=Hospitals | L=45 | N=184733744
+r87: B=623 | F=Nursing and Residential Care Facilities | L=142 | N=10628377
+r88: B=624 | F=Social Assistance | L=76 | N=26004025
+r89: B=711 | F=Performing Arts, Spectator Sports, and Related Industries | L=1307 | N=46483308
+r90: B=712 | F=Museums, Historical Sites, and Similar Institutions | L=79 | N=59701534
+r91: B=713 | F=Amusement, Gambling, and Recreation Industries | L=1038 | N=577074356
+r92: B=721 | F=Accommodation | L=1475 | N=2597730776
+r93: B=722 | F=Food Services and Drinking Places | L=10191 | N=13512273682
+r94: B=811 | F=Repair and Maintenance | L=3870 | N=1581502650
+r95: B=812 | F=Personal and Laundry Services | L=3250 | N=488231038
+r96: B=813 | F=Religious, Grantmaking, Civic, Professional, and Similar Organizations | L=399 | N=62283454
+r97: B=814 | F=Private Households | L=103 | N=8052668
+r98: B=921 | F=Executive, Legislative, and Other General Government Support | L=60 | N=7867622
+r99: B=923 | F=Administration of Human Resource Programs | L=6 | N=317100
+r100: B=924 | F=Administration of Environmental Quality Programs | L=12 | N=2820177
+r101: B=926 | F=Administration of Economic Programs | L=12 | N=1442471
+r102: (blank)
+r103: F=Virginia Counties Total: | L=66011 | N=9.121544516e+10
+r104: (blank)
+r105: H=Miscellaneous and Unidentifiable  Total: | K=21 | M=8656207
+r106: (blank)
+r107: G=Grand Total: | K=66032 | M=9.122410137e+10
+
+### Sheet "Virginia Cities": 102 rows x 15 columns (Excel rows 1..102, columns A..O)
+merged cells: B60:D60, E60:J60, N90:Q90, B53:D53, K56:M56, N27:Q27, N83:Q83, B84:D84, L100:N100, N20:Q20, N91:Q91, N85:Q85, B80:D80, N22:Q22, K34:M34, K25:M25, E71:J71, K36:M36, E8:J8, E79:J79, N38:Q38, E73:J73, K29:M29, K94:M94, E10:J10, K44:M44, N40:Q40, B8:D8, K31:M31, B73:D73, E74:J74, B10:D10, N35:Q35, B74:D74, B68:D68, K97:M97, D3:O3, B76:D76, N66:Q66, K49:M49
+(whole sheet shown; Excel row numbers)
+r1: I=Virginia Cities
+r2: (blank)
+r3: D=Taxable Sales by  Business Classification made During the Calendar Year Ending  December 3...
+r4: (blank)
+r5: A=As Reflected by Deposits of Sales Tax Revenue Made During  the Period  Beginning February ...
+r6: (blank)
+r7: B=NAICS Classification | E=Business Classification | K=Number of Dealers | N=Amount ($)
+r8: B=000 | E=No NAICS Information or Unknown | K=3126 | N=3618948966
+r9: B=111 | E=Crop Production | K=205 | N=36712596
+r10: B=112 | E=Animal Production | K=72 | N=15385488
+r11: B=114 | E=Fishing, Hunting and Trapping | K=9 | N=533639
+r12: B=115 | E=Support Activities for Agriculture and Forestry | K=21 | N=5774607
+r13: B=212 | E=Mining (except Oil and Gas) | K=18 | N=139067977
+r14: B=221 | E=Utilities | K=14 | N=251795585
+r15: B=233 | E=Building, Developing, and General Contracting | K=7 | N=3906001
+r16: B=235 | E=Special Trade Contractors | K=14 | N=2971973
+r17: B=236 | E=Construction of Buildings | K=93 | N=37848103
+r18: B=237 | E=Heavy and Civil Engineering Construction | K=45 | N=159523286
+r19: B=238 | E=Specialty Trade Contractors | K=581 | N=343793230
+r20: B=311 | E=Food Manufacturing | K=510 | N=142771568
+r21: B=312 | E=Beverage and Tobacco Product Manufacturing | K=163 | N=95226394
+r22: B=313 | E=Textile Mills | K=20 | N=409228
+r23: B=314 | E=Textile Product Mills | K=74 | N=1893389
+r24: B=315 | E=Apparel Manufacturing | K=101 | N=11084157
+r25: B=316 | E=Leather and Allied Product Manufacturing | K=30 | N=3599154
+r26: B=321 | E=Wood Product Manufacturing | K=97 | N=66682700
+r27: B=322 | E=Paper Manufacturing | K=20 | N=17387545
+r28: B=323 | E=Printing and Related Support Activities | K=224 | N=68517805
+r29: B=324 | E=Petroleum and Coal Products Manufacturing | K=17 | N=123081834
+r30: B=325 | E=Chemical Manufacturing | K=125 | N=151999508
+r31: B=326 | E=Plastics and Rubber Products Manufacturing | K=42 | N=53886491
+r32: B=327 | E=Nonmetallic Mineral Product Manufacturing | K=173 | N=432376767
+r33: B=331 | E=Primary Metal Manufacturing | K=19 | N=53824394
+r34: B=332 | E=Fabricated Metal Product Manufacturing | K=169 | N=190792254
+r35: B=333 | E=Machinery Manufacturing | K=89 | N=78084973
+r36: B=334 | E=Computer and Electronic Product Manufacturing | K=34 | N=49690339
+r37: B=335 | E=Electrical Equipment, Appliance, and Component Manufacturing | K=47 | N=57989061
+r38: B=336 | E=Transportation Equipment Manufacturing | K=62 | N=86095693
+r39: B=337 | E=Furniture and Related Product Manufacturing | K=64 | N=37913598
+r40: B=339 | E=Miscellaneous Manufacturing | K=432 | N=204000021
+r41: B=421 | E=Wholesale Trade, Durable Goods | K=26 | N=233751368
+r42: B=422 | E=Wholesale Trade, Nondurable Goods | K=23 | N=58238844
+r43: B=423 | E=Merchant Wholesalers, Durable Goods | K=997 | N=3179405502
+r44: B=424 | E=Merchant Wholesalers, Nondurable Goods | K=576 | N=614658601
+r45: B=425 | E=Wholesale Electronic Markets and Agents and Brokers | K=39 | N=9781031
+r46: B=441 | E=Motor Vehicle and Parts Dealers | K=668 | N=1694708207
+r47: B=442 | E=Furniture and Home Furnishings Stores | K=321 | N=541737276
+r48: B=443 | E=Electronics and Appliance Stores | K=149 | N=374947105
+r49: B=444 | E=Building Material and Garden Equipment and Supplies Dealers | K=317 | N=3144216406
+r50: B=445 | E=Food and Beverage Stores (includes VA ABC Stores) | K=1939 | N=7659068002
+r51: B=446 | E=Health and Personal Care Stores | K=296 | N=693739986
+r52: B=447 | E=Gasoline Stations | K=359 | N=641026741
+r53: B=448 | E=Clothing and Clothing Accessories Stores | K=961 | N=1331808936
+r54: B=451 | E=Sporting Goods, Hobby, Book, and Music Stores | K=622 | N=665337109
+r55: B=452 | E=General Merchandise Stores | K=228 | N=5708094867
+r56: B=453 | E=Miscellaneous Store Retailers | K=1803 | N=1012098735
+r57: B=454 | E=Nonstore Retailers | K=1110 | N=336133202
+r58: B=481 | E=Air Transportation | K=13 | N=1940576
+r59: B=483 | E=Water Transportation | K=6 | N=3535686
+r60: B=484 | E=Truck Transportation | K=41 | N=11681822
+r61: B=485 | E=Transit and Ground Passenger Transportation | K=8 | N=3695533
+r62: B=487 | E=Scenic and Sightseeing Transportation | K=7 | N=2557211
+r63: B=488 | E=Support Activities for Transportation | K=76 | N=26893165
+r64: B=492 | E=Couriers and Messengers | K=16 | N=2760678
+r65: B=493 | E=Warehousing and Storage | K=25 | N=19356311
+r66: B=511 | E=Publishing Industries | K=65 | N=4228824
+r67: B=512 | E=Motion Picture and Sound Recording Industries | K=39 | N=50637684
+r68: B=515 | E=Broadcasting (except Internet) | K=11 | N=52305288
+r69: B=517 | E=Telecommunications | K=95 | N=461543784
+r70: B=518 | E=Internet Service Providers, Web Search Portals, and Data Processing Services | K=22 | N=2178705
+r71: B=519 | E=Other Information Services | K=23 | N=5100173
+r72: B=522 | E=Credit Intermediation and Related Activities | K=42 | N=49498695
+r73: B=523 | E=Securities, Commodity Contracts, and Other Financial Investments and Related Activities | K=30 | N=30263588
+r74: B=524 | E=Insurance Carriers and Related Activities | K=9 | N=2000497
+r75: B=531 | E=Real Estate | K=415 | N=170384754
+r76: B=532 | E=Rental and Leasing Services | K=547 | N=612234592
+r77: B=533 | E=Lessors of Nonfinancial Intangible Assets (except Copyrighted Works) | K=6 | N=1245338
+r78: B=541 | E=Professional, Scientific, and Technical Services | K=1570 | N=328359274
+r79: B=551 | E=Management of Companies and Enterprises | K=31 | N=80983364
+r80: B=561 | E=Administrative and Support Services | K=305 | N=106052765
+r81: B=562 | E=Waste Management and Remediation Services | K=28 | N=18935322
+r82: B=611 | E=Educational Services | K=206 | N=25748679
+r83: B=621 | E=Ambulatory Health Care Services | K=542 | N=32994887
+r84: B=622 | E=Hospitals | K=24 | N=52172562
+r85: B=623 | E=Nursing and Residential Care Facilities | K=58 | N=2808816
+r86: B=624 | E=Social Assistance | K=56 | N=28052045
+r87: B=711 | E=Performing Arts, Spectator Sports, and Related Industries | K=822 | N=54381661
+r88: B=712 | E=Museums, Historical Sites, and Similar Institutions | K=59 | N=19597027
+r89: B=713 | E=Amusement, Gambling, and Recreation Industries | K=542 | N=212680670
+r90: B=721 | E=Accommodation | K=755 | N=1866755716
+r91: B=722 | E=Food Services and Drinking Places | K=6861 | N=8584029097
+r92: B=811 | E=Repair and Maintenance | K=1726 | N=872830834
+r93: B=812 | E=Personal and Laundry Services | K=1865 | N=326876133
+r94: B=813 | E=Religious, Grantmaking, Civic, Professional, and Similar Organizations | K=193 | N=23320442
+r95: B=814 | E=Private Households | K=35 | N=1517233
+r96: B=921 | E=Executive, Legislative, and Other General Government Support | K=51 | N=15732908
+r97: (blank)
+r98: E=Virginia Cities Total: | K=34376 | N=4.861019258e+10
+r99: (blank)
+r100: G=Miscellaneous and Unidentifiable  Total: | L=24 | O=6464600
+r101: (blank)
+r102: H=Grand Total: | J=34400 | M=4.861665718e+10

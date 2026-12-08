@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou",
+ "file": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx",
+ "questions": [
+  {
+   "question": "What is the total annual average weekday daily traffic volume across all road sections that have a weekday volume estimate?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "11645670",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\nheaders = df.iloc[6].tolist()\naawdt_col = [i for i, h in enumerate(headers) if h == 'AAWDT'][0]\ndata = df.iloc[7:].copy()\nresult = int(pd.to_numeric(data[aawdt_col], errors='coerce').sum())",
+   "qid": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#1"
+  },
+  {
+   "question": "average aadt for road segments with traffic estimates, to nearest whole number",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3347",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\nheaders = df.iloc[6].tolist()\naadt_col = [i for i, h in enumerate(headers) if h == 'AADT'][0]\ndata = df.iloc[7:].copy()\nvals = pd.to_numeric(data[aadt_col], errors='coerce').dropna()\nresult = int(round(float(vals.mean())))",
+   "qid": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#2"
+  },
+  {
+   "question": "number of road segments located in town of leesburg",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "127",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\nphys_jur_idx = [i for i, h in enumerate(df.iloc[6]) if h == 'Physical Jurisdiction'][0]\njur_col = phys_jur_idx + 1\ndata = df.iloc[7:].copy()\nresult = int((data[jur_col] == 'Town of Leesburg').sum())",
+   "qid": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#3"
+  },
+  {
+   "question": "What is the total combined parallel facility annual average daily traffic volume across all sections where parallel facilities are reported?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "896000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\nheaders = df.iloc[6].tolist()\naadt_cols = [i for i, h in enumerate(headers) if h == 'AADT']\nparallel_aadt_col = aadt_cols[1]\ndata = df.iloc[7:].copy()\nresult = int(pd.to_numeric(data[parallel_aadt_col], errors='coerce').sum())",
+   "qid": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#4"
+  },
+  {
+   "question": "Outside of Loudoun County itself, which physical jurisdiction contains the greatest number of road sections in this report?",
+   "sheet": "Sheet1",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Town of Leesburg",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\nphys_jur_idx = [i for i, h in enumerate(df.iloc[6]) if h == 'Physical Jurisdiction'][0]\njur_col = phys_jur_idx + 1\ndata = df.iloc[7:].copy()\ncounts = data[jur_col][data[jur_col].notna() & (data[jur_col] != 'Loudoun County')].value_counts()\nresult = str(counts.index[0])",
+   "qid": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#5"
+  },
+  {
+   "question": "are there more road sections in town of lovettsville than town of middleburg",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou.xlsx', sheet_name='Sheet1', header=None)\nphys_jur_idx = [i for i, h in enumerate(df.iloc[6]) if h == 'Physical Jurisdiction'][0]\njur_col = phys_jur_idx + 1\ndata = df.iloc[7:].copy()\nlovettsville_count = (data[jur_col] == 'Town of Lovettsville').sum()\nmiddleburg_count = (data[jur_col] == 'Town of Middleburg').sum()\nresult = 'yes' if lovettsville_count > middleburg_count else 'no'",
+   "qid": "nr_data_virginia_gov_aadt_2025_loudoun_county_aadt_053_loudou#6"
+  }
+ ]
+}

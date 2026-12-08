@@ -1,0 +1,30 @@
+{
+ "id": "nr_ohss_dhs_gov_refugees_2023_data_tables",
+ "answers": [
+  {
+   "id": "nr_ohss_dhs_gov_refugees_2023_data_tables#1",
+   "answer": "43976",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx', sheet_name='Table 13', header=None)\nyears_df = df.iloc[6:50, [0, 1]].dropna()\nyears_df.columns = ['Year', 'Number']\nyears_df['Year'] = pd.to_numeric(years_df['Year'])\nyears_df['Number'] = pd.to_numeric(years_df['Number'])\nsubset = years_df[(years_df['Year'] >= 2014) & (years_df['Year'] <= 2023)]\nresult = subset['Number'].mean()"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_refugees_2023_data_tables#3",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx', sheet_name='Table 14', header=None)\n# Find COUNTRY header\nstart_idx = df[df[0] == 'COUNTRY'].index[0] + 1\n# Skip 'Total' which is right after COUNTRY\ncountry_df = df.iloc[start_idx+1:86, [0, 10]].dropna()\ncountry_df.columns = ['Country', '2023']\ncountry_df['2023'] = pd.to_numeric(country_df['2023'])\nresult = int((country_df['2023'] >= 1000).sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_refugees_2023_data_tables#4",
+   "answer": "21970",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx', sheet_name='Table 15', header=None)\n# Dependents Children is column E (index 4)\n# Age groups between 5 and 19 years: '5 to 9 years', '10 to 14 years', '15 to 19 years'\nage_groups = ['5 to 9 years', '10 to 14 years', '15 to 19 years']\nsubset = df[df[0].isin(age_groups)]\nresult = int(subset[4].astype(int).sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_refugees_2023_data_tables#5",
+   "answer": "[\"Congo, Democratic Republic\", \"Syria\", \"Afghanistan\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx', sheet_name='Table 14', header=None)\nstart_idx = df[df[0] == 'COUNTRY'].index[0] + 1\n# Exclude Total (start_idx) and special categories at end (84, 85: All other countries, Unknown)\ncountry_df = df.iloc[start_idx+1:84, [0, 10]].copy()\ncountry_df.columns = ['Country', '2023']\ncountry_df['2023'] = pd.to_numeric(country_df['2023'])\ntop3 = country_df.sort_values(by='2023', ascending=False).head(3)\nresult = top3['Country'].tolist()"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_refugees_2023_data_tables#6",
+   "answer": "Male",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx', sheet_name='Table 15', header=None)\n# Principal applicants is column C (index 2)\nfemale_row = df[df[0] == 'Female'].iloc[0]\nmale_row = df[df[0] == 'Male'].iloc[0]\nresult = 'Male' if male_row[2] > female_row[2] else 'Female'"
+  }
+ ]
+}

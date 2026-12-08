@@ -1,0 +1,66 @@
+{
+ "id": "nr_maine_gov_governor_final_results_by_municipality",
+ "file": "nr_maine_gov_governor_final_results_by_municipality.xlsx",
+ "questions": [
+  {
+   "question": "total votes for robert charles in piscataquis county towns",
+   "sheet": "Governor",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5001",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\npis_rows = df[df[0] == 'PIS']\nresult = int(pis_rows[3].sum())",
+   "qid": "nr_maine_gov_governor_final_results_by_municipality#1"
+  },
+  {
+   "question": "average votes for rick bennett per municipality in androscoggin county",
+   "sheet": "Governor",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "334",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\nand_rows = df[df[0] == 'AND']\nresult = int(and_rows[2].mean())",
+   "qid": "nr_maine_gov_governor_final_results_by_municipality#2"
+  },
+  {
+   "question": "In how many municipalities in York County did Hannah Pingree receive more votes than Robert Charles?",
+   "sheet": "Governor",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\nyor_rows = df[df[0] == 'YOR']\nresult = int((yor_rows[4] > yor_rows[3]).sum())",
+   "qid": "nr_maine_gov_governor_final_results_by_municipality#3"
+  },
+  {
+   "question": "What was the total number of ballots cast across all municipalities in Franklin County where Robert Charles received more votes than Hannah Pingree?",
+   "sheet": "Governor",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10621",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\nfra_rows = df[df[0] == 'FRA']\ncharles_won = fra_rows[fra_rows[3] > fra_rows[4]]\nresult = int(charles_won[7].sum())",
+   "qid": "nr_maine_gov_governor_final_results_by_municipality#4"
+  },
+  {
+   "question": "Which three municipalities in Cumberland County had the highest number of total ballots cast?",
+   "sheet": "Governor",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Portland\", \"South Portland\", \"Scarborough\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\ncum_rows = df[df[0] == 'CUM'].copy()\ncum_rows[7] = pd.to_numeric(cum_rows[7])\ntop3 = cum_rows.sort_values(by=7, ascending=False).head(3)\nresult = top3[1].tolist()",
+   "qid": "nr_maine_gov_governor_final_results_by_municipality#5"
+  },
+  {
+   "question": "did hannah pingree receive more votes than robert charles across aroostook county",
+   "sheet": "Governor",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_governor_final_results_by_municipality.xlsx', sheet_name='Governor', header=None)\naro_rows = df[df[0] == 'ARO']\npingree_votes = aro_rows[4].sum()\ncharles_votes = aro_rows[3].sum()\nresult = 'yes' if pingree_votes > charles_votes else 'no'",
+   "qid": "nr_maine_gov_governor_final_results_by_municipality#6"
+  }
+ ]
+}

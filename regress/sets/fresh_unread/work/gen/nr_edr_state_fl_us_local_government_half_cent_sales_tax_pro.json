@@ -1,0 +1,66 @@
+{
+ "id": "nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro",
+ "file": "nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro.xlsx",
+ "questions": [
+  {
+   "question": "How many municipalities in Brevard County are projected to receive less than $500,000 in ordinary half-cent sales tax distributions for fiscal year 2026-27?",
+   "sheet": "Half-Cent LFY 2026-27",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro.xlsx', sheet_name='Half-Cent LFY 2026-27', header=None)\nstart_idx = df[df[0].astype(str).str.strip().str.upper() == 'BREVARD BOCC'].index[0]\nend_idx = df.loc[start_idx:][df.loc[start_idx:, 0].astype(str).str.strip() == 'Countywide Total'].index[0]\nmuni_df = df.iloc[start_idx + 1:end_idx]\nresult = int((pd.to_numeric(muni_df[1]) < 500000).sum())",
+   "qid": "nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro#1"
+  },
+  {
+   "question": "orange county municipalities total ordinary sales tax distribution 2026-27 rounded to nearest dollar",
+   "sheet": "Half-Cent LFY 2026-27",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "108621836",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro.xlsx', sheet_name='Half-Cent LFY 2026-27', header=None)\nstart_idx = df[df[0].astype(str).str.strip().str.upper() == 'ORANGE BOCC'].index[0]\nend_idx = df.loc[start_idx:][df.loc[start_idx:, 0].astype(str).str.strip() == 'Countywide Total'].index[0]\nmuni_df = df.iloc[start_idx + 1:end_idx]\nresult = int(round(pd.to_numeric(muni_df[1]).sum()))",
+   "qid": "nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro#2"
+  },
+  {
+   "question": "average ordinary distribution for clay county municipalities 2026-27 rounded to two decimal places",
+   "sheet": "Half-Cent LFY 2026-27",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "380038.52",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro.xlsx', sheet_name='Half-Cent LFY 2026-27', header=None)\nstart_idx = df[df[0].astype(str).str.strip().str.upper() == 'CLAY BOCC'].index[0]\nend_idx = df.loc[start_idx:][df.loc[start_idx:, 0].astype(str).str.strip() == 'Countywide Total'].index[0]\nmuni_df = df.iloc[start_idx + 1:end_idx]\nresult = round(float(pd.to_numeric(muni_df[1]).mean()), 2)",
+   "qid": "nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro#3"
+  },
+  {
+   "question": "What is the average ordinary half-cent sales tax distribution among the municipalities in Alachua County for fiscal year 2026-27, rounded to two decimal places?",
+   "sheet": "Half-Cent LFY 2026-27",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1270722.71",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro.xlsx', sheet_name='Half-Cent LFY 2026-27', header=None)\nstart_idx = df[df[0].astype(str).str.strip().str.upper() == 'ALACHUA BOCC'].index[0]\nend_idx = df.loc[start_idx:][df.loc[start_idx:, 0].astype(str).str.strip() == 'Countywide Total'].index[0]\nmuni_df = df.iloc[start_idx + 1:end_idx]\nresult = round(float(pd.to_numeric(muni_df[1]).mean()), 2)",
+   "qid": "nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro#4"
+  },
+  {
+   "question": "top 3 municipalities in seminole county by ordinary distribution for 2026-27",
+   "sheet": "Half-Cent LFY 2026-27",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Sanford\", \"Altamonte Springs\", \"Oviedo\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro.xlsx', sheet_name='Half-Cent LFY 2026-27', header=None)\nstart_idx = df[df[0].astype(str).str.strip().str.upper() == 'SEMINOLE BOCC'].index[0]\nend_idx = df.loc[start_idx:][df.loc[start_idx:, 0].astype(str).str.strip() == 'Countywide Total'].index[0]\nmuni_df = df.iloc[start_idx + 1:end_idx].copy()\nmuni_df['val'] = pd.to_numeric(muni_df[1])\nresult = muni_df.sort_values(by='val', ascending=False).head(3)[0].tolist()",
+   "qid": "nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro#5"
+  },
+  {
+   "question": "Between Tampa and St. Petersburg, which city is projected to receive a higher ordinary half-cent sales tax distribution for fiscal year 2026-27?",
+   "sheet": "Half-Cent LFY 2026-27",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Tampa",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro.xlsx', sheet_name='Half-Cent LFY 2026-27', header=None)\ntampa_val = float(pd.to_numeric(df.loc[df[0].astype(str).str.strip() == 'Tampa', 1].iloc[0]))\nstpete_val = float(pd.to_numeric(df.loc[df[0].astype(str).str.strip() == 'St. Petersburg', 1].iloc[0]))\nresult = 'Tampa' if tampa_val > stpete_val else 'St. Petersburg'",
+   "qid": "nr_edr_state_fl_us_local_government_half_cent_sales_tax_pro#6"
+  }
+ ]
+}

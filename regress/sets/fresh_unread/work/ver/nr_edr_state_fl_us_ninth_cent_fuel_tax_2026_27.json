@@ -1,0 +1,35 @@
+{
+ "id": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27",
+ "answers": [
+  {
+   "id": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#1",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\ncounty_col = df.iloc[6:73, 0]\nmotor_tax_rate = pd.to_numeric(df.iloc[6:73, 2], errors='coerce')\nresult = int((motor_tax_rate == 0).sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#2",
+   "answer": "3656449515.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\ngallons = pd.to_numeric(df.iloc[6:73, 1], errors='coerce')\nresult = float(gallons[gallons > 500000000].sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#3",
+   "answer": "106859421.67",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\ngallons = pd.to_numeric(df.iloc[6:73, 1], errors='coerce')\ntax_rate = pd.to_numeric(df.iloc[6:73, 2], errors='coerce')\nresult = round(float(gallons[tax_rate == 0].mean()), 2)"
+  },
+  {
+   "id": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#4",
+   "answer": "4955353.99",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\nmotor_tax_rate = pd.to_numeric(df.iloc[6:73, 2], errors='coerce')\ndiesel_rev = pd.to_numeric(df.iloc[6:73, 5], errors='coerce')\nresult = round(float(diesel_rev[motor_tax_rate == 0].sum()), 2)"
+  },
+  {
+   "id": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#5",
+   "answer": "[\"Miami-Dade\", \"Broward\", \"Hillsborough\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\ncounties = df.iloc[6:73, 0]\ntotal_receipts = pd.to_numeric(df.iloc[6:73, 6], errors='coerce')\ntop3 = counties.loc[total_receipts.nlargest(3).index].tolist()\nresult = top3"
+  },
+  {
+   "id": "nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27#6",
+   "answer": "Broward",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_ninth_cent_fuel_tax_2026_27.xlsx', sheet_name='NFT LFY 2026-27', header=None)\nsub = df.iloc[6:73, [0, 6]].copy()\nsub.columns = ['County', 'Receipts']\nsub['Receipts'] = pd.to_numeric(sub['Receipts'], errors='coerce')\nbroward = sub.loc[sub['County'] == 'Broward', 'Receipts'].values[0]\npalm_beach = sub.loc[sub['County'] == 'Palm Beach', 'Receipts'].values[0]\nresult = 'Broward' if broward > palm_beach else 'Palm Beach'"
+  }
+ ]
+}

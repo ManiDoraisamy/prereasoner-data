@@ -1,0 +1,35 @@
+{
+ "id": "nr_dallasopendata_com_operating_budget",
+ "answers": [
+  {
+   "id": "nr_dallasopendata_com_operating_budget#1",
+   "answer": "46432.87",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nresult = float(df[df['FUNDTYPE'].str.contains('COVID-19', case=False, na=False)]['EXPBFY'].sum())"
+  },
+  {
+   "id": "nr_dallasopendata_com_operating_budget#2",
+   "answer": "23216.435",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nresult = float(df[df['FUNDTYPE'].str.contains('COVID-19', case=False, na=False)]['EXPBFY'].mean())"
+  },
+  {
+   "id": "nr_dallasopendata_com_operating_budget#3",
+   "answer": "92",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nresult = int((df['OBJECTGROUP'] == 'Transfers Out').sum())"
+  },
+  {
+   "id": "nr_dallasopendata_com_operating_budget#4",
+   "answer": "-49718.21",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nbond_funds = df[df['FUNDTYPE'].str.contains('General Obligation Bond Program', case=False, na=False)]\nresult = float(bond_funds['EXPBFY'].sum())"
+  },
+  {
+   "id": "nr_dallasopendata_com_operating_budget#5",
+   "answer": "[\"Contractual & Other Services\", \"Personnel Services\", \"Supplies & Materials\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nresult = df['OBJECTGROUP'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_dallasopendata_com_operating_budget#6",
+   "answer": "General Fund",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nresult = df['FUNDTYPE'].value_counts().idxmax()"
+  }
+ ]
+}

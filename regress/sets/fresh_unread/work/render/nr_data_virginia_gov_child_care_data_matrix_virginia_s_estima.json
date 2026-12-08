@@ -1,0 +1,762 @@
+{
+ "file": "nr_data_virginia_gov_child_care_data_matrix_virginia_s_estima.xlsx",
+ "sheets": [
+  {
+   "name": "DSS Localities",
+   "rows": 128,
+   "cols": 18,
+   "shown_whole": true
+  },
+  {
+   "name": "CC Types",
+   "rows": 22,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "PDG B5 Map",
+   "rows": 28,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "MDG Map",
+   "rows": 35,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Accomack",
+   "rows": 19,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Albemarle",
+   "rows": 75,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Alleghany-Covington",
+   "rows": 9,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Alexandria",
+   "rows": 189,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Amelia",
+   "rows": 8,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Amherst",
+   "rows": 20,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Appomattox",
+   "rows": 10,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Arlington",
+   "rows": 207,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Bath",
+   "rows": 2,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Bedford",
+   "rows": 25,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Bland",
+   "rows": 4,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Botetourt",
+   "rows": 16,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Bristol",
+   "rows": 16,
+   "cols": 15,
+   "shown_whole": true
+  },
+  {
+   "name": "Brunswick ",
+   "rows": 8,
+   "cols": 15,
+   "shown_whole": null
+  },
+  {
+   "name": "Buchanan",
+   "rows": 12,
+   "cols": 15,
+   "shown_whole": null
+  },
+  {
+   "name": "Buckingham",
+   "rows": 6,
+   "cols": 15,
+   "shown_whole": null
+  },
+  {
+   "name": "Campbell",
+   "rows": 27,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Caroline",
+   "rows": 22,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Carroll",
+   "rows": 14,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Charles City",
+   "rows": 4,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Charlotte",
+   "rows": 5,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Charlottesville",
+   "rows": 50,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Chesapeake",
+   "rows": 148,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Chesterfield-Col. Heights",
+   "rows": 179,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Clarke",
+   "rows": 13,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Craig",
+   "rows": 3,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Culpeper",
+   "rows": 25,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Cumberland",
+   "rows": 7,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Danville",
+   "rows": 38,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Dickenson",
+   "rows": 6,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Dinwiddie",
+   "rows": 14,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Essex",
+   "rows": 8,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Fairfax",
+   "rows": 1417,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Fauquier",
+   "rows": 73,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Floyd",
+   "rows": 10,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Fluvanna",
+   "rows": 13,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Franklin",
+   "rows": 32,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Franklin City",
+   "rows": 12,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Frederick",
+   "rows": 35,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Fredericksburg",
+   "rows": 17,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Galax",
+   "rows": 8,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Giles",
+   "rows": 9,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Gloucester",
+   "rows": 17,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Goochland",
+   "rows": 8,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Grayson",
+   "rows": 6,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Greene",
+   "rows": 8,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Greensville Emporia",
+   "rows": 11,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Halifax",
+   "rows": 12,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Hampton",
+   "rows": 79,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Hanover",
+   "rows": 52,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Harrisonburg",
+   "rows": 26,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Harrisonburg Rockingham",
+   "rows": 60,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Henrico",
+   "rows": 252,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Henry-Martinsville",
+   "rows": 35,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Highland",
+   "rows": 3,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Hopewell",
+   "rows": 15,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Isle of Wight",
+   "rows": 23,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "James City Co",
+   "rows": 39,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "King & Queen",
+   "rows": 4,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "King George",
+   "rows": 14,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "King William",
+   "rows": 14,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Lancaster",
+   "rows": 9,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Lee",
+   "rows": 15,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Loudoun",
+   "rows": 458,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Louisa",
+   "rows": 23,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Lunenburg",
+   "rows": 3,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Lynchburg",
+   "rows": 49,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Madison",
+   "rows": 7,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Manassas City",
+   "rows": 33,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Manassas Park",
+   "rows": 8,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Mathews",
+   "rows": 6,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Mecklenburg",
+   "rows": 18,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Middlesex",
+   "rows": 12,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Montgomery",
+   "rows": 50,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Nelson",
+   "rows": 10,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "New Kent",
+   "rows": 13,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Newport News",
+   "rows": 100,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Norfolk",
+   "rows": 167,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Northampton",
+   "rows": 17,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Northumberland",
+   "rows": 10,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Norton",
+   "rows": 5,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Nottoway",
+   "rows": 7,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Orange",
+   "rows": 24,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Page",
+   "rows": 10,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Patrick",
+   "rows": 8,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Petersburg",
+   "rows": 31,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Pittsylvania",
+   "rows": 18,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Portsmouth",
+   "rows": 98,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Powhatan",
+   "rows": 16,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Prince Edward",
+   "rows": 14,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Prince George",
+   "rows": 12,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Prince William",
+   "rows": 410,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Pulaski",
+   "rows": 10,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Radford",
+   "rows": 7,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Rappahannock",
+   "rows": 6,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Richmond City",
+   "rows": 119,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Richmond County",
+   "rows": 8,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Roanoke City",
+   "rows": 81,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Roanoke County",
+   "rows": 56,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Rockbridge Buena Vista Lexingto",
+   "rows": 18,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Russell",
+   "rows": 10,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Salem",
+   "rows": 24,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Scott",
+   "rows": 12,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Shenandoah",
+   "rows": 29,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Shenandoah Valley (S, A, W)",
+   "rows": 88,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Smyth",
+   "rows": 12,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Southampton",
+   "rows": 7,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Spotsylvania",
+   "rows": 68,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Stafford",
+   "rows": 104,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Suffolk",
+   "rows": 70,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Surry",
+   "rows": 5,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Sussex",
+   "rows": 8,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Tazewell",
+   "rows": 22,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Va Beach",
+   "rows": 220,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Warren",
+   "rows": 16,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Washington",
+   "rows": 26,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Westmoreland",
+   "rows": 10,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Williamsburg",
+   "rows": 6,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Winchester",
+   "rows": 26,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Wise",
+   "rows": 18,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "Wythe",
+   "rows": 10,
+   "cols": 16,
+   "shown_whole": null
+  },
+  {
+   "name": "York-Poquoson",
+   "rows": 48,
+   "cols": 16,
+   "shown_whole": null
+  }
+ ],
+ "chars": 243840
+}

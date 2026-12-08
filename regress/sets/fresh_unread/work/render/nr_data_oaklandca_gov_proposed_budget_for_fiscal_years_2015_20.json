@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_oaklandca_gov_proposed_budget_for_fiscal_years_2015_20.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 20652,
+   "cols": 20,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 37692
+}

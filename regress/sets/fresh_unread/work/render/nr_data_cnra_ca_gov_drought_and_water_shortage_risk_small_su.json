@@ -1,0 +1,30 @@
+{
+ "file": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx",
+ "sheets": [
+  {
+   "name": "README",
+   "rows": 18,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "SWSrisk_DWR2020",
+   "rows": 2420,
+   "cols": 67,
+   "shown_whole": false
+  },
+  {
+   "name": "Data Dictionary",
+   "rows": 67,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Ordinal Data Definitions",
+   "rows": 51,
+   "cols": 4,
+   "shown_whole": true
+  }
+ ],
+ "chars": 85845
+}

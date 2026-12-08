@@ -1,0 +1,157 @@
+FILE nr_nevadaworkforce_co_2025_oews_wage_data.xlsx (Excel workbook) with 2 sheet(s): ["Sheet1", "Field Descriptions"]
+
+### Sheet "Sheet1": 703 rows x 26 columns (Excel rows 1..703, columns A..Z)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=AREA | B=AREA_TITLE | C=PRIM_STATE | D=NAICS | E=NAICS_TITLE | F=OCC_CODE | G=OCC_TITLE | H=Occ_GROUP | I=TOT_EMP | J=EMP_PRSE | K=JOBS_1000 | L=LOC_QUOTIENT | M=H_MEAN | N=A_MEAN | O=H_PCT10 | P=H_PCT25 | Q=H_MEDIAN | R=H_PCT75 | S=H_PCT90 | T=A_PCT10 | U=A_PCT25 | V=A_MEDIAN | W=A_PCT75 | X=A_PCT90 | Y=ANNUAL | Z=HOURLY
+r2: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=00-0000 | G=All Occupations | H=total | I=1551540 | J=0 | K=1000 | L=1 | M=29.83 | N=62050 | O=13.59 | P=17.38 | Q=22.91 | R=35.65 | S=51 | T=28270 | U=36150 | V=47660 | W=74140 | X=106080
+r3: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-0000 | G=Management Occupations | H=major | I=111050 | J=2.6 | K=71.574 | L=1 | M=61.93 | N=128810 | O=24.34 | P=34.86 | Q=49.78 | R=73.7 | S=104.94 | T=50640 | U=72500 | V=103550 | W=153290 | X=218270
+r4: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-1011 | G=Chief Executives | H=detailed | I=1370 | J=16.6 | K=0.886 | L=0.67 | M=113.38 | N=235840 | O=28.21 | P=47.76 | Q=72.01 | R=134.42 | S=248.71 | T=58670 | U=99340 | V=149770 | W=279600 | X=517310
+r5: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-1021 | G=General and Operations Managers | H=detailed | I=38920 | J=5.1 | K=25.082 | L=1.11 | M=64.13 | N=133390 | O=23.06 | P=30.87 | Q=47.79 | R=75.64 | S=122.62 | T=47950 | U=64220 | V=99390 | W=157340 | X=255060
+r6: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-2021 | G=Marketing Managers | H=detailed | I=3430 | J=8.4 | K=2.213 | L=0.87 | M=64.62 | N=134410 | O=32.05 | P=40.04 | Q=51.71 | R=80.61 | S=106.68 | T=66660 | U=83270 | V=107550 | W=167660 | X=221890
+r7: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-2022 | G=Sales Managers | H=detailed | I=5770 | J=11.2 | K=3.722 | L=0.91 | M=67.03 | N=139420 | O=31.88 | P=38.15 | Q=52.79 | R=82.17 | S=106.26 | T=66320 | U=79350 | V=109790 | W=170900 | X=221030
+r8: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-2032 | G=Public Relations Managers | H=detailed | I=450 | J=8.6 | K=0.29 | L=0.6 | M=65.29 | N=135800 | O=32.03 | P=46.3 | Q=54.87 | R=77.02 | S=101.69 | T=66630 | U=96310 | V=114130 | W=160190 | X=211510
+r9: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-2033 | G=Fundraising Managers | H=detailed | I=150 | J=12.9 | K=0.1 | L=0.4 | M=55.66 | N=115770 | O=33.95 | P=40.68 | Q=51.16 | R=63.56 | S=89.5 | T=70610 | U=84610 | V=106420 | W=132210 | X=186160
+r10: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-3012 | G=Administrative Services Managers | H=detailed | I=3010 | J=14.9 | K=1.939 | L=1.14 | M=52.09 | N=108340 | O=26.72 | P=34.02 | Q=46.05 | R=59.18 | S=75.05 | T=55570 | U=70760 | V=95780 | W=123090 | X=156110
+r11: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-3013 | G=Facilities Managers | H=detailed | I=1250 | J=3.2 | K=0.804 | L=0.8 | M=54.39 | N=113120 | O=31.76 | P=39.12 | Q=48.97 | R=63.97 | S=84.43 | T=66070 | U=81370 | V=101850 | W=133050 | X=175620
+r12: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-3021 | G=Computer and Information Systems Managers | H=detailed | I=3610 | J=8.1 | K=2.33 | L=0.54 | M=85.19 | N=177200 | O=47.64 | P=62.14 | Q=79.33 | R=99.93 | S=141.42 | T=99090 | U=129260 | V=165000 | W=207860 | X=294150
+r13: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-3031 | G=Financial Managers | H=detailed | I=8090 | J=5.6 | K=5.215 | L=0.96 | M=74.31 | N=154570 | O=36.17 | P=46.15 | Q=63.7 | R=83.92 | S=135.8 | T=75240 | U=95990 | V=132490 | W=174550 | X=282460
+r14: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-3051 | G=Industrial Production Managers | H=detailed | I=1620 | J=6.3 | K=1.046 | L=0.66 | M=58.52 | N=121720 | O=36.37 | P=41.91 | Q=53.98 | R=68.06 | S=90.01 | T=75650 | U=87170 | V=112270 | W=141570 | X=187220
+r15: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-3061 | G=Purchasing Managers | H=detailed | I=450 | J=6.4 | K=0.289 | L=0.53 | M=62.12 | N=129210 | O=36.87 | P=45.86 | Q=57.82 | R=72.81 | S=88.87 | T=76680 | U=95390 | V=120270 | W=151450 | X=184850
+r16: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-3071 | G=Transportation, Storage, and Distribution Managers | H=detailed | I=2250 | J=6.7 | K=1.453 | L=1.02 | M=51.83 | N=107800 | O=30.18 | P=38.64 | Q=48.01 | R=59.13 | S=78.23 | T=62780 | U=80370 | V=99860 | W=122990 | X=162720
+r17: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-3111 | G=Compensation and Benefits Managers | H=detailed | I=180 | J=43.3 | K=0.113 | L=0.77 | M=60.22 | N=125250 | O=30.04 | P=35.94 | Q=55.38 | R=71.36 | S=97.2 | T=62480 | U=74750 | V=115180 | W=148420 | X=202180
+r18: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-3121 | G=Human Resources Managers | H=detailed | I=1520 | J=7.3 | K=0.977 | L=0.69 | M=69.89 | N=145370 | O=37.13 | P=45.84 | Q=61.8 | R=81.4 | S=123.75 | T=77230 | U=95340 | V=128550 | W=169300 | X=257400
+r19: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-3131 | G=Training and Development Managers | H=detailed | I=620 | J=11 | K=0.402 | L=1.3 | M=53.57 | N=111430 | O=30.8 | P=36 | Q=47.65 | R=64.74 | S=80.72 | T=64070 | U=74880 | V=99110 | W=134650 | X=167890
+r20: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9021 | G=Construction Managers | H=detailed | I=4460 | J=6.1 | K=2.878 | L=1.18 | M=59.75 | N=124280 | O=38.95 | P=44.98 | Q=55.41 | R=67.26 | S=84.44 | T=81010 | U=93550 | V=115250 | W=139890 | X=175640
+r21: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9031 | G=Education and Childcare Administrators, Preschool and Daycare | H=detailed | I=** | J=** | K=** | L=** | M=31.51 | N=65530 | O=17.34 | P=23.17 | Q=28.91 | R=38.91 | S=49.57 | T=36060 | U=48200 | V=60120 | W=80940 | X=103100
+r22: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9032 | G=Education Administrators, Kindergarten through Secondary | H=detailed | I=2490 | J=1.1 | K=1.605 | L=0.76 | M=* | N=107670 | O=* | P=* | Q=* | R=* | S=* | T=62980 | U=89120 | V=109420 | W=132450 | X=136040 | Y=TRUE
+r23: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9033 | G=Education Administrators, Postsecondary | H=detailed | I=1320 | J=5 | K=0.85 | L=0.73 | M=53.57 | N=111420 | O=29.3 | P=32.53 | Q=42.7 | R=64.33 | S=84.96 | T=60950 | U=67660 | V=88810 | W=133800 | X=176730
+r24: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9041 | G=Architectural and Engineering Managers | H=detailed | I=780 | J=6.4 | K=0.503 | L=0.36 | M=81.82 | N=170190 | O=52.07 | P=64.94 | Q=77.67 | R=100.04 | S=109.9 | T=108300 | U=135080 | V=161560 | W=208090 | X=228590
+r25: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9051 | G=Food Service Managers | H=detailed | I=4310 | J=7.6 | K=2.778 | L=1.81 | M=37.28 | N=77540 | O=22.96 | P=29.16 | Q=31.4 | R=39.29 | S=61.21 | T=47750 | U=60640 | V=65320 | W=81720 | X=127320
+r26: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9071 | G=Gambling Managers | H=detailed | I=790 | J=6.1 | K=0.509 | L=15.74 | M=49.8 | N=103590 | O=22.16 | P=29.35 | Q=43.87 | R=60.96 | S=86.75 | T=46090 | U=61040 | V=91250 | W=126790 | X=180430
+r27: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9072 | G=Entertainment and Recreation Managers, Except Gambling | H=detailed | I=410 | J=13.9 | K=0.266 | L=1.09 | M=42.83 | N=89080 | O=17.02 | P=30.64 | Q=39.6 | R=46.38 | S=62.51 | T=35410 | U=63720 | V=82370 | W=96470 | X=130010
+r28: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9081 | G=Lodging Managers | H=detailed | I=490 | J=11.1 | K=0.314 | L=1.14 | M=46.04 | N=95770 | O=21.82 | P=28.28 | Q=37.55 | R=55 | S=84.41 | T=45390 | U=58820 | V=78110 | W=114400 | X=175580
+r29: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9111 | G=Medical and Health Services Managers | H=detailed | I=5360 | J=4.3 | K=3.454 | L=0.9 | M=62.29 | N=129560 | O=36.09 | P=46.63 | Q=57.69 | R=73.03 | S=88.41 | T=75070 | U=97000 | V=119990 | W=151910 | X=183890
+r30: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9121 | G=Natural Sciences Managers | H=detailed | I=320 | J=11.6 | K=0.207 | L=0.3 | M=56.78 | N=118090 | O=30.89 | P=39.43 | Q=53.97 | R=68.11 | S=87.58 | T=64240 | U=82020 | V=112260 | W=141670 | X=182160
+r31: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9131 | G=Postmasters and Mail Superintendents | H=detailed | I=70 | J=0 | K=0.043 | L=0.49 | M=40.33 | N=83880 | O=24.17 | P=24.95 | Q=43.16 | R=48.63 | S=56.06 | T=50270 | U=51900 | V=89770 | W=101150 | X=116600
+r32: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9141 | G=Property, Real Estate, and Community Association Managers | H=detailed | I=5630 | J=8.1 | K=3.626 | L=1.81 | M=30.8 | N=64060 | O=17 | P=22.13 | Q=26.77 | R=36.67 | S=48.8 | T=35370 | U=46030 | V=55670 | W=76270 | X=101490
+r33: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9151 | G=Social and Community Service Managers | H=detailed | I=1200 | J=9.4 | K=0.776 | L=0.58 | M=36.67 | N=76270 | O=20.8 | P=26.44 | Q=31.53 | R=42.95 | S=59.25 | T=43260 | U=55000 | V=65570 | W=89340 | X=123230
+r34: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9161 | G=Emergency Management Directors | H=detailed | I=60 | J=9.2 | K=0.042 | L=0.48 | M=56.81 | N=118170 | O=33.34 | P=35.91 | Q=50.75 | R=72.92 | S=99.24 | T=69360 | U=74690 | V=105570 | W=151660 | X=206420
+r35: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=11-9171 | G=Funeral Home Managers | H=detailed | I=100 | J=9.8 | K=0.062 | L=0.69 | M=34.31 | N=71360 | O=24.87 | P=27.86 | Q=29.21 | R=40.03 | S=42.46 | T=51730 | U=57950 | V=60750 | W=83260 | X=88310
+... sampled rows:
+r103: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=17-2131 | G=Materials Engineers | H=detailed | I=100 | J=14.2 | K=0.065 | L=0.44 | M=51.67 | N=107480 | O=31.8 | P=41.05 | Q=47.6 | R=63.45 | S=74.61 | T=66150 | U=85380 | V=99010 | W=131980 | X=155190
+r110: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=17-3019 | G=Drafters, All Other | H=detailed | I=180 | J=39.2 | K=0.116 | L=1.25 | M=32.6 | N=67800 | O=20.08 | P=28.36 | Q=30 | R=35.45 | S=43.55 | T=41760 | U=58990 | V=62400 | W=73730 | X=90590
+r179: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=23-1021 | G=Administrative Law Judges, Adjudicators, and Hearing Officers | H=detailed | I=170 | J=1.8 | K=0.11 | L=1.05 | M=49.21 | N=102370 | O=29.56 | P=35.92 | Q=41.94 | R=61.98 | S=72.36 | T=61480 | U=74710 | V=87240 | W=128920 | X=150510
+r193: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=25-1054 | G=Physics Teachers, Postsecondary | H=detailed | I=90 | J=0.9 | K=0.06 | L=0.71 | M=* | N=99820 | O=* | P=* | Q=* | R=* | S=* | T=68050 | U=83240 | V=96330 | W=103510 | X=133100 | Y=TRUE
+r202: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=25-1113 | G=Social Work Teachers, Postsecondary | H=detailed | I=70 | J=22.9 | K=0.044 | L=0.55 | M=* | N=81020 | O=* | P=* | Q=* | R=* | S=* | T=48540 | U=52740 | V=74180 | W=99660 | X=118820 | Y=TRUE
+r214: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=25-2031 | G=Secondary School Teachers, Except Special and Career/Technical Education | H=detailed | I=8920 | J=1.8 | K=5.75 | L=0.84 | M=* | N=68570 | O=* | P=* | Q=* | R=* | S=* | T=54850 | U=54850 | V=65520 | W=83190 | X=83190 | Y=TRUE
+r220: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=25-3011 | G=Adult Basic Education, Adult Secondary Education, and English as a Second Language Instruc... | H=detailed | I=40 | J=31.4 | K=0.028 | L=0.12 | M=25.32 | N=52670 | O=21.78 | P=21.78 | Q=23.53 | R=27.49 | S=33.54 | T=45300 | U=45300 | V=48930 | W=57190 | X=69750
+r246: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=27-2021 | G=Athletes and Sports Competitors | H=detailed | I=160 | J=23.9 | K=0.106 | L=1.09 | M=* | N=101880 | O=* | P=* | Q=* | R=* | S=* | T=40940 | U=51130 | V=119780 | W=124130 | X=149590 | Y=TRUE
+r247: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=27-2022 | G=Coaches and Scouts | H=detailed | I=2390 | J=9.5 | K=1.542 | L=0.96 | M=* | N=59780 | O=* | P=* | Q=* | R=* | S=* | T=25410 | U=33580 | V=51020 | W=65770 | X=105920 | Y=TRUE
+r264: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=27-4015 | G=Lighting Technicians | H=detailed | I=390 | J=22.7 | K=0.254 | L=4.44 | M=29.77 | N=61920 | O=12 | P=22.11 | Q=29.45 | R=38.56 | S=43.67 | T=24960 | U=45990 | V=61250 | W=80190 | X=90830
+r270: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=29-1011 | G=Chiropractors | H=detailed | I=240 | J=44.6 | K=0.158 | L=0.62 | M=36.24 | N=75370 | O=24.85 | P=29.24 | Q=35.67 | R=46.23 | S=46.6 | T=51690 | U=60830 | V=74190 | W=96150 | X=96920
+r306: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=29-2035 | G=Magnetic Resonance Imaging Technologists | H=detailed | I=340 | J=17.9 | K=0.22 | L=0.79 | M=48.96 | N=101830 | O=40.68 | P=44.16 | Q=47.24 | R=54.28 | S=59.68 | T=84610 | U=91860 | V=98260 | W=112910 | X=124120
+r342: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=31-9099 | G=Healthcare Support Workers, All Other | H=detailed | I=1280 | J=22.9 | K=0.827 | L=1.17 | M=26.08 | N=54240 | O=17.94 | P=22.06 | Q=24.42 | R=29.69 | S=36.91 | T=37310 | U=45880 | V=50790 | W=61760 | X=76770
+r362: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=33-9092 | G=Lifeguards, Ski Patrol, and Other Recreational Protective Service Workers | H=detailed | I=2630 | J=9.1 | K=1.698 | L=1.68 | M=15.11 | N=31440 | O=13.34 | P=13.87 | Q=14.82 | R=16.24 | S=16.65 | T=27750 | U=28850 | V=30830 | W=33780 | X=34640
+r371: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=35-2014 | G=Cooks, Restaurant | H=detailed | I=27250 | J=4.1 | K=17.563 | L=1.94 | M=20.26 | N=42130 | O=14.57 | P=17.56 | Q=18.56 | R=22.68 | S=27.18 | T=30300 | U=36530 | V=38610 | W=47170 | X=56540
+r396: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=39-1014 | G=First-Line Supervisors of Entertainment and Recreation Workers, Except Gambling Services | H=detailed | I=1750 | J=4.4 | K=1.127 | L=1.7 | M=25.11 | N=52240 | O=15.72 | P=17.55 | Q=23.16 | R=29.06 | S=38.92 | T=32710 | U=36500 | V=48170 | W=60440 | X=80960
+r418: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=39-9031 | G=Exercise Trainers and Group Fitness Instructors | H=detailed | I=3010 | J=11.4 | K=1.94 | L=0.93 | M=27.93 | N=58100 | O=15.81 | P=21.73 | Q=27.87 | R=34.1 | S=40.47 | T=32880 | U=45190 | V=57960 | W=70920 | X=84180
+r446: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=43-3021 | G=Billing and Posting Clerks | H=detailed | I=3720 | J=10.8 | K=2.396 | L=0.92 | M=23.83 | N=49560 | O=18.73 | P=20.74 | Q=22.8 | R=26.57 | S=29.8 | T=38960 | U=43140 | V=47430 | W=55260 | X=61980
+r448: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=43-3041 | G=Gambling Cage Workers | H=detailed | I=2050 | J=1.5 | K=1.323 | L=14.25 | M=19.02 | N=39570 | O=14.53 | P=16.58 | Q=18.54 | R=21.54 | S=23.47 | T=30230 | U=34480 | V=38570 | W=44810 | X=48810
+r494: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=45-2092 | G=Farmworkers and Laborers, Crop, Nursery, and Greenhouse | H=detailed | I=660 | J=21.1 | K=0.425 | L=0.25 | M=16.4 | N=34120 | O=13.51 | P=15.45 | Q=16 | R=17.42 | S=18.77 | T=28090 | U=32130 | V=33280 | W=36240 | X=39050
+r518: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=47-2152 | G=Plumbers, Pipefitters, and Steamfitters | H=detailed | I=5370 | J=11 | K=3.46 | L=1.15 | M=34.38 | N=71510 | O=20.29 | P=23.34 | Q=29.62 | R=43.05 | S=56.94 | T=42210 | U=48540 | V=61610 | W=89550 | X=118430
+r544: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=47-5044 | G=Loading and Moving Machine Operators, Underground Mining | H=detailed | I=880 | J=4.1 | K=0.57 | L=14.95 | M=40.54 | N=84310 | O=32.72 | P=39.33 | Q=39.87 | R=44.18 | S=44.18 | T=68060 | U=81810 | V=82920 | W=91880 | X=91880
+r580: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=49-9043 | G=Maintenance Workers, Machinery | H=detailed | I=750 | J=8.6 | K=0.483 | L=1.25 | M=34.68 | N=72140 | O=21.81 | P=25.62 | Q=36.3 | R=44.1 | S=44.69 | T=45350 | U=53280 | V=75500 | W=91730 | X=92950
+r582: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=49-9051 | G=Electrical Power-Line Installers and Repairers | H=detailed | I=920 | J=23.8 | K=0.596 | L=0.71 | M=46.34 | N=96380 | O=31.25 | P=31.37 | Q=46.42 | R=60.44 | S=64.87 | T=65000 | U=65250 | V=96560 | W=125720 | X=134930
+r590: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=49-9096 | G=Riggers | H=detailed | I=860 | J=29.1 | K=0.553 | L=3.82 | M=37.92 | N=78880 | O=22.31 | P=33.82 | Q=39.29 | R=42 | S=48.13 | T=46400 | U=70350 | V=81720 | W=87360 | X=100100
+r594: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=51-1011 | G=First-Line Supervisors of Production and Operating Workers | H=detailed | I=3600 | J=3.3 | K=2.321 | L=0.54 | M=35.19 | N=73190 | O=21.73 | P=25.42 | Q=32.82 | R=41.63 | S=50.17 | T=45200 | U=52880 | V=68270 | W=86590 | X=104360
+r609: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=51-4022 | G=Forging Machine Setters, Operators, and Tenders, Metal and Plastic | H=detailed | I=40 | J=20.1 | K=0.028 | L=0.49 | M=23.71 | N=49320 | O=18.26 | P=20.52 | Q=21.66 | R=27.15 | S=29.44 | T=37980 | U=42670 | V=45040 | W=56460 | X=61240
+r614: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=51-4041 | G=Machinists | H=detailed | I=900 | J=10.5 | K=0.579 | L=0.31 | M=27.05 | N=56270 | O=18.95 | P=22.16 | Q=25.51 | R=30.21 | S=37.16 | T=39420 | U=46090 | V=53050 | W=62830 | X=77290
+r615: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=51-4051 | G=Metal-Refining Furnace Operators and Tenders | H=detailed | I=130 | J=15.7 | K=0.082 | L=0.76 | M=28.06 | N=58370 | O=19.52 | P=22.25 | Q=27.31 | R=30.14 | S=37.99 | T=40590 | U=46290 | V=56790 | W=62700 | X=79020
+r643: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=51-8099 | G=Plant and System Operators, All Other | H=detailed | I=150 | J=18 | K=0.099 | L=1.09 | M=41.13 | N=85550 | O=24.86 | P=29.66 | Q=38.46 | R=48.79 | S=65.93 | T=51720 | U=61690 | V=80000 | W=101480 | X=137130
+... last rows:
+r696: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=53-7061 | G=Cleaners of Vehicles and Equipment | H=detailed | I=3790 | J=8.3 | K=2.445 | L=1 | M=16.46 | N=34240 | O=12.4 | P=12.68 | Q=16.46 | R=18.06 | S=21.21 | T=25790 | U=26380 | V=34230 | W=37560 | X=44120
+r697: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=53-7062 | G=Laborers and Freight, Stock, and Material Movers, Hand | H=detailed | I=40850 | J=3.2 | K=26.33 | L=1.39 | M=20.77 | N=43190 | O=16.05 | P=17.79 | Q=18.92 | R=22.03 | S=27.25 | T=33380 | U=37010 | V=39350 | W=45820 | X=56690
+r698: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=53-7063 | G=Machine Feeders and Offbearers | H=detailed | I=150 | J=17 | K=0.1 | L=0.37 | M=20.51 | N=42660 | O=15.24 | P=17.31 | Q=19.5 | R=20.71 | S=23.01 | T=31700 | U=36000 | V=40550 | W=43080 | X=47860
+r699: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=53-7064 | G=Packers and Packagers, Hand | H=detailed | I=3750 | J=9 | K=2.415 | L=0.67 | M=18.63 | N=38750 | O=13.71 | P=16.8 | Q=17.98 | R=20 | S=22.85 | T=28520 | U=34950 | V=37400 | W=41600 | X=47520
+r700: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=53-7065 | G=Stockers and Order Fillers | H=detailed | I=31270 | J=3.2 | K=20.153 | L=1.11 | M=18.94 | N=39390 | O=14.14 | P=17.02 | Q=17.97 | R=21.56 | S=23.78 | T=29420 | U=35410 | V=37380 | W=44850 | X=49470
+r701: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=53-7072 | G=Pump Operators, Except Wellhead Pumpers | H=detailed | I=150 | J=37.9 | K=0.096 | L=1.53 | M=30.58 | N=63610 | O=22.56 | P=22.57 | Q=27.87 | R=38.58 | S=40.86 | T=46930 | U=46950 | V=57980 | W=80250 | X=84980
+r702: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=53-7081 | G=Refuse and Recyclable Material Collectors | H=detailed | I=770 | J=16.7 | K=0.494 | L=0.52 | M=30.83 | N=64120 | O=23.09 | P=24.27 | Q=29.47 | R=38.39 | S=39.4 | T=48030 | U=50490 | V=61310 | W=79860 | X=81950
+r703: A=32 | B=Nevada | C=NV | D=000000 | E=Cross-industry | F=53-7199 | G=Material Moving Workers, All Other | H=detailed | I=190 | J=33.5 | K=0.119 | L=0.79 | M=21.43 | N=44580 | O=16.78 | P=16.78 | Q=20.66 | R=24.12 | S=31.9 | T=34900 | U=34900 | V=42970 | W=50180 | X=66360
+... column profiles (data rows below Excel row 1):
+  A [AREA]: {"non_empty": 702, "distinct": 1, "value_counts": {"32": 702}}
+  B [AREA_TITLE]: {"non_empty": 702, "distinct": 1, "value_counts": {"Nevada": 702}}
+  C [PRIM_STATE]: {"non_empty": 702, "distinct": 1, "value_counts": {"NV": 702}}
+  D [NAICS]: {"non_empty": 702, "distinct": 1, "value_counts": {"000000": 702}}
+  E [NAICS_TITLE]: {"non_empty": 702, "distinct": 1, "value_counts": {"Cross-industry": 702}}
+  F [OCC_CODE]: {"non_empty": 702, "distinct": 702, "top_values": {"00-0000": 1, "11-0000": 1, "11-1011": 1, "11-1021": 1, "11-2021": 1, "11-2022": 1}}
+  G [OCC_TITLE]: {"non_empty": 702, "distinct": 702, "top_values": {"Accountants and Auditors": 1, "Actors": 1, "Actuaries": 1, "Adhesive Bonding Machine Operators and Tenders": 1, "Administrative Law Judges, Adjudicators, and Hearing Officers": 1, "Administrative Services Managers": 1}}
+  H [Occ_GROUP]: {"non_empty": 702, "distinct": 3, "value_counts": {"detailed": 679, "major": 22, "total": 1}}
+  I [TOT_EMP]: {"non_empty": 702, "numeric": 670, "min": "30", "max": "1551540", "sum": "4636190", "distinct": 324, "top_values": {"**": 32, "70": 17, "100": 14, "170": 12, "190": 11, "210": 11}}
+  J [EMP_PRSE]: {"non_empty": 702, "numeric": 670, "min": "0", "max": "48.1", "sum": "10050", "distinct": 316, "top_values": {"**": 32, "3.2": 8, "0": 6, "1.1": 6, "11.2": 6, "3.3": 6}}
+  K [JOBS_1000]: {"non_empty": 702, "numeric": 670, "min": "0.02", "max": "1000", "sum": "2988.188", "distinct": 532, "top_values": {"**": 32, "0.046": 5, "0.066": 5, "0.133": 5, "0.028": 4, "0.048": 4}}
+  L [LOC_QUOTIENT]: {"non_empty": 702, "numeric": 670, "min": "0.1", "max": "21.54", "sum": "893.8", "distinct": 233, "top_values": {"**": 32, "0.56": 10, "0.77": 10, "0.37": 9, "0.51": 9, "0.6": 9}}
+  M [H_MEAN]: {"non_empty": 702, "numeric": 653, "min": "15.05", "max": "162.31", "sum": "22673.43", "distinct": 606, "top_values": {"*": 48, "23.83": 3, "32.97": 3, "55.66": 3, "15.69": 2, "18.84": 2}}
+  N [A_MEAN]: {"non_empty": 702, "numeric": 691, "min": "27190", "max": "337610", "sum": "50374360", "distinct": 666, "top_values": {"*": 10, "49560": 3, "68570": 3, "102450": 2, "108340": 2, "115770": 2}}
+  O [H_PCT10]: {"non_empty": 702, "numeric": 653, "min": "12", "max": "64.78", "sum": "14281.44", "distinct": 534, "top_values": {"*": 48, "12": 20, "17.5": 5, "14.11": 4, "16": 4, "17.53": 4}}
+  P [H_PCT25]: {"non_empty": 702, "numeric": 653, "min": "12", "max": "129.27", "sum": "17047.59", "distinct": 578, "top_values": {"*": 48, "12": 7, "17.84": 3, "19.18": 3, "22.47": 3, "22.5": 3}}
+  Q [H_MEDIAN]: {"non_empty": 702, "numeric": 653, "min": "12", "max": "201.64", "sum": "21432.64", "distinct": 579, "top_values": {"*": 48, "18.92": 4, "17.6": 3, "18": 3, "18.54": 3, "18.96": 3}}
+  R [H_PCT75]: {"non_empty": 702, "numeric": 653, "min": "12", "max": "223.93", "sum": "26595.5", "distinct": 603, "top_values": {"*": 48, "22.92": 3, "23.55": 3, "27.24": 3, "29.5": 3, "30.78": 3}}
+  S [H_PCT90]: {"non_empty": 702, "numeric": 653, "min": "16.65", "max": "281.88", "sum": "32557.4", "distinct": 622, "top_values": {"*": 48, "47.12": 3, "22.61": 2, "22.96": 2, "23.24": 2, "23.47": 2}}
+  T [A_PCT10]: {"non_empty": 702, "numeric": 691, "min": "24960", "max": "134730", "sum": "31749370", "distinct": 609, "top_values": {"24960": 18, "*": 10, "36400": 5, "31200": 4, "33280": 4, "29340": 3}}
+  U [A_PCT25]: {"non_empty": 702, "numeric": 691, "min": "24960", "max": "268890", "sum": "37974370", "distinct": 654, "top_values": {"*": 10, "24960": 7, "36640": 3, "47900": 3, "48920": 3, "28800": 2}}
+  V [A_MEDIAN]: {"non_empty": 702, "numeric": 691, "min": "24960", "max": "419410", "sum": "47711100", "distinct": 653, "top_values": {"*": 10, "39350": 3, "61350": 3, "81600": 3, "114130": 2, "24960": 2}}
+  W [A_PCT75]: {"non_empty": 702, "numeric": 691, "min": "24960", "max": "465760", "sum": "59093810", "distinct": 652, "top_values": {"*": 10, "48980": 3, "56660": 3, "104260": 2, "106850": 2, "107090": 2}}
+  X [A_PCT90]: {"non_empty": 702, "numeric": 691, "min": "24960", "max": "586320", "sum": "72139070", "distinct": 671, "top_values": {"*": 10, "75130": 3, "98010": 3, "102610": 2, "103870": 2, "117670": 2}}
+  Y [ANNUAL]: {"non_empty": 43, "distinct": 1, "value_counts": {"TRUE": 43}}
+  Z [HOURLY]: {"non_empty": 5, "distinct": 1, "value_counts": {"TRUE": 5}}
+
+### Sheet "Field Descriptions": 48 rows x 3 columns (Excel rows 1..48, columns A..C)
+(whole sheet shown; Excel row numbers)
+r1: A=May 2025 OEWS Estimates
+r2: (blank)
+r3: A=Occupational Employment and Wage Statistics (OEWS) Survey
+r4: A=Bureau of Labor Statistics, Department of Labor
+r5: A=website:  www.bls.gov/oes
+r6: A=email: oewsinfo@bls.gov
+r7: (blank)
+r8: A=Not all fields are available for every type of estimate
+r9: (blank)
+r10: A=Field | B=Field Description
+r11: A=area | B=U.S. (99), state FIPS code, Metropolitan Statistical Area (MSA) code, or OEWS-specific non...
+r12: A=area_title | B=Area name
+r13: A=area_type | B=Area type: 1= U.S.; 2= State; 3= U.S. Territory; 4= Metropolitan Statistical Area (MSA); 6...
+r14: A=prim_state | B=The primary state for the given area. "US" is used for the national estimates.
+r15: A=naics | B=North American Industry Classification System (NAICS) code for the given industry
+r16: A=naics_title | B=North American Industry Classification System (NAICS) title for the given industry
+r17: A=i_group | B=Industry level. Indicates cross-industry or NAICS sector, 3-digit, 4-digit, 5-digit, or 6-...
+r18: A=own_code | B=Ownership type: 1= Federal Government; 2= State Government; 3= Local Government; 123= Fede...
+r19: A=occ_code | B=The 6-digit Standard Occupational Classification (SOC) code or OEWS-specific code for the ...
+r20: A=occ_title | B=SOC title or OEWS-specific title for the occupation
+r21: A=o_group | B=SOC occupation level. For most occupations, this field indicates the standard SOC major, m... | C=.
+r22: A=tot_emp | B=Estimated total employment rounded to the nearest 10 (excludes self-employed).
+r23: A=emp_prse | B=Percent relative standard error (PRSE) for the employment estimate. PRSE is a measure of m...
+r24: A=jobs_1000 | B=The number of jobs (employment) in the given occupation per 1,000 jobs in the given area. ... | C=.
+r25: A=loc quotient | B=The location quotient represents the ratio of an occupation’s share of employment in a giv...
+r26: A=pct_total | B=Percent of industry employment in the given occupation. Percents may not sum to 100 becaus... | C=.
+r27: A=pct_rpt | B=Percent of establishments reporting the given occupation for the cell. Only available for ...
+r28: A=h_mean | B=Mean hourly wage
+r29: A=a_mean | B=Mean annual wage
+r30: A=mean_prse | B=Percent relative standard error (PRSE) for the mean wage estimate. PRSE is a measure of mo...
+r31: A=h_pct10 | B=Hourly 10th percentile wage
+r32: A=h_pct25 | B=Hourly 25th percentile wage
+r33: A=h_median | B=Hourly median wage (or the 50th percentile)
+r34: A=h_pct75 | B=Hourly 75th percentile wage
+r35: A=h_pct90 | B=Hourly 90th percentile wage
+r36: A=a_pct10 | B=Annual 10th percentile wage
+r37: A=a_pct25 | B=Annual 25th percentile wage
+r38: A=a_median | B=Annual median wage (or the 50th percentile)
+r39: A=a_pct75 | B=Annual 75th percentile wage
+r40: A=a_pct90 | B=Annual 90th percentile wage
+r41: A=annual | B=Contains "TRUE" if only annual wages are released. The OEWS program releases only annual w... | C=.
+r42: A=hourly | B=Contains "TRUE" if only hourly wages are released. The OEWS program releases only hourly w... | C=.
+r43: (blank)
+r44: A=Notes:
+r45: A=*  = indicates that a wage estimate is not available
+r46: A=**  = indicates that an employment estimate is not available
+r47: A=#  = indicates a wage equal to or greater than $115.00 per hour or $239,200 per year
+r48: A=~ =indicates that the percent of establishments reporting the occupation is less than 0.5%

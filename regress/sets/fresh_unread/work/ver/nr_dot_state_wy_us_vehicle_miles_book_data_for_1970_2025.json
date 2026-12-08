@@ -1,0 +1,25 @@
+{
+ "id": "nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025",
+ "answers": [
+  {
+   "id": "nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025#2",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025.xlsx', sheet_name='COUNTY_SUM', header=None)\n# Header is at row index 3 (Excel row 4)\nheader_row = df.iloc[3]\ncounty_col = 2  # Column C\ndvmt_col = 4    # Column E\n\ndata = df.iloc[4:27].copy()\ndata[dvmt_col] = pd.to_numeric(data[dvmt_col], errors='coerce')\nresult = int((data[dvmt_col] > 1000000).sum())"
+  },
+  {
+   "id": "nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025#4",
+   "answer": "600.949",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025.xlsx', sheet_name='FC_SUM', header=None)\n# Urban rows are 14 to 19 (Excel rows 15 to 20)\nurban_df = df.iloc[14:20].copy()\nlength_col = 5  # Column F\ndvmt_col = 7    # Column H\n\nurban_df[length_col] = pd.to_numeric(urban_df[length_col], errors='coerce')\nurban_df[dvmt_col] = pd.to_numeric(urban_df[dvmt_col], errors='coerce')\n\nresult = float(urban_df.loc[urban_df[dvmt_col] > 100000, length_col].sum())"
+  },
+  {
+   "id": "nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025#5",
+   "answer": "[\"Sweetwater\", \"Laramie\", \"Natrona\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025.xlsx', sheet_name='COUNTY_SUM', header=None)\n# Data rows for counties are indices 4 to 26\ndata = df.iloc[4:27].copy()\ncounty_col = 2  # Column C\ndvmt_col = 4    # Column E\n\ndata[dvmt_col] = pd.to_numeric(data[dvmt_col], errors='coerce')\ntop3 = data.sort_values(by=dvmt_col, ascending=False).head(3)\nresult = top3[county_col].tolist()"
+  },
+  {
+   "id": "nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025#6",
+   "answer": "Sweetwater",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dot_state_wy_us_vehicle_miles_book_data_for_1970_2025.xlsx', sheet_name='COUNTY_SUM', header=None)\n# Data rows for counties are indices 4 to 26\ndata = df.iloc[4:27].copy()\ncounty_col = 2  # Column C\nmiles_col = 3   # Column D\n\ndata[miles_col] = pd.to_numeric(data[miles_col], errors='coerce')\nidx_max = data[miles_col].idxmax()\nresult = str(data.loc[idx_max, county_col]).strip()"
+  }
+ ]
+}

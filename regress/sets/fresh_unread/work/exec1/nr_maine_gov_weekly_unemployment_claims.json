@@ -1,0 +1,90 @@
+{
+ "id": "nr_maine_gov_weekly_unemployment_claims",
+ "file": "nr_maine_gov_weekly_unemployment_claims.xlsx",
+ "questions": [
+  {
+   "question": "total initial claims filed in january 2003",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10313",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\ndates = pd.to_datetime(df.iloc[:, 0], errors='coerce')\nic = pd.to_numeric(df.iloc[:, 1], errors='coerce')\nmask = (dates >= '2003-01-01') & (dates <= '2003-01-31')\nresult = int(ic[mask].sum())",
+   "qid": "nr_maine_gov_weekly_unemployment_claims#1",
+   "pass1": true,
+   "result": 10313,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average weekly initial claims in february 2003",
+   "sheet": "Data",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1800.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\ndates = pd.to_datetime(df.iloc[:, 0], errors='coerce')\nic = pd.to_numeric(df.iloc[:, 1], errors='coerce')\nmask = (dates >= '2003-02-01') & (dates <= '2003-02-28')\nresult = float(ic[mask].mean())",
+   "qid": "nr_maine_gov_weekly_unemployment_claims#2",
+   "pass1": true,
+   "result": 1800.75,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many weeks filed in March 2003 had more than 1,300 initial claims?",
+   "sheet": "Data",
+   "kind": "filtered_count",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\ndates = pd.to_datetime(df.iloc[:, 0], errors='coerce')\nic = pd.to_numeric(df.iloc[:, 1], errors='coerce')\nmask = (dates >= '2003-03-01') & (dates <= '2003-03-31') & (ic > 1300)\nresult = int(mask.sum())",
+   "qid": "nr_maine_gov_weekly_unemployment_claims#3",
+   "pass1": true,
+   "result": 3,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total number of regular continued claims filed for weeks ending in April 2003?",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "67260",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\ndates = pd.to_datetime(df.iloc[:, 0], errors='coerce')\ncc = pd.to_numeric(df.iloc[:, 4], errors='coerce')\nmask = (dates >= '2003-04-01') & (dates <= '2003-04-30')\nresult = int(cc[mask].sum())",
+   "qid": "nr_maine_gov_weekly_unemployment_claims#4",
+   "pass1": true,
+   "result": 67260,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "week in january 2003 with the highest initial claims",
+   "sheet": "Data",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2003-01-11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\ndates = pd.to_datetime(df.iloc[:, 0], errors='coerce')\nic = pd.to_numeric(df.iloc[:, 1], errors='coerce')\nmask = (dates >= '2003-01-01') & (dates <= '2003-01-31')\nsubset = df[mask].copy()\nsubset['ic'] = ic[mask]\nsubset['date'] = dates[mask]\nbest_date = subset.loc[subset['ic'].idxmax(), 'date']\nresult = best_date.strftime('%Y-%m-%d')",
+   "qid": "nr_maine_gov_weekly_unemployment_claims#5",
+   "pass1": true,
+   "result": "2003-01-11",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did initial claims drop below 1,000 in any week ending in July 2003?",
+   "sheet": "Data",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_maine_gov_weekly_unemployment_claims.xlsx', sheet_name='Data', header=None)\ndates = pd.to_datetime(df.iloc[:, 0], errors='coerce')\nic = pd.to_numeric(df.iloc[:, 1], errors='coerce')\nmask = (dates >= '2003-07-01') & (dates <= '2003-07-31')\nresult = 'yes' if (ic[mask] < 1000).any() else 'no'",
+   "qid": "nr_maine_gov_weekly_unemployment_claims#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

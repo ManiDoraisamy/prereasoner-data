@@ -1,0 +1,332 @@
+FILE nr_d9_wret_s3_us_west_zinc_mineral_industry_survey_june_2025.xlsx (Excel workbook) with 11 sheet(s): ["Text", "RemoveTextButton", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]
+
+### Sheet "Text": 16 rows x 1 columns (Excel rows 1..16, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: (blank)
+r6: (blank)
+r7: A=Zinc in June 2025
+r8: A=This workbook includes an embedded Word document and 9 tables (See tabs below).
+r9: A=To remove text or numerical footnotes within data cells, see instructions on "RemoveTextBu...
+r10: A=You must download this file in order for the macro to work.
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: A=This icon is linked to an embedded text document.
+
+### Sheet "RemoveTextButton": 18 rows x 1 columns (Excel rows 1..18, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Purpose:
+r2: A=Remove text or numerical footnotes within data cells
+r3: A=Example:
+r4: A=A cell contains "1,234 e" but only "1,234" is needed for calculative purposes. The "Remove...
+r5: A="e" within the cell and keep the "1,234" within the cell. The button can be used on one ce...
+r6: A=How to use:
+r7: A=If you do not have the "RemoveTextButton" file saved on your computer, follow these instru...
+r8: A=Click "Enable Content" above, if needed
+r9: A=Double click the "Remove Text Button for Publications" box located to the right
+r10: A=If a pop-up displays, close it out by selecting “Enable Macros” or “X” if “Enable Macros” ...
+r11: A=A new Excel file should appear. Save this Excel file as "RemoveTextButton" as an Excel Mac...
+r12: A=Close out the recently saved "RemoveTextButton" file
+r13: A=Open the "RemoveTextButton" file and follow the instructions in the file to remove unwante...
+r14: A=If you already have the "RemoveTextButton" file saved on your computer, follow these instr...
+r15: A=Click "Enable Content" above, if needed
+r16: A=Open the previously saved "RemoveTextButton" file and follow the instructions in the file ...
+r17: A=Contact:
+r18: A=Sdeloach-overton@usgs.gov
+
+### Sheet "T1": 25 rows x 5 columns (Excel rows 1..25, columns A..E)
+merged cells: A21:E21, A20:E20, A24:E24, A2:E2, A25:E25, A3:A4, A11:E11, A1:E1, A23:E23, C3:E3, A5:E5, A14:E14, A22:E22, A17:E17, A9:E9
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1. Salient zinc statistics.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Zinc statistics | B=2024 | C=2025
+r4: B=January–December | C=May | D=June | E=January–June1
+r5: A=Production
+r6: A=Mine, zinc content of concentrate2 | B=759000 | C=58,100 r | D=65600 | E=352000
+r7: A=Mine, recoverable zinc2 | B=743000 | C=56,900 r | D=64200 | E=345000
+r8: A=Smelter, refined zince, 3 | B=220000 | C=18000 | D=18000 | E=108000
+r9: A=Consumption
+r10: A=Refined zinc, apparent4 | B=808000 | C=72900 | D=78600 | E=413000
+r11: A=Imports for consumption
+r12: A=Ore and concentrate (zinc content) | B=18000 | C=212 | D=2840 | E=15500
+r13: A=Refined zinc | B=590000 | C=55100 | D=60700 | E=306000
+r14: A=Exports
+r15: A=Ore and concentrate (zinc content) | B=660000 | C=8530 | D=11500 | E=68800
+r16: A=Refined zinc | B=2200 | C=148 | D=77 | E=927
+r17: A=Price5
+r18: A=London Metal Exchange cash, average, dollars per metric ton | B=2776.84 | C=2645.73 | D=2650.36 | E=2738.71
+r19: A=North American,6average, cents per pound | B=144.21 | C=139.48 | D=139.24 | E=143.59
+r20: A=1May include revisions to previously published data.
+r21: A=2Reported zinc content in both zinc and lead concentrates.
+r22: A=3Monthly and annual smelter production data are estimated to avoid disclosing company prop...
+r23: A=4Smelter production plus imports for consumption minus domestic exports. Apparent consumpt...
+r24: A=5Special High Grade Zinc.
+r25: A=6S&P Global Platts Metals Week.
+
+### Sheet "T2": 23 rows x 4 columns (Excel rows 1..23, columns A..D)
+merged cells: A1:D1, A5:D5, A23:D23, A22:D22, B3:C3, A3:A4, D3:D4, A2:D2, A14:D14
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2. Mine and smelter production of zinc in the United States.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Period | B=Mine production1 | D=Smelter productione, 2
+r4: B=Zinc content | C=Recoverable
+r5: A=2024
+r6: A=June | B=65600 | C=64200 | D=18000
+r7: A=July | B=66700 | C=65300 | D=18000
+r8: A=August | B=65100 | C=63700 | D=18000
+r9: A=September | B=57200 | C=55900 | D=18000
+r10: A=October | B=67400 | C=65900 | D=18000
+r11: A=November | B=47800 | C=46700 | D=18000
+r12: A=December | B=71600 | C=70100 | D=18000
+r13: A=January–December | B=759000 | C=743000 | D=220000
+r14: A=2025
+r15: A=January | B=59600 | C=58300 | D=18000
+r16: A=February | B=51300 | C=50200 | D=18000
+r17: A=March | B=54800 | C=53600 | D=18000
+r18: A=April | B=63,000 r | C=61,700 r | D=18000
+r19: A=May | B=58,100 r | C=56,900 r | D=18000
+r20: A=June | B=65600 | C=64200 | D=18000
+r21: A=January–June | B=352000 | C=345000 | D=108000
+r22: A=1Includes the zinc content in both lead and zinc concentrates.
+r23: A=2Monthly and annual smelter production data are estimated to avoid disclosing company prop...
+
+### Sheet "T3": 21 rows x 2 columns (Excel rows 1..21, columns A..B)
+merged cells: A4:B4, A14:B14, A2:B2, A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=Table 3. U.S. shipments of galvanized steel sheet and strip.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. S...
+r3: A=Period | B=Quantity (metric tons)
+r4: A=2024
+r5: A=June | B=1350000
+r6: A=July | B=1370000
+r7: A=August | B=1410000
+r8: A=September | B=1350000
+r9: A=October | B=1390000
+r10: A=November | B=1320000
+r11: A=December | B=1320000
+r12: A=January–June | B=8380000
+r13: A=January–December | B=16500000
+r14: A=2025
+r15: A=January | B=1380000
+r16: A=February | B=1360000
+r17: A=March | B=1380000
+r18: A=April | B=1420000
+r19: A=May | B=1440000
+r20: A=June | B=1440000
+r21: A=January–June | B=8430000
+
+### Sheet "T4": 27 rows x 7 columns (Excel rows 1..27, columns A..G)
+merged cells: A13:G13, F4:G4, D3:G3, A1:G1, A17:G17, A27:G27, A3:A5, A26:G26, A20:G20, A2:G2, D4:E4, A7:G7, A10:G10, B3:C4
+(whole sheet shown; Excel row numbers)
+r1: A=Table 4. U.S. imports for consumption of zinc.
+r2: A=[Data are rounded to no more than three significant digits. Data are in gross weight, unle...
+r3: A=Material | B=2024 | D=2025
+r4: D=June | F=January-June1
+r5: B=Quantity (metric tons) | C=Value (thousands) | D=Quantity (metric tons) | E=Value (thousands) | F=Quantity (metric tons) | G=Value (thousands)
+r6: A=Ore and concentrate (zinc content) | B=18000 | C=33100 | D=2840 | E=5490 | F=15500 | G=21200
+r7: A=Unwrought
+r8: A=Refined zinc | B=590000 | C=1740000 | D=60700 | E=173000 | F=306000 | G=914000
+r9: A=Zinc alloys | B=4920 | C=13400 | D=477 | E=1450 | F=2390 | G=7470
+r10: A=Wrought
+r11: A=Bars, rods, profiles, wire | B=4110 | C=16600 | D=469 | E=1680 | F=2220 | G=8980
+r12: A=Plates, sheets, strip, foil | B=1590 | C=9120 | D=168 | E=646 | F=905 | G=4630
+r13: A=Ash and residues2
+r14: A=Hard zinc spelter | B=0 | C=0 | D=0 | E=0 | F=0 | G=0
+r15: A=Zinc dross and skimmings | B=5240 | C=9760 | D=232 | E=435 | F=2160 | G=4000
+r16: A=Other (zinc content) | B=532 | C=382 | D=0 | E=0 | F=104 | G=63
+r17: A=Other
+r18: A=Powders, flakes, dust | B=17700 | C=71700 | D=1500 | E=6160 | F=9720 | G=39400
+r19: A=Waste and scrap | B=11300 | C=21600 | D=1020 | E=1840 | F=4890 | G=9800
+r20: A=Chemicals
+r21: A=Lithopone | B=110 | C=514 | D=2 | E=5 | F=143 | G=421
+r22: A=Zinc chloride | B=883 | C=4880 | D=16 | E=161 | F=569 | G=2850
+r23: A=Zinc oxide | B=107000 | C=323000 | D=8060 | E=23900 | F=53400 | G=166000
+r24: A=Zinc sulfate | B=93100 | C=91000 | D=4740 | E=5080 | F=40500 | G=43700
+r25: A=Zinc sulfide | B=2220 | C=13000 | D=68 | E=482 | F=997 | G=4590
+r26: A=1May include revisions to previously published data.
+r27: A=2Other than from the manufacture of iron and steel; containing mainly zinc.
+
+### Sheet "T5": 55 rows x 7 columns (Excel rows 1..55, columns A..G)
+merged cells: F4:G4, A14:G14, B3:D3, A1:G1, B4:B5, A6:G6, E4:E5, A55:G55, A3:A5, A54:G54, A2:G2, E3:G3, A41:G41, C4:D4
+(whole sheet shown; Excel row numbers)
+r1: A=Table 5. U.S. imports of zinc, by type of material and country or locality.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Material and country or locality | B=General imports | E=Imports for consumption
+r4: B=2024 | C=2025 | E=2024 | F=2025
+r5: C=June | D=January-June1 | F=June | G=January-June1
+r6: A=Ore and concentrate (zinc content)
+r7: A=Canada | B=3960 | C=199 | D=1690 | E=3960 | F=199 | G=1690
+r8: A=China | B=416 | C=0 | D=49 | E=416 | F=0 | G=49
+r9: A=Finland | B=0 | C=0 | D=5680 | E=0 | F=0 | G=5680
+r10: A=Mexico | B=590 | C=0 | D=0 | E=590 | F=0 | G=0
+r11: A=Peru | B=12900 | C=2650 | D=8120 | E=12900 | F=2650 | G=8120
+r12: A=Other | B=84 | C=0 | D=0 | E=84 | F=0 | G=0
+r13: A=Total | B=18000 | C=2840 | D=15500 | E=18000 | F=2840 | G=15500
+r14: A=Refined zinc
+r15: A=Australia | B=8150 | C=15700 | D=32000 | E=8150 | F=15700 | G=32000
+r16: A=Austria | B=0 | C=0 | D=197 | E=0 | F=0 | G=197
+r17: A=Belgium | B=6040 | C=0 | D=367 | E=6040 | F=0 | G=367
+r18: A=Brazil | B=26700 | C=302 | D=302 | E=26700 | F=302 | G=302
+r19: A=Canada | B=369000 | C=27500 | D=180000 | E=369000 | F=27500 | G=180000
+r20: A=China | B=571 | C=142 | D=1450 | E=571 | F=142 | G=1450
+r21: A=Colombia | B=0 | C=75 | D=75 | E=0 | F=75 | G=75
+r22: A=Denmark | B=(2) | C=0 | D=0 | E=(2) | F=0 | G=0
+r23: A=Finland | B=487 | C=0 | D=0 | E=487 | F=0 | G=0
+r24: A=Germany | B=10 | C=0 | D=0 | E=10 | F=0 | G=0
+r25: A=India | B=17 | C=0 | D=1220 | E=17 | F=0 | G=1220
+r26: A=Italy | B=7 | C=0 | D=0 | E=7 | F=0 | G=0
+r27: A=Japan | B=145 | C=1 | D=2 | E=145 | F=1 | G=2
+r28: A=Kazakhstan | B=0 | C=0 | D=20 | E=0 | F=0 | G=20
+r29: A=Kenya | B=39 | C=0 | D=0 | E=39 | F=0 | G=0
+r30: A=Korea, Republic of | B=16500 | C=2000 | D=5330 | E=16500 | F=2000 | G=5330
+r31: A=Mexico | B=96700 | C=6870 | D=43100 | E=96700 | F=6870 | G=43100
+r32: A=Netherlands | B=0 | C=0 | D=422 | E=0 | F=0 | G=422
+r33: A=Peru | B=65400 | C=8110 | D=40500 | E=65400 | F=8110 | G=40500
+r34: A=Poland | B=193 | C=0 | D=486 | E=193 | F=0 | G=486
+r35: A=Saudi Arabia | B=0 | C=0 | D=36 | E=0 | F=0 | G=36
+r36: A=Spain | B=248 | C=0 | D=402 | E=248 | F=0 | G=402
+r37: A=Switzerland | B=(2) | C=0 | D=0 | E=(2) | F=0 | G=0
+r38: A=Taiwan | B=5 | C=5 | D=11 | E=5 | F=5 | G=11
+r39: A=Thailand | B=(2) | C=0 | D=0 | E=(2) | F=0 | G=0
+r40: A=Total | B=590000 | C=60700 | D=306000 | E=590000 | F=60700 | G=306000
+r41: A=Oxide
+r42: A=Canada | B=31000 | C=2110 | D=15300 | E=31000 | F=2110 | G=15300
+r43: A=Germany | B=2240 | C=303 | D=1480 | E=2240 | F=303 | G=1480
+r44: A=Greece | B=1240 | C=24 | D=785 | E=1240 | F=24 | G=785
+r45: A=India | B=1520 | C=1 | D=662 | E=1520 | F=1 | G=662
+r46: A=Japan | B=494 | C=43 | D=316 | E=494 | F=43 | G=282
+r47: A=Korea, Republic of | B=837 | C=0 | D=144 | E=837 | F=0 | G=144
+r48: A=Malaysia | B=1310 | C=80 | D=394 | E=1310 | F=80 | G=394
+r49: A=Mexico | B=54400 | C=3730 | D=25400 | E=54400 | F=3730 | G=25400
+r50: A=Netherlands | B=6940 | C=1180 | D=5320 | E=6940 | F=1180 | G=5320
+r51: A=Peru | B=6010 | C=535 | D=3100 | E=6010 | F=535 | G=3070
+r52: A=Other | B=1050 | C=52 | D=562 | E=1050 | F=52 | G=562
+r53: A=Total | B=107000 | C=8060 | D=53400 | E=107000 | F=8060 | G=53400
+r54: A=1May include revisions to previously published data.
+r55: A=2Less than ½ unit.
+
+### Sheet "T6": 26 rows x 7 columns (Excel rows 1..26, columns A..G)
+merged cells: A13:G13, F4:G4, D3:G3, A1:G1, A3:A5, A26:G26, A16:G16, A2:G2, D4:E4, A7:G7, A25:G25, A19:G19, A10:G10, B3:C4
+(whole sheet shown; Excel row numbers)
+r1: A=Table 6. U.S. exports of zinc.
+r2: A=[Data are rounded to no more than three significant digits. Data are in gross weight, unle...
+r3: A=Material | B=2024 | D=2025
+r4: D=June | F=January-June1
+r5: B=Quantity (metric tons) | C=Value (thousands) | D=Quantity (metric tons) | E=Value (thousands) | F=Quantity (metric tons) | G=Value (thousands)
+r6: A=Ore and concentrate (zinc content) | B=660000 | C=1310000 | D=11500 | E=20100 | F=68800 | G=124000
+r7: A=Unwrought
+r8: A=Refined zinc | B=2200 | C=7570 | D=77 | E=265 | F=927 | G=3600
+r9: A=Zinc alloys | B=34600 | C=111000 | D=2360 | E=8110 | F=15700 | G=52300
+r10: A=Wrought
+r11: A=Bars, rods, profiles, wire | B=1760 | C=10600 | D=356 | E=1710 | F=1410 | G=6760
+r12: A=Plates, sheets, strip, foil | B=6420 | C=27600 | D=578 | E=2600 | F=2950 | G=13600
+r13: A=Ash and residues2
+r14: A=Hard zinc spelter | B=17000 | C=35800 | D=1330 | E=2760 | F=10200 | G=22900
+r15: A=Other (zinc content) | B=31700 | C=60500 | D=2200 | E=4110 | F=9760 | G=18300
+r16: A=Other
+r17: A=Powders, flakes, dust | B=7400 | C=29900 | D=490 | E=2290 | F=3520 | G=15200
+r18: A=Waste and scrap | B=35400 | C=47400 | D=2120 | E=3260 | F=12100 | G=19200
+r19: A=Chemicals
+r20: A=Lithopone | B=231 | C=1900 | D=11 | E=79 | F=152 | G=1220
+r21: A=Zinc chloride | B=1110 | C=1260 | D=119 | E=119 | F=617 | G=674
+r22: A=Zinc oxide | B=74400 | C=116000 | D=6660 | E=9790 | F=40800 | G=64700
+r23: A=Zinc sulfate | B=300 | C=284 | D=21 | E=28 | F=253 | G=257
+r24: A=Zinc sulfide | B=4450 | C=13400 | D=718 | E=1230 | F=1780 | G=6020
+r25: A=1May include revisions to previously published data.
+r26: A=2Other than from the manufacture of iron and steel; containing mainly zinc.
+
+### Sheet "T7": 36 rows x 4 columns (Excel rows 1..36, columns A..D)
+merged cells: A1:D1, A23:D23, A5:D5, B3:B4, A3:A4, A16:D16, A2:D2, C3:D3, A36:D36
+(whole sheet shown; Excel row numbers)
+r1: A=Table 7. U.S. exports of zinc, by type of material and country or locality.
+r2: A=[Data are rounded to no more than three significant digits; may not add to totals shown. D...
+r3: A=Material and country or locality | B=2024 | C=2025
+r4: C=June | D=January-June1
+r5: A=Ore and concentrate (zinc content)
+r6: A=Australia | B=63500 | C=0 | D=0
+r7: A=Belgium | B=31600 | C=0 | D=0
+r8: A=Canada | B=240000 | C=6460 | D=39600
+r9: A=China | B=95800 | C=0 | D=0
+r10: A=Finland | B=20600 | C=0 | D=0
+r11: A=Japan | B=37600 | C=1550 | D=7040
+r12: A=Korea, Republic of | B=90500 | C=3480 | D=19600
+r13: A=Spain | B=80200 | C=0 | D=2580
+r14: A=Other | B=42 | C=0 | D=9
+r15: A=Total | B=660000 | C=11500 | D=68800
+r16: A=Refined zinc
+r17: A=Canada | B=790 | C=28 | D=327
+r18: A=China | B=606 | C=0 | D=279
+r19: A=India | B=167 | C=0 | D=0
+r20: A=Mexico | B=572 | C=48 | D=316
+r21: A=Other | B=61 | C=1 | D=6
+r22: A=Total | B=2200 | C=77 | D=927
+r23: A=Oxide
+r24: A=Belgium | B=221 | C=39 | D=222
+r25: A=Canada | B=5050 | C=307 | D=2700
+r26: A=Colombia | B=201 | C=38 | D=134
+r27: A=Finland | B=340 | C=0 | D=201
+r28: A=India | B=524 | C=5 | D=51
+r29: A=Israel | B=371 | C=97 | D=97
+r30: A=Japan | B=257 | C=24 | D=107
+r31: A=Mexico | B=65700 | C=6060 | D=36600
+r32: A=Netherlands | B=178 | C=0 | D=133
+r33: A=United Kingdom | B=188 | C=0 | D=77
+r34: A=Other | B=1350 | C=93 | D=475
+r35: A=Total | B=74400 | C=6660 | D=40800
+r36: A=1May include revisions to previously published data.
+
+### Sheet "T8": 24 rows x 5 columns (Excel rows 1..24, columns A..E)
+merged cells: A24:E24, A2:E2, A15:E15, D3:E4, B3:C3, A3:A5, A1:E1, A23:E23, A6:E6
+(whole sheet shown; Excel row numbers)
+r1: A=Table 8. Average prices for Special High Grade Zinc.
+r2: A=[Source: S&P Global Platts Metals Week.]
+r3: A=Period | B=North American | D=London Metal Exchange cash2
+r4: B=Premium | C=Price1
+r5: B=¢/lb. | C=¢/lb. | D=¢/lb. | E=$/t
+r6: A=2024
+r7: A=June | B=18 | C=145.59 | D=127.57 | E=2812.35
+r8: A=July | B=18 | C=144.33 | D=126.31 | E=2784.71
+r9: A=August | B=18 | C=140.91 | D=122.89 | E=2709.24
+r10: A=September | B=18.1 | C=146.93 | D=128.83 | E=2840.31
+r11: A=October | B=17.5 | C=158.2 | D=140.73 | E=3102.46
+r12: A=November | B=17.4 | C=153.44 | D=136.02 | E=2998.62
+r13: A=December | B=17.5 | C=155.53 | D=138.01 | E=3042.53
+r14: A=January–December | B=18.3 | C=144.21 | D=125.96 | E=2776.84
+r15: A=2025
+r16: A=January | B=17.8 | C=145.92 | D=128.13 | E=2824.82
+r17: A=February | B=18.4 | C=145.34 | D=126.97 | E=2799.23
+r18: A=March | B=20.5 | C=151.47 | D=130.97 | E=2887.36
+r19: A=April | B=21 | C=140.08 | D=119.06 | E=2624.75
+r20: A=May | B=19.5 | C=139.48 | D=120.01 | E=2645.73
+r21: A=June | B=19 | C=139.24 | D=120.22 | E=2650.36
+r22: A=January–June | B=19.4 | C=143.59 | D=124.23 | E=2738.71
+r23: A=1S&P Global Platts Metals Week North American price. Based on the London Metal Exchange ca...
+r24: A=2Average of the cash buyer price and the cash seller and settlement price.
+
+### Sheet "T9": 18 rows x 6 columns (Excel rows 1..18, columns A..F)
+merged cells: A2:F2, A1:F1, A12:F12, A4:F4
+(whole sheet shown; Excel row numbers)
+r1: A=Table 9. London Metal Exchange (LME) stocks of Special High Grade Zinc, end of period.
+r2: A=[Data are in metric tons. Source: London Metal Exchange, Ltd.]
+r3: A=Period | B=United States | C=Asia | D=Europe | E=Middle East | F=Total LME
+r4: A=2024
+r5: A=June | B=0 | C=261850 | D=0 | E=0 | F=261850
+r6: A=July | B=0 | C=238425 | D=0 | E=0 | F=238425
+r7: A=August | B=0 | C=243225 | D=0 | E=0 | F=243225
+r8: A=September | B=0 | C=249875 | D=0 | E=0 | F=249875
+r9: A=October | B=0 | C=247075 | D=0 | E=0 | F=247075
+r10: A=November | B=0 | C=276275 | D=0 | E=0 | F=276275
+r11: A=December | B=0 | C=234100 | D=0 | E=0 | F=234100
+r12: A=2025
+r13: A=January | B=0 | C=179275 | D=0 | E=0 | F=179275
+r14: A=February | B=0 | C=163600 | D=0 | E=0 | F=163600
+r15: A=March | B=0 | C=138200 | D=0 | E=0 | F=138200
+r16: A=April | B=0 | C=173900 | D=0 | E=0 | F=173900
+r17: A=May | B=0 | C=138150 | D=0 | E=0 | F=138150
+r18: A=June | B=0 | C=114900 | D=0 | E=0 | F=114900

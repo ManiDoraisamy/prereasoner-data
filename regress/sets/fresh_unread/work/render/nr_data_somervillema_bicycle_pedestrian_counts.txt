@@ -1,0 +1,87 @@
+FILE nr_data_somervillema_bicycle_pedestrian_counts.csv (CSV). pandas.read_csv gives 2532 data rows x 8 columns.
+Columns and pandas dtypes: Year (int64); Location # (int64); Location Name (str); Latitude (float64); Longitude (float64); AM/PM (str); Mode (str); Count (float64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Year | B=Location # | C=Location Name | D=Latitude | E=Longitude | F=AM/PM | G=Mode | H=Count
+r2: A=2025 | B=1 | C=Webster Ave & Prospect St | D=42.377 | E=-71.0956 | F=AM | G=Bike | H=181
+r3: A=2025 | B=1 | C=Webster Ave & Prospect St | D=42.377 | E=-71.0956 | F=AM | G=Ped | H=257
+r4: A=2025 | B=1 | C=Webster Ave & Prospect St | D=42.377 | E=-71.0956 | F=PM | G=Bike | H=173
+r5: A=2025 | B=1 | C=Webster Ave & Prospect St | D=42.377 | E=-71.0956 | F=PM | G=Ped | H=291
+r6: A=2025 | B=2 | C=Washington St & Somerville Ave | D=42.3796 | E=-71.0964 | F=AM | G=Bike | H=98
+r7: A=2025 | B=2 | C=Washington St & Somerville Ave | D=42.3796 | E=-71.0964 | F=AM | G=Ped | H=483
+r8: A=2025 | B=2 | C=Washington St & Somerville Ave | D=42.3796 | E=-71.0964 | F=PM | G=Bike
+r9: A=2025 | B=2 | C=Washington St & Somerville Ave | D=42.3796 | E=-71.0964 | F=PM | G=Ped
+r10: A=2025 | B=3 | C=Somerville Ave & Prospect St | D=42.3791 | E=-71.0941 | F=AM | G=Bike
+r11: A=2025 | B=3 | C=Somerville Ave & Prospect St | D=42.3791 | E=-71.0941 | F=AM | G=Ped
+r12: A=2025 | B=3 | C=Somerville Ave & Prospect St | D=42.3791 | E=-71.0941 | F=PM | G=Bike | H=205
+r13: A=2025 | B=3 | C=Somerville Ave & Prospect St | D=42.3791 | E=-71.0941 | F=PM | G=Ped | H=565
+r14: A=2025 | B=4 | C=Somerville Ave & Elm St | D=42.3855 | E=-71.1135 | F=AM | G=Bike | H=110
+r15: A=2025 | B=4 | C=Somerville Ave & Elm St | D=42.3855 | E=-71.1135 | F=AM | G=Ped | H=196
+r16: A=2025 | B=4 | C=Somerville Ave & Elm St | D=42.3855 | E=-71.1135 | F=PM | G=Bike | H=155
+r17: A=2025 | B=4 | C=Somerville Ave & Elm St | D=42.3855 | E=-71.1135 | F=PM | G=Ped | H=246
+r18: A=2025 | B=5 | C=Medford St & Broadway | D=42.3973 | E=-71.1043 | F=AM | G=Bike | H=14
+r19: A=2025 | B=5 | C=Medford St & Broadway | D=42.3973 | E=-71.1043 | F=AM | G=Ped | H=111
+r20: A=2025 | B=5 | C=Medford St & Broadway | D=42.3973 | E=-71.1043 | F=PM | G=Bike | H=60
+r21: A=2025 | B=5 | C=Medford St & Broadway | D=42.3973 | E=-71.1043 | F=PM | G=Ped | H=232
+r22: A=2025 | B=6 | C=Willow Ave & Elm St | D=42.3913 | E=-71.1187 | F=AM | G=Bike | H=96
+r23: A=2025 | B=6 | C=Willow Ave & Elm St | D=42.3913 | E=-71.1187 | F=AM | G=Ped | H=166
+r24: A=2025 | B=6 | C=Willow Ave & Elm St | D=42.3913 | E=-71.1187 | F=PM | G=Bike | H=192
+r25: A=2025 | B=6 | C=Willow Ave & Elm St | D=42.3913 | E=-71.1187 | F=PM | G=Ped | H=258
+r26: A=2025 | B=7 | C=Community Path & Grove St | D=42.3963 | E=-71.1201 | F=AM | G=Bike | H=193
+r27: A=2025 | B=7 | C=Community Path & Grove St | D=42.3963 | E=-71.1201 | F=AM | G=Ped | H=413
+r28: A=2025 | B=7 | C=Community Path & Grove St | D=42.3963 | E=-71.1201 | F=PM | G=Bike | H=308
+r29: A=2025 | B=7 | C=Community Path & Grove St | D=42.3963 | E=-71.1201 | F=PM | G=Ped | H=693
+r30: A=2025 | B=8 | C=Community Path & Cedar St | D=42.394 | E=-71.1111 | F=AM | G=Bike | H=438
+r31: A=2025 | B=8 | C=Community Path & Cedar St | D=42.394 | E=-71.1111 | F=AM | G=Ped | H=411
+r32: A=2025 | B=8 | C=Community Path & Cedar St | D=42.394 | E=-71.1111 | F=PM | G=Bike | H=383
+r33: A=2025 | B=8 | C=Community Path & Cedar St | D=42.394 | E=-71.1111 | F=PM | G=Ped | H=445
+r34: A=2025 | B=9 | C=Community Path & Buena Vista Rd | D=42.3973 | E=-71.1246 | F=AM | G=Bike | H=155
+r35: A=2025 | B=9 | C=Community Path & Buena Vista Rd | D=42.3973 | E=-71.1246 | F=AM | G=Ped | H=289
+... sampled rows:
+r611: A=2022 | B=27 | C=Broadway & Boston Ave | D=42.3997 | E=-71.1115 | F=AM | G=Ped | H=148
+r665: A=2022 | B=40 | C=Central St and Somerville Junction Park | D=42.3903 | E=-71.1021 | F=PM | G=Ped | H=50
+r700: A=2021 | B=7 | C=Community Path & Grove St | D=42.3963 | E=-71.1201 | F=PM | G=Bike | H=0
+r749: A=2021 | B=19 | C=Washington St & Inner Belt Rd | D=42.382 | E=-71.0815 | F=PM | G=Ped | H=172
+r751: A=2021 | B=20 | C=Highland Ave & Walnut St | D=42.3851 | E=-71.0942 | F=AM | G=Ped | H=0
+r773: A=2021 | B=25 | C=Highland Ave & Lowell St | D=42.3902 | E=-71.108 | F=PM | G=Ped | H=263
+r878: A=2020 | B=10 | C=College Ave & Powder House Circle | D=42.4014 | E=-71.1168 | F=AM | G=Bike | H=43
+r881: A=2020 | B=10 | C=College Ave & Powder House Circle | D=42.4014 | E=-71.1168 | F=PM | G=Ped | H=262
+r948: A=2020 | B=27 | C=Broadway & Boston Ave | D=42.3997 | E=-71.1115 | F=PM | G=Bike | H=49
+r972: A=2020 | B=33 | C=Temple St & Broadway | D=42.3926 | E=-71.0933 | F=PM | G=Bike | H=59
+r1119: A=2019 | B=28 | C=Broadway & Holland St | D=42.403 | E=-71.127 | F=AM | G=Ped | H=379
+r1261: A=2018 | B=21 | C=Rt. 28 Bridge & Shore Dr | D=42.3983 | E=-71.0845 | F=PM | G=Ped | H=188
+r1343: A=2018 | B=42 | C=Foley St and Great River Rd | D=42.3934 | E=-71.0775 | F=AM | G=Ped | H=350
+r1376: A=2017 | B=8 | C=Community Path & Cedar St | D=42.394 | E=-71.1111 | F=PM | G=Bike | H=110
+r1379: A=2017 | B=9 | C=Community Path & Buena Vista Rd | D=42.3973 | E=-71.1246 | F=AM | G=Ped | H=397
+r1477: A=2017 | B=33 | C=Temple St & Broadway | D=42.3926 | E=-71.0933 | F=PM | G=Ped | H=219
+r1564: A=2016 | B=13 | C=Somerville Ave & Beacon St | D=42.3869 | E=-71.1162 | F=PM | G=Bike | H=0
+r1677: A=2015 | B=2 | C=Washington St & Somerville Ave | D=42.3796 | E=-71.0964 | F=PM | G=Ped | H=300
+r1684: A=2015 | B=4 | C=Somerville Ave & Elm St | D=42.3855 | E=-71.1135 | F=PM | G=Bike | H=348
+r1870: A=2014 | B=15 | C=Washington St & Beacon St | D=42.3783 | E=-71.1064 | F=AM | G=Bike | H=507
+r1966: A=2013 | B=3 | C=Somerville Ave & Prospect St | D=42.3791 | E=-71.0941 | F=AM | G=Bike | H=102
+r2071: A=2013 | B=29 | C=Broadway & Alewife Brook Pkwy | D=42.4069 | E=-71.1336 | F=AM | G=Ped | H=98
+r2213: A=2012 | B=28 | C=Broadway & Holland St | D=42.403 | E=-71.127 | F=PM | G=Ped | H=458
+r2220: A=2012 | B=30 | C=Dane St & Somerville Ave | D=42.3825 | E=-71.1034 | F=PM | G=Bike | H=117
+r2254: A=2011 | B=3 | C=Somerville Ave & Prospect St | D=42.3791 | E=-71.0941 | F=AM | G=Bike | H=67
+r2269: A=2011 | B=6 | C=Willow Ave & Elm St | D=42.3913 | E=-71.1187 | F=PM | G=Ped | H=256
+r2328: A=2011 | B=21 | C=Rt. 28 Bridge & Shore Dr | D=42.3983 | E=-71.0845 | F=PM | G=Bike | H=0
+r2349: A=2011 | B=26 | C=Broadway & Lombardi Way | D=42.3862 | E=-71.0788 | F=PM | G=Ped | H=299
+r2355: A=2011 | B=28 | C=Broadway & Holland St | D=42.403 | E=-71.127 | F=AM | G=Ped | H=279
+r2466: A=2010 | B=20 | C=Highland Ave & Walnut St | D=42.3851 | E=-71.0942 | F=AM | G=Bike | H=5
+... last rows:
+r2526: A=2010 | B=35 | C=Mossland St & Somerville Ave | D=42.3873 | E=-71.1168 | F=AM | G=Bike | H=262
+r2527: A=2010 | B=35 | C=Mossland St & Somerville Ave | D=42.3873 | E=-71.1168 | F=AM | G=Ped | H=436
+r2528: A=2010 | B=35 | C=Mossland St & Somerville Ave | D=42.3873 | E=-71.1168 | F=PM | G=Bike | H=219
+r2529: A=2010 | B=35 | C=Mossland St & Somerville Ave | D=42.3873 | E=-71.1168 | F=PM | G=Ped | H=346
+r2530: A=2010 | B=36 | C=Boston Ave & Alewife Brook Pkwy | D=42.4146 | E=-71.1313 | F=AM | G=Bike | H=14
+r2531: A=2010 | B=36 | C=Boston Ave & Alewife Brook Pkwy | D=42.4146 | E=-71.1313 | F=AM | G=Ped | H=56
+r2532: A=2010 | B=36 | C=Boston Ave & Alewife Brook Pkwy | D=42.4146 | E=-71.1313 | F=PM | G=Bike | H=29
+r2533: A=2010 | B=36 | C=Boston Ave & Alewife Brook Pkwy | D=42.4146 | E=-71.1313 | F=PM | G=Ped | H=51
+... column profiles (data rows below Excel row 1):
+  A [Year]: {"non_empty": 2532, "numeric": 2532, "min": "2010", "max": "2025", "sum": "5109048", "distinct": 16, "value_counts": {"2017": 168, "2018": 168, "2019": 168, "2020": 168, "2021": 168, "2022": 168, "2023": 168, "2024": 168, "2025": 168, "2016": 156, "2010": 144, "2011": 144, "2012": 144, "2013": 144, "2014": 144, "2015": 144}}
+  B [Location #]: {"non_empty": 2532, "numeric": 2532, "min": "1", "max": "42", "sum": "51612", "distinct": 42, "top_values": {"1": 64, "10": 64, "11": 64, "12": 64, "13": 64, "14": 64}}
+  C [Location Name]: {"non_empty": 2532, "distinct": 42, "top_values": {"Boston Ave & Alewife Brook Pkwy": 64, "Broadway & Alewife Brook Pkwy": 64, "Broadway & Boston Ave": 64, "Broadway & Holland St": 64, "Broadway & Lombardi Way": 64, "Broadway & McGrath Hwy": 64}}
+  D [Latitude]: {"non_empty": 2532, "numeric": 2532, "min": "42.3742", "max": "42.4146", "sum": "107332.5768", "distinct": 40, "top_values": {"42.3926": 128, "42.3973": 128, "42.3742": 64, "42.3751": 64, "42.377": 64, "42.3783": 64}}
+  E [Longitude]: {"non_empty": 2532, "numeric": 2532, "min": "-71.1336", "max": "-71.0775", "sum": "-180039.0544", "distinct": 40, "top_values": {"-71.0881": 128, "-71.1168": 128, "-71.0788": 64, "-71.0815": 64, "-71.083": 64, "-71.0845": 64}}
+  F [AM/PM]: {"non_empty": 2532, "distinct": 2, "value_counts": {"AM": 1266, "PM": 1266}}
+  G [Mode]: {"non_empty": 2532, "distinct": 2, "value_counts": {"Bike": 1266, "Ped": 1266}}
+  H [Count]: {"non_empty": 2526, "numeric": 2526, "min": "0", "max": "1596", "sum": "431630", "distinct": 538, "top_values": {"0": 190, "73": 18, "39": 17, "48": 17, "61": 16, "30": 15}}

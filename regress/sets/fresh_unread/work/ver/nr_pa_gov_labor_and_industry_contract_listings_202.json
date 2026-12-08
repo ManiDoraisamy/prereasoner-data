@@ -1,0 +1,35 @@
+{
+ "id": "nr_pa_gov_labor_and_industry_contract_listings_202",
+ "answers": [
+  {
+   "id": "nr_pa_gov_labor_and_industry_contract_listings_202#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1')\napp_col = [c for c in df.columns if 'appropriation' in str(c).lower()][0]\nsub = df[df[app_col].astype(str).str.contains('Supported Employment', case=False, na=False)]\nresult = len(sub)"
+  },
+  {
+   "id": "nr_pa_gov_labor_and_industry_contract_listings_202#2",
+   "answer": "22838.57",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1')\napp_col = [c for c in df.columns if 'appropriation' in str(c).lower()][0]\ncol_2021 = [c for c in df.columns if '2021' in str(c)][0]\nsub = df[df[app_col].astype(str).str.contains('Wrk Comp', case=False, na=False)]\nresult = float(pd.to_numeric(sub[col_2021], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_pa_gov_labor_and_industry_contract_listings_202#3",
+   "answer": "187655.56",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1')\napp_col = [c for c in df.columns if 'appropriation' in str(c).lower()][0]\ncol_2020 = [c for c in df.columns if '2020' in str(c)][0]\nsub = df[df[app_col].astype(str).str.contains('Wrk Comp', case=False, na=False)]\nresult = float(pd.to_numeric(sub[col_2020], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_pa_gov_labor_and_industry_contract_listings_202#4",
+   "answer": "68494.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1')\napp_col = [c for c in df.columns if 'appropriation' in str(c).lower()][0]\ncol_2021 = [c for c in df.columns if '2021' in str(c)][0]\nsub = df[df[app_col].astype(str).str.contains('Supported Employment', case=False, na=False)]\nresult = float(pd.to_numeric(sub[col_2021], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_pa_gov_labor_and_industry_contract_listings_202#5",
+   "answer": "Lehigh",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1')\napp_col = [c for c in df.columns if 'appropriation' in str(c).lower()][0]\ncty_col = [c for c in df.columns if 'cty' in str(c).lower() or 'county' in str(c).lower()][0]\ncol_2021 = [c for c in df.columns if '2021' in str(c)][0]\nsub = df[df[app_col].astype(str).str.contains('Supported Employment', case=False, na=False)].copy()\nsub[col_2021] = pd.to_numeric(sub[col_2021], errors='coerce')\nresult = str(sub.groupby(cty_col)[col_2021].sum().idxmax())"
+  },
+  {
+   "id": "nr_pa_gov_labor_and_industry_contract_listings_202#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pa_gov_labor_and_industry_contract_listings_202.xlsx', sheet_name='Sheet1')\napp_col = [c for c in df.columns if 'appropriation' in str(c).lower()][0]\ncol_2020 = [c for c in df.columns if '2020' in str(c)][0]\ncol_2021 = [c for c in df.columns if '2021' in str(c)][0]\nsub = df[df[app_col].astype(str).str.contains('Occ Dis', case=False, na=False)]\ntotal_2020 = pd.to_numeric(sub[col_2020], errors='coerce').sum()\ntotal_2021 = pd.to_numeric(sub[col_2021], errors='coerce').sum()\nresult = \"yes\" if total_2021 < total_2020 else \"no\""
+  }
+ ]
+}

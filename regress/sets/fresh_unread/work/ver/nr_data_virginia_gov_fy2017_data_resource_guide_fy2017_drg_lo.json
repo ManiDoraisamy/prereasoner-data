@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo.xlsx', sheet_name='Juvenile Intake Complaints', header=1)\n\n# Filter for CSU 10 and Total Juvenile Complaints\ncsu10 = df[(df['CSU'].astype(str).str.strip() == '10') & (df['Intake Complaints'].astype(str).str.strip() == 'Total Juvenile Complaints')]\nresult = int((csu10['FY17'] > 100).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo#2",
+   "answer": "930",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo.xlsx', sheet_name='DR&CW Intake Complaints', header=1)\n\ncsu6_custody = df[(df['CSU'].astype(str).str.strip() == '6') & (df['Intake Complaints'].astype(str).str.strip() == 'Custody')]\nresult = int(csu6_custody['FY17 #'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo#3",
+   "answer": "46",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo.xlsx', sheet_name='Juvenile Intake Complaints', header=1)\n\ncsu11_felony = df[(df['CSU'].astype(str).str.strip() == '11') & (df['Intake Complaints'].astype(str).str.strip() == 'Felony')]\nresult = float(csu11_felony['FY17'].mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo#4",
+   "answer": "89",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo.xlsx', sheet_name='Juvenile Intake Complaints', header=1)\n\ncsu28_felony = df[(df['CSU'].astype(str).str.strip() == '28') & (df['Intake Complaints'].astype(str).str.strip() == 'Felony')]\nresult = int(csu28_felony['FY17'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo#5",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo.xlsx', sheet_name='Juvenile Intake Complaints', header=1)\n\ncsu4 = df[(df['CSU'].astype(str).str.strip() == '4') & (df['FIPS'].astype(str).str.strip() == '710')]\nchins = csu4[csu4['Intake Complaints'].astype(str).str.strip() == 'CHINS/CHINSup']['FY17'].values[0]\nclass1 = csu4[csu4['Intake Complaints'].astype(str).str.strip() == 'Class 1 Misdemeanor']['FY17'].values[0]\n\nresult = 'yes' if chins > class1 else 'no'"
+  },
+  {
+   "id": "nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo#6",
+   "answer": "[\"Custody\", \"Visitation\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_fy2017_data_resource_guide_fy2017_drg_lo.xlsx', sheet_name='DR&CW Intake Complaints', header=1)\n\ncsu1 = df[df['CSU'].astype(str).str.strip() == '1'].copy()\ncsu1 = csu1.sort_values(by='FY17 #', ascending=False)\nresult = csu1['Intake Complaints'].head(2).tolist()"
+  }
+ ]
+}

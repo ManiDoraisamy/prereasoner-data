@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_superintendent_s_annual_report_receipts",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_receipts#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_receipts.xlsx', sheet_name='Table 12', header=None)\ncities_start = df[df[1] == 'CITIES'].index[0]\ntowns_start = df[df[1] == 'Towns'].index[0]\ncities_df = df.iloc[cities_start + 1:towns_start]\nresult = int((pd.to_numeric(cities_df[9], errors='coerce') == 0).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_receipts#2",
+   "answer": "9525025.63",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_receipts.xlsx', sheet_name='Table 12', header=None)\ntowns_start = df[df[1] == 'Towns'].index[0]\nsubtotal_start = df[df[1] == 'SCHOOL DIVISION SUBTOTAL'].index[0]\ntowns_df = df.iloc[towns_start + 1:subtotal_start]\nresult = float(pd.to_numeric(towns_df[8], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_receipts#3",
+   "answer": "42426.83",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_receipts.xlsx', sheet_name='Table 12', header=None)\nstart_idx = df[df[1] == 'REGIONAL CAREER AND TECHNICAL EDUCATION PROGRAMS'].index[0]\nend_idx = df[df[1] == 'REGIONAL ALTERNATIVE EDUCATION PROGRAMS'].index[0]\ncte_df = df.iloc[start_idx + 1:end_idx]\nresult = float(pd.to_numeric(cte_df[4], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_receipts#4",
+   "answer": "264745.76",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_receipts.xlsx', sheet_name='Table 12', header=None)\nstart_idx = df[df[1] == 'REGIONAL SPECIAL EDUCATION PROGRAMS'].index[0]\nend_idx = df[df[1] == 'REGIONAL CAREER AND TECHNICAL EDUCATION PROGRAMS'].index[0]\nsped_df = df.iloc[start_idx + 1:end_idx]\nresult = float(pd.to_numeric(sped_df[3], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_receipts#5",
+   "answer": "[\"Virginia Beach City\", \"Chesapeake City\", \"Richmond City\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_receipts.xlsx', sheet_name='Table 12', header=None)\ncities_start = df[df[1] == 'CITIES'].index[0]\ntowns_start = df[df[1] == 'Towns'].index[0]\ncities_df = df.iloc[cities_start + 1:towns_start].copy()\ncities_df['receipts'] = pd.to_numeric(cities_df[8], errors='coerce')\ntop3 = cities_df.sort_values(by='receipts', ascending=False).head(3)\nresult = top3[1].tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_superintendent_s_annual_report_receipts#6",
+   "answer": "West Point",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_superintendent_s_annual_report_receipts.xlsx', sheet_name='Table 12', header=None)\ntowns_start = df[df[1] == 'Towns'].index[0]\nsubtotal_start = df[df[1] == 'SCHOOL DIVISION SUBTOTAL'].index[0]\ntowns_df = df.iloc[towns_start + 1:subtotal_start].copy()\ntowns_df['local_funds'] = pd.to_numeric(towns_df[5], errors='coerce')\nmax_row = towns_df.sort_values(by='local_funds', ascending=False).iloc[0]\nresult = str(max_row[1])"
+  }
+ ]
+}

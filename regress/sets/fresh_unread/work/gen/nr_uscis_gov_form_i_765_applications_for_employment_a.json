@@ -1,0 +1,66 @@
+{
+ "id": "nr_uscis_gov_form_i_765_applications_for_employment_a",
+ "file": "nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx",
+ "questions": [
+  {
+   "question": "categories with more than 100,000 total pending applications at the end of q3 fy 2026",
+   "sheet": "I765_FY26Q3",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\nstart_idx = 6\nend_idx = df[df[0].astype(str).str.startswith('Reference')].index[0]\ndata = df.iloc[start_idx:end_idx].copy()\npending = pd.to_numeric(data[21], errors='coerce')\nresult = int((pending > 100000).sum())",
+   "qid": "nr_uscis_gov_form_i_765_applications_for_employment_a#1"
+  },
+  {
+   "question": "What was the total number of initial EAD applications approved across all student categories with eligibility codes starting with C03 in the third quarter of fiscal year 2026?",
+   "sheet": "I765_FY26Q3",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "50240",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\nstart_idx = 6\nend_idx = df[df[0].astype(str).str.startswith('Reference')].index[0]\ndata = df.iloc[start_idx:end_idx].copy()\nstudent_mask = data[0].astype(str).str.strip().str.startswith('C03')\nresult = int(pd.to_numeric(data.loc[student_mask, 3], errors='coerce').sum())",
+   "qid": "nr_uscis_gov_form_i_765_applications_for_employment_a#2"
+  },
+  {
+   "question": "average pending renewal applications across all abused spouse categories at the end of q3 fy 2026",
+   "sheet": "I765_FY26Q3",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\nstart_idx = 6\nend_idx = df[df[0].astype(str).str.startswith('Reference')].index[0]\ndata = df.iloc[start_idx:end_idx].copy()\nmask = data[1].astype(str).str.contains('ABUSED SPOUSE', case=False, na=False)\nresult = float(pd.to_numeric(data.loc[mask, 9], errors='coerce').mean())",
+   "qid": "nr_uscis_gov_form_i_765_applications_for_employment_a#3"
+  },
+  {
+   "question": "What was the total number of initial EAD denials across all eligibility categories that had at least 10,000 initial receipts during the third quarter of fiscal year 2026?",
+   "sheet": "I765_FY26Q3",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "44212",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\nstart_idx = 6\nend_idx = df[df[0].astype(str).str.startswith('Reference')].index[0]\ndata = df.iloc[start_idx:end_idx].copy()\ninitial_receipts = pd.to_numeric(data[2], errors='coerce')\ninitial_denials = pd.to_numeric(data[4], errors='coerce')\nmask = initial_receipts >= 10000\nresult = int(initial_denials[mask].sum())",
+   "qid": "nr_uscis_gov_form_i_765_applications_for_employment_a#4"
+  },
+  {
+   "question": "By category description, which three eligibility categories had the highest number of total receipts during the third quarter of fiscal year 2026?",
+   "sheet": "I765_FY26Q3",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"FILED I-485, APPL FOR ADJSTMNT/SEC 245\", \"APPLICANT FOR ASYLUM/PENDING ASYLUM APP\", \"DEFERRED ACTION FOR CHILDHOOD ARRIVALS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\nstart_idx = 6\nend_idx = df[df[0].astype(str).str.startswith('Reference')].index[0]\ndata = df.iloc[start_idx:end_idx].copy()\ndata['receipts'] = pd.to_numeric(data[18], errors='coerce')\ntop3 = data.sort_values(by='receipts', ascending=False).head(3)\nresult = top3[1].str.strip().tolist()",
+   "qid": "nr_uscis_gov_form_i_765_applications_for_employment_a#5"
+  },
+  {
+   "question": "did initial ead approvals exceed initial denials for adjustment of status applicants under code c09 in q3 fy 2026?",
+   "sheet": "I765_FY26Q3",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_uscis_gov_form_i_765_applications_for_employment_a.xlsx', sheet_name='I765_FY26Q3', header=None)\nstart_idx = 6\nend_idx = df[df[0].astype(str).str.startswith('Reference')].index[0]\ndata = df.iloc[start_idx:end_idx].copy()\nrow_c09 = data[data[0].astype(str).str.strip() == 'C09'].iloc[0]\napprovals = pd.to_numeric(row_c09[3])\ndenials = pd.to_numeric(row_c09[4])\nresult = 'yes' if approvals > denials else 'no'",
+   "qid": "nr_uscis_gov_form_i_765_applications_for_employment_a#6"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "file": "nr_wsdot_wa_gov_public_roadway_vmt.xlsx",
+ "sheets": [
+  {
+   "name": "Notes",
+   "rows": 5,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "2023",
+   "rows": 18,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "2022",
+   "rows": 18,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "2021",
+   "rows": 18,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "2020",
+   "rows": 18,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "2019",
+   "rows": 18,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "2018",
+   "rows": 18,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "2017",
+   "rows": 18,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "2016",
+   "rows": 18,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "2015",
+   "rows": 18,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "2014",
+   "rows": 18,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "2013",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "2012",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "2011",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "2010",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "2009",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "2008",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "2007",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "2006",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "2005",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "2004",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "2003",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "2002",
+   "rows": 18,
+   "cols": 7,
+   "shown_whole": true
+  }
+ ],
+ "chars": 28686
+}

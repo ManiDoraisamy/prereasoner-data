@@ -1,0 +1,94 @@
+{
+ "id": "nr_sos_ks_gov_2024_presidential_election_results_data",
+ "file": "nr_sos_ks_gov_2024_presidential_election_results_data.xlsx",
+ "questions": [
+  {
+   "question": "top 3 counties by voter turnout rate",
+   "sheet": "2024 Turnout",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Comanche\", \"Chase\", \"Ottawa\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\ndf = df[df['County'] != 'Total']\nresult = df.sort_values(by='Turnout %', ascending=False)['County'].head(3).tolist()",
+   "qid": "nr_sos_ks_gov_2024_presidential_election_results_data#1",
+   "pass1": true,
+   "result": [
+    "Comanche",
+    "Chase",
+    "Ottawa"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Douglas and Wyandotte counties, which one had a higher number of ballots cast in the 2024 election?",
+   "sheet": "2024 Turnout",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Douglas",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\nc1 = df[df['County'] == 'Douglas']['Ballots Cast'].values[0]\nc2 = df[df['County'] == 'Wyandotte']['Ballots Cast'].values[0]\nresult = 'Douglas' if c1 > c2 else 'Wyandotte'",
+   "qid": "nr_sos_ks_gov_2024_presidential_election_results_data#2",
+   "pass1": true,
+   "result": "Douglas",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many counties had turnout under 50%",
+   "sheet": "2024 Turnout",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\ndf = df[df['County'] != 'Total']\nresult = int((df['Turnout %'] < 0.50).sum())",
+   "qid": "nr_sos_ks_gov_2024_presidential_election_results_data#3",
+   "pass1": true,
+   "result": 5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average number of registered voters per county across all Kansas counties in 2024?",
+   "sheet": "2024 Turnout",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "19344",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\ndf = df[df['County'] != 'Total']\nresult = int(df['Registered Voters'].mean())",
+   "qid": "nr_sos_ks_gov_2024_presidential_election_results_data#4",
+   "pass1": true,
+   "result": 19344,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total ballots cast in counties with over 50k registered voters",
+   "sheet": "2024 Turnout",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "794992",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\ndf = df[df['County'] != 'Total']\nresult = int(df[df['Registered Voters'] > 50000]['Ballots Cast'].sum())",
+   "qid": "nr_sos_ks_gov_2024_presidential_election_results_data#5",
+   "pass1": true,
+   "result": 794992,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total number of registered voters across all Kansas counties that had a voter turnout below 50%?",
+   "sheet": "2024 Turnout",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "73851",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\ndf = df[df['County'] != 'Total']\nresult = int(df[df['Turnout %'] < 0.50]['Registered Voters'].sum())",
+   "qid": "nr_sos_ks_gov_2024_presidential_election_results_data#6",
+   "pass1": true,
+   "result": 73851,
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "nr_data_boston_gov_boston_population_estimates_2025_neighbo",
+ "file": "nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx",
+ "questions": [
+  {
+   "question": "how many neighborhoods have an estimated 2025 population greater than 40,000?",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\nresult = int((df['Population_B03002_001E'] > 40000).sum())",
+   "qid": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#1",
+   "pass1": true,
+   "result": 7,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across neighborhoods with an average household size greater than 2.5, what is the total number of projected three-bedroom housing units?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "43599",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\nfiltered = df[df['Housing_AveHHSize'] > 2.5]\nresult = int(filtered['Housing_NbhdProj_3BR'].sum())",
+   "qid": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#2",
+   "pass1": true,
+   "result": 43599,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average projected 2-bedroom units per neighborhood, rounded to two decimal places",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4711.78",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\nresult = round(float(df['Housing_NbhdProj_2BR'].mean()), 2)",
+   "qid": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#3",
+   "pass1": true,
+   "result": 4711.78,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total projected studio and one-bedroom units in neighborhoods with more than 10,000 residents living below poverty",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "24671",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\nfiltered = df[df['Income_B17001_002E'] > 10000]\nresult = int(filtered['Housing_NbhdProj_0_to_1BR'].sum())",
+   "qid": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#4",
+   "pass1": true,
+   "result": 24671,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three neighborhoods have the highest estimated total population in 2025?",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Dorchester\", \"Roxbury\", \"Brighton\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\nresult = df.sort_values(by='Population_B03002_001E', ascending=False).head(3)['nbhd'].tolist()",
+   "qid": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#5",
+   "pass1": true,
+   "result": [
+    "Dorchester",
+    "Roxbury",
+    "Brighton"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Fenway and Back Bay, which neighborhood has more residents who walk to work?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Fenway",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_boston_gov_boston_population_estimates_2025_neighbo.xlsx', sheet_name='Sheet1')\nfenway_val = df.loc[df['nbhd'] == 'Fenway', 'Labor_B08301_019E'].values[0]\nback_bay_val = df.loc[df['nbhd'] == 'Back Bay', 'Labor_B08301_019E'].values[0]\nresult = 'Fenway' if fenway_val > back_bay_val else 'Back Bay'",
+   "qid": "nr_data_boston_gov_boston_population_estimates_2025_neighbo#6",
+   "pass1": true,
+   "result": "Fenway",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

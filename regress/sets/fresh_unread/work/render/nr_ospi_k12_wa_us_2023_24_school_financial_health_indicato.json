@@ -1,0 +1,426 @@
+{
+ "file": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx",
+ "sheets": [
+  {
+   "name": "Discussion Page",
+   "rows": 24,
+   "cols": 16,
+   "shown_whole": true
+  },
+  {
+   "name": "Narrative",
+   "rows": 62,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "District Profile Page",
+   "rows": 38,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "4yr Budget 21-22",
+   "rows": 313,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "21-22 F-196",
+   "rows": 323,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Instructions",
+   "rows": 20,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Summary",
+   "rows": 296,
+   "cols": 19,
+   "shown_whole": true
+  },
+  {
+   "name": "Drivers",
+   "rows": 27,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "SY 21-22",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "Indicators 23-24",
+   "rows": 296,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 22-23",
+   "rows": 296,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 23-24",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 22-23",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "4yr Budget 23-24",
+   "rows": 315,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "4yr Budget 22-23",
+   "rows": 313,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "23-24 F-196",
+   "rows": 327,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "23-24 Enrollment",
+   "rows": 333,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "22-23 F-196 ",
+   "rows": 322,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "21-22 Enrollment",
+   "rows": 324,
+   "cols": 3,
+   "shown_whole": null
+  },
+  {
+   "name": "22-23 Enrollment",
+   "rows": 325,
+   "cols": 3,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 0809",
+   "rows": 296,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 0809",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 0910",
+   "rows": 296,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 0910",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 1011",
+   "rows": 296,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 1011",
+   "rows": 297,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 1112",
+   "rows": 296,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 1112",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "2011-12 Enrollment",
+   "rows": 297,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "4yr Budget 1920",
+   "rows": 309,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "Reg. Factor 1920",
+   "rows": 322,
+   "cols": 15,
+   "shown_whole": null
+  },
+  {
+   "name": "Reg Factor  20-21",
+   "rows": 330,
+   "cols": 15,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 21-22",
+   "rows": 296,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 20-21",
+   "rows": 296,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 1920",
+   "rows": 296,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 1920",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "Reg. Factor 1819",
+   "rows": 317,
+   "cols": 15,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 1819",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "4yr Budget 1819",
+   "rows": 309,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 1819",
+   "rows": 296,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 20-21",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "2020-2021 enrollment",
+   "rows": 317,
+   "cols": 3,
+   "shown_whole": null
+  },
+  {
+   "name": "2019-20 Enrollment",
+   "rows": 297,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "2018-19 Enrollment",
+   "rows": 297,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 1718",
+   "rows": 296,
+   "cols": 21,
+   "shown_whole": null
+  },
+  {
+   "name": "4yr Budget 1718",
+   "rows": 297,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 1617",
+   "rows": 296,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "CCDDD List",
+   "rows": 298,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Reg. Factor 1718",
+   "rows": 317,
+   "cols": 15,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 1718",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 1617",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "2017-18 Enrollment",
+   "rows": 297,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "2016-17 Enrollment",
+   "rows": 297,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "F196_Detail",
+   "rows": 17721,
+   "cols": 87,
+   "shown_whole": null
+  },
+  {
+   "name": "20-21 F196",
+   "rows": 319,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "4yr Budget 20-21",
+   "rows": 314,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "Property Valuations",
+   "rows": 297,
+   "cols": 8,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 1213",
+   "rows": 297,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 1213",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "2012-13 Enrollment",
+   "rows": 348,
+   "cols": 3,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 1314",
+   "rows": 297,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 1314",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "2013-14 Enrollment",
+   "rows": 302,
+   "cols": 3,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 1415",
+   "rows": 299,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "2014-15 Enrollment",
+   "rows": 297,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 1415",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "2015-16 Enrollment",
+   "rows": 297,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "SY 1516",
+   "rows": 297,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "Indicators 1516",
+   "rows": 296,
+   "cols": 19,
+   "shown_whole": null
+  },
+  {
+   "name": "Sheet1",
+   "rows": 297,
+   "cols": 3,
+   "shown_whole": null
+  }
+ ],
+ "chars": 253549
+}

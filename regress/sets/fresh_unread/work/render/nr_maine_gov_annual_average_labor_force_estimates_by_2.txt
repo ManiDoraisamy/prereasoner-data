@@ -1,0 +1,597 @@
+FILE nr_maine_gov_annual_average_labor_force_estimates_by_2.xlsx (Excel workbook) with 2 sheet(s): ["2025", "Sheet1"]
+
+### Sheet "2025": 589 rows x 5 columns (Excel rows 1..589, columns A..E)
+merged cells: A441:E441, A270:E270, A402:E402, A169:E169, A103:E103, A1:E1, A427:E427, A136:E136, A2:E2, A213:E213, A247:E247, A558:E558, A479:E479, A4:E4, A333:E333, A28:E28, A293:E293, A9:E9, A509:E509
+(whole sheet shown; Excel row numbers)
+r1: A=2025 Annual Average Civilian Labor Force for Maine Cities and Towns
+r2: A=Source: Maine Dept. of Labor, Center for Workforce Research and Information
+r3: (blank)
+r4: A=Maine
+r5: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r6: (blank)
+r7: A=Maine | B=709094 | C=685327 | D=23767 | E=3.4
+r8: (blank)
+r9: A=Androscoggin
+r10: (blank)
+r11: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r12: A=Adroscoggin County | B=56107 | C=54150 | D=1957 | E=3.5
+r13: A=Auburn | B=12462 | C=12035 | D=427 | E=3.4
+r14: A=Durham | B=2248 | C=2186 | D=62 | E=2.8
+r15: A=Greene | B=2545 | C=2471 | D=74 | E=2.9
+r16: A=Leeds | B=1126 | C=1089 | D=37 | E=3.3
+r17: A=Lewiston | B=17505 | C=16818 | D=687 | E=3.9
+r18: A=Lisbon | B=5047 | C=4896 | D=151 | E=3
+r19: A=Livermore | B=1148 | C=1107 | D=41 | E=3.6
+r20: A=Livermore Falls | B=1341 | C=1283 | D=58 | E=4.3
+r21: A=Mechanic Falls | B=1406 | C=1357 | D=49 | E=3.5
+r22: A=Minot | B=1486 | C=1443 | D=43 | E=2.9
+r23: A=Poland | B=3275 | C=3175 | D=100 | E=3.1
+r24: A=Sabattus | B=2428 | C=2331 | D=97 | E=4
+r25: A=Turner | B=3291 | C=3188 | D=103 | E=3.1
+r26: A=Wales | B=797 | C=770 | D=27 | E=3.4
+r27: (blank)
+r28: A=Aroostook
+r29: (blank)
+r30: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r31: (blank)
+r32: A=Aroostook County | B=28639 | C=27259 | D=1380 | E=4.8
+r33: A=Allagash | B=100 | C=86 | D=14 | E=14
+r34: A=Amity | B=72 | C=65 | D=7 | E=9.7
+r35: A=Ashland | B=539 | C=508 | D=31 | E=5.8
+r36: A=Bancroft Unorg | B=4 | C=3 | D=1 | E=25
+r37: A=Blaine | B=328 | C=313 | D=15 | E=4.6
+r38: A=Bridgewater | B=233 | C=228 | D=5 | E=2.1
+r39: A=Caribou | B=3363 | C=3218 | D=145 | E=4.3
+r40: A=Castle Hill | B=164 | C=154 | D=10 | E=6.1
+r41: A=Caswell Plantation | B=111 | C=107 | D=4 | E=3.6
+r42: A=Central Aroostook Unorg | B=79 | C=75 | D=4 | E=5.1
+r43: A=Chapman | B=247 | C=240 | D=7 | E=2.8
+r44: A=Connor Unorg | B=183 | C=174 | D=9 | E=4.9
+r45: A=Crystal | B=91 | C=86 | D=5 | E=5.5
+r46: A=Cyr Plantation | B=34 | C=32 | D=2 | E=5.9
+r47: A=Dyer Brook | B=132 | C=125 | D=7 | E=5.3
+r48: A=Eagle Lake | B=189 | C=174 | D=15 | E=7.9
+r49: A=Easton | B=527 | C=505 | D=22 | E=4.2
+r50: A=Fort Fairfield | B=1494 | C=1432 | D=62 | E=4.1
+r51: A=Fort Kent | B=1978 | C=1879 | D=99 | E=5
+r52: A=Frenchville | B=481 | C=458 | D=23 | E=4.8
+r53: A=Garfield Plantation | B=32 | C=31 | D=1 | E=3.1
+r54: A=Glenwood Plantation | B=1 | C=1 | D=0 | E=0
+r55: A=Grand Isle | B=134 | C=124 | D=10 | E=7.5
+r56: A=Hamlin Plantation | B=54 | C=50 | D=4 | E=7.4
+r57: A=Hammond Plantation | B=54 | C=52 | D=2 | E=3.7
+r58: A=Haynesville | B=46 | C=44 | D=2 | E=4.3
+r59: A=Hersey | B=34 | C=32 | D=2 | E=5.9
+r60: A=Hodgdon | B=560 | C=532 | D=28 | E=5
+r61: A=Houlton | B=2397 | C=2286 | D=111 | E=4.6
+r62: A=Island Falls | B=315 | C=302 | D=13 | E=4.1
+r63: A=Limestone | B=630 | C=585 | D=45 | E=7.1
+r64: A=Linneus | B=408 | C=387 | D=21 | E=5.1
+r65: A=Littleton | B=517 | C=499 | D=18 | E=3.5
+r66: A=Ludlow | B=206 | C=197 | D=9 | E=4.4
+r67: A=Macwahoc Plantation | B=10 | C=9 | D=1 | E=10
+r68: A=Madawaska | B=1303 | C=1240 | D=63 | E=4.8
+r69: A=Mapleton | B=936 | C=905 | D=31 | E=3.3
+r70: A=Mars Hill | B=547 | C=530 | D=17 | E=3.1
+r71: A=Masardis | B=136 | C=125 | D=11 | E=8.1
+r72: A=Merrill | B=68 | C=66 | D=2 | E=2.9
+r73: A=Monticello | B=299 | C=287 | D=12 | E=4
+r74: A=Moro Plantation | B=9 | C=9 | D=0 | E=0
+r75: A=Nashville Plantation | B=7 | C=7 | D=0 | E=0
+r76: A=New Canada | B=133 | C=120 | D=13 | E=9.8
+r77: A=New Limerick | B=246 | C=235 | D=11 | E=4.5
+r78: A=New Sweden | B=225 | C=211 | D=14 | E=6.2
+r79: A=Oakfield | B=286 | C=269 | D=17 | E=5.9
+r80: A=Orient | B=13 | C=9 | D=4 | E=30.8
+r81: A=Perham | B=147 | C=139 | D=8 | E=5.4
+r82: A=Portage Lake | B=135 | C=125 | D=10 | E=7.4
+r83: A=Presque Isle | B=4164 | C=3994 | D=170 | E=4.1
+r84: A=Reed Plantation | B=65 | C=60 | D=5 | E=7.7
+r85: A=St  Agatha | B=290 | C=279 | D=11 | E=3.8
+r86: A=St Francis Plantation | B=160 | C=136 | D=24 | E=15
+r87: A=St John Plantation | B=112 | C=104 | D=8 | E=7.1
+r88: A=Sherman | B=253 | C=236 | D=17 | E=6.7
+r89: A=Smyrna | B=170 | C=159 | D=11 | E=6.5
+r90: A=South Aroostook Unorg | B=178 | C=164 | D=14 | E=7.9
+r91: A=Square Lake Unorg | B=259 | C=247 | D=12 | E=4.6
+r92: A=Stockholm | B=99 | C=95 | D=4 | E=4
+r93: A=Van Buren | B=766 | C=723 | D=43 | E=5.6
+r94: A=Wade | B=110 | C=104 | D=6 | E=5.5
+r95: A=Wallagrass | B=211 | C=195 | D=16 | E=7.6
+r96: A=Washburn | B=625 | C=594 | D=31 | E=5
+r97: A=Westfield | B=207 | C=200 | D=7 | E=3.4
+r98: A=Westmanland | B=19 | C=18 | D=1 | E=5.3
+r99: A=Weston | B=94 | C=87 | D=7 | E=7.4
+r100: A=Winterville Plantation | B=66 | C=62 | D=4 | E=6.1
+r101: A=Woodland | B=554 | C=530 | D=24 | E=4.3
+r102: (blank)
+r103: A=Cumberland
+r104: (blank)
+r105: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r106: (blank)
+r107: A=Cumberland County | B=178485 | C=173668 | D=4817 | E=2.7
+r108: A=Baldwin | B=856 | C=832 | D=24 | E=2.8
+r109: A=Bridgton | B=2469 | C=2376 | D=93 | E=3.8
+r110: A=Brunswick | B=11749 | C=11391 | D=358 | E=3
+r111: A=Cape Elizabeth | B=5178 | C=5046 | D=132 | E=2.5
+r112: A=Casco | B=2048 | C=1981 | D=67 | E=3.3
+r113: A=Chebeague Island | B=176 | C=172 | D=4 | E=2.3
+r114: A=Cumberland | B=4626 | C=4520 | D=106 | E=2.3
+r115: A=Falmouth | B=6075 | C=5911 | D=164 | E=2.7
+r116: A=Freeport | B=4453 | C=4324 | D=129 | E=2.9
+r117: A=Frye Island | B=16 | C=16 | D=0 | E=0
+r118: A=Gorham | B=10576 | C=10302 | D=274 | E=2.6
+r119: A=Gray | B=5362 | C=5233 | D=129 | E=2.4
+r120: A=Harpswell | B=2768 | C=2696 | D=72 | E=2.6
+r121: A=Harrison | B=1305 | C=1264 | D=41 | E=3.1
+r122: A=Naples | B=2475 | C=2406 | D=69 | E=2.8
+r123: A=New Gloucester | B=3386 | C=3297 | D=89 | E=2.6
+r124: A=North Yarmouth | B=2582 | C=2523 | D=59 | E=2.3
+r125: A=Long Island | B=124 | C=121 | D=3 | E=2.4
+r126: A=Portland | B=41546 | C=40356 | D=1190 | E=2.9
+r127: A=Pownal | B=900 | C=873 | D=27 | E=3
+r128: A=Raymond | B=2544 | C=2477 | D=67 | E=2.6
+r129: A=Scarborough | B=13847 | C=13503 | D=344 | E=2.5
+r130: A=Sebago | B=968 | C=937 | D=31 | E=3.2
+r131: A=South Portland | B=16838 | C=16402 | D=436 | E=2.6
+r132: A=Standish | B=6536 | C=6360 | D=176 | E=2.7
+r133: A=Westbrook | B=13051 | C=12709 | D=342 | E=2.6
+r134: A=Windham | B=11226 | C=10947 | D=279 | E=2.5
+r135: A=Yarmouth | B=4805 | C=4691 | D=114 | E=2.4
+r136: A=Franklin
+r137: (blank)
+r138: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r139: (blank)
+r140: A=Franklin County | B=13957 | C=13396 | D=561 | E=4
+r141: A=Avon | B=167 | C=157 | D=10 | E=6
+r142: A=Carrabassett Valley | B=312 | C=299 | D=13 | E=4.2
+r143: A=Carthage | B=253 | C=244 | D=9 | E=3.6
+r144: A=Chesterville | B=611 | C=581 | D=30 | E=4.9
+r145: A=Coplin | B=62 | C=58 | D=4 | E=6.5
+r146: A=Dallas Plantation | B=162 | C=158 | D=4 | E=2.5
+r147: A=East Central Franklin Unorg | B=352 | C=335 | D=17 | E=4.8
+r148: A=Eustis | B=217 | C=201 | D=16 | E=7.4
+r149: A=Farmington | B=4057 | C=3918 | D=139 | E=3.4
+r150: A=Industry | B=303 | C=288 | D=15 | E=5
+r151: A=Jay | B=2465 | C=2377 | D=88 | E=3.6
+r152: A=Kingfield | B=542 | C=519 | D=23 | E=4.2
+r153: A=New Sharon | B=746 | C=722 | D=24 | E=3.2
+r154: A=New Vineyard | B=331 | C=318 | D=13 | E=3.9
+r155: A=North Franklin Unorg | B=39 | C=37 | D=2 | E=5.1
+r156: A=Phillips | B=306 | C=288 | D=18 | E=5.9
+r157: A=Rangeley | B=660 | C=632 | D=28 | E=4.2
+r158: A=Rangeley Plantation | B=14 | C=12 | D=2 | E=14.3
+r159: A=Sandy River Plantation | B=50 | C=49 | D=1 | E=2
+r160: A=South Franklin Unorg | B=5 | C=5 | D=0 | E=0
+r161: A=Strong | B=475 | C=457 | D=18 | E=3.8
+r162: A=Temple | B=153 | C=146 | D=7 | E=4.6
+r163: A=Weld | B=146 | C=137 | D=9 | E=6.2
+r164: A=West Central Franklin Unorg | B=0 | C=0 | D=0 | E=0
+r165: A=Wilton | B=1448 | C=1382 | D=66 | E=4.6
+r166: A=Wyman Unorg | B=79 | C=76 | D=3 | E=3.8
+r167: (blank)
+r168: (blank)
+r169: A=Hancock
+r170: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r171: A=Hancock County | B=28756 | C=27645 | D=1111 | E=3.9
+r172: A=Amherst | B=126 | C=122 | D=4 | E=3.2
+r173: A=Aurora | B=50 | C=48 | D=2 | E=4
+r174: A=Bar Harbor | B=3026 | C=2874 | D=152 | E=5
+r175: A=Blue Hill | B=1394 | C=1348 | D=46 | E=3.3
+r176: A=Brooklin | B=434 | C=423 | D=11 | E=2.5
+r177: A=Brooksville | B=397 | C=381 | D=16 | E=4
+r178: A=Bucksport | B=2263 | C=2177 | D=86 | E=3.8
+r179: A=Castine | B=637 | C=616 | D=21 | E=3.3
+r180: A=Central Hancock Unorg | B=56 | C=54 | D=2 | E=3.6
+r181: A=Cranberry Isles | B=97 | C=93 | D=4 | E=4.1
+r182: A=Dedham | B=865 | C=841 | D=24 | E=2.8
+r183: A=Deer Isle | B=913 | C=877 | D=36 | E=3.9
+r184: A=Eastbrook | B=189 | C=181 | D=8 | E=4.2
+r185: A=East Hancock Unorg | B=37 | C=36 | D=1 | E=2.7
+r186: A=Ellsworth | B=4511 | C=4353 | D=158 | E=3.5
+r187: A=Franklin | B=904 | C=869 | D=35 | E=3.9
+r188: A=Frenchboro | B=10 | C=9 | D=1 | E=10
+r189: A=Gouldsboro | B=769 | C=736 | D=33 | E=4.3
+r190: A=Great Pond Plantation | B=30 | C=29 | D=1 | E=3.3
+r191: A=Hancock | B=1235 | C=1184 | D=51 | E=4.1
+r192: A=Lamoine | B=1056 | C=1014 | D=42 | E=4
+r193: A=Mariaville | B=261 | C=252 | D=9 | E=3.4
+r194: A=Mount Desert | B=1367 | C=1324 | D=43 | E=3.1
+r195: A=Northwest Hancock Unorg | B=0 | C=0 | D=0 | E=0
+r196: A=Orland | B=1105 | C=1068 | D=37 | E=3.3
+r197: A=Osborn | B=33 | C=32 | D=1 | E=3
+r198: A=Otis | B=364 | C=350 | D=14 | E=3.8
+r199: A=Penobscot | B=495 | C=476 | D=19 | E=3.8
+r200: A=Sedgwick | B=546 | C=526 | D=20 | E=3.7
+r201: A=Sorrento | B=131 | C=128 | D=3 | E=2.3
+r202: A=Southwest Harbor | B=979 | C=938 | D=41 | E=4.2
+r203: A=Stonington | B=471 | C=447 | D=24 | E=5.1
+r204: A=Sullivan | B=589 | C=556 | D=33 | E=5.6
+r205: A=Surry | B=848 | C=820 | D=28 | E=3.3
+r206: A=Swans Island | B=195 | C=191 | D=4 | E=2.1
+r207: A=Tremont | B=942 | C=897 | D=45 | E=4.8
+r208: A=Trenton | B=854 | C=825 | D=29 | E=3.4
+r209: A=Verona Island | B=274 | C=266 | D=8 | E=2.9
+r210: A=Waltham | B=150 | C=142 | D=8 | E=5.3
+r211: A=Winter Harbor | B=152 | C=141 | D=11 | E=7.2
+r212: (blank)
+r213: A=Kennebec
+r214: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r215: A=Kennebec County | B=63169 | C=61187 | D=1982 | E=3.1
+r216: A=Albion | B=884 | C=850 | D=34 | E=3.8
+r217: A=Augusta | B=8822 | C=8527 | D=295 | E=3.3
+r218: A=Belgrade | B=1422 | C=1370 | D=52 | E=3.7
+r219: A=Benton | B=1407 | C=1364 | D=43 | E=3.1
+r220: A=Chelsea | B=1293 | C=1244 | D=49 | E=3.8
+r221: A=China | B=2573 | C=2506 | D=67 | E=2.6
+r222: A=Clinton | B=1852 | C=1789 | D=63 | E=3.4
+r223: A=Farmingdale | B=1477 | C=1434 | D=43 | E=2.9
+r224: A=Fayette | B=471 | C=452 | D=19 | E=4
+r225: A=Gardiner | B=2790 | C=2707 | D=83 | E=3
+r226: A=Hallowell | B=1465 | C=1425 | D=40 | E=2.7
+r227: A=Litchfield | B=2193 | C=2139 | D=54 | E=2.5
+r228: A=Manchester | B=1311 | C=1273 | D=38 | E=2.9
+r229: A=Monmouth | B=2567 | C=2497 | D=70 | E=2.7
+r230: A=Mount Vernon | B=914 | C=891 | D=23 | E=2.5
+r231: A=Oakland | B=2901 | C=2802 | D=99 | E=3.4
+r232: A=Pittston | B=1809 | C=1761 | D=48 | E=2.7
+r233: A=Randolph | B=800 | C=771 | D=29 | E=3.6
+r234: A=Readfield | B=1447 | C=1409 | D=38 | E=2.6
+r235: A=Rome | B=426 | C=412 | D=14 | E=3.3
+r236: A=Sidney | B=2386 | C=2318 | D=68 | E=2.8
+r237: A=Unity Unorg | B=18 | C=17 | D=1 | E=5.6
+r238: A=Vassalboro | B=2185 | C=2105 | D=80 | E=3.7
+r239: A=Vienna | B=258 | C=250 | D=8 | E=3.1
+r240: A=Waterville | B=7990 | C=7699 | D=291 | E=3.6
+r241: A=Wayne | B=596 | C=575 | D=21 | E=3.5
+r242: A=West Gardiner | B=2513 | C=2457 | D=56 | E=2.2
+r243: A=Windsor | B=1487 | C=1450 | D=37 | E=2.5
+r244: A=Winslow | B=3810 | C=3684 | D=126 | E=3.3
+r245: A=Winthrop | B=3099 | C=3010 | D=89 | E=2.9
+r246: (blank)
+r247: A=Knox
+r248: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r249: A=Knox County | B=19682 | C=19023 | D=659 | E=3.3
+r250: A=Appleton | B=670 | C=647 | D=23 | E=3.4
+r251: A=Camden | B=2093 | C=2018 | D=75 | E=3.6
+r252: A=Criehaven Unorg | B=0 | C=0 | D=0 | E=0
+r253: A=Cushing | B=675 | C=652 | D=23 | E=3.4
+r254: A=Friendship | B=462 | C=445 | D=17 | E=3.7
+r255: A=Hope | B=874 | C=849 | D=25 | E=2.9
+r256: A=Isle Au Haut | B=48 | C=47 | D=1 | E=2.1
+r257: A=Matinicus Isle Plantation | B=10 | C=9 | D=1 | E=10
+r258: A=North Haven | B=220 | C=216 | D=4 | E=1.8
+r259: A=Owls Head | B=726 | C=697 | D=29 | E=4
+r260: A=Rockland | B=3943 | C=3815 | D=128 | E=3.2
+r261: A=Rockport | B=1854 | C=1795 | D=59 | E=3.2
+r262: A=St George | B=1142 | C=1100 | D=42 | E=3.7
+r263: A=South Thomaston | B=699 | C=678 | D=21 | E=3
+r264: A=Thomaston | B=1305 | C=1250 | D=55 | E=4.2
+r265: A=Union | B=1093 | C=1052 | D=41 | E=3.8
+r266: A=Vinalhaven | B=567 | C=551 | D=16 | E=2.8
+r267: A=Warren | B=2464 | C=2388 | D=76 | E=3.1
+r268: A=Washington | B=837 | C=813 | D=24 | E=2.9
+r269: (blank)
+r270: A=Lincoln
+r271: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r272: A=Lincoln County | B=16807 | C=16251 | D=556 | E=3.3
+r273: A=Alna | B=319 | C=308 | D=11 | E=3.4
+r274: A=Boothbay | B=741 | C=696 | D=45 | E=6.1
+r275: A=Boothbay Harbor | B=1367 | C=1297 | D=70 | E=5.1
+r276: A=Bremen | B=319 | C=305 | D=14 | E=4.4
+r277: A=Bristol | B=1141 | C=1094 | D=47 | E=4.1
+r278: A=Damariscotta | B=895 | C=862 | D=33 | E=3.7
+r279: A=Dresden | B=836 | C=808 | D=28 | E=3.3
+r280: A=Edgecomb | B=724 | C=708 | D=16 | E=2.2
+r281: A=Jefferson | B=1243 | C=1203 | D=40 | E=3.2
+r282: A=Monhegan Plantation | B=41 | C=41 | D=0 | E=0
+r283: A=Newcastle | B=1005 | C=982 | D=23 | E=2.3
+r284: A=Nobleboro | B=995 | C=971 | D=24 | E=2.4
+r285: A=Somerville | B=240 | C=234 | D=6 | E=2.5
+r286: A=South Bristol | B=545 | C=533 | D=12 | E=2.2
+r287: A=Southport | B=288 | C=276 | D=12 | E=4.2
+r288: A=Waldoboro | B=2524 | C=2448 | D=76 | E=3
+r289: A=Westport | B=386 | C=375 | D=11 | E=2.8
+r290: A=Whitefield | B=1236 | C=1204 | D=32 | E=2.6
+r291: A=Wiscasset | B=1965 | C=1907 | D=58 | E=3
+r292: (blank)
+r293: A=Oxford
+r294: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r295: A=Oxford County | B=26657 | C=25637 | D=1020 | E=3.8
+r296: A=Andover | B=308 | C=296 | D=12 | E=3.9
+r297: A=Bethel | B=1385 | C=1344 | D=41 | E=3
+r298: A=Brownfield | B=689 | C=665 | D=24 | E=3.5
+r299: A=Buckfield | B=950 | C=912 | D=38 | E=4
+r300: A=Byron | B=44 | C=41 | D=3 | E=6.8
+r301: A=Canton | B=433 | C=418 | D=15 | E=3.5
+r302: A=Denmark | B=565 | C=550 | D=15 | E=2.7
+r303: A=Dixfield | B=1024 | C=978 | D=46 | E=4.5
+r304: A=Fryeburg | B=1818 | C=1762 | D=56 | E=3.1
+r305: A=Gilead | B=86 | C=82 | D=4 | E=4.7
+r306: A=Greenwood | B=442 | C=425 | D=17 | E=3.8
+r307: A=Hanover | B=122 | C=116 | D=6 | E=4.9
+r308: A=Hartford | B=596 | C=579 | D=17 | E=2.9
+r309: A=Hebron | B=682 | C=660 | D=22 | E=3.2
+r310: A=Hiram | B=757 | C=733 | D=24 | E=3.2
+r311: A=Lincoln Plantation | B=16 | C=16 | D=0 | E=0
+r312: A=Lovell | B=568 | C=553 | D=15 | E=2.6
+r313: A=Mexico | B=1030 | C=983 | D=47 | E=4.6
+r314: A=Milton Unorg | B=55 | C=53 | D=2 | E=3.6
+r315: A=Newry | B=161 | C=155 | D=6 | E=3.7
+r316: A=Norway | B=1944 | C=1859 | D=85 | E=4.4
+r317: A=Otisfield | B=889 | C=857 | D=32 | E=3.6
+r318: A=Oxford | B=2041 | C=1957 | D=84 | E=4.1
+r319: A=Paris | B=2704 | C=2615 | D=89 | E=3.3
+r320: A=Peru | B=667 | C=633 | D=34 | E=5.1
+r321: A=Porter | B=752 | C=727 | D=25 | E=3.3
+r322: A=Roxbury | B=144 | C=135 | D=9 | E=6.3
+r323: A=Rumford | B=2415 | C=2307 | D=108 | E=4.5
+r324: A=South Oxford Unorg | B=329 | C=316 | D=13 | E=4
+r325: A=Stoneham | B=106 | C=102 | D=4 | E=3.8
+r326: A=Stow | B=227 | C=222 | D=5 | E=2.2
+r327: A=Sumner | B=408 | C=390 | D=18 | E=4.4
+r328: A=Sweden | B=198 | C=184 | D=14 | E=7.1
+r329: A=Upton | B=15 | C=14 | D=1 | E=6.7
+r330: A=Waterford | B=787 | C=761 | D=26 | E=3.3
+r331: A=West Paris | B=701 | C=669 | D=32 | E=4.6
+r332: A=Woodstock | B=574 | C=546 | D=28 | E=4.9
+r333: A=Penobscot
+r334: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r335: A=Penobscot County | B=76253 | C=73463 | D=2790 | E=3.7
+r336: A=Alton | B=310 | C=296 | D=14 | E=4.5
+r337: A=Argyle | B=132 | C=126 | D=6 | E=4.5
+r338: A=Bangor | B=16077 | C=15507 | D=570 | E=3.5
+r339: A=Bradford | B=601 | C=580 | D=21 | E=3.5
+r340: A=Bradley | B=822 | C=796 | D=26 | E=3.2
+r341: A=Brewer | B=4583 | C=4439 | D=144 | E=3.1
+r342: A=Burlington | B=115 | C=104 | D=11 | E=9.6
+r343: A=Carmel | B=1611 | C=1555 | D=56 | E=3.5
+r344: A=Carrol Plantation | B=31 | C=28 | D=3 | E=9.7
+r345: A=Charleston | B=682 | C=663 | D=19 | E=2.8
+r346: A=Chester | B=235 | C=221 | D=14 | E=6
+r347: A=Clifton | B=438 | C=428 | D=10 | E=2.3
+r348: A=Corinna | B=1027 | C=978 | D=49 | E=4.8
+r349: A=Corinth | B=1428 | C=1372 | D=56 | E=3.9
+r350: A=Dexter | B=1860 | C=1786 | D=74 | E=4
+r351: A=Dixmont | B=612 | C=590 | D=22 | E=3.6
+r352: A=East Central Penobscot Unorg | B=106 | C=101 | D=5 | E=4.7
+r353: A=East Millinocket | B=591 | C=551 | D=40 | E=6.8
+r354: A=Eddington | B=1068 | C=1032 | D=36 | E=3.4
+r355: A=Edinburg | B=53 | C=50 | D=3 | E=5.7
+r356: A=Enfield | B=614 | C=583 | D=31 | E=5
+r357: A=Etna | B=554 | C=528 | D=26 | E=4.7
+r358: A=Exeter | B=589 | C=572 | D=17 | E=2.9
+r359: A=Garland | B=361 | C=337 | D=24 | E=6.6
+r360: A=Glenburn | B=2878 | C=2800 | D=78 | E=2.7
+r361: A=Greenbush | B=777 | C=748 | D=29 | E=3.7
+r362: A=Hampden | B=4291 | C=4180 | D=111 | E=2.6
+r363: A=Hermon | B=3320 | C=3205 | D=115 | E=3.5
+r364: A=Holden | B=1810 | C=1757 | D=53 | E=2.9
+r365: A=Howland | B=353 | C=334 | D=19 | E=5.4
+r366: A=Hudson | B=835 | C=812 | D=23 | E=2.8
+r367: A=Kenduskeag | B=713 | C=691 | D=22 | E=3.1
+r368: A=Kingman Unorg | B=57 | C=52 | D=5 | E=8.8
+r369: A=Lagrange | B=256 | C=241 | D=15 | E=5.9
+r370: A=Lakeville Plantation | B=44 | C=43 | D=1 | E=2.3
+r371: A=Lee | B=393 | C=365 | D=28 | E=7.1
+r372: A=Levant | B=1693 | C=1638 | D=55 | E=3.2
+r373: A=Lincoln | B=2045 | C=1945 | D=100 | E=4.9
+r374: A=Lowell | B=143 | C=136 | D=7 | E=4.9
+r375: A=Mattawamkeag | B=226 | C=215 | D=11 | E=4.9
+r376: A=Maxfield | B=30 | C=29 | D=1 | E=3.3
+r377: A=Medway | B=449 | C=417 | D=32 | E=7.1
+r378: A=Milford | B=1523 | C=1472 | D=51 | E=3.3
+r379: A=Millinocket | B=1285 | C=1194 | D=91 | E=7.1
+r380: A=Mount Chase | B=51 | C=46 | D=5 | E=9.8
+r381: A=Newburgh | B=886 | C=861 | D=25 | E=2.8
+r382: A=Newport | B=1591 | C=1522 | D=69 | E=4.3
+r383: A=North Penobscot Unorg | B=217 | C=209 | D=8 | E=3.7
+r384: A=Old Town | B=4058 | C=3928 | D=130 | E=3.2
+r385: A=Orono | B=6227 | C=6025 | D=202 | E=3.2
+r386: A=Orrington | B=2071 | C=2013 | D=58 | E=2.8
+r387: A=Passadumkeag | B=133 | C=128 | D=5 | E=3.8
+r388: A=Patten | B=306 | C=283 | D=23 | E=7.5
+r389: A=Penobscot Indian Island Res | B=178 | C=169 | D=9 | E=5.1
+r390: A=Plymouth | B=681 | C=651 | D=30 | E=4.4
+r391: A=Prentiss Plantation | B=50 | C=44 | D=6 | E=12
+r392: A=Seboeis Plantation | B=31 | C=30 | D=1 | E=3.2
+r393: A=Springfield | B=154 | C=147 | D=7 | E=4.5
+r394: A=Staceyville | B=149 | C=140 | D=9 | E=6
+r395: A=Stetson | B=590 | C=562 | D=28 | E=4.7
+r396: A=Twombly Unorg | B=0 | C=0 | D=0 | E=0
+r397: A=Veazie | B=957 | C=925 | D=32 | E=3.3
+r398: A=Webster Plantation | B=28 | C=26 | D=2 | E=7.1
+r399: A=Whitney Unorg | B=0 | C=0 | D=0 | E=0
+r400: A=Winn | B=166 | C=157 | D=9 | E=5.4
+r401: A=Woodville | B=98 | C=94 | D=4 | E=4.1
+r402: A=Piscataquis
+r403: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r404: A=Piscataquis County | B=6600 | C=6256 | D=344 | E=5.2
+r405: A=Abbot | B=273 | C=261 | D=12 | E=4.4
+r406: A=Beaver Cove | B=33 | C=31 | D=2 | E=6.1
+r407: A=Blanchard Unorg | B=12 | C=10 | D=2 | E=16.7
+r408: A=Bowerbank | B=53 | C=51 | D=2 | E=3.8
+r409: A=Brownville | B=334 | C=305 | D=29 | E=8.7
+r410: A=Dover-Foxcroft | B=1571 | C=1497 | D=74 | E=4.7
+r411: A=Greenville | B=736 | C=698 | D=38 | E=5.2
+r412: A=Guilford | B=511 | C=486 | D=25 | E=4.9
+r413: A=Kingsbury Plantation | B=10 | C=8 | D=2 | E=20
+r414: A=Lake View Plantation | B=65 | C=62 | D=3 | E=4.6
+r415: A=Medford | B=128 | C=124 | D=4 | E=3.1
+r416: A=Milo | B=954 | C=907 | D=47 | E=4.9
+r417: A=Monson | B=209 | C=197 | D=12 | E=5.7
+r418: A=Northeast Piscatquis Unorg | B=110 | C=101 | D=9 | E=8.2
+r419: A=Northwest Piscataquis Unorg | B=57 | C=55 | D=2 | E=3.5
+r420: A=Parkman | B=326 | C=309 | D=17 | E=5.2
+r421: A=Sangerville | B=532 | C=500 | D=32 | E=6
+r422: A=Sebec | B=278 | C=268 | D=10 | E=3.6
+r423: A=Shirley | B=131 | C=128 | D=3 | E=2.3
+r424: A=Southeast Piscataquis Unorg | B=152 | C=143 | D=9 | E=5.9
+r425: A=Wellington | B=85 | C=78 | D=7 | E=8.2
+r426: A=Willimantic | B=39 | C=36 | D=3 | E=7.7
+r427: A=Sagadahoc
+r428: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r429: A=Sagadahoc County | B=19824 | C=19280 | D=544 | E=2.7
+r430: A=Arrowsic | B=234 | C=228 | D=6 | E=2.6
+r431: A=Bath | B=4679 | C=4556 | D=123 | E=2.6
+r432: A=Bowdoin | B=1862 | C=1811 | D=51 | E=2.7
+r433: A=Bowdoinham | B=1549 | C=1503 | D=46 | E=3
+r434: A=Georgetown | B=603 | C=589 | D=14 | E=2.3
+r435: A=Perkins Unorg | B=0 | C=0 | D=0 | E=0
+r436: A=Phippsburg | B=1157 | C=1124 | D=33 | E=2.9
+r437: A=Richmond | B=1875 | C=1823 | D=52 | E=2.8
+r438: A=Topsham | B=5329 | C=5192 | D=137 | E=2.6
+r439: A=West Bath | B=978 | C=946 | D=32 | E=3.3
+r440: A=Woolwich | B=1557 | C=1509 | D=48 | E=3.1
+r441: A=Somerset
+r442: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r443: A=Somerset County | B=22594 | C=21562 | D=1032 | E=4.6
+r444: A=Anson | B=950 | C=885 | D=65 | E=6.8
+r445: A=Athens | B=356 | C=342 | D=14 | E=3.9
+r446: A=Bingham | B=323 | C=302 | D=21 | E=6.5
+r447: A=Brighton Plantation | B=19 | C=16 | D=3 | E=15.8
+r448: A=Cambridge | B=201 | C=193 | D=8 | E=4
+r449: A=Canaan | B=966 | C=921 | D=45 | E=4.7
+r450: A=Caratunk | B=43 | C=41 | D=2 | E=4.7
+r451: A=Central Somerset Unorg | B=183 | C=176 | D=7 | E=3.8
+r452: A=Cornville | B=780 | C=752 | D=28 | E=3.6
+r453: A=Dennistown Plantation | B=23 | C=23 | D=0 | E=0
+r454: A=Detroit | B=355 | C=339 | D=16 | E=4.5
+r455: A=Embden | B=330 | C=312 | D=18 | E=5.5
+r456: A=Fairfield | B=3148 | C=3032 | D=116 | E=3.7
+r457: A=Harmony | B=363 | C=347 | D=16 | E=4.4
+r458: A=Hartland | B=719 | C=683 | D=36 | E=5
+r459: A=Highland Plantation | B=4 | C=4 | D=0 | E=0
+r460: A=Jackman | B=416 | C=404 | D=12 | E=2.9
+r461: A=Madison | B=2012 | C=1929 | D=83 | E=4.1
+r462: A=Mercer | B=301 | C=288 | D=13 | E=4.3
+r463: A=Moose River | B=90 | C=88 | D=2 | E=2.2
+r464: A=Moscow | B=238 | C=225 | D=13 | E=5.5
+r465: A=New Portland | B=359 | C=337 | D=22 | E=6.1
+r466: A=Norridgewock | B=1600 | C=1528 | D=72 | E=4.5
+r467: A=Northeast Somerset Unorg | B=116 | C=110 | D=6 | E=5.2
+r468: A=Palmyra | B=787 | C=748 | D=39 | E=5
+r469: A=Pittsfield | B=1894 | C=1811 | D=83 | E=4.4
+r470: A=Pleasant Ridge Plantation | B=22 | C=20 | D=2 | E=9.1
+r471: A=Ripley | B=221 | C=210 | D=11 | E=5
+r472: A=St Albans | B=855 | C=808 | D=47 | E=5.5
+r473: A=Skowhegan | B=3573 | C=3408 | D=165 | E=4.6
+r474: A=Smithfield | B=455 | C=431 | D=24 | E=5.3
+r475: A=Solon | B=467 | C=441 | D=26 | E=5.6
+r476: A=Starks | B=347 | C=334 | D=13 | E=3.7
+r477: A=The Forks Plantation | B=34 | C=33 | D=1 | E=2.9
+r478: A=West Forks Plantation | B=42 | C=41 | D=1 | E=2.4
+r479: A=Waldo
+r480: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r481: A=Waldo County | B=18786 | C=18092 | D=694 | E=3.7
+r482: A=Belfast | B=2484 | C=2377 | D=107 | E=4.3
+r483: A=Belmont | B=420 | C=404 | D=16 | E=3.8
+r484: A=Brooks | B=486 | C=471 | D=15 | E=3.1
+r485: A=Burnham | B=430 | C=410 | D=20 | E=4.7
+r486: A=Frankfort | B=635 | C=607 | D=28 | E=4.4
+r487: A=Freedom | B=377 | C=365 | D=12 | E=3.2
+r488: A=Islesboro | B=249 | C=239 | D=10 | E=4
+r489: A=Jackson | B=335 | C=322 | D=13 | E=3.9
+r490: A=Knox | B=430 | C=416 | D=14 | E=3.3
+r491: A=Liberty | B=407 | C=388 | D=19 | E=4.7
+r492: A=Lincolnville | B=1298 | C=1261 | D=37 | E=2.9
+r493: A=Monroe | B=427 | C=408 | D=19 | E=4.4
+r494: A=Montville | B=544 | C=520 | D=24 | E=4.4
+r495: A=Morrill | B=506 | C=489 | D=17 | E=3.4
+r496: A=Northport | B=708 | C=682 | D=26 | E=3.7
+r497: A=Palermo | B=858 | C=833 | D=25 | E=2.9
+r498: A=Prospect | B=300 | C=288 | D=12 | E=4
+r499: A=Searsmont | B=772 | C=749 | D=23 | E=3
+r500: A=Searsport | B=1436 | C=1392 | D=44 | E=3.1
+r501: A=Stockton Springs | B=709 | C=678 | D=31 | E=4.4
+r502: A=Swanville | B=556 | C=527 | D=29 | E=5.2
+r503: A=Thorndike | B=328 | C=314 | D=14 | E=4.3
+r504: A=Troy | B=465 | C=446 | D=19 | E=4.1
+r505: A=Unity | B=1041 | C=1000 | D=41 | E=3.9
+r506: A=Waldo | B=463 | C=449 | D=14 | E=3
+r507: A=Winterport | B=2123 | C=2057 | D=66 | E=3.1
+r508: (blank)
+r509: A=Washington
+r510: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r511: A=Washington County | B=12278 | C=11626 | D=652 | E=5.3
+r512: A=Addison | B=461 | C=436 | D=25 | E=5.4
+r513: A=Alexander | B=247 | C=234 | D=13 | E=5.3
+r514: A=Baileyville | B=482 | C=453 | D=29 | E=6
+r515: A=Baring Plantation | B=107 | C=105 | D=2 | E=1.9
+r516: A=Beals | B=243 | C=234 | D=9 | E=3.7
+r517: A=Beddington | B=43 | C=42 | D=1 | E=2.3
+r518: A=Calais | B=1322 | C=1265 | D=57 | E=4.3
+r519: A=Charlotte | B=135 | C=129 | D=6 | E=4.4
+r520: A=Cherryfield | B=395 | C=374 | D=21 | E=5.3
+r521: A=Columbia | B=197 | C=189 | D=8 | E=4.1
+r522: A=Columbia Falls | B=185 | C=176 | D=9 | E=4.9
+r523: A=Cooper | B=79 | C=76 | D=3 | E=3.8
+r524: A=Crawford | B=13 | C=11 | D=2 | E=15.4
+r525: A=Cutler | B=209 | C=201 | D=8 | E=3.8
+r526: A=Danforth | B=180 | C=161 | D=19 | E=10.6
+r527: A=Deblois | B=36 | C=32 | D=4 | E=11.1
+r528: A=Dennysville | B=79 | C=71 | D=8 | E=10.1
+r529: A=East Central Washington Unorg | B=385 | C=374 | D=11 | E=2.9
+r530: A=East Machias | B=608 | C=583 | D=25 | E=4.1
+r531: A=Eastport | B=436 | C=410 | D=26 | E=6
+r532: A=Grand Lake Stream Plantation | B=16 | C=13 | D=3 | E=18.8
+r533: A=Harrington | B=419 | C=392 | D=27 | E=6.4
+r534: A=Jonesboro | B=256 | C=241 | D=15 | E=5.9
+r535: A=Jonesport | B=457 | C=432 | D=25 | E=5.5
+r536: A=Lubec | B=474 | C=450 | D=24 | E=5.1
+r537: A=Machias | B=703 | C=659 | D=44 | E=6.3
+r538: A=Machiasport | B=420 | C=405 | D=15 | E=3.6
+r539: A=Marshfield | B=211 | C=204 | D=7 | E=3.3
+r540: A=Meddybemps | B=36 | C=32 | D=4 | E=11.1
+r541: A=Milbridge | B=410 | C=375 | D=35 | E=8.5
+r542: A=Northfield | B=68 | C=66 | D=2 | E=2.9
+r543: A=North Washington Unorg | B=141 | C=123 | D=18 | E=12.8
+r544: A=Passamaquoddy Pleasant Point Reservation | B=281 | C=266 | D=15 | E=5.3
+r545: A=Pembroke | B=304 | C=291 | D=13 | E=4.3
+r546: A=Perry | B=342 | C=329 | D=13 | E=3.8
+r547: A=Princeton | B=305 | C=292 | D=13 | E=4.3
+r548: A=Robbinston | B=248 | C=238 | D=10 | E=4
+r549: A=Roque Bluffs | B=113 | C=107 | D=6 | E=5.3
+r550: A=Steuben | B=550 | C=521 | D=29 | E=5.3
+r551: A=Talmadge | B=19 | C=16 | D=3 | E=15.8
+r552: A=Topsfield | B=67 | C=64 | D=3 | E=4.5
+r553: A=Vanceboro | B=43 | C=41 | D=2 | E=4.7
+r554: A=Waite | B=18 | C=17 | D=1 | E=5.6
+r555: A=Wesley | B=48 | C=44 | D=4 | E=8.3
+r556: A=Whiting | B=199 | C=186 | D=13 | E=6.5
+r557: A=Whitneyville | B=74 | C=69 | D=5 | E=6.8
+r558: A=York
+r559: B=Labor Force | C=Employment | D=Unemployment | E=Unemployment Rate (%)
+r560: A=York County | B=120503 | C=116833 | D=3670 | E=3
+r561: A=Acton | B=1267 | C=1223 | D=44 | E=3.5
+r562: A=Alfred | B=1717 | C=1667 | D=50 | E=2.9
+r563: A=Arundel | B=2756 | C=2676 | D=80 | E=2.9
+r564: A=Berwick | B=4415 | C=4289 | D=126 | E=2.9
+r565: A=Biddeford | B=13131 | C=12729 | D=402 | E=3.1
+r566: A=Buxton | B=5271 | C=5140 | D=131 | E=2.5
+r567: A=Cornish | B=938 | C=911 | D=27 | E=2.9
+r568: A=Dayton | B=1282 | C=1246 | D=36 | E=2.8
+r569: A=Eliot | B=4343 | C=4240 | D=103 | E=2.4
+r570: A=Hollis | B=2895 | C=2820 | D=75 | E=2.6
+r571: A=Kennebunk | B=5788 | C=5603 | D=185 | E=3.2
+r572: A=Kennebunkport | B=1907 | C=1855 | D=52 | E=2.7
+r573: A=Kittery | B=5483 | C=5315 | D=168 | E=3.1
+r574: A=Lebanon | B=4024 | C=3913 | D=111 | E=2.8
+r575: A=Limerick | B=1935 | C=1875 | D=60 | E=3.1
+r576: A=Limington | B=2096 | C=2033 | D=63 | E=3
+r577: A=Lyman | B=2481 | C=2385 | D=96 | E=3.9
+r578: A=Newfield | B=751 | C=723 | D=28 | E=3.7
+r579: A=North Berwick | B=2835 | C=2750 | D=85 | E=3
+r580: A=Ogunquit | B=784 | C=754 | D=30 | E=3.8
+r581: A=Old Orchard Beach | B=5391 | C=5205 | D=186 | E=3.5
+r582: A=Parsonsfield | B=762 | C=724 | D=38 | E=5
+r583: A=Saco | B=12605 | C=12265 | D=340 | E=2.7
+r584: A=Sanford | B=11912 | C=11498 | D=414 | E=3.5
+r585: A=Shapleigh | B=1497 | C=1449 | D=48 | E=3.2
+r586: A=South Berwick | B=4258 | C=4153 | D=105 | E=2.5
+r587: A=Waterboro | B=4443 | C=4308 | D=135 | E=3
+r588: A=Wells | B=6403 | C=6171 | D=232 | E=3.6
+r589: A=York | B=7130 | C=6911 | D=219 | E=3.1
+
+### Sheet "Sheet1": 0 rows x 0 columns (Excel rows 1..0, columns A..A)
+(whole sheet shown; Excel row numbers)

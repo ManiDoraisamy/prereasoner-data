@@ -1,0 +1,24 @@
+{
+ "file": "nr_schools_utah_gov_average_administrator_and_teacher_salari.xlsx",
+ "sheets": [
+  {
+   "name": "Sheet1",
+   "rows": 6,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "LEA",
+   "rows": 155,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "State Avg Salaries",
+   "rows": 6,
+   "cols": 5,
+   "shown_whole": true
+  }
+ ],
+ "chars": 16809
+}

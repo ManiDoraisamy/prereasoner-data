@@ -1,0 +1,112 @@
+FILE nr_oklahoma_gov_oews_data_may_2025.xlsx (Excel workbook) with 2 sheet(s): ["Notes", "May2025OEWS"]
+
+### Sheet "Notes": 11 rows x 1 columns (Excel rows 1..11, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=OKLAHOMA \nOCCUPATIONAL EMPLOYMENT AND WAGE STATISTICS (OEWS)\nMAY 2025
+r2: A=This OEWS Excel file includes employment and wage estimates from Occupational Employment a...
+r3: A=You can click this link for further assistance via email.
+r4: (blank)
+r5: A=Notes:
+r6: A=*  = indicates that a wage estimate is not available
+r7: A=**  = indicates that an employment estimate is not available
+r8: A=#  = indicates a wage equal to or greater than $115.00 per hour or $239,200 per year
+r9: A=~ =indicates that the percent of establishments reporting the occupation is less than 0.5%
+r10: (blank)
+r11: A=Oklahoma Metropolitan Statistical Areas and Nonmetropolitan Areas
+
+### Sheet "May2025OEWS": 4097 rows x 18 columns (Excel rows 1..4097, columns A..R)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Area Name | B=SOC Code | C=SOC Title | D=Estimated Employment | E=Employment Relative Standard Error (%) | F=Mean Hourly Wage | G=Mean Annual Wage | H=Mean Wage Relative Standard Error(%) | I=10th Percentile Hourly Wage | J=25th Percentile Hourly Wage | K=Median Hourly Wage | L=75th Percentile Hourly Wage | M=90th Percentile Hourly Wage | N=10th Percentile Annual Wage | O=25th Percentile Annual Wage | P=Median Annual Wage | Q=75th Percentile Annual Wage | R=90th Percentile Annual Wage
+r2: A=Oklahoma | B=00-0000 | C=All Occupations | D=1707680 | E=0 | F=27.38 | G=56950 | H=0.3 | I=12.43 | J=15.74 | K=21.92 | L=31.73 | M=48.41 | N=25850 | O=32740 | P=45600 | Q=66000 | R=100690
+r3: A=Oklahoma | B=11-0000 | C=Management Occupations | D=98840 | E=1.9 | F=56.77 | G=118070 | H=0.9 | I=24.03 | J=33.62 | K=48.07 | L=68.77 | M=98.12 | N=49990 | O=69920 | P=99990 | Q=143040 | R=204090
+r4: A=Oklahoma | B=11-1011 | C=Chief Executives | D=2390 | E=7.3 | F=96.6 | G=200930 | H=3.9 | I=33 | J=50.36 | K=78.74 | L=115.61 | M=186.21 | N=68630 | O=104740 | P=163790 | Q=240480 | R=387310
+r5: A=Oklahoma | B=11-1021 | C=General and Operations Managers | D=43890 | E=3.6 | F=53.67 | G=111630 | H=1.4 | I=22.04 | J=28.91 | K=43.48 | L=65.19 | M=97.47 | N=45840 | O=60130 | P=90430 | Q=135600 | R=202740
+r6: A=Oklahoma | B=11-2011 | C=Advertising and Promotions Managers | D=90 | E=21.1 | F=* | G=* | H=* | I=* | J=* | K=* | L=* | M=* | N=* | O=* | P=* | Q=* | R=*
+r7: A=Oklahoma | B=11-2021 | C=Marketing Managers | D=1420 | E=6.4 | F=65.65 | G=136560 | H=2.6 | I=33.65 | J=46.61 | K=61.02 | L=78.12 | M=101.33 | N=69990 | O=96940 | P=126920 | Q=162480 | R=210760
+r8: A=Oklahoma | B=11-2022 | C=Sales Managers | D=3250 | E=5 | F=72.43 | G=150650 | H=2.9 | I=30.32 | J=45.03 | K=61.98 | L=87.74 | M=132.42 | N=63070 | O=93670 | P=128920 | Q=182500 | R=275440
+r9: A=Oklahoma | B=11-2032 | C=Public Relations Managers | D=490 | E=18.5 | F=53.06 | G=110350 | H=6.4 | I=28.84 | J=30.99 | K=46.17 | L=65.43 | M=88.85 | N=59990 | O=64460 | P=96030 | Q=136100 | R=184810
+r10: A=Oklahoma | B=11-2033 | C=Fundraising Managers | D=220 | E=18.7 | F=69.95 | G=145490 | H=5 | I=39.83 | J=50 | K=58.7 | L=94.61 | M=115.66 | N=82850 | O=104010 | P=122100 | Q=196800 | R=240570
+r11: A=Oklahoma | B=11-3012 | C=Administrative Services Managers | D=2220 | E=5.1 | F=56.92 | G=118400 | H=2 | I=30.06 | J=38.13 | K=50.32 | L=68.07 | M=89.38 | N=62530 | O=79310 | P=104670 | Q=141590 | R=185910
+r12: A=Oklahoma | B=11-3013 | C=Facilities Managers | D=1040 | E=5.2 | F=48.69 | G=101280 | H=1.7 | I=25.9 | J=33.52 | K=43.46 | L=59.4 | M=79.99 | N=53860 | O=69720 | P=90390 | Q=123560 | R=166370
+r13: A=Oklahoma | B=11-3021 | C=Computer and Information Systems Managers | D=3790 | E=7.2 | F=70.22 | G=146050 | H=4.2 | I=39.89 | J=50.48 | K=66 | L=82.38 | M=103.17 | N=82970 | O=104990 | P=137280 | Q=171350 | R=214590
+r14: A=Oklahoma | B=11-3031 | C=Financial Managers | D=6670 | E=3.6 | F=73.01 | G=151850 | H=1.6 | I=33.61 | J=46.45 | K=63.68 | L=86.42 | M=114.54 | N=69910 | O=96610 | P=132460 | Q=179750 | R=238250
+r15: A=Oklahoma | B=11-3051 | C=Industrial Production Managers | D=2140 | E=5.1 | F=59.85 | G=124500 | H=1.2 | I=33.65 | J=43.63 | K=57.97 | L=70.01 | M=89.29 | N=69990 | O=90760 | P=120570 | Q=145610 | R=185730
+r16: A=Oklahoma | B=11-3061 | C=Purchasing Managers | D=480 | E=6.4 | F=59.63 | G=124030 | H=1.6 | I=37.77 | J=45.27 | K=57.36 | L=69.66 | M=83.62 | N=78560 | O=94160 | P=119310 | Q=144890 | R=173930
+r17: A=Oklahoma | B=11-3071 | C=Transportation, Storage, and Distribution Managers | D=1660 | E=5.1 | F=50.36 | G=104740 | H=1.9 | I=25.93 | J=32.81 | K=46.55 | L=61.34 | M=80.86 | N=53930 | O=68250 | P=96830 | Q=127590 | R=168180
+r18: A=Oklahoma | B=11-3111 | C=Compensation and Benefits Managers | D=180 | E=10.8 | F=59.14 | G=123000 | H=4.1 | I=36 | J=41.47 | K=51.81 | L=69.19 | M=94.72 | N=74880 | O=86250 | P=107760 | Q=143900 | R=197020
+r19: A=Oklahoma | B=11-3121 | C=Human Resources Managers | D=1750 | E=5.8 | F=61.99 | G=128940 | H=1.6 | I=35.38 | J=42.32 | K=55.81 | L=74.03 | M=96.28 | N=73590 | O=88030 | P=116080 | Q=153990 | R=200250
+r20: A=Oklahoma | B=11-3131 | C=Training and Development Managers | D=400 | E=11.4 | F=59.34 | G=123420 | H=4.6 | I=35.22 | J=41.02 | K=50.01 | L=67.3 | M=96.15 | N=73260 | O=85320 | P=104020 | Q=139990 | R=199990
+r21: A=Oklahoma | B=11-9013 | C=Farmers, Ranchers, and Other Agricultural Managers | D=80 | E=12.9 | F=34.66 | G=72090 | H=3.5 | I=24.52 | J=24.52 | K=33.2 | L=38.18 | M=50.28 | N=51000 | O=51000 | P=69050 | Q=79420 | R=104580
+r22: A=Oklahoma | B=11-9021 | C=Construction Managers | D=1980 | E=14.6 | F=55.49 | G=115420 | H=3.1 | I=28.99 | J=39 | K=48.41 | L=64.21 | M=84.66 | N=60310 | O=81130 | P=100690 | Q=133560 | R=176080
+r23: A=Oklahoma | B=11-9031 | C=Education and Childcare Administrators, Preschool and Daycare | D=830 | E=10.9 | F=25.75 | G=53560 | H=4.9 | I=16.65 | J=18.38 | K=22.45 | L=30 | M=39.7 | N=34630 | O=38220 | P=46690 | Q=62400 | R=82580
+r24: A=Oklahoma | B=11-9032 | C=Education Administrators, Kindergarten through Secondary | D=4320 | E=1 | F=* | G=92320 | H=0.5 | I=* | J=* | K=* | L=* | M=* | N=62300 | O=79010 | P=86630 | Q=100980 | R=125130
+r25: A=Oklahoma | B=11-9033 | C=Education Administrators, Postsecondary | D=1700 | E=1.7 | F=61.41 | G=127730 | H=1.1 | I=28.56 | J=37.84 | K=50.88 | L=68.11 | M=111.3 | N=59390 | O=78700 | P=105830 | Q=141670 | R=231490
+r26: A=Oklahoma | B=11-9039 | C=Education Administrators, All Other | D=220 | E=18.9 | F=52.34 | G=108860 | H=9.7 | I=20.62 | J=24 | K=53.93 | L=63.99 | M=86.01 | N=42890 | O=49920 | P=112170 | Q=133100 | R=178900
+r27: A=Oklahoma | B=11-9041 | C=Architectural and Engineering Managers | D=2070 | E=4.1 | F=78.8 | G=163900 | H=0.9 | I=52.4 | J=62.64 | K=75.64 | L=84.13 | M=112.8 | N=108990 | O=130290 | P=157330 | Q=174990 | R=234620
+r28: A=Oklahoma | B=11-9051 | C=Food Service Managers | D=2020 | E=16 | F=35.59 | G=74030 | H=7.2 | I=21 | J=26.5 | K=30.69 | L=43.38 | M=54.19 | N=43680 | O=55120 | P=63840 | Q=90230 | R=112720
+r29: A=Oklahoma | B=11-9071 | C=Gambling Managers | D=220 | E=5.9 | F=38.86 | G=80830 | H=1.8 | I=23.35 | J=27.15 | K=37.2 | L=47.77 | M=54.72 | N=48570 | O=56470 | P=77380 | Q=99370 | R=113810
+r30: A=Oklahoma | B=11-9072 | C=Entertainment and Recreation Managers, Except Gambling | D=100 | E=13.3 | F=39.68 | G=82530 | H=4.5 | I=17.49 | J=26.25 | K=37.7 | L=46.67 | M=62.15 | N=36380 | O=54600 | P=78420 | Q=97060 | R=129260
+r31: A=Oklahoma | B=11-9081 | C=Lodging Managers | D=440 | E=15.8 | F=25.13 | G=52270 | H=6.2 | I=12.48 | J=18.48 | K=24.4 | L=27.88 | M=36.91 | N=25960 | O=38430 | P=50740 | Q=58000 | R=76770
+r32: A=Oklahoma | B=11-9111 | C=Medical and Health Services Managers | D=6030 | E=2.3 | F=55.68 | G=115820 | H=1.5 | I=30.85 | J=39.45 | K=48.69 | L=63 | M=83 | N=64170 | O=82060 | P=101270 | Q=131040 | R=172640
+r33: A=Oklahoma | B=11-9121 | C=Natural Sciences Managers | D=310 | E=8.5 | F=58.37 | G=121420 | H=3.7 | I=30 | J=38.31 | K=53.97 | L=69.84 | M=93.16 | N=62400 | O=79680 | P=112260 | Q=145270 | R=193770
+r34: A=Oklahoma | B=11-9131 | C=Postmasters and Mail Superintendents | D=240 | E=0 | F=47 | G=97760 | H=0 | I=42.43 | J=44.13 | K=46.19 | L=48.77 | M=53.06 | N=88250 | O=91790 | P=96080 | Q=101440 | R=110360
+r35: A=Oklahoma | B=11-9141 | C=Property, Real Estate, and Community Association Managers | D=2520 | E=7.8 | F=39.67 | G=82520 | H=4.5 | I=18.42 | J=22.5 | K=31.08 | L=52.19 | M=73.89 | N=38310 | O=46800 | P=64640 | Q=108550 | R=153700
+... sampled rows:
+r611: A=Oklahoma | B=49-9091 | C=Coin, Vending, and Amusement Machine Servicers and Repairers | D=920 | E=6.7 | F=22.32 | G=46430 | H=1.6 | I=13.75 | J=18.14 | K=23.16 | L=26.51 | M=29.85 | N=28600 | O=37740 | P=48160 | Q=55140 | R=62090
+r749: A=Enid, OK | B=11-9032 | C=Education Administrators, Kindergarten through Secondary | D=60 | E=2.7 | F=* | G=93660 | H=1.3 | I=* | J=* | K=* | L=* | M=* | N=69290 | O=83590 | P=94210 | Q=101250 | R=128840
+r773: A=Enid, OK | B=21-1021 | C=Child, Family, and School Social Workers | D=90 | E=8.6 | F=21.16 | G=44020 | H=2.7 | I=12.99 | J=19.26 | K=21.13 | L=25.1 | M=28.29 | N=27020 | O=40060 | P=43950 | Q=52210 | R=58840
+r972: A=Fort Smith, AR-OK | B=21-1021 | C=Child, Family, and School Social Workers | D=170 | E=2.6 | F=21.52 | G=44760 | H=0.9 | I=17.1 | J=19.34 | K=20.67 | L=23.94 | M=28.29 | N=35560 | O=40230 | P=42990 | Q=49800 | R=58840
+r1261: A=Lawton, OK | B=15-1244 | C=Network and Computer Systems Administrators | D=50 | E=11.1 | F=36.76 | G=76460 | H=3.1 | I=25.08 | J=29.81 | K=36.25 | L=41.68 | M=49.1 | N=52170 | O=62000 | P=75400 | Q=86690 | R=102120
+r1343: A=Lawton, OK | B=35-2014 | C=Cooks, Restaurant | D=410 | E=7.5 | F=14.9 | G=30990 | H=3.4 | I=10.61 | J=13.43 | K=13.85 | L=16.87 | M=18.18 | N=22060 | O=27940 | P=28800 | Q=35100 | R=37800
+r1376: A=Lawton, OK | B=41-2031 | C=Retail Salespersons | D=1370 | E=3.2 | F=14.77 | G=30720 | H=1.1 | I=10.49 | J=11.74 | K=13.53 | L=16.68 | M=18.95 | N=21820 | O=24420 | P=28150 | Q=34690 | R=39410
+r1379: A=Lawton, OK | B=41-4012 | C=Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Produc... | D=320 | E=26.4 | F=50.37 | G=104770 | H=22.8 | I=15 | J=25.24 | K=59.78 | L=74.73 | M=74.73 | N=31200 | O=52500 | P=124340 | Q=155430 | R=155430
+r1477: A=Oklahoma City, OK | B=11-3061 | C=Purchasing Managers | D=230 | E=7.5 | F=57.37 | G=119330 | H=1.8 | I=37.83 | J=44.31 | K=55.54 | L=67.34 | M=83.61 | N=78690 | O=92160 | P=115520 | Q=140070 | R=173920
+r1564: A=Oklahoma City, OK | B=17-2131 | C=Materials Engineers | D=100 | E=17 | F=45.21 | G=94030 | H=8.7 | I=26.44 | J=35.55 | K=46 | L=52.34 | M=63.55 | N=54990 | O=73940 | P=95680 | Q=108870 | R=132190
+r1684: A=Oklahoma City, OK | B=27-1025 | C=Interior Designers | D=250 | E=16.8 | F=33.49 | G=69650 | H=8.2 | I=18.49 | J=22.44 | K=32.94 | L=39.18 | M=49.97 | N=38460 | O=46670 | P=68520 | Q=81500 | R=103930
+r1870: A=Oklahoma City, OK | B=43-3051 | C=Payroll and Timekeeping Clerks | D=1170 | E=7.7 | F=24.79 | G=51550 | H=5.8 | I=15.58 | J=19.2 | K=23 | L=29.5 | M=35.15 | N=32410 | O=39940 | P=47830 | Q=61350 | R=73110
+r1966: A=Oklahoma City, OK | B=49-3052 | C=Motorcycle Mechanics | D=90 | E=12.6 | F=22 | G=45760 | H=2.4 | I=15.15 | J=18.54 | K=21.46 | L=22.76 | M=28.72 | N=31510 | O=38560 | P=44630 | Q=47330 | R=59740
+r2213: A=Tulsa, OK | B=21-1021 | C=Child, Family, and School Social Workers | D=1520 | E=4.2 | F=22.63 | G=47070 | H=1 | I=18.79 | J=19.35 | K=21.13 | L=25.1 | M=28.77 | N=39090 | O=40250 | P=43950 | Q=52210 | R=59840
+r2220: A=Tulsa, OK | B=21-1094 | C=Community Health Workers | D=100 | E=35.3 | F=25.88 | G=53830 | H=12 | I=19.71 | J=22.02 | K=25.77 | L=27.41 | M=34.1 | N=41000 | O=45800 | P=53600 | Q=57000 | R=70930
+r2269: A=Tulsa, OK | B=27-2022 | C=Coaches and Scouts | D=530 | E=10.1 | F=* | G=54840 | H=4.9 | I=* | J=* | K=* | L=* | M=* | N=19000 | O=26930 | P=39310 | Q=75510 | R=97380
+r2328: A=Tulsa, OK | B=31-1132 | C=Orderlies | D=190 | E=2.8 | F=17.16 | G=35700 | H=1 | I=15.23 | J=16.55 | K=16.55 | L=16.79 | M=18.73 | N=31670 | O=34430 | P=34430 | Q=34930 | R=38960
+r2355: A=Tulsa, OK | B=33-9092 | C=Lifeguards, Ski Patrol, and Other Recreational Protective Service Workers | D=100 | E=28.6 | F=11.7 | G=24340 | H=1.6 | I=10.11 | J=10.98 | K=11.16 | L=11.75 | M=12.47 | N=21040 | O=22830 | P=23210 | Q=24440 | R=25940
+r2466: A=Tulsa, OK | B=43-9061 | C=Office Clerks, General | D=8010 | E=5.2 | F=20.11 | G=41830 | H=1.1 | I=11.56 | J=15.45 | K=19.41 | L=23.34 | M=28.46 | N=24050 | O=32130 | P=40380 | Q=48550 | R=59190
+r2676: A=Northeast Oklahoma nonmetropolitan area | B=13-2020 | C=Property Appraisers and Assessors | D=80 | E=22.7 | F=21.96 | G=45670 | H=7.5 | I=12.6 | J=17.44 | K=19.14 | L=22.98 | M=29.63 | N=26210 | O=36280 | P=39820 | Q=47790 | R=61620
+r2744: A=Northeast Oklahoma nonmetropolitan area | B=25-3021 | C=Self-Enrichment Teachers | D=130 | E=8.7 | F=17.18 | G=35730 | H=2.6 | I=9.85 | J=12.4 | K=16.13 | L=21.76 | M=26.66 | N=20480 | O=25790 | P=33540 | Q=45250 | R=55460
+r2903: A=Northeast Oklahoma nonmetropolitan area | B=43-6012 | C=Legal Secretaries and Administrative Assistants | D=100 | E=21.2 | F=18.9 | G=39310 | H=4.5 | I=17.33 | J=17.39 | K=17.39 | L=22.66 | M=22.66 | N=36050 | O=36170 | P=36170 | Q=47130 | R=47130
+r2976: A=Northeast Oklahoma nonmetropolitan area | B=51-4121 | C=Welders, Cutters, Solderers, and Brazers | D=630 | E=7.4 | F=22.6 | G=47010 | H=1.9 | I=14.67 | J=18.29 | K=22.18 | L=26.7 | M=29.32 | N=30520 | O=38050 | P=46130 | Q=55540 | R=60980
+r3002: A=Northeast Oklahoma nonmetropolitan area | B=53-3033 | C=Light Truck Drivers | D=530 | E=18.6 | F=17.64 | G=36700 | H=7.6 | I=11.25 | J=12 | K=14.73 | L=20.38 | M=25 | N=23390 | O=24960 | P=30640 | Q=42380 | R=52010
+r3015: A=Northwest Oklahoma nonmetropolitan area | B=00-0000 | C=All Occupations | D=97670 | E=0 | F=25.01 | G=52030 | H=0.3 | I=11.23 | J=14.55 | K=21 | L=28.84 | M=42.7 | N=23360 | O=30270 | P=43680 | Q=59990 | R=88810
+r3336: A=Northwest Oklahoma nonmetropolitan area | B=49-9098 | C=Helpers--Installation, Maintenance, and Repair Workers | D=130 | E=18.9 | F=17.82 | G=37070 | H=5.3 | I=9.22 | J=14 | K=18 | L=21.67 | M=22.84 | N=19190 | O=29120 | P=37440 | Q=45070 | R=47510
+r3472: A=Southwest Oklahoma nonmetropolitan area | B=29-1122 | C=Occupational Therapists | D=30 | E=17.6 | F=49.85 | G=103690 | H=1.8 | I=37.31 | J=42.68 | K=47.28 | L=57.77 | M=61.18 | N=77610 | O=88770 | P=98330 | Q=120170 | R=127260
+r3914: A=Southeast Oklahoma nonmetropolitan area | B=41-1011 | C=First-Line Supervisors of Retail Sales Workers | D=1890 | E=5.2 | F=22.21 | G=46200 | H=2.4 | I=12.91 | J=14.69 | K=18.99 | L=27.7 | M=34.25 | N=26860 | O=30560 | P=39500 | Q=57610 | R=71230
+r3930: A=Southeast Oklahoma nonmetropolitan area | B=43-2011 | C=Switchboard Operators, Including Answering Service | D=80 | E=8.1 | F=16.26 | G=33830 | H=0.8 | I=13.6 | J=14.57 | K=17.33 | L=17.61 | M=17.62 | N=28300 | O=30300 | P=36040 | Q=36620 | R=36640
+r3999: A=Southeast Oklahoma nonmetropolitan area | B=47-5041 | C=Continuous Mining Machine Operators | D=90 | E=26.5 | F=23.31 | G=48480 | H=1.2 | I=18.9 | J=19.36 | K=22.5 | L=27.32 | M=27.63 | N=39310 | O=40270 | P=46800 | Q=56820 | R=57480
+... last rows:
+r4090: A=Southeast Oklahoma nonmetropolitan area | B=53-7051 | C=Industrial Truck and Tractor Operators | D=1290 | E=4 | F=22.28 | G=46340 | H=0.7 | I=17.04 | J=17.96 | K=22.01 | L=24.47 | M=30.29 | N=35440 | O=37360 | P=45780 | Q=50900 | R=63000
+r4091: A=Southeast Oklahoma nonmetropolitan area | B=53-7061 | C=Cleaners of Vehicles and Equipment | D=400 | E=7.7 | F=15.52 | G=32270 | H=2.3 | I=10.9 | J=13.36 | K=14.47 | L=17.43 | M=18.94 | N=22680 | O=27780 | P=30100 | Q=36260 | R=39400
+r4092: A=Southeast Oklahoma nonmetropolitan area | B=53-7062 | C=Laborers and Freight, Stock, and Material Movers, Hand | D=3290 | E=3.6 | F=17.93 | G=37290 | H=1.5 | I=13.18 | J=14.85 | K=17.86 | L=20.95 | M=22.79 | N=27420 | O=30880 | P=37140 | Q=43580 | R=47400
+r4093: A=Southeast Oklahoma nonmetropolitan area | B=53-7063 | C=Machine Feeders and Offbearers | D=90 | E=15 | F=19.54 | G=40650 | H=1.4 | I=15.91 | J=16.88 | K=16.88 | L=25.15 | M=25.15 | N=33090 | O=35100 | P=35100 | Q=52300 | R=52300
+r4094: A=Southeast Oklahoma nonmetropolitan area | B=53-7064 | C=Packers and Packagers, Hand | D=610 | E=10.1 | F=16.79 | G=34920 | H=3.6 | I=10.52 | J=13.52 | K=17.4 | L=21 | M=21.6 | N=21870 | O=28120 | P=36190 | Q=43680 | R=44930
+r4095: A=Southeast Oklahoma nonmetropolitan area | B=53-7065 | C=Stockers and Order Fillers | D=3980 | E=2.2 | F=17.44 | G=36270 | H=0.5 | I=13.13 | J=14.37 | K=16.6 | L=18.79 | M=24.1 | N=27310 | O=29890 | P=34520 | Q=39090 | R=50140
+r4096: A=Southeast Oklahoma nonmetropolitan area | B=53-7073 | C=Wellhead Pumpers | D=150 | E=20.4 | F=26.69 | G=55520 | H=6.5 | I=22.23 | J=22.23 | K=26.15 | L=30.42 | M=34.08 | N=46230 | O=46230 | P=54380 | Q=63270 | R=70890
+r4097: A=Southeast Oklahoma nonmetropolitan area | B=53-7081 | C=Refuse and Recyclable Material Collectors | D=370 | E=18.7 | F=18.56 | G=38600 | H=2.1 | I=14.25 | J=17.02 | K=17.77 | L=21.01 | M=21.83 | N=29640 | O=35400 | P=36960 | Q=43710 | R=45400
+... column profiles (data rows below Excel row 1):
+  A [Area Name]: {"non_empty": 4096, "distinct": 10, "value_counts": {"Oklahoma": 742, "Oklahoma City, OK": 617, "Tulsa, OK": 553, "Southeast Oklahoma nonmetropolitan area": 437, "Northeast Oklahoma nonmetropolitan area": 382, "Northwest Oklahoma nonmetropolitan area": 366, "Fort Smith, AR-OK": 326, "Southwest Oklahoma nonmetropolitan area": 280, "Lawton, OK": 236, "Enid, OK": 157}}
+  B [SOC Code]: {"non_empty": 4096, "distinct": 748, "top_values": {"00-0000": 10, "11-0000": 10, "11-1021": 10, "11-3031": 10, "11-3051": 10, "11-9032": 10}}
+  C [SOC Title]: {"non_empty": 4096, "distinct": 748, "top_values": {"Accountants and Auditors": 10, "All Occupations": 10, "Amusement and Recreation Attendants": 10, "Animal Caretakers": 10, "Architecture and Engineering Occupations": 10, "Arts, Design, Entertainment, Sports, and Media Occupations": 10}}
+  D [Estimated Employment]: {"non_empty": 4096, "numeric": 4023, "min": "30", "max": "1707680", "sum": "10333520", "distinct": 582, "top_values": {"40": 232, "50": 202, "60": 175, "70": 162, "30": 138, "80": 129}}
+  E [Employment Relative Standard Error (%)]: {"non_empty": 4096, "numeric": 4023, "min": "0", "max": "49.7", "sum": "49200.5", "distinct": 429, "top_values": {"**": 73, "0": 43, "4.2": 36, "7.3": 33, "2.6": 31, "3.1": 31}}
+  F [Mean Hourly Wage]: {"non_empty": 4096, "numeric": 3818, "min": "9.04", "max": "215.25", "sum": "112760.54", "distinct": 2420, "top_values": {"*": 276, "20.87": 8, "17.01": 7, "16.35": 6, "16.86": 6, "17.53": 6}}
+  G [Mean Annual Wage]: {"non_empty": 4096, "numeric": 4044, "min": "18800", "max": "447720", "sum": "249538150", "distinct": 3130, "top_values": {"*": 50, "34000": 5, "43380": 5, "47510": 5, "49820": 5, "35090": 4}}
+  H [Mean Wage Relative Standard Error(%)]: {"non_empty": 4096, "numeric": 4047, "min": "0", "max": "29.3", "sum": "15044.2", "distinct": 211, "top_values": {"1.2": 108, "1.5": 104, "1.1": 102, "1.4": 102, "1.6": 96, "2.2": 93}}
+  I [10th Percentile Hourly Wage]: {"non_empty": 4096, "numeric": 3818, "min": "7.25", "max": "103.73", "sum": "71437.16", "distinct": 1753, "top_values": {"*": 276, "15": 15, "11": 14, "20.48": 13, "12": 11, "18": 11}}
+  J [25th Percentile Hourly Wage]: {"non_empty": 4096, "numeric": 3818, "min": "7.49", "max": "223.93", "sum": "85692.14", "distinct": 1980, "top_values": {"*": 276, "22.35": 11, "17.4": 10, "15": 9, "13.56": 8, "14.1": 8}}
+  K [Median Hourly Wage]: {"non_empty": 4096, "numeric": 3818, "min": "8.01", "max": "266.25", "sum": "106378.42", "distinct": 2198, "top_values": {"*": 276, "21.13": 10, "17.23": 8, "17.44": 8, "22.34": 8, "24.01": 8}}
+  L [75th Percentile Hourly Wage]: {"non_empty": 4096, "numeric": 3818, "min": "8.34", "max": "282.95", "sum": "132184.81", "distinct": 2425, "top_values": {"*": 276, "26.92": 9, "46.2": 9, "46.86": 9, "19": 8, "22.56": 8}}
+  M [90th Percentile Hourly Wage]: {"non_empty": 4096, "numeric": 3818, "min": "10.88", "max": "322.37", "sum": "161922.29", "distinct": 2578, "top_values": {"*": 276, "31.22": 11, "38.96": 11, "36.07": 10, "23": 9, "25": 9}}
+  N [10th Percentile Annual Wage]: {"non_empty": 4096, "numeric": 4044, "min": "15080", "max": "215760", "sum": "158044960", "distinct": 2467, "top_values": {"*": 50, "31200": 15, "22880": 13, "42600": 12, "24960": 10, "37440": 10}}
+  O [25th Percentile Annual Wage]: {"non_empty": 4096, "numeric": 4044, "min": "15590", "max": "465760", "sum": "189804600", "distinct": 2682, "top_values": {"*": 50, "31200": 9, "46490": 9, "36190": 8, "30040": 7, "33280": 7}}
+  P [Median Annual Wage]: {"non_empty": 4096, "numeric": 4044, "min": "16650", "max": "553790", "sum": "235387140", "distinct": 2884, "top_values": {"*": 50, "43950": 10, "46460": 7, "49940": 7, "36680": 6, "37320": 6}}
+  Q [75th Percentile Annual Wage]: {"non_empty": 4096, "numeric": 4044, "min": "17340", "max": "588540", "sum": "292441490", "distinct": 3021, "top_values": {"*": 50, "97470": 9, "55990": 8, "96100": 7, "41600": 6, "52210": 6}}
+  R [90th Percentile Annual Wage]: {"non_empty": 4096, "numeric": 4044, "min": "22630", "max": "670540", "sum": "357994580", "distinct": 3135, "top_values": {"*": 50, "64940": 11, "75030": 10, "81040": 10, "52000": 8, "106330": 7}}

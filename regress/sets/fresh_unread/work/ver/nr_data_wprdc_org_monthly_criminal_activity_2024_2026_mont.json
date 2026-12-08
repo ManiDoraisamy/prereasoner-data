@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont",
+ "answers": [
+  {
+   "id": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#1",
+   "answer": "38750",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = int((df['ReportedYear'] == 2024).sum())"
+  },
+  {
+   "id": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#2",
+   "answer": "13.18",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = round(float(df['Hour'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#3",
+   "answer": "34207",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = int(df['ReportedMonth'].isin(['Jun', 'Jul', 'Aug']).sum())"
+  },
+  {
+   "id": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#4",
+   "answer": "65770",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = int(df['NIBRS_Crime_Against'].isin(['Property', 'Person']).sum())"
+  },
+  {
+   "id": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#5",
+   "answer": "[\"Central Business District\", \"South Side Flats\", \"Carrick\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = df['Neighborhood'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont#6",
+   "answer": "Zone 2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_wprdc_org_monthly_criminal_activity_2024_2026_mont.xlsx', sheet_name='AllMergedTables')\nresult = str(df['Zone'].value_counts().idxmax())"
+  }
+ ]
+}

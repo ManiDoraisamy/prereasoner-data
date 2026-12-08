@@ -1,0 +1,344 @@
+FILE nr_data_virginia_gov_virginia_overnight_travel_profile_2022_o.xlsx (Excel workbook) with 1 sheet(s): ["Virginia-Overnight-Travel-Profi"]
+
+### Sheet "Virginia-Overnight-Travel-Profi": 340 rows x 3 columns (Excel rows 1..340, columns A..C)
+(whole sheet shown; Excel row numbers)
+r1: A=Overnight Visitors to Virginia
+r2: A=Source: Longwoods International, CY 2022
+r3: A=Overnight trips of 50+ miles, one-way, with one or more nights away from home to Virginia ...
+r4: (blank)
+r5: C=Overnight Virginia Travelers
+r6: A=Sample Size | C=3777
+r7: A=All the numbers indicate percentage except for mean values | C=%
+r8: A=Main Purpose of Trip | B=Visiting friends/ relatives | C=47
+r9: B=Touring | C=10
+r10: B=City trip | C=4
+r11: B=Special event | C=7
+r12: B=Outdoors | C=8
+r13: B=Cruise | C=1
+r14: B=Resort | C=5
+r15: B=Casino | C=1
+r16: B=Theme park | C=3
+r17: B=Ski/Snowboarding | C=1
+r18: B=Golf Trip | C=1
+r19: B=Shopping | C=0
+r20: B=Conference/ Convention | C=2
+r21: B=Other business trip | C=6
+r22: B=Business-Leisure | C=4
+r23: A=Trip Segment | B=Leisure | C=87
+r24: B=Visiting friends/relatives | C=47
+r25: B=Marketable | C=40
+r26: B=Business | C=8
+r27: B=Business-leisure | C=4
+r28: A=Total Nights Away | B=1 | C=17
+r29: B=2 | C=23
+r30: B=2024-03-04 | C=28
+r31: B=2024-05-06 | C=13
+r32: B=2024-07-13 | C=14
+r33: B=14-20 | C=3
+r34: B=21+ | C=3
+r35: B=14+ | C=5
+r36: B=Mean | C=4.5
+r37: A=Number of Nights in State | B=1 night | C=25
+r38: B=2 nights | C=25
+r39: B=3-4 nights | C=28
+r40: B=5-6 nights | C=11
+r41: B=7+ nights | C=11
+r42: B=Mean | C=3.4
+r43: A=Average Per Party Expenditures  in Virginia | B=Lodging | C=42
+r44: B=Transportation within state | C=11
+r45: B=Food & Beverage | C=25
+r46: B=Retail Purchase | C=13
+r47: B=Recreation/sightseeing/entertainment | C=10
+r48: B=Mean | C=550
+r49: A=Month of Trip | B=Jan | C=8
+r50: B=Feb | C=6
+r51: B=Mar | C=7
+r52: B=Apr | C=9
+r53: B=May | C=8
+r54: B=Jun | C=8
+r55: B=Jul | C=12
+r56: B=Aug | C=8
+r57: B=Sep | C=7
+r58: B=Oct | C=11
+r59: B=Nov | C=9
+r60: B=Dec | C=7
+r61: A=Travel Party Size | B=Mean | C=3
+r62: B=Adults Mean | C=2.3
+r63: B=Children Mean | C=0.7
+r64: A=Traveled Alone | B=Just myself / traveled alone | C=23
+r65: A=Travel Party Composition | B=Spouse/partner | C=63
+r66: B=Child(ren) | C=37
+r67: B=Friend(s) | C=16
+r68: B=Other relative(s) | C=15
+r69: B=Parent(s) | C=11
+r70: B=Business associate(s) | C=4
+r71: B=Grandparent(s) | C=0
+r72: A=Travel-limiting disabilities in travel party | B=Yes | C=19
+r73: B=No | C=81
+r74: A=Transportation Used to Get to Destination | B=Own car / truck | C=76
+r75: B=Plane | C=19
+r76: B=Rental car | C=13
+r77: B=Online taxi service | C=10
+r78: B=Taxi cab | C=7
+r79: B=Bus | C=7
+r80: B=Train | C=7
+r81: B=Ship / boat | C=4
+r82: B=Camper / RV | C=7
+r83: B=Bicycle | C=4
+r84: B=Motorcycle | C=5
+r85: A=Transportation within Destination | B=Own car/truck | C=69
+r86: B=Plane | C=9
+r87: B=Rental car | C=20
+r88: B=Online Taxi Service | C=15
+r89: B=Taxi Cab | C=10
+r90: B=Bus | C=9
+r91: B=Train | C=9
+r92: B=Ship/Boat | C=7
+r93: B=Camper, RV | C=8
+r94: B=Bicycle | C=8
+r95: B=Motorcycle | C=7
+r96: A=State of Origin | B=Virginia | C=29
+r97: B=North Carolina | C=9
+r98: B=Pennsylvania | C=7
+r99: B=New York | C=6
+r100: B=Florida | C=6
+r101: B=Maryland | C=5
+r102: B=Texas | C=4
+r103: B=New Jersey | C=3
+r104: B=California | C=3
+r105: B=Ohio | C=3
+r106: B=West Virginia | C=2
+r107: B=South Carolina | C=2
+r108: B=Georgia | C=2
+r109: B=Tennessee | C=2
+r110: B=Illinois | C=2
+r111: A=DMA of Origin | B=Washington, DC | C=11
+r112: B=Norfolk-Portsmth-Newpt News, VA/NC | C=7
+r113: B=New York, NY | C=6
+r114: B=Richmond-Petersburg-Charlottesville,VA | C=6
+r115: B=Roanoke-Lynchburg, VA | C=5
+r116: B=Philadelphia, PA | C=4
+r117: B=Raleigh-Durham, NC | C=3
+r118: B=Baltimore, MD | C=3
+r119: B=Greensboro-H. Point-W. Salem, NC | C=2
+r120: B=Charlotte, NC | C=2
+r121: B=Atlanta, GA | C=2
+r122: B=Tri-Cities, TN/VA | C=2
+r123: B=Los Angeles, CA | C=2
+r124: B=Pittsburgh, PA | C=2
+r125: B=Tampa-St. Petersburg-Sarasota, FL | C=2
+r126: A=Information Sources | B=A hotel or resort | C=20
+r127: B=Online travel agencies | C=14
+r128: B=Advice from relatives or friends | C=16
+r129: B=An airline/commercial carrier | C=9
+r130: B=Social Media | C=11
+r131: B=Travel Company Websites | C=9
+r132: B=Destination Websites | C=10
+r133: B=A travel agent/company | C=6
+r134: B=Auto club/AAA | C=6
+r135: B=Travel guide/other books | C=7
+r136: B=A visitors` bureau/government tourism office | C=5
+r137: B=A 1-800/1-888 number | C=0
+r138: B=Television program/advertising on TV | C=4
+r139: B=Radio show/advertising on radio | C=2
+r140: B=Magazine articles/advertising in magazines | C=4
+r141: B=Newspaper articles/advertising in newspapers | C=3
+r142: B=Travel/ski show or exhibition | C=2
+r143: B=Short term rental websites | C=6
+r144: B=None of these | C=33
+r145: B=Official travel guide of a state/city/region | C=5
+r146: B=Voice activated search (e.g. Siri, Alexa) | C=3
+r147: A=Length of Trip Planning | B=Did not plan anything in advance | C=16
+r148: B=More than 1 year in advance | C=4
+r149: B=6-12 months | C=12
+r150: B=3-5 months | C=18
+r151: B=2 months | C=18
+r152: B=1 month or less | C=32
+r153: B=2 months or less in advance | C=50
+r154: A=Booking Sources | B=Hotel or resort | C=34
+r155: B=Online travel agencies | C=20
+r156: B=Airline/commercial carrier | C=14
+r157: B=Travel company websites | C=12
+r158: B=Travel agent/company | C=10
+r159: B=Destination websites | C=8
+r160: B=Auto club/AAA | C=7
+r161: B=Short term rental websites | C=10
+r162: B=1-800/1-888 number | C=0
+r163: B=Visitors' bureau/government tourism office | C=5
+r164: B=Travel/ski show or exhibition | C=4
+r165: B=Travel guide books/other books | C=0
+r166: B=Advice from relatives or friends | C=0
+r167: B=Social Media | C=0
+r168: B=None of these | C=19
+r169: B=Television program/advertising | C=0
+r170: B=Radio show/advertising | C=0
+r171: B=Magazine articles/advertising | C=0
+r172: B=Newspaper articles/advertising | C=0
+r173: B=Voice activated search (e.g. Siri, Alexa) | C=3
+r174: A=Accommodation | B=Home of friends / relatives | C=24
+r175: B=Resort hotel | C=9
+r176: B=Rented home / condo / apartment | C=8
+r177: B=Bed & breakfast | C=6
+r178: B=Time share | C=5
+r179: B=Country inn / lodge | C=4
+r180: B=Other | C=6
+r181: B=Hotel | C=45
+r182: B=Motel | C=12
+r183: B=Campground / RV park | C=7
+r184: B=Rented cottage / cabin | C=4
+r185: B=Own condo / apartment / cabin / second home | C=4
+r186: B=Boat / cruise ship | C=2
+r187: A=Activities Participated | B=Bar/nightclub | C=14
+r188: B=Shopping | C=28
+r189: B=Swimming | C=14
+r190: B=Museum | C=17
+r191: B=Art gallery | C=7
+r192: B=Beach/waterfront | C=13
+r193: B=Biking | C=5
+r194: B=Boating/sailing | C=4
+r195: B=Business meeting | C=10
+r196: B=Business convention/conference | C=7
+r197: B=Camping | C=8
+r198: B=Casino | C=6
+r199: B=Fair/exhibition/festival | C=6
+r200: B=Fishing | C=8
+r201: B=Golf | C=6
+r202: B=Hiking/backpacking | C=11
+r203: B=Hunting | C=3
+r204: B=Landmark/historic site | C=20
+r205: B=Motorcycle touring | C=2
+r206: B=Mountain climbing | C=3
+r207: B=National/state park | C=13
+r208: B=Attended pro/college sports event | C=6
+r209: B=Rafting | C=2
+r210: B=Rodeo | C=2
+r211: B=Skiing/snowboarding | C=3
+r212: B=Spa | C=6
+r213: B=Tennis | C=4
+r214: B=Theme park | C=10
+r215: B=Trade show | C=4
+r216: B=Zoo | C=8
+r217: B=None of these activities | C=17
+r218: B=Attended/participated in a sports event for kids | C=6
+r219: B=Glamping | C=2
+r220: B=Educational Seminar | C=4
+r221: B=Attended/participated in an amateur sports event | C=6
+r222: B=Attended/participated in a sports event for teenagers | C=5
+r223: B=Visited American Indian Community | C=4
+r224: B=Waterpark | C=7
+r225: B=Off-Roading (ATV/OHV) | C=2
+r226: B=Civil Rights/African-American heritage sights/experiences | C=8
+r227: B=Live performances | C=8
+r228: B=Aquarium | C=6
+r229: B=Sightseeing | C=25
+r230: B=Winery/brewery/distillery tour | C=11
+r231: B=Horseback riding | C=3
+r232: B=Snowmobiling | C=2
+r233: B=Nature tours/wildlife viewing/birding | C=10
+r234: B=Professional medical services | C=5
+r235: B=Convention for personal interest | C=5
+r236: B=Visiting colleges/universities | C=6
+r237: B=Service/charity/volunteering | C=4
+r238: B=Attending celebration | C=18
+r239: B=Organized group tour | C=5
+r240: B=Kayaking/paddleboarding | C=4
+r241: B=Local parks/playgrounds | C=13
+r242: B=Extreme/adventure sports | C=4
+r243: B=Cultural Activities | C=36
+r244: B=Business Activities | C=17
+r245: B=Entertainment Activities | C=53
+r246: B=Outdoor Activities | C=51
+r247: B=Sporting Activities | C=21
+r248: B=Other Activities | C=48
+r249: A=Special Interest Activities | B=Historic places | C=29
+r250: B=Cultural activities/Attractions | C=18
+r251: B=Exceptional Culinary Experiences | C=10
+r252: B=Brewery Tours/Beer Tasting | C=10
+r253: B=Winery Tours/Tasting | C=11
+r254: B=Eco-tourism | C=6
+r255: B=Medical Tourism | C=4
+r256: B=Religious Travel | C=5
+r257: B=Wedding | C=7
+r258: B=Agritourism | C=7
+r259: B=Marijuana Tourism | C=6
+r260: B=Film Tourism | C=6
+r261: A=Live performance activities | B=Rock/pop concert | C=51
+r262: B=Opera | C=13
+r263: B=Symphony | C=12
+r264: B=Theater | C=32
+r265: B=Dance | C=30
+r266: B=Other | C=15
+r267: A=Shopping Activities | B=Outlet/mall shopping | C=50
+r268: B=Convenience/grocery shopping | C=52
+r269: B=Souvenir shopping | C=41
+r270: B=Big box stores (Walmart, Costco) | C=39
+r271: B=Boutique shopping | C=26
+r272: B=Antiquing | C=18
+r273: B=Other | C=3
+r274: A=Dining Activities | B=Unique/local food | C=51
+r275: B=Street food/food trucks | C=21
+r276: B=Gastropubs | C=10
+r277: B=Food delivery service (UberEATS, DoorDash, etc.) | C=22
+r278: B=Fine/upscale dining | C=24
+r279: B=Picnicking | C=14
+r280: B=Other | C=10
+r281: A=Visited Virginia is the past 12 months | B=Yes | C=59
+r282: B=No | C=41
+r283: A=Overall trip experience | B=Very Dissatisfied | C=1
+r284: B=Somewhat Dissatisfied | C=1
+r285: B=Neither Satisfied/Nor Dissatisfied | C=8
+r286: B=Somewhat Satisfied | C=19
+r287: B=Very Satisfied | C=71
+r288: B=N/A | C=0
+r289: A=Gender | B=Male | C=48
+r290: B=Female | C=52
+r291: A=Age | B=18-24 | C=12
+r292: B=25-34 | C=18
+r293: B=35-44 | C=17
+r294: B=45-54 | C=19
+r295: B=55-64 | C=16
+r296: B=65+ | C=18
+r297: B=Mean | C=46
+r298: A=Marital Status | B=Married / with partner | C=56
+r299: B=Single / never married | C=26
+r300: B=Divorced / widowed / separated | C=18
+r301: A=Education | B=Post-Graduate | C=20
+r302: B=College Graduate | C=37
+r303: B=Some college | C=21
+r304: B=High school or less/ Other | C=21
+r305: A=Employment | B=Employed full-time | C=43
+r306: B=Employed part-time | C=10
+r307: B=Self-employed | C=8
+r308: B=Not employed but looking for work | C=5
+r309: B=Not employed and not looking for work | C=2
+r310: B=Retired | C=21
+r311: B=Student | C=4
+r312: B=Homemaker | C=4
+r313: B=Prefer not to answer | C=3
+r314: A=Household Income | B=$250,000 and over | C=2
+r315: B=$150,000-$249,999 | C=5
+r316: B=$100,000-$149,999 | C=15
+r317: B=$75,000-$99,999 | C=15
+r318: B=$50,000-$74,999 | C=22
+r319: B=$40,000-$49,999 | C=8
+r320: B=$30,000-$39,999 | C=10
+r321: B=$20,000-$29,999 | C=10
+r322: B=Under $20,000 | C=12
+r323: A=Ethnicity | B=White | C=74
+r324: B=Black or African-American | C=15
+r325: B=Asian | C=4
+r326: B=Native Hawaiian or Other Pacific Islander | C=1
+r327: B=American Indian or Alaska Native | C=2
+r328: B=Other | C=3
+r329: B=Prefer not to answer | C=5
+r330: A=Hispanic Background | B=Yes | C=9
+r331: B=No | C=91
+r332: A=Household Size | B=1 member | C=24
+r333: B=2 members | C=34
+r334: B=3 members | C=17
+r335: B=4 members | C=13
+r336: B=5+ members | C=12
+r337: A=Children in Household | B=No children under 18 | C=58
+r338: B=Any 13-17 | C=20
+r339: B=Any 6-12 | C=23
+r340: B=Any child under 6 | C=16

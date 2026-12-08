@@ -1,0 +1,66 @@
+{
+ "id": "nr_tea_texas_gov_2026_statewide_multi_year_accountability",
+ "file": "nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx",
+ "questions": [
+  {
+   "question": "What is the total number of students enrolled across all campuses in Cayuga ISD in the 2026 summary?",
+   "sheet": "2026 State Summary",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "574",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx', sheet_name='2026 State Summary')\n# Filter for Cayuga ISD campuses (exclude district row where Campus Number is missing or School Type is District)\ncampuses = df[(df['District'] == 'CAYUGA ISD') & (df['School\\nType'] != 'District')]\nresult = int(campuses['Number of\\nStudents'].sum())",
+   "qid": "nr_tea_texas_gov_2026_statewide_multi_year_accountability#1"
+  },
+  {
+   "question": "average overall 2026 rating score for palestine isd campuses",
+   "sheet": "2026 State Summary",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "67.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx', sheet_name='2026 State Summary')\npalestine_campuses = df[(df['District'] == 'PALESTINE ISD') & (df['School\\nType'] != 'District')]\nscores = pd.to_numeric(palestine_campuses['Overall\\nScore'], errors='coerce')\nresult = float(scores.mean())",
+   "qid": "nr_tea_texas_gov_2026_statewide_multi_year_accountability#2"
+  },
+  {
+   "question": "how many campuses in frankston isd earned a 2026 distinction in mathematics?",
+   "sheet": "2026 State Summary",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx', sheet_name='2026 State Summary')\nfrankston_campuses = df[(df['District'] == 'FRANKSTON ISD') & (df['School\\nType'] != 'District')]\nresult = int((frankston_campuses['Distinction\\nMathematics'] == 'Earned').sum())",
+   "qid": "nr_tea_texas_gov_2026_statewide_multi_year_accountability#3"
+  },
+  {
+   "question": "Across all listed entities in Region 07 Kilgore, what is the combined student count in the 2024 state summary for high schools?",
+   "sheet": "2024 State Summary",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "43926",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx', sheet_name='2024 State Summary')\nhs_r7 = df[(df['Region'] == 'REGION 07: KILGORE') & (df['School\\nType'] == 'High School')]\nresult = int(pd.to_numeric(hs_r7['Number of\\nStudents'], errors='coerce').sum())",
+   "qid": "nr_tea_texas_gov_2026_statewide_multi_year_accountability#4"
+  },
+  {
+   "question": "Did Neches Elementary School earn the distinction for postsecondary readiness in 2026?",
+   "sheet": "2026 State Summary",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx', sheet_name='2026 State Summary')\nrow = df[(df['District'] == 'NECHES ISD') & (df['Campus'] == 'NECHES EL')]\nval = row['Distinction\\nPostsecondary\\nReadiness'].iloc[0]\nresult = 'yes' if val == 'Earned' else 'no'",
+   "qid": "nr_tea_texas_gov_2026_statewide_multi_year_accountability#5"
+  },
+  {
+   "question": "westwood isd campus with highest 2026 overall score",
+   "sheet": "2026 State Summary",
+   "kind": "lookup",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "WESTWOOD H S",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx', sheet_name='2026 State Summary')\nww = df[(df['District'] == 'WESTWOOD ISD') & (df['School\\nType'] != 'District')].copy()\nww['Score_num'] = pd.to_numeric(ww['Overall\\nScore'], errors='coerce')\ntop = ww.sort_values(by='Score_num', ascending=False).iloc[0]\nresult = str(top['Campus'])",
+   "qid": "nr_tea_texas_gov_2026_statewide_multi_year_accountability#6"
+  }
+ ]
+}

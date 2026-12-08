@@ -1,0 +1,48 @@
+{
+ "file": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx",
+ "sheets": [
+  {
+   "name": "Front Matter",
+   "rows": 26,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "T1",
+   "rows": 20,
+   "cols": 6,
+   "shown_whole": true
+  },
+  {
+   "name": "T2",
+   "rows": 10,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T3",
+   "rows": 10,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T4",
+   "rows": 13,
+   "cols": 10,
+   "shown_whole": true
+  },
+  {
+   "name": "T5",
+   "rows": 23,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "T6",
+   "rows": 24,
+   "cols": 4,
+   "shown_whole": true
+  }
+ ],
+ "chars": 9100
+}

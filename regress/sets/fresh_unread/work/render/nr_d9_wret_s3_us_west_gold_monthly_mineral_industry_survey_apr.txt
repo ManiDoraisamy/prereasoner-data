@@ -1,0 +1,162 @@
+FILE nr_d9_wret_s3_us_west_gold_monthly_mineral_industry_survey_apr.xlsx (Excel workbook) with 5 sheet(s): ["Front matter", "T1", "T2", "T3", "T4"]
+
+### Sheet "Front matter": 23 rows x 1 columns (Excel rows 1..23, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: A=Gold in April 2026
+r5: A=This workbook includes 4 tables.
+r6: A=GENERAL INFORMATION
+r7: A=This publication is provided by the National Minerals Information Center (NMIC), U.S. Geol...
+r8: A=Includes data available through August 19, 2026, unless otherwise noted.
+r9: A=NMIC data included in Excel tables of the Minerals Yearbook Chapters and Minerals Industry...
+r10: A=Comprehensive data releases and list services for NMIC publications are available at https...
+r11: A=Unless otherwise noted, totals, United States (U.S.) data, and estimated data are rounded ...
+r12: A=FOOTNOTES AND TERMINOLOGY
+r13: A=Year-to-date indicates the sum of all months or quarters for the given year to the given p...
+r14: A=Estimated data contained in a row or column are marked with a superscript “e.” Preliminary...
+r15: A=Do, ditto. NA, not available. No., number. W, withheld to avoid disclosing company proprie...
+r16: A=Au - Chemical symbol and abbreviation for gold.
+r17: A=TRADE DATA
+r18: A=Trade data are sourced from the U.S. Census Bureau (https://usatrade.census.gov/). "HTS" r...
+r19: A="Imports" refers to "imports for consumption." The import valuation is the U.S. customs va...
+r20: A="Exports" refers to "domestic exports." Export valuation is on a free-alongside-ship basis...
+r21: A=CONTACT
+r22: A=For questions on this report, please contact Kristine Sheaffer, ksheaffer@usgs.gov.
+r23: A=If you are an industry producer or consumer and would like to contribute to NMIC industry ...
+
+### Sheet "T1": 24 rows x 5 columns (Excel rows 1..24, columns A..E)
+merged cells: A4:E4, A24:E24, A2:E2, A1:E1, A18:E18
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1. Mine production of gold in the United States, by states.
+r2: A=[Data are in kilograms.]
+r3: A=Period | B=Alaska | C=Nevada | D=Other States1 | E=Total
+r4: A=2025
+r5: A=January | B=2350 | C=8940 | D=1490 | E=12800
+r6: A=February | B=2120 | C=8080 | D=1370 | E=11600
+r7: A=March | B=2350 | C=8940 | D=1500 | E=12800
+r8: A=April | B=3070 | C=8710 | D=2180 | E=14000
+r9: A=May | B=3100 | C=9000 | D=2220 | E=14300
+r10: A=June | B=3070 | C=8690 | D=2220 | E=14000
+r11: A=July | B=2850 | C=8780 | D=1740 | E=13400
+r12: A=August | B=2870 | C=8800 | D=1700 | E=13400
+r13: A=September | B=2780 | C=8510 | D=1640 | E=12900
+r14: A=October | B=1770 | C=8700 | D=2050 | E=12500
+r15: A=November | B=1720 | C=8410 | D=2030 | E=12200
+r16: A=December | B=1770 | C=8720 | D=2050 | E=12500
+r17: A=January–December | B=29800 | C=104000 | D=22200 | E=156000
+r18: A=2026
+r19: A=January | B=2190 | C=6920 | D=1650 | E=10800
+r20: A=February | B=1980 | C=7230 | D=1490 | E=10700
+r21: A=March | B=2190 | C=9710 | D=1650 | E=13600
+r22: A=April | B=2840 | C=6400 | D=1900 | E=11100
+r23: A=Year-to-date | B=9210 | C=30300 | D=6700 | E=46200
+r24: A=1Includes Arizona, California, Colorado, Idaho, Michigan, Montana, New Mexico, South Carol...
+
+### Sheet "T2": 23 rows x 6 columns (Excel rows 1..23, columns A..F)
+merged cells: A2:F2, A1:F1, A18:F18, A4:F4
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2. Gold prices.
+r2: A=[Quotes from Engelhard. Dollars per troy ounce, Source: S&P Global Platts Metals Week.]
+r3: A=Period | B=Low | C=Date | D=High | E=Date | F=Average
+r4: A=2025
+r5: A=January | B=2628 | C=Jan. 6 | D=2809 | E=Jan. 31 | F=2708.95
+r6: A=February | B=2812 | C=Feb. 3 | D=2939 | E=Feb. 19, 25 | F=2894.37
+r7: A=March | B=2875 | C=Mar. 3 | D=3114 | E=Mar. 31 | F=2983.62
+r8: A=April | B=3021 | C=Apr. 8 | D=3434 | E=Apr. 22 | F=3221.81
+r9: A=May | B=3181 | C=May 16 | D=3395 | E=May 6 | F=3285.67
+r10: A=June | B=3281 | C=June 30 | D=3439 | E=June 13 | F=3359.7
+r11: A=July | B=3300 | C=July 9 | D=3413 | E=July 23 | F=3342.41
+r12: A=August | B=3333 | C=Aug. 19 | D=3428 | E=Aug. 29 | F=3367.05
+r13: A=September | B=3486 | C=Sep. 2 | D=3820 | E=Sep. 30 | F=3674.52
+r14: A=October | B=3872 | C=Oct. 1 | D=4316 | E=Oct. 20 | F=4059.87
+r15: A=November | B=3972 | C=Nov. 4 | D=4222 | E=Nov. 13 | F=4077.44
+r16: A=December | B=4200 | C=Dec. 10 | D=4490 | E=Dec.24 | F=4307.14
+r17: A=January–December | B=2628 | C=Jan. 6 | D=4490 | E=Dec.24 | F=3441.83
+r18: A=2026
+r19: A=January | B=4359 | C=Jan. 2 | D=5535 | E=Jan. 29 | F=4751.75
+r20: A=February | B=4728 | C=Feb. 2 | D=5232 | E=Feb. 27 | F=5019.47
+r21: A=March | B=4388 | C=Mar. 24 | D=5379 | E=Mar. 2 | F=4878.23
+r22: A=April | B=4540 | C=Apr. 29 | D=4823 | E=Apr. 16 | F=4725.86
+r23: A=Year-to-date | B=4359 | C=Jan. 2 | D=5535 | E=Jan. 29 | F=4841.09
+
+### Sheet "T3": 36 rows x 11 columns (Excel rows 1..36, columns A..K)
+merged cells: F3:G3, J3:K3, A34:K34, A35:K35, B3:C3, A3:A4, A7:K7, A2:K2, A33:K33, A1:K1, A36:K36, D3:E3, A5:K5, A9:K9, H3:I3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 3. U.S. imports of gold.
+r2: A=[Data are in kilograms, gold content, and thousand dollars, unless otherwise specified.]
+r3: A=Period and country or locality | B=Ores and concentrates1 | D=Doré and precipitates | F=Refined bullion2 | H=Total3 | J=Waste and scrap4
+r4: B=Quantity | C=Value | D=Quantity | E=Value | F=Quantity | G=Value | H=Quantity | I=Value | J=Quantity | K=Value
+r5: A=2025
+r6: A=Total | B=674 | C=17100 | D=57100 | E=5970000 | F=191000 | G=19700000 | H=249000 | I=25700000 | J=12000 | K=495000
+r7: A=2026
+r8: A=March | B=153 | C=5370 | D=5480 | E=829000 | F=3290 | G=485000 | H=8930 | I=1320000 | J=1840 | K=65900
+r9: A=April
+r10: A=Argentina | B=0 | C=0 | D=528 | E=80900 | F=0 | G=0 | H=528 | I=80900 | J=0 | K=0
+r11: A=Australia | B=0 | C=0 | D=0 | E=0 | F=118 | G=19300 | H=118 | I=19300 | J=0 | K=0
+r12: A=Belgium | B=0 | C=0 | D=0 | E=0 | F=259 | G=40700 | H=259 | I=40700 | J=0 | K=0
+r13: A=Brazil | B=0 | C=0 | D=11 | E=1040 | F=40 | G=5830 | H=51 | I=6860 | J=86 | K=1460
+r14: A=Canada | B=54 | C=1500 | D=0 | E=0 | F=303 | G=45900 | H=356 | I=47400 | J=1550 | K=7980
+r15: A=Chile | B=0 | C=0 | D=44 | E=6570 | F=138 | G=20400 | H=182 | I=27000 | J=0 | K=0
+r16: A=Colombia | B=0 | C=0 | D=943 | E=141000 | F=373 | G=51400 | H=1320 | I=192000 | J=0 | K=0
+r17: A=Costa Rica | B=0 | C=0 | D=4 | E=535 | F=76 | G=10900 | H=80 | I=11400 | J=76 | K=1940
+r18: A=Dominican Republic | B=0 | C=0 | D=26 | E=3800 | F=127 | G=16500 | H=154 | I=20300 | J=14 | K=235
+r19: A=Ecuador | B=0 | C=0 | D=135 | E=17700 | F=173 | G=25900 | H=308 | I=43600 | J=77 | K=3570
+r20: A=France | B=0 | C=0 | D=0 | E=0 | F=20 | G=2990 | H=20 | I=2990 | J=0 | K=0
+r21: A=India | B=0 | C=0 | D=0 | E=0 | F=115 | G=14700 | H=115 | I=14700 | J=0 | K=0
+r22: A=Italy | B=0 | C=0 | D=0 | E=0 | F=15 | G=2030 | H=15 | I=2030 | J=0 | K=0
+r23: A=Mexico | B=24 | C=1010 | D=991 | E=138000 | F=894 | G=135000 | H=1910 | I=274000 | J=264 | K=10800
+r24: A=Nicaragua | B=0 | C=0 | D=298 | E=43600 | F=467 | G=62300 | H=765 | I=106000 | J=0 | K=0
+r25: A=Panama | B=0 | C=0 | D=30 | E=3330 | F=162 | G=14900 | H=192 | I=18200 | J=100 | K=5180
+r26: A=Paraguay | B=0 | C=0 | D=39 | E=5490 | F=0 | G=0 | H=39 | I=5490 | J=0 | K=0
+r27: A=Peru | B=0 | C=0 | D=37 | E=5530 | F=277 | G=37200 | H=314 | I=42700 | J=0 | K=0
+r28: A=Switzerland | B=0 | C=0 | D=1 | E=154 | F=138 | G=19300 | H=139 | I=19400 | J=0 | K=0
+r29: A=United Arab Emirates | B=0 | C=0 | D=11 | E=1720 | F=27 | G=4210 | H=38 | I=5930 | J=0 | K=0
+r30: A=Other | B=0 | C=0 | D=22 | E=1610 | F=38 | G=3540 | H=60 | I=5150 | J=566 | K=25700
+r31: A=Total | B=77 | C=2510 | D=3120 | E=451000 | F=3760 | G=533000 | H=6960 | I=986000 | J=2730 | K=56900
+r32: A=Year-to-date | B=365 | C=12100 | D=18400 | E=2630000 | F=14800 | G=2140000 | H=33600 | I=4780000 | J=8170 | K=229000
+r33: A=1Includes gold content of base metal ores, concentrates, and matte imported for refining.
+r34: A=2Bullion also moves in both directions between U.S. markets and foreign stocks on deposit ...
+r35: A=3“Waste and scrap” is not included in “Total.”
+r36: A=4Gross weight.
+
+### Sheet "T4": 36 rows x 11 columns (Excel rows 1..36, columns A..K)
+merged cells: F3:G3, J3:K3, A34:K34, A35:K35, B3:C3, A3:A4, A7:K7, A2:K2, A33:K33, A1:K1, A36:K36, D3:E3, A5:K5, A9:K9, H3:I3
+(whole sheet shown; Excel row numbers)
+r1: A=Table 4. U.S. exports of gold.
+r2: A=[Data are in kilograms, gold content, and thousand dollars, unless otherwise specified.]
+r3: A=Period and country or locality | B=Ores and concentrates1 | D=Doré and precipitates | F=Refined bullion2 | H=Total3 | J=Waste and scrap4
+r4: B=Quantity | C=Value | D=Quantity | E=Value | F=Quantity | G=Value | H=Quantity | I=Value | J=Quantity | K=Value
+r5: A=2025
+r6: A=Total | B=5420 | C=403000 | D=66000 | E=6900000 | F=326000 | G=37200000 | H=398000 | I=44500000 | J=37200 | K=2940000
+r7: A=2026
+r8: A=March | B=393 | C=41600 | D=3170 | E=486000 | F=18300 | G=2860000 | H=21900 | I=3380000 | J=6700 | K=877000
+r9: A=April
+r10: A=Australia | B=<0.5 | C=6 | D=257 | E=40200 | F=108 | G=17800 | H=365 | I=58000 | J=0 | K=0
+r11: A=Belgium | B=0 | C=0 | D=0 | E=0 | F=36 | G=5580 | H=36 | I=5580 | J=0 | K=0
+r12: A=Canada | B=0 | C=0 | D=609 | E=80600 | F=744 | G=107000 | H=1350 | I=188000 | J=3830 | K=526000
+r13: A=Cayman Islands | B=0 | C=0 | D=10 | E=1350 | F=<0.5 | G=64 | H=10 | I=1410 | J=0 | K=0
+r14: A=Hong Kong | B=0 | C=0 | D=451 | E=64300 | F=11 | G=1820 | H=462 | I=66100 | J=2 | K=154
+r15: A=India | B=0 | C=0 | D=1 | E=97 | F=46 | G=6630 | H=47 | I=6730 | J=0 | K=0
+r16: A=Indonesia | B=0 | C=0 | D=0 | E=0 | F=10 | G=1540 | H=10 | I=1540 | J=0 | K=0
+r17: A=Italy | B=0 | C=0 | D=0 | E=0 | F=23 | G=3920 | H=23 | I=3920 | J=41 | K=3770
+r18: A=Jordan | B=0 | C=0 | D=0 | E=0 | F=93 | G=12600 | H=93 | I=12600 | J=0 | K=0
+r19: A=Korea, Republic of | B=25 | C=3590 | D=0 | E=0 | F=1 | G=184 | H=26 | I=3770 | J=0 | K=0
+r20: A=Mexico | B=0 | C=0 | D=0 | E=0 | F=18 | G=2800 | H=18 | I=2800 | J=0 | K=0
+r21: A=Oman | B=0 | C=0 | D=20 | E=3040 | F=7 | G=1060 | H=27 | I=4100 | J=0 | K=0
+r22: A=Peru | B=0 | C=0 | D=0 | E=0 | F=20 | G=2980 | H=20 | I=2980 | J=0 | K=0
+r23: A=Singapore | B=0 | C=0 | D=0 | E=0 | F=497 | G=73900 | H=497 | I=73900 | J=0 | K=0
+r24: A=Switzerland | B=0 | C=0 | D=409 | E=59400 | F=534 | G=78400 | H=943 | I=138000 | J=389 | K=20300
+r25: A=Taiwan | B=298 | C=44300 | D=0 | E=0 | F=0 | G=0 | H=298 | I=44300 | J=0 | K=0
+r26: A=Turkey | B=0 | C=0 | D=0 | E=0 | F=2 | G=282 | H=2 | I=282 | J=5 | K=416
+r27: A=United Arab Emirates | B=0 | C=0 | D=0 | E=0 | F=188 | G=28300 | H=188 | I=28300 | J=0 | K=0
+r28: A=United Kingdom | B=0 | C=0 | D=0 | E=0 | F=1010 | G=154000 | H=1010 | I=154000 | J=4 | K=150
+r29: A=Vietnam | B=0 | C=0 | D=0 | E=0 | F=6 | G=889 | H=6 | I=889 | J=0 | K=0
+r30: A=Other | B=<0.5 | C=4 | D=0 | E=0 | F=5 | G=729 | H=5 | I=734 | J=13 | K=652
+r31: A=Total | B=323 | C=47900 | D=1760 | E=249000 | F=3360 | G=501000 | H=5440 | I=797000 | J=4280 | K=551000
+r32: A=Year-to-date | B=1530 | C=174000 | D=11100 | E=1680000 | F=75800 | G=11600000 | H=88400 | I=13400000 | J=18500 | K=2220000
+r33: A=1Includes gold content of base metal ores, concentrates, and matte imported for refining.
+r34: A=2Bullion also moves in both directions between U.S. markets and foreign stocks on deposit ...
+r35: A=3“Waste and scrap” is not included in “Total.”
+r36: A=4Gross weight.

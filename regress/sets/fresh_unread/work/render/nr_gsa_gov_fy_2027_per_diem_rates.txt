@@ -1,0 +1,648 @@
+FILE nr_gsa_gov_fy_2027_per_diem_rates.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 644 rows x 7 columns (Excel rows 1..644, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: A=FY2027 Per Diem Rates - Effective October 1, 2026
+r2: A=STATE | B=DESTINATION | C=COUNTY/LOCATION DEFINED | D=SEASON BEGIN | E=SEASON END | F=FY27 Lodging Rate | G=FY27 M&IE
+r3: B=Standard CONUS rate applies to all counties not specifically listed. Cities not listed may... | D=October 1, 2026 | E=September 30, 2027 | F=113 | G=68
+r4: A=AL | B=Birmingham | C=Jefferson | D=October 1, 2026 | E=September 30, 2027 | F=135 | G=80
+r5: A=AL | B=Gulf Shores | C=Baldwin | D=October 1, 2026 | E=February 28, 2027 | F=144 | G=74
+r6: A=AL | B=Gulf Shores | C=Baldwin | D=March 1, 2027 | E=May 31, 2027 | F=177 | G=74
+r7: A=AL | B=Gulf Shores | C=Baldwin | D=June 1, 2027 | E=July 31, 2027 | F=221 | G=74
+r8: A=AL | B=Gulf Shores | C=Baldwin | D=August 1, 2027 | E=September 30, 2027 | F=144 | G=74
+r9: A=AL | B=Huntsville | C=Madison | D=October 1, 2026 | E=September 30, 2027 | F=146 | G=74
+r10: A=AL | B=Mobile | C=Mobile | D=October 1, 2026 | E=September 30, 2027 | F=126 | G=74
+r11: A=AR | B=Hot Springs | C=Garland | D=October 1, 2026 | E=September 30, 2027 | F=115 | G=68
+r12: A=AZ | B=Grand Canyon / Flagstaff | C=Coconino / Yavapai less the city of Sedona | D=October 1, 2026 | E=October 31, 2026 | F=152 | G=80
+r13: A=AZ | B=Grand Canyon / Flagstaff | C=Coconino / Yavapai less the city of Sedona | D=November 1, 2026 | E=February 28, 2027 | F=113 | G=80
+r14: A=AZ | B=Grand Canyon / Flagstaff | C=Coconino / Yavapai less the city of Sedona | D=March 1, 2027 | E=September 30, 2027 | F=152 | G=80
+r15: A=AZ | B=Kayenta | C=Navajo | D=October 1, 2026 | E=September 30, 2027 | F=147 | G=74
+r16: A=AZ | B=Phoenix / Scottsdale | C=Maricopa | D=October 1, 2026 | E=January 31, 2027 | F=165 | G=86
+r17: A=AZ | B=Phoenix / Scottsdale | C=Maricopa | D=February 1, 2027 | E=March 31, 2027 | F=232 | G=86
+r18: A=AZ | B=Phoenix / Scottsdale | C=Maricopa | D=April 1, 2027 | E=May 31, 2027 | F=171 | G=86
+r19: A=AZ | B=Phoenix / Scottsdale | C=Maricopa | D=June 1, 2027 | E=August 31, 2027 | F=122 | G=86
+r20: A=AZ | B=Phoenix / Scottsdale | C=Maricopa | D=September 1, 2027 | E=September 30, 2027 | F=165 | G=86
+r21: A=AZ | B=Sedona | C=City Limits of Sedona | D=October 1, 2026 | E=December 31, 2026 | F=220 | G=92
+r22: A=AZ | B=Sedona | C=City Limits of Sedona | D=January 1, 2027 | E=February 28, 2027 | F=172 | G=92
+r23: A=AZ | B=Sedona | C=City Limits of Sedona | D=March 1, 2027 | E=April 30, 2027 | F=282 | G=92
+r24: A=AZ | B=Sedona | C=City Limits of Sedona | D=May 1, 2027 | E=August 31, 2027 | F=189 | G=92
+r25: A=AZ | B=Sedona | C=City Limits of Sedona | D=September 1, 2027 | E=September 30, 2027 | F=220 | G=92
+r26: A=AZ | B=Tucson | C=Pima | D=October 1, 2026 | E=December 31, 2026 | F=154 | G=80
+r27: A=AZ | B=Tucson | C=Pima | D=January 1, 2027 | E=March 31, 2027 | F=208 | G=80
+r28: A=AZ | B=Tucson | C=Pima | D=April 1, 2027 | E=September 30, 2027 | F=154 | G=80
+r29: A=CA | B=Antioch / Brentwood / Concord | C=Contra Costa | D=October 1, 2026 | E=September 30, 2027 | F=147 | G=86
+r30: A=CA | B=Bakersfield / Ridgecrest | C=Kern | D=October 1, 2026 | E=September 30, 2027 | F=164 | G=74
+r31: A=CA | B=Barstow / Ontario / Victorville | C=San Bernardino | D=October 1, 2026 | E=September 30, 2027 | F=129 | G=86
+r32: A=CA | B=Death Valley | C=Inyo / NAWS China Lake | D=October 1, 2026 | E=September 30, 2027 | F=154 | G=80
+r33: A=CA | B=Eureka / Arcata / McKinleyville | C=Humboldt | D=October 1, 2026 | E=May 31, 2027 | F=130 | G=86
+r34: A=CA | B=Eureka / Arcata / McKinleyville | C=Humboldt | D=June 1, 2027 | E=August 31, 2027 | F=181 | G=86
+r35: A=CA | B=Eureka / Arcata / McKinleyville | C=Humboldt | D=September 1, 2027 | E=September 30, 2027 | F=130 | G=86
+r36: A=CA | B=Fresno | C=Fresno | D=October 1, 2026 | E=September 30, 2027 | F=136 | G=86
+r37: A=CA | B=Los Angeles | C=Los Angeles / Orange / Ventura / Edwards AFB less the city of Santa Monica | D=October 1, 2026 | E=September 30, 2027 | F=199 | G=86
+r38: A=CA | B=Mammoth Lakes | C=Mono | D=October 1, 2026 | E=November 30, 2026 | F=146 | G=86
+r39: A=CA | B=Mammoth Lakes | C=Mono | D=December 1, 2026 | E=March 31, 2027 | F=208 | G=86
+r40: A=CA | B=Mammoth Lakes | C=Mono | D=April 1, 2027 | E=September 30, 2027 | F=146 | G=86
+r41: A=CA | B=Mill Valley / San Rafael / Novato | C=Marin | D=October 1, 2026 | E=September 30, 2027 | F=169 | G=92
+r42: A=CA | B=Monterey | C=Monterey | D=October 1, 2026 | E=January 31, 2027 | F=196 | G=92
+r43: A=CA | B=Monterey | C=Monterey | D=February 1, 2027 | E=June 30, 2027 | F=209 | G=92
+r44: A=CA | B=Monterey | C=Monterey | D=July 1, 2027 | E=August 31, 2027 | F=293 | G=92
+r45: A=CA | B=Monterey | C=Monterey | D=September 1, 2027 | E=September 30, 2027 | F=196 | G=92
+r46: A=CA | B=Napa | C=Napa | D=October 1, 2026 | E=November 30, 2026 | F=266 | G=92
+r47: A=CA | B=Napa | C=Napa | D=December 1, 2026 | E=March 31, 2027 | F=194 | G=92
+r48: A=CA | B=Napa | C=Napa | D=April 1, 2027 | E=September 30, 2027 | F=266 | G=92
+r49: A=CA | B=Oakhurst | C=Madera | D=October 1, 2026 | E=September 30, 2027 | F=137 | G=80
+r50: A=CA | B=Oakland | C=Alameda | D=October 1, 2026 | E=September 30, 2027 | F=152 | G=92
+r51: A=CA | B=Palm Springs | C=Riverside | D=October 1, 2026 | E=January 31, 2027 | F=186 | G=86
+r52: A=CA | B=Palm Springs | C=Riverside | D=February 1, 2027 | E=April 30, 2027 | F=192 | G=86
+r53: A=CA | B=Palm Springs | C=Riverside | D=May 1, 2027 | E=September 30, 2027 | F=141 | G=86
+r54: A=CA | B=Point Arena / Gualala | C=Mendocino | D=October 1, 2026 | E=September 30, 2027 | F=134 | G=86
+r55: A=CA | B=Sacramento | C=Sacramento | D=October 1, 2026 | E=September 30, 2027 | F=156 | G=86
+r56: A=CA | B=San Diego | C=San Diego | D=October 1, 2026 | E=May 31, 2027 | F=208 | G=86
+r57: A=CA | B=San Diego | C=San Diego | D=June 1, 2027 | E=July 31, 2027 | F=249 | G=86
+r58: A=CA | B=San Diego | C=San Diego | D=August 1, 2027 | E=September 30, 2027 | F=208 | G=86
+r59: A=CA | B=San Francisco | C=San Francisco | D=October 1, 2026 | E=December 31, 2026 | F=279 | G=92
+r60: A=CA | B=San Francisco | C=San Francisco | D=January 1, 2027 | E=March 31, 2027 | F=325 | G=92
+r61: A=CA | B=San Francisco | C=San Francisco | D=April 1, 2027 | E=August 31, 2027 | F=232 | G=92
+r62: A=CA | B=San Francisco | C=San Francisco | D=September 1, 2027 | E=September 30, 2027 | F=279 | G=92
+r63: A=CA | B=San Luis Obispo | C=San Luis Obispo | D=October 1, 2026 | E=May 31, 2027 | F=170 | G=86
+r64: A=CA | B=San Luis Obispo | C=San Luis Obispo | D=June 1, 2027 | E=July 31, 2027 | F=213 | G=86
+r65: A=CA | B=San Luis Obispo | C=San Luis Obispo | D=August 1, 2027 | E=September 30, 2027 | F=170 | G=86
+r66: A=CA | B=San Mateo / Foster City / Belmont | C=San Mateo | D=October 1, 2026 | E=November 30, 2026 | F=217 | G=86
+r67: A=CA | B=San Mateo / Foster City / Belmont | C=San Mateo | D=December 1, 2026 | E=August 31, 2027 | F=194 | G=86
+r68: A=CA | B=San Mateo / Foster City / Belmont | C=San Mateo | D=September 1, 2027 | E=September 30, 2027 | F=217 | G=86
+r69: A=CA | B=Santa Barbara | C=Santa Barbara | D=October 1, 2026 | E=June 30, 2027 | F=214 | G=92
+r70: A=CA | B=Santa Barbara | C=Santa Barbara | D=July 1, 2027 | E=August 31, 2027 | F=277 | G=92
+r71: A=CA | B=Santa Barbara | C=Santa Barbara | D=September 1, 2027 | E=September 30, 2027 | F=214 | G=92
+r72: A=CA | B=Santa Cruz | C=Santa Cruz | D=October 1, 2026 | E=May 31, 2027 | F=149 | G=86
+r73: A=CA | B=Santa Cruz | C=Santa Cruz | D=June 1, 2027 | E=August 31, 2027 | F=181 | G=86
+r74: A=CA | B=Santa Cruz | C=Santa Cruz | D=September 1, 2027 | E=September 30, 2027 | F=149 | G=86
+r75: A=CA | B=Santa Monica | C=City limits of Santa Monica | D=October 1, 2026 | E=September 30, 2027 | F=283 | G=92
+r76: A=CA | B=Santa Rosa | C=Sonoma | D=October 1, 2026 | E=September 30, 2027 | F=163 | G=86
+r77: A=CA | B=South Lake Tahoe | C=El Dorado | D=October 1, 2026 | E=November 30, 2026 | F=198 | G=86
+r78: A=CA | B=South Lake Tahoe | C=El Dorado | D=December 1, 2026 | E=March 31, 2027 | F=262 | G=86
+r79: A=CA | B=South Lake Tahoe | C=El Dorado | D=April 1, 2027 | E=May 31, 2027 | F=168 | G=86
+r80: A=CA | B=South Lake Tahoe | C=El Dorado | D=June 1, 2027 | E=September 30, 2027 | F=198 | G=86
+r81: A=CA | B=Stockton | C=San Joaquin | D=October 1, 2026 | E=September 30, 2027 | F=137 | G=74
+r82: A=CA | B=Sunnyvale / Palo Alto / San Jose | C=Santa Clara | D=October 1, 2026 | E=September 30, 2027 | F=218 | G=92
+r83: A=CA | B=Tahoe City | C=Placer | D=October 1, 2026 | E=September 30, 2027 | F=132 | G=86
+r84: A=CA | B=Truckee | C=Nevada | D=October 1, 2026 | E=November 30, 2026 | F=148 | G=86
+r85: A=CA | B=Truckee | C=Nevada | D=December 1, 2026 | E=February 28, 2027 | F=178 | G=86
+r86: A=CA | B=Truckee | C=Nevada | D=March 1, 2027 | E=May 31, 2027 | F=151 | G=86
+r87: A=CA | B=Truckee | C=Nevada | D=June 1, 2027 | E=September 30, 2027 | F=174 | G=86
+r88: A=CA | B=Visalia | C=Tulare | D=October 1, 2026 | E=September 30, 2027 | F=136 | G=80
+r89: A=CA | B=West Sacramento / Davis | C=Yolo | D=October 1, 2026 | E=September 30, 2027 | F=148 | G=80
+r90: A=CA | B=Yosemite National Park | C=Mariposa | D=October 1, 2026 | E=November 30, 2026 | F=184 | G=86
+r91: A=CA | B=Yosemite National Park | C=Mariposa | D=December 1, 2026 | E=April 30, 2027 | F=212 | G=86
+r92: A=CA | B=Yosemite National Park | C=Mariposa | D=May 1, 2027 | E=September 30, 2027 | F=184 | G=86
+r93: A=CO | B=Aspen | C=Pitkin | D=October 1, 2026 | E=November 30, 2026 | F=173 | G=92
+r94: A=CO | B=Aspen | C=Pitkin | D=December 1, 2026 | E=March 31, 2027 | F=419 | G=92
+r95: A=CO | B=Aspen | C=Pitkin | D=April 1, 2027 | E=September 30, 2027 | F=217 | G=92
+r96: A=CO | B=Boulder / Broomfield | C=Boulder / Broomfield | D=October 1, 2026 | E=October 31, 2026 | F=173 | G=80
+r97: A=CO | B=Boulder / Broomfield | C=Boulder / Broomfield | D=November 1, 2026 | E=April 30, 2027 | F=125 | G=80
+r98: A=CO | B=Boulder / Broomfield | C=Boulder / Broomfield | D=May 1, 2027 | E=September 30, 2027 | F=173 | G=80
+r99: A=CO | B=Colorado Springs | C=El Paso | D=October 1, 2026 | E=May 31, 2027 | F=128 | G=86
+r100: A=CO | B=Colorado Springs | C=El Paso | D=June 1, 2027 | E=August 31, 2027 | F=176 | G=86
+r101: A=CO | B=Colorado Springs | C=El Paso | D=September 1, 2027 | E=September 30, 2027 | F=128 | G=86
+r102: A=CO | B=Cortez | C=Montezuma | D=October 1, 2026 | E=October 31, 2026 | F=140 | G=74
+r103: A=CO | B=Cortez | C=Montezuma | D=November 1, 2026 | E=April 30, 2027 | F=113 | G=74
+r104: A=CO | B=Cortez | C=Montezuma | D=May 1, 2027 | E=September 30, 2027 | F=140 | G=74
+r105: A=CO | B=Crested Butte / Gunnison | C=Gunnison | D=October 1, 2026 | E=October 31, 2026 | F=179 | G=86
+r106: A=CO | B=Crested Butte / Gunnison | C=Gunnison | D=November 1, 2026 | E=March 31, 2027 | F=150 | G=86
+r107: A=CO | B=Crested Butte / Gunnison | C=Gunnison | D=April 1, 2027 | E=May 31, 2027 | F=140 | G=86
+r108: A=CO | B=Crested Butte / Gunnison | C=Gunnison | D=June 1, 2027 | E=September 30, 2027 | F=179 | G=86
+r109: A=CO | B=Denver / Aurora | C=Denver / Adams / Arapahoe / Jefferson | D=October 1, 2026 | E=October 31, 2026 | F=227 | G=92
+r110: A=CO | B=Denver / Aurora | C=Denver / Adams / Arapahoe / Jefferson | D=November 1, 2026 | E=March 31, 2027 | F=170 | G=92
+r111: A=CO | B=Denver / Aurora | C=Denver / Adams / Arapahoe / Jefferson | D=April 1, 2027 | E=September 30, 2027 | F=227 | G=92
+r112: A=CO | B=Douglas | C=Douglas | D=October 1, 2026 | E=May 31, 2027 | F=113 | G=80
+r113: A=CO | B=Douglas | C=Douglas | D=June 1, 2027 | E=August 31, 2027 | F=139 | G=80
+r114: A=CO | B=Douglas | C=Douglas | D=September 1, 2027 | E=September 30, 2027 | F=113 | G=80
+r115: A=CO | B=Durango | C=La Plata | D=October 1, 2026 | E=May 31, 2027 | F=122 | G=80
+r116: A=CO | B=Durango | C=La Plata | D=June 1, 2027 | E=September 30, 2027 | F=190 | G=80
+r117: A=CO | B=Fort Collins / Loveland | C=Larimer | D=October 1, 2026 | E=May 31, 2027 | F=120 | G=80
+r118: A=CO | B=Fort Collins / Loveland | C=Larimer | D=June 1, 2027 | E=August 31, 2027 | F=157 | G=80
+r119: A=CO | B=Fort Collins / Loveland | C=Larimer | D=September 1, 2027 | E=September 30, 2027 | F=120 | G=80
+r120: A=CO | B=Grand Lake | C=Grand | D=October 1, 2026 | E=November 30, 2026 | F=152 | G=86
+r121: A=CO | B=Grand Lake | C=Grand | D=December 1, 2026 | E=March 31, 2027 | F=182 | G=86
+r122: A=CO | B=Grand Lake | C=Grand | D=April 1, 2027 | E=May 31, 2027 | F=128 | G=86
+r123: A=CO | B=Grand Lake | C=Grand | D=June 1, 2027 | E=September 30, 2027 | F=152 | G=86
+r124: A=CO | B=Montrose | C=Montrose | D=October 1, 2026 | E=October 31, 2026 | F=194 | G=74
+r125: A=CO | B=Montrose | C=Montrose | D=November 1, 2026 | E=May 31, 2027 | F=143 | G=74
+r126: A=CO | B=Montrose | C=Montrose | D=June 1, 2027 | E=September 30, 2027 | F=194 | G=74
+r127: A=CO | B=Silverthorne / Breckenridge | C=Summit | D=October 1, 2026 | E=November 30, 2026 | F=164 | G=92
+r128: A=CO | B=Silverthorne / Breckenridge | C=Summit | D=December 1, 2026 | E=March 31, 2027 | F=296 | G=92
+r129: A=CO | B=Silverthorne / Breckenridge | C=Summit | D=April 1, 2027 | E=September 30, 2027 | F=164 | G=92
+r130: A=CO | B=Steamboat Springs | C=Routt | D=October 1, 2026 | E=November 30, 2026 | F=135 | G=92
+r131: A=CO | B=Steamboat Springs | C=Routt | D=December 1, 2026 | E=March 31, 2027 | F=299 | G=92
+r132: A=CO | B=Steamboat Springs | C=Routt | D=April 1, 2027 | E=May 31, 2027 | F=126 | G=92
+r133: A=CO | B=Steamboat Springs | C=Routt | D=June 1, 2027 | E=September 30, 2027 | F=188 | G=92
+r134: A=CO | B=Telluride | C=San Miguel | D=October 1, 2026 | E=November 30, 2026 | F=186 | G=92
+r135: A=CO | B=Telluride | C=San Miguel | D=December 1, 2026 | E=March 31, 2027 | F=367 | G=92
+r136: A=CO | B=Telluride | C=San Miguel | D=April 1, 2027 | E=September 30, 2027 | F=186 | G=92
+r137: A=CO | B=Vail | C=Eagle | D=October 1, 2026 | E=November 30, 2026 | F=205 | G=92
+r138: A=CO | B=Vail | C=Eagle | D=December 1, 2026 | E=March 31, 2027 | F=417 | G=92
+r139: A=CO | B=Vail | C=Eagle | D=April 1, 2027 | E=September 30, 2027 | F=205 | G=92
+r140: A=CT | B=Bridgeport / Danbury | C=Fairfield | D=October 1, 2026 | E=September 30, 2027 | F=156 | G=86
+r141: A=CT | B=Hartford | C=Hartford | D=October 1, 2026 | E=September 30, 2027 | F=146 | G=80
+r142: A=CT | B=New Haven | C=New Haven | D=October 1, 2026 | E=September 30, 2027 | F=132 | G=80
+r143: A=CT | B=New London / Groton | C=New London | D=October 1, 2026 | E=September 30, 2027 | F=149 | G=86
+r144: A=DC | B=District of Columbia | C=Washington DC (also the cities of Alexandria, Falls Church and Fairfax, and the counties o... | D=October 1, 2026 | E=October 31, 2026 | F=287 | G=92
+r145: A=DC | B=District of Columbia | C=Washington DC (also the cities of Alexandria, Falls Church and Fairfax, and the counties o... | D=November 1, 2026 | E=February 28, 2027 | F=203 | G=92
+r146: A=DC | B=District of Columbia | C=Washington DC (also the cities of Alexandria, Falls Church and Fairfax, and the counties o... | D=March 1, 2027 | E=June 30, 2027 | F=295 | G=92
+r147: A=DC | B=District of Columbia | C=Washington DC (also the cities of Alexandria, Falls Church and Fairfax, and the counties o... | D=July 1, 2027 | E=August 31, 2027 | F=192 | G=92
+r148: A=DC | B=District of Columbia | C=Washington DC (also the cities of Alexandria, Falls Church and Fairfax, and the counties o... | D=September 1, 2027 | E=September 30, 2027 | F=287 | G=92
+r149: A=DE | B=Lewes | C=Sussex | D=October 1, 2026 | E=May 31, 2027 | F=126 | G=74
+r150: A=DE | B=Lewes | C=Sussex | D=June 1, 2027 | E=August 31, 2027 | F=216 | G=74
+r151: A=DE | B=Lewes | C=Sussex | D=September 1, 2027 | E=September 30, 2027 | F=126 | G=74
+r152: A=DE | B=Wilmington | C=New Castle | D=October 1, 2026 | E=September 30, 2027 | F=127 | G=74
+r153: A=FL | B=Boca Raton / Delray Beach / Jupiter | C=Palm Beach / Hendry | D=October 1, 2026 | E=December 31, 2026 | F=186 | G=86
+r154: A=FL | B=Boca Raton / Delray Beach / Jupiter | C=Palm Beach / Hendry | D=January 1, 2027 | E=April 30, 2027 | F=265 | G=86
+r155: A=FL | B=Boca Raton / Delray Beach / Jupiter | C=Palm Beach / Hendry | D=May 1, 2027 | E=September 30, 2027 | F=157 | G=86
+r156: A=FL | B=Bradenton | C=Manatee | D=October 1, 2026 | E=January 31, 2027 | F=157 | G=80
+r157: A=FL | B=Bradenton | C=Manatee | D=February 1, 2027 | E=March 31, 2027 | F=237 | G=80
+r158: A=FL | B=Bradenton | C=Manatee | D=April 1, 2027 | E=September 30, 2027 | F=151 | G=80
+r159: A=FL | B=Cocoa Beach | C=Brevard | D=October 1, 2026 | E=January 31, 2027 | F=166 | G=74
+r160: A=FL | B=Cocoa Beach | C=Brevard | D=February 1, 2027 | E=March 31, 2027 | F=212 | G=74
+r161: A=FL | B=Cocoa Beach | C=Brevard | D=April 1, 2027 | E=September 30, 2027 | F=166 | G=74
+r162: A=FL | B=Daytona Beach | C=Volusia | D=October 1, 2026 | E=December 31, 2026 | F=128 | G=80
+r163: A=FL | B=Daytona Beach | C=Volusia | D=January 1, 2027 | E=April 30, 2027 | F=158 | G=80
+r164: A=FL | B=Daytona Beach | C=Volusia | D=May 1, 2027 | E=July 31, 2027 | F=138 | G=80
+r165: A=FL | B=Daytona Beach | C=Volusia | D=August 1, 2027 | E=September 30, 2027 | F=128 | G=80
+r166: A=FL | B=Fort Lauderdale | C=Broward | D=October 1, 2026 | E=December 31, 2026 | F=180 | G=86
+r167: A=FL | B=Fort Lauderdale | C=Broward | D=January 1, 2027 | E=April 30, 2027 | F=232 | G=86
+r168: A=FL | B=Fort Lauderdale | C=Broward | D=May 1, 2027 | E=September 30, 2027 | F=150 | G=86
+r169: A=FL | B=Fort Myers | C=Lee | D=October 1, 2026 | E=December 31, 2026 | F=141 | G=80
+r170: A=FL | B=Fort Myers | C=Lee | D=January 1, 2027 | E=April 30, 2027 | F=213 | G=80
+r171: A=FL | B=Fort Myers | C=Lee | D=May 1, 2027 | E=September 30, 2027 | F=141 | G=80
+r172: A=FL | B=Fort Walton Beach / De Funiak Springs | C=Okaloosa / Walton | D=October 1, 2026 | E=October 31, 2026 | F=171 | G=86
+r173: A=FL | B=Fort Walton Beach / De Funiak Springs | C=Okaloosa / Walton | D=November 1, 2026 | E=February 28, 2027 | F=113 | G=86
+r174: A=FL | B=Fort Walton Beach / De Funiak Springs | C=Okaloosa / Walton | D=March 1, 2027 | E=May 31, 2027 | F=190 | G=86
+r175: A=FL | B=Fort Walton Beach / De Funiak Springs | C=Okaloosa / Walton | D=June 1, 2027 | E=July 31, 2027 | F=274 | G=86
+r176: A=FL | B=Fort Walton Beach / De Funiak Springs | C=Okaloosa / Walton | D=August 1, 2027 | E=September 30, 2027 | F=171 | G=86
+r177: A=FL | B=Gulf Breeze | C=Santa Rosa | D=October 1, 2026 | E=February 28, 2027 | F=131 | G=74
+r178: A=FL | B=Gulf Breeze | C=Santa Rosa | D=March 1, 2027 | E=May 31, 2027 | F=164 | G=74
+r179: A=FL | B=Gulf Breeze | C=Santa Rosa | D=June 1, 2027 | E=July 31, 2027 | F=210 | G=74
+r180: A=FL | B=Gulf Breeze | C=Santa Rosa | D=August 1, 2027 | E=September 30, 2027 | F=131 | G=74
+r181: A=FL | B=Key West | C=Monroe | D=October 1, 2026 | E=November 30, 2026 | F=279 | G=86
+r182: A=FL | B=Key West | C=Monroe | D=December 1, 2026 | E=January 31, 2027 | F=383 | G=86
+r183: A=FL | B=Key West | C=Monroe | D=February 1, 2027 | E=April 30, 2027 | F=452 | G=86
+r184: A=FL | B=Key West | C=Monroe | D=May 1, 2027 | E=September 30, 2027 | F=267 | G=86
+r185: A=FL | B=Miami | C=Miami-Dade | D=October 1, 2026 | E=November 30, 2026 | F=151 | G=92
+r186: A=FL | B=Miami | C=Miami-Dade | D=December 1, 2026 | E=January 31, 2027 | F=219 | G=92
+r187: A=FL | B=Miami | C=Miami-Dade | D=February 1, 2027 | E=March 31, 2027 | F=244 | G=92
+r188: A=FL | B=Miami | C=Miami-Dade | D=April 1, 2027 | E=May 31, 2027 | F=194 | G=92
+r189: A=FL | B=Miami | C=Miami-Dade | D=June 1, 2027 | E=September 30, 2027 | F=151 | G=92
+r190: A=FL | B=Naples | C=Collier | D=October 1, 2026 | E=November 30, 2026 | F=170 | G=80
+r191: A=FL | B=Naples | C=Collier | D=December 1, 2026 | E=January 31, 2027 | F=267 | G=80
+r192: A=FL | B=Naples | C=Collier | D=February 1, 2027 | E=April 30, 2027 | F=326 | G=80
+r193: A=FL | B=Naples | C=Collier | D=May 1, 2027 | E=September 30, 2027 | F=170 | G=80
+r194: A=FL | B=Orlando | C=Orange | D=October 1, 2026 | E=December 31, 2026 | F=145 | G=80
+r195: A=FL | B=Orlando | C=Orange | D=January 1, 2027 | E=March 31, 2027 | F=178 | G=80
+r196: A=FL | B=Orlando | C=Orange | D=April 1, 2027 | E=September 30, 2027 | F=145 | G=80
+r197: A=FL | B=Panama City | C=Bay | D=October 1, 2026 | E=February 28, 2027 | F=115 | G=80
+r198: A=FL | B=Panama City | C=Bay | D=March 1, 2027 | E=May 31, 2027 | F=149 | G=80
+r199: A=FL | B=Panama City | C=Bay | D=June 1, 2027 | E=July 31, 2027 | F=195 | G=80
+r200: A=FL | B=Panama City | C=Bay | D=August 1, 2027 | E=September 30, 2027 | F=115 | G=80
+r201: A=FL | B=Pensacola | C=Escambia | D=October 1, 2026 | E=February 28, 2027 | F=127 | G=74
+r202: A=FL | B=Pensacola | C=Escambia | D=March 1, 2027 | E=May 31, 2027 | F=154 | G=74
+r203: A=FL | B=Pensacola | C=Escambia | D=June 1, 2027 | E=July 31, 2027 | F=188 | G=74
+r204: A=FL | B=Pensacola | C=Escambia | D=August 1, 2027 | E=September 30, 2027 | F=127 | G=74
+r205: A=FL | B=Punta Gorda | C=Charlotte | D=October 1, 2026 | E=January 31, 2027 | F=127 | G=74
+r206: A=FL | B=Punta Gorda | C=Charlotte | D=February 1, 2027 | E=March 31, 2027 | F=202 | G=74
+r207: A=FL | B=Punta Gorda | C=Charlotte | D=April 1, 2027 | E=September 30, 2027 | F=127 | G=74
+r208: A=FL | B=Sarasota | C=Sarasota | D=October 1, 2026 | E=January 31, 2027 | F=146 | G=86
+r209: A=FL | B=Sarasota | C=Sarasota | D=February 1, 2027 | E=April 30, 2027 | F=205 | G=86
+r210: A=FL | B=Sarasota | C=Sarasota | D=May 1, 2027 | E=September 30, 2027 | F=131 | G=86
+r211: A=FL | B=Sebring | C=Highlands | D=October 1, 2026 | E=January 31, 2027 | F=148 | G=74
+r212: A=FL | B=Sebring | C=Highlands | D=February 1, 2027 | E=March 31, 2027 | F=236 | G=74
+r213: A=FL | B=Sebring | C=Highlands | D=April 1, 2027 | E=September 30, 2027 | F=148 | G=74
+r214: A=FL | B=St. Augustine | C=St. Johns | D=October 1, 2026 | E=November 30, 2026 | F=157 | G=80
+r215: A=FL | B=St. Augustine | C=St. Johns | D=December 1, 2026 | E=March 31, 2027 | F=178 | G=80
+r216: A=FL | B=St. Augustine | C=St. Johns | D=April 1, 2027 | E=September 30, 2027 | F=157 | G=80
+r217: A=FL | B=Stuart | C=Martin | D=October 1, 2026 | E=January 31, 2027 | F=154 | G=80
+r218: A=FL | B=Stuart | C=Martin | D=February 1, 2027 | E=March 31, 2027 | F=238 | G=80
+r219: A=FL | B=Stuart | C=Martin | D=April 1, 2027 | E=September 30, 2027 | F=154 | G=80
+r220: A=FL | B=Tallahassee | C=Leon | D=October 1, 2026 | E=December 31, 2026 | F=113 | G=80
+r221: A=FL | B=Tallahassee | C=Leon | D=January 1, 2027 | E=April 30, 2027 | F=138 | G=80
+r222: A=FL | B=Tallahassee | C=Leon | D=May 1, 2027 | E=September 30, 2027 | F=113 | G=80
+r223: A=FL | B=Tampa / St. Petersburg | C=Pinellas / Hillsborough | D=October 1, 2026 | E=January 31, 2027 | F=155 | G=80
+r224: A=FL | B=Tampa / St. Petersburg | C=Pinellas / Hillsborough | D=February 1, 2027 | E=April 30, 2027 | F=212 | G=80
+r225: A=FL | B=Tampa / St. Petersburg | C=Pinellas / Hillsborough | D=May 1, 2027 | E=September 30, 2027 | F=155 | G=80
+r226: A=FL | B=Vero Beach | C=Indian River | D=October 1, 2026 | E=November 30, 2026 | F=181 | G=74
+r227: A=FL | B=Vero Beach | C=Indian River | D=December 1, 2026 | E=April 30, 2027 | F=259 | G=74
+r228: A=FL | B=Vero Beach | C=Indian River | D=May 1, 2027 | E=September 30, 2027 | F=181 | G=74
+r229: A=GA | B=Athens | C=Clarke | D=October 1, 2026 | E=September 30, 2027 | F=154 | G=74
+r230: A=GA | B=Atlanta | C=Fulton / Dekalb | D=October 1, 2026 | E=December 31, 2026 | F=188 | G=86
+r231: A=GA | B=Atlanta | C=Fulton / Dekalb | D=January 1, 2027 | E=March 31, 2027 | F=207 | G=86
+r232: A=GA | B=Atlanta | C=Fulton / Dekalb | D=April 1, 2027 | E=September 30, 2027 | F=188 | G=86
+r233: A=GA | B=Augusta | C=Richmond | D=October 1, 2026 | E=April 30, 2027 | F=131 | G=74
+r234: A=GA | B=Augusta | C=Richmond | D=May 1, 2027 | E=June 30, 2027 | F=113 | G=74
+r235: A=GA | B=Augusta | C=Richmond | D=July 1, 2027 | E=September 30, 2027 | F=131 | G=74
+r236: A=GA | B=Jekyll Island / Brunswick | C=Glynn | D=October 1, 2026 | E=February 28, 2027 | F=176 | G=86
+r237: A=GA | B=Jekyll Island / Brunswick | C=Glynn | D=March 1, 2027 | E=July 31, 2027 | F=230 | G=86
+r238: A=GA | B=Jekyll Island / Brunswick | C=Glynn | D=August 1, 2027 | E=September 30, 2027 | F=176 | G=86
+r239: A=GA | B=Marietta | C=Cobb | D=October 1, 2026 | E=September 30, 2027 | F=131 | G=74
+r240: A=GA | B=Savannah | C=Chatham | D=October 1, 2026 | E=February 28, 2027 | F=153 | G=80
+r241: A=GA | B=Savannah | C=Chatham | D=March 1, 2027 | E=April 30, 2027 | F=186 | G=80
+r242: A=GA | B=Savannah | C=Chatham | D=May 1, 2027 | E=September 30, 2027 | F=153 | G=80
+r243: A=IA | B=Dallas | C=Dallas | D=October 1, 2026 | E=September 30, 2027 | F=117 | G=80
+r244: A=IA | B=Des Moines | C=Polk | D=October 1, 2026 | E=September 30, 2027 | F=122 | G=80
+r245: A=ID | B=Boise | C=Ada | D=October 1, 2026 | E=October 31, 2026 | F=201 | G=86
+r246: A=ID | B=Boise | C=Ada | D=November 1, 2026 | E=May 31, 2027 | F=176 | G=86
+r247: A=ID | B=Boise | C=Ada | D=June 1, 2027 | E=September 30, 2027 | F=201 | G=86
+r248: A=ID | B=Coeur d'Alene | C=Kootenai | D=October 1, 2026 | E=May 31, 2027 | F=148 | G=74
+r249: A=ID | B=Coeur d'Alene | C=Kootenai | D=June 1, 2027 | E=August 31, 2027 | F=227 | G=74
+r250: A=ID | B=Coeur d'Alene | C=Kootenai | D=September 1, 2027 | E=September 30, 2027 | F=148 | G=74
+r251: A=ID | B=Sun Valley / Ketchum | C=Blaine / Elmore | D=October 1, 2026 | E=November 30, 2026 | F=184 | G=80
+r252: A=ID | B=Sun Valley / Ketchum | C=Blaine / Elmore | D=December 1, 2026 | E=March 31, 2027 | F=316 | G=80
+r253: A=ID | B=Sun Valley / Ketchum | C=Blaine / Elmore | D=April 1, 2027 | E=May 31, 2027 | F=183 | G=80
+r254: A=ID | B=Sun Valley / Ketchum | C=Blaine / Elmore | D=June 1, 2027 | E=September 30, 2027 | F=293 | G=80
+r255: A=IL | B=Bolingbrook / Romeoville / Lemont | C=Will | D=October 1, 2026 | E=September 30, 2027 | F=119 | G=74
+r256: A=IL | B=Chicago | C=Cook / Lake | D=October 1, 2026 | E=November 30, 2026 | F=232 | G=92
+r257: A=IL | B=Chicago | C=Cook / Lake | D=December 1, 2026 | E=March 31, 2027 | F=148 | G=92
+r258: A=IL | B=Chicago | C=Cook / Lake | D=April 1, 2027 | E=June 30, 2027 | F=238 | G=92
+r259: A=IL | B=Chicago | C=Cook / Lake | D=July 1, 2027 | E=August 31, 2027 | F=213 | G=92
+r260: A=IL | B=Chicago | C=Cook / Lake | D=September 1, 2027 | E=September 30, 2027 | F=232 | G=92
+r261: A=IL | B=East St. Louis / O'Fallon / Fairview Heights | C=St. Clair | D=October 1, 2026 | E=September 30, 2027 | F=156 | G=86
+r262: A=IL | B=Oakbrook Terrace | C=DuPage | D=October 1, 2026 | E=September 30, 2027 | F=123 | G=80
+r263: A=IN | B=Bloomington | C=Monroe | D=October 1, 2026 | E=April 30, 2027 | F=121 | G=74
+r264: A=IN | B=Bloomington | C=Monroe | D=May 1, 2027 | E=August 31, 2027 | F=154 | G=74
+r265: A=IN | B=Bloomington | C=Monroe | D=September 1, 2027 | E=September 30, 2027 | F=121 | G=74
+r266: A=IN | B=Indianapolis / Carmel | C=Marion / Hamilton | D=October 1, 2026 | E=September 30, 2027 | F=140 | G=80
+r267: A=IN | B=Lafayette / West Lafayette | C=Tippecanoe | D=October 1, 2026 | E=September 30, 2027 | F=132 | G=74
+r268: A=KS | B=Kansas City / Overland Park | C=Wyandotte / Johnson / Leavenworth | D=October 1, 2026 | E=September 30, 2027 | F=139 | G=80
+r269: A=KY | B=Boone | C=Boone | D=October 1, 2026 | E=September 30, 2027 | F=119 | G=68
+r270: A=KY | B=Kenton | C=Kenton | D=October 1, 2026 | E=September 30, 2027 | F=170 | G=86
+r271: A=KY | B=Lexington | C=Fayette | D=October 1, 2026 | E=September 30, 2027 | F=125 | G=80
+r272: A=KY | B=Louisville | C=Jefferson | D=October 1, 2026 | E=October 31, 2026 | F=180 | G=80
+r273: A=KY | B=Louisville | C=Jefferson | D=November 1, 2026 | E=January 31, 2027 | F=132 | G=80
+r274: A=KY | B=Louisville | C=Jefferson | D=February 1, 2027 | E=May 31, 2027 | F=185 | G=80
+r275: A=KY | B=Louisville | C=Jefferson | D=June 1, 2027 | E=August 31, 2027 | F=158 | G=80
+r276: A=KY | B=Louisville | C=Jefferson | D=September 1, 2027 | E=September 30, 2027 | F=180 | G=80
+r277: A=LA | B=Alexandria / Leesville / Natchitoches | C=Allen / Jefferson Davis / Natchitoches / Rapides / Vernon Parishes | D=October 1, 2026 | E=September 30, 2027 | F=118 | G=68
+r278: A=LA | B=New Orleans | C=Orleans / Jefferson Parishes | D=October 1, 2026 | E=January 31, 2027 | F=162 | G=80
+r279: A=LA | B=New Orleans | C=Orleans / Jefferson Parishes | D=February 1, 2027 | E=May 31, 2027 | F=188 | G=80
+r280: A=LA | B=New Orleans | C=Orleans / Jefferson Parishes | D=June 1, 2027 | E=August 31, 2027 | F=138 | G=80
+r281: A=LA | B=New Orleans | C=Orleans / Jefferson Parishes | D=September 1, 2027 | E=September 30, 2027 | F=162 | G=80
+r282: A=MA | B=Andover | C=Essex | D=October 1, 2026 | E=September 30, 2027 | F=137 | G=80
+r283: A=MA | B=Boston / Cambridge | C=Suffolk, city of Cambridge | D=October 1, 2026 | E=October 31, 2026 | F=365 | G=92
+r284: A=MA | B=Boston / Cambridge | C=Suffolk, city of Cambridge | D=November 1, 2026 | E=February 28, 2027 | F=213 | G=92
+r285: A=MA | B=Boston / Cambridge | C=Suffolk, city of Cambridge | D=March 1, 2027 | E=August 31, 2027 | F=305 | G=92
+r286: A=MA | B=Boston / Cambridge | C=Suffolk, city of Cambridge | D=September 1, 2027 | E=September 30, 2027 | F=365 | G=92
+r287: A=MA | B=Burlington / Woburn | C=Middlesex less the city of Cambridge | D=October 1, 2026 | E=October 31, 2026 | F=187 | G=86
+r288: A=MA | B=Burlington / Woburn | C=Middlesex less the city of Cambridge | D=November 1, 2026 | E=April 30, 2027 | F=152 | G=86
+r289: A=MA | B=Burlington / Woburn | C=Middlesex less the city of Cambridge | D=May 1, 2027 | E=September 30, 2027 | F=187 | G=86
+r290: A=MA | B=Falmouth | C=City limits of Falmouth | D=October 1, 2026 | E=May 31, 2027 | F=138 | G=86
+r291: A=MA | B=Falmouth | C=City limits of Falmouth | D=June 1, 2027 | E=August 31, 2027 | F=247 | G=86
+r292: A=MA | B=Falmouth | C=City limits of Falmouth | D=September 1, 2027 | E=September 30, 2027 | F=138 | G=86
+r293: A=MA | B=Hyannis | C=Barnstable less the city of Falmouth | D=October 1, 2026 | E=June 30, 2027 | F=131 | G=92
+r294: A=MA | B=Hyannis | C=Barnstable less the city of Falmouth | D=July 1, 2027 | E=August 31, 2027 | F=220 | G=92
+r295: A=MA | B=Hyannis | C=Barnstable less the city of Falmouth | D=September 1, 2027 | E=September 30, 2027 | F=131 | G=92
+r296: A=MA | B=Martha's Vineyard | C=Dukes | D=October 1, 2026 | E=May 31, 2027 | F=199 | G=92
+r297: A=MA | B=Martha's Vineyard | C=Dukes | D=June 1, 2027 | E=September 30, 2027 | F=473 | G=92
+r298: A=MA | B=Nantucket | C=Nantucket | D=October 1, 2026 | E=May 31, 2027 | F=171 | G=92
+r299: A=MA | B=Nantucket | C=Nantucket | D=June 1, 2027 | E=September 30, 2027 | F=487 | G=92
+r300: A=MA | B=Northampton | C=Hampshire | D=October 1, 2026 | E=September 30, 2027 | F=157 | G=80
+r301: A=MA | B=Pittsfield | C=Berkshire | D=October 1, 2026 | E=June 30, 2027 | F=142 | G=86
+r302: A=MA | B=Pittsfield | C=Berkshire | D=July 1, 2027 | E=August 31, 2027 | F=188 | G=86
+r303: A=MA | B=Pittsfield | C=Berkshire | D=September 1, 2027 | E=September 30, 2027 | F=142 | G=86
+r304: A=MA | B=Plymouth / Taunton / New Bedford | C=Plymouth / Bristol | D=October 1, 2026 | E=September 30, 2027 | F=127 | G=80
+r305: A=MA | B=Quincy | C=Norfolk | D=October 1, 2026 | E=October 31, 2026 | F=190 | G=80
+r306: A=MA | B=Quincy | C=Norfolk | D=November 1, 2026 | E=April 30, 2027 | F=146 | G=80
+r307: A=MA | B=Quincy | C=Norfolk | D=May 1, 2027 | E=September 30, 2027 | F=190 | G=80
+r308: A=MA | B=Springfield | C=Hampden | D=October 1, 2026 | E=September 30, 2027 | F=131 | G=74
+r309: A=MA | B=Worcester | C=Worcester | D=October 1, 2026 | E=September 30, 2027 | F=140 | G=80
+r310: A=MD | B=Aberdeen / Bel Air / Belcamp | C=Harford | D=October 1, 2026 | E=September 30, 2027 | F=117 | G=74
+r311: A=MD | B=Annapolis | C=Anne Arundel | D=October 1, 2026 | E=October 31, 2026 | F=169 | G=80
+r312: A=MD | B=Annapolis | C=Anne Arundel | D=November 1, 2026 | E=April 30, 2027 | F=130 | G=80
+r313: A=MD | B=Annapolis | C=Anne Arundel | D=May 1, 2027 | E=September 30, 2027 | F=169 | G=80
+r314: A=MD | B=Baltimore City | C=Baltimore City | D=October 1, 2026 | E=September 30, 2027 | F=166 | G=86
+r315: A=MD | B=Cambridge / St. Michaels | C=Dorchester / Talbot | D=October 1, 2026 | E=May 31, 2027 | F=147 | G=80
+r316: A=MD | B=Cambridge / St. Michaels | C=Dorchester / Talbot | D=June 1, 2027 | E=August 31, 2027 | F=195 | G=80
+r317: A=MD | B=Cambridge / St. Michaels | C=Dorchester / Talbot | D=September 1, 2027 | E=September 30, 2027 | F=147 | G=80
+r318: A=MD | B=Centreville | C=Queen Anne | D=October 1, 2026 | E=October 31, 2026 | F=164 | G=74
+r319: A=MD | B=Centreville | C=Queen Anne | D=November 1, 2026 | E=April 30, 2027 | F=127 | G=74
+r320: A=MD | B=Centreville | C=Queen Anne | D=May 1, 2027 | E=September 30, 2027 | F=164 | G=74
+r321: A=MD | B=Columbia | C=Howard | D=October 1, 2026 | E=September 30, 2027 | F=116 | G=86
+r322: A=MD | B=Ocean City | C=Worcester | D=October 1, 2026 | E=May 31, 2027 | F=115 | G=80
+r323: A=MD | B=Ocean City | C=Worcester | D=June 1, 2027 | E=August 31, 2027 | F=306 | G=80
+r324: A=MD | B=Ocean City | C=Worcester | D=September 1, 2027 | E=September 30, 2027 | F=115 | G=80
+r325: A=ME | B=Bar Harbor / Rockport | C=Hancock / Knox | D=October 1, 2026 | E=October 31, 2026 | F=276 | G=92
+r326: A=ME | B=Bar Harbor / Rockport | C=Hancock / Knox | D=November 1, 2026 | E=April 30, 2027 | F=137 | G=92
+r327: A=ME | B=Bar Harbor / Rockport | C=Hancock / Knox | D=May 1, 2027 | E=June 30, 2027 | F=212 | G=92
+r328: A=ME | B=Bar Harbor / Rockport | C=Hancock / Knox | D=July 1, 2027 | E=August 31, 2027 | F=320 | G=92
+r329: A=ME | B=Bar Harbor / Rockport | C=Hancock / Knox | D=September 1, 2027 | E=September 30, 2027 | F=276 | G=92
+r330: A=ME | B=Kennebunk / Kittery / Sanford | C=York | D=October 1, 2026 | E=October 31, 2026 | F=184 | G=86
+r331: A=ME | B=Kennebunk / Kittery / Sanford | C=York | D=November 1, 2026 | E=June 30, 2027 | F=130 | G=86
+r332: A=ME | B=Kennebunk / Kittery / Sanford | C=York | D=July 1, 2027 | E=August 31, 2027 | F=229 | G=86
+r333: A=ME | B=Kennebunk / Kittery / Sanford | C=York | D=September 1, 2027 | E=September 30, 2027 | F=184 | G=86
+r334: A=ME | B=Portland | C=Cumberland / Sagadahoc | D=October 1, 2026 | E=October 31, 2026 | F=216 | G=80
+r335: A=ME | B=Portland | C=Cumberland / Sagadahoc | D=November 1, 2026 | E=May 31, 2027 | F=119 | G=80
+r336: A=ME | B=Portland | C=Cumberland / Sagadahoc | D=June 1, 2027 | E=September 30, 2027 | F=216 | G=80
+r337: A=MI | B=Ann Arbor | C=Washtenaw | D=October 1, 2026 | E=September 30, 2027 | F=140 | G=80
+r338: A=MI | B=Detroit | C=Wayne | D=October 1, 2026 | E=September 30, 2027 | F=160 | G=74
+r339: A=MI | B=Grand Rapids | C=Kent | D=October 1, 2026 | E=September 30, 2027 | F=120 | G=80
+r340: A=MI | B=Holland | C=Ottawa | D=October 1, 2026 | E=April 30, 2027 | F=118 | G=74
+r341: A=MI | B=Holland | C=Ottawa | D=May 1, 2027 | E=August 31, 2027 | F=158 | G=74
+r342: A=MI | B=Holland | C=Ottawa | D=September 1, 2027 | E=September 30, 2027 | F=118 | G=74
+r343: A=MI | B=Mackinac Island | C=Mackinac | D=October 1, 2026 | E=October 31, 2026 | F=142 | G=86
+r344: A=MI | B=Mackinac Island | C=Mackinac | D=November 1, 2026 | E=June 30, 2027 | F=122 | G=86
+r345: A=MI | B=Mackinac Island | C=Mackinac | D=July 1, 2027 | E=August 31, 2027 | F=197 | G=86
+r346: A=MI | B=Mackinac Island | C=Mackinac | D=September 1, 2027 | E=September 30, 2027 | F=142 | G=86
+r347: A=MI | B=Midland | C=Midland | D=October 1, 2026 | E=September 30, 2027 | F=138 | G=74
+r348: A=MI | B=Muskegon | C=Muskegon | D=October 1, 2026 | E=May 31, 2027 | F=113 | G=68
+r349: A=MI | B=Muskegon | C=Muskegon | D=June 1, 2027 | E=August 31, 2027 | F=157 | G=68
+r350: A=MI | B=Muskegon | C=Muskegon | D=September 1, 2027 | E=September 30, 2027 | F=113 | G=68
+r351: A=MI | B=Petoskey | C=Emmet | D=October 1, 2026 | E=October 31, 2026 | F=179 | G=86
+r352: A=MI | B=Petoskey | C=Emmet | D=November 1, 2026 | E=May 31, 2027 | F=123 | G=86
+r353: A=MI | B=Petoskey | C=Emmet | D=June 1, 2027 | E=August 31, 2027 | F=230 | G=86
+r354: A=MI | B=Petoskey | C=Emmet | D=September 1, 2027 | E=September 30, 2027 | F=179 | G=86
+r355: A=MI | B=Pontiac / Auburn Hills | C=Oakland | D=October 1, 2026 | E=September 30, 2027 | F=120 | G=80
+r356: A=MI | B=South Haven | C=Van Buren | D=October 1, 2026 | E=May 31, 2027 | F=113 | G=68
+r357: A=MI | B=South Haven | C=Van Buren | D=June 1, 2027 | E=August 31, 2027 | F=148 | G=68
+r358: A=MI | B=South Haven | C=Van Buren | D=September 1, 2027 | E=September 30, 2027 | F=113 | G=68
+r359: A=MI | B=Traverse City | C=Grand Traverse | D=October 1, 2026 | E=October 31, 2026 | F=158 | G=80
+r360: A=MI | B=Traverse City | C=Grand Traverse | D=November 1, 2026 | E=June 30, 2027 | F=134 | G=80
+r361: A=MI | B=Traverse City | C=Grand Traverse | D=July 1, 2027 | E=August 31, 2027 | F=235 | G=80
+r362: A=MI | B=Traverse City | C=Grand Traverse | D=September 1, 2027 | E=September 30, 2027 | F=158 | G=80
+r363: A=MN | B=Duluth | C=St. Louis | D=October 1, 2026 | E=October 31, 2026 | F=220 | G=86
+r364: A=MN | B=Duluth | C=St. Louis | D=November 1, 2026 | E=May 31, 2027 | F=159 | G=86
+r365: A=MN | B=Duluth | C=St. Louis | D=June 1, 2027 | E=September 30, 2027 | F=220 | G=86
+r366: A=MN | B=Minneapolis / St. Paul | C=Hennepin / Ramsey | D=October 1, 2026 | E=September 30, 2027 | F=153 | G=92
+r367: A=MN | B=Rochester | C=Olmsted | D=October 1, 2026 | E=September 30, 2027 | F=139 | G=80
+r368: A=MO | B=Kansas City | C=Jackson / Clay / Cass / Platte | D=October 1, 2026 | E=September 30, 2027 | F=139 | G=80
+r369: A=MO | B=St. Louis | C=St. Louis / St. Louis City / St. Charles | D=October 1, 2026 | E=September 30, 2027 | F=156 | G=86
+r370: A=MS | B=Oxford | C=Lafayette | D=October 1, 2026 | E=September 30, 2027 | F=146 | G=68
+r371: A=MS | B=Southaven | C=Desoto | D=October 1, 2026 | E=September 30, 2027 | F=132 | G=68
+r372: A=MS | B=Starkville | C=Oktibbeha | D=October 1, 2026 | E=September 30, 2027 | F=133 | G=68
+r373: A=MT | B=Big Sky / West Yellowstone/Gardiner | C=Gallatin/Park | D=October 1, 2026 | E=May 31, 2027 | F=169 | G=80
+r374: A=MT | B=Big Sky / West Yellowstone/Gardiner | C=Gallatin/Park | D=June 1, 2027 | E=September 30, 2027 | F=326 | G=80
+r375: A=MT | B=Helena | C=Lewis and Clark | D=October 1, 2026 | E=September 30, 2027 | F=140 | G=74
+r376: A=MT | B=Kalispell/Whitefish | C=Flathead | D=October 1, 2026 | E=June 30, 2027 | F=126 | G=80
+r377: A=MT | B=Kalispell/Whitefish | C=Flathead | D=July 1, 2027 | E=September 30, 2027 | F=244 | G=80
+r378: A=MT | B=Missoula | C=Missoula | D=October 1, 2026 | E=May 31, 2027 | F=135 | G=74
+r379: A=MT | B=Missoula | C=Missoula | D=June 1, 2027 | E=September 30, 2027 | F=199 | G=74
+r380: A=NC | B=Asheville | C=Buncombe | D=October 1, 2026 | E=December 31, 2026 | F=145 | G=80
+r381: A=NC | B=Asheville | C=Buncombe | D=January 1, 2027 | E=September 30, 2027 | F=125 | G=80
+r382: A=NC | B=Atlantic Beach / Morehead City | C=Carteret | D=October 1, 2026 | E=October 31, 2026 | F=141 | G=74
+r383: A=NC | B=Atlantic Beach / Morehead City | C=Carteret | D=November 1, 2026 | E=April 30, 2027 | F=123 | G=74
+r384: A=NC | B=Atlantic Beach / Morehead City | C=Carteret | D=May 1, 2027 | E=August 31, 2027 | F=178 | G=74
+r385: A=NC | B=Atlantic Beach / Morehead City | C=Carteret | D=September 1, 2027 | E=September 30, 2027 | F=141 | G=74
+r386: A=NC | B=Chapel Hill | C=Orange | D=October 1, 2026 | E=September 30, 2027 | F=153 | G=80
+r387: A=NC | B=Charlotte | C=Mecklenburg | D=October 1, 2026 | E=September 30, 2027 | F=143 | G=80
+r388: A=NC | B=Durham | C=Durham | D=October 1, 2026 | E=September 30, 2027 | F=124 | G=74
+r389: A=NC | B=Fayetteville | C=Cumberland | D=October 1, 2026 | E=September 30, 2027 | F=129 | G=68
+r390: A=NC | B=Greensboro | C=Guilford | D=October 1, 2026 | E=October 31, 2026 | F=130 | G=74
+r391: A=NC | B=Greensboro | C=Guilford | D=November 1, 2026 | E=March 31, 2027 | F=116 | G=74
+r392: A=NC | B=Greensboro | C=Guilford | D=April 1, 2027 | E=September 30, 2027 | F=130 | G=74
+r393: A=NC | B=Kill Devil Hills | C=Dare | D=October 1, 2026 | E=October 31, 2026 | F=166 | G=74
+r394: A=NC | B=Kill Devil Hills | C=Dare | D=November 1, 2026 | E=March 31, 2027 | F=120 | G=74
+r395: A=NC | B=Kill Devil Hills | C=Dare | D=April 1, 2027 | E=May 31, 2027 | F=190 | G=74
+r396: A=NC | B=Kill Devil Hills | C=Dare | D=June 1, 2027 | E=August 31, 2027 | F=267 | G=74
+r397: A=NC | B=Kill Devil Hills | C=Dare | D=September 1, 2027 | E=September 30, 2027 | F=166 | G=74
+r398: A=NC | B=Raleigh | C=Wake | D=October 1, 2026 | E=September 30, 2027 | F=142 | G=74
+r399: A=NC | B=Wilmington | C=New Hanover | D=October 1, 2026 | E=October 31, 2026 | F=144 | G=74
+r400: A=NC | B=Wilmington | C=New Hanover | D=November 1, 2026 | E=February 28, 2027 | F=113 | G=74
+r401: A=NC | B=Wilmington | C=New Hanover | D=March 1, 2027 | E=May 31, 2027 | F=145 | G=74
+r402: A=NC | B=Wilmington | C=New Hanover | D=June 1, 2027 | E=July 31, 2027 | F=170 | G=74
+r403: A=NC | B=Wilmington | C=New Hanover | D=August 1, 2027 | E=September 30, 2027 | F=144 | G=74
+r404: A=NE | B=Omaha | C=Douglas | D=October 1, 2026 | E=September 30, 2027 | F=128 | G=80
+r405: A=NH | B=Concord | C=Merrimack | D=October 1, 2026 | E=September 30, 2027 | F=127 | G=74
+r406: A=NH | B=Conway | C=Carroll | D=October 1, 2026 | E=October 31, 2026 | F=168 | G=80
+r407: A=NH | B=Conway | C=Carroll | D=November 1, 2026 | E=May 31, 2027 | F=131 | G=80
+r408: A=NH | B=Conway | C=Carroll | D=June 1, 2027 | E=September 30, 2027 | F=168 | G=80
+r409: A=NH | B=Durham | C=Strafford | D=October 1, 2026 | E=May 31, 2027 | F=127 | G=74
+r410: A=NH | B=Durham | C=Strafford | D=June 1, 2027 | E=August 31, 2027 | F=156 | G=74
+r411: A=NH | B=Durham | C=Strafford | D=September 1, 2027 | E=September 30, 2027 | F=127 | G=74
+r412: A=NH | B=Laconia | C=Belknap | D=October 1, 2026 | E=October 31, 2026 | F=191 | G=74
+r413: A=NH | B=Laconia | C=Belknap | D=November 1, 2026 | E=May 31, 2027 | F=145 | G=74
+r414: A=NH | B=Laconia | C=Belknap | D=June 1, 2027 | E=September 30, 2027 | F=191 | G=74
+r415: A=NH | B=Lebanon / Lincoln / West Lebanon | C=Grafton | D=October 1, 2026 | E=October 31, 2026 | F=186 | G=74
+r416: A=NH | B=Lebanon / Lincoln / West Lebanon | C=Grafton | D=November 1, 2026 | E=May 31, 2027 | F=150 | G=74
+r417: A=NH | B=Lebanon / Lincoln / West Lebanon | C=Grafton | D=June 1, 2027 | E=September 30, 2027 | F=186 | G=74
+r418: A=NH | B=Manchester | C=Hillsborough | D=October 1, 2026 | E=September 30, 2027 | F=136 | G=74
+r419: A=NH | B=Portsmouth | C=Rockingham | D=October 1, 2026 | E=October 31, 2026 | F=186 | G=74
+r420: A=NH | B=Portsmouth | C=Rockingham | D=November 1, 2026 | E=May 31, 2027 | F=129 | G=74
+r421: A=NH | B=Portsmouth | C=Rockingham | D=June 1, 2027 | E=September 30, 2027 | F=186 | G=74
+r422: A=NJ | B=Cherry Hill / Moorestown | C=Camden / Burlington | D=October 1, 2026 | E=September 30, 2027 | F=115 | G=80
+r423: A=NJ | B=Eatontown / Freehold | C=Monmouth | D=October 1, 2026 | E=September 30, 2027 | F=148 | G=86
+r424: A=NJ | B=Edison / Piscataway | C=Middlesex | D=October 1, 2026 | E=September 30, 2027 | F=123 | G=80
+r425: A=NJ | B=Flemington | C=Hunterdon | D=October 1, 2026 | E=September 30, 2027 | F=128 | G=80
+r426: A=NJ | B=Newark | C=Essex / Bergen / Hudson / Passaic | D=October 1, 2026 | E=December 31, 2026 | F=175 | G=86
+r427: A=NJ | B=Newark | C=Essex / Bergen / Hudson / Passaic | D=January 1, 2027 | E=August 31, 2027 | F=164 | G=86
+r428: A=NJ | B=Newark | C=Essex / Bergen / Hudson / Passaic | D=September 1, 2027 | E=September 30, 2027 | F=175 | G=86
+r429: A=NJ | B=Parsippany | C=Morris | D=October 1, 2026 | E=September 30, 2027 | F=148 | G=80
+r430: A=NJ | B=Princeton / Trenton | C=Mercer | D=October 1, 2026 | E=September 30, 2027 | F=151 | G=86
+r431: A=NJ | B=Somerset | C=Somerset | D=October 1, 2026 | E=September 30, 2027 | F=147 | G=80
+r432: A=NJ | B=Springfield / Cranford / New Providence | C=Union | D=October 1, 2026 | E=September 30, 2027 | F=141 | G=80
+r433: A=NJ | B=Toms River | C=Ocean | D=October 1, 2026 | E=May 31, 2027 | F=169 | G=74
+r434: A=NJ | B=Toms River | C=Ocean | D=June 1, 2027 | E=August 31, 2027 | F=217 | G=74
+r435: A=NJ | B=Toms River | C=Ocean | D=September 1, 2027 | E=September 30, 2027 | F=169 | G=74
+r436: A=NM | B=Albuquerque | C=Bernalillo | D=October 1, 2026 | E=March 31, 2027 | F=208 | G=80
+r437: A=NM | B=Albuquerque | C=Bernalillo | D=April 1, 2027 | E=September 30, 2027 | F=154 | G=80
+r438: A=NM | B=Carlsbad | C=Eddy | D=October 1, 2026 | E=September 30, 2027 | F=164 | G=74
+r439: A=NM | B=Santa Fe | C=Santa Fe | D=October 1, 2026 | E=October 31, 2026 | F=175 | G=80
+r440: A=NM | B=Santa Fe | C=Santa Fe | D=November 1, 2026 | E=December 31, 2026 | F=148 | G=80
+r441: A=NM | B=Santa Fe | C=Santa Fe | D=January 1, 2027 | E=February 28, 2027 | F=129 | G=80
+r442: A=NM | B=Santa Fe | C=Santa Fe | D=March 1, 2027 | E=September 30, 2027 | F=175 | G=80
+r443: A=NM | B=Taos | C=Taos | D=October 1, 2026 | E=September 30, 2027 | F=128 | G=74
+r444: A=NV | B=Incline Village / Reno / Sparks | C=Washoe | D=October 1, 2026 | E=May 31, 2027 | F=156 | G=80
+r445: A=NV | B=Incline Village / Reno / Sparks | C=Washoe | D=June 1, 2027 | E=August 31, 2027 | F=183 | G=80
+r446: A=NV | B=Incline Village / Reno / Sparks | C=Washoe | D=September 1, 2027 | E=September 30, 2027 | F=156 | G=80
+r447: A=NV | B=Las Vegas | C=Clark | D=October 1, 2026 | E=December 31, 2026 | F=147 | G=86
+r448: A=NV | B=Las Vegas | C=Clark | D=January 1, 2027 | E=March 31, 2027 | F=173 | G=86
+r449: A=NV | B=Las Vegas | C=Clark | D=April 1, 2027 | E=August 31, 2027 | F=120 | G=86
+r450: A=NV | B=Las Vegas | C=Clark | D=September 1, 2027 | E=September 30, 2027 | F=147 | G=86
+r451: A=NY | B=Albany | C=Albany | D=October 1, 2026 | E=September 30, 2027 | F=133 | G=86
+r452: A=NY | B=Binghamton | C=Broome | D=October 1, 2026 | E=September 30, 2027 | F=127 | G=74
+r453: A=NY | B=Buffalo | C=Erie | D=October 1, 2026 | E=September 30, 2027 | F=144 | G=80
+r454: A=NY | B=Floral Park / Garden City / Great Neck | C=Nassau | D=October 1, 2026 | E=September 30, 2027 | F=172 | G=86
+r455: A=NY | B=Glens Falls | C=Warren | D=October 1, 2026 | E=June 30, 2027 | F=121 | G=86
+r456: A=NY | B=Glens Falls | C=Warren | D=July 1, 2027 | E=August 31, 2027 | F=195 | G=86
+r457: A=NY | B=Glens Falls | C=Warren | D=September 1, 2027 | E=September 30, 2027 | F=121 | G=86
+r458: A=NY | B=Ithaca | C=Tompkins | D=October 1, 2026 | E=September 30, 2027 | F=145 | G=80
+r459: A=NY | B=Kingston | C=Ulster | D=October 1, 2026 | E=September 30, 2027 | F=141 | G=86
+r460: A=NY | B=Lake Placid | C=Essex | D=October 1, 2026 | E=February 28, 2027 | F=170 | G=86
+r461: A=NY | B=Lake Placid | C=Essex | D=March 1, 2027 | E=June 30, 2027 | F=145 | G=86
+r462: A=NY | B=Lake Placid | C=Essex | D=July 1, 2027 | E=August 31, 2027 | F=225 | G=86
+r463: A=NY | B=Lake Placid | C=Essex | D=September 1, 2027 | E=September 30, 2027 | F=170 | G=86
+r464: A=NY | B=New York City | C=Bronx / Kings / New York / Queens / Richmond | D=October 1, 2026 | E=December 31, 2026 | F=358 | G=92
+r465: A=NY | B=New York City | C=Bronx / Kings / New York / Queens / Richmond | D=January 1, 2027 | E=February 28, 2027 | F=189 | G=92
+r466: A=NY | B=New York City | C=Bronx / Kings / New York / Queens / Richmond | D=March 1, 2027 | E=June 30, 2027 | F=296 | G=92
+r467: A=NY | B=New York City | C=Bronx / Kings / New York / Queens / Richmond | D=July 1, 2027 | E=August 31, 2027 | F=250 | G=92
+r468: A=NY | B=New York City | C=Bronx / Kings / New York / Queens / Richmond | D=September 1, 2027 | E=September 30, 2027 | F=358 | G=92
+r469: A=NY | B=Niagara Falls | C=Niagara | D=October 1, 2026 | E=May 31, 2027 | F=113 | G=80
+r470: A=NY | B=Niagara Falls | C=Niagara | D=June 1, 2027 | E=August 31, 2027 | F=148 | G=80
+r471: A=NY | B=Niagara Falls | C=Niagara | D=September 1, 2027 | E=September 30, 2027 | F=113 | G=80
+r472: A=NY | B=Nyack / Palisades | C=Rockland | D=October 1, 2026 | E=September 30, 2027 | F=134 | G=80
+r473: A=NY | B=Poughkeepsie | C=Dutchess | D=October 1, 2026 | E=September 30, 2027 | F=124 | G=80
+r474: A=NY | B=Riverhead / Ronkonkoma / Melville | C=Suffolk | D=October 1, 2026 | E=September 30, 2027 | F=163 | G=86
+r475: A=NY | B=Rochester | C=Monroe | D=October 1, 2026 | E=September 30, 2027 | F=136 | G=80
+r476: A=NY | B=Saratoga Springs / Schenectady | C=Saratoga / Schenectady | D=October 1, 2026 | E=June 30, 2027 | F=137 | G=80
+r477: A=NY | B=Saratoga Springs / Schenectady | C=Saratoga / Schenectady | D=July 1, 2027 | E=August 31, 2027 | F=219 | G=80
+r478: A=NY | B=Saratoga Springs / Schenectady | C=Saratoga / Schenectady | D=September 1, 2027 | E=September 30, 2027 | F=137 | G=80
+r479: A=NY | B=Syracuse / Oswego | C=Onondaga / Oswego | D=October 1, 2026 | E=September 30, 2027 | F=136 | G=80
+r480: A=NY | B=Tarrytown / White Plains / New Rochelle | C=Westchester | D=October 1, 2026 | E=September 30, 2027 | F=168 | G=92
+r481: A=NY | B=Troy | C=Rensselaer | D=October 1, 2026 | E=September 30, 2027 | F=129 | G=80
+r482: A=NY | B=West Point | C=Orange | D=October 1, 2026 | E=September 30, 2027 | F=129 | G=80
+r483: A=OH | B=Cincinnati | C=Hamilton / Clermont | D=October 1, 2026 | E=September 30, 2027 | F=170 | G=86
+r484: A=OH | B=Cleveland | C=Cuyahoga | D=October 1, 2026 | E=September 30, 2027 | F=167 | G=80
+r485: A=OH | B=Columbus | C=Franklin | D=October 1, 2026 | E=September 30, 2027 | F=138 | G=80
+r486: A=OH | B=Dayton / Fairborn | C=Greene / Montgomery | D=October 1, 2026 | E=September 30, 2027 | F=120 | G=74
+r487: A=OH | B=Hamilton | C=Butler / Warren | D=October 1, 2026 | E=September 30, 2027 | F=131 | G=74
+r488: A=OH | B=Sandusky | C=Erie | D=October 1, 2026 | E=November 30, 2026 | F=120 | G=68
+r489: A=OH | B=Sandusky | C=Erie | D=December 1, 2026 | E=May 31, 2027 | F=127 | G=68
+r490: A=OH | B=Sandusky | C=Erie | D=June 1, 2027 | E=August 31, 2027 | F=174 | G=68
+r491: A=OH | B=Sandusky | C=Erie | D=September 1, 2027 | E=September 30, 2027 | F=120 | G=68
+r492: A=OK | B=Oklahoma City | C=Oklahoma | D=October 1, 2026 | E=September 30, 2027 | F=121 | G=80
+r493: A=OR | B=Beaverton | C=Washington | D=October 1, 2026 | E=September 30, 2027 | F=138 | G=80
+r494: A=OR | B=Bend | C=Deschutes | D=October 1, 2026 | E=October 31, 2026 | F=154 | G=86
+r495: A=OR | B=Bend | C=Deschutes | D=November 1, 2026 | E=May 31, 2027 | F=123 | G=86
+r496: A=OR | B=Bend | C=Deschutes | D=June 1, 2027 | E=August 31, 2027 | F=195 | G=86
+r497: A=OR | B=Bend | C=Deschutes | D=September 1, 2027 | E=September 30, 2027 | F=154 | G=86
+r498: A=OR | B=Clackamas | C=Clackamas | D=October 1, 2026 | E=September 30, 2027 | F=137 | G=80
+r499: A=OR | B=Eugene / Florence | C=Lane | D=October 1, 2026 | E=May 31, 2027 | F=146 | G=80
+r500: A=OR | B=Eugene / Florence | C=Lane | D=June 1, 2027 | E=July 31, 2027 | F=202 | G=80
+r501: A=OR | B=Eugene / Florence | C=Lane | D=August 1, 2027 | E=September 30, 2027 | F=146 | G=80
+r502: A=OR | B=Lincoln City | C=Lincoln | D=October 1, 2026 | E=June 30, 2027 | F=127 | G=92
+r503: A=OR | B=Lincoln City | C=Lincoln | D=July 1, 2027 | E=August 31, 2027 | F=178 | G=92
+r504: A=OR | B=Lincoln City | C=Lincoln | D=September 1, 2027 | E=September 30, 2027 | F=127 | G=92
+r505: A=OR | B=Portland | C=Multnomah | D=October 1, 2026 | E=September 30, 2027 | F=161 | G=86
+r506: A=OR | B=Seaside | C=Clatsop | D=October 1, 2026 | E=June 30, 2027 | F=145 | G=86
+r507: A=OR | B=Seaside | C=Clatsop | D=July 1, 2027 | E=August 31, 2027 | F=237 | G=86
+r508: A=OR | B=Seaside | C=Clatsop | D=September 1, 2027 | E=September 30, 2027 | F=145 | G=86
+r509: A=PA | B=Bucks | C=Bucks | D=October 1, 2026 | E=September 30, 2027 | F=121 | G=80
+r510: A=PA | B=Chester / Radnor / Essington | C=Delaware | D=October 1, 2026 | E=September 30, 2027 | F=129 | G=80
+r511: A=PA | B=Gettysburg | C=Adams | D=October 1, 2026 | E=September 30, 2027 | F=120 | G=68
+r512: A=PA | B=Harrisburg | C=Dauphin County excluding Hershey | D=October 1, 2026 | E=September 30, 2027 | F=129 | G=74
+r513: A=PA | B=Hershey | C=Hershey | D=October 1, 2026 | E=May 31, 2027 | F=151 | G=80
+r514: A=PA | B=Hershey | C=Hershey | D=June 1, 2027 | E=August 31, 2027 | F=207 | G=80
+r515: A=PA | B=Hershey | C=Hershey | D=September 1, 2027 | E=September 30, 2027 | F=151 | G=80
+r516: A=PA | B=Lancaster | C=Lancaster | D=October 1, 2026 | E=September 30, 2027 | F=125 | G=74
+r517: A=PA | B=Malvern / Frazer / Berwyn | C=Chester | D=October 1, 2026 | E=September 30, 2027 | F=132 | G=80
+r518: A=PA | B=Montgomery | C=Montgomery | D=October 1, 2026 | E=September 30, 2027 | F=129 | G=80
+r519: A=PA | B=Philadelphia | C=Philadelphia | D=October 1, 2026 | E=November 30, 2026 | F=227 | G=92
+r520: A=PA | B=Philadelphia | C=Philadelphia | D=December 1, 2026 | E=June 30, 2027 | F=185 | G=92
+r521: A=PA | B=Philadelphia | C=Philadelphia | D=July 1, 2027 | E=August 31, 2027 | F=174 | G=92
+r522: A=PA | B=Philadelphia | C=Philadelphia | D=September 1, 2027 | E=September 30, 2027 | F=227 | G=92
+r523: A=PA | B=Pittsburgh | C=Allegheny | D=October 1, 2026 | E=September 30, 2027 | F=144 | G=80
+r524: A=PA | B=Reading | C=Berks | D=October 1, 2026 | E=September 30, 2027 | F=122 | G=74
+r525: A=PA | B=State College | C=Centre | D=October 1, 2026 | E=September 30, 2027 | F=132 | G=74
+r526: A=RI | B=Jamestown / Middletown / Newport | C=Newport | D=October 1, 2026 | E=October 31, 2026 | F=236 | G=80
+r527: A=RI | B=Jamestown / Middletown / Newport | C=Newport | D=November 1, 2026 | E=May 31, 2027 | F=150 | G=80
+r528: A=RI | B=Jamestown / Middletown / Newport | C=Newport | D=June 1, 2027 | E=August 31, 2027 | F=274 | G=80
+r529: A=RI | B=Jamestown / Middletown / Newport | C=Newport | D=September 1, 2027 | E=September 30, 2027 | F=236 | G=80
+r530: A=RI | B=Providence / Bristol | C=Providence / Bristol | D=October 1, 2026 | E=September 30, 2027 | F=161 | G=80
+r531: A=SC | B=Charleston | C=Charleston / Berkeley / Dorchester | D=October 1, 2026 | E=October 31, 2026 | F=244 | G=92
+r532: A=SC | B=Charleston | C=Charleston / Berkeley / Dorchester | D=November 1, 2026 | E=February 28, 2027 | F=218 | G=92
+r533: A=SC | B=Charleston | C=Charleston / Berkeley / Dorchester | D=March 1, 2027 | E=May 31, 2027 | F=288 | G=92
+r534: A=SC | B=Charleston | C=Charleston / Berkeley / Dorchester | D=June 1, 2027 | E=September 30, 2027 | F=244 | G=92
+r535: A=SC | B=Columbia | C=Richland / Lexington | D=October 1, 2026 | E=September 30, 2027 | F=115 | G=74
+r536: A=SC | B=Hilton Head | C=Beaufort | D=October 1, 2026 | E=October 31, 2026 | F=171 | G=80
+r537: A=SC | B=Hilton Head | C=Beaufort | D=November 1, 2026 | E=March 31, 2027 | F=132 | G=80
+r538: A=SC | B=Hilton Head | C=Beaufort | D=April 1, 2027 | E=May 31, 2027 | F=207 | G=80
+r539: A=SC | B=Hilton Head | C=Beaufort | D=June 1, 2027 | E=August 31, 2027 | F=226 | G=80
+r540: A=SC | B=Hilton Head | C=Beaufort | D=September 1, 2027 | E=September 30, 2027 | F=171 | G=80
+r541: A=SC | B=Myrtle Beach | C=Horry | D=October 1, 2026 | E=October 31, 2026 | F=135 | G=74
+r542: A=SC | B=Myrtle Beach | C=Horry | D=November 1, 2026 | E=February 28, 2027 | F=113 | G=74
+r543: A=SC | B=Myrtle Beach | C=Horry | D=March 1, 2027 | E=May 31, 2027 | F=147 | G=74
+r544: A=SC | B=Myrtle Beach | C=Horry | D=June 1, 2027 | E=August 31, 2027 | F=202 | G=74
+r545: A=SC | B=Myrtle Beach | C=Horry | D=September 1, 2027 | E=September 30, 2027 | F=135 | G=74
+r546: A=SD | B=Deadwood / Spearfish | C=Lawrence | D=October 1, 2026 | E=May 31, 2027 | F=113 | G=80
+r547: A=SD | B=Deadwood / Spearfish | C=Lawrence | D=June 1, 2027 | E=September 30, 2027 | F=168 | G=80
+r548: A=SD | B=Hot Springs | C=Fall River / Custer | D=October 1, 2026 | E=May 31, 2027 | F=113 | G=74
+r549: A=SD | B=Hot Springs | C=Fall River / Custer | D=June 1, 2027 | E=September 30, 2027 | F=161 | G=74
+r550: A=SD | B=Rapid City | C=Pennington | D=October 1, 2026 | E=May 31, 2027 | F=113 | G=74
+r551: A=SD | B=Rapid City | C=Pennington | D=June 1, 2027 | E=August 31, 2027 | F=173 | G=74
+r552: A=SD | B=Rapid City | C=Pennington | D=September 1, 2027 | E=September 30, 2027 | F=113 | G=74
+r553: A=TN | B=Brentwood / Franklin | C=Williamson | D=October 1, 2026 | E=September 30, 2027 | F=135 | G=86
+r554: A=TN | B=Chattanooga | C=Hamilton | D=October 1, 2026 | E=September 30, 2027 | F=120 | G=74
+r555: A=TN | B=Knoxville | C=Knox | D=October 1, 2026 | E=September 30, 2027 | F=129 | G=74
+r556: A=TN | B=Memphis | C=Shelby | D=October 1, 2026 | E=September 30, 2027 | F=135 | G=74
+r557: A=TN | B=Nashville | C=Davidson | D=October 1, 2026 | E=September 30, 2027 | F=230 | G=86
+r558: A=TX | B=Arlington / Fort Worth / Grapevine | C=Tarrant County / City of Grapevine | D=October 1, 2026 | E=September 30, 2027 | F=192 | G=80
+r559: A=TX | B=Austin | C=Travis | D=October 1, 2026 | E=September 30, 2027 | F=184 | G=80
+r560: A=TX | B=Big Spring | C=Howard | D=October 1, 2026 | E=September 30, 2027 | F=133 | G=68
+r561: A=TX | B=Dallas | C=Dallas | D=October 1, 2026 | E=September 30, 2027 | F=184 | G=80
+r562: A=TX | B=Galveston | C=Galveston | D=October 1, 2026 | E=May 31, 2027 | F=116 | G=74
+r563: A=TX | B=Galveston | C=Galveston | D=June 1, 2027 | E=July 31, 2027 | F=154 | G=74
+r564: A=TX | B=Galveston | C=Galveston | D=August 1, 2027 | E=September 30, 2027 | F=116 | G=74
+r565: A=TX | B=Houston | C=Montgomery / Fort Bend / Harris | D=October 1, 2026 | E=September 30, 2027 | F=133 | G=80
+r566: A=TX | B=Midland / Odessa | C=Midland / Andrews / Ector / Martin | D=October 1, 2026 | E=September 30, 2027 | F=136 | G=74
+r567: A=TX | B=Pecos | C=Reeves | D=October 1, 2026 | E=September 30, 2027 | F=125 | G=74
+r568: A=TX | B=Plano | C=Collin | D=October 1, 2026 | E=September 30, 2027 | F=133 | G=80
+r569: A=TX | B=San Antonio | C=Bexar | D=October 1, 2026 | E=September 30, 2027 | F=149 | G=74
+r570: A=TX | B=South Padre Island | C=Cameron | D=October 1, 2026 | E=February 28, 2027 | F=123 | G=74
+r571: A=TX | B=South Padre Island | C=Cameron | D=March 1, 2027 | E=May 31, 2027 | F=140 | G=74
+r572: A=TX | B=South Padre Island | C=Cameron | D=June 1, 2027 | E=July 31, 2027 | F=160 | G=74
+r573: A=TX | B=South Padre Island | C=Cameron | D=August 1, 2027 | E=September 30, 2027 | F=123 | G=74
+r574: A=UT | B=Moab | C=Grand | D=October 1, 2026 | E=October 31, 2026 | F=223 | G=86
+r575: A=UT | B=Moab | C=Grand | D=November 1, 2026 | E=February 28, 2027 | F=113 | G=86
+r576: A=UT | B=Moab | C=Grand | D=March 1, 2027 | E=June 30, 2027 | F=212 | G=86
+r577: A=UT | B=Moab | C=Grand | D=July 1, 2027 | E=August 31, 2027 | F=165 | G=86
+r578: A=UT | B=Moab | C=Grand | D=September 1, 2027 | E=September 30, 2027 | F=223 | G=86
+r579: A=UT | B=Park City | C=Summit | D=October 1, 2026 | E=November 30, 2026 | F=227 | G=92
+r580: A=UT | B=Park City | C=Summit | D=December 1, 2026 | E=March 31, 2027 | F=499 | G=92
+r581: A=UT | B=Park City | C=Summit | D=April 1, 2027 | E=September 30, 2027 | F=227 | G=92
+r582: A=UT | B=Provo | C=Utah | D=October 1, 2026 | E=September 30, 2027 | F=130 | G=74
+r583: A=UT | B=Salt Lake City | C=Salt Lake / Tooele | D=October 1, 2026 | E=September 30, 2027 | F=152 | G=80
+r584: A=VA | B=Blacksburg | C=Montgomery | D=October 1, 2026 | E=September 30, 2027 | F=126 | G=68
+r585: A=VA | B=Charlottesville | C=City of Charlottesville / Albemarle | D=October 1, 2026 | E=September 30, 2027 | F=142 | G=80
+r586: A=VA | B=Loudoun | C=Loudoun | D=October 1, 2026 | E=September 30, 2027 | F=121 | G=80
+r587: A=VA | B=Lynchburg | C=Campbell / Lynchburg City | D=October 1, 2026 | E=September 30, 2027 | F=124 | G=68
+r588: A=VA | B=Richmond | C=City of Richmond | D=October 1, 2026 | E=September 30, 2027 | F=161 | G=80
+r589: A=VA | B=Roanoke | C=City limits of Roanoke | D=October 1, 2026 | E=September 30, 2027 | F=125 | G=74
+r590: A=VA | B=Virginia Beach | C=City of Virginia Beach | D=October 1, 2026 | E=May 31, 2027 | F=129 | G=74
+r591: A=VA | B=Virginia Beach | C=City of Virginia Beach | D=June 1, 2027 | E=August 31, 2027 | F=212 | G=74
+r592: A=VA | B=Virginia Beach | C=City of Virginia Beach | D=September 1, 2027 | E=September 30, 2027 | F=129 | G=74
+r593: A=VA | B=Wallops Island | C=Accomack | D=October 1, 2026 | E=June 30, 2027 | F=132 | G=68
+r594: A=VA | B=Wallops Island | C=Accomack | D=July 1, 2027 | E=August 31, 2027 | F=262 | G=68
+r595: A=VA | B=Wallops Island | C=Accomack | D=September 1, 2027 | E=September 30, 2027 | F=132 | G=68
+r596: A=VA | B=Williamsburg / York | C=James City / York Counties / City of Williamsburg | D=October 1, 2026 | E=February 28, 2027 | F=113 | G=80
+r597: A=VA | B=Williamsburg / York | C=James City / York Counties / City of Williamsburg | D=March 1, 2027 | E=August 31, 2027 | F=135 | G=80
+r598: A=VA | B=Williamsburg / York | C=James City / York Counties / City of Williamsburg | D=September 1, 2027 | E=September 30, 2027 | F=113 | G=80
+r599: A=VT | B=Burlington | C=Chittenden | D=October 1, 2026 | E=October 31, 2026 | F=214 | G=86
+r600: A=VT | B=Burlington | C=Chittenden | D=November 1, 2026 | E=April 30, 2027 | F=131 | G=86
+r601: A=VT | B=Burlington | C=Chittenden | D=May 1, 2027 | E=July 31, 2027 | F=202 | G=86
+r602: A=VT | B=Burlington | C=Chittenden | D=August 1, 2027 | E=September 30, 2027 | F=214 | G=86
+r603: A=VT | B=Manchester | C=Bennington | D=October 1, 2026 | E=October 31, 2026 | F=223 | G=86
+r604: A=VT | B=Manchester | C=Bennington | D=November 1, 2026 | E=June 30, 2027 | F=171 | G=86
+r605: A=VT | B=Manchester | C=Bennington | D=July 1, 2027 | E=September 30, 2027 | F=223 | G=86
+r606: A=VT | B=Montpelier | C=Washington | D=October 1, 2026 | E=October 31, 2026 | F=227 | G=74
+r607: A=VT | B=Montpelier | C=Washington | D=November 1, 2026 | E=May 31, 2027 | F=167 | G=74
+r608: A=VT | B=Montpelier | C=Washington | D=June 1, 2027 | E=July 31, 2027 | F=209 | G=74
+r609: A=VT | B=Montpelier | C=Washington | D=August 1, 2027 | E=September 30, 2027 | F=227 | G=74
+r610: A=VT | B=Stowe | C=Lamoille | D=October 1, 2026 | E=September 30, 2027 | F=184 | G=86
+r611: A=VT | B=White River Junction | C=Windsor | D=October 1, 2026 | E=October 31, 2026 | F=172 | G=86
+r612: A=VT | B=White River Junction | C=Windsor | D=November 1, 2026 | E=May 31, 2027 | F=134 | G=86
+r613: A=VT | B=White River Junction | C=Windsor | D=June 1, 2027 | E=September 30, 2027 | F=172 | G=86
+r614: A=WA | B=Everett / Lynnwood | C=Snohomish | D=October 1, 2026 | E=May 31, 2027 | F=120 | G=86
+r615: A=WA | B=Everett / Lynnwood | C=Snohomish | D=June 1, 2027 | E=August 31, 2027 | F=147 | G=86
+r616: A=WA | B=Everett / Lynnwood | C=Snohomish | D=September 1, 2027 | E=September 30, 2027 | F=120 | G=86
+r617: A=WA | B=Ocean Shores | C=Grays Harbor | D=October 1, 2026 | E=June 30, 2027 | F=136 | G=86
+r618: A=WA | B=Ocean Shores | C=Grays Harbor | D=July 1, 2027 | E=August 31, 2027 | F=155 | G=86
+r619: A=WA | B=Ocean Shores | C=Grays Harbor | D=September 1, 2027 | E=September 30, 2027 | F=136 | G=86
+r620: A=WA | B=Olympia / Tumwater | C=Thurston | D=October 1, 2026 | E=May 31, 2027 | F=149 | G=80
+r621: A=WA | B=Olympia / Tumwater | C=Thurston | D=June 1, 2027 | E=August 31, 2027 | F=176 | G=80
+r622: A=WA | B=Olympia / Tumwater | C=Thurston | D=September 1, 2027 | E=September 30, 2027 | F=149 | G=80
+r623: A=WA | B=Port Angeles / Port Townsend | C=Clallam / Jefferson | D=October 1, 2026 | E=May 31, 2027 | F=131 | G=92
+r624: A=WA | B=Port Angeles / Port Townsend | C=Clallam / Jefferson | D=June 1, 2027 | E=September 30, 2027 | F=252 | G=92
+r625: A=WA | B=Richland / Pasco | C=Benton / Franklin | D=October 1, 2026 | E=September 30, 2027 | F=136 | G=86
+r626: A=WA | B=Seattle | C=King | D=October 1, 2026 | E=October 31, 2026 | F=255 | G=92
+r627: A=WA | B=Seattle | C=King | D=November 1, 2026 | E=May 31, 2027 | F=188 | G=92
+r628: A=WA | B=Seattle | C=King | D=June 1, 2027 | E=September 30, 2027 | F=255 | G=92
+r629: A=WA | B=Spokane | C=Spokane | D=October 1, 2026 | E=September 30, 2027 | F=126 | G=86
+r630: A=WA | B=Tacoma | C=Pierce | D=October 1, 2026 | E=September 30, 2027 | F=143 | G=86
+r631: A=WA | B=Vancouver | C=Clark / Cowlitz / Skamania | D=October 1, 2026 | E=September 30, 2027 | F=161 | G=86
+r632: A=WI | B=Madison | C=Dane | D=October 1, 2026 | E=October 31, 2026 | F=138 | G=80
+r633: A=WI | B=Madison | C=Dane | D=November 1, 2026 | E=March 31, 2027 | F=113 | G=80
+r634: A=WI | B=Madison | C=Dane | D=April 1, 2027 | E=September 30, 2027 | F=138 | G=80
+r635: A=WI | B=Milwaukee | C=Milwaukee | D=October 1, 2026 | E=September 30, 2027 | F=144 | G=80
+r636: A=WI | B=Sturgeon Bay | C=Door | D=October 1, 2026 | E=October 31, 2026 | F=139 | G=80
+r637: A=WI | B=Sturgeon Bay | C=Door | D=November 1, 2026 | E=May 31, 2027 | F=113 | G=80
+r638: A=WI | B=Sturgeon Bay | C=Door | D=June 1, 2027 | E=September 30, 2027 | F=139 | G=80
+r639: A=WV | B=Charles Town | C=Jefferson | D=October 1, 2026 | E=September 30, 2027 | F=128 | G=68
+r640: A=WV | B=Charleston | C=Kanawha | D=October 1, 2026 | E=September 30, 2027 | F=117 | G=68
+r641: A=WY | B=Cody | C=Park | D=October 1, 2026 | E=May 31, 2027 | F=128 | G=74
+r642: A=WY | B=Cody | C=Park | D=June 1, 2027 | E=September 30, 2027 | F=213 | G=74
+r643: A=WY | B=Jackson / Pinedale | C=Teton / Sublette | D=October 1, 2026 | E=May 31, 2027 | F=215 | G=92
+r644: A=WY | B=Jackson / Pinedale | C=Teton / Sublette | D=June 1, 2027 | E=September 30, 2027 | F=441 | G=92

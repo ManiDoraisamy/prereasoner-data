@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_buffalony_gov_annual_average_daily_traffic_volume_coun.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 28567,
+   "cols": 13,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 13579
+}

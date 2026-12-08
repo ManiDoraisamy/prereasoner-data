@@ -1,0 +1,66 @@
+{
+ "id": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20",
+ "file": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx",
+ "questions": [
+  {
+   "question": "Which reporting plant distributed the largest total tonnage of fertilizer in Florida during the 2025\u20132026 fiscal year?",
+   "sheet": "Tons_Dist_List",
+   "kind": "lookup",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "WEDGWORTH'S INC",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx', sheet_name='Tons_Dist_List', header=None)\nheader_row = df[df[0].astype(str).str.contains('Licensee', na=False)].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndata = data[data['Licensee #'].notna() & ~data['Reporting Plant'].str.contains('Total', na=False)]\ndata['Year Total'] = pd.to_numeric(data['Year Total'], errors='coerce')\nresult = str(data.loc[data['Year Total'].idxmax(), 'Reporting Plant']).strip()",
+   "qid": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20#1"
+  },
+  {
+   "question": "did any individual facility distribute more than 200000 tons of fertilizer in fiscal year 2025-2026",
+   "sheet": "Tons_Dist_List",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx', sheet_name='Tons_Dist_List', header=None)\nheader_row = df[df[0].astype(str).str.contains('Licensee', na=False)].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndata = data[data['Licensee #'].notna() & ~data['Reporting Plant'].str.contains('Total', na=False)]\nyear_total = pd.to_numeric(data['Year Total'], errors='coerce')\nresult = 'yes' if (year_total > 200000).any() else 'no'",
+   "qid": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20#2"
+  },
+  {
+   "question": "number of reporting plants with over 50000 tons distributed in fiscal year 2025-2026",
+   "sheet": "Tons_Dist_List",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx', sheet_name='Tons_Dist_List', header=None)\nheader_row = df[df[0].astype(str).str.contains('Licensee', na=False)].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndata = data[data['Licensee #'].notna() & ~data['Reporting Plant'].str.contains('Total', na=False)]\nyear_total = pd.to_numeric(data['Year Total'], errors='coerce')\nresult = int((year_total > 50000).sum())",
+   "qid": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20#3"
+  },
+  {
+   "question": "average annual fertilizer tonnage across all nutrien ag solutions facilities rounded to two decimal places",
+   "sheet": "Tons_Dist_List",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "18860.31",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx', sheet_name='Tons_Dist_List', header=None)\nheader_row = df[df[0].astype(str).str.contains('Licensee', na=False)].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndata = data[data['Licensee #'].notna() & ~data['Reporting Plant'].str.contains('Total', na=False)]\nnutrien = data[data['Reporting Plant'].str.contains('Nutrien Ag Solutions', na=False)]\nresult = round(float(pd.to_numeric(nutrien['Year Total'], errors='coerce').mean()), 2)",
+   "qid": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20#4"
+  },
+  {
+   "question": "What was the combined volume of fertilizer in tons distributed by all individual reporting plants that each handled over 50,000 tons during the 2025\u20132026 fiscal year?",
+   "sheet": "Tons_Dist_List",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "742324.98",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx', sheet_name='Tons_Dist_List', header=None)\nheader_row = df[df[0].astype(str).str.contains('Licensee', na=False)].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndata = data[data['Licensee #'].notna() & ~data['Reporting Plant'].str.contains('Total', na=False)]\nyear_total = pd.to_numeric(data['Year Total'], errors='coerce')\nresult = float(year_total[year_total > 50000].sum())",
+   "qid": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20#5"
+  },
+  {
+   "question": "Across all licensed facilities of Howard Fertilizer & Chemical Co., Inc., what was the total fertilizer tonnage distributed during the 2025\u20132026 fiscal year?",
+   "sheet": "Tons_Dist_List",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "140958.74",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20.xlsx', sheet_name='Tons_Dist_List', header=None)\nheader_row = df[df[0].astype(str).str.contains('Licensee', na=False)].index[0]\ndata = df.iloc[header_row + 1:].copy()\ndata.columns = [str(c).replace('\\n', ' ').strip() for c in df.iloc[header_row]]\ndata = data[data['Licensee #'].notna() & ~data['Reporting Plant'].str.contains('Total', na=False)]\nhoward = data[data['Reporting Plant'].str.contains('HOWARD FERTILIZER & CHEMICAL CO., INC.', case=False, na=False)]\nresult = float(pd.to_numeric(howard['Year Total'], errors='coerce').sum())",
+   "qid": "nr_fdacs_gov_florida_fertilizer_report_fiscal_year_20#6"
+  }
+ ]
+}

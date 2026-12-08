@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_somervillema_bicycle_pedestrian_counts.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 2532,
+   "cols": 8,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 9279
+}

@@ -1,0 +1,1108 @@
+FILE nr_data_providenceri_total_municipal_electricity_use_fy2010_f.csv (CSV). pandas.read_csv gives 1104 data rows x 4 columns.
+Columns and pandas dtypes: Property (str); Department (str); Fiscal Year Ending (str); Energy use (kwh) (int64)
+(whole sheet shown; r1 is the CSV header line; r2 is pandas index 0)
+r1: A=Property | B=Department | C=Fiscal Year Ending | D=Energy use (kwh)
+r2: A=Abbott Park | B=Parks | C=06/30/2010 12:00:00 AM | D=2178
+r3: A=Abbott Park | B=Parks | C=06/30/2011 12:00:00 AM | D=2530
+r4: A=Abbott Park | B=Parks | C=06/30/2012 12:00:00 AM | D=2545
+r5: A=Abbott Park | B=Parks | C=06/30/2013 12:00:00 AM | D=2556
+r6: A=Abbott Park | B=Parks | C=06/30/2014 12:00:00 AM | D=2615
+r7: A=Abbott Park | B=Parks | C=06/30/2015 12:00:00 AM | D=2385
+r8: A=Abbott Park | B=Parks | C=06/30/2016 12:00:00 AM | D=2226
+r9: A=Admiral Street Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=61143
+r10: A=Admiral Street Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=85418
+r11: A=Admiral Street Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=74594
+r12: A=Admiral Street Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=71684
+r13: A=Admiral Street Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=70050
+r14: A=Admiral Street Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=74204
+r15: A=Admiral Street Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=82792
+r16: A=Alan Shawn Feinstein Elementary School @ Broad Street | B=School | C=06/30/2010 12:00:00 AM | D=122120
+r17: A=Alan Shawn Feinstein Elementary School @ Broad Street | B=School | C=06/30/2011 12:00:00 AM | D=134200
+r18: A=Alan Shawn Feinstein Elementary School @ Broad Street | B=School | C=06/30/2012 12:00:00 AM | D=116000
+r19: A=Alan Shawn Feinstein Elementary School @ Broad Street | B=School | C=06/30/2013 12:00:00 AM | D=113000
+r20: A=Alan Shawn Feinstein Elementary School @ Broad Street | B=School | C=06/30/2014 12:00:00 AM | D=126800
+r21: A=Alan Shawn Feinstein Elementary School @ Broad Street | B=School | C=06/30/2015 12:00:00 AM | D=129280
+r22: A=Alan Shawn Feinstein Elementary School @ Broad Street | B=School | C=06/30/2016 12:00:00 AM | D=123880
+r23: A=Allens Avenue Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=68200
+r24: A=Allens Avenue Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=73800
+r25: A=Allens Avenue Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=77200
+r26: A=Allens Avenue Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=69800
+r27: A=Allens Avenue Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=54880
+r28: A=Allens Avenue Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=44600
+r29: A=Allens Avenue Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=49520
+r30: A=Amos Earley Park | B=Parks | C=06/30/2010 12:00:00 AM | D=0
+r31: A=Amos Earley Park | B=Parks | C=06/30/2011 12:00:00 AM | D=0
+r32: A=Amos Earley Park | B=Parks | C=06/30/2012 12:00:00 AM | D=0
+r33: A=Amos Earley Park | B=Parks | C=06/30/2013 12:00:00 AM | D=0
+r34: A=Amos Earley Park | B=Parks | C=06/30/2014 12:00:00 AM | D=0
+r35: A=Amos Earley Park | B=Parks | C=06/30/2015 12:00:00 AM | D=0
+r36: A=Amos Earley Park | B=Parks | C=06/30/2016 12:00:00 AM | D=0
+r37: A=Anthony Carnevale Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=590250
+r38: A=Anthony Carnevale Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=678750
+r39: A=Anthony Carnevale Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=678000
+r40: A=Anthony Carnevale Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=591000
+r41: A=Anthony Carnevale Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=585000
+r42: A=Anthony Carnevale Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=574500
+r43: A=Anthony Carnevale Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=573000
+r44: A=Aramark/Gilbane Building | B=School | C=06/30/2010 12:00:00 AM | D=73040
+r45: A=Aramark/Gilbane Building | B=School | C=06/30/2011 12:00:00 AM | D=77080
+r46: A=Aramark/Gilbane Building | B=School | C=06/30/2012 12:00:00 AM | D=76680
+r47: A=Aramark/Gilbane Building | B=School | C=06/30/2013 12:00:00 AM | D=57960
+r48: A=Ardoene Park | B=Parks | C=06/30/2010 12:00:00 AM | D=4790
+r49: A=Ardoene Park | B=Parks | C=06/30/2011 12:00:00 AM | D=11256
+r50: A=Ardoene Park | B=Parks | C=06/30/2012 12:00:00 AM | D=5079
+r51: A=Ardoene Park | B=Parks | C=06/30/2013 12:00:00 AM | D=9000
+r52: A=Ardoene Park | B=Parks | C=06/30/2014 12:00:00 AM | D=6553
+r53: A=Ardoene Park | B=Parks | C=06/30/2015 12:00:00 AM | D=3965
+r54: A=Ardoene Park | B=Parks | C=06/30/2016 12:00:00 AM | D=3854
+r55: A=Asa Messer Annex (WSPC) | B=School | C=06/30/2010 12:00:00 AM | D=57533
+r56: A=Asa Messer Annex (WSPC) | B=School | C=06/30/2011 12:00:00 AM | D=51885
+r57: A=Asa Messer Annex (WSPC) | B=School | C=06/30/2012 12:00:00 AM | D=37777
+r58: A=Asa Messer Annex (WSPC) | B=School | C=06/30/2013 12:00:00 AM | D=17111
+r59: A=Asa Messer Annex (WSPC) | B=School | C=06/30/2014 12:00:00 AM | D=17508
+r60: A=Asa Messer Annex (WSPC) | B=School | C=06/30/2015 12:00:00 AM | D=19197
+r61: A=Asa Messer Annex (WSPC) | B=School | C=06/30/2016 12:00:00 AM | D=16505
+r62: A=Asa Messer Elementary School (Old) | B=School | C=06/30/2010 12:00:00 AM | D=200959
+r63: A=Asa Messer Elementary School (Old) | B=School | C=06/30/2011 12:00:00 AM | D=171791
+r64: A=Asa Messer Elementary School (Old) | B=School | C=06/30/2012 12:00:00 AM | D=21430
+r65: A=Asa Messer Elementary School @ S. W. Bridgham | B=School | C=06/30/2010 12:00:00 AM | D=554800
+r66: A=Asa Messer Elementary School @ S. W. Bridgham | B=School | C=06/30/2011 12:00:00 AM | D=544000
+r67: A=Asa Messer Elementary School @ S. W. Bridgham | B=School | C=06/30/2012 12:00:00 AM | D=610800
+r68: A=Asa Messer Elementary School @ S. W. Bridgham | B=School | C=06/30/2013 12:00:00 AM | D=595200
+r69: A=Asa Messer Elementary School @ S. W. Bridgham | B=School | C=06/30/2014 12:00:00 AM | D=629200
+r70: A=Asa Messer Elementary School @ S. W. Bridgham | B=School | C=06/30/2015 12:00:00 AM | D=584400
+r71: A=Asa Messer Elementary School @ S. W. Bridgham | B=School | C=06/30/2016 12:00:00 AM | D=549200
+r72: A=Ascham Street Park | B=Parks | C=06/30/2010 12:00:00 AM | D=23371
+r73: A=Ascham Street Park | B=Parks | C=06/30/2011 12:00:00 AM | D=29402
+r74: A=Ascham Street Park | B=Parks | C=06/30/2012 12:00:00 AM | D=53143
+r75: A=Ascham Street Park | B=Parks | C=06/30/2013 12:00:00 AM | D=41227
+r76: A=Ascham Street Park | B=Parks | C=06/30/2014 12:00:00 AM | D=13581
+r77: A=Ascham Street Park | B=Parks | C=06/30/2015 12:00:00 AM | D=16719
+r78: A=Ascham Street Park | B=Parks | C=06/30/2016 12:00:00 AM | D=9637
+r79: A=Assorted Traffic Lights | B=City | C=06/30/2010 12:00:00 AM | D=72198
+r80: A=Assorted Traffic Lights | B=City | C=06/30/2011 12:00:00 AM | D=52018
+r81: A=Assorted Traffic Lights | B=City | C=06/30/2012 12:00:00 AM | D=50816
+r82: A=Assorted Traffic Lights | B=City | C=06/30/2013 12:00:00 AM | D=48468
+r83: A=Assorted Traffic Lights | B=City | C=06/30/2014 12:00:00 AM | D=49180
+r84: A=Assorted Traffic Lights | B=City | C=06/30/2015 12:00:00 AM | D=52769
+r85: A=Assorted Traffic Lights | B=City | C=06/30/2016 12:00:00 AM | D=52081
+r86: A=Atwells Avenue Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=59120
+r87: A=Atwells Avenue Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=58419
+r88: A=Atwells Avenue Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=64609
+r89: A=Atwells Avenue Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=62018
+r90: A=Atwells Avenue Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=58367
+r91: A=Atwells Avenue Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=58512
+r92: A=Atwells Avenue Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=58812
+r93: A=B. Jae Clanton Complex | B=School | C=06/30/2010 12:00:00 AM | D=603800
+r94: A=B. Jae Clanton Complex | B=School | C=06/30/2011 12:00:00 AM | D=646400
+r95: A=B. Jae Clanton Complex | B=School | C=06/30/2012 12:00:00 AM | D=618400
+r96: A=B. Jae Clanton Complex | B=School | C=06/30/2013 12:00:00 AM | D=599200
+r97: A=B. Jae Clanton Complex | B=School | C=06/30/2014 12:00:00 AM | D=626200
+r98: A=B. Jae Clanton Complex | B=School | C=06/30/2015 12:00:00 AM | D=614200
+r99: A=B. Jae Clanton Complex | B=School | C=06/30/2016 12:00:00 AM | D=550200
+r100: A=Bank of America Skating Center | B=Parks | C=06/30/2010 12:00:00 AM | D=554400
+r101: A=Bank of America Skating Center | B=Parks | C=06/30/2011 12:00:00 AM | D=561900
+r102: A=Bank of America Skating Center | B=Parks | C=06/30/2012 12:00:00 AM | D=577700
+r103: A=Bank of America Skating Center | B=Parks | C=06/30/2013 12:00:00 AM | D=523000
+r104: A=Bank of America Skating Center | B=Parks | C=06/30/2014 12:00:00 AM | D=541300
+r105: A=Bank of America Skating Center | B=Parks | C=06/30/2015 12:00:00 AM | D=519500
+r106: A=Bank of America Skating Center | B=Parks | C=06/30/2016 12:00:00 AM | D=505900
+r107: A=Billy Taylor Park | B=Parks | C=06/30/2010 12:00:00 AM | D=9603
+r108: A=Billy Taylor Park | B=Parks | C=06/30/2011 12:00:00 AM | D=7724
+r109: A=Billy Taylor Park | B=Parks | C=06/30/2012 12:00:00 AM | D=4876
+r110: A=Billy Taylor Park | B=Parks | C=06/30/2013 12:00:00 AM | D=5004
+r111: A=Billy Taylor Park | B=Parks | C=06/30/2014 12:00:00 AM | D=3670
+r112: A=Billy Taylor Park | B=Parks | C=06/30/2015 12:00:00 AM | D=4106
+r113: A=Billy Taylor Park | B=Parks | C=06/30/2016 12:00:00 AM | D=3386
+r114: A=Biltmore Park | B=Parks | C=06/30/2010 12:00:00 AM | D=4572
+r115: A=Biltmore Park | B=Parks | C=06/30/2011 12:00:00 AM | D=7224
+r116: A=Biltmore Park | B=Parks | C=06/30/2012 12:00:00 AM | D=4933
+r117: A=Biltmore Park | B=Parks | C=06/30/2013 12:00:00 AM | D=3705
+r118: A=Biltmore Park | B=Parks | C=06/30/2014 12:00:00 AM | D=3837
+r119: A=Biltmore Park | B=Parks | C=06/30/2015 12:00:00 AM | D=2342
+r120: A=Biltmore Park | B=Parks | C=06/30/2016 12:00:00 AM | D=2227
+r121: A=Botanical Center | B=Roger Williams Park | C=06/30/2010 12:00:00 AM | D=0
+r122: A=Botanical Center | B=Roger Williams Park | C=06/30/2011 12:00:00 AM | D=0
+r123: A=Botanical Center | B=Roger Williams Park | C=06/30/2012 12:00:00 AM | D=0
+r124: A=Botanical Center | B=Roger Williams Park | C=06/30/2013 12:00:00 AM | D=0
+r125: A=Botanical Center | B=Roger Williams Park | C=06/30/2014 12:00:00 AM | D=0
+r126: A=Botanical Center | B=Roger Williams Park | C=06/30/2015 12:00:00 AM | D=0
+r127: A=Botanical Center | B=Roger Williams Park | C=06/30/2016 12:00:00 AM | D=411
+r128: A=Bough Street Building | B=City | C=06/30/2010 12:00:00 AM | D=11950
+r129: A=Bough Street Building | B=City | C=06/30/2011 12:00:00 AM | D=11914
+r130: A=Bough Street Building | B=City | C=06/30/2012 12:00:00 AM | D=11983
+r131: A=Bough Street Building | B=City | C=06/30/2013 12:00:00 AM | D=12015
+r132: A=Bough Street Building | B=City | C=06/30/2014 12:00:00 AM | D=11909
+r133: A=Bough Street Building | B=City | C=06/30/2015 12:00:00 AM | D=11939
+r134: A=Bough Street Building | B=City | C=06/30/2016 12:00:00 AM | D=11941
+r135: A=Branch Avenue Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=93363
+r136: A=Branch Avenue Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=99891
+r137: A=Branch Avenue Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=97583
+r138: A=City Hall | B=City | C=06/30/2015 12:00:00 AM | D=560000
+r139: A=Branch Avenue Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=99871
+r140: A=Branch Avenue Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=91147
+r141: A=Branch Avenue Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=89674
+r142: A=Branch Avenue Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=97525
+r143: A=Broad Street Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=69511
+r144: A=Broad Street Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=65503
+r145: A=Broad Street Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=65638
+r146: A=Broad Street Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=69550
+r147: A=Broad Street Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=68740
+r148: A=Broad Street Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=69440
+r149: A=Broad Street Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=69282
+r150: A=Brook Street Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=58912
+r151: A=Brook Street Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=57542
+r152: A=Brook Street Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=60726
+r153: A=Brook Street Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=58535
+r154: A=Brook Street Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=59021
+r155: A=Brook Street Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=51800
+r156: A=Brook Street Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=56222
+r157: A=Burnside Park | B=Parks | C=06/30/2010 12:00:00 AM | D=12532
+r158: A=Burnside Park | B=Parks | C=06/30/2011 12:00:00 AM | D=15714
+r159: A=Burnside Park | B=Parks | C=06/30/2012 12:00:00 AM | D=21146
+r160: A=Burnside Park | B=Parks | C=06/30/2013 12:00:00 AM | D=27461
+r161: A=Burnside Park | B=Parks | C=06/30/2014 12:00:00 AM | D=35354
+r162: A=Burnside Park | B=Parks | C=06/30/2015 12:00:00 AM | D=27278
+r163: A=Burnside Park | B=Parks | C=06/30/2016 12:00:00 AM | D=33960
+r164: A=Bus Drivers Lounge | B=Parks | C=06/30/2010 12:00:00 AM | D=12929
+r165: A=Bus Drivers Lounge | B=Parks | C=06/30/2011 12:00:00 AM | D=16976
+r166: A=Bus Drivers Lounge | B=Parks | C=06/30/2012 12:00:00 AM | D=12718
+r167: A=Bus Drivers Lounge | B=Parks | C=06/30/2013 12:00:00 AM | D=15407
+r168: A=Bus Drivers Lounge | B=Parks | C=06/30/2014 12:00:00 AM | D=17066
+r169: A=Bus Drivers Lounge | B=Parks | C=06/30/2015 12:00:00 AM | D=18188
+r170: A=Bus Drivers Lounge | B=Parks | C=06/30/2016 12:00:00 AM | D=16006
+r171: A=Camp Cronin | B=Parks | C=06/30/2010 12:00:00 AM | D=4530
+r172: A=Camp Cronin | B=Parks | C=06/30/2011 12:00:00 AM | D=3143
+r173: A=Camp Cronin | B=Parks | C=06/30/2012 12:00:00 AM | D=5505
+r174: A=Camp Cronin | B=Parks | C=06/30/2013 12:00:00 AM | D=4491
+r175: A=Camp Cronin | B=Parks | C=06/30/2014 12:00:00 AM | D=3780
+r176: A=Camp Cronin | B=Parks | C=06/30/2015 12:00:00 AM | D=29777
+r177: A=Camp Cronin | B=Parks | C=06/30/2016 12:00:00 AM | D=30413
+r178: A=Carl G. Lauro Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=238720
+r179: A=Carl G. Lauro Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=212480
+r180: A=Carl G. Lauro Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=230080
+r181: A=Carl G. Lauro Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=189280
+r182: A=Carl G. Lauro Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=202000
+r183: A=Carl G. Lauro Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=208080
+r184: A=Carl G. Lauro Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=202800
+r185: A=Carousel | B=Roger Williams Park | C=06/30/2010 12:00:00 AM | D=104369
+r186: A=Carousel | B=Roger Williams Park | C=06/30/2011 12:00:00 AM | D=98041
+r187: A=Carousel | B=Roger Williams Park | C=06/30/2012 12:00:00 AM | D=95927
+r188: A=Carousel | B=Roger Williams Park | C=06/30/2013 12:00:00 AM | D=72398
+r189: A=Carousel | B=Roger Williams Park | C=06/30/2014 12:00:00 AM | D=27096
+r190: A=Carousel | B=Roger Williams Park | C=06/30/2015 12:00:00 AM | D=29431
+r191: A=Carousel | B=Roger Williams Park | C=06/30/2016 12:00:00 AM | D=19486
+r192: A=Casino | B=Roger Williams Park | C=06/30/2010 12:00:00 AM | D=167680
+r193: A=Casino | B=Roger Williams Park | C=06/30/2011 12:00:00 AM | D=187280
+r194: A=Casino | B=Roger Williams Park | C=06/30/2012 12:00:00 AM | D=150640
+r195: A=Casino | B=Roger Williams Park | C=06/30/2013 12:00:00 AM | D=167920
+r196: A=Casino | B=Roger Williams Park | C=06/30/2014 12:00:00 AM | D=173520
+r197: A=Casino | B=Roger Williams Park | C=06/30/2015 12:00:00 AM | D=248800
+r198: A=Casino | B=Roger Williams Park | C=06/30/2016 12:00:00 AM | D=173040
+r199: A=Cathedral Square | B=Parks | C=06/30/2010 12:00:00 AM | D=49350
+r200: A=Cathedral Square | B=Parks | C=06/30/2011 12:00:00 AM | D=37190
+r201: A=Cathedral Square | B=Parks | C=06/30/2012 12:00:00 AM | D=31190
+r202: A=Cathedral Square | B=Parks | C=06/30/2013 12:00:00 AM | D=25980
+r203: A=Cathedral Square | B=Parks | C=06/30/2014 12:00:00 AM | D=22120
+r204: A=Cathedral Square | B=Parks | C=06/30/2015 12:00:00 AM | D=41780
+r205: A=Cathedral Square | B=Parks | C=06/30/2016 12:00:00 AM | D=29000
+r206: A=Central High School/Classical High School | B=School | C=06/30/2010 12:00:00 AM | D=2678900
+r207: A=Central High School/Classical High School | B=School | C=06/30/2011 12:00:00 AM | D=3094457
+r208: A=Central High School/Classical High School | B=School | C=06/30/2012 12:00:00 AM | D=2976300
+r209: A=Central High School/Classical High School | B=School | C=06/30/2013 12:00:00 AM | D=2593600
+r210: A=Central High School/Classical High School | B=School | C=06/30/2014 12:00:00 AM | D=2480800
+r211: A=Central High School/Classical High School | B=School | C=06/30/2015 12:00:00 AM | D=2057200
+r212: A=Central High School/Classical High School | B=School | C=06/30/2016 12:00:00 AM | D=2147800
+r213: A=Central Supply | B=School | C=06/30/2010 12:00:00 AM | D=57840
+r214: A=Central Supply | B=School | C=06/30/2011 12:00:00 AM | D=60560
+r215: A=Central Supply | B=School | C=06/30/2012 12:00:00 AM | D=71280
+r216: A=Central Supply | B=School | C=06/30/2013 12:00:00 AM | D=90480
+r217: A=Central Supply | B=School | C=06/30/2014 12:00:00 AM | D=102240
+r218: A=Central Supply | B=School | C=06/30/2015 12:00:00 AM | D=85920
+r219: A=Central Supply | B=School | C=06/30/2016 12:00:00 AM | D=76400
+r220: A=Cerbo Memorial Square | B=Parks | C=06/30/2010 12:00:00 AM | D=2909
+r221: A=Cerbo Memorial Square | B=Parks | C=06/30/2011 12:00:00 AM | D=2163
+r222: A=Cerbo Memorial Square | B=Parks | C=06/30/2012 12:00:00 AM | D=5529
+r223: A=Cerbo Memorial Square | B=Parks | C=06/30/2013 12:00:00 AM | D=4433
+r224: A=Cerbo Memorial Square | B=Parks | C=06/30/2014 12:00:00 AM | D=3306
+r225: A=Cerbo Memorial Square | B=Parks | C=06/30/2015 12:00:00 AM | D=3440
+r226: A=Cerbo Memorial Square | B=Parks | C=06/30/2016 12:00:00 AM | D=3469
+r227: A=City Hall | B=City | C=06/30/2010 12:00:00 AM | D=724400
+r228: A=City Hall | B=City | C=06/30/2011 12:00:00 AM | D=741600
+r229: A=City Hall | B=City | C=06/30/2012 12:00:00 AM | D=705680
+r230: A=City Hall | B=City | C=06/30/2013 12:00:00 AM | D=624800
+r231: A=City Hall | B=City | C=06/30/2014 12:00:00 AM | D=580800
+r232: A=City Hall | B=City | C=06/30/2016 12:00:00 AM | D=499600
+r233: A=Collyer Park | B=Parks | C=06/30/2010 12:00:00 AM | D=11430
+r234: A=Collyer Park | B=Parks | C=06/30/2011 12:00:00 AM | D=27420
+r235: A=Collyer Park | B=Parks | C=06/30/2012 12:00:00 AM | D=26007
+r236: A=Collyer Park | B=Parks | C=06/30/2013 12:00:00 AM | D=27476
+r237: A=Collyer Park | B=Parks | C=06/30/2014 12:00:00 AM | D=21527
+r238: A=Collyer Park | B=Parks | C=06/30/2015 12:00:00 AM | D=17970
+r239: A=Collyer Park | B=Parks | C=06/30/2016 12:00:00 AM | D=16230
+r240: A=Columbia Park | B=Parks | C=06/30/2010 12:00:00 AM | D=1524
+r241: A=Columbia Park | B=Parks | C=06/30/2011 12:00:00 AM | D=1538
+r242: A=Columbia Park | B=Parks | C=06/30/2012 12:00:00 AM | D=1517
+r243: A=Columbia Park | B=Parks | C=06/30/2013 12:00:00 AM | D=1485
+r244: A=Columbia Park | B=Parks | C=06/30/2014 12:00:00 AM | D=1474
+r245: A=Columbia Park | B=Parks | C=06/30/2015 12:00:00 AM | D=1520
+r246: A=Columbia Park | B=Parks | C=06/30/2016 12:00:00 AM | D=1510
+r247: A=Conley Stadium | B=City | C=06/30/2010 12:00:00 AM | D=126720
+r248: A=Conley Stadium | B=City | C=06/30/2011 12:00:00 AM | D=131840
+r249: A=Conley Stadium | B=City | C=06/30/2012 12:00:00 AM | D=184480
+r250: A=Conley Stadium | B=City | C=06/30/2013 12:00:00 AM | D=199360
+r251: A=Conley Stadium | B=City | C=06/30/2014 12:00:00 AM | D=204640
+r252: A=Conley Stadium | B=City | C=06/30/2015 12:00:00 AM | D=222880
+r253: A=Conley Stadium | B=City | C=06/30/2016 12:00:00 AM | D=201440
+r254: A=Corliss Landing | B=Parks | C=06/30/2010 12:00:00 AM | D=2372
+r255: A=Corliss Landing | B=Parks | C=06/30/2011 12:00:00 AM | D=42
+r256: A=Corliss Landing | B=Parks | C=06/30/2012 12:00:00 AM | D=33
+r257: A=Corliss Landing | B=Parks | C=06/30/2013 12:00:00 AM | D=0
+r258: A=Corliss Landing | B=Parks | C=06/30/2014 12:00:00 AM | D=0
+r259: A=Corliss Landing | B=Parks | C=06/30/2015 12:00:00 AM | D=0
+r260: A=Corliss Landing | B=Parks | C=06/30/2016 12:00:00 AM | D=0
+r261: A=Dalrymple Boathouse | B=Roger Williams Park | C=06/30/2010 12:00:00 AM | D=64000
+r262: A=Dalrymple Boathouse | B=Roger Williams Park | C=06/30/2011 12:00:00 AM | D=67000
+r263: A=Dalrymple Boathouse | B=Roger Williams Park | C=06/30/2012 12:00:00 AM | D=62480
+r264: A=Dalrymple Boathouse | B=Roger Williams Park | C=06/30/2013 12:00:00 AM | D=65680
+r265: A=Dalrymple Boathouse | B=Roger Williams Park | C=06/30/2014 12:00:00 AM | D=64440
+r266: A=Dalrymple Boathouse | B=Roger Williams Park | C=06/30/2015 12:00:00 AM | D=66320
+r267: A=Dalrymple Boathouse | B=Roger Williams Park | C=06/30/2016 12:00:00 AM | D=65080
+r268: A=Davey Lopes Recreation Center | B=City | C=06/30/2010 12:00:00 AM | D=93826
+r269: A=Davey Lopes Recreation Center | B=City | C=06/30/2011 12:00:00 AM | D=88715
+r270: A=Davey Lopes Recreation Center | B=City | C=06/30/2012 12:00:00 AM | D=82813
+r271: A=Davey Lopes Recreation Center | B=City | C=06/30/2013 12:00:00 AM | D=89602
+r272: A=Davey Lopes Recreation Center | B=City | C=06/30/2014 12:00:00 AM | D=64716
+r273: A=Davey Lopes Recreation Center | B=City | C=06/30/2015 12:00:00 AM | D=75047
+r274: A=Davey Lopes Recreation Center | B=City | C=06/30/2016 12:00:00 AM | D=78091
+r275: A=Davis Park | B=Parks | C=06/30/2010 12:00:00 AM | D=59497
+r276: A=Davis Park | B=Parks | C=06/30/2011 12:00:00 AM | D=54081
+r277: A=Davis Park | B=Parks | C=06/30/2012 12:00:00 AM | D=50933
+r278: A=Davis Park | B=Parks | C=06/30/2013 12:00:00 AM | D=35190
+r279: A=Davis Park | B=Parks | C=06/30/2014 12:00:00 AM | D=48224
+r280: A=Davis Park | B=Parks | C=06/30/2015 12:00:00 AM | D=44335
+r281: A=Davis Park | B=Parks | C=06/30/2016 12:00:00 AM | D=64498
+r282: A=Decorative Street Lamps | B=City | C=06/30/2010 12:00:00 AM | D=1153867
+r283: A=Decorative Street Lamps | B=City | C=06/30/2011 12:00:00 AM | D=1128273
+r284: A=Decorative Street Lamps | B=City | C=06/30/2012 12:00:00 AM | D=763998
+r285: A=Decorative Street Lamps | B=City | C=06/30/2013 12:00:00 AM | D=664097
+r286: A=Decorative Street Lamps | B=City | C=06/30/2014 12:00:00 AM | D=626759
+r287: A=Decorative Street Lamps | B=City | C=06/30/2015 12:00:00 AM | D=631541
+r288: A=Decorative Street Lamps | B=City | C=06/30/2016 12:00:00 AM | D=629509
+r289: A=Del Sesto Middle School | B=School | C=06/30/2010 12:00:00 AM | D=981000
+r290: A=Del Sesto Middle School | B=School | C=06/30/2011 12:00:00 AM | D=1097000
+r291: A=Del Sesto Middle School | B=School | C=06/30/2012 12:00:00 AM | D=988000
+r292: A=Del Sesto Middle School | B=School | C=06/30/2013 12:00:00 AM | D=959000
+r293: A=Del Sesto Middle School | B=School | C=06/30/2014 12:00:00 AM | D=1019000
+r294: A=Del Sesto Middle School | B=School | C=06/30/2015 12:00:00 AM | D=871000
+r295: A=Del Sesto Middle School | B=School | C=06/30/2016 12:00:00 AM | D=858000
+r296: A=Department of Communications | B=City | C=06/30/2010 12:00:00 AM | D=292240
+r297: A=Department of Communications | B=City | C=06/30/2011 12:00:00 AM | D=293480
+r298: A=Department of Communications | B=City | C=06/30/2012 12:00:00 AM | D=279440
+r299: A=Department of Communications | B=City | C=06/30/2013 12:00:00 AM | D=279760
+r300: A=Department of Communications | B=City | C=06/30/2014 12:00:00 AM | D=267280
+r301: A=Department of Communications | B=City | C=06/30/2015 12:00:00 AM | D=269480
+r302: A=Department of Communications | B=City | C=06/30/2016 12:00:00 AM | D=268480
+r303: A=Department of Inspections and Standards | B=City | C=06/30/2010 12:00:00 AM | D=57907
+r304: A=Department of Inspections and Standards | B=City | C=06/30/2011 12:00:00 AM | D=58121
+r305: A=Department of Inspections and Standards | B=City | C=06/30/2012 12:00:00 AM | D=39987
+r306: A=Department of Planning and Development | B=City | C=06/30/2010 12:00:00 AM | D=120249
+r307: A=Department of Planning and Development | B=City | C=06/30/2011 12:00:00 AM | D=120441
+r308: A=Department of Planning and Development | B=City | C=06/30/2012 12:00:00 AM | D=26668
+r309: A=Department of Public Works Administration | B=City | C=06/30/2010 12:00:00 AM | D=70760
+r310: A=Department of Public Works Administration | B=City | C=06/30/2011 12:00:00 AM | D=79120
+r311: A=Department of Public Works Administration | B=City | C=06/30/2012 12:00:00 AM | D=74040
+r312: A=Department of Public Works Administration | B=City | C=06/30/2013 12:00:00 AM | D=73440
+r313: A=Department of Public Works Administration | B=City | C=06/30/2014 12:00:00 AM | D=58360
+r314: A=Department of Public Works Administration | B=City | C=06/30/2015 12:00:00 AM | D=52080
+r315: A=Department of Public Works Administration | B=City | C=06/30/2016 12:00:00 AM | D=56680
+r316: A=Department of Public Works Maintenance Complex | B=City | C=06/30/2010 12:00:00 AM | D=302240
+r317: A=Department of Public Works Maintenance Complex | B=City | C=06/30/2011 12:00:00 AM | D=306200
+r318: A=Department of Public Works Maintenance Complex | B=City | C=06/30/2012 12:00:00 AM | D=252440
+r319: A=Department of Public Works Maintenance Complex | B=City | C=06/30/2013 12:00:00 AM | D=248920
+r320: A=Department of Public Works Maintenance Complex | B=City | C=06/30/2014 12:00:00 AM | D=251600
+r321: A=Department of Public Works Maintenance Complex | B=City | C=06/30/2015 12:00:00 AM | D=285680
+r322: A=Department of Public Works Maintenance Complex | B=City | C=06/30/2016 12:00:00 AM | D=249800
+r323: A=Department of Recreation | B=City | C=06/30/2010 12:00:00 AM | D=51719
+r324: A=Department of Recreation | B=City | C=06/30/2011 12:00:00 AM | D=57572
+r325: A=Department of Recreation | B=City | C=06/30/2012 12:00:00 AM | D=56044
+r326: A=Department of Recreation | B=City | C=06/30/2013 12:00:00 AM | D=41519
+r327: A=Department of Recreation | B=City | C=06/30/2014 12:00:00 AM | D=51683
+r328: A=Department of Recreation | B=City | C=06/30/2015 12:00:00 AM | D=44127
+r329: A=Department of Recreation | B=City | C=06/30/2016 12:00:00 AM | D=45208
+r330: A=DePasquale Plaza | B=Parks | C=06/30/2010 12:00:00 AM | D=9530
+r331: A=DePasquale Plaza | B=Parks | C=06/30/2011 12:00:00 AM | D=8726
+r332: A=DePasquale Plaza | B=Parks | C=06/30/2012 12:00:00 AM | D=6623
+r333: A=DePasquale Plaza | B=Parks | C=06/30/2013 12:00:00 AM | D=6865
+r334: A=DePasquale Plaza | B=Parks | C=06/30/2014 12:00:00 AM | D=7534
+r335: A=DePasquale Plaza | B=Parks | C=06/30/2015 12:00:00 AM | D=7330
+r336: A=DePasquale Plaza | B=Parks | C=06/30/2016 12:00:00 AM | D=6206
+r337: A=Dexter Street Garage | B=Fire | C=06/30/2010 12:00:00 AM | D=120239
+r338: A=Dexter Street Garage | B=Fire | C=06/30/2011 12:00:00 AM | D=115740
+r339: A=Dexter Street Garage | B=Fire | C=06/30/2012 12:00:00 AM | D=131568
+r340: A=Dexter Street Garage | B=Fire | C=06/30/2013 12:00:00 AM | D=157636
+r341: A=Dexter Street Garage | B=Fire | C=06/30/2014 12:00:00 AM | D=113259
+r342: A=Dexter Street Garage | B=Fire | C=06/30/2015 12:00:00 AM | D=117349
+r343: A=Dexter Street Garage | B=Fire | C=06/30/2016 12:00:00 AM | D=122077
+r344: A=Direct Payment Electric | B=Traffic Engineering Deptartment | C=06/30/2010 12:00:00 AM | D=2365
+r345: A=E-Cubed Academy | B=School | C=06/30/2016 12:00:00 AM | D=290880
+r346: A=Direct Payment Electric | B=Traffic Engineering Deptartment | C=06/30/2011 12:00:00 AM | D=4809
+r347: A=Direct Payment Electric | B=Traffic Engineering Deptartment | C=06/30/2012 12:00:00 AM | D=108810
+r348: A=Direct Payment Electric | B=Traffic Engineering Deptartment | C=06/30/2013 12:00:00 AM | D=518331
+r349: A=Direct Payment Electric | B=Traffic Engineering Deptartment | C=06/30/2014 12:00:00 AM | D=443892
+r350: A=Direct Payment Electric | B=Traffic Engineering Deptartment | C=06/30/2015 12:00:00 AM | D=386420
+r351: A=Direct Payment Electric | B=Traffic Engineering Deptartment | C=06/30/2016 12:00:00 AM | D=387970
+r352: A=District 5 Sub Station | B=Police | C=06/30/2010 12:00:00 AM | D=6609
+r353: A=District 5 Sub Station | B=Police | C=06/30/2011 12:00:00 AM | D=10109
+r354: A=District 5 Sub Station | B=Police | C=06/30/2012 12:00:00 AM | D=8845
+r355: A=District 5 Sub Station | B=Police | C=06/30/2013 12:00:00 AM | D=8142
+r356: A=District 5 Sub Station | B=Police | C=06/30/2014 12:00:00 AM | D=9371
+r357: A=District 5 Sub Station | B=Police | C=06/30/2015 12:00:00 AM | D=7986
+r358: A=District 5 Sub Station | B=Police | C=06/30/2016 12:00:00 AM | D=6494
+r359: A=District 6 Sub Station | B=Police | C=06/30/2010 12:00:00 AM | D=20753
+r360: A=District 6 Sub Station | B=Police | C=06/30/2011 12:00:00 AM | D=24814
+r361: A=District 6 Sub Station | B=Police | C=06/30/2012 12:00:00 AM | D=21658
+r362: A=District 6 Sub Station | B=Police | C=06/30/2013 12:00:00 AM | D=20796
+r363: A=District 6 Sub Station | B=Police | C=06/30/2014 12:00:00 AM | D=22498
+r364: A=District 6 Sub Station | B=Police | C=06/30/2015 12:00:00 AM | D=29866
+r365: A=District 6 Sub Station | B=Police | C=06/30/2016 12:00:00 AM | D=25880
+r366: A=Dog Pound | B=Police | C=06/30/2011 12:00:00 AM | D=85980
+r367: A=Dog Pound | B=Police | C=06/30/2012 12:00:00 AM | D=111027
+r368: A=Dog Pound | B=Police | C=06/30/2013 12:00:00 AM | D=104145
+r369: A=Dog Pound | B=Police | C=06/30/2014 12:00:00 AM | D=97115
+r370: A=Dog Pound | B=Police | C=06/30/2015 12:00:00 AM | D=91588
+r371: A=Dog Pound | B=Police | C=06/30/2016 12:00:00 AM | D=102729
+r372: A=Dr. Jorge Alvarez High School | B=School | C=06/30/2010 12:00:00 AM | D=641600
+r373: A=Dr. Jorge Alvarez High School | B=School | C=06/30/2011 12:00:00 AM | D=783200
+r374: A=Dr. Jorge Alvarez High School | B=School | C=06/30/2012 12:00:00 AM | D=770000
+r375: A=Dr. Jorge Alvarez High School | B=School | C=06/30/2013 12:00:00 AM | D=728000
+r376: A=Dr. Jorge Alvarez High School | B=School | C=06/30/2014 12:00:00 AM | D=690800
+r377: A=Dr. Jorge Alvarez High School | B=School | C=06/30/2015 12:00:00 AM | D=642800
+r378: A=Dr. Jorge Alvarez High School | B=School | C=06/30/2016 12:00:00 AM | D=693600
+r379: A=Dr. Martin Luther King, Jr. Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=274800
+r380: A=Dr. Martin Luther King, Jr. Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=271440
+r381: A=Dr. Martin Luther King, Jr. Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=274800
+r382: A=Dr. Martin Luther King, Jr. Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=291360
+r383: A=Dr. Martin Luther King, Jr. Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=261840
+r384: A=Dr. Martin Luther King, Jr. Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=297840
+r385: A=Dr. Martin Luther King, Jr. Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=240000
+r386: A=Dr. Robert F. Roberti Administration Building | B=School | C=06/30/2010 12:00:00 AM | D=1159320
+r387: A=Dr. Robert F. Roberti Administration Building | B=School | C=06/30/2011 12:00:00 AM | D=1156800
+r388: A=Dr. Robert F. Roberti Administration Building | B=School | C=06/30/2012 12:00:00 AM | D=1039500
+r389: A=Dr. Robert F. Roberti Administration Building | B=School | C=06/30/2013 12:00:00 AM | D=918600
+r390: A=Dr. Robert F. Roberti Administration Building | B=School | C=06/30/2014 12:00:00 AM | D=871200
+r391: A=Dr. Robert F. Roberti Administration Building | B=School | C=06/30/2015 12:00:00 AM | D=770400
+r392: A=Dr. Robert F. Roberti Administration Building | B=School | C=06/30/2016 12:00:00 AM | D=844200
+r393: A=Drummond Field | B=Parks | C=06/30/2010 12:00:00 AM | D=3438
+r394: A=Drummond Field | B=Parks | C=06/30/2011 12:00:00 AM | D=3689
+r395: A=Drummond Field | B=Parks | C=06/30/2012 12:00:00 AM | D=1558
+r396: A=Drummond Field | B=Parks | C=06/30/2013 12:00:00 AM | D=1238
+r397: A=Drummond Field | B=Parks | C=06/30/2014 12:00:00 AM | D=2555
+r398: A=Drummond Field | B=Parks | C=06/30/2015 12:00:00 AM | D=3331
+r399: A=Drummond Field | B=Parks | C=06/30/2016 12:00:00 AM | D=3695
+r400: A=E. W. Flynn Elementary School (Closed) | B=School | C=06/30/2010 12:00:00 AM | D=174000
+r401: A=E. W. Flynn Elementary School (Closed) | B=School | C=06/30/2011 12:00:00 AM | D=189360
+r402: A=E. W. Flynn Elementary School (Closed) | B=School | C=06/30/2012 12:00:00 AM | D=37560
+r403: A=E. W. Flynn Elementary School (Closed) | B=School | C=06/30/2013 12:00:00 AM | D=24360
+r404: A=E. W. Flynn Elementary School (Closed) | B=School | C=06/30/2014 12:00:00 AM | D=26520
+r405: A=E. W. Flynn Elementary School (Closed) | B=School | C=06/30/2015 12:00:00 AM | D=35520
+r406: A=E-Cubed Academy | B=School | C=06/30/2010 12:00:00 AM | D=405120
+r407: A=E-Cubed Academy | B=School | C=06/30/2011 12:00:00 AM | D=386640
+r408: A=E-Cubed Academy | B=School | C=06/30/2012 12:00:00 AM | D=328560
+r409: A=E-Cubed Academy | B=School | C=06/30/2013 12:00:00 AM | D=297600
+r410: A=E-Cubed Academy | B=School | C=06/30/2014 12:00:00 AM | D=305280
+r411: A=E-Cubed Academy | B=School | C=06/30/2015 12:00:00 AM | D=276960
+r412: A=Esek Hopkins Middle School | B=School | C=06/30/2010 12:00:00 AM | D=335520
+r413: A=Esek Hopkins Middle School | B=School | C=06/30/2011 12:00:00 AM | D=368640
+r414: A=Esek Hopkins Middle School | B=School | C=06/30/2012 12:00:00 AM | D=375600
+r415: A=Esek Hopkins Middle School | B=School | C=06/30/2013 12:00:00 AM | D=304320
+r416: A=Esek Hopkins Middle School | B=School | C=06/30/2014 12:00:00 AM | D=305520
+r417: A=Esek Hopkins Middle School | B=School | C=06/30/2015 12:00:00 AM | D=287280
+r418: A=Esek Hopkins Middle School | B=School | C=06/30/2016 12:00:00 AM | D=249840
+r419: A=Family Center/Central Records | B=School | C=06/30/2010 12:00:00 AM | D=86320
+r420: A=Family Center/Central Records | B=School | C=06/30/2011 12:00:00 AM | D=98640
+r421: A=Family Center/Central Records | B=School | C=06/30/2012 12:00:00 AM | D=94200
+r422: A=Family Center/Central Records | B=School | C=06/30/2013 12:00:00 AM | D=109640
+r423: A=Family Center/Central Records | B=School | C=06/30/2014 12:00:00 AM | D=91800
+r424: A=Family Center/Central Records | B=School | C=06/30/2015 12:00:00 AM | D=82440
+r425: A=Family Center/Central Records | B=School | C=06/30/2016 12:00:00 AM | D=81640
+r426: A=Fargnoli Park | B=Parks | C=06/30/2010 12:00:00 AM | D=5666
+r427: A=Fargnoli Park | B=Parks | C=06/30/2011 12:00:00 AM | D=3910
+r428: A=Fargnoli Park | B=Parks | C=06/30/2012 12:00:00 AM | D=9353
+r429: A=Fargnoli Park | B=Parks | C=06/30/2013 12:00:00 AM | D=10074
+r430: A=Fargnoli Park | B=Parks | C=06/30/2014 12:00:00 AM | D=8014
+r431: A=Fargnoli Park | B=Parks | C=06/30/2015 12:00:00 AM | D=8223
+r432: A=Fargnoli Park | B=Parks | C=06/30/2016 12:00:00 AM | D=8352
+r433: A=Feinstein High School/Paul Cuffee | B=School | C=06/30/2010 12:00:00 AM | D=386000
+r434: A=Feinstein High School/Paul Cuffee | B=School | C=06/30/2011 12:00:00 AM | D=53600
+r435: A=Firing Range | B=Police | C=06/30/2010 12:00:00 AM | D=10413
+r436: A=Firing Range | B=Police | C=06/30/2011 12:00:00 AM | D=11560
+r437: A=Firing Range | B=Police | C=06/30/2012 12:00:00 AM | D=7664
+r438: A=Firing Range | B=Police | C=06/30/2013 12:00:00 AM | D=7855
+r439: A=Firing Range | B=Police | C=06/30/2014 12:00:00 AM | D=9760
+r440: A=Firing Range | B=Police | C=06/30/2015 12:00:00 AM | D=11617
+r441: A=Firing Range | B=Police | C=06/30/2016 12:00:00 AM | D=7135
+r442: A=Franciscan Park | B=Parks | C=06/30/2010 12:00:00 AM | D=5510
+r443: A=Franciscan Park | B=Parks | C=06/30/2011 12:00:00 AM | D=5726
+r444: A=Franciscan Park | B=Parks | C=06/30/2012 12:00:00 AM | D=1634
+r445: A=Franciscan Park | B=Parks | C=06/30/2013 12:00:00 AM | D=0
+r446: A=Franciscan Park | B=Parks | C=06/30/2014 12:00:00 AM | D=5414
+r447: A=Franciscan Park | B=Parks | C=06/30/2015 12:00:00 AM | D=19256
+r448: A=Franciscan Park | B=Parks | C=06/30/2016 12:00:00 AM | D=4127
+r449: A=Frank D. Spaziano Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=136400
+r450: A=Frank D. Spaziano Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=131960
+r451: A=Frank D. Spaziano Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=117240
+r452: A=Frank D. Spaziano Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=103920
+r453: A=Frank D. Spaziano Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=117720
+r454: A=Frank D. Spaziano Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=118360
+r455: A=Frank D. Spaziano Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=107760
+r456: A=Frank D. Spaziano Elementary School Annex | B=School | C=06/30/2010 12:00:00 AM | D=61920
+r457: A=Frank D. Spaziano Elementary School Annex | B=School | C=06/30/2011 12:00:00 AM | D=62640
+r458: A=Frank D. Spaziano Elementary School Annex | B=School | C=06/30/2012 12:00:00 AM | D=64880
+r459: A=Frank D. Spaziano Elementary School Annex | B=School | C=06/30/2013 12:00:00 AM | D=70960
+r460: A=Frank D. Spaziano Elementary School Annex | B=School | C=06/30/2014 12:00:00 AM | D=74880
+r461: A=Frank D. Spaziano Elementary School Annex | B=School | C=06/30/2015 12:00:00 AM | D=81360
+r462: A=Frank D. Spaziano Elementary School Annex | B=School | C=06/30/2016 12:00:00 AM | D=81360
+r463: A=Gano Street Park/John Britto Courts | B=Parks | C=06/30/2010 12:00:00 AM | D=13986
+r464: A=Gano Street Park/John Britto Courts | B=Parks | C=06/30/2011 12:00:00 AM | D=7532
+r465: A=Gano Street Park/John Britto Courts | B=Parks | C=06/30/2012 12:00:00 AM | D=13455
+r466: A=Gano Street Park/John Britto Courts | B=Parks | C=06/30/2013 12:00:00 AM | D=11713
+r467: A=Gano Street Park/John Britto Courts | B=Parks | C=06/30/2014 12:00:00 AM | D=14438
+r468: A=Gano Street Park/John Britto Courts | B=Parks | C=06/30/2015 12:00:00 AM | D=11576
+r469: A=Gano Street Park/John Britto Courts | B=Parks | C=06/30/2016 12:00:00 AM | D=15231
+r470: A=Garbaldi Square | B=Parks | C=06/30/2010 12:00:00 AM | D=1245
+r471: A=Garbaldi Square | B=Parks | C=06/30/2011 12:00:00 AM | D=2175
+r472: A=Garbaldi Square | B=Parks | C=06/30/2012 12:00:00 AM | D=2092
+r473: A=Garbaldi Square | B=Parks | C=06/30/2013 12:00:00 AM | D=2025
+r474: A=Garbaldi Square | B=Parks | C=06/30/2014 12:00:00 AM | D=2089
+r475: A=Garbaldi Square | B=Parks | C=06/30/2015 12:00:00 AM | D=2014
+r476: A=Garbaldi Square | B=Parks | C=06/30/2016 12:00:00 AM | D=1701
+r477: A=Garvin House | B=City | C=06/30/2010 12:00:00 AM | D=12083
+r478: A=Garvin House | B=City | C=06/30/2011 12:00:00 AM | D=12852
+r479: A=Garvin House | B=City | C=06/30/2012 12:00:00 AM | D=19365
+r480: A=Garvin House | B=City | C=06/30/2013 12:00:00 AM | D=18379
+r481: A=Garvin House | B=City | C=06/30/2014 12:00:00 AM | D=22623
+r482: A=Garvin House | B=City | C=06/30/2015 12:00:00 AM | D=21764
+r483: A=Garvin House | B=City | C=06/30/2016 12:00:00 AM | D=19249
+r484: A=General Street Playground | B=Parks | C=06/30/2010 12:00:00 AM | D=11984
+r485: A=General Street Playground | B=Parks | C=06/30/2011 12:00:00 AM | D=13906
+r486: A=General Street Playground | B=Parks | C=06/30/2012 12:00:00 AM | D=6965
+r487: A=General Street Playground | B=Parks | C=06/30/2013 12:00:00 AM | D=6484
+r488: A=General Street Playground | B=Parks | C=06/30/2014 12:00:00 AM | D=1032
+r489: A=General Street Playground | B=Parks | C=06/30/2015 12:00:00 AM | D=1574
+r490: A=General Street Playground | B=Parks | C=06/30/2016 12:00:00 AM | D=1133
+r491: A=George J. West Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=205680
+r492: A=George J. West Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=212480
+r493: A=George J. West Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=217680
+r494: A=George J. West Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=213520
+r495: A=George J. West Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=237920
+r496: A=George J. West Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=232320
+r497: A=George J. West Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=208960
+r498: A=Gilbert Stuart Middle School | B=School | C=06/30/2010 12:00:00 AM | D=347680
+r499: A=Gilbert Stuart Middle School | B=School | C=06/30/2011 12:00:00 AM | D=347520
+r500: A=Gilbert Stuart Middle School | B=School | C=06/30/2012 12:00:00 AM | D=352160
+r501: A=Gilbert Stuart Middle School | B=School | C=06/30/2013 12:00:00 AM | D=305440
+r502: A=Gilbert Stuart Middle School | B=School | C=06/30/2014 12:00:00 AM | D=299200
+r503: A=Gilbert Stuart Middle School | B=School | C=06/30/2015 12:00:00 AM | D=307360
+r504: A=Gilbert Stuart Middle School | B=School | C=06/30/2016 12:00:00 AM | D=334400
+r505: A=Harriet & Sayles Park | B=Parks | C=06/30/2010 12:00:00 AM | D=2921
+r506: A=Harriet & Sayles Park | B=Parks | C=06/30/2011 12:00:00 AM | D=1762
+r507: A=Harriet & Sayles Park | B=Parks | C=06/30/2012 12:00:00 AM | D=7179
+r508: A=Harriet & Sayles Park | B=Parks | C=06/30/2013 12:00:00 AM | D=2353
+r509: A=Harriet & Sayles Park | B=Parks | C=06/30/2014 12:00:00 AM | D=865
+r510: A=Harriet & Sayles Park | B=Parks | C=06/30/2015 12:00:00 AM | D=680
+r511: A=Harriet & Sayles Park | B=Parks | C=06/30/2016 12:00:00 AM | D=664
+r512: A=Harry Kizirian Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=240320
+r513: A=Harry Kizirian Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=259280
+r514: A=Harry Kizirian Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=231040
+r515: A=Harry Kizirian Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=262160
+r516: A=Harry Kizirian Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=276400
+r517: A=Harry Kizirian Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=265120
+r518: A=Harry Kizirian Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=275120
+r519: A=Hartford Avenue Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=58203
+r520: A=Hartford Avenue Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=62540
+r521: A=Hartford Avenue Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=67257
+r522: A=Hartford Avenue Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=60853
+r523: A=Hartford Avenue Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=51225
+r524: A=Hartford Avenue Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=52657
+r525: A=Hartford Avenue Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=54710
+r526: A=Hope High School | B=School | C=06/30/2010 12:00:00 AM | D=701100
+r527: A=Hope High School | B=School | C=06/30/2011 12:00:00 AM | D=806900
+r528: A=Hope High School | B=School | C=06/30/2012 12:00:00 AM | D=920500
+r529: A=Hope High School | B=School | C=06/30/2013 12:00:00 AM | D=945900
+r530: A=Hope High School | B=School | C=06/30/2014 12:00:00 AM | D=903600
+r531: A=Hope High School | B=School | C=06/30/2015 12:00:00 AM | D=858600
+r532: A=Hope High School | B=School | C=06/30/2016 12:00:00 AM | D=867000
+r533: A=Hopkins Square | B=Parks | C=06/30/2010 12:00:00 AM | D=5739
+r534: A=Hopkins Square | B=Parks | C=06/30/2011 12:00:00 AM | D=5454
+r535: A=Hopkins Square | B=Parks | C=06/30/2012 12:00:00 AM | D=5894
+r536: A=Hopkins Square | B=Parks | C=06/30/2013 12:00:00 AM | D=3910
+r537: A=Hopkins Square | B=Parks | C=06/30/2014 12:00:00 AM | D=4495
+r538: A=Hopkins Square | B=Parks | C=06/30/2015 12:00:00 AM | D=4767
+r539: A=Hopkins Square | B=Parks | C=06/30/2016 12:00:00 AM | D=2802
+r540: A=Humboldt Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=35863
+r541: A=Humboldt Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=39503
+r542: A=Humboldt Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=35926
+r543: A=Humboldt Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=36939
+r544: A=Humboldt Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=38278
+r545: A=Humboldt Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=35953
+r546: A=Humboldt Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=40395
+r547: A=Hurricane Barrier | B=City | C=06/30/2010 12:00:00 AM | D=217968
+r548: A=Hurricane Barrier | B=City | C=06/30/2011 12:00:00 AM | D=271740
+r549: A=Hurricane Barrier | B=City | C=06/30/2012 12:00:00 AM | D=325176
+r550: A=Hurricane Barrier | B=City | C=06/30/2013 12:00:00 AM | D=382020
+r551: A=Inactive | B=City | C=06/30/2010 12:00:00 AM | D=304834
+r552: A=Inactive | B=City | C=06/30/2011 12:00:00 AM | D=128495
+r553: A=Inactive | B=City | C=06/30/2012 12:00:00 AM | D=11391
+r554: A=India Point Park | B=Parks | C=06/30/2010 12:00:00 AM | D=3295
+r555: A=India Point Park | B=Parks | C=06/30/2011 12:00:00 AM | D=5232
+r556: A=India Point Park | B=Parks | C=06/30/2012 12:00:00 AM | D=6701
+r557: A=India Point Park | B=Parks | C=06/30/2013 12:00:00 AM | D=4142
+r558: A=India Point Park | B=Parks | C=06/30/2014 12:00:00 AM | D=2592
+r559: A=India Point Park | B=Parks | C=06/30/2015 12:00:00 AM | D=1430
+r560: A=India Point Park | B=Parks | C=06/30/2016 12:00:00 AM | D=8001
+r561: A=Jacqueline Clements Park | B=Parks | C=06/30/2010 12:00:00 AM | D=3891
+r562: A=Jacqueline Clements Park | B=Parks | C=06/30/2011 12:00:00 AM | D=3553
+r563: A=Jacqueline Clements Park | B=Parks | C=06/30/2012 12:00:00 AM | D=3015
+r564: A=Jacqueline Clements Park | B=Parks | C=06/30/2013 12:00:00 AM | D=2956
+r565: A=Jacqueline Clements Park | B=Parks | C=06/30/2014 12:00:00 AM | D=2421
+r566: A=Jacqueline Clements Park | B=Parks | C=06/30/2015 12:00:00 AM | D=1647
+r567: A=Jacqueline Clements Park | B=Parks | C=06/30/2016 12:00:00 AM | D=1689
+r568: A=Joseph A. Doorley Building | B=City | C=06/30/2012 12:00:00 AM | D=748200
+r569: A=Joseph A. Doorley Building | B=City | C=06/30/2013 12:00:00 AM | D=1454400
+r570: A=Joseph A. Doorley Building | B=City | C=06/30/2014 12:00:00 AM | D=1221000
+r571: A=Joseph A. Doorley Building | B=City | C=06/30/2015 12:00:00 AM | D=1225200
+r572: A=Joseph A. Doorley Building | B=City | C=06/30/2016 12:00:00 AM | D=1197000
+r573: A=Joslin Playground | B=Parks | C=06/30/2010 12:00:00 AM | D=11347
+r574: A=Joslin Playground | B=Parks | C=06/30/2011 12:00:00 AM | D=0
+r575: A=Joslin Playground | B=Parks | C=06/30/2012 12:00:00 AM | D=5996
+r576: A=Joslin Playground | B=Parks | C=06/30/2013 12:00:00 AM | D=13828
+r577: A=Joslin Playground | B=Parks | C=06/30/2014 12:00:00 AM | D=18490
+r578: A=Joslin Playground | B=Parks | C=06/30/2015 12:00:00 AM | D=7755
+r579: A=Joslin Playground | B=Parks | C=06/30/2016 12:00:00 AM | D=13132
+r580: A=JT Owens Park | B=Parks | C=06/30/2010 12:00:00 AM | D=4928
+r581: A=JT Owens Park | B=Parks | C=06/30/2011 12:00:00 AM | D=16780
+r582: A=JT Owens Park | B=Parks | C=06/30/2012 12:00:00 AM | D=16376
+r583: A=JT Owens Park | B=Parks | C=06/30/2013 12:00:00 AM | D=7972
+r584: A=JT Owens Park | B=Parks | C=06/30/2014 12:00:00 AM | D=10913
+r585: A=JT Owens Park | B=Parks | C=06/30/2015 12:00:00 AM | D=13606
+r586: A=JT Owens Park | B=Parks | C=06/30/2016 12:00:00 AM | D=9261
+r587: A=Juanita Sanchez Complex | B=School | C=06/30/2010 12:00:00 AM | D=969800
+r588: A=Juanita Sanchez Complex | B=School | C=06/30/2011 12:00:00 AM | D=1114800
+r589: A=Juanita Sanchez Complex | B=School | C=06/30/2012 12:00:00 AM | D=986000
+r590: A=Juanita Sanchez Complex | B=School | C=06/30/2013 12:00:00 AM | D=926000
+r591: A=Juanita Sanchez Complex | B=School | C=06/30/2014 12:00:00 AM | D=960600
+r592: A=Juanita Sanchez Complex | B=School | C=06/30/2015 12:00:00 AM | D=977000
+r593: A=Juanita Sanchez Complex | B=School | C=06/30/2016 12:00:00 AM | D=884600
+r594: A=Leviton Complex | B=School | C=06/30/2010 12:00:00 AM | D=928500
+r595: A=Leviton Complex | B=School | C=06/30/2011 12:00:00 AM | D=887150
+r596: A=Leviton Complex | B=School | C=06/30/2012 12:00:00 AM | D=945600
+r597: A=Leviton Complex | B=School | C=06/30/2013 12:00:00 AM | D=907950
+r598: A=Leviton Complex | B=School | C=06/30/2014 12:00:00 AM | D=910350
+r599: A=Leviton Complex | B=School | C=06/30/2015 12:00:00 AM | D=917600
+r600: A=Leviton Complex | B=School | C=06/30/2016 12:00:00 AM | D=894700
+r601: A=Leviton Dual Language School | B=School | C=06/30/2010 12:00:00 AM | D=268120
+r602: A=Leviton Dual Language School | B=School | C=06/30/2011 12:00:00 AM | D=272680
+r603: A=Leviton Dual Language School | B=School | C=06/30/2012 12:00:00 AM | D=243840
+r604: A=Leviton Dual Language School | B=School | C=06/30/2013 12:00:00 AM | D=282960
+r605: A=Leviton Dual Language School | B=School | C=06/30/2014 12:00:00 AM | D=259240
+r606: A=Leviton Dual Language School | B=School | C=06/30/2015 12:00:00 AM | D=260760
+r607: A=Leviton Dual Language School | B=School | C=06/30/2016 12:00:00 AM | D=301960
+r608: A=Lillian Feinstein Elementary School @ Sackett Street | B=School | C=06/30/2010 12:00:00 AM | D=279760
+r609: A=Lillian Feinstein Elementary School @ Sackett Street | B=School | C=06/30/2011 12:00:00 AM | D=290960
+r610: A=Lillian Feinstein Elementary School @ Sackett Street | B=School | C=06/30/2012 12:00:00 AM | D=308240
+r611: A=Lillian Feinstein Elementary School @ Sackett Street | B=School | C=06/30/2013 12:00:00 AM | D=282960
+r612: A=Lillian Feinstein Elementary School @ Sackett Street | B=School | C=06/30/2014 12:00:00 AM | D=257280
+r613: A=Lillian Feinstein Elementary School @ Sackett Street | B=School | C=06/30/2015 12:00:00 AM | D=262000
+r614: A=Lillian Feinstein Elementary School @ Sackett Street | B=School | C=06/30/2016 12:00:00 AM | D=269040
+r615: A=Lillian Feinstein Senior Center | B=City | C=06/30/2010 12:00:00 AM | D=33000
+r616: A=Lillian Feinstein Senior Center | B=City | C=06/30/2011 12:00:00 AM | D=38320
+r617: A=Lillian Feinstein Senior Center | B=City | C=06/30/2012 12:00:00 AM | D=30580
+r618: A=Lillian Feinstein Senior Center | B=City | C=06/30/2013 12:00:00 AM | D=65800
+r619: A=Lillian Feinstein Senior Center | B=City | C=06/30/2014 12:00:00 AM | D=41700
+r620: A=Lillian Feinstein Senior Center | B=City | C=06/30/2015 12:00:00 AM | D=39660
+r621: A=Lillian Feinstein Senior Center | B=City | C=06/30/2016 12:00:00 AM | D=44480
+r622: A=Lippitt Memorial Park | B=Parks | C=06/30/2010 12:00:00 AM | D=9488
+r623: A=Lippitt Memorial Park | B=Parks | C=06/30/2011 12:00:00 AM | D=10884
+r624: A=Lippitt Memorial Park | B=Parks | C=06/30/2012 12:00:00 AM | D=16441
+r625: A=Lippitt Memorial Park | B=Parks | C=06/30/2013 12:00:00 AM | D=16738
+r626: A=Lippitt Memorial Park | B=Parks | C=06/30/2014 12:00:00 AM | D=18790
+r627: A=Lippitt Memorial Park | B=Parks | C=06/30/2015 12:00:00 AM | D=19826
+r628: A=Lippitt Memorial Park | B=Parks | C=06/30/2016 12:00:00 AM | D=8707
+r629: A=Locust Grove Cemetery | B=Parks | C=06/30/2010 12:00:00 AM | D=183
+r630: A=Locust Grove Cemetery | B=Parks | C=06/30/2011 12:00:00 AM | D=179
+r631: A=Locust Grove Cemetery | B=Parks | C=06/30/2012 12:00:00 AM | D=188
+r632: A=Locust Grove Cemetery | B=Parks | C=06/30/2013 12:00:00 AM | D=188
+r633: A=Locust Grove Cemetery | B=Parks | C=06/30/2014 12:00:00 AM | D=188
+r634: A=Locust Grove Cemetery | B=Parks | C=06/30/2015 12:00:00 AM | D=185
+r635: A=Locust Grove Cemetery | B=Parks | C=06/30/2016 12:00:00 AM | D=292
+r636: A=Lola French Park | B=Parks | C=06/30/2010 12:00:00 AM | D=2131
+r637: A=Lola French Park | B=Parks | C=06/30/2011 12:00:00 AM | D=1764
+r638: A=Lola French Park | B=Parks | C=06/30/2012 12:00:00 AM | D=1847
+r639: A=Lola French Park | B=Parks | C=06/30/2013 12:00:00 AM | D=1472
+r640: A=Lola French Park | B=Parks | C=06/30/2014 12:00:00 AM | D=1250
+r641: A=Lola French Park | B=Parks | C=06/30/2015 12:00:00 AM | D=474
+r642: A=Lola French Park | B=Parks | C=06/30/2016 12:00:00 AM | D=25
+r643: A=Mansion Park (Conlon Park) | B=Parks | C=06/30/2010 12:00:00 AM | D=5985
+r644: A=Mansion Park (Conlon Park) | B=Parks | C=06/30/2011 12:00:00 AM | D=4800
+r645: A=Mansion Park (Conlon Park) | B=Parks | C=06/30/2012 12:00:00 AM | D=114
+r646: A=Mansion Park (Conlon Park) | B=Parks | C=06/30/2013 12:00:00 AM | D=0
+r647: A=Mansion Park (Conlon Park) | B=Parks | C=06/30/2014 12:00:00 AM | D=0
+r648: A=Mansion Park (Conlon Park) | B=Parks | C=06/30/2015 12:00:00 AM | D=0
+r649: A=Mansion Park (Conlon Park) | B=Parks | C=06/30/2016 12:00:00 AM | D=0
+r650: A=Mary E. Fogarty Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=144720
+r651: A=Mary E. Fogarty Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=153680
+r652: A=Mary E. Fogarty Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=150320
+r653: A=Mary E. Fogarty Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=147080
+r654: A=Mary E. Fogarty Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=157480
+r655: A=Mary E. Fogarty Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=148160
+r656: A=Mary E. Fogarty Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=156640
+r657: A=McGraine/Dexter Street Pool | B=City | C=06/30/2010 12:00:00 AM | D=33920
+r658: A=McGraine/Dexter Street Pool | B=City | C=06/30/2011 12:00:00 AM | D=35120
+r659: A=McGraine/Dexter Street Pool | B=City | C=06/30/2012 12:00:00 AM | D=20480
+r660: A=McGraine/Dexter Street Pool | B=City | C=06/30/2013 12:00:00 AM | D=96640
+r661: A=McGraine/Dexter Street Pool | B=City | C=06/30/2014 12:00:00 AM | D=135200
+r662: A=McGraine/Dexter Street Pool | B=City | C=06/30/2015 12:00:00 AM | D=35520
+r663: A=McGraine/Dexter Street Pool | B=City | C=06/30/2016 12:00:00 AM | D=55680
+r664: A=Memorial Park | B=Parks | C=06/30/2010 12:00:00 AM | D=331
+r665: A=Memorial Park | B=Parks | C=06/30/2011 12:00:00 AM | D=27502
+r666: A=Memorial Park | B=Parks | C=06/30/2012 12:00:00 AM | D=7795
+r667: A=Memorial Park | B=Parks | C=06/30/2013 12:00:00 AM | D=7201
+r668: A=Memorial Park | B=Parks | C=06/30/2014 12:00:00 AM | D=4599
+r669: A=Memorial Park | B=Parks | C=06/30/2015 12:00:00 AM | D=8318
+r670: A=Memorial Park | B=Parks | C=06/30/2016 12:00:00 AM | D=11918
+r671: A=Merino Park | B=Parks | C=06/30/2010 12:00:00 AM | D=16216
+r672: A=Merino Park | B=Parks | C=06/30/2011 12:00:00 AM | D=9504
+r673: A=Merino Park | B=Parks | C=06/30/2012 12:00:00 AM | D=9861
+r674: A=Merino Park | B=Parks | C=06/30/2013 12:00:00 AM | D=12686
+r675: A=Merino Park | B=Parks | C=06/30/2014 12:00:00 AM | D=14966
+r676: A=Merino Park | B=Parks | C=06/30/2015 12:00:00 AM | D=12389
+r677: A=Merino Park | B=Parks | C=06/30/2016 12:00:00 AM | D=730
+r678: A=Messer Street Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=58261
+r679: A=Messer Street Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=71681
+r680: A=Messer Street Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=68130
+r681: A=Messer Street Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=67025
+r682: A=Messer Street Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=69199
+r683: A=Messer Street Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=69071
+r684: A=Messer Street Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=70789
+r685: A=Miscellaneous | B=City | C=06/30/2010 12:00:00 AM | D=434
+r686: A=Miscellaneous | B=City | C=06/30/2011 12:00:00 AM | D=424
+r687: A=Miscellaneous | B=City | C=06/30/2012 12:00:00 AM | D=917
+r688: A=Miscellaneous | B=City | C=06/30/2013 12:00:00 AM | D=885
+r689: A=Miscellaneous | B=City | C=06/30/2014 12:00:00 AM | D=1370
+r690: A=Miscellaneous | B=City | C=06/30/2015 12:00:00 AM | D=10592
+r691: A=Miscellaneous | B=City | C=06/30/2016 12:00:00 AM | D=11584
+r692: A=Mount Hope Recreation Center | B=City | C=06/30/2010 12:00:00 AM | D=40006
+r693: A=Mount Hope Recreation Center | B=City | C=06/30/2011 12:00:00 AM | D=27656
+r694: A=Mount Hope Recreation Center | B=City | C=06/30/2012 12:00:00 AM | D=28190
+r695: A=Mount Hope Recreation Center | B=City | C=06/30/2013 12:00:00 AM | D=25839
+r696: A=Mount Hope Recreation Center | B=City | C=06/30/2014 12:00:00 AM | D=24993
+r697: A=Mount Hope Recreation Center | B=City | C=06/30/2015 12:00:00 AM | D=29388
+r698: A=Mount Hope Recreation Center | B=City | C=06/30/2016 12:00:00 AM | D=25647
+r699: A=Mount Pleasant Avenue Ball Park | B=Parks | C=06/30/2010 12:00:00 AM | D=54089
+r700: A=Mount Pleasant Avenue Ball Park | B=Parks | C=06/30/2011 12:00:00 AM | D=61101
+r701: A=Mount Pleasant Avenue Ball Park | B=Parks | C=06/30/2012 12:00:00 AM | D=60994
+r702: A=Mount Pleasant Avenue Ball Park | B=Parks | C=06/30/2013 12:00:00 AM | D=60570
+r703: A=Mount Pleasant Avenue Ball Park | B=Parks | C=06/30/2014 12:00:00 AM | D=41919
+r704: A=Mount Pleasant Avenue Ball Park | B=Parks | C=06/30/2015 12:00:00 AM | D=29470
+r705: A=Mount Pleasant Avenue Ball Park | B=Parks | C=06/30/2016 12:00:00 AM | D=28117
+r706: A=Mount Pleasant Avenue Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=42925
+r707: A=Mount Pleasant Avenue Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=45621
+r708: A=Mount Pleasant Avenue Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=40045
+r709: A=Mount Pleasant Avenue Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=36288
+r710: A=Mount Pleasant Avenue Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=35162
+r711: A=Mount Pleasant Avenue Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=32532
+r712: A=Mount Pleasant Avenue Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=34107
+r713: A=Mount Pleasant High School | B=School | C=06/30/2010 12:00:00 AM | D=797580
+r714: A=Mount Pleasant High School | B=School | C=06/30/2011 12:00:00 AM | D=995580
+r715: A=Mount Pleasant High School | B=School | C=06/30/2012 12:00:00 AM | D=964920
+r716: A=Mount Pleasant High School | B=School | C=06/30/2013 12:00:00 AM | D=955600
+r717: A=Mount Pleasant High School | B=School | C=06/30/2014 12:00:00 AM | D=982400
+r718: A=Mount Pleasant High School | B=School | C=06/30/2015 12:00:00 AM | D=1041200
+r719: A=Mount Pleasant High School | B=School | C=06/30/2016 12:00:00 AM | D=889800
+r720: A=Mount Pleasant Memorial Park | B=Parks | C=06/30/2010 12:00:00 AM | D=253
+r721: A=Mount Pleasant Memorial Park | B=Parks | C=06/30/2011 12:00:00 AM | D=272
+r722: A=Mount Pleasant Memorial Park | B=Parks | C=06/30/2012 12:00:00 AM | D=276
+r723: A=Mount Pleasant Memorial Park | B=Parks | C=06/30/2013 12:00:00 AM | D=1753
+r724: A=Mount Pleasant Memorial Park | B=Parks | C=06/30/2014 12:00:00 AM | D=3261
+r725: A=Mount Pleasant Memorial Park | B=Parks | C=06/30/2015 12:00:00 AM | D=3304
+r726: A=Mount Pleasant Memorial Park | B=Parks | C=06/30/2016 12:00:00 AM | D=3355
+r727: A=Museum of Natural History and Planetarium | B=Roger Williams Park | C=06/30/2010 12:00:00 AM | D=242080
+r728: A=Museum of Natural History and Planetarium | B=Roger Williams Park | C=06/30/2011 12:00:00 AM | D=261120
+r729: A=Museum of Natural History and Planetarium | B=Roger Williams Park | C=06/30/2012 12:00:00 AM | D=276000
+r730: A=Museum of Natural History and Planetarium | B=Roger Williams Park | C=06/30/2013 12:00:00 AM | D=231040
+r731: A=Museum of Natural History and Planetarium | B=Roger Williams Park | C=06/30/2014 12:00:00 AM | D=237040
+r732: A=Museum of Natural History and Planetarium | B=Roger Williams Park | C=06/30/2015 12:00:00 AM | D=237280
+r733: A=Museum of Natural History and Planetarium | B=Roger Williams Park | C=06/30/2016 12:00:00 AM | D=246320
+r734: A=Nathan Bishop Middle School | B=School | C=06/30/2010 12:00:00 AM | D=991200
+r735: A=Nathan Bishop Middle School | B=School | C=06/30/2011 12:00:00 AM | D=1084400
+r736: A=Nathan Bishop Middle School | B=School | C=06/30/2012 12:00:00 AM | D=1189200
+r737: A=Nathan Bishop Middle School | B=School | C=06/30/2013 12:00:00 AM | D=1305200
+r738: A=Nathan Bishop Middle School | B=School | C=06/30/2014 12:00:00 AM | D=1363600
+r739: A=Nathan Bishop Middle School | B=School | C=06/30/2015 12:00:00 AM | D=1385200
+r740: A=Nathan Bishop Middle School | B=School | C=06/30/2016 12:00:00 AM | D=1488400
+r741: A=Nathaniel Greene Middle School | B=School | C=06/30/2010 12:00:00 AM | D=434400
+r742: A=Nathaniel Greene Middle School | B=School | C=06/30/2011 12:00:00 AM | D=372160
+r743: A=Nathaniel Greene Middle School | B=School | C=06/30/2012 12:00:00 AM | D=356480
+r744: A=Nathaniel Greene Middle School | B=School | C=06/30/2013 12:00:00 AM | D=283200
+r745: A=Nathaniel Greene Middle School | B=School | C=06/30/2014 12:00:00 AM | D=275840
+r746: A=Nathaniel Greene Middle School | B=School | C=06/30/2015 12:00:00 AM | D=290720
+r747: A=Nathaniel Greene Middle School | B=School | C=06/30/2016 12:00:00 AM | D=243280
+r748: A=Neutaconkanut Park | B=Parks | C=06/30/2010 12:00:00 AM | D=44769
+r749: A=Neutaconkanut Park | B=Parks | C=06/30/2011 12:00:00 AM | D=45537
+r750: A=Neutaconkanut Park | B=Parks | C=06/30/2012 12:00:00 AM | D=51806
+r751: A=Neutaconkanut Park | B=Parks | C=06/30/2013 12:00:00 AM | D=34161
+r752: A=Neutaconkanut Park | B=Parks | C=06/30/2014 12:00:00 AM | D=34754
+r753: A=Neutaconkanut Park | B=Parks | C=06/30/2015 12:00:00 AM | D=44901
+r754: A=Neutaconkanut Park | B=Parks | C=06/30/2016 12:00:00 AM | D=42512
+r755: A=Neutaconkanut Recreation Center | B=City | C=06/30/2010 12:00:00 AM | D=60088
+r756: A=Neutaconkanut Recreation Center | B=City | C=06/30/2011 12:00:00 AM | D=58751
+r757: A=Neutaconkanut Recreation Center | B=City | C=06/30/2012 12:00:00 AM | D=52000
+r758: A=Neutaconkanut Recreation Center | B=City | C=06/30/2013 12:00:00 AM | D=55845
+r759: A=Neutaconkanut Recreation Center | B=City | C=06/30/2014 12:00:00 AM | D=52639
+r760: A=Neutaconkanut Recreation Center | B=City | C=06/30/2015 12:00:00 AM | D=56735
+r761: A=Neutaconkanut Recreation Center | B=City | C=06/30/2016 12:00:00 AM | D=47581
+r762: A=North Burial Ground | B=Parks | C=06/30/2010 12:00:00 AM | D=37660
+r763: A=North Burial Ground | B=Parks | C=06/30/2011 12:00:00 AM | D=40045
+r764: A=North Burial Ground | B=Parks | C=06/30/2012 12:00:00 AM | D=36029
+r765: A=North Burial Ground | B=Parks | C=06/30/2013 12:00:00 AM | D=33714
+r766: A=North Burial Ground | B=Parks | C=06/30/2014 12:00:00 AM | D=37427
+r767: A=North Burial Ground | B=Parks | C=06/30/2015 12:00:00 AM | D=40618
+r768: A=North Burial Ground | B=Parks | C=06/30/2016 12:00:00 AM | D=39507
+r769: A=North Main Street Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=92389
+r770: A=North Main Street Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=94607
+r771: A=North Main Street Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=97213
+r772: A=North Main Street Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=90008
+r773: A=North Main Street Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=84856
+r774: A=North Main Street Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=93546
+r775: A=North Main Street Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=88100
+r776: A=Oliver Hazard Perry Middle School | B=School | C=06/30/2010 12:00:00 AM | D=296160
+r777: A=Oliver Hazard Perry Middle School | B=School | C=06/30/2011 12:00:00 AM | D=137760
+r778: A=Oliver Hazard Perry Middle School | B=School | C=06/30/2012 12:00:00 AM | D=124160
+r779: A=Oliver Hazard Perry Middle School | B=School | C=06/30/2013 12:00:00 AM | D=140160
+r780: A=Oliver Hazard Perry Middle School | B=School | C=06/30/2014 12:00:00 AM | D=216320
+r781: A=Oliver Hazard Perry Middle School | B=School | C=06/30/2015 12:00:00 AM | D=279360
+r782: A=Oliver Hazard Perry Middle School | B=School | C=06/30/2016 12:00:00 AM | D=370400
+r783: A=Outdoor Lighting Service | B=City | C=06/30/2010 12:00:00 AM | D=17736661
+r784: A=Outdoor Lighting Service | B=City | C=06/30/2011 12:00:00 AM | D=17834485
+r785: A=Outdoor Lighting Service | B=City | C=06/30/2012 12:00:00 AM | D=17894808
+r786: A=Outdoor Lighting Service | B=City | C=06/30/2013 12:00:00 AM | D=18022140
+r787: A=Outdoor Lighting Service | B=City | C=06/30/2014 12:00:00 AM | D=17941594
+r788: A=Outdoor Lighting Service | B=City | C=06/30/2015 12:00:00 AM | D=17981726
+r789: A=Outdoor Lighting Service | B=City | C=06/30/2016 12:00:00 AM | D=17744436
+r790: A=Pleasant Street Park | B=Parks | C=06/30/2010 12:00:00 AM | D=3075
+r791: A=Pleasant Street Park | B=Parks | C=06/30/2011 12:00:00 AM | D=2371
+r792: A=Pleasant Street Park | B=Parks | C=06/30/2012 12:00:00 AM | D=2663
+r793: A=Pleasant Street Park | B=Parks | C=06/30/2013 12:00:00 AM | D=2020
+r794: A=Pleasant Street Park | B=Parks | C=06/30/2014 12:00:00 AM | D=637
+r795: A=Pleasant Street Park | B=Parks | C=06/30/2015 12:00:00 AM | D=551
+r796: A=Pleasant Street Park | B=Parks | C=06/30/2016 12:00:00 AM | D=1067
+r797: A=Pleasant Valley Parkway | B=Parks | C=06/30/2010 12:00:00 AM | D=16100
+r798: A=Pleasant Valley Parkway | B=Parks | C=06/30/2011 12:00:00 AM | D=13426
+r799: A=Pleasant Valley Parkway | B=Parks | C=06/30/2012 12:00:00 AM | D=7664
+r800: A=Pleasant Valley Parkway | B=Parks | C=06/30/2013 12:00:00 AM | D=5594
+r801: A=Pleasant Valley Parkway | B=Parks | C=06/30/2014 12:00:00 AM | D=5470
+r802: A=Pleasant Valley Parkway | B=Parks | C=06/30/2015 12:00:00 AM | D=5500
+r803: A=Pleasant Valley Parkway | B=Parks | C=06/30/2016 12:00:00 AM | D=5564
+r804: A=Pleasant View Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=311040
+r805: A=Pleasant View Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=324000
+r806: A=Pleasant View Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=319680
+r807: A=Pleasant View Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=359200
+r808: A=Pleasant View Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=355040
+r809: A=Pleasant View Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=347040
+r810: A=Pleasant View Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=354400
+r811: A=Police Academy | B=Police | C=06/30/2010 12:00:00 AM | D=45719
+r812: A=Police Academy | B=Police | C=06/30/2011 12:00:00 AM | D=40403
+r813: A=Police Academy | B=Police | C=06/30/2012 12:00:00 AM | D=26115
+r814: A=Police Academy | B=Police | C=06/30/2013 12:00:00 AM | D=31193
+r815: A=Police Academy | B=Police | C=06/30/2014 12:00:00 AM | D=37487
+r816: A=Police Academy | B=Police | C=06/30/2015 12:00:00 AM | D=34002
+r817: A=Police Academy | B=Police | C=06/30/2016 12:00:00 AM | D=27360
+r818: A=Providence Career and Technical Academy | B=School | C=06/30/2010 12:00:00 AM | D=1671000
+r819: A=Providence Career and Technical Academy | B=School | C=06/30/2011 12:00:00 AM | D=2038000
+r820: A=Providence Career and Technical Academy | B=School | C=06/30/2012 12:00:00 AM | D=1799000
+r821: A=Providence Career and Technical Academy | B=School | C=06/30/2013 12:00:00 AM | D=1848000
+r822: A=Providence Career and Technical Academy | B=School | C=06/30/2014 12:00:00 AM | D=2014000
+r823: A=Providence Career and Technical Academy | B=School | C=06/30/2015 12:00:00 AM | D=2041000
+r824: A=Providence Career and Technical Academy | B=School | C=06/30/2016 12:00:00 AM | D=1945000
+r825: A=Providence Community Action | B=City | C=06/30/2010 12:00:00 AM | D=106960
+r826: A=Providence Community Action | B=City | C=06/30/2011 12:00:00 AM | D=114000
+r827: A=Providence Community Action | B=City | C=06/30/2012 12:00:00 AM | D=105360
+r828: A=Providence Community Action | B=City | C=06/30/2013 12:00:00 AM | D=97280
+r829: A=Providence Community Action | B=City | C=06/30/2014 12:00:00 AM | D=81520
+r830: A=Providence Emergency Management Agency | B=City | C=06/30/2010 12:00:00 AM | D=95895
+r831: A=Providence Emergency Management Agency | B=City | C=06/30/2011 12:00:00 AM | D=88658
+r832: A=Providence Emergency Management Agency | B=City | C=06/30/2012 12:00:00 AM | D=94424
+r833: A=Providence Emergency Management Agency | B=City | C=06/30/2013 12:00:00 AM | D=101263
+r834: A=Providence Emergency Management Agency | B=City | C=06/30/2014 12:00:00 AM | D=136038
+r835: A=Providence Emergency Management Agency | B=City | C=06/30/2015 12:00:00 AM | D=160520
+r836: A=Providence Emergency Management Agency | B=City | C=06/30/2016 12:00:00 AM | D=155800
+r837: A=Providence External Review Authority | B=City | C=06/30/2010 12:00:00 AM | D=16934
+r838: A=Providence External Review Authority | B=City | C=06/30/2011 12:00:00 AM | D=16515
+r839: A=Providence External Review Authority | B=City | C=06/30/2012 12:00:00 AM | D=14540
+r840: A=Providence River Park | B=Parks | C=06/30/2010 12:00:00 AM | D=11400
+r841: A=Providence River Park | B=Parks | C=06/30/2011 12:00:00 AM | D=10232
+r842: A=Providence River Park | B=Parks | C=06/30/2012 12:00:00 AM | D=10801
+r843: A=Providence River Park | B=Parks | C=06/30/2013 12:00:00 AM | D=12657
+r844: A=Providence River Park | B=Parks | C=06/30/2014 12:00:00 AM | D=10947
+r845: A=Providence River Park | B=Parks | C=06/30/2015 12:00:00 AM | D=11220
+r846: A=Providence River Park | B=Parks | C=06/30/2016 12:00:00 AM | D=8934
+r847: A=Public Safety Complex | B=Police | C=06/30/2010 12:00:00 AM | D=4181400
+r848: A=Public Safety Complex | B=Police | C=06/30/2011 12:00:00 AM | D=4255200
+r849: A=Public Safety Complex | B=Police | C=06/30/2012 12:00:00 AM | D=3738000
+r850: A=Public Safety Complex | B=Police | C=06/30/2013 12:00:00 AM | D=3437400
+r851: A=Public Safety Complex | B=Police | C=06/30/2014 12:00:00 AM | D=3452400
+r852: A=Public Safety Complex | B=Police | C=06/30/2015 12:00:00 AM | D=2969400
+r853: A=Public Safety Complex | B=Police | C=06/30/2016 12:00:00 AM | D=2691000
+r854: A=Public Safety Garage | B=Police | C=06/30/2010 12:00:00 AM | D=241900
+r855: A=Public Safety Garage | B=Police | C=06/30/2011 12:00:00 AM | D=230800
+r856: A=Public Safety Garage | B=Police | C=06/30/2012 12:00:00 AM | D=207700
+r857: A=Public Safety Garage | B=Police | C=06/30/2013 12:00:00 AM | D=213900
+r858: A=Public Safety Garage | B=Police | C=06/30/2014 12:00:00 AM | D=226700
+r859: A=Public Safety Garage | B=Police | C=06/30/2015 12:00:00 AM | D=227600
+r860: A=Public Safety Garage | B=Police | C=06/30/2016 12:00:00 AM | D=198100
+r861: A=Regent Avenue Playground | B=Parks | C=06/30/2010 12:00:00 AM | D=425
+r862: A=Regent Avenue Playground | B=Parks | C=06/30/2011 12:00:00 AM | D=423
+r863: A=Regent Avenue Playground | B=Parks | C=06/30/2012 12:00:00 AM | D=16637
+r864: A=Regent Avenue Playground | B=Parks | C=06/30/2013 12:00:00 AM | D=10087
+r865: A=Regent Avenue Playground | B=Parks | C=06/30/2014 12:00:00 AM | D=4155
+r866: A=Regent Avenue Playground | B=Parks | C=06/30/2015 12:00:00 AM | D=285
+r867: A=Regent Avenue Playground | B=Parks | C=06/30/2016 12:00:00 AM | D=281
+r868: B=Roger Williams Park | C=06/30/2012 12:00:00 AM | D=54565
+r869: A=Reservoir Avenue Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=81194
+r870: A=Reservoir Avenue Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=80474
+r871: A=Reservoir Avenue Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=96521
+r872: A=Reservoir Avenue Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=90825
+r873: A=Reservoir Avenue Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=97888
+r874: A=Reservoir Avenue Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=85541
+r875: A=Reservoir Avenue Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=93604
+r876: A=Reservoir Avenue Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=47682
+r877: A=Reservoir Avenue Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=54953
+r878: A=Reservoir Avenue Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=60066
+r879: A=Reservoir Avenue Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=62659
+r880: A=Reservoir Avenue Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=41854
+r881: A=Reservoir Avenue Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=49653
+r882: A=Reservoir Avenue Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=42230
+r883: A=Richardson Park | B=Parks | C=06/30/2010 12:00:00 AM | D=2004
+r884: A=Richardson Park | B=Parks | C=06/30/2011 12:00:00 AM | D=828
+r885: A=Richardson Park | B=Parks | C=06/30/2012 12:00:00 AM | D=2130
+r886: A=Richardson Park | B=Parks | C=06/30/2013 12:00:00 AM | D=657
+r887: A=Richardson Park | B=Parks | C=06/30/2014 12:00:00 AM | D=258
+r888: A=Richardson Park | B=Parks | C=06/30/2015 12:00:00 AM | D=190
+r889: A=Richardson Park | B=Parks | C=06/30/2016 12:00:00 AM | D=160
+r890: A=Riverside Park | B=Parks | C=06/30/2014 12:00:00 AM | D=11332
+r891: A=Riverside Park | B=Parks | C=06/30/2015 12:00:00 AM | D=5165
+r892: A=Riverside Park | B=Parks | C=06/30/2016 12:00:00 AM | D=6076
+r893: A=Robert F. Kennedy Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=128960
+r894: A=Robert F. Kennedy Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=129280
+r895: A=Robert F. Kennedy Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=152320
+r896: A=Robert F. Kennedy Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=127600
+r897: A=Robert F. Kennedy Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=125760
+r898: A=Robert F. Kennedy Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=134400
+r899: A=Robert F. Kennedy Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=134800
+r900: A=Robert L. Bailey, IV Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=459600
+r901: A=Robert L. Bailey, IV Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=495200
+r902: A=Robert L. Bailey, IV Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=473800
+r903: A=Robert L. Bailey, IV Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=449000
+r904: A=Robert L. Bailey, IV Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=465200
+r905: A=Robert L. Bailey, IV Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=415600
+r906: A=Robert L. Bailey, IV Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=437000
+r907: A=Rochambeau Fire Station | B=Fire | C=06/30/2010 12:00:00 AM | D=43012
+r908: A=Rochambeau Fire Station | B=Fire | C=06/30/2011 12:00:00 AM | D=46509
+r909: A=Rochambeau Fire Station | B=Fire | C=06/30/2012 12:00:00 AM | D=44474
+r910: A=Rochambeau Fire Station | B=Fire | C=06/30/2013 12:00:00 AM | D=39262
+r911: A=Rochambeau Fire Station | B=Fire | C=06/30/2014 12:00:00 AM | D=38405
+r912: A=Rochambeau Fire Station | B=Fire | C=06/30/2015 12:00:00 AM | D=38990
+r913: A=Rochambeau Fire Station | B=Fire | C=06/30/2016 12:00:00 AM | D=37532
+r914: A=Roger Williams Middle School | B=School | C=06/30/2010 12:00:00 AM | D=313120
+r915: A=Roger Williams Middle School | B=School | C=06/30/2011 12:00:00 AM | D=341280
+r916: A=Roger Williams Middle School | B=School | C=06/30/2012 12:00:00 AM | D=347040
+r917: A=Roger Williams Middle School | B=School | C=06/30/2013 12:00:00 AM | D=344320
+r918: A=Roger Williams Middle School | B=School | C=06/30/2014 12:00:00 AM | D=360960
+r919: A=Roger Williams Middle School | B=School | C=06/30/2015 12:00:00 AM | D=375520
+r920: A=Roger Williams Middle School | B=School | C=06/30/2016 12:00:00 AM | D=347840
+r921: A=Roger Williams Square | B=Parks | C=06/30/2010 12:00:00 AM | D=3491
+r922: A=Roger Williams Square | B=Parks | C=06/30/2011 12:00:00 AM | D=4421
+r923: A=Roger Williams Square | B=Parks | C=06/30/2012 12:00:00 AM | D=4140
+r924: A=Roger Williams Square | B=Parks | C=06/30/2013 12:00:00 AM | D=3511
+r925: A=Roger Williams Square | B=Parks | C=06/30/2014 12:00:00 AM | D=2797
+r926: A=Roger Williams Square | B=Parks | C=06/30/2015 12:00:00 AM | D=2231
+r927: A=Roger Williams Square | B=Parks | C=06/30/2016 12:00:00 AM | D=1289
+r928: A=Russel Boyle Square | B=Parks | C=06/30/2010 12:00:00 AM | D=2321
+r929: A=Russel Boyle Square | B=Parks | C=06/30/2011 12:00:00 AM | D=2278
+r930: A=Russel Boyle Square | B=Parks | C=06/30/2012 12:00:00 AM | D=14302
+r931: A=Russel Boyle Square | B=Parks | C=06/30/2013 12:00:00 AM | D=17712
+r932: A=Russel Boyle Square | B=Parks | C=06/30/2014 12:00:00 AM | D=18439
+r933: A=Russel Boyle Square | B=Parks | C=06/30/2015 12:00:00 AM | D=20143
+r934: A=Russel Boyle Square | B=Parks | C=06/30/2016 12:00:00 AM | D=9817
+r935: A=RWP Bulk Electric | B=Roger Williams Park | C=06/30/2010 12:00:00 AM | D=2874329
+r936: A=RWP Bulk Electric | B=Roger Williams Park | C=06/30/2011 12:00:00 AM | D=3137226
+r937: A=RWP Bulk Electric | B=Roger Williams Park | C=06/30/2012 12:00:00 AM | D=3124835
+r938: A=RWP Bulk Electric | B=Roger Williams Park | C=06/30/2013 12:00:00 AM | D=3030170
+r939: A=RWP Bulk Electric | B=Roger Williams Park | C=06/30/2014 12:00:00 AM | D=3223575
+r940: A=RWP Bulk Electric | B=Roger Williams Park | C=06/30/2015 12:00:00 AM | D=3297744
+r941: A=RWP Bulk Electric | B=Roger Williams Park | C=06/30/2016 12:00:00 AM | D=3147480
+r942: A=Sackett Street Park | B=Parks | C=06/30/2010 12:00:00 AM | D=4869
+r943: A=Sackett Street Park | B=Parks | C=06/30/2011 12:00:00 AM | D=4788
+r944: A=Sackett Street Park | B=Parks | C=06/30/2012 12:00:00 AM | D=4306
+r945: A=Sackett Street Park | B=Parks | C=06/30/2013 12:00:00 AM | D=4206
+r946: A=Sackett Street Park | B=Parks | C=06/30/2014 12:00:00 AM | D=2924
+r947: A=Sackett Street Park | B=Parks | C=06/30/2015 12:00:00 AM | D=528
+r948: A=Sackett Street Park | B=Parks | C=06/30/2016 12:00:00 AM | D=519
+r949: A=Saint Bartholomew Monument (Scalabrini Park) | B=Parks | C=06/30/2010 12:00:00 AM | D=6141
+r950: A=Saint Bartholomew Monument (Scalabrini Park) | B=Parks | C=06/30/2011 12:00:00 AM | D=2923
+r951: A=Saint Bartholomew Monument (Scalabrini Park) | B=Parks | C=06/30/2012 12:00:00 AM | D=1424
+r952: A=Saint Bartholomew Monument (Scalabrini Park) | B=Parks | C=06/30/2013 12:00:00 AM | D=1346
+r953: A=Saint Bartholomew Monument (Scalabrini Park) | B=Parks | C=06/30/2014 12:00:00 AM | D=1006
+r954: A=Saint Bartholomew Monument (Scalabrini Park) | B=Parks | C=06/30/2015 12:00:00 AM | D=749
+r955: A=Saint Bartholomew Monument (Scalabrini Park) | B=Parks | C=06/30/2016 12:00:00 AM | D=551
+r956: A=Saint John's Park | B=Parks | C=06/30/2010 12:00:00 AM | D=10538
+r957: A=Saint John's Park | B=Parks | C=06/30/2011 12:00:00 AM | D=10188
+r958: A=Saint John's Park | B=Parks | C=06/30/2012 12:00:00 AM | D=10163
+r959: A=Saint John's Park | B=Parks | C=06/30/2013 12:00:00 AM | D=8762
+r960: A=Saint John's Park | B=Parks | C=06/30/2014 12:00:00 AM | D=7509
+r961: A=Saint John's Park | B=Parks | C=06/30/2015 12:00:00 AM | D=6582
+r962: A=Saint John's Park | B=Parks | C=06/30/2016 12:00:00 AM | D=7115
+r963: A=School Crossing Lights | B=City | C=06/30/2010 12:00:00 AM | D=412
+r964: A=School Crossing Lights | B=City | C=06/30/2011 12:00:00 AM | D=379
+r965: A=School Crossing Lights | B=City | C=06/30/2012 12:00:00 AM | D=392
+r966: A=School Crossing Lights | B=City | C=06/30/2013 12:00:00 AM | D=326
+r967: A=School Crossing Lights | B=City | C=06/30/2014 12:00:00 AM | D=358
+r968: A=School Crossing Lights | B=City | C=06/30/2015 12:00:00 AM | D=341
+r969: A=School Crossing Lights | B=City | C=06/30/2016 12:00:00 AM | D=342
+r970: A=School Exterior Lighting | B=School | C=06/30/2010 12:00:00 AM | D=47493
+r971: A=School Exterior Lighting | B=School | C=06/30/2011 12:00:00 AM | D=46862
+r972: A=School Exterior Lighting | B=School | C=06/30/2012 12:00:00 AM | D=48086
+r973: A=School Exterior Lighting | B=School | C=06/30/2013 12:00:00 AM | D=51656
+r974: A=School Exterior Lighting | B=School | C=06/30/2014 12:00:00 AM | D=57732
+r975: A=School Exterior Lighting | B=School | C=06/30/2015 12:00:00 AM | D=60439
+r976: A=School Exterior Lighting | B=School | C=06/30/2016 12:00:00 AM | D=52910
+r977: A=Selim Madelin Rogers Recreation Center | B=City | C=06/30/2010 12:00:00 AM | D=77044
+r978: A=Selim Madelin Rogers Recreation Center | B=City | C=06/30/2011 12:00:00 AM | D=60223
+r979: A=Selim Madelin Rogers Recreation Center | B=City | C=06/30/2012 12:00:00 AM | D=56816
+r980: A=Selim Madelin Rogers Recreation Center | B=City | C=06/30/2013 12:00:00 AM | D=72914
+r981: A=Selim Madelin Rogers Recreation Center | B=City | C=06/30/2014 12:00:00 AM | D=69646
+r982: A=Selim Madelin Rogers Recreation Center | B=City | C=06/30/2015 12:00:00 AM | D=74139
+r983: A=Selim Madelin Rogers Recreation Center | B=City | C=06/30/2016 12:00:00 AM | D=76117
+r984: A=Silver Lake Memorial Park | B=Parks | C=06/30/2010 12:00:00 AM | D=0
+r985: A=Silver Lake Memorial Park | B=Parks | C=06/30/2011 12:00:00 AM | D=2184
+r986: A=Silver Lake Memorial Park | B=Parks | C=06/30/2012 12:00:00 AM | D=124
+r987: A=Silver Lake Memorial Park | B=Parks | C=06/30/2013 12:00:00 AM | D=3
+r988: A=Silver Lake Memorial Park | B=Parks | C=06/30/2014 12:00:00 AM | D=4
+r989: A=Silver Lake Memorial Park | B=Parks | C=06/30/2015 12:00:00 AM | D=6
+r990: A=Silver Lake Memorial Park | B=Parks | C=06/30/2016 12:00:00 AM | D=0
+r991: A=Spruce Street Bocce Courts | B=Parks | C=06/30/2010 12:00:00 AM | D=3395
+r992: A=Spruce Street Bocce Courts | B=Parks | C=06/30/2011 12:00:00 AM | D=3408
+r993: A=Spruce Street Bocce Courts | B=Parks | C=06/30/2012 12:00:00 AM | D=2972
+r994: A=Spruce Street Bocce Courts | B=Parks | C=06/30/2013 12:00:00 AM | D=3218
+r995: A=Spruce Street Bocce Courts | B=Parks | C=06/30/2014 12:00:00 AM | D=3215
+r996: A=Spruce Street Bocce Courts | B=Parks | C=06/30/2015 12:00:00 AM | D=3142
+r997: A=Spruce Street Bocce Courts | B=Parks | C=06/30/2016 12:00:00 AM | D=3459
+r998: A=Traffic Engineering | B=Traffic Engineering Deptartment | C=06/30/2010 12:00:00 AM | D=1384357
+r999: A=Traffic Engineering | B=Traffic Engineering Deptartment | C=06/30/2011 12:00:00 AM | D=1354081
+r1000: A=Traffic Engineering | B=Traffic Engineering Deptartment | C=06/30/2012 12:00:00 AM | D=1065603
+r1001: A=Traffic Engineering | B=Traffic Engineering Deptartment | C=06/30/2013 12:00:00 AM | D=742465
+r1002: A=Traffic Engineering | B=Traffic Engineering Deptartment | C=06/30/2014 12:00:00 AM | D=673397
+r1003: A=Traffic Engineering | B=Traffic Engineering Deptartment | C=06/30/2015 12:00:00 AM | D=664444
+r1004: A=Traffic Engineering | B=Traffic Engineering Deptartment | C=06/30/2016 12:00:00 AM | D=663712
+r1005: A=Transfer Station | B=City | C=06/30/2010 12:00:00 AM | D=100000
+r1006: A=Transfer Station | B=City | C=06/30/2011 12:00:00 AM | D=0
+r1007: A=Transfer Station | B=City | C=06/30/2012 12:00:00 AM | D=0
+r1008: A=Transfer Station | B=City | C=06/30/2013 12:00:00 AM | D=0
+r1009: A=Transfer Station | B=City | C=06/30/2014 12:00:00 AM | D=0
+r1010: A=Vartan Gregorian Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=274680
+r1011: A=Vartan Gregorian Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=271800
+r1012: A=Vartan Gregorian Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=241800
+r1013: A=Vartan Gregorian Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=260280
+r1014: A=Vartan Gregorian Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=295080
+r1015: A=Vartan Gregorian Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=247560
+r1016: A=Vartan Gregorian Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=276600
+r1017: A=Veazie Street School | B=School | C=06/30/2010 12:00:00 AM | D=391400
+r1018: A=Veazie Street School | B=School | C=06/30/2011 12:00:00 AM | D=395200
+r1019: A=Veazie Street School | B=School | C=06/30/2012 12:00:00 AM | D=393000
+r1020: A=Veazie Street School | B=School | C=06/30/2013 12:00:00 AM | D=339200
+r1021: A=Veazie Street School | B=School | C=06/30/2014 12:00:00 AM | D=347000
+r1022: A=Veazie Street School | B=School | C=06/30/2015 12:00:00 AM | D=365200
+r1023: A=Veazie Street School | B=School | C=06/30/2016 12:00:00 AM | D=311400
+r1024: A=Wallace Street Park (James H. Ahern Park) | B=Parks | C=06/30/2011 12:00:00 AM | D=0
+r1025: A=Wallace Street Park (James H. Ahern Park) | B=Parks | C=06/30/2012 12:00:00 AM | D=204
+r1026: A=Wallace Street Park (James H. Ahern Park) | B=Parks | C=06/30/2013 12:00:00 AM | D=22479
+r1027: A=Wallace Street Park (James H. Ahern Park) | B=Parks | C=06/30/2014 12:00:00 AM | D=6716
+r1028: A=Wallace Street Park (James H. Ahern Park) | B=Parks | C=06/30/2015 12:00:00 AM | D=2077
+r1029: A=Wallace Street Park (James H. Ahern Park) | B=Parks | C=06/30/2016 12:00:00 AM | D=519
+r1030: A=Webster Avenue Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=162176
+r1031: A=Webster Avenue Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=128983
+r1032: A=Webster Avenue Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=125674
+r1033: A=Webster Avenue Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=121269
+r1034: A=Webster Avenue Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=165817
+r1035: A=Webster Avenue Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=166820
+r1036: A=Webster Avenue Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=140367
+r1037: A=West Broadway | B=School | C=06/30/2010 12:00:00 AM | D=108223
+r1038: A=West Broadway | B=School | C=06/30/2011 12:00:00 AM | D=93741
+r1039: A=West Broadway | B=School | C=06/30/2012 12:00:00 AM | D=58414
+r1040: A=West Broadway | B=School | C=06/30/2013 12:00:00 AM | D=72669
+r1041: A=West Broadway | B=School | C=06/30/2014 12:00:00 AM | D=74389
+r1042: A=West Broadway | B=School | C=06/30/2015 12:00:00 AM | D=164088
+r1043: A=West Broadway | B=School | C=06/30/2016 12:00:00 AM | D=182530
+r1044: A=West End Recreation Center | B=City | C=06/30/2010 12:00:00 AM | D=190649
+r1045: A=West End Recreation Center | B=City | C=06/30/2011 12:00:00 AM | D=214511
+r1046: A=West End Recreation Center | B=City | C=06/30/2012 12:00:00 AM | D=201261
+r1047: A=West End Recreation Center | B=City | C=06/30/2013 12:00:00 AM | D=167311
+r1048: A=West End Recreation Center | B=City | C=06/30/2014 12:00:00 AM | D=168852
+r1049: A=West End Recreation Center | B=City | C=06/30/2015 12:00:00 AM | D=149745
+r1050: A=West End Recreation Center | B=City | C=06/30/2016 12:00:00 AM | D=169490
+r1051: A=West Fountain Street Garage | B=School | C=06/30/2010 12:00:00 AM | D=10
+r1052: A=West Fountain Street Garage | B=School | C=06/30/2011 12:00:00 AM | D=388
+r1053: A=West Fountain Street Garage | B=School | C=06/30/2012 12:00:00 AM | D=689
+r1054: A=West Fountain Street Garage | B=School | C=06/30/2013 12:00:00 AM | D=986
+r1055: A=West Fountain Street Garage | B=School | C=06/30/2014 12:00:00 AM | D=1312
+r1056: A=West Fountain Street Garage | B=School | C=06/30/2015 12:00:00 AM | D=2826
+r1057: A=West Fountain Street Garage | B=School | C=06/30/2016 12:00:00 AM | D=4188
+r1058: A=West Park | B=Parks | C=06/30/2010 12:00:00 AM | D=17285
+r1059: A=West Park | B=Parks | C=06/30/2011 12:00:00 AM | D=16021
+r1060: A=West Park | B=Parks | C=06/30/2012 12:00:00 AM | D=33276
+r1061: A=West Park | B=Parks | C=06/30/2013 12:00:00 AM | D=21297
+r1062: A=West Park | B=Parks | C=06/30/2014 12:00:00 AM | D=29111
+r1063: A=West Park | B=Parks | C=06/30/2015 12:00:00 AM | D=26770
+r1064: A=West Park | B=Parks | C=06/30/2016 12:00:00 AM | D=16357
+r1065: A=William D'Abate Elementary School | B=School | C=06/30/2010 12:00:00 AM | D=223080
+r1066: A=William D'Abate Elementary School | B=School | C=06/30/2011 12:00:00 AM | D=199320
+r1067: A=William D'Abate Elementary School | B=School | C=06/30/2012 12:00:00 AM | D=162720
+r1068: A=William D'Abate Elementary School | B=School | C=06/30/2013 12:00:00 AM | D=166200
+r1069: A=William D'Abate Elementary School | B=School | C=06/30/2014 12:00:00 AM | D=211680
+r1070: A=William D'Abate Elementary School | B=School | C=06/30/2015 12:00:00 AM | D=198480
+r1071: A=William D'Abate Elementary School | B=School | C=06/30/2016 12:00:00 AM | D=200400
+r1072: A=Windmill Street School | B=School | C=06/30/2010 12:00:00 AM | D=190160
+r1073: A=Windmill Street School | B=School | C=06/30/2011 12:00:00 AM | D=156960
+r1074: A=Windmill Street School | B=School | C=06/30/2012 12:00:00 AM | D=79440
+r1075: A=Windmill Street School | B=School | C=06/30/2013 12:00:00 AM | D=60560
+r1076: A=Windmill Street School | B=School | C=06/30/2014 12:00:00 AM | D=69360
+r1077: A=Windmill Street School | B=School | C=06/30/2015 12:00:00 AM | D=67360
+r1078: A=Windmill Street School | B=School | C=06/30/2016 12:00:00 AM | D=61840
+r1079: A=Windmill Street School Annex | B=School | C=06/30/2010 12:00:00 AM | D=34160
+r1080: A=Windmill Street School Annex | B=School | C=06/30/2011 12:00:00 AM | D=15440
+r1081: A=Windmill Street School Annex | B=School | C=06/30/2012 12:00:00 AM | D=25040
+r1082: A=Windmill Street School Annex | B=School | C=06/30/2013 12:00:00 AM | D=30720
+r1083: A=Windmill Street School Annex | B=School | C=06/30/2014 12:00:00 AM | D=71280
+r1084: A=Windmill Street School Annex | B=School | C=06/30/2015 12:00:00 AM | D=61520
+r1085: A=Windmill Street School Annex | B=School | C=06/30/2016 12:00:00 AM | D=55600
+r1086: A=Zuccolo Recreation Center | B=City | C=06/30/2010 12:00:00 AM | D=70601
+r1087: A=Zuccolo Recreation Center | B=City | C=06/30/2011 12:00:00 AM | D=56983
+r1088: A=Zuccolo Recreation Center | B=City | C=06/30/2012 12:00:00 AM | D=55088
+r1089: A=Zuccolo Recreation Center | B=City | C=06/30/2013 12:00:00 AM | D=56199
+r1090: A=Zuccolo Recreation Center | B=City | C=06/30/2014 12:00:00 AM | D=54535
+r1091: A=Zuccolo Recreation Center | B=City | C=06/30/2015 12:00:00 AM | D=59712
+r1092: A=Zuccolo Recreation Center | B=City | C=06/30/2016 12:00:00 AM | D=61897
+r1093: B=Roger Williams Park | C=06/30/2010 12:00:00 AM | D=40463
+r1094: B=Roger Williams Park | C=06/30/2011 12:00:00 AM | D=40759
+r1095: B=Roger Williams Park | C=06/30/2013 12:00:00 AM | D=53783
+r1096: B=Roger Williams Park | C=06/30/2014 12:00:00 AM | D=52217
+r1097: B=Roger Williams Park | C=06/30/2015 12:00:00 AM | D=54563
+r1098: B=Roger Williams Park | C=06/30/2016 12:00:00 AM | D=45952
+r1099: B=TBD | C=06/30/2010 12:00:00 AM | D=78267
+r1100: B=TBD | C=06/30/2011 12:00:00 AM | D=80211
+r1101: B=TBD | C=06/30/2012 12:00:00 AM | D=111136
+r1102: B=TBD | C=06/30/2013 12:00:00 AM | D=106194
+r1103: B=TBD | C=06/30/2014 12:00:00 AM | D=94295
+r1104: B=TBD | C=06/30/2015 12:00:00 AM | D=89419
+r1105: B=TBD | C=06/30/2016 12:00:00 AM | D=195020

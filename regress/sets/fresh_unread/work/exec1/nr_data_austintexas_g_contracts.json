@@ -1,0 +1,90 @@
+{
+ "id": "nr_data_austintexas_g_contracts",
+ "file": "nr_data_austintexas_g_contracts.csv",
+ "questions": [
+  {
+   "question": "count of contracts in the commodities (goods) category",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "63",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = int((df['CAT_DSCR'] == 'Commodities (Goods)').sum())",
+   "qid": "nr_data_austintexas_g_contracts#1",
+   "pass1": true,
+   "result": 63,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total amount ordered to date for department 9300 contracts",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "162856.49",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = round(float(df[df['DOC_DEPT_CD'] == 9300]['MA_ITD_ORD_AM'].sum()), 2)",
+   "qid": "nr_data_austintexas_g_contracts#2",
+   "pass1": true,
+   "result": 162856.49,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average purchase limit for department 9300 contracts",
+   "sheet": "",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "777400",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = int(df[df['DOC_DEPT_CD'] == 9300]['MA_PRCH_LMT_AM'].mean())",
+   "qid": "nr_data_austintexas_g_contracts#3",
+   "pass1": true,
+   "result": 777400,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all contracts in the dataset, what is the average document version number?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "13.184",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = round(float(df['DOC_VERS_NO'].mean()), 3)",
+   "qid": "nr_data_austintexas_g_contracts#4",
+   "pass1": true,
+   "result": 13.184,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which contact office manages the highest number of contracts in the dataset?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Capital Contracting Office",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = str(df['CONTRACT_CONTACT_NM'].value_counts().idxmax())",
+   "qid": "nr_data_austintexas_g_contracts#5",
+   "pass1": true,
+   "result": "Capital Contracting Office",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Were any of the contracts procured using competitive sealed proposals as the solicitation method?",
+   "sheet": "",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_austintexas_g_contracts.csv')\nresult = 'yes' if (df['SO_DOC_CD'] == 'CSP').any() else 'no'",
+   "qid": "nr_data_austintexas_g_contracts#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+FILE nr_data_virginia_gov_virginia_breeze_performance_data.xlsx (Excel workbook) with 2 sheet(s): ["Ridership", "OTP"]
+
+### Sheet "Ridership": 8935 rows x 6 columns (Excel rows 1..8935, columns A..F)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Route | B=Date | C=FY | D=Departure | E=Destination | F=Passengers
+r2: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Washington, DC | E=West Falls Church | F=7
+r3: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Washington, DC | E=Dulles Airport (IAD) | F=11
+r4: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Washington, DC | E=Front Royal | F=3
+r5: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Washington, DC | E=Harrisonburg | F=49
+r6: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Washington, DC | E=Staunton | F=10
+r7: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Washington, DC | E=Lexington | F=16
+r8: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Washington, DC | E=Christiansburg | F=28
+r9: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Washington, DC | E=Blacksburg | F=50
+r10: A=Valley Flyer | B=2017-12-01 | C=2018 | D=West Falls Church | E=Harrisonburg | F=15
+r11: A=Valley Flyer | B=2017-12-01 | C=2018 | D=West Falls Church | E=Lexington | F=4
+r12: A=Valley Flyer | B=2017-12-01 | C=2018 | D=West Falls Church | E=Christiansburg | F=4
+r13: A=Valley Flyer | B=2017-12-01 | C=2018 | D=West Falls Church | E=Blacksburg | F=12
+r14: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Dulles Airport (IAD) | E=Harrisonburg | F=22
+r15: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Dulles Airport (IAD) | E=Staunton | F=3
+r16: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Dulles Airport (IAD) | E=Christiansburg | F=6
+r17: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Dulles Airport (IAD) | E=Blacksburg | F=22
+r18: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Front Royal | E=Staunton | F=1
+r19: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Front Royal | E=Christiansburg | F=3
+r20: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Front Royal | E=Blacksburg | F=2
+r21: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Harrisonburg | E=Staunton | F=1
+r22: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Harrisonburg | E=Blacksburg | F=7
+r23: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Staunton | E=Christiansburg | F=1
+r24: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Staunton | E=Blacksburg | F=1
+r25: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Lexington | E=Blacksburg | F=1
+r26: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Blacksburg | E=Lexington | F=1
+r27: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Blacksburg | E=Staunton | F=3
+r28: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Blacksburg | E=Harrisonburg | F=5
+r29: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Blacksburg | E=Front Royal | F=5
+r30: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Blacksburg | E=Dulles Airport (IAD) | F=119
+r31: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Blacksburg | E=West Falls Church | F=29
+r32: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Blacksburg | E=Washington, DC | F=156
+r33: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Christiansburg | E=Staunton | F=1
+r34: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Christiansburg | E=Front Royal | F=3
+r35: A=Valley Flyer | B=2017-12-01 | C=2018 | D=Christiansburg | E=Dulles Airport (IAD) | F=12
+... sampled rows:
+r872: A=Valley Flyer | B=2019-01-01 | C=2019 | D=Front Royal | E=West Falls Church | F=2
+r1121: A=Valley Flyer | B=2019-05-01 | C=2019 | D=Dulles Airport (IAD) | E=Washington, DC | F=41
+r1220: A=Valley Flyer | B=2019-07-01 | C=2020 | D=West Falls Church | E=Dulles Airport (IAD) | F=1
+r2337: A=Valley Flyer | B=2021-02-01 | C=2021 | D=Christiansburg | E=Dulles Airport (IAD) | F=10
+r2555: A=Valley Flyer | B=2021-04-01 | C=2021 | D=Lexington | E=Blacksburg | F=4
+r2695: A=Piedmont Express | B=2021-05-01 | C=2021 | D=Dulles Airport (IAD) | E=Washington, DC | F=5
+r2888: A=Valley Flyer | B=2021-07-01 | C=2022 | D=West Falls Church | E=Lexington | F=4
+r2896: A=Piedmont Express | B=2021-07-01 | C=2022 | D=Charlottesville | E=Washington, DC | F=26
+r2985: A=Valley Flyer | B=2021-08-01 | C=2022 | D=Washington, DC | E=Christiansburg | F=17
+r3406: A=Capital Connector | B=2021-11-01 | C=2022 | D=Richmond | E=Danville | F=17
+r3416: A=Capital Connector | B=2021-11-01 | C=2022 | D=Washington, DC | E=Richmond | F=207
+r3686: A=Piedmont Express | B=2022-01-01 | C=2022 | D=Charlottesville | E=Dulles Airport (IAD) | F=43
+r3782: A=Valley Flyer | B=2022-02-01 | C=2022 | D=Blacksburg | E=Harrisonburg | F=58
+r4370: A=Piedmont Express | B=2022-05-01 | C=2022 | D=Washington, DC | E=Charlottesville | F=85
+r4937: A=Highlands Rhythm | B=2022-08-01 | C=2023 | D=Harrisonburg | E=Christiansburg | F=1
+r5058: A=Piedmont Express | B=2022-09-01 | C=2023 | D=Gainesville | E=Charlottesville | F=4
+r5264: A=Piedmont Express | B=2022-10-01 | C=2023 | D=Washington, DC | E=Warrenton | F=3
+r5396: A=Valley Flyer | B=2022-11-01 | C=2023 | D=Washington, DC | E=Lexington | F=31
+r5408: A=Piedmont Express | B=2022-11-01 | C=2023 | D=Amherst | E=Dulles Airport (IAD) | F=2
+r5801: A=Piedmont Express | B=2023-01-01 | C=2023 | D=Gainesville | E=Washington, DC | F=2
+r6149: A=Piedmont Express | B=2023-03-01 | C=2023 | D=Lynchburg | E=Dulles Airport (IAD) | F=25
+r6601: A=Highlands Rhythm | B=2023-05-01 | C=2023 | D=Wytheville | E=Harrisonburg | F=1
+r6631: A=Valley Flyer | B=2023-06-01 | C=2023 | D=Harrisonburg | E=Christiansburg | F=3
+r7372: A=Valley Flyer | B=2023-10-01 | C=2024 | D=West Falls Church | E=Christiansburg | F=3
+r7756: A=Piedmont Express | B=2023-12-01 | C=2024 | D=Charlottesville | E=Warrenton | F=2
+r7934: A=Piedmont Express | B=2024-01-01 | C=2024 | D=Culpeper | E=Charlottesville | F=1
+r8176: A=Highlands Rhythm | B=2024-02-01 | C=2024 | D=Christiansburg | E=Radford | F=1
+r8745: A=Highlands Rhythm | B=2024-05-01 | C=2024 | D=Wytheville | E=Harrisonburg | F=1
+r8772: A=Valley Flyer | B=2024-06-01 | C=2024 | D=Washington DC | E=Christiansburg | F=6
+r8908: A=Highlands Rhythm | B=2024-06-01 | C=2024 | D=Wytheville | E=Bristol | F=1
+... last rows:
+r8928: A=Highlands Rhythm | B=2024-06-01 | C=2024 | D=Salem | E=Harrisonburg | F=4
+r8929: A=Highlands Rhythm | B=2024-06-01 | C=2024 | D=Salem | E=Dulles Airport (IAD) | F=14
+r8930: A=Highlands Rhythm | B=2024-06-01 | C=2024 | D=Salem | E=Washington DC | F=17
+r8931: A=Highlands Rhythm | B=2024-06-01 | C=2024 | D=Harrisonburg | E=Dulles Airport (IAD) | F=112
+r8932: A=Highlands Rhythm | B=2024-06-01 | C=2024 | D=Harrisonburg | E=West Falls Church | F=29
+r8933: A=Highlands Rhythm | B=2024-06-01 | C=2024 | D=Harrisonburg | E=Washington DC | F=52
+r8934: A=Highlands Rhythm | B=2024-06-01 | C=2024 | D=Dulles Airport (IAD) | E=Washington DC | F=14
+r8935: A=Highlands Rhythm | B=2024-06-01 | C=2024 | D=West Falls Church | E=Washington DC | F=1
+... column profiles (data rows below Excel row 1):
+  A [Route]: {"non_empty": 8934, "distinct": 4, "value_counts": {"Valley Flyer": 4598, "Highlands Rhythm": 1735, "Piedmont Express": 1719, "Capital Connector": 882}}
+  B [Date]: {"non_empty": 8934, "date_min": "2017-12-01", "date_max": "2024-06-01", "distinct": 77, "top_values": {"2023-10-01": 191, "2022-11-01": 190, "2023-03-01": 189, "2022-09-01": 188, "2024-02-01": 187, "2023-05-01": 185}}
+  C [FY]: {"non_empty": 8934, "numeric": 8934, "min": "2018", "max": "2024", "sum": "18064774", "distinct": 7, "value_counts": {"2024": 2162, "2023": 2158, "2022": 1781, "2021": 1015, "2019": 827, "2020": 602, "2018": 389}}
+  D [Departure]: {"non_empty": 8934, "distinct": 26, "value_counts": {"Washington, DC": 1366, "Dulles Airport (IAD)": 1028, "Harrisonburg": 768, "West Falls Church": 755, "Christiansburg": 608, "Blacksburg": 541, "Front Royal": 494, "Staunton": 438, "Lexington": 433, "Danville": 316, "Charlottesville": 241, "Richmond": 230, "Bristol": 205, "Lynchburg": 171, "Radford": 156, "Salem": 152, "Wytheville": 150, "Gainesville": 120, "Warrenton": 114, "Martinsville": 106, "Farmville": 105, "Culpeper": 104, "South Boston": 99, "Amherst": 89, "Washington DC": 88, "Altavista": 57}}
+  E [Destination]: {"non_empty": 8934, "distinct": 26, "value_counts": {"Washington, DC": 1356, "Dulles Airport (IAD)": 1069, "West Falls Church": 749, "Harrisonburg": 734, "Christiansburg": 649, "Blacksburg": 522, "Front Royal": 483, "Staunton": 471, "Lexington": 425, "Danville": 339, "Charlottesville": 229, "Richmond": 228, "Bristol": 188, "Lynchburg": 186, "Salem": 174, "Radford": 146, "Wytheville": 140, "Culpeper": 110, "Farmville": 104, "Gainesville": 104, "Martinsville": 103, "Warrenton": 102, "South Boston": 98, "Washington DC": 88, "Amherst": 82, "Altavista": 55}}
+  F [Passengers]: {"non_empty": 8934, "numeric": 8934, "min": "0", "max": "845", "sum": "231739", "distinct": 318, "top_values": {"1": 1423, "2": 876, "3": 694, "4": 524, "5": 426, "6": 363}}
+
+### Sheet "OTP": 161 rows x 4 columns (Excel rows 1..161, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Route | B=OTP | C=Date | D=FiscalYr
+r2: A=Valley Flyer | B=0.8376383764 | C=2019-07-01 | D=2020
+r3: A=Valley Flyer | B=0.8033333333 | C=2019-08-01 | D=2020
+r4: A=Valley Flyer | B=0.7962382445 | C=2019-09-01 | D=2020
+r5: A=Valley Flyer | B=0.8232323232 | C=2019-10-01 | D=2020
+r6: A=Valley Flyer | B=0.8068181818 | C=2019-11-01 | D=2020
+r7: A=Valley Flyer | B=0.8307952623 | C=2019-12-01 | D=2020
+r8: A=Valley Flyer | B=0.7937293729 | C=2020-01-01 | D=2020
+r9: A=Valley Flyer | B=0.8543165468 | C=2020-02-01 | D=2020
+r10: A=Valley Flyer | B=0.8225806452 | C=2020-03-01 | D=2020
+r11: A=Valley Flyer | B=0.9 | C=2020-04-01 | D=2020
+r12: A=Valley Flyer | B=0.8803418803 | C=2020-07-01 | D=2021
+r13: A=Valley Flyer | B=0.8899521531 | C=2020-08-01 | D=2021
+r14: A=Piedmont Express | B=0.8203753351 | C=2020-08-01 | D=2021
+r15: A=Capital Connector | B=0.7255813953 | C=2020-08-01 | D=2021
+r16: A=Valley Flyer | B=0.8533604888 | C=2020-09-01 | D=2021
+r17: A=Piedmont Express | B=0.8938053097 | C=2020-09-01 | D=2021
+r18: A=Capital Connector | B=0.7350993377 | C=2020-09-01 | D=2021
+r19: A=Valley Flyer | B=0.8731060606 | C=2020-10-01 | D=2021
+r20: A=Piedmont Express | B=0.8487544484 | C=2020-10-01 | D=2021
+r21: A=Capital Connector | B=0.6835443038 | C=2020-10-01 | D=2021
+r22: A=Valley Flyer | B=0.8403041825 | C=2020-11-01 | D=2021
+r23: A=Piedmont Express | B=0.8735632184 | C=2020-11-01 | D=2021
+r24: A=Capital Connector | B=0.6856187291 | C=2020-11-01 | D=2021
+r25: A=Valley Flyer | B=0.905697446 | C=2020-12-01 | D=2021
+r26: A=Piedmont Express | B=0.9083820663 | C=2020-12-01 | D=2021
+r27: A=Capital Connector | B=0.6802721088 | C=2020-12-01 | D=2021
+r28: A=Valley Flyer | B=0.9331797235 | C=2021-01-01 | D=2021
+r29: A=Piedmont Express | B=0.8857142857 | C=2021-01-01 | D=2021
+r30: A=Capital Connector | B=0.7396226415 | C=2021-01-01 | D=2021
+r31: A=Valley Flyer | B=0.9214659686 | C=2021-02-01 | D=2021
+r32: A=Piedmont Express | B=0.8439153439 | C=2021-02-01 | D=2021
+r33: A=Capital Connector | B=0.6194690265 | C=2021-02-01 | D=2021
+r34: A=Valley Flyer | B=0.9120879121 | C=2021-03-01 | D=2021
+r35: A=Piedmont Express | B=0.8324514991 | C=2021-03-01 | D=2021
+r36: A=Capital Connector | B=0.7073170732 | C=2021-03-01 | D=2021
+r37: A=Valley Flyer | B=0.947858473 | C=2021-04-01 | D=2021
+r38: A=Piedmont Express | B=0.8583916084 | C=2021-04-01 | D=2021
+r39: A=Capital Connector | B=0.6691042048 | C=2021-04-01 | D=2021
+r40: A=Valley Flyer | B=0.9530956848 | C=2021-05-01 | D=2021
+r41: A=Piedmont Express | B=0.7963963964 | C=2021-05-01 | D=2021
+r42: A=Capital Connector | B=0.778425656 | C=2021-05-01 | D=2021
+r43: A=Valley Flyer | B=0.974609375 | C=2021-06-01 | D=2021
+r44: A=Piedmont Express | B=0.8462897527 | C=2021-06-01 | D=2021
+r45: A=Capital Connector | B=0.8447319778 | C=2021-06-01 | D=2021
+r46: A=Valley Flyer | B=0.9305301645 | C=2021-07-01 | D=2022
+r47: A=Piedmont Express | B=0.9577464789 | C=2021-07-01 | D=2022
+r48: A=Capital Connector | B=0.7686703097 | C=2021-07-01 | D=2022
+r49: A=Valley Flyer | B=0.8670756646 | C=2021-08-01 | D=2022
+r50: A=Piedmont Express | B=0.9197080292 | C=2021-08-01 | D=2022
+r51: A=Capital Connector | B=0.8042635659 | C=2021-08-01 | D=2022
+r52: A=Valley Flyer | B=0.871559633 | C=2021-09-01 | D=2022
+r53: A=Piedmont Express | B=0.8747663551 | C=2021-09-01 | D=2022
+r54: A=Capital Connector | B=0.8816067653 | C=2021-09-01 | D=2022
+r55: A=Valley Flyer | B=0.8805970149 | C=2021-10-01 | D=2022
+r56: A=Piedmont Express | B=0.8731060606 | C=2021-10-01 | D=2022
+r57: A=Capital Connector | B=0.8490945674 | C=2021-10-01 | D=2022
+r58: A=Valley Flyer | B=0.8141176471 | C=2021-11-01 | D=2022
+r59: A=Piedmont Express | B=0.8684759916 | C=2021-11-01 | D=2022
+r60: A=Capital Connector | B=0.8836689038 | C=2021-11-01 | D=2022
+r61: A=Highlands Rhythm | B=0.5240641711 | C=2021-11-01 | D=2022
+r62: A=Valley Flyer | B=0.7836734694 | C=2021-12-01 | D=2022
+r63: A=Piedmont Express | B=0.8262476895 | C=2021-12-01 | D=2022
+r64: A=Capital Connector | B=0.8431372549 | C=2021-12-01 | D=2022
+r65: A=Highlands Rhythm | B=0.6881443299 | C=2021-12-01 | D=2022
+r66: A=Valley Flyer | B=0.7434782609 | C=2022-01-01 | D=2022
+r67: A=Piedmont Express | B=0.8826923077 | C=2022-01-01 | D=2022
+r68: A=Capital Connector | B=0.8126520681 | C=2022-01-01 | D=2022
+r69: A=Highlands Rhythm | B=0.8515081206 | C=2022-01-01 | D=2022
+r70: A=Valley Flyer | B=0.8835616438 | C=2022-02-01 | D=2022
+r71: A=Piedmont Express | B=0.8784119107 | C=2022-02-01 | D=2022
+r72: A=Capital Connector | B=0.8101545254 | C=2022-02-01 | D=2022
+r73: A=Highlands Rhythm | B=0.872 | C=2022-02-01 | D=2022
+r74: A=Valley Flyer | B=0.7673935618 | C=2022-03-01 | D=2022
+r75: A=Piedmont Express | B=0.9411764706 | C=2022-03-01 | D=2022
+r76: A=Capital Connector | B=0.7453874539 | C=2022-03-01 | D=2022
+r77: A=Highlands Rhythm | B=0.7685749086 | C=2022-03-01 | D=2022
+r78: A=Valley Flyer | B=0.799779978 | C=2022-04-01 | D=2022
+r79: A=Piedmont Express | B=0.9233870968 | C=2022-04-01 | D=2022
+r80: A=Capital Connector | B=0.7518939394 | C=2022-04-01 | D=2022
+r81: A=Highlands Rhythm | B=0.863803681 | C=2022-04-01 | D=2022
+r82: A=Valley Flyer | B=0.7329059829 | C=2022-05-01 | D=2022
+r83: A=Piedmont Express | B=0.912745098 | C=2022-05-01 | D=2022
+r84: A=Capital Connector | B=0.9166666667 | C=2022-05-01 | D=2022
+r85: A=Highlands Rhythm | B=0.8691159587 | C=2022-05-01 | D=2022
+r86: A=Valley Flyer | B=0.8414322251 | C=2022-06-01 | D=2022
+r87: A=Piedmont Express | B=0.899132321 | C=2022-06-01 | D=2022
+r88: A=Capital Connector | B=0.69168357 | C=2022-06-01 | D=2022
+r89: A=Highlands Rhythm | B=0.8542510121 | C=2022-06-01 | D=2022
+r90: A=Valley Flyer | B=0.8413333333 | C=2022-07-01 | D=2023
+r91: A=Piedmont Express | B=0.9092945129 | C=2022-07-01 | D=2023
+r92: A=Capital Connector | B=0.6786469345 | C=2022-07-01 | D=2023
+r93: A=Highlands Rhythm | B=0.8867595819 | C=2022-07-01 | D=2023
+r94: A=Valley Flyer | B=0.8851224105 | C=2022-08-01 | D=2023
+r95: A=Piedmont Express | B=0.7050359712 | C=2022-08-01 | D=2023
+r96: A=Capital Connector | B=0.6993865031 | C=2022-08-01 | D=2023
+r97: A=Highlands Rhythm | B=0.8259803922 | C=2022-08-01 | D=2023
+r98: A=Valley Flyer | B=0.8222778473 | C=2022-09-01 | D=2023
+r99: A=Piedmont Express | B=0.8303370787 | C=2022-09-01 | D=2023
+r100: A=Capital Connector | B=0.6791666667 | C=2022-09-01 | D=2023
+r101: A=Highlands Rhythm | B=0.7641025641 | C=2022-09-01 | D=2023
+r102: A=Valley Flyer | B=0.7856025039 | C=2022-10-01 | D=2023
+r103: A=Piedmont Express | B=0.8561643836 | C=2022-10-01 | D=2023
+r104: A=Capital Connector | B=0.7341772152 | C=2022-10-01 | D=2023
+r105: A=Highlands Rhythm | B=0.7480314961 | C=2022-10-01 | D=2023
+r106: A=Valley Flyer | B=0.7445742905 | C=2022-11-01 | D=2023
+r107: A=Piedmont Express | B=0.7962427746 | C=2022-11-01 | D=2023
+r108: A=Capital Connector | B=0.6768802228 | C=2022-11-01 | D=2023
+r109: A=Highlands Rhythm | B=0.7362869198 | C=2022-11-01 | D=2023
+r110: A=Valley Flyer | B=0.7658536585 | C=2022-12-01 | D=2023
+r111: A=Piedmont Express | B=0.8503401361 | C=2022-12-01 | D=2023
+r112: A=Capital Connector | B=0.652173913 | C=2022-12-01 | D=2023
+r113: A=Highlands Rhythm | B=0.7762430939 | C=2022-12-01 | D=2023
+r114: A=Valley Flyer | B=0.7694369973 | C=2023-01-01 | D=2023
+r115: A=Piedmont Express | B=0.7458912769 | C=2023-01-01 | D=2023
+r116: A=Capital Connector | B=0.7880794702 | C=2023-01-01 | D=2023
+r117: A=Highlands Rhythm | B=0.8164556962 | C=2023-01-01 | D=2023
+r118: A=Valley Flyer | B=0.9206349206 | C=2023-02-01 | D=2023
+r119: A=Piedmont Express | B=0.7800511509 | C=2023-02-01 | D=2023
+r120: A=Capital Connector | B=0.6849315068 | C=2023-02-01 | D=2023
+r121: A=Highlands Rhythm | B=0.7328671329 | C=2023-02-01 | D=2023
+r122: A=Valley Flyer | B=0.8180555556 | C=2023-03-01 | D=2023
+r123: A=Piedmont Express | B=0.8055190539 | C=2023-03-01 | D=2023
+r124: A=Capital Connector | B=0.6810933941 | C=2023-03-01 | D=2023
+r125: A=Highlands Rhythm | B=0.7723463687 | C=2023-03-01 | D=2023
+r126: A=Valley Flyer | B=0.842837274 | C=2023-04-01 | D=2023
+r127: A=Piedmont Express | B=0.8650472335 | C=2023-04-01 | D=2023
+r128: A=Capital Connector | B=0.8138957816 | C=2023-04-01 | D=2023
+r129: A=Highlands Rhythm | B=0.7154340836 | C=2023-04-01 | D=2023
+r130: A=Valley Flyer | B=0.7779479326 | C=2023-05-01 | D=2023
+r131: A=Piedmont Express | B=0.8816388467 | C=2023-05-01 | D=2023
+r132: A=Capital Connector | B=0.7761627907 | C=2023-05-01 | D=2023
+r133: A=Highlands Rhythm | B=0.59375 | C=2023-05-01 | D=2023
+r134: A=Valley Flyer | B=0.8505747126 | C=2023-06-01 | D=2023
+r135: A=Piedmont Express | B=0.7838258165 | C=2023-06-01 | D=2023
+r136: A=Capital Connector | B=0.4967948718 | C=2023-06-01 | D=2023
+r137: A=Highlands Rhythm | B=0.6606260297 | C=2023-06-01 | D=2023
+r138: A=Valley Flyer | B=0.9182481752 | C=2023-07-01 | D=2024
+r139: A=Piedmont Express | B=0.8138222849 | C=2023-07-01 | D=2024
+r140: A=Capital Connector | B=0.6272727273 | C=2023-07-01 | D=2024
+r141: A=Highlands Rhythm | B=0.7711598746 | C=2023-07-01 | D=2024
+r142: A=Valley Flyer | B=0.7935560859 | C=2023-08-01 | D=2024
+r143: A=Piedmont Express | B=0.7557603687 | C=2023-08-01 | D=2024
+r144: A=Capital Connector | B=0.5418326693 | C=2023-08-01 | D=2024
+r145: A=Highlands Rhythm | B=0.725848564 | C=2023-08-01 | D=2024
+r146: A=Valley Flyer | B=0.8323207776 | C=2023-09-01 | D=2024
+r147: A=Piedmont Express | B=0.8331346841 | C=2023-09-01 | D=2024
+r148: A=Capital Connector | B=0.5801217039 | C=2023-09-01 | D=2024
+r149: A=Highlands Rhythm | B=0.7139240506 | C=2023-09-01 | D=2024
+r150: A=Valley Flyer | B=0.7183271833 | C=2023-10-01 | D=2024
+r151: A=Piedmont Express | B=0.8080808081 | C=2023-10-01 | D=2024
+r152: A=Capital Connector | B=0.5702811245 | C=2023-10-01 | D=2024
+r153: A=Highlands Rhythm | B=0.5577956989 | C=2023-10-01 | D=2024
+r154: A=Valley Flyer | B=0.7997557998 | C=2023-11-01 | D=2024
+r155: A=Piedmont Express | B=0.8192488263 | C=2023-11-01 | D=2024
+r156: A=Capital Connector | B=0.4836734694 | C=2023-11-01 | D=2024
+r157: A=Highlands Rhythm | B=0.5736543909 | C=2023-11-01 | D=2024
+r158: A=Valley Flyer | B=0.7173038229 | C=2023-12-01 | D=2024
+r159: A=Piedmont Express | B=0.8747795414 | C=2023-12-01 | D=2024
+r160: A=Capital Connector | B=0.4219474498 | C=2023-12-01 | D=2024
+r161: A=Highlands Rhythm | B=0.5956566701 | C=2023-12-01 | D=2024

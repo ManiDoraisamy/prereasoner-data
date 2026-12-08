@@ -1,0 +1,66 @@
+{
+ "id": "nr_nd_gov_enrollment_history_public_school_distric",
+ "file": "nr_nd_gov_enrollment_history_public_school_distric.xlsx",
+ "questions": [
+  {
+   "question": "number of nd public school districts with at least 1,000 total students in fall 2026-27",
+   "sheet": "2026-27",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2026-27', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'CoDist'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['DistrictName'].astype(str).str.strip().isin(['Statewide', 'Total'])]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\nresult = int((data['Total'] >= 1000).sum())",
+   "qid": "nr_nd_gov_enrollment_history_public_school_distric#1"
+  },
+  {
+   "question": "top 3 public school districts by total enrollment in 2023-24",
+   "sheet": "2023-24",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Bismarck 1\", \"West Fargo 6\", \"Fargo 1\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2023-24', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'CoDist'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['DistrictName'].astype(str).str.strip().isin(['Statewide', 'Total'])]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\ntop3 = data.sort_values(by='Total', ascending=False).head(3)\nresult = top3['DistrictName'].str.strip().tolist()",
+   "qid": "nr_nd_gov_enrollment_history_public_school_distric#2"
+  },
+  {
+   "question": "total kindergarten enrollment in 2024-25 across districts with 5,000 or more total students",
+   "sheet": "2024-25",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4442",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2024-25', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'CoDist'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['DistrictName'].astype(str).str.strip().isin(['Statewide', 'Total'])]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\ndata['K'] = pd.to_numeric(data['K'], errors='coerce')\nresult = int(data[data['Total'] >= 5000]['K'].sum())",
+   "qid": "nr_nd_gov_enrollment_history_public_school_distric#3"
+  },
+  {
+   "question": "What was the average total enrollment among public school districts with at least 10,000 students in the 2024-25 school year?",
+   "sheet": "2024-25",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "12675",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2024-25', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'CoDist'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['DistrictName'].astype(str).str.strip().isin(['Statewide', 'Total'])]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\nresult = int(data[data['Total'] >= 10000]['Total'].mean())",
+   "qid": "nr_nd_gov_enrollment_history_public_school_distric#4"
+  },
+  {
+   "question": "Across all public school districts with at least 4,000 total students in fall 2021-22, what was the combined twelfth-grade enrollment?",
+   "sheet": "2021-22",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4114",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2021-22', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'CoDist'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[~data['DistrictName'].astype(str).str.strip().isin(['Statewide', 'Total'])]\ndata['Total'] = pd.to_numeric(data['Total'], errors='coerce')\ndata['Gr12'] = pd.to_numeric(data['Gr12'], errors='coerce')\nresult = int(data[data['Total'] >= 4000]['Gr12'].sum())",
+   "qid": "nr_nd_gov_enrollment_history_public_school_distric#5"
+  },
+  {
+   "question": "Did the Bismarck 1 public school district have a higher total fall enrollment than Fargo 1 in the 2020-21 school year?",
+   "sheet": "2020-21",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_nd_gov_enrollment_history_public_school_distric.xlsx', sheet_name='2020-21', header=None)\nheader_idx = df[df.iloc[:, 0].astype(str).str.strip() == 'CoDist'].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_idx]]\ndata = df.iloc[header_idx + 1:].copy()\nbismarck = float(data[data['DistrictName'].str.strip() == 'Bismarck 1']['Total'].values[0])\nfargo = float(data[data['DistrictName'].str.strip() == 'Fargo 1']['Total'].values[0])\nresult = 'yes' if bismarck > fargo else 'no'",
+   "qid": "nr_nd_gov_enrollment_history_public_school_distric#6"
+  }
+ ]
+}

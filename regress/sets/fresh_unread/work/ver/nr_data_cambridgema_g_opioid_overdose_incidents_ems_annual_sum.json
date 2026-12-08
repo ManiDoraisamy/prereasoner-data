@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum",
+ "answers": [
+  {
+   "id": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#1",
+   "answer": "64",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\nsubset = df[(df['Neighborhood'] == 'The Port') & (df['Year'].between(2019, 2023))]\nresult = int(subset['Count'].sum())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#2",
+   "answer": "23",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\nsubset = df[(df['Neighborhood'] == 'Riverside') & (df['Year'].between(2020, 2024))]\nresult = subset['Count'].mean()"
+  },
+  {
+   "id": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\nsubset = df[(df['Year'] == 2022) & (df['Neighborhood'].notna()) & (df['Count'] >= 15)]\nresult = len(subset)"
+  },
+  {
+   "id": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#4",
+   "answer": "93",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\nsubset = df[(df['Neighborhood'] == 'North Cambridge') & (df['Year'].between(2020, 2025))]\nresult = int(subset['Count'].sum())"
+  },
+  {
+   "id": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#5",
+   "answer": "2016",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\nsubset = df[df['Neighborhood'].str.lower() == 'cambridgeport']\nmax_row = subset.loc[subset['Count'].idxmax()]\nresult = str(int(max_row['Year']))"
+  },
+  {
+   "id": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum#6",
+   "answer": "Cambridgeport",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv')\nsubset = df[(df['Year'] == 2021) & (df['Neighborhood'].notna())]\nresult = subset.loc[subset['Count'].idxmax()]['Neighborhood']"
+  }
+ ]
+}

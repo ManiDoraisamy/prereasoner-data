@@ -1,0 +1,35 @@
+{
+ "id": "nr_sos_ks_gov_2024_presidential_election_results_data",
+ "answers": [
+  {
+   "id": "nr_sos_ks_gov_2024_presidential_election_results_data#1",
+   "answer": "[\"Comanche\", \"Chase\", \"Ottawa\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\n# Filter out total row\ndf = df[df['County'] != 'Total']\ntop3 = df.sort_values(by='Turnout %', ascending=False).head(3)\nresult = top3['County'].tolist()"
+  },
+  {
+   "id": "nr_sos_ks_gov_2024_presidential_election_results_data#2",
+   "answer": "Douglas",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\ndf_comp = df[df['County'].isin(['Douglas', 'Wyandotte'])]\nresult = df_comp.loc[df_comp['Ballots Cast'].idxmax(), 'County']"
+  },
+  {
+   "id": "nr_sos_ks_gov_2024_presidential_election_results_data#3",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\ndf = df[df['County'] != 'Total']\nresult = int((df['Turnout %'] < 0.5).sum())"
+  },
+  {
+   "id": "nr_sos_ks_gov_2024_presidential_election_results_data#4",
+   "answer": "19344",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\ndf = df[df['County'] != 'Total']\nresult = float(df['Registered Voters'].mean())"
+  },
+  {
+   "id": "nr_sos_ks_gov_2024_presidential_election_results_data#5",
+   "answer": "794992",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\ndf = df[df['County'] != 'Total']\nresult = int(df[df['Registered Voters'] > 50000]['Ballots Cast'].sum())"
+  },
+  {
+   "id": "nr_sos_ks_gov_2024_presidential_election_results_data#6",
+   "answer": "73851",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_sos_ks_gov_2024_presidential_election_results_data.xlsx', sheet_name='2024 Turnout')\ndf = df[df['County'] != 'Total']\nresult = int(df[df['Turnout %'] < 0.5]['Registered Voters'].sum())"
+  }
+ ]
+}

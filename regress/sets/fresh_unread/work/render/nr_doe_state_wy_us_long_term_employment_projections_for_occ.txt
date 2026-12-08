@@ -1,0 +1,818 @@
+FILE nr_doe_state_wy_us_long_term_employment_projections_for_occ.xlsx (Excel workbook) with 9 sheet(s): ["Title", "Statewide", "Sheet8", "Casper MSA", "Cheyenne MSA", "Central-Southeast", "Northeast", "Northwest", "Southwest"]
+
+### Sheet "Title": 5 rows x 1 columns (Excel rows 1..5, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Long-Term Employment Projections for Occupations Requiring Licensure in Wyoming, Statewide...
+r2: A=Published December 2025.
+r3: A=Source: Wyoming Long-Term Industry and Occupational Projections, 2022-2032.
+r4: A=Wage Source: Occupational Employment and Wage Statistics, March 2025.
+r5: A=Prepared by M. Moore, Research & Planning, WY DWS, 11/21/25.
+
+### Sheet "Statewide": 110 rows x 14 columns (Excel rows 1..110, columns A..N)
+merged cells: G10:I10, C10:D10, J10:L10, E10:F10, M10:N10, E9:I9
+(whole sheet shown; Excel row numbers)
+r1: A=Long-Term Employment Projections for Occupations Requiring Licensure in Wyoming, 2022-2032
+r2: A=Published December 2025.
+r3: A=aStandard Occupational Classification.
+r4: A=Total openings = change + exits + transfers.
+r5: A=Source: Wyoming Long-Term Industry and Occupational Projections, 2022-2032.
+r6: A=Wage Source: Occupational Employment and Wage Statistics, March 2025.
+r7: A=Prepared by M. Moore, Research & Planning, WY DWS, 11/21/25.
+r8: (blank)
+r9: E=Type of Opening
+r10: C=Employment | E=Change (Growth) | G=Types of Openings | J=Typical Requirements | M=Median Wages
+r11: A=SOC Code | B=Occupation | C=2022 (Base) | D=2032 (Proj.) | E=N (Total) | F=% (Total) | G=Exits | H=Transfers | I=Total | J=Education | K=Experience | L=Training | M=Hourly | N=Annual
+r12: A=11-9032 | B=Education Administrators, Kindergarten through Secondary | C=399 | D=441 | E=42 | F=10.53 | G=115 | H=161 | I=318 | J=Master's degree | K=5 years or more | L=None | N=105958
+r13: A=11-9111 | B=Medical & Health Services Managers | C=942 | D=1250 | E=308 | F=32.7 | G=305 | H=453 | I=1066 | J=Bachelor's degree | K=Less than 5 years | L=None | M=51.53 | N=107178
+r14: A=13-1031 | B=Claims Adjusters, Examiners, & Investigators | C=191 | D=185 | E=-6 | F=-3.14 | G=48 | H=78 | I=120 | J=High school diploma or equivalent | K=None | L=Long-term OJT | M=38.63 | N=80367
+r15: A=13-1041 | B=Compliance Officers | C=475 | D=518 | E=43 | F=9.05 | G=171 | H=205 | I=419 | J=Bachelor's degree | K=None | L=Moderate-term OJT | M=39.24 | N=81633
+r16: A=13-2020 | B=Property Appraisers & Assessors | C=270 | D=290 | E=20 | F=7.41 | G=136 | H=93 | I=249 | J=Bachelor's degree | K=None | L=Long-term OJT | M=30.47 | N=63384
+r17: A=13-2072 | B=Loan Officers | C=888 | D=1007 | E=119 | F=13.4 | G=251 | H=386 | I=756 | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term OJT | M=37.44 | N=77875
+r18: A=17-1011 | B=Architects, Except Landscape & Naval | C=157 | D=182 | E=25 | F=15.92 | G=50 | H=52 | I=127 | J=Bachelor's degree | K=None | L=Internship/residency | M=52.86 | N=109951
+r19: A=17-1012 | B=Landscape Architects | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Internship/residency | M=44.37 | N=92298
+r20: A=17-1022 | B=Surveyors | C=219 | D=250 | E=31 | F=14.16 | G=72 | H=74 | I=177 | J=Bachelor's degree | K=None | L=Internship/residency | M=38.18 | N=79425
+r21: A=17-2021 | B=Agricultural Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None
+r22: A=17-2041 | B=Chemical Engineers | C=61 | D=63 | E=2 | F=3.28 | G=14 | H=19 | I=35 | J=Bachelor's degree | K=None | L=None
+r23: A=17-2051 | B=Civil Engineers | C=894 | D=1019 | E=125 | F=13.98 | G=205 | H=354 | I=684 | J=Bachelor's degree | K=None | L=None | M=47.31 | N=98401
+r24: A=17-2061 | B=Computer Hardware Engineers | C=53 | D=64 | E=11 | F=20.75 | G=11 | H=20 | I=42 | J=Bachelor's degree | K=None | L=None
+r25: A=17-2071 | B=Electrical Engineers | C=308 | D=334 | E=26 | F=8.44 | G=74 | H=95 | I=195 | J=Bachelor's degree | K=None | L=None | M=55.18 | N=114781
+r26: A=17-2081 | B=Environmental Engineers | C=157 | D=175 | E=18 | F=11.46 | G=50 | H=55 | I=123 | J=Bachelor's degree | K=None | L=None | M=51.63 | N=107382
+r27: A=17-2111 | B=Health & Safety Engineers, Except Mining Safety Engineers & Inspectors | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None
+r28: A=17-2112 | B=Industrial Engineers | C=208 | D=254 | E=46 | F=22.12 | G=56 | H=70 | I=172 | J=Bachelor's degree | K=None | L=None | M=60.51 | N=125867
+r29: A=17-2121 | B=Marine Engineers & Naval Architects | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None
+r30: A=17-2131 | B=Materials Engineers | C=16 | D=17 | E=1 | F=6.25 | G=5 | H=5 | I=11 | J=Bachelor's degree | K=None | L=None | M=56.48 | N=117478
+r31: A=17-2141 | B=Mechanical Engineers | C=281 | D=362 | E=81 | F=28.83 | G=71 | H=103 | I=255 | J=Bachelor's degree | K=None | L=None | M=57.74 | N=120087
+r32: A=17-2151 | B=Mining & Geological Engineers, Including Mining Safety Engineers | C=91 | D=87 | E=-4 | F=-4.4 | G=17 | H=32 | I=45 | J=Bachelor's degree | K=None | L=None | M=56.23 | N=116964
+r33: A=17-2171 | B=Petroleum Engineers | C=201 | D=215 | E=14 | F=6.97 | G=39 | H=76 | I=129 | J=Bachelor's degree | K=None | L=None | M=75.45 | N=156922
+r34: A=19-2042 | B=Geoscientists, Except Hydrologists & Geographers | C=189 | D=214 | E=25 | F=13.23 | G=27 | H=127 | I=179 | J=Bachelor's degree | K=None | L=None | M=35.85 | N=74566
+r35: A=19-3033 | B=Clinical & Counseling Psychologists | C=89 | D=100 | E=11 | F=12.36 | G=20 | H=25 | I=56 | J=Doctoral or professional degree | K=None | L=Internship/residency | M=39.45 | N=82058
+r36: A=19-4099 | B=Life, Physical, & Social Science Technicians, All Other | C=95 | D=103 | E=8 | F=8.42 | G=28 | H=92 | I=128 | J=Associate's degree | K=None | L=None | M=30.49 | N=63420
+r37: A=21-1013 | B=Marriage & Family Therapists | C=82 | D=98 | E=16 | F=19.51 | G=30 | H=26 | I=72 | J=Master's degree | K=None | L=Internship/residency | M=52.66 | N=109536
+r38: A=21-1023 | B=Mental Health & Substance Abuse Social Workers | C=251 | D=292 | E=41 | F=16.33 | G=101 | H=86 | I=228 | J=Master's degree | K=None | L=Internship/residency | M=20.85 | N=43364
+r39: A=21-1093 | B=Social & Human Service Assistants | C=711 | D=805 | E=94 | F=13.22 | G=334 | H=433 | I=861 | J=High school diploma or equivalent | K=None | L=Short-term OJT | M=21.17 | N=44034
+r40: A=23-1011 | B=Lawyers | C=1249 | D=1459 | E=210 | F=16.81 | G=315 | H=204 | I=729 | J=Doctoral or professional degree | K=None | L=None | M=49.47 | N=102894
+r41: A=25-1194 | B=Career/Technical Education Teachers, Postsecondary | C=177 | D=193 | E=16 | F=9.04 | G=81 | H=62 | I=159 | J=Bachelor's degree | K=Less than 5 years | L=None | M=24.82 | N=51619
+r42: A=25-2012 | B=Kindergarten Teachers, Except Special Education | C=452 | D=497 | E=45 | F=9.96 | G=217 | H=280 | I=542 | J=Bachelor's degree | K=None | L=None | N=62688
+r43: A=25-2021 | B=Elementary School Teachers, Except Special Education | C=2630 | D=2900 | E=270 | F=10.27 | G=928 | H=909 | I=2107 | J=Bachelor's degree | K=None | L=None | N=63237
+r44: A=25-2022 | B=Middle School Teachers, Except Special & Career/Technical Education | C=1035 | D=1143 | E=108 | F=10.43 | G=366 | H=358 | I=832 | J=Bachelor's degree | K=None | L=None | N=64123
+r45: A=25-2023 | B=Career/Technical Education Teachers, Middle School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=None | N=63183
+r46: A=25-2031 | B=Secondary School Teachers, Except Special & Career/Technical Education | C=1797 | D=1988 | E=191 | F=10.63 | G=549 | H=610 | I=1350 | J=Bachelor's degree | K=None | L=None | N=65117
+r47: A=25-2032 | B=Career/Technical Education Teachers, Secondary School | C=222 | D=242 | E=20 | F=9.01 | G=67 | H=75 | I=162 | J=Bachelor's degree | K=Less than 5 years | L=None | N=63257
+r48: A=25-2052 | B=Special Education Teachers, Kindergarten & Elementary School | C=532 | D=581 | E=49 | F=9.21 | G=186 | H=184 | I=419 | J=Bachelor's degree | K=None | L=None | N=65247
+r49: A=25-2057 | B=Special Education Teachers, Middle School | C=273 | D=298 | E=25 | F=9.16 | G=96 | H=94 | I=215 | J=Bachelor's degree | K=None | L=None | N=63443
+r50: A=25-2058 | B=Special Education Teachers, Secondary School | C=353 | D=386 | E=33 | F=9.35 | G=124 | H=122 | I=279 | J=Bachelor's degree | K=None | L=None | N=64196
+r51: A=25-2059 | B=Special Education Teachers, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | N=83687
+r52: A=25-3031 | B=Substitute Teachers, Short-Term | C=2209 | D=2527 | E=318 | F=14.4 | G=1478 | H=1344 | I=3140 | J=Bachelor's degree | K=None | L=None | M=17.87 | N=37177
+r53: A=25-4022 | B=Librarians & Media Collections Specialists | C=311 | D=340 | E=29 | F=9.32 | G=178 | H=123 | I=330 | J=Master's degree | K=None | L=None | M=23.85 | N=49603
+r54: A=29-1011 | B=Chiropractors | C=215 | D=235 | E=20 | F=9.3 | G=67 | H=16 | I=103 | J=Doctoral or professional degree | K=None | L=None | M=30.32 | N=63081
+r55: A=29-1021 | B=Dentists, General | C=277 | D=289 | E=12 | F=4.33 | G=62 | H=17 | I=91 | J=Doctoral or professional degree | K=None | L=None | M=62.65 | N=130305
+r56: A=29-1031 | B=Dietitians & Nutritionists | C=105 | D=116 | E=11 | F=10.48 | G=40 | H=30 | I=81 | J=Bachelor's degree | K=None | L=Internship/residency | M=34.94 | N=72678
+r57: A=29-1041 | B=Optometrists | C=74 | D=82 | E=8 | F=10.81 | G=18 | H=5 | I=31 | J=Doctoral or professional degree | K=None | L=None | M=43.67 | N=90817
+r58: A=29-1051 | B=Pharmacists | C=513 | D=598 | E=85 | F=16.57 | G=128 | H=77 | I=290 | J=Doctoral or professional degree | K=None | L=None | M=67.89 | N=141204
+r59: A=29-1071 | B=Physician Assistants | C=359 | D=466 | E=107 | F=29.81 | G=91 | H=113 | I=311 | J=Master's degree | K=None | L=None | M=65.84 | N=136959
+r60: A=29-1081 | B=Podiatrists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=Internship/residency
+r61: A=29-1122 | B=Occupational Therapists | C=302 | D=349 | E=47 | F=15.56 | G=95 | H=81 | I=223 | J=Master's degree | K=None | L=None | M=44.14 | N=91803
+r62: A=29-1123 | B=Physical Therapists | C=578 | D=694 | E=116 | F=20.07 | G=146 | H=99 | I=361 | J=Doctoral or professional degree | K=None | L=None | M=49.94 | N=103882
+r63: A=29-1126 | B=Respiratory Therapists | C=169 | D=207 | E=38 | F=22.49 | G=58 | H=35 | I=131 | J=Associate's degree | K=None | L=None | M=37.48 | N=77965
+r64: A=29-1127 | B=Speech-Language Pathologists | C=318 | D=397 | E=79 | F=24.84 | G=97 | H=92 | I=268 | J=Master's degree | K=None | L=Internship/residency | M=42.38 | N=88150
+r65: A=29-1131 | B=Veterinarians | C=233 | D=311 | E=78 | F=33.48 | G=62 | H=26 | I=166 | J=Doctoral or professional degree | K=None | L=None | M=47.11 | N=97989
+r66: A=29-1141 | B=Registered Nurses | C=5128 | D=5742 | E=614 | F=11.97 | G=1804 | H=1118 | I=3536 | J=Bachelor's degree | K=None | L=None | M=40.39 | N=84009
+r67: A=29-1171 | B=Nurse Practitioners | C=475 | D=709 | E=234 | F=49.26 | G=131 | H=131 | I=496 | J=Master's degree | K=None | L=None | M=63.09 | N=131217
+r68: A=29-1181 | B=Audiologists | C=38 | D=43 | E=5 | F=13.16 | G=13 | H=7 | I=25 | J=Doctoral or professional degree | K=None | L=None | M=47.89 | N=99611
+r69: A=29-1215 | B=Family Medicine Physicians | C=185 | D=198 | E=13 | F=7.03 | G=39 | H=11 | I=63 | J=Doctoral or professional degree | K=None | L=Internship/residency
+r70: A=29-1291 | B=Acupuncturists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=None
+r71: A=29-1292 | B=Dental Hygienists | C=571 | D=617 | E=46 | F=8.06 | G=255 | H=130 | I=431 | J=Associate's degree | K=None | L=None | M=40.6 | N=84460
+r72: A=29-2034 | B=Radiologic Technologists & Technicians | C=438 | D=484 | E=46 | F=10.5 | G=140 | H=99 | I=285 | J=Associate's degree | K=None | L=None | M=38.2 | N=79448
+r73: A=29-2042 | B=Emergency Medical Technicians | C=436 | D=478 | E=42 | F=9.63 | G=117 | H=199 | I=358 | J=Postsecondary non-degree award | K=None | L=None | M=20.41 | N=42450
+r74: A=29-2052 | B=Pharmacy Technicians | C=595 | D=708 | E=113 | F=18.99 | G=255 | H=328 | I=696 | J=High school diploma or equivalent | K=None | L=Moderate-term OJT | M=22.96 | N=47757
+r75: A=29-2061 | B=Licensed Practical & Licensed Vocational Nurses | C=642 | D=732 | E=90 | F=14.02 | G=278 | H=241 | I=609 | J=Postsecondary non-degree award | K=None | L=None | M=30.56 | N=63566
+r76: A=29-2092 | B=Hearing Aid Specialists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term OJT
+r77: A=29-9091 | B=Athletic Trainers | C=63 | D=77 | E=14 | F=22.22 | G=23 | H=19 | I=56 | J=Master's degree | K=None | L=None | N=62438
+r78: A=31-1131 | B=Nursing Assistants | C=2698 | D=3048 | E=350 | F=12.97 | G=1818 | H=2249 | I=4417 | J=Postsecondary non-degree award | K=None | L=None | M=18.96 | N=39448
+r79: A=31-2011 | B=Occupational Therapy Assistants | C=65 | D=80 | E=15 | F=23.08 | G=36 | H=63 | I=114 | J=Associate's degree | K=None | L=None | M=28.46 | N=59187
+r80: A=31-2021 | B=Physical Therapist Assistants | C=178 | D=235 | E=57 | F=32.02 | G=100 | H=180 | I=337 | J=Associate's degree | K=None | L=None | M=30.08 | N=62576
+r81: A=31-9092 | B=Medical Assistants | C=980 | D=1146 | E=166 | F=16.94 | G=499 | H=854 | I=1519 | J=Postsecondary non-degree award | K=None | L=None | M=19.4 | N=40355
+r82: A=33-3012 | B=Correctional Officers & Jailers | C=955 | D=911 | E=-44 | F=-4.61 | G=321 | H=484 | I=761 | J=High school diploma or equivalent | K=None | L=Moderate-term OJT | M=25.59 | N=53215
+r83: A=33-3051 | B=Police & Sheriff's Patrol Officers | C=1291 | D=1384 | E=93 | F=7.2 | G=390 | H=624 | I=1107 | J=High school diploma or equivalent | K=None | L=Moderate-term OJT | M=32.23 | N=67036
+r84: A=33-9011 | B=Animal Control Workers | C=37 | D=40 | E=3 | F=8.11 | G=20 | H=15 | I=38 | J=High school diploma or equivalent | K=None | L=Moderate-term OJT | M=25.51 | N=53050
+r85: A=37-3012 | B=Pesticide Handlers, Sprayers, & Applicators, Vegetation | C=181 | D=197 | E=16 | F=8.84 | G=62 | H=176 | I=254 | J=High school diploma or equivalent | K=None | L=Moderate-term OJT | M=23.54 | N=48974
+r86: A=39-4031 | B=Morticians, Undertakers, & Funeral Arrangers | C=49 | D=49 | E=0 | F=0 | G=23 | H=34 | I=57 | J=Associate's degree | K=None | L=Long-term OJT | M=24.64 | N=51258
+r87: A=39-5012 | B=Hairdressers, Hairstylists, & Cosmetologists | C=678 | D=719 | E=41 | F=6.05 | G=416 | H=525 | I=982 | J=Postsecondary non-degree award | K=None | L=None | M=16.02 | N=33323
+r88: A=39-5092 | B=Manicurists & Pedicurists | C=57 | D=60 | E=3 | F=5.26 | G=29 | H=39 | I=71 | J=Postsecondary non-degree award | K=None | L=None
+r89: A=39-5094 | B=Skincare Specialists | C=39 | D=44 | E=5 | F=12.82 | G=21 | H=36 | I=62 | J=Postsecondary non-degree award | K=None | L=None | M=23.2 | N=48252
+r90: A=39-7010 | B=Tour & Travel Guides | C=407 | D=521 | E=114 | F=28.01 | G=427 | H=548 | I=1089 | J=High school diploma or equivalent | K=None | L=Moderate-term OJT | M=24.23 | N=50403
+r91: A=39-9011 | B=Childcare Workers | C=1329 | D=1380 | E=51 | F=3.84 | G=978 | H=1263 | I=2292 | J=High school diploma or equivalent | K=None | L=Short-term OJT | M=13.63 | N=28339
+r92: A=39-9099 | B=Personal Care & Service Workers, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Short-term OJT
+r93: A=41-3021 | B=Insurance Sales Agents | C=851 | D=919 | E=68 | F=7.99 | G=331 | H=367 | I=766 | J=High school diploma or equivalent | K=None | L=Moderate-term OJT | M=27.41 | N=57025
+r94: A=41-3031 | B=Securities, Commodities, & Financial Services Sales Agents | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Moderate-term OJT
+r95: A=41-9021 | B=Real Estate Brokers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=Less than 5 years | L=None
+r96: A=41-9022 | B=Real Estate Sales Agents | C=1023 | D=1052 | E=29 | F=2.83 | G=484 | H=376 | I=889 | J=High school diploma or equivalent | K=None | L=Moderate-term OJT | M=21.16 | N=44010
+r97: A=43-5031 | B=Public Safety Telecommunicators | C=357 | D=385 | E=28 | F=7.84 | G=172 | H=197 | I=397 | J=High school diploma or equivalent | K=None | L=Moderate-term OJT | M=23.16 | N=48161
+r98: A=43-9199 | B=Office & Administrative Support Workers, All Other | C=64 | D=61 | E=-3 | F=-4.69 | G=25 | H=40 | I=62 | J=High school diploma or equivalent | K=None | L=Short-term OJT | M=24.07 | N=50060
+r99: A=45-2021 | B=Animal Breeders | C=28 | D=34 | E=6 | F=21.43 | G=18 | H=28 | I=52 | J=High school diploma or equivalent | K=None | L=Short-term OJT
+r100: A=47-2111 | B=Electricians | C=2557 | D=3147 | E=590 | F=23.07 | G=947 | H=1536 | I=3073 | J=High school diploma or equivalent | K=None | L=Apprenticeship | M=36.35 | N=75611
+r101: A=47-4090 | B=Miscellaneous Construction & Related Workers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term OJT
+r102: A=47-5023 | B=Earth Drillers, Except Oil & Gas | C=34 | D=35 | E=1 | F=2.94 | G=16 | H=18 | I=35 | J=High school diploma or equivalent | K=Less than 5 years | L=Long-term OJT | M=31.05 | N=64584
+r103: A=49-3011 | B=Aircraft Mechanics & Service Technicians | C=182 | D=237 | E=55 | F=30.22 | G=62 | H=89 | I=206 | J=Postsecondary non-degree award | K=None | L=None | M=33.73 | N=70147
+r104: A=49-9099 | B=Installation, Maintenance, & Repair Workers, All Other | C=189 | D=211 | E=22 | F=11.64 | G=77 | H=111 | I=210 | J=High school diploma or equivalent | K=None | L=Moderate-term OJT | M=24.18 | N=50298
+r105: A=51-8031 | B=Water & Wastewater Treatment Plant & System Operators | C=502 | D=492 | E=-10 | F=-1.99 | G=207 | H=256 | I=453 | J=High school diploma or equivalent | K=None | L=Long-term OJT | M=29.88 | N=62148
+r106: A=51-9061 | B=Inspectors, Testers, Sorters, Samplers, & Weighers | C=994 | D=1047 | E=53 | F=5.33 | G=428 | H=736 | I=1217 | J=High school diploma or equivalent | K=None | L=Moderate-term OJT | M=29.56 | N=61489
+r107: A=53-2011 | B=Airline Pilots, Copilots, & Flight Engineers | C=47 | D=53 | E=6 | F=12.77 | G=17 | H=39 | I=62 | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term OJT | N=47191
+r108: A=53-2012 | B=Commercial Pilots | C=239 | D=277 | E=38 | F=15.9 | G=89 | H=200 | I=327 | J=Postsecondary non-degree award | K=None | L=Moderate-term OJT | N=129648
+r109: A=53-3032 | B=Heavy & Tractor-Trailer Truck Drivers | C=6577 | D=7752 | E=1175 | F=17.87 | G=3243 | H=4197 | I=8615 | J=Postsecondary non-degree award | K=None | L=Short-term OJT | M=29.68 | N=61738
+r110: A=53-3051 | B=Bus Drivers, School | C=1477 | D=1614 | E=137 | F=9.28 | G=1634 | H=708 | I=2479 | J=High school diploma or equivalent | K=None | L=Short-term OJT | M=22.63 | N=47072
+
+### Sheet "Sheet8": 4262 rows x 15 columns (Excel rows 1..4262, columns A..O)
+merged cells: K6:M6, N6:O6, D6:G6, H6:J6
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Long-Term Occupational Projections for Wyoming by Sub-State Region, 2022-2032
+r2: A=Prepared by L. Yetter, Research & Planning, WY DWS.
+r3: A=Revised October 2025.
+r4: A=Wage source: Occupational Employment and Wage Statistics (OEWS) program.
+r5: (blank)
+r6: D=Employment | H=Openings Due to: | K=Typical Requirements to Enter the Occupation | N=Average Wage
+r7: A=Region | B=SOC Code | C=SOC Title | D=2022 | E=2032 | F=N Change | G=% Change | H=Exits | I=Transfers | J=Total | K=Education | L=Experience | M=Training | N=Hourly | O=Annual
+r8: A=Casper, WY | B=00-0000 | C=Total, All Occupations | D=42369 | E=47572 | F=5203 | G=12.28020487 | H=19141 | I=31844 | J=56188 | N=25.76 | O=53580
+r9: A=Casper, WY | B=11-0000 | C=Management Occupations | D=2122 | E=2559 | F=438 | G=20.64090481 | H=647 | I=1166 | J=2250 | N=48.7 | O=101303
+r10: A=Casper, WY | B=11-1000 | C=Top Executives | D=1129 | E=1353 | F=224 | G=19.84056687 | H=309 | I=667 | J=1200 | N=50.82 | O=105697
+r11: A=Casper, WY | B=11-1021 | C=General and Operations Managers | D=1129 | E=1353 | F=224 | G=19.84056687 | H=309 | I=667 | J=1200 | K=Bachelors degree | L=5 years or more | M=None | N=50.73 | O=105510
+r12: A=Casper, WY | B=11-2000 | C=Advertising, Marketing, Promotions, Public Relations, and Sales Managers | D=33 | E=36 | F=3 | G=9.090909091 | H=7 | I=17 | J=27 | N=56.41 | O=117340
+r13: A=Casper, WY | B=11-2011 | C=Advertising and Promotions Managers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Bachelors degree | L=Less than 5 years | M=None | N=N/D | O=N/D
+r14: A=Casper, WY | B=11-2021 | C=Marketing Managers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Bachelors degree | L=5 years or more | M=None | N=N/D | O=N/D
+r15: A=Casper, WY | B=11-2022 | C=Sales Managers | D=19 | E=20 | F=1 | G=5.263157895 | H=5 | I=9 | J=15 | K=Bachelors degree | L=Less than 5 years | M=None | N=58.9 | O=122521
+r16: A=Casper, WY | B=11-2032 | C=Public Relations Managers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Bachelors degree | L=5 years or more | M=None | N=N/D | O=N/D
+r17: A=Casper, WY | B=11-3000 | C=Operations Specialties Managers | D=157 | E=185 | F=28 | G=17.8343949 | H=44 | I=73 | J=145 | N=56.68 | O=117893
+r18: A=Casper, WY | B=11-3012 | C=Administrative Services Managers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Bachelors degree | L=Less than 5 years | M=None | N=N/D | O=N/D
+r19: A=Casper, WY | B=11-3013 | C=Facilities Managers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Bachelors degree | L=Less than 5 years | M=None | N=52.95 | O=110144
+r20: A=Casper, WY | B=11-3021 | C=Computer and Information Systems Managers | D=23 | E=27 | F=4 | G=17.39130435 | H=5 | I=12 | J=21 | K=Bachelors degree | L=5 years or more | M=None | N=52.32 | O=108834
+r21: A=Casper, WY | B=11-3031 | C=Financial Managers | D=68 | E=85 | F=18 | G=26.47058824 | H=20 | I=32 | J=70 | K=Bachelors degree | L=5 years or more | M=None | N=60.75 | O=126359
+r22: A=Casper, WY | B=11-3051 | C=Industrial Production Managers | D=27 | E=31 | F=3 | G=11.11111111 | H=7 | I=13 | J=23 | K=Bachelors degree | L=5 years or more | M=None | N=56.94 | O=118441
+r23: A=Casper, WY | B=11-3061 | C=Purchasing Managers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Bachelors degree | L=5 years or more | M=None | N=N/D | O=N/D
+r24: A=Casper, WY | B=11-3071 | C=Transportation, Storage, and Distribution Managers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=5 years or more | M=None | N=49.62 | O=103206
+r25: A=Casper, WY | B=11-3121 | C=Human Resources Managers | D=17 | E=20 | F=3 | G=17.64705882 | H=5 | I=8 | J=16 | K=Bachelors degree | L=5 years or more | M=None | N=55.27 | O=114954
+r26: A=Casper, WY | B=11-9000 | C=Other Management Occupations | D=753 | E=925 | F=172 | G=22.84196547 | H=269 | I=384 | J=825 | N=41.98 | O=87324
+r27: A=Casper, WY | B=11-9013 | C=Farmers, Ranchers, and Other Agricultural Managers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=5 years or more | M=None | N=N/D | O=N/D
+r28: A=Casper, WY | B=11-9021 | C=Construction Managers | D=119 | E=174 | F=55 | G=46.21848739 | H=37 | I=66 | J=158 | K=Bachelors degree | L=None | M=Moderate-term on-the-job training | N=44.71 | O=92995
+r29: A=Casper, WY | B=11-9031 | C=Education and Childcare Administrators, Preschool and Daycare | D=13 | E=15 | F=2 | G=15.38461538 | H=4 | I=5 | J=11 | K=Bachelors degree | L=Less than 5 years | M=None | N=24.72 | O=51408
+r30: A=Casper, WY | B=11-9032 | C=Education Administrators, Kindergarten through Secondary | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Master's degree | L=5 years or more | M=None | N=N/D | O=N/D
+r31: A=Casper, WY | B=11-9033 | C=Education Administrators, Postsecondary | D=11 | E=12 | F=1 | G=9.090909091 | H=3 | I=4 | J=8 | K=Masters degree | L=Less than 5 years | M=None | N=N/D | O=N/D
+r32: A=Casper, WY | B=11-9039 | C=Education Administrators, All Other | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Bachelors degree | L=Less than 5 years | M=None | N=N/D | O=N/D
+r33: A=Casper, WY | B=11-9041 | C=Architectural and Engineering Managers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Bachelors degree | L=5 years or more | M=None | N=N/D | O=N/D
+r34: A=Casper, WY | B=11-9051 | C=Food Service Managers | D=105 | E=117 | F=12 | G=11.42857143 | H=41 | I=82 | J=135 | K=High school diploma or equivalent | L=Less than 5 years | M=Short-term on-the-job training | N=34.51 | O=71786
+r35: A=Casper, WY | B=11-9071 | C=Gambling Managers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=Less than 5 years | M=None | N=N/D | O=N/D
+... sampled rows:
+r454: A=Casper, WY | B=43-3000 | C=Financial Clerks | D=826 | E=895 | F=69 | G=8.353510896 | H=489 | I=458 | J=1016 | N=20.59 | O=42826
+r578: A=Casper, WY | B=49-3031 | C=Bus and Truck Mechanics and Diesel Engine Specialists | D=173 | E=218 | F=45 | G=26.01156069 | H=70 | I=91 | J=206 | K=High school diploma or equivalent | L=None | M=Long-term on-the-job training | N=27.02 | O=56191
+r628: A=Casper, WY | B=51-4061 | C=Model Makers, Metal and Plastic | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=None | M=Moderate-term on-the-job training | N=N/D | O=N/D
+r705: A=Casper, WY | B=53-7041 | C=Hoist and Winch Operators | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=No formal educational credential | L=None | M=Short-term on-the-job training | N=N/D | O=N/D
+r1186: A=Central-Southeast Region | B=43-4161 | C=Human Resources Assistants, Except Payroll and Timekeeping | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Associates degree | L=None | M=None | N=20.02 | O=41651
+r1295: A=Central-Southeast Region | B=49-3041 | C=Farm Equipment Mechanics and Service Technicians | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=None | M=Long-term on-the-job training | N=22.91 | O=47646
+r1365: A=Central-Southeast Region | B=51-8093 | C=Petroleum Pump System Operators, Refinery Operators, and Gaugers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=None | M=Moderate-term on-the-job training | N=41.77 | O=86891
+r1462: A=Cheyenne, WY | B=13-1020 | C=Buyers and Purchasing Agents | D=43 | E=45 | F=2 | G=4.651162791 | H=16 | I=23 | J=41 | K=Bachelors degree | L=None | M=Moderate-term on-the-job training | N=31.2 | O=64896
+r1466: A=Cheyenne, WY | B=13-1051 | C=Cost Estimators | D=64 | E=72 | F=7 | G=10.9375 | H=22 | I=34 | J=63 | K=Bachelors degree | L=None | M=Moderate-term on-the-job training | N=37.61 | O=78229
+r1510: A=Cheyenne, WY | B=15-2041 | C=Statisticians | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Masters degree | L=None | M=None | N=N/D | O=N/D
+r1552: A=Cheyenne, WY | B=19-2042 | C=Geoscientists, Except Hydrologists and Geographers | D=15 | E=17 | F=2 | G=13.33333333 | H=2 | I=10 | J=14 | K=Bachelor's degree | L=None | M=None | N=35.12 | O=73059
+r1721: A=Cheyenne, WY | B=29-2031 | C=Cardiovascular Technologists and Technicians | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Associates degree | L=None | M=None | N=N/D | O=N/D
+r1726: A=Cheyenne, WY | B=29-2042 | C=Emergency Medical Technicians | D=54 | E=62 | F=8 | G=14.81481481 | H=15 | I=25 | J=48 | K=Postsecondary non-degree award | L=None | M=None | N=15.64 | O=32528
+r1861: A=Cheyenne, WY | B=41-4012 | C=Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Produc... | D=261 | E=294 | F=33 | G=12.64367816 | H=92 | I=152 | J=277 | K=High school diploma or equivalent | L=None | M=Moderate-term on-the-job training | N=39.46 | O=82081
+r1909: A=Cheyenne, WY | B=43-6012 | C=Legal Secretaries and Administrative Assistants | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=None | M=Moderate-term on-the-job training | N=18.88 | O=39276
+r2203: A=Northeast Region | B=15-1241 | C=Computer Network Architects | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Bachelors degree | L=5 years or more | M=None | N=N/D | O=N/D
+r2486: A=Northeast Region | B=37-2000 | C=Building Cleaning and Pest Control Workers | D=998 | E=1141 | F=143 | G=14.32865731 | H=765 | I=735 | J=1643 | N=15.8 | O=32863
+r2547: A=Northeast Region | B=41-9022 | C=Real Estate Sales Agents | D=91 | E=104 | F=13 | G=14.28571429 | H=45 | I=35 | J=93 | K=High school diploma or equivalent | L=None | M=Moderate-term on-the-job training | N=40.46 | O=84167
+r2650: A=Northeast Region | B=47-5012 | C=Rotary Drill Operators, Oil and Gas | D=54 | E=70 | F=16 | G=29.62962963 | H=19 | I=44 | J=78 | K=No formal educational credential | L=None | M=Moderate-term on-the-job training | N=37.81 | O=78651
+r2716: A=Northeast Region | B=51-3023 | C=Slaughterers and Meat Packers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=No formal educational credential | L=None | M=Short-term on-the-job training | N=N/D | O=N/D
+r2722: A=Northeast Region | B=51-4023 | C=Rolling Machine Setters, Operators, and Tenders, Metal and Plastic | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=None | M=Moderate-term on-the-job training | N=N/D | O=N/D
+r2918: A=Northwest Region | B=17-2141 | C=Mechanical Engineers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Bachelor's degree | L=None | M=None | N=48.56 | O=101010
+r3092: A=Northwest Region | B=29-1151 | C=Nurse Anesthetists | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Masters degree | L=None | M=None | N=N/D | O=N/D
+r3210: A=Northwest Region | B=39-3011 | C=Gambling Dealers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=None | M=Short-term on-the-job training | N=N/D | O=N/D
+r3318: A=Northwest Region | B=47-0000 | C=Construction and Extraction Occupations | D=2904 | E=3178 | F=274 | G=9.435261708 | H=1000 | I=1591 | J=2865 | N=25.9 | O=53862
+r3333: A=Northwest Region | B=47-2072 | C=Pile Driver Operators | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=None | M=Moderate-term on-the-job training | N=36.92 | O=76800
+r3704: A=Southwest Region | B=25-1011 | C=Business Teachers, Postsecondary | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=Doctoral or professional degree | L=None | M=None | N=N/D | O=N/D
+r3896: A=Southwest Region | B=35-3023 | C=Fast Food and Counter Workers | D=1203 | E=1369 | F=166 | G=13.79883624 | H=1420 | I=1516 | J=3102 | K=No formal educational credential | L=None | M=Short-term on-the-job training | N=11.48 | O=23883
+r3985: A=Southwest Region | B=43-3041 | C=Gambling Cage Workers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=None | M=Short-term on-the-job training | N=N/D | O=N/D
+r4106: A=Southwest Region | B=49-2095 | C=Electrical and Electronics Repairers, Powerhouse, Substation, and Relay | D=17 | E=19 | F=2 | G=11.76470588 | H=6 | I=9 | J=17 | K=Postsecondary non-degree award | L=Less than 5 years | M=Moderate-term on-the-job training | N=38.86 | O=80827
+... last rows:
+r4255: A=Southwest Region | B=53-7063 | C=Machine Feeders and Offbearers | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=No formal educational credential | L=None | M=Short-term on-the-job training | N=N/D | O=N/D
+r4256: A=Southwest Region | B=53-7064 | C=Packers and Packagers, Hand | D=88 | E=82 | F=-6 | G=-6.818181818 | H=52 | I=70 | J=116 | K=No formal educational credential | L=None | M=Short-term on-the-job training | N=13.08 | O=27197
+r4257: A=Southwest Region | B=53-7065 | C=Stockers and Order Fillers | D=758 | E=857 | F=99 | G=13.06068602 | H=502 | I=791 | J=1392 | K=High school diploma or equivalent | L=None | M=Short-term on-the-job training | N=16.6 | O=34533
+r4258: A=Southwest Region | B=53-7071 | C=Gas Compressor and Gas Pumping Station Operators | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=High school diploma or equivalent | L=None | M=Moderate-term on-the-job training | N=N/D | O=N/D
+r4259: A=Southwest Region | B=53-7072 | C=Pump Operators, Except Wellhead Pumpers | D=132 | E=122 | F=-11 | G=-8.333333333 | H=44 | I=83 | J=117 | K=High school diploma or equivalent | L=None | M=Moderate-term on-the-job training | N=43.8 | O=91102
+r4260: A=Southwest Region | B=53-7073 | C=Wellhead Pumpers | D=130 | E=118 | F=-13 | G=-10 | H=43 | I=81 | J=111 | K=High school diploma or equivalent | L=Less than 5 years | M=Moderate-term on-the-job training | N=27.56 | O=57325
+r4261: A=Southwest Region | B=53-7081 | C=Refuse and Recyclable Material Collectors | D=36 | E=40 | F=4 | G=11.11111111 | H=17 | I=28 | J=49 | K=No formal educational credential | L=None | M=Short-term on-the-job training | N=20.3 | O=42214
+r4262: A=Southwest Region | B=53-7121 | C=Tank Car, Truck, and Ship Loaders | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=N/D | K=No formal educational credential | L=None | M=Short-term on-the-job training | N=49.05 | O=102032
+... column profiles (data rows below Excel row 13):
+  A [Casper, WY]: {"non_empty": 4249, "distinct": 6, "value_counts": {"Southwest Region": 737, "Northwest Region": 708, "Cheyenne, WY": 706, "Central-Southeast Region": 705, "Casper, WY": 703, "Northeast Region": 690}}
+  B [11-2011]: {"non_empty": 4249, "distinct": 845, "top_values": {"11-9151": 7, "11-2021": 6, "11-2022": 6, "11-2032": 6, "11-3000": 6, "11-3012": 6}}
+  C [Advertising and Promotions Managers]: {"non_empty": 4249, "distinct": 844, "top_values": {"Tour and Travel Guides": 12, "Accountants and Auditors": 6, "Administrative Services Managers": 6, "Advertising Sales Agents": 6, "Agricultural Sciences Teachers, Postsecondary": 6, "Agricultural Technicians": 6}}
+  D [N/D]: {"non_empty": 4249, "distinct": 684, "top_values": {"N/D": 2028, "15": 47, "19": 40, "16": 36, "30": 31, "14": 30}}
+  E [N/D]: {"non_empty": 4249, "distinct": 707, "top_values": {"N/D": 2028, "16": 34, "18": 30, "22": 29, "15": 27, "17": 27}}
+  F [N/D]: {"non_empty": 4249, "distinct": 301, "top_values": {"N/D": 2028, "1": 145, "2": 129, "3": 120, "4": 103, "0": 90}}
+  G [N/D]: {"non_empty": 4249, "distinct": 1328, "top_values": {"N/D": 2028, "0": 90, "16.66666667": 27, "6.666666667": 27, "20": 21, "11.11111111": 19}}
+  H [N/D]: {"non_empty": 4249, "distinct": 513, "top_values": {"N/D": 2028, "8": 74, "5": 72, "6": 65, "7": 58, "13": 52}}
+  I [N/D]: {"non_empty": 4249, "distinct": 572, "top_values": {"N/D": 2028, "9": 56, "7": 55, "12": 51, "8": 48, "14": 47}}
+  J [N/D]: {"non_empty": 4249, "distinct": 752, "top_values": {"N/D": 2028, "16": 33, "15": 29, "13": 28, "17": 28, "20": 28}}
+  K [Bachelors degree]: {"non_empty": 3566, "distinct": 11, "value_counts": {"High school diploma or equivalent": 1355, "Bachelors degree": 610, "No formal educational credential": 484, "Doctoral or professional degree": 294, "Postsecondary non-degree award": 205, "Bachelor's degree": 195, "Associates degree": 189, "Masters degree": 106, "Master's degree": 53, "Associate's degree": 40, "Some college, no degree": 35}}
+  L [Less than 5 years]: {"non_empty": 3566, "distinct": 3, "value_counts": {"None": 3059, "Less than 5 years": 385, "5 years or more": 122}}
+  M [None]: {"non_empty": 3566, "distinct": 6, "value_counts": {"None": 1476, "Moderate-term on-the-job training": 854, "Short-term on-the-job training": 787, "Long-term on-the-job training": 231, "Internship/residency": 145, "Apprenticeship": 73}}
+  N [N/D]: {"non_empty": 4249, "distinct": 1751, "top_values": {"N/D": 1801, "25.9": 7, "16.78": 6, "19.11": 6, "22.39": 6, "24.55": 6}}
+  O [N/D]: {"non_empty": 4249, "distinct": 2463, "top_values": {"N/D": 1694, "34908": 3, "100629": 2, "26523": 2, "27943": 2, "29719": 2}}
+
+### Sheet "Casper MSA": 95 rows x 14 columns (Excel rows 1..95, columns A..N)
+merged cells: G10:I10, C10:D10, J10:L10, E10:F10, M10:N10, E9:I9
+(whole sheet shown; Excel row numbers)
+r1: A=Long-Term Employment Projections for Occupations Requiring Licensure in Casper Metropolita...
+r2: A=Published December 2025.
+r3: A=aStandard Occupational Classification.
+r4: A=Total openings = change + exits + transfers.
+r5: A=Source: Wyoming Long-Term Industry and Occupational Projections, 2022-2032.
+r6: A=Wage Source: Occupational Employment and Wage Statistics, March 2025.
+r7: A=Prepared by M. Moore, Research & Planning, WY DWS, 11/21/25.
+r8: (blank)
+r9: E=Type of Opening
+r10: C=Employment | E=Change (Growth) | G=Types of Openings | J=Typical Requirements | M=Median Wages
+r11: A=SOC Code | B=Occupation | C=2022 (Base) | D=2032 (Proj.) | E=N (Total) | F=% (Total) | G=Exits | H=Transfers | I=Total | J=Education | K=Experience | L=Training | M=Hourly | N=Annual
+r12: A=11-9032 | B=Education Administrators, Kindergarten through Secondary | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=5 years or more | L=None | M=N/D | N=N/D
+r13: A=11-9111 | B=Medical and Health Services Managers | C=138 | D=197 | E=59 | F=42.75362319 | G=47 | H=69 | I=175 | J=Bachelor's degree | K=Less than 5 years | L=None | M=46.47 | N=96659
+r14: A=13-1031 | B=Claims Adjusters, Examiners, and Investigators | C=12 | D=12 | E=0 | F=0 | G=3 | H=5 | I=8 | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=33.63 | N=69956
+r15: A=13-1041 | B=Compliance Officers | C=38 | D=42 | E=4 | F=10.52631579 | G=14 | H=17 | I=35 | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=36.89 | N=76724
+r16: A=13-2020 | B=Property Appraisers and Assessors | C=15 | D=16 | E=1 | F=6.666666667 | G=7 | H=5 | I=14 | J=Bachelor's degree | K=None | L=Long-term on-the-job training | M=33.81 | N=70332
+r17: A=13-2072 | B=Loan Officers | C=99 | D=113 | E=14 | F=14.14141414 | G=28 | H=43 | I=85 | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=37.08 | N=77128
+r18: A=17-1011 | B=Architects, Except Landscape and Naval | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r19: A=17-1022 | B=Surveyors | C=28 | D=30 | E=2 | F=7.142857143 | G=9 | H=9 | I=20 | J=Bachelor's degree | K=None | L=Internship/residency | M=31.1 | N=64680
+r20: A=17-2041 | B=Chemical Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r21: A=17-2051 | B=Civil Engineers | C=91 | D=107 | E=16 | F=17.58241758 | G=21 | H=37 | I=74 | J=Bachelor's degree | K=None | L=None | M=43.84 | N=91185
+r22: A=17-2061 | B=Computer Hardware Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r23: A=17-2071 | B=Electrical Engineers | C=53 | D=58 | E=5 | F=9.433962264 | G=13 | H=16 | I=34 | J=Bachelor's degree | K=None | L=None | M=48.12 | N=100079
+r24: A=17-2081 | B=Environmental Engineers | C=16 | D=18 | E=2 | F=12.5 | G=5 | H=6 | I=13 | J=Bachelor's degree | K=None | L=None | M=41.29 | N=85888
+r25: A=17-2112 | B=Industrial Engineers | C=22 | D=25 | E=3 | F=13.63636364 | G=6 | H=7 | I=16 | J=Bachelor's degree | K=None | L=None | M=43.05 | N=89547
+r26: A=17-2131 | B=Materials Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r27: A=17-2141 | B=Mechanical Engineers | C=70 | D=83 | E=13 | F=18.57142857 | G=17 | H=25 | I=55 | J=Bachelor's degree | K=None | L=None | M=44.82 | N=93220
+r28: A=17-2151 | B=Mining and Geological Engineers, Including Mining Safety Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r29: A=17-2171 | B=Petroleum Engineers | C=77 | D=75 | E=-2 | F=-2.597402597 | G=14 | H=28 | I=40 | J=Bachelor's degree | K=None | L=None | M=61.06 | N=127007
+r30: A=19-2042 | B=Geoscientists, Except Hydrologists and Geographers | C=41 | D=45 | E=4 | F=9.756097561 | G=6 | H=27 | I=37 | J=Bachelor's degree | K=None | L=None | M=42.88 | N=89181
+r31: A=19-3033 | B=Clinical and Counseling Psychologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r32: A=21-1013 | B=Marriage and Family Therapists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r33: A=21-1023 | B=Mental Health and Substance Abuse Social Workers | C=30 | D=38 | E=8 | F=26.66666667 | G=13 | H=11 | I=32 | J=Master's degree | K=None | L=Internship/residency | M=29.03 | N=60379
+r34: A=21-1093 | B=Social and Human Service Assistants | C=130 | D=170 | E=40 | F=30.76923077 | G=66 | H=86 | I=192 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=18.12 | N=37680
+r35: A=23-1011 | B=Lawyers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=None | M=46.54 | N=96795
+r36: A=25-1194 | B=Career/Technical Education Teachers, Postsecondary | C=28 | D=28 | E=0 | F=0 | G=12 | H=9 | I=21 | J=Bachelor's degree | K=Less than 5 years | L=None | M=30.63 | N=63707
+r37: A=25-2012 | B=Kindergarten Teachers, Except Special Education | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r38: A=25-2021 | B=Elementary School Teachers, Except Special Education | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r39: A=25-2022 | B=Middle School Teachers, Except Special and Career/Technical Education | C=134 | D=139 | E=5 | F=3.731343284 | G=46 | H=45 | I=96 | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r40: A=25-2023 | B=Career/Technical Education Teachers, Middle School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=N/D
+r41: A=25-2031 | B=Secondary School Teachers, Except Special and Career/Technical Education | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r42: A=25-2032 | B=Career/Technical Education Teachers, Secondary School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=N/D
+r43: A=25-2052 | B=Special Education Teachers, Kindergarten and Elementary School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r44: A=25-2057 | B=Special Education Teachers, Middle School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r45: A=25-2058 | B=Special Education Teachers, Secondary School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r46: A=25-3031 | B=Substitute Teachers, Short-Term | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r47: A=25-4022 | B=Librarians and Media Collections Specialists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=None | M=30.5 | N=63450
+r48: A=29-1011 | B=Chiropractors | C=19 | D=22 | E=3 | F=15.78947368 | G=6 | H=1 | I=10 | J=Doctoral or professional degree | K=None | L=None | M=N/D | N=N/D
+r49: A=29-1021 | B=Dentists, General | C=38 | D=44 | E=6 | F=15.78947368 | G=9 | H=2 | I=17 | J=Doctoral or professional degree | K=None | L=None | M=90.37 | N=187967
+r50: A=29-1031 | B=Dietitians and Nutritionists | C=16 | D=20 | E=4 | F=25 | G=6 | H=5 | I=15 | J=Bachelor's degree | K=None | L=Internship/residency | M=32.3 | N=67175
+r51: A=29-1041 | B=Optometrists | C=17 | D=19 | E=2 | F=11.76470588 | G=4 | H=1 | I=7 | J=Doctoral or professional degree | K=None | L=None | M=73.1 | N=152054
+r52: A=29-1051 | B=Pharmacists | C=71 | D=80 | E=9 | F=12.67605634 | G=17 | H=10 | I=36 | J=Doctoral or professional degree | K=None | L=None | M=65.31 | N=135846
+r53: A=29-1071 | B=Physician Assistants | C=47 | D=66 | E=19 | F=40.42553191 | G=12 | H=15 | I=46 | J=Master's degree | K=None | L=None | M=60.42 | N=125666
+r54: A=29-1081 | B=Podiatrists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r55: A=29-1122 | B=Occupational Therapists | C=43 | D=54 | E=11 | F=25.58139535 | G=14 | H=12 | I=37 | J=Master's degree | K=None | L=None | M=40.43 | N=84090
+r56: A=29-1123 | B=Physical Therapists | C=53 | D=68 | E=15 | F=28.30188679 | G=14 | H=9 | I=38 | J=Doctoral or professional degree | K=None | L=None | M=45.51 | N=94671
+r57: A=29-1126 | B=Respiratory Therapists | C=51 | D=71 | E=20 | F=39.21568627 | G=19 | H=11 | I=50 | J=Associate's degree | K=None | L=None | M=31.29 | N=65086
+r58: A=29-1127 | B=Speech-Language Pathologists | C=36 | D=47 | E=11 | F=30.55555556 | G=11 | H=11 | I=33 | J=Master's degree | K=None | L=Internship/residency | M=39.4 | N=81958
+r59: A=29-1131 | B=Veterinarians | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=None | M=54.05 | N=112423
+r60: A=29-1141 | B=Registered Nurses | C=903 | D=1076 | E=173 | F=19.15836102 | G=329 | H=204 | I=706 | J=Bachelor's degree | K=None | L=None | M=37.49 | N=77980
+r61: A=29-1171 | B=Nurse Practitioners | C=88 | D=148 | E=60 | F=68.18181818 | G=26 | H=26 | I=112 | J=Master's degree | K=None | L=None | M=52.52 | N=109236
+r62: A=29-1181 | B=Audiologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=None | M=43.72 | N=90948
+r63: A=29-1215 | B=Family Medicine Physicians | C=15 | D=17 | E=2 | F=13.33333333 | G=3 | H=1 | I=6 | J=Doctoral or professional degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r64: A=29-1292 | B=Dental Hygienists | C=75 | D=87 | E=12 | F=16 | G=35 | H=18 | I=65 | J=Associate's degree | K=None | L=None | M=37.91 | N=78857
+r65: A=29-2034 | B=Radiologic Technologists and Technicians | C=71 | D=83 | E=12 | F=16.90140845 | G=23 | H=17 | I=52 | J=Associate's degree | K=None | L=None | M=33.58 | N=69837
+r66: A=29-2042 | B=Emergency Medical Technicians | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=17.7 | N=36808
+r67: A=29-2052 | B=Pharmacy Technicians | C=102 | D=113 | E=11 | F=10.78431373 | G=42 | H=54 | I=107 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=19.56 | N=40687
+r68: A=29-2061 | B=Licensed Practical and Licensed Vocational Nurses | C=87 | D=100 | E=13 | F=14.94252874 | G=38 | H=33 | I=84 | J=Postsecondary non-degree award | K=None | L=None | M=26.92 | N=55999
+r69: A=29-2091 | B=Orthotists and Prosthetists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r70: A=31-1131 | B=Nursing Assistants | C=478 | D=544 | E=66 | F=13.80753138 | G=323 | H=400 | I=789 | J=Postsecondary non-degree award | K=None | L=None | M=17.12 | N=35618
+r71: A=31-2011 | B=Occupational Therapy Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=30.47 | N=63369
+r72: A=31-2021 | B=Physical Therapist Assistants | C=20 | D=30 | E=10 | F=50 | G=12 | H=22 | I=44 | J=Associate's degree | K=None | L=None | M=25.14 | N=52283
+r73: A=31-9092 | B=Medical Assistants | C=148 | D=188 | E=40 | F=27.02702703 | G=79 | H=135 | I=254 | J=Postsecondary non-degree award | K=None | L=None | M=19.66 | N=40884
+r74: A=37-3012 | B=Pesticide Handlers, Sprayers, and Applicators, Vegetation | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r75: A=39-4031 | B=Morticians, Undertakers, and Funeral Arrangers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=Long-term on-the-job training | M=N/D | N=N/D
+r76: A=39-5012 | B=Hairdressers, Hairstylists, and Cosmetologists | C=157 | D=165 | E=8 | F=5.095541401 | G=96 | H=121 | I=225 | J=Postsecondary non-degree award | K=None | L=None | M=13.85 | N=28813
+r77: A=39-5092 | B=Manicurists and Pedicurists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r78: A=39-5094 | B=Skincare Specialists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r79: A=39-7010 | B=Tour and Travel Guides | C=30 | D=42 | E=12 | F=40 | G=33 | H=43 | I=88 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r80: A=39-9011 | B=Childcare Workers | C=170 | D=206 | E=36 | F=21.17647059 | G=136 | H=175 | I=347 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=12.59 | N=26181
+r81: A=41-3021 | B=Insurance Sales Agents | C=128 | D=144 | E=16 | F=12.5 | G=51 | H=56 | I=123 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=35.45 | N=73745
+r82: A=41-3031 | B=Securities, Commodities, and Financial Services Sales Agents | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=27.07 | N=56300
+r83: A=41-9021 | B=Real Estate Brokers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=Less than 5 years | L=None | M=N/D | N=N/D
+r84: A=41-9022 | B=Real Estate Sales Agents | C=74 | D=85 | E=11 | F=14.86486486 | G=37 | H=29 | I=77 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=40.82 | N=84903
+r85: A=43-9199 | B=Office and Administrative Support Workers, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=N/D | N=N/D
+r86: A=47-2111 | B=Electricians | C=401 | D=602 | E=201 | F=50.12468828 | G=167 | H=270 | I=638 | J=High school diploma or equivalent | K=None | L=Apprenticeship | M=28.39 | N=59059
+r87: A=47-5023 | B=Earth Drillers, Except Oil and Gas | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=Less than 5 years | L=Long-term on-the-job training | M=N/D | N=N/D
+r88: A=49-3011 | B=Aircraft Mechanics and Service Technicians | C=26 | D=32 | E=6 | F=23.07692308 | G=9 | H=12 | I=27 | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r89: A=49-9099 | B=Installation, Maintenance, and Repair Workers, All Other | C=25 | D=29 | E=4 | F=16 | G=10 | H=15 | I=29 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=20.13 | N=41880
+r90: A=51-8031 | B=Water and Wastewater Treatment Plant and System Operators | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=26.53 | N=55182
+r91: A=51-9061 | B=Inspectors, Testers, Sorters, Samplers, and Weighers | C=180 | D=178 | E=-2 | F=-1.111111111 | G=75 | H=129 | I=202 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=27.78 | N=57789
+r92: A=53-2011 | B=Airline Pilots, Copilots, and Flight Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r93: A=53-2012 | B=Commercial Pilots | C=25 | D=29 | E=4 | F=16 | G=9 | H=21 | I=34 | J=Postsecondary non-degree award | K=None | L=Moderate-term on-the-job training | M=N/D | N=151358
+r94: A=53-3032 | B=Heavy and Tractor-Trailer Truck Drivers | C=938 | D=1149 | E=211 | F=22.49466951 | G=472 | H=611 | I=1294 | J=Postsecondary non-degree award | K=None | L=Short-term on-the-job training | M=25.74 | N=53535
+r95: A=53-3051 | B=Bus Drivers, School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=N/D | N=N/D
+
+### Sheet "Cheyenne MSA": 98 rows x 14 columns (Excel rows 1..98, columns A..N)
+merged cells: G10:I10, C10:D10, J10:L10, E10:F10, M10:N10, E9:I9
+(whole sheet shown; Excel row numbers)
+r1: A=Long-Term Employment Projections for Occupations Requiring Licensure in Cheyenne Metropoli...
+r2: A=Published December 2025.
+r3: A=aStandard Occupational Classification.
+r4: A=Total openings = change + exits + transfers.
+r5: A=Source: Wyoming Long-Term Industry and Occupational Projections, 2022-2032.
+r6: A=Wage Source: Occupational Employment and Wage Statistics, March 2025.
+r7: A=Prepared by M. Moore, Research & Planning, WY DWS, 11/21/25.
+r8: (blank)
+r9: E=Type of Opening
+r10: C=Employment | E=Change (Growth) | G=Types of Openings | J=Typical Requirements | M=Median Wages
+r11: A=SOC Code | B=Occupation | C=2022 (Base) | D=2032 (Proj.) | E=N (Total) | F=% (Total) | G=Exits | H=Transfers | I=Total | J=Education | K=Experience | L=Training | M=Hourly | N=Annual
+r12: A=11-9032 | B=Education Administrators, Kindergarten through Secondary | C=60 | D=70 | E=11 | F=18.33333333 | G=18 | H=25 | I=54 | J=Master's degree | K=5 years or more | L=None | M=N/D | N=104552
+r13: A=11-9111 | B=Medical and Health Services Managers | C=141 | D=198 | E=57 | F=40.42553191 | G=47 | H=70 | I=175 | J=Bachelor's degree | K=Less than 5 years | L=None | M=50.27 | N=104572
+r14: A=13-1031 | B=Claims Adjusters, Examiners, and Investigators | C=56 | D=61 | E=5 | F=8.928571429 | G=15 | H=24 | I=44 | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=33.04 | N=68721
+r15: A=13-1041 | B=Compliance Officers | C=39 | D=42 | E=3 | F=7.692307692 | G=14 | H=17 | I=34 | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=33.64 | N=69977
+r16: A=13-2020 | B=Property Appraisers and Assessors | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Long-term on-the-job training | M=28.46 | N=59193
+r17: A=13-2072 | B=Loan Officers | C=146 | D=162 | E=16 | F=10.95890411 | G=41 | H=63 | I=120 | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=31.59 | N=65710
+r18: A=17-1011 | B=Architects, Except Landscape and Naval | C=11 | D=14 | E=3 | F=27.27272727 | G=4 | H=4 | I=11 | J=Bachelor's degree | K=None | L=Internship/residency | M=35.7 | N=74266
+r19: A=17-1012 | B=Landscape Architects | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r20: A=17-1022 | B=Surveyors | C=22 | D=25 | E=3 | F=13.63636364 | G=7 | H=7 | I=17 | J=Bachelor's degree | K=None | L=Internship/residency | M=31.55 | N=65633
+r21: A=17-2041 | B=Chemical Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r22: A=17-2051 | B=Civil Engineers | C=134 | D=163 | E=29 | F=21.64179104 | G=32 | H=55 | I=116 | J=Bachelor's degree | K=None | L=None | M=37.52 | N=78049
+r23: A=17-2061 | B=Computer Hardware Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=51.16 | N=106412
+r24: A=17-2071 | B=Electrical Engineers | C=42 | D=43 | E=1 | F=2.380952381 | G=9 | H=13 | I=23 | J=Bachelor's degree | K=None | L=None | M=44.46 | N=92487
+r25: A=17-2081 | B=Environmental Engineers | C=22 | D=26 | E=4 | F=18.18181818 | G=7 | H=8 | I=20 | J=Bachelor's degree | K=None | L=None | M=47.78 | N=99385
+r26: A=17-2112 | B=Industrial Engineers | C=19 | D=21 | E=2 | F=10.52631579 | G=5 | H=6 | I=14 | J=Bachelor's degree | K=None | L=None | M=42.89 | N=89220
+r27: A=17-2131 | B=Materials Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r28: A=17-2141 | B=Mechanical Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=42.66 | N=88742
+r29: A=17-2151 | B=Mining and Geological Engineers, Including Mining Safety Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r30: A=17-2171 | B=Petroleum Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r31: A=19-2042 | B=Geoscientists, Except Hydrologists and Geographers | C=15 | D=17 | E=2 | F=13.33333333 | G=2 | H=10 | I=14 | J=Bachelor's degree | K=None | L=None | M=35.12 | N=73059
+r32: A=19-3033 | B=Clinical and Counseling Psychologists | C=21 | D=24 | E=3 | F=14.28571429 | G=5 | H=6 | I=14 | J=Doctoral or professional degree | K=None | L=Internship/residency | M=26.6 | N=55324
+r33: A=19-4099 | B=Life, Physical, and Social Science Technicians, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=N/D | N=N/D
+r34: A=21-1013 | B=Marriage and Family Therapists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r35: A=21-1023 | B=Mental Health and Substance Abuse Social Workers | C=20 | D=24 | E=4 | F=20 | G=8 | H=7 | I=19 | J=Master's degree | K=None | L=Internship/residency | M=30.15 | N=62704
+r36: A=21-1093 | B=Social and Human Service Assistants | C=139 | D=165 | E=26 | F=18.70503597 | G=67 | H=87 | I=180 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=18.85 | N=39213
+r37: A=23-1011 | B=Lawyers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=None | M=47.4 | N=98596
+r38: A=25-1194 | B=Career/Technical Education Teachers, Postsecondary | C=25 | D=28 | E=3 | F=12 | G=12 | H=9 | I=24 | J=Bachelor's degree | K=Less than 5 years | L=None | M=27.29 | N=56754
+r39: A=25-2012 | B=Kindergarten Teachers, Except Special Education | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r40: A=25-2021 | B=Elementary School Teachers, Except Special Education | C=412 | D=480 | E=68 | F=16.50485437 | G=150 | H=147 | I=365 | J=Bachelor's degree | K=None | L=None | M=N/D | N=60633
+r41: A=25-2022 | B=Middle School Teachers, Except Special and Career/Technical Education | C=126 | D=145 | E=19 | F=15.07936508 | G=46 | H=45 | I=110 | J=Bachelor's degree | K=None | L=None | M=N/D | N=62891
+r42: A=25-2023 | B=Career/Technical Education Teachers, Middle School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=N/D
+r43: A=25-2031 | B=Secondary School Teachers, Except Special and Career/Technical Education | C=308 | D=361 | E=53 | F=17.20779221 | G=97 | H=108 | I=258 | J=Bachelor's degree | K=None | L=None | M=N/D | N=65364
+r44: A=25-2052 | B=Special Education Teachers, Kindergarten and Elementary School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r45: A=25-2057 | B=Special Education Teachers, Middle School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r46: A=25-2058 | B=Special Education Teachers, Secondary School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r47: A=25-2059 | B=Special Education Teachers, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r48: A=25-3031 | B=Substitute Teachers, Short-Term | C=292 | D=351 | E=59 | F=20.20547945 | G=201 | H=182 | I=442 | J=Bachelor's degree | K=None | L=None | M=17.25 | N=35889
+r49: A=25-4022 | B=Librarians and Media Collections Specialists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=None | M=N/D | N=N/D
+r50: A=29-1011 | B=Chiropractors | C=32 | D=34 | E=2 | F=6.25 | G=10 | H=2 | I=14 | J=Doctoral or professional degree | K=None | L=None | M=32.31 | N=67208
+r51: A=29-1021 | B=Dentists, General | C=46 | D=48 | E=2 | F=4.347826087 | G=10 | H=3 | I=15 | J=Doctoral or professional degree | K=None | L=None | M=97.38 | N=202556
+r52: A=29-1031 | B=Dietitians and Nutritionists | C=15 | D=18 | E=3 | F=20 | G=6 | H=4 | I=13 | J=Bachelor's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r53: A=29-1041 | B=Optometrists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=None | M=N/D | N=N/D
+r54: A=29-1051 | B=Pharmacists | C=102 | D=116 | E=14 | F=13.7254902 | G=25 | H=15 | I=54 | J=Doctoral or professional degree | K=None | L=None | M=62.09 | N=129149
+r55: A=29-1071 | B=Physician Assistants | C=59 | D=78 | E=19 | F=32.20338983 | G=15 | H=19 | I=53 | J=Master's degree | K=None | L=None | M=64.5 | N=134158
+r56: A=29-1081 | B=Podiatrists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r57: A=29-1122 | B=Occupational Therapists | C=49 | D=61 | E=12 | F=24.48979592 | G=16 | H=14 | I=42 | J=Master's degree | K=None | L=None | M=39.78 | N=82741
+r58: A=29-1123 | B=Physical Therapists | C=72 | D=88 | E=16 | F=22.22222222 | G=18 | H=12 | I=46 | J=Doctoral or professional degree | K=None | L=None | M=44.12 | N=91765
+r59: A=29-1126 | B=Respiratory Therapists | C=36 | D=46 | E=10 | F=27.77777778 | G=13 | H=8 | I=31 | J=Associate's degree | K=None | L=None | M=32 | N=66569
+r60: A=29-1127 | B=Speech-Language Pathologists | C=53 | D=68 | E=15 | F=28.30188679 | G=16 | H=16 | I=47 | J=Master's degree | K=None | L=Internship/residency | M=34.59 | N=71952
+r61: A=29-1131 | B=Veterinarians | C=23 | D=31 | E=8 | F=34.7826087 | G=6 | H=3 | I=17 | J=Doctoral or professional degree | K=None | L=None | M=43.38 | N=90225
+r62: A=29-1141 | B=Registered Nurses | C=810 | D=949 | E=139 | F=17.16049383 | G=292 | H=181 | I=612 | J=Bachelor's degree | K=None | L=None | M=41.15 | N=85590
+r63: A=29-1171 | B=Nurse Practitioners | C=86 | D=136 | E=50 | F=58.13953488 | G=25 | H=25 | I=100 | J=Master's degree | K=None | L=None | M=56.79 | N=118129
+r64: A=29-1181 | B=Audiologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=None | M=N/D | N=N/D
+r65: A=29-1215 | B=Family Medicine Physicians | C=30 | D=32 | E=2 | F=6.666666667 | G=6 | H=2 | I=10 | J=Doctoral or professional degree | K=None | L=Internship/residency | M=150.16 | N=312342
+r66: A=29-1291 | B=Acupuncturists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=None | M=N/D | N=N/D
+r67: A=29-1292 | B=Dental Hygienists | C=78 | D=83 | E=5 | F=6.41025641 | G=35 | H=18 | I=58 | J=Associate's degree | K=None | L=None | M=37.55 | N=78103
+r68: A=29-2034 | B=Radiologic Technologists and Technicians | C=71 | D=81 | E=10 | F=14.08450704 | G=23 | H=16 | I=49 | J=Associate's degree | K=None | L=None | M=31.12 | N=64728
+r69: A=29-2042 | B=Emergency Medical Technicians | C=54 | D=62 | E=8 | F=14.81481481 | G=15 | H=25 | I=48 | J=Postsecondary non-degree award | K=None | L=None | M=15.64 | N=32528
+r70: A=29-2052 | B=Pharmacy Technicians | C=113 | D=127 | E=14 | F=12.38938053 | G=47 | H=60 | I=121 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=20.38 | N=42389
+r71: A=29-2061 | B=Licensed Practical and Licensed Vocational Nurses | C=107 | D=122 | E=15 | F=14.01869159 | G=46 | H=40 | I=101 | J=Postsecondary non-degree award | K=None | L=None | M=25.68 | N=53422
+r72: A=29-2091 | B=Orthotists and Prosthetists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r73: A=31-1131 | B=Nursing Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=17.53 | N=36456
+r74: A=31-2011 | B=Occupational Therapy Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=N/D | N=N/D
+r75: A=31-2021 | B=Physical Therapist Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=29.35 | N=61038
+r76: A=31-9092 | B=Medical Assistants | C=184 | D=219 | E=35 | F=19.02173913 | G=95 | H=162 | I=292 | J=Postsecondary non-degree award | K=None | L=None | M=19.04 | N=39595
+r77: A=37-3012 | B=Pesticide Handlers, Sprayers, and Applicators, Vegetation | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r78: A=39-4031 | B=Morticians, Undertakers, and Funeral Arrangers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=Long-term on-the-job training | M=N/D | N=N/D
+r79: A=39-5012 | B=Hairdressers, Hairstylists, and Cosmetologists | C=172 | D=198 | E=26 | F=15.11627907 | G=110 | H=139 | I=275 | J=Postsecondary non-degree award | K=None | L=None | M=13.43 | N=27926
+r80: A=39-5092 | B=Manicurists and Pedicurists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r81: A=39-5094 | B=Skincare Specialists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r82: A=39-7010 | B=Tour and Travel Guides | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r83: A=39-9011 | B=Childcare Workers | C=242 | D=269 | E=27 | F=11.15702479 | G=184 | H=238 | I=449 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=12.01 | N=24979
+r84: A=41-3021 | B=Insurance Sales Agents | C=220 | D=266 | E=46 | F=20.90909091 | G=91 | H=101 | I=238 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=34.41 | N=71577
+r85: A=41-3031 | B=Securities, Commodities, and Financial Services Sales Agents | C=36 | D=41 | E=5 | F=13.88888889 | G=11 | H=17 | I=33 | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=24.91 | N=51822
+r86: A=41-9021 | B=Real Estate Brokers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=Less than 5 years | L=None | M=N/D | N=N/D
+r87: A=41-9022 | B=Real Estate Sales Agents | C=74 | D=81 | E=7 | F=9.459459459 | G=36 | H=28 | I=71 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=40.78 | N=84821
+r88: A=43-9199 | B=Office and Administrative Support Workers, All Other | C=13 | D=14 | E=1 | F=7.692307692 | G=5 | H=9 | I=15 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=N/D | N=N/D
+r89: A=47-2111 | B=Electricians | C=293 | D=373 | E=80 | F=27.30375427 | G=110 | H=180 | I=370 | J=High school diploma or equivalent | K=None | L=Apprenticeship | M=28.16 | N=58569
+r90: A=47-5023 | B=Earth Drillers, Except Oil and Gas | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=Less than 5 years | L=Long-term on-the-job training | M=N/D | N=N/D
+r91: A=49-3011 | B=Aircraft Mechanics and Service Technicians | C=55 | D=79 | E=24 | F=43.63636364 | G=20 | H=28 | I=73 | J=Postsecondary non-degree award | K=None | L=None | M=31.55 | N=65618
+r92: A=49-9099 | B=Installation, Maintenance, and Repair Workers, All Other | C=15 | D=16 | E=1 | F=6.666666667 | G=6 | H=8 | I=16 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=17.81 | N=37047
+r93: A=51-8031 | B=Water and Wastewater Treatment Plant and System Operators | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=23.66 | N=49208
+r94: A=51-9061 | B=Inspectors, Testers, Sorters, Samplers, and Weighers | C=89 | D=86 | E=-3 | F=-3.370786517 | G=37 | H=63 | I=97 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=26.27 | N=54642
+r95: A=53-2011 | B=Airline Pilots, Copilots, and Flight Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r96: A=53-2012 | B=Commercial Pilots | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=Moderate-term on-the-job training | M=N/D | N=115112
+r97: A=53-3032 | B=Heavy and Tractor-Trailer Truck Drivers | C=1008 | D=1224 | E=216 | F=21.42857143 | G=505 | H=654 | I=1375 | J=Postsecondary non-degree award | K=None | L=Short-term on-the-job training | M=23.5 | N=48890
+r98: A=53-3051 | B=Bus Drivers, School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=17.98 | N=37405
+
+### Sheet "Central-Southeast": 98 rows x 14 columns (Excel rows 1..98, columns A..N)
+merged cells: G10:I10, C10:D10, J10:L10, E10:F10, M10:N10, E9:I9
+(whole sheet shown; Excel row numbers)
+r1: A=Long-Term Employment Projections for Occupations Requiring Licensure in Wyoming's Central-...
+r2: A=Published December 2025.
+r3: A=aStandard Occupational Classification.
+r4: A=Total openings = change + exits + transfers.
+r5: A=Source: Wyoming Long-Term Industry and Occupational Projections, 2022-2032.
+r6: A=Wage Source: Occupational Employment and Wage Statistics, March 2025.
+r7: A=Prepared by M. Moore, Research & Planning, WY DWS, 11/21/25.
+r8: (blank)
+r9: E=Type of Opening
+r10: C=Employment | E=Change (Growth) | G=Types of Openings | J=Typical Requirements | M=Median Wages
+r11: A=SOC Code | B=Occupation | C=2022 (Base) | D=2032 (Proj.) | E=N (Total) | F=% (Total) | G=Exits | H=Transfers | I=Total | J=Education | K=Experience | L=Training | M=Hourly | N=Annual
+r12: A=11-9032 | B=Education Administrators, Kindergarten through Secondary | C=75 | D=79 | E=4 | F=5.333333333 | G=21 | H=29 | I=54 | J=Master's degree | K=5 years or more | L=None | M=N/D | N=95415
+r13: A=11-9111 | B=Medical and Health Services Managers | C=106 | D=134 | E=28 | F=26.41509434 | G=33 | H=50 | I=111 | J=Bachelor's degree | K=Less than 5 years | L=None | M=48.09 | N=100033
+r14: A=13-1031 | B=Claims Adjusters, Examiners, and Investigators | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=30.69 | N=63846
+r15: A=13-1041 | B=Compliance Officers | C=28 | D=29 | E=1 | F=3.571428571 | G=10 | H=12 | I=23 | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=41.54 | N=86403
+r16: A=13-2020 | B=Property Appraisers and Assessors | C=10 | D=10 | E=0 | F=0 | G=5 | H=3 | I=8 | J=Bachelor's degree | K=None | L=Long-term on-the-job training | M=27.55 | N=57305
+r17: A=13-2072 | B=Loan Officers | C=108 | D=117 | E=9 | F=8.333333333 | G=30 | H=46 | I=85 | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=35.35 | N=73536
+r18: A=17-1011 | B=Architects, Except Landscape and Naval | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r19: A=17-1022 | B=Surveyors | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Internship/residency | M=30.72 | N=63904
+r20: A=17-2041 | B=Chemical Engineers | C=27 | D=25 | E=-2 | F=-7.407407407 | G=6 | H=8 | I=12 | J=Bachelor's degree | K=None | L=None | M=53.86 | N=112039
+r21: A=17-2051 | B=Civil Engineers | C=35 | D=36 | E=1 | F=2.857142857 | G=8 | H=13 | I=22 | J=Bachelor's degree | K=None | L=None | M=39.61 | N=82386
+r22: A=17-2071 | B=Electrical Engineers | C=45 | D=48 | E=3 | F=6.666666667 | G=11 | H=14 | I=28 | J=Bachelor's degree | K=None | L=None | M=47.77 | N=99361
+r23: A=17-2081 | B=Environmental Engineers | C=42 | D=41 | E=-1 | F=-2.380952381 | G=13 | H=14 | I=26 | J=Bachelor's degree | K=None | L=None | M=43.16 | N=89773
+r24: A=17-2111 | B=Health and Safety Engineers, Except Mining Safety Engineers and Inspectors | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r25: A=17-2112 | B=Industrial Engineers | C=60 | D=58 | E=-2 | F=-3.333333333 | G=14 | H=18 | I=30 | J=Bachelor's degree | K=None | L=None | M=51.87 | N=107892
+r26: A=17-2131 | B=Materials Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r27: A=17-2141 | B=Mechanical Engineers | C=39 | D=41 | E=2 | F=5.128205128 | G=9 | H=13 | I=24 | J=Bachelor's degree | K=None | L=None | M=56.53 | N=117582
+r28: A=17-2151 | B=Mining and Geological Engineers, Including Mining Safety Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r29: A=17-2171 | B=Petroleum Engineers | C=15 | D=18 | E=3 | F=20 | G=3 | H=6 | I=12 | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r30: A=19-2042 | B=Geoscientists, Except Hydrologists and Geographers | C=16 | D=15 | E=-1 | F=-6.25 | G=2 | H=10 | I=11 | J=Bachelor's degree | K=None | L=None | M=36.12 | N=75121
+r31: A=19-3033 | B=Clinical and Counseling Psychologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r32: A=19-4099 | B=Life, Physical, and Social Science Technicians, All Other | C=49 | D=52 | E=3 | F=6.12244898 | G=14 | H=47 | I=64 | J=Associate's degree | K=None | L=None | M=32.24 | N=67060
+r33: A=21-1013 | B=Marriage and Family Therapists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=Internship/residency | M=43.86 | N=91238
+r34: A=21-1023 | B=Mental Health and Substance Abuse Social Workers | C=48 | D=54 | E=6 | F=12.5 | G=19 | H=17 | I=42 | J=Master's degree | K=None | L=Internship/residency | M=22.89 | N=47601
+r35: A=21-1093 | B=Social and Human Service Assistants | C=64 | D=74 | E=10 | F=15.625 | G=30 | H=39 | I=79 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=18.44 | N=38362
+r36: A=23-1011 | B=Lawyers | C=110 | D=112 | E=2 | F=1.818181818 | G=26 | H=17 | I=45 | J=Doctoral or professional degree | K=None | L=None | M=36.89 | N=76729
+r37: A=25-1194 | B=Career/Technical Education Teachers, Postsecondary | C=76 | D=76 | E=0 | F=0 | G=33 | H=26 | I=59 | J=Bachelor's degree | K=Less than 5 years | L=None | M=28.08 | N=58398
+r38: A=25-2012 | B=Kindergarten Teachers, Except Special Education | C=62 | D=65 | E=3 | F=4.838709677 | G=29 | H=37 | I=69 | J=Bachelor's degree | K=None | L=None | M=N/D | N=57434
+r39: A=25-2021 | B=Elementary School Teachers, Except Special Education | C=370 | D=391 | E=21 | F=5.675675676 | G=128 | H=125 | I=274 | J=Bachelor's degree | K=None | L=None | M=N/D | N=57433
+r40: A=25-2022 | B=Middle School Teachers, Except Special and Career/Technical Education | C=181 | D=192 | E=11 | F=6.077348066 | G=63 | H=61 | I=135 | J=Bachelor's degree | K=None | L=None | M=N/D | N=57298
+r41: A=25-2023 | B=Career/Technical Education Teachers, Middle School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=N/D
+r42: A=25-2031 | B=Secondary School Teachers, Except Special and Career/Technical Education | C=279 | D=296 | E=17 | F=6.093189964 | G=83 | H=93 | I=193 | J=Bachelor's degree | K=None | L=None | M=N/D | N=59232
+r43: A=25-2032 | B=Career/Technical Education Teachers, Secondary School | C=28 | D=30 | E=2 | F=7.142857143 | G=8 | H=9 | I=19 | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=64243
+r44: A=25-2052 | B=Special Education Teachers, Kindergarten and Elementary School | C=88 | D=93 | E=5 | F=5.681818182 | G=30 | H=30 | I=65 | J=Bachelor's degree | K=None | L=None | M=N/D | N=57572
+r45: A=25-2057 | B=Special Education Teachers, Middle School | C=42 | D=44 | E=2 | F=4.761904762 | G=14 | H=14 | I=30 | J=Bachelor's degree | K=None | L=None | M=N/D | N=59363
+r46: A=25-2058 | B=Special Education Teachers, Secondary School | C=67 | D=70 | E=3 | F=4.47761194 | G=23 | H=23 | I=49 | J=Bachelor's degree | K=None | L=None | M=N/D | N=59877
+r47: A=25-2059 | B=Special Education Teachers, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r48: A=25-3031 | B=Substitute Teachers, Short-Term | C=310 | D=341 | E=31 | F=10 | G=203 | H=185 | I=419 | J=Bachelor's degree | K=None | L=None | M=15.97 | N=33210
+r49: A=25-4022 | B=Librarians and Media Collections Specialists | C=53 | D=56 | E=3 | F=5.660377358 | G=30 | H=21 | I=54 | J=Master's degree | K=None | L=None | M=26.99 | N=56135
+r50: A=29-1011 | B=Chiropractors | C=16 | D=17 | E=1 | F=6.25 | G=5 | H=1 | I=7 | J=Doctoral or professional degree | K=None | L=None | M=52.17 | N=108508
+r51: A=29-1021 | B=Dentists, General | C=29 | D=31 | E=2 | F=6.896551724 | G=7 | H=2 | I=11 | J=Doctoral or professional degree | K=None | L=None | M=86.23 | N=179368
+r52: A=29-1031 | B=Dietitians and Nutritionists | C=27 | D=29 | E=2 | F=7.407407407 | G=10 | H=8 | I=20 | J=Bachelor's degree | K=None | L=Internship/residency | M=22.35 | N=46493
+r53: A=29-1041 | B=Optometrists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=None | M=N/D | N=N/D
+r54: A=29-1051 | B=Pharmacists | C=70 | D=71 | E=1 | F=1.428571429 | G=16 | H=10 | I=27 | J=Doctoral or professional degree | K=None | L=None | M=54.38 | N=113114
+r55: A=29-1071 | B=Physician Assistants | C=33 | D=42 | E=9 | F=27.27272727 | G=8 | H=10 | I=27 | J=Master's degree | K=None | L=None | M=64.38 | N=133911
+r56: A=29-1081 | B=Podiatrists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r57: A=29-1122 | B=Occupational Therapists | C=29 | D=31 | E=2 | F=6.896551724 | G=9 | H=7 | I=18 | J=Master's degree | K=None | L=None | M=37.86 | N=78742
+r58: A=29-1123 | B=Physical Therapists | C=44 | D=52 | E=8 | F=18.18181818 | G=11 | H=7 | I=26 | J=Doctoral or professional degree | K=None | L=None | M=41.08 | N=85452
+r59: A=29-1126 | B=Respiratory Therapists | C=21 | D=26 | E=5 | F=23.80952381 | G=7 | H=4 | I=16 | J=Associate's degree | K=None | L=None | M=29.89 | N=62177
+r60: A=29-1127 | B=Speech-Language Pathologists | C=30 | D=35 | E=5 | F=16.66666667 | G=9 | H=8 | I=22 | J=Master's degree | K=None | L=Internship/residency | M=32.71 | N=68036
+r61: A=29-1131 | B=Veterinarians | C=32 | D=33 | E=1 | F=3.125 | G=7 | H=3 | I=11 | J=Doctoral or professional degree | K=None | L=None | M=52.19 | N=108550
+r62: A=29-1141 | B=Registered Nurses | C=540 | D=569 | E=29 | F=5.37037037 | G=184 | H=114 | I=327 | J=Bachelor's degree | K=None | L=None | M=36.55 | N=76028
+r63: A=29-1171 | B=Nurse Practitioners | C=61 | D=87 | E=26 | F=42.62295082 | G=16 | H=16 | I=58 | J=Master's degree | K=None | L=None | M=56.84 | N=118229
+r64: A=29-1181 | B=Audiologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=None | M=N/D | N=N/D
+r65: A=29-1215 | B=Family Medicine Physicians | C=27 | D=28 | E=1 | F=3.703703704 | G=6 | H=2 | I=9 | J=Doctoral or professional degree | K=None | L=Internship/residency | M=151.38 | N=314870
+r66: A=29-1292 | B=Dental Hygienists | C=37 | D=39 | E=2 | F=5.405405405 | G=16 | H=8 | I=26 | J=Associate's degree | K=None | L=None | M=36.75 | N=76440
+r67: A=29-2034 | B=Radiologic Technologists and Technicians | C=41 | D=42 | E=1 | F=2.43902439 | G=13 | H=9 | I=23 | J=Associate's degree | K=None | L=None | M=29.85 | N=62080
+r68: A=29-2042 | B=Emergency Medical Technicians | C=47 | D=51 | E=4 | F=8.510638298 | G=12 | H=21 | I=37 | J=Postsecondary non-degree award | K=None | L=None | M=19.77 | N=41127
+r69: A=29-2052 | B=Pharmacy Technicians | C=103 | D=109 | E=6 | F=5.825242718 | G=41 | H=53 | I=100 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=20.65 | N=42943
+r70: A=29-2061 | B=Licensed Practical and Licensed Vocational Nurses | C=66 | D=70 | E=4 | F=6.060606061 | G=28 | H=24 | I=56 | J=Postsecondary non-degree award | K=None | L=None | M=26.23 | N=54564
+r71: A=29-2091 | B=Orthotists and Prosthetists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r72: A=31-1131 | B=Nursing Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=16.7 | N=34734
+r73: A=31-2011 | B=Occupational Therapy Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=N/D | N=N/D
+r74: A=31-2021 | B=Physical Therapist Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=27.3 | N=56778
+r75: A=31-9092 | B=Medical Assistants | C=117 | D=130 | E=14 | F=11.96581197 | G=58 | H=99 | I=171 | J=Postsecondary non-degree award | K=None | L=None | M=18.83 | N=39160
+r76: A=33-3051 | B=Police and Sheriffs Patrol Officers | C=11 | D=11 | E=0 | F=0 | G=3 | H=5 | I=8 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=25.89 | N=53860
+r77: A=37-3012 | B=Pesticide Handlers, Sprayers, and Applicators, Vegetation | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=17.5 | N=36396
+r78: A=39-4031 | B=Morticians, Undertakers, and Funeral Arrangers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=Long-term on-the-job training | M=N/D | N=N/D
+r79: A=39-5012 | B=Hairdressers, Hairstylists, and Cosmetologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r80: A=39-5094 | B=Skincare Specialists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r81: A=39-7010 | B=Tour and Travel Guides | C=36 | D=46 | E=10 | F=27.77777778 | G=38 | H=48 | I=96 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=23.63 | N=49156
+r82: A=39-9011 | B=Childcare Workers | C=300 | D=311 | E=11 | F=3.666666667 | G=221 | H=285 | I=517 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=12.93 | N=26889
+r83: A=41-3021 | B=Insurance Sales Agents | C=115 | D=139 | E=24 | F=20.86956522 | G=47 | H=53 | I=124 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=30.84 | N=64148
+r84: A=41-3031 | B=Securities, Commodities, and Financial Services Sales Agents | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r85: A=41-9022 | B=Real Estate Sales Agents | C=92 | D=100 | E=8 | F=8.695652174 | G=45 | H=35 | I=88 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=39.88 | N=82956
+r86: A=43-5031 | B=Public Safety Telecommunicators | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=20.13 | N=41865
+r87: A=43-9199 | B=Office and Administrative Support Workers, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=N/D | N=N/D
+r88: A=47-2111 | B=Electricians | C=239 | D=300 | E=61 | F=25.52301255 | G=90 | H=145 | I=296 | J=High school diploma or equivalent | K=None | L=Apprenticeship | M=30.06 | N=62522
+r89: A=47-4090 | B=Miscellaneous Construction and Related Workers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r90: A=47-5023 | B=Earth Drillers, Except Oil and Gas | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=Less than 5 years | L=Long-term on-the-job training | M=N/D | N=N/D
+r91: A=49-3011 | B=Aircraft Mechanics and Service Technicians | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r92: A=49-9099 | B=Installation, Maintenance, and Repair Workers, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=24.97 | N=51935
+r93: A=51-8031 | B=Water and Wastewater Treatment Plant and System Operators | C=31 | D=34 | E=3 | F=9.677419355 | G=14 | H=17 | I=34 | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=27.24 | N=56649
+r94: A=51-9061 | B=Inspectors, Testers, Sorters, Samplers, and Weighers | C=106 | D=92 | E=-14 | F=-13.20754717 | G=42 | H=71 | I=99 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=29.57 | N=61511
+r95: A=53-2011 | B=Airline Pilots, Copilots, and Flight Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r96: A=53-2012 | B=Commercial Pilots | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=Moderate-term on-the-job training | M=N/D | N=162194
+r97: A=53-3032 | B=Heavy and Tractor-Trailer Truck Drivers | C=773 | D=882 | E=109 | F=14.10090556 | G=375 | H=484 | I=969 | J=Postsecondary non-degree award | K=None | L=Short-term on-the-job training | M=27.32 | N=56825
+r98: A=53-3051 | B=Bus Drivers, School | C=214 | D=230 | E=17 | F=7.943925234 | G=234 | H=102 | I=353 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=18.54 | N=38553
+
+### Sheet "Northeast": 93 rows x 14 columns (Excel rows 1..93, columns A..N)
+merged cells: G10:I10, C10:D10, J10:L10, E10:F10, M10:N10, E9:I9
+(whole sheet shown; Excel row numbers)
+r1: A=Long-Term Employment Projections for Occupations Requiring Licensure in Wyoming's Northeas...
+r2: A=Published December 2025.
+r3: A=aStandard Occupational Classification.
+r4: A=Total openings = change + exits + transfers.
+r5: A=Source: Wyoming Long-Term Industry and Occupational Projections, 2022-2032.
+r6: A=Wage Source: Occupational Employment and Wage Statistics, March 2025.
+r7: A=Prepared by M. Moore, Research & Planning, WY DWS, 11/21/25.
+r8: (blank)
+r9: E=Type of Opening
+r10: C=Employment | E=Change (Growth) | G=Types of Openings | J=Typical Requirements | M=Median Wages
+r11: A=SOC Code | B=Occupation | C=2022 (Base) | D=2032 (Proj.) | E=N (Total) | F=% (Total) | G=Exits | H=Transfers | I=Total | J=Education | K=Experience | L=Training | M=Hourly | N=Annual
+r12: A=11-9032 | B=Education Administrators, Kindergarten through Secondary | C=64 | D=70 | E=6 | F=9.375 | G=18 | H=26 | I=50 | J=Master's degree | K=5 years or more | L=None | M=N/D | N=96967
+r13: A=11-9111 | B=Medical and Health Services Managers | C=143 | D=189 | E=46 | F=32.16783217 | G=46 | H=69 | I=161 | J=Bachelor's degree | K=Less than 5 years | L=None | M=55.93 | N=116342
+r14: A=13-1031 | B=Claims Adjusters, Examiners, and Investigators | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=35.23 | N=73289
+r15: A=13-1041 | B=Compliance Officers | C=48 | D=51 | E=3 | F=6.25 | G=17 | H=21 | I=41 | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=37.31 | N=77597
+r16: A=13-2020 | B=Property Appraisers and Assessors | C=19 | D=20 | E=1 | F=5.263157895 | G=9 | H=6 | I=17 | J=Bachelor's degree | K=None | L=Long-term on-the-job training | M=27.79 | N=57796
+r17: A=13-2072 | B=Loan Officers | C=137 | D=155 | E=18 | F=13.13868613 | G=39 | H=59 | I=116 | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=37.64 | N=78298
+r18: A=17-1011 | B=Architects, Except Landscape and Naval | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Internship/residency | M=37.34 | N=77678
+r19: A=17-1022 | B=Surveyors | C=41 | D=42 | E=1 | F=2.43902439 | G=13 | H=13 | I=27 | J=Bachelor's degree | K=None | L=Internship/residency | M=32.56 | N=67720
+r20: A=17-2041 | B=Chemical Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r21: A=17-2051 | B=Civil Engineers | C=90 | D=100 | E=10 | F=11.11111111 | G=20 | H=35 | I=65 | J=Bachelor's degree | K=None | L=None | M=42.08 | N=87525
+r22: A=17-2061 | B=Computer Hardware Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r23: A=17-2071 | B=Electrical Engineers | C=27 | D=34 | E=7 | F=25.92592593 | G=8 | H=10 | I=24 | J=Bachelor's degree | K=None | L=None | M=49.05 | N=102022
+r24: A=17-2081 | B=Environmental Engineers | C=55 | D=62 | E=7 | F=12.72727273 | G=14 | H=24 | I=44 | J=Bachelor's degree | K=None | L=None | M=43.23 | N=89922
+r25: A=17-2112 | B=Industrial Engineers | C=75 | D=87 | E=12 | F=16 | G=20 | H=34 | I=65 | J=Bachelor's degree | K=None | L=None | M=52.09 | N=108342
+r26: A=17-2131 | B=Materials Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=40.43 | N=84085
+r27: A=17-2141 | B=Mechanical Engineers | C=42 | D=48 | E=6 | F=14.28571429 | G=10 | H=14 | I=30 | J=Bachelor's degree | K=None | L=None | M=55.46 | N=115347
+r28: A=17-2151 | B=Mining and Geological Engineers, Including Mining Safety Engineers | C=29 | D=29 | E=0 | F=0 | G=5 | H=11 | I=16 | J=Bachelor's degree | K=None | L=None | M=49.89 | N=103771
+r29: A=17-2171 | B=Petroleum Engineers | C=49 | D=58 | E=9 | F=18.36734694 | G=10 | H=19 | I=38 | J=Bachelor's degree | K=None | L=None | M=60.68 | N=126213
+r30: A=19-2042 | B=Geoscientists, Except Hydrologists and Geographers | C=22 | D=22 | E=0 | F=0 | G=3 | H=14 | I=17 | J=Bachelor's degree | K=None | L=None | M=40.01 | N=83211
+r31: A=19-3033 | B=Clinical and Counseling Psychologists | C=13 | D=14 | E=1 | F=7.692307692 | G=3 | H=4 | I=8 | J=Doctoral or professional degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r32: A=21-1013 | B=Marriage and Family Therapists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r33: A=21-1023 | B=Mental Health and Substance Abuse Social Workers | C=27 | D=31 | E=4 | F=14.81481481 | G=11 | H=9 | I=24 | J=Master's degree | K=None | L=Internship/residency | M=25.9 | N=53874
+r34: A=21-1093 | B=Social and Human Service Assistants | C=105 | D=121 | E=16 | F=15.23809524 | G=50 | H=65 | I=131 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=17.93 | N=37303
+r35: A=23-1011 | B=Lawyers | C=119 | D=133 | E=14 | F=11.76470588 | G=29 | H=19 | I=62 | J=Doctoral or professional degree | K=None | L=None | M=38.24 | N=79535
+r36: A=25-1194 | B=Career/Technical Education Teachers, Postsecondary | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=None | M=28.67 | N=59632
+r37: A=25-2012 | B=Kindergarten Teachers, Except Special Education | C=73 | D=80 | E=7 | F=9.589041096 | G=35 | H=45 | I=87 | J=Bachelor's degree | K=None | L=None | M=N/D | N=59098
+r38: A=25-2021 | B=Elementary School Teachers, Except Special Education | C=433 | D=470 | E=37 | F=8.545034642 | G=152 | H=148 | I=337 | J=Bachelor's degree | K=None | L=None | M=N/D | N=59702
+r39: A=25-2022 | B=Middle School Teachers, Except Special and Career/Technical Education | C=97 | D=106 | E=9 | F=9.278350515 | G=34 | H=33 | I=76 | J=Bachelor's degree | K=None | L=None | M=N/D | N=58667
+r40: A=25-2023 | B=Career/Technical Education Teachers, Middle School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=N/D
+r41: A=25-2031 | B=Secondary School Teachers, Except Special and Career/Technical Education | C=268 | D=290 | E=22 | F=8.208955224 | G=81 | H=90 | I=193 | J=Bachelor's degree | K=None | L=None | M=N/D | N=59889
+r42: A=25-2032 | B=Career/Technical Education Teachers, Secondary School | C=50 | D=53 | E=3 | F=6 | G=15 | H=17 | I=35 | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=61520
+r43: A=25-2052 | B=Special Education Teachers, Kindergarten and Elementary School | C=94 | D=102 | E=8 | F=8.510638298 | G=33 | H=32 | I=73 | J=Bachelor's degree | K=None | L=None | M=N/D | N=58618
+r44: A=25-2057 | B=Special Education Teachers, Middle School | C=30 | D=32 | E=2 | F=6.666666667 | G=10 | H=10 | I=22 | J=Bachelor's degree | K=None | L=None | M=N/D | N=65685
+r45: A=25-2058 | B=Special Education Teachers, Secondary School | C=67 | D=73 | E=6 | F=8.955223881 | G=23 | H=23 | I=52 | J=Bachelor's degree | K=None | L=None | M=N/D | N=61490
+r46: A=25-3031 | B=Substitute Teachers, Short-Term | C=461 | D=520 | E=59 | F=12.79826464 | G=306 | H=278 | I=643 | J=Bachelor's degree | K=None | L=None | M=15.02 | N=31245
+r47: A=25-4022 | B=Librarians and Media Collections Specialists | C=34 | D=37 | E=3 | F=8.823529412 | G=19 | H=13 | I=35 | J=Master's degree | K=None | L=None | M=23.21 | N=48280
+r48: A=29-1011 | B=Chiropractors | C=15 | D=16 | E=1 | F=6.666666667 | G=4 | H=1 | I=6 | J=Doctoral or professional degree | K=None | L=None | M=72.55 | N=150907
+r49: A=29-1021 | B=Dentists, General | C=30 | D=31 | E=1 | F=3.333333333 | G=6 | H=2 | I=9 | J=Doctoral or professional degree | K=None | L=None | M=88.81 | N=184735
+r50: A=29-1031 | B=Dietitians and Nutritionists | C=10 | D=11 | E=1 | F=10 | G=4 | H=3 | I=8 | J=Bachelor's degree | K=None | L=Internship/residency | M=36.35 | N=75601
+r51: A=29-1041 | B=Optometrists | C=11 | D=11 | E=0 | F=0 | G=3 | H=1 | I=4 | J=Doctoral or professional degree | K=None | L=None | M=N/D | N=N/D
+r52: A=29-1051 | B=Pharmacists | C=65 | D=69 | E=4 | F=6.153846154 | G=16 | H=9 | I=29 | J=Doctoral or professional degree | K=None | L=None | M=59.22 | N=123177
+r53: A=29-1071 | B=Physician Assistants | C=56 | D=73 | E=17 | F=30.35714286 | G=15 | H=18 | I=49 | J=Master's degree | K=None | L=None | M=65.13 | N=135469
+r54: A=29-1122 | B=Occupational Therapists | C=45 | D=51 | E=6 | F=13.33333333 | G=14 | H=11 | I=31 | J=Master's degree | K=None | L=None | M=43.61 | N=90714
+r55: A=29-1123 | B=Physical Therapists | C=88 | D=104 | E=16 | F=18.18181818 | G=22 | H=15 | I=52 | J=Doctoral or professional degree | K=None | L=None | M=45.11 | N=93831
+r56: A=29-1126 | B=Respiratory Therapists | C=19 | D=22 | E=3 | F=15.78947368 | G=6 | H=4 | I=13 | J=Associate's degree | K=None | L=None | M=35.54 | N=73913
+r57: A=29-1127 | B=Speech-Language Pathologists | C=29 | D=35 | E=6 | F=20.68965517 | G=9 | H=8 | I=23 | J=Master's degree | K=None | L=Internship/residency | M=36.3 | N=75509
+r58: A=29-1131 | B=Veterinarians | C=37 | D=42 | E=5 | F=13.51351351 | G=9 | H=4 | I=18 | J=Doctoral or professional degree | K=None | L=None | M=48.55 | N=100986
+r59: A=29-1141 | B=Registered Nurses | C=676 | D=740 | E=64 | F=9.467455621 | G=235 | H=146 | I=445 | J=Bachelor's degree | K=None | L=None | M=38.49 | N=80053
+r60: A=29-1171 | B=Nurse Practitioners | C=63 | D=93 | E=30 | F=47.61904762 | G=17 | H=17 | I=64 | J=Master's degree | K=None | L=None | M=61.49 | N=127891
+r61: A=29-1181 | B=Audiologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=None | M=N/D | N=N/D
+r62: A=29-1215 | B=Family Medicine Physicians | C=12 | D=13 | E=1 | F=8.333333333 | G=3 | H=1 | I=5 | J=Doctoral or professional degree | K=None | L=Internship/residency | M=142.11 | N=295590
+r63: A=29-1292 | B=Dental Hygienists | C=72 | D=73 | E=1 | F=1.388888889 | G=31 | H=16 | I=48 | J=Associate's degree | K=None | L=None | M=36.17 | N=75229
+r64: A=29-2034 | B=Radiologic Technologists and Technicians | C=79 | D=85 | E=6 | F=7.594936709 | G=25 | H=18 | I=49 | J=Associate's degree | K=None | L=None | M=35 | N=72790
+r65: A=29-2042 | B=Emergency Medical Technicians | C=38 | D=42 | E=4 | F=10.52631579 | G=10 | H=17 | I=31 | J=Postsecondary non-degree award | K=None | L=None | M=20.73 | N=43109
+r66: A=29-2052 | B=Pharmacy Technicians | C=101 | D=112 | E=11 | F=10.89108911 | G=42 | H=54 | I=107 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=20.66 | N=42978
+r67: A=29-2061 | B=Licensed Practical and Licensed Vocational Nurses | C=103 | D=112 | E=9 | F=8.737864078 | G=44 | H=37 | I=91 | J=Postsecondary non-degree award | K=None | L=None | M=27.24 | N=56660
+r68: A=31-1131 | B=Nursing Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=18.3 | N=38063
+r69: A=31-2011 | B=Occupational Therapy Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=N/D | N=N/D
+r70: A=31-2021 | B=Physical Therapist Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=27.65 | N=57520
+r71: A=31-9092 | B=Medical Assistants | C=93 | D=107 | E=14 | F=15.05376344 | G=47 | H=80 | I=141 | J=Postsecondary non-degree award | K=None | L=None | M=19.03 | N=39583
+r72: A=37-3012 | B=Pesticide Handlers, Sprayers, and Applicators, Vegetation | C=27 | D=30 | E=3 | F=11.11111111 | G=9 | H=27 | I=40 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=19.7 | N=40968
+r73: A=39-4031 | B=Morticians, Undertakers, and Funeral Arrangers | C=14 | D=13 | E=-1 | F=-7.142857143 | G=6 | H=9 | I=14 | J=Associate's degree | K=None | L=Long-term on-the-job training | M=25.3 | N=52624
+r74: A=39-5012 | B=Hairdressers, Hairstylists, and Cosmetologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=14.12 | N=29371
+r75: A=39-5094 | B=Skincare Specialists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r76: A=39-7010 | B=Tour and Travel Guides | C=43 | D=60 | E=18 | F=41.86046512 | G=48 | H=61 | I=127 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=23.12 | N=48095
+r77: A=39-9011 | B=Childcare Workers | C=315 | D=336 | E=21 | F=6.666666667 | G=235 | H=304 | I=560 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=13.31 | N=27688
+r78: A=39-9099 | B=Personal Care and Service Workers, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=N/D | N=N/D
+r79: A=41-3021 | B=Insurance Sales Agents | C=121 | D=140 | E=19 | F=15.70247934 | G=49 | H=54 | I=122 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=34.48 | N=71722
+r80: A=41-3031 | B=Securities, Commodities, and Financial Services Sales Agents | C=31 | D=36 | E=5 | F=16.12903226 | G=9 | H=15 | I=29 | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=23.52 | N=48919
+r81: A=41-9021 | B=Real Estate Brokers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=Less than 5 years | L=None | M=N/D | N=N/D
+r82: A=41-9022 | B=Real Estate Sales Agents | C=91 | D=104 | E=13 | F=14.28571429 | G=45 | H=35 | I=93 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=40.46 | N=84167
+r83: A=43-5031 | B=Public Safety Telecommunicators | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=22.23 | N=46229
+r84: A=47-2111 | B=Electricians | C=506 | D=577 | E=71 | F=14.03162055 | G=180 | H=292 | I=543 | J=High school diploma or equivalent | K=None | L=Apprenticeship | M=31.11 | N=64705
+r85: A=47-5023 | B=Earth Drillers, Except Oil and Gas | C=28 | D=35 | E=7 | F=25 | G=15 | H=17 | I=39 | J=High school diploma or equivalent | K=Less than 5 years | L=Long-term on-the-job training | M=N/D | N=N/D
+r86: A=49-3011 | B=Aircraft Mechanics and Service Technicians | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r87: A=49-9099 | B=Installation, Maintenance, and Repair Workers, All Other | C=15 | D=18 | E=3 | F=20 | G=6 | H=9 | I=19 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=18.54 | N=38557
+r88: A=51-8031 | B=Water and Wastewater Treatment Plant and System Operators | C=21 | D=22 | E=1 | F=4.761904762 | G=9 | H=11 | I=21 | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=26.57 | N=55262
+r89: A=51-9061 | B=Inspectors, Testers, Sorters, Samplers, and Weighers | C=161 | D=157 | E=-4 | F=-2.48447205 | G=67 | H=115 | I=178 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=27.11 | N=56385
+r90: A=53-2011 | B=Airline Pilots, Copilots, and Flight Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r91: A=53-2012 | B=Commercial Pilots | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r92: A=53-3032 | B=Heavy and Tractor-Trailer Truck Drivers | C=1553 | D=1837 | E=284 | F=18.28718609 | G=767 | H=993 | I=2045 | J=Postsecondary non-degree award | K=None | L=Short-term on-the-job training | M=27.29 | N=56757
+r93: A=53-3051 | B=Bus Drivers, School | C=120 | D=132 | E=12 | F=10 | G=133 | H=57 | I=203 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=17.99 | N=37426
+
+### Sheet "Northwest": 95 rows x 14 columns (Excel rows 1..95, columns A..N)
+merged cells: G10:I10, C10:D10, J10:L10, E10:F10, M10:N10, E9:I9
+(whole sheet shown; Excel row numbers)
+r1: A=Long-Term Employment Projections for Occupations Requiring Licensure in Wyoming's Northwes...
+r2: A=Published December 2025.
+r3: A=aStandard Occupational Classification.
+r4: A=Total openings = change + exits + transfers.
+r5: A=Source: Wyoming Long-Term Industry and Occupational Projections, 2022-2032.
+r6: A=Wage Source: Occupational Employment and Wage Statistics, March 2025.
+r7: A=Prepared by M. Moore, Research & Planning, WY DWS, 11/21/25.
+r8: (blank)
+r9: E=Type of Opening
+r10: C=Employment | E=Change (Growth) | G=Types of Openings | J=Typical Requirements | M=Median Wages
+r11: A=SOC Code | B=Occupation | C=2022 (Base) | D=2032 (Proj.) | E=N (Total) | F=% (Total) | G=Exits | H=Transfers | I=Total | J=Education | K=Experience | L=Training | M=Hourly | N=Annual
+r12: A=11-9032 | B=Education Administrators, Kindergarten through Secondary | C=71 | D=77 | E=5 | F=7.042253521 | G=20 | H=28 | I=54 | J=Master's degree | K=5 years or more | L=None | M=N/D | N=99572
+r13: A=11-9111 | B=Medical and Health Services Managers | C=118 | D=152 | E=34 | F=28.81355932 | G=38 | H=56 | I=128 | J=Bachelor's degree | K=Less than 5 years | L=None | M=48.21 | N=100270
+r14: A=13-1031 | B=Claims Adjusters, Examiners, and Investigators | C=13 | D=13 | E=0 | F=0 | G=3 | H=5 | I=8 | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=31.44 | N=65386
+r15: A=13-1041 | B=Compliance Officers | C=26 | D=28 | E=2 | F=7.692307692 | G=9 | H=12 | I=23 | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=33.04 | N=68724
+r16: A=13-2020 | B=Property Appraisers and Assessors | C=10 | D=12 | E=1 | F=10 | G=5 | H=3 | I=9 | J=Bachelor's degree | K=None | L=Long-term on-the-job training | M=32.79 | N=68197
+r17: A=13-2072 | B=Loan Officers | C=99 | D=110 | E=11 | F=11.11111111 | G=28 | H=43 | I=82 | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=35.16 | N=73134
+r18: A=17-1011 | B=Architects, Except Landscape and Naval | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r19: A=17-1022 | B=Surveyors | C=15 | D=16 | E=1 | F=6.666666667 | G=5 | H=5 | I=11 | J=Bachelor's degree | K=None | L=Internship/residency | M=30.01 | N=62428
+r20: A=17-2021 | B=Agricultural Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r21: A=17-2041 | B=Chemical Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r22: A=17-2051 | B=Civil Engineers | C=50 | D=60 | E=10 | F=20 | G=12 | H=20 | I=42 | J=Bachelor's degree | K=None | L=None | M=39.86 | N=82912
+r23: A=17-2071 | B=Electrical Engineers | C=14 | D=14 | E=0 | F=0 | G=3 | H=4 | I=7 | J=Bachelor's degree | K=None | L=None | M=43.82 | N=91149
+r24: A=17-2081 | B=Environmental Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=42.96 | N=89361
+r25: A=17-2112 | B=Industrial Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=46.18 | N=96048
+r26: A=17-2131 | B=Materials Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r27: A=17-2141 | B=Mechanical Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=48.56 | N=101010
+r28: A=17-2151 | B=Mining and Geological Engineers, Including Mining Safety Engineers | C=16 | D=17 | E=1 | F=6.25 | G=3 | H=6 | I=10 | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r29: A=17-2171 | B=Petroleum Engineers | C=34 | D=34 | E=0 | F=0 | G=6 | H=12 | I=18 | J=Bachelor's degree | K=None | L=None | M=63.1 | N=131247
+r30: A=19-2042 | B=Geoscientists, Except Hydrologists and Geographers | C=14 | D=14 | E=0 | F=0 | G=2 | H=9 | I=11 | J=Bachelor's degree | K=None | L=None | M=43.15 | N=89757
+r31: A=19-3033 | B=Clinical and Counseling Psychologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=Internship/residency | M=39.69 | N=82559
+r32: A=19-4099 | B=Life, Physical, and Social Science Technicians, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=N/D | N=N/D
+r33: A=21-1013 | B=Marriage and Family Therapists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r34: A=21-1023 | B=Mental Health and Substance Abuse Social Workers | C=25 | D=29 | E=3 | F=12 | G=10 | H=9 | I=22 | J=Master's degree | K=None | L=Internship/residency | M=20.94 | N=43559
+r35: A=21-1093 | B=Social and Human Service Assistants | C=75 | D=82 | E=7 | F=9.333333333 | G=35 | H=45 | I=87 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=18.1 | N=37654
+r36: A=23-1011 | B=Lawyers | C=69 | D=85 | E=16 | F=23.1884058 | G=18 | H=12 | I=46 | J=Doctoral or professional degree | K=None | L=None | M=38.56 | N=80200
+r37: A=25-1194 | B=Career/Technical Education Teachers, Postsecondary | C=26 | D=26 | E=0 | F=0 | G=11 | H=9 | I=20 | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=N/D
+r38: A=25-2012 | B=Kindergarten Teachers, Except Special Education | C=70 | D=75 | E=5 | F=7.142857143 | G=33 | H=43 | I=81 | J=Bachelor's degree | K=None | L=None | M=N/D | N=60131
+r39: A=25-2021 | B=Elementary School Teachers, Except Special Education | C=423 | D=452 | E=29 | F=6.855791962 | G=147 | H=144 | I=320 | J=Bachelor's degree | K=None | L=None | M=N/D | N=60761
+r40: A=25-2022 | B=Middle School Teachers, Except Special and Career/Technical Education | C=171 | D=183 | E=12 | F=7.01754386 | G=59 | H=58 | I=129 | J=Bachelor's degree | K=None | L=None | M=N/D | N=63597
+r41: A=25-2023 | B=Career/Technical Education Teachers, Middle School | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=66149
+r42: A=25-2031 | B=Secondary School Teachers, Except Special and Career/Technical Education | C=258 | D=277 | E=19 | F=7.364341085 | G=78 | H=86 | I=183 | J=Bachelor's degree | K=None | L=None | M=N/D | N=66339
+r43: A=25-2032 | B=Career/Technical Education Teachers, Secondary School | C=55 | D=59 | E=4 | F=7.272727273 | G=17 | H=18 | I=39 | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=67258
+r44: A=25-2052 | B=Special Education Teachers, Kindergarten and Elementary School | C=114 | D=122 | E=7 | F=6.140350877 | G=40 | H=39 | I=86 | J=Bachelor's degree | K=None | L=None | M=N/D | N=63055
+r45: A=25-2057 | B=Special Education Teachers, Middle School | C=44 | D=46 | E=2 | F=4.545454545 | G=15 | H=15 | I=31 | J=Bachelor's degree | K=None | L=None | M=N/D | N=65961
+r46: A=25-2058 | B=Special Education Teachers, Secondary School | C=75 | D=79 | E=4 | F=5.333333333 | G=25 | H=25 | I=55 | J=Bachelor's degree | K=None | L=None | M=N/D | N=64166
+r47: A=25-3031 | B=Substitute Teachers, Short-Term | C=344 | D=381 | E=37 | F=10.75581395 | G=227 | H=206 | I=469 | J=Bachelor's degree | K=None | L=None | M=15.77 | N=32804
+r48: A=25-4022 | B=Librarians and Media Collections Specialists | C=32 | D=34 | E=2 | F=6.25 | G=18 | H=13 | I=33 | J=Master's degree | K=None | L=None | M=27.2 | N=56566
+r49: A=29-1011 | B=Chiropractors | C=41 | D=43 | E=2 | F=4.87804878 | G=12 | H=3 | I=17 | J=Doctoral or professional degree | K=None | L=None | M=17.54 | N=36491
+r50: A=29-1021 | B=Dentists, General | C=36 | D=37 | E=1 | F=2.777777778 | G=8 | H=2 | I=11 | J=Doctoral or professional degree | K=None | L=None | M=81.09 | N=168672
+r51: A=29-1031 | B=Dietitians and Nutritionists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Internship/residency | M=37.99 | N=79025
+r52: A=29-1041 | B=Optometrists | C=16 | D=17 | E=1 | F=6.25 | G=4 | H=1 | I=6 | J=Doctoral or professional degree | K=None | L=None | M=52.08 | N=108322
+r53: A=29-1051 | B=Pharmacists | C=87 | D=89 | E=2 | F=2.298850575 | G=20 | H=13 | I=35 | J=Doctoral or professional degree | K=None | L=None | M=62.8 | N=130628
+r54: A=29-1071 | B=Physician Assistants | C=37 | D=48 | E=12 | F=32.43243243 | G=9 | H=12 | I=33 | J=Master's degree | K=None | L=None | M=59.33 | N=123400
+r55: A=29-1122 | B=Occupational Therapists | C=62 | D=72 | E=10 | F=16.12903226 | G=20 | H=17 | I=47 | J=Master's degree | K=None | L=None | M=39.49 | N=82141
+r56: A=29-1123 | B=Physical Therapists | C=88 | D=106 | E=18 | F=20.45454545 | G=22 | H=15 | I=55 | J=Doctoral or professional degree | K=None | L=None | M=44.47 | N=92500
+r57: A=29-1126 | B=Respiratory Therapists | C=26 | D=31 | E=5 | F=19.23076923 | G=9 | H=5 | I=19 | J=Associate's degree | K=None | L=None | M=29.4 | N=61160
+r58: A=29-1127 | B=Speech-Language Pathologists | C=58 | D=71 | E=13 | F=22.4137931 | G=17 | H=17 | I=47 | J=Master's degree | K=None | L=Internship/residency | M=37.33 | N=77643
+r59: A=29-1131 | B=Veterinarians | C=31 | D=41 | E=10 | F=32.25806452 | G=8 | H=3 | I=21 | J=Doctoral or professional degree | K=None | L=None | M=40.73 | N=84711
+r60: A=29-1141 | B=Registered Nurses | C=699 | D=745 | E=46 | F=6.580829757 | G=240 | H=149 | I=435 | J=Bachelor's degree | K=None | L=None | M=36.08 | N=75037
+r61: A=29-1171 | B=Nurse Practitioners | C=54 | D=82 | E=28 | F=51.85185185 | G=15 | H=15 | I=58 | J=Master's degree | K=None | L=None | M=51.76 | N=107651
+r62: A=29-1181 | B=Audiologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=None | M=N/D | N=N/D
+r63: A=29-1215 | B=Family Medicine Physicians | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=Internship/residency | M=117.7 | N=244820
+r64: A=29-1292 | B=Dental Hygienists | C=65 | D=70 | E=5 | F=7.692307692 | G=29 | H=15 | I=49 | J=Associate's degree | K=None | L=None | M=38.53 | N=80136
+r65: A=29-2034 | B=Radiologic Technologists and Technicians | C=55 | D=57 | E=2 | F=3.636363636 | G=17 | H=12 | I=31 | J=Associate's degree | K=None | L=None | M=32.29 | N=67166
+r66: A=29-2042 | B=Emergency Medical Technicians | C=107 | D=117 | E=10 | F=9.345794393 | G=29 | H=49 | I=88 | J=Postsecondary non-degree award | K=None | L=None | M=22.34 | N=46467
+r67: A=29-2052 | B=Pharmacy Technicians | C=98 | D=103 | E=5 | F=5.102040816 | G=39 | H=51 | I=95 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=19.85 | N=41283
+r68: A=29-2061 | B=Licensed Practical and Licensed Vocational Nurses | C=107 | D=114 | E=7 | F=6.542056075 | G=45 | H=39 | I=91 | J=Postsecondary non-degree award | K=None | L=None | M=26.52 | N=55164
+r69: A=29-2091 | B=Orthotists and Prosthetists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r70: A=31-1131 | B=Nursing Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=16.79 | N=34925
+r71: A=31-2011 | B=Occupational Therapy Assistants | C=10 | D=13 | E=3 | F=30 | G=6 | H=10 | I=19 | J=Associate's degree | K=None | L=None | M=N/D | N=N/D
+r72: A=31-2021 | B=Physical Therapist Assistants | C=28 | D=37 | E=9 | F=32.14285714 | G=16 | H=28 | I=53 | J=Associate's degree | K=None | L=None | M=29.08 | N=60496
+r73: A=31-9092 | B=Medical Assistants | C=74 | D=85 | E=11 | F=14.86486486 | G=37 | H=64 | I=112 | J=Postsecondary non-degree award | K=None | L=None | M=18.58 | N=38636
+r74: A=37-3012 | B=Pesticide Handlers, Sprayers, and Applicators, Vegetation | C=36 | D=42 | E=6 | F=16.66666667 | G=13 | H=36 | I=55 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=16.12 | N=33533
+r75: A=39-4031 | B=Morticians, Undertakers, and Funeral Arrangers | C=12 | D=10 | E=-2 | F=-16.66666667 | G=5 | H=8 | I=11 | J=Associate's degree | K=None | L=Long-term on-the-job training | M=N/D | N=N/D
+r76: A=39-5012 | B=Hairdressers, Hairstylists, and Cosmetologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=13.54 | N=28160
+r77: A=39-5094 | B=Skincare Specialists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r78: A=39-7010 | B=Tour and Travel Guides | C=39 | D=53 | E=14 | F=35.8974359 | G=42 | H=54 | I=110 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=19.99 | N=41571
+r79: A=39-9011 | B=Childcare Workers | C=191 | D=197 | E=6 | F=3.141361257 | G=140 | H=181 | I=327 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=13.38 | N=27836
+r80: A=41-3021 | B=Insurance Sales Agents | C=65 | D=77 | E=12 | F=18.46153846 | G=27 | H=29 | I=68 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=37.53 | N=78067
+r81: A=41-3031 | B=Securities, Commodities, and Financial Services Sales Agents | C=40 | D=46 | E=6 | F=15 | G=12 | H=19 | I=37 | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=23.32 | N=48498
+r82: A=41-9021 | B=Real Estate Brokers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=Less than 5 years | L=None | M=N/D | N=N/D
+r83: A=41-9022 | B=Real Estate Sales Agents | C=114 | D=125 | E=11 | F=9.649122807 | G=56 | H=43 | I=110 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=31.9 | N=66352
+r84: A=43-5031 | B=Public Safety Telecommunicators | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=20.11 | N=41833
+r85: A=43-9199 | B=Office and Administrative Support Workers, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=N/D | N=N/D
+r86: A=47-2111 | B=Electricians | C=222 | D=260 | E=38 | F=17.11711712 | G=80 | H=130 | I=248 | J=High school diploma or equivalent | K=None | L=Apprenticeship | M=27.64 | N=57494
+r87: A=47-5023 | B=Earth Drillers, Except Oil and Gas | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=Less than 5 years | L=Long-term on-the-job training | M=N/D | N=N/D
+r88: A=49-3011 | B=Aircraft Mechanics and Service Technicians | C=21 | D=28 | E=7 | F=33.33333333 | G=7 | H=10 | I=24 | J=Postsecondary non-degree award | K=None | L=None | M=35.13 | N=73067
+r89: A=49-9099 | B=Installation, Maintenance, and Repair Workers, All Other | C=11 | D=11 | E=0 | F=0 | G=4 | H=6 | I=10 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=17.77 | N=36955
+r90: A=51-8031 | B=Water and Wastewater Treatment Plant and System Operators | C=17 | D=17 | E=0 | F=0 | G=7 | H=9 | I=16 | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=25.6 | N=53242
+r91: A=51-9061 | B=Inspectors, Testers, Sorters, Samplers, and Weighers | C=84 | D=78 | E=-6 | F=-7.142857143 | G=34 | H=58 | I=86 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=26.17 | N=54429
+r92: A=53-2011 | B=Airline Pilots, Copilots, and Flight Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=N/D | N=110862
+r93: A=53-2012 | B=Commercial Pilots | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=Moderate-term on-the-job training | M=N/D | N=224372
+r94: A=53-3032 | B=Heavy and Tractor-Trailer Truck Drivers | C=777 | D=889 | E=112 | F=14.41441441 | G=377 | H=488 | I=977 | J=Postsecondary non-degree award | K=None | L=Short-term on-the-job training | M=24.18 | N=50299
+r95: A=53-3051 | B=Bus Drivers, School | C=174 | D=187 | E=13 | F=7.471264368 | G=191 | H=83 | I=287 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=18.63 | N=38745
+
+### Sheet "Southwest": 97 rows x 14 columns (Excel rows 1..97, columns A..N)
+merged cells: G10:I10, C10:D10, J10:L10, E10:F10, M10:N10, E9:I9
+(whole sheet shown; Excel row numbers)
+r1: A=Long-Term Employment Projections for Occupations Requiring Licensure in Wyoming's Southwes...
+r2: A=Published December 2025.
+r3: A=aStandard Occupational Classification.
+r4: A=Total openings = change + exits + transfers.
+r5: A=Source: Wyoming Long-Term Industry and Occupational Projections, 2022-2032.
+r6: A=Wage Source: Occupational Employment and Wage Statistics, March 2025.
+r7: A=Prepared by M. Moore, Research & Planning, WY DWS, 11/21/25.
+r8: (blank)
+r9: E=Type of Opening
+r10: C=Employment | E=Change (Growth) | G=Types of Openings | J=Typical Requirements | M=Median Wages
+r11: A=SOC Code | B=Occupation | C=2022 (Base) | D=2032 (Proj.) | E=N (Total) | F=% (Total) | G=Exits | H=Transfers | I=Total | J=Education | K=Experience | L=Training | M=Hourly | N=Annual
+r12: A=11-9032 | B=Education Administrators, Kindergarten through Secondary | C=93 | D=105 | E=13 | F=13.97849462 | G=27 | H=38 | I=78 | J=Master's degree | K=5 years or more | L=None | M=N/D | N=107707
+r13: A=11-9111 | B=Medical and Health Services Managers | C=131 | D=180 | E=49 | F=37.40458015 | G=43 | H=64 | I=156 | J=Bachelor's degree | K=Less than 5 years | L=None | M=51.41 | N=106937
+r14: A=13-1031 | B=Claims Adjusters, Examiners, and Investigators | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=33.18 | N=69010
+r15: A=13-1041 | B=Compliance Officers | C=60 | D=73 | E=13 | F=21.66666667 | G=23 | H=27 | I=63 | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=33.52 | N=69713
+r16: A=13-2020 | B=Property Appraisers and Assessors | C=21 | D=23 | E=2 | F=9.523809524 | G=11 | H=7 | I=20 | J=Bachelor's degree | K=None | L=Long-term on-the-job training | M=44.68 | N=92942
+r17: A=13-2072 | B=Loan Officers | C=156 | D=180 | E=24 | F=15.38461538 | G=45 | H=68 | I=137 | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=35.47 | N=73782
+r18: A=17-1011 | B=Architects, Except Landscape and Naval | C=55 | D=58 | E=3 | F=5.454545455 | G=17 | H=17 | I=37 | J=Bachelor's degree | K=None | L=Internship/residency | M=42.04 | N=87438
+r19: A=17-1012 | B=Landscape Architects | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Internship/residency | M=N/D | N=N/D
+r20: A=17-1022 | B=Surveyors | C=65 | D=66 | E=1 | F=1.538461538 | G=20 | H=21 | I=42 | J=Bachelor's degree | K=None | L=Internship/residency | M=31.72 | N=65977
+r21: A=17-2041 | B=Chemical Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=68.07 | N=141589
+r22: A=17-2051 | B=Civil Engineers | C=93 | D=101 | E=8 | F=8.602150538 | G=21 | H=36 | I=65 | J=Bachelor's degree | K=None | L=None | M=39.72 | N=82623
+r23: A=17-2061 | B=Computer Hardware Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=45.8 | N=95273
+r24: A=17-2071 | B=Electrical Engineers | C=107 | D=109 | E=2 | F=1.869158879 | G=25 | H=33 | I=60 | J=Bachelor's degree | K=None | L=None | M=46.32 | N=96343
+r25: A=17-2081 | B=Environmental Engineers | C=22 | D=24 | E=2 | F=9.090909091 | G=7 | H=7 | I=17 | J=Bachelor's degree | K=None | L=None | M=53.28 | N=110814
+r26: A=17-2112 | B=Industrial Engineers | C=91 | D=102 | E=11 | F=12.08791209 | G=23 | H=29 | I=63 | J=Bachelor's degree | K=None | L=None | M=56.56 | N=117655
+r27: A=17-2131 | B=Materials Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=None | M=N/D | N=N/D
+r28: A=17-2141 | B=Mechanical Engineers | C=43 | D=46 | E=3 | F=6.976744186 | G=9 | H=15 | I=27 | J=Bachelor's degree | K=None | L=None | M=52.02 | N=108193
+r29: A=17-2151 | B=Mining and Geological Engineers, Including Mining Safety Engineers | C=52 | D=44 | E=-7 | F=-13.46153846 | G=9 | H=18 | I=20 | J=Bachelor's degree | K=None | L=None | M=55.88 | N=116230
+r30: A=17-2171 | B=Petroleum Engineers | C=101 | D=96 | E=-5 | F=-4.95049505 | G=19 | H=36 | I=49 | J=Bachelor's degree | K=None | L=None | M=67.66 | N=140736
+r31: A=19-2042 | B=Geoscientists, Except Hydrologists and Geographers | C=26 | D=25 | E=-1 | F=-3.846153846 | G=3 | H=16 | I=18 | J=Bachelor's degree | K=None | L=None | M=36.23 | N=75356
+r32: A=19-3033 | B=Clinical and Counseling Psychologists | C=10 | D=10 | E=0 | F=0 | G=2 | H=3 | I=5 | J=Doctoral or professional degree | K=None | L=Internship/residency | M=37.96 | N=78957
+r33: A=19-4099 | B=Life, Physical, and Social Science Technicians, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=N/D | N=N/D
+r34: A=21-1013 | B=Marriage and Family Therapists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Master's degree | K=None | L=Internship/residency | M=32.85 | N=68328
+r35: A=21-1023 | B=Mental Health and Substance Abuse Social Workers | C=39 | D=48 | E=9 | F=23.07692308 | G=16 | H=14 | I=39 | J=Master's degree | K=None | L=Internship/residency | M=30.02 | N=62434
+r36: A=21-1093 | B=Social and Human Service Assistants | C=72 | D=88 | E=16 | F=22.22222222 | G=35 | H=46 | I=97 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=18.03 | N=37509
+r37: A=23-1011 | B=Lawyers | C=119 | D=130 | E=12 | F=10.08403361 | G=29 | H=19 | I=60 | J=Doctoral or professional degree | K=None | L=None | M=41.29 | N=85892
+r38: A=25-1194 | B=Career/Technical Education Teachers, Postsecondary | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=N/D
+r39: A=25-2012 | B=Kindergarten Teachers, Except Special Education | C=90 | D=101 | E=11 | F=12.22222222 | G=44 | H=57 | I=111 | J=Bachelor's degree | K=None | L=None | M=N/D | N=61972
+r40: A=25-2021 | B=Elementary School Teachers, Except Special Education | C=559 | D=634 | E=75 | F=13.41681574 | G=201 | H=197 | I=472 | J=Bachelor's degree | K=None | L=None | M=N/D | N=62770
+r41: A=25-2022 | B=Middle School Teachers, Except Special and Career/Technical Education | C=229 | D=260 | E=30 | F=13.10043668 | G=82 | H=80 | I=192 | J=Bachelor's degree | K=None | L=None | M=N/D | N=64763
+r42: A=25-2023 | B=Career/Technical Education Teachers, Middle School | C=16 | D=17 | E=1 | F=6.25 | G=5 | H=5 | I=12 | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=N/D
+r43: A=25-2031 | B=Secondary School Teachers, Except Special and Career/Technical Education | C=384 | D=435 | E=52 | F=13.54166667 | G=119 | H=132 | I=303 | J=Bachelor's degree | K=None | L=None | M=N/D | N=65205
+r44: A=25-2032 | B=Career/Technical Education Teachers, Secondary School | C=59 | D=65 | E=6 | F=10.16949153 | G=18 | H=20 | I=44 | J=Bachelor's degree | K=Less than 5 years | L=None | M=N/D | N=64193
+r45: A=25-2052 | B=Special Education Teachers, Kindergarten and Elementary School | C=121 | D=136 | E=15 | F=12.39669421 | G=43 | H=42 | I=100 | J=Bachelor's degree | K=None | L=None | M=N/D | N=65214
+r46: A=25-2057 | B=Special Education Teachers, Middle School | C=43 | D=48 | E=5 | F=11.62790698 | G=16 | H=15 | I=36 | J=Bachelor's degree | K=None | L=None | M=N/D | N=66181
+r47: A=25-2058 | B=Special Education Teachers, Secondary School | C=88 | D=99 | E=11 | F=12.5 | G=32 | H=30 | I=73 | J=Bachelor's degree | K=None | L=None | M=N/D | N=66086
+r48: A=25-3031 | B=Substitute Teachers, Short-Term | C=439 | D=516 | E=77 | F=17.53986333 | G=298 | H=271 | I=646 | J=Bachelor's degree | K=None | L=None | M=18.12 | N=37683
+r49: A=25-4022 | B=Librarians and Media Collections Specialists | C=26 | D=30 | E=4 | F=15.38461538 | G=15 | H=11 | I=30 | J=Master's degree | K=None | L=None | M=27.27 | N=56720
+r50: A=29-1011 | B=Chiropractors | C=68 | D=83 | E=15 | F=22.05882353 | G=22 | H=5 | I=42 | J=Doctoral or professional degree | K=None | L=None | M=18.92 | N=39348
+r51: A=29-1021 | B=Dentists, General | C=54 | D=64 | E=10 | F=18.51851852 | G=13 | H=3 | I=26 | J=Doctoral or professional degree | K=None | L=None | M=67.94 | N=141315
+r52: A=29-1031 | B=Dietitians and Nutritionists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Internship/residency | M=35.42 | N=73682
+r53: A=29-1041 | B=Optometrists | C=13 | D=16 | E=3 | F=23.07692308 | G=3 | H=1 | I=7 | J=Doctoral or professional degree | K=None | L=None | M=N/D | N=N/D
+r54: A=29-1051 | B=Pharmacists | C=75 | D=76 | E=1 | F=1.333333333 | G=17 | H=11 | I=28 | J=Doctoral or professional degree | K=None | L=None | M=59.05 | N=122833
+r55: A=29-1071 | B=Physician Assistants | C=53 | D=73 | E=20 | F=37.73584906 | G=14 | H=17 | I=50 | J=Master's degree | K=None | L=None | M=65.29 | N=135813
+r56: A=29-1122 | B=Occupational Therapists | C=62 | D=81 | E=19 | F=30.64516129 | G=21 | H=18 | I=58 | J=Master's degree | K=None | L=None | M=42.86 | N=89159
+r57: A=29-1123 | B=Physical Therapists | C=81 | D=107 | E=26 | F=32.09876543 | G=22 | H=15 | I=63 | J=Doctoral or professional degree | K=None | L=None | M=42.66 | N=88742
+r58: A=29-1126 | B=Respiratory Therapists | C=40 | D=49 | E=9 | F=22.5 | G=14 | H=8 | I=31 | J=Associate's degree | K=None | L=None | M=35.19 | N=73192
+r59: A=29-1127 | B=Speech-Language Pathologists | C=49 | D=66 | E=17 | F=34.69387755 | G=16 | H=15 | I=48 | J=Master's degree | K=None | L=Internship/residency | M=36.52 | N=75970
+r60: A=29-1131 | B=Veterinarians | C=30 | D=35 | E=5 | F=16.66666667 | G=7 | H=3 | I=15 | J=Doctoral or professional degree | K=None | L=None | M=42.24 | N=87866
+r61: A=29-1141 | B=Registered Nurses | C=786 | D=885 | E=99 | F=12.59541985 | G=277 | H=172 | I=548 | J=Bachelor's degree | K=None | L=None | M=37.76 | N=78539
+r62: A=29-1171 | B=Nurse Practitioners | C=65 | D=103 | E=38 | F=58.46153846 | G=19 | H=19 | I=76 | J=Master's degree | K=None | L=None | M=52.96 | N=110164
+r63: A=29-1181 | B=Audiologists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Doctoral or professional degree | K=None | L=None | M=N/D | N=N/D
+r64: A=29-1215 | B=Family Medicine Physicians | C=34 | D=36 | E=2 | F=5.882352941 | G=7 | H=2 | I=11 | J=Doctoral or professional degree | K=None | L=Internship/residency | M=129.49 | N=269334
+r65: A=29-1292 | B=Dental Hygienists | C=77 | D=93 | E=16 | F=20.77922078 | G=36 | H=19 | I=71 | J=Associate's degree | K=None | L=None | M=39.33 | N=81805
+r66: A=29-2034 | B=Radiologic Technologists and Technicians | C=79 | D=88 | E=9 | F=11.39240506 | G=25 | H=18 | I=52 | J=Associate's degree | K=None | L=None | M=31.91 | N=66368
+r67: A=29-2042 | B=Emergency Medical Technicians | C=34 | D=38 | E=4 | F=11.76470588 | G=9 | H=16 | I=29 | J=Postsecondary non-degree award | K=None | L=None | M=31.63 | N=65782
+r68: A=29-2052 | B=Pharmacy Technicians | C=97 | D=106 | E=9 | F=9.278350515 | G=40 | H=51 | I=100 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=19.11 | N=39739
+r69: A=29-2061 | B=Licensed Practical and Licensed Vocational Nurses | C=61 | D=70 | E=9 | F=14.75409836 | G=27 | H=23 | I=59 | J=Postsecondary non-degree award | K=None | L=None | M=25.7 | N=53446
+r70: A=31-1131 | B=Nursing Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=16.83 | N=35016
+r71: A=31-2011 | B=Occupational Therapy Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=N/D | N=N/D
+r72: A=31-2021 | B=Physical Therapist Assistants | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=None | M=26.7 | N=55530
+r73: A=31-9092 | B=Medical Assistants | C=160 | D=197 | E=37 | F=23.125 | G=84 | H=143 | I=264 | J=Postsecondary non-degree award | K=None | L=None | M=18.43 | N=38344
+r74: A=37-3012 | B=Pesticide Handlers, Sprayers, and Applicators, Vegetation | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r75: A=39-4031 | B=Morticians, Undertakers, and Funeral Arrangers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Associate's degree | K=None | L=Long-term on-the-job training | M=N/D | N=N/D
+r76: A=39-5012 | B=Hairdressers, Hairstylists, and Cosmetologists | C=170 | D=181 | E=11 | F=6.470588235 | G=105 | H=132 | I=248 | J=Postsecondary non-degree award | K=None | L=None | M=12.71 | N=26440
+r77: A=39-5092 | B=Manicurists and Pedicurists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r78: A=39-5094 | B=Skincare Specialists | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=20.29 | N=42210
+r79: A=39-7010 | B=Tour and Travel Guides | C=115 | D=164 | E=49 | F=42.60869565 | G=128 | H=165 | I=343 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=21.56 | N=44854
+r80: A=39-9011 | B=Childcare Workers | C=224 | D=270 | E=46 | F=20.53571429 | G=179 | H=230 | I=455 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=15.7 | N=32656
+r81: A=39-9099 | B=Personal Care and Service Workers, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=N/D | N=N/D
+r82: A=41-3021 | B=Insurance Sales Agents | C=76 | D=93 | E=17 | F=22.36842105 | G=32 | H=35 | I=84 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=36.31 | N=75517
+r83: A=41-3031 | B=Securities, Commodities, and Financial Services Sales Agents | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=None | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r84: A=41-9021 | B=Real Estate Brokers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=Less than 5 years | L=None | M=N/D | N=N/D
+r85: A=41-9022 | B=Real Estate Sales Agents | C=224 | D=251 | E=27 | F=12.05357143 | G=111 | H=86 | I=224 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=32.68 | N=67970
+r86: A=43-5031 | B=Public Safety Telecommunicators | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=22.08 | N=45921
+r87: A=43-9199 | B=Office and Administrative Support Workers, All Other | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=N/D | N=N/D
+r88: A=47-2111 | B=Electricians | C=630 | D=733 | E=103 | F=16.34920635 | G=226 | H=367 | I=696 | J=High school diploma or equivalent | K=None | L=Apprenticeship | M=31.93 | N=66419
+r89: A=47-5023 | B=Earth Drillers, Except Oil and Gas | C=20 | D=18 | E=-2 | F=-10 | G=9 | H=10 | I=17 | J=High school diploma or equivalent | K=Less than 5 years | L=Long-term on-the-job training | M=36.59 | N=76097
+r90: A=49-3011 | B=Aircraft Mechanics and Service Technicians | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=None | M=N/D | N=N/D
+r91: A=49-9099 | B=Installation, Maintenance, and Repair Workers, All Other | C=16 | D=20 | E=4 | F=25 | G=7 | H=9 | I=21 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=18.68 | N=38863
+r92: A=51-8031 | B=Water and Wastewater Treatment Plant and System Operators | C=32 | D=37 | E=5 | F=15.625 | G=14 | H=18 | I=37 | J=High school diploma or equivalent | K=None | L=Long-term on-the-job training | M=28.29 | N=58844
+r93: A=51-9061 | B=Inspectors, Testers, Sorters, Samplers, and Weighers | C=135 | D=114 | E=-21 | F=-15.55555556 | G=52 | H=90 | I=121 | J=High school diploma or equivalent | K=None | L=Moderate-term on-the-job training | M=30.87 | N=64218
+r94: A=53-2011 | B=Airline Pilots, Copilots, and Flight Engineers | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Bachelor's degree | K=Less than 5 years | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r95: A=53-2012 | B=Commercial Pilots | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D | I=N/D | J=Postsecondary non-degree award | K=None | L=Moderate-term on-the-job training | M=N/D | N=N/D
+r96: A=53-3032 | B=Heavy and Tractor-Trailer Truck Drivers | C=1424 | D=1579 | E=155 | F=10.88483146 | G=680 | H=880 | I=1715 | J=Postsecondary non-degree award | K=None | L=Short-term on-the-job training | M=25.64 | N=53341
+r97: A=53-3051 | B=Bus Drivers, School | C=220 | D=251 | E=32 | F=14.54545455 | G=249 | H=108 | I=389 | J=High school diploma or equivalent | K=None | L=Short-term on-the-job training | M=19.52 | N=40602

@@ -1,0 +1,93 @@
+{
+ "id": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su",
+ "file": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx",
+ "questions": [
+  {
+   "question": "Across all evaluated water systems in the assessment reporting at least one connection, what is the total number of service connections?",
+   "sheet": "SWSrisk_DWR2020",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "656710",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='SWSrisk_DWR2020')\nresult = int(df.loc[df['SVCConnectTotal'] >= 1, 'SVCConnectTotal'].sum())",
+   "qid": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#1",
+   "pass1": true,
+   "result": 656710,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average service connections per system for systems with at least 1 connection, rounded to 2 decimals",
+   "sheet": "SWSrisk_DWR2020",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "271.48",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='SWSrisk_DWR2020')\nresult = round(float(df.loc[df['SVCConnectTotal'] >= 1, 'SVCConnectTotal'].mean()), 2)",
+   "qid": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#2",
+   "pass1": true,
+   "result": 271.48,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many water systems are privately owned",
+   "sheet": "SWSrisk_DWR2020",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1621",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='SWSrisk_DWR2020')\nresult = int((df['OwnerType'] == 'P').sum())",
+   "qid": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#3",
+   "pass1": true,
+   "result": 1621,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Across all evaluated water systems with a reported population greater than zero, what is the total population served?",
+   "sheet": "SWSrisk_DWR2020",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2470862",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='SWSrisk_DWR2020')\nresult = int(df.loc[df['TOTAL_POP'] > 0, 'TOTAL_POP'].sum())",
+   "qid": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#4",
+   "pass1": true,
+   "result": 2470862,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which two measurement levels are most frequently assigned to variables in the data dictionary?",
+   "sheet": "Data Dictionary",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Scale\", \"Ordinal\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='Data Dictionary', skiprows=2)\nresult = df['Measure'].value_counts().nlargest(2).index.tolist()",
+   "qid": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#5",
+   "pass1": true,
+   "result": [
+    "Scale",
+    "Ordinal"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "did any water systems receive curtailment orders in 2014",
+   "sheet": "SWSrisk_DWR2020",
+   "kind": "yes_no",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su.xlsx', sheet_name='SWSrisk_DWR2020')\nresult = 'yes' if (pd.to_numeric(df['rSC5b_curtailorder2014'], errors='coerce') == 1).any() else 'no'",
+   "qid": "nr_data_cnra_ca_gov_drought_and_water_shortage_risk_small_su#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

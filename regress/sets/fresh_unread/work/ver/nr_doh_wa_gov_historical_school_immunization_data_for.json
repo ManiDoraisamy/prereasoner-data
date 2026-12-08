@@ -1,0 +1,30 @@
+{
+ "id": "nr_doh_wa_gov_historical_school_immunization_data_for",
+ "answers": [
+  {
+   "id": "nr_doh_wa_gov_historical_school_immunization_data_for#1",
+   "answer": "338830",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='1. State_kindergarten')\nyears = ['2014-15', '2015-16', '2016-17', '2017-18']\nfiltered = df[df['School_Year'].astype(str).str.strip().isin(years)]\nresult = int(filtered['Reported_enrollment'].sum())"
+  },
+  {
+   "id": "nr_doh_wa_gov_historical_school_immunization_data_for#2",
+   "answer": "79917.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='1. State_kindergarten')\nyears = ['1998-99', '1999-00', '2000-01', '2001-02', '2002-03']\nfiltered = df[df['School_Year'].astype(str).str.strip().isin(years)]\nresult = float(filtered['Reported_enrollment'].mean())"
+  },
+  {
+   "id": "nr_doh_wa_gov_historical_school_immunization_data_for#4",
+   "answer": "1104939.3333333333",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='3. State_K_12')\nclean_years = df['School_Year'].astype(str).str.replace('*', '', regex=False).str.strip()\ntarget_years = ['2012-13', '2013-14', '2014-15', '2015-16', '2016-17', '2017-18']\nfiltered = df[clean_years.isin(target_years)]\nresult = float(filtered['Reported_enrollment'].mean())"
+  },
+  {
+   "id": "nr_doh_wa_gov_historical_school_immunization_data_for#5",
+   "answer": "kindergarten",
+   "program": "import pandas as pd\n\nk_df = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='1. State_kindergarten')\ng6_df = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='2. State_6thGrade')\n\nk_val = k_df[k_df['School_Year'].astype(str).str.contains('2017-18')]['Percent_complete_for_all_immunizations'].values[0]\ng6_val = g6_df[g6_df['School_Year'].astype(str).str.contains('2017-18')]['Percent_complete_for_all_immunizations'].values[0]\n\nresult = 'kindergarten' if k_val > g6_val else '6th grade'"
+  },
+  {
+   "id": "nr_doh_wa_gov_historical_school_immunization_data_for#6",
+   "answer": "2008-09",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doh_wa_gov_historical_school_immunization_data_for.xlsx', sheet_name='1. State_kindergarten')\ndf = df.dropna(subset=['School_Year'])\ndf = df[df['Percent_complete_for_all_immunizations'] != '*']\ndf['Percent_complete_for_all_immunizations'] = pd.to_numeric(df['Percent_complete_for_all_immunizations'])\nmin_row = df.loc[df['Percent_complete_for_all_immunizations'].idxmin()]\nresult = str(min_row['School_Year']).strip()"
+  }
+ ]
+}

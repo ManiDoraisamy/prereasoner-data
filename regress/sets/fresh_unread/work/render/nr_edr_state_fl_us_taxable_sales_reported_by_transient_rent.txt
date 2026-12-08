@@ -1,0 +1,76 @@
+FILE nr_edr_state_fl_us_taxable_sales_reported_by_transient_rent.xlsx (Excel workbook) with 1 sheet(s): ["Transient Rentals-Taxable Sales"]
+
+### Sheet "Transient Rentals-Taxable Sales": 71 rows x 2 columns (Excel rows 1..71, columns A..B)
+merged cells: A1:B1
+(whole sheet shown; Excel row numbers)
+r1: A=Estimates of Taxable Sales Reported by Transient Rental Facilities
+r2: A=State Fiscal Year Ending June 30, 2027
+r3: A=County | B=Estimate
+r4: A=Alachua | B=194203956.4
+r5: A=Baker | B=8764476
+r6: A=Bay | B=811253580
+r7: A=Bradford | B=5202806.203
+r8: A=Brevard | B=523176263.6
+r9: A=Broward | B=2508057374
+r10: A=Calhoun | B=311222.74
+r11: A=Charlotte | B=174386948.8
+r12: A=Citrus | B=59057913.78
+r13: A=Clay | B=36724154.23
+r14: A=Collier | B=1159061960
+r15: A=Columbia | B=39194269.99
+r16: A=DeSoto | B=3854788.192
+r17: A=Dixie | B=3900784.725
+r18: A=Duval | B=563347471.9
+r19: A=Escambia | B=418166139.6
+r20: A=Flagler | B=90054236.31
+r21: A=Franklin | B=94754513.21
+r22: A=Gadsden | B=7251374.409
+r23: A=Gilchrist | B=5083361.293
+r24: A=Glades | B=1687501.802
+r25: A=Gulf | B=96309700
+r26: A=Hamilton | B=2354293.849
+r27: A=Hardee | B=4722918.634
+r28: A=Hendry | B=11976072.87
+r29: A=Hernando | B=56459627
+r30: A=Highlands | B=40095294.48
+r31: A=Hillsborough | B=1190658164
+r32: A=Holmes | B=3912182.142
+r33: A=Indian River | B=116048375.5
+r34: A=Jackson | B=15074111.92
+r35: A=Jefferson | B=2095277.902
+r36: A=Lafayette | B=3399113.3
+r37: A=Lake | B=151665472.8
+r38: A=Lee | B=1219614926
+r39: A=Leon | B=187525545.1
+r40: A=Levy | B=13510653.99
+r41: A=Liberty | B=326542.96
+r42: A=Madison | B=3324271.155
+r43: A=Manatee | B=638507119.2
+r44: A=Marion | B=169107398.7
+r45: A=Martin | B=95780976.55
+r46: A=Miami-Dade | B=907741977.7
+r47: A=Monroe | B=1436677272
+r48: A=Nassau | B=251179390.4
+r49: A=Okaloosa | B=722757600
+r50: A=Okeechobee | B=15003092.72
+r51: A=Orange | B=6964673660
+r52: A=Osceola | B=1449710586
+r53: A=Palm Beach | B=1738902652
+r54: A=Pasco | B=142004800.9
+r55: A=Pinellas | B=1557318266
+r56: A=Polk | B=503041326.6
+r57: A=Putnam | B=20625433.08
+r58: A=St. Johns | B=477410477.1
+r59: A=St. Lucie | B=136143187.7
+r60: A=Santa Rosa | B=125739780
+r61: A=Sarasota | B=776594367.7
+r62: A=Seminole | B=122444041.4
+r63: A=Sumter | B=91756159.5
+r64: A=Suwannee | B=13288533.33
+r65: A=Taylor | B=14307953.79
+r66: A=Union | B=281266.22
+r67: A=Volusia | B=565070666.7
+r68: A=Wakulla | B=7822346.295
+r69: A=Walton | B=1206571420
+r70: A=Washington | B=3567475.478
+r71: A=Statewide Total | B=2.998059687e+10

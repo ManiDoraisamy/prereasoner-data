@@ -1,0 +1,60 @@
+{
+ "file": "nr_doe_state_wy_us_long_term_employment_projections_for_occ.xlsx",
+ "sheets": [
+  {
+   "name": "Title",
+   "rows": 5,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Statewide",
+   "rows": 110,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet8",
+   "rows": 4262,
+   "cols": 15,
+   "shown_whole": false
+  },
+  {
+   "name": "Casper MSA",
+   "rows": 95,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Cheyenne MSA",
+   "rows": 98,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Central-Southeast",
+   "rows": 98,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Northeast",
+   "rows": 93,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Northwest",
+   "rows": 95,
+   "cols": 14,
+   "shown_whole": true
+  },
+  {
+   "name": "Southwest",
+   "rows": 97,
+   "cols": 14,
+   "shown_whole": true
+  }
+ ],
+ "chars": 136145
+}

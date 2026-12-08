@@ -1,0 +1,94 @@
+{
+ "id": "nr_edr_state_fl_us_communications_services_tax_distribution",
+ "file": "nr_edr_state_fl_us_communications_services_tax_distribution.xlsx",
+ "questions": [
+  {
+   "question": "how many jurisdictions have an estimated 2026-27 cst base of 0",
+   "sheet": "CST-LFY 2026-27",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_edr_state_fl_us_communications_services_tax_distribution.xlsx',\n    sheet_name='CST-LFY 2026-27',\n    header=None\n)\ndata = df.iloc[7:488].copy()\nbase = pd.to_numeric(data[1], errors='coerce')\nresult = int((base == 0).sum())",
+   "qid": "nr_edr_state_fl_us_communications_services_tax_distribution#1",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total 2025 population across jurisdictions with a tax rate of at least 7%",
+   "sheet": "CST-LFY 2026-27",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "325366",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_edr_state_fl_us_communications_services_tax_distribution.xlsx',\n    sheet_name='CST-LFY 2026-27',\n    header=None\n)\ndata = df.iloc[7:488].copy()\nrate = pd.to_numeric(data[2], errors='coerce')\npop = pd.to_numeric(data[4], errors='coerce')\nresult = int(pop[rate >= 0.07].sum())",
+   "qid": "nr_edr_state_fl_us_communications_services_tax_distribution#2",
+   "pass1": true,
+   "result": 325366,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 local governments by current tax rate",
+   "sheet": "CST-LFY 2026-27",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"ALACHUA BOCC\", \"Sanford\", \"Safety Harbor\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_edr_state_fl_us_communications_services_tax_distribution.xlsx',\n    sheet_name='CST-LFY 2026-27',\n    header=None\n)\ndata = df.iloc[7:488].copy()\ndata[2] = pd.to_numeric(data[2], errors='coerce')\ntop3 = data.sort_values(by=2, ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "nr_edr_state_fl_us_communications_services_tax_distribution#3",
+   "pass1": true,
+   "result": [
+    "ALACHUA BOCC",
+    "Sanford",
+    "Safety Harbor"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Among local governments with an estimated communications services tax base of zero for local fiscal year 2026-27, what is their average 2025 revenue sharing population?",
+   "sheet": "CST-LFY 2026-27",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "122.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_edr_state_fl_us_communications_services_tax_distribution.xlsx',\n    sheet_name='CST-LFY 2026-27',\n    header=None\n)\ndata = df.iloc[7:488].copy()\nbase = pd.to_numeric(data[1], errors='coerce')\npop = pd.to_numeric(data[4], errors='coerce')\nresult = float(pop[base == 0].mean())",
+   "qid": "nr_edr_state_fl_us_communications_services_tax_distribution#4",
+   "pass1": true,
+   "result": 122.5,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total 2025 revenue sharing population of all local governments that have a population greater than 500,000?",
+   "sheet": "CST-LFY 2026-27",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5555586",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_edr_state_fl_us_communications_services_tax_distribution.xlsx',\n    sheet_name='CST-LFY 2026-27',\n    header=None\n)\ndata = df.iloc[7:488].copy()\npop = pd.to_numeric(data[4], errors='coerce')\nresult = int(pop[pop > 500000].sum())",
+   "qid": "nr_edr_state_fl_us_communications_services_tax_distribution#5",
+   "pass1": true,
+   "result": 5555586,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Tampa and Orlando, which city has the higher estimated communications services tax base for local fiscal year 2026-27?",
+   "sheet": "CST-LFY 2026-27",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Tampa",
+   "program": "import pandas as pd\n\ndf = pd.read_excel(\n    'nr_edr_state_fl_us_communications_services_tax_distribution.xlsx',\n    sheet_name='CST-LFY 2026-27',\n    header=None\n)\ndata = df.iloc[7:488].copy()\ntampa_val = pd.to_numeric(data.loc[data[0] == 'Tampa', 1].values[0])\norlando_val = pd.to_numeric(data.loc[data[0] == 'Orlando', 1].values[0])\nresult = 'Tampa' if tampa_val > orlando_val else 'Orlando'",
+   "qid": "nr_edr_state_fl_us_communications_services_tax_distribution#6",
+   "pass1": true,
+   "result": "Tampa",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

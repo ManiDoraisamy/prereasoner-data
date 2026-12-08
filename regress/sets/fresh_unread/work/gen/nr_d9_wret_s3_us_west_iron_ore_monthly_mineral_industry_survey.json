@@ -1,0 +1,66 @@
+{
+ "id": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey",
+ "file": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx",
+ "questions": [
+  {
+   "question": "total u.s. iron ore shipments from july through december 2025 in thousand metric tons",
+   "sheet": "T1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "23030",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx', sheet_name='T1', header=None)\nyear_2025_idx = df[df[0].astype(str).str.contains('2025')].index[0]\nyear_2026_idx = df[df[0].astype(str).str.contains('2026')].index[0]\ndf_2025 = df.iloc[year_2025_idx + 1:year_2026_idx]\ntarget_months = ['July', 'August', 'September', 'October', 'November', 'December']\nmask = df_2025[0].astype(str).str.strip().isin(target_months)\nresult = int(pd.to_numeric(df_2025.loc[mask, 3]).sum())",
+   "qid": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey#1"
+  },
+  {
+   "question": "What was the average monthly quantity of U.S. iron ore exports during the first three months of 2026, in thousand metric tons?",
+   "sheet": "T5",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "154",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx', sheet_name='T5', header=None)\nyear_2026_idx = df[df[0].astype(str).str.contains('2026')].index[0]\ndf_2026 = df.iloc[year_2026_idx + 1:]\nmonths = ['January', 'February', 'March']\nmask = df_2026[0].astype(str).str.strip().isin(months)\nresult = int(pd.to_numeric(df_2026.loc[mask, 1]).mean())",
+   "qid": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey#2"
+  },
+  {
+   "question": "in 2025, how many months had an iron ore spot price over $100 per metric ton",
+   "sheet": "T6",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx', sheet_name='T6', header=None)\nyear_2025_idx = df[df[0].astype(str).str.contains('2025')].index[0]\navg_idx = df[df[0].astype(str).str.contains('Average')].index[0]\ndf_2025 = df.iloc[year_2025_idx + 1:avg_idx]\nspot_prices = pd.to_numeric(df_2025[1])\nresult = int((spot_prices > 100).sum())",
+   "qid": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey#3"
+  },
+  {
+   "question": "What was the total volume of U.S. iron ore imports across the second quarter of 2025 (April through June), in thousand metric tons?",
+   "sheet": "T5",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1239",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx', sheet_name='T5', header=None)\nyear_2025_idx = df[df[0].astype(str).str.contains('2025')].index[0]\nyear_2026_idx = df[df[0].astype(str).str.contains('2026')].index[0]\ndf_2025 = df.iloc[year_2025_idx + 1:year_2026_idx]\nq2_months = ['April', 'May', 'June']\nmask = df_2025[0].astype(str).str.strip().isin(q2_months)\nresult = int(pd.to_numeric(df_2025.loc[mask, 3]).sum())",
+   "qid": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey#4"
+  },
+  {
+   "question": "which month in 2025 had the lowest composite spot market price for iron ore",
+   "sheet": "T6",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2025-06",
+   "program": "import pandas as pd\nfrom datetime import datetime\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx', sheet_name='T6', header=None)\nyear_2025_idx = df[df[0].astype(str).str.contains('2025')].index[0]\navg_idx = df[df[0].astype(str).str.contains('Average')].index[0]\ndf_2025 = df.iloc[year_2025_idx + 1:avg_idx].copy()\ndf_2025[1] = pd.to_numeric(df_2025[1])\nmin_row = df_2025.loc[df_2025[1].idxmin()]\nmonth_name = str(min_row[0]).strip()\ndt = datetime.strptime(f'{month_name} 2025', '%B %Y')\nresult = dt.strftime('%Y-%m')",
+   "qid": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey#5"
+  },
+  {
+   "question": "Between Brazil and Canada, which country was the leading source of U.S. iron ore imports by value through the first three months of 2026?",
+   "sheet": "T3",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Brazil",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey.xlsx', sheet_name='T3', header=None)\ndf_data = df.iloc[4:7].copy()\ncountries = ['Brazil', 'Canada']\ndf_filtered = df_data[df_data[0].astype(str).str.strip().isin(countries)].copy()\ndf_filtered[4] = pd.to_numeric(df_filtered[4])\nbest_row = df_filtered.loc[df_filtered[4].idxmax()]\nresult = str(best_row[0]).strip()",
+   "qid": "nr_d9_wret_s3_us_west_iron_ore_monthly_mineral_industry_survey#6"
+  }
+ ]
+}

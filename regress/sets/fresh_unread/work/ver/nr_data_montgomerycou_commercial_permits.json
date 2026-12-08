@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_montgomerycou_commercial_permits",
+ "answers": [
+  {
+   "id": "nr_data_montgomerycou_commercial_permits#1",
+   "answer": "444",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = int((df['Status'] == 'Stop Work').sum())"
+  },
+  {
+   "id": "nr_data_montgomerycou_commercial_permits#2",
+   "answer": "119051749.4",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = float(df.loc[df['Building Area'] > 0, 'Building Area'].sum())"
+  },
+  {
+   "id": "nr_data_montgomerycou_commercial_permits#3",
+   "answer": "7550",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = int(round(df['Building Area'].mean()))"
+  },
+  {
+   "id": "nr_data_montgomerycou_commercial_permits#4",
+   "answer": "8530",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = int(round(df.loc[df['Building Area'] > 0, 'Building Area'].mean()))"
+  },
+  {
+   "id": "nr_data_montgomerycou_commercial_permits#5",
+   "answer": "[\"RD\", \"AVE\", \"DR\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = df['Street Suffix'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_montgomerycou_commercial_permits#6",
+   "answer": "Finaled",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_commercial_permits.csv')\nresult = str(df.loc[df['Permit Number'] == 1013426, 'Status'].iloc[0])"
+  }
+ ]
+}

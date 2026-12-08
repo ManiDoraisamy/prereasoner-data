@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_nola_gov_housing_and_urban_development_hud_grants",
+ "answers": [
+  {
+   "id": "nr_data_nola_gov_housing_and_urban_development_hud_grants#1",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nresult = int((df['Partnership'] == 'Concerned Citizens').sum())"
+  },
+  {
+   "id": "nr_data_nola_gov_housing_and_urban_development_hud_grants#2",
+   "answer": "149.74",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nresult = round(float(df[df['Partnership'] == 'Broadmoor Performance Award']['Latitude'].sum()), 2)"
+  },
+  {
+   "id": "nr_data_nola_gov_housing_and_urban_development_hud_grants#3",
+   "answer": "29.9448",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nresult = round(float(df[df['Partnership'] == 'Hoffman Triangle']['Latitude'].mean()), 4)"
+  },
+  {
+   "id": "nr_data_nola_gov_housing_and_urban_development_hud_grants#4",
+   "answer": "-90.0781",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nresult = round(float(df[df['Partnership'] == 'VA Relocation']['Longitude'].mean()), 4)"
+  },
+  {
+   "id": "nr_data_nola_gov_housing_and_urban_development_hud_grants#5",
+   "answer": "St Bernard Project",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nresult = str(df['Partnership'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_nola_gov_housing_and_urban_development_hud_grants#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_nola_gov_housing_and_urban_development_hud_grants.csv')\nall_active = (df[df['Partnership'] == 'Hoffman Triangle']['Status'] == 'Active').all()\nresult = 'yes' if all_active else 'no'"
+  }
+ ]
+}

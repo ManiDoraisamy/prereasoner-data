@@ -1,0 +1,60 @@
+{
+ "nr_education_alaska_g_dropout_rates_by_district_1991_2026": {
+  "file": "nr_education_alaska_g_dropout_rates_by_district_1991_2026.xlsx",
+  "bytes": 45015,
+  "sha256": "954f3c70ada1a18daeaf50db2b19963cc35f31270aa1b7ec5de3f9527729fc4d",
+  "retrieved_utc": "2026-12-08T03:37:26Z",
+  "reason": "the workbook did not render"
+ },
+ "nr_live_laborstats_al_ui_claimants_in_alaska_january_2015_to_o": {
+  "file": "nr_live_laborstats_al_ui_claimants_in_alaska_january_2015_to_o.xlsx",
+  "bytes": 1274968,
+  "sha256": "202225067d7ea1472593a617016fa0de9ab9208b56bde072c1dcf5baad0809d9",
+  "retrieved_utc": "2026-12-08T03:37:37Z",
+  "reason": "fewer than three questions passed both checks (0)"
+ },
+ "nr_elections_maryland_eligible_active_voters_by_county_2024_ge": {
+  "file": "nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx",
+  "bytes": 8558,
+  "sha256": "35ac172c82544d37bb64d634ac2ab548ea6fec6dd2681518bf6959b1b64dd529",
+  "retrieved_utc": "2026-12-08T03:38:02Z",
+  "reason": "fewer than three questions passed both checks (0)"
+ },
+ "nr_outside_vermont_go_2026_general_election_constitutional_ame": {
+  "reason": "the download failed"
+ },
+ "nr_outside_vermont_go_2022_general_election_detailed_results_f": {
+  "reason": "the download failed"
+ },
+ "nr_tax_virginia_gov_transient_occupancy_tax_rates_by_localit": {
+  "file": "nr_tax_virginia_gov_transient_occupancy_tax_rates_by_localit.xlsx",
+  "bytes": 33255,
+  "sha256": "d73cc122987f53dbd0712440bbdcb3cbc698c1267d689bf91759e9ba3bfe98d1",
+  "retrieved_utc": "2026-12-08T03:39:29Z",
+  "reason": "fewer than three questions passed both checks (0)"
+ },
+ "nr_city_milwaukee_gov_2016_nov_8_voter_turnout_by_ward_votertu": {
+  "reason": "the download failed"
+ },
+ "nr_data_cnra_ca_gov_cdec_water_year_type_dataset": {
+  "file": "nr_data_cnra_ca_gov_cdec_water_year_type_dataset.xlsx",
+  "bytes": 13532,
+  "sha256": "7a82b6321836fbf0747c8eb753fb615b21395e2509fccbfc54bd2a859153d0bf",
+  "retrieved_utc": "2026-12-08T03:44:09Z",
+  "reason": "fewer than three questions passed both checks (0)"
+ },
+ "nr_doe_louisiana_gov_2019_2020_per_pupil_expenditure_data": {
+  "file": "nr_doe_louisiana_gov_2019_2020_per_pupil_expenditure_data.xlsx",
+  "bytes": 923883,
+  "sha256": "8b7d120f52bcf114b909c2fbf27f718ddae70e1285ed2d5fb7c66decf62fc9f1",
+  "retrieved_utc": "2026-12-08T03:44:48Z",
+  "reason": "fewer than three questions passed both checks (0)"
+ },
+ "nr_data_providenceri_fy2015_city_employee_salary_schedule": {
+  "file": "nr_data_providenceri_fy2015_city_employee_salary_schedule.csv",
+  "bytes": 45827,
+  "sha256": "86555be63c0681e3e82366b784a896000f4a4a3bfc07097f8e15c009d22b2604",
+  "retrieved_utc": "2026-12-08T03:52:43Z",
+  "reason": "fewer than three questions passed both checks (2)"
+ }
+}

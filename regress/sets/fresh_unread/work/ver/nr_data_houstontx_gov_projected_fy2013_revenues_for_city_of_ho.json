@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho",
+ "answers": [
+  {
+   "id": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#1",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\nbase_yr_col = [c for c in df.columns if 'base year' in str(c).lower()][0]\nresult = int((df[base_yr_col] == 1999).sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#2",
+   "answer": "2245000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\nbase_yr_col = [c for c in df.columns if 'base year' in str(c).lower()][0]\nmunicipal_col = [c for c in df.columns if 'municipal services' in str(c).lower()][0]\nresult = float(df[df[base_yr_col] == 1999][municipal_col].sum())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#3",
+   "answer": "2127007.758325",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\nbase_yr_col = [c for c in df.columns if 'base year' in str(c).lower()][0]\ngross_inc_col = [c for c in df.columns if 'gross increment' in str(c).lower()][0]\nresult = float(df[df[base_yr_col] == 1997][gross_inc_col].mean())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#4",
+   "answer": "116146085.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\nbase_yr_col = [c for c in df.columns if 'base year' in str(c).lower()][0]\nbase_val_col = [c for c in df.columns if 'base value' in str(c).lower()][0]\nresult = float(df[df[base_yr_col] < 1997][base_val_col].mean())"
+  },
+  {
+   "id": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#5",
+   "answer": "16 Uptown",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\ntirz_col = [c for c in df.columns if 'tirz' in str(c).lower()][0]\ncurrent_val_col = [c for c in df.columns if 'current year value' in str(c).lower()][0]\nidx = df[current_val_col].idxmax()\nresult = str(df.loc[idx, tirz_col])"
+  },
+  {
+   "id": "nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho#6",
+   "answer": "[\"19 Upper Kirby\", \"17 Memorial City\", \"04 Village Enclave\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_houstontx_gov_projected_fy2013_revenues_for_city_of_ho.xlsx', sheet_name='Sheet1')\ntirz_col = [c for c in df.columns if 'tirz' in str(c).lower()][0]\nrem_col = [c for c in df.columns if 'total remaining' in str(c).lower()][0]\ntop3 = df.sort_values(by=rem_col, ascending=False).head(3)\nresult = top3[tirz_col].tolist()"
+  }
+ ]
+}

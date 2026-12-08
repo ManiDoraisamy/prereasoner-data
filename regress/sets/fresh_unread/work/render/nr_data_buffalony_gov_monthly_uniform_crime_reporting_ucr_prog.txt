@@ -1,0 +1,84 @@
+FILE nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv (CSV). pandas.read_csv gives 1715 data rows x 5 columns.
+Columns and pandas dtypes: Type (str); Count (int64); Month (str); Year (int64); Date (str)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Type | B=Count | C=Month | D=Year | E=Date
+r2: A=Homicide | B=1 | C=May | D=2026 | E=05/31/2026
+r3: A=Rape | B=3 | C=May | D=2026 | E=05/31/2026
+r4: A=Robbery | B=41 | C=May | D=2026 | E=05/31/2026
+r5: A=Assault | B=134 | C=May | D=2026 | E=05/31/2026
+r6: A=Burglary | B=82 | C=May | D=2026 | E=05/31/2026
+r7: A=Larceny | B=584 | C=May | D=2026 | E=05/31/2026
+r8: A=Motor Vehicle Theft | B=94 | C=May | D=2026 | E=05/31/2026
+r9: A=Assault | B=106 | C=April | D=2026 | E=04/30/2026
+r10: A=Burglary | B=84 | C=April | D=2026 | E=04/30/2026
+r11: A=Homicide | B=3 | C=April | D=2026 | E=04/30/2026
+r12: A=Larceny | B=596 | C=April | D=2026 | E=04/30/2026
+r13: A=Motor Vehicle Theft | B=59 | C=April | D=2026 | E=04/30/2026
+r14: A=Rape | B=4 | C=April | D=2026 | E=04/30/2026
+r15: A=Robbery | B=28 | C=April | D=2026 | E=04/30/2026
+r16: A=Assault | B=112 | C=March | D=2026 | E=03/31/2026
+r17: A=Burglary | B=92 | C=March | D=2026 | E=03/31/2026
+r18: A=Homicide | B=0 | C=March | D=2026 | E=03/31/2026
+r19: A=Larceny | B=571 | C=March | D=2026 | E=03/31/2026
+r20: A=Motor Vehicle Theft | B=86 | C=March | D=2026 | E=03/31/2026
+r21: A=Rape | B=8 | C=March | D=2026 | E=03/31/2026
+r22: A=Robbery | B=32 | C=March | D=2026 | E=03/31/2026
+r23: A=Assault | B=83 | C=February | D=2026 | E=02/28/2026
+r24: A=Burglary | B=71 | C=February | D=2026 | E=02/28/2026
+r25: A=Homicide | B=1 | C=February | D=2026 | E=02/28/2026
+r26: A=Larceny | B=481 | C=February | D=2026 | E=02/28/2026
+r27: A=Motor Vehicle Theft | B=64 | C=February | D=2026 | E=02/28/2026
+r28: A=Rape | B=5 | C=February | D=2026 | E=02/28/2026
+r29: A=Robbery | B=24 | C=February | D=2026 | E=02/28/2026
+r30: A=Assault | B=75 | C=January | D=2026 | E=01/31/2026
+r31: A=Burglary | B=82 | C=January | D=2026 | E=01/31/2026
+r32: A=Homicide | B=2 | C=January | D=2026 | E=01/31/2026
+r33: A=Larceny | B=501 | C=January | D=2026 | E=01/31/2026
+r34: A=Motor Vehicle Theft | B=72 | C=January | D=2026 | E=01/31/2026
+r35: A=Rape | B=4 | C=January | D=2026 | E=01/31/2026
+... sampled rows:
+r323: A=Robbery | B=51 | C=August | D=2022 | E=08/31/2022
+r392: A=Rape | B=10 | C=October | D=2021 | E=10/31/2021
+r404: A=Larceny | B=564 | C=August | D=2021 | E=08/31/2021
+r504: A=Rape | B=9 | C=June | D=2020 | E=06/30/2020
+r648: A=Homicide | B=4 | C=September | D=2018 | E=09/30/2018
+r689: A=Burglary | B=152 | C=March | D=2018 | E=03/31/2018
+r706: A=Motor Vehicle Theft | B=76 | C=January | D=2018 | E=01/31/2018
+r707: A=Rape | B=19 | C=January | D=2018 | E=01/31/2018
+r756: A=Rape | B=18 | C=June | D=2017 | E=06/30/2017
+r800: A=Assault | B=144 | C=November | D=2016 | E=11/30/2016
+r856: A=Assault | B=118 | C=March | D=2016 | E=03/31/2016
+r860: A=Motor Vehicle Theft | B=57 | C=March | D=2016 | E=03/31/2016
+r953: A=Robbery | B=54 | C=February | D=2015 | E=02/28/2015
+r1001: A=Rape | B=19 | C=July | D=2014 | E=07/31/2014
+r1124: A=Homicide | B=1 | C=January | D=2013 | E=01/31/2013
+r1128: A=Robbery | B=100 | C=January | D=2013 | E=01/31/2013
+r1152: A=Homicide | B=4 | C=September | D=2012 | E=09/30/2012
+r1182: A=Motor Vehicle Theft | B=110 | C=May | D=2012 | E=05/31/2012
+r1195: A=Larceny | B=667 | C=March | D=2012 | E=03/31/2012
+r1251: A=Larceny | B=851 | C=July | D=2011 | E=07/31/2011
+r1356: A=Larceny | B=721 | C=April | D=2010 | E=04/30/2010
+r1390: A=Homicide | B=6 | C=November | D=2009 | E=11/30/2009
+r1469: A=Motor Vehicle Theft | B=126 | C=December | D=2008 | E=12/31/2008
+r1506: A=Robbery | B=126 | C=July | D=2008 | E=07/31/2008
+r1519: A=Rape | B=13 | C=May | D=2008 | E=05/31/2008
+r1525: A=Motor Vehicle Theft | B=164 | C=April | D=2008 | E=04/30/2008
+r1528: A=Assault | B=119 | C=March | D=2008 | E=03/31/2008
+r1530: A=Homicide | B=2 | C=March | D=2008 | E=03/31/2008
+r1686: A=Motor Vehicle Theft | B=198 | C=May | D=2006 | E=05/31/2006
+r1700: A=Motor Vehicle Theft | B=153 | C=March | D=2006 | E=03/31/2006
+... last rows:
+r1709: A=Robbery | B=127 | C=February | D=2006 | E=02/28/2006
+r1710: A=Assault | B=136 | C=January | D=2006 | E=01/31/2006
+r1711: A=Burglary | B=354 | C=January | D=2006 | E=01/31/2006
+r1712: A=Homicide | B=6 | C=January | D=2006 | E=01/31/2006
+r1713: A=Larceny | B=683 | C=January | D=2006 | E=01/31/2006
+r1714: A=Motor Vehicle Theft | B=204 | C=January | D=2006 | E=01/31/2006
+r1715: A=Rape | B=16 | C=January | D=2006 | E=01/31/2006
+r1716: A=Robbery | B=166 | C=January | D=2006 | E=01/31/2006
+... column profiles (data rows below Excel row 1):
+  A [Type]: {"non_empty": 1715, "distinct": 7, "value_counts": {"Assault": 245, "Burglary": 245, "Homicide": 245, "Larceny": 245, "Motor Vehicle Theft": 245, "Rape": 245, "Robbery": 245}}
+  B [Count]: {"non_empty": 1715, "numeric": 1715, "min": "0", "max": "1063", "sum": "297741", "distinct": 504, "top_values": {"3": 59, "4": 54, "6": 35, "2": 33, "5": 33, "8": 27}}
+  C [Month]: {"non_empty": 1715, "distinct": 12, "value_counts": {"April": 147, "February": 147, "January": 147, "March": 147, "May": 147, "August": 140, "December": 140, "July": 140, "June": 140, "November": 140, "October": 140, "September": 140}}
+  D [Year]: {"non_empty": 1715, "numeric": 1715, "min": "2006", "max": "2026", "sum": "3456950", "distinct": 21, "value_counts": {"2006": 84, "2007": 84, "2008": 84, "2009": 84, "2010": 84, "2011": 84, "2012": 84, "2013": 84, "2014": 84, "2015": 84, "2016": 84, "2017": 84, "2018": 84, "2019": 84, "2020": 84, "2021": 84, "2022": 84, "2023": 84, "2024": 84, "2025": 84, "2026": 35}}
+  E [Date]: {"non_empty": 1715, "distinct": 245, "top_values": {"01/31/2006": 7, "01/31/2007": 7, "01/31/2008": 7, "01/31/2009": 7, "01/31/2010": 7, "01/31/2011": 7}}

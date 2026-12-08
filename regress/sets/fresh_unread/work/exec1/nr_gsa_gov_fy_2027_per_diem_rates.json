@@ -1,0 +1,90 @@
+{
+ "id": "nr_gsa_gov_fy_2027_per_diem_rates",
+ "file": "nr_gsa_gov_fy_2027_per_diem_rates.xlsx",
+ "questions": [
+  {
+   "question": "idaho rate periods count",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'STATE'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndata = df.iloc[header_row + 1:].copy()\nresult = int((data['STATE'].str.strip() == 'ID').sum())",
+   "qid": "nr_gsa_gov_fy_2027_per_diem_rates#1",
+   "pass1": true,
+   "result": 10,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "sum of lodging rates for mississippi",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "411",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'STATE'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndata = df.iloc[header_row + 1:].copy()\nms_data = data[data['STATE'].str.strip() == 'MS']\nresult = int(pd.to_numeric(ms_data['FY27 Lodging Rate']).sum())",
+   "qid": "nr_gsa_gov_fy_2027_per_diem_rates#2",
+   "pass1": true,
+   "result": 411,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average lodging rate across all listed rate periods in Tennessee?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "149.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'STATE'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndata = df.iloc[header_row + 1:].copy()\ntn_data = data[data['STATE'].str.strip() == 'TN']\nresult = round(float(pd.to_numeric(tn_data['FY27 Lodging Rate']).mean()), 2)",
+   "qid": "nr_gsa_gov_fy_2027_per_diem_rates#3",
+   "pass1": true,
+   "result": 149.8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the average daily meals and incidentals allowance across all rate periods in Vermont?",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "82.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'STATE'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndata = df.iloc[header_row + 1:].copy()\nvt_data = data[data['STATE'].str.strip() == 'VT']\nresult = round(float(pd.to_numeric(vt_data['FY27 M&IE']).mean()), 2)",
+   "qid": "nr_gsa_gov_fy_2027_per_diem_rates#4",
+   "pass1": true,
+   "result": 82.8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "higher peak lodging rate, chicago or miami",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "Miami",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'STATE'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndata = df.iloc[header_row + 1:].copy()\nchicago_max = pd.to_numeric(data[data['DESTINATION'].str.strip() == 'Chicago']['FY27 Lodging Rate']).max()\nmiami_max = pd.to_numeric(data[data['DESTINATION'].str.strip() == 'Miami']['FY27 Lodging Rate']).max()\nresult = 'Miami' if miami_max > chicago_max else 'Chicago'",
+   "qid": "nr_gsa_gov_fy_2027_per_diem_rates#5",
+   "pass1": true,
+   "result": "Miami",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Does any listed location in Texas have a lodging rate of 200 dollars or higher?",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.iloc[:, 0].astype(str).str.strip().str.upper() == 'STATE'].index[0]\ndf.columns = df.iloc[header_row].astype(str).str.strip()\ndata = df.iloc[header_row + 1:].copy()\ntx_data = data[data['STATE'].str.strip() == 'TX']\nhas_high_rate = (pd.to_numeric(tx_data['FY27 Lodging Rate']) >= 200).any()\nresult = 'yes' if has_high_rate else 'no'",
+   "qid": "nr_gsa_gov_fy_2027_per_diem_rates#6",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

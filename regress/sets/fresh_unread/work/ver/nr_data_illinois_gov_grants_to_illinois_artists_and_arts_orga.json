@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga",
+ "answers": [
+  {
+   "id": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#1",
+   "answer": "1781",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nresult = int((df['Fiscal Year'] == 2026).sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#2",
+   "answer": "6150000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nresult = float(df[df['Awarded Amount'] == 10000]['Awarded Amount'].sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#3",
+   "answer": "2026",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nresult = str(df['Fiscal Year'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#4",
+   "answer": "182810762",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nfiltered = df[(df['Fiscal Year'] >= 2019) & (df['Fiscal Year'] <= 2027)]\nresult = round(filtered['Awarded Amount'].sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#5",
+   "answer": "16200.88",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nfiltered = df[(df['Fiscal Year'] >= 2019) & (df['Fiscal Year'] <= 2027)]\nresult = round(float(filtered['Awarded Amount'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga#6",
+   "answer": "[\"Board of Trustees of the University of Illinois\", \"Art Institute of Chicago\", \"Springfield Area Arts Council\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_grants_to_illinois_artists_and_arts_orga.csv')\nresult = df['Applicant: Applicant Name'].value_counts().nlargest(3).index.tolist()"
+  }
+ ]
+}

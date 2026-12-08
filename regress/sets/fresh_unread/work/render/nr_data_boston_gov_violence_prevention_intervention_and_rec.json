@@ -1,0 +1,42 @@
+{
+ "file": "nr_data_boston_gov_violence_prevention_intervention_and_rec.xlsx",
+ "sheets": [
+  {
+   "name": "Grant Descriptions",
+   "rows": 7,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "VIPNTT Grants",
+   "rows": 47,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "SSYI Grant",
+   "rows": 9,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Shannon Grant",
+   "rows": 20,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Youth Development Fund",
+   "rows": 56,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Data Dictionary",
+   "rows": 18,
+   "cols": 2,
+   "shown_whole": true
+  }
+ ],
+ "chars": 29897
+}

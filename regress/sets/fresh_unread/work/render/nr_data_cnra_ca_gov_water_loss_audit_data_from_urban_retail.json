@@ -1,0 +1,18 @@
+{
+ "file": "nr_data_cnra_ca_gov_water_loss_audit_data_from_urban_retail.xlsx",
+ "sheets": [
+  {
+   "name": "2016",
+   "rows": 396,
+   "cols": 38,
+   "shown_whole": false
+  },
+  {
+   "name": "Data Dictionary",
+   "rows": 42,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 50444
+}

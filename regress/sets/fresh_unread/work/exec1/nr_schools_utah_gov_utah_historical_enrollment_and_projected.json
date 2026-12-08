@@ -1,0 +1,90 @@
+{
+ "id": "nr_schools_utah_gov_utah_historical_enrollment_and_projected",
+ "file": "nr_schools_utah_gov_utah_historical_enrollment_and_projected.xlsx",
+ "questions": [
+  {
+   "question": "how many years between 2005 and 2025 had negative annual public school enrollment growth?",
+   "sheet": "Data",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_utah_historical_enrollment_and_projected.xlsx', sheet_name='Data', header=None)\ndata = df.iloc[2:23, [0, 5]].copy()\ndata[0] = pd.to_numeric(data[0], errors='coerce')\ndata[5] = pd.to_numeric(data[5], errors='coerce')\ndata = data.dropna()\ndata = data[(data[0] >= 2005) & (data[0] <= 2025)]\nresult = int((data[5] < 0).sum())",
+   "qid": "nr_schools_utah_gov_utah_historical_enrollment_and_projected#1",
+   "pass1": true,
+   "result": 4,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total charter school enrollment across Utah for the five school years from 2016 through 2020?",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "382016",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_utah_historical_enrollment_and_projected.xlsx', sheet_name='Data', header=None)\ndata = df.iloc[2:24, [0, 2]].copy()\ndata[0] = pd.to_numeric(data[0], errors='coerce')\ndata[2] = pd.to_numeric(data[2], errors='coerce')\ndata = data.dropna()\nsubset = data[(data[0] >= 2016) & (data[0] <= 2020)]\nresult = int(subset[2].sum())",
+   "qid": "nr_schools_utah_gov_utah_historical_enrollment_and_projected#2",
+   "pass1": true,
+   "result": 382016,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "mean implied private school, homeschool, and dropout count from 2015 to 2020",
+   "sheet": "Data",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "26655",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_utah_historical_enrollment_and_projected.xlsx', sheet_name='Data', header=None)\ndata = df.iloc[2:24, [0, 8]].copy()\ndata[0] = pd.to_numeric(data[0], errors='coerce')\ndata[8] = pd.to_numeric(data[8], errors='coerce')\ndata = data.dropna()\nsubset = data[(data[0] >= 2015) & (data[0] <= 2020)]\nresult = float(subset[8].mean())",
+   "qid": "nr_schools_utah_gov_utah_historical_enrollment_and_projected#3",
+   "pass1": true,
+   "result": 26655.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the cumulative projected school-age population from 2026 through 2033?",
+   "sheet": "Data",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "5132017",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_utah_historical_enrollment_and_projected.xlsx', sheet_name='Data', header=None)\ndata = df.iloc[2:33, [0, 6]].copy()\ndata[0] = pd.to_numeric(data[0], errors='coerce')\ndata[6] = pd.to_numeric(data[6], errors='coerce')\ndata = data.dropna()\nsubset = data[(data[0] >= 2026) & (data[0] <= 2033)]\nresult = int(subset[6].sum())",
+   "qid": "nr_schools_utah_gov_utah_historical_enrollment_and_projected#4",
+   "pass1": true,
+   "result": 5132017,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "peak year for public school enrollment",
+   "sheet": "Data",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2022",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_utah_historical_enrollment_and_projected.xlsx', sheet_name='Data', header=None)\ndata = df.iloc[2:33, [0, 4]].copy()\ndata[0] = pd.to_numeric(data[0], errors='coerce')\ndata[4] = pd.to_numeric(data[4], errors='coerce')\ndata = data.dropna()\npeak_year = data.loc[data[4].idxmax(), 0]\nresult = str(int(peak_year))",
+   "qid": "nr_schools_utah_gov_utah_historical_enrollment_and_projected#5",
+   "pass1": true,
+   "result": "2022",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Did Utah's total population exceed 3.5 million residents in 2024?",
+   "sheet": "Data",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_schools_utah_gov_utah_historical_enrollment_and_projected.xlsx', sheet_name='Data', header=None)\ndata = df.iloc[2:33, [0, 9]].copy()\ndata[0] = pd.to_numeric(data[0], errors='coerce')\ndata[9] = pd.to_numeric(data[9], errors='coerce')\ndata = data.dropna()\npop_2024 = data.loc[data[0] == 2024, 9].values[0]\nresult = 'yes' if pop_2024 > 3500000 else 'no'",
+   "qid": "nr_schools_utah_gov_utah_historical_enrollment_and_projected#6",
+   "pass1": true,
+   "result": "yes",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

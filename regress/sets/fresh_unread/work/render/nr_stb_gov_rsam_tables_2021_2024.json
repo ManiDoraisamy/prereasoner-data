@@ -1,0 +1,48 @@
+{
+ "file": "nr_stb_gov_rsam_tables_2021_2024.xlsx",
+ "sheets": [
+  {
+   "name": "RSAM",
+   "rows": 1,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 1 - RSAM",
+   "rows": 22,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 2 - RVC>180",
+   "rows": 22,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "RSAM 2024",
+   "rows": 16,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "RSAM 2023",
+   "rows": 16,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "RSAM 2022",
+   "rows": 17,
+   "cols": 7,
+   "shown_whole": true
+  },
+  {
+   "name": "RSAM 2021",
+   "rows": 17,
+   "cols": 7,
+   "shown_whole": true
+  }
+ ],
+ "chars": 8220
+}

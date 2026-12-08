@@ -1,0 +1,66 @@
+{
+ "id": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax",
+ "file": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx",
+ "questions": [
+  {
+   "question": "number of tax categories with positive revenue",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\ntax_rows = df.iloc[15:41].copy()\ntax_rows = tax_rows[tax_rows[1].notna() & (tax_rows[1] != 'Total:')]\npositive_rev = tax_rows[pd.to_numeric(tax_rows[9], errors='coerce') > 0]\nresult = len(positive_rev)",
+   "qid": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax#1"
+  },
+  {
+   "question": "average dor transfer across categories with transfers",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "176512.41",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\ntax_rows = df.iloc[15:41].copy()\ntax_rows = tax_rows[tax_rows[1].notna() & (tax_rows[1] != 'Total:')]\ndor_transfers = pd.to_numeric(tax_rows[2], errors='coerce').dropna()\ndor_transfers = dor_transfers[dor_transfers > 0]\nresult = round(float(dor_transfers.mean()), 2)",
+   "qid": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax#2"
+  },
+  {
+   "question": "What was the combined total revenue collected from tax categories that each brought in between $1,000 and $50,000 in FY24?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "63195.3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\ntax_rows = df.iloc[15:41].copy()\ntax_rows = tax_rows[tax_rows[1].notna() & (tax_rows[1] != 'Total:')]\ntotals = pd.to_numeric(tax_rows[9], errors='coerce').fillna(0)\nsubset = totals[(totals >= 1000) & (totals <= 50000)]\nresult = round(float(subset.sum()), 2)",
+   "qid": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax#3"
+  },
+  {
+   "question": "What was the sum of tax revenues across all individual tax categories that exceeded $100,000 during the fiscal year?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "11281928.42",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\ntax_rows = df.iloc[15:41].copy()\ntax_rows = tax_rows[tax_rows[1].notna() & (tax_rows[1] != 'Total:')]\ntotals = pd.to_numeric(tax_rows[9], errors='coerce').fillna(0)\nresult = round(float(totals[totals > 100000].sum()), 2)",
+   "qid": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax#4"
+  },
+  {
+   "question": "top 3 revenue tax types",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Ad Valorem\", \"Petroleum / Fuel Tax Diversions\", \"Privilege License\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\ntax_rows = df.iloc[15:41].copy()\ntax_rows = tax_rows[tax_rows[1].notna() & (tax_rows[1] != 'Total:')]\ntax_rows[9] = pd.to_numeric(tax_rows[9], errors='coerce').fillna(0)\ntop3 = tax_rows.sort_values(by=9, ascending=False).head(3)\nresult = top3[1].tolist()",
+   "qid": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax#5"
+  },
+  {
+   "question": "Which tax revenue source brought in more total revenue for Tippah County in FY24, Homestead or Payment in Lieu of Taxes?",
+   "sheet": "Sheet1",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Homestead",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax.xlsx', sheet_name='Sheet1', header=None)\ntax_rows = df.iloc[15:41].copy()\ntax_rows = tax_rows[tax_rows[1].notna() & (tax_rows[1] != 'Total:')]\nh_val = float(tax_rows.loc[tax_rows[1] == 'Homestead', 9].values[0])\np_val = float(tax_rows.loc[tax_rows[1] == 'Payment in Lieu of Taxes', 9].values[0])\nresult = 'Homestead' if h_val > p_val else 'Payment in Lieu of Taxes'",
+   "qid": "nr_dor_ms_gov_tippah_county_fy24_annual_report_of_tax#6"
+  }
+ ]
+}

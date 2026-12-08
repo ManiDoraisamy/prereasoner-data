@@ -1,0 +1,66 @@
+{
+ "file": "nr_data_virginia_gov_fy2024_public_library_data.xlsx",
+ "sheets": [
+  {
+   "name": "MainData",
+   "rows": 101,
+   "cols": 461,
+   "shown_whole": false
+  },
+  {
+   "name": "Repeating Group 1",
+   "rows": 174,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Repeating Group 2",
+   "rows": 111,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Repeating Group 3",
+   "rows": 128,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Repeating Group 4",
+   "rows": 98,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Repeating Group 5",
+   "rows": 96,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Repeating Group 6",
+   "rows": 96,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Repeating Group 7",
+   "rows": 96,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Repeating Group 8",
+   "rows": 96,
+   "cols": 4,
+   "shown_whole": null
+  },
+  {
+   "name": "Repeating Group 9",
+   "rows": 394,
+   "cols": 14,
+   "shown_whole": null
+  }
+ ],
+ "chars": 404270
+}

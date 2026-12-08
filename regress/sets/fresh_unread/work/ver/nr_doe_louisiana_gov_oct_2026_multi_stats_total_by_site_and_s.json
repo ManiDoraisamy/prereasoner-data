@@ -1,0 +1,35 @@
+{
+ "id": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s",
+ "answers": [
+  {
+   "id": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#1",
+   "answer": "6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\ndata = df.iloc[8:].copy()\nenrollment = pd.to_numeric(data[3], errors='coerce')\nresult = int((enrollment > 30000).sum())"
+  },
+  {
+   "id": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#2",
+   "answer": "2942",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\ndata = df.iloc[8:].copy()\nsites = pd.to_numeric(data[2], errors='coerce')\nenrollment = pd.to_numeric(data[3], errors='coerce')\nresult = int(enrollment[sites == 1].sum())"
+  },
+  {
+   "id": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#3",
+   "answer": "658",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\ndata = df.iloc[8:].copy()\nsites = pd.to_numeric(data[2], errors='coerce')\nenrollment = pd.to_numeric(data[3], errors='coerce')\nresult = float(enrollment[sites == 2].mean())"
+  },
+  {
+   "id": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#4",
+   "answer": "5675",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\ndata = df.iloc[8:].copy()\nenrollment = pd.to_numeric(data[3], errors='coerce')\nasian = pd.to_numeric(data[7], errors='coerce')\nresult = int(asian[enrollment > 30000].sum())"
+  },
+  {
+   "id": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#5",
+   "answer": "Caddo Parish",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\ndata = df.iloc[8:].copy()\ncaddo_g9 = pd.to_numeric(data[data[1] == 'Caddo Parish'][29]).values[0]\ncalcasieu_g9 = pd.to_numeric(data[data[1] == 'Calcasieu Parish'][29]).values[0]\nresult = 'Caddo Parish' if caddo_g9 > calcasieu_g9 else 'Calcasieu Parish'"
+  },
+  {
+   "id": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s#6",
+   "answer": "[\"Jefferson Parish\", \"Orleans Parish\", \"Type 2 Charters\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx', sheet_name='Total by School System', header=None)\ndata = df.iloc[8:].copy()\ndata['enrollment'] = pd.to_numeric(data[3], errors='coerce')\ntop3 = data.sort_values(by='enrollment', ascending=False).head(3)\nresult = top3[1].tolist()"
+  }
+ ]
+}

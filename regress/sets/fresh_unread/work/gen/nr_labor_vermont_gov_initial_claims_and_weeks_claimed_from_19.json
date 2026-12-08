@@ -1,0 +1,66 @@
+{
+ "id": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19",
+ "file": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx",
+ "questions": [
+  {
+   "question": "number of years from 2000 through 2025 where december initial claims exceeded 7,000",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\ninit_idx = df[df[0].astype(str).str.contains('INITIAL', case=False, na=False)].index[0]\nweeks_idx = df[df[0].astype(str).str.contains('WEEKS', case=False, na=False)].index[0]\n\ndf_init = df.iloc[init_idx + 1:weeks_idx].dropna(how='all').copy()\ndf_init = df_init[pd.to_numeric(df_init[0], errors='coerce').notna()]\ndf_init[0] = df_init[0].astype(int)\ndf_init.columns = ['Year'] + [str(x).strip() for x in df.iloc[1, 1:13]]\n\nsub = df_init[(df_init['Year'] >= 2000) & (df_init['Year'] <= 2025)]\nresult = int((pd.to_numeric(sub['DEC'], errors='coerce') > 7000).sum())",
+   "qid": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#1"
+  },
+  {
+   "question": "average january initial claims from 2015 through 2024",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3414",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\ninit_idx = df[df[0].astype(str).str.contains('INITIAL', case=False, na=False)].index[0]\nweeks_idx = df[df[0].astype(str).str.contains('WEEKS', case=False, na=False)].index[0]\n\ndf_init = df.iloc[init_idx + 1:weeks_idx].dropna(how='all').copy()\ndf_init = df_init[pd.to_numeric(df_init[0], errors='coerce').notna()]\ndf_init[0] = df_init[0].astype(int)\ndf_init.columns = ['Year'] + [str(x).strip() for x in df.iloc[1, 1:13]]\n\nsub = df_init[(df_init['Year'] >= 2015) & (df_init['Year'] <= 2024)]\nresult = float(pd.to_numeric(sub['JAN']).mean())",
+   "qid": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#2"
+  },
+  {
+   "question": "What was the total number of weeks claimed during December across the five years from 2015 through 2019?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "107229",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\nweeks_idx = df[df[0].astype(str).str.contains('WEEKS', case=False, na=False)].index[0]\n\ndf_weeks = df.iloc[weeks_idx + 1:].dropna(how='all').copy()\ndf_weeks = df_weeks[pd.to_numeric(df_weeks[0], errors='coerce').notna()]\ndf_weeks[0] = df_weeks[0].astype(int)\ndf_weeks.columns = ['Year'] + [str(x).strip() for x in df.iloc[1, 1:13]]\n\nsub = df_weeks[(df_weeks['Year'] >= 2015) & (df_weeks['Year'] <= 2019)]\nresult = int(pd.to_numeric(sub['DEC']).sum())",
+   "qid": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#3"
+  },
+  {
+   "question": "What was the total number of initial unemployment claims filed in April from 2016 through 2020?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "53926",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\ninit_idx = df[df[0].astype(str).str.contains('INITIAL', case=False, na=False)].index[0]\nweeks_idx = df[df[0].astype(str).str.contains('WEEKS', case=False, na=False)].index[0]\n\ndf_init = df.iloc[init_idx + 1:weeks_idx].dropna(how='all').copy()\ndf_init = df_init[pd.to_numeric(df_init[0], errors='coerce').notna()]\ndf_init[0] = df_init[0].astype(int)\ndf_init.columns = ['Year'] + [str(x).strip() for x in df.iloc[1, 1:13]]\n\nsub = df_init[(df_init['Year'] >= 2016) & (df_init['Year'] <= 2020)]\nresult = int(pd.to_numeric(sub['APR']).sum())",
+   "qid": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#4"
+  },
+  {
+   "question": "year with the highest number of initial claims in april",
+   "sheet": "Sheet1",
+   "kind": "date_period",
+   "style": "terse",
+   "answer_type": "date",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\ninit_idx = df[df[0].astype(str).str.contains('INITIAL', case=False, na=False)].index[0]\nweeks_idx = df[df[0].astype(str).str.contains('WEEKS', case=False, na=False)].index[0]\n\ndf_init = df.iloc[init_idx + 1:weeks_idx].dropna(how='all').copy()\ndf_init = df_init[pd.to_numeric(df_init[0], errors='coerce').notna()]\ndf_init[0] = df_init[0].astype(int)\ndf_init.columns = ['Year'] + [str(x).strip() for x in df.iloc[1, 1:13]]\n\nidx = pd.to_numeric(df_init['APR'], errors='coerce').idxmax()\nresult = str(int(df_init.loc[idx, 'Year']))",
+   "qid": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#5"
+  },
+  {
+   "question": "Did the number of weeks claimed in Vermont exceed 200,000 in any single month of 2020?",
+   "sheet": "Sheet1",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19.xlsx', sheet_name='Sheet1', header=None)\nweeks_idx = df[df[0].astype(str).str.contains('WEEKS', case=False, na=False)].index[0]\n\ndf_weeks = df.iloc[weeks_idx + 1:].dropna(how='all').copy()\ndf_weeks = df_weeks[pd.to_numeric(df_weeks[0], errors='coerce').notna()]\ndf_weeks[0] = df_weeks[0].astype(int)\ndf_weeks.columns = ['Year'] + [str(x).strip() for x in df.iloc[1, 1:13]]\n\nrow_2020 = df_weeks[df_weeks['Year'] == 2020].iloc[0]\nmonths_data = pd.to_numeric(row_2020.drop('Year'), errors='coerce')\nresult = 'yes' if (months_data > 200000).any() else 'no'",
+   "qid": "nr_labor_vermont_gov_initial_claims_and_weeks_claimed_from_19#6"
+  }
+ ]
+}

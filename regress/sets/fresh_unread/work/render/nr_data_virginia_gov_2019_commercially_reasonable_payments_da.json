@@ -1,0 +1,30 @@
+{
+ "file": "nr_data_virginia_gov_2019_commercially_reasonable_payments_da.xlsx",
+ "sheets": [
+  {
+   "name": "Methodology and Notes",
+   "rows": 0,
+   "cols": 0,
+   "shown_whole": true
+  },
+  {
+   "name": "Data by Code",
+   "rows": 29836,
+   "cols": 17,
+   "shown_whole": false
+  },
+  {
+   "name": "Anesthesia Conversion Factors",
+   "rows": 294,
+   "cols": 13,
+   "shown_whole": true
+  },
+  {
+   "name": "Zip Code Assignment",
+   "rows": 1212,
+   "cols": 7,
+   "shown_whole": false
+  }
+ ],
+ "chars": 42773
+}

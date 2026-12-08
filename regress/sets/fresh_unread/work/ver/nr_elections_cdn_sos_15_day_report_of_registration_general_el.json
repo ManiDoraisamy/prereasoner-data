@@ -1,0 +1,35 @@
+{
+ "id": "nr_elections_cdn_sos_15_day_report_of_registration_general_el",
+ "answers": [
+  {
+   "id": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#1",
+   "answer": "25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County')\ncounty_df = df[df['County'].notna() & (~df['County'].astype(str).str.strip().isin(['Percent', 'State Total']))]\nresult = int((county_df['Republican'] > county_df['Democratic']).sum())"
+  },
+  {
+   "id": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#2",
+   "answer": "15695523",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County')\ncounty_df = df[df['County'].notna() & (~df['County'].astype(str).str.strip().isin(['Percent', 'State Total']))]\nresult = int(county_df[county_df['Total Registered'] > 1000000]['Eligible'].sum())"
+  },
+  {
+   "id": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#3",
+   "answer": "27.25",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County')\ncounty_df = df[df['County'].notna() & (~df['County'].astype(str).str.strip().isin(['Percent', 'State Total']))]\nresult = float(county_df[county_df['Eligible'] < 10000]['Green'].mean())"
+  },
+  {
+   "id": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#4",
+   "answer": "3213908",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County')\ncounty_df = df[df['County'].notna() & (~df['County'].astype(str).str.strip().isin(['Percent', 'State Total']))]\nresult = int(county_df[county_df['Democratic'] > 500000]['No Party Preference'].sum())"
+  },
+  {
+   "id": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#5",
+   "answer": "[\"Marin\", \"El Dorado\", \"Nevada\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County')\ncounty_df = df[df['County'].notna() & (~df['County'].astype(str).str.strip().isin(['Percent', 'State Total']))].copy()\ncounty_df['rate'] = county_df['Total Registered'] / county_df['Eligible']\nresult = county_df.sort_values(by='rate', ascending=False).head(3)['County'].tolist()"
+  },
+  {
+   "id": "nr_elections_cdn_sos_15_day_report_of_registration_general_el#6",
+   "answer": "Fresno",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_elections_cdn_sos_15_day_report_of_registration_general_el.xlsx', sheet_name='By County')\ncounty_df = df[df['County'].notna() & (~df['County'].astype(str).str.strip().isin(['Percent', 'State Total']))]\nfresno = county_df[county_df['County'] == 'Fresno']['Total Registered'].values[0]\nkern = county_df[county_df['County'] == 'Kern']['Total Registered'].values[0]\nresult = 'Fresno' if fresno > kern else 'Kern'"
+  }
+ ]
+}

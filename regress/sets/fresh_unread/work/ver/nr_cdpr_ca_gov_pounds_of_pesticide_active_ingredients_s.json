@@ -1,0 +1,35 @@
+{
+ "id": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s",
+ "answers": [
+  {
+   "id": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#1",
+   "answer": "11",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0] == 'Chemical Name'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0] != 'End of Spreadsheet']\ndata[2] = pd.to_numeric(data[2].astype(str).str.replace(',', '', regex=False).str.strip())\nresult = int((data[2] >= 10000000).sum())"
+  },
+  {
+   "id": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#2",
+   "answer": "191203701.75973",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0] == 'Chemical Name'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0] != 'End of Spreadsheet']\ndata[1] = pd.to_numeric(data[1].astype(str).str.replace(',', '', regex=False).str.strip())\ndata[2] = pd.to_numeric(data[2].astype(str).str.replace(',', '', regex=False).str.strip())\nresult = float(data[data[1] >= 100][2].sum())"
+  },
+  {
+   "id": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#3",
+   "answer": "37.91",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0] == 'Chemical Name'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0] != 'End of Spreadsheet']\ndata[1] = pd.to_numeric(data[1].astype(str).str.replace(',', '', regex=False).str.strip())\ndata[2] = pd.to_numeric(data[2].astype(str).str.replace(',', '', regex=False).str.strip())\nsubset = data[data[2] >= 10000000]\nresult = round(float(subset[1].mean()), 2)"
+  },
+  {
+   "id": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#4",
+   "answer": "-34232.37252",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0] == 'Chemical Name'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0] != 'End of Spreadsheet']\ndata[2] = pd.to_numeric(data[2].astype(str).str.replace(',', '', regex=False).str.strip())\nresult = float(data[data[2] < 0][2].sum())"
+  },
+  {
+   "id": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#5",
+   "answer": "[\"SODIUM HYPOCHLORITE\", \"CHLORINE\", \"SULFUR\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0] == 'Chemical Name'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0] != 'End of Spreadsheet']\ndata[2] = pd.to_numeric(data[2].astype(str).str.replace(',', '', regex=False).str.strip())\nresult = data.sort_values(by=2, ascending=False).iloc[:3][0].tolist()"
+  },
+  {
+   "id": "nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s#6",
+   "answer": "SULFUR",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_cdpr_ca_gov_pounds_of_pesticide_active_ingredients_s.xlsx', sheet_name='DPR Pounds Sold 2020', header=None)\nheader_idx = df[df[0] == 'Chemical Name'].index[0]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data[0] != 'End of Spreadsheet']\ndata[2] = pd.to_numeric(data[2].astype(str).str.replace(',', '', regex=False).str.strip())\nsubset = data[data[0].isin(['SULFUR', 'MINERAL OIL'])]\nresult = str(subset.sort_values(by=2, ascending=False).iloc[0][0])"
+  }
+ ]
+}

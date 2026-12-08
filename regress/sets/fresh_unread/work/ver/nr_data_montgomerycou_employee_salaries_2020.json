@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_montgomerycou_employee_salaries_2020",
+ "answers": [
+  {
+   "id": "nr_data_montgomerycou_employee_salaries_2020#1",
+   "answer": "5772",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_employee_salaries_2020.csv')\nresult = int((df['2020 Overtime Pay'] > 0).sum())"
+  },
+  {
+   "id": "nr_data_montgomerycou_employee_salaries_2020#2",
+   "answer": "51603980.38",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_employee_salaries_2020.csv')\nresult = float(round(df['2020 Overtime Pay'].sum(), 2))"
+  },
+  {
+   "id": "nr_data_montgomerycou_employee_salaries_2020#3",
+   "answer": "78771.46",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_employee_salaries_2020.csv')\nresult = float(round(df['Base Salary'].mean(), 2))"
+  },
+  {
+   "id": "nr_data_montgomerycou_employee_salaries_2020#4",
+   "answer": "9196932.56",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_employee_salaries_2020.csv')\nresult = float(round(df[df['2020 Longevity Pay'] > 0]['2020 Longevity Pay'].sum(), 2))"
+  },
+  {
+   "id": "nr_data_montgomerycou_employee_salaries_2020#5",
+   "answer": "Department of Police",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_employee_salaries_2020.csv')\nresult = str(df['Department Name'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_montgomerycou_employee_salaries_2020#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_montgomerycou_employee_salaries_2020.csv')\nmales = (df['Gender'] == 'M').sum()\nfemales = (df['Gender'] == 'F').sum()\nresult = 'yes' if males > females else 'no'"
+  }
+ ]
+}

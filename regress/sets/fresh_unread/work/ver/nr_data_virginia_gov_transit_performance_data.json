@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_transit_performance_data",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_transit_performance_data#1",
+   "answer": "155198",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nfiltered = df[(df['Grantee'] == 'Four County Transit') & (df['Transit Mode'] == 'Bus') & (df['Year'] == 2019)]\nresult = int(filtered['Ridership'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_transit_performance_data#2",
+   "answer": "5039.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nfiltered = df[(df['Grantee'] == 'Bay Transit') & (df['Transit Mode'] == 'Bus') & (df['Year'] == 2019)]\nresult = float(filtered['Revenue Hours'].mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_transit_performance_data#3",
+   "answer": "1389",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nresult = int((df['Transit Mode'] == 'Paratransit').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_transit_performance_data#4",
+   "answer": "141357",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nfiltered = df[(df['Grantee'] == 'Bay Transit') & (df['Transit Mode'] == 'Bus') & (df['Year'] == 2019)]\nresult = int(filtered['Ridership'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_transit_performance_data#5",
+   "answer": "[\"Hampton Roads Transit (HRT)\", \"WMATA\", \"Greater Richmond Transit Company (GRTC)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nresult = df['Grantee'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_transit_performance_data#6",
+   "answer": "Four County Transit",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_transit_performance_data.xlsx', sheet_name='FY19-FY24')\nfc = df[(df['Grantee'] == 'Four County Transit') & (df['Transit Mode'] == 'Bus') & (df['Year'] == 2019)]['Ridership'].sum()\nbay = df[(df['Grantee'] == 'Bay Transit') & (df['Transit Mode'] == 'Bus') & (df['Year'] == 2019)]['Ridership'].sum()\nresult = 'Four County Transit' if fc > bay else 'Bay Transit'"
+  }
+ ]
+}

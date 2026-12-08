@@ -1,0 +1,48 @@
+{
+ "file": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx",
+ "sheets": [
+  {
+   "name": "2022",
+   "rows": 164,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "2021",
+   "rows": 164,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "2020",
+   "rows": 164,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "2019",
+   "rows": 165,
+   "cols": 17,
+   "shown_whole": true
+  },
+  {
+   "name": "2018",
+   "rows": 165,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "2017",
+   "rows": 165,
+   "cols": 17,
+   "shown_whole": null
+  },
+  {
+   "name": "2016",
+   "rows": 165,
+   "cols": 17,
+   "shown_whole": null
+  }
+ ],
+ "chars": 171498
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_gsa_gov_fy_2027_per_diem_rates",
+ "answers": [
+  {
+   "id": "nr_gsa_gov_fy_2027_per_diem_rates#1",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('STATE').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\nresult = int((df['STATE'] == 'ID').sum())"
+  },
+  {
+   "id": "nr_gsa_gov_fy_2027_per_diem_rates#2",
+   "answer": "411",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('STATE').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\nms_df = df[df['STATE'] == 'MS']\nresult = int(pd.to_numeric(ms_df['FY27 Lodging Rate']).sum())"
+  },
+  {
+   "id": "nr_gsa_gov_fy_2027_per_diem_rates#3",
+   "answer": "149.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('STATE').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\ntn_df = df[df['STATE'] == 'TN']\nresult = float(pd.to_numeric(tn_df['FY27 Lodging Rate']).mean())"
+  },
+  {
+   "id": "nr_gsa_gov_fy_2027_per_diem_rates#4",
+   "answer": "82.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('STATE').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\nvt_df = df[df['STATE'] == 'VT']\nresult = float(pd.to_numeric(vt_df['FY27 M&IE']).mean())"
+  },
+  {
+   "id": "nr_gsa_gov_fy_2027_per_diem_rates#5",
+   "answer": "Miami",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('STATE').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\nchicago_peak = pd.to_numeric(df[df['DESTINATION'] == 'Chicago']['FY27 Lodging Rate']).max()\nmiami_peak = pd.to_numeric(df[df['DESTINATION'] == 'Miami']['FY27 Lodging Rate']).max()\nresult = 'Miami' if miami_peak > chicago_peak else 'Chicago'"
+  },
+  {
+   "id": "nr_gsa_gov_fy_2027_per_diem_rates#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_gsa_gov_fy_2027_per_diem_rates.xlsx', sheet_name='Sheet1', header=None)\nheader_row = df[df.apply(lambda r: r.astype(str).str.contains('STATE').any(), axis=1)].index[0]\ndf.columns = [str(c).strip() for c in df.iloc[header_row]]\ndf = df.iloc[header_row + 1:].reset_index(drop=True)\ntx_df = df[df['STATE'] == 'TX']\nresult = 'yes' if (pd.to_numeric(tx_df['FY27 Lodging Rate']) >= 200).any() else 'no'"
+  }
+ ]
+}

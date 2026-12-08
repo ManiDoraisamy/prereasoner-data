@@ -1,0 +1,90 @@
+{
+ "id": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship",
+ "file": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx",
+ "questions": [
+  {
+   "question": "What is the total number of cruise ship arrivals reported across all months of 2025?",
+   "sheet": "2025",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "79",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx', sheet_name='2025', header=None)\nrow = df[df[1].astype(str).str.strip().str.upper() == 'NUMBER OF SHIP ARRIVALS'].iloc[0]\nresult = int(row[2:14].sum())",
+   "qid": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship#1",
+   "pass1": true,
+   "result": 79,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "2025 cruise arrivals by month, average length of stay on island during cruise",
+   "sheet": "2025",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5.385746939916667",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx', sheet_name='2025', header=None)\nrow = df[df[1].astype(str).str.strip() == 'Days in Hawai\u2018i during Cruise'].iloc[0]\nresult = float(row[2:14].mean())",
+   "qid": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship#2",
+   "pass1": true,
+   "result": 5.4112425438928335,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "how many months in 2026 had at least 10 ship calls",
+   "sheet": "2026P",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx', sheet_name='2026P', header=None)\nrow = df[df[1].astype(str).str.strip().str.upper() == 'NUMBER OF SHIP ARRIVALS'].iloc[0]\n# Months available in 2026P are JAN through OCT (columns 2 to 11)\nmonthly_vals = pd.to_numeric(row[2:12], errors='coerce').dropna()\nresult = int((monthly_vals >= 10).sum())",
+   "qid": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship#3",
+   "pass1": false,
+   "result": 4,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "What was the average monthly visitor count for those arriving by air to Hawaii for cruises over the first ten months of 2026?",
+   "sheet": "2026P",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "10680.4045898",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx', sheet_name='2026P', header=None)\nrow = df[df[1].astype(str).str.strip().str.upper() == 'ARRIVED BY AIR'].iloc[0]\nvals = pd.to_numeric(row[2:12], errors='coerce').dropna()\nresult = float(vals.mean())",
+   "qid": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship#4",
+   "pass1": true,
+   "result": 10732.360833345498,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In the 2026 preliminary cruise data, which month saw the highest total number of cruise visitors?",
+   "sheet": "2026P",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "OCT",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx', sheet_name='2026P', header=None)\nheader_row = df.iloc[0]\ntotal_visitors_row = df[df[1].astype(str).str.strip().str.upper() == 'TOTAL VISITORS'].iloc[0]\nmonths = header_row[2:12].tolist()\nvalues = pd.to_numeric(total_visitors_row[2:12], errors='coerce').tolist()\nmonth_data = dict(zip(months, values))\nresult = max(month_data, key=month_data.get)",
+   "qid": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship#5",
+   "pass1": true,
+   "result": "OCT",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "2025 more cruise passengers came by ship or air",
+   "sheet": "2025",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "name",
+   "answer": "ARRIVED BY SHIP",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship.xlsx', sheet_name='2025', header=None)\nship_row = df[df[1].astype(str).str.strip().str.upper() == 'ARRIVED BY SHIP'].iloc[0]\nair_row = df[df[1].astype(str).str.strip().str.upper() == 'ARRIVED BY AIR'].iloc[0]\ntotal_ship = pd.to_numeric(ship_row[2:14], errors='coerce').sum()\ntotal_air = pd.to_numeric(air_row[2:14], errors='coerce').sum()\nresult = 'ARRIVED BY SHIP' if total_ship > total_air else 'ARRIVED BY AIR'",
+   "qid": "nr_files_hawaii_gov_2026_monthly_statistics_for_cruise_ship#6",
+   "pass1": true,
+   "result": "ARRIVED BY SHIP",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

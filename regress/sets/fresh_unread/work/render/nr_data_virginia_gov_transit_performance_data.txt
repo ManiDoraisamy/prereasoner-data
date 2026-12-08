@@ -1,0 +1,90 @@
+FILE nr_data_virginia_gov_transit_performance_data.xlsx (Excel workbook) with 1 sheet(s): ["FY19-FY24"]
+
+### Sheet "FY19-FY24": 4474 rows x 10 columns (Excel rows 1..4474, columns A..J)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Grantee | B=Transit Mode | C=Revenue Hours | D=Revenue Miles | E=Ridership | F=Month | G=Year | H=Date | I=Quarter | J=Month - Fiscal Year
+r2: A=Four County Transit | B=Bus | C=3125 | D=66599 | E=12532 | F="01-Jul" | G=2019 | H=2018-07-01 | I=1 | J="01-Jul-19"
+r3: A=Four County Transit | B=Bus | C=3080 | D=63785 | E=13955 | F="02-Aug" | G=2019 | H=2018-08-01 | I=1 | J="02-Aug-19"
+r4: A=Four County Transit | B=Bus | C=2818 | D=60293 | E=13846 | F="03-Sep" | G=2019 | H=2018-09-01 | I=1 | J="03-Sep-19"
+r5: A=Four County Transit | B=Bus | C=3274 | D=71242 | E=14682 | F="04-Oct" | G=2019 | H=2018-10-01 | I=2 | J="04-Oct-19"
+r6: A=Four County Transit | B=Bus | C=2663 | D=59622 | E=12746 | F="05-Nov" | G=2019 | H=2018-11-01 | I=2 | J="05-Nov-19"
+r7: A=Four County Transit | B=Bus | C=2054 | D=41744 | E=9803 | F="06-Dec" | G=2019 | H=2018-12-01 | I=2 | J="06-Dec-19"
+r8: A=Four County Transit | B=Bus | C=2752 | D=57747 | E=12557 | F="07-Jan" | G=2019 | H=2019-01-01 | I=3 | J="07-Jan-19"
+r9: A=Four County Transit | B=Bus | C=2818 | D=60484 | E=12369 | F="08-Feb" | G=2019 | H=2019-02-01 | I=3 | J="08-Feb-19"
+r10: A=Four County Transit | B=Bus | C=2828 | D=59572 | E=12856 | F="09-Mar" | G=2019 | H=2019-03-01 | I=3 | J="09-Mar-19"
+r11: A=Four County Transit | B=Bus | C=3030 | D=65514 | E=13407 | F="10-Apr" | G=2019 | H=2019-04-01 | I=4 | J="10-Apr-19"
+r12: A=Four County Transit | B=Bus | C=2759 | D=55409 | E=14460 | F="11-May" | G=2019 | H=2019-05-01 | I=4 | J="11-May-19"
+r13: A=Four County Transit | B=Bus | C=2764 | D=58856 | E=11985 | F="12-Jun" | G=2019 | H=2019-06-01 | I=4 | J="12-Jun-19"
+r14: A=Bay Transit | B=Bus | C=5221 | D=120350 | E=12150 | F="01-Jul" | G=2019 | H=2018-07-01 | I=1 | J="01-Jul-19"
+r15: A=Bay Transit | B=Bus | C=5717 | D=133549 | E=13361 | F="02-Aug" | G=2019 | H=2018-08-01 | I=1 | J="02-Aug-19"
+r16: A=Bay Transit | B=Bus | C=4510 | D=103970 | E=10149 | F="03-Sep" | G=2019 | H=2018-09-01 | I=1 | J="03-Sep-19"
+r17: A=Bay Transit | B=Bus | C=5331 | D=127585 | E=12770 | F="04-Oct" | G=2019 | H=2018-10-01 | I=2 | J="04-Oct-19"
+r18: A=Bay Transit | B=Bus | C=4864 | D=114652 | E=11142 | F="05-Nov" | G=2019 | H=2018-11-01 | I=2 | J="05-Nov-19"
+r19: A=Bay Transit | B=Bus | C=4161 | D=97211 | E=10057 | F="06-Dec" | G=2019 | H=2018-12-01 | I=2 | J="06-Dec-19"
+r20: A=Bay Transit | B=Bus | C=5064 | D=118279 | E=11666 | F="07-Jan" | G=2019 | H=2019-01-01 | I=3 | J="07-Jan-19"
+r21: A=Bay Transit | B=Bus | C=4630 | D=110451 | E=11050 | F="08-Feb" | G=2019 | H=2019-02-01 | I=3 | J="08-Feb-19"
+r22: A=Bay Transit | B=Bus | C=5141 | D=122990 | E=11958 | F="09-Mar" | G=2019 | H=2019-03-01 | I=3 | J="09-Mar-19"
+r23: A=Bay Transit | B=Bus | C=5347 | D=130714 | E=11935 | F="10-Apr" | G=2019 | H=2019-04-01 | I=4 | J="10-Apr-19"
+r24: A=Bay Transit | B=Bus | C=5387 | D=129928 | E=12938 | F="11-May" | G=2019 | H=2019-05-01 | I=4 | J="11-May-19"
+r25: A=Bay Transit | B=Bus | C=5104 | D=120130 | E=12181 | F="12-Jun" | G=2019 | H=2019-06-01 | I=4 | J="12-Jun-19"
+r26: A=BRITE | B=Bus | C=2567 | D=48263 | E=22017 | F="01-Jul" | G=2019 | H=2018-07-01 | I=1 | J="01-Jul-19"
+r27: A=BRITE | B=Bus | C=2781 | D=52719 | E=25880 | F="02-Aug" | G=2019 | H=2018-08-01 | I=1 | J="02-Aug-19"
+r28: A=BRITE | B=Bus | C=2435 | D=45459 | E=23647 | F="03-Sep" | G=2019 | H=2018-09-01 | I=1 | J="03-Sep-19"
+r29: A=BRITE | B=Bus | C=2837 | D=54276 | E=27870 | F="04-Oct" | G=2019 | H=2018-10-01 | I=2 | J="04-Oct-19"
+r30: A=BRITE | B=Bus | C=2399 | D=46240 | E=21306 | F="05-Nov" | G=2019 | H=2018-11-01 | I=2 | J="05-Nov-19"
+r31: A=BRITE | B=Bus | C=2298 | D=44164 | E=17834 | F="06-Dec" | G=2019 | H=2018-12-01 | I=2 | J="06-Dec-19"
+r32: A=BRITE | B=Bus | C=2651 | D=52629 | E=22550 | F="07-Jan" | G=2019 | H=2019-01-01 | I=3 | J="07-Jan-19"
+r33: A=BRITE | B=Bus | C=2302 | D=43998 | E=21019 | F="08-Feb" | G=2019 | H=2019-02-01 | I=3 | J="08-Feb-19"
+r34: A=BRITE | B=Bus | C=2558 | D=47666 | E=22243 | F="09-Mar" | G=2019 | H=2019-03-01 | I=3 | J="09-Mar-19"
+r35: A=BRITE | B=Bus | C=2651 | D=49764 | E=24729 | F="10-Apr" | G=2019 | H=2019-04-01 | I=4 | J="10-Apr-19"
+... sampled rows:
+r454: A=Lake Area Bus (LAB) / Halifax Area Rural Transportation (HART) | B=Bus | C=441 | D=5048 | E=1137 | F="09-Mar" | G=2019 | H=2019-03-01 | I=3 | J="09-Mar-19"
+r578: A=RADAR | B=Bus | C=3905 | D=54666 | E=8197 | F="01-Jul" | G=2019 | H=2018-07-01 | I=1 | J="01-Jul-19"
+r628: A=Blacksburg Transit (BT) | B=Bus | C=10722 | D=108913 | E=568030 | F="08-Feb" | G=2019 | H=2019-02-01 | I=3 | J="08-Feb-19"
+r705: A=Williamsburg Area Transit Authority (WATA) | B=Paratransit | C=751 | D=11361 | E=1174 | F="10-Apr" | G=2019 | H=2019-04-01 | I=4 | J="10-Apr-19"
+r1186: A=Jaunt | B=Bus | C=2361 | D=39280 | E=2899 | F="11-May" | G=2020 | H=2020-05-01 | I=4 | J="11-May-20"
+r1295: A=Virginia Railway Express (VRE) | B=Commuter Rail | C=3774 | D=116558 | E=10102 | F="10-Apr" | G=2020 | H=2020-04-01 | I=4 | J="10-Apr-20"
+r1365: A=Altavista Community Transit System (ACTS) | B=Bus | C=220 | D=3680 | E=1371 | F="08-Feb" | G=2020 | H=2020-02-01 | I=3 | J="08-Feb-20"
+r1462: A=Williamsburg Area Transit Authority (WATA) | B=Bus | C=3905 | D=65808 | E=40084 | F="11-May" | G=2020 | H=2020-05-01 | I=4 | J="11-May-20"
+r1466: A=WMATA | B=Bus | C=0 | D=0 | E=1259961 | F="08-Feb" | G=2020 | H=2020-02-01 | I=3 | J="08-Feb-20"
+r1510: A=Four County Transit | B=Bus | C=2683 | D=54923 | E=8056 | F="09-Mar" | G=2021 | H=2021-03-01 | I=3 | J="09-Mar-21"
+r1721: A=Danville Transit System | B=Paratransit | C=196 | D=2421 | E=379 | F="08-Feb" | G=2021 | H=2021-02-01 | I=3 | J="08-Feb-21"
+r1726: A=Danville Transit System | B=Bus | C=2701 | D=41231 | E=17515 | F="11-May" | G=2021 | H=2021-05-01 | I=4 | J="11-May-21"
+r1861: A=Valley Metro | B=Paratransit | C=2877 | D=51794 | E=5827 | F="12-Jun" | G=2021 | H=2021-06-01 | I=4 | J="12-Jun-21"
+r1909: A=Hampton Roads Transit (HRT) | B=Paratransit | C=12852 | D=276666 | E=23319 | F="09-Mar" | G=2021 | H=2021-03-01 | I=3 | J="09-Mar-21"
+r2203: A=Virginia Regional Transit (VRT) | B=Paratransit | C=76 | D=737 | E=107 | F="03-Sep" | G=2021 | H=2020-09-01 | I=1 | J="03-Sep-21"
+r2486: A=Petersburg Area Transit (PAT) | B=Paratransit | C=329 | D=3582 | E=538 | F="04-Oct" | G=2022 | H=2021-10-01 | I=2 | J="04-Oct-22"
+r2547: A=Bristol Virginia Transit (BVT) | B=Paratransit | C=16 | D=312 | E=76 | F="05-Nov" | G=2022 | H=2021-11-01 | I=2 | J="05-Nov-23"
+r2650: A=DASH | B=Paratransit | C=940 | D=13908 | E=2139 | F="06-Dec" | G=2022 | H=2021-12-01 | I=2 | J="06-Dec-22"
+r2716: A=CUE | B=Bus | C=2824 | D=34984 | E=34627 | F="07-Jan" | G=2022 | H=2022-01-01 | I=3 | J="07-Jan-22"
+r2722: A=Pulaski Area Transit (PAT) | B=Paratransit | C=93 | D=687 | E=166 | F="07-Jan" | G=2022 | H=2022-01-01 | I=3 | J="07-Jan-22"
+r2918: A=OmniRide | B=Paratransit | C=88 | D=729 | E=260 | F="10-Apr" | G=2022 | H=2022-04-01 | I=4 | J="10-Apr-22"
+r3092: A=BRITE | B=Bus | C=3043 | D=59426 | E=14315 | F="01-Jul" | G=2023 | H=2022-07-01 | I=1 | J="01-Jul-23"
+r3318: A=Mountain Lynx Transit | B=Bus | C=4107 | D=44634 | E=15009 | F="11-May" | G=2023 | H=2023-05-01 | I=4 | J="11-May-23"
+r3333: A=Farmville Area Bus (FAB) | B=Paratransit | C=110 | D=1763 | E=438 | F="02-Aug" | G=2023 | H=2022-08-01 | I=1 | J="02-Aug-23"
+r3704: A=Pulaski Area Transit (PAT) | B=Bus | C=1319 | D=17704 | E=1851 | F="01-Jul" | G=2023 | H=2022-07-01 | I=1 | J="01-Jul-23"
+r3896: A=Greater Lynchburg Transit Company (GLTC) | B=Bus | C=5503.95 | D=93383 | E=41237 | F="01-Jul" | G=2024 | H=2023-07-01 | I=1 | J="01-Jul-24"
+r3985: A=Fairfax Connector | B=Bus | C=75284 | D=995425 | E=842984 | F="02-Aug" | G=2024 | H=2023-08-01 | I=1 | J="02-Aug-24"
+r4106: A=Hampton Roads Transit (HRT) | B=Ferryboat | C=489 | D=1392 | E=15346 | F="04-Oct" | G=2024 | H=2023-10-01 | I=2 | J="04-Oct-24"
+r4390: A=OmniRide | B=Paratransit | C=3215 | D=9610 | E=2082 | F="08-Feb" | G=2024 | H=2024-02-01 | I=3 | J="08-Feb-24"
+r4404: A=Williamsburg Area Transit Authority (WATA) | B=Paratransit | C=871 | D=11243 | E=1328 | F="08-Feb" | G=2024 | H=2024-02-01 | I=3 | J="08-Feb-24"
+... last rows:
+r4467: A=PONY Express | B=Bus | C=0 | D=0 | E=0 | F="09-Mar" | G=2024 | H=2024-03-01 | I=3 | J="09-Mar-24"
+r4468: A=Virginia Regional Transit (VRT) | B=Bus | C=5533 | D=85594 | E=16122 | F="09-Mar" | G=2024 | H=2024-03-01 | I=3 | J="09-Mar-24"
+r4469: A=Virginia Regional Transit (VRT) | B=Paratransit | C=9.4 | D=83 | E=11 | F="09-Mar" | G=2024 | H=2024-03-01 | I=3 | J="09-Mar-24"
+r4470: A=Williamsburg Area Transit Authority (WATA) | B=Bus | C=4004 | D=75913 | E=72684 | F="09-Mar" | G=2024 | H=2024-03-01 | I=3 | J="09-Mar-24"
+r4471: A=Williamsburg Area Transit Authority (WATA) | B=Paratransit | C=899 | D=11062 | E=1368 | F="09-Mar" | G=2024 | H=2024-03-01 | I=3 | J="09-Mar-24"
+r4472: A=WMATA | B=Bus | C=62715 | D=622412 | E=1180253 | F="09-Mar" | G=2024 | H=2024-03-01 | I=3 | J="09-Mar-24"
+r4473: A=WMATA | B=Heavy Rail | C=120294 | D=2782594 | E=5564573 | F="09-Mar" | G=2024 | H=2024-03-01 | I=3 | J="09-Mar-24"
+r4474: A=WMATA | B=Paratransit | C=16845 | D=198529 | E=14707 | F="09-Mar" | G=2024 | H=2024-03-01 | I=3 | J="09-Mar-24"
+... column profiles (data rows below Excel row 1):
+  A [Grantee]: {"non_empty": 4473, "distinct": 43, "top_values": {"Hampton Roads Transit (HRT)": 276, "WMATA": 207, "Greater Richmond Transit Company (GRTC)": 183, "Williamsburg Area Transit Authority (WATA)": 162, "Arlington Transit (ART)": 138, "Blacksburg Transit (BT)": 138}}
+  B [Transit Mode]: {"non_empty": 4473, "distinct": 7, "value_counts": {"Bus": 2763, "Paratransit": 1389, "Commuter Rail": 69, "Ferryboat": 69, "Heavy Rail": 69, "Light Rail": 69, "Bus Rapid Transit": 45}}
+  C [Revenue Hours]: {"non_empty": 4461, "numeric": 4461, "min": "0", "max": "124751", "sum": "29394357.42", "distinct": 3063, "top_values": {"0": 204, "240": 21, "264": 20, "252": 16, "462": 15, "440": 13}}
+  D [Revenue Miles]: {"non_empty": 4461, "numeric": 4461, "min": "0", "max": "2886177", "sum": "424152090.4", "distinct": 4110, "top_values": {"0": 201, "1402": 4, "1261": 3, "1616": 3, "171598": 3, "1736": 3}}
+  E [Ridership]: {"non_empty": 4461, "numeric": 4461, "min": "0", "max": "9143680", "sum": "629157556", "distinct": 3957, "top_values": {"0": 57, "1150": 5, "1003": 4, "105": 4, "110": 4, "1167": 4}}
+  F [Month]: {"non_empty": 4473, "distinct": 12, "value_counts": {"\"07-Jan\"": 390, "\"08-Feb\"": 390, "\"09-Mar\"": 390, "\"01-Jul\"": 389, "\"02-Aug\"": 389, "\"03-Sep\"": 389, "\"04-Oct\"": 389, "\"05-Nov\"": 389, "\"06-Dec\"": 389, "\"10-Apr\"": 323, "\"11-May\"": 323, "\"12-Jun\"": 323}}
+  G [Year]: {"non_empty": 4473, "numeric": 4473, "min": "2019", "max": "2024", "sum": "9041892", "distinct": 6, "value_counts": {"2023": 804, "2022": 786, "2021": 780, "2020": 756, "2019": 744, "2024": 603}}
+  H [Date]: {"non_empty": 4473, "date_min": "2018-07-01", "date_max": "2024-03-01", "distinct": 69, "top_values": {"2022-07-01": 67, "2022-08-01": 67, "2022-09-01": 67, "2022-10-01": 67, "2022-11-01": 67, "2022-12-01": 67}}
+  I [Quarter]: {"non_empty": 4473, "numeric": 4473, "min": "1", "max": "4", "sum": "10887", "distinct": 4, "value_counts": {"3": 1170, "1": 1167, "2": 1167, "4": 969}}
+  J [Month - Fiscal Year]: {"non_empty": 4473, "distinct": 67, "top_values": {"\"03-Sep-23\"": 132, "\"05-Nov-23\"": 132, "\"01-Jul-23\"": 67, "\"01-Jul-24\"": 67, "\"02-Aug-23\"": 67, "\"02-Aug-24\"": 67}}

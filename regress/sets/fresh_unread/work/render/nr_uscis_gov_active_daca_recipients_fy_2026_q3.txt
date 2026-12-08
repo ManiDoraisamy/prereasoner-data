@@ -1,0 +1,345 @@
+FILE nr_uscis_gov_active_daca_recipients_fy_2026_q3.xlsx (Excel workbook) with 7 sheet(s): ["Current_DACA_Pop_Rounded_FY26", "Demographics_FY26_COB", "Demographics_FY26_State", "Demographics_FY26_CBSA", "Demographics_FY26_Sex", "Demographics_FY26_Age", "Demographics_FY26_MaritalStat"]
+
+### Sheet "Current_DACA_Pop_Rounded_FY26": 41 rows x 2 columns (Excel rows 1..41, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Count of Active DACA Recipients
+r2: A=By Month of Current DACA Expiration
+r3: A=As of June 30, 2026
+r4: A=Month of Current DACA Expiration | B=Active DACA Recipients (Rounded)
+r5: A=TOTAL 1 | B=436350
+r6: A=2026-06-01 | B=870
+r7: A=2026-07-01 | B=14170
+r8: A=2026-08-01 | B=16780
+r9: A=2026-09-01 | B=16510
+r10: A=2026-10-01 | B=18480
+r11: A=2026-11-01 | B=16000
+r12: A=2026-12-01 | B=20050
+r13: A=2027-01-01 | B=27050
+r14: A=2027-02-01 | B=4640
+r15: A=2027-03-01 | B=38100
+r16: A=2027-04-01 | B=31540
+r17: A=2027-05-01 | B=19880
+r18: A=2027-06-01 | B=22610
+r19: A=2027-07-01 | B=24390
+r20: A=2027-08-01 | B=18340
+r21: A=2027-09-01 | B=19460
+r22: A=2027-10-01 | B=20760
+r23: A=2027-11-01 | B=6530
+r24: A=2027-12-01 | B=6430
+r25: A=2028-01-01 | B=6710
+r26: A=2028-02-01 | B=4900
+r27: A=2028-03-01 | B=6540
+r28: A=2028-04-01 | B=6140
+r29: A=2028-05-01 | B=3060
+r30: A=2028-06-01 | B=66400
+r31: A=Reference:
+r32: A=1 Totals may not sum due to rounding.
+r33: A=Notes:
+r34: A=1) The report reflects the most up-to-date estimate available at the time the database is ...
+r35: A=2) Counts may differ from previous periods due to system updates and post-adjudicative out...
+r36: A=3) This report reflects the number of individuals with DACA expiration on or after June 30...
+r37: A=4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are ...
+r38: A=5) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms
+r39: A=Source:
+r40: A=Department of Homeland Security, U.S. Citizenship and Immigration Services, Chief Data and...
+r41: A=ELIS, CLAIMS3, queried 7/2026, PAER0021785
+
+### Sheet "Demographics_FY26_COB": 115 rows x 4 columns (Excel rows 1..115, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Count of Active DACA Recipients
+r2: A=By Country of Birth
+r3: A=As of June 30, 2026
+r4: A=Country of Birth1 | B=Count (Rounded)2 | C=Country of Birth1 | D=Count (Rounded)2
+r5: A=Total | D=436350
+r6: A=Mexico | B=356210 | C=El Salvador | D=17340
+r7: A=Guatemala | B=11740 | C=Honduras | D=10750
+r8: A=Peru | B=3560 | C=South Korea | D=3410
+r9: A=Brazil | B=2990 | C=Ecuador | D=2810
+r10: A=Colombia | B=2270 | C=Argentina | D=2070
+r11: A=Philippines | B=1830 | C=Jamaica | D=1350
+r12: A=Venezuela | B=1300 | C=India | D=1220
+r13: A=Dominican Republic | B=1080 | C=Uruguay | D=1050
+r14: A=Trinidad and Tobago | B=850 | C=Nicaragua | D=830
+r15: A=Bolivia | B=820 | C=Costa Rica | D=750
+r16: A=Chile | B=700 | C=Pakistan | D=640
+r17: A=Nigeria | B=620 | C=Unknown | D=560
+r18: A=Poland | B=550 | C=Guyana | D=440
+r19: A=Canada | B=410 | C=Indonesia | D=390
+r20: A=Belize | B=390 | C=Kenya | D=340
+r21: A=China | B=310 | C=Bangladesh | D=260
+r22: A=Ghana | B=260 | C=Portugal | D=240
+r23: A=Mongolia | B=230 | C=United Kingdom | D=230
+r24: A=Panama | B=220 | C=United States | D=200
+r25: A=Italy | B=200 | C=Israel | D=160
+r26: A=The Bahamas | B=150 | C=Albania | D=150
+r27: A=Taiwan | B=120 | C=Zambia | D=110
+r28: A=Saint Lucia | B=110 | C=Jordan | D=110
+r29: A=Germany | B=110 | C=Republic of Turkiye | D=100
+r30: A=Saudi Arabia | B=100 | C=Hong Kong | D=100
+r31: A=Thailand | B=90 | C=Haiti | D=90
+r32: A=South Africa | B=90 | C=United Arab Emirates | D=90
+r33: A=Paraguay | B=90 | C=Egypt | D=80
+r34: A=France | B=80 | C=Senegal | D=80
+r35: A=Armenia | B=80 | C=Japan | D=80
+r36: A=Ukraine | B=80 | C=Malaysia | D=70
+r37: A=Sri Lanka | B=70 | C=Cameroon | D=70
+r38: A=Zimbabwe | B=70 | C=Korea | D=70
+r39: A=Russia | B=60 | C=Lithuania | D=60
+r40: A=The Gambia | B=60 | C=Morocco | D=60
+r41: A=Saint Vincent and the Grenadines | B=60 | C=Spain | D=60
+r42: A=Greece | B=50 | C=Grenada | D=50
+r43: A=Sierra Leone | B=50 | C=Romania | D=50
+r44: A=Barbados | B=50 | C=Cote d'Ivoire | D=50
+r45: A=Lebanon | B=50 | C=Suriname | D=50
+r46: A=Tanzania | B=50 | C=Malawi | D=50
+r47: A=Czech Repubic | B=40 | C=Hungary | D=40
+r48: A=Iran | B=40 | C=Uganda | D=40
+r49: A=Tonga | B=40 | C=Fiji | D=40
+r50: A=North Macedonia | B=40 | C=Antigua and Barbuda | D=30
+r51: A=Bulgaria | B=30 | C=New Zealand | D=30
+r52: A=Montenegro | B=30 | C=Vietnam | D=30
+r53: A=Nepal | B=30 | C=Norfolk Island | D=30
+r54: A=Cambodia | B=30 | C=Australia | D=30
+r55: A=Kuwait | B=30 | C=Democratic Republic of the Congo | D=30
+r56: A=Netherlands | B=30 | C=Cabo Verde | D=20
+r57: A=Turks and Caicos Islands | B=20 | C=Mali | D=20
+r58: A=Singapore | B=20 | C=Ethiopia | D=20
+r59: A=Samoa | B=20 | C=Togo | D=20
+r60: A=Angola | B=20 | C=Qatar | D=20
+r61: A=Slovakia | B=20 | C=Saint Kitts and Nevis | D=20
+r62: A=Austria | B=20 | C=Uzbekistan | D=20
+r63: A=Gabon | B=20 | C=British Virgin Islands | D=20
+r64: A=Sweden | B=10 | C=Estonia | D=10
+r65: A=Botswana | B=10 | C=Serbia | D=10
+r66: A=Belgium | B=10 | C=STATE OF PALESTINE | D=10
+r67: A=Yugoslavia | B=10 | C=Ireland | D=10
+r68: A=Bermuda | B=10 | C=Bahrain | D=10
+r69: A=Cayman Islands | B=10 | C=Republic of the Congo | D=10
+r70: A=Algeria | B=10 | C=Benin | D=10
+r71: A=Niger | B=10 | C=Liberia | D=10
+r72: A=Azerbaijan | B=10 | C=Switzerland | D=10
+r73: A=Yemen | B=10 | C=Netherlands Antilles | D=10
+r74: A=Denmark | B=10 | C=Laos | D=10
+r75: A=Syria | B=10 | C=Slovenia | D=10
+r76: A=Iraq | B=10 | C=Montserrat | D=10
+r77: A=Madagascar | B=10 | C=Belarus | D=10
+r78: A=Oman | B=10 | C=Georgia | D=10
+r79: A=Burkina Faso | B=10 | C=Somalia | D=10
+r80: A=Afghanistan | B=10 | C=Dominica | D=10
+r81: A=Croatia | B=10 | C=Burundi | D=10
+r82: A=Libya | B=10 | C=Sint Maarten | D=10
+r83: A=Namibia | B=10 | C=Latvia | D=10
+r84: A=Chad | B=D | C=Lesotho | D=D
+r85: A=Moldova | B=D | C=Norway | D=D
+r86: A=Kyrgyzstan | B=D | C=Kazakhstan | D=D
+r87: A=Sudan | B=D | C=Mauritius | D=D
+r88: A=Macau | B=D | C=Mauritania | D=D
+r89: A=Bosnia and Herzegovina | B=D | C=Soviet Union | D=D
+r90: A=Luxembourg | B=D | C=Palau | D=D
+r91: A=Marshall Islands | B=D | C=Tajikistan | D=D
+r92: A=Martinique | B=D | C=Aruba | D=D
+r93: A=Eswatini | B=D | C=Tuvalu | D=D
+r94: A=Cyprus | B=D | C=Tunisia | D=D
+r95: A=Saint Martin | B=D | C=Anguilla | D=D
+r96: A=Rwanda | B=D | C=Finland | D=D
+r97: A=U.S. Virgin Islands | B=D | C=Equatorial Guinea | D=D
+r98: A=Curacao | B=D | C=Malta | D=D
+r99: A=Czechoslovakia | B=D | C=Cuba | D=D
+r100: A=Guadeloupe | B=D | C=Federated States of Micronesia | D=D
+r101: A=Brunei | B=D | C=Not available | D=210
+r102: A=Table Key:
+r103: A=D Disclosure standards not met
+r104: A=References
+r105: A=1 Country of birth reflects the country of birth reported on form I-821D.
+r106: A=2 Totals may not sum due to rounding.
+r107: A=Notes:
+r108: A=1) The report reflects the most up-to-date estimate available at the time the database is ...
+r109: A=2) Counts may differ from previous periods due to system updates and post-adjudicative out...
+r110: A=3) This report reflects the number of individuals with DACA expiration on or after June 30...
+r111: A=4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are ...
+r112: A=5) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms
+r113: A=Source:
+r114: A=Department of Homeland Security, U.S. Citizenship and Immigration Services, Chief Data and...
+r115: A=ELIS, CLAIMS3, queried 7/2026, PAER0021785
+
+### Sheet "Demographics_FY26_State": 47 rows x 4 columns (Excel rows 1..47, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Count of Active DACA Recipients
+r2: A=By State or Territory
+r3: A=As of June 30, 2026
+r4: A=State or Territory of Residence | B=Count (Rounded)1 | C=State or Territory of Residence | D=Count (Rounded)1
+r5: A=Total | D=436350
+r6: A=California | B=123560 | C=Texas | D=72370
+r7: A=Illinois | B=23130 | C=North Carolina | D=17090
+r8: A=Florida | B=16890 | C=New York | D=16700
+r9: A=Arizona | B=16200 | C=Georgia | D=14070
+r10: A=Washington | B=11300 | C=New Jersey | D=10490
+r11: A=Colorado | B=9720 | C=Nevada | D=8720
+r12: A=Oregon | B=6570 | C=Virginia | D=6290
+r13: A=Indiana | B=6240 | C=Utah | D=5780
+r14: A=Maryland | B=5450 | C=Tennessee | D=5310
+r15: A=Wisconsin | B=4430 | C=Oklahoma | D=4370
+r16: A=South Carolina | B=4210 | C=Michigan | D=3590
+r17: A=Minnesota | B=3550 | C=Kansas | D=3550
+r18: A=New Mexico | B=3530 | C=Massachusetts | D=3480
+r19: A=Pennsylvania | B=3210 | C=Alabama | D=3090
+r20: A=Arkansas | B=3080 | C=Ohio | D=2850
+r21: A=Connecticut | B=2350 | C=Missouri | D=2100
+r22: A=Nebraska | B=2020 | C=Idaho | D=1890
+r23: A=Kentucky | B=1870 | C=Iowa | D=1710
+r24: A=Louisiana | B=1220 | C=Mississippi | D=980
+r25: A=Delaware | B=960 | C=Rhode Island | D=560
+r26: A=District Of Columbia | B=400 | C=Wyoming | D=330
+r27: A=Hawaii | B=300 | C=South Dakota | D=160
+r28: A=New Hampshire | B=160 | C=West Virginia | D=120
+r29: A=North Dakota | B=100 | C=Montana | D=70
+r30: A=Maine | B=60 | C=Puerto Rico | D=60
+r31: A=Alaska | B=50 | C=Vermont | D=20
+r32: A=Virgin Islands | B=20 | C=Northern Marianas Island | D=10
+r33: A=Guam | B=D | C=American Samoa | D=D
+r34: A=Armed Forces In The Americas Excluding Canada | B=D | C=Not available | D=20
+r35: A=Table Key:
+r36: A=D Disclosure standards not met
+r37: A=Reference:
+r38: A=1 Totals may not sum due to rounding.
+r39: A=Notes:
+r40: A=1) The report reflects the most up-to-date estimate available at the time the database is ...
+r41: A=2) Counts may differ from previous periods due to system updates and post-adjudicative out...
+r42: A=3) This report reflects the number of individuals with DACA expiration on or after June 30...
+r43: A=4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are ...
+r44: A=5) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms
+r45: A=Source:
+r46: A=Department of Homeland Security, U.S. Citizenship and Immigration Services, Chief Data and...
+r47: A=ELIS, CLAIMS3, queried 7/2026, PAER0021785
+
+### Sheet "Demographics_FY26_CBSA": 51 rows x 4 columns (Excel rows 1..51, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Count of Active DACA Recipients
+r2: A=By Core Based Statistical Area
+r3: A=As of June 30, 2026
+r4: A=Core Based Statistical Area1 | B=Count (Rounded)2 | C=Core Based Statistical Area1 | D=Count (Rounded)2
+r5: A=Total | D=436350
+r6: A=Los Angeles-Long Beach-Anaheim, CA | B=51570 | C=Non-CBSA | D=27630
+r7: A=New York-Newark-Jersey City, NY-NJ | B=23890 | C=Dallas-Fort Worth-Arlington, TX | D=23210
+r8: A=Houston-Pasadena-The Woodlands, TX | B=22640 | C=Chicago-Naperville-Elgin, IL-IN | D=21770
+r9: A=Riverside-San Bernardino-Ontario, CA | B=17720 | C=Phoenix-Mesa-Chandler, AZ | D=14230
+r10: A=Atlanta-Sandy Springs-Roswell, GA | B=9800 | C=San Francisco-Oakland-Fremont, CA | D=8170
+r11: A=Washington-Arlington-Alexandria, DC-VA-MD-WV | B=7340 | C=Las Vegas-Henderson-North Las Vegas, NV | D=6950
+r12: A=San Diego-Chula Vista-Carlsbad, CA | B=6810 | C=Denver-Aurora-Centennial, CO | D=6080
+r13: A=San Jose-Sunnyvale-Santa Clara, CA | B=5350 | C=Austin-Round Rock-San Marcos, TX | D=5070
+r14: A=Seattle-Tacoma-Bellevue, WA | B=5020 | C=McAllen-Edinburg-Mission, TX | D=4740
+r15: A=Fresno, CA | B=4140 | C=Portland-Vancouver-Hillsboro, OR-WA | D=4060
+r16: A=Charlotte-Concord-Gastonia, NC-SC | B=4060 | C=Sacramento-Roseville-Folsom, CA | D=4020
+r17: A=Bakersfield-Delano, CA | B=3660 | C=San Antonio-New Braunfels, TX | D=3430
+r18: A=Philadelphia-Camden-Wilmington, PA-NJ-DE-MD | B=3020 | C=Salt Lake City-Murray, UT | D=3000
+r19: A=Indianapolis-Carmel-Greenwood, IN | B=2760 | C=Minneapolis-St. Paul-Bloomington, MN-WI | D=2750
+r20: A=Oxnard-Thousand Oaks-Ventura, CA | B=2690 | C=Boston-Cambridge-Newton, MA-NH | D=2590
+r21: A=Raleigh-Cary, NC | B=2440 | C=Visalia, CA | D=2440
+r22: A=Stockton-Lodi, CA | B=2420 | C=Kansas City, MO-KS | D=2280
+r23: A=Nashville-Davidson--Murfreesboro--Franklin, TN | B=2140 | C=Modesto, CA | D=2120
+r24: A=Oklahoma City, OK | B=2050 | C=Santa Maria-Santa Barbara, CA | D=2020
+r25: A=Salinas, CA | B=1900 | C=Milwaukee-Waukesha, WI | D=1770
+r26: A=Albuquerque, NM | B=1680 | C=Baltimore-Columbia-Towson, MD | D=1640
+r27: A=Santa Rosa-Petaluma, CA | B=1580 | C=Winston-Salem, NC | D=1580
+r28: A=Detroit-Warren-Dearborn, MI | B=1550 | C=Salem, OR | D=1410
+r29: A=Yakima, WA | B=1400 | C=Brownsville-Harlingen, TX | D=1390
+r30: A=Greensboro-High Point, NC | B=1390 | C=Merced, CA | D=1370
+r31: A=Tulsa, OK | B=1350 | C=Columbus, OH | D=1350
+r32: A=Kennewick-Richland, WA | B=1350 | C=Reno, NV | D=1320
+r33: A=Memphis, TN-MS-AR | B=1210 | C=Tucson, AZ | D=1150
+r34: A=Durham-Chapel Hill, NC | B=1140 | C=Fayetteville-Springdale-Rogers, AR | D=1130
+r35: A=Provo-Orem-Lehi, UT | B=1110 | C=Vallejo, CA | D=1070
+r36: A=Omaha, NE-IA | B=1060 | C=Other CBSA | D=78180
+r37: A=Non CBSA | B=180 | C=Not available | D=20
+r38: A=Table Key
+r39: A=D Disclosure standards not met
+r40: A=References:
+r41: A=1Core Based Statistical Areas (CBSA) at the time of most recent adjudication. CBSAs are de...
+r42: A=2 Totals may not sum due to rounding.
+r43: A=Notes:
+r44: A=1) The report reflects the most up-to-date estimate available at the time the database is ...
+r45: A=2) Counts may differ from previous periods due to system updates and post-adjudicative out...
+r46: A=3) This report reflects the number of individuals with DACA expiration on or after June 30...
+r47: A=4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are ...
+r48: A=5) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms
+r49: A=Source:
+r50: A=Department of Homeland Security, U.S. Citizenship and Immigration Services, Chief Data and...
+r51: A=ELIS, CLAIMS3, queried 7/2026, PAER0021785
+
+### Sheet "Demographics_FY26_Sex": 19 rows x 2 columns (Excel rows 1..19, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Count of Active DACA Recipients
+r2: A=By Sex
+r3: A=As of June 30, 2026
+r4: A=Sex | B=Count (Rounded)1
+r5: A=Total | B=436350
+r6: A=Female | B=239360
+r7: A=Male | B=196310
+r8: A=Not Available | B=680
+r9: A=Reference:
+r10: A=1 Totals may not sum due to rounding.
+r11: A=Notes:
+r12: A=1) The report reflects the most up-to-date estimate available at the time the database is ...
+r13: A=2) Counts may differ from previous periods due to system updates and post-adjudicative out...
+r14: A=3) This report reflects the number of individuals with DACA expiration on or after June 30...
+r15: A=4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are ...
+r16: A=5) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms
+r17: A=Source:
+r18: A=Department of Homeland Security, U.S. Citizenship and Immigration Services, Chief Data and...
+r19: A=ELIS, CLAIMS3, queried 7/2026, PAER0021785
+
+### Sheet "Demographics_FY26_Age": 28 rows x 2 columns (Excel rows 1..28, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Count of Active DACA Recipients
+r2: A=By Age on June 30, 2026
+r3: A=As of June 30, 2026
+r4: A=Age | B=Count (Rounded)1
+r5: A=Total | B=436350
+r6: A=19-20 | B=60
+r7: A=21-25 | B=27460
+r8: A=26-30 | B=152960
+r9: A=31-35 | B=139180
+r10: A=36-40 | B=87850
+r11: A=41-45 | B=28830
+r12: A=Not available | B=10
+r13: A=Average Age | B=32.3
+r14: A=Median Age | B=32
+r15: A=Interquartile Range | B=28.0 to 36.0
+r16: A=Table Key
+r17: A=D Disclosure standards not met
+r18: A=Reference:
+r19: A=1 Totals may not sum due to rounding.
+r20: A=Notes:
+r21: A=1) The report reflects the most up-to-date estimate available at the time the database is ...
+r22: A=2) Counts may differ from previous periods due to system updates and post-adjudicative out...
+r23: A=3) This report reflects the number of individuals with DACA expiration on or after June 30...
+r24: A=4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are ...
+r25: A=5) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms
+r26: A=Source:
+r27: A=Department of Homeland Security, U.S. Citizenship and Immigration Services, Chief Data and...
+r28: A=ELIS, CLAIMS3, queried 7/2026, PAER0021785
+
+### Sheet "Demographics_FY26_MaritalStat": 22 rows x 2 columns (Excel rows 1..22, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Count of Active DACA Recipients
+r2: A=By Marital Status
+r3: A=As of June 30, 2026
+r4: A=Marital Status | B=Count (Rounded)1
+r5: A=Total | B=436350
+r6: A=Single | B=281310
+r7: A=Married | B=139150
+r8: A=Divorced | B=14280
+r9: A=Widowed | B=610
+r10: A=Not available | B=1000
+r11: A=Reference:
+r12: A=1 Totals may not sum due to rounding.
+r13: A=Notes:
+r14: A=1) The report reflects the most up-to-date estimate available at the time the database is ...
+r15: A=2) Counts may differ from previous periods due to system updates and post-adjudicative out...
+r16: A=3) This report reflects the number of individuals with DACA expiration on or after June 30...
+r17: A=4) Individuals who have obtained Lawful Permanent Resident status or U.S. citizenship are ...
+r18: A=5) Marital status reflects the DACA recipient's marital status as of the most recent adjud...
+r19: A=6) For a complete list of USCIS forms and descriptions, visit: https://www.uscis.gov/forms
+r20: A=Source:
+r21: A=Department of Homeland Security, U.S. Citizenship and Immigration Services, Chief Data and...
+r22: A=ELIS, CLAIMS3, queried 7/2026, PAER0021785

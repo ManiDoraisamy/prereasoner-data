@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_administrative_service_and_support_perso",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_administrative_service_and_support_perso#1",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_administrative_service_and_support_perso.xlsx', sheet_name='Table 18', header=None)\n\n# Find CITIES and TOWNS markers\ncities_idx = df[df[1].astype(str).str.strip() == 'CITIES'].index[0]\ntowns_idx = df[df[1].astype(str).str.strip() == 'TOWNS'].index[0]\n\ncities_df = df.iloc[cities_idx + 1:towns_idx].copy()\ntotals = pd.to_numeric(cities_df[28], errors='coerce')\nresult = int((totals > 500).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_administrative_service_and_support_perso#2",
+   "answer": "8.537",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_administrative_service_and_support_perso.xlsx', sheet_name='Table 18', header=None)\n\nstart_idx = df[df[1].astype(str).str.strip() == 'VOCATIONAL TECHNICAL CENTERS'].index[0]\nend_idx = df[df[1].astype(str).str.strip() == 'OTHER PROGRAMS'].index[0]\n\nvoc_df = df.iloc[start_idx + 1:end_idx].copy()\ntotals = pd.to_numeric(voc_df[28], errors='coerce')\nresult = float(totals.mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_administrative_service_and_support_perso#3",
+   "answer": "95.27",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_administrative_service_and_support_perso.xlsx', sheet_name='Table 18', header=None)\n\nstart_idx = df[df[1].astype(str).str.strip() == \"GOVERNOR'S SCHOOLS\"].index[0]\nend_idx = df[df[1].astype(str).str.strip() == 'SPECIAL EDUCATION PROGRAMS'].index[0]\n\ngov_df = df.iloc[start_idx + 1:end_idx].copy()\ntotals = pd.to_numeric(gov_df[28], errors='coerce')\nresult = float(round(totals.sum(), 2))"
+  },
+  {
+   "id": "nr_data_virginia_gov_administrative_service_and_support_perso#4",
+   "answer": "195.92",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_administrative_service_and_support_perso.xlsx', sheet_name='Table 18', header=None)\n\nstart_idx = df[df[1].astype(str).str.strip() == 'SPECIAL EDUCATION PROGRAMS'].index[0]\nend_idx = df[df[1].astype(str).str.strip() == 'VOCATIONAL TECHNICAL CENTERS'].index[0]\n\nspec_df = df.iloc[start_idx + 1:end_idx].copy()\ntotals = pd.to_numeric(spec_df[28], errors='coerce')\nresult = float(round(totals.sum(), 2))"
+  },
+  {
+   "id": "nr_data_virginia_gov_administrative_service_and_support_perso#5",
+   "answer": "[\"Virginia Beach\", \"Chesapeake\", \"Newport News\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_administrative_service_and_support_perso.xlsx', sheet_name='Table 18', header=None)\n\ncities_idx = df[df[1].astype(str).str.strip() == 'CITIES'].index[0]\ntowns_idx = df[df[1].astype(str).str.strip() == 'TOWNS'].index[0]\n\ncities_df = df.iloc[cities_idx + 1:towns_idx].copy()\ncities_df['total'] = pd.to_numeric(cities_df[28], errors='coerce')\ntop3 = cities_df.sort_values(by='total', ascending=False).head(3)\nresult = [str(x).strip() for x in top3[1].tolist()]"
+  },
+  {
+   "id": "nr_data_virginia_gov_administrative_service_and_support_perso#6",
+   "answer": "West Point",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_administrative_service_and_support_perso.xlsx', sheet_name='Table 18', header=None)\n\ntowns_idx = df[df[1].astype(str).str.strip() == 'TOWNS'].index[0]\nstate_idx = df[df[1].astype(str).str.contains('State \\(School divisions', na=False)].index[0]\n\ntowns_df = df.iloc[towns_idx + 1:state_idx].copy()\ntowns_df['total'] = pd.to_numeric(towns_df[28], errors='coerce')\ntargets = towns_df[towns_df[1].astype(str).str.strip().isin(['Colonial Beach', 'West Point'])]\nresult = str(targets.sort_values(by='total', ascending=False).iloc[0][1]).strip()"
+  }
+ ]
+}

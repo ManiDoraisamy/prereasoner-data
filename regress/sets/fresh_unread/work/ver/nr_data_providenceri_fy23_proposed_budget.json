@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_providenceri_fy23_proposed_budget",
+ "answers": [
+  {
+   "id": "nr_data_providenceri_fy23_proposed_budget#1",
+   "answer": "226",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy23_proposed_budget.csv')\nresult = int((df['Acct-Div'] == 'Public Safety').sum())"
+  },
+  {
+   "id": "nr_data_providenceri_fy23_proposed_budget#2",
+   "answer": "274708",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy23_proposed_budget.csv')\nresult = int(df['2024-Forecast'].sum())"
+  },
+  {
+   "id": "nr_data_providenceri_fy23_proposed_budget#3",
+   "answer": "0",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy23_proposed_budget.csv')\nresult = round(df['2023-Recommend'].mean())"
+  },
+  {
+   "id": "nr_data_providenceri_fy23_proposed_budget#4",
+   "answer": "-4200964",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy23_proposed_budget.csv')\nresult = int(df['2020-Actual'].sum())"
+  },
+  {
+   "id": "nr_data_providenceri_fy23_proposed_budget#5",
+   "answer": "[\"Public Safety\", \"Department of Public Works\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy23_proposed_budget.csv')\nresult = df['Acct-Div'].value_counts().nlargest(2).index.tolist()"
+  },
+  {
+   "id": "nr_data_providenceri_fy23_proposed_budget#6",
+   "answer": "Sustainability",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_providenceri_fy23_proposed_budget.csv')\nresult = df['Acct-Div'].value_counts().idxmin()"
+  }
+ ]
+}

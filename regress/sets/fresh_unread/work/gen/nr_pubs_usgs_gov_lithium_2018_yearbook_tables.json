@@ -1,0 +1,66 @@
+{
+ "id": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables",
+ "file": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx",
+ "questions": [
+  {
+   "question": "What was the total quantity in metric tons of lithium carbonate imported by the United States in 2018 from countries that shipped at least 500 metric tons?",
+   "sheet": "T3",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "17065",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx', sheet_name='T3', header=None)\n# Lithium carbonate section runs from row index 8 to row index 19 (Excel r9 to r20)\n# Col A is country, Col G is 2018 gross weight (metric tons)\nsub = df.iloc[8:20][[0, 6]].dropna()\n# Convert Col G to numeric, coercing errors (like '--' or '(3)')\nsub[6] = pd.to_numeric(sub[6], errors='coerce').fillna(0)\nresult = float(sub[sub[6] >= 500][6].sum())\nif result.is_integer():\n    result = int(result)",
+   "qid": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables#1"
+  },
+  {
+   "question": "average 2018 lithium hydroxide export value in thousands across all destinations receiving at least 100 metric tons",
+   "sheet": "T2",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10287.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx', sheet_name='T2', header=None)\n# Lithium hydroxide runs rows 29 to 53 (Excel r30 to r54)\nsub = df.iloc[29:54][[0, 6, 8]].dropna(subset=[0])\nsub[6] = pd.to_numeric(sub[6], errors='coerce').fillna(0)\nsub[8] = pd.to_numeric(sub[8], errors='coerce').fillna(0)\nfiltered = sub[sub[6] >= 100]\nresult = float(filtered[8].mean())",
+   "qid": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables#2"
+  },
+  {
+   "question": "how many countries bought over 50 metric tons of us lithium hydroxide in 2017",
+   "sheet": "T2",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx', sheet_name='T2', header=None)\n# Lithium hydroxide rows: 29 to 53 (Excel r30 to r54)\nsub = df.iloc[29:54][[0, 2]].dropna(subset=[0])\nsub[2] = pd.to_numeric(sub[2], errors='coerce').fillna(0)\nresult = int((sub[2] > 50).sum())",
+   "qid": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables#3"
+  },
+  {
+   "question": "What was the average annual production of lithium carbonate in Chile, in metric tons of gross weight, from 2014 through 2018?",
+   "sheet": "T4",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "67583",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx', sheet_name='T4', header=None)\n# Excel row 14 (index 13): Lithium carbonate under Chile\n# Columns: C (idx 2) = 2014, E (idx 4) = 2015, G (idx 6) = 2016, I (idx 8) = 2017, K (idx 10) = 2018\nvals = [df.iloc[13, col] for col in [2, 4, 6, 8, 10]]\nvals = [float(v) for v in vals]\nresult = float(sum(vals) / len(vals))\nif result.is_integer():\n    result = int(result)",
+   "qid": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables#4"
+  },
+  {
+   "question": "Which three countries were the leading sources of US lithium carbonate imports by gross weight in 2018?",
+   "sheet": "T3",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"Argentina\", \"Chile\", \"China\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx', sheet_name='T3', header=None)\n# Excel rows 9 to 20 (index 8 to 19)\nsub = df.iloc[8:20][[0, 6]].dropna(subset=[0]).copy()\nsub[6] = pd.to_numeric(sub[6], errors='coerce').fillna(0)\ntop3 = sub.sort_values(by=6, ascending=False).head(3)\nresult = top3[0].tolist()",
+   "qid": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables#5"
+  },
+  {
+   "question": "did us lithium imports exceed exports in 2018",
+   "sheet": "T1",
+   "kind": "comparison",
+   "style": "terse",
+   "answer_type": "yes_no",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx', sheet_name='T1', header=None)\n# 2018 is in column K (index 10)\n# row index 8: Exports2, row index 9: Imports2\nexports_2018 = float(df.iloc[8, 10])\nimports_2018 = float(df.iloc[9, 10])\nresult = 'yes' if imports_2018 > exports_2018 else 'no'",
+   "qid": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables#6"
+  }
+ ]
+}

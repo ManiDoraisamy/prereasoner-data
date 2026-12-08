@@ -20,6 +20,9 @@ Our own sets and records are tracked under regress/sets/ (sets/README.md); the p
                               110 on 20 from FJ-0187), read for totals only by regress/run_frozen.py --set judge, never
                               for development
   fresh_frozen(), fresh_unseen()  the frozen sets on other such workbooks, read only by regress/run_frozen.py
+  fresh_unread()              the never-read set (sets/fresh_unread, 2026-12-08): fresh dev's fifth round on public
+                              federal, state, county and city workbooks, moved there whole before any question was read;
+                              read for totals only by regress/run_frozen.py --set unread, never for development
   messy()                     regress/messy_cases.py's dev split on its seeded workbooks
   semtab_2t()                 SemTab's Tough Tables, Wikidata version (180 tables, cell and column ground truth, the
                               type hierarchy), scored by semtab_cea_score and semtab_cta_score as SemTab 2020's own
@@ -578,7 +581,8 @@ FRESH_DEV = SETS / "fresh_dev"
 FRESH_FROZEN = SETS / "fresh_frozen"
 FRESH_UNSEEN = SETS / "fresh_unseen"
 FRESH_JUDGE = SETS / "fresh_judge"
-FRESH_ROOTS = {"fd": FRESH_DEV, "ff": FRESH_FROZEN, "fu": FRESH_UNSEEN, "fj": FRESH_JUDGE}     # a fresh item's id prefix -> its set's folder
+FRESH_UNREAD = SETS / "fresh_unread"
+FRESH_ROOTS = {"fd": FRESH_DEV, "ff": FRESH_FROZEN, "fu": FRESH_UNSEEN, "fj": FRESH_JUDGE, "fn": FRESH_UNREAD}     # a fresh item's id prefix -> its set's folder
 RELATIVE = 1e-4
 SERIAL_FIRST, SERIAL_LAST = 1, 2958465     # Excel's serial days (1900-01-01 .. 9999-12-31)
 _fresh_common = None
@@ -811,6 +815,30 @@ def fresh_judge() -> list[Item]:
             answer_type, gold = row["answer_type"], row["gold"]
             items.append(Item(f"fj/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"], FRESH_JUDGE),
+                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), None, []))
+    return items
+
+
+def fresh_unread() -> list[Item]:
+    """The never-read set (sets/fresh_unread, 2026-12-08): questions on public US federal, state, county and city
+    workbooks no one working on the engine has read, built as fresh dev's fifth round and moved there whole, each
+    workbook kept with three or more questions that passed both checks. Graded by the fresh sets' rules, by the key
+    alone. Read for totals only (regress/run_frozen.py --set unread) and never for development: nothing else loads it.
+    The manifest pins its questions file and every workbook by hash; the workbooks, too large for git, are the
+    archive's group fresh-unread-workbooks (python -m training.archive fetch fresh-unread-workbooks)."""
+    manifest = json.loads((FRESH_UNREAD / "manifest.json").read_text(encoding="utf-8"))
+    if _sha256(FRESH_UNREAD / "questions.jsonl") != manifest["questions_file"]["sha256"]:
+        raise RuntimeError("fresh_unread/questions.jsonl is not the file its manifest was built for")
+    missing = [source["file"] for source in manifest["sources"] if not (FRESH_UNREAD / source["file"]).is_file()]
+    if missing:
+        raise RuntimeError(f"{len(missing)} of fresh_unread's workbooks are not here: python -m training.archive fetch fresh-unread-workbooks")
+    items = []
+    with open(FRESH_UNREAD / "questions.jsonl", encoding="utf-8") as source:
+        for line in source:
+            row = json.loads(line)
+            answer_type, gold = row["answer_type"], row["gold"]
+            items.append(Item(f"fn/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
+                              _fresh_loader(row["workbook_file"], FRESH_UNREAD),
                               lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), None, []))
     return items
 

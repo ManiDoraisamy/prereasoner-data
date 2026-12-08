@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_illinois_gov_illinois_criminal_justice_information_au",
+ "answers": [
+  {
+   "id": "nr_data_illinois_gov_illinois_criminal_justice_information_au#1",
+   "answer": "1594",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = int((df['Duration (days) (optional)'] == 364).sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_illinois_criminal_justice_information_au#2",
+   "answer": "25600000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = float(df[df['Grant Amount'] == 200000]['Grant Amount'].sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_illinois_criminal_justice_information_au#3",
+   "answer": "463.68",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = round(float(df['Duration (days) (optional)'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_illinois_gov_illinois_criminal_justice_information_au#4",
+   "answer": "38000000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = float(df[df['Grant Amount'] == 500000]['Grant Amount'].sum())"
+  },
+  {
+   "id": "nr_data_illinois_gov_illinois_criminal_justice_information_au#5",
+   "answer": "[\"ILLINOIS CRIMINAL JUSTICE INFORMATION AUTHORITY\", \"COOK COUNTY STATE'S ATTORNEY'S OFFICE\", \"ILLINOIS DEPARTMENT OF CORRECTIONS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = df['Grantee'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_illinois_gov_illinois_criminal_justice_information_au#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_illinois_gov_illinois_criminal_justice_information_au.csv')\nresult = 'yes' if (df['Grant Amount'] == 0).any() else 'no'"
+  }
+ ]
+}

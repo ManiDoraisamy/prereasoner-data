@@ -1,0 +1,35 @@
+{
+ "id": "nr_mcassessor_maricop_2026_august_state_abstract",
+ "answers": [
+  {
+   "id": "nr_mcassessor_maricop_2026_august_state_abstract#1",
+   "answer": "512615721616",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nheader_indices = df[df[0].astype(str).str.strip() == 'LEGAL CLASS'].index\nt1 = df.iloc[header_indices[0] + 1 : header_indices[1]].dropna(how='all').copy()\nt1.columns = ['LEGAL CLASS', 'FULL CASH VALUE', 'FCV ASSESSED', 'EXEMPTIONS', 'FCV NET ASSESSED']\nt1['LEGAL CLASS'] = t1['LEGAL CLASS'].astype(str).str.strip()\nt1['FULL CASH VALUE'] = pd.to_numeric(t1['FULL CASH VALUE'], errors='coerce')\nc3 = t1[t1['LEGAL CLASS'].str.startswith('3.') | (t1['LEGAL CLASS'] == '3')]\nresult = int(c3['FULL CASH VALUE'].sum())"
+  },
+  {
+   "id": "nr_mcassessor_maricop_2026_august_state_abstract#2",
+   "answer": "188742798",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nheader_indices = df[df[0].astype(str).str.strip() == 'LEGAL CLASS'].index\nt2 = df.iloc[header_indices[1] + 1 :].dropna(how='all').copy()\nt2.columns = ['LEGAL CLASS', 'LIMITED PROPERTY', 'LPV ASSESSED', 'EXEMPTIONS', 'LPV NET ASSESSED']\nt2['LEGAL CLASS'] = t2['LEGAL CLASS'].astype(str).str.strip()\nt2['LIMITED PROPERTY'] = pd.to_numeric(t2['LIMITED PROPERTY'], errors='coerce')\nc9 = t2[t2['LEGAL CLASS'].str.startswith('9.') | (t2['LEGAL CLASS'].isin(['9', '9P']))]\nresult = float(c9['LIMITED PROPERTY'].mean())"
+  },
+  {
+   "id": "nr_mcassessor_maricop_2026_august_state_abstract#3",
+   "answer": "28",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nheader_indices = df[df[0].astype(str).str.strip() == 'LEGAL CLASS'].index\nt1 = df.iloc[header_indices[0] + 1 : header_indices[1]].dropna(how='all').copy()\nt1.columns = ['LEGAL CLASS', 'FULL CASH VALUE', 'FCV ASSESSED', 'EXEMPTIONS', 'FCV NET ASSESSED']\nt1['EXEMPTIONS'] = pd.to_numeric(t1['EXEMPTIONS'], errors='coerce')\nresult = int((t1['EXEMPTIONS'] == 0).sum())"
+  },
+  {
+   "id": "nr_mcassessor_maricop_2026_august_state_abstract#4",
+   "answer": "1680391651",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nheader_indices = df[df[0].astype(str).str.strip() == 'LEGAL CLASS'].index\nt1 = df.iloc[header_indices[0] + 1 : header_indices[1]].dropna(how='all').copy()\nt1.columns = ['LEGAL CLASS', 'FULL CASH VALUE', 'FCV ASSESSED', 'EXEMPTIONS', 'FCV NET ASSESSED']\nt1['LEGAL CLASS'] = t1['LEGAL CLASS'].astype(str).str.strip()\nt1['EXEMPTIONS'] = pd.to_numeric(t1['EXEMPTIONS'], errors='coerce')\nc1 = t1[t1['LEGAL CLASS'].str.startswith('1.') | (t1['LEGAL CLASS'] == '1')]\nresult = int(c1['EXEMPTIONS'].sum())"
+  },
+  {
+   "id": "nr_mcassessor_maricop_2026_august_state_abstract#5",
+   "answer": "[\"3.1\", \"4.2\", \"2.R\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nheader_indices = df[df[0].astype(str).str.strip() == 'LEGAL CLASS'].index\nt1 = df.iloc[header_indices[0] + 1 : header_indices[1]].dropna(how='all').copy()\nt1.columns = ['LEGAL CLASS', 'FULL CASH VALUE', 'FCV ASSESSED', 'EXEMPTIONS', 'FCV NET ASSESSED']\nt1['LEGAL CLASS'] = t1['LEGAL CLASS'].astype(str).str.strip()\nt1['FULL CASH VALUE'] = pd.to_numeric(t1['FULL CASH VALUE'], errors='coerce')\ntop3 = t1.sort_values(by='FULL CASH VALUE', ascending=False).head(3)\nresult = top3['LEGAL CLASS'].tolist()"
+  },
+  {
+   "id": "nr_mcassessor_maricop_2026_august_state_abstract#6",
+   "answer": "2.R",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nheader_indices = df[df[0].astype(str).str.strip() == 'LEGAL CLASS'].index\nt1 = df.iloc[header_indices[0] + 1 : header_indices[1]].dropna(how='all').copy()\nt1.columns = ['LEGAL CLASS', 'FULL CASH VALUE', 'FCV ASSESSED', 'EXEMPTIONS', 'FCV NET ASSESSED']\nt1['LEGAL CLASS'] = t1['LEGAL CLASS'].astype(str).str.strip()\nt1['FULL CASH VALUE'] = pd.to_numeric(t1['FULL CASH VALUE'], errors='coerce')\nsubset = t1[t1['LEGAL CLASS'].isin(['1.12', '2.R'])]\nresult = subset.loc[subset['FULL CASH VALUE'].idxmax(), 'LEGAL CLASS']"
+  }
+ ]
+}

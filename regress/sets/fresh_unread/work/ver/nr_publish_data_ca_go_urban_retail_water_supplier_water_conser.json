@@ -1,0 +1,35 @@
+{
+ "id": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser",
+ "answers": [
+  {
+   "id": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#1",
+   "answer": "1282",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\nresult = int((df['Enacted any measures'] == 'No').sum())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#2",
+   "answer": "340118",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\nresult = int(df['Number of Water Waste incidents identified or reported'].sum())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#3",
+   "answer": "102729.03487097738",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\nresult = float(df['Total Population Served'].mean())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#4",
+   "answer": "743230",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\nresult = int(df['Number of water waste incidents resulting in penalties'].sum())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#5",
+   "answer": "South Coast",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\nresult = str(df['Hydrologic Region'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_publish_data_ca_go_urban_retail_water_supplier_water_conser#6",
+   "answer": "2022-02",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_publish_data_ca_go_urban_retail_water_supplier_water_conser.xlsx', sheet_name='Listed responses')\ntop_date = pd.to_datetime(df['Reporting Month']).value_counts().idxmax()\nresult = top_date.strftime('%Y-%m')"
+  }
+ ]
+}

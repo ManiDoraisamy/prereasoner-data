@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_texas_gov_local_hotel_occupancy_tax_hot_data.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 2395,
+   "cols": 20,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 15524
+}

@@ -1,0 +1,94 @@
+FILE nr_pa_gov_labor_and_industry_contract_listings_202.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 2548 rows x 14 columns (Excel rows 1..2548, columns A..N)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: C=Filter | G=Appropriation | I=Vendor PA Cty Code | J=Vendor | K=Commitment item | L=Exp. and Commitments\nFY 2020 | M=Exp. and Commitments \nFY 2021 | N=Commitments for \nFY 2022
+r2: G=Wrk Comp Payments | H=10017 | I=#/#/# | J=One Time Vendor Non-1099 Relevant | K=Gnts to Ind Non 1099 | L=149405.65 | M=70929.16
+r3: G=Wrk Comp Payments | H=10017 | I=Allegheny | J=CITY OF PITTSBURGH | K=Gnts to Ind Non 1099 | L=19735.9 | M=9840.92
+r4: G=Wrk Comp Payments | H=10017 | I=Dauphin | J=PENNSYLVANIA INSURANCE DEPARTMENT | K=Gnts to Ind Non 1099 | L=5791.25 | M=4240.24
+r5: G=Wrk Comp Payments | H=10017 | I=Westmoreland | J=OLD REPUBLIC INSURANCE CO | K=Gnts to Ind Non 1099 | L=12722.76 | M=6343.96
+r6: H=10017 Total | L=187655.56 | M=91354.28 | N=0
+r7: G=Occ Dis Payments | H=10018 | I=#/#/# | J=One Time Vendor Non-1099 Relevant | K=Gnts to Ind Non 1099 | L=12323.18 | M=1696.48
+r8: G=Occ Dis Payments | H=10018 | I=#/#/# | J=One Time Vendor Non-1099 Relevant | K=Grants & Payments to | L=6959.59 | M=2343.73
+r9: H=10018 Total | L=19282.77 | M=4040.21 | N=0
+r10: G=Supported Employment | H=10020 | I=Beaver | J=BEAVER COUNTY REHABILITATION CENTER | K=VocationalRehabSvcs | M=6457.5
+r11: G=Supported Employment | H=10020 | I=Cumberland | J=AHEDD | K=VocationalRehabSvcs | L=1561.25 | M=7223.5
+r12: G=Supported Employment | H=10020 | I=Lehigh | J=LEHIGH VALLEY CENTER FOR | K=VocationalRehabSvcs | L=33719.75 | M=21341.25
+r13: G=Supported Employment | H=10020 | I=Luzerne | J=MISERICORDIA UNIVERSITY | K=VocationalRehabSvcs | M=9450
+r14: G=Supported Employment | H=10020 | I=Northampton | J=PRIVATE INDUSTRY COUNCIL | K=VocationalRehabSvcs | L=23382 | M=15498
+r15: G=Supported Employment | H=10020 | I=Philadelphia | J=COMMUNITY INTEGRATED SERVICES | K=VocationalRehabSvcs | L=11613 | M=8524.5
+r16: H=10020 Total | L=70276 | M=68494.75 | N=0
+r17: G=Occ & Ind Safety | H=10028 | I=Allegheny | J=IBM CORPORATION | K=Software Lic Maint | L=40300.77 | M=38473.4
+r18: G=Occ & Ind Safety | H=10028 | I=Chester | J=RICOH USA INC | K=OfficeEquipment | L=5613.16 | M=5255.64 | N=5255.64
+r19: G=Occ & Ind Safety | H=10028 | I=Chester | J=COMCAST OF SOUTHEAST PENNSYLVANIA | K=Telecomm-Rec | L=9360 | M=5460
+r20: G=Occ & Ind Safety | H=10028 | I=Cumberland | J=PIERSON COMPUTING CONNECTION INC | K=Hrdwre Server | L=11593.14
+r21: G=Occ & Ind Safety | H=10028 | I=Cumberland | J=PIERSON COMPUTING CONNECTION INC | K=Hrdwre Storage | L=33624.27
+r22: G=Occ & Ind Safety | H=10028 | I=Dauphin | J=PENNSYLVANIA TURNPIKE COMMISSION | K=Motorized Equipment | L=6952.91 | M=1324.31
+r23: G=Occ & Ind Safety | H=10028 | I=Dauphin | J=MCI COMMUNICATIONS SERVICES LLC | K=Telecomm-Rec | L=9808.74 | M=11620.43
+r24: G=Occ & Ind Safety | H=10028 | I=Montgomery | J=EPLUS TECHNOLOGY INC | K=Hardware Netw Main | M=11111.3
+r25: G=Occ & Ind Safety | H=10028 | I=Montgomery | J=EPLUS TECHNOLOGY INC | K=Software Lic Maint | L=11259.86
+r26: G=Occ & Ind Safety | H=10028 | I=US/CT/Not assigned | J=CENVEO WORLDWIDE LIMITED | K=Printing | L=5259.93 | M=2191.58
+r27: G=Occ & Ind Safety | H=10028 | I=US/DC/Not assigned | J=OST INC | K=IT Con App Dev | L=22065.47 | M=691936.52
+r28: G=Occ & Ind Safety | H=10028 | I=US/DC/Not assigned | J=OST INC | K=IT Con App Main Sup | L=12996.45 | M=335645.43
+r29: G=Occ & Ind Safety | H=10028 | I=US/DC/Not assigned | J=OST INC | K=IT Con MngSrvcsSWApp | L=40793.83 | M=40736.34
+r30: G=Occ & Ind Safety | H=10028 | I=US/DC/Not assigned | J=OST INC | K=IT Consultg Proj Man | L=11472.49 | M=5978.96
+r31: G=Occ & Ind Safety | H=10028 | I=US/GA/Not assigned | J=AT&T MOBILITY II LLC | K=Telecomm-Rec | L=164670.06 | M=54782.38
+r32: G=Occ & Ind Safety | H=10028 | I=US/IL/Not assigned | J=CDW GOVERNMENT LLC | K=Software Lic Maint | L=73144.02 | M=131844.21
+r33: G=Occ & Ind Safety | H=10028 | I=US/Not assigned/Not | J=ONE TIME VEND REFND OF REV NON 1099 | K=Refunds of Overpayme | L=71649.98 | M=34866.93
+r34: G=Occ & Ind Safety | H=10028 | I=US/TX/Not assigned | J=MICROSOFT CORPORATION | K=IT Con MngSrvcsSWApp | L=15189.09
+r35: G=Occ & Ind Safety | H=10028 | I=US/TX/Not assigned | J=MICROSOFT CORPORATION | K=Software Lic Maint | M=16148.81
+... sampled rows:
+r611: G=SWIF | H=50007 | I=Chester | J=MILLIMAN INC | K=ConsultntSvc-Non-EDP | L=377000 | M=673000
+r665: G=SWIF | H=50007 | I=Philadelphia | J=PA COMPENSATION RATING BUREAU | K=Other Specialized Se | L=587285 | M=353644
+r700: G=SWIF | H=50007 | I=US/KS/Not assigned | J=PROPIO LS LLC | K=Other Specialized Se | L=7737.96 | M=7629.94
+r749: G=HGAC | H=50008 | I=Cambria | J=HIGH VIEW INC | K=Food | L=58290.85 | M=58290.85
+r751: G=HGAC | H=50008 | I=Cambria | J=SIGN LANGUAGE SPECIALISTS | K=Other Specialized Se | L=1157862.82 | M=1066428.84
+r773: G=HGAC | H=50008 | I=Lancaster | J=WHITMOYER FORD INC | K=Machinery/Equipment | L=69070.4 | M=69070.4
+r878: G=WIOA-Dis Workers | H=70019 | I=Berks | J=BERKS COUNTY COMMISSIONERS | K=Fed Pay-Govt Subrec | L=581848.13 | M=1380140.46
+r881: G=WIOA-Dis Workers | H=70019 | I=Blair | J=SOUTHERN ALLEGHENIES PLANNING | K=Oth Op Exp | L=13733.67 | M=13327.59
+r948: G=WIA-Adult Emp & Trng | H=70020 | I=Philadelphia | J=PHILADELPHIA WORKS INC | K=FedPymtInsHEdNonSt | L=6706651.67 | M=7028573.52
+r972: G=WIA-Youth Emp & Trng | H=70021 | I=Luzerne | J=LUZERNE SCHUYLKILL WORKFORCE | K=FedPymtInsHEdNonSt | L=2261640.23 | M=2792844.07
+r1119: G=Comm Service & Corps | H=70027 | I=US/DC/Not assigned | J=KRISTEN HENRY | K=ConsultntSvc-Non-EDP | L=6817.5 | M=1170
+r1261: G=Disab Determination | H=70029 | I=US/NH/Not assigned | J=ANTHONY A GALDIERI | K=ConsultntSvc-Non-EDP | L=226660 | M=227620
+r1343: G=Vocational Rehab | H=82293 | I=Allegheny | J=UPMC HAMOT | K=VocationalRehabSvcs | L=11480.47 | M=7395.6
+r1376: G=Vocational Rehab | H=82293 | I=Allegheny | J=CORNELL ABRAXAS GROUP INC | K=VocationalRehabSvcs | L=75650.7 | M=392349.28
+r1379: G=Vocational Rehab | H=82293 | I=Allegheny | J=DUQUESNE UNIVERSITY OF THE | K=VocationalRehabSvcs | L=89632.47 | M=49802.63
+r1477: G=Vocational Rehab | H=82293 | I=Cambria | J=BRANTS DRIVING SCHOOL INC | K=VocationalRehabSvcs | L=305008.06 | M=138251.87
+r1564: G=Vocational Rehab | H=82293 | I=Dauphin | J=DOROTHY KARDOS | K=VocationalRehabSvcs | L=3041.51 | M=9738.56
+r1677: G=Vocational Rehab | H=82293 | I=Lawrence | J=ALLIED COORDINATED TRANSPORTATION | K=RealEstate | L=106720.9 | M=71170.96
+r1684: G=Vocational Rehab | H=82293 | I=Lebanon | J=GSH HOME MED CARE LLC DBA WELLSPAN | K=VocationalRehabSvcs | L=547.21 | M=7074.42
+r1870: G=Vocational Rehab | H=82293 | I=US/FL/Not assigned | J=BEACON COLLEGE INC | K=VocationalRehabSvcs | L=10565.94 | M=12320.75
+r1966: G=Vocational Rehab | H=82293 | I=Washington | J=WASHINGTON AND JEFFERSON COLLEGE | K=VocationalRehabSvcs | L=10073.91 | M=4127.97
+r2071: H=87643 Total | L=18723.71 | M=42471 | N=0
+r2213: G=AdmnofUnemployComp(F | H=89553 | I=Lancaster | J=CITY OF LANCASTER PARKING AUTHORITY | K=RealEstate | L=8160 | M=5520
+r2220: G=AdmnofUnemployComp(F | H=89553 | I=Mercer | J=MARK HUDSON | K=RealEstate | L=55828.61 | M=37383.36
+r2254: G=AdmnofUnemployComp(F | H=89553 | I=US/CT/Not assigned | J=PITNEY BOWES INC | K=OthEquipment | L=14970.04 | M=4800 | N=4800
+r2269: G=AdmnofUnemployComp(F | H=89553 | I=US/GA/Not assigned | J=VERITIV OPERATING COMPANY | K=OfficeSupplies | L=83236.99 | M=439.28
+r2328: G=AdmnofUnemployComp(F | H=89553 | I=Westmoreland | J=WESTMORELAND FAYETTE WIB | K=Oth Op Exp | L=12295.36 | M=11351.86
+r2349: G=WorkforceDevelmnt(F) | H=89554 | I=Allegheny | J=TRWIB INC | K=Oth Op Exp | L=447921.21 | M=392949.33
+r2355: G=WorkforceDevelmnt(F) | H=89554 | I=Berks | J=BERKS CAREER & TECHNOLOGY CTR | K=FedPymtInsHEdNonSt | L=26042.8
+r2466: G=WorkforceDevelmnt(F) | H=89554 | I=Luzerne | J=AMTC-I INC | K=FedPymtInsHEdNonSt | L=18515 | M=47189
+... last rows:
+r2541: G=WorkforceDevelmnt(F) | H=89554 | I=Wayne | J=DPORT ENTERPRISES INC DBA | K=ContMaint-Non-EDP | L=3108.44 | M=33750 | N=13375
+r2542: G=WorkforceDevelmnt(F) | H=89554 | I=Westmoreland | J=SETON HILL UNIVERSITY | K=FedPymtInsHEdNonSt | L=84373.98
+r2543: G=WorkforceDevelmnt(F) | H=89554 | I=Westmoreland | J=WESTMORELAND COUNTY | K=FedPymtInsHEdNonSt | L=176793.36 | M=83812.65
+r2544: G=WorkforceDevelmnt(F) | H=89554 | I=Westmoreland | J=WESTMORELAND FAYETTE WIB | K=Oth Op Exp | L=262981.49 | M=225527.75
+r2545: G=WorkforceDevelmnt(F) | H=89554 | I=York | J=SHELLY TRUCK DRIVING SCHOOL LLC | K=FedPymtInsHEdNonSt | L=5300 | M=10600
+r2546: G=WorkforceDevelmnt(F) | H=89554 | I=York | J=YORK COUNTY SCHOOL OF TECHNOLOGY | K=FedPymtInsHEdNonSt | L=13480 | M=12483.47
+r2547: G=WorkforceDevelmnt(F) | H=89554 | I=York | J=YORK TECHNICAL INSTITUTE LLC | K=FedPymtInsHEdNonSt | L=21613 | M=19650
+r2548: H=89554 Total | L=30922400.91 | M=24067881.09 | N=1870724.75
+... column profiles (data rows below Excel row 1):
+  A []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  B []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  C [Filter]: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  D []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  E []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  F []: {"non_empty": 0, "distinct": 0, "value_counts": {}}
+  G [Appropriation]: {"non_empty": 2498, "distinct": 49, "top_values": {"Vocational Rehab": 712, "OVR-GenerlOperations": 254, "WorkforceDevelmnt(F)": 212, "AdmnofUnemployComp(F": 188, "Disab Determination": 159, "SWIF": 136}}
+  H []: {"non_empty": 2547, "distinct": 98, "top_values": {"82293": 712, "20006": 254, "89554": 212, "89553": 188, "70029": 159, "50007": 136}}
+  I [Vendor PA Cty Code]: {"non_empty": 2498, "distinct": 99, "top_values": {"Allegheny": 228, "Philadelphia": 157, "Dauphin": 138, "Montgomery": 99, "Cumberland": 97, "US/DC/Not assigned": 85}}
+  J [Vendor]: {"non_empty": 2498, "distinct": 1247, "top_values": {"OST INC": 73, "CDW GOVERNMENT LLC": 41, "PIERSON COMPUTING CONNECTION INC": 29, "EPLUS TECHNOLOGY INC": 23, "HP INC": 23, "MICROSOFT CORPORATION": 22}}
+  K [Commitment item]: {"non_empty": 2498, "distinct": 85, "top_values": {"VocationalRehabSvcs": 726, "FedPymtInsHEdNonSt": 250, "Other Specialized Se": 185, "Oth Op Exp": 166, "RealEstate": 120, "Med/Mental/DentalSvc": 102}}
+  L [Exp. and Commitments\nFY 2020]: {"non_empty": 2266, "numeric": 2266, "min": "0", "max": "136276141.5", "sum": "1414277231", "distinct": 2173, "top_values": {"0": 22, "10000": 9, "210708.34": 9, "250000": 7, "5500": 7, "52021.9": 4}}
+  M [Exp. and Commitments \nFY 2021]: {"non_empty": 2180, "numeric": 2180, "min": "-5824.72", "max": "124715392.2", "sum": "1220731082", "distinct": 2086, "top_values": {"0": 15, "10000": 10, "210708.34": 9, "45000": 9, "1817.97": 4, "200000": 4}}
+  N [Commitments for \nFY 2022]: {"non_empty": 157, "numeric": 157, "min": "0", "max": "23218052.21", "sum": "72642905.68", "distinct": 119, "top_values": {"0": 34, "310820.5": 2, "313598.88": 2, "5255.64": 2, "774125": 2, "96699.75": 2}}

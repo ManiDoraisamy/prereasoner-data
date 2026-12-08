@@ -1,0 +1,30 @@
+{
+ "id": "nr_tea_texas_gov_2026_statewide_multi_year_accountability",
+ "answers": [
+  {
+   "id": "nr_tea_texas_gov_2026_statewide_multi_year_accountability#1",
+   "answer": "574",
+   "program": "import re\nimport pandas as pd\n\ndf = pd.read_excel('nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx', sheet_name='2026 State Summary')\ndf.columns = [re.sub(r'\\s+', ' ', str(c)).strip() for c in df.columns]\ncampuses = df[(df['District'].astype(str).str.upper() == 'CAYUGA ISD') & (df['Campus Number'].notna())]\nresult = int(campuses['Number of Students'].sum())"
+  },
+  {
+   "id": "nr_tea_texas_gov_2026_statewide_multi_year_accountability#2",
+   "answer": "67.5",
+   "program": "import re\nimport pandas as pd\n\ndf = pd.read_excel('nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx', sheet_name='2026 State Summary')\ndf.columns = [re.sub(r'\\s+', ' ', str(c)).strip() for c in df.columns]\ncampuses = df[(df['District'].astype(str).str.upper() == 'PALESTINE ISD') & (df['Campus Number'].notna())]\nscores = pd.to_numeric(campuses['Overall Score'], errors='coerce')\nresult = float(scores.mean())"
+  },
+  {
+   "id": "nr_tea_texas_gov_2026_statewide_multi_year_accountability#3",
+   "answer": "2",
+   "program": "import re\nimport pandas as pd\n\ndf = pd.read_excel('nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx', sheet_name='2026 State Summary')\ndf.columns = [re.sub(r'\\s+', ' ', str(c)).strip() for c in df.columns]\ncampuses = df[(df['District'].astype(str).str.upper() == 'FRANKSTON ISD') & (df['Campus Number'].notna())]\nresult = int((campuses['Distinction Mathematics'] == 'Earned').sum())"
+  },
+  {
+   "id": "nr_tea_texas_gov_2026_statewide_multi_year_accountability#5",
+   "answer": "no",
+   "program": "import re\nimport pandas as pd\n\ndf = pd.read_excel('nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx', sheet_name='2026 State Summary')\ndf.columns = [re.sub(r'\\s+', ' ', str(c)).strip() for c in df.columns]\nrow = df[(df['District'].astype(str).str.upper() == 'NECHES ISD') & (df['Campus'].astype(str).str.contains('NECHES EL', case=False, na=False))].iloc[0]\nresult = 'yes' if row['Distinction Postsecondary Readiness'] == 'Earned' else 'no'"
+  },
+  {
+   "id": "nr_tea_texas_gov_2026_statewide_multi_year_accountability#6",
+   "answer": "WESTWOOD H S",
+   "program": "import re\nimport pandas as pd\n\ndf = pd.read_excel('nr_tea_texas_gov_2026_statewide_multi_year_accountability.xlsx', sheet_name='2026 State Summary')\ndf.columns = [re.sub(r'\\s+', ' ', str(c)).strip() for c in df.columns]\ncampuses = df[(df['District'].astype(str).str.upper() == 'WESTWOOD ISD') & (df['Campus Number'].notna())].copy()\ncampuses['Score'] = pd.to_numeric(campuses['Overall Score'], errors='coerce')\nresult = str(campuses.loc[campuses['Score'].idxmax(), 'Campus'])"
+  }
+ ]
+}

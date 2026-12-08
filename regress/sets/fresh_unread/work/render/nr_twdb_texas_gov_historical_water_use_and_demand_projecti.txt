@@ -1,0 +1,97 @@
+FILE nr_twdb_texas_gov_historical_water_use_and_demand_projecti.xlsx (Excel workbook) with 2 sheet(s): ["README", "wateruse"]
+
+### Sheet "README": 8 rows x 2 columns (Excel rows 1..8, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: B=For information regarding the Texas Water Development Board's demand projections methodolo...
+r3: B=http://www.twdb.texas.gov/waterplanning/data/projections/methodology/index.asp
+r4: (blank)
+r5: B=For information regarding the TWDB's water use survey, visit:
+r6: B=http://www.twdb.texas.gov/waterplanning/waterusesurvey/index.asp
+r7: (blank)
+r8: B=Data was last updated on: September 1, 2026
+
+### Sheet "wateruse": 81025 rows x 6 columns (Excel rows 1..81025, columns A..F)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Yr | B=RegionLetter | C=CountyName | D=Category | E=Demands | F=Data Source
+r2: A=2000 | B=A | C=ARMSTRONG | D=Irrigation | E=11818 | F=WUS
+r3: A=2000 | B=A | C=ARMSTRONG | D=Livestock | E=604 | F=WUS
+r4: A=2000 | B=A | C=ARMSTRONG | D=Manufacturing | E=0 | F=WUS
+r5: A=2000 | B=A | C=ARMSTRONG | D=Mining | E=0 | F=WUS
+r6: A=2000 | B=A | C=ARMSTRONG | D=Municipal | E=408 | F=WUS
+r7: A=2000 | B=A | C=ARMSTRONG | D=Steam-Electric | E=0 | F=WUS
+r8: A=2000 | B=A | C=CARSON | D=Irrigation | E=20278 | F=WUS
+r9: A=2000 | B=A | C=CARSON | D=Irrigation | E=58767 | F=WUS
+r10: A=2000 | B=A | C=CARSON | D=Livestock | E=620 | F=WUS
+r11: A=2000 | B=A | C=CARSON | D=Livestock | E=799 | F=WUS
+r12: A=2000 | B=A | C=CARSON | D=Manufacturing | E=3 | F=WUS
+r13: A=2000 | B=A | C=CARSON | D=Manufacturing | E=491 | F=WUS
+r14: A=2000 | B=A | C=CARSON | D=Mining | E=0 | F=WUS
+r15: A=2000 | B=A | C=CARSON | D=Mining | E=59 | F=WUS
+r16: A=2000 | B=A | C=CARSON | D=Municipal | E=283 | F=WUS
+r17: A=2000 | B=A | C=CARSON | D=Municipal | E=1051 | F=WUS
+r18: A=2000 | B=A | C=CARSON | D=Steam-Electric | E=0 | F=WUS
+r19: A=2000 | B=A | C=CARSON | D=Steam-Electric | E=0 | F=WUS
+r20: A=2000 | B=A | C=CHILDRESS | D=Irrigation | E=7890 | F=WUS
+r21: A=2000 | B=A | C=CHILDRESS | D=Livestock | E=280 | F=WUS
+r22: A=2000 | B=A | C=CHILDRESS | D=Manufacturing | E=0 | F=WUS
+r23: A=2000 | B=A | C=CHILDRESS | D=Mining | E=0 | F=WUS
+r24: A=2000 | B=A | C=CHILDRESS | D=Municipal | E=848 | F=WUS
+r25: A=2000 | B=A | C=CHILDRESS | D=Steam-Electric | E=0 | F=WUS
+r26: A=2000 | B=A | C=COLLINGSWORTH | D=Irrigation | E=24503 | F=WUS
+r27: A=2000 | B=A | C=COLLINGSWORTH | D=Livestock | E=653 | F=WUS
+r28: A=2000 | B=A | C=COLLINGSWORTH | D=Manufacturing | E=0 | F=WUS
+r29: A=2000 | B=A | C=COLLINGSWORTH | D=Mining | E=0 | F=WUS
+r30: A=2000 | B=A | C=COLLINGSWORTH | D=Municipal | E=742 | F=WUS
+r31: A=2000 | B=A | C=COLLINGSWORTH | D=Steam-Electric | E=0 | F=WUS
+r32: A=2000 | B=A | C=COUNTY NAME - NEW MEXICO | D=Irrigation | E=0 | F=WUS
+r33: A=2000 | B=A | C=COUNTY NAME - NEW MEXICO | D=Livestock | E=0 | F=WUS
+r34: A=2000 | B=A | C=COUNTY NAME - NEW MEXICO | D=Manufacturing | E=0 | F=WUS
+r35: A=2000 | B=A | C=COUNTY NAME - NEW MEXICO | D=Mining | E=0 | F=WUS
+... sampled rows:
+r18449: A=2006 | B=F | C=CRANE | D=Mining | E=0 | F=WUS
+r20193: A=2006 | B=N | C=BEE | D=Mining | E=0 | F=WUS
+r21311: A=2007 | B=E | C=JEFF DAVIS | D=Mining | E=0 | F=WUS
+r22855: A=2007 | B=L | C=GONZALES | D=Manufacturing | E=1545 | F=WUS
+r22922: A=2007 | B=L | C=LA SALLE | D=Irrigation | E=3337 | F=WUS
+r23631: A=2008 | B=A | C=MOORE | D=Livestock | E=3692 | F=WUS
+r27001: A=2009 | B=D | C=GREGG | D=Steam-Electric | E=840 | F=WUS
+r27080: A=2009 | B=D | C=RAINS | D=Irrigation | E=38 | F=WUS
+r29242: A=2009 | B=O | C=GARZA | D=Livestock | E=0 | F=WUS
+r30008: A=2010 | B=D | C=MORRIS | D=Irrigation | E=0 | F=WUS
+r34715: A=2011 | B=L | C=REFUGIO | D=Steam-Electric | E=0 | F=WUS
+r39248: A=2013 | B=G | C=BURLESON | D=Irrigation | E=27393 | F=WUS
+r41867: A=2014 | B=E | C=COUNTY NAME - NEW MEXICO | D=Mining | E=0 | F=WUS
+r42922: A=2014 | B=I | C=SABINE | D=Livestock | E=160 | F=WUS
+r43013: A=2014 | B=J | C=EDWARDS | D=Mining | E=0 | F=WUS
+r46163: A=2015 | B=K | C=MILLS | D=Municipal | E=119 | F=WUS
+r48943: A=2016 | B=J | C=REAL | D=Livestock | E=63 | F=WUS
+r52558: A=2017 | B=N | C=JIM WELLS | D=Livestock | E=79 | F=WUS
+r52800: A=2017 | B=O | C=LAMB | D=Municipal | E=1705 | F=WUS
+r58728: A=2019 | B=O | C=SWISHER | D=Steam-Electric | E=0 | F=WUS
+r61801: A=2021 | B=A | C=GRAY | D=Manufacturing | E=3 | F=WUS
+r65163: A=2022 | B=D | C=CASS | D=Mining | E=1 | F=WUS
+r69714: A=2023 | B=K | C=WHARTON | D=Livestock | E=407 | F=WUS
+r69929: A=2023 | B=L | C=KARNES | D=Manufacturing | E=0 | F=WUS
+r71018: A=2024 | B=D | C=BOWIE | D=Irrigation | E=2975 | F=WUS
+r71517: A=2024 | B=F | C=STERLING | D=Livestock | E=216 | F=WUS
+r73392: A=2024 | B=O | C=LYNN | D=Manufacturing | E=0 | F=WUS
+r74054: A=2030 | B=G | C=HAMILTON | D=Irrigation | E=1148 | F=2026_RWP_Adopted
+r74262: A=2030 | B=I | C=ANGELINA | D=Livestock | E=684 | F=2026_RWP_Adopted
+r77814: A=2060 | B=G | C=GRIMES | D=Municipal | E=5654 | F=2026_RWP_Adopted
+... last rows:
+r81018: A=2080 | B=P | C=LAVACA | D=Manufacturing | E=634 | F=2026_RWP_Adopted
+r81019: A=2080 | B=P | C=LAVACA | D=Mining | E=0 | F=2026_RWP_Adopted
+r81020: A=2080 | B=P | C=LAVACA | D=Municipal | E=4620 | F=2026_RWP_Adopted
+r81021: A=2080 | B=P | C=WHARTON | D=Irrigation | E=88446 | F=2026_RWP_Adopted
+r81022: A=2080 | B=P | C=WHARTON | D=Livestock | E=503 | F=2026_RWP_Adopted
+r81023: A=2080 | B=P | C=WHARTON | D=Manufacturing | E=38 | F=2026_RWP_Adopted
+r81024: A=2080 | B=P | C=WHARTON | D=Municipal | E=2876 | F=2026_RWP_Adopted
+r81025: A=2080 | B=P | C=WHARTON | D=Steam-Electric | E=1572 | F=2026_RWP_Adopted
+... column profiles (data rows below Excel row 1):
+  A [Yr]: {"non_empty": 81024, "numeric": 81024, "min": "2000", "max": "2080", "sum": "163343820", "distinct": 31, "top_values": {"2000": 2940, "2001": 2940, "2002": 2940, "2003": 2940, "2004": 2940, "2005": 2940}}
+  B [RegionLetter]: {"non_empty": 81024, "distinct": 16, "value_counts": {"G": 9360, "L": 8274, "F": 7476, "I": 6636, "H": 6618, "D": 6534, "O": 5934, "K": 5550, "A": 5040, "C": 4578, "N": 3738, "B": 3132, "M": 2790, "J": 2550, "P": 1434, "E": 1380}}
+  C [CountyName]: {"non_empty": 81024, "distinct": 258, "top_values": {"WHARTON": 1116, "CALHOUN": 930, "YOUNG": 804, "HARRIS": 786, "LIBERTY": 780, "WILLIAMSON": 654}}
+  D [Category]: {"non_empty": 81024, "distinct": 6, "value_counts": {"Livestock": 13822, "Municipal": 13822, "Irrigation": 13774, "Mining": 13510, "Manufacturing": 13372, "Steam-Electric": 12724}}
+  E [Demands]: {"non_empty": 81024, "numeric": 81024, "min": "0", "max": "959868", "sum": "486710276", "distinct": 11896, "top_values": {"0": 30569, "1": 921, "2": 597, "3": 482, "4": 409, "5": 358}}
+  F [Data Source]: {"non_empty": 81024, "distinct": 2, "value_counts": {"WUS": 73500, "2026_RWP_Adopted": 7524}}

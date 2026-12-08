@@ -1,0 +1,18 @@
+{
+ "file": "nr_elections_maryland_absentee_ballots_sent_and_returned_by_co.xlsx",
+ "sheets": [
+  {
+   "name": "Sheet1",
+   "rows": 139,
+   "cols": 20,
+   "shown_whole": true
+  },
+  {
+   "name": "Sheet2",
+   "rows": 375,
+   "cols": 15,
+   "shown_whole": true
+  }
+ ],
+ "chars": 76579
+}

@@ -1,0 +1,30 @@
+{
+ "id": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato",
+ "answers": [
+  {
+   "id": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato#1",
+   "answer": "10",
+   "program": "import pandas as pd\n\nfile = 'nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx'\ndf = pd.read_excel(file, sheet_name='4yr Budget 21-22')\n# Filter out State Total (CCDDD == '00000' or numeric 0)\ndf_districts = df[df['CCDDD'].astype(str) != '00000']\nneg_3 = df_districts[df_districts['# of Years w/ Negative Fund Balance'] == 3]\nresult = len(neg_3)"
+  },
+  {
+   "id": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato#2",
+   "answer": "7995989",
+   "program": "import pandas as pd\n\nfile = 'nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx'\ndf = pd.read_excel(file, sheet_name='4yr Budget 21-22')\ndf_districts = df[df['CCDDD'].astype(str) != '00000']\nneg_3 = df_districts[df_districts['# of Years w/ Negative Fund Balance'] == 3]\nresult = float(neg_3['21-22'].sum())"
+  },
+  {
+   "id": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato#3",
+   "answer": "3.2",
+   "program": "import pandas as pd\n\nfile = 'nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx'\ndf = pd.read_excel(file, sheet_name='Drivers', header=None)\n# Row 18 has the headers for category cut scores (SY 15-16 to SY 19-20)\n# Row 19 has Financial Warning counts\nheader_row = df.iloc[17].tolist()\ndata_row = df.iloc[18].tolist()\n\ncounts = []\nfor col_idx in range(len(header_row)):\n    val = str(header_row[col_idx]).strip()\n    if val in ['SY 15-16', 'SY 16-17', 'SY 17-18', 'SY 18-19', 'SY 19-20']:\n        counts.append(float(data_row[col_idx]))\n\nresult = sum(counts) / len(counts)"
+  },
+  {
+   "id": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato#5",
+   "answer": "[\"Seattle\", \"Spokane\", \"Tacoma\"]",
+   "program": "import pandas as pd\n\nfile = 'nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx'\ndf = pd.read_excel(file, sheet_name='21-22 F-196', skiprows=3)\n# Column B is CCDDD, C is District Name, G is Total Revenues (Item 962)\ndf = df[df.iloc[:, 1].astype(str) != '00000']\ndf = df.dropna(subset=[df.columns[1], df.columns[6]])\ndf[df.columns[6]] = pd.to_numeric(df[df.columns[6]], errors='coerce')\ntop3 = df.sort_values(by=df.columns[6], ascending=False).head(3)\nresult = top3.iloc[:, 2].tolist()"
+  },
+  {
+   "id": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato#6",
+   "answer": "Tacoma",
+   "program": "import pandas as pd\n\nfile = 'nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx'\ndf = pd.read_excel(file, sheet_name='21-22 F-196', skiprows=3)\ndistrict_col = df.columns[2]\nexp_col = df.columns[5]\n\nsubset = df[df[district_col].isin(['Spokane', 'Tacoma'])]\ntop_district = subset.sort_values(by=exp_col, ascending=False).iloc[0][district_col]\nresult = str(top_district)"
+  }
+ ]
+}

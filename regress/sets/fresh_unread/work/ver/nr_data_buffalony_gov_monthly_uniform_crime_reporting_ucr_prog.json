@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog",
+ "answers": [
+  {
+   "id": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#1",
+   "answer": "939",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\nresult = int(df[(df['Month'] == 'May') & (df['Year'] == 2026)]['Count'].sum())"
+  },
+  {
+   "id": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#2",
+   "answer": "102",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\nresult = float(df[(df['Type'] == 'Assault') & (df['Year'] == 2026)]['Count'].mean())"
+  },
+  {
+   "id": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#3",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\nfiltered = df[(df['Month'] == 'April') & (df['Year'] == 2026)]\nresult = int((filtered['Count'] >= 100).sum())"
+  },
+  {
+   "id": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#4",
+   "answer": "375",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\nresult = int(df[(df['Type'] == 'Motor Vehicle Theft') & (df['Year'] == 2026)]['Count'].sum())"
+  },
+  {
+   "id": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#5",
+   "answer": "[\"Larceny\", \"Burglary\", \"Motor Vehicle Theft\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\njan_2006 = df[(df['Month'] == 'January') & (df['Year'] == 2006)]\nresult = jan_2006.sort_values(by='Count', ascending=False)['Type'].head(3).tolist()"
+  },
+  {
+   "id": "nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_buffalony_gov_monthly_uniform_crime_reporting_ucr_prog.csv')\nmay_2026 = df[(df['Month'] == 'May') & (df['Year'] == 2026)]\nmvt = may_2026[may_2026['Type'] == 'Motor Vehicle Theft']['Count'].values[0]\nburglary = may_2026[may_2026['Type'] == 'Burglary']['Count'].values[0]\nresult = 'yes' if mvt > burglary else 'no'"
+  }
+ ]
+}

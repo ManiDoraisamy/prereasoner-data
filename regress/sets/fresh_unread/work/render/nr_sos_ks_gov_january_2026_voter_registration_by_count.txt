@@ -1,0 +1,1909 @@
+FILE nr_sos_ks_gov_january_2026_voter_registration_by_count.xlsx (Excel workbook) with 6 sheet(s): ["By County", "By Congressional District", "By KS Senate", "By KS House Districts", "By State Board of Ed.", "Judicial District"]
+
+### Sheet "By County": 632 rows x 4 columns (Excel rows 1..632, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Date | B=County | C=Party | D=Registered Voters
+r2: A=2026-01-01 | B=Allen | C=Democratic | D=1278
+r3: A=2026-01-01 | B=Allen | C=Libertarian | D=99
+r4: A=2026-01-01 | B=Allen | C=No Labels Kansas | D=16
+r5: A=2026-01-01 | B=Allen | C=Republican | D=4801
+r6: A=2026-01-01 | B=Allen | C=United Kansas | D=3
+r7: A=2026-01-01 | B=Allen | C=Unaffiliated | D=2738
+r8: A=2026-01-01 | B=Anderson | C=Democratic | D=860
+r9: A=2026-01-01 | B=Anderson | C=Libertarian | D=70
+r10: A=2026-01-01 | B=Anderson | C=No Labels Kansas | D=10
+r11: A=2026-01-01 | B=Anderson | C=Republican | D=3277
+r12: A=2026-01-01 | B=Anderson | C=United Kansas | D=1
+r13: A=2026-01-01 | B=Anderson | C=Unaffiliated | D=1629
+r14: A=2026-01-01 | B=Atchison | C=Democratic | D=2246
+r15: A=2026-01-01 | B=Atchison | C=Libertarian | D=67
+r16: A=2026-01-01 | B=Atchison | C=No Labels Kansas | D=14
+r17: A=2026-01-01 | B=Atchison | C=Republican | D=4971
+r18: A=2026-01-01 | B=Atchison | C=United Kansas | D=3
+r19: A=2026-01-01 | B=Atchison | C=Unaffiliated | D=3770
+r20: A=2026-01-01 | B=Barber | C=Democratic | D=258
+r21: A=2026-01-01 | B=Barber | C=Libertarian | D=23
+r22: A=2026-01-01 | B=Barber | C=No Labels Kansas | D=1
+r23: A=2026-01-01 | B=Barber | C=Republican | D=2227
+r24: A=2026-01-01 | B=Barber | C=United Kansas | D=0
+r25: A=2026-01-01 | B=Barber | C=Unaffiliated | D=333
+r26: A=2026-01-01 | B=Barton | C=Democratic | D=2167
+r27: A=2026-01-01 | B=Barton | C=Libertarian | D=131
+r28: A=2026-01-01 | B=Barton | C=No Labels Kansas | D=84
+r29: A=2026-01-01 | B=Barton | C=Republican | D=10319
+r30: A=2026-01-01 | B=Barton | C=United Kansas | D=12
+r31: A=2026-01-01 | B=Barton | C=Unaffiliated | D=4388
+r32: A=2026-01-01 | B=Bourbon | C=Democratic | D=2159
+r33: A=2026-01-01 | B=Bourbon | C=Libertarian | D=110
+r34: A=2026-01-01 | B=Bourbon | C=No Labels Kansas | D=19
+r35: A=2026-01-01 | B=Bourbon | C=Republican | D=6379
+r36: A=2026-01-01 | B=Bourbon | C=United Kansas | D=2
+r37: A=2026-01-01 | B=Bourbon | C=Unaffiliated | D=4029
+r38: A=2026-01-01 | B=Brown | C=Democratic | D=956
+r39: A=2026-01-01 | B=Brown | C=Libertarian | D=70
+r40: A=2026-01-01 | B=Brown | C=No Labels Kansas | D=20
+r41: A=2026-01-01 | B=Brown | C=Republican | D=3905
+r42: A=2026-01-01 | B=Brown | C=United Kansas | D=2
+r43: A=2026-01-01 | B=Brown | C=Unaffiliated | D=1709
+r44: A=2026-01-01 | B=Butler | C=Democratic | D=7476
+r45: A=2026-01-01 | B=Butler | C=Libertarian | D=689
+r46: A=2026-01-01 | B=Butler | C=No Labels Kansas | D=122
+r47: A=2026-01-01 | B=Butler | C=Republican | D=27058
+r48: A=2026-01-01 | B=Butler | C=United Kansas | D=19
+r49: A=2026-01-01 | B=Butler | C=Unaffiliated | D=14555
+r50: A=2026-01-01 | B=Chase | C=Democratic | D=252
+r51: A=2026-01-01 | B=Chase | C=Libertarian | D=15
+r52: A=2026-01-01 | B=Chase | C=No Labels Kansas | D=3
+r53: A=2026-01-01 | B=Chase | C=Republican | D=1355
+r54: A=2026-01-01 | B=Chase | C=United Kansas | D=0
+r55: A=2026-01-01 | B=Chase | C=Unaffiliated | D=261
+r56: A=2026-01-01 | B=Chautauqua | C=Democratic | D=190
+r57: A=2026-01-01 | B=Chautauqua | C=Libertarian | D=17
+r58: A=2026-01-01 | B=Chautauqua | C=No Labels Kansas | D=3
+r59: A=2026-01-01 | B=Chautauqua | C=Republican | D=1684
+r60: A=2026-01-01 | B=Chautauqua | C=United Kansas | D=2
+r61: A=2026-01-01 | B=Chautauqua | C=Unaffiliated | D=411
+r62: A=2026-01-01 | B=Cherokee | C=Democratic | D=2787
+r63: A=2026-01-01 | B=Cherokee | C=Libertarian | D=150
+r64: A=2026-01-01 | B=Cherokee | C=No Labels Kansas | D=20
+r65: A=2026-01-01 | B=Cherokee | C=Republican | D=7718
+r66: A=2026-01-01 | B=Cherokee | C=United Kansas | D=4
+r67: A=2026-01-01 | B=Cherokee | C=Unaffiliated | D=4968
+r68: A=2026-01-01 | B=Cheyenne | C=Democratic | D=159
+r69: A=2026-01-01 | B=Cheyenne | C=Libertarian | D=15
+r70: A=2026-01-01 | B=Cheyenne | C=No Labels Kansas | D=1
+r71: A=2026-01-01 | B=Cheyenne | C=Republican | D=1485
+r72: A=2026-01-01 | B=Cheyenne | C=United Kansas | D=2
+r73: A=2026-01-01 | B=Cheyenne | C=Unaffiliated | D=366
+r74: A=2026-01-01 | B=Clark | C=Democratic | D=158
+r75: A=2026-01-01 | B=Clark | C=Libertarian | D=12
+r76: A=2026-01-01 | B=Clark | C=No Labels Kansas | D=2
+r77: A=2026-01-01 | B=Clark | C=Republican | D=1078
+r78: A=2026-01-01 | B=Clark | C=United Kansas | D=1
+r79: A=2026-01-01 | B=Clark | C=Unaffiliated | D=234
+r80: A=2026-01-01 | B=Clay | C=Democratic | D=629
+r81: A=2026-01-01 | B=Clay | C=Libertarian | D=59
+r82: A=2026-01-01 | B=Clay | C=No Labels Kansas | D=21
+r83: A=2026-01-01 | B=Clay | C=Republican | D=4170
+r84: A=2026-01-01 | B=Clay | C=United Kansas | D=0
+r85: A=2026-01-01 | B=Clay | C=Unaffiliated | D=1181
+r86: A=2026-01-01 | B=Cloud | C=Democratic | D=690
+r87: A=2026-01-01 | B=Cloud | C=Libertarian | D=59
+r88: A=2026-01-01 | B=Cloud | C=No Labels Kansas | D=23
+r89: A=2026-01-01 | B=Cloud | C=Republican | D=3815
+r90: A=2026-01-01 | B=Cloud | C=United Kansas | D=3
+r91: A=2026-01-01 | B=Cloud | C=Unaffiliated | D=1175
+r92: A=2026-01-01 | B=Coffey | C=Democratic | D=742
+r93: A=2026-01-01 | B=Coffey | C=Libertarian | D=73
+r94: A=2026-01-01 | B=Coffey | C=No Labels Kansas | D=24
+r95: A=2026-01-01 | B=Coffey | C=Republican | D=4033
+r96: A=2026-01-01 | B=Coffey | C=United Kansas | D=2
+r97: A=2026-01-01 | B=Coffey | C=Unaffiliated | D=1264
+r98: A=2026-01-01 | B=Comanche | C=Democratic | D=104
+r99: A=2026-01-01 | B=Comanche | C=Libertarian | D=14
+r100: A=2026-01-01 | B=Comanche | C=No Labels Kansas | D=4
+r101: A=2026-01-01 | B=Comanche | C=Republican | D=869
+r102: A=2026-01-01 | B=Comanche | C=United Kansas | D=0
+r103: A=2026-01-01 | B=Comanche | C=Unaffiliated | D=137
+r104: A=2026-01-01 | B=Cowley | C=Democratic | D=3781
+r105: A=2026-01-01 | B=Cowley | C=Libertarian | D=221
+r106: A=2026-01-01 | B=Cowley | C=No Labels Kansas | D=71
+r107: A=2026-01-01 | B=Cowley | C=Republican | D=10569
+r108: A=2026-01-01 | B=Cowley | C=United Kansas | D=4
+r109: A=2026-01-01 | B=Cowley | C=Unaffiliated | D=5912
+r110: A=2026-01-01 | B=Crawford | C=Democratic | D=6755
+r111: A=2026-01-01 | B=Crawford | C=Libertarian | D=293
+r112: A=2026-01-01 | B=Crawford | C=No Labels Kansas | D=38
+r113: A=2026-01-01 | B=Crawford | C=Republican | D=10381
+r114: A=2026-01-01 | B=Crawford | C=United Kansas | D=12
+r115: A=2026-01-01 | B=Crawford | C=Unaffiliated | D=10335
+r116: A=2026-01-01 | B=Decatur | C=Democratic | D=186
+r117: A=2026-01-01 | B=Decatur | C=Libertarian | D=21
+r118: A=2026-01-01 | B=Decatur | C=No Labels Kansas | D=7
+r119: A=2026-01-01 | B=Decatur | C=Republican | D=1457
+r120: A=2026-01-01 | B=Decatur | C=United Kansas | D=0
+r121: A=2026-01-01 | B=Decatur | C=Unaffiliated | D=354
+r122: A=2026-01-01 | B=Dickinson | C=Democratic | D=1662
+r123: A=2026-01-01 | B=Dickinson | C=Libertarian | D=138
+r124: A=2026-01-01 | B=Dickinson | C=No Labels Kansas | D=47
+r125: A=2026-01-01 | B=Dickinson | C=Republican | D=8608
+r126: A=2026-01-01 | B=Dickinson | C=United Kansas | D=4
+r127: A=2026-01-01 | B=Dickinson | C=Unaffiliated | D=3419
+r128: A=2026-01-01 | B=Doniphan | C=Democratic | D=526
+r129: A=2026-01-01 | B=Doniphan | C=Libertarian | D=22
+r130: A=2026-01-01 | B=Doniphan | C=No Labels Kansas | D=6
+r131: A=2026-01-01 | B=Doniphan | C=Republican | D=3213
+r132: A=2026-01-01 | B=Doniphan | C=United Kansas | D=0
+r133: A=2026-01-01 | B=Doniphan | C=Unaffiliated | D=1266
+r134: A=2026-01-01 | B=Douglas | C=Democratic | D=36112
+r135: A=2026-01-01 | B=Douglas | C=Libertarian | D=997
+r136: A=2026-01-01 | B=Douglas | C=No Labels Kansas | D=305
+r137: A=2026-01-01 | B=Douglas | C=Republican | D=20349
+r138: A=2026-01-01 | B=Douglas | C=United Kansas | D=34
+r139: A=2026-01-01 | B=Douglas | C=Unaffiliated | D=22816
+r140: A=2026-01-01 | B=Edwards | C=Democratic | D=227
+r141: A=2026-01-01 | B=Edwards | C=Libertarian | D=9
+r142: A=2026-01-01 | B=Edwards | C=No Labels Kansas | D=7
+r143: A=2026-01-01 | B=Edwards | C=Republican | D=1250
+r144: A=2026-01-01 | B=Edwards | C=United Kansas | D=0
+r145: A=2026-01-01 | B=Edwards | C=Unaffiliated | D=346
+r146: A=2026-01-01 | B=Elk | C=Democratic | D=178
+r147: A=2026-01-01 | B=Elk | C=Libertarian | D=16
+r148: A=2026-01-01 | B=Elk | C=No Labels Kansas | D=4
+r149: A=2026-01-01 | B=Elk | C=Republican | D=1352
+r150: A=2026-01-01 | B=Elk | C=United Kansas | D=0
+r151: A=2026-01-01 | B=Elk | C=Unaffiliated | D=336
+r152: A=2026-01-01 | B=Ellis | C=Democratic | D=3549
+r153: A=2026-01-01 | B=Ellis | C=Libertarian | D=232
+r154: A=2026-01-01 | B=Ellis | C=No Labels Kansas | D=29
+r155: A=2026-01-01 | B=Ellis | C=Republican | D=10989
+r156: A=2026-01-01 | B=Ellis | C=United Kansas | D=9
+r157: A=2026-01-01 | B=Ellis | C=Unaffiliated | D=5743
+r158: A=2026-01-01 | B=Ellsworth | C=Democratic | D=591
+r159: A=2026-01-01 | B=Ellsworth | C=Libertarian | D=24
+r160: A=2026-01-01 | B=Ellsworth | C=No Labels Kansas | D=9
+r161: A=2026-01-01 | B=Ellsworth | C=Republican | D=2391
+r162: A=2026-01-01 | B=Ellsworth | C=United Kansas | D=2
+r163: A=2026-01-01 | B=Ellsworth | C=Unaffiliated | D=830
+r164: A=2026-01-01 | B=Finney | C=Democratic | D=4475
+r165: A=2026-01-01 | B=Finney | C=Libertarian | D=245
+r166: A=2026-01-01 | B=Finney | C=No Labels Kansas | D=64
+r167: A=2026-01-01 | B=Finney | C=Republican | D=8852
+r168: A=2026-01-01 | B=Finney | C=United Kansas | D=20
+r169: A=2026-01-01 | B=Finney | C=Unaffiliated | D=7184
+r170: A=2026-01-01 | B=Ford | C=Democratic | D=3777
+r171: A=2026-01-01 | B=Ford | C=Libertarian | D=216
+r172: A=2026-01-01 | B=Ford | C=No Labels Kansas | D=106
+r173: A=2026-01-01 | B=Ford | C=Republican | D=6981
+r174: A=2026-01-01 | B=Ford | C=United Kansas | D=15
+r175: A=2026-01-01 | B=Ford | C=Unaffiliated | D=5775
+r176: A=2026-01-01 | B=Franklin | C=Democratic | D=3220
+r177: A=2026-01-01 | B=Franklin | C=Libertarian | D=243
+r178: A=2026-01-01 | B=Franklin | C=No Labels Kansas | D=62
+r179: A=2026-01-01 | B=Franklin | C=Republican | D=10482
+r180: A=2026-01-01 | B=Franklin | C=United Kansas | D=4
+r181: A=2026-01-01 | B=Franklin | C=Unaffiliated | D=5236
+r182: A=2026-01-01 | B=Geary | C=Democratic | D=4092
+r183: A=2026-01-01 | B=Geary | C=Libertarian | D=301
+r184: A=2026-01-01 | B=Geary | C=No Labels Kansas | D=79
+r185: A=2026-01-01 | B=Geary | C=Republican | D=7206
+r186: A=2026-01-01 | B=Geary | C=United Kansas | D=12
+r187: A=2026-01-01 | B=Geary | C=Unaffiliated | D=6944
+r188: A=2026-01-01 | B=Gove | C=Democratic | D=157
+r189: A=2026-01-01 | B=Gove | C=Libertarian | D=5
+r190: A=2026-01-01 | B=Gove | C=No Labels Kansas | D=0
+r191: A=2026-01-01 | B=Gove | C=Republican | D=1384
+r192: A=2026-01-01 | B=Gove | C=United Kansas | D=1
+r193: A=2026-01-01 | B=Gove | C=Unaffiliated | D=353
+r194: A=2026-01-01 | B=Graham | C=Democratic | D=173
+r195: A=2026-01-01 | B=Graham | C=Libertarian | D=11
+r196: A=2026-01-01 | B=Graham | C=No Labels Kansas | D=0
+r197: A=2026-01-01 | B=Graham | C=Republican | D=1386
+r198: A=2026-01-01 | B=Graham | C=United Kansas | D=1
+r199: A=2026-01-01 | B=Graham | C=Unaffiliated | D=242
+r200: A=2026-01-01 | B=Grant | C=Democratic | D=452
+r201: A=2026-01-01 | B=Grant | C=Libertarian | D=39
+r202: A=2026-01-01 | B=Grant | C=No Labels Kansas | D=4
+r203: A=2026-01-01 | B=Grant | C=Republican | D=2385
+r204: A=2026-01-01 | B=Grant | C=United Kansas | D=5
+r205: A=2026-01-01 | B=Grant | C=Unaffiliated | D=893
+r206: A=2026-01-01 | B=Gray | C=Democratic | D=376
+r207: A=2026-01-01 | B=Gray | C=Libertarian | D=37
+r208: A=2026-01-01 | B=Gray | C=No Labels Kansas | D=9
+r209: A=2026-01-01 | B=Gray | C=Republican | D=2232
+r210: A=2026-01-01 | B=Gray | C=United Kansas | D=0
+r211: A=2026-01-01 | B=Gray | C=Unaffiliated | D=695
+r212: A=2026-01-01 | B=Greeley | C=Democratic | D=42
+r213: A=2026-01-01 | B=Greeley | C=Libertarian | D=2
+r214: A=2026-01-01 | B=Greeley | C=No Labels Kansas | D=2
+r215: A=2026-01-01 | B=Greeley | C=Republican | D=702
+r216: A=2026-01-01 | B=Greeley | C=United Kansas | D=0
+r217: A=2026-01-01 | B=Greeley | C=Unaffiliated | D=111
+r218: A=2026-01-01 | B=Greenwood | C=Democratic | D=481
+r219: A=2026-01-01 | B=Greenwood | C=Libertarian | D=35
+r220: A=2026-01-01 | B=Greenwood | C=No Labels Kansas | D=13
+r221: A=2026-01-01 | B=Greenwood | C=Republican | D=2851
+r222: A=2026-01-01 | B=Greenwood | C=United Kansas | D=2
+r223: A=2026-01-01 | B=Greenwood | C=Unaffiliated | D=1260
+r224: A=2026-01-01 | B=Hamilton | C=Democratic | D=132
+r225: A=2026-01-01 | B=Hamilton | C=Libertarian | D=12
+r226: A=2026-01-01 | B=Hamilton | C=No Labels Kansas | D=3
+r227: A=2026-01-01 | B=Hamilton | C=Republican | D=912
+r228: A=2026-01-01 | B=Hamilton | C=United Kansas | D=0
+r229: A=2026-01-01 | B=Hamilton | C=Unaffiliated | D=277
+r230: A=2026-01-01 | B=Harper | C=Democratic | D=468
+r231: A=2026-01-01 | B=Harper | C=Libertarian | D=36
+r232: A=2026-01-01 | B=Harper | C=No Labels Kansas | D=5
+r233: A=2026-01-01 | B=Harper | C=Republican | D=2563
+r234: A=2026-01-01 | B=Harper | C=United Kansas | D=4
+r235: A=2026-01-01 | B=Harper | C=Unaffiliated | D=786
+r236: A=2026-01-01 | B=Harvey | C=Democratic | D=5305
+r237: A=2026-01-01 | B=Harvey | C=Libertarian | D=234
+r238: A=2026-01-01 | B=Harvey | C=No Labels Kansas | D=66
+r239: A=2026-01-01 | B=Harvey | C=Republican | D=11590
+r240: A=2026-01-01 | B=Harvey | C=United Kansas | D=12
+r241: A=2026-01-01 | B=Harvey | C=Unaffiliated | D=5762
+r242: A=2026-01-01 | B=Haskell | C=Democratic | D=213
+r243: A=2026-01-01 | B=Haskell | C=Libertarian | D=11
+r244: A=2026-01-01 | B=Haskell | C=No Labels Kansas | D=5
+r245: A=2026-01-01 | B=Haskell | C=Republican | D=1490
+r246: A=2026-01-01 | B=Haskell | C=United Kansas | D=1
+r247: A=2026-01-01 | B=Haskell | C=Unaffiliated | D=491
+r248: A=2026-01-01 | B=Hodgeman | C=Democratic | D=121
+r249: A=2026-01-01 | B=Hodgeman | C=Libertarian | D=4
+r250: A=2026-01-01 | B=Hodgeman | C=No Labels Kansas | D=1
+r251: A=2026-01-01 | B=Hodgeman | C=Republican | D=943
+r252: A=2026-01-01 | B=Hodgeman | C=United Kansas | D=0
+r253: A=2026-01-01 | B=Hodgeman | C=Unaffiliated | D=207
+r254: A=2026-01-01 | B=Jackson | C=Democratic | D=1584
+r255: A=2026-01-01 | B=Jackson | C=Libertarian | D=70
+r256: A=2026-01-01 | B=Jackson | C=No Labels Kansas | D=18
+r257: A=2026-01-01 | B=Jackson | C=Republican | D=5041
+r258: A=2026-01-01 | B=Jackson | C=United Kansas | D=3
+r259: A=2026-01-01 | B=Jackson | C=Unaffiliated | D=2461
+r260: A=2026-01-01 | B=Jefferson | C=Democratic | D=2489
+r261: A=2026-01-01 | B=Jefferson | C=Libertarian | D=180
+r262: A=2026-01-01 | B=Jefferson | C=No Labels Kansas | D=57
+r263: A=2026-01-01 | B=Jefferson | C=Republican | D=7234
+r264: A=2026-01-01 | B=Jefferson | C=United Kansas | D=4
+r265: A=2026-01-01 | B=Jefferson | C=Unaffiliated | D=4093
+r266: A=2026-01-01 | B=Jewell | C=Democratic | D=168
+r267: A=2026-01-01 | B=Jewell | C=Libertarian | D=25
+r268: A=2026-01-01 | B=Jewell | C=No Labels Kansas | D=4
+r269: A=2026-01-01 | B=Jewell | C=Republican | D=1619
+r270: A=2026-01-01 | B=Jewell | C=United Kansas | D=0
+r271: A=2026-01-01 | B=Jewell | C=Unaffiliated | D=399
+r272: A=2026-01-01 | B=Johnson | C=Democratic | D=147459
+r273: A=2026-01-01 | B=Johnson | C=Libertarian | D=5546
+r274: A=2026-01-01 | B=Johnson | C=No Labels Kansas | D=1550
+r275: A=2026-01-01 | B=Johnson | C=Republican | D=186941
+r276: A=2026-01-01 | B=Johnson | C=United Kansas | D=184
+r277: A=2026-01-01 | B=Johnson | C=Unaffiliated | D=124949
+r278: A=2026-01-01 | B=Kearny | C=Democratic | D=248
+r279: A=2026-01-01 | B=Kearny | C=Libertarian | D=15
+r280: A=2026-01-01 | B=Kearny | C=No Labels Kansas | D=4
+r281: A=2026-01-01 | B=Kearny | C=Republican | D=1422
+r282: A=2026-01-01 | B=Kearny | C=United Kansas | D=3
+r283: A=2026-01-01 | B=Kearny | C=Unaffiliated | D=517
+r284: A=2026-01-01 | B=Kingman | C=Democratic | D=640
+r285: A=2026-01-01 | B=Kingman | C=Libertarian | D=48
+r286: A=2026-01-01 | B=Kingman | C=No Labels Kansas | D=8
+r287: A=2026-01-01 | B=Kingman | C=Republican | D=3693
+r288: A=2026-01-01 | B=Kingman | C=United Kansas | D=1
+r289: A=2026-01-01 | B=Kingman | C=Unaffiliated | D=1216
+r290: A=2026-01-01 | B=Kiowa | C=Democratic | D=128
+r291: A=2026-01-01 | B=Kiowa | C=Libertarian | D=14
+r292: A=2026-01-01 | B=Kiowa | C=No Labels Kansas | D=2
+r293: A=2026-01-01 | B=Kiowa | C=Republican | D=1165
+r294: A=2026-01-01 | B=Kiowa | C=United Kansas | D=0
+r295: A=2026-01-01 | B=Kiowa | C=Unaffiliated | D=208
+r296: A=2026-01-01 | B=Labette | C=Democratic | D=2627
+r297: A=2026-01-01 | B=Labette | C=Libertarian | D=119
+r298: A=2026-01-01 | B=Labette | C=No Labels Kansas | D=26
+r299: A=2026-01-01 | B=Labette | C=Republican | D=6357
+r300: A=2026-01-01 | B=Labette | C=United Kansas | D=4
+r301: A=2026-01-01 | B=Labette | C=Unaffiliated | D=4566
+r302: A=2026-01-01 | B=Lane | C=Democratic | D=81
+r303: A=2026-01-01 | B=Lane | C=Libertarian | D=8
+r304: A=2026-01-01 | B=Lane | C=No Labels Kansas | D=2
+r305: A=2026-01-01 | B=Lane | C=Republican | D=866
+r306: A=2026-01-01 | B=Lane | C=United Kansas | D=0
+r307: A=2026-01-01 | B=Lane | C=Unaffiliated | D=167
+r308: A=2026-01-01 | B=Leavenworth | C=Democratic | D=13013
+r309: A=2026-01-01 | B=Leavenworth | C=Libertarian | D=734
+r310: A=2026-01-01 | B=Leavenworth | C=No Labels Kansas | D=177
+r311: A=2026-01-01 | B=Leavenworth | C=Republican | D=24858
+r312: A=2026-01-01 | B=Leavenworth | C=United Kansas | D=32
+r313: A=2026-01-01 | B=Leavenworth | C=Unaffiliated | D=18546
+r314: A=2026-01-01 | B=Lincoln | C=Democratic | D=212
+r315: A=2026-01-01 | B=Lincoln | C=Libertarian | D=39
+r316: A=2026-01-01 | B=Lincoln | C=No Labels Kansas | D=3
+r317: A=2026-01-01 | B=Lincoln | C=Republican | D=1513
+r318: A=2026-01-01 | B=Lincoln | C=United Kansas | D=1
+r319: A=2026-01-01 | B=Lincoln | C=Unaffiliated | D=337
+r320: A=2026-01-01 | B=Linn | C=Democratic | D=942
+r321: A=2026-01-01 | B=Linn | C=Libertarian | D=62
+r322: A=2026-01-01 | B=Linn | C=No Labels Kansas | D=17
+r323: A=2026-01-01 | B=Linn | C=Republican | D=4837
+r324: A=2026-01-01 | B=Linn | C=United Kansas | D=4
+r325: A=2026-01-01 | B=Linn | C=Unaffiliated | D=1924
+r326: A=2026-01-01 | B=Logan | C=Democratic | D=128
+r327: A=2026-01-01 | B=Logan | C=Libertarian | D=10
+r328: A=2026-01-01 | B=Logan | C=No Labels Kansas | D=3
+r329: A=2026-01-01 | B=Logan | C=Republican | D=1398
+r330: A=2026-01-01 | B=Logan | C=United Kansas | D=1
+r331: A=2026-01-01 | B=Logan | C=Unaffiliated | D=350
+r332: A=2026-01-01 | B=Lyon | C=Democratic | D=4780
+r333: A=2026-01-01 | B=Lyon | C=Libertarian | D=216
+r334: A=2026-01-01 | B=Lyon | C=No Labels Kansas | D=142
+r335: A=2026-01-01 | B=Lyon | C=Republican | D=8393
+r336: A=2026-01-01 | B=Lyon | C=United Kansas | D=15
+r337: A=2026-01-01 | B=Lyon | C=Unaffiliated | D=7051
+r338: A=2026-01-01 | B=Marion | C=Democratic | D=1011
+r339: A=2026-01-01 | B=Marion | C=Libertarian | D=71
+r340: A=2026-01-01 | B=Marion | C=No Labels Kansas | D=15
+r341: A=2026-01-01 | B=Marion | C=Republican | D=5292
+r342: A=2026-01-01 | B=Marion | C=United Kansas | D=3
+r343: A=2026-01-01 | B=Marion | C=Unaffiliated | D=1805
+r344: A=2026-01-01 | B=Marshall | C=Democratic | D=1208
+r345: A=2026-01-01 | B=Marshall | C=Libertarian | D=45
+r346: A=2026-01-01 | B=Marshall | C=No Labels Kansas | D=28
+r347: A=2026-01-01 | B=Marshall | C=Republican | D=4123
+r348: A=2026-01-01 | B=Marshall | C=United Kansas | D=3
+r349: A=2026-01-01 | B=Marshall | C=Unaffiliated | D=1896
+r350: A=2026-01-01 | B=McPherson | C=Democratic | D=2767
+r351: A=2026-01-01 | B=McPherson | C=Libertarian | D=233
+r352: A=2026-01-01 | B=McPherson | C=No Labels Kansas | D=90
+r353: A=2026-01-01 | B=McPherson | C=Republican | D=11472
+r354: A=2026-01-01 | B=McPherson | C=United Kansas | D=8
+r355: A=2026-01-01 | B=McPherson | C=Unaffiliated | D=4825
+r356: A=2026-01-01 | B=Meade | C=Democratic | D=292
+r357: A=2026-01-01 | B=Meade | C=Libertarian | D=23
+r358: A=2026-01-01 | B=Meade | C=No Labels Kansas | D=2
+r359: A=2026-01-01 | B=Meade | C=Republican | D=2187
+r360: A=2026-01-01 | B=Meade | C=United Kansas | D=1
+r361: A=2026-01-01 | B=Meade | C=Unaffiliated | D=743
+r362: A=2026-01-01 | B=Miami | C=Democratic | D=4380
+r363: A=2026-01-01 | B=Miami | C=Libertarian | D=317
+r364: A=2026-01-01 | B=Miami | C=No Labels Kansas | D=117
+r365: A=2026-01-01 | B=Miami | C=Republican | D=14184
+r366: A=2026-01-01 | B=Miami | C=United Kansas | D=8
+r367: A=2026-01-01 | B=Miami | C=Unaffiliated | D=7072
+r368: A=2026-01-01 | B=Mitchell | C=Democratic | D=417
+r369: A=2026-01-01 | B=Mitchell | C=Libertarian | D=22
+r370: A=2026-01-01 | B=Mitchell | C=No Labels Kansas | D=9
+r371: A=2026-01-01 | B=Mitchell | C=Republican | D=3056
+r372: A=2026-01-01 | B=Mitchell | C=United Kansas | D=1
+r373: A=2026-01-01 | B=Mitchell | C=Unaffiliated | D=710
+r374: A=2026-01-01 | B=Montgomery | C=Democratic | D=3718
+r375: A=2026-01-01 | B=Montgomery | C=Libertarian | D=236
+r376: A=2026-01-01 | B=Montgomery | C=No Labels Kansas | D=62
+r377: A=2026-01-01 | B=Montgomery | C=Republican | D=12053
+r378: A=2026-01-01 | B=Montgomery | C=United Kansas | D=2
+r379: A=2026-01-01 | B=Montgomery | C=Unaffiliated | D=5262
+r380: A=2026-01-01 | B=Morris | C=Democratic | D=546
+r381: A=2026-01-01 | B=Morris | C=Libertarian | D=37
+r382: A=2026-01-01 | B=Morris | C=No Labels Kansas | D=13
+r383: A=2026-01-01 | B=Morris | C=Republican | D=2504
+r384: A=2026-01-01 | B=Morris | C=United Kansas | D=3
+r385: A=2026-01-01 | B=Morris | C=Unaffiliated | D=918
+r386: A=2026-01-01 | B=Morton | C=Democratic | D=200
+r387: A=2026-01-01 | B=Morton | C=Libertarian | D=12
+r388: A=2026-01-01 | B=Morton | C=No Labels Kansas | D=7
+r389: A=2026-01-01 | B=Morton | C=Republican | D=1422
+r390: A=2026-01-01 | B=Morton | C=United Kansas | D=1
+r391: A=2026-01-01 | B=Morton | C=Unaffiliated | D=397
+r392: A=2026-01-01 | B=Nemaha | C=Democratic | D=923
+r393: A=2026-01-01 | B=Nemaha | C=Libertarian | D=52
+r394: A=2026-01-01 | B=Nemaha | C=No Labels Kansas | D=17
+r395: A=2026-01-01 | B=Nemaha | C=Republican | D=4955
+r396: A=2026-01-01 | B=Nemaha | C=United Kansas | D=4
+r397: A=2026-01-01 | B=Nemaha | C=Unaffiliated | D=1470
+r398: A=2026-01-01 | B=Neosho | C=Democratic | D=1722
+r399: A=2026-01-01 | B=Neosho | C=Libertarian | D=132
+r400: A=2026-01-01 | B=Neosho | C=No Labels Kansas | D=26
+r401: A=2026-01-01 | B=Neosho | C=Republican | D=5824
+r402: A=2026-01-01 | B=Neosho | C=United Kansas | D=4
+r403: A=2026-01-01 | B=Neosho | C=Unaffiliated | D=3399
+r404: A=2026-01-01 | B=Ness | C=Democratic | D=173
+r405: A=2026-01-01 | B=Ness | C=Libertarian | D=9
+r406: A=2026-01-01 | B=Ness | C=No Labels Kansas | D=4
+r407: A=2026-01-01 | B=Ness | C=Republican | D=1447
+r408: A=2026-01-01 | B=Ness | C=United Kansas | D=0
+r409: A=2026-01-01 | B=Ness | C=Unaffiliated | D=319
+r410: A=2026-01-01 | B=Norton | C=Democratic | D=302
+r411: A=2026-01-01 | B=Norton | C=Libertarian | D=26
+r412: A=2026-01-01 | B=Norton | C=No Labels Kansas | D=3
+r413: A=2026-01-01 | B=Norton | C=Republican | D=2432
+r414: A=2026-01-01 | B=Norton | C=United Kansas | D=2
+r415: A=2026-01-01 | B=Norton | C=Unaffiliated | D=696
+r416: A=2026-01-01 | B=Osage | C=Democratic | D=1816
+r417: A=2026-01-01 | B=Osage | C=Libertarian | D=137
+r418: A=2026-01-01 | B=Osage | C=No Labels Kansas | D=28
+r419: A=2026-01-01 | B=Osage | C=Republican | D=6721
+r420: A=2026-01-01 | B=Osage | C=United Kansas
+r421: A=2026-01-01 | B=Osage | C=Unaffiliated | D=3550
+r422: A=2026-01-01 | B=Osborne | C=Democratic | D=290
+r423: A=2026-01-01 | B=Osborne | C=Libertarian | D=20
+r424: A=2026-01-01 | B=Osborne | C=No Labels Kansas | D=3
+r425: A=2026-01-01 | B=Osborne | C=Republican | D=1692
+r426: A=2026-01-01 | B=Osborne | C=United Kansas | D=1
+r427: A=2026-01-01 | B=Osborne | C=Unaffiliated | D=589
+r428: A=2026-01-01 | B=Ottawa | C=Democratic | D=349
+r429: A=2026-01-01 | B=Ottawa | C=Libertarian | D=36
+r430: A=2026-01-01 | B=Ottawa | C=No Labels Kansas | D=12
+r431: A=2026-01-01 | B=Ottawa | C=Republican | D=2834
+r432: A=2026-01-01 | B=Ottawa | C=United Kansas | D=3
+r433: A=2026-01-01 | B=Ottawa | C=Unaffiliated | D=672
+r434: A=2026-01-01 | B=Pawnee | C=Democratic | D=468
+r435: A=2026-01-01 | B=Pawnee | C=Libertarian | D=32
+r436: A=2026-01-01 | B=Pawnee | C=No Labels Kansas | D=10
+r437: A=2026-01-01 | B=Pawnee | C=Republican | D=2394
+r438: A=2026-01-01 | B=Pawnee | C=United Kansas | D=3
+r439: A=2026-01-01 | B=Pawnee | C=Unaffiliated | D=761
+r440: A=2026-01-01 | B=Phillips | C=Democratic | D=257
+r441: A=2026-01-01 | B=Phillips | C=Libertarian | D=24
+r442: A=2026-01-01 | B=Phillips | C=No Labels Kansas | D=4
+r443: A=2026-01-01 | B=Phillips | C=Republican | D=2974
+r444: A=2026-01-01 | B=Phillips | C=United Kansas | D=0
+r445: A=2026-01-01 | B=Phillips | C=Unaffiliated | D=743
+r446: A=2026-01-01 | B=Pottawatomie | C=Democratic | D=2520
+r447: A=2026-01-01 | B=Pottawatomie | C=Libertarian | D=208
+r448: A=2026-01-01 | B=Pottawatomie | C=No Labels Kansas | D=61
+r449: A=2026-01-01 | B=Pottawatomie | C=Republican | D=11971
+r450: A=2026-01-01 | B=Pottawatomie | C=United Kansas | D=10
+r451: A=2026-01-01 | B=Pottawatomie | C=Unaffiliated | D=4091
+r452: A=2026-01-01 | B=Pratt | C=Democratic | D=717
+r453: A=2026-01-01 | B=Pratt | C=Libertarian | D=60
+r454: A=2026-01-01 | B=Pratt | C=No Labels Kansas | D=8
+r455: A=2026-01-01 | B=Pratt | C=Republican | D=3907
+r456: A=2026-01-01 | B=Pratt | C=United Kansas | D=3
+r457: A=2026-01-01 | B=Pratt | C=Unaffiliated | D=1026
+r458: A=2026-01-01 | B=Rawlins | C=Democratic | D=155
+r459: A=2026-01-01 | B=Rawlins | C=Libertarian | D=18
+r460: A=2026-01-01 | B=Rawlins | C=No Labels Kansas | D=3
+r461: A=2026-01-01 | B=Rawlins | C=Republican | D=1463
+r462: A=2026-01-01 | B=Rawlins | C=United Kansas | D=0
+r463: A=2026-01-01 | B=Rawlins | C=Unaffiliated | D=342
+r464: A=2026-01-01 | B=Reno | C=Democratic | D=7801
+r465: A=2026-01-01 | B=Reno | C=Libertarian | D=511
+r466: A=2026-01-01 | B=Reno | C=No Labels Kansas | D=230
+r467: A=2026-01-01 | B=Reno | C=Republican | D=22165
+r468: A=2026-01-01 | B=Reno | C=United Kansas | D=37
+r469: A=2026-01-01 | B=Reno | C=Unaffiliated | D=12458
+r470: A=2026-01-01 | B=Republic | C=Democratic | D=357
+r471: A=2026-01-01 | B=Republic | C=Libertarian | D=31
+r472: A=2026-01-01 | B=Republic | C=No Labels Kansas | D=8
+r473: A=2026-01-01 | B=Republic | C=Republican | D=2506
+r474: A=2026-01-01 | B=Republic | C=United Kansas | D=1
+r475: A=2026-01-01 | B=Republic | C=Unaffiliated | D=629
+r476: A=2026-01-01 | B=Rice | C=Democratic | D=840
+r477: A=2026-01-01 | B=Rice | C=Libertarian | D=119
+r478: A=2026-01-01 | B=Rice | C=No Labels Kansas | D=20
+r479: A=2026-01-01 | B=Rice | C=Republican | D=4058
+r480: A=2026-01-01 | B=Rice | C=United Kansas | D=1
+r481: A=2026-01-01 | B=Rice | C=Unaffiliated | D=1656
+r482: A=2026-01-01 | B=Riley | C=Democratic | D=10659
+r483: A=2026-01-01 | B=Riley | C=Libertarian | D=743
+r484: A=2026-01-01 | B=Riley | C=No Labels Kansas | D=191
+r485: A=2026-01-01 | B=Riley | C=Republican | D=15870
+r486: A=2026-01-01 | B=Riley | C=United Kansas | D=23
+r487: A=2026-01-01 | B=Riley | C=Unaffiliated | D=12359
+r488: A=2026-01-01 | B=Rooks | C=Democratic | D=301
+r489: A=2026-01-01 | B=Rooks | C=Libertarian | D=25
+r490: A=2026-01-01 | B=Rooks | C=No Labels Kansas | D=3
+r491: A=2026-01-01 | B=Rooks | C=Republican | D=2636
+r492: A=2026-01-01 | B=Rooks | C=United Kansas | D=2
+r493: A=2026-01-01 | B=Rooks | C=Unaffiliated | D=622
+r494: A=2026-01-01 | B=Rush | C=Democratic | D=201
+r495: A=2026-01-01 | B=Rush | C=Libertarian | D=16
+r496: A=2026-01-01 | B=Rush | C=No Labels Kansas | D=3
+r497: A=2026-01-01 | B=Rush | C=Republican | D=1515
+r498: A=2026-01-01 | B=Rush | C=United Kansas | D=0
+r499: A=2026-01-01 | B=Rush | C=Unaffiliated | D=432
+r500: A=2026-01-01 | B=Russell | C=Democratic | D=490
+r501: A=2026-01-01 | B=Russell | C=Libertarian | D=38
+r502: A=2026-01-01 | B=Russell | C=No Labels Kansas | D=13
+r503: A=2026-01-01 | B=Russell | C=Republican | D=3134
+r504: A=2026-01-01 | B=Russell | C=United Kansas | D=1
+r505: A=2026-01-01 | B=Russell | C=Unaffiliated | D=924
+r506: A=2026-01-01 | B=Saline | C=Democratic | D=6932
+r507: A=2026-01-01 | B=Saline | C=Libertarian | D=547
+r508: A=2026-01-01 | B=Saline | C=No Labels Kansas | D=162
+r509: A=2026-01-01 | B=Saline | C=Republican | D=18130
+r510: A=2026-01-01 | B=Saline | C=United Kansas | D=26
+r511: A=2026-01-01 | B=Saline | C=Unaffiliated | D=11849
+r512: A=2026-01-01 | B=Scott | C=Democratic | D=250
+r513: A=2026-01-01 | B=Scott | C=Libertarian | D=27
+r514: A=2026-01-01 | B=Scott | C=No Labels Kansas | D=3
+r515: A=2026-01-01 | B=Scott | C=Republican | D=2392
+r516: A=2026-01-01 | B=Scott | C=United Kansas | D=0
+r517: A=2026-01-01 | B=Scott | C=Unaffiliated | D=812
+r518: A=2026-01-01 | B=Sedgwick | C=Democratic | D=84700
+r519: A=2026-01-01 | B=Sedgwick | C=Libertarian | D=4855
+r520: A=2026-01-01 | B=Sedgwick | C=No Labels Kansas | D=1106
+r521: A=2026-01-01 | B=Sedgwick | C=Republican | D=138184
+r522: A=2026-01-01 | B=Sedgwick | C=United Kansas | D=255
+r523: A=2026-01-01 | B=Sedgwick | C=Unaffiliated | D=115612
+r524: A=2026-01-01 | B=Seward | C=Democratic | D=2439
+r525: A=2026-01-01 | B=Seward | C=Libertarian | D=168
+r526: A=2026-01-01 | B=Seward | C=No Labels Kansas | D=33
+r527: A=2026-01-01 | B=Seward | C=Republican | D=4543
+r528: A=2026-01-01 | B=Seward | C=United Kansas | D=19
+r529: A=2026-01-01 | B=Seward | C=Unaffiliated | D=4118
+r530: A=2026-01-01 | B=Shawnee | C=Democratic | D=34256
+r531: A=2026-01-01 | B=Shawnee | C=Libertarian | D=1295
+r532: A=2026-01-01 | B=Shawnee | C=No Labels Kansas | D=309
+r533: A=2026-01-01 | B=Shawnee | C=Republican | D=43581
+r534: A=2026-01-01 | B=Shawnee | C=United Kansas | D=54
+r535: A=2026-01-01 | B=Shawnee | C=Unaffiliated | D=36783
+r536: A=2026-01-01 | B=Sheridan | C=Democratic | D=142
+r537: A=2026-01-01 | B=Sheridan | C=Libertarian | D=4
+r538: A=2026-01-01 | B=Sheridan | C=No Labels Kansas | D=3
+r539: A=2026-01-01 | B=Sheridan | C=Republican | D=1403
+r540: A=2026-01-01 | B=Sheridan | C=United Kansas | D=0
+r541: A=2026-01-01 | B=Sheridan | C=Unaffiliated | D=303
+r542: A=2026-01-01 | B=Sherman | C=Democratic | D=311
+r543: A=2026-01-01 | B=Sherman | C=Libertarian | D=33
+r544: A=2026-01-01 | B=Sherman | C=No Labels Kansas | D=6
+r545: A=2026-01-01 | B=Sherman | C=Republican | D=2581
+r546: A=2026-01-01 | B=Sherman | C=United Kansas | D=3
+r547: A=2026-01-01 | B=Sherman | C=Unaffiliated | D=704
+r548: A=2026-01-01 | B=Smith | C=Democratic | D=265
+r549: A=2026-01-01 | B=Smith | C=Libertarian | D=12
+r550: A=2026-01-01 | B=Smith | C=No Labels Kansas | D=1
+r551: A=2026-01-01 | B=Smith | C=Republican | D=2112
+r552: A=2026-01-01 | B=Smith | C=United Kansas | D=0
+r553: A=2026-01-01 | B=Smith | C=Unaffiliated | D=453
+r554: A=2026-01-01 | B=Stafford | C=Democratic | D=261
+r555: A=2026-01-01 | B=Stafford | C=Libertarian | D=19
+r556: A=2026-01-01 | B=Stafford | C=No Labels Kansas | D=5
+r557: A=2026-01-01 | B=Stafford | C=Republican | D=1885
+r558: A=2026-01-01 | B=Stafford | C=United Kansas | D=4
+r559: A=2026-01-01 | B=Stafford | C=Unaffiliated | D=497
+r560: A=2026-01-01 | B=Stanton | C=Democratic | D=122
+r561: A=2026-01-01 | B=Stanton | C=Libertarian | D=12
+r562: A=2026-01-01 | B=Stanton | C=No Labels Kansas | D=3
+r563: A=2026-01-01 | B=Stanton | C=Republican | D=732
+r564: A=2026-01-01 | B=Stanton | C=United Kansas | D=0
+r565: A=2026-01-01 | B=Stanton | C=Unaffiliated | D=162
+r566: A=2026-01-01 | B=Stevens | C=Democratic | D=285
+r567: A=2026-01-01 | B=Stevens | C=Libertarian | D=35
+r568: A=2026-01-01 | B=Stevens | C=No Labels Kansas | D=4
+r569: A=2026-01-01 | B=Stevens | C=Republican | D=2410
+r570: A=2026-01-01 | B=Stevens | C=United Kansas | D=2
+r571: A=2026-01-01 | B=Stevens | C=Unaffiliated | D=597
+r572: A=2026-01-01 | B=Sumner | C=Democratic | D=2462
+r573: A=2026-01-01 | B=Sumner | C=Libertarian | D=175
+r574: A=2026-01-01 | B=Sumner | C=No Labels Kansas | D=30
+r575: A=2026-01-01 | B=Sumner | C=Republican | D=8868
+r576: A=2026-01-01 | B=Sumner | C=United Kansas | D=1
+r577: A=2026-01-01 | B=Sumner | C=Unaffiliated | D=4027
+r578: A=2026-01-01 | B=Thomas | C=Democratic | D=503
+r579: A=2026-01-01 | B=Thomas | C=Libertarian | D=35
+r580: A=2026-01-01 | B=Thomas | C=No Labels Kansas | D=9
+r581: A=2026-01-01 | B=Thomas | C=Republican | D=3713
+r582: A=2026-01-01 | B=Thomas | C=United Kansas | D=1
+r583: A=2026-01-01 | B=Thomas | C=Unaffiliated | D=1210
+r584: A=2026-01-01 | B=Trego | C=Democratic | D=253
+r585: A=2026-01-01 | B=Trego | C=Libertarian | D=12
+r586: A=2026-01-01 | B=Trego | C=No Labels Kansas | D=0
+r587: A=2026-01-01 | B=Trego | C=Republican | D=1412
+r588: A=2026-01-01 | B=Trego | C=United Kansas | D=0
+r589: A=2026-01-01 | B=Trego | C=Unaffiliated | D=376
+r590: A=2026-01-01 | B=Wabaunsee | C=Democratic | D=731
+r591: A=2026-01-01 | B=Wabaunsee | C=Libertarian | D=52
+r592: A=2026-01-01 | B=Wabaunsee | C=No Labels Kansas | D=4
+r593: A=2026-01-01 | B=Wabaunsee | C=Republican | D=3396
+r594: A=2026-01-01 | B=Wabaunsee | C=United Kansas | D=1
+r595: A=2026-01-01 | B=Wabaunsee | C=Unaffiliated | D=1178
+r596: A=2026-01-01 | B=Wallace | C=Democratic | D=53
+r597: A=2026-01-01 | B=Wallace | C=Libertarian | D=5
+r598: A=2026-01-01 | B=Wallace | C=No Labels Kansas | D=1
+r599: A=2026-01-01 | B=Wallace | C=Republican | D=916
+r600: A=2026-01-01 | B=Wallace | C=United Kansas | D=0
+r601: A=2026-01-01 | B=Wallace | C=Unaffiliated | D=189
+r602: A=2026-01-01 | B=Washington | C=Democratic | D=266
+r603: A=2026-01-01 | B=Washington | C=Libertarian | D=23
+r604: A=2026-01-01 | B=Washington | C=No Labels Kansas | D=4
+r605: A=2026-01-01 | B=Washington | C=Republican | D=2890
+r606: A=2026-01-01 | B=Washington | C=United Kansas | D=1
+r607: A=2026-01-01 | B=Washington | C=Unaffiliated | D=415
+r608: A=2026-01-01 | B=Wichita | C=Democratic | D=112
+r609: A=2026-01-01 | B=Wichita | C=Libertarian | D=7
+r610: A=2026-01-01 | B=Wichita | C=No Labels Kansas | D=2
+r611: A=2026-01-01 | B=Wichita | C=Republican | D=862
+r612: A=2026-01-01 | B=Wichita | C=United Kansas | D=2
+r613: A=2026-01-01 | B=Wichita | C=Unaffiliated | D=262
+r614: A=2026-01-01 | B=Wilson | C=Democratic | D=519
+r615: A=2026-01-01 | B=Wilson | C=Libertarian | D=50
+r616: A=2026-01-01 | B=Wilson | C=No Labels Kansas | D=11
+r617: A=2026-01-01 | B=Wilson | C=Republican | D=3474
+r618: A=2026-01-01 | B=Wilson | C=United Kansas | D=2
+r619: A=2026-01-01 | B=Wilson | C=Unaffiliated | D=1019
+r620: A=2026-01-01 | B=Woodson | C=Democratic | D=219
+r621: A=2026-01-01 | B=Woodson | C=Libertarian | D=27
+r622: A=2026-01-01 | B=Woodson | C=No Labels Kansas | D=5
+r623: A=2026-01-01 | B=Woodson | C=Republican | D=1498
+r624: A=2026-01-01 | B=Woodson | C=United Kansas | D=0
+r625: A=2026-01-01 | B=Woodson | C=Unaffiliated | D=501
+r626: A=2026-01-01 | B=Wyandotte | C=Democratic | D=40760
+r627: A=2026-01-01 | B=Wyandotte | C=Libertarian | D=982
+r628: A=2026-01-01 | B=Wyandotte | C=No Labels Kansas | D=350
+r629: A=2026-01-01 | B=Wyandotte | C=Republican | D=18286
+r630: A=2026-01-01 | B=Wyandotte | C=United Kansas | D=78
+r631: A=2026-01-01 | B=Wyandotte | C=Unaffiliated | D=32200
+r632: A=2026-01-01 | B=Grand Total | D=2004756
+
+### Sheet "By Congressional District": 26 rows x 4 columns (Excel rows 1..26, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Date | B=U.S. Congressional District | C=Party | D=Registered Voters
+r2: A=2026-01-01 | B=U.S. Representative 1 | C=Democratic | D=97694
+r3: A=2026-01-01 | B=U.S. Representative 1 | C=Libertarian | D=5454
+r4: A=2026-01-01 | B=U.S. Representative 1 | C=No Labels Kansas | D=1685
+r5: A=2026-01-01 | B=U.S. Representative 1 | C=Republican | D=247248
+r6: A=2026-01-01 | B=U.S. Representative 1 | C=United Kansas | D=268
+r7: A=2026-01-01 | B=U.S. Representative 1 | C=Unaffiliated | D=126925
+r8: A=2026-01-01 | B=U.S. Representative 2 | C=Democratic | D=121928
+r9: A=2026-01-01 | B=U.S. Representative 2 | C=Libertarian | D=5224
+r10: A=2026-01-01 | B=U.S. Representative 2 | C=No Labels Kansas | D=1354
+r11: A=2026-01-01 | B=U.S. Representative 2 | C=Republican | D=205994
+r12: A=2026-01-01 | B=U.S. Representative 2 | C=United Kansas | D=234
+r13: A=2026-01-01 | B=U.S. Representative 2 | C=Unaffiliated | D=150810
+r14: A=2026-01-01 | B=U.S. Representative 3 | C=Democratic | D=168133
+r15: A=2026-01-01 | B=U.S. Representative 3 | C=Libertarian | D=6608
+r16: A=2026-01-01 | B=U.S. Representative 3 | C=No Labels Kansas | D=1881
+r17: A=2026-01-01 | B=U.S. Representative 3 | C=Republican | D=222888
+r18: A=2026-01-01 | B=U.S. Representative 3 | C=United Kansas | D=214
+r19: A=2026-01-01 | B=U.S. Representative 3 | C=Unaffiliated | D=150557
+r20: A=2026-01-01 | B=U.S. Representative 4 | C=Democratic | D=107627
+r21: A=2026-01-01 | B=U.S. Representative 4 | C=Libertarian | D=6485
+r22: A=2026-01-01 | B=U.S. Representative 4 | C=No Labels Kansas | D=1463
+r23: A=2026-01-01 | B=U.S. Representative 4 | C=Republican | D=220928
+r24: A=2026-01-01 | B=U.S. Representative 4 | C=United Kansas | D=308
+r25: A=2026-01-01 | B=U.S. Representative 4 | C=Unaffiliated | D=152846
+r26: A=2026-01-01 | B=Grand Total | D=2004756
+
+### Sheet "By KS Senate": 242 rows x 4 columns (Excel rows 1..242, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Date | B=KS State Senate District | C=Party | D=Registered Voters
+r2: A=2026-01-01 | B=Kansas Senate 1 | C=Democratic | D=8064
+r3: A=2026-01-01 | B=Kansas Senate 1 | C=Libertarian | D=389
+r4: A=2026-01-01 | B=Kansas Senate 1 | C=No Labels Kansas | D=105
+r5: A=2026-01-01 | B=Kansas Senate 1 | C=Republican | D=28713
+r6: A=2026-01-01 | B=Kansas Senate 1 | C=United Kansas | D=16
+r7: A=2026-01-01 | B=Kansas Senate 1 | C=Unaffiliated | D=13786
+r8: A=2026-01-01 | B=Kansas Senate 10 | C=Democratic | D=18329
+r9: A=2026-01-01 | B=Kansas Senate 10 | C=Libertarian | D=660
+r10: A=2026-01-01 | B=Kansas Senate 10 | C=No Labels Kansas | D=179
+r11: A=2026-01-01 | B=Kansas Senate 10 | C=Republican | D=25371
+r12: A=2026-01-01 | B=Kansas Senate 10 | C=United Kansas | D=16
+r13: A=2026-01-01 | B=Kansas Senate 10 | C=Unaffiliated | D=16639
+r14: A=2026-01-01 | B=Kansas Senate 11 | C=Democratic | D=16517
+r15: A=2026-01-01 | B=Kansas Senate 11 | C=Libertarian | D=544
+r16: A=2026-01-01 | B=Kansas Senate 11 | C=No Labels Kansas | D=221
+r17: A=2026-01-01 | B=Kansas Senate 11 | C=Republican | D=27371
+r18: A=2026-01-01 | B=Kansas Senate 11 | C=United Kansas | D=19
+r19: A=2026-01-01 | B=Kansas Senate 11 | C=Unaffiliated | D=14431
+r20: A=2026-01-01 | B=Kansas Senate 12 | C=Democratic | D=6844
+r21: A=2026-01-01 | B=Kansas Senate 12 | C=Libertarian | D=539
+r22: A=2026-01-01 | B=Kansas Senate 12 | C=No Labels Kansas | D=154
+r23: A=2026-01-01 | B=Kansas Senate 12 | C=Republican | D=27272
+r24: A=2026-01-01 | B=Kansas Senate 12 | C=United Kansas | D=15
+r25: A=2026-01-01 | B=Kansas Senate 12 | C=Unaffiliated | D=12600
+r26: A=2026-01-01 | B=Kansas Senate 13 | C=Democratic | D=11701
+r27: A=2026-01-01 | B=Kansas Senate 13 | C=Libertarian | D=553
+r28: A=2026-01-01 | B=Kansas Senate 13 | C=No Labels Kansas | D=77
+r29: A=2026-01-01 | B=Kansas Senate 13 | C=Republican | D=24478
+r30: A=2026-01-01 | B=Kansas Senate 13 | C=United Kansas | D=18
+r31: A=2026-01-01 | B=Kansas Senate 13 | C=Unaffiliated | D=19332
+r32: A=2026-01-01 | B=Kansas Senate 14 | C=Democratic | D=7704
+r33: A=2026-01-01 | B=Kansas Senate 14 | C=Libertarian | D=640
+r34: A=2026-01-01 | B=Kansas Senate 14 | C=No Labels Kansas | D=172
+r35: A=2026-01-01 | B=Kansas Senate 14 | C=Republican | D=33765
+r36: A=2026-01-01 | B=Kansas Senate 14 | C=United Kansas | D=21
+r37: A=2026-01-01 | B=Kansas Senate 14 | C=Unaffiliated | D=13861
+r38: A=2026-01-01 | B=Kansas Senate 15 | C=Democratic | D=8435
+r39: A=2026-01-01 | B=Kansas Senate 15 | C=Libertarian | D=520
+r40: A=2026-01-01 | B=Kansas Senate 15 | C=No Labels Kansas | D=121
+r41: A=2026-01-01 | B=Kansas Senate 15 | C=Republican | D=27270
+r42: A=2026-01-01 | B=Kansas Senate 15 | C=United Kansas | D=12
+r43: A=2026-01-01 | B=Kansas Senate 15 | C=Unaffiliated | D=13974
+r44: A=2026-01-01 | B=Kansas Senate 16 | C=Democratic | D=11842
+r45: A=2026-01-01 | B=Kansas Senate 16 | C=Libertarian | D=726
+r46: A=2026-01-01 | B=Kansas Senate 16 | C=No Labels Kansas | D=149
+r47: A=2026-01-01 | B=Kansas Senate 16 | C=Republican | D=29271
+r48: A=2026-01-01 | B=Kansas Senate 16 | C=United Kansas | D=27
+r49: A=2026-01-01 | B=Kansas Senate 16 | C=Unaffiliated | D=17401
+r50: A=2026-01-01 | B=Kansas Senate 17 | C=Democratic | D=9418
+r51: A=2026-01-01 | B=Kansas Senate 17 | C=Libertarian | D=554
+r52: A=2026-01-01 | B=Kansas Senate 17 | C=No Labels Kansas | D=234
+r53: A=2026-01-01 | B=Kansas Senate 17 | C=Republican | D=18103
+r54: A=2026-01-01 | B=Kansas Senate 17 | C=United Kansas | D=30
+r55: A=2026-01-01 | B=Kansas Senate 17 | C=Unaffiliated | D=14913
+r56: A=2026-01-01 | B=Kansas Senate 18 | C=Democratic | D=9999
+r57: A=2026-01-01 | B=Kansas Senate 18 | C=Libertarian | D=576
+r58: A=2026-01-01 | B=Kansas Senate 18 | C=No Labels Kansas | D=160
+r59: A=2026-01-01 | B=Kansas Senate 18 | C=Republican | D=28701
+r60: A=2026-01-01 | B=Kansas Senate 18 | C=United Kansas | D=20
+r61: A=2026-01-01 | B=Kansas Senate 18 | C=Unaffiliated | D=14693
+r62: A=2026-01-01 | B=Kansas Senate 19 | C=Democratic | D=16437
+r63: A=2026-01-01 | B=Kansas Senate 19 | C=Libertarian | D=507
+r64: A=2026-01-01 | B=Kansas Senate 19 | C=No Labels Kansas | D=158
+r65: A=2026-01-01 | B=Kansas Senate 19 | C=Republican | D=10567
+r66: A=2026-01-01 | B=Kansas Senate 19 | C=United Kansas | D=34
+r67: A=2026-01-01 | B=Kansas Senate 19 | C=Unaffiliated | D=14601
+r68: A=2026-01-01 | B=Kansas Senate 2 | C=Democratic | D=23461
+r69: A=2026-01-01 | B=Kansas Senate 2 | C=Libertarian | D=574
+r70: A=2026-01-01 | B=Kansas Senate 2 | C=No Labels Kansas | D=183
+r71: A=2026-01-01 | B=Kansas Senate 2 | C=Republican | D=7906
+r72: A=2026-01-01 | B=Kansas Senate 2 | C=United Kansas | D=23
+r73: A=2026-01-01 | B=Kansas Senate 2 | C=Unaffiliated | D=12963
+r74: A=2026-01-01 | B=Kansas Senate 20 | C=Democratic | D=13705
+r75: A=2026-01-01 | B=Kansas Senate 20 | C=Libertarian | D=562
+r76: A=2026-01-01 | B=Kansas Senate 20 | C=No Labels Kansas | D=103
+r77: A=2026-01-01 | B=Kansas Senate 20 | C=Republican | D=22664
+r78: A=2026-01-01 | B=Kansas Senate 20 | C=United Kansas | D=12
+r79: A=2026-01-01 | B=Kansas Senate 20 | C=Unaffiliated | D=14909
+r80: A=2026-01-01 | B=Kansas Senate 21 | C=Democratic | D=19231
+r81: A=2026-01-01 | B=Kansas Senate 21 | C=Libertarian | D=717
+r82: A=2026-01-01 | B=Kansas Senate 21 | C=No Labels Kansas | D=213
+r83: A=2026-01-01 | B=Kansas Senate 21 | C=Republican | D=17825
+r84: A=2026-01-01 | B=Kansas Senate 21 | C=United Kansas | D=29
+r85: A=2026-01-01 | B=Kansas Senate 21 | C=Unaffiliated | D=15204
+r86: A=2026-01-01 | B=Kansas Senate 22 | C=Democratic | D=10659
+r87: A=2026-01-01 | B=Kansas Senate 22 | C=Libertarian | D=743
+r88: A=2026-01-01 | B=Kansas Senate 22 | C=No Labels Kansas | D=191
+r89: A=2026-01-01 | B=Kansas Senate 22 | C=Republican | D=15870
+r90: A=2026-01-01 | B=Kansas Senate 22 | C=United Kansas | D=23
+r91: A=2026-01-01 | B=Kansas Senate 22 | C=Unaffiliated | D=12359
+r92: A=2026-01-01 | B=Kansas Senate 23 | C=Democratic | D=14431
+r93: A=2026-01-01 | B=Kansas Senate 23 | C=Libertarian | D=693
+r94: A=2026-01-01 | B=Kansas Senate 23 | C=No Labels Kansas | D=181
+r95: A=2026-01-01 | B=Kansas Senate 23 | C=Republican | D=20774
+r96: A=2026-01-01 | B=Kansas Senate 23 | C=United Kansas | D=26
+r97: A=2026-01-01 | B=Kansas Senate 23 | C=Unaffiliated | D=14402
+r98: A=2026-01-01 | B=Kansas Senate 24 | C=Democratic | D=8594
+r99: A=2026-01-01 | B=Kansas Senate 24 | C=Libertarian | D=685
+r100: A=2026-01-01 | B=Kansas Senate 24 | C=No Labels Kansas | D=209
+r101: A=2026-01-01 | B=Kansas Senate 24 | C=Republican | D=26738
+r102: A=2026-01-01 | B=Kansas Senate 24 | C=United Kansas | D=30
+r103: A=2026-01-01 | B=Kansas Senate 24 | C=Unaffiliated | D=15268
+r104: A=2026-01-01 | B=Kansas Senate 25 | C=Democratic | D=12784
+r105: A=2026-01-01 | B=Kansas Senate 25 | C=Libertarian | D=692
+r106: A=2026-01-01 | B=Kansas Senate 25 | C=No Labels Kansas | D=161
+r107: A=2026-01-01 | B=Kansas Senate 25 | C=Republican | D=10993
+r108: A=2026-01-01 | B=Kansas Senate 25 | C=United Kansas | D=40
+r109: A=2026-01-01 | B=Kansas Senate 25 | C=Unaffiliated | D=16078
+r110: A=2026-01-01 | B=Kansas Senate 26 | C=Democratic | D=8652
+r111: A=2026-01-01 | B=Kansas Senate 26 | C=Libertarian | D=713
+r112: A=2026-01-01 | B=Kansas Senate 26 | C=No Labels Kansas | D=182
+r113: A=2026-01-01 | B=Kansas Senate 26 | C=Republican | D=27794
+r114: A=2026-01-01 | B=Kansas Senate 26 | C=United Kansas | D=38
+r115: A=2026-01-01 | B=Kansas Senate 26 | C=Unaffiliated | D=15334
+r116: A=2026-01-01 | B=Kansas Senate 27 | C=Democratic | D=11360
+r117: A=2026-01-01 | B=Kansas Senate 27 | C=Libertarian | D=719
+r118: A=2026-01-01 | B=Kansas Senate 27 | C=No Labels Kansas | D=152
+r119: A=2026-01-01 | B=Kansas Senate 27 | C=Republican | D=24931
+r120: A=2026-01-01 | B=Kansas Senate 27 | C=United Kansas | D=30
+r121: A=2026-01-01 | B=Kansas Senate 27 | C=Unaffiliated | D=15795
+r122: A=2026-01-01 | B=Kansas Senate 28 | C=Democratic | D=9733
+r123: A=2026-01-01 | B=Kansas Senate 28 | C=Libertarian | D=684
+r124: A=2026-01-01 | B=Kansas Senate 28 | C=No Labels Kansas | D=166
+r125: A=2026-01-01 | B=Kansas Senate 28 | C=Republican | D=14427
+r126: A=2026-01-01 | B=Kansas Senate 28 | C=United Kansas | D=39
+r127: A=2026-01-01 | B=Kansas Senate 28 | C=Unaffiliated | D=16628
+r128: A=2026-01-01 | B=Kansas Senate 29 | C=Democratic | D=16325
+r129: A=2026-01-01 | B=Kansas Senate 29 | C=Libertarian | D=580
+r130: A=2026-01-01 | B=Kansas Senate 29 | C=No Labels Kansas | D=151
+r131: A=2026-01-01 | B=Kansas Senate 29 | C=Republican | D=7728
+r132: A=2026-01-01 | B=Kansas Senate 29 | C=United Kansas | D=55
+r133: A=2026-01-01 | B=Kansas Senate 29 | C=Unaffiliated | D=15085
+r134: A=2026-01-01 | B=Kansas Senate 3 | C=Democratic | D=13715
+r135: A=2026-01-01 | B=Kansas Senate 3 | C=Libertarian | D=641
+r136: A=2026-01-01 | B=Kansas Senate 3 | C=No Labels Kansas | D=159
+r137: A=2026-01-01 | B=Kansas Senate 3 | C=Republican | D=25167
+r138: A=2026-01-01 | B=Kansas Senate 3 | C=United Kansas | D=13
+r139: A=2026-01-01 | B=Kansas Senate 3 | C=Unaffiliated | D=15556
+r140: A=2026-01-01 | B=Kansas Senate 30 | C=Democratic | D=11769
+r141: A=2026-01-01 | B=Kansas Senate 30 | C=Libertarian | D=644
+r142: A=2026-01-01 | B=Kansas Senate 30 | C=No Labels Kansas | D=130
+r143: A=2026-01-01 | B=Kansas Senate 30 | C=Republican | D=21417
+r144: A=2026-01-01 | B=Kansas Senate 30 | C=United Kansas | D=20
+r145: A=2026-01-01 | B=Kansas Senate 30 | C=Unaffiliated | D=17095
+r146: A=2026-01-01 | B=Kansas Senate 31 | C=Democratic | D=10995
+r147: A=2026-01-01 | B=Kansas Senate 31 | C=Libertarian | D=660
+r148: A=2026-01-01 | B=Kansas Senate 31 | C=No Labels Kansas | D=140
+r149: A=2026-01-01 | B=Kansas Senate 31 | C=Republican | D=25759
+r150: A=2026-01-01 | B=Kansas Senate 31 | C=United Kansas | D=27
+r151: A=2026-01-01 | B=Kansas Senate 31 | C=Unaffiliated | D=15014
+r152: A=2026-01-01 | B=Kansas Senate 32 | C=Democratic | D=8058
+r153: A=2026-01-01 | B=Kansas Senate 32 | C=Libertarian | D=556
+r154: A=2026-01-01 | B=Kansas Senate 32 | C=No Labels Kansas | D=129
+r155: A=2026-01-01 | B=Kansas Senate 32 | C=Republican | D=27191
+r156: A=2026-01-01 | B=Kansas Senate 32 | C=United Kansas | D=13
+r157: A=2026-01-01 | B=Kansas Senate 32 | C=Unaffiliated | D=13533
+r158: A=2026-01-01 | B=Kansas Senate 33 | C=Democratic | D=5877
+r159: A=2026-01-01 | B=Kansas Senate 33 | C=Libertarian | D=447
+r160: A=2026-01-01 | B=Kansas Senate 33 | C=No Labels Kansas | D=156
+r161: A=2026-01-01 | B=Kansas Senate 33 | C=Republican | D=31200
+r162: A=2026-01-01 | B=Kansas Senate 33 | C=United Kansas | D=25
+r163: A=2026-01-01 | B=Kansas Senate 33 | C=Unaffiliated | D=10600
+r164: A=2026-01-01 | B=Kansas Senate 34 | C=Democratic | D=8699
+r165: A=2026-01-01 | B=Kansas Senate 34 | C=Libertarian | D=582
+r166: A=2026-01-01 | B=Kansas Senate 34 | C=No Labels Kansas | D=239
+r167: A=2026-01-01 | B=Kansas Senate 34 | C=Republican | D=28085
+r168: A=2026-01-01 | B=Kansas Senate 34 | C=United Kansas | D=38
+r169: A=2026-01-01 | B=Kansas Senate 34 | C=Unaffiliated | D=14007
+r170: A=2026-01-01 | B=Kansas Senate 35 | C=Democratic | D=15929
+r171: A=2026-01-01 | B=Kansas Senate 35 | C=Libertarian | D=621
+r172: A=2026-01-01 | B=Kansas Senate 35 | C=No Labels Kansas | D=169
+r173: A=2026-01-01 | B=Kansas Senate 35 | C=Republican | D=26950
+r174: A=2026-01-01 | B=Kansas Senate 35 | C=United Kansas | D=20
+r175: A=2026-01-01 | B=Kansas Senate 35 | C=Unaffiliated | D=15206
+r176: A=2026-01-01 | B=Kansas Senate 36 | C=Democratic | D=5210
+r177: A=2026-01-01 | B=Kansas Senate 36 | C=Libertarian | D=428
+r178: A=2026-01-01 | B=Kansas Senate 36 | C=No Labels Kansas | D=124
+r179: A=2026-01-01 | B=Kansas Senate 36 | C=Republican | D=35877
+r180: A=2026-01-01 | B=Kansas Senate 36 | C=United Kansas | D=15
+r181: A=2026-01-01 | B=Kansas Senate 36 | C=Unaffiliated | D=9599
+r182: A=2026-01-01 | B=Kansas Senate 37 | C=Democratic | D=12365
+r183: A=2026-01-01 | B=Kansas Senate 37 | C=Libertarian | D=747
+r184: A=2026-01-01 | B=Kansas Senate 37 | C=No Labels Kansas | D=172
+r185: A=2026-01-01 | B=Kansas Senate 37 | C=Republican | D=23883
+r186: A=2026-01-01 | B=Kansas Senate 37 | C=United Kansas | D=22
+r187: A=2026-01-01 | B=Kansas Senate 37 | C=Unaffiliated | D=14307
+r188: A=2026-01-01 | B=Kansas Senate 38 | C=Democratic | D=7376
+r189: A=2026-01-01 | B=Kansas Senate 38 | C=Libertarian | D=471
+r190: A=2026-01-01 | B=Kansas Senate 38 | C=No Labels Kansas | D=158
+r191: A=2026-01-01 | B=Kansas Senate 38 | C=Republican | D=19454
+r192: A=2026-01-01 | B=Kansas Senate 38 | C=United Kansas | D=37
+r193: A=2026-01-01 | B=Kansas Senate 38 | C=Unaffiliated | D=12263
+r194: A=2026-01-01 | B=Kansas Senate 39 | C=Democratic | D=6399
+r195: A=2026-01-01 | B=Kansas Senate 39 | C=Libertarian | D=414
+r196: A=2026-01-01 | B=Kansas Senate 39 | C=No Labels Kansas | D=98
+r197: A=2026-01-01 | B=Kansas Senate 39 | C=Republican | D=22957
+r198: A=2026-01-01 | B=Kansas Senate 39 | C=United Kansas | D=33
+r199: A=2026-01-01 | B=Kansas Senate 39 | C=Unaffiliated | D=11379
+r200: A=2026-01-01 | B=Kansas Senate 4 | C=Democratic | D=18961
+r201: A=2026-01-01 | B=Kansas Senate 4 | C=Libertarian | D=346
+r202: A=2026-01-01 | B=Kansas Senate 4 | C=No Labels Kansas | D=129
+r203: A=2026-01-01 | B=Kansas Senate 4 | C=Republican | D=4749
+r204: A=2026-01-01 | B=Kansas Senate 4 | C=United Kansas | D=42
+r205: A=2026-01-01 | B=Kansas Senate 4 | C=Unaffiliated | D=13033
+r206: A=2026-01-01 | B=Kansas Senate 40 | C=Democratic | D=6140
+r207: A=2026-01-01 | B=Kansas Senate 40 | C=Libertarian | D=431
+r208: A=2026-01-01 | B=Kansas Senate 40 | C=No Labels Kansas | D=65
+r209: A=2026-01-01 | B=Kansas Senate 40 | C=Republican | D=32854
+r210: A=2026-01-01 | B=Kansas Senate 40 | C=United Kansas | D=20
+r211: A=2026-01-01 | B=Kansas Senate 40 | C=Unaffiliated | D=11376
+r212: A=2026-01-01 | B=Kansas Senate 5 | C=Democratic | D=14600
+r213: A=2026-01-01 | B=Kansas Senate 5 | C=Libertarian | D=635
+r214: A=2026-01-01 | B=Kansas Senate 5 | C=No Labels Kansas | D=183
+r215: A=2026-01-01 | B=Kansas Senate 5 | C=Republican | D=18957
+r216: A=2026-01-01 | B=Kansas Senate 5 | C=United Kansas | D=37
+r217: A=2026-01-01 | B=Kansas Senate 5 | C=Unaffiliated | D=17328
+r218: A=2026-01-01 | B=Kansas Senate 6 | C=Democratic | D=15959
+r219: A=2026-01-01 | B=Kansas Senate 6 | C=Libertarian | D=450
+r220: A=2026-01-01 | B=Kansas Senate 6 | C=No Labels Kansas | D=142
+r221: A=2026-01-01 | B=Kansas Senate 6 | C=Republican | D=7947
+r222: A=2026-01-01 | B=Kansas Senate 6 | C=United Kansas | D=25
+r223: A=2026-01-01 | B=Kansas Senate 6 | C=Unaffiliated | D=13965
+r224: A=2026-01-01 | B=Kansas Senate 7 | C=Democratic | D=24420
+r225: A=2026-01-01 | B=Kansas Senate 7 | C=Libertarian | D=651
+r226: A=2026-01-01 | B=Kansas Senate 7 | C=No Labels Kansas | D=177
+r227: A=2026-01-01 | B=Kansas Senate 7 | C=Republican | D=20131
+r228: A=2026-01-01 | B=Kansas Senate 7 | C=United Kansas | D=18
+r229: A=2026-01-01 | B=Kansas Senate 7 | C=Unaffiliated | D=15930
+r230: A=2026-01-01 | B=Kansas Senate 8 | C=Democratic | D=20287
+r231: A=2026-01-01 | B=Kansas Senate 8 | C=Libertarian | D=697
+r232: A=2026-01-01 | B=Kansas Senate 8 | C=No Labels Kansas | D=211
+r233: A=2026-01-01 | B=Kansas Senate 8 | C=Republican | D=20525
+r234: A=2026-01-01 | B=Kansas Senate 8 | C=United Kansas | D=24
+r235: A=2026-01-01 | B=Kansas Senate 8 | C=Unaffiliated | D=14964
+r236: A=2026-01-01 | B=Kansas Senate 9 | C=Democratic | D=14398
+r237: A=2026-01-01 | B=Kansas Senate 9 | C=Libertarian | D=780
+r238: A=2026-01-01 | B=Kansas Senate 9 | C=No Labels Kansas | D=180
+r239: A=2026-01-01 | B=Kansas Senate 9 | C=Republican | D=25423
+r240: A=2026-01-01 | B=Kansas Senate 9 | C=United Kansas | D=22
+r241: A=2026-01-01 | B=Kansas Senate 9 | C=Unaffiliated | D=15727
+r242: A=2026-01-01 | B=Grand Total | C=Democratic | D=2004756
+
+### Sheet "By KS House Districts": 752 rows x 4 columns (Excel rows 1..752, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Date | B=Kansas State House of Representatives District | C=Party | D=Registered Voters
+r2: A=2026-01-01 | B=Kansas Representative 1 | C=Democratic | D=3223
+r3: A=2026-01-01 | B=Kansas Representative 1 | C=Libertarian | D=171
+r4: A=2026-01-01 | B=Kansas Representative 1 | C=No Labels Kansas | D=24
+r5: A=2026-01-01 | B=Kansas Representative 1 | C=Republican | D=9431
+r6: A=2026-01-01 | B=Kansas Representative 1 | C=United Kansas | D=6
+r7: A=2026-01-01 | B=Kansas Representative 1 | C=Unaffiliated | D=5884
+r8: A=2026-01-01 | B=Kansas Representative 10 | C=Democratic | D=7418
+r9: A=2026-01-01 | B=Kansas Representative 10 | C=Libertarian | D=197
+r10: A=2026-01-01 | B=Kansas Representative 10 | C=No Labels Kansas | D=65
+r11: A=2026-01-01 | B=Kansas Representative 10 | C=Republican | D=2436
+r12: A=2026-01-01 | B=Kansas Representative 10 | C=United Kansas | D=8
+r13: A=2026-01-01 | B=Kansas Representative 10 | C=Unaffiliated | D=4395
+r14: A=2026-01-01 | B=Kansas Representative 100 | C=Democratic | D=3871
+r15: A=2026-01-01 | B=Kansas Representative 100 | C=Libertarian | D=245
+r16: A=2026-01-01 | B=Kansas Representative 100 | C=No Labels Kansas | D=44
+r17: A=2026-01-01 | B=Kansas Representative 100 | C=Republican | D=8558
+r18: A=2026-01-01 | B=Kansas Representative 100 | C=United Kansas | D=14
+r19: A=2026-01-01 | B=Kansas Representative 100 | C=Unaffiliated | D=5063
+r20: A=2026-01-01 | B=Kansas Representative 101 | C=Democratic | D=2496
+r21: A=2026-01-01 | B=Kansas Representative 101 | C=Libertarian | D=233
+r22: A=2026-01-01 | B=Kansas Representative 101 | C=No Labels Kansas | D=52
+r23: A=2026-01-01 | B=Kansas Representative 101 | C=Republican | D=10889
+r24: A=2026-01-01 | B=Kansas Representative 101 | C=United Kansas | D=12
+r25: A=2026-01-01 | B=Kansas Representative 101 | C=Unaffiliated | D=4428
+r26: A=2026-01-01 | B=Kansas Representative 102 | C=Democratic | D=3356
+r27: A=2026-01-01 | B=Kansas Representative 102 | C=Libertarian | D=228
+r28: A=2026-01-01 | B=Kansas Representative 102 | C=No Labels Kansas | D=116
+r29: A=2026-01-01 | B=Kansas Representative 102 | C=Republican | D=5521
+r30: A=2026-01-01 | B=Kansas Representative 102 | C=United Kansas | D=23
+r31: A=2026-01-01 | B=Kansas Representative 102 | C=Unaffiliated | D=5810
+r32: A=2026-01-01 | B=Kansas Representative 103 | C=Democratic | D=3350
+r33: A=2026-01-01 | B=Kansas Representative 103 | C=Libertarian | D=179
+r34: A=2026-01-01 | B=Kansas Representative 103 | C=No Labels Kansas | D=48
+r35: A=2026-01-01 | B=Kansas Representative 103 | C=Republican | D=2059
+r36: A=2026-01-01 | B=Kansas Representative 103 | C=United Kansas | D=15
+r37: A=2026-01-01 | B=Kansas Representative 103 | C=Unaffiliated | D=4751
+r38: A=2026-01-01 | B=Kansas Representative 104 | C=Democratic | D=2989
+r39: A=2026-01-01 | B=Kansas Representative 104 | C=Libertarian | D=170
+r40: A=2026-01-01 | B=Kansas Representative 104 | C=No Labels Kansas | D=73
+r41: A=2026-01-01 | B=Kansas Representative 104 | C=Republican | D=10480
+r42: A=2026-01-01 | B=Kansas Representative 104 | C=United Kansas | D=10
+r43: A=2026-01-01 | B=Kansas Representative 104 | C=Unaffiliated | D=4074
+r44: A=2026-01-01 | B=Kansas Representative 105 | C=Democratic | D=3738
+r45: A=2026-01-01 | B=Kansas Representative 105 | C=Libertarian | D=262
+r46: A=2026-01-01 | B=Kansas Representative 105 | C=No Labels Kansas | D=69
+r47: A=2026-01-01 | B=Kansas Representative 105 | C=Republican | D=6066
+r48: A=2026-01-01 | B=Kansas Representative 105 | C=United Kansas | D=7
+r49: A=2026-01-01 | B=Kansas Representative 105 | C=Unaffiliated | D=5224
+r50: A=2026-01-01 | B=Kansas Representative 106 | C=Democratic | D=1999
+r51: A=2026-01-01 | B=Kansas Representative 106 | C=Libertarian | D=124
+r52: A=2026-01-01 | B=Kansas Representative 106 | C=No Labels Kansas | D=44
+r53: A=2026-01-01 | B=Kansas Representative 106 | C=Republican | D=11138
+r54: A=2026-01-01 | B=Kansas Representative 106 | C=United Kansas | D=5
+r55: A=2026-01-01 | B=Kansas Representative 106 | C=Unaffiliated | D=3339
+r56: A=2026-01-01 | B=Kansas Representative 107 | C=Democratic | D=2048
+r57: A=2026-01-01 | B=Kansas Representative 107 | C=Libertarian | D=168
+r58: A=2026-01-01 | B=Kansas Representative 107 | C=No Labels Kansas | D=63
+r59: A=2026-01-01 | B=Kansas Representative 107 | C=Republican | D=10245
+r60: A=2026-01-01 | B=Kansas Representative 107 | C=United Kansas | D=9
+r61: A=2026-01-01 | B=Kansas Representative 107 | C=Unaffiliated | D=3740
+r62: A=2026-01-01 | B=Kansas Representative 108 | C=Democratic | D=6310
+r63: A=2026-01-01 | B=Kansas Representative 108 | C=Libertarian | D=256
+r64: A=2026-01-01 | B=Kansas Representative 108 | C=No Labels Kansas | D=74
+r65: A=2026-01-01 | B=Kansas Representative 108 | C=Republican | D=6409
+r66: A=2026-01-01 | B=Kansas Representative 108 | C=United Kansas | D=12
+r67: A=2026-01-01 | B=Kansas Representative 108 | C=Unaffiliated | D=5103
+r68: A=2026-01-01 | B=Kansas Representative 109 | C=Democratic | D=1848
+r69: A=2026-01-01 | B=Kansas Representative 109 | C=Libertarian | D=133
+r70: A=2026-01-01 | B=Kansas Representative 109 | C=No Labels Kansas | D=29
+r71: A=2026-01-01 | B=Kansas Representative 109 | C=Republican | D=10842
+r72: A=2026-01-01 | B=Kansas Representative 109 | C=United Kansas | D=5
+r73: A=2026-01-01 | B=Kansas Representative 109 | C=Unaffiliated | D=3133
+r74: A=2026-01-01 | B=Kansas Representative 11 | C=Democratic | D=2913
+r75: A=2026-01-01 | B=Kansas Representative 11 | C=Libertarian | D=163
+r76: A=2026-01-01 | B=Kansas Representative 11 | C=No Labels Kansas | D=48
+r77: A=2026-01-01 | B=Kansas Representative 11 | C=Republican | D=8348
+r78: A=2026-01-01 | B=Kansas Representative 11 | C=United Kansas | D=1
+r79: A=2026-01-01 | B=Kansas Representative 11 | C=Unaffiliated | D=3924
+r80: A=2026-01-01 | B=Kansas Representative 110 | C=Democratic | D=1583
+r81: A=2026-01-01 | B=Kansas Representative 110 | C=Libertarian | D=123
+r82: A=2026-01-01 | B=Kansas Representative 110 | C=No Labels Kansas | D=13
+r83: A=2026-01-01 | B=Kansas Representative 110 | C=Republican | D=11736
+r84: A=2026-01-01 | B=Kansas Representative 110 | C=United Kansas | D=6
+r85: A=2026-01-01 | B=Kansas Representative 110 | C=Unaffiliated | D=3290
+r86: A=2026-01-01 | B=Kansas Representative 111 | C=Democratic | D=2999
+r87: A=2026-01-01 | B=Kansas Representative 111 | C=Libertarian | D=195
+r88: A=2026-01-01 | B=Kansas Representative 111 | C=No Labels Kansas | D=26
+r89: A=2026-01-01 | B=Kansas Representative 111 | C=Republican | D=8681
+r90: A=2026-01-01 | B=Kansas Representative 111 | C=United Kansas | D=8
+r91: A=2026-01-01 | B=Kansas Representative 111 | C=Unaffiliated | D=4756
+r92: A=2026-01-01 | B=Kansas Representative 112 | C=Democratic | D=1938
+r93: A=2026-01-01 | B=Kansas Representative 112 | C=Libertarian | D=116
+r94: A=2026-01-01 | B=Kansas Representative 112 | C=No Labels Kansas | D=76
+r95: A=2026-01-01 | B=Kansas Representative 112 | C=Republican | D=8906
+r96: A=2026-01-01 | B=Kansas Representative 112 | C=United Kansas | D=11
+r97: A=2026-01-01 | B=Kansas Representative 112 | C=Unaffiliated | D=3946
+r98: A=2026-01-01 | B=Kansas Representative 113 | C=Democratic | D=1908
+r99: A=2026-01-01 | B=Kansas Representative 113 | C=Libertarian | D=198
+r100: A=2026-01-01 | B=Kansas Representative 113 | C=No Labels Kansas | D=45
+r101: A=2026-01-01 | B=Kansas Representative 113 | C=Republican | D=10756
+r102: A=2026-01-01 | B=Kansas Representative 113 | C=United Kansas | D=9
+r103: A=2026-01-01 | B=Kansas Representative 113 | C=Unaffiliated | D=3648
+r104: A=2026-01-01 | B=Kansas Representative 114 | C=Democratic | D=2042
+r105: A=2026-01-01 | B=Kansas Representative 114 | C=Libertarian | D=149
+r106: A=2026-01-01 | B=Kansas Representative 114 | C=No Labels Kansas | D=46
+r107: A=2026-01-01 | B=Kansas Representative 114 | C=Republican | D=10518
+r108: A=2026-01-01 | B=Kansas Representative 114 | C=United Kansas | D=3
+r109: A=2026-01-01 | B=Kansas Representative 114 | C=Unaffiliated | D=3815
+r110: A=2026-01-01 | B=Kansas Representative 115 | C=Democratic | D=1980
+r111: A=2026-01-01 | B=Kansas Representative 115 | C=Libertarian | D=124
+r112: A=2026-01-01 | B=Kansas Representative 115 | C=No Labels Kansas | D=52
+r113: A=2026-01-01 | B=Kansas Representative 115 | C=Republican | D=9783
+r114: A=2026-01-01 | B=Kansas Representative 115 | C=United Kansas | D=6
+r115: A=2026-01-01 | B=Kansas Representative 115 | C=Unaffiliated | D=3518
+r116: A=2026-01-01 | B=Kansas Representative 116 | C=Democratic | D=1865
+r117: A=2026-01-01 | B=Kansas Representative 116 | C=Libertarian | D=156
+r118: A=2026-01-01 | B=Kansas Representative 116 | C=No Labels Kansas | D=21
+r119: A=2026-01-01 | B=Kansas Representative 116 | C=Republican | D=11125
+r120: A=2026-01-01 | B=Kansas Representative 116 | C=United Kansas | D=7
+r121: A=2026-01-01 | B=Kansas Representative 116 | C=Unaffiliated | D=2799
+r122: A=2026-01-01 | B=Kansas Representative 117 | C=Democratic | D=5390
+r123: A=2026-01-01 | B=Kansas Representative 117 | C=Libertarian | D=249
+r124: A=2026-01-01 | B=Kansas Representative 117 | C=No Labels Kansas | D=64
+r125: A=2026-01-01 | B=Kansas Representative 117 | C=Republican | D=9148
+r126: A=2026-01-01 | B=Kansas Representative 117 | C=United Kansas | D=5
+r127: A=2026-01-01 | B=Kansas Representative 117 | C=Unaffiliated | D=5148
+r128: A=2026-01-01 | B=Kansas Representative 118 | C=Democratic | D=1338
+r129: A=2026-01-01 | B=Kansas Representative 118 | C=Libertarian | D=84
+r130: A=2026-01-01 | B=Kansas Representative 118 | C=No Labels Kansas | D=19
+r131: A=2026-01-01 | B=Kansas Representative 118 | C=Republican | D=11866
+r132: A=2026-01-01 | B=Kansas Representative 118 | C=United Kansas | D=4
+r133: A=2026-01-01 | B=Kansas Representative 118 | C=Unaffiliated | D=3053
+r134: A=2026-01-01 | B=Kansas Representative 119 | C=Democratic | D=2715
+r135: A=2026-01-01 | B=Kansas Representative 119 | C=Libertarian | D=158
+r136: A=2026-01-01 | B=Kansas Representative 119 | C=No Labels Kansas | D=73
+r137: A=2026-01-01 | B=Kansas Representative 119 | C=Republican | D=3382
+r138: A=2026-01-01 | B=Kansas Representative 119 | C=United Kansas | D=11
+r139: A=2026-01-01 | B=Kansas Representative 119 | C=Unaffiliated | D=4004
+r140: A=2026-01-01 | B=Kansas Representative 12 | C=Democratic | D=1992
+r141: A=2026-01-01 | B=Kansas Representative 12 | C=Libertarian | D=200
+r142: A=2026-01-01 | B=Kansas Representative 12 | C=No Labels Kansas | D=35
+r143: A=2026-01-01 | B=Kansas Representative 12 | C=Republican | D=10951
+r144: A=2026-01-01 | B=Kansas Representative 12 | C=United Kansas | D=3
+r145: A=2026-01-01 | B=Kansas Representative 12 | C=Unaffiliated | D=3672
+r146: A=2026-01-01 | B=Kansas Representative 120 | C=Democratic | D=1367
+r147: A=2026-01-01 | B=Kansas Representative 120 | C=Libertarian | D=127
+r148: A=2026-01-01 | B=Kansas Representative 120 | C=No Labels Kansas | D=27
+r149: A=2026-01-01 | B=Kansas Representative 120 | C=Republican | D=11615
+r150: A=2026-01-01 | B=Kansas Representative 120 | C=United Kansas | D=6
+r151: A=2026-01-01 | B=Kansas Representative 120 | C=Unaffiliated | D=3165
+r152: A=2026-01-01 | B=Kansas Representative 121 | C=Democratic | D=4719
+r153: A=2026-01-01 | B=Kansas Representative 121 | C=Libertarian | D=232
+r154: A=2026-01-01 | B=Kansas Representative 121 | C=No Labels Kansas | D=55
+r155: A=2026-01-01 | B=Kansas Representative 121 | C=Republican | D=7383
+r156: A=2026-01-01 | B=Kansas Representative 121 | C=United Kansas | D=7
+r157: A=2026-01-01 | B=Kansas Representative 121 | C=Unaffiliated | D=4601
+r158: A=2026-01-01 | B=Kansas Representative 122 | C=Democratic | D=1917
+r159: A=2026-01-01 | B=Kansas Representative 122 | C=Libertarian | D=128
+r160: A=2026-01-01 | B=Kansas Representative 122 | C=No Labels Kansas | D=38
+r161: A=2026-01-01 | B=Kansas Representative 122 | C=Republican | D=6557
+r162: A=2026-01-01 | B=Kansas Representative 122 | C=United Kansas | D=14
+r163: A=2026-01-01 | B=Kansas Representative 122 | C=Unaffiliated | D=3549
+r164: A=2026-01-01 | B=Kansas Representative 123 | C=Democratic | D=3027
+r165: A=2026-01-01 | B=Kansas Representative 123 | C=Libertarian | D=139
+r166: A=2026-01-01 | B=Kansas Representative 123 | C=No Labels Kansas | D=32
+r167: A=2026-01-01 | B=Kansas Representative 123 | C=Republican | D=5209
+r168: A=2026-01-01 | B=Kansas Representative 123 | C=United Kansas | D=9
+r169: A=2026-01-01 | B=Kansas Representative 123 | C=Unaffiliated | D=4506
+r170: A=2026-01-01 | B=Kansas Representative 124 | C=Democratic | D=1404
+r171: A=2026-01-01 | B=Kansas Representative 124 | C=Libertarian | D=121
+r172: A=2026-01-01 | B=Kansas Representative 124 | C=No Labels Kansas | D=26
+r173: A=2026-01-01 | B=Kansas Representative 124 | C=Republican | D=9351
+r174: A=2026-01-01 | B=Kansas Representative 124 | C=United Kansas | D=9
+r175: A=2026-01-01 | B=Kansas Representative 124 | C=Unaffiliated | D=2817
+r176: A=2026-01-01 | B=Kansas Representative 125 | C=Democratic | D=2565
+r177: A=2026-01-01 | B=Kansas Representative 125 | C=Libertarian | D=183
+r178: A=2026-01-01 | B=Kansas Representative 125 | C=No Labels Kansas | D=34
+r179: A=2026-01-01 | B=Kansas Representative 125 | C=Republican | D=5066
+r180: A=2026-01-01 | B=Kansas Representative 125 | C=United Kansas | D=19
+r181: A=2026-01-01 | B=Kansas Representative 125 | C=Unaffiliated | D=4382
+r182: A=2026-01-01 | B=Kansas Representative 13 | C=Democratic | D=1860
+r183: A=2026-01-01 | B=Kansas Representative 13 | C=Libertarian | D=133
+r184: A=2026-01-01 | B=Kansas Representative 13 | C=No Labels Kansas | D=38
+r185: A=2026-01-01 | B=Kansas Representative 13 | C=Republican | D=9880
+r186: A=2026-01-01 | B=Kansas Representative 13 | C=United Kansas | D=7
+r187: A=2026-01-01 | B=Kansas Representative 13 | C=Unaffiliated | D=3531
+r188: A=2026-01-01 | B=Kansas Representative 14 | C=Democratic | D=5768
+r189: A=2026-01-01 | B=Kansas Representative 14 | C=Libertarian | D=239
+r190: A=2026-01-01 | B=Kansas Representative 14 | C=No Labels Kansas | D=53
+r191: A=2026-01-01 | B=Kansas Representative 14 | C=Republican | D=8670
+r192: A=2026-01-01 | B=Kansas Representative 14 | C=United Kansas | D=8
+r193: A=2026-01-01 | B=Kansas Representative 14 | C=Unaffiliated | D=5003
+r194: A=2026-01-01 | B=Kansas Representative 15 | C=Democratic | D=3751
+r195: A=2026-01-01 | B=Kansas Representative 15 | C=Libertarian | D=196
+r196: A=2026-01-01 | B=Kansas Representative 15 | C=No Labels Kansas | D=36
+r197: A=2026-01-01 | B=Kansas Representative 15 | C=Republican | D=4548
+r198: A=2026-01-01 | B=Kansas Representative 15 | C=United Kansas | D=11
+r199: A=2026-01-01 | B=Kansas Representative 15 | C=Unaffiliated | D=3690
+r200: A=2026-01-01 | B=Kansas Representative 16 | C=Democratic | D=5812
+r201: A=2026-01-01 | B=Kansas Representative 16 | C=Libertarian | D=225
+r202: A=2026-01-01 | B=Kansas Representative 16 | C=No Labels Kansas | D=60
+r203: A=2026-01-01 | B=Kansas Representative 16 | C=Republican | D=7534
+r204: A=2026-01-01 | B=Kansas Representative 16 | C=United Kansas | D=6
+r205: A=2026-01-01 | B=Kansas Representative 16 | C=Unaffiliated | D=4646
+r206: A=2026-01-01 | B=Kansas Representative 17 | C=Democratic | D=6145
+r207: A=2026-01-01 | B=Kansas Representative 17 | C=Libertarian | D=190
+r208: A=2026-01-01 | B=Kansas Representative 17 | C=No Labels Kansas | D=52
+r209: A=2026-01-01 | B=Kansas Representative 17 | C=Republican | D=7371
+r210: A=2026-01-01 | B=Kansas Representative 17 | C=United Kansas | D=7
+r211: A=2026-01-01 | B=Kansas Representative 17 | C=Unaffiliated | D=4854
+r212: A=2026-01-01 | B=Kansas Representative 18 | C=Democratic | D=6058
+r213: A=2026-01-01 | B=Kansas Representative 18 | C=Libertarian | D=213
+r214: A=2026-01-01 | B=Kansas Representative 18 | C=No Labels Kansas | D=56
+r215: A=2026-01-01 | B=Kansas Representative 18 | C=Republican | D=6350
+r216: A=2026-01-01 | B=Kansas Representative 18 | C=United Kansas | D=8
+r217: A=2026-01-01 | B=Kansas Representative 18 | C=Unaffiliated | D=5113
+r218: A=2026-01-01 | B=Kansas Representative 19 | C=Democratic | D=7654
+r219: A=2026-01-01 | B=Kansas Representative 19 | C=Libertarian | D=160
+r220: A=2026-01-01 | B=Kansas Representative 19 | C=No Labels Kansas | D=70
+r221: A=2026-01-01 | B=Kansas Representative 19 | C=Republican | D=7789
+r222: A=2026-01-01 | B=Kansas Representative 19 | C=United Kansas | D=4
+r223: A=2026-01-01 | B=Kansas Representative 19 | C=Unaffiliated | D=4719
+r224: A=2026-01-01 | B=Kansas Representative 2 | C=Democratic | D=3658
+r225: A=2026-01-01 | B=Kansas Representative 2 | C=Libertarian | D=161
+r226: A=2026-01-01 | B=Kansas Representative 2 | C=No Labels Kansas | D=24
+r227: A=2026-01-01 | B=Kansas Representative 2 | C=Republican | D=7968
+r228: A=2026-01-01 | B=Kansas Representative 2 | C=United Kansas | D=4
+r229: A=2026-01-01 | B=Kansas Representative 2 | C=Unaffiliated | D=5548
+r230: A=2026-01-01 | B=Kansas Representative 20 | C=Democratic | D=6692
+r231: A=2026-01-01 | B=Kansas Representative 20 | C=Libertarian | D=200
+r232: A=2026-01-01 | B=Kansas Representative 20 | C=No Labels Kansas | D=57
+r233: A=2026-01-01 | B=Kansas Representative 20 | C=Republican | D=8974
+r234: A=2026-01-01 | B=Kansas Representative 20 | C=United Kansas | D=8
+r235: A=2026-01-01 | B=Kansas Representative 20 | C=Unaffiliated | D=4483
+r236: A=2026-01-01 | B=Kansas Representative 21 | C=Democratic | D=7837
+r237: A=2026-01-01 | B=Kansas Representative 21 | C=Libertarian | D=216
+r238: A=2026-01-01 | B=Kansas Representative 21 | C=No Labels Kansas | D=42
+r239: A=2026-01-01 | B=Kansas Representative 21 | C=Republican | D=6140
+r240: A=2026-01-01 | B=Kansas Representative 21 | C=United Kansas | D=7
+r241: A=2026-01-01 | B=Kansas Representative 21 | C=Unaffiliated | D=5021
+r242: A=2026-01-01 | B=Kansas Representative 22 | C=Democratic | D=6339
+r243: A=2026-01-01 | B=Kansas Representative 22 | C=Libertarian | D=260
+r244: A=2026-01-01 | B=Kansas Representative 22 | C=No Labels Kansas | D=63
+r245: A=2026-01-01 | B=Kansas Representative 22 | C=Republican | D=4844
+r246: A=2026-01-01 | B=Kansas Representative 22 | C=United Kansas | D=9
+r247: A=2026-01-01 | B=Kansas Representative 22 | C=Unaffiliated | D=4939
+r248: A=2026-01-01 | B=Kansas Representative 23 | C=Democratic | D=5854
+r249: A=2026-01-01 | B=Kansas Representative 23 | C=Libertarian | D=247
+r250: A=2026-01-01 | B=Kansas Representative 23 | C=No Labels Kansas | D=67
+r251: A=2026-01-01 | B=Kansas Representative 23 | C=Republican | D=5206
+r252: A=2026-01-01 | B=Kansas Representative 23 | C=United Kansas | D=7
+r253: A=2026-01-01 | B=Kansas Representative 23 | C=Unaffiliated | D=4788
+r254: A=2026-01-01 | B=Kansas Representative 24 | C=Democratic | D=6718
+r255: A=2026-01-01 | B=Kansas Representative 24 | C=Libertarian | D=223
+r256: A=2026-01-01 | B=Kansas Representative 24 | C=No Labels Kansas | D=69
+r257: A=2026-01-01 | B=Kansas Representative 24 | C=Republican | D=4640
+r258: A=2026-01-01 | B=Kansas Representative 24 | C=United Kansas | D=9
+r259: A=2026-01-01 | B=Kansas Representative 24 | C=Unaffiliated | D=5305
+r260: A=2026-01-01 | B=Kansas Representative 25 | C=Democratic | D=8237
+r261: A=2026-01-01 | B=Kansas Representative 25 | C=Libertarian | D=208
+r262: A=2026-01-01 | B=Kansas Representative 25 | C=No Labels Kansas | D=37
+r263: A=2026-01-01 | B=Kansas Representative 25 | C=Republican | D=6544
+r264: A=2026-01-01 | B=Kansas Representative 25 | C=United Kansas | D=3
+r265: A=2026-01-01 | B=Kansas Representative 25 | C=Unaffiliated | D=5154
+r266: A=2026-01-01 | B=Kansas Representative 26 | C=Democratic | D=4864
+r267: A=2026-01-01 | B=Kansas Representative 26 | C=Libertarian | D=259
+r268: A=2026-01-01 | B=Kansas Representative 26 | C=No Labels Kansas | D=86
+r269: A=2026-01-01 | B=Kansas Representative 26 | C=Republican | D=9490
+r270: A=2026-01-01 | B=Kansas Representative 26 | C=United Kansas | D=3
+r271: A=2026-01-01 | B=Kansas Representative 26 | C=Unaffiliated | D=5508
+r272: A=2026-01-01 | B=Kansas Representative 27 | C=Democratic | D=5016
+r273: A=2026-01-01 | B=Kansas Representative 27 | C=Libertarian | D=205
+r274: A=2026-01-01 | B=Kansas Representative 27 | C=No Labels Kansas | D=76
+r275: A=2026-01-01 | B=Kansas Representative 27 | C=Republican | D=10354
+r276: A=2026-01-01 | B=Kansas Representative 27 | C=United Kansas | D=6
+r277: A=2026-01-01 | B=Kansas Representative 27 | C=Unaffiliated | D=5296
+r278: A=2026-01-01 | B=Kansas Representative 28 | C=Democratic | D=5111
+r279: A=2026-01-01 | B=Kansas Representative 28 | C=Libertarian | D=175
+r280: A=2026-01-01 | B=Kansas Representative 28 | C=No Labels Kansas | D=80
+r281: A=2026-01-01 | B=Kansas Representative 28 | C=Republican | D=8014
+r282: A=2026-01-01 | B=Kansas Representative 28 | C=United Kansas | D=7
+r283: A=2026-01-01 | B=Kansas Representative 28 | C=Unaffiliated | D=4415
+r284: A=2026-01-01 | B=Kansas Representative 29 | C=Democratic | D=6374
+r285: A=2026-01-01 | B=Kansas Representative 29 | C=Libertarian | D=217
+r286: A=2026-01-01 | B=Kansas Representative 29 | C=No Labels Kansas | D=83
+r287: A=2026-01-01 | B=Kansas Representative 29 | C=Republican | D=6120
+r288: A=2026-01-01 | B=Kansas Representative 29 | C=United Kansas | D=9
+r289: A=2026-01-01 | B=Kansas Representative 29 | C=Unaffiliated | D=4964
+r290: A=2026-01-01 | B=Kansas Representative 3 | C=Democratic | D=3944
+r291: A=2026-01-01 | B=Kansas Representative 3 | C=Libertarian | D=193
+r292: A=2026-01-01 | B=Kansas Representative 3 | C=No Labels Kansas | D=24
+r293: A=2026-01-01 | B=Kansas Representative 3 | C=Republican | D=5508
+r294: A=2026-01-01 | B=Kansas Representative 3 | C=United Kansas | D=9
+r295: A=2026-01-01 | B=Kansas Representative 3 | C=Unaffiliated | D=6429
+r296: A=2026-01-01 | B=Kansas Representative 30 | C=Democratic | D=4902
+r297: A=2026-01-01 | B=Kansas Representative 30 | C=Libertarian | D=171
+r298: A=2026-01-01 | B=Kansas Representative 30 | C=No Labels Kansas | D=60
+r299: A=2026-01-01 | B=Kansas Representative 30 | C=Republican | D=6909
+r300: A=2026-01-01 | B=Kansas Representative 30 | C=United Kansas | D=7
+r301: A=2026-01-01 | B=Kansas Representative 30 | C=Unaffiliated | D=4467
+r302: A=2026-01-01 | B=Kansas Representative 31 | C=Democratic | D=5706
+r303: A=2026-01-01 | B=Kansas Representative 31 | C=Libertarian | D=165
+r304: A=2026-01-01 | B=Kansas Representative 31 | C=No Labels Kansas | D=57
+r305: A=2026-01-01 | B=Kansas Representative 31 | C=Republican | D=2085
+r306: A=2026-01-01 | B=Kansas Representative 31 | C=United Kansas | D=8
+r307: A=2026-01-01 | B=Kansas Representative 31 | C=Unaffiliated | D=4523
+r308: A=2026-01-01 | B=Kansas Representative 32 | C=Democratic | D=3923
+r309: A=2026-01-01 | B=Kansas Representative 32 | C=Libertarian | D=76
+r310: A=2026-01-01 | B=Kansas Representative 32 | C=No Labels Kansas | D=31
+r311: A=2026-01-01 | B=Kansas Representative 32 | C=Republican | D=1118
+r312: A=2026-01-01 | B=Kansas Representative 32 | C=United Kansas | D=11
+r313: A=2026-01-01 | B=Kansas Representative 32 | C=Unaffiliated | D=3664
+r314: A=2026-01-01 | B=Kansas Representative 33 | C=Democratic | D=5025
+r315: A=2026-01-01 | B=Kansas Representative 33 | C=Libertarian | D=231
+r316: A=2026-01-01 | B=Kansas Representative 33 | C=No Labels Kansas | D=72
+r317: A=2026-01-01 | B=Kansas Representative 33 | C=Republican | D=4874
+r318: A=2026-01-01 | B=Kansas Representative 33 | C=United Kansas | D=8
+r319: A=2026-01-01 | B=Kansas Representative 33 | C=Unaffiliated | D=5492
+r320: A=2026-01-01 | B=Kansas Representative 34 | C=Democratic | D=5711
+r321: A=2026-01-01 | B=Kansas Representative 34 | C=Libertarian | D=99
+r322: A=2026-01-01 | B=Kansas Representative 34 | C=No Labels Kansas | D=38
+r323: A=2026-01-01 | B=Kansas Representative 34 | C=Republican | D=1119
+r324: A=2026-01-01 | B=Kansas Representative 34 | C=United Kansas | D=12
+r325: A=2026-01-01 | B=Kansas Representative 34 | C=Unaffiliated | D=4076
+r326: A=2026-01-01 | B=Kansas Representative 35 | C=Democratic | D=6962
+r327: A=2026-01-01 | B=Kansas Representative 35 | C=Libertarian | D=126
+r328: A=2026-01-01 | B=Kansas Representative 35 | C=No Labels Kansas | D=48
+r329: A=2026-01-01 | B=Kansas Representative 35 | C=Republican | D=1348
+r330: A=2026-01-01 | B=Kansas Representative 35 | C=United Kansas | D=18
+r331: A=2026-01-01 | B=Kansas Representative 35 | C=Unaffiliated | D=4461
+r332: A=2026-01-01 | B=Kansas Representative 36 | C=Democratic | D=7520
+r333: A=2026-01-01 | B=Kansas Representative 36 | C=Libertarian | D=150
+r334: A=2026-01-01 | B=Kansas Representative 36 | C=No Labels Kansas | D=58
+r335: A=2026-01-01 | B=Kansas Representative 36 | C=Republican | D=4482
+r336: A=2026-01-01 | B=Kansas Representative 36 | C=United Kansas | D=13
+r337: A=2026-01-01 | B=Kansas Representative 36 | C=Unaffiliated | D=4893
+r338: A=2026-01-01 | B=Kansas Representative 37 | C=Democratic | D=5440
+r339: A=2026-01-01 | B=Kansas Representative 37 | C=Libertarian | D=125
+r340: A=2026-01-01 | B=Kansas Representative 37 | C=No Labels Kansas | D=45
+r341: A=2026-01-01 | B=Kansas Representative 37 | C=Republican | D=2722
+r342: A=2026-01-01 | B=Kansas Representative 37 | C=United Kansas | D=8
+r343: A=2026-01-01 | B=Kansas Representative 37 | C=Unaffiliated | D=4715
+r344: A=2026-01-01 | B=Kansas Representative 38 | C=Democratic | D=4389
+r345: A=2026-01-01 | B=Kansas Representative 38 | C=Libertarian | D=208
+r346: A=2026-01-01 | B=Kansas Representative 38 | C=No Labels Kansas | D=50
+r347: A=2026-01-01 | B=Kansas Representative 38 | C=Republican | D=9055
+r348: A=2026-01-01 | B=Kansas Representative 38 | C=United Kansas | D=10
+r349: A=2026-01-01 | B=Kansas Representative 38 | C=Unaffiliated | D=5509
+r350: A=2026-01-01 | B=Kansas Representative 39 | C=Democratic | D=5134
+r351: A=2026-01-01 | B=Kansas Representative 39 | C=Libertarian | D=207
+r352: A=2026-01-01 | B=Kansas Representative 39 | C=No Labels Kansas | D=43
+r353: A=2026-01-01 | B=Kansas Representative 39 | C=Republican | D=7596
+r354: A=2026-01-01 | B=Kansas Representative 39 | C=United Kansas | D=3
+r355: A=2026-01-01 | B=Kansas Representative 39 | C=Unaffiliated | D=4843
+r356: A=2026-01-01 | B=Kansas Representative 4 | C=Democratic | D=3009
+r357: A=2026-01-01 | B=Kansas Representative 4 | C=Libertarian | D=171
+r358: A=2026-01-01 | B=Kansas Representative 4 | C=No Labels Kansas | D=33
+r359: A=2026-01-01 | B=Kansas Representative 4 | C=Republican | D=10759
+r360: A=2026-01-01 | B=Kansas Representative 4 | C=United Kansas | D=6
+r361: A=2026-01-01 | B=Kansas Representative 4 | C=Unaffiliated | D=5790
+r362: A=2026-01-01 | B=Kansas Representative 40 | C=Democratic | D=4013
+r363: A=2026-01-01 | B=Kansas Representative 40 | C=Libertarian | D=214
+r364: A=2026-01-01 | B=Kansas Representative 40 | C=No Labels Kansas | D=55
+r365: A=2026-01-01 | B=Kansas Representative 40 | C=Republican | D=6321
+r366: A=2026-01-01 | B=Kansas Representative 40 | C=United Kansas | D=11
+r367: A=2026-01-01 | B=Kansas Representative 40 | C=Unaffiliated | D=5699
+r368: A=2026-01-01 | B=Kansas Representative 41 | C=Democratic | D=2948
+r369: A=2026-01-01 | B=Kansas Representative 41 | C=Libertarian | D=194
+r370: A=2026-01-01 | B=Kansas Representative 41 | C=No Labels Kansas | D=46
+r371: A=2026-01-01 | B=Kansas Representative 41 | C=Republican | D=4554
+r372: A=2026-01-01 | B=Kansas Representative 41 | C=United Kansas | D=9
+r373: A=2026-01-01 | B=Kansas Representative 41 | C=Unaffiliated | D=4881
+r374: A=2026-01-01 | B=Kansas Representative 42 | C=Democratic | D=4022
+r375: A=2026-01-01 | B=Kansas Representative 42 | C=Libertarian | D=244
+r376: A=2026-01-01 | B=Kansas Representative 42 | C=No Labels Kansas | D=59
+r377: A=2026-01-01 | B=Kansas Representative 42 | C=Republican | D=8228
+r378: A=2026-01-01 | B=Kansas Representative 42 | C=United Kansas | D=6
+r379: A=2026-01-01 | B=Kansas Representative 42 | C=Unaffiliated | D=5068
+r380: A=2026-01-01 | B=Kansas Representative 43 | C=Democratic | D=3642
+r381: A=2026-01-01 | B=Kansas Representative 43 | C=Libertarian | D=261
+r382: A=2026-01-01 | B=Kansas Representative 43 | C=No Labels Kansas | D=62
+r383: A=2026-01-01 | B=Kansas Representative 43 | C=Republican | D=7262
+r384: A=2026-01-01 | B=Kansas Representative 43 | C=United Kansas | D=6
+r385: A=2026-01-01 | B=Kansas Representative 43 | C=Unaffiliated | D=4633
+r386: A=2026-01-01 | B=Kansas Representative 44 | C=Democratic | D=8498
+r387: A=2026-01-01 | B=Kansas Representative 44 | C=Libertarian | D=202
+r388: A=2026-01-01 | B=Kansas Representative 44 | C=No Labels Kansas | D=53
+r389: A=2026-01-01 | B=Kansas Representative 44 | C=Republican | D=3799
+r390: A=2026-01-01 | B=Kansas Representative 44 | C=United Kansas | D=9
+r391: A=2026-01-01 | B=Kansas Representative 44 | C=Unaffiliated | D=4708
+r392: A=2026-01-01 | B=Kansas Representative 45 | C=Democratic | D=8266
+r393: A=2026-01-01 | B=Kansas Representative 45 | C=Libertarian | D=200
+r394: A=2026-01-01 | B=Kansas Representative 45 | C=No Labels Kansas | D=71
+r395: A=2026-01-01 | B=Kansas Representative 45 | C=Republican | D=4863
+r396: A=2026-01-01 | B=Kansas Representative 45 | C=United Kansas | D=6
+r397: A=2026-01-01 | B=Kansas Representative 45 | C=Unaffiliated | D=5128
+r398: A=2026-01-01 | B=Kansas Representative 46 | C=Democratic | D=6740
+r399: A=2026-01-01 | B=Kansas Representative 46 | C=Libertarian | D=140
+r400: A=2026-01-01 | B=Kansas Representative 46 | C=No Labels Kansas | D=59
+r401: A=2026-01-01 | B=Kansas Representative 46 | C=Republican | D=1544
+r402: A=2026-01-01 | B=Kansas Representative 46 | C=United Kansas | D=5
+r403: A=2026-01-01 | B=Kansas Representative 46 | C=Unaffiliated | D=3348
+r404: A=2026-01-01 | B=Kansas Representative 47 | C=Democratic | D=3431
+r405: A=2026-01-01 | B=Kansas Representative 47 | C=Libertarian | D=196
+r406: A=2026-01-01 | B=Kansas Representative 47 | C=No Labels Kansas | D=58
+r407: A=2026-01-01 | B=Kansas Representative 47 | C=Republican | D=8814
+r408: A=2026-01-01 | B=Kansas Representative 47 | C=United Kansas | D=4
+r409: A=2026-01-01 | B=Kansas Representative 47 | C=Unaffiliated | D=5153
+r410: A=2026-01-01 | B=Kansas Representative 48 | C=Democratic | D=5266
+r411: A=2026-01-01 | B=Kansas Representative 48 | C=Libertarian | D=158
+r412: A=2026-01-01 | B=Kansas Representative 48 | C=No Labels Kansas | D=65
+r413: A=2026-01-01 | B=Kansas Representative 48 | C=Republican | D=7396
+r414: A=2026-01-01 | B=Kansas Representative 48 | C=United Kansas | D=9
+r415: A=2026-01-01 | B=Kansas Representative 48 | C=Unaffiliated | D=4611
+r416: A=2026-01-01 | B=Kansas Representative 49 | C=Democratic | D=5274
+r417: A=2026-01-01 | B=Kansas Representative 49 | C=Libertarian | D=212
+r418: A=2026-01-01 | B=Kansas Representative 49 | C=No Labels Kansas | D=57
+r419: A=2026-01-01 | B=Kansas Representative 49 | C=Republican | D=7238
+r420: A=2026-01-01 | B=Kansas Representative 49 | C=United Kansas | D=9
+r421: A=2026-01-01 | B=Kansas Representative 49 | C=Unaffiliated | D=4863
+r422: A=2026-01-01 | B=Kansas Representative 5 | C=Democratic | D=3685
+r423: A=2026-01-01 | B=Kansas Representative 5 | C=Libertarian | D=252
+r424: A=2026-01-01 | B=Kansas Representative 5 | C=No Labels Kansas | D=55
+r425: A=2026-01-01 | B=Kansas Representative 5 | C=Republican | D=8808
+r426: A=2026-01-01 | B=Kansas Representative 5 | C=United Kansas | D=8
+r427: A=2026-01-01 | B=Kansas Representative 5 | C=Unaffiliated | D=4988
+r428: A=2026-01-01 | B=Kansas Representative 50 | C=Democratic | D=3559
+r429: A=2026-01-01 | B=Kansas Representative 50 | C=Libertarian | D=145
+r430: A=2026-01-01 | B=Kansas Representative 50 | C=No Labels Kansas | D=35
+r431: A=2026-01-01 | B=Kansas Representative 50 | C=Republican | D=8502
+r432: A=2026-01-01 | B=Kansas Representative 50 | C=United Kansas | D=4
+r433: A=2026-01-01 | B=Kansas Representative 50 | C=Unaffiliated | D=4975
+r434: A=2026-01-01 | B=Kansas Representative 51 | C=Democratic | D=2819
+r435: A=2026-01-01 | B=Kansas Representative 51 | C=Libertarian | D=221
+r436: A=2026-01-01 | B=Kansas Representative 51 | C=No Labels Kansas | D=48
+r437: A=2026-01-01 | B=Kansas Representative 51 | C=Republican | D=9725
+r438: A=2026-01-01 | B=Kansas Representative 51 | C=United Kansas | D=5
+r439: A=2026-01-01 | B=Kansas Representative 51 | C=Unaffiliated | D=4215
+r440: A=2026-01-01 | B=Kansas Representative 52 | C=Democratic | D=4502
+r441: A=2026-01-01 | B=Kansas Representative 52 | C=Libertarian | D=151
+r442: A=2026-01-01 | B=Kansas Representative 52 | C=No Labels Kansas | D=30
+r443: A=2026-01-01 | B=Kansas Representative 52 | C=Republican | D=8278
+r444: A=2026-01-01 | B=Kansas Representative 52 | C=United Kansas | D=4
+r445: A=2026-01-01 | B=Kansas Representative 52 | C=Unaffiliated | D=4828
+r446: A=2026-01-01 | B=Kansas Representative 53 | C=Democratic | D=4980
+r447: A=2026-01-01 | B=Kansas Representative 53 | C=Libertarian | D=165
+r448: A=2026-01-01 | B=Kansas Representative 53 | C=No Labels Kansas | D=35
+r449: A=2026-01-01 | B=Kansas Representative 53 | C=Republican | D=5662
+r450: A=2026-01-01 | B=Kansas Representative 53 | C=United Kansas | D=4
+r451: A=2026-01-01 | B=Kansas Representative 53 | C=Unaffiliated | D=4729
+r452: A=2026-01-01 | B=Kansas Representative 54 | C=Democratic | D=3027
+r453: A=2026-01-01 | B=Kansas Representative 54 | C=Libertarian | D=214
+r454: A=2026-01-01 | B=Kansas Representative 54 | C=No Labels Kansas | D=29
+r455: A=2026-01-01 | B=Kansas Representative 54 | C=Republican | D=8487
+r456: A=2026-01-01 | B=Kansas Representative 54 | C=United Kansas | D=2
+r457: A=2026-01-01 | B=Kansas Representative 54 | C=Unaffiliated | D=5009
+r458: A=2026-01-01 | B=Kansas Representative 55 | C=Democratic | D=5077
+r459: A=2026-01-01 | B=Kansas Representative 55 | C=Libertarian | D=197
+r460: A=2026-01-01 | B=Kansas Representative 55 | C=No Labels Kansas | D=44
+r461: A=2026-01-01 | B=Kansas Representative 55 | C=Republican | D=3903
+r462: A=2026-01-01 | B=Kansas Representative 55 | C=United Kansas | D=13
+r463: A=2026-01-01 | B=Kansas Representative 55 | C=Unaffiliated | D=4781
+r464: A=2026-01-01 | B=Kansas Representative 56 | C=Democratic | D=4964
+r465: A=2026-01-01 | B=Kansas Representative 56 | C=Libertarian | D=184
+r466: A=2026-01-01 | B=Kansas Representative 56 | C=No Labels Kansas | D=47
+r467: A=2026-01-01 | B=Kansas Representative 56 | C=Republican | D=5616
+r468: A=2026-01-01 | B=Kansas Representative 56 | C=United Kansas | D=6
+r469: A=2026-01-01 | B=Kansas Representative 56 | C=Unaffiliated | D=5122
+r470: A=2026-01-01 | B=Kansas Representative 57 | C=Democratic | D=4097
+r471: A=2026-01-01 | B=Kansas Representative 57 | C=Libertarian | D=160
+r472: A=2026-01-01 | B=Kansas Representative 57 | C=No Labels Kansas | D=40
+r473: A=2026-01-01 | B=Kansas Representative 57 | C=Republican | D=3270
+r474: A=2026-01-01 | B=Kansas Representative 57 | C=United Kansas | D=12
+r475: A=2026-01-01 | B=Kansas Representative 57 | C=Unaffiliated | D=4538
+r476: A=2026-01-01 | B=Kansas Representative 58 | C=Democratic | D=4949
+r477: A=2026-01-01 | B=Kansas Representative 58 | C=Libertarian | D=154
+r478: A=2026-01-01 | B=Kansas Representative 58 | C=No Labels Kansas | D=59
+r479: A=2026-01-01 | B=Kansas Representative 58 | C=Republican | D=3081
+r480: A=2026-01-01 | B=Kansas Representative 58 | C=United Kansas | D=9
+r481: A=2026-01-01 | B=Kansas Representative 58 | C=Unaffiliated | D=4687
+r482: A=2026-01-01 | B=Kansas Representative 59 | C=Democratic | D=2852
+r483: A=2026-01-01 | B=Kansas Representative 59 | C=Libertarian | D=209
+r484: A=2026-01-01 | B=Kansas Representative 59 | C=No Labels Kansas | D=56
+r485: A=2026-01-01 | B=Kansas Representative 59 | C=Republican | D=9177
+r486: A=2026-01-01 | B=Kansas Representative 59 | C=United Kansas | D=3
+r487: A=2026-01-01 | B=Kansas Representative 59 | C=Unaffiliated | D=4647
+r488: A=2026-01-01 | B=Kansas Representative 6 | C=Democratic | D=2948
+r489: A=2026-01-01 | B=Kansas Representative 6 | C=Libertarian | D=227
+r490: A=2026-01-01 | B=Kansas Representative 6 | C=No Labels Kansas | D=79
+r491: A=2026-01-01 | B=Kansas Representative 6 | C=Republican | D=9705
+r492: A=2026-01-01 | B=Kansas Representative 6 | C=United Kansas | D=4
+r493: A=2026-01-01 | B=Kansas Representative 6 | C=Unaffiliated | D=4722
+r494: A=2026-01-01 | B=Kansas Representative 60 | C=Democratic | D=3589
+r495: A=2026-01-01 | B=Kansas Representative 60 | C=Libertarian | D=165
+r496: A=2026-01-01 | B=Kansas Representative 60 | C=No Labels Kansas | D=114
+r497: A=2026-01-01 | B=Kansas Representative 60 | C=Republican | D=5137
+r498: A=2026-01-01 | B=Kansas Representative 60 | C=United Kansas | D=10
+r499: A=2026-01-01 | B=Kansas Representative 60 | C=Unaffiliated | D=5081
+r500: A=2026-01-01 | B=Kansas Representative 61 | C=Democratic | D=2477
+r501: A=2026-01-01 | B=Kansas Representative 61 | C=Libertarian | D=160
+r502: A=2026-01-01 | B=Kansas Representative 61 | C=No Labels Kansas | D=40
+r503: A=2026-01-01 | B=Kansas Representative 61 | C=Republican | D=9478
+r504: A=2026-01-01 | B=Kansas Representative 61 | C=United Kansas | D=11
+r505: A=2026-01-01 | B=Kansas Representative 61 | C=Unaffiliated | D=3748
+r506: A=2026-01-01 | B=Kansas Representative 62 | C=Democratic | D=2199
+r507: A=2026-01-01 | B=Kansas Representative 62 | C=Libertarian | D=141
+r508: A=2026-01-01 | B=Kansas Representative 62 | C=No Labels Kansas | D=43
+r509: A=2026-01-01 | B=Kansas Representative 62 | C=Republican | D=10429
+r510: A=2026-01-01 | B=Kansas Representative 62 | C=United Kansas | D=6
+r511: A=2026-01-01 | B=Kansas Representative 62 | C=Unaffiliated | D=3704
+r512: A=2026-01-01 | B=Kansas Representative 63 | C=Democratic | D=2772
+r513: A=2026-01-01 | B=Kansas Representative 63 | C=Libertarian | D=89
+r514: A=2026-01-01 | B=Kansas Representative 63 | C=No Labels Kansas | D=20
+r515: A=2026-01-01 | B=Kansas Representative 63 | C=Republican | D=8184
+r516: A=2026-01-01 | B=Kansas Representative 63 | C=United Kansas | D=3
+r517: A=2026-01-01 | B=Kansas Representative 63 | C=Unaffiliated | D=5036
+r518: A=2026-01-01 | B=Kansas Representative 64 | C=Democratic | D=1771
+r519: A=2026-01-01 | B=Kansas Representative 64 | C=Libertarian | D=172
+r520: A=2026-01-01 | B=Kansas Representative 64 | C=No Labels Kansas | D=54
+r521: A=2026-01-01 | B=Kansas Representative 64 | C=Republican | D=8972
+r522: A=2026-01-01 | B=Kansas Representative 64 | C=United Kansas | D=3
+r523: A=2026-01-01 | B=Kansas Representative 64 | C=Unaffiliated | D=3101
+r524: A=2026-01-01 | B=Kansas Representative 65 | C=Democratic | D=2830
+r525: A=2026-01-01 | B=Kansas Representative 65 | C=Libertarian | D=196
+r526: A=2026-01-01 | B=Kansas Representative 65 | C=No Labels Kansas | D=58
+r527: A=2026-01-01 | B=Kansas Representative 65 | C=Republican | D=4792
+r528: A=2026-01-01 | B=Kansas Representative 65 | C=United Kansas | D=9
+r529: A=2026-01-01 | B=Kansas Representative 65 | C=Unaffiliated | D=4794
+r530: A=2026-01-01 | B=Kansas Representative 66 | C=Democratic | D=3516
+r531: A=2026-01-01 | B=Kansas Representative 66 | C=Libertarian | D=243
+r532: A=2026-01-01 | B=Kansas Representative 66 | C=No Labels Kansas | D=69
+r533: A=2026-01-01 | B=Kansas Representative 66 | C=Republican | D=3273
+r534: A=2026-01-01 | B=Kansas Representative 66 | C=United Kansas | D=9
+r535: A=2026-01-01 | B=Kansas Representative 66 | C=Unaffiliated | D=3609
+r536: A=2026-01-01 | B=Kansas Representative 67 | C=Democratic | D=4595
+r537: A=2026-01-01 | B=Kansas Representative 67 | C=Libertarian | D=268
+r538: A=2026-01-01 | B=Kansas Representative 67 | C=No Labels Kansas | D=64
+r539: A=2026-01-01 | B=Kansas Representative 67 | C=Republican | D=6791
+r540: A=2026-01-01 | B=Kansas Representative 67 | C=United Kansas | D=7
+r541: A=2026-01-01 | B=Kansas Representative 67 | C=Unaffiliated | D=4770
+r542: A=2026-01-01 | B=Kansas Representative 68 | C=Democratic | D=2209
+r543: A=2026-01-01 | B=Kansas Representative 68 | C=Libertarian | D=197
+r544: A=2026-01-01 | B=Kansas Representative 68 | C=No Labels Kansas | D=47
+r545: A=2026-01-01 | B=Kansas Representative 68 | C=Republican | D=5838
+r546: A=2026-01-01 | B=Kansas Representative 68 | C=United Kansas | D=7
+r547: A=2026-01-01 | B=Kansas Representative 68 | C=Unaffiliated | D=4019
+r548: A=2026-01-01 | B=Kansas Representative 69 | C=Democratic | D=2946
+r549: A=2026-01-01 | B=Kansas Representative 69 | C=Libertarian | D=218
+r550: A=2026-01-01 | B=Kansas Representative 69 | C=No Labels Kansas | D=74
+r551: A=2026-01-01 | B=Kansas Representative 69 | C=Republican | D=7351
+r552: A=2026-01-01 | B=Kansas Representative 69 | C=United Kansas | D=12
+r553: A=2026-01-01 | B=Kansas Representative 69 | C=Unaffiliated | D=5232
+r554: A=2026-01-01 | B=Kansas Representative 7 | C=Democratic | D=3066
+r555: A=2026-01-01 | B=Kansas Representative 7 | C=Libertarian | D=169
+r556: A=2026-01-01 | B=Kansas Representative 7 | C=No Labels Kansas | D=38
+r557: A=2026-01-01 | B=Kansas Representative 7 | C=Republican | D=7373
+r558: A=2026-01-01 | B=Kansas Representative 7 | C=United Kansas | D=5
+r559: A=2026-01-01 | B=Kansas Representative 7 | C=Unaffiliated | D=5407
+r560: A=2026-01-01 | B=Kansas Representative 70 | C=Democratic | D=2077
+r561: A=2026-01-01 | B=Kansas Representative 70 | C=Libertarian | D=161
+r562: A=2026-01-01 | B=Kansas Representative 70 | C=No Labels Kansas | D=54
+r563: A=2026-01-01 | B=Kansas Representative 70 | C=Republican | D=10675
+r564: A=2026-01-01 | B=Kansas Representative 70 | C=United Kansas | D=6
+r565: A=2026-01-01 | B=Kansas Representative 70 | C=Unaffiliated | D=4097
+r566: A=2026-01-01 | B=Kansas Representative 71 | C=Democratic | D=3248
+r567: A=2026-01-01 | B=Kansas Representative 71 | C=Libertarian | D=260
+r568: A=2026-01-01 | B=Kansas Representative 71 | C=No Labels Kansas | D=65
+r569: A=2026-01-01 | B=Kansas Representative 71 | C=Republican | D=9053
+r570: A=2026-01-01 | B=Kansas Representative 71 | C=United Kansas | D=12
+r571: A=2026-01-01 | B=Kansas Representative 71 | C=Unaffiliated | D=5148
+r572: A=2026-01-01 | B=Kansas Representative 72 | C=Democratic | D=3845
+r573: A=2026-01-01 | B=Kansas Representative 72 | C=Libertarian | D=159
+r574: A=2026-01-01 | B=Kansas Representative 72 | C=No Labels Kansas | D=41
+r575: A=2026-01-01 | B=Kansas Representative 72 | C=Republican | D=7565
+r576: A=2026-01-01 | B=Kansas Representative 72 | C=United Kansas | D=10
+r577: A=2026-01-01 | B=Kansas Representative 72 | C=Unaffiliated | D=4066
+r578: A=2026-01-01 | B=Kansas Representative 73 | C=Democratic | D=2364
+r579: A=2026-01-01 | B=Kansas Representative 73 | C=Libertarian | D=171
+r580: A=2026-01-01 | B=Kansas Representative 73 | C=No Labels Kansas | D=78
+r581: A=2026-01-01 | B=Kansas Representative 73 | C=Republican | D=8736
+r582: A=2026-01-01 | B=Kansas Representative 73 | C=United Kansas | D=5
+r583: A=2026-01-01 | B=Kansas Representative 73 | C=Unaffiliated | D=3828
+r584: A=2026-01-01 | B=Kansas Representative 74 | C=Democratic | D=2433
+r585: A=2026-01-01 | B=Kansas Representative 74 | C=Libertarian | D=180
+r586: A=2026-01-01 | B=Kansas Representative 74 | C=No Labels Kansas | D=43
+r587: A=2026-01-01 | B=Kansas Representative 74 | C=Republican | D=9133
+r588: A=2026-01-01 | B=Kansas Representative 74 | C=United Kansas | D=7
+r589: A=2026-01-01 | B=Kansas Representative 74 | C=Unaffiliated | D=3598
+r590: A=2026-01-01 | B=Kansas Representative 75 | C=Democratic | D=2517
+r591: A=2026-01-01 | B=Kansas Representative 75 | C=Libertarian | D=217
+r592: A=2026-01-01 | B=Kansas Representative 75 | C=No Labels Kansas | D=39
+r593: A=2026-01-01 | B=Kansas Representative 75 | C=Republican | D=9179
+r594: A=2026-01-01 | B=Kansas Representative 75 | C=United Kansas | D=8
+r595: A=2026-01-01 | B=Kansas Representative 75 | C=Unaffiliated | D=4408
+r596: A=2026-01-01 | B=Kansas Representative 76 | C=Democratic | D=2461
+r597: A=2026-01-01 | B=Kansas Representative 76 | C=Libertarian | D=180
+r598: A=2026-01-01 | B=Kansas Representative 76 | C=No Labels Kansas | D=64
+r599: A=2026-01-01 | B=Kansas Representative 76 | C=Republican | D=10090
+r600: A=2026-01-01 | B=Kansas Representative 76 | C=United Kansas | D=4
+r601: A=2026-01-01 | B=Kansas Representative 76 | C=Unaffiliated | D=4408
+r602: A=2026-01-01 | B=Kansas Representative 77 | C=Democratic | D=2575
+r603: A=2026-01-01 | B=Kansas Representative 77 | C=Libertarian | D=253
+r604: A=2026-01-01 | B=Kansas Representative 77 | C=No Labels Kansas | D=44
+r605: A=2026-01-01 | B=Kansas Representative 77 | C=Republican | D=9754
+r606: A=2026-01-01 | B=Kansas Representative 77 | C=United Kansas | D=7
+r607: A=2026-01-01 | B=Kansas Representative 77 | C=Unaffiliated | D=5469
+r608: A=2026-01-01 | B=Kansas Representative 78 | C=Democratic | D=4801
+r609: A=2026-01-01 | B=Kansas Representative 78 | C=Libertarian | D=215
+r610: A=2026-01-01 | B=Kansas Representative 78 | C=No Labels Kansas | D=45
+r611: A=2026-01-01 | B=Kansas Representative 78 | C=Republican | D=7519
+r612: A=2026-01-01 | B=Kansas Representative 78 | C=United Kansas | D=6
+r613: A=2026-01-01 | B=Kansas Representative 78 | C=Unaffiliated | D=4567
+r614: A=2026-01-01 | B=Kansas Representative 79 | C=Democratic | D=2720
+r615: A=2026-01-01 | B=Kansas Representative 79 | C=Libertarian | D=150
+r616: A=2026-01-01 | B=Kansas Representative 79 | C=No Labels Kansas | D=49
+r617: A=2026-01-01 | B=Kansas Representative 79 | C=Republican | D=8184
+r618: A=2026-01-01 | B=Kansas Representative 79 | C=United Kansas | D=2
+r619: A=2026-01-01 | B=Kansas Representative 79 | C=Unaffiliated | D=4315
+r620: A=2026-01-01 | B=Kansas Representative 8 | C=Democratic | D=4453
+r621: A=2026-01-01 | B=Kansas Representative 8 | C=Libertarian | D=157
+r622: A=2026-01-01 | B=Kansas Representative 8 | C=No Labels Kansas | D=51
+r623: A=2026-01-01 | B=Kansas Representative 8 | C=Republican | D=8403
+r624: A=2026-01-01 | B=Kansas Representative 8 | C=United Kansas | D=7
+r625: A=2026-01-01 | B=Kansas Representative 8 | C=Unaffiliated | D=4510
+r626: A=2026-01-01 | B=Kansas Representative 80 | C=Democratic | D=2632
+r627: A=2026-01-01 | B=Kansas Representative 80 | C=Libertarian | D=181
+r628: A=2026-01-01 | B=Kansas Representative 80 | C=No Labels Kansas | D=40
+r629: A=2026-01-01 | B=Kansas Representative 80 | C=Republican | D=7189
+r630: A=2026-01-01 | B=Kansas Representative 80 | C=United Kansas | D=3
+r631: A=2026-01-01 | B=Kansas Representative 80 | C=Unaffiliated | D=4142
+r632: A=2026-01-01 | B=Kansas Representative 81 | C=Democratic | D=2727
+r633: A=2026-01-01 | B=Kansas Representative 81 | C=Libertarian | D=205
+r634: A=2026-01-01 | B=Kansas Representative 81 | C=No Labels Kansas | D=40
+r635: A=2026-01-01 | B=Kansas Representative 81 | C=Republican | D=5675
+r636: A=2026-01-01 | B=Kansas Representative 81 | C=United Kansas | D=3
+r637: A=2026-01-01 | B=Kansas Representative 81 | C=Unaffiliated | D=5054
+r638: A=2026-01-01 | B=Kansas Representative 82 | C=Democratic | D=2891
+r639: A=2026-01-01 | B=Kansas Representative 82 | C=Libertarian | D=218
+r640: A=2026-01-01 | B=Kansas Representative 82 | C=No Labels Kansas | D=42
+r641: A=2026-01-01 | B=Kansas Representative 82 | C=Republican | D=8170
+r642: A=2026-01-01 | B=Kansas Representative 82 | C=United Kansas | D=4
+r643: A=2026-01-01 | B=Kansas Representative 82 | C=Unaffiliated | D=5407
+r644: A=2026-01-01 | B=Kansas Representative 83 | C=Democratic | D=4559
+r645: A=2026-01-01 | B=Kansas Representative 83 | C=Libertarian | D=212
+r646: A=2026-01-01 | B=Kansas Representative 83 | C=No Labels Kansas | D=53
+r647: A=2026-01-01 | B=Kansas Representative 83 | C=Republican | D=3797
+r648: A=2026-01-01 | B=Kansas Representative 83 | C=United Kansas | D=19
+r649: A=2026-01-01 | B=Kansas Representative 83 | C=Unaffiliated | D=5004
+r650: A=2026-01-01 | B=Kansas Representative 84 | C=Democratic | D=6250
+r651: A=2026-01-01 | B=Kansas Representative 84 | C=Libertarian | D=191
+r652: A=2026-01-01 | B=Kansas Representative 84 | C=No Labels Kansas | D=45
+r653: A=2026-01-01 | B=Kansas Representative 84 | C=Republican | D=2720
+r654: A=2026-01-01 | B=Kansas Representative 84 | C=United Kansas | D=17
+r655: A=2026-01-01 | B=Kansas Representative 84 | C=Unaffiliated | D=5096
+r656: A=2026-01-01 | B=Kansas Representative 85 | C=Democratic | D=4610
+r657: A=2026-01-01 | B=Kansas Representative 85 | C=Libertarian | D=215
+r658: A=2026-01-01 | B=Kansas Representative 85 | C=No Labels Kansas | D=57
+r659: A=2026-01-01 | B=Kansas Representative 85 | C=Republican | D=8220
+r660: A=2026-01-01 | B=Kansas Representative 85 | C=United Kansas | D=9
+r661: A=2026-01-01 | B=Kansas Representative 85 | C=Unaffiliated | D=5636
+r662: A=2026-01-01 | B=Kansas Representative 86 | C=Democratic | D=4201
+r663: A=2026-01-01 | B=Kansas Representative 86 | C=Libertarian | D=218
+r664: A=2026-01-01 | B=Kansas Representative 86 | C=No Labels Kansas | D=58
+r665: A=2026-01-01 | B=Kansas Representative 86 | C=Republican | D=3197
+r666: A=2026-01-01 | B=Kansas Representative 86 | C=United Kansas | D=15
+r667: A=2026-01-01 | B=Kansas Representative 86 | C=Unaffiliated | D=5419
+r668: A=2026-01-01 | B=Kansas Representative 87 | C=Democratic | D=4331
+r669: A=2026-01-01 | B=Kansas Representative 87 | C=Libertarian | D=208
+r670: A=2026-01-01 | B=Kansas Representative 87 | C=No Labels Kansas | D=39
+r671: A=2026-01-01 | B=Kansas Representative 87 | C=Republican | D=7628
+r672: A=2026-01-01 | B=Kansas Representative 87 | C=United Kansas | D=4
+r673: A=2026-01-01 | B=Kansas Representative 87 | C=Unaffiliated | D=5316
+r674: A=2026-01-01 | B=Kansas Representative 88 | C=Democratic | D=4461
+r675: A=2026-01-01 | B=Kansas Representative 88 | C=Libertarian | D=212
+r676: A=2026-01-01 | B=Kansas Representative 88 | C=No Labels Kansas | D=55
+r677: A=2026-01-01 | B=Kansas Representative 88 | C=Republican | D=5257
+r678: A=2026-01-01 | B=Kansas Representative 88 | C=United Kansas | D=11
+r679: A=2026-01-01 | B=Kansas Representative 88 | C=Unaffiliated | D=6007
+r680: A=2026-01-01 | B=Kansas Representative 89 | C=Democratic | D=6025
+r681: A=2026-01-01 | B=Kansas Representative 89 | C=Libertarian | D=178
+r682: A=2026-01-01 | B=Kansas Representative 89 | C=No Labels Kansas | D=48
+r683: A=2026-01-01 | B=Kansas Representative 89 | C=Republican | D=4076
+r684: A=2026-01-01 | B=Kansas Representative 89 | C=United Kansas | D=16
+r685: A=2026-01-01 | B=Kansas Representative 89 | C=Unaffiliated | D=4853
+r686: A=2026-01-01 | B=Kansas Representative 9 | C=Democratic | D=2473
+r687: A=2026-01-01 | B=Kansas Representative 9 | C=Libertarian | D=181
+r688: A=2026-01-01 | B=Kansas Representative 9 | C=No Labels Kansas | D=35
+r689: A=2026-01-01 | B=Kansas Representative 9 | C=Republican | D=9377
+r690: A=2026-01-01 | B=Kansas Representative 9 | C=United Kansas | D=5
+r691: A=2026-01-01 | B=Kansas Representative 9 | C=Unaffiliated | D=4900
+r692: A=2026-01-01 | B=Kansas Representative 90 | C=Democratic | D=2737
+r693: A=2026-01-01 | B=Kansas Representative 90 | C=Libertarian | D=231
+r694: A=2026-01-01 | B=Kansas Representative 90 | C=No Labels Kansas | D=46
+r695: A=2026-01-01 | B=Kansas Representative 90 | C=Republican | D=9770
+r696: A=2026-01-01 | B=Kansas Representative 90 | C=United Kansas | D=13
+r697: A=2026-01-01 | B=Kansas Representative 90 | C=Unaffiliated | D=5299
+r698: A=2026-01-01 | B=Kansas Representative 91 | C=Democratic | D=3743
+r699: A=2026-01-01 | B=Kansas Representative 91 | C=Libertarian | D=240
+r700: A=2026-01-01 | B=Kansas Representative 91 | C=No Labels Kansas | D=45
+r701: A=2026-01-01 | B=Kansas Representative 91 | C=Republican | D=8951
+r702: A=2026-01-01 | B=Kansas Representative 91 | C=United Kansas | D=5
+r703: A=2026-01-01 | B=Kansas Representative 91 | C=Unaffiliated | D=5838
+r704: A=2026-01-01 | B=Kansas Representative 92 | C=Democratic | D=4933
+r705: A=2026-01-01 | B=Kansas Representative 92 | C=Libertarian | D=259
+r706: A=2026-01-01 | B=Kansas Representative 92 | C=No Labels Kansas | D=51
+r707: A=2026-01-01 | B=Kansas Representative 92 | C=Republican | D=4664
+r708: A=2026-01-01 | B=Kansas Representative 92 | C=United Kansas | D=8
+r709: A=2026-01-01 | B=Kansas Representative 92 | C=Unaffiliated | D=5077
+r710: A=2026-01-01 | B=Kansas Representative 93 | C=Democratic | D=2338
+r711: A=2026-01-01 | B=Kansas Representative 93 | C=Libertarian | D=224
+r712: A=2026-01-01 | B=Kansas Representative 93 | C=No Labels Kansas | D=48
+r713: A=2026-01-01 | B=Kansas Representative 93 | C=Republican | D=9193
+r714: A=2026-01-01 | B=Kansas Representative 93 | C=United Kansas | D=6
+r715: A=2026-01-01 | B=Kansas Representative 93 | C=Unaffiliated | D=4785
+r716: A=2026-01-01 | B=Kansas Representative 94 | C=Democratic | D=3453
+r717: A=2026-01-01 | B=Kansas Representative 94 | C=Libertarian | D=207
+r718: A=2026-01-01 | B=Kansas Representative 94 | C=No Labels Kansas | D=50
+r719: A=2026-01-01 | B=Kansas Representative 94 | C=Republican | D=8864
+r720: A=2026-01-01 | B=Kansas Representative 94 | C=United Kansas | D=10
+r721: A=2026-01-01 | B=Kansas Representative 94 | C=Unaffiliated | D=4656
+r722: A=2026-01-01 | B=Kansas Representative 95 | C=Democratic | D=3578
+r723: A=2026-01-01 | B=Kansas Representative 95 | C=Libertarian | D=242
+r724: A=2026-01-01 | B=Kansas Representative 95 | C=No Labels Kansas | D=57
+r725: A=2026-01-01 | B=Kansas Representative 95 | C=Republican | D=3646
+r726: A=2026-01-01 | B=Kansas Representative 95 | C=United Kansas | D=18
+r727: A=2026-01-01 | B=Kansas Representative 95 | C=Unaffiliated | D=5277
+r728: A=2026-01-01 | B=Kansas Representative 96 | C=Democratic | D=3155
+r729: A=2026-01-01 | B=Kansas Representative 96 | C=Libertarian | D=205
+r730: A=2026-01-01 | B=Kansas Representative 96 | C=No Labels Kansas | D=54
+r731: A=2026-01-01 | B=Kansas Representative 96 | C=Republican | D=3571
+r732: A=2026-01-01 | B=Kansas Representative 96 | C=United Kansas | D=14
+r733: A=2026-01-01 | B=Kansas Representative 96 | C=Unaffiliated | D=5235
+r734: A=2026-01-01 | B=Kansas Representative 97 | C=Democratic | D=3423
+r735: A=2026-01-01 | B=Kansas Representative 97 | C=Libertarian | D=243
+r736: A=2026-01-01 | B=Kansas Representative 97 | C=No Labels Kansas | D=68
+r737: A=2026-01-01 | B=Kansas Representative 97 | C=Republican | D=6005
+r738: A=2026-01-01 | B=Kansas Representative 97 | C=United Kansas | D=16
+r739: A=2026-01-01 | B=Kansas Representative 97 | C=Unaffiliated | D=5377
+r740: A=2026-01-01 | B=Kansas Representative 98 | C=Democratic | D=2878
+r741: A=2026-01-01 | B=Kansas Representative 98 | C=Libertarian | D=199
+r742: A=2026-01-01 | B=Kansas Representative 98 | C=No Labels Kansas | D=39
+r743: A=2026-01-01 | B=Kansas Representative 98 | C=Republican | D=4876
+r744: A=2026-01-01 | B=Kansas Representative 98 | C=United Kansas | D=17
+r745: A=2026-01-01 | B=Kansas Representative 98 | C=Unaffiliated | D=5355
+r746: A=2026-01-01 | B=Kansas Representative 99 | C=Democratic | D=3240
+r747: A=2026-01-01 | B=Kansas Representative 99 | C=Libertarian | D=221
+r748: A=2026-01-01 | B=Kansas Representative 99 | C=No Labels Kansas | D=38
+r749: A=2026-01-01 | B=Kansas Representative 99 | C=Republican | D=9604
+r750: A=2026-01-01 | B=Kansas Representative 99 | C=United Kansas | D=7
+r751: A=2026-01-01 | B=Kansas Representative 99 | C=Unaffiliated | D=5781
+r752: A=2026-01-01 | B=Grand Total | D=2004756
+
+### Sheet "By State Board of Ed.": 62 rows x 4 columns (Excel rows 1..62, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Date | B=KS State Board of Education District | C=Party | D=Registered Voters
+r2: A=2026-01-01 | B=State Board of Education 1 | C=Democratic | D=43322
+r3: A=2026-01-01 | B=State Board of Education 1 | C=Libertarian | D=2343
+r4: A=2026-01-01 | B=State Board of Education 1 | C=No Labels Kansas | D=639
+r5: A=2026-01-01 | B=State Board of Education 1 | C=Republican | D=92241
+r6: A=2026-01-01 | B=State Board of Education 1 | C=United Kansas | D=96
+r7: A=2026-01-01 | B=State Board of Education 1 | C=Unaffiliated | D=58166
+r8: A=2026-01-01 | B=State Board of Education 10 | C=Democratic | D=39912
+r9: A=2026-01-01 | B=State Board of Education 10 | C=Libertarian | D=2714
+r10: A=2026-01-01 | B=State Board of Education 10 | C=No Labels Kansas | D=612
+r11: A=2026-01-01 | B=State Board of Education 10 | C=Republican | D=109185
+r12: A=2026-01-01 | B=State Board of Education 10 | C=United Kansas | D=108
+r13: A=2026-01-01 | B=State Board of Education 10 | C=Unaffiliated | D=62062
+r14: A=2026-01-01 | B=State Board of Education 2 | C=Democratic | D=79627
+r15: A=2026-01-01 | B=State Board of Education 2 | C=Libertarian | D=2144
+r16: A=2026-01-01 | B=State Board of Education 2 | C=No Labels Kansas | D=659
+r17: A=2026-01-01 | B=State Board of Education 2 | C=Republican | D=53352
+r18: A=2026-01-01 | B=State Board of Education 2 | C=United Kansas | D=109
+r19: A=2026-01-01 | B=State Board of Education 2 | C=Unaffiliated | D=57892
+r20: A=2026-01-01 | B=State Board of Education 3 | C=Democratic | D=59242
+r21: A=2026-01-01 | B=State Board of Education 3 | C=Libertarian | D=2605
+r22: A=2026-01-01 | B=State Board of Education 3 | C=No Labels Kansas | D=743
+r23: A=2026-01-01 | B=State Board of Education 3 | C=Republican | D=98978
+r24: A=2026-01-01 | B=State Board of Education 3 | C=United Kansas | D=87
+r25: A=2026-01-01 | B=State Board of Education 3 | C=Unaffiliated | D=58346
+r26: A=2026-01-01 | B=State Board of Education 4 | C=Democratic | D=65673
+r27: A=2026-01-01 | B=State Board of Education 4 | C=Libertarian | D=2798
+r28: A=2026-01-01 | B=State Board of Education 4 | C=No Labels Kansas | D=731
+r29: A=2026-01-01 | B=State Board of Education 4 | C=Republican | D=93786
+r30: A=2026-01-01 | B=State Board of Education 4 | C=United Kansas | D=80
+r31: A=2026-01-01 | B=State Board of Education 4 | C=Unaffiliated | D=63126
+r32: A=2026-01-01 | B=State Board of Education 5 | C=Democratic | D=25125
+r33: A=2026-01-01 | B=State Board of Education 5 | C=Libertarian | D=1744
+r34: A=2026-01-01 | B=State Board of Education 5 | C=No Labels Kansas | D=445
+r35: A=2026-01-01 | B=State Board of Education 5 | C=Republican | D=111142
+r36: A=2026-01-01 | B=State Board of Education 5 | C=United Kansas | D=105
+r37: A=2026-01-01 | B=State Board of Education 5 | C=Unaffiliated | D=44617
+r38: A=2026-01-01 | B=State Board of Education 6 | C=Democratic | D=63021
+r39: A=2026-01-01 | B=State Board of Education 6 | C=Libertarian | D=2197
+r40: A=2026-01-01 | B=State Board of Education 6 | C=No Labels Kansas | D=678
+r41: A=2026-01-01 | B=State Board of Education 6 | C=Republican | D=59240
+r42: A=2026-01-01 | B=State Board of Education 6 | C=United Kansas | D=99
+r43: A=2026-01-01 | B=State Board of Education 6 | C=Unaffiliated | D=57386
+r44: A=2026-01-01 | B=State Board of Education 7 | C=Democratic | D=34165
+r45: A=2026-01-01 | B=State Board of Education 7 | C=Libertarian | D=2374
+r46: A=2026-01-01 | B=State Board of Education 7 | C=No Labels Kansas | D=744
+r47: A=2026-01-01 | B=State Board of Education 7 | C=Republican | D=111782
+r48: A=2026-01-01 | B=State Board of Education 7 | C=United Kansas | D=120
+r49: A=2026-01-01 | B=State Board of Education 7 | C=Unaffiliated | D=54889
+r50: A=2026-01-01 | B=State Board of Education 8 | C=Democratic | D=50611
+r51: A=2026-01-01 | B=State Board of Education 8 | C=Libertarian | D=2600
+r52: A=2026-01-01 | B=State Board of Education 8 | C=No Labels Kansas | D=608
+r53: A=2026-01-01 | B=State Board of Education 8 | C=Republican | D=54565
+r54: A=2026-01-01 | B=State Board of Education 8 | C=United Kansas | D=154
+r55: A=2026-01-01 | B=State Board of Education 8 | C=Unaffiliated | D=64886
+r56: A=2026-01-01 | B=State Board of Education 9 | C=Democratic | D=34684
+r57: A=2026-01-01 | B=State Board of Education 9 | C=Libertarian | D=2252
+r58: A=2026-01-01 | B=State Board of Education 9 | C=No Labels Kansas | D=524
+r59: A=2026-01-01 | B=State Board of Education 9 | C=Republican | D=112787
+r60: A=2026-01-01 | B=State Board of Education 9 | C=United Kansas | D=66
+r61: A=2026-01-01 | B=State Board of Education 9 | C=Unaffiliated | D=59768
+r62: A=2026-01-01 | B=Grand Total | D=2004756
+
+### Sheet "Judicial District": 176 rows x 4 columns (Excel rows 1..176, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=Date | B=Judicial District | C=Party | D=Registered Voters
+r2: A=2026-01-01 | B=Judicial District 1 | C=Democratic | D=15259
+r3: A=2026-01-01 | B=Judicial District 1 | C=Libertarian | D=801
+r4: A=2026-01-01 | B=Judicial District 1 | C=No Labels Kansas | D=191
+r5: A=2026-01-01 | B=Judicial District 1 | C=Republican | D=29829
+r6: A=2026-01-01 | B=Judicial District 1 | C=United Kansas | D=35
+r7: A=2026-01-01 | B=Judicial District 1 | C=Unaffiliated | D=22316
+r8: A=2026-01-01 | B=Judicial District 11 | C=Democratic | D=12169
+r9: A=2026-01-01 | B=Judicial District 11 | C=Libertarian | D=562
+r10: A=2026-01-01 | B=Judicial District 11 | C=No Labels Kansas | D=84
+r11: A=2026-01-01 | B=Judicial District 11 | C=Republican | D=24456
+r12: A=2026-01-01 | B=Judicial District 11 | C=United Kansas | D=20
+r13: A=2026-01-01 | B=Judicial District 11 | C=Unaffiliated | D=19869
+r14: A=2026-01-01 | B=Judicial District 12 | C=Democratic | D=2110
+r15: A=2026-01-01 | B=Judicial District 12 | C=Libertarian | D=199
+r16: A=2026-01-01 | B=Judicial District 12 | C=No Labels Kansas | D=51
+r17: A=2026-01-01 | B=Judicial District 12 | C=Republican | D=15399
+r18: A=2026-01-01 | B=Judicial District 12 | C=United Kansas | D=7
+r19: A=2026-01-01 | B=Judicial District 12 | C=Unaffiliated | D=3665
+r20: A=2026-01-01 | B=Judicial District 13 | C=Democratic | D=8135
+r21: A=2026-01-01 | B=Judicial District 13 | C=Libertarian | D=740
+r22: A=2026-01-01 | B=Judicial District 13 | C=No Labels Kansas | D=139
+r23: A=2026-01-01 | B=Judicial District 13 | C=Republican | D=31261
+r24: A=2026-01-01 | B=Judicial District 13 | C=United Kansas | D=21
+r25: A=2026-01-01 | B=Judicial District 13 | C=Unaffiliated | D=16151
+r26: A=2026-01-01 | B=Judicial District 14 | C=Democratic | D=3908
+r27: A=2026-01-01 | B=Judicial District 14 | C=Libertarian | D=253
+r28: A=2026-01-01 | B=Judicial District 14 | C=No Labels Kansas | D=65
+r29: A=2026-01-01 | B=Judicial District 14 | C=Republican | D=13737
+r30: A=2026-01-01 | B=Judicial District 14 | C=United Kansas | D=4
+r31: A=2026-01-01 | B=Judicial District 14 | C=Unaffiliated | D=5673
+r32: A=2026-01-01 | B=Judicial District 15 | C=Democratic | D=1451
+r33: A=2026-01-01 | B=Judicial District 15 | C=Libertarian | D=120
+r34: A=2026-01-01 | B=Judicial District 15 | C=No Labels Kansas | D=26
+r35: A=2026-01-01 | B=Judicial District 15 | C=Republican | D=12959
+r36: A=2026-01-01 | B=Judicial District 15 | C=United Kansas | D=7
+r37: A=2026-01-01 | B=Judicial District 15 | C=Unaffiliated | D=3464
+r38: A=2026-01-01 | B=Judicial District 16 | C=Democratic | D=4835
+r39: A=2026-01-01 | B=Judicial District 16 | C=Libertarian | D=316
+r40: A=2026-01-01 | B=Judicial District 16 | C=No Labels Kansas | D=125
+r41: A=2026-01-01 | B=Judicial District 16 | C=Republican | D=14512
+r42: A=2026-01-01 | B=Judicial District 16 | C=United Kansas | D=17
+r43: A=2026-01-01 | B=Judicial District 16 | C=Unaffiliated | D=7792
+r44: A=2026-01-01 | B=Judicial District 17 | C=Democratic | D=1473
+r45: A=2026-01-01 | B=Judicial District 17 | C=Libertarian | D=114
+r46: A=2026-01-01 | B=Judicial District 17 | C=No Labels Kansas | D=18
+r47: A=2026-01-01 | B=Judicial District 17 | C=Republican | D=12053
+r48: A=2026-01-01 | B=Judicial District 17 | C=United Kansas | D=4
+r49: A=2026-01-01 | B=Judicial District 17 | C=Unaffiliated | D=3077
+r50: A=2026-01-01 | B=Judicial District 18 | C=Democratic | D=84700
+r51: A=2026-01-01 | B=Judicial District 18 | C=Libertarian | D=4855
+r52: A=2026-01-01 | B=Judicial District 18 | C=No Labels Kansas | D=1106
+r53: A=2026-01-01 | B=Judicial District 18 | C=Republican | D=138184
+r54: A=2026-01-01 | B=Judicial District 18 | C=United Kansas | D=255
+r55: A=2026-01-01 | B=Judicial District 18 | C=Unaffiliated | D=115612
+r56: A=2026-01-01 | B=Judicial District 19 | C=Democratic | D=3781
+r57: A=2026-01-01 | B=Judicial District 19 | C=Libertarian | D=221
+r58: A=2026-01-01 | B=Judicial District 19 | C=No Labels Kansas | D=71
+r59: A=2026-01-01 | B=Judicial District 19 | C=Republican | D=10569
+r60: A=2026-01-01 | B=Judicial District 19 | C=United Kansas | D=4
+r61: A=2026-01-01 | B=Judicial District 19 | C=Unaffiliated | D=5912
+r62: A=2026-01-01 | B=Judicial District 2 | C=Democratic | D=7324
+r63: A=2026-01-01 | B=Judicial District 2 | C=Libertarian | D=510
+r64: A=2026-01-01 | B=Judicial District 2 | C=No Labels Kansas | D=140
+r65: A=2026-01-01 | B=Judicial District 2 | C=Republican | D=27642
+r66: A=2026-01-01 | B=Judicial District 2 | C=United Kansas | D=18
+r67: A=2026-01-01 | B=Judicial District 2 | C=Unaffiliated | D=11823
+r68: A=2026-01-01 | B=Judicial District 20 | C=Democratic | D=4349
+r69: A=2026-01-01 | B=Judicial District 20 | C=Libertarian | D=331
+r70: A=2026-01-01 | B=Judicial District 20 | C=No Labels Kansas | D=131
+r71: A=2026-01-01 | B=Judicial District 20 | C=Republican | D=21787
+r72: A=2026-01-01 | B=Judicial District 20 | C=United Kansas | D=20
+r73: A=2026-01-01 | B=Judicial District 20 | C=Unaffiliated | D=8295
+r74: A=2026-01-01 | B=Judicial District 21 | C=Democratic | D=11288
+r75: A=2026-01-01 | B=Judicial District 21 | C=Libertarian | D=802
+r76: A=2026-01-01 | B=Judicial District 21 | C=No Labels Kansas | D=212
+r77: A=2026-01-01 | B=Judicial District 21 | C=Republican | D=20040
+r78: A=2026-01-01 | B=Judicial District 21 | C=United Kansas | D=23
+r79: A=2026-01-01 | B=Judicial District 21 | C=Unaffiliated | D=13540
+r80: A=2026-01-01 | B=Judicial District 22 | C=Democratic | D=3613
+r81: A=2026-01-01 | B=Judicial District 22 | C=Libertarian | D=189
+r82: A=2026-01-01 | B=Judicial District 22 | C=No Labels Kansas | D=71
+r83: A=2026-01-01 | B=Judicial District 22 | C=Republican | D=16196
+r84: A=2026-01-01 | B=Judicial District 22 | C=United Kansas | D=9
+r85: A=2026-01-01 | B=Judicial District 22 | C=Unaffiliated | D=6341
+r86: A=2026-01-01 | B=Judicial District 23 | C=Democratic | D=4260
+r87: A=2026-01-01 | B=Judicial District 23 | C=Libertarian | D=274
+r88: A=2026-01-01 | B=Judicial District 23 | C=No Labels Kansas | D=32
+r89: A=2026-01-01 | B=Judicial District 23 | C=Republican | D=16421
+r90: A=2026-01-01 | B=Judicial District 23 | C=United Kansas | D=12
+r91: A=2026-01-01 | B=Judicial District 23 | C=Unaffiliated | D=7094
+r92: A=2026-01-01 | B=Judicial District 24 | C=Democratic | D=1271
+r93: A=2026-01-01 | B=Judicial District 24 | C=Libertarian | D=78
+r94: A=2026-01-01 | B=Judicial District 24 | C=No Labels Kansas | D=27
+r95: A=2026-01-01 | B=Judicial District 24 | C=Republican | D=8415
+r96: A=2026-01-01 | B=Judicial District 24 | C=United Kansas | D=3
+r97: A=2026-01-01 | B=Judicial District 24 | C=Unaffiliated | D=2232
+r98: A=2026-01-01 | B=Judicial District 25 | C=Democratic | D=5259
+r99: A=2026-01-01 | B=Judicial District 25 | C=Libertarian | D=308
+r100: A=2026-01-01 | B=Judicial District 25 | C=No Labels Kansas | D=78
+r101: A=2026-01-01 | B=Judicial District 25 | C=Republican | D=15142
+r102: A=2026-01-01 | B=Judicial District 25 | C=United Kansas | D=25
+r103: A=2026-01-01 | B=Judicial District 25 | C=Unaffiliated | D=9163
+r104: A=2026-01-01 | B=Judicial District 26 | C=Democratic | D=3711
+r105: A=2026-01-01 | B=Judicial District 26 | C=Libertarian | D=277
+r106: A=2026-01-01 | B=Judicial District 26 | C=No Labels Kansas | D=56
+r107: A=2026-01-01 | B=Judicial District 26 | C=Republican | D=12982
+r108: A=2026-01-01 | B=Judicial District 26 | C=United Kansas | D=28
+r109: A=2026-01-01 | B=Judicial District 26 | C=Unaffiliated | D=6658
+r110: A=2026-01-01 | B=Judicial District 27 | C=Democratic | D=7801
+r111: A=2026-01-01 | B=Judicial District 27 | C=Libertarian | D=511
+r112: A=2026-01-01 | B=Judicial District 27 | C=No Labels Kansas | D=230
+r113: A=2026-01-01 | B=Judicial District 27 | C=Republican | D=22165
+r114: A=2026-01-01 | B=Judicial District 27 | C=United Kansas | D=37
+r115: A=2026-01-01 | B=Judicial District 27 | C=Unaffiliated | D=12458
+r116: A=2026-01-01 | B=Judicial District 28 | C=Democratic | D=7281
+r117: A=2026-01-01 | B=Judicial District 28 | C=Libertarian | D=583
+r118: A=2026-01-01 | B=Judicial District 28 | C=No Labels Kansas | D=174
+r119: A=2026-01-01 | B=Judicial District 28 | C=Republican | D=20964
+r120: A=2026-01-01 | B=Judicial District 28 | C=United Kansas | D=29
+r121: A=2026-01-01 | B=Judicial District 28 | C=Unaffiliated | D=12521
+r122: A=2026-01-01 | B=Judicial District 29 | C=Democratic | D=49
+r123: A=2026-01-01 | B=Judicial District 29 | C=Libertarian | D=1
+r124: A=2026-01-01 | B=Judicial District 29 | C=No Labels Kansas | D=0
+r125: A=2026-01-01 | B=Judicial District 29 | C=Republican | D=8
+r126: A=2026-01-01 | B=Judicial District 29 | C=United Kansas | D=0
+r127: A=2026-01-01 | B=Judicial District 29 | C=Unaffiliated | D=28
+r128: A=2026-01-01 | B=Judicial District 30 | C=Democratic | D=4545
+r129: A=2026-01-01 | B=Judicial District 30 | C=Libertarian | D=342
+r130: A=2026-01-01 | B=Judicial District 30 | C=No Labels Kansas | D=52
+r131: A=2026-01-01 | B=Judicial District 30 | C=Republican | D=21258
+r132: A=2026-01-01 | B=Judicial District 30 | C=United Kansas | D=9
+r133: A=2026-01-01 | B=Judicial District 30 | C=Unaffiliated | D=7388
+r134: A=2026-01-01 | B=Judicial District 31 | C=Democratic | D=3738
+r135: A=2026-01-01 | B=Judicial District 31 | C=Libertarian | D=308
+r136: A=2026-01-01 | B=Judicial District 31 | C=No Labels Kansas | D=58
+r137: A=2026-01-01 | B=Judicial District 31 | C=Republican | D=15597
+r138: A=2026-01-01 | B=Judicial District 31 | C=United Kansas | D=9
+r139: A=2026-01-01 | B=Judicial District 31 | C=Unaffiliated | D=7657
+r140: A=2026-01-01 | B=Judicial District 4 | C=Democratic | D=6592
+r141: A=2026-01-01 | B=Judicial District 4 | C=Libertarian | D=517
+r142: A=2026-01-01 | B=Judicial District 4 | C=No Labels Kansas | D=123
+r143: A=2026-01-01 | B=Judicial District 4 | C=Republican | D=24394
+r144: A=2026-01-01 | B=Judicial District 4 | C=United Kansas | D=7
+r145: A=2026-01-01 | B=Judicial District 4 | C=Unaffiliated | D=11579
+r146: A=2026-01-01 | B=Judicial District 5 | C=Democratic | D=5032
+r147: A=2026-01-01 | B=Judicial District 5 | C=Libertarian | D=231
+r148: A=2026-01-01 | B=Judicial District 5 | C=No Labels Kansas | D=145
+r149: A=2026-01-01 | B=Judicial District 5 | C=Republican | D=9748
+r150: A=2026-01-01 | B=Judicial District 5 | C=United Kansas | D=15
+r151: A=2026-01-01 | B=Judicial District 5 | C=Unaffiliated | D=7312
+r152: A=2026-01-01 | B=Judicial District 6 | C=Democratic | D=7481
+r153: A=2026-01-01 | B=Judicial District 6 | C=Libertarian | D=489
+r154: A=2026-01-01 | B=Judicial District 6 | C=No Labels Kansas | D=153
+r155: A=2026-01-01 | B=Judicial District 6 | C=Republican | D=25400
+r156: A=2026-01-01 | B=Judicial District 6 | C=United Kansas | D=14
+r157: A=2026-01-01 | B=Judicial District 6 | C=Unaffiliated | D=13025
+r158: A=2026-01-01 | B=Judicial District 7 | C=Democratic | D=36077
+r159: A=2026-01-01 | B=Judicial District 7 | C=Libertarian | D=995
+r160: A=2026-01-01 | B=Judicial District 7 | C=No Labels Kansas | D=303
+r161: A=2026-01-01 | B=Judicial District 7 | C=Republican | D=20266
+r162: A=2026-01-01 | B=Judicial District 7 | C=United Kansas | D=34
+r163: A=2026-01-01 | B=Judicial District 7 | C=Unaffiliated | D=22779
+r164: A=2026-01-01 | B=Judicial District 8 | C=Democratic | D=7311
+r165: A=2026-01-01 | B=Judicial District 8 | C=Libertarian | D=547
+r166: A=2026-01-01 | B=Judicial District 8 | C=No Labels Kansas | D=154
+r167: A=2026-01-01 | B=Judicial District 8 | C=Republican | D=23610
+r168: A=2026-01-01 | B=Judicial District 8 | C=United Kansas | D=22
+r169: A=2026-01-01 | B=Judicial District 8 | C=Unaffiliated | D=13086
+r170: A=2026-01-01 | B=Judicial District 9 | C=Democratic | D=8072
+r171: A=2026-01-01 | B=Judicial District 9 | C=Libertarian | D=467
+r172: A=2026-01-01 | B=Judicial District 9 | C=No Labels Kansas | D=156
+r173: A=2026-01-01 | B=Judicial District 9 | C=Republican | D=23062
+r174: A=2026-01-01 | B=Judicial District 9 | C=United Kansas | D=20
+r175: A=2026-01-01 | B=Judicial District 9 | C=Unaffiliated | D=10587
+r176: A=2026-01-01 | B=Grand Total | D=1328848

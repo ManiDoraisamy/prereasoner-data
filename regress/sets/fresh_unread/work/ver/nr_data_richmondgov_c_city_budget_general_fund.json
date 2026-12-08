@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_richmondgov_c_city_budget_general_fund",
+ "answers": [
+  {
+   "id": "nr_data_richmondgov_c_city_budget_general_fund#1",
+   "answer": "6627019228",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nresult = round(df['Budget'].sum())"
+  },
+  {
+   "id": "nr_data_richmondgov_c_city_budget_general_fund#2",
+   "answer": "133442.46",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nresult = round(df['Budget'].mean(), 2)"
+  },
+  {
+   "id": "nr_data_richmondgov_c_city_budget_general_fund#3",
+   "answer": "7048",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nresult = int((df['Period'] == 'FY15').sum())"
+  },
+  {
+   "id": "nr_data_richmondgov_c_city_budget_general_fund#4",
+   "answer": "539000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nresult = int(df[df['Budget'] == 1000]['Budget'].sum())"
+  },
+  {
+   "id": "nr_data_richmondgov_c_city_budget_general_fund#5",
+   "answer": "2017",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nyears = pd.to_datetime(df['As Of']).dt.year\nresult = str(years.value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_richmondgov_c_city_budget_general_fund#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_richmondgov_c_city_budget_general_fund.csv')\nresult = 'yes' if (df['Budget'] < 0).any() else 'no'"
+  }
+ ]
+}

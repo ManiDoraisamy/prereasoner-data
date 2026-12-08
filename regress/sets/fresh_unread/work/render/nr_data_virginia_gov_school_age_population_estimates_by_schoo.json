@@ -1,0 +1,18 @@
+{
+ "file": "nr_data_virginia_gov_school_age_population_estimates_by_schoo.xlsx",
+ "sheets": [
+  {
+   "name": "DIVISIONS 2024",
+   "rows": 143,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "DIVISIONS 2023",
+   "rows": 143,
+   "cols": 4,
+   "shown_whole": true
+  }
+ ],
+ "chars": 14861
+}

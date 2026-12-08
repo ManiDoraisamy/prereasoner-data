@@ -1,0 +1,138 @@
+{
+ "file": "nr_data_virginia_gov_fy2023_data_resource_guide_fy2023_drg_lo.xlsx",
+ "sheets": [
+  {
+   "name": "DR&CW Intake Complaints",
+   "rows": 662,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Juvenile Intake Complaints",
+   "rows": 1322,
+   "cols": 8,
+   "shown_whole": true
+  },
+  {
+   "name": "Juvenile Intake Decisions",
+   "rows": 134,
+   "cols": 27,
+   "shown_whole": null
+  },
+  {
+   "name": "Juvenile Intake x Race",
+   "rows": 530,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Juvenile Intake x Ethnicity",
+   "rows": 398,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Juvenile Intake x Sex",
+   "rows": 266,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Juvenile Intake x Age",
+   "rows": 1190,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Average Age at Intake",
+   "rows": 134,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "Workload",
+   "rows": 135,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Probation x Race",
+   "rows": 530,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Probation x Ethnicity",
+   "rows": 398,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Probation x Sex",
+   "rows": 266,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Probation x Age",
+   "rows": 1190,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Initial YASIs",
+   "rows": 135,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Offense Category",
+   "rows": 5678,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Offense Category x Severity",
+   "rows": 3962,
+   "cols": 9,
+   "shown_whole": null
+  },
+  {
+   "name": "Offense Severity x DAI Ranking",
+   "rows": 1718,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Offense Severity x VCSC Ranking",
+   "rows": 795,
+   "cols": 11,
+   "shown_whole": null
+  },
+  {
+   "name": "Time Commitment to Admit",
+   "rows": 134,
+   "cols": 6,
+   "shown_whole": null
+  },
+  {
+   "name": "Prob&Par Place, Rel, Avg LOS",
+   "rows": 135,
+   "cols": 10,
+   "shown_whole": null
+  },
+  {
+   "name": "PreD Detention LOS Distribution",
+   "rows": 134,
+   "cols": 12,
+   "shown_whole": null
+  },
+  {
+   "name": "Detention Eligible&Pre-D Status",
+   "rows": 134,
+   "cols": 9,
+   "shown_whole": null
+  }
+ ],
+ "chars": 151001
+}

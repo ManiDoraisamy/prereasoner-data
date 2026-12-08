@@ -1,0 +1,60 @@
+{
+ "file": "nr_ides_illinois_gov_annual_average_labor_force_all_areas_sta.xlsx",
+ "sheets": [
+  {
+   "name": "State_US_MSAs",
+   "rows": 61,
+   "cols": 38,
+   "shown_whole": true
+  },
+  {
+   "name": "micropolitan areas",
+   "rows": 81,
+   "cols": 38,
+   "shown_whole": true
+  },
+  {
+   "name": "combined statistical areas",
+   "rows": 37,
+   "cols": 38,
+   "shown_whole": true
+  },
+  {
+   "name": "counties",
+   "rows": 409,
+   "cols": 39,
+   "shown_whole": false
+  },
+  {
+   "name": "cities",
+   "rows": 557,
+   "cols": 38,
+   "shown_whole": false
+  },
+  {
+   "name": "LWIAs",
+   "rows": 89,
+   "cols": 38,
+   "shown_whole": null
+  },
+  {
+   "name": "EDRs",
+   "rows": 41,
+   "cols": 38,
+   "shown_whole": null
+  },
+  {
+   "name": "all areas",
+   "rows": 1269,
+   "cols": 40,
+   "shown_whole": null
+  },
+  {
+   "name": "geographic definitions",
+   "rows": 83,
+   "cols": 2,
+   "shown_whole": null
+  }
+ ],
+ "chars": 152703
+}

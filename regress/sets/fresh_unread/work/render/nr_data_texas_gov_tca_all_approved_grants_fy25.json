@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_texas_gov_tca_all_approved_grants_fy25.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 1730,
+   "cols": 7,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 18082
+}

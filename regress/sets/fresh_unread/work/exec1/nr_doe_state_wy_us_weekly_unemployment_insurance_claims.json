@@ -1,0 +1,94 @@
+{
+ "id": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims",
+ "file": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx",
+ "questions": [
+  {
+   "question": "number of age groups with more than 200 female continued claims in week 47 of 2026",
+   "sheet": "Current_Demographics",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Demographics', header=None)\ncont_idx = df[df[1].astype(str).str.strip().str.lower() == 'continued claims'].index[0]\nsub_df = df.iloc[cont_idx + 2:].copy()\nage_rows = []\nfor idx, row in sub_df.iterrows():\n    val = str(row[0]).strip()\n    if val.lower() == 'total':\n        break\n    if val and val != 'nan' and val != 'Age':\n        age_rows.append(row)\ntable = pd.DataFrame(age_rows)\nclaims = pd.to_numeric(table[1], errors='coerce')\nresult = int((claims > 200).sum())",
+   "qid": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#1",
+   "pass1": true,
+   "result": 2,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total male initial claims for claimants aged 35 and older in 2026 week 47",
+   "sheet": "Current_Demographics",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "141",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Demographics', header=None)\ninit_idx = df[df[1].astype(str).str.strip().str.lower() == 'initial claims'].index[0]\nsub_df = df.iloc[init_idx + 2:].copy()\ntarget_ages = ['35-44', '45-54', '55-64', '65+']\nrows = []\nfor idx, row in sub_df.iterrows():\n    val = str(row[0]).strip()\n    if val.lower() == 'total':\n        break\n    if val in target_ages:\n        rows.append(row[4])\nresult = int(pd.to_numeric(pd.Series(rows), errors='coerce').sum())",
+   "qid": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#2",
+   "pass1": true,
+   "result": 141,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "For the industry sectors that experienced an over-the-week increase in continued unemployment claims in week 47 of 2026, what was their average number of continued claims that week?",
+   "sheet": "Current_Industry",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "246.6",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Industry', header=None)\ncont_idx = df[df[1].astype(str).str.strip().str.lower() == 'continued weeks claimed'].index[0]\nsub_df = df.iloc[cont_idx + 2:].copy()\n\nrows = []\nfor idx, row in sub_df.iterrows():\n    ind = str(row[0]).strip()\n    if ind.lower() == 'total':\n        continue\n    if not ind or ind == 'nan' or ind.startswith('Table') or ind.startswith('pPreliminary'):\n        break\n    change = pd.to_numeric(row[4], errors='coerce')\n    claims = pd.to_numeric(row[1], errors='coerce')\n    if pd.notna(change) and change > 0:\n        rows.append(claims)\n\nresult = float(pd.Series(rows).mean())",
+   "qid": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#3",
+   "pass1": true,
+   "result": 246.6,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total continued claims for women under 45 in 2026 week 47",
+   "sheet": "Current_Demographics",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "531",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Demographics', header=None)\ncont_idx = df[df[1].astype(str).str.strip().str.lower() == 'continued claims'].index[0]\nsub_df = df.iloc[cont_idx + 2:].copy()\ntarget_ages = ['<25', '25-34', '35-44']\nrows = []\nfor idx, row in sub_df.iterrows():\n    val = str(row[0]).strip()\n    if val.lower() == 'total':\n        break\n    if val in target_ages:\n        rows.append(row[1])\nresult = int(pd.to_numeric(pd.Series(rows), errors='coerce').sum())",
+   "qid": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#4",
+   "pass1": true,
+   "result": 531,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three industry sectors had the highest number of continued unemployment claims in week 47 of 2026?",
+   "sheet": "Current_Industry",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"71, 72 - Leisure and Hospitality\", \"23-Construction (23)\", \"54, 55, 56 - Professional and Business Services\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Industry', header=None)\ncont_idx = df[df[1].astype(str).str.strip().str.lower() == 'continued weeks claimed'].index[0]\nsub_df = df.iloc[cont_idx + 2:].copy()\n\ndata = []\nfor idx, row in sub_df.iterrows():\n    ind = str(row[0]).strip()\n    if ind.lower() == 'total':\n        continue\n    if not ind or ind == 'nan' or ind.startswith('Table') or ind.startswith('pPreliminary') or ind.startswith('='):\n        break\n    claims = pd.to_numeric(row[1], errors='coerce')\n    if pd.notna(claims):\n        data.append({'industry': ind, 'claims': claims})\n\nres_df = pd.DataFrame(data).sort_values(by='claims', ascending=False)\nresult = res_df.head(3)['industry'].tolist()",
+   "qid": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#5",
+   "pass1": true,
+   "result": [
+    "71, 72 - Leisure and Hospitality",
+    "23-Construction (23)",
+    "54, 55, 56 - Professional and Business Services"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which age group filed the highest number of initial unemployment claims among men in week 47 of 2026?",
+   "sheet": "Current_Demographics",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "25-34",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx', sheet_name='Current_Demographics', header=None)\ninit_idx = df[df[1].astype(str).str.strip().str.lower() == 'initial claims'].index[0]\nsub_df = df.iloc[init_idx + 2:].copy()\n\ndata = []\nfor idx, row in sub_df.iterrows():\n    val = str(row[0]).strip()\n    if val.lower() == 'total':\n        break\n    if val and val != 'nan' and val != 'Age':\n        claims = pd.to_numeric(row[4], errors='coerce')\n        data.append({'age': val, 'claims': claims})\n\nres_df = pd.DataFrame(data).sort_values(by='claims', ascending=False)\nresult = res_df.iloc[0]['age']",
+   "qid": "nr_doe_state_wy_us_weekly_unemployment_insurance_claims#6",
+   "pass1": true,
+   "result": "25-34",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

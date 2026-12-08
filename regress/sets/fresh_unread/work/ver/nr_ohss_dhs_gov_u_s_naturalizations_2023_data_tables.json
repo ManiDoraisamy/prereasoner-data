@@ -1,0 +1,25 @@
+{
+ "id": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables",
+ "answers": [
+  {
+   "id": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables#1",
+   "answer": "3939130",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx', sheet_name='Table 20', header=None)\nrows = []\nfor idx, val in df[0].items():\n    val_str = str(val).split()[0].strip()\n    if val_str.isdigit():\n        y = int(val_str)\n        if 2018 <= y <= 2022:\n            rows.append(idx)\nresult = int(df.loc[rows, 3].sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables#4",
+   "answer": "142800",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx', sheet_name='Table 24', header=None)\ntarget_brackets = ['60 to 64 years', '65 to 74 years', '75 years and over']\nmask = df[0].astype(str).str.strip().isin(target_brackets)\nresult = int(df.loc[mask, 1].sum())"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables#5",
+   "answer": "[\"New York-Newark-Jersey City, NY-NJ\", \"Los Angeles-Long Beach-Anaheim, CA\", \"Miami-Fort Lauderdale-West Palm Beach, FL\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx', sheet_name='Table 23', header=None)\n# The individual CBSAs start at row index 8 and are already ranked by 2023 naturalizations\nresult = df.iloc[8:11, 0].str.strip().tolist()"
+  },
+  {
+   "id": "nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_u_s_naturalizations_2023_data_tables.xlsx', sheet_name='Table 24', header=None)\nstatuses = ['Married', 'Single', 'Widowed', 'Divorced/separated']\nmask = df[0].astype(str).str.strip().isin(statuses)\nfemale_sum = df.loc[mask, 2].sum()\nmale_sum = df.loc[mask, 3].sum()\nresult = 'yes' if female_sum > male_sum else 'no'"
+  }
+ ]
+}

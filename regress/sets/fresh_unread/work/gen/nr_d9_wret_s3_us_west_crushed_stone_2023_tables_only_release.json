@@ -1,0 +1,66 @@
+{
+ "id": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release",
+ "file": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx",
+ "questions": [
+  {
+   "question": "how many states produced more than 50 million metric tons of crushed stone in 2023",
+   "sheet": "T4",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T4', header=None)\ndata = df.iloc[7:57, [0, 8]].copy()\ndata.columns = ['state', 'qty']\ndata['qty_num'] = pd.to_numeric(data['qty'], errors='coerce')\nresult = int((data['qty_num'] > 50000).sum())",
+   "qid": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#1"
+  },
+  {
+   "question": "average crushed stone sold or used across the 9 geographic divisions in 2023 in thousand metric tons",
+   "sheet": "T3",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "172800",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T3', header=None)\ndivisions = [\n    'New England', 'Middle Atlantic', 'East North Central',\n    'West North Central', 'South Atlantic', 'East South Central',\n    'West South Central', 'Mountain', 'Pacific'\n]\nrows = df[df[0].isin(divisions)]\nmean_val = float(rows[6].astype(float).mean())\nresult = int(mean_val) if mean_val.is_integer() else mean_val",
+   "qid": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#2"
+  },
+  {
+   "question": "What was the total quantity of crushed stone sold or used in 2023 for stone types that had an average unit value exceeding $20 per metric ton, in thousand metric tons?",
+   "sheet": "T2",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "332170",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T2', header=None)\ndata = df.iloc[7:18, [0, 12, 16]].copy()\ndata.columns = ['type', 'quantity', 'unit_value']\ndata['quantity'] = pd.to_numeric(data['quantity'], errors='coerce')\ndata['unit_value'] = pd.to_numeric(data['unit_value'], errors='coerce')\nresult = int(data[data['unit_value'] > 20]['quantity'].sum())",
+   "qid": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#3"
+  },
+  {
+   "question": "How many total active quarries were located in states that operated 100 or more active crushed and broken stone operations in 2023?",
+   "sheet": "T16",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "2217",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T16', header=None)\ndata = df.iloc[6:56, [0, 2, 4]].copy()\ndata.columns = ['state', 'active_ops', 'active_quarries']\ndata['active_ops'] = pd.to_numeric(data['active_ops'], errors='coerce')\ndata['active_quarries'] = pd.to_numeric(data['active_quarries'], errors='coerce')\nresult = int(data[data['active_ops'] >= 100]['active_quarries'].sum())",
+   "qid": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#4"
+  },
+  {
+   "question": "top 3 crushed stone producers in 2023",
+   "sheet": "T19",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Vulcan Materials Co.\", \"Martin Marietta Materials, Inc.\", \"CRH Americas Materials, Inc.\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T19', header=None)\ndata = df.iloc[5:55, [0, 2]].copy()\ndata.columns = ['rank', 'company']\ndata['rank'] = pd.to_numeric(data['rank'], errors='coerce')\nresult = data.sort_values('rank').head(3)['company'].tolist()",
+   "qid": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#5"
+  },
+  {
+   "question": "Between the Mountain and Pacific divisions, which produced a larger volume of crushed stone in 2023?",
+   "sheet": "T3",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Pacific",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release.xlsx', sheet_name='T3', header=None)\ndf_div = df[df[0].isin(['Mountain', 'Pacific'])].copy()\ndf_div[6] = pd.to_numeric(df_div[6])\nresult = str(df_div.loc[df_div[6].idxmax(), 0])",
+   "qid": "nr_d9_wret_s3_us_west_crushed_stone_2023_tables_only_release#6"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+FILE nr_data_norfolk_gov_employee_demographics.csv (CSV). pandas.read_csv gives 4916 data rows x 10 columns.
+Columns and pandas dtypes: Department (str); Division (str); Position Title (str); City (str); Gender (str); Ethnicity (str); Education (str); Veteran Status (str); Start Year (int64); Birth Year (int64)
+(sheet too large to show whole; r1 is the CSV header line; r2 is pandas index 0; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Department | B=Division | C=Position Title | D=City | E=Gender | F=Ethnicity | G=Education | H=Veteran Status | I=Start Year | J=Birth Year
+r2: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Assistant Director III | D=Virginia Beach | E=Male | F=White | G=Masters Level Degree | H=Veteran | I=2022 | J=1970
+r3: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Budget & Policy Analyst I | D=Newport News | E=Female | F=White | G=Masters Level Degree | H=Not a Veteran | I=2025 | J=2001
+r4: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Budget & Policy Analyst I | D=Norfolk | E=Male | F=White | G=Masters Level Degree | H=Not a Veteran | I=2025 | J=1999
+r5: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Budget & Policy Analyst II | D=Norfolk | E=Male | F=White | G=Bachelors Level Degree | H=Not a Veteran | I=2022 | J=2000
+r6: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Budget & Policy Analyst II | D=Norfolk | E=Female | F=White | G=Masters Level Degree | H=Not a Veteran | I=2022 | J=1997
+r7: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Budget & Policy Analyst II | D=Chesapeake | E=Male | F=White | G=Bachelors Level Degree | H=Not a Veteran | I=2022 | J=2001
+r8: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Budget & Policy Analyst,Senior | D=Norfolk | E=Female | F=Asian | G=Doctorate (Academic) | H=Not a Veteran | I=2021 | J=1991
+r9: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Budget & Policy Analyst,Senior | D=Norfolk | E=Female | F=White | G=Not Indicated | H=Not a Veteran | I=2021 | J=1995
+r10: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Budget & Policy Analyst,Senior | D=Virginia Beach | E=Female | F=White | G=Bachelors Level Degree | H=Not a Veteran | I=2019 | J=1997
+r11: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Budget & Policy Manager | D=Moyock | E=Male | F=White | G=Masters Level Degree | H=Not a Veteran | I=2021 | J=1988
+r12: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Budget & Policy Manager | D=Norfolk | E=Male | F=White | G=Masters Level Degree | H=Not a Veteran | I=2019 | J=1991
+r13: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Bureau Manager | D=Norfolk | E=Female | F=White | G=Doctorate (Academic) | H=Not a Veteran | I=2013 | J=1952
+r14: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Bus Process Auto Mgr (Bud Only | D=Broomfield | E=Female | F=White | G=Bachelors Level Degree | H=Not Indicated | I=2015 | J=1974
+r15: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Bus Process Auto Mgr (Bud Only | D=Norfolk | E=Male | F=White | G=Masters Level Degree | H=Not a Veteran | I=2008 | J=1989
+r16: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Data Analyst I | D=Virginia Beach | E=Female | F=Asian | G=Bachelors Level Degree | H=Not a Veteran | I=2025 | J=1999
+r17: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Data Analyst I | D=Norfolk | E=Male | F=White | G=Bachelors Level Degree | H=Not a Veteran | I=2019 | J=1996
+r18: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Data Analyst I | D=Norfolk | E=Male | F=White | G=Masters Level Degree | H=Not a Veteran | I=2023 | J=1980
+r19: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Data Scientist | D=Ocean Springs | E=Female | F=Asian | G=Doctorate (Academic) | H=Not a Veteran | I=2018 | J=1981
+r20: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Director of Budget & Strat Pln | D=Suffolk | E=Male | F=White | G=Masters Level Degree | H=Not a Veteran | I=2025 | J=1974
+r21: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Grants Manager (Budget Only) | D=Virginia Beach | E=Female | F=White | G=Doctorate (Academic) | H=Not a Veteran | I=2024 | J=1987
+r22: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Management Analyst I | D=Norfolk | E=Male | F=White | G=Bachelors Level Degree | H=Not Indicated | I=2024 | J=2001
+r23: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Management Analyst I | D=Norfolk | E=Female | F=Black | G=Bachelors Level Degree | H=Not a Veteran | I=2019 | J=2000
+r24: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Management Analyst II | D=Virginia Beach | E=Female | F=Black | G=Not Indicated | H=Not a Veteran | I=2025 | J=2001
+r25: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Management Analyst III | D=Norfolk | E=Female | F=White | G=Some Graduate School | H=Not a Veteran | I=2025 | J=1957
+r26: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Management Analyst III | D=Chesapeake | E=Female | F=White | G=Bachelors Level Degree | H=Not a Veteran | I=2025 | J=1996
+r27: A=Budget and Strategic Planning | B=Office Budget & Strategic Plan | C=Programs Manager | D=Norfolk | E=Female | F=Black | G=Associate Degree | H=Veteran | I=2017 | J=1972
+r28: A=Circuit Court Judges | B=Circuit Court Judges | C=Law Clerk | D=Chesapeake | E=Female | F=White | G=Doctorate (Academic) | H=Not a Veteran | I=2026 | J=1998
+r29: A=Circuit Court Judges | B=Circuit Court Judges | C=Law Clerk | D=Hampton | E=Female | F=White | G=Doctorate (Professional) | H=Not a Veteran | I=2026 | J=2000
+r30: A=Circuit Court Judges | B=Circuit Court Judges | C=Law Clerk | D=Richmond | E=Female | F=Black | G=Doctorate (Professional) | H=Not a Veteran | I=2026 | J=1998
+r31: A=Circuit Court Judges | B=Circuit Court Judges | C=Law Clerk | D=Chesapeake | E=Female | F=White | G=Doctorate (Professional) | H=Not a Veteran | I=2026 | J=2001
+r32: A=Circuit Court Judges | B=Circuit Court Judges | C=Legal Assistant | D=Chesapeake | E=Female | F=White | G=Not Indicated | H=Not a Veteran | I=1994 | J=1963
+r33: A=Circuit Court Judges | B=Circuit Court Judges | C=Legal Secretary II  - LD | D=Chesapeake | E=Female | F=Black | G=Bachelors Level Degree | H=Not a Veteran | I=2025 | J=1993
+r34: A=Circuit Court Judges | B=Circuit Court Judges | C=Legal Secretary II  - LD | D=Norfolk | E=Female | F=White | G=Bachelors Level Degree | H=Not a Veteran | I=2021 | J=1974
+r35: A=Circuit Court Judges | B=Circuit Court Judges | C=Legal Secretary II  - LD | D=Chesapeake | E=Female | F=White | G=Not Indicated | H=Not a Veteran | I=1996 | J=1971
+... sampled rows:
+r1186: A=Fire-Rescue | B=Fire-Rescue | C=Paramedic (EMT) | D=Virginia Beach | E=Male | F=Black | G=Not Indicated | H=Not Indicated | I=2009 | J=1970
+r1295: A=General Services | B=Gen Srvs-PublicInfrastructure | C=Operating Engineer II | D=Norfolk | E=Male | F=NS | G=Not Indicated | H=Not a Veteran | I=2005 | J=1960
+r1365: A=General Services | B=General Services-Parking Fac | C=Customer Service Rep | D=Chesapeake | E=Female | F=Black | G=Less Than HS Graduate | H=Not a Veteran | I=2019 | J=1969
+r1462: A=Housing and Community Development | B=Housing and Community Dev | C=Management Analyst III | D=Norfolk | E=Male | F=White | G=Masters Level Degree | H=Veteran | I=2026 | J=1994
+r1466: A=Housing and Community Development | B=Housing and Community Dev | C=Real Estate Coordinator | D=Chesapeake | E=Female | F=White | G=Masters Level Degree | H=Not a Veteran | I=2012 | J=1966
+r1510: A=Human Resources | B=Human Resources | C=Tota Abnc Mgmt Anl II | D=Norfolk | E=Female | F=NS | G=Bachelors Level Degree | H=Not a Veteran | I=2022 | J=1993
+r1721: A=Human Services | B=Hum Svc Div of Social Services | C=Family Services Worker I | D=Jacksonville | E=Female | F=Black | G=Some College | H=Not a Veteran | I=2016 | J=1978
+r1726: A=Human Services | B=Hum Svc Div of Social Services | C=Family Services Worker II | D=Norfolk | E=Female | F=Black | G=Bachelors Level Degree | H=Veteran | I=2024 | J=1984
+r1861: A=Human Services | B=Hum Svc Juvenile Detention Ctr | C=Detention Center Supervisor | D=Norfolk | E=Female | F=Black | G=Some College | H=Not a Veteran | I=2019 | J=1981
+r1909: A=Human Services | B=Hum Svc Juvenile Detention Ctr | C=Youth Detention Specialist III | D=Virginia Beach | E=Female | F=Hispanic | G=Bachelors Level Degree | H=Not a Veteran | I=2023 | J=1992
+r2203: A=Neighborhood Services | B=Neighborhood Development | C=Management Analyst II | D=Suffolk | E=Female | F=Black | G=Bachelors Level Degree | H=Not a Veteran | I=2024 | J=1971
+r2486: A=Norfolk Community Services Board | B=Shelter and Support Services | C=Maintenance Mechanic I | D=Norfolk | E=Male | F=Black | G=Not Indicated | H=Not a Veteran | I=2021 | J=1958
+r2650: A=Parks and Recreation | B=Parks and Rec-Special Srvs | C=Lifeguard I | D=Norfolk | E=Male | F=White | G=HS Graduate or Equivalent | H=Not a Veteran | I=2026 | J=1983
+r2716: A=Parks and Recreation | B=Parks and Rec-Therapeutics | C=Recreation Supervisor, Senior | D=Virginia Beach | E=Male | F=Black | G=HS Graduate or Equivalent | H=Not a Veteran | I=2021 | J=1972
+r2722: A=Parks and Recreation | B=RPOS - Directors Office | C=Assistant Director III | D=Chester | E=Male | F=Black | G=Bachelors Level Degree | H=Not a Veteran | I=2026 | J=1990
+r2918: A=Police | B=Police Administrative Svc-Civl | C=Police Civilian Invest Tech | D=Virginia Beach | E=Female | F=Black | G=Bachelors Level Degree | H=Not a Veteran | I=2002 | J=1979
+r3092: A=Police | B=Police Field Operations-Guards | C=School Crossing Guard, Senior | D=Norfolk | E=Female | F=Black | G=Not Indicated | H=Not a Veteran | I=2006 | J=1956
+r3318: A=Police | B=Police Field Operations-Sworn | C=Police Officer | D=Norfolk | E=Male | F=Black | G=Some College | H=Veteran | I=2024 | J=1994
+r3333: A=Police | B=Police Field Operations-Sworn | C=Police Officer | D=Norfolk | E=Male | F=White | G=HS Graduate or Equivalent | H=Not a Veteran | I=2025 | J=2005
+r3704: A=Public Works | B=PW Div of Streets & Bridges | C=Equipment Operator II | D=Norfolk | E=Male | F=Black | G=HS Graduate or Equivalent | H=Not a Veteran | I=2022 | J=2002
+r3896: A=Public Works | B=PW Utility Cut Repairs | C=Lead Mason | D=Portsmouth | E=Male | F=Black | G=HS Graduate or Equivalent | H=Not a Veteran | I=2005 | J=1976
+r4106: A=Sheriff and Jail | B=Judicial - Sheriff and Jail | C=Deputy Sheriff | D=Virginia Beach | E=Male | F=White | G=Some College | H=Not a Veteran | I=2024 | J=1994
+r4390: A=Sheriff and Jail | B=Judicial - Sheriff and Jail | C=Network Engineer - SC | D=Virginia Beach | E=Male | F=White | G=HS Graduate or Equivalent | H=Not a Veteran | I=2013 | J=1962
+r4404: A=Sheriff and Jail | B=Judicial - Sheriff and Jail | C=Records Clerk | D=Suffolk | E=Female | F=White | G=HS Graduate or Equivalent | H=Not a Veteran | I=2013 | J=1960
+r4472: A=Slover Library | B=Slover Library | C=Visitor Services Assistant | D=Norfolk | E=Female | F=Asian | G=Some College | H=Not a Veteran | I=2025 | J=2002
+r4503: A=Transportation | B=Transit - Transportation | C=Project Manager | D=Chesapeake | E=Male | F=White | G=Not Indicated | H=Veteran | I=2000 | J=1977
+r4620: A=Utilities | B=Utilities WasteWater | C=Equipment Operator III | D=Virginia Beach | E=Male | F=Black | G=HS Graduate or Equivalent | H=Not a Veteran | I=2026 | J=1996
+r4662: A=Utilities | B=Utilities WasteWater | C=Utility MaintenanceSupv, Sr | D=Virginia Beach | E=Male | F=Black | G=Not Indicated | H=Not a Veteran | I=2008 | J=1974
+r4675: A=Utilities | B=Utilities Water Accounts | C=Collection Coord | D=Virginia Beach | E=Female | F=White | G=Bachelors Level Degree | H=Not a Veteran | I=2026 | J=1964
+r4897: A=Zoological Park | B=Executive Zoo-HorticultureSvcs | C=Crew Leader II | D=Norfolk | E=Male | F=Black | G=Not Indicated | H=Not a Veteran | I=2003 | J=1974
+... last rows:
+r4910: A=Zoological Park | B=Zoo- Operations | C=Security Officer | D=Norfolk | E=Male | F=White | G=Not Indicated | H=Not Indicated | I=2013 | J=1966
+r4911: A=Zoological Park | B=Zoo-Veterinary & Wellness Camp | C=Animal Registrar | D=Norfolk | E=Female | F=White | G=Bachelors Level Degree | H=Not a Veteran | I=2023 | J=1995
+r4912: A=Zoological Park | B=Zoo-Veterinary & Wellness Camp | C=Lead Zookeeper | D=Norfolk | E=Male | F=Asian | G=Not Indicated | H=Not a Veteran | I=2007 | J=1983
+r4913: A=Zoological Park | B=Zoo-Veterinary & Wellness Camp | C=Programs Manager | D=Suffolk | E=Female | F=White | G=Not Indicated | H=Not a Veteran | I=2004 | J=1972
+r4914: A=Zoological Park | B=Zoo-Veterinary & Wellness Camp | C=Veterinary Technician | D=Norfolk | E=Male | F=White | G=Bachelors Level Degree | H=Not a Veteran | I=2026 | J=1983
+r4915: A=Zoological Park | B=Zoo-Veterinary & Wellness Camp | C=Zoo Veterinarian | D=Norfolk | E=Female | F=White | G=Doctorate (Professional) | H=Not a Veteran | I=2024 | J=1973
+r4916: A=Zoological Park | B=Zoo-Veterinary & Wellness Camp | C=Zoo Veterinarian, Associate | D=Hampton | E=Female | F=White | G=Doctorate (Professional) | H=Not a Veteran | I=2026 | J=1995
+r4917: A=Zoological Park | B=Zoo-Veterinary & Wellness Camp | C=Zookeeper I | D=Williamsburg | E=Male | F=NS | G=Masters Level Degree | H=Not a Veteran | I=2026 | J=1991
+... column profiles (data rows below Excel row 1):
+  A [Department]: {"non_empty": 4916, "distinct": 42, "top_values": {"Police": 819, "Fire-Rescue": 596, "Sheriff and Jail": 409, "Human Services": 401, "Public Works": 338, "Parks and Recreation": 336}}
+  B [Division]: {"non_empty": 4916, "distinct": 165, "top_values": {"Fire-Rescue": 594, "Judicial - Sheriff and Jail": 402, "Hum Svc Div of Social Services": 334, "Police Field Operations-Sworn": 327, "Police Investigative Svc-Sworn": 120, "RPOS - Landscape Services": 104}}
+  C [Position Title]: {"non_empty": 4916, "distinct": 679, "top_values": {"Firefighter EMT - Advanced": 281, "Master Police Officer": 228, "Police Officer": 173, "Deputy Sheriff": 113, "Firefighter Attendant InCharge": 94, "Benefit Programs Specialist II": 93}}
+  D [City]: {"non_empty": 4912, "distinct": 145, "top_values": {"Norfolk": 1926, "Virginia Beach": 1173, "Chesapeake": 801, "Portsmouth": 262, "Suffolk": 227, "Hampton": 126}}
+  E [Gender]: {"non_empty": 4916, "distinct": 3, "value_counts": {"Male": 2793, "Female": 2122, "Unknown": 1}}
+  F [Ethnicity]: {"non_empty": 4876, "distinct": 7, "value_counts": {"Black": 2214, "White": 2203, "Hispanic": 190, "Asian": 135, "NS": 101, "Am. Indian": 21, "Hawaiian": 12}}
+  G [Education]: {"non_empty": 4916, "distinct": 12, "value_counts": {"Not Indicated": 1419, "Bachelors Level Degree": 931, "Some College": 808, "HS Graduate or Equivalent": 717, "Masters Level Degree": 358, "Associate Degree": 302, "Technical School": 136, "Some Graduate School": 79, "Less Than HS Graduate": 74, "Doctorate (Professional)": 66, "Doctorate (Academic)": 24, "Post-Doctorate": 2}}
+  H [Veteran Status]: {"non_empty": 4916, "distinct": 3, "value_counts": {"Not a Veteran": 4046, "Veteran": 529, "Not Indicated": 341}}
+  I [Start Year]: {"non_empty": 4916, "numeric": 4916, "min": "1969", "max": "2026", "sum": "9909702", "distinct": 58, "top_values": {"2026": 561, "2025": 504, "2024": 413, "2023": 357, "2022": 319, "2021": 189}}
+  J [Birth Year]: {"non_empty": 4916, "numeric": 4916, "min": "1937", "max": "2010", "sum": "9743639", "distinct": 70, "top_values": {"1987": 138, "1991": 133, "1990": 130, "1983": 128, "1985": 122, "1978": 121}}

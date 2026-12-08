@@ -1,0 +1,94 @@
+{
+ "id": "nr_ohss_dhs_gov_refugees_2023_data_tables",
+ "file": "nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx",
+ "questions": [
+  {
+   "question": "What was the average annual number of refugee admissions to the United States from fiscal year 2014 through fiscal year 2023?",
+   "sheet": "Table 13",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "43977",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx', sheet_name='Table 13', header=None)\ndata = df.iloc[6:50, [0, 1]].copy()\ndata.columns = ['Year', 'Number']\ndata['Year'] = pd.to_numeric(data['Year'], errors='coerce')\ndata['Number'] = pd.to_numeric(data['Number'], errors='coerce')\nsub = data[(data['Year'] >= 2014) & (data['Year'] <= 2023)]\nresult = float(sub['Number'].mean())",
+   "qid": "nr_ohss_dhs_gov_refugees_2023_data_tables#1",
+   "pass1": true,
+   "result": 43977.0,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "2014-2023 refugee arrivals from South America",
+   "sheet": "Table 14",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5570",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx', sheet_name='Table 14', header=None)\nheader_row = 5\nyears = df.iloc[header_row, 1:11].tolist()\nrow = df[df[0] == 'South America'].iloc[0, 1:11]\nresult = int(pd.to_numeric(row).sum())",
+   "qid": "nr_ohss_dhs_gov_refugees_2023_data_tables#2",
+   "pass1": false,
+   "result": 5270,
+   "error": null,
+   "reject1": "disagrees with stated answer"
+  },
+  {
+   "question": "how many countries had 1,000 or more refugee arrivals in fiscal 2023?",
+   "sheet": "Table 14",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "12",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx', sheet_name='Table 14', header=None)\ncountry_rows = df.iloc[17:84, [0, 10]].copy()\ncountry_rows.columns = ['Country', '2023']\ncountry_rows['2023'] = pd.to_numeric(country_rows['2023'], errors='coerce')\nresult = int((country_rows['2023'] >= 1000).sum())",
+   "qid": "nr_ohss_dhs_gov_refugees_2023_data_tables#3",
+   "pass1": true,
+   "result": 12,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "How many total dependent children arriving as refugees in fiscal year 2023 were school-aged, between 5 and 19 years old?",
+   "sheet": "Table 15",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "21970",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx', sheet_name='Table 15', header=None)\nage_rows = df.iloc[13:29, [0, 4]].copy()\nage_rows.columns = ['Age', 'Children']\ntarget_ages = ['5 to 9 years', '10 to 14 years', '15 to 19 years']\nage_rows = age_rows[age_rows['Age'].isin(target_ages)]\nresult = int(pd.to_numeric(age_rows['Children']).sum())",
+   "qid": "nr_ohss_dhs_gov_refugees_2023_data_tables#4",
+   "pass1": true,
+   "result": 21970,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 origin countries for refugee arrivals in 2023",
+   "sheet": "Table 14",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Congo, Democratic Republic\", \"Syria\", \"Afghanistan\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx', sheet_name='Table 14', header=None)\ncountries = df.iloc[17:84, [0, 10]].copy()\ncountries.columns = ['Country', '2023']\ncountries['2023'] = pd.to_numeric(countries['2023'], errors='coerce')\ntop3 = countries.sort_values(by='2023', ascending=False).head(3)\nresult = top3['Country'].tolist()",
+   "qid": "nr_ohss_dhs_gov_refugees_2023_data_tables#5",
+   "pass1": true,
+   "result": [
+    "Congo, Democratic Republic",
+    "Syria",
+    "Afghanistan"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In fiscal year 2023, were there more male principal refugee applicants or female principal applicants?",
+   "sheet": "Table 15",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Male",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ohss_dhs_gov_refugees_2023_data_tables.xlsx', sheet_name='Table 15', header=None)\nfemale_val = pd.to_numeric(df.loc[df[0] == 'Female', 2].values[0])\nmale_val = pd.to_numeric(df.loc[df[0] == 'Male', 2].values[0])\nresult = 'Male' if male_val > female_val else 'Female'",
+   "qid": "nr_ohss_dhs_gov_refugees_2023_data_tables#6",
+   "pass1": true,
+   "result": "Male",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "file": "nr_apps_bea_gov_transactions_of_state_and_local_governme.xlsx",
+ "sheets": [
+  {
+   "name": "Table 1",
+   "rows": 42,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 2",
+   "rows": 8,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 3",
+   "rows": 57,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 4",
+   "rows": 57,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 5",
+   "rows": 56,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 6",
+   "rows": 56,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 7",
+   "rows": 56,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 8",
+   "rows": 56,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 9",
+   "rows": 56,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 10",
+   "rows": 20,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 11",
+   "rows": 10,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 12",
+   "rows": 12,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 13",
+   "rows": 11,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 14",
+   "rows": 56,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 15",
+   "rows": 8,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 16",
+   "rows": 55,
+   "cols": 2,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 17",
+   "rows": 15,
+   "cols": 4,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 18",
+   "rows": 56,
+   "cols": 3,
+   "shown_whole": true
+  },
+  {
+   "name": "Table 19",
+   "rows": 55,
+   "cols": 3,
+   "shown_whole": true
+  }
+ ],
+ "chars": 31374
+}

@@ -1,0 +1,35 @@
+{
+ "id": "nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2",
+ "answers": [
+  {
+   "id": "nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2#1",
+   "answer": "12856",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2.xlsx', sheet_name='Table', header=None)\nstcc = df[0].astype(str).str.split('.').str[0].str.zfill(7)\nsub = df[stcc == '0113310']\nresult = int(pd.to_numeric(sub[5], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2#2",
+   "answer": "5410",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2.xlsx', sheet_name='Table', header=None)\nstcc = df[0].astype(str).str.split('.').str[0].str.zfill(7)\nsub = df[stcc == '0113110']\ncars = pd.to_numeric(sub[5], errors='coerce')\nresult = float(cars.mean())"
+  },
+  {
+   "id": "nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2#3",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2.xlsx', sheet_name='Table', header=None)\nstcc = df[0].astype(str).str.split('.').str[0].str.zfill(7)\nsub = df[stcc == '0113215']\ncars = pd.to_numeric(sub[5], errors='coerce')\nresult = int((cars > 1000).sum())"
+  },
+  {
+   "id": "nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2#4",
+   "answer": "22035",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2.xlsx', sheet_name='Table', header=None)\nstcc = df[0].astype(str).str.split('.').str[0].str.zfill(7)\nsub = df[stcc == '0113720']\nresult = int(pd.to_numeric(sub[5], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2#5",
+   "answer": "[\"C114\", \"C113\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2.xlsx', sheet_name='Table', header=None)\nstcc = df[0].astype(str).str.split('.').str[0].str.zfill(7)\nsub = df[stcc == '0113310'].copy()\nsub[5] = pd.to_numeric(sub[5], errors='coerce')\ntop2 = sub.sort_values(by=5, ascending=False).head(2)\nresult = top2[2].tolist()"
+  },
+  {
+   "id": "nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2#6",
+   "answer": "C114",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_class_i_railroad_wage_statistics_crsr7_2.xlsx', sheet_name='Table', header=None)\nstcc = df[0].astype(str).str.split('.').str[0].str.zfill(7)\nsub = df[(stcc == '0113110') & (df[2].isin(['C113', 'C114']))].copy()\nsub[7] = pd.to_numeric(sub[7], errors='coerce')\nbest_row = sub.sort_values(by=7, ascending=False).iloc[0]\nresult = str(best_row[2])"
+  }
+ ]
+}

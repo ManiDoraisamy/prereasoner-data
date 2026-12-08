@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_cambridgema_g_opioid_overdose_incidents_ems_annual_sum.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 138,
+   "cols": 10,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 16801
+}

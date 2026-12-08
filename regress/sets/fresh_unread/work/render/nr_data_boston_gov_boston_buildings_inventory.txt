@@ -1,0 +1,530 @@
+FILE nr_data_boston_gov_boston_buildings_inventory.xlsx (Excel workbook) with 9 sheet(s): ["READ ME", "Heat Pump Rules", "Heat Pump Justifications", "Heat Pump Specifications", "Envelope Rules", "Envelope Justifications", "Envelope Specifications", "Uptake Indicators", "Packages"]
+
+### Sheet "READ ME": 11 rows x 2 columns (Excel rows 1..11, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=Important to review this spreadsheet in conjunction with the Market Segmentation PPT
+r2: (blank)
+r3: A=Tab Names | B=Description of Tabs
+r4: A=Heat Pump Rules | B=This tab includes the rules used to identify high potential heat pump retrofits within the...
+r5: A=Heat Pump Justifications | B=This tab includes the justifications and assumptions used to develop the Heat Pump Rules
+r6: A=Heat Pump Specifications | B=This tab includes details on specifications and guidance to complete the heat pump retrofi...
+r7: A=Envelope Rules | B=This tab includes the rules used to identify high potential envelope retrofits within the ...
+r8: A=Envelope Justifications | B=This tab includes the justifications and assumptions used to develop the Envelope Rules
+r9: A=Envelope Specifications | B=This tab includes details on specifications and guidance to complete the envelope retrofit...
+r10: A=Uptake Indicators | B=This tab includes the data fields and assumptions used to develop the uptake indicators.
+r11: A=Packages | B=This tab include the list of retrofit, heat pump, and envelope packages and quantity by nu...
+
+### Sheet "Heat Pump Rules": 11 rows x 12 columns (Excel rows 1..11, columns A..L)
+merged cells: L3:L5, B4:B5, A8:A10, D4:D5, C3:C5, H4:H5, A3:A5, K4:K5, L6:L7, K6:K7, F3:F5, J3:J5, A6:A7
+(whole sheet shown; Excel row numbers)
+r1: A=The following are the rules applied to the data inventory to determine high-potential retr...
+r2: A=High Potential Retrofit | B=Ducted ASHP, Replacement or Displacement | C=Ducted ASHP + Electrical Upgrade, Replacement or Displacement | D=Ducted ASHP + Outside Location to be Identified, Replacement or Displacement | E=Ductless ASHP, Replacement or Displacement | F=Ductless ASHP + Electrical Upgrade, Replacement or Displacement | G=Ductless ASHP + Outside Location to be Identified, Replacement or Displacement | H=GSHP, Replacement | I=VRF, Replacement (Gut) | J=VRF + Electrical Upgrade, Replacement (Gut) | K=AWHP, Replacement | L=AWHP + Electrical Upgrade, Replacement
+r3: A=Required Field: Electrical Service | B=[Gross Area >3,000 SF + A/C: Central AC] | C=Remaining buildings from Cell B3 | D=[Gross Area >3,000 SF + A/C: Central AC] | E=[Year Built after 1990] | F=Remaining buildings from Cell E3 | G=[Year Built after 1990] | H=[Gross Area >3,000 SF + A/C: Central AC] | I=[Year Built after 1990] | J=Remaining buildings from Cell I3 | K=[Gross Area >3,000 SF + A/C: Central AC] | L=Remaining buildings from Cell E3
+r4: B=OR  [Year Built after 1990] | D=OR  [Year Built after 1990] | H=OR  [Year Built after 1990] | K=OR  [Year Built after 1990]
+r5: E=OR [Heating: Electrical] | G=OR [Heating: Electrical] | I=OR [Heating: Electrical]
+r6: A=Required Field: Distribution System | B=[Heating: Forced Air] | C=[Heating: Forced Air] | D=[Heating: Forced Air] | E=[Heating: NOT Forced Air] | F=[Heating: NOT Forced Air] | G=[Heating: NOT Forced Air] | H=[Heating: Hot Water + Cooling: Central A/C] | I=[Heating: NOT Forced Air] | J=[Heating: NOT Forced Air] | K=[Heating: Hot Water and A/C: Central A/C] | L=[Heating: Hot Water and A/C: Central A/C]
+r7: B=OR [A/C: Central AC] | C=OR [A/C: Central AC] | D=OR [A/C: Central AC] | E=AND [A/C: NOT Central AC] | F=AND [A/C: NOT Central AC] | G=AND [A/C: NOT Central AC] | H=OR [Heating: Forced Air + Cooling: Central A/C] | I=AND [A/C: NOT Central AC] | J=OR [A/C: NOT Central AC]
+r8: A=Required Field: Line Length + Location of outdoor components | B=[A/C: Central A/C + Building Height <9 Stories] | C=[A/C: Central A/C + Building Height <9 Stories] | E=[Roof: Flat + > 1995 Year Built + Building Height < 9 Stories] | F=[Roof: Flat + > 1995 Year Built + Building Height < 9 Stories] | H=[1) Calculate required heating tonnage based on building size  (1 ton of heating capacity ... | I=[Roof: Flat + > 1995 Year Built + Building Height < 30 Stories] | J=[Roof: Flat + > 1995 Year Built + Building Height < 30 Stories] | K=[A/C: Central A/C] | L=[A/C: Central A/C]
+r9: B=OR [Roof: Flat + > 1995 Year Built + Building Height < 9 Stories] | C=OR [Roof: Flat + > 1995 Year Built + Building Height < 9 Stories] | E=OR [Exterior Finish: brick/stucco/concrete + NOT Landmark/Historical District] | F=OR [Exterior Finish: brick/stucco/concrete + NOT Landmark/Historical District] | H=AND  [must be sufficiently far away from building (15 ft minimum from foundation) and suff... | I=OR [GIS: 3 feet buffer around building + Building Height <15 Stories] | J=OR [GIS: 3 feet buffer around building + Building Height <15 Stories] | K=OR [Roof: Flat + > 1995 Year Built] | L=OR [Roof: Flat + > 1995 Year Built]
+r10: B=OR [GIS: 3 feet buffer around building + Building Height <5 Stories] | C=OR [GIS: 3 feet buffer around building + Building Height <5 Stories] | D=[GIS: NO 3 feet buffer around building + Building Height <5 Stories] | E=OR [GIS: 3 feet buffer around building + Building Height <5 Stories] | F=OR [GIS: 3 feet buffer around building + Building Height <5 Stories] | G=[GIS: NO 3 feet buffer around building + Building Height <5 Stories] | K=OR [GIS: 3 foot buffer around the building] | L=OR [GIS: 3 foot buffer around the building]
+r11: A=Required Field: Other | H=[Gross Area > 3,200 SF] | I=[Gross Area > 10,000 SF] | J=[Gross Area > 10,000 SF]
+
+### Sheet "Heat Pump Justifications": 19 rows x 6 columns (Excel rows 1..19, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=The following are justifications for the assumptions made in the Heat Pump Rules.
+r2: A=Justifications
+r3: A=Required Field Category | B=High Potential Retrofit Type | C=Data Indicator | D=Assumed Characteristics | E=Justification | F=Consideration
+r4: A=Electrical Service | B=All | C=[Gross Area >3,000 SF + A/C: Central AC] | D=Assumes that building has sufficient electrical service to serve the central A/C systems. | E=Larger buildings have a larger baseload and then would be likely to have 200 amps | F=A larger building may have panels for each units which, in this case may not have 200 amps
+r5: A=Electrical Service | B=Ductless | C=[Heating: Electrical] | D=Assuming that the building has electric resistance heating and therefore has sufficient el... | E=Electric resistance buildings typically are built with at least 200 amps. | F=Displacement strategies may still require electrical panel upgrades, if keeping in the ele...
+r6: A=Electrical Service | B=All | C=[ Year Built after 1990] | D=Assumes newer buildings are more likely to be built with sufficient electrical service. | E=In the 1980s people started building with 200 amp electrical service. 1990 was picked to b... | F=Not all newer buildings will have enough capacity, particularly if it wasn't built with ai...
+r7: A=Distribution System | B=Ducted | C=[Heating: Forced Air]\nOR [A/C: Central AC] | D=Assumes that buildings with ducts would prefer ducted technologies. | E=Forced air and central air buildings tend to use ducts to transfer heating and cooling. | F=Some ducts used for heating from a furnace may use larger ducts that are inappropriate for...
+r8: A=Distribution System | B=GSHP | C=[Heating: Hot Water + Cooling: Central A/C]\nOR [Heating: Forced Air + Cooling: Central A/... | D=Assumes that distribution system would require fewer modifications for a GSHP retrofit. | E=This distribution system would require fewer modifications if assuming the retrofit will p... | F=If Hot Water + Forced Air Central AC (not Hot/Chilled Water) then the system would require...
+r9: A=Distribution System | B=Ductless, VRF | C=[Heating: NOT Forced Air]\nAND [A/C: NOT Central AC] | D=Assumes that buildings without ducts would prefer ductless technologies. | E=Installing ducts in a building without ducts is cost prohibitive. Ductless technologies su... | F=Ductless and VRF systems are reliant on the layout of the unit. If units have many small r...
+r10: A=Line Length and Location of Outdoor Components | B=Ducted | C=[A/C: Central A/C + Building Height <9 Stories] | D=Assumes outdoor compressor can be placed in the current location used for the Central A./C... | E=Line lengths up to ~50 feet vertical lift which is ~4 stories if there are existing locati... | F=This assumes that the outdoor component can be a near 1:1 replacement of the outdoor compo...
+r11: A=Line Length and Location of Outdoor Components | B=Ducted, Ductless | C=[Roof: Flat + > 1995 Year Built + Building Height < 9 Stories] | D=Assumes that compressors will be roof and ground mounted, each serving about 4-5 stories. | E=Line lengths up to ~50 feet vertical lift which is ~4 stories.  (https://www.nrel.gov/docs... | F=This assumes there is room on the roof for an outdoor condenser. If there are other mechan...
+r12: A=Line Length and Location of Outdoor Components | B=Ducted, Ductless | C=[GIS: 3 feet buffer around building + Building Height <5 Stories] | D=Assumes that ground mounting of the compressor is possible given available area around the... | E=Line lengths up to ~50 feet vertical lift which is ~4 stories only ground mounting is avai... | F=This does not limit outdoor location to only areas unseen from street (e.g. Behind or to t...
+r13: A=Line Length and Location of Outdoor Components | B=Ductless | C=[Exterior Finish: brick/stucco/concrete + NOT Landmark/Historical District] | D=Assumes that compressors will be wall mounted given wall construction and regulations. | E=Wall mounting on mass walls for sound purposes. Non-mass walls more likely to vibrate and ... | F=This analysis does not specify that compressors can be mounted on unseen walls (such as ex...
+r14: A=Line Length and Location of Outdoor Components | B=GSHP | C=[1) Calculate required heating tonnage based on building size  (1 ton of heating capacity ... | D=Assumes that there is enough room for boreholes to support the heating capacity of the bui... | E=Need approx. 200 ft of vertical borehole depth per ton of capacity (assume typical borehol... | F=This analysis does not consider  the possible depth for boreholes and if there are geologi...
+r15: A=Line Length and Location of Outdoor Components | B=GSHP | C=[must be sufficiently far away from building (15 ft minimum from foundation) and sufficien... | D=Assumes there is room around the building for boreholes | E=Bores must be sufficiently far away from building (15 ft minimum from foundation) and away...
+r16: A=Line Length and Location of Outdoor Components | B=VRF | C=[Roof: Flat + > 1995 Year Built + Building Height < 30 Stories] | D=Assumes that compressors will be roof and ground mounted, each serving about 15 stories. | E=Line lengths up to ~150 ft which is ~15 feet. Roofs built after 1995 expected not to need ... | F=Compressor location should be professionally evaluated for appropriate air flow and protec...
+r17: A=Line Length and Location of Outdoor Components | B=VRF | C=[GIS: 3 feet buffer around building + Building Height <15 Stories] | D=Assumes that ground mounting of the compressor is possible given available area around the... | E=Line lengths up to ~150 ft which is ~15 stories. Compressor would fit within a 3 foot spac... | F=Compressor location should be professionally evaluated for appropriate air flow and protec...
+r18: A=Other | B=GSHP | C=[Gross Area > 3,200 SF] | D=Assumes that larger buildings would be more technically feasible and cost-effective compar... | E=Massachusetts data on GSHP incentives are for buildings that tend to be over 3,200 SF. | F=GSHPs retrofits are more appropriate based on available outdoor space and ability to finan...
+r19: A=Other | B=VRF | C=[Gross Area > 10,000 SF] | D=Assumes that larger buildings would be more technically feasible and cost-effective compar... | E=10,000 sf identified by Boston as a more typical size for VRF buildings | F=Size may change as more examples become available on VRF retrofits.
+
+### Sheet "Heat Pump Specifications": 10 rows x 2 columns (Excel rows 1..10, columns A..B)
+(whole sheet shown; Excel row numbers)
+r1: A=The following are best practice specifications for Heat Pump Retrofits
+r2: A=Heat Pump Specifications
+r3: A=Retrofit | B=Specifications/Guidance
+r4: A=Electrical Upgrade | B=Service upgrade to ~200 amps
+r5: A=Ductless | B=NEEP Cold Climate Specifications
+r6: A=Ducted | B=NEEP Cold Climate Specifications
+r7: A=GSHP | B=ENERGY STAR Specifications
+r8: A=VRF | B=MassCEC VRF Manual
+r9: A=AWHP | B=Do not yet exist
+r10: A=Outdoor Location | B=NEEP's Guide to Installing Air-Source Heat Pump in Cold Climates
+
+### Sheet "Envelope Rules": 6 rows x 13 columns (Excel rows 1..6, columns A..M)
+(whole sheet shown; Excel row numbers)
+r1: A=The following are the rules applied to the data inventory to determine high-potential retr...
+r2: A=High Potential Retrofit | B=Insulate attic | C=Interior Insulation in Converted Attic | D=Exterior Roof Insulation | E=Duct Insulation on Exposed Ducts | F=Piping Insulation on Exposed Pipes | G=Interior Spray/Blow-in Wall Insulation | H=Add Exterior Wall Insulation at Time of Replacement | I=Add Exterior Wall Insulation | J=Interior Wall Insulation Board | K=Insulate Behind Spandrel | L=Consult Professional (Asbestos) | M=Seal Elevator Shaft Vents
+r3: A=Required Field #1 | B=[Roof_Type = Gable, Hip, Gambrel, Mansard] | C=[Roof_Type = Gable, Hip, Gambrel, Mansard] | D=[Roof_Type = Flat] | E=[Heating = Forced Air] | F=[Heating = Hot Water] | G=[Exterior Finish= Wood Shake, Brick/Stone Veneer, Aluminum, Frame/Clapboard, Vinyl] | H=[Exterior Finish= Wood Shake, Brick/Stone Veneer, Aluminum, Frame/Clapboard, Vinyl] | I=[Exterior Finish= Stucco, Asphalt, Concrete, Brick/Stone] | J=[Exterior Finish= Stucco, Asphalt, Concrete, Brick/Stone] | K=[Exterior Finish = Glass] | L=[Exterior Finish = Asbestos] | M=[Height > 10 stories]
+r4: A=Required Field #2 | B=[Major Rehab OR Year Built before 1995] | C=[Major Rehab or Year Built after 1995] | D=[Year Built before 2008] | E=[Year Built before 2000] | F=[Year Built before 2000] | G=[Year Built before 1980] | H=[>50 Units and Height <3 stories] | I=[>50 Units and Height <3 stories] | J=[Year Built before 1980]
+r5: A=Required Field #3 | G=[<50 Units]\nOR\n[Height <3 stories] \nOR\n[Historical District/Landmark Building] | H=[3 foot buffer around building] | I=[3 foot buffer around building] | J=[<50 Units]\nOR\n[Height <3 stories] \nOR\n[Historical District/Landmark Building]
+r6: A=Required Field #4 | H=[NOT Historical District/Landmark Building] | I=[NOT Historical District/Landmark Building]
+
+### Sheet "Envelope Justifications": 21 rows x 6 columns (Excel rows 1..21, columns A..F)
+(whole sheet shown; Excel row numbers)
+r1: A=The following are justifications for the assumptions made in the Envelope Rules.
+r2: A=Justifications
+r3: A=Retrofit Type | B=Data Indicator | C=Assumed Characteristics | D=Justification | E=Consideration | F=Source
+r4: A=Insulate Attic/Interior Insulation in Converted Attic | B=[Roof_Type = Gable, Hip, Gambrel, Mansard] | C=There is or was an attic in the building. | D=When roofs are pitched it's more likely that there is space between the roof and the ceili... | E=Attics may have been converted into living spaces which would restrict the amount of insul...
+r5: A=Insulate Attic | B=[Major Rehab or Year Built before 1995] | C=These buildings have attics that have not been converted to living spaces. | D=Around 1995-2000 there began a growth of housing prices in MA. Around the same time, there... | E=This is a difficult assumption to pinpoint so should be further evaluated with additional ... | F=https://fred.stlouisfed.org/series/MASTHPI\nBEI Market Segmentation Analysis
+r6: A=Interior Insulation in Converted Attic | B=[Major Rehab or Year Built after 1995] | C=These buildings have attics that are now used as living spaces. | D=Around 1995-2000 there began a growth of housing prices in MA. Around the same time, there... | E=This is a difficult assumption to pinpoint so should be further evaluated with additional ... | F=https://fred.stlouisfed.org/series/MASTHPI\nBEI Market Segmentation Analysis
+r7: A=Exterior Roof Insulation | B=[Roof_Type = Flat] | C=These buildings likely have limited or no space between the ceiling and the roof for addit... | D=Flat roofs are not easily insulated from interior due to wiring and access issues. More te... | E=This retrofit is most appropriate when there is a roof replacement. There can be a cavity-...
+r8: A=Exterior Roof Insulation | B=[Year Built before 2008] | C=These buildings are likely to benefit from additional or new roof insulation. | D=The code update in 2008 had more extensive roof insulation requirements so would not recom... | E=There may be restrictions on the height of the roof, after adding insulation. When this is... | F=John Dalzell, Boston Planning & Development Agency (BPDA)
+r9: A=Duct Insulation on Exposed Ducts | B=[Heating = Forced Air]\n[Year Built before 2000] | C=The building uses ducts to distribute heating. The ducts likely are lacking insulation. | D=Newer buildings were built with pipe insulation and likely  do not need additional insulat... | E=Some exposed ducts are used to heat a room. These should be evaluated if they should be in...
+r10: A=Piping Insulation on Exposed Pipes | B=[Heating = Hot Water]\n[Year Built before 2000] | C=The building uses hot water or steam piping to distribute heating. The pipes likely are la... | D=Newer buildings were built with pipe insulation and likely  do not need additional insulat... | E=Some exposed pipes are used to heat a room. These should be evaluated if they should be in...
+r11: A=Interior Blow-in Wall Insulation | B=[Exterior Finish= Wood Shake, Brick/Stone Veneer, Aluminum, Frame/Clapboard, Vinyl]\n[Year... | C=There is a cavity between the exterior finish and the interior wall. | D=This cavity tends to be larger than those with mass wall exteriors, which would make inter... | E=Many buildings have participated in utility incentive programs which increases insulation.... | F=https://www.hunker.com/13416897/the-expected-lifetime-of-blown-in-cellulose-insulation
+r12: A=Interior Blow-in Wall Insulation | B=[<50 Units]\nOR\n[Height <3 stories] \nOR\n[Historical District/Landmark Building] | C=These buildings would likely find interior insulation technically easier and/or more affor... | D=< 50 units = access to more than 50 units would be a scheduling and coordination challenge...
+r13: A=Add Exterior Wall Insulation at Time of Replacement | B=[Exterior Finish= Wood Shake, Brick/Stone Veneer, Aluminum, Frame/Clapboard, Vinyl] | C=These buildings have non-mass wall exteriors and therefore can add exterior insulation tim... | D=These buildings replace their exterior wall more frequently compared to mass wall building... | F=https://sunshinecontractingcorp.com/blog/2019/05/10/what-is-the-lifespan-of-siding-and-wha...
+r14: A=Add Exterior Wall Insulation at Time of Replacement | B=[>50 Units and Height <3 stories]\n[3 foot buffer around building]\n[NOT Historical Distri... | C=These buildings would likely find exterior insulation technically easier  and/or  affordab... | D=> 50 units = access to more than 50 units would be a scheduling and coordination challenge...
+r15: A=Add Exterior Wall Insulation | B=[Exterior Finish= Stucco, Asphalt, Concrete, Brick/Stone] | C=These buildings have mass wall exteriors that do not follow a regular replacement cycle. | D=Mass wall buildings have very long lifespans, and therefore may not be replaced between to... | E=Adding exterior insulation, not at the time of replacement, can be very cost prohibitive w...
+r16: A=Add Exterior Wall Insulation | B=[>50 Units and Height <3 stories]\n[3 foot buffer around building]\n[NOT Historical Distri... | C=These buildings would likely find exterior insulation technically easier  and/or  affordab... | D=> 50 units = access to more than 50 units would be a scheduling and coordination challenge...
+r17: A=Interior Wall Insulation Board | B=[Exterior Finish= Stucco, Asphalt, Concrete, Brick/Stone]\n[Year Built before 1980] | C=These buildings are likely more appropriate for an interior wall board, compared to blown ... | D=These exterior walls may not have a cavity between the exterior and interior walls, though... | E=This retrofit would typically require removing the interior wall in order to add a wall in...
+r18: A=Interior Wall Insulation Board | B=[<50 Units]\nOR\n[Height <3 stories] \nOR\n[Historical District/Landmark Building] | C=These buildings would likely find interior insulation technically easier and/or  affordabl... | D=< 50 units = access to more than 50 units would be a scheduling and coordination challenge... | E=This retrofit would typically require removing the interior wall in order to add a wall in...
+r19: A=Insulate Behind Spandrel | B=[Exterior Finish = Glass] | C=These buildings have limited potential for additional insulation. Spandrels are one of the... | D=Adding insulation behind the spandrel can help establish a thermal break. | E=Insulation should not be placed directly against glass spandrel panels which may cause the...
+r20: A=Consult Professional | B=[Exterior Finish = Asbestos] | C=These buildings have asbestos in the exterior wall making any wall insulation retrofits mo... | D=Buildings with asbestos can be retrofitted with insulation, though will require a professi...
+r21: A=Seal Elevator Shaft Vents | B=[Height > 10 stories] | C=These buildings have elevators with shaft vents and considerable conditioned air escaping ... | D=Conditioned air escapes via vents at the top of elevator shafts.\nBuildings over 10 storie... | E=Some fire codes have restrictions to partially or fully seal | F=https://www.urbangreencouncil.org/spending
+
+### Sheet "Envelope Specifications": 17 rows x 5 columns (Excel rows 1..17, columns A..E)
+(whole sheet shown; Excel row numbers)
+r1: A=The following are best practice specifications for Envelope Retrofits. Passive House guida...
+r2: A=Retrofit | B=Specifications/Guidance | C=Sources
+r3: A=Standard Retrofit | B=Air sealing/Caulking/Weather-stripping around windows and doors and other openings.\n\nUpg... | C=https://www.buildinggreen.com/news-article/how-read-those-darn-window-performance-stickers | D=https://www.ase.org/sites/ase.org/files/massachusetts_2015_iecc.pdf | E=https://www.buildingscience.com/documents/insights/bsi-025-the-passivhaus-passive-house-st...
+r4: A=Insulate Attic | B=Add blown-in insulation from interior to the maximum amount possible, ideally to between R... | C=https://www.energycodes.gov/sites/default/files/back/2015_IECC_commercial_requirements_env... | D=https://www.buildingscience.com/documents/insights/bsi-025-the-passivhaus-passive-house-st... | E=Passive House recommends between R-50 and R-90. The return diminishes beyond R-60. - John ...
+r5: A=Interior Insulation in Converted Attic | B=Add blown-in insulation from interior to dormer/gable end walls and rafters to the maximum... | C=Conversation with Robin Neri, SWA | D=John Dalzell, BPDA
+r6: A=Exterior Roof Insulation | B=Add  insulation to the top of the roof to at least R-30 (code), up to R-90 (PH) (typically... | C=https://www.energycodes.gov/sites/default/files/becu/2015_IECC_commercial_requirements_env... | D=https://www.buildingscience.com/documents/insights/bsi-025-the-passivhaus-passive-house-st...
+r7: A=Duct Insulation on Exposed Ducts | B=Add insulation to exposed ducts ideally to R-11 | C=https://www.energystar.gov/ia/home_improvement/home_sealing/DuctInsulationFS_2005.pdf
+r8: A=Piping Insulation on Exposed Pipes | B=Add insulation to exposed pipes between R-3 to R-7 | C=https://homeguides.sfgate.com/recommended-pipe-insulation-r-values-94738.html
+r9: A=Interior Blow-in/Spray Wall Insulation | B=Add blow-in/dense-pack insulation to the maximum amount possible, ideally to achieve at le... | C=https://www.ase.org/sites/ase.org/files/massachusetts_2015_iecc.pdf | D=https://www.buildingscience.com/documents/insights/bsi-025-the-passivhaus-passive-house-st...
+r10: A=Add Exterior Wall Insulation at Time of Replacement | B=Reclad and add exterior insulation, ideally to achieve at least an R-17 or 20 (code), up t... | C=https://www.ase.org/sites/ase.org/files/massachusetts_2015_iecc.pdf | D=https://www.buildingscience.com/documents/insights/bsi-025-the-passivhaus-passive-house-st...
+r11: A=Add Exterior Wall Insulation | B=Reclad and add exterior insulation, ideally to achieve at least an R-17 or 20 (code), up t... | C=https://www.ase.org/sites/ase.org/files/massachusetts_2015_iecc.pdf | D=https://www.buildingscience.com/documents/insights/bsi-025-the-passivhaus-passive-house-st...
+r12: A=Interior Wall Insulation Board | B=Add a insulation board between interior finish and mass wall, preferably at the time of re... | C=https://www.ase.org/sites/ase.org/files/massachusetts_2015_iecc.pdf | D=https://www.buildingscience.com/documents/insights/bsi-025-the-passivhaus-passive-house-st...
+r13: A=Insulate Behind Spandrel | B=Add insulation behind spandrel to the maximum amount possible.
+r14: A=Consult Professional (Asbestos) | B=Consult a professional on the preferred method for adding insulation to the envelope, give...
+r15: A=Seal Elevator Shaft Vents | B=Fully close vents with electric louvers or partially closing vent with glass | C=https://www.urbangreencouncil.org/spending
+r16: (blank)
+r17: A=`
+
+### Sheet "Uptake Indicators": 14 rows x 4 columns (Excel rows 1..14, columns A..D)
+(whole sheet shown; Excel row numbers)
+r1: A=The following includes the data indicators and fields used for the Uptake Indicators.
+r2: A=Type | B=Category | C=Data Indicator | D=Assumption
+r3: A=Owner Occupied | B=Own_occ / housing_type | C=Y / not "Cooperative" | D=Owner occupied building may indicate a higher likelihood of investing in retrofits for non...
+r4: A=Cooperative building | B=housing_type | C=Cooperative | D=These buildings have a more challenging decision-making strategies and will need strategic...
+r5: A=Historic/Landmark | B=historic_district, landmark | C=Y | D=Owners of buildings with historic or landmark restrictions may have additional costs of re...
+r6: A=Buildings with PV | B=has_pv | C=t | D=These buildings have better economics for heat pumps and may be more inclined to install h...
+r7: A=Rental building | B=housing_type | C=Any with "Rental" | D=Rentals face split-incentive challenges and risks of passing the costs of retrofits onto t...
+r8: A=Buildings with higher rates of seniors | B=ACS: Adults over 65 | C=Top Quartile across City | D=May need interventions to assist in living/aging in place. Heat pumps can offer cooling to...
+r9: A=Buildings with higher rates of tenants with Disabilities | B=ACS: People with Disabilities | C=Top Quartile across City | D=May need interventions to assist in living/aging in place. Heat pumps can offer cooling to...
+r10: A=Buildings with higher rates of tenants with children | B=ACS: Children | C=Top Quartile across City | D=Children may be more at risk of asthma in households with gas cooking and therefore may ha...
+r11: A=Buildings with higher rates of tenants who are people of color | B=ACS: People of Color | C=Top Quartile across City | D=In Boston, people of color statistically have lower levels of income and higher levels of ...
+r12: A=Buildings with higher rates of tenants with limited English proficiency | B=ACS: Limited English Proficiency | C=Top Quartile across City | D=These areas may have a higher need of multi-cultural, multi-lingual outreach, education, a...
+r13: A=Buildings with higher rates of tenants with low to no income | B=ACS: Low to no income | C=Top Quartile across City | D=These tenants are more at risk of climate impacts, energy cost burdens, and poor living co...
+r14: A=Buildings with higher rates of tenants with higher income. | B=ACS: High income | C=Top Quartile across City | D=These tenants may have more disposable income to pay for retrofits.
+
+### Sheet "Packages": 391 rows x 16 columns (Excel rows 1..391, columns A..P)
+merged cells: C101:D101, O101:P101, O3:P3, K25:L25, I101:J101, G101:H101, C25:D25, I25:J25, G3:H3, I3:J3, M25:N25, O25:P25, M3:N3, E101:F101, M101:N101, E25:F25, K101:L101, G25:H25, C3:D3, E3:F3, K3:L3
+(whole sheet shown; Excel row numbers)
+r1: A=Heat Pump Packages
+r2: (blank)
+r3: C=Multifamily (2 Units) | E=Multifamily (3 Units) | G=Multifamily (4-6 Units) | I=Multifamily (7-30 Units) | K=Multifamily (31-99 Units) | M=Multifamily (>100 Units) | O=Total Multifamily
+r4: A=Heat Pump Package | B=Coded Package | C=# of Buildings | D=Sum Gross Area | E=# of Buildings2 | F=Sum Gross Area3 | G=# of Buildings4 | H=Sum Gross Area5 | I=# of Buildings6 | J=Sum Gross Area7 | K=# of Buildings8 | L=Sum Gross Area9 | M=# of Buildings10 | N=Sum Gross Area11 | O=# of Buildings12 | P=Sum Gross Area13
+r5: A=Ductless ASHP with Electric Upgrade | B=dashp_and_elec_upgrade | C=7133 | D=32817076 | E=3481 | F=19646545 | G=1 | H=196069 | J=55198 | O=10615 | P=52714888
+r6: A=Unknown High Potential Retrofit | B=Unknown | C=6420 | D=27899288 | E=8107 | F=42912311 | G=10 | H=489276 | I=10 | J=469863 | K=4 | L=681849 | M=3 | N=937553 | O=14554 | P=73390140
+r7: A=Ducted ASHP with Electric Upgrade | B=cashp_and_elec_upgrade | C=2053 | D=9480102 | E=1063 | F=6814909 | H=151266 | I=1 | J=48639 | O=3117 | P=16494916
+r8: A=Ducted ASHP | B=cashp_only | C=914 | D=7936841 | E=867 | F=9010465 | G=270 | H=4543714 | I=174 | J=5273612 | K=47 | L=3013244 | M=15 | N=710884 | O=2287 | P=30488760
+r9: A=Ductless ASHP | B=dashp_only | C=325 | D=1350245 | E=361 | F=1450380 | G=629 | H=3002516 | I=408 | J=4113473 | K=35 | L=981868 | M=1 | N=128680 | O=1759 | P=11027162
+r10: A=Ducted ASHP with Electric Upgrade or AWHP with Electric Upgrade | B=cashp_and_elec_upgrade; awhp_and_elec_upgrade | C=229 | D=1023963 | E=18 | F=95793 | O=247 | P=1119756
+r11: A=Ductless ASHP with Outdoor Location | B=dashp_outdoor | C=229 | D=877415 | E=453 | F=1712915 | G=117 | H=504287 | I=47 | J=410827 | K=5 | L=148999 | M=1 | N=80052 | O=852 | P=3734495
+r12: A=Ducted ASHP or AWHP | B=cashp_only; awhp_only | C=177 | D=1100084 | E=139 | F=924459 | G=103 | H=670629 | I=40 | J=736465 | K=4 | L=233946 | O=463 | P=3665583
+r13: A=Ducted ASHP with Outdoor Location | B=cashp_outdoor | C=35 | D=225393 | E=58 | F=307102 | G=11 | H=63107 | I=5 | J=55306 | K=1 | L=30192 | O=110 | P=681100
+r14: A=Ducted ASHP or GSHP | B=cashp_only; gshp_only | C=29 | D=400263 | E=10 | F=144808 | G=3 | H=67948 | I=2 | J=514328 | K=22 | L=722468 | M=4 | N=236060 | O=70 | P=2085875
+r15: A=Ducted ASHP or GSHP or AWHP | B=cashp_only; gshp_only; awhp_only | C=12 | D=86484 | E=7 | F=65466 | G=1 | H=21236 | I=3 | J=40038 | K=2 | L=357822 | O=25 | P=571046
+r16: A=Missing Data | B=Missing | C=1 | D=0 | F=0 | G=2887 | H=16775667 | I=1575 | J=19966425 | K=344 | L=12397770 | M=133 | N=8513700 | O=4940 | P=57653562
+r17: A=AWHP | B=awhp_only | I=1 | J=32400 | K=1 | L=67945 | M=2 | N=1009020 | O=4 | P=1109365
+r18: A=Ductless ASHP with Electric Upgrade or VRF with Electric Upgrade | B=dashp_and_elec_upgrade; vrf_and_elec_upgrade | I=1 | J=114422 | O=1 | P=114422
+r19: A=Ductless ASHP or VRF | B=dashp_only; vrf_only | D=24612 | E=5 | F=111663 | G=19 | H=348028 | I=79 | J=1856487 | K=64 | L=1676676 | M=9 | N=470848 | O=176 | P=4488314
+r20: B=Grand Total | C=17557 | D=83221766 | E=14569 | F=83196816 | G=4051 | H=26833743 | I=2346 | J=33687483 | K=529 | L=20312779 | M=168 | N=12086797 | O=39220 | P=259339384
+r21: (blank)
+r22: (blank)
+r23: A=Envelope Packages
+r24: (blank)
+r25: C=Multifamily (2 Units) | E=Multifamily (3 Units) | G=Multifamily (4-6 Units) | I=Multifamily (7-30 Units) | K=Multifamily (31-99 Units) | M=Multifamily (>100 Units) | O=Total Multifamily
+r26: A=Heat Pump Package | B=Coded Package | C=# of Buildings | D=Sum Gross Area | E=# of Buildings2 | F=Sum Gross Area3 | G=# of Buildings4 | H=Sum Gross Area5 | I=# of Buildings6 | J=Sum Gross Area7 | K=# of Buildings8 | L=Sum Gross Area9 | M=# of Buildings10 | N=Sum Gross Area11 | O=# of Buildings12 | P=Sum Gross Area13
+r27: A=Missing Data | B=Missing | G=1899 | H=11290150 | I=599 | J=6989673 | K=144 | L=2355676 | M=70 | N=1489953 | O=2712 | P=22125452
+r28: A=Add Roof Insulation | B=ext_roof_insulation; | C=47 | D=296321 | E=83 | F=474769 | G=1199 | H=6738523 | I=1011 | J=12893015 | K=190 | L=8405249 | M=62 | N=4480704 | O=2592 | P=33288581
+r29: A=Add Roof Insulation, Insulate Pipes | B=ext_roof_insulation; insulate_exposed_pipes; | C=45 | D=162121 | E=163 | F=690366 | G=466 | H=2275553 | I=338 | J=3821153 | K=48 | L=1554458 | M=3 | N=276156 | O=1063 | P=8779807
+r30: A=Insulate Pipes | B=insulate_exposed_pipes; | C=134 | D=438522 | E=357 | F=1271420 | G=192 | H=919669 | I=111 | J=1253865 | K=15 | L=636403 | M=1 | N=80052 | O=810 | P=4599931
+r31: A=Unknown High Retrofit Potential | B=Unknown | C=199 | D=2713429 | E=149 | F=2542592 | G=97 | H=1900932 | I=110 | J=3789862 | K=30 | L=1632730 | M=5 | N=971655 | O=590 | P=13551200
+r32: A=Add Roof Insulation, Insulate Ducts | B=ext_roof_insulation; insulate_exposed_ducts; | C=46 | D=173590 | E=96 | F=486301 | G=83 | H=489525 | I=38 | J=524651 | K=10 | L=591436 | O=273 | P=2265503
+r33: A=Insulate Pipes, Add Exterior Wall Insulation | B=insulate_exposed_pipes; exterior_wall_insulation; | C=8 | D=31479 | E=2 | F=9419 | G=19 | H=253267 | I=35 | J=610138 | K=26 | L=660309 | M=4 | N=42552 | O=94 | P=1607164
+r34: A=Insulate Ducts | B=insulate_exposed_ducts; | C=57 | D=276326 | E=98 | F=385161 | G=42 | H=416983 | I=23 | J=385598 | K=1 | L=30192 | O=221 | P=1494260
+r35: A=Add Exterior Wall Insulation | B=exterior_wall_insulation; | C=1 | D=22893 | F=30494 | G=4 | H=69490 | I=26 | J=456598 | K=11 | L=261083 | O=42 | P=840558
+r36: A=Insulate Ducts, Add Exterior Wall Insulation | B=insulate_exposed_ducts; exterior_wall_insulation; | D=3676 | E=1 | F=3500 | G=4 | H=39045 | I=8 | J=99333 | K=21 | L=332489 | M=3 | N=126891 | O=37 | P=604934
+r37: A=Add Roof Insulation, Insulate Pipes, Add Exterior Wall Insulation | B=ext_roof_insulation; insulate_exposed_pipes; exterior_wall_insulation; | E=1 | F=3735 | G=1 | H=5112 | I=12 | J=362577 | K=11 | L=269253 | M=2 | N=59821 | O=27 | P=700498
+r38: A=Add Roof Insulation, Seal Elevator Vent Shafts | B=ext_roof_insulation; Seal Elevator Vent Shafts, | I=1 | J=153552 | K=8 | L=1365972 | M=12 | N=2323226 | O=21 | P=3842750
+r39: A=Add Roof Insulation, Add Exterior Wall Insulation | B=ext_roof_insulation; exterior_wall_insulation; | D=9688 | I=9 | J=237435 | K=4 | L=146258 | O=13 | P=393381
+r40: A=Insulate Ducts, Add Exterior Wall Insulation at Time of Replacement | B=insulate_exposed_ducts; exterior_wall_insulation_at_replacement; | C=11 | D=55380 | E=1 | F=3305 | G=8 | H=39339 | I=3 | J=21495 | K=1 | L=64587 | O=24 | P=184106
+r41: A=Add Roof Insulation, Insulate Pipes, Add Interior Insulation Board | B=ext_roof_insulation; insulate_exposed_pipes; Add Interior Insulation Board, | C=249 | D=942202 | E=1079 | F=5415486 | G=4 | H=361682 | I=6 | J=270443 | L=61441 | O=1338 | P=7051254
+r42: A=Add Exterior Wall Insulation at Time of Replacement | B=exterior_wall_insulation_at_replacement; | C=148 | D=897462 | E=3 | F=86937 | G=5 | H=51083 | I=4 | J=94750 | L=53124 | M=1 | N=163836 | O=161 | P=1347192
+r43: A=Insulate Pipes, Add Exterior Wall Insulation at Time of Replacement | B=insulate_exposed_pipes; exterior_wall_insulation_at_replacement; | C=35 | D=127962 | E=9 | F=51504 | G=8 | H=50603 | I=2 | J=21709 | O=54 | P=251778
+r44: A=Add Roof Insulation, Insulate Ducts, Add Interior Insulation Board | B=ext_roof_insulation; insulate_exposed_ducts; Add Interior Insulation Board, | C=91 | D=714309 | E=254 | F=1610837 | G=3 | H=735412 | I=2 | J=606645 | K=1 | L=589591 | O=351 | P=4256794
+r45: A=Add Roof Insulation, Add Interior Insulation Board | B=ext_roof_insulation; Add Interior Insulation Board, | C=36 | D=112082 | E=156 | F=622087 | G=4 | H=51365 | I=1 | J=47304 | K=1 | L=46990 | O=198 | P=879828
+r46: A=Insulate Pipes, Asbestos- Consult Professional | B=insulate_exposed_pipes; Asbestos- Consult Professional | C=2 | D=68053 | E=14 | F=198961 | G=6 | H=37809 | O=22 | P=304823
+r47: A=Insulate Pipes, Add Interior Blown Insulation | B=insulate_exposed_pipes; Add Interior Blown Insulation, | C=25 | D=1283504 | E=28 | F=2231174 | G=3 | H=286617 | J=29294 | O=56 | P=3830589
+r48: A=Add Roof Insulation, Insulate Pipes, Seal Elevator Vent Shafts | B=ext_roof_insulation; insulate_exposed_pipes; Seal Elevator Vent Shafts, | I=1 | J=17548 | M=2 | N=699305 | O=3 | P=716853
+r49: A=Seal Elevator Vent Shafts | B=Seal Elevator Vent Shafts, | I=1 | J=310100 | K=1 | L=645190 | M=1 | N=210000 | O=3 | P=1165290
+r50: A=Insulate Pipes, Add Interior Insulation Board | B=insulate_exposed_pipes; Add Interior Insulation Board, | C=2 | D=144080 | E=4 | F=294081 | H=62218 | I=2 | J=175739 | L=23270 | O=8 | P=699388
+r51: A=Add Interior Insulation Board | B=Add Interior Insulation Board, | D=2356 | E=2 | F=17557 | H=0 | J=28177 | K=2 | L=26886 | O=4 | P=74976
+r52: A=Add Roof Insulation, Add Exterior Wall Insulation at Time of Replacement | B=ext_roof_insulation; exterior_wall_insulation_at_replacement; | C=1 | D=3644 | K=2 | L=273825 | O=3 | P=277469
+r53: A=Insulate Ducts, Add Interior Insulation Board | B=insulate_exposed_ducts; Add Interior Insulation Board, | D=252134 | E=1 | F=276758 | H=177666 | I=2 | J=313361 | L=85849 | O=3 | P=1105768
+r54: A=Add Roof Insulation, Insulate Ducts, Add Exterior Wall Insulation | B=ext_roof_insulation; insulate_exposed_ducts; exterior_wall_insulation; | K=1 | L=81319 | M=1 | N=327958 | O=2 | P=409277
+r55: A=Add Roof Insulation, Insulate Ducts, Seal Elevator Vent Shafts | B=ext_roof_insulation; insulate_exposed_ducts; Seal Elevator Vent Shafts, | K=1 | L=43457 | M=1 | N=164346 | O=2 | P=207803
+r56: A=Add Roof Insulation, Insulate Pipes, Add Interior Blown Insulation | B=ext_roof_insulation; insulate_exposed_pipes; Add Interior Blown Insulation, | C=627 | D=2139319 | E=4468 | F=23413358 | G=1 | H=25405 | J=5619 | O=5096 | P=25583701
+r57: A=Add Roof Insulation, Insulate Pipes, Asbestos- Consult Professional | B=ext_roof_insulation; insulate_exposed_pipes; Asbestos- Consult Professional | C=55 | D=189193 | E=337 | F=1791973 | I=1 | J=4291 | O=393 | P=1985457
+r58: A=Add Roof Insulation, Insulate Ducts, Asbestos- Consult Professional | B=ext_roof_insulation; insulate_exposed_ducts; Asbestos- Consult Professional | C=15 | D=56509 | E=141 | F=765323 | G=1 | H=9903 | O=157 | P=831735
+r59: A=Insulate Ducts, Add Interior Blown Insulation | B=insulate_exposed_ducts; Add Interior Blown Insulation, | C=7 | D=1406431 | E=9 | F=2553132 | G=1 | H=451664 | J=106397 | O=17 | P=4517624
+r60: A=Add Roof Insulation, Insulate Spandrel | B=ext_roof_insulation; Insulate Spandrel, | G=1 | H=5005 | L=75742 | O=1 | P=80747
+r61: A=Insulate Attic, Insulate Pipes, Add Interior Blown Insulation | B=Insulate Attic, insulate_exposed_pipes; Add Interior Blown Insulation, | C=9824 | D=44178904 | E=2658 | F=14508913 | O=12482 | P=58687817
+r62: A=Insulate Attic, Insulate Ducts, Add Interior Blown Insulation | B=Insulate Attic, insulate_exposed_ducts; Add Interior Blown Insulation, | C=2514 | D=11180481 | E=787 | F=4365257 | O=3301 | P=15545738
+r63: A=Add Roof Insulation, Insulate Ducts, Add Interior Blown Insulation | B=ext_roof_insulation; insulate_exposed_ducts; Add Interior Blown Insulation, | C=176 | D=674729 | E=1825 | F=9889848 | H=55263 | J=52247 | O=2001 | P=10672087
+r64: A=Insulate Attic, Insulate Pipes, Add Interior Insulation Board | B=Insulate Attic, insulate_exposed_pipes; Add Interior Insulation Board, | C=1102 | D=5116321 | E=480 | F=2289663 | O=1582 | P=7405984
+r65: A=Insulate Attic, Insulate Pipes, Asbestos- Consult Professional | B=Insulate Attic, insulate_exposed_pipes; Asbestos- Consult Professional | C=817 | D=3715246 | E=330 | F=1846965 | O=1147 | P=5562211
+r66: A=Add Roof Insulation, Add Interior Blown Insulation | B=ext_roof_insulation; Add Interior Blown Insulation, | C=67 | D=198768 | E=470 | F=1975330 | O=537 | P=2174098
+r67: A=Insulate Attic, Add Interior Blown Insulation | B=Insulate Attic, Add Interior Blown Insulation, | C=259 | D=984606 | E=122 | F=515474 | O=381 | P=1500080
+r68: A=Insulate Attic, Insulate Ducts,   Asbestos- Consult Professional | B=Insulate Attic, insulate_exposed_ducts; Asbestos- Consult Professional | C=233 | D=1061300 | E=114 | F=630253 | O=347 | P=1691553
+r69: A=Insulate Attic, Insulate Ducts, Add Interior Insulation Board | B=Insulate Attic, insulate_exposed_ducts; Add Interior Insulation Board, | C=230 | D=1074891 | E=101 | F=507663 | O=331 | P=1582554
+r70: A=Insulate Converted Attic | B=Insulate Converted Attic, | C=109 | D=754985 | E=19 | F=225055 | H=14564 | O=128 | P=994604
+r71: A=Insulate Attic, Insulate Pipes, | B=Insulate Attic, insulate_exposed_pipes; | C=92 | D=408301 | E=27 | F=135153 | O=119 | P=543454
+r72: A=Insulate Attic, Add Interior Insulation Board | B=Insulate Attic, Add Interior Insulation Board, | C=42 | D=157112 | E=46 | F=161922 | O=88 | P=319034
+r73: A=Insulate Attic, Insulate Ducts | B=Insulate Attic, insulate_exposed_ducts; | C=47 | D=230707 | E=33 | F=193656 | O=80 | P=424363
+r74: A=Insulate Converted Attic, Add Exterior Wall Insulation at Time of Replacement | B=Insulate Converted Attic, exterior_wall_insulation_at_replacement; | C=53 | D=263269 | E=12 | F=68091 | O=65 | P=331360
+r75: A=Insulate Attic, Insulate Pipes, Add Exterior Wall Insulation at Time of Replacement | B=Insulate Attic, insulate_exposed_pipes; exterior_wall_insulation_at_replacement; | C=56 | D=210852 | E=8 | F=40683 | O=64 | P=251535
+r76: A=Add Roof Insulation, Asbestos- Consult Professional | B=ext_roof_insulation; Asbestos- Consult Professional | C=4 | D=13163 | E=47 | F=215734 | O=51 | P=228897
+r77: A=Insulate Attic, Asbestos- Consult Professional | B=Insulate Attic, Asbestos- Consult Professional | C=21 | D=89552 | E=8 | F=33334 | O=29 | P=122886
+r78: A=Insulate Attic, Insulate Ducts, Add Exterior Wall Insulation at Time of Replacement | B=Insulate Attic, insulate_exposed_ducts; exterior_wall_insulation_at_replacement; | C=25 | D=98159 | E=4 | F=20470 | O=29 | P=118629
+r79: A=Insulate Attic, Add Exterior Wall Insulation at Time of Replacement | B=Insulate Attic, exterior_wall_insulation_at_replacement; | C=22 | D=81069 | E=5 | F=25093 | O=27 | P=106162
+r80: A=Insulate Attic | B=Insulate Attic, | C=11 | D=34844 | E=7 | F=30962 | O=18 | P=65806
+r81: A=Insulate Attic, Insulate Pipes, Add Exterior Wall Insulation | B=Insulate Attic, insulate_exposed_pipes; exterior_wall_insulation; | C=5 | D=19276 | E=2 | F=8838 | O=7 | P=28114
+r82: A=Insulate Ducts, Asbestos- Consult Professional | B=insulate_exposed_ducts; Asbestos- Consult Professional | C=2 | D=69648 | E=3 | F=154902 | H=9644 | O=5 | P=234194
+r83: A=Add Interior Blown Insulation | B=Add Interior Blown Insulation, | D=29399 | E=3 | F=62492 | H=6005 | J=4914 | O=3 | P=102810
+r84: A=Insulate Converted Attic, Insulate Ducts,   Add Exterior Wall Insulation at Time of Replac... | B=Insulate Converted Attic, insulate_exposed_ducts; exterior_wall_insulation_at_replacement; | C=2 | D=6542 | O=2 | P=6542
+r85: A=Insulate Converted Attic, Insulate Pipes | B=Insulate Converted Attic, insulate_exposed_pipes; | C=2 | D=5124 | O=2 | P=5124
+r86: A=Asbestos- Consult Professional | B=Asbestos- Consult Professional | C=1 | D=17779 | F=28182 | H=4247 | O=1 | P=50208
+r87: A=Add Roof Insulation, Insulate Pipes, Insulate Spandrel | B=ext_roof_insulation; insulate_exposed_pipes; Insulate Spandrel, | E=1 | F=5771 | O=1 | P=5771
+r88: A=Insulate Attic, Add Exterior Wall Insulation | B=Insulate Attic, exterior_wall_insulation; | E=1 | F=2478 | O=1 | P=2478
+r89: A=Add Roof Insulation, Insulate Ducts, Add Interior Insulation Board, Seal Elevator Vent Sha... | B=ext_roof_insulation; insulate_exposed_ducts; Add Interior Insulation Board, Seal Elevator ... | N=128511 | O=0 | P=128511
+r90: A=Add Roof Insulation, Insulate Spandrel,  Seal Elevator Vent Shafts | B=ext_roof_insulation; Insulate Spandrel,  Seal Elevator Vent Shafts, | N=541831 | O=0 | P=541831
+r91: A=Insulate Converted Attic, Asbestos- Consult Professional | B=Insulate Converted Attic, Asbestos- Consult Professional | D=8939 | F=20411 | O=0 | P=29350
+r92: A=Insulate Converted Attic, Add Exterior Wall Insulation | B=Insulate Converted Attic, exterior_wall_insulation; | D=12542 | O=0 | P=12542
+r93: A=Insulate Ducts, Insulate Spandrel | B=insulate_exposed_ducts; Insulate Spandrel, | F=3993 | O=0 | P=3993
+r94: A=Insulate Spandrel | B=Insulate Spandrel, | D=2593 | O=0 | P=2593
+r95: B=Grand Total | C=17557 | D=83221766 | E=14569 | F=83196816 | G=4051 | H=26833743 | I=2346 | J=33687483 | K=529 | L=20312779 | M=168 | N=12086797 | O=39220 | P=259339384
+r96: (blank)
+r97: (blank)
+r98: A=Retrofit Packages
+r99: (blank)
+r100: (blank)
+r101: C=Multifamily (2 Units) | E=Multifamily (3 Units) | G=Multifamily (4-6 Units) | I=Multifamily (7-30 Units) | K=Multifamily (31-99 Units) | M=Multifamily (>100 Units) | O=Total Multifamily
+r102: A=Heat Pump Package | B=Coded Package | C=# of Buildings | D=Sum Gross Area | E=# of Buildings2 | F=Sum Gross Area3 | G=# of Buildings4 | H=Sum Gross Area5 | I=# of Buildings6 | J=Sum Gross Area7 | K=# of Buildings8 | L=Sum Gross Area9 | M=# of Buildings10 | N=Sum Gross Area11 | O=# of Buildings12 | P=Sum Gross Area13
+r103: A=Ductless ASHP with Electric Upgrade,  Add Roof Insulation, Add interior blown in insulatio... | B=cashp_and_elec_upgrade; ext_roof_insulation; interior_wall_insulation_blow_in; | C=4 | D=10907 | E=9 | F=28836 | O=13 | P=39743
+r104: A=Ducted ASHP,  Insulate attic, Insulate pipes, Asbestos-Consult Professional | B=cashp_only; insulate_attic; insulate_exposed_pipes; asbestos; | C=4 | D=21468 | E=9 | F=56629 | O=13 | P=78097
+r105: A=Ducted ASHP,  Insulate ducts | B=cashp_only; insulate_exposed_ducts; | C=44 | D=206076 | E=42 | F=187181 | G=28 | H=333476 | I=16 | J=305895 | O=130 | P=1032628
+r106: A=Ductless ASHP,  Add Roof Insulation | B=dashp_only; ext_roof_insulation; | C=10 | D=36073 | E=23 | F=97885 | G=136 | H=620903 | I=33 | J=360116 | K=1 | L=35626 | N=57163 | O=203 | P=1207766
+r107: A=Add interior insulation board | B=interior_wall_insulation_board; | H=0 | O=0 | P=0
+r108: A=Ductless ASHP with outdoor location,  Insulate attic, Add interior blown in insulation | B=dashp_outdoor; insulate_attic; interior_wall_insulation_blow_in; | C=79 | D=308661 | E=47 | F=201029 | O=126 | P=509690
+r109: A=Ductless ASHP,  Add Roof Insulation, Add interior insulation board | B=dashp_only; ext_roof_insulation; interior_wall_insulation_board; | C=4 | D=11835 | E=33 | F=122143 | H=3745 | O=37 | P=137723
+r110: A=Ducted ASHP,  AWHP, Insulate attic, Insulate pipes, Add interior blown in insulation | B=cashp_only; awhp_only; insulate_attic; insulate_exposed_pipes; interior_wall_insulation_bl... | C=89 | D=514026 | E=35 | F=218678 | O=124 | P=732704
+r111: A=Ducted ASHP with outdoor location,  Insulate ducts | B=cashp_outdoor; insulate_exposed_ducts; | C=13 | D=51221 | E=55 | F=165647 | G=11 | H=47445 | I=5 | J=36958 | K=1 | L=30192 | O=85 | P=331463
+r112: A=Insulate attic, Add interior blown in insulation | B=insulate_attic; interior_wall_insulation_blow_in; | C=55 | D=185304 | E=44 | F=173449 | O=99 | P=358753
+r113: A=Add Roof Insulation, Insulate pipes, Add interior insulation board | B=ext_roof_insulation; insulate_exposed_pipes; interior_wall_insulation_board; | C=92 | D=304288 | E=357 | F=1689894 | G=4 | H=128539 | I=5 | J=185324 | O=458 | P=2308045
+r114: A=Add Roof Insulation, Asbestos-Consult Professional | B=ext_roof_insulation; asbestos | C=3 | D=9252 | E=38 | F=166525 | O=41 | P=175777
+r115: A=Ductless ASHP with outdoor location,  Insulate pipes, Asbestos-Consult Professional | B=dashp_outdoor; insulate_exposed_pipes; asbestos; | C=2 | D=5153 | E=10 | F=31188 | G=4 | H=24199 | O=16 | P=60540
+r116: A=Ductless ASHP with electric upgrade,  Insulate attic, Add interior insulation board | B=dashp_and_elec_upgrade; insulate_attic; interior_wall_insulation_board; | C=9 | D=24939 | E=11 | F=37227 | O=20 | P=62166
+r117: A=Ductless ASHP,  VRF,  Add Roof Insulation, Add exterior wall insulation | B=dashp_only; vrf_only; ext_roof_insulation; exterior_wall_insulation; | I=6 | J=84887 | K=1 | L=65636 | O=7 | P=150523
+r118: A=Ducted ASHP,  Add Roof Insulation, Insulate ducts, Asbestos-Consult Professional | B=cashp_only; ext_roof_insulation; insulate_exposed_ducts; asbestos; | C=3 | D=13442 | E=9 | F=49718 | G=1 | H=9903 | O=13 | P=73063
+r119: A=Ductless ASHP with electric upgrade,  Insulate attic, Insulate pipes, Add interior insulat... | B=dashp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; interior_wall_insulation_b... | C=795 | D=3806940 | E=236 | F=1163247 | O=1031 | P=4970187
+r120: A=Ductless ASHP with electric upgrade,  Add Roof Insulation, Add interior blown in insulatio... | B=dashp_and_elec_upgrade; ext_roof_insulation; interior_wall_insulation_blow_in; | C=1 | D=3076 | E=9 | F=41608 | O=10 | P=44684
+r121: A=Ducted ASHP,  Insulate attic, Insulate pipes, Add interior insulation board | B=cashp_only; insulate_attic; insulate_exposed_pipes; interior_wall_insulation_board; | C=45 | D=236343 | E=19 | F=111862 | O=64 | P=348205
+r122: A=Ductless ASHP,  Insulate pipes, Add exterior wall insulation at replacement | B=dashp_only; insulate_exposed_pipes; exterior_wall_insulation_at_replacement; | C=32 | D=116297 | E=8 | F=31845 | G=7 | H=29447 | I=1 | J=10421 | O=48 | P=188010
+r123: A=Ductless ASHP with electric upgrade,  Insulate attic, Insulate pipes | B=dashp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; | C=26 | D=123491 | E=8 | F=50325 | O=34 | P=173816
+r124: A=Ductless ASHP with outdoor location,  Insulate attic, Add interior insulation board | B=dashp_outdoor; insulate_attic; interior_wall_insulation_board; | C=11 | D=38393 | E=8 | F=28923 | O=19 | P=67316
+r125: A=Ducted ASHP,  Insulate converted attic | B=cashp_only; insulate_attic_converted; | C=82 | D=607452 | E=15 | F=189320 | H=14564 | O=97 | P=811336
+r126: A=Ducted ASHP,  Insulate attic, Insulate ducts, Add interior insulation board | B=cashp_only; insulate_attic; insulate_exposed_ducts; interior_wall_insulation_board; | C=54 | D=345222 | E=20 | F=147764 | O=74 | P=492986
+r127: A=Ductless ASHP with electric upgrade,  Insulate pipes, Add interior blown in insulation | B=dashp_and_elec_upgrade; insulate_exposed_pipes; interior_wall_insulation_blow_in; | C=7 | D=536463 | E=8 | F=514030 | H=104975 | J=6203 | O=15 | P=1161671
+r128: A=Ducted ASHP,  Insulate attic, Insulate ducts, Asbestos-Consult Professional | B=cashp_only; insulate_attic; insulate_exposed_ducts; asbestos; | C=5 | D=30065 | E=8 | F=63788 | O=13 | P=93853
+r129: A=Ductless ASHP with electric upgrade,  Insulate attic, Add interior blown in insulation | B=dashp_and_elec_upgrade; insulate_attic; interior_wall_insulation_blow_in; | C=23 | D=94486 | E=7 | F=34409 | O=30 | P=128895
+r130: A=Ductless ASHP with electric upgrade,  Insulate attic, Insulate pipes, Asbestos-Consult Pro... | B=dashp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; asbestos; | C=409 | D=1892428 | E=119 | F=668027 | O=528 | P=2560455
+r131: A=Ductless ASHP with Electric Upgrade,  Add Roof Insulation, Insulate pipes, Add interior in... | B=cashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_pipes; interior_wall_insulat... | C=16 | D=54820 | E=7 | F=31437 | H=10530 | O=23 | P=96787
+r132: A=Ductless ASHP with electric upgrade,  Add Roof Insulation, Insulate pipes | B=dashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_pipes; | E=6 | F=27053 | O=6 | P=27053
+r133: A=Ductless ASHP with outdoor location,  Add Roof Insulation, Asbestos-Consult Professional | B=dashp_outdoor; ext_roof_insulation; asbestos; | E=6 | F=31551 | O=6 | P=31551
+r134: A=Ducted ASHP | B=cashp_only; | C=150 | D=2147232 | E=94 | F=2069261 | G=20 | H=1339239 | I=29 | J=1713039 | K=7 | L=531956 | O=300 | P=7800727
+r135: A=Add Roof Insulation, Insulate pipes, Asbestos-Consult Professional | B=ext_roof_insulation; insulate_exposed_pipes; asbestos; | C=53 | D=181302 | E=264 | F=1372155 | O=317 | P=1553457
+r136: A=Ductless ASHP with electric upgrade,  Insulate attic, Insulate pipes, Add exterior wall in... | B=dashp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; exterior_wall_insulation_a... | C=39 | D=136346 | E=5 | F=25036 | O=44 | P=161382
+r137: A=Ducted ASHP,  AWHP, Insulate attic, Insulate pipes, Add interior insulation board | B=cashp_only; awhp_only; insulate_attic; insulate_exposed_pipes; interior_wall_insulation_bo... | C=20 | D=114893 | E=5 | F=33289 | O=25 | P=148182
+r138: A=Ductless ASHP,  Insulate attic, Add exterior wall insulation at replacement | B=dashp_only; insulate_attic; exterior_wall_insulation_at_replacement; | C=17 | D=59451 | E=5 | F=25093 | O=22 | P=84544
+r139: A=Ductless ASHP with electric upgrade,  Add Roof Insulation, Insulate pipes, Add interior bl... | B=dashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_pipes; interior_wall_insulat... | C=47 | D=190210 | E=1236 | F=7024041 | H=5675 | O=1283 | P=7219926
+r140: A=Ductless ASHP,  VRF,  Add Roof Insulation, Insulate pipes | B=dashp_only; vrf_only; ext_roof_insulation; insulate_exposed_pipes; | G=1 | H=15600 | I=8 | J=151026 | K=18 | L=482459 | M=2 | N=204639 | O=29 | P=853724
+r141: A=Insulate ducts, Add interior blown in insulation | B=insulate_exposed_ducts; interior_wall_insulation_blow_in; | C=3 | D=175665 | E=5 | F=574290 | G=1 | H=77265 | J=6663 | O=9 | P=833883
+r142: A=Ducted ASHP,  GSHP, AWHP, Insulate attic, Insulate pipes, Add interior blown in insulation | B=cashp_only; gshp_only; awhp_only; insulate_attic; insulate_exposed_pipes; interior_wall_in... | C=8 | D=48397 | E=5 | F=34641 | O=13 | P=83038
+r143: A=Ducted ASHP,  Add Roof Insulation, Add interior blown in insulation | B=cashp_only; ext_roof_insulation; interior_wall_insulation_blow_in; | E=5 | F=25130 | O=5 | P=25130
+r144: A=Ductless ASHP | B=dashp_only; | C=9 | D=69261 | E=15 | F=97913 | G=19 | H=143207 | I=10 | J=118061 | K=1 | L=25672 | O=54 | P=454114
+r145: A=Ductless ASHP,  VRF,  Add Roof Insulation, Insulate pipes, Add exterior wall insulation | B=dashp_only; vrf_only; ext_roof_insulation; insulate_exposed_pipes; exterior_wall_insulatio... | I=9 | J=313390 | K=11 | L=269253 | M=2 | N=59821 | O=22 | P=642464
+r146: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Insulate ducts, Add exterior wall in... | B=cashp_and_elec_upgrade; insulate_attic; insulate_exposed_ducts; exterior_wall_insulation_a... | C=21 | D=77727 | E=4 | F=20470 | O=25 | P=98197
+r147: A=Ducted ASHP,  Insulate attic, Insulate ducts | B=cashp_only; insulate_attic; insulate_exposed_ducts; | C=15 | D=105824 | E=17 | F=116653 | O=32 | P=222477
+r148: A=Ductless ASHP with electric upgrade,  Insulate attic, Insulate pipes, Add interior blown i... | B=dashp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; interior_wall_insulation_b... | C=5625 | D=25386647 | E=1045 | F=5903243 | O=6670 | P=31289890
+r149: A=Ducted ASHP,  AWHP, Insulate pipes | B=cashp_only; awhp_only; insulate_exposed_pipes; | C=8 | D=33762 | E=3 | F=12819 | G=1 | H=13483 | I=4 | J=44554 | O=16 | P=104618
+r150: A=Ductless ASHP,  Add exterior wall insulation at replacement | B=dashp_only; exterior_wall_insulation_at_replacement; | C=54 | D=277081 | E=3 | F=25494 | G=4 | H=30942 | O=61 | P=333517
+r151: A=Ducted ASHP,  GSHP, Insulate attic, Insulate ducts, Add interior blown in insulation | B=cashp_only; gshp_only; insulate_attic; insulate_exposed_ducts; interior_wall_insulation_bl... | C=11 | D=88689 | E=4 | F=27462 | O=15 | P=116151
+r152: A=Insulate attic, Asbestos-Consult Professional | B=insulate_attic; asbestos; | C=5 | D=17137 | E=4 | F=14305 | O=9 | P=31442
+r153: A=Ductless ASHP with outdoor location,  Insulate attic | B=dashp_outdoor; insulate_attic; | C=4 | D=19894 | E=4 | F=16073 | O=8 | P=35967
+r154: A=Ducted ASHP,  AWHP, Add Roof Insulation, Insulate pipes, Asbestos-Consult Professional | B=cashp_only; awhp_only; ext_roof_insulation; insulate_exposed_pipes; asbestos; | E=4 | F=20968 | O=4 | P=20968
+r155: A=Ducted ASHP,  AWHP, Insulate attic, Insulate pipes | B=cashp_only; awhp_only; insulate_attic; insulate_exposed_pipes; | C=9 | D=53473 | E=3 | F=17566 | O=12 | P=71039
+r156: A=Ductless ASHP with outdoor location,  Insulate attic, Asbestos-Consult Professional | B=dashp_outdoor; insulate_attic; asbestos; | C=8 | D=32018 | E=3 | F=13521 | O=11 | P=45539
+r157: A=Ducted ASHP,  AWHP, Insulate attic, Insulate pipes, Asbestos-Consult Professional | B=cashp_only; awhp_only; insulate_attic; insulate_exposed_pipes; asbestos; | C=4 | D=23752 | E=3 | F=23305 | O=7 | P=47057
+r158: A=Insulate pipes, Add interior blown in insulation | B=insulate_exposed_pipes; interior_wall_insulation_blow_in; | C=13 | D=404266 | E=17 | F=1138333 | G=3 | H=106597 | J=4449 | O=33 | P=1653645
+r159: A=Ductless ASHP with Electric Upgrade,  AWHP with Electric Upgrade,  Insulate attic, Insulat... | B=cashp_and_elec_upgrade; awhp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; int... | C=192 | D=798529 | E=14 | F=55948 | O=206 | P=854477
+r160: A=Add Roof Insulation, Insulate pipes, Add interior blown in insulation | B=ext_roof_insulation; insulate_exposed_pipes; interior_wall_insulation_blow_in; | C=542 | D=1792987 | E=3089 | F=15619461 | G=1 | H=12474 | J=5619 | O=3632 | P=17430541
+r161: A=Add Roof Insulation, Insulate ducts, Add interior blown in insulation | B=ext_roof_insulation; insulate_exposed_ducts; interior_wall_insulation_blow_in; | C=113 | D=363679 | E=1133 | F=5909174 | H=5129 | J=5234 | O=1246 | P=6283216
+r162: A=Ductless ASHP with electric upgrade,  Add Roof Insulation, Insulate pipes, Add interior in... | B=dashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_pipes; interior_wall_insulat... | C=129 | D=445853 | E=686 | F=3406267 | H=28040 | J=16705 | O=815 | P=3896865
+r163: A=Insulate attic, Insulate ducts, Add interior blown in insulation | B=insulate_attic; insulate_exposed_ducts; interior_wall_insulation_blow_in; | C=913 | D=4072291 | E=422 | F=2272701 | O=1335 | P=6344992
+r164: A=Insulate attic, Insulate pipes, Add interior insulation board | B=insulate_attic; insulate_exposed_pipes; interior_wall_insulation_board; | C=191 | D=774511 | E=210 | F=939475 | O=401 | P=1713986
+r165: A=Ducted ASHP,  AWHP, Add Roof Insulation, Insulate pipes | B=cashp_only; awhp_only; ext_roof_insulation; insulate_exposed_pipes; | C=15 | D=61003 | E=44 | F=185692 | G=99 | H=583020 | I=31 | J=530572 | K=3 | L=188026 | O=192 | P=1548313
+r166: A=Ducted ASHP,  Add Roof Insulation | B=cashp_only; ext_roof_insulation; | C=34 | D=237855 | E=54 | F=346326 | G=99 | H=752294 | I=55 | J=1292933 | K=16 | L=808160 | M=15 | N=492095 | O=273 | P=3929663
+r167: A=Ducted ASHP,  Add Roof Insulation, Insulate ducts, Add interior insulation board | B=cashp_only; ext_roof_insulation; insulate_exposed_ducts; interior_wall_insulation_board; | C=20 | D=419685 | E=33 | F=531526 | G=2 | H=614179 | I=2 | J=473765 | L=257064 | O=57 | P=2296219
+r168: A=Ductless ASHP,  VRF,  Insulate pipes | B=dashp_only; vrf_only; insulate_exposed_pipes; | E=3 | F=79115 | G=3 | H=35057 | I=17 | J=435496 | K=4 | L=72916 | O=27 | P=622584
+r169: A=Ductless ASHP,  Insulate pipes, Asbestos-Consult Professional | B=dashp_only; insulate_exposed_pipes; asbestos; | E=3 | F=9394 | G=2 | H=10272 | O=5 | P=19666
+r170: A=Ducted ASHP,  Insulate attic, Add interior blown in insulation | B=cashp_only; insulate_attic; interior_wall_insulation_blow_in; | E=3 | F=14732 | O=3 | P=14732
+r171: A=Ductless ASHP with Electric Upgrade,  AWHP with Electric Upgrade,  Insulate attic, Insulat... | B=cashp_and_elec_upgrade; awhp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; asb... | C=10 | D=44282 | E=2 | F=9537 | O=12 | P=53819
+r172: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Add interior blown in insulation | B=cashp_and_elec_upgrade; insulate_attic; interior_wall_insulation_blow_in; | C=10 | D=38907 | E=2 | F=6400 | O=12 | P=45307
+r173: A=Insulate attic, Insulate ducts | B=insulate_attic; insulate_exposed_ducts; | C=9 | D=35597 | E=2 | F=10538 | O=11 | P=46135
+r174: A=Ductless ASHP,  Insulate converted attic,  Add exterior wall insulation at replacement | B=dashp_only; insulate_attic_converted; exterior_wall_insulation_at_replacement; | C=7 | D=32083 | E=2 | F=10848 | O=9 | P=42931
+r175: A=Ductless ASHP,  Insulate attic, Insulate pipes, Add exterior wall insulation at replacemen... | B=dashp_only; insulate_attic; insulate_exposed_pipes; exterior_wall_insulation_at_replacemen... | C=7 | D=30007 | E=2 | F=10813 | O=9 | P=40820
+r176: A=Ducted ASHP,  GSHP, Insulate converted attic | B=cashp_only; gshp_only; insulate_attic_converted; | C=6 | D=30685 | E=2 | F=19637 | O=8 | P=50322
+r177: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Insulate pipes, Add interior blown i... | B=cashp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; interior_wall_insulation_b... | C=121 | D=479798 | E=14 | F=50920 | O=135 | P=530718
+r178: A=Ductless ASHP,  Add Roof Insulation, Add interior blown in insulation | B=dashp_only; ext_roof_insulation; interior_wall_insulation_blow_in; | E=14 | F=83668 | O=14 | P=83668
+r179: A=Insulate attic, Insulate pipes, Add interior blown in insulation | B=insulate_attic; insulate_exposed_pipes; interior_wall_insulation_blow_in; | C=3700 | D=16435966 | E=1492 | F=7920690 | O=5192 | P=24356656
+r180: A=Ductless ASHP,  Add exterior wall insulation | B=dashp_only; exterior_wall_insulation; | D=2711 | G=1 | H=16650 | I=3 | J=19053 | O=4 | P=38414
+r181: A=Ductless ASHP with electric upgrade,  Insulate pipes | B=dashp_and_elec_upgrade; insulate_exposed_pipes; | D=4836 | F=2684 | G=1 | H=17999 | O=1 | P=25519
+r182: A=Ducted ASHP,  Add Roof Insulation, Add exterior wall insulation at replacement | B=cashp_only; ext_roof_insulation; exterior_wall_insulation_at_replacement; | K=2 | L=273825 | O=2 | P=273825
+r183: A=Ductless ASHP,  VRF,  Add Roof Insulation, Add interior insulation board | B=dashp_only; vrf_only; ext_roof_insulation; interior_wall_insulation_board; | K=1 | L=46990 | O=1 | P=46990
+r184: A=Ducted ASHP,  GSHP, Insulate ducts, Asbestos-Consult Professional | B=cashp_only; gshp_only; insulate_exposed_ducts; asbestos; | F=3447 | O=0 | P=3447
+r185: A=Ductless ASHP with electric upgrade,  VRF with electric upgrade,  Insulate pipes, Add inte... | B=dashp_and_elec_upgrade; vrf_and_elec_upgrade; insulate_exposed_pipes; interior_wall_insula... | I=1 | J=98410 | O=1 | P=98410
+r186: A=Ductless ASHP,  VRF,  Insulate pipes, Add exterior wall insulation | B=dashp_only; vrf_only; insulate_exposed_pipes; exterior_wall_insulation; | G=6 | H=182455 | I=23 | J=497859 | K=25 | L=637659 | M=4 | N=42552 | O=58 | P=1360525
+r187: A=Ductless ASHP,  VRF,  Add Roof Insulation | B=dashp_only; vrf_only; ext_roof_insulation; | G=2 | H=45831 | I=3 | J=59796 | O=5 | P=105627
+r188: A=Ducted ASHP,  GSHP, Insulate ducts, Add exterior wall insulation | B=cashp_only; gshp_only; insulate_exposed_ducts; exterior_wall_insulation; | K=21 | L=332489 | M=3 | N=126891 | O=24 | P=459380
+r189: A=Ducted ASHP,  GSHP, Add Roof Insulation, Insulate ducts, Add interior insulation board | B=cashp_only; gshp_only; ext_roof_insulation; insulate_exposed_ducts; interior_wall_insulati... | K=1 | L=223914 | O=1 | P=223914
+r190: A=Ductless ASHP,  Insulate attic, Insulate pipes, Add exterior wall insulation | B=dashp_only; insulate_attic; insulate_exposed_pipes; exterior_wall_insulation; | C=1 | D=4110 | O=1 | P=4110
+r191: A=Ductless ASHP with Electric Upgrade,  Add Roof Insulation, Insulate ducts, Add interior bl... | B=cashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_ducts; interior_wall_insulat... | C=58 | D=217651 | E=521 | F=2786019 | H=2380 | J=8500 | O=579 | P=3014550
+r192: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Insulate ducts, Add interior blown i... | B=cashp_and_elec_upgrade; insulate_attic; insulate_exposed_ducts; interior_wall_insulation_b... | C=1459 | D=6107842 | E=275 | F=1477216 | O=1734 | P=7585058
+r193: A=Add Roof Insulation, Add interior blown in insulation | B=ext_roof_insulation; interior_wall_insulation_blow_in; | C=42 | D=122458 | E=319 | F=1319888 | O=361 | P=1442346
+r194: A=Ducted ASHP,  Add Roof Insulation, Add exterior wall insulation | B=cashp_only; ext_roof_insulation; exterior_wall_insulation; | D=9688 | I=3 | J=152548 | K=3 | L=80622 | O=6 | P=242858
+r195: A=Ductless ASHP with electric upgrade,  Insulate pipes, Asbestos-Consult Professional | B=dashp_and_elec_upgrade; insulate_exposed_pipes; asbestos; | D=21364 | F=49547 | O=0 | P=70911
+r196: A=Add Roof Insulation, Insulate spandrel,  Seal elevator vent shafts | B=ext_roof_insulation; insulate_spandrel; seal_elevator_vent_shafts; | N=232116 | O=0 | P=232116
+r197: A=Insulate attic, Insulate pipes, Asbestos-Consult Professional | B=insulate_attic; insulate_exposed_pipes; asbestos; | C=382 | D=1702905 | E=196 | F=1084833 | O=578 | P=2787738
+r198: A=Ductless ASHP with outdoor location,  Insulate pipes | B=dashp_outdoor; insulate_exposed_pipes; | C=62 | D=172806 | E=196 | F=628949 | G=85 | H=340860 | I=33 | J=249823 | K=4 | L=128009 | M=1 | N=80052 | O=381 | P=1600499
+r199: A=Add Roof Insulation, Insulate ducts, Add interior insulation board | B=ext_roof_insulation; insulate_exposed_ducts; interior_wall_insulation_board; | C=50 | D=201392 | E=183 | F=873936 | G=1 | H=86326 | J=132880 | L=108613 | O=234 | P=1403147
+r200: A=Ducted ASHP,  Add Roof Insulation, Insulate ducts, Add interior blown in insulation | B=cashp_only; ext_roof_insulation; insulate_exposed_ducts; interior_wall_insulation_blow_in; | C=5 | D=93399 | E=171 | F=1194655 | H=47754 | J=38513 | O=176 | P=1374321
+r201: A=Ductless ASHP with outdoor location,  Add Roof Insulation, Add interior blown in insulatio... | B=dashp_outdoor; ext_roof_insulation; interior_wall_insulation_blow_in; | C=20 | D=62327 | E=114 | F=476200 | O=134 | P=538527
+r202: A=Add Roof Insulation, Insulate ducts, Asbestos-Consult Professional | B=ext_roof_insulation; insulate_exposed_ducts; asbestos; | C=9 | D=30693 | E=95 | F=513487 | O=104 | P=544180
+r203: A=Ductless ASHP,  Insulate pipes | B=dashp_only; insulate_exposed_pipes; | C=40 | D=140622 | E=131 | F=427534 | G=83 | H=411439 | I=55 | J=500815 | K=5 | L=77656 | O=314 | P=1558066
+r204: A=Unknown Retrofit Potential | B=Unknown | C=1 | D=0 | F=0 | G=26 | H=179137 | I=54 | J=1405991 | K=21 | L=1042993 | M=5 | N=971655 | O=107 | P=3599776
+r205: A=Ducted ASHP,  Add Roof Insulation, Insulate ducts, Add exterior wall insulation | B=cashp_only; ext_roof_insulation; insulate_exposed_ducts; exterior_wall_insulation; | K=1 | L=81319 | N=218789 | O=1 | P=300108
+r206: A=Ducted ASHP,  Add Roof Insulation, Insulate pipes, Add interior blown in insulation, | B=cashp_only; ext_roof_insulation; insulate_exposed_pipes; interior_wall_insulation_blow_in; | C=6 | D=36199 | E=79 | F=463733 | H=7256 | O=85 | P=507188
+r207: A=Ductless ASHP,  Add Roof Insulation, Insulate pipes | B=dashp_only; ext_roof_insulation; insulate_exposed_pipes; | C=20 | D=64457 | E=79 | F=309109 | G=365 | H=1666865 | I=294 | J=3026445 | K=26 | L=816028 | M=1 | N=71517 | O=785 | P=5954421
+r208: A=Ducted ASHP,  Insulate attic, Insulate ducts, Add interior blown in insulation | B=cashp_only; insulate_attic; insulate_exposed_ducts; interior_wall_insulation_blow_in; | C=131 | D=911659 | E=86 | F=587878 | O=217 | P=1499537
+r209: A=Asbestos-Consult Professional | B=asbestos | F=3095 | O=0 | P=3095
+r210: A=Ductless ASHP with electric upgrade,  Add Roof Insulation, Insulate pipes, Asbestos-Consul... | B=dashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_pipes; asbestos; | C=2 | D=7891 | E=57 | F=328476 | O=59 | P=336367
+r211: A=Ducted ASHP,  Add Roof Insulation, Insulate ducts | B=cashp_only; ext_roof_insulation; insulate_exposed_ducts; | C=27 | D=110073 | E=66 | F=339232 | G=83 | H=489525 | I=38 | J=524651 | K=10 | L=591436 | O=224 | P=2054917
+r212: A=Ducted ASHP,  Add Roof Insulation, Insulate spandrel | B=cashp_only; ext_roof_insulation; insulate_spandrel; | G=1 | H=5005 | O=1 | P=5005
+r213: A=Ductless ASHP with electric upgrade,  Add Roof Insulation, Add interior insulation board | B=dashp_and_elec_upgrade; ext_roof_insulation; interior_wall_insulation_board; | C=12 | D=37356 | E=44 | F=195499 | O=56 | P=232855
+r214: A=Insulate attic, Insulate ducts, Asbestos-Consult Professional | B=insulate_attic; insulate_exposed_ducts; asbestos; | C=109 | D=486592 | E=53 | F=278933 | O=162 | P=765525
+r215: A=Add Roof Insulation, Add interior insulation board | B=ext_roof_insulation; interior_wall_insulation_board; | C=6 | D=13845 | E=52 | F=202126 | H=4177 | J=4594 | O=58 | P=224742
+r216: A=Ducted ASHP,  Insulate attic, Insulate pipes, Add interior blown in insulation | B=cashp_only; insulate_attic; insulate_exposed_pipes; interior_wall_insulation_blow_in; | C=85 | D=485628 | E=51 | F=313665 | O=136 | P=799293
+r217: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Insulate ducts, Asbestos-Consult Pro... | B=cashp_and_elec_upgrade; insulate_attic; insulate_exposed_ducts; asbestos; | C=118 | D=529308 | E=53 | F=287532 | O=171 | P=816840
+r218: A=Insulate attic, Insulate ducts, Add interior insulation board | B=insulate_attic; insulate_exposed_ducts; interior_wall_insulation_board; | C=89 | D=365933 | E=56 | F=235793 | O=145 | P=601726
+r219: A=Ducted ASHP,  Add exterior wall insulation | B=cashp_only; exterior_wall_insulation; | D=11325 | F=16779 | G=2 | H=19724 | I=14 | J=243823 | K=7 | L=159320 | O=23 | P=450971
+r220: A=Seal elevator vent shafts | B=seal_elevator_vent_shafts; | I=1 | J=310100 | K=1 | L=645190 | M=1 | N=210000 | O=3 | P=1165290
+r221: A=Ductless ASHP,  VRF,  Add exterior wall insulation at replacement | B=dashp_only; vrf_only; exterior_wall_insulation_at_replacement; | I=1 | J=31708 | M=1 | N=163836 | O=2 | P=195544
+r222: A=Ducted ASHP,  GSHP, AWHP | B=cashp_only; gshp_only; awhp_only; | D=7111 | O=0 | P=7111
+r223: A=Ducted ASHP,  Insulate pipes | B=cashp_only; insulate_exposed_pipes; | C=22 | D=72744 | E=23 | F=94411 | G=19 | H=90716 | I=1 | J=12650 | O=65 | P=270521
+r224: A=Ductless ASHP with outdoor location,  Add Roof Insulation, Add interior insulation board | B=dashp_outdoor; ext_roof_insulation; interior_wall_insulation_board; | C=11 | D=38503 | E=24 | F=86014 | G=2 | H=14045 | J=19151 | O=37 | P=157713
+r225: A=Ducted ASHP,  Add Roof Insulation, Insulate pipes, Add interior insulation board | B=cashp_only; ext_roof_insulation; insulate_exposed_pipes; interior_wall_insulation_board; | C=12 | D=133339 | E=29 | F=287888 | H=194573 | I=1 | J=52402 | L=61441 | O=42 | P=729643
+r226: A=Add Roof Insulation, Insulate pipes | B=ext_roof_insulation; insulate_exposed_pipes; | C=8 | D=27557 | E=29 | F=131688 | H=4884 | I=1 | J=40672 | O=38 | P=204801
+r227: A=Ducted ASHP,  AWHP, Add Roof Insulation, Insulate pipes, Add interior blown in insulation | B=cashp_only; awhp_only; ext_roof_insulation; insulate_exposed_pipes; interior_wall_insulati... | C=3 | D=18697 | E=32 | F=188543 | O=35 | P=207240
+r228: A=Ductless ASHP with Electric Upgrade,  Add Roof Insulation, Insulate pipes, Add interior bl... | B=cashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_pipes; interior_wall_insulat... | C=27 | D=94199 | E=31 | F=109560 | O=58 | P=203759
+r229: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Insulate ducts, Add interior insulat... | B=cashp_and_elec_upgrade; insulate_attic; insulate_exposed_ducts; interior_wall_insulation_b... | C=87 | D=363736 | E=25 | F=124106 | O=112 | P=487842
+r230: A=Ductless ASHP with outdoor location | B=dashp_outdoor; | C=21 | D=144636 | E=36 | F=157676 | G=26 | H=122358 | I=14 | J=131369 | K=1 | L=20990 | O=98 | P=577029
+r231: A=Ductless ASHP with Electric Upgrade,  Add Roof Insulation, Insulate ducts, Asbestos-Consul... | B=cashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_ducts; asbestos; | C=3 | D=12374 | E=37 | F=202118 | O=40 | P=214492
+r232: A=Ductless ASHP with Electric Upgrade,  Add Roof Insulation, Insulate ducts, Add interior in... | B=cashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_ducts; interior_wall_insulat... | C=21 | D=93232 | E=38 | F=205375 | H=34907 | O=59 | P=333514
+r233: A=Missing Data | B=Missing | G=1899 | H=11290150 | I=599 | J=6989673 | K=144 | L=2355676 | M=70 | N=1489953 | O=2712 | P=22125452
+r234: A=Add roof insulation | B=ext_roof_insulation | C=1 | D=3208 | E=2 | F=6852 | G=962 | H=5309233 | I=920 | J=11107109 | K=173 | L=7441976 | M=47 | N=3931446 | O=2105 | P=27799824
+r235: A=Ductless ASHP,  Insulate pipes, Add exterior wall insulation at replacement | B=dashp_only; insulate_exposed_pipes; exterior_wall_insulation; | C=6 | D=19169 | E=2 | F=9419 | G=11 | H=60754 | I=10 | J=64585 | O=29 | P=153927
+r236: A=Add Roof Insulation, Seal elevator vent shafts | B=ext_roof_insulation; seal_elevator_vent_shafts; | I=1 | J=153552 | K=8 | L=1365972 | M=12 | N=2323226 | O=21 | P=3842750
+r237: A=Ductless ASHP,  VRF,  Add exterior wall insulation | B=dashp_only; vrf_only; exterior_wall_insulation; | G=1 | H=27846 | I=9 | J=151488 | K=4 | L=101763 | O=14 | P=281097
+r238: A=Ducted ASHP,  Insulate ducts, Add exterior wall insulation at replacement | B=cashp_only; insulate_exposed_ducts; exterior_wall_insulation_at_replacement; | C=11 | D=53272 | E=1 | F=3305 | G=8 | H=39339 | I=3 | J=21495 | K=1 | L=64587 | O=24 | P=181998
+r239: A=Ducted ASHP,  Insulate ducts, Add exterior wall insulation | B=cashp_only; insulate_exposed_ducts; exterior_wall_insulation; | D=3676 | E=1 | F=3500 | G=4 | H=39045 | I=8 | J=99333 | O=13 | P=145554
+r240: A=Ductless ASHP,  VRF | B=dashp_only; vrf_only; | D=24612 | E=1 | F=18196 | G=6 | H=41239 | I=3 | J=108230 | O=10 | P=192277
+r241: A=Ducted ASHP,  GSHP, Insulate ducts | B=cashp_only; gshp_only; insulate_exposed_ducts; | D=4819 | E=1 | F=7011 | G=3 | H=27176 | I=2 | J=32763 | O=6 | P=71769
+r242: A=Ducted ASHP,  AWHP, Insulate pipes, Add exterior wall insulation | B=cashp_only; awhp_only; insulate_exposed_pipes; exterior_wall_insulation; | C=2 | D=12310 | G=2 | H=10058 | I=2 | J=47694 | K=1 | L=22650 | O=7 | P=92712
+r243: A=Ducted ASHP,  Add exterior wall insulation at replacement | B=cashp_only; exterior_wall_insulation_at_replacement; | C=85 | D=547869 | F=61443 | G=1 | H=20141 | I=3 | J=30642 | L=53124 | O=89 | P=713219
+r244: A=Ducted ASHP,  GSHP, AWHP, Add Roof Insulation, Insulate pipes | B=cashp_only; gshp_only; awhp_only; ext_roof_insulation; insulate_exposed_pipes; | C=1 | D=6200 | G=1 | H=5184 | I=3 | J=40038 | O=5 | P=51422
+r245: A=Ducted ASHP,  Add Roof Insulation, Add interior insulation board | B=cashp_only; ext_roof_insulation; interior_wall_insulation_board; | C=2 | D=8631 | E=1 | F=9549 | G=2 | H=24086 | I=1 | J=23559 | O=6 | P=65825
+r246: A=Ductless ASHP,  Add Roof Insulation, Insulate pipes, Add exterior wall insulation | B=dashp_only; ext_roof_insulation; insulate_exposed_pipes; exterior_wall_insulation; | E=1 | F=3735 | G=1 | H=5112 | I=1 | J=9686 | O=3 | P=18533
+r247: A=Ductless ASHP,  Add interior insulation board | B=dashp_only; interior_wall_insulation_board; | E=1 | F=14326 | K=2 | L=26886 | O=3 | P=41212
+r248: A=Ducted ASHP,  AWHP, Insulate pipes, Add exterior wall insulation at replacement | B=cashp_only; awhp_only; insulate_exposed_pipes; exterior_wall_insulation_at_replacement; | C=3 | D=9285 | G=1 | H=6062 | I=1 | J=11288 | O=5 | P=26635
+r249: A=AWHP, Add Roof Insulation, Insulate pipes | B=awhp_only; ext_roof_insulation; insulate_exposed_pipes; | I=1 | J=32400 | K=1 | L=67945 | O=2 | P=100345
+r250: A=AWHP, Add Roof Insulation, Insulate pipes, Seal elevator vent shafts | B=awhp_only; ext_roof_insulation; insulate_exposed_pipes; seal_elevator_vent_shafts; | M=2 | N=699305 | O=2 | P=699305
+r251: A=Ducted ASHP,  AWHP, Add Roof Insulation, Insulate pipes, Add exterior wall insulation | B=cashp_only; awhp_only; ext_roof_insulation; insulate_exposed_pipes; exterior_wall_insulati... | I=2 | J=39501 | O=2 | P=39501
+r252: A=Ducted ASHP,  GSHP, AWHP, Insulate pipes | B=cashp_only; gshp_only; awhp_only; insulate_exposed_pipes; | F=9305 | K=2 | L=357822 | O=2 | P=367127
+r253: A=Add Roof Insulation, Insulate ducts, Seal elevator vent shafts | B=ext_roof_insulation; insulate_exposed_ducts; seal_elevator_vent_shafts; | K=1 | L=43457 | M=1 | N=164346 | O=2 | P=207803
+r254: A=Insulate pipes, Add interior insulation board | B=insulate_exposed_pipes; interior_wall_insulation_board; | D=20983 | E=2 | F=61189 | H=7053 | I=1 | J=25521 | O=3 | P=114746
+r255: A=Insulate pipes | B=insulate_exposed_pipes; | C=1 | D=3512 | E=1 | F=11294 | H=10115 | I=1 | J=10527 | O=3 | P=35448
+r256: A=Ductless ASHP,  Add Roof Insulation, Insulate pipes, Asbestos-Consult Professional | B=dashp_only; ext_roof_insulation; insulate_exposed_pipes; asbestos; | E=1 | F=5759 | I=1 | J=4291 | O=2 | P=10050
+r257: A=Ductless ASHP with Electric Upgrade,  Insulate ducts, Add interior insulation board | B=cashp_and_elec_upgrade; insulate_exposed_ducts; interior_wall_insulation_board; | D=124043 | F=78219 | H=18671 | I=1 | J=22715 | O=1 | P=243648
+r258: A=Ducted ASHP,  GSHP, Add Roof Insulation, Insulate ducts, Add exterior wall insulation | B=cashp_only; gshp_only; ext_roof_insulation; insulate_exposed_ducts; exterior_wall_insulati... | M=1 | N=109169 | O=1 | P=109169
+r259: A=Add Roof Insulation, Insulate pipes, Seal elevator vent shafts | B=ext_roof_insulation; insulate_exposed_pipes; seal_elevator_vent_shafts; | I=1 | J=17548 | O=1 | P=17548
+r260: A=Insulate ducts, Add interior insulation board | B=insulate_exposed_ducts; interior_wall_insulation_board; | D=20317 | F=65947 | H=35485 | I=1 | J=20850 | O=1 | P=142599
+r261: A=Ductless ASHP with Electric Upgrade,  AWHP with Electric Upgrade,  Insulate attic, Insulat... | B=cashp_and_elec_upgrade; awhp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; | C=5 | D=19180 | E=2 | F=5300 | O=7 | P=24480
+r262: A=Ducted ASHP,  GSHP, Insulate attic, Insulate pipes, Add interior blown in insulation | B=cashp_only; gshp_only; insulate_attic; insulate_exposed_pipes; interior_wall_insulation_bl... | C=4 | D=29913 | E=2 | F=11128 | O=6 | P=41041
+r263: A=Ductless ASHP with Electric Upgrade,  Insulate ducts, Add interior blown in insulation | B=cashp_and_elec_upgrade; insulate_exposed_ducts; interior_wall_insulation_blow_in; | C=3 | D=754154 | E=2 | F=905596 | H=67053 | J=17424 | O=5 | P=1744227
+r264: A=Ductless ASHP with Electric Upgrade,  Add Roof Insulation, Add interior insulation board | B=cashp_and_elec_upgrade; ext_roof_insulation; interior_wall_insulation_board; | C=1 | D=1912 | E=2 | F=6756 | H=5312 | O=3 | P=13980
+r265: A=Ducted ASHP,  AWHP, Add Roof Insulation | B=cashp_only; awhp_only; ext_roof_insulation; | C=1 | D=13942 | E=2 | F=16317 | H=10262 | J=34096 | O=3 | P=74617
+r266: A=Ducted ASHP,  AWHP, insulate_attic_converted | B=cashp_only; awhp_only; insulate_attic_converted; | C=1 | D=4752 | E=2 | F=16098 | O=3 | P=20850
+r267: A=Ducted ASHP,  Insulate ducts, Add interior blown in insulation | B=cashp_only; insulate_exposed_ducts; interior_wall_insulation_blow_in; | C=1 | D=458796 | E=2 | F=1047681 | H=299770 | J=82310 | O=3 | P=1888557
+r268: A=Ductless ASHP with outdoor location,  Add Roof Insulation, Insulate pipes | B=dashp_outdoor; ext_roof_insulation; insulate_exposed_pipes; | C=1 | D=2904 | E=2 | F=9886 | O=3 | P=12790
+r269: A=Ducted ASHP,  AWHP, Insulate pipes, Add interior blown in insulation | B=cashp_only; awhp_only; insulate_exposed_pipes; interior_wall_insulation_blow_in; | D=80193 | E=2 | F=127374 | H=20850 | J=18642 | O=2 | P=247059
+r270: A=Ducted ASHP,  Add Roof Insulation, Insulate pipes | B=cashp_only; ext_roof_insulation; insulate_exposed_pipes; | E=2 | F=22506 | O=2 | P=22506
+r271: A=Ducted ASHP with outdoor location,  Insulate ducts, Asbestos-Consult Professional | B=cashp_outdoor; insulate_exposed_ducts; asbestos; | E=2 | F=5979 | O=2 | P=5979
+r272: A=Ductless ASHP with electric upgrade,  Insulate pipes, Add interior insulation board | B=dashp_and_elec_upgrade; insulate_exposed_pipes; interior_wall_insulation_board; | D=64056 | E=2 | F=160187 | H=35068 | J=32290 | O=2 | P=291601
+r273: A=Ductless ASHP,  Insulate attic | B=dashp_only; insulate_attic; | E=2 | F=9273 | O=2 | P=9273
+r274: A=Ducted ASHP,  Insulate attic, Insulate pipes | B=cashp_only; insulate_attic; insulate_exposed_pipes; | C=9 | D=50909 | E=1 | F=6144 | O=10 | P=57053
+r275: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Insulate pipes, Asbestos-Consult Pro... | B=cashp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; asbestos; | C=8 | D=30411 | E=1 | F=4634 | O=9 | P=35045
+r276: A=Ducted ASHP,  AWHP | B=cashp_only; awhp_only; | C=7 | D=56394 | E=1 | F=31001 | H=26894 | O=8 | P=114289
+r277: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Insulate pipes | B=cashp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; | C=6 | D=20823 | E=1 | F=3927 | O=7 | P=24750
+r278: A=Ductless ASHP with outdoor location,  Insulate attic, Insulate pipes | B=dashp_outdoor; insulate_attic; insulate_exposed_pipes; | C=6 | D=23200 | E=1 | F=2297 | O=7 | P=25497
+r279: A=Ducted ASHP,  AWHP, Insulate attic, Insulate pipes, Add exterior wall insulation at replac... | B=cashp_only; awhp_only; insulate_attic; insulate_exposed_pipes; exterior_wall_insulation_at... | C=5 | D=27719 | E=1 | F=4834 | O=6 | P=32553
+r280: A=Ductless ASHP with Electric Upgrade,  Insulate pipes, Add interior blown in insulation | B=cashp_and_elec_upgrade; insulate_exposed_pipes; interior_wall_insulation_blow_in; | C=3 | D=105240 | E=1 | F=202283 | O=4 | P=307523
+r281: A=Ductless ASHP with electric upgrade,  Insulate attic, Insulate pipes, Add exterior wall in... | B=dashp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; exterior_wall_insulation; | C=3 | D=11491 | E=1 | F=4094 | O=4 | P=15585
+r282: A=Ductless ASHP,  Insulate attic, Asbestos-Consult Professional | B=dashp_only; insulate_attic; asbestos; | C=3 | D=15210 | E=1 | F=5508 | O=4 | P=20718
+r283: A=Ductless ASHP with Electric Upgrade | B=cashp_and_elec_upgrade; | C=2 | D=6162 | E=1 | F=2680 | O=3 | P=8842
+r284: A=Ducted ASHP,  GSHP, AWHP, Insulate attic, Insulate pipes, Add interior insulation board | B=cashp_only; gshp_only; awhp_only; insulate_attic; insulate_exposed_pipes; interior_wall_in... | C=2 | D=13962 | E=1 | F=8768 | O=3 | P=22730
+r285: A=Ducted ASHP,  Insulate attic, Add interior insulation board | B=cashp_only; insulate_attic; interior_wall_insulation_board; | C=2 | D=12011 | E=1 | F=5490 | O=3 | P=17501
+r286: A=Ducted ASHP,  Insulate ducts, Asbestos-Consult Professional | B=cashp_only; insulate_exposed_ducts; asbestos; | C=2 | D=31916 | E=1 | F=57776 | H=3836 | O=3 | P=93528
+r287: A=Ductless ASHP,  Insulate attic, Insulate pipes | B=dashp_only; insulate_attic; insulate_exposed_pipes; | C=2 | D=8392 | E=1 | F=6327 | O=3 | P=14719
+r288: A=Ductless ASHP with electric upgrade,  Add Roof Insulation, Asbestos-Consult Professional | B=dashp_and_elec_upgrade; ext_roof_insulation; asbestos; | C=1 | D=3911 | E=1 | F=6238 | O=2 | P=10149
+r289: A=Ductless ASHP with Electric Upgrade,  Add Roof Insulation | B=cashp_and_elec_upgrade; ext_roof_insulation; | E=1 | F=3577 | O=1 | P=3577
+r290: A=Ductless ASHP with Electric Upgrade,  Add Roof Insulation, Insulate pipes | B=cashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_pipes; | E=1 | F=4432 | O=1 | P=4432
+r291: A=Ductless ASHP with Electric Upgrade,  Add Roof Insulation, Insulate pipes, Asbestos-Consul... | B=cashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_pipes; asbestos; | E=1 | F=3738 | O=1 | P=3738
+r292: A=Ductless ASHP with Electric Upgrade,  Add interior blown in insulation | B=cashp_and_elec_upgrade; interior_wall_insulation_blow_in; | D=3852 | E=1 | F=5459 | O=1 | P=9311
+r293: A=Ducted ASHP,  AWHP, Add Roof Insulation, Insulate pipes, Insulate spandrel | B=cashp_only; awhp_only; ext_roof_insulation; insulate_exposed_pipes; insulate_spandrel; | E=1 | F=5771 | O=1 | P=5771
+r294: A=Ducted ASHP,  AWHP, Insulate attic, Insulate pipes, Add exterior wall insulation | B=cashp_only; awhp_only; insulate_attic; insulate_exposed_pipes; exterior_wall_insulation; | E=1 | F=4744 | O=1 | P=4744
+r295: A=Ducted ASHP,  Add Roof Insulation, Asbestos-Consult Professional | B=cashp_only; ext_roof_insulation; asbestos; | E=1 | F=4728 | O=1 | P=4728
+r296: A=Ducted ASHP,  GSHP | B=cashp_only; gshp_only; | D=153443 | E=1 | F=36843 | H=33196 | J=294824 | L=11119 | O=1 | P=529425
+r297: A=Ducted ASHP,  GSHP, AWHP, Add Roof Insulation, Insulate pipes, Add interior blown in insul... | B=cashp_only; gshp_only; awhp_only; ext_roof_insulation; insulate_exposed_pipes; interior_wa... | E=1 | F=8020 | O=1 | P=8020
+r298: A=Ducted ASHP,  Insulate attic | B=cashp_only; insulate_attic; | E=1 | F=5616 | O=1 | P=5616
+r299: A=Ducted ASHP,  Insulate ducts, Add interior insulation board | B=cashp_only; insulate_exposed_ducts; interior_wall_insulation_board; | D=107774 | E=1 | F=132592 | H=123510 | J=196654 | L=50390 | O=1 | P=610920
+r300: A=Ducted ASHP,  Add interior insulation board | B=cashp_only; interior_wall_insulation_board; | E=1 | F=3231 | O=1 | P=3231
+r301: A=Ducted ASHP with outdoor location,  Insulate attic, Insulate ducts | B=cashp_outdoor; insulate_attic; insulate_exposed_ducts; | E=1 | F=6454 | O=1 | P=6454
+r302: A=Ductless ASHP,  Add Roof Insulation, Asbestos-Consult Professional | B=dashp_only; ext_roof_insulation; asbestos; | E=1 | F=6692 | O=1 | P=6692
+r303: A=Ductless ASHP,  Insulate attic, Add exterior wall insulation | B=dashp_only; insulate_attic; exterior_wall_insulation; | E=1 | F=2478 | O=1 | P=2478
+r304: A=Ductless ASHP,  VRF,  Insulate pipes, Add exterior wall insulation at replacement | B=dashp_only; vrf_only; insulate_exposed_pipes; exterior_wall_insulation_at_replacement; | E=1 | F=14352 | O=1 | P=14352
+r305: A=Ductless ASHP with outdoor location,  Add Roof Insulation | B=dashp_outdoor; ext_roof_insulation; | E=1 | F=3812 | O=1 | P=3812
+r306: A=Ductless ASHP with outdoor location,  Add interior blown in insulation | B=dashp_outdoor; interior_wall_insulation_blow_in; | D=12565 | E=1 | F=25796 | H=2825 | J=4914 | O=1 | P=46100
+r307: A=Insulate pipes, Asbestos-Consult Professional | B=insulate_exposed_pipes; asbestos; | D=24480 | E=1 | F=85397 | H=3338 | O=1 | P=113215
+r308: A=Add interior blown in insulation | B=interior_wall_insulation_blow_in; | E=1 | F=21931 | J=0 | O=1 | P=21931
+r309: A=Ductless ASHP with Electric Upgrade,  AWHP with Electric Upgrade,  Insulate attic, Insulat... | B=cashp_and_elec_upgrade; awhp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; int... | C=13 | D=52843 | O=13 | P=52843
+r310: A=Ducted ASHP with outdoor location,  Insulate converted attic | B=cashp_outdoor; insulate_attic_converted; | C=13 | D=67001 | O=13 | P=67001
+r311: A=Ducted ASHP,  AWHP, Add exterior wall insulation at replacement | B=cashp_only; awhp_only; exterior_wall_insulation_at_replacement; | C=9 | D=59649 | O=9 | P=59649
+r312: A=Ducted ASHP with outdoor location | B=cashp_outdoor; | C=9 | D=104578 | F=129022 | H=15662 | J=18348 | O=9 | P=267610
+r313: A=Ductless ASHP with Electric Upgrade,  Insulate attic | B=cashp_and_elec_upgrade; insulate_attic; | C=7 | D=14950 | O=7 | P=14950
+r314: A=Ductless ASHP with Electric Upgrade,  AWHP with Electric Upgrade,  Insulate attic, Insulat... | B=cashp_and_elec_upgrade; awhp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; ext... | C=5 | D=16780 | O=5 | P=16780
+r315: A=Ductless ASHP,  Insulate converted attic | B=dashp_only; insulate_attic_converted; | C=5 | D=33864 | O=5 | P=33864
+r316: A=Ducted ASHP,  Insulate attic, Add exterior wall insulation at replacement | B=cashp_only; insulate_attic; exterior_wall_insulation_at_replacement; | C=4 | D=18704 | O=4 | P=18704
+r317: A=Ductless ASHP with electric upgrade,  Insulate attic, Asbestos-Consult Professional | B=dashp_and_elec_upgrade; insulate_attic; asbestos; | C=4 | D=17669 | O=4 | P=17669
+r318: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Add interior insulation board | B=cashp_and_elec_upgrade; insulate_attic; interior_wall_insulation_board; | C=3 | D=11694 | O=3 | P=11694
+r319: A=Ducted ASHP,  Insulate attic, Insulate ducts, Add exterior wall insulation at replacement | B=cashp_only; insulate_attic; insulate_exposed_ducts; exterior_wall_insulation_at_replacemen... | C=3 | D=12904 | O=3 | P=12904
+r320: A=Ductless ASHP with Electric Upgrade,  AWHP with Electric Upgrade,  Add Roof Insulation, In... | B=cashp_and_elec_upgrade; awhp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_pipes... | C=2 | D=7027 | O=2 | P=7027
+r321: A=Ducted ASHP,  GSHP, Add Roof Insulation, Insulate ducts | B=cashp_only; gshp_only; ext_roof_insulation; insulate_exposed_ducts; | C=2 | D=5669 | O=2 | P=5669
+r322: A=Ducted ASHP,  GSHP, Insulate attic, Insulate ducts | B=cashp_only; gshp_only; insulate_attic; insulate_exposed_ducts; | C=2 | D=12650 | O=2 | P=12650
+r323: A=Ducted ASHP,  Insulate converted attic,  Insulate ducts, Add exterior wall insulation at r... | B=cashp_only; insulate_attic_converted; insulate_exposed_ducts; exterior_wall_insulation_at_... | C=2 | D=6542 | O=2 | P=6542
+r324: A=Ductless ASHP with outdoor location,  Insulate converted attic | B=dashp_outdoor; insulate_attic_converted; | C=2 | D=11231 | O=2 | P=11231
+r325: A=Ductless ASHP with outdoor location,  Insulate converted attic,  Insulate pipes | B=dashp_outdoor; insulate_attic_converted; insulate_exposed_pipes; | C=2 | D=5124 | O=2 | P=5124
+r326: A=Ductless ASHP with Electric Upgrade,  AWHP with Electric Upgrade,  Insulate attic, Insulat... | B=cashp_and_elec_upgrade; awhp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; ext... | C=1 | D=3675 | O=1 | P=3675
+r327: A=Ductless ASHP with Electric Upgrade,  AWHP with Electric Upgrade,  Insulate pipes, Add int... | B=cashp_and_elec_upgrade; awhp_and_elec_upgrade; insulate_exposed_pipes; interior_wall_insul... | C=1 | D=64290 | F=25008 | O=1 | P=89298
+r328: A=Ductless ASHP with Electric Upgrade,  Add exterior wall insulation | B=cashp_and_elec_upgrade; exterior_wall_insulation; | C=1 | D=4752 | O=1 | P=4752
+r329: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Add exterior wall insulation at repl... | B=cashp_and_elec_upgrade; insulate_attic; exterior_wall_insulation_at_replacement; | C=1 | D=2914 | O=1 | P=2914
+r330: A=Ductless ASHP with Electric Upgrade,  Insulate pipes, Add interior insulation board | B=cashp_and_elec_upgrade; insulate_exposed_pipes; interior_wall_insulation_board; | C=1 | D=25025 | F=21859 | H=2760 | O=1 | P=49644
+r331: A=Ducted ASHP,  Asbestos-Consult Professional | B=cashp_only; asbestos; | C=1 | D=17779 | F=22375 | H=4247 | O=1 | P=44401
+r332: A=Ducted ASHP,  AWHP, Insulate converted attic,  Add exterior wall insulation at replacement | B=cashp_only; awhp_only; insulate_attic_converted; exterior_wall_insulation_at_replacement; | C=1 | D=5290 | O=1 | P=5290
+r333: A=Ducted ASHP,  GSHP, AWHP, Insulate attic, Insulate pipes | B=cashp_only; gshp_only; awhp_only; insulate_attic; insulate_exposed_pipes; | C=1 | D=6188 | O=1 | P=6188
+r334: A=Ducted ASHP,  GSHP, Insulate attic, Insulate ducts, Asbestos-Consult Professional | B=cashp_only; gshp_only; insulate_attic; insulate_exposed_ducts; asbestos; | C=1 | D=15335 | O=1 | P=15335
+r335: A=Ducted ASHP,  GSHP, Insulate attic, Insulate ducts, Add exterior wall insulation at replac... | B=cashp_only; gshp_only; insulate_attic; insulate_exposed_ducts; exterior_wall_insulation_at... | C=1 | D=7528 | O=1 | P=7528
+r336: A=Ducted ASHP,  GSHP, Insulate attic, Insulate pipes | B=cashp_only; gshp_only; insulate_attic; insulate_exposed_pipes; | C=1 | D=7370 | O=1 | P=7370
+r337: A=Ducted ASHP,  GSHP, Insulate pipes | B=cashp_only; gshp_only; insulate_exposed_pipes; | C=1 | D=4956 | O=1 | P=4956
+r338: A=Ducted ASHP,  Insulate attic, Asbestos-Consult Professional | B=cashp_only; insulate_attic; asbestos; | C=1 | D=7518 | O=1 | P=7518
+r339: A=Ducted ASHP,  Insulate pipes, Add interior blown in insulation | B=cashp_only; insulate_exposed_pipes; interior_wall_insulation_blow_in; | C=1 | D=84004 | F=219414 | H=54195 | O=1 | P=357613
+r340: A=Ducted ASHP,  Insulate pipes, Add interior insulation board | B=cashp_only; insulate_exposed_pipes; interior_wall_insulation_board; | C=1 | D=24794 | F=37513 | H=17337 | J=9400 | O=1 | P=89044
+r341: A=Ductless ASHP with electric upgrade,  Add Roof Insulation | B=dashp_and_elec_upgrade; ext_roof_insulation; | C=1 | D=5243 | O=1 | P=5243
+r342: A=Ductless ASHP,  Add Roof Insulation, Add exterior wall insulation at replacement | B=dashp_only; ext_roof_insulation; exterior_wall_insulation_at_replacement; | C=1 | D=3644 | O=1 | P=3644
+r343: A=AWHP, Add Roof Insulation, Insulate spandrel,  Seal elevator vent shafts | B=awhp_only; ext_roof_insulation; insulate_spandrel; seal_elevator_vent_shafts; | N=309715 | O=0 | P=309715
+r344: A=Ductless ASHP with Electric Upgrade,  AWHP with Electric Upgrade,  Insulate pipes, Asbesto... | B=cashp_and_elec_upgrade; awhp_and_elec_upgrade; insulate_exposed_pipes; asbestos; | D=15177 | O=0 | P=15177
+r345: A=Ductless ASHP with Electric Upgrade,  AWHP with Electric Upgrade,  Insulate pipes, Add int... | B=cashp_and_elec_upgrade; awhp_and_elec_upgrade; insulate_exposed_pipes; interior_wall_insul... | D=2180 | O=0 | P=2180
+r346: A=Ductless ASHP with Electric Upgrade,  Insulate ducts | B=cashp_and_elec_upgrade; insulate_exposed_ducts; | D=14210 | F=21327 | H=3845 | O=0 | P=39382
+r347: A=Ductless ASHP with Electric Upgrade,  Insulate ducts, Asbestos-Consult Professional | B=cashp_and_elec_upgrade; insulate_exposed_ducts; asbestos; | D=26135 | F=54779 | H=5808 | O=0 | P=86722
+r348: A=Ductless ASHP with Electric Upgrade,  Insulate ducts, Add exterior wall insulation at repl... | B=cashp_and_elec_upgrade; insulate_exposed_ducts; exterior_wall_insulation_at_replacement; | D=2108 | O=0 | P=2108
+r349: A=Ductless ASHP with Electric Upgrade,  Insulate pipes | B=cashp_and_elec_upgrade; insulate_exposed_pipes; | D=5284 | F=5309 | O=0 | P=10593
+r350: A=Ductless ASHP with Electric Upgrade,  Insulate pipes, Asbestos-Consult Professional | B=cashp_and_elec_upgrade; insulate_exposed_pipes; asbestos; | D=1879 | F=8494 | O=0 | P=10373
+r351: A=Ductless ASHP with Electric Upgrade,  Add interior insulation board | B=cashp_and_elec_upgrade; interior_wall_insulation_board; | D=2356 | O=0 | P=2356
+r352: A=Ducted ASHP,  AWHP, Add Roof Insulation, Insulate pipes, Add interior insulation board | B=cashp_only; awhp_only; ext_roof_insulation; insulate_exposed_pipes; interior_wall_insulati... | D=3902 | O=0 | P=3902
+r353: A=Ducted ASHP,  AWHP, Insulate pipes, Asbestos-Consult Professional | B=cashp_only; awhp_only; insulate_exposed_pipes; asbestos; | F=4127 | O=0 | P=4127
+r354: A=Ducted ASHP,  AWHP, Insulate pipes, Add interior insulation board | B=cashp_only; awhp_only; insulate_exposed_pipes; interior_wall_insulation_board; | D=7042 | F=13333 | J=10118 | L=23270 | O=0 | P=53763
+r355: A=Ducted ASHP,  GSHP, AWHP, Add exterior wall insulation | B=cashp_only; gshp_only; awhp_only; exterior_wall_insulation; | H=5270 | O=0 | P=5270
+r356: A=Ducted ASHP,  GSHP, AWHP, Insulate pipes, Add exterior wall insulation at replacement | B=cashp_only; gshp_only; awhp_only; insulate_exposed_pipes; exterior_wall_insulation_at_repl... | H=10782 | O=0 | P=10782
+r357: A=Ducted ASHP,  GSHP, AWHP, Insulate pipes, Add interior blown in insulation | B=cashp_only; gshp_only; awhp_only; insulate_exposed_pipes; interior_wall_insulation_blow_in... | D=4626 | F=4732 | O=0 | P=9358
+r358: A=Ducted ASHP,  GSHP, Add Roof Insulation | B=cashp_only; gshp_only; ext_roof_insulation; | J=38965 | L=119487 | O=0 | P=158452
+r359: A=Ducted ASHP,  GSHP, Add exterior wall insulation at replacement | B=cashp_only; gshp_only; exterior_wall_insulation_at_replacement; | D=12863 | J=32400 | O=0 | P=45263
+r360: A=Ducted ASHP,  GSHP, Add exterior wall insulation | B=cashp_only; gshp_only; exterior_wall_insulation; | D=4105 | F=13715 | J=42234 | O=0 | P=60054
+r361: A=Ducted ASHP,  GSHP, Insulate ducts, Add interior blown in insulation | B=cashp_only; gshp_only; insulate_exposed_ducts; interior_wall_insulation_blow_in; | D=17816 | F=25565 | H=7576 | O=0 | P=50957
+r362: A=Ducted ASHP,  GSHP, Insulate ducts, Add interior insulation board | B=cashp_only; gshp_only; insulate_exposed_ducts; interior_wall_insulation_board; | J=73142 | L=35459 | O=0 | P=108601
+r363: A=Ducted ASHP,  GSHP, Insulate pipes, Add interior blown in insulation | B=cashp_only; gshp_only; insulate_exposed_pipes; interior_wall_insulation_blow_in; | D=4422 | O=0 | P=4422
+r364: A=Ducted ASHP,  Insulate converted attic,  Asbestos-Consult Professional | B=cashp_only; insulate_attic_converted; asbestos; | D=8939 | F=20411 | O=0 | P=29350
+r365: A=Ducted ASHP,  Insulate converted attic,  Add exterior wall insulation | B=cashp_only; insulate_attic_converted; exterior_wall_insulation; | D=12542 | O=0 | P=12542
+r366: A=Ducted ASHP,  Insulate ducts, Insulate spandrel | B=cashp_only; insulate_exposed_ducts; insulate_spandrel; | F=3993 | O=0 | P=3993
+r367: A=Ducted ASHP,  Insulate pipes, Asbestos-Consult Professional | B=cashp_only; insulate_exposed_pipes; asbestos; | F=10814 | O=0 | P=10814
+r368: A=Ducted ASHP,  Add interior blown in insulation | B=cashp_only; interior_wall_insulation_blow_in; | D=7647 | F=6133 | O=0 | P=13780
+r369: A=Ducted ASHP with outdoor location,  Insulate spandrel | B=cashp_outdoor; insulate_spandrel; | D=2593 | O=0 | P=2593
+r370: A=Ductless ASHP with electric upgrade,  Insulate pipes, Add exterior wall insulation at repl... | B=dashp_and_elec_upgrade; insulate_exposed_pipes; exterior_wall_insulation_at_replacement; | D=2380 | F=5307 | H=4312 | O=0 | P=11999
+r371: A=Ductless ASHP with electric upgrade,  VRF with electric upgrade,  Add Roof Insulation, Ins... | B=dashp_and_elec_upgrade; vrf_and_elec_upgrade; ext_roof_insulation; insulate_exposed_pipes;... | J=16012 | O=0 | P=16012
+r372: A=Ductless ASHP,  Asbestos-Consult Professional | B=dashp_only; asbestos; | F=2712 | O=0 | P=2712
+r373: A=Ductless ASHP,  Add interior blown in insulation | B=dashp_only; interior_wall_insulation_blow_in; | D=5335 | F=3173 | H=3180 | O=0 | P=11688
+r374: A=Ductless ASHP,  VRF,  Add interior insulation board | B=dashp_only; vrf_only; interior_wall_insulation_board; | J=22607 | O=0 | P=22607
+r375: A=Ductless ASHP with outdoor location,  Add interior insulation board | B=dashp_outdoor; interior_wall_insulation_board; | J=5570 | O=0 | P=5570
+r376: A=Add Roof Insulation, Insulate ducts, Add interior insulation board,  Seal elevator vent sh... | B=ext_roof_insulation; insulate_exposed_ducts; interior_wall_insulation_board; seal_elevator... | N=128511 | O=0 | P=128511
+r377: A=Add Roof Insulation, Insulate spandrel | B=ext_roof_insulation; insulate_spandrel; | L=75742 | O=0 | P=75742
+r378: A=Add exterior wall insulation | B=exterior_wall_insulation; | L=0 | O=0 | P=0
+r379: A=Insulate ducts | B=insulate_exposed_ducts; | F=3995 | H=5041 | J=9982 | O=0 | P=19018
+r380: A=Insulate ducts, Asbestos-Consult Professional | B=insulate_exposed_ducts; asbestos; | D=11597 | F=32921 | O=0 | P=44518
+r381: A=Add Roof Insulation, Insulate ducts | B=ext_roof_insulation; insulate_exposed_ducts | C=2 | D=9616 | E=17 | F=88251 | O=19 | P=97867
+r382: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Insulate ducts | B=cashp_and_elec_upgrade; insulate_attic; insulate_exposed_ducts; | C=21 | D=76636 | E=13 | F=60011 | O=34 | P=136647
+r383: A=Ductless ASHP with Electric Upgrade,  Add Roof Insulation, Insulate ducts | B=cashp_and_elec_upgrade; ext_roof_insulation; insulate_exposed_ducts; | C=15 | D=48232 | E=13 | F=58818 | O=28 | P=107050
+r384: A=Ductless ASHP,  Insulate attic, Add interior insulation board | B=dashp_only; insulate_attic; interior_wall_insulation_board; | C=15 | D=63395 | E=13 | F=43784 | O=28 | P=107179
+r385: A=Insulate attic, Add interior insulation board | B=insulate_attic; interior_wall_insulation_board; | C=2 | D=6680 | E=13 | F=46498 | O=15 | P=53178
+r386: A=Ducted ASHP,  Insulate converted attic,  Add exterior wall insulation at replacement | B=cashp_only; insulate_attic_converted; exterior_wall_insulation_at_replacement; | C=45 | D=225896 | E=10 | F=57243 | O=55 | P=283139
+r387: A=Insulate attic, Insulate pipes | B=insulate_attic; insulate_exposed_pipes; | C=27 | D=95275 | E=10 | F=43267 | O=37 | P=138542
+r388: A=Ducted ASHP,  Add Roof Insulation, Insulate pipes, Asbestos-Consult Professional | B=cashp_only; ext_roof_insulation; insulate_exposed_pipes; asbestos; | E=10 | F=60877 | O=10 | P=60877
+r389: A=Ductless ASHP with Electric Upgrade,  Insulate attic, Insulate pipes, Add interior insulat... | B=cashp_and_elec_upgrade; insulate_attic; insulate_exposed_pipes; interior_wall_insulation_b... | C=36 | D=116829 | E=9 | F=33022 | O=45 | P=149851
+r390: A=Ductless ASHP,  Insulate attic, Add interior blown in insulation | B=dashp_only; insulate_attic; interior_wall_insulation_blow_in; | C=92 | D=357248 | E=19 | F=85455 | O=111 | P=442703
+r391: B=Grand Total | C=17557 | D=83221766 | E=14569 | F=83196816 | G=4051 | H=26833743 | I=2346 | J=33687483 | K=529 | L=20312779 | M=168 | N=12086797 | O=39220 | P=259339384

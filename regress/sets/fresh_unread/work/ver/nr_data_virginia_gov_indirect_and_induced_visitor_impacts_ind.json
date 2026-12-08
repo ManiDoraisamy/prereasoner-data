@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#1",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2022', header=None)\ndata = df.iloc[7:].copy()\ndata = data[data[1] == 'Northern Virginia']\ndata = data[data[0] != 'Regional Total']\nspending = pd.to_numeric(data[16], errors='coerce')\nresult = int((spending > 1000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#2",
+   "answer": "833.21135475",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2021', header=None)\ndata = df.iloc[7:].copy()\ndata = data[data[1] == 'Coastal Virginia - Eastern Shore']\ndata = data[data[0] != 'Regional Total']\ndirect_emp = pd.to_numeric(data[2], errors='coerce')\nresult = float(direct_emp.mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#3",
+   "answer": "1240.1402126",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2022', header=None)\ndata = df.iloc[7:].copy()\ndata = data[data[1] == 'Shenandoah Valley']\ndata = data[data[0] != 'Regional Total']\ndirect_emp = pd.to_numeric(data[2], errors='coerce')\ndirect_spending = pd.to_numeric(data[6], errors='coerce')\nresult = float(direct_spending[direct_emp >= 1000].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#4",
+   "answer": "9.9618581625",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2022', header=None)\ndata = df.iloc[7:].copy()\ndata = data[data[1] == 'Southwest Virginia - Heart of Appalachia']\ndata = data[data[0] != 'Regional Total']\ntotal_labor_income = pd.to_numeric(data[13], errors='coerce')\nresult = float(total_labor_income.mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#5",
+   "answer": "[\"HENRICO\", \"RICHMOND CITY\", \"CHESTERFIELD\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2022', header=None)\ndata = df.iloc[7:].copy()\ndata = data[data[1] == 'Central Virginia']\ndata = data[data[0] != 'Regional Total']\ndata['spending'] = pd.to_numeric(data[6], errors='coerce')\ntop3 = data.sort_values(by='spending', ascending=False).head(3)\nresult = top3[0].tolist()"
+  },
+  {
+   "id": "nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind#6",
+   "answer": "ACCOMACK",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_indirect_and_induced_visitor_impacts_ind.xlsx', sheet_name='2022', header=None)\ndata = df.iloc[7:].copy()\ndata = data[data[0].isin(['ACCOMACK', 'NORTHAMPTON'])]\ndata['tax'] = pd.to_numeric(data[15], errors='coerce')\nresult = str(data.loc[data['tax'].idxmax(), 0])"
+  }
+ ]
+}

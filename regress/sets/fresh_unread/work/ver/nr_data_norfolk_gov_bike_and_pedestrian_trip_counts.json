@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts",
+ "answers": [
+  {
+   "id": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#1",
+   "answer": "[\"Harbor Park Path (East Water Street) (ERT)\", \"Larchmont Library (ERT)\", \"2200 Block Lafayette Blvd (Eastbound)\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = df['Location'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#2",
+   "answer": "Q-Free",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = df['Counter Type'].value_counts().idxmax()"
+  },
+  {
+   "id": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#3",
+   "answer": "16169",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = int((df['Pedestrian Count'] == 0).sum())"
+  },
+  {
+   "id": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#4",
+   "answer": "746747",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = int(df['Bike Count'].sum())"
+  },
+  {
+   "id": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#5",
+   "answer": "32.11",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = round(float(df['Bike Count'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_norfolk_gov_bike_and_pedestrian_trip_counts#6",
+   "answer": "90.26",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_norfolk_gov_bike_and_pedestrian_trip_counts.csv')\nresult = round(float(df['Pedestrian Count'].mean()), 2)"
+  }
+ ]
+}

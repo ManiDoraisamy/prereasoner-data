@@ -1,0 +1,90 @@
+{
+ "id": "nr_wsdot_wa_gov_public_roadway_vmt",
+ "file": "nr_wsdot_wa_gov_public_roadway_vmt.xlsx",
+ "questions": [
+  {
+   "question": "how many jurisdictions have more than 30,000 lane miles in 2023, excluding total",
+   "sheet": "2023",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2023', header=None)\njurisdictions = []\nfor idx, row in df.iterrows():\n    val = str(row[0]).strip()\n    if val in ['State Total [1]', '(Interstate)', 'City', 'County', 'Other [2]']:\n        jurisdictions.append(row)\ndata_df = pd.DataFrame(jurisdictions)\nlane_miles = pd.to_numeric(data_df[3], errors='coerce')\nresult = int((lane_miles > 30000).sum())",
+   "qid": "nr_wsdot_wa_gov_public_roadway_vmt#1",
+   "pass1": true,
+   "result": 3,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total centerline miles in 2023 for jurisdictions exceeding 10,000 miles excluding total",
+   "sheet": "2023",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "72488.071",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2023', header=None)\njurisdictions = []\nfor idx, row in df.iterrows():\n    val = str(row[0]).strip()\n    if val in ['State Total [1]', '(Interstate)', 'City', 'County', 'Other [2]']:\n        jurisdictions.append(row)\ndata_df = pd.DataFrame(jurisdictions)\ncenterline = pd.to_numeric(data_df[1], errors='coerce')\nresult = float(round(centerline[centerline > 10000].sum(), 3))",
+   "qid": "nr_wsdot_wa_gov_public_roadway_vmt#2",
+   "pass1": true,
+   "result": 72488.071,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average lane miles in 2022 across jurisdictions with over 30,000 lane miles excluding total",
+   "sheet": "2022",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "48934.686",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2022', header=None)\njurisdictions = []\nfor idx, row in df.iterrows():\n    val = str(row[0]).strip()\n    if val in ['State Total [1]', '(Interstate)', 'City', 'County', 'Other [2]']:\n        jurisdictions.append(row)\ndata_df = pd.DataFrame(jurisdictions)\nlane_miles = pd.to_numeric(data_df[3], errors='coerce')\nresult = float(round(lane_miles[lane_miles > 30000].mean(), 3))",
+   "qid": "nr_wsdot_wa_gov_public_roadway_vmt#3",
+   "pass1": true,
+   "result": 48934.686,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the total centerline mileage in Washington in 2021 across all roadway jurisdictions that each had more than 15,000 centerline miles, excluding the overall total?",
+   "sheet": "2021",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "72374.243",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2021', header=None)\njurisdictions = []\nfor idx, row in df.iterrows():\n    val = str(row[0]).strip()\n    if val in ['State Total [1]', '(Interstate)', 'City', 'County', 'Other [2]']:\n        jurisdictions.append(row)\ndata_df = pd.DataFrame(jurisdictions)\ncenterline = pd.to_numeric(data_df[1], errors='coerce')\nresult = float(round(centerline[centerline > 15000].sum(), 3))",
+   "qid": "nr_wsdot_wa_gov_public_roadway_vmt#4",
+   "pass1": true,
+   "result": 72374.243,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "In 2023, did interstate highways account for more than 30 percent of total annual vehicle miles traveled in Washington?",
+   "sheet": "2023",
+   "kind": "yes_no",
+   "style": "full",
+   "answer_type": "yes_no",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2023', header=None)\nrow_interstate = df[df[0].astype(str).str.contains('Interstate', case=False, na=False)].iloc[0]\npercent_vmt = float(row_interstate[7])\nresult = \"yes\" if percent_vmt > 0.30 else \"no\"",
+   "qid": "nr_wsdot_wa_gov_public_roadway_vmt#5",
+   "pass1": true,
+   "result": "no",
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between city streets and county roads, which jurisdiction level had more lane miles in Washington in 2023?",
+   "sheet": "2023",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "County",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_wsdot_wa_gov_public_roadway_vmt.xlsx', sheet_name='2023', header=None)\ncity_row = df[df[0].astype(str).str.strip() == 'City'].iloc[0]\ncounty_row = df[df[0].astype(str).str.strip() == 'County'].iloc[0]\ncity_lane_miles = float(city_row[3])\ncounty_lane_miles = float(county_row[3])\nresult = str(county_row[0]).strip() if county_lane_miles > city_lane_miles else str(city_row[0]).strip()",
+   "qid": "nr_wsdot_wa_gov_public_roadway_vmt#6",
+   "pass1": true,
+   "result": "County",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

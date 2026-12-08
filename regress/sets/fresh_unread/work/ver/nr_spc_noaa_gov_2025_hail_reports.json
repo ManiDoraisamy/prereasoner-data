@@ -1,0 +1,35 @@
+{
+ "id": "nr_spc_noaa_gov_2025_hail_reports",
+ "answers": [
+  {
+   "id": "nr_spc_noaa_gov_2025_hail_reports#1",
+   "answer": "2835",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_hail_reports.csv')\nresult = int((df['mo'] == 5).sum())"
+  },
+  {
+   "id": "nr_spc_noaa_gov_2025_hail_reports#2",
+   "answer": "0.9375",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_hail_reports.csv')\nresult = float(df[df['mo'] == 1]['mag'].mean())"
+  },
+  {
+   "id": "nr_spc_noaa_gov_2025_hail_reports#3",
+   "answer": "10000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_hail_reports.csv')\nresult = int(df[df['mo'] == 1]['loss'].sum())"
+  },
+  {
+   "id": "nr_spc_noaa_gov_2025_hail_reports#4",
+   "answer": "2300000",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_hail_reports.csv')\nresult = int(df['closs'].sum())"
+  },
+  {
+   "id": "nr_spc_noaa_gov_2025_hail_reports#5",
+   "answer": "TX",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_hail_reports.csv')\nresult = str(df['st'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_spc_noaa_gov_2025_hail_reports#6",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_spc_noaa_gov_2025_hail_reports.csv')\nresult = 'yes' if (df['fat'] > 0).any() else 'no'"
+  }
+ ]
+}

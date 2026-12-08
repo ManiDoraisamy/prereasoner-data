@@ -1,0 +1,94 @@
+{
+ "id": "nr_dallasopendata_com_operating_budget",
+ "file": "nr_dallasopendata_com_operating_budget.csv",
+ "questions": [
+  {
+   "question": "total actual expenses for covid-19 funds",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "46432.87",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nresult = float(df[df['FUNDTYPE'] == 'COVID-19']['EXPBFY'].sum())",
+   "qid": "nr_dallasopendata_com_operating_budget#1",
+   "pass1": true,
+   "result": 46432.87,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the average actual expenditure per line item under the COVID-19 fund?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "23216.435",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nresult = float(df[df['FUNDTYPE'] == 'COVID-19']['EXPBFY'].mean())",
+   "qid": "nr_dallasopendata_com_operating_budget#2",
+   "pass1": true,
+   "result": 23216.435,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "number of budget lines for transfers out",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "92",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nresult = int((df['OBJECTGROUP'] == 'Transfers Out').sum())",
+   "qid": "nr_dallasopendata_com_operating_budget#3",
+   "pass1": true,
+   "result": 92,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What is the total actual expenditure across all line items belonging to the General Obligation Bond Program funds?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "-49718.21",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nresult = float(df[df['FUNDTYPE'].str.contains('General Obligation Bond Program')]['EXPBFY'].sum())",
+   "qid": "nr_dallasopendata_com_operating_budget#4",
+   "pass1": true,
+   "result": -49718.21,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "top 3 object groups by number of records",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Contractual & Other Services\", \"Personnel Services\", \"Supplies & Materials\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nresult = df['OBJECTGROUP'].value_counts().nlargest(3).index.tolist()",
+   "qid": "nr_dallasopendata_com_operating_budget#5",
+   "pass1": true,
+   "result": [
+    "Contractual & Other Services",
+    "Personnel Services",
+    "Supplies & Materials"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which fund type has the highest number of budget records in the dataset?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "General Fund",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_dallasopendata_com_operating_budget.csv')\nresult = str(df['FUNDTYPE'].value_counts().idxmax())",
+   "qid": "nr_dallasopendata_com_operating_budget#6",
+   "pass1": true,
+   "result": "General Fund",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

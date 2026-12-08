@@ -1,0 +1,94 @@
+{
+ "id": "nr_oregon_gov_state_highway_vmt_by_county",
+ "file": "nr_oregon_gov_state_highway_vmt_by_county.xlsx",
+ "questions": [
+  {
+   "question": "how many counties had over 1 billion state highway vehicle miles of travel in 2024?",
+   "sheet": "VMT by County",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.upper().str.strip().eq('COUNTY').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['COUNTY'].notna()]\ndata = data[~data['COUNTY'].astype(str).str.upper().str.contains('TOTAL')]\ncol_2024 = [c for c in data.columns if str(c).split('.')[0] == '2024'][0]\nresult = int((pd.to_numeric(data[col_2024]) > 1_000_000_000).sum())",
+   "qid": "nr_oregon_gov_state_highway_vmt_by_county#1",
+   "pass1": true,
+   "result": 8,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "total 2025 highway vmt for counties under 100 million miles",
+   "sheet": "VMT by County",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "208120080",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.upper().str.strip().eq('COUNTY').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['COUNTY'].notna()]\ndata = data[~data['COUNTY'].astype(str).str.upper().str.contains('TOTAL')]\ncol_2025 = [c for c in data.columns if str(c).split('.')[0] == '2025'][0]\nvals = pd.to_numeric(data[col_2025])\nresult = int(vals[vals < 100_000_000].sum())",
+   "qid": "nr_oregon_gov_state_highway_vmt_by_county#2",
+   "pass1": true,
+   "result": 208120080,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "average county highway vmt in 2022 rounded to nearest integer",
+   "sheet": "VMT by County",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "608807991",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.upper().str.strip().eq('COUNTY').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['COUNTY'].notna()]\ndata = data[~data['COUNTY'].astype(str).str.upper().str.contains('TOTAL')]\ncol_2022 = [c for c in data.columns if str(c).split('.')[0] == '2022'][0]\nvals = pd.to_numeric(data[col_2022])\nresult = int(round(vals.mean()))",
+   "qid": "nr_oregon_gov_state_highway_vmt_by_county#3",
+   "pass1": true,
+   "result": 608807991,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "What was the combined state highway vehicle miles of travel in 2023 for all counties that logged more than 1 billion miles that year?",
+   "sheet": "VMT by County",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "13287649160",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.upper().str.strip().eq('COUNTY').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['COUNTY'].notna()]\ndata = data[~data['COUNTY'].astype(str).str.upper().str.contains('TOTAL')]\ncol_2023 = [c for c in data.columns if str(c).split('.')[0] == '2023'][0]\nvals = pd.to_numeric(data[col_2023])\nresult = int(vals[vals > 1_000_000_000].sum())",
+   "qid": "nr_oregon_gov_state_highway_vmt_by_county#4",
+   "pass1": true,
+   "result": 13287649160,
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Which three Oregon counties had the highest state highway vehicle miles of travel in 2025?",
+   "sheet": "VMT by County",
+   "kind": "top_n",
+   "style": "full",
+   "answer_type": "list",
+   "answer": "[\"MULTNOMAH\", \"MARION\", \"CLACKAMAS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.upper().str.strip().eq('COUNTY').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['COUNTY'].notna()]\ndata = data[~data['COUNTY'].astype(str).str.upper().str.contains('TOTAL')]\ncol_2025 = [c for c in data.columns if str(c).split('.')[0] == '2025'][0]\ndata['vmt'] = pd.to_numeric(data[col_2025])\ntop3 = data.sort_values(by='vmt', ascending=False).head(3)\nresult = top3['COUNTY'].astype(str).str.strip().tolist()",
+   "qid": "nr_oregon_gov_state_highway_vmt_by_county#5",
+   "pass1": true,
+   "result": [
+    "MULTNOMAH",
+    "MARION",
+    "CLACKAMAS"
+   ],
+   "error": null,
+   "reject1": null
+  },
+  {
+   "question": "Between Clackamas County and Washington County, which recorded a higher state highway vehicle miles of travel in 2025?",
+   "sheet": "VMT by County",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "CLACKAMAS",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oregon_gov_state_highway_vmt_by_county.xlsx', sheet_name='VMT by County', header=None)\nheader_idx = df[df.apply(lambda r: r.astype(str).str.upper().str.strip().eq('COUNTY').any(), axis=1)].index[0]\ndf.columns = df.iloc[header_idx]\ndata = df.iloc[header_idx + 1:].copy()\ndata = data[data['COUNTY'].notna()]\ndata['COUNTY_CLEAN'] = data['COUNTY'].astype(str).str.strip().str.upper()\ncol_2025 = [c for c in data.columns if str(c).split('.')[0] == '2025'][0]\nclack = pd.to_numeric(data.loc[data['COUNTY_CLEAN'] == 'CLACKAMAS', col_2025].values[0])\nwash = pd.to_numeric(data.loc[data['COUNTY_CLEAN'] == 'WASHINGTON', col_2025].values[0])\nresult = 'CLACKAMAS' if clack > wash else 'WASHINGTON'",
+   "qid": "nr_oregon_gov_state_highway_vmt_by_county#6",
+   "pass1": true,
+   "result": "CLACKAMAS",
+   "error": null,
+   "reject1": null
+  }
+ ]
+}

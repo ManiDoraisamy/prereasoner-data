@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_cambridgema_g_housing_median_sales_prices.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 24,
+   "cols": 9,
+   "shown_whole": true,
+   "skiprows": 0
+  }
+ ],
+ "chars": 2277
+}

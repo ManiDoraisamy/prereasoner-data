@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_texas_gov_superintendent_salary_reports_by_distric",
+ "answers": [
+  {
+   "id": "nr_data_texas_gov_superintendent_salary_reports_by_distric#1",
+   "answer": "187",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = int((df['Charter Status'] == 'OPEN ENROLLMENT CHARTER').sum())"
+  },
+  {
+   "id": "nr_data_texas_gov_superintendent_salary_reports_by_distric#2",
+   "answer": "5676884",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = int(df['Enrollment'].sum())"
+  },
+  {
+   "id": "nr_data_texas_gov_superintendent_salary_reports_by_distric#3",
+   "answer": "4653.18",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = round(float(df['Enrollment'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_texas_gov_superintendent_salary_reports_by_distric#4",
+   "answer": "206298115",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = int(df['Base Pay'].sum())"
+  },
+  {
+   "id": "nr_data_texas_gov_superintendent_salary_reports_by_distric#5",
+   "answer": "[\"HARRIS COUNTY\", \"DALLAS COUNTY\", \"BEXAR COUNTY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = df['County'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_texas_gov_superintendent_salary_reports_by_distric#6",
+   "answer": "HARRIS COUNTY",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = str(df['County'].value_counts().index[0])"
+  }
+ ]
+}

@@ -1,0 +1,495 @@
+FILE nr_doe_state_wy_us_weekly_unemployment_insurance_claims.xlsx (Excel workbook) with 7 sheet(s): ["Title", "County", "Industry", "Demo", "Current_County", "Current_Industry", "Current_Demographics"]
+
+### Sheet "Title": 23 rows x 1 columns (Excel rows 1..23, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Weekly Unemployment Insurance Claims for Wyoming
+r2: A=Updated December 3, 2026.
+r3: A=Source: Research & Planning, Wyoming Department of Workforce Services.
+r4: A=https://doe.state.wy.us/LMI/UI/weekly_UI_TOC.htm
+r5: A=Prepared by T. Glover, Manager, and M. Moore, Research Supervisor, 12/3/26.
+r6: (blank)
+r7: A=Research & Planning, Wyoming Department of Workforce Services
+r8: A=246 S. Center St.
+r9: A=PO Box 2760
+r10: A=Casper, WY 82602
+r11: A=(307) 473-3807
+r12: A=https://doe.state.wy.us/LMI
+r13: A=DWS-RESEARCHPLANNING@wyo.gov
+r14: (blank)
+r15: A=Definitions
+r16: A=Initial Claima: An initial claim is a claim filed by an unemployed individual after a sepa...
+r17: (blank)
+r18: A=Continued Weeks Claimeda: A person who has already filed an initial claim and who has expe...
+r19: (blank)
+r20: A=Employers: Employers refers to a count of distinct UI accounts with initial and/or continu...
+r21: (blank)
+r22: A=Data from the most current week are preliminary and subject to revision.
+r23: A=aSource: U.S. Bureau of Labor Statistics.
+
+### Sheet "County": 10331 rows x 7 columns (Excel rows 1..10331, columns A..G)
+merged cells: A3:G3, A2:G2, A1:G1, A4:G4
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Table: Weekly Wyoming Unemployment Insurance Claims by County of Claimant Residence, 2019-...
+r2: A=Updated December 3, 2026.
+r3: A=N/D = nondiscloseable due to confidentiality.
+r4: A=Prepared by T. Glover, Research & Planning, WY DWS, 12/3/26.
+r5: (blank)
+r6: A=County | B=Year | C=Week | D=Week Ending | E=Employers | F=Initial Claims | G=Continued Claims
+r7: A=Total | B=2026 | C=47 | D=2026-11-28 | E=1244 | F=311 | G=2258
+r8: A=Albany | B=2026 | C=47 | D=2026-11-28 | E=55 | F=6 | G=65
+r9: A=Big Horn | B=2026 | C=47 | D=2026-11-28 | E=19 | F=10 | G=19
+r10: A=Campbell | B=2026 | C=47 | D=2026-11-28 | E=97 | F=17 | G=107
+r11: A=Carbon | B=2026 | C=47 | D=2026-11-28 | E=34 | F=8 | G=36
+r12: A=Converse | B=2026 | C=47 | D=2026-11-28 | E=26 | F=6 | G=23
+r13: A=Crook | B=2026 | C=47 | D=2026-11-28 | E=10 | F=0 | G=11
+r14: A=Fremont | B=2026 | C=47 | D=2026-11-28 | E=93 | F=22 | G=117
+r15: A=Goshen | B=2026 | C=47 | D=2026-11-28 | E=13 | F=N/D | G=13
+r16: A=Hot Springs | B=2026 | C=47 | D=2026-11-28 | E=14 | F=N/D | G=18
+r17: A=Johnson | B=2026 | C=47 | D=2026-11-28 | E=16 | F=0 | G=22
+r18: A=Laramie | B=2026 | C=47 | D=2026-11-28 | E=202 | F=33 | G=273
+r19: A=Lincoln | B=2026 | C=47 | D=2026-11-28 | E=58 | F=12 | G=55
+r20: A=Natrona | B=2026 | C=47 | D=2026-11-28 | E=212 | F=40 | G=231
+r21: A=Niobrara | B=2026 | C=47 | D=2026-11-28 | E=6 | F=0 | G=9
+r22: A=Park | B=2026 | C=47 | D=2026-11-28 | E=76 | F=18 | G=99
+r23: A=Platte | B=2026 | C=47 | D=2026-11-28 | E=11 | F=N/D | G=10
+r24: A=Sheridan | B=2026 | C=47 | D=2026-11-28 | E=61 | F=10 | G=61
+r25: A=Sublette | B=2026 | C=47 | D=2026-11-28 | E=13 | F=N/D | G=15
+r26: A=Sweetwater | B=2026 | C=47 | D=2026-11-28 | E=129 | F=35 | G=152
+r27: A=Teton | B=2026 | C=47 | D=2026-11-28 | E=95 | F=27 | G=250
+r28: A=Uinta | B=2026 | C=47 | D=2026-11-28 | E=38 | F=5 | G=45
+r29: A=Washakie | B=2026 | C=47 | D=2026-11-28 | E=25 | F=N/D | G=24
+r30: A=Weston | B=2026 | C=47 | D=2026-11-28 | E=8 | F=N/D | G=8
+r31: A=zOther State | B=2026 | C=47 | D=2026-11-28 | E=206 | F=47 | G=595
+r32: A=Total | B=2026 | C=46 | D=2026-11-21 | E=1273 | F=389 | G=2208
+r33: A=Albany | B=2026 | C=46 | D=2026-11-21 | E=60 | F=11 | G=66
+r34: A=Big Horn | B=2026 | C=46 | D=2026-11-21 | E=17 | F=7 | G=15
+r35: A=Campbell | B=2026 | C=46 | D=2026-11-21 | E=105 | F=14 | G=117
+... sampled rows:
+r2337: A=Converse | B=2025 | C=7 | D=2025-02-15 | E=34 | F=5 | G=34
+r2555: A=Weston | B=2024 | C=51 | D=2024-12-21 | E=20 | F=6 | G=26
+r2695: A=Natrona | B=2024 | C=45 | D=2024-11-09 | E=241 | F=46 | G=295
+r2888: A=Crook | B=2024 | C=37 | D=2024-09-14 | E=N/D | F=0 | G=N/D
+r2896: A=Niobrara | B=2024 | C=37 | D=2024-09-14 | E=N/D | F=0 | G=N/D
+r2985: A=Campbell | B=2024 | C=33 | D=2024-08-17 | E=109 | F=20 | G=121
+r3406: A=zOther State | B=2024 | C=17 | D=2024-04-27 | E=206 | F=65 | G=380
+r3416: A=Hot Springs | B=2024 | C=16 | D=2024-04-20 | E=11 | F=N/D | G=10
+r3686: A=Carbon | B=2024 | C=5 | D=2024-02-03 | E=47 | F=8 | G=56
+r3782: A=Total | B=2024 | C=1 | D=2024-01-06 | E=1483 | F=487 | G=2836
+r4370: A=Natrona | B=2023 | C=30 | D=2023-07-29 | E=195 | F=18 | G=226
+r4937: A=Converse | B=2023 | C=7 | D=2023-02-18 | E=29 | F=7 | G=27
+r5264: A=Fremont | B=2022 | C=46 | D=2022-11-19 | E=87 | F=34 | G=118
+r5396: A=Niobrara | B=2022 | C=41 | D=2022-10-15 | E=N/D | F=N/D | G=N/D
+r5408: A=Albany | B=2022 | C=40 | D=2022-10-08 | E=53 | F=12 | G=48
+r5801: A=Sweetwater | B=2022 | C=25 | D=2022-06-25 | E=89 | F=22 | G=97
+r6149: A=Sheridan | B=2022 | C=11 | D=2022-03-19 | E=87 | F=22 | G=117
+r6601: A=Sweetwater | B=2021 | C=45 | D=2021-11-13 | E=93 | F=17 | G=103
+r6631: A=zOther State | B=2021 | C=44 | D=2021-11-06 | E=194 | F=126 | G=362
+r7372: A=Park | B=2021 | C=14 | D=2021-04-10 | E=144 | F=34 | G=203
+r7756: A=zOther State | B=2020 | C=52 | D=2020-12-26 | E=570 | F=133 | G=1215
+r8176: A=Sweetwater | B=2020 | C=35 | D=2020-08-29 | E=429 | F=64 | G=947
+r8745: A=Natrona | B=2020 | C=12 | D=2020-03-21 | E=481 | F=557 | G=524
+r8772: A=Park | B=2020 | C=11 | D=2020-03-14 | E=134 | F=26 | G=188
+r8908: A=Albany | B=2020 | C=5 | D=2020-02-01 | E=70 | F=7 | G=111
+r8971: A=Niobrara | B=2020 | C=3 | D=2020-01-18 | E=N/D | F=0 | G=7
+r9205: A=Weston | B=2019 | C=46 | D=2019-11-16 | E=8 | F=N/D | G=5
+r9288: A=Crook | B=2019 | C=42 | D=2019-10-19 | E=12 | F=N/D | G=12
+r9314: A=Fremont | B=2019 | C=41 | D=2019-10-12 | E=99 | F=24 | G=118
+r9758: A=Albany | B=2019 | C=23 | D=2019-06-08 | E=49 | F=30 | G=42
+... last rows:
+r10324: A=Sheridan | B=2019 | C=1 | D=2019-01-05 | E=101 | F=37 | G=150
+r10325: A=Sublette | B=2019 | C=1 | D=2019-01-05 | E=35 | F=7 | G=42
+r10326: A=Sweetwater | B=2019 | C=1 | D=2019-01-05 | E=144 | F=32 | G=235
+r10327: A=Teton | B=2019 | C=1 | D=2019-01-05 | E=57 | F=11 | G=84
+r10328: A=Uinta | B=2019 | C=1 | D=2019-01-05 | E=57 | F=10 | G=72
+r10329: A=Washakie | B=2019 | C=1 | D=2019-01-05 | E=30 | F=N/D | G=49
+r10330: A=Weston | B=2019 | C=1 | D=2019-01-05 | E=18 | F=N/D | G=16
+r10331: A=zOther State | B=2019 | C=1 | D=2019-01-05 | E=276 | F=86 | G=659
+... column profiles (data rows below Excel row 6):
+  A [County]: {"non_empty": 10325, "distinct": 25, "value_counts": {"Albany": 413, "Big Horn": 413, "Campbell": 413, "Carbon": 413, "Converse": 413, "Crook": 413, "Fremont": 413, "Goshen": 413, "Hot Springs": 413, "Johnson": 413, "Laramie": 413, "Lincoln": 413, "Natrona": 413, "Niobrara": 413, "Park": 413, "Platte": 413, "Sheridan": 413, "Sublette": 413, "Sweetwater": 413, "Teton": 413, "Total": 413, "Uinta": 413, "Washakie": 413, "Weston": 413, "zOther State": 413}}
+  B [Year]: {"non_empty": 10325, "distinct": 8, "value_counts": {"2020": 1325, "2025": 1325, "2019": 1300, "2021": 1300, "2022": 1300, "2023": 1300, "2024": 1300, "2026": 1175}}
+  C [Week]: {"non_empty": 10325, "numeric": 10325, "min": "1", "max": "53", "sum": "272025", "distinct": 53, "top_values": {"20": 225, "1": 200, "10": 200, "11": 200, "12": 200, "13": 200}}
+  D [Week Ending]: {"non_empty": 10325, "date_min": "2019-01-05", "date_max": "2026-11-28", "distinct": 413, "top_values": {"2019-01-05": 25, "2019-01-12": 25, "2019-01-19": 25, "2019-01-26": 25, "2019-02-02": 25, "2019-02-09": 25}}
+  E [Employers]: {"non_empty": 10325, "numeric": 10088, "min": "0", "max": "5478", "sum": "1574919", "distinct": 913, "top_values": {"N/D": 237, "11": 168, "15": 166, "14": 165, "12": 159, "8": 151}}
+  F [Initial Claims]: {"non_empty": 10325, "distinct": 525, "top_values": {"N/D": 2750, "5": 508, "0": 498, "6": 463, "7": 412, "8": 340}}
+  G [Continued Claims]: {"non_empty": 10325, "numeric": 10058, "min": "0", "max": "20827", "sum": "2872376", "distinct": 1237, "top_values": {"N/D": 267, "11": 150, "10": 141, "12": 135, "14": 133, "8": 130}}
+
+### Sheet "Industry": 7027 rows x 7 columns (Excel rows 1..7027, columns A..G)
+merged cells: A2:G2, A4:G4
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Table: Weekly Wyoming Unemployment Insurance Claims by Industry, 2019-2026
+r2: A=Updated December 3, 2026.
+r3: A=aNorth American Industry Classification System.
+r4: A== nondiscloseable due to confidentiality.
+r5: A=Prepared by T. Glover, Research & Planning, WY DWS, 12/3/26.
+r6: A=Industry and NAICSa Code | B=Year | C=Year Week | D=End Date | E=Employers | F=Initial Claims | G=Continued Claims
+r7: A=Total | B=2026 | C=47 | D=2026-11-28 | E=1244 | F=311 | G=2258
+r8: A=11-Agriculture, forestry, fishing and hunting (11) | B=2026 | C=47 | D=2026-11-28 | E=10 | F=5 | G=12
+r9: A=21-Mining, quarrying, and oil and gas extraction (21) | B=2026 | C=47 | D=2026-11-28 | E=54 | F=14 | G=75
+r10: A=22, 48, 49 - Transportation, Warehousing, and Utilities | B=2026 | C=47 | D=2026-11-28 | E=63 | F=18 | G=86
+r11: A=23-Construction (23) | B=2026 | C=47 | D=2026-11-28 | E=216 | F=98 | G=335
+r12: A=31, 32, 33 - Manufacturing | B=2026 | C=47 | D=2026-11-28 | E=50 | F=10 | G=76
+r13: A=42-Wholesale trade (42) | B=2026 | C=47 | D=2026-11-28 | E=47 | F=8 | G=47
+r14: A=44, 45 - Retail Trade | B=2026 | C=47 | D=2026-11-28 | E=96 | F=10 | G=160
+r15: A=51-Information (51) | B=2026 | C=47 | D=2026-11-28 | E=22 | F=N/D | G=25
+r16: A=52, 53 - Financial Activities | B=2026 | C=47 | D=2026-11-28 | E=64 | F=N/D | G=64
+r17: A=54, 55, 56 - Professional and Business Services | B=2026 | C=47 | D=2026-11-28 | E=199 | F=54 | G=246
+r18: A=61-Educational services (61) | B=2026 | C=47 | D=2026-11-28 | E=41 | F=9 | G=54
+r19: A=62-Health care and social assistance (62) | B=2026 | C=47 | D=2026-11-28 | E=122 | F=7 | G=171
+r20: A=71, 72 - Leisure and Hospitality | B=2026 | C=47 | D=2026-11-28 | E=185 | F=63 | G=785
+r21: A=81-Other services, except public administration (81) | B=2026 | C=47 | D=2026-11-28 | E=32 | F=N/D | G=30
+r22: A=92-Public administration (92) | B=2026 | C=47 | D=2026-11-28 | E=42 | F=7 | G=82
+r23: A=999-Unclassified (999) | B=2026 | C=47 | D=2026-11-28 | E=N/D | F=N/D | G=10
+r24: A=Total | B=2026 | C=46 | D=2026-11-21 | E=1273 | F=389 | G=2208
+r25: A=11-Agriculture, forestry, fishing and hunting (11) | B=2026 | C=46 | D=2026-11-21 | E=6 | F=N/D | G=8
+r26: A=21-Mining, quarrying, and oil and gas extraction (21) | B=2026 | C=46 | D=2026-11-21 | E=53 | F=10 | G=76
+r27: A=22, 48, 49 - Transportation, Warehousing, and Utilities | B=2026 | C=46 | D=2026-11-21 | E=68 | F=19 | G=93
+r28: A=23-Construction (23) | B=2026 | C=46 | D=2026-11-21 | E=208 | F=103 | G=279
+r29: A=31, 32, 33 - Manufacturing | B=2026 | C=46 | D=2026-11-21 | E=51 | F=10 | G=79
+r30: A=42-Wholesale trade (42) | B=2026 | C=46 | D=2026-11-21 | E=47 | F=8 | G=45
+r31: A=44, 45 - Retail Trade | B=2026 | C=46 | D=2026-11-21 | E=104 | F=20 | G=161
+r32: A=51-Information (51) | B=2026 | C=46 | D=2026-11-21 | E=23 | F=N/D | G=28
+r33: A=52, 53 - Financial Activities | B=2026 | C=46 | D=2026-11-21 | E=70 | F=11 | G=65
+r34: A=54, 55, 56 - Professional and Business Services | B=2026 | C=46 | D=2026-11-21 | E=206 | F=51 | G=253
+r35: A=61-Educational services (61) | B=2026 | C=46 | D=2026-11-21 | E=31 | F=7 | G=49
+... sampled rows:
+r1186: A=42-Wholesale trade (42) | B=2025 | C=31 | D=2025-08-02 | E=46 | F=5 | G=56
+r1462: A=54, 55, 56 - Professional and Business Services | B=2025 | C=15 | D=2025-04-12 | E=214 | F=33 | G=293
+r1510: A=44, 45 - Retail Trade | B=2025 | C=12 | D=2025-03-22 | E=126 | F=24 | G=180
+r1909: A=92-Public administration (92) | B=2024 | C=41 | D=2024-10-12 | E=44 | F=19 | G=57
+r2486: A=81-Other services, except public administration (81) | B=2024 | C=7 | D=2024-02-17 | E=48 | F=5 | G=50
+r2650: A=51-Information (51) | B=2023 | C=49 | D=2023-12-09 | E=25 | F=N/D | G=39
+r2716: A=42-Wholesale trade (42) | B=2023 | C=45 | D=2023-11-11 | E=44 | F=5 | G=43
+r2722: A=62-Health care and social assistance (62) | B=2023 | C=45 | D=2023-11-11 | E=122 | F=15 | G=149
+r2918: A=23-Construction (23) | B=2023 | C=33 | D=2023-08-19 | E=161 | F=48 | G=275
+r3092: A=51-Information (51) | B=2023 | C=23 | D=2023-06-10 | E=23 | F=N/D | G=23
+r3318: A=71, 72 - Leisure and Hospitality | B=2023 | C=10 | D=2023-03-11 | E=181 | F=67 | G=310
+r3333: A=61-Educational services (61) | B=2023 | C=9 | D=2023-03-04 | E=21 | F=7 | G=26
+r3704: A=51-Information (51) | B=2022 | C=39 | D=2022-10-01 | E=12 | F=N/D | G=12
+r3896: A=71, 72 - Leisure and Hospitality | B=2022 | C=28 | D=2022-07-16 | E=102 | F=26 | G=144
+r4390: A=81-Other services, except public administration (81) | B=2021 | C=51 | D=2021-12-25 | E=39 | F=6 | G=41
+r4404: A=61-Educational services (61) | B=2021 | C=50 | D=2021-12-18 | E=23 | F=N/D | G=31
+r4503: A=51-Information (51) | B=2021 | C=44 | D=2021-11-06 | E=13 | F=N/D | G=14
+r4620: A=42-Wholesale trade (42) | B=2021 | C=37 | D=2021-09-18 | E=54 | F=9 | G=68
+r4675: A=54, 55, 56 - Professional and Business Services | B=2021 | C=34 | D=2021-08-28 | E=133 | F=30 | G=174
+r4897: A=61-Educational services (61) | B=2021 | C=21 | D=2021-05-29 | E=34 | F=27 | G=67
+r5316: A=31, 32, 33 - Manufacturing | B=2020 | C=49 | D=2020-12-05 | E=114 | F=35 | G=250
+r5452: A=31, 32, 33 - Manufacturing | B=2020 | C=41 | D=2020-10-10 | E=126 | F=32 | G=324
+r5770: A=Total | B=2020 | C=22 | D=2020-05-30 | E=5343 | F=2167 | G=19630
+r5916: A=54, 55, 56 - Professional and Business Services | B=2020 | C=14 | D=2020-04-04 | E=458 | F=338 | G=602
+r5968: A=61-Educational services (61) | B=2020 | C=11 | D=2020-03-14 | E=19 | F=N/D | G=23
+r5994: A=22, 48, 49 - Transportation, Warehousing, and Utilities | B=2020 | C=9 | D=2020-02-29 | E=112 | F=31 | G=182
+r6015: A=44, 45 - Retail Trade | B=2020 | C=8 | D=2020-02-22 | E=129 | F=20 | G=190
+r6636: A=999-Unclassified (999) | B=2019 | C=24 | D=2019-06-15 | E=0 | F=0 | G=0
+r6692: A=23-Construction (23) | B=2019 | C=20 | D=2019-05-18 | E=255 | F=57 | G=419
+r6908: A=999-Unclassified (999) | B=2019 | C=8 | D=2019-02-23 | E=0 | F=0 | G=0
+... last rows:
+r7020: A=52, 53 - Financial Activities | B=2019 | C=1 | D=2019-01-05 | E=54 | F=6 | G=58
+r7021: A=54, 55, 56 - Professional and Business Services | B=2019 | C=1 | D=2019-01-05 | E=209 | F=68 | G=400
+r7022: A=61-Educational services (61) | B=2019 | C=1 | D=2019-01-05 | E=26 | F=N/D | G=44
+r7023: A=62-Health care and social assistance (62) | B=2019 | C=1 | D=2019-01-05 | E=112 | F=24 | G=157
+r7024: A=71, 72 - Leisure and Hospitality | B=2019 | C=1 | D=2019-01-05 | E=207 | F=106 | G=584
+r7025: A=81-Other services, except public administration (81) | B=2019 | C=1 | D=2019-01-05 | E=54 | F=12 | G=62
+r7026: A=92-Public administration (92) | B=2019 | C=1 | D=2019-01-05 | E=52 | F=28 | G=167
+r7027: A=999-Unclassified (999) | B=2019 | C=1 | D=2019-01-05 | E=7 | F=0 | G=7
+... column profiles (data rows below Excel row 6):
+  A [Industry and NAICSa Code]: {"non_empty": 7021, "distinct": 17, "value_counts": {"11-Agriculture, forestry, fishing and hunting (11)": 413, "21-Mining, quarrying, and oil and gas extraction (21)": 413, "22, 48, 49 - Transportation, Warehousing, and Utilities": 413, "23-Construction (23)": 413, "31, 32, 33 - Manufacturing": 413, "42-Wholesale trade (42)": 413, "44, 45 - Retail Trade": 413, "51-Information (51)": 413, "52, 53 - Financial Activities": 413, "54, 55, 56 - Professional and Business Services": 413, "61-Educational services (61)": 413, "62-Health care and social assistance (62)": 413, "71, 72 - Leisure and Hospitality": 413, "81-Other services, except public administration (81)": 413, "92-Public administration (92)": 413, "999-Unclassified (999)": 413, "Total": 413}}
+  B [Year]: {"non_empty": 7021, "distinct": 8, "value_counts": {"2020": 901, "2025": 901, "2019": 884, "2021": 884, "2022": 884, "2023": 884, "2024": 884, "2026": 799}}
+  C [Year Week]: {"non_empty": 7021, "numeric": 7021, "min": "1", "max": "53", "sum": "184977", "distinct": 53, "top_values": {"20": 153, "1": 136, "10": 136, "11": 136, "12": 136, "13": 136}}
+  D [End Date]: {"non_empty": 7021, "date_min": "2019-01-05", "date_max": "2026-11-28", "distinct": 413, "top_values": {"2019-01-05": 17, "2019-01-12": 17, "2019-01-19": 17, "2019-01-26": 17, "2019-02-02": 17, "2019-02-09": 17}}
+  E [Employers]: {"non_empty": 7021, "numeric": 6828, "min": "0", "max": "5478", "sum": "1387401", "distinct": 902, "top_values": {"N/D": 193, "49": 93, "41": 84, "0": 82, "39": 81, "46": 78}}
+  F [Initial Claims]: {"non_empty": 7021, "numeric": 5983, "min": "0", "max": "6531", "sum": "472149", "distinct": 544, "top_values": {"N/D": 1038, "5": 304, "6": 274, "9": 237, "7": 233, "0": 230}}
+  G [Continued Claims]: {"non_empty": 7021, "numeric": 6924, "min": "0", "max": "20827", "sum": "2873050", "distinct": 1337, "top_values": {"N/D": 97, "0": 66, "6": 61, "42": 56, "45": 55, "44": 54}}
+
+### Sheet "Demo": 7026 rows x 7 columns (Excel rows 1..7026, columns A..G)
+merged cells: A3:G3, A2:G2, A1:G1, A4:G4
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Table: Weekly Wyoming Unemployment Insurance Claims by Sex and Age, 2019-2026
+r2: A=Updated December 3, 2026.
+r3: A=N/D = nondiscloseable due to confidentiality.
+r4: A=Prepared by T. Glover, Research & Planning, WY DWS, 12/3/26.
+r5: (blank)
+r6: A=Sex and Age | B=Year | C=Year Week | D=End Date | E=Employers | F=Initial Claims | G=Continued Claims
+r7: A=Total | B=2026 | C=47 | D=2026-11-28 | E=1244 | F=311 | G=2258
+r8: A=Female 00 to 19 | B=2026 | C=47 | D=2026-11-28 | E=5 | F=0 | G=5
+r9: A=Female 20 to 24 | B=2026 | C=47 | D=2026-11-28 | E=49 | F=9 | G=69
+r10: A=Female 25 to 34 | B=2026 | C=47 | D=2026-11-28 | E=153 | F=17 | G=233
+r11: A=Female 35 to 44 | B=2026 | C=47 | D=2026-11-28 | E=190 | F=26 | G=224
+r12: A=Female 45 to 54 | B=2026 | C=47 | D=2026-11-28 | E=161 | F=31 | G=175
+r13: A=Female 55 to 64 | B=2026 | C=47 | D=2026-11-28 | E=148 | F=14 | G=170
+r14: A=Female 65+ | B=2026 | C=47 | D=2026-11-28 | E=72 | F=N/D | G=91
+r15: A=Female Total | B=2026 | C=47 | D=2026-11-28 | E=621 | F=99 | G=967
+r16: A=Male 00 to 19 | B=2026 | C=47 | D=2026-11-28 | E=10 | F=N/D | G=10
+r17: A=Male 20 to 24 | B=2026 | C=47 | D=2026-11-28 | E=83 | F=14 | G=102
+r18: A=Male 25 to 34 | B=2026 | C=47 | D=2026-11-28 | E=204 | F=56 | G=291
+r19: A=Male 35 to 44 | B=2026 | C=47 | D=2026-11-28 | E=249 | F=40 | G=309
+r20: A=Male 45 to 54 | B=2026 | C=47 | D=2026-11-28 | E=231 | F=49 | G=248
+r21: A=Male 55 to 64 | B=2026 | C=47 | D=2026-11-28 | E=200 | F=32 | G=222
+r22: A=Male 65+ | B=2026 | C=47 | D=2026-11-28 | E=106 | F=20 | G=109
+r23: A=Male Total | B=2026 | C=47 | D=2026-11-28 | E=797 | F=212 | G=1291
+r24: A=Total | B=2026 | C=46 | D=2026-11-21 | E=1273 | F=389 | G=2208
+r25: A=Female 00 to 19 | B=2026 | C=46 | D=2026-11-21 | E=8 | F=N/D | G=6
+r26: A=Female 20 to 24 | B=2026 | C=46 | D=2026-11-21 | E=51 | F=15 | G=63
+r27: A=Female 25 to 34 | B=2026 | C=46 | D=2026-11-21 | E=161 | F=33 | G=225
+r28: A=Female 35 to 44 | B=2026 | C=46 | D=2026-11-21 | E=208 | F=33 | G=235
+r29: A=Female 45 to 54 | B=2026 | C=46 | D=2026-11-21 | E=161 | F=20 | G=175
+r30: A=Female 55 to 64 | B=2026 | C=46 | D=2026-11-21 | E=152 | F=21 | G=170
+r31: A=Female 65+ | B=2026 | C=46 | D=2026-11-21 | E=74 | F=11 | G=93
+r32: A=Female Total | B=2026 | C=46 | D=2026-11-21 | E=657 | F=135 | G=967
+r33: A=Male 00 to 19 | B=2026 | C=46 | D=2026-11-21 | E=N/D | F=N/D | G=N/D
+r34: A=Male 20 to 24 | B=2026 | C=46 | D=2026-11-21 | E=91 | F=34 | G=93
+r35: A=Male 25 to 34 | B=2026 | C=46 | D=2026-11-21 | E=196 | F=62 | G=275
+... sampled rows:
+r1186: A=Female 65+ | B=2025 | C=31 | D=2025-08-02 | E=61 | F=5 | G=71
+r1462: A=Male 25 to 34 | B=2025 | C=15 | D=2025-04-12 | E=268 | F=53 | G=345
+r1510: A=Female Total | B=2025 | C=12 | D=2025-03-22 | E=666 | F=107 | G=948
+r1909: A=Male Total | B=2024 | C=41 | D=2024-10-12 | E=708 | F=246 | G=800
+r2486: A=Male 65+ | B=2024 | C=7 | D=2024-02-17 | E=208 | F=19 | G=277
+r2650: A=Male 00 to 19 | B=2023 | C=49 | D=2023-12-09 | E=12 | F=N/D | G=10
+r2716: A=Female 65+ | B=2023 | C=45 | D=2023-11-11 | E=49 | F=7 | G=67
+r2722: A=Male 45 to 54 | B=2023 | C=45 | D=2023-11-11 | E=189 | F=44 | G=188
+r2918: A=Female 45 to 54 | B=2023 | C=33 | D=2023-08-19 | E=154 | F=19 | G=167
+r3092: A=Male 00 to 19 | B=2023 | C=23 | D=2023-06-10 | E=N/D | F=0 | G=N/D
+r3318: A=Male 55 to 64 | B=2023 | C=10 | D=2023-03-11 | E=322 | F=39 | G=456
+r3333: A=Male 35 to 44 | B=2023 | C=9 | D=2023-03-04 | E=376 | F=67 | G=521
+r3704: A=Male 00 to 19 | B=2022 | C=39 | D=2022-10-01 | E=6 | F=N/D | G=N/D
+r3896: A=Male 55 to 64 | B=2022 | C=28 | D=2022-07-16 | E=160 | F=23 | G=164
+r4390: A=Male 65+ | B=2021 | C=51 | D=2021-12-25 | E=116 | F=24 | G=130
+r4404: A=Male 35 to 44 | B=2021 | C=50 | D=2021-12-18 | E=319 | F=116 | G=379
+r4503: A=Male 00 to 19 | B=2021 | C=44 | D=2021-11-06 | E=N/D | F=N/D | G=N/D
+r4620: A=Female 65+ | B=2021 | C=37 | D=2021-09-18 | E=41 | F=6 | G=41
+r4675: A=Male 25 to 34 | B=2021 | C=34 | D=2021-08-28 | E=191 | F=48 | G=182
+r4897: A=Male 35 to 44 | B=2021 | C=21 | D=2021-05-29 | E=450 | F=55 | G=566
+r5316: A=Female 55 to 64 | B=2020 | C=49 | D=2020-12-05 | E=368 | F=44 | G=482
+r5452: A=Female 55 to 64 | B=2020 | C=41 | D=2020-10-10 | E=462 | F=72 | G=595
+r5770: A=Female 00 to 19 | B=2020 | C=22 | D=2020-05-30 | E=116 | F=18 | G=136
+r5916: A=Male 25 to 34 | B=2020 | C=14 | D=2020-04-04 | E=1081 | F=930 | G=1375
+r5968: A=Male 35 to 44 | B=2020 | C=11 | D=2020-03-14 | E=456 | F=80 | G=642
+r5994: A=Female 35 to 44 | B=2020 | C=9 | D=2020-02-29 | E=226 | F=21 | G=257
+r6015: A=Female Total | B=2020 | C=8 | D=2020-02-22 | E=772 | F=115 | G=1137
+r6636: A=Total | B=2019 | C=23 | D=2019-06-08 | E=1149 | F=379 | G=1776
+r6692: A=Female 45 to 54 | B=2019 | C=20 | D=2019-05-18 | E=146 | F=19 | G=143
+r6908: A=Total | B=2019 | C=7 | D=2019-02-16 | E=1724 | F=345 | G=3678
+... last rows:
+r7019: A=Male 00 to 19 | B=2019 | C=1 | D=2019-01-05 | E=N/D | F=N/D | G=N/D
+r7020: A=Male 20 to 24 | B=2019 | C=1 | D=2019-01-05 | E=89 | F=29 | G=81
+r7021: A=Male 25 to 34 | B=2019 | C=1 | D=2019-01-05 | E=330 | F=83 | G=487
+r7022: A=Male 35 to 44 | B=2019 | C=1 | D=2019-01-05 | E=377 | F=91 | G=528
+r7023: A=Male 45 to 54 | B=2019 | C=1 | D=2019-01-05 | E=339 | F=85 | G=463
+r7024: A=Male 55 to 64 | B=2019 | C=1 | D=2019-01-05 | E=390 | F=105 | G=550
+r7025: A=Male 65+ | B=2019 | C=1 | D=2019-01-05 | E=182 | F=34 | G=227
+r7026: A=Male Total | B=2019 | C=1 | D=2019-01-05 | E=1150 | F=429 | G=2338
+... column profiles (data rows below Excel row 6):
+  A [Sex and Age]: {"non_empty": 7020, "distinct": 17, "value_counts": {"Female 00 to 19": 413, "Female 20 to 24": 413, "Female 25 to 34": 413, "Female 35 to 44": 413, "Female 45 to 54": 413, "Female 55 to 64": 413, "Female 65+": 413, "Female Total": 413, "Male 00 to 19": 413, "Male 20 to 24": 413, "Male 25 to 34": 413, "Male 35 to 44": 413, "Male 45 to 54": 413, "Male 55 to 64": 413, "Male 65+": 413, "Male Total": 413, "Total": 412}}
+  B [Year]: {"non_empty": 7020, "distinct": 8, "value_counts": {"2020": 901, "2025": 901, "2019": 884, "2021": 884, "2022": 884, "2023": 884, "2024": 884, "2026": 798}}
+  C [Year Week]: {"non_empty": 7020, "numeric": 7020, "min": "1", "max": "53", "sum": "184940", "distinct": 53, "top_values": {"20": 153, "1": 136, "10": 136, "11": 136, "12": 136, "13": 136}}
+  D [End Date]: {"non_empty": 7020, "date_min": "2019-01-05", "date_max": "2026-11-28", "distinct": 413, "top_values": {"2019-01-05": 17, "2019-01-12": 17, "2019-01-19": 17, "2019-01-26": 17, "2019-02-02": 17, "2019-02-09": 17}}
+  E [Employers]: {"non_empty": 7020, "numeric": 6568, "min": "0", "max": "5478", "sum": "2617310", "distinct": 1382, "top_values": {"N/D": 452, "5": 80, "6": 51, "160": 41, "159": 39, "168": 38}}
+  F [Initial Claims]: {"non_empty": 7020, "numeric": 6330, "min": "0", "max": "6531", "sum": "711273", "distinct": 650, "top_values": {"N/D": 690, "0": 134, "25": 122, "7": 118, "23": 117, "21": 116}}
+  G [Continued Claims]: {"non_empty": 7020, "numeric": 6460, "min": "0", "max": "20827", "sum": "4308534", "distinct": 1748, "top_values": {"N/D": 560, "5": 46, "0": 37, "199": 34, "155": 33, "195": 31}}
+
+### Sheet "Current_County": 95 rows x 8 columns (Excel rows 1..95, columns A..H)
+merged cells: G35:H35, E35:F35, A3:H3, E6:F6, A95:H95, A2:H2, G6:H6, A1:H1, B5:H5, B34:H34, G64:H64, E64:F64, B63:H63
+(whole sheet shown; Excel row numbers)
+r1: A=Table 1: Most Recent Unemployment Insurance Claims Data for Wyoming by County of Residence...
+r2: A=Week ending November 28, 2026, is referred to as 2026 Week 47.
+r3: A=Updated December 3, 2026.
+r4: (blank)
+r5: B=Number of Employers
+r6: B=Current Weekp | C=Previous Week | D=Year Ago | E=Over-the-Week Change | G=Over-the-Year Change
+r7: A=County | B=2026 Week 47 | C=2026 Week 46 | D=2025 Week 47 | E=N | F=% | G=N | H=%
+r8: A=Total | B=1244 | C=1273 | D=1410 | E=-29 | F=-2.278083268 | G=-166 | H=-11.77304965
+r9: A=Albany | B=55 | C=60 | D=59 | E=-5 | F=-8.333333333 | G=-4 | H=-6.779661017
+r10: A=Big Horn | B=19 | C=17 | D=23 | E=2 | F=11.76470588 | G=-4 | H=-17.39130435
+r11: A=Campbell | B=97 | C=105 | D=116 | E=-8 | F=-7.619047619 | G=-19 | H=-16.37931034
+r12: A=Carbon | B=34 | C=32 | D=41 | E=2 | F=6.25 | G=-7 | H=-17.07317073
+r13: A=Converse | B=26 | C=20 | D=33 | E=6 | F=30 | G=-7 | H=-21.21212121
+r14: A=Crook | B=10 | C=11 | D=15 | E=-1 | F=-9.090909091 | G=-5 | H=-33.33333333
+r15: A=Fremont | B=93 | C=85 | D=100 | E=8 | F=9.411764706 | G=-7 | H=-7
+r16: A=Goshen | B=13 | C=15 | D=18 | E=-2 | F=-13.33333333 | G=-5 | H=-27.77777778
+r17: A=Hot Springs | B=14 | C=15 | D=13 | E=-1 | F=-6.666666667 | G=1 | H=7.692307692
+r18: A=Johnson | B=16 | C=15 | D=17 | E=1 | F=6.666666667 | G=-1 | H=-5.882352941
+r19: A=Laramie | B=202 | C=217 | D=253 | E=-15 | F=-6.912442396 | G=-51 | H=-20.15810277
+r20: A=Lincoln | B=58 | C=55 | D=50 | E=3 | F=5.454545455 | G=8 | H=16
+r21: A=Natrona | B=212 | C=209 | D=242 | E=3 | F=1.435406699 | G=-30 | H=-12.39669421
+r22: A=Niobrara | B=6 | C=5 | D=6 | E=1 | F=20 | G=0 | H=0
+r23: A=Park | B=76 | C=75 | D=91 | E=1 | F=1.333333333 | G=-15 | H=-16.48351648
+r24: A=Platte | B=11 | C=12 | D=30 | E=-1 | F=-8.333333333 | G=-19 | H=-63.33333333
+r25: A=Sheridan | B=61 | C=61 | D=67 | E=0 | F=0 | G=-6 | H=-8.955223881
+r26: A=Sublette | B=13 | C=13 | D=25 | E=0 | F=0 | G=-12 | H=-48
+r27: A=Sweetwater | B=129 | C=124 | D=127 | E=5 | F=4.032258065 | G=2 | H=1.57480315
+r28: A=Teton | B=95 | C=93 | D=96 | E=2 | F=2.150537634 | G=-1 | H=-1.041666667
+r29: A=Uinta | B=38 | C=41 | D=47 | E=-3 | F=-7.317073171 | G=-9 | H=-19.14893617
+r30: A=Washakie | B=25 | C=24 | D=20 | E=1 | F=4.166666667 | G=5 | H=25
+r31: A=Weston | B=8 | C=8 | D=16 | E=0 | F=0 | G=-8 | H=-50
+r32: A=Other State | B=206 | C=210 | D=247 | E=-4 | F=-1.904761905 | G=-41 | H=-16.59919028
+r33: (blank)
+r34: B=Initial Claims
+r35: B=Current Weekp | C=Previous Week | D=Year Ago | E=Over-the-Week Change | G=Over-the-Year Change
+r36: A=County | B=2026 Week 47 | C=2026 Week 46 | D=2025 Week 47 | E=N | F=% | G=N | H=%
+r37: A=Total | B=311 | C=389 | D=499 | E=-78 | F=-20.05141388 | G=-188 | H=-37.6753507
+r38: A=Albany | B=6 | C=11 | D=8 | E=-5 | F=-45.45454545 | G=-2 | H=-25
+r39: A=Big Horn | B=10 | C=7 | D=N/D | E=3 | F=42.85714286 | G=N/D | H=N/D
+r40: A=Campbell | B=17 | C=14 | D=26 | E=3 | F=21.42857143 | G=-9 | H=-34.61538462
+r41: A=Carbon | B=8 | C=N/D | D=11 | E=N/D | F=N/D | G=-3 | H=-27.27272727
+r42: A=Converse | B=6 | C=N/D | D=8 | E=N/D | F=N/D | G=-2 | H=-25
+r43: A=Crook | B=0 | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D
+r44: A=Fremont | B=22 | C=23 | D=24 | E=-1 | F=-4.347826087 | G=-2 | H=-8.333333333
+r45: A=Goshen | B=N/D | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D
+r46: A=Hot Springs | B=N/D | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D
+r47: A=Johnson | B=0 | C=N/D | D=7 | E=N/D | F=N/D | G=-7 | H=-100
+r48: A=Laramie | B=33 | C=58 | D=70 | E=-25 | F=-43.10344828 | G=-37 | H=-52.85714286
+r49: A=Lincoln | B=12 | C=15 | D=15 | E=-3 | F=-20 | G=-3 | H=-20
+r50: A=Natrona | B=40 | C=32 | D=48 | E=8 | F=25 | G=-8 | H=-16.66666667
+r51: A=Niobrara | B=0 | C=0 | D=N/D | E=0 | F=0 | G=N/D | H=N/D
+r52: A=Park | B=18 | C=24 | D=28 | E=-6 | F=-25 | G=-10 | H=-35.71428571
+r53: A=Platte | B=N/D | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D
+r54: A=Sheridan | B=10 | C=12 | D=15 | E=-2 | F=-16.66666667 | G=-5 | H=-33.33333333
+r55: A=Sublette | B=N/D | C=N/D | D=0 | E=N/D | F=N/D | G=N/D | H=N/D
+r56: A=Sweetwater | B=35 | C=33 | D=39 | E=2 | F=6.060606061 | G=-4 | H=-10.25641026
+r57: A=Teton | B=27 | C=36 | D=49 | E=-9 | F=-25 | G=-22 | H=-44.89795918
+r58: A=Uinta | B=5 | C=N/D | D=13 | E=N/D | F=N/D | G=-8 | H=-61.53846154
+r59: A=Washakie | B=N/D | C=5 | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D
+r60: A=Weston | B=N/D | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D
+r61: A=Other State | B=47 | C=90 | D=115 | E=-43 | F=-47.77777778 | G=-68 | H=-59.13043478
+r62: (blank)
+r63: B=Continued Weeks Claimed
+r64: B=Current Weekp | C=Previous Week | D=Year Ago | E=Over-the-Week Change | G=Over-the-Year Change
+r65: A=County | B=2026 Week 47 | C=2026 Week 46 | D=2025 Week 47 | E=N | F=% | G=N | H=%
+r66: A=Total | B=2258 | C=2208 | D=2600 | E=50 | F=2.264492754 | G=-342 | H=-13.15384615
+r67: A=Albany | B=65 | C=66 | D=63 | E=-1 | F=-1.515151515 | G=2 | H=3.174603175
+r68: A=Big Horn | B=19 | C=15 | D=22 | E=4 | F=26.66666667 | G=-3 | H=-13.63636364
+r69: A=Campbell | B=107 | C=117 | D=130 | E=-10 | F=-8.547008547 | G=-23 | H=-17.69230769
+r70: A=Carbon | B=36 | C=36 | D=38 | E=0 | F=0 | G=-2 | H=-5.263157895
+r71: A=Converse | B=23 | C=20 | D=31 | E=3 | F=15 | G=-8 | H=-25.80645161
+r72: A=Crook | B=11 | C=11 | D=N/D | E=0 | F=0 | G=N/D | H=N/D
+r73: A=Fremont | B=117 | C=112 | D=138 | E=5 | F=4.464285714 | G=-21 | H=-15.2173913
+r74: A=Goshen | B=13 | C=14 | D=20 | E=-1 | F=-7.142857143 | G=-7 | H=-35
+r75: A=Hot Springs | B=18 | C=15 | D=14 | E=3 | F=20 | G=4 | H=28.57142857
+r76: A=Johnson | B=22 | C=17 | D=14 | E=5 | F=29.41176471 | G=8 | H=57.14285714
+r77: A=Laramie | B=273 | C=276 | D=332 | E=-3 | F=-1.086956522 | G=-59 | H=-17.77108434
+r78: A=Lincoln | B=55 | C=50 | D=51 | E=5 | F=10 | G=4 | H=7.843137255
+r79: A=Natrona | B=231 | C=234 | D=291 | E=-3 | F=-1.282051282 | G=-60 | H=-20.6185567
+r80: A=Niobrara | B=9 | C=7 | D=N/D | E=2 | F=28.57142857 | G=N/D | H=N/D
+r81: A=Park | B=99 | C=92 | D=109 | E=7 | F=7.608695652 | G=-10 | H=-9.174311927
+r82: A=Platte | B=10 | C=11 | D=28 | E=-1 | F=-9.090909091 | G=-18 | H=-64.28571429
+r83: A=Sheridan | B=61 | C=58 | D=67 | E=3 | F=5.172413793 | G=-6 | H=-8.955223881
+r84: A=Sublette | B=15 | C=12 | D=30 | E=3 | F=25 | G=-15 | H=-50
+r85: A=Sweetwater | B=152 | C=146 | D=184 | E=6 | F=4.109589041 | G=-32 | H=-17.39130435
+r86: A=Teton | B=250 | C=254 | D=270 | E=-4 | F=-1.57480315 | G=-20 | H=-7.407407407
+r87: A=Uinta | B=45 | C=51 | D=46 | E=-6 | F=-11.76470588 | G=-1 | H=-2.173913043
+r88: A=Washakie | B=24 | C=22 | D=22 | E=2 | F=9.090909091 | G=2 | H=9.090909091
+r89: A=Weston | B=8 | C=7 | D=19 | E=1 | F=14.28571429 | G=-11 | H=-57.89473684
+r90: A=Other State | B=595 | C=565 | D=663 | E=30 | F=5.309734513 | G=-68 | H=-10.25641026
+r91: (blank)
+r92: A=pPreliminary and subject to revision.
+r93: A=N/D = Not discloseable due to confidentiality.
+r94: A=Source: Wyoming Unemployment Insurance Claims.
+r95: A=Prepared by T. Glover and M. Moore, Research & Planning, WY DWS, 12/3/26.
+
+### Sheet "Current_Industry": 71 rows x 8 columns (Excel rows 1..71, columns A..H)
+merged cells: E6:F6, B26:H26, A2:H2, G27:H27, E27:F27, B47:H47, G6:H6, A1:H1, E48:F48, B5:H5, G48:H48
+(whole sheet shown; Excel row numbers)
+r1: A=Table 2: Most Recent Unemployment Insurance Claims Data for Wyoming by Industry, 2025 Week...
+r2: A=Week ending November 28, 2026, is referred to as 2026 Week 47.
+r3: A=Updated December 3, 2026.
+r4: (blank)
+r5: B=Number of Employers
+r6: B=Current Weekp | C=Previous Week | D=Year Ago | E=Over-the-Week Change | G=Over-the-Year Change
+r7: A=Industry and NAICS Code | B=2026 Week 47 | C=2026 Week 46 | D=2025 Week 47 | E=N | F=% | G=N | H=%
+r8: A=Total | B=1244 | C=1273 | D=1410 | E=-29 | F=-2.278083268 | G=-166 | H=-11.77304965
+r9: A=11-Agriculture, forestry, fishing and hunting (11) | B=N/D | C=N/D | D=12 | E=N/D | F=N/D | G=N/D | H=N/D
+r10: A=21-Mining, quarrying, and oil and gas extraction (21) | B=54 | C=53 | D=88 | E=1 | F=1.886792453 | G=-34 | H=-38.63636364
+r11: A=22, 48, 49 - Transportation, Warehousing, and Utilities | B=63 | C=68 | D=74 | E=-5 | F=-7.352941176 | G=-11 | H=-14.86486486
+r12: A=23-Construction (23) | B=216 | C=208 | D=261 | E=8 | F=3.846153846 | G=-45 | H=-17.24137931
+r13: A=31, 32, 33 - Manufacturing | B=50 | C=51 | D=47 | E=-1 | F=-1.960784314 | G=3 | H=6.382978723
+r14: A=42-Wholesale trade (42) | B=47 | C=47 | D=66 | E=0 | F=0 | G=-19 | H=-28.78787879
+r15: A=44, 45 - Retail Trade | B=96 | C=104 | D=103 | E=-8 | F=-7.692307692 | G=-7 | H=-6.796116505
+r16: A=51-Information (51) | B=22 | C=23 | D=30 | E=-1 | F=-4.347826087 | G=-8 | H=-26.66666667
+r17: A=52, 53 - Financial Activities | B=64 | C=70 | D=61 | E=-6 | F=-8.571428571 | G=3 | H=4.918032787
+r18: A=54, 55, 56 - Professional and Business Services | B=199 | C=206 | D=219 | E=-7 | F=-3.398058252 | G=-20 | H=-9.132420091
+r19: A=61-Educational services (61) | B=41 | C=31 | D=30 | E=10 | F=32.25806452 | G=11 | H=36.66666667
+r20: A=62-Health care and social assistance (62) | B=122 | C=134 | D=128 | E=-12 | F=-8.955223881 | G=-6 | H=-4.6875
+r21: A=71, 72 - Leisure and Hospitality | B=185 | C=188 | D=194 | E=-3 | F=-1.595744681 | G=-9 | H=-4.639175258
+r22: A=81-Other services, except public administration (81) | B=32 | C=36 | D=48 | E=-4 | F=-11.11111111 | G=-16 | H=-33.33333333
+r23: A=92-Public administration (92) | B=42 | C=46 | D=49 | E=-4 | F=-8.695652174 | G=-7 | H=-14.28571429
+r24: A=999-Unclassified (999) | B=N/D | C=N/D | D=6 | E=N/D | F=N/D | G=N/D | H=N/D
+r25: (blank)
+r26: B=Initial Claims
+r27: B=Current Weekp | C=Previous Week | D=Year Ago | E=Over-the-Week Change | G=Over-the-Year Change
+r28: A=Industry and NAICS Code | B=2026 Week 47 | C=2026 Week 46 | D=2025 Week 47 | E=N | F=% | G=N | H=%
+r29: A=Total | B=311 | C=389 | D=499 | E=-78 | F=-20.05141388 | G=-188 | H=-37.6753507
+r30: A=11-Agriculture, forestry, fishing and hunting (11) | B=5 | C=N/D | D=7 | E=N/D | F=N/D | G=-2 | H=-28.57142857
+r31: A=21-Mining, quarrying, and oil and gas extraction (21) | B=14 | C=10 | D=27 | E=4 | F=40 | G=-13 | H=-48.14814815
+r32: A=22, 48, 49 - Transportation, Warehousing, and Utilities | B=18 | C=19 | D=12 | E=-1 | F=-5.263157895 | G=6 | H=50
+r33: A=23-Construction (23) | B=98 | C=103 | D=150 | E=-5 | F=-4.854368932 | G=-52 | H=-34.66666667
+r34: A=31, 32, 33 - Manufacturing | B=10 | C=10 | D=9 | E=0 | F=0 | G=1 | H=11.11111111
+r35: A=42-Wholesale trade (42) | B=8 | C=8 | D=7 | E=0 | F=0 | G=1 | H=14.28571429
+r36: A=44, 45 - Retail Trade | B=10 | C=20 | D=30 | E=-10 | F=-50 | G=-20 | H=-66.66666667
+r37: A=51-Information (51) | B=N/D | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D
+r38: A=52, 53 - Financial Activities | B=N/D | C=11 | D=11 | E=N/D | F=N/D | G=N/D | H=N/D
+r39: A=54, 55, 56 - Professional and Business Services | B=54 | C=51 | D=56 | E=3 | F=5.882352941 | G=-2 | H=-3.571428571
+r40: A=61-Educational services (61) | B=9 | C=7 | D=8 | E=2 | F=28.57142857 | G=1 | H=12.5
+r41: A=62-Health care and social assistance (62) | B=7 | C=24 | D=23 | E=-17 | F=-70.83333333 | G=-16 | H=-69.56521739
+r42: A=71, 72 - Leisure and Hospitality | B=63 | C=102 | D=117 | E=-39 | F=-38.23529412 | G=-54 | H=-46.15384615
+r43: A=81-Other services, except public administration (81) | B=N/D | C=N/D | D=12 | E=N/D | F=N/D | G=N/D | H=N/D
+r44: A=92-Public administration (92) | B=7 | C=15 | D=24 | E=-8 | F=-53.33333333 | G=-17 | H=-70.83333333
+r45: A=999-Unclassified (999) | B=N/D | C=N/D | D=N/D | E=N/D | F=N/D | G=N/D | H=N/D
+r46: (blank)
+r47: B=Continued Weeks Claimed
+r48: B=Current Weekp | C=Previous Week | D=Year Ago | E=Over-the-Week Change | G=Over-the-Year Change
+r49: A=Industry and NAICS Code | B=2026 Week 47 | C=2026 Week 46 | D=2025 Week 47 | E=N | F=% | G=N | H=%
+r50: A=Total | B=2258 | C=2208 | D=2600 | E=50 | F=2.264492754 | G=-342 | H=-13.15384615
+r51: A=11-Agriculture, forestry, fishing and hunting (11) | B=12 | C=8 | D=7 | E=4 | F=50 | G=5 | H=71.42857143
+r52: A=21-Mining, quarrying, and oil and gas extraction (21) | B=75 | C=76 | D=122 | E=-1 | F=-1.315789474 | G=-47 | H=-38.52459016
+r53: A=22, 48, 49 - Transportation, Warehousing, and Utilities | B=86 | C=93 | D=94 | E=-7 | F=-7.52688172 | G=-8 | H=-8.510638298
+r54: A=23-Construction (23) | B=335 | C=279 | D=464 | E=56 | F=20.07168459 | G=-129 | H=-27.80172414
+r55: A=31, 32, 33 - Manufacturing | B=76 | C=79 | D=98 | E=-3 | F=-3.797468354 | G=-22 | H=-22.44897959
+r56: A=42-Wholesale trade (42) | B=47 | C=45 | D=73 | E=2 | F=4.444444444 | G=-26 | H=-35.61643836
+r57: A=44, 45 - Retail Trade | B=160 | C=161 | D=162 | E=-1 | F=-0.6211180124 | G=-2 | H=-1.234567901
+r58: A=51-Information (51) | B=25 | C=28 | D=34 | E=-3 | F=-10.71428571 | G=-9 | H=-26.47058824
+r59: A=52, 53 - Financial Activities | B=64 | C=65 | D=60 | E=-1 | F=-1.538461538 | G=4 | H=6.666666667
+r60: A=54, 55, 56 - Professional and Business Services | B=246 | C=253 | D=307 | E=-7 | F=-2.766798419 | G=-61 | H=-19.86970684
+r61: A=61-Educational services (61) | B=54 | C=49 | D=47 | E=5 | F=10.20408163 | G=7 | H=14.89361702
+r62: A=62-Health care and social assistance (62) | B=171 | C=172 | D=174 | E=-1 | F=-0.5813953488 | G=-3 | H=-1.724137931
+r63: A=71, 72 - Leisure and Hospitality | B=785 | C=771 | D=800 | E=14 | F=1.815823606 | G=-15 | H=-1.875
+r64: A=81-Other services, except public administration (81) | B=30 | C=34 | D=51 | E=-4 | F=-11.76470588 | G=-21 | H=-41.17647059
+r65: A=92-Public administration (92) | B=82 | C=82 | D=97 | E=0 | F=0 | G=-15 | H=-15.46391753
+r66: A=999-Unclassified (999) | B=10 | C=13 | D=10 | E=-3 | F=-23.07692308 | G=0 | H=0
+r67: (blank)
+r68: A=pPreliminary and subject to revision.
+r69: A== Not discloseable due to confidentiality.
+r70: A=Source: Wyoming Unemployment Insurance Claims.
+r71: A=Prepared by T. Glover and M. Moore, Research & Planning, WY DWS, 12/3/26.
+
+### Sheet "Current_Demographics": 29 rows x 10 columns (Excel rows 1..29, columns A..J)
+merged cells: B15:J15, H16:J16, A1:J1, B5:D5, E5:G5, H5:J5, B4:J4, B16:D16, E16:G16
+(whole sheet shown; Excel row numbers)
+r1: A=Table 3: Selected Demographics of Wyoming Unemployment Insurance Benefit Claimants for the...
+r2: A=Updated December 3, 2026.
+r3: (blank)
+r4: B=Initial Claims
+r5: B=Female | E=Male | H=Total
+r6: A=Age | B=N | C=Column % | D=Row % | E=N | F=Column % | G=Row % | H=N | I=Column % | J=Row %
+r7: A=<25 | B=9 | C=9.090909091 | D=37.5 | E=15 | F=7.075471698 | G=62.5 | H=24 | I=7.717041801 | J=100
+r8: A=25-34 | B=17 | C=17.17171717 | D=23.28767123 | E=56 | F=26.41509434 | G=76.71232877 | H=73 | I=23.47266881 | J=100
+r9: A=35-44 | B=26 | C=26.26262626 | D=39.39393939 | E=40 | F=18.86792453 | G=60.60606061 | H=66 | I=21.22186495 | J=100
+r10: A=45-54 | B=31 | C=31.31313131 | D=38.75 | E=49 | F=23.11320755 | G=61.25 | H=80 | I=25.72347267 | J=100
+r11: A=55-64 | B=14 | C=14.14141414 | D=30.43478261 | E=32 | F=15.09433962 | G=69.56521739 | H=46 | I=14.79099678 | J=100
+r12: A=65+ | B=2 | C=2.02020202 | D=9.090909091 | E=20 | F=9.433962264 | G=90.90909091 | H=22 | I=7.073954984 | J=100
+r13: A=Total | B=99 | C=100 | D=31.83279743 | E=212 | F=100 | G=68.16720257 | H=311 | I=100 | J=100
+r14: (blank)
+r15: B=Continued Claims
+r16: B=Female | E=Male | H=Total
+r17: A=Age | B=N | C=Column % | D=Row % | E=N | F=Column % | G=Row % | H=N | I=Column % | J=Row %
+r18: A=<25 | B=74 | C=7.652533609 | D=39.78494624 | E=112 | F=8.675445391 | G=60.21505376 | H=186 | I=8.237378211 | J=100
+r19: A=25-34 | B=233 | C=24.09513961 | D=44.46564885 | E=291 | F=22.54066615 | G=55.53435115 | H=524 | I=23.20637733 | J=100
+r20: A=35-44 | B=224 | C=23.16442606 | D=42.02626642 | E=309 | F=23.93493416 | G=57.97373358 | H=533 | I=23.60496014 | J=100
+r21: A=45-54 | B=175 | C=18.09720786 | D=41.37115839 | E=248 | F=19.20991479 | G=58.62884161 | H=423 | I=18.73339238 | J=100
+r22: A=55-64 | B=170 | C=17.58014478 | D=43.36734694 | E=222 | F=17.19597211 | G=56.63265306 | H=392 | I=17.36049601 | J=100
+r23: A=65+ | B=91 | C=9.410548087 | D=45.5 | E=109 | F=8.44306739 | G=54.5 | H=200 | I=8.857395926 | J=100
+r24: A=Total | B=967 | C=100 | D=42.8255093 | E=1291 | F=100 | G=57.1744907 | H=2258 | I=100 | J=100
+r25: (blank)
+r26: A=pPreliminary and subject to revision.
+r27: A== Not discloseable due to confidentiality.
+r28: A=Source: Wyoming Unemployment Insurance Claims.
+r29: A=Prepared by T. Glover and M. Moore, Research & Planning, WY DWS, 12/3/26.

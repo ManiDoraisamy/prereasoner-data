@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_kingcounty_go_2011_general_election_results_by_precinc.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 333273,
+   "cols": 9,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 13518
+}

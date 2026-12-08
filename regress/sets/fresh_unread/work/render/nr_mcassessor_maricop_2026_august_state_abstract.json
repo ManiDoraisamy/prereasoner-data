@@ -1,0 +1,36 @@
+{
+ "file": "nr_mcassessor_maricop_2026_august_state_abstract.xlsx",
+ "sheets": [
+  {
+   "name": "Tax Authority",
+   "rows": 4964,
+   "cols": 7,
+   "shown_whole": false
+  },
+  {
+   "name": "Tax Area",
+   "rows": 2368,
+   "cols": 6,
+   "shown_whole": false
+  },
+  {
+   "name": "Legal Class",
+   "rows": 115,
+   "cols": 5,
+   "shown_whole": true
+  },
+  {
+   "name": "Tax Authority by Legal Class",
+   "rows": 34788,
+   "cols": 8,
+   "shown_whole": false
+  },
+  {
+   "name": "Tax Authority by Legal-DOR",
+   "rows": 34788,
+   "cols": 9,
+   "shown_whole": false
+  }
+ ],
+ "chars": 36806
+}

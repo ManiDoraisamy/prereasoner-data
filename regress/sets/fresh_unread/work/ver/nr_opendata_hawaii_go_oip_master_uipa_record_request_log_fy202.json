@@ -1,0 +1,35 @@
+{
+ "id": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202",
+ "answers": [
+  {
+   "id": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#1",
+   "answer": "3",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\nlawsuit_col = [c for c in df.columns if 'lawsuit' in str(c).lower()][0]\nresult = int((pd.to_numeric(df[lawsuit_col], errors='coerce') >= 1).sum())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#2",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\ndept_col = [c for c in df.columns if 'department' in str(c).lower()][0]\nrec_col = [c for c in df.columns if 'received requests' in str(c).lower()][0]\nsub = df[df[dept_col].astype(str).str.contains('ACCOUNTING_AND_GENERAL_SERVICES', case=False, na=False)]\nresult = float(pd.to_numeric(sub[rec_col], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#3",
+   "answer": "67",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\ndept_col = [c for c in df.columns if 'department' in str(c).lower()][0]\nrec_col = [c for c in df.columns if 'received requests' in str(c).lower()][0]\nsub = df[df[dept_col].astype(str).str.contains('AGRICULTURE', case=False, na=False)]\nresult = int(pd.to_numeric(sub[rec_col], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#4",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\ndept_col = [c for c in df.columns if 'department' in str(c).lower()][0]\ncomplex_col = [c for c in df.columns if 'complex requests' in str(c).lower()][0]\nsub = df[df[dept_col].astype(str).str.contains('ACCOUNTING_AND_GENERAL_SERVICES', case=False, na=False)]\nresult = int(pd.to_numeric(sub[complex_col], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#5",
+   "answer": "SOH/ AGRICULTURE/ PESTICIDES BR/ AGRPIPEST",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\ndept_col = [c for c in df.columns if 'department' in str(c).lower()][0]\nagency_col = [c for c in df.columns if 'agency' in str(c).lower()][0]\nrec_col = [c for c in df.columns if 'received requests' in str(c).lower()][0]\nsub = df[df[dept_col].astype(str).str.contains('AGRICULTURE', case=False, na=False)].copy()\nsub['req_num'] = pd.to_numeric(sub[rec_col], errors='coerce')\nresult = str(sub.loc[sub['req_num'].idxmax(), agency_col])"
+  },
+  {
+   "id": "nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_opendata_hawaii_go_oip_master_uipa_record_request_log_fy202.xlsx', sheet_name='UIPA Request Log')\ndept_col = [c for c in df.columns if 'department' in str(c).lower()][0]\npersonal_col = [c for c in df.columns if 'personal records' in str(c).lower()][0]\nsub = df[df[dept_col].astype(str).str.contains('AGRICULTURE', case=False, na=False)]\ntotal_personal = pd.to_numeric(sub[personal_col], errors='coerce').sum()\nresult = 'yes' if total_personal > 0 else 'no'"
+  }
+ ]
+}

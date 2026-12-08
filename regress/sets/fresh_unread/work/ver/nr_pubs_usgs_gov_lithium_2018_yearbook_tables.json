@@ -1,0 +1,25 @@
+{
+ "id": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables",
+ "answers": [
+  {
+   "id": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables#1",
+   "answer": "17065",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx', sheet_name='T3', header=None)\n\nstart_idx = df[df[0].astype(str).str.contains('Lithium carbonate:', case=False, na=False)].index[0] + 1\nend_idx = df.iloc[start_idx:][df.iloc[start_idx:, 0].astype(str).str.contains('Total', case=False, na=False)].index[0]\n\nsub_df = df.iloc[start_idx:end_idx].copy()\nsub_df[6] = pd.to_numeric(sub_df[6], errors='coerce').fillna(0)\nresult = float(sub_df[sub_df[6] >= 500][6].sum())"
+  },
+  {
+   "id": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables#4",
+   "answer": "67383",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx', sheet_name='T4', header=None)\n\nchile_idx = df[df[0].astype(str).str.strip().str.lower() == 'chile:'].index[0]\ncarb_row = df.iloc[chile_idx + 1]\n\nvals = [pd.to_numeric(carb_row[c]) for c in [2, 4, 6, 8, 10]]\nresult = sum(vals) / len(vals)"
+  },
+  {
+   "id": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables#5",
+   "answer": "[\"Argentina\", \"Chile\", \"China\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx', sheet_name='T3', header=None)\n\nstart_idx = df[df[0].astype(str).str.contains('Lithium carbonate:', case=False, na=False)].index[0] + 1\nend_idx = df.iloc[start_idx:][df.iloc[start_idx:, 0].astype(str).str.contains('Total', case=False, na=False)].index[0]\n\nsub_df = df.iloc[start_idx:end_idx].copy()\nsub_df = sub_df[~sub_df[0].astype(str).str.contains('Other', case=False, na=False)]\nsub_df['val'] = pd.to_numeric(sub_df[6], errors='coerce').fillna(0)\ntop3 = sub_df.sort_values(by='val', ascending=False).head(3)\nresult = top3[0].str.strip().tolist()"
+  },
+  {
+   "id": "nr_pubs_usgs_gov_lithium_2018_yearbook_tables#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx', sheet_name='T1', header=None)\n\nexp_row = df[df[0].astype(str).str.contains('Exports', case=False, na=False)].iloc[0]\nimp_row = df[df[0].astype(str).str.contains('Imports', case=False, na=False)].iloc[0]\n\nheader_row = df[df.isin([2018, '2018']).any(axis=1)].index[0]\ncol_2018 = df.iloc[header_row][df.iloc[header_row].astype(str).str.contains('2018')].index[0]\n\nexp_val = pd.to_numeric(exp_row[col_2018])\nimp_val = pd.to_numeric(imp_row[col_2018])\n\nresult = \"yes\" if imp_val > exp_val else \"no\""
+  }
+ ]
+}

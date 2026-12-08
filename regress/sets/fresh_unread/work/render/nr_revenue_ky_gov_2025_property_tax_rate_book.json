@@ -1,0 +1,18 @@
+{
+ "file": "nr_revenue_ky_gov_2025_property_tax_rate_book.xlsx",
+ "sheets": [
+  {
+   "name": "Rate Book Info",
+   "rows": 487,
+   "cols": 9,
+   "shown_whole": true
+  },
+  {
+   "name": "Rate Book Report",
+   "rows": 2852,
+   "cols": 13,
+   "shown_whole": false
+  }
+ ],
+ "chars": 25896
+}

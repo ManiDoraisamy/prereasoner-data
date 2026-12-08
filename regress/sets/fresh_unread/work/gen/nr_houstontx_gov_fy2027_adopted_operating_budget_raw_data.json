@@ -1,0 +1,66 @@
+{
+ "id": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data",
+ "file": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx",
+ "questions": [
+  {
+   "question": "What is the total adopted expenditure budget for the Long Term Disability Fund?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1024612",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nfiltered = df[(df['Fund Name'] == 'Long Term Disability Fund') & (df['Revenue or Expenditure'] == 'Expenditure')]\nresult = int(filtered['Budget Amt'].sum())",
+   "qid": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#1"
+  },
+  {
+   "question": "average adopted expenditure budget for long term disability fund",
+   "sheet": "Sheet1",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "256153",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nfiltered = df[(df['Fund Name'] == 'Long Term Disability Fund') & (df['Revenue or Expenditure'] == 'Expenditure')]\nresult = int(filtered['Budget Amt'].mean())",
+   "qid": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#2"
+  },
+  {
+   "question": "how many revenue line items are in the budget",
+   "sheet": "Sheet1",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "1264",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nresult = int((df['Revenue or Expenditure'] == 'Revenues').sum())",
+   "qid": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#3"
+  },
+  {
+   "question": "What is the total adopted revenue budget for the Long Term Disability Fund?",
+   "sheet": "Sheet1",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1032312",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nfiltered = df[(df['Fund Name'] == 'Long Term Disability Fund') & (df['Revenue or Expenditure'] == 'Revenues')]\nresult = int(filtered['Budget Amt'].sum())",
+   "qid": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#4"
+  },
+  {
+   "question": "top 5 departments by number of budget lines",
+   "sheet": "Sheet1",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Houston Public Works\", \"Police Department\", \"Houston Airport System\", \"Parks and Recreation\", \"Houston Health Department\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nresult = df['Department Name'].value_counts().head(5).index.tolist()",
+   "qid": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#5"
+  },
+  {
+   "question": "Which city department has the single largest number of budget line items?",
+   "sheet": "Sheet1",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Houston Public Works",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data.xlsx', sheet_name='Sheet1')\nresult = str(df['Department Name'].value_counts().index[0])",
+   "qid": "nr_houstontx_gov_fy2027_adopted_operating_budget_raw_data#6"
+  }
+ ]
+}

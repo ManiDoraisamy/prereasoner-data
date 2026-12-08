@@ -1,0 +1,35 @@
+{
+ "id": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20",
+ "answers": [
+  {
+   "id": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#1",
+   "answer": "243000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='48 Contiguous States--Nonfarm', header=None)\nheader_row = df[df.iloc[:, 1] == 'Year'].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['4 Persons'] = pd.to_numeric(df['4 Persons'], errors='coerce')\nsubset = df[(df['Year'] >= 2011) & (df['Year'] <= 2020)]\nresult = int(subset['4 Persons'].sum())"
+  },
+  {
+   "id": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#2",
+   "answer": "17930",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='Alaska--Nonfarm', header=None)\nheader_row = df[df.iloc[:, 1] == 'Year'].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['1 Person'] = pd.to_numeric(df['1 Person'], errors='coerce')\nsubset = df[(df['Year'] >= 2021) & (df['Year'] <= 2025)]\nresult = float(subset['1 Person'].mean())"
+  },
+  {
+   "id": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#3",
+   "answer": "14",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='48 Contiguous States--Nonfarm', header=None)\nheader_row = df[df.iloc[:, 1] == 'Year'].index[0]\nheaders = [str(x).strip() for x in df.iloc[header_row]]\ndf.columns = headers\ndf = df.iloc[header_row + 1:].copy()\ncol_name = [c for c in df.columns if 'Additional Person' in c][0]\ndf[col_name] = pd.to_numeric(df[col_name], errors='coerce')\nresult = int((df[col_name] >= 4000).sum())"
+  },
+  {
+   "id": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#4",
+   "answer": "70550",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='Hawaii--Nonfarm', header=None)\nheader_row = df[df.iloc[:, 1] == 'Year'].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['1 Person'] = pd.to_numeric(df['1 Person'], errors='coerce')\nsubset = df[(df['Year'] >= 2016) & (df['Year'] <= 2020)]\nresult = int(subset['1 Person'].sum())"
+  },
+  {
+   "id": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#5",
+   "answer": "2023",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='48 Contiguous States--Nonfarm', header=None)\nheader_row = df[df.iloc[:, 1] == 'Year'].index[0]\ndf.columns = df.iloc[header_row]\ndf = df.iloc[header_row + 1:].copy()\ndf['Year'] = pd.to_numeric(df['Year'], errors='coerce')\ndf['4 Persons'] = pd.to_numeric(df['4 Persons'], errors='coerce')\ndf = df.dropna(subset=['Year', '4 Persons']).sort_values('Year')\nhit = df[df['4 Persons'] >= 30000]\nresult = str(int(hit.iloc[0]['Year']))"
+  },
+  {
+   "id": "nr_aspe_hhs_gov_historical_poverty_guidelines_through_20#6",
+   "answer": "Alaska",
+   "program": "import pandas as pd\n\ndf_ak = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='Alaska--Nonfarm', header=None)\ndf_hi = pd.read_excel('nr_aspe_hhs_gov_historical_poverty_guidelines_through_20.xlsx', sheet_name='Hawaii--Nonfarm', header=None)\n\nh_ak = df_ak[df_ak.iloc[:, 1] == 'Year'].index[0]\ndf_ak.columns = df_ak.iloc[h_ak]\ndf_ak = df_ak.iloc[h_ak + 1:].copy()\ndf_ak['Year'] = pd.to_numeric(df_ak['Year'], errors='coerce')\ndf_ak['4 Persons'] = pd.to_numeric(df_ak['4 Persons'], errors='coerce')\n\nh_hi = df_hi[df_hi.iloc[:, 1] == 'Year'].index[0]\ndf_hi.columns = df_hi.iloc[h_hi]\ndf_hi = df_hi.iloc[h_hi + 1:].copy()\ndf_hi['Year'] = pd.to_numeric(df_hi['Year'], errors='coerce')\ndf_hi['4 Persons'] = pd.to_numeric(df_hi['4 Persons'], errors='coerce')\n\nak_val = df_ak[df_ak['Year'] == 2026]['4 Persons'].values[0]\nhi_val = df_hi[df_hi['Year'] == 2026]['4 Persons'].values[0]\n\nresult = 'Alaska' if ak_val > hi_val else 'Hawaii'"
+  }
+ ]
+}

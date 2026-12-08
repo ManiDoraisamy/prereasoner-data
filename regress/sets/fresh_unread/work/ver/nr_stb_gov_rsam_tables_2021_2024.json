@@ -1,0 +1,35 @@
+{
+ "id": "nr_stb_gov_rsam_tables_2021_2024",
+ "answers": [
+  {
+   "id": "nr_stb_gov_rsam_tables_2021_2024#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_rsam_tables_2021_2024.xlsx', sheet_name='RSAM 2024', header=None)\n# Header is in row index 4 (Excel row 5)\nheader = df.iloc[4].tolist()\ndata = df.iloc[5:11].copy()\ndata.columns = header\nshortfall_col = [c for c in header if 'Shortfall' in str(c)][0]\nresult = int((pd.to_numeric(data[shortfall_col]) > 0).sum())"
+  },
+  {
+   "id": "nr_stb_gov_rsam_tables_2021_2024#2",
+   "answer": "20316260.984",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_rsam_tables_2021_2024.xlsx', sheet_name='RSAM 2024', header=None)\ndata = df.iloc[5:11].copy()\ndata.columns = df.iloc[4]\nshortfall_col = [c for c in data.columns if 'Shortfall' in str(c)][0]\nrev_col = [c for c in data.columns if 'Revenue' in str(c)][0]\nsurplus_rows = data[pd.to_numeric(data[shortfall_col]) < 0]\nresult = float(pd.to_numeric(surplus_rows[rev_col]).sum())"
+  },
+  {
+   "id": "nr_stb_gov_rsam_tables_2021_2024#3",
+   "answer": "2272815.1205",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_rsam_tables_2021_2024.xlsx', sheet_name='RSAM 2024', header=None)\ndata = df.iloc[5:11].copy()\ndata.columns = df.iloc[4]\nvc_col = [c for c in data.columns if 'Variable Costs' in str(c)][0]\nresult = float(pd.to_numeric(data[vc_col]).mean())"
+  },
+  {
+   "id": "nr_stb_gov_rsam_tables_2021_2024#4",
+   "answer": "3447867.469",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_rsam_tables_2021_2024.xlsx', sheet_name='RSAM 2021', header=None)\ndata = df.iloc[5:12].copy()\ndata.columns = df.iloc[4]\nrev_col = [c for c in data.columns if 'Revenue' in str(c)][0]\nvc_col = [c for c in data.columns if 'Variable Costs' in str(c)][0]\nsubset = data[pd.to_numeric(data[rev_col]) > 5000000]\nresult = float(pd.to_numeric(subset[vc_col]).mean())"
+  },
+  {
+   "id": "nr_stb_gov_rsam_tables_2021_2024#5",
+   "answer": "[\"UP\", \"BNSF\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_rsam_tables_2021_2024.xlsx', sheet_name='RSAM 2024', header=None)\ndata = df.iloc[5:11].copy()\ndata.columns = df.iloc[4]\nrr_col = [c for c in data.columns if 'Railroad' in str(c)][0]\nvc_col = [c for c in data.columns if 'Variable Costs' in str(c)][0]\ndata['VC_num'] = pd.to_numeric(data[vc_col])\ntop2 = data.sort_values(by='VC_num', ascending=False).head(2)\nresult = top2[rr_col].tolist()"
+  },
+  {
+   "id": "nr_stb_gov_rsam_tables_2021_2024#6",
+   "answer": "CSXT",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_stb_gov_rsam_tables_2021_2024.xlsx', sheet_name='Table 1 - RSAM', header=None)\ndata = df.iloc[4:10].copy()\ndata.columns = ['RR No.', 'Railroad', '4-Year Average', '2024', '2023', '2022', '2021']\nsubset = data[data['Railroad'].isin(['BNSF', 'CSXT'])].copy()\nsubset['4-Year Average'] = pd.to_numeric(subset['4-Year Average'])\nresult = str(subset.sort_values(by='4-Year Average', ascending=False).iloc[0]['Railroad'])"
+  }
+ ]
+}

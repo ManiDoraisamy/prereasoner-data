@@ -1,0 +1,9 @@
+FILE nr_revenue_nebraska_g_summary_of_dyed_diesel_fuel_assessments.xlsx (Excel workbook) with 1 sheet(s): ["Sheet1"]
+
+### Sheet "Sheet1": 5 rows x 1 columns (Excel rows 1..5, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Dyed Diesel Fuel Assessments
+r2: (blank)
+r3: A=During fiscal year 2024/2025, the Nebraska Department of Revenue assessed 15 dyed diesel v...
+r4: (blank)
+r5: A=The amount of the penalty assessed by the State of Nebraska ranges from $250 to $2,500, de...

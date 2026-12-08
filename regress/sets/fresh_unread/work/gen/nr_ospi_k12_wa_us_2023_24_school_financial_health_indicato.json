@@ -1,0 +1,66 @@
+{
+ "id": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato",
+ "file": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx",
+ "questions": [
+  {
+   "question": "21-22 4-year budget: how many districts projected 3 years with negative fund balance?",
+   "sheet": "4yr Budget 21-22",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "10",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx', sheet_name='4yr Budget 21-22')\ndf = df[~df['District Name'].astype(str).str.contains('State Total', case=False, na=False)]\ndf = df[df['CCDDD'].astype(str).str.strip().isin(['00000', '0']) == False]\ncol_neg = [c for c in df.columns if 'negative' in str(c).lower() and 'years' in str(c).lower()][0]\nresult = int((df[col_neg] == 3).sum())",
+   "qid": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato#1"
+  },
+  {
+   "question": "What is the total projected 2021-22 ending fund balance across all school districts that projected three years of negative balances in their four-year budget summary?",
+   "sheet": "4yr Budget 21-22",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "7995989",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx', sheet_name='4yr Budget 21-22')\ndf = df[~df['District Name'].astype(str).str.contains('State Total', case=False, na=False)]\ndf = df[df['CCDDD'].astype(str).str.strip().isin(['00000', '0']) == False]\ncol_neg = [c for c in df.columns if 'negative' in str(c).lower() and 'years' in str(c).lower()][0]\nfiltered = df[df[col_neg] == 3]\nresult = int(filtered['21-22'].sum())",
+   "qid": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato#2"
+  },
+  {
+   "question": "average annual count of districts under financial warning from sy 15-16 to sy 19-20",
+   "sheet": "Drivers",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "3.2",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx', sheet_name='Drivers', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('SY 15-16').any(), axis=1)].index[0]\nval_row_idx = header_row_idx + 1\ncols = [c for c in df.columns if 'SY ' in str(df.loc[header_row_idx, c])]\nresult = float(df.loc[val_row_idx, cols].astype(float).mean())",
+   "qid": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato#3"
+  },
+  {
+   "question": "According to the financial warning summary table, how many total district financial warning designations were recorded from school year 2020-21 through 2023-24?",
+   "sheet": "Narrative",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "43",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx', sheet_name='Narrative', header=None)\nheader_row_idx = df[df.apply(lambda r: r.astype(str).str.contains('SY 20-21').any(), axis=1)].index[0]\nval_row_idx = header_row_idx + 1\ncols = [c for c in df.columns if 'SY ' in str(df.loc[header_row_idx, c])]\nresult = int(df.loc[val_row_idx, cols].astype(int).sum())",
+   "qid": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato#4"
+  },
+  {
+   "question": "top 3 districts by total revenue in 21-22 f-196",
+   "sheet": "21-22 F-196",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"Seattle\", \"Spokane\", \"Tacoma\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx', sheet_name='21-22 F-196', header=None)\ndata = df.iloc[5:].copy()\ndata = data[data[1].astype(str).str.strip().isin(['00000', '0', 'nan']) == False]\ndata = data[~data[2].astype(str).str.contains('Grand Total', case=False, na=False)]\ndata[6] = pd.to_numeric(data[6], errors='coerce')\ntop3 = data.sort_values(by=6, ascending=False).head(3)\nresult = top3[2].str.strip().tolist()",
+   "qid": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato#5"
+  },
+  {
+   "question": "Between Spokane and Tacoma, which school district reported higher total program expenditures in the 2021-22 school year?",
+   "sheet": "21-22 F-196",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "Tacoma",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato.xlsx', sheet_name='21-22 F-196', header=None)\ndata = df.iloc[5:].copy()\nspokane_val = pd.to_numeric(data[data[2].astype(str).str.strip() == 'Spokane'][5].values[0])\ntacoma_val = pd.to_numeric(data[data[2].astype(str).str.strip() == 'Tacoma'][5].values[0])\nresult = 'Tacoma' if tacoma_val > spokane_val else 'Spokane'",
+   "qid": "nr_ospi_k12_wa_us_2023_24_school_financial_health_indicato#6"
+  }
+ ]
+}

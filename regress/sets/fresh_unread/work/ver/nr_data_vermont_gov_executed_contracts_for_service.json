@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_vermont_gov_executed_contracts_for_service",
+ "answers": [
+  {
+   "id": "nr_data_vermont_gov_executed_contracts_for_service#1",
+   "answer": "2205",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = int((df['Process'] == 'SMP').sum())"
+  },
+  {
+   "id": "nr_data_vermont_gov_executed_contracts_for_service#2",
+   "answer": "640815460.5",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = float(df[df['Amt Expended'] > 0]['Amt Expended'].sum())"
+  },
+  {
+   "id": "nr_data_vermont_gov_executed_contracts_for_service#3",
+   "answer": "881287.45",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = round(float(df['Max Amount'].dropna().mean()), 2)"
+  },
+  {
+   "id": "nr_data_vermont_gov_executed_contracts_for_service#4",
+   "answer": "147891.87",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = round(float(df[df['Amt Expended'] > 0]['Amt Expended'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_vermont_gov_executed_contracts_for_service#5",
+   "answer": "STD",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = str(df['Process'].value_counts().idxmax())"
+  },
+  {
+   "id": "nr_data_vermont_gov_executed_contracts_for_service#6",
+   "answer": "[\"Education Agency\", \"Children and Families\", \"Defender General's Office\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_vermont_gov_executed_contracts_for_service.csv')\nresult = df['BU Name'].value_counts().head(3).index.tolist()"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "nr_data_virginia_gov_school_enrollment_projections_data_april",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_school_enrollment_projections_data_april#1",
+   "answer": "306.9994743",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_enrollment_projections_data_april.xlsx', sheet_name='2024-2025', header=None)\n# Find header row\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if 'Division Name' in [str(val).strip() for val in row.values]:\n        header_row_idx = idx\n        break\n\ndf.columns = [str(val).strip() for val in df.iloc[header_row_idx]]\ndata_df = df.iloc[header_row_idx + 1:].copy()\n\naccomack_row = data_df[data_df['Division Name'] == 'Accomack County']\nresult = float(accomack_row['KG'].values[0])"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_enrollment_projections_data_april#2",
+   "answer": "5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_enrollment_projections_data_april.xlsx', sheet_name='2024-2025', header=None)\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if 'Division Name' in [str(val).strip() for val in row.values]:\n        header_row_idx = idx\n        break\n\ndf.columns = [str(val).strip() for val in df.iloc[header_row_idx]]\ndata_df = df.iloc[header_row_idx + 1:].copy()\n\n# Exclude totals / special entries (Division Number is numeric for school divisions)\ndata_df = data_df[pd.to_numeric(data_df['Division Number'], errors='coerce').notnull()]\ndata_df['Total'] = pd.to_numeric(data_df['Total'], errors='coerce')\nresult = int((data_df['Total'] > 50000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_enrollment_projections_data_april#5",
+   "answer": "[\"Fairfax County\", \"Prince William County\", \"Loudoun County\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_enrollment_projections_data_april.xlsx', sheet_name='2027-2028', header=None)\nheader_row_idx = None\nfor idx, row in df.iterrows():\n    if 'Division Name' in [str(val).strip() for val in row.values]:\n        header_row_idx = idx\n        break\n\ndf.columns = [str(val).strip() for val in df.iloc[header_row_idx]]\ndata_df = df.iloc[header_row_idx + 1:].copy()\n\n# Filter to actual divisions (numeric Division Number)\ndata_df = data_df[pd.to_numeric(data_df['Division Number'], errors='coerce').notnull()]\ndata_df['Total'] = pd.to_numeric(data_df['Total'], errors='coerce')\ntop3 = data_df.sort_values(by='Total', ascending=False).head(3)\nresult = list(top3['Division Name'])"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_enrollment_projections_data_april#7",
+   "answer": "Arlington County",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_enrollment_projections_data_april.xlsx', sheet_name='2024-2025', header=None)\nheader_idx = df[df.iloc[:, 0] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].copy()\n\ndivisions = ['Albemarle County', 'Arlington County']\nsub_df = df[df['Division Name'].isin(divisions)].copy()\nsub_df['Total'] = pd.to_numeric(sub_df['Total'])\nresult = sub_df.sort_values(by='Total', ascending=False).iloc[0]['Division Name']"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_enrollment_projections_data_april#8",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_enrollment_projections_data_april.xlsx', sheet_name='2025-2026', header=None)\nheader_idx = df[df.iloc[:, 0] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].copy()\n\nfairfax = df[df['Division Name'] == 'Fairfax County'].iloc[0]\nkg = float(fairfax['KG'])\ng1 = float(fairfax['Grade 1'])\nresult = 'yes' if g1 > kg else 'no'"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_enrollment_projections_data_april#9",
+   "answer": "26",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_enrollment_projections_data_april.xlsx', sheet_name='2026-2027', header=None)\nheader_idx = df[df.iloc[:, 0] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].copy()\n\n# Filter out non-division / summary rows like Virginia, Non-Resident Virtual Students, etc.\ndf = df[pd.to_numeric(df['Division Number'], errors='coerce').notna()].copy()\ndf['Grade 9'] = pd.to_numeric(df['Grade 9'], errors='coerce')\nresult = int((df['Grade 9'] > 1000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_enrollment_projections_data_april#10",
+   "answer": "21768.737778",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_enrollment_projections_data_april.xlsx', sheet_name='2024-2025', header=None)\nheader_idx = df[df.iloc[:, 0] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].copy()\n\ndf = df[pd.to_numeric(df['Division Number'], errors='coerce').notna()].copy()\ndf['Total'] = pd.to_numeric(df['Total'], errors='coerce')\ndf['KG'] = pd.to_numeric(df['KG'], errors='coerce')\n\nsub_df = df[df['Total'] > 70000]\nresult = float(sub_df['KG'].sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_enrollment_projections_data_april#11",
+   "answer": "2285.3400512875",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_enrollment_projections_data_april.xlsx', sheet_name='2025-2026', header=None)\nheader_idx = df[df.iloc[:, 0] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].copy()\n\ndf = df[pd.to_numeric(df['Division Number'], errors='coerce').notna()].copy()\ndf['Total'] = pd.to_numeric(df['Total'], errors='coerce')\ndf['Grade 12'] = pd.to_numeric(df['Grade 12'], errors='coerce')\n\nsub_df = df[(df['Total'] >= 20000) & (df['Total'] <= 50000)]\nresult = float(sub_df['Grade 12'].mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_school_enrollment_projections_data_april#12",
+   "answer": "439.46782806",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_school_enrollment_projections_data_april.xlsx', sheet_name='2026-2027', header=None)\nheader_idx = df[df.iloc[:, 0] == 'Division Name'].index[0]\ndf.columns = df.iloc[header_idx]\ndf = df.iloc[header_idx + 1:].copy()\n\ndf = df[pd.to_numeric(df['Division Number'], errors='coerce').notna()].copy()\ndf['KG'] = pd.to_numeric(df['KG'], errors='coerce')\ndf['Grade 1'] = pd.to_numeric(df['Grade 1'], errors='coerce')\n\nsub_df = df[df['KG'] < 50]\nresult = float(sub_df['Grade 1'].sum())"
+  }
+ ]
+}

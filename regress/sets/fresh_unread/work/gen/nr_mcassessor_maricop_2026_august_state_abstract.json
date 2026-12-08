@@ -1,0 +1,66 @@
+{
+ "id": "nr_mcassessor_maricop_2026_august_state_abstract",
+ "file": "nr_mcassessor_maricop_2026_august_state_abstract.xlsx",
+ "questions": [
+  {
+   "question": "In the full cash value table, what is the total full cash value across all class 3 property categories?",
+   "sheet": "Legal Class",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "512615721616",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nsplit_idx = df[df[0].isna() | (df[0] == '')].index[0]\nfcv_df = df.iloc[1:split_idx].copy()\nfcv_df.columns = [str(c).strip() for c in df.iloc[0]]\nc3 = fcv_df[fcv_df['LEGAL CLASS'].astype(str).str.startswith('3.')]\nresult = int(c3['FULL CASH VALUE'].astype(float).sum())",
+   "qid": "nr_mcassessor_maricop_2026_august_state_abstract#1"
+  },
+  {
+   "question": "average limited property value across class 9 legal classes",
+   "sheet": "Legal Class",
+   "kind": "average",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "188742798",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nsplit_idx = df[df[0].isna() | (df[0] == '')].index[0]\nlpv_header_idx = split_idx + 1\nlpv_df = df.iloc[lpv_header_idx + 1:].copy()\nlpv_df.columns = [str(c).strip() for c in df.iloc[lpv_header_idx]]\nc9 = lpv_df[lpv_df['LEGAL CLASS'].astype(str).str.startswith('9')]\nval = float(c9['LIMITED PROPERTY'].astype(float).mean())\nresult = int(val) if val.is_integer() else val",
+   "qid": "nr_mcassessor_maricop_2026_august_state_abstract#2"
+  },
+  {
+   "question": "number of legal classes with zero exemptions in the fcv table",
+   "sheet": "Legal Class",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "28",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nsplit_idx = df[df[0].isna() | (df[0] == '')].index[0]\nfcv_df = df.iloc[1:split_idx].copy()\nfcv_df.columns = [str(c).strip() for c in df.iloc[0]]\nresult = int((fcv_df['EXEMPTIONS'].astype(float) == 0).sum())",
+   "qid": "nr_mcassessor_maricop_2026_august_state_abstract#3"
+  },
+  {
+   "question": "In the full cash value table, what is the sum of exemptions across all class 1 property categories?",
+   "sheet": "Legal Class",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1680391651",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nsplit_idx = df[df[0].isna() | (df[0] == '')].index[0]\nfcv_df = df.iloc[1:split_idx].copy()\nfcv_df.columns = [str(c).strip() for c in df.iloc[0]]\nc1 = fcv_df[fcv_df['LEGAL CLASS'].astype(str).str.startswith('1.')]\nresult = int(c1['EXEMPTIONS'].astype(float).sum())",
+   "qid": "nr_mcassessor_maricop_2026_august_state_abstract#4"
+  },
+  {
+   "question": "top 3 legal classes by full cash value",
+   "sheet": "Legal Class",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"3.1\", \"4.2\", \"2.R\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nsplit_idx = df[df[0].isna() | (df[0] == '')].index[0]\nfcv_df = df.iloc[1:split_idx].copy()\nfcv_df.columns = [str(c).strip() for c in df.iloc[0]]\nfcv_df['FULL CASH VALUE'] = fcv_df['FULL CASH VALUE'].astype(float)\ntop3 = fcv_df.sort_values(by='FULL CASH VALUE', ascending=False).head(3)\nresult = list(top3['LEGAL CLASS'].astype(str))",
+   "qid": "nr_mcassessor_maricop_2026_august_state_abstract#5"
+  },
+  {
+   "question": "Between legal classes 1.12 and 2.R, which category recorded a higher full cash value?",
+   "sheet": "Legal Class",
+   "kind": "comparison",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "2.R",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_mcassessor_maricop_2026_august_state_abstract.xlsx', sheet_name='Legal Class', header=None)\nsplit_idx = df[df[0].isna() | (df[0] == '')].index[0]\nfcv_df = df.iloc[1:split_idx].copy()\nfcv_df.columns = [str(c).strip() for c in df.iloc[0]]\nsubset = fcv_df[fcv_df['LEGAL CLASS'].isin(['1.12', '2.R'])].copy()\nsubset['FULL CASH VALUE'] = subset['FULL CASH VALUE'].astype(float)\nresult = str(subset.loc[subset['FULL CASH VALUE'].idxmax(), 'LEGAL CLASS'])",
+   "qid": "nr_mcassessor_maricop_2026_august_state_abstract#6"
+  }
+ ]
+}

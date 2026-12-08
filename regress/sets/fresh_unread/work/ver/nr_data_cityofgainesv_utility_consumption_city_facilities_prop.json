@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop",
+ "answers": [
+  {
+   "id": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#1",
+   "answer": "4453",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nresult = int((df['Consumption Type'].str.strip().str.upper() == 'GAS').sum())"
+  },
+  {
+   "id": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#2",
+   "answer": "224635531",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nfl_df = df[df['Location (state)'].str.strip().str.upper() == 'FL']\nresult = float(fl_df['Consumption Amount'].sum())"
+  },
+  {
+   "id": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#3",
+   "answer": "1837.51",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nfl_df = df[df['Location (state)'].str.strip().str.upper() == 'FL']\nresult = round(float(fl_df['Consumption Amount'].mean()), 2)"
+  },
+  {
+   "id": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#4",
+   "answer": "224635531",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nresult = float(df[df['Consumption Amount'] > 0]['Consumption Amount'].sum())"
+  },
+  {
+   "id": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#5",
+   "answer": "[\"ELECTRIC\", \"WATER\", \"WASTEWATER\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nresult = df['Consumption Type'].value_counts().head(3).index.tolist()"
+  },
+  {
+   "id": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#6",
+   "answer": "April",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nresult = str(df['Month'].value_counts().idxmax())"
+  }
+ ]
+}

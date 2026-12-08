@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_texas_gov_superintendent_salary_reports_by_distric",
+ "file": "nr_data_texas_gov_superintendent_salary_reports_by_distric.csv",
+ "questions": [
+  {
+   "question": "how many open-enrollment charter districts are there?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "187",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = int((df['Charter Status'] == 'OPEN ENROLLMENT CHARTER').sum())",
+   "qid": "nr_data_texas_gov_superintendent_salary_reports_by_distric#1"
+  },
+  {
+   "question": "total student enrollment across all districts",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "5676884",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = int(df['Enrollment'].sum())",
+   "qid": "nr_data_texas_gov_superintendent_salary_reports_by_distric#2"
+  },
+  {
+   "question": "What is the average student enrollment per school district across all reporting systems in Texas, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "4653.18",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = round(float(df['Enrollment'].mean()), 2)",
+   "qid": "nr_data_texas_gov_superintendent_salary_reports_by_distric#3"
+  },
+  {
+   "question": "What is the combined base salary paid to superintendents across all reporting public school systems in the state?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "206298115",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = int(df['Base Pay'].sum())",
+   "qid": "nr_data_texas_gov_superintendent_salary_reports_by_distric#4"
+  },
+  {
+   "question": "top 3 counties with the most school districts",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"HARRIS COUNTY\", \"DALLAS COUNTY\", \"BEXAR COUNTY\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = df['County'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_texas_gov_superintendent_salary_reports_by_distric#5"
+  },
+  {
+   "question": "Which Texas county contains the largest number of school districts included in the compensation report?",
+   "sheet": "",
+   "kind": "group_by",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "HARRIS COUNTY",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_texas_gov_superintendent_salary_reports_by_distric.csv')\nresult = str(df.groupby('County').size().idxmax())",
+   "qid": "nr_data_texas_gov_superintendent_salary_reports_by_distric#6"
+  }
+ ]
+}

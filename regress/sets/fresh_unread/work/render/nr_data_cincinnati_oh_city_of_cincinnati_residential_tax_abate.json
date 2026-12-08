@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_cincinnati_oh_city_of_cincinnati_residential_tax_abate.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 4744,
+   "cols": 17,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 20343
+}

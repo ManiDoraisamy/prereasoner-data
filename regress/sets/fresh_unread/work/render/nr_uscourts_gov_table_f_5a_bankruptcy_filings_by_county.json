@@ -1,0 +1,18 @@
+{
+ "file": "nr_uscourts_gov_table_f_5a_bankruptcy_filings_by_county.xlsx",
+ "sheets": [
+  {
+   "name": "Table F-5A",
+   "rows": 5149,
+   "cols": 16,
+   "shown_whole": false
+  },
+  {
+   "name": "Table F-5A (9, 12, 15)",
+   "rows": 5149,
+   "cols": 7,
+   "shown_whole": false
+  }
+ ],
+ "chars": 17341
+}

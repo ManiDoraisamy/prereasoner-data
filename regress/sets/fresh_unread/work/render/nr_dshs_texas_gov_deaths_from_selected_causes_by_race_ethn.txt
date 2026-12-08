@@ -1,0 +1,109 @@
+FILE nr_dshs_texas_gov_deaths_from_selected_causes_by_race_ethn.xlsx (Excel workbook) with 2 sheet(s): ["2019 Table 20", "Footnotes"]
+
+### Sheet "2019 Table 20": 1784 rows x 21 columns (Excel rows 1..1784, columns A..U)
+(sheet too large to show whole; Excel row numbers; showing the first 35 rows, 30 sampled rows, the last 8 rows, and a profile of every column)
+r1: A=Table 20
+r2: A=Deaths from Selected Causes, Texas Residents, 2019
+r3: A=By Age Group, Race/Ethnicity, and Sex
+r4: A=All Selected Causes
+r5: A=Demographics | B=All Ages | C=Less\nthan 1\nYear | D=1-4 Years | E=5-9 Years | F=10-14\nYears | G=15-19\nYears | H=20-24\nYears | I=25-29\nYears | J=30-34\nYears | K=35-39\nYears | L=40-44\nYears | M=45-49\nYears | N=50-54\nYears | O=55-59\nYears | P=60-64\nYears | Q=65-69\nYears | R=70-74\nYears | S=75-79\nYears | T=80 Years\nand\nOlder | U=Unknown
+r6: A=TOTAL | B=203099 | C=2073 | D=418 | E=237 | F=335 | G=1091 | H=1774 | I=2074 | J=2441 | K=3129 | L=3740 | M=5512 | N=7771 | O=12413 | P=16940 | Q=19466 | R=22161 | S=23635 | T=77888 | U=1
+r7: A=MALE | B=107320 | C=1133 | D=230 | E=138 | F=199 | G=805 | H=1314 | I=1497 | J=1697 | K=2031 | L=2337 | M=3381 | N=4816 | O=7694 | P=10342 | Q=11509 | R=12491 | S=12674 | T=33031 | U=1
+r8: A=FEMALE | B=95779 | C=940 | D=188 | E=99 | F=136 | G=286 | H=460 | I=577 | J=744 | K=1098 | L=1403 | M=2131 | N=2955 | O=4719 | P=6598 | Q=7957 | R=9670 | S=10961 | T=44857 | U=0
+r9: A=Non-Hispanic White Male | B=66207 | C=313 | D=73 | E=46 | F=66 | G=260 | H=473 | I=600 | J=725 | K=920 | L=973 | M=1500 | N=2401 | O=4125 | P=5980 | Q=6995 | R=8158 | S=8771 | T=23828 | U=0
+r10: A=Non-Hispanic White Female | B=61036 | C=251 | D=62 | E=21 | F=53 | G=117 | H=176 | I=263 | J=310 | K=484 | L=642 | M=1027 | N=1497 | O=2613 | P=3798 | Q=4771 | R=6099 | S=7264 | T=31588 | U=0
+r11: A=Non-Hispanic Black Male | B=13339 | C=261 | D=53 | E=30 | F=39 | G=172 | H=234 | I=301 | J=295 | K=379 | L=448 | M=604 | N=777 | O=1246 | P=1673 | Q=1726 | R=1492 | S=1241 | T=2368 | U=0
+r12: A=Non-Hispanic Black Female | B=12050 | C=237 | D=28 | E=22 | F=26 | G=41 | H=74 | I=103 | J=170 | K=252 | L=304 | M=417 | N=568 | O=919 | P=1195 | Q=1217 | R=1277 | S=1285 | T=3915 | U=0
+r13: A=Hispanic Male | B=24681 | C=496 | D=92 | E=56 | F=83 | G=339 | H=558 | I=551 | J=617 | K=669 | L=825 | M=1171 | N=1468 | O=2095 | P=2367 | Q=2471 | R=2517 | S=2294 | T=6012 | U=0
+r14: A=Hispanic Female | B=20209 | C=412 | D=88 | E=53 | F=50 | G=122 | H=192 | I=187 | J=242 | K=329 | L=408 | M=615 | N=785 | O=1066 | P=1454 | Q=1767 | R=2043 | S=2128 | T=8268 | U=0
+r15: A=Non-Hispanic Other Male | B=3093 | C=63 | D=12 | E=6 | F=11 | G=34 | H=49 | I=45 | J=60 | K=63 | L=91 | M=106 | N=170 | O=228 | P=322 | Q=317 | R=324 | S=368 | T=823 | U=1
+r16: A=Non-Hispanic Other Female | B=2484 | C=40 | D=10 | E=3 | F=7 | G=6 | H=18 | I=24 | J=22 | K=33 | L=49 | M=72 | N=105 | O=121 | P=151 | Q=202 | R=251 | S=284 | T=1086 | U=0
+r17: A=Salmonella Infections (A01-A02)
+r18: A=Demographics | B=All Ages | C=Less\nthan 1\nYear | D=1-4 Years | E=5-9 Years | F=10-14\nYears | G=15-19\nYears | H=20-24\nYears | I=25-29\nYears | J=30-34\nYears | K=35-39\nYears | L=40-44\nYears | M=45-49\nYears | N=50-54\nYears | O=55-59\nYears | P=60-64\nYears | Q=65-69\nYears | R=70-74\nYears | S=75-79\nYears | T=80 Years\nand\nOlder | U=Unknown
+r19: A=TOTAL | B=6 | C=0 | D=0 | E=0 | F=1 | G=0 | H=0 | I=0 | J=0 | K=0 | L=1 | M=0 | N=0 | O=0 | P=1 | Q=0 | R=0 | S=1 | T=2 | U=0
+r20: A=MALE | B=4 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=1 | M=0 | N=0 | O=0 | P=1 | Q=0 | R=0 | S=0 | T=2 | U=0
+r21: A=FEMALE | B=2 | C=0 | D=0 | E=0 | F=1 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=1 | T=0 | U=0
+r22: A=Non-Hispanic White Male | B=1 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=1 | U=0
+r23: A=Non-Hispanic White Female | B=2 | C=0 | D=0 | E=0 | F=1 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=1 | T=0 | U=0
+r24: A=Non-Hispanic Black Male | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0
+r25: A=Non-Hispanic Black Female | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0
+r26: A=Hispanic Male | B=1 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=1 | Q=0 | R=0 | S=0 | T=0 | U=0
+r27: A=Hispanic Female | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0
+r28: A=Non-Hispanic Other Male | B=2 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=1 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=1 | U=0
+r29: A=Non-Hispanic Other Female | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0
+r30: A=Shigellosis & Amebiasis (A03, A06)
+r31: A=Demographics | B=All Ages | C=Less\nthan 1\nYear | D=1-4 Years | E=5-9 Years | F=10-14\nYears | G=15-19\nYears | H=20-24\nYears | I=25-29\nYears | J=30-34\nYears | K=35-39\nYears | L=40-44\nYears | M=45-49\nYears | N=50-54\nYears | O=55-59\nYears | P=60-64\nYears | Q=65-69\nYears | R=70-74\nYears | S=75-79\nYears | T=80 Years\nand\nOlder | U=Unknown
+r32: A=TOTAL | B=1 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=1 | R=0 | S=0 | T=0 | U=0
+r33: A=MALE | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0
+r34: A=FEMALE | B=1 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=1 | R=0 | S=0 | T=0 | U=0
+r35: A=Non-Hispanic White Male | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0
+... sampled rows:
+r323: A=Non-Hispanic Black Male | B=224 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=1 | K=1 | L=0 | M=3 | N=6 | O=24 | P=67 | Q=64 | R=32 | S=13 | T=13 | U=0
+r392: A=Non-Hispanic Other Male | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0
+r404: A=Hispanic Female | B=138 | C=0 | D=0 | E=0 | F=0 | G=0 | H=2 | I=2 | J=10 | K=12 | L=14 | M=16 | N=17 | O=12 | P=15 | Q=16 | R=5 | S=5 | T=12 | U=0
+r504: A=Non-Hispanic White Female | B=15 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=0 | O=1 | P=1 | Q=4 | R=1 | S=1 | T=6 | U=0
+r648: A=Non-Hispanic Black Male | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0
+r689: A=Hispanic Male | B=605 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=1 | M=0 | N=1 | O=6 | P=7 | Q=26 | R=32 | S=79 | T=453 | U=0
+r706: A=Diseases of the Heart (I00-I09, I11, I13, I20-I51)
+r707: A=Demographics | B=All Ages | C=Less\nthan 1\nYear | D=1-4 Years | E=5-9 Years | F=10-14\nYears | G=15-19\nYears | H=20-24\nYears | I=25-29\nYears | J=30-34\nYears | K=35-39\nYears | L=40-44\nYears | M=45-49\nYears | N=50-54\nYears | O=55-59\nYears | P=60-64\nYears | Q=65-69\nYears | R=70-74\nYears | S=75-79\nYears | T=80 Years\nand\nOlder | U=Unknown
+r756: A=Non-Hispanic Other Male | B=10 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=1 | O=1 | P=1 | Q=1 | R=0 | S=0 | T=5 | U=0
+r800: A=MALE | B=10114 | C=0 | D=0 | E=0 | F=0 | G=1 | H=2 | I=18 | J=42 | K=73 | L=144 | M=243 | N=451 | O=781 | P=1095 | Q=1118 | R=1292 | S=1262 | T=3592 | U=0
+r856: A=Non-Hispanic Black Male | B=6 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=1 | K=0 | L=0 | M=1 | N=1 | O=0 | P=1 | Q=0 | R=2 | S=0 | T=0 | U=0
+r860: A=Non-Hispanic Other Male | B=1 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1 | S=0 | T=0 | U=0
+r953: A=Aortic Aneurysm and Dissection (I71)
+r1001: A=Hispanic Male | B=409 | C=2 | D=3 | E=2 | F=1 | G=3 | H=2 | I=2 | J=8 | K=11 | L=12 | M=16 | N=25 | O=27 | P=33 | Q=43 | R=39 | S=48 | T=132 | U=0
+r1124: A=TOTAL | B=10131 | C=1 | D=1 | E=0 | F=1 | G=1 | H=1 | I=2 | J=1 | K=4 | L=10 | M=39 | N=106 | O=385 | P=732 | Q=1067 | R=1415 | S=1783 | T=4582 | U=0
+r1128: A=Non-Hispanic White Female | B=4531 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=2 | J=0 | K=1 | L=2 | M=20 | N=43 | O=178 | P=307 | Q=391 | R=598 | S=788 | T=2201 | U=0
+r1152: A=FEMALE | B=655 | C=1 | D=0 | E=0 | F=0 | G=0 | H=1 | I=5 | J=5 | K=3 | L=7 | M=8 | N=12 | O=25 | P=31 | Q=49 | R=48 | S=74 | T=386 | U=0
+r1182: A=Non-Hispanic Black Female | B=6 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=1 | M=1 | N=0 | O=1 | P=1 | Q=0 | R=0 | S=1 | T=1 | U=0
+r1195: A=Non-Hispanic Black Female | B=1 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=1 | Q=0 | R=0 | S=0 | T=0 | U=0
+r1251: A=Non-Hispanic Other Female | B=20 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=1 | O=0 | P=3 | Q=3 | R=3 | S=4 | T=6 | U=0
+r1356: A=Inflammatory Diseases of Female Pelvic Organs (N70-N76)
+r1390: A=Non-Hispanic Black Female | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0
+r1469: A=Hispanic Male | B=2295 | C=15 | D=37 | E=19 | F=25 | G=118 | H=244 | I=229 | J=218 | K=194 | L=177 | M=181 | N=156 | O=191 | P=124 | Q=89 | R=69 | S=62 | T=147 | U=0
+r1506: A=Non-Hispanic Black Male | B=11 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | L=3 | M=0 | N=0 | O=1 | P=1 | Q=4 | R=1 | S=0 | T=0 | U=0
+r1519: A=Non-Hispanic Black Male | B=10 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=1 | K=1 | L=0 | M=2 | N=0 | O=2 | P=0 | Q=3 | R=1 | S=0 | T=0 | U=0
+r1525: A=Nontransport Accidents (W00-X59, Y86)
+r1530: A=Non-Hispanic White Male | B=2649 | C=14 | D=22 | E=6 | F=5 | G=25 | H=86 | I=146 | J=180 | K=183 | L=155 | M=166 | N=179 | O=193 | P=202 | Q=186 | R=154 | S=181 | T=566 | U=0
+r1686: A=Non-Hispanic White Male | B=71 | C=4 | D=3 | E=2 | F=0 | G=1 | H=2 | I=8 | J=7 | K=8 | L=7 | M=1 | N=7 | O=9 | P=3 | Q=2 | R=4 | S=2 | T=1 | U=0
+r1700: A=Non-Hispanic White Female | B=3 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=1 | M=0 | N=0 | O=2 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0
+r1754: A=Non-Hispanic Black Female | B=0 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=0 | S=0 | T=0 | U=0
+... last rows:
+r1777: A=Non-Hispanic White Male | B=67 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=1 | L=0 | M=1 | N=3 | O=3 | P=2 | Q=5 | R=9 | S=9 | T=34 | U=0
+r1778: A=Non-Hispanic White Female | B=90 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=1 | N=0 | O=6 | P=8 | Q=9 | R=11 | S=10 | T=45 | U=0
+r1779: A=Non-Hispanic Black Male | B=15 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=2 | O=0 | P=2 | Q=4 | R=2 | S=0 | T=5 | U=0
+r1780: A=Non-Hispanic Black Female | B=24 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=1 | M=0 | N=1 | O=2 | P=2 | Q=7 | R=4 | S=3 | T=4 | U=0
+r1781: A=Hispanic Male | B=33 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=1 | O=3 | P=1 | Q=6 | R=6 | S=6 | T=10 | U=0
+r1782: A=Hispanic Female | B=50 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=2 | K=0 | L=1 | M=2 | N=1 | O=0 | P=3 | Q=3 | R=7 | S=4 | T=27 | U=0
+r1783: A=Non-Hispanic Other Male | B=2 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=0 | P=0 | Q=0 | R=1 | S=0 | T=1 | U=0
+r1784: A=Non-Hispanic Other Female | B=3 | C=0 | D=0 | E=0 | F=0 | G=0 | H=0 | I=0 | J=0 | K=0 | L=0 | M=0 | N=0 | O=1 | P=0 | Q=0 | R=1 | S=0 | T=1 | U=0
+... column profiles (data rows below Excel row 5):
+  A [Demographics]: {"non_empty": 1779, "distinct": 148, "top_values": {"FEMALE": 137, "Hispanic Female": 137, "Hispanic Male": 137, "MALE": 137, "Non-Hispanic Black Female": 137, "Non-Hispanic Black Male": 137}}
+  B [All Ages]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "203099", "sum": "2007456", "distinct": 648, "top_values": {"0": 185, "All Ages": 136, "1": 64, "2": 42, "3": 23, "6": 22}}
+  C [Less\nthan 1\nYear]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "2073", "sum": "13455", "distinct": 74, "top_values": {"0": 1123, "Less\\nthan 1\\nYear": 136, "1": 127, "2": 50, "3": 40, "4": 25}}
+  D [1-4 Years]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "418", "sum": "3879", "distinct": 48, "top_values": {"0": 1114, "1": 137, "1-4 Years": 136, "2": 60, "3": 39, "4": 28}}
+  E [5-9 Years]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "237", "sum": "2235", "distinct": 38, "top_values": {"0": 1178, "5-9 Years": 136, "1": 134, "3": 49, "2": 38, "4": 18}}
+  F [10-14\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "335", "sum": "3072", "distinct": 43, "top_values": {"0": 1123, "1": 142, "10-14\\nYears": 136, "2": 65, "3": 35, "4": 26}}
+  G [15-19\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "1091", "sum": "10701", "distinct": 86, "top_values": {"0": 1040, "1": 143, "15-19\\nYears": 136, "2": 62, "3": 46, "5": 24}}
+  H [20-24\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "1774", "sum": "17778", "distinct": 98, "top_values": {"0": 919, "1": 186, "20-24\\nYears": 136, "2": 67, "3": 40, "4": 39}}
+  I [25-29\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "2074", "sum": "20889", "distinct": 110, "top_values": {"0": 839, "1": 150, "25-29\\nYears": 136, "2": 99, "3": 61, "4": 46}}
+  J [30-34\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "2441", "sum": "24483", "distinct": 124, "top_values": {"0": 730, "1": 176, "30-34\\nYears": 136, "2": 94, "3": 74, "4": 51}}
+  K [35-39\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "3129", "sum": "30990", "distinct": 139, "top_values": {"0": 658, "1": 175, "35-39\\nYears": 136, "2": 87, "3": 64, "4": 59}}
+  L [40-44\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "3740", "sum": "37476", "distinct": 141, "top_values": {"0": 607, "1": 140, "40-44\\nYears": 136, "2": 106, "3": 76, "4": 58}}
+  M [45-49\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "5512", "sum": "54936", "distinct": 175, "top_values": {"0": 554, "1": 141, "45-49\\nYears": 136, "2": 90, "3": 76, "4": 51}}
+  N [50-54\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "7771", "sum": "78642", "distinct": 208, "top_values": {"0": 498, "1": 144, "50-54\\nYears": 136, "2": 98, "3": 64, "4": 45}}
+  O [55-59\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "12413", "sum": "126033", "distinct": 244, "top_values": {"0": 470, "55-59\\nYears": 136, "1": 110, "2": 80, "3": 66, "6": 38}}
+  P [60-64\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "16940", "sum": "171156", "distinct": 273, "top_values": {"0": 428, "60-64\\nYears": 136, "1": 111, "2": 90, "4": 54, "3": 45}}
+  Q [65-69\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "19466", "sum": "194838", "distinct": 290, "top_values": {"0": 417, "65-69\\nYears": 136, "1": 112, "2": 74, "3": 56, "4": 52}}
+  R [70-74\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "22161", "sum": "220743", "distinct": 295, "top_values": {"0": 432, "70-74\\nYears": 136, "1": 114, "2": 65, "3": 57, "4": 53}}
+  S [75-79\nYears]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "23635", "sum": "232689", "distinct": 297, "top_values": {"0": 452, "75-79\\nYears": 136, "1": 117, "2": 77, "3": 53, "4": 37}}
+  T [80 Years\nand\nOlder]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "77888", "sum": "763455", "distinct": 415, "top_values": {"0": 395, "80 Years\\nand\\nOlder": 136, "1": 103, "2": 62, "3": 44, "5": 39}}
+  U [Unknown]: {"non_empty": 1643, "numeric": 1507, "min": "0", "max": "1", "sum": "6", "distinct": 3, "value_counts": {"0": 1501, "Unknown": 136, "1": 6}}
+
+### Sheet "Footnotes": 5 rows x 1 columns (Excel rows 1..5, columns A..A)
+(whole sheet shown; Excel row numbers)
+r1: A=Footnotes:
+r2: A=•The table includes deaths to Texas residents, regardless of where the death occurred.
+r3: A=•Non-Hispanic Other race/ethnicity category also includes cases with Unknown race/ethnicit...
+r4: A=•Records with unknown sex are grouped with male.
+r5: A=•The National Center for Health Statistics (NCHS) prepares a list of 113 Selected Causes o...

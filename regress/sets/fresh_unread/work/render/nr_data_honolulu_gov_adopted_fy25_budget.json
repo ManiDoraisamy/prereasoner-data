@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_honolulu_gov_adopted_fy25_budget.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 12193,
+   "cols": 14,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 20294
+}

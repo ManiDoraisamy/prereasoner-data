@@ -1,0 +1,35 @@
+{
+ "id": "nr_edr_state_fl_us_communications_services_tax_distribution",
+ "answers": [
+  {
+   "id": "nr_edr_state_fl_us_communications_services_tax_distribution#1",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_communications_services_tax_distribution.xlsx', sheet_name='CST-LFY 2026-27', header=None)\n# Header row is index 6 (row 7)\ndf_data = df.iloc[7:488].copy()\ndf_data[1] = pd.to_numeric(df_data[1], errors='coerce')\nresult = int((df_data[1] == 0).sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_communications_services_tax_distribution#2",
+   "answer": "325366",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_communications_services_tax_distribution.xlsx', sheet_name='CST-LFY 2026-27', header=None)\ndf_data = df.iloc[7:488].copy()\ndf_data[2] = pd.to_numeric(df_data[2], errors='coerce')\ndf_data[4] = pd.to_numeric(df_data[4], errors='coerce')\nresult = int(df_data[df_data[2] >= 0.07][4].sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_communications_services_tax_distribution#3",
+   "answer": "[\"ALACHUA BOCC\", \"Sanford\", \"Safety Harbor\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_communications_services_tax_distribution.xlsx', sheet_name='CST-LFY 2026-27', header=None)\ndf_data = df.iloc[7:488].copy()\ndf_data[2] = pd.to_numeric(df_data[2], errors='coerce')\nresult = df_data.sort_values(by=2, ascending=False).head(3)[0].tolist()"
+  },
+  {
+   "id": "nr_edr_state_fl_us_communications_services_tax_distribution#4",
+   "answer": "122.5",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_communications_services_tax_distribution.xlsx', sheet_name='CST-LFY 2026-27', header=None)\ndf_data = df.iloc[7:488].copy()\ndf_data[1] = pd.to_numeric(df_data[1], errors='coerce')\ndf_data[4] = pd.to_numeric(df_data[4], errors='coerce')\nresult = float(df_data[df_data[1] == 0][4].mean())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_communications_services_tax_distribution#5",
+   "answer": "5555586",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_communications_services_tax_distribution.xlsx', sheet_name='CST-LFY 2026-27', header=None)\ndf_data = df.iloc[7:488].copy()\ndf_data[4] = pd.to_numeric(df_data[4], errors='coerce')\nresult = int(df_data[df_data[4] > 500000][4].sum())"
+  },
+  {
+   "id": "nr_edr_state_fl_us_communications_services_tax_distribution#6",
+   "answer": "Tampa",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_edr_state_fl_us_communications_services_tax_distribution.xlsx', sheet_name='CST-LFY 2026-27', header=None)\ndf_data = df.iloc[7:488].copy()\ndf_data[1] = pd.to_numeric(df_data[1], errors='coerce')\ntampa_val = df_data[df_data[0] == 'Tampa'][1].values[0]\norlando_val = df_data[df_data[0] == 'Orlando'][1].values[0]\nresult = 'Tampa' if tampa_val > orlando_val else 'Orlando'"
+  }
+ ]
+}

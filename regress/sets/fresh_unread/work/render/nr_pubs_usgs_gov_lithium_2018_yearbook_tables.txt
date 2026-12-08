@@ -1,0 +1,191 @@
+FILE nr_pubs_usgs_gov_lithium_2018_yearbook_tables.xlsx (Excel workbook) with 5 sheet(s): ["Text", "T1", "T2", "T3", "T4"]
+
+### Sheet "Text": 21 rows x 2 columns (Excel rows 1..21, columns A..B)
+merged cells: A7:G7
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: (blank)
+r4: (blank)
+r5: A=Advance release
+r6: (blank)
+r7: A=This report will be included in the USGS Minerals Yearbook 2018, volume I, Metals and Mine...
+r8: (blank)
+r9: A=Lithium in 2018
+r10: A=This workbook includes an embedded Word document and four tables (see tabs below).
+r11: (blank)
+r12: (blank)
+r13: (blank)
+r14: (blank)
+r15: (blank)
+r16: (blank)
+r17: (blank)
+r18: A=This icon is linked to an embedded text document. Double-click on the icon to view the tex...
+r19: (blank)
+r20: A=First posted | B=2022-08-23
+r21: A=Correction posted
+
+### Sheet "T1": 17 rows x 11 columns (Excel rows 1..17, columns A..K)
+merged cells: A4:K4, A3:K3, A15:K15, A2:K2, A16:K16, A1:K1, A13:K13, A14:K14, A5:K5, A17:K17
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 1
+r2: A=SALIENT LITHIUM STATISTICS1
+r3: (blank)
+r4: A=(Metric tons, lithium content)
+r5: (blank)
+r6: C=2014 | E=2015 | G=2016 | I=2017 | K=2018
+r7: A=United States:
+r8: A=Production | C=W | E=W | G=W | I=W | K=W
+r9: A=Exports2 | C=1420 | E=1790 | G=1520 | I=1960 | K=1660
+r10: A=Imports2 | C=2120 | E=2750 | G=3140 | I=3330 | K=3420
+r11: A=Consumptione, 3 | C=2000 | E=2000 | G=3000 | I=3000 | K=3000
+r12: A=Rest of world, production4 | C=31300 | E=31700 | G=39300 | I=76200 | J=r | K=95000
+r13: A=eEstimated.  rRevised.  W Withheld to avoid disclosing company proprietary data.
+r14: A=1Table includes data available through August 4, 2020. Data are rounded to no more than th...
+r15: A=2Compounds. Source: U.S. Census Bureau.
+r16: A=3Rounded to one significant digit to avoid disclosing company proprietary data.
+r17: A=4Estimated lithium content of mineral concentrate, lithium carbonate, and lithium chloride...
+
+### Sheet "T2": 63 rows x 9 columns (Excel rows 1..63, columns A..I)
+merged cells: A59:I59, A57:I57, A2:I2, A63:I63, A60:I60, A1:I1, C4:E4, G4:I4, A3:I3, A58:I58, A61:I61, A62:I62
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 2
+r2: A=U.S. EXPORTS OF LITHIUM CHEMICALS, BY COMPOUND AND COUNTRY OR LOCALITY1
+r3: (blank)
+r4: C=2017 | G=2018
+r5: C=Gross weight | E=Value2 | G=Gross weight | I=Value2
+r6: A=Compound and country or locality | C=(metric tons) | E=(thousands) | G=(metric tons) | I=(thousands)
+r7: A=Lithium carbonate:
+r8: A=Belgium | C=2 | E=5 | G=25 | I=240
+r9: A=Canada | C=74 | E=336 | G=103 | I=468
+r10: A=Finland | C=-- | E=-- | G=5 | I=94
+r11: A=Germany | C=944 | E=7370 | G=1060 | I=12100
+r12: A=India | C=-- | E=-- | G=10 | I=190
+r13: A=Japan | C=166 | E=2180 | G=92 | I=1470
+r14: A=Korea, Republic of | C=39 | E=534 | G=20 | I=73
+r15: A=Panama | C=5 | E=19 | G=-- | I=--
+r16: A=Taiwan | C=73 | E=947 | G=-- | I=--
+r17: A=Other | C=6 | D=r | E=41 | F=r | G=10 | I=50
+r18: A=Total | C=1310 | E=11400 | G=1320 | I=14700
+r19: A=Total Li content | C=246 | E=XX | G=249 | I=XX
+r20: A=Lithium carbonate, U.S.P.:3
+r21: A=Belgium | C=3 | E=80 | G=2 | I=72
+r22: A=Colombia | C=2 | E=39 | G=6 | I=88
+r23: A=India | C=86 | E=3200 | G=119 | I=4770
+r24: A=Israel | C=3 | E=85 | G=7 | I=274
+r25: A=Korea, Republic of | C=-- | E=-- | G=5 | I=488
+r26: A=Other | C=1 | D=r | E=70 | F=r | G=2 | I=87
+r27: A=Total | C=94 | E=3480 | G=141 | I=5780
+r28: A=Total Li content | C=18 | E=XX | G=27 | I=XX
+r29: A=Lithium hydroxide:
+r30: A=Argentina | C=175 | E=2320 | G=112 | I=2040
+r31: A=Australia | C=45 | E=661 | G=60 | I=1010
+r32: A=Belgium | C=378 | E=5290 | G=408 | I=6490
+r33: A=Canada | C=700 | E=4120 | G=444 | I=2600
+r34: A=Chile | C=24 | E=209 | G=29 | I=275
+r35: A=China | C=93 | E=1350 | G=197 | I=3800
+r36: A=Colombia | C=10 | E=108 | G=12 | I=181
+r37: A=Egypt | C=44 | E=493 | G=160 | I=2370
+r38: A=France | C=4 | E=47 | G=(4) | I=69
+r39: A=Germany | C=1340 | E=13700 | G=756 | I=9790
+r40: A=Guyana | C=-- | E=-- | G=22 | I=44
+r41: A=India | C=(4) | E=7 | G=20 | I=250
+r42: A=Italy | C=1 | E=77 | G=5 | I=33
+r43: A=Japan | C=7100 | E=76100 | G=5780 | I=62900
+r44: A=Korea, Republic of | C=75 | E=858 | G=71 | I=1100
+r45: A=Mexico | C=27 | E=580 | G=25 | I=528
+r46: A=Nigeria | C=5 | E=40 | G=-- | I=--
+r47: A=Peru | C=10 | E=190 | G=8 | I=208
+r48: A=Russia | C=-- | E=-- | G=66 | I=398
+r49: A=Saudi Arabia | C=10 | E=100 | G=-- | I=--
+r50: A=Singapore | C=28 | E=454 | G=63 | I=1150
+r51: A=Taiwan | C=62 | E=915 | G=-- | I=--
+r52: A=Thailand | C=166 | E=2860 | G=132 | I=1220
+r53: A=United Arab Emirates | C=-- | E=-- | G=20 | I=380
+r54: A=Other | C=11 | D=r | E=626 | F=r | G=8 | I=824
+r55: A=Total | C=10300 | E=111000 | G=8400 | I=97600
+r56: A=Total Li content | C=1700 | E=XX | G=1390 | I=XX
+r57: A=rRevised.  XX Not applicable.  -- Zero.
+r58: A=1Table includes data available through August 4, 2020. Data are rounded to no more than th...
+r59: A=2Free alongside ship values.
+r60: A=3Pharmaceutical-grade lithium carbonate.
+r61: A=4Less than ½ unit.
+r62: (blank)
+r63: A=Source: U.S. Census Bureau.
+
+### Sheet "T3": 43 rows x 9 columns (Excel rows 1..43, columns A..I)
+merged cells: A43:I43, A41:I41, A2:I2, C5:E5, A42:I42, G5:I5, A37:I37, A1:I1, A40:I40, A3:I3, A39:I39, A4:I4, A38:I38
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 3
+r2: A=U.S. IMPORTS FOR CONSUMPTION OF LITHIUM CHEMICALS, BY COMPOUND AND COUNTRY OR
+r3: A=LOCALITY1
+r4: (blank)
+r5: C=2017 | G=2018
+r6: C=Gross weight | E=Value2 | G=Gross weight | I=Value2
+r7: A=Compound and country or locality | C=(metric tons) | E=(thousands) | G=(metric tons) | I=(thousands)
+r8: A=Lithium carbonate:
+r9: A=Argentina | C=9830 | E=47600 | G=8320 | I=51600
+r10: A=Bolivia | C=-- | E=-- | G=18 | I=160
+r11: A=Canada | C=5 | E=12 | G=-- | I=--
+r12: A=Chile | C=6140 | E=30400 | G=7450 | I=62600
+r13: A=China | C=23 | E=77 | G=747 | I=9090
+r14: A=Germany | C=3 | E=18 | G=20 | I=57
+r15: A=India | C=9 | E=24 | G=11 | I=71
+r16: A=Japan | C=76 | E=763 | G=20 | I=283
+r17: A=Korea, Republic of | C=-- | E=-- | G=548 | I=1730
+r18: A=Switzerland | C=-- | E=-- | G=42 | I=372
+r19: A=United Kingdom | C=38 | E=105 | G=70 | I=450
+r20: A=Other | C=(3) | D=r | E=3 | F=r | G=4 | I=34
+r21: A=Total | C=16100 | E=79000 | G=17200 | I=126000
+r22: A=Total Li content | C=3030 | E=XX | G=3240 | I=XX
+r23: A=Lithium carbonate, U.S.P.,4 China | C=-- | E=-- | G=(3) | I=14
+r24: A=Lithium carbonate, U.S.P.,4 China, Li content | C=-- | E=XX | G=(3) | I=XX
+r25: A=Lithium hydroxide:
+r26: A=Belgium | C=37 | E=430 | G=-- | I=--
+r27: A=Chile | C=662 | E=10800 | G=390 | I=6340
+r28: A=China | C=543 | E=9250 | G=319 | I=5950
+r29: A=Hong Kong | C=-- | E=-- | G=12 | I=192
+r30: A=Japan | C=(3) | E=36 | G=13 | I=211
+r31: A=Korea, Republic of | C=17 | E=313 | G=4 | I=25
+r32: A=Russia | C=561 | E=6980 | G=321 | I=5270
+r33: A=Taiwan | C=5 | E=29 | G=-- | I=--
+r34: A=Other | C=4 | D=r | E=65 | F=r | G=3 | I=89
+r35: A=Total | C=1830 | E=27900 | G=1060 | I=18100
+r36: A=Total Li content | C=302 | E=XX | G=175 | I=XX
+r37: A=rRevised.  XX Not applicable.  -- Zero.
+r38: A=1Table includes data available through August 4, 2020. Data are rounded to no more than th...
+r39: A=2Customs value.
+r40: A=3Less than ½ unit.
+r41: A=4Pharmaceutical-grade lithium carbonate.
+r42: (blank)
+r43: A=Source: U.S. Census Bureau.
+
+### Sheet "T4": 26 rows x 12 columns (Excel rows 1..26, columns A..L)
+merged cells: A26:L26, A24:L24, A2:L2, A25:L25, A1:L1, A23:L23, A5:L5, A22:L22, A3:L3, A4:L4
+(whole sheet shown; Excel row numbers)
+r1: A=TABLE 4
+r2: A=LITHIUM MINERALS AND BRINE: WORLD PRODUCTION, BY COUNTRY OR LOCALITY1
+r3: (blank)
+r4: A=(Metric tons, gross weight)
+r5: (blank)
+r6: A=Country or locality2 | C=2014 | E=2015 | G=2016 | I=2017 | K=2018
+r7: A=Argentina:
+r8: A=Lithium carbonate | C=11698 | E=21111 | G=24409 | I=26559 | K=29707
+r9: A=Lithium chloride | C=7370 | E=5848 | G=6468 | I=4501 | K=5005
+r10: A=Australia, spodumene | C=444546 | E=445990 | F=r | G=440525 | I=1706618 | K=2112667
+r11: A=Brazil, concentrate | C=8519 | E=5781 | G=8804 | H=r | I=6000 | J=e | K=10000 | L=e
+r12: A=Canada, spodumene | C=-- | E=-- | G=-- | I=-- | K=114000
+r13: A=Chile:
+r14: A=Lithium carbonate | C=55074 | E=50418 | G=70831 | I=73563 | K=87029
+r15: A=Lithium chloride | C=2985 | E=2069 | G=1775 | I=2535 | K=3826
+r16: A=Lithium hydroxide3 | C=4194 | E=3888 | G=5576 | I=5280 | K=6468
+r17: A=China, lithium carbonate equivalent4 | C=18810 | E=20470 | G=25400 | I=37300 | J=r | K=37800
+r18: A=Namibia, lepidolite | C=-- | E=-- | G=-- | I=-- | K=30000 | L=e
+r19: A=Portugal, lepidolite | C=17459 | E=17120 | G=25758 | H=r | I=50743 | K=53200
+r20: A=United States, lithium carbonate | C=W | E=W | G=W | I=W | K=W
+r21: A=Zimbabwe, petalite, lepidolite | C=50000 | D=e | E=50000 | F=e | G=50000 | H=e | I=40000 | K=80000 | L=e
+r22: A=eEstimated.  rRevised.  W Withheld to avoid disclosing company proprietary data.  -- Zero.
+r23: A=1Table includes data available through September 3, 2019. All data are reported unless oth...
+r24: A=2In addition to the countries and (or) localities listed, other nations may have produced ...
+r25: A=3Lithium hydroxide is produced from lithium carbonate, and therefore not included in world...
+r26: A=4Produced from subsurface brine and domestic concentrates.

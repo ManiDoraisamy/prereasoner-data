@@ -1,0 +1,35 @@
+{
+ "id": "nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031",
+ "answers": [
+  {
+   "id": "nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031#1",
+   "answer": "8461667",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031.xlsx', sheet_name='Table', header=None)\ndf_data = df.iloc[4:103].copy()\ndf_data[0] = df_data[0].astype(str).str.extract(r'(\\d{4})')[0].astype(float)\ndf_filtered = df_data[(df_data[0] >= 2020) & (df_data[0] <= 2023)]\nresult = int(df_filtered[1].sum())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031#2",
+   "answer": "275078.8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031.xlsx', sheet_name='Table', header=None)\ndf_data = df.iloc[4:103].copy()\ndf_data[0] = df_data[0].astype(str).str.extract(r'(\\d{4})')[0].astype(float)\ndf_filtered = df_data[(df_data[0] >= 2015) & (df_data[0] <= 2019)]\nresult = float(df_filtered[2].astype(float).mean())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031#3",
+   "answer": "7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031.xlsx', sheet_name='Table', header=None)\ndf_data = df.iloc[4:103].copy()\ndf_data[0] = df_data[0].astype(str).str.extract(r'(\\d{4})')[0].astype(float)\ndf_filtered = df_data[(df_data[0] >= 2000) & (df_data[0] <= 2020)]\nresult = int((df_filtered[8].astype(float) > 3000000).sum())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031#4",
+   "answer": "133647",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031.xlsx', sheet_name='Table', header=None)\ndf_data = df.iloc[4:103].copy()\ndf_data[0] = df_data[0].astype(str).str.extract(r'(\\d{4})')[0].astype(float)\ndf_filtered = df_data[(df_data[0] >= 1960) & (df_data[0] <= 1969)]\nresult = int(df_filtered[6].astype(float).sum())"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031#5",
+   "answer": "1979",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031.xlsx', sheet_name='Table', header=None)\ndf_data = df.iloc[4:103].copy()\ndf_data['year'] = df_data[0].astype(str).str.extract(r'(\\d{4})')[0].astype(float)\ndf_70s = df_data[(df_data['year'] >= 1970) & (df_data['year'] <= 1979)]\nmax_row = df_70s.loc[df_70s[2].astype(float).idxmax()]\nresult = str(int(max_row['year']))"
+  },
+  {
+   "id": "nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031#6",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_whitehouse_gov_table_2_1_receipts_by_source_1934_2031.xlsx', sheet_name='Table', header=None)\nrow_1943 = df[df[0].astype(str).str.strip() == '1943'].iloc[0]\nresult = 'yes' if float(row_1943[2]) > float(row_1943[1]) else 'no'"
+  }
+ ]
+}

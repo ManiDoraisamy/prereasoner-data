@@ -1,0 +1,535 @@
+FILE nr_maine_gov_u_s_senate_final_results_by_municipality.xlsx (Excel workbook) with 1 sheet(s): ["US Senate"]
+
+### Sheet "US Senate": 531 rows x 7 columns (Excel rows 1..531, columns A..G)
+(whole sheet shown; Excel row numbers)
+r1: C=Collins, Susan M. | D=Jackson, Troy D. | E=Others | F=BLANK | G=TBC
+r2: C=Bangor | D=Allagash
+r3: C=Republican | D=Democratic
+r4: A=COUNTY | B=Municipality
+r5: A=AND | B=Auburn | C=4959 | D=5457 | E=4 | F=151 | G=10571
+r6: A=AND | B=Durham | C=1347 | D=1353 | E=0 | F=36 | G=2736
+r7: A=AND | B=Greene | C=1621 | D=716 | E=0 | F=37 | G=2374
+r8: A=AND | B=Leeds | C=837 | D=403 | E=0 | F=14 | G=1254
+r9: A=AND | B=Lewiston | C=6626 | D=7731 | E=5 | F=348 | G=14710
+r10: A=AND | B=Lisbon | C=2549 | D=1953 | E=3 | F=65 | G=4570
+r11: A=AND | B=Livermore | C=741 | D=422 | E=0 | F=22 | G=1185
+r12: A=AND | B=Livermore Falls | C=710 | D=405 | E=2 | F=17 | G=1134
+r13: A=AND | B=Mechanic Falls | C=850 | D=549 | E=3 | F=20 | G=1422
+r14: A=AND | B=Minot | C=1047 | D=574 | E=0 | F=25 | G=1646
+r15: A=AND | B=Poland | C=1792 | D=1254 | E=3 | F=38 | G=3087
+r16: A=AND | B=Sabattus | C=1633 | D=903 | E=0 | F=46 | G=2582
+r17: A=AND | B=Turner | C=2063 | D=1072 | E=4 | F=39 | G=3178
+r18: A=AND | B=Wales | C=601 | D=218 | E=0 | F=9 | G=828
+r19: B=AND Totals | C=27376 | D=23010 | E=24 | F=867 | G=51277
+r20: (blank)
+r21: A=ARO | B=Allagash | C=83 | D=53 | E=0 | F=0 | G=136
+r22: A=ARO | B=Amity | C=97 | D=28 | E=0 | F=4 | G=129
+r23: A=ARO | B=Ashland/T11 R4 WELS | C=330 | D=175 | E=0 | F=4 | G=509
+r24: A=ARO | B=Blaine/E TWP | C=249 | D=72 | E=0 | F=2 | G=323
+r25: A=ARO | B=Bridgewater/TD R2 WELS | C=164 | D=62 | E=0 | F=3 | G=229
+r26: A=ARO | B=Caribou/Connor Twp | C=2057 | D=1114 | E=1 | F=51 | G=3223
+r27: A=ARO | B=Castle Hill/T11 R 4 WELS | C=128 | D=71 | E=0 | F=4 | G=203
+r28: A=ARO | B=Caswell | C=71 | D=31 | E=0 | F=4 | G=106
+r29: A=ARO | B=Chapman | C=149 | D=70 | E=0 | F=1 | G=220
+r30: A=ARO | B=Crystal | C=117 | D=24 | E=0 | F=2 | G=143
+r31: A=ARO | B=Cyr Plt | C=31 | D=21 | E=0 | F=0 | G=52
+r32: A=ARO | B=Dyer Brook | C=79 | D=26 | E=0 | F=5 | G=110
+r33: A=ARO | B=Eagle Lake/T15 R6 WELS | C=246 | D=114 | E=0 | F=11 | G=371
+r34: A=ARO | B=Easton | C=390 | D=175 | E=1 | F=6 | G=572
+r35: A=ARO | B=Fort Fairfield | C=834 | D=547 | E=0 | F=25 | G=1406
+r36: A=ARO | B=Fort Kent | C=1088 | D=732 | E=6 | F=22 | G=1848
+r37: A=ARO | B=Frenchville | C=364 | D=182 | E=0 | F=10 | G=556
+r38: A=ARO | B=Garfield Plt | C=33 | D=9 | E=0 | F=0 | G=42
+r39: A=ARO | B=Glenwood Plt | C=1 | D=2 | E=0 | F=0 | G=3
+r40: A=ARO | B=Grand Isle | C=115 | D=82 | E=0 | F=5 | G=202
+r41: A=ARO | B=Hamlin | C=67 | D=29 | E=0 | F=1 | G=97
+r42: A=ARO | B=Hammond | C=30 | D=13 | E=0 | F=1 | G=44
+r43: A=ARO | B=Haynesville | C=53 | D=14 | E=0 | F=1 | G=68
+r44: A=ARO | B=Hersey | C=31 | D=6 | E=0 | F=1 | G=38
+r45: A=ARO | B=Hodgdon/Cary Twp | C=561 | D=131 | E=1 | F=6 | G=699
+r46: A=ARO | B=Houlton | C=1368 | D=757 | E=0 | F=48 | G=2173
+r47: A=ARO | B=Island Falls | C=268 | D=98 | E=0 | F=4 | G=370
+r48: A=ARO | B=Limestone | C=369 | D=227 | E=0 | F=14 | G=610
+r49: A=ARO | B=Linneus/ Forkstown Twp | C=368 | D=73 | E=0 | F=3 | G=444
+r50: A=ARO | B=Littleton | C=293 | D=94 | E=0 | F=5 | G=392
+r51: A=ARO | B=Ludlow | C=136 | D=50 | E=1 | F=3 | G=190
+r52: A=ARO | B=Macwahoc Plt/Molunkus Twp | C=25 | D=6 | E=0 | F=2 | G=33
+r53: A=ARO | B=Madawaska | C=941 | D=841 | E=1 | F=32 | G=1815
+r54: A=ARO | B=Mapleton | C=702 | D=271 | E=1 | F=13 | G=987
+r55: A=ARO | B=Mars Hill | C=433 | D=159 | E=0 | F=6 | G=598
+r56: A=ARO | B=Masardis/Oxbow North Twp | C=110 | D=35 | E=0 | F=1 | G=146
+r57: A=ARO | B=Merrill | C=103 | D=34 | E=0 | F=3 | G=140
+r58: A=ARO | B=Monticello | C=252 | D=65 | E=0 | F=5 | G=322
+r59: A=ARO | B=Moro Plt/T7 R5 WELS Twp | C=25 | D=1 | E=0 | F=0 | G=26
+r60: A=ARO | B=Nashville Plt | C=12 | D=7 | E=0 | F=0 | G=19
+r61: A=ARO | B=New Canada/Cross Lake Twp | C=184 | D=97 | E=0 | F=2 | G=283
+r62: A=ARO | B=New Limerick | C=221 | D=70 | E=0 | F=4 | G=295
+r63: A=ARO | B=New Sweden | C=187 | D=106 | E=0 | F=3 | G=296
+r64: A=ARO | B=Oakfield | C=270 | D=84 | E=0 | F=5 | G=359
+r65: A=ARO | B=Orient | C=61 | D=14 | E=0 | F=4 | G=79
+r66: A=ARO | B=Perham | C=151 | D=39 | E=1 | F=3 | G=194
+r67: A=ARO | B=Portage Lake | C=164 | D=73 | E=0 | F=3 | G=240
+r68: A=ARO | B=Presque Isle | C=1931 | D=1378 | E=4 | F=49 | G=3362
+r69: A=ARO | B=Reed Plt | C=55 | D=9 | E=0 | F=0 | G=64
+r70: A=ARO | B=Saint Agatha/Sinclair | C=321 | D=213 | E=0 | F=9 | G=543
+r71: A=ARO | B=Saint Francis | C=106 | D=104 | E=0 | F=7 | G=217
+r72: A=ARO | B=Saint John Plt | C=88 | D=48 | E=0 | F=1 | G=137
+r73: A=ARO | B=Sherman | C=320 | D=71 | E=0 | F=6 | G=397
+r74: A=ARO | B=Smyrna | C=105 | D=45 | E=0 | F=5 | G=155
+r75: A=ARO | B=Stockholm/Madawaska Lake | C=147 | D=102 | E=0 | F=5 | G=254
+r76: A=ARO | B=Van Buren | C=375 | D=327 | E=0 | F=8 | G=710
+r77: A=ARO | B=Wade | C=98 | D=49 | E=1 | F=3 | G=151
+r78: A=ARO | B=Wallagrass | C=149 | D=110 | E=1 | F=3 | G=263
+r79: A=ARO | B=Washburn | C=455 | D=189 | E=0 | F=7 | G=651
+r80: A=ARO | B=Westfield | C=160 | D=58 | E=0 | F=9 | G=227
+r81: A=ARO | B=Westmanland | C=31 | D=22 | E=0 | F=2 | G=55
+r82: A=ARO | B=Weston | C=144 | D=24 | E=0 | F=3 | G=171
+r83: A=ARO | B=Winterville Plt/T15 R6 WELS | C=71 | D=46 | E=0 | F=1 | G=118
+r84: A=ARO | B=Woodland | C=387 | D=182 | E=0 | F=3 | G=572
+r85: B=ARO Totals | C=18954 | D=9961 | E=19 | F=453 | G=29387
+r86: (blank)
+r87: A=CUM | B=Baldwin | C=566 | D=284 | E=0 | F=17 | G=867
+r88: A=CUM | B=Bridgton | C=1482 | D=1572 | E=4 | F=91 | G=3149
+r89: A=CUM | B=Brunswick | C=3605 | D=9823 | E=2 | F=223 | G=13653
+r90: A=CUM | B=Cape Elizabeth | C=1602 | D=4661 | E=5 | F=109 | G=6377
+r91: A=CUM | B=Casco | C=1039 | D=919 | E=1 | F=45 | G=2004
+r92: A=CUM | B=Chebeague Island | C=84 | D=221 | E=0 | F=7 | G=312
+r93: A=CUM | B=Cumberland | C=1940 | D=3757 | E=3 | F=82 | G=5782
+r94: A=CUM | B=Falmouth | C=2922 | D=5473 | E=2 | F=127 | G=8524
+r95: A=CUM | B=Freeport | C=1663 | D=3929 | E=3 | F=92 | G=5687
+r96: A=CUM | B=Frye Island | C=23 | D=20 | E=0 | F=1 | G=44
+r97: A=CUM | B=Gorham | C=4189 | D=5815 | E=9 | F=199 | G=10212
+r98: A=CUM | B=Gray | C=2456 | D=2410 | E=0 | F=83 | G=4949
+r99: A=CUM | B=Harpswell | C=1478 | D=2059 | E=2 | F=50 | G=3589
+r100: A=CUM | B=Harrison | C=781 | D=671 | E=0 | F=27 | G=1479
+r101: A=CUM | B=Long Island | C=60 | D=115 | E=0 | F=2 | G=177
+r102: A=CUM | B=Naples | C=1333 | D=891 | E=6 | F=57 | G=2287
+r103: A=CUM | B=New Gloucester | C=1719 | D=1551 | E=2 | F=53 | G=3325
+r104: A=CUM | B=North Yarmouth | C=1110 | D=1765 | E=1 | F=26 | G=2902
+r105: A=CUM | B=Portland | C=5739 | D=31200 | E=22 | F=526 | G=37487
+r106: A=CUM | B=Pownal | C=486 | D=683 | E=2 | F=22 | G=1193
+r107: A=CUM | B=Raymond | C=1405 | D=1434 | E=1 | F=43 | G=2883
+r108: A=CUM | B=Scarborough | C=5095 | D=8759 | E=8 | F=185 | G=14047
+r109: A=CUM | B=Sebago | C=630 | D=462 | E=0 | F=17 | G=1109
+r110: A=CUM | B=South Portland | C=3432 | D=11077 | E=9 | F=263 | G=14781
+r111: A=CUM | B=Standish | C=2885 | D=2413 | E=21 | F=84 | G=5403
+r112: A=CUM | B=Westbrook | C=3047 | D=6505 | E=22 | F=188 | G=9762
+r113: A=CUM | B=Windham | C=4941 | D=5196 | E=12 | F=173 | G=10322
+r114: A=CUM | B=Yarmouth | C=1524 | D=4166 | E=4 | F=90 | G=5784
+r115: B=CUM Total | C=57236 | D=117831 | E=141 | F=2882 | G=178090
+r116: (blank)
+r117: A=FRA | B=Avon | C=160 | D=63 | E=0 | F=8 | G=231
+r118: A=FRA | B=Carrabassett Valley | C=195 | D=312 | E=0 | F=5 | G=512
+r119: A=FRA | B=Carthage | C=192 | D=68 | E=0 | F=6 | G=266
+r120: A=FRA | B=Chesterville | C=456 | D=256 | E=1 | F=8 | G=721
+r121: A=FRA | B=Coplin Plt/Wyman Twp | C=61 | D=43 | E=0 | F=4 | G=108
+r122: A=FRA | B=Dallas Plt | C=122 | D=84 | E=1 | F=7 | G=214
+r123: A=FRA | B=Eustis/Wyman Twp/Spring Lake Twp | C=275 | D=152 | E=0 | F=6 | G=433
+r124: A=FRA | B=Farmington | C=1542 | D=1806 | E=4 | F=62 | G=3414
+r125: A=FRA | B=Industry | C=253 | D=181 | E=0 | F=6 | G=440
+r126: A=FRA | B=Jay | C=1248 | D=950 | E=0 | F=55 | G=2253
+r127: A=FRA | B=Kingfield | C=422 | D=341 | E=4 | F=18 | G=785
+r128: A=FRA | B=New Sharon | C=505 | D=356 | E=0 | F=20 | G=881
+r129: A=FRA | B=New Vineyard | C=266 | D=153 | E=0 | F=5 | G=424
+r130: A=FRA | B=Phillips/Madrid Twp | C=389 | D=192 | E=0 | F=13 | G=594
+r131: A=FRA | B=Rangeley/Adamstown/Cupsuptic | C=468 | D=286 | E=0 | F=11 | G=765
+r132: A=FRA | B=Rangeley Plt | C=89 | D=47 | E=2 | F=1 | G=139
+r133: A=FRA | B=Sandy River Plt | C=51 | D=53 | E=0 | F=0 | G=104
+r134: A=FRA | B=Strong/Freeman/Salem Twp | C=542 | D=256 | E=0 | F=14 | G=812
+r135: A=FRA | B=Temple | C=156 | D=134 | E=1 | F=4 | G=295
+r136: A=FRA | B=Weld | C=156 | D=126 | E=0 | F=7 | G=289
+r137: A=FRA | B=Wilton/Perkins/Washington Twp | C=1057 | D=782 | E=2 | F=36 | G=1877
+r138: B=FRA TOTALS | C=8605 | D=6641 | E=15 | F=296 | G=15557
+r139: (blank)
+r140: A=HAN | B=Amherst | C=100 | D=62 | E=1 | F=1 | G=164
+r141: A=HAN | B=Aurora | C=49 | D=16 | E=0 | F=3 | G=68
+r142: A=HAN | B=Bar Harbor | C=794 | D=2420 | E=3 | F=48 | G=3265
+r143: A=HAN | B=Blue Hill | C=576 | D=1289 | E=4 | F=17 | G=1886
+r144: A=HAN | B=Brooklin | C=168 | D=400 | E=0 | F=7 | G=575
+r145: A=HAN | B=Brooksville | C=228 | D=415 | E=0 | F=6 | G=649
+r146: A=HAN | B=Bucksport | C=1355 | D=1181 | E=1 | F=45 | G=2582
+r147: A=HAN | B=Castine | C=133 | D=348 | E=0 | F=9 | G=490
+r148: A=HAN | B=Cranberry Isles | C=30 | D=89 | E=0 | F=6 | G=125
+r149: A=HAN | B=Dedham | C=608 | D=483 | E=0 | F=13 | G=1104
+r150: A=HAN | B=Deer Isle | C=467 | D=694 | E=0 | F=14 | G=1175
+r151: A=HAN | B=Eastbrook | C=166 | D=69 | E=2 | F=5 | G=242
+r152: A=HAN | B=Ellsworth/Fletchers Landing Twp | C=2202 | D=2028 | E=3 | F=65 | G=4298
+r153: A=HAN | B=Franklin/T10 SD/T9 SD | C=459 | D=361 | E=0 | F=9 | G=829
+r154: A=HAN | B=Frenchboro | C=15 | D=8 | E=0 | F=0 | G=23
+r155: A=HAN | B=Gouldsboro/T7 SD | C=568 | D=456 | E=0 | F=12 | G=1036
+r156: A=HAN | B=Great Pond | C=24 | D=18 | E=0 | F=2 | G=44
+r157: A=HAN | B=Hancock | C=743 | D=557 | E=0 | F=21 | G=1321
+r158: A=HAN | B=Lamoine | C=547 | D=534 | E=0 | F=18 | G=1099
+r159: A=HAN | B=Mariaville | C=178 | D=115 | E=0 | F=6 | G=299
+r160: A=HAN | B=Mount Desert | C=373 | D=879 | E=0 | F=15 | G=1267
+r161: A=HAN | B=Orland | C=709 | D=659 | E=0 | F=20 | G=1388
+r162: A=HAN | B=Osborn | C=25 | D=5 | E=0 | F=1 | G=31
+r163: A=HAN | B=Otis | C=320 | D=118 | E=0 | F=9 | G=447
+r164: A=HAN | B=Penobscot | C=337 | D=417 | E=3 | F=15 | G=772
+r165: A=HAN | B=Sedgwick | C=269 | D=466 | E=2 | F=15 | G=752
+r166: A=HAN | B=Sorrento | C=96 | D=83 | E=0 | F=2 | G=181
+r167: A=HAN | B=Southwest Harbor | C=348 | D=685 | E=2 | F=20 | G=1055
+r168: A=HAN | B=Stonington | C=197 | D=346 | E=0 | F=4 | G=547
+r169: A=HAN | B=Sullivan | C=338 | D=317 | E=1 | F=18 | G=674
+r170: A=HAN | B=Surry | C=500 | D=541 | E=1 | F=20 | G=1062
+r171: A=HAN | B=Swans Island | C=119 | D=105 | E=1 | F=9 | G=234
+r172: A=HAN | B=T22 MD | C=1 | D=0 | E=0 | F=0 | G=1
+r173: A=HAN | B=Tremont | C=407 | D=518 | E=1 | F=13 | G=939
+r174: A=HAN | B=Trenton | C=420 | D=447 | E=0 | F=15 | G=882
+r175: A=HAN | B=Verona Island | C=172 | D=115 | E=0 | F=6 | G=293
+r176: A=HAN | B=Waltham | C=177 | D=56 | E=0 | F=2 | G=235
+r177: A=HAN | B=Winter Harbor | C=163 | D=127 | E=0 | F=4 | G=294
+r178: B=HAN Total | C=14381 | D=17427 | E=25 | F=495 | G=32328
+r179: (blank)
+r180: A=KEN | B=Albion/Unity Twp | C=730 | D=336 | E=0 | F=37 | G=1103
+r181: A=KEN | B=Augusta | C=3863 | D=4410 | E=14 | F=166 | G=8453
+r182: A=KEN | B=Belgrade | C=1073 | D=810 | E=1 | F=26 | G=1910
+r183: A=KEN | B=Benton | C=953 | D=421 | E=3 | F=27 | G=1404
+r184: A=KEN | B=Chelsea | C=794 | D=482 | E=1 | F=19 | G=1296
+r185: A=KEN | B=China | C=1333 | D=871 | E=1 | F=42 | G=2247
+r186: A=KEN | B=Clinton | C=982 | D=460 | E=1 | F=35 | G=1478
+r187: A=KEN | B=Farmingdale | C=801 | D=788 | E=0 | F=33 | G=1622
+r188: A=KEN | B=Fayette | C=430 | D=340 | E=0 | F=12 | G=782
+r189: A=KEN | B=Gardiner | C=1238 | D=1635 | E=0 | F=51 | G=2924
+r190: A=KEN | B=Hallowell | C=491 | D=1233 | E=2 | F=38 | G=1764
+r191: A=KEN | B=Litchfield | C=1236 | D=709 | E=1 | F=51 | G=1997
+r192: A=KEN | B=Manchester | C=837 | D=656 | E=0 | F=24 | G=1517
+r193: A=KEN | B=Monmouth | C=1403 | D=838 | E=0 | F=39 | G=2280
+r194: A=KEN | B=Mount Vernon | C=568 | D=504 | E=0 | F=17 | G=1089
+r195: A=KEN | B=Oakland | C=1758 | D=1325 | E=1 | F=62 | G=3146
+r196: A=KEN | B=Pittston | C=951 | D=559 | E=0 | F=33 | G=1543
+r197: A=KEN | B=Randolph | C=476 | D=403 | E=0 | F=19 | G=898
+r198: A=KEN | B=Readfield | C=834 | D=769 | E=1 | F=24 | G=1628
+r199: A=KEN | B=Rome | C=308 | D=296 | E=0 | F=18 | G=622
+r200: A=KEN | B=Sidney | C=1697 | D=983 | E=0 | F=42 | G=2722
+r201: A=KEN | B=Vassalboro | C=1308 | D=922 | E=0 | F=36 | G=2266
+r202: A=KEN | B=Vienna | C=198 | D=178 | E=1 | F=11 | G=388
+r203: A=KEN | B=Waterville | C=2200 | D=3902 | E=6 | F=128 | G=6236
+r204: A=KEN | B=Wayne | C=353 | D=426 | E=0 | F=16 | G=795
+r205: A=KEN | B=West Gardiner | C=1345 | D=864 | E=0 | F=31 | G=2240
+r206: A=KEN | B=Windsor | C=907 | D=401 | E=0 | F=23 | G=1331
+r207: A=KEN | B=Winslow | C=2173 | D=1803 | E=0 | F=71 | G=4047
+r208: A=KEN | B=Winthrop | C=1728 | D=1657 | E=0 | F=44 | G=3429
+r209: B=KEN Total | C=32968 | D=28981 | E=33 | F=1175 | G=63157
+r210: (blank)
+r211: A=KNO | B=Appleton | C=402 | D=459 | E=3 | F=10 | G=874
+r212: A=KNO | B=Camden | C=806 | D=2597 | E=2 | F=65 | G=3470
+r213: A=KNO | B=Cushing | C=512 | D=385 | E=1 | F=11 | G=909
+r214: A=KNO | B=Friendship | C=456 | D=260 | E=0 | F=12 | G=728
+r215: A=KNO | B=Hope | C=457 | D=586 | E=1 | F=8 | G=1052
+r216: A=KNO | B=Isle Au Haut | C=12 | D=39 | E=0 | F=0 | G=51
+r217: A=KNO | B=Matinicus Isle Plt | C=18 | D=32 | E=0 | F=0 | G=50
+r218: A=KNO | B=North Haven | C=70 | D=206 | E=0 | F=8 | G=284
+r219: A=KNO | B=Owls Head | C=466 | D=526 | E=0 | F=20 | G=1012
+r220: A=KNO | B=Rockland | C=1090 | D=2382 | E=2 | F=76 | G=3550
+r221: A=KNO | B=Rockport | C=745 | D=1543 | E=2 | F=31 | G=2321
+r222: A=KNO | B=Saint George | C=699 | D=964 | E=0 | F=30 | G=1693
+r223: A=KNO | B=South Thomaston | C=437 | D=496 | E=1 | F=11 | G=945
+r224: A=KNO | B=Thomaston | C=618 | D=802 | E=2 | F=31 | G=1453
+r225: A=KNO | B=Union | C=780 | D=686 | E=2 | F=21 | G=1489
+r226: A=KNO | B=Vinalhaven | C=271 | D=428 | E=0 | F=18 | G=717
+r227: A=KNO | B=Warren | C=1220 | D=847 | E=0 | F=37 | G=2104
+r228: A=KNO | B=Washington | C=508 | D=349 | E=0 | F=20 | G=877
+r229: B=KNO Total | C=9567 | D=13587 | E=16 | F=409 | G=23579
+r230: (blank)
+r231: A=LIN | B=Alna | C=186 | D=311 | E=0 | F=9 | G=506
+r232: A=LIN | B=Boothbay | C=866 | D=1106 | E=1 | F=33 | G=2006
+r233: A=LIN | B=Boothbay Harbor | C=536 | D=723 | E=0 | F=26 | G=1285
+r234: A=LIN | B=Bremen | C=182 | D=388 | E=0 | F=7 | G=577
+r235: A=LIN | B=Bristol/Louds Island Twp | C=799 | D=1219 | E=1 | F=39 | G=2058
+r236: A=LIN | B=Damariscotta | C=424 | D=888 | E=1 | F=36 | G=1349
+r237: A=LIN | B=Dresden | C=592 | D=487 | E=0 | F=17 | G=1096
+r238: A=LIN | B=Edgecomb | C=319 | D=487 | E=0 | F=19 | G=825
+r239: A=LIN | B=Jefferson | C=901 | D=660 | E=0 | F=32 | G=1593
+r240: A=LIN | B=Monhegan Island Plt | C=13 | D=53 | E=0 | F=0 | G=66
+r241: A=LIN | B=Newcastle | C=400 | D=913 | E=2 | F=25 | G=1340
+r242: A=LIN | B=Nobleboro | C=606 | D=645 | E=0 | F=20 | G=1271
+r243: A=LIN | B=Somerville | C=203 | D=112 | E=0 | F=8 | G=323
+r244: A=LIN | B=South Bristol | C=261 | D=416 | E=1 | F=10 | G=688
+r245: A=LIN | B=Southport | C=190 | D=231 | E=0 | F=6 | G=427
+r246: A=LIN | B=Waldoboro | C=1372 | D=1210 | E=2 | F=30 | G=2614
+r247: A=LIN | B=Westport Island | C=225 | D=307 | E=0 | F=7 | G=539
+r248: A=LIN | B=Whitefield | C=692 | D=598 | E=0 | F=22 | G=1312
+r249: A=LIN | B=Wiscasset | C=1053 | D=1065 | E=0 | F=108 | G=2226
+r250: B=LIN Total | C=9820 | D=11819 | E=8 | F=454 | G=22101
+r251: (blank)
+r252: A=OXF | B=Albany Twp | C=155 | D=142 | E=0 | F=10 | G=307
+r253: A=OXF | B=Andover | C=287 | D=171 | E=0 | F=8 | G=466
+r254: A=OXF | B=Bethel/Mason Twp | C=684 | D=868 | E=0 | F=23 | G=1575
+r255: A=OXF | B=Brownfield | C=461 | D=409 | E=0 | F=13 | G=883
+r256: A=OXF | B=Buckfield | C=749 | D=369 | E=2 | F=47 | G=1167
+r257: A=OXF | B=Byron | C=69 | D=29 | E=0 | F=1 | G=99
+r258: A=OXF | B=Canton | C=329 | D=128 | E=0 | F=7 | G=464
+r259: A=OXF | B=Denmark | C=399 | D=334 | E=1 | F=11 | G=745
+r260: A=OXF | B=Dixfield | C=725 | D=336 | E=1 | F=23 | G=1085
+r261: A=OXF | B=Fryeburg | C=728 | D=943 | E=0 | F=30 | G=1701
+r262: A=OXF | B=Gilead | C=43 | D=54 | E=2 | F=3 | G=102
+r263: A=OXF | B=Greenwood | C=250 | D=273 | E=0 | F=9 | G=532
+r264: A=OXF | B=Hanover | C=96 | D=82 | E=0 | F=2 | G=180
+r265: A=OXF | B=Hartford | C=435 | D=231 | E=0 | F=22 | G=688
+r266: A=OXF | B=Hebron | C=438 | D=253 | E=0 | F=21 | G=712
+r267: A=OXF | B=Hiram | C=458 | D=348 | E=2 | F=18 | G=826
+r268: A=OXF | B=Lincoln Plt/Magalloway Twp | C=35 | D=14 | E=0 | F=1 | G=50
+r269: A=OXF | B=Lovell | C=327 | D=382 | E=0 | F=9 | G=718
+r270: A=OXF | B=Mexico | C=603 | D=396 | E=0 | F=24 | G=1023
+r271: A=OXF | B=Newry | C=111 | D=127 | E=0 | F=5 | G=243
+r272: A=OXF | B=Norway | C=1374 | D=1264 | E=1 | F=58 | G=2697
+r273: A=OXF | B=Otisfield | C=627 | D=458 | E=0 | F=22 | G=1107
+r274: A=OXF | B=Oxford | C=1329 | D=654 | E=2 | F=26 | G=2011
+r275: A=OXF | B=Paris | C=1407 | D=1001 | E=1 | F=47 | G=2456
+r276: A=OXF | B=Peru | C=513 | D=240 | E=0 | F=21 | G=774
+r277: A=OXF | B=Porter | C=455 | D=279 | E=0 | F=17 | G=751
+r278: A=OXF | B=Roxbury | C=164 | D=65 | E=0 | F=2 | G=231
+r279: A=OXF | B=Rumford | C=1296 | D=885 | E=3 | F=62 | G=2246
+r280: A=OXF | B=Stoneham | C=83 | D=84 | E=0 | F=3 | G=170
+r281: A=OXF | B=Stow | C=103 | D=116 | E=0 | F=6 | G=225
+r282: A=OXF | B=Sumner | C=334 | D=194 | E=0 | F=14 | G=542
+r283: A=OXF | B=Sweden | C=145 | D=129 | E=2 | F=5 | G=281
+r284: A=OXF | B=Upton | C=39 | D=14 | E=0 | F=1 | G=54
+r285: A=OXF | B=Waterford | C=509 | D=354 | E=0 | F=40 | G=903
+r286: A=OXF | B=West Paris | C=525 | D=303 | E=0 | F=14 | G=842
+r287: B=Woodstock/Milton Twp | C=466 | D=309 | E=0 | F=19 | G=794
+r288: B=OXF Total | C=16751 | D=12238 | E=17 | F=644 | G=29650
+r289: (blank)
+r290: A=PEN | B=Alton | C=306 | D=143 | E=0 | F=7 | G=456
+r291: A=PEN | B=Bangor | C=5541 | D=7685 | E=14 | F=250 | G=13490
+r292: A=PEN | B=Bradford | C=475 | D=130 | E=0 | F=5 | G=610
+r293: A=PEN | B=Bradley | C=479 | D=304 | E=3 | F=5 | G=791
+r294: A=PEN | B=Brewer | C=2342 | D=2082 | E=0 | F=70 | G=4494
+r295: A=PEN | B=Burlington/T3 ND (HAN) | C=168 | D=60 | E=0 | F=2 | G=230
+r296: A=PEN | B=Carmel | C=1064 | D=457 | E=0 | F=14 | G=1535
+r297: A=PEN | B=Carroll Plt | C=60 | D=14 | E=0 | F=1 | G=75
+r298: A=PEN | B=Charleston | C=471 | D=154 | E=0 | F=6 | G=631
+r299: A=PEN | B=Chester/Mattamiscontis Twp | C=239 | D=41 | E=0 | F=4 | G=284
+r300: A=PEN | B=Clifton | C=278 | D=158 | E=0 | F=6 | G=442
+r301: A=PEN | B=Corinna | C=753 | D=261 | E=0 | F=10 | G=1024
+r302: A=PEN | B=Corinth | C=1050 | D=271 | E=1 | F=11 | G=1333
+r303: A=PEN | B=Dexter | C=1073 | D=514 | E=0 | F=26 | G=1613
+r304: A=PEN | B=Dixmont | C=445 | D=200 | E=0 | F=8 | G=653
+r305: A=PEN | B=Drew Twp | C=10 | D=2 | E=0 | F=0 | G=12
+r306: A=PEN | B=East Millinocket | C=473 | D=249 | E=0 | F=13 | G=735
+r307: A=PEN | B=Eddington | C=884 | D=400 | E=2 | F=25 | G=1311
+r308: A=PEN | B=Edinburg/Argyle Twp | C=63 | D=33 | E=0 | F=1 | G=97
+r309: A=PEN | B=Enfield | C=538 | D=200 | E=0 | F=13 | G=751
+r310: A=PEN | B=Etna | C=423 | D=181 | E=0 | F=6 | G=610
+r311: A=PEN | B=Exeter | C=348 | D=130 | E=1 | F=9 | G=488
+r312: A=PEN | B=Garland | C=391 | D=141 | E=0 | F=7 | G=539
+r313: A=PEN | B=Glenburn | C=1518 | D=853 | E=0 | F=20 | G=2391
+r314: A=PEN | B=Greenbush | C=438 | D=165 | E=1 | F=11 | G=615
+r315: A=PEN | B=Hampden | C=2346 | D=2021 | E=8 | F=52 | G=4427
+r316: A=PEN | B=Hermon | C=2280 | D=1269 | E=4 | F=29 | G=3582
+r317: A=PEN | B=Holden | C=1200 | D=717 | E=1 | F=25 | G=1943
+r318: A=PEN | B=Howland | C=392 | D=146 | E=0 | F=11 | G=549
+r319: A=PEN | B=Hudson | C=584 | D=187 | E=1 | F=6 | G=778
+r320: A=PEN | B=Kenduskeag | C=484 | D=175 | E=0 | F=5 | G=664
+r321: A=PEN | B=Lagrange | C=199 | D=59 | E=0 | F=4 | G=262
+r322: A=PEN | B=Lakeville | C=47 | D=28 | E=0 | F=7 | G=82
+r323: A=PEN | B=Lee | C=343 | D=116 | E=1 | F=13 | G=473
+r324: A=PEN | B=Levant | C=1060 | D=423 | E=2 | F=20 | G=1505
+r325: A=PEN | B=Lincoln | C=1684 | D=641 | E=0 | F=40 | G=2365
+r326: A=PEN | B=Lowell | C=190 | D=60 | E=0 | F=4 | G=254
+r327: A=PEN | B=Mattawamkeag/ARO Twps | C=252 | D=100 | E=0 | F=8 | G=360
+r328: A=PEN | B=Maxfield | C=53 | D=12 | E=0 | F=1 | G=66
+r329: A=PEN | B=Medway/Molunkus Twp (ARO) | C=462 | D=147 | E=0 | F=9 | G=618
+r330: A=PEN | B=Milford/Greenfield Twp | C=902 | D=664 | E=1 | F=24 | G=1591
+r331: A=PEN | B=Millinocket/PEN and PIS Twps | C=1340 | D=843 | E=1 | F=31 | G=2215
+r332: A=PEN | B=Mount Chase | C=103 | D=33 | E=0 | F=0 | G=136
+r333: A=PEN | B=Newburgh | C=607 | D=308 | E=2 | F=17 | G=934
+r334: A=PEN | B=Newport | C=1044 | D=483 | E=2 | F=12 | G=1541
+r335: A=PEN | B=Old Town/Argyle Twp | C=1525 | D=2036 | E=0 | F=61 | G=3622
+r336: A=PEN | B=Orono | C=1007 | D=3461 | E=9 | F=50 | G=4527
+r337: A=PEN | B=Orrington | C=1368 | D=917 | E=1 | F=24 | G=2310
+r338: A=PEN | B=Passadumkeag | C=142 | D=42 | E=2 | F=3 | G=189
+r339: A=PEN | B=Patten | C=320 | D=99 | E=0 | F=7 | G=426
+r340: A=PEN | B=Penobscot Nation Voting District/Argyle Twp | C=55 | D=221 | E=0 | F=7 | G=283
+r341: A=PEN | B=Plymouth | C=475 | D=173 | E=0 | F=11 | G=659
+r342: A=PEN | B=Seboeis Plt | C=18 | D=6 | E=0 | F=0 | G=24
+r343: A=PEN | B=Springfield/Kingman Twp/Prentiss Twp | C=239 | D=55 | E=0 | F=2 | G=296
+r344: A=PEN | B=Stacyville/ARO and PEN Twps | C=261 | D=47 | E=0 | F=10 | G=318
+r345: A=PEN | B=Stetson | C=472 | D=175 | E=0 | F=7 | G=654
+r346: A=PEN | B=Veazie | C=487 | D=550 | E=1 | F=9 | G=1047
+r347: A=PEN | B=Webster Plt | C=19 | D=8 | E=0 | F=1 | G=28
+r348: A=PEN | B=Winn | C=128 | D=49 | E=0 | F=6 | G=183
+r349: A=PEN | B=Woodville | C=98 | D=16 | E=0 | F=5 | G=119
+r350: B=PEN Total | C=42016 | D=31115 | E=58 | F=1051 | G=74240
+r351: (blank)
+r352: A=PIS | B=Abbot | C=254 | D=97 | E=0 | F=6 | G=357
+r353: A=PIS | B=Atkinson Twp | C=106 | D=35 | E=0 | F=1 | G=142
+r354: A=PIS | B=Beaver Cove | C=54 | D=45 | E=0 | F=2 | G=101
+r355: A=PIS | B=Bowerbank | C=79 | D=28 | E=0 | F=2 | G=109
+r356: A=PIS | B=Brownville/Twps | C=474 | D=183 | E=0 | F=7 | G=664
+r357: A=PIS | B=Dover-Foxcroft | C=1256 | D=733 | E=2 | F=31 | G=2022
+r358: A=PIS | B=Greenville/PIS and SOM Twps | C=628 | D=344 | E=0 | F=13 | G=985
+r359: A=PIS | B=Guilford/Kingsbury Plt | C=457 | D=196 | E=1 | F=7 | G=661
+r360: A=PIS | B=Lake View Plt | C=93 | D=43 | E=0 | F=1 | G=137
+r361: A=PIS | B=Medford | C=115 | D=46 | E=2 | F=1 | G=164
+r362: A=PIS | B=Milo/Orneville Twp | C=681 | D=339 | E=0 | F=11 | G=1031
+r363: A=PIS | B=Monson/Twps | C=300 | D=143 | E=0 | F=7 | G=450
+r364: A=PIS | B=Parkman | C=300 | D=114 | E=0 | F=10 | G=424
+r365: A=PIS | B=Sangerville | C=463 | D=172 | E=1 | F=9 | G=645
+r366: A=PIS | B=Sebec | C=272 | D=87 | E=0 | F=1 | G=360
+r367: A=PIS | B=Shirley | C=94 | D=33 | E=0 | F=2 | G=129
+r368: A=PIS | B=Wellington | C=76 | D=40 | E=0 | F=2 | G=118
+r369: A=PIS | B=Willimantic | C=74 | D=14 | E=0 | F=2 | G=90
+r370: B=PIS Total | C=5776 | D=2692 | E=6 | F=115 | G=8589
+r371: (blank)
+r372: A=SAG | B=Arrowsic | C=102 | D=243 | E=0 | F=5 | G=350
+r373: A=SAG | B=Bath | C=1382 | D=3297 | E=0 | F=81 | G=4760
+r374: A=SAG | B=Bowdoin | C=1009 | D=675 | E=0 | F=31 | G=1715
+r375: A=SAG | B=Bowdoinham | C=868 | D=1019 | E=1 | F=30 | G=1918
+r376: A=SAG | B=Georgetown | C=258 | D=514 | E=0 | F=16 | G=788
+r377: A=SAG | B=Phippsburg | C=752 | D=742 | E=0 | F=28 | G=1522
+r378: A=SAG | B=Richmond | C=1045 | D=870 | E=0 | F=41 | G=1956
+r379: A=SAG | B=Topsham | C=2297 | D=3676 | E=7 | F=127 | G=6107
+r380: A=SAG | B=West Bath | C=601 | D=671 | E=1 | F=22 | G=1295
+r381: A=SAG | B=Woolwich | C=1069 | D=983 | E=0 | F=36 | G=2088
+r382: B=SAG Total | C=9383 | D=12690 | E=9 | F=417 | G=22499
+r383: (blank)
+r384: A=SOM | B=Anson | C=737 | D=294 | E=1 | F=17 | G=1049
+r385: A=SOM | B=Athens | C=299 | D=153 | E=0 | F=6 | G=458
+r386: A=SOM | B=Bingham/Twps | C=340 | D=132 | E=0 | F=8 | G=480
+r387: A=SOM | B=Brighton Plt | C=18 | D=18 | E=0 | F=0 | G=36
+r388: A=SOM | B=Cambridge | C=174 | D=46 | E=0 | F=2 | G=222
+r389: A=SOM | B=Canaan | C=687 | D=362 | E=0 | F=17 | G=1066
+r390: A=SOM | B=Caratunk | C=33 | D=25 | E=0 | F=0 | G=58
+r391: A=SOM | B=Cornville | C=480 | D=236 | E=1 | F=16 | G=733
+r392: A=SOM | B=Dennistown Plt | C=21 | D=3 | E=0 | F=0 | G=24
+r393: A=SOM | B=Detroit | C=254 | D=136 | E=2 | F=11 | G=403
+r394: A=SOM | B=Embden/Concord Twp | C=414 | D=154 | E=0 | F=13 | G=581
+r395: A=SOM | B=Fairfield | C=1640 | D=1147 | E=4 | F=43 | G=2834
+r396: A=SOM | B=Harmony | C=290 | D=114 | E=0 | F=5 | G=409
+r397: A=SOM | B=Hartland | C=566 | D=215 | E=1 | F=15 | G=797
+r398: A=SOM | B=Highland Plt/Lexington Twp | C=58 | D=28 | E=0 | F=0 | G=86
+r399: A=SOM | B=Jackman/Twps | C=369 | D=74 | E=0 | F=7 | G=450
+r400: A=SOM | B=Madison | C=1223 | D=713 | E=0 | F=23 | G=1959
+r401: A=SOM | B=Mercer | C=279 | D=153 | E=0 | F=7 | G=439
+r402: A=SOM | B=Moose River | C=79 | D=10 | E=0 | F=3 | G=92
+r403: A=SOM | B=Moscow/Twps | C=171 | D=52 | E=0 | F=3 | G=226
+r404: A=SOM | B=Moxie Gore | C=10 | D=1 | E=0 | F=0 | G=11
+r405: A=SOM | B=New Portland/Twps | C=279 | D=173 | E=3 | F=11 | G=466
+r406: A=SOM | B=Norridgewock | C=1011 | D=539 | E=2 | F=26 | G=1578
+r407: A=SOM | B=Palmyra | C=751 | D=243 | E=0 | F=8 | G=1002
+r408: A=SOM | B=Pittsfield | C=1058 | D=557 | E=3 | F=32 | G=1650
+r409: A=SOM | B=Pleasant Ridge Plt | C=28 | D=15 | E=0 | F=2 | G=45
+r410: A=SOM | B=Ripley | C=185 | D=80 | E=1 | F=3 | G=269
+r411: A=SOM | B=Rockwood Strip Twp | C=143 | D=52 | E=0 | F=3 | G=198
+r412: A=SOM | B=Saint Albans | C=754 | D=232 | E=0 | F=14 | G=1000
+r413: A=SOM | B=Skowhegan | C=2032 | D=1424 | E=2 | F=57 | G=3515
+r414: A=SOM | B=Smithfield | C=306 | D=232 | E=4 | F=13 | G=555
+r415: A=SOM | B=Solon/Concord Twp | C=305 | D=171 | E=0 | F=11 | G=487
+r416: A=SOM | B=Starks | C=205 | D=133 | E=0 | F=6 | G=344
+r417: A=SOM | B=The Forks Plt | C=20 | D=10 | E=0 | F=1 | G=31
+r418: A=SOM | B=West Forks Plt | C=27 | D=12 | E=0 | F=1 | G=40
+r419: B=SOM Total | C=15246 | D=7939 | E=24 | F=384 | G=23593
+r420: (blank)
+r421: A=WAL | B=Belfast | C=1128 | D=2680 | E=2 | F=72 | G=3882
+r422: A=WAL | B=Belmont | C=323 | D=210 | E=1 | F=8 | G=542
+r423: A=WAL | B=Brooks | C=297 | D=240 | E=0 | F=4 | G=541
+r424: A=WAL | B=Burnham | C=400 | D=193 | E=1 | F=7 | G=601
+r425: A=WAL | B=Frankfort | C=403 | D=214 | E=0 | F=6 | G=623
+r426: A=WAL | B=Freedom | C=236 | D=229 | E=0 | F=7 | G=472
+r427: A=WAL | B=Islesboro | C=119 | D=295 | E=0 | F=6 | G=420
+r428: A=WAL | B=Jackson | C=157 | D=135 | E=0 | F=8 | G=300
+r429: A=WAL | B=Knox | C=292 | D=110 | E=0 | F=8 | G=410
+r430: A=WAL | B=Liberty | C=269 | D=285 | E=0 | F=7 | G=561
+r431: A=WAL | B=Lincolnville | C=543 | D=1052 | E=2 | F=21 | G=1618
+r432: A=WAL | B=Monroe | C=256 | D=283 | E=0 | F=6 | G=545
+r433: A=WAL | B=Montville | C=266 | D=342 | E=0 | F=16 | G=624
+r434: A=WAL | B=Morrill | C=337 | D=218 | E=0 | F=10 | G=565
+r435: A=WAL | B=Northport | C=405 | D=636 | E=0 | F=17 | G=1058
+r436: A=WAL | B=Palermo | C=583 | D=341 | E=0 | F=12 | G=936
+r437: A=WAL | B=Prospect | C=238 | D=157 | E=0 | F=6 | G=401
+r438: A=WAL | B=Searsmont | C=448 | D=420 | E=0 | F=15 | G=883
+r439: A=WAL | B=Searsport | C=689 | D=759 | E=5 | F=24 | G=1477
+r440: A=WAL | B=Stockton Springs | C=487 | D=493 | E=0 | F=14 | G=994
+r441: A=WAL | B=Swanville | C=415 | D=349 | E=0 | F=10 | G=774
+r442: A=WAL | B=Thorndike | C=227 | D=191 | E=1 | F=10 | G=429
+r443: A=WAL | B=Troy | C=302 | D=198 | E=0 | F=7 | G=507
+r444: A=WAL | B=Unity | C=426 | D=352 | E=1 | F=16 | G=795
+r445: A=WAL | B=Waldo | C=234 | D=215 | E=0 | F=3 | G=452
+r446: A=WAL | B=Winterport | C=1182 | D=835 | E=0 | F=38 | G=2055
+r447: B=WAL Total | C=10662 | D=11432 | E=13 | F=358 | G=22465
+r448: (blank)
+r449: A=WAS | B=Addison | C=384 | D=209 | E=2 | F=14 | G=609
+r450: A=WAS | B=Alexander | C=224 | D=74 | E=0 | F=1 | G=299
+r451: A=WAS | B=Baileyville | C=373 | D=153 | E=0 | F=6 | G=532
+r452: A=WAS | B=Baring Plt | C=74 | D=43 | E=0 | F=1 | G=118
+r453: A=WAS | B=Beals | C=160 | D=84 | E=0 | F=5 | G=249
+r454: A=WAS | B=Beddington | C=47 | D=17 | E=0 | F=0 | G=64
+r455: A=WAS | B=Calais | C=718 | D=452 | E=1 | F=34 | G=1205
+r456: A=WAS | B=Charlotte | C=122 | D=61 | E=0 | F=7 | G=190
+r457: A=WAS | B=Cherryfield/T10 SD | C=354 | D=202 | E=0 | F=17 | G=573
+r458: A=WAS | B=Columbia | C=154 | D=52 | E=0 | F=4 | G=210
+r459: A=WAS | B=Columbia Falls/Centervile Twp | C=212 | D=88 | E=0 | F=1 | G=301
+r460: A=WAS | B=Cooper | C=58 | D=26 | E=0 | F=3 | G=87
+r461: A=WAS | B=Crawford | C=49 | D=17 | E=0 | F=1 | G=67
+r462: A=WAS | B=Cutler | C=201 | D=78 | E=0 | F=2 | G=281
+r463: A=WAS | B=Danforth | C=256 | D=74 | E=0 | F=5 | G=335
+r464: A=WAS | B=Day Block Twp | C=7 | D=2 | E=0 | F=1 | G=10
+r465: A=WAS | B=Deblois | C=37 | D=2 | E=0 | F=1 | G=40
+r466: A=WAS | B=Dennysville/Edmunds Twp | C=196 | D=91 | E=0 | F=6 | G=293
+r467: A=WAS | B=East Machias | C=476 | D=250 | E=0 | F=7 | G=733
+r468: A=WAS | B=Eastport | C=330 | D=410 | E=1 | F=17 | G=758
+r469: A=WAS | B=Grand Lake Stream Plt | C=63 | D=25 | E=0 | F=3 | G=91
+r470: A=WAS | B=Greenlaw Chopping Twp | C=6 | D=1 | E=0 | F=0 | G=7
+r471: A=WAS | B=Harrington/Twp | C=315 | D=132 | E=0 | F=6 | G=453
+r472: A=WAS | B=Indian Township/Sakom Twp | C=64 | D=137 | E=0 | F=13 | G=214
+r473: A=WAS | B=Jonesboro | C=197 | D=94 | E=0 | F=8 | G=299
+r474: A=WAS | B=Jonesport | C=438 | D=197 | E=0 | F=4 | G=639
+r475: A=WAS | B=Lubec | C=381 | D=401 | E=0 | F=15 | G=797
+r476: A=WAS | B=Machias/Trescott Twp | C=398 | D=338 | E=4 | F=16 | G=756
+r477: A=WAS | B=Machiasport | C=273 | D=201 | E=0 | F=6 | G=480
+r478: A=WAS | B=Marshfield | C=196 | D=79 | E=0 | F=3 | G=278
+r479: A=WAS | B=Meddybemps | C=60 | D=24 | E=0 | F=0 | G=84
+r480: A=WAS | B=Milbridge/T10 SD (HAN) | C=378 | D=270 | E=0 | F=5 | G=653
+r481: A=WAS | B=Northfield | C=76 | D=39 | E=0 | F=3 | G=118
+r482: A=WAS | B=Pembroke | C=262 | D=186 | E=0 | F=5 | G=453
+r483: A=WAS | B=Perry | C=261 | D=154 | E=0 | F=6 | G=421
+r484: A=WAS | B=Pleasant Point Voting District | C=59 | D=116 | E=0 | F=9 | G=184
+r485: A=WAS | B=Princeton/Big Lake Twp | C=297 | D=93 | E=0 | F=6 | G=396
+r486: A=WAS | B=Robbinston | C=210 | D=118 | E=0 | F=5 | G=333
+r487: A=WAS | B=Roque Bluffs | C=102 | D=92 | E=0 | F=4 | G=198
+r488: A=WAS | B=Steuben/T7 SD/T10 SD (HAN) | C=372 | D=241 | E=1 | F=10 | G=624
+r489: A=WAS | B=Talmadge | C=27 | D=7 | E=0 | F=0 | G=34
+r490: A=WAS | B=Topsfield | C=90 | D=20 | E=0 | F=1 | G=111
+r491: A=WAS | B=Vanceboro | C=45 | D=18 | E=0 | F=2 | G=65
+r492: A=WAS | B=Waite | C=18 | D=14 | E=0 | F=0 | G=32
+r493: A=WAS | B=Wesley | C=71 | D=24 | E=0 | F=0 | G=95
+r494: A=WAS | B=Whiting | C=201 | D=136 | E=0 | F=7 | G=344
+r495: A=WAS | B=Whitneyville | C=57 | D=38 | E=0 | F=1 | G=96
+r496: B=WAS Total | C=9349 | D=5580 | E=9 | F=271 | G=15209
+r497: (blank)
+r498: A=YOR | B=Acton | C=833 | D=582 | E=0 | F=38 | G=1453
+r499: A=YOR | B=Alfred | C=927 | D=788 | E=0 | F=40 | G=1755
+r500: A=YOR | B=Arundel | C=1234 | D=1271 | E=4 | F=48 | G=2557
+r501: A=YOR | B=Berwick | C=1839 | D=1893 | E=1 | F=81 | G=3814
+r502: A=YOR | B=Biddeford | C=3352 | D=6398 | E=13 | F=170 | G=9933
+r503: A=YOR | B=Buxton | C=2402 | D=2069 | E=8 | F=78 | G=4557
+r504: A=YOR | B=Cornish | C=432 | D=336 | E=0 | F=20 | G=788
+r505: A=YOR | B=Dayton | C=729 | D=499 | E=2 | F=13 | G=1243
+r506: A=YOR | B=Eliot | C=1589 | D=2405 | E=1 | F=78 | G=4073
+r507: A=YOR | B=Hollis | C=1405 | D=1151 | E=4 | F=62 | G=2622
+r508: A=YOR | B=Kennebunk | C=2715 | D=4762 | E=4 | F=154 | G=7635
+r509: A=YOR | B=Kennebunkport | C=1005 | D=1542 | E=3 | F=51 | G=2601
+r510: A=YOR | B=Kittery | C=1635 | D=3957 | E=0 | F=82 | G=5674
+r511: A=YOR | B=Lebanon | C=1682 | D=1004 | E=2 | F=67 | G=2755
+r512: A=YOR | B=Limerick | C=926 | D=720 | E=3 | F=53 | G=1702
+r513: A=YOR | B=Limington | C=1185 | D=757 | E=1 | F=53 | G=1996
+r514: A=YOR | B=Lyman | C=1483 | D=1081 | E=1 | F=37 | G=2602
+r515: A=YOR | B=Newfield | C=536 | D=329 | E=1 | F=37 | G=903
+r516: A=YOR | B=North Berwick | C=1466 | D=1238 | E=7 | F=69 | G=2780
+r517: A=YOR | B=Ogunquit | C=345 | D=614 | E=0 | F=16 | G=975
+r518: A=YOR | B=Old Orchard Beach | C=2252 | D=3165 | E=5 | F=121 | G=5543
+r519: A=YOR | B=Parsonsfield | C=512 | D=423 | E=1 | F=27 | G=963
+r520: A=YOR | B=Saco | C=4072 | D=6974 | E=10 | F=213 | G=11269
+r521: A=YOR | B=Sanford | C=4299 | D=4416 | E=9 | F=237 | G=8961
+r522: A=YOR | B=Shapleigh | C=939 | D=596 | E=2 | F=35 | G=1572
+r523: A=YOR | B=South Berwick | C=1488 | D=2439 | E=7 | F=80 | G=4014
+r524: A=YOR | B=Waterboro | C=2205 | D=1577 | E=0 | F=89 | G=3871
+r525: A=YOR | B=Wells | C=3386 | D=4014 | E=12 | F=155 | G=7567
+r526: A=YOR | B=York | C=3160 | D=5336 | E=9 | F=204 | G=8709
+r527: B=YOR Total | C=50033 | D=62336 | E=110 | F=2408 | G=114887
+r528: (blank)
+r529: B=STATE UOCAVA | C=473 | D=4350 | E=0 | F=55 | G=4878
+r530: (blank)
+r531: B=Statewide Total | C=338596 | D=379629 | E=527 | F=12734 | G=731486

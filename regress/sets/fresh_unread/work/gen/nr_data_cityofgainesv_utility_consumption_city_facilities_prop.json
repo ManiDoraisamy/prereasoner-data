@@ -1,0 +1,66 @@
+{
+ "id": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop",
+ "file": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv",
+ "questions": [
+  {
+   "question": "how many entries are for gas service?",
+   "sheet": "",
+   "kind": "filtered_count",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "4453",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nresult = int((df['Consumption Type'] == 'GAS').sum())",
+   "qid": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#1"
+  },
+  {
+   "question": "total consumption for florida facilities",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "terse",
+   "answer_type": "number",
+   "answer": "224635531",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nresult = int(df[df['Location (state)'] == 'FL']['Consumption Amount'].sum())",
+   "qid": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#2"
+  },
+  {
+   "question": "What is the average utility consumption per reading across all facility records located in Florida, rounded to two decimal places?",
+   "sheet": "",
+   "kind": "average",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "1837.51",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nresult = round(float(df[df['Location (state)'] == 'FL']['Consumption Amount'].mean()), 2)",
+   "qid": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#3"
+  },
+  {
+   "question": "Excluding entries with zero usage, what is the total consumption recorded across all city facilities?",
+   "sheet": "",
+   "kind": "filtered_sum",
+   "style": "full",
+   "answer_type": "number",
+   "answer": "224635531",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nresult = int(df[df['Consumption Amount'] > 0]['Consumption Amount'].sum())",
+   "qid": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#4"
+  },
+  {
+   "question": "top 3 utility consumption types by record count",
+   "sheet": "",
+   "kind": "top_n",
+   "style": "terse",
+   "answer_type": "list",
+   "answer": "[\"ELECTRIC\", \"WATER\", \"WASTEWATER\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nresult = df['Consumption Type'].value_counts().head(3).index.tolist()",
+   "qid": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#5"
+  },
+  {
+   "question": "Which month of the year has the highest total number of utility consumption records?",
+   "sheet": "",
+   "kind": "date_period",
+   "style": "full",
+   "answer_type": "name",
+   "answer": "April",
+   "program": "import pandas as pd\n\ndf = pd.read_csv('nr_data_cityofgainesv_utility_consumption_city_facilities_prop.csv')\nresult = str(df['Month'].value_counts().idxmax())",
+   "qid": "nr_data_cityofgainesv_utility_consumption_city_facilities_prop#6"
+  }
+ ]
+}

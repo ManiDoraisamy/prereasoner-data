@@ -1,0 +1,18 @@
+{
+ "file": "nr_wsdot_wa_gov_historical_aadt_and_truck_percentage_dat.xlsx",
+ "sheets": [
+  {
+   "name": "Notes",
+   "rows": 19,
+   "cols": 1,
+   "shown_whole": true
+  },
+  {
+   "name": "Data",
+   "rows": 227594,
+   "cols": 15,
+   "shown_whole": false
+  }
+ ],
+ "chars": 19008
+}

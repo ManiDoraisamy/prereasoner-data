@@ -1,0 +1,18 @@
+{
+ "file": "nr_doe_louisiana_gov_oct_2026_multi_stats_total_by_site_and_s.xlsx",
+ "sheets": [
+  {
+   "name": "Total by School System",
+   "rows": 88,
+   "cols": 37,
+   "shown_whole": true
+  },
+  {
+   "name": "Total by Site",
+   "rows": 1323,
+   "cols": 45,
+   "shown_whole": false
+  }
+ ],
+ "chars": 60102
+}

@@ -1,0 +1,65 @@
+{
+ "id": "nr_fsa_usda_gov_crp_practices_acres_by_county",
+ "answers": [
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#1",
+   "answer": "9",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\n\nheader_row = None\nfor r in range(10):\n    if df.iloc[r].astype(str).str.contains('FIPS', case=False).any():\n        header_row = r\n        break\n\nstate_col = None\ncp24_col = None\nfor c in range(df.shape[1]):\n    val = str(df.iloc[header_row, c]) + ' ' + str(df.iloc[header_row + 1, c])\n    if 'STATE' in val.upper():\n        state_col = c\n    if 'CP24' in val.upper():\n        cp24_col = c\n\ndata_df = df.iloc[header_row + 2:].copy()\ndata_df = data_df[pd.to_numeric(data_df[0], errors='coerce').notna() & data_df[state_col].notna()]\n\ncp24_vals = pd.to_numeric(data_df[cp24_col], errors='coerce')\nresult = int((cp24_vals > 0).sum())"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#2",
+   "answer": "48.7",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\n\nheader_row = None\nfor r in range(10):\n    if df.iloc[r].astype(str).str.contains('FIPS', case=False).any():\n        header_row = r\n        break\n\nstate_col = None\ncp24_col = None\nfor c in range(df.shape[1]):\n    val = str(df.iloc[header_row, c]) + ' ' + str(df.iloc[header_row + 1, c])\n    if 'STATE' in val.upper():\n        state_col = c\n    if 'CP24' in val.upper():\n        cp24_col = c\n\ndata_df = df.iloc[header_row + 2:].copy()\ndata_df = data_df[pd.to_numeric(data_df[0], errors='coerce').notna() & data_df[state_col].notna()]\n\ncp24_vals = pd.to_numeric(data_df[cp24_col], errors='coerce')\nresult = float(cp24_vals[cp24_vals >= 5].sum())"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#3",
+   "answer": "9.74",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\n\nheader_row = None\nfor r in range(10):\n    if df.iloc[r].astype(str).str.contains('FIPS', case=False).any():\n        header_row = r\n        break\n\nstate_col = None\ncp24_col = None\nfor c in range(df.shape[1]):\n    val = str(df.iloc[header_row, c]) + ' ' + str(df.iloc[header_row + 1, c])\n    if 'STATE' in val.upper():\n        state_col = c\n    if 'CP24' in val.upper():\n        cp24_col = c\n\ndata_df = df.iloc[header_row + 2:].copy()\ndata_df = data_df[pd.to_numeric(data_df[0], errors='coerce').notna() & data_df[state_col].notna()]\n\ncp24_vals = pd.to_numeric(data_df[cp24_col], errors='coerce')\nresult = float(cp24_vals[cp24_vals >= 5].mean())"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#4",
+   "answer": "151.71",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\n\nheader_row = None\nfor r in range(10):\n    if df.iloc[r].astype(str).str.contains('FIPS', case=False).any():\n        header_row = r\n        break\n\nstate_col = None\ncp6_col = None\nfor c in range(df.shape[1]):\n    val = str(df.iloc[header_row, c]) + ' ' + str(df.iloc[header_row + 1, c])\n    if 'STATE' in val.upper():\n        state_col = c\n    if 'CP6' in val.upper():\n        cp6_col = c\n\ndata_df = df.iloc[header_row + 2:].copy()\ndata_df = data_df[pd.to_numeric(data_df[0], errors='coerce').notna() & data_df[state_col].notna()]\n\ncp6_vals = pd.to_numeric(data_df[cp6_col], errors='coerce')\nresult = float(cp6_vals.sum())"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#5",
+   "answer": "[\"TEXAS\", \"GEORGIA\", \"MISSOURI\", \"KANSAS\", \"ILLINOIS\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\n\nheader_row = None\nfor r in range(10):\n    if df.iloc[r].astype(str).str.contains('FIPS', case=False).any():\n        header_row = r\n        break\n\nstate_col = None\nfor c in range(df.shape[1]):\n    val = str(df.iloc[header_row, c]) + ' ' + str(df.iloc[header_row + 1, c])\n    if 'STATE' in val.upper():\n        state_col = c\n        break\n\ndata_df = df.iloc[header_row + 2:].copy()\ndata_df = data_df[pd.to_numeric(data_df[0], errors='coerce').notna() & data_df[state_col].notna()]\n\nresult = data_df[state_col].value_counts().head(5).index.tolist()"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#6",
+   "answer": "TEXAS",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\n\nheader_row = None\nfor r in range(10):\n    if df.iloc[r].astype(str).str.contains('FIPS', case=False).any():\n        header_row = r\n        break\n\nstate_col = None\nfor c in range(df.shape[1]):\n    val = str(df.iloc[header_row, c]) + ' ' + str(df.iloc[header_row + 1, c])\n    if 'STATE' in val.upper():\n        state_col = c\n        break\n\ndata_df = df.iloc[header_row + 2:].copy()\ndata_df = data_df[pd.to_numeric(data_df[0], errors='coerce').notna() & data_df[state_col].notna()]\n\nresult = str(data_df[state_col].value_counts().index[0])"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#7",
+   "answer": "20",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncol_idx = None\nfor r in range(10):\n    for c in range(df.shape[1]):\n        if 'CP39' in str(df.iloc[r, c]):\n            col_idx = c\n            break\n    if col_idx is not None:\n        break\n\nfips = pd.to_numeric(df.iloc[:, 0], errors='coerce')\ncounty_mask = fips.notna() & (fips > 0)\ns = pd.to_numeric(df.loc[county_mask, col_idx], errors='coerce').dropna()\nresult = int(len(s))"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#8",
+   "answer": "24.739",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncol_idx = None\nfor r in range(10):\n    for c in range(df.shape[1]):\n        if 'CP39' in str(df.iloc[r, c]):\n            col_idx = c\n            break\n    if col_idx is not None:\n        break\n\nfips = pd.to_numeric(df.iloc[:, 0], errors='coerce')\ncounty_mask = fips.notna() & (fips > 0)\ns = pd.to_numeric(df.loc[county_mask, col_idx], errors='coerce').dropna()\nresult = float(s.mean())"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#9",
+   "answer": "300.48",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncol_idx = None\nfor r in range(10):\n    for c in range(df.shape[1]):\n        if 'CP39' in str(df.iloc[r, c]):\n            col_idx = c\n            break\n    if col_idx is not None:\n        break\n\nfips = pd.to_numeric(df.iloc[:, 0], errors='coerce')\ncounty_mask = fips.notna() & (fips > 0)\ns = pd.to_numeric(df.loc[county_mask, col_idx], errors='coerce').dropna()\nresult = float(s[s >= 30].sum())"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#10",
+   "answer": "131.63",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\ncol_idx = None\nfor r in range(10):\n    for c in range(df.shape[1]):\n        if 'CP6' in str(df.iloc[r, c]):\n            col_idx = c\n            break\n    if col_idx is not None:\n        break\n\nfips = pd.to_numeric(df.iloc[:, 0], errors='coerce')\ncounty_mask = fips.notna() & (fips > 0)\ns = pd.to_numeric(df.loc[county_mask, col_idx], errors='coerce').dropna()\nresult = float(s[s >= 10].sum())"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#11",
+   "answer": "BALDWIN",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\n\ntotal_col = None\nfor c in range(df.shape[1]):\n    if 'TOTAL' in str(df.iloc[3, c]).upper():\n        total_col = c\n        break\n\nfips = pd.to_numeric(df.iloc[:, 0], errors='coerce')\ncounty_mask = fips.notna() & (fips > 0)\ncounties = df[county_mask].copy()\n\nstate_col = 1\ncounty_name_col = 2\n\nal_mask = counties[state_col].astype(str).str.strip().str.upper() == 'ALABAMA'\nal_counties = counties[al_mask]\n\nautauga = al_counties[al_counties[county_name_col].astype(str).str.strip().str.upper() == 'AUTAUGA']\nbaldwin = al_counties[al_counties[county_name_col].astype(str).str.strip().str.upper() == 'BALDWIN']\n\nautauga_tot = pd.to_numeric(autauga[total_col].values[0])\nbaldwin_tot = pd.to_numeric(baldwin[total_col].values[0])\n\nresult = baldwin[county_name_col].values[0] if baldwin_tot > autauga_tot else autauga[county_name_col].values[0]"
+  },
+  {
+   "id": "nr_fsa_usda_gov_crp_practices_acres_by_county#12",
+   "answer": "yes",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_fsa_usda_gov_crp_practices_acres_by_county.xlsx', sheet_name='Sheet1', header=None)\n\ntotal_col = None\nfor c in range(df.shape[1]):\n    if 'TOTAL' in str(df.iloc[3, c]).upper():\n        total_col = c\n        break\n\nfips = pd.to_numeric(df.iloc[:, 0], errors='coerce')\ncounty_mask = fips.notna() & (fips > 0)\ncounties = df[county_mask].copy()\n\nstate_col = 1\ncounty_name_col = 2\n\ndallas = counties[(counties[state_col].astype(str).str.strip().str.upper() == 'ALABAMA') & (counties[county_name_col].astype(str).str.strip().str.upper() == 'DALLAS')]\n\ntot = pd.to_numeric(dallas[total_col].values[0])\nresult = 'yes' if tot > 10000 else 'no'"
+  }
+ ]
+}

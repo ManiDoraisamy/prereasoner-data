@@ -1,0 +1,35 @@
+{
+ "id": "nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi",
+ "answers": [
+  {
+   "id": "nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi#1",
+   "answer": "8",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1226', header=None)\ncounty_df = df[(df[3] == 'Accomack County') & (pd.to_numeric(df[6], errors='coerce').isin(range(1, 14)))]\nresult = int((pd.to_numeric(county_df[27], errors='coerce') > 5000).sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi#2",
+   "answer": "58.664",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1226', header=None)\ncounty_df = df[(df[3] == 'Accomack County') & (pd.to_numeric(df[6], errors='coerce').isin(range(1, 14)))]\nmulti_trailers = county_df[county_df[7].astype(str).str.contains('Multi-Trailer', case=False, na=False)]\nresult = float(pd.to_numeric(multi_trailers[15], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi#3",
+   "answer": "7106.92",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1226', header=None)\ncounty_df = df[(df[3] == 'Accomack County') & (pd.to_numeric(df[6], errors='coerce').isin(range(1, 14)))]\nsu_trucks = county_df[county_df[7].astype(str).str.contains('Single Unit Trucks', case=False, na=False)]\nresult = float(pd.to_numeric(su_trucks[9], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi#4",
+   "answer": "42332.54",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1226', header=None)\ncounty_df = df[(df[3] == 'Accomack County') & (pd.to_numeric(df[6], errors='coerce').isin(range(1, 14)))]\nsingle_trailers = county_df[county_df[7].astype(str).str.contains('Single Trailers', case=False, na=False)]\nresult = float(pd.to_numeric(single_trailers[15], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi#5",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1226', header=None)\ncounty_df = df[(df[3] == 'Accomack County') & (pd.to_numeric(df[6], errors='coerce').isin(range(1, 14)))]\ntotal_interstate_dvmt = pd.to_numeric(county_df[21], errors='coerce').sum()\nresult = 'yes' if total_interstate_dvmt > 0 else 'no'"
+  },
+  {
+   "id": "nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi#6",
+   "answer": "[\"Passenger Cars\", \"Two Axle, 4 Tire Single Unit Vehicles\", \"Five Axle Single Trailers\"]",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_data_virginia_gov_2025_report_1226_vmt_by_physical_jurisdi.xlsx', sheet_name='Report_1226', header=None)\ncounty_df = df[(df[3] == 'Accomack County') & (pd.to_numeric(df[6], errors='coerce').isin(range(1, 14)))].copy()\ncounty_df['all_dvmt'] = pd.to_numeric(county_df[27], errors='coerce')\ntop3 = county_df.sort_values(by='all_dvmt', ascending=False).head(3)\nresult = top3[7].tolist()"
+  }
+ ]
+}

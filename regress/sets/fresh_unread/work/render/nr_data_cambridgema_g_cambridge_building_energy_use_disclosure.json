@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_cambridgema_g_cambridge_building_energy_use_disclosure.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 8460,
+   "cols": 66,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 65799
+}

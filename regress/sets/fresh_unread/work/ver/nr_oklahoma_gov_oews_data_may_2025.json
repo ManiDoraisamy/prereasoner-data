@@ -1,0 +1,35 @@
+{
+ "id": "nr_oklahoma_gov_oews_data_may_2025",
+ "answers": [
+  {
+   "id": "nr_oklahoma_gov_oews_data_may_2025#1",
+   "answer": "18000",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_oews_data_may_2025.xlsx', sheet_name='May2025OEWS')\nok_df = df[(df['Area Name'] == 'Oklahoma') & (df['SOC Code'].astype(str).str.startswith('11-30'))]\nresult = int(pd.to_numeric(ok_df['Estimated Employment'], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_oews_data_may_2025#2",
+   "answer": "125120",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_oews_data_may_2025.xlsx', sheet_name='May2025OEWS')\nok_df = df[(df['Area Name'] == 'Oklahoma') & (df['SOC Code'].astype(str).str.startswith('11-31'))]\nresult = float(pd.to_numeric(ok_df['Mean Annual Wage'], errors='coerce').mean())"
+  },
+  {
+   "id": "nr_oklahoma_gov_oews_data_may_2025#3",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_oews_data_may_2025.xlsx', sheet_name='May2025OEWS')\nok_df = df[(df['Area Name'] == 'Oklahoma') & (df['SOC Code'].astype(str).str.startswith('11-30'))].copy()\nok_df['emp'] = pd.to_numeric(ok_df['Estimated Employment'], errors='coerce')\nresult = int((ok_df['emp'] > 2000).sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_oews_data_may_2025#4",
+   "answer": "7070",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_oews_data_may_2025.xlsx', sheet_name='May2025OEWS')\nok_df = df[(df['Area Name'] == 'Oklahoma') & (df['SOC Code'].astype(str).str.startswith('11-903'))]\nresult = int(pd.to_numeric(ok_df['Estimated Employment'], errors='coerce').sum())"
+  },
+  {
+   "id": "nr_oklahoma_gov_oews_data_may_2025#5",
+   "answer": "Southeast Oklahoma nonmetropolitan area",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_oews_data_may_2025.xlsx', sheet_name='May2025OEWS')\nnonmetro = df[df['Area Name'].astype(str).str.contains('nonmetropolitan', case=False)]\nresult = str(nonmetro['Area Name'].value_counts().index[0])"
+  },
+  {
+   "id": "nr_oklahoma_gov_oews_data_may_2025#6",
+   "answer": "Chief Executives",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_oklahoma_gov_oews_data_may_2025.xlsx', sheet_name='May2025OEWS')\nok_df = df[(df['Area Name'] == 'Oklahoma') & (df['SOC Title'].isin(['Chief Executives', 'General and Operations Managers']))].copy()\nok_df['wage'] = pd.to_numeric(ok_df['Mean Annual Wage'], errors='coerce')\nresult = str(ok_df.loc[ok_df['wage'].idxmax(), 'SOC Title'])"
+  }
+ ]
+}

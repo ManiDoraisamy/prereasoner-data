@@ -1,0 +1,13 @@
+{
+ "file": "nr_data_delaware_gov_statewide_central_contract_spend.csv",
+ "sheets": [
+  {
+   "name": null,
+   "rows": 22985,
+   "cols": 11,
+   "shown_whole": false,
+   "skiprows": 0
+  }
+ ],
+ "chars": 14464
+}

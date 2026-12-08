@@ -1,0 +1,39 @@
+FILE nr_elections_maryland_eligible_active_voters_by_county_2024_ge.xlsx (Excel workbook) with 1 sheet(s): ["Eligible Active Voters by Count"]
+
+### Sheet "Eligible Active Voters by Count": 34 rows x 12 columns (Excel rows 1..34, columns A..L)
+merged cells: L17:M17, A15:B15, C15:D15, L19:M19, L28:M28, I26:J26, L12:M12, I16:J16, I25:J25, L14:M14, A27:B27, I18:J18, L29:M29, A33:B33, C27:D27, A17:B17, L31:M31, C17:D17, A22:B22, I20:J20, L21:M21, A19:B19, C19:D19, A28:B28, C28:D28, I13:J13, D6:I6, A9:B9, I30:J30, A30:B30, C30:D30, I15:J15, L16:M16, A11:B11, B3:L3, C14:D14, D4:I4, I32:J32, L30:M30, A26:B26
+(whole sheet shown; Excel row numbers)
+r1: (blank)
+r2: (blank)
+r3: B=Eligible Active Voters on the Precinct Register - By County
+r4: D=Election: 2024 Presidential General Election
+r5: (blank)
+r6: D=Election Date: November 5, 2024\n**As of October 20, 2024
+r7: (blank)
+r8: (blank)
+r9: A=County | C=DEM | E=REP | F=LIB | G=OTH | H=UNA | I=NLM | K=GRN | L=TOTAL
+r10: A=Allegany | C=10812 | E=23016 | F=274 | G=495 | H=8730 | I=63 | K=56 | L=43446
+r11: A=Anne Arundel | C=172652 | E=129077 | F=2491 | G=3678 | H=103458 | I=699 | K=465 | L=412520
+r12: A=Baltimore City | C=298865 | E=29211 | F=1254 | G=5020 | H=63722 | I=698 | K=736 | L=399506
+r13: A=Baltimore County | C=306847 | E=139293 | F=2699 | G=6892 | H=118059 | I=864 | K=711 | L=575365
+r14: A=Calvert | C=23494 | E=28397 | F=452 | G=630 | H=16229 | I=95 | K=64 | L=69361
+r15: A=Caroline | C=5936 | E=10830 | F=124 | G=222 | H=4791 | I=31 | K=26 | L=21960
+r16: A=Carroll | C=33091 | E=63932 | F=853 | G=1187 | H=29928 | I=122 | K=137 | L=129250
+r17: A=Cecil | C=19013 | E=34984 | F=481 | G=810 | H=16965 | I=126 | K=72 | L=72451
+r18: A=Charles | C=75333 | E=23363 | F=448 | G=1092 | H=24603 | I=160 | K=109 | L=125108
+r19: A=Dorchester | C=9551 | E=9456 | F=110 | G=252 | H=4257 | I=30 | K=16 | L=23672
+r20: A=Frederick | C=78431 | E=68686 | F=1252 | G=1468 | H=52988 | I=274 | K=232 | L=203331
+r21: A=Garrett | C=3451 | E=13758 | F=106 | G=182 | H=3010 | I=24 | K=18 | L=20549
+r22: A=Harford | C=64081 | E=80972 | F=1281 | G=2002 | H=44122 | I=276 | K=164 | L=192898
+r23: A=Howard | C=122630 | E=48498 | F=959 | G=2148 | H=61796 | I=346 | K=264 | L=236641
+r24: A=Kent | C=5719 | E=5411 | F=71 | G=126 | H=2764 | I=21 | K=14 | L=14126
+r25: A=Montgomery | C=403843 | E=98946 | F=2481 | G=6031 | H=170306 | I=1053 | K=855 | L=683515
+r26: A=Prince George's | C=455749 | E=40327 | F=1648 | G=11549 | H=99412 | I=1068 | K=637 | L=610390
+r27: A=Queen Anne's | C=11165 | E=20302 | F=237 | G=328 | H=8753 | I=48 | K=43 | L=40876
+r28: A=Saint Mary's | C=24789 | E=32638 | F=517 | G=726 | H=17785 | I=107 | K=66 | L=76628
+r29: A=Somerset | C=5326 | E=6201 | F=76 | G=149 | H=2514 | I=19 | K=17 | L=14302
+r30: A=Talbot | C=10534 | E=11597 | F=174 | G=242 | H=5905 | I=32 | K=24 | L=28508
+r31: A=Washington | C=30537 | E=44553 | F=662 | G=985 | H=23635 | I=149 | K=127 | L=100648
+r32: A=Wicomico | C=25881 | E=24188 | F=381 | G=798 | H=14836 | I=122 | K=68 | L=66274
+r33: A=Worcester | C=13586 | E=19748 | F=246 | G=499 | H=9070 | I=56 | K=42 | L=43247
+r34: A=TOTAL | C=2211316 | E=1007384 | F=19277 | G=47511 | H=907638 | I=6483 | K=4963 | L=4204572

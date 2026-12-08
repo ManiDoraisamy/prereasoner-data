@@ -1,0 +1,35 @@
+{
+ "id": "nr_bea_gov_effects_of_selected_federal_pandemic_res",
+ "answers": [
+  {
+   "id": "nr_bea_gov_effects_of_selected_federal_pandemic_res#1",
+   "answer": "51413.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_bea_gov_effects_of_selected_federal_pandemic_res.xlsx', sheet_name='Florida', header=None)\n# Line numbers 24 to 28 are the five itemized relief programs under line 23\nlines = [24, 25, 26, 27, 28]\n# Levels for 2021 is column index 4 (E)\ncol_2021 = 4\nsub = df[df[1].isin(lines)]\nresult = float(pd.to_numeric(sub[col_2021]).sum())"
+  },
+  {
+   "id": "nr_bea_gov_effects_of_selected_federal_pandemic_res#2",
+   "answer": "97610.75",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_bea_gov_effects_of_selected_federal_pandemic_res.xlsx', sheet_name='United States', header=None)\n# Lines 19, 20, 21, 22 are the four unemployment benefit programs\nlines = [19, 20, 21, 22]\n# Levels for 2020 is column index 3 (D)\ncol_2020 = 3\nsub = df[df[1].isin(lines)]\nresult = float(pd.to_numeric(sub[col_2020]).mean())"
+  },
+  {
+   "id": "nr_bea_gov_effects_of_selected_federal_pandemic_res#3",
+   "answer": "4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_bea_gov_effects_of_selected_federal_pandemic_res.xlsx', sheet_name='Georgia', header=None)\nlines = [24, 25, 26, 27, 28]\ncol_2020 = 3\nsub = df[df[1].isin(lines)]\nvals = pd.to_numeric(sub[col_2020])\nresult = int((vals > 1000).sum())"
+  },
+  {
+   "id": "nr_bea_gov_effects_of_selected_federal_pandemic_res#4",
+   "answer": "12871.4",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_bea_gov_effects_of_selected_federal_pandemic_res.xlsx', sheet_name='Illinois', header=None)\nlines = [19, 20, 21, 22]\ncol_2021 = 4\nsub = df[df[1].isin(lines)]\nresult = round(float(pd.to_numeric(sub[col_2021]).sum()), 2)"
+  },
+  {
+   "id": "nr_bea_gov_effects_of_selected_federal_pandemic_res#5",
+   "answer": "no",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_bea_gov_effects_of_selected_federal_pandemic_res.xlsx', sheet_name='California', header=None)\nrow_pi = df[df[1] == 1].iloc[0]\nval_2021 = float(row_pi[4])\nval_2022 = float(row_pi[5])\nresult = 'yes' if val_2022 > val_2021 else 'no'"
+  },
+  {
+   "id": "nr_bea_gov_effects_of_selected_federal_pandemic_res#6",
+   "answer": "2020",
+   "program": "import pandas as pd\n\ndf = pd.read_excel('nr_bea_gov_effects_of_selected_federal_pandemic_res.xlsx', sheet_name='Hawaii', header=None)\nrow_ui = df[df[1] == 18].iloc[0]\nyears = [2019, 2020, 2021, 2022]\nvals = [float(row_ui[c]) for c in [2, 3, 4, 5]]\nmax_year = years[vals.index(max(vals))]\nresult = str(max_year)"
+  }
+ ]
+}
