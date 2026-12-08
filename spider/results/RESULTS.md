@@ -70,9 +70,12 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
     listed, replayed in a scratch worktree with 600 decoded and run, the choice still reading the first 50
     (`depth_probe.py`; no record of a deeper decode before this). WikiTableQuestions dev's 30: a candidate that returns
     the right answer within the 600 for 10 (1 now among the first 50; listed one line an answer, 6 within the first
-    50). Fresh dev's first 36 of 106 (the replay still running when this entry was written): a candidate that returns
-    the right answer within the 600 for 13 (7 now among the first 50 and 5 now answered right; listed one line an
-    answer, 9 within the first 50). The candidates the chooser's order puts first are not the decoder's first fifty.
+    50). Fresh dev's 106: a candidate that returns the right answer within the 600 for 44 (19 now among the first 50;
+    listed one line an answer, 33 within the first 50), and 12 now answered right where none was; the labels went
+    from 47 asked, 21 flagged wrong and 38 wrong to 39 asked, 14 flagged wrong, 41 wrong and 12 right, and
+    WikiTableQuestions dev's 30 from 12, 5 and 13 to 9, 7 and 14 with none right. These questions were read; it is a
+    lead for a gate on questions never read, not a gain. The candidates the chooser's order puts first are not the
+    decoder's first fifty. The probe's records are in the archive's group `depth-probe-20261208`.
     DataBench dev's replay was stopped after 3 of 18 (600 candidates run on its large tables were too slow on this
     box to finish in the slot): the depth is not free, and its cost in seconds is not yet measured.
   - *600,000 lines read a question* (`engine/program/verifier.py` `LINES_READ`, 10 candidates always run): on

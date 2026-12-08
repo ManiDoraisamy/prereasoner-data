@@ -125,6 +125,26 @@
    "restore": "archive",
    "weights": "none"
   },
+  "depth-probe-20261208": {
+   "bytes": 1950842,
+   "exclude": [],
+   "files": 12,
+   "note": "the depth probe of 2026-12-08 (RESULTS.md's review entry of that day): the 157 dev questions with no right reading among the 50 listed, replayed on 6157aa1d with DECODE_K 600 (probek.diff); each set's records and log, the report script and the chain; NOTE.md says what each holds",
+   "packed": "2026-12-08",
+   "packed_from": [
+    "prereasoner-scratch/depth-probe-20261208"
+   ],
+   "parts": [
+    {
+     "bytes": 339632,
+     "path": "depth-probe-20261208/part-0000.tar.zst",
+     "revision": "15580934afbe36d5facf679e3e6b65284e220906",
+     "sha256": "7926beaa90803ecb4840d2333b7fbe044394e1dce8043b82970091da7a7c0be7"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "enron-derived": {
    "bytes": 2908894536,
    "exclude": [
