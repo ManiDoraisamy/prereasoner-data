@@ -15,9 +15,10 @@ builds them, and recorded:
   engine/prepared.py table_links), its probability, whether the key head took it (its probability at the head's
   threshold or more) or the Decisions API chose it, and its two judges' verdict where they read it
   (training/keys/features.py verdicts: fresh dev's workbooks);
-* answers.jsonl: every served answer of the set's served records whose read-as line takes a link (a column of the
-  workbook's links followed by " → "), right or wrong, beside the same question replayed without links (``--linkless``:
-  a regress.run_dev_decisions run of the same uploads with no links registered), with the links it takes.
+* answers.jsonl: every served answer of the set's served records on a workbook whose links connect something, right or
+  wrong (its first answer, whatever its mark), beside the same question replayed without links (``--linkless``: a
+  regress.run_dev_decisions run of the same uploads with no links registered, its pick), with the links its read-as
+  line takes (a column of the workbook's links followed by " → "); the summary counts them all and those apart.
 
 No call is sent. The Decisions API's answers are the recorded ones (regress/sets/calls, by body hash): a body they lack
 is counted (``misses``) and answered as a call that cannot be answered is (engine.llm.LLMUnavailable: a cell left
@@ -188,9 +189,14 @@ def takes(read_as: str, column: str) -> bool:
 
 
 def answers_of(book, ids, columns, keys, records, linkless) -> list[dict]:
-    """The served answers of a workbook's questions that read one of its links, beside the linkless replay's."""
+    """Every served answer of a workbook whose links connect something (a joined column or a key), beside the linkless
+    replay's, with ``links`` the links its read-as line reads (``takes``). A link moves answers whose read-as line names
+    none of it (a key the tables are joined on, a value its mapping matches, a world route it opens), so each answer of
+    such a workbook is listed: those naming a link were the only ones counted until the review of 2026-12-08."""
     linked = sorted({record["column"] for record in columns if record["joined"]}
                     | {record["column"] for record in keys} | {record["other_column"] for record in keys})
+    if not linked:
+        return []
     by_key = {record["column"] for record in keys} | {record["other_column"] for record in keys}
     out = []
     for qid in ids:
@@ -199,11 +205,18 @@ def answers_of(book, ids, columns, keys, records, linkless) -> list[dict]:
             continue
         read_as = row.get("read_as") or ""
         through = [column for column in linked if takes(read_as, column)]
-        if through:
-            out.append({"id": qid, "book": str(book), "right": right_of(row), "linkless_right": right_of(linkless.get(qid)),
-                        "links": through, "kinds": sorted({"key" if column in by_key else "knowledgebase" for column in through}),
-                        "read_as": read_as})
+        out.append({"id": qid, "book": str(book), "right": right_of(row), "linkless_right": right_of(linkless.get(qid)),
+                    "links": through, "kinds": sorted({"key" if column in by_key else "knowledgebase" for column in through}),
+                    "read_as": read_as})
     return out
+
+
+def compared(answers: list[dict]) -> dict:
+    """Right and wrong with the links, and the answers the links won and lost against the linkless replay."""
+    return {"answers": len(answers), "right": sum(a["right"] is True for a in answers),
+            "wrong": sum(a["right"] is False for a in answers),
+            "right_without_links_wrong_with": sum(a["right"] is False and a["linkless_right"] is True for a in answers),
+            "wrong_without_links_right_with": sum(a["right"] is True and a["linkless_right"] is False for a in answers)}
 
 
 def summary_of(books: int, columns: list[dict], keys: list[dict], answers: list[dict]) -> dict:
@@ -219,10 +232,8 @@ def summary_of(books: int, columns: list[dict], keys: list[dict], answers: list[
         "joined_on_a_cut_under_half": sum(bool(c["low_cuts"]) and c["table_named"] is not None for c in joined),
         "keys": len(keys), "keys_by": dict(Counter(k["by"] for k in keys)),
         "keys_judged": dict(Counter(k["verdict"] or "unjudged" for k in keys)),
-        "answers_through_a_link": len(answers), "right": sum(a["right"] is True for a in answers),
-        "wrong": sum(a["right"] is False for a in answers),
-        "right_without_links_wrong_with": sum(a["right"] is False and a["linkless_right"] is True for a in answers),
-        "wrong_without_links_right_with": sum(a["right"] is True and a["linkless_right"] is False for a in answers),
+        "answers_on_linked_workbooks": compared(answers),
+        "answers_through_a_link": compared([a for a in answers if a["links"]]),
         "misses": sum(c.get("misses", 0) for c in {c["book"]: c for c in (*columns, *keys)}.values())}
 
 
@@ -235,12 +246,16 @@ def served_records(path: Path | None) -> dict:
 
 
 def right_of(row: dict) -> bool | None:
-    """A record's answer right: a served record's first answer, a replay record's label."""
+    """A record's first answer right, whatever its mark: a served record's ``first_right``; a replay record's pick, the
+    answer the choice holds likeliest, which serving shows first (regress/run_dev_decisions.py ``pick_right``). The
+    replay's side was its label "right", which leaves out a right answer marked likely wrong or retried, so the links
+    were credited with answers the linkless side gave too (the review of 2026-12-08)."""
     if row is None or row.get("miss"):          # a replay whose call was not recorded did not answer
         return None
     if "first_right" in row:
         return bool(row["first_right"])
-    return str(row.get("label") or "").endswith("right") and not str(row.get("label")).startswith("flagged")
+    from regress.run_dev_decisions import pick_right
+    return pick_right(row)
 
 
 def main() -> int:

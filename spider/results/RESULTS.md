@@ -9,6 +9,69 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The links layer's evaluations measure what they name, and SemTab's fall of 2026-12-05 explained: the US counties joined key columns that mix states and counties to the counties' table, which holds no state, and the cities beside them lost their key; no served answer moves (2026-12-08)
+
+The review's findings 2 to 4 on the links and datatype layer (below, 2026-12-08). Evaluation code only: no engine file,
+model or knowledgebase row changes.
+
+- **SemTab's "given the table" ablation** (`regress/run_semtab.py` `given_head`) replaced `KbColumns.tables`, while
+  serving's preparation reads `KbColumns.candidates` (since d541ce25). So from 2026-12-03 it measured the head's own
+  first table, forced to join by a share of 1: cells given the table 272,797 right of 280,032 annotated on 2026-12-04
+  (`names`), 284,091 of 300,704 on ed738fec. A first fix listed each column the ground truth types its table alone and
+  every other column nothing, still forcing the join (`--tag given-fix`): on the 248,226 target cells of the 170
+  columns given a table it found 176,636 right of 189,026 annotated (93.4%) where serving's own tables, in the same run,
+  found 189,638 of 194,558 (97.5%). 12,674 of the cells it lost are in tables of city, region and country columns
+  joined to the same tables both ways: with the other columns listed nothing, a composite column's fields and the row
+  keys beside the typed columns were gone. Now each typed column is listed the truth's table alone (none where no table
+  of ours scores for its types), every other column and every composite field is listed the head's own, and a table
+  joins by serving's own rule, so the ablation measures what a right table on the typed columns would change
+  (regression test `test_semtab_given_the_table_lists_the_truths_table_on_its_typed_columns_alone`, which fails on
+  ff8d6a3d, where the town column joined the administrative territorial entity table the fake head named, and on the
+  first fix, where the country column beside it joined nothing). On the head in production (`regress.run_semtab --tag
+  given-fix2 --record`, the knowledgebase read-only): on the same 248,226 target cells, given the truth's table it finds 189,361 right of 194,444 annotated (97.4%), serving's own tables 189,638 of 194,558 (97.5%), so a right table on the typed columns would change almost nothing: 689 cells it finds that serving leaves unannotated (659 in administrative territorial entity columns serving joins to the state table), 966 serving finds right that the truth's table leaves unannotated or gets wrong (803 in administrative territorial entity columns serving joins to the state, city or country table, which hold their cells' words; 144 in columns of people serving joins to the political party table; 19 in city columns). What SemTab's cells miss is words, not tables: 52,809 of the target cells (21%) are annotated by neither. The whole run: 180 tables, served cells 351,554 right of 364,581 annotated, as on ed738fec.
+- **The links ledger** (`regress/link_ledger.py`) reads both sides alike: a replay's answer is its pick, the first
+  answer serving shows whatever its mark (`regress/run_dev_decisions.py` `pick_right`), as the served side's
+  `first_right` is; it was the label "right", which leaves out a right answer marked likely wrong, so the links were
+  credited with answers the linkless side gave too. And every answer on a workbook whose links connect something is
+  listed, the answers whose read-as line names a link apart: a key or a world route moves answers that name no link.
+  Regression test `test_the_links_ledger_reads_every_answer_its_links_can_move_alike_on_both_sides`. Re-joined on
+  2026-12-05's records (`--rejoin`, tag `rejoin-ed738fec`):
+
+  | Set | answers on linked workbooks | right | links lost (right without, wrong with) | links won | of them through a link: answers, right, lost, won |
+  |---|---|---|---|---|---|
+  | fresh dev (172 workbooks, 282 joined columns) | 259 | 228 | 2 | 0 | 6, 1, 2, 0 |
+  | messy (10, 5) | 66 | 60 | 1 | 0 | 2, 1, 1, 0 |
+  | WikiTableQuestions dev (182, 75) | 105 | 85 | no linkless replay | | 7, 5 |
+  | the demo (24, 19) | 61 | 57 | no linkless replay | | 31, 28 |
+
+  The three lost: FD-0493 and FD-0496 (Colorado's building permits: the column "area", county names, joined the city
+  table, and the reading added a condition on the knowledgebase's population of the city each names, "area →
+  population", beside the sheet's own population), and messy13 (a key the Decisions API chose from the subscriptions
+  tab's Year to its report tab's Year, the key head's probability .10, let the reading total the report's Grand Total
+  through it in place of the amounts). Against the replays the links win none: on these sets they are no accuracy
+  lever, as the review said.
+- **SemTab's fall, 2026-12-04 -> 2026-12-05** (cells right 364,396 of 365,284 annotated, precision 99.8%, `names` at
+  67e6b766, -> 351,554 of 364,581, 96.4%, ed738fec; ed738fec's per-table record is gone, so its transitions are read
+  against its two neighbours, `rule-A3` = ed738fec with the floor rule and `head3` = a31fc42e with run 3's head, which
+  show the same ones, `semtab_diff.py` and `semtab_rows.py` in the archive's group links-evals-20261208): dfc6a379 (the 3,227 US
+  counties made words of the administrative territorial entity table) moved SemTab's key columns that mix US states
+  and counties ("Tennesseee", "Jackson County,, Michigan"; the counties distinct, the states repeated) from the state
+  table (share 1.0, no county a word on 2026-12-04) to the administrative territorial entity table (share .73 to .91).
+  - Their county cells: none -> right 23,289.
+  - Their state cells: right -> none 24,708 and right -> wrong 1,100: no state is a word of that table ("Tennessee" is
+    a word of the state and musical group tables only), and a cell its joined table leaves unmatched resolves nowhere.
+  - The city column beside them, joined to the city table both times: right -> wrong 10,480 and none -> wrong 690. A
+    city is pinned by its row's key only through a country or state column (`engine/knowledge_query.py`
+    `_row_context`), so where the state cell lost its entity (5,231) or the key column became a column of counties
+    (5,056: the pin wants a city naming the county, and the knowledgebase's cities name their state: Jackson,
+    Michigan, Q984374, and Jackson County, Q497702, both lie in Michigan, Q1166) the most populous same-named city wins
+    (Jackson, Mississippi, Q28198). 943 cells moved in rows where neither key changed, the most the one other commit on
+    the join path between the runs, 3936cf85 (a word's rows by its recorded key), can account for.
+  dfc6a379's gates did not include SemTab. What would take the lost cells back, both in the links layer's own files:
+  a cell its joined table leaves unmatched read in the other tables of its family (a state among counties), and a
+  city keyed by an entity column of places through containment (a city whose row names the county or the state the
+  county lies in).
+
 ## Messy graded strictly: 110 first answers and 112 after the owed retry of 120, as before; the answer itself graded, the review's 29 readings accepted, messy a read set (2026-12-08)
 
 - **What changed, the grader only** (`regress/messy_cases.py` `grade`, `LISTED`; owner, 2026-12-08: accept the review's

@@ -765,6 +765,28 @@
    "restore": "archive",
    "weights": "all"
   },
+  "links-evals-20261208": {
+   "bytes": 92688219,
+   "exclude": [
+    "2026-12-08-given-fix-26496.jsonl.gz"
+   ],
+   "files": 32,
+   "note": "step 1 of 2026-12-08 (RESULTS.md's links-evaluations entry of that day): SemTab's per-table records either side of the fall of 2026-12-05 (names, rule-A3, head3), the corrected given-the-table ablation's two runs (given-fix, given-fix2), the links ledger re-joined on 2026-12-05's records, and the scripts that print the transitions; NOTE.md says what each holds",
+   "packed": "2026-12-08",
+   "packed_from": [
+    "prereasoner-scratch/headfirst-20261208/pack1"
+   ],
+   "parts": [
+    {
+     "bytes": 5145380,
+     "path": "links-evals-20261208/part-0000.tar.zst",
+     "revision": "c5ba9d6c349d39b553752eda0026467483de5d43",
+     "sha256": "c73feac7d68fb73a90d68550f34503b148259df0612c422c3f7e51dc7758dfa6"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "local-code": {
    "bytes": 18576005,
    "exclude": [],

@@ -23,9 +23,12 @@ _resolve_world_qids).
   joins nothing has none.
 * CEA, served, by cell: the same with one entity per city cell, the pick of most of its rows (_city_pairs), as the
   runs before 2026-12-02 scored every city column; kept to compare with them.
-* CEA, given the table (an oracle ablation, labelled so: it reads the ground truth's types): the head is replaced by
-  the ground truth's type, as the one of our tables SemTab's CTA score rates highest for it, and every such column
-  joins; the cells are then matched and looked up exactly as served. It measures the cell step alone.
+* CEA, given the table (an oracle ablation, labelled so: it reads the ground truth's types): each column the ground
+  truth types is listed the one of our tables SemTab's CTA score rates highest for its types alone (none where none
+  scores), in place of the head's list; every other column, and a composite column's fields, is listed the head's own.
+  The columns then join and their cells are matched and looked up exactly as served (``given_head``). It measures what
+  a right table on the typed columns would change, the row keys beside them as served; scored on all targets and on
+  the cells of the columns given a table.
 * Coverage: the target cells one of whose QIDs knowledgebase."words" holds as an entity of the head's tables, and the
   target columns one of those tables' classes earns a CTA score for (the best each column can get).
 
@@ -120,16 +123,24 @@ def coverage(world, data: dict, held: dict[str, str], given: dict) -> dict:
 
 
 @contextlib.contextmanager
-def given_head(world, named: dict[str, str]):
-    """The ablation's head: it names ``named`` ({column: table}) and nothing else, and every column it names joins (the
-    share is 1)."""
+def given_head(world, named: dict[str, str], untyped: set[str] = frozenset()):
+    """The ablation's head: each column the ground truth types is listed the table of ours its types score highest for
+    (``named``, {column: table}) alone, or none where no table of ours scores (``untyped``); every other column, a
+    composite column's fields among them, is listed what the head lists (``KbColumns.candidates``, which serving's
+    preparation reads). A listed table joins by serving's own rule (``join_columns``: CELL_SHARE of the column's cells
+    its words), so the ablation measures what a right table on the typed columns would change, the row keys and fields
+    beside them as served."""
     reader = kb_columns_module.kb_columns()
-    reader.tables = lambda header_cells: [(named.get(column), 1.0) for column, _cells in header_cells]
-    reader.shares = lambda columns: [1.0] * len(columns)
+    own = reader.candidates
+
+    def listed(header_cells):
+        return [[(named[column], 1.0)] if column in named else [] if column in untyped else found
+                for (column, _cells), found in zip(header_cells, own(header_cells))]
+    reader.candidates = listed
     try:
         yield
     finally:
-        del reader.tables, reader.shares
+        del reader.candidates
 
 
 def entities_of(world, table: dict, preparation: TablePreparation) -> tuple[dict[str, dict], dict[str, tuple]]:
@@ -179,8 +190,9 @@ def annotate(cells: dict, table: dict, targets: list, found: tuple[dict, dict], 
     return out
 
 
-def measure(world, tid: str, text: str, targets: list, given: dict) -> dict:
-    """One table: its preparation as served and its cells given the ground truth's tables."""
+def measure(world, tid: str, text: str, targets: list, given: dict, typed: list[int] = ()) -> dict:
+    """One table: its preparation as served and its cells given the ground truth's tables (``given``) on the columns
+    it types (``typed``, by position)."""
     table = normalize_tables([csv_table(text, tid)])[0]
     started = time.time()
     preparation = world._prepared(table)
@@ -191,7 +203,7 @@ def measure(world, tid: str, text: str, targets: list, given: dict) -> dict:
     named = {table["columns"][column]: label for (_t, column), (label, _score) in given.items()}
     oracle = {}
     if named:
-        with given_head(world, named):
+        with given_head(world, named, {table["columns"][column] for column in typed} - set(named)):
             record = world.prepare_table(table)
         oracle = annotate(table["rows"], table, targets, entities_of(world, table, TablePreparation("given", "given", record)))
     return {"table": tid, "typing": preparation.typing, "served": served, "served_by_cell": by_cell, "given": oracle,
@@ -272,6 +284,9 @@ def main() -> int:
     targets: dict[str, list] = {}
     for tid, row, column in sorted(data["cea"]):
         targets.setdefault(tid, []).append((row, column))
+    typed: dict[str, list] = {}
+    for tid, column in sorted(data["cta"]):
+        typed.setdefault(tid, []).append(column)
     progress = out / "progress.jsonl"
     measured = [json.loads(line) for line in progress.read_text(encoding="utf-8").splitlines() if line.strip()] if args.resume and progress.exists() else []
     if not args.resume:
@@ -288,7 +303,7 @@ def main() -> int:
         with request_scope(), request_memo():
             world.begin_request()
             try:
-                row = measure(world, tid, text, targets.get(tid, []), own)
+                row = measure(world, tid, text, targets.get(tid, []), own, typed.get(tid, []))
             finally:
                 world.end_request()
         measured.append(row)

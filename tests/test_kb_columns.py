@@ -1047,10 +1047,70 @@ def test_semtab_scores_a_pinned_city_column_row_by_row():
         "1,0": "Q49158", "2,0": "Q49158", "3,0": "Q49158", "4,0": "Q163132"}
 
 
+def test_semtab_given_the_table_lists_the_truths_table_on_its_typed_columns_alone():
+    """SemTab's "given the table" ablation measures what a right table on the columns the ground truth types would
+    change: each is listed the truth's table alone (none where no table of ours scores for its types) and joins by
+    serving's own rule; every other column is listed the head's own tables, so the row keys beside them are as served.
+    It replaced ``tables`` while serving's preparation reads ``candidates`` (since d541ce25), so from 2026-12-03 the
+    head's own likeliest table joined, forced by a share of 1 (the review of 2026-12-08: 'Gilroy; Morgantown;
+    Somerville', given city, joined administrative territorial entity). Its first fix listed every other column
+    nothing, which dropped the keys and composite fields beside the typed columns: on the same 248,226 target cells
+    given 176,636 right of 189,026 annotated where serving's own tables got 189,638 of 194,558 (2026-12-08)."""
+    from engine.knowledge_query import KnowledgeQuery
+    from regress.run_semtab import given_head
+
+    reader = _Route({"Town": ("administrative territorial entity", 0.97), "Thing": ("hospital", 0.9), "Pays": ("country", 0.99)},
+                    {"administrative territorial entity": 0.0, "city": 0.8, "hospital": 0.6, "country": 0.9})
+    held = kb.kb_columns
+    kb.kb_columns = lambda: reader
+    try:
+        q = KnowledgeQuery.__new__(KnowledgeQuery)
+        q.words = {"country": {}, "city": {}}
+        table = {"name": "t", "columns": ["Town", "Thing", "Pays"],
+                 "rows": [["Gilroy", "Mayo Clinic", "Inde"], ["Morgantown", "Lake School", "Japon"],
+                          ["Somerville", "Pine Office", "Inde"]]}
+        with given_head(None, {"Town": "city"}, {"Thing"}):
+            routes, typing, entities, _splits = q._route_table(table)
+        assert "candidates" not in vars(reader), "the head is put back"
+    finally:
+        kb.kb_columns = held
+    assert routes == {("t", "Town"): "city", ("t", "Pays"): "country"} and entities == {}, (routes, entities)
+    assert [(item["column"], item["table_named"], item["joined"]) for item in typing] == [
+        ("Town", "city", True), ("Pays", "country", True)], typing
+    assert sorted(reader.asked) == ["city", "country"], "a typed column is listed the truth's table alone, or none"
+
+
+def test_the_links_ledger_reads_every_answer_its_links_can_move_alike_on_both_sides():
+    """regress/link_ledger.py judged the served side by its first answer and the linkless replay by its label "right",
+    which leaves out a right answer marked likely wrong ("flagged_right") or retried ("asked"); and it listed only the
+    answers whose read-as line names a link, though a key or a value's mapping moves answers that name none (the review
+    of 2026-12-08). Both sides are the first answer, whatever its mark; every answer of a linked workbook is listed."""
+    from regress.link_ledger import answers_of, right_of, summary_of
+
+    flagged = {"label": "flagged_right", "listed_answer": ["7"], "listed_right": [True], "choose_p": {"r00": 0.6}}
+    assert right_of(flagged) is True and right_of({"first_right": False}) is False and right_of({"miss": True}) is None
+    columns = [{"book": "b", "tab": "T", "column": "City", "joined": True, "grounded_to": "city", "table_named": "city", "low_cuts": []},
+               {"book": "b", "tab": "T", "column": "Note", "joined": False, "grounded_to": None, "table_named": None, "low_cuts": []}]
+    records = {"q1": {"read_as": "the total of Sales where City → country is France", "first_right": True},
+               "q2": {"read_as": "the number of lines where Store is Lyon", "first_right": False}}
+    linkless = {"q1": flagged, "q2": {"label": "asked", "listed_answer": ["3", "4"], "listed_right": [False, True],
+                                      "choose_p": {"r00": 0.2, "r01": 0.7}}}
+    answers = answers_of("b", ["q1", "q2", "q3"], columns, [], records, linkless)
+    assert [(a["id"], a["links"], a["right"], a["linkless_right"]) for a in answers] == [
+        ("q1", ["City"], True, True), ("q2", [], False, True)], answers
+    summary = summary_of(1, columns, [], answers)
+    assert summary["answers_on_linked_workbooks"] == {"answers": 2, "right": 1, "wrong": 1, "right_without_links_wrong_with": 1,
+                                                      "wrong_without_links_right_with": 0}, summary
+    assert summary["answers_through_a_link"]["answers"] == 1 and summary["answers_through_a_link"]["wrong_without_links_right_with"] == 0
+    assert answers_of("b", ["q1"], [{"book": "b", "column": "City", "joined": False}], [], records, linkless) == []
+
+
 TESTS = [
     test_a_city_cell_names_its_names_primary_city_then_the_most_populous,
     test_semtab_scores_as_semtab_publishes_them,
     test_semtab_scores_a_pinned_city_column_row_by_row,
+    test_semtab_given_the_table_lists_the_truths_table_on_its_typed_columns_alone,
+    test_the_links_ledger_reads_every_answer_its_links_can_move_alike_on_both_sides,
     test_a_cell_reaches_its_nearest_word_by_meaning,
     test_a_cell_in_no_latin_script_is_no_other_names_spelling,
     test_the_word_vectors_are_promoted_alone_under_the_installed_head,
