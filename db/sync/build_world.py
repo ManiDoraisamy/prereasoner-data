@@ -7,7 +7,6 @@ public.* import (run sync_wikidata.py or import_dump.py first):
   knowledgebase."Elements"    <- public.element
   knowledgebase."Continents"  <- public.continent
   knowledgebase."States"      <- public.admin
-  knowledgebase."Country Aliases" <- curated alias list (legacy; knowledgebase."words" supersedes it)
 
 The tables and their "... in the World" views are created by db/init.sql; this
 script only (re)populates them. Consumed by the typed planner and composition path,
@@ -84,31 +83,7 @@ SELECT name, COALESCE(country, ''), population, COALESCE(level, ''), %(stamp)s, 
 FROM public.admin WHERE name IS NOT NULL;
 '''
 
-# NORMALIZATION TABLE (legacy): alias/variant -> canonical country name. Deliberately NOT ISO2 codes —
-# 2-letter codes (IN=India, IT=Italy, AT=Austria) collide with English words.
-POP_ALIASES_SELF = '''
-INSERT INTO knowledgebase."Country Aliases" (alias, name)
-SELECT DISTINCT lower(name), name FROM knowledgebase."Countries" WHERE name IS NOT NULL;
-'''
-COUNTRY_ALIASES = [
-    ("us", "United States"), ("u.s.", "United States"), ("u.s.a.", "United States"),
-    ("usa", "United States"), ("america", "United States"),
-    ("uk", "United Kingdom"), ("u.k.", "United Kingdom"), ("gb", "United Kingdom"),
-    ("britain", "United Kingdom"), ("great britain", "United Kingdom"),
-    ("uae", "United Arab Emirates"), ("u.a.e.", "United Arab Emirates"),
-    ("holland", "Netherlands"),
-]
-
-
-def _fill_aliases(cur, p):
-    cur.execute(POP_ALIASES_SELF)
-    cur.execute('SELECT name FROM knowledgebase."Countries"')
-    have = {r[0] for r in cur.fetchall()}
-    cur.executemany('INSERT INTO knowledgebase."Country Aliases" (alias, name) VALUES (%s, %s)',
-                    [(a, n) for a, n in COUNTRY_ALIASES if n in have])   # only aliases whose canonical PK exists
-
-
-# What fills each world table, in build order: Places reads the countries, the aliases read "Countries".
+# What fills each world table, in build order: Places reads the countries.
 FILL = {
     "Cities": lambda cur, p: cur.execute(POP_CITIES, p),
     "Countries": lambda cur, p: cur.execute(POP_COUNTRIES, p),
@@ -116,7 +91,6 @@ FILL = {
     "Elements": lambda cur, p: cur.execute(POP_ELEMENTS, p),
     "Continents": lambda cur, p: cur.execute(POP_CONTINENTS, p),
     "States": lambda cur, p: cur.execute(POP_STATES, p),
-    "Country Aliases": _fill_aliases,
 }
 
 

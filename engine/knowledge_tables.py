@@ -36,13 +36,6 @@ from engine.tables import (  # noqa: F401  (csv_table re-exported)
 )
 
 WORD_DIR = DATA_DIR
-CITY_CONCEPTS = {"city", "place", "location", "municipality", "urban_area", "urban area",
-                 "geographical_area", "geographical area", "region", "district", "town"}
-# SUM cues include the MONEY/MEASURE nouns (sales, revenue, …): the model tags amount/sales/revenue/price all as
-# is_num (one KIND — a numeric measure), so a measure noun implies a total over the is_num column even when it does
-# NOT lexically match the column name ("sales" -> the `amount` column). read_op_all resolves the target by datatype.
-MEASURE_NOUNS = {"sales", "revenue", "revenues", "turnover", "spend", "spending", "amount", "amounts",
-                 "cost", "costs", "price", "prices", "value"}
 # a question may ask to SELECT/AGGREGATE a column of the world DB itself (not the upload): map the word -> the world
 # column. The planner enumerates the reachable world-table columns and matches by name/synonym (so it KNOWS them, not guesses).
 WORLD_COL_SYN = {"currency": "currency", "currencies": "currency", "population": "population",
@@ -53,8 +46,6 @@ WORLD_SKIP_COLS = {"name", "is_primary", "updated_at", "source", "source_release
                    "valid_from", "valid_to"}
 ARGMAX_CUES = frozenset({"highest", "largest", "most", "maximum", "max", "top"})
 ARGMIN_CUES = frozenset({"lowest", "smallest", "least", "fewest", "minimum", "min", "bottom"})
-AGG_CUES = {"COUNT": {"count", "counts", "number", "many"}, "SUM": {"sum", "total", "totals"} | MEASURE_NOUNS,
-            "AVG": {"avg", "average", "mean", "averages"}}
 # A count cue and the noun phrase it governs: "how many orders", "number of leads", "count (of|the) deliveries".
 COUNT_CUE = r"how\s+many|number\s+of|count(?:\s+(?:of|the))?"
 STALE_DAYS = 730                                          # a fact last verified > ~2y before the decision = stale
@@ -182,32 +173,6 @@ class KnowledgeTableQuery:
     def __init__(self, deploy_dir=DATA_DIR):
         self.q11 = TableQuery(deploy_dir)         # the anchored readout planner (encoder overlaid by the world layer)
         self.words = load_word_tables()           # metadata only (key/concept/filter_attrs/filter_values/links/parent)
-
-    def route(self, table):
-        """concept routing by the cell VALUES' entity class (Paris -> location/region/district), so a column routes
-        by what the model understands its values to BE — not its name. Where the anchored readout earns its keep."""
-        base = table["name"]
-        routes = {}
-        if _friendly("word_city") not in self.words:
-            return routes
-        an = self.q11.analyze(table)
-        cols = an["cols"]
-        hits = {c: [0, 0] for c in cols}                       # per column: [city-like cells, non-empty cells]
-        for row in an["rows"]:
-            for ci, cell in enumerate(row["cells"]):
-                evo = cell.get("evolution") or []
-                if not evo:
-                    continue
-                hits[cols[ci]][1] += 1
-                fin = evo[-1]
-                top = [dn[4:] for dn, v in sorted(fin.items(), key=lambda kv: -kv[1]) if dn.startswith("ace_") and v >= 0.4]
-                if any(t in CITY_CONCEPTS for t in top[:3]):
-                    hits[cols[ci]][0] += 1
-        for c in cols:
-            city_like, n = hits[c]
-            if c.lower() in CITY_CONCEPTS or (n >= 2 and city_like / n >= 0.5):
-                routes[(base, c)] = _friendly("word_city")
-        return routes
 
     def column_dims(self, sch, base):
         """per uploaded column: the NAMED DIMENSIONS for the hover tags — value-sniffed datatype (so `sales` is a
@@ -493,38 +458,6 @@ class KnowledgeTableQuery:
                      if candidate.measure == measure_entry.ref and candidate.factor is not None), None)
         return plan, graph, world_fk
 
-    def read_op_all(self, question, sch):
-        """an aggregate (cue + a numeric MEASURE searched across ALL uploaded sheets, excluding key/id cols).
-        A SUM/AVG cue followed by a SHEET noun and no measure ("total CUSTOMERS …") means COUNT that sheet's rows."""
-        low = question.lower().split()
-        numeric = [c for c in sch if c["affinity"] in ("INTEGER", "REAL") and not is_surrogate_key(c["name"])]
-        tnames = sorted({c["table"] for c in sch})
-
-        def table_noun(start):
-            return next((t for w in low[start:] for t in tnames
-                         if w == t or w == t + "s" or w.rstrip("s") == t.rstrip("s")), None)
-
-        for fn, cues in AGG_CUES.items():
-            ci = next((i for i, t in enumerate(low) if t in cues), -1)
-            if ci < 0:
-                continue
-            if fn == "COUNT":                            # count the ROWS of the named sheet (e.g. "how many ORDERS") so it
-                return ("COUNT", table_noun(0), None)    # gets joined in — else COUNT(*) counts the wrong table
-            tgt = None
-            for k in range(ci + 1, len(low)):
-                tgt = next((c for c in numeric if c["name"].lower() == low[k] or low[k] in c["name"].lower()), None)
-                if tgt:
-                    break
-            if tgt is None:
-                ct = table_noun(ci + 1)                  # "total customers in France" counts customers, not SUM(amount)
-                if ct:
-                    return ("COUNT", ct, None)
-            tgt = (tgt or next((c for c in numeric if c["name"].lower() in MEASURE_NOUNS), None)   # "sales" -> the
-                   or (numeric[0] if numeric else None))                                          # is_num measure col
-            if tgt:
-                return (fn, tgt["table"], tgt["name"])
-        return None
-
     @staticmethod
     def _world_aff(col):
         return "INTEGER" if col in ("population", "is_primary") else ("REAL" if col in ("lat", "lng") else "TEXT")
@@ -654,19 +587,6 @@ class KnowledgeTableQuery:
             plan.append({"slot": "filter", "value": f'{t}.{c} = {qlit(v)}',
                          "via": "value found in your sheet", "kind": "rule"})
         return plan
-
-    def _world_joins(self, upfrom, joins, sch, norm, mtab, route_col, as_of, mf=None):
-        """Assemble the meaning JOIN chain (city -> word city table -> country -> …). The idx==0 join is the
-        CELL-side match (uploaded value -> world key); engine.entities overrides this to route idx==0 through a
-        resolved bridge (and uses `mf`, the meaning filter, for context-aware same-name disambiguation). Default
-        ignores `mf` and reproduces the original SQL exactly. -> (from_sql, disamb, warns)."""
-        fw = upfrom
-        wt0 = joins[0]["right_table"]
-        disamb = self.disambiguator(sch, mtab, route_col, wt0)
-        warnings = [] if disamb else self.ambiguities(next(t for t in norm if t["name"] == mtab), route_col, wt0)
-        for idx, j in enumerate(joins):                      # the meaning joins: city -> word city -> country -> …
-            fw += f' JOIN {qident(j["right_table"])} ON {self._join_cond(idx, j, mtab, disamb, as_of)}'
-        return fw, disamb, warnings
 
     def _join_cond(self, idx, j, mtab, disamb, as_of):
         """ON condition for one meaning join. idx==0 is the cell-side (uploaded value = world key)."""

@@ -279,7 +279,7 @@ class EntityQuery(RoutedQuery):
 
     def _find_value(self, low_q, w, exact_only=False):
         """resolve a where value via embedding NN over the world `words` index for any ENTITY-typed filter attr;
-        fall back to the plain matcher (bypassing the alias table) for non-entity attrs. ``exact_only`` admits
+        fall back to the plain matcher for non-entity attrs. ``exact_only`` admits
         exact names alone (meaning_filter's first pass)."""
         # _q_meaning = the question with spans already CLAIMED by another reading removed (the
         # conversion phrase: "in US dollars" must not also resolve as the country United States).
@@ -294,7 +294,7 @@ class EntityQuery(RoutedQuery):
                 best = (attr, r[0], r[1])
         if best:
             return best[0], best[1]
-        return super(RoutedQuery, self)._find_value(low_q, w, exact_only=exact_only)   # skip the alias table -> plain match
+        return super()._find_value(low_q, w, exact_only=exact_only)                     # the plain match
 
     # ---- cell-side bridge (uploaded value -> world PK), the Paris->Paris-FR slice ----
     # Preparation reads the knowledgebase once per table version (engine/prepared.py); a question picks.

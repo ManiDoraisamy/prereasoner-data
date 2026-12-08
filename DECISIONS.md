@@ -5,6 +5,34 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The world layer's superseded router and keyword reader removed with their word lists (2026-12-08)
+
+The review of 2026-12-08 (spider/results/RESULTS.md, finding 6) named the English word lists that still decide the
+world routes and two superseded routers. This change removes what no served path reaches; the lists serving still
+reads are named below, for the change that replaces them.
+
+- **Removed, unreachable from serving:** `KnowledgeTableQuery.route` with `CITY_CONCEPTS`, `read_op_all` with
+  `AGG_CUES` and `MEASURE_NOUNS`, and `_world_joins` (`engine/knowledge_tables.py`: `KnowledgeQuery.route`, the typed
+  head's, `EncoderQuery.read_op_all` and `EntityQuery._world_joins` override them); `RoutedQuery.route` and
+  `_families` with `ROUTE_ORDER`, `ROUTE_CONCEPTS` and `GENERIC_CITY`, and `RoutedQuery._find_value` with
+  `_country_alias_map` (`engine/resolve_base.py`: `EntityQuery._find_value` skipped past it); and `engine/bridge.py`,
+  a demonstration class nothing instantiated (its `STOP`, which serving reads, moved to `engine/knowledge_query.py`).
+- **knowledgebase."Country Aliases"** lost its only reader, so its builder and its hand-written alias list
+  (`db/sync/build_world.py` `COUNTRY_ALIASES`), its schema (`db/init.sql`) and its schedule entry
+  (`db/sync/schedule.py`) go too. The production table and its rows stay until the owner drops them (a knowledgebase
+  write is the owner's call): `DROP TABLE knowledgebase."Country Aliases"`.
+- **Still read by serving, for the next change:** `engine/routing.py` `WORLD_MEASURES` and
+  `engine/knowledge_query.py` `_WORLD_TYPE_WORDS` (both decide, before the reader, that a question needs the world:
+  "population" with no such column skips `upload_answers_alone`); `_SPREADSHEET_WORDS`, `_OPERATOR_WORDS`,
+  `_QUERY_WORDS`, `_STATUS_WORDS`, `_SHARE_WORDS` and `STOP` (the hybrid search's predicate and the coverage gate on
+  world-join answers); `engine/entities.py` `STOP` (which question spans resolve to a place); `engine/knowledge.py`
+  `NEAR` and `PLACE_QUESTION_WORDS` (the geo nearness route, asked before the reader); `engine/knowledge_tables.py`
+  `WORLD_COL_SYN`, `ARGMAX_CUES`, `ARGMIN_CUES` and `COUNT_CUE`.
+- No served answer changes (nothing removed was reached by a served request): the hermetic run_all passes with the
+  production bundle (45 suites; the four tests that need the Decisions API's key skipped, as in CI), and the offline
+  regression passes (9 passed, 4 known limitations, as before). The one test whose fake served through
+  `KnowledgeTableQuery.serve` had inherited the keyword reader now gives the encoder's reading, as serving does.
+
 ## A workbook too large to show whole is shown to the choice in the columns its readings read (2026-12-07)
 
 A workbook of more than 600 cells was shown to the choice as its columns' headers and three example cells each

@@ -98,7 +98,6 @@ the `"<X> in the World"` spelling.
 - `"Elements"(name, symbol, atomic_number int, mass float8, updated_at, source)`
 - `"Continents"(name, updated_at, source)`
 - `"States"(name, country, population bigint, level, updated_at, source)`
-- `"Country Aliases"(alias, name)` — legacy, superseded by words but still built
 - views `"Cities in the World"` … `"States in the World"`; lower(name) indexes.
 Consumers: the planner's world joins (`engine/knowledge_tables` + `resolve_base`
 `words[wt]` configs), `engine/knowledge_compose` (joins `Cities` by **qid**, others

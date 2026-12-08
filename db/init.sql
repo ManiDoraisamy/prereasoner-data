@@ -258,13 +258,6 @@ CREATE TABLE IF NOT EXISTS knowledgebase."States" (
   source      text
 );
 
--- curated alias -> canonical country name (legacy normalization table;
--- superseded by knowledgebase."words" but still created by the build scripts)
-CREATE TABLE IF NOT EXISTS knowledgebase."Country Aliases" (
-  alias  text,
-  name   text
-);
-
 -- Daily cross-rate world table (joined like city/country: conversation + tenant + knowledgebase).
 -- Populated by db/sync/build_exchange_rate.py from the ECB history (db/sync/sources/ecb); the
 -- builder adds one exact numeric rate_to_<code> column per ECB series + EUR at build time,
@@ -305,7 +298,6 @@ CREATE INDEX IF NOT EXISTS ix_world_elements_lname   ON knowledgebase."Elements"
 CREATE INDEX IF NOT EXISTS ix_world_elements_lsym    ON knowledgebase."Elements"(lower(symbol));
 CREATE INDEX IF NOT EXISTS ix_world_continents_lname ON knowledgebase."Continents"(lower(name));
 CREATE INDEX IF NOT EXISTS ix_world_states_lname     ON knowledgebase."States"(lower(name));
-CREATE INDEX IF NOT EXISTS ix_world_calias           ON knowledgebase."Country Aliases"(alias);
 
 CREATE OR REPLACE VIEW knowledgebase."Cities in the World"     AS SELECT * FROM knowledgebase."Cities";
 CREATE OR REPLACE VIEW knowledgebase."Countries in the World"  AS SELECT * FROM knowledgebase."Countries";

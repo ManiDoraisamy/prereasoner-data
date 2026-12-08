@@ -81,7 +81,7 @@ class EncoderQuery(TableQuery):
         super().__init__(deploy_dir)
         load_encoder(self, deploy_dir)
 
-    # ---------- operator FROM THE MODEL (retires the keyword AGG_CUES) ----------
+    # ---------- operator FROM THE MODEL, not keywords ----------
     INTENT_OPS: ClassVar[dict[str, str]] = {
         "COUNT": "intent_agg_count", "SUM": "intent_agg_sum", "AVG": "intent_agg_avg",
     }
@@ -101,7 +101,7 @@ class EncoderQuery(TableQuery):
 
     def read_op_model(self, tables, question, fks=None):
         """OPERATOR FROM THE MODEL, not keywords. The unified encoder fires intent_agg_sum on 'sell'/'how much',
-        intent_agg_count on 'how many', intent_agg_avg on 'average' — even when NO lexical cue from AGG_CUES is
+        intent_agg_count on 'how many', intent_agg_avg on 'average' — even when NO aggregate word is
         present ('how much did we sell' has no 'sum'/'total' token). Returns (op|None, {op: score}). Operand tokens
         (column names + cell values) are excluded so the intent reads off the QUESTION verb, not the data.
         Closed-class tokens are excluded too: an aggregate is never expressed by 'a', 'which' or 'in'. The COUNT

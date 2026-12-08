@@ -1,7 +1,7 @@
 """KnowledgeQuery — the UNIFIED ENCODER wired into the LIVE /api/knowledge path, end to end.
 
 This realizes the unified-encoder objective in production (not just /api/dimension analyze):
-  * OPERATOR + OPERAND from the metric space  — inherited EncoderQuery.read_op_all (no MEASURE_NOUNS/table_noun);
+  * OPERATOR + OPERAND from the metric space  — inherited EncoderQuery.read_op_all;
     the delegate (aggregate / pure world-join) path is EntityQuery.serve, which calls THIS read_op_all via MRO.
   * MAPPING AND BRIDGE TABLES in the request's database (engine/prepared.py; the thesis: "an interpretable model is
     a database"):
@@ -21,7 +21,8 @@ Class graph:  KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, EntityQuery)
   The bridge mixin owns the bridges and the hybrid search; this module owns routing, planning,
   clarification, request orchestration, and what a table is prepared with (``prepare_table``).
     - read_op_all / read_op_model  resolve to EncoderQuery (the metric-space operator), NOT keywords.
-    - serve / meaning_filter / _world_joins / route / _resolve  resolve to EntityQuery (the world machinery + bge).
+    - serve / meaning_filter / _world_joins / _resolve  resolve to EntityQuery (the world machinery + bge); route
+      (which world table a column joins: the typed head, engine/kb_columns.py) is this module's.
     - schema / _encode / _layers  resolve to TableQuery, but run on the UNIFIED qwen (overlaid in __init__).
 """
 from __future__ import annotations
@@ -42,7 +43,6 @@ from engine.encoder_overlay import EncoderQuery, load_encoder
 from engine.knowledge_bridges import KnowledgeBridgeMixin
 from engine.knowledge_typing import KnowledgeTypingMixin
 from engine.knowledge_tables import COUNT_CUE
-from engine.bridge import STOP
 from engine.closed_class import (
     EXCLUSION_CUES, action_words, closed_class_words, degree_words, measure_participles, measured_rows,
     noun_words,
@@ -213,6 +213,10 @@ def _calculation_coverage_words(calculations):
 
 # Words for the spreadsheet itself rather than its data ('Count all non-empty Order ID rows below
 # the header'): never a row filter, a world entity, or free text to search for.
+# The hybrid search's and the coverage gate's function words (``_residual_words``, ``_uncovered``, ``_clarify``).
+STOP = {"who", "what", "which", "show", "list", "find", "get", "the", "a", "an", "in", "of", "for", "with",
+        "about", "did", "do", "we", "is", "are", "to", "complained", "complain", "had", "have", "that", "and",
+        "from", "me", "all", "on", "by"}
 _SPREADSHEET_WORDS = frozenset({
     "row", "rows", "column", "columns", "cell", "cells", "sheet", "sheets", "spreadsheet",
     "header", "headers", "blank", "empty", "non", "data",

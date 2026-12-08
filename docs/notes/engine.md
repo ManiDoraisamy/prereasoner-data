@@ -22,7 +22,7 @@ the modules, the env-var contract, and the data files the serving path opens.
 | `program/` | The Decisions path: `answer.py` (`prepare`, `answer`), `closed.py` (the closed questions and the per-answer decision), `stock.py` (the stock reading, loaded once per process by `stock_reader()`), the program language, decoder, verifier and lowering, and the request's store tables (`store.py`). |
 | `knowledge_tables.py` | `KnowledgeTableQuery` (implicit world `word_*` tables, meaning graph, freshness). |
 | `pg.py` | `PgQuery`, `_TableQueryPg`; `_pg()` is fully config-driven (host/port/db/user/sslmode/password). |
-| `resolve_base.py` | `RoutedQuery` (generalized routing + country aliases + States/Elements configs). |
+| `resolve_base.py` | `RoutedQuery` (the States/Elements world-table configs; a column's table is `kb_columns.py`'s typed head, `KnowledgeQuery.route`). |
 | `entities.py` | `EntityQuery` (bge embedding NN entity resolution, pgvector `words`, and cell bridges). |
 | `encoder_overlay.py` | `EncoderQuery`; `load_encoder` — the single loader for `encoder_meta.pt`/`encoder.pt`/`qwen_lora`. |
 | `compose.py` | `ComposeEngine`. |
@@ -33,7 +33,6 @@ the modules, the env-var contract, and the data files the serving path opens.
 | `dimension.py` | `DimensionModel`: the SQL datatype readout of `/api/dimension` (each column's SQL type, key, knowledgebase type and row type, each cell's SQL type) over `kb_columns.py`. |
 | `encoder.py` | `LiveQwen`; base model id from `BASE_MODEL_ID`. |
 | `trace.py` | RTDB streaming. `RTDB_URL` is OPTIONAL — unset ⇒ `emitter()` is a no-op and `ensure_app()` initializes firebase-admin without a databaseURL (auth still works). |
-| `bridge.py` | `Bridge` + the shared `STOP` predicate stopwords. |
 | `fk_edges.py` | `edges()`; `N_EDGE`, `fam_dims_map`. |
 | `encoder_model.py` | `RelationalModel` (the relational-content readout; state_dict-loaded). |
 | `relations.py` | `relate`, `discover_fks`, `dedup`. |
@@ -122,7 +121,7 @@ layout.
   docker-compose DB after `pip install -r requirements.txt` and a `db/sync` run.
 - **The training router:** `training/lib/router.py` is the router the calibration tools read the 71-dimension
   readout through; serving routes no column with it (engine/kb_columns.py decides joins).
-- `knowledgebase."Country Aliases"`, `knowledgebase."types"`, `public.settlement`,
+- `knowledgebase."types"`, `public.settlement`,
   the qid-keyed Wikidata tables, etc. must exist in the DB the engine points at — the
   db/ pipeline owns that schema; drift between db/sync and engine SQL is the main
   integration risk.

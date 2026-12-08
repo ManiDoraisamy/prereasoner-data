@@ -1107,7 +1107,7 @@ def test_world_tables_are_replaced_in_one_transaction():
     assert "s.qid" in build_world.POP_PLACES_CITIES.split("ORDER BY")[1]         # of two as populous, one, always the same
     whole = Connection()
     assert list(build_world.rebuild(whole)) == list(build_world.FILL)
-    failing = Connection(fail='"Country Aliases"')
+    failing = Connection(fail='"States"')
     try:
         build_world.rebuild(failing)
         raise AssertionError("a failed rebuild was committed")

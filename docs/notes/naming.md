@@ -41,8 +41,8 @@ inconsistent:
 - **`engine/knowledge_tables.py`** — `WORLD_NAMES = {"word_city": "city", "word_country": "country",
   "word_state": "u_s_state"}`. `load_word_tables()` remaps these logical slugs to the qid-keyed table names.
   `word_element` is **not** in `WORLD_NAMES`, so it is not remapped here.
-- **`engine/resolve_base.py`** — `FRIENDLY15` + `ROUTE_ORDER` (`"Cities in the World"`, `u_s_state`,
-  `"Elements in the World"`, …). The **value-membership fallback** routes to these names.
+- **`engine/resolve_base.py`** — `FRIENDLY15` (`u_s_state`, `"Elements in the World"`, `"Continents in the World"`):
+  the extra world tables registered beside the base ones.
 - **`engine/entities.py`** — `WORLD_TABLE_TYPE = {"city": "city", "country": "country", "u_s_state": "state"}`
   and `TYPE_TO_FRIENDLY = {v: k …}`. This is the **downstream contract**: a route value only works on the
   qid-keyed join path if it is a key of `WORLD_TABLE_TYPE` (i.e. `city`/`country`/`u_s_state`).
@@ -84,8 +84,8 @@ region of Italy, German state, …), so — unlike city (Q515) / country (Q6256)
 - **Data:** [`db/sync/build_u_s_state.py`](../../db/sync/build_u_s_state.py) populates `knowledgebase."u_s_state"`
   from the already-present `knowledgebase."States"` (name-keyed) + the `words` index — **no WDQS calls** — resolving
   each state name → state qid and each country name → country qid.
-- **Wiring:** `word_state` → `u_s_state` in `WORLD_NAMES` (knowledge_tables.py) and `FRIENDLY15`/`ROUTE_ORDER`/
-  `ROUTE_CONCEPTS` (resolve_base.py); `u_s_state → state` added to `WORLD_TABLE_TYPE` (entities.py);
+- **Wiring:** `word_state` → `u_s_state` in `WORLD_NAMES` (knowledge_tables.py) and `FRIENDLY15`
+  (resolve_base.py); `u_s_state → state` added to `WORLD_TABLE_TYPE` (entities.py);
   `word_state.json` gains the `continent` filter attr and qid FK links.
 - **Join key:** `word_state.json` keeps `key: "name"`. The persisted bridge resolves non-city cells to the
   canonical **name** (CONN_DDL: "qid for city, canonical otherwise"), so `u_s_state` joins on `name`; the

@@ -1992,6 +1992,10 @@ def test_world_own_data_route_preserves_ast_observability():
             return {}
 
         @staticmethod
+        def read_op_all(question, schema):          # the encoder's reading in serving (EncoderQuery): no aggregate here
+            return None
+
+        @staticmethod
         def column_dims(schema, table_name):
             return {}
 

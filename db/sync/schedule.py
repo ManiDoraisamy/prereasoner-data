@@ -62,8 +62,6 @@ CATALOG: tuple[Maintained, ...] = (
                "Curated place long tail (db/sync/build_world.py)."),
     Maintained("Elements", "wikidata", None, None,
                "Chemical elements (db/sync/build_world.py); effectively static."),
-    Maintained("Country Aliases", "wikidata", None, None,
-               "Country name variants (db/sync/build_words.py --city-aliases)."),
     Maintained("u_s_state", "wikidata", None, None,
                "US states (db/sync/build_u_s_state.py); rebuilt with the snapshot."),
 )
