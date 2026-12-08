@@ -691,6 +691,26 @@
    "restore": "repo",
    "weights": "all"
   },
+  "keys-20261208": {
+   "bytes": 19135692,
+   "exclude": [],
+   "files": 134,
+   "note": "training/keys, the key head's two thresholds on a third split (2026-12-08): chunk 12 judged (the refits' audit's 5 never-judged pairs), k7's and k10's features refit on labels ce2565e5 with five fold heads each, their calibrations on the fitted half through each database's fold head, the served heads at the chosen thresholds (k7 0.90, k10 0.70), the held-out measurements and audits, the recorded Decisions answers and the logs; NOTE-20261208.md says what each holds",
+   "packed": "2026-12-08",
+   "packed_from": [
+    "training/keys/data"
+   ],
+   "parts": [
+    {
+     "bytes": 5107110,
+     "path": "keys-20261208/part-0000.tar.zst",
+     "revision": "4c0e55feb48ec77054bdd32543b3df1b34992772",
+     "sha256": "b37d3d14546f8a4e7734b1bfd2fed187be18c1d174d34ddc9349160b85b568ef"
+    }
+   ],
+   "restore": "repo",
+   "weights": "all"
+  },
   "keysapi-20261204": {
    "bytes": 728403,
    "exclude": [

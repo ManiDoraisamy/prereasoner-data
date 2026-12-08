@@ -13,10 +13,12 @@ engine/data/key_head.json.
    as it needs.
 2. ``fit``: the header reading (a logistic reading of a child header's vector: does a column so headed refer to
    another table's rows) and gradient-boosted trees on the fitted half (half of Spider's and of BIRD's databases, by a
-   hash of the database's name), the threshold chosen on that half, scored on the held-out halves; both written as
-   engine/relations.py KeyHead reads them.
+   hash of the database's name), scored on the held-out halves; both written as engine/relations.py KeyHead reads
+   them, with each of five folds' head fitted without that fold's databases.
 3. ``measure``: the detector as served (the head, then the Decisions API with the value check) on the held-out halves,
-   in MEASURED, and on the test workbooks, the API's answers recorded by body.
+   in MEASURED, and on the test workbooks, the API's answers recorded by body. ``--calibrate`` sets the head's two
+   thresholds (the one at which it takes a key alone, and engine/relations.py ASK_FLOOR, the one from which the API is
+   asked) on a third split: the fitted half, each database read through the head of its own fold.
 4. ``audit``: the labels the fit read, before any promotion: no fitted candidate the fit itself holds a key is left
    labelled none without two judges having read it, and no judged pair is half judged.
 5. ``promote``: the fitted head into engine/data/key_head.json, pinned in engine/data/weights_manifest.json; it refuses

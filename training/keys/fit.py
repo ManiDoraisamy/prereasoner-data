@@ -20,6 +20,12 @@ header reading's weights, the probabilities KeyHead computes checked against sci
 a key alone at P or more; training/keys/measure.py measures the two together), scored alone at P; ``--seed`` sets the
 fit's seed (its early stopping holds a seeded tenth of the fitted pairs out).
 
+Each fold's head is written too (``NAME_foldK.json``): the trees and the header reading fitted on the other folds'
+databases alone, each of their rows read by a header reading fitted without its own fold and without fold K, so nothing
+of fold K reached the head. training/keys/measure.py --calibrate scores each fitted database through its fold's head,
+the detector as served beside the Decisions API, and sets the head's two thresholds there (the one at which it takes a
+key alone, and engine/relations.py ASK_FLOOR): a third split, neither fitted on nor the held-out half that reports.
+
 usage: python -m training.keys.fit EXPERIMENT [--cost 2] [--serve P ...] [--seed 0] [--drop FEATURE ...] [--name head]"""
 from __future__ import annotations
 
@@ -63,6 +69,43 @@ def header_reading(vectors: np.ndarray, rows: list[dict], y: np.ndarray, said: n
     slots = [slot for slot in first if refers[slot] or not open_[slot]]
     return LogisticRegression(C=REFERENCE_C, max_iter=5000).fit(vectors[[first[slot] for slot in slots]],
                                                                 np.array([refers[slot] for slot in slots]))
+
+
+def fold_of(rows: list[dict], fitted: np.ndarray) -> dict:
+    """{database: its fold}: the fitted half's databases in the order of their names, dealt into FOLDS folds."""
+    return {name: i % FOLDS for i, name in enumerate(sorted({row["db"] for row, f in zip(rows, fitted) if f}))}
+
+
+def fold_heads(folder, name, rows, x, y, said, fitted, fold, vectors, params, dropped) -> None:
+    """Each fold's head (the module's doc), written as ``name``_foldK.json with threshold 1 (it takes no key alone until
+    training/keys/measure.py --calibrate sets one), its probabilities checked against scikit-learn's on its own fold."""
+    from sklearn.ensemble import HistGradientBoostingClassifier
+
+    for k in range(FOLDS):
+        others = fitted & (fold != k)
+        xk = x.copy()
+        for j in range(FOLDS):
+            if j != k:
+                inside = fitted & (fold == j)
+                xk[inside, REFERENCE] = header_reading(vectors, rows, y, said, others & (fold != j)).predict_proba(vectors[inside])[:, 1]
+        reading = header_reading(vectors, rows, y, said, others)
+        mine = fitted & (fold == k)
+        xk[mine, REFERENCE] = reading.predict_proba(vectors[mine])[:, 1]
+        if "child_reference" in dropped:
+            xk[:, REFERENCE] = 0.0
+        model = HistGradientBoostingClassifier(**params).fit(xk[others & said], y[others & said])
+        path = folder / f"{name}_fold{k}.json"
+        databases = sorted({row["db"] for row, f in zip(rows, mine) if f})
+        path.write_text(json.dumps({**export(model, 1.0),
+                                    "reference": {"weights": [float(w) for w in reading.coef_[0]], "bias": float(reading.intercept_[0])},
+                                    "provenance": {"experiment": folder.name, "name": name, "fold": k, "folds": FOLDS, "params": params,
+                                                   "dropped": list(dropped), "databases": databases}}), encoding="utf-8")
+        written = KeyHead(path)
+        gap = float(np.max(np.abs(written.probability(xk[mine][:2000]) - model.predict_proba(xk[mine][:2000])[:, 1]))) if mine.any() else 0.0
+        read = float(np.max(np.abs(np.array([written.reference(v) for v in vectors[mine][:500]]) - xk[mine, REFERENCE][:500]))) if mine.any() else 0.0
+        if gap > 1e-6 or (read > 1e-5 and "child_reference" not in dropped):
+            raise SystemExit(f"fold {k}: KeyHead's probabilities differ from scikit-learn's by {gap} (the trees) and {read} (the header reading)")
+        print(f"fold {k}: {len(databases)} databases, fitted on {int((others & said).sum())} pairs", flush=True)
 
 
 def detect(rows, probabilities, threshold) -> dict:
@@ -135,8 +178,9 @@ def main(argv: list[str] | None = None) -> None:
     said = np.array([judged.get((row["db"], *row["key"])) in ("right", "wrong") if row["corpus"] in UNDECLARED
                      else judged.get((row["db"], *row["key"])) != "undecided" for row in rows])
     fitted = np.array([not held_out(row["db"]) for row in rows])
-    fold_of = {name: i % FOLDS for i, name in enumerate(sorted({row["db"] for row, f in zip(rows, fitted) if f}))}
-    fold = np.array([fold_of.get(row["db"], -1) for row in rows])
+    folds_of = fold_of(rows, fitted)
+    fold = np.array([folds_of.get(row["db"], -1) for row in rows])
+    fold_heads(folder, args.name, rows, x, y, said, fitted, fold, vectors, params, args.drop)
     for k in range(FOLDS):
         inside = fitted & (fold == k)
         x[inside, REFERENCE] = header_reading(vectors, rows, y, said, fitted & (fold != k)).predict_proba(vectors[inside])[:, 1]

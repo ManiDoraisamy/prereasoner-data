@@ -9,6 +9,53 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The key head's two thresholds set on a third split: on the held-out half k10's features refit on today's labels and served at 0.70 find 1,943 keys right and 108 wrong where production's head finds 1,834 and 103; not promoted, the served gate next (2026-12-08)
+
+The review of 2026-12-08 named the key head's two thresholds as set where they were not measured: the one at which the
+head takes a key alone (`engine/data/key_head.json` 0.95) and the one from which the Decisions API is asked about a
+candidate (`engine/relations.py` `ASK_FLOOR` 0.05). Both were read on the held-out half that reports; the fit's own
+out-of-fold choice, with the head alone, moved between 0.65 and 0.75 across the judging rounds.
+
+- **A third split** (`training/keys/fit.py` `fold_heads`, `training/keys/measure.py --calibrate`): the fit writes each
+  of its five folds' heads, the trees and the header reading fitted without that fold's databases (and each other
+  fold's rows read by a header reading fitted without its own fold too). The calibration runs the detector as served
+  (the head alone at the threshold or more; from the ask floor, a candidate whose values the parent holds asked of the
+  Decisions API) on the fitted half, each database through its own fold's head, in every reading of MEASURED, over
+  thresholds 0.5 to 0.95 and ask floors 0.02 to 0.2 (and none), and chooses the pair at which keys right less twice
+  those wrong, summed, is most. The held-out half is read once, at the chosen pair. Regression test
+  `tests/test_key_calibration.py`.
+- **Labels.** The refits read today's labels (ce2565e5). Their audit refused both: 5 fitted candidates the fit holds keys
+  had never been judged. Two judges read them (chunk 12): 4 wrong by both, 1 undecided; both audits pass. Production's
+  head (k7's features at 0.95, a8219a12) cannot be refit to the same trees: its labels have grown since (the sheets
+  corpus, later judgments). So the candidates are k7's features and k10's (keys written by name, 2026-12-04, not
+  promoted) refit on today's labels.
+- **Calibration** (fitted half, out of fold; right / wrong, summed over Spider's and BIRD's readings and the sheets):
+
+  | Head | chosen pair | at the chosen pair | at production's pair (0.95, 0.05) |
+  |---|---|---|---|
+  | k7 refit | 0.90, 0.05 | 2,224 / 175 | 2,196 / 165 |
+  | k10 refit | 0.70, 0.05 | 2,337 / 169 | 2,202 / 135 |
+
+  The ask floor chosen is production's in both. k10 at 0.80 scores within 2 of 0.70 (2,307 / 155).
+- **Held out, once** (right / wrong / undecided, missed; Spider's 394 keys and BIRD's 226 in each of five readings, and
+  the sheets' and fresh dev's 3 each):
+
+  | Head | right | wrong | undecided | missed | right − 2·wrong | test workbooks' wrong keys (sheets, fresh dev) |
+  |---|---|---|---|---|---|---|
+  | production (a8219a12, 0.95) | 1,834 | 103 | 77 | 1,272 | 1,628 | 11, 8 |
+  | k7 refit at 0.90 (8ecbc6ca) | 1,876 | 105 | 82 | 1,230 | 1,666 | 12, 8 |
+  | k10 refit at 0.70 (ac0ad36a) | 1,943 | 108 | 71 | 1,163 | 1,727 | 5, 7 |
+
+  All three find 2 of the sheets' 3 keys and all 3 of fresh dev's.
+- **Not promoted.** On 2026-12-04 k10 at 0.95 found more keys and lost served answers: on fresh dev's 34 questions on
+  workbooks with keys, 20 first / 21 after the owed retry / 22 with every Retry clicked against production's 22 / 23 /
+  25. And at 0.75 the refit of that day (k8) took two junk keys the live compose suite refuses (`users.is_active -> bit_lookup.bit_id`,
+  `Products.parent_product_id -> Customers.customer_id`). Keys are no accuracy lever until served answers move, so
+  next: the same 34 through the served entry as the Sheets sidebar sends them, and the live compose suite, on
+  production's head and on both refits, then the keep gate; promotion is the owner's.
+- The records (the judged chunk, each refit with its fold heads, calibrations, served candidates, held-out
+  measurements, audits, recorded calls and logs) are in the archive's group keys-20261208.
+
 ## The links layer's evaluations measure what they name, and SemTab's fall of 2026-12-05 explained: the US counties joined key columns that mix states and counties to the counties' table, which holds no state, and the cities beside them lost their key; no served answer moves (2026-12-08)
 
 The review's findings 2 to 4 on the links and datatype layer (below, 2026-12-08). Evaluation code only: no engine file,
