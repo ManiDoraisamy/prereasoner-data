@@ -9,6 +9,23 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## HiTab test with the frontier models alone: Claude Opus 5.5 390 of 500, Gemini 4 Neon 375; production 393 served (378 first); every system together 450, so no one system reaches 90% (2026-12-08)
+
+The accuracy table's HiTab test row had no frontier column (the review's `public_ceiling.py` counted the engine and
+Haiku 5.5 only). Run 2026-12-08-hitab-frontier at 7ab03d25, from the main checkout: `python -m regress.run_public`
+on the committed HiTab test sample of 500, each model writing one query over the question's table as
+`run_public.run_frontier` sends it, graded by the sample's own grader. Opus 390 right, 108 wrong, 2 unanswerable
+($7.05); Neon 375 right, 105 wrong, 20 unanswerable ($42.53; its first process stopped after 40 and a second
+resumed it). No call failed on infrastructure. Records: `regress/sets/public/records/2026-12-08-hitab-frontier/hitab-test/`,
+the calls under `regress/sets/public/calls/{neon,opus}/2026-12-08-hitab-frontier-*`.
+
+Against production's record of 605293b5 (`2026-12-05-605293b5/hitab-test`; totals only, HiTab test is not read per
+question): production serves 393 right after the owed retry (378 first), 3 more than Opus and 18 more than Neon;
+its first answers are 12 behind Opus. Neon or Opus is right on 409, both on 356; production serves 32 right that
+neither model answers, and serves 29 wrong that both answer right. Every system measured (production served, Neon,
+Opus, Haiku's query and its table reading) is right together on 450 of 500, exactly 90%. So HiTab test's 90% asks
+for the union of every system measured, and none of them alone comes within 57 of it.
+
 ## The typed column head decides first and the Decisions API names only a column it leans to: on SemTab 5 more columns named (3 exactly) and 165 more cells right at the same precision; on fresh dev's 604 columns the head names 597 and the API 7, none of which joins; no served answer moves (2026-12-08)
 
 The owner's decision of 2026-12-08: the typed head as much as possible, the Decisions API its fallback, measured as the
