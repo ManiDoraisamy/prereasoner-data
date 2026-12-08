@@ -9,6 +9,171 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A review of the code, the fitted data, the evaluations and the plan: on workbooks never read production answers 217 of 296 (first answers 191) where the table's fresh dev row says 455 of 507; a rule written from a question read carries one first answer in three and almost no served one; the engine cuts its work at hand-set caps (50 candidates, 30 values a column) that cost answers; six defects; no answer moves (2026-12-08)
+
+- **What was reviewed**, read-only (no engine file changed, no answer moves): the answer path's code (`engine/program`,
+  `engine/sheet`, `engine/named`, `engine/tables.py`, `engine/retry.py`, `engine/llm.py`), what is fitted and on what,
+  every evaluation set, grader and gate, the links and datatype layer, and what each kind of change since 2026-11-26
+  carried to questions never read. Scripts: `regress/sets/reviews/2026-12-08/scripts/` (each prints totals; the ones
+  that read a walled set print no question, answer or id).
+- **Where the product stands on questions never read**, the keep gate's base `2026-12-07-stack-levels` (42546f25 with
+  the summary and levels hardenings; `public_stages.py`, `judge_totals.py`):
+
+  | Set | Questions | Right first | A right reading among the 50 listed | The choice right, given one listed | Unmarked and wrong |
+  |---|---|---|---|---|---|
+  | wtq-fresh3 | 1,000 | 762 (76.2%) | 860 (86.0%) | 88.6% | 119 |
+  | DataBench training's unread | 368 | 284 (77.2%) | 311 (84.5%) | 91.3% | 50 |
+  | hitab-judge | 296 | 230 (77.7%) | 260 (87.8%) | 88.5% | 23 |
+  | The judge half (real workbooks) | 296 | 191 (64.5%); served 217 (73.3%) | not recorded by the served entry | | 51 |
+
+  First answers 1,467 of 1,960 (74.8%); 90% is 1,764. The unseen set's last read (e098b282, 2026-12-03) is 137 first
+  and 158 served of 208. The accuracy table's fresh dev row (429 first, 455 served of 507, release 605293b5) is on
+  questions read while the rules were written. The judge half's 105 wrong first answers by the form the question was
+  written as: filtered sum 44 of 90, average 20 of 54, filtered count 18 of 49 (82 of the 105), comparison 8, top n 7,
+  yes or no 6, a date's period 2. Its marks: very likely correct 61 right of 66, likely correct 117 of 163, likely
+  wrong 9 of 24, very likely wrong 4 of 36 (30 after the owed retry), no answer 7 (6 past the column limit, 1 asked):
+  51 of 296 (17.2%) are wrong under a correct mark, against 27 of 507 (5.3%) on fresh dev as served
+  (`fresh_served_stats.py`).
+- **What the plan carried.** The plan since 2026-11-26: read a miss on a find set, write the rule for its class, gate it.
+  Round three's two halves stood level on 2026-11-30 (find 103 of 187 first answers, judge 102 of 186). The find
+  half, read for every rule, is at 145; the judge half went 102 -> 116 first and 128 -> 131 served
+  (`regress/sets/frozen_reads/2026-11-30-judge-722048ae.json`, `2026-12-06-gate-whole.json`): one first answer in
+  three, and 3 served answers of 186 in six days, the retry having already answered most of what the rules won. On
+  flat tables nothing carried (the 2026-12-06 review: wtq-fresh3 748 -> 742, DataBench's unread 284 -> 284). Two kinds
+  of change did carry: the sheet compiler's structure on statistical tables (HiTab test 338 -> 378, the judge half's
+  first answers), and showing the model the sheet (a small workbook whole: 68 won and 38 lost, wtq-fresh3 742 -> 763,
+  hitab-judge 220 -> 229). The keep gate's committed records since (`regress/sets/gates/`): links 1 won and 2 lost,
+  a workbook of 6,000 cells whole 11 and 5 (the judge half 189 -> 195, unmarked wrong 243 -> 250, not kept), the read
+  columns 3 and 2 (kept), one answer however written 3 and 0 (unmarked wrong 243 -> 249, not kept); the stack now
+  gating is recorded when it lands. A rule moves about two answers of 1,960; the gap to 90% is 297. The keep gate has
+  ruled seventeen times since 2026-12-05 (those seven records; the rest in their entries below and with the stack):
+  the small workbook whole won 68 and lost 38, and the other sixteen together won 54 and lost 69, the seven of them
+  that landed or are landing 4 and 2. Counted over this file's entries from 2026-11-20 (a reading of the entries, not
+  a script; the ledger is in the archive's group `review-20261208`): 247 experiments in 18 days, 117 kept; 31 of the
+  kept were compared on questions never read, in 16 comparisons that sum to 196 won and 75 lost, and five changes are
+  110 of that 121: the HiTab stack (59 and 18), the small workbook whole (68 and 38), an answer written as the sheet
+  writes it (18 and 0, wtq-fresh2 700 -> 718), text figures read as numbers with lines by place (29 and 15), the
+  longest run (7 and 0). The other 86 were kept on sets read or on no answer set.
+- **Fresh dev's rounds are not one difficulty** (`dev_stages.py`, the committed reference): rounds one and two ask 55
+  lookups among 320 questions and 32 filtered sums; the find halves of rounds three and four ask 1 lookup among 302
+  and 94 filtered sums. The pick is right for 84.7% of rounds one and two, 71.7% of round three's find half and 62.6%
+  of round four's (a right reading listed: 88.1%, 82.4%, 69.6%): the fall is the later rounds' harder questions as
+  well as the rules' fit to the earlier ones, and only the find and judge halves of one round separate the two. In
+  rounds three and four a filtered sum has a right reading listed for 61 of 94 and an average for 43 of 59; by what
+  the gold program does, the worst is a figure read across columns (29 listed and 24 right of 50).
+- **Where the dev replay's answers are lost** (the reference, `dev_stages.py`): fresh dev 469 right of 622, a right
+  reading listed 516, never 106; WikiTableQuestions dev 239 of 300, 270, 30; DataBench dev 263 of 300, 282, 18; messy
+  106 of 120, 117, 3. The listing's first candidate is right for 330, 188, 220 and 73; the choice then picks. The
+  listed candidates return 16.2, 14.4, 18.6 and 29.4 distinct answers a question in 44.8, 47.9, 39.8 and 49.0 slots.
+- **The engine cuts its work at hand-set caps, and the caps cost answers.**
+  - *Fifty candidates decoded and run* (`engine/program/answer.py` `DECODE_K`): the dev questions with no right reading
+    listed, replayed in a scratch worktree with 600 decoded and run, the choice still reading the first 50
+    (`depth_probe.py`; no record of a deeper decode before this). WikiTableQuestions dev's 30: a candidate that returns
+    the right answer within the 600 for 10 (1 now among the first 50; listed one line an answer, 6 within the first
+    50). Fresh dev's first 36 of 106 (the replay still running when this entry was written): a candidate that returns
+    the right answer within the 600 for 13 (7 now among the first 50 and 5 now answered right; listed one line an
+    answer, 9 within the first 50). The candidates the chooser's order puts first are not the decoder's first fifty.
+    DataBench dev's replay was stopped after 3 of 18 (600 candidates run on its large tables were too slow on this
+    box to finish in the slot): the depth is not free, and its cost in seconds is not yet measured.
+  - *600,000 lines read a question* (`engine/program/verifier.py` `LINES_READ`, 10 candidates always run): on
+    DataBench training's unread 368, 131 questions list 35 candidates or fewer; a right reading is listed for 104 of
+    them (79.4%) against 207 of the other 237 (87.3%).
+  - *Every value of a column is offered only where the column holds 30 or fewer* (`engine/program/closed.py`
+    `EXPAND_VALUES`; 20 a column by likeness, 160 options in all): FD-0586, "total 2018-2019 grant funding awarded in
+    texas", is read as the total with no condition; the sheet's State column writes "TX" among 31 codes.
+  - *256 columns*: 6 of the judge half's 296 questions get no answer. *Eight tabs*: 14 of fresh dev's workbooks hold
+    more (68 of 622 questions); the web upload refuses them (`web/public/lib/upload-limits.js`) and the evaluation
+    takes the person to be viewing the tab the question was written on (`regress/run_dev_decisions.py`
+    `SIDEBAR_TABS`: that tab first, eight in all).
+  - *Three example cells a column* for a workbook past 600 cells in the reading call (`closed.sheet_state`); the choice
+    is shown the read columns' lines since 42546f25.
+- **Code: six defects**, none of them large; each gets a test that fails for its reason when it is fixed.
+  1. `engine/program/decoder.py` `condition_slot` keeps its result by `(table, count, rank, any_line, choices)` and
+     not by the conditions it was given: `table_frames` asks first with the conditions that leave out "before or after
+     a named line", so the average, the highest and the lowest of a column before or after a named line are never
+     built with that condition (the comment's own example, nt-4745).
+  2. `decoder.py` lines 1317 and 1395 take the first two stated numbers in name order (`positive(SLOT_NUMBER)[:2]`);
+     lines 721 and 870 sort them by score.
+  3. `engine/program/closed.py` `choose_answer` sums the choice's probability by the answer's raw rows: "1370", 1370
+     and 1370.0 are three answers (`tests/test_answer.py` pins the split). The change that pooled them was not kept
+     on 2026-12-07 for the marks it moved, with 3 answers won and none lost.
+  4. `engine/program/stock.py` keeps each text's vector from the batch it was first encoded in, as float16, for the
+     life of the process: a text's vector depends on what the process read before, so Decisions bodies vary with a
+     run's order (3 of 1,433 dev answers moved with no change, 2026-12-06; in one gate unmarked wrong moved 119 -> 124
+     on wtq-fresh3 with no answer moved). This is a noise floor under every gate.
+  5. `engine/tables.py` `retried_check` marks every retried answer likely correct; its docstring says the retry was
+     right on 61 of 95 and 37 of 56.
+  6. Option keys are written `o00` to `o159` and the request body is sorted by key (`engine/llm.py`), so the 100th
+     value option and those after it stand between the 11th and the 12th; the order is evidence the model uses.
+  The answer path holds 206 named numeric constants (`engine_constants.py`), the chooser's 16 weights and its
+  decoder's weights, all at 1; none is fitted, and `W`, `T_ERR` and `T_FLAG` come from the retired readers' path.
+  The one fitted part is the header-line model (`engine/data/sheet_line_model.json`). Comments name 29 fresh dev
+  questions as a rule's origin, 22 of them in round three's find half, and none of the judge half or the unseen set.
+- **Fitted data: none on the answer path, and gold that is not used.** HiTab's training split holds 6,041 questions
+  on 1,223 tables with annotated header trees, each question with the cells its answer is computed from and the
+  formula (`linked_cells`, `answer_formulas`); `regress/eval_sets.py` reads its `aggregation` alone. SQUALL's 11,276
+  WikiTableQuestions queries are read for a census (`run_public.py` `stages`, `census`). Each fresh question carries
+  the two pandas programs that computed its key (`fresh_dev/questions.jsonl` `program`,
+  `independent_check_program`). None of it measures a stage by script or fits a number.
+- **Evaluations: the counts are honest, and the table is not where the product stands.** Keys are independent of the
+  engine (28 re-derived on 2026-12-06, none wrong) and no served code reads a gold or a set id. What misleads:
+  1. *The headline rows were read.* Never-read rows are 10 to 20 points lower (above).
+  2. *The keep gate rules on effects it cannot resolve* (`run_public.py` `gate_verdict`): "kept" needs only more wins
+     than losses and no more unmarked wrong; the live release was kept on 3 won and 2 lost, a 6,000-cell workbook
+     shown whole was refused on 11 won and 5 lost for 7 more unmarked wrong, where a run's order alone moved unmarked
+     wrong by 5. One verdict of the seven committed is evidence (68 and 38, p 0.0046). wtq-fresh3's questions are
+     unread but 902 of 1,000 are on tables the read test sample holds. The judge half has been read 12 times.
+  3. *The models' columns are too low.* `run_public.py` `run_frontier` and `run_reader` build a workbook's tables
+     once, from its first question (`raw_tables(group[0])`); 17 of fresh dev's 622 questions are written on a tab
+     those eight do not hold (`frontier_tab_in_view.py`): of the 15 read, Neon answers "unanswerable" on 11 and is
+     right on 476 of the other 492 (96.7%); the engine is given the tab and answers 10 first. On the unseen set Neon
+     says "unanswerable" 18 times and Opus 17 of 208 (the cause not read: the set is walled). Opus reading the table
+     is right on 884 of WikiTableQuestions test's 1,000 where the table shows its written query's 841.
+  4. *The public rows are not the served entry on a client's payload* (`run_public.py` calls
+     `TableQuery.select_query` on the dataset's table; the 2026-12-05 entry's "every row of the accuracy table asks
+     the engine's served entry" is wrong for DataBench, WikiTableQuestions and HiTab). HiTab's tab carries the merged
+     cells and indents of HiTab's annotation.
+  5. *Yes or no is graded by the word* (`eval_sets.fresh_agree`): 54 of fresh dev's 507, 112 of DataBench test's 450.
+  6. *Messy*: the grader takes any number of the answer's row that matches any accepted key, 29 of 120 keys carry
+     alternates whose owner's verdict is still blank (`regress/sets/reviews/2026-11-28/messy_dev_review.csv`); by the
+     key alone the engine is 103 first and 104 served, not 110 and 112 (`messy_model_agreement.py`).
+  7. *What 90% of a row asks* (`public_ceiling.py`): WikiTableQuestions test, 90% is 900, the best system measured
+     884 (Opus reading the table), every system together 931; HiTab test, 90% is 450, every system measured together
+     436 (the engine and Haiku only); DataBench test within the limit, 90% is 405, the best one 404, together 434;
+     fresh dev's first 507, 499 answered by some system.
+  8. Smaller: the reading's example days (`closed.py` `WRITTEN_DAY_QUESTION`, "July 10, 2026; 4 Aug 2026") are the days
+     of two demo gate questions; `tests/test_datasets.py` expects 32 for the hospital transfers where the file's rows
+     give 46 with the hospital the link misses; `T_SURE` was chosen on wtq-fresh3's bands.
+- **The links and datatype layer** (the SQL datatypes thread's work, at 6157aa1d): it is not a lever on any accuracy
+  row. Links are read in 15 of 927 served dev answers, 7 right; against linkless replays 2 won and 3 lost, and on the
+  whole comparison of 2026-12-04, 7 won and 13 lost; DataBench, WikiTableQuestions and HiTab reach no link; 30 of the
+  demo's 91 answers do. Its code is right where the 2026-12-06 review asked (one join rule, the unanswered call, the
+  gate's stamp). Its fitted data and its evaluations are not:
+  1. The typed head in production (run 5) was fitted on the rows its own audit rejected (20,400 of 106,630 clean), 24
+     of its 54 cuts are under one half, and HEAD cannot rebuild it (55 types now); the clean refit (run 3) moved no
+     judge answer and was not kept.
+  2. SemTab as served fell from 364,396 cells right and 888 wrong (2026-12-04, tag names) to 351,554 right of 364,581
+     annotated (2026-12-05, ed738fec), precision 99.8% -> 96.4%, and no entry says so; the commit between them on the
+     join path is dfc6a379 (the US counties), whose gates did not include SemTab. The cause is not established.
+  3. SemTab's "given the table" ablation patches `reader.tables` and `reader.shares` (`regress/run_semtab.py`
+     `given_head`) while serving has called `reader.candidates` since d541ce25: since 2026-12-03 it measures the head's
+     first candidate forced to join, not the cell step alone.
+  4. `regress/link_ledger.py` counts any right first answer on the served side and the label "right" alone on the
+     linkless side, and counts direct reads only.
+  5. The key head is fitted on Spider's and BIRD's databases alone, with no third split for its two thresholds; on
+     fresh dev it takes 3 right keys and 8 wrong.
+  6. English word lists still decide the world routes (`engine/routing.py` `WORLD_MEASURES`,
+     `engine/knowledge_query.py` `_SPREADSHEET_WORDS`, `_OPERATOR_WORDS`, `_QUERY_WORDS`, `_WORLD_TYPE_WORDS`,
+     `engine/entities.py` `STOP`, `engine/knowledge_tables.py` `MEASURE_NOUNS` and the cue lists), two superseded
+     routers remain (`engine/resolve_base.py`, `engine/knowledge_tables.py`), and name keys drop accents
+     (`engine/embeddings.py`).
+- **What follows.** No more rules written from one read question. In their place: the caps above measured on the
+  never-read sets and lifted where they cost answers; the sheet compiler's structure fitted where gold exists; the
+  six defects as one gated change; the gate made to resolve what it rules on (a listing's recall needs no API call
+  where the reading's bodies do not change; a larger pool of questions never read, with gold programs so a script
+  assigns each miss its stage). Reported honestly: no row's 90% is shown reachable by the engine alone on questions
+  never read, and on WikiTableQuestions test and HiTab test no measured system reaches it.
+
 ## Release 42546f25: the choice shown the columns its readings read, with 1ff71c94's review fixes; every gate answer as b046dc57's, the real file in 128 s (2026-12-07)
 
 - **42546f25** (the read columns, entry below; 1ff71c94's fixes and 6e082b43's decimal digits with it): engine

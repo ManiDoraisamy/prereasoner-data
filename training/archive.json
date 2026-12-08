@@ -1039,6 +1039,31 @@
    "restore": "archive",
    "weights": "only"
   },
+  "review-20261208": {
+   "bytes": 728754,
+   "exclude": [
+    "datatypes_thread.md",
+    "datatypes_recent_reports.md",
+    "extract_turns.py",
+    "words_meta.json"
+   ],
+   "files": 22,
+   "note": "the review of 2026-12-08 (RESULTS.md's entry of that day): the experiment ledger read from RESULTS.md's entries of 2026-11-20 to 2026-12-07 (ledger.md: 247 experiments, what each was measured on, won and lost), the engine audit's constants, fitted values and word lists, the first drafts of the committed review scripts, and the dev questions with no right reading listed (the depth probe's input); NOTE.md lists them",
+   "packed": "2026-12-08",
+   "packed_from": [
+    "prereasoner-scratch/review-20261208"
+   ],
+   "parts": [
+    {
+     "bytes": 184999,
+     "path": "review-20261208/part-0000.tar.zst",
+     "revision": "da579d69fd58f8a9a12262c92741e0e945f3e53b",
+     "sha256": "a208e0e492e732438d9ce37cc9305a74b9024f606077d1358212df1e30ba7beb"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "round4-20261206": {
    "bytes": 81134127,
    "exclude": [],
