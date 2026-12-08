@@ -43,9 +43,9 @@ engine/routing.py
         |  the reader first: the one own-data selection reads the question over the upload and what the
         |  request's links reach. A reading it decides that takes no column the links reach in the
         |  knowledgebase is the upload's answer, and no world route is consulted for it
-        |  (upload_answers_alone). A question the upload reads whole builds no compose plan
-        |  (reads_upload_whole); a reading that takes a reached column ("city → country") leaves the
-        |  decision to the world routes
+        |  (upload_answers_alone), nor a compose plan; a reading that takes a reached column
+        |  ("city → country") leaves the decision to the world routes, and one that takes a reached
+        |  number ("city → population") is evidence for a compose plan. No word of the question decides it
         |
         +-- DELEGATE --> own-data typed AST, local composition, or ordinary world lookup
         |
@@ -419,9 +419,11 @@ Only the retry (step 8 below) runs a query a model wrote.
    the single-column keys between the request's tables with theirs (each cell's parent cell), and the money columns in
    their rows' currencies with the rates of their days and of the as-of day. Each place or entity column whose mapping holds at least three of its
    distinct cells (a place column only where most of its cells route) gains the knowledgebase columns it reaches, read
-   as joins on the request's database ("city → country", "city → country → continent", "city → population", "bank →
-   country"); each key whose values are unique in the other table gains that table's columns ("customer → tier",
-   "customer → city → country"). When the money columns can be read in other currencies, one closed question asks
+   as joins on the request's database ("city → country", "city → country → continent", "city → population", "state →
+   population", "element → mass", "bank → country"); each key whose values are unique in the other table gains that
+   table's columns ("customer → tier", "customer → city → country"). A reached column is not added where the table
+   already states it (its own Country, `_restates`) or, a number from the knowledgebase by a link or through a key,
+   measures it in a number column of its own (its own population, `_measures`). When the money columns can be read in other currencies, one closed question asks
    which currency the question wants its answer in (`convert_target`, offered from 0.1); its converted columns join
    ("amount → USD", the rate of the row's currency on the row's day, the as-of day without a date column), stating the
    currency as their unit. The connected workbook is prepared once per what its links reach (`connected_workbook`),

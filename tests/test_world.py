@@ -88,10 +88,15 @@ def main():
        f"got={mv} error={rm.get('error')}")
 
     # --- (D) population ranking (existing world measure) ---
-    rp = served(sub, qc.serve, [CUST], "top 3 cities by population", sub)
+    # Through the served entry, which registers the request's links before the reader reads the question (tests/
+    # test_geo.py section B). Each row's largest number is its population: a row's last cell was read until
+    # 2026-12-08, and a count of 1 beside each population passed as sorted.
+    rp = served(sub, wr.serve, [CUST], "top 3 cities by population", sub)
     pr = (rp.get("answer") or rp.get("result") or {}).get("rows") or []
-    pops = [row[-1] for row in pr if isinstance(row[-1], (int, float))]
-    ok("population: top cities sorted desc", len(pops) >= 2 and pops == sorted(pops, reverse=True), f"pops={pops}")
+    pops = [max(v for v in row if isinstance(v, (int, float))) for row in pr
+            if any(isinstance(v, (int, float)) for v in row)]
+    ok("population: top cities sorted desc", len(pops) >= 2 and pops == sorted(pops, reverse=True)
+       and max(pops) > 1000, f"pops={pops}")
 
     # --- (E) lat/lng nearby ---
     rn = served(sub, wr.serve, [CUST], "big cities near Paris", sub)

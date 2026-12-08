@@ -5,6 +5,88 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## No word of a question decides that it needs the world: the reader's reading does (2026-12-08)
+
+Two English word lists decided, before the reader read anything, that a question needed the world: `WORLD_MEASURES`
+("population", "atomic number/mass") and the world types a question asks for by name (`asked_world_types`: "which
+country", "by continent"), each where the upload's column names lacked the word. Such a question skipped the reader's
+account (`upload_answers_alone`) and built a compose plan; "What was the 2020 apportionment population of California?"
+over a census table whose header lies under a title was answered with the knowledgebase's population until the
+compiled workbook's own names were looked in too (`PoolSelection.own_names`, 2026-11-28).
+
+- **One predicate, the reader's** (`engine/routing.py` `upload_answers_alone(selection)`): the Decisions path decided a
+  reading, answered or warned, and it reads no column the request's links reach in the knowledgebase. Serving asks it
+  first and again before a compose plan; the Spider evaluator asks it before compose (no links are registered there, so
+  it is the decided reading alone, as before). It is given no question and no column names.
+- **Removed:** `WORLD_MEASURES`, `asks_world_fact`, `_asks_no_world_fact` and `reads_upload_whole`
+  (`engine/routing.py`); `ComposedKnowledgeQuery._asks_world_fact` and `_composed`'s world-measure arm
+  (`engine/knowledge_compose.py`); `PoolSelection.own_names` (`engine/sql_rank.py`).
+- **A world measure is the reader's evidence for a compose plan** (`_composed(..., measure)`): the likeliest reading,
+  decided or very likely wrong, takes a number the links reach (`PoolSelection.reaches_world(index, numbers=True)`: a
+  city's or a state's population, an element's mass), where it was the word.
+- **The connected workbook reaches what the words stood for** (`engine/program/connected.py`): a state's population
+  (knowledgebase."States") and an element's symbol, atomic number and mass (knowledgebase."Elements"), beside a city's
+  and a country's population, which it reached already.
+- What moves: a decided reading of the upload's own columns is the upload's answer whatever world word its question
+  holds; a decided reading that takes a column the links reach builds the compose plan where the primitive head reads a
+  composition or the reading takes a reached number (until now only where the question named a world type or measure),
+  and route() still decides whether compose owns it.
+- `asked_world_types` stays for the coverage gate on world-join answers (`engine/knowledge_query.py` `_uncovered`),
+  with `_SPREADSHEET_WORDS`, `_OPERATOR_WORDS`, `_QUERY_WORDS`, `_STATUS_WORDS`, `_SHARE_WORDS` and `STOP`, for the
+  change that replaces them.
+- **Kept by the owner's decision (2026-12-08) as a correctness hardening, not an accuracy gain.** The keep gate does
+  not keep it: on the judge half (296 questions never read, through the served entry as the Sheets sidebar sends them,
+  against 131d1860) first answers 191 -> 192 (3 won, 2 lost, p 1.0), after the owed retry 217 -> 215, and the answers
+  marked right that are wrong rose 51 -> 52; on the cloud sets (wtq-fresh3 762, DataBench training's unread 284,
+  hitab-judge 229) no answer moved and unmarked wrong stayed 193. The owner's terms: it removes a hand-written English
+  word list, which the rule of 2026-11-12 forbids; the extra unmarked wrong is one of 296 and the moves are churn.
+  They are: the state reach adds "state → population" to every workbook with a state column, so each closed question
+  on such a workbook lists one more column and is sent afresh (153 judge bodies, 26 marks moved), and a fresh answer to
+  a changed body may pick another reading.
+- **The answers that moved the count, named with the owner's leave (they are read now):** two answers became unmarked
+  wrong and one stopped being. FJ-0189 ("average current year stream-day charge capacity of desulfurization units at
+  american refining group", gold 4350 over the seven "DESULFURIZATION, …" products) was right on main, marked likely
+  correct: its listing held "PRODUCT holds 'desulfurization'" among six answers. Here the refinery sheet's STATE_NAME
+  reaches "state → population", every closed question is sent afresh, the fresh value set pins one product
+  ("desulfurization, diesel fuel"), and the decoder's 50 listed places all hold copies of that one computation
+  (conditions that keep the same lines: "SUPPLY holds 'stream'", "CORPORATION holds 'american refining group'"), so
+  every option answers 4800 and the mark is 1 - none, 0.963, very likely correct. The class: **a listing that spends its
+  places on copies of one computation shows the choice no other answer, and its mark counts the copies**. On the read
+  sets a listing of one answer is rare and right (fresh dev 8, DataBench 21, none wrong); the fix (one place for each
+  computation, the decoder filling the rest) belongs to the Decisions path and is next. FJ-0068's answer was wrong in
+  both; its mark rose from likely wrong to likely correct, the measure rule below having sent its county sheet's
+  questions afresh. FJ-0152 is answered right now.
+- Over a sheet of states and staff counts, served: main answered 2 of 4 state-population questions (it gave "the total
+  population of the states" as the staff total, 84, and asked back on staff per million residents); this answers 4.
+  With the route's change alone the 50 dev questions holding a world word answered the same rows as main, and the demo
+  gate's 92 answers were unchanged.
+  Gate record `regress/sets/gates/2026-12-08-2026-12-08-cloud-c10-3b.json` (verdict "not kept").
+
+## A reached number the sheet measures itself is not offered beside it (2026-12-08)
+
+The connected workbook adds, beside a linked column, the numbers the request's links reach in the knowledgebase (a
+city's, a state's or a country's population, an element's mass), and through a key between the workbook's tables the
+numbers the other table reached. Where the sheet holds that measure itself, the reached column offers the question two
+figures of one thing, and the choice took the knowledgebase's: a building permit sheet's "area → population" answered
+"jurisdictions over 50,000 residents" where the sheet's own `totalPopulation` answers it (fresh dev FD-0493 and FD-0496,
+lost on main since the links reached a city's population), and Washington's population sheet, once its own
+"Jurisdiction → population" was dropped, took "Line → Jurisdiction → population" through its Line key for the average
+2026 estimate of Benton County's cities (FD-0268).
+
+- **The rule** (`engine/program/connected.py` `_measures`): a reached number column, from a link or through a key from
+  a column the other table reached in the knowledgebase, is not added where one of the table's own number columns names
+  every word of the reached column's name (`engine/sql_schema.py` `name_words`: "totalPopulation" holds "population")
+  and its numbers stand within ten times the reached ones at the median, on the lines both fill (`LINK_MIN_CELLS` at
+  least). A column of another order ("population growth %") is no measure of it, and the reached column stays. No word
+  is written: the names compared are the sheet's and the knowledgebase's.
+- It is `_restates`' sibling: that rule drops a reached column whose cells the table already holds exactly; this one drops
+  a reached measure the table holds at its own date or definition. A key's own columns (the other sheet's) are not
+  measures the knowledgebase reached, and stay.
+- Landed with the change above and measured with it (one gate record). The rule alone against 131d1860 (measured, not
+  landed apart): the judge half's first answers 191 both, after the retry 217 both, no answer moved, unmarked wrong
+  51 -> 52 (a judge workbook that states its own population loses the reached one, so its closed questions are sent
+  afresh and one wrong answer's mark rose from likely wrong to likely correct); the cloud sets 0 won, 0 lost.
+
 ## The typed column head decides first; the Decisions API names only a column the head leans to (2026-12-08)
 
 The owner's decision (2026-12-08): "use typed head as much as possible and decision API as fallback, not make typed head

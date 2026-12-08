@@ -234,7 +234,11 @@ def main():
        all(v is not None for v in citypop.values()), f"{citypop}")
     top3_oracle = [c for c, _ in sorted(citypop.items(), key=lambda kv: (kv[1] or -1), reverse=True)[:3]]
 
-    rp = _retry(lambda: served(sub, qc.serve, [CUST], "top 3 cities by population", sub))
+    # Through the served entry: the world layer registers the request's links (engine/knowledge.py _serve) before the
+    # composed host reads the question, and a population the links reach is what the reader's reading takes (engine/
+    # routing.py upload_answers_alone). Called directly, the host's reader is shown no world, and its decided reading of
+    # the upload's own columns answered alone (2026-12-08, when the word "population" stopped routing the question).
+    rp = _retry(lambda: served(sub, wr.serve, [CUST], "top 3 cities by population", sub))
     if ok("population: serve returned a result", rp is not None):
         ans = (rp.get("result") or {}).get("rows") or []
         # population is a numeric world attribute -> a measure; the stack ranks by it. Pull the numeric column.
@@ -270,7 +274,7 @@ def main():
            any(p and p > 1000 for p in pops), f"pops={pops}")
 
     # --- B2: "largest cities in France" — population ranking RESTRICTED by a world filter (France) ---
-    rpf = _retry(lambda: served(sub, qc.serve, [CUST], "largest cities in France by population", sub))
+    rpf = _retry(lambda: served(sub, wr.serve, [CUST], "largest cities in France by population", sub))
     if rpf is not None:
         rows_fr = (rpf.get("result") or {}).get("rows") or []
         cities_fr = {str(v) for row in rows_fr for v in row if str(v) in citypop}
@@ -609,8 +613,8 @@ def main():
         cities = {str(c).strip().lower() for r in rows for c in r}
         ok("composite: 'top 3 cities' returns the top 3 by amount (Paris/Lyon/Tokyo, Berlin excluded)",
            len(rows) == 3 and {"paris", "lyon", "tokyo"} <= cities and "berlin" not in cities, f"rows={rows}")
-    # Europe is no value of the upload: the own-data path asks back and the world layer answers (engine/routing.py
-    # reads_upload_whole), through its grounding lookup or the composed stack, whichever hosts it: either joins the
+    # Europe is no value of the upload: the own-data path asks back, or reads it through a column the links reach,
+    # and the world layer answers (engine/routing.py upload_answers_alone), through its grounding lookup or the composed stack, whichever hosts it: either joins the
     # world, keeps Europe's cities and totals each.
     reubc = _retry(lambda: served(sub, qc.serve, [CUST], "total amount in Europe by city", sub))
     if reubc is not None:

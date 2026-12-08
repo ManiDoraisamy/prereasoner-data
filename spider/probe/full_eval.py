@@ -491,13 +491,13 @@ def _predict(enc, eng, reader, tabs, question, schema_fks, ast_schema_cache, sel
         except Exception:                        # noqa: BLE001
             depth = False
         if depth:
-            # As serving does: a question the Decisions path answers from the upload builds no compose plan
-            # (engine.routing.reads_upload_whole).
+            # As serving does: a question the Decisions path answers from the upload alone builds no compose plan
+            # (engine.routing.upload_answers_alone; no links are registered here, so a decided reading reaches none).
             from engine.decomposition import search_probe
-            from engine.routing import reads_upload_whole
+            from engine.routing import upload_answers_alone
             try:
                 probe = search_probe(enc, tabs, question)
-                depth = not reads_upload_whole(question, probe.selection, probe.schema)
+                depth = not upload_answers_alone(probe.selection)
             except Exception:                    # noqa: BLE001 — serving declines a failed probe; compose runs
                 pass
         if depth:

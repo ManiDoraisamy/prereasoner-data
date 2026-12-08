@@ -16,15 +16,17 @@ Nothing here decides what connects to what: the routes, matches, keys, money col
 from __future__ import annotations
 
 import copy
+import math
 from dataclasses import dataclass
 
 from engine.kb_columns import CELL_SHARE
 from engine.prepared import RequestLinks
 from engine.program.catalog import KIND_TABLE, Catalog, CatalogTable
-from engine.program.semantics import cell_fold, fold
+from engine.program.semantics import cell_fold, cell_number, fold
 from engine.program.store import LINE, day_column, number_column, sql_table, text_column, write_table
 from engine.sheet.model import Cell, Column
 from engine.sheet.names import RECORD, V_NUMBER, V_TEXT
+from engine.sql_schema import name_words
 from engine.tables import qident, qlit
 
 ARROW = " → "
@@ -46,8 +48,11 @@ class Reach:
 
 # What each kind of routed column reaches, and the joins that reach it. The edges are engine/data/word_*.json's
 # (city.country -> country.qid, state.country -> country.qid; filter attributes country and continent) and the columns
-# are the ones production lets a question read (engine/knowledge_tables.py WORLD_COL_SYN: country, continent, currency,
-# population). A city or a country can hold two rows for one key, so each join reads one row per key.
+# are the ones the world routes read (engine/knowledge_compose.py ENTITY_ATTRS): a city's country and population, a
+# country's continent, currency and population, a state's country, continent and population (knowledgebase."States",
+# by name), an element's symbol, atomic number and mass (knowledgebase."Elements", by name). With them in the workbook
+# the reader can say a question needs the world by taking one (engine/routing.py upload_answers_alone), so no word of
+# the question decides it. A city or a country can hold two rows for one key, so each join reads one row per key.
 BRIDGE = ('LEFT JOIN (SELECT "value" AS cell, MIN({key}) AS k FROM main.{mapping} GROUP BY "value") AS b{r} '
           'ON b{r}.cell = u.{cell}')
 COUNTRY_OF = ('LEFT JOIN (SELECT "qid", MIN("name") AS name, MIN("continent") AS continent, MIN("currency") AS currency, MAX("population") AS population '
@@ -75,8 +80,19 @@ WORLDS = {
                   'LEFT JOIN (SELECT "name", MIN("country") AS country, MIN("continent") AS continent FROM knowledgebase."u_s_state" GROUP BY "name") AS s{r} '
                   'ON s{r}."name" = b{r}.k',
                   LABEL_OF.replace("{alias}", "lc").replace("{on}", "s{r}.country"),
-                  LABEL_OF.replace("{alias}", "l").replace("{on}", "s{r}.continent")),
-        "reaches": (Reach(("country",), V_TEXT, "lc{r}.label"), Reach(("continent",), V_TEXT, "l{r}.label")),
+                  LABEL_OF.replace("{alias}", "l").replace("{on}", "s{r}.continent"),
+                  'LEFT JOIN (SELECT "name", MAX("population") AS population FROM knowledgebase."States" GROUP BY "name") AS p{r} '
+                  'ON p{r}."name" = b{r}.k'),
+        "reaches": (Reach(("country",), V_TEXT, "lc{r}.label"), Reach(("continent",), V_TEXT, "l{r}.label"),
+                    Reach(("population",), V_NUMBER, "p{r}.population")),
+    },
+    "element": {
+        "key": '"world_key"',
+        "joins": (BRIDGE,
+                  'LEFT JOIN (SELECT "name", MIN("symbol") AS symbol, MIN("atomic_number") AS atomic_number, MIN("mass") AS mass '
+                  'FROM knowledgebase."Elements" GROUP BY "name") AS m{r} ON m{r}."name" = b{r}.k'),
+        "reaches": (Reach(("symbol",), V_TEXT, "m{r}.symbol"), Reach(("atomic number",), V_NUMBER, "m{r}.atomic_number"),
+                    Reach(("mass",), V_NUMBER, "m{r}.mass")),
     },
 }
 
@@ -296,7 +312,9 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     table reaches is reached through the key too: a line's cell reads the other table's line its mapping names (the cell
     itself where the mapping names none). A key whose values repeat in the other table adds nothing (the join would
     repeat lines), nor does a reached column no line fills, nor one that restates a column the table already has
-    (``_restates``: "city → country" beside the sheet's own Country). A converted amount states its unit, so it stays."""
+    (``_restates``: "city → country" beside the sheet's own Country), nor a knowledgebase number, reached by a link or
+    through a key, that the table measures in a column of its own (``_measures``). A converted amount states its unit,
+    so it stays."""
     copies = {link.table_id: CatalogTable(link.table_id, copy.deepcopy(catalog.table(link.table_id).table), catalog.table(link.table_id).kind,
                                           catalog.table(link.table_id).adds_twice, catalog.table(link.table_id).knowledgebase)
               for link in links}
@@ -338,7 +356,8 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                     cell = other.lines[keys[key]].cells.get(q) if key in keys else None
                     if cell is not None:
                         cells[j] = cell
-                if not cells or _restates(held, cells):
+                if not cells or _restates(held, cells) or (q in known[link.other] and column.kind == V_NUMBER and
+                                                           _measures(held, (column.path or (column.name,))[-1], cells)):
                     continue
                 filled, seen = _place(held, position, cells)
                 holds[(link.table_id, position)] = (link.other, q)
@@ -356,7 +375,8 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 cell = _cell(column.kind, row[at]) if line.role == RECORD else None
                 if cell is not None:
                     cells[j] = cell
-            if not cells or (isinstance(link, Link) and _restates(held, cells)):
+            if not cells or (isinstance(link, Link) and (_restates(held, cells) or
+                                                         (column.kind == V_NUMBER and _measures(held, column.path[-1], cells)))):
                 continue
             filled, seen = _place(held, position, cells)
             if isinstance(link, Link):
@@ -385,6 +405,29 @@ def _restates(held: CatalogTable, cells: dict[int, Cell]) -> bool:
         if not same:
             return False
     return bool(same)
+
+
+def _measures(held: CatalogTable, name: str, cells: dict[int, Cell]) -> bool:
+    """Whether the table measures, in a number column of its own, what a reached number names: a column whose name holds
+    every word of the reached name (sql_schema.name_words: "totalPopulation" holds "population"), whose numbers stand,
+    on the lines both fill (LINK_MIN_CELLS at least), within ten times the reached ones at the median. Such a reached
+    column offers the question the knowledgebase's figure beside the sheet's own: "area → population" beside a permit
+    sheet's totalPopulation took "jurisdictions over 50,000 residents" from the knowledgebase (fresh dev FD-0493 and
+    FD-0496, 2026-12-08). A key brings it too: a number another of the workbook's tables reached in the knowledgebase
+    ("Line → Jurisdiction → population" beside a population sheet's own 2026 estimate, FD-0268). A column of another
+    order ("population growth %") is no measure of it, and stays apart."""
+    words = set(name_words(name))
+    if not words:
+        return False
+    for position, column in enumerate(held.table.columns):
+        if column.col == -1 or column.kind != V_NUMBER or not words <= set(name_words(column.name)):
+            continue
+        ratios = sorted(abs(math.log10(own / cell.value)) for j, cell in cells.items()
+                        if isinstance(cell.value, float) and cell.value > 0
+                        for own in (cell_number(held.lines[j].cells.get(position)),) if own is not None and own > 0)
+        if len(ratios) >= LINK_MIN_CELLS and ratios[len(ratios) // 2] <= 1.0:
+            return True
+    return False
 
 
 def _place(held: CatalogTable, position: int, cells: dict[int, Cell]) -> tuple[int, set]:

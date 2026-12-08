@@ -64,7 +64,7 @@ def test_composed_gate_with_no_world_match_delegates_without_crashing():
         ingest=lambda tables: (tables, []),
         serve=lambda *args, **kwargs: expected,
     )
-    query._composed = lambda tables, question: True
+    query._composed = lambda tables, question, measure=False: True
     query._world_lookup = lambda tables: None
     result = query.serve(
         [{"name": "orders", "columns": ["amount"], "rows": [[1], [2]]}],
@@ -82,6 +82,10 @@ def test_explicit_distinct_uploaded_column_bypasses_spurious_group_readout():
     assert query._explicit_own_distinct_count(tables, question)
     assert query._composed(tables, question) is False
     assert query._composed(tables, "Count customers by population") is True
+    # A world measure is the reader's evidence, not a word: until 2026-12-08 "population" in the question was enough.
+    query.reader = SimpleNamespace(present=lambda question: set())
+    assert query._composed(tables, "total population of the cities") is False, "a world word alone is no evidence"
+    assert query._composed(tables, "total population of the cities", True) is True, "a world measure the reader takes is"
     print("  PASS  explicit COUNT(DISTINCT uploaded column) -> delegate")
 
 

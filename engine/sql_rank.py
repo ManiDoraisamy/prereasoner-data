@@ -349,30 +349,23 @@ class PoolSelection:
         prepare(self.programs[index], self.tables)
         return to_plan(self.programs[index], self.catalog, slug)
 
-    def reaches_world(self, index: int) -> bool:
+    def reaches_world(self, index: int, numbers: bool = False) -> bool:
         """Whether pool member ``index``'s program reads a value of a column the request's links reach in the
         knowledgebase (engine/program/catalog.py Catalog.reached), rather than the upload's own cells alone. A reached
         column it asks only whether a cell is blank (columns_of by_value) takes no world value: it reads where the
         links found none, and a world route meets the same blank ("how many transfers in Canada?" read as Toronto
         General's line whose hospital has no country in the knowledgebase was sent to the world route, which filtered
-        on Canada, kept no line and asked back: release d7fa92b3's live product suite). A selection that holds no
-        workbook reaches nothing."""
+        on Canada, kept no line and asked back: release d7fa92b3's live product suite). ``numbers``: only a reached
+        column of numbers counts (a city's population, an element's mass), the world measure the serving host takes
+        as evidence for a compose plan (engine/knowledge_compose.py ``_composed``). A selection that holds no workbook
+        reaches nothing."""
         from engine.program.language import columns_of
+        from engine.sheet.names import V_NUMBER
 
         if self.catalog is None:
             return False
-        return any(self.catalog.reached(column) for column in columns_of(self.programs[index], by_value=True))
-
-    def own_names(self) -> list[dict]:
-        """The compiled workbook's own columns as the planner's column records ({"table", "name"}): each tab's columns
-        as the sheet compiler names them (a header under a title, or over several lines, names its columns only once
-        compiled), without the columns the request's links reach in the knowledgebase."""
-        from engine.program.language import Col
-
-        if self.catalog is None:
-            return []
-        return [{"table": table.table.tab, "name": column.name} for table in self.catalog.tables
-                for position, column in enumerate(table.columns) if not self.catalog.reached(Col(table.id, position))]
+        return any(self.catalog.reached(column) and (not numbers or self.catalog.column_kind(column) == V_NUMBER)
+                   for column in columns_of(self.programs[index], by_value=True))
 
     def estimated_rows(self, index: int) -> int:
         """The lines pool member ``index`` reads, for the deterministic run's row bound."""

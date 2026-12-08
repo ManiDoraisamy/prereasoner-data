@@ -790,17 +790,22 @@ def _needs_the_reader() -> None:
 def test_a_question_the_upload_reads_whole_skips_the_world_lookup():
     """An eight-tab workbook (2026-10-05): an own-data question that tripped the compose gate (a grouping, a
     top-N) first looked the upload up in the world, typing every text column of every tab, for 32 s; compose
-    then could not own the plan. A question the Decisions path decides from the upload, and that names no world
-    type the upload lacks, goes straight to the delegate (engine.decomposition.search_probe's selection,
-    engine.routing.reads_upload_whole). One naming a world type the upload lacks ("continent"), or one the path
-    asks back, still builds the compose plan, world lookup included. Since 2026-11-28 the delegate is told that
-    the reader's reading takes nothing from the world (engine.routing.upload_answers_alone), so its own world
-    routes (the knowledgebase join, the non-geo lookup, the search) are not consulted either."""
+    then could not own the plan. A question the Decisions path decides from the upload alone goes straight to the
+    delegate (engine.decomposition.search_probe's selection, engine.routing.upload_answers_alone). One whose decided
+    reading takes a column the request's links reach (a city's continent), or one the path asks back, still builds
+    the compose plan, world lookup included. Since 2026-11-28 the delegate is told that the reader's reading takes
+    nothing from the world, so its own world routes (the knowledgebase join, the non-geo lookup, the search) are not
+    consulted either. Since 2026-12-08 no word of the question decides it: until then a question that named a world
+    type ("which country") or measure ("population") the upload's columns lacked skipped the reader."""
     _needs_the_reader()
+    from types import SimpleNamespace
     from unittest.mock import Mock
 
     from engine.deterministic.context import analysis_execution_context
     from engine.knowledge_compose import ComposedKnowledgeQuery
+    from engine.program.language import Agg, Col
+    from engine.program.names import SUM
+    from engine.sheet.names import V_NUMBER, V_TEXT
     from engine.sql_ast import Literal, SelectItem, SelectQuery
     from engine.sql_candidate import ScoredQuery
     from engine.sql_rank import PoolSelection
@@ -811,10 +816,15 @@ def test_a_question_the_upload_reads_whole_skips_the_world_lookup():
     served = {"question": "q", "result": {"columns": ["plan", "total"], "rows": [["basic", 10], ["pro", 25]]}}
     reading = ScoredQuery(SelectQuery((SelectItem(Literal(1)),), "_one"), "SELECT 1", 0.9, ("the total of amount for each plan",))
 
-    def host_of(decided):
+    def host_of(decided, reaches=None):
+        # ``reaches``: the kind of the column the links reach that the reading takes (None: the upload's own columns)
         planner = _hermetic_planner()
+        program = Agg(SUM, Col("t0", 2), "t0")
+        catalog = None if reaches is None else SimpleNamespace(reached=lambda column: column == Col("t0", 2),
+                                                               column_kind=lambda column: reaches)
         planner.select_query = lambda question, tables: PoolSelection(
-            (reading,), (0,), 0 if decided else None, 0.9 if decided else 0.2, None if decided else 0)
+            (reading,), (0,), 0 if decided else None, 0.9 if decided else 0.2, None if decided else 0,
+            programs=(program,), catalog=catalog)
         planner.serve = Mock(return_value=served)
         host = ComposedKnowledgeQuery.__new__(ComposedKnowledgeQuery)
         host.qw = planner
@@ -839,19 +849,24 @@ def test_a_question_the_upload_reads_whole_skips_the_world_lookup():
         host.reason.run.assert_not_called()
         host._composed.assert_not_called()
         assert host.qw.serve.call_args.kwargs["upload_alone"] is True, "the delegate's world routes are not consulted"
-        # Contrast: "continent" is no column or value of the upload, so the world may hold it.
-        host.serve([orders], "total amount by continent", sub)
-        host._world_lookup.assert_called_once()
-        assert "upload_alone" not in host.qw.serve.call_args.kwargs
-        # ... and a question that asks for a world type the upload has no column of is not put to the reader before
-        # the world routes at all (it was, and every such answer waited for a reading no route used).
+        # Contrast: the decided reading takes a column the links reach (a city's continent): the world may hold the
+        # answer, so the compose plan is built, world lookup included, and the delegate's world routes stand.
+        reaching = host_of(True, reaches=V_TEXT)
+        reaching.serve([orders], "total amount by continent", sub)
+        reaching._world_lookup.assert_called_once()
+        assert "upload_alone" not in reaching.qw.serve.call_args.kwargs
+        assert reaching._composed.call_args.args[2] is False, "a world text column is no world measure"
+        # ... a number the links reach (a city's population) is a world measure: evidence for the compose plan.
+        measuring = host_of(True, reaches=V_NUMBER)
+        measuring.serve([orders], "total population of the cities", sub)
+        assert measuring._composed.call_args.args[2] is True
+        measuring._world_lookup.assert_called_once()
+        # ... and a world word in the question decides nothing: "which country" over a sheet with no country column,
+        # read from the upload's own columns, is the upload's answer (until 2026-12-08 it was not put to the reader).
         asking = host_of(True)
-        asking._composed = Mock(return_value=False)
-        probed = []
-        selecting = asking.qw.select_query
-        asking.qw.select_query = lambda question, tables: probed.append(question) or selecting(question, tables)
         asking.serve([orders], "which country has the highest total amount", sub)
-        assert not probed and "upload_alone" not in asking.qw.serve.call_args.kwargs
+        assert asking.qw.serve.call_args.kwargs["upload_alone"] is True
+        asking._world_lookup.assert_not_called()
         # Contrast: a question that states the currency it wants needs the world's rates whatever the upload holds:
         # the reader is not asked before the routes that convert (it is still asked before a compose plan is built).
         converting = host_of(True)

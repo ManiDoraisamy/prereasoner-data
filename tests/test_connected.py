@@ -99,6 +99,55 @@ def test_a_place_column_reaches_its_country_continent_currency_and_population() 
     print("  PASS  a place column reaches its country, continent, currency and population")
 
 
+def test_a_state_reaches_its_population_and_an_element_its_symbol_atomic_number_and_mass() -> None:
+    """The world routes read a state's population (knowledgebase."States") and an element's symbol, atomic number and
+    mass (knowledgebase."Elements"); with them in the workbook the reader can take one, and a question that needs them
+    reaches the world by its reading (engine/routing.py upload_answers_alone), not by a word of the question."""
+    _use_fake_reader()
+    offices = {"name": "offices", "columns": ["State", "Staff"],
+               "rows": [["Texas", "12"], ["California", "30"], ["Ohio", "7"], ["Gondor", "1"]]}
+    samples = {"name": "samples", "columns": ["Element", "Grams"],
+               "rows": [["Hydrogen", "2"], ["Helium", "4"], ["Lithium", "6"]]}
+    tables = normalize_tables([offices, samples])
+    state_map = mapping_name("offices", "State", "u_s_state", "name")
+    element_map = mapping_name("samples", "Element", "Elements", "name")
+    links = RequestLinks({"offices": tuple(offices["columns"]), "samples": tuple(samples["columns"])},
+                         (PlaceLink("offices", "State", 0, "state", state_map, True, 4, 3),
+                          PlaceLink("samples", "Element", 0, "element", element_map, True, 3, 3)))
+    with scratch_database() as database:
+        c = database.connection
+        assert database.replace_mapping("offices", "State", "u_s_state", "name", MAPPING_KNOWLEDGEBASE,
+                                        [(name, "state", name, "United States", "Q35657", None, "")
+                                         for name in ("Texas", "California", "Ohio")]) == state_map
+        assert database.replace_mapping("samples", "Element", "Elements", "name", MAPPING_KNOWLEDGEBASE,
+                                        [(name, "element", name, None, "Q11344", None, "")
+                                         for name in ("Hydrogen", "Helium", "Lithium")]) == element_map
+        c.execute('CREATE TABLE knowledgebase."u_s_state" ("name" TEXT, "country" TEXT, "continent" TEXT)')
+        c.executemany('INSERT INTO knowledgebase."u_s_state" VALUES (?, ?, ?)',
+                      [(name, "Q30", "Q49") for name in ("Texas", "California", "Ohio")])
+        c.execute('CREATE TABLE knowledgebase."_labels" ("qid" TEXT, "label" TEXT)')
+        c.executemany('INSERT INTO knowledgebase."_labels" VALUES (?, ?)', [("Q30", "United States"), ("Q49", "North America")])
+        c.execute('CREATE TABLE knowledgebase."States" ("name" TEXT, "population" INTEGER)')
+        c.executemany('INSERT INTO knowledgebase."States" VALUES (?, ?)',
+                      [("Texas", 29_145_505), ("California", 39_538_223), ("Ohio", 11_799_448)])
+        c.execute('CREATE TABLE knowledgebase."Elements" ("name" TEXT, "symbol" TEXT, "atomic_number" INTEGER, "mass" REAL)')
+        c.executemany('INSERT INTO knowledgebase."Elements" VALUES (?, ?, ?, ?)',
+                      [("Hydrogen", "H", 1, 1.008), ("Helium", "He", 2, 4.002602), ("Lithium", "Li", 3, 6.94)])
+        c.commit()
+        key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
+        _ck, connected = connected_workbook(key, plain, links, c, None)
+    states = _names(connected.catalog, "t0")
+    assert f"State{ARROW}population" in states and f"State{ARROW}country" in states, states
+    _, population = _column(connected.catalog, f"State{ARROW}population", "t0")
+    assert population == [29_145_505.0, 39_538_223.0, 11_799_448.0, None], population     # Gondor reaches nothing
+    elements = _names(connected.catalog, "t1")
+    assert elements[2:] == [f"Element{ARROW}symbol", f"Element{ARROW}atomic number", f"Element{ARROW}mass"], elements
+    symbols, _ = _column(connected.catalog, f"Element{ARROW}symbol", "t1")
+    _, numbers = _column(connected.catalog, f"Element{ARROW}atomic number", "t1")
+    assert symbols == ["H", "He", "Li"] and numbers == [1.0, 2.0, 3.0], (symbols, numbers)
+    print("  PASS  a state reaches its population, an element its symbol, atomic number and mass")
+
+
 def test_a_key_and_what_it_reaches_hold_the_other_tables_values() -> None:
     """The connected catalog records which column holds another's values (Catalog.identities): the key holds the
     column it keys into and each column it reaches holds the column it was read from, so a decomposition binds an
@@ -339,6 +388,74 @@ def test_a_reached_column_that_restates_the_lines_own_column_is_not_added() -> N
     print("  PASS  a reached column that restates the line's own column is not added; one that differs on a line, and a conversion, are")
 
 
+def test_a_reached_number_the_sheet_measures_itself_is_not_added() -> None:
+    """Fresh dev at 2026-12-08: a Colorado permit sheet's area column reached the knowledgebase's population, and "area →
+    population" stood beside the sheet's own totalPopulation; "jurisdictions over 50,000 residents" was read on the
+    knowledgebase's figure (FD-0493, FD-0496), which the sheet's own answered without the links. A reached number the
+    table measures in a number column of its own (its name holds the reached name's words, its numbers of the reached
+    ones' order) is not added. A column of another order whose name holds the word, or one of the order under another
+    name, measures something else, and the reached column stays."""
+    _use_fake_reader()
+
+    def connected_names(column, values):
+        orders = {"name": "orders", "columns": [*ORDERS["columns"], column],
+                  "rows": [[*row, value] for row, value in zip(ORDERS["rows"], values)]}
+        tables = normalize_tables([orders, CUSTOMERS])
+        links = RequestLinks({"orders": tuple(orders["columns"]), "customers": tuple(CUSTOMERS["columns"])}, (PLACE,))
+        with scratch_database() as database:
+            _knowledgebase(database)
+            key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
+            _connected_key, connected = connected_workbook(key, plain, links, database.connection, None)
+        return _names(connected.catalog)
+
+    reached = f"City{ARROW}population"
+    own = ["2050000", "515000", "13900000", "2700000", "40"]           # the cities' own figures, of the reached ones' order
+    names = connected_names("totalPopulation", own)
+    assert reached not in names and f"City{ARROW}country" in names, names
+    assert reached in connected_names("population growth %", ["0.4", "1.1", "0.2", "-0.3", "2"]), "another order: not its measure"
+    assert reached in connected_names("Sales", own), "a name that does not hold the reached name measures something else"
+    print("  PASS  a reached number the sheet measures in its own column is not added; another order or another name keeps it")
+
+
+def test_a_reached_number_a_key_brings_that_the_sheet_measures_itself_is_not_added() -> None:
+    """Fresh dev at 2026-12-08 (3b with the measure rule, served): Washington's April 1 population sheet keeps each
+    jurisdiction's 2026 Population Estimate, and its Line column keys into another tab whose Jurisdiction reached the
+    knowledgebase's population. The measure rule dropped "Jurisdiction → population" on the sheet itself, and the key
+    brought it back as "Line → Jurisdiction → population", read for the average 2026 estimate of Benton County's cities
+    (FD-0268: 3,935 where the sheet's own figures give 37,002). A number the other table reached in the knowledgebase is
+    that measure through the key too: not added where the table measures it in its own column; the tab the key reads
+    keeps it, the key's other columns stay, and under another name the key's figure stays."""
+    _use_fake_reader()
+    sites = {"name": "sites", "columns": ["Site", "City"],
+             "rows": [["A", "Paris"], ["B", "Lyon"], ["C", "Tokyo"], ["D", "Osaka"], ["E", "Atlantis"]]}
+    bridge = mapping_name("sites", "City", "city", "qid")
+
+    def connected_names(column, values):
+        counts = {"name": "counts", "columns": ["Site", "Visits", column],
+                  "rows": [[site, str(10 * (i + 1)), value] for i, (site, value) in enumerate(zip("ABCDE", values))]}
+        tables = normalize_tables([counts, sites])
+        links = RequestLinks({"counts": tuple(counts["columns"]), "sites": tuple(sites["columns"])},
+                             (PlaceLink("sites", "City", 1, "city", bridge, True, 5, 4),), (),
+                             (KeyLink("counts", "Site", 0, "sites", "Site", 0),), ())
+        with scratch_database() as database:
+            _knowledgebase(database)
+            assert database.replace_mapping("sites", "City", "city", "qid", MAPPING_KNOWLEDGEBASE,
+                                            [("Paris", "city", "Q90", "France", "Q515", None, ""), ("Lyon", "city", "Q456", "France", "Q515", None, ""),
+                                             ("Tokyo", "city", "Q1490", "Japan", "Q515", None, ""),
+                                             ("Osaka", "city", "Q35765", "Japan", "Q515", None, "")]) == bridge
+            key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
+            _connected_key, connected = connected_workbook(key, plain, links, database.connection, None)
+        return _names(connected.catalog, "t0"), _names(connected.catalog, "t1")
+
+    reached = f"Site{ARROW}City{ARROW}population"
+    own = ["2050000", "515000", "13900000", "2700000", "40"]           # the cities' own figures, of the reached ones' order
+    counts, sites_names = connected_names("Population 2026", own)
+    assert f"City{ARROW}population" in sites_names, sites_names
+    assert reached not in counts and f"Site{ARROW}City{ARROW}country" in counts, counts
+    assert reached in connected_names("Sales", own)[0], "a name that does not hold the reached name measures something else"
+    print("  PASS  a reached number a key brings that the sheet measures in its own column is not added")
+
+
 def test_a_link_on_another_column_at_that_place_is_not_placed() -> None:
     moved = RequestLinks({"orders": ("Customer", "Town", "Amount", "Currency"), "customers": tuple(CUSTOMERS["columns"])}, (PLACE,))
     _key, plain, _ck, _c = _connected()
@@ -539,36 +656,30 @@ def test_a_reading_of_the_uploads_own_columns_takes_nothing_from_the_world() -> 
     unmatched = Agg(SUM, amount, "t0", (Equals(city, "toronto"), IsBlank(country)))
     unmatched_or_valued = Agg(SUM, amount, "t0", (IsBlank(country), Equals(country, "canada")))
     programs = (own, filtered, converted, one_side, unmatched, unmatched_or_valued)
-    schema = [{"name": name, "table": "orders"} for name in ORDERS["columns"]]
 
     def selection(selected, warned=False):
         pool = tuple(ScoredQuery(None, "", 0.0, ("",)) for _ in programs)
         return PoolSelection(pool, tuple(range(len(pool))), selected, 0.7, None, warned, programs=programs, catalog=catalog)
-    question = "total amount for gold customers in Paris"
     assert not selection(0).reaches_world(0)
     assert all(selection(index).reaches_world(index) for index in (1, 2, 3))
-    assert not selection(4).reaches_world(4) and upload_answers_alone(question, selection(4), schema), "a reached column read only as blank"
+    assert not selection(4).reaches_world(4) and upload_answers_alone(selection(4)), "a reached column read only as blank"
     assert selection(5).reaches_world(5), "a reached column read as blank and by its value elsewhere still takes the value"
     assert columns_of(unmatched) == {amount, city, country} and columns_of(unmatched, by_value=True) == {amount, city}
-    assert upload_answers_alone(question, selection(0), schema)
-    assert upload_answers_alone(question, selection(0, warned=True), schema), "a warned reading is still the reader's"
-    assert not any(upload_answers_alone(question, selection(index), schema) for index in (1, 2, 3))
-    assert not upload_answers_alone(question, selection(None), schema), "nothing decided: the world routes may answer"
-    assert not upload_answers_alone("total amount by continent", selection(0), schema), "a world type the upload lacks"
-    assert not upload_answers_alone("the population of Paris", selection(0), schema), "the links reach a population; the upload holds none"
-    # A sheet whose header lies under a title names no column in the planner's records (its first line is the title):
-    # the compiled workbook's own names say what the upload holds. "What was the 2020 apportionment population of
-    # California?" over a census table was answered with the knowledgebase's population (fresh dev, 2026-11-28).
-    from types import SimpleNamespace
-    titled = SimpleNamespace(tables=[SimpleNamespace(id="t0", table=SimpleNamespace(tab="Table 1"), columns=[
-        SimpleNamespace(name="State"), SimpleNamespace(name="Apportionment population (April 1, 2020)")])], reached=lambda column: False)
-    census = PoolSelection((ScoredQuery(None, "", 0.0, ("",)),), (0,), 0, 0.7, None, False,
-                           programs=(Agg(SUM, Col("t0", 1), "t0", (Equals(Col("t0", 0), "california"),)),), catalog=titled)
-    raw = [{"name": "Table 1. Apportionment and number of representatives", "table": "Table 1"}, {"name": "", "table": "Table 1"}]
-    assert census.own_names() == [{"table": "Table 1", "name": "State"}, {"table": "Table 1", "name": "Apportionment population (April 1, 2020)"}]
-    assert upload_answers_alone("What was the 2020 apportionment population of California?", census, raw)
-    assert upload_answers_alone("which state has the largest apportionment population?", census, raw)
-    assert not upload_answers_alone("which continent has the largest apportionment population?", census, raw)
+    assert upload_answers_alone(selection(0))
+    assert upload_answers_alone(selection(0, warned=True)), "a warned reading is still the reader's"
+    assert not any(upload_answers_alone(selection(index)) for index in (1, 2, 3))
+    assert not upload_answers_alone(selection(None)), "nothing decided: the world routes may answer"
+    # No word of the question decides it: the predicate is given the reader's selection alone. Until 2026-12-08 a world
+    # type or measure the upload's column names lacked did, before the reader ("total amount by continent", "the
+    # population of Paris"), and "What was the 2020 apportionment population of California?" over a census table whose
+    # header lies under a title was answered with the knowledgebase's population.
+    import inspect
+    assert list(inspect.signature(upload_answers_alone).parameters) == ["selection"]
+    # A world measure: a number the links reach (the serving host's evidence for a compose plan,
+    # engine/knowledge_compose.py _composed), not a world text column nor the upload's own number.
+    assert selection(2).reaches_world(2, numbers=True), "an amount in another currency is a number the links reach"
+    assert not selection(1).reaches_world(1, numbers=True), "a city's country is text"
+    assert not selection(0).reaches_world(0, numbers=True) and not selection(4).reaches_world(4, numbers=True)
     print("  PASS  a reading of the upload's own columns takes nothing from the world; one a link reaches does")
 
 
@@ -579,6 +690,7 @@ TESTS = [
     test_a_key_and_what_it_reaches_hold_the_other_tables_values,
     test_an_answer_names_a_column_a_key_reaches_by_its_sheets_header,
     test_a_place_column_reaches_its_country_continent_currency_and_population,
+    test_a_state_reaches_its_population_and_an_element_its_symbol_atomic_number_and_mass,
     test_a_currency_the_knowledgebase_holds_of_a_place_is_not_its_lines_currency,
     test_a_key_reaches_the_other_tables_columns,
     test_a_money_column_reads_in_the_target_currency_on_the_as_of_day,
@@ -589,6 +701,8 @@ TESTS = [
     test_a_place_column_few_cells_match_is_not_linked,
     test_a_key_whose_values_repeat_adds_nothing,
     test_a_reached_column_that_restates_the_lines_own_column_is_not_added,
+    test_a_reached_number_the_sheet_measures_itself_is_not_added,
+    test_a_reached_number_a_key_brings_that_the_sheet_measures_itself_is_not_added,
     test_a_link_on_another_column_at_that_place_is_not_placed,
     test_a_table_with_a_place_column_takes_no_entity_link,
     test_without_links_the_workbook_is_its_own,

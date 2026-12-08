@@ -17,17 +17,16 @@ therefore emits a ``world_dependency`` record (which world attributes it supplie
 whether a value had to be world-resolved); ``route`` decides on ``world_dependency['is_necessary']``, never on
 the presence of a ``world_join`` op alone.
 
-Primitive-head predictions (``DEPTH_PRIMS``) and the ``WORLD_MEASURES`` cue are EVIDENCE that a compose plan is
-worth *building*; they are never authority to *select the engine*.
+Primitive-head predictions (``DEPTH_PRIMS``) and a reading that takes a number the request's links reach in the
+knowledgebase (engine/sql_rank.py ``PoolSelection.reaches_world``) are EVIDENCE that a compose plan is worth
+*building*; they are never authority to *select the engine*. Whether a question needs the world at all is the
+reader's account (``upload_answers_alone``); no word of the question decides it.
 """
 from __future__ import annotations
 import enum
-import re
 
-# --- EVIDENCE to attempt a compose plan (a primitive-head read + a world-measure lexical cue). NOT authority. ---
+# --- EVIDENCE to attempt a compose plan (a primitive-head read). NOT authority. ---
 DEPTH_PRIMS = frozenset({"EXCL", "RATIO", "TOPN", "SHARE", "TIME", "HAVING", "SORT", "DIVIDE", "RUNNING", "GROUP"})
-# A distinctive WORLD numeric attribute the uploaded schema cannot expose ("population", "atomic number/mass").
-WORLD_MEASURES = re.compile(r"\bpopulation\b|atomic\s+(?:number|mass)", re.I)
 
 # Ops that JOIN/FILTER on the world model (they CREATE a world dependency — necessity is judged separately).
 WORLD_DEP_OPS = frozenset({"world_join", "world_filter"})
@@ -44,57 +43,27 @@ class Route(enum.Enum):
     #                        the AST-vs-KnowledgeQuery split is made downstream by the delegate, not here.
 
 
-def reads_upload_whole(question, selection, schema) -> bool:
-    """Whether the upload answers ``question`` alone: the Decisions path decided one of its readings, answered or
-    warned (``selection.selected``, engine/tables.py:select_query), and the question names no world type or world
-    measure the uploaded ``schema`` (the planner's column records) lacks (``asked_world_types``, ``WORLD_MEASURES``).
-    Such a question builds no compose plan: compose stands only on a NECESSARY world dependency (``compose_owns``).
-    Building the plan first looked the upload up in the world, typing every text column of every tab, for 32 s on
-    an eight-tab workbook (2026-10-05). The path's readings filter only by values the upload holds (its options are
-    the sheet's own cells), so "total amount in Europe by city", Europe being no value of the upload, is decided only
-    when the choice finds a reading that answers it without Europe; otherwise it asks back and compose decides.
-    Serving and the Spider evaluator both ask this before compose."""
-    if selection is None or selection.selected is None:
-        return False
-    return _asks_no_world_fact(question, schema)
+def upload_answers_alone(selection) -> bool:
+    """Whether the upload answers a question with nothing from the world, by the reader's own account: the Decisions
+    path decided one of its readings of the question, answered or warned (``selection.selected``,
+    engine/tables.py:select_query), and that reading reads no column the request's links reach in the knowledgebase
+    (engine/sql_rank.py PoolSelection.reaches_world). The path reads the upload with those columns beside its own
+    (engine/program/connected.py), so a reading that takes none of them is the reader saying the question depends on
+    no world fact, and no world route is consulted for it: not the compose plan, the knowledgebase join, the non-geo
+    lookup or the search. Serving asks it first and again before building a compose plan; the Spider evaluator asks
+    it before compose, as serving does.
 
-
-def _asks_no_world_fact(question, schema) -> bool:
-    """Whether ``question`` names no world measure and asks for no world type that the column records ``schema``
-    lack (``WORLD_MEASURES``, ``asked_world_types``)."""
-    from engine.knowledge_query import asked_world_types
-
-    measure = WORLD_MEASURES.search(str(question or ""))
-    if measure and not any(measure.group(0).lower() in str(column["name"]).lower() for column in schema):
-        return False
-    return not asked_world_types(question, schema)
-
-
-def asks_world_fact(question, schema) -> bool:
-    """Whether ``question`` names a world measure, or asks for a world type by name, that the column records
-    ``schema`` lack ("which country has the most deposits" over a sheet of banks). Whatever reading of the upload's
-    own columns is decided, the upload does not answer such a question alone (``upload_answers_alone`` asks the
-    same of the same names), so the serving host does not ask the reader before the world routes for it."""
-    return not _asks_no_world_fact(question, schema)
-
-
-def upload_answers_alone(question, selection, schema) -> bool:
-    """Whether the upload answers ``question`` with nothing from the world, by the reader's own account: the upload
-    reads it whole (``reads_upload_whole``) and the reading the Decisions path decided, answered or warned, reads no
-    column the request's links reach in the knowledgebase (engine/sql_rank.py PoolSelection.reaches_world). The path
-    reads the upload with those columns beside its own (engine/program/connected.py), so a reading that takes none of
-    them is the reader saying the question depends on no world fact, and no world route is consulted for it: not the
-    compose plan, the knowledgebase join, the non-geo lookup or the search. Until 2026-11-28 only compose asked the
-    reader; the other routes took any question in which they found a place or a world type's word, before the
-    upload was read: on the fresh dev workbooks (US government tables, a state on every line) 4 of the first 12
-    questions were taken that way and returned an error or a question back, where the path's own answer was right.
-    The world measure and world types the question names are looked for in the compiled workbook's own column names
-    too (``PoolSelection.own_names``): a sheet whose header lies under a title names no column in the planner's
-    records, and "what was the 2020 apportionment population of California?" over a census table was answered with
-    the knowledgebase's population."""
-    if selection is None or selection.selected is None or selection.reaches_world(selection.selected):
-        return False
-    return _asks_no_world_fact(question, [*schema, *selection.own_names()])
+    Building the compose plan first looked the upload up in the world, typing every text column of every tab, for
+    32 s on an eight-tab workbook (2026-10-05). Until 2026-11-28 only compose asked the reader; the other routes took
+    any question in which they found a place or a world type's word, before the upload was read: on the fresh dev
+    workbooks (US government tables, a state on every line) 4 of the first 12 questions were taken that way and
+    returned an error or a question back, where the path's own answer was right. Until 2026-12-08 a question that
+    named a world measure ("population", "atomic number") or asked for a world type ("which country") the upload's
+    column names lacked was held from the reader by those words (``WORLD_MEASURES``, ``asked_world_types``): "What
+    was the 2020 apportionment population of California?" over a census table whose header lies under a title was
+    answered with the knowledgebase's population. The connected workbook reaches a state's population and an
+    element's atomic number and mass too, so a question that needs one is read as taking it."""
+    return selection is not None and selection.selected is not None and not selection.reaches_world(selection.selected)
 
 
 def _ops(plan):

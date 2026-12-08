@@ -9,6 +9,58 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## No question's word routes it to the world, and a reached number the sheet measures itself is not offered: kept by the owner as a correctness hardening, not an accuracy gain; the keep gate does not keep it (the judge half's first answers 191 -> 192, 3 won and 2 lost; after the owed retry 217 -> 215; unmarked wrong 51 -> 52; the cloud sets unchanged) (2026-12-08)
+
+The change (DECISIONS.md, the two entries of 2026-12-08 on the world route and on reached measures): the word lists
+`WORLD_MEASURES` and the world-measure arm of the compose gate removed, `upload_answers_alone(selection)` the one
+predicate, the connected workbook reaching a state's population and an element's symbol, atomic number and mass, and a
+reached number column left out where the table measures it in a number column of its own (`_measures`, by a link or
+through a key).
+
+The keep gate against 131d1860, on questions never read (`regress/sets/gates/2026-12-08-2026-12-08-cloud-c10-3b.json`;
+the candidate's runs began on engine 0dae076d…, the files landed here):
+
+| set | base | candidate | won | lost | unmarked wrong |
+|---|---|---|---|---|---|
+| wtq-fresh3 (1,000) | 762 | 762 | 0 | 0 | 120 -> 120 |
+| DataBench training's unread (368) | 284 | 284 | 0 | 0 | 50 -> 50 |
+| hitab-judge (296) | 229 | 229 | 0 | 0 | 23 -> 23 |
+| the judge half (296), first answers | 191 | 192 | 3 | 2 | 51 -> 52 |
+| the judge half, after the owed retry | 217 | 215 | | | |
+
+Verdict "not kept" (unmarked wrong rose; 3 won and 2 lost, p 1.0). The owner kept it (2026-12-08): it removes a
+hand-written English word list, the rule of 2026-11-12 forbids one, the extra unmarked wrong is one of 296 and the
+moves are churn. They are: the state reach adds a column to every workbook with a state column, so each closed
+question there lists one more column and is answered afresh (153 judge bodies new, 26 marks moved). The answers that
+moved the count, named with the owner's leave and read from now on: FJ-0189 lost (a listing of 50 copies of one
+computation, every option one answer, marked very likely correct; DECISIONS.md names the class), FJ-0068's wrong
+answer marked likely correct where it was likely wrong, FJ-0152 won.
+
+The measure rule alone (`regress/sets/gates/2026-12-08-2026-12-08-cloud-c12-measure.json`, measured and not landed
+apart): no answer moved on any set, the judge half's after-retry 217 both, unmarked wrong 51 -> 52 (FJ-0068's mark).
+
+What the change is for, served on a sheet of five states and their staff counts: main answered 2 of 4 questions that
+need a state's population (it answered "the total population of the states" with the staff total, 84, and asked back on
+staff per million residents); this answers 4. With the world route's change alone, the 50 dev questions holding a
+world word answered the same rows as main and the demo gate's 92 answers were unchanged. Landing gates on the landed
+tree: the keyed offline regression passed (its world tier skipped); the hermetic `tests.run_all` as CI runs it, 46 suites
+passed (the tests that need the model bundle skipped, as in CI); `tests.test_compose` 49 passed; through the served
+entry on the live knowledgebase, `tests.test_datasets` passed (its 14 `chat:` follow-ups are the Chrome gate's),
+`tests.test_geo` 71 of 71, `tests.test_world` 88 of 88. The dev replay's cache-hit parity: DataBench whole; WikiTableQuestions
+one body missed, nt-4265's, the one every replay has sent since 2026-12-07 (aa571764…); messy's 29 differences are in
+its listings' grades with every label the same, the 29 also-accept readings 14204108 accepted after messy's reference
+was last kept (42546f25); fresh dev FD-0510's choice probabilities and FD-0620's body, both moving on other trees before
+this change (2026-12-07), fresh dev replaying with no link to the knowledgebase, where nothing this changes runs
+(main's own parity at a6d3fb26 is measured after the land). The demo set, on live links, sent 14 new bodies
+(customer-orders, customers-orders, orders-tiers): they list the element's reach, "tier → atomic number", "tier →
+mass", "tier → symbol", on the demo's tier column, its Bronze, Gold and Silver joined to the knowledgebase's elements.
+That join was main's already (the column's route is unchanged); the connected workbook now offers its columns.
+It is a typing error, a tier is no element, and is fixed forward next. The demo's reference is kept on this commit by
+the next.
+Records: the reads' totals in `regress/sets/frozen_reads/2026-12-08-{main-131d1860,c10-3b,c12-measure}.json`, the
+calls in `regress/sets/calls` and `regress/sets/retry_calls` (`2026-12-08-*c10-3b*`, `*c12-measure*`,
+`*main131*`, `*main-131d1860*`).
+
 ## HiTab test with the frontier models alone: Claude Opus 5.5 390 of 500, Gemini 4 Neon 375; production 393 served (378 first); every system together 450, so no one system reaches 90% (2026-12-08)
 
 The accuracy table's HiTab test row had no frontier column (the review's `public_ceiling.py` counted the engine and
