@@ -55,8 +55,9 @@ this change (2026-12-07), fresh dev replaying with no link to the knowledgebase,
 (customer-orders, customers-orders, orders-tiers): they list the element's reach, "tier → atomic number", "tier →
 mass", "tier → symbol", on the demo's tier column, its Bronze, Gold and Silver joined to the knowledgebase's elements.
 That join was main's already (the column's route is unchanged); the connected workbook now offers its columns.
-It is a typing error, a tier is no element, and is fixed forward next. The demo's reference is kept on this commit by
-the next.
+It is a typing error, a tier is no element, and is fixed forward next. The demo, recorded and kept on the landed commit
+(23d59bef): every label as before (86 right, 1 flagged right, 4 asked of 91; 87 picked, none wrong unwarned), the 14
+listings holding the element's readings (`regress/sets/calls/2026-12-08-demo-keep-c13-demo-42740.jsonl.gz`).
 Records: the reads' totals in `regress/sets/frozen_reads/2026-12-08-{main-131d1860,c10-3b,c12-measure}.json`, the
 calls in `regress/sets/calls` and `regress/sets/retry_calls` (`2026-12-08-*c10-3b*`, `*c12-measure*`,
 `*main131*`, `*main-131d1860*`).
