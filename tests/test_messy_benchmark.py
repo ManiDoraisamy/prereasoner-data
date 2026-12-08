@@ -56,8 +56,21 @@ def test_grade():
     assert grade(("scalar", 10), answer([10]))[0] == "right"
     assert grade(("scalar", [3, 10]), answer(["$10.00"]))[0] == "right"
     assert grade(("scalar", 10), answer([11]))[0] == "wrong"
-    assert grade(("scalar", 2), answer(["a"], ["b"]))[0] == "right", "the rows themselves answer a count"
     assert grade(("scalar", 3), answer(["a"], ["b"]))[0] == "wrong"
+
+
+def test_a_one_number_answer_is_graded_by_its_figure():
+    """Owner, 2026-12-08: grade the answer itself. A one-number answer was right where any number of its row matched
+    the key (a year or a count beside the figure asked) and where a listing held as many lines as the key counts; it is
+    now right only where its one row's figure, the row's last number, is the key."""
+    def answer(*rows):
+        return {"result": {"rows": [list(row) for row in rows]}}
+
+    assert grade(("scalar", 2), answer(["a"], ["b"]))[0] == "wrong", "a listing of two lines does not say 2"
+    assert grade(("scalar", 2023), answer(["2023", 5311000]))[0] == "wrong", "the year beside the figure is not the answer"
+    assert grade(("scalar", 5311000), answer(["2023", 5311000]))[0] == "right"
+    assert grade(("scalar", 83), answer(["LON", 83]))[0] == "right", "a label before the figure is not read"
+    assert grade(("money", {"usd": 7}), answer([7, 12]))[0] == "wrong" and grade(("money", {"usd": 12}), answer([7, 12]))[0] == "right"
     assert grade(("scalar", 10), answer([10], [10]))[0] == "wrong"
     assert grade(("scalar", 10), {"clarify": True, "reason": "which one?"})[0] == "asked"
     assert grade(("scalar", 10), {"error": "boom"})[0] == "asked"
@@ -81,7 +94,7 @@ def test_the_review_accepts_readings_and_replaces_two_keys():
         return {"result": {"rows": [list(row) for row in rows]}}
 
     dev = {case.question: case for case in cases() if case.split == "dev"}
-    assert sum(bool(case.also) for case in dev.values()) == 29 and {question for question, case in dev.items() if case.instead} == {
+    assert sum(bool(case.also) for case in dev.values()) == 32 and {question for question, case in dev.items() if case.instead} == {
         "how many will drop off at the end of their billing cycle", "which payer covers the most visits"}
     payer = dev["which payer covers the most visits"]
     assert "None" in payer.expected[1] and grade(payer.expected, answer(["None", 9]))[0] == "right", "the key as written took the visits with no insurer"
@@ -99,8 +112,25 @@ def test_the_review_accepts_readings_and_replaces_two_keys():
     assert grade(churn.expected, answer(*[[int(year), value + 1] for year, value in labels.items()]))[0] == "wrong"
 
 
+def test_a_question_asking_for_the_items_takes_them_listed():
+    """"orders that havent gone out yet" asks for the orders: the review's independent answer, written without the key,
+    listed the 493 rows the key counts. Those four questions take the rows listed beside the count; a count question
+    ("how many items need reordering") still takes only its figure."""
+    def answer(count):
+        return {"result": {"rows": [[f"#{at}"] for at in range(count)]}}
+
+    dev = {case.question: case for case in cases() if case.split == "dev"}
+    orders = dev["orders that havent gone out yet"]
+    assert orders.expected == ("scalar", 493) and grade_case(orders, answer(493))[0] == "right"
+    assert grade_case(orders, answer(492))[0] == "wrong" and grade_case(orders, answer(493), key_alone=True)[0] == "wrong"
+    assert sum(("rows", case.expected[1]) in case.also for case in dev.values() if case.expected[0] == "scalar") == 4
+    reorder = dev["how many items need reordering"]
+    assert grade_case(reorder, answer(reorder.also[0][1]))[0] == "wrong"
+
+
 TESTS = [test_workbooks_are_seeded, test_every_answer_is_computed_and_non_empty, test_a_question_on_meaning_does_not_say_the_column,
-         test_split_keeps_studied_workbooks_out_of_frozen, test_grade, test_the_review_accepts_readings_and_replaces_two_keys]
+         test_split_keeps_studied_workbooks_out_of_frozen, test_grade, test_a_one_number_answer_is_graded_by_its_figure,
+         test_the_review_accepts_readings_and_replaces_two_keys, test_a_question_asking_for_the_items_takes_them_listed]
 
 
 def main():

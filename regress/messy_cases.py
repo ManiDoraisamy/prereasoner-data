@@ -486,6 +486,12 @@ def _reviewed(name, tables):
     return found
 
 
+# Questions that ask for the items, not how many: the review's independent answer to each, written without the key, lists
+# the rows the key counts and agrees with it, so the rows listed answer it beside the count.
+LISTED = {"orders": ("orders that havent gone out yet", "orders placed in 2024"), "tickets": ("tickets from big accounts",),
+          "appointments": ("first time visitors",)}
+
+
 def cases(names=None):
     """Every case of the named workbooks (all by default), in order, with the forms the review accepts (``_reviewed``)."""
     out = []
@@ -494,6 +500,8 @@ def cases(names=None):
         reviewed = _reviewed(name, tables)
         for question, expected, family in _QUESTIONS[name](tables):
             also, instead = reviewed.get(question, ((), False))
+            if question in LISTED.get(name, ()):
+                also = (*also, ("rows", expected[1]))
             out.append(Case(name, question, expected, family, tuple(also), instead))
     return out
 
@@ -530,14 +538,17 @@ def grade(expected, response):
     if response.get("clarify") or response.get("error") or not result:
         return "asked", str(response.get("reason") or response.get("error") or "no answer")[:300]
     cells = [[number(v) for v in row if number(v) is not None] for row in rows]
+    # a one-number answer is its one row's figure, the row's last number (a label or a year before it is not the
+    # answer); a listing of lines is not a count, however many lines it holds (owner, 2026-12-08: grade the answer
+    # itself)
+    figure = cells[0][-1] if len(rows) == 1 and cells[0] else None
     if kind == "scalar":
         golds = gold if isinstance(gold, (list, tuple)) else [gold]
-        # "first time visitors": the rows themselves answer a count as well as their number does.
-        right = (len(rows) == 1 and any(_close(v, g) for v in cells[0] for g in golds)) or (len(rows) > 1 and len(rows) in golds)
+        right = figure is not None and any(_close(figure, g) for g in golds)
     elif kind == "money":
         labelled = _labelled(rows)
         if len(gold) == 1:
-            right = len(rows) == 1 and any(_close(v, g) for v in cells[0] for g in gold.values())
+            right = figure is not None and any(_close(figure, g) for g in gold.values())
         else:
             right = all(k in labelled and any(_close(x, v) for x in labelled[k]) for k, v in gold.items())
     elif kind == "first":

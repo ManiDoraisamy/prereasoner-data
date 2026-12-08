@@ -9,6 +9,32 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Messy graded strictly: 110 first answers and 112 after the owed retry of 120, as before; the answer itself graded, the review's 29 readings accepted, messy a read set (2026-12-08)
+
+- **What changed, the grader only** (`regress/messy_cases.py` `grade`, `LISTED`; owner, 2026-12-08: accept the review's
+  29 proposals as one decision, grade the answer itself, label messy a read set, put the strict number in the table
+  whichever way it moves). A one-number answer is its one row's figure, the row's last number: before, any number of
+  the row that matched an accepted key made it right (a year or a count beside the figure asked), and a listing of
+  lines was right for a count key when it held that many lines. A listing now answers only the four questions that ask
+  for the items, not how many, where the review's independent answer, written without the key, listed the rows the key
+  counts: "orders that havent gone out yet" (493), "orders placed in 2024" (984), "tickets from big accounts" (584),
+  "first time visitors" (733). The owner's verdict on the 29 also-accept rows is filled in
+  `regress/sets/reviews/2026-11-28/messy_dev_review.csv`. `tests/test_messy_benchmark.py`: a listing of two lines does
+  not say 2, a year beside a figure is not the answer, the four questions take their rows listed and a count question
+  ("how many items need reordering") does not.
+- **Messy served on the live engine** (main at b8f651d3, engine files as released in 42546f25; `regress.run_dev_decisions
+  --served --sets messy --upload sidebar --record`, records `regress/sets/dev_decisions/served_runs/2026-12-08-messy-strict/`,
+  calls `regress/sets/calls/2026-12-08-messy-strict-*`): 110 first answers right of 120, 112 after the owed retry,
+  110 with every Retry clicked; by the key alone 101 / 102; 3 first answers wrong under a correct mark. Against
+  605293b5's served run (110 / 112 / 111, by the key alone 103 / 104): no answer's rows moved; messy39 ("orders that
+  havent gone out yet", the 493 order numbers listed) and messy125 (the 584 Enterprise tickets listed) were right by
+  the line count and are right now by the review's listing; under the figure rule alone, before `LISTED`, the run read
+  108 / 110 (`messy.served.jsonl.gz`; the four questions re-run with it, `messy-listed.served.jsonl.gz`, same rows).
+  The stray-number rule took no current answer.
+- **Messy is a read set**: its 120 dev questions were read while readings were written (2026-10-30 onwards), so its row
+  is a read row in the accuracy table, beside fresh dev, WikiTableQuestions and DataBench test; the never-read rows
+  stand first.
+
 ## A review of the code, the fitted data, the evaluations and the plan: on workbooks never read production answers 217 of 296 (first answers 191) where the table's fresh dev row says 455 of 507; a rule written from a question read carries one first answer in three and almost no served one; the engine cuts its work at hand-set caps (50 candidates, 30 values a column) that cost answers; six defects; no answer moves (2026-12-08)
 
 - **What was reviewed**, read-only (no engine file changed, no answer moves): the answer path's code (`engine/program`,
