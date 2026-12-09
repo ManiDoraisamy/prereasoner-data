@@ -9,6 +9,45 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Experiment, not kept: a reading held very likely wrong answered from the upload where it takes nothing from the world; its one dev gain is Neon's retry, and the demo's "total budget in Africa" loses the engine's own answer to Neon's (2026-12-09)
+
+The change, at a8956cab: `engine/routing.py` `upload_answers_alone` asked of the likeliest reading, the decided one or
+else the one the Decisions path holds very likely wrong (`PoolSelection.erred`), where production asks only of a decided
+reading. The case: "Which three states were the largest origin sources of tax filers moving into Alabama" over the
+IRS's state migration table (fresh dev FD-0412). Its likeliest reading takes only the table's own columns and is held
+very likely wrong, so production sends it to the world routes, and the knowledgebase join answers 50, with no mark and
+no retry. On a8956cab two dev questions still reach a world route's answer, FD-0412 and messy44, both wrong; messy44's
+reading takes a reached column ("Shipping Province → country"), so the change leaves it where it was.
+
+The keep gate against main (the c15-distinct runs), on questions never read
+(`regress/sets/gates/2026-12-09-2026-12-09-cloud-c17-erred.json`; cloud build 6fde872b; the judge half
+`regress/sets/frozen_reads/2026-12-09-c17-erred.json`, no new request body):
+
+| set | base | candidate | won | lost | unmarked wrong |
+|---|---|---|---|---|---|
+| wtq-fresh3 (1,000) | 762 | 762 | 0 | 0 | 120 -> 120 |
+| DataBench training's unread (368) | 284 | 284 | 0 | 0 | 50 -> 50 |
+| hitab-judge (296) | 229 | 229 | 0 | 0 | 23 -> 23 |
+| the judge half (296), first answers | 192 | 192 | 0 | 0 | 52 -> 52 |
+| the judge half, after the owed retry | 215 | 215 | | | |
+
+Served as the Sheets sidebar sends it (`regress/sets/calls/2026-12-09-wr3-{main,c17}-messy_freshdev-*`, the retry's in
+`regress/sets/retry_calls/`): FD-0412 became the reader's answer, "the 3 values of y1_state with the highest n1 where
+y2_statefips is above 3 and y1_state_name holds "and"" (FL, TX, CA), marked very likely wrong. Its owed retry was right
+(Georgia, Florida, Tennessee). The first answer is wrong both ways; the gain is the retry's.
+
+Why it is not kept: `tests.test_datasets` fails one demo follow-up, formfacade-leads "total budget in Africa" (the
+contract: no lead is in Africa, and the answer says so). Main's engine answers it at once, "No rows in your data match
+this question, so there is no total to report", through the world route's country → continent. On the candidate the
+reader's sheet-only reading is held very likely wrong and served; Neon's retry then answers 0 through the same reached
+column, marked likely correct. The engine's own answer gives way to Neon's on a question main's engine answers, and the
+one question gained is Neon's too: accuracy is raised in the engine (owner, 2026-11-27). The reader's mark cannot tell
+FD-0412 (needs nothing from the world) from Africa (needs the continent the sheet lacks): both are held very likely
+wrong and both readings take only the sheet's columns. Every other gate passed on the candidate: `tests.test_routing`
+15 of 15, `tests.test_compose` 49, live `tests.test_world` 88 of 88, `tests.test_geo` 71 of 71, `tests.test_nongeo`,
+the offline regression (9 passed, 4 known limitations), the hermetic `tests.run_all`, and the demo's dev replay at
+parity (91 of 91). Spider was not run: the change is not kept. The world route's unmarked 50 on FD-0412 stays open.
+
 ## Live 42546f25 -> main af0b000a on the public test sets, engine alone: 0 answers won and 2 lost of 2,022, unmarked wrong 217 both; a repeated request body draws the same answer (2026-12-09)
 
 Before releasing 578a6838, main at af0b000a scored WikiTableQuestions test 753 against 605293b5's record of 764. Three
