@@ -9,6 +9,33 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Live 42546f25 -> main af0b000a on the public test sets, engine alone: 0 answers won and 2 lost of 2,022, unmarked wrong 217 both; a repeated request body draws the same answer (2026-12-09)
+
+Before releasing 578a6838, main at af0b000a scored WikiTableQuestions test 753 against 605293b5's record of 764. Three
+cloud runs (`cloudgate/cloudbuild-gate.yaml`; no knowledgebase, so typing and the request's links are not exercised),
+`regress.run_public` on the committed test samples, each tree clean at its commit:
+
+| run | engine | WTQ test (1,000) | DataBench test (522) | HiTab test (500) | unmarked wrong |
+|---|---|---|---|---|---|
+| `2026-12-09-cloud-main-af0b-test` (build 19e1d672) | af0b000a | 753 | 353 | 386 | 119 / 43 / 55 |
+| `2026-12-09-cloud-live-4254-test` (build 41f0f3e6), its own calls | 42546f25 | 754 | 353 | 387 | 119 / 43 / 55 |
+| `2026-12-09-cloud-e0-af0bcalls` (build 54dc2d3d), af0b000a's calls replayed | 42546f25 | 754 | 353 | 387 | 120 / 43 / 55 |
+
+- Live -> main: 0 won and 1 lost on WikiTableQuestions test, none on DataBench test, 0 won and 1 lost on HiTab test
+  (2 of 2,022, sign p 0.5), unmarked wrong 217 both. Replaying af0b000a's calls, live's engine sends only 34 request
+  bodies af0b000a's does not (29, 1 and 4), so the four commits between them (63d09f54, 131d1860, 23d59bef, af0b000a)
+  change at most 34 questions' calls on these sets.
+- The same engine with fresh calls and with af0b000a's recorded ones: 0 won, 0 lost on all three sets (unmarked wrong
+  217 -> 218, one question's mark). Fresh calls on the same request bodies answer every question right or wrong as
+  the recorded ones did, so on these sets a run's difference from another is its engine's, not the API's sampling.
+- WikiTableQuestions test's 764 -> 754 lies between 605293b5's record (`2026-12-05-605293b5`, the workstation, before
+  the cloud gate existed) and live 42546f25 (released 2026-12-07); it is not main's, and its cause is not measured
+  here.
+
+Records: `regress/sets/public/records/2026-12-09-cloud-{main-af0b-test,live-4254-test,e0-af0bcalls}/`, the calls
+`regress/sets/calls/2026-12-09-cloud-{main-af0b-test,live-4254-test,e0-af0bcalls}-*-engine-1.jsonl.gz`. Totals only: the
+test sets are not read per question.
+
 ## Experiment, not kept: a decided reading served whatever it reads, the world routes answering only what the reader leaves undecided (2026-12-09)
 
 The first measure of retiring the world routes with their word lists: at 052072bb, `engine/knowledge_compose.py`
