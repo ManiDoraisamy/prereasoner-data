@@ -78,6 +78,10 @@ stored again, and a changed upload encodes only the texts new to it (`engine/pre
 reply is the answer with its mark in words and the whole SQL query that computed it (its views as one WITH query); a streamed reply sends the retry's answer after the answer when the answer
 was served very likely wrong. The key verifies in both services as the principal `api:<name>` (`engine/auth.py`,
 `PREREASONER_API_KEYS` holding only the keys' hashes); its conversations lapse thirty days after their last turn, under their own limits.
+A request that attaches no table is refused (400 `table_required`). Each question a key is answered counts once for it,
+by month, in `chat.api_usage` (`engine/api_usage.py`, through the engine's `POST /api/usage/question`, since the chat
+service has no database): the count the API is billed by, each key's first 100 questions free, kept when its
+conversations lapse. `GET /v1/models` lists the price per request the deployment sets (`OPENAI_PRICE_REQUEST`).
 
 ## Execution backend boundary
 

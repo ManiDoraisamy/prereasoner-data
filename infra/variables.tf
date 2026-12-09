@@ -94,6 +94,12 @@ variable "api_key_hashes" {
   default     = ""
 }
 
+variable "openai_price_request" {
+  description = "USD per chat completions request that GET /v1/models lists for a model router (orchestrator/openai_api.py), as a decimal string; the hosted deployment's is 0.018 (owner, 2026-12-08). Empty lists the model as not ready."
+  type        = string
+  default     = ""
+}
+
 variable "gemini_model" {
   description = "Vertex AI Gemini model id used by the engine and the chat service."
   type        = string

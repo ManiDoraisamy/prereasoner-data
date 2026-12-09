@@ -23,6 +23,7 @@ import httpx
 from engine import request_deadline, request_timing
 
 DEFAULT_TIMEOUT = request_deadline.REPLY_SECONDS  # the longest an engine reply takes: its budget and its cleanup
+QUESTION_COUNT_TIMEOUT = 30.0    # one row's update: an API key's answered question (call_question_count)
 # Stored sheets this process fetched, by (principal, conversation, source hash). A hash names one content,
 # and the principal keys the entry so a cached copy never answers a user the engine did not authorize.
 _SOURCES: OrderedDict = OrderedDict()
@@ -238,6 +239,22 @@ async def call_conversation_sync(tables: list[dict], *, conversation_key: str, q
     if r.status_code != 200:
         raise EngineStatusError(r.status_code)
     return r.json()
+
+
+async def call_question_count(*, base_url: str | None = None, token: str | None = None,
+                              timeout: float | None = None, client: httpx.AsyncClient | None = None) -> int:
+    """Count one answered question for the API key ``token`` (engine/api_usage.py); returns the key's questions.
+    Raises EngineStatusError when the engine does not count it."""
+    base = (base_url or _engine_base_url()).rstrip("/")
+    try:
+        async with _http(client, timeout) as http:
+            r = await _send(http, "POST", f"{base}/api/usage/question", json={},
+                            headers=_headers(token, None), timeout=timeout or QUESTION_COUNT_TIMEOUT)
+    except httpx.HTTPError as e:
+        raise EngineStatusError(503, f"could not reach the Prereasoner engine at {base}: {e}") from e
+    if r.status_code != 200:
+        raise EngineStatusError(r.status_code)
+    return int(r.json()["questions"])
 
 
 async def call_query(question: str, tables: list[dict], job_id: str | None = None,

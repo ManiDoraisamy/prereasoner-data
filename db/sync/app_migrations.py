@@ -263,6 +263,20 @@ CHAT_MIGRATIONS = (
             )''',
         ),
     ),
+    ApplicationMigration(
+        13,
+        "api_usage",
+        (
+            # The questions each API key was answered, by month (engine/api_usage.py): the billing record, kept
+            # when the key's conversations lapse.
+            '''CREATE TABLE IF NOT EXISTS "chat"."api_usage" (
+                principal text NOT NULL CHECK (principal LIKE 'api:%'),
+                month date NOT NULL CHECK (month = date_trunc('month', month)::date),
+                questions integer NOT NULL CHECK (questions > 0),
+                PRIMARY KEY (principal, month)
+            )''',
+        ),
+    ),
 )
 
 # Legacy compatibility functions from the former request-time Wikidata fill path.

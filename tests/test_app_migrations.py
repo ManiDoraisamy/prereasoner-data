@@ -70,10 +70,10 @@ class _Connection:
 
 
 def test_chat_migration_is_admin_run_and_idempotent():
-    assert [migration.version for migration in CHAT_MIGRATIONS] == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    assert [migration.version for migration in CHAT_MIGRATIONS] == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
     assert CHAT_MIGRATIONS[0].name == "conversation_state"
     connection = _Connection()
-    assert migrate_chat(connection) == (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
+    assert migrate_chat(connection) == (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)
     assert migrate_chat(connection) == ()
     assert connection.commits == 2 and connection.rollbacks == 0
     assert any("ALTER TABLE \"chat\".\"conversation\"" in statement
@@ -126,6 +126,13 @@ def test_chat_migration_is_admin_run_and_idempotent():
     assert '"chat"."prepared_table"' in preparation_ddl and "ON DELETE CASCADE" in preparation_ddl
     assert "PRIMARY KEY (conversation_id, table_key)" in preparation_ddl
     assert "prepared_table" in _CHAT_TABLES
+    # The questions each API key was answered (engine/api_usage.py): one row a key and month, the serving role's to
+    # write, tied to no conversation, so the count outlives the key's lapsed chats.
+    usage = CHAT_MIGRATIONS[12]
+    assert usage.name == "api_usage"
+    usage_ddl = "\n".join(usage.statements)
+    assert '"chat"."api_usage"' in usage_ddl and "PRIMARY KEY (principal, month)" in usage_ddl
+    assert "REFERENCES" not in usage_ddl and "api_usage" in _CHAT_TABLES
 
 
 def test_knowledgebase_migration_installs_definer_functions():
@@ -147,7 +154,7 @@ def test_knowledgebase_migration_installs_definer_functions():
     assert migrate_knowledgebase(connection) == (1, 2, 3, 4)
     assert migrate_knowledgebase(connection) == ()
     # Separate ledgers: the chat and knowledgebase entries must not collide on version numbers.
-    assert migrate_chat(connection) == (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
+    assert migrate_chat(connection) == (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)
 
 
 def test_serving_path_has_no_direct_knowledgebase_writes():
@@ -499,7 +506,8 @@ def test_the_engine_refuses_a_database_missing_a_migration_it_needs():
     current = {"chat": ledger(CHAT_MIGRATIONS), "knowledgebase": ledger(KNOWLEDGEBASE_MIGRATIONS)}
     assert pending_migrations(Connection(current)) == []
     at_ten = dict(current, chat=[row for row in current["chat"] if row[0] <= 10])
-    assert pending_migrations(Connection(at_ten)) == ["chat v11:durable_request_replay", "chat v12:prepared_tables"]
+    assert pending_migrations(Connection(at_ten)) == ["chat v11:durable_request_replay", "chat v12:prepared_tables",
+                                                      "chat v13:api_usage"]
     drifted = dict(current, chat=[(v, n, "0" * 64 if v == 11 else c) for v, n, c in current["chat"]])
     assert pending_migrations(Connection(drifted)) == ["chat v11:durable_request_replay"]
     no_ledger = {"knowledgebase": current["knowledgebase"]}

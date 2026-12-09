@@ -441,28 +441,42 @@ class H(BaseHTTPRequestHandler):
 async def _api_turn(message, tables, history, key, token, uid, deliver):
     """One chat completions turn: the chat's tables uploaded to the conversation its key names (stored again only
     when changed), the question asked by their snapshot as the web chat asks it, the answer delivered with its mark,
-    then the retry's answer when the answer was served very likely wrong. Delivers ("answer", text), maybe ("retry",
-    text), then ("done", None), the last also when the turn fails."""
+    then the retry's answer when the answer was served very likely wrong. The question is counted for the key once a
+    delivered reply is an answer (engine/api_usage.py). Delivers ("answer", text), maybe ("retry", text), then
+    ("done", None), the last also when the turn fails."""
     try:
-        conversation, source_hash = None, None
-        if tables:
-            synced = await engine_client.call_conversation_sync(
-                tables, conversation_key=key, question=message, base_url=config.ENGINE_BASE_URL, token=token)
-            conversation, source_hash = synced["conversation_id"], synced["source_hash"]
+        synced = await engine_client.call_conversation_sync(
+            tables, conversation_key=key, question=message, base_url=config.ENGINE_BASE_URL, token=token)
+        conversation, source_hash = synced["conversation_id"], synced["source_hash"]
         common = dict(engine_base_url=config.ENGINE_BASE_URL, bearer_token=token, model=config.llm_model(),
                       project=config.GOOGLE_CLOUD_PROJECT, location=config.GEMINI_LOCATION, principal=uid)
-        inline = [] if source_hash else tables
-        first = await run_chat(message, inline, history, conversation_id=conversation, source_hash=source_hash, **common)
+        first = await run_chat(message, [], history, conversation_id=conversation, source_hash=source_hash, **common)
         result = openai_api.terminal_result(first)
         deliver(("answer", openai_api.marked(first["reply"], result)))
+        counted = await _count_question(result, token, uid)
         if result is not None and engine_client.owes_retry(result):
-            again = await run_chat(message, inline, history, conversation_id=first.get("conversation_id") or conversation,
+            again = await run_chat(message, [], history, conversation_id=first.get("conversation_id") or conversation,
                                    source_hash=source_hash, retry=True, **common)
             retried = openai_api.terminal_result(again)
             if retried is not None and retried.get("status") in ("answered", "clarify"):
                 deliver(("retry", openai_api.marked(again["reply"], retried)))
+                if not counted:
+                    await _count_question(retried, token, uid)
     finally:
         deliver(("done", None))
+
+
+async def _count_question(result, token, uid) -> bool:
+    """Count the turn's question for the API key when ``result``, a reply it delivered, is an answer; whether it was
+    one. The reply has been sent by then, so a count the engine refuses is logged and never fails the turn."""
+    from engine.auth import is_api_principal
+    if result is None or result.get("status") != "answered" or not is_api_principal(uid):
+        return False
+    try:
+        await engine_client.call_question_count(base_url=config.ENGINE_BASE_URL, token=token)
+    except engine_client.EngineStatusError as exc:
+        print(f"orchestrator api question count failed: HTTP {exc.status}", flush=True)
+    return True
 
 
 def _settled(fut, parts):

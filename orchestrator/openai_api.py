@@ -10,7 +10,9 @@ Reading a request (``parse_request``):
   OpenRouter's chat completions carry), as a text part that is the file's contents (``File: "name"`` then the rows,
   as chat clients inline an attachment), or as a fenced block of delimited rows. A spreadsheet (.xlsx, .xls), a PDF,
   an image or a URL is refused (415) and the reply says to attach each worksheet as CSV. Every message's tables are
-  read, a later one of the same name replacing an earlier: a router resends the whole chat on every turn.
+  read, a later one of the same name replacing an earlier: a router resends the whole chat on every turn. A request
+  that attaches no table is refused (400, ``table_required``): the model answers only over the tables a request
+  carries, and a reply saying it could not answer "right now" read as a fault to be retried (2026-12-08).
 - The question is the last message, the user's; the user's and the assistant's earlier messages are the history,
   their tables taken out. System and tool messages are not read: the chat's own instructions are the orchestrator's.
 - The chat's key is the router's ``session_id`` (body, or the ``x-session-id`` header) when it sends one, else the
@@ -235,6 +237,9 @@ def parse_request(body: Any, headers: Any = None) -> ChatCall:
     if role != "user" or not question.strip():
         raise ApiRequestError(400, "the last message must be the user's question")
     all_tables = [table for _, _, tables in read for table in tables]
+    if not all_tables:
+        raise ApiRequestError(400, "no table is attached: every request carries the tables its question reads. "
+                              + ATTACH_AS_CSV, code="table_required")
     history = [{"role": said, "content": text} for said, text, _ in read[:-1] if said in ("user", "assistant") and text]
     first = next(((text, tables) for said, text, tables in read if said == "user"), ("", []))
     session = body.get("session_id") or (headers.get("x-session-id") if headers is not None else None)

@@ -508,6 +508,24 @@ class H(BaseHTTPRequestHandler):
             print(f"conversation source sync failed: {type(exc).__name__}", flush=True)
             self._send(500, json_dumps({"error": "internal server error"}))
 
+    def _post_api_question(self):
+        """POST /api/usage/question counts one answered question for the calling API key (engine/api_usage.py): the
+        chat service's chat completions call it once a turn delivers an answer, having no database of their own."""
+        try:
+            req = self._read_json()
+            if req is None:
+                return
+            sub, _uid = _verify_principal(_bearer(self.headers, req))
+            if not sub:
+                self._send(401, json_dumps({"error": "sign in required"})); return
+            if not is_api_principal(sub):
+                self._send(403, json_dumps({"error": "only an API key's questions are counted"})); return
+            from engine.api_usage import count_question
+            self._send(200, json_dumps({"questions": count_question(sub)}))
+        except Exception as exc:  # noqa: BLE001
+            print(f"api question count failed: {type(exc).__name__}", flush=True)
+            self._send(500, json_dumps({"error": "internal server error"}))
+
     def _post_sheet_session(self, path):
         """Restore, save, or explicitly clear one authenticated workbook sidebar session."""
         try:
@@ -586,6 +604,8 @@ class H(BaseHTTPRequestHandler):
             self._post_conv_state()
         elif path == "/api/conversation/sync":
             self._post_conv_sync()
+        elif path == "/api/usage/question":
+            self._post_api_question()
         elif path in (
             "/api/spreadsheet/conversation/restore",
             "/api/spreadsheet/conversation/state",

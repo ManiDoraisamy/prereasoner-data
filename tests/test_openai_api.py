@@ -12,10 +12,11 @@ import http.client
 import json
 import os
 import threading
+from datetime import date
 from http.server import ThreadingHTTPServer
 from unittest.mock import patch
 
-from engine import auth, conversations
+from engine import api_usage, auth, conversations
 from orchestrator import openai_api
 from orchestrator import server as server_module
 
@@ -86,6 +87,20 @@ def test_the_question_is_the_last_user_message_and_the_model_is_named():
     _refused(_request({"role": "user", "content": "total"}, {"role": "assistant", "content": "35"}), 400)
     _refused({"model": "other/model", "messages": [{"role": "user", "content": "total"}]}, 404, "model_not_found")
     _refused(_request({"role": "user", "content": "total"}, n=2), 400)
+
+
+def test_a_request_with_no_table_is_refused_with_how_to_attach_one():
+    """A question with no table attached was answered 200 "Prereasoner couldn't answer that right now. Please ask again
+    in a moment." (live, 2026-12-08): the turn asked over nothing, and the reply read as a fault to retry. It is refused,
+    saying to attach the table as CSV on every request."""
+    assert "CSV" in _refused(_request({"role": "user", "content": "how many orders in GBP?"}), 400, "table_required")
+    _refused(_request({"role": "system", "content": "be brief"}, {"role": "user", "content": "total"}), 400, "table_required")
+    _refused(_request({"role": "user", "content": [{"type": "text", "text": "total"}]}), 400, "table_required")
+    # A follow-up that resends the chat carries the first message's table: it is read, not refused.
+    follow_up = openai_api.parse_request(_request({"role": "user", "content": [{"type": "text", "text": "total"},
+                                                                               _file("sales.csv", SALES)]},
+                                                  {"role": "assistant", "content": "35"}, {"role": "user", "content": "and East?"}))
+    assert follow_up.tables == [{"name": "sales", "data": SALES}] and follow_up.message == "and East?"
 
 
 def test_a_resent_chat_is_one_conversation_and_its_history_holds_no_tables():
@@ -210,9 +225,14 @@ def test_the_route_answers_one_body_or_a_stream_with_the_retry_after_the_answer(
     digest = hashlib.sha256(KEY.encode("utf-8")).hexdigest()
     body = _request({"role": "user", "content": [{"type": "text", "text": "total amount"}, _file("sales.csv", SALES)]})
     httpd = _serve()
+
+    async def count(**kw):
+        return 1
+
     try:
         with patch.dict(os.environ, {"PREREASONER_API_KEYS": f"openrouter:{digest}", "AUTH_TEST_SUB": ""}), \
-                patch.object(server_module.llm, "available", lambda: True):
+                patch.object(server_module.llm, "available", lambda: True), \
+                patch.object(server_module.engine_client, "call_question_count", count):
             asked, synced, run_chat, sync = _fake_turns("likely_correct")
             with patch.object(server_module, "run_chat", run_chat), \
                     patch.object(server_module.engine_client, "call_conversation_sync", sync):
@@ -245,6 +265,145 @@ def test_the_route_answers_one_body_or_a_stream_with_the_retry_after_the_answer(
         httpd.shutdown()
 
 
+def _answer_turns(first_status, traced=True):
+    """A fake chat turn ending on an engine answer of ``first_status`` (or, untraced, on no engine call at all)."""
+    async def run_chat(message, tables, history, **kw):
+        if not traced:
+            return {"reply": "Hello.", "traces": [], "conversation_id": kw.get("conversation_id")}
+        engine = {"status": first_status, "check": {"state": "answered", "level": "likely_correct", "reason": "Read."}}
+        return {"reply": "15", "traces": [{"engine": engine}], "conversation_id": kw.get("conversation_id")}
+    return run_chat
+
+
+def test_a_question_counts_once_for_its_key_when_its_turn_delivers_an_answer():
+    """The Prereasoner API is billed per question, each key's first 100 free (owner, 2026-12-08), and nothing counted
+    a key's questions. A turn counts its question once, through the engine (the chat service has no database), when a
+    reply it delivered is an answer: the first, or the retry's when the first was not one. A turn ending on a
+    clarification or on no engine call counts none, and a count the engine refuses never fails the answer sent."""
+    digest = hashlib.sha256(KEY.encode("utf-8")).hexdigest()
+    body = _request({"role": "user", "content": [{"type": "text", "text": "total amount"}, _file("sales.csv", SALES)]})
+    counted = []
+
+    async def count(**kw):
+        counted.append(kw["token"])
+        return len(counted)
+
+    async def refuse(**kw):
+        raise server_module.engine_client.EngineStatusError(500)
+
+    httpd = _serve()
+    try:
+        with patch.dict(os.environ, {"PREREASONER_API_KEYS": f"openrouter:{digest}", "AUTH_TEST_SUB": ""}), \
+                patch.object(server_module.llm, "available", lambda: True), \
+                patch.object(server_module.engine_client, "call_question_count", count):
+            _asked, _synced, run_chat, sync = _fake_turns("likely_correct")
+            with patch.object(server_module, "run_chat", run_chat), \
+                    patch.object(server_module.engine_client, "call_conversation_sync", sync):
+                assert _post(httpd.server_port, body)[0] == 200
+                assert counted == [KEY], "an answer counts its question for the key that asked"
+                assert _post(httpd.server_port, {**body, "stream": True})[0] == 200
+                assert counted == [KEY, KEY]
+                assert _post(httpd.server_port, {"model": openai_api.MODEL_ID,
+                                                 "messages": [{"role": "user", "content": "total"}]})[0] == 400
+                assert len(counted) == 2, "a refused request counts none"
+            asked, _synced, run_chat, sync = _fake_turns("very_likely_wrong")
+            with patch.object(server_module, "run_chat", run_chat), \
+                    patch.object(server_module.engine_client, "call_conversation_sync", sync):
+                assert _post(httpd.server_port, body)[0] == 200
+                assert [entry.get("retry", False) for entry in asked] == [False, True] and len(counted) == 3, \
+                    "an answer and its retry are one question"
+            for run_chat in (_answer_turns("clarify"), _answer_turns("answered", traced=False)):
+                with patch.object(server_module, "run_chat", run_chat), \
+                        patch.object(server_module.engine_client, "call_conversation_sync", _fake_turns("x")[3]):
+                    assert _post(httpd.server_port, body)[0] == 200
+            assert len(counted) == 3, "a clarification or a turn that asked the engine nothing counts none"
+            with patch.object(server_module, "run_chat", _answer_turns("answered")), \
+                    patch.object(server_module.engine_client, "call_conversation_sync", _fake_turns("x")[3]), \
+                    patch.object(server_module.engine_client, "call_question_count", refuse):
+                status, text = _post(httpd.server_port, body)
+            assert status == 200 and json.loads(text)["choices"][0]["message"]["content"].startswith("15"), text
+    finally:
+        httpd.shutdown()
+
+
+def test_each_keys_first_hundred_questions_are_free_and_the_rest_billable():
+    rows = [("api:openrouter", date(2026, 12, 1), 37), ("api:acme", date(2027, 1, 1), 70),
+            ("api:acme", date(2026, 12, 1), 60), ("api:acme", date(2027, 2, 1), 5)]
+    assert api_usage.FREE_QUESTIONS == 100
+    assert [(m.principal, f"{m.month:%Y-%m}", m.questions, m.free, m.billable) for m in api_usage.months(rows)] == [
+        ("api:acme", "2026-12", 60, 60, 0), ("api:acme", "2027-01", 70, 40, 30), ("api:acme", "2027-02", 5, 0, 5),
+        ("api:openrouter", "2026-12", 37, 37, 0)]
+
+
+def test_the_engine_counts_an_api_keys_question_and_only_an_api_keys():
+    """POST /api/usage/question adds one to the calling key's month and answers its total; a signed-in person's token
+    is refused, so only API keys are counted."""
+    from http.server import ThreadingHTTPServer as Server
+
+    from engine import server as engine_server
+
+    class Cursor:
+        def __init__(self, rows):
+            self.rows, self.found = rows, None
+
+        def execute(self, statement, params=()):
+            principal = params[0]
+            if statement.startswith('INSERT INTO "chat"."api_usage"'):
+                assert "ON CONFLICT (principal, month)" in statement
+                self.rows[principal] = self.rows.get(principal, 0) + 1
+            else:
+                self.found = (self.rows[principal],)
+
+        def fetchone(self):
+            return self.found
+
+    class Connection:
+        def __init__(self, rows):
+            self.rows, self.commits, self.closed = rows, 0, False
+
+        def cursor(self):
+            return Cursor(self.rows)
+
+        def commit(self):
+            self.commits += 1
+
+        def close(self):
+            self.closed = True
+
+    rows = {}
+    connections = []
+
+    def connect():
+        connections.append(Connection(rows))
+        return connections[-1]
+
+    def post(token):
+        connection = http.client.HTTPConnection("127.0.0.1", httpd.server_port, timeout=30)
+        connection.request("POST", "/api/usage/question", body="{}",
+                           headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"})
+        response = connection.getresponse()
+        return response.status, json.loads(response.read().decode("utf-8"))
+
+    identities = {KEY: ("api:openrouter", None), "firebase-token": ("google-sub-1", "uid-1")}
+    httpd = Server(("127.0.0.1", 0), engine_server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        with patch.object(engine_server, "_verify_principal", lambda token: identities.get(token, (None, None))), \
+                patch.object(api_usage.count_question, "__defaults__", (connect,)):
+            assert post(KEY) == (200, {"questions": 1})
+            assert post(KEY) == (200, {"questions": 2})
+            assert post("firebase-token")[0] == 403 and post("pr_unknown")[0] == 401
+    finally:
+        httpd.shutdown()
+    assert rows == {"api:openrouter": 2} and all(c.commits == 1 and c.closed for c in connections)
+    try:
+        api_usage.count_question("google-sub-1", connect)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a person's questions are not an API key's")
+
+
 TESTS = [
     test_a_csv_attached_as_a_file_is_the_turns_table_and_the_text_its_question,
     test_a_tab_separated_file_is_written_as_csv,
@@ -257,6 +416,10 @@ TESTS = [
     test_the_model_is_listed_hidden_until_it_has_a_price,
     test_an_api_key_verifies_as_its_principal_and_names_its_chats_conversations,
     test_the_route_answers_one_body_or_a_stream_with_the_retry_after_the_answer,
+    test_a_request_with_no_table_is_refused_with_how_to_attach_one,
+    test_a_question_counts_once_for_its_key_when_its_turn_delivers_an_answer,
+    test_each_keys_first_hundred_questions_are_free_and_the_rest_billable,
+    test_the_engine_counts_an_api_keys_question_and_only_an_api_keys,
 ]
 
 

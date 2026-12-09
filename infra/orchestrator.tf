@@ -110,6 +110,12 @@ resource "google_cloud_run_v2_service" "chat" {
         name  = "PREREASONER_API_KEYS"
         value = var.api_key_hashes
       }
+      # The price per request the model router's feed lists (orchestrator/openai_api.py models_feed); unset, the model
+      # is listed as not ready.
+      env {
+        name  = "OPENAI_PRICE_REQUEST"
+        value = var.openai_price_request
+      }
       env {
         name  = "GEMINI_LOCATION"
         value = var.gemini_location

@@ -1230,6 +1230,30 @@ when a CSV is attached, check whether the table is already there and needs an in
 - **Not settled here.** The prices, and whether OpenRouter forwards `session_id` to a provider (the fingerprint keys
   the chat when it does not), are checked against a live listing.
 
+## An API key's questions are counted, a request with no table is refused, and the feed is priced (2026-12-08)
+
+The owner's price (2026-12-08): $0.018 a question, each key's first 100 questions free, billed per question and not per
+token, since a router counts the attached CSV as prompt tokens on every turn while a question costs about the same
+whatever the table's size ($0.0065 to $0.0084 measured on 28 turns, 2026-12-08). Keys are made by hand on request.
+
+- **The feed.** The hosted chat service sets `OPENAI_PRICE_REQUEST=0.018` (`infra` variable `openai_price_request`; no
+  token price), so `GET /v1/models` lists the model as ready at $0.018 a request. OpenRouter bills its own users per
+  request; whether a free tier applies there is the owner's arrangement with OpenRouter, which the feed cannot state.
+- **The count.** Nothing counted a key's questions: the only trace was the key's stored answers, deleted when a
+  conversation lapses thirty days after its last turn, more than one for a retried question and none for a request
+  without a table. Each key's answered questions now count by month in `chat.api_usage` (chat migration 13), one row a
+  key and month holding the number only, kept when the conversations lapse. A question counts once, when its turn
+  delivers an answer: the first, or the retry's when the first was not one; a refusal, a failure, a reply that the
+  sheet cannot answer the question and a turn that asked the engine nothing count none. The chat service has no
+  database, so it counts through the engine (`POST /api/usage/question`, an API key's principal only), after the reply
+  is sent, and a count the engine refuses is logged, never the answer's failure. `python -m engine.api_usage` reads
+  each key's months with its first 100 free and the rest billable (`engine/api_usage.py`). The count is of the
+  OpenAI-compatible endpoint: a key's calls straight to the engine's own routes are not counted.
+- **No table.** A request that attached no table ran a turn over nothing and was answered 200 with "Prereasoner
+  couldn't answer that right now. Please ask again in a moment.", which reads as a fault to retry (the docs check,
+  2026-12-08). It is refused: 400, code `table_required`, saying to attach the table as CSV on every request (a router
+  resends the whole chat, so a follow-up carries the first message's table).
+
 ## A wholly empty column between a sheet's columns reaches the sheet compiler as the gap it is (2026-12-01)
 
 - **The class.** The sheet compiler cuts tables side by side at a blank column (`engine/sheet/compiler.py`
