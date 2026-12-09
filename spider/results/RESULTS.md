@@ -45,10 +45,20 @@ and 38 of fresh dev's, served as the Sheets sidebar sends them) it moved no answ
 retry, both; the same 2 marked right but wrong; median seconds 13.1 -> 10.8. The live suites refuse it:
 `tests.test_datasets` fails three follow-ups ("which country has the most transfers / deposits / spent the most"),
 answered "United States" as expected but in the reached column's name, not "country"; `tests.test_world` fails 16 and
-stops ("total amount in France" answered with the currency, EUR, grouped totals keyed by currency codes, the
-derivation no longer starting at the reference lookup nor showing the stored QID); `tests.test_geo` 66 of 69 (a
-population ranking out of order, the France aggregate not passed through). `tests.test_nongeo` and the world-tier
-regression pass. The world routes stay for a reading that reaches the world. Calls:
+stops; `tests.test_geo` 66 of 69. `tests.test_nongeo` and the world-tier regression pass. The world routes stay for a
+reading that reaches the world.
+
+Corrected 2026-12-09: the suites' failures are mostly the form of the answer, not a wrong one. The same change on main
+(34cd15be) served 14 of `tests.test_world`'s world questions whole, beside main's answers: 10 answer the same values
+(the France total 180, Asia 310, the six totals by currency, the top 3 cities by population Tokyo, Berlin and Paris,
+350 for the big cities' sales, Asia for Tokyo), served as text where the suites compare numbers, and "total amount in
+France" over the demo's orders 970 beside its currency, EUR (the "EUR" the suite read as the answer). Four read the
+question differently: "who ordered a trench coat in France" answers the customer, not the order's line; "gold
+customers in France" the customer, not the three orders; "amount in France" the total, not the orders; "What is the
+total currency?" the sales per currency, not each currency's rows. One is thinner: "everything in France" lists the five
+orders' items, not their lines. What the suites refuse in every case is the trail: it is the reader's, and does not
+start at the reference lookup with the stored QID (`docs/SHEETS_AS_REASONING.md` rules 3 and 5). The population
+ranking out of order in `tests.test_geo` was 052072bb's; on 34cd15be it is ranked. Calls:
 `regress/sets/calls/2026-12-09-wg-c6-*`, its base `2026-12-08-wg-c5-*` (and step 3a's `2026-12-08-wg-base-*`), with
 `regress/sets/retry_calls/` of the same names.
 
