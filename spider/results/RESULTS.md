@@ -9,6 +9,27 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The key head refits served: on fresh dev's 34 questions on workbooks with keys neither moves an answer (27 first, 30 after the owed retry, all three heads), and both take keys the live compose suite refuses; not promoted (2026-12-09)
+
+The served gate the entry of 2026-12-08 on the key head's thresholds named next: the 34 questions (FD-0021 to FD-0024,
+FD-0109 to FD-0112, FD-0173 to FD-0180, FD-0272 to FD-0277, FD-0400 to FD-0405, FD-0481 to FD-0486) through the served
+entry as the Sheets sidebar sends them (`regress.run_dev_decisions --served --upload sidebar --sets freshdev --ids ...
+--record`, at af37b2f3 on the live knowledgebase), the bundle's key head the only difference:
+
+| Key head | first right | after the owed retry | every Retry clicked | marked right but wrong | right marked wrong |
+|---|---|---|---|---|---|
+| production (a8219a12, 0.95) | 27 | 30 | 32 | 2 | 2 |
+| k10 refit at 0.70 (ac0ad36a) | 27 | 30 | 33 | 1 | 2 |
+| k7 refit at 0.90 (8ecbc6ca) | 27 | 30 | 32 | 2 | 3 |
+
+No answer moved either way, first or after the retry; the refits move marks only (k10: 6 questions, one wrong answer
+marked likely wrong where it was likely correct and a right one the other way; k7: 5). The live compose suite
+(`tests.test_compose` with each bundle) refuses both: k10 at 0.70 takes `Products.parent_product_id -> Customers.customer_id`
+(0.83) and `tickets.severity -> priorities.level` (0.80), k7 at 0.90 the latter (0.90); production's head passes it.
+The held-out half's gain in keys (1,943 and 1,876 right against 1,834) does not reach a served answer, so neither
+refit is proposed for promotion. The recorded calls: `regress/sets/calls/2026-12-09-keys-{base,k10j,k7j}-freshdev-*.jsonl.gz`
+and `regress/sets/retry_calls/` of the same names.
+
 ## No word of a question keeps it from the compose gate: kept as a correctness hardening, not an accuracy gain (no answer moved on any set never read) (2026-12-09)
 
 The change (DECISIONS.md, "No word of a question keeps it from the compose gate"): `engine/knowledge_compose.py`
