@@ -9,6 +9,22 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Experiment, not kept: a decided reading served whatever it reads, the world routes answering only what the reader leaves undecided (2026-12-09)
+
+The first measure of retiring the world routes with their word lists: at 052072bb, `engine/knowledge_compose.py`
+served the reader's decided reading at once, where production serves it only when it takes nothing the request's links
+reach (`upload_answers_alone`). On the 50 dev questions the world routes answered (messy52, 11 of WikiTableQuestions'
+and 38 of fresh dev's, served as the Sheets sidebar sends them) it moved no answer: 46 right first and 47 after the owed
+retry, both; the same 2 marked right but wrong; median seconds 13.1 -> 10.8. The live suites refuse it:
+`tests.test_datasets` fails three follow-ups ("which country has the most transfers / deposits / spent the most"),
+answered "United States" as expected but in the reached column's name, not "country"; `tests.test_world` fails 16 and
+stops ("total amount in France" answered with the currency, EUR, grouped totals keyed by currency codes, the
+derivation no longer starting at the reference lookup nor showing the stored QID); `tests.test_geo` 66 of 69 (a
+population ranking out of order, the France aggregate not passed through). `tests.test_nongeo` and the world-tier
+regression pass. The world routes stay for a reading that reaches the world. Calls:
+`regress/sets/calls/2026-12-09-wg-c6-*`, its base `2026-12-08-wg-c5-*` (and step 3a's `2026-12-08-wg-base-*`), with
+`regress/sets/retry_calls/` of the same names.
+
 ## The key head refits served: on fresh dev's 34 questions on workbooks with keys neither moves an answer (27 first, 30 after the owed retry, all three heads), and both take keys the live compose suite refuses; not promoted (2026-12-09)
 
 The served gate the entry of 2026-12-08 on the key head's thresholds named next: the 34 questions (FD-0021 to FD-0024,
