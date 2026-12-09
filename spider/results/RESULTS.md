@@ -9,6 +9,33 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## No word of a question keeps it from the compose gate: kept as a correctness hardening, not an accuracy gain (no answer moved on any set never read) (2026-12-09)
+
+The change (DECISIONS.md, "No word of a question keeps it from the compose gate"): `engine/knowledge_compose.py`
+`_explicit_own_distinct_count` removed. Since 2026-09-14 "distinct", "unique" or "different", a count word and an
+uploaded column's name sent a question to the delegate whatever the primitive head read; the reader now decides that
+question before the gate is asked (`engine/routing.py` `upload_answers_alone`).
+
+The keep gate against af0b000a (the c14-floor runs), on questions never read
+(`regress/sets/gates/2026-12-09-2026-12-08-cloud-c15-distinct.json`):
+
+| set | base | candidate | won | lost | unmarked wrong |
+|---|---|---|---|---|---|
+| wtq-fresh3 (1,000) | 762 | 762 | 0 | 0 | 120 -> 120 |
+| DataBench training's unread (368) | 284 | 284 | 0 | 0 | 50 -> 50 |
+| hitab-judge (296) | 229 | 229 | 0 | 0 | 23 -> 23 |
+| the judge half (296), first answers | 192 | 192 | 0 | 0 | 52 -> 52 |
+| the judge half, after the owed retry | 215 | 215 | | | |
+
+Verdict "kept, no accuracy gain claimed"; neither the cloud sets nor the judge half
+(`regress/sets/frozen_reads/2026-12-09-c15-distinct.json`) sent a new body. Landing gates on the tree landed: the keyed
+offline regression passed (9 passed, 4 known limitations; its world tier skipped); the hermetic `tests.run_all` as CI
+runs it, 46 suites passed (the tests that need the model bundle skipped, as in CI; `tests.test_routing` 15 of 15, its
+new test failing on af0b000a for the word it removes); `tests.test_compose` 49 passed; the demo's dev replay on live
+links at exact parity (91 of 91); through the served entry on the live knowledgebase, `tests.test_datasets` passed with
+every answer as af0b000a's, `tests.test_geo` 71 of 71, `tests.test_world` 88 of 88. The record of 23d59bef below is
+corrected: its fresh dev differences moved with the sets its replay read before fresh dev, not with that change.
+
 ## No type fires under one half, whatever the fit's cut: the demo's customer tier no longer joins the chemical elements; kept as a correctness hardening, not an accuracy gain (no answer moved on any set never read; served SemTab 13 fewer columns named, precision 28.3% -> 29.1%, every cell and join unchanged) (2026-12-08)
 
 The change (DECISIONS.md, "No type fires under one half, whatever the fit's cut"): `engine/type_order.py` `fires_at`,
@@ -92,9 +119,10 @@ entry on the live knowledgebase, `tests.test_datasets` passed (its 14 `chat:` fo
 `tests.test_geo` 71 of 71, `tests.test_world` 88 of 88. The dev replay's cache-hit parity: DataBench whole; WikiTableQuestions
 one body missed, nt-4265's, the one every replay has sent since 2026-12-07 (aa571764…); messy's 29 differences are in
 its listings' grades with every label the same, the 29 also-accept readings 14204108 accepted after messy's reference
-was last kept (42546f25); fresh dev FD-0510's choice probabilities and FD-0620's body, both moving on other trees before
-this change (2026-12-07), fresh dev replaying with no link to the knowledgebase, where nothing this changes runs
-(main's own parity at a6d3fb26 is measured after the land). The demo set, on live links, sent 14 new bodies
+was last kept (42546f25); fresh dev FD-0510's choice probabilities and FD-0620's body, which moved only in that run:
+replayed alone, fresh dev is at exact parity on the landed tree (622 of 622, every label as the reference; measured
+after the land, 2026-12-08) as on main before it (a6d3fb26), so the two moved with the sets the same process read
+before it (the stock reader's vector history), not with this change. The demo set, on live links, sent 14 new bodies
 (customer-orders, customers-orders, orders-tiers): they list the element's reach, "tier → atomic number", "tier →
 mass", "tier → symbol", on the demo's tier column, its Bronze, Gold and Silver joined to the knowledgebase's elements.
 That join was main's already (the column's route is unchanged); the connected workbook now offers its columns.

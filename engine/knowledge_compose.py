@@ -71,16 +71,13 @@ class ComposedKnowledgeQuery:
         element's atomic mass; engine/sql_rank.py PoolSelection.reaches_world). Until 2026-12-08 the world measure was
         a word of the question ("population", "atomic number/mass": ``WORLD_MEASURES``). Plain SUM/AVG, bare group-by,
         list, and hybrid-semantic queries (no such readout) delegate to KnowledgeQuery — which itself distinguishes
-        list from aggregate."""
+        list from aggregate. No word of the question overrides it: until 2026-12-08 a question holding "distinct",
+        "unique" or "different", a count word and an uploaded column's name skipped compose by those words (the
+        production failure of 2026-09-14 grouped distinct order IDs by country), where the reader now decides first
+        (``serve``: a reading of the upload's own columns is the upload's answer, engine/routing.py
+        upload_answers_alone)."""
         if measure:
             return True
-        # COUNT(DISTINCT <uploaded column>) is a complete own-data request. The learned primitive head can
-        # occasionally mistake prose such as "across all data rows" for GROUP, after which ComposeEngine is free
-        # to invent a world dimension (the production failure grouped distinct order IDs by country). Route this
-        # explicit shape to KnowledgeQuery, whose world-aware delegate still handles any real place predicate and
-        # whose typed-AST planner emits the exact COUNT(DISTINCT ...) over the named uploaded column.
-        if self._explicit_own_distinct_count(tables, question):
-            return False
         try:
             # A bare COUNT no longer gates to the engine. The delegate's count+world path was strengthened (the
             # entity-count fix: "total/how many <entity> [in <place>]" -> COUNT via the qid world join), and a
@@ -92,22 +89,6 @@ class ComposedKnowledgeQuery:
         except Exception as e:                            # noqa: BLE001 — the gate must never break the world path
             print(f"compose gate failed, delegating: {type(e).__name__}", flush=True)
             return False
-
-    @staticmethod
-    def _explicit_own_distinct_count(tables, question):
-        words = re.findall(r"[a-z0-9]+", str(question or "").lower())
-        word_set = set(words)
-        if not (word_set & {"distinct", "unique", "different"}):
-            return False
-        if not ("count" in word_set or "number" in word_set or ("how" in word_set and "many" in word_set)):
-            return False
-        normalized_question = " ".join(words)
-        for table in tables or ():
-            for column in (table.get("columns") or ()) if isinstance(table, dict) else ():
-                column_words = re.findall(r"[a-z0-9]+", str(column).lower())
-                if column_words and " ".join(column_words) in normalized_question:
-                    return True
-        return False
 
     def _schema_tokens(self, tables):
         """The set of lowercased word-parts, in any script, of every table/column name (plus a naive

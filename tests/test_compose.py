@@ -867,6 +867,16 @@ def test_a_question_the_upload_reads_whole_skips_the_world_lookup():
         asking.serve([orders], "which country has the highest total amount", sub)
         assert asking.qw.serve.call_args.kwargs["upload_alone"] is True
         asking._world_lookup.assert_not_called()
+        # ... nor does one that keeps a question from compose: until 2026-12-08 "unique" beside a count word and an
+        # uploaded column's name did (the production failure of 2026-09-14 grouped distinct order IDs by country).
+        # Read from the upload's own columns, the question is the upload's answer before the compose gate is asked.
+        customers = {"name": "customers", "columns": ["order ID", "customer", "city"],
+                     "rows": [[101, "Holmes", "Paris"], [102, "Watson", "Lyon"], [101, "Holmes", "Paris"]]}
+        counting = host_of(True)
+        counting.serve([customers], "Count the unique values in the 'order ID' column across all data rows.", sub)
+        assert counting.qw.serve.call_args.kwargs["upload_alone"] is True
+        counting._composed.assert_not_called()
+        counting._world_lookup.assert_not_called()
         # Contrast: a question that states the currency it wants needs the world's rates whatever the upload holds:
         # the reader is not asked before the routes that convert (it is still asked before a compose plan is built).
         converting = host_of(True)

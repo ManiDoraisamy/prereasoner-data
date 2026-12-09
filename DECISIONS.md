@@ -5,6 +5,23 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## No word of a question keeps it from the compose gate (2026-12-08)
+
+`engine/knowledge_compose.py` `_explicit_own_distinct_count` (2026-09-14) sent a question to the delegate, whatever the
+primitive head read, when it held "distinct", "unique" or "different", "count", "number" or "how many", and an
+uploaded column's name: in production the head had read "across all data rows" as a grouping and the compose engine
+grouped distinct order IDs by country. Hand-written words decided the route, which the rule of 2026-11-12 forbids, and
+the reader now decides that question first: the serving host asks it before the gate, and a reading of the upload's own
+columns is the upload's answer (`engine/routing.py` `upload_answers_alone`, 2026-11-28; since 23d59bef with no word
+list in front of it). The helper is removed; the gate is the primitive head's reading and the world measure the
+reader takes. Where the word rule could still act, the reader's reading takes a column the links reach or is
+undecided, and the compose plan's ownership is `engine/routing.py` `route()`'s, as in evaluation.
+
+- Served, against af0b000a (`regress/sets/gates/2026-12-09-2026-12-08-cloud-c15-distinct.json`): no answer moved on
+  any set never read (wtq-fresh3 762, DataBench training's unread 284, hitab-judge 229, the judge half 192 first and
+  215 after the owed retry; unmarked wrong 245 both), and the judge half sent no new body: kept, no accuracy gain
+  claimed.
+
 ## No type fires under one half, whatever the fit's cut (2026-12-08)
 
 The typed column head in production was fitted with 24 of its 54 cuts under one half, five under 1e-7 (element's

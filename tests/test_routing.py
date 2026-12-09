@@ -74,19 +74,24 @@ def test_composed_gate_with_no_world_match_delegates_without_crashing():
     print("  PASS  composed cue + empty world lookup -> delegate")
 
 
-def test_explicit_distinct_uploaded_column_bypasses_spurious_group_readout():
+def test_no_word_of_the_question_overrides_the_compose_gate():
+    """The compose gate is the primitive head's reading and the world measure the reader takes, never a word of the
+    question: until 2026-12-08 "distinct", "unique" or "different" beside a count word and an uploaded column's name
+    kept a question from compose by those words. The question that rule was written for (2026-09-14: distinct order
+    IDs grouped by country) is the reader's: read from the upload's own columns it is the upload's answer before the
+    gate is asked (tests/test_compose.py test_a_question_the_upload_reads_whole_skips_the_world_lookup)."""
     query = ComposedKnowledgeQuery.__new__(ComposedKnowledgeQuery)
     query.reader = SimpleNamespace(present=lambda question: {"GROUP"})
     tables = [{"name": "customers", "columns": ["order ID", "customer", "city"], "rows": []}]
-    question = "Count the unique values in the 'order ID' column across all data rows."
-    assert query._explicit_own_distinct_count(tables, question)
-    assert query._composed(tables, question) is False
-    assert query._composed(tables, "Count customers by population") is True
+    distinct = "Count the unique values in the 'order ID' column across all data rows."
+    for question in (distinct, distinct.replace("unique ", ""), "Count customers by population"):
+        assert query._composed(tables, question) is True, question
     # A world measure is the reader's evidence, not a word: until 2026-12-08 "population" in the question was enough.
     query.reader = SimpleNamespace(present=lambda question: set())
+    assert query._composed(tables, distinct) is False
     assert query._composed(tables, "total population of the cities") is False, "a world word alone is no evidence"
     assert query._composed(tables, "total population of the cities", True) is True, "a world measure the reader takes is"
-    print("  PASS  explicit COUNT(DISTINCT uploaded column) -> delegate")
+    print("  PASS  no word of the question overrides the compose gate")
 
 
 def test_world_group_by_stands():
@@ -286,7 +291,7 @@ TESTS = [
     test_redundant_world_join_is_own_data,
     test_plain_world_lookup_defers_to_delegate,
     test_composed_gate_with_no_world_match_delegates_without_crashing,
-    test_explicit_distinct_uploaded_column_bypasses_spurious_group_readout,
+    test_no_word_of_the_question_overrides_the_compose_gate,
     test_world_group_by_stands,
     test_required_op_the_plan_cannot_realize_delegates,
     test_constants_are_coherent,
