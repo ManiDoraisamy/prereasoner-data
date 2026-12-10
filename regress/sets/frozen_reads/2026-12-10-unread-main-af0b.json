@@ -1,0 +1,168 @@
+{
+ "calls_batch": "2026-12-09-unread-main-af0b-freshunread-2848",
+ "commit": "af0b000a9e749166f1ab843af2f6d73324c37705",
+ "date": "2026-12-10",
+ "dirty": false,
+ "engine_hash": "7bb65d4ac127826563d370639d8da81f12ee635dce3de102513f75e6c4c4f9b7",
+ "questions": 1774,
+ "retry_tokens_sent": [
+  1224031,
+  206035
+ ],
+ "seconds": 37225.7,
+ "set": "fresh_unread",
+ "tag": "unread-main-af0b",
+ "totals": {
+  "clicked_right": 1361,
+  "domain": {
+   "health": {
+    "n": 118,
+    "right": 76
+   },
+   "other": {
+    "n": 1656,
+    "right": 1236
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 1642,
+    "right": 1312
+   },
+   "asked": {
+    "n": 50,
+    "right": 0
+   },
+   "error": {
+    "n": 80,
+    "right": 0
+   },
+   "parts": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "final_right": 1312,
+  "first": {
+   "answer": {
+    "n": 1666,
+    "right": 1195
+   },
+   "asked": {
+    "n": 24,
+    "right": 0
+   },
+   "error": {
+    "n": 82,
+    "right": 0
+   },
+   "parts": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "first_right": 1195,
+  "form": {
+   "average": {
+    "n": 347,
+    "right": 248
+   },
+   "comparison": {
+    "n": 127,
+    "right": 110
+   },
+   "date_period": {
+    "n": 75,
+    "right": 60
+   },
+   "filtered_count": {
+    "n": 290,
+    "right": 198
+   },
+   "filtered_sum": {
+    "n": 523,
+    "right": 359
+   },
+   "group_by": {
+    "n": 65,
+    "right": 55
+   },
+   "lookup": {
+    "n": 33,
+    "right": 30
+   },
+   "top_n": {
+    "n": 203,
+    "right": 161
+   },
+   "yes_no": {
+    "n": 111,
+    "right": 91
+   }
+  },
+  "level": {
+   "None": {
+    "n": 111,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 887,
+    "right": 685
+   },
+   "likely_wrong": {
+    "n": 134,
+    "right": 45
+   },
+   "very_likely_correct": {
+    "n": 463,
+    "right": 449
+   },
+   "very_likely_wrong": {
+    "n": 179,
+    "right": 16
+   }
+  },
+  "n": 1774,
+  "retried": {
+   "False": {
+    "n": 1597,
+    "right": 1179
+   },
+   "True": {
+    "n": 177,
+    "right": 133
+   }
+  },
+  "route": {
+   "None": {
+    "n": 80,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 1663,
+    "right": 1195
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 22,
+    "right": 0
+   },
+   "engine - clarify (the query matched no rows)": {
+    "n": 1,
+    "right": 0
+   },
+   "engine - clarify (typed calculation semantics not satisfied)": {
+    "n": 1,
+    "right": 0
+   },
+   "engine - non-geo world join (pre-synchronized knowledgebase.\"administrative territorial entity\")": {
+    "n": 5,
+    "right": 0
+   },
+   "engine - typed AST decomposition requested": {
+    "n": 2,
+    "right": 0
+   }
+  }
+ },
+ "upload": "sidebar"
+}

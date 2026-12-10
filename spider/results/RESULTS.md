@@ -9,6 +9,35 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The evaluation reads a workbook as the Sheets add-on does: a tab past a limit is left out rather than the workbook refused, and hidden tabs are not sent. On the never-read set main af0b000a's errors 82 -> 59 and its first answers 1,195 -> 1,198; the 57 left are workbooks the add-on reads no tab of. A measurement correction, not an accuracy gain (2026-12-10)
+
+`--upload sidebar` now runs the add-on's own plan and read (`regress/upload_sheets.js sidebar`, `DECISIONS.md` same
+date). No engine file changes.
+
+- **Fresh dev** (172 sidebar payloads, a workbook and the tab in view; the 40 CSV files are sent as their text): 2
+  change, and the other 130 send the same tables, name for name and CSV for CSV. FD-0113's workbook no longer sends its hidden tab `tool_input`
+  (FD-0113..0116), and the hospital workbook (FD-0278..0283) is no longer refused: its tab Tips is sent, `Page 1-6`
+  and `NonResp 1-6` left out (354 filled columns, past 256). The six are answered from Tips and marked very likely
+  wrong, and the owed retry says the workbook holds tips only, as the product does (the sidebar names the tabs it did
+  not read). Through the served entry, first / served / every likely-wrong Retry clicked, main af0b000a 504 / 540 / 557
+  -> 504 / 538 / 556 of 622 (FD-0114's first answer and FD-0116's retry read the hidden tab), and the landing of
+  2026-12-08 (land-c14) 515 / 540 / 553 -> 515 / 538 / 552.
+- **The never-read set** (`regress/sets/fresh_unread`, totals only; main af0b000a's read of 2026-12-10,
+  `regress/sets/frozen_reads/2026-12-10-unread-main-af0b.json`, its 82 errors asked again,
+  `2026-12-10-unread-main-af0b-sidebar.json`): first 1,195 -> 1,198 of 1,774, served 1,312 -> 1,315, clicked 1,361 ->
+  1,365, unmarked and wrong 216 -> 218, errors 82 -> 59. The landing's read moves the same way (80 -> 57 errors, first
+  1,235 -> 1,238). Of the 23 questions now read, 3 are right: the others' own tab is left out and they are answered
+  from the workbook's other tabs, all but 2 of them marked likely or very likely wrong.
+- **What the 57 are**, by the limit the sidebar names (`run_frozen` `why`): 24 past 256 columns, 16 past 50,000 data
+  rows, 11 an expanded worksheet too large (8,000,000 characters of CSV), 6 past 1,000,000 cells; main's 2 others are
+  answers of no rows. Before, all 80 of the landing's were the importer refusing the whole workbook: 50,000 rows 28,
+  256 columns 24, an expanded worksheet too large 17, the expanded workbook too large 5, another refusal 6. With the
+  ~20 answered from other tabs, about 77 of the set's 1,774 questions (4.3%) are on a worksheet past the clients'
+  limits, which stay where they are until a wide or long tab's preparation fits the engine's deadline on an instance
+  (`DECISIONS.md` 2026-12-05).
+- **Not re-read**: the never-read read's other rows were read before this change, with any hidden tab a workbook has
+  sent (on fresh dev, 1 payload of 172).
+
 ## A reading the reader decides is the answer, whatever it reads; numbers come back as numbers; the trail names and badges what the reading reads. Kept by the owner. Not an accuracy gain (no answer moved on any set never read), and against today's main not a latency gain either (2026-12-10)
 
 The owner's decision (2026-12-09; DECISIONS.md, 2026-12-09). Until now a reading the Decisions path decided that took a

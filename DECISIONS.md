@@ -176,6 +176,28 @@ lost on main since the links reached a city's population), and Washington's popu
   51 -> 52 (a judge workbook that states its own population loses the reached one, so its closed questions are sent
   afresh and one wrong answer's mark rose from likely wrong to likely correct); the cloud sets 0 won, 0 lost.
 
+## The evaluation reads a workbook as the Sheets add-on does, with the add-on's own code (2026-12-10)
+
+`--upload sidebar` (the dev replay, the frozen reads, the models' columns) sent the loader's tabs, the one in view first
+and eight at most, to the importer without the sidebar's `leaveOut`: one tab past a worksheet limit refused the whole
+workbook, where the add-on leaves that tab out, says so and reads the rest, and hidden tabs were sent, which the add-on
+never reads. The never-read read of 2026-12-09 counted 80 such refusals as errors and kept no kind for any.
+
+- **The add-on's plan and read, not a copy** (`regress/upload_sheets.js sidebar`): `sheets-addon/Code.js` runs in a vm
+  over the loader's tabs as Apps Script serves them (a tab's last row and column are the last holding anything; a
+  range's values, number formats, blankness and merges are cut from its grid): `getWorkbookPlan` (the visible tabs
+  that hold rows, the one in view first, eight a read, the cell budget) and `getWorkbookTab` for a tab past the limits
+  (trimmed to its filled columns, then its filled rows, or left out). A tab within them is sent as the loader read it.
+  The grids go to the importer with `leaveOut` (`tests/workbook_fixture.js` `normalizeGrids`), and a workbook none of
+  whose tabs is read is refused with the sidebar's own "Not read: ..." (`web/public/office/sheets/sidebar.js`). The
+  Python copy of the plan (`run_dev_decisions.SIDEBAR_TABS`) is gone.
+- **A read counts its errors by kind** (`regress/run_frozen.py` `error_class`, totals' `why`): the error's type and the
+  limit it names, never the text that names a sheet. A resumed read asks an erred question again, as a read by a model
+  alone asks a failed call again.
+- **Measured** (`spider/results/RESULTS.md`, same date): on fresh dev 2 of 172 payloads change; on the never-read set
+  errors 82 -> 59, the rest workbooks the add-on reads no tab of. Tests: `tests/test_sidebar_read.py`,
+  `tests/test_keep_gate.py`.
+
 ## The typed column head decides first; the Decisions API names only a column the head leans to (2026-12-08)
 
 The owner's decision (2026-12-08): "use typed head as much as possible and decision API as fallback, not make typed head

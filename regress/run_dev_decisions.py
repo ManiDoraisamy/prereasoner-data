@@ -218,10 +218,11 @@ def csv_text(rows) -> str:
 
 # How each dev set's workbooks reach a client that uploads them (--upload): a workbook file, a live host's cells, a CSV.
 UPLOADS = {"freshdev": "file", "messy": "grids", "wtq": "csv", "databench": "csv"}
-# --upload sidebar: a workbook file as the Google Sheets sidebar sends it, which reads the tab in view first and as many
-# tabs as one read holds (sheets-addon/Code.js workbookPlan_, GRID_LIMITS.sheets), where the web upload refuses a
-# workbook of more worksheets than that. The tab in view is the tab the question was written on (eval_sets.fresh_tab).
-SIDEBAR_TABS = 8
+# --upload sidebar: a workbook file as the Google Sheets sidebar sends it, read by the add-on's own code
+# (sheets-addon/Code.js, run by regress/upload_sheets.js): its visible tabs that hold rows, the tab in view first, as many
+# as one read holds, a tab past the worksheet limits trimmed to its filled cells or left out, where the web upload
+# refuses a workbook of more worksheets than that or with one too large. The tab in view is the tab the question was
+# written on (eval_sets.fresh_tab).
 UPLOAD_JS = Path(__file__).with_name("upload_sheets.js")
 
 
@@ -254,7 +255,7 @@ def uploaded_tables(item, raw: dict, how: str) -> list[dict]:
     whose title lines stand over the header of the grid). ``how``: "file", the
     workbook file through the browser's importer, one table a worksheet (named for the file when it holds one sheet,
     as web/public/index.html names it), or a CSV file as its text; "grids", the loader's tabs through the importer as
-    a live host's cells; "sidebar", the workbook file's tabs so, the tab in view first and SIDEBAR_TABS of them at most;
+    a live host's cells; "sidebar", the workbook file's tabs as the Sheets add-on reads and sends them;
     "csv", each tab rendered to CSV text."""
     tabs = [tab for tab in raw.get("tabs") or () if (tab.get("sheetType") or "grid") == "grid"]
     path = eval_sets.fresh_file(item) if how in ("file", "sidebar") else None
@@ -264,14 +265,12 @@ def uploaded_tables(item, raw: dict, how: str) -> list[dict]:
         held = _imported("file", str(path))
         sheets = held if len(held) > 1 else tuple((path.stem, text, record) for _name, text, record in held)
     elif how in ("grids", "sidebar"):
-        if how == "sidebar":     # the tab in view first, then workbook order, as many as one read holds
-            in_view = eval_sets.fresh_tab(item)
-            tabs = sorted((tab for tab in tabs if tab.get("rows") and len(tab["rows"]) > 1), key=lambda tab: tab["name"] != in_view)[:SIDEBAR_TABS]
-        body = json.dumps(tabs, ensure_ascii=False, sort_keys=True)
-        source = Path(tempfile.gettempdir()) / f"upload-grids-{hashlib.sha256(body.encode('utf-8')).hexdigest()[:20]}.json"
+        # the sidebar's: every tab and the one in view, for the add-on's own plan and read (regress/upload_sheets.js)
+        body = json.dumps({"tabs": tabs, "inView": eval_sets.fresh_tab(item)} if how == "sidebar" else tabs, ensure_ascii=False, sort_keys=True)
+        source = Path(tempfile.gettempdir()) / f"upload-{how}-{hashlib.sha256(body.encode('utf-8')).hexdigest()[:20]}.json"
         if not source.exists():
             source.write_text(body, encoding="utf-8")
-        sheets = _imported("grids", str(source))
+        sheets = _imported(how, str(source))
     else:
         sheets = tuple((tab["name"], csv_text([list(row) for row in tab.get("rows") or ()]), None) for tab in tabs if tab.get("rows"))
     from engine.server import sheet_table

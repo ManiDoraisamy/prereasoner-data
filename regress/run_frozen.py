@@ -16,7 +16,8 @@ Totals only. No question, answer, reading or id is printed, and the report writt
 regress/sets/frozen_reads/<date>-<tag>.json holds counts alone: how many answers are right before the retry (the
 engine's own), after it, and with the Retry of every likely-wrong answer clicked too (clicked_right, as
 run_dev_decisions --served counts it), what the person gets (an answer, a question back, a chat reply, an error), and
-the counts by mark, by route, by answer form and by domain.
+the counts by mark, by route, by answer form and by domain, and the errors by kind (the error's type and the limit a
+refused upload names, never its text). --resume asks a question whose request erred again.
 
 --system neon|opus reads the same set by a model alone, as regress/run_public.py reads our dev sets by one (the
 retry's own prompt over each workbook as a client sends it, one written query a question, graded by the set's key;
@@ -41,6 +42,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -68,11 +70,29 @@ def totals(rows: list[dict]) -> dict:
             of["right"] += bool(row[right])
         return dict(sorted(groups.items()))
 
+    errors: dict = {}
+    for row in rows:
+        if row["first"] == "error":
+            errors[str(row.get("why"))] = errors.get(str(row.get("why")), 0) + 1
     return {"n": len(rows), "first_right": sum(row["first_right"] for row in rows), "final_right": sum(row["final_right"] for row in rows),
             "clicked_right": sum(bool(row.get("clicked_right", row["final_right"])) for row in rows),
             "first": tally("first", "first_right"), "final": tally("final", "final_right"), "level": tally("level", "first_right"),
             "route": tally("route", "first_right"), "retried": tally("retried", "final_right"),
-            "form": tally("form", "final_right"), "domain": tally("domain", "final_right")}
+            "form": tally("form", "final_right"), "domain": tally("domain", "final_right"), "why": dict(sorted(errors.items()))}
+
+
+def error_class(error: Exception) -> str:
+    """What a request that raised was, without the workbook's words (an error's text names the sheet, and a read keeps
+    no word of a walled set): the error's type and, for a limit the upload is refused by, the limit it names."""
+    said = re.sub(r"\"[^\"]*\"|'[^']*'|“[^”]*”", "", str(error))     # a sheet's or a value's name, quoted, is never kept
+    limit = re.search(r"(?:at most|more than) [\d,]+ [a-z][a-z ]*|(?:an? )?[a-z ]*\btoo (?:large|many [a-z]+)", said)
+    return f"{type(error).__name__}: {limit.group(0).strip()}" if limit else type(error).__name__
+
+
+def asked_again(rows: list[dict]) -> list[dict]:
+    """The rows a resumed read keeps: every question it answered, a question whose request erred is asked again (a
+    failed call is, in a read by a model alone)."""
+    return [row for row in rows if row.get("first") != "error"]
 
 
 def alone(args, name: str, folder: str, items, commit: str, dirty: bool) -> int:
@@ -129,7 +149,7 @@ def main() -> int:
     parser.add_argument("--upload", nargs="?", const="sidebar", choices=sorted(UPLOADS),
                         help="send each workbook as a client does: sidebar (default), or web")
     parser.add_argument("--threads", type=int, default=4)
-    parser.add_argument("--resume", action="store_true", help="skip the questions this tag's progress file already holds")
+    parser.add_argument("--resume", action="store_true", help="skip the questions this tag's progress file already answered (an error is asked again)")
     parser.add_argument("--system", choices=("neon", "opus", "sonnet", "haiku", "neon-answer", "opus-answer", "sonnet-answer", "haiku-answer"),
                         help="read the set by this model alone, in place of the served entry: writing one query, or answering from the whole tables")
     parser.add_argument("--cap", type=float, default=15.0, help="with --system: stop at this many dollars of API spend")
@@ -160,12 +180,15 @@ def main() -> int:
     stamp = stamp_run(out)     # the engine this read is measured on, before its first question (the keep gate reads it)
     measured = []
     if args.resume and progress.exists():
-        measured = [json.loads(line) for line in progress.read_text(encoding="utf-8").splitlines() if line.strip()]
+        measured = asked_again([json.loads(line) for line in progress.read_text(encoding="utf-8").splitlines() if line.strip()])
     done = {row["id"] for row in measured}
     entry = dev.ServedEntry()
     started = time.time()
     book, tables = None, None
-    with open(progress, "a" if args.resume else "w", encoding="utf-8", newline="\n") as sink:
+    with open(progress, "w", encoding="utf-8", newline="\n") as sink:
+        for row in measured:
+            sink.write(json.dumps(row, ensure_ascii=False) + "\n")
+        sink.flush()
         for at, item in enumerate(items):
             if item.id in done:
                 continue
@@ -177,10 +200,12 @@ def main() -> int:
                 row = dev.served_row(item, name, first if isinstance(first, dict) else {}, final if isinstance(final, dict) else {})
                 if row["level"] == LIKELY_WRONG and row["first"] == "answer":     # the Retry a likely-wrong answer offers, clicked
                     row["clicked_right"] = dev.served_outcome(item, entry.click(tables, item.question, final))[1]
+                row["why"] = ("no rows" if row["level"] else "served error") if row["first"] == "error" else None
             except Exception as error:     # a request that raises (an upload the importer refuses too) is an error the person sees
                 row = {"id": item.id, "set": name, "route": None, "level": None, "first": "error", "first_right": False, "final": "error",
-                       "final_right": False, "retried": False, "why": type(error).__name__}
-            row = {key: row[key] for key in ("id", "route", "level", "first", "first_right", "final", "final_right", "retried", "clicked_right") if key in row}
+                       "final_right": False, "retried": False, "why": error_class(error)}
+            row = {key: row[key] for key in ("id", "route", "level", "first", "first_right", "final", "final_right", "retried", "clicked_right", "why")
+                   if row.get(key) is not None or key not in ("clicked_right", "why")}
             row.update(form=item.form, domain=item.family, seconds=round(time.perf_counter() - clock, 1))
             sink.write(json.dumps(row, ensure_ascii=False) + "\n")
             sink.flush()
