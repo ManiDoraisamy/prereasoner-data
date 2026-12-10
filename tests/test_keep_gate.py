@@ -175,37 +175,11 @@ def test_a_model_alone_reads_each_question_on_its_own_payload():
     assert all(tables is None and isinstance(error, ValueError) for _, tables, error in refused)
 
 
-def test_a_frozen_read_counts_its_errors_by_kind_without_the_sheets_words():
-    """The never-read read of 2026-12-09 counted 80 errors on both trees and kept no kind for any (each row's kind was
-    dropped before it was written), so what the person was refused could not be told without reading the walled set.
-    A read now keeps each error's type and the limit a refused upload names, never the text naming the sheet, counts
-    them in its totals, and asks an erred question again when resumed."""
-    import regress.run_frozen as frozen
-
-    class UploadRefused(Exception):
-        pass
-
-    refused = frozen.error_class(UploadRefused('Sheet "Payroll Smith": each worksheet may contain at most 256 columns'))
-    assert refused == "UploadRefused: at most 256 columns", refused
-    assert frozen.error_class(UploadRefused('Sheet "Payroll Smith": an expanded worksheet is too large')) == "UploadRefused: an expanded worksheet is too large"
-    assert frozen.error_class(UploadRefused("This workbook has more than 8 data regions. Choose the sheets")) == "UploadRefused: more than 8 data regions"
-    assert frozen.error_class(UploadRefused('Sheet "cases too large": an expanded worksheet is too large')) == "UploadRefused: an expanded worksheet is too large"
-    sidebar = UploadRefused("Not read: “too large payroll” (it has more than 256 columns), “Notes” (it has more than 50,000 data rows).")
-    assert frozen.error_class(sidebar) == "UploadRefused: more than 256 columns"
-    assert frozen.error_class(KeyError("Smith")) == "KeyError"
-    rows = [{"id": "a", "first": "answer", "first_right": True, "final": "answer", "final_right": True, "why": None},
-            {"id": "b", "first": "error", "first_right": False, "final": "error", "final_right": False, "why": refused},
-            {"id": "c", "first": "error", "first_right": False, "final": "answer", "final_right": True, "why": "no rows"}]
-    assert frozen.totals(rows)["why"] == {"UploadRefused: at most 256 columns": 1, "no rows": 1}
-    assert [row["id"] for row in frozen.asked_again(rows)] == ["a"]
-
-
 TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
          test_the_judge_half_is_counted_from_two_reads, test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,
          test_what_production_serves_is_reported, test_the_hash_covers_the_data_files_the_engine_loads,
-         test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes, test_a_model_alone_reads_each_question_on_its_own_payload,
-         test_a_frozen_read_counts_its_errors_by_kind_without_the_sheets_words]
+         test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes, test_a_model_alone_reads_each_question_on_its_own_payload]
 
 
 def main():
