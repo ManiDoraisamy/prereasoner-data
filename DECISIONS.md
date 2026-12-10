@@ -5,6 +5,32 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The Decisions API is asked about a share check's columns at once, not a column at a time (2026-12-10)
+
+A wide tab's first question does not fit the deadline on an instance (2026-12-02: FD-0278, 354 columns, 242 s, 106 of
+them waiting on the tab's preparation), and the worksheet limit stays at 256 columns until it does. Of that
+preparation's typing on the workstation, 28 to 36% was the wait on the Decisions API for the cells meaning
+leaves unmatched (`KbColumns.match`, `decide_cells`): the share check reads every typed column of a table in one
+stage (`KbColumns.shares`, `join_columns`), but asked about one column's cells, waited for the answer, then asked about
+the next: `Page 1-6`'s 28 typed columns made 62 calls one after another.
+
+- **One ask per stage** (`engine/kb_columns.py` `KbColumns.matches`, `decide_columns` in place of `decide_cells`).
+  `shares` matches the columns of each stage (`CHECK_FIRST` cells, then the unsettled columns' `CHECK_CELLS`) together:
+  meaning first, column by column as before, then every column's unmatched cells in one `decide_columns`, its calls
+  run side by side (eight at a time). Each call is the one the column asked before: one table, `DECIDE_BATCH` cells of
+  one column, that column's context draw (`CONTEXT_CELLS`). A cell an earlier column of the stage asks about of the
+  same table is not asked again for a later one, as it was answered before the later one was read when they were
+  asked in turn; `match` is `matches` of one column. Recorded answers hold: no body changes.
+- **What it does not change.** Which tables a column lists (`KbColumns.candidates`), the shares, the joins and the
+  cells' words: every set reads the same. The listing of the tables under a fired type with no table of its own
+  (organism, person, federated state, ...) stays; dropping it was measured and not kept (spider/results/RESULTS.md,
+  same date: SemTab's misspelled US state codes join U.S. state only under federated state).
+- **Measured** (spider/results/RESULTS.md, same date): FD-0278's `Page 1-6` waits 8 to 13 s on the API, not 23 to 27 s
+  (13 calls at once, not 62 one after another); the links ledger, SemTab and the dev replay are main's to the record,
+  with no call that main did not make.
+- Test: `tests/test_kb_columns.py` `test_the_decisions_api_is_asked_about_every_columns_cells_at_once` (two columns'
+  calls must be open together, and a cell two columns of a stage share is asked once).
+
 ## The evaluations refuse what the engine refuses: a CSV file, and a public set's tables, go through the engine's own upload checks (2026-12-10)
 
 A client sends a CSV file as its text, which no importer reads, so the limits a person meets with one are the engine's

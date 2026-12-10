@@ -388,6 +388,46 @@ def test_the_head_leans_to_a_type_under_its_cut_at_one_half_or_more():
         assert columns.candidates([("Ville", ["Paris", "Lyon"])])[0][0][0] == "country"
 
 
+def test_the_decisions_api_is_asked_about_every_columns_cells_at_once():
+    """A hospital report's tab asked the Decisions API about its typed columns' unmatched cells one column after
+    another, at every table each column was read on (fresh dev's FD-0278, 2026-12-10). The share check asks about every
+    column of a stage at once: each call here waits for the other, so a column at a time the first waits alone and
+    fails. A cell an earlier column of the round asks about is not asked again for a later one, as it was not when the
+    columns were asked in turn."""
+    import threading
+
+    import engine.llm as llm
+
+    def answer(questions):
+        return llm.Decision({name: {option: (0.9 if option == "w1" else 0.1 / (len(question["criteria"]) - 1))
+                                    for option in question["criteria"]} for name, question in questions.items()}, 0)
+
+    barrier, tables, cells = threading.Barrier(2, timeout=5), [], []
+
+    def both(state, questions):
+        tables.append(state["knowledgebase table"])
+        barrier.wait()
+        return answer(questions)
+
+    def plain(state, questions):
+        cells.append(sorted(question["instructions"].split('"')[1] for question in questions.values()))
+        return answer(questions)
+
+    held = llm.decide
+    try:
+        with tempfile.TemporaryDirectory() as folder, _Installed():
+            data = _data(Path(folder))
+            llm.decide = both
+            shares = kb.KbColumns(data).shares([(["Xyzzy"], "country"), (["Qqq"], "city")])
+            llm.decide = plain
+            found = kb.KbColumns(data).matches([(["Xyzzy"], "country"), (["Xyzzy", "Inde"], "country")])
+    finally:
+        llm.decide = held
+    assert sorted(tables) == ["city", "country"] and shares == [1.0, 1.0], (tables, shares)
+    assert cells == [["Xyzzy"]], cells
+    assert found[0].keys() == {"Xyzzy"} and found[1].keys() == {"Xyzzy", "Inde"}, found
+
+
 def test_a_column_joins_the_first_of_its_tables_whose_words_it_holds():
     """'Gilroy; Morgantown; Somerville' fires administrative territorial entity and not city (city's cut is high): the
     parent's table holds none of its cells, the table of city, which lies under it, holds them. A column joins the
@@ -1238,6 +1278,7 @@ TESTS = [
     test_a_column_joins_when_both_checks_pass,
     test_a_column_the_head_leans_on_is_asked_of_the_decisions_api,
     test_the_head_leans_to_a_type_under_its_cut_at_one_half_or_more,
+    test_the_decisions_api_is_asked_about_every_columns_cells_at_once,
     test_a_column_joins_the_first_of_its_tables_whose_words_it_holds,
     test_a_column_of_values_under_a_title_is_never_read,
     test_a_column_no_table_names_is_not_split,

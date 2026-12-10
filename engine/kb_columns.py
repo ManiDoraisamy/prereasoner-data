@@ -452,30 +452,49 @@ class KbColumns:
     def match(self, cells: list[str], table: str) -> dict[str, tuple[str, float]]:
         """Each cell's word of ``table``: its nearest word by meaning (``nearest``); for a cell meaning leaves unmatched,
         the entity the Decisions API chooses among its OPTIONS nearest, by canonical name, at DECIDE_FLOOR or more
-        (``decide_cells``), as that entity's nearest surface and its cosine. {cell: (surface, cosine)}."""
-        cells = [cell for cell in dict.fromkeys(str(c).strip() for c in cells) if cell]
-        found = self.nearest(cells, table)
-        rest = [cell for cell in cells if cell not in found]
-        if rest:
-            top = self._top(rest, table)
+        (``decide_columns``), as that entity's nearest surface and its cosine. {cell: (surface, cosine)}."""
+        return self.matches([(cells, table)])[0]
+
+    def matches(self, columns: list[tuple[list, str]]) -> list[dict[str, tuple[str, float]]]:
+        """``match`` for each (cells, table), the Decisions API asked about every column's unmatched cells at once
+        (``decide_columns``): each call is the one ``match`` makes for its column, and the calls run side by side
+        rather than a column at a time. A cell an earlier column of the round asks about is not asked again for a later
+        one, as a column at a time it was answered before the later one was read. A hospital report's tab of 354
+        columns asked about 28 typed columns' cells, one column after another, at every table a column was read on
+        (fresh dev's FD-0278, 2026-12-10)."""
+        held, jobs, pending = [], [], set()
+        for cells, table in columns:
+            cells = [cell for cell in dict.fromkeys(str(c).strip() for c in cells) if cell]
+            found = self.nearest(cells, table)
+            rest = [cell for cell in cells if cell not in found]
+            top = self._top(rest, table) if rest else {}
             with self._memo_lock:
                 asked = {cell: self._chosen[(table, cell)] for cell in rest if (table, cell) in self._chosen}
-            unasked = [cell for cell in rest if cell not in asked and top[cell]]
+            unasked = [cell for cell in rest if cell not in asked and (table, cell) not in pending and top[cell]]
             if unasked:
-                from engine import request_timing
-                with request_timing.span("kb_cell_decisions"):
-                    chosen = decide_cells(table, {cell: [name for _surface, name, _sim in top[cell]] for cell in unasked},
-                                          check_sample(cells)[:CONTEXT_CELLS])
-                with self._memo_lock:
-                    for cell, surface in chosen.items():
-                        self._chosen[(table, cell)] = surface
-                    while len(self._chosen) > MEMO_CELLS:
-                        self._chosen.popitem(last=False)
-                asked.update(chosen)
+                pending.update((table, cell) for cell in unasked)
+                jobs.append((table, {cell: [name for _surface, name, _sim in top[cell]] for cell in unasked},
+                             check_sample(cells)[:CONTEXT_CELLS]))
+            held.append((table, rest, found, top, asked))
+        answered = {}
+        if jobs:
+            from engine import request_timing
+            with request_timing.span("kb_cell_decisions"):
+                answers = decide_columns(jobs)
+            answered = {(table, cell): surface for (table, _options, _context), chosen in zip(jobs, answers)
+                        for cell, surface in chosen.items()}
+            with self._memo_lock:
+                self._chosen.update(answered)
+                while len(self._chosen) > MEMO_CELLS:
+                    self._chosen.popitem(last=False)
+        out = []
+        for table, rest, found, top, asked in held:
+            asked.update({cell: answered[(table, cell)] for cell in rest if (table, cell) in answered})
             for cell, name in asked.items():
                 if name is not None:
                     found[cell] = next((surface, sim) for surface, canonical, sim in top[cell] if canonical == name)
-        return found
+            out.append(found)
+        return out
 
     def shares(self, columns: list[tuple[list, str]]) -> list[float]:
         """For each (cells, table): the share of the column's distinct cells (check_sample) with a word of ``table``
@@ -484,16 +503,18 @@ class KbColumns:
         draws three times in 10,000). Encoding a cell is most of the cost: four in five of a column's cells are never
         encoded when the first ones settle it (a 12,165-row file of addresses, 2026-11-30), and the cells each stage
         reads are encoded for all the columns at once (``_encode_cells``), in full batches rather than a column's few
-        at a time."""
+        at a time, and the Decisions API is asked about them for all the columns at once (``matches``)."""
         samples = [check_sample(cells) for cells, _table in columns]
         self._encode_cells([(table, cell) for sample, (_cells, table) in zip(samples, columns) for cell in sample[:CHECK_FIRST]])
-        found = [len(self.match(sample[:CHECK_FIRST], table)) / len(sample[:CHECK_FIRST]) if sample else 0.0
-                 for sample, (_cells, table) in zip(samples, columns)]
+        read = [i for i, sample in enumerate(samples) if sample]
+        found = [0.0] * len(columns)
+        for i, matched in zip(read, self.matches([(samples[i][:CHECK_FIRST], columns[i][1]) for i in read])):
+            found[i] = len(matched) / len(samples[i][:CHECK_FIRST])
         unsettled = [i for i, sample in enumerate(samples)
                      if len(sample) > CHECK_FIRST and CLEAR_BELOW <= found[i] <= CLEAR_ABOVE]
         self._encode_cells([(columns[i][1], cell) for i in unsettled for cell in samples[i][CHECK_FIRST:]])
-        for i in unsettled:
-            found[i] = len(self.match(samples[i], columns[i][1])) / len(samples[i])
+        for i, matched in zip(unsettled, self.matches([(samples[i], columns[i][1]) for i in unsettled])):
+            found[i] = len(matched) / len(samples[i])
         return found
 
     def chosen(self, table: str, cells) -> set[str]:
@@ -600,20 +621,26 @@ def decide_types(table_name: str, columns: list[tuple[str, list]], types: list[s
     return out
 
 
-def decide_cells(table: str, options: dict[str, list[str]], context=()) -> dict[str, str | None]:
-    """The Decisions API's entity of ``table`` for each cell, among the cell's options (its nearest entities by
-    meaning, by canonical name) and none. The question asks whether the cell IS one of them: asked which state
-    'Middlesex County, Massachusetts' was, the API named the state it lies in, and 'Kerala' was read as India (SemTab's
-    Tough Tables, 2026-12-01). ``context``, a seeded draw of the column's values (CONTEXT_CELLS), is the call's state:
-    'Vienne' among Berlin, Le Caire and Varsovie is Vienna, not the French town of that name: {cell: the name it chose at DECIDE_FLOOR or more, else None}. DECIDE_BATCH cells a call, the calls at
-    once; a call that cannot be answered leaves its cells out, so a later request asks again."""
+def decide_columns(columns: list[tuple[str, dict[str, list[str]], tuple]]) -> list[dict[str, str | None]]:
+    """The Decisions API's entity for each cell of each (table, options, context): of ``table``, among the cell's options
+    (its nearest entities by meaning, by canonical name) and none. The question asks whether the cell IS one of them:
+    asked which state 'Middlesex County, Massachusetts' was, the API named the state it lies in, and 'Kerala' was read
+    as India (SemTab's Tough Tables, 2026-12-01). ``context``, a seeded draw of the column's values (CONTEXT_CELLS), is
+    the call's state: 'Vienne' among Berlin, Le Caire and Varsovie is Vienna, not the French town of that name. For each
+    column, {cell: the name it chose at DECIDE_FLOOR or more, else None}. DECIDE_BATCH cells of one column a call, every
+    column's calls at once (eight at a time); a call that cannot be answered leaves its cells out, so a later request
+    asks again."""
     from concurrent.futures import ThreadPoolExecutor
 
     from engine.llm import LLMUnavailable, decide
-    cells = sorted(options)
-    batches = [cells[at:at + DECIDE_BATCH] for at in range(0, len(cells), DECIDE_BATCH)]
+    batches = []
+    for at, (_table, options, _context) in enumerate(columns):
+        cells = sorted(options)
+        batches.extend((at, cells[start:start + DECIDE_BATCH]) for start in range(0, len(cells), DECIDE_BATCH))
 
-    def ask(batch):
+    def ask(item):
+        at, batch = item
+        table, options, context = columns[at]
         questions = {}
         for n, cell in enumerate(batch):
             criteria = {f"w{i + 1}": f"the {table} named \"{name}\"" for i, name in enumerate(options[cell])}
@@ -637,13 +664,13 @@ def decide_cells(table: str, options: dict[str, list[str]], context=()) -> dict[
                          else None)
         return out
 
-    found: dict[str, str | None] = {}
+    found: list[dict[str, str | None]] = [{} for _column in columns]
     with ThreadPoolExecutor(max_workers=min(8, len(batches) or 1)) as pool:
-        for part in pool.map(ask, batches):
-            found.update(part)
+        for (at, _batch), part in zip(batches, pool.map(ask, batches)):
+            found[at].update(part)
     return found
 
 
-__all__ = ["CELL_SHARE", "KbColumns", "SQL_TYPES", "cell_parts", "column_text", "check_sample", "decide_cells", "decide_types",
+__all__ = ["CELL_SHARE", "KbColumns", "SQL_TYPES", "cell_parts", "column_text", "check_sample", "decide_columns", "decide_types",
            "field_types", "head_field", "join_columns", "kb_columns", "key_role", "most_specific", "read_split", "sql_type",
            "sql_type_shares", "typing_text"]

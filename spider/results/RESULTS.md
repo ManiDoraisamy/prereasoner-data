@@ -9,6 +9,76 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A share check's cell questions asked at once: FD-0278's widest tab waits 8 to 13 s on the Decisions API, not 23 to 27 s; the same calls, joins and answers on every set. A latency gain, not an accuracy gain (2026-12-10)
+
+`engine/kb_columns.py` `KbColumns.matches`, `decide_columns` (DECISIONS.md, same date). Main cdd2dc21 against the change
+on it; the workstation, the Decisions API live, each tab typed as `knowledge_query._route_table` types it
+(`KbColumns.candidates`, `leans`, `join_columns`; `prereasoner-scratch/headfirst-20261208/wide/route_cost.py` times
+its stages).
+
+- **FD-0278's hospital workbook**, `Page 1-6` (354 columns by 508 rows; 28 columns typed, 4 joined in every run):
+  main 86.9, 80.6 and 74.6 s, of which 24.6, 23.2 and 26.6 s waiting on the API (62 calls, one column after
+  another); the change 56.7, 68.2 and 76.7 s, of which 8.4, 13.0 and 7.9 s waiting (13 calls, a stage's at once).
+  `NonResp 1-6` (354 by 13; 7 typed, 2 joined): main 8.6, 9.5, 8.0 s (waiting 2.3, 2.7, 2.8 s; 8 calls), the change
+  7.0, 7.8, 9.8 s (waiting 1.8, 2.0, 2.3 s; 4 calls). The encodes are the same in every run (568 cells for the share
+  check, 66 head texts, 168 for the splits); the box was reading two other dev replays, so they took 18 to 26 s from run
+  to run, and the wall times overlap: the wait on the API is what the change moves, by 15 to 19 s on `Page 1-6`.
+- **The links ledger** (`regress/link_ledger.py`, every set's workbooks as the sidebar sends them, main's recorded
+  calls only): every record main's run wrote, the change wrote the same (fresh dev 552 columns read, 327 joined, 61 keys,
+  259 answers; messy 59, 6, 4, 66; WikiTableQuestions 427, 91, 0, 122; DataBench 68, 7; the demo 48, 15, 12, 61), with
+  no call main had not made. Main's run asked 1,853 bodies the store did not hold; they are
+  `regress/sets/calls/2026-12-10-ledger-wide-base-32464.jsonl.gz`.
+- **SemTab 2020's Tough Tables** (`regress/run_semtab.py`, main's recorded calls only): each of the 180 tables' typing, cells
+  served, cells by the API and asks the same as main's (cells served right 351,719 of 364,749 annotated, CTA named
+  376, score 109.4; joined 41.784); only the seconds differ.
+- **The dev replay** (`regress/run_dev_decisions.py`, the five sets, no new call allowed): every question's label, mark level, reading and listed answers, and the calls it asked, the same as main's at cdd2dc21, with no call main had not made (messy 120, WikiTableQuestions 300, DataBench 300, fresh dev 622, the demo 91: 1,433 questions; picked 109, 245, 270, 477 and 87 both). On the commit it lands in (main b422c720 with the change), the replay is at exact parity with the committed reference, `regress/sets/dev_decisions/reference` (0 mismatches on the 1,433; picked 109, 245, 270, 480 and 87; unmarked wrong 2, 22, 13, 63 and 0), with no new call.
+
+## Experiment, not kept: only a fired type with a table lists the tables under it. FD-0278's widest tab types 20 columns, not 28, and none joined is lost on the ledger (3 gained, no answer moved), but SemTab's misspelled US state codes stop joining U.S. state: 373 cells fewer served right and 32 fewer columns named (2026-12-10)
+
+The typed column head lists, after the most specific fired type's table, the tables of the types under every fired type,
+whatever their own sigmoid (2026-12-05: a misspelled or headerless column of cities fires administrative territorial
+entity alone). Six fired types have no table of their own: organism, person, business, federated state, urban
+settlement, geographical feature. On FD-0278's `Page 1-6`, organism fired at .75 to 1.0 on phone numbers, project codes,
+revision times and Yes/No flags, which were then read on human, athlete, politician and musician at sigmoids under
+.001, each column's cells encoded and asked of the API on each table, none joined. The experiment: a type under a
+fired type is listed whatever its sigmoid only where the fired type has a table (`KbColumns.candidates`
+`below = {u for t in held ...}`); administrative territorial entity still lists city. Measured with the batching above,
+on main cdd2dc21: the change is that one line of `candidates` (`fired` -> `held`); the calls it asked that main did
+not are `regress/sets/calls/2026-12-10-ledger-wide-cand-23584.jsonl.gz` and
+`regress/sets/semtab/calls/2026-12-10-wide-cand-30776.jsonl.gz`.
+
+- **FD-0278**: `Page 1-6` 86.9 / 80.6 s -> 53.9 / 50.0 s (main, then the two together, alternately), waiting on the API
+  24.6 / 23.2 s -> 4.0 / 3.9 s; the API stubbed, the engine's own work 50.5 / 48.4 s -> 40.6 / 41.2 s: cells encoded
+  for the share check 575 -> 382, cells asked of the API 1,632 in 101 calls -> 443 in 40 (asked as people, on human,
+  athlete, musician and politician: 1,375 -> 262). Columns typed 28 -> 20, `NonResp 1-6` 7 -> 6; the same six joined.
+- **The links ledger** (`regress/link_ledger.py`, `--record` for the 55 bodies main never asked: 28 type questions on
+  columns now unlisted that the head leans on, 27 cell questions): columns read, fresh dev 552 -> 411, messy 59 -> 17,
+  WikiTableQuestions 427 -> 254, DataBench 68 -> 29, the demo 48 -> 31; the 412 no longer read were named human 278,
+  bank 54, athlete 27, musician 16, city 11, politician 8 and 18 others, and none of the 363 whose fired types the
+  ledger holds fired a type with a table. No join lost, 3 gained: fresh dev's "Transplant Center (State)" on two tabs
+  of the HRSA workbook joins hospital (share .4844 -> .5625: its second field, the state code, was listed `state`
+  under federated state at .257 and is now listed nothing, so the column's composite cells are read by other head
+  fields and more of them are hospitals), and WikiTableQuestions' "6th Venue" (Monterrey, Guadalajara) joins city (main
+  listed only neighborhood, continent and street under geographical feature, read neighborhood at share 0 and stopped;
+  unlisted, it leans to city and the API names city, share .67). Keys the same (fresh dev 61, messy 4, the demo 12);
+  the answers on linked workbooks the same (fresh dev 228 of 259 right, messy 60 of 66, WikiTableQuestions 101 of 122,
+  the demo 57 of 61).
+- **SemTab 2020's Tough Tables**: cells served right 351,719 -> 351,346 of 364,749 -> 364,437 annotated; CTA named 376
+  -> 344 annotated (score 109.4 -> 100.0), CTA joined 41.784 both; 976 -> 797 s. The 373 cells lost are one table's
+  (S8UOQYBG): its column of US state codes with SemTab's typos (GA, GAA, FL, FLL; 319 cells) and the city column whose
+  cells the state codes qualified (54). The production head fires federated state at .952 on it and reads U.S. state
+  at .031; only the listing under the fired type reached U.S. state. The clean head (run 3) fires nothing there. Asking
+  the API's type under a fired tableless type in its place (the recorded type is U.S. state) was scored on the frozen
+  typing test: 2 columns right, 12 wrong.
+- **The frozen typing test** (`training/kb_tables/typed_eval.py score`, run 3's scores and run 5's): the served rule
+  unchanged in every group (SemTab concrete 152 right / 56 wrong, unseen 92 / 43, headerless 345 / 95, the real columns
+  87 right, the confusers 56 of 60); 302 of 1,730 columns no longer listed, none of them moved.
+- **The dev replay** (the five sets, 1,433 questions, against main's run of the same day): no label, level, reading or
+  listed answer moved; 10 of the demo's questions made other calls.
+
+Not kept: the gain is latency on wide tabs and three joins no answer reads, against the one set that measures joins
+cell by cell, and the 2026-12-05 listing was kept for SemTab's misspelled cities. The batching above is kept alone.
+
 ## The evaluations refuse what the engine refuses: questions on files over the upload limits were scored as answered. DataBench test within the limit is 421 questions, not 450; the DataBench gate set 262, not 368; fresh dev loses 14 answers it could not have given (2026-12-10)
 
 Evaluation code only (`DECISIONS.md`, same date): every table an evaluation sends goes through the engine's own upload

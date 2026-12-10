@@ -62,13 +62,13 @@ class _Installed:
         self.reader = reader
 
     def __enter__(self):
-        self.held = (dimension_module.kb_columns, llm.decide, kb.decide_cells)
+        self.held = (dimension_module.kb_columns, llm.decide, kb.decide_columns)
         dimension_module.kb_columns = lambda: self.reader
-        llm.decide = kb.decide_cells = _no_outside_model
+        llm.decide = kb.decide_columns = _no_outside_model
         return self.reader
 
     def __exit__(self, *exc):
-        dimension_module.kb_columns, llm.decide, kb.decide_cells = self.held
+        dimension_module.kb_columns, llm.decide, kb.decide_columns = self.held
 
 
 COUNTIES = ["Adair County, Kentucky", "Abbeville County, South Carolina", "Gila County, Arizona", "Nez Perce County, Idaho"]

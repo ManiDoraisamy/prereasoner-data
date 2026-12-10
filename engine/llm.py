@@ -229,7 +229,7 @@ def write_query(system: str, prompt: str) -> WrittenQuery:
 
 
 # The Decisions calls this process has left unanswered (``decide`` raised LLMUnavailable). A caller that reads a failed
-# call as "no answer" (a key's or a cell's question, engine/relations.py decide_keys, engine/kb_columns.py decide_cells)
+# call as "no answer" (a key's or a cell's question, engine/relations.py decide_keys, engine/kb_columns.py decide_columns)
 # derives a result its request alone may use: the process kept a workbook's keyless result by its content and a
 # conversation stored a table's preparation without the cells the call left out, so one workbook got other links on
 # another instance and every later question on this one, unmarked (review of 2026-12-06). What was derived while the

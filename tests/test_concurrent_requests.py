@@ -236,14 +236,14 @@ def test_two_questions_over_one_table_prepare_it_once():
 
 
 def test_a_preparation_a_failed_call_left_short_is_prepared_again():
-    """engine/kb_columns.py decide_cells reads a Decisions call that fails as no answer: the cells it asked about match
+    """engine/kb_columns.py decide_columns reads a Decisions call that fails as no answer: the cells it asked about match
     no word, and a column can fall under half and miss its table. The preparation computed so was cached for the
     process and stored for the conversation, so every later question there read the table without its join, unmarked,
     while another conversation's joined it (review of 2026-12-06). A preparation computed while a call went unanswered
     is its own request's alone; the next prepares it again and keeps what it reads."""
     import engine.llm as llm
     from engine import prepared
-    from engine.kb_columns import decide_cells
+    from engine.kb_columns import decide_columns
 
     calls, computed, stored = [], [], []
 
@@ -256,7 +256,7 @@ def test_a_preparation_a_failed_call_left_short_is_prepared_again():
     class Resolver:
         def prepare_table(self, table):
             computed.append(table["name"])
-            chosen = decide_cells("city", {"Pariss": ["Paris"]})
+            chosen = decide_columns([("city", {"Pariss": ["Paris"]}, ())])[0]
             return {"routes": [[table["name"], "town", "city"]] if chosen.get("Pariss") == "Paris" else []}
 
     preparations = prepared.Preparations()
