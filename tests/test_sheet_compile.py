@@ -668,6 +668,40 @@ def test_style_alone_never_moves_the_first_header():
     assert model.tables[0].header_rows == (1,)
 
 
+def test_a_line_of_withheld_values_is_no_header():
+    # A state whose every value is withheld ("Alaska", "(D)", "Suppressed", "(D)"), read as a header between Alabama's
+    # figures and Arizona's, split its table in two: "the total establishments of all states" read the lower table and
+    # left Alabama out, and Alaska's line named the columns.
+    def kept(rows, heads, **more):
+        grid = Grid(tab_from_json({"name": "Sheet1", "rows": rows, **more}))
+        facts = line_facts(grid)
+        return sorted(line_roles._withheld_records({r: list(s) for r, s in heads.items()}, grid, facts, line_roles._printed_signals(facts)))
+
+    def states(alaska, connecticut="S"):
+        return [["State", "Establishments", "Employees", "Payroll"], ["Alabama", 1204, 35120, 1902334], alaska,
+                ["Arizona", 2310, 61045, 3450120], ["Arkansas", 877, 21000, 1120450], ["Connecticut", connecticut, 21330, 1705220]]
+
+    # Compiled whole, the states are one table of five records, Alaska's values set apart from its numbers (before the
+    # rule: header lines (1,) and (3,), Alabama a table of its own).
+    whole = _tab(states(["Alaska", "(D)", "Suppressed", "(D)"]))
+    assert [table.header_rows for table in whole.tables] == [(1,)], [table.header_rows for table in whole.tables]
+    assert [line.row for line in whole.tables[0].lines] == [2, 3, 4, 5, 6]
+    assert [column.kind for column in whole.tables[0].columns] == [V_TEXT, V_NUMBER, V_NUMBER, V_NUMBER]
+    assert kept(states(["Alaska", "(D)", "Suppressed", "(D)"]), {1: [names.S_MODEL], 3: [names.S_MODEL]}) == [1]
+    # A mark written once that stands in its column among figures on another line (Connecticut's "S"): no name either.
+    assert kept(states(["Alaska", "S", "Suppressed", "NA"]), {1: [names.S_MODEL], 3: [names.S_MODEL]}) == [1]
+    # Marks written once and nowhere else give no evidence they are no names: kept.
+    assert kept(states(["Alaska", "(D)", "Suppressed", "NA"], 1500), {1: [names.S_MODEL], 3: [names.S_MODEL]}) == [1, 3]
+    # A stacked table's header between records names its columns apart, by new names: kept.
+    stacked = [["State", "Firms", "Workers"], ["Alabama", 1204, 35120], ["Alaska", 880, 4410], ["County", "Establishments", "Employees"],
+               ["Autauga", 120, 3100], ["Baldwin", 340, 9800]]
+    assert kept(stacked, {1: [names.S_MODEL], 4: [names.S_MODEL]}) == [1, 4]
+    # A line holding a figure, the filter's own top line, or one with no record of figures above it: kept.
+    assert kept(states(["Alaska 2", "(D)", "Suppressed", "(D)"]), {1: [names.S_MODEL], 3: [names.S_MODEL]}) == [1, 3]
+    assert kept(states(["Alaska", "(D)", "Suppressed", "(D)"]), {1: [names.S_MODEL], 3: [names.S_AUTOFILTER_TOP]}) == [1, 3]
+    assert kept(states(["Alaska", "(D)", "Suppressed", "(D)"])[1:], {2: [names.S_MODEL]}) == [2]
+
+
 def test_a_first_record_shaped_like_the_next_is_no_second_header_line():
     # A list's first line, read as a second header line (the club, its founding year, its nickname), took a name into
     # every column and left the table one record short: every count on it read one less.
@@ -1148,6 +1182,46 @@ def test_a_published_total_need_not_be_the_exact_sum():
     assert not few.printed, "six lines are too few"
     one_short = [["Total", round(sums[0] * 0.97, 3), round(sums[1] * 0.97, 3), 1.0, round(sums[3] * 0.97, 3)]]
     assert not _tab([head, *one_short, *states]).tables[0].printed, "every figure column must tie"
+
+
+def test_a_published_total_over_withheld_cells_is_a_total():
+    """The Energy Information Administration prints, under twenty-two countries' uranium deliveries, "Total Foreign",
+    then "United States" and "Total Purchases", beside each year's weighted-average price; eight countries' cells are
+    "W", withheld. The figures shown add up to less than "Total Foreign" by what the withheld cells hold, so it tied
+    nothing, and "Total Purchases" tied nothing over it: both stayed countries, and "the three foreign countries that
+    delivered the most uranium in 2024" was answered "Total Purchases", "Total Foreign" and Canada (fresh dev as served,
+    FD-0540, 2026-12-09). A total over withheld cells ties where the shown figures fall short of it by at most
+    NEAR_TIE_SHARE of it; with no withheld cell it ties as before, to the cent or within rounding. A withheld mark
+    stands right of its line's name, under its column's first figure: a header or a band of units withholds nothing;
+    and a column holding a negative figure falls short of nothing."""
+    countries = [["Australia", 6712, 36.88, 3620, 42.08], ["Austria", "W", "W", 0, 0], ["Canada", 6908, 35.09, 11110, 37.22],
+                 ["Czech Republic", 24, 27.35, 0, 0], ["France", "W", "W", "W", "W"], ["Kazakhstan", 16557, 34.16, 10019, 39.05],
+                 ["Malawi", 60, 52.25, 451, 50.98], ["Namibia", 3214, 36.01, 1961, 41.96], ["Niger", 1773, 39.08, 1187, 34.55],
+                 ["Russia", 6314, 22.76, 4781, 35.2]]
+    head = ["Origin country", "Purchases 2021", "Price 2021", "Purchases 2022", "Price 2022"]
+    shown = [sum(row[c] for row in countries if isinstance(row[c], int)) for c in (1, 3)]     # 41,562 and 33,129
+
+    def sheet(foreign, rows=countries):
+        us = ["United States", 2474, 43.04, 2052, 50.96]
+        return [head, *rows, ["Total Foreign", foreign[0], 33.4, foreign[1], 38.45], us,
+                ["Total Purchases", foreign[0] + us[1], 33.91, foreign[1] + us[3], 39.08]]
+
+    table = _tab(sheet([shown[0] + 120, shown[1] + 400])).tables[0]
+    assert [line.label for line in table.printed] == ["Total Foreign", "Total Purchases"], [line.label for line in table.printed]
+    assert [line.row for line in table.lines] == [*range(2, 2 + len(countries)), 3 + len(countries)], "every country and the United States"
+    shown_all = [[row[0], *(0 if cell == "W" else cell for cell in row[1:])] for row in countries]
+    assert not _tab(sheet([shown[0] + 120, shown[1] + 400], shown_all)).tables[0].printed, "no cell withheld: 120 short is no tie"
+    assert not _tab(sheet([round(shown[0] * 1.1), round(shown[1] * 1.1)])).tables[0].printed, "ten percent more than the shown figures is no total"
+    assert not _tab(sheet([shown[0] - 120, shown[1] - 400])).tables[0].printed, "withheld cells hold what the total lacks, never less"
+    plain = [["Country", "Purchases", "Shipments"], ["A", 6712, 3620], ["B", 6908, 11110], ["C", 16557, 10019], ["D", 3214, 1961],
+             ["E", 1773, 1187], ["F", round((6712 + 6908 + 16557 + 3214 + 1773) * 1.01), round((3620 + 11110 + 10019 + 1961 + 1187) * 1.01)]]
+    assert not _tab(plain).tables[0].printed, "a header over the figures holds no digit and withholds nothing"
+    banded = [["Outcome", "Wives", "Women"], ["Employed", 73.8, 65.8], ["Employed full time", 37.4, 29.9], ["Employed any", 75.7, 74.0],
+              ["", "dollars", ""], ["Weekly earnings", 613.0, 490.0], ["Weekly earnings, full time", 829.0, 742.0]]
+    assert not _tab(banded).tables[0].printed, "a band of units between blocks names no record and withholds nothing (HiTab 978)"
+    estimates = [["Characteristic", "Beta", "P-value"], ["r2", 0.422, ""], ["men", -0.142, 0.119], ["women", "..", ".."],
+                 ["20 to 39", -0.608, 0.001], ["40 to 59", -0.497, 0.011], ["60 to 79", "..", ".."], ["asian", 1.576, 0.001], ["other", 0.76, 0.007]]
+    assert not _tab(estimates).tables[0].printed, "a column with negative figures falls short of nothing (HiTab 2198)"
 
 
 def test_a_total_printed_at_both_ends_of_its_block():
@@ -1920,14 +1994,14 @@ TESTS = [
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
     test_a_closing_total_ends_its_table_when_records_resume, test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it, test_a_line_that_numbers_the_columns_names_none_of_them, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_titles_over_blocks_that_share_the_line_labels_are_a_header_level, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
-    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_a_lone_label_the_next_line_is_indented_under_is_a_band, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_a_label_indented_under_another_stands_under_it, test_a_total_over_a_total_and_loose_lines_names_them, test_a_total_under_blocks_their_totals_head_is_a_total, test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record, test_numbers_set_flush_right_with_spaces_are_no_levels, test_a_line_printed_over_its_breakdown_and_its_parts_is_read_at_each_level, test_a_band_indented_under_a_band_stands_under_it, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
+    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_a_lone_label_the_next_line_is_indented_under_is_a_band, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_published_total_over_withheld_cells_is_a_total, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_a_label_indented_under_another_stands_under_it, test_a_total_over_a_total_and_loose_lines_names_them, test_a_total_under_blocks_their_totals_head_is_a_total, test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record, test_numbers_set_flush_right_with_spaces_are_no_levels, test_a_line_printed_over_its_breakdown_and_its_parts_is_read_at_each_level, test_a_band_indented_under_a_band_stands_under_it, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
     test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
-    test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,
+    test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_line_of_withheld_values_is_no_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,
     test_a_label_and_value_the_records_hold_in_their_column_is_no_note, test_a_header_set_apart_from_its_units_line_by_blank_lines_is_one_header, test_a_value_spanning_columns_is_a_record_not_a_header, test_short_last_lines_under_their_records_are_records, test_a_chart_tab_and_empty_tabs_do_not_crash,
     test_origin_shifts_addresses, test_compile_is_deterministic, test_every_fact_traces_to_a_cell, test_header_decision_is_a_sum_over_named_features, test_xlsx_reader_builds_the_wire_payload,
     test_a_doubled_mark_is_no_value, test_a_line_that_repeats_one_word_across_the_figures_is_a_record,

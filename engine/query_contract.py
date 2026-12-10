@@ -47,6 +47,20 @@ def unreadable_cells(values):
     return bad or None
 
 
+def figured_cells(graph, name):
+    """The cells of every column of ``graph`` named ``name`` that are no number and hold a figure, in the graph's and
+    the rows' order: an amount a total over the columns' numbers would leave out ("118 (accounting says 11800)",
+    "12 1/"). A cell that holds no digit at all ("(D)", "Suppressed", "N/A", "-") states that the value is withheld or
+    missing and holds no amount to leave out; a digit is the test, not the cell's words. Every column of the name is
+    read, not only the one ``unreadable_operand`` reports: a total reads them all."""
+    found = []
+    for column in graph.columns:
+        if column.ref.name == name:
+            filled = [value for value in column.values if value is not None and str(value).strip()]
+            found.extend(cell for cell in unreadable_cells(filled) or () if re.search(r"\d", cell))
+    return found
+
+
 _UNREADABLE_OPERANDS = weakref.WeakKeyDictionary()
 
 
@@ -99,7 +113,9 @@ UNREADABLE_MEASURE_MODEL = "engine - clarify (the named measure is not numeric)"
 # The model labels of the world routes' two questions back about what they could not do themselves: names their lookup
 # could not match, and a word their query left out. Neither says the question is wrong, so neither is the person's to
 # answer (engine/knowledge.py _upload_stands). The unreadable measure is not one of them: it says what the sheet holds
-# (a total never skips a cell that is no number, nor falls to another column), and it stands.
+# (a total never skips a cell that holds a figure and is no number, nor falls to another column), and it stands. Where
+# the reader decided the question over the sheet compiler's column of numbers and no such cell holds a digit
+# (``figured_cells``: "(D)", "Suppressed", "N/A"), it is not made at all (engine/knowledge_query.py serve).
 UNMATCHED_NAMES_MODEL = "engine - clarify (most names matched no knowledgebase entity)"
 DROPPED_PART_MODEL = "engine - clarify (the query dropped part of the question)"
 WORLD_ROUTE_ASKS = frozenset({UNMATCHED_NAMES_MODEL, DROPPED_PART_MODEL})

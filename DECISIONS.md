@@ -5,6 +5,97 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A decided total over withheld cells is answered: the unreadable-measure refusal is not made where no cell holds a figure (2026-12-10)
+
+The refusal of 2026-10-09 ("A named measure that is no number is refused on every route") and `_upload_stands`' rule
+that it stands ("a total must not skip a text cell") were written for a malformed amount, "118 (accounting says
+11800)": a total over the column's numbers would silently leave 11,800 out. US government sheets hold another kind of
+cell in their columns of numbers, one that withholds a value and holds no digit: fresh dev's 172 workbooks hold 37,047
+("null" 19,578, "Suppressed" 7,779, "S" 2,748, "NA" 2,235, "X", "N/Ap", "NR", "N/A", "ND", ...). One such cell types the
+planner's column text, and the total was refused before any route read it, even where the reader had decided the
+question over the sheet compiler's column of numbers, which sets those cells apart (`engine/sheet/compiler.py`
+`_type_column`). The never-read set's read of 2026-12-10 asked 23 of its 1,774 questions back so, all counted wrong;
+the owner's rule since 2026-11-21 is to ask back only when the question is wrong.
+
+- **The exception** (`engine/knowledge_query.py` `KnowledgeQuery._measure_refusal`): the refusal is not made where the
+  reader decided the question (`reader_only`, `engine.routing.reader_decides`: no world route reads the measure), every
+  column of the request's compiled workbook of that name is a column of numbers (`_compiled_numbers`), and no cell of
+  any of the request's columns of that name that is no number holds a digit (`engine/query_contract.py`
+  `figured_cells`: every column of the name, not only the one `unreadable_operand` reports). A digit is the test, not
+  the cell's words.
+- **What stands**: a cell holding a figure refuses on every route, on its own tab or another tab's column of the same
+  name ("118 (accounting says 11800)"). A withheld cell still refuses where the reader left the question undecided (the
+  world routes read the planner's text column: `read_op_all` counted the rows) and in compose (`engine/compose.py`).
+- **Measured**: the keep gate against main (f3d54a64), the three changes together
+  (regress/sets/gates/2026-12-10-2026-12-10-cloud-withtot2.json): wtq-fresh3 762, DataBench training's unread 284,
+  hitab-judge 229, the judge half 194 first and 216 served on both sides, no answer won or lost, unmarked wrong 244 on
+  both: kept as a hardening, no accuracy gain claimed. The never-read set's 23 refused questions are counted in its
+  next read.
+- Tests: `tests/test_compose.py` `test_a_decided_total_over_withheld_cells_is_answered_not_refused` (reader_only over
+  withheld cells answers; reader_only False, compose, a figured cell on the same sheet and on a second tab refuse);
+  `tests/test_query_contract.py` `test_a_cell_holding_no_digit_holds_no_figure_and_every_column_of_the_name_is_read`.
+
+## A line of withheld values between two records is a record, not a header (2026-12-10)
+
+The same sheets hold lines whose every value is withheld ("Alaska", "(D)", "Suppressed", "(D)" between Alabama's figures
+and Arizona's). The line model read such a line as a header: the table split in two, the line named the columns of the
+lower table, and every line above it fell out of an answer. On a sheet of eight states, served: "the total number of
+establishments across all states" 17,943 where the figures sum to 19,147 (Alabama left out), the average employees per
+state 109,678.6 where it is 97,252.17, the total payroll 40,610,119 where it is 42,512,453, each marked likely wrong;
+with the rule all three are right and marked likely correct.
+
+- **The rule** (`engine/sheet/line_roles.py` `_withheld_records`, after `_records_under_the_header`): a line read as a
+  header alone, between a record of figures under a header and the next record of figures, that holds no digit, fills
+  no column those two lines leave empty, names its record where they name theirs, and writes a mark where both hold a
+  figure, is a record, when its marks are no names: one is written twice across the line, or stands in its column
+  among figures on another line. A header names each column apart, once. No word decides it.
+- **Where it fires**: on none of the 330 dev workbooks (fresh dev's 123 as the sidebar sends them, messy's 10,
+  DataBench dev's 15, the WTQ sample's 182) and none of WikiTableQuestions' 2,108 tables; on the line model's 2,077
+  labelled tabs it takes out 2 header lines, both labelled no header (a roster line whose grade is "KDGN" among numbered
+  grades, a line of "x" between deals), and no labelled header. A hardening on every set read line by line; its effect
+  on the never-read set is in its totals.
+- Tests: `tests/test_sheet_compile.py` `test_a_line_of_withheld_values_is_no_header` (a repeated mark, a mark that
+  recurs among figures; contrasts: marks written once and nowhere else, a stacked table's header of new names, a line
+  holding a figure, the filter's top line, no record above; compiled whole, one table of five records).
+
+## A published total over withheld cells is a total: the figures shown fall short of it by what the withheld cells hold (2026-12-10)
+
+The same sheets print totals over withheld cells. The Energy Information Administration's "Total Foreign" stands
+under twenty-two countries' uranium deliveries, eight of them "W"; the figures shown add up to less than it by what
+the withheld cells hold (44,143 of 44,263), so it tied nothing, "Total Purchases" under it tied nothing either, and
+both were read as countries: "the three foreign countries that delivered the most uranium in 2024" was answered
+"Total Purchases", "Total Foreign" and Canada, and the counts, totals and means over those countries took them in.
+
+- **The rule** (`engine/sheet/line_facts.py` `short_by_withheld`, read by `_ties_one_way`): a figure ties the lines
+  it adds up where they hold a withheld mark in its column and the figures shown fall short of it by at most
+  `NEAR_TIE_SHARE` of it, never more than it. A mark (`_marks`) is a cell with no digit (`says_no_figure`) under the
+  column's first figure, right of a text naming its line's record: a header over the figures or a band of units
+  between blocks ("| dollars |") withholds nothing. A column holding a negative figure (gains and losses, a model's
+  estimates) falls short of nothing. With no withheld mark a total ties as before, to the cent or within rounding
+  (`sums_to`). `says_no_figure` moves here from `line_roles.py`, which reads it for withheld lines.
+- **Where it fires**: on 2 of the 330 dev workbooks: the uranium table (its two totals) and an Iowa table of county
+  sales by business group, where one county's total (Adair, two of its twelve groups "S") becomes a total; the other
+  99 county totals there stay lines, their shown figures 12 to 26 percent short (half their groups suppressed), past
+  any bound a chance tie allows. No question reads that table. On HiTab's 1,486 train and dev tables (never test) it
+  makes 6 totals, each a total over "x", "f" or "-" cells (Canada over its provinces, four times; a "total" of shares
+  over suppressed ones; the thirty leading institutions), and no other line; written first without the two
+  conditions on a mark it also took a band of units and a column of regression estimates, which the conditions
+  leave as they were. On WikiTableQuestions' 2,108 tables it makes one total, the Duma table's "TOTAL" over parties
+  some of whose seats are "–", and no other line.
+- **Measured**: in the same gate, no answer moved. On fresh dev the kept replay reads the uranium questions on the
+  corrected lines, 3 won and none lost against main's re-kept reference: the three foreign countries that delivered
+  the most in 2024 (Canada, Kazakhstan, Australia; asked back before), the number with 2024 deliveries over 1,000
+  (7; marked likely wrong before) and the 2021 total over those above 5,000 (36,491; wrong under a correct mark
+  before). The mean of 2025's non-zero deliveries stays wrong (the reading takes no "non-zero") and its mark moves
+  from likely wrong to likely correct, as does a question on another tab of the Iowa workbook (the average over the
+  Building Materials Group; wrong on both sides, its reading unchanged, the options beside it changed). Fresh dev
+  469 -> 472 right of 622, unmarked wrong 62 -> 63; messy, the WikiTableQuestions sample, DataBench dev and the demo
+  set move no label.
+- Tests: `tests/test_sheet_compile.py` `test_a_published_total_over_withheld_cells_is_a_total` (positive; contrasts:
+  no cell withheld, ten percent over, a total under the shown sum, a digit-free header over the figures, a band of
+  units between two blocks (HiTab 978), a column of regression estimates with negative figures (HiTab 2198); each of
+  the last two fails on the rule without its condition).
+
 ## A reading the reader decides is the answer, whatever it reads (2026-12-09)
 
 The owner's decision (2026-12-09): "Yes, numbers kept: Allow the edits. Numbers still come back as numbers, not text.

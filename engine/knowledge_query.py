@@ -55,7 +55,7 @@ from engine.numeric import parse_decimal
 from engine.sql_expansion import SHARE_WORDS
 from engine.sql_schema import SchemaGraph, canon, is_surrogate_key
 from engine.query_contract import (DROPPED_PART_MODEL, QUANTITY_WORDS, UNMATCHED_NAMES_MODEL, UNREADABLE_MEASURE_MODEL, Coverage, lexical_words,
-                                   unreadable_measure_violation, unreadable_operand)
+                                   figured_cells, unreadable_measure_violation, unreadable_operand)
 from engine import request_timing
 
 # The order a non-geo entity lookup breaks a tie in: the name's primary entity, then the lowest numeric QID.
@@ -1394,6 +1394,47 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
             return True
         return any(fold(column.name) == fold(name) for table in prepared.catalog.tables for column in table.columns)
 
+    @staticmethod
+    def _compiled_numbers(norm, name):
+        """Whether every column of the request's workbook the sheet compiler names ``name`` is a column of numbers, its
+        cells that are no number set apart by kind (engine/sheet/compiler.py _type_column). False where it names none,
+        or the workbook cannot be compiled."""
+        from engine.prepared import prepared_workbook
+        from engine.program.semantics import fold
+        from engine.sheet.names import V_NUMBER
+        try:
+            _key, prepared = prepared_workbook(norm)
+        except Exception as error:                       # noqa: BLE001 - the refusal stands
+            print(f"workbook not compiled for a column's type: {type(error).__name__}", flush=True)
+            return False
+        kinds = [column.kind for table in prepared.catalog.tables for column in table.columns if fold(column.name) == fold(name)]
+        return bool(kinds) and all(kind == V_NUMBER for kind in kinds)
+
+    @classmethod
+    def _measure_refusal(cls, norm, question, graph, reader_only):
+        """The refusal of a total or average whose named column holds cells that are no number
+        (query_contract.unreadable_measure_violation), or None where it is not made."""
+        unreadable = unreadable_measure_violation(question, graph)
+        if not unreadable:
+            return None
+        operand = unreadable_operand(question, graph)[0]
+        if not cls._compiled_column(norm, operand):
+            # The name is the sheet's title, which the request's first line holds over its real header: no column,
+            # and the cells under it are the sheet's labels. "Which state had the highest monthly average number of
+            # total TANF recipient families" was refused naming the 59 states under "TANF: Total Number of Families"
+            # as values that are no numbers (fresh dev as served, 2026-11-28).
+            return None
+        if reader_only and not figured_cells(graph, operand) and cls._compiled_numbers(norm, operand):
+            # The reader decided the question (engine.routing.reader_decides) over the sheet compiler's column, a column
+            # of numbers whose cells that say a value is withheld or missing ("(D)", "Suppressed", "N/A", "-": no digit)
+            # stand apart from its numbers: no world route reads the measure, and a total of the numbers leaves no
+            # amount out. A cell that holds a figure ("118 (accounting says 11800)") still refuses, and so does every
+            # such cell where the world routes would read the measure. Government sheets hold such cells by the
+            # thousand (fresh dev's 172 workbooks: 37,047 in their columns of numbers), and the never-read set's read
+            # of 2026-12-10 asked 23 of 1,774 questions back with this refusal (which cells, its wall does not say).
+            return None
+        return unreadable
+
     def serve(self, tables, question, as_of=None, schema=None, explicit_fks=(), dataset_semantics=(),
               reader_only=False):
         """Hybrid structured+semantic retrieval when the question has a free-text predicate AND the data has a
@@ -1412,13 +1453,7 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         # measure with read_op_all, which counted the rows when the named column was text ("total amount in France"
         # was 5 orders) and totaled a saved reference's `estimated amount` beside it (2026-10-09).
         graph = SchemaGraph.from_planner(sch, fks)
-        unreadable = unreadable_measure_violation(question, graph)
-        if unreadable and not self._compiled_column(norm, unreadable_operand(question, graph)[0]):
-            # The name is the sheet's title, which the request's first line holds over its real header: no column,
-            # and the cells under it are the sheet's labels. "Which state had the highest monthly average number of
-            # total TANF recipient families" was refused naming the 59 states under "TANF: Total Number of Families"
-            # as values that are no numbers (fresh dev as served, 2026-11-28).
-            unreadable = None
+        unreadable = self._measure_refusal(norm, question, graph, reader_only)
         if unreadable:
             return {"question": question, "as_of": as_of, "clarify": True, "reason": unreadable,
                     "result": None, "error": None, "model": UNREADABLE_MEASURE_MODEL}

@@ -983,6 +983,42 @@ def test_a_sheets_title_is_no_column_for_the_unreadable_measure_refusal():
     assert KnowledgeQuery._compiled_column(plain, "amount"), "a text amount under its own header is still refused by name"
 
 
+def test_a_decided_total_over_withheld_cells_is_answered_not_refused():
+    """The never-read set's read (2026-12-10) asked 23 of 1,774 questions back with "the named measure is not numeric".
+    US government sheets withhold values with cells that hold no digit ("(D)", "Suppressed"; fresh dev's 172 workbooks
+    hold 37,047 in their columns of numbers). One makes the planner's column text, and the total was refused even where
+    the reader had decided the question over the sheet compiler's column of numbers, which sets such cells apart. Where
+    the reader decided (reader_only) and no cell of a column of that name holds a figure, the refusal is not made. A
+    figured cell, on the same tab or on another tab's column of the same name, still refuses, and so does a withheld
+    cell wherever the world routes or compose would read the measure."""
+    # Negative, compose: its own refusal is unchanged; a withheld amount is still no number to total there.
+    run = _run("total amount of GBP orders in Europe", world=ORDERS_WORLD, tables=(_orders_sheet(amount_of_101="(D)"),))
+    assert run.get("clarify") and run["answer"] is None and "'(D)'" in run["reason"], run
+    _needs_the_reader()
+    from engine.knowledge_query import KnowledgeQuery
+    from engine.sql_schema import SchemaGraph
+    from engine.tables import normalize_tables
+
+    def sheet(california, name="establishments"):
+        return {"name": name, "columns": ["State", "Establishments", "Employees"], "rows": [
+            ["Alabama", "1,204", "35,120"], ["Alaska", "(D)", "4,410"], ["Arizona", "2,310", "61,045"],
+            ["Arkansas", "877", "Suppressed"], ["California", california, "402,118"], ["Colorado", "2,005", "55,780"]]}
+
+    def refusal(sheets, question, reader_only=True):
+        norm = normalize_tables(sheets)
+        return KnowledgeQuery._measure_refusal(norm, question, SchemaGraph.from_tables(norm, ()), reader_only)
+
+    total, average = "What is the total establishments across all states?", "What is the average employees per state?"
+    withheld = [sheet("12,450")]
+    assert refusal(withheld, total) is None and refusal(withheld, average) is None
+    # Negative: a question the reader left undecided goes on to the world routes, which read the planner's text column.
+    assert "'(D)'" in refusal(withheld, total, reader_only=False)
+    # Contrast on the same sheet: a cell holding a figure is an amount the total would leave out.
+    assert "11800" in refusal([sheet("118 (accounting says 11800)")], total)
+    # Two tabs with a column of the name: the refusal reports the first one's cells, and the second's figure refuses.
+    assert refusal([sheet("12,450"), sheet("118 (accounting says 11800)", "establishments 2025")], total)
+
+
 def test_serving_hands_an_own_data_composition_to_the_planner():
     """The compose host let compose own any plan with a composition op whenever a request carried an analysis
     context, which every served request does; the Spider evaluator asks route() alone. On Spider DEV that
@@ -1334,6 +1370,7 @@ TESTS = [
     test_a_question_the_reader_decides_skips_the_world_lookup,
     test_a_world_routes_failure_never_takes_the_place_of_the_uploads_answer,
     test_a_sheets_title_is_no_column_for_the_unreadable_measure_refusal,
+    test_a_decided_total_over_withheld_cells_is_answered_not_refused,
     test_a_threshold_on_an_aggregate_compares_numbers,
     test_named_input_value_filters_directly_without_world_model,
     test_named_input_value_filters_even_when_world_available,

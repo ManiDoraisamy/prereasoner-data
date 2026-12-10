@@ -9,6 +9,51 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Withheld cells: a decided total over them is answered, a line of them is a record, a total over them is a total. No answer moved on the gate sets; fresh dev 3 won, none lost (2026-12-10)
+
+US government sheets withhold values in their columns of numbers with cells that hold no digit ("Suppressed", "(D)",
+"W", "x"). Three changes read them (DECISIONS.md, 2026-12-10, three entries): the unreadable-measure refusal is not
+made where the reader decided the question and no cell of the column holds a figure (`engine/knowledge_query.py`
+`_measure_refusal`, `engine/query_contract.py` `figured_cells`); a line whose every value is withheld, between two
+records, is a record, not a header (`engine/sheet/line_roles.py` `_withheld_records`); a published total over withheld
+cells ties the lines it adds up when the figures shown fall short of it by at most `NEAR_TIE_SHARE`
+(`engine/sheet/line_facts.py` `short_by_withheld`).
+
+Measured with the three together on c6d92515 against main f3d54a64 (no served file differs between the two; the
+commits between them change tests only), the keep gate `regress/sets/gates/2026-12-10-2026-12-10-cloud-withtot2.json`:
+
+| set | main | candidate | won | lost | unmarked wrong |
+|---|---|---|---|---|---|
+| wtq-fresh3 (1,000), first answers | 762 | 762 | 0 | 0 | 120 -> 120 |
+| DataBench training's unread (368; 262 within the upload limit: 210 and 210, the evaluations entry of the same date) | 284 | 284 | 0 | 0 | 50 -> 50 |
+| hitab-judge (296) | 229 | 229 | 0 | 0 | 23 -> 23 |
+| the judge half (296), first answers | 194 | 194 | 0 | 0 | 51 -> 51 |
+| the judge half, after the owed retry | 216 | 216 | 0 | 0 | |
+
+The cloud sets ran on Cloud Build (`regress/results/public/2026-12-10-cloud-main-f3d5`, `2026-12-10-cloud-withtot2`; the archive's group `records-20261210`);
+the judge half through the served entry as the sidebar sends it, totals only (`regress/sets/frozen_reads/`
+`2026-12-10-judge-main-f3d54a64.json`, `2026-12-10-judge-withtot.json`). The dev reference, re-kept on main first
+(`--record --keep`, no label moved on any set), and kept with the change:
+
+| dev set | main | candidate | won | lost | unmarked wrong |
+|---|---|---|---|---|---|
+| fresh dev (622) | 469 | 472 | 3 | 0 | 62 -> 63 |
+| messy (120) | 106 | 106 | 0 | 0 | 2 -> 2 |
+| WikiTableQuestions sample (300) | 239 | 239 | 0 | 0 | 22 -> 22 |
+| DataBench dev (300) | 263 | 263 | 0 | 0 | 13 -> 13 |
+| demo (91) | 87 | 87 | 0 | 0 | 0 -> 0 |
+
+The three won are the uranium table's (its "Total Foreign" and "Total Purchases" no longer read as countries); two
+answers wrong on both sides lose their mark (the mean of 2025's non-zero deliveries, whose reading takes no
+"non-zero", and the Iowa workbook's average over the Building Materials Group, whose reading is unchanged). An
+accuracy gain on one dev workbook, none on the gate sets.
+
+Line by line, where the sheet rules fire: the withheld record on none of the 330 dev workbooks and none of
+WikiTableQuestions' 2,108 tables (2 lines of the line model's 2,077 labelled tabs, both labelled no header); the
+withheld total on 2 dev workbooks (the uranium table's two totals, one Iowa county's total), 6 of HiTab's 1,486 train
+and dev tables (each a total over "x", "f" or "-" cells) and 1 WikiTableQuestions table (the Duma's "TOTAL"). The
+never-read set's 23 questions the refusal asked back are counted in its next read.
+
 ## The evaluation reads a workbook as the Sheets add-on does: a tab past a limit is left out rather than the workbook refused, and hidden tabs are not sent. On the never-read set main af0b000a's errors 82 -> 59 and its first answers 1,195 -> 1,198; the 57 left are workbooks the add-on reads no tab of. A measurement correction, not an accuracy gain (2026-12-10)
 
 `--upload sidebar` now runs the add-on's own plan and read (`regress/upload_sheets.js sidebar`, `DECISIONS.md` same

@@ -388,6 +388,29 @@ def unit_of(most: int) -> float:
     return 10.0 ** -most if most <= PLACES_MOST else 0.0
 
 
+def says_no_figure(cell) -> bool:
+    """A cell standing where its column holds figures that holds no digit: a mark that the value is withheld or missing
+    ("(D)", "Suppressed", "N/A", "-"), never a figure of its own."""
+    return cell.kind in (V_TEXT, V_MARKER) and not any(ch.isdigit() for ch in str(cell.raw if cell.raw is not None else cell.value))
+
+
+def short_by_withheld(total: float, value: float, withheld: int) -> bool:
+    """A published total over cells the sheet withholds: the figures shown add up to less than it, by what the withheld
+    cells hold, and by at most NEAR_TIE_SHARE of it ("Total Foreign" 44,263 over 22 countries, eight of them "W", whose
+    shown figures add up to 44,143). Only where its column holds a withheld cell among the lines it adds up and no
+    negative figure (``withheld`` is 0 otherwise: a column of gains and losses, or of a model's estimates, falls short
+    of nothing): elsewhere a total ties to the cent or within rounding (sums_to)."""
+    return withheld > 0 and value > 0 and 0 < value - total <= NEAR_TIE_SHARE * value
+
+
+def _marks(line: dict, figured: dict[int, int]) -> list[int]:
+    """The columns where a line writes a withheld mark (says_no_figure) in place of a figure: under the column's first
+    figure (``figured``, never a header over it) and right of a text that names the line's record ("France", "W", "W"),
+    so never a band of units over the lines under it ("| dollars |" between two blocks of means)."""
+    named = min((c for c, cell in line.items() if cell.kind == V_TEXT), default=None)
+    return [c for c, cell in line.items() if named is not None and c > named and figured.get(c, 0) and says_no_figure(cell)]
+
+
 def sums_to(total: float, value: float, cells: int, unit: float) -> bool:
     """A figure equals a sum of cells: to the cent; or within what rounding each published cell to its unit (``unit``:
     a whole number, a tenth, a hundredth, the unit of the most decimal places the cells and the figure are written
@@ -411,6 +434,10 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
     whole_counted: dict[int, int] = {}
     written: dict[int, int] = {}            # the most decimal places of each column's cells summed since the last tie
     whole_written: dict[int, int] = {}
+    withheld: dict[int, int] = {}           # withheld marks (_marks) since the last tie
+    whole_withheld: dict[int, int] = {}
+    signed: set[int] = set()                # columns with a negative figure since the last tie
+    whole_signed: set[int] = set()
     closed = False     # a subtotal has closed a block since the last total
     shapes = grid.shapes or {}
     for r in order:
@@ -421,7 +448,8 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
         # block's total, whatever it equals; a formula sum is read as one by the formula rules
         running_cells = {c for c in numbers if (shape := shapes.get((r, c))) is not None and shape.kind != FX_AGG_COLUMN}
         tied = [c for c, v in numbers.items() if v and c not in running_cells and counted.get(c, 0) >= 2
-                and sums_to(running.get(c, 0.0), v, counted[c], unit_of(max(written.get(c, 0), places(v))))]
+                and (sums_to(running.get(c, 0.0), v, counted[c], unit_of(max(written.get(c, 0), places(v))))
+                     or short_by_withheld(running.get(c, 0.0), v, 0 if c in signed else withheld.get(c, 0)))]
         hits = sum(1 for c in tied if counted[c] >= BLOCK_TIE_CELLS)
         if hits < fewest and len(tied) >= PAIR_TIE_FIGURES and len(tied) == sum(1 for c, v in numbers.items() if v and c not in running_cells):
             hits = len(tied)     # the sum of two lines on every one of many figures at once is no chance
@@ -430,7 +458,7 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
             ties[r] = max(hits, 1)
             if spans is not None and block:
                 spans[r] = (min(block), max(block))
-            running, counted, written, closed, block = {}, {}, {}, True, []
+            running, counted, written, withheld, signed, closed, block = {}, {}, {}, {}, set(), True, []
             continue
         # the block's first line printed again at its end: each ties the lines between them
         twin = {c: cell.value for c, cell in grid.rows[block[0]].items() if cell.kind == V_NUMBER} if len(block) > BLOCK_TIE_CELLS else None
@@ -441,19 +469,26 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
                 ties[r] = ties[block[0]] = hits
                 if spans is not None:
                     spans[r] = spans[block[0]] = (min(block[1:]), max(block[1:]))
-                running, counted, written, closed, block = {}, {}, {}, True, []
+                running, counted, written, withheld, signed, closed, block = {}, {}, {}, {}, set(), True, []
                 continue
         if closed:
             hits = sum(1 for c, v in numbers.items() if v and c not in running_cells and whole_counted.get(c, 0) >= BLOCK_TIE_CELLS
-                       and sums_to(whole.get(c, 0.0), v, whole_counted[c], unit_of(max(whole_written.get(c, 0), places(v)))))
+                       and (sums_to(whole.get(c, 0.0), v, whole_counted[c], unit_of(max(whole_written.get(c, 0), places(v))))
+                            or short_by_withheld(whole.get(c, 0.0), v, 0 if c in whole_signed else whole_withheld.get(c, 0))))
             long = any(v and c not in running_cells and _long_tie(whole.get(c, 0.0), v, whole_counted.get(c, 0)) for c, v in numbers.items())
             if (hits >= fewest and hits * 2 >= len(numbers)) or long:
                 ties[r] = max(hits, 1)
-                running, counted, written, block = {}, {}, {}, []     # the whole sum runs on: a wider total may follow ("states", "states and territories", "total")
+                running, counted, written, withheld, signed, block = {}, {}, {}, {}, set(), []     # the whole sum runs on: a wider total may follow ("states", "states and territories", "total")
                 continue
         if numbers:
             block.append(r)
+        for c in _marks(grid.rows[r], whole_counted):
+            withheld[c] = withheld.get(c, 0) + 1
+            whole_withheld[c] = whole_withheld.get(c, 0) + 1
         for c, v in numbers.items():
+            if v < 0:
+                signed.add(c)
+                whole_signed.add(c)
             running[c] = running.get(c, 0.0) + v
             whole[c] = whole.get(c, 0.0) + v
             if v:

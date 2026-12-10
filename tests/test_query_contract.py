@@ -214,6 +214,26 @@ def test_a_negated_comparative_is_a_bound_and_not_an_exclusion():
         assert not EXCLUSION_CUES.search(f"people not {word} than 35"), word
 
 
+
+def test_a_cell_holding_no_digit_holds_no_figure_and_every_column_of_the_name_is_read():
+    """A total over a column of numbers that leaves out a withheld cell ("(D)", "Suppressed") leaves no amount out; one
+    that leaves out "118 (accounting says 11800)" does (query_contract.figured_cells). Every column of the name counts:
+    unreadable_operand reports the first such column's cells, and a second tab's figured cell must still be found."""
+    from engine.query_contract import figured_cells
+    from engine.tables import csv_table
+
+    def tab(name, cell):
+        return csv_table("\n".join(["state,establishments", "Alabama,1204", "Alaska,(D)", f"Arizona,{cell}",
+                                    "Arkansas,Suppressed"]), name)
+
+    assert figured_cells(SchemaGraph.from_tables([tab("a", "2310")], ()), "establishments") == []
+    assert figured_cells(SchemaGraph.from_tables([tab("a", "N/A")], ()), "establishments") == []
+    figured = "118 (accounting says 11800)"
+    assert figured_cells(SchemaGraph.from_tables([tab("a", f'"{figured}"')], ()), "establishments") == [figured]
+    assert figured_cells(SchemaGraph.from_tables([tab("a", "2310"), tab("b", f'"{figured}"')], ()), "establishments") == [figured]
+    # Negative: another column's figure is not this one's.
+    assert figured_cells(SchemaGraph.from_tables([tab("a", "2310")], ()), "state") == []
+
 TESTS =[value for name, value in globals().copy().items() if name.startswith('test_') and callable(value)]
 
 if __name__ == '__main__':

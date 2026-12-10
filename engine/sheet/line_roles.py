@@ -3,7 +3,7 @@ from __future__ import annotations
 
 
 from engine.sheet.grid import Grid
-from engine.sheet.line_facts import LABEL_VALUE, OVER_TIE_FIGURES, LineFacts, _no_chance, line_facts, places, sums_to, unit_of
+from engine.sheet.line_facts import LABEL_VALUE, OVER_TIE_FIGURES, LineFacts, _no_chance, line_facts, places, says_no_figure, sums_to, unit_of
 from engine.sheet.line_model import final_scores, line_features, load_model
 from engine.sheet.names import (BAND, HEADER, NOTE, RECORD, S_ABOVE_TABLE, S_ALONE_AFTER_GAP, S_ALONE_AFTER_TOTAL, S_ALONE_BEFORE_HEADER, S_ALONE_LIKE_BAND, S_ALONE_OVER_INDENTED, S_ALONE_OVER_PARTS, S_ALONE_OVER_REPEATS, S_ALONE_STYLED, S_ARITHMETIC_TIE, S_AUTOFILTER_TOP, S_BELOW_TABLE, S_FIGURES, S_FORMULA_CLOSES_BLOCK,
                                 S_FORMULA_COMPUTED, S_FORMULA_TOTAL, S_FROZEN_LAST, S_GROUP_TIE, S_JOINED_ABOVE, S_JOINED_BELOW, S_LABEL_VALUE, S_MERGED_OVER_COLUMNS, S_MODEL, S_NAMES_BODY, S_SPANNED_KEY, S_STYLE_OF_HEADER, S_TEXT_LINE, TITLE, TOTAL,
@@ -167,6 +167,42 @@ def _records_under_the_header(heads: dict[int, list[str]], grid: Grid, facts: di
         while facts[top].prev in heads and top - facts[top].prev <= 2:
             top = facts[top].prev
         if top != r and (_a_year_over_the_key(grid, top, r) or _names_apart(grid, top, r) and _shaped_like_the_record_below(grid, facts, r, below)):
+            del heads[r]
+    return heads
+
+
+def _withheld_records(heads: dict[int, list[str]], grid: Grid, facts: dict[int, LineFacts], printed: dict[int, list[str]]) -> dict[int, list[str]]:
+    """A line read as a header alone, between a record of figures under a header and the next record of figures, that
+    holds no digit, fills no column those two lines leave empty, names its record where they name theirs (a text where
+    both hold one), and writes a mark where both hold a figure, is a record whose values are withheld ("Alaska", "(D)",
+    "Suppressed", "(D)" between Alabama's figures and Arizona's), when its marks are no names: one is written twice
+    across its columns, or stands in its column among figures on another line. A header names each column apart, once.
+    Read as a header, such a line split its table in two and every line above it fell out of the answer ("the total
+    establishments of all states" left Alabama out). On the line model's 2,077 labelled tabs it takes out 2 lines, both
+    labelled no header, and no labelled header."""
+    heads = dict(heads)
+    for r in sorted(heads):
+        f = facts[r]
+        above, below = f.prev, f.next
+        if (any(signal in _PROTECTED for signal in heads[r]) or above != r - 1 or below != r + 1 or above in heads or below in heads
+                or above in printed or below in printed or not any(h < above for h in heads)
+                or f.number or f.date or f.period or not facts[above].real_figures or not facts[below].real_figures):
+            continue
+        line, up, down = grid.rows[r], grid.rows[above], grid.rows[below]
+        if any(c not in up and c not in down for c in line) or any(any(ch.isdigit() for ch in str(cell.value)) for cell in line.values()):
+            continue
+        figured = [c for c in sorted(line) if c in up and c in down and up[c].kind == V_NUMBER and down[c].kind == V_NUMBER]
+        if not figured or not all(says_no_figure(line[c]) for c in figured):
+            continue
+        if not any(c in up and c in down and up[c].kind == down[c].kind == cell.kind == V_TEXT for c, cell in line.items()):
+            continue        # it names no record where the lines around it name theirs: group labels over blocks of figures
+        marks = [str(line[c].value).strip().casefold() for c in figured]
+        repeated = len(marks) > len(set(marks))
+        recurs = not repeated and any(
+            x != r and c in grid.rows[x] and str(grid.rows[x][c].value).strip().casefold() == str(line[c].value).strip().casefold()
+            and any(cell.kind == V_NUMBER for cell in grid.rows[x].values())
+            for c in figured for x in grid.rows)
+        if repeated or recurs:
             del heads[r]
     return heads
 
@@ -543,6 +579,7 @@ def header_lines(grid: Grid, facts: dict[int, LineFacts], printed: dict[int, lis
     _name_unnamed_bodies(heads, facts, printed, scores)
     heads = grow_blocks(heads, facts, printed, scores)
     heads = _records_under_the_header(heads, grid, facts, printed)
+    heads = _withheld_records(heads, grid, facts, printed)
     _clear_filter_range(heads, grid)
     return heads
 

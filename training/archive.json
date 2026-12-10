@@ -1141,6 +1141,26 @@
    "restore": "archive",
    "weights": "only"
   },
+  "records-20261210": {
+   "bytes": 19295543,
+   "exclude": [],
+   "files": 34,
+   "note": "RESULTS.md's two entries of 2026-12-10 (the withheld-cells keep gate; the evaluations refusing what the engine refuses): the cloud public runs of main f3d54a64 and the withheld-cells candidate, land-c14's DataBench test runs (engine alone and served) and keep-gate sets, fresh dev through the served entry as the sidebar sends it on land-c14 and main af0b000a, and scripts/rescore_limits.py, which prints every corrected figure; NOTE.md says what each holds",
+   "packed": "2026-12-10",
+   "packed_from": [
+    "prereasoner-scratch/records-20261210"
+   ],
+   "parts": [
+    {
+     "bytes": 1858303,
+     "path": "records-20261210/part-0000.tar.zst",
+     "revision": "91082c4b3b7a6f991c9757a70d0b8ef23d8c1a93",
+     "sha256": "d0146a60498528b550aa6326844afd40bc55a268d3a97ec6c2e1f9fcd5a270fe"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "review-20261208": {
    "bytes": 728754,
    "exclude": [
