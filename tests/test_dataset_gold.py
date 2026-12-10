@@ -25,8 +25,14 @@ def main():
     assert grade_answer({'result':{'columns':['amount'],'rows':[[3],[4]]}},3) is not None
     assert grade_answer({'result':{'columns':['customer','extra'],'rows':[['A',1]]}},
                         {'columns':['customer'],'rows':[['A']]}) is None
-    assert grade_answer({'result':{'columns':['wrong'],'rows':[['A']]}},
-                        {'columns':['customer'],'rows':[['A']]}) is not None
+    # A table gold is checked by its values, whatever the answer names the column (owner, 2026-12-09): the own-data
+    # path names a column the request's links reach as the request does ("hospital → country" for "country").
+    assert grade_answer({'result':{'columns':['highest hospital → country', 'transfers'],'rows':[['United States', 12]]}},
+                        {'columns':['country'],'rows':[['United States']]}) is None
+    assert grade_answer({'result':{'columns':['country'],'rows':[['Canada']]}},
+                        {'columns':['country'],'rows':[['United States']]}) is not None
+    assert grade_answer({'result':{'columns':['country'],'rows':[['United States'],['Canada']]}},
+                        {'columns':['country'],'rows':[['United States']]}) is not None
     fx_item = {
         'expected': 1925, 'fx': True, 'response': {
             'result': {'columns': ['total'], 'rows': [[1925]]},
@@ -81,7 +87,7 @@ def main():
             'result': converted['answer'], 'assistant_reply': sent,
             'currency': {'status': 'satisfied', 'realization': 'converted', 'target': 'USD'},
         }})['passed'] is True, (prose, sent)
-    print('dataset gold: 29 checks passed')
+    print('dataset gold: 30 checks passed')
 
 
 if __name__=='__main__':

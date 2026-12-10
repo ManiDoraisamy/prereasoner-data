@@ -155,9 +155,9 @@ full own-data pipeline (ingest → schema → `_serve_ast` → guard → execute
 answer plus the winning candidate. `_serve_ast` calls `select_query`, the one own-data selection
 also used by decomposition leaves, the Spider evaluator, and the offline regression gate. The compose
 host's probe (`engine/decomposition.search_probe`) reads its first stage, `search_pool`, to decide
-whether the question is compound, and otherwise selects, so routing can ask whether the upload answers
-the question alone (`engine/routing.upload_answers_alone`: the choice decided a reading and it takes no
-column the request's links reach in the knowledgebase):
+whether the question is compound, and otherwise selects, so routing can ask whether the reader decided
+the question (`engine/routing.reader_decides`: the choice decided a reading, which is the answer whatever
+it reads, the upload's columns or those the request's links reach in the knowledgebase):
 
 ```python
 from engine.encoder_overlay import EncoderQuery

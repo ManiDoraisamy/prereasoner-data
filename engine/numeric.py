@@ -159,6 +159,21 @@ def canonical_decimal(value: Decimal) -> str:
     return text
 
 
+class DecimalText(str):
+    """An exact number as an answer prints it (its canonical decimal text) that keeps the number: every rule that reads
+    an answer's cells as text reads it as before (a group's spelling, the sheet's own writing of a figure, a verdict),
+    and the wire carries it as the number it is (``wire_value``). The own-data path printed its figures as text and
+    the wire carried them as strings, "180" where the world routes answered 180 (owner, 2026-12-09: numbers come back
+    as numbers)."""
+
+    __slots__ = ("decimal",)
+
+    def __new__(cls, value: Decimal):
+        text = super().__new__(cls, canonical_decimal(value))
+        text.decimal = value
+        return text
+
+
 def coerce_numeric(value: Any, affinity: str) -> int | Decimal | None:
     if value is None:
         return None
@@ -192,6 +207,8 @@ def wire_decimal(value: Decimal) -> int | float | str:
 
 
 def wire_value(value: Any) -> Any:
+    if isinstance(value, DecimalText):
+        return wire_decimal(value.decimal)
     return wire_decimal(value) if isinstance(value, Decimal) else value
 
 

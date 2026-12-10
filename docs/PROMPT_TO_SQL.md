@@ -138,4 +138,4 @@ the same deterministic plan. See [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
 | Programs, their typed AST and plan | `engine/program/language.py`, `decoder.py`, `lowering.py` |
 | The selection record | `engine/sql_rank.py` · `PoolSelection` |
 | Serving entry point (select, plan, execute) | `engine/tables.py` · `select_query`, `_serve_ast`, `serve` |
-| Own-data vs. world routing | `engine/routing.py` · `route`, `compose_owns`, `upload_answers_alone` |
+| Own-data vs. world routing | `engine/routing.py` · `route`, `compose_owns`, `reader_decides` |

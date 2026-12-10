@@ -1395,13 +1395,13 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         return any(fold(column.name) == fold(name) for table in prepared.catalog.tables for column in table.columns)
 
     def serve(self, tables, question, as_of=None, schema=None, explicit_fks=(), dataset_semantics=(),
-              upload_alone=False):
+              reader_only=False):
         """Hybrid structured+semantic retrieval when the question has a free-text predicate AND the data has a
         free-text column AND it is not an aggregate AND it filters by a place of the world that the sheet's cells
         connect to ("who ordered a trench coat in France": the world filter is the search's point); otherwise delegate to EntityQuery
         (which uses the unified operator via read_op_all). Any hybrid error falls back to EntityQuery so the world path
-        never hard-fails. ``upload_alone``: the reader decided a reading that takes nothing from the world
-        (engine.routing.upload_answers_alone), so no world route here or below is consulted. The search stands in
+        never hard-fails. ``reader_only``: the reader decided the question (engine.routing.reader_decides), or a world
+        route already failed it (engine/knowledge.py), so no world route here or below is consulted. The search stands in
         for no undecided answer: one the own-data path holds very likely wrong is served with that mark and owed its
         retry (engine/retry.py), where until 2026-11-28 the search took it and returned rows by similarity with no
         mark, or an error (5 of the first 80 WikiTableQuestions dev questions as served, none right)."""
@@ -1423,7 +1423,7 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
             return {"question": question, "as_of": as_of, "clarify": True, "reason": unreadable,
                     "result": None, "error": None, "model": UNREADABLE_MEASURE_MODEL}
         is_agg = self.read_op_all(question, sch) is not None
-        if is_agg and schema and not upload_alone:                    # NON-GEO world join over synchronized facts
+        if is_agg and schema and not reader_only:                    # NON-GEO world join over synchronized facts
             ngp = None
             try:
                 ngp = self._nongeo_plan(norm, question, sch)
@@ -1440,7 +1440,7 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         own = [] if is_agg else self._own_value_matches(question, norm)
         drop = ([cr[2]] if cr else []) + [value for _table, _column, value in own]
         pred = "" if is_agg else semantic_predicate(question, drop, sch, closed)
-        plan = next((p for p in (self._table_plan(t) for t in norm) if p), None) if pred and not upload_alone else None
+        plan = next((p for p in (self._table_plan(t) for t in norm) if p), None) if pred and not reader_only else None
         # Only where the question filters by a place of the world (``cr``): a value the upload's own cells hold
         # ("who ordered a trench coat in Paris", "previous to Tom Andrews who was elected?") is the reader's to read,
         # and with no decided reading its answer is marked very likely wrong and retried. The search took such a
@@ -1474,7 +1474,7 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         res = verify_nonempty(
             EntityQuery.serve(self, tables, question, as_of=as_of, schema=schema,
                               explicit_fks=explicit_fks, dataset_semantics=dataset_semantics,
-                              upload_alone=upload_alone), question)
+                              reader_only=reader_only), question)
         if isinstance(res, dict) and res.get("decomposition_required"):
             return {
                 "question": question,

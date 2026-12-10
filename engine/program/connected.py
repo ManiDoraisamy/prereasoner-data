@@ -51,8 +51,8 @@ class Reach:
 # are the ones the world routes read (engine/knowledge_compose.py ENTITY_ATTRS): a city's country and population, a
 # country's continent, currency and population, a state's country, continent and population (knowledgebase."States",
 # by name), an element's symbol, atomic number and mass (knowledgebase."Elements", by name). With them in the workbook
-# the reader can say a question needs the world by taking one (engine/routing.py upload_answers_alone), so no word of
-# the question decides it. A city or a country can hold two rows for one key, so each join reads one row per key.
+# the reader can say a question needs the world by taking one, and its decided reading is the answer (engine/routing.py
+# reader_decides), so no word of the question decides it. A city or a country can hold two rows for one key, so each join reads one row per key.
 BRIDGE = ('LEFT JOIN (SELECT "value" AS cell, MIN({key}) AS k FROM main.{mapping} GROUP BY "value") AS b{r} '
           'ON b{r}.cell = u.{cell}')
 COUNTRY_OF = ('LEFT JOIN (SELECT "qid", MIN("name") AS name, MIN("continent") AS continent, MIN("currency") AS currency, MAX("population") AS population '

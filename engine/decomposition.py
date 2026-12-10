@@ -197,8 +197,8 @@ def search_probe(planner, tables, question) -> SearchProbe:
     A question longer than one query answers needs the decomposition proposal (``declined_compound``); the compose
     path consults that BEFORE building a composition, since a multi-goal question's surface ("top ...") can satisfy
     the compose gate and a composed top-N would answer one fragment of it. The one own-data selection
-    (``select_query``) answers a shorter one, and its decided reading tells routing whether the upload answers the
-    question alone (``engine.routing.upload_answers_alone``: it takes nothing from the world); the delegate's
+    (``select_query``) answers a shorter one, and its decided reading tells routing that the reader decided the
+    question (``engine.routing.reader_decides``: the reading is the answer, whatever it reads); the delegate's
     selection is the same answer, once per request (engine/prepared.py RequestDatabase.answered). A failed probe must not authorize a partial composed answer."""
     try:
         norm, inferred_fks = planner.ingest(tables)

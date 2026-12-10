@@ -66,16 +66,15 @@ class ComposedKnowledgeQuery:
 
     def _composed(self, tables, question, measure=False):
         """LEARNED compose gate (no lexical DEPTH regex): route to the engine when the unified encoder READS a
-        composition primitive (the head), OR the reader's likeliest reading takes a world MEASURE: a number the
-        request's links reach in the knowledgebase that the upload does not hold (``measure``: a city's population, an
-        element's atomic mass; engine/sql_rank.py PoolSelection.reaches_world). Until 2026-12-08 the world measure was
+        composition primitive (the head), OR the reading the reader holds very likely wrong takes a world MEASURE: a
+        number the request's links reach in the knowledgebase that the upload does not hold (``measure``: a city's
+        population, an element's atomic mass; engine/sql_rank.py PoolSelection.reaches_world_measure). Until 2026-12-08 the world measure was
         a word of the question ("population", "atomic number/mass": ``WORLD_MEASURES``). Plain SUM/AVG, bare group-by,
         list, and hybrid-semantic queries (no such readout) delegate to KnowledgeQuery — which itself distinguishes
         list from aggregate. No word of the question overrides it: until 2026-12-08 a question holding "distinct",
         "unique" or "different", a count word and an uploaded column's name skipped compose by those words (the
         production failure of 2026-09-14 grouped distinct order IDs by country), where the reader now decides first
-        (``serve``: a reading of the upload's own columns is the upload's answer, engine/routing.py
-        upload_answers_alone)."""
+        (``serve``: a decided reading is the answer, engine/routing.py reader_decides)."""
         if measure:
             return True
         try:
@@ -461,14 +460,14 @@ class ComposedKnowledgeQuery:
             return self.qw.serve(tables, question, as_of=as_of, schema=sub,
                                  explicit_fks=explicit_fks, dataset_semantics=dataset_semantics)
         # The reader first: the one own-data selection (engine/decomposition.py search_probe, once per request)
-        # reads the question over the upload and what the request's links reach. A reading it decides that takes
-        # nothing from the world is the upload's answer (engine.routing.upload_answers_alone), and no world route
-        # is consulted for it. The probe selects but never executes.
+        # reads the question over the upload and what the request's links reach. A reading it decides is the answer,
+        # whatever it reads (engine.routing.reader_decides), and no world route is consulted for it. The probe
+        # selects but never executes.
         from engine.currency_intent import CurrencyIntentKind, currency_intent
         from engine.deterministic.context import current_analysis_context
         from engine.decomposition import DecompositionError, search_probe
         from engine.prepared import current_database
-        from engine.routing import upload_answers_alone
+        from engine.routing import reader_decides
 
         probe = probe_failed = None
 
@@ -494,17 +493,18 @@ class ComposedKnowledgeQuery:
         # Until 2026-12-08 a question that named a world type or measure the upload has no column of ("which country
         # has the most transfers" over a sheet of hospitals) was not read first either, by those words: the reader
         # reads the columns the links reach beside the upload's own (engine/program/connected.py), so a reading that
-        # takes one says the question needs the world.
+        # takes one says the question needs the world. Until 2026-12-09 a decided reading that took one went to the
+        # world routes, which answered it with their own reading (engine.routing.reader_decides).
         if (linked and not converts and probed() is not None
-                and probe.decomposition_required is None and upload_answers_alone(probe.selection)):
+                and probe.decomposition_required is None and reader_decides(probe.selection)):
             request_timing.count("world_lookup_skipped")
             return self.qw.serve(tables, question, as_of=as_of, schema=sub, dataset_semantics=dataset_semantics,
-                                 upload_alone=True)
-        # The reader's likeliest reading, decided or very likely wrong, takes a number the links reach (a world measure
-        # the upload does not hold): evidence for a compose plan. No reading is made for it where none was made above.
+                                 reader_only=True)
+        # The reading the reader holds very likely wrong takes a number the links reach (a world measure the upload does
+        # not hold): evidence for a compose plan. No reading is made for it where none was made above.
         selection = None if probe is None else probe.selection
-        likeliest = None if selection is None else (selection.selected if selection.selected is not None else selection.erred)
-        measure = likeliest is not None and selection.reaches_world(likeliest, numbers=True)
+        erred = None if selection is None else selection.erred
+        measure = erred is not None and selection.reaches_world_measure(erred)
         if self._composed(tables, question, measure):
             # _composed is EVIDENCE (primitive-head / a world measure the reader takes) that a compose plan is worth building.
             # Ownership goes through engine.routing.route alone, as in evaluation; a plan it accepts is
@@ -531,10 +531,10 @@ class ComposedKnowledgeQuery:
                         "decomposition_required": probe.decomposition_required,
                         "model": "engine - typed AST decomposition requested",
                     }
-                # A question the upload answers alone builds no compose plan, so it needs no world lookup (where the
+                # A question the reader decides builds no compose plan, so it needs no world lookup (where the
                 # question states a currency the reader is asked here first). Serving's one caller, the world layer
                 # (engine/knowledge.py _serve), has registered the request's links, so the reader read what they reach.
-                own_data = upload_answers_alone(probe.selection)
+                own_data = reader_decides(probe.selection)
                 if own_data:
                     request_timing.count("world_lookup_skipped")
             if not own_data:

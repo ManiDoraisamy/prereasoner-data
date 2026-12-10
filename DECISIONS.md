@@ -5,6 +5,42 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A reading the reader decides is the answer, whatever it reads (2026-12-09)
+
+The owner's decision (2026-12-09): "Yes, numbers kept: Allow the edits. Numbers still come back as numbers, not text.
+The trail still shows the knowledgebase column used, with its KB badge. The 4 differently-read answers are accepted as
+the reader's reading." Until then a reading the reader decided that took a column the request's links reach in the
+knowledgebase ("city → country", "amount → USD") went to the world routes, which answered with their own reading
+(`engine/routing.py` `upload_answers_alone`, 2026-11-28). On the demo gate's 92 questions, 12 move from the world
+routes to the reader's answer, with every value the same.
+
+- **One predicate, the reader's** (`engine/routing.py` `reader_decides(selection)`): the Decisions path decided a
+  reading, answered or warned. The serving host serves it at once (`reader_only`), with no world lookup, no search and
+  no non-geo join, and asks it again before a compose plan; the Spider evaluator asks it before compose. What the
+  reader leaves undecided, and a question that states the currency it wants its answer in, still go to the world
+  routes. `upload_alone` is renamed `reader_only` on every serve that takes it. CLAUDE.md's routing note names
+  `reader_decides` (the owner approved the edit, 2026-12-10). The owner also accepted the one thinner listing ("everything
+  in France" lists the orders' items, not their lines).
+- **A world measure is evidence for a compose plan only from a reading held very likely wrong**
+  (`PoolSelection.reaches_world_measure`, which replaces `reaches_world(index, numbers)`): a decided reading never
+  reaches the gate.
+- **Numbers on the wire as numbers** (`engine/numeric.py` `DecimalText`): the own-data path prints an exact figure as
+  its canonical text, so every rule that reads an answer's cells as text reads it as before, and `wire_value` carries it
+  as the number it is (`engine/tables.py` `_run_member` sends `wire_rows`). "180" was sent where the world routes sent
+  180. A cell the sheet writes another way ("£5.00") stays as the sheet writes it, so a money total keeps its currency
+  beside it as before.
+- **The trail names and badges what the reading reads** (`engine/tables.py` `StoreNames`, `engine/deterministic/
+  service.py`; docs/SHEETS_AS_REASONING.md rules 3 and 5): a stage over the program store showed `_t0__c3_f` badged as
+  calculated, folds ("france") and "where _role = 'record' and c3_f = 'france'". Its columns now carry the request's
+  names ("city → country"), the knowledgebase's badged as Wikidata's (an amount in another currency as the European
+  Central Bank's), the upload's as the upload's, and its rows and step labels spell folds as the sheet writes them;
+  the web renderer reads a store column's header from that record. Both programs keep the store's names and folds.
+- **Suites check values** (owner): `tests/test_datasets.py` `grade_answer` checks a table gold by its columns' values,
+  whatever the answer names them ("hospital → country" for "country"); tests/test_world.py states the reader's readings
+  of the four questions it reads differently.
+- **Measured** (spider/results/RESULTS.md, 2026-12-10): a correctness and consistency change. It is not an accuracy
+  gain: no answer moved on any set never read. Against today's main it is not a latency gain either.
+
 ## No word of a question keeps it from the compose gate (2026-12-08)
 
 `engine/knowledge_compose.py` `_explicit_own_distinct_count` (2026-09-14) sent a question to the delegate, whatever the

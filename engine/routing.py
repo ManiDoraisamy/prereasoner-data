@@ -18,9 +18,9 @@ whether a value had to be world-resolved); ``route`` decides on ``world_dependen
 the presence of a ``world_join`` op alone.
 
 Primitive-head predictions (``DEPTH_PRIMS``) and a reading that takes a number the request's links reach in the
-knowledgebase (engine/sql_rank.py ``PoolSelection.reaches_world``) are EVIDENCE that a compose plan is worth
-*building*; they are never authority to *select the engine*. Whether a question needs the world at all is the
-reader's account (``upload_answers_alone``); no word of the question decides it.
+knowledgebase (engine/sql_rank.py ``PoolSelection.reaches_world_measure``) are EVIDENCE that a compose plan is worth
+*building*; they are never authority to *select the engine*. Whether the world routes answer a question at all is the
+reader's account (``reader_decides``); no word of the question decides it.
 """
 from __future__ import annotations
 import enum
@@ -43,15 +43,20 @@ class Route(enum.Enum):
     #                        the AST-vs-KnowledgeQuery split is made downstream by the delegate, not here.
 
 
-def upload_answers_alone(selection) -> bool:
-    """Whether the upload answers a question with nothing from the world, by the reader's own account: the Decisions
-    path decided one of its readings of the question, answered or warned (``selection.selected``,
-    engine/tables.py:select_query), and that reading reads no column the request's links reach in the knowledgebase
-    (engine/sql_rank.py PoolSelection.reaches_world). The path reads the upload with those columns beside its own
-    (engine/program/connected.py), so a reading that takes none of them is the reader saying the question depends on
-    no world fact, and no world route is consulted for it: not the compose plan, the knowledgebase join, the non-geo
-    lookup or the search. Serving asks it first and again before building a compose plan; the Spider evaluator asks
-    it before compose, as serving does.
+def reader_decides(selection) -> bool:
+    """Whether the reader decided the question: the Decisions path decided one of its readings, answered or warned
+    (``selection.selected``, engine/tables.py:select_query). That reading is the answer, whatever it reads: the
+    upload's own columns or the columns the request's links reach in the knowledgebase (engine/program/connected.py:
+    "city → country", "city → population"), which the path reads beside the upload's own. No world route is consulted
+    for it: not the compose plan, the knowledgebase join, the non-geo lookup or the search. Serving asks it first and
+    again before building a compose plan; the Spider evaluator asks it before compose, as serving does. The world
+    routes answer what the reader leaves undecided, and a question stating the currency it wants its answer in.
+
+    Until 2026-12-09 (``upload_answers_alone``) only a decided reading that took no reached column was served at once;
+    one that took a reached column went to the world routes, which answered with their own reading and trail. On the
+    50 dev questions whose request reaches the knowledgebase no answer moved when the decided reading was served
+    instead, and the median answer took 10.8 s where it took 13.1 s (owner, 2026-12-09: kept with numbers served as
+    numbers and the knowledgebase columns the reading takes shown with their badge in its trail).
 
     Building the compose plan first looked the upload up in the world, typing every text column of every tab, for
     32 s on an eight-tab workbook (2026-10-05). Until 2026-11-28 only compose asked the reader; the other routes took
@@ -59,11 +64,8 @@ def upload_answers_alone(selection) -> bool:
     workbooks (US government tables, a state on every line) 4 of the first 12 questions were taken that way and
     returned an error or a question back, where the path's own answer was right. Until 2026-12-08 a question that
     named a world measure ("population", "atomic number") or asked for a world type ("which country") the upload's
-    column names lacked was held from the reader by those words (``WORLD_MEASURES``, ``asked_world_types``): "What
-    was the 2020 apportionment population of California?" over a census table whose header lies under a title was
-    answered with the knowledgebase's population. The connected workbook reaches a state's population and an
-    element's atomic number and mass too, so a question that needs one is read as taking it."""
-    return selection is not None and selection.selected is not None and not selection.reaches_world(selection.selected)
+    column names lacked was held from the reader by those words (``WORLD_MEASURES``, ``asked_world_types``)."""
+    return selection is not None and selection.selected is not None
 
 
 def _ops(plan):

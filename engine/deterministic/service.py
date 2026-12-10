@@ -27,6 +27,8 @@ from engine.deterministic.plan import (
     FunctionValue,
     JunctionValue,
     LiteralValue,
+    ProjectedView,
+    ReducedView,
     SortedView,
     SpanValue,
     ViewValue,
@@ -90,10 +92,11 @@ def _filter_entities(predicate, references):
                 yield literal.value
 
 
-def _term(value, labels):
+def _term(value, labels, names=None):
     value = _operand(value)
     if isinstance(value, ColumnValue):
-        return value.column
+        named = names.column(value.table, value.column) if names is not None else None
+        return named if named is not None else value.column
     if isinstance(value, ViewValue):
         return value.name
     if isinstance(value, LiteralValue):
@@ -103,28 +106,72 @@ def _term(value, labels):
             return repr(labels.get(value.value, value.value))
         return str(value.value)
     if isinstance(value, BinaryValue):
-        return f"({_term(value.left, labels)} {value.operator} {_term(value.right, labels)})"
+        return f"({_term(value.left, labels, names)} {value.operator} {_term(value.right, labels, names)})"
     if isinstance(value, FunctionValue):
-        return f"{value.function.lower()}({_term(value.operand, labels)})"
+        return f"{value.function.lower()}({_term(value.operand, labels, names)})"
     if isinstance(value, SpanValue):
-        until = value.until if value.end is None else f"{_term(value.end, labels)} or {value.until}"
-        return f"{value.unit}s from {_term(value.start, labels)} to {until}"
+        until = value.until if value.end is None else f"{_term(value.end, labels, names)} or {value.until}"
+        return f"{value.unit}s from {_term(value.start, labels, names)} to {until}"
     return str(value)
 
 
-def _condition(predicate, labels, references):
+def _spelled(predicate, names):
+    """{a text literal a comparison holds -> its spelling in the column it is compared with}: the own-data path's
+    programs compare a column's folds ("france"); its label shows the sheet's spelling ("France"), as rule 5 shows an
+    entity's label for its stored QID."""
+    spelled = {}
+    if names is None:
+        return spelled
+    for comparison in _comparisons(predicate):
+        for side, other in ((comparison.left, comparison.right), (comparison.right, comparison.left)):
+            column, literal = _operand(side), _operand(other)
+            if (isinstance(column, ColumnValue) and isinstance(literal, LiteralValue)
+                    and isinstance(literal.value, str)):
+                shown = names.value(column.table, column.column, literal.value)
+                if shown != literal.value:
+                    spelled[literal.value] = shown
+    return spelled
+
+
+def _carried(stages) -> dict[str, dict[str, tuple[str, str]]]:
+    """{stage -> {its column -> (store table, store column)}}: a stage's column that carries a store column as it is,
+    through a filter or a sort, or as a grouping key or a projected value ("key", "value" of a stage that groups by
+    a city's fold). Its cells are spelled as the store column's (ExecutionResult.record); the own-data path's
+    grouped stages showed "paris" for Paris."""
+    out: dict[str, dict[str, tuple[str, str]]] = {}
+    for view in stages:
+        source = out.get(getattr(view, "source", None) or "", {})
+        if isinstance(view, (FilteredView, SortedView)):
+            out[view.name] = dict(source)
+            continue
+        selected = (view.group_by if isinstance(view, ReducedView) else view.values
+                    if isinstance(view, ProjectedView) else ())
+        held = {}
+        for item in selected:
+            value = _operand(item.value)
+            if isinstance(value, ColumnValue):
+                held[item.name] = (value.table, value.column)
+            elif isinstance(value, ViewValue) and value.name in source:
+                held[item.name] = source[value.name]
+        out[view.name] = held
+    return out
+
+
+def _condition(predicate, labels, references, names=None):
     """A filter's predicate as its step label names it (docs/SHEETS_AS_REASONING.md, step 4 and rule 5):
     "country = 'France'" where the program compares the stored Q142. Only a value compared with a
-    reference column is shown as a label; an uploaded 'Q1' stays 'Q1'."""
+    reference column is shown as a label; an uploaded 'Q1' stays 'Q1'. ``names`` (the own-data path's,
+    engine/tables.py StoreNames): a store column is named as the request names it ("city → country", not
+    c3_f) and a fold it is compared with is spelled as the sheet writes it."""
     if isinstance(predicate, JunctionValue):
         return f" {predicate.operator.lower()} ".join(
-            f"({_condition(child, labels, references)})" if isinstance(child, JunctionValue)
-            else _condition(child, labels, references)
+            f"({_condition(child, labels, references, names)})" if isinstance(child, JunctionValue)
+            else _condition(child, labels, references, names)
             for child in predicate.predicates
         )
     shown = labels if (_names_reference(predicate.left, references)
-                       or _names_reference(predicate.right, references)) else {}
-    return f"{_term(predicate.left, shown)} {predicate.operator} {_term(predicate.right, shown)}"
+                       or _names_reference(predicate.right, references)) else _spelled(predicate, names)
+    return f"{_term(predicate.left, shown, names)} {predicate.operator} {_term(predicate.right, shown, names)}"
 
 
 @dataclass(frozen=True)
@@ -166,6 +213,8 @@ class ExecutionResult:
     labels: Mapping[str, str] = field(default_factory=dict)
     step_labels: Mapping[str, str] = field(default_factory=dict)
     source_lineage: Mapping[str, object] | None = None
+    names: object | None = None     # the own-data path's store names (engine/tables.py StoreNames), or None
+    carried: Mapping[str, Mapping[str, tuple[str, str]]] = field(default_factory=dict)     # _carried, with names
 
     def displayed(self, step: str, rows) -> tuple[dict[str, object], ...]:
         """A stage's rows as the user sees them: a knowledgebase entity in a reference column shows its
@@ -180,6 +229,20 @@ class ExecutionResult:
             }
             for row in rows
         )
+
+    def _stored(self, columns) -> dict[str, tuple[str, str]] | None:
+        """{a stage's column -> (store table, store column)} where every column of the stage is one the own-data
+        path's store names (a stage over its program tables, `_t0__c3_f`); else None, and the stage's columns are
+        badged by the server as before (engine/provenance.py)."""
+        if self.names is None or not columns:
+            return None
+        stored = {}
+        for column in columns:
+            table, separator, name = str(column).partition("__")
+            if not separator or self.names.provenance(table, name) is None:
+                return None
+            stored[column] = (table, name)
+        return stored
 
     def output_rows(self) -> tuple[dict[str, object], ...]:
         """The output stage's rows as displayed; the Result shows these."""
@@ -198,6 +261,12 @@ class ExecutionResult:
             strict=True,
         ):
             rows = self.displayed(step, rows[:50])
+            columns = self.emission.python.manifest["view_columns"][step]
+            stored = self._stored(columns)
+            spelled = stored if stored is not None else self.carried.get(step, {})
+            if spelled and self.names is not None:
+                rows = [{column: self.names.value(*spelled[column], row.get(column)) if column in spelled
+                         else row.get(column) for column in columns} for row in rows]
             sql = statement.split(" AS ", 1)[1]
             suffix = self.emission.python.manifest["view_logical_names"][step]
             section_id = self.emission.python.manifest["view_sections"][step]
@@ -228,6 +297,8 @@ class ExecutionResult:
                     ],
                 }
             )
+            if stored is not None:
+                views[-1]["column_provenance"] = [self.names.provenance(*stored[column]) for column in columns]
         return {
             "mode": self.mode.value,
             "timings": {
@@ -262,6 +333,7 @@ class DeterministicAnalysis:
         dataset_version: str | None = None,
         knowledgebase_release: str | None = None,
         labels: Callable[[Iterable[str]], Mapping[str, str]] | None = None,
+        names=None,
     ):
         if not conversation_schema:
             raise ValueError("conversation schema must be non-empty")
@@ -271,6 +343,10 @@ class DeterministicAnalysis:
         self.knowledgebase_release = knowledgebase_release
         # Resolves knowledgebase entities ('Q142') to their labels ('France') for display only.
         self.labels = labels
+        # The own-data path's store names (engine/tables.py StoreNames): a store column as the request names it, its
+        # badge (the upload's, or the knowledgebase's for a column the request's links reach), a fold as the sheet
+        # spells it. For display only: both programs keep the store's names and folds.
+        self.names = names
 
     def emit(self) -> DualEmission:
         metadata = {
@@ -443,7 +519,8 @@ class DeterministicAnalysis:
                 with request_timing.span("deterministic_labels"):
                     labels = dict(self.labels(entities))
         step_labels = {
-            view.name: "where " + _condition(view.predicate, labels, reference[view.source]) for view in filters
+            view.name: "where " + _condition(view.predicate, labels, reference[view.source], self.names)
+            for view in filters
         }
         return ExecutionResult(
             selected,
@@ -456,4 +533,6 @@ class DeterministicAnalysis:
             labels,
             step_labels,
             source_lineage,
+            self.names,
+            _carried(stages) if self.names is not None else {},
         )

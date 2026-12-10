@@ -61,7 +61,10 @@ strip remains a flat topological list because it is a workbook navigator, not a 
 3. **No no-op sheets.** A step that neither adds a visible column nor changes the row set is not
    shown. Concretely: `combined` requires ≥2 uploaded sheets in a real join — a world lookup is
    NOT a combine; a single-sheet trail starts at the reference lookup (or at `filtered` when no
-   reference is needed).
+   reference is needed). The own-data path's trail starts at the reader's query (owner, 2026-12-09): its
+   program reads a store table that already holds each column the request's links reach in the
+   knowledgebase (`city → country`), so its first sheet shows every such column the program uses
+   beside the upload's own, each badged with its source (rules 2 and 7), and no lookup sheet is shown.
 4. **Projection may narrow, usage may not widen.** A later sheet may drop columns it no longer
    needs (`calculated` need not re-show `country`), but it may never *use* a column that no
    earlier sheet displayed (rule 2). A sort may rank by a value the previous sheet shows and keep
@@ -70,7 +73,11 @@ strip remains a flat topological list because it is a workbook navigator, not a 
 5. **Entity values display as human labels.** Reference columns store QIDs (`Q142`); displayed
    rows and step labels resolve them (`France`) via `knowledgebase."words"`. Both emitted programs
    keep the storage literal—the executed source is the proof, the label is the explanation, and
-   the step label bridges them (`where country = 'France'`).
+   the step label bridges them (`where country = 'France'`). The own-data path's store holds each
+   reached column's labels and compares text by its folds (`france`); its sheets and step labels
+   name each store column as the request does (`city → country`, never `c3_f`) and spell each fold
+   as the sheet writes it (`where city → country = 'France'`), while both programs keep the
+   store's names and folds (`engine/tables.py` `StoreNames`).
 6. **Result overlays the declared output sheet.** The output is normally the final topological stage,
    but result identity comes from the plan manifest rather than array position. A final aggregate is
    its own sheet (`total`) so a per-row `calculated` grid is never replaced by a single number.

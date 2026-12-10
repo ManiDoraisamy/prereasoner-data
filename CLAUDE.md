@@ -133,8 +133,8 @@ import and call; neither mirrors it. `route()` decides on the EXPLICIT
 world attribute/value the upload lacks), never on the presence of a `world_join` op.
 Extend `route()` in place; do not reintroduce a mirrored routing predicate in the
 evaluator. Before any world route the serving host asks the reader: a reading the one selection
-decides that takes no column the request's links reach in the knowledgebase is the upload's answer
-(`engine/routing.py:upload_answers_alone`), and no world route is consulted for it.
+decides is the answer, whatever it reads (`engine/routing.py:reader_decides`), and no world route is
+consulted for it.
 
 If this map becomes inaccurate, update it in the same change that moves
 ownership. Moving ownership means migrating all callers and deleting the old

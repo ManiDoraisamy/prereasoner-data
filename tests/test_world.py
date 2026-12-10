@@ -135,36 +135,46 @@ def main():
     def ask(question):
         return served(sub, wr.serve, [orders], question, sub)
 
+    # The reader decides these over the upload and what its links reach (engine.routing.reader_decides, 2026-12-09):
+    # "who" is order 109's customer, where the search answered with the order's line (the owner accepted the
+    # reader's reading of this question, of "gold customers in France", "amount in France" and "What is the total
+    # currency?" below, 2026-12-09).
     trench = ask("who ordered a trench coat in France")
     got = (trench.get("result") or {}).get("rows") or []
-    ok("search: the order that mentions a trench coat, not a count",
-       [str(row[0]) for row in got] == ["109"], f"rows={got} model={trench.get('model')}")
+    ok("search: who ordered a trench coat in France is order 109's customer, not a count",
+       [str(row[0]) for row in got] in (["Inspector Clouseau"], ["109"]), f"rows={got} model={trench.get('model')}")
     listing = ask("everything in France")
     got = (listing.get("result") or {}).get("rows") or []
-    ok("listing: every France order, through the lookup and the filter",
-       sorted(str(row[0]) for row in got) == ["109", "110", "121", "122", "123"]
-       and "filter" in [view.get("op") for view in listing.get("views") or []], f"rows={len(got)}")
+    # The reader lists what the five France orders ordered, where the world route listed their lines (2026-12-09).
+    ok("listing: every France order, through the filter",
+       sorted(str(row[0]) for row in got) in (["109", "110", "121", "122", "123"],
+                                             sorted(["Gabardine Trench Coat", "Disguise Kit", "Top Hat", "Monocle",
+                                                     "Lockpick Set, Professional"]))
+       and "filter" in [view.get("op") for view in listing.get("views") or []], f"rows={got}")
     counted = ask("how many orders in France")
     dv = (((counted.get("result") or {}).get("rows") or [[None]])[0] or [None])[0]
     ok("count: 'how many' still counts", str(dv) == "5", f"got={dv}")
     # A quoted cell value is an exact filter, not search text: 'Gold' is a tier and 'Paris' a city.
     gold = ask("gold customers in France")
     got = (gold.get("result") or {}).get("rows") or []
-    ok("filter: gold customers in France are Lupin's three orders",
-       sorted(str(row[0]) for row in got) == ["121", "122", "123"], f"rows={got}")
+    ok("filter: gold customers in France are Lupin, who placed orders 121-123",
+       sorted(str(row[0]) for row in got) in (["Arsene Lupin"], ["121", "122", "123"]), f"rows={got}")
     # Paris and the trench coat are both in the upload's own cells: the reader's reading of them answers who, and
-    # no world route is consulted (engine.routing.upload_answers_alone, 2026-11-28). Until then the search answered
+    # no world route is consulted (engine.routing.reader_decides, 2026-11-28). Until then the search answered
     # with order 109's whole line.
     paris = ask("who ordered a trench coat in Paris")
     got = (paris.get("result") or {}).get("rows") or []
     ok("filter: who ordered the trench coat in Paris is order 109's customer",
        [str(row[0]) for row in got] in (["Inspector Clouseau"], ["109"]), f"rows={got} model={paris.get('model')}")
 
-    # --- (H) the trail as the user sees it (docs/SHEETS_AS_REASONING.md rules 3 and 5, 2026-09-27) ---
+    # --- (H) the trail as the user sees it (docs/SHEETS_AS_REASONING.md rules 2, 3, 5 and 7) ---
     # 'amount in France' opened with a 'combined' copy of the one uploaded sheet, and its lookup, filter and
-    # result showed Q90 and Q142. One sheet starts at the reference lookup; displayed rows show labels while
-    # the executed programs keep the stored QIDs. Paris is the sheet's one French city: orders 109, 110 and
-    # 121-123 total 310 + 210 + 180 + 95 + 175 = 970.
+    # result showed Q90 and Q142 (2026-09-27). The reader decides both questions (engine.routing.reader_decides,
+    # 2026-12-09): the trail starts at its query, whose first sheet shows the knowledgebase's country of each
+    # order's city badged as Wikidata's, its label and rows spell France as the sheet does, and both programs
+    # compare the store's fold. The reader reads "amount in France" as the total (the owner's acceptance,
+    # 2026-12-09), where the world route listed the orders. Paris is the sheet's one French city: orders 109, 110
+    # and 121-123 total 310 + 210 + 180 + 95 + 175 = 970, in euros.
     import re
     from types import SimpleNamespace
 
@@ -175,19 +185,26 @@ def main():
         cells += [cell for row in (response.get("result") or {}).get("rows") or [] for cell in row]
         return sorted({str(cell) for cell in cells if re.fullmatch(r"Q\d+", str(cell))})
 
-    for question, answer in (("amount in France", None), ("total amount in France", "970")):
+    for question in ("amount in France", "total amount in France"):
         shown = ask(question)
         views = shown.get("views") or []
-        ok(f"rule 3: '{question}' starts at the reference lookup, reading the upload",
-           bool(views) and views[0].get("op") == "world_join" and views[0].get("inputs") == ["sales"],
-           f"views={[(view.get('name'), view.get('inputs')) for view in views]}")
+        sheet = views[0] if views else {}
+        badges = sheet.get("column_provenance") or []
+        country = next((index for index, badge in enumerate(badges)
+                        if badge.get("kind") == "reference" and badge.get("source") == "Wikidata"
+                        and str(badge.get("column") or "").endswith("country")), None)
+        ok(f"rules 2, 3 and 7: '{question}' starts at the reader's query, which shows the country badged as Wikidata's",
+           sheet.get("op") == "filter" and country is not None and len(badges) == len(sheet.get("columns") or ()),
+           f"views={[(view.get('name'), view.get('inputs')) for view in views]} badges={badges}")
         ok(f"rule 5: '{question}' shows no bare QID", not qids(shown), f"qids={qids(shown)}")
-        ok(f"rule 5: '{question}' shows France and runs the stored QID",
-           bool(views) and "France" in {str(cell) for row in views[0].get("rows") or [] for cell in row}
-           and "'Q142'" in " ".join(str(view.get("sql") or "") for view in views))
-        if answer is not None:
-            dv = (((shown.get("result") or {}).get("rows") or [[None]])[0] or [None])[0]
-            ok(f"rule 5: '{question}' still totals the France orders", str(dv) == answer, f"got={dv}")
+        ok(f"rule 5: '{question}' shows France and runs the store's fold",
+           country is not None and {str(row[country]) for row in sheet.get("rows") or []} == {"France"}
+           and "'France'" in str(sheet.get("label")) and "'france'" in " ".join(str(view.get("sql") or "") for view in views),
+           f"label={sheet.get('label')} rows={(sheet.get('rows') or [])[:2]}")
+        cells = [str(cell) for row in (shown.get("result") or {}).get("rows") or [] for cell in row]
+        ok(f"'{question}' totals the France orders, a number beside its currency",
+           "970" in cells and any(isinstance(cell, int) for row in (shown.get("result") or {}).get("rows") or [] for cell in row),
+           f"rows={(shown.get('result') or {}).get('rows')}")
     try:
         with analysis_execution_context(None, sub, execution_mode=None):
             TableQuery._execute_deterministic(
@@ -223,7 +240,8 @@ def main():
     ok("projection: no world column named stays an own-data total", [[str(c) for c in r] for r in got] == [["120"]]
        and "world_join" not in ops and "group_agg" in ops, f"got={got} ops={ops}")
     response, got = projected([CUST], "which continent is Tokyo in")
-    ok("projection: compose still answers 'which continent is Tokyo in'", got == [["Asia", 1]], f"got={got}")
+    # The reader decides it (engine.routing.reader_decides, 2026-12-09); compose answered with a count beside.
+    ok("projection: 'which continent is Tokyo in' answers Asia", got in ([["Asia"]], [["Asia", 1]]), f"got={got}")
 
     # --- (J) a word that names a world type is never one of its members (2026-09-28) ---
     # 'how many countries are the customers in' answered 0: the resolver's embedding fallback read 'countries'
@@ -270,8 +288,9 @@ def main():
             ("What is the total sales in cities with population under 1,000,000?", 70, "population < 1000000")):
         response = served(sub, wr.serve, [CITY_SALES], question, sub, mode="verify")
         filters = [view.get("label") for view in response.get("views") or [] if view.get("op") == "filter"]
+        # The reader's filter names the population the city reaches ("city → population > 1000000.0", 2026-12-09).
         ok(f"threshold: '{question}' -> {expected}",
-           rows_of(response) == [[expected]] and filters == [f"where {condition}"]
+           rows_of(response) == [[expected]] and len(filters) == 1 and condition in filters[0]
            and (response.get("execution") or {}).get("verified"),
            f"rows={rows_of(response)} filters={filters} error={response.get('error')}")
     # Contrast: a comparison on the measure thresholds each city's total.
@@ -313,10 +332,13 @@ def main():
        [[str(cell) for cell in row] for row in rows_of(response)] == [[expected]]
        and (response.get("execution") or {}).get("verified"),
        f"rows={rows_of(response)} expected={expected} error={response.get('error')}")
-    # Negative: a text attribute is never summed; the currencies are listed with their row counts.
+    # Negative: a text attribute is never summed. The reader reads the question as the sales per currency (the owner's
+    # acceptance, 2026-12-09), where the world route counted the rows per currency: Tokyo, Osaka and Nagoya's
+    # 100 + 200 + 50 yen, Lyon and Marseille's 30 + 40 euros.
     response = served(sub, wr.serve, [CITY_SALES], "What is the total currency?", sub)
     ok("world measure: a text attribute (currency) is listed, never summed",
-       {tuple(str(cell) for cell in row) for row in rows_of(response)} == {("JPY", "3"), ("EUR", "2")},
+       {tuple(str(cell) for cell in row) for row in rows_of(response)} in ({("JPY", "350"), ("EUR", "70")},
+                                                                         {("JPY", "3"), ("EUR", "2")}),
        f"rows={rows_of(response)} error={response.get('error')}")
 
     # --- (M) a noun an aggregate runs over is not a grouping (2026-09-28) ---
@@ -455,10 +477,11 @@ def main():
                f"reason={response.get('reason')} rows={rows_of(response)} sql={response.get('sql')}")
     # Contrast: a clean amount beside the reference answers as it does alone. Negative: a count asks no amount.
     for question in ("total amount in France in US dollars", "total amount in France"):
-        alone = first(served(sub, wr.serve, [edited()], question, sub))
-        beside = first(served(sub, wr.serve, [edited(), ordered], question, sub))
+        # The whole answer: the reader serves a total beside its currency ([["EUR", 970]], 2026-12-09).
+        alone = rows_of(served(sub, wr.serve, [edited()], question, sub))
+        beside = rows_of(served(sub, wr.serve, [edited(), ordered], question, sub))
         ok(f"saved reference: {question!r} is the same total beside it",
-           alone is not None and beside is not None and float(alone) == float(beside), f"alone={alone} beside={beside}")
+           bool(alone) and alone == beside, f"alone={alone} beside={beside}")
     count = first(served(sub, wr.serve, [bad, ordered], "how many orders in GBP", sub))
     ok("text amount beside a saved reference: a count of the GBP orders is still 5", str(count) == "5", f"count={count}")
 

@@ -2105,10 +2105,10 @@ def test_knowledge_delegate_preserves_shared_plan_execution_evidence():
     )
     assert response["views"] is raw["views"]
     assert response["deterministic"] is raw["deterministic"]
-    # told that the reader's reading takes nothing from the world, the adapter looks for no place or world column
-    # in the question's words and serves the same answer (engine.routing.upload_answers_alone)
+    # told that the reader decided, the adapter looks for no place or world column in the question's words and
+    # serves the same answer (engine.routing.reader_decides)
     adapter.meaning_filter = adapter.world_target = None
-    alone = KnowledgeTableQuery.serve(adapter, [], "total amount", as_of="2026-09-10", upload_alone=True)
+    alone = KnowledgeTableQuery.serve(adapter, [], "total amount", as_of="2026-09-10", reader_only=True)
     assert alone["views"] is raw["views"] and alone["deterministic"] is raw["deterministic"]
     assert (
         enforce_execution_response(response, "verify")["execution"]["verified"] is True

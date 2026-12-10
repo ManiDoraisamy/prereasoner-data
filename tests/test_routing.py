@@ -79,7 +79,7 @@ def test_no_word_of_the_question_overrides_the_compose_gate():
     question: until 2026-12-08 "distinct", "unique" or "different" beside a count word and an uploaded column's name
     kept a question from compose by those words. The question that rule was written for (2026-09-14: distinct order
     IDs grouped by country) is the reader's: read from the upload's own columns it is the upload's answer before the
-    gate is asked (tests/test_compose.py test_a_question_the_upload_reads_whole_skips_the_world_lookup)."""
+    gate is asked (tests/test_compose.py test_a_question_the_reader_decides_skips_the_world_lookup)."""
     query = ComposedKnowledgeQuery.__new__(ComposedKnowledgeQuery)
     query.reader = SimpleNamespace(present=lambda question: {"GROUP"})
     tables = [{"name": "customers", "columns": ["order ID", "customer", "city"], "rows": []}]

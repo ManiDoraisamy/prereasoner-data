@@ -51,11 +51,17 @@ def request_name(catalog: Catalog, sql_name: str, column: str) -> tuple[str, str
     fold_column, number_column, day_column, words_column) by its header, as the request's own schema names them; any
     other (a table no catalog table stores, a line's role or label) as it is."""
     held = catalog.by_id.get(table_id_of(sql_name)) if sql_name.startswith("_") else None
-    stored = _STORED.fullmatch(column)
     if held is None:
         return sql_name, column
-    position = int(stored.group(1)) if stored else None
+    position = position_of(column)
     return held.tab, held.column_name(position) if position is not None and position < len(held.table.columns) else column
+
+
+def position_of(column: str) -> int | None:
+    """The position whose stored column ``column`` is (text_column, fold_column, number_column, day_column,
+    words_column), or None for a line's own column (_role, _label, ...)."""
+    stored = _STORED.fullmatch(column)
+    return int(stored.group(1)) if stored else None
 
 
 def words_column(position: int) -> str:

@@ -787,16 +787,17 @@ def _needs_the_reader() -> None:
         raise Skipped("needs torch (the stock reader); the engine image installs it")
 
 
-def test_a_question_the_upload_reads_whole_skips_the_world_lookup():
+def test_a_question_the_reader_decides_skips_the_world_lookup():
     """An eight-tab workbook (2026-10-05): an own-data question that tripped the compose gate (a grouping, a
     top-N) first looked the upload up in the world, typing every text column of every tab, for 32 s; compose
-    then could not own the plan. A question the Decisions path decides from the upload alone goes straight to the
-    delegate (engine.decomposition.search_probe's selection, engine.routing.upload_answers_alone). One whose decided
-    reading takes a column the request's links reach (a city's continent), or one the path asks back, still builds
-    the compose plan, world lookup included. Since 2026-11-28 the delegate is told that the reader's reading takes
-    nothing from the world, so its own world routes (the knowledgebase join, the non-geo lookup, the search) are not
-    consulted either. Since 2026-12-08 no word of the question decides it: until then a question that named a world
-    type ("which country") or measure ("population") the upload's columns lacked skipped the reader."""
+    then could not own the plan. A question the Decisions path decides goes straight to the delegate
+    (engine.decomposition.search_probe's selection, engine.routing.reader_decides), whatever its reading reads: the
+    upload's own columns or a column the request's links reach (a city's continent, a city's population; until
+    2026-12-09 such a reading built the compose plan, world lookup included). One the path holds very likely wrong
+    still does. Since 2026-11-28 the delegate is told the reader decided, so its own world routes (the knowledgebase
+    join, the non-geo lookup, the search) are not consulted either. Since 2026-12-08 no word of the question decides
+    it: until then a question that named a world type ("which country") or measure ("population") the upload's
+    columns lacked skipped the reader."""
     _needs_the_reader()
     from types import SimpleNamespace
     from unittest.mock import Mock
@@ -817,7 +818,8 @@ def test_a_question_the_upload_reads_whole_skips_the_world_lookup():
     reading = ScoredQuery(SelectQuery((SelectItem(Literal(1)),), "_one"), "SELECT 1", 0.9, ("the total of amount for each plan",))
 
     def host_of(decided, reaches=None):
-        # ``reaches``: the kind of the column the links reach that the reading takes (None: the upload's own columns)
+        # ``reaches``: the kind of the column the links reach that the reading takes (None: the upload's own columns);
+        # an undecided reading is the one the path holds very likely wrong
         planner = _hermetic_planner()
         program = Agg(SUM, Col("t0", 2), "t0")
         catalog = None if reaches is None else SimpleNamespace(reached=lambda column: column == Col("t0", 2),
@@ -848,24 +850,32 @@ def test_a_question_the_upload_reads_whole_skips_the_world_lookup():
         host._world_lookup.assert_not_called()
         host.reason.run.assert_not_called()
         host._composed.assert_not_called()
-        assert host.qw.serve.call_args.kwargs["upload_alone"] is True, "the delegate's world routes are not consulted"
-        # Contrast: the decided reading takes a column the links reach (a city's continent): the world may hold the
-        # answer, so the compose plan is built, world lookup included, and the delegate's world routes stand.
-        reaching = host_of(True, reaches=V_TEXT)
-        reaching.serve([orders], "total amount by continent", sub)
-        reaching._world_lookup.assert_called_once()
-        assert "upload_alone" not in reaching.qw.serve.call_args.kwargs
-        assert reaching._composed.call_args.args[2] is False, "a world text column is no world measure"
-        # ... a number the links reach (a city's population) is a world measure: evidence for the compose plan.
-        measuring = host_of(True, reaches=V_NUMBER)
+        assert host.qw.serve.call_args.kwargs["reader_only"] is True, "the delegate's world routes are not consulted"
+        # A decided reading that takes a column the links reach (a city's continent, a city's population) is the
+        # answer too: until 2026-12-09 it built the compose plan, world lookup included, and the world routes answered.
+        for kind, asked in ((V_TEXT, "total amount by continent"), (V_NUMBER, "total population of the cities")):
+            reaching = host_of(True, reaches=kind)
+            assert reaching.serve([orders], asked, sub) is served
+            assert reaching.qw.serve.call_args.kwargs["reader_only"] is True
+            reaching._world_lookup.assert_not_called()
+            reaching._composed.assert_not_called()
+            reaching.reason.run.assert_not_called()
+        # Contrast: a reading the path holds very likely wrong that takes a number the links reach is a world measure:
+        # evidence for the compose plan, world lookup included; a world text column is none.
+        measuring = host_of(False, reaches=V_NUMBER)
         measuring.serve([orders], "total population of the cities", sub)
         assert measuring._composed.call_args.args[2] is True
         measuring._world_lookup.assert_called_once()
+        assert "reader_only" not in measuring.qw.serve.call_args.kwargs
+        texting = host_of(False, reaches=V_TEXT)
+        texting.serve([orders], "total amount by continent", sub)
+        assert texting._composed.call_args.args[2] is False, "a world text column is no world measure"
+        texting._world_lookup.assert_called_once()
         # ... and a world word in the question decides nothing: "which country" over a sheet with no country column,
         # read from the upload's own columns, is the upload's answer (until 2026-12-08 it was not put to the reader).
         asking = host_of(True)
         asking.serve([orders], "which country has the highest total amount", sub)
-        assert asking.qw.serve.call_args.kwargs["upload_alone"] is True
+        assert asking.qw.serve.call_args.kwargs["reader_only"] is True
         asking._world_lookup.assert_not_called()
         # ... nor does one that keeps a question from compose: until 2026-12-08 "unique" beside a count word and an
         # uploaded column's name did (the production failure of 2026-09-14 grouped distinct order IDs by country).
@@ -874,7 +884,7 @@ def test_a_question_the_upload_reads_whole_skips_the_world_lookup():
                      "rows": [[101, "Holmes", "Paris"], [102, "Watson", "Lyon"], [101, "Holmes", "Paris"]]}
         counting = host_of(True)
         counting.serve([customers], "Count the unique values in the 'order ID' column across all data rows.", sub)
-        assert counting.qw.serve.call_args.kwargs["upload_alone"] is True
+        assert counting.qw.serve.call_args.kwargs["reader_only"] is True
         counting._composed.assert_not_called()
         counting._world_lookup.assert_not_called()
         # Contrast: a question that states the currency it wants needs the world's rates whatever the upload holds:
@@ -885,15 +895,15 @@ def test_a_question_the_upload_reads_whole_skips_the_world_lookup():
         held = converting.qw.select_query
         converting.qw.select_query = lambda question, tables: asked.append(question) or held(question, tables)
         converting.serve([orders], "total amount by plan in US dollars", sub)
-        assert not asked and "upload_alone" not in converting.qw.serve.call_args.kwargs
+        assert not asked and "reader_only" not in converting.qw.serve.call_args.kwargs
     with analysis_execution_context({"slug": "totals", "revision": 1}, sub):
         # Contrast: a request whose links no world layer registered (a caller of this host alone). Its reader was
         # shown nothing of the world: the question still skips compose, and the delegate's world routes still decide.
         unlinked = host_of(True)
         assert unlinked.serve([orders], "total amount by plan", sub) is served
         unlinked._world_lookup.assert_not_called()
-        assert "upload_alone" not in unlinked.qw.serve.call_args.kwargs
-        # Contrast: a question the path asks back does not say the upload answers it.
+        assert "reader_only" not in unlinked.qw.serve.call_args.kwargs
+        # Contrast: a question the path holds very likely wrong is not decided.
         unsure = host_of(False)
         unsure.serve([orders], "total amount by plan", sub)
         unsure._world_lookup.assert_called_once()
@@ -933,7 +943,7 @@ def test_a_world_routes_failure_never_takes_the_place_of_the_uploads_answer():
     for response in failures:
         kept, delegate = served(response)
         assert kept is own, response
-        assert delegate.call_args.kwargs["upload_alone"] is True, "the upload's own answer: no world route is asked again"
+        assert delegate.call_args.kwargs["reader_only"] is True, "the upload's own answer: no world route is asked again"
     # the upload's marked answer with no rows is still its answer (owed the retry); its own word that nothing matches too
     listed_nothing = {"error": NO_CANDIDATE, "result": None, "model": PROGRAM_MODEL,
                       "check": {"state": "erred", "level": "very_likely_wrong", "confidence": None, "reason": "r"}}
@@ -1321,7 +1331,7 @@ TESTS = [
     test_a_learned_ranking_needs_a_ranking_word,
     test_serving_hands_an_own_data_composition_to_the_planner,
     test_a_nearness_word_reaches_the_place_lookup_only_for_places,
-    test_a_question_the_upload_reads_whole_skips_the_world_lookup,
+    test_a_question_the_reader_decides_skips_the_world_lookup,
     test_a_world_routes_failure_never_takes_the_place_of_the_uploads_answer,
     test_a_sheets_title_is_no_column_for_the_unreadable_measure_refusal,
     test_a_threshold_on_an_aggregate_compares_numbers,

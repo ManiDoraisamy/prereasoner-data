@@ -136,7 +136,7 @@ class KnowledgeReasoner:
                   or (res.get("clarify") is True and res.get("model") in WORLD_ROUTE_ASKS))
         if not failed:
             return res
-        own = self.qw.serve(tables, question, as_of=as_of, schema=sub, dataset_semantics=dataset_semantics, upload_alone=True)
+        own = self.qw.serve(tables, question, as_of=as_of, schema=sub, dataset_semantics=dataset_semantics, reader_only=True)
         # its answer, its marked answer with no rows (owed the retry), or its own word that the question matches nothing
         if isinstance(own, dict) and (own.get("result") is not None or isinstance(own.get("check"), dict) or own.get("clarify")):
             return own

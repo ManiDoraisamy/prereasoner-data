@@ -9,7 +9,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.pool import StaticPool
 
 from engine.deterministic import DeterministicAnalysis, ExecutionMode
-from engine.numeric import canonical_decimal
+from engine.numeric import DecimalText
 from engine.prepared import SharedConnection
 from engine.program.catalog import CatalogTable
 from engine.program.language import Agg, Breakdown, Calc, Check, Col, Program, Rank, Show, Stated, tables_of
@@ -119,9 +119,10 @@ def run(program: Program, tables: RequestTables) -> Result:
 
 def _plain(cell):
     """A cell as an answer prints it: an exact number as its canonical decimal text (engine/numeric.py), so the SQL and
-    the Python program print the same number alike ("6431836", never "6431836.0" from one of them); a day as ISO text."""
+    the Python program print the same number alike ("6431836", never "6431836.0" from one of them), text that keeps the
+    number for the wire (DecimalText); a day as ISO text."""
     if isinstance(cell, Decimal):
-        return canonical_decimal(cell)
+        return DecimalText(cell)
     return cell.isoformat() if hasattr(cell, "isoformat") else str(cell) if cell is not None and not isinstance(cell, (str, int, float)) else cell
 
 

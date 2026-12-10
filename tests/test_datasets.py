@@ -227,12 +227,17 @@ def grade_answer(response, expected, *, fx=False, followup=False):
     if isinstance(expected, list):
         return None if rows == expected else f'expected {expected!r}, got {rows!r}'
     if isinstance(expected, dict):
-        try:
-            indexes = [result['columns'].index(c) for c in expected['columns']]
-            actual = [[r[i] for i in indexes] for r in rows]
-        except (KeyError, ValueError, IndexError, TypeError):
-            return 'expected output columns are missing'
-        return None if actual == expected['rows'] else f'expected {expected["rows"]!r}, got {actual!r}'
+        # A table gold is checked by its values (owner, 2026-12-09: suites check values): each gold column, its
+        # cells in row order, must be one of the answer's columns, whatever the answer names it. Its name in the
+        # gold says what the column is; the answer may name it as the request does ("hospital → country" for
+        # "country"), as the own-data path's decided reading names a column the request's links reach.
+        wanted = [[row[j] for row in expected['rows']] for j in range(len(expected['columns']))]
+        if not all(isinstance(row, list) for row in rows):
+            return f'expected {expected["rows"]!r}, got {rows!r}'
+        held = [[row[i] if i < len(row) else None for row in rows] for i in range(max(map(len, rows), default=0))]
+        if len(rows) == len(expected['rows']) and all(column in held for column in wanted):
+            return None
+        return f'expected {expected["rows"]!r}, got {rows!r}'
     if len(rows) != 1 or not isinstance(rows[0], list) or len(rows[0]) != 1:
         return 'expected a scalar answer, not a table or empty result'
     actual = _scalar(response)

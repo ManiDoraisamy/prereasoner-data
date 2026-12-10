@@ -629,7 +629,7 @@ class KnowledgeTableQuery:
                 response[key] = r[key]
         return response
 
-    def serve(self, tables, question, as_of=None, explicit_fks=(), dataset_semantics=(), upload_alone=False):
+    def serve(self, tables, question, as_of=None, explicit_fks=(), dataset_semantics=(), reader_only=False):
         as_of = as_of or datetime.date.today().isoformat()    # the DECISION time the answer is computed "as of"
         norm, fks = (
             self.q11.ingest(tables, explicit_fks=explicit_fks)
@@ -644,8 +644,8 @@ class KnowledgeTableQuery:
         conversion_early = self._currency_conversion_binding(question, agg, sch, fks)
         if conversion_early is None:                          # rate sheet binds (own data first)
             world_rate = self._world_rate_binding(question, agg, sch, dataset_semantics)
-        if upload_alone and world_rate is None:
-            # The reader decided a reading that takes nothing from the world (engine.routing.upload_answers_alone):
+        if reader_only and world_rate is None:
+            # The reader decided the question (engine.routing.reader_decides), or a world route already failed it:
             # no place or world column is looked for in the question's words.
             return self._serve_upload(tables, question, as_of, explicit_fks, norm, routes, coldims)
         q_for_mf = question

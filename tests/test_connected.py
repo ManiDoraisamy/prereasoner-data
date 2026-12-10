@@ -102,7 +102,7 @@ def test_a_place_column_reaches_its_country_continent_currency_and_population() 
 def test_a_state_reaches_its_population_and_an_element_its_symbol_atomic_number_and_mass() -> None:
     """The world routes read a state's population (knowledgebase."States") and an element's symbol, atomic number and
     mass (knowledgebase."Elements"); with them in the workbook the reader can take one, and a question that needs them
-    reaches the world by its reading (engine/routing.py upload_answers_alone), not by a word of the question."""
+    reaches the world by its reading (engine/routing.py reader_decides), not by a word of the question."""
     _use_fake_reader()
     offices = {"name": "offices", "columns": ["State", "Staff"],
                "rows": [["Texas", "12"], ["California", "30"], ["Ohio", "7"], ["Gondor", "1"]]}
@@ -622,16 +622,17 @@ def test_the_retry_reads_what_the_links_reach() -> None:
     print("  PASS  the retry reads what the request's links reach")
 
 
-def test_a_reading_of_the_uploads_own_columns_takes_nothing_from_the_world() -> None:
-    """engine/routing.py upload_answers_alone: the reader's decided reading says whether a question depends on the
-    world. One that reads the upload's own columns, or another request table's through a key, takes nothing from it
-    and no world route is consulted; one that reads a column the links reach in the knowledgebase (a city's country,
-    an amount in another currency), anywhere in it and through a key too, does. Until 2026-11-28 the world routes took
-    any question whose words named a place or a world type before the upload was read ("how many orders came from
-    Paris" over a sheet whose City cells say Paris was joined to the knowledgebase)."""
+def test_a_decided_reading_is_the_answer_whatever_it_reaches() -> None:
+    """engine/routing.py reader_decides: the reader's decided reading is the answer, whether it reads the upload's own
+    columns, another request table's through a key, or a column the links reach in the knowledgebase (a city's
+    country, an amount in another currency), and no world route is consulted for it. Until 2026-12-09 a decided
+    reading that took a reached column went to the world routes (``upload_answers_alone``), which answered with their
+    own reading; until 2026-11-28 the world routes took any question whose words named a place or a world type before
+    the upload was read ("how many orders came from Paris" over a sheet whose City cells say Paris was joined to the
+    knowledgebase)."""
     from engine.program.language import Agg, Calc, Col, Equals, IsBlank, columns_of
     from engine.program.names import MINUS, SUM
-    from engine.routing import upload_answers_alone
+    from engine.routing import reader_decides
     from engine.sql_candidate import ScoredQuery
     from engine.sql_rank import PoolSelection
 
@@ -651,40 +652,100 @@ def test_a_reading_of_the_uploads_own_columns_takes_nothing_from_the_world() -> 
     filtered = Agg(SUM, amount, "t0", (Equals(country, "france"),))
     converted = Agg(SUM, usd, "t0")
     one_side = Calc(Agg(SUM, amount, "t0"), MINUS, filtered)
-    # a reached column asked only whether it is blank takes no world value: where the links found no country, a world
-    # route filtering on one keeps no line ("how many transfers in Canada?" over Toronto General's line, d7fa92b3)
     unmatched = Agg(SUM, amount, "t0", (Equals(city, "toronto"), IsBlank(country)))
     unmatched_or_valued = Agg(SUM, amount, "t0", (IsBlank(country), Equals(country, "canada")))
     programs = (own, filtered, converted, one_side, unmatched, unmatched_or_valued)
 
-    def selection(selected, warned=False):
+    def selection(selected, warned=False, erred=None):
         pool = tuple(ScoredQuery(None, "", 0.0, ("",)) for _ in programs)
-        return PoolSelection(pool, tuple(range(len(pool))), selected, 0.7, None, warned, programs=programs, catalog=catalog)
-    assert not selection(0).reaches_world(0)
-    assert all(selection(index).reaches_world(index) for index in (1, 2, 3))
-    assert not selection(4).reaches_world(4) and upload_answers_alone(selection(4)), "a reached column read only as blank"
-    assert selection(5).reaches_world(5), "a reached column read as blank and by its value elsewhere still takes the value"
-    assert columns_of(unmatched) == {amount, city, country} and columns_of(unmatched, by_value=True) == {amount, city}
-    assert upload_answers_alone(selection(0))
-    assert upload_answers_alone(selection(0, warned=True)), "a warned reading is still the reader's"
-    assert not any(upload_answers_alone(selection(index)) for index in (1, 2, 3))
-    assert not upload_answers_alone(selection(None)), "nothing decided: the world routes may answer"
+        return PoolSelection(pool, tuple(range(len(pool))), selected, 0.7, erred, warned, programs=programs,
+                             catalog=catalog)
+    assert all(reader_decides(selection(index)) for index in range(len(programs))),         "the decided reading is the answer, the upload's columns or a reached one"
+    assert reader_decides(selection(1, warned=True)), "a warned reading is still the reader's"
+    assert not reader_decides(selection(None)), "nothing decided: the world routes may answer"
+    assert not reader_decides(selection(None, erred=0)), "a reading held very likely wrong decides nothing"
+    assert not reader_decides(None), "no reading was made"
     # No word of the question decides it: the predicate is given the reader's selection alone. Until 2026-12-08 a world
     # type or measure the upload's column names lacked did, before the reader ("total amount by continent", "the
     # population of Paris"), and "What was the 2020 apportionment population of California?" over a census table whose
     # header lies under a title was answered with the knowledgebase's population.
     import inspect
-    assert list(inspect.signature(upload_answers_alone).parameters) == ["selection"]
-    # A world measure: a number the links reach (the serving host's evidence for a compose plan,
-    # engine/knowledge_compose.py _composed), not a world text column nor the upload's own number.
-    assert selection(2).reaches_world(2, numbers=True), "an amount in another currency is a number the links reach"
-    assert not selection(1).reaches_world(1, numbers=True), "a city's country is text"
-    assert not selection(0).reaches_world(0, numbers=True) and not selection(4).reaches_world(4, numbers=True)
-    print("  PASS  a reading of the upload's own columns takes nothing from the world; one a link reaches does")
+    assert list(inspect.signature(reader_decides).parameters) == ["selection"]
+    # A world measure: a number the links reach (the serving host's evidence for a compose plan where the reading is held
+    # very likely wrong, engine/knowledge_compose.py _composed), not a world text column nor the upload's own number,
+    # nor a reached column asked only whether it is blank.
+    assert selection(None, erred=2).reaches_world_measure(2), "an amount in another currency is a number the links reach"
+    assert not selection(None, erred=1).reaches_world_measure(1), "a city's country is text"
+    assert not any(selection(None, erred=index).reaches_world_measure(index) for index in (0, 3, 4, 5))
+    assert columns_of(unmatched) == {amount, city, country} and columns_of(unmatched, by_value=True) == {amount, city}
+    print("  PASS  a decided reading is the answer, whatever it reaches; a reached number held very likely wrong is a"
+          " world measure")
+
+
+def test_a_decided_readings_trail_names_and_badges_what_it_reads() -> None:
+    """A decided reading that takes a column the links reach is the answer (engine/routing.py reader_decides), so its
+    trail must show that column as the world routes' did (owner, 2026-12-09; docs/SHEETS_AS_REASONING.md rules 2, 5
+    and 7): its stage over the store named as the request names it ("City → country", not c3_f), the knowledgebase's
+    column badged as Wikidata's and an amount in another currency as the European Central Bank's, the upload's own as
+    the upload's, folds in the sheet's spelling ("France", not "france") in its rows and in the label that filters on
+    them, and the answer's figure on the wire as the number it is (150, not "150"). Until then every own-data trail
+    showed `_t0__c3_f` badged as calculated and "where _role = 'record' and c3_f = 'france'"."""
+    from sqlalchemy import create_engine
+    from sqlalchemy.pool import StaticPool
+
+    from engine.deterministic import DeterministicAnalysis, ExecutionMode
+    from engine.numeric import wire_rows
+    from engine.prepared import SharedConnection
+    from engine.program.execute import displayed, prepare
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.lowering import to_plan
+    from engine.program.names import SUM
+    from engine.tables import StoreNames
+
+    _key, _plain, _connected_key, connected = _connected("USD")
+    catalog = connected.catalog
+    names = _names(catalog)
+    amount, city = names.index("Amount"), names.index("City")
+    country, usd = names.index(f"City{ARROW}country"), names.index(f"Amount{ARROW}USD")
+    program = Agg(SUM, Col("t0", amount), "t0", (Equals(Col("t0", country), "france"),))
+    tables = RequestTables(catalog)
+    prepare(program, tables)
+    shared = SharedConnection(tables.connection)
+    engine = create_engine("sqlite+pysqlite://", creator=lambda: shared, poolclass=StaticPool)
+
+    def run(store_names):
+        return DeterministicAnalysis(to_plan(program, catalog, "t"), conversation_schema="main", dataset_version="sheet",
+                                     names=store_names).run(engine, mode=ExecutionMode.VERIFY, estimated_rows=5)
+    result = run(StoreNames(catalog))
+    record = result.record()
+    stage = record["views"][0]
+    shown = {record["column"]: record for record in stage["column_provenance"]}
+    assert shown[f"City{ARROW}country"] == {"kind": "reference", "source": "Wikidata", "table": "orders",
+                                             "column": f"City{ARROW}country", "operation": "knowledgebase lookup"}, shown
+    assert shown["Amount"] == {"kind": "input", "source": "upload", "table": "orders", "column": "Amount"}, shown
+    assert len(stage["column_provenance"]) == len(stage["columns"]), "a badge for every column, so the server keeps them"
+    assert f"City{ARROW}country = 'France'" in stage["label"] and "c" + str(country) + "_f" not in stage["label"], stage["label"]
+    spelled = stage["columns"].index(f"{sql_table('t0')}__c{country}_f")
+    assert {row[spelled] for row in stage["rows"]} == {"France"}, stage["rows"]
+    # both programs keep the store's names and folds: the label and rows are the display, the SQL is what ran
+    assert f"c{country}_f" in stage["sql"] and "'france'" in stage["sql"]
+    # the answer's figure: text every rule reads as before, a number on the wire
+    figure = displayed(program, [tuple(row.values()) for row in result.rows], tables)
+    assert figure == (("150",),) and wire_rows(figure) == [[150]], (figure, wire_rows(figure))
+    store = StoreNames(catalog)
+    assert store.provenance(sql_table("t0"), f"c{usd}_n")["source"] == "European Central Bank"
+    assert store.provenance(sql_table("t0"), f"c{city}_f")["kind"] == "input"
+    assert store.provenance(sql_table("t0"), "_role")["kind"] == "derived" and store.column(sql_table("t0"), "_role") == "line kind"
+    assert store.provenance("orders", "City") is None, "a request table's own sheet is badged by the server as before"
+    # Contrast: a run given no names (a world trail, an evaluator) shows the store as it is
+    bare = run(None).record()["views"][0]
+    assert "column_provenance" not in bare and "'france'" in bare["label"], bare["label"]
+    print("  PASS  a decided reading's trail names and badges the store's columns; its figure is a number on the wire")
 
 
 TESTS = [
-    test_a_reading_of_the_uploads_own_columns_takes_nothing_from_the_world,
+    test_a_decided_reading_is_the_answer_whatever_it_reaches,
+    test_a_decided_readings_trail_names_and_badges_what_it_reads,
     test_the_retry_reads_what_the_links_reach,
     test_a_key_matched_by_its_format_joins_through_its_mapping,
     test_a_key_and_what_it_reaches_hold_the_other_tables_values,

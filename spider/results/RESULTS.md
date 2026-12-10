@@ -9,6 +9,110 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A reading the reader decides is the answer, whatever it reads; numbers come back as numbers; the trail names and badges what the reading reads. Kept by the owner. Not an accuracy gain (no answer moved on any set never read), and against today's main not a latency gain either (2026-12-10)
+
+The owner's decision (2026-12-09; DECISIONS.md, 2026-12-09). Until now a reading the Decisions path decided that took a
+column the request's links reach in the knowledgebase ("city → country", "amount → USD") was sent to the world routes,
+which answered it with their own reading. Now `engine/routing.py` `reader_decides` serves it at once. Three other
+changes come with it:
+- Figures the own-data path prints go on the wire as numbers (`engine/numeric.py` `DecimalText`).
+- Its trail names and badges the store's columns (`engine/tables.py` `StoreNames`).
+- The live suites check values, and state the reader's readings.
+
+Measured at d447910a plus this change against d447910a (main), both through the served entry, back to back:
+
+| set | main | candidate | won | lost | marked right, wrong |
+|---|---|---|---|---|---|
+| the judge half (296), first answers | 192 | 192 | 0 | 0 | 52 -> 52 |
+| the judge half, after the owed retry | 215 | 215 | 0 | 0 | |
+| the judge half, every Retry clicked | 229 | 229 | | | |
+| the 50 dev questions (sidebar), first answers | 47 | 47 | 0 | 0 | 2 -> 2 |
+| the 50 dev questions, after the owed retry | 48 | 48 | 0 | 0 | |
+| the demo gate (`tests.test_datasets`, 92 questions, default mode) | PASS | PASS | | | |
+
+**The judge half** is frozen round 3's, read as the sidebar sends it: totals only. No level and no route moved. It makes
+no new request body. Record: `regress/sets/frozen_reads/2026-12-10-c18-reader.json`. Main's read is the c15-distinct
+read of 2026-12-09.
+
+**The 50 dev questions** are messy52, 11 of WikiTableQuestions' and 38 of fresh dev's: the ones the world routes
+answered when step 3b was measured. Nothing moved on any of the 50: reading, level and route are the same, and on
+today's main the reader already serves all 50. 26 first answers carry the same values, now sent as numbers. Median
+seconds: 9.1 on main, 9.0 on the candidate.
+
+The 13.1 -> 10.8 s recorded for this change on 2026-12-09 does not hold against today's main:
+- It was measured against step 3b's base, an older main.
+- The Decisions calls were live then (about 200 ms each; replayed from records now, 2 ms).
+- The base's run overlapped another session's replay.
+
+Calls: `regress/sets/calls/2026-12-09-wg-{c18,main18}-*`.
+
+**The demo gate**, every value: the same on all 92 questions. 18 of them carry the same values as numbers where main
+sent text. The route moves on 12:
+- 8 leave the non-geo world join: the hospitals', banks' and catering questions by country.
+- 4 leave the knowledgebase join: GBP orders in Europe, the budget, the delivery fee and the deliveries in Europe.
+
+All 12 now go to the Decisions path.
+
+Served seconds on those 12, timed request by request:
+
+| run | the 12, in total | the 12, median |
+|---|---|---|
+| main | 59.4 s | 3.95 s |
+| candidate, run before main | 60.6 s | 2.95 s |
+| candidate, run after main | 53.9 s | 2.69 s |
+
+Two of the 12 are faster in both candidate runs: GBP orders in Europe (3.8 -> 2.9 and 2.8 s) and the deliveries in
+Europe (4.1 -> 2.3 s). The other ten are within what one question varies from run to run. The 80 questions whose route
+does not move have a median of 2.68 s on main, against 3.02 s and 2.65 s on the candidate's two runs.
+
+The suites' earlier runs on the two trees, about 20 hours apart, differed on 40 of 352 answers. All 40 are
+conversions, and they differ by the ECB's rate of the day. In these back-to-back runs the conversions are the same.
+
+**The dev replay** (`regress.run_dev_decisions`, recorded answers): the candidate equals main. Every item off parity
+reproduces on d447910a itself:
+- messy's 29 listed grades: the grader was made strict on 2026-12-08, after the messy reference was recorded on
+  2026-12-07. Every label is equal.
+- messy31's listing.
+- WikiTableQuestions nt-4265's and fresh dev FD-0620's request bodies: the same hashes on main.
+- FD-0510's probabilities: at parity replayed alone. The multi-set process moves it, as recorded at c13.
+
+The demo's 91 are at parity. The replay's gate counts 0 won on every set. It counts one loss on WikiTableQuestions and
+one on fresh dev: those two missing bodies, the same on main.
+
+**What the suites state now** (owner: "The 4 differently-read answers are accepted as the reader's reading"). On
+`tests.test_world` the reader reads four questions differently from main:
+- "who ordered a trench coat in France": the customer (or the order).
+- "gold customers in France": the customer (or the three orders).
+- "amount in France" and "total amount in France": 970 with the France filter badged as Wikidata's country.
+- "What is the total currency?": the sales per currency (or the counts).
+
+The live suites pass: `tests.test_world` 89 of 89, `tests.test_geo` 71 of 71, `tests.test_datasets`,
+`tests.test_nongeo`, `tests.test_compose` 49. `tests.test_datasets` checks a table gold by its columns' values, whatever
+the answer names them.
+
+**One loss, accepted by the owner (2026-12-10):** "everything in France" over the demo's orders lists the five France
+orders' items, where main lists their whole lines. A thinner listing, the reader's choice.
+
+**Gates:**
+- The regression gate with its world tier (`regress.run_regression --require-world`): PASS on both trees. Offline: 9
+  passed, 4 known limitations.
+- The hermetic `tests.run_all`: 46 suites, every one exits 0. Four tests skip without the Decisions API's key.
+- `tests.test_routing` 15, `tests.test_connected` 26, `tests.test_answer`, `tests.test_program`, `tests.test_sql_ast`,
+  `tests.test_deterministic_emitters` 75, `tests.test_dataset_gold` 30.
+- `tests.test_enrichment` 37, and the live `tests.test_scale`.
+- The web tests.
+- ruff, bandit, and the Python 3.11 compile.
+
+**A behaviour that moves:** a question that states the currency it wants its answer in, whose decided reading reaches
+the knowledgebase, goes to the conversion routes rather than first trying a compose plan. The demo's conversions
+answer as before.
+
+**Not run:**
+- Spider: the evaluator registers no knowledgebase links, so `reader_decides` and the predicate it replaces agree on
+  every Spider question.
+- The cloud gate's engine-alone sets: `run_public --system engine` calls `select_query` with no links and no analysis
+  context, so none of the changed lines run.
+
 ## Experiment, not kept: a reading held very likely wrong answered from the upload where it takes nothing from the world; its one dev gain is Neon's retry, and the demo's "total budget in Africa" loses the engine's own answer to Neon's (2026-12-09)
 
 The change, at a8956cab: `engine/routing.py` `upload_answers_alone` asked of the likeliest reading, the decided one or

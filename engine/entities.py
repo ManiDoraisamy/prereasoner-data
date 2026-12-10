@@ -271,11 +271,11 @@ class EntityQuery(RoutedQuery):
 
     # ---- overrides ----
     def serve(self, tables, question, as_of=None, schema=None, explicit_fks=(), dataset_semantics=(),
-              upload_alone=False):
+              reader_only=False):
         self._q_orig = question                      # original-case prompt for spaCy + bge (low_q is lowercased)
         return super().serve(tables, question, as_of=as_of,
                              explicit_fks=explicit_fks, dataset_semantics=dataset_semantics,
-                             upload_alone=upload_alone)
+                             reader_only=reader_only)
 
     def _find_value(self, low_q, w, exact_only=False):
         """resolve a where value via embedding NN over the world `words` index for any ENTITY-typed filter attr;

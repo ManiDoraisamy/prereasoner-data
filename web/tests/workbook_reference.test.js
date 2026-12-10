@@ -33,6 +33,7 @@ const storage = new Map();
 const context = {
   console,
   esc: value => String(value),
+  escAttr: value => String(value),
   setTimeout,
   clearTimeout,
   TextEncoder,
@@ -321,6 +322,22 @@ const checks = `
         throw new Error('a saved answer did not keep the source it read: ' + JSON.stringify(info));
     }
     fetch = keepFetch;
+
+    // The own-data path's sheets alias its store's columns (_t0__c3_f): the header reads the request's name for
+    // each from its provenance, the knowledgebase's column under its table with the Wikidata glyph, the upload's
+    // with its own; a line's own column reads its name alone (2026-12-09). A store column with no such record,
+    // and any other engine alias, still splits into its table and column.
+    const store = renderGrid({id: 'v1', cls: 'deriv', cols: ['_t0___role', '_t0__c2_n', '_t0__c3_f', '_t1__c9_f'],
+      rows: [['record', 100, 'France', 'x']],
+      columnProvenance: [{kind: 'derived', source: 'Prereasoner', column: 'line kind', operation: 'line'},
+        {kind: 'input', source: 'upload', table: 'customers', column: 'amount'},
+        {kind: 'reference', source: 'Wikidata', table: 'customers', column: 'city → country', operation: 'knowledgebase lookup'},
+        {kind: 'derived', source: 'Prereasoner'}]});
+    for (const shown of ['>line kind<', '>amount<span class=tabtag', '>city → country<span class=tabtag',
+                         '\u{1F30D}</span>customers</span>', '\u{1F4C4}</span>customers</span>', '>c9_f<span class=tabtag'])
+      if (!store.includes(shown)) throw new Error('a store column was not named from its provenance: ' + shown + ' in ' + store);
+    if (store.includes('>c3_f<') || store.includes('>_role<') || store.includes('_t0</span>'))
+      throw new Error('a store column kept its store name: ' + store);
     __finish();
   } catch (error) { __finish(error); }
 }());`;

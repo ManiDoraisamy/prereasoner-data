@@ -25,7 +25,7 @@ import numpy as np
 from engine import request_timing
 from engine.config import DATA_DIR, BASE_MODEL_ID as MODEL_ID  # noqa: F401 - public compatibility export
 from engine.fk_edges import edges
-from engine.numeric import parse_decimal, wire_decimal, observed_numeric_affinity, stored_as_numbers, has_integer_padding
+from engine.numeric import parse_decimal, wire_decimal, wire_rows, observed_numeric_affinity, stored_as_numbers, has_integer_padding
 from engine.relations import relate
 from engine.request_validation import canonical_table_name
 from engine.column_names import canonical_columns
@@ -595,12 +595,15 @@ class TableQuery:
                 rows = selection.answer(index)
             else:
                 _columns, rows = self._execute_deterministic(
-                    tablemap, selection.plan(index, context.slug), estimated_rows=selection.estimated_rows(index))
+                    tablemap, selection.plan(index, context.slug), estimated_rows=selection.estimated_rows(index),
+                    names=StoreNames(selection.catalog) if selection.catalog is not None else None)
                 rows = selection.shown(index, rows)
         except Exception as exc:  # execution errors are returned in the serving envelope
             return candidate, None, f"{type(exc).__name__}: {exc}"
-        result = {"columns": list(selection.columns(index)),
-                  "rows": [["" if value is None else value for value in row] for row in rows]}
+        # A figure the answer prints as text crosses the wire as the number it is (engine/numeric.py DecimalText):
+        # "180" was sent where the world routes sent 180 (owner, 2026-12-09); a cell the sheet writes another way
+        # ("£5.00") stays as the sheet writes it.
+        result = {"columns": list(selection.columns(index)), "rows": wire_rows(rows)}
         return candidate, result, None
 
     def retry_answer(self, tables, question, explicit_fks=()):
@@ -699,12 +702,14 @@ class TableQuery:
             rows = normalized
         return columns, rows
 
-    def _execute_deterministic(self, tablemap, plan, knowledgebase_release=None, labels=None, estimated_rows=None):
+    def _execute_deterministic(self, tablemap, plan, knowledgebase_release=None, labels=None, estimated_rows=None,
+                               names=None):
         """Run a served plan through both emitters on the request's database. ``labels`` resolves knowledgebase
         entities to their labels for display (docs/SHEETS_AS_REASONING.md rule 5); a plan that reads the
         knowledgebase cannot be shown without it, so every world trail passes it here, the one executor they
         share. ``estimated_rows``: the rows the plan reads, when its tables are not the request tables of
-        ``tablemap`` (the own-data path's, engine/program/store.py)."""
+        ``tablemap`` (the own-data path's, engine/program/store.py). ``names``: the own-data path's store as the
+        request names it (StoreNames), for its trail's display."""
         from sqlalchemy import create_engine
         from sqlalchemy.pool import StaticPool
 
@@ -731,6 +736,7 @@ class TableQuery:
             dataset_version=context.dataset_version or analysis_input_hash(list(tablemap.values())),
             knowledgebase_release=knowledgebase_release,
             labels=labels,
+            names=names,
         ).run(
             engine,
             mode=context.execution_mode or deterministic_execution_mode(),
@@ -961,6 +967,67 @@ def request_named(evidence, catalog):
         return node
 
     return evidence if evidence is None or catalog is None else renamed(evidence)
+
+
+class StoreNames:
+    """The own-data path's store tables (engine/program/store.py) as the request names them, for its trail
+    (docs/SHEETS_AS_REASONING.md rules 2, 5 and 7): a stage over the store showed `_t0__c3_f` badged as calculated,
+    its folds ("france") and a label "where c3_f = 'france'". A position's column is named by its header ("city →
+    country") and badged as the upload's, or as the knowledgebase's where the request's links reach it
+    (Catalog.reached: Wikidata's for an entity's fact, the European Central Bank's for an amount in another currency);
+    a fold is spelled as the sheet writes it; a line's own column (its role, its label, its place) is the engine's.
+    For display only: both programs keep the store's names and folds (rule 1), as an entity's QID is kept."""
+
+    # a line's own store columns (engine/program/store.py LINE_LAYOUT) and the row id SQLite gives each line
+    _LINE = {"_line": "line", "_role": "line kind", "_label": "line label", "_label_len": "line label length",
+             "_section": "section", "_section_text": "section", "_section_path": "section path", "rowid": "row"}
+
+    def __init__(self, catalog):
+        self.catalog = catalog
+
+    def _held(self, table: str):
+        from engine.program.store import table_id_of
+
+        return self.catalog.by_id.get(table_id_of(table)) if table.startswith("_") else None
+
+    def column(self, table: str, column: str) -> str | None:
+        """``column`` of store table ``table`` as the request names it; None for a table that is no store table."""
+        from engine.program.store import request_name
+
+        if self._held(table) is None:
+            return None
+        return self._LINE.get(column) or request_name(self.catalog, table, column)[1]
+
+    def provenance(self, table: str, column: str) -> dict | None:
+        """The badge of ``column`` (engine/provenance.py's record), or None for a table or column that is no store's."""
+        from engine.program.language import Col
+        from engine.program.store import position_of, request_name
+
+        held = self._held(table)
+        if held is None:
+            return None
+        position = position_of(column)
+        if position is None or position >= len(held.table.columns):
+            if column not in self._LINE:
+                return None
+            return {"kind": "derived", "source": "Prereasoner", "column": self._LINE[column], "operation": "line"}
+        tab, name = request_name(self.catalog, table, column)
+        if not self.catalog.reached(Col(held.id, position)):
+            return {"kind": "input", "source": "upload", "table": tab, "column": name}
+        root_id, root = self.catalog.identities.get((held.id, position), (held.id, position))
+        money = bool(self.catalog.table(root_id).columns[root].unit)
+        return {"kind": "reference", "source": "European Central Bank" if money else "Wikidata", "table": tab,
+                "column": name, "operation": "knowledgebase lookup"}
+
+    def value(self, table: str, column: str, value):
+        """``value`` of ``column`` as the sheet writes it: a fold in its spelling, any other cell as it is."""
+        from engine.program.store import fold_column, position_of
+
+        held = self._held(table)
+        position = position_of(column)
+        if held is None or position is None or column != fold_column(position) or not isinstance(value, str):
+            return value
+        return held.written_spelling.get(position, {}).get(value, value)
 
 
 def read_as_of(candidate):

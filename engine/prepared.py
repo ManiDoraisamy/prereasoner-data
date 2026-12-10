@@ -786,8 +786,8 @@ class RequestDatabase:
     def link_with(self, linker, world=False):
         """Have ``linker(tables)`` build the request's links (RequestLinks) when the own-data path first reads a
         workbook of the request. The world layer registers it for a served request (engine/knowledge_bridges.py
-        link_request, ``world``: its links hold what the tables reach in the knowledgebase, so a reading that takes
-        none of it says the upload answers alone, engine/routing.py upload_answers_alone); a database with none (an
+        link_request, ``world``: its links hold what the tables reach in the knowledgebase, read beside the upload's
+        own columns, so the reader's decided reading is the answer, engine/routing.py reader_decides); a database with none (an
         evaluator's scratch database) reads its workbook unconnected."""
         self._linker = linker
         self.world_linked = bool(world)

@@ -236,7 +236,7 @@ def main():
 
     # Through the served entry: the world layer registers the request's links (engine/knowledge.py _serve) before the
     # composed host reads the question, and a population the links reach is what the reader's reading takes (engine/
-    # routing.py upload_answers_alone). Called directly, the host's reader is shown no world, and its decided reading of
+    # routing.py reader_decides). Called directly, the host's reader is shown no world, and its decided reading of
     # the upload's own columns answered alone (2026-12-08, when the word "population" stopped routing the question).
     rp = _retry(lambda: served(sub, wr.serve, [CUST], "top 3 cities by population", sub))
     if ok("population: serve returned a result", rp is not None):
@@ -614,7 +614,7 @@ def main():
         ok("composite: 'top 3 cities' returns the top 3 by amount (Paris/Lyon/Tokyo, Berlin excluded)",
            len(rows) == 3 and {"paris", "lyon", "tokyo"} <= cities and "berlin" not in cities, f"rows={rows}")
     # Europe is no value of the upload: the own-data path asks back, or reads it through a column the links reach,
-    # and the world layer answers (engine/routing.py upload_answers_alone), through its grounding lookup or the composed stack, whichever hosts it: either joins the
+    # and the world layer answers what the reader leaves undecided (engine/routing.py reader_decides), through its grounding lookup or the composed stack, whichever hosts it: either joins the
     # world, keeps Europe's cities and totals each.
     reubc = _retry(lambda: served(sub, qc.serve, [CUST], "total amount in Europe by city", sub))
     if reubc is not None:

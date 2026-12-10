@@ -41,11 +41,11 @@ engine/knowledge.py
         v
 engine/routing.py
         |  the reader first: the one own-data selection reads the question over the upload and what the
-        |  request's links reach. A reading it decides that takes no column the links reach in the
-        |  knowledgebase is the upload's answer, and no world route is consulted for it
-        |  (upload_answers_alone), nor a compose plan; a reading that takes a reached column
-        |  ("city → country") leaves the decision to the world routes, and one that takes a reached
-        |  number ("city → population") is evidence for a compose plan. No word of the question decides it
+        |  request's links reach ("city → country", "city → population"). A reading it decides is the
+        |  answer, whatever it reads, and no world route or compose plan is consulted for it
+        |  (reader_decides); its trail badges each knowledgebase column it takes. What it leaves
+        |  undecided goes to the world routes, and a reading held very likely wrong that takes a reached
+        |  number is evidence for a compose plan. No word of the question decides it
         |
         +-- DELEGATE --> own-data typed AST, local composition, or ordinary world lookup
         |
