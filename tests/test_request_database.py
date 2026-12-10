@@ -671,8 +671,59 @@ def test_a_question_starts_its_tables_preparations_beside_its_first_steps():
     assert order == ["links registered", ("preparations", False), "first steps"], order
 
 
+def test_a_background_preparation_prints_its_own_timing_line():
+    """The background preparation ran in a thread, which starts in a context of its own, so the spans of its typing,
+    its Decisions calls, its key head and its words reached no collector: 91 production questions waited on one from
+    2026-12-03 to 12-09, 1,354 s in all, and the time could not be split. The worker prints one ``[timing] prepare``
+    line with its spans, under the starting request's id and a suffix, and none of its spans reach that request's
+    own line. The line carries no table name and no cell."""
+    import io
+    from contextlib import redirect_stdout
+
+    from engine import request_timing
+
+    class Resolver:
+        def ingest(self, tables):
+            return tables, []
+
+        def prepare_table(self, table):
+            with request_timing.span("typing"):            # the typed column head's span (engine/kb_columns.py)
+                time.sleep(0.01)
+            return {}
+
+        def end_request(self):
+            pass
+
+    class Knowledge:
+        def versions(self):
+            return "world", "entity"
+
+    tables = [{"name": "secret_sites", "columns": ["Site"], "rows": [["Acme Hospital"]]}]
+    out = io.StringIO()
+    token = request_timing.begin("turn9_0")
+    try:
+        with patch.object(prepared, "knowledge", Knowledge), \
+                patch.object(prepared, "preparations", lambda cache=prepared.Preparations(): cache), \
+                redirect_stdout(out):
+            prepared.prepare_sheets_in_background(Resolver(), tables, None, vectors=False).join(timeout=60)
+        question_spans = request_timing.snapshot()
+    finally:
+        request_timing.end(token)
+
+    lines = [line for line in out.getvalue().splitlines() if line.startswith("[timing] prepare ")]
+    assert len(lines) == 1, out.getvalue()
+    fields = dict(part.split("=", 1) for part in lines[0].split()[2:])
+    assert fields["rid"] == "turn9_0-prepare", fields
+    assert fields["tables"] == "1" and fields["vectors"] == "0" and "error" not in fields, fields
+    assert int(fields["prepare_table_ms"]) >= int(fields["typing_ms"]) >= 9, fields
+    assert fields["prepared_computed"] == "1", fields
+    assert "prepare_table_ms" not in question_spans and "typing_ms" not in question_spans, question_spans
+    assert "secret_sites" not in lines[0] and "Acme" not in lines[0], lines[0]
+
+
 TESTS = [
     test_a_question_starts_its_tables_preparations_beside_its_first_steps,
+    test_a_background_preparation_prints_its_own_timing_line,
     test_a_workbook_is_prepared_once_while_requests_wait_for_it,
     test_a_decimal_result_compares_with_an_untyped_number,
     test_every_value_is_held_exactly_as_the_planner_types_it,

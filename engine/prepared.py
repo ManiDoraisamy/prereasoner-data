@@ -44,6 +44,7 @@ import re
 import sqlite3
 import threading
 import time
+import uuid
 import zlib
 from collections import OrderedDict
 from contextlib import contextmanager
@@ -1550,12 +1551,27 @@ def prepare_sheets_in_background(resolver, tables, conversation, vectors=True):
     """``prepare_sheets`` in a thread of its own: after a conversation's sheets sync, so its first question finds them
     prepared; and, the tables' preparations alone, when a question begins, so they run beside its first steps (the
     workbook's compile, its dates call, the probe) instead of after them. The hospital report's preparations, 64 s
-    of its first question at an instance's speed, began only after those 45 s (2026-12-02)."""
+    of its first question at an instance's speed, began only after those 45 s (2026-12-02).
+
+    The worker prints its own ``[timing] prepare`` line. A thread starts in a context of its own, so the spans its
+    preparation records (the typing, the Decisions calls, the key head, the words, the vectors) reached no collector:
+    91 questions waited on a background preparation from 2026-12-03 to 12-09, 1,354 s in all, and none of it could be
+    split. The line's id is the starting request's with ``-prepare`` after it, so the two lines join; a sync opens no
+    collector, and its preparation takes a fresh id."""
+    rid = f"{request_timing.request_id() or uuid.uuid4().hex[:12]}-prepare"
+    handed = len(tables)            # as handed over: the question's serving path appends reference tables to its list
+
     def run():
+        token = request_timing.begin(rid)
+        failed = None
         try:
             prepare_sheets(resolver, tables, conversation, vectors)
         except Exception as error:                   # noqa: BLE001 - the question prepares instead
-            print(f"[prepared] background preparation skipped: {type(error).__name__}", flush=True)
+            failed = type(error).__name__
+            print(f"[prepared] background preparation skipped: {failed}", flush=True)
+        finally:
+            request_timing.emit("prepare", tables=handed, vectors=int(bool(vectors)), error=failed)
+            request_timing.end(token)
 
     # The planner's modules are first imported here, in the caller's thread. Imported for the first time by this
     # worker and by the question at once (engine.sheet from one end, engine.program from the other, each importing
