@@ -55,6 +55,60 @@ def test_a_hidden_tab_is_not_read():
     assert [name for name, _ in _read([DATA, _grid("Secret", [["key"], ["x"]], hidden=True)], "Data")] == ["Data"]
 
 
+def test_a_csv_file_past_the_engines_limits_is_refused_as_the_engine_refuses_it():
+    """A client sends a CSV file as its text, which no importer checks, so the engine's own limits are the ones a person
+    meets (engine/server.py: validate_tables, then upload_row_limit_error once the table is read). The evaluation sent
+    that text to the served entry unchecked: fresh dev's Seattle bicycle counter (122,675 rows), New York's maternity
+    file (61,725) and the CDC's excess deaths (56,700 rows, 8.5 million characters) were answered, 14 questions a person
+    uploading them is refused on (2026-12-10). The refusal names the limit, the table's name quoted, so a frozen read
+    keeps the kind without the sheet's words."""
+    import regress.run_frozen as frozen
+
+    def uploaded(text, how):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "Bridge counts.csv"
+            path.write_text(text, encoding="utf-8")
+            held, dev.eval_sets.fresh_file = dev.eval_sets.fresh_file, lambda item: path
+            try:
+                return dev.uploaded_tables(None, {}, how)
+            finally:
+                dev.eval_sets.fresh_file = held
+
+    within = "day,count\n" + "".join(f"d{i},{i}\n" for i in range(50_000))
+    assert [table["name"] for table in uploaded(within, "file")] == ["bridge_counts"]
+    past = [(within + "d50000,1\n", "has too many data rows; maximum is 50000"),
+            (",".join(f"c{i}" for i in range(WIDE)) + "\n" + ",".join("1" for _ in range(WIDE)) + "\n", "has too many columns; maximum is 256"),
+            ("note\n" + "x" * 8_000_001 + "\n", "table is too large")]
+    for how in ("file", "sidebar"):
+        for text, said in past:
+            try:
+                uploaded(text, how)
+            except dev.UploadRefused as error:
+                assert said in str(error) and "bridge" not in frozen.error_class(error), (str(error), frozen.error_class(error))
+            else:
+                raise AssertionError(f"the engine refuses it ({how}): {said}")
+
+
+def test_a_public_set_refuses_the_books_the_engine_refuses():
+    """The public benchmark's sets counted a book within the upload limit by its rows, columns and cells alone, and
+    missed the 8,000,000 characters a table may hold (engine/request_validation.py MAX_TABLE_CHARS): DataBench test's
+    TripAdvisor reviews (20,000 rows, 29 questions) were scored within the limit, and the DataBench gate set's 10
+    refused books (106 of its 368 questions) were answered (2026-12-10). A set's refused books are now the engine's own
+    refusal of each book's table sent as its CSV text (regress/run_public.py refused_books)."""
+    import regress.run_public as public
+
+    class Book:
+        def __init__(self, book, rows):
+            self.id, self.book, self.rows = f"db/{book}/0", book, rows
+
+        def load(self):
+            raise dev._Payload({"tabs": [{"name": self.book, "rows": self.rows}]})
+
+    reviews = Book("reviews", [["id", "review"]] + [[i, "word " * 180_000] for i in range(10)])     # 10 lines, 9 million characters
+    small = Book("small", [["id", "amount"]] + [[i, i * 2] for i in range(10)])
+    assert public.refused_books([small, reviews, reviews]) == {"reviews": "table is too large"}
+
+
 def test_a_frozen_read_counts_its_errors_by_kind_without_the_sheets_words():
     """The never-read read of 2026-12-09 counted 80 errors on both trees and kept no kind for any (each row's kind was
     dropped before it was written), so what the person was refused could not be told without reading the walled set.
@@ -83,6 +137,8 @@ def test_a_frozen_read_counts_its_errors_by_kind_without_the_sheets_words():
 TESTS = [test_a_tab_past_a_limit_is_left_out_and_the_others_are_read,
          test_a_tab_past_a_limit_only_by_one_far_cell_is_read_trimmed_to_its_filled_columns,
          test_a_workbook_none_of_whose_tabs_is_read_is_refused_as_the_sidebar_says_it, test_a_hidden_tab_is_not_read,
+         test_a_csv_file_past_the_engines_limits_is_refused_as_the_engine_refuses_it,
+         test_a_public_set_refuses_the_books_the_engine_refuses,
          test_a_frozen_read_counts_its_errors_by_kind_without_the_sheets_words]
 
 

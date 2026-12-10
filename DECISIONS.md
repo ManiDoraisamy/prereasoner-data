@@ -5,6 +5,40 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The evaluations refuse what the engine refuses: a CSV file, and a public set's tables, go through the engine's own upload checks (2026-12-10)
+
+A client sends a CSV file as its text, which no importer reads, so the limits a person meets with one are the engine's
+own: `engine/server.py` checks each table's characters and the request's (`validate_tables`), then, once each is read,
+its rows, columns and cells (`upload_row_limit_error`). The dev replay and the frozen reads sent that text to the served
+entry unchecked, and the public benchmark counted a book within the upload limit by its rows, columns and cells alone,
+missing the 8,000,000 characters a table may hold. Questions on files the product refuses were scored as answered:
+fresh dev's three CSV files past the limits (the Seattle bicycle counter, 122,675 rows; New York's maternity file,
+61,725 rows; the CDC's excess deaths, 56,700 rows and 8.5 million characters: 14 questions), DataBench test's
+TripAdvisor reviews (20,000 rows of review text, 29 questions, counted within the upload limit), and 10 of the DataBench
+gate set's 38 books (106 of its 368 questions: 7 books over the characters, 2 over the cells, 1 over the rows).
+
+- **The one check** (`regress/run_dev_decisions.py` `sent_tables`): every table an evaluation sends as a client does
+  (`uploaded_tables`: a workbook through the importer or the sidebar's read, a CSV file as its text, a tab rendered to
+  CSV) goes through the engine's two checks, and a refusal is the evaluation's `UploadRefused`, naming the limit with
+  the table's name quoted, so a frozen read keeps its kind and no sheet's word. A public set's refused books are the
+  same check on each book's table as its CSV text (`regress/run_public.py` `refused_books`), in place of the set's own
+  count of rows, columns and cells; its questions on them are refused, and the frontier models get them, as before.
+- **What it changes** (the records re-scored, totals only): fresh dev as the sidebar sends it, first / served / every
+  Retry clicked, main af0b000a 504 / 540 / 557 -> 493 / 528 / 545 of 622, the landing of 2026-12-08 (land-c14) 515 /
+  540 / 553 -> 504 / 528 / 541. DataBench test within the upload limit, 450 -> 421 questions: the engine alone 352 ->
+  337, as served 366 -> 347, every likely-wrong Retry clicked 372 -> 352, Gemini 4 Neon 399 -> 372, Claude Opus 5.5
+  404 -> 377. The DataBench gate set within the limit, 368 -> 262 questions: main f3d54a64 284 -> 210, the landing 285
+  -> 208. DataBench dev as uploaded (`--upload`): 3 of 15 books refused, 60 of 300 questions (each over the
+  characters). WikiTableQuestions' sets, HiTab's and messy: none. The never-read set's and the judge half's next reads
+  count any such refusal by its kind, totals only.
+- **Gates**: a gate compares two reads of one evaluation, and a base read before this change answered the refused
+  books; every gate from now on reads its base again.
+- Tests: `tests/test_sidebar_read.py` `test_a_csv_file_past_the_engines_limits_is_refused_as_the_engine_refuses_it`
+  (a CSV file of 50,000 rows is sent, of 50,001 rows, 300 columns or 8,000,001 characters refused, by the web's way and
+  the sidebar's; fails on the old code, which sent the text unchecked) and
+  `test_a_public_set_refuses_the_books_the_engine_refuses` (a book of ten lines over the characters is refused, a small
+  one is not).
+
 ## A decided total over withheld cells is answered: the unreadable-measure refusal is not made where no cell holds a figure (2026-12-10)
 
 The refusal of 2026-10-09 ("A named measure that is no number is refused on every route") and `_upload_stands`' rule

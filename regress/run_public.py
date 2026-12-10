@@ -3,9 +3,9 @@ questions read for diagnosis, through the one own-data selection.
 
 Sets (regress/eval_sets.py loads them; a sample is a committed list of ids, regress/sets/public/samples/<set>.json):
   databench-test   DataBench (SemEval-2025 Task 8) test, datasets 066-080, all 522 questions, graded by databench_eval's
-                   own default_compare. Two datasets (068, 079: 72 questions) exceed the product's upload limit
-                   (engine/request_validation.py), which every client enforces, so the engine refuses those sheets;
-                   the frontier models get them.
+                   own default_compare. Three datasets (067, 068, 079: 101 questions) exceed the product's upload
+                   limits (engine/request_validation.py; refused_books), which every client enforces, so the engine
+                   refuses those sheets; the frontier models get them.
   wtq-test         the benchmark's 1,000 of WikiTableQuestions' 4,344 test questions (seed 20261122)
   wtq-fresh        a fresh 1,000 of the 3,344 that sample left out (seed 20261123): the confirmation of 2026-11-23
   wtq-<name>       any further sample made with --new-sample (its seed and the samples it leaves out are recorded)
@@ -115,7 +115,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import engine.llm as llm
-from engine.request_validation import MAX_UPLOAD_CELLS, MAX_UPLOAD_COLUMNS, MAX_UPLOAD_ROWS
 from regress import eval_sets
 
 PUBLIC = eval_sets.SETS / "public"
@@ -484,23 +483,39 @@ def new_sample(name: str, size: int, seed: int) -> dict:
     return record
 
 
+def refused_books(items) -> dict[str, str]:
+    """The books whose upload the engine refuses, with what it says: each book's table sent as its CSV text through the
+    engine's own checks (run_dev_decisions.sent_tables), the limits every client enforces. Until 2026-12-10 a set read
+    rows, columns and cells alone and missed the 8,000,000 characters a table may hold: DataBench test's TripAdvisor
+    reviews (20,000 rows, 29 questions) were counted within the upload limit, and the DataBench gate set's 10 books the
+    engine refuses (106 of its 368 questions) were answered."""
+    import regress.run_dev_decisions as dev
+    first: dict[str, object] = {}
+    for item in items:
+        first.setdefault(item.book, item)
+    refused = {}
+    for book, item in sorted(first.items()):
+        try:
+            dev.tables_of(item, "csv")
+        except dev.UploadRefused as error:
+            refused[book] = str(error)
+    return refused
+
+
 def items_of(name: str, size: int | None, skip: int) -> tuple[list, dict, dict]:
-    """(items, the books the product refuses with their size, each item's SQUALL query) of a set."""
+    """(items, the books the product refuses with what it says (refused_books), each item's SQUALL query) of a set."""
     if name == "databench-test":
         items = eval_sets.databench("test")
-        limits = {}
-        for book in sorted({item.book for item in items}):
-            rows, columns = eval_sets.databench_book_size(next(eval_sets._databench_root().glob(f"{book}")))
-            if rows > MAX_UPLOAD_ROWS or columns > MAX_UPLOAD_COLUMNS or rows * columns > MAX_UPLOAD_CELLS:
-                limits[book] = f"{rows:,} rows x {columns} columns"
-        return items, limits, {}
+        return items, refused_books(items), {}
     if name in ("databench-train", "databench-unread"):
         import random
         items = sorted((item for item in eval_sets.databench("train", max_rows=60000) if item.label == "gold"), key=lambda item: item.id)
         random.Random(DATABENCH_TRAIN_SEED).shuffle(items)
         if name == "databench-unread":     # every question after the find set's 400: a gate set, whole
-            return sorted(items[DATABENCH_TRAIN:], key=lambda item: (item.book, item.id)), {}, {}
-        return sorted(items[skip:skip + (size or DATABENCH_TRAIN)], key=lambda item: (item.book, item.id)), {}, {}
+            chosen = sorted(items[DATABENCH_TRAIN:], key=lambda item: (item.book, item.id))
+        else:
+            chosen = sorted(items[skip:skip + (size or DATABENCH_TRAIN)], key=lambda item: (item.book, item.id))
+        return chosen, refused_books(chosen), {}
     if name in ("wtq-train", "wtq-train-open"):
         items, sql = eval_sets.wtq_train(size or 600, skip, annotated=name == "wtq-train")
         return items, {}, sql

@@ -9,6 +9,40 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The evaluations refuse what the engine refuses: questions on files over the upload limits were scored as answered. DataBench test within the limit is 421 questions, not 450; the DataBench gate set 262, not 368; fresh dev loses 14 answers it could not have given (2026-12-10)
+
+Evaluation code only (`DECISIONS.md`, same date): every table an evaluation sends goes through the engine's own upload
+checks (`regress/run_dev_decisions.py` `sent_tables`; a public set's books, `regress/run_public.py` `refused_books`).
+The records below are re-scored from their saved rows, totals only; no engine ran.
+
+| set | questions before -> after | system | right before -> after |
+|---|---|---|---|
+| fresh dev, as the sidebar sends it | 622 (14 now refused) | main af0b000a, first / served / every Retry | 504 / 540 / 557 -> 493 / 528 / 545 |
+| | | the landing (land-c14), first / served / every Retry | 515 / 540 / 553 -> 504 / 528 / 541 |
+| DataBench test, within the upload limit | 450 -> 421 | the engine alone (land-c14) | 352 -> 337 |
+| | | as served | 366 -> 347 |
+| | | every likely-wrong Retry clicked | 372 -> 352 |
+| | | Gemini 4 Neon alone | 399 -> 372 |
+| | | Claude Opus 5.5 alone | 404 -> 377 |
+| DataBench gate set (unread), within the limit | 368 -> 262 | main f3d54a64, the engine alone | 284 -> 210 |
+| | | the landing (land-c14) | 285 -> 208 |
+
+**Which files.** Fresh dev: the Seattle bicycle counter (122,675 rows, 4 questions), New York's hospital maternity file
+(61,725 rows, 4) and the CDC's excess deaths (56,700 rows and 8,532,499 characters, 6), each sent by the evaluation as
+its CSV text, which the engine refuses as it arrives. DataBench test: TripAdvisor's reviews, 20,000 rows of 10 columns
+whose review text makes 8.5 million characters as CSV, past the 8,000,000 a table may hold; the benchmark counted rows,
+columns and cells alone (068 and 079 were already refused). On TripAdvisor's 29 questions the engine alone was right
+on 15, Neon on 27 and Opus on 27, so within the limit the engine's distance to the frontier models narrows by a little
+(Opus 52 -> 40 ahead of the engine alone). The DataBench gate set: 10 of its 38 books (7 over the characters, 2 over the
+million cells, 1 over 50,000 rows), on which the landing was right 2 more times than main: within the limit main is
+ahead, 210 to 208.
+
+**Records**: the runs named are `regress/results/public/2026-12-09-cloud-landc14-test`, `-served`, the frontier
+systems' `regress/sets/public/records/2026-11-22-benchmark/databench-test`, the gate set's
+`2026-12-10-cloud-main-f3d5` and `2026-12-08-cloud-landc14`, and the served sidebar reads `served-mainaf0b-sidebar`
+and `served-landc14-sidebar` (the archive's group `records-20261210`, whose `scripts/rescore_limits.py` prints every figure above). The never-read set and the judge half are read again with
+the check; their counts of any refusal it adds come in those reads, totals only.
+
 ## Withheld cells: a decided total over them is answered, a line of them is a record, a total over them is a total. No answer moved on the gate sets; fresh dev 3 won, none lost (2026-12-10)
 
 US government sheets withhold values in their columns of numbers with cells that hold no digit ("Suppressed", "(D)",

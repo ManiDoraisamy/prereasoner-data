@@ -96,7 +96,6 @@ import engine.sheet
 from engine.prepared import scratch_database
 from engine.program.answer import ANSWERED, ERRED, WARNED
 from engine.program.closed import answer_key
-from engine.request_validation import canonical_table_name
 from engine.tables import LIKELY_WRONG, TableQuery, level_of, normalize_tables
 from regress import eval_sets
 
@@ -273,9 +272,28 @@ def uploaded_tables(item, raw: dict, how: str) -> list[dict]:
         sheets = _imported(how, str(source))
     else:
         sheets = tuple((tab["name"], csv_text([list(row) for row in tab.get("rows") or ()]), None) for tab in tabs if tab.get("rows"))
+    return sent_tables(sheets)
+
+
+def sent_tables(sheets) -> list[dict]:
+    """The request tables engine/server.py makes of the sheets a client sends ((name, CSV text, import record) each),
+    through its own checks: validate_tables (each table's characters, the request's) and, once each is read
+    (sheet_table), upload_row_limit_error (its rows, columns and cells). A client sends a CSV file as its text, checked
+    by no importer, so these are the limits a person meets with it: the dev replay sent such text to the served entry
+    unchecked, and fresh dev's Seattle bicycle counter (122,675 rows) was answered where the engine refuses it
+    (2026-12-10). Raises UploadRefused with what the engine says, the table's name quoted."""
+    from engine.request_validation import RequestValidationError, upload_row_limit_error, validate_tables
     from engine.server import sheet_table
-    return [sheet_table({"name": canonical_table_name(name, index), "data": text, "import": record})
-            for index, (name, text, record) in enumerate(sheets)]
+    try:
+        sent = validate_tables([{"name": name, "data": text, "import": record} for name, text, record in sheets])
+    except RequestValidationError as error:
+        raise UploadRefused(str(error)) from None
+    tables = [sheet_table(sheet) for sheet in sent]
+    refused = upload_row_limit_error(tables)
+    if refused:
+        name = next((table["name"] for table in tables if refused.startswith(f"{table['name']} ")), None)
+        raise UploadRefused(f"“{name}”{refused[len(name):]}" if name else refused)
+    return tables
 
 
 def upload_of(name: str, args) -> str | None:
