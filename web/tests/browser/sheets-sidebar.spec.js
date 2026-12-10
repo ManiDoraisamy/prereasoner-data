@@ -706,13 +706,15 @@ test('an answer very likely wrong is shown at once and replaced in place by its 
   const retried = {state: 'retried', level: 'likely_correct', confidence: null, reason: 'Retried: Gemini 4 Neon wrote this query. Adds amount over every order.',
     retry: {sql: 'SELECT SUM("amount") FROM "Orders"'}};
   const asked = () => page.evaluate(() => window.__calls.filter(call => call.name === 'askPrereasoner').map(call => call.arg));
-  const reply = (text, check, question) => page.evaluate(({conversation, text, check, question, views}) => {
+  // the stub records a call at once and holds it as pendingAsk 10 ms later: wait for it before answering it
+  const pending = () => expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+  const reply = async (text, check, question) => { await pending(); await page.evaluate(({conversation, text, check, question, views}) => {
     const waiting = window.__server.pendingAsk;
     window.__server.pendingAsk = null;
     waiting.ok({reply: text, conversationId: conversation,
       history: [{role: 'user', content: waiting.arg.question}, {role: 'assistant', content: text}],
       traces: [{jobId: 'job-1', question, check, views}]});
-  }, {conversation, text, check, question, views});
+  }, {conversation, text, check, question, views}); };
   await openSidebar(page, orders);
   await expect(page.locator('#newConversation')).toBeEnabled();
   await page.locator('#question').fill('total amount');
@@ -751,6 +753,7 @@ test('an answer very likely wrong is shown at once and replaced in place by its 
   await expect(page.locator('#send')).toBeEnabled();
   await expect.poll(async () => (await asked()).length).toBe(3);
   expect((await asked())[2].retry).toBe(true);
+  await pending();
   await page.evaluate(() => window.__server.pendingAsk.fail({name: 'ScriptError', message: 'Prereasoner is busy.'}));
   await expect(first.locator('.turn-check')).not.toHaveClass(/check-retrying/);
   await expect(first.locator('.turn-answer')).toContainText('1,860');
