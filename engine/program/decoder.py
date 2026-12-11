@@ -979,7 +979,7 @@ class _Search:
                 weight = self.s(coordinate(SLOT_ROW_OP, op))
                 for a in top:
                     for b in top:
-                        if a.payload != b.payload and (op in (MINUS, OVER) or a.payload < b.payload):
+                        if a.payload != b.payload and (op in (MINUS, OVER) or a.payload < b.payload) and not index.one_money((a.payload.position, b.payload.position)):
                             sided = self.s(coordinate(SLOT_CALC_LEFT, coordinate(SLOT_MEASURE, a.payload.name))) if op in (MINUS, OVER) else 0.0
                             options.append(_Option(a.score + b.score + weight + sided, RowArithmetic(a.payload, op, b.payload)))
             options.extend(self.percent_options(top, [option for option in columns if option.payload.position in index.rate_columns], index))

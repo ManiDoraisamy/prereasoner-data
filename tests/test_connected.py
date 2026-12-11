@@ -270,6 +270,47 @@ def test_a_sheet_that_states_its_rates_is_read_at_its_own_rates() -> None:
     print("  PASS  a sheet that states its rates is read at its own rates")
 
 
+def test_no_figure_takes_a_money_column_and_its_conversion() -> None:
+    """The Chrome gate's existing conversation (2026-12-11): "total amount of GBP orders in Europe" was read as "the total
+    of amount plus amount → GBP" and answered 1,620 for 810. A reading that scores the plus sign paired any two measures it
+    names, and a money column and its conversion hold one money in two currencies: their sum, difference or ratio line by
+    line, or a peer set holding both, reads one amount twice. Contrast: the conversion is offered alone, and a measure the
+    links reach that is no conversion still pairs with the money column."""
+    from engine.program.decoder import Decoder
+    from engine.program.index import TableIndex
+    from engine.program.language import Across, Agg, Col, RowArithmetic, coordinates
+    from engine.program.names import MINUS, OVER, PLUS, SUM
+    from engine.program.scoring import Reading
+
+    _key, _plain, _connected_key, connected = _connected("GBP")
+    catalog = connected.catalog
+    table = catalog.table("t0")
+    names = _names(catalog)
+    amount, pounds = names.index("Amount"), names.index(f"Amount{ARROW}GBP")
+    population = next(at for at, name in enumerate(names) if name.endswith(f"{ARROW}population"))
+    index = TableIndex(table)
+    assert index.money_of == {pounds: amount}, index.money_of
+    assert index.one_money((amount, pounds)) and not index.one_money((amount, population))
+    a, b, c = Col(table.id, amount), Col(table.id, pounds), Col(table.id, population)
+
+    def built(program) -> list:
+        return Decoder(catalog).enumerate(Reading({name: 1.0 for name in coordinates(program, catalog.column_kind)}), k=50)[0]
+
+    def holds(program, pair) -> bool:
+        measure = getattr(program, "measure", None)
+        held = ((measure.left, measure.right) if isinstance(measure, RowArithmetic) else measure.columns if isinstance(measure, Across) else ())
+        return set(pair) <= set(held)
+
+    for op in (PLUS, MINUS, OVER):
+        pool = built(Agg(SUM, RowArithmetic(a, op, b), table.id))
+        assert pool and not [program for program in pool if holds(program, (a, b))], (op, [p for p in pool if holds(p, (a, b))][:3])
+    assert not [held for held in index.peer_sets if index.one_money(held)], index.peer_sets
+    # contrast: the conversion alone, and the money column beside a reached measure that is no conversion
+    assert [program for program in built(Agg(SUM, b, table.id)) if getattr(program, "measure", None) == b]
+    assert [program for program in built(Agg(SUM, RowArithmetic(a, PLUS, c), table.id)) if holds(program, (a, c))]
+    print("  PASS  no figure takes a money column and its conversion; each is offered on its own")
+
+
 def test_the_calculation_registry_reads_a_program_by_the_requests_names() -> None:
     """The Decisions path's programs read store tables (_t0, c2_n), and the calculation registry reads the request's
     schema, so "total revenue in euros" on a sheet with no currency column asked "which currency are the amounts in"
@@ -756,6 +797,7 @@ TESTS = [
     test_a_key_reaches_the_other_tables_columns,
     test_a_money_column_reads_in_the_target_currency_on_the_as_of_day,
     test_a_sheet_that_states_its_rates_is_read_at_its_own_rates,
+    test_no_figure_takes_a_money_column_and_its_conversion,
     test_the_calculation_registry_reads_a_program_by_the_requests_names,
     test_the_request_tables_hold_the_reached_columns,
     test_a_linked_value_is_read_as_one_across_the_key_and_its_column,

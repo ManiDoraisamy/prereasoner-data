@@ -119,6 +119,30 @@ class TableIndex:
         return tuple(position for position, numbers in enumerate(self.table.numbers) if any(number is not None for number in numbers))
 
     @cached_property
+    def money_of(self) -> dict[int, int]:
+        """{a conversion's position -> the money column it reads in another currency}: the column the request's links add
+        as "amount → GBP" (engine/program/connected.py Conversion), named by its money column's name and the target,
+        which is its unit. The two hold one money in two currencies, so no figure takes both: their sum, difference or
+        ratio line by line, or a peer set holding both, reads one amount twice ("the total of amount plus amount → GBP",
+        1,620 for the 810 of the GBP orders in Europe, the Chrome gate's existing conversation, 2026-12-11)."""
+        columns = self.table.columns
+        numbers = set(self.number_columns)
+        own: dict[str, list[int]] = {}
+        for column in columns:
+            if column.col >= 0 and column.position in numbers:
+                own.setdefault(column.name, []).append(column.position)
+        out = {}
+        for column in columns:
+            if column.col < 0 and column.unit and len(column.path) == 2 and column.path[1] == column.unit and len(own.get(column.path[0], ())) == 1:
+                out[column.position] = own[column.path[0]][0]
+        return out
+
+    def one_money(self, positions) -> bool:
+        """Whether two of these columns hold one money: a money column and its conversion (money_of)."""
+        held = [self.money_of.get(position, position) for position in positions]
+        return len(set(held)) < len(held)
+
+    @cached_property
     def year_columns(self) -> tuple[int, ...]:
         """Number columns of plain year numbers: at least two figures, every one a whole number 1000 to 2999. They hold
         no day a period could test, so a period of whole years tests their numbers (InYears)."""
@@ -500,6 +524,7 @@ class TableIndex:
             if len(sharing[word]) >= 3:
                 out.append(tuple(sharing[word]))
         apart = {tuple(axis.positions) for axis in self.table.table.axes if axis.kind in (AXIS_FLAG, AXIS_TOTALLED)}
+        apart.update(held for held in out if self.one_money(held))      # amount beside its conversion, as "amount" names both
         pairs = frozenset(held for held in self.header_sets if len(held) == 2 and held not in axes and held not in out)
         return tuple(held for held in dict.fromkeys([*axes, *self.header_sets, *out]) if held not in apart), pairs
 

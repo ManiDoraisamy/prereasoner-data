@@ -1,0 +1,174 @@
+{
+ "calls_batch": "2026-12-11-unread-main-bc85-freshunread-9292",
+ "commit": "bc85f775aab5d8bdd40d788b2a4cd5ca35704bdd",
+ "date": "2026-12-11",
+ "dirty": false,
+ "engine_hash": "8c4903fd9e5a04189656701bcbf45d49df16266af31cf79f101567bb444d698d",
+ "questions": 1774,
+ "retry_tokens_sent": [
+  0,
+  0
+ ],
+ "seconds": 1430.8,
+ "set": "fresh_unread",
+ "tag": "unread-main-bc85",
+ "totals": {
+  "clicked_right": 1299,
+  "domain": {
+   "health": {
+    "n": 118,
+    "right": 76
+   },
+   "other": {
+    "n": 1656,
+    "right": 1181
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 1578,
+    "right": 1257
+   },
+   "asked": {
+    "n": 56,
+    "right": 0
+   },
+   "error": {
+    "n": 138,
+    "right": 0
+   },
+   "parts": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "final_right": 1257,
+  "first": {
+   "answer": {
+    "n": 1619,
+    "right": 1148
+   },
+   "asked": {
+    "n": 13,
+    "right": 0
+   },
+   "error": {
+    "n": 140,
+    "right": 0
+   },
+   "parts": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "first_right": 1148,
+  "form": {
+   "average": {
+    "n": 347,
+    "right": 236
+   },
+   "comparison": {
+    "n": 127,
+    "right": 110
+   },
+   "date_period": {
+    "n": 75,
+    "right": 55
+   },
+   "filtered_count": {
+    "n": 290,
+    "right": 187
+   },
+   "filtered_sum": {
+    "n": 523,
+    "right": 347
+   },
+   "group_by": {
+    "n": 65,
+    "right": 51
+   },
+   "lookup": {
+    "n": 33,
+    "right": 31
+   },
+   "top_n": {
+    "n": 203,
+    "right": 156
+   },
+   "yes_no": {
+    "n": 111,
+    "right": 84
+   }
+  },
+  "level": {
+   "None": {
+    "n": 159,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 852,
+    "right": 650
+   },
+   "likely_wrong": {
+    "n": 129,
+    "right": 47
+   },
+   "very_likely_correct": {
+    "n": 447,
+    "right": 434
+   },
+   "very_likely_wrong": {
+    "n": 187,
+    "right": 17
+   }
+  },
+  "n": 1774,
+  "retried": {
+   "False": {
+    "n": 1588,
+    "right": 1131
+   },
+   "True": {
+    "n": 186,
+    "right": 126
+   }
+  },
+  "route": {
+   "None": {
+    "n": 138,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 1615,
+    "right": 1148
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 12,
+    "right": 0
+   },
+   "engine - clarify (the query matched no rows)": {
+    "n": 1,
+    "right": 0
+   },
+   "engine - non-geo world join (pre-synchronized knowledgebase.\"administrative territorial entity\")": {
+    "n": 6,
+    "right": 0
+   },
+   "engine - typed AST decomposition requested": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "why": {
+   "UploadRefused: an expanded worksheet is too large": 11,
+   "UploadRefused: has too many data": 22,
+   "UploadRefused: he uploaded workbook has too many cells": 6,
+   "UploadRefused: more than 1,000,000 cells": 6,
+   "UploadRefused: more than 256 columns": 24,
+   "UploadRefused: more than 50,000 data rows": 16,
+   "UploadRefused: table is too large": 53,
+   "no rows": 2
+  }
+ },
+ "upload": "sidebar"
+}

@@ -9,6 +9,46 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## No figure takes a money column and its own conversion. The Chrome gate's one wrong answer of release bc85f775 (1,620 for 810); no answer moved on the gate sets or the dev sets (2026-12-11)
+
+Release bc85f775's Chrome gate, in an existing conversation, answered customer-orders "total amount of GBP orders in
+Europe" 1,620 (likely wrong) where the rows give 810: "the total of amount plus amount → GBP", one money read twice.
+The fresh conversation, `tests.test_datasets` and the demo replay read it as 810. No figure now takes a column and the
+conversion the request's links add of it (DECISIONS.md, this date). `tests/test_connected.py`
+`test_no_figure_takes_a_money_column_and_its_conversion` fails on the old code with the gate's reading.
+
+The keep gate (`regress/sets/gates/2026-12-11-2026-12-11-cloud-ownconv.json`), the base main 3f00a182 (bc85f775's
+engine) run alike in the cloud and the judge half read on the workstation for both:
+
+| set | main | candidate | won | lost | unmarked wrong |
+|---|---|---|---|---|---|
+| wtq-fresh3 (1,000), first answers | 762 | 762 | 0 | 0 | 120 -> 120 |
+| DataBench training's unread (368; 106 on 10 books refused at upload) | 210 | 210 | 0 | 0 | 34 -> 34 |
+| hitab-judge (296) | 229 | 229 | 0 | 0 | 23 -> 23 |
+| the judge half (296), first answers | 194 | 194 | 0 | 0 | |
+| the judge half, after the owed retry | 216 | 216 | 0 | 0 | |
+| the judge half, every Retry clicked | 230 | 230 | | | |
+
+The cloud sets have no knowledgebase, so no conversion is added there and the rule cannot move them; the judge half is
+read through the served entry with live links. The gate's earlier base for these sets, 2026-12-10-cloud-span, ran
+before b422c720's upload checks (DataBench 284 there); a base run alike was made for this gate
+(`regress/results/public/2026-12-11-cloud-main-3f00`). The dev replay with the change: messy, the
+WikiTableQuestions sample, DataBench dev and fresh dev at exact parity with the kept reference (fresh dev 475 of 622,
+522 with a right answer listed, 483 picked); the demo's 91 questions keep every label (86 right, 1 flagged right, 4
+asked), and 15 in four money workbooks (customer-orders, customers-orders, formesign-contracts, orders-tiers) list other
+candidates, every reading the same: one right answer goes from likely correct to very likely correct
+(customer-orders#7) and two from very likely correct to likely correct (customers-orders#0, #1). The demo reference is
+kept with the change. Live test_world 89 of 89, test_datasets passed, test_compose 50 of 50, the offline regression and
+the hermetic run_all passed; `tests.test_complex_datasets`, which CI skips without the model bundle, failed on main as on
+the change for want of 29 recorded Decisions answers, now recorded (`tests/data/recorded_decisions.jsonl`).
+
+**The never-read set read on bc85f775** (`regress/sets/frozen_reads/2026-12-11-unread-main-bc85.json`, the sidebar's
+upload, totals only): 1,148 first, 1,257 after the owed retry, 1,299 with every Retry clicked, of 1,774. Main af0b000a
+read 1,198 / 1,315 / 1,365 (2026-12-10) before b422c720 made the evaluations refuse what the engine refuses at upload:
+140 questions are now refused (59 then), and af0b's engine had 64 of the 81 newly refused right first. On the 1,634
+questions both reads answered, bc85f775 has 14 more right first (17 won, 3 lost) and 8 more after the owed retry (15 won,
+7 lost). The upload limits refuse 7.9% of the never-read questions.
+
 ## The columns between two ends a question states are offered as one run. No answer moved on the gate sets; fresh dev 3 won, as the sidebar sends it 5, none lost. The labels' run beside it, not kept (2026-12-10)
 
 "The total spending from 2020 through 2024" over a column a year: the measure answer reads the two ends alone, and only

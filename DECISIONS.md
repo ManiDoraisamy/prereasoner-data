@@ -5,6 +5,29 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## No figure takes a money column and its own conversion (2026-12-11)
+
+The Chrome gate's existing conversation of release bc85f775 asked customer-orders "total amount of GBP orders in
+Europe" and was answered 1,620, likely wrong, where the rows give 810: read as "the total of amount plus amount → GBP
+... where city → country → continent is Europe and currency is GBP" (53%), the next reading "amount over amount → GBP".
+The request's links add "amount → GBP" beside "amount" (`engine/program/connected.py` Conversion: path (amount, GBP),
+unit GBP), the two columns hold one money in two currencies, and the decoder's row arithmetic paired the two measures
+the reading named likeliest, as it pairs any two number columns. A fresh conversation and `tests.test_datasets` read
+the same question as 810.
+
+- **The pair** (`engine/program/index.py` `TableIndex.money_of`, `one_money`): a conversion the links add (no column of
+  the sheet, its path the money column's name and the target, its unit the target) is held to the one number column of
+  the sheet that bears that name. A column and its own conversion are one money.
+- **The decoder** (`engine/program/decoder.py` `_Search.measure_options`): no RowArithmetic (sum, difference or ratio
+  line by line) takes a column and its own conversion.
+- **The peer sets** (`TableIndex._peer_sets`): a set that holds a column and its own conversion is not offered as an
+  across-the-columns measure.
+
+Each column alone is still built, and so is a money column against any other column (amount plus "City → population"
+in the regression test). A conversion whose money column's name two number columns share is left as before.
+`tests/test_connected.py` `test_no_figure_takes_a_money_column_and_its_conversion` fails on the old code with exactly
+the gate's reading, `Breakdown(sum, RowArithmetic(Col 2, '+', Col 7))`.
+
 ## The columns between two ends a question states are offered as one run (2026-12-10)
 
 "The total spending from 2020 through 2024" over a column a year, "the sum of the limits for family sizes 1 through 4"
