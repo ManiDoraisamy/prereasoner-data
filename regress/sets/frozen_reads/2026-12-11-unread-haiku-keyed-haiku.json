@@ -1,0 +1,70 @@
+{
+ "commit": "3f00a182d774edcd712518e34b07295b5d7eb798",
+ "date": "2026-12-11",
+ "dirty": false,
+ "questions": 1774,
+ "seconds": 7250.0,
+ "set": "fresh_unread",
+ "spend_usd": 1.04,
+ "system": "haiku",
+ "tag": "unread-haiku-keyed",
+ "totals": {
+  "domain": {
+   "health": {
+    "n": 118,
+    "right": 69
+   },
+   "other": {
+    "n": 1656,
+    "right": 1073
+   }
+  },
+  "form": {
+   "average": {
+    "n": 347,
+    "right": 218
+   },
+   "comparison": {
+    "n": 127,
+    "right": 95
+   },
+   "date_period": {
+    "n": 75,
+    "right": 57
+   },
+   "filtered_count": {
+    "n": 290,
+    "right": 171
+   },
+   "filtered_sum": {
+    "n": 523,
+    "right": 336
+   },
+   "group_by": {
+    "n": 65,
+    "right": 51
+   },
+   "lookup": {
+    "n": 33,
+    "right": 26
+   },
+   "top_n": {
+    "n": 203,
+    "right": 138
+   },
+   "yes_no": {
+    "n": 111,
+    "right": 50
+   }
+  },
+  "n": 1774,
+  "outcome": {
+   "refused": 138,
+   "right": 1142,
+   "unanswerable": 190,
+   "wrong": 304
+  },
+  "right": 1142
+ },
+ "upload": "sidebar"
+}

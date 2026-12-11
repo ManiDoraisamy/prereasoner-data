@@ -1,0 +1,70 @@
+{
+ "commit": "3f00a182d774edcd712518e34b07295b5d7eb798",
+ "date": "2026-12-11",
+ "dirty": false,
+ "questions": 296,
+ "seconds": 448.6,
+ "set": "fresh_judge",
+ "spend_usd": 0.18,
+ "system": "haiku",
+ "tag": "judge-haiku-keyed",
+ "totals": {
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 48
+   },
+   "other": {
+    "n": 228,
+    "right": 154
+   }
+  },
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 38
+   },
+   "comparison": {
+    "n": 28,
+    "right": 20
+   },
+   "date_period": {
+    "n": 13,
+    "right": 10
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 31
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 62
+   },
+   "group_by": {
+    "n": 6,
+    "right": 5
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 23
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 12
+   }
+  },
+  "n": 296,
+  "outcome": {
+   "refused": 6,
+   "right": 202,
+   "unanswerable": 37,
+   "wrong": 51
+  },
+  "right": 202
+ },
+ "upload": "sidebar"
+}
