@@ -450,7 +450,9 @@ Only the retry (step 8 below) runs a query a model wrote.
    stand under sections, and the fused reading names the peer sets the measure answer's columns stand for (the
    columns a row total adds up; three or more listed one by one; two or more that one cell of their header paths
    tells apart, "women" and "men" under one age group, `TableIndex.header_sets`: a rank across them answers with that
-   cell, `execute.told_apart`, and no figure is taken across a pair only its headers make, `header_pairs`). A peer set the reading names is also shown whole on the line the conditions keep
+   cell, `execute.told_apart`, and no figure is taken across a pair only its headers make, `header_pairs`; the columns
+   between two ends the question states, "from 2020 through 2024" or "family sizes 1 through 4", on the first ordered
+   set of number columns whose headers hold both ends, `closed.stated_ends`, `_stated_runs`). A peer set the reading names is also shown whole on the line the conditions keep
    (`Show.across`: "the percentages of those aged 55 to 64, 65 to 74 and 75 and over, respectively"), where columns
    shown one by one combine three at most. The fused reading feeds the
    decoder's 50 most probable

@@ -714,6 +714,56 @@ def test_two_years_a_measure_answer_reads_name_the_run_between_them() -> None:
     assert _member_runs(both, both.tables[0], (2, 3, 4)) == [], "a tab of its own is no family"
 
 
+def test_the_run_between_two_ends_the_question_states() -> None:
+    """"The total statewide spending on community building activities from 2020 through 2024" over a column a year
+    (fresh dev FD-0647), "the sum of the very low income limits for family sizes 1 through 4" over "1 Person" to
+    "8 Person" (FD-0563): the measure answer spreads thin over the columns between and reads the two ends alone, so the
+    run rule above holds nothing, and only the ends' sum or difference was built. The ends the question states name the
+    run: two years read one by one, a span of whole years, or two stated numbers, each end the one column of an ordered
+    set whose header holds it. Its term is the ends' terms summed or the reading's own term for stating them, whichever
+    is higher. Negative: ends side by side, a number no header holds, an end two columns hold."""
+    from engine.program.closed import ReadingRecord, peer_set_scores
+    from engine.sheet.names import AXIS_PERIOD
+
+    def held(head: list[str], read: dict[int, float], stated: dict[str, float]) -> tuple[dict, dict]:
+        catalog = _catalog([["Metric", *head], ["Community building", *range(10, 10 + len(head))], ["Health", *range(20, 20 + len(head))]])
+        t = catalog.tables[0].id
+        options = {f"o{at:02d}": f"measure:{t}.{position}" for at, position in enumerate(range(1, len(head) + 1))}
+        fields = {"measure": {**{option: read.get(int(name.rsplit(".", 1)[1]), 0.0) for option, name in options.items()}, NONE: 0.01}}
+        scores = {name: W * (math.log(max(fields["measure"][option], 1e-4)) - math.log(1 / len(head))) for option, name in options.items()}
+        scores.update(stated)
+        record = ReadingRecord({}, {}, {"measure": options}, {}, {}, {}, {}, False, ())
+        out = peer_set_scores(scores, record, fields, catalog)
+        return {name.split("=", 1)[1]: round(score, 4) for name, score in out.items() if name.startswith("peers:")}, scores
+
+    years = [str(year) for year in range(2017, 2025)]
+    assert [axis.kind for axis in _catalog([["Metric", *years], ["a", *range(8)]]).tables[0].table.axes] == [AXIS_PERIOD]
+    # the measure answer reads 2024 and 2020 and spreads the rest: no third of it on the run, no peer set of the run rule
+    spread = {8: 0.14, 4: 0.03, 7: 0.02, 5: 0.01, 6: 0.01}
+    assert held(years, spread, {})[0] == {}, "without the ends stated, the run rule holds nothing"
+    two_years = {f"{SLOT_PERIOD}:2020": 0.9, f"{SLOT_PERIOD}:2024": 0.9}
+    run, scores = held(years, spread, two_years)
+    t = _catalog([["Metric", *years], ["a", *range(8)]]).tables[0].id
+    ends = round(scores[f"measure:{t}.4"] + scores[f"measure:{t}.8"], 4)
+    assert run == {"4,5,6,7,8": round(max(ends, 1.8), 4)}, run
+    span = {f"{SLOT_PERIOD}:2018-01-01..2022-12-31": 4.7}
+    assert held(years, spread, span)[0] == {"2,3,4,5,6": 4.7}, "a span of whole years read as one: its first and last years"
+    # contrast: the measure answer reads both ends well, and their sum is the term
+    run, scores = held(years, {4: 0.45, 8: 0.45}, two_years)
+    assert run == {"4,5,6,7,8": round(scores[f"measure:{t}.4"] + scores[f"measure:{t}.8"], 4)}, run
+    sizes = [f"{size} Person" for size in range(1, 9)]
+    four = {f"{SLOT_NUMBER}:1": 0.3, f"{SLOT_NUMBER}:4": 0.3}
+    assert held(sizes, {4: 0.08, 3: 0.07, 1: 0.03, 2: 0.02, 5: 0.3, 6: 0.3}, four)[0] == {"1,2,3,4": 0.6}, "the stated numbers' own term"
+    # negatives
+    assert held(years, spread, {f"{SLOT_PERIOD}:2020": 0.9, f"{SLOT_PERIOD}:2021": 0.9})[0] == {}, "side by side: nothing between them"
+    assert held(sizes, spread, {f"{SLOT_NUMBER}:1": 0.3, f"{SLOT_NUMBER}:40": 0.3})[0] == {}, "no header holds 40"
+    quarters = [f"{year} Q{quarter}" for year in (2020, 2021, 2022) for quarter in (1, 2)]
+    assert held(quarters, {1: 0.2}, {f"{SLOT_PERIOD}:2020": 0.9, f"{SLOT_PERIOD}:2022": 0.9})[0] == {}, "2020 heads two columns: no one end"
+    # the pairs and their terms, in order: a span first, then the two years read one by one, then the two numbers
+    from engine.program.closed import stated_ends
+    assert stated_ends({**span, **two_years, f"{SLOT_PERIOD}:2019": 0.2, **four, f"{SLOT_NUMBER}:9": -1.0}) == {(2018.0, 2022.0): 4.7, (2020.0, 2024.0): 1.8, (1.0, 4.0): 0.6}
+
+
 def test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none() -> None:
     catalog = _catalog()
     question = "total amount for East in 2024"
@@ -1151,7 +1201,7 @@ TESTS = [
     test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_choice_alone,

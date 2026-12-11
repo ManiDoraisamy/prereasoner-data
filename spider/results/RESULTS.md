@@ -9,6 +9,64 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The columns between two ends a question states are offered as one run. No answer moved on the gate sets; fresh dev 3 won, as the sidebar sends it 5, none lost. The labels' run beside it, not kept (2026-12-10)
+
+"The total spending from 2020 through 2024" over a column a year: the measure answer reads the two ends alone, and only
+their sum or difference was built. The columns between two ends the question states are now held as one peer set
+(DECISIONS.md, this date; `engine/program/closed.py` `stated_ends`, `_stated_runs`).
+
+Measured on d73e35e0 + the change against main's engine (b422c720 changes evaluation code only) and landed on dfab97f7
+(the share check's cells asked at once, which reads every record as main did; the dev replay's cache-hit parity there
+with the reference kept below: 1,433 questions, no miss and no mismatch), the keep gate
+`regress/sets/gates/2026-12-10-2026-12-10-cloud-span.json`, its base the withheld-cells entry's candidate (the same
+engine as main):
+
+| set | main | candidate | won | lost | unmarked wrong |
+|---|---|---|---|---|---|
+| wtq-fresh3 (1,000), first answers | 762 | 762 | 0 | 0 | 120 -> 120 |
+| DataBench training's unread (368) | 284 | 284 | 0 | 0 | 50 -> 50 |
+| hitab-judge (296) | 229 | 229 | 0 | 0 | 23 -> 23 |
+| the judge half (296), first answers | 194 | 194 | 0 | 0 | 51 -> 51 |
+| the judge half, after the owed retry | 216 | 216 | 0 | 0 | |
+
+The cloud runs began before b422c720's upload checks, so DataBench's row counts all 368 (no question moved, so the 262
+within the limit move none either). The cloud runs are `regress/results/public/2026-12-10-cloud-withtot2`,
+`2026-12-10-cloud-span` (the archive's group `span-20261210`); the judge half through the served entry as the sidebar
+sends it, totals only (`regress/sets/frozen_reads/2026-12-10-judge-withtot.json`, `2026-12-10-judge-span.json`). The
+dev reference, kept with the change (`--record --keep --gate`):
+
+| dev set | main | candidate | won | lost | unmarked wrong |
+|---|---|---|---|---|---|
+| fresh dev (622) | 472 | 475 | 3 | 0 | 63 -> 63 |
+| messy (120) | 106 | 106 | 0 | 0 | 2 -> 2 |
+| WikiTableQuestions sample (300) | 239 | 239 | 0 | 0 | 22 -> 22 |
+| DataBench dev (300) | 263 | 263 | 0 | 0 | 13 -> 13 |
+| demo (91) | 87 | 87 | 0 | 0 | 0 -> 0 |
+
+The three won were asked back: FD-0563 "the total of 1 Person to 8 Person added across of the first 4 lines" -> "the
+total of 1 Person to 4 Person added across", FD-0565 "5 Person plus 8 Person" -> "the cells in 5 Person to 8 Person",
+FD-0647 "2020 plus 2024" -> "2020 to 2024 added across". Three right answers lose a level, very likely correct ->
+likely correct (FD-0238, FD-0455, FD-0649: the run's own reading now shares the choice). As the sidebar sends fresh
+dev (`--upload sidebar --record`, main b422c720 against the change), 494 -> 499 right of 622 (the 14 questions on the
+three CSV files past the upload limits refused in both), 5 won and none lost, unmarked wrong 46 -> 45, asked back 64 ->
+59: FD-0402 "the average of 2018 minus 2022" -> "the average of the cells in 2018 to 2022", FD-0563 (wrong there, marked
+likely correct) and FD-0647 as above, FD-0455 and FD-0649 asked back -> right, very likely correct. FD-0248, wrong in
+both on the same reading ("the number of lines ... on the line 'number of institutions with clinical trials r&d'"),
+goes from very likely wrong to likely wrong: its retry is offered on a click, not run at once. FD-0554, right in both,
+now reads "which of 2000 to 2024 is highest" where it read "which of 2014, 2022, 2023". The runs are
+`regress/results/dev_decisions/spanA-base-sb` and `spanA-work-sb` (the archive's group `span-20261210`).
+
+**Not kept: the run over a column's labels.** "Ever-married women aged 20 to 39" over "..20 to 24 years" ...
+"..35 to 39 years": among a section's labels of one shape, those every number of which lies between the two ends,
+offered as one condition (`engine/program/decoder.py` `run_atoms`, a shape rule). Its keep gate
+(`regress/sets/gates/2026-12-10-2026-12-10-cloud-spanlines.json`, the judge half `2026-12-10-judge-spanlines.json`)
+moved no answer, but on the dev sets against the change above it moved six fresh dev marks and no answer: FD-0378, right,
+went from likely wrong to very likely wrong (its retry would run on a right answer), FD-0379, right, from likely wrong
+to likely correct, FD-0372, wrong, from very likely wrong to likely wrong (its retry would no longer run), and the two
+questions it was written for did not move: FD-0546 still reads "A holds 'to 39'" plus "A is '...35 to 39 years'", and
+FD-0547 already held the labels "..20 to 24 years" to "..40 to 44 years" and misses its measure ("the average of
+None"). A mark lost and none of its questions won.
+
 ## A share check's cell questions asked at once: FD-0278's widest tab waits 8 to 13 s on the Decisions API, not 23 to 27 s; the same calls, joins and answers on every set. A latency gain, not an accuracy gain (2026-12-10)
 
 `engine/kb_columns.py` `KbColumns.matches`, `decide_columns` (DECISIONS.md, same date). Main cdd2dc21 against the change

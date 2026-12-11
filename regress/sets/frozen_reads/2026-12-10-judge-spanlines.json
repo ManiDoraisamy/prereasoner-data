@@ -1,0 +1,148 @@
+{
+ "calls_batch": "2026-12-10-judge-spanlines-freshjudge-21120",
+ "commit": "d73e35e05e66d0a4786f2360ef1b7986ca4121ba",
+ "date": "2026-12-10",
+ "dirty": true,
+ "engine_hash": "d89e9a0c483cc998ac228f5fb4c1b7473519ef45caf63b4808c39aaa3e817ed6",
+ "questions": 296,
+ "retry_tokens_sent": [
+  0,
+  0
+ ],
+ "seconds": 3781.3,
+ "set": "fresh_judge",
+ "tag": "judge-spanlines",
+ "totals": {
+  "clicked_right": 230,
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 53
+   },
+   "other": {
+    "n": 228,
+    "right": 163
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 286,
+    "right": 216
+   },
+   "asked": {
+    "n": 4,
+    "right": 0
+   },
+   "error": {
+    "n": 6,
+    "right": 0
+   }
+  },
+  "final_right": 216,
+  "first": {
+   "answer": {
+    "n": 288,
+    "right": 194
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 7,
+    "right": 0
+   }
+  },
+  "first_right": 194,
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 38
+   },
+   "comparison": {
+    "n": 28,
+    "right": 22
+   },
+   "date_period": {
+    "n": 13,
+    "right": 12
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 33
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 59
+   },
+   "group_by": {
+    "n": 6,
+    "right": 6
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 26
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 19
+   }
+  },
+  "level": {
+   "None": {
+    "n": 7,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 174,
+    "right": 127
+   },
+   "likely_wrong": {
+    "n": 23,
+    "right": 7
+   },
+   "very_likely_correct": {
+    "n": 60,
+    "right": 56
+   },
+   "very_likely_wrong": {
+    "n": 32,
+    "right": 4
+   }
+  },
+  "n": 296,
+  "retried": {
+   "False": {
+    "n": 265,
+    "right": 190
+   },
+   "True": {
+    "n": 31,
+    "right": 26
+   }
+  },
+  "route": {
+   "None": {
+    "n": 6,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 289,
+    "right": 194
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "why": {
+   "UploadRefused: more than 256 columns": 6,
+   "no rows": 1
+  }
+ },
+ "upload": "sidebar"
+}

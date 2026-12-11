@@ -5,6 +5,37 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The columns between two ends a question states are offered as one run (2026-12-10)
+
+"The total spending from 2020 through 2024" over a column a year, "the sum of the limits for family sizes 1 through 4"
+over "1 Person" to "8 Person": a question states two ends and means every column between them. The measure answer
+spreads thin over the columns between and reads the two ends alone, and the listed-run rule held a run of columns only
+where the answer listed its members, so only the two ends' sum or difference was built. Fresh dev asked back on
+FD-0563, FD-0565 and FD-0647 (two workbooks); as the sidebar sends it, FD-0402 answered 2018 minus 2022.
+
+- **The ends** (`engine/program/closed.py` `stated_ends`): each span of whole years the reading holds, at the span's
+  term; the two years it reads likeliest one by one and the two numbers it states likeliest, each pair at the sum of
+  its two terms; a pair stated twice keeps its higher term.
+- **The run** (`engine/program/closed.py` `peer_set_scores`, `_stated_runs`): on the first ordered set of the table's
+  number columns (its period and sequence axes, then its peer sets) whose headers hold both ends, each end the one
+  column of that set whose header holds that number and a column between them, the columns between are held as one
+  peer set at max(the two ends' measure terms, the stated term). An end two columns of the set hold ("2020 Q1", "2020
+  Q2") names no run: the years are not the set's grain.
+- **Not done**: the same run over a column's labels ("ever-married women aged 20 to 39" over "..20 to 24 years" to
+  "..35 to 39 years"), read by a shape rule on the decoder's labels, was measured and not kept (spider/results/RESULTS.md,
+  this date): it moved no answer, lost a right answer's mark and left the two questions it was written for unmoved. A
+  range over a column of numbers the order call did not read ("grades 9 through 12" over 1 ... 12) stays that call's
+  miss: two numbers a column holds may be two values ("1994 or 2009").
+- **Measured** (spider/results/RESULTS.md, this date): the keep gate `regress/sets/gates/2026-12-10-2026-12-10-cloud-span.json`
+  moved no answer on wtq-fresh3, DataBench training's unread, hitab-judge or the judge half (first 194 and 194, after
+  the owed retry 216 and 216; unmarked wrong 244 and 244): kept, no accuracy gain claimed. The dev reference: fresh dev
+  472 -> 475 right of 622 (FD-0563, FD-0565, FD-0647 won, none lost, unmarked wrong 63 -> 63); messy, the WikiTableQuestions sample, DataBench dev and the demo level. As the sidebar sends fresh dev:
+  494 -> 499 right of 622 (FD-0402, FD-0455, FD-0563, FD-0647, FD-0649 won, none lost, unmarked wrong 46 -> 45, asked
+  back 64 -> 59); FD-0248, wrong in both on the same reading, goes from very likely wrong to likely wrong (its retry
+  offered on a click, not run at once).
+- Tests: `tests/test_answer.py` `test_the_run_between_two_ends_the_question_states` fails on the old code (no run held:
+  the two ends' sum is the answer).
+
 ## The Decisions API is asked about a share check's columns at once, not a column at a time (2026-12-10)
 
 A wide tab's first question does not fit the deadline on an instance (2026-12-02: FD-0278, 354 columns, 242 s, 106 of

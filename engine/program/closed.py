@@ -740,7 +740,15 @@ def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: 
     offered: two years may also be the two the question adds. The far end need not be the second likeliest: the
     answer spreads over the years it names, and 2017/18 read above 2020/21 left no year between the two likeliest
     (FD-0438, 2026-12-02); the likeliest column with each other the answer lists offers its run, where the run's
-    columns together hold NAMED_RUN_MASS of the answer (the answer spreads over the years between, not its two ends)."""
+    columns together hold NAMED_RUN_MASS of the answer (the answer spreads over the years between, not its two ends).
+    And the run between two ends the question states (stated_ends), where each end is the one column of an ordered set
+    of the table (an axis of periods or a sequence, then its peer sets) whose header holds that number and a column
+    stands between them: "the total spending from 2020 through 2024" over a column a year, "the sum of the limits for
+    family sizes 1 through 4" over "1 Person" to "8 Person". The measure answer spreads thin over the columns between and
+    read the ends alone, and only their sum or difference was built (fresh dev FD-0647, FD-0563, FD-0402, 2026-12-10).
+    Its term is the sum of the two ends' terms, as the run above, or the reading's own term for stating the two ends,
+    whichever is higher: an answer spread over four columns reads "1 Person" below the uniform share, and the decoder
+    offers a set held at a positive term only."""
     probabilities, mapping = fields.get("measure") or {}, record.options.get("measure") or {}
     read = {name: probabilities.get(option, 0.0) for option, name in mapping.items()}
     if not read or max(read.values()) <= 0.0:
@@ -748,6 +756,7 @@ def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: 
     best = max(read.values())
     likeliest = min(name for name, p in read.items() if p == best)
     listed = {name for name, p in read.items() if p >= NAMED_PEERS_SHARE * best}
+    stated_pairs = stated_ends(scores)
     out = dict(scores)
 
     def hold(table_id: str, members: tuple[int, ...], term: float) -> None:
@@ -775,6 +784,12 @@ def peer_set_scores(scores: Mapping[str, float], record: ReadingRecord, fields: 
                     hold(table.id, run, term)
                     for member, members_run in _member_runs(catalog, table, run):
                         hold(member, members_run, term)
+        for run, run_ends, stated in _stated_runs(table, index, stated_pairs):
+            if all(names.get(position) in scores for position in run_ends):
+                term = max(sum(scores[names[position]] for position in run_ends), stated)
+                hold(table.id, run, term)
+                for member, members_run in _member_runs(catalog, table, run):
+                    hold(member, members_run, term)
         paired = len(held) == 2 and any(set(held) <= set(peers) for peers in index.header_sets)
         if len(held) < max(2 if paired else NAMED_PEERS_LEAST, len(listed)) or sum(read[names[position]] for position in held) < NAMED_PEERS_MASS:
             continue
@@ -798,6 +813,69 @@ def _member_runs(catalog: Catalog, family, run: tuple[int, ...]) -> list[tuple[s
         at = {column.name.casefold(): position for position, column in enumerate(table.columns)}
         if all(name in at for name in wanted):
             out.append((table.id, tuple(sorted(at[name] for name in wanted))))
+    return out
+
+
+def stated_ends(scores: Mapping[str, float]) -> dict[tuple[float, float], float]:
+    """The two ends of a run the question states, low end first, each with the reading's own term for stating them, in
+    this order: each span of whole years the reading holds ("from 2018 through 2022" read as one span), its first and
+    last years at the span's term; the two years it reads likeliest one by one ("from 2020 through 2024" read as 2020
+    and 2024) and the two numbers it states likeliest ("family sizes 1 through 4"), each pair at the sum of its two
+    terms. A pair stated twice keeps its higher term. The decoder's own range between two stated numbers takes its
+    ends so (decoder.py)."""
+    out: dict[tuple[float, float], float] = {}
+
+    def held(pair: tuple[float, float], term: float) -> None:
+        out[pair] = max(out.get(pair, float("-inf")), term)
+
+    years: list[tuple[float, float]] = []
+    for name, score in sorted(scores.items()):
+        if not name.startswith(f"{SLOT_PERIOD}:") or score <= 0:
+            continue
+        span = period_from_name(name.split(":", 1)[1])
+        if span.start is None or span.end is None or span.start[5:] != "01-01" or span.end[5:] != "12-31":
+            continue
+        first, last = float(span.start[:4]), float(span.end[:4])
+        if last > first:
+            held((first, last), score)
+        elif span.kind == P_YEAR:
+            years.append((score, first))
+    for stated in (years, [(score, float(name.split(":", 1)[1])) for name, score in scores.items() if name.startswith(f"{SLOT_NUMBER}:") and score > 0]):
+        likeliest = sorted(stated, key=lambda kept: (round(-kept[0], SCORE_DIGITS), kept[1]))[:2]
+        if len(likeliest) == 2 and likeliest[0][1] != likeliest[1][1]:
+            held(tuple(sorted(value for _score, value in likeliest)), likeliest[0][0] + likeliest[1][0])
+    return out
+
+
+def _header_numbers(column) -> frozenset[float]:
+    """The whole numbers a column's own header cell holds: "2024" holds 2024, "2016/17" 2016 and 17, "1 Person" 1."""
+    return frozenset(float(digits) for digits in re.findall(r"\d+", column.path[-1] if column.path else column.name))
+
+
+def _stated_runs(table, index, ends: Mapping[tuple[float, float], float]) -> list[tuple[tuple[int, ...], tuple[int, int], float]]:
+    """For each pair of stated ends, (run, its two end columns, the pair's term): the run between them on the first
+    ordered set of the table's number columns whose headers hold both, its axes of periods or a sequence first and then
+    its peer sets, in the set's order; each end the one column of that set whose header holds that number, and a column
+    between them. None where an end heads two columns of that set (2020 over two quarters: the years are not the set's
+    grain, and a narrower set, the first quarters alone, is no reading of the years), or the ends stand side by side."""
+    if not ends:
+        return []
+    columns = table.table.columns
+    held = {position: _header_numbers(columns[position]) for position in index.number_columns}
+    ordered = [tuple(axis.positions) for axis in table.table.axes if axis.kind in (AXIS_PERIOD, AXIS_SEQUENCE)] + list(index.peer_sets)
+    out: list[tuple[tuple[int, ...], tuple[int, int], float]] = []
+    for (low, high), term in ends.items():
+        for members in ordered:
+            at_low = [at for at, position in enumerate(members) if low in held.get(position, ())]
+            at_high = [at for at, position in enumerate(members) if high in held.get(position, ())]
+            if not at_low or not at_high:
+                continue
+            if len(at_low) != 1 or len(at_high) != 1:
+                break
+            first, last = sorted((at_low[0], at_high[0]))
+            if last - first >= 2:
+                out.append((tuple(sorted(members[first:last + 1])), (members[at_low[0]], members[at_high[0]]), term))
+            break
     return out
 
 

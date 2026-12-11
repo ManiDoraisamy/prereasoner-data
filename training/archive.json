@@ -1295,6 +1295,26 @@
    ],
    "restore": "archive",
    "weights": "all"
+  },
+  "span-20261210": {
+   "bytes": 30000169,
+   "exclude": [],
+   "files": 77,
+   "note": "RESULTS.md's entry of 2026-12-10, the columns between two ends a question states offered as one run (A) and the labels' run beside it (B, not kept): the cloud keep-gate runs of A and A + B, the dev replays recording new calls on each, the kept replay on main b422c720 + A, fresh dev as the sidebar sends it on main and on A, the parity replay on dfab97f7 + A (the tree committed), A's and B's diffs, the scripts and logs; NOTE.md says what each holds",
+   "packed": "2026-12-11",
+   "packed_from": [
+    "prereasoner-scratch/span-20261210"
+   ],
+   "parts": [
+    {
+     "bytes": 7794638,
+     "path": "span-20261210/part-0000.tar.zst",
+     "revision": "bd07f0de7b1b31e83b9144eb950a0536c74fcb02",
+     "sha256": "7a6ec89cde4ede0ebdbc3db018951bd565b564a31b5f69addb310fd04c79968d"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
   }
  },
  "repo_id": "manidoraisamy/prereasoner-archive"
