@@ -127,7 +127,7 @@ SYSTEMS = ("engine", "prereasoner", *FRONTIER, *READERS)
 # workbook as a client sends it, every worksheet one table under its first line (run_dev_decisions.UPLOADS).
 OWN_SETS = {"freshdev": ("fd/", "sidebar"), "messy": ("messy", "grids")}
 # The frozen fresh sets, by their items' id prefix: read only by regress/run_frozen.py, in totals, never by this run's --set.
-FROZEN_UPLOADS = {"fu/": "sidebar", "ff/": "sidebar"}
+FROZEN_UPLOADS = {f"{prefix}/": "sidebar" for prefix in eval_sets.FRESH_ROOTS if prefix != "fd"}     # every fresh set but fresh dev (OWN_SETS)
 # The dev replay's samples of the two public datasets (regress/run_dev_decisions.py: 300 questions each), read by the
 # same models for diagnosis: which questions the engine misses and a model answers, with the query it wrote.
 DEV_SAMPLES = {"wtq-dev": "wtq", "databench-dev": "databench"}
