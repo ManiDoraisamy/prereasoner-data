@@ -1,5 +1,25 @@
 {
  "groups": {
+  "builder-20261212": {
+   "bytes": 20263302,
+   "exclude": [],
+   "files": 31,
+   "note": "The builder parts (bm2/bm3) not kept on 2026-12-12 and the option caps measured on top of them: diffs, assembly script, cloud runs, the judge half's run, their recorded calls and the comparisons",
+   "packed": "2026-12-12",
+   "packed_from": [
+    "prereasoner-scratch/builder-20261212"
+   ],
+   "parts": [
+    {
+     "bytes": 5623561,
+     "path": "builder-20261212/part-0000.tar.zst",
+     "revision": "0fd8266be00049b436bee27f518ad59787db33fe",
+     "sha256": "d1e864839769eaddc267f7746450692d0a9752df5b1d4d318a899595b10541ef"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "composite-20261203": {
    "bytes": 7102045,
    "exclude": [],

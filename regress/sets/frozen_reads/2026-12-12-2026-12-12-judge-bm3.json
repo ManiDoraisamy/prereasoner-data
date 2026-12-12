@@ -1,0 +1,148 @@
+{
+ "calls_batch": "2026-12-12-2026-12-12-judge-bm3-freshjudge-24340",
+ "commit": "967137f0bbfd4e31a27e4e1052b83b2b2d31af58",
+ "date": "2026-12-12",
+ "dirty": true,
+ "engine_hash": "a18743cb3f0a3a30b6c6de333ec03e6d2f54acdb83f8486e26d2284f48248d9e",
+ "questions": 296,
+ "retry_tokens_sent": [
+  47520,
+  6724
+ ],
+ "seconds": 2434.8,
+ "set": "fresh_judge",
+ "tag": "2026-12-12-judge-bm3",
+ "totals": {
+  "clicked_right": 237,
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 55
+   },
+   "other": {
+    "n": 228,
+    "right": 161
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 283,
+    "right": 216
+   },
+   "asked": {
+    "n": 7,
+    "right": 0
+   },
+   "error": {
+    "n": 6,
+    "right": 0
+   }
+  },
+  "final_right": 216,
+  "first": {
+   "answer": {
+    "n": 288,
+    "right": 190
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 7,
+    "right": 0
+   }
+  },
+  "first_right": 190,
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 41
+   },
+   "comparison": {
+    "n": 28,
+    "right": 21
+   },
+   "date_period": {
+    "n": 13,
+    "right": 12
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 33
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 59
+   },
+   "group_by": {
+    "n": 6,
+    "right": 6
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 26
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 17
+   }
+  },
+  "level": {
+   "None": {
+    "n": 7,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 162,
+    "right": 126
+   },
+   "likely_wrong": {
+    "n": 41,
+    "right": 16
+   },
+   "very_likely_correct": {
+    "n": 48,
+    "right": 46
+   },
+   "very_likely_wrong": {
+    "n": 38,
+    "right": 2
+   }
+  },
+  "n": 296,
+  "retried": {
+   "False": {
+    "n": 258,
+    "right": 188
+   },
+   "True": {
+    "n": 38,
+    "right": 28
+   }
+  },
+  "route": {
+   "None": {
+    "n": 6,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 289,
+    "right": 190
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "why": {
+   "UploadRefused: more than 256 columns": 6,
+   "no rows": 1
+  }
+ },
+ "upload": "sidebar"
+}

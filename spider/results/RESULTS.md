@@ -9,6 +9,42 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The builder reading open ends, a stated number of peers and peer cells past a number, with option keys in the options' order: not kept, 16 answers won and 20 lost on questions never read (the judge half's first answers 194 -> 190), unmarked wrong 190 -> 182 (2026-12-12)
+
+- **The change** (not landed; the plan of 2026-12-11, phase 4, from the stage map's fresh dev misses and two defects of
+  the review of 2026-12-08):
+  open ends the question states ("aged 65 and older", "under 25": the columns of the first ordered set of the table's
+  number columns past the stated number, summed; fresh dev FD-0536's kind); a stated number of a peer set ("which
+  three of the four red meats had the most in 2019": exactly that many peer columns; FD-0106, FD-0171, FD-0548,
+  FD-0566 answered their one top column); how many of the kept lines' peer cells are past a number the question states
+  ("how many of the 13 grade columns on the 2020-21 line exceed 135,000": FD-0248, FD-0564, FD-0642); the condition
+  slot's cache kept by the atoms it was given (WikiTableQuestions nt-4745 was never built from its own reading); a
+  slot's numbers taken likeliest first; a number a value the question names only where the question writes it; and
+  option keys as wide as the largest (`engine/llm.py` `option_keys`: o00 .. o159 written two digits wide sorted o100
+  to o159 between o11 and o12 in the request body).
+- **The keep gate** on main 967137f0 (the fitted mark) against the same tree, record
+  `regress/sets/gates/2026-12-12-2026-12-12-cloud-bm3.json` (cloud runs 2026-12-12-cloud-marks-main and
+  2026-12-12-cloud-bm3; the judge half by `regress/run_frozen.py --set judge --upload sidebar`, totals only):
+
+  | Set, never read | 967137f0 | the change | Won / lost | Unmarked and wrong |
+  |---|---|---|---|---|
+  | wtq-fresh3 (1,000) | 762 | 764 | 8 / 6 | 98 -> 94 |
+  | DataBench training's unread (368) | 210 | 211 | 1 / 0 | 36 -> 35 |
+  | hitab-judge (296) | 229 | 226 | 2 / 5 | 14 -> 15 |
+  | The judge half (296), first / after the owed retry | 194 / 217 | 190 / 216 | 5 / 9 | 42 -> 38 |
+  | **All** | | | **16 / 20** | **190 -> 182** |
+
+  Not kept: more answers lost than won (sign test p 0.62, within what re-asked bodies alone move, the noise entry of
+  this day), so nothing shows the builder's new readings help on questions never read. Without the value set: with it
+  on 8e4d8d77 the same parts won 21 and lost 15 on the cloud sets, unmarked wrong 148 -> 152, also not kept. The diff
+  (`bm2.diff` and `build_bm3.py`, which assembles it on main), its tests and the gate's logs: the archive's group
+  `builder-20261212`.
+- **The option caps on top of it** (every slot offers the Decisions API's 254 options and none, where the column slots
+  offered 80 and the value slot 160, and STATE describes a table's columns as far as an option names one, where it
+  described 60): against the change's own cloud run, right 1,201 -> 1,205, won 5 and lost 1, unmarked wrong 144 -> 144
+  (only questions whose slots were cut or whose tables are wider than 60 columns change their bodies). The caps
+  alone are their own candidate on main.
+
 ## An answer's mark from a formula fitted on the reading's and the choice's probabilities: no answer moves; on the questions never read, wrong answers shown without a warning 228 -> 190, retries owed at once 171 -> 184; on the dev references, out of fold, unwarned wrong 100 -> 81 at the same counts of retries and warnings (2026-12-12)
 
 - **The change** (DECISIONS, same date): the four levels of an answer's mark come from `engine/program/mark.py`, a
