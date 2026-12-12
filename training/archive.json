@@ -20,6 +20,26 @@
    "restore": "archive",
    "weights": "all"
   },
+  "caps-20261212": {
+   "bytes": 13317412,
+   "exclude": [],
+   "files": 17,
+   "note": "RESULTS.md's entry of 2026-12-12, the option caps (not kept): the diff on its base, the cloud keep-gate run, the judge half's run and log, and the Decisions calls they recorded; NOTE.md says what each holds",
+   "packed": "2026-12-12",
+   "packed_from": [
+    "prereasoner-scratch/caps-20261212"
+   ],
+   "parts": [
+    {
+     "bytes": 3944537,
+     "path": "caps-20261212/part-0000.tar.zst",
+     "revision": "6fb90e76edef1a336debe50b0a467e49010978c6",
+     "sha256": "4176be9ce49888bd92a3ef7ec1009249471133982c74ae5f300e68b454e76136"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
+  },
   "composite-20261203": {
    "bytes": 7102045,
    "exclude": [],

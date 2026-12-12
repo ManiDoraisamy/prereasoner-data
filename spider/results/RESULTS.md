@@ -9,6 +9,35 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The option caps alone (every slot the Decisions API's 254 options and none; STATE as wide): not kept, 11 answers won and 13 lost on questions never read (the judge half's first answers 194 -> 191), unmarked wrong 190 -> 185 (2026-12-12)
+
+- **The change** (not landed; the stage map's shortlist misses, where the program reads a column no option names:
+  fresh dev FD-0142, FD-0177, FD-0281, FD-0283, FD-0405, FD-0410, FD-0479, FD-0586, FD-0587, FD-0589, FD-0617,
+  FD-0621, each with its column slots full): every slot of the reading call offers the Decisions API's 254 options and
+  none, where the column slots offered 80 and the value slot 160; STATE describes a table's columns as far as an
+  option names one, where it described 60 (fresh dev FD-0536: "the veterans aged 70 and older" over 75-79, 80-84 and
+  85+ columns STATE never showed); option keys as wide as the largest (o00 .. o159 written two digits wide sorted o100
+  to o159 between o11 and o12 in the request body). On top of the builder's readings (their entry of this day) it won 5 and
+  lost 1 on the cloud sets; alone, on main, it is measured here.
+- **The keep gate** on main 967137f0 (the fitted mark) against the same tree with the change, record
+  `regress/sets/gates/2026-12-12-2026-12-12-cloud-capsk.json` (cloud runs 2026-12-12-cloud-marks-main and
+  2026-12-12-cloud-capsk; the judge half by `regress/run_frozen.py --set judge --upload sidebar`, totals only):
+
+  | Set, never read | 967137f0 | the change | Won / lost | Unmarked and wrong |
+  |---|---|---|---|---|
+  | wtq-fresh3 (1,000) | 762 | 763 | 4 / 3 | 98 -> 98 |
+  | DataBench training's unread (368) | 210 | 211 | 1 / 0 | 36 -> 35 |
+  | hitab-judge (296) | 229 | 228 | 2 / 3 | 14 -> 15 |
+  | The judge half (296), first / after the owed retry | 194 / 217 | 191 / 216 | 4 / 7 | 42 -> 37 |
+  | **All** | | | **11 / 13** | **190 -> 185** |
+
+  Not kept: more answers lost than won (sign test p 0.84), so nothing shows that offering a wide sheet's every column
+  helps on questions never read; the 5 fewer unmarked wrong answers are the judge half's, whose marks move with every
+  re-asked body. The diff on its base, the runs, the judge half's log and the calls they recorded: the archive's group
+  `caps-20261212`.
+- **The option keys' order** (o100 sorted after o10) stays open on main where a slot offers more than 100 options:
+  the value slot's 160. Fixing it re-asks those questions' value calls, so it lands with a gated change.
+
 ## A big upload's first question no longer copies its catalog whole nor profiles its tables once per saved reference: the 2 MB childcare file's connected preparation 12.8 -> 1.9 s, choosing saved references beside it 2.2 -> 0.7 s. A latency change: no answer moves (2026-12-12)
 
 Release 967137f0's Chrome gate asked the 2 MB childcare file (`regress/sets/fresh_dev/workbooks/nydoh_child_adult_care_food_program.csv`,
