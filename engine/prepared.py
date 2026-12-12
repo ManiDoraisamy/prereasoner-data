@@ -1752,7 +1752,8 @@ def claim(conversation, key, version):
     A synced sheet is prepared by the instance that took the sync and its first question by the instance that took the
     question, each computing the same records: the 12,165-row childcare file's tables were prepared in 70.5 s on one
     instance and in 83.5 s on another at once (release gate of 29b597f5, 2026-12-12). With the claim a question waits for
-    the sync's record, and its own instance prepares what the sync has not begun (the sync keeps the vectors first)."""
+    the sync's record, and its own instance prepares what the sync has not begun (the sync begins its vectors and its
+    tables at once, prepare_sheets)."""
     state = Claim()
     if not conversation:
         try:
@@ -1913,7 +1914,7 @@ def hold_sheet_vectors(tables, database):
         with _HELD_VECTORS_LOCK:
             kept_here = key in _KEEPING_VECTORS
         if not records and not kept_here and not claimed_here(conversation, key, version):
-            # Another instance keeping them (the sync's, which keeps the vectors first) is waited for: its record is
+            # Another instance keeping them (the sync's, which keeps them beside the tables) is waited for: its record is
             # read when it ends, while this instance prepares the tables. Kept by this process, the question encodes
             # them beside it, sharing the texts in flight (engine/program/stock.py).
             with claim(conversation, key, version) as held:
@@ -1963,24 +1964,25 @@ def keep_vectors_in_background(tables, conversation):
 
 
 def prepare_sheets(resolver, tables, conversation, vectors=True):
-    """Prepare a conversation's synced tables as their upload does: first the workbook a question reads of them,
-    compiled once, with the stock reading's vectors of its targets (keep_sheet_vectors), then each table's
-    preparation. The vectors come first because they need no table's preparation and are most of a large sheet's
-    first-question work: a question that arrives during the upload on another instance prepares the tables there while
-    this instance encodes, and finds the vectors kept when its reading begins. With the tables first, the 12,165-row
-    childcare file's first question read the stored preparation and then encoded the 1,327 texts itself, 54.5 of its
-    104.6 s (production, 2026-12-01). A question that arrives during it on this instance waits for the preparation in
-    progress rather than starting another. Without ``vectors``, each table's preparation alone: what a question starts
-    beside its own first steps (engine/knowledge.py _serve)."""
+    """Prepare a conversation's synced tables as their upload does: the workbook a question reads of them, compiled
+    once, with the stock reading's vectors of its targets kept (keep_sheet_vectors, in its own thread at background
+    priority: keep_vectors_in_background), beside each table's preparation in this thread; returns when both are done.
+    A question reads through its tables' links, so it waits for both, and run one after the other the two added up:
+    the 2 MB childcare file's sync kept its vectors in 14.4 s (11 s of it the workbook's compile, which needs no model)
+    and then prepared its table in 44.7 s, 59.4 s from the file's pick, and its question, asked 30 s after the pick,
+    waited 28 s for the rest (release 85ef338f, 2026-12-12). A question that arrives during it waits for the
+    preparation in progress rather than starting another, on this instance or another (``claim``). Without
+    ``vectors``, each table's preparation alone: what a question starts beside its own first steps
+    (engine/knowledge.py _serve)."""
     from engine.request_state import request_scope
     try:
         with request_scope():
             norm, _fks = resolver.ingest(tables)
-            if vectors:
-                with request_timing.span("prepare_vectors_keep"):
-                    keep_sheet_vectors(norm, conversation)
+            keeping = keep_vectors_in_background(norm, conversation) if vectors and conversation else None
             for table in norm:
                 preparations().get(resolver, table, conversation)
+            if keeping is not None:
+                keeping.join()
     finally:
         try:
             resolver.end_request()

@@ -686,7 +686,7 @@ def test_a_record_another_instance_is_computing_is_waited_for_not_computed_again
     first question's on another (83.5 s), each computing the same records (release gate of 29b597f5, 2026-12-12). The
     instance computing a record claims it (engine/prepared.py claim: a PostgreSQL session advisory lock); one that finds
     it claimed waits for it and reads the record stored, and prepares it itself only when the other ended without one.
-    A question likewise waits for the vectors another instance keeps (the sync keeps them first), while its own instance
+    A question likewise waits for the vectors another instance keeps (the sync's), while its own instance
     prepares the tables."""
     import threading
 
@@ -852,7 +852,7 @@ def _swallow(call):
 
 
 def test_a_question_waits_for_the_vectors_another_instance_keeps():
-    """The sync keeps a workbook's vectors first (prepare_sheets), and a question that arrives meanwhile on another
+    """The sync keeps a workbook's vectors (prepare_sheets), and a question that arrives meanwhile on another
     instance found no record and encoded them itself, beside its own instance's preparation of the tables: the 2 MB
     childcare file's 1,327 texts, 105 s at an instance's speed (2026-12-11). It waits for the record the other instance
     is keeping (its claim) and holds it; kept by its own process, the question encodes them beside it."""
@@ -1032,12 +1032,17 @@ def test_a_workbook_is_prepared_once_while_requests_wait_for_it():
     assert not prepared._PREPARING
 
 
-def test_an_upload_keeps_its_vectors_before_it_prepares_its_tables():
-    """The 12,165-row childcare file's first question (production, 2026-12-01) landed on another instance than its
-    sync's background preparation, read the table preparation it had stored, and found the stock reading's vectors not
-    kept yet: it encoded the 1,327 texts itself, 54.5 of its 104.6 s. The vectors need no table's preparation, so the
-    upload keeps them first (prepare_sheets), and a question elsewhere prepares the tables while they are encoded."""
-    done = []
+def test_an_upload_keeps_its_vectors_beside_its_tables_preparation():
+    """The 2 MB childcare file's sync kept its workbook's vectors (14.4 s, 11 s of it the compile) and only then
+    prepared its table (44.7 s): its question, asked 30 s after the file's pick, waited 28 s for the rest (release
+    85ef338f, 2026-12-12). A question reads through its tables' links and waits for both, so the sync (prepare_sheets)
+    keeps the vectors in a thread of its own, at background priority, beside the tables' preparation, and returns when
+    both are done."""
+    import threading
+
+    from engine.compute import BACKGROUND, priority
+
+    done, tables_began = [], threading.Event()
 
     class Resolver:
         def ingest(self, tables):
@@ -1048,13 +1053,22 @@ def test_an_upload_keeps_its_vectors_before_it_prepares_its_tables():
 
     class Preparations:
         def get(self, resolver, table, conversation):
+            tables_began.set()
             done.append(("table", table["name"], conversation))
 
+    def keep(norm, conversation):
+        done.append(("vectors", len(norm), conversation, priority() == BACKGROUND))
+        # The tables' preparation begins while the vectors are kept: one after the other, it never would.
+        done.append("vectors kept beside the tables" if tables_began.wait(5) else "vectors kept alone")
+
     tables = [{"name": "sites", "columns": ["Site"], "rows": [["A"]]}, {"name": "meals", "columns": ["Meals"], "rows": [[1]]}]
-    with patch.object(prepared, "keep_sheet_vectors", lambda norm, conversation: done.append(("vectors", len(norm), conversation))), \
-            patch.object(prepared, "preparations", Preparations):
+    with patch.object(prepared, "keep_sheet_vectors", keep), patch.object(prepared, "preparations", Preparations):
         prepared.prepare_sheets(Resolver(), tables, "conv-1")
-    assert done == [("vectors", 2, "conv-1"), ("table", "sites", "conv-1"), ("table", "meals", "conv-1"), "ended"], done
+    assert ("vectors", 2, "conv-1", True) in done and "vectors kept beside the tables" in done, done
+    assert [step for step in done if isinstance(step, tuple) and step[0] == "table"] == [
+        ("table", "sites", "conv-1"), ("table", "meals", "conv-1")], done
+    assert done[-1] == "ended" and done.index("vectors kept beside the tables") < done.index("ended"), done
+    assert not prepared._KEEPING_VECTORS
 
 
 def test_a_question_starts_its_tables_preparations_beside_its_first_steps():
@@ -1313,7 +1327,7 @@ TESTS = [
     test_a_question_waits_for_the_vectors_another_instance_keeps,
     test_a_prepared_workbook_is_read_by_another_instance_not_prepared_again,
     test_a_preparations_version_moves_only_with_what_a_preparation_reads,
-    test_an_upload_keeps_its_vectors_before_it_prepares_its_tables,
+    test_an_upload_keeps_its_vectors_beside_its_tables_preparation,
     test_a_new_chat_with_the_same_sheets_reads_their_kept_preparation,
     test_a_served_reading_is_made_once_and_waited_for_by_the_same_question,
 ]
