@@ -24,24 +24,25 @@ def _text(path: str) -> str:
 
 
 def _engine_container_size() -> tuple[str, str]:
-    """The engine service's CPU and memory limits in infra/main.tf, as docker run limits: the build
-    gates run the image at the size production serves it."""
+    """The engine service's CPU and memory limits in infra/main.tf on the CPU (var.gpu ""), as docker run limits: the
+    build gates run the image at the size production serves it."""
     main = _text("infra/main.tf")
     service = main.split('resource "google_cloud_run_v2_service" "api"', 1)[1]
     limits = service.split("limits = ", 1)[1].split("}", 1)[0]      # "{...}", or merge({...}, the GPU's)
-    assert re.search(r"cpu\s*=\s*local\.engine_cpus\b", limits), limits
-    cpu = re.search(r'(?m)^\s*engine_cpus\s*=\s*"(\d+)"', main)[1]
-    memory = re.search(r'memory\s*=\s*"(\d+)Gi"', limits)[1]
+    assert re.search(r"cpu\s*=\s*local\.engine_size\.cpus\b", limits), limits
+    assert re.search(r"memory\s*=\s*local\.engine_size\.memory\b", limits), limits
+    assert "engine_size = local.engine_sizes[var.gpu]" in main
+    cpu, memory = re.search(r'(?m)^\s*""\s*=\s*\{\s*cpus\s*=\s*"(\d+)",\s*memory\s*=\s*"(\d+)Gi"\s*\}', main).groups()
     return f"--cpus={cpu}", f"--memory={memory}g"
 
 
 def test_the_engine_runs_its_model_work_on_its_vcpus():
-    """The engine's model threads are its vCPUs, stated once in infra/main.tf (local.engine_cpus) for its CPU limit and
+    """The engine's model threads are its vCPUs, stated once in infra/main.tf (local.engine_sizes) for its CPU limit and
     PREREASONER_THREADS: on Cloud Run the container's cgroup quota understates them (645200/100000 on 8 vCPU, where 8
     threads encode 689 tokens a second and 6 encode 556, 2026-12-12), and engine/compute.py cpu_threads reads the
     stated number first."""
     service = _text("infra/main.tf").split('resource "google_cloud_run_v2_service" "api"', 1)[1]
-    assert re.search(r'name\s*=\s*"PREREASONER_THREADS"\s*\n\s*value\s*=\s*local\.engine_cpus\b', service), \
+    assert re.search(r'name\s*=\s*"PREREASONER_THREADS"\s*\n\s*value\s*=\s*local\.engine_size\.cpus\b', service), \
         "the engine's model threads are not its stated vCPUs"
     assert _engine_container_size()[0] == "--cpus=8"
 
@@ -1856,11 +1857,28 @@ def test_the_gpu_lock_is_the_cpu_lock_with_torch_s_cuda_build():
     assert "_ENGINE_LOCK: requirements.lock.txt" in _text("cloudbuild.yaml")
     main = _text("infra/main.tf")
     assert 'value = var.gpu != "" ? "cuda" : "cpu"' in main and 'accelerator = node_selector.value' in main
+    # Cloud Run offers no L4 in the US (2026-12-12): the GPU it does offer the project is an RTX Pro 6000, whose instance
+    # is at least 20 vCPU and 80Gi; its model threads are those vCPUs.
+    assert 'contains(["", "nvidia-l4", "nvidia-rtx-pro-6000"], var.gpu)' in _text("infra/variables.tf")
+    assert re.search(r'"nvidia-rtx-pro-6000"\s*=\s*\{\s*cpus\s*=\s*"20",\s*memory\s*=\s*"80Gi"\s*\}', main)
     assert "gpu_zonal_redundancy_disabled = var.gpu != \"\" ? true : null" in main
     # The project holds one L4 (2026-10-27): a GPU service runs no more instances than its quota, and the warm
     # minimum is held to that.
     assert 'engine_max_instances = var.gpu != "" ? var.gpu_instances : 4' in main
     assert "min_instance_count = min(var.min_instances, local.engine_max_instances)" in main
+
+
+def test_the_gpu_image_carries_the_c_compiler_triton_builds_with():
+    """Triton, which torch's CUDA build brings, compiles a helper for its CUDA driver with a C compiler the first time
+    a kernel runs, and torch sends the schema encoder's rotary-position product to a Triton kernel on CUDA: on a private
+    RTX Pro 6000 copy built from the slim image every question failed "Failed to find C compiler" (2026-12-12). The
+    runtime stage installs one when it is built from the GPU lock, and only then."""
+    runtime = _text("Dockerfile").split("# ---------- runtime ----------", 1)[1]
+    install = runtime.split("apt-get install", 1)[1].split("rm -rf /var/lib/apt/lists", 1)[0]
+    assert "ARG ENGINE_LOCK=requirements.lock.txt" in runtime.split("apt-get install", 1)[0], \
+        "the runtime stage does not see which lock it is built from"
+    assert re.search(r'if \[ "\$\{ENGINE_LOCK\}" = requirements-gpu\.lock\.txt \]; then echo gcc libc6-dev; fi', install), \
+        "the GPU image installs no C compiler"
 
 
 def test_a_gpu_deployment_without_a_gpu_refuses_to_serve():
@@ -2016,6 +2034,7 @@ TESTS = [
     test_world_regression_reports_empty_result_instead_of_raising,
     test_release_installs_only_hash_locked_dependencies,
     test_the_gpu_lock_is_the_cpu_lock_with_torch_s_cuda_build,
+    test_the_gpu_image_carries_the_c_compiler_triton_builds_with,
     test_a_gpu_deployment_without_a_gpu_refuses_to_serve,
     test_world_evaluation_records_release_provenance,
     test_gpu_training_preserves_the_runner_cuda_torch,

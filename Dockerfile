@@ -99,8 +99,14 @@ WORKDIR /app
 # The one-time Community Edition seed import runs pg_restore inside this same immutable
 # image.  Keeping the client here avoids a second database-tool image or a live Wikidata
 # bootstrap during installation; the serving process never invokes pg_restore.
+# The GPU image also carries a C compiler: Triton, which torch's CUDA build brings, compiles a helper for its CUDA
+# driver with it the first time one of its kernels runs, and torch sends the schema encoder's rotary-position product
+# (engine/encoder.py, Qwen2) to a Triton kernel on CUDA. Without one every question failed "Failed to find C
+# compiler" (a private RTX Pro 6000 copy, 2026-12-12). The CPU image runs no Triton and gets none.
+ARG ENGINE_LOCK=requirements.lock.txt
 RUN apt-get update \
  && apt-get install -y --no-install-recommends postgresql-client \
+      $(if [ "${ENGINE_LOCK}" = requirements-gpu.lock.txt ]; then echo gcc libc6-dev; fi) \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /opt/venv /opt/venv

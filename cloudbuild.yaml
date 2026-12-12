@@ -107,7 +107,7 @@ substitutions:
   _REGION: us-central1 # must match infra/ var.region
   _REPO: prereasoner   # must match infra/ var.artifact_repo
   _TAG: latest
-  _ENGINE_LOCK: requirements.lock.txt # requirements-gpu.lock.txt for the hosted edition's L4 (infra var.gpu)
+  _ENGINE_LOCK: requirements.lock.txt # requirements-gpu.lock.txt for a GPU (infra var.gpu)
   _RUN_PRODUCT_SUITES: "1"
   _GEMINI_SECRET: prereasoner-api-gemini-api-key # infra: "${var.service_name}-gemini-api-key"
   _PGVECTOR_IMAGE: pgvector/pgvector:pg16@sha256:eac621400b7b7ff52493883e41e930e3d104695fea5b68cc0c42370cf7880067

@@ -5,6 +5,68 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The GPU switch: the same engine on an RTX Pro 6000 by its deploy settings alone (owner, 2026-12-13)
+
+The owner chose CPU now and a GPU once traction pays for it, one engine either way, and asked for the switch to be ready
+(2026-12-12), in place of a second, Decisions-API typing path, which would have kept the encoder all the same. The
+engine already loaded its models onto `DEVICE` (`engine/config.py` `serving_device`) and the image could be built from
+the CUDA lock, but the GPU edition had never answered a question:
+
+- **Stock bge-m3 stayed on the CPU** whatever `DEVICE` said, and it is the model that encodes a new workbook's cells.
+  `engine/program/stock.py` `stock_reader` loads it onto the serving device; its vectors come back to the host, where
+  the cache and every caller hold them (`tests/test_program.py`
+  `test_the_stock_reader_loads_its_backbone_onto_the_serving_device`). On the CPU nothing moves.
+- **Every question failed on a GPU**, "Failed to find C compiler": Triton, which torch's CUDA build brings, compiles a
+  helper for its CUDA driver the first time one of its kernels runs, and torch 2.13 sends the schema encoder's
+  rotary-position product (`engine/encoder.py`, Qwen2) to a Triton kernel on CUDA. The image built from the GPU lock
+  installs gcc and libc6-dev, the CPU image nothing new (`tests/test_release.py`
+  `test_the_gpu_image_carries_the_c_compiler_triton_builds_with`).
+- **Cloud Run offers no L4 in the US** (the project's request was refused). `infra/variables.tf` `gpu` takes
+  `nvidia-rtx-pro-6000`, sized at Cloud Run's minimum for it, 20 vCPU and 80Gi (`infra/main.tf` `local.engine_sizes`;
+  its model threads are those vCPUs). The project's quota for it in us-central1 is 3 without zonal redundancy.
+
+**Measured** on private copies of one build (fded4694 with both fixes), one instance each, IAM-private, each with a new
+test principal so nothing stored was found (2026-12-12): an RTX Pro 6000 with 20 vCPU against production's 8 vCPU.
+
+| engine seconds | 8 vCPU | RTX Pro 6000 |
+|---|---|---|
+| a never-read 2 MB file, asked 30 s after the pick (627, right, on both) | 77.6 | 8.3 |
+| the hospital workbook's 354-column tab, asked with the upload (4 on both, marked very likely wrong; gold 10) | 155.2 | 24.7 |
+| five follow-ups on the 2 MB file (the same answers) | 3.8-5.2 | 2.7-3.0 |
+
+Its texts alone encode in 0.71 s on the GPU and 35.6 s on 8 vCPU (a replay of the served encodes; 1.06 s and 46.1 s for
+the hospital workbook). Not all of the rest is the GPU's: the workbook's compile took 7.1 s on 20 vCPU and 14.2 s on 8.
+What is left on the GPU is CPU work: the knowledgebase word search (`engine/kb_columns.py` `_top`) 10-12 s, the
+compile 7-11 s, the Decisions calls 2-4 s. The GPU's vectors differ from the CPU's in their last bits (least cosine
+0.99999964).
+
+**The dev replay on the GPU** (Cloud Run job, one RTX Pro 6000, the image of this change, `--record`) against the
+committed reference: the same answers built, the same answers chosen, no answer won or lost, on every set it could
+read.
+
+| set | built | chosen | won / lost | unwarned wrong (reference) | records not identical |
+|---|---|---|---|---|---|
+| WikiTableQuestions dev, 300 | 270 | 245 | 0 / 0 | 20 (21) | 5 |
+| messy, 120 | 117 | 109 | 0 / 0 | 2 (2) | 5 |
+| fresh dev, 622 | 522 | 483 | 0 / 0 | 32 (32) | 9 |
+| DataBench dev, 300 | 282 | 270 | 0 / 0 | 15 (15) | 3 |
+
+The records that differ differ in their listed answers' order or their probabilities, a re-asked body drawing a
+slightly different answer; the same job on the CPU differed from the reference on 4 of WikiTableQuestions' and 3 of
+messy's (3 and 2 of them the same questions). The demo set's 70 questions on CSV files were identical; its 21 on xlsx
+files did not run, the job's image having no node for the importer.
+
+**Cost** at us-central1 list prices, the CPU always allocated: an RTX Pro 6000 instance $2,294.49 a month, against
+$456.19 for one of 8 vCPU and 16Gi; one warm GPU instance in place of today's two CPU ones adds $1,382 a month, two add
+$3,677. One warm instance leaves a burst waiting for a second to start.
+
+**The switch** (the owner's call; not made): build the engine with `_ENGINE_LOCK=requirements-gpu.lock.txt`
+(`cloudbuild.yaml`); deploy it as any release (no traffic, smoke, `infra/shift_traffic.sh`, the gates) with
+`--gpu=1 --gpu-type=nvidia-rtx-pro-6000 --no-gpu-zonal-redundancy --no-cpu-throttling --cpu=20 --memory=80Gi` and
+`DEVICE=cuda`, `PREREASONER_THREADS=20` (Terraform: `gpu = "nvidia-rtx-pro-6000"`). The release runs the dev replay
+on the GPU, since its vectors are not the CPU's. Back to the CPU: the next release built from the CPU lock, at the CPU
+sizes.
+
 ## The column limit is 1,000: on the 8-vCPU engine the wide tab's first question answers inside the deadline (2026-12-12)
 
 The limit stood at 256 because the hospital workbook's 354-column tab (fresh dev FD-0278 to FD-0283) ran its first
@@ -33,7 +95,7 @@ chose 8 vCPU (2026-12-12) over a GPU encoder outside the US and over staying at 
   service's default: the 2 MB file's table preparation took 63.9 s (58.7 s at 4 vCPU). In the second generation at 8
   threads it took 41.6 s, and a never-read copy of the file answered 627, right, in a 62 s chat reply (67 s at 4 vCPU;
   each copy changed one Street2 cell so nothing was stored for it).
-- **Threads**: the deploy states them, the instance's vCPUs (`infra/main.tf` `local.engine_cpus`, the CPU limit and
+- **Threads**: the deploy states them, the instance's vCPUs (`infra/main.tf` `local.engine_sizes`, the CPU limit and
   `PREREASONER_THREADS`, which `engine/compute.py` `cpu_threads` reads first; `tests/test_release.py`
   `test_the_engine_runs_its_model_work_on_its_vcpus`). The second generation exposes cgroup v1 only, whose quota
   understates the vCPUs (cpu.cfs_quota_us 417100 over 100000 on 4 vCPU, 645200 on 8), while 8 threads on 8 vCPU encode
@@ -41,7 +103,7 @@ chose 8 vCPU (2026-12-12) over a GPU encoder outside the US and over staying at 
   v2's cpu.max alone, `cpu_threads` found no quota and torch ran on the CPU count; it reads v1's too now, for a
   container's --cpus (`tests/test_concurrent_requests.py`
   `test_the_model_threads_are_the_instances_quota_in_either_cgroup`).
-- **Where** (`infra/main.tf`): cpu `local.engine_cpus` ("8"), execution_environment second generation, memory 16Gi as
+- **Where** (`infra/main.tf`): cpu `local.engine_sizes` ("8" on the CPU), execution_environment second generation, memory 16Gi as
   before. The build's gates run the image at the same size (`tests/test_release.py` holds them to it). Two warm
   instances cost about $370 a month more than at 4 vCPU; the Cloud Run budget alert of $750 a month will forecast past it.
 - **Picked before Ask** (the budget's own terms: the file picked 30 s before Ask): a never-read copy answered 627 in a

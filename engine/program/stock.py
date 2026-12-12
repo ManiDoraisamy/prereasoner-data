@@ -112,7 +112,7 @@ class StockReader:
             with torch.inference_mode():
                 distinct, vectors = self.backbone.encode_texts(chunk.texts, max_tokens=TEXT_TOKENS, batch=ENCODE_BATCH)
             request_timing.count("stock_encoded", len(distinct))
-            vectors = torch.nn.functional.normalize(vectors, dim=-1).numpy().astype(np.float16)
+            vectors = torch.nn.functional.normalize(vectors, dim=-1).cpu().numpy().astype(np.float16)
             chunk.vectors = dict(zip(distinct, vectors))
             with self._lock:
                 self.cache.update(chunk.vectors)
@@ -164,7 +164,7 @@ class StockReader:
 
             def run(part=part):
                 with torch.inference_mode():
-                    return self.backbone.encode_texts(part, max_tokens=max_tokens, batch=batch)[1]
+                    return self.backbone.encode_texts(part, max_tokens=max_tokens, batch=batch)[1].cpu()
             jobs.append(worker().submit(run))
         vectors = [job.wait() for job in jobs]
         return distinct, (torch.cat(vectors) if vectors else torch.zeros((0, self.backbone.dim)))
@@ -244,11 +244,15 @@ class StockReader:
 
 
 def stock_reader() -> StockReader:
-    """The process's one stock reader, loaded on first use (a model build touches process-wide torch state: one at a time)."""
+    """The process's one stock reader, loaded on first use (a model build touches process-wide torch state: one at a time),
+    onto the device every serving model loads onto (engine/config.py serving_device: DEVICE=cuda puts it on the GPU; its
+    vectors come back to the host, where the cache and every caller hold them). Until 2026-12-12 it stayed on the CPU
+    whatever DEVICE said: on an RTX Pro 6000 the 2 MB childcare file's texts encode in 0.71 s against 35.6 s on 8 vCPU."""
     global _READER
     with _READER_LOCK:
         if _READER is None:
-            _READER = StockReader(load_backbone(STOCK_BACKBONE))
+            from engine.config import serving_device
+            _READER = StockReader(load_backbone(STOCK_BACKBONE).to(serving_device()))
         return _READER
 
 

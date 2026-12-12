@@ -46,7 +46,7 @@ def cpu_threads(cgroup: Path = Path("/sys/fs/cgroup")) -> int:
     """The threads the process's model work runs on: PREREASONER_THREADS when set, else its cgroup's CPU quota where
     one is set (a container's --cpus), else the CPU count. The quota is cgroup v2's cpu.max or cgroup v1's
     cpu.cfs_quota_us over cpu.cfs_period_us. On Cloud Run the deploy states the instance's vCPUs (infra/main.tf
-    local.engine_cpus): its second generation has v1 only, whose quota understates them (417100 over 100000 on 4 vCPU,
+    local.engine_sizes): its second generation has v1 only, whose quota understates them (417100 over 100000 on 4 vCPU,
     645200 on 8, where 8 threads encode 689 tokens a second and 6 encode 556), and shows more CPUs than them
     (os.cpu_count() 9 on 8 vCPU, 5 or 6 on 4) (2026-12-12)."""
     stated = os.environ.get("PREREASONER_THREADS")

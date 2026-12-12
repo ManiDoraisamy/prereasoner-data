@@ -3492,6 +3492,36 @@ def test_a_backbones_tokenizer_takes_one_call_at_a_time() -> None:
     assert tokenizer.clashes == 0, f"{tokenizer.clashes} calls began while another was in the tokenizer"
 
 
+def test_the_stock_reader_loads_its_backbone_onto_the_serving_device() -> None:
+    """DEVICE=cuda loads every serving model onto the GPU (engine/config.py serving_device), but stock bge-m3, which
+    encodes a new workbook's cells, stayed on the CPU: on a private RTX Pro 6000 copy (2026-12-12) its texts encoded
+    on the instance's CPUs. The reader's backbone goes to the serving device when the reader is built."""
+    import torch
+
+    import engine.config as config
+    import engine.program.stock as stock
+
+    moved = []
+
+    class Backbone:
+        dim = 4
+
+        def to(self, device):
+            moved.append(device)
+            return self
+
+    saved = (stock._READER, stock.load_backbone, config.serving_device)
+    try:
+        stock._READER = None
+        stock.load_backbone = lambda name: Backbone()
+        config.serving_device = lambda: torch.device("meta")
+        reader = stock.stock_reader()
+        assert moved == [torch.device("meta")], f"the backbone went to {moved}, not the serving device"
+        assert isinstance(reader.backbone, Backbone)
+    finally:
+        stock._READER, stock.load_backbone, config.serving_device = saved
+
+
 def test_the_retrieval_embedder_is_built_once_whatever_threads_ask_first() -> None:
     """The same class of defect in the retrieval embedder's lazy singleton: two threads that both find none built two
     models at once (a model build touches process-wide torch state). One is built; the others wait for it."""
@@ -3548,6 +3578,7 @@ def test_the_planners_modules_are_imported_before_a_preparation_thread_starts() 
 
 TESTS = [
     test_a_backbones_tokenizer_takes_one_call_at_a_time,
+    test_the_stock_reader_loads_its_backbone_onto_the_serving_device,
     test_the_retrieval_embedder_is_built_once_whatever_threads_ask_first,
     test_the_planners_modules_are_imported_before_a_preparation_thread_starts,
     test_the_prior_candidate_order_reads_only_the_served_evidence,
@@ -3566,7 +3597,8 @@ TESTS = [
 # These read the stock reading's targets (engine/named/units.py), which import torch: the engine image installs it, the
 # public CI's hermetic environment does not, and there they are skipped, as skipped.
 NEEDS_TORCH = (test_a_workbook_reads_its_values_within_a_token_bound, test_a_rank_by_words_prints_the_word_counts,
-               test_a_backbones_tokenizer_takes_one_call_at_a_time, test_the_planners_modules_are_imported_before_a_preparation_thread_starts,
+               test_a_backbones_tokenizer_takes_one_call_at_a_time, test_the_stock_reader_loads_its_backbone_onto_the_serving_device,
+               test_the_planners_modules_are_imported_before_a_preparation_thread_starts,
                test_two_years_joined_by_a_hyphen_are_the_ends_of_a_run_of_years)
 
 if __name__ == "__main__":

@@ -10,13 +10,20 @@ locals {
   # account; and the Gemini Developer API's Decisions endpoint for the engine's own-data closed
   # choices, authorized by the API key below (GOOGLE_API_KEY).
 
-  # The engine grows to four CPU instances, or to as many L4 instances as the project's quota holds.
+  # The engine grows to four CPU instances, or to as many GPU instances as the project's quota holds.
   engine_max_instances = var.gpu != "" ? var.gpu_instances : 4
 
-  # An engine instance's vCPUs: its CPU limit and the threads its model work runs on (PREREASONER_THREADS,
-  # engine/compute.py cpu_threads). The container's cgroup quota understates them on Cloud Run: 645200/100000 on
-  # 8 vCPU, where 8 threads encode 689 tokens a second and 6 encode 556 (2026-12-12, DECISIONS.md).
-  engine_cpus = "8"
+  # An engine instance's vCPUs and memory, by its accelerator (var.gpu): its CPU limit, the threads its model work runs
+  # on (PREREASONER_THREADS, engine/compute.py cpu_threads) and its memory. The container's cgroup quota understates
+  # the vCPUs on Cloud Run: 645200/100000 on 8 vCPU, where 8 threads encode 689 tokens a second and 6 encode 556
+  # (2026-12-12, DECISIONS.md). On the CPU 8 vCPU and 16Gi (owner, 2026-12-12). A GPU comes with at least Cloud Run's
+  # minimum for it: an L4's 4 vCPU and 16Gi, which the CPU's size covers; an RTX Pro 6000's 20 vCPU and 80Gi.
+  engine_sizes = {
+    ""                    = { cpus = "8", memory = "16Gi" }
+    "nvidia-l4"           = { cpus = "8", memory = "16Gi" }
+    "nvidia-rtx-pro-6000" = { cpus = "20", memory = "80Gi" }
+  }
+  engine_size = local.engine_sizes[var.gpu]
 
   required_apis = [
     "firebase.googleapis.com",           # Firebase project APIs
@@ -376,8 +383,8 @@ resource "google_cloud_run_v2_service" "api" {
       # requests at once.
       resources {
         limits = merge({
-          cpu    = local.engine_cpus
-          memory = "16Gi"
+          cpu    = local.engine_size.cpus
+          memory = local.engine_size.memory
         }, var.gpu != "" ? { "nvidia.com/gpu" = "1" } : {})
         cpu_idle          = false # CPU always allocated (instance-based billing; a GPU requires it)
         startup_cpu_boost = true  # model load is CPU-bound; boost cuts cold-start time
@@ -403,7 +410,7 @@ resource "google_cloud_run_v2_service" "api" {
       }
       env {
         name  = "PREREASONER_THREADS"
-        value = local.engine_cpus
+        value = local.engine_size.cpus
       }
       env {
         name = "DATASET_ATTESTATION_KEY"

@@ -267,26 +267,30 @@ variable "min_instances" {
 
 variable "gpu" {
   description = <<-EOT
-    The engine's accelerator: "" runs every model on the CPU (the default, and the Community edition);
-    "nvidia-l4" gives each engine instance one L4 without zonal redundancy and loads every model onto it
-    (DEVICE=cuda, engine/config.py:serving_device). It needs the image built from the CUDA lock
-    (cloudbuild.yaml _ENGINE_LOCK=requirements-gpu.lock.txt). An L4 instance with 4 vCPU and 16Gi cost about $1.05
-    an hour with its CPU always allocated (us-central1 list prices, 2026-10-27; main.tf now sizes an instance at 8 vCPU); the service
-    then runs at most gpu_instances instances.
+    The engine's accelerator: "" runs every model on the CPU (the default, and the Community edition); "nvidia-l4" or
+    "nvidia-rtx-pro-6000" gives each engine instance one such GPU without zonal redundancy and loads every model onto
+    it (DEVICE=cuda, engine/config.py:serving_device), each instance sized at Cloud Run's minimum for it (main.tf
+    local.engine_sizes). It needs the image built from the CUDA lock (cloudbuild.yaml
+    _ENGINE_LOCK=requirements-gpu.lock.txt), which carries the C compiler Triton builds with. Cloud Run offers no L4 in
+    the US (the project's request was refused, 2026-12-12); an RTX Pro 6000 instance (20 vCPU, 80Gi, CPU always
+    allocated) costs $2,294.49 a month at us-central1 list prices, against $456.19 for an 8 vCPU / 16Gi CPU instance.
+    On a private copy it answered a never-read 2 MB file asked 30 s after the pick in 8.3 s (77.6 s on 8 vCPU) and the
+    354-column hospital tab in 24.7 s (155.2 s), the same answers (2026-12-12, DECISIONS.md). The service then runs at
+    most gpu_instances instances.
   EOT
   type        = string
   default     = ""
 
   validation {
-    condition     = contains(["", "nvidia-l4"], var.gpu)
-    error_message = "gpu must be \"\" (CPU) or \"nvidia-l4\"."
+    condition     = contains(["", "nvidia-l4", "nvidia-rtx-pro-6000"], var.gpu)
+    error_message = "gpu must be \"\" (CPU), \"nvidia-l4\" or \"nvidia-rtx-pro-6000\"."
   }
 }
 
 variable "gpu_instances" {
   description = <<-EOT
-    The most engine instances a GPU deployment runs, each with one L4: the project's L4 quota in the region.
-    prereasoner-inference asked for one (2026-10-27; a project starts at none). min_instances is held to it.
+    The most engine instances a GPU deployment runs, each with one GPU: the project's quota for that GPU in the region
+    (a project starts at none). min_instances is held to it.
   EOT
   type        = number
   default     = 1
