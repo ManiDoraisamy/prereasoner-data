@@ -26,7 +26,7 @@ class SuggestionsTests(unittest.TestCase):
 
     def test_a_tab_as_wide_as_an_upload_is_described_and_one_column_more_is_refused(self):
         # The add-ins send a tab's header names up to the upload's column limit (sheets-addon/Code.js GRID_LIMITS,
-        # web/public/office/excel/host.js); a copy of 256 here refused a tab the upload reads.
+        # web/public/office/excel/host.js); a copy of 256 here once refused a tab the upload reads.
         from engine.request_validation import MAX_UPLOAD_COLUMNS
         names = [f"c{index}" for index in range(MAX_UPLOAD_COLUMNS)]
         schema = validate_schema({"sheets": [{"name": "Wide", "columns": names}], "active_sheet": "Wide"})

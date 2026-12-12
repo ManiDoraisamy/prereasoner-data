@@ -21,13 +21,12 @@ MAX_TABLES = 8
 MAX_UPLOAD_ROWS = 50_000
 # Each of a table's columns is a column of every copy the request database holds of it (engine/prepared.py's load, the
 # searched copy with its key, compose's views with the columns they join), and SQLite holds at most 2,000: half that
-# would leave a copy its room (tests/test_request_limits.py pins it). It stays 256 until a wide workbook's first
-# question lands well inside the chat's wait for the engine (engine/request_deadline.py REPLY_SECONDS): at 1,000 the
-# hospital workbook's tab of 354 columns was read, and its first question on production ran past the chat's wait
-# twice while the workbook was prepared: at 180 s (release efc24592's check, 2026-12-02; its second question answered
-# in 73 s) and at the engine's own deadline of 250 s (release 43ffd4b3's check, 2026-12-05: 242 s, 106 of them
-# waiting on the tab's preparation).
-MAX_UPLOAD_COLUMNS = 256
+# leaves a copy its room (tests/test_request_limits.py pins it). A wide workbook's first question has to land inside
+# the chat's wait for the engine (engine/request_deadline.py REPLY_SECONDS, 250 s): the hospital workbook's tab of 354
+# columns ran past it on an instance of 4 vCPU twice (180 s, release efc24592, 2026-12-02; 242 s, release 43ffd4b3,
+# 2026-12-05, 106 of them waiting on the tab's preparation). An instance is 8 vCPU in Cloud Run's second generation
+# since 2026-12-12, which prepares a workbook in 0.7 of the time (DECISIONS.md).
+MAX_UPLOAD_COLUMNS = 1_000
 MAX_UPLOAD_CELLS = 1_000_000
 MAX_TABLE_DISPLAY_NAME_CHARS = 128
 MAX_TABLE_CHARS = 8_000_000

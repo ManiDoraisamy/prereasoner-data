@@ -11,7 +11,7 @@ from pathlib import Path
 
 import regress.run_dev_decisions as dev
 
-WIDE = 300     # past the worksheet limit of 256 columns (web/public/lib/upload-limits.js, sheets-addon/Code.js GRID_LIMITS)
+WIDE = 1_010   # past the worksheet limit of 1,000 columns (web/public/lib/upload-limits.js, sheets-addon/Code.js GRID_LIMITS)
 
 
 def _grid(name, rows, hidden=False):
@@ -46,7 +46,7 @@ def test_a_workbook_none_of_whose_tabs_is_read_is_refused_as_the_sidebar_says_it
     try:
         _read([WIDE_TAB], "Wide")
     except dev.UploadRefused as error:
-        assert str(error).startswith("Not read: “Wide” (it has more than 256 columns)"), str(error)
+        assert str(error).startswith("Not read: “Wide” (it has more than 1,000 columns)"), str(error)
     else:
         raise AssertionError("a workbook of one tab past the limits is refused")
 
@@ -77,7 +77,7 @@ def test_a_csv_file_past_the_engines_limits_is_refused_as_the_engine_refuses_it(
     within = "day,count\n" + "".join(f"d{i},{i}\n" for i in range(50_000))
     assert [table["name"] for table in uploaded(within, "file")] == ["bridge_counts"]
     past = [(within + "d50000,1\n", "has too many data rows; maximum is 50000"),
-            (",".join(f"c{i}" for i in range(WIDE)) + "\n" + ",".join("1" for _ in range(WIDE)) + "\n", "has too many columns; maximum is 256"),
+            (",".join(f"c{i}" for i in range(WIDE)) + "\n" + ",".join("1" for _ in range(WIDE)) + "\n", "has too many columns; maximum is 1000"),
             ("note\n" + "x" * 8_000_001 + "\n", "table is too large")]
     for how in ("file", "sidebar"):
         for text, said in past:

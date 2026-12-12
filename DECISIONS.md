@@ -5,6 +5,18 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The column limit is 1,000 on the 8-vCPU engine, if the wide tab answers on the deployed site (2026-12-12)
+
+The limit stood at 256 because the hospital workbook's 354-column tab (fresh dev FD-0278 to FD-0283) ran its first
+question past the engine's 250 s deadline on an instance of 4 vCPU (242 s, release 43ffd4b3, 2026-12-05; entry below).
+The same tab takes 183 s on this workstation at an instance's speed of 4 vCPU (2026-12-12), and an instance of 8 vCPU
+in the second generation prepares a workbook in 0.7 of the time of one of 4 (the entry below: 41.6 s against 58.7 s
+for the 2 MB file), so its first question should land near 130 to 170 s. Every copy of the limit is 1,000 again
+(`engine/request_validation.py` `MAX_UPLOAD_COLUMNS`, `web/public/lib/upload-limits.js`, the Sheets add-on's
+`GRID_LIMITS` (live when the owner publishes the add-on), `web/public/support.html`, the clients' tests), on the
+condition that the tab's first question answers on the deployed site; if it does not, every copy goes back to 256.
+The 60 s budget for this tab is not met either way.
+
 ## The engine runs on 8 vCPU in Cloud Run's second generation (owner, 2026-12-12)
 
 A workbook the engine has not read before is prepared on its first question: its columns typed and its cells matched
