@@ -1229,8 +1229,8 @@ def main():
 
     if os.environ.get("REQUIRE_CURRENT_SCHEMA") == "1":
         startup_phase("database schema", require_current_schema)   # first: a stale database fails fast
-    # The model worker's forward passes (engine/compute.py) run on as many threads as the instance has CPUs: its cgroup
-    # quota on Cloud Run, which the machine's CPU count torch reads by default can exceed.
+    # The model worker's forward passes (engine/compute.py) run on as many threads as the instance has CPUs: the vCPUs
+    # the deploy states, else its cgroup quota, which the machine's CPU count torch reads by default can exceed.
     import torch
     from engine.compute import cpu_threads
     torch.set_num_threads(cpu_threads())

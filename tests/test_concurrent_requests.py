@@ -522,10 +522,10 @@ def test_a_question_reads_the_tab_in_view_and_a_failed_decisions_call_is_retryab
 
 
 def test_the_model_threads_are_the_instances_quota_in_either_cgroup() -> None:
-    """The process's model threads are its CPU quota (engine/compute.py cpu_threads), read in cgroup v2's cpu.max or
-    cgroup v1's cfs files. Cloud Run's second generation has only v1, its 4-vCPU instance 417100 over 100000 and more
-    CPUs in os.cpu_count(); cpu_threads read v2 alone and fell back to the CPU count (2026-12-12). No quota (v1's -1, v2's
-    max) is the CPU count; PREREASONER_THREADS stated is that number."""
+    """Unstated, the process's model threads are its CPU quota (engine/compute.py cpu_threads), read in cgroup v2's
+    cpu.max or cgroup v1's cfs files, as a container's --cpus sets them. Cloud Run's second generation has only v1, and
+    cpu_threads read v2 alone and fell back to the CPU count (2026-12-12). No quota (v1's -1, v2's max) is the CPU count;
+    PREREASONER_THREADS stated (Cloud Run's vCPUs, infra/main.tf) is that number."""
     import os
     import tempfile
     from pathlib import Path

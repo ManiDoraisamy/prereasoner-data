@@ -13,6 +13,11 @@ locals {
   # The engine grows to four CPU instances, or to as many L4 instances as the project's quota holds.
   engine_max_instances = var.gpu != "" ? var.gpu_instances : 4
 
+  # An engine instance's vCPUs: its CPU limit and the threads its model work runs on (PREREASONER_THREADS,
+  # engine/compute.py cpu_threads). The container's cgroup quota understates them on Cloud Run: 645200/100000 on
+  # 8 vCPU, where 8 threads encode 689 tokens a second and 6 encode 556 (2026-12-12, DECISIONS.md).
+  engine_cpus = "8"
+
   required_apis = [
     "firebase.googleapis.com",           # Firebase project APIs
     "firebasehosting.googleapis.com",    # Firebase Hosting release stage
@@ -371,7 +376,7 @@ resource "google_cloud_run_v2_service" "api" {
       # requests at once.
       resources {
         limits = merge({
-          cpu    = "8"
+          cpu    = local.engine_cpus
           memory = "16Gi"
         }, var.gpu != "" ? { "nvidia.com/gpu" = "1" } : {})
         cpu_idle          = false # CPU always allocated (instance-based billing; a GPU requires it)
@@ -395,6 +400,10 @@ resource "google_cloud_run_v2_service" "api" {
       env {
         name  = "APP_ENV"
         value = "production"
+      }
+      env {
+        name  = "PREREASONER_THREADS"
+        value = local.engine_cpus
       }
       env {
         name = "DATASET_ATTESTATION_KEY"

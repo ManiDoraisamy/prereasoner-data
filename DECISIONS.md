@@ -31,14 +31,18 @@ chose 8 vCPU (2026-12-12) over a GPU encoder outside the US and over staying at 
   service's default: the 2 MB file's table preparation took 63.9 s (58.7 s at 4 vCPU). In the second generation at 8
   threads it took 41.6 s, and a never-read copy of the file answered 627, right, in a 62 s chat reply (67 s at 4 vCPU;
   each copy changed one Street2 cell so nothing was stored for it).
-- **Threads** (`engine/compute.py` `cpu_threads`): the second generation exposes cgroup v1 only (a 4-vCPU instance's
-  cpu.cfs_quota_us 417100 over 100000) and shows the process more CPUs than its quota (os.cpu_count() 9 on 8 vCPU); reading cgroup v2's cpu.max
-  alone, `cpu_threads` never found the quota and torch ran on the CPU count. It reads either now
-  (`tests/test_concurrent_requests.py` `test_the_model_threads_are_the_instances_quota_in_either_cgroup`).
-- **Where** (`infra/main.tf`): cpu "8", execution_environment second generation, memory 16Gi as before. The build's
-  gates run the image at the same size (`tests/test_release.py` holds them to it). Two warm instances cost about $370
-  a month more than at 4 vCPU; the Cloud Run budget alert of $750 a month will forecast past it.
-- **Not met**: a never-read 2 MB file within 20 s, and 60 s for the wide tab, which the 256-column limit still refuses.
+- **Threads**: the deploy states them, the instance's vCPUs (`infra/main.tf` `local.engine_cpus`, the CPU limit and
+  `PREREASONER_THREADS`, which `engine/compute.py` `cpu_threads` reads first; `tests/test_release.py`
+  `test_the_engine_runs_its_model_work_on_its_vcpus`). The second generation exposes cgroup v1 only, whose quota
+  understates the vCPUs (cpu.cfs_quota_us 417100 over 100000 on 4 vCPU, 645200 on 8), while 8 threads on 8 vCPU encode
+  689 tokens a second and 6 encode 556; and it shows more CPUs than them (os.cpu_count() 9 on 8 vCPU). Reading cgroup
+  v2's cpu.max alone, `cpu_threads` found no quota and torch ran on the CPU count; it reads v1's too now, for a
+  container's --cpus (`tests/test_concurrent_requests.py`
+  `test_the_model_threads_are_the_instances_quota_in_either_cgroup`).
+- **Where** (`infra/main.tf`): cpu `local.engine_cpus` ("8"), execution_environment second generation, memory 16Gi as
+  before. The build's gates run the image at the same size (`tests/test_release.py` holds them to it). Two warm
+  instances cost about $370 a month more than at 4 vCPU; the Cloud Run budget alert of $750 a month will forecast past it.
+- **Not met**: a never-read 2 MB file within 20 s, and 60 s for the wide tab (the column limit's entry above).
 
 ## An answer's mark is one fitted formula over the engine's own probabilities, not three cuts on the choice's mass (2026-12-12)
 

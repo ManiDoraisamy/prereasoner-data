@@ -26,11 +26,24 @@ def _text(path: str) -> str:
 def _engine_container_size() -> tuple[str, str]:
     """The engine service's CPU and memory limits in infra/main.tf, as docker run limits: the build
     gates run the image at the size production serves it."""
-    service = _text("infra/main.tf").split('resource "google_cloud_run_v2_service" "api"', 1)[1]
+    main = _text("infra/main.tf")
+    service = main.split('resource "google_cloud_run_v2_service" "api"', 1)[1]
     limits = service.split("limits = ", 1)[1].split("}", 1)[0]      # "{...}", or merge({...}, the GPU's)
-    cpu = re.search(r'cpu\s*=\s*"(\d+)"', limits)[1]
+    assert re.search(r"cpu\s*=\s*local\.engine_cpus\b", limits), limits
+    cpu = re.search(r'(?m)^\s*engine_cpus\s*=\s*"(\d+)"', main)[1]
     memory = re.search(r'memory\s*=\s*"(\d+)Gi"', limits)[1]
     return f"--cpus={cpu}", f"--memory={memory}g"
+
+
+def test_the_engine_runs_its_model_work_on_its_vcpus():
+    """The engine's model threads are its vCPUs, stated once in infra/main.tf (local.engine_cpus) for its CPU limit and
+    PREREASONER_THREADS: on Cloud Run the container's cgroup quota understates them (645200/100000 on 8 vCPU, where 8
+    threads encode 689 tokens a second and 6 encode 556, 2026-12-12), and engine/compute.py cpu_threads reads the
+    stated number first."""
+    service = _text("infra/main.tf").split('resource "google_cloud_run_v2_service" "api"', 1)[1]
+    assert re.search(r'name\s*=\s*"PREREASONER_THREADS"\s*\n\s*value\s*=\s*local\.engine_cpus\b', service), \
+        "the engine's model threads are not its stated vCPUs"
+    assert _engine_container_size()[0] == "--cpus=8"
 
 
 def _version(requirements: str, package: str) -> tuple[int, ...]:
@@ -1995,6 +2008,7 @@ TESTS = [
     test_cloud_build_context_is_git_archive_plus_manifested_weights,
     test_engine_release_build_runs_the_real_server_until_health_ready,
     test_engine_release_runs_full_live_product_gate_before_image_publication,
+    test_the_engine_runs_its_model_work_on_its_vcpus,
     test_hermetic_suite_build_runs_full_tests_in_the_pinned_cpu_image,
     test_disposable_postgres_is_ready_only_after_its_init_restart,
     test_live_product_gate_uses_disposable_postgres_and_pinned_public_seed,
