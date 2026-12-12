@@ -101,7 +101,8 @@ def test_the_committed_formula_is_pinned_and_passed_its_gate() -> None:
     held = json.loads((data / "mark.json").read_text(encoding="utf-8"))
     assert gate(held) == [], gate(held)
     worse = json.loads(json.dumps(held))
-    worse["provenance"]["held_out"]["formula"]["unwarned_wrong"] = held["provenance"]["held_out"]["served"]["unwarned_wrong"] + 1
+    passed = held["provenance"]["held_out"].get("bar") or held["provenance"]["held_out"]["served"]
+    worse["provenance"]["held_out"]["formula"]["unwarned_wrong"] = passed["unwarned_wrong"] + 1
     assert any("unwarned_wrong" in problem for problem in gate(worse)), "a formula serving more wrong answers unwarned is refused"
 
 
@@ -130,12 +131,37 @@ def test_the_fit_reads_each_answers_one_reading_call() -> None:
         raise AssertionError(f"{calls} read as one reading call")
 
 
+def test_a_refit_is_held_to_the_promoted_formulas_out_of_fold_marks() -> None:
+    """References replayed under a promoted formula hold its marks, in sample: a refit on answers pooled by their values
+    (2026-12-12) marked out of fold 80 wrong answers unwarned, 14 right ones retried and 72 warned, against the promoted
+    formula's own 81, 17 and 76 out of fold, and was refused for the references' in-sample 71, 9 and 63. It is held to
+    the formula it replaces, out of fold; a refit worse than that is refused whatever the references' marks."""
+    from training.marks.promote import gate
+    data = Path(__file__).resolve().parents[1] / "engine" / "data"
+    promoted = json.loads((data / "mark.json").read_text(encoding="utf-8"))
+    before = promoted["provenance"]["held_out"]["formula"]
+    refit = json.loads(json.dumps(promoted))
+    refit["provenance"]["held_out"].pop("bar", None)
+    refit["provenance"]["held_out"]["served"] = {name: max(0, before[name] - 9) for name in before}      # in sample
+    refit["provenance"]["held_out"]["formula"] = {name: max(0, before[name] - 1) for name in before}
+    assert gate(refit, promoted) == [], gate(refit, promoted)
+    assert any("served marks" in problem for problem in gate(refit)), "a first formula's bar is its references' marks"
+    refit["provenance"]["held_out"]["bar"] = before
+    assert gate(refit) == [], "a promoted formula is held to the bar it passed"
+    worse = json.loads(json.dumps(refit))
+    worse["provenance"]["held_out"]["served"] = {name: before[name] + 9 for name in before}
+    worse["provenance"]["held_out"]["formula"]["right_retried"] = before["right_retried"] + 1
+    assert any("right_retried" in problem for problem in gate(worse, promoted)), "a refit retrying more right answers is refused"
+    print("  PASS  a refit is held to the promoted formula's out-of-fold marks")
+
+
 TESTS = [
     test_the_mark_reads_how_firmly_the_question_was_read,
     test_the_cuts_split_the_mark_and_hold_their_order,
     test_features_are_log_odds_with_a_flag_for_a_slot_not_asked,
     test_a_formula_fitted_on_other_features_is_refused,
     test_the_committed_formula_is_pinned_and_passed_its_gate,
+    test_a_refit_is_held_to_the_promoted_formulas_out_of_fold_marks,
     test_the_fit_reads_each_answers_one_reading_call,
 ]
 

@@ -9,6 +9,38 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Answer pooling by value, with the mark refitted on it: not kept, 2 answers won and none lost on questions never read, unmarked wrong 190 -> 191; the promote gate's bar fixed (2026-12-12)
+
+- **The change** (not landed): the choice's probability pooled over listings whose rows are the same values to 12
+  significant digits, a one-line answer joined to the shortest listed one-line prefix (`engine/program/closed.py`
+  `answer_keys`, where `answer_key` hashes the rows' JSON: 1.0 and 1 or a figure and its float rounding were two
+  answers), and the mark formula refitted on the references re-recorded under it. On the dev sets from their recorded
+  calls the served answers moved only on fresh dev FD-0461 and WikiTableQuestions nt-986, both lost: a wrong answer's
+  spellings merged and their pooled mass passed the right one's. The refit's out-of-fold marks: 80 wrong answers
+  unwarned, 14 right ones retried and 72 warned, against the formula in place's 81, 17 and 76 (mass alone AUC 0.8585 ->
+  0.8763, the formula's 0.8938 -> 0.8981).
+- **The keep gate** on main 967137f0, record `regress/sets/gates/2026-12-12-2026-12-12-cloud-poolm.json` (cloud runs
+  2026-12-12-cloud-marks-main and 2026-12-12-cloud-poolm; the judge half by `regress/run_frozen.py --set judge --upload
+  sidebar`, totals only):
+
+  | Set, never read | 967137f0 | the change | Won / lost | Unmarked and wrong |
+  |---|---|---|---|---|
+  | wtq-fresh3 (1,000) | 762 | 762 | 0 / 0 | 98 -> 100 |
+  | DataBench training's unread (368) | 210 | 210 | 0 / 0 | 36 -> 36 |
+  | hitab-judge (296) | 229 | 231 | 2 / 0 | 14 -> 13 |
+  | The judge half (296), first / after the owed retry | 194 / 217 | 194 / 218 | 0 / 0 | 42 -> 42 |
+  | **All** | | | **2 / 0** | **190 -> 191** |
+
+  Not kept: one more wrong answer is served unmarked, and the gate allows none. The diff on its base, the refit, the
+  replays, the runs and the calls they recorded: the archive's group `pool-20261212`.
+- **The promote gate's bar, fixed and landed** (`training/marks/promote.py`): a refit was held to the served marks of
+  the references it was fitted on. References replayed under a promoted formula hold that formula's marks in sample, so
+  the refit above (80, 14, 72 out of fold) was refused for the references' 71, 9 and 63, a bar no out-of-fold score
+  meets. A refit is now held to the out-of-fold marks of the formula it replaces (a first formula to its references'
+  served marks), and the bar it passed is recorded in its provenance. Regression test
+  `tests/test_mark.py` `test_a_refit_is_held_to_the_promoted_formulas_out_of_fold_marks`; it fails on the old code. No
+  served answer or mark moves: engine/data/mark.json is unchanged.
+
 ## The option caps alone (every slot the Decisions API's 254 options and none; STATE as wide): not kept, 11 answers won and 13 lost on questions never read (the judge half's first answers 194 -> 191), unmarked wrong 190 -> 185 (2026-12-12)
 
 - **The change** (not landed; the stage map's shortlist misses, where the program reads a column no option names:

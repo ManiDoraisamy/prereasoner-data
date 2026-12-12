@@ -4,7 +4,9 @@ git and pinned in engine/data/weights_manifest.json's committed_artifacts: the o
 The candidate must hold engine/program/mark.py FEATURES in their order, a weight for each, three cuts ordered inside
 (0, 1), and the out-of-fold scores it was fitted with (its provenance); engine/program/mark.py MarkFormula must load it;
 and out of fold it must mark no more wrong answers without a warning, send no more right answers to their retry and warn
-no more right answers than the served marks of the references it was fitted on.
+no more right answers than the formula it replaces did out of fold (its own provenance), or, where none is promoted, than
+the served marks of the references it was fitted on. References replayed under a promoted formula hold its marks, which
+it was fitted on: held to them, a refit is held to an in-sample score no out-of-fold score meets.
 
 Rollback: git checkout the previous engine/data/mark.json and weights_manifest.json together.
 
@@ -23,7 +25,18 @@ from engine.program.mark import FEATURES, MarkFormula
 NAME = "mark.json"
 
 
-def gate(candidate: dict) -> list[str]:
+def bar(candidate: dict, promoted: dict | None = None) -> dict | None:
+    """The out-of-fold marks ``candidate`` must not exceed to replace ``promoted``, the formula in place: that formula's own
+    out of fold; with none promoted, the bar the candidate recorded when it was promoted (its provenance's "bar") or, for
+    a first formula, the served marks of its references."""
+    held = (candidate.get("provenance") or {}).get("held_out") or {}
+    if promoted is not None:
+        return ((promoted.get("provenance") or {}).get("held_out") or {}).get("formula")
+    return held.get("bar") or held.get("served")
+
+
+def gate(candidate: dict, promoted: dict | None = None) -> list[str]:
+    """What keeps ``candidate`` from replacing ``promoted``, the formula in place (None: no formula is promoted)."""
     problems = []
     if tuple(candidate.get("features", ())) != FEATURES:
         problems.append("the candidate's features are not engine/program/mark.py FEATURES")
@@ -31,20 +44,28 @@ def gate(candidate: dict) -> list[str]:
         problems.append("the candidate holds no weight for each feature")
     held = (candidate.get("provenance") or {}).get("held_out") or {}
     served, formula = held.get("served"), held.get("formula")
+    before = bar(candidate, promoted)
     if not served or not formula:
         problems.append("the candidate records no out-of-fold scores beside the served marks")
+    elif not before:
+        problems.append("the promoted formula records no out-of-fold scores")
     else:
+        against = ("the promoted formula's, out of fold," if promoted else "its bar's" if held.get("bar") else
+                   "the served marks'")
         for name in ("unwarned_wrong", "right_retried", "right_warned"):
-            if formula[name] > served[name]:
-                problems.append(f"out of fold the formula's {name} is {formula[name]}, the served marks' {served[name]}")
+            if formula[name] > before[name]:
+                problems.append(f"out of fold the formula's {name} is {formula[name]}, {against} {before[name]}")
     return problems
 
 
 def promote(path: Path) -> None:
     candidate = json.loads(path.read_text(encoding="utf-8"))
-    problems = gate(candidate)
+    in_place = RUNTIME_DIR / NAME
+    promoted = json.loads(in_place.read_text(encoding="utf-8")) if in_place.exists() else None
+    problems = gate(candidate, promoted)
     if problems:
         raise SystemExit("candidate rejected:\n  " + "\n  ".join(problems))
+    candidate["provenance"]["held_out"]["bar"] = bar(candidate, promoted)
     body = json_artifact_bytes(candidate, indent=1)
     with tempfile.TemporaryDirectory() as folder:
         trial = Path(folder) / NAME

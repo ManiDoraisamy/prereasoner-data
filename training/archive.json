@@ -1117,6 +1117,26 @@
    "restore": "archive",
    "weights": "all"
   },
+  "pool-20261212": {
+   "bytes": 11574285,
+   "exclude": [],
+   "files": 25,
+   "note": "RESULTS.md's entry of 2026-12-12, answer pooling with the mark refitted on it (not kept): the diff on its base, the refit, the dev replay recording its calls, the cloud keep-gate run, the judge half's run and log, and the Decisions calls they recorded; NOTE.md says what each holds",
+   "packed": "2026-12-12",
+   "packed_from": [
+    "prereasoner-scratch/pool-20261212"
+   ],
+   "parts": [
+    {
+     "bytes": 4807823,
+     "path": "pool-20261212/part-0000.tar.zst",
+     "revision": "fdc3309194a50128ea34ec90e397e7e2447f6385",
+     "sha256": "a725dd8f08058e2f81bf229b83718e1664a33aaa5e6f19645eb68d6389634257"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
+  },
   "readers-artifacts": {
    "bytes": 3636997732,
    "exclude": [],
