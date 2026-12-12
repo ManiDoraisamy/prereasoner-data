@@ -5,7 +5,7 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
-## The column limit is 1,000 on the 8-vCPU engine, if the wide tab answers on the deployed site (2026-12-12)
+## The column limit is 1,000: on the 8-vCPU engine the wide tab's first question answers inside the deadline (2026-12-12)
 
 The limit stood at 256 because the hospital workbook's 354-column tab (fresh dev FD-0278 to FD-0283) ran its first
 question past the engine's 250 s deadline on an instance of 4 vCPU (242 s, release 43ffd4b3, 2026-12-05; entry below).
@@ -14,8 +14,10 @@ in the second generation prepares a workbook in 0.7 of the time of one of 4 (the
 for the 2 MB file), so its first question should land near 130 to 170 s. Every copy of the limit is 1,000 again
 (`engine/request_validation.py` `MAX_UPLOAD_COLUMNS`, `web/public/lib/upload-limits.js`, the Sheets add-on's
 `GRID_LIMITS` (live when the owner publishes the add-on), `web/public/support.html`, the clients' tests), on the
-condition that the tab's first question answers on the deployed site; if it does not, every copy goes back to 256.
-The 60 s budget for this tab is not met either way.
+condition that the tab's first question answer on the deployed site. It did: on release 85ef338f (8 threads, revision
+00515-val) the hospital workbook uploaded whole in the web app, its three tabs read, FD-0278's question answered 10,
+right, in a 140.3 s chat reply (the engine 137.2 s; the tables' preparation 114 s, the workbook's vectors 92.6 s on the
+other instance). The 60 s budget for this tab is not met.
 
 ## The engine runs on 8 vCPU in Cloud Run's second generation (owner, 2026-12-12)
 
@@ -42,6 +44,9 @@ chose 8 vCPU (2026-12-12) over a GPU encoder outside the US and over staying at 
 - **Where** (`infra/main.tf`): cpu `local.engine_cpus` ("8"), execution_environment second generation, memory 16Gi as
   before. The build's gates run the image at the same size (`tests/test_release.py` holds them to it). Two warm
   instances cost about $370 a month more than at 4 vCPU; the Cloud Run budget alert of $750 a month will forecast past it.
+- **Picked before Ask** (the budget's own terms: the file picked 30 s before Ask): a never-read copy answered 627 in a
+  42.6 s chat reply after Ask on release 85ef338f at 8 threads, once the home page's early sync fired for a returning
+  user (85de2063; before it, the file reached the engine only at Ask and the reply took 83 s).
 - **Not met**: a never-read 2 MB file within 20 s, and 60 s for the wide tab (the column limit's entry above).
 
 ## An answer's mark is one fitted formula over the engine's own probabilities, not three cuts on the choice's mass (2026-12-12)
