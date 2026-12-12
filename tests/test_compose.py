@@ -909,6 +909,62 @@ def test_a_question_the_reader_decides_skips_the_world_lookup():
         unsure._world_lookup.assert_called_once()
 
 
+def test_a_decided_question_reads_no_world_routes_operator():
+    """A question the reader decided reaches the world layer with ``reader_only``: no world route is consulted, so the
+    unified encoder's reading of its operator (``read_op_all``), which only the world routes use, is not read either.
+    It was read on every own-data turn, about 0.5 s of each warm turn on an instance (the 29b597f5 gate's warm turns,
+    2026-12-12: ``encode_ms`` 440-570 of an engine call of 0.8-4 s). A question that names a currency to answer in still
+    reads it on the upload's layer (a knowledgebase rate may bind its total); without ``reader_only`` both layers read
+    it as before."""
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    from engine.entities import EntityQuery
+    from engine.knowledge_query import KnowledgeQuery
+    from engine.knowledge_tables import KnowledgeTableQuery
+
+    upload = {"question": "q", "result": {"columns": ["total"], "rows": [[30]]}, "sql": "SELECT 30"}
+    read = []
+
+    def operator(question, schema):
+        read.append(question)
+        return ("SUM", "orders", "amount")
+
+    def unread(*args):
+        raise AssertionError("the world routes' reading was read for a decided question")
+
+    # the hybrid search's layer (engine/knowledge_query.py KnowledgeQuery.serve)
+    def search_layer(reading):
+        return SimpleNamespace(ingest=lambda tables, explicit_fks=(): ([], []), schema=lambda *args: ([], {}, {}),
+                               _measure_refusal=lambda *args: None, read_op_all=reading, _resolve=unread,
+                               _own_value_matches=unread)
+
+    with patch.object(EntityQuery, "serve", lambda self, *args, **kwargs: {"error": "delegated", "result": None}):
+        assert KnowledgeQuery.serve(search_layer(unread), [], "total amount", reader_only=True)["error"] == "delegated"
+        assert KnowledgeQuery.serve(search_layer(operator), [], "total amount")["error"] == "delegated"
+    assert read == ["total amount"], "without reader_only the search's layer still reads the operator"
+
+    # the upload's layer (engine/knowledge_tables.py KnowledgeTableQuery.serve)
+    read.clear()
+
+    def table_layer(reading):
+        layer = SimpleNamespace(
+            q11=SimpleNamespace(ingest=lambda tables: ([], []), schema=lambda *args: ([], {}, {}),
+                                serve=lambda *args: upload),
+            route=lambda table: {}, column_dims=lambda *args: {}, read_op_all=reading,
+            _currency_conversion_binding=lambda *args: None, _world_rate_binding=lambda *args: None,
+            meaning_filter=unread, _own_value_matches=unread, world_target=unread, _debug_input=lambda *args: {})
+        layer._serve_upload = lambda *args: KnowledgeTableQuery._serve_upload(layer, *args)
+        return layer
+
+    decided = KnowledgeTableQuery.serve(table_layer(unread), [], "total amount", as_of="2026-12-12", reader_only=True)
+    assert decided["result"] is upload["result"]
+    converting = KnowledgeTableQuery.serve(table_layer(operator), [], "total amount in USD", as_of="2026-12-12",
+                                           reader_only=True)
+    assert converting["result"] is upload["result"]
+    assert read == ["total amount in USD"], "a currency to answer in is read for its knowledgebase rate"
+
+
 def test_a_world_routes_failure_never_takes_the_place_of_the_uploads_answer():
     """Owner, 2026-11-21: "never ask back unless the question is wrong. You can't push your failure to users". A world
     route that errors ("no foreign key relates sheet ..."), or asks back about what it could not do itself (names its
@@ -1368,6 +1424,7 @@ TESTS = [
     test_serving_hands_an_own_data_composition_to_the_planner,
     test_a_nearness_word_reaches_the_place_lookup_only_for_places,
     test_a_question_the_reader_decides_skips_the_world_lookup,
+    test_a_decided_question_reads_no_world_routes_operator,
     test_a_world_routes_failure_never_takes_the_place_of_the_uploads_answer,
     test_a_sheets_title_is_no_column_for_the_unreadable_measure_refusal,
     test_a_decided_total_over_withheld_cells_is_answered_not_refused,

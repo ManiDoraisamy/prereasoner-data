@@ -43,7 +43,9 @@ engine/routing.py
         |  the reader first: the one own-data selection reads the question over the upload and what the
         |  request's links reach ("city → country", "city → population"). A reading it decides is the
         |  answer, whatever it reads, and no world route or compose plan is consulted for it
-        |  (reader_decides); its trail badges each knowledgebase column it takes. What it leaves
+        |  (reader_decides), nor the unified encoder's reading of its operator, which only the world
+        |  routes read (a currency to answer in still reads it, for its knowledgebase rate); its
+        |  trail badges each knowledgebase column it takes. What it leaves
         |  undecided goes to the world routes, and a reading held very likely wrong that takes a reached
         |  number is evidence for a compose plan. No word of the question decides it
         |

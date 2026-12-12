@@ -19,7 +19,7 @@ import re
 
 from engine.config import DATA_DIR
 from engine.currency_intent import (
-    currency_rate_binding, is_currency_measure_column, is_currency_source_column,
+    currency_conversion_target, currency_rate_binding, is_currency_measure_column, is_currency_source_column,
 )
 from engine.dataset_semantics import is_synthetic_currency_column
 from engine.numeric import wire_rows
@@ -353,15 +353,13 @@ class KnowledgeTableQuery:
         the fact table, and the exchange_rate table registered in the words index. Uploaded rate sheets
         always win: this is only consulted after _currency_conversion_binding returns None.
         """
-        from engine.currency_intent import CurrencyIntentKind, currency_intent
-
         if "exchange_rate" not in getattr(self, "words", {}):
             return None                              # no registry (hermetic stub) = no knowledgebase tables
         if (not agg or agg[0] not in ("SUM", "AVG") or not agg[1] or not agg[2]
                 or not is_currency_measure_column(agg[2])):
             return None
-        intent = currency_intent(question)
-        if intent is None or intent.kind != CurrencyIntentKind.OUTPUT:
+        target = currency_conversion_target(question)
+        if target is None:
             return None
         fact = agg[1]
         semantic = next((item for item in (dataset_semantics or ())
@@ -383,11 +381,11 @@ class KnowledgeTableQuery:
         # as_of date — the same bitemporal semantics every world join already uses (_join_cond).
         if not ccy_col:
             return None
-        rate_col = f"rate_to_{intent.target.lower()}"
-        if rate_col not in [c.lower() for c in self.words["exchange_rate"].get("columns", [])]                 and intent.target.upper() not in _ECB_CODES:
+        rate_col = f"rate_to_{target.lower()}"
+        if rate_col not in [c.lower() for c in self.words["exchange_rate"].get("columns", [])]                 and target.upper() not in _ECB_CODES:
             return None
         return {"fact": fact, "ccy_col": ccy_col, "date_col": date_col,
-                "rate_col": rate_col, "target": intent.target.upper()}
+                "rate_col": rate_col, "target": target.upper()}
 
     @staticmethod
     def _currency_conversion_binding(question, agg, sch, fks):
@@ -639,6 +637,11 @@ class KnowledgeTableQuery:
         routes, coldims = {}, {}
         for t in norm:                                        # route cities + collect hover dims across ALL sheets
             routes.update(self.route(t)); coldims.update(self.column_dims(sch, t["name"]))
+        if reader_only and currency_conversion_target(question) is None:
+            # The reader decided the question (engine.routing.reader_decides) and it names no currency to answer in,
+            # so no knowledgebase rate binds (_world_rate_binding): its operator (read_op_all, the unified encoder over
+            # its phrases, about 0.5 s of a warm turn on an instance) is not read.
+            return self._serve_upload(tables, question, as_of, explicit_fks, norm, routes, coldims)
         agg = self.read_op_all(question, sch)                # (fn, table, col) | ("COUNT", table|None, None) | None
         world_rate = None                                     # knowledgebase-supplied conversion: only when NO uploaded
         conversion_early = self._currency_conversion_binding(question, agg, sch, fks)

@@ -1457,50 +1457,54 @@ class KnowledgeQuery(EncoderQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, E
         if unreadable:
             return {"question": question, "as_of": as_of, "clarify": True, "reason": unreadable,
                     "result": None, "error": None, "model": UNREADABLE_MEASURE_MODEL}
-        is_agg = self.read_op_all(question, sch) is not None
-        if is_agg and schema and not reader_only:                    # NON-GEO world join over synchronized facts
-            ngp = None
-            try:
-                ngp = self._nongeo_plan(norm, question, sch)
-                if ngp:
-                    return verify_nonempty(
-                        self._serve_world_type(norm, question, sch, ngp, schema), question)
-            except Exception as e:                                    # noqa: BLE001 — fall through to the geo/delegate path
-                if ngp is not None:
-                    return {"question": question, "error": f"{type(e).__name__}: {e}", "result": None}
-                print(f"[knowledge_query] non-geo serving failed: {type(e).__name__}", flush=True)
-        cr = None if is_agg else self._resolve(question, "country")   # (country QID, sim, surface) | None — resolved ONCE
-        closed = frozenset() if is_agg else closed_class_words(question)
-        # A quoted cell value ('GOLD customers', 'in Paris') is an exact filter, never words to search for.
-        own = [] if is_agg else self._own_value_matches(question, norm)
-        drop = ([cr[2]] if cr else []) + [value for _table, _column, value in own]
-        pred = "" if is_agg else semantic_predicate(question, drop, sch, closed)
-        plan = next((p for p in (self._table_plan(t) for t in norm) if p), None) if pred and not reader_only else None
-        # Only where the question filters by a place of the world (``cr``): a value the upload's own cells hold
-        # ("who ordered a trench coat in Paris", "previous to Tom Andrews who was elected?") is the reader's to read,
-        # and with no decided reading its answer is marked very likely wrong and retried. The search took such a
-        # question whenever a column of the sheet connected to the world, and answered with no mark (2 of the first
-        # 40 WikiTableQuestions dev questions as served, 2026-11-28, neither right).
-        if plan and not (self._searchable(plan) and plan["conn"] and cr):
-            plan = None
-        # The search reads one sheet; a filter on another sheet needs the structured path's joins.
-        if plan and any(table != plan["table"]["name"] for table, _column, _value in own):
-            plan = None
-        if plan and pred and schema:
-            try:
-                # _resolve returns a country QID, but the connected bridge stores + filters/disambiguates on the
-                # country NAME (canon_country). Map qid -> canonical name here; otherwise "in France" compares
-                # 'Q142' against 'France' and the EXISTS matches nothing (silent empty result).
-                cname = self._country_name_for_qid(cr[0]) if cr else None
-                if cr and not cname:
-                    cname = cr[2]                                      # last resort: the surface the user typed
-                mention = tuple((w, tuple(sorted(_word_forms(w))))
-                                for w in content_words(question, drop, sch, closed))
-                return self._serve_hybrid(norm, fks, sch, question, pred, plan,
-                                          cname, as_of, schema, mention,
-                                          [(column, value) for _table, column, value in own])
-            except Exception as e:                                   # noqa: BLE001 — never hard-fail the world path
-                print(f"hybrid serve failed, delegating: {type(e).__name__}", flush=True)
+        # A question the reader decided reads no world route: the search below is never consulted, so neither the
+        # question's operator (read_op_all, the unified encoder over its phrases: about 0.5 s of a warm turn on an
+        # instance) nor its country, words or own values are read for it.
+        if not reader_only:
+            is_agg = self.read_op_all(question, sch) is not None
+            if is_agg and schema:                                        # NON-GEO world join over synchronized facts
+                ngp = None
+                try:
+                    ngp = self._nongeo_plan(norm, question, sch)
+                    if ngp:
+                        return verify_nonempty(
+                            self._serve_world_type(norm, question, sch, ngp, schema), question)
+                except Exception as e:                                    # noqa: BLE001 — fall through to the geo/delegate path
+                    if ngp is not None:
+                        return {"question": question, "error": f"{type(e).__name__}: {e}", "result": None}
+                    print(f"[knowledge_query] non-geo serving failed: {type(e).__name__}", flush=True)
+            cr = None if is_agg else self._resolve(question, "country")   # (country QID, sim, surface) | None — resolved ONCE
+            closed = frozenset() if is_agg else closed_class_words(question)
+            # A quoted cell value ('GOLD customers', 'in Paris') is an exact filter, never words to search for.
+            own = [] if is_agg else self._own_value_matches(question, norm)
+            drop = ([cr[2]] if cr else []) + [value for _table, _column, value in own]
+            pred = "" if is_agg else semantic_predicate(question, drop, sch, closed)
+            plan = next((p for p in (self._table_plan(t) for t in norm) if p), None) if pred else None
+            # Only where the question filters by a place of the world (``cr``): a value the upload's own cells hold
+            # ("who ordered a trench coat in Paris", "previous to Tom Andrews who was elected?") is the reader's to read,
+            # and with no decided reading its answer is marked very likely wrong and retried. The search took such a
+            # question whenever a column of the sheet connected to the world, and answered with no mark (2 of the first
+            # 40 WikiTableQuestions dev questions as served, 2026-11-28, neither right).
+            if plan and not (self._searchable(plan) and plan["conn"] and cr):
+                plan = None
+            # The search reads one sheet; a filter on another sheet needs the structured path's joins.
+            if plan and any(table != plan["table"]["name"] for table, _column, _value in own):
+                plan = None
+            if plan and pred and schema:
+                try:
+                    # _resolve returns a country QID, but the connected bridge stores + filters/disambiguates on the
+                    # country NAME (canon_country). Map qid -> canonical name here; otherwise "in France" compares
+                    # 'Q142' against 'France' and the EXISTS matches nothing (silent empty result).
+                    cname = self._country_name_for_qid(cr[0]) if cr else None
+                    if cr and not cname:
+                        cname = cr[2]                                      # last resort: the surface the user typed
+                    mention = tuple((w, tuple(sorted(_word_forms(w))))
+                                    for w in content_words(question, drop, sch, closed))
+                    return self._serve_hybrid(norm, fks, sch, question, pred, plan,
+                                              cname, as_of, schema, mention,
+                                              [(column, value) for _table, column, value in own])
+                except Exception as e:                                   # noqa: BLE001 — never hard-fail the world path
+                    print(f"hybrid serve failed, delegating: {type(e).__name__}", flush=True)
         # Delegate the aggregate / plain-world-join path to EntityQuery EXPLICITLY (not super()): in this MRO
         # TableQuery precedes EntityQuery (EncoderQuery pulls TableQuery in early), so super().serve would hit the
         # 2-arg TableQuery.serve. EntityQuery.serve's own super() is relative to EntityQuery and correctly chains
