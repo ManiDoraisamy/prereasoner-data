@@ -269,7 +269,7 @@ def test_a_preparation_a_failed_call_left_short_is_prepared_again():
         with patch.object(prepared.Knowledge, "versions", lambda self: ("world", "entity")), \
                 patch.object(prepared, "read_stored_records", lambda conversation, keys, version: {}), \
                 patch.object(prepared, "store_record", lambda conversation, key, version, blob: stored.append(key)), \
-                patch.object(prepared, "claim", lambda conversation, key, version: nullcontext(False)):
+                patch.object(prepared, "claim", lambda conversation, key, version: nullcontext(prepared.Claim())):
             first = preparations.get(Resolver(), table, "conv-1")
             assert first.routes == {} and stored == [], "the short preparation is neither stored nor kept"
             second = preparations.get(Resolver(), table, "conv-1")

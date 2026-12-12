@@ -41,8 +41,10 @@ nearby-places search over public.settlement, which reads no upload.
 from __future__ import annotations
 
 import base64
+import functools
 import hashlib
 import json
+import pickle  # nosec B403 - a stored workbook is read back only into the engine's own classes (_WorkbookUnpickler)
 import re
 import sqlite3
 import threading
@@ -125,6 +127,19 @@ def arm_deadline(connection) -> None:
 # Prepared workbooks (``prepared_workbook``) are kept until they hold these many cells: a prepared workbook holds its
 # catalog, the decoder's indexes and the stock reading's targets, several times the cells' own size.
 WORKBOOK_CACHE_CELLS = 2_000_000
+# A served request's prepared workbook is kept in chat.prepared_table too, so a question on another instance reads it
+# rather than compiling the workbook again: the browser's sync and the chat's question reach the engine by different
+# routes that no affinity cookie joins, and the 12,165-row childcare file's first question compiled and prepared it on
+# its own instance (12.8 s and 3.7 s, release gate of 29b597f5, 2026-12-12) while the sync's instance held it. It is
+# the preparation itself, pickled (35 MB, 6.5 MB compressed, read back in 0.5 s on the workstation), read back only into
+# the classes of the sheet compiler and the Decisions path (_WorkbookUnpickler) and only by the code that wrote it: its
+# version names every engine source file and the runtime bundle (workbook_version). Raise WORKBOOK_FORMAT when the
+# record's form changes; a record past WORKBOOK_RECORD_MOST bytes is not kept. A workbook of fewer than
+# WORKBOOK_STORED_CELLS cells is compiled where it is asked for: about 60 microseconds a cell on Cloud Run (the childcare
+# file's 206,805 cells in 12.8 s), so under a second, about what reading, claiming and storing its record would cost.
+WORKBOOK_FORMAT = 1
+WORKBOOK_RECORD_MOST = 64 * 1024 * 1024
+WORKBOOK_STORED_CELLS = 20_000
 
 # PostgreSQL column types as the request database stores them. A numeric is canonical decimal text, ordered by
 # the decimal collation and computed by the decimal functions (engine.numeric); a double precision stays a binary
@@ -1217,17 +1232,27 @@ def workbook_key(tabs):
     return key, cells
 
 
-def prepared_workbook(tables):
+def prepared_workbook(tables, conversation=None):
     """(identity, preparation) of the workbook the own-data path reads for a request's tables: one tab per table, in
     the tables' order, each the table's grid (engine/tables.py table_grid). Prepared once per content
     (engine/program/answer.py prepare) and kept, least recently used first out, while ``WORKBOOK_CACHE_CELLS`` hold.
     One preparation of a workbook runs at a time: a request that finds it in progress (a synced sheet's background
     preparation, prepare_sheets) waits and reads it, and prepares it itself only when it was not kept (it failed, or
-    the workbook is past the cache). Raises LLMUnavailable when the preparation's Decisions call fails."""
+    the workbook is past the cache). Raises LLMUnavailable when the preparation's Decisions call fails.
+
+    In a conversation (``conversation``, else a served request's: engine/deterministic/context.py) a workbook of
+    WORKBOOK_STORED_CELLS cells or more is also kept in chat.prepared_table (``WORKBOOK_FORMAT``): another instance reads
+    it there, or waits for the one computing it (``claim``) and reads it then, instead of preparing it again."""
     from engine.program.answer import prepare
     from engine.sheet import workbook_from_json
     tabs = [table["grid"] for table in tables]
     key, cells = workbook_key(tabs)
+    if cells < WORKBOOK_STORED_CELLS:
+        conversation = None
+    elif conversation is None:
+        from engine.deterministic.context import current_analysis_context
+        context = current_analysis_context()
+        conversation = context.conversation_id if context is not None else None
     while True:
         with _WORKBOOKS_LOCK:
             held = _WORKBOOKS.get(key)
@@ -1241,13 +1266,176 @@ def prepared_workbook(tables):
         with request_timing.span("prepare_workbook_wait"):     # one preparation per workbook at a time: read its result
             in_progress.wait()
     try:
-        with request_timing.span("prepare_workbook"):
-            prepared = prepare(workbook_from_json({"name": "", "tabs": tabs}))
+        record, version = workbook_record_key(key), workbook_version()
+        prepared = _stored_workbook(conversation, record, version)
+        if prepared is None:
+            with claim(conversation, record, version) as held:
+                if held.waited:
+                    prepared = _stored_workbook(conversation, record, version)
+                if prepared is None:
+                    from engine.llm import unanswered
+                    before = unanswered()
+                    with request_timing.span("prepare_workbook"):
+                        prepared = prepare(workbook_from_json({"name": "", "tabs": tabs}))
+                    if conversation and unanswered() == before:
+                        ready = prepared
+                        held.then(lambda: _store_workbook(conversation, record, version, ready))
         _keep_workbook(key, prepared, cells)
     finally:
         with _WORKBOOKS_LOCK:
             _PREPARING.pop(key).set()
     return key, prepared
+
+
+def workbook_record_key(identity) -> str:
+    """The key in chat.prepared_table of the prepared workbook whose identity (``workbook_key``) is ``identity``."""
+    return hashlib.sha256(("prepared-workbook|" + identity).encode("utf-8")).hexdigest()
+
+
+@functools.cache
+def workbook_version() -> str:
+    """The version a prepared workbook is kept at: the record's format, the runtime bundle's manifest and every engine
+    source file. A stored workbook is the code's own objects, so only the code that wrote it reads it: a release prepares
+    its conversations' workbooks afresh, as it did before they were stored."""
+    from engine.config import DATA_DIR
+    digest = hashlib.sha256()
+    try:
+        digest.update((Path(DATA_DIR) / "weights_manifest.json").read_bytes())
+    except OSError:
+        pass
+    root = Path(__file__).resolve().parent
+    for path in sorted(root.rglob("*.py")):
+        digest.update(path.relative_to(root).as_posix().encode("utf-8"))
+        digest.update(path.read_bytes())
+    return f"workbook|{WORKBOOK_FORMAT}|{digest.hexdigest()[:24]}"
+
+
+# What a stored workbook may name beside the classes of the modules below: the containers and values a compiled
+# workbook holds. A record naming anything else (a function, another module) is refused and prepared again.
+_WORKBOOK_MODULES = ("engine.sheet.", "engine.program.", "engine.named.")
+_WORKBOOK_GLOBALS = frozenset({
+    ("builtins", "set"), ("builtins", "frozenset"), ("builtins", "list"), ("builtins", "dict"), ("builtins", "tuple"),
+    ("builtins", "int"), ("builtins", "float"), ("builtins", "str"), ("builtins", "bool"),
+    ("collections", "OrderedDict"), ("collections", "defaultdict"), ("collections", "Counter"),
+    ("decimal", "Decimal"), ("datetime", "date"), ("datetime", "datetime"), ("datetime", "time"),
+    ("datetime", "timedelta"),
+})
+
+
+class _WorkbookUnpickler(pickle.Unpickler):
+    """Reads a stored workbook back into the classes of the sheet compiler and the Decisions path alone."""
+
+    def find_class(self, module, name):
+        if (module, name) in _WORKBOOK_GLOBALS or (module.startswith(_WORKBOOK_MODULES) and "." not in name):
+            found = super().find_class(module, name)
+            if isinstance(found, type):
+                return found
+        raise pickle.UnpicklingError(f"a stored workbook names {module}.{name}")
+
+
+class _RecordTooLarge(Exception):
+    """A stored form past WORKBOOK_RECORD_MOST: the pickling stops there."""
+
+
+class _Compressing:
+    """A file the pickler writes into, compressed as it comes, never holding the uncompressed form whole (a workbook of
+    millions of cells pickles to hundreds of MB): stops at WORKBOOK_RECORD_MOST compressed bytes."""
+
+    def __init__(self):
+        self.compressor, self.parts, self.size = zlib.compressobj(1), [], 0
+
+    def write(self, data):
+        part = self.compressor.compress(data)
+        if part:
+            self.parts.append(part)
+            self.size += len(part)
+            if self.size > WORKBOOK_RECORD_MOST:
+                raise _RecordTooLarge
+        return len(data)
+
+    def blob(self):
+        self.parts.append(self.compressor.flush())
+        return b"".join(self.parts)
+
+
+class _Decompressing:
+    """A file the unpickler reads, decompressed as it is read (the pickle's frames, 64 KB each)."""
+
+    def __init__(self, blob):
+        self.decompressor, self.blob, self.at, self.held = zlib.decompressobj(), blob, 0, bytearray()
+
+    def _more(self):
+        return bool(self.decompressor.unconsumed_tail) or self.at < len(self.blob)
+
+    def _fill(self, size):
+        while len(self.held) < size:
+            if self.decompressor.unconsumed_tail:
+                source = self.decompressor.unconsumed_tail
+            elif self.at < len(self.blob):
+                source = self.blob[self.at:self.at + (1 << 20)]
+                self.at += len(source)
+            else:
+                self.held += self.decompressor.flush()
+                return
+            self.held += self.decompressor.decompress(source, max(size - len(self.held), 1 << 16))
+
+    def read(self, size=-1):
+        self._fill(size if size >= 0 else 1 << 62)
+        taken = bytes(self.held[:size]) if size >= 0 else bytes(self.held)
+        del self.held[:len(taken)]
+        return taken
+
+    def readline(self):
+        while b"\n" not in self.held and self._more():
+            self._fill(len(self.held) + (1 << 16))
+        end = self.held.find(b"\n")
+        return self.read(end + 1 if end >= 0 else len(self.held))
+
+
+def workbook_blob(prepared) -> bytes | None:
+    """The stored form of a prepared workbook, or None when it is past WORKBOOK_RECORD_MOST or names what the reader
+    refuses (it is then prepared wherever it is asked for)."""
+    stream = _Compressing()
+    try:
+        pickle.dump(prepared, stream, protocol=5)
+    except _RecordTooLarge:
+        return None
+    blob = stream.blob()
+    try:
+        workbook_from_blob(blob)
+    except pickle.UnpicklingError as error:
+        print(f"[prepared] workbook not stored: {error}", flush=True)
+        return None
+    return blob
+
+
+def workbook_from_blob(blob):
+    """A prepared workbook from its stored form (workbook_blob's inverse)."""
+    return _WorkbookUnpickler(_Decompressing(blob)).load()  # nosec B301 - the engine's own classes alone
+
+
+def _stored_workbook(conversation, record, version):
+    """The prepared workbook ``conversation`` (or another conversation of its owner) keeps under ``record``, or None."""
+    if not conversation:
+        return None
+    with request_timing.span("prepare_workbook_read"):
+        blob = read_stored_records(conversation, [record], version).get(record)
+        if blob is None:
+            return None
+        try:
+            prepared = workbook_from_blob(blob)
+        except (pickle.UnpicklingError, zlib.error, EOFError, AttributeError, TypeError, ValueError) as error:
+            print(f"[prepared] stored workbook unread: {type(error).__name__}", flush=True)
+            return None
+    request_timing.count("workbook_stored")
+    return prepared
+
+
+def _store_workbook(conversation, record, version, prepared):
+    """Keep ``prepared`` for ``conversation`` (store_record), when its stored form is kept (workbook_blob)."""
+    blob = workbook_blob(prepared)
+    if blob is not None:
+        store_record(conversation, record, version, blob)
 
 
 def _keep_workbook(key, prepared, cells):
@@ -1383,8 +1571,8 @@ class Preparations:
                     request_timing.count("prepared_stored")
                     self._keep(slot, preparation)
                     return preparation
-                with claim(conversation, key, version) as waited:
-                    if waited:
+                with claim(conversation, key, version) as held:
+                    if held.waited:
                         preparation = self._read_stored(conversation, key, version)
                     if preparation is not None:
                         request_timing.count("prepared_elsewhere")
@@ -1520,27 +1708,65 @@ _CLAIMED = set()                  # (conversation, key, version) this process ho
 _CLAIMED_LOCK = threading.Lock()
 
 
+class Claim:
+    """A claim in its block (``claim``): ``waited``, whether another held it and this process waited for it; ``then``,
+    work run in a thread of its own once the block ends, the claim held until it is done: storing a record there keeps
+    the computing request from waiting for it, while a waiter still reads the record stored."""
+    __slots__ = ("waited", "work")
+
+    def __init__(self, waited=False):
+        self.waited = waited
+        self.work = None
+
+    def then(self, work):
+        self.work = work
+
+
+def _after_claim(work, connection, slot):
+    """Run a claim's ``then`` work in a thread of its own, then release the claim (``slot`` unmarked, ``connection``
+    given back: the pool's DISCARD ALL releases its lock)."""
+    def run():
+        try:
+            work()
+        except Exception as error:                   # noqa: BLE001 - a record is rebuilt when missing
+            print(f"[prepared] after a claim: {type(error).__name__}", flush=True)
+        finally:
+            if slot is not None:
+                with _CLAIMED_LOCK:
+                    _CLAIMED.discard(slot)
+            if connection is not None:
+                connection.close()
+    threading.Thread(target=run, name="claim-after", daemon=True).start()
+
+
 @contextmanager
 def claim(conversation, key, version):
     """Claim, across the instances, the computing of ``conversation``'s record ``key`` at ``version``: a session advisory
     lock (CLAIM_CLASS) held by a connection of this process until the block ends, released with it (the pool's DISCARD
-    ALL, engine/pg.py) or when the process dies. Yields False when this process holds the claim at once; True when
-    another held it and this one waited for it, at most CLAIM_WAIT_MOST seconds or what is left of the request's budget:
-    the record is then stored, unless the other failed or the wait ended first, so the caller reads it again before
-    computing it. Without a conversation nothing is claimed (nothing is stored).
+    ALL, engine/pg.py) or when the process dies. Yields a ``Claim``: its ``waited`` False when this process holds the
+    claim at once; True when another held it and this one waited for it, at most CLAIM_WAIT_MOST seconds or what is left
+    of the request's budget: the record is then stored, unless the other failed or the wait ended first, so the caller
+    reads it again before computing it. Work given to its ``then`` runs after the block, the claim held until it ends.
+    Without a conversation nothing is claimed (nothing is stored).
 
     A synced sheet is prepared by the instance that took the sync and its first question by the instance that took the
     question, each computing the same records: the 12,165-row childcare file's tables were prepared in 70.5 s on one
     instance and in 83.5 s on another at once (release gate of 29b597f5, 2026-12-12). With the claim a question waits for
     the sync's record, and its own instance prepares what the sync has not begun (the sync keeps the vectors first)."""
+    state = Claim()
     if not conversation:
-        yield False
+        try:
+            yield state
+        finally:
+            if state.work is not None:
+                _after_claim(state.work, None, None)
         return
     import psycopg2
     from engine.pg import _pg
     from engine.request_deadline import remaining
     name = f"{conversation}|{key}|{version}"
     connection = _pg()
+    handed = False
     try:
         cursor = connection.cursor()
         cursor.execute("SELECT pg_try_advisory_lock(%s, hashtext(%s))", (CLAIM_CLASS, name))
@@ -1560,17 +1786,22 @@ def claim(conversation, key, version):
                 held = True
             except (psycopg2.errors.LockNotAvailable, psycopg2.errors.QueryCanceled):
                 connection.rollback()               # the other still holds it: the caller reads, then computes unclaimed
+        state.waited = waited
         if held:
             with _CLAIMED_LOCK:
                 _CLAIMED.add((conversation, key, version))
         try:
-            yield waited
+            yield state
         finally:
-            if held:
+            if state.work is not None:
+                handed = True
+                _after_claim(state.work, connection, (conversation, key, version) if held else None)
+            elif held:
                 with _CLAIMED_LOCK:
                     _CLAIMED.discard((conversation, key, version))
     finally:
-        connection.close()
+        if not handed:
+            connection.close()
 
 
 def claimed_here(conversation, key, version) -> bool:
@@ -1628,8 +1859,8 @@ def keep_sheet_vectors(tables, conversation) -> int:
     key = vectors_key(tables)
     if read_stored_records(conversation, [key], version):
         return 0
-    with claim(conversation, key, version) as waited:
-        if waited and read_stored_records(conversation, [key], version):
+    with claim(conversation, key, version) as held:
+        if held.waited and read_stored_records(conversation, [key], version):
             return 0
         return _encode_sheet_vectors(tables, conversation, key, version)
 
@@ -1637,7 +1868,7 @@ def keep_sheet_vectors(tables, conversation) -> int:
 def _encode_sheet_vectors(tables, conversation, key, version) -> int:
     """keep_sheet_vectors' encoding, under its claim."""
     from engine.program.stock import stock_reader, workbook_texts
-    _workbook, prepared = prepared_workbook(tables)
+    _workbook, prepared = prepared_workbook(tables, conversation)
     reader = stock_reader()
     # A changed upload of the conversation (rows added, a cell fixed) holds most of the texts an earlier upload's
     # vectors hold: those are held first, so only the texts new to this upload are encoded (the stock reader encodes
@@ -1685,8 +1916,8 @@ def hold_sheet_vectors(tables, database):
             # Another instance keeping them (the sync's, which keeps the vectors first) is waited for: its record is
             # read when it ends, while this instance prepares the tables. Kept by this process, the question encodes
             # them beside it, sharing the texts in flight (engine/program/stock.py).
-            with claim(conversation, key, version) as waited:
-                if waited:
+            with claim(conversation, key, version) as held:
+                if held.waited:
                     records = read_stored_records(conversation, wanted, version)
         for key, blob in records.items():
             texts, vectors = vector_entries(blob)

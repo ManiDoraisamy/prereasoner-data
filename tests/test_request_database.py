@@ -37,7 +37,7 @@ def _fixture(n_rows):
 
 def unclaimed(conversation, key, version):
     """A claim (engine/prepared.py claim) held at once: one process, no PostgreSQL."""
-    return nullcontext(False)
+    return nullcontext(prepared.Claim())
 
 
 def _base(tables):
@@ -465,7 +465,8 @@ def test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_ins
             compiled = []
             held_prepare = prepared.prepared_workbook
             stored.clear()
-            with patch.object(prepared, "prepared_workbook", lambda chosen: compiled.append(len(chosen)) or held_prepare(chosen)):
+            with patch.object(prepared, "prepared_workbook",
+                              lambda chosen, conversation=None: compiled.append(len(chosen)) or held_prepare(chosen, conversation)):
                 stock._READER = stock.StockReader(background := Counting())
                 assert prepared.keep_sheet_vectors(both, "conv-2") == 1 and compiled == [2] and len(stored) == 1, (compiled, len(stored))
             assert {"returned", "gold", "Tier"} <= set(background.read), sorted(set(background.read))[:40]
@@ -723,11 +724,11 @@ def test_a_record_another_instance_is_computing_is_waited_for_not_computed_again
             patch.object(prepared, "store_record", store), \
             patch.object(prepared.Knowledge, "versions", lambda self: ("world", "entity")):
         # claim: held at once by the first; a second waits until the first's block ends; none without a conversation
-        with prepared.claim("conv-1", "k", "v") as waited:
-            assert waited is False and prepared.claimed_here("conv-1", "k", "v")
+        with prepared.claim("conv-1", "k", "v") as held:
+            assert held.waited is False and prepared.claimed_here("conv-1", "k", "v")
         assert not prepared.claimed_here("conv-1", "k", "v") and not locks.owners, "released when the block ends"
-        with prepared.claim(None, "k", "v") as waited:
-            assert waited is False and not locks.owners, "nothing is claimed without a conversation"
+        with prepared.claim(None, "k", "v") as held:
+            assert held.waited is False and not locks.owners, "nothing is claimed without a conversation"
 
         got = {}
         sync = threading.Thread(target=lambda: got.setdefault("sync", prepared.Preparations().get(Slow(), table, "conv-1")))
@@ -762,10 +763,85 @@ def test_a_record_another_instance_is_computing_is_waited_for_not_computed_again
         with prepared.claim("conv-3", "k", "v"):
             holder = dict(locks.owners)
             with patch("engine.request_deadline.remaining", lambda: 0.05):
-                with prepared.claim("conv-3", "k", "v") as waited:
-                    assert waited is True and locks.owners == holder, "the wait ended; the first still holds it"
+                with prepared.claim("conv-3", "k", "v") as held:
+                    assert held.waited is True and locks.owners == holder, "the wait ended; the first still holds it"
         assert not locks.owners
     print("  PASS  a record another instance is computing is waited for, not computed again")
+
+
+def test_a_prepared_workbook_is_read_by_another_instance_not_prepared_again():
+    """The browser's sync and the chat's question reach the engine by different routes, and the 12,165-row childcare
+    file's first question compiled and prepared its workbook on its own instance (12.8 s and 3.7 s) while the sync's
+    instance held it (release gate of 29b597f5, 2026-12-12). A served request's prepared workbook is kept in
+    chat.prepared_table, its claim held until it is stored, and read back by another instance; a workbook under the floor
+    or outside a conversation is neither read nor stored, and a record naming what the reader refuses (a function, a
+    class of another module) is prepared again."""
+    import pickle
+    import zlib
+    from pathlib import PurePosixPath
+
+    import engine.program.answer as answer
+    from engine.deterministic.context import analysis_execution_context
+    from engine.tables import normalize_tables
+
+    tables = normalize_tables([{"name": "sites", "columns": ["County", "Sites"], "rows": [["Albany", "30"], ["Bronx", "50"]]}])
+    small = normalize_tables([{"name": "sites", "columns": ["County"], "rows": [["Erie"]]}])
+    locks, stored, calls, claimed_while_storing = _AdvisoryLocks(), {}, [], []
+
+    def read(conversation, keys, version):
+        return {key: stored[(conversation, key, version)] for key in keys if (conversation, key, version) in stored}
+
+    def store(conversation, key, version, blob):
+        claimed_while_storing.append(bool(locks.owners))
+        stored[(conversation, key, version)] = blob
+
+    def prepare(workbook):
+        calls.append(len(workbook.tabs))
+        return answer.Prepared(None, None, {"t0": ([], [])}, {"3/1/2024": "2024-03-01"}, frozenset({("t0.1", "t0.2")}),
+                               {"t0": 3})
+
+    def stored_once(count):
+        until = time.monotonic() + 10
+        while (len(claimed_while_storing) < count or locks.owners) and time.monotonic() < until:
+            time.sleep(0.01)                            # the store runs after the block, the claim held until it ends
+
+    with patch("engine.pg._pg", locks.connect), patch.object(prepared, "read_stored_records", read), \
+            patch.object(prepared, "store_record", store), patch.object(answer, "prepare", prepare), \
+            patch.object(prepared, "WORKBOOK_STORED_CELLS", 4), patch.dict(prepared._WORKBOOKS, clear=True):
+        with analysis_execution_context(None, "conv-1"):
+            key, first = prepared.prepared_workbook(tables)               # the instance that took the sync
+        stored_once(1)
+        assert calls == [1] and len(stored) == 1 and claimed_while_storing == [True] and not locks.owners, \
+            (calls, len(stored), claimed_while_storing, locks.owners)
+        prepared._WORKBOOKS.clear()                                       # the instance that took the question
+        with analysis_execution_context(None, "conv-1"):
+            again_key, again = prepared.prepared_workbook(tables)
+        assert calls == [1], f"read from the store, not prepared again: {calls}"
+        assert again_key == key and again == first and again is not first
+
+        prepared.prepared_workbook(small, "conv-1")                       # under the floor: neither read nor stored
+        prepared._WORKBOOKS.clear()
+        prepared.prepared_workbook(tables)                                # outside a conversation: prepared, not read
+        stored_once(1)
+        assert calls == [1, 1, 1] and len(stored) == 1, (calls, len(stored))
+
+        for refused in (print, answer.answer, PurePosixPath("cells")):
+            blob = zlib.compress(pickle.dumps(refused, protocol=5), 1)
+            try:
+                prepared.workbook_from_blob(blob)
+            except pickle.UnpicklingError:
+                pass
+            else:
+                raise AssertionError(f"a stored workbook naming {refused!r} was read")
+        (slot,) = stored
+        stored[slot] = zlib.compress(pickle.dumps(print, protocol=5), 1)
+        prepared._WORKBOOKS.clear()
+        with analysis_execution_context(None, "conv-1"):
+            prepared.prepared_workbook(tables)
+        stored_once(2)
+        assert calls == [1, 1, 1, 1] and prepared.workbook_from_blob(stored[slot]) == first, \
+            "a record the reader refuses is prepared again and stored as it should be"
+    print("  PASS  a prepared workbook is read by another instance, not prepared again")
 
 
 def _swallow(call):
@@ -1235,6 +1311,7 @@ TESTS = [
     test_a_question_keeps_the_vectors_no_record_keeps_at_this_version,
     test_a_record_another_instance_is_computing_is_waited_for_not_computed_again,
     test_a_question_waits_for_the_vectors_another_instance_keeps,
+    test_a_prepared_workbook_is_read_by_another_instance_not_prepared_again,
     test_a_preparations_version_moves_only_with_what_a_preparation_reads,
     test_an_upload_keeps_its_vectors_before_it_prepares_its_tables,
     test_a_new_chat_with_the_same_sheets_reads_their_kept_preparation,
@@ -1245,6 +1322,7 @@ TESTS = [
 # These prepare a workbook through the Decisions path (engine/program/answer.py), whose stock reading imports torch: the
 # engine image installs it, the public CI's hermetic job does not, and there they are skipped, as skipped.
 NEEDS_TORCH = {test_a_workbook_is_prepared_once_while_requests_wait_for_it,
+               test_a_prepared_workbook_is_read_by_another_instance_not_prepared_again,
                test_a_question_waits_for_the_vectors_another_instance_keeps,
                test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_instance,
                test_a_changed_upload_encodes_only_the_texts_new_to_it,

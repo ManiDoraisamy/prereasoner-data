@@ -201,7 +201,16 @@ A record one instance is computing (a table's preparation, a workbook's vectors)
 (`claim`: a PostgreSQL session advisory lock held until the record is stored, released with its connection), and a
 question on another instance waits for it and reads it rather than computing it beside it: at the release gate of
 29b597f5 the childcare file was prepared on two instances at once, 70.5 s and 83.5 s. Kept by the question's own
-process, the vectors are encoded beside it, sharing the texts in flight.
+process, the vectors are encoded beside it, sharing the texts in flight. A served request's prepared workbook
+(`prepared_workbook`: the sheet compiler's catalog, the decoder and the targets) of `WORKBOOK_STORED_CELLS` cells or
+more is a record too, under the same claim: the browser's sync and the chat's question reach the engine by different
+routes that no affinity cookie joins, and the childcare file's first question compiled and prepared it on its own
+instance (12.8 s and 3.7 s) while the sync's held it. The record is the preparation pickled (6.5 MB compressed for
+that file, read back in about half a second), read back only into the classes of `engine/sheet/`, `engine/program/`
+and `engine/named/` (`_WorkbookUnpickler`; a record naming anything else is prepared again), and only by the code
+that wrote it: its version hashes every engine source file and the runtime manifest (`workbook_version`), so a
+release prepares its conversations' workbooks afresh. The record is stored after the block that computed it, its
+claim held until it is written (`Claim.then`), so the computing request does not wait for the store.
 
 At question time PostgreSQL answers only what the request cannot hold: conversation records and saved
 references, the exact-name lookup of the question's words (each name cached per instance), the exchange rates of a
