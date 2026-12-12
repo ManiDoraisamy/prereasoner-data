@@ -172,6 +172,15 @@ export async function hostIdToken(){
   return auth.currentUser ? getIdToken(auth.currentUser) : null;
 }
 
+// The user a page that opens signed in already is signed in as, published as window.__uid as ensureSignedIn publishes
+// one; null when signed out. The home page restores it on load, and its early sync (syncPicked) sends a picked file
+// only for a published user: before this, a returning user's file was sent only at Ask (2026-12-12).
+export async function restoredUser(){
+  await auth.authStateReady();
+  if (auth.currentUser) window.__uid = auth.currentUser.uid;
+  return auth.currentUser;
+}
+
 export async function signOutUser(){
   const module = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js");
   await module.signOut(auth);

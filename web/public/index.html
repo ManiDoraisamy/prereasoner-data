@@ -356,7 +356,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('example
 try{ fetch(API_BASE+'/api/reason',{method:'GET',cache:'no-store'}).catch(()=>{}); }catch(_){}   // home -> /reason: pre-warm that backend
 </script>
 <script type="module">
-import { auth, ensureSignedIn, signOutUser } from '/lib/firebase-init.js';
+import { auth, ensureSignedIn, restoredUser, signOutUser } from '/lib/firebase-init.js';
 const login=document.getElementById('loginbtn');
 const homeMenu=document.getElementById('homemenubtn'), homeBack=document.getElementById('homeback');
 const homeRail=document.getElementById('homerail'), homeMedia=window.matchMedia('(max-width: 900px)');
@@ -436,7 +436,7 @@ async function requireHomeAuthAction(action){
 window.requireHomeAuthAction=requireHomeAuthAction;
 const pendingAction=sessionStorage.getItem(SS.AUTH_ACTION);
 if(pendingAction==='ask'||pendingAction==='google-sheets') await requireHomeAuthAction(pendingAction);
-else try{await auth.authStateReady();if(auth.currentUser){showSignedIn(auth.currentUser);await RESTORED;syncPicked();}}catch(_){}
+else try{const user=await restoredUser();if(user){showSignedIn(user);await RESTORED;syncPicked();}}catch(_){}
 login.addEventListener('click',async()=>{
   login.disabled=true;login.textContent='Signing in…';
   try{if(await ensureSignedIn())showSignedIn(auth.currentUser);else{login.disabled=false;login.textContent='Login';}}

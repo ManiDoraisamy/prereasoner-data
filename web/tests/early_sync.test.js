@@ -83,5 +83,34 @@ function page({ signedIn = true, sample = false } = {}) {
   assert(html.includes('renderChips();syncPicked();});'));
   assert(html.includes('await RESTORED;syncPicked();'));
   assert(html.includes("if(synced)sessionStorage.setItem('pr_conversation_id',synced.conversation_id);"));
+
+  // A user the home page opens signed in as is published as window.__uid, which syncPicked reads: the page restored
+  // the user with auth.authStateReady() alone, only ensureSignedIn published one, and a returning user's picked file
+  // was sent only at Ask (2026-12-12). firebase-init.js runs here with its Firebase modules stubbed.
+  assert(html.includes('const user=await restoredUser();if(user){showSignedIn(user);await RESTORED;syncPicked();}'),
+    'the home page restores its user through restoredUser before the early sync');
+  const stub = code => 'data:text/javascript,' + encodeURIComponent(code);
+  const firebaseModule = name => new RegExp(`"https://www\\.gstatic\\.com/firebasejs/[^"]+/firebase-${name}\\.js"`);
+  const init = fs.readFileSync(path.join(pub, 'lib', 'firebase-init.js'), 'utf8')
+    .replace(firebaseModule('app'), JSON.stringify(stub('export const initializeApp=()=>({});')))
+    .replace(firebaseModule('auth'), JSON.stringify(stub(
+      'export const getAuth=()=>({authStateReady:async()=>{},get currentUser(){return globalThis.__signedIn;}});' +
+      'export class GoogleAuthProvider{};export class OAuthProvider{};export const signInWithRedirect=async()=>{};' +
+      'export const getRedirectResult=async()=>null;export const getIdToken=async()=>"token";' +
+      'export const signInAnonymously=async()=>{};export const signInWithCredential=async()=>{};export const signOut=async()=>{};')))
+    .replace(firebaseModule('database'), JSON.stringify(stub(
+      'export const getDatabase=()=>({});export const ref=()=>({});export const onValue=()=>()=>{};' +
+      'export const onChildAdded=()=>()=>{};export const off=()=>{};')))
+    .replace('"./config.js"', JSON.stringify(stub('export const firebaseConfig={};export const AUTH_PROVIDER="google";')))
+    .replace("import './result-wire.js';", '');
+  globalThis.window = {};
+  globalThis.__signedIn = { uid: 'returning' };
+  const firebase = await import(stub(init));
+  assert.strictEqual((await firebase.restoredUser()).uid, 'returning');
+  assert.strictEqual(window.__uid, 'returning', 'a restored user is published as window.__uid');
+  globalThis.window = {};
+  globalThis.__signedIn = null;
+  assert.strictEqual(await firebase.restoredUser(), null);
+  assert.strictEqual(window.__uid, undefined, 'no user is published when signed out');
   console.log('early sync: passed');
 })().catch(error => { console.error(error); process.exit(1); });
