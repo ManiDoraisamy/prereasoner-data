@@ -314,6 +314,10 @@ resource "google_cloud_run_v2_service" "api" {
 
   template {
     service_account = google_service_account.run.email
+    # The second generation: the engine's model work is CPU-bound (bge-m3), and there an 8-vCPU instance's quota is
+    # one it reads (engine/compute.py cpu_threads). The 2 MB childcare file's table preparation took 63.9 s at 8 vCPU
+    # in the first generation and 41.6 s in the second (2026-12-12, DECISIONS.md).
+    execution_environment = "EXECUTION_ENVIRONMENT_GEN2"
 
     scaling {
       min_instance_count = 0
@@ -358,15 +362,16 @@ resource "google_cloud_run_v2_service" "api" {
     containers {
       image = local.image
 
-      # Sizing: 4 vCPU / 16Gi. On the 91 demo-dataset questions and the six-tab workbook, 4 vCPU
-      # answered within 3% of 8 vCPU in total (+5% on the median question) with the same answers,
-      # peaking at 3.4 GiB before the own-data path's model (2026-10-05). The Decisions path loads stock
-      # bge-m3 in float32 (2.3 GB; DECISIONS.md, 2026-11-20): its replay process committed about 4.0 GB with
-      # its caches (the stock reader's text vectors, prepared workbooks); 16Gi leaves headroom for request-time
-      # tensors, 10 MB request bodies, and the in-memory SQLite copies of uploaded sheets, for three requests at once.
+      # Sizing: 8 vCPU / 16Gi (owner, 2026-12-12). A workbook's first question encodes its cells with stock bge-m3,
+      # whose forward passes run at the CPU's peak: on Cloud Run 4 vCPU encoded 343-470 tokens a second and 8 vCPU
+      # 689-701 (probe jobs, 2026-12-12; DECISIONS.md). In the readers' time 4 vCPU answered within 3% of 8 (2026-10-05).
+      # The Decisions path loads stock bge-m3 in float32 (2.3 GB; DECISIONS.md, 2026-11-20): its replay process
+      # committed about 4.0 GB with its caches (the stock reader's text vectors, prepared workbooks); 16Gi leaves headroom
+      # for request-time tensors, 10 MB request bodies, and the in-memory SQLite copies of uploaded sheets, for three
+      # requests at once.
       resources {
         limits = merge({
-          cpu    = "4"
+          cpu    = "8"
           memory = "16Gi"
         }, var.gpu != "" ? { "nvidia.com/gpu" = "1" } : {})
         cpu_idle          = false # CPU always allocated (instance-based billing; a GPU requires it)

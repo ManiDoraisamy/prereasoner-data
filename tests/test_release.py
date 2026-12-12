@@ -1625,7 +1625,7 @@ def test_engine_release_build_runs_the_real_server_until_health_ready():
         "  # Exercise the full live-product suite", 1
     )[0]
     cpus, memory = _engine_container_size()
-    assert (cpus, memory) == ("--cpus=4", "--memory=16g")
+    assert (cpus, memory) == ("--cpus=8", "--memory=16g")
     assert cpus in offline and memory in offline
     assert "offline_case_latency_ms" in _text("regress/run_regression.py")
     assert "offline_process_peak_rss_mb" in _text("regress/run_regression.py")

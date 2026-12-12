@@ -521,7 +521,44 @@ def test_a_question_reads_the_tab_in_view_and_a_failed_decisions_call_is_retryab
     print("  PASS  the tab in view reaches the reasoner; a failed Decisions call is a retryable 503")
 
 
+def test_the_model_threads_are_the_instances_quota_in_either_cgroup() -> None:
+    """The process's model threads are its CPU quota (engine/compute.py cpu_threads), read in cgroup v2's cpu.max or
+    cgroup v1's cfs files. Cloud Run's second generation has only v1, its 4-vCPU instance 417100 over 100000 and more
+    CPUs in os.cpu_count(); cpu_threads read v2 alone and fell back to the CPU count (2026-12-12). No quota (v1's -1, v2's
+    max) is the CPU count; PREREASONER_THREADS stated is that number."""
+    import os
+    import tempfile
+    from pathlib import Path
+
+    from engine.compute import cpu_threads
+
+    def cgroup(root, v2=None, v1=None):
+        root = Path(root)
+        if v2 is not None:
+            (root / "cpu.max").write_text(v2, encoding="utf-8")
+        if v1 is not None:
+            (root / "cpu").mkdir(exist_ok=True)
+            (root / "cpu" / "cpu.cfs_quota_us").write_text(f"{v1[0]}\n", encoding="utf-8")
+            (root / "cpu" / "cpu.cfs_period_us").write_text(f"{v1[1]}\n", encoding="utf-8")
+        return root
+
+    count = max(1, os.cpu_count() or 1)
+    with patch.dict(os.environ, {}, clear=False):
+        os.environ.pop("PREREASONER_THREADS", None)
+        cases = [(dict(v1=(817100, 100000)), 8), (dict(v1=(417100, 100000)), 4), (dict(v2="400000 100000\n"), 4),
+                 (dict(v2="max 100000\n", v1=(300000, 100000)), 3), (dict(v1=(-1, 100000)), count),
+                 (dict(v2="max 100000\n"), count), ({}, count)]
+        for files, threads in cases:
+            with tempfile.TemporaryDirectory() as root:
+                assert cpu_threads(cgroup(root, **files)) == threads, (files, cpu_threads(Path(root)), threads)
+        os.environ["PREREASONER_THREADS"] = "6"
+        with tempfile.TemporaryDirectory() as root:
+            assert cpu_threads(cgroup(root, v1=(817100, 100000))) == 6
+    print("PASS: the model threads are the instance's quota in either cgroup")
+
+
 TESTS = [
+    test_the_model_threads_are_the_instances_quota_in_either_cgroup,
     test_a_question_reads_the_tab_in_view_and_a_failed_decisions_call_is_retryable,
     test_two_questions_run_at_once_each_on_its_own_stream,
     test_each_request_sees_only_its_own_planner_state,

@@ -42,18 +42,24 @@ def priority() -> int:
     return _PRIORITY.get()
 
 
-def cpu_threads() -> int:
-    """The CPUs the process may use: the cgroup's quota where one is set (Cloud Run's vCPUs), else the CPU count,
-    or PREREASONER_THREADS when set."""
+def cpu_threads(cgroup: Path = Path("/sys/fs/cgroup")) -> int:
+    """The CPUs the process may use: its cgroup's CPU quota where one is set (Cloud Run's vCPUs), else the CPU count,
+    or PREREASONER_THREADS when set. The quota is cgroup v2's cpu.max or cgroup v1's cpu.cfs_quota_us over
+    cpu.cfs_period_us. Cloud Run's second generation has only v1 (a 4-vCPU instance reads 417100 over 100000) and shows
+    the process more CPUs than its quota (os.cpu_count() 9 on 8 vCPU, 5 or 6 on 4). Read as v2 alone, the quota was
+    never found, and torch ran on the CPU count (2026-12-12)."""
     stated = os.environ.get("PREREASONER_THREADS")
     if stated:
         return max(1, int(stated))
-    try:
-        quota, period = Path("/sys/fs/cgroup/cpu.max").read_text(encoding="utf-8").split()[:2]
-        if quota != "max":
-            return max(1, int(int(quota) // int(period)))
-    except (OSError, ValueError):
-        pass
+    for read in (lambda: (cgroup / "cpu.max").read_text(encoding="utf-8").split()[:2],
+                 lambda: [(cgroup / "cpu" / name).read_text(encoding="utf-8").strip()
+                          for name in ("cpu.cfs_quota_us", "cpu.cfs_period_us")]):
+        try:
+            quota, period = read()
+            if quota not in ("max", "-1") and int(period) > 0:
+                return max(1, int(quota) // int(period))
+        except (OSError, ValueError):
+            continue
     return max(1, os.cpu_count() or 1)
 
 

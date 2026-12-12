@@ -1234,6 +1234,7 @@ def main():
     import torch
     from engine.compute import cpu_threads
     torch.set_num_threads(cpu_threads())
+    print(f"startup model threads={torch.get_num_threads()} cpu_count={os.cpu_count()}", flush=True)
     MODEL = startup_phase("world reasoner", KnowledgeReasoner)
     from engine.enrichment import (
         EnrichmentRuntime,

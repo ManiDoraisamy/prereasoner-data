@@ -270,8 +270,8 @@ variable "gpu" {
     The engine's accelerator: "" runs every model on the CPU (the default, and the Community edition);
     "nvidia-l4" gives each engine instance one L4 without zonal redundancy and loads every model onto it
     (DEVICE=cuda, engine/config.py:serving_device). It needs the image built from the CUDA lock
-    (cloudbuild.yaml _ENGINE_LOCK=requirements-gpu.lock.txt). An L4 instance with the 4 vCPU and 16Gi below
-    costs about $1.05 an hour with its CPU always allocated (us-central1 list prices, 2026-10-27); the service
+    (cloudbuild.yaml _ENGINE_LOCK=requirements-gpu.lock.txt). An L4 instance with 4 vCPU and 16Gi cost about $1.05
+    an hour with its CPU always allocated (us-central1 list prices, 2026-10-27; main.tf now sizes an instance at 8 vCPU); the service
     then runs at most gpu_instances instances.
   EOT
   type        = string
