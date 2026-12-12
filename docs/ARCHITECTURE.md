@@ -197,6 +197,11 @@ targets: the first question's reading took 124.6 s when it encoded them, 0.4 s a
 come before the tables' preparations (`prepare_sheets`): they need none, so a question that lands on another instance
 during the upload prepares the tables there while they are encoded (2026-12-01: with the tables first, the 12,165-row
 childcare file's question read the stored preparation and encoded the 1,327 texts itself, 54.5 of its 104.6 s).
+A record one instance is computing (a table's preparation, a workbook's vectors) is claimed across the instances
+(`claim`: a PostgreSQL session advisory lock held until the record is stored, released with its connection), and a
+question on another instance waits for it and reads it rather than computing it beside it: at the release gate of
+29b597f5 the childcare file was prepared on two instances at once, 70.5 s and 83.5 s. Kept by the question's own
+process, the vectors are encoded beside it, sharing the texts in flight.
 
 At question time PostgreSQL answers only what the request cannot hold: conversation records and saved
 references, the exact-name lookup of the question's words (each name cached per instance), the exchange rates of a

@@ -21,7 +21,8 @@ the same cells again cost more. Now:
   knowledgebase refresh keeps them, and a question on any instance reads them before its reading
   (``hold_sheet_vectors``) rather than encoding thousands of cells within its deadline. A question that finds none
   kept at this version (a sheet opened again without a sync, a record of an older format) keeps them in the
-  background beside its reading (``keep_vectors_in_background``).
+  background beside its reading (``keep_vectors_in_background``). A record one instance is computing is claimed
+  (``claim``): a question on another instance waits for it rather than computing it beside it.
 * ``TablePreparation`` is what one table needs from the knowledgebase, computed once per version of the table:
   its column routes and typing evidence, every candidate entity of each distinct cell of a routed column (a cell
   can name several Parises, and the country a question names chooses among them), the entity type and matches of
@@ -104,6 +105,12 @@ def mapping_name(source_table, source_column, target_table, target_column) -> st
 # The stored form of a table's stock-reading vectors. Raise it whenever what the record holds changes. 2: each text's
 # vector computed at its bucket's fixed shape (engine/named/backbone.py), the text's alone.
 VECTORS_FORMAT = 2
+# A record one process is computing is claimed across the instances (``claim``): a PostgreSQL session advisory lock in
+# the two-key space, CLAIM_CLASS its first key (apart from the transaction locks engine/conversations.py takes by
+# hashtext alone). A process that finds another's claim waits for it, at most CLAIM_WAIT_MOST seconds or what is left of
+# its request's budget, rather than computing the same record beside it.
+CLAIM_CLASS = 0x5052
+CLAIM_WAIT_MOST = 600.0
 # How many SQLite VM steps run between two checks of the request's deadline.
 DEADLINE_STEPS = 20_000
 
@@ -1372,18 +1379,25 @@ class Preparations:
                 continue
             try:
                 preparation = self._read_stored(conversation, key, version)
-                if preparation is None:
-                    before = unanswered()
-                    with request_timing.span("prepare_table"):
-                        preparation = TablePreparation(key, version, resolver.prepare_table(table))
-                    request_timing.count("prepared_computed")
-                    if unanswered() != before:
-                        request_timing.count("prepared_unanswered")
-                        return preparation
-                    if conversation:
-                        self._store(conversation, preparation)
-                else:
+                if preparation is not None:
                     request_timing.count("prepared_stored")
+                    self._keep(slot, preparation)
+                    return preparation
+                with claim(conversation, key, version) as waited:
+                    if waited:
+                        preparation = self._read_stored(conversation, key, version)
+                    if preparation is not None:
+                        request_timing.count("prepared_elsewhere")
+                    else:
+                        before = unanswered()
+                        with request_timing.span("prepare_table"):
+                            preparation = TablePreparation(key, version, resolver.prepare_table(table))
+                        request_timing.count("prepared_computed")
+                        if unanswered() != before:
+                            request_timing.count("prepared_unanswered")
+                            return preparation
+                        if conversation:
+                            self._store(conversation, preparation)
                 self._keep(slot, preparation)
                 return preparation
             finally:
@@ -1502,6 +1516,69 @@ def store_record(conversation, key, version, blob) -> None:
         connection.close()
 
 
+_CLAIMED = set()                  # (conversation, key, version) this process holds the claim of (``claim``)
+_CLAIMED_LOCK = threading.Lock()
+
+
+@contextmanager
+def claim(conversation, key, version):
+    """Claim, across the instances, the computing of ``conversation``'s record ``key`` at ``version``: a session advisory
+    lock (CLAIM_CLASS) held by a connection of this process until the block ends, released with it (the pool's DISCARD
+    ALL, engine/pg.py) or when the process dies. Yields False when this process holds the claim at once; True when
+    another held it and this one waited for it, at most CLAIM_WAIT_MOST seconds or what is left of the request's budget:
+    the record is then stored, unless the other failed or the wait ended first, so the caller reads it again before
+    computing it. Without a conversation nothing is claimed (nothing is stored).
+
+    A synced sheet is prepared by the instance that took the sync and its first question by the instance that took the
+    question, each computing the same records: the 12,165-row childcare file's tables were prepared in 70.5 s on one
+    instance and in 83.5 s on another at once (release gate of 29b597f5, 2026-12-12). With the claim a question waits for
+    the sync's record, and its own instance prepares what the sync has not begun (the sync keeps the vectors first)."""
+    if not conversation:
+        yield False
+        return
+    import psycopg2
+    from engine.pg import _pg
+    from engine.request_deadline import remaining
+    name = f"{conversation}|{key}|{version}"
+    connection = _pg()
+    try:
+        cursor = connection.cursor()
+        cursor.execute("SELECT pg_try_advisory_lock(%s, hashtext(%s))", (CLAIM_CLASS, name))
+        held = bool(cursor.fetchone()[0])
+        connection.commit()
+        waited = not held
+        if waited:
+            left = remaining()                      # raises once the request's budget is spent
+            wait = CLAIM_WAIT_MOST if left is None else min(CLAIM_WAIT_MOST, left)
+            milliseconds = str(max(1, int(wait * 1000)))
+            try:
+                with request_timing.span("prepare_claim_wait"):
+                    cursor.execute("SELECT set_config('lock_timeout', %s, false), set_config('statement_timeout', %s, false)",
+                                   (milliseconds, milliseconds))
+                    cursor.execute("SELECT pg_advisory_lock(%s, hashtext(%s))", (CLAIM_CLASS, name))
+                connection.commit()
+                held = True
+            except (psycopg2.errors.LockNotAvailable, psycopg2.errors.QueryCanceled):
+                connection.rollback()               # the other still holds it: the caller reads, then computes unclaimed
+        if held:
+            with _CLAIMED_LOCK:
+                _CLAIMED.add((conversation, key, version))
+        try:
+            yield waited
+        finally:
+            if held:
+                with _CLAIMED_LOCK:
+                    _CLAIMED.discard((conversation, key, version))
+    finally:
+        connection.close()
+
+
+def claimed_here(conversation, key, version) -> bool:
+    """Whether this process holds the claim of ``conversation``'s record ``key`` at ``version`` (``claim``)."""
+    with _CLAIMED_LOCK:
+        return (conversation, key, version) in _CLAIMED
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # The stock reading's vectors of a synced table's targets
 # ---------------------------------------------------------------------------------------------------------------
@@ -1544,14 +1621,22 @@ def keep_sheet_vectors(tables, conversation) -> int:
     """Encode the stock reading's vectors of the workbook a question reads of ``tables`` (prepared_workbook, compiled
     once, its value targets under one token bound) and keep them for ``conversation``; returns 1 when encoded, 0 when
     already kept or with no conversation. A text a question reads that the workbook did not (a knowledgebase column a
-    link reaches) is encoded by the question."""
-    from engine.program.stock import stock_reader, workbook_texts
+    link reaches) is encoded by the question. Another instance keeping them (its ``claim``) is waited for."""
     if not conversation:
         return 0
     version = vectors_version()
     key = vectors_key(tables)
     if read_stored_records(conversation, [key], version):
         return 0
+    with claim(conversation, key, version) as waited:
+        if waited and read_stored_records(conversation, [key], version):
+            return 0
+        return _encode_sheet_vectors(tables, conversation, key, version)
+
+
+def _encode_sheet_vectors(tables, conversation, key, version) -> int:
+    """keep_sheet_vectors' encoding, under its claim."""
+    from engine.program.stock import stock_reader, workbook_texts
     _workbook, prepared = prepared_workbook(tables)
     reader = stock_reader()
     # A changed upload of the conversation (rows added, a cell fixed) holds most of the texts an earlier upload's
@@ -1593,6 +1678,16 @@ def hold_sheet_vectors(tables, database):
         return None
     with request_timing.span("prepare_vectors"):
         records = read_stored_records(conversation, wanted, version)
+        key = wanted[0]
+        with _HELD_VECTORS_LOCK:
+            kept_here = key in _KEEPING_VECTORS
+        if not records and not kept_here and not claimed_here(conversation, key, version):
+            # Another instance keeping them (the sync's, which keeps the vectors first) is waited for: its record is
+            # read when it ends, while this instance prepares the tables. Kept by this process, the question encodes
+            # them beside it, sharing the texts in flight (engine/program/stock.py).
+            with claim(conversation, key, version) as waited:
+                if waited:
+                    records = read_stored_records(conversation, wanted, version)
         for key, blob in records.items():
             texts, vectors = vector_entries(blob)
             reader.hold(texts, vectors)

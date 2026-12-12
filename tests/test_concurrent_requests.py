@@ -241,6 +241,8 @@ def test_a_preparation_a_failed_call_left_short_is_prepared_again():
     process and stored for the conversation, so every later question there read the table without its join, unmarked,
     while another conversation's joined it (review of 2026-12-06). A preparation computed while a call went unanswered
     is its own request's alone; the next prepares it again and keeps what it reads."""
+    from contextlib import nullcontext
+
     import engine.llm as llm
     from engine import prepared
     from engine.kb_columns import decide_columns
@@ -266,7 +268,8 @@ def test_a_preparation_a_failed_call_left_short_is_prepared_again():
     try:
         with patch.object(prepared.Knowledge, "versions", lambda self: ("world", "entity")), \
                 patch.object(prepared, "read_stored_records", lambda conversation, keys, version: {}), \
-                patch.object(prepared, "store_record", lambda conversation, key, version, blob: stored.append(key)):
+                patch.object(prepared, "store_record", lambda conversation, key, version, blob: stored.append(key)), \
+                patch.object(prepared, "claim", lambda conversation, key, version: nullcontext(False)):
             first = preparations.get(Resolver(), table, "conv-1")
             assert first.routes == {} and stored == [], "the short preparation is neither stored nor kept"
             second = preparations.get(Resolver(), table, "conv-1")

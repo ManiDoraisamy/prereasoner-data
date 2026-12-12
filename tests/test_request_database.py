@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import sqlite3
 import sys
+import threading
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from decimal import Decimal
 from unittest.mock import patch
 
@@ -32,6 +33,11 @@ def _fixture(n_rows):
         rows[0][0] = None                               # a NULL must survive the load unchanged
     tablemap = {"sales": {"name": "sales", "columns": ["city", "units", "revenue"], "rows": rows}}
     return sch, tablemap
+
+
+def unclaimed(conversation, key, version):
+    """A claim (engine/prepared.py claim) held at once: one process, no PostgreSQL."""
+    return nullcontext(False)
 
 
 def _base(tables):
@@ -423,7 +429,8 @@ def test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_ins
         llm.DECISIONS_TRANSPORT = FakeTransport(lambda name, question, state: {})
         with patch.object(prepared, "read_stored_records", read), patch.object(prepared, "store_record", store), \
                 patch.object(prepared, "read_records_at", lambda conversation, version: {
-                    key: blob for (held, key, at), blob in stored.items() if held == conversation and at == version}):
+                    key: blob for (held, key, at), blob in stored.items() if held == conversation and at == version}), \
+                patch.object(prepared, "claim", unclaimed):
             stock._READER = stock.StockReader(background := Counting())
             assert prepared.keep_sheet_vectors(tables, "conv-1") == 1
             assert {"returned", "o7", "Status"} <= set(background.read), "the cells and the column names"
@@ -511,7 +518,7 @@ def test_a_changed_upload_encodes_only_the_texts_new_to_it():
     try:
         llm.DECISIONS_TRANSPORT = FakeTransport(lambda name, question, state: {})
         with patch.object(prepared, "read_stored_records", read), patch.object(prepared, "store_record", store), \
-                patch.object(prepared, "read_records_at", read_at):
+                patch.object(prepared, "read_records_at", read_at), patch.object(prepared, "claim", unclaimed):
             stock._READER = stock.StockReader(Counting())
             assert prepared.keep_sheet_vectors(first, "conv-1") == 1
             stock._READER = stock.StockReader(again := Counting())        # the re-sync, on another instance
@@ -560,7 +567,8 @@ def test_a_question_keeps_the_vectors_no_record_keeps_at_this_version():
     try:
         llm.DECISIONS_TRANSPORT = FakeTransport(lambda name, question, state: {})
         with patch.object(prepared, "read_stored_records", read), patch.object(prepared, "store_record", store), \
-                patch.object(prepared, "read_records_at", lambda conversation, version: {}):
+                patch.object(prepared, "read_records_at", lambda conversation, version: {}), \
+                patch.object(prepared, "claim", unclaimed):
             stock._READER = stock.StockReader(Counting())
             served = RequestDatabase(_base({}))
             try:
@@ -604,6 +612,245 @@ def test_a_question_keeps_the_vectors_no_record_keeps_at_this_version():
             assert not set(later.read) & set(kept), "a later instance encodes none of the kept texts"
     finally:
         stock._READER, llm.DECISIONS_TRANSPORT = held_reader, held_transport
+
+
+class _AdvisoryLocks:
+    """PostgreSQL's session advisory locks as the claim uses them (engine/prepared.py claim): each connection a
+    session, a lock held until it is unlocked or its connection closes, a blocking lock that waits at most the
+    connection's lock_timeout. ``connect`` stands in for engine.pg._pg."""
+
+    def __init__(self):
+        self.owners = {}
+        self.changed = threading.Condition()
+        self.waits = 0
+
+    def connect(self):
+        locks = self
+
+        class Cursor:
+            result = None
+
+            def __init__(self, connection):
+                self.connection = connection
+
+            def execute(self, statement, params=None):
+                if "set_config('lock_timeout'" in statement:
+                    self.connection.timeout = int(params[0]) / 1000
+                    self.result = (params[0], params[1])
+                    return
+                key = params
+                with locks.changed:
+                    if "pg_try_advisory_lock" in statement:
+                        free = locks.owners.get(key) in (None, self.connection)
+                        if free:
+                            locks.owners[key] = self.connection
+                        self.result = (free,)
+                    elif "pg_advisory_lock" in statement:
+                        locks.waits += 1
+                        if not locks.changed.wait_for(lambda: locks.owners.get(key) in (None, self.connection),
+                                                      timeout=self.connection.timeout):
+                            import psycopg2.errors
+                            raise psycopg2.errors.LockNotAvailable("canceling statement due to lock timeout")
+                        locks.owners[key] = self.connection
+                        self.result = ("",)
+                    else:
+                        raise AssertionError(statement)
+
+            def fetchone(self):
+                return self.result
+
+        class Connection:
+            timeout = None
+
+            def cursor(self):
+                return Cursor(self)
+
+            def commit(self):
+                pass
+
+            def rollback(self):
+                pass
+
+            def close(self):
+                with locks.changed:
+                    for key in [key for key, owner in locks.owners.items() if owner is self]:
+                        del locks.owners[key]
+                    locks.changed.notify_all()
+
+        return Connection()
+
+
+def test_a_record_another_instance_is_computing_is_waited_for_not_computed_again():
+    """The 12,165-row childcare file was prepared twice at once: its sync's preparation on one instance (70.5 s) and its
+    first question's on another (83.5 s), each computing the same records (release gate of 29b597f5, 2026-12-12). The
+    instance computing a record claims it (engine/prepared.py claim: a PostgreSQL session advisory lock); one that finds
+    it claimed waits for it and reads the record stored, and prepares it itself only when the other ended without one.
+    A question likewise waits for the vectors another instance keeps (the sync keeps them first), while its own instance
+    prepares the tables."""
+    import threading
+
+    locks, stored = _AdvisoryLocks(), {}
+
+    def read(conversation, keys, version):
+        return {key: stored[(conversation, key, version)] for key in keys if (conversation, key, version) in stored}
+
+    def store(conversation, key, version, blob):
+        stored[(conversation, key, version)] = blob
+
+    began, release, computed = threading.Event(), threading.Event(), []
+
+    class Slow:                                         # the instance that took the sync
+        def prepare_table(self, table):
+            computed.append("sync")
+            began.set()
+            assert release.wait(30)
+            return {"routes": [[table["name"], "city", "city"]]}
+
+    class Question:                                     # the instance that took the question
+        def prepare_table(self, table):
+            computed.append("question")
+            return {"routes": [[table["name"], "city", "city"]]}
+
+    class Failing:
+        def prepare_table(self, table):
+            computed.append("failed")
+            began.set()
+            assert release.wait(30)
+            raise RuntimeError("the instance stopped")
+
+    table = {"name": "sites", "columns": ["city"], "rows": [["Paris"], ["Lyon"]]}
+    with patch("engine.pg._pg", locks.connect), patch.object(prepared, "read_stored_records", read), \
+            patch.object(prepared, "store_record", store), \
+            patch.object(prepared.Knowledge, "versions", lambda self: ("world", "entity")):
+        # claim: held at once by the first; a second waits until the first's block ends; none without a conversation
+        with prepared.claim("conv-1", "k", "v") as waited:
+            assert waited is False and prepared.claimed_here("conv-1", "k", "v")
+        assert not prepared.claimed_here("conv-1", "k", "v") and not locks.owners, "released when the block ends"
+        with prepared.claim(None, "k", "v") as waited:
+            assert waited is False and not locks.owners, "nothing is claimed without a conversation"
+
+        got = {}
+        sync = threading.Thread(target=lambda: got.setdefault("sync", prepared.Preparations().get(Slow(), table, "conv-1")))
+        sync.start()
+        assert began.wait(30)
+        asking = threading.Thread(target=lambda: got.setdefault("question", prepared.Preparations().get(Question(), table, "conv-1")))
+        asking.start()
+        while locks.waits == 0:
+            time.sleep(0.01)                            # the question waits on the sync's claim
+        release.set()
+        sync.join(30)
+        asking.join(30)
+        assert computed == ["sync"], f"the question waited for the sync's preparation and computed none: {computed}"
+        assert got["question"].routes == got["sync"].routes == {("sites", "city"): "city"}
+        assert not locks.owners
+
+        # the claimant ended without a record: the waiting instance prepares it itself
+        stored.clear(); computed.clear(); began.clear(); release.clear(); got.clear()
+        failing = threading.Thread(target=lambda: _swallow(lambda: prepared.Preparations().get(Failing(), table, "conv-2")))
+        failing.start()
+        assert began.wait(30)
+        asking = threading.Thread(target=lambda: got.setdefault("question", prepared.Preparations().get(Question(), table, "conv-2")))
+        asking.start()
+        while locks.waits < 2:
+            time.sleep(0.01)
+        release.set()
+        failing.join(30)
+        asking.join(30)
+        assert computed == ["failed", "question"] and got["question"].routes == {("sites", "city"): "city"}, computed
+
+        # a wait ends with the request's budget: the record is read again, then computed unclaimed
+        with prepared.claim("conv-3", "k", "v"):
+            holder = dict(locks.owners)
+            with patch("engine.request_deadline.remaining", lambda: 0.05):
+                with prepared.claim("conv-3", "k", "v") as waited:
+                    assert waited is True and locks.owners == holder, "the wait ended; the first still holds it"
+        assert not locks.owners
+    print("  PASS  a record another instance is computing is waited for, not computed again")
+
+
+def _swallow(call):
+    try:
+        call()
+    except RuntimeError:
+        pass
+
+
+def test_a_question_waits_for_the_vectors_another_instance_keeps():
+    """The sync keeps a workbook's vectors first (prepare_sheets), and a question that arrives meanwhile on another
+    instance found no record and encoded them itself, beside its own instance's preparation of the tables: the 2 MB
+    childcare file's 1,327 texts, 105 s at an instance's speed (2026-12-11). It waits for the record the other instance
+    is keeping (its claim) and holds it; kept by its own process, the question encodes them beside it."""
+    import threading
+
+    import engine.llm as llm
+    import engine.program.stock as stock
+    from engine.deterministic.context import analysis_execution_context
+    from engine.tables import normalize_tables
+    from tests.test_answer import FakeBackbone, FakeTransport
+
+    class Counting(FakeBackbone):
+        def __init__(self):
+            self.read = []
+
+        def encode_texts(self, texts, **kw):
+            self.read.extend(texts)
+            return super().encode_texts(texts, **kw)
+
+    locks, stored = _AdvisoryLocks(), {}
+
+    def read(conversation, keys, version):
+        return {key: stored[(conversation, key, version)] for key in keys if (conversation, key, version) in stored}
+
+    def store(conversation, key, version, blob):
+        stored[(conversation, key, version)] = blob
+
+    tables = normalize_tables([{"name": "orders", "columns": ["Order", "Status", "Amount"],
+                                "rows": [[f"o{i}", ["Shipped", "Returned", "Delivered"][i % 3], i] for i in range(30)]}])
+    key, version = prepared.vectors_key(tables), prepared.vectors_version()
+    prepared._HELD_VECTORS.clear()
+    held_reader, held_transport = stock._READER, llm.DECISIONS_TRANSPORT
+    try:
+        llm.DECISIONS_TRANSPORT = FakeTransport(lambda name, question, state: {})
+        with patch("engine.pg._pg", locks.connect), patch.object(prepared, "read_stored_records", read), \
+                patch.object(prepared, "store_record", store), \
+                patch.object(prepared, "read_records_at", lambda conversation, version: {}):
+            stock._READER = stock.StockReader(Counting())               # the sync's instance encodes them
+            texts, vectors = stock._READER.vectors(stock.workbook_texts(*_targets(tables)))
+            claimed, release = threading.Event(), threading.Event()
+
+            def sync():                                 # another process's claim: its own session's lock
+                connection = locks.connect()
+                connection.cursor().execute("SELECT pg_try_advisory_lock(%s, hashtext(%s))",
+                                            (prepared.CLAIM_CLASS, f"conv-1|{key}|{version}"))
+                claimed.set()
+                assert release.wait(30)
+                store("conv-1", key, version, prepared.vector_record(texts, vectors))
+                connection.close()
+
+            keeping = threading.Thread(target=sync)
+            keeping.start()
+            assert claimed.wait(30)
+            stock._READER = stock.StockReader(question := Counting())   # the question's instance
+            _key, workbook = prepared.prepared_workbook(tables)
+            served = RequestDatabase(_base({}))
+            try:
+                threading.Timer(0.2, release.set).start()
+                with analysis_execution_context(None, "conv-1"):
+                    assert prepared.hold_sheet_vectors(tables, served) is None, "it waited and held the record"
+                stock._READER.read("how many orders were returned?", workbook.catalog, workbook.decoder, workbook.targets)
+            finally:
+                served.close()
+            keeping.join(30)
+            assert locks.waits == 1
+            assert not set(question.read) & set(texts), "the question encodes none of the texts the sync kept"
+    finally:
+        stock._READER, llm.DECISIONS_TRANSPORT = held_reader, held_transport
+    print("  PASS  a question waits for the vectors another instance keeps")
+
+
+def _targets(tables):
+    _key, workbook = prepared.prepared_workbook(tables)
+    return workbook.catalog, workbook.targets
 
 
 def test_a_preparations_version_moves_only_with_what_a_preparation_reads():
@@ -986,6 +1233,8 @@ TESTS = [
     test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_instance,
     test_a_changed_upload_encodes_only_the_texts_new_to_it,
     test_a_question_keeps_the_vectors_no_record_keeps_at_this_version,
+    test_a_record_another_instance_is_computing_is_waited_for_not_computed_again,
+    test_a_question_waits_for_the_vectors_another_instance_keeps,
     test_a_preparations_version_moves_only_with_what_a_preparation_reads,
     test_an_upload_keeps_its_vectors_before_it_prepares_its_tables,
     test_a_new_chat_with_the_same_sheets_reads_their_kept_preparation,
@@ -996,6 +1245,7 @@ TESTS = [
 # These prepare a workbook through the Decisions path (engine/program/answer.py), whose stock reading imports torch: the
 # engine image installs it, the public CI's hermetic job does not, and there they are skipped, as skipped.
 NEEDS_TORCH = {test_a_workbook_is_prepared_once_while_requests_wait_for_it,
+               test_a_question_waits_for_the_vectors_another_instance_keeps,
                test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_instance,
                test_a_changed_upload_encodes_only_the_texts_new_to_it,
                test_a_question_keeps_the_vectors_no_record_keeps_at_this_version}
