@@ -2012,6 +2012,37 @@ def test_the_typed_question_is_read_ahead_beside_the_first_model_round():
     print("PASS: the typed question is read ahead beside the first model round")
 
 
+def test_a_recalculated_analysis_reads_its_own_question_ahead():
+    """A message that asks an analysis of the conversation again is sent as that analysis's own question
+    (_recalculation_target), and no prefetch was sent for it: its reading ran after the model's round (48 of 83 engine
+    calls of the existing-conversation gate on 8f1af4e4, 2.8 s at the median where a read-ahead's query took 0.5 s).
+    The analysis's question is read ahead, in the words the query sends, whatever its length: the model does not restate
+    it. Negative: a retried recalculation and an acknowledgement send none."""
+    sent = []
+
+    async def prefetch(question, tables, conversation, **kwargs):
+        sent.append((question, conversation, kwargs.get("active_sheet")))
+        return True
+
+    kept = {"analysis_id": "a_" + "4" * 32, "slug": "distinct_order_id_count",
+            "latest_question": "Count the unique values in the order ID column across all data rows."}
+    other = {"analysis_id": "a_" + "5" * 32, "slug": "top_customer",
+             "latest_question": "Which customer placed the most orders?"}
+    asked = kept["latest_question"] + " Return the count and show the calculation steps."
+    with patch.object(orchestrator.engine_client, "call_prefetch", prefetch):
+        _result, _model_calls, engine_calls = asyncio.run(_run(
+            "answered", user_message=asked, catalog=[other, kept], active_sheet="orders",
+            query_input={"question": asked, "action": "create", "slug": "wrong_identity"}))
+        assert sent == [(kept["latest_question"], "c_test", "orders")], sent
+        assert engine_calls and engine_calls[0][0][0] == kept["latest_question"], "the query sends the question read ahead"
+        for options in ({"retry": True}, {"user_message": "thanks!"}):
+            sent.clear()
+            asyncio.run(_run("answered", **{"user_message": asked, **options}, catalog=[other, kept],
+                             query_input={"question": asked, "action": "create", "slug": "wrong_identity"}))
+            assert sent == [], options
+    print("PASS: a recalculated analysis reads its own question ahead")
+
+
 def test_a_prefetch_the_engine_has_not_taken_never_holds_the_reply():
     """The turn waited for its prefetch before emitting the reply: an engine slow to take it (an instance busy, its
     10 s timeout) held a finished answer up to 10 s. A prefetch is worth something only before the turn's query, so
@@ -2071,6 +2102,7 @@ TESTS = [
     test_terminal_facts_preserve_signs_and_ignore_every_model_claim,
     test_a_recalculation_answered_from_memory_still_reaches_the_engine,
     test_the_typed_question_is_read_ahead_beside_the_first_model_round,
+    test_a_recalculated_analysis_reads_its_own_question_ahead,
     test_an_engine_clarification_the_conversation_settles_is_answered,
     test_an_engine_clarification_is_settled_at_most_once,
     test_a_result_is_presented_on_its_own_in_a_continued_conversation,

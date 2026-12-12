@@ -858,7 +858,8 @@ planner implementation modules.
   the texts it reads: the rows of a batch change no vector, and its cost grows with them.
 - A served reading is kept by the process for its workbook, question and tab in view (`kept_reading`), so a second
   request for it reads the first's, or waits for it while it runs. A chat turn sends the person's question of three
-  words or more as a prefetch when it begins (`orchestrator/orchestrator.py`, `engine/server.py` `start_prefetch`): the
+  words or more as a prefetch when it begins, and a message that asks an analysis of the conversation again that
+  analysis's own question, the one its query sends (`orchestrator/orchestrator.py`, `engine/server.py` `start_prefetch`): the
   engine answers 202 at once and reads the question in the background as the request's probe will
   (`KnowledgeReasoner.prefetch`), so the model's query in the same words finds the reading made where the two ran one
   after the other (1.9 s and 2.3 s at the median, 2026-12-01 to 12-07). The engine service keeps session affinity, and

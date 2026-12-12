@@ -322,6 +322,16 @@ def _prefetched_question(user_message: str) -> str | None:
         return None
 
 
+def _recalculated_question(forced_question: str) -> str | None:
+    """The question a recalculation sends the engine (the analysis's own, ``_recalculation_target``) as the query
+    will send it, read ahead of the turn's query whatever its length: the model does not restate it. None when it is
+    not a question the engine takes."""
+    try:
+        return validate_question(forced_question)
+    except RequestValidationError:
+        return None
+
+
 def _verbatim_standalone(question: str, user_message: str) -> str:
     """Prompt rule 3 for the one rewrite shape the model keeps producing: the user's complete
     question with context from earlier turns appended. "What is the highest amount paid?" went to
@@ -666,8 +676,16 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
         # The person's question, read by the engine beside the model's first round (engine/server.py start_prefetch):
         # the round's query in the same words finds the reading made, where the two ran one after the other (1.9 s and
         # 2.3 s at the median, 2026-12-01 to 12-07). Only on a conversation that exists: a prefetch records nothing.
+        # A message that asks an analysis again sends that analysis's question (forced_question), so that question is
+        # read ahead: sending none left a recalculation's reading after the model's round (48 of 83 engine calls of
+        # the existing-conversation gate on 8f1af4e4, 2.8 s at the median where a read-ahead's query took 0.5 s).
         prefetching = None
-        typed = None if smalltalk or forced_analysis or retry or not conv else _prefetched_question(user_message)
+        if smalltalk or retry or not conv:
+            typed = None
+        elif forced_analysis:
+            typed = _recalculated_question(forced_question)
+        else:
+            typed = _prefetched_question(user_message)
         if typed:
             prefetching = asyncio.create_task(engine_client.call_prefetch(
                 typed, tables, conv, base_url=engine_base_url, token=bearer_token, request_id=turn_id, client=http,
