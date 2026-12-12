@@ -234,6 +234,32 @@ def test_selects_multi_hop_reference_chains_to_a_fixed_point():
                and edge["to_table"] == "category" for edge in fks), fks
 
 
+def test_a_later_request_reuses_the_reference_discovery():
+    """A question's read-ahead and its query each ran the reference selection's key discovery outside any memo, about
+    4.5 s apiece on a 12,165-row sheet beside an owner's saved references, and again on every later question (release
+    gate of 29b597f5, 2026-12-12). Selection keeps its discoveries by content: an equal request derives nothing again,
+    a changed cell does."""
+    from engine import relations
+    relations._KEPT.clear()
+    derived = []
+    discover = relations._discover_fks
+
+    def counted(tables, min_incl):
+        derived.append(1)
+        return discover(tables, min_incl)
+    relations._discover_fks = counted
+    try:
+        first = _selected()
+        once = len(derived)
+        assert once and _selected() == first and len(derived) == once, (once, len(derived))
+        changed = csv_table("order ID,customer,ordered,amount\n101,Sherlock Holmes,Top Hat,72\n", "orders")
+        _selected(sources=[changed, CUSTOMERS])
+        assert len(derived) > once, "other cells derive their own"
+    finally:
+        relations._discover_fks = discover
+        relations._KEPT.clear()
+
+
 def test_store_failure_is_visible_instead_of_silent():
     saved = master.load_master_catalog
     saved_log = master.LOG.exception
@@ -295,6 +321,7 @@ TESTS = [
     test_a_reference_naming_more_rows_than_the_budget_is_not_used_and_says_so,
     test_a_chain_through_a_cut_reference_reads_the_rows_its_kept_rows_name,
     test_selects_multi_hop_reference_chains_to_a_fixed_point,
+    test_a_later_request_reuses_the_reference_discovery,
     test_store_failure_is_visible_instead_of_silent,
     test_table_names_have_one_canonical_owner,
     test_validation_preserves_columns_and_normalizes_rows,

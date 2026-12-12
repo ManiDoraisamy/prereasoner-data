@@ -17,7 +17,7 @@ import hashlib
 import logging
 
 from engine.pg import _pg
-from engine.relations import cells, discover_fks, join_keys
+from engine.relations import cells, discover_fks, join_keys, request_memo
 from engine.tables import table_from_rows, table_name
 
 MAX_COLS = 64
@@ -258,7 +258,16 @@ def relevant_tables(user_id, source_tables, limit, row_limit):
     reads every saved key; a reference over the ``row_limit`` budget then keeps the rows the request names
     (``_request_rows``) and says what it left out. Store failures are reported as warnings so an answer is
     never silently presented as reference-aware.
+
+    The discoveries are kept by content across requests (engine/relations.py ``request_memo``): a question's read-ahead
+    and its query each ran them, outside any memo, about 4.5 s apiece on a 12,165-row sheet beside an owner's saved
+    references, and again on every later question (release gate of 29b597f5, 2026-12-12).
     """
+    with request_memo():
+        return _relevant_tables(user_id, source_tables, limit, row_limit)
+
+
+def _relevant_tables(user_id, source_tables, limit, row_limit):
     if limit <= 0:
         return {"tables": [], "warnings": ["Saved references were not used because the request reached the table limit."]}
     try:

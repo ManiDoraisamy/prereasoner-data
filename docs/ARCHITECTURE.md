@@ -335,7 +335,9 @@ replay. The legacy Wikidata schema migration is still pending.
    Discovery, the planner's schema and the schema graph are each derived once for equal cells
    (`engine.relations.memoized`), and each process keeps the latest across requests, bounded by cells and by time
    since use, except a result derived while a Decisions call went unanswered (a key left unasked): it stands for its
-   own request alone.
+   own request alone. A derivation another request of the process is running (the chat's read-ahead beside its
+   query) is waited for, not run again. The saved references' selection (`engine.master.relevant_tables`, before
+   the request's own memo opens) derives inside one too.
 5. `engine.server` resolves the conversation id and verifies ownership before selecting its working schema.
    Uploaded data changes advance a monotonic dataset version and mark prior analyses stale. `engine.pg` hashes
    each materialized working table and leaves unchanged uploaded, private-reference, and enrichment tables in place.

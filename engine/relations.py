@@ -54,17 +54,26 @@ from engine.sheet.families import one_schema
 # (`_KEPT`): the key is the content, so a request only ever reuses what its own cells derive. About 240 bytes a cell
 # were measured over a workbook's three derivations, and each derivation counts the workbook's cells: 12,000,000
 # keeps about 4,000,000 cells of workbooks, about 1 GB of a 16 GB instance that peaks at 89%.
+#
+# Two requests of one question derive the same tables at once (the chat's read-ahead and its query): a derivation in
+# progress in the process (`_RUNNING`) is waited for, at most RUNNING_WAIT_MOST seconds or what is left of the request's
+# budget, rather than computed beside it.
 KEPT_CELLS = 12_000_000
 KEPT_SECONDS = 1800
+RUNNING_WAIT_MOST = 300.0
 _MEMO = contextvars.ContextVar("request_memo", default=None)
 _MISSING = object()
 _KEPT = {}                                                     # slot -> (result, cells, last used), oldest use first
 _KEPT_LOCK = threading.Lock()
+_RUNNING = {}                                                  # slot -> (Event, thread) of the derivation in progress
 
 
 @contextlib.contextmanager
 def request_memo():
-    """Scope `memoized` reuse to one served request."""
+    """Scope `memoized` reuse to one served request; inside one already, its memo stands."""
+    if _MEMO.get() is not None:
+        yield
+        return
     token = _MEMO.set({})
     try:
         yield
@@ -105,10 +114,10 @@ def _keep(slot, result, cells):
 def memoized(kind, key, compute, cells):
     """``compute()``, or within `request_memo` the result an equal ``key()`` of the same kind already computed,
     in this request or one before it (``cells``: how many cells of tables the result holds, for the process's
-    bound). A key that cannot be hashed (an unhashable cell) computes afresh. A result is shared: callers do not
-    change it. A result computed while a Decisions call went unanswered (engine/llm.py ``unanswered``: a key left
-    unasked) stands for its own request alone: a later request computes it again."""
-    from engine.llm import unanswered
+    bound), or one another request is deriving at the moment (``_derived``). A key that cannot be hashed (an unhashable
+    cell) computes afresh. A result is shared: callers do not change it. A result computed while a Decisions call went
+    unanswered (engine/llm.py ``unanswered``: a key left unasked) stands for its own request alone: a later request
+    computes it again."""
     memo = _MEMO.get()
     if memo is None:
         return compute()
@@ -120,12 +129,39 @@ def memoized(kind, key, compute, cells):
     if found is _MISSING:
         found = _kept(slot)
         if found is _MISSING:
-            before = unanswered()
-            found = compute()
-            if unanswered() == before:
-                _keep(slot, found, cells)
+            found = _derived(slot, compute, cells)
         memo[slot] = found
     return found
+
+
+def _derived(slot, compute, cells):
+    """``compute()`` kept under ``slot``; or, while another request of the process derives ``slot``, its result once it
+    is kept (computed here when it ends without one: a Decisions call unanswered, a result past the bound, a failure)."""
+    from engine.llm import unanswered
+    from engine.request_deadline import remaining
+    with _KEPT_LOCK:
+        running, thread = _RUNNING.get(slot, (None, None))
+        owner = running is None
+        if owner:
+            running = threading.Event()
+            _RUNNING[slot] = (running, threading.get_ident())
+    if not owner and thread != threading.get_ident():          # never a wait on the thread's own derivation
+        left = remaining()                                     # raises once the request's budget is spent
+        running.wait(timeout=RUNNING_WAIT_MOST if left is None else min(RUNNING_WAIT_MOST, left))
+        found = _kept(slot)
+        if found is not _MISSING:
+            return found
+    try:
+        before = unanswered()
+        found = compute()
+        if unanswered() == before:
+            _keep(slot, found, cells)
+        return found
+    finally:
+        if owner:
+            with _KEPT_LOCK:
+                _RUNNING.pop(slot, None)
+            running.set()
 
 
 def table_cells(tables):

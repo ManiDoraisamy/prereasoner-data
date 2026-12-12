@@ -242,6 +242,86 @@ def test_a_later_question_on_the_same_cells_derives_nothing_again():
         relations._KEPT.clear()
 
 
+def test_a_derivation_another_request_is_running_is_waited_for():
+    """The chat's read-ahead and its query read one sheet at once, and each derived its keys beside the other: 4.5 s
+    apiece of key discovery on a 12,165-row sheet at the release gate of 29b597f5 (2026-12-12). A request finding the
+    derivation running in another waits for its result; one whose owner fails, or keeps nothing, computes its own; a
+    thread never waits on its own derivation."""
+    import threading
+    from engine import relations
+    from engine.relations import memoized, request_memo
+    relations._KEPT.clear()
+    started, release, calls = threading.Event(), threading.Event(), []
+
+    def slow(name):
+        def compute():
+            calls.append(name)
+            started.set()
+            assert release.wait(5)
+            return [name]
+        return compute
+
+    def asked(name, kind="running kind"):
+        with request_memo():
+            return memoized(kind, lambda: ("cells",), slow(name), 1)
+
+    results = {}
+    try:
+        first = threading.Thread(target=lambda: results.setdefault("prefetch", asked("prefetch")))
+        first.start()
+        assert started.wait(5)
+        second = threading.Thread(target=lambda: results.setdefault("query", asked("query")))
+        second.start()
+        second.join(0.3)
+        assert second.is_alive(), "the second request waits for the derivation in progress"
+        release.set()
+        first.join(5); second.join(5)
+        assert calls == ["prefetch"] and results["query"] is results["prefetch"], (calls, results)
+
+        relations._KEPT.clear(); calls.clear(); started.clear(); release.clear(); results.clear()
+
+        def failing():
+            calls.append("failed")
+            started.set()
+            assert release.wait(5)
+            raise RuntimeError("the instance's call failed")
+
+        def owner():
+            with request_memo():
+                try:
+                    memoized("failing kind", lambda: ("cells",), failing, 1)
+                except RuntimeError:
+                    results["owner"] = "raised"
+        first = threading.Thread(target=owner)
+        first.start()
+        assert started.wait(5)
+        second = threading.Thread(target=lambda: results.setdefault("waiter", asked("waiter", "failing kind")))
+        second.start()
+        second.join(0.3)
+        release.set()
+        first.join(5); second.join(5)
+        assert results == {"owner": "raised", "waiter": ["waiter"]} and calls == ["failed", "waiter"], (results, calls)
+
+        relations._KEPT.clear(); calls.clear()
+        nested = []
+
+        def outer():
+            nested.append(memoized("nested kind", lambda: ("cells",), lambda: ["inner"], 1))
+            return ["outer"]
+        with request_memo():
+            assert memoized("nested kind", lambda: ("cells",), outer, 1) == ["outer"] and nested == [["inner"]], \
+                "a thread computes a slot it is itself deriving rather than waiting for itself"
+        big = []
+        with request_memo():
+            memoized("big kind", lambda: ("cells",), lambda: big.append(1) or ["big"], relations.KEPT_CELLS + 1)
+            with request_memo():
+                memoized("big kind", lambda: ("cells",), lambda: big.append(1) or ["big"], relations.KEPT_CELLS + 1)
+        assert big == [1], "a memo entered inside a request is the request's: what is too big to keep is reused"
+    finally:
+        release.set()
+        relations._KEPT.clear()
+
+
 def test_a_graph_kept_for_a_request_serves_the_next():
     """Two requests with equal cells read one graph and one thing derived from it, each with its own records."""
     from engine.relations import memoized, request_memo
@@ -307,6 +387,7 @@ TESTS = [
     test_a_request_derives_its_tables_once,
     test_choosing_references_profiles_the_upload_once,
     test_a_later_question_on_the_same_cells_derives_nothing_again,
+    test_a_derivation_another_request_is_running_is_waited_for,
     test_a_graph_kept_for_a_request_serves_the_next,
 ]
 
