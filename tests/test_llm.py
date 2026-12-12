@@ -405,27 +405,15 @@ def test_a_retry_after_that_is_no_decimal_number_waits_the_clients_own_pause():
     digit to str.isdigit that float cannot read, and raised ValueError out of the call instead of a pause (2026-12-06,
     the same test that failed a rule's float('²') on DataBench's ING workbook). The call waits its own pause, sent
     again, and answers; "2" is still waited as written."""
-    import email.message
-    import io
-    import urllib.error
-
-    def busy(after):
-        headers = email.message.Message()
-        headers["Retry-After"] = after
-        return urllib.error.HTTPError("https://example.invalid", 429, "busy", headers, io.BytesIO(b""))
-
     for after, waited in (("²", 1.0), ("2", 2.0)):
-        replies = [busy(after), io.BytesIO(b'{"ok": true}')]
+        replies = [(429, after, b""), (200, None, b'{"ok": true}')]
         pauses = []
 
-        def urlopen(request, timeout):
-            reply = replies.pop(0)
-            if isinstance(reply, Exception):
-                raise reply
-            return reply
+        def send(url, payload, headers, timeout):
+            return replies.pop(0)
 
         with patch.object(config, "decisions_key", lambda: "test-key"), \
-                patch("urllib.request.urlopen", urlopen), patch.object(llm.time, "sleep", pauses.append):
+                patch.object(llm, "_send", send), patch.object(llm.time, "sleep", pauses.append):
             assert llm._post_developer("https://example.invalid", b"{}", 5.0, 2, "decisions") == {"ok": True}
         assert pauses == [waited], (after, pauses)
 
@@ -441,7 +429,51 @@ def test_external_calls_share_the_request_deadline():
     assert llm._config('rules', 64, 30).http_options.timeout == 30000
 
 
+def test_developer_api_calls_reuse_a_kept_connection():
+    """A question makes four to six Decisions calls, and each opened its own connection, a TLS handshake each. The
+    connection is kept between calls; one the server closed meanwhile is opened again once, and the call answers."""
+    import http.client
+
+    made = []
+
+    class Connection:
+        def __init__(self, host, timeout=None, context=None):
+            made.append(self)
+            self.sock, self.timeout, self.closed, self.calls = None, timeout, False, 0
+            self.drop = False
+
+        def request(self, method, path, body=None, headers=None):
+            if self.drop:
+                raise http.client.RemoteDisconnected("closed")
+            self.calls += 1
+
+        def getresponse(self):
+            class Response:
+                status, will_close = 200, False
+
+                def read(self):
+                    return b'{"ok": true}'
+
+                def getheader(self, name):
+                    return None
+            return Response()
+
+        def close(self):
+            self.closed = True
+
+    llm._KEPT.clear()
+    with patch.object(llm.http.client, "HTTPSConnection", Connection), patch.object(config, "decisions_key", lambda: "k"):
+        assert llm._post_developer("https://api.example/v1/x", b"{}", 5.0, 2, "decisions") == {"ok": True}
+        assert llm._post_developer("https://api.example/v1/x", b"{}", 5.0, 2, "decisions") == {"ok": True}
+        assert len(made) == 1 and made[0].calls == 2
+        made[0].drop = True
+        assert llm._post_developer("https://api.example/v1/x", b"{}", 5.0, 2, "decisions") == {"ok": True}
+        assert len(made) == 2 and made[0].closed and made[1].calls == 1
+    llm._KEPT.clear()
+
+
 TESTS = [
+    test_developer_api_calls_reuse_a_kept_connection,
     test_external_calls_share_the_request_deadline,
     test_unconfigured_gemini_is_unavailable_without_a_call,
     test_a_decision_sends_one_sorted_body_and_returns_each_questions_options,

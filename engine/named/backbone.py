@@ -2,8 +2,12 @@
 languages), its base weights at a pinned revision (engine/program/stock.py; the typed column head and word
 vectors read the same model, engine/kb_columns.py).
 
-A text's vector is the mean of its tokens' last hidden states, float32 always. Distinct texts are read once, in an order
-fixed by the texts themselves, so a batch never depends on what else a sheet holds or on the sheet's order.
+A text's vector is the mean of its tokens' last hidden states, float32 always, and depends on the text alone: each
+text is padded to its length's bucket (a power of two from MIN_BUCKET tokens up to the call's limit), so its vector is
+the same whatever else is read beside it. Padded to the longest text of its batch, a text got other float noise (about
+4e-6 on bge-m3), and a run's order moved the closed questions' bodies (3 of 1,433 dev answers with no change made,
+2026-12-06). A batch's row count changes no vector (bge-m3 at 16, 32 and 128 tokens, 1 to 64 rows, 2026-12-11) and its
+cost is linear in its rows, so a batch holds only the texts it reads.
 Only local files: nothing here downloads.
 """
 from __future__ import annotations
@@ -18,6 +22,16 @@ import torch
 from torch import nn
 
 WORD = re.compile(r"[^\W_]+")     # a word of any script, as engine/program/index.words_of reads the sheet
+MIN_BUCKET = 8                    # the shortest padded length a text is read at
+
+
+def bucket_of(tokens: int, max_tokens: int) -> int:
+    """The padded length a text of ``tokens`` tokens is read at: the smallest power of two from MIN_BUCKET that holds
+    it, at most ``max_tokens``."""
+    length = MIN_BUCKET
+    while length < tokens:
+        length *= 2
+    return min(length, max_tokens)
 
 
 def question_words(question: str) -> list[str]:
@@ -71,18 +85,35 @@ class TextBackbone(nn.Module):
         return self.encoder(input_ids=ids, attention_mask=mask).last_hidden_state.float()
 
     def encode_texts(self, texts: list[str], *, max_tokens: int = 32, batch: int = 32) -> tuple[list[str], torch.Tensor]:
-        """(the distinct texts in reading order, their vectors). Sorted by length then text, so the batches are the same whatever order or sheet they came from."""
+        """(the distinct texts sorted by length then text, their vectors), each vector computed in a batch of at most
+        ``batch`` texts of its bucket, at the bucket's length (module docstring), so it is the same whatever is read
+        beside it."""
         distinct = sorted(set(texts), key=lambda text: (len(text), text))
         device = next(self.encoder.parameters()).device
-        parts = []
-        for start in range(0, len(distinct), batch):
-            with self._tokenizing:
-                encoded = self.tokenizer(distinct[start:start + batch], padding=True, truncation=True, max_length=max_tokens, return_tensors="pt")
-            ids, mask = encoded["input_ids"].to(device), encoded["attention_mask"].to(device)
-            hidden = self.forward_tokens(ids, mask)
-            weight = mask.unsqueeze(-1).float()
-            parts.append((hidden * weight).sum(1) / weight.sum(1).clamp(min=1.0))
-        return distinct, (torch.cat(parts) if parts else torch.zeros((0, self.dim), device=device))
+        out = torch.zeros((len(distinct), self.dim), device=device)
+        if not distinct:
+            return distinct, out
+        with self._tokenizing:
+            ids = self.tokenizer(distinct, truncation=True, max_length=max_tokens)["input_ids"]
+        pad = getattr(self.tokenizer, "pad_token_id", None) or 0
+        buckets: dict[int, list[int]] = {}
+        for at, row in enumerate(ids):
+            buckets.setdefault(bucket_of(len(row), max_tokens), []).append(at)
+        for length in sorted(buckets):
+            rows = buckets[length]
+            for start in range(0, len(rows), batch):
+                taken = rows[start:start + batch]
+                tokens = torch.full((len(taken), length), pad, dtype=torch.long)
+                mask = torch.zeros((len(taken), length), dtype=torch.long)
+                for line, at in enumerate(taken):
+                    tokens[line, :len(ids[at])] = torch.tensor(ids[at], dtype=torch.long)
+                    mask[line, :len(ids[at])] = 1
+                tokens, mask = tokens.to(device), mask.to(device)
+                hidden = self.forward_tokens(tokens, mask)
+                weight = mask.unsqueeze(-1).float()
+                pooled = (hidden * weight).sum(1) / weight.sum(1).clamp(min=1.0)
+                out[torch.tensor(taken, device=device)] = pooled
+        return distinct, out
 
     def text_tokens(self, texts: list[str], *, max_tokens: int = 32) -> list[int]:
         """Each text's tokens as encode_texts reads it: special tokens included, truncated at max_tokens."""
@@ -105,4 +136,4 @@ def load_backbone(name: str) -> TextBackbone:
     return TextBackbone(encoder, tokenizer, name=name)
 
 
-__all__ = ["BACKBONES", "BackboneSpec", "TextBackbone", "WORD", "load_backbone", "question_words", "source_of"]
+__all__ = ["BACKBONES", "MIN_BUCKET", "BackboneSpec", "TextBackbone", "WORD", "bucket_of", "load_backbone", "question_words", "source_of"]

@@ -176,9 +176,10 @@ count): its routes and typing evidence, every candidate entity of each distinct 
 can name several Parises; the country a question names chooses among them), the dominant entity type of every
 other column, the entity each of that column's cells names, and the knowledgebase rows and
 labels those reach. Preparation reads PostgreSQL and the models; it starts in the background when a client syncs
-its sheets (`/api/conversation/sync`), else the first question computes it, and a question that arrives meanwhile
-waits for it instead of preparing again. It is kept in `chat.prepared_table` for the conversation (the newest 64
-records per conversation, deleted with it, not counted against the user's storage) and cached in the process; a
+its sheets (`/api/conversation/sync`, which the web app sends the moment a file is picked), else beside the first
+question, and a question that arrives meanwhile waits for it instead of preparing again. It is kept in `chat.prepared_table` for the
+conversation (the newest 64 records per conversation, deleted with it, not counted against the user's storage), found
+there by any conversation of the same owner with the same tables, and cached in the process; a
 preparation computed while a Decisions call went unanswered (`engine.llm.unanswered`: the cells it asked about match
 no word) serves its own request alone and is prepared again by the next. The
 same background step first encodes the stock reading's vectors of each table's targets (`keep_sheet_vectors`: bge-m3
@@ -282,7 +283,8 @@ replay. The legacy Wikidata schema migration is still pending.
    table count, per-table size, and aggregate size, then converts display names into one 34-byte canonical table
    identifier. Names that collide after canonicalization are rejected before parsing or paid inference.
 3. A client uploads a conversation's sheets once per change: `POST /api/conversation/sync` stores them (starting the
-   conversation when there is none) and returns their `source_hash`. A question then names them by
+   conversation when there is none) and returns their `source_hash`; the web app sends it the moment a signed-in
+   person picks a file, so the tables are prepared while the question is typed. A question then names them by
    `conversation_id` and `source_hash` instead of carrying them; `/chat` reads the stored copy for its own checks and
    names it on each engine call, and the engine answers 409 with the stored hash when the sheets were replaced since,
    so the client uploads again. `engine.server` verifies the Firebase principal and ownership on every call and
@@ -820,7 +822,18 @@ planner implementation modules.
 - Model instances are loaded once per service process and shared by the serving stack. Questions run in parallel
   on them: what belongs to one request (its database, connections, question text, typing evidence and trace stream)
   is request-local (`engine/prepared.py`, `engine/request_state.py`, `engine/trace.py:request_stream`), and the
-  shared tokenizer, encode cache and preparation cache take short locks.
+  shared tokenizer, encode cache and preparation cache take short locks. Every forward pass of the encoders runs on
+  one model worker per process (`engine/compute.py`) with the instance's CPU quota as its threads, a question's
+  passes before any background preparation's; a text a question needs that a preparation is already encoding is
+  raised to the question's priority (`engine/program/stock.py`). Texts are batched by length and a batch holds only
+  the texts it reads: the rows of a batch change no vector, and its cost grows with them.
+- A served reading is kept by the process for its workbook, question and tab in view (`kept_reading`), so a second
+  request for it reads the first's, or waits for it while it runs. A chat turn sends the person's question of three
+  words or more as a prefetch when it begins (`orchestrator/orchestrator.py`, `engine/server.py` `start_prefetch`): the
+  engine answers 202 at once and reads the question in the background as the request's probe will
+  (`KnowledgeReasoner.prefetch`), so the model's query in the same words finds the reading made where the two ran one
+  after the other (1.9 s and 2.3 s at the median, 2026-12-01 to 12-07). The engine service keeps session affinity, and
+  the turn's one client sends both to one instance where it can. A prefetch records nothing and needs a conversation.
 - Cloud Run sends an engine instance at most two requests at once and runs two to four instances
   (`infra/main.tf`). When none can take a request it answers 429 "no available instance", and the chat's
   engine client asks again with backoff for about a minute (`mcp_server/engine_client.py:_send`).

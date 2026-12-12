@@ -343,6 +343,10 @@ resource "google_cloud_run_v2_service" "api" {
     # answered three parallel streams 94 of 94 with no 429.
     max_instance_request_concurrency = 2
     timeout                          = "300s"
+    # A chat turn's engine calls go to one instance where it can: the turn's client keeps Cloud Run's affinity cookie,
+    # so the query finds the reading its prefetch made there (engine/server.py start_prefetch). Best effort: an
+    # instance that is busy or gone sends the query elsewhere, which reads the question itself.
+    session_affinity = true
 
     volumes {
       name = "cloudsql"

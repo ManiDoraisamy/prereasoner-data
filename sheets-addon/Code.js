@@ -237,7 +237,11 @@ function requestTables_(request) {
     if (!table || typeof table.name !== 'string' || typeof table.data !== 'string') {
       throw new Error('The spreadsheet could not be read. Close and reopen Prereasoner.');
     }
-    return {name: table.name, data: table.data, source: Object.assign({}, table.source || {}, {kind: 'google-sheets-addon'})};
+    var sent = {name: table.name, data: table.data, source: Object.assign({}, table.source || {}, {kind: 'google-sheets-addon'})};
+    // The import record the sidebar's importer made for the sheet (its title lines and indents), which the engine
+    // checks against the CSV (engine/request_validation.py validate_import_metadata).
+    if (table.import && typeof table.import === 'object' && !Array.isArray(table.import)) sent.import = table.import;
+    return sent;
   });
 }
 

@@ -7,6 +7,7 @@ usage: python -X utf8 -m tests.test_answer"""
 from __future__ import annotations
 
 import hashlib
+import time
 import json
 import math
 import sys
@@ -1205,7 +1206,139 @@ def test_a_warmed_reader_owns_its_weights_and_reads_the_same() -> None:
     assert torch.allclose(torch.from_numpy(reader.encode(["total amount", "Paris"])), torch.from_numpy(before)), "warming changed a reading"
 
 
+def test_a_questions_encoding_runs_before_a_background_encoding() -> None:
+    """A question's six texts waited 49.6 s behind an upload's encoding on one instance (2026-12-04): the stock reader
+    held one lock through every forward pass, in arrival order. On the model worker a question's job runs as soon as
+    the job running when it arrives ends; a background encoding's later chunks wait. Contrast: two background
+    encodings run in the order they came."""
+    import threading
+    from engine.compute import background
+
+    started, release, order = threading.Event(), threading.Event(), []
+
+    class Slow(FakeBackbone):
+        def encode_texts(self, texts, *, max_tokens=32, batch=32):
+            order.append(texts[0].split()[0])
+            if len(order) == 1:
+                started.set()
+                release.wait(10)
+            return super().encode_texts(texts, max_tokens=max_tokens, batch=batch)
+
+    reader = stock.StockReader(Slow())
+
+    def upload():
+        with background():
+            reader.encode([f"upload {i}" for i in range(3 * stock.KEEP_CHUNK)])
+
+    thread = threading.Thread(target=upload)
+    thread.start()
+    assert started.wait(10), "the upload's first chunk began"
+    asking = threading.Thread(target=lambda: reader.encode(["question total sales", "question east"]))
+    asking.start()
+    deadline = time.time() + 10
+    while time.time() < deadline and len(reader._flight) < 3 * stock.KEEP_CHUNK + 2:
+        time.sleep(0.01)
+    release.set()
+    asking.join(10)
+    thread.join(10)
+    assert order == ["upload", "question", "upload", "upload"], order
+    assert len(reader.cache) == 3 * stock.KEEP_CHUNK + 2
+
+
+def test_the_model_worker_runs_on_the_threads_its_process_set() -> None:
+    """The worker set torch's thread count to the machine's CPUs when it started, over the count its process had set:
+    the keep gate's three set processes (--threads 6 each) took a 32-CPU build machine's 32 apiece and ran ten times
+    slower (2026-12-11). The count is the entry point's (engine/server.py main: the instance's quota); the worker reads
+    with it and leaves it as it was."""
+    import torch
+    from engine.compute import ModelWorker
+    held = torch.get_num_threads()
+    try:
+        torch.set_num_threads(2)
+        worker = ModelWorker()
+        inside = worker.run(torch.get_num_threads)
+        assert inside == 2, f"the worker read on {inside} threads where its process set 2"
+        assert torch.get_num_threads() == 2, "the process's count changed"
+    finally:
+        torch.set_num_threads(held)
+    print("PASS: the model worker runs on the threads its process set")
+
+
+def test_a_question_waiting_on_texts_in_flight_raises_their_job() -> None:
+    """Texts a background job is still to encode are not encoded twice: a question that needs them waits on that job,
+    raised to the question's priority, so it runs before the background jobs queued ahead of it."""
+    import threading
+    from engine.compute import background
+
+    started, release, order = threading.Event(), threading.Event(), []
+
+    class Slow(FakeBackbone):
+        def encode_texts(self, texts, *, max_tokens=32, batch=32):
+            order.append(texts[0].split()[0])
+            if len(order) == 1:
+                started.set()
+                release.wait(10)
+            return super().encode_texts(texts, max_tokens=max_tokens, batch=batch)
+
+    reader = stock.StockReader(Slow())
+    first = [f"aaa {i}" for i in range(stock.KEEP_CHUNK)]
+    second = [f"bbb {i}" for i in range(stock.KEEP_CHUNK)]
+    third = [f"ccc {i}" for i in range(stock.KEEP_CHUNK)]
+
+    def upload():
+        with background():
+            reader.encode(first + second + third)
+
+    thread = threading.Thread(target=upload)
+    thread.start()
+    assert started.wait(10)
+    asking = threading.Thread(target=lambda: reader.encode([third[0]]))
+    asking.start()
+    time.sleep(0.2)
+    release.set()
+    asking.join(10)
+    thread.join(10)
+    assert order == ["aaa", "ccc", "bbb"], order
+
+
+def test_a_texts_vector_is_computed_at_one_shape_whatever_is_read_beside_it() -> None:
+    """Padded to the longest text of its batch, a text got other float noise, so a run's order moved the closed
+    questions' bodies (3 of 1,433 dev answers with no change made, 2026-12-06). Every text is padded to its length's
+    bucket; a batch holds only the texts it reads, since its row count changes no vector and its cost is linear in its
+    rows (a question's 6 texts read as 64 rows took 9.8 s where 6 took 1.1 s). Measured on bge-m3 itself: bit-identical
+    alone, among 6 and among 73."""
+    from engine.named.backbone import TextBackbone, bucket_of
+
+    shapes = []
+
+    class Tokenizer:
+        pad_token_id = 1
+
+        def __call__(self, texts, truncation=True, max_length=32):
+            return {"input_ids": [[2] + [5 + len(word) for word in text.split()][:max_length - 2] + [3] for text in texts]}
+
+    class Encoder(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.config = type("Config", (), {"hidden_size": 3})()
+            self.weight = torch.nn.Parameter(torch.ones(1))
+
+        def forward(self, input_ids, attention_mask):
+            shapes.append(tuple(input_ids.shape))
+            hidden = torch.stack([input_ids.float(), input_ids.float() ** 2, attention_mask.float()], dim=-1)
+            return type("Out", (), {"last_hidden_state": hidden})()
+
+    backbone = TextBackbone(Encoder(), Tokenizer())
+    alone = backbone.encode_texts(["total sales"], max_tokens=32, batch=4)
+    beside = backbone.encode_texts(["a", "total sales", "a much longer text of many words read here", "b c"], max_tokens=32, batch=4)
+    assert torch.equal(alone[1][0], beside[1][beside[0].index("total sales")])
+    assert shapes[0] == (1, 8), "one text is one row at its bucket's length"
+    assert all(length in (8, 16, 32) and rows <= 4 for rows, length in shapes), shapes
+    assert [bucket_of(n, 32) for n in (1, 8, 9, 16, 17, 40)] == [8, 8, 16, 16, 32, 32]
+
+
 TESTS = [
+    test_the_model_worker_runs_on_the_threads_its_process_set,
     test_the_reading_and_the_choice_read_a_small_workbook_whole,
     test_a_workbook_too_large_to_show_whole_is_shown_in_the_columns_its_readings_read,
     test_a_warmed_reader_owns_its_weights_and_reads_the_same,
@@ -1221,6 +1354,8 @@ TESTS = [
     test_a_batch_another_run_is_writing_is_read_to_its_last_whole_line, test_packing_a_batch_again_keeps_what_was_packed, test_text_dates_are_typed_when_the_workbook_loads, test_digit_dates_ask_the_order_only_when_the_column_never_shows_it,
     test_months_under_a_years_heading_are_read_and_are_no_values, test_a_run_of_months_is_the_range_between_its_ends, test_two_years_under_between_are_one_range,
     test_the_dev_replay_runs_from_a_clean_clone,
+    test_a_questions_encoding_runs_before_a_background_encoding, test_a_question_waiting_on_texts_in_flight_raises_their_job,
+    test_a_texts_vector_is_computed_at_one_shape_whatever_is_read_beside_it,
 ]
 
 if __name__ == "__main__":

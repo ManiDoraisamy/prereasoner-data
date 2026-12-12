@@ -75,6 +75,7 @@ class Embedder:
         return cls._inst
 
     def encode(self, texts, batch=64):
+        from engine.compute import worker
         torch = self._torch
         if isinstance(texts, str):
             texts = [texts]
@@ -87,9 +88,12 @@ class Embedder:
                 with self._tokenizing:
                     enc = self.tok(chunk, padding=True, truncation=True, max_length=32, return_tensors="pt")
                 enc = enc.to(self.mdl.device)
-                cls = self.mdl(**enc).last_hidden_state[:, 0]          # [CLS]
-                cls = torch.nn.functional.normalize(cls, p=2, dim=1)
-                out.append(cls.cpu().numpy().astype(np.float32))
+
+                def run(enc=enc):
+                    with torch.no_grad():
+                        cls = self.mdl(**enc).last_hidden_state[:, 0]          # [CLS]
+                        return torch.nn.functional.normalize(cls, p=2, dim=1).cpu().numpy().astype(np.float32)
+                out.append(worker().run(run))         # on the process's model worker (engine/compute.py)
         return np.vstack(out)
 
 

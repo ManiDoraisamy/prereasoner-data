@@ -9,6 +9,65 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A question's model work goes ahead of background work, the chat reads the typed question beside its model's round, and a picked file is prepared while the question is typed. A latency change: no answer moved on the gate sets; the cold preparation of the 2 MB childcare file 109.6 -> 91.5 s on 4 cores (2026-12-12)
+
+Production before the change (`python -m regress.latency`, the services' `[timing]` lines, 12 days to 2026-12-11): a
+warm turn through the chat p50 4.8 s, p90 10.7 s, the chat model's round (p50 1.9 s) and then the engine's call (p50
+2.5 s) one after the other; a first question on a sheet p50 8.6 s, p90 30.3 s, 21 of 406 over 60 s. Of the engine's
+first questions (415), the slowest wait on table preparation, which is bge-m3 encoding (the 2 MB file's preparation:
+111 of 133 s encoding on 4 cores); two of 415 spent about 220 s in 44 knowledgebase reads during one table's
+preparation. The plan's budgets: warm via chat p50 3 s, p90 7 s; a first question inside 60 s.
+
+What changed:
+
+- Every forward pass of the encoders runs on one model worker per process (`engine/compute.py`, a priority heap), a
+  question's passes before any background preparation's; a text a question needs that a preparation is already
+  encoding is raised to the question's priority (`engine/program/stock.py`). The server sets torch's threads to the
+  instance's CPU quota before any model loads (`engine/server.py` main); the worker never changes them. A cloud gate run
+  on an earlier version, whose worker set the threads to the build machine's 32 CPUs in each of three processes, ran ten
+  times slower and was cancelled; `tests/test_answer.py`
+  `test_the_model_worker_runs_on_the_threads_its_process_set` fails on that code.
+- Texts are batched by length bucket and each vector computed at its bucket's shape, so a text's vector no longer
+  depends on the other texts of its batch (`VECTORS_FORMAT` 2). Filling batches to a fixed row count, tried first, made a
+  cold preparation 201 s and was dropped. The 12,165-row childcare file's cold preparation on 4 cores: 91.5 s, main
+  109.6 s.
+- The chat service sends the person's question of three words or more to the engine as a prefetch when a turn begins
+  (`orchestrator/orchestrator.py`, `mcp_server/engine_client.py` `call_prefetch`); the engine answers 202 and reads it
+  in the background as the request's probe will (`engine/server.py` `start_prefetch`, `engine/knowledge.py`
+  `KnowledgeReasoner.prefetch`), and the process keeps a served reading (`engine/prepared.py` `kept_reading`), so the
+  model's query in the same words finds it. The engine service keeps session affinity (`infra/main.tf`).
+- The web app syncs the sheets the moment a signed-in person picks a file (`web/public/index.html`,
+  `workbook-conversations.js` `syncSheets`); a stored preparation is found from any of the owner's conversations with
+  the same tables; Decisions calls reuse kept connections with an 8 s timeout (the served p90 is 0.53 s).
+- The Google Sheets add-on sends each sheet's import record (its title lines and indents), as the Excel pane and a file
+  upload do. The hosted sidebar (`web/public/office/sheets/sidebar.js` `importGrids`) sent the CSV alone, and the
+  published script (`sheets-addon/Code.js` `requestTables_`) rebuilt each table as name, data and source: a Google
+  Sheets user's titles and indents never reached the engine, while every measurement "as the sidebar sends it" (the
+  judge half, the never-read set, the dev replay's `--upload sidebar`) sent them. So those measurements overstate what a
+  Sheets user got by whatever the record adds. The hosted half ships with hosting; the script's takes a new published
+  version of the add-on. `sheets-addon/tests/addon.test.js` fails on the old code.
+
+Not kept: reading a question first over the workbook its own links connect, and through the knowledgebase only when
+that reading gives no answer at least likely correct. On the demo's recorded maps it lost 2 of 91 to unwarned wrong
+answers ("which country has the most transfers?" read over hospitals alone at 0.95): a reading cannot weigh a column it
+was never shown.
+
+The keep gate (`regress/sets/gates/2026-12-12-2026-12-12-cloud-latency3.json`), against main 8e4d8d77 run alike:
+
+| set | main | candidate | won | lost | unmarked wrong |
+|---|---|---|---|---|---|
+| wtq-fresh3 (1,000), first answers | 762 | 762 | 0 | 0 | 120 -> 120 |
+| DataBench training's unread (368; 106 refused at upload by both) | 210 | 210 | 0 | 0 | 34 -> 34 |
+| hitab-judge (296) | 229 | 229 | 0 | 0 | 23 -> 23 |
+| the judge half (296), first answers | 194 | 194 | 0 | 0 | |
+| the judge half, after the owed retry | 216 | 216 | 0 | 0 | |
+| the judge half, every Retry clicked | 230 | 230 | | | |
+
+The judge half took 2,776 s on the candidate and 3,162 s on main, read on the workstation beside other work: not a
+latency measurement.
+
+The dev replay on recorded answers: WikiTableQuestions dev (300) at exact parity; messy46 and DataBench's db/058_US/13 send a new body (two filter options of equal similarity swap order with the fixed-shape vectors; the reference's body for 058_US/13 came from the old batching, where a text's vector depended on its batch-mates), both still right; fresh dev's FD-0057, 0115, 0274, 0335, 0406, 0471, 0510, 0574, 0603 and 0654 send new bodies, 454 of 622 right both, no right answer lost: FD-0574's wrong answer marked likely correct is now marked likely wrong (unwarned wrong 1 -> 0), FD-0335 stays right a level lower, FD-0654 stays wrong (marked likely wrong, no longer an owed retry); the demo set on its recorded maps keeps every label (86 right, 1 flagged right, 4 asked of 91); 36 of its rows change, 20 of them bodies missing from the records on main as well (the base misses the same 20: the reference was kept on 2026-12-08 and later changes moved those bodies without keeping it), and five marks move among right answers (three up to very likely correct, two down to likely correct). Every new body recorded and every reference kept.
+
 ## No figure takes a money column and its own conversion. The Chrome gate's one wrong answer of release bc85f775 (1,620 for 810); no answer moved on the gate sets or the dev sets (2026-12-11)
 
 Release bc85f775's Chrome gate, in an existing conversation, answered customer-orders "total amount of GBP orders in

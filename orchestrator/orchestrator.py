@@ -16,6 +16,7 @@ The model receives schema/intent context and interpretation status; factual pres
 """
 from __future__ import annotations
 
+import asyncio
 import csv
 import io
 import json
@@ -307,6 +308,18 @@ def _model_feedback(shaped):
 
 def _question_words(value: str) -> tuple[str, ...]:
     return tuple(re.findall(r"[^\W_]+", str(value).casefold(), re.UNICODE))
+
+
+def _prefetched_question(user_message: str) -> str | None:
+    """The person's message as the engine reads it ahead of the turn's query (engine/server.py start_prefetch): a
+    message of three words or more, the length at which the model's query is the person's own words
+    (``_verbatim_standalone``); None for a shorter one, which the model restates."""
+    if len(_question_words(user_message)) < 3:
+        return None
+    try:
+        return validate_question(user_message)
+    except RequestValidationError:
+        return None
 
 
 def _verbatim_standalone(question: str, user_message: str) -> str:
@@ -650,6 +663,16 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
         forced_analysis, forced_question = _recalculation_target(
             user_message, catalog, analysis_override,
         )
+        # The person's question, read by the engine beside the model's first round (engine/server.py start_prefetch):
+        # the round's query in the same words finds the reading made, where the two ran one after the other (1.9 s and
+        # 2.3 s at the median, 2026-12-01 to 12-07). Only on a conversation that exists: a prefetch records nothing.
+        prefetching = None
+        typed = None if smalltalk or forced_analysis or retry or not conv else _prefetched_question(user_message)
+        if typed:
+            prefetching = asyncio.create_task(engine_client.call_prefetch(
+                typed, tables, conv, base_url=engine_base_url, token=bearer_token, request_id=turn_id, client=http,
+                source_hash=source_hash, active_sheet=active_sheet))
+            await asyncio.sleep(0)            # it leaves before the model's round, whatever that round awaits
         system_prompt = _system_with_catalog(catalog)
         # Each turn is a fresh intent request. A bounded explicit question context
         # replaces the assistant transcript; factual answers never leave this service.
@@ -1034,6 +1057,12 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
         finally:
             if stream_buffer is not None:
                 stream_buffer.close()             # the _emit('reply', final_text) below stays authoritative
+            if prefetching is not None:
+                # Its use was the turn's query: one the engine has not yet taken is dropped, so the reply never waits
+                # on it, and it ends before the turn's client closes.
+                if not prefetching.done():
+                    prefetching.cancel()
+                await asyncio.gather(prefetching, return_exceptions=True)
 
     _emit("reply", final_text)
     _emit("status", "done")                                  # terminal — the browser stops waiting

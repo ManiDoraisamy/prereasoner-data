@@ -254,7 +254,40 @@ def test_request_id_can_be_adopted_after_parsing():
     assert "rid=turn123_0" in out, f"the adopted id must be the one logged: {out}"
 
 
+def test_the_latency_report_joins_each_turn_to_its_engine_calls_and_checks_the_budgets():
+    """regress/latency.py: a chat turn joins the engine lines of its id (<turn>_<n>); a turn whose every call found its
+    tables prepared is warm, one that prepared or waited is first, one with no engine call is chat-only; the warm
+    budget (p50 3 s, p90 7 s) and the first question's 60 s are checked on the turns that ended ok."""
+    import contextlib
+    import io
+
+    from regress import latency
+    lines = [
+        "[timing] chat rid=t1 total_ms=2500 status=ok llm_ms=1500 engine_call_ms=900",
+        "[timing] reason rid=t1_0 total_ms=900 prepared_cached=1 serve_ms=800",
+        "[timing] chat rid=t2 total_ms=40000 status=ok",
+        "[timing] reason rid=t2_0 total_ms=38000 prepare_wait_ms=30000",
+        "[timing] chat rid=t3 total_ms=1200 status=ok",
+        "[timing] chat rid=t4 total_ms=90000 status=error",
+        "[timing] reason rid=t4_0 total_ms=89000 prepare_table_ms=80000",
+    ]
+    turns = latency.turns(lines)
+    assert {rid: latency.kind_of(turn) for rid, turn in turns.items()} == {"t1": "warm", "t2": "first", "t3": "chat-only", "t4": "first"}
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        held = latency.report(lines)
+    assert held, out.getvalue()
+    slow = lines + ["[timing] chat rid=t5 total_ms=61000 status=ok", "[timing] reason rid=t5_0 total_ms=60000 prepared_computed=1"]
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert not latency.report(slow), "a first question over 60 s passed"
+        warm = [f"[timing] chat rid=w{n} total_ms={8000 if n % 2 else 1000} status=ok" for n in range(10)]
+        warm += [f"[timing] reason rid=w{n}_0 total_ms=500 prepared_cached=1" for n in range(10)]
+        assert not latency.report(warm), "warm turns at p90 8 s passed"
+    print("PASS: the latency report joins each turn to its engine calls and checks the budgets")
+
+
 TESTS = [
+    test_the_latency_report_joins_each_turn_to_its_engine_calls_and_checks_the_budgets,
     test_nested_spans_are_not_double_counted,
     test_repeated_span_reports_count_and_sum,
     test_line_is_emitted_for_a_failed_request,

@@ -104,6 +104,10 @@ class _HTTP:
     async def __aexit__(self, *_args):
         return False
 
+    async def post(self, *_args, **_kwargs):
+        """The engine's answer to a prefetch (engine/server.py start_prefetch) that it did not start."""
+        return SimpleNamespace(status_code=202, json=lambda: {"prefetch": False})
+
 
 async def _run(status: str, *, fail_presentation=False, use=None, query_input=None,
                user_message=None, tables=None, catalog=None, analysis_override=None, shaped_extra=None,
@@ -1980,7 +1984,59 @@ def test_the_chat_waits_for_the_engine_as_long_as_an_engine_reply_takes():
     # both within their services' request timeouts: tests/test_release.py, which reads the terraform
 
 
+def test_the_typed_question_is_read_ahead_beside_the_first_model_round():
+    """A chat turn ran its model's first round (1.9 s at the median) and only then the engine's reading of the query it
+    chose (2.3 s), one after the other (production, 2026-12-01 to 12-07). The person's question of three words or more
+    is sent to the engine as a prefetch when the turn begins, on the conversation that exists, so a query in the same
+    words finds the reading made (engine/server.py start_prefetch). Negative: a short message the model restates, an
+    acknowledgement, a retry and a turn with no conversation yet send none."""
+    sent = []
+
+    async def prefetch(question, tables, conversation, **kwargs):
+        sent.append((question, conversation, kwargs.get("active_sheet"), kwargs.get("client")))
+        return True
+
+    question = "total amount by customer tier"
+    query = {"question": question, "action": "create", "slug": "tier_totals"}
+    with patch.object(orchestrator.engine_client, "call_prefetch", prefetch):
+        _result, _model_calls, engine_calls = asyncio.run(_run("answered", catalog=[], user_message=question,
+                                                               query_input=query, active_sheet="orders"))
+        assert [(typed, conversation, tab) for typed, conversation, tab, _client in sent] == [(question, "c_test", "orders")]
+        assert engine_calls and engine_calls[0][0][0] == question, "the query in the same words follows it"
+        assert isinstance(sent[0][3], _HTTP), "on the turn's own client, so the query reaches the same instance"
+        for message, options in (("average?", {"catalog": []}), ("thanks!", {"catalog": []}),
+                                 (question, {"catalog": [], "retry": True}), (question, {"catalog": None})):
+            sent.clear()
+            asyncio.run(_run("answered", user_message=message, query_input=query, **options))
+            assert sent == [], (message, options)
+    print("PASS: the typed question is read ahead beside the first model round")
+
+
+def test_a_prefetch_the_engine_has_not_taken_never_holds_the_reply():
+    """The turn waited for its prefetch before emitting the reply: an engine slow to take it (an instance busy, its
+    10 s timeout) held a finished answer up to 10 s. A prefetch is worth something only before the turn's query, so
+    one still pending when the turn ends is dropped."""
+    import time
+    began = []
+
+    async def prefetch(question, tables, conversation, **kwargs):
+        began.append(time.monotonic())
+        await asyncio.sleep(30)
+        return True
+
+    question = "total amount by customer tier"
+    query = {"question": question, "action": "create", "slug": "tier_totals"}
+    with patch.object(orchestrator.engine_client, "call_prefetch", prefetch):
+        start = time.monotonic()
+        result, _model_calls, engine_calls = asyncio.run(_run("answered", catalog=[], user_message=question, query_input=query))
+        seconds = time.monotonic() - start
+    assert began and engine_calls, "the prefetch was sent and the query still ran"
+    assert seconds < 5, f"the reply waited {seconds:.1f} s on a prefetch the engine had not taken"
+    print("PASS: a prefetch the engine has not taken never holds the reply")
+
+
 TESTS = [
+    test_a_prefetch_the_engine_has_not_taken_never_holds_the_reply,
     test_the_chat_waits_for_the_engine_as_long_as_an_engine_reply_takes,
     test_the_tab_on_screen_reaches_every_engine_call,
     test_a_warned_answer_says_so_by_its_mark_and_a_retry_reaches_the_engine,
@@ -2014,6 +2070,7 @@ TESTS = [
     test_recalculation_identity_and_scalar_presentation_are_grounded,
     test_terminal_facts_preserve_signs_and_ignore_every_model_claim,
     test_a_recalculation_answered_from_memory_still_reaches_the_engine,
+    test_the_typed_question_is_read_ahead_beside_the_first_model_round,
     test_an_engine_clarification_the_conversation_settles_is_answered,
     test_an_engine_clarification_is_settled_at_most_once,
     test_a_result_is_presented_on_its_own_in_a_continued_conversation,

@@ -160,7 +160,7 @@ function renderChips(){
   $('chips').innerHTML=SHEETS.map((s,i)=>'<span class=chip role=button tabindex=0 data-i="'+i+'" title="Preview '+escAttr(s.filename||s.name)+'"><span class=ic aria-hidden=true><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"></rect><path d="M2.5 6h11M6 2.5v11"></path></svg></span><span class=nm>'+esc(s.name)+'</span><button class=chipx type=button aria-label="Remove '+escAttr(s.name)+'" title="Remove">&times;</button></span>').join('');
   [...$('chips').querySelectorAll('.chip')].forEach(el=>el.onclick=e=>{if(!e.target.closest('.chipx'))openPreview(+el.dataset.i);});
   [...$('chips').querySelectorAll('.chip')].forEach(el=>el.onkeydown=e=>{if(!e.target.closest('.chipx')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPreview(+el.dataset.i);}});
-  [...$('chips').querySelectorAll('.chipx')].forEach(el=>el.onclick=e=>{e.stopPropagation();const chip=el.closest('.chip');SHEETS.splice(+chip.dataset.i,1);isSample=false;renderChips();});
+  [...$('chips').querySelectorAll('.chipx')].forEach(el=>el.onclick=e=>{e.stopPropagation();const chip=el.closest('.chip');SHEETS.splice(+chip.dataset.i,1);isSample=false;renderChips();syncPicked();});
 }
 function openPreview(i){
   const s=SHEETS[i], p=parseCSV(s.data);
@@ -217,6 +217,27 @@ const RESTORED=(async()=>{
   renderChips();
 })();
 function baseName(n){return (n||'').replace(/\.(csv|tsv|txt|xlsx|xlsm|xls)$/i,'');}
+// Picked sheets go to a conversation at once when the person is signed in (syncSheets), so the engine prepares them
+// while the question is typed: the 2 MB file's first question waited 70 to 147 s on its preparation, begun only at
+// Ask (production, 2026-12-01 to 12-07). Ask keeps that conversation while its sheets are the ones sent.
+let EARLY_SYNC=null;
+function sheetHasRows(s){return s.data.trim().split(/\r?\n/).filter(Boolean).length>=2;}
+function syncPicked(){
+  if(isSample||!window.__uid||!window.ensureToken||!SHEETS.length||!SHEETS.every(sheetHasRows))return;
+  const before=EARLY_SYNC;
+  EARLY_SYNC=(async()=>{
+    const fingerprint=await sheetsFingerprint();
+    const prior=before?await before.catch(()=>null):null;
+    if(prior&&prior.fingerprint===fingerprint)return prior;
+    const source=await syncSheets(await window.ensureToken(),prior?prior.conversation_id:'','',fingerprint);
+    return Object.assign({fingerprint},source);
+  })();
+  EARLY_SYNC.catch(()=>{});
+}
+async function syncedConversation(valid){
+  if(!EARLY_SYNC||valid.length!==SHEETS.length)return null;
+  try{const sent=await EARLY_SYNC;return sent&&sent.fingerprint===await sheetsFingerprint()?sent:null;}catch(_){return null;}
+}
 function addSheet(name,data,kind){if(isSample){SHEETS=[];isSample=false;clearDemoQuestion();}SHEETS.push({name:name,data:data,source:{kind:kind||'csv'}});}
 $('file').addEventListener('change',async function(e){     // CSV/TSV read as text; .xlsx/.xls parsed client-side -> ONE table per worksheet (FK-joinable like multi-CSV)
   const files=[...e.target.files]; if(!files.length)return;
@@ -242,7 +263,7 @@ $('file').addEventListener('change',async function(e){     // CSV/TSV read as te
     if(next.length>UPLOAD_LIMITS.sheets)throw new Error('Attach at most 8 tables.');
     if(next.reduce((n,s)=>n+s.data.length,0)>UPLOAD_LIMITS.totalChars)throw new Error('The combined tables are too large.');
     if(isSample)clearDemoQuestion();
-    SHEETS=next; isSample=false; renderChips();
+    SHEETS=next; isSample=false; renderChips(); syncPicked();
   }catch(err){
     if(batch!==UPLOAD_BATCH)return;
     UPLOAD_ERROR='Upload failed: '+((err&&err.message)||err)+' Choose files again to continue.';
@@ -259,9 +280,10 @@ $('f').addEventListener('submit',async function(e){
   const q=$('q').value.trim();
   if(isSample){ try{ await DEMO_LOAD; }catch(_){} }        // a fast Ask must not race the demo fetch
   if(UPLOAD_PENDING||UPLOAD_ERROR)return;
-  const valid=SHEETS.filter(s=>s.data.trim().split(/\r?\n/).filter(Boolean).length>=2);
+  const valid=SHEETS.filter(sheetHasRows);
   if(!valid.length){$('err').textContent='Attach at least one CSV or Excel file with a header row and a data row.';return;}
   if(!q){$('err').textContent='Type a question about your table.';return;}
+  const synced=await syncedConversation(valid);
   try{                          // ALL sheets -> /reason (view-stacking composition; delegates plain/world queries to the world path)
     await SHEET_HANDOFF.put(SS.TABLES,valid);
     await SHEET_HANDOFF.put(SS.HOME_DRAFT,valid);
@@ -276,6 +298,7 @@ $('f').addEventListener('submit',async function(e){
     // newConversation() does. Leaving pr_orch_history behind leaked every prior conversation's transcript
     // into the new one's /chat body until it crossed the server's history cap -> 413 on every submit.
     ['pr_conversation_id','pr_orch_history','pr_conv_state'].forEach(k=>sessionStorage.removeItem(k));
+    if(synced)sessionStorage.setItem('pr_conversation_id',synced.conversation_id);   // the sheets sent when picked
     sessionStorage.setItem(SS.PENDING_Q,q);
     sessionStorage.setItem(SS.ENTRY_ROUTE,location.pathname||'/');
   }catch(_){}
@@ -413,7 +436,7 @@ async function requireHomeAuthAction(action){
 window.requireHomeAuthAction=requireHomeAuthAction;
 const pendingAction=sessionStorage.getItem(SS.AUTH_ACTION);
 if(pendingAction==='ask'||pendingAction==='google-sheets') await requireHomeAuthAction(pendingAction);
-else try{await auth.authStateReady();if(auth.currentUser)showSignedIn(auth.currentUser);}catch(_){}
+else try{await auth.authStateReady();if(auth.currentUser){showSignedIn(auth.currentUser);await RESTORED;syncPicked();}}catch(_){}
 login.addEventListener('click',async()=>{
   login.disabled=true;login.textContent='Signing in…';
   try{if(await ensureSignedIn())showSignedIn(auth.currentUser);else{login.disabled=false;login.textContent='Login';}}

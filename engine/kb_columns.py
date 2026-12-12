@@ -339,11 +339,10 @@ class KbColumns:
             known = {text: self._scored[text] for text in texts if text in self._scored}
         missing = sorted(set(texts) - set(known))
         if missing:
+            import torch
             from engine import request_timing
             from engine.program.stock import stock_reader
-            import torch
-            with torch.inference_mode():
-                distinct, vectors = stock_reader().backbone.encode_texts(missing, max_tokens=HEAD_TOKENS, batch=16)
+            distinct, vectors = stock_reader().forward(missing, max_tokens=HEAD_TOKENS, batch=16)
             request_timing.count("kb_head_texts", len(distinct))
             vectors = torch.nn.functional.normalize(vectors.float(), dim=-1).numpy()
             rows = 1.0 / (1.0 + np.exp(-np.clip(vectors @ self.weight + self.bias, -60, 60)))

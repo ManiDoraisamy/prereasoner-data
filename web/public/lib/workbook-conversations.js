@@ -46,18 +46,24 @@ async function settleUploadRecord(){
   last.fingerprint=await sheetsFingerprint();
   try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify(last));}catch(_){}
 }
-async function uploadedSource(token,question,force){
-  const fingerprint=await sheetsFingerprint(),cid=convId(),last=uploadRecord();
-  if(!force&&last&&last.cid===cid&&last.sourceHash&&last.fingerprint===fingerprint)
-    return {conversation_id:cid,source_hash:last.sourceHash};
+// The one upload of the sheets to a conversation (a new one when cid is empty); the engine prepares them as it
+// answers, so the home page sends them when they are picked and the first question finds them prepared.
+async function syncSheets(token,cid,question,fingerprint){
   const r=await fetch(API_BASE+'/api/conversation/sync',{method:'POST',
     headers:{'content-type':'application/json','Authorization':'Bearer '+token},
     body:JSON.stringify({id:cid||'',question:question||'',tables:SHEETS})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.conversation_id||!j.source_hash)throw new Error(j.error||('the sheets could not be uploaded (HTTP '+r.status+')'));
-  setConversation(j.conversation_id);
   try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid:j.conversation_id,sourceHash:j.source_hash,fingerprint}));}catch(_){}
   return {conversation_id:j.conversation_id,source_hash:j.source_hash};
+}
+async function uploadedSource(token,question,force){
+  const fingerprint=await sheetsFingerprint(),cid=convId(),last=uploadRecord();
+  if(!force&&last&&last.cid===cid&&last.sourceHash&&last.fingerprint===fingerprint)
+    return {conversation_id:cid,source_hash:last.sourceHash};
+  const source=await syncSheets(token,cid,question,fingerprint);
+  setConversation(source.conversation_id);
+  return source;
 }
 function currentSourceInfo(){try{return JSON.parse(sessionStorage.getItem(SS.SOURCE_INFO)||'{}')||{};}catch(_){return {};}}
 // Give the live conversation a stable, shareable URL: /reason/<conversationId>. Persists the id + rewrites the

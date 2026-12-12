@@ -162,6 +162,36 @@ MAX_GENERATE_ROWS = 250
 MAX_GENERATE_COLS = 32
 MAX_GENERATE_CHARS = 256 * 1024
 WORLD_RATE = SlidingWindowLimiter(limit=30, window_seconds=60)
+# The prefetches an instance reads at once (KnowledgeReasoner.prefetch); one beyond them is not started, and its
+# question is read by the request that asks it.
+PREFETCHES = threading.BoundedSemaphore(2)
+
+
+def start_prefetch(tabs, question, conversation, as_of=None, active_sheet=None, use=None) -> bool:
+    """Read ``question`` over ``tabs`` in a thread of its own, after the request that sent it was answered; False when
+    the instance reads as many already. Its [timing] line is the request's id with ``-prefetch`` after it."""
+    if not PREFETCHES.acquire(blocking=False):
+        return False
+    rid = f"{request_timing.request_id() or uuid.uuid4().hex[:12]}-prefetch"
+
+    def run():
+        from engine import request_deadline
+        from engine.deterministic.context import analysis_execution_context
+        token, deadline = request_timing.begin(rid), request_deadline.begin()
+        failed = None
+        try:
+            with analysis_execution_context(None, conversation, execution_mode=use):
+                MODEL.prefetch(tabs, question, as_of=as_of, active_sheet=active_sheet)
+        except Exception as error:                   # noqa: BLE001 - the request that asks it reads the question
+            failed = type(error).__name__
+        finally:
+            request_timing.emit("prefetch", error=failed)
+            request_deadline.end(deadline)
+            request_timing.end(token)
+            PREFETCHES.release()
+
+    threading.Thread(target=run, name="prefetch", daemon=True).start()
+    return True
 # A /api/reason or /api/knowledge request repeated with the jobId of one that already ran is
 # answered with that request's response (engine.request_replay.DurableResponseReplay).
 from engine.request_replay import DurableResponseReplay, ReplayConflict
@@ -938,6 +968,15 @@ class H(BaseHTTPRequestHandler):
                 emit = emitter(uid, req.get("jobId"))
                 stream_final(emit, res)
                 self._send(200, json_dumps(res)); return
+            if req["prefetch"]:
+                # The typed question, read ahead of the chat model's query in the same words (KnowledgeReasoner.prefetch):
+                # answered at once and read in the background. Not where the enrichment states keys: its question is read
+                # on another path.
+                started = (not (enrichment is not None and enrichment.used)
+                           and start_prefetch(tabs, req["question"], conv, req.get("as_of"),
+                                              table_name(req["active_sheet"]) if req.get("active_sheet") else None,
+                                              req.get("use")))
+                self._send(202, json_dumps({"prefetch": started})); return
             provenance_context = ProvenanceContext(
                 tabs, uploaded_count=uploaded_count, reference_count=reference_count,
                 enrichment=enrichment, dataset_semantics=semantics,
@@ -1190,6 +1229,11 @@ def main():
 
     if os.environ.get("REQUIRE_CURRENT_SCHEMA") == "1":
         startup_phase("database schema", require_current_schema)   # first: a stale database fails fast
+    # The model worker's forward passes (engine/compute.py) run on as many threads as the instance has CPUs: its cgroup
+    # quota on Cloud Run, which the machine's CPU count torch reads by default can exceed.
+    import torch
+    from engine.compute import cpu_threads
+    torch.set_num_threads(cpu_threads())
     MODEL = startup_phase("world reasoner", KnowledgeReasoner)
     from engine.enrichment import (
         EnrichmentRuntime,

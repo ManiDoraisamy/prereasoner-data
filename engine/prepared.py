@@ -47,7 +47,7 @@ import time
 import uuid
 import zlib
 from collections import OrderedDict
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -57,6 +57,7 @@ from pathlib import Path
 import numpy as np
 
 from engine import request_timing
+from engine.compute import background
 from engine.numeric import canonical_decimal, register_sqlite_decimal, sqlite_numeric
 
 # The preparation's own format. Raise it whenever what a preparation holds, or how it is computed, changes: a
@@ -98,8 +99,9 @@ def mapping_name(source_table, source_column, target_table, target_column) -> st
     """The mapping of ``source_table``'s ``source_column`` into ``target_table``'s ``target_column``: Orders_Product-Product_Name,
     Orders_City-city_qid (a name SQL double-quotes)."""
     return f"{source_table}_{source_column}-{target_table}_{target_column}"
-# The stored form of a table's stock-reading vectors. Raise it whenever what the record holds changes.
-VECTORS_FORMAT = 1
+# The stored form of a table's stock-reading vectors. Raise it whenever what the record holds changes. 2: each text's
+# vector computed at its bucket's fixed shape (engine/named/backbone.py), the text's alone.
+VECTORS_FORMAT = 2
 # How many SQLite VM steps run between two checks of the request's deadline.
 DEADLINE_STEPS = 20_000
 
@@ -861,10 +863,12 @@ class RequestDatabase:
     def answered(self, key, question, compute):
         """``compute()``, the own-data path's answer to ``question`` over the workbook ``key``, once per request: the
         compose probe, the delegate and the world path's checks that ask one question share one set of Decisions
-        calls."""
+        calls. A served request's is kept by the process (``kept_reading``) under the workbook's identity, the question
+        and the tab in view."""
         slot = (key, question)
         if slot not in self._answers:
-            self._answers[slot] = compute()
+            self._answers[slot] = (kept_reading((key, question, self.active_sheet), compute) if self.served
+                                   else compute())
         return self._answers[slot]
 
     # ---- the knowledgebase part ----
@@ -1118,6 +1122,51 @@ def scratch_database():
 # The own-data path's workbook
 # ---------------------------------------------------------------------------------------------------------------
 
+# The own-data readings this process made for served requests: (workbook identity, question, tab in view) -> the
+# path's answer. A workbook's identity is its content's and its links' (prepared_workbook, connected_workbook), so a
+# kept reading is the one the same question would get again: a second request for it on this instance reads the
+# first's, or waits for it while it runs, and makes no Decisions call.
+READINGS_KEPT = 256
+_READINGS: OrderedDict = OrderedDict()
+_READINGS_LOCK = threading.Lock()
+_READING: dict = {}                             # slot -> set when its reading in progress ends
+
+
+def kept_reading(slot, compute):
+    """``compute()`` for ``slot``, once per process: kept, or computed while another request's computation of it is
+    waited for. A reading made while a Decisions call went unanswered (engine/llm.py ``unanswered``) is not kept."""
+    from engine.llm import unanswered
+    from engine.request_deadline import remaining
+    while True:
+        with _READINGS_LOCK:
+            if slot in _READINGS:
+                _READINGS.move_to_end(slot)
+                request_timing.count("reading_kept")
+                return _READINGS[slot]
+            running = _READING.get(slot)
+            owner = running is None
+            if owner:
+                running = _READING[slot] = threading.Event()
+        if not owner:
+            left = remaining()                  # raises once the request's budget is spent
+            with request_timing.span("reading_wait"):
+                running.wait(timeout=min(120.0, left) if left is not None else 120.0)
+            continue
+        try:
+            before = unanswered()
+            value = compute()
+            if unanswered() == before:
+                with _READINGS_LOCK:
+                    _READINGS[slot] = value
+                    while len(_READINGS) > READINGS_KEPT:
+                        _READINGS.popitem(last=False)
+            return value
+        finally:
+            with _READINGS_LOCK:
+                _READING.pop(slot, None)
+            running.set()
+
+
 _WORKBOOKS: OrderedDict = OrderedDict()      # workbook identity -> (its preparation, its cells), oldest use first
 _WORKBOOKS_LOCK = threading.Lock()
 _PREPARING: dict[str, threading.Event] = {}     # workbook identity -> set when its preparation in progress ends
@@ -1369,16 +1418,23 @@ def preparations():
 
 
 def read_stored_records(conversation, keys, version) -> dict[str, bytes]:
-    """The records ``conversation`` keeps in chat.prepared_table under ``keys`` at ``version``, by key."""
+    """The records kept in chat.prepared_table under ``keys`` at ``version``, by key: ``conversation``'s own, else the
+    newest another conversation of its owner keeps. A key is the content's (``table_key``, ``vectors_key``), so the same
+    sheets opened in a new chat are prepared already; they were prepared again for every chat, the 2 MB file's 70 to
+    147 s each time (2026-12-11)."""
     if not conversation or not keys:
         return {}
     from engine.pg import _pg
     connection = _pg()
     try:
         cursor = connection.cursor()
-        cursor.execute('SELECT table_key, record FROM "chat"."prepared_table" '
-                       'WHERE conversation_id = %s AND table_key = ANY(%s) AND preparation_version = %s',
-                       (conversation, list(keys), version))
+        cursor.execute('SELECT DISTINCT ON (kept.table_key) kept.table_key, kept.record FROM "chat"."prepared_table" kept '
+                       'WHERE kept.table_key = ANY(%s) AND kept.preparation_version = %s AND (kept.conversation_id = %s '
+                       'OR kept.conversation_id IN (SELECT theirs.conversation_id FROM "chat"."user_conversation" mine '
+                       'JOIN "chat"."user_conversation" theirs ON theirs.user_id = mine.user_id '
+                       'WHERE mine.conversation_id = %s)) '
+                       'ORDER BY kept.table_key, (kept.conversation_id = %s) DESC, kept.prepared_at DESC',
+                       (list(keys), version, conversation, conversation, conversation))
         rows = cursor.fetchall()
         connection.commit()
     finally:
@@ -1565,7 +1621,12 @@ def prepare_sheets_in_background(resolver, tables, conversation, vectors=True):
         token = request_timing.begin(rid)
         failed = None
         try:
-            prepare_sheets(resolver, tables, conversation, vectors)
+            # A sync's preparation is BACKGROUND model work (engine/compute.py): a question on the instance meanwhile
+            # is encoded first, and a text it needs that this work is encoding is raised to the question's
+            # (engine/program/stock.py StockReader.encode). A question's own tables' preparation, started beside its first
+            # steps, is the question's: its links wait for it.
+            with background() if vectors else nullcontext():
+                prepare_sheets(resolver, tables, conversation, vectors)
         except Exception as error:                   # noqa: BLE001 - the question prepares instead
             failed = type(error).__name__
             print(f"[prepared] background preparation skipped: {failed}", flush=True)

@@ -14,6 +14,10 @@ This reading is a shortlist: it decides which options the reading record offers 
 scores on the slots the API is not asked. The vectors of texts read before are kept (CACHE_MOST, float16), so a
 workbook's targets are encoded once per process; a synced sheet's are encoded in the background after the sync and
 kept for its conversation (engine/prepared.py keep_sheet_vectors), and a question's process reads them (hold).
+
+Every encoding runs on the process's model worker (engine/compute.py), KEEP_CHUNK texts a job, at its caller's
+priority: a question's phrases are encoded before the next chunk of a background encoding, and a question that needs
+texts a background job is still to encode raises that job to its own priority rather than encoding them again.
 """
 from __future__ import annotations
 
@@ -23,6 +27,7 @@ import numpy as np
 import torch
 
 from engine import request_timing
+from engine.compute import priority, worker
 from engine.named.backbone import TextBackbone, load_backbone, question_words
 from engine.named.names import CLOSED_HEADS, NONE
 from engine.named.reader import NamedReading, QuestionRead
@@ -72,33 +77,97 @@ def workbook_targets(catalog: Catalog) -> dict[str, tuple[list[Target], list[tup
     return {table.id: (targets, [target.coordinates() for target in targets]) for table in catalog.tables for targets in (bounded[table.id],)}
 
 
+class _Chunk:
+    """Texts one worker job encodes, the vectors it found, and whether it is done."""
+
+    __slots__ = ("texts", "job", "vectors", "done", "error")
+
+    def __init__(self, texts: list[str]):
+        self.texts = texts
+        self.job = None
+        self.vectors: dict[str, np.ndarray] = {}
+        self.done = threading.Event()
+        self.error: BaseException | None = None
+
+    def wait(self) -> None:
+        self.done.wait()
+        if self.error is not None:
+            raise self.error
+
+
 class StockReader:
     """Stock bge-m3 similarity beside the word reader. One per process (stock_reader); questions served at once share
-    it, so its cache is read and written under one lock."""
+    it: its cache and the texts in flight are read and written under one lock, which no forward pass holds."""
 
     def __init__(self, backbone: TextBackbone):
         self.backbone = backbone
         self.cache: dict[str, np.ndarray] = {}
         self.generation = 0        # raised each time the cache is cleared, so what was held into it is held again
         self._lock = threading.Lock()
+        self._flight: dict[str, _Chunk] = {}       # a text being encoded -> its chunk
+
+    def _encode_chunk(self, chunk: _Chunk) -> None:
+        """One job on the model worker: a chunk's texts encoded and kept."""
+        try:
+            with torch.inference_mode():
+                distinct, vectors = self.backbone.encode_texts(chunk.texts, max_tokens=TEXT_TOKENS, batch=ENCODE_BATCH)
+            request_timing.count("stock_encoded", len(distinct))
+            vectors = torch.nn.functional.normalize(vectors, dim=-1).numpy().astype(np.float16)
+            chunk.vectors = dict(zip(distinct, vectors))
+            with self._lock:
+                self.cache.update(chunk.vectors)
+        except BaseException as error:              # noqa: BLE001 - handed to every waiter
+            chunk.error = error
+        finally:
+            with self._lock:
+                for text in chunk.texts:
+                    if self._flight.get(text) is chunk:
+                        del self._flight[text]
+            chunk.done.set()
 
     def encode(self, texts: list[str]) -> np.ndarray:
         """Unit vectors of texts, [len(texts), dim] float32, read through the cache (stored as float16)."""
+        if not texts:
+            return np.zeros((0, self.backbone.dim), np.float32)
+        at = priority()
+        distinct = list(dict.fromkeys(texts))
         with self._lock:
-            missing = [text for text in dict.fromkeys(texts) if text not in self.cache]
-            if missing:
-                if len(self.cache) + len(missing) > CACHE_MOST:
-                    self.cache.clear()
-                    self.generation += 1
-                    missing = list(dict.fromkeys(texts))
+            if len(self.cache) + len(distinct) > CACHE_MOST:
+                self.cache.clear()
+                self.generation += 1
+            found = {text: self.cache[text] for text in distinct if text in self.cache}
+            theirs = list({id(chunk): chunk for text in distinct if text not in found
+                           for chunk in (self._flight.get(text),) if chunk is not None}.values())
+            new = [text for text in distinct if text not in found and text not in self._flight]
+            mine = [_Chunk(new[start:start + KEEP_CHUNK]) for start in range(0, len(new), KEEP_CHUNK)]
+            for chunk in mine:
+                for text in chunk.texts:
+                    self._flight[text] = chunk
+        for chunk in mine:
+            chunk.job = worker().submit(lambda chunk=chunk: self._encode_chunk(chunk), at)
+        for chunk in theirs:
+            if chunk.job is not None:
+                worker().raise_to(chunk.job, at)
+        for chunk in (*mine, *theirs):
+            chunk.wait()
+            found.update((text, chunk.vectors[text]) for text in chunk.texts if text in chunk.vectors)
+        return np.stack([found[text] for text in texts]).astype(np.float32)
+
+    def forward(self, texts: list[str], *, max_tokens: int, batch: int) -> tuple[list[str], torch.Tensor]:
+        """(the distinct texts sorted as the backbone sorts them, their raw vectors) at another token limit than the
+        reading's, read on the model worker ``batch`` texts a job and kept nowhere: what the typed column head reads
+        (engine/kb_columns.py)."""
+        distinct = sorted(set(texts), key=lambda text: (len(text), text))
+        jobs = []
+        for start in range(0, len(distinct), batch):
+            part = distinct[start:start + batch]
+
+            def run(part=part):
                 with torch.inference_mode():
-                    distinct, vectors = self.backbone.encode_texts(missing, max_tokens=TEXT_TOKENS, batch=ENCODE_BATCH)
-                request_timing.count("stock_encoded", len(distinct))
-                vectors = torch.nn.functional.normalize(vectors, dim=-1).numpy().astype(np.float16)
-                self.cache.update(zip(distinct, vectors))
-            if not texts:
-                return np.zeros((0, self.backbone.dim), np.float32)
-            return np.stack([self.cache[text] for text in texts]).astype(np.float32)
+                    return self.backbone.encode_texts(part, max_tokens=max_tokens, batch=batch)[1]
+            jobs.append(worker().submit(run))
+        vectors = [job.wait() for job in jobs]
+        return distinct, (torch.cat(vectors) if vectors else torch.zeros((0, self.backbone.dim)))
 
     def text_tokens(self, texts: list[str]) -> list[int]:
         """Each text's tokens as encode reads it."""
@@ -115,18 +184,17 @@ class StockReader:
                 for _name, tensor in list(module.named_parameters(recurse=False)) + list(module.named_buffers(recurse=False)):
                     if tensor is not None:
                         tensor.data = tensor.data.clone()
-        with torch.inference_mode():
-            lengths = [" ".join(["warm"] * words) for words in range(1, TEXT_TOKENS + 1)]
-            self.backbone.encode_texts(lengths, max_tokens=TEXT_TOKENS, batch=ENCODE_BATCH)
-            self.backbone.encode_texts(lengths[:1], max_tokens=TEXT_TOKENS, batch=ENCODE_BATCH)
+
+        def run():
+            with torch.inference_mode():
+                lengths = [" ".join(["warm"] * words) for words in range(1, TEXT_TOKENS + 1)]
+                self.backbone.encode_texts(lengths, max_tokens=TEXT_TOKENS, batch=ENCODE_BATCH)
+        worker().run(run)
         return self
 
     def vectors(self, texts: list[str]) -> tuple[list[str], np.ndarray]:
-        """(the distinct texts, their float16 vectors as the cache holds them), encoding those not yet read KEEP_CHUNK
-        at a time, so a question's encoding waits for one chunk of a background encoding, never all of it."""
+        """(the distinct texts, their float16 vectors as the cache holds them)."""
         distinct = list(dict.fromkeys(texts))
-        for start in range(0, len(distinct), KEEP_CHUNK):
-            self.encode(distinct[start:start + KEEP_CHUNK])
         if not distinct:
             return [], np.zeros((0, self.backbone.dim), np.float16)
         return distinct, self.encode(distinct).astype(np.float16)

@@ -96,7 +96,8 @@
         }
 
         // The sheet through the web upload importer: the same header, date, duration, merge, total and
-        // formula-error rule as an upload of the same cells.
+        // formula-error rule as an upload of the same cells, each sheet sent with the import record the importer made
+        // for it (its title lines and indents), as the Excel pane and a file upload send it.
         function importGrids(workbook) {
           state.scope = workbook.scope || (state.scope === 'auto' ? 'all' : state.scope);
           var result = workbook.grids.length
@@ -109,7 +110,7 @@
           }
           state.leftOut = leftOut;
           return result.sheets.map(function (sheet) {
-            return {name: sheet.name, data: sheet.csv, source: {kind: 'google-sheets-addon',
+            return {name: sheet.name, data: sheet.csv, import: sheet.import, source: {kind: 'google-sheets-addon',
               warnings: (sheet.import && sheet.import.warnings || []).map(function (warning) { return warning.slice(0,4096); }),
               scope: {mode: state.scope, included: result.sheets.map(function (s) { return s.name; }),
                 available: workbook.availableTabs || result.sheets.map(function (s) { return s.name; })}}};

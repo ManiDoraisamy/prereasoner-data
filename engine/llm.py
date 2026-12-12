@@ -31,8 +31,9 @@ import hashlib
 import json
 import threading
 import time
-import urllib.error
-import urllib.request
+import http.client
+import ssl
+import urllib.parse
 import uuid
 from collections.abc import Iterator
 from dataclasses import dataclass, field
@@ -75,11 +76,60 @@ def available() -> bool:
 
 DECISIONS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/decisions"
 DECISIONS_MAX_OPTIONS = 255              # the endpoint's limit on one question's options
-# A call answered in 0.4 s at the median and 2.2 s at p90 over 2,655 calls (decisions-probe-20261118); a stalled call
-# is sent again rather than waited out. 429 and 5xx are sent again on the same budget, with the server's Retry-After.
-DECISIONS_TIMEOUT_SECONDS = 20.0
+# A call answered in 0.4 s at the median and 2.2 s at p90 over 2,655 calls (decisions-probe-20261118), and the served
+# reading call in 0.41 s at the median and 0.53 s at p90 (production [timing], 2026-12-01 to 12-07); a stalled call is
+# sent again rather than waited out: at 20 s a stall held a question 21 s. 429 and 5xx are sent again on the same budget,
+# with the server's Retry-After.
+DECISIONS_TIMEOUT_SECONDS = 8.0
 DECISIONS_ATTEMPTS = 4
 DECISIONS_RETRY_STATUS_CODES = (408, 429, 500, 502, 503, 504)
+# Connections to the Developer API kept open between calls, at most this many a host: a question makes four to six
+# calls in three or four rounds, and each opened its own connection (a TLS handshake each) through urlopen.
+KEPT_CONNECTIONS = 8
+_KEPT: dict[str, list[http.client.HTTPSConnection]] = {}
+_KEPT_LOCK = threading.Lock()
+_TLS = ssl.create_default_context()
+
+
+def _send(url: str, payload: bytes, headers: dict[str, str], timeout: float) -> tuple[int, str | None, bytes]:
+    """POST ``payload`` to ``url`` over a kept connection: (the status, its Retry-After, the body). A kept connection
+    the server closed meanwhile is opened again once; any other failure closes the connection and raises."""
+    parts = urllib.parse.urlsplit(url)
+    path = parts.path + (f"?{parts.query}" if parts.query else "")
+    for fresh_only in (False, True):
+        with _KEPT_LOCK:
+            idle = _KEPT.get(parts.netloc) or []
+            connection = None if fresh_only or not idle else idle.pop()
+        kept = connection is not None
+        if connection is None:
+            connection = http.client.HTTPSConnection(parts.netloc, timeout=timeout, context=_TLS)
+        connection.timeout = timeout
+        if connection.sock is not None:
+            connection.sock.settimeout(timeout)
+        try:
+            connection.request("POST", path, body=payload, headers=headers)
+            response = connection.getresponse()
+            body = response.read()
+        except (http.client.RemoteDisconnected, ConnectionResetError, BrokenPipeError):
+            connection.close()
+            if kept:
+                continue                            # the server closed a kept connection: open one
+            raise
+        except BaseException:
+            connection.close()
+            raise
+        if response.will_close:
+            connection.close()
+        else:
+            with _KEPT_LOCK:
+                idle = _KEPT.setdefault(parts.netloc, [])
+                if len(idle) < KEPT_CONNECTIONS:
+                    idle.append(connection)
+                    connection = None
+            if connection is not None:
+                connection.close()
+        return response.status, response.getheader("Retry-After"), body
+    raise ConnectionError("the connection closed")
 
 
 @dataclass(frozen=True)
@@ -118,17 +168,14 @@ def _post_developer(url: str, payload: bytes, timeout_seconds: float, attempts: 
     for attempt in range(attempts):
         budget = remaining()
         timeout = timeout_seconds if budget is None else max(0.1, min(timeout_seconds, budget))
-        request = urllib.request.Request(url, data=payload, method="POST",
-                                         headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
-                return json.loads(response.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            if exc.code not in DECISIONS_RETRY_STATUS_CODES or attempt + 1 == attempts:
-                raise LLMUnavailable(f"{label} call failed ({exc.code})") from None
-            after = exc.headers.get("Retry-After") if exc.headers else None
+            status, after, body = _send(url, payload, {"Content-Type": "application/json", "x-goog-api-key": key}, timeout)
+            if status < 300:
+                return json.loads(body.decode("utf-8"))
+            if status not in DECISIONS_RETRY_STATUS_CODES or attempt + 1 == attempts:
+                raise LLMUnavailable(f"{label} call failed ({status})")
             pause = float(after) if after and after.replace(".", "", 1).isdecimal() else wait
-        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, ValueError) as exc:
+        except (TimeoutError, ConnectionError, OSError, http.client.HTTPException, ValueError) as exc:
             if attempt + 1 == attempts:
                 raise LLMUnavailable(f"{label} call failed ({type(exc).__name__})") from None
             pause = wait

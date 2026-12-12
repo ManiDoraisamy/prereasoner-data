@@ -405,6 +405,15 @@ def validate_reason_request(req: object) -> dict:
     if not isinstance(req.get("retry", False), bool):
         raise RequestValidationError("retry must be true or false")
     normalized["retry"] = req.get("retry", False)
+    if not isinstance(req.get("prefetch", False), bool):
+        raise RequestValidationError("prefetch must be true or false")
+    normalized["prefetch"] = req.get("prefetch", False)
+    if normalized["prefetch"] and (normalized["retry"] or not normalized["conversation_id"] or req.get("analysis")
+                                   or req.get("decomposition") or req.get("dataset_ops") or normalized["jobId"]):
+        # A prefetch reads a question ahead of the request that asks it, on a conversation that exists: it records
+        # nothing, so it carries nothing to record.
+        raise RequestValidationError("a prefetch names its conversation and carries no analysis, decomposition, "
+                                     "dataset ops, job or retry")
     normalized["dataset_ops"] = _validate_dataset_ops_shape(req.get("dataset_ops"))
     try:
         from engine.decomposition import DecompositionError, validate_decomposition

@@ -671,6 +671,42 @@ def test_a_question_starts_its_tables_preparations_beside_its_first_steps():
     assert order == ["links registered", ("preparations", False), "first steps"], order
 
 
+def test_a_prefetch_reads_the_question_as_the_requests_probe_will():
+    """The chat service sends the person's typed question ahead of its model's query (engine/server.py start_prefetch).
+    The prefetch takes the request's first steps (its links, its tables' preparations started in the background) and
+    reads the question as the request's probe will (engine/decomposition.py search_probe), on a request database naming
+    the tab in view, so the query in the same words finds the reading the process kept."""
+    from types import SimpleNamespace
+
+    import engine.decomposition as decomposition
+    from engine.knowledge import KnowledgeReasoner
+
+    order = []
+
+    class World:
+        def begin_request(self):
+            order.append("began")
+
+        def link_request(self, as_of, explicit_fks):
+            order.append(("links registered", explicit_fks))
+
+    reasoner = KnowledgeReasoner.__new__(KnowledgeReasoner)
+    reasoner.qw = World()
+    tables = [{"name": "sites", "columns": ["Site"], "rows": [["A"]]}]
+    started = lambda resolver, tables_, conversation, vectors=True: order.append(("preparations", vectors))
+
+    def probe(planner, tables_, question):
+        order.append(("probe", planner is reasoner.qw, tables_ is tables, question, prepared.current_database().active_sheet))
+
+    with patch.object(prepared, "prepare_sheets_in_background", started), \
+            patch.object(prepared, "knowledge", lambda: SimpleNamespace(base=lambda: None)), \
+            patch.object(decomposition, "search_probe", probe):
+        reasoner.prefetch(tables, "how many sites", active_sheet="sites")
+    assert order == ["began", ("links registered", ()), ("preparations", False),
+                     ("probe", True, True, "how many sites", "sites")], order
+    assert prepared.current_database() is None, "the prefetch's database is closed with it"
+
+
 def test_a_background_preparation_prints_its_own_timing_line():
     """The background preparation ran in a thread, which starts in a context of its own, so the spans of its typing,
     its Decisions calls, its key head and its words reached no collector: 91 production questions waited on one from
@@ -721,7 +757,94 @@ def test_a_background_preparation_prints_its_own_timing_line():
     assert "secret_sites" not in lines[0] and "Acme" not in lines[0], lines[0]
 
 
+def test_a_new_chat_with_the_same_sheets_reads_their_kept_preparation():
+    """A preparation is kept under its content's key, but it was read only under the conversation that made it: the
+    same sheets opened in a new chat were prepared again, the 2 MB file's 70 to 147 s each time (2026-12-11). A record
+    is read from the conversation's own, else from the newest another conversation of its owner keeps; never from
+    another owner's."""
+    statements = []
+
+    class Cursor:
+        def execute(self, statement, params=None):
+            statements.append((statement, params))
+
+        def fetchall(self):
+            return [("k" * 64, b"kept")]
+
+    class Connection:
+        def cursor(self):
+            return Cursor()
+
+        def commit(self):
+            pass
+
+        def close(self):
+            pass
+
+    cid = "c_" + "5" * 32
+    with patch("engine.pg._pg", return_value=Connection()):
+        assert prepared.read_stored_records(cid, ["k" * 64], "v") == {"k" * 64: b"kept"}
+        assert prepared.read_stored_records(None, ["k" * 64], "v") == {}
+    (statement, params), = statements
+    assert statement.startswith('SELECT DISTINCT ON (kept.table_key) kept.table_key, kept.record FROM "chat"."prepared_table" kept')
+    assert ('JOIN "chat"."user_conversation" theirs ON theirs.user_id = mine.user_id '
+            'WHERE mine.conversation_id = %s') in statement, "the owner's other conversations, and only theirs"
+    assert statement.endswith('ORDER BY kept.table_key, (kept.conversation_id = %s) DESC, kept.prepared_at DESC')
+    assert params == (["k" * 64], "v", cid, cid, cid)
+
+
+def test_a_served_reading_is_made_once_and_waited_for_by_the_same_question():
+    """The chat service's model round and the engine ran one after the other (1.9 s and 2.3 s at the median,
+    2026-12-01 to 12-07); the service now starts the engine on the typed question beside the round, and the round's
+    query, in the same words, must find that reading instead of making it again. A served reading is kept by the process
+    under the workbook's identity, the question and the tab in view; a request asking it while it is made waits for it;
+    one made while a Decisions call went unanswered is not kept. A scratch database (an evaluator, a test) keeps none."""
+    import threading
+    import engine.llm as llm
+
+    prepared._READINGS.clear()
+    made, started, release = [], threading.Event(), threading.Event()
+
+    def reading(value):
+        def compute():
+            made.append(value)
+            started.set()
+            release.wait(10)
+            return value
+        return compute
+
+    got = []
+    first = threading.Thread(target=lambda: got.append(prepared.kept_reading(("wb", "total sales", None), reading("a"))))
+    first.start()
+    assert started.wait(10)
+    second = threading.Thread(target=lambda: got.append(prepared.kept_reading(("wb", "total sales", None), reading("b"))))
+    second.start()
+    time.sleep(0.1)
+    release.set()
+    first.join(10)
+    second.join(10)
+    assert got == ["a", "a"] and made == ["a"], (got, made)
+    assert prepared.kept_reading(("wb", "total sales", "Orders"), lambda: "tab") == "tab", "another tab, another reading"
+
+    def unanswered_reading():
+        with llm._UNANSWERED_LOCK:
+            llm._UNANSWERED[0] += 1
+        return "short"
+
+    assert prepared.kept_reading(("wb", "count", None), unanswered_reading) == "short"
+    assert prepared.kept_reading(("wb", "count", None), lambda: "whole") == "whole", "a short reading is not kept"
+
+    scratch = RequestDatabase()
+    try:
+        assert not scratch.served
+        assert scratch.answered("wb", "total sales", lambda: "own") == "own", "a scratch database keeps nothing"
+    finally:
+        scratch.close()
+    prepared._READINGS.clear()
+
+
 TESTS = [
+    test_a_prefetch_reads_the_question_as_the_requests_probe_will,
     test_a_question_starts_its_tables_preparations_beside_its_first_steps,
     test_a_background_preparation_prints_its_own_timing_line,
     test_a_workbook_is_prepared_once_while_requests_wait_for_it,
@@ -743,6 +866,8 @@ TESTS = [
     test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_instance,
     test_a_changed_upload_encodes_only_the_texts_new_to_it,
     test_an_upload_keeps_its_vectors_before_it_prepares_its_tables,
+    test_a_new_chat_with_the_same_sheets_reads_their_kept_preparation,
+    test_a_served_reading_is_made_once_and_waited_for_by_the_same_question,
 ]
 
 

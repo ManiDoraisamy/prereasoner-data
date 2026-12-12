@@ -110,7 +110,16 @@ class LiveQwen(nn.Module):
         self.hdim = self.qwen.config.hidden_size if hasattr(self.qwen, "config") else 896
 
     def encode(self, texts, max_len=24, grad=True, bs=96):
-        """Each text's pooled vector (``pooled_vectors``), ``bs`` texts' worth of tokens a pass."""
-        ctx = torch.enable_grad() if grad else torch.no_grad()
-        with ctx, torch.autocast(self.dev.type, dtype=torch.bfloat16, enabled=(self.dev.type == "cuda")):
-            return pooled_vectors(self.qwen, self.tok, list(texts), max_len, self.dev, budget=bs * max_len)
+        """Each text's pooled vector (``pooled_vectors``), ``bs`` texts' worth of tokens a pass. Served (no grad), the
+        pass runs on the process's model worker (engine/compute.py) at its caller's priority; a training pass, whose
+        graph its caller differentiates, runs where it is called."""
+        texts = list(texts)
+
+        def run():
+            ctx = torch.enable_grad() if grad else torch.no_grad()
+            with ctx, torch.autocast(self.dev.type, dtype=torch.bfloat16, enabled=(self.dev.type == "cuda")):
+                return pooled_vectors(self.qwen, self.tok, texts, max_len, self.dev, budget=bs * max_len)
+        if grad:
+            return run()
+        from engine.compute import worker
+        return worker().run(run)

@@ -85,17 +85,32 @@ class KnowledgeReasoner:
         again = self.retry(tables, question, active_sheet=active_sheet, as_of=as_of, explicit_fks=explicit_fks)
         return again if again.get("result") is not None or again.get("clarify") is True else response
 
-    def _serve(self, tables, question, sub, as_of=None, emit=None, explicit_fks=(), dataset_semantics=(),
-               decomposition=None):
+    def prefetch(self, tables, question, as_of=None, active_sheet=None):
+        """The own-data reading of ``question`` over ``tables``, made ahead of the request that asks it: the chat
+        service sends the typed question while its model's first round runs (engine/server.py), and the round's query in
+        the same words finds the reading the process kept (engine/prepared.py kept_reading), or waits for it, where the
+        two ran one after the other (1.9 s and 2.3 s at the median, 2026-12-01 to 12-07). It reads as the request's
+        probe reads (engine/decomposition.py search_probe), on a request database of its own, and answers nothing."""
+        from engine.decomposition import search_probe
+        with request_scope(), request_memo(), request_database(active_sheet):
+            self._begin(tables, as_of, ())
+            search_probe(self.qw, tables, question)
+
+    def _begin(self, tables, as_of, explicit_fks):
+        """A request's first steps: its memo, its links, and its tables' preparations started in the background."""
         self.qw.begin_request()             # fresh request-scoped memo for shared-knowledge lookups
         self.qw.link_request(as_of, explicit_fks)   # the own-data path's workbook gains what the request's tables reach
         if tables:
             # The tables' preparations (what their links read) start now, beside the workbook's compile and the
-            # probe, and the links wait for them (engine/prepared.py Preparations.get).
+            # probe; a reading through the knowledgebase's links waits for them (engine/prepared.py Preparations.get).
             from engine.deterministic.context import current_analysis_context
             from engine.prepared import prepare_sheets_in_background
             context = current_analysis_context()
             prepare_sheets_in_background(self.qw, tables, context.conversation_id if context else None, vectors=False)
+
+    def _serve(self, tables, question, sub, as_of=None, emit=None, explicit_fks=(), dataset_semantics=(),
+               decomposition=None):
+        self._begin(tables, as_of, explicit_fks)
         if NEAR.search(question or "") and self._asks_for_places(question):
             r = self._nearby(question)
             if r:                                                           # geo nearby handled (server emits its result)

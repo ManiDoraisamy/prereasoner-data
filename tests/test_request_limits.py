@@ -1349,7 +1349,57 @@ def test_physical_columns_obey_excel_bounds_even_without_a_declared_range():
             raise AssertionError("out-of-sheet physical address was accepted without sourceRange")
 
 
+def test_a_prefetch_is_answered_at_once_and_read_in_the_background():
+    """The chat service ran its model's first round and then the engine's reading of the query it chose, one after the
+    other (1.9 s and 2.3 s at the median, 2026-12-01 to 12-07). It now sends the typed question as a prefetch when the
+    turn begins: the engine answers at once and reads the question in a thread of its own, inside an analysis context
+    naming the conversation, so the query in the same words finds the reading kept (engine/prepared.py kept_reading).
+    A prefetch names its conversation and records nothing; an instance reads at most PREFETCHES at once."""
+    import threading
+    import time
+    from engine import server
+    from engine.deterministic.context import current_analysis_context
+
+    base = {"question": "total amount by tier", "data": "tier,amount\nGold,1\n", "conversation_id": "c_" + "7" * 32,
+            "prefetch": True}
+    assert validate_reason_request(base)["prefetch"] is True
+    assert validate_reason_request({k: v for k, v in base.items() if k != "prefetch"})["prefetch"] is False
+    for extra in ({"conversation_id": None}, {"jobId": "job-1"}, {"retry": True}, {"prefetch": "yes"},
+                  {"analysis": {"action": "create", "slug": "tier_total"}}):
+        try:
+            validate_reason_request({**base, **extra})
+            raise AssertionError(f"accepted a prefetch with {extra}")
+        except RequestValidationError:
+            pass
+
+    read, release = [], threading.Event()
+
+    class Model:
+        def prefetch(self, tabs, question, as_of=None, active_sheet=None):
+            context = current_analysis_context()
+            read.append((question, context.conversation_id if context else None, active_sheet))
+            release.wait(10)
+
+    held = server.MODEL
+    server.MODEL = Model()
+    try:
+        started = [server.start_prefetch([], "total amount by tier", base["conversation_id"], active_sheet="orders")
+                   for _ in range(server.PREFETCHES._initial_value + 1)]
+        assert started == [True] * server.PREFETCHES._initial_value + [False], started
+        release.set()
+        deadline = time.time() + 10
+        while len(read) < server.PREFETCHES._initial_value and time.time() < deadline:
+            time.sleep(0.01)
+        assert read and read[0] == ("total amount by tier", base["conversation_id"], "orders"), read
+        while not server.PREFETCHES.acquire(blocking=False) and time.time() < deadline:
+            time.sleep(0.01)
+        server.PREFETCHES.release()
+    finally:
+        server.MODEL = held
+
+
 TESTS = [
+    test_a_prefetch_is_answered_at_once_and_read_in_the_background,
     test_an_answer_leaves_nothing_to_settle,
     test_a_labels_indent_reaches_the_sheet_the_compiler_reads,
     test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_refused,

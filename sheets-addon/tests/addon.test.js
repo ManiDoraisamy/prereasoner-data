@@ -502,6 +502,11 @@ const scriptOf = addon => Object.fromEntries(Object.keys(addon)
   await opened.until(() => uploads().length === 1, 'the upload');
   equal(uploads()[0].body.tables.map(table => table.name), ['Notes', 'Stray'], 'the other tabs are sent');
   check(uploads()[0].body.tables[1].data.includes('stray'), 'with the far cell');
+  // Each sheet goes with the import record the importer made for it, as the Excel pane and a file upload send it: the
+  // engine reads its title lines over the header and its labels' indents (engine/server.py sheet_table). The sidebar
+  // sent the CSV alone until 2026-12-11, while every measurement "as the sidebar sends it" sent the record.
+  check(uploads()[0].body.tables.every(table => table.import && table.import.sourceRows && table.import.sourceSheet === table.name),
+    `each sheet with its import record: ${JSON.stringify(uploads()[0].body.tables.map(table => Object.keys(table)))}`);
   opened.ask('total amount');
   await opened.until(() => opened.thread().includes('Done.'), 'the answer');
   check(!opened.thread().includes('Not read'), 'told once');

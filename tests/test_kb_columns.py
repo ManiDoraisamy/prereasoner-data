@@ -45,7 +45,7 @@ CELLS = {"Inde": _unit([1.0, 0.25, 0.0, 0.0]),          # India by meaning: cosi
 
 
 class _Reader:
-    """The stock reader as engine/kb_columns.py reads it: encode() for cells, backbone.encode_texts() for the head."""
+    """The stock reader as engine/kb_columns.py reads it: encode() for cells, forward() for the head."""
 
     def __init__(self):
         self.encoded, self.cache = [], set()
@@ -58,6 +58,10 @@ class _Reader:
                 return list(texts), torch.tensor(np.stack([reader._vector(text) for text in texts]))
 
         self.backbone = Backbone()
+
+    def forward(self, texts, *, max_tokens, batch):
+        distinct = sorted(set(texts), key=lambda text: (len(text), text))
+        return self.backbone.encode_texts(distinct, max_tokens, batch)
 
     @staticmethod
     def _vector(text):

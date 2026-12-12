@@ -341,6 +341,33 @@ async def call_query(question: str, tables: list[dict], job_id: str | None = Non
     return shaped
 
 
+# A prefetch is answered at once (engine/server.py start_prefetch): it waits no longer than this for that answer.
+PREFETCH_TIMEOUT_SECONDS = 10.0
+
+
+async def call_prefetch(question: str, tables: list[dict], conversation_id: str, *, base_url: str | None = None,
+                        token: str | None = None, request_id: str | None = None,
+                        client: httpx.AsyncClient | None = None, source_hash: str | None = None,
+                        active_sheet: str | None = None) -> bool:
+    """Have the engine read ``question`` ahead of the query that will ask it (engine/knowledge.py
+    KnowledgeReasoner.prefetch): the chat turn sends the person's typed question beside its model's first round, and a
+    query in the same words finds the reading made. True when the engine started it. Never raises: a prefetch that
+    fails leaves the query to read the question itself."""
+    base = (base_url or _engine_base_url()).rstrip("/")
+    body: dict[str, Any] = ({"source_hash": source_hash} if source_hash else {"tables": tables})
+    body.update({"question": question, "conversation_id": conversation_id, "prefetch": True})
+    if active_sheet:
+        body["active_sheet"] = active_sheet
+    try:
+        async with _http(client, PREFETCH_TIMEOUT_SECONDS) as http:
+            r = await http.post(f"{base}/api/reason", json=body, headers=_headers(token, request_id),
+                                timeout=PREFETCH_TIMEOUT_SECONDS)
+        return r.status_code == 202 and bool(r.json().get("prefetch"))
+    except (httpx.HTTPError, ValueError) as error:
+        request_timing.count(f"prefetch_{type(error).__name__}")
+        return False
+
+
 def owes_retry(shaped: Any) -> bool:
     """Whether an engine answer is owed the retry: it was served very likely wrong (engine/tables.py owes_retry), with
     its likeliest reading or, where the path listed nothing, with none (its status is then an error)."""
