@@ -85,7 +85,8 @@ class Item:
     grade: Callable[[list], bool]
     alternate: Callable[[list], bool] | None
     links: list[dict]
-    program: str = ""
+    program: str = ""      # the program the set's gold was computed by, where it has one (fresh dev's pandas)
+    answer: str = ""       # its gold, as the set states it: what a teacher shown the program is told it computes
 
 
 def datasets() -> Path:
@@ -778,7 +779,8 @@ def fresh_dev() -> list[Item]:
             also = (lambda rows, t=answer_type, others=others: any(fresh_agree(t, fresh_answer(list(rows), t), other) for other in others)) if others else None
             items.append(Item(f"fd/{row['id']}", row["question"], row["workbook_file"], row["domain"], row["kind"], "gold",
                               _fresh_loader(row["workbook_file"]),
-                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), also, []))
+                              lambda rows, t=answer_type, g=gold: fresh_agree(t, fresh_answer(list(rows), t), g), also, [],
+                              program=row["program"], answer=str(gold)))
     return items
 
 

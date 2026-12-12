@@ -175,11 +175,91 @@ def test_a_model_alone_reads_each_question_on_its_own_payload():
     assert all(tables is None and isinstance(error, ValueError) for _, tables, error in refused)
 
 
+def test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed():
+    """The taught run (--system taught): each closed question the engine builds is answered by the teacher's option at
+    TAUGHT_P and its other options share the rest, so decide() reads exactly its options; the answer is kept by the
+    body, the gold program and the prompt, so a rerun replays it and another program or prompt asks again; a question
+    with no gold program is refused before any call."""
+    import engine.llm as llm
+    from types import SimpleNamespace
+    sent = []
+
+    def teacher(body, item):
+        sent.append(item.id)
+        return {"answers": {"form": "o01", "measure": "none"}, "lacking": "offered", "note": "no option names Total",
+                "usage": {"promptTokenCount": 10, "candidatesTokenCount": 2}}
+
+    questions = {"form": {"instructions": "what kind", "criteria": {"o00": "agg", "o01": "rank"}},
+                 "measure": {"instructions": "which column", "criteria": {"none": "none", "o00": "Total", "o01": "Year"}}}
+    held_send, held_work, held_public = public.taught_send, public.WORK, public.PUBLIC
+    with tempfile.TemporaryDirectory() as folder:
+        public.taught_send, public.WORK, public.PUBLIC = teacher, Path(folder) / "work", Path(folder) / "public"
+        try:
+            ledger = public.Ledger("run", 5.0)
+            item = SimpleNamespace(id="fd/FD-1", question="which year had the highest total?", program="df.max()", answer="2021")
+            transport = public.Taught(ledger, "batch")
+            transport.begin(item)
+            answer = transport(llm.decisions_payload({"q": 1}, questions))
+            probabilities = {name: field["probabilities"] for name, field in answer["answers"].items()}
+            assert probabilities["form"] == {"o00": 1.0 - public.TAUGHT_P, "o01": public.TAUGHT_P}
+            assert abs(probabilities["measure"]["none"] - public.TAUGHT_P) < 1e-9 and abs(sum(probabilities["measure"].values()) - 1.0) < 1e-9
+            assert transport.notes() == [{"questions": ["form", "measure"], "lacking": "offered", "note": "no option names Total"}]
+            again = public.Taught(ledger, "batch2")
+            again.begin(item)
+            again(llm.decisions_payload({"q": 1}, questions))
+            assert sent == ["fd/FD-1"], "a recorded teacher's answer was asked again"
+            other = SimpleNamespace(**{**vars(item), "program": "df.min()"})
+            again.begin(other)
+            again(llm.decisions_payload({"q": 1}, questions))
+            assert sent == ["fd/FD-1", "fd/FD-1"], "another program replayed the first program's answer"
+            try:
+                again.begin(SimpleNamespace(**{**vars(item), "program": ""}))
+                raise AssertionError("a question with no gold program was taught")
+            except ValueError:
+                pass
+        finally:
+            public.taught_send, public.WORK, public.PUBLIC = held_send, held_work, held_public
+
+
+def test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage():
+    """taught_stages: a right answer, warned or not, is right; a listed right answer not shown is the choice; an unbuilt
+    question the taught reading builds is the reading; one it does not build is staged by what the teacher says the
+    reading call's options lack (sheet, shortlist, builder, decoder), never by another call's say; a question with no
+    taught record is unmeasured."""
+    reference = {
+        "fd/A": {"label": "right", "listed_right": [True], "level": "likely_wrong"},
+        "fd/B": {"label": "wrong", "listed_right": [False, True]},
+        "fd/C": {"label": "asked", "listed_right": [False]},
+        "fd/D": {"label": "flagged_wrong", "listed_right": [False]},
+        "fd/E": {"label": "wrong", "listed_right": []},
+        "fd/F": {"label": "asked", "listed_right": [False]},
+    }
+    reading = lambda lacking: {"questions": ["aggregate", "form", "measure"], "lacking": lacking, "note": lacking}
+    taught = {
+        "fd/C": {"engine": True, "listed_right": [True], "taught": [reading("nothing")]},
+        "fd/D": {"engine": False, "listed_right": [False], "taught": [{"questions": ["c000"], "lacking": "sheet", "note": ""}, reading("offered")]},
+        "fd/E": {"engine": False, "listed_right": [False], "taught": [reading("nothing")]},
+    }
+    import regress.run_dev_decisions as dev
+    held_reference, held_records, held_work = dev.reference, public.records, public.WORK
+    with tempfile.TemporaryDirectory() as folder:
+        dev.reference, public.WORK = (lambda name: reference), Path(folder)
+        public.records = lambda run, name, system: taught
+        try:
+            counts = public.taught_stages("freshdev", "taught-run")
+            staged = {row["id"]: row["stage"] for row in map(json.loads, (Path(folder) / "taught-run" / "freshdev" / "stages.jsonl").read_text(encoding="utf-8").splitlines())}
+        finally:
+            dev.reference, public.records, public.WORK = held_reference, held_records, held_work
+    assert staged == {"fd/A": "right", "fd/B": "choice", "fd/C": "reading", "fd/D": "shortlist", "fd/E": "decoder", "fd/F": "unmeasured"}, staged
+    assert counts["right"] == 1 and counts["unmeasured"] == 1 and sum(counts.values()) == 6
+
+
 TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
          test_the_judge_half_is_counted_from_two_reads, test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,
          test_what_production_serves_is_reported, test_the_hash_covers_the_data_files_the_engine_loads,
-         test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes, test_a_model_alone_reads_each_question_on_its_own_payload]
+         test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes, test_a_model_alone_reads_each_question_on_its_own_payload,
+         test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed, test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage]
 
 
 def main():

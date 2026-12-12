@@ -122,10 +122,13 @@ SAMPLES = PUBLIC / "samples"
 WORK = eval_sets.REPO / "regress" / "results" / "public"
 FRONTIER = ("neon", "opus", "fable", "sonnet", "haiku")     # the systems in which a model writes the query for every question
 READERS = ("neon-answer", "opus-answer", "fable-answer", "sonnet-answer", "haiku-answer")     # the systems in which a model reads the whole tables and answers, no query
-SYSTEMS = ("engine", "prereasoner", *FRONTIER, *READERS)
+# The engine's own path with its closed questions answered by a teacher shown each question's gold program (Taught):
+# the stage map's reader that knew the answer's computation. Diagnosis on sets with gold programs, never a gate.
+TAUGHT = "taught"
+SYSTEMS = ("engine", "prereasoner", TAUGHT, *FRONTIER, *READERS)
 # Our own dev sets, read by the models that write every query (the owner's table, 2026-11-29: each model alone on every row): a
 # workbook as a client sends it, every worksheet one table under its first line (run_dev_decisions.UPLOADS).
-OWN_SETS = {"freshdev": ("fd/", "sidebar"), "messy": ("messy", "grids")}
+OWN_SETS = {"freshdev": ("fd/", "sidebar"), "messy": ("messy", "grids")}     # named as the dev replay names them
 # The frozen fresh sets, by their items' id prefix: read only by regress/run_frozen.py, in totals, never by this run's --set.
 FROZEN_UPLOADS = {f"{prefix}/": "sidebar" for prefix in eval_sets.FRESH_ROOTS if prefix != "fd"}     # every fresh set but fresh dev (OWN_SETS)
 # The dev replay's samples of the two public datasets (regress/run_dev_decisions.py: 300 questions each), read by the
@@ -141,7 +144,8 @@ PRICES = {"decisions": (0.10, 0.0), "retry": (3.0, 15.0), "neon": (3.0, 15.0), "
           # Claude Sonnet 5.5 (the Claude API's price table, 2026-11-30): the frontier's cheap stand-in for progress checks
           "sonnet": (2.0, 10.0), "sonnet-answer": (2.0, 10.0),
           # Claude Haiku 5.5: 0.10 / 0.50 up to a 100K-token prompt, 0.50 / 2.50 beyond (a whole table is read at the latter)
-          "haiku": (0.10, 0.50), "haiku-answer": (0.50, 2.50)}
+          "haiku": (0.10, 0.50), "haiku-answer": (0.50, 2.50),
+          TAUGHT: (4.0, 20.0)}     # Opus 5.5, the teacher
 DATABENCH_TRAIN, DATABENCH_TRAIN_SEED = 400, 20261122
 GATE = ("wtq-fresh3", "databench-unread", "hitab-judge")     # the public sets a kept change is judged on: read in totals only
 GATE_P = 0.05     # a kept change is an accuracy gain only below this sign test p
@@ -236,6 +240,106 @@ class Recorded:
                         int(usage.get("candidatesTokenCount") or 0) + int(usage.get("thoughtsTokenCount") or 0))
         self.store.keep(digest, answer)
         return answer
+
+
+# What a teacher says a closed call's options lack for the program's computation (Taught), in the order the stage map
+# takes them when the taught reading builds no right answer either: the first a question's calls name.
+LACKING = ("sheet", "offered", "operation", "nothing")
+TAUGHT_SYSTEM = (
+    "You label how a spreadsheet question engine should read one question. The engine shows a sheet as STATE (its "
+    "tables, columns with their kinds and example cells, or what one call needs), then asks closed questions, each "
+    "with its options. You are also shown a program that computes the question's right answer from the workbook "
+    "file, and that answer. For each closed question pick the one option that matches what the program computes "
+    "(the columns it reads, the rows it keeps, the values and numbers it compares with, the operation it does); pick "
+    "none where the program does not use what the question asks about, and for a question about the listed answers, "
+    "the one that equals the right answer. Then say what the options lack, if anything, for the program's "
+    "computation: sheet (the sheet as STATE shows it is read wrong: a column, a line, a header, a total line or a "
+    "kind the program reads is missing or wrong), offered (the sheet holds what the program reads but no option of "
+    "these questions names it), operation (the program's operation, or a step of it, has no option), or nothing. "
+    "note: one short sentence on what is lacking, empty when nothing is.")
+
+
+def taught_schema(questions: dict) -> dict:
+    """The teacher's answer: one option of each closed question, what the options lack, a note."""
+    return {"type": "object", "additionalProperties": False, "required": ["answers", "lacking", "note"],
+            "properties": {"answers": {"type": "object", "additionalProperties": False, "required": sorted(questions),
+                                       "properties": {name: {"type": "string", "enum": list(question["criteria"])}
+                                                      for name, question in sorted(questions.items())}},
+                           "lacking": {"type": "string", "enum": list(LACKING)},
+                           "note": {"type": "string"}}}
+
+
+def taught_prompt(body: dict, item) -> str:
+    lines = [f"QUESTION: {item.question}", "", body["input"], "",
+             "PROGRAM (computes the right answer from the workbook file):", item.program.strip(), "",
+             f"RIGHT ANSWER: {item.answer}", "", "CLOSED QUESTIONS:"]
+    for name, question in sorted(body["questions"].items()):
+        lines.append(f"[{name}] {question['instructions']}")
+        lines.extend(f"  {key}: {text}" for key, text in question["criteria"].items())
+    return "\n".join(lines)
+
+
+def taught_send(body: dict, item) -> dict:
+    """The teacher's answer to one Decisions body: Claude Opus 5.5 at its default effort, held to taught_schema."""
+    import anthropic
+    global _ANTHROPIC
+    with _ANTHROPIC_LOCK:
+        if _ANTHROPIC is None:
+            workspace = os.environ.get("ANTHROPIC_WORKSPACE_ID")
+            _ANTHROPIC = anthropic.Anthropic(max_retries=6, timeout=600.0,
+                                             default_headers={"anthropic-workspace-id": workspace} if workspace else None)
+    try:
+        response = _ANTHROPIC.messages.create(
+            model=OPUS_MODEL, max_tokens=16000, system=TAUGHT_SYSTEM,
+            messages=[{"role": "user", "content": taught_prompt(body, item)}],
+            output_config={"format": {"type": "json_schema", "schema": taught_schema(body["questions"])}})
+    except anthropic.APIError as error:
+        raise llm.LLMUnavailable(f"teacher call failed ({type(error).__name__}: {str(error)[:120]})") from None
+    if response.stop_reason == "refusal":
+        raise llm.LLMUnavailable("teacher declined")
+    answer = json.loads("".join(block.text for block in response.content if block.type == "text"))
+    return {**answer, "usage": {"promptTokenCount": response.usage.input_tokens, "candidatesTokenCount": response.usage.output_tokens}}
+
+
+TAUGHT_P = 0.98     # the probability a teacher's option is given; its question's other options share the rest
+
+
+class Taught:
+    """engine.llm's Decisions transport answered by the teacher (taught_send) for the question begun (``begin``): each
+    answer kept by the body and the program's hash, so a rerun replays it. ``notes`` are what the teacher said the
+    question's calls lack."""
+
+    def __init__(self, ledger: Ledger, batch: str):
+        self.ledger, self.item, self.said = ledger, None, []
+        self.store = eval_sets.CallStore(PUBLIC / "calls" / TAUGHT, batch)
+
+    def begin(self, item) -> None:
+        if not item.program:
+            raise ValueError(f"{item.id} has no gold program for a teacher")
+        self.item, self.said = item, []
+
+    def notes(self) -> list[dict]:
+        return list(self.said)
+
+    def __call__(self, payload: bytes) -> dict:
+        body = json.loads(payload)
+        digest = hashlib.sha256(b"\0".join((payload, self.item.program.encode("utf-8"), self.item.answer.encode("utf-8"),
+                                             OPUS_MODEL.encode("utf-8"), TAUGHT_SYSTEM.encode("utf-8")))).hexdigest()
+        held = self.store.get(digest)
+        if held is None:
+            self.ledger.check()
+            held = taught_send(body, self.item)
+            usage = held.get("usage") or {}
+            self.ledger.add(TAUGHT, int(usage.get("promptTokenCount") or 0), int(usage.get("candidatesTokenCount") or 0))
+            self.store.keep(digest, held)
+        self.said.append({"questions": sorted(body["questions"]), "lacking": held["lacking"], "note": held["note"]})
+        answers = {}
+        for name, question in body["questions"].items():
+            options = list(question["criteria"])
+            chosen = held["answers"].get(name)
+            rest = (1.0 - TAUGHT_P) / max(1, len(options) - 1)
+            answers[name] = {"probabilities": {option: TAUGHT_P if option == chosen else rest for option in options}}
+        return {"answers": answers, "tokens": 0}
 
 
 def recorded_key(payload: bytes) -> str:
@@ -634,7 +738,8 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
     from engine.tables import LIKELY_WRONG, TableQuery, level_of
 
     torch.set_num_threads(threads)
-    llm.DECISIONS_TRANSPORT = Decisions(ledger, batch)
+    teacher = Taught(ledger, batch) if system == TAUGHT else None
+    llm.DECISIONS_TRANSPORT = teacher or Decisions(ledger, batch)
     if system == "prereasoner":
         llm.QUERY_TRANSPORT = Recorded("retry", ledger, llm.QUERY_TRANSPORT, batch)
     planner = TableQuery()
@@ -658,6 +763,8 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
                         tables = dev.tables_of(item)
                         request.enter_context(scratch_database())
                         book = item.book
+                    if teacher is not None:
+                        teacher.begin(item)
                     selection = planner.select_query(item.question, tables)
                     shown = selection.selected if selection.selected is not None else selection.erred
                     rows = selection.answer(shown) if shown is not None else ()
@@ -667,6 +774,8 @@ def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batc
                                listed=len(selection.rows), listed_right=[bool(dev.graded(item, selection.answer(at))) for at in range(len(selection.rows))],
                                read_as=selection.pool[shown].evidence[0] if shown is not None else "")
                     row.update(_stage_fields(selection, shown, row["listed_right"]))
+                    if teacher is not None:
+                        row["taught"] = teacher.notes()
                     if system == "prereasoner" and kind == ERRED:
                         retried = dev.retry_row(planner, item, selection)
                         row["retry"] = retried
@@ -1310,6 +1419,68 @@ def oracle(run: str, boost: float, limit: int | None, set_name: str = "wtq-train
 
 
 STAGES = ("right", "choice", "table", "reading", "cell part", "operation", "teacher wrong", "unmeasured")
+# The stages of one of our own dev sets (taught_stages), in serving order: where the sheet is read wrong, where the
+# stock reading's shortlist offers the API no option the computation needs, where the API's reading loses what the
+# options hold, where no candidate built from the options computes it, where a listed right answer is not chosen.
+OWN_STAGES = ("right", "sheet", "shortlist", "reading", "builder", "decoder", "choice", "unmeasured")
+TAUGHT_STAGE = {"sheet": "sheet", "offered": "shortlist", "operation": "builder", "nothing": "decoder"}
+
+
+def taught_stages(set_name: str, taught_run: str) -> dict:
+    """The stage map of one of our own dev sets (OWN_SETS): each question of the dev replay's committed reference at
+    the first stage that loses it. right (right, warned or not); choice (a listed answer was right, another shown);
+    and of the unbuilt, read again by the taught run (--system taught: the engine's closed questions answered by a
+    teacher shown the gold program): reading (the taught reading builds a right answer: what the served reading lost),
+    else what the teacher says the reading call's options lack: sheet (the compiled sheet misses or misreads what the
+    program reads), shortlist (the sheet holds it, no option names it), builder (the operation has no option), decoder
+    (the options hold it, no candidate built from them computes it); unmeasured (no record, or the replay failed).
+    Writes regress/results/public/<taught_run>/<set>/stages.jsonl and returns the counts by stage."""
+    import regress.run_dev_decisions as dev
+    served = dev.reference(set_name)
+    taught = records(taught_run, set_name, TAUGHT)
+    out, counts, within, marks = [], collections.Counter(), collections.defaultdict(collections.Counter), collections.Counter()
+    for key, row in sorted(served.items()):
+        label, built = row.get("label"), any(row.get("listed_right") or [])
+        detail, note = "", ""
+        if label in ("right", "flagged_right"):
+            stage = "right"
+            marks["right, marked likely or very likely wrong" if row.get("level") in ("likely_wrong", "very_likely_wrong") else "right"] += 1
+        elif row.get("miss") or row.get("error"):
+            stage = "unmeasured"
+        elif built:
+            stage = "choice"
+        elif key not in taught or taught[key].get("kind") == "error":
+            stage, detail = "unmeasured", "no taught record" if key not in taught else "taught replay failed"
+        else:
+            theirs = taught[key]
+            reading = next((said for said in theirs.get("taught") or () if "form" in said["questions"]), None)
+            if theirs.get("engine"):
+                stage, detail = "reading", "taught answer right"
+            elif any(theirs.get("listed_right") or []):
+                stage, detail = "reading", "taught reading lists a right answer, its choice another"
+            else:
+                lacking = reading["lacking"] if reading else "nothing"
+                stage, detail = TAUGHT_STAGE[lacking], lacking
+            note = reading["note"] if reading else ""
+        if label == "wrong":
+            marks["wrong, marked likely or very likely correct"] += 1
+        counts[stage] += 1
+        within[stage][detail or "-"] += 1
+        out.append({"id": key, "stage": stage, "detail": detail, "label": label, "note": note})
+    target = WORK / taught_run / set_name / "stages.jsonl"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with open(target, "w", encoding="utf-8", newline="\n") as sink:
+        for row in out:
+            sink.write(json.dumps(row, ensure_ascii=False) + "\n")
+    total = sum(counts.values())
+    print(f"{set_name} (the dev replay's reference; unbuilt read by {taught_run}): {total} questions")
+    for stage in OWN_STAGES:
+        if counts[stage]:
+            print(f"  {stage:11} {counts[stage]:5} ({100 * counts[stage] / total:.1f}%)")
+            for detail, n in within[stage].most_common(6 if stage != "right" else 0):
+                print(f"      {n:5}  {detail}")
+    print("  marks: " + ", ".join(f"{name} {n}" for name, n in sorted(marks.items())))
+    return {stage: counts[stage] for stage in OWN_STAGES}
 
 
 def _choice_difference(shown: list[str], right: list[str]) -> str:
@@ -1469,7 +1640,8 @@ def main() -> int:
     parser.add_argument("--show")
     parser.add_argument("--keep", help="pack a run's records into regress/sets/public/records")
     parser.add_argument("--oracle", help="wtq-train: how many of a run's unbuilt questions SQUALL's reading builds")
-    parser.add_argument("--stages", help="wtq-train, or a test sample with --teacher: each question of a run at the first stage that loses it (after --oracle RUN)")
+    parser.add_argument("--stages", help="wtq-train, or a test sample with --teacher: each question of a run at the first stage that loses it (after --oracle RUN); "
+                                         "freshdev or messy: the dev replay's reference staged by this taught run (--system taught)")
     parser.add_argument("--teacher", help="with --oracle or --stages on a test sample: the run whose neon records hold the written queries")
     parser.add_argument("--merge", nargs="+", metavar="RUN", help="with --run and --set: the shards' records of a set gathered into one run")
     parser.add_argument("--boost", type=float, default=4.0)
@@ -1497,7 +1669,10 @@ def main() -> int:
         keep(args.keep)
         return 0
     if args.stages:
-        stages(args.stages, args.set or "wtq-train", args.teacher)
+        if args.set in OWN_SETS:
+            taught_stages(args.set, args.stages)
+        else:
+            stages(args.stages, args.set or "wtq-train", args.teacher)
         return 0
     if args.merge:
         target = WORK / args.run / args.set / f"{args.system}.jsonl"
@@ -1553,18 +1728,18 @@ def main() -> int:
         target.write_text("".join(json.dumps(held[key], ensure_ascii=False, default=str) + "\n" for key in held if key in done), encoding="utf-8", newline="\n")
     print(f"{args.run} {args.set} / {args.system}: {len(items)} questions, {len(done)} already done, refused: {limits or 'none'}; "
           f"spend so far ${ledger.total():.2f} of ${args.cap:g}", flush=True)
-    if (args.set in OWN_SETS or args.set in DEV_SAMPLES) and args.system not in FRONTIER + READERS:
-        raise SystemExit(f"{args.set} is served by regress/run_dev_decisions.py --served; here only {', '.join(FRONTIER + READERS)} read it")
-    if args.system in ("engine", "prereasoner"):
+    if (args.set in OWN_SETS or args.set in DEV_SAMPLES) and args.system not in (TAUGHT, *FRONTIER, *READERS):
+        raise SystemExit(f"{args.set} is served by regress/run_dev_decisions.py --served; here only {', '.join((TAUGHT, *FRONTIER, *READERS))} read it")
+    if args.system in ("engine", "prereasoner", TAUGHT):
         stamp_run(target.parent)     # the engine this run reads with, before its first question
     with open(target, "a", encoding="utf-8", newline="\n") as sink:
-        if args.system in ("engine", "prereasoner"):
+        if args.system in ("engine", "prereasoner", TAUGHT):
             run_engine(args.system, items, limits, sql, sink, done, ledger, batch, args.threads)
         elif args.system in READERS:
             run_reader(args.system, items, sink, done, ledger, batch, args.threads, rows=args.set in READ_ROWS_SETS)
         else:
             run_frontier(args.system, items, sink, done, ledger, batch, args.threads)
-    if args.system in ("engine", "prereasoner"):
+    if args.system in ("engine", "prereasoner", TAUGHT):
         confirm_stamp(target.parent)
     print(("STOPPED at the cap; " if ledger.stopped else "") + f"done {args.run} {args.set} {args.system}, spend ${ledger.total():.2f}", flush=True)
     return 0

@@ -9,6 +9,34 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Where fresh dev's misses are lost: each miss taught by a reader shown its gold program, staged at the first call that loses it. Diagnosis, no engine change: 147 misses of 622, the choice 47, the reading 44, the reading's options 56, the builder 9 (2026-12-12)
+
+The plan of 2026-12-11 asked where each own-data miss is lost before any rewrite (phase 1). `python -m regress.run_public
+--system taught --set freshdev` replays fresh dev through the Decisions path with each closed question answered by a
+teacher (Claude Opus 5.5) shown the question's gold pandas program and its answer: the teacher's option at
+`TAUGHT_P` 0.98, its question's other options sharing the rest, so the engine decides on exactly what it offers. The
+teacher also says what the reading call's options lack: nothing, the sheet's tables (sheet), a column or value
+(offered), an operation (operation). `--stages freshdev` then takes each question at the first stage that loses it,
+against the dev replay's reference on 8e4d8d77 (`regress/run_public.py` `taught_stages`; `tests/test_keep_gate.py`).
+Records: `regress/sets/public/records/stages-20261211/freshdev/`; the teacher's answers by body, program and prompt:
+`regress/sets/public/calls/taught/` ($37.29 in four shards).
+
+| stage | questions | what loses it |
+|---|---|---|
+| right | 475 | 454 unwarned, 21 marked likely or very likely wrong |
+| choice | 47 | the right answer is listed and the choice shows another |
+| reading | 44 | the taught reading builds the right answer (39 shown first, 5 listed under another) |
+| decoder | 22 | the options hold what the program needs and nothing builds it; about 12 of them are the value-set call not offering the program's set of values (the stage reads the reading call's verdict alone) |
+| shortlist | 20 | the reading call offers no option for a column or value the program uses |
+| builder | 9 | an operation no program holds: the top N of a line's peer columns, a count of peer cells past a number, more than three columns of one line, a second condition beside a run |
+| sheet | 5 | the sheet compiler's tables lack what the program reads |
+
+Wrong answers marked likely or very likely correct: 63 of the 147. The families the misses name, each with a
+regression to be measured on the gate before it is kept: the top N of a line's peer columns (FD-0106, 0171, 0548,
+0566), a count of peer cells past a number (FD-0248, 0564, 0642), an open run of columns ("65 and older", FD-0537),
+several filters or values at once (FD-0116, 0155, 0192, 0353, 0421, 0570), and the reading call's state or options
+missing a column of a wide sheet (FD-0177, 0281, 0283, 0410, 0479, 0586, 0587, 0589, 0621).
+
 ## A question's model work goes ahead of background work, the chat reads the typed question beside its model's round, and a picked file is prepared while the question is typed. A latency change: no answer moved on the gate sets; the cold preparation of the 2 MB childcare file 109.6 -> 91.5 s on 4 cores (2026-12-12)
 
 Production before the change (`python -m regress.latency`, the services' `[timing]` lines, 12 days to 2026-12-11): a
