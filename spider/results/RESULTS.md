@@ -71,6 +71,56 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   `regress/sets/frozen_reads/2026-12-12-2026-12-12-judge-marks.json` and `...-judge-marks-main.json`, its owed retries'
   calls in `regress/sets/retry_calls/`.
 
+## Sheets read as the importer reads them, not whole: no client grid is built. Diagnosis, no engine change: fresh dev's first answers right 499 of 622 as the sidebar sends the workbooks, 475 from the xlsx, 468 with each sheet whole and unstyled (2026-12-12)
+
+The plan of 2026-12-11 asked whether the clients should send each sheet whole, its cells and styles as a grid, and the
+engine read its lines itself (phase 3, "sheet read once"), in place of the browser importer's record of each worksheet
+(its title lines, its lines' indent). Built only if the whole sheet read better. Measured on 8e4d8d77 through the one
+selection, recorded answers asked fresh where a body changed: `python -m regress.run_dev_decisions --sets freshdev,messy
+--upload sidebar --record` (each workbook as the Sheets add-on reads and sends it, the importer's CSV and record of each
+tab, the tab in view first) against `--unstyled --record` (each sheet whole without its row styles: the input a client
+grid would give), both against the committed reference (the workbook files read by the loader).
+
+| set | read | right | marked right | first right | asked | marked wrong | unmarked wrong |
+|---|---|---|---|---|---|---|---|
+| fresh dev (622) | the reference (xlsx) | 454 | 21 | 475 | 58 | 26 | 63 |
+| | as the sidebar sends it | 477 | 22 | **499** | 59 | 19 | **45** |
+| | each sheet whole, unstyled | 443 | 25 | 468 | 57 | 37 | 60 |
+| messy (120) | the reference | 90 | 16 | 106 | 9 | 3 | 2 |
+| | as the sidebar sends it | 90 | 14 | 104 | 12 | 1 | 3 |
+| | each sheet whole, unstyled | 90 | 16 | 106 | 9 | 3 | 2 |
+
+The importer's record reads best: 31 more first answers right on fresh dev than the whole sheet, 18 fewer wrong
+answers shown without a warning; messy's workbooks carry no styles the record reads, and the unstyled read equals the
+reference there. So the clients keep sending the importer's CSV and record. What production's Sheets users get
+depends on the add-on: the published Apps Script rebuilt each table without the record until the fix in 7fef902a
+(`sheets-addon/Code.js` requestTables_), which reaches users when the owner publishes the add-on's version. Records:
+`regress/sets/calls/2026-12-12-p3-sidebar-freshdev_messy-19780.jsonl`, `...-p3-unstyled-freshdev_messy-9072.jsonl`;
+logs in the archive's group plan-diag-20261212.
+
+## A stock vector depends on the batch it is encoded in: 64 of 600 differ (float16, as served) between one call and two. Fixed-shape batches remove it at 1.4 to 1.8 times the encoding time; not built. Diagnosis, no engine change (2026-12-12)
+
+The review of 2026-12-08 found answers moving when nothing they read changed (its defect 4): an answer's vectors are
+read in batches of one length bucket, and which texts share a batch, and how many, depends on what else the
+process is encoding: the same text in a batch of another size takes other kernels' sums. Measured on 600
+distinct header and cell texts of fresh dev's first 40 workbooks (scratch probe in the archive's group plan-diag-20261212, `probe_batch.py`, on 8e4d8d77's stock bge-m3, 4 threads), each way against the
+600 encoded in one call, counting the texts whose float16 vector (as the stock reader's cache keeps it) differs:
+
+| batches | two shuffled halves | eight shuffled parts | each text alone | 600 texts in one call |
+|---|---|---|---|---|
+| as served: up to 64 texts of one length bucket a batch, padded to the bucket (a power of two, 8 to 32 tokens) | 64 | 47 | 323 | 7.3 s |
+| one exact token length a batch | 0 | 5 | 308 | |
+| fixed shape: one token length a batch, always B rows, the last filled with copies, B = 8 | 0 | 0 | 0 | 12.9 s |
+| the same, B = 16 | 0 | 0 | 0 | 10.4 s |
+
+Fixed-shape batches make every vector independent of its company, but each length runs at least one full batch: 600
+texts take 1.4 to 1.8 times as long, and a question's few texts about six times as many tokens. The first question's
+time is already this encoding's (the 2 MB childcare file: 104 s on production at release 7fef902a's gate against a
+20 s budget), so it is not built. The difference reaches the evaluations too: two reads of one engine can batch a
+text differently, and where the vector moves a score or an option the reading call's body changes and is asked
+afresh. The keep gate already weighs a change's wins against its losses for this reason, with the Decisions API's
+own differences on a re-asked body (about 30 answers each way on the gate sets, 2026-12-12's value-set gate).
+
 ## Where fresh dev's misses are lost: each miss taught by a reader shown its gold program, staged at the first call that loses it. Diagnosis, no engine change: 147 misses of 622, the choice 47, the reading 44, the reading's options 56, the builder 9 (2026-12-12)
 
 The plan of 2026-12-11 asked where each own-data miss is lost before any rewrite (phase 1). `python -m regress.run_public

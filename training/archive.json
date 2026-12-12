@@ -1037,6 +1037,26 @@
    "restore": "archive",
    "weights": "none"
   },
+  "plan-diag-20261212": {
+   "bytes": 116668,
+   "exclude": [],
+   "files": 8,
+   "note": "working records of 2026-12-12 (NOTE.md): phase 3's sidebar and unstyled read logs, the batch probe, the key head profile, the int8 and depth probes of bge-m3, release 7fef902a's gate write-up",
+   "packed": "2026-12-12",
+   "packed_from": [
+    "prereasoner-scratch/plan-diag-20261212"
+   ],
+   "parts": [
+    {
+     "bytes": 15107,
+     "path": "plan-diag-20261212/part-0000.tar.zst",
+     "revision": "206e10f23606cad36d689201910387a2fdb3cb5a",
+     "sha256": "f6214566a0660bc207195e9fd90a92bca85c7c13a850f710ec1c110ae75ceae7"
+    }
+   ],
+   "restore": "archive",
+   "weights": "all"
+  },
   "readers-artifacts": {
    "bytes": 3636997732,
    "exclude": [],
