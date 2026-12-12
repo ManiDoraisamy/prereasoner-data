@@ -297,6 +297,15 @@ class _Column:
     grams: frozenset = field(default_factory=frozenset)
 
 
+def _profiles(table) -> list[_Column]:
+    """Each column of ``table`` as the key head reads it (``_profile``), once per content within a request
+    (``memoized``): choosing a request's saved references reads its tables beside each candidate in turn
+    (engine/master.py), and profiled the uploaded tables again beside each one, six times on a 2 MB upload's first
+    question (key_head_ms=6081, 2026-12-12)."""
+    return memoized("profiles", lambda: content_key([table]),
+                    lambda: [_profile(table, position) for position in range(len(table["columns"]))], table_cells([table]))
+
+
 def _profile(table, position) -> _Column:
     values = cells(table, position)
     keys = join_keys(values)
@@ -422,7 +431,7 @@ def key_pairs(tables, reference=None) -> tuple[list[tuple[_Column, _Column]], np
     layouts = [layout(table["columns"]) for table in tables]
     if len(set(layouts)) < 2:
         return [], np.zeros((0, len(FEATURES)), dtype=np.float64)
-    profiles = [[_profile(table, position) for position in range(len(table["columns"]))] for table in tables]
+    profiles = [_profiles(table) for table in tables]
     names = [_grams(table["name"]) for table in tables]
     parents = []
     for t, columns in enumerate(profiles):

@@ -32,7 +32,11 @@ class CatalogTable:
 
     __slots__ = ("id", "table", "kind", "adds_twice", "knowledgebase", "lines", "folds", "numbers", "days", "texts", "written", "__dict__")
 
-    def __init__(self, table_id: str, table: Table, kind: str, adds_twice: bool = False, knowledgebase: frozenset[int] = frozenset()):
+    def __init__(self, table_id: str, table: Table, kind: str, adds_twice: bool = False, knowledgebase: frozenset[int] = frozenset(),
+                 read: CatalogTable | None = None):
+        """``read``: a table of the same lines, in the same order, with the same cells in each column it reads, of
+        which ``table`` adds columns (engine/program/connected.py connect, on its copy of a linked table): its reading of
+        those columns is this one's, and only the columns it lacks are read."""
         self.id = table_id
         self.table = table
         self.kind = kind
@@ -48,7 +52,12 @@ class CatalogTable:
         self.numbers: list[list[float | None]] = []
         self.days: list[list[str | None]] = []
         self.durations: set[int] = set()      # the columns of times ("3:36", "2:05:31"), their numbers in seconds
-        for position in range(len(table.columns)):
+        if read is not None:
+            if len(read.lines) != len(self.lines) or len(read.texts) > len(table.columns):
+                raise ValueError(f"{table_id}: a reading of other lines or of more columns")
+            self.texts, self.written, self.folds = list(read.texts), list(read.written), list(read.folds)
+            self.numbers, self.days, self.durations = list(read.numbers), list(read.days), set(read.durations)
+        for position in range(len(self.texts), len(table.columns)):
             cells = [line.cells.get(position) for line in self.lines]
             self.texts.append([cell_text(cell) for cell in cells])
             self.written.append([cell_written(cell) for cell in cells])

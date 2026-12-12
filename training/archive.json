@@ -793,6 +793,26 @@
    "restore": "archive",
    "weights": "none"
   },
+  "latency-20261212": {
+   "bytes": 9055932,
+   "exclude": [],
+   "files": 36,
+   "note": "RESULTS.md's entry of 2026-12-12 (a big upload's connected preparation and saved-reference profiling): the profiles of FD-0335 and the childcare file, connect's timings, the bf16 probes on this machine and on production's CPU, and the distilled cell encoder's contracts, logs and code (E1, E1b not passed; no checkpoints); NOTE.md says what each holds",
+   "packed": "2026-12-12",
+   "packed_from": [
+    "prereasoner-scratch/latency-20261212"
+   ],
+   "parts": [
+    {
+     "bytes": 8969706,
+     "path": "latency-20261212/part-0000.tar.zst",
+     "revision": "44e2cdc76c5934fc4ff32b16bfbedc464baa5081",
+     "sha256": "762577064bec349334daa7c7548361f7273f9f4c86c338bf8c24b5012d2a8e32"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
+  },
   "links-20261205": {
    "bytes": 16095047,
    "exclude": [

@@ -7,10 +7,12 @@ request_links) holds them; engine.llm.DECISIONS_TRANSPORT is a fake and the stoc
 usage: python -X utf8 -m tests.test_connected"""
 from __future__ import annotations
 
+import dataclasses
 import sys
 
 from engine.prepared import (MAPPING_KNOWLEDGEBASE, EntityLink, KeyLink, MoneyLink, PlaceLink, RequestLinks, connected_workbook, current_database,
                              mapping_name, prepared_workbook, scratch_database)
+from engine.program.catalog import CatalogTable
 from engine.program.closed import NONE, value_set_scores
 from engine.program.connected import ARROW, LINK_MIN_CELLS, Link, Upload, conversion_targets, linked_columns, links_on
 from engine.program.store import RequestTables, sql_table, text_column
@@ -784,6 +786,36 @@ def test_a_decided_readings_trail_names_and_badges_what_it_reads() -> None:
     print("  PASS  a decided reading's trail names and badges the store's columns; its figure is a number on the wire")
 
 
+def test_connecting_reads_only_the_columns_a_link_adds() -> None:
+    """connect adds columns to its own copy of a linked table and reads only the columns it adds: a deep copy of the
+    table and a second reading of all its columns took 10 of connect's 13 s on the 2 MB childcare sheet (fresh dev
+    FD-0335, 2026-12-12). Every reading equals one made afresh; the workbook's own lines, columns and readings are
+    unchanged, its readings and cells shared, never read again."""
+    _key, plain, _connected_key, connected = _connected()
+    own, joined = plain.catalog.table("t0"), connected.catalog.table("t0")
+    columns = len(own.columns)
+    assert len(joined.columns) > columns, _names(connected.catalog)
+    readings = ("texts", "written", "folds", "numbers", "days")
+    for name in readings:
+        for position in range(columns):
+            assert getattr(joined, name)[position] is getattr(own, name)[position], f"{name} of column {position} read again"
+    fresh = CatalogTable(joined.id, joined.table, joined.kind, joined.adds_twice, joined.knowledgebase)
+    for name in readings:
+        assert getattr(fresh, name) == getattr(joined, name), name
+    assert fresh.durations == joined.durations and [line.row for line in fresh.lines] == [line.row for line in joined.lines]
+    assert all(cell is joined.lines[i].cells[position] for i, line in enumerate(own.lines) for position, cell in line.cells.items())
+    assert all(max(line.cells, default=-1) < columns for line in own.lines), "the workbook's own lines are never changed"
+    assert _names(plain.catalog) == ["Customer", "City", "Amount", "Currency"], "nor its columns"
+    # Contrast: a reading of other lines is refused, never taken for this table's
+    try:
+        CatalogTable(own.id, dataclasses.replace(own.table, lines=own.table.lines[1:]), own.kind, read=own)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a reading of another table's lines was taken")
+    print("  PASS  connecting reads only the columns a link adds")
+
+
 TESTS = [
     test_a_decided_reading_is_the_answer_whatever_it_reaches,
     test_a_decided_readings_trail_names_and_badges_what_it_reads,
@@ -810,6 +842,7 @@ TESTS = [
     test_a_table_with_a_place_column_takes_no_entity_link,
     test_without_links_the_workbook_is_its_own,
     test_the_preparation_is_kept_by_what_the_links_reach,
+    test_connecting_reads_only_the_columns_a_link_adds,
     test_select_query_reads_the_connected_workbook_and_asks_the_currency_first,
     test_the_spider_evaluator_connects_the_keys_serving_finds,
 ]

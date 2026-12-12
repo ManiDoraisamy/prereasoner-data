@@ -15,7 +15,7 @@ Nothing here decides what connects to what: the routes, matches, keys, money col
 """
 from __future__ import annotations
 
-import copy
+import dataclasses
 import math
 from dataclasses import dataclass
 
@@ -24,7 +24,7 @@ from engine.prepared import RequestLinks
 from engine.program.catalog import KIND_TABLE, Catalog, CatalogTable
 from engine.program.semantics import cell_fold, cell_number, fold
 from engine.program.store import LINE, day_column, number_column, sql_table, text_column, write_table
-from engine.sheet.model import Cell, Column
+from engine.sheet.model import Cell, Column, Line, Table
 from engine.sheet.names import RECORD, V_NUMBER, V_TEXT
 from engine.sql_schema import name_words
 from engine.tables import qident, qlit
@@ -315,9 +315,11 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     (``_restates``: "city → country" beside the sheet's own Country), nor a knowledgebase number, reached by a link or
     through a key, that the table measures in a column of its own (``_measures``). A converted amount states its unit,
     so it stays."""
-    copies = {link.table_id: CatalogTable(link.table_id, copy.deepcopy(catalog.table(link.table_id).table), catalog.table(link.table_id).kind,
-                                          catalog.table(link.table_id).adds_twice, catalog.table(link.table_id).knowledgebase)
-              for link in links}
+    copies = {}
+    for link in links:
+        if link.table_id not in copies:
+            own = catalog.table(link.table_id)
+            copies[link.table_id] = CatalogTable(own.id, _own_copy(own.table), own.kind, own.adds_twice, own.knowledgebase, read=own)
     known = {table.id: set(table.knowledgebase) for table in catalog.tables}     # CatalogTable.knowledgebase, as columns are added
     plain = Catalog([copies.get(table.id, table) for table in catalog.tables], catalog.name)
     order = [r for r, link in enumerate(links) if not isinstance(link, Upload)]
@@ -384,9 +386,26 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
             table.columns.append(Column(position, -1, "", ARROW.join((name, *column.path)), path=(name, *column.path),
                                         role="measure" if column.kind == V_NUMBER else "label", kind=column.kind, filled=filled, distinct=len(seen),
                                         unit=link.unit()))
-    return Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice, frozenset(known[table.id])) if table.id in copies else table
-                    for table in plain.tables],
+    return Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice, frozenset(known[table.id]), read=table)
+                    if table.id in copies else table for table in plain.tables],
                    catalog.name, {column: _root(holds, column) for column in holds})
+
+
+def _own_copy(table: Table) -> Table:
+    """``table`` as connect may add columns to it without changing it: its own list of columns and its own lines, each
+    line's cells its own dict. The columns, the cells and every other part are the table's own, which connect never
+    changes; a line the table holds twice is copied once. A deep copy of the 2 MB childcare sheet took 6 of connect's
+    13 s (fresh dev FD-0335, 2026-12-12)."""
+    copied: dict[int, Line] = {}
+
+    def own(line: Line) -> Line:
+        held = copied.get(id(line))
+        if held is None:
+            held = copied[id(line)] = dataclasses.replace(line, cells=dict(line.cells))
+        return held
+
+    return dataclasses.replace(table, columns=list(table.columns), lines=[own(line) for line in table.lines],
+                               printed=[own(line) for line in table.printed])
 
 
 def _restates(held: CatalogTable, cells: dict[int, Cell]) -> bool:

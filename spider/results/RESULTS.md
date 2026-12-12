@@ -9,6 +9,39 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A big upload's first question no longer copies its catalog whole nor profiles its tables once per saved reference: the 2 MB childcare file's connected preparation 12.8 -> 1.9 s, choosing saved references beside it 2.2 -> 0.7 s. A latency change: no answer moves (2026-12-12)
+
+Release 967137f0's Chrome gate asked the 2 MB childcare file (`regress/sets/fresh_dev/workbooks/nydoh_child_adult_care_food_program.csv`,
+12,165 rows) on production from an account with saved references: 627, right, in `total_ms=123236`, of which
+`prepare_wait` 57.6 s (table preparation, bge-m3), `prepare_connected` 26.6 s (25.0 s its own), `prepare_workbook_wait`
+17.3 s and `key_head` 6.1 s over six calls. The connected preparation's own time is not the model's:
+`engine/program/connected.py` `connect` added a link's columns to a deep copy of the linked table (`copy.deepcopy`, 5
+million calls: 6.3 of its 13.3 s here on fresh dev FD-0335) and read every column twice (`CatalogTable` before and after
+the columns were added, 3.8 s). The key head's six calls are `engine/master.py` reading the request's tables beside
+each saved reference in turn, each profiling every column of the upload again (`engine/relations.py` `key_pairs`).
+
+What changed: `connect` copies a linked table as it changes it (its own column list and lines, each line's cells its own
+dict; the cells, columns and every other part shared, which nothing changes after the compiler), and `CatalogTable`
+takes the readings of the columns a table already read (`read=`), reading only the columns a link adds;
+`key_pairs` keeps each table's profiles for the request by its content (`_profiles`).
+
+| measure (this machine, 8 threads, other runs beside it) | main 4a3302b2 | the change |
+|---|---|---|
+| FD-0335 through the served entry: `connected_workbook` (two runs each) | 12.85 s, 12.66 s | 2.10 s, 1.71 s |
+| the childcare file beside five saved references of other layouts, one request (`key_head`) | 2,223 ms (2,147) | 695 ms (623) |
+| FD-0335's answer | 627 | 627 |
+
+The dev replay from its recorded calls (messy 120, DataBench 300, fresh dev 622, WikiTableQuestions 300, the demo's 91
+on its recorded maps): misses 0, mismatches 0. Not a measure of the 20 s budget: the rest of the first question's wait is
+bge-m3 (table preparation and the workbook's stock vectors). Two ways to cut it were measured today and neither serves:
+a six-layer student of bge-m3 (CONTRACT-encoder.md: 0.20 times the time, but
+the knowledgebase's words calibrated on its own vectors reach 1,199 test cells at the required precision against the
+teacher's 1,566, a misspelt country 22 against 266), and bf16 compute (cosine 0.99998 and 1.3 to 2.2 times faster on
+this machine's Zen 4, but production's CPU is an AMD EPYC 7B13 with AVX2 alone, on which bf16 ran 4.5 to 5 times slower:
+the release smoke job's execution `prereasoner-api-release-smoke-lrncv` with its arguments overridden). The profiles,
+timings, probes and the encoder experiment's contracts, logs and code are the archive's group latency-20261212
+(`python -m training.archive fetch latency-20261212`; NOTE.md says what each holds).
+
 ## The builder reading open ends, a stated number of peers and peer cells past a number, with option keys in the options' order: not kept, 16 answers won and 20 lost on questions never read (the judge half's first answers 194 -> 190), unmarked wrong 190 -> 182 (2026-12-12)
 
 - **The change** (not landed; the plan of 2026-12-11, phase 4, from the stage map's fresh dev misses and two defects of

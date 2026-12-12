@@ -265,6 +265,37 @@ def test_a_graph_kept_for_a_request_serves_the_next():
     assert other is not first and other.column_map["orders", "city"].values == ("Paris", "Lille"), "a changed cell"
 
 
+def test_choosing_references_profiles_the_upload_once():
+    """Choosing a request's saved references reads its tables beside each candidate in turn (engine/master.py), and
+    the key head profiled the uploaded tables again beside each one: six times on a 2 MB upload's first question
+    (key_head_ms=6081, 2026-12-12). Within a request each table's columns are profiled once; a changed table is profiled
+    again."""
+    from engine import relations
+    upload = {"name": "sites", "columns": ["County", "Sites"], "rows": [["Albany", "30"], ["Bronx", "50"], ["Erie", "20"]]}
+    references = [{"name": "rates", "columns": ["Currency", "Rate", "Note"], "rows": [["EUR", "1.08", "a"], ["GBP", "1.27", "b"]]},
+                  {"name": "managers", "columns": ["Manager", "Phone", "Desk"], "rows": [["Ann", "555-0101", "D1"], ["Bo", "555-0102", "D2"]]}]
+    profiled = []
+    original = relations._profile
+
+    def counted(table, position):
+        profiled.append(table["name"])
+        return original(table, position)
+
+    relations._profile = counted
+    try:
+        with relations.request_memo():
+            for reference in references:
+                relations.key_pairs([upload, reference])
+            assert profiled.count("sites") == 2, profiled          # its two columns, once
+            assert profiled.count("rates") == 3 and profiled.count("managers") == 3, profiled
+            changed = {**upload, "rows": [*upload["rows"], ["Kings", "70"]]}
+            relations.key_pairs([changed, references[0]])
+            assert profiled.count("sites") == 4, "a changed table is profiled again"
+    finally:
+        relations._profile = original
+    print("  PASS  choosing references profiles the upload once")
+
+
 TESTS = [
     test_identical_lookup_executes_once_per_request,
     test_different_params_never_collide,
@@ -274,6 +305,7 @@ TESTS = [
     test_production_entry_opens_the_request,
     test_rows_whose_entity_matched_nothing_are_disclosed,
     test_a_request_derives_its_tables_once,
+    test_choosing_references_profiles_the_upload_once,
     test_a_later_question_on_the_same_cells_derives_nothing_again,
     test_a_graph_kept_for_a_request_serves_the_next,
 ]
