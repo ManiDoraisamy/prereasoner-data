@@ -185,7 +185,12 @@ no word) serves its own request alone and is prepared again by the next. The
 same background step first encodes the stock reading's vectors of each table's targets (`keep_sheet_vectors`: bge-m3
 over its cells, column names and labels, about 18 texts a second on 8 threads and 7.5 on 4) and keeps them there under
 their own key, by the table's content and the stock model alone, so a knowledgebase refresh keeps them; a question on
-any instance holds them before its reading (`hold_sheet_vectors`). Measured 2026-11-20 on a 10,000-line sheet of 2,024
+any instance holds them before its reading (`hold_sheet_vectors`), and a question that finds none kept at this version
+(a sheet opened again without a sync, a record of an older format) keeps them beside its reading, in the background
+(`keep_vectors_in_background`). A preparation's version is its format and what it reads: the knowledgebase's entity
+refresh, bge-small's revision, and the pins of bge-m3, the typed column head and the word vectors in
+`weights_manifest.json` (`PREPARATION_ARTIFACTS`), not the whole manifest, so a promoted mark formula or key head keeps
+every stored preparation. Measured 2026-11-20 on a 10,000-line sheet of 2,024
 targets: the first question's reading took 124.6 s when it encoded them, 0.4 s after the background step. The vectors
 come before the tables' preparations (`prepare_sheets`): they need none, so a question that lands on another instance
 during the upload prepares the tables there while they are encoded (2026-12-01: with the tables first, the 12,165-row

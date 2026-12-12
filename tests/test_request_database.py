@@ -524,6 +524,126 @@ def test_a_changed_upload_encodes_only_the_texts_new_to_it():
         stock._READER, llm.DECISIONS_TRANSPORT = held_reader, held_transport
 
 
+def test_a_question_keeps_the_vectors_no_record_keeps_at_this_version():
+    """A sheet's vectors are kept when it syncs, and a conversation opened again does not sync. When the record's format
+    changed (VECTORS_FORMAT 1 -> 2), every existing conversation's first question on each new instance encoded its whole
+    workbook again and kept nothing: 1,443 texts, 60 s of an 87 s answer at the release gate of 29b597f5. A question that
+    finds no record at this version keeps the vectors beside it, in the background and once at a time in a process, so
+    a question on any later instance holds them and encodes none."""
+    import threading
+
+    import engine.llm as llm
+    import engine.program.stock as stock
+    from engine.deterministic.context import analysis_execution_context
+    from engine.tables import normalize_tables
+    from tests.test_answer import FakeBackbone, FakeTransport
+
+    class Counting(FakeBackbone):
+        def __init__(self):
+            self.read = []
+
+        def encode_texts(self, texts, **kw):
+            self.read.extend(texts)
+            return super().encode_texts(texts, **kw)
+
+    stored = {}
+    def read(conversation, keys, version):
+        return {key: stored[(conversation, key, version)] for key in keys if (conversation, key, version) in stored}
+    def store(conversation, key, version, blob):
+        stored[(conversation, key, version)] = blob
+    tables = normalize_tables([{"name": "orders", "columns": ["Order", "Status", "Amount"],
+                                "rows": [[f"o{i}", ["Shipped", "Returned", "Delivered"][i % 3], i] for i in range(30)]}])
+    key, version = prepared.vectors_key(tables), prepared.vectors_version()
+    stored[("conv-3", key, "vectors|1|older")] = b"a record of another format"
+    prepared._HELD_VECTORS.clear()                  # an earlier test's process held these same sheets
+    held_reader, held_transport = stock._READER, llm.DECISIONS_TRANSPORT
+    try:
+        llm.DECISIONS_TRANSPORT = FakeTransport(lambda name, question, state: {})
+        with patch.object(prepared, "read_stored_records", read), patch.object(prepared, "store_record", store), \
+                patch.object(prepared, "read_records_at", lambda conversation, version: {}):
+            stock._READER = stock.StockReader(Counting())
+            served = RequestDatabase(_base({}))
+            try:
+                with analysis_execution_context(None, "conv-3"):
+                    keeping = prepared.hold_sheet_vectors(tables, served)
+                assert keeping is not None, "no record at this version: the question keeps the vectors"
+                keeping.join(30)
+                assert ("conv-3", key, version) in stored, sorted(stored)
+                with analysis_execution_context(None, "conv-3"):
+                    assert prepared.hold_sheet_vectors(tables, served) is None, "a kept record is held, not kept again"
+
+                # One keeping at a time in a process: a second question meanwhile starts none.
+                stored.pop(("conv-3", key, version))
+                prepared._HELD_VECTORS.clear()
+                release = threading.Event()
+                held_keep = prepared.keep_sheet_vectors
+                with patch.object(prepared, "keep_sheet_vectors", lambda *a: release.wait(30) and held_keep(*a)):
+                    with analysis_execution_context(None, "conv-3"):
+                        first = prepared.hold_sheet_vectors(tables, served)
+                        second = prepared.hold_sheet_vectors(tables, served)
+                    release.set()
+                    first.join(30)
+                assert first is not None and second is None, (first, second)
+                assert ("conv-3", key, version) in stored
+            finally:
+                served.close()
+            with analysis_execution_context(None, "conv-3"):
+                assert prepared.hold_sheet_vectors(tables, RequestDatabase()) is None, "a scratch database keeps nothing"
+
+            prepared._HELD_VECTORS.clear()
+            stock._READER = stock.StockReader(later := Counting())        # a later instance
+            _key, workbook = prepared.prepared_workbook(tables)
+            served = RequestDatabase(_base({}))
+            try:
+                with analysis_execution_context(None, "conv-3"):
+                    assert prepared.hold_sheet_vectors(tables, served) is None
+                stock._READER.read("how many orders were returned?", workbook.catalog, workbook.decoder, workbook.targets)
+            finally:
+                served.close()
+            kept, _vectors = prepared.vector_entries(stored[("conv-3", key, version)])
+            assert not set(later.read) & set(kept), "a later instance encodes none of the kept texts"
+    finally:
+        stock._READER, llm.DECISIONS_TRANSPORT = held_reader, held_transport
+
+
+def test_a_preparations_version_moves_only_with_what_a_preparation_reads():
+    """A table's preparation reads the stock model, the typed column head and the word vectors. Its version hashed the
+    whole bundle manifest, so promoting the mark formula (967137f0) made every stored preparation another version's,
+    and every existing conversation prepared its tables again on its first question after the release (the 2 MB
+    file's 70 s). A promoted mark formula or key head keeps the version; the head, the words or the model move it."""
+    import json
+    import tempfile
+    from pathlib import Path
+
+    import engine.config as config
+
+    def identity(manifest):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "weights_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with patch.object(config, "DATA_DIR", folder):
+                return prepared._model_identity()
+
+    manifest = {"base_models": {"bge-m3": {"files": {"model.safetensors": "aa"}}},
+                "committed_artifacts": {"kb_table_head.json": {"sha256": "h1"}, "key_head.json": {"sha256": "k1"},
+                                        "mark.json": {"sha256": "m1"}},
+                "files": {"kb_table_head.npz": "n1", "kb_words/vectors.npy": "w1", "encoder.pt": "e1"},
+                "revision": "r1"}
+    base = identity(manifest)
+
+    def moved(part, name, value):
+        changed = json.loads(json.dumps(manifest))
+        changed[part][name] = value
+        return identity(changed) != base
+
+    assert not moved("committed_artifacts", "mark.json", {"sha256": "m2"}), "a promoted mark formula keeps preparations"
+    assert not moved("committed_artifacts", "key_head.json", {"sha256": "k2"}), "a promoted key head keeps them"
+    assert not moved("files", "encoder.pt", "e2"), "and so does a weight no preparation reads"
+    assert identity({**manifest, "revision": "r2"}) == base, "and the bundle's revision"
+    assert moved("committed_artifacts", "kb_table_head.json", {"sha256": "h2"}), "the typed head moves them"
+    assert moved("files", "kb_table_head.npz", "n2") and moved("files", "kb_words/vectors.npy", "w2"), "so do its weights and the words"
+    assert moved("base_models", "bge-m3", {"files": {"model.safetensors": "bb"}}), "and the stock model"
+
+
 def test_a_workbook_is_prepared_once_while_requests_wait_for_it():
     """A synced 30,000-line sheet's background preparation compiles its workbook (prepare_sheets), and a question that
     arrived meanwhile compiled it again beside it on the same CPUs. One preparation of a workbook runs at a time: a
@@ -865,6 +985,8 @@ TESTS = [
     test_a_preparation_round_trips_through_its_stored_form,
     test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_instance,
     test_a_changed_upload_encodes_only_the_texts_new_to_it,
+    test_a_question_keeps_the_vectors_no_record_keeps_at_this_version,
+    test_a_preparations_version_moves_only_with_what_a_preparation_reads,
     test_an_upload_keeps_its_vectors_before_it_prepares_its_tables,
     test_a_new_chat_with_the_same_sheets_reads_their_kept_preparation,
     test_a_served_reading_is_made_once_and_waited_for_by_the_same_question,
@@ -875,7 +997,8 @@ TESTS = [
 # engine image installs it, the public CI's hermetic job does not, and there they are skipped, as skipped.
 NEEDS_TORCH = {test_a_workbook_is_prepared_once_while_requests_wait_for_it,
                test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_instance,
-               test_a_changed_upload_encodes_only_the_texts_new_to_it}
+               test_a_changed_upload_encodes_only_the_texts_new_to_it,
+               test_a_question_keeps_the_vectors_no_record_keeps_at_this_version}
 
 
 def main():

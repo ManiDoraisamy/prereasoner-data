@@ -19,7 +19,9 @@ the same cells again cost more. Now:
   (engine/program/stock.py) are encoded in the background after the sync and kept in ``chat.prepared_table`` under
   their own key (``keep_sheet_vectors``): they depend on the table's content and the stock model alone, so a
   knowledgebase refresh keeps them, and a question on any instance reads them before its reading
-  (``hold_sheet_vectors``) rather than encoding thousands of cells within its deadline.
+  (``hold_sheet_vectors``) rather than encoding thousands of cells within its deadline. A question that finds none
+  kept at this version (a sheet opened again without a sync, a record of an older format) keeps them in the
+  background beside its reading (``keep_vectors_in_background``).
 * ``TablePreparation`` is what one table needs from the knowledgebase, computed once per version of the table:
   its column routes and typing evidence, every candidate entity of each distinct cell of a routed column (a cell
   can name several Parises, and the country a question names chooses among them), the entity type and matches of
@@ -259,16 +261,29 @@ def _insert(connection, schema, table, columns, rows):
 # The shared knowledgebase, as this instance reads it at question time
 # ---------------------------------------------------------------------------------------------------------------
 
+# The promoted bundle's artifacts a table's preparation reads (engine/kb_columns.py): the typed column head and the
+# knowledgebase's word vectors, by their names' prefixes in weights_manifest.json.
+PREPARATION_ARTIFACTS = ("kb_table_head.", "kb_words/")
+
+
 def _model_identity():
-    """The models and code a preparation depends on: the promoted bundle's manifest and the upstream revisions."""
+    """The models a preparation depends on: the upstream revisions (bge-small's, engine/model_revisions.py), the stock
+    model's pinned files (the manifest's base_models) and the pins of the artifacts a preparation reads
+    (PREPARATION_ARTIFACTS). Not the whole manifest: a promoted mark formula or key head made every stored preparation
+    another version's, and every existing conversation's first question after the release prepared its tables again
+    (the 2 MB file's 70 s, 967137f0's release, 2026-12-12). The code's own changes move PREPARATION_FORMAT."""
     from engine import model_revisions
     from engine.config import DATA_DIR
     revisions = sorted((key, str(value)) for key, value in vars(model_revisions).items() if key.isupper())
     try:
-        manifest = hashlib.sha256((Path(DATA_DIR) / "weights_manifest.json").read_bytes()).hexdigest()
-    except OSError:
-        manifest = ""
-    return f"{revisions}|{manifest}"
+        manifest = json.loads((Path(DATA_DIR) / "weights_manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        manifest = {}
+    pinned = {"base_models": manifest.get("base_models", {}),
+              **{part: {name: entry for name, entry in (manifest.get(part) or {}).items()
+                        if name.startswith(PREPARATION_ARTIFACTS)} for part in ("committed_artifacts", "files")}}
+    digest = hashlib.sha256(json.dumps(pinned, sort_keys=True).encode("utf-8")).hexdigest() if manifest else ""
+    return f"{revisions}|{digest}"
 
 
 class Knowledge:
@@ -1552,22 +1567,30 @@ def keep_sheet_vectors(tables, conversation) -> int:
     return 1
 
 
-def hold_sheet_vectors(tables, database) -> None:
+def hold_sheet_vectors(tables, database):
     """Before a question's reading, hold in the stock reader the vectors the request's conversation keeps for the
     workbook of its tables (keep_sheet_vectors), each record once per process and reader cache. Outside a served
-    request's conversation (``database`` a scratch one, or no conversation), nothing is read."""
+    request's conversation (``database`` a scratch one, or no conversation), nothing is read.
+
+    A workbook no record keeps at this version has its vectors kept beside the question, in the background
+    (``keep_vectors_in_background``): the question encodes them for its reading, the keeping reads them from the
+    reader's cache or waits for the question's encoding of them, and a later question on any instance holds them. A
+    sheet is kept when it syncs, and a sheet opened again in its conversation does not sync: when the record's format
+    changed (VECTORS_FORMAT 1 -> 2, 7fef902a), every one of 62 conversations' first question on each new instance
+    encoded its whole workbook again and kept nothing (an existing conversation's 1,443 texts, 60 s of an 87 s answer,
+    release gate of 29b597f5, 2026-12-12). Returns the keeping thread, or None."""
     from engine.deterministic.context import current_analysis_context
     from engine.program.stock import stock_reader
     context = current_analysis_context()
     conversation = context.conversation_id if context is not None else None
     if not conversation or not database.served:
-        return
+        return None
     reader = stock_reader()
     version = vectors_version()
     with _HELD_VECTORS_LOCK:
         wanted = [key for key in (vectors_key(tables),) if (key, version, reader.generation) not in _HELD_VECTORS]
     if not wanted:
-        return
+        return None
     with request_timing.span("prepare_vectors"):
         records = read_stored_records(conversation, wanted, version)
         for key, blob in records.items():
@@ -1575,6 +1598,42 @@ def hold_sheet_vectors(tables, database) -> None:
             reader.hold(texts, vectors)
             with _HELD_VECTORS_LOCK:
                 _HELD_VECTORS.add((key, version, reader.generation))
+    return None if records else keep_vectors_in_background(tables, conversation)
+
+
+_KEEPING_VECTORS = set()          # vectors keys this process is keeping in the background (keep_vectors_in_background)
+
+
+def keep_vectors_in_background(tables, conversation):
+    """``keep_sheet_vectors`` in a thread of its own, at background priority (engine/compute.py), once at a time per
+    workbook in a process: what a question starts when no record keeps its workbook's vectors (``hold_sheet_vectors``).
+    The thread prints its own ``[timing] prepare`` line, its id the starting request's with ``-vectors`` after it.
+    Returns the thread, or None when this process is already keeping them."""
+    key = vectors_key(tables)
+    with _HELD_VECTORS_LOCK:
+        if key in _KEEPING_VECTORS:
+            return None
+        _KEEPING_VECTORS.add(key)
+    rid = f"{request_timing.request_id() or uuid.uuid4().hex[:12]}-vectors"
+
+    def run():
+        token = request_timing.begin(rid)
+        failed = None
+        try:
+            with background(), request_timing.span("prepare_vectors_keep"):
+                keep_sheet_vectors(tables, conversation)
+        except Exception as error:                   # noqa: BLE001 - a later question keeps them
+            failed = type(error).__name__
+            print(f"[prepared] background vectors skipped: {failed}", flush=True)
+        finally:
+            with _HELD_VECTORS_LOCK:
+                _KEEPING_VECTORS.discard(key)
+            request_timing.emit("prepare", tables=len(tables), vectors=1, error=failed)
+            request_timing.end(token)
+
+    worker = threading.Thread(target=run, name="keep-vectors", daemon=True)
+    worker.start()
+    return worker
 
 
 def prepare_sheets(resolver, tables, conversation, vectors=True):
