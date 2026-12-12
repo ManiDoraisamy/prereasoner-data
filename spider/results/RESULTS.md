@@ -9,6 +9,23 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The choice offered each answer once, by its first reading: not kept, on the dev sets 13 answers won and 36 lost (2026-12-12)
+
+- **The change** (not landed): the choice asked over each distinct answer's first listing in decoder order (at most
+  CHOOSE_K answers), its probabilities read back onto those listings, where it is asked over every listing (one option a
+  reading). Why it was tried: on the stage map's 47 fresh dev choice misses the choice saw a median 15 answers in 50
+  readings, the right answer first listed at a median sixth reading though second among the answers, and it gave the
+  right answer a median 0.16 of its probability against 0.59 for the answer shown.
+- **Measured** by the dev replay recording the new choice calls (`regress/run_dev_decisions.py --record`), answers picked
+  right against the committed references: messy 109 -> 109 (3 won, 3 lost), DataBench dev 270 -> 259 (0 / 11), fresh dev
+  483 -> 471 (10 / 22); WikiTableQuestions was stopped at 100 of 300 once the loss was plain. Not sent to the keep gate.
+- **Why it lost:** the choice judges a reading against the question, not an answer, and an answer's first listing is
+  often a reading that does not say what the question asks while a later one does. DataBench 061_Disneyland/0 (a yes or
+  no): the right answer's fifth listing read 0.82 of the choice; offered its first listing alone, the choice gave none
+  0.85 and the right answer 0.05. Of the 36 answers lost, the right answer had more readings behind it than the answer
+  shown in 22, and 16 were yes-or-no questions, whose two answers many readings share. The diff, the
+  replay and the calls it recorded: the archive's group `distinct-20261212`.
+
 ## Answer pooling by value, with the mark refitted on it: not kept, 2 answers won and none lost on questions never read, unmarked wrong 190 -> 191; the promote gate's bar fixed (2026-12-12)
 
 - **The change** (not landed): the choice's probability pooled over listings whose rows are the same values to 12

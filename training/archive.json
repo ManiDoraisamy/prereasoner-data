@@ -185,6 +185,26 @@
    "restore": "archive",
    "weights": "all"
   },
+  "distinct-20261212": {
+   "bytes": 3775390,
+   "exclude": [],
+   "files": 9,
+   "note": "RESULTS.md's entry of 2026-12-12, the choice offered each answer once (not kept on the dev sets): the diff on its base, the dev replay recording its calls and the calls; NOTE.md says what each holds",
+   "packed": "2026-12-12",
+   "packed_from": [
+    "prereasoner-scratch/distinct-20261212"
+   ],
+   "parts": [
+    {
+     "bytes": 1048856,
+     "path": "distinct-20261212/part-0000.tar.zst",
+     "revision": "91b4e729d59ffed6fa58d1736c8900e6847cdb15",
+     "sha256": "4f274742bba3b1eddba37620e985a95da8ba09ffac143a8b1b2c18dad9e9c6e1"
+    }
+   ],
+   "restore": "archive",
+   "weights": "none"
+  },
   "enron-derived": {
    "bytes": 2908894536,
    "exclude": [
