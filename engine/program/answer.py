@@ -65,11 +65,12 @@ class Prepared:
 
 @dataclass(frozen=True)
 class Answer:
-    """What the path says back. kind: answered (sure when the choice gives it closed.T_SURE or more: very likely
+    """What the path says back. kind: answered (sure when the mark is from its formula's cut ``sure`` up: very likely
     correct; else likely correct), warned (likely wrong: given, with the coordinates the runner-up answer reads differently
     in uncertain; alike when the runner-up's reading reads word for word like it) or erred (very likely wrong: program,
     rows and read_as are then the likeliest reading, served when its retry cannot answer; empty when no candidate ran).
-    mass: the likeliest answer's probability, summed over the candidates returning it.
+    mass: the likeliest answer's probability, summed over the candidates returning it; mark: the fitted formula's
+    probability that it is right (engine/program/mark.py), which sets its kind.
 
     For serving, evaluation and display: listed_* hold every candidate that returned rows, in decoder order (the choice's
     r00, r01, ...): its program, read-as line, rows and its answer's identity (closed.answer_key); pick is the likeliest
@@ -91,6 +92,7 @@ class Answer:
     runner_up: int | None = None
     alike: bool = False
     sure: bool = False
+    mark: float | None = None
 
 
 def prepare(workbook: WorkbookPayload) -> Prepared:
@@ -171,8 +173,8 @@ def convert_target(question: str, catalog: Catalog, targets: list[str], active_s
 def answer(question: str, prepared: Prepared, tables: RequestTables, active_sheet: str | None = None) -> Answer:
     """One question over a prepared workbook, its programs run on tables (the request's, over prepared.catalog).
     active_sheet: the tab the client has in view when the question is asked; on a workbook of several tabs both records
-    name it. The answer comes back with its mark, from the choice's own probability (closed.choose_answer): no other
-    model is asked about it. Raises LLMUnavailable."""
+    name it. The answer comes back with its mark, from the reading's and the choice's own probabilities
+    (closed.choose_answer, engine/program/mark.py): no other model is asked about it. Raises LLMUnavailable."""
     catalog = prepared.catalog
     in_view = active_sheet
     with span("program_read"):
@@ -207,7 +209,7 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
             choice = decide(state, questions)
         probabilities, tokens = choice.fields["reading"], tokens + choice.tokens
     worded = tuple(in_header_words(candidate.verified.scored.program, catalog) for candidate in listed)
-    decision = choose_answer(probabilities, answers, worded)
+    decision = choose_answer(probabilities, answers, worded, reading.fields)
     chosen = listed[decision.pick] if decision.pick is not None else None
     uncertain: tuple[str, ...] = ()
     if decision.kind == WARNED and decision.runner_up is not None:
@@ -217,7 +219,7 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
                   lines[decision.pick] if chosen else "", decision.mass, uncertain, lines,
                   tuple(candidate.rows for candidate in listed), answers, probabilities, tokens,
                   tuple(candidate.verified.scored.program for candidate in listed), decision.pick, decision.runner_up,
-                  decision.alike is not None, decision.sure)
+                  decision.alike is not None, decision.sure, decision.mark)
 
 
 __all__ = ["ANSWERED", "DECODE_K", "ERRED", "WARNED", "Answer", "Prepared", "answer", "convert_target", "prepare", "prepare_catalog"]

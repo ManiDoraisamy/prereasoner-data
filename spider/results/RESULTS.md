@@ -9,6 +9,68 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## An answer's mark from a formula fitted on the reading's and the choice's probabilities: no answer moves; on the questions never read, wrong answers shown without a warning 228 -> 190, retries owed at once 171 -> 184; on the dev references, out of fold, unwarned wrong 100 -> 81 at the same counts of retries and warnings (2026-12-12)
+
+- **The change** (DECISIONS, same date): the four levels of an answer's mark come from `engine/program/mark.py`, a
+  logistic formula over the reading call's probabilities (each slot's likeliest option and none, and whether it was
+  asked) and the choice's (its top answers, none, the spread, the answer's mass and the next one's), weights and cuts
+  in `engine/data/mark.json` (be1168bf), fitted by `training/marks/fit.py` on the dev references' 1,341 answers (fresh
+  dev 621, messy 120, DataBench dev 300, WikiTableQuestions dev 300; 1,107 right), ten folds by workbook, L2 at C 0.05.
+  The cuts hold each level's served count. Expected effect: which answers are retried and warned, not what is answered.
+- **Out of fold, at the served counts** (108 retried):
+
+  | | the choice's mass (served) | the formula |
+  |---|---|---|
+  | AUC, all 1,341 | 0.858 | 0.894 |
+  | AUC fresh dev / messy / DataBench / WTQ | 0.892 / 0.866 / 0.859 / 0.799 | 0.916 / 0.882 / 0.879 / 0.832 |
+  | right answers retried | 24 | 17 |
+  | right answers warned (retried or likely wrong) | 95 | 76 |
+  | wrong answers unwarned | 100 | 81 |
+  | wrong answers very likely correct | 8 | 5 |
+
+- **The keep gate**, on main 1bbf788f (`regress/run_public.py --gate 2026-12-12-cloud-latency3
+  2026-12-12-cloud-marks-main --judge judge-latency3 2026-12-12-judge-marks-main`, record
+  `regress/sets/gates/2026-12-12-2026-12-12-cloud-marks-main.json`; the cloud sets on Cloud Build as `cloudgate/` runs
+  them, the judge half through the served entry as the sidebar sends it, totals only). The same change on 8e4d8d77
+  gave the same counts on every set (`regress/sets/gates/2026-12-12-2026-12-12-cloud-marks2.json`).
+
+  | Set, never read | main | the formula | Won / lost | Unmarked and wrong | Retried at once (right among them) |
+  |---|---|---|---|---|---|
+  | wtq-fresh3 (1,000) | 762 | 762 | 0 / 0 | 120 -> 98 | 82 (17) -> 87 (11) |
+  | DataBench training's unread (368) | 210 | 210 | 0 / 0 | 34 -> 36 | 23 (9) -> 13 (3) |
+  | hitab-judge (296) | 229 | 229 | 0 / 0 | 23 -> 14 | 34 (4) -> 50 (12) |
+  | The judge half (296): first / after the owed retry / every Retry clicked | 194 / 216 / 230 | 194 / 217 / 234 | 0 / 0 | 51 -> 42 | 32 -> 34 |
+  | **All** | | | **0 / 0** | **228 -> 190** | **171 -> 184** |
+
+  Kept, no accuracy gain claimed: no answer moves and 38 fewer wrong answers are shown as likely or very likely
+  correct. **The plan's own condition that retries owed at once do not rise is not met**: on the questions never read
+  they rise 171 -> 184, as the cuts hold each level's count on the dev references (108 retried both) and the never-read
+  sets read differently. Of the cloud sets' retries, 15 more are of wrong answers and 4 fewer of right ones (wrong
+  109 -> 124, right 30 -> 26), and the judge half's answers after the owed retry rise 216 -> 217. The cuts are not
+  re-set on these totals: a cut chosen on the gate's sets is fitted to them. Very likely correct is said less often
+  and more truly: on the judge half 61 answers (4 wrong) -> 47 (1 wrong); likely wrong 22 (6 right) -> 35 (14 right).
+- **The pick, not built**: the same features fitted as a conditional logit over each question's distinct listed
+  answers (their mass, their likeliest listing's probability, their share of the listing, their first place) put
+  0.96 of their weight on the mass and move 6 of 1,341 answers out of fold, 2 won and 4 lost. The choice's mass is
+  the pick.
+- The dev replay (`python -m regress.run_dev_decisions --record --keep --gate
+  regress/sets/gates/2026-12-12-2026-12-12-cloud-marks-main.json`, every set and the demo on its recorded maps): no
+  answer moves on any of the 1,433 questions (0 won, 0 lost, every call a recorded one), and each reference keeps its
+  new marks. These are the answers the formula was fitted on, so the figures say what the served levels now are, not
+  how well it does: wrong answers unwarned messy 2 -> 2, DataBench dev 13 -> 15, fresh dev 62 -> 32, WikiTableQuestions
+  22 -> 21, the demo 0 -> 0; retried at once 9 -> 3, 16 -> 9, 57 -> 76, 26 -> 22, 4 -> 4.
+- Regression tests: `tests/test_mark.py` (6: the mark reads how firmly the question was read; the cuts split it in
+  order; features are log odds with a flag for a slot not asked; a formula fitted on other features is refused; the
+  committed formula is pinned and passed its gate; the fit reads each answer's one reading call; the two that serve
+  an answer through `closed.py` need torch, which the public CI installs none of). The hermetic run_all passed; the
+  offline regression passed (9, and the 4 known limitations); `tests/test_keep_gate.py`'s stage-map test, which failed
+  the public CI on 1bbf788f for want of torch, is skipped there as the suites skip such tests.
+- Records: the cloud runs and the judge half's reads in the archive's group `marks-20261212` (`python -m
+  training.archive fetch marks-20261212`); the gate records `regress/sets/gates/2026-12-12-2026-12-12-cloud-marks2.json`
+  (on 8e4d8d77) and `...-cloud-marks-main.json` (on 1bbf788f); the judge half's reports
+  `regress/sets/frozen_reads/2026-12-12-2026-12-12-judge-marks.json` and `...-judge-marks-main.json`, its owed retries'
+  calls in `regress/sets/retry_calls/`.
+
 ## Where fresh dev's misses are lost: each miss taught by a reader shown its gold program, staged at the first call that loses it. Diagnosis, no engine change: 147 misses of 622, the choice 47, the reading 44, the reading's options 56, the builder 9 (2026-12-12)
 
 The plan of 2026-12-11 asked where each own-data miss is lost before any rewrite (phase 1). `python -m regress.run_public

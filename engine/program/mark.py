@@ -1,0 +1,105 @@
+"""An answer's mark: one fitted logistic formula over the engine's own facts, read at once and from the engine alone.
+
+The facts are the Decisions API's probabilities the path already holds when it chooses: the reading call's, per slot
+(how firmly it read the measure, the filter, the value, the form ...: the likeliest option's probability and none's),
+and the choice call's (its likeliest reading, the next one, none, how spread it is, the chosen answer's mass, summed
+over the readings returning it, and the next answer's). The mass alone, the mark until this formula, ranks right above wrong answers with an
+AUC of 0.858 on the dev sets' 1,341 answers out of fold by workbook; with the reading's slots, 0.894. No other model is
+asked about the answer, and nothing waits for one (owner, 2026-11-27).
+
+The formula and its three cuts live in engine/data/mark.json, fitted by training/marks/fit.py on the dev references'
+recorded calls and installed only by training/marks/promote.py. Each feature is a log odds clipped to EDGE, with a
+flag for a slot the reading did not ask; the choice's spread is its entropy in nats. The cuts split the fitted
+probability into the four marks: below ``erred`` very likely wrong (owed its retry at once), below ``flag`` likely
+wrong, below ``sure`` likely correct, else very likely correct."""
+from __future__ import annotations
+
+import json
+import math
+import threading
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Mapping
+
+from engine.config import DATA_DIR
+
+MARK = DATA_DIR / "mark.json"
+NONE = "none"
+EDGE = 1e-6
+# The reading call's slots whose likeliest option and none the formula reads (engine/program/closed.py READ_FIELDS).
+READING_SLOTS = ("form", "aggregate", "answer_type", "direction", "table", "measure", "key", "shown", "filter", "value",
+                 "line", "section", "quantifier", "comparison", "blank", "calc_op", "entity")
+CHOICE_FACTS = ("choice_top", "choice_second", "choice_none", "choice_spread", "mass", "runner_up")
+FEATURES = tuple(name for slot in READING_SLOTS for name in (f"{slot}_likeliest", f"{slot}_none", f"{slot}_unasked")) + CHOICE_FACTS
+
+
+def _odds(p: float) -> float:
+    p = min(max(float(p), EDGE), 1.0 - EDGE)
+    return math.log(p / (1.0 - p))
+
+
+def mark_features(reading: Mapping[str, Mapping[str, float]] | None, choice: Mapping[str, float] | None, mass: float,
+                  runner_up: float = 0.0) -> dict[str, float]:
+    """FEATURES of one answer: ``reading`` the reading call's fields (slot -> option -> probability), ``choice`` the
+    choice call's probabilities over the listed readings and none, ``mass`` the chosen answer's summed probability and
+    ``runner_up`` the next answer's (0 when no other answer was listed)."""
+    out: dict[str, float] = {}
+    reading = reading or {}
+    for slot in READING_SLOTS:
+        p = reading.get(slot)
+        if p:
+            out[f"{slot}_likeliest"] = _odds(max(p.values()))
+            out[f"{slot}_none"] = _odds(p.get(NONE, 0.0))
+            out[f"{slot}_unasked"] = 0.0
+        else:
+            out[f"{slot}_likeliest"] = out[f"{slot}_none"] = 0.0
+            out[f"{slot}_unasked"] = 1.0
+    values = sorted((choice or {}).values(), reverse=True)
+    out["choice_top"] = _odds(values[0] if values else 0.0)
+    out["choice_second"] = _odds(values[1] if len(values) > 1 else 0.0)
+    out["choice_none"] = _odds((choice or {}).get(NONE, 0.0))
+    out["choice_spread"] = -sum(v * math.log(v) for v in values if v > 0)
+    out["mass"] = _odds(mass)
+    out["runner_up"] = _odds(runner_up)
+    return out
+
+
+@dataclass(frozen=True)
+class MarkFormula:
+    """The fitted formula (engine/data/mark.json): a weight per feature, a bias, and the three cuts on its probability."""
+    weights: tuple[float, ...]
+    bias: float
+    erred: float
+    flag: float
+    sure: float
+
+    @classmethod
+    def load(cls, path: Path = MARK) -> "MarkFormula":
+        held = json.loads(path.read_text(encoding="utf-8"))
+        if tuple(held["features"]) != FEATURES:
+            raise ValueError(f"{path.name} was fitted on other features than engine/program/mark.py FEATURES")
+        cuts = held["cuts"]
+        formula = cls(tuple(float(w) for w in held["weights"]), float(held["bias"]), float(cuts["erred"]), float(cuts["flag"]), float(cuts["sure"]))
+        if not 0.0 < formula.erred <= formula.flag <= formula.sure < 1.0:
+            raise ValueError(f"{path.name}'s cuts are not ordered inside (0, 1)")
+        return formula
+
+    def probability(self, features: Mapping[str, float]) -> float:
+        z = self.bias + sum(w * features[name] for w, name in zip(self.weights, FEATURES))
+        return 1.0 / (1.0 + math.exp(-z)) if z > -700 else 0.0
+
+
+_FORMULA: MarkFormula | None = None
+_LOCK = threading.Lock()
+
+
+def mark_formula() -> MarkFormula:
+    """The process's one mark formula, loaded on first use."""
+    global _FORMULA
+    with _LOCK:
+        if _FORMULA is None:
+            _FORMULA = MarkFormula.load()
+        return _FORMULA
+
+
+__all__ = ["FEATURES", "MARK", "MarkFormula", "READING_SLOTS", "mark_features", "mark_formula"]

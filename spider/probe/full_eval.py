@@ -279,8 +279,8 @@ def _ast_predict(enc, tabs, question, schema_fks, schema_cache, selection, execu
         return {"ok": True, "path": "ast", "pool_execution": pool, **evidence}
     index = chosen.selected
     if index is None:
-        # The Decisions path decides nothing: its likeliest answer is below closed.T_ERR, or none of its readings
-        # answers (most likely wrong). Serving retries it (engine/retry.py); this measures the one selection.
+        # The Decisions path decides nothing: its likeliest answer's mark is very likely wrong (engine/program/mark.py),
+        # or none of its readings answers. Serving retries it (engine/retry.py); this measures the one selection.
         return {"ok": False, "error": "the Decisions path's answer is most likely wrong", "stage": "asked", "path": "ast",
                 "erred": chosen.erred, **evidence}
     candidate = chosen.pool[index]

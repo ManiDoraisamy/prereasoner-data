@@ -866,6 +866,35 @@
    "restore": "archive",
    "weights": "all"
   },
+  "marks-20261212": {
+   "bytes": 11405564,
+   "exclude": [],
+   "files": 39,
+   "note": "RESULTS.md's entry of 2026-12-12, an answer's mark from a fitted formula: the cloud keep-gate runs on 8e4d8d77 (cloud-main-8e4d base, cloud-marks2; cloud-marks erred whole when the image lacked mark.json) and on main 1bbf788f (cloud-latency3 base, cloud-marks-main), the judge half's reads (judge-main-8e4d, judge-marks; judge-latency3, judge-marks-main), and the fit's output (training/marks/data/mark.json)",
+   "packed": "2026-12-12",
+   "packed_from": [
+    "regress/results/public/2026-12-12-cloud-latency3",
+    "regress/results/public/2026-12-12-cloud-main-8e4d",
+    "regress/results/public/2026-12-12-cloud-marks",
+    "regress/results/public/2026-12-12-cloud-marks2",
+    "regress/results/public/2026-12-12-cloud-marks-main",
+    "regress/results/frozen/judge-latency3",
+    "regress/results/frozen/judge-main-8e4d",
+    "regress/results/frozen/2026-12-12-judge-marks",
+    "regress/results/frozen/2026-12-12-judge-marks-main",
+    "training/marks/data"
+   ],
+   "parts": [
+    {
+     "bytes": 1022764,
+     "path": "marks-20261212/part-0000.tar.zst",
+     "revision": "c735b863e2f9bd9a519c745ea46b79692a0fa2e7",
+     "sha256": "9182957c43057b6948b8c8c1fb111f7c9a2041f04b160212a312ccd9e48551d3"
+    }
+   ],
+   "restore": "repo",
+   "weights": "all"
+  },
   "meaning-worktree": {
    "bytes": 5435399055,
    "exclude": [],

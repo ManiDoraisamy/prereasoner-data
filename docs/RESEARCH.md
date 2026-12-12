@@ -250,8 +250,8 @@ The tabular system's load-bearing fragilities, stated plainly:
    serving; it is an explicit abstention. Measure the near-miss band and the coverage of each
    released snapshot before relying on a new type under load.
 5. **The closed-choice model.** Own-data choices come from an external model (Gemini's Decisions
-   API) whose training Prereasoner does not control, decided per answer at fixed thresholds (`T_ERR`
-   0.42, `T_FLAG` 0.575). Spreadsheet wording and schemas unlike the development sets may be warned
+   API) whose training Prereasoner does not control, marked per answer by a formula fitted on the
+   development sets' answers (`engine/program/mark.py`). Spreadsheet wording and schemas unlike the development sets may be warned
    or retried more often; measure right, warned, retried and unwarned-wrong answers on such data
    separately.
 

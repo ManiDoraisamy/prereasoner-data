@@ -108,7 +108,7 @@ DEMO_MAPS = eval_sets.SETS / "demo_maps"
 RETRY_CALLS = eval_sets.SETS / "retry_calls"
 SETS = ("messy", "wtq", "databench", "freshdev", "demo")
 # The fields of a record that the reference keeps (its timing and comparison are the run's own)
-KEPT = ("id", "set", "kind", "label", "mass", "listed", "listed_answer", "listed_right", "choose_p", "read_as", "error", "miss", "convert_to", "calls", "level")
+KEPT = ("id", "set", "kind", "label", "mark", "listed", "listed_answer", "listed_right", "choose_p", "read_as", "error", "miss", "convert_to", "calls", "level")
 # The fields of a served record that are kept (--served --keep)
 SERVED_KEPT = ("id", "set", "route", "level", "confidence", "first", "first_right", "first_by_key", "final", "final_right", "final_by_key", "final_route", "retried",
                "yes_no", "first_rows", "final_rows", "read_as", "why", "calls", "clicked", "clicked_right", "clicked_rows")
@@ -841,7 +841,7 @@ def main() -> int:
                     rows = selection.answer(shown) if shown is not None else ()
                     kind = kind_of(selection)
                     listed_right = [graded(item, selection.answer(at)) for at in range(len(selection.rows))]
-                    row.update(kind=kind, level=level_of(selection), label=label_of(kind, graded(item, rows)), mass=selection.confidence,
+                    row.update(kind=kind, level=level_of(selection), label=label_of(kind, graded(item, rows)), mark=selection.confidence,
                                listed=len(selection.rows),
                                listed_answer=[answer_key(listed) for listed in selection.rows], listed_right=listed_right,
                                choose_p=selection.probabilities, read_as=selection.pool[shown].evidence[0] if shown is not None else "")

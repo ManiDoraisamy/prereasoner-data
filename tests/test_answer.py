@@ -17,9 +17,8 @@ import torch
 import engine.llm as llm
 import engine.program.stock as stock
 from engine.program.answer import ANSWERED, ERRED, WARNED, answer, prepare
-from engine.program.closed import T_SURE
 from engine.program.catalog import Catalog
-from engine.program.closed import (CHOICE_NONE, CHOOSE_K, NONE, SAID_OPTIONS_MOST, T_ERR, T_FLAG, TAB_IN_VIEW_CONVENTION, W, answer_key, choice_record, choose_answer, fused_reading, preview,
+from engine.program.closed import (CHOICE_NONE, CHOOSE_K, NONE, SAID_OPTIONS_MOST, TAB_IN_VIEW_CONVENTION, W, answer_key, choice_record, choose_answer, fused_reading, preview,
                                    ReadingRecord, composed_period_scores, reading_record, said_record, said_scores, said_spans, sheet_state, stated_period_question,
                                    value_set_question, written_day_questions)
 from engine.program.dates import typed_dates
@@ -61,8 +60,21 @@ class FakeBackbone:
         return [min(len(text) + 2, max_tokens) for text in texts]
 
 
+# The hermetic suites' mark: the fitted formula's form read on the choice's mass alone, under the cuts the mark was
+# served at until 2026-12-12 (very likely wrong below 0.42, likely wrong below 0.575, very likely correct from 0.95).
+# A fake API's reading has no spread of a real one, so these suites test how the cuts split a mark into its four levels;
+# tests/test_mark.py reads the fitted formula itself (engine/data/mark.json).
+T_ERR, T_FLAG, T_SURE = 0.42, 0.575, 0.95
+
+
+def _marks_on_mass():
+    from engine.program import mark
+    mark._FORMULA = mark.MarkFormula(tuple(1.0 if name == "mass" else 0.0 for name in mark.FEATURES), 0.0, T_ERR, T_FLAG, T_SURE)
+
+
 def _use_fake_reader():
     stock._READER = stock.StockReader(FakeBackbone())
+    _marks_on_mass()
 
 
 class FakeTransport:
@@ -128,6 +140,7 @@ def _stock_reading(question, catalog):
 # ------------------------------------------------------------------------------------------- the per-answer decision
 def test_a_candidates_probability_is_summed_over_the_same_answer() -> None:
     """Two readings returning one answer (0.3 + 0.3) beat a single likelier reading (0.35) of another."""
+    _marks_on_mass()
     choice = choose_answer({"r00": 0.35, "r01": 0.3, "r02": 0.3, NONE: 0.05}, ["a", "b", "b"])
     assert choice.pick == 1 and choice.runner_up == 0 and abs(choice.mass - 0.6) < 1e-12 and choice.kind == ANSWERED
 
@@ -137,6 +150,7 @@ def test_the_answer_is_served_by_the_reading_the_choice_preferred() -> None:
     amount in France" was served as 'the size of the total of amount ... (all country → currency together)', its
     answer's first listing, where the choice preferred another reading of the same rows); the decision and the
     runner-up are the answer's, as before."""
+    _marks_on_mass()
     choice = choose_answer({"r00": 0.1, "r01": 0.2, "r02": 0.5, NONE: 0.05}, ["a", "b", "a"])
     assert choice.pick == 2 and choice.runner_up == 1 and abs(choice.mass - 0.6) < 1e-12 and choice.kind == ANSWERED
     # contrastive: the first listing is served where it is the choice's likeliest of its answer
@@ -150,6 +164,7 @@ def test_an_answer_worded_like_another_is_warned_never_asked_back() -> None:
     answer one of whose readings reads word for word like an offered reading of another answer is served warned, its
     ``alike`` the other answer's listing (the reason names it). Asked back, it moved four dev answers, two of them right
     (nt-11106, FD-0172)."""
+    _marks_on_mass()
     lines = ['the total of Amount on "orders"', 'the total of Amount on "orders"', 'the number of lines on "orders"']
     alike = choose_answer({"r00": 0.87, "r01": 0.1, "r02": 0.01}, ["a", "b", "c"], lines)
     assert alike.kind == WARNED and alike.pick == 0 and alike.alike == 1 and alike.runner_up == 1
@@ -162,24 +177,35 @@ def test_an_answer_worded_like_another_is_warned_never_asked_back() -> None:
 
 
 def test_ties_go_to_the_earlier_listing() -> None:
+    _marks_on_mass()
     choice = choose_answer({"r00": 0.25, "r01": 0.25, "r02": 0.25, "r03": 0.25}, ["a", "b", "a", "b"])
     assert choice.pick == 0 and choice.runner_up == 1
 
 
-def test_thresholds_err_warn_and_answer() -> None:
+def test_the_marks_cuts_err_warn_and_answer() -> None:
+    """The mark's cuts split it into the four levels: very likely wrong below ``erred`` (served, owed its retry, never
+    asked back), likely wrong below ``flag``, answered from it. (A mass read through its log odds comes back within a
+    float's error, so each cut is tested a hair above it.)"""
+    _marks_on_mass()
     erred = choose_answer({"r00": T_ERR - 0.01, "r01": 0.2, NONE: 0.1}, ["a", "b"])
     assert erred.kind == ERRED and erred.pick == 0, "very likely wrong, still served (retried by the client), never asked"
-    assert choose_answer({"r00": T_ERR, "r01": 0.2, NONE: 0.1}, ["a", "b"]).kind == WARNED
+    assert choose_answer({"r00": T_ERR + 1e-9, "r01": 0.2, NONE: 0.1}, ["a", "b"]).kind == WARNED
     assert choose_answer({"r00": T_FLAG - 1e-9, NONE: 0.1}, ["a"]).kind == WARNED
-    assert choose_answer({"r00": T_FLAG, NONE: 0.1}, ["a"]).kind == ANSWERED
+    assert choose_answer({"r00": T_FLAG + 1e-9, NONE: 0.1}, ["a"]).kind == ANSWERED
 
 
-def test_none_likelier_than_the_best_answer_errs() -> None:
+def test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong() -> None:
+    """Until 2026-12-12 an answer was very likely wrong wherever the choice held none likelier than it, whatever its
+    probability; the fitted formula reads none's probability among its features (engine/program/mark.py choice_none),
+    and the mark alone decides. none is still reported."""
+    _marks_on_mass()
     choice = choose_answer({"r00": 0.45, NONE: 0.55}, ["a"])
-    assert choice.kind == ERRED and choice.pick == 0 and choice.none == 0.55
+    assert choice.kind == WARNED and choice.pick == 0 and choice.none == 0.55 and abs(choice.mark - 0.45) < 1e-9
+    assert choose_answer({"r00": 0.40, NONE: 0.60}, ["a"]).kind == ERRED
 
 
 def test_nothing_listed_errs() -> None:
+    _marks_on_mass()
     assert choose_answer(None, []).kind == ERRED and choose_answer(None, []).pick is None
     assert choose_answer({NONE: 1.0}, []).kind == ERRED
 
@@ -950,15 +976,17 @@ def test_answer_reads_decodes_and_chooses_through_its_calls() -> None:
     assert said.program is said.listed_programs[said.pick]
 
 
-def test_an_answer_carries_one_of_four_marks_from_the_choice_alone() -> None:
+def test_an_answer_carries_one_of_four_marks_from_the_engine_alone() -> None:
     """Owner, 2026-11-27: "never ever wait for neon to show engine's answer. Always show engine's answer immediately
     ... and show only icons for: Very likely correct, likely Correct, likely Wrong, Very likely Wrong." The mark is the
-    level of the choice's own probability of the answer (closed.T_ERR, T_FLAG, T_SURE), known the moment the answer
-    is: very likely correct from T_SURE up, likely correct from T_FLAG, likely wrong below it or where another answer's
-    reading reads alike, very likely wrong below T_ERR or where none is likelier. No other model is asked about an
+    level of the fitted formula's probability that the answer is right (engine/program/mark.py, here on the choice's
+    mass alone: _marks_on_mass), known the moment the answer is: very likely correct from the cut ``sure`` up, likely
+    correct from ``flag``, likely wrong below it or where another answer's reading reads alike, very likely wrong below
+    ``erred``. No other model is asked about an
     answer: the path makes its Decisions calls, the choice last, and the answer holds nothing pending. Until
     2026-11-27 a second judge (Gemini 4 Neon) settled the mark after the answer and the question box waited for it,
     a median 4.8 s and up to 15 s at release b47c950e's gate."""
+    _marks_on_mass()
     answers = ["a", "a", "b", "c"]
 
     def marked(probabilities, lines=()):
@@ -966,13 +994,12 @@ def test_an_answer_carries_one_of_four_marks_from_the_choice_alone() -> None:
         return choice.kind, choice.sure
 
     assert T_ERR < T_FLAG < T_SURE < 1
-    assert (T_FLAG, T_SURE) == (0.575, 0.95), "very likely correct from 0.95 (regress.served_gates bands)"
     assert marked({"r00": 0.6, "r01": 0.37, "r02": 0.02, NONE: 0.01}) == (ANSWERED, True), "0.97: very likely correct"
-    assert marked({"r00": 0.5, "r01": 0.45, "r02": 0.03, NONE: 0.02}) == (ANSWERED, True), "exactly T_SURE"
+    assert marked({"r00": 0.5, "r01": 0.451, "r02": 0.03, NONE: 0.019}) == (ANSWERED, True), "0.951: from the cut sure up"
     assert marked({"r00": 0.6, "r01": 0.32, "r02": 0.05, NONE: 0.03}) == (ANSWERED, False), "0.92: likely correct"
     assert marked({"r00": 0.5, "r01": 0.2, "r02": 0.2, NONE: 0.1}) == (ANSWERED, False), "0.70: likely correct"
     assert marked({"r00": 0.3, "r01": 0.2, "r02": 0.3, "r03": 0.1, NONE: 0.1}) == (WARNED, False), "0.50: likely wrong"
-    assert marked({"r00": 0.2, "r02": 0.1, NONE: 0.7}) == (ERRED, False), "none is likelier: very likely wrong"
+    assert marked({"r00": 0.2, "r02": 0.1, NONE: 0.7}) == (ERRED, False), "0.20: very likely wrong"
     assert marked({"r00": 0.3, "r02": 0.3, "r03": 0.3, NONE: 0.1}) == (ERRED, False), "0.30: very likely wrong"
     same_words = ['the total of Amount on "orders"', 'the total of Amount on "orders"']
     alike = choose_answer({"r00": 0.95, "r01": 0.04}, ["a", "b"], same_words)
@@ -1342,14 +1369,14 @@ TESTS = [
     test_the_reading_and_the_choice_read_a_small_workbook_whole,
     test_a_workbook_too_large_to_show_whole_is_shown_in_the_columns_its_readings_read,
     test_a_warmed_reader_owns_its_weights_and_reads_the_same,
-    test_a_candidates_probability_is_summed_over_the_same_answer, test_the_answer_is_served_by_the_reading_the_choice_preferred, test_an_answer_worded_like_another_is_warned_never_asked_back, test_ties_go_to_the_earlier_listing, test_thresholds_err_warn_and_answer,
-    test_none_likelier_than_the_best_answer_errs, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,
+    test_a_candidates_probability_is_summed_over_the_same_answer, test_the_answer_is_served_by_the_reading_the_choice_preferred, test_an_answer_worded_like_another_is_warned_never_asked_back, test_ties_go_to_the_earlier_listing, test_the_marks_cuts_err_warn_and_answer,
+    test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
     test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
-    test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_choice_alone,
+    test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_engine_alone,
     test_a_failed_call_reaches_the_caller,
     test_a_batch_another_run_is_writing_is_read_to_its_last_whole_line, test_packing_a_batch_again_keeps_what_was_packed, test_text_dates_are_typed_when_the_workbook_loads, test_digit_dates_ask_the_order_only_when_the_column_never_shows_it,
     test_months_under_a_years_heading_are_read_and_are_no_values, test_a_run_of_months_is_the_range_between_its_ends, test_two_years_under_between_are_one_range,

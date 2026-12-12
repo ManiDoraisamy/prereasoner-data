@@ -304,20 +304,22 @@ class PoolSelection:
     that returned rows, as its typed AST (engine/program/lowering.py) and SQL, with its read-as line as ``evidence``
     and as ``score`` the probability the choice gave its answer, summed over the candidates returning that answer
     (engine/program/closed.py choose_answer). ``ranking`` orders the pool by that score, the first listing first among
-    equals. ``selected`` is the decided candidate, answered or, below closed.T_FLAG, ``warned``: ``uncertain`` then
+    equals. ``selected`` is the decided candidate, answered or, marked likely wrong, ``warned``: ``uncertain`` then
     names the coordinates the runner-up answer (first listed at ``runner_up``) reads differently
     (engine/program/language.coordinates); ``alike`` when that reading reads word for word like the answer's own (in
     the sheet's header words). When the likeliest answer is very likely wrong (engine/program/closed.py ERRED) the path
     decides nothing (``selected`` is None, so compose or a world join may answer it) and ``erred`` is the likeliest
     candidate, served marked as very likely wrong when its retry (engine/retry.py) cannot answer: None when none
     returned rows.
-    ``confidence`` is the likeliest answer's probability and ``probabilities`` the choice's own, per listing (r00, r01,
+    ``confidence`` is the mark: the fitted formula's probability that the likeliest answer is right
+    (engine/program/mark.py), and ``probabilities`` the choice's own, per listing (r00, r01,
     ..., and none). ``programs``, ``rows`` and ``catalog`` hold each candidate's program, the rows it returned as the
     choice read them (a verdict as True or False, a cell by its stored value; ``answer`` gives them as served) and the
     workbook it reads; ``tables`` the request's tables the programs
     run on (engine/program/store.py, on the request's database). ``converts``: the request's money columns could be
     read in another currency, so the path's own convert question read whether the question wants its answer in one
-    (engine/program/answer.py convert_target). ``sure``: the decided answer is very likely correct (closed.T_SURE)."""
+    (engine/program/answer.py convert_target). ``sure``: the decided answer is very likely correct (its mark from the
+    formula's cut ``sure`` up)."""
     pool: tuple[ScoredQuery, ...]
     ranking: tuple[int, ...]
     selected: int | None

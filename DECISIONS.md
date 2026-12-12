@@ -5,6 +5,39 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## An answer's mark is one fitted formula over the engine's own probabilities, not three cuts on the choice's mass (2026-12-12)
+
+The mark (the four icons, and the retry owed at once) came from the choice's mass alone: below 0.42 very likely wrong,
+below 0.575 likely wrong, from 0.95 very likely correct, and very likely wrong wherever the choice read none likelier
+than the answer. The mass ranks right answers above wrong ones at an AUC of 0.858 out of fold on the dev references'
+1,341 answers, 0.80 on WikiTableQuestions; the reading call's own probabilities, which say how sure the engine was of
+what the question asks, never reached the mark.
+
+- **The formula** (`engine/program/mark.py`): a logistic over the reading call's probabilities, slot by slot (the
+  likeliest option's and none's log odds, and whether the slot was asked: form, aggregate, answer type, direction,
+  table, measure, key, shown, filter, value, line, section, quantifier, comparison, blank, calc, entity), and the choice's
+  own (its top and second answers', none's, its spread, the answer's mass and the next answer's). Its weights and its
+  three cuts are `engine/data/mark.json`, pinned in `weights_manifest.json`; `closed.choose_answer` marks very likely
+  wrong below the first cut, likely wrong below the second (or where another answer's reading reads alike, as before),
+  very likely correct from the third.
+- **Its fit** (`training/marks/fit.py`, `promote.py` the one writer of `mark.json`): the dev references' answers
+  (fresh dev, messy, DataBench dev, WikiTableQuestions dev) with the reading taken from each answer's one recorded call
+  that asks the form, out of fold by workbook (ten folds), L2 at C 0.05. The cuts keep each level's count as served on those
+  answers, so there the retries owed and the warnings shown stay as many and what changes is which answers get them;
+  on questions never read the count follows how they read (retries owed at once 171 -> 184 on the keep gate's sets,
+  15 more of them wrong answers, 4 fewer right ones; RESULTS, same date). The cuts are set on the references only. `promote.py` refuses a
+  formula whose out-of-fold right answers retried, right answers warned or unwarned wrong answers are more than served.
+- **Out of fold** at the served counts: AUC 0.858 -> 0.894 (fresh dev 0.892 -> 0.916, messy 0.866 -> 0.882, DataBench
+  0.859 -> 0.879, WikiTableQuestions 0.799 -> 0.832); right answers among the 108 retried 24 -> 17, wrong answers
+  unwarned 100 -> 81, right answers warned 95 -> 76, wrong answers very likely correct 8 -> 5.
+
+The formula marks; it does not pick. A pick fitted the same way over each question's listed answers (their mass, their
+likeliest program's probability, their share of the listing, their first place) is the choice's mass again (weight
+0.96) and moves 6 of 1,341 answers out of fold, 2 won and 4 lost; it is not built. The retry's answer, a written
+query, keeps its own mark (`engine/tables.py` `retried_check`): the formula reads the engine's probabilities, which a
+written query has none of. A refit on references kept later is `python -m training.marks.fit` then
+`python -m training.marks.promote training/marks/data/mark.json`, whose gate it must pass.
+
 ## No figure takes a money column and its own conversion (2026-12-11)
 
 The Chrome gate's existing conversation of release bc85f775 asked customer-orders "total amount of GBP orders in

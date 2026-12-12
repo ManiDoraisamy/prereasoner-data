@@ -391,7 +391,8 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/knowledge_bridges.py` | The request's links (`request_links`: routes and their mappings, entity columns, keys and their mappings, money columns and their rates) and their registration per served request (`link_request`) |
 | `engine/sheet/` | The sheet compiler: tabs to tables (headers, sections, printed lines, a label indented under another as the level it stands under, families of copies, a text column's figures as number columns of their own: `Score #1`, `Score #2`), the wire form a host sends (`payload.py`: a tab's rows, and how far each line's first cell is indented, `rowIndents`) |
 | `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision |
-| `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`; `T_ERR` 0.42, `T_FLAG` 0.575, `T_SURE` 0.95: the four levels of an answer's mark) |
+| `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`: the likeliest answer and its mark's level) |
+| `engine/program/mark.py` | The mark: the fitted formula's features over the reading call's and the choice call's probabilities, and its loader (`engine/data/mark.json`, its weights and three cuts; written only by `training/marks/promote.py`) |
 | `engine/program/stock.py` | The stock reading: the word reader plus stock bge-m3 similarity (the shortlist of options) |
 | `engine/program/dates.py` | Text dates typed by one Decisions call when a workbook is prepared, and the month words of lines under a heading that names a year (the compiler gives each its heading's year) |
 | `engine/program/catalog.py`, `language.py`, `decoder.py`, `verifier.py` | The workbook's tables, the program language, the typed k-best decoder (50 programs) and the verifier's named evidence |
@@ -463,18 +464,23 @@ Only the retry (step 8 below) runs a query a model wrote.
    a total, an average, a lowest, a highest or a count of them (`Agg.taken`, "the average age of the first three").
 5. The programs that returned rows are listed. One Decisions call weighs them (each its read-as line and a preview
    of its answer, and "none of these"); per answer, a candidate's probability is summed over the candidates returning
-   the same answer. That probability is the answer's mark, one of four levels (owner, 2026-11-27: "show only icons
-   for: Very likely correct, likely Correct, likely Wrong, Very likely Wrong"): very likely correct at `T_SURE` or
-   more, likely correct from `T_FLAG`, likely wrong from `T_ERR` (or when another answer's reading reads word for
-   word like it), and very likely wrong (`ERRED`) below that or when "none of these" is likelier. It is never asked
-   back for (owner, 2026-11-21). No other model is asked about the answer: the mark is known the moment the answer
+   the same answer, and the likeliest answer is served. Its mark is one of four levels (owner, 2026-11-27: "show only
+   icons for: Very likely correct, likely Correct, likely Wrong, Very likely Wrong") of one fitted formula's
+   probability that it is right (`engine/program/mark.py`, `engine/data/mark.json`, fitted by `training/marks/` on
+   the dev references' recorded calls): a logistic over how firmly the reading call held each slot (its likeliest
+   option's and none's probability) and over the choice's own (its likeliest reading, the next, none, its spread, the
+   answer's summed probability and the next answer's). Its three cuts give very likely correct from `sure`, likely
+   correct from `flag`, likely wrong below it (or when another answer's reading reads word for word like it), and very
+   likely wrong (`ERRED`) below `erred`; they hold the counts of each mark the choice's probability alone gave, so the
+   formula moves which answers carry a mark, not how many. It is never asked back for (owner, 2026-11-21). No other model is asked about the answer: the mark is known the moment the answer
    is. From 2026-11-26 to 2026-11-27 a second judge (Gemini 4 Neon) also set the mark, after the answer, and the
    question box waited for it (a median 4.8 s, up to 15 s, at release b47c950e's gate); the owner removed it
    ("never ever wait for neon to show engine's answer"). How often each level is right is in
    `spider/results/RESULTS.md` (2026-11-27, four marks).
 6. `select_query` records it as a `PoolSelection`: the listed candidates (each its typed AST, SQL, answer probability
    and read-as line), ranked by that probability; `selected` (answered or warned), `warned` and `uncertain` (the
-   coordinates the runner-up answer reads differently), `sure` (at `T_SURE` or more), or `erred` (the likeliest, when
+   coordinates the runner-up answer reads differently), `sure` (very likely correct), `confidence` (the mark's
+   probability), or `erred` (the likeliest, when
    it is very likely wrong: nothing is decided, so compose or a world join may answer it). A question longer than
    `decomposition.ONE_QUERY_WORDS` (30) words whose answer is very likely wrong asks, in an analysis, for the
    decomposition proposal (`decomposition.declined_compound`); one it answers is answered. One that revises an

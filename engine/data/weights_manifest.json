@@ -21,6 +21,10 @@
       "note": "tracked in git; the key head's trees, threshold and provenance (engine/relations.py, training/keys)",
       "sha256": "a8219a12fdc7222d48dec0877e7e2da2f072e5b61964766622c2d8416bc08c77"
     },
+    "mark.json": {
+      "note": "tracked in git; the mark formula's weights, cuts and provenance (engine/program/mark.py, training/marks)",
+      "sha256": "be1168bf2762babc6496a2291ef4adb85ee8344fb0235e4a555957e4dff60b08"
+    },
     "sheet_line_model.json": {
       "note": "tracked in git (not fetched); the sheet compiler's header decision, installed only by training/sheet/promote.py",
       "sha256": "ea2338b493f03a3643c5bc0488979c402673e69f9ef21b126adc2bd121f369c4"

@@ -24,13 +24,12 @@ its header, kind and three example cells; on a workbook of several tabs, the tab
 option's term W * (log p - log 1/n) replaces the stock score (the value slot is read against none: W * (log p - log
 p(none))); an added question's option joins the reading only when the API holds it likelier than none. ``choose_answer``
 is the decision: a candidate's probability is summed over the listed candidates that return the same answer; the
-likeliest answer is given when none is not likelier and its probability reaches T_ERR, with a warning below T_FLAG, and
-is very likely wrong (ERRED) otherwise: it is never asked back for (owner, 2026-11-21: "never ask back unless the
-question is wrong"), it is retried (engine/retry.py) and, when the retry cannot answer, served marked as such.
+likeliest answer is always given, with its mark: the fitted formula's probability that it is right
+(engine/program/mark.py, over the reading call's and the choice call's probabilities) under its three cuts. Very likely
+wrong (ERRED), it is never asked back for (owner, 2026-11-21: "never ask back unless the question is wrong"), it is
+retried (engine/retry.py) and, when the retry cannot answer, served marked as such.
 
-W, T_ERR and T_FLAG are the CLEF path's own, fixed before the Decisions measurement (decisions-probe-20261118): W was
-picked on Enron, the thresholds on factory validation; none is tuned for the API. T_SURE is cut where "very likely
-correct" is true of the answers that carry it (2026-11-28, below).
+W is the CLEF path's own, fixed before the Decisions measurement (decisions-probe-20261118), picked on Enron.
 """
 from __future__ import annotations
 
@@ -59,16 +58,6 @@ from engine.program.words import YEARS_FROM
 from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR, V_NUMBER
 
 W = 2.0                    # an API probability's weight on the decoder's reading
-# The answer's mark is the choice's own probability of it, in four levels (owner, 2026-11-27: the answer and its mark
-# at once, from the engine alone; nothing waits for another model). T_SURE stands where "very likely correct" is true
-# (2026-11-28; python -m regress.served_gates bands): cut at 0.90, answers between 0.90 and 0.95 were right 86% of the
-# time on the fresh WikiTableQuestions sample and 94% on dev; from 0.95, 95% and 97%. T_FLAG stays, though the answers
-# it warns of are right about as often as wrong (46 wrong of the 97 on dev): cut at 0.50 they are wrong 52% of the
-# time, and 22 more wrong answers of dev's 896 are served with no warning (58 to 80; the marks-1128 replay). T_ERR
-# says which answers are owed the retry.
-T_ERR = 0.42               # below this, the likeliest answer is very likely wrong: owed its retry, never asked back
-T_FLAG = 0.575             # below this, the likeliest answer is likely wrong
-T_SURE = 0.95              # from this up it is very likely correct; between T_FLAG and it, likely correct
 CHOOSE_K = 50              # candidates the choice offers
 P_FLOOR = 1e-4             # a probability is read no smaller than this
 SCORE_DIGITS = 4
@@ -1438,9 +1427,10 @@ class AnswerChoice:
     """The decision over the choice's probabilities. pick: the listed candidate served for the likeliest answer, of the
     listings returning it the one the choice gave the most probability (the first among equals), so the read-as served
     is the reading the choice preferred; runner_up: the first listing of the next likeliest answer; mass: the likeliest
-    answer's probability, summed over the candidates returning it; alike: the listing of another answer that reads word
-    for word like a reading of this one (in the sheet's header words), or None; sure: an answered answer the choice
-    gives T_SURE or more (very likely correct; below it, likely correct)."""
+    answer's probability, summed over the candidates returning it; mark: the fitted formula's probability that it is
+    right (engine/program/mark.py); alike: the listing of another answer that reads word for word like a reading of this
+    one (in the sheet's header words), or None; sure: an answered answer the formula holds very likely correct (from its
+    cut ``sure``; below it, likely correct)."""
     kind: str
     pick: int | None
     runner_up: int | None
@@ -1448,6 +1438,7 @@ class AnswerChoice:
     none: float
     alike: int | None = None
     sure: bool = False
+    mark: float | None = None
 
 
 def answer_masses(probabilities: Mapping[str, float] | None, answers: Sequence[str]) -> tuple[dict[str, float], dict[str, int]]:
@@ -1462,18 +1453,21 @@ def answer_masses(probabilities: Mapping[str, float] | None, answers: Sequence[s
     return mass, first
 
 
-def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[str], lines: Sequence[str] = ()) -> AnswerChoice:
+def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[str], lines: Sequence[str] = (),
+                  reading: Mapping[str, Mapping[str, float]] | None = None) -> AnswerChoice:
     """Per answer, not per candidate: the API spreads its probability over readings that return the same answer (a right
     answer at ranks 0, 5, 9 and 12 read 0.33, 0.28 and 0.13 on three of them), so a candidate's probability is summed over
     the listed candidates whose answer (answers[i], answer_key) is the same (answer_masses). The likeliest answer, ties to
-    the earlier listing, is very likely wrong (ERRED) when none is likelier or it is below T_ERR, likely wrong (WARNED)
-    below T_FLAG, and answered otherwise: likely correct, or very likely correct from T_SURE up (``sure``). It is
-    served in every case, with that mark and at once: nothing here waits for another model. ERRED with no answer when
-    nothing was listed. It is warned
+    the earlier listing, is served in every case, with its mark and at once: nothing here waits for another model. Its
+    mark is the fitted formula's probability that it is right (engine/program/mark.py) over the reading call's fields
+    (``reading``), the choice's probabilities, its mass and the next answer's: very likely wrong (ERRED) below the cut
+    ``erred``, likely wrong (WARNED) below ``flag``, answered otherwise: likely correct, or very likely correct from
+    ``sure`` up. ERRED with no answer when nothing was listed. It is warned
     too when a reading of it reads, word for word (``lines``: each listing's read-as in the sheet's own header words,
     output.in_header_words), like a reading the choice was offered of another answer (``alike``): "total Amount" on a
     sheet with two columns headed Amount read "the total of Amount" for both, 40 and 60, and the question cannot tell
     which it means; the served reading names its column by the sheet's letter ("Amount [C]")."""
+    from engine.program.mark import mark_features, mark_formula
     probabilities = probabilities or {}
     none = probabilities.get(NONE, 0.0)
     mass, first = answer_masses(probabilities, answers)
@@ -1485,18 +1479,20 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
     offered = [(answer, lines[at]) for at, answer in enumerate(answers[:CHOOSE_K]) if at < len(lines)]
     worded = {line for answer, line in offered if answer == best}
     alike = next((at for at, (answer, line) in enumerate(offered) if answer != best and line in worded), None)
-    if none > mass[best] or mass[best] < T_ERR:
+    formula = mark_formula()
+    mark = formula.probability(mark_features(reading, probabilities, mass[best], mass[ranked[1]] if len(ranked) > 1 else 0.0))
+    if mark < formula.erred:
         kind = ERRED
-    elif alike is not None or mass[best] < T_FLAG:
+    elif alike is not None or mark < formula.flag:
         kind = WARNED
     else:
         kind = ANSWERED
     served = min((key for key in probabilities if key != NONE and answers[int(key[1:])] == best), key=lambda key: (-probabilities[key], int(key[1:])))
     other = alike if alike is not None else runner_up
-    return AnswerChoice(kind, int(served[1:]), other, mass[best], none, alike, kind == ANSWERED and mass[best] >= T_SURE)
+    return AnswerChoice(kind, int(served[1:]), other, mass[best], none, alike, kind == ANSWERED and mark >= formula.sure, mark)
 
 
-__all__ = ["ORDER_QUESTION", "order_record", "order_scores", "ANSWERED", "CHOOSE_K", "ERRED", "T_ERR", "T_FLAG", "T_SURE", "W", "WARNED",
+__all__ = ["ORDER_QUESTION", "order_record", "order_scores", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
            "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses",
            "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state",
            "value_set_question", "value_set_scores", "scale_record", "table_scales"]

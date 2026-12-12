@@ -80,5 +80,7 @@ engine/data/kb_words/
 training/kb_tables/data/
 # training/keys scratch: its inputs, vector store, features and candidate heads before promote.py installs one
 training/keys/data/
+# training/marks scratch: candidate mark formulas before promote.py installs one
+training/marks/data/
 # the never-read set's workbooks (456 MB): the archive's group fresh-unread-workbooks, pinned by sha256 in its manifest
 regress/sets/fresh_unread/workbooks/

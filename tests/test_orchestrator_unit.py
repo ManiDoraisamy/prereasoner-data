@@ -175,7 +175,7 @@ def test_terminal_engine_status_uses_one_query_and_a_tool_disabled_presentation(
 
 
 def test_a_warned_answer_says_so_by_its_mark_and_a_retry_reaches_the_engine():
-    """A warned answer (engine/tables.py answer_check: the Decisions path's choice below closed.T_FLAG) says so by its
+    """A warned answer (engine/tables.py answer_check: the Decisions path's mark below its cut ``flag``) says so by its
     mark, which the trace carries to the client with its reason; the reply is the answer alone (owner, 2026-11-21).
     The person's Retry is a flag on the turn that every engine call of it carries (engine/retry.py)."""
     check = {"state": "warned", "reason": "I read this as “the total of Amount”, 50% sure.",

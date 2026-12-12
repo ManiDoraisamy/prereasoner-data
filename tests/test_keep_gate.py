@@ -262,15 +262,25 @@ TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, te
          test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed, test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage]
 
 
+# taught_stages reads each set's reference through regress/run_dev_decisions.py, which imports torch: the public CI
+# installs none (its run of 1bbf788f failed here, 2026-12-12).
+NEEDS_TORCH = (test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage,)
+
+
 def main():
-    failed = 0
+    import importlib.util
+    failed = skipped = 0
     for test in TESTS:
+        if test in NEEDS_TORCH and importlib.util.find_spec("torch") is None:
+            skipped += 1
+            print(f"  SKIP  {test.__name__}: needs torch (the engine image installs it)")
+            continue
         try:
             test()
         except AssertionError as exc:
             failed += 1
             print(f"FAIL {test.__name__}: {exc}")
-    print(f"keep gate: {len(TESTS) - failed} passed, {failed} failed")
+    print(f"keep gate: {len(TESTS) - failed - skipped} passed, {failed} failed, {skipped} skipped")
     return 1 if failed else 0
 
 

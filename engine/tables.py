@@ -535,7 +535,7 @@ class TableQuery:
             pool.append(ScoredQuery(query, render_query(query), score, (line,)))
         ranking = tuple(sorted(range(len(pool)), key=lambda index: (-scores[index], index)))
         erred = said.kind == ERRED
-        return PoolSelection(tuple(pool), ranking, None if erred else said.pick, said.mass,
+        return PoolSelection(tuple(pool), ranking, None if erred else said.pick, said.mark,
                              said.pick if erred else None, said.kind == WARNED, said.uncertain, said.runner_up,
                              said.probabilities, said.listed_programs, said.listed_rows, prepared.catalog, store, _path_converts(question, targets),
                              said.alike, said.sure)
@@ -1047,8 +1047,8 @@ def _rounded(value):
     return None if value is None else round(float(value), 4)
 
 
-# The four marks an answer carries, each the level of the choice's own probability of it (engine/program/closed.py
-# T_ERR, T_FLAG, T_SURE): the icon a client shows with the answer, at once (owner, 2026-11-27).
+# The four marks an answer carries, each a level of the fitted formula's probability that it is right
+# (engine/program/mark.py, under its three cuts): the icon a client shows with the answer, at once (owner, 2026-11-27).
 VERY_LIKELY_CORRECT, LIKELY_CORRECT, LIKELY_WRONG, VERY_LIKELY_WRONG = (
     "very_likely_correct", "likely_correct", "likely_wrong", "very_likely_wrong")
 
@@ -1056,7 +1056,7 @@ VERY_LIKELY_CORRECT, LIKELY_CORRECT, LIKELY_WRONG, VERY_LIKELY_WRONG = (
 def level_of(selection):
     """The level of a selection's mark, one of the four: very likely wrong where the path decided on no answer (its
     likeliest is served and owed the retry), likely wrong where the answer is warned, very likely correct where the
-    choice gives it closed.T_SURE or more, else likely correct. Serving's ``check`` and the evaluators' records read
+    mark reaches its formula's cut ``sure``, else likely correct. Serving's ``check`` and the evaluators' records read
     it here."""
     if selection.selected is None:
         return VERY_LIKELY_WRONG
@@ -1067,8 +1067,8 @@ def level_of(selection):
 
 def answer_check(selection, candidate):
     """The response's ``check`` of a decided answer, complete when the answer is: its ``level`` (very likely correct
-    when the choice gives it closed.T_SURE or more, likely correct, or likely wrong: ``PoolSelection.warned``, below
-    closed.T_FLAG or another answer's reading reads word for word like it), the choice's confidence, and the reason the
+    from the mark formula's cut ``sure``, likely correct, or likely wrong: ``PoolSelection.warned``, below its cut
+    ``flag`` or another answer's reading reads word for word like it), the mark's probability, and the reason the
     mark opens on: how the question was read and how sure the choice was, and for a likely-wrong answer what else the
     question may mean (the runner-up's reading) with the coordinates it reads differently
     (engine/program/language.coordinates). No other model is asked: nothing here is pending."""

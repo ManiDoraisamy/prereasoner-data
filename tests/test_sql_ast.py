@@ -2171,8 +2171,7 @@ def test_the_selection_is_the_decisions_paths_listed_candidates():
     """select_query's pool is every candidate the Decisions path listed (each program that returned rows), as its
     typed AST over the request's store tables with its read-as line as evidence, ranked by its answer's probability;
     the likeliest answer is selected when the choice stands behind it."""
-    from engine.program.closed import T_FLAG
-    from tests.test_answer import NONE
+    from tests.test_answer import NONE, T_FLAG
 
     planner = _hermetic_planner()
     norm, _fks = planner.ingest(_orders_request())
@@ -2417,16 +2416,16 @@ def test_the_retry_is_told_to_put_the_answer_first():
 def test_an_answer_is_served_with_its_mark_one_of_four_levels():
     """Owner, 2026-11-27: "Always show engine's answer immediately ... and show only icons for: Very likely correct,
     likely Correct, likely Wrong, Very likely Wrong." Every own-data answer's ``check`` is whole when the answer is:
-    its level, from the choice's own probability (engine/tables.py level_of), the confidence, and the reason the mark
-    opens on. A likely-wrong answer (between closed.T_ERR and T_FLAG) says how it was read, how sure the choice was
+    its level, from the mark's probability (engine/program/mark.py; engine/tables.py level_of), the confidence, and the
+    reason the mark opens on. A likely-wrong answer (between the cuts ``erred`` and ``flag``) says how it was read, how sure the choice was
     and what else the question may mean, with the coordinates the runner-up reads differently; an answer the choice
     stands behind says how it was read. The reply is the answer alone (the reason moved from the reply to the mark,
     2026-11-21). No other model is asked and nothing in the response is pending. Until 2026-11-27 a second judge
     (Gemini 4 Neon) settled the mark after the answer, and the question box waited for it."""
     from engine.answer_presentation import terminal_reply
-    from engine.program.closed import T_FLAG, T_SURE
     from engine.tables import LIKELY_CORRECT, LIKELY_WRONG, VERY_LIKELY_CORRECT
     from mcp_server.engine_client import owes_retry, shape_reason_response
+    from tests.test_answer import T_FLAG, T_SURE
 
     planner = _hermetic_planner()
 
