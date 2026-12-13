@@ -32,6 +32,22 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   euros. Whats in USD") asked back where the world route had converted it. Fixed and released as 0e2eba55 (00521-cew):
   the stated code joins the rate, and every converted amount is an exact decimal (DECISIONS.md, Option 1).
 
+## Option 1's base on the keep gate, and the option caps on it: not kept, 10 answers won and 10 lost on questions never read (2026-12-13; private until Google launches Decision 2)
+
+- **Option 1's base** (the release 0e2eba55, `regress/run_public.py --run gate-opt1base-0e2e`, engine alone, totals
+  only): WikiTableQuestions' fresh3 sample 797 of 1,000 (bge-m3's base on 2026-12-12: 762), hitab-judge 239 of 296 (229),
+  databench-unread 215 of 368 (210; 10 of its 38 datasets refused by the size limits), the judge half 199 of 296 first
+  and 224 as served (194 and 217). Its calls are kept (`regress/sets/calls/gate-opt1base-0e2e-*`, the judge half's
+  read `regress/sets/frozen_reads/2026-12-13-judge-gate-opt1base-0e2e.json`), so a later gate replays this base.
+- **The change** (not landed; the patch is the one measured on bge-m3 on 2026-12-12, `regress/sets/gates/2026-12-12-2026-12-12-cloud-capsk.json`):
+  every slot of the reading call offers the Decisions API's 254 options and none, a table's columns described as far as
+  an option names one, option keys as wide as their count.
+- **Measured.** The dev replay recording the new calls: first answers right 1,124 -> 1,128 of 1,342 (messy 112 -> 114,
+  fresh dev 493 -> 495 with 10 won and 8 lost, WikiTableQuestions and DataBench dev unchanged), demo 87 of 91, unmarked
+  wrong 47 -> 45. The keep gate (`regress/sets/gates/2026-12-13-gate-opt1caps.json`): 10 won and 10 lost (fresh3 1 / 1,
+  hitab-judge 0 / 0, databench-unread 0 / 0, the judge half 9 / 9), unmarked wrong 165 -> 158, served right on the judge
+  half 224 -> 220: not kept, as on bge-m3 (11 won, 13 lost). Wider options move answers both ways and win none net.
+
 ## The choice offered each answer once, by its first reading: not kept, on the dev sets 13 answers won and 36 lost (2026-12-12)
 
 - **The change** (not landed): the choice asked over each distinct answer's first listing in decoder order (at most

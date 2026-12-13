@@ -1,0 +1,149 @@
+{
+ "calls_batch": "2026-12-13-judge-gate-opt1caps-freshjudge-54372",
+ "commit": "954254ba89b6cdb9547392ce74c72ff5ddba7691",
+ "date": "2026-12-13",
+ "dirty": true,
+ "engine_hash": "ce479f2cf197fdf585b1a8d11fe8eec75fa23589e23bbe444b5fc5c3d96a30ce",
+ "questions": 296,
+ "retry_tokens_sent": [
+  157674,
+  20751
+ ],
+ "seconds": 2328.7,
+ "set": "fresh_judge",
+ "tag": "judge-gate-opt1caps",
+ "totals": {
+  "clicked_right": 237,
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 54
+   },
+   "other": {
+    "n": 228,
+    "right": 166
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 272,
+    "right": 220
+   },
+   "asked": {
+    "n": 8,
+    "right": 0
+   },
+   "error": {
+    "n": 16,
+    "right": 0
+   }
+  },
+  "final_right": 220,
+  "first": {
+   "answer": {
+    "n": 276,
+    "right": 199
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 19,
+    "right": 0
+   }
+  },
+  "first_right": 199,
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 42
+   },
+   "comparison": {
+    "n": 28,
+    "right": 20
+   },
+   "date_period": {
+    "n": 13,
+    "right": 12
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 36
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 66
+   },
+   "group_by": {
+    "n": 6,
+    "right": 5
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 24
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 14
+   }
+  },
+  "level": {
+   "None": {
+    "n": 17,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 121,
+    "right": 97
+   },
+   "likely_wrong": {
+    "n": 32,
+    "right": 7
+   },
+   "very_likely_correct": {
+    "n": 91,
+    "right": 91
+   },
+   "very_likely_wrong": {
+    "n": 35,
+    "right": 4
+   }
+  },
+  "n": 296,
+  "retried": {
+   "False": {
+    "n": 261,
+    "right": 195
+   },
+   "True": {
+    "n": 35,
+    "right": 25
+   }
+  },
+  "route": {
+   "None": {
+    "n": 1,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 294,
+    "right": 199
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "why": {
+   "OperationalError": 1,
+   "no rows": 3,
+   "served error": 15
+  }
+ },
+ "upload": "sidebar"
+}
