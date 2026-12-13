@@ -16,6 +16,16 @@ from engine.tables import qident
 ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")      # a day a date column names, whose exchange rates a conversion reads
 
 
+def named_days(rows, index: int) -> set[str]:
+    """The ISO days the cells of a date column (``index`` of ``rows``) name: a day ("2022-07-02") and a date-time's day
+    ("2022-07-02 23:02:00", "2022-07-02T23:30:00Z"), the day the catalog reads the cell as (engine/program/semantics.py
+    cell_day) and a conversion joins its rate on (engine/program/connected.py Conversion). Matched whole, a date-time
+    named no day: a table of date-times loaded only the as-of day's rates and its lines fell out of every conversion
+    (messy21, 2026-12-13: "how much did we make in rupees" summed 124,219 where its rupee lines alone hold 4.3 million)."""
+    return {match.group(0) for row in rows if index < len(row) and row[index] is not None
+            for match in [ISO_DAY.match(str(row[index]))] if match}
+
+
 class KnowledgeBridgeMixin:
     """Own the knowledgebase mappings of the request's columns and the links the own-data path reads."""
 
@@ -200,8 +210,7 @@ class KnowledgeBridgeMixin:
             days = {as_of}
             if dated:
                 index = table["columns"].index(dated)
-                days |= {str(row[index]) for row in table["rows"]
-                         if index < len(row) and row[index] is not None and ISO_DAY.fullmatch(str(row[index]))}
+                days |= named_days(table["rows"], index)
             if rate_columns:
                 database.load_rates(list(rate_columns), sorted(days))
             date_index = table["columns"].index(dated) if dated else None

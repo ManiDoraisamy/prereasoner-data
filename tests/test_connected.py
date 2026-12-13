@@ -250,6 +250,22 @@ def test_a_money_column_reads_in_the_target_currency_on_the_as_of_day() -> None:
     print("  PASS  a money column reads in the target currency, at the rate of its row's currency on the as-of day")
 
 
+def test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as() -> None:
+    """A conversion joins each line's rate on the day the catalog reads its date cell as, a date-time's day included,
+    so the request's database must hold the rates of those days: matched whole, a column of date-times ("2022-07-02
+    23:02:00") named no day, only the as-of day's rates were loaded and its lines fell out of every conversion (messy21,
+    2026-12-13: "how much did we make in rupees" summed 124,219 where its rupee lines alone hold 4.3 million)."""
+    from engine.knowledge_bridges import named_days
+    from engine.program.semantics import cell_day
+    from engine.sheet.grid import read_cell
+    rows = [["2022-07-02 23:02:00", "inr"], ["2022-07-03T09:30:00Z", "usd"], ["2022-07-04", "eur"], [None, "gbp"], ["", "usd"],
+            ["2022-07-05T23:30:00-05:00"], []]
+    days = named_days(rows, 0)
+    assert days == {"2022-07-02", "2022-07-03", "2022-07-04", "2022-07-05"}, days
+    assert all(cell_day(read_cell(0, 0, row[0], None, False)) in days for row in rows if row and row[0])
+    print("  PASS  a date column's rates are loaded for the days its cells are read as, a date-time's day included")
+
+
 def test_a_sheet_that_states_its_rates_is_read_at_its_own_rates() -> None:
     """A request that holds its own rate table, keyed by the money table's currency codes, is converted at the sheet's
     rates where it states the target (test_geo: 615 EUR at 1.08 and 100 GBP at 1.27 is 791.20 in USD, the uploaded
@@ -804,6 +820,7 @@ TESTS = [
     test_a_currency_the_knowledgebase_holds_of_a_place_is_not_its_lines_currency,
     test_a_key_reaches_the_other_tables_columns,
     test_a_money_column_reads_in_the_target_currency_on_the_as_of_day,
+    test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as,
     test_a_sheet_that_states_its_rates_is_read_at_its_own_rates,
     test_a_currency_the_conversation_states_reads_in_the_target_currency,
     test_no_figure_takes_a_money_column_and_its_conversion,

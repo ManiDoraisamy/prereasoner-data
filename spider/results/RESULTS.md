@@ -9,6 +9,20 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A date column's exchange rates are loaded for the days its date-times name (2026-12-13; private until Google launches Decision 2)
+
+- **The defect:** the request's links loaded the knowledgebase's exchange rates for the days a date column names, but
+  took a cell as a day only when it was a bare ISO day (`ISO_DAY.fullmatch`). A column of date-times ("2022-07-02
+  23:02:00") loaded no rate, and the converted total silently left out every line in another currency: messy21's
+  "total in INR" through the served entry summed 124,219 where its rupee lines alone hold 4.3 million.
+  `engine/knowledge_bridges.py` `named_days` reads a date-time's day.
+- **Measured:** messy21 through the served entry is right (4,307,280); the live `tests.test_geo` 51 of 51 with a new
+  payments case over date-times (50 of 51 on the old code: 20 where the rates give 202.85); `tests/test_connected.py`
+  `test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as` fails on the old code. Keep gate
+  (`gate-ratefix`, measured on 6a611855 with the fix alone): 0 won, 0 lost on every set, the judge half 210 = 210 and
+  236 = 236 with its one served error asked again; kept, no accuracy gain claimed. With the tie order (52470a1f) the
+  dev replay of every set and the demo gate set is at exact parity with its references (demo 87 of 91).
+
 ## A ranking breaks its ties in the order the question states, and the keep gate stops counting refused connections as losses (2026-12-13; private until Google launches Decision 2)
 
 - **The change:** a question that states how ties are broken ("ties broken by name ascending") is read by a closed

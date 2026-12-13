@@ -326,6 +326,24 @@ def main():
        and abs(exact(stated) - want) <= Decimal("0.01"),
        f"got={stated} want={want} clarify={(rstated or {}).get('clarify')} reason={(rstated or {}).get('reason')}")
 
+    # A money column dated by date-times ("2026-08-03 10:15:00") is read at each line's day's rate: the request's
+    # database loaded only the rates of cells that were a bare day, so a date-time named none, every line's rate was
+    # missing and the total fell to what the as-of day's lines held (messy21, 2026-12-13: "how much did we make in
+    # rupees" summed 124,219 where its rupee lines alone hold 4.3 million).
+    _TIMED = {"name": "payments", "columns": ["paid at", "currency", "amount"],
+              "rows": [["2026-08-03 10:15:00", "EUR", 100], ["2026-08-11 18:40:00", "GBP", 50], ["2026-08-11 09:05:00", "USD", 20]]}
+    cur.execute('SELECT currency_code, "date"::text, MIN(rate_to_usd) FROM knowledgebase.exchange_rate WHERE '
+                '((currency_code = %s AND "date"::text = %s) OR (currency_code = %s AND "date"::text = %s)) '
+                'AND rate_to_usd IS NOT NULL GROUP BY 1, 2', ("EUR", "2026-08-03", "GBP", "2026-08-11"))
+    timed_rates = {code: Decimal(str(value)) for code, _day, value in cur.fetchall()}
+    rtimed = _retry(lambda: served(sub, wr.serve, [_TIMED], "total amount in USD", sub))
+    timed = (((rtimed or {}).get("result") or {}).get("rows") or [[None]])[0][0]
+    want_timed = Decimal(100) * timed_rates.get("EUR", Decimal(0)) + Decimal(50) * timed_rates.get("GBP", Decimal(0)) + Decimal(20)
+    ok("fx: a money column dated by date-times converts every line at its own day's ECB rate",
+       len(timed_rates) == 2 and bool(rtimed) and not rtimed.get("clarify") and timed is not None
+       and abs(exact(timed) - want_timed) <= Decimal("0.01"),
+       f"got={timed} want={want_timed} clarify={(rtimed or {}).get('clarify')} reason={(rtimed or {}).get('reason')}")
+
     # C2c a conversion with a knowledgebase filter and automatically discovered uploaded FKs.
     _FX_CUSTOMERS = {"name": "customers", "columns": ["name", "city"],
                      "rows": [["Clouseau", "Paris"], ["Lupin", "Paris"], ["Holmes", "London"]]}
