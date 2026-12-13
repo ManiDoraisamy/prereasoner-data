@@ -40,6 +40,15 @@ What the world routes answered, re-homed:
   ("amount → USD", `engine/program/connected.py`) carry the currency as their unit, and a chosen query that reads its
   amounts in that unit realizes the conversion (`engine/tables.py` `converted`); the currency evidence, the answer's
   currency, the rate and date trail and the ECB table's freshness warning (`KnowledgeQuery.serve`) are kept.
+- **A currency the conversation states** ("This is in euros", `engine/dataset_semantics.py`, on a sheet with no
+  currency column) is a money link with that code (`engine/prepared.py` `MoneyLink.code`, built from the column the
+  claim adds, `engine/knowledge_bridges.py`): each line is read at its own day's rate of that code. Option 1's release
+  skipped the claim's column and asked "what's in USD" back ("I couldn't confirm this amount in USD"); the release's
+  Chrome gate found it on formfacade-leads, whose `chat:` lines the live suite skips (2026-12-13). Germany's budget in
+  USD is 38,074.50 and Europe's 71,573.90, as the knowledgebase's ECB rates give them line by line.
+- **Converted amounts are exact decimals**, the knowledgebase's rate read by its decimal text as a sheet's own rate is
+  (`decimal_mul`, `engine/program/connected.py` `Conversion.reaches`): the release multiplied floats, so France's total
+  in USD read 1049.54000000000007 in the Chrome gate's records where the world route gave 1049.54.
 - **The planner's schema** is read from the cells alone (`TableQuery._schema`): the decomposition's leaves and the
   measure refusal need no model.
 - **"Total budget in Africa"** over a sheet with no African row: no line reaches Africa, so no reading the decoder

@@ -243,7 +243,7 @@ def test_a_money_column_reads_in_the_target_currency_on_the_as_of_day() -> None:
     names = _names(connected.catalog)
     assert f"Amount{ARROW}USD" in names and f"Amount{ARROW}GBP" not in names, names
     _, usd = _column(connected.catalog, f"Amount{ARROW}USD")
-    assert [round(value, 4) for value in usd] == [110.0, 55.0, 13.4, 20.1, 11.0], usd
+    assert usd == [110.0, 55.0, 13.4, 20.1, 11.0], "the knowledgebase's rate read by its decimal text: exact amounts"
     column = connected.catalog.table("t0").columns[names.index(f"Amount{ARROW}USD")]
     assert column.unit == "USD", "a converted column states its currency, so a total over it is one figure"
     assert conversion_targets(_links()) == ["GBP", "USD"]
@@ -270,6 +270,19 @@ def test_a_sheet_that_states_its_rates_is_read_at_its_own_rates() -> None:
     assert dollars == [150.0, 75.0, None, None, 15.0], dollars     # JPY has no rate on the sheet
     assert conversion_targets(_links(money=(partial,))) == ["CAD"]
     print("  PASS  a sheet that states its rates is read at its own rates")
+
+
+def test_a_currency_the_conversation_states_reads_in_the_target_currency() -> None:
+    """A table with no currency column whose amounts the conversation states are in euros (engine/dataset_semantics.py,
+    "This is in euros") is a money link with that code (MoneyLink.code): every line is read at the euro's rate. Option
+    1's connected path skipped the column the claim adds, and "what's in USD" was asked back (Chrome gate, 2026-12-13)."""
+    stated = MoneyLink("orders", None, None, (2,), ("rate_to_gbp", "rate_to_usd"), AS_OF, code="EUR")
+    _key, _plain, _connected_key, usd = _connected("USD", links=_links(money=(stated,)))
+    _, amounts = _column(usd.catalog, f"Amount{ARROW}USD")
+    assert amounts == [110.0, 55.0, 2200.0, 3300.0, 11.0], "each line exact, not a float's 110.00000000000001"
+    assert usd.catalog.table("t0").columns[_names(usd.catalog).index(f"Amount{ARROW}USD")].unit == "USD"
+    assert conversion_targets(_links(money=(stated,))) == ["GBP", "USD"]
+    print("  PASS  a currency the conversation states reads in the target currency")
 
 
 def test_no_figure_takes_a_money_column_and_its_conversion() -> None:
@@ -792,6 +805,7 @@ TESTS = [
     test_a_key_reaches_the_other_tables_columns,
     test_a_money_column_reads_in_the_target_currency_on_the_as_of_day,
     test_a_sheet_that_states_its_rates_is_read_at_its_own_rates,
+    test_a_currency_the_conversation_states_reads_in_the_target_currency,
     test_no_figure_takes_a_money_column_and_its_conversion,
     test_the_calculation_registry_reads_a_program_by_the_requests_names,
     test_the_request_tables_hold_the_reached_columns,

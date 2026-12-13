@@ -304,6 +304,28 @@ def main():
        and (runits.get("currency") or {}).get("realization") == "unit_annotation",
        f"result={runits}")
 
+    # A currency the conversation states (engine/dataset_semantics.py: "This is in euros" on a sheet with no currency
+    # column) is read in another at each line's own day's ECB rate. Option 1 removed the world route that converted it,
+    # and the connected path skipped the column the claim adds: "what's in USD" was asked back, "I couldn't confirm
+    # this amount in USD" (Chrome gate on formfacade-leads, 2026-12-13). The expectation reads the knowledgebase's rates.
+    from engine import dataset_semantics
+    _LEADS = {"name": "leads", "columns": ["submitted", "country", "budget"],
+              "rows": [["2026-08-03", "Germany", 15000], ["2026-08-06", "France", 8000], ["2026-08-11", "Germany", 18000]]}
+    cur.execute('SELECT "date"::text, MIN(rate_to_usd) FROM knowledgebase.exchange_rate WHERE currency_code = %s '
+                'AND rate_to_usd IS NOT NULL AND "date"::text IN %s GROUP BY 1', ("EUR", ("2026-08-03", "2026-08-11")))
+    eur_usd = {day: Decimal(str(value)) for day, value in cur.fetchall()}
+    leads = {**_LEADS, "rows": [list(row) for row in _LEADS["rows"]]}
+    dataset_semantics.apply([leads], [{"op": "set_measure_metadata", "table": "leads", "column": "budget",
+                                       "metadata": {"currency": "EUR"},
+                                       "basis": {"source": "conversation", "text": "this is in euros", "attested": True}}])
+    rstated = _retry(lambda: served(sub, wr.serve, [leads], "total budget in Germany in USD", sub))
+    stated = (((rstated or {}).get("result") or {}).get("rows") or [[None]])[0][0]
+    want = (Decimal(15000) * eur_usd.get("2026-08-03", Decimal(0)) + Decimal(18000) * eur_usd.get("2026-08-11", Decimal(0)))
+    ok("fx: a currency the conversation states converts at each line's day's ECB rate, never asked back",
+       len(eur_usd) == 2 and bool(rstated) and not rstated.get("clarify") and stated is not None
+       and abs(exact(stated) - want) <= Decimal("0.01"),
+       f"got={stated} want={want} clarify={(rstated or {}).get('clarify')} reason={(rstated or {}).get('reason')}")
+
     # C2c a conversion with a knowledgebase filter and automatically discovered uploaded FKs.
     _FX_CUSTOMERS = {"name": "customers", "columns": ["name", "city"],
                      "rows": [["Clouseau", "Paris"], ["Lupin", "Paris"], ["Holmes", "London"]]}

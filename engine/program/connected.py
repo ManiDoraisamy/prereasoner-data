@@ -150,37 +150,43 @@ class Conversion:
     row's currency code on the row's day (the as-of day for a table with no date column) times the amount, as
     production binds it (engine/knowledge_tables.py _world_rate_binding: on the fact table's currency and date). Where
     the request states its own rates to the target (``sheet``: each code with its rate, engine/prepared.py MoneyLink
-    sheet_rates), the amount is read at the sheet's rate of its row's code instead, whatever its day. The column states
-    the target as its unit, so a total over it is one figure."""
+    sheet_rates), the amount is read at the sheet's rate of its row's code instead, whatever its day. A table whose
+    currency the conversation states (``code``, engine/dataset_semantics.py) has no code column: every row is in that
+    currency. The column states the target as its unit, so a total over it is one figure."""
     table_id: str
     position: int                 # the money column
-    currency: int                 # the currency-code column's position
+    currency: int | None          # the currency-code column's position; None where the conversation states the code
     date: int | None              # the date column's position, or None
     rate_column: str              # rate_to_usd
     target: str                   # USD
     as_of: str                    # ISO day, read when the table has no date column
     sheet: tuple[tuple[str, str], ...] = ()     # the request's own rates to the target: (code, rate as decimal text)
+    code: str = ""                # the currency the conversation states the money column is in
+
+    def _row_code(self) -> str:
+        """The row's currency code: its code column's, or the one the conversation states."""
+        return qlit(self.code.upper()) if self.currency is None else f"UPPER(TRIM(u.{qident(text_column(self.currency))}))"
 
     def joins(self, r: int) -> str:
         if self.sheet:
             rates = " UNION ALL ".join(f"SELECT {qlit(code)} AS code, {qlit(rate)} AS rate" for code, rate in self.sheet)
-            return f"LEFT JOIN ({rates}) AS x{r} ON x{r}.code = UPPER(TRIM(u.{qident(text_column(self.currency))}))"
+            return f"LEFT JOIN ({rates}) AS x{r} ON x{r}.code = {self._row_code()}"
         day = f"u.{qident(day_column(self.date))}" if self.date is not None else qlit(self.as_of)
         return (f'LEFT JOIN (SELECT "currency_code" AS code, CAST("date" AS TEXT) AS day, MIN({qident(self.rate_column)}) AS rate FROM knowledgebase."exchange_rate" '
-                f'GROUP BY "currency_code", "date") AS x{r} ON x{r}.code = UPPER(TRIM(u.{qident(text_column(self.currency))})) AND x{r}.day = {day}')
+                f'GROUP BY "currency_code", "date") AS x{r} ON x{r}.code = {self._row_code()} AND x{r}.day = {day}')
 
     @property
     def reaches(self) -> tuple[Reach, ...]:
-        """The amount in the target: the sheet's decimal rate times the amount in exact decimals (decimal_mul, so 95 at
-        1.08 is 102.6, not a float's 102.60000000000001); the knowledgebase's rate, a float, times it as SQLite does."""
-        amount = f"u.{qident(number_column(self.position))}"
-        product = f"decimal_mul({amount}, x{{r}}.rate)" if self.sheet else f"{amount} * x{{r}}.rate"
-        return (Reach((self.target,), V_NUMBER, product),)
+        """The amount in the target: the rate times the amount in exact decimals (decimal_mul, so 95 at 1.08 is 102.6,
+        not a float's 102.60000000000001), the sheet's decimal rate or the knowledgebase's read by its decimal text, so a
+        total is the sum of the lines' exact amounts (1,049.54 USD, not 1049.54000000000007, as the world route gave it
+        before Option 1)."""
+        return (Reach((self.target,), V_NUMBER, f"decimal_mul(u.{qident(number_column(self.position))}, x{{r}}.rate)"),)
 
     @property
     def reads(self) -> tuple[int, ...]:
-        """The positions of the table its joins read: the amount, the currency code and the day."""
-        return (self.position, self.currency) + (() if self.date is None else (self.date,))
+        """The positions of the table its joins read: the amount, the currency code (where a column holds it) and the day."""
+        return (self.position,) + tuple(position for position in (self.currency, self.date) if position is not None)
 
     def header(self, name: str) -> str:
         return name
@@ -233,12 +239,12 @@ def links_on(catalog: Catalog, links: RequestLinks, target: str | None = None) -
     if target is not None:
         rate = RATE_PREFIX + target.lower()
         for money in links.money:
-            table = at(money.tab, money.currency)
+            table = at(money.tab, money.currency if money.currency is not None else next(iter(money.measures), None))
             if table is None or rate not in money.rate_columns:
                 continue
             date = money.date if at(money.tab, money.date) is not None and table.is_date_column(money.date) else None
             sheet = dict(money.sheet_rates).get(target.upper(), ())
-            out.extend(Conversion(table.id, position, money.currency, date, rate, target, money.as_of, sheet)
+            out.extend(Conversion(table.id, position, money.currency, date, rate, target, money.as_of, sheet, money.code)
                        for position in money.measures if at(money.tab, position) is not None)
     for key in links.keys:
         table, other = at(key.tab, key.position), at(key.other_tab, key.other_position)

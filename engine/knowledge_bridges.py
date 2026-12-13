@@ -139,7 +139,7 @@ class KnowledgeBridgeMixin:
         (engine/currency_intent.py), with the rates of every day its date column names and of ``as_of`` loaded on the
         request's database. Reads the knowledgebase."""
         from engine.currency_intent import is_currency_measure_column, is_currency_source_column
-        from engine.dataset_semantics import is_synthetic_currency_column
+        from engine.dataset_semantics import is_synthetic_currency_column, synthetic_currency_column
         from engine.entities import WORLD_TABLE_TYPE
         from engine.prepared import EntityLink, MoneyLink, PlaceLink, RequestLinks, table_links
 
@@ -189,7 +189,12 @@ class KnowledgeBridgeMixin:
                         if column.get("affinity") in ("INTEGER", "REAL") and is_currency_measure_column(column["name"])]
             sheet = sheet_rates(norm, tab, own.keys, tab[table["name"]], table["columns"].index(currency)) if currency else ()
             rates = tuple(sorted(set(rate_columns) | {"rate_to_" + target.lower() for target, _pairs in sheet}))
-            if not currency or not measures or not rates:
+            # a measure whose currency the conversation states (engine/dataset_semantics.py): the column it adds holds
+            # the code on every line, and the measure is read in that currency
+            stated = [(name, code) for name in table["columns"] if not is_synthetic_currency_column(name)
+                      for code in [_stated_code(table, synthetic_currency_column(name))] if code]
+            linked = bool(currency and measures and rates)
+            if not (linked or (stated and rate_columns)):
                 continue
             dated = next((column["name"] for column in mine if column.get("is_date")), None)
             days = {as_of}
@@ -199,9 +204,23 @@ class KnowledgeBridgeMixin:
                          if index < len(row) and row[index] is not None and ISO_DAY.fullmatch(str(row[index]))}
             if rate_columns:
                 database.load_rates(list(rate_columns), sorted(days))
-            money.append(MoneyLink(tab[table["name"]], table["columns"].index(currency), table["columns"].index(dated) if dated else None,
-                                   tuple(table["columns"].index(name) for name in measures), rates, as_of, sheet))
+            date_index = table["columns"].index(dated) if dated else None
+            if linked:
+                money.append(MoneyLink(tab[table["name"]], table["columns"].index(currency), date_index,
+                                       tuple(table["columns"].index(name) for name in measures), rates, as_of, sheet))
+            elif rate_columns:
+                money.extend(MoneyLink(tab[table["name"]], None, date_index, (table["columns"].index(name),), rate_columns, as_of,
+                                       code=code) for name, code in stated)
         return RequestLinks(own.columns, tuple(places), tuple(entities), own.keys, tuple(money))
+
+def _stated_code(table, column: str) -> str:
+    """The currency code the conversation states for a measure, from the column it adds (engine/dataset_semantics.py
+    apply: ``column``, the code on every line), or "" where the table holds no such column."""
+    if column not in table["columns"]:
+        return ""
+    index = table["columns"].index(column)
+    return next((str(row[index]).strip().upper() for row in table["rows"] if index < len(row) and str(row[index] or "").strip()), "")
+
 
 def sheet_rates(norm, tab, keys, money_tab: str, currency: int) -> tuple:
     """The request's own exchange rates for the money table ``money_tab`` whose currency codes stand in column

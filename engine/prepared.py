@@ -570,14 +570,17 @@ class MoneyLink:
     with no date is converted on. The request's database holds the knowledgebase's rates of every day the date column
     names and of the as-of day. ``sheet_rates``: the request's own rates, per target currency a request table names
     (a key from the currency column into a table with a rate_to_<code> column), each currency code with its rate as
-    canonical decimal text; for that target the sheet's rates are read in place of the knowledgebase's."""
+    canonical decimal text; for that target the sheet's rates are read in place of the knowledgebase's. ``code``: the
+    currency the conversation states the measures are in (engine/dataset_semantics.py), for a table with no
+    currency-code column (``currency`` is then None)."""
     tab: str
-    currency: int
+    currency: int | None
     date: int | None
     measures: tuple[int, ...]
     rate_columns: tuple[str, ...]
     as_of: str
     sheet_rates: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = ()
+    code: str = ""
 
 
 @dataclass(frozen=True)
