@@ -1612,7 +1612,9 @@ def test_engine_release_build_runs_the_real_server_until_health_ready():
     assert "offline_case_latency_ms" in _text("regress/run_regression.py")
     assert "offline_process_peak_rss_mb" in _text("regress/run_regression.py")
     assert "waitFor: ['regress-offline']" in smoke
-    assert f'docker run -d {cpus} {memory} --name "$$name" "$$image"' in smoke
+    assert f'docker run -d {cpus} {memory} --name "$$name" --network cloudbuild' in smoke
+    # Gemini Embedding 2 on Vertex AI: the build's credentials reach a container only on the cloudbuild network.
+    assert "- cloudbuild\n" in offline and "GOOGLE_CLOUD_PROJECT=${PROJECT_ID}" in offline
     assert "$$name" in smoke and "docker exec" in smoke
     assert "/api/healthz" in smoke
     assert "runtime_startup_seconds" in smoke
@@ -1714,7 +1716,9 @@ def test_live_product_gate_uses_disposable_postgres_and_pinned_public_seed():
     assert '_RUN_PRODUCT_SUITES: "1"' in _text("cloudbuild.product.yaml")
     assert 'RUN_PRODUCT_SUITES=\'${_RUN_PRODUCT_SUITES}\'' in _text("cloudbuild.product.yaml")
     assert "suite_status=0" in runner
-    assert "|| suite_status=$?" in runner
+    assert 'docker start -a "$suite_name" || suite_status=$?' in runner
+    assert 'with_credentials "$suite_name"' in runner and 'with_credentials "$server_name"' in runner
+    assert "export GOOGLE_CLOUD_PROJECT='${PROJECT_ID}'" in _text("cloudbuild.yaml")
     assert 'exit "$suite_status"' in runner
     assert "docker update --memory=2g --memory-swap=2g" in runner
     assert " ".join(_engine_container_size()) in runner and "/api/reason" in runner

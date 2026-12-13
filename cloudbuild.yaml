@@ -36,6 +36,13 @@ steps:
       - --rm
       - --cpus=4
       - --memory=8g
+      # Gemini Embedding 2 is called on Vertex AI with Application Default Credentials: a container reaches the build's
+      # own only on the cloudbuild network (a probe build, 2026-12-13: on a network of its own the metadata server is
+      # out of reach).
+      - --network
+      - cloudbuild
+      - --env
+      - GOOGLE_CLOUD_PROJECT=${PROJECT_ID}
       - --env
       - GOOGLE_API_KEY
       - --entrypoint
@@ -58,7 +65,7 @@ steps:
         name=prereasoner-runtime-${BUILD_ID}
         start=$$(date +%s)
         trap 'docker logs "$$name" 2>&1 | tail -40 || true; docker rm -f "$$name" >/dev/null 2>&1 || true' EXIT
-        docker run -d --cpus=4 --memory=8g --name "$$name" "$$image" >/dev/null
+        docker run -d --cpus=4 --memory=8g --name "$$name" --network cloudbuild --env GOOGLE_CLOUD_PROJECT=${PROJECT_ID} "$$image" >/dev/null
         for attempt in $$(seq 1 180); do
           if docker exec "$$name" python -c 'import json,urllib.request; d=json.load(urllib.request.urlopen("http://127.0.0.1:8080/api/healthz", timeout=2)); assert all(d.get(k) is True for k in ("ok", "reason", "world", "dimension")), d; print(json.dumps(d, sort_keys=True))' >/tmp/prereasoner-health.json 2>/dev/null; then
             cat /tmp/prereasoner-health.json
@@ -91,6 +98,7 @@ steps:
         export BASE_IMAGE='${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/engine:${_TAG}'
         export PGVECTOR_IMAGE='${_PGVECTOR_IMAGE}'
         export BUILD_ID='${BUILD_ID}'
+        export GOOGLE_CLOUD_PROJECT='${PROJECT_ID}'
         exec bash /workspace/deploy/gcp/run_product_suite.sh
 images:
   - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/engine:${_TAG}

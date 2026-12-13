@@ -15,13 +15,24 @@ readonly volume="prereasoner-product-db-${suffix}"
 readonly node_volume="prereasoner-product-node-${suffix}"
 readonly db_name="prereasoner-product-db-${suffix}"
 readonly server_name="prereasoner-product-server-${suffix}"
+readonly suite_name="prereasoner-product-suite-${suffix}"
+export GOOGLE_CLOUD_PROJECT="${GOOGLE_CLOUD_PROJECT:-}"
 
 cleanup() {
-  docker rm -f "$server_name" "$db_name" >/dev/null 2>&1 || true
+  docker rm -f "$suite_name" "$server_name" "$db_name" >/dev/null 2>&1 || true
   docker volume rm "$volume" "$node_volume" >/dev/null 2>&1 || true
   docker network rm "$network" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
+
+# Gemini Embedding 2 is called on Vertex AI with Application Default Credentials, which a container in Cloud Build
+# reaches only on the cloudbuild network: the suite and the server join it beside the private network the database is
+# on (a probe build, 2026-12-13: on the private network alone the metadata server is out of reach).
+with_credentials() {
+  if docker network inspect cloudbuild >/dev/null 2>&1; then
+    docker network connect cloudbuild "$1"
+  fi
+}
 
 docker network create "$network" >/dev/null
 docker volume create "$volume" >/dev/null
@@ -117,7 +128,7 @@ docker update --memory=2g --memory-swap=2g "$db_name" >/dev/null
 # and model bundle. RUN_ENGINE_TESTS=1 is deliberate: any skipped live suite is a failed gate.
 suite_status=0
 if [[ "${RUN_PRODUCT_SUITES:-1}" == "1" ]]; then
-  docker run --rm --network "$network" --cpus=4 --memory=8g \
+  docker create --name "$suite_name" --network "$network" --cpus=4 --memory=8g \
     --volume "$node_volume:/opt/node:ro" --volume /workspace:/workspace:ro \
     --workdir /app \
     --env PATH=/opt/node:/opt/venv/bin:/usr/local/bin:/usr/bin:/bin \
@@ -125,12 +136,15 @@ if [[ "${RUN_PRODUCT_SUITES:-1}" == "1" ]]; then
     --env LIVE_ENGINE_ONLY=1 \
     --env INSTALL_CI_REQUIREMENTS=0 \
     --env RUN_WORLD_REGRESSION=1 \
-    --env GOOGLE_API_KEY \
+    --env GOOGLE_API_KEY --env GOOGLE_CLOUD_PROJECT \
     --env LIVE_REGRESSION_TIMEOUT_SECONDS=600 \
     --env TEST_SUITE_TIMEOUT_SECONDS=3600 \
     --env KB_PG_HOST=product-db --env KB_PG_PORT=5432 --env KB_PG_DB=world \
     --env KB_PG_USER=serving --env "KB_PG_PASSWORD=$role_password" --env KB_PG_SSLMODE=disable \
-    --entrypoint /bin/sh "$image" /workspace/deploy/gcp/run_hermetic_suite.sh || suite_status=$?
+    --entrypoint /bin/sh "$image" /workspace/deploy/gcp/run_hermetic_suite.sh >/dev/null
+  with_credentials "$suite_name"
+  docker start -a "$suite_name" || suite_status=$?
+  docker rm -f "$suite_name" >/dev/null
 else
   echo "live_product_suites=skipped by explicit CPU-smoke-only invocation" >&2
 fi
@@ -143,8 +157,9 @@ docker run -d --name "$server_name" --network "$network" --cpus=4 --memory=8g \
   --env KB_PG_HOST=product-db --env KB_PG_PORT=5432 --env KB_PG_DB=world \
   --env KB_PG_USER=serving --env "KB_PG_PASSWORD=$role_password" --env KB_PG_SSLMODE=disable \
   --env APP_ENV=development --env AUTH_TEST_SUB=localdev --env DEVICE=cpu \
-  --env GOOGLE_API_KEY \
+  --env GOOGLE_API_KEY --env GOOGLE_CLOUD_PROJECT \
   "$image" >/dev/null
+with_credentials "$server_name"
 docker exec -i "$server_name" python - <<'PY'
 import json
 import time

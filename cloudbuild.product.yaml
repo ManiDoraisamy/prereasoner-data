@@ -10,6 +10,7 @@ steps:
         export BASE_IMAGE='${_BASE_IMAGE}'
         export PGVECTOR_IMAGE='${_PGVECTOR_IMAGE}'
         export BUILD_ID='${BUILD_ID}'
+        export GOOGLE_CLOUD_PROJECT='${PROJECT_ID}'
         exec bash /workspace/deploy/gcp/run_product_suite.sh
 
 substitutions:
