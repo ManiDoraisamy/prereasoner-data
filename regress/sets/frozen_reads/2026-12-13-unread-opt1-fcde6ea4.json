@@ -1,0 +1,167 @@
+{
+ "calls_batch": "2026-12-13-unread-opt1-fcde6ea4-freshunread-31856",
+ "commit": "fcde6ea41fd1eeada5829528f6cd5fd55c451923",
+ "date": "2026-12-13",
+ "dirty": false,
+ "engine_hash": "3534e911284a819f48e8a52b41d00f4fa3967362e8cd5e1e56ceec1e371c6c20",
+ "questions": 1774,
+ "retry_tokens_sent": [
+  614223,
+  119342
+ ],
+ "seconds": 12410.8,
+ "set": "fresh_unread",
+ "tag": "unread-opt1-fcde6ea4",
+ "totals": {
+  "clicked_right": 1403,
+  "domain": {
+   "health": {
+    "n": 118,
+    "right": 74
+   },
+   "other": {
+    "n": 1656,
+    "right": 1264
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 1564,
+    "right": 1338
+   },
+   "asked": {
+    "n": 58,
+    "right": 0
+   },
+   "error": {
+    "n": 150,
+    "right": 0
+   },
+   "parts": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "final_right": 1338,
+  "first": {
+   "answer": {
+    "n": 1608,
+    "right": 1219
+   },
+   "asked": {
+    "n": 9,
+    "right": 0
+   },
+   "error": {
+    "n": 155,
+    "right": 0
+   },
+   "parts": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "first_right": 1219,
+  "form": {
+   "average": {
+    "n": 347,
+    "right": 262
+   },
+   "comparison": {
+    "n": 127,
+    "right": 107
+   },
+   "date_period": {
+    "n": 75,
+    "right": 55
+   },
+   "filtered_count": {
+    "n": 290,
+    "right": 199
+   },
+   "filtered_sum": {
+    "n": 523,
+    "right": 391
+   },
+   "group_by": {
+    "n": 65,
+    "right": 49
+   },
+   "lookup": {
+    "n": 33,
+    "right": 31
+   },
+   "top_n": {
+    "n": 203,
+    "right": 165
+   },
+   "yes_no": {
+    "n": 111,
+    "right": 79
+   }
+  },
+  "level": {
+   "None": {
+    "n": 161,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 702,
+    "right": 612
+   },
+   "likely_wrong": {
+    "n": 163,
+    "right": 51
+   },
+   "very_likely_correct": {
+    "n": 550,
+    "right": 542
+   },
+   "very_likely_wrong": {
+    "n": 198,
+    "right": 14
+   }
+  },
+  "n": 1774,
+  "retried": {
+   "False": {
+    "n": 1577,
+    "right": 1205
+   },
+   "True": {
+    "n": 197,
+    "right": 133
+   }
+  },
+  "route": {
+   "None": {
+    "n": 130,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 1633,
+    "right": 1219
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 9,
+    "right": 0
+   },
+   "engine - typed AST decomposition requested": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "why": {
+   "OperationalError": 10,
+   "UploadRefused: an expanded worksheet is too large": 11,
+   "UploadRefused: has too many data": 22,
+   "UploadRefused: he uploaded workbook has too many cells": 6,
+   "UploadRefused: more than 1,000,000 cells": 12,
+   "UploadRefused: more than 50,000 data rows": 16,
+   "UploadRefused: table is too large": 53,
+   "no rows": 5,
+   "served error": 20
+  }
+ },
+ "upload": "sidebar"
+}

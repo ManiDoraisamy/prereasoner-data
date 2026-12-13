@@ -32,6 +32,41 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   euros. Whats in USD") asked back where the world route had converted it. Fixed and released as 0e2eba55 (00521-cew):
   the stated code joins the rate, and every converted amount is an exact decimal (DECISIONS.md, Option 1).
 
+## Larger uploads, 300,000 rows a tab and 28 million characters a request: not kept, 42 answers won and 4 lost on questions never read, 10 more wrong answers served unmarked (2026-12-13; private until Google launches Decision 2)
+
+- **The change** (not landed; the patch is in the private archive's scratch, opt1/biglim.patch): the upload limits
+  (`engine/request_validation.py`, `web/public/lib/upload-limits.js`) raised from 50,000 rows a tab and 8 million
+  characters a table, 20 million a request, to 300,000 rows and 28 million characters (what one 30 MiB request body
+  carries); cells stay 1,000,000 and the Sheets add-on's own 50,000 rows stay. Measured before choosing them, on the
+  workstation: a first question on 300,000 lines of three columns peaks at 3.2 GB in 94.5 s, on 1,000,000 lines at 9.5
+  GB (past an instance's 8 GiB); a workbook past the 2,000,000 cells an instance keeps prepared compiles again for every
+  question (80 to 98 s each on DataBench's 100,000-row taxi file).
+- **What it accepts**: DataBench test's TripAdvisor (29 questions; WorldBank's and Coffee's 72 stay refused), 4 of the
+  DataBench training books the product refuses (Central, 56,245 rows; ECommerce, Aircraft, NYTimes, over the
+  characters), fresh dev's Seattle bicycle counter (122,675 rows) and CDC excess deaths (56,700 rows, 8.5 million
+  characters) as the web app uploads them.
+- **Measured.** The dev replay at parity (messy, WikiTableQuestions, DataBench dev, fresh dev; the demo 87 of 91, its
+  listings as on the base). DataBench training's find questions on the books it accepts: 23 of 34 right, 10 marked, 3
+  wrong unmarked; fresh dev's large files as the web uploads them: 37 of 38 right (Seattle 3 of 4, the fourth very
+  likely wrong; CDC 6 of 6). The keep gate against Option 1's base (`regress/sets/gates/2026-12-13-gate-biglim.json`,
+  totals only): fresh3 797 and hitab-judge 239 unchanged; databench-unread 215 -> 246 of 368 (31 won, none lost; 46
+  questions accepted, 9 of them wrong unmarked), the judge half 199 -> 206 first and 224 -> 232 served (11 won, 4 lost);
+  unmarked wrong 165 -> 175. Not kept: the rule allows no more unmarked wrong answers, and a file accepted now is
+  answered wrong unmarked about one time in five on DataBench's unread questions, against one in nine on the books it
+  accepted before.
+
+## The never-read set's first read: Option 1, as the Sheets sidebar sends each workbook, 1,219 first answers right of 1,774, 1,338 served, 1,403 with every Retry clicked (2026-12-13; private until Google launches Decision 2)
+
+- `python -m regress.run_frozen --set unread --upload sidebar --tag unread-opt1-fcde6ea4` at fcde6ea4 (Option 1 before
+  the stated-currency fix, which touches no question of this set's kind), totals only, the report
+  `regress/sets/frozen_reads/2026-12-13-unread-opt1-fcde6ea4.json`: first answers 1,219 right (68.7%), served (the
+  retry a very-likely-wrong mark owes) 1,338 (75.4%), every likely-wrong Retry clicked too 1,403 (79.1%).
+- Not answered: 120 questions refused by the upload limits (6.8%: 53 over a table's characters, 22 and 16 over the
+  engine's and the sidebar's rows, 18 over the cells, 11 an expanded worksheet too large), 35 errors (20 served errors,
+  10 OperationalError while the read shared the workstation's Postgres with the keep gate, 5 no rows), 9 asked and 2
+  decompositions in the first answers.
+- Marks: very likely correct 550 (542 right), likely correct 702 (612), likely wrong 163 (51), very likely wrong 198 (14).
+
 ## Option 1's base on the keep gate, and the option caps on it: not kept, 10 answers won and 10 lost on questions never read (2026-12-13; private until Google launches Decision 2)
 
 - **Option 1's base** (the release 0e2eba55, `regress/run_public.py --run gate-opt1base-0e2e`, engine alone, totals
