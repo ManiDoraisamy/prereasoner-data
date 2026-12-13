@@ -1,0 +1,90 @@
+{
+ "messy": {
+  "n": 120,
+  "first_right": 110,
+  "final_right": 110,
+  "clicked_right": 107,
+  "first": {
+   "answer": {
+    "n": 120,
+    "right": 110
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 119,
+    "right": 110
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "route": {
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 120,
+    "right": 110
+   }
+  },
+  "level": {
+   "likely_correct": {
+    "n": 75,
+    "right": 68
+   },
+   "likely_wrong": {
+    "n": 9,
+    "right": 7
+   },
+   "very_likely_correct": {
+    "n": 34,
+    "right": 34
+   },
+   "very_likely_wrong": {
+    "n": 2,
+    "right": 1
+   }
+  },
+  "retried": {
+   "False": {
+    "n": 118,
+    "right": 109
+   },
+   "True": {
+    "n": 2,
+    "right": 1
+   }
+  },
+  "by_key_alone": {
+   "first_right": 97,
+   "final_right": 97
+  },
+  "yes_no": {
+   "False": {
+    "n": 120,
+    "right": 110
+   }
+  },
+  "reference_pick": 112,
+  "lost": {
+   "answer / engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": 5
+  },
+  "gained": 3,
+  "lost_ids": [
+   "messy2",
+   "messy3",
+   "messy79",
+   "messy111",
+   "messy197"
+  ],
+  "gained_ids": [
+   "messy5",
+   "messy7",
+   "messy95"
+  ],
+  "seconds": 706.1,
+  "retry_tokens_sent": [
+   0,
+   0
+  ]
+ }
+}

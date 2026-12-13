@@ -1,40 +1,40 @@
 {
- "calls_batch": "2026-12-13-unread-opt1-fcde6ea4-freshunread-31856",
+ "calls_batch": "2026-12-13-unread-opt1-fcde6ea4-freshunread-51132",
  "commit": "fcde6ea41fd1eeada5829528f6cd5fd55c451923",
  "date": "2026-12-13",
  "dirty": false,
  "engine_hash": "3534e911284a819f48e8a52b41d00f4fa3967362e8cd5e1e56ceec1e371c6c20",
  "questions": 1774,
  "retry_tokens_sent": [
-  614223,
-  119342
+  12007,
+  2460
  ],
- "seconds": 12410.8,
+ "seconds": 1389.9,
  "set": "fresh_unread",
  "tag": "unread-opt1-fcde6ea4",
  "totals": {
-  "clicked_right": 1403,
+  "clicked_right": 1430,
   "domain": {
    "health": {
     "n": 118,
-    "right": 74
+    "right": 83
    },
    "other": {
     "n": 1656,
-    "right": 1264
+    "right": 1283
    }
   },
   "final": {
    "answer": {
-    "n": 1564,
-    "right": 1338
+    "n": 1594,
+    "right": 1366
    },
    "asked": {
     "n": 58,
     "right": 0
    },
    "error": {
-    "n": 150,
+    "n": 120,
     "right": 0
    },
    "parts": {
@@ -42,18 +42,18 @@
     "right": 0
    }
   },
-  "final_right": 1338,
+  "final_right": 1366,
   "first": {
    "answer": {
-    "n": 1608,
-    "right": 1219
+    "n": 1638,
+    "right": 1243
    },
    "asked": {
     "n": 9,
     "right": 0
    },
    "error": {
-    "n": 155,
+    "n": 125,
     "right": 0
    },
    "parts": {
@@ -61,27 +61,27 @@
     "right": 0
    }
   },
-  "first_right": 1219,
+  "first_right": 1243,
   "form": {
    "average": {
     "n": 347,
-    "right": 262
+    "right": 267
    },
    "comparison": {
     "n": 127,
-    "right": 107
+    "right": 110
    },
    "date_period": {
     "n": 75,
-    "right": 55
+    "right": 57
    },
    "filtered_count": {
     "n": 290,
-    "right": 199
+    "right": 204
    },
    "filtered_sum": {
     "n": 523,
-    "right": 391
+    "right": 401
    },
    "group_by": {
     "n": 65,
@@ -93,54 +93,54 @@
    },
    "top_n": {
     "n": 203,
-    "right": 165
+    "right": 166
    },
    "yes_no": {
     "n": 111,
-    "right": 79
+    "right": 81
    }
   },
   "level": {
    "None": {
-    "n": 161,
+    "n": 131,
     "right": 0
    },
    "likely_correct": {
-    "n": 702,
-    "right": 612
+    "n": 713,
+    "right": 622
    },
    "likely_wrong": {
-    "n": 163,
-    "right": 51
+    "n": 165,
+    "right": 53
    },
    "very_likely_correct": {
-    "n": 550,
-    "right": 542
+    "n": 561,
+    "right": 553
    },
    "very_likely_wrong": {
-    "n": 198,
-    "right": 14
+    "n": 204,
+    "right": 15
    }
   },
   "n": 1774,
   "retried": {
    "False": {
-    "n": 1577,
-    "right": 1205
+    "n": 1571,
+    "right": 1228
    },
    "True": {
-    "n": 197,
-    "right": 133
+    "n": 203,
+    "right": 138
    }
   },
   "route": {
    "None": {
-    "n": 130,
+    "n": 120,
     "right": 0
    },
    "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
-    "n": 1633,
-    "right": 1219
+    "n": 1643,
+    "right": 1243
    },
    "engine - clarify (the named measure is not numeric)": {
     "n": 9,
@@ -152,15 +152,13 @@
    }
   },
   "why": {
-   "OperationalError": 10,
    "UploadRefused: an expanded worksheet is too large": 11,
    "UploadRefused: has too many data": 22,
    "UploadRefused: he uploaded workbook has too many cells": 6,
    "UploadRefused: more than 1,000,000 cells": 12,
    "UploadRefused: more than 50,000 data rows": 16,
    "UploadRefused: table is too large": 53,
-   "no rows": 5,
-   "served error": 20
+   "no rows": 5
   }
  },
  "upload": "sidebar"

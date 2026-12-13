@@ -9,6 +9,37 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Release 9a689113 (the tie order and the date-time rates): the accuracy table, and the never-read row corrected (2026-12-13; private until Google launches Decision 2)
+
+- **Released** 2026-12-13 ~19:40 UTC: engine prereasoner-api-00524-wup (image opt1-9a68,
+  sha256:e161f2b4fd1be5b2334259ac8cf71a14214b259baaf379b4d1511eabd5b8ac56; build 7b457c1f, all four stages), 100% of
+  traffic, the one tagged revision; both jobs on the image; chat and hosting unchanged. Rollback: 00521-cew (0e2eba55).
+- **The table** on the released code (the public rows `regress/run_public.py --run opt1-9a689113 --system
+  prereasoner`, each set 0 won and 0 lost against the last release's opt1-e9be9f19; messy through the served entry as
+  the sidebar sends it, `served_runs/2026-12-13-messy-9a68`; fresh dev at 52470a1f, `served_runs/2026-12-13-fdsrv2`,
+  equal to 0e2eba55's read; the never-read row at fcde6ea4 with its failed requests asked again):
+
+  | Set | Engine alone (first) | Very likely wrong retried (served) | Every Retry clicked | Gemini 4 Neon | Claude Opus 5.5 | 90% |
+  |---|---|---|---|---|---|---|
+  | WikiTableQuestions test (1,000) | 794 | 830 | 841 | 859 | 841 | 900 |
+  | HiTab test (500) | 413 | 418 | 412 | 375 | 390 | 450 |
+  | DataBench test (421 accepted) | 344 | 356 | 369 | 399 of 450 | 404 of 450 | 379 |
+  | Never read (1,774) | 1,243 | 1,366 | 1,430 | | | 1,597 |
+  | Fresh dev (622) | 505 | 546 | 572 | | | 560 |
+  | Messy (120) | 110 | 110 | 107 | | | 108 |
+
+- **Messy** 109 -> 110 first and served, 106 -> 107 with every Retry clicked: messy21 won by the date-time rates, none
+  lost. Fresh dev and the public sets do not move (no tie order is stated there).
+- **The never-read row** first counted 30 requests that failed on refused database connections (10 OperationalError,
+  20 served errors) as wrong answers; asked again (`regress.run_frozen --set unread --tag unread-opt1-fcde6ea4
+  --upload sidebar --resume`, on fcde6ea4's tree), 1,219 -> 1,243 first, 1,338 -> 1,366 served, 1,403 -> 1,430 with
+  every Retry clicked. What fails now is the upload limits' 120 refusals and 5 answers of no rows. Decision 1's
+  reads (main af0b000a, 1,198 / 1,315 / 1,365) hold no failed request, so the rows compare.
+- **Against 90%** with every Retry clicked: fresh dev above (572 of 560); messy 1 short (107 of 108); DataBench 10
+  short (369 of 379); WikiTableQuestions 59 short (841 of 900); HiTab 38 short (412 of 450, and 450 is every system
+  measured right together); the never-read set 167 short (1,430 of 1,597), 120 of its questions refused by the upload
+  limits.
+
 ## A date column's exchange rates are loaded for the days its date-times name (2026-12-13; private until Google launches Decision 2)
 
 - **The defect:** the request's links loaded the knowledgebase's exchange rates for the days a date column names, but
@@ -66,11 +97,12 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   | WikiTableQuestions test (1,000) | 794 | 830 | 841 | 859 | 841 | 900 |
   | HiTab test (500) | 413 | 418 | 412 | 375 | 390 | 450 |
   | DataBench test (421 accepted) | 344 | 356 | 369 | 399 of 450 | 404 of 450 | 379 |
-  | Never read (1,774) | 1,219 | 1,338 | 1,403 | | | 1,597 |
+  | Never read (1,774) | 1,243 | 1,366 | 1,430 | | | 1,597 |
   | Fresh dev (622) | 505 | 546 | 572 | | | 560 |
   | Messy (120) | 109 | 109 | 106 | | | 108 |
 
-  Against production before Option 1 (Decision 1, bge-m3) through the same entries: fresh dev 504 / 538 / 556 (main
+  The never-read row as corrected the same evening: the read first gave 1,219 / 1,338 / 1,403 with 30 requests failed
+  on refused database connections, asked again with `--resume` (the release entry above). Against production before Option 1 (Decision 1, bge-m3) through the same entries: fresh dev 504 / 538 / 556 (main
   af0b000a), messy 110 / 112 / 110 (2026-12-08-messy-strict), the never-read set 1,198 / 1,315 / 1,365. Messy is the one
   row Option 1 does not raise: 6 answers lost and 3 won by the choice (messy2's right readings are listed, the choice
   gives none of them 0.685 and takes a reading without the duration).
