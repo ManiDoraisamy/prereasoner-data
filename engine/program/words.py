@@ -41,7 +41,9 @@ YEARS_FROM = re.compile(r"(?<![\w.,/:-])((?:1\d|20)\d0)['’]?(?=[^\W\d_])")
 # the reading held every year from it on ("average spending 2015-2019": fresh dev, three questions of 507).
 _YEAR_RUN = re.compile(r"(?<![\w/:.,-])((?:19|20)\d{2})\s?-\s?((?:19|20)\d{2})(?![\w/:-]|[.,]\d)")
 _DATE_FORMS = re.compile(r"(?<![\w/.-])(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2})|\d{4}[-/]\d{1,2}|\d{1,2}/\d{4})(?![\w/.-])")
-_NUMBER = re.compile(r"(?<![\w/.-])[$€£¥]?\d[\d,]*(?:\.\d+)?\s*%?")
+# A number the question writes in digits. A comma is the number's only with a digit after it ("1,000"); one the sentence
+# puts after a number ("grades 6 through 8, what ...") is no part of it: until 2026-12-13 "8," read as no number at all.
+_NUMBER = re.compile(r"(?<![\w/.-])[$€£¥]?\d(?:\d|,(?=\d))*(?:\.\d+)?\s*%?")
 _TIME_STATED = re.compile(r"(?<![\w.:])" + DURATION.pattern + r"(?![\w:])")
 # Zeros alone: how a sheet and a question write the unit their figures count in ("($000)", "in 000s"), no amount.
 _ZEROS_ALONE = re.compile(r"0{2,}")

@@ -349,7 +349,13 @@ def condition_coordinates(condition: Condition) -> tuple[str, ...]:
     if isinstance(condition, Compare):
         return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_COMPARISON, condition.op), coordinate(SLOT_NUMBER, number_text(condition.number)))
     if isinstance(condition, Between):
-        return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_COMPARISON, BETWEEN), coordinate(SLOT_NUMBER, number_text(condition.low)), coordinate(SLOT_NUMBER, number_text(condition.high)))
+        # Its ends as the numbers the question states and as the column's own values: where the question names both
+        # ends as cells the column holds ("grades 9 through 12" over the grades 1 to 12 beside PK and KG), the range
+        # scores as the pair of them does and the range question's reading decides between the two; ends the column
+        # does not hold as values score nothing more (a reading scores no such value).
+        ends = (number_text(condition.low), number_text(condition.high))
+        return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_COMPARISON, BETWEEN),
+                *(coordinate(SLOT_NUMBER, end) for end in ends), *(coordinate(SLOT_VALUE, condition.column.name, end) for end in ends))
     if isinstance(condition, CompareColumns):
         return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_FILTER, condition.other.name), coordinate(SLOT_COMPARISON, condition.op), coordinate(SLOT_COMPARISON, f"{condition.op}@{condition.column.name}"))
     if isinstance(condition, CompareLine):

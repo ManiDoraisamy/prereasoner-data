@@ -9,6 +9,32 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A range the question names by two of a column's values, and a number a sentence's comma follows (2026-12-13; private until Google launches Decision 2)
+
+- **The range:** "grades 9 through 12 total enrollment" over a Grade column holding PK, KG, 1 to 12 and OHP. A range
+  (`Between`) named its ends only as the numbers the question states (number:9 and number:12, about 0.3 each), while
+  the pair "Grade is 9 or 12" scored as the column's values (about 9 each): the range question read "between" at 0.85
+  and the range was built 65th, past the 50 the choice is offered, so the answer added grades 9 and 12 alone. A range
+  now names its ends as the column's values too (`engine/program/language.py` `condition_coordinates`), so where the
+  reading scores both as values it scores as the pair does and the range question decides between them; ends the
+  column does not hold as values add nothing.
+- **The comma:** "Across grades 6 through 8, what was ..." read no number 8: a comma was part of a number whatever
+  followed it, so "8," was no number (`engine/program/words.py` `_NUMBER`: a comma is a number's only with a digit
+  after it).
+- **Dev replay** (`regress.run_dev_decisions --record --tag comma`, recorded answers): fresh dev right 493 -> 498 of
+  622 (FD-0173, FD-0301, FD-0610, FD-0613, FD-0619 asked -> right; FD-0484 marked likely wrong -> likely correct), none
+  lost; FD-0467 likely wrong -> very likely wrong (wrong both), FD-0309 and FD-0320 very likely correct -> likely
+  correct (right both). Messy, WikiTableQuestions and DataBench dev labels unchanged; the demo gate set 87 of 91. The
+  references re-recorded (`--record --keep --gate regress/sets/gates/2026-12-13-gate-rangecomma.json`).
+- **Keep gates** (against `gate-opt1base-0e2e`): the range alone (`gate-range`) 0 won, 0 lost on every set; the range
+  and the comma (`gate-rangecomma`): WikiTableQuestions fresh3 797 = 797, hitab-judge 239 = 239, databench-unread
+  215 = 215, the judge half 210 -> 211 first (1 won, 0 lost) and 236 = 236 served, unmarked wrong 166 = 166: kept, no
+  accuracy gain claimed.
+- **Tests:** `tests/test_program.py`
+  `test_a_range_between_two_values_the_column_holds_scores_as_those_values` and
+  `test_a_number_beside_a_sentences_comma_is_read` fail on the old code; test_program 141, test_answer 61,
+  test_sql_ast 92.
+
 ## Release 9a689113 (the tie order and the date-time rates): the accuracy table, and the never-read row corrected (2026-12-13; private until Google launches Decision 2)
 
 - **Released** 2026-12-13 ~19:40 UTC: engine prereasoner-api-00524-wup (image opt1-9a68,
