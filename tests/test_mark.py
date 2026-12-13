@@ -92,6 +92,83 @@ def test_a_formula_fitted_on_other_features_is_refused() -> None:
             raise AssertionError("cuts out of order loaded")
 
 
+def test_a_formula_fitted_on_another_models_probabilities_is_refused() -> None:
+    """A formula is fitted on one Decisions model's probabilities, and another model spreads its own otherwise: on
+    Decision 2's, the formula fitted on Decision 1's marked 252 of dev's 1,338 answers very likely wrong (74 of them
+    right) where it marks 109 on its own, and the engine would have served them so, each retried at once. The formula
+    names its model, and the engine loads it under no other, nor one that names none; the one writer installs no
+    candidate fitted on another model than the checkout asks."""
+    from unittest.mock import patch
+
+    from engine import config
+    from training.marks.promote import gate
+    held = json.loads((Path(__file__).resolve().parents[1] / "engine" / "data" / "mark.json").read_text(encoding="utf-8"))
+    assert held["model"] == config.DECISIONS_MODEL, "the committed formula is fitted on the model this checkout asks"
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "mark.json"
+        path.write_text(json.dumps(held), encoding="utf-8")
+        assert MarkFormula.load(path).erred == held["cuts"]["erred"]      # contrastive: its own model, loaded
+        with patch.object(config, "DECISIONS_MODEL", "another-decisions-model"):
+            try:
+                MarkFormula.load(path)
+            except ValueError as error:
+                assert held["model"] in str(error) and "another-decisions-model" in str(error), error
+            else:
+                raise AssertionError("a formula fitted on another model's probabilities loaded")
+            assert any("another-decisions-model" in problem for problem in gate(held)), "a formula of another model is installed"
+        unnamed = {name: value for name, value in held.items() if name != "model"}
+        path.write_text(json.dumps(unnamed), encoding="utf-8")
+        try:
+            MarkFormula.load(path)
+        except ValueError as error:
+            assert "no named model" in str(error), error
+        else:
+            raise AssertionError("a formula naming no model loaded")
+        assert any("no named model" in problem for problem in gate(unnamed))
+
+
+def test_the_engine_loads_the_formula_before_its_models() -> None:
+    """Loaded only on the first answer (mark_formula), a formula fitted on another model would be found by an instance
+    already serving, and every own-data answer on it would fail. The server loads it as a startup phase, before its
+    models: such an instance never becomes ready, and the revision before it keeps serving."""
+    source = (Path(__file__).resolve().parents[1] / "engine" / "server.py").read_text(encoding="utf-8")
+    phase = source.index('startup_phase("mark formula", mark_formula)')
+    assert phase < source.index('startup_phase("world reasoner"'), "the formula is checked before the models load"
+
+
+def test_a_refit_for_another_model_holds_the_counts_of_the_references_in_place() -> None:
+    """Records made on another Decisions model carry the marks the formula in place gave them on the wrong scale (252
+    very likely wrong among dev's answers on Decision 2, where the references in place hold 109): cuts holding the
+    records' own counts would send 252 answers to their retry at once. The fit counts each mark in the references in
+    place and cuts the new model's out-of-fold probabilities to hold those."""
+    import gzip
+
+    import numpy as np
+
+    from training.marks.fit import LEVELS, SETS, cuts_holding, marks, served_counts
+
+    def write(folder: Path, levels: list[str]) -> None:
+        folder.mkdir()
+        for at, name in enumerate(SETS):
+            rows = [{"id": f"{name}{n}", "level": level, "choose_p": {"r00": 0.9, NONE: 0.1}, "listed_answer": ["a"], "listed_right": [True]}
+                    for n, level in enumerate(levels)] if at == 0 else []
+            rows.append({"id": f"{name}-unlisted", "level": LEVELS[0], "choose_p": {NONE: 1.0}, "listed_answer": [], "listed_right": []})
+            with gzip.open(folder / f"{name}.jsonl.gz", "wt", encoding="utf-8") as sink:
+                sink.write("".join(json.dumps(row) + "\n" for row in rows))
+
+    with tempfile.TemporaryDirectory() as folder:
+        in_place, records = Path(folder) / "in_place", Path(folder) / "records"
+        write(in_place, [LEVELS[0]] * 2 + [LEVELS[1]] + [LEVELS[2]] * 4 + [LEVELS[3]] * 3)
+        write(records, [LEVELS[0]] * 6 + [LEVELS[2]] + [LEVELS[3]] * 3)
+        held, own = served_counts(in_place), served_counts(records)
+        assert [held[at] for at in range(4)] == [2, 1, 4, 3], "a question that listed nothing has no mark to count"
+        assert own[0] == 6
+        p = np.linspace(0.05, 0.95, 10)
+        level = marks(p, cuts_holding(p, held))
+        assert [int((level == at).sum()) for at in range(4)] == [2, 1, 4, 3], "as many answers carry each mark as in the references in place"
+        assert int((marks(p, cuts_holding(p, own)) == 0).sum()) == 6, "the records' own counts are the wrong scale's"
+
+
 def test_the_committed_formula_is_pinned_and_passed_its_gate() -> None:
     from engine.artifact_provenance import sha256_file
     from training.marks.promote import gate
@@ -160,6 +237,9 @@ TESTS = [
     test_the_cuts_split_the_mark_and_hold_their_order,
     test_features_are_log_odds_with_a_flag_for_a_slot_not_asked,
     test_a_formula_fitted_on_other_features_is_refused,
+    test_a_formula_fitted_on_another_models_probabilities_is_refused,
+    test_the_engine_loads_the_formula_before_its_models,
+    test_a_refit_for_another_model_holds_the_counts_of_the_references_in_place,
     test_the_committed_formula_is_pinned_and_passed_its_gate,
     test_a_refit_is_held_to_the_promoted_formulas_out_of_fold_marks,
     test_the_fit_reads_each_answers_one_reading_call,

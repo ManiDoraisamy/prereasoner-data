@@ -14,7 +14,15 @@ as the choice's mass gave them), so the formula moves which answers carry each m
 is fitted on every row. The report: each set's AUC for the mass alone and the formula, and for each mark the answers
 moved, right ones sent to retry, wrong ones served with no warning and right ones warned.
 
-usage: python -m training.marks.fit [--out training/marks/data/mark.json]"""
+A formula belongs to one Decisions model: another model spreads its probabilities otherwise (Decision 1's formula on
+Decision 2's probabilities marked 252 of dev's answers very likely wrong where it marks 109 on its own). The candidate
+names the model this checkout asks (engine/config.py DECISIONS_MODEL), whose recorded calls the references must hold (the
+dev replay's parity holds them to it), and engine/program/mark.py loads a formula under no other model. Moving to another
+model, its records are fitted before they are any reference (--reference: a replay's records made on that model), and
+their marks, given by the formula in place on the wrong scale, are no count to hold: the cuts hold the count of each mark
+of the references in place (--hold), so as many answers are retried at once and as many warned as before the move.
+
+usage: python -m training.marks.fit [--out training/marks/data/mark.json] [--reference RECORDS --hold REFERENCES]"""
 from __future__ import annotations
 
 import argparse
@@ -28,6 +36,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 
+from engine import config
 from engine.program.mark import FEATURES, MarkFormula, mark_features
 from regress.eval_sets import CallStore, databench, fresh_dev, wtq_dev_sample
 from regress.messy_cases import cases
@@ -72,10 +81,22 @@ def reading_fields(store: CallStore, row: dict) -> dict:
     return {slot: answer["probabilities"] for slot, answer in found[0].items()}
 
 
-def rows() -> list[dict]:
+def served_counts(reference: Path) -> Counter:
+    """How many answers of ``reference``'s records carry each mark, by its place in LEVELS."""
+    counts: Counter = Counter()
+    for name in SETS:
+        with gzip.open(reference / f"{name}.jsonl.gz", "rt", encoding="utf-8") as f:
+            for line in f:
+                row = json.loads(line)
+                if row and served(row) is not None:
+                    counts[LEVELS.index(row["level"])] += 1
+    return counts
+
+
+def rows(reference: Path = REFERENCE) -> list[dict]:
     store, books, out = CallStore(), workbooks(), []
     for name in SETS:
-        with gzip.open(REFERENCE / f"{name}.jsonl.gz", "rt", encoding="utf-8") as f:
+        with gzip.open(reference / f"{name}.jsonl.gz", "rt", encoding="utf-8") as f:
             for line in f:
                 row = json.loads(line)
                 answer = served(row)
@@ -114,8 +135,11 @@ def report(name: str, level: np.ndarray, right: np.ndarray) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--out", type=Path, default=DATA / "mark.json")
+    parser.add_argument("--reference", type=Path, default=REFERENCE, help="the records fitted on (default the committed references)")
+    parser.add_argument("--hold", type=Path, help="the references whose count of each mark the cuts hold (default the records fitted on): "
+                        "for records made on another Decisions model than the references in place")
     args = parser.parse_args()
-    data = rows()
+    data = rows(args.reference)
     X = np.array([row["x"] for row in data])
     y = np.array([row["right"] for row in data])
     groups = np.array([row["book"] for row in data])
@@ -124,7 +148,7 @@ def main() -> None:
     oof = np.zeros(len(y))
     for fitted, scored in GroupKFold(n_splits=FOLDS).split(X, y, groups):
         oof[scored] = LogisticRegression(C=C, max_iter=10000).fit(X[fitted], y[fitted]).predict_proba(X[scored])[:, 1]
-    counts = Counter(served_level.tolist())
+    counts = served_counts(args.hold or args.reference)
     cuts = cuts_holding(oof, counts)
     print(f"{len(y)} answers, {int(y.sum())} right; cuts {cuts}")
     held = {"served": report("served marks", served_level, y), "formula": report("formula, out of fold", marks(oof, cuts), y),
@@ -135,10 +159,11 @@ def main() -> None:
                               "auc_formula": round(float(roc_auc_score(y[at], oof[at])), 4)}
     print(json.dumps(held["auc"]), json.dumps(held["sets"]))
     final = LogisticRegression(C=C, max_iter=10000).fit(X, y)
-    candidate = {"features": list(FEATURES), "weights": [round(float(w), 8) for w in final.coef_[0]], "bias": round(float(final.intercept_[0]), 8),
+    candidate = {"model": config.DECISIONS_MODEL, "features": list(FEATURES), "weights": [round(float(w), 8) for w in final.coef_[0]],
+                 "bias": round(float(final.intercept_[0]), 8),
                  "cuts": {"erred": round(cuts[0], 8), "flag": round(cuts[1], 8), "sure": round(cuts[2], 8)},
                  "provenance": {"fit": "training/marks/fit.py", "C": C, "folds": FOLDS, "answers": len(y), "right": int(y.sum()),
-                                "sets": list(SETS), "held_out": held}}
+                                "sets": list(SETS), "marks_held": {level: counts[at] for at, level in enumerate(LEVELS)}, "held_out": held}}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(candidate, indent=1) + "\n", encoding="utf-8")
     formula = MarkFormula.load(args.out)

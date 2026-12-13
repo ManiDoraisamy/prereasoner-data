@@ -64,7 +64,7 @@ services:
     environment:
       <<: *gemini-environment
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}    # the Decisions API key; the engine alone receives it
-      DECISIONS_MODEL: ${DECISIONS_MODEL:-gemini-decision-1}
+      DECISIONS_MODEL: ${DECISIONS_MODEL:-gemini-decision-2-eap}
       KB_PG_HOST: db
       KB_PG_PORT: "5432"
       KB_PG_DB: world

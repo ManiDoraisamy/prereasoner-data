@@ -35,7 +35,8 @@ Env contract:
   --- External model: Gemini (engine/llm.py) — the own-data closed questions and choice (the Decisions API),
       reference generation, starter questions, and the chat orchestrator. Always on: no switch ---
   GEMINI_MODEL         Vertex AI Gemini model id (default gemini-3.8-flash)
-  DECISIONS_MODEL      Gemini Developer API closed-choice model id (default gemini-decision-1)
+  DECISIONS_MODEL      Gemini Developer API closed-choice model id (default gemini-decision-2-eap); the mark formula
+                       (engine/data/mark.json) is fitted on its probabilities and the engine starts on no other
   QUERY_MODEL          Gemini Developer API model that writes the own-data retry's query (default gemini-4-neon)
   GOOGLE_API_KEY       Gemini Developer API key for the Decisions API and the retry (a deployment secret; never logged)
   GEMINI_LOCATION      Vertex AI location (default global)
@@ -251,7 +252,7 @@ def serving_device():
 # with Application Default Credentials when the first call is made.
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_LOCATION = os.environ.get("GEMINI_LOCATION", "global")
-DECISIONS_MODEL = os.environ.get("DECISIONS_MODEL", "gemini-decision-1")
+DECISIONS_MODEL = os.environ.get("DECISIONS_MODEL", "gemini-decision-2-eap")
 QUERY_MODEL = os.environ.get("QUERY_MODEL", "gemini-4-neon")
 GOOGLE_CLOUD_PROJECT = os.environ.get("GOOGLE_CLOUD_PROJECT") or os.environ.get("GCP_PROJECT") or None
 # The engine's own port (8080 by default) — NOT the orchestrator's PORT. Kept literal so a launcher that

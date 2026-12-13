@@ -1,7 +1,8 @@
 """Install a fitted mark formula (training.marks.fit's candidate, data/mark.json) into engine/data/mark.json, tracked in
 git and pinned in engine/data/weights_manifest.json's committed_artifacts: the one writer of engine/data/mark.json.
 
-The candidate must hold engine/program/mark.py FEATURES in their order, a weight for each, three cuts ordered inside
+The candidate must name the Decisions model this checkout asks (engine/config.py DECISIONS_MODEL: a formula is fitted on
+one model's probabilities), hold engine/program/mark.py FEATURES in their order, a weight for each, three cuts ordered inside
 (0, 1), and the out-of-fold scores it was fitted with (its provenance); engine/program/mark.py MarkFormula must load it;
 and out of fold it must mark no more wrong answers without a warning, send no more right answers to their retry and warn
 no more right answers than the formula it replaces did out of fold (its own provenance), or, where none is promoted, than
@@ -18,6 +19,7 @@ import json
 import tempfile
 from pathlib import Path
 
+from engine import config
 from engine.artifact_provenance import json_artifact_bytes, sha256_file, validate_weight_bundle
 from engine.config import DATA_DIR as RUNTIME_DIR
 from engine.program.mark import FEATURES, MarkFormula
@@ -38,6 +40,9 @@ def bar(candidate: dict, promoted: dict | None = None) -> dict | None:
 def gate(candidate: dict, promoted: dict | None = None) -> list[str]:
     """What keeps ``candidate`` from replacing ``promoted``, the formula in place (None: no formula is promoted)."""
     problems = []
+    if candidate.get("model") != config.DECISIONS_MODEL:
+        problems.append(f"the candidate was fitted on the probabilities of {candidate.get('model') or 'no named model'}, "
+                        f"and this engine asks {config.DECISIONS_MODEL}")
     if tuple(candidate.get("features", ())) != FEATURES:
         problems.append("the candidate's features are not engine/program/mark.py FEATURES")
     if len(candidate.get("weights") or ()) != len(FEATURES):

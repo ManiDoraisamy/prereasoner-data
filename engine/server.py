@@ -1229,6 +1229,10 @@ def main():
 
     if os.environ.get("REQUIRE_CURRENT_SCHEMA") == "1":
         startup_phase("database schema", require_current_schema)   # first: a stale database fails fast
+    # An answer's mark is a formula fitted on one Decisions model's probabilities (engine/program/mark.py). An instance
+    # that asks another model never serves: it fails here, before its models load.
+    from engine.program.mark import mark_formula
+    startup_phase("mark formula", mark_formula)
     # The model worker's forward passes (engine/compute.py) run on as many threads as the instance has CPUs: the vCPUs
     # the deploy states, else its cgroup quota, which the machine's CPU count torch reads by default can exceed.
     import torch

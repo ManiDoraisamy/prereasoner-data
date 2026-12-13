@@ -3,12 +3,17 @@
 The facts are the Decisions API's probabilities the path already holds when it chooses: the reading call's, per slot
 (how firmly it read the measure, the filter, the value, the form ...: the likeliest option's probability and none's),
 and the choice call's (its likeliest reading, the next one, none, how spread it is, the chosen answer's mass, summed
-over the readings returning it, and the next answer's). The mass alone, the mark until this formula, ranks right above wrong answers with an
-AUC of 0.858 on the dev sets' 1,341 answers out of fold by workbook; with the reading's slots, 0.894. No other model is
-asked about the answer, and nothing waits for one (owner, 2026-11-27).
+over the readings returning it, and the next answer's). On Gemini Decision 2's probabilities the mass alone ranks right
+above wrong answers with an AUC of 0.927 on the dev sets' 1,338 answers; the formula, out of fold by workbook, 0.932 (on
+Decision 1's, the mark's model until 2026-12-13, 0.858 and 0.894 on 1,341). No other model is asked about the answer,
+and nothing waits for one (owner, 2026-11-27).
 
 The formula and its three cuts live in engine/data/mark.json, fitted by training/marks/fit.py on the dev references'
-recorded calls and installed only by training/marks/promote.py. Each feature is a log odds clipped to EDGE, with a
+recorded calls and installed only by training/marks/promote.py. It names the Decisions model whose probabilities it was
+fitted on (``model``): another model spreads its own otherwise (Decision 1's formula marked 252 of Decision 2's dev
+answers very likely wrong where it marks 109 on its own), so MarkFormula.load refuses a formula under any other model
+than the engine asks (engine/config.py DECISIONS_MODEL), and the server loads it before its models (engine/server.py):
+an instance whose formula and model differ never serves. Each feature is a log odds clipped to EDGE, with a
 flag for a slot the reading did not ask; the choice's spread is its entropy in nats. The cuts split the fitted
 probability into the four marks: below ``erred`` very likely wrong (owed its retry at once), below ``flag`` likely
 wrong, below ``sure`` likely correct, else very likely correct."""
@@ -21,10 +26,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping
 
-from engine.config import DATA_DIR
+from engine import config
+from engine.named.names import NONE
 
-MARK = DATA_DIR / "mark.json"
-NONE = "none"
+MARK = config.DATA_DIR / "mark.json"
 EDGE = 1e-6
 # The reading call's slots whose likeliest option and none the formula reads (engine/program/closed.py READ_FIELDS).
 READING_SLOTS = ("form", "aggregate", "answer_type", "direction", "table", "measure", "key", "shown", "filter", "value",
@@ -78,6 +83,9 @@ class MarkFormula:
         held = json.loads(path.read_text(encoding="utf-8"))
         if tuple(held["features"]) != FEATURES:
             raise ValueError(f"{path.name} was fitted on other features than engine/program/mark.py FEATURES")
+        if held.get("model") != config.DECISIONS_MODEL:
+            raise ValueError(f"{path.name} was fitted on the probabilities of {held.get('model') or 'no named model'}, "
+                             f"and this engine asks {config.DECISIONS_MODEL}")
         cuts = held["cuts"]
         formula = cls(tuple(float(w) for w in held["weights"]), float(held["bias"]), float(cuts["erred"]), float(cuts["flag"]), float(cuts["sure"]))
         if not 0.0 < formula.erred <= formula.flag <= formula.sure < 1.0:
