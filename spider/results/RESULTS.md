@@ -25,6 +25,12 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   (6b29f180): first answers right 1,124 of 1,342 against 1,121 (19 won, 16 lost); demo with live links 87 of 91 (87);
   wrong answers with no warning 47 against 43 (at an equal count of warnings, 42 against 43).
 - **Against 90%:** WikiTableQuestions 830 of 900 needed, HiTab 418 of 450, DataBench 356 of 379 needed on its 421.
+- **Released** (2026-12-13): aa851cca as engine revision 00518-gex, rerun on the public test sets through the served
+  entry on the release's code (`regress/run_public.py --run opt1-e9be9f19`, records `regress/sets/public/records/opt1-e9be9f19`):
+  the same answers as opt1b on all three sets, 0 won and 0 lost. Its Chrome gate (existing conversations, 78 turns)
+  found one regression the live suites cannot see, a `chat:` line: a currency the conversation states ("This is in
+  euros. Whats in USD") asked back where the world route had converted it. Fixed and released as 0e2eba55 (00521-cew):
+  the stated code joins the rate, and every converted amount is an exact decimal (DECISIONS.md, Option 1).
 
 ## The choice offered each answer once, by its first reading: not kept, on the dev sets 13 answers won and 36 lost (2026-12-12)
 
