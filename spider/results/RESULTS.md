@@ -9,6 +9,35 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A ranking breaks its ties in the order the question states, and the keep gate stops counting refused connections as losses (2026-12-13; private until Google launches Decision 2)
+
+- **The change:** a question that states how ties are broken ("ties broken by name ascending") is read by a closed
+  question of its own beside the order call (`engine/program/closed.py` `tie_record`), and the rank orders its ties by
+  the line's shown column, ascending or descending (`Rank.tie`; `engine/program/lowering.py` `_tie_terms`). Its own
+  call, not a field of the order call: asked inside the order call, every order-call body changed and the judge half
+  moved 11 answers where no question states an order (`DECISIONS.md`).
+- **Dev replay** (`regress.run_dev_decisions --record --tag ties2`, recorded answers): messy, WikiTableQuestions and
+  fresh dev at exact parity; DataBench dev right 271 -> 273 of 300 (Disneyland/16 wrong -> right, /17 marked wrong ->
+  right), unmarked wrong 11 -> 10, and Disneyland/11 and Clustering/12 lose a warning they did not need. The demo gate
+  set 87 of 91, as every Option 1 run.
+- **Keep gate** (`regress/sets/gates/2026-12-13-gate-ties2.json`, against `gate-opt1base-0e2e`): WikiTableQuestions
+  fresh3 797 = 797, hitab-judge 239 = 239, databench-unread 215 = 215, the judge half 210 = 210 first and 236 = 236
+  served; 0 won, 0 lost, unmarked wrong 166 = 166: kept, no accuracy gain claimed. A tie order is read on 2
+  databench-unread questions and on no other gate question.
+- **The judge half drifted, and the gate counted the drift.** Read again at 0e2eba55 with no change, the base gave 210
+  first answers right where its morning read gave 199 (11 won, 0 lost against itself). Every one of those 11, and every
+  judge-half loss of the tie order (3, then 2 on a reread) and of the date-time rate fix (1), was a served error: a refused
+  database connection, not an answer. The shared knowledgebase allows 50 connections (db-g1-small; 47 after the
+  reserved ones), and two reads at once with background preparations ran past it (the proxy logged 196 connections
+  the instance closed from 12:15 to 12:24, inside the morning read, and 39 from 17:37 to 17:41, while the tie and rate
+  fix reads ran together). Production logged no refused connection in the last 7 days. Asked again
+  (`regress.run_frozen --resume`, which asks a read's errors again), both reads equal the base's exactly. The gate now
+  refuses to judge a read that holds a served error (`regress/run_public.py` `judge_counts`;
+  `tests/test_keep_gate.py`, failing on the old code). Fresh dev through the served entry read again (`fdsrv2`) is
+  505 / 546 exactly as the accuracy table's read, no answer moved. Earlier verdicts measured against the morning base:
+  Option 1's caps still lose 4 served answers that are not errors (not kept); the larger upload limits' 4 judge losses
+  were all errors, and they stay not kept on their 10 more unmarked wrong answers on the public sets.
+
 ## The accuracy table after Option 1's release, and where the gap to 90% is (2026-12-13; private until Google launches Decision 2)
 
 - **The table**, right answers, Option 1 as released (0e2eba55; the public rows from opt1b-20261213, the never-read row

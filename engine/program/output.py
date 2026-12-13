@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from engine.program.catalog import Catalog, CatalogTable, KIND_FAMILY
 from engine.program.index import index_of
 from engine.program.language import (Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed, answer_type_of, measure_columns)
-from engine.program.names import (CELL_AGGREGATES, A_PERCENT, AFTER, ANY, FIRST, DEVIATION, MEDIAN, SAME, ANYWHERE, EQ, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR, EVERY, IS, NO, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, OVER, PLUS, STARTS, SUM, TIMES)
+from engine.program.names import (CELL_AGGREGATES, A_PERCENT, AFTER, ANY, FIRST, DEVIATION, MEDIAN, SAME, ANYWHERE, EQ, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR, EVERY, IS, NO, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, OVER, PLUS, STARTS, SUM, TIMES, TIE_UP)
 from engine.program.scoring import ScoredProgram
 from engine.program.semantics import fold, number_text, share_forms
 from engine.program.store import RequestTables
@@ -299,7 +299,7 @@ def read_as(program: Program, catalog: Catalog) -> str:
     if program.entity == ENTITY_LINE:
         shown = ", ".join(_name(catalog, column) for column in program.shown)
         lines = f"the {program.count} lines" if program.count > 1 else "the line"
-        return f"{shown} of {lines} with the {way} {_measure_words(catalog, program.measure)} {place}{tail}"
+        return f"{shown} of {lines} with the {way} {_measure_words(catalog, program.measure)} {place}{tail}{_tie_words(program, catalog)}"
     if program.entity == ENTITY_GROUP:
         nth = f"{_ORDINALS[program.nth]} " if program.nth > 1 else ""
         what = f"the {nth}most lines" if program.function == COUNT and program.direction == HIGHEST else f"the {nth}fewest lines" if program.function == COUNT else f"the {way} {_AGG_WORDS[program.function]} of {_measure_words(catalog, program.measure)}"
@@ -307,12 +307,20 @@ def read_as(program: Program, catalog: Catalog) -> str:
             what += " by size"
         keyed = f"{_GRAIN_WORDS[program.grain]} of {_name(catalog, program.key)}" if program.grain is not None else _name(catalog, program.key)
         which = f"the {program.count} values of the {keyed}" if program.count > 1 and program.grain is not None else f"the {program.count} values of {keyed}" if program.count > 1 else f"the {keyed}"
-        return f"{which} with {what} {place}{tail}"
+        return f"{which} with {what} {place}{tail}{_tie_words(program, catalog)}"
     names = [table.columns[position].name for position in program.peers]
     span = f"{names[0]} to {names[-1]}" if len(names) > 3 else ", ".join(names)
     if program.mark is not None:
         return f'which of {span} holds the most "{program.mark}" {place}{tail}'
     return f"which of {span} is {way}{' by size' if program.by_size else ''} {place}{tail}"
+
+
+def _tie_words(program: Rank, catalog: Catalog) -> str:
+    """How a ranking breaks its ties where the question states an order for them (Rank.tie), else nothing."""
+    if program.tie is None:
+        return ""
+    column = program.shown[0] if program.entity == ENTITY_LINE else program.key
+    return f", ties broken by {_name(catalog, column)} in {'ascending' if program.tie == TIE_UP else 'descending'} order"
 
 
 def _figure_name(program: Agg | Breakdown | Rank, catalog: Catalog) -> str:
@@ -817,6 +825,9 @@ def _rank_formula(program: Rank, table: CatalogTable, tables: RequestTables) -> 
             return "=NA()"
         shown = _range(table, program.shown[0].position)
         return f"=TAKE({shown},{program.count if program.direction != HIGHEST else -program.count})"
+    if program.entity == ENTITY_LINE and program.tie is not None and isinstance(program.measure, Col) and not program.where and _plain_range(table):
+        shown, measure = _range(table, program.shown[0].position), _range(table, program.measure.position)
+        return f"=TAKE(SORTBY({shown},{measure},{-1 if program.direction == HIGHEST else 1},{shown},{1 if program.tie == TIE_UP else -1}),{program.count})"
     if program.entity == ENTITY_LINE:
         shown = _range(table, program.shown[0].position) if program.shown[0].position != SECTION else "Section"
         if isinstance(program.measure, Col):
@@ -852,6 +863,8 @@ def _rank_formula(program: Rank, table: CatalogTable, tables: RequestTables) -> 
             inner = f"{_IFS[program.function]}({_range(table, columns[0].position)},{key},UNIQUE({key}){tail})"
             if program.by_size:
                 inner = f"ABS({inner})"
+        if program.tie is not None:     # the order stated for ties: the key's, after the figure's
+            return f"=TAKE(SORTBY(UNIQUE({key}),{inner},{order},UNIQUE({key}),{1 if program.tie == TIE_UP else -1}),{program.count})"
         return f"=INDEX(SORTBY(UNIQUE({key}),{inner},{order}),1)"
     first, last = program.peers[0], program.peers[-1]
     head = table.columns[first], table.columns[last]

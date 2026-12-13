@@ -31,7 +31,7 @@ from engine.named.chooser import PRIOR, score_candidates
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.closed import (ANSWERED, ERRED, WARNED, answer_key, choice_record, choose_answer, convert_choice, convert_record,
-                                   fused_reading, order_record, reading_record, said_record, scale_record, table_scales, value_set_question)
+                                   fused_reading, order_record, reading_record, said_record, scale_record, table_scales, tie_record, value_set_question)
 from engine.program.dates import typed_dates
 from engine.program.decoder import Decoder
 from engine.program.language import Program, coordinates
@@ -182,19 +182,22 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         record = reading_record(question, named, catalog, in_view)
     said_state, said_questions, said_words = said_record(question)
     order_state, order_questions = order_record(question)
-    with span("decisions_read"), ThreadPoolExecutor(max_workers=2) as beside:
-        # the said and order calls read the question alone, so they run beside the reading call and the value-set call
+    tie_state, tie_questions = tie_record(question)
+    with span("decisions_read"), ThreadPoolExecutor(max_workers=3) as beside:
+        # the said, order and tie calls read the question alone, so they run beside the reading call and the value-set call
         said_call = beside.submit(contextvars.copy_context().run, decide, said_state, said_questions) if said_questions else None
         order_call = beside.submit(contextvars.copy_context().run, decide, order_state, order_questions)
+        tie_call = beside.submit(contextvars.copy_context().run, decide, tie_state, tie_questions)
         reading = decide(record.state, record.questions)
         set_question, set_names = value_set_question(record, reading.fields)
         sets = decide(record.state, {"value_set": set_question}) if set_question else None
         said = said_call.result() if said_call is not None else None
         order = order_call.result()
-    tokens = reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens
+        tie = tie_call.result()
+    tokens = reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens + tie.tokens
     with span("program_pool"):
         fused = fused_reading(named, record, reading.fields, set_names, sets.fields["value_set"] if sets else None,
-                              said_words, said.fields if said else None, prepared.linked, order.fields, catalog,
+                              said_words, said.fields if said else None, prepared.linked, {**order.fields, **tie.fields}, catalog,
                               set(prepared.scales.values()))
         decoded = prepared.decoder.decode(fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS)
         verified = verify(decoded.programs, tables, fused.expected, top=DECODE_K)

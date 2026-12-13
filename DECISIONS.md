@@ -5,6 +5,30 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A ranking breaks its ties in the order the question states (2026-12-13)
+
+DataBench's questions state how to break a ranking's ties ("What are the highest 5 review IDs in terms of rating? If
+you find a tie then keep the highest IDs"; "If there is a tie use reverse alphabetical order"): 16 of its dev set's
+320, 11 of its training set's 988. A ranking kept its tied lines in sheet order and its tied groups from A to Z, so a
+question that states the other order was answered with the wrong five lines (dev 061_Disneyland/16 and /17).
+
+- **What it is** (`engine/program/language.py` `Rank.tie`; `engine/program/lowering.py` `_tie_terms`;
+  `engine/program/closed.py` `tie_record`, the tie call; `engine/program/decoder.py` `_tie_broken`). The tie call, a
+  call of its own over the question alone sent beside the order call, asks whether the question itself states an order
+  for the items its ranking ties: ascending (A to Z, the lowest number or the earliest first) or descending, or none. Where one is likelier than none, every ranking of
+  lines or of groups the decoder builds breaks its ties in that order: a line's ties by its first shown column, its
+  number then its text (an ID column orders by number, a name by its text), a group's by its key; a ranking of one
+  keeps exactly the one line or group first in that order, where without it every tied one is kept. The coordinate
+  `tie:up` or `tie:down` names it, the read-as says "ties broken by <column> in ascending order", and the formula
+  sorts by the column after the figure. One order term in the typed SQL, held to parity in both programs of the dual
+  emitter by `tests.test_program`.
+- **Why a call of its own:** asked inside the order call, the order call's body changed for every question and the
+  endpoint's answers to its other questions with it: on the keep gate's judge half 11 answers moved where no question
+  states an order for ties, and one more was served wrong unmarked. Beside it, the order call's body and answers are
+  as before, and only a question that states an order moves.
+- **What it leaves:** a tie rule that names no column's order ("give priority to those starting with the letter p")
+  is no order of the shown column or the key.
+
 ## Two vector sources by one setting, and no model of ours in Option 1: the world routes, the Qwen encoder, bge-small and spaCy are removed (owner, 2026-12-13)
 
 The owner set two options (2026-12-13): Option 1 goes live with Gemini's vectors, the Decision API and Neon, and no

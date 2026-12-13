@@ -20,7 +20,7 @@ from engine.program.semantics import fold
 from engine.program.language import (Absent, Between, Words, Across, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together, Stated, STATED_POWERS)
 from engine.program.names import (BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, ANCHORS, ANYWHERE, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
                                   SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION,
-                                  SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, coordinate, slot_of, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, MANY_NAMED)
+                                  SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, coordinate, slot_of, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, MANY_NAMED, SLOT_TIE)
 from engine.program.scoring import DEFAULT_WEIGHTS, Reading, ScoredProgram, Weights, score_program
 from engine.sheet.names import PRINTED_ROLES
 
@@ -357,6 +357,11 @@ class Decoder:
         # ranks of one answering that place; only where the order call's question reads a place
         frames.extend(_Frame(frame.base + score, frame.slots, lambda options, b=frame.build, n=nth: _nth_ranked(b(options), n))
                       for nth, score in search.nth_ways() for frame in plain)
+        # an order the question states for ties ("if there is a tie use alphabetical order"): every ranking of lines or
+        # groups breaks its ties by it (_tie_broken); only where the order call's question reads one
+        tie = search.tie_order()
+        if tie is not None:
+            frames = [_Frame(frame.base, frame.slots, lambda options, b=frame.build, t=tie: _tie_broken(b(options), t)) for frame in frames]
         # a fall asked by its size: where the reading holds it above zero (the order call's question, closed.SIZE_QUESTION),
         # every program of one number states it by its size, in place of the figure as written (_by_its_size)
         if search.s(coordinate(SLOT_SIZE, STATED_BY_SIZE)) > 0:
@@ -554,6 +559,12 @@ class _Search:
         zero, or nothing."""
         names = sorted(self.positive(SLOT_NTH), key=lambda name: (round(-self.s(name), _ROUND), name))
         return [(int(names[0].split(":", 1)[1]), self.s(names[0]))] if names else []
+
+    def tie_order(self) -> str | None:
+        """The order the question states for ties of its ranking (closed.TIE_QUESTION): the likeliest the reading
+        scores above zero, up or down, or None."""
+        names = sorted(self.positive(SLOT_TIE), key=lambda name: (round(-self.s(name), _ROUND), name))
+        return names[0].split(":", 1)[1] if names else None
 
     def one_of_atoms(self, table: CatalogTable, index: TableIndex) -> list[Atom]:
         """"Germany or France", "1994 or 2009": a column whose values the reading scores positively, two or more of them,
@@ -1685,6 +1696,17 @@ def _longest_run(table_id, where):
         return Agg(LONGEST_RUN, None, table_id, where)
     except ValueError:
         return None
+
+
+def _tie_broken(program, tie: str):
+    """A ranking of lines (by a shown column of its table) or of groups, its ties broken in the order the question
+    states; any other program, or None, as it is."""
+    if not isinstance(program, Rank) or program.entity == ENTITY_PEER:
+        return program
+    try:
+        return replace(program, tie=tie)
+    except ValueError:
+        return program
 
 
 def _nth_ranked(program, nth: int):

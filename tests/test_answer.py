@@ -482,6 +482,24 @@ def test_a_figure_asked_by_its_sign_compares_with_zero() -> None:
     assert held[zero] == 99.0 and held[below] > 0, "a score the reading holds higher stays; a lower one is raised"
 
 
+def test_the_order_call_reads_an_order_stated_for_ties():
+    """"If you find a tie then keep the highest IDs": the tie call asks whether the question states an order for the
+    items its ranking ties, and one likelier than none joins the reading as tie:up or tie:down, which every ranking the
+    decoder builds then breaks its ties by (DataBench dev 061_Disneyland/16, 2026-12-13); none states no order. It is a
+    call of its own: the order call's body is the same as before it was asked."""
+    from engine.program.closed import TIE_QUESTION, order_record, order_scores, tie_record
+    from engine.program.decoder import _tie_broken
+    from engine.program.language import Col, Rank
+    from engine.program.names import ENTITY_LINE, HIGHEST
+    asked = tie_record("What are the highest 5 review IDs in terms of rating? If you find a tie then keep the highest IDs.")[1]["tie_rule"]
+    assert "tie_rule" not in order_record("What are the highest 5 review IDs in terms of rating?")[1]
+    assert asked["instructions"] == TIE_QUESTION and set(asked["criteria"]) == {"t00", "t01", NONE}
+    assert order_scores({}, {"tie_rule": {"t01": 0.9, "t00": 0.02, NONE: 0.05}}) == {"tie:down": order_scores({}, {"tie_rule": {"t01": 0.9, NONE: 0.05}})["tie:down"]}
+    assert order_scores({}, {"tie_rule": {"t00": 0.1, "t01": 0.1, NONE: 0.8}}) == {}, "no order likelier than none"
+    rank = Rank(ENTITY_LINE, "t0", HIGHEST, (), Col("t0", 2), (Col("t0", 0),), count=5)
+    assert _tie_broken(rank, "down").tie == "down" and _tie_broken(None, "down") is None
+
+
 def test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another() -> None:
     """HiTab's dev find sample, 2026-12-04: "by what percentage did the number of data entry clerks decline between
     1996 and 2016" on a table that writes the change as -59 was answered -59 (ten such questions, none right; the
@@ -976,7 +994,7 @@ def test_an_either_or_is_answered_in_the_questions_words() -> None:
 
 # --------------------------------------------------------------------------------------------------------- the path
 def test_answer_reads_decodes_and_chooses_through_its_calls() -> None:
-    """The reading call (and the value-set call), the said and order calls beside them (the order call's four questions:
+    """The reading call (and the value-set call), the said, order and tie calls beside them (the order call's four questions:
     the first or last lines, a run, a median or standard deviation, a range between two numbers), then the choice call."""
     _use_fake_reader()
     prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepare(_workbook()))
@@ -990,8 +1008,8 @@ def test_answer_reads_decodes_and_chooses_through_its_calls() -> None:
     transport = FakeTransport(rule)
     said = _with_transport(transport, lambda: answer(question, prepared, RequestTables(prepared.catalog)))
     names = [list(body["questions"]) for body in transport.bodies]
-    assert names[-1] == ["reading"] and ["said_above", "said_below"] in names and ["answer_places", "answer_unit", "figure_ratio", "figure_sign", "figure_size", "line_order", "line_run", "number_magnitude", "number_range", "rank_place", "series_figure"] in names and any("value" in called for called in names), names
-    assert len(names) in (4, 5), names
+    assert names[-1] == ["reading"] and ["said_above", "said_below"] in names and ["answer_places", "answer_unit", "figure_ratio", "figure_sign", "figure_size", "line_order", "line_run", "number_magnitude", "number_range", "rank_place", "series_figure"] in names and ["tie_rule"] in names and any("value" in called for called in names), names
+    assert len(names) in (5, 6), names
     assert said.listed_rows and said.probabilities is not None and len(said.probabilities) == min(len(said.listed_rows), CHOOSE_K) + 1
     assert said.listed_answers == tuple(answer_key(rows) for rows in said.listed_rows)
     expected = choose_answer(said.probabilities, said.listed_answers)
@@ -1447,7 +1465,7 @@ TESTS = [
     test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_engine_alone,

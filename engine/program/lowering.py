@@ -10,7 +10,7 @@ from dataclasses import fields, is_dataclass, replace
 from engine.deterministic import AnalysisPlan, lower_calculation, lower_select_query
 from engine.program.catalog import Catalog
 from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed)
-from engine.program.names import AFTER, ANY, FIRST, DEVIATION, IS, MEDIAN, SAME, ANYWHERE, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, EQ, EVERY, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, NO, OVER, PLUS, STARTS, SUM, TIMES
+from engine.program.names import AFTER, ANY, FIRST, DEVIATION, IS, MEDIAN, SAME, ANYWHERE, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, EQ, EVERY, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, NO, OVER, PLUS, STARTS, SUM, TIMES, TIE_DOWN, TIE_UP
 from engine.program.semantics import fold as fold_text
 from engine.program.store import (LABEL, LABEL_LENGTH, LINE, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, ROLE, SECTION_FOLD, SECTION_PATH, SECTION_TEXT, day_column, fold_column,
                                   number_column, peers_table, sql_table, table_id_of, text_column, words_column)
@@ -175,6 +175,17 @@ def _order(direction: str) -> str:
     return "DESC" if direction == HIGHEST else "ASC"
 
 
+def _tie_terms(program: Rank) -> tuple[OrderTerm, ...]:
+    """The order terms that break a ranking's ties in the order its question states (Rank.tie): a line's first shown
+    column, its number then its text (an ID column orders by its numbers, a name by its text), or a group's key."""
+    if program.tie is None:
+        return ()
+    way = "ASC" if program.tie == TIE_UP else "DESC"
+    if program.entity == ENTITY_LINE:
+        return (OrderTerm(_number(program.shown[0]), way), OrderTerm(_shown(program.shown[0]), way))
+    return ()
+
+
 def _show_query(program: Show, *, scalar: bool = False) -> SelectQuery:
     if program.every:     # every kept data line, its cells as the sheet wrote them, in sheet order
         select = tuple(SelectItem(_shown(column), f"shown_{at}") for at, column in enumerate(program.shown))
@@ -270,12 +281,17 @@ def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
         if not isinstance(program.measure, LineOrder):     # where a line stands decides which it is; it is no figure of the answer
             select += (SelectItem(value, VALUE),)
         where = _where(None if printed else _data_lines(table), *map(_condition, program.where), _present(program.measure))
-        if program.nth > 1:        # the one line at that place, the places before it skipped, a tie broken by sheet order
-            return SelectQuery(select, sql_table(table), where=where, order_by=(OrderTerm(value, order), OrderTerm(ColumnRef(sql_table(table), LINE, SQLType.INTEGER))), limit=1, offset=program.nth - 1)
-        if program.count > 1:      # exactly that many lines, a tie broken by sheet order
-            return SelectQuery(select, sql_table(table), where=where, order_by=(OrderTerm(value, order), OrderTerm(ColumnRef(sql_table(table), LINE, SQLType.INTEGER))), limit=program.count)
-        # every tied line, in sheet order: its line number leads the row, so both programs order tied lines by it
+        line = OrderTerm(ColumnRef(sql_table(table), LINE, SQLType.INTEGER))
+        broken = (OrderTerm(value, order), *_tie_terms(program), line)     # a tie broken as the question states, then by sheet order
+        if program.nth > 1:        # the one line at that place, the places before it skipped
+            return SelectQuery(select, sql_table(table), where=where, order_by=broken, limit=1, offset=program.nth - 1)
+        if program.count > 1:      # exactly that many lines
+            return SelectQuery(select, sql_table(table), where=where, order_by=broken, limit=program.count)
+        # every tied line, in sheet order: its line number leads the row, so both programs order tied lines by it; with
+        # an order stated for ties, the one line first in it
         tied = SelectItem(ColumnRef(sql_table(table), LINE, SQLType.INTEGER), TIED_LINE)
+        if program.tie is not None:
+            return SelectQuery((tied, *select), sql_table(table), where=where, order_by=broken, limit=1)
         return SelectQuery((tied, *select), sql_table(table), where=where, order_by=(OrderTerm(value, order),), limit=1, with_ties=True)
     if program.entity == ENTITY_GROUP:     # a date key may group by its year-month, year or month of any year (grain)
         key = DatePart(program.grain, _day(program.key)) if program.grain is not None else _fold(program.key)
@@ -285,10 +301,13 @@ def _rank_query(program: Rank, catalog: Catalog) -> SelectQuery:
             value, guard = Aggregate(_FUNCTIONS[program.function], _measure(program.measure)), _present(program.measure)
         where = _where(None if printed else _data_lines(table), *map(_condition, program.where), _is_null(key, negated=True), guard)
         ranked = OrderTerm(Abs(value) if program.by_size else value, order)
-        if program.nth > 1:        # the one group at that place, a tie broken by the key
-            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked, OrderTerm(key)), limit=1, offset=program.nth - 1)
-        if program.count > 1:      # exactly that many groups, a tie broken by the key
-            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked, OrderTerm(key)), limit=program.count)
+        keyed = OrderTerm(key, "DESC" if program.tie == TIE_DOWN else "ASC")     # a tie broken by the key, A to Z unless the question states Z to A
+        if program.nth > 1:        # the one group at that place
+            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked, keyed), limit=1, offset=program.nth - 1)
+        if program.count > 1:      # exactly that many groups
+            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked, keyed), limit=program.count)
+        if program.tie is not None:     # an order stated for ties: the one group first in it
+            return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked, keyed), limit=1)
         return SelectQuery((SelectItem(key, KEY), SelectItem(value, VALUE)), sql_table(table), where=where, group_by=(key,), order_by=(ranked,), limit=1, with_ties=True)
     return _peer_query(program, printed, order)
 

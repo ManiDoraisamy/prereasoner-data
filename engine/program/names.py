@@ -197,10 +197,13 @@ SLOT_PLACES = "places"     # a figure stated rounded to a number of decimal plac
 SLOT_UNIT = "unit"         # a figure stated in a unit of magnitude, by its power of ten: unit:12 is trillions
 SLOT_NTH = "nth"           # the one line or group that stands at a place of a ranking below its top: nth:2 is the second
 SLOT_NAMED = "named"       # how many cell values the question names together: named:many is three or more
+SLOT_TIE = "tie"           # the order a question states for ties of a ranking: tie:up (A to Z, lowest first), tie:down
+TIE_UP, TIE_DOWN = "up", "down"
+TIES = (TIE_UP, TIE_DOWN)
 MANY_NAMED = "many"
 SLOTS = (SLOT_FORM, SLOT_AGGREGATE, SLOT_DIRECTION, SLOT_SIZE, SLOT_ENTITY, SLOT_COMPARISON, SLOT_ROW_OP, SLOT_CALC_OP, SLOT_CALC_LEFT, SLOT_ANSWER_TYPE, SLOT_TABLE, SLOT_MEASURE, SLOT_KEY, SLOT_SHOWN, SLOT_FILTER, SLOT_VALUE,
          SLOT_CONTAINS, SLOT_LINE, SLOT_SECTION, SLOT_PERIOD, SLOT_NUMBER, SLOT_BLANK, SLOT_PEERS, SLOT_LISTING, SLOT_CONDITIONS, SLOT_QUANTIFIER, SLOT_NEIGHBOUR, SLOT_SAID, SLOT_ORDER,
-         SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED)
+         SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, SLOT_TIE)
 
 # The fixed semantics, each named so a read-as line or a test can cite one.
 SEM_SIGNS = "signs"

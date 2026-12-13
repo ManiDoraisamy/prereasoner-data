@@ -50,7 +50,7 @@ from engine.program.decoder import table_reach
 from engine.program.index import WORD, index_of
 from engine.program.language import SECTION, Col, PeriodSpan, Program, columns_of, peers_name, period_from_name, tables_of
 from engine.program.names import (OVER, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
-                                  SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, coordinate)
+                                  SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
 from engine.program.words import YEARS_FROM
@@ -1122,6 +1122,17 @@ NTH_QUESTION = ("Does the question ask for the one item that stands second, thir
                 "the top 3), or names a place with no figure to rank by (who finished second, the third row).")
 NTH_OPTIONS = {"n02": "the second", "n03": "the third", "n04": "the fourth", "n05": "the fifth"}
 NTH_OF = {"n02": 2, "n03": 3, "n04": 4, "n05": 5}
+# An order the question states for ties of its ranking: "What are the highest 5 review IDs in terms of rating? If you
+# find a tie then keep the highest IDs" kept the first five lines of the top rating as the sheet lists them, and "If
+# there is a tie use reverse alphabetical order" the groups from A (DataBench dev 061_Disneyland/16 and /17, 16 of its
+# 320 questions state a rule for ties, 2026-12-13). The decoder breaks a ranking's ties by its shown column, or a
+# group's by its key, in the order stated (engine/program/language.py Rank.tie).
+TIE_QUESTION = ("Does the question itself say how to order items that tie in its ranking (if there is a tie, use "
+                "alphabetical order; keep the highest IDs; give priority to the lowest number)? Choose the order it states "
+                "for the tied items. none if it states no rule for ties.")
+TIE_OPTIONS = {"t00": "ascending: alphabetical order (A to Z), the lowest number or the earliest first",
+               "t01": "descending: reverse alphabetical order (Z to A), the highest number or the latest first"}
+TIE_OF = {"t00": TIE_UP, "t01": TIE_DOWN}
 # A fall asked by its size: "by what percentage did the number of data entry clerks decline between 1996 and 2016" on
 # a sheet that writes the change as -59 was answered -59 (HiTab's dev find sample, 2026-12-04: ten such questions, none
 # right). The decoder builds a figure stated by its size already (a total, a difference); no closed question read
@@ -1252,6 +1263,14 @@ def order_record(question: str) -> tuple[dict, dict]:
                                     "figure_ratio": {"instructions": RATIO_QUESTION, "criteria": {**RATIO_OPTIONS, NONE: "no"}}}
 
 
+def tie_record(question: str) -> tuple[dict, dict]:
+    """The tie call: whether the question states an order for the items its ranking ties ("if there is a tie use
+    alphabetical order"), over the question alone. A call of its own beside the order call, so the order call's body,
+    and every answer recorded for it, is the same as before it was asked (2026-12-13: asked inside the order call, it
+    changed every question's body and the endpoint's answers to the order call's other questions with it)."""
+    return {"question": question}, {"tie_rule": {"instructions": TIE_QUESTION, "criteria": {**TIE_OPTIONS, NONE: "no rule for ties"}}}
+
+
 def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, float]]) -> dict[str, float]:
     """Each end the API holds likelier than neither joins the reading as order:first or order:last, and a run it holds
     likelier than neither as order:run, at W * (log p - log p(none)), as said_scores reads its spans; the decoder ranks
@@ -1261,14 +1280,15 @@ def order_scores(scores: Mapping[str, float], fields: Mapping[str, Mapping[str, 
     the decoder offers only where set. A sign it holds likelier than neither joins as the number 0 under below or
     above ("a negative change" keeps the figures below 0, "a net loss" checks a total against 0). A rounding or a unit
     it holds likelier than none joins as places:<n> or unit:<power of ten>, which state a one-number program, and a
-    place of a ranking it holds likelier than none as nth:<n>, which a rank of one answers. A fall asked by its size
+    place of a ranking it holds likelier than none as nth:<n>, which a rank of one answers, and an order for ties (the
+    tie call's, tie_record) as tie:up or tie:down, which every ranking of lines or groups then breaks its ties by. A fall asked by its size
     joins as size:stated (a total or a difference stated by its size, the decoder's own readings) and a figure asked as
     so many times another as the calculation "/", each at that term unless the reading already holds it higher."""
     out = dict(scores)
     for field, slot, read in (("line_order", SLOT_ORDER, ORDER_ENDS_OF), ("line_run", SLOT_ORDER, {"r00": RUN}),
                               ("series_figure", SLOT_AGGREGATE, FIGURES_OF), ("number_range", SLOT_COMPARISON, {"b00": BETWEEN}),
                               ("answer_places", SLOT_PLACES, PLACES_OF), ("answer_unit", SLOT_UNIT, UNITS_OF),
-                              ("rank_place", SLOT_NTH, NTH_OF)):
+                              ("rank_place", SLOT_NTH, NTH_OF), ("tie_rule", SLOT_TIE, TIE_OF)):
         probabilities = fields.get(field) or {}
         if not probabilities:
             continue
@@ -1491,7 +1511,7 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
     return AnswerChoice(kind, int(served[1:]), other, mass[best], none, alike, kind == ANSWERED and mark >= formula.sure, mark)
 
 
-__all__ = ["ORDER_QUESTION", "order_record", "order_scores", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
+__all__ = ["ORDER_QUESTION", "order_record", "order_scores", "tie_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
            "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses",
            "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state",
            "value_set_question", "value_set_scores", "scale_record", "table_scales"]

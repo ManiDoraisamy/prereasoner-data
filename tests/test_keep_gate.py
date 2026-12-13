@@ -65,6 +65,23 @@ def test_the_judge_half_is_counted_from_two_reads():
     assert counts["unmarked wrong"] == [1, 0] and counts["served right"] == [2, 3], counts
 
 
+def test_a_judge_read_holding_a_served_error_is_not_judged():
+    """A served error is the run's (a refused database connection), not the engine's answer: counted as a loss it decided
+    the tie order's verdict (2026-12-13), so a read holding one is asked again before it is judged."""
+    with tempfile.TemporaryDirectory() as folder:
+        base, candidate = Path(folder) / "a.jsonl", Path(folder) / "b.jsonl"
+        base.write_text(json.dumps({"id": "q1", "first": "answer", "first_right": True, "final_right": True, "level": "likely_correct"}) + "\n", encoding="utf-8")
+        candidate.write_text(json.dumps({"id": "q1", "first": "error", "first_right": False, "final_right": False, "level": None, "why": "served error"}) + "\n", encoding="utf-8")
+        try:
+            public.judge_counts(base, candidate)
+        except SystemExit as refused:
+            assert "served errors" in str(refused) and "--resume" in str(refused), refused
+        else:
+            raise AssertionError("a read with a served error was judged")
+        candidate.write_text(json.dumps({"id": "q1", "first": "error", "first_right": False, "final_right": False, "level": "very_likely_wrong", "why": "no rows"}) + "\n", encoding="utf-8")
+        assert public.judge_counts(base, candidate)["losses"] == 1     # an answer of no rows is the engine's own
+
+
 def _git(root, *args):
     subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
 
@@ -256,7 +273,8 @@ def test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage():
 
 TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
-         test_the_judge_half_is_counted_from_two_reads, test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,
+         test_the_judge_half_is_counted_from_two_reads, test_a_judge_read_holding_a_served_error_is_not_judged,
+         test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,
          test_what_production_serves_is_reported, test_the_hash_covers_the_data_files_the_engine_loads,
          test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes, test_a_model_alone_reads_each_question_on_its_own_payload,
          test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed, test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage]

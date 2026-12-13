@@ -1,0 +1,139 @@
+{
+ "calls_batch": "2026-12-13-judge-gate-opt1base-0e2e-r2-freshjudge-44904",
+ "commit": "0e2eba55040c3aa5826272d48a0fc2398cc005e4",
+ "date": "2026-12-13",
+ "dirty": false,
+ "engine_hash": "36623871964c5d1cf89b051ba794f7daaa1644e233270a5eff3e520a639bfd58",
+ "questions": 296,
+ "retry_tokens_sent": [
+  12398,
+  1548
+ ],
+ "seconds": 1081.1,
+ "set": "fresh_judge",
+ "tag": "judge-gate-opt1base-0e2e-r2",
+ "totals": {
+  "clicked_right": 248,
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 63
+   },
+   "other": {
+    "n": 228,
+    "right": 173
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 288,
+    "right": 236
+   },
+   "asked": {
+    "n": 8,
+    "right": 0
+   }
+  },
+  "final_right": 236,
+  "first": {
+   "answer": {
+    "n": 291,
+    "right": 210
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 4,
+    "right": 0
+   }
+  },
+  "first_right": 210,
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 44
+   },
+   "comparison": {
+    "n": 28,
+    "right": 23
+   },
+   "date_period": {
+    "n": 13,
+    "right": 12
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 36
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 71
+   },
+   "group_by": {
+    "n": 6,
+    "right": 6
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 27
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 16
+   }
+  },
+  "level": {
+   "None": {
+    "n": 1,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 133,
+    "right": 103
+   },
+   "likely_wrong": {
+    "n": 27,
+    "right": 9
+   },
+   "very_likely_correct": {
+    "n": 93,
+    "right": 93
+   },
+   "very_likely_wrong": {
+    "n": 42,
+    "right": 5
+   }
+  },
+  "n": 296,
+  "retried": {
+   "False": {
+    "n": 254,
+    "right": 205
+   },
+   "True": {
+    "n": 42,
+    "right": 31
+   }
+  },
+  "route": {
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 295,
+    "right": 210
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "why": {
+   "no rows": 4
+  }
+ },
+ "upload": "sidebar"
+}

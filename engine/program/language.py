@@ -10,7 +10,7 @@ from typing import TypeAlias
 
 from engine.program.names import (CELL_AGGREGATES, ORDER_ENDS, SUM, A_COUNT, A_DATE, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BETWEEN, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, GT, LT, EVERY, EVERY_COLUMN, IS, NO, QUANTIFIERS, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_ORDER, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, FIRST, LAST, LOWEST, AGG, AGGREGATES, ANCHORS, ANYWHERE, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, LONGEST_RUN, RUN, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, HIGHEST,
                                   MINUS, NE, NUMBER_AGGREGATES, SERIES_AGGREGATES, OVER, PLUS, RANK, RANK_ENTITIES, ROW_OPS, SHOW, SLOT_AGGREGATE, SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE,
-                                  SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION, SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, GRAINS, BREAKDOWN_GRAINS, PERCENT_OP, coordinate, SLOT_PLACES, SLOT_UNIT, SLOT_NTH)
+                                  SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION, SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, GRAINS, BREAKDOWN_GRAINS, PERCENT_OP, coordinate, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_TIE, TIES)
 from engine.program.semantics import fold, number_text
 from engine.sheet.names import P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR, PERIOD_KINDS
 
@@ -494,6 +494,11 @@ class Rank:
     nth    the place of the ranking the answer stands at: 1, its top with every tied one; above 1, the one line or
            group that stands there alone ("the second highest rent", "the third most common category"), the places
            before it skipped, a tie broken by sheet order (a line) or by the key (a group). Up to NTH_MOST.
+    tie    the order the question states for lines or groups that tie on the measure (TIES: up, A to Z or the lowest
+           first; down, Z to A or the highest first): a line's first shown column, or a group's key, in that order breaks
+           them ("If you find a tie then keep the highest IDs", "If there is a tie use reverse alphabetical order"), and a
+           rank of one keeps exactly one line or group, the first in that order, where without it every tied one is kept.
+           None: ties as above.
     """
     entity: str
     table: str
@@ -509,8 +514,12 @@ class Rank:
     count: int = 1
     grain: str | None = None
     nth: int = 1
+    tie: str | None = None
 
     def __post_init__(self):
+        if self.tie is not None and (self.tie not in TIES or self.entity == ENTITY_PEER or self.mark is not None or isinstance(self.measure, LineOrder)
+                                     or (self.entity == ENTITY_LINE and (not self.shown or self.shown[0].position < 0))):
+            raise ValueError("a stated order for ties breaks a ranking of lines by a shown column of the table, or of groups by their key")
         if self.grain is not None and (self.grain not in GRAINS or self.entity != ENTITY_GROUP):
             raise ValueError("only a group rank groups a date key by its year-month, year or month of any year")
         if type(self.nth) is not int or not 1 <= self.nth <= NTH_MOST:
@@ -950,6 +959,8 @@ def _body_coordinates(program: Program) -> list[str]:
             names.append(coordinate(SLOT_NUMBER, number_text(program.count)))
         if program.nth > 1:
             names.append(coordinate(SLOT_NTH, str(program.nth)))
+        if program.tie is not None:
+            names.append(coordinate(SLOT_TIE, program.tie))
     for condition in program.where:
         names.extend(condition_coordinates(condition))
     return names

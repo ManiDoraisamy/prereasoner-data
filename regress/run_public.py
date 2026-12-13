@@ -72,7 +72,8 @@ The keep rule (owner, 2026-12-05): a change to the engine is judged on questions
 on the sets its rules were written from. --gate compares a candidate's runs with its base's on the GATE sets
 (WikiTableQuestions' fresh3 sample, databench-unread, hitab-judge: each run whole, engine alone) and on round three's
 judge half through the served entry (regress/run_frozen.py --set judge --upload, BASE_TAG and CANDIDATE_TAG its two
-reads), counts alone. The change is kept when it loses no more first answers than it wins there and its answers given
+reads), counts alone; a read that holds a served error (a refused database connection, the run's and not the
+engine's) is asked again (run_frozen.py --resume) before it is judged. The change is kept when it loses no more first answers than it wins there and its answers given
 unmarked and wrong do not rise; it is an accuracy gain only when, kept, it wins more than it loses at a sign test's
 p < GATE_P. The record (regress/sets/gates/<date>-<candidate>.json: the counts, the verdict, the commit and the hash of
 the engine's files measured) is what regress/run_dev_decisions.py --keep asks for (--gate) wherever the engine's files
@@ -1072,6 +1073,15 @@ def judge_counts(base: Path, candidate: Path) -> dict:
         return row.get("first") == "answer" and row.get("level") in (LIKELY_CORRECT, VERY_LIKELY_CORRECT) and not row.get("first_right")
 
     a, b = rows(base), rows(candidate)
+    for path, read in ((base, a), (candidate, b)):
+        # A served error is the run's, not the engine's answer: a refused database connection (the shared knowledgebase
+        # allows 50; two reads at once ran past it) errs whichever change is read. Counted as a loss, it decided
+        # verdicts: on 2026-12-13 every judge-half loss of the tie order (3), the rate fix (1) and the base reread
+        # against itself (12) was one, and re-asked, each read was the base's exactly.
+        erred = sum(row.get("why") == "served error" for row in read.values())
+        if erred:
+            raise SystemExit(f"{path} holds {erred} served errors: ask them again "
+                             "(python -m regress.run_frozen --set judge --upload --tag TAG --resume) before judging")
     ids = sorted(set(a) & set(b))
     return {"questions": len(ids), "read": [len(a), len(b)], "right": [sum(bool(a[i]["first_right"]) for i in ids), sum(bool(b[i]["first_right"]) for i in ids)],
             "served right": [sum(bool(a[i]["final_right"]) for i in ids), sum(bool(b[i]["final_right"]) for i in ids)],
