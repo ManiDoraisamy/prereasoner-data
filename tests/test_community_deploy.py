@@ -538,6 +538,8 @@ def test_public_deployer_has_isolated_state_and_cost_safe_defaults():
         "deploy/gcp/build_context.py --target release --output",
         'status --porcelain --untracked-files=all',
         "engine.release_smoke",
+        # The smoke's text vectors come from Gemini Embedding 2 on Vertex AI in the deployment's project.
+        "KB_PG_USER=${serving_role},GOOGLE_CLOUD_PROJECT=${PROJECT_ID}",
         "--datasets,iana_country",
         'expected 401',
         "--target chat",

@@ -521,7 +521,38 @@ def test_the_key_question_shows_the_parent_rows_that_hold_the_childs_values():
         relations._DECIDED.clear()
 
 
+def test_a_kept_key_answer_is_another_transports_never():
+    """An answer about a key is kept by its body and the transport that answered it. It was kept by the transport's id: in
+    the release image (build c7526be6, Python 3.11) a test's second transport took the address of its first, gone, and was
+    given the first one's choice of a key where it answered none. Two transports given one id (as two objects at one
+    address are) answer apart; contrast: the same transport asked again is answered from what was kept."""
+    from unittest.mock import patch
+
+    from engine import llm
+    from tests.test_answer import FakeTransport
+    orders = {"name": "orders", "columns": ["order_id", "customer_id"], "rows": [[1, "C1"], [2, "C2"], [3, "C1"]]}
+    customers = {"name": "customers", "columns": ["customer_id", "name"], "rows": [["C1", "Ann"], ["C2", "Bo"]]}
+    asks = {("orders", "customer_id"): [("customers", "customer_id")]}
+    held = llm.DECISIONS_TRANSPORT
+    relations._DECIDED.clear()
+    try:
+        with patch("builtins.id", lambda _object: 7):
+            chose = FakeTransport(lambda name, question, state: {"p1": 0.9})
+            llm.DECISIONS_TRANSPORT = chose
+            assert relations.decide_keys([orders, customers], asks) == {("orders", "customer_id"): ("customers", "customer_id", 0.9)}
+            declined = FakeTransport(lambda name, question, state: {"none": 0.9})
+            llm.DECISIONS_TRANSPORT = declined
+            assert relations.decide_keys([orders, customers], asks) == {}, "another transport's kept answer was given"
+            assert len(declined.bodies) == 1
+            llm.DECISIONS_TRANSPORT = chose
+            assert relations.decide_keys([orders, customers], asks) and len(chose.bodies) == 1, "a kept answer was asked again"
+    finally:
+        llm.DECISIONS_TRANSPORT = held
+        relations._DECIDED.clear()
+
+
 TESTS = [
+    test_a_kept_key_answer_is_another_transports_never,
     test_string_column_is_discovered_as_a_foreign_key,
     test_non_unique_parent_is_not_a_spurious_foreign_key,
     test_values_inside_an_unrelated_key_are_no_key_by_inclusion_alone,

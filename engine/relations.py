@@ -754,8 +754,9 @@ def decide_keys(tables, asks: dict) -> dict:
     (ASK_BATCH a call), whose state is that table and its children's candidate tables, STATE_ROWS rows each (the child
     table's first; a candidate parent's rows that hold the values of those rows first, ``shown``), so
     a call reads the same whatever other tables the request holds (saved references are weighed one by one, master.py);
-    each answer is kept in the process by its body and the transport that answered it (MEMO_DECISIONS), the calls at
-    once. {(child table, child column):
+    each answer is kept in the process by its body and the transport that answered it, the transport itself (MEMO_DECISIONS:
+    its id alone named another transport once the first was gone and the second took its address, and the second was
+    given the first one's answers), the calls at once. {(child table, child column):
     (parent table, parent column, probability)} for each child whose chosen parent reaches DECIDE_FLOOR. A call that
     cannot be answered leaves its children out."""
     if not asks:
@@ -816,7 +817,7 @@ def decide_keys(tables, asks: dict) -> dict:
 
     def ask(call):
         batch, state, questions = call
-        digest = (id(llm.DECISIONS_TRANSPORT), decision_hash(decisions_payload(state, questions)))
+        digest = (llm.DECISIONS_TRANSPORT, decision_hash(decisions_payload(state, questions)))
         with _DECIDED_LOCK:
             fields = _DECIDED.get(digest)
         if fields is None:
