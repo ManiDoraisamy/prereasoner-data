@@ -310,11 +310,24 @@ class InSection:
     """A band above the line says this, whole, or holding it when partial; bands nest, and any of them counts. direct:
     it is the line's innermost section, the line one level under it, printed lines included: under a band of regions
     each printed over its divisions, the regions ("the top two census regions"; the compiler's subtotals name the
-    lines they add, engine/sheet/compiler.py _lines_of_subtotals)."""
+    lines they add, engine/sheet/compiler.py _lines_of_subtotals). years: a band above the line is one of the years a
+    period of whole years spans, as a sheet writes a year ("the fourth quarters from 2020 to 2024" under a band a year
+    over its quarters); its text is empty."""
     table: str
     text: str
     partial: bool = False
     direct: bool = False
+    years: PeriodSpan | None = None
+
+    def __post_init__(self):
+        if self.years is not None and (self.text or self.years.start is None or self.years.start[5:] != "01-01" or (self.years.end or self.years.start)[5:] != "12-31"):
+            raise ValueError("a band of years is a period of whole years, with no text")
+
+    @property
+    def year_bands(self) -> tuple[str, ...]:
+        """The bands a period of whole years keeps: each year it spans."""
+        first, last = int(self.years.start[:4]), int((self.years.end or self.years.start)[:4])
+        return tuple(str(year) for year in range(first, last + 1))
 
 
 @dataclass(frozen=True, slots=True)
@@ -366,6 +379,8 @@ def condition_coordinates(condition: Condition) -> tuple[str, ...]:
     if isinstance(condition, IsNumber):
         return (coordinate(SLOT_FILTER, condition.column.name), coordinate(SLOT_BLANK, "number"))
     if isinstance(condition, InSection):
+        if condition.years is not None:
+            return (coordinate(SLOT_PERIOD, condition.years.name),)
         return (coordinate(SLOT_SECTION, condition.table, fold(condition.text)),)
     if condition.role is not None:
         return (coordinate(SLOT_LINE, condition.table, fold(condition.text), condition.role),)
@@ -491,8 +506,9 @@ class Rank:
     group  the key whose lines give the top f(measure), or the top count when function is count.
     peer   which of the peer columns (positions) holds the top sum across the kept lines, or with mark the most cells equal to it.
     by_size ranks groups and peers by size, the sign dropped; a line's size is a Size measure.
-    count  how many lines or groups the question asks for ("the 5 oldest"): one keeps every tied top; more keeps exactly
-           that many, ties broken by sheet order (a line) or by the key (a group).
+    count  how many lines, groups or peer columns the question asks for ("the 5 oldest", "which three states", the states
+           a column each): one keeps every tied top; more keeps exactly that many, fewer peer columns than it compares,
+           ties broken by sheet order (a line or a peer column) or by the key (a group).
     grain  a group rank's key is a date column grouped by its year-month, its year or its month of any year (GRAINS:
            "which year had the most hires", "which month were the most games played"), the group's cell '2026-08', 2026,
            or the month as the column writes it ("October"; its number where the cells name it in digits alone, 10);
@@ -532,8 +548,8 @@ class Rank:
             raise ValueError("a rank's place is the first to the fifth")
         if self.nth > 1 and (self.count != 1 or self.entity == ENTITY_PEER or isinstance(self.measure, LineOrder) or self.mark is not None):
             raise ValueError("the nth of a ranking is one line or one group, ranked by a figure")
-        if not isinstance(self.count, int) or self.count < 1 or (self.count > 1 and self.entity == ENTITY_PEER):
-            raise ValueError("a rank keeps one or more lines or groups, and one peer column")
+        if not isinstance(self.count, int) or self.count < 1 or (self.count > 1 and self.entity == ENTITY_PEER and self.count >= len(self.peers)):
+            raise ValueError("a rank keeps one or more lines or groups, or fewer peer columns than it compares")
         if self.entity not in RANK_ENTITIES:
             raise ValueError(f"unknown rank entity: {self.entity}")
         if self.direction not in DIRECTIONS:

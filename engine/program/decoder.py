@@ -857,6 +857,11 @@ class _Search:
             years = [span for span in periods if span.start is not None and span.end is not None and span.start[5:] == "01-01" and span.end[5:] == "12-31" and span.end[:4] > span.start[:4]]
             for position in index.year_columns:
                 out.extend(index.atom_of(InYears(Col(table.id, position), span), position) for span in years)
+            # the same span over a table whose bands are years ("the fourth quarters from 2020 to 2024" under a band a
+            # year over its quarters): the bands of the years it spans, where it spans two or more of them
+            for span in years:
+                if sum(int(span.start[:4]) <= year <= int(span.end[:4]) for year in index.year_bands) >= 2:
+                    out.append(index.atom_of(InSection(table.id, "", years=span), _SECTION_GROUP))
             # One whole year over a column of year numbers is that column's value. A few-valued column names its numbers
             # as values already; a longer one (a line a year since 1966) held no condition for "in calendar year 2020".
             single = sorted({int(span.start[:4]) for span in periods if span.start is not None and span.end is not None
@@ -1258,6 +1263,10 @@ class _Search:
                 typed_sets = [_Option(option.score + self.type_score(self.decoder.catalog.peers_kind(table.id, option.payload)), option.payload) for option in peer_sets]
                 frames += self.condition_frames(peer, (typed_sets,), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=options[0]), table, index, atoms, rank=True, max_policy=1)
                 frames += self.condition_frames(peer + s(coordinate(SLOT_SIZE, BY_SIZE)), (typed_sets,), lambda options, where, d=direction: Rank(ENTITY_PEER, table.id, d, where, peers=options[0], by_size=True), table, index, atoms, rank=True, max_policy=1)
+                for n, stated in counts:     # "which three states", the states a column each: exactly that many of more peers
+                    wider = [option for option in typed_sets if len(option.payload) > n]
+                    if wider:
+                        frames += self.condition_frames(peer + s(stated), (wider,), lambda options, where, d=direction, n=n: Rank(ENTITY_PEER, table.id, d, where, peers=options[0], count=n), table, index, atoms, rank=True, max_policy=1)
             if index.peer_marks:
                 marks = [_Option(s(coordinate(SLOT_VALUE, table.id, mark)) + s(coordinate(SLOT_PEERS, table.id, peers_name(index.mark_columns(mark)))), mark) for mark in index.peer_marks]
                 marks = sorted(marks, key=lambda option: round(-option.score, _ROUND))

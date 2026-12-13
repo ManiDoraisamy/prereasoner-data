@@ -9,6 +9,32 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A span of years over a table that prints each year as a band, and several peer columns ranked (2026-12-14; private until Google launches Decision 2)
+
+- **Years as bands:** "total milk output for all fourth quarters from 2020 to 2024" (fresh dev FD-0430, FD-0433):
+  the USDA's quarterly milk table prints each year as a band over its quarters and its annual line, and the question
+  spans five of them. A band was a condition one year at a time ("under 2020"), so no program kept the quarters of
+  five years: the answers added one year's fourth quarter or every year's. A period of two or more whole years over a
+  table whose bands write years is now a condition on the bands of the years it spans (`InSection.years`; the index's
+  `year_bands`; lowered as the band's label matching any year of the span), scored by the period the reading reads and
+  read "under a year from 2020 to 2024"; a span that holds under fewer than two bands lists no such condition.
+- **Several peer columns ranked:** "which three states had the largest collections from severance taxes" over the
+  Census Bureau's state tax table, a column a state (FD-0106), and "the top 3 family sizes with the highest income
+  limits", a column a size (FD-0566): a rank across peer columns kept one column, so the answer named Texas alone. A
+  peer rank now keeps the number of columns the question states, fewer than it compares, the top first and a tie
+  broken by sheet order, read "which 3 of Alabama to Texas are highest"; the decoder offers it where the question
+  states that number.
+- **Dev replay** (`--record --tag yp`, recorded answers) against the references of the range and the comma: fresh dev
+  right 498 -> 503 of 622 (FD-0106, FD-0433, FD-0566 asked -> right; FD-0171, FD-0430 marked likely wrong -> right),
+  none lost, unmarked wrong 11 = 11; FD-0432 very likely wrong -> likely wrong (wrong both). Messy 112, WikiTableQuestions
+  244, DataBench 273 and the demo gate set 87 of 91 unchanged. Fresh dev's reference re-recorded (`--record --keep
+  --gate regress/sets/gates/2026-12-14-gate-yp.json`); messy's and the demo's records are at parity.
+- **Keep gate** (`gate-yp` against `gate-opt1base-0e2e`): WikiTableQuestions fresh3 797 = 797, hitab-judge 239 = 239,
+  databench-unread 215 = 215, the judge half 210 -> 211 first (1 won, 0 lost) and 236 = 236 served, unmarked wrong
+  166 = 166: kept, no accuracy gain claimed. Against `gate-rangecomma` no gate answer moves.
+- **Tests:** `tests/test_program.py` `test_a_span_of_years_over_a_band_a_year` and `test_several_peer_columns_ranked`
+  fail on the old code.
+
 ## A range the question names by two of a column's values, and a number a sentence's comma follows (2026-12-13; private until Google launches Decision 2)
 
 - **The range:** "grades 9 through 12 total enrollment" over a Grade column holding PK, KG, 1 to 12 and OHP. A range

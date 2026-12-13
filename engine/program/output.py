@@ -123,6 +123,9 @@ def _condition_words(catalog: Catalog, condition: Condition) -> str:
     if isinstance(condition, IsNumber):
         return f"{_name(catalog, condition.column)} is a number"
     if isinstance(condition, InSection):
+        if condition.years is not None:
+            first, last = condition.year_bands[0], condition.year_bands[-1]
+            return f"under a year from {first} to {last}" if first != last else f'under "{first}"'
         return f'directly under "{condition.text}"' if condition.direct else f'under "{condition.text}"'
     if condition.text:
         return f'on the line "{condition.text}"'
@@ -312,6 +315,8 @@ def read_as(program: Program, catalog: Catalog) -> str:
     span = f"{names[0]} to {names[-1]}" if len(names) > 3 else ", ".join(names)
     if program.mark is not None:
         return f'which of {span} holds the most "{program.mark}" {place}{tail}'
+    if program.count > 1:
+        return f"which {program.count} of {span} are {way}{' by size' if program.by_size else ''} {place}{tail}"
     return f"which of {span} is {way}{' by size' if program.by_size else ''} {place}{tail}"
 
 
@@ -873,6 +878,9 @@ def _rank_formula(program: Rank, table: CatalogTable, tables: RequestTables) -> 
     line = _peer_line(program, table, tables)
     if program.mark is not None:
         return f'=INDEX({head_range},MATCH(MAX(COUNTIF(column,"{program.mark}")),COUNTIF(column,"{program.mark}"),0))'
+    if program.count > 1:      # that many peer columns, the top first
+        order = -1 if program.direction == HIGHEST else 1
+        return f"=TAKE(SORTBY({head_range},{f'ABS({line})' if program.by_size else line},{order}),,{program.count})"
     if program.by_size:
         return f"=INDEX({head_range},MATCH(MAX(ABS({line})),ABS({line}),0))"
     return f"=INDEX({head_range},MATCH({way}({line}),{line},0))"

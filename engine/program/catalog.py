@@ -290,6 +290,8 @@ class CatalogTable:
         if isinstance(condition, IsNumber):
             return self.numbers[condition.column.position][i] is not None
         if isinstance(condition, InSection):
+            if condition.years is not None:
+                return any(f"| {year} |" in (self.section_paths[i] or "") for year in condition.year_bands)
             if condition.direct:
                 return (self.section_paths[i] or "").endswith(f"| {fold(condition.text)} |")
             if condition.partial:

@@ -473,6 +473,11 @@ class TableIndex:
         return tuple(seen)
 
     @cached_property
+    def year_bands(self) -> frozenset[int]:
+        """The years the bands write as plain year numbers (1000 to 2999): a band a year over its months or quarters."""
+        return frozenset(int(band) for band in self.bands if len(band) == 4 and band.isdigit() and 1000 <= int(band) <= 2999)
+
+    @cached_property
     def nested_bands(self) -> frozenset[str]:
         """The sections (folded) with a level of subtotals under them: a band of regions each printed over its divisions,
         or a total over subtotals, where the lines one level under it (InSection direct) are not every line under it.

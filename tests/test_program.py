@@ -739,6 +739,33 @@ def test_rank_across_peer_columns():
     assert _answer(Rank(ENTITY_PEER, marked.id, HIGHEST, (), peers=(1, 2, 3), mark="y"), stores)[0][0] == "Master"
 
 
+def test_several_peer_columns_ranked():
+    """"which three states had the largest collections from severance taxes" over the Census Bureau's state tax table,
+    a column a state (fresh dev FD-0106), and "the top 3 family sizes with the highest income limits", a column a size
+    (FD-0566): a rank across peer columns kept one column, so the answer named Texas alone. A peer rank keeps exactly
+    the number of columns the question states, fewer than it compares, the top first and a tie broken by sheet order;
+    the decoder offers it where the question states that number."""
+    from engine.program.names import SLOT_COMPARISON, SLOT_NUMBER
+    rows = [["Tax", "Alabama", "Alaska", "New Mexico", "North Dakota", "Texas"], ["Severance", 10.0, 50.0, 70.0, 50.0, 90.0], ["Sales", 5.0, 1.0, 2.0, 3.0, 4.0]]
+    catalog, table, tables = _setup(rows)
+    t, tax, peers = table.id, Col(table.id, 0), (1, 2, 3, 4, 5)
+    top = Rank(ENTITY_PEER, t, HIGHEST, (Equals(tax, "severance"),), peers=peers, count=3)
+    assert [row[0] for row in _answer(top, tables)] == ["Texas", "New Mexico", "Alaska"], "the top three, Alaska before North Dakota as the sheet lists them"
+    assert [row[0] for row in _answer(Rank(ENTITY_PEER, t, LOWEST, (Equals(tax, "sales"),), peers=peers, count=2), tables)] == ["Alaska", "New Mexico"]
+    assert coordinate(SLOT_NUMBER, "3") in coordinates(top, catalog.column_kind)
+    assert read_as(top, catalog).startswith("which 3 of Alabama to Texas are highest")
+    scores = {name: 1.0 for name in coordinates(top, catalog.column_kind)}
+    scores[coordinate(SLOT_NUMBER, "3")] = 5.0
+    scores.update({coordinate(SLOT_COMPARISON, op): -5.0 for op in COMPARISONS})     # the reading reads no comparison
+    assert Decoder(catalog).decode(Reading(scores), k=50).programs[0].program == top, "the stated number of peer columns"
+    for wrong in (lambda: Rank(ENTITY_PEER, t, HIGHEST, (), peers=(1, 2, 3), count=3), lambda: Rank(ENTITY_PEER, t, HIGHEST, (), peers=peers, nth=2)):
+        try:
+            wrong()
+        except ValueError:
+            continue
+        raise AssertionError("a peer rank keeps fewer columns than it compares, and has no place below its top")
+
+
 # -------------------------------------------------------------------------------------------------------- the typed AST
 def test_new_ast_nodes_render_and_validate():
     """Abs and BlankAsZero, added for size and row arithmetic: rendered in both dialects, refused on what they cannot read, read by a query's column walk. Noted for the Phase 6 cut-over."""
@@ -2632,6 +2659,47 @@ def test_a_range_between_two_values_the_column_holds_scores_as_those_values():
     assert Decoder(catalog).decode(unread, k=50).programs[0].program == pair, "without the range question's reading the pair stands"
 
 
+def test_a_span_of_years_over_a_band_a_year():
+    """"total milk output for all fourth quarters from 2020 to 2024" (fresh dev FD-0430, FD-0433): the USDA's quarterly
+    milk table prints each year as a band over its quarters and its annual line, and the question spans five of them.
+    A band was a condition one year at a time ("under 2020"), so no program kept the quarters of five years and the
+    answers added one year's fourth quarter or every year's. A period of two or more whole years over a table whose
+    bands write years is a condition on the bands of the years it spans, scored by the period the reading reads; a span
+    that holds under two of the bands lists no such condition, and a band of years has no text of its own."""
+    from engine.program.language import PeriodSpan
+    from engine.program.names import SLOT_PERIOD, coordinate
+    from engine.program.output import _condition_words
+    from engine.sheet.names import P_RANGE
+    rows, styles = [["Period", "Milk"]], []
+    for year in (2019, 2020, 2021, 2022):
+        styles.append([len(rows), 1, 1, 0, 0])
+        rows += [[str(year)], ["JAN-MAR", year - 2000.0], ["OCT-DEC", year - 1900.0]]
+    catalog = Catalog.from_model(compile_workbook(workbook_from_json({"name": "book", "tabs": [{"name": "Sheet1", "rows": rows, "rowStyles": styles}]})))
+    table, tables = catalog.tables[0], RequestTables(catalog)
+    assert TableIndex(table).year_bands == {2019, 2020, 2021, 2022}
+    period, milk = Col(table.id, 0), Col(table.id, 1)
+    span = PeriodSpan(P_RANGE, "2020-01-01", "2021-12-31")
+    under = InSection(table.id, "", years=span)
+    fourth = Agg(SUM, milk, table.id, (under, Equals(period, "oct-dec")))
+    assert _one(_answer(fourth, tables)) == 120.0 + 121.0
+    assert _one(_answer(Agg(SUM, milk, table.id, (under,)), tables)) == 20.0 + 120.0 + 21.0 + 121.0
+    assert coordinate(SLOT_PERIOD, span.name) in coordinates(fourth, catalog.column_kind)
+    assert _condition_words(catalog, under) == "under a year from 2020 to 2021"
+    scores = {name: 1.0 for name in coordinates(fourth, catalog.column_kind)}
+    scores[coordinate(SLOT_PERIOD, span.name)] = 7.0
+    assert Decoder(catalog).decode(Reading(scores), k=50).programs[0].program == fourth, "the quarters of the years the span holds"
+    one = PeriodSpan(P_RANGE, "2022-01-01", "2024-12-31")
+    alone = {name: score for name, score in scores.items() if name != coordinate(SLOT_PERIOD, span.name)} | {coordinate(SLOT_PERIOD, one.name): 7.0}
+    assert not any(isinstance(condition, InSection) and condition.years is not None
+                   for scored in Decoder(catalog).decode(Reading(alone), k=50).programs for condition in conditions_of(scored.program)), "one band of the span is that band's own condition"
+    for wrong in (lambda: InSection(table.id, "2020", years=span), lambda: InSection(table.id, "", years=PeriodSpan(P_RANGE, "2020-03-01", "2021-12-31"))):
+        try:
+            wrong()
+        except ValueError:
+            continue
+        raise AssertionError("a band of years is a period of whole years with no text")
+
+
 def test_the_most_lines_in_a_row():
     """"How many consecutive wins", "at most how many championships were won in a row": 212 of WikiTableQuestions'
     11,321 training questions outside dev ask for an unbroken run of lines, 180 of them among the 2,251 SQUALL does not
@@ -3646,10 +3714,10 @@ TESTS = [
     test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column, test_a_number_beside_a_sentences_comma_is_read,
     test_two_years_joined_by_a_hyphen_are_the_ends_of_a_run_of_years,
     test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it,
-    test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_range_between_two_values_the_column_holds_scores_as_those_values, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_table_wider_than_sqlite_holds_is_read, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_total_does_not_range_over_one_pinned_line_beside_several_lines, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
+    test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_range_between_two_values_the_column_holds_scores_as_those_values, test_a_span_of_years_over_a_band_a_year, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_table_wider_than_sqlite_holds_is_read, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_total_does_not_range_over_one_pinned_line_beside_several_lines, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
     test_every_name_is_from_a_closed_list, test_forms_refuse_what_they_cannot_say, test_signs, test_printed_lines_are_read_by_label_and_never_added, test_shortest_label_first_and_unlabelled_printed_lines, test_a_column_filled_only_on_printed_lines_reads_them,
     test_partial_value_match, test_case_and_spacing_do_not_count, test_periods, test_any_of_a_column_no_line_leaves_blank_is_not_zero, test_none_of_a_column_no_line_leaves_blank_is_zero, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_the_lines_directly_under_a_band_are_its_level, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,
-    test_calc_shapes, test_the_difference_between_two_figures_is_how_far_apart_they_are, test_rank_across_peer_columns, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_columns_one_header_cell_tells_apart_are_peers_named_by_it, test_no_figure_is_taken_across_a_pair_only_its_headers_make, test_a_peer_set_the_reading_names_is_shown_side_by_side_on_one_line, test_a_cell_asked_by_its_size_is_shown_without_its_sign, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_rank_across_columns_called_by_a_period_answers_with_a_date, test_a_rank_among_one_line_is_no_rank, test_an_average_for_each_group_needs_a_group_of_two_lines, test_a_rank_of_several_ranges_over_several_lines, test_a_check_sets_the_lines_of_one_value_against_another, test_a_check_asks_whether_the_kept_lines_cell_is_a_text, test_a_check_compares_a_share_with_a_stated_number, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_a_choice_among_named_values, test_a_run_of_bins_from_a_named_value, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_figure_is_stated_in_a_unit_and_rounded, test_a_rank_answers_the_place_asked, test_a_rank_breaks_its_ties_in_the_order_the_question_states, test_a_section_the_other_conditions_hold_is_no_condition, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,
+    test_calc_shapes, test_the_difference_between_two_figures_is_how_far_apart_they_are, test_rank_across_peer_columns, test_several_peer_columns_ranked, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_columns_one_header_cell_tells_apart_are_peers_named_by_it, test_no_figure_is_taken_across_a_pair_only_its_headers_make, test_a_peer_set_the_reading_names_is_shown_side_by_side_on_one_line, test_a_cell_asked_by_its_size_is_shown_without_its_sign, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_rank_across_columns_called_by_a_period_answers_with_a_date, test_a_rank_among_one_line_is_no_rank, test_an_average_for_each_group_needs_a_group_of_two_lines, test_a_rank_of_several_ranges_over_several_lines, test_a_check_sets_the_lines_of_one_value_against_another, test_a_check_asks_whether_the_kept_lines_cell_is_a_text, test_a_check_compares_a_share_with_a_stated_number, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_a_choice_among_named_values, test_a_run_of_bins_from_a_named_value, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_figure_is_stated_in_a_unit_and_rounded, test_a_rank_answers_the_place_asked, test_a_rank_breaks_its_ties_in_the_order_the_question_states, test_a_section_the_other_conditions_hold_is_no_condition, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,
     test_scores_come_in_as_data_and_nothing_else_moves_the_list, test_contributions_are_named_and_sum_to_the_score, test_intervention_a_named_coordinate_moves_the_score_by_its_weight, test_policy_prunes_values_only_where_it_says, test_conditions_stay_on_distinct_columns,
     test_a_value_of_a_few_valued_number_column_is_named, test_a_number_condition_may_be_an_equality, test_a_breakdown_gives_a_figure_for_each_group, test_amounts_in_several_currencies_are_given_per_currency, test_a_column_stating_its_currency_is_not_split_by_currency, test_a_rate_column_gives_a_percent_share_of_a_measure, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,
     test_cells_are_the_exact_addresses_used, test_formula_a_user_can_check, test_explain_carries_the_named_contributions,

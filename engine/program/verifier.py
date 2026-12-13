@@ -146,6 +146,8 @@ def _label_agrees(line, program: Program) -> bool:
     for condition in conditions_of(program):
         if isinstance(condition, Equals) and isinstance(condition.value, str):
             words.append(fold(condition.value))
+        elif isinstance(condition, InSection) and condition.years is not None:
+            words.extend(condition.year_bands)
         elif isinstance(condition, (InSection, OnLine)):
             words.append(fold(condition.text))
         elif hasattr(condition, "text"):

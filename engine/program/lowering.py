@@ -98,6 +98,9 @@ def _line_condition(condition, table: str):
     """A condition on a line's bands or label, on its own SQL table or on the melted view, which holds them too."""
     if isinstance(condition, InSection):
         path = ColumnRef(table, SECTION_PATH, SQLType.TEXT)
+        if condition.years is not None:
+            years = tuple(Comparison(path, "LIKE", _like(f"| {year} |")) for year in condition.year_bands)
+            return BooleanExpr("OR", years) if len(years) > 1 else years[0]
         if condition.direct:
             return Comparison(path, "LIKE", _like(f"| {condition.text} |", ENDS))
         return Comparison(path, "LIKE", _like(condition.text) if condition.partial else _like(f"| {condition.text} |"))
@@ -350,7 +353,11 @@ def _peer_query(program: Rank, printed: bool, order: str) -> SelectQuery:
     else:
         terms.append(_is_null(numbers, negated=True))
         value = Aggregate("SUM", numbers)
-    return SelectQuery((SelectItem(name, KEY), SelectItem(value, VALUE)), peers, joins=joins, where=_where(*terms), group_by=(name,), order_by=(OrderTerm(Abs(value) if program.by_size else value, order),), limit=1, with_ties=True)
+    ranked = OrderTerm(Abs(value) if program.by_size else value, order)
+    if program.count > 1:      # exactly that many peer columns, a tie broken by sheet order
+        placed = OrderTerm(Aggregate("MIN", ColumnRef(peers, POSITION, SQLType.INTEGER)))
+        return SelectQuery((SelectItem(name, KEY), SelectItem(value, VALUE)), peers, joins=joins, where=_where(*terms), group_by=(name,), order_by=(ranked, placed), limit=program.count)
+    return SelectQuery((SelectItem(name, KEY), SelectItem(value, VALUE)), peers, joins=joins, where=_where(*terms), group_by=(name,), order_by=(ranked,), limit=1, with_ties=True)
 
 
 def _scalar(side: Program, catalog: Catalog):
