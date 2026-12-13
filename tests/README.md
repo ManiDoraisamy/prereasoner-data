@@ -5,7 +5,7 @@ Run commands from the repository root.
 ## Hermetic Suites
 
 These need no PostgreSQL or network, and run in this order in `tests/run_all.py`. Install
-`requirements-ci.txt`; it includes spaCy's `en_core_web_md` tagger, which every served selection reads. Without the
+`requirements-ci.txt`. Without the
 runtime bundle, or without the Decisions API's key (`GOOGLE_API_KEY`) for the cases that read a leaf,
 `tests.test_complex_datasets` reports those cases as SKIP, which is not a pass.
 
@@ -18,9 +18,6 @@ runtime bundle, or without the Decisions API's key (`GOOGLE_API_KEY`) for the ca
 | `python -m tests.test_deterministic_emitters` | Shared-plan validation, generated ORM execution, composite/missing-reference parity, mode policy, identity coercion, and full-result/preview separation |
 | `python -m tests.test_decomposition` | Compound-question proposal validation, merge keys, leaf naming, and fused-plan contracts at the decomposition owner and serving boundary |
 | `python -m tests.test_complex_datasets` | Promoted-planner leaves, fused complex DAGs, and SQL/Python stage verification against independent gold rows; its model-backed cases report SKIP without the runtime bundle |
-| `python -m tests.test_routing` | The one shared serving/evaluation route decision |
-| `python -m tests.test_router_evidence` | Property-family consensus and inspectable route evidence |
-| `python -m tests.test_compose` | Composition DAG and explicit world-dependency records |
 | `python -m tests.test_converse` | Reference autofill/presentation parsing and the presentation prompt with a faked Gemini call |
 | `python -m tests.test_master_ingest` | Reference validation, direct/multi-hop selection, caps, and failure disclosure |
 | `python -m tests.test_enrichment` | Source policy, intent, bounded materialization, and replay provenance |
@@ -32,7 +29,6 @@ runtime bundle, or without the Decisions API's key (`GOOGLE_API_KEY`) for the ca
 | `python -m tests.test_dimension_model` | `/api/dimension`'s SQL datatype readout: each column's SQL type, key, knowledgebase type and row type, and each cell's SQL type |
 | `python -m tests.test_concurrent_requests` | Questions served in parallel on the shared engine: each request keeps its own planner state, trace stream and connection; shared caches, tokenizer and warning escalation hold |
 | `python -m tests.test_kb_memo` | Request-scoped shared-knowledge memo dedupes identical lookups without changing answers |
-| `python -m tests.test_encode_cache` | Encoder text cache dedupes forward passes without changing any vector |
 | `python -m tests.test_stream_buffer` | Coalescing RTDB stream writer bounds writes and ends authoritatively |
 | `python -m tests.test_dataset_semantics` | Dataset-semantics op validation, replay, application, and authenticated transport |
 | `python -m tests.test_dataset_gold` | The browser release gate grades with the same gold as `tests.test_datasets` |
@@ -63,7 +59,6 @@ These require the manifest-pinned runtime artifacts and a seeded PostgreSQL know
 |---|---|
 | `python -m tests.test_world` | Type hierarchy, routing, aggregates, population, and nearby queries |
 | `python -m tests.test_nongeo` | Non-geo world joins over pre-synchronized projections; requires seeded Postgres |
-| `python -m tests.test_world_joins` | Join coverage for routable world tables |
 | `python -m tests.test_route_wired` | Trained model driving routing end to end |
 | `python -m tests.test_geo` | Geo SQL oracles and concurrency regression |
 | `python -m tests.test_datasets` | Every dataset directory's `prompt.txt` and non-`chat:` `eval.txt` follow-ups |
@@ -76,8 +71,7 @@ country/continent joins, and ECB conversion.
 Do not add a public demo until its source rows, routing path, expected result, and live regression
 are all recorded in that test.
 
-First runs can be slow because the Qwen encoder, PEFT, sentence-transformers, and spaCy load on CPU. `test_geo` intentionally
-constructs a second model instance for its deadlock regression.
+`test_geo` intentionally constructs a second reasoner instance for its deadlock regression.
 
 ## Repository Runner
 

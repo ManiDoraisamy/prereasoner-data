@@ -1,11 +1,11 @@
 """End-to-end proof that a column joins a knowledgebase table by meaning (engine/kb_columns.py).
 
-Asserts, with the production routing stack wired into KnowledgeQuery.route():
+Asserts, through the served entry (KnowledgeReasoner.serve) and KnowledgeQuery.route():
   (1) the typed column head and the column's words route the uploaded `city` column to the qid-keyed
       Wikidata table and leave the free-text/name columns untyped. NOTE: the route value is the
       wikipedia exact-label table name ("city"), NOT the older friendly name ("Cities in the World") —
       city/country migrated to the qid-keyed knowledgebase."<type>" schema; see docs/notes/naming.md;
-  (2) the world JOIN built on that model-typed column answers the aggregate ("how many customers in France");
+  (2) the request's links on that model-typed column answer the aggregate ("how many customers in France");
   (3) the city column's persisted mapping carries world_qid = the model's table qid (Q515 city);
   (4) the typing record says what named the table, the share of the column's cells that matched, and the join.
 
@@ -30,13 +30,14 @@ def main():
     if not os.environ.get("KB_PG_PASSWORD"):
         print("set KB_PG_PASSWORD to run the live test"); return 1
     try:                                                          # heavy deps AFTER the guard, with a clear message
-        from engine.knowledge_query import KnowledgeQuery
+        from engine.knowledge import KnowledgeReasoner
         from engine.tables import qident
     except ImportError as e:
         print(f"missing serving dep ({e}); install: pip install -r requirements.txt"); return 1
     from regress.live_schema import live_schema, served
     schema = live_schema().name
-    Q = KnowledgeQuery()
+    R = KnowledgeReasoner()
+    Q = R.qw
     fails = []
 
     # (1) the head names the city table and the column's cells match its words.
@@ -50,11 +51,11 @@ def main():
     if ("customers", "name") in routes:
         fails.append(f"(1) model mis-typed 'name' -> {routes[('customers','name')]!r} (should be untyped)")
 
-    # (2) aggregate world join on the model-typed column, on a request database (3) reads after it
+    # (2) the aggregate over the model-typed column's links, on a request database (3) reads after it
     from engine.prepared import MAPPING_KNOWLEDGEBASE, request_database
     request = request_database()
     database = request.__enter__()
-    res = served(schema, Q.serve, [CUST], "how many customers in France", schema=schema)
+    res = served(schema, R.serve, [CUST], "how many customers in France", schema)
     rows = (res.get("result") or {}).get("rows") or []
     print(f"\nQ: how many customers in France\n   sql={res.get('sql')}\n   rows={rows}")
     got = None
@@ -77,11 +78,7 @@ def main():
         fails.append(f"(3) bridge world_qid != Q515 for city (got {bridge})")
 
     # (4) The routing decision is auditable: which model named the table, the share of cells that matched it.
-    Q.begin_typing()
-    try:
-        served(schema, Q.serve, [CUST], "how many customers in France", schema=schema)
-    finally:
-        typing = Q.take_typing()
+    typing = served(schema, R.serve, [CUST], "how many customers in France", schema).get("typing") or []
     city_t = next((t for t in typing if t["column"] == "city"), None)
     print(f"\ntyping evidence for 'city': {city_t}")
     if not city_t:
@@ -89,8 +86,12 @@ def main():
     else:
         if city_t.get("kind") != "knowledgebase_table" or city_t.get("table_named") != "city":
             fails.append(f"(4) the city column's table was not named city: {city_t}")
-        if city_t.get("named_by") != "head":
-            fails.append(f"(4) the record does not say what named the table: {city_t.get('named_by')!r}")
+        # The typed column head names it where the bundle holds one (bge-m3's); the Decisions API names every
+        # column's type where it holds none (Gemini Embedding 2's: engine/kb_columns.py decide_types).
+        from engine.kb_columns import kb_columns
+        named_by = "head" if kb_columns().head else "decisions"
+        if city_t.get("named_by") != named_by:
+            fails.append(f"(4) the record does not say what named the table: {city_t.get('named_by')!r}, not {named_by!r}")
         if not city_t.get("joined") or city_t.get("grounded_to") != "city" or (city_t.get("cell_share") or 0) < 0.5:
             fails.append(f"(4) the city column did not join on half its cells: {city_t}")
 

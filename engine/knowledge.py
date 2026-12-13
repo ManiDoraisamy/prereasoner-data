@@ -1,15 +1,16 @@
-"""KnowledgeReasoner = ComposedKnowledgeQuery (composition + world + aggregates) PLUS a geo NEARBY primitive (lat/lng
-distance search), ADDITIVELY (it wraps, never modifies, the composed planner — no regression risk).
+"""KnowledgeReasoner: the one production entry of a question over a request's tables (engine/server.py).
 
-A "near/around/closest <city>" question resolves the reference city to its lat/lng (public.settlement, the
-clean ~174k-row geo source) and returns the nearest world cities by haversine distance. Everything else
-delegates to ComposedKnowledgeQuery unchanged (population ranking, aggregates, hybrid, clarify, composition).
+Every question is read by the own-data path (engine/knowledge_query.py KnowledgeQuery.serve over engine/tables.py
+TableQuery: the Decisions path over the request's workbook), connected to what the request's tables reach in the
+knowledgebase (``_begin``: the request's links and its tables' preparations). A question longer than one query is
+answered through its validated decomposition (``_serve_decomposition``, engine/decomposition.py). An answer very
+likely wrong is served at once with its mark and owed the retry (``retry``, engine/retry.py).
 
-serve() also owns one signal for the conversational layer: the PRESENT tag (_tag_present flags a real answer whose
-phrasing is emotional/human, so the UI presents it in words). Its detector lives on ComposedKnowledgeQuery;
-KnowledgeReasoner applies it across the geo + composed paths. No word list stands before the reader: every question
-asked of a sheet is read (until 2026-11-28 a list of English intent words decided first whether a message was a data
-question at all; as served it turned away none of 355 dev questions, and no evaluation below it could see it).
+serve() also owns one signal for the conversational layer: the PRESENT tag (``_tag_present`` flags a real answer whose
+phrasing is emotional or human, so the UI presents it in words). No word list stands before the reader: every
+question asked of a sheet is read (until 2026-11-28 a list of English intent words decided first whether a message
+was a data question at all; as served it turned away none of 355 dev questions, and no evaluation below it could see
+it).
 """
 from __future__ import annotations
 import re
@@ -21,34 +22,17 @@ from engine.calculations import (
     detect_calculations,
 )
 from engine.calculations.registry import attach_calculation_evidence
-from engine.knowledge_compose import ComposedKnowledgeQuery
-from engine.pg import _pg
+from engine.knowledge_query import KnowledgeQuery
 from engine.prepared import request_database
 from engine.relations import request_memo
 from engine.request_state import request_scope
-from engine.sql_expansion import FUNCTION_WORDS
 from engine.sql_schema import SchemaGraph
-from engine.query_contract import WORLD_ROUTE_ASKS
 from engine.tables import PROGRAM_MODEL
-
-NEAR = re.compile(r"\b(near(?:est|by)?|closest|around|close to)\b", re.I)
-STOP = {"cities", "city", "towns", "town", "places", "show", "find", "list", "me", "the", "biggest", "big",
-        "largest", "major", "to", "of", "in", "which", "what", "are", "is", "by", "with", "and"}
-# The words a question about places may put before its nearness word: the nouns of the places the lookup
-# returns, and words that only ask for, count or size them the way its query does ("show me the 3 biggest
-# towns near Lyon": a limit and the big-city population floor). Any other word there names something the
-# lookup cannot give: what the question is about ("orders near Paris", "how many cities are near Paris") or a
-# kind or order of place its query does not select ("capitals near Paris", "the smallest towns near Lyon").
-PLACE_QUESTION_WORDS = frozenset(STOP | FUNCTION_WORDS | {
-    "place", "settlement", "settlements", "top", "some", "few", "other", "large"})
-HAVERSINE = ("6371*acos(greatest(-1,least(1, cos(radians(%s))*cos(radians(p.lat))*cos(radians(p.lng)-radians(%s))"
-             "+sin(radians(%s))*sin(radians(p.lat)))))")
 
 
 class KnowledgeReasoner:
     def __init__(self):
-        self.composed = ComposedKnowledgeQuery()
-        self.qw = self.composed.qw                                              # expose KnowledgeQuery (server warmup: MODEL.qw._spacy())
+        self.qw = KnowledgeQuery()
 
     def serve(self, tables, question, sub, as_of=None, emit=None, explicit_fks=(), dataset_semantics=(),
               decomposition=None, active_sheet=None):
@@ -72,7 +56,7 @@ class KnowledgeReasoner:
             self.qw.begin_request()
             try:
                 self.qw.link_request(as_of, explicit_fks)
-                return self.qw.q11.retry_answer(tables, question, explicit_fks=explicit_fks)
+                return self.qw.retry_answer(tables, question, explicit_fks=explicit_fks)
             finally:
                 self.qw.end_request()
 
@@ -111,62 +95,107 @@ class KnowledgeReasoner:
     def _serve(self, tables, question, sub, as_of=None, emit=None, explicit_fks=(), dataset_semantics=(),
                decomposition=None):
         self._begin(tables, as_of, explicit_fks)
-        if NEAR.search(question or "") and self._asks_for_places(question):
-            r = self._nearby(question)
-            if r:                                                           # geo nearby handled (server emits its result)
-                r = self._tag_present(r, question, tables)
-                return self._verify_calculations(r, tables, question, explicit_fks)
-        self.qw.begin_typing()                                              # capture the model's per-column typing
-        try:                                                                # evidence emitted while this serve routes
-            res = (self.composed.serve(
-                tables, question, sub, as_of=as_of, emit=emit, explicit_fks=explicit_fks,
-                dataset_semantics=dataset_semantics, decomposition=decomposition,
-            ) if explicit_fks else self.composed.serve(
-                tables, question, sub, as_of=as_of, emit=emit,
-                dataset_semantics=dataset_semantics, decomposition=decomposition,
-            ))
+        if decomposition:
+            return self._decomposed(tables, question, decomposition, as_of=as_of, explicit_fks=explicit_fks,
+                                    dataset_semantics=dataset_semantics)
+        self.qw.begin_typing()                                              # capture the per-column typing evidence
+        try:                                                                # emitted while this serve prepares
+            res = self.qw.serve(tables, question, as_of=as_of, explicit_fks=explicit_fks,
+                                dataset_semantics=dataset_semantics)
         finally:
             typing = self.qw.take_typing()
-        res = self._upload_stands(res, tables, question, sub, as_of, explicit_fks, dataset_semantics, decomposition)
         res = self._tag_present(res, question, tables)
         res = self._verify_calculations(res, tables, question, explicit_fks)
         return self._attach_typing(res, typing)
 
-    def _upload_stands(self, res, tables, question, sub, as_of, explicit_fks, dataset_semantics, decomposition):
-        """A world route's failure never takes the place of the upload's answer (owner, 2026-11-21: "never ask back
-        unless the question is wrong. You can't push your failure to users"). Where the composed stack returns an
-        error with no result, an answer of no rows at all, or a world route's question back about what it could not do
-        itself (names its lookup could not match, a word its query left out: query_contract.WORLD_ROUTE_ASKS), the own-data path's answer is
-        served in its place, with its mark, and its retry is owed as for any answer. On the frozen government
-        workbooks 3 of 212 questions came back that way, and on fresh dev's first 60, 6 (as served, 2026-11-28). A
-        question back that says the question or the sheet is wrong stands: no rows match it, the measure it names is
-        no number, a calculation is unmet, its parts are asked for. So does the failure, when the upload has no answer
-        either."""
-        if (explicit_fks or decomposition or not tables or not isinstance(res, dict) or res.get("model") == PROGRAM_MODEL
-                or res.get("decomposition_required")):
-            return res
-        result = res.get("result")
-        nothing = isinstance(result, dict) and not result.get("rows") and not res.get("clarify") and not res.get("error")
-        failed = ((res.get("error") and not result) or nothing
-                  or (res.get("clarify") is True and res.get("model") in WORLD_ROUTE_ASKS))
-        if not failed:
-            return res
-        own = self.qw.serve(tables, question, as_of=as_of, schema=sub, dataset_semantics=dataset_semantics, reader_only=True)
-        # its answer, its marked answer with no rows (owed the retry), or its own word that the question matches nothing
-        if isinstance(own, dict) and (own.get("result") is not None or isinstance(own.get("check"), dict) or own.get("clarify")):
-            return own
-        return res
+    def _decomposed(self, tables, question, decomposition, *, as_of=None, explicit_fks=(), dataset_semantics=()):
+        """The validated decomposition's answer (``_serve_decomposition``), or the bounded clarification of a proposal
+        the engine rejects: the person reads ``reason``; ``detail`` is the model-facing correction the shaper forwards
+        so the proposer gets one bounded retry before the orchestrator falls back to the shared terminal
+        clarification."""
+        from engine.decomposition import DecompositionError
+        try:
+            return self._serve_decomposition(tables, question, decomposition, as_of=as_of,
+                                             explicit_fks=explicit_fks, dataset_semantics=dataset_semantics)
+        except DecompositionError as exc:
+            return {
+                "question": question,
+                "clarify": True,
+                "reason": "I couldn't run this as one combined analysis. Try asking the parts as separate questions.",
+                "detail": str(exc),
+                "decomposition_rejected": True,
+                "decomposition": decomposition,
+                "model": "engine - decomposition rejected",
+            }
+
+    def _serve_decomposition(
+        self,
+        tables,
+        question,
+        decomposition,
+        *,
+        as_of=None,
+        explicit_fks=(),
+        dataset_semantics=(),
+    ):
+        """Fuse planner-selected leaf ASTs and execute one dual-emitter snapshot."""
+        from engine.decomposition import DECOMPOSED_MODEL, build_decomposed_plan, shown_output
+        from engine.deterministic.context import (
+            current_analysis_context,
+            current_execution_record,
+        )
+        from engine.numeric import wire_rows
+
+        norm, inferred_fks = self.qw.ingest(tables, explicit_fks=explicit_fks)
+        schema, _, _ = self.qw.schema(norm, inferred_fks)
+        context = current_analysis_context()
+        if context is None:
+            raise RuntimeError("decomposition requires an analysis execution context")
+        catalogs = []
+        plan = build_decomposed_plan(
+            self.qw,
+            context.slug,
+            norm,
+            inferred_fks,
+            decomposition,
+            question=question,
+            catalogs=catalogs,
+        )
+        # Execute through the own-data executor: it holds the normalized tables in the request's database and runs
+        # the plan through the ONE deterministic executor.
+        tablemap = {table["name"]: table for table in norm}
+        columns, rows = self.qw.execute(
+            tablemap, schema, "", deterministic_plan=plan
+        )
+        record = current_execution_record()
+        if record is None:
+            raise RuntimeError("decomposed execution did not produce a deterministic record")
+        shown = shown_output(plan, columns, rows, catalogs)
+        return {
+            "question": question,
+            "as_of": as_of,
+            "error": None,
+            "model": DECOMPOSED_MODEL,
+            "decomposition": decomposition,
+            "deterministic": {
+                key: value
+                for key, value in record.items()
+                if key not in {"views", "final_sql"}
+            },
+            "views": record["views"],
+            "sql": record["final_sql"],
+            "result": {"columns": shown[0], "rows": wire_rows(shown[1])},
+            "dataset_semantics": list(dataset_semantics or ()),
+        }
 
     def _verify_calculations(self, res, tables, question, explicit_fks):
-        """Apply one route-independent gate to every registered calculation intent."""
+        """Apply one gate to every registered calculation intent of the served answer (own-data or decomposed)."""
         if not isinstance(res, dict) or res.get("error"):
             return res
-        # A clarification has no number to certify. The one it replaces is about words the query
-        # dropped, usually the calculation's own phrase ("in euros"); a filter that matched no rows,
-        # a decomposition request or an unmatched name stands. "total budget in Africa", asked in US
-        # dollars, matched no rows and was answered "the selected planner supplied no typed
-        # calculation evidence" (Chrome gate, 2026-10-04).
-        if res.get("clarify") and not res.get("dropped"):
+        # A clarification has no number to certify: an unreadable measure, a decomposition request or the retry's
+        # word that the sheet cannot answer stands. "total budget in Africa", asked in US dollars, matched no rows
+        # and was answered "the selected planner supplied no typed calculation evidence" (Chrome gate, 2026-10-04).
+        if res.get("clarify"):
             return res
         if not detect_calculations(question):
             return res
@@ -205,96 +234,63 @@ class KnowledgeReasoner:
     def _tag_present(self, res, question, tables=None):
         """PRESENT signal: the answer is real, but the phrasing is emotional/human — flag it so the UI routes
         the computed answer + derivation through Gemini to present it in words (derivation still shown in the
-        panel). Only when signaled (human tone) — plain data queries stay raw, zero Gemini cost. Applied to
-        BOTH the geo path and the composed path. Best-effort — never breaks the answer."""
+        panel). Only when signaled (human tone) — plain data queries stay raw, zero Gemini cost. Best-effort — never
+        breaks the answer."""
         try:
             if (isinstance(res, dict) and res.get("result") and not res.get("clarify")
                     and not res.get("error")
-                    and self.composed._human_tone(question, tables)):
+                    and self._human_tone(question, tables)):
                 res["present"] = True
         except Exception as e:                                              # noqa: BLE001 — never break the answer
             print(f"present flag skipped: {type(e).__name__}", flush=True)
         return res
 
-    @staticmethod
-    def _asks_for_places(question):
-        """Whether a question with a nearness word asks for the places near a place, the one thing the
-        settlement lookup answers ("big cities near Paris", "what is near Lyon"). Any nearness word used to send
-        a question there before the upload was read: "orders near Paris" over an orders sheet came back as the
-        cities near Paris, and "sales around Christmas" looked Christmas up as a place (release review,
-        2026-10-07). A question about anything else goes on to the composed path, which answers it or says
-        why not."""
-        # Every script's words count: "売上 near Paris" read as no words at all before (release review,
-        # revision 2). Only a stray ASCII letter ("what's") is not a word.
-        before = (question or "")[:NEAR.search(question or "").start()]
-        return all((len(word) < 2 and word.isascii()) or word in PLACE_QUESTION_WORDS
-                   for word in re.findall(r"[^\W\d_]+", before.lower()))
+    def _schema_tokens(self, tables):
+        """The set of lowercased word-parts, in any script, of every table/column name (plus a naive
+        de-pluralized form)."""
+        schw = set()
+        for t in (tables or []):
+            cols = t.get("columns") or [c.strip() for c in (str(t.get("data", "")).splitlines() or [""])[0].split(",")]
+            for nm in [t.get("name", "")] + list(cols):
+                for part in re.split(r"[\W_]+", str(nm).lower()):
+                    if len(part) > 1:
+                        schw.add(part); schw.add(part.rstrip("s"))
+        return schw
 
-    def _ref_and_limit(self, question):
-        q = question or ""
-        m = NEAR.search(q)
-        tail = q[m.end():] if m else ""                                     # text AFTER 'near' = the reference
-        cand = [w for w in re.findall(r"[A-Za-z][A-Za-z .'-]*[A-Za-z]|[A-Za-z]", tail)]
-        ref = " ".join(w for w in " ".join(cand).split() if w.lower() not in STOP).strip(" .")
-        lim = re.search(r"\b(\d{1,3})\b", q)
-        big = bool(re.search(r"\b(big|biggest|large|largest|major)\b", q, re.I))
-        return ref, (int(lim.group(1)) if lim else 5), big
+    # An emotional / opinion / first-person-worry cue. When a question IS a real data query (an answer gets
+    # computed) but is phrased like a human talking rather than a query spec, a bare number reads cold — we
+    # route the computed answer + derivation through Gemini to PRESENT it in human words. Cheap lexical test;
+    # it fires only alongside a real answer, so an occasional false positive just means a warmer reply.
+    # Deliberately EMOTIONAL words only. Generic adjectives that double as data values / status / intensifiers
+    # ("really", "okay", "ok", "normal", "healthy", "please", "fine") are excluded — they'd fire on plain
+    # queries ("rows where status = ok", "really big amounts"). Those still count as opinion INSIDE the
+    # "is that/this/it <X>" regex below, where the framing makes them evaluative rather than a data value.
+    _HUMAN_CUE = frozenset({
+        "worried", "worry", "worrying", "concerned", "concern", "concerning", "hope", "hoping", "afraid",
+        "scared", "nervous", "anxious", "stressed", "feel", "feeling", "felt", "believe", "think", "thinking",
+        "wonder", "wondering", "curious", "love", "hate", "glad", "sad", "happy", "unhappy", "upset",
+        "frustrated", "excited", "surprised", "disappointed", "relieved", "great", "terrible", "awful",
+        "amazing", "wonderful", "honestly", "frankly", "confused", "struggling", "overwhelmed", "proud",
+        "embarrassed"})
+    _HUMAN_RE = re.compile(
+        r"\b(i'?m|i am|we'?re|we are|i'?ve|should i|should we|do you think|what do you think|"
+        r"is (?:that|this|it) (?:an? )?(?:good|bad|ok|okay|normal|healthy|fine|concerning|"
+        r"problem|bad news)|too (?:high|low|expensive|cheap|slow|risky)|"
+        r"am i|are we|is my|is our)\b", re.I)
 
-    def _nearby(self, question):
-        ref, limit, big = self._ref_and_limit(question)
-        if not ref:
-            return None
-        cn = _pg(); cur = cn.cursor()
+    def _human_tone(self, question, tables):
+        """True iff the phrasing carries an emotional / opinion / first-person cue — a cheap signal that a
+        computed answer should be PRESENTED in human words rather than shown as a bare table. A cue word that
+        is ALSO a schema column/table name ("show me the feeling column") is a DATA reference, not emotion, so
+        it doesn't count. The evaluative "is that/this/it <X>" framing counts regardless. Best-effort; on any
+        error it FAILS CLOSED (returns False — never force a needless present)."""
         try:
-            cur.execute("SELECT name,lat,lng,qid FROM public.settlement WHERE lower(name)=lower(%s) "
-                        "AND lat IS NOT NULL AND lng IS NOT NULL ORDER BY population DESC NULLS LAST, qid LIMIT 1",
-                        (ref,))
-            row = cur.fetchone()
-            if not row:
-                return None
-            name, lat, lng, qid = row
-            minpop = 150000 if big else 1
-            # NEARBY must return DISTINCT nearby cities, not the reference's own pieces or junk rows:
-            #  - admin_qid <> the reference's qid: public.settlement carries administrative SUBDIVISIONS of a city
-            #    (Paris's 13th/15th/.../20th arrondissement + "Paris metropolitan area" all have admin_qid = Q90,
-            #    Paris's own qid) and each is >150k, so the 'big' population floor doesn't exclude them. Dropping rows
-            #    whose admin parent IS the reference removes those self-pieces -> real other cities (Reims, Lille,
-            #    Ghent, Brussels…). The 'arrondissement' name token is belt-and-suspenders for the literal symptom.
-            #  - name !~ '^Q[0-9]+$' (and NOT NULL): some settlement rows have a raw QID as their name
-            #    (e.g. Q122687396 near Tokyo) — never show a QID string as a city.
-            # The order is the exact distance, then the entity: places the same whole number of km away were
-            # cut at LIMIT in no stated order when it was the rounded km (release review, 2026-10-07).
-            sql = (f'SELECT name, country, population, round(distance::numeric, 0) AS km FROM ('
-                   f'SELECT p.name, p.country, p.population, p.qid, {HAVERSINE} AS distance '
-                   f'FROM public.settlement p WHERE p.lat IS NOT NULL AND p.lng IS NOT NULL '
-                   f'AND p.population > %s AND lower(p.name) <> lower(%s) '
-                   f"AND p.name IS NOT NULL AND p.name !~ '^Q[0-9]+$' "
-                   f"AND p.name !~* 'arrondissement' "
-                   f'AND (p.admin_qid IS NULL OR p.admin_qid <> %s)) nearby '
-                   f'ORDER BY distance ASC, qid ASC, name ASC LIMIT %s')
-            cur.execute(sql, (lat, lng, lat, minpop, name, qid, limit))
-            rows = cur.fetchall()
-            disp = (f"SELECT name, country, population, round(distance_km) FROM world cities "
-                    f"ORDER BY haversine(lat,lng, {name}@{lat:.3f},{lng:.3f}) ASC LIMIT {limit}")
-            return {"question": question, "model": "engine - geo nearby (lat/lng haversine)",
-                    "reference": {"name": name, "qid": qid, "lat": lat, "lng": lng},
-                    "sql": disp,
-                    "result": {"columns": ["name", "country", "population", "km"], "rows": [list(r) for r in rows]}}
-        finally:
-            cn.close()
-
-
-def main():
-    import os
-    if not os.environ.get("KB_PG_PASSWORD"):
-        print("set KB_PG_PASSWORD"); return
-    q = KnowledgeReasoner()
-    r = q._nearby("big cities near Paris")
-    if r:
-        print("ref:", r["reference"]["name"], r["reference"]["qid"])
-        for row in r["result"]["rows"]:
-            print("  ", row)
-
-
-if __name__ == "__main__":
-    main()
+            ql = (question or "").lower()
+            if self._HUMAN_RE.search(ql):
+                return True
+            cues = set(re.findall(r"[a-z']+", ql)) & self._HUMAN_CUE
+            if not cues:
+                return False
+            return bool(cues - self._schema_tokens(tables))      # a cue that names a column is data, not tone
+        except Exception:                                        # noqa: BLE001
+            return False

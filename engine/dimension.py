@@ -9,9 +9,10 @@ names for it (``KbColumns.candidates``, on stock bge-m3: the first of its tables
 by serving's own rule, engine/kb_columns.py ``join_columns``), and where its cells write several values together, the
 SQL row type ``read_split`` reads.
 
-Deterministic and local: no Postgres and no outside model. Where serving asks the Decisions API (a cell meaning leaves
-unmatched: engine/knowledge_query.py ``_route_table``), this readout asks nothing: a row type's fields are matched to
-a table's words by meaning alone (``KbColumns.nearest``).
+No Postgres. Where the bundle holds no typed column head (the Gemini Embedding 2 bundle), a column's type is the one
+the Decisions API names, as serving's preparation reads it (``KbColumns.named``). Where serving also asks the Decisions
+API about a cell meaning leaves unmatched (engine/knowledge_query.py ``_route_table``), this readout asks nothing: a row
+type's fields are matched to a table's words by meaning alone (``KbColumns.nearest``).
 """
 from __future__ import annotations
 
@@ -66,7 +67,11 @@ class DimensionModel:
         keys = [key_role(column) if share["TEXT"] else None for column, share in zip(filled, shares)]
         read = [at for at, column in enumerate(filled) if keys[at] is None and names_entities(column)]
         reader = _ByMeaning(kb_columns()) if read else None
-        listed = dict(enumerate(reader.columns.candidates([(names[at], filled[at]) for at in read]))) if read else {}
+        asked = [(names[at], filled[at]) for at in read]
+        if read and not reader.columns.head:
+            listed = {i: [(found, None)] if found else [] for i, found in enumerate(reader.columns.named(str(table["name"]), asked))}
+        else:
+            listed = dict(enumerate(reader.columns.candidates(asked))) if read else {}
         # a composite column is read as the row type of its likeliest table, and a column's type is the table it joins
         # as serving's preparation joins one (join_columns), its words read by meaning alone
         splits = {i: split for i, found in listed.items() if found

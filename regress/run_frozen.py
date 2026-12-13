@@ -47,8 +47,6 @@ import subprocess
 import sys
 import time
 
-import torch
-
 import engine.llm as llm
 import regress.run_dev_decisions as dev
 from engine.tables import LIKELY_WRONG
@@ -154,7 +152,7 @@ def main() -> int:
                         help="read the set by this model alone, in place of the served entry: writing one query, or answering from the whole tables")
     parser.add_argument("--cap", type=float, default=15.0, help="with --system: stop at this many dollars of API spend")
     args = parser.parse_args()
-    torch.set_num_threads(args.threads)
+    eval_sets.use_vector_source(args.threads)
     # the code this run reads with is the code loaded now: its commit is read before the first question, not after the last
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip())

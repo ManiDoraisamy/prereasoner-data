@@ -3,8 +3,8 @@
 > **Status (2026-11-22).** The trained own-data readers (`engine/readers`, their weights in `engine/data/readers`, their training in `training/readers`) were replaced by the Decisions path (`engine/program`, `DECISIONS.md` 2026-11-20); they remain in git history before that change, and `training/readers/` keeps only the GPU lease loop. The Decisions path trains no question reader: it reads with stock bge-m3 and the engine's word reader, and Gemini's Decisions API (external) makes its closed choices; an answer most likely wrong is retried by one query Gemini 4 Neon writes (`engine/retry.py`). The current own-data path is in [PROMPT_TO_SQL.md](PROMPT_TO_SQL.md) and [ARCHITECTURE.md](ARCHITECTURE.md#own-data-sql-planner); what this document says of the readers is historical.
 
 This page explains which model code runs today, how its data is built, and how one candidate becomes
-the runtime bundle. Historical experiments live in `training/props/pipeline.md`; they are background,
-not another serving path.
+the runtime bundle. Option 1 (`engine/config.py` `VECTORS=gemini-embedding-2`, the default) serves no model of ours;
+the heads below are Option 2's (`VECTORS=bge-m3`).
 
 ## What the model learns
 
@@ -30,8 +30,6 @@ each cell's nearest word of that table, at the table's calibrated floor (kb_word
     |
     v
 the column's mapping -> typed planner/join/calculation -> SQL execution
-
-pinned Qwen 0.5B + LoRA shared representation -> structural intent signals (composition, world routes)
 ```
 
 The table proposal and every cell's match are inspectable. A column joins the table the head names only when
@@ -40,22 +38,12 @@ calculation semantics.
 
 ## The Model Tracks
 
-### Shared encoder (`training/props/`)
+### Shared encoder (`training/props/`, removed 2026-12-13)
 
-This track produced the Qwen LoRA and relational readout loaded by serving. It supplies structural
-intent for composition and the world routes. The own-data path (the Decisions path) does not use it.
-
-Its allocation (`encoder_meta.pt["alloc"]`) retains a historical 90-content-dimension layout: 9
-structural, 71 property-named, and 10 intent dimensions. No served code reads the 71 property-named
-dimensions; they stay in the checkpoint until a retrain. `engine/data/alloc.json` does not mirror the
-allocation: it lists 83 property names (the 71 and 12 additions, their evidence in
-`training/props/basis_additions_20261112.json`), the basis of the retired named reader, and no engine module
-reads it.
-
-The exact runtime bytes are hash-pinned, but the original encoder training run predates the current
-corpus manifest and does not have complete source/split provenance. Treat
-`training/props/pipeline.md` as a historical reproduction contract, not proof that the original run
-can be independently recreated byte for byte.
+History. This track produced the Qwen2.5-0.5B LoRA and relational readout that read a question's operator and a
+column's structure for the composed-view planner and the world routes. Both went on 2026-12-13 (`DECISIONS.md`), and
+the encoder, its pipeline (`training/props/`, `training/train/`, `training/anchor/`) and its artifacts with them; they
+are in git history before that change.
 
 ### Typed column head, word vectors and key head (`training/kb_tables/`, `training/keys/`)
 
@@ -92,12 +80,10 @@ their Spider runs remain in `spider/results/RESULTS.md` as measurements of those
 ## Build, Train, Promote
 
 Each runtime artifact has one promotion owner, the only writer of its files in `engine/data/`:
-`training/props/promote.py` (the encoder: `encoder.pt`, `encoder_meta.pt`, `qwen_lora/`, `props_thr.json`),
 `training/kb_tables/promote.py`, `training/keys/promote.py` and `training/sheet/promote.py` (the sheet compiler's
 `sheet_line_model.json`). Candidates stay in ignored experiment directories; training never writes runtime files.
-Promotion verifies the candidate by hash and updates `weights_manifest.json` atomically. After promoting an
-encoder, run `python -m tests.test_world`, `tests.test_geo` and `tests.test_route_wired`
-(`training/props/README.md`).
+Promotion verifies the candidate by hash and updates `weights_manifest.json` atomically. After promoting a typed
+column head, run `python -m tests.test_world`, `tests.test_geo` and `tests.test_route_wired`.
 
 ## Compute And GPU Leases
 
@@ -120,9 +106,6 @@ command for repository training.
 
 | Artifact | Purpose |
 |---|---|
-| `engine/data/qwen_lora/` | shared encoder adapter |
-| `engine/data/encoder.pt` | relational readout |
-| `engine/data/encoder_meta.pt` | readout constructor and allocation metadata |
 | `engine/data/kb_table_head.npz`, `kb_table_head.json` | typed column head and its types, thresholds, order and tables (`training/kb_tables`) |
 | `engine/data/kb_words/` | the knowledgebase's word vectors and each table's floor (`training/kb_tables`) |
 | `engine/data/key_head.json` | the key head between a request's tables (`training/keys`) |
@@ -131,8 +114,9 @@ command for repository training.
 
 The public bundle is `prereasoner/prereasoner-weights` at immutable revision
 `67b224d882544806d9cfdbe0002da55c64270a4a`. `python -m engine.fetch_weights` downloads and verifies
-it without requiring a token. That revision also holds the retired readers' files (`readers/`); the
-manifest does not list them and the fetcher does not download them.
+it without requiring a token. That revision also holds the retired readers' files (`readers/`) and the removed Qwen
+encoder's (`qwen_lora/`, `encoder.pt`, `encoder_meta.pt`, `anchor_assignment.npz`, `primitives.npz`); the manifest
+does not list them and the fetcher does not download them.
 
 ## Changing The Model
 

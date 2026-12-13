@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from engine.kb_columns import CELL_SHARE
 from engine.prepared import RequestLinks
 from engine.program.catalog import KIND_TABLE, Catalog, CatalogTable
-from engine.program.semantics import cell_fold, cell_number, fold
+from engine.program.semantics import cell_fold, cell_number, cell_text, fold
 from engine.program.store import LINE, day_column, number_column, sql_table, text_column, write_table
 from engine.sheet.model import Cell, Column, Line, Table
 from engine.sheet.names import RECORD, V_NUMBER, V_TEXT
@@ -34,6 +34,7 @@ ARROW = " → "
 # (engine/knowledge_query.py prepare_table); two cells ("Yes", "No") can both be city names.
 LINK_MIN_CELLS = 3
 RATE_PREFIX = "rate_to_"     # a knowledgebase exchange-rate column, the currency it converts to after it
+UNMATCHED_NAMES = 5          # the cells an answer's unmatched lines are named by (``unmatched``)
 
 
 @dataclass(frozen=True)
@@ -48,11 +49,11 @@ class Reach:
 
 # What each kind of routed column reaches, and the joins that reach it. The edges are engine/data/word_*.json's
 # (city.country -> country.qid, state.country -> country.qid; filter attributes country and continent) and the columns
-# are the ones the world routes read (engine/knowledge_compose.py ENTITY_ATTRS): a city's country and population, a
+# are a place's facts: a city's country and population, a
 # country's continent, currency and population, a state's country, continent and population (knowledgebase."States",
 # by name), an element's symbol, atomic number and mass (knowledgebase."Elements", by name). With them in the workbook
-# the reader can say a question needs the world by taking one, and its decided reading is the answer (engine/routing.py
-# reader_decides), so no word of the question decides it. A city or a country can hold two rows for one key, so each join reads one row per key.
+# the reader can say a question needs the world by taking one, and its decided reading is the answer, so no word of
+# the question decides it. A city or a country can hold two rows for one key, so each join reads one row per key.
 BRIDGE = ('LEFT JOIN (SELECT "value" AS cell, MIN({key}) AS k FROM main.{mapping} GROUP BY "value") AS b{r} '
           'ON b{r}.cell = u.{cell}')
 COUNTRY_OF = ('LEFT JOIN (SELECT "qid", MIN("name") AS name, MIN("continent") AS continent, MIN("currency") AS currency, MAX("population") AS population '
@@ -314,7 +315,8 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     repeat lines), nor does a reached column no line fills, nor one that restates a column the table already has
     (``_restates``: "city → country" beside the sheet's own Country), nor a knowledgebase number, reached by a link or
     through a key, that the table measures in a column of its own (``_measures``). A converted amount states its unit,
-    so it stays."""
+    so it stays. Each column a place or entity link reaches is recorded with the column it starts from
+    (Catalog.starts), so an answer can say which lines it left out (``unmatched``)."""
     copies = {}
     for link in links:
         if link.table_id not in copies:
@@ -325,6 +327,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     order = [r for r, link in enumerate(links) if not isinstance(link, Upload)]
     pending = [r for r, link in enumerate(links) if isinstance(link, Upload)]
     holds: dict[tuple[str, int], tuple[str, int]] = {}     # a column -> the column whose values it holds
+    starts: dict[tuple[str, int], tuple[int, str]] = {}    # a column a place or entity link reaches -> (its column, type)
     while pending:      # a table another table's key reads comes first
         ready = [r for r in pending if not any(links[q].table_id == links[r].other for q in pending if q != r)] or pending[:1]
         order.extend(ready)
@@ -383,12 +386,49 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
             filled, seen = _place(held, position, cells)
             if isinstance(link, Link):
                 known[link.table_id].add(position)
+                starts[(link.table_id, position)] = (link.position, link.entity_table or link.world_type)
             table.columns.append(Column(position, -1, "", ARROW.join((name, *column.path)), path=(name, *column.path),
                                         role="measure" if column.kind == V_NUMBER else "label", kind=column.kind, filled=filled, distinct=len(seen),
                                         unit=link.unit()))
     return Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice, frozenset(known[table.id]), read=table)
                     if table.id in copies else table for table in plain.tables],
-                   catalog.name, {column: _root(holds, column) for column in holds})
+                   catalog.name, {column: _root(holds, column) for column in holds}, starts)
+
+
+def unmatched(catalog: Catalog, program) -> dict | None:
+    """The lines an answer leaves out because the cell its link reads matched nothing in the knowledgebase: of each
+    column a place or entity link reaches that ``program`` reads a value of (Catalog.starts), the table's data lines
+    whose own cell is filled and on which nothing the link reaches is. A filter, a listing, a group and a measure of
+    that column all pass such a line by, so a total "in Belgium" over a sheet where one city is written "Brussels (a
+    city in Germany)" leaves its amount out; the answer says so, naming the cells (DECISIONS.md, 2026-10-02 and
+    2026-12-13). None when every such line matched, else the first such column's count, the lines with a filled cell
+    it is out of, and the first UNMATCHED_NAMES distinct cells in line order."""
+    from engine.program.language import columns_of
+    for col in sorted(columns_of(program, by_value=True), key=lambda col: (col.table, col.position)):
+        start = catalog.starts.get((col.table, col.position))
+        if start is None:
+            continue
+        position, kind = start
+        reached = [at for (table_id, at), (source, _kind) in catalog.starts.items() if table_id == col.table and source == position]
+        table = catalog.table(col.table)
+        filled = missed = 0
+        names: list[str] = []
+        for line in table.lines:
+            if line.role != RECORD:
+                continue
+            own = cell_text(line.cells.get(position))
+            if own is None:
+                continue
+            filled += 1
+            if all(line.cells.get(at) is None for at in reached):
+                missed += 1
+                names.append(own)
+        if not missed:
+            continue
+        names = list(dict.fromkeys(names))
+        return {"table": table.table.name, "column": table.table.columns[position].name, "entity": kind, "rows": missed,
+                "of": filled, "names": names[:UNMATCHED_NAMES], "more": len(names) - len(names[:UNMATCHED_NAMES])}
+    return None
 
 
 def _own_copy(table: Table) -> Table:

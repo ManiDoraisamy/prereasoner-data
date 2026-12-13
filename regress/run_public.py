@@ -731,13 +731,12 @@ def _stage_fields(selection, shown, listed_right) -> dict:
 
 # ------------------------------------------------------------------------------------------------------------- runs
 def run_engine(system: str, items, limits, sql, sink, done, ledger: Ledger, batch: str, threads: int) -> None:
-    import torch
     import regress.run_dev_decisions as dev
     from engine.prepared import scratch_database
     from engine.program.answer import ERRED
     from engine.tables import LIKELY_WRONG, TableQuery, level_of
 
-    torch.set_num_threads(threads)
+    eval_sets.use_vector_source(threads)
     teacher = Taught(ledger, batch) if system == TAUGHT else None
     llm.DECISIONS_TRANSPORT = teacher or Decisions(ledger, batch)
     if system == "prereasoner":

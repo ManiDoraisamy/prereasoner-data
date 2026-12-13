@@ -13,7 +13,6 @@ Only local files: nothing here downloads.
 from __future__ import annotations
 
 import os
-import re
 import threading
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,7 +20,6 @@ from pathlib import Path
 import torch
 from torch import nn
 
-WORD = re.compile(r"[^\W_]+")     # a word of any script, as engine/program/index.words_of reads the sheet
 MIN_BUCKET = 8                    # the shortest padded length a text is read at
 
 
@@ -32,11 +30,6 @@ def bucket_of(tokens: int, max_tokens: int) -> int:
     while length < tokens:
         length *= 2
     return min(length, max_tokens)
-
-
-def question_words(question: str) -> list[str]:
-    """A question's words, whose one- to three-word phrases the stock reading encodes (engine/program/stock.py)."""
-    return WORD.findall(question.casefold())
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,8 +70,7 @@ class TextBackbone(nn.Module):
         # (encode_texts pads at one length, text_tokens counts at another), so two threads in it at once fail
         # "Already borrowed" or read a text at the other call's length. A workbook's preparation in the background
         # beside its first question did: the question answered that it could not plan (the release build of
-        # a4b1a8da, 2026-12-03). One call at a time, as engine/encoder.py holds its own tokenizer; the forward pass
-        # runs outside the lock.
+        # a4b1a8da, 2026-12-03). One call at a time; the forward pass runs outside the lock.
         self._tokenizing = threading.Lock()
 
     def forward_tokens(self, ids: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
@@ -136,4 +128,4 @@ def load_backbone(name: str) -> TextBackbone:
     return TextBackbone(encoder, tokenizer, name=name)
 
 
-__all__ = ["BACKBONES", "MIN_BUCKET", "BackboneSpec", "TextBackbone", "WORD", "bucket_of", "load_backbone", "question_words", "source_of"]
+__all__ = ["BACKBONES", "MIN_BUCKET", "BackboneSpec", "TextBackbone", "bucket_of", "load_backbone", "source_of"]

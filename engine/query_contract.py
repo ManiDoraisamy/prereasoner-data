@@ -1,9 +1,9 @@
-"""The checks a total or average shares across routes, and the coverage record of an answer.
+"""The check of a total or average's measure, and the coverage record of an answer.
 
-``unreadable_operand`` finds the column a total or average names whose cells are not all numbers: compose, the
-registered calculations and the world routes refuse it, naming the cells. ``Coverage`` is the record an answer
-carries of whether its query reads the whole question: the Decisions path's decided reading certifies an own-data
-answer (engine/tables.py), and the world routes' wording gate records its own (engine/knowledge_query.py).
+``unreadable_operand`` finds the column a total or average names whose cells are not all numbers: the request's
+answer (engine/knowledge_query.py) and the registered calculations refuse it, naming the cells. ``Coverage`` is the
+record an answer carries of whether its query reads the whole question: the Decisions path's decided reading
+certifies it (engine/tables.py).
 """
 from __future__ import annotations
 
@@ -19,13 +19,6 @@ def lexical_words(text):
     """Keep Unicode names; punctuation in schema labels separates words."""
     return tuple(word.removesuffix("'s") for word in
                  re.findall(NUMBER_WORD + r"|[^\W_]+(?:'[^\W_]+)?", str(text).casefold(), re.UNICODE))
-
-
-# Nouns that say how much of a measure there is: "search volume", "order value". After a word of the tables'
-# names they name that measure's amount (KnowledgeQuery._uncovered).
-QUANTITY_WORDS = frozenset({
-    "volume", "volumes", "quantity", "quantities", "amount", "amounts", "value", "values", "level", "levels",
-})
 
 
 def unreadable_cells(values):
@@ -108,17 +101,11 @@ def unreadable_measure_violation(question, graph):
     return unreadable_measure_reason(*found) if found else None
 
 
-# The model label of a reply refusing ``unreadable_operand``, on the composed and world routes alike.
+# The model label of a reply refusing ``unreadable_operand``. It says what the sheet holds (a total never skips a cell
+# that holds a figure and is no number, nor falls to another column), and it stands. Where the sheet compiler reads the
+# column as numbers and no such cell holds a digit (``figured_cells``: "(D)", "Suppressed", "N/A"), it is not made at
+# all (engine/knowledge_query.py _measure_refusal).
 UNREADABLE_MEASURE_MODEL = "engine - clarify (the named measure is not numeric)"
-# The model labels of the world routes' two questions back about what they could not do themselves: names their lookup
-# could not match, and a word their query left out. Neither says the question is wrong, so neither is the person's to
-# answer (engine/knowledge.py _upload_stands). The unreadable measure is not one of them: it says what the sheet holds
-# (a total never skips a cell that holds a figure and is no number, nor falls to another column), and it stands. Where
-# the reader decided the question over the sheet compiler's column of numbers and no such cell holds a digit
-# (``figured_cells``: "(D)", "Suppressed", "N/A"), it is not made at all (engine/knowledge_query.py serve).
-UNMATCHED_NAMES_MODEL = "engine - clarify (most names matched no knowledgebase entity)"
-DROPPED_PART_MODEL = "engine - clarify (the query dropped part of the question)"
-WORLD_ROUTE_ASKS = frozenset({UNMATCHED_NAMES_MODEL, DROPPED_PART_MODEL})
 
 
 @dataclass(frozen=True)

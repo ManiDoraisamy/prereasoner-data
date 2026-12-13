@@ -1,4 +1,4 @@
-"""The knowledgebase mappings of the request's columns and the hybrid search, in the request's database (engine/prepared.py).
+"""The knowledgebase mappings of the request's columns and the request's links, in the request's database (engine/prepared.py).
 
 A column production routes to a place type, or types as a column of named entities, holds each of its cells' entity in
 its mapping (engine/prepared.py replace_mapping: "<table>_<column>-<knowledgebase table>_<column>", listed in _mappings):
@@ -10,22 +10,14 @@ from __future__ import annotations
 import re
 from datetime import date
 
-import numpy as np
-
-from engine.prepared import MAPPING_KNOWLEDGEBASE, preparations, vector_blob
-from engine.tables import qident, qlit
+from engine.prepared import MAPPING_KNOWLEDGEBASE
+from engine.tables import qident
 
 ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")      # a day a date column names, whose exchange rates a conversion reads
 
 
-def _norm_vec(value):
-    vector = np.asarray(value, np.float32)
-    norm = np.linalg.norm(vector)
-    return vector / norm if norm > 1e-9 else vector
-
-
 class KnowledgeBridgeMixin:
-    """Own the knowledgebase mappings a world join reads and the hybrid search over free text."""
+    """Own the knowledgebase mappings of the request's columns and the links the own-data path reads."""
 
     TYPE_QID = {
         "city": "Q515", "country": "Q6256", "state": "Q35657",
@@ -135,7 +127,7 @@ class KnowledgeBridgeMixin:
         the request's workbook (engine/prepared.py RequestDatabase.links). ``as_of``: the day a money column of a table
         with no date column is converted on, today when the request names none."""
         day = str(as_of) if as_of else date.today().isoformat()
-        self._database().link_with(lambda tables: self.request_links(tables, day, explicit_fks), world=True)
+        self._database().link_with(lambda tables: self.request_links(tables, day, explicit_fks))
 
     def request_links(self, tables, as_of, explicit_fks=()):
         """What production connects for the request's ``tables`` (engine/prepared.py RequestLinks), each table named by
@@ -210,138 +202,6 @@ class KnowledgeBridgeMixin:
             money.append(MoneyLink(tab[table["name"]], table["columns"].index(currency), table["columns"].index(dated) if dated else None,
                                    tuple(table["columns"].index(name) for name in measures), rates, as_of, sheet))
         return RequestLinks(own.columns, tuple(places), tuple(entities), own.keys, tuple(money))
-
-    def _hold_unconnected(self, database, table, planner_schema, plan):
-        """Hold the searched table with a row key, and one vector per free-text cell, in the request's database.
-        A column's vectors are kept with the table's preparation in this process (engine/prepared.py)."""
-        table_name = table["name"]
-        columns = table["columns"]
-        rows = table["rows"]
-        keyed = f"{table_name} searched"
-        affinities = {
-            column["name"]: column["affinity"]
-            for column in planner_schema if column["table"] == table_name
-        }
-        connection = database.connection
-        connection.execute(f"DROP TABLE IF EXISTS main.{qident(keyed)}")
-        definitions = ['"__pk" INTEGER'] + [
-            f'{qident(column)} '
-            f'{"TEXT COLLATE decimal" if affinities.get(column) == "REAL" else affinities.get(column, "TEXT")}'
-            for column in columns
-        ]
-        connection.execute(f"CREATE TABLE main.{qident(keyed)} ({', '.join(definitions)})")
-        from engine.prepared import _cell
-        connection.executemany(
-            f"INSERT INTO main.{qident(keyed)} VALUES ({','.join('?' * (len(columns) + 1))})",
-            ([primary_key, *(_cell(row[index] if index < len(row) else None, affinities.get(columns[index], "TEXT"))
-                             for index in range(len(columns)))]
-             for primary_key, row in enumerate(rows)))
-        unconnected = f"{table_name} unconnected to knowledgebase"
-        connection.execute(f"DROP TABLE IF EXISTS main.{qident(unconnected)}")
-        connection.execute(f'CREATE TABLE main.{qident(unconnected)} '
-                           '("__pk" INTEGER, "column" TEXT, "value" TEXT, "embedding" BLOB)')
-        preparation = self._prepared(table)
-        for column in plan["unconn"]:
-            index = columns.index(column)
-            texts = ["" if row[index] is None else str(row[index]) for row in rows]
-            # The column's vectors are encoded once per table version in this process and kept with its
-            # preparation: a free-text column larger than the encoder's cache was encoded again by every search.
-            vectors = preparation.extras.get(("vectors", column))
-            if vectors is None:
-                vectors = self._encode(texts)
-                preparations().keep_extra(preparation, ("vectors", column), vectors, vectors.nbytes)
-            connection.executemany(
-                f"INSERT INTO main.{qident(unconnected)} VALUES (?, ?, ?, ?)",
-                ([primary_key, column, text, vector_blob(_norm_vec(vector))]
-                 for primary_key, (text, vector) in enumerate(zip(texts, vectors)) if text.strip()))
-        connection.commit()
-        return keyed, unconnected
-
-    def _serve_hybrid(self, norm, fks, planner_schema, question, predicate, plan,
-                      country, as_of, schema, mention=(), filters=()):
-        """World filter + semantic rank over the free-text column.
-
-        ``mention`` holds the search's content words with their plural forms. When the sheet's free text
-        contains every one of them ('trench coat' in 'Gabardine Trench Coat'), the search is literal: only
-        the rows that mention them answer it, and the similarity orders them. With no verbatim mention
-        anywhere in the sheet, the search stays semantic and ranks every row that passes the world filter.
-        ``filters`` are the cell values the question quotes, as (column, value) on this sheet: exact
-        filters ('in Paris'), never search words. ``country`` is the named country's label.
-        """
-        del fks, schema
-        table = plan["table"]
-        table_name = table["name"]
-        freetext = plan["freetext"]
-        predicate_vector = vector_blob(_norm_vec(self._encode([predicate])[0]))
-        route_column = plan["conn"][0][0] if plan["conn"] else None
-        text_index = table["columns"].index(freetext)
-
-        def mentions(value):
-            words = set(re.findall(r"[a-z0-9]+", str(value or "").lower()))
-            return all(words & set(forms) for _word, forms in mention)
-
-        literal = bool(mention) and any(mentions(row[text_index]) for row in table["rows"])
-        patterns = [r"\y(" + "|".join(forms) + r")\y" for _word, forms in mention] if literal else []
-        database = self._database()
-        keyed, unconnected = self._hold_unconnected(database, table, planner_schema, plan)
-        for column, world_type in plan["conn"]:
-            if world_type == "city":
-                self._city_bridge_sql(norm, table_name, column)
-            elif world_type:
-                self._cell_bridge_sql(norm, table_name, column, world_type)
-        connected = self._mapping(table_name, route_column) if route_column else None
-        display = ", ".join(f"m.{qident(column)}" for column in table["columns"])
-        conditions = []
-        if country and connected:
-            conditions.append(
-                f"EXISTS (SELECT 1 FROM main.{qident(connected)} c "
-                f"WHERE lower(c.\"value\") = lower(m.{qident(route_column)}) "
-                f"AND c.\"country\" = {qlit(country)})"
-            )
-        conditions += [f"lower(m.{qident(column)}) = lower(?)" for column, _value in filters]
-        conditions += [f"regexp_matches(m.{qident(freetext)}, ?)" for _ in patterns]
-        sql = (
-            f"SELECT {display} FROM main.{qident(keyed)} m "
-            f"JOIN main.{qident(unconnected)} u ON u.\"__pk\" = m.\"__pk\" "
-            f"AND u.\"column\" = {qlit(freetext)} "
-            + (f"WHERE {' AND '.join(conditions)} " if conditions else "")
-            # The row key breaks a tie in similarity, so equal scores keep the sheet's order.
-            + f'ORDER BY vector_distance(u."embedding", ?), m."__pk" LIMIT {self.HYBRID_LIMIT}'
-        )
-        cursor = database.connection.execute(
-            sql, [*(value for _column, value in filters), *patterns, predicate_vector])
-        result_columns = [description[0] for description in cursor.description]
-        result_rows = [["" if value is None else value for value in row] for row in cursor.fetchall()]
-
-        shown = []
-        if country and connected:
-            shown.append(
-                f"EXISTS (SELECT 1 FROM {qident(connected)} c "
-                f"WHERE lower(c.\"value\")=lower(m.{qident(route_column)}) "
-                f"AND c.\"country\"={qlit(country)})"
-            )
-        shown += [f"lower(m.{qident(column)}) = lower({qlit(value)})" for column, value in filters]
-        shown += [f"m.{qident(freetext)} ~* {qlit(pattern)}" for pattern in patterns]
-        display_sql = (
-            f"SELECT {display} FROM {qident(table_name)} m "
-            f"JOIN {qident(unconnected)} u ON u.\"__pk\"=m.\"__pk\" "
-            f"AND u.\"column\"={qlit(freetext)} "
-            + (f"WHERE {' AND '.join(shown)} " if shown else "")
-            + f"ORDER BY u.\"embedding\" <=> embed({predicate!r}) LIMIT {self.HYBRID_LIMIT}"
-        )
-        return {
-            "question": question, "as_of": as_of, "sql": display_sql,
-            "result": {"columns": result_columns, "rows": result_rows}, "error": None,
-            "routed": {"table": table_name, "freetext_col": freetext,
-                       "connected": [column for column, _ in plan["conn"]]},
-            "meaning_join": {"country": country, "predicate": predicate,
-                             "mentions": [word for word, _forms in mention] if literal else [],
-                             "filters": [f"{column} = {value}" for column, value in filters],
-                             "connected_mapping": connected, "unconnected_bridge": unconnected},
-            "provenance": None, "warnings": [], "dims": None,
-            "model": "engine - unified encoder: world bridge + semantic rank",
-        }
-
 
 def sheet_rates(norm, tab, keys, money_tab: str, currency: int) -> tuple:
     """The request's own exchange rates for the money table ``money_tab`` whose currency codes stand in column

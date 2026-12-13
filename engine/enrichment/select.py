@@ -8,8 +8,7 @@ enters the canonical engine.relations.discover_fks -> typed-AST path. This is a 
 of the reference-table mechanism, not a second registration subsystem.
 
 Database-backed definitions are loaded only by SnapshotStore and remain disabled here.
-No network, no routing, no model. `select_datasets` must remain independent of
-engine.routing.route (compose ownership) — a detected pattern never triggers compose.
+No network, no routing, no model: a detected pattern only adds a tab the own-data reader may read.
 """
 from __future__ import annotations
 

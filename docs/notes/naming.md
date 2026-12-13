@@ -41,8 +41,6 @@ inconsistent:
 - **`engine/knowledge_tables.py`** — `WORLD_NAMES = {"word_city": "city", "word_country": "country",
   "word_state": "u_s_state"}`. `load_word_tables()` remaps these logical slugs to the qid-keyed table names.
   `word_element` is **not** in `WORLD_NAMES`, so it is not remapped here.
-- **`engine/resolve_base.py`** — `FRIENDLY15` (`u_s_state`, `"Elements in the World"`, `"Continents in the World"`):
-  the extra world tables registered beside the base ones.
 - **`engine/entities.py`** — `WORLD_TABLE_TYPE = {"city": "city", "country": "country", "u_s_state": "state"}`
   and `TYPE_TO_FRIENDLY = {v: k …}`. This is the **downstream contract**: a route value only works on the
   qid-keyed join path if it is a key of `WORLD_TABLE_TYPE` (i.e. `city`/`country`/`u_s_state`).
@@ -70,7 +68,8 @@ before, because the tests expected the pre-migration friendly names for city/cou
 
 - **The engine was correct.** No engine change was needed for the city/country split; the route values match
   the join paths (`city`/`country` → qid-keyed join; `Elements in the World` → friendly join).
-- **The tests were stale.** `tests/test_route_wired.py` and `tests/test_world_joins.py` asserted
+- **The tests were stale.** `tests/test_route_wired.py` and the world-joins suite (removed with the world routes,
+  2026-12-13) asserted
   `"Cities in the World"` / `"Countries in the World"` for city/country — the pre-migration names. They now
   assert `"city"` / `"country"`; `u_s_state` asserts `"u_s_state"` after its later migration.
 
@@ -84,8 +83,8 @@ region of Italy, German state, …), so — unlike city (Q515) / country (Q6256)
 - **Data:** [`db/sync/build_u_s_state.py`](../../db/sync/build_u_s_state.py) populates `knowledgebase."u_s_state"`
   from the already-present `knowledgebase."States"` (name-keyed) + the `words` index — **no WDQS calls** — resolving
   each state name → state qid and each country name → country qid.
-- **Wiring:** `word_state` → `u_s_state` in `WORLD_NAMES` (knowledge_tables.py) and `FRIENDLY15`
-  (resolve_base.py); `u_s_state → state` added to `WORLD_TABLE_TYPE` (entities.py);
+- **Wiring:** `word_state` → `u_s_state` in `WORLD_NAMES` (knowledge_tables.py) and in the world planner's extra
+  tables (removed with the world routes, 2026-12-13); `u_s_state → state` added to `WORLD_TABLE_TYPE` (entities.py);
   `word_state.json` gains the `continent` filter attr and qid FK links.
 - **Join key:** `word_state.json` keeps `key: "name"`. The persisted bridge resolves non-city cells to the
   canonical **name** (CONN_DDL: "qid for city, canonical otherwise"), so `u_s_state` joins on `name`; the
@@ -102,7 +101,7 @@ applies if needed). Elements are now source-grounded by the value-membership fal
 
 ## Separate issue (historical): value undercounts were WDQS request-time fill, not naming
 
-`test_world_joins` value mismatches seen locally in 2026-08 (France 180 vs 220, empty state result) were
+The world-joins suite's value mismatches seen locally in 2026-08 (France 180 vs 220, empty state result) were
 **not** the naming issue — they were Wikidata (WDQS) lazy-fill timeouts from a dev machine. Request-time
 fill was removed on 2026-09-04 (see DECISIONS.md "Serving is read-only on shared facts"): the projections
 are now built offline by `db/sync/build_qid_world.py`, a resolution miss abstains, and this failure mode

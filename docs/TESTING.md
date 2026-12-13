@@ -60,8 +60,6 @@ python -m tests.test_complex_datasets
 python -m tests.test_calculations
 python -m tests.test_analysis
 python -m tests.test_master_ingest
-python -m tests.test_routing
-python -m tests.test_router_evidence
 python -m tests.test_enrichment
 python -m tests.test_source_sync
 python -m tests.test_app_migrations
@@ -83,9 +81,7 @@ git diff --check
 
 These cover typed AST behavior, deterministic routing, private-reference selection and validation, workbook
 reference state, JavaScript syntax, and Python syntax. The platform locks generated from
-`requirements-ci.txt` are intentionally independent of the model stack, except spaCy and its `en_core_web_md`
-pipeline: the completeness check reads the tagger on every served selection, so the planner suites run it and
-skip nothing for it. The remaining locks target Linux
+`requirements-ci.txt` are intentionally independent of the model stack. The remaining locks target Linux
 containers. The `python-hermetic` GitHub Actions job audits them on Linux; auditing them from Windows asks
 pip to resolve Windows-only transitive dependencies and is not a valid check of the release image. Live engine suites still
 require the serving container, model artifacts, and PostgreSQL.
@@ -137,11 +133,9 @@ onward run last, after the orchestrator suites, unless `RUN_ENGINE_TESTS=0`:
 | `tests.test_deterministic_emitters` | Plan validation, byte-stable source, ORM object relationships, stage alignment, execution policy, and SQL/Python parity |
 | `tests.test_decomposition` | Compound-question proposal validation, merge keys, leaf naming, and fused-plan contracts at the decomposition owner and serving boundary |
 | `tests.test_complex_datasets` | Promoted-planner leaves, fused complex DAGs, independent gold rows, and SQL/Python stage verification on shipped fixtures |
-| `tests.test_routing` | Shared route authority and cross-process determinism |
-| `tests.test_router_evidence` | Property-family consensus and surfaced routing evidence |
-| `tests.test_compose` | Composed operations and relationship discovery |
 | `tests.test_converse` | Optional presentation/fill behavior |
 | `tests.test_master_ingest` | Private-reference validation, storage, and fixed-point selection |
+| `tests.test_relations` | The keys between a request's tables the key head finds (skipped without a key head, Option 1's bundle) |
 | `tests.test_enrichment` | M0 profile/role contracts, intent contrastives, value typing, bounded adapters, domain gates, request-local materialization, tuple edges, replay manifests, and serving-shaped benchmarks |
 | `tests.test_source_sync` | Hermetic fixtures for every public and credential-gated source parser, including hierarchy, composite-key, rights, and rejection invariants |
 | `tests.test_app_migrations` | Application schema migrations, the world-table maintenance catalog, and least-privilege grants |
@@ -149,9 +143,8 @@ onward run last, after the orchestrator suites, unless `RUN_ENGINE_TESTS=0`:
 | `tests.test_request_timing` | One `[timing]` line per request: no double-counted nested spans, emitted on failure, unchanged results, no user data in the line |
 | `tests.test_request_database` | The request's SQLite database holds every value exactly, loads an unchanged table once, ends statements at the deadline, holds a table preparation's entities once, and never lets a question's country choose a cell's city |
 | `tests.test_dimension_model` | `/api/dimension`'s SQL datatype readout: each column's SQL type, key, knowledgebase type and row type, and each cell's SQL type |
-| `tests.test_concurrent_requests` | Questions served in parallel on the shared engine: each request keeps its own planner state, trace stream and connection; shared caches, tokenizer and warning escalation hold |
+| `tests.test_concurrent_requests` | Questions served in parallel on the shared engine: each request keeps its own planner state, trace stream and connection; shared caches and warning escalation hold |
 | `tests.test_kb_memo` | Request-scoped shared-knowledge memo dedupes identical lookups without changing answers |
-| `tests.test_encode_cache` | Encoder text cache dedupes forward passes without changing any vector |
 | `tests.test_stream_buffer` | Coalescing RTDB stream writer bounds writes and ends authoritatively |
 | `tests.test_dataset_semantics` | Dataset-semantics op validation, replay, application, and authenticated transport |
 | `tests.test_dataset_gold` | The browser release gate grades with the same gold as `tests.test_datasets` |
@@ -165,9 +158,8 @@ onward run last, after the orchestrator suites, unless `RUN_ENGINE_TESTS=0`:
 | `tests.test_orchestrator` | External Vertex AI Gemini tool-use integration and HTTP envelope; requires `GOOGLE_CLOUD_PROJECT` and Application Default Credentials |
 | `tests.test_world` | Grounding, geo basics, and aggregate delegation |
 | `tests.test_nongeo` | Non-geographic world resolution from pre-synchronized projections |
-| `tests.test_world_joins` | Country, continent, and state world-table joins |
-| `tests.test_route_wired` | Model-driven route to SQL end to end |
-| `tests.test_geo` | Haversine, population, composition, delegation, and concurrency |
+| `tests.test_route_wired` | A column's knowledgebase route to SQL end to end |
+| `tests.test_geo` | Population, conversions through the request's links, and concurrency |
 | `tests.test_datasets` | Every example and release-only eval prompt and direct follow-up against the seeded serving path |
 | `tests.test_question_families` | Question families over the shipped sheets (output currency vs row filter, codes that live in the upload, place nouns, multi-word places, the sheet's own name, learned rankings); golds from the CSVs and the stored ECB rate, FX to 0.5% |
 

@@ -7,11 +7,11 @@ the same cells again cost more. Now:
 
 * ``RequestDatabase`` is the request's private SQLite database. ``main`` holds the request's tables as the planner
   types them, the own-data path's tables of the request's workbook (engine/program/store.py, under names no request
-  table takes), the request's words (input_words: each distinct text cell and its bge-m3 vector once read), each joined
+  table takes), the request's words (input_words: each distinct text cell and its vector once read), each joined
   column's mapping (one table per column and kind, listed in _mappings: a cell's knowledgebase entity, or its parent cell in
-  another request table) and the hybrid search's vectors; ``knowledgebase`` holds the part of the
-  knowledgebase the request can reach. The own-data path's verification of its candidates, the decomposition probe, the
-  deterministic plan of every route, the world path's checks, the hybrid search and the resolution slides all read it.
+  another request table); ``knowledgebase`` holds the part of the knowledgebase the request can reach. The own-data
+  path's verification of its candidates, the decomposition probe, the deterministic plan, the conversion's freshness
+  check and the resolution slides all read it.
   Nothing else writes it, so no question waits for another.
 * ``prepared_workbook`` is the own-data path's preparation of the request's workbook (engine/program/answer.py
   prepare: the sheet compile, its text dates typed by one Decisions call, the decoder and the stock reading's
@@ -31,16 +31,13 @@ the same cells again cost more. Now:
   in the process.
 * ``Knowledge`` is the instance's view of the shared knowledgebase: the base image (the small tables whole, the
   column catalog, the maintenance schedule, the labels of countries, continents and states), exact-name lookups of a
-  question's words, the vectors of the small types for fuzzy question words, and the exchange rates a conversion
-  reads.
+  question's words, and the exchange rates a conversion reads.
 
 What stays on PostgreSQL at question time: conversation records, saved references, exact-name lookups of new
-question words (cached), exchange rates for a conversion (cached), labels missing from the image, and the
-nearby-places search over public.settlement, which reads no upload.
+question words (cached), exchange rates for a conversion (cached), and labels missing from the image.
 """
 from __future__ import annotations
 
-import base64
 import functools
 import hashlib
 import json
@@ -76,8 +73,6 @@ REACHED_TABLES = ("city", "Cities", "exchange_rate")
 # The knowledgebase's friendly views over its tables, as the world registry names them.
 VIEWS = {"Cities in the World": "Cities", "Countries in the World": "Countries", "States in the World": "States",
          "Elements in the World": "Elements", "Continents in the World": "Continents"}
-# The entity types whose names a question's words are matched against in memory, by their vectors.
-SMALL_TYPES = ("country", "continent", "state")
 # How long the world's version is trusted before it is read again: the knowledgebase refreshes daily.
 VERSION_SECONDS = 60.0
 # In-process caches, by size: prepared tables and exchange rates are kept until these many bytes are held.
@@ -289,23 +284,21 @@ PREPARATION_ARTIFACTS = ("kb_table_head.", "kb_words/")
 
 
 def _model_identity():
-    """The models a preparation depends on: the upstream revisions (bge-small's, engine/model_revisions.py), the stock
-    model's pinned files (the manifest's base_models) and the pins of the artifacts a preparation reads
-    (PREPARATION_ARTIFACTS). Not the whole manifest: a promoted mark formula or key head made every stored preparation
-    another version's, and every existing conversation's first question after the release prepared its tables again
-    (the 2 MB file's 70 s, 967137f0's release, 2026-12-12). The code's own changes move PREPARATION_FORMAT."""
-    from engine import model_revisions
+    """The models a preparation depends on: the vector source, the stock model's pinned files (the manifest's
+    base_models) and the pins of the artifacts a preparation reads (PREPARATION_ARTIFACTS). Not the whole manifest: a
+    promoted mark formula or key head made every stored preparation another version's, and every existing
+    conversation's first question after the release prepared its tables again (the 2 MB file's 70 s, 967137f0's
+    release, 2026-12-12). The code's own changes move PREPARATION_FORMAT."""
     from engine.config import DATA_DIR
-    revisions = sorted((key, str(value)) for key, value in vars(model_revisions).items() if key.isupper())
     try:
         manifest = json.loads((Path(DATA_DIR) / "weights_manifest.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         manifest = {}
-    pinned = {"base_models": manifest.get("base_models", {}),
+    from engine.program.stock import vector_name
+    pinned = {"vectors": vector_name(), "base_models": manifest.get("base_models", {}),
               **{part: {name: entry for name, entry in (manifest.get(part) or {}).items()
                         if name.startswith(PREPARATION_ARTIFACTS)} for part in ("committed_artifacts", "files")}}
-    digest = hashlib.sha256(json.dumps(pinned, sort_keys=True).encode("utf-8")).hexdigest() if manifest else ""
-    return f"{revisions}|{digest}"
+    return hashlib.sha256(json.dumps(pinned, sort_keys=True).encode("utf-8")).hexdigest() if manifest else ""
 
 
 class Knowledge:
@@ -316,7 +309,6 @@ class Knowledge:
         self._versions = None                  # (read at, (world version, entity version))
         self._base = None                      # the BaseImage of the current world version
         self._base_lock = threading.Lock()
-        self._names = OrderedDict()            # (entity version, norm) -> {type: frozenset(qids)}
         self._labels = OrderedDict()           # (entity version, qid) -> label or None
         self._rates = OrderedDict()            # (world version, columns, dates) -> rows
         self._rates_bytes = 0
@@ -370,53 +362,6 @@ class Knowledge:
                 with request_timing.span("prepare_base"):
                     base = self._base = BaseImage.build(world)
         return base
-
-    # ---- exact names ----
-    def names_by_type(self, norms):
-        """{norm: {type: {qid}}} for the normalized names in ``norms`` that name a world entity exactly. A name is
-        read from PostgreSQL once per entity version; a question's words repeat across turns."""
-        norms = sorted({n for n in norms if n})
-        if not norms:
-            return {}
-        _world, entity = self.versions()
-        found, missing = {}, []
-        with self._lock:
-            for norm in norms:
-                hit = self._names.get((entity, norm))
-                if hit is None:
-                    missing.append(norm)
-                else:
-                    self._names.move_to_end((entity, norm))
-                    if hit:
-                        found[norm] = hit
-        if missing:
-            from engine.pg import _pg
-            rows = {}
-            connection = _pg()
-            try:
-                cursor = connection.cursor()
-                cursor.execute('SELECT norm, type, qid FROM knowledgebase."words" '
-                               'WHERE norm = ANY(%s) AND qid IS NOT NULL', (missing,))
-                for norm, type_, qid in cursor.fetchall():
-                    rows.setdefault(norm, {}).setdefault(type_, set()).add(qid)
-            finally:
-                connection.close()
-            request_timing.count("names_read", len(missing))
-            with self._lock:
-                for norm in missing:
-                    value = {type_: frozenset(qids) for type_, qids in rows.get(norm, {}).items()}
-                    self._names[(entity, norm)] = value
-                    if value:
-                        found[norm] = value
-                while len(self._names) > NAMES_CACHE_ENTRIES:
-                    self._names.popitem(last=False)
-        return {norm: {type_: set(qids) for type_, qids in types.items()} for norm, types in found.items()}
-
-    # ---- fuzzy question words ----
-    def nearest(self, vector, type_):
-        """(qid, cosine) of the ``type_`` entity whose name is nearest ``vector``, exactly, for the small types;
-        (None, -1.0) otherwise."""
-        return self.base().nearest(vector, type_)
 
     # ---- labels ----
     def labels(self, qids, database=None):
@@ -512,13 +457,12 @@ def read_labels(qids):
 
 class BaseImage:
     """The knowledgebase tables every request database starts from, as one serialized SQLite database, with the
-    column catalog of every knowledgebase table and the small types' name vectors."""
+    column catalog of every knowledgebase table."""
 
-    def __init__(self, version, image, catalog, vectors):
+    def __init__(self, version, image, catalog):
         self.version = version
         self.image = image                  # bytes of the serialized database
         self.catalog = catalog              # table -> ((column, PostgreSQL type), ...) in column order
-        self._vectors = vectors             # type -> (qids, unit matrix)
 
     @classmethod
     def build(cls, version):
@@ -561,36 +505,12 @@ class BaseImage:
                 "ORDER BY qid, is_primary IS TRUE DESC, canonical = props->>'name' IS TRUE DESC, id")
             database.execute('CREATE TABLE "_labels" ("qid" TEXT PRIMARY KEY, "label" TEXT)')
             database.executemany('INSERT INTO "_labels" VALUES (?, ?)', cursor.fetchall())
-            cursor.execute('SELECT type, qid, embedding::text FROM knowledgebase."words" '
-                           'WHERE type = ANY(%s) AND qid IS NOT NULL AND embedding IS NOT NULL '
-                           'ORDER BY type, qid, id', (list(SMALL_TYPES),))
-            grouped = {}
-            for type_, qid, text in cursor.fetchall():
-                grouped.setdefault(type_, ([], []))
-                grouped[type_][0].append(qid)
-                grouped[type_][1].append(np.asarray(json.loads(text), dtype=np.float32))
-            vectors = {}
-            for type_, (qids, rows) in grouped.items():
-                matrix = np.vstack(rows)
-                matrix /= np.maximum(np.linalg.norm(matrix, axis=1, keepdims=True), 1e-9)
-                vectors[type_] = (qids, matrix)
             database.commit()
             image = database.serialize()
             database.close()
         finally:
             connection.close()
-        return cls(version, image, catalog, vectors)
-
-    def nearest(self, vector, type_):
-        entry = self._vectors.get(type_)
-        if entry is None:
-            return None, -1.0
-        qids, matrix = entry
-        query = np.asarray(vector, dtype=np.float32)
-        query = query / max(float(np.linalg.norm(query)), 1e-9)
-        scores = matrix @ query
-        best = int(np.argmax(scores))          # the first of equal scores: rows are ordered by qid, then id
-        return qids[best], float(scores[best])
+        return cls(version, image, catalog)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -724,7 +644,6 @@ class RequestDatabase:
         self._program = None                 # (workbook identity, the own-data path's tables on this database)
         self._answers = {}                   # (workbook identity, question) -> the own-data path's answer
         self._linker = None                  # the world layer's builder of the request's links (link_with)
-        self.world_linked = False            # that builder reads the knowledgebase: the path sees what the tables reach
         self._links = {}                     # workbook identity -> the request's links
         self._connected = {}                 # (workbook identity, currency) -> (identity, preparation) connected
         self._tables = {}                    # main table -> fingerprint of the rows loaded into it
@@ -734,7 +653,6 @@ class RequestDatabase:
         self._reached = {}                   # knowledgebase table -> qids of the rows it holds
         self._labels = {}                    # qid -> label from the preparations
         self._rates = (set(), set())         # (days, columns) the exchange_rate table holds
-        self._cities = None                  # (qids, unit matrix) of the city names the preparations matched
         self._words = False                  # input_words exists in main
         self.connection.execute("ATTACH DATABASE ':memory:' AS knowledgebase")
         if base is not None:
@@ -823,14 +741,12 @@ class RequestDatabase:
         database holds none and reads nothing stored."""
         return self._base is not None
 
-    def link_with(self, linker, world=False):
+    def link_with(self, linker):
         """Have ``linker(tables)`` build the request's links (RequestLinks) when the own-data path first reads a
         workbook of the request. The world layer registers it for a served request (engine/knowledge_bridges.py
-        link_request, ``world``: its links hold what the tables reach in the knowledgebase, read beside the upload's
-        own columns, so the reader's decided reading is the answer, engine/routing.py reader_decides); a database with none (an
-        evaluator's scratch database) reads its workbook unconnected."""
+        link_request: its links hold what the tables reach in the knowledgebase, read beside the upload's own columns);
+        a database with none (an evaluator's scratch database) reads its workbook unconnected."""
         self._linker = linker
-        self.world_linked = bool(world)
 
     def links(self, key, tables):
         """The request's links for the workbook ``key`` of ``tables``, built once per request; None without a linker. The
@@ -865,17 +781,20 @@ class RequestDatabase:
         self.connection.commit()
 
     def word_vectors(self, texts):
-        """The unit bge-m3 vectors of ``texts`` (float32 rows, in order): those input_words holds, the rest encoded
-        (WORD_ENCODER: the stock reader's) and held there."""
+        """The unit vectors of ``texts`` (float32 rows, in order) from the deployment's source: those input_words holds,
+        the rest encoded (WORD_ENCODER: the stock reader's) and held there. A held vector of another width is another
+        source's (a request database kept before the source changed) and is encoded again."""
+        from engine.program.stock import stock_reader
         self._words_table()
         texts = [str(text) for text in texts]
         distinct = list(dict.fromkeys(texts))
+        width = stock_reader().dim
         held = {}
         for start in range(0, len(distinct), 500):
             part = distinct[start:start + 500]
-            held.update((text, np.frombuffer(blob, dtype=np.float32)) for text, blob in self.connection.execute(
+            held.update((text, vector) for text, blob in self.connection.execute(
                 f'SELECT "text", "vector" FROM main.{_q(INPUT_WORDS)} WHERE "vector" IS NOT NULL AND "text" IN ({",".join("?" * len(part))})',
-                part).fetchall())
+                part).fetchall() for vector in (np.frombuffer(blob, dtype=np.float32),) if vector.size == width)
         missing = [text for text in distinct if text not in held]
         if missing:
             with request_timing.span("input_words"):
@@ -940,7 +859,6 @@ class RequestDatabase:
         for table_name, block in preparation.reached.items():
             self.add_reached(table_name, block, commit=False)
         self._labels.update(preparation.labels)
-        self._cities = None
         self.connection.commit()
 
     def add_reached(self, table_name, block, labels=None, commit=True):
@@ -965,26 +883,6 @@ class RequestDatabase:
             ([row[i] for i in kept] for row in fresh))
         if commit:
             self.connection.commit()
-
-    def nearest_city(self, vector):
-        """(qid, cosine) of the city name nearest ``vector`` among the names the request's tables matched."""
-        if self._cities is None:
-            names = sorted({(norm, qid): row for preparation in self._prepared.values()
-                            for norm, qid, row in preparation.cities}.items())
-            if names:
-                matrix = np.vstack([row for _key, row in names]).astype(np.float32)
-                matrix /= np.maximum(np.linalg.norm(matrix, axis=1, keepdims=True), 1e-9)
-                self._cities = ([qid for (_norm, qid), _row in names], matrix)
-            else:
-                self._cities = ([], None)
-        qids, matrix = self._cities
-        if matrix is None:
-            return None, -1.0
-        query = np.asarray(vector, dtype=np.float32)
-        query = query / max(float(np.linalg.norm(query)), 1e-9)
-        scores = matrix @ query
-        best = int(np.argmax(scores))
-        return qids[best], float(scores[best])
 
     def labels(self, qids):
         out = {qid: self._labels[qid] for qid in qids if qid in self._labels}
@@ -1119,18 +1017,18 @@ def current_database():
 
 
 def encode_words(texts):
-    """The unit bge-m3 vectors of ``texts`` (float32 rows): the stock reader's (engine/program/stock.py)."""
+    """The unit vectors of ``texts`` (float32 rows): the stock reader's, the deployment's source (engine/program/stock.py)."""
     from engine.program.stock import stock_reader
     return stock_reader().encode(list(texts))
 
 
-# What encodes the request's words (input_vectors): the stock reader's bge-m3. The key head's trainer reads its store of
+# What encodes the request's words (input_vectors): the stock reader's source. The key head's trainer reads its store of
 # bge-m3 vectors through it (training/keys/features.py), and a hermetic test its recorded vectors (tests/recorded.py).
 WORD_ENCODER = encode_words
 
 
 def input_vectors(texts):
-    """The unit bge-m3 vectors of ``texts``, cells and names of the request's tables, as engine/relations.py reads keys:
+    """The unit vectors of ``texts``, cells and names of the request's tables, as engine/relations.py reads keys:
     held in the request database's input_words (RequestDatabase.word_vectors), WORD_ENCODER's outside one."""
     database = _DATABASE.get()
     if database is not None:
@@ -1504,9 +1402,6 @@ class TablePreparation:
         # What a question read later and kept with the preparation in this process: the nearest names of a
         # non-geographic column's cells that matched no name exactly (KnowledgeQuery._nongeo_matches).
         self.extras = {}
-        # (norm, qid, vector) of the city names the cells matched, for a question's fuzzy city words
-        self.cities = [(norm, qid, np.frombuffer(base64.b64decode(vector), dtype=np.float16).astype(np.float32))
-                       for norm, qid, vector in record.get("cities", ())]
         self.record = record
 
     def encode(self):
@@ -1519,12 +1414,8 @@ class TablePreparation:
 
     def size(self):
         if getattr(self, "_size", None) is None:
-            self._size = len(json.dumps(self.record, default=str)) + 2048 * len(self.cities)
+            self._size = len(json.dumps(self.record, default=str))
         return self._size
-
-
-def encode_city_vector(vector):
-    return base64.b64encode(np.asarray(vector, dtype=np.float16).tobytes()).decode("ascii")
 
 
 class Preparations:
@@ -1826,12 +1717,13 @@ def vectors_key(tables) -> str:
 
 
 def vectors_version() -> str:
-    """The record format and the stock model's pinned files (weights_manifest.json base_models): vectors of another
-    model are encoded again."""
+    """The record format and the deployment's vector source (engine/program/stock.py vector_name), with a local
+    model's pinned files (weights_manifest.json base_models): vectors of another source are encoded again."""
     from engine.config import DATA_DIR
-    from engine.program.stock import STOCK_BACKBONE
+    from engine.program.stock import vector_name
+    name = vector_name()
     manifest = json.loads((Path(DATA_DIR) / "weights_manifest.json").read_text(encoding="utf-8"))
-    pinned = json.dumps(manifest["base_models"][STOCK_BACKBONE], sort_keys=True)
+    pinned = json.dumps({"source": name, "files": manifest.get("base_models", {}).get(name)}, sort_keys=True)
     return f"vectors|{VECTORS_FORMAT}|{hashlib.sha256(pinned.encode('utf-8')).hexdigest()[:16]}"
 
 

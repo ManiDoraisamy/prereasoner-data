@@ -180,7 +180,8 @@ def ledger_of(world, capture, recorded, book, tables, as_of, verdicts) -> tuple[
                                     "entity": None if entity is None else {"label": entity.label, "table": entity.entity_table,
                                                                            "matched": entity.matched}})
             probabilities = key_probabilities(norm)
-            threshold = key_head().threshold
+            head = key_head()                   # None in the Gemini Embedding 2 bundle: the Decisions API decides keys
+            threshold = None if head is None else head.threshold
             pairs, matrix = key_pairs(norm) if links.keys else ([], None)
             referring = {(child.table, child.name, parent.table, parent.name): float(row[FEATURES.index("child_reference")])
                          for (child, parent), row in zip(pairs, matrix if matrix is not None else [])}
@@ -192,7 +193,7 @@ def ledger_of(world, capture, recorded, book, tables, as_of, verdicts) -> tuple[
                 verdict = verdicts.get((workbook, child.lower(), link.column.lower(), parent.lower(), link.other_column.lower()))
                 keys.append({"book": str(book), "tab": link.tab, "column": link.column, "other_tab": link.other_tab,
                              "other_column": link.other_column, "head": None if p is None else round(p, 4),
-                             "by": "head" if p is not None and p >= threshold else "decisions",
+                             "by": "head" if p is not None and threshold is not None and p >= threshold else "decisions",
                              "child_reference": referring.get((child, link.column, parent, link.other_column)),
                              "mapped": bool(link.mapping), "verdict": verdict})
             misses = recorded.misses - before

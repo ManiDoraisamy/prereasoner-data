@@ -443,15 +443,15 @@ def test_legacy_tenant_schemas_are_adopted_by_the_serving_role():
 
 def test_serving_guard_consults_the_catalog_instead_of_skipping():
     """Regression for the observed gap: a world table with no per-row updated_at produced NO
-    freshness signal at all — the guard simply did not run."""
+    freshness signal at all — the guard simply did not run. An answer converted at the knowledgebase's exchange rates
+    reads the maintenance catalog (engine/knowledge_query.py KnowledgeQuery.serve)."""
     import pathlib
+    kq = pathlib.Path("engine/knowledge_query.py").read_text(encoding="utf-8")
+    assert '_table_freshness(database.connection, "exchange_rate", as_of)' in kq, \
+        "a converted answer must consult the catalog"
     kt = pathlib.Path("engine/knowledge_tables.py").read_text(encoding="utf-8")
-    assert "_table_freshness(con, ft, as_of)" in kt, "the no-updated_at branch must consult the catalog"
-    guard = kt[kt.index("FRESHNESS GUARD"):]
-    guard = guard[:guard.index("if world_rate")]
-    assert "else:" in guard, "the missing-updated_at case must be handled, not fall through"
-    freshness = kt[kt.index("def _table_freshness"):kt.index("def _connect")]
-    # The guard runs inside serve()'s try, where an exception costs the user their answer, so the
+    freshness = kt[kt.index("def _table_freshness"):kt.index("def _days")]
+    # The guard runs inside serve(), where an exception costs the user their answer, so the
     # catalog read must tolerate a database that predates the migration WITHOUT raising.
     assert 'has_table("schedule", "knowledgebase")' in freshness, "must probe before selecting"
     # It must also read through the request's database the query already holds (engine/prepared.py), which

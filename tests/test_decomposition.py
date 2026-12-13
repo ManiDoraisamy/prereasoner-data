@@ -24,7 +24,7 @@ from engine.deterministic import (
     ViewValue,
 )
 from engine.deterministic.context import analysis_execution_context
-from engine.knowledge_compose import ComposedKnowledgeQuery
+from engine.knowledge import KnowledgeReasoner
 from engine.sql_ast import (
     Aggregate,
     ColumnRef,
@@ -348,25 +348,27 @@ def test_a_fused_answer_shows_the_sheets_spelling_of_a_folded_key():
         assert shown_output(plan, ["value", "n"], [("delta", 1)], []) == (["value", "n"], [("delta", 1)])
 
 
-def test_failed_compound_probe_cannot_authorize_a_partial_composed_answer():
+def test_failed_compound_probe_cannot_authorize_a_partial_answer():
     planner = Mock()
     planner.ingest.side_effect = RuntimeError("planner unavailable")
     _reject(lambda: search_probe(planner, [], "question"))
-    host = ComposedKnowledgeQuery.__new__(ComposedKnowledgeQuery)
-    host.qw = planner
-    host._composed = Mock(return_value=True)
-    host._run_engine = Mock(side_effect=AssertionError("partial answer executed"))
+    # A decomposition the engine rejects is the bounded clarification: no leaf runs, nothing partial is answered.
+    planner = Mock()
+    planner.ingest.return_value = ([], [])
+    planner.schema.return_value = (None, None, None)
+    reasoner = KnowledgeReasoner.__new__(KnowledgeReasoner)
+    reasoner.qw = planner
     with (
         analysis_execution_context(None, "c_" + "7" * 32),
         patch(
-            "engine.decomposition.search_probe",
+            "engine.decomposition.build_decomposed_plan",
             side_effect=DecompositionError("internal planner failure"),
         ),
     ):
-        response = host.serve([], "question", "c_" + "7" * 32)
-    assert response["clarify"] and not response.get("result")
+        response = reasoner._decomposed([], "question", {"parts": []})
+    assert response["clarify"] and not response.get("result") and response["decomposition_rejected"]
     assert "internal" not in response["reason"]
-    host._run_engine.assert_not_called()
+    planner.execute.assert_not_called()
     planner.serve.assert_not_called()
 
 
@@ -615,7 +617,7 @@ TESTS = [
     test_an_answer_grain_cannot_repeat_one_physical_dimension,
     test_store_columns_a_key_connects_bind_by_the_column_they_hold,
     test_a_fused_answer_shows_the_sheets_spelling_of_a_folded_key,
-    test_failed_compound_probe_cannot_authorize_a_partial_composed_answer,
+    test_failed_compound_probe_cannot_authorize_a_partial_answer,
 ]
 
 

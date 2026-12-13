@@ -1,26 +1,5 @@
 {
-  "base_models": {
-    "bge-m3": {
-      "files": {
-        "config.json": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa",
-        "pytorch_model.bin": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
-        "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
-        "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
-        "tokenizer.json": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08",
-        "tokenizer_config.json": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
-      },
-      "note": "stock bge-m3, the Decisions path's stock reading (engine/program/stock.py): its hub id and revision are engine/named/backbone.py BACKBONES['bge-m3']; the Dockerfile bakes exactly these files into the image from the hub at that revision and checks them against these hashes; loaded offline at startup"
-    }
-  },
   "committed_artifacts": {
-    "kb_table_head.json": {
-      "note": "tracked in git; the typed column head's types, thresholds, order, tables and provenance (training/kb_tables)",
-      "sha256": "daf7aff0377d9fd4a62410b2a3d251ae00e46ff60613fb070b5fff8b7e9a7211"
-    },
-    "key_head.json": {
-      "note": "tracked in git; the key head's trees, threshold and provenance (engine/relations.py, training/keys)",
-      "sha256": "a8219a12fdc7222d48dec0877e7e2da2f072e5b61964766622c2d8416bc08c77"
-    },
     "mark.json": {
       "note": "tracked in git; the mark formula's weights, cuts and provenance (engine/program/mark.py, training/marks)",
       "sha256": "c86f7455edf7eafc3bb05a0c52dcaf460a3288e95c92d81ac3c9979e8b8efbf7"
@@ -28,19 +7,16 @@
     "sheet_line_model.json": {
       "note": "tracked in git (not fetched); the sheet compiler's header decision, installed only by training/sheet/promote.py",
       "sha256": "ea2338b493f03a3643c5bc0488979c402673e69f9ef21b126adc2bd121f369c4"
+    },
+    "stock_scale.json": {
+      "note": "tracked in git; the stock reading's similarity scale for its vector source (engine/program/stock.py, training/vectors/scale.py)",
+      "sha256": "506da7a4ebf4126b2e5065f9c43cf1cf4ce0856277877562efca75318421fd22"
     }
   },
   "files": {
-    "anchor_assignment.npz": "8b529b8f71c0c8a7997230ef536e0aad5843a7c83e18dac5c3bc22a25354f788",
-    "encoder.pt": "53fd3d37c64525be45a372d487b3e4f1e7f39b13fdccb8c9eaacf89e22c953b2",
-    "encoder_meta.pt": "0ce503fd3939bf402da992ba05d4605072d08f24f21788a08316809480f3a5cb",
-    "kb_table_head.npz": "e9a2c57bc76cabede49197c3ac663affc6a9e63b799a2af95557b5bea96f6347",
-    "kb_words/scale.npy": "53727fd1dbb348d39fe60c5798cc6650d8293ae4b1d6dd41c5751f01d4e83637",
-    "kb_words/vectors.npy": "bf07cd793d9fcfd8ae82a54a60244512b7fb78390c7ec237c3df9479f98ba800",
-    "kb_words/words.json": "279da3a5a519517784a2d5c09f8d69ccad5fcc81dca647dfb47d69258ebae289",
-    "primitives.npz": "2daecaa89b465dafd65a22427ca144a97018d82a9bf192120bfef5e5366d7ebc",
-    "qwen_lora/adapter_config.json": "9e9d1bb22602d4cb1a01b48af9d8ecb460a6c3dfe1320f6840727bdfb086e266",
-    "qwen_lora/adapter_model.safetensors": "1ef13f8bf69b6e51d6e2a61d7170a82f32bb6cfb393e7542d28b7bb447c51ce4"
+    "kb_words/scale.npy": "01c145f4aaa2540d362bcf502fc5776ff2b47858ff04d6c715344e93c65a7197",
+    "kb_words/vectors.npy": "71b4e9abee2f2a96660e6a172fe1d6ad9f2d63aead762496265bbda5eebac56e",
+    "kb_words/words.json": "6728a16cad66c1e6ffbd81cd3160e8c6e1e9055dad6f340ec1dfae12bc5080fa"
   },
   "repository": "prereasoner/prereasoner-weights",
   "revision": "6b13f1f25ecdd84bf0058b3a650e7db8eee25a77",

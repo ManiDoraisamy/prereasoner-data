@@ -5,34 +5,19 @@ it (``table_grid``). ``TableQuery.select_query`` is the one own-data selection: 
 workbook, answered by the Decisions path (engine/program/answer.py: closed questions over options the engine built, the
 decoder's programs, one choice), every candidate a typed SQL AST (engine/program/lowering.py) run on the request's SQLite
 database (engine/prepared.py). ``TableQuery.serve`` runs the chosen one and builds the response; the foreign keys
-(engine.relations), the schema records and the per-layer readout (``analyze``) describe the upload to the world routes
-and the /dimension view.
-
-TableQuery does NOT load its own encoder: in the serving closure it is always composed under the unified
-encoder overlay (engine.knowledge_query.load_encoder shares device/alloc/nc/dims/sid/thr/model/nL/tok/qwen/hdim onto
-it), so the ONE trained model drives every path.
+(engine.relations) and the schema records, read from the cells, describe the upload to the request's links
+(engine/knowledge_bridges.py) and the calculation registry. TableQuery holds no model of its own.
 """
 from __future__ import annotations
 import csv as _csv
 import io
 import re
-import threading
-from functools import wraps
-from pathlib import Path
-
-import numpy as np
-
-from engine import request_timing
-from engine.config import DATA_DIR, BASE_MODEL_ID as MODEL_ID  # noqa: F401 - public compatibility export
-from engine.fk_edges import edges
 from engine.numeric import parse_decimal, wire_decimal, wire_rows, observed_numeric_affinity, stored_as_numbers, has_integer_padding
 from engine.relations import relate
 from engine.request_validation import canonical_table_name
 from engine.column_names import canonical_columns
 from engine.sheet.payload import INDENT_LEVEL
 
-MAX_ROWS, MAX_LEN = 12, 48
-_ENCODE_CACHE_LOCK = threading.Lock()                    # TableQuery._encode: concurrent questions share the caches
 FORBID =re.compile(r"\b(insert|update|delete|drop|alter|create|attach|detach|pragma|replace|truncate|vacuum|with)\b", re.I)
 _QUOTE_ENDS = {"'": "'", '"': '"', "`": "`", "[": "]"}
 
@@ -70,19 +55,6 @@ def bare_sql(sql: str) -> str | None:
             out.append(character)
             at += 1
     return "".join(out)
-
-
-def _torch_no_grad(function):
-    """Import torch only when a model-backed method is actually invoked."""
-
-    @wraps(function)
-    def wrapped(*args, **kwargs):
-        import torch
-
-        with torch.no_grad():
-            return function(*args, **kwargs)
-
-    return wrapped
 
 
 def qident(s):
@@ -130,14 +102,6 @@ def _fk_endpoint(fk, side):
     return values[0] if len(values) == 1 else values
 
 
-def affinity(struct):
-    if "is_num" in struct:
-        return "REAL" if "num_frac" in struct else "INTEGER"
-    if "is_bool" in struct:
-        return "INTEGER"
-    return "TEXT"
-
-
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}([ T].+)?$")      # ISO dates (sort + substr-year safe as TEXT)
 # The planner's reply when no candidate reads the question (engine/answer_presentation.UNREAD_REPLY).
 NO_CANDIDATE = "planner: no valid AST candidate"
@@ -146,40 +110,6 @@ PROGRAM_MODEL = "engine - Decisions path: closed questions over the sheet's prog
 
 def name_words(name):
     return [w for w in re.split(r"[^a-z0-9]+", str(name).lower()) if w]
-
-
-def wmatch(tok, w):
-    """plural-insensitive word match: emails->email, countries->country, cities->city."""
-    return (tok == w or tok == w + "s" or (tok.endswith("s") and tok[:-1] == w)
-            or (tok.endswith("ies") and w.endswith("y") and tok[:-3] == w[:-1]))
-
-
-# ---------- CSV parsing + dim labels (shared readout helpers) ----------
-LABEL = {  # explicit dims for the analyze view; other families fall back to dim_label()
-    "is_str": ("📄", "text", "#22a06b"), "is_num": ("🔢", "number", "#3b82f6"), "num_frac": ("➗", "decimal", "#6366f1"),
-    "is_time": ("📅", "date/time", "#8b5cf6"), "is_bool": ("☑", "boolean", "#e0840a"), "is_enum": ("🏷️", "category", "#0ea5e9"),
-    "is_key": ("🔑", "key", "#caa011"), "is_ref": ("🔗", "reference", "#0891b2"), "currency": ("💲", "currency", "#16a34a"),
-    "nsmcat_person": ("🧑", "person·nsm", "#b45309"), "nsmcat_play": ("💬", "action·nsm", "#b45309"),
-    "nsmcat_tag": ("🏷️", "kind·nsm", "#b45309"), "nsmcat_abacus": ("🧮", "quantity·nsm", "#b45309"),
-    "nsmcat_chain": ("⛓️", "logic·nsm", "#b45309"), "nsmcat_scales": ("⚖️", "value·nsm", "#b45309"),
-    "nsmcat_be": ("🟰", "being·nsm", "#b45309"), "nsmcat_clock": ("🕐", "time·nsm", "#b45309"), "nsmcat_pin": ("📍", "place·nsm", "#b45309"),
-    "pos_NUM": ("🔢", "number", "#3b82f6"), "pos_NOUN": ("📛", "noun", "#0ea5e9"), "pos_PROPN": ("🔠", "proper noun", "#7c3aed"),
-    "pos_ADJ": ("🎨", "adjective", "#db2777"), "pos_VERB": ("🏃", "verb", "#16a34a"), "pos_ADV": ("⏩", "adverb", "#65a30d"),
-    "pos_SYM": ("➕", "symbol", "#6b7280"),
-    "ner_DATE": ("📅", "date", "#8b5cf6"), "ner_CARDINAL": ("#️⃣", "count", "#2563eb"), "ner_ORG": ("🏢", "org", "#0891b2"),
-    "ner_MONEY": ("💲", "money", "#16a34a"), "ner_GPE": ("📍", "place", "#dc2626"), "ner_PERSON": ("🧑", "person", "#d97706"),
-    "ner_PERCENT": ("％", "percent", "#0d9488"), "ner_TIME": ("🕐", "time", "#9333ea"), "ner_FAC": ("🏛️", "facility", "#0369a1"),
-}
-
-
-def dim_label(dim):
-    if dim in LABEL:
-        return LABEL[dim]
-    if dim.startswith("nsm_"):
-        return ("✦", dim[4:].replace("_", " ") + "·nsm", "#7c3aed")   # NSM prime
-    if dim.startswith("ace_"):
-        return ("◆", dim[4:].replace("_", " "), "#c026d3")            # ACE common-noun class (entity type)
-    return ("•", dim, "#888")
 
 
 def _typed(v):
@@ -324,87 +254,8 @@ def table_from_rows(name, columns, rows):
 
 
 class TableQuery:
-    def __init__(self, deploy_dir=DATA_DIR):
-        # DEFERRED encoder: the serving closure never runs TableQuery standalone — engine.knowledge_query's
-        # load_encoder OVERLAYS the trained encoder onto this instance right after construction (shared refs:
-        # device/alloc/nc/dims/sid/thr/model/nL/tok/qwen/hdim — ONE model in memory). Nothing model-shaped is loaded
-        # here, so startup does not pay for weights that would be immediately replaced.
-        self.deploy_dir = Path(deploy_dir)
-        self.alloc = None
-        self.nc = None
-        self.dims = []
-        self.sid = {}
-        self.thr = {}
-        self.model = None
-        self.nL = None
-        self.tok = None
-        self.qwen = None
-        self.hdim = None
-        self.device = "cpu"                                  # load_encoder sets the serving device
-
-    # ---------- encoding ----------
-    # The vector for a text depends only on the text and the loaded weights, so encoded texts are
-    # cached on the instance that holds those weights (a new overlay instance starts empty — correct
-    # invalidation by construction). Measured on the serve path before this cache existed: 49-70
-    # texts per request, only 19 unique — column names encoded 5-8x within ONE turn and re-encoded
-    # identically on every follow-up, at 3.5-5.4s per production request. Bounded LRU; ~hdim floats
-    # per entry. Questions run in parallel, so its reads, writes and evictions hold _ENCODE_CACHE_LOCK
-    # (one request's move_to_end raced another's eviction); the forward pass runs outside it.
-    _ENCODE_CACHE_CAP = 8192
-
-    @_torch_no_grad
-    def _encode_batch(self, texts):
-        """The raw forward pass, uncached, texts packed without padding (engine/encoder.py). Callers go through
-        `_encode`."""
-        from engine.encoder import pooled_vectors
-        if not texts:
-            return np.zeros((0, self.hdim), np.float32)
-        return pooled_vectors(self.qwen, self.tok, texts, MAX_LEN, self.device).cpu().numpy().astype(np.float32)
-
-    def _encode(self, texts):
-        if self.qwen is None:
-            raise RuntimeError("no encoder loaded — TableQuery must be overlaid with the trained encoder "
-                               "(engine.knowledge_query.load_encoder / engine.encoder_overlay.EncoderQuery)")
-        from collections import OrderedDict
-        cache = self.__dict__.setdefault("_encode_cache", OrderedDict())
-        request_timing.count("encode_texts", len(texts))
-        out = np.zeros((len(texts), self.hdim), np.float32)
-        miss_at = []                                       # positions whose text was not cached
-        with _ENCODE_CACHE_LOCK:
-            for i, t in enumerate(texts):
-                vec = cache.get(t)
-                if vec is not None:
-                    cache.move_to_end(t)
-                    out[i] = vec
-                else:
-                    miss_at.append(i)
-        if miss_at:
-            uniq = list(dict.fromkeys(texts[i] for i in miss_at))   # a text may repeat WITHIN one call
-            request_timing.count("encode_miss", len(uniq))
-            with request_timing.span("encode"):
-                fresh = self._encode_batch(uniq)
-            by_text = {t: fresh[j] for j, t in enumerate(uniq)}
-            for i in miss_at:
-                out[i] = by_text[texts[i]]
-            with _ENCODE_CACHE_LOCK:
-                for t, vec in by_text.items():
-                    cache[t] = vec.copy()                  # own copy — callers may mutate `out` rows
-                while len(cache) > self._ENCODE_CACHE_CAP:
-                    cache.popitem(last=False)
-        return out
-
-    @_torch_no_grad
-    def _layers(self, units, x):
-        import torch
-
-        E = edges(units); S = len(units)
-        outs = self.model.forward_layers(torch.from_numpy(x)[None], torch.from_numpy(E)[None],
-                                         torch.zeros(1, S, dtype=torch.bool))
-        return [o[0].detach().numpy() for o in outs]
-
-    def _fires(self, vec, fam, thr=0.5):
-        return [d["name"].split("_", 1)[1] for d in self.dims
-                if d["family"] == fam and vec[d["dim_id"]] >= self.thr.get(d["name"], thr)]
+    """The own-data reader over a request's tables. It holds no model: the schema it builds is read from the cells,
+    and the Decisions path (engine/program/answer.py) reads the question."""
 
     # ---------- ingest + schema ----------
     def ingest(self, tables, explicit_fks=()):
@@ -413,85 +264,43 @@ class TableQuery:
         g = relate(norm, explicit_fks=explicit_fks)
         return g["tables"], g["fks"]
 
-    def _schema_name_units(self, tables, fks):
-        """One name-only schema unit per (table, column), GLOBAL col index, ref=(to_table,to_col) on FK cols."""
-        ref_of = {}
-        for fk in fks:
-            from_cols = _fk_columns(fk, "from")
-            to_cols = _fk_columns(fk, "to")
-            ref_of.update({
-                (fk["from_table"], from_col): (fk["to_table"], to_col)
-                for from_col, to_col in zip(from_cols, to_cols)
-            })
-        units, colidx = [], {}
-        for t in tables:
-            for c in t["columns"]:
-                colidx[(t["name"], c)] = len(colidx)
-                units.append({"text": str(c), "group": "schema", "kind": "name", "table": t["name"],
-                              "col": colidx[(t["name"], c)], "colname": c, "row": -1,
-                              "ref": ref_of.get((t["name"], c))})
-        return units, colidx
-
     def schema(self, tables, fks):
-        """The planner's schema of the tables: one record per column (its encoder reading, affinity and
-        values), the global column index, and the tables by name. Built once for equal tables
-        (`relations.memoized`): each record and mapping is the caller's own copy."""
+        """The planner's schema of the tables: one record per column (its affinity, whether it holds ISO dates, its
+        values), the global column index, and the tables by name. Built once for equal tables (`relations.memoized`):
+        each record and mapping is the caller's own copy."""
         from engine.relations import content_key, memoized, table_cells
         sch, colidx, tablemap = memoized(
-            "planner_schema", lambda: (id(self.model), content_key(tables), repr(fks)),
-            lambda: self._schema(tables, fks), table_cells(tables))
+            "planner_schema", lambda: (content_key(tables), repr(fks)),
+            lambda: self._schema(tables), table_cells(tables))
         return [dict(column) for column in sch], dict(colidx), dict(tablemap)
 
-    def _schema(self, tables, fks):
-        units, colidx = self._schema_name_units(tables, fks)
-        x = self._encode([u["text"] for u in units])
-        final = self._layers(units, x)[-1]
-        pos = {(u["table"], u["colname"]): i for i, u in enumerate(units)}
-        sch = []
+    @staticmethod
+    def _schema(tables):
+        """Each column's record, read from its cells alone: numbers keep the affinity their stored values have
+        (``observed_numeric_affinity``); a column of booleans is INTEGER, as SQLite stores them; any other column,
+        and an empty one, is TEXT, so notes or formula errors among numbers never become missing numbers."""
+        sch, colidx = [], {}
         for t in tables:
             rowdicts = [dict(zip(t["columns"], r)) for r in t["rows"]]
             for c in t["columns"]:
-                i = pos[(t["name"], c)]; vec = final[i]
-                struct = {d["name"] for d in self.dims if d["family"] == "struct" and vec[d["dim_id"]] >= 0.5}
-                ace = sorted(((dim_label(d["name"])[1], vec[d["dim_id"]]) for d in self.dims if d["family"] == "ace"),
-                             key=lambda z: -z[1])
+                colidx[(t["name"], c)] = len(colidx)
                 vals = [rd.get(c) for rd in rowdicts]
                 ne = [v for v in vals if v is not None and str(v).strip() != ""]
                 if stored_as_numbers(ne):
                     aff = observed_numeric_affinity(ne)
-                elif ne and not all(isinstance(v, bool) for v in ne):
-                    # A learned numeric label cannot turn notes or formula errors
-                    # into missing numbers. Keep the cells and prevent arithmetic
-                    # on this column; other columns and row counts remain usable.
-                    aff = "TEXT"
+                elif ne and all(isinstance(v, bool) for v in ne):
+                    aff = "INTEGER"
                 else:
-                    aff = affinity(struct)
-                sch.append({"table": t["name"], "name": str(c), "idx": colidx[(t["name"], c)], "struct": struct,
-                            "affinity": aff, "ace": [lb for lb, s in ace[:3] if s >= 0.4],
+                    aff = "TEXT"
+                sch.append({"table": t["name"], "name": str(c), "idx": colidx[(t["name"], c)], "affinity": aff,
                             "is_date": bool(ne) and all(DATE_RE.match(str(v).strip()) for v in ne),
-                            "qvec": x[i], "values": vals})
+                            "values": vals})
         return sch, colidx, {t["name"]: t for t in tables}
-
-    def _link(self, qvec, tok, cand_sch, kind="any"):
-        if kind == "num":
-            cand = [c for c in cand_sch if c["affinity"] in ("INTEGER", "REAL")]
-        elif kind == "cat":
-            cand = [c for c in cand_sch if c["affinity"] == "TEXT"]
-        else:
-            cand = list(cand_sch)
-        cand = cand or cand_sch
-        for c in cand:
-            n = c["name"].lower()
-            if tok and (tok == n or tok.rstrip("s") == n.rstrip("s") or tok in n.split()):
-                return c
-        sims = [(c, float(qvec @ c["qvec"] / ((np.linalg.norm(qvec) * np.linalg.norm(c["qvec"])) + 1e-6))) for c in cand]
-        sims.sort(key=lambda z: -z[1])
-        return sims[0][0] if sims and sims[0][1] > 0.3 else None
 
     # ---------- planning ----------
     def select_query(self, question, tables):
         """Choose the query to serve for an own-data question over the request's ``tables``; returns a
-        ``PoolSelection`` (engine/sql_rank.py). This is the one own-data selection: serving, the compose probe,
+        ``PoolSelection`` (engine/sql_rank.py). This is the one own-data selection: serving, the decomposition probe,
         decomposition leaves and the evaluators (the Spider evaluator, the messy benchmark, the dev replay) call it.
 
         The answer comes with its mark, at once and from the engine alone (owner, 2026-11-27: "never ever wait for
@@ -768,59 +577,6 @@ class TableQuery:
         rows = [tuple(row.get(column) for column in columns) for row in shown]
         return columns, rows
 
-    # ---------- analytics (the /dimension per-cell view) ----------
-    def _salient_evo(self, layers, ui):
-        """per-layer evolution dict for unit `ui`, over the DATA families. salient = dims fired at the final
-        layer (ace>=0.4, else >=0.5) U the argmax -> small payload."""
-        fams = {"struct", "nsm_cat", "nsm_prime", "ace"}
-        ddims = [d for d in self.dims if d["family"] in fams]
-        fin = layers[-1][ui]
-        fired = [d["name"] for d in ddims if fin[d["dim_id"]] >= (0.4 if d["family"] == "ace" else 0.5)]
-        amax = max(ddims, key=lambda d: fin[d["dim_id"]])["name"]
-        salient = sorted(set(fired) | {amax})
-        return [{nm: round(float(min(1.0, max(0.0, layers[L][ui][self.sid[nm]]))), 3) for nm in salient}
-                for L in range(self.nL)]
-
-    def analyze(self, table, max_rows=24, table_unit=False):
-        """Per-column + per-cell named-dim readout PER LAYER (the analytics contract), served by the SAME
-        model as the SQL path so the /dimension view shows exactly what the planner reads. Single table.
-        table_unit=True adds ONE table-NAME unit (e.g. "Cities in the World"), wired to its column names by E_COL."""
-        cols = list(table["columns"])
-        rows = [dict(zip(cols, r)) for r in table["rows"][:max_rows]]
-        units = [{"text": str(c), "group": "schema", "kind": "name", "table": table["name"], "col": ci,
-                  "colname": c, "row": -1, "ref": None} for ci, c in enumerate(cols)]
-        cellpos = {}
-        for ri, rd in enumerate(rows):
-            for ci, c in enumerate(cols):
-                v = rd.get(c)
-                if v is None or str(v).strip() == "":
-                    continue
-                cellpos[(ci, ri)] = len(units)
-                units.append({"text": str(v), "group": "schema", "kind": "value", "table": table["name"],
-                              "col": ci, "colname": c, "row": ri, "ref": None})
-        tpos = None
-        if table_unit:                                    # appended LAST so column/value indices above are unchanged
-            tpos = len(units)
-            units.append({"text": str(table["name"]), "group": "schema", "kind": "table", "table": table["name"],
-                          "col": -1, "colname": None, "row": -1, "ref": None})
-        x = self._encode([u["text"] for u in units])
-        layers = self._layers(units, x)
-        columns = [{"name": str(c), "evolution": self._salient_evo(layers, ci)} for ci, c in enumerate(cols)]
-        out_rows = []
-        for ri, rd in enumerate(rows):
-            cells = []
-            for ci, c in enumerate(cols):
-                v = rd.get(c); val = "" if v is None else str(v)
-                ui = cellpos.get((ci, ri))
-                cells.append({"col": str(c), "value": val,
-                              "evolution": self._salient_evo(layers, ui) if ui is not None else []})
-            out_rows.append({"cells": cells})
-        out = {"columns": columns, "rows": out_rows, "cols": [str(c) for c in cols], "n_layers": self.nL,
-               "model": "engine - Qwen encoder + relational model; anchored named-dim readout (same model as multi-table SQL)"}
-        if tpos is not None:
-            out["table_name"] = str(table["name"]); out["table_evolution"] = self._salient_evo(layers, tpos)
-        return out
-
     def serve(self, tables, question, explicit_fks=()):
         """tables: [{name, columns, rows, grid}]. The own-data answer to ``question`` (``select_query``), run on the
         request's database, as the response the web UI, the world layer's delegate and the evaluators read."""
@@ -868,8 +624,10 @@ class TableQuery:
         sql = candidate.sql if candidate is not None else None
         computation = None
         if candidate is not None:
+            # The evidence names the columns as the request names them (``request_named``): the grain a total is
+            # computed per is "bank → country" on "deposits", not c3_f on _t0, and the result's provenance reads it.
             from engine.calculations import describe_computation
-            computation = describe_computation(candidate.query)
+            computation = request_named(describe_computation(candidate.query), selection.catalog)
         response = {
             "question": question,
             "sql": sql,
@@ -887,8 +645,7 @@ class TableQuery:
             } for fk in fks],
             "join": None,
             "schema": [{
-                "table": column["table"], "name": column["name"],
-                "affinity": column["affinity"], "ace": column["ace"],
+                "table": column["table"], "name": column["name"], "affinity": column["affinity"],
             } for column in sch],
             "tokens": [],
             "ast": repr(candidate.query) if candidate is not None else None,
@@ -909,6 +666,12 @@ class TableQuery:
             response['coverage'] = Coverage(True).record()
             if check is None:
                 response["check"] = answer_check(selection, candidate)
+            # The lines the answer leaves out because the cell its link reads matched nothing are said, by name.
+            from engine.program.connected import unmatched
+            index = selection.selected if selection.selected is not None else selection.erred
+            missed = unmatched(selection.catalog, selection.programs[index]) if index is not None and selection.programs else None
+            if missed is not None:
+                response["unmatched"] = missed
             from engine.sql_ast import share_output
             if share_output(candidate.query):
                 response["unit"] = "percent"         # a share of a whole: 0.3 is stated as 30%
@@ -923,10 +686,16 @@ class TableQuery:
             # evidence, never a reason to ask back.
             from engine.calculations import assess_calculations
             from engine.calculations.registry import attach_calculation_evidence
-            assessed = assess_calculations(question, norm, graph, request_named(computation, selection.catalog))
+            # A conversion the path made (``converts``: the request's links read a money column in the currency the
+            # question wants) is certified by the program itself when it reads an amount in that currency
+            # (``converted``), and is recorded so: the answer states its currency (engine/answer_presentation.py
+            # output_currency) and its trail shows the rate's source (StoreNames.provenance).
+            assessed = assess_calculations(question, norm, graph, computation)
+            if selection.converts:
+                assessed = tuple(converted(row, candidate.query, selection.catalog) for row in assessed)
             attach_calculation_evidence(response, tuple(
                 row for row in assessed if row.get("specification") == "currency"
-                and ((row.get("operation") == "convert" and not selection.converts)
+                and ((row.get("operation") == "convert" and (not selection.converts or row.get("status") == "satisfied"))
                      or (row.get("operation") == "filter" and row.get("status") == "satisfied"))))
         from engine.deterministic.context import current_execution_record
         deterministic = current_execution_record()
@@ -940,6 +709,49 @@ class TableQuery:
         elif declined is not None:
             response["decomposition_required"] = declined
         return response
+
+
+def _column_refs(node):
+    """Every ColumnRef a typed query holds."""
+    from dataclasses import fields, is_dataclass
+
+    from engine.sql_ast import ColumnRef
+
+    if isinstance(node, ColumnRef):
+        yield node
+    elif isinstance(node, (tuple, list, frozenset)):
+        for item in node:
+            yield from _column_refs(item)
+    elif is_dataclass(node) and not isinstance(node, type):
+        for field in fields(node):
+            yield from _column_refs(getattr(node, field.name))
+
+
+def read_units(query, catalog) -> frozenset[str]:
+    """The units of the store columns ``query`` reads: the currency of an amount the request's links convert
+    (engine/program/connected.py Conversion), carried through a key as well."""
+    from engine.program.store import position_of, table_id_of
+
+    units = set()
+    for ref in _column_refs(query):
+        held = catalog.by_id.get(table_id_of(ref.table)) if str(ref.table).startswith("_") else None
+        position = position_of(ref.name) if held is not None else None
+        if position is not None and position < len(held.table.columns) and held.table.columns[position].unit:
+            units.add(held.table.columns[position].unit)
+    return frozenset(units)
+
+
+def converted(row, query, catalog):
+    """A currency calculation's record ``row`` as the Decisions path realized it: a conversion into a currency the
+    chosen ``query`` reads its amounts in is satisfied, converted; any other row as the registry assessed it."""
+    target = str(row.get("target") or "").upper()
+    if (row.get("specification") != "currency" or row.get("operation") != "convert" or not target
+            or target not in read_units(query, catalog)):
+        return row
+    kept = {key: value for key, value in row.items()
+            if key not in ("proposal", "available_targets", "unrealized_grouping", "planner_fallback")}
+    return {**kept, "status": "satisfied", "realization": "converted",
+            "reason": f"each amount is read in {target} at its exchange rate"}
 
 
 def request_named(evidence, catalog):
@@ -1126,9 +938,3 @@ def retried_check(retried):
     from engine.answer_presentation import retried_reason
     return {"state": "retried", "level": LIKELY_CORRECT, "confidence": None,
             "reason": retried_reason(retried.reason), "retry": retried.record()}
-
-
-def sch_col_of(agg, sch):
-    if not agg or agg[1] is None:
-        return None
-    return next((c for c in sch if c["table"] == agg[1] and c["name"] == agg[2]), None)

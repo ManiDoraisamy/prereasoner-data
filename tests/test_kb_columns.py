@@ -103,7 +103,8 @@ def _data(folder: Path, floors=None):
     np.save(words / "scale.npy", scale.astype(np.float32))
     (words / "words.json").write_text(json.dumps({"tables": tables, "surfaces": surfaces, "canonicals": surfaces,
                                                    "norms": [s.lower() for s in surfaces],
-                                                   "floors": floors or {"country": 0.9, "city": 0.97}}), encoding="utf-8")
+                                                   "floors": floors or {"country": 0.9, "city": 0.97},
+                                                   "vectors": stock.vector_name()}), encoding="utf-8")
     return folder
 
 
@@ -128,6 +129,64 @@ def test_a_cell_reaches_its_nearest_word_by_meaning():
     assert {cell: surface for cell, (surface, _sim) in found.items()} == {
         "Inde": "India", "Allemagne": "Germany", "INDIA!": "India"}, found
     assert found["INDIA!"][1] < 0.9 and found["Inde"][1] >= 0.9, found
+
+
+def _headless(folder: Path) -> Path:
+    """A data folder of the Gemini Embedding 2 bundle's shape: the word index with its types' tables and no typed head."""
+    data = _data(folder)
+    (data / "kb_table_head.npz").unlink()
+    (data / "kb_table_head.json").unlink()
+    words_file = data / "kb_words" / "words.json"
+    words = json.loads(words_file.read_text(encoding="utf-8"))
+    words["types"] = {"country": "country", "city": "city"}
+    words_file.write_text(json.dumps(words), encoding="utf-8")
+    return data
+
+
+def test_without_a_head_the_decisions_api_names_each_columns_table():
+    """The Gemini Embedding 2 bundle holds no typed column head (2026-12-13): a column's table is the one the Decisions
+    API names among the types with a table and none, a table's columns asked in one call and kept once a process.
+    Contrast: a column the API names none of is listed no table; another table with the same columns is asked again."""
+    import engine.llm as llm
+    from tests.test_answer import FakeTransport
+
+    def rule(name, question, state):
+        text = next(column["text"] for column in state["columns"] if column["id"] == name)
+        return {"country": 0.9} if "Inde" in text else {"none": 0.9}
+
+    transport = FakeTransport(rule)
+    held = llm.DECISIONS_TRANSPORT
+    with tempfile.TemporaryDirectory() as folder, _Installed():
+        columns = kb.KbColumns(_headless(Path(folder)))
+        llm.DECISIONS_TRANSPORT = transport
+        try:
+            header_cells = [("Nation", ["Inde", "Allemagne"]), ("Score", ["x", "y"])]
+            assert not columns.head
+            assert columns.named("results", header_cells) == ["country", None]
+            assert columns.named("results", header_cells) == ["country", None] and len(transport.bodies) == 1
+            assert columns.tables(header_cells) == [("country", 1.0), (None, 0.0)] and len(transport.bodies) == 2
+            criteria = transport.bodies[0]["questions"]["c0"]["criteria"]
+            assert sorted(criteria) == ["city", "country", "none"], criteria
+        finally:
+            llm.DECISIONS_TRANSPORT = held
+
+
+def test_word_vectors_of_another_source_are_refused():
+    """Vectors of two sources do not compare: the bundle names the source its words were encoded with, and an engine
+    reading another refuses it at load. Contrast: the bundle of the configured source loads."""
+    with tempfile.TemporaryDirectory() as folder, _Installed():
+        data = _headless(Path(folder))
+        kb.KbColumns(data)
+        words_file = data / "kb_words" / "words.json"
+        words = json.loads(words_file.read_text(encoding="utf-8"))
+        words["vectors"] = "another-model/12"
+        words_file.write_text(json.dumps(words), encoding="utf-8")
+        try:
+            kb.KbColumns(data)
+        except RuntimeError as refused:
+            assert "another-model/12" in str(refused), refused
+        else:
+            raise AssertionError("word vectors of another source were loaded")
 
 
 def test_a_cell_in_no_latin_script_is_no_other_names_spelling():
@@ -268,7 +327,9 @@ def test_a_column_takes_the_most_specific_type_that_fires():
 
 
 class _Route:
-    """KbColumns as engine/knowledge_query.py _route_table reads it."""
+    """KbColumns as engine/knowledge_query.py _route_table reads it, with a typed column head."""
+
+    head = True
 
     def __init__(self, named, shares, more=None, lean=None):
         self.named, self.held, self.more, self.lean, self.read, self.asked = named, shares, more or {}, lean or {}, [], []
@@ -681,42 +742,6 @@ def test_a_city_cell_names_the_cities_of_its_nearest_name():
     assert "surface = ANY" in sql and params[0] == "city" and params[2] == ["Paris"], (sql, params)
 
 
-def test_the_matched_cities_vectors_are_encoded_without_a_database_read():
-    """A table's preparation read the bge-small vectors of the city names its cells matched from knowledgebase."words":
-    a cold read of 94 s for a 455-town column on production's knowledgebase (2026-11-30). They are the names' own
-    bge-small vectors, encoded in process: one entry a name and a city it names, and no statement at all."""
-    import engine.knowledge_query as knowledge_query
-    from engine.prepared import encode_city_vector
-
-    calls = []
-    q = knowledge_query.KnowledgeQuery.__new__(knowledge_query.KnowledgeQuery)
-    q._rconn = lambda: calls.append("connection") or None
-    encoded = []
-
-    class Embedder:
-        @staticmethod
-        def get():
-            return Embedder
-
-        @staticmethod
-        def encode(texts):
-            encoded.append(list(texts))
-            return np.array([[1.0, 0.0, 0.0] if text == "Paris" else [0.0, 1.0, 0.0] for text in texts], dtype=np.float32)
-
-    held = knowledge_query.Embedder
-    knowledge_query.Embedder = Embedder
-    try:
-        entries = q._city_vectors({"Paris": ["Q830149", "Q90"], "Bombay": ["Q1156"]})
-    finally:
-        knowledge_query.Embedder = held
-    assert not calls, "a database was read"
-    assert encoded == [["Bombay", "Paris"]], encoded
-    assert entries == [["bombay", "Q1156", encode_city_vector([0.0, 1.0, 0.0])],
-                       ["paris", "Q830149", encode_city_vector([1.0, 0.0, 0.0])],
-                       ["paris", "Q90", encode_city_vector([1.0, 0.0, 0.0])]], entries
-    assert q._city_vectors({}) == [] and encoded == [["Bombay", "Paris"]], "nothing to encode for no name"
-
-
 def test_a_non_place_cell_resolves_by_its_nearest_word():
     """A hospital cell takes the entity its nearest hospital word names; a name two entities share takes the
     entity whose own name it is, then the primary one, then the lowest numeric qid, the same way every time (87 hospital
@@ -886,6 +911,8 @@ def test_a_full_stop_after_a_letter_separates_no_part():
 class _Parts:
     """KbColumns as the split reads it: each part column's table by its header, each table's share, and the cells
     that are words of a table by meaning."""
+
+    head = True
 
     def __init__(self, named, shares, words=()):
         self.named, self.held, self.words, self.read = named, shares, set(words), []
@@ -1265,6 +1292,8 @@ def test_the_links_ledger_reads_every_answer_its_links_can_move_alike_on_both_si
 
 
 TESTS = [
+    test_without_a_head_the_decisions_api_names_each_columns_table,
+    test_word_vectors_of_another_source_are_refused,
     test_a_city_cell_names_its_names_primary_city_then_the_most_populous,
     test_semtab_scores_as_semtab_publishes_them,
     test_semtab_scores_a_pinned_city_column_row_by_row,
@@ -1291,7 +1320,6 @@ TESTS = [
     test_a_share_the_first_cells_settle_reads_no_more,
     test_a_words_rows_are_read_by_their_stored_key,
     test_a_city_cell_names_the_cities_of_its_nearest_name,
-    test_the_matched_cities_vectors_are_encoded_without_a_database_read,
     test_a_non_place_cell_resolves_by_its_nearest_word,
     test_a_name_cell_takes_the_primary_canonical_name,
     test_the_typing_record_brackets_a_serve,

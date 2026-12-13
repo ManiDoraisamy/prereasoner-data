@@ -34,11 +34,11 @@ import urllib.request
 
 try:
     from _conn import connect
-    from _embed import Embedder, pgvector_literal, normalize_surface
+    from _normalize import normalize_surface
     from sync_wikidata import wdqs, qid_of, V, ENDPOINT, UA, NAME_LANGUAGES
 except ImportError:
     from ._conn import connect
-    from ._embed import Embedder, pgvector_literal, normalize_surface
+    from ._normalize import normalize_surface
     from .sync_wikidata import wdqs, qid_of, V, ENDPOINT, UA, NAME_LANGUAGES
 
 
@@ -207,19 +207,18 @@ def ensure_entity(eqid, type_qid, value=None):
                 f'VALUES ({", ".join(["%s"]*len(cols))}) ON CONFLICT (qid) DO NOTHING',
                 [str(row.get(c)) if row.get(c) is not None else None for c in cols])
     nm = row["name"]
-    surface = value or nm                                                    # the word's key and vector are its own:
-    vec = Embedder.get().encode([surface])[0]                                # those of the name found no cell written otherwise
-    cur.execute('INSERT INTO knowledgebase."words"(surface,canonical,type,norm,embedding,qid) '
-                'SELECT %s,%s,%s,%s,%s::vector,%s WHERE NOT EXISTS (SELECT 1 FROM knowledgebase."words" '
+    surface = value or nm                                                    # the word's key is its own: the name's
+    cur.execute('INSERT INTO knowledgebase."words"(surface,canonical,type,norm,qid) '  # found no cell written otherwise
+                'SELECT %s,%s,%s,%s,%s WHERE NOT EXISTS (SELECT 1 FROM knowledgebase."words" '
                 'WHERE type = %s AND qid = %s AND surface = %s)',
-                (surface, nm, wl, normalize_surface(surface), pgvector_literal(vec), eqid, wl, eqid, surface))
+                (surface, nm, wl, normalize_surface(surface), eqid, wl, eqid, surface))
     print(f'  lazy: synced {nm!r} ({eqid}) -> knowledgebase."{wl}"', flush=True)
     return eqid
 
 
 def register_words(cur, label, batch=2000):
     """Register in knowledgebase."words" every row of knowledgebase."<label>" that has no word of that type: its name
-    as surface and canonical, its stored key (normalize_surface), its bge-small vector and its qid. A row without a
+    as surface and canonical, its stored key (normalize_surface) and its qid. A row without a
     word is never matched: no cell reaches it, by name or by meaning (training/kb_tables/vectors.py encodes the words).
     Returns the number registered."""
     from psycopg2.extras import execute_values
@@ -227,13 +226,10 @@ def register_words(cur, label, batch=2000):
                 'WHERE p.qid IS NOT NULL AND p.name IS NOT NULL AND p.name <> p.qid AND NOT EXISTS '
                 '(SELECT 1 FROM knowledgebase."words" w WHERE w.qid = p.qid AND w.type = %s) ORDER BY p.qid', (label,))
     missing = [(qid, name.strip()) for qid, name in cur.fetchall() if name and name.strip()]
-    embedder = Embedder.get()
     for at in range(0, len(missing), batch):
         part = missing[at:at + batch]
-        vectors = embedder.encode([name for _qid, name in part])
-        execute_values(cur, 'INSERT INTO knowledgebase."words"(surface,canonical,type,norm,embedding,qid) VALUES %s',
-                       [(name, name, label, normalize_surface(name), pgvector_literal(vector), qid)
-                        for (qid, name), vector in zip(part, vectors)], template="(%s,%s,%s,%s,%s::vector,%s)")
+        execute_values(cur, 'INSERT INTO knowledgebase."words"(surface,canonical,type,norm,qid) VALUES %s',
+                       [(name, name, label, normalize_surface(name), qid) for qid, name in part])
     print(f'  words: {len(missing)} rows of knowledgebase."{label}" registered', flush=True)
     return len(missing)
 

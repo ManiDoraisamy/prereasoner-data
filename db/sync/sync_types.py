@@ -1,9 +1,9 @@
 """Build knowledgebase."types" — the type-taxonomy DAG (qid PK) — from db/sync/data/taxonomy.csv,
 and register every type label in knowledgebase."words" (type='type') so a TYPE mention or a
-column type resolves by exact norm or bge nearest-neighbour.
+column type resolves by its exact norm.
 
   knowledgebase."types"  (qid PK, label, parent_qid, is_leaf, world_table, depth, resolver_type)
-  knowledgebase."words"  type='type' rows (one embedded label per node, qid-linked)
+  knowledgebase."words"  type='type' rows (one label per node, qid-linked)
 
 Node lineage (root -> leaf, with per-node qids) is derived from the real Wikidata P279
 chain (walked via the Wikidata API, cached in db/sync/data/p279_cache.json so re-runs —
@@ -28,10 +28,10 @@ from pathlib import Path
 
 try:
     from _conn import connect
-    from _embed import Embedder, normalize_surface
+    from _normalize import normalize_surface
 except ImportError:
     from ._conn import connect
-    from ._embed import Embedder, normalize_surface
+    from ._normalize import normalize_surface
 
 DATA = Path(__file__).resolve().parent / "data"
 TAXONOMY = DATA / "taxonomy.csv"
@@ -144,15 +144,11 @@ def main():
     cn.commit()
 
     # sync type labels into world.words (type='type') so a type mention / column type resolves
-    emb = Embedder.get()
     items = list(nodes.items())
-    vecs = emb.encode([n["label"] for _, n in items])
     cur.execute("DELETE FROM knowledgebase.\"words\" WHERE type='type'")
-    for (q, n), v in zip(items, vecs):
-        lit = "[" + ",".join(f"{x:.6f}" for x in v) + "]"
-        cur.execute('INSERT INTO knowledgebase."words" (surface,canonical,type,norm,qid,embedding) '
-                    'VALUES (%s,%s,%s,%s,%s,%s)', (n["label"], n["label"], "type",
-                                                   normalize_surface(n["label"]), q, lit))
+    for q, n in items:
+        cur.execute('INSERT INTO knowledgebase."words" (surface,canonical,type,norm,qid) '
+                    'VALUES (%s,%s,%s,%s,%s)', (n["label"], n["label"], "type", normalize_surface(n["label"]), q))
     cn.commit()
     nleaf = sum(1 for q in nodes if q in leaves)
     nmap = sum(1 for q in nodes if NODE_TABLE.get(q))

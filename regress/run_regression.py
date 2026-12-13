@@ -2,14 +2,14 @@
 
 Two tiers, run together:
   * OFFLINE (always): the non-world text-to-SQL golden cases (regress/offline_cases.py), executed through the
-    REAL engine (live routing: compose view-stack vs typed-AST planner) on in-memory SQLite. No Postgres needed.
-  * WORLD (iff KB_PG_PASSWORD): the world-model-join golden cases (regress/world_cases.py) against a seeded
-    world Postgres — the product's differentiator (city->country resolution, "total amount in France"=270).
-The offline run loads the encoder (Engine) and the knowledgebase-column head and word vectors
-(run_bundle_checks) from the image's bundle, so a bundle serving cannot load fails the build.
+    one own-data selection (engine/tables.py TableQuery.select_query) on a request database. No Postgres needed.
+  * WORLD (iff KB_PG_PASSWORD): the golden cases that read the knowledgebase (regress/world_cases.py) against a
+    seeded Postgres, through the served entry (city->country through the request's links, "total amount in France").
+The offline run loads the knowledgebase-column reader and its word vectors (run_bundle_checks) from the image's
+bundle, so a bundle serving cannot load fails the build.
 
 Exit non-zero if ANY case regresses. Designed to be the test step in cloudbuild.yaml (runs inside the built
-engine image, where torch + the model weights live — GitHub CI can only compile-check, see .github/workflows).
+engine image, with the bundle serving loads).
 
   python -m regress.run_regression            # offline + (world if PG env set)
   python -m regress.run_regression --offline  # offline only
@@ -24,11 +24,6 @@ import time
 import warnings
 
 warnings.filterwarnings("ignore")
-
-# live routing gate — mirrors engine.knowledge_compose.ComposedKnowledgeQuery.DEPTH_PRIMS
-DEPTH_PRIMS = frozenset({"EXCL", "RATIO", "SHARE", "HAVING", "DIVIDE", "RUNNING"})
-_COMPOSITION_VIEWS = {"topn", "yoy", "running", "share", "divide", "having", "time_filter", "sort"}
-
 
 def _nval(v):
     if v is None:
@@ -45,21 +40,16 @@ def _flatset(rows):
 
 
 class Engine:
-    """Loads the trained encoder once; routes + runs a case exactly like the live serve() (offline, world=None)."""
+    """The production own-data path, offline: the one served selection (engine/tables.py select_query, the Decisions
+    path, whose calls need the deployment's key) and the rows of the program it chose, on a request database whose
+    tables connect by their keys as serving connects them (engine/prepared.py link_tables; this tier has no
+    knowledgebase, so no place, entity or money link)."""
 
     def __init__(self):
-        from engine.compose import ComposeEngine
-        from engine.encoder_overlay import EncoderQuery
-        from engine.primitive_head import PrimitiveReader
-        self.enc = EncoderQuery()
-        self.reader = PrimitiveReader(encoder=self.enc)
-        self.compose = ComposeEngine(reader=self.reader)
+        from engine.tables import TableQuery
+        self.enc = TableQuery()
 
-    def _ast(self, tabs, q):
-        """The production own-data path: the one served selection (engine/tables.py:select_query, the Decisions path,
-        whose calls need the deployment's key) and the rows of the program it chose, on a request database whose
-        tables connect by their keys as serving connects them (engine/prepared.py link_tables; this tier has no
-        knowledgebase, so no place, entity or money link)."""
+    def run(self, tabs, q):
         from engine.prepared import link_tables, scratch_database
 
         norm, _fks = self.enc.ingest(tabs)
@@ -75,21 +65,6 @@ class Engine:
         if not ok:
             raise RuntimeError(f"guard: {why}")
         return [list(r) for r in selection.answer(selection.selected)], sql
-
-    def run(self, tabs, q):
-        try:
-            depth = bool(self.reader.present(q) & DEPTH_PRIMS)
-        except Exception:                                    # noqa: BLE001
-            depth = False
-        if depth:
-            try:
-                res = self.compose.run(tabs, q, world=None)
-                if any(op in _COMPOSITION_VIEWS for op in (res.get("plan") or [])):
-                    ans = res.get("answer") or {}
-                    return ans.get("rows"), (res["views"][-1]["sql"] if res.get("views") else None)
-            except Exception:                                # noqa: BLE001 — live serve() delegates on engine error
-                pass
-        return self._ast(tabs, q)
 
 
 def check(case, rows):
@@ -110,13 +85,9 @@ def check(case, rows):
 
 
 def run_unit_checks():
-    """Deterministic invariants on engine.joins (the compose-path FK discovery the tier-1 change touched).
-    The end-to-end 'by title' case routes to the typed-AST planner (engine.relations, unchanged), so the
-    joins.py regression is only visible here — a compose-routed share/having question over these sheets would
-    hit it."""
-    from engine.joins import discover_fks
-    from regress.offline_cases import EMPLOYEES, STORES
-    print("\n=== UNIT invariants (engine.joins compose-path FK discovery) ===")
+    """Deterministic invariants the build must hold: every module the container imports at boot imports, and the key
+    head takes no measure column as a key by its values alone."""
+    print("\n=== UNIT invariants ===")
     fails = []
     # STARTUP-IMPORT smoke: the container runs server.main(), which does `from engine.enrichment import ...`.
     # A mutable dataclass default that Python 3.11 (the container) rejects but local 3.14 accepts otherwise
@@ -136,52 +107,29 @@ def run_unit_checks():
             print(f"  ok   startup import {_startup_module}")
         except Exception as exc:  # noqa: BLE001
             fails.append(f"STARTUP import {_startup_module} failed at build: {type(exc).__name__}: {exc}")
-    stores, emps = dict(STORES), dict(EMPLOYEES)
-    fks = discover_fks([stores, emps])
-    # (1) a relationship-named FK must resolve (Manager_ID -> employees.Employee_ID) — the SHIPPED regression
-    if not any(f[1] == "Manager_ID" and f[2] == "employees" for f in fks):
-        fails.append(f"REG joins.discover_fks dropped relationship-named FK Manager_ID->employees (got {fks})")
-    else:
-        print("  ok   REG fk_manager_id_resolves")
-    # (2) the anti-spurious win must hold: a table's OWN self-id coincidentally ⊆ another id col is NOT an FK
-    concert = {"name": "concert", "columns": ["concert_ID", "Theme"],
-               "rows": [["1", "Rock"], ["2", "Jazz"], ["3", "Pop"]]}
-    stadium = {"name": "stadium", "columns": ["Stadium_ID", "Name", "Capacity"],
-               "rows": [["1", "Alpha", 100], ["2", "Beta", 200], ["3", "Gamma", 300], ["4", "Delta", 400]]}
-    sfks = discover_fks([concert, stadium])
-    if any(f[0] == "concert" and f[1] == "concert_ID" and f[2] == "stadium" for f in sfks):
-        fails.append(f"joins.discover_fks re-admitted spurious self-id join concert_ID->stadium (got {sfks})")
-    else:
-        print("  ok       fk_no_spurious_selfid")
-    # (2b) a STRING foreign key must resolve by inclusion (orders.customer NAME -> customers.name): a foreign key
-    # is a referential inclusion, not a numeric type. The old name-gated compose detector dropped this, so the
-    # combined amount table went missing from the derivation panel. This pins the shipped fix inside the image.
-    customers = {"name": "customers", "columns": ["customer ID", "name", "city"],
-                 "rows": [["1", "Holmes", "London"], ["2", "Clouseau", "Paris"], ["3", "Lupin", "Paris"]]}
-    orders = {"name": "orders", "columns": ["order ID", "customer", "amount"],
-              "rows": [["101", "Holmes", "100"], ["102", "Clouseau", "310"], ["103", "Lupin", "180"], ["104", "Holmes", "20"]]}
-    strfks = discover_fks([customers, orders])
-    if ("orders", "customer", "customers", "name") not in strfks:
-        fails.append(f"REG joins.discover_fks dropped the STRING FK orders.customer->customers.name (got {strfks})")
-    else:
-        print("  ok   REG fk_string_name_resolves")
     # (2c) the anti-fabrication guard: a repeating MEASURE column whose distinct values coincidentally fall inside
     # an unrelated unique key is no key by its values alone: the key head leaves it to the Decisions API's closed
     # question (engine/relations.py decide_keys). On six rows of 1 to 3 inside ids 1 to 4 the API holds it a key at
     # 0.75; the two wordings measured that reject it found 6 and 7 fewer of BIRD's held-out keys (DECISIONS.md,
     # 2026-11-30), so the guard is the head's own threshold.
+    # A bundle without the key head (engine/data/key_head.json absent) asks the Decisions API about every key.
     from engine.relations import key_head, key_probabilities
     from engine.tables import normalize_tables
     items = {"name": "order_items", "columns": ["item_id", "qty"],
              "rows": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "2"], ["5", "1"], ["6", "3"]]}
     wh = {"name": "warehouse", "columns": ["wh_id", "location"],
           "rows": [["1", "n"], ["2", "s"], ["3", "e"], ["4", "w"]]}
-    held = key_probabilities(normalize_tables([items, wh]))
-    measure = held.get(("order_items", "qty", "warehouse", "wh_id"), (0.0,))[0]
-    if measure >= key_head().threshold:
-        fails.append(f"REG the key head took the measure column qty->warehouse as a key by its values alone (p={measure:.3f})")
+    head = key_head()
+    if head is None:
+        print("  skip     fk_measure_not_taken_by_values_alone (no key head in this bundle)")
     else:
-        print("  ok       fk_measure_not_taken_by_values_alone")
+        held = key_probabilities(normalize_tables([items, wh]))
+        measure = held.get(("order_items", "qty", "warehouse", "wh_id"), (0.0,))[0] or 0.0
+        if measure >= head.threshold:
+            fails.append(f"REG the key head took the measure column qty->warehouse as a key by its values alone "
+                         f"(p={measure:.3f})")
+        else:
+            print("  ok       fk_measure_not_taken_by_values_alone")
     if fails:
         for f in fails:
             print(f"  FAIL {f}")
@@ -277,15 +225,8 @@ def main():
 
     unit_failed = run_unit_checks()
 
-    print("\nloading engine (Qwen LoRA + relational readout)...", flush=True)
     eng = Engine()
     off_failed = run_bundle_checks(eng) + run_offline(eng) + unit_failed
-    # The live tier constructs its own KnowledgeReasoner. Keeping this offline Engine alive would
-    # retain a second multi-GB CPU model during the world run and can OOM a production-sized worker.
-    del eng
-    import gc
-    gc.collect()
-    print("offline_engine_released=true", flush=True)
 
     world_failed, skipped = ([], True)
     if not args.offline:

@@ -1,17 +1,13 @@
 """Hermetic adversarial tests for the registered typed-calculation engine."""
 from __future__ import annotations
 
-import json
 import sys
 from decimal import Decimal
-from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from engine.currency_intent import (
     CurrencyIntentKind, currency_conversion_target, currency_intent, currency_rate_target,
 )
 from engine.knowledge import KnowledgeReasoner
-from engine.knowledge_tables import KnowledgeTableQuery
 from engine.numeric import coerce_numeric, parse_decimal, wire_decimal
 from engine.pg import _numeric_to_py
 from engine.calculations import (
@@ -26,11 +22,6 @@ from engine.sql_ast import (
 )
 from engine.sql_schema import SchemaGraph
 from engine.tables import TableQuery, table_from_rows
-from engine.artifact_provenance import sha256_file, sha256_tree
-from engine.model_revisions import QWEN_MODEL_ID, QWEN_REVISION
-from training.props.calculation_contrastive import build_rows, write_rows
-from training.props.eval_intent import read_op_mirror, thresholds_from_score_rows
-from training.props.promote import promote
 
 
 P = 0
@@ -103,217 +94,6 @@ def test_intent_is_not_a_bare_currency_phrase():
         intent = currency_intent(phrase)
         ok(intent is not None and intent.kind == expected_kind and intent.target == expected_target,
            f"currency intent keeps scope and output/filter semantics: {phrase!r}")
-
-
-def test_a_world_word_that_names_the_scope_is_not_the_answer():
-    """Production 2026-09-29: the assistant's accepted offer "total amount for all European countries
-    in GBP" projected DISTINCT countries instead of the total, and the engine clarified. A world
-    column word lists, groups or counts only under a cue that puts it in the answer."""
-    from engine.knowledge_tables import _world_word_is_output
-    total, count = ("SUM", "orders", "amount"), ("COUNT", "orders", None)
-    for question, agg, expected in (
-        ("total amount for all European countries in GBP", total, False),
-        ("average amount in Asian countries", ("AVG", "orders", "amount"), False),
-        ("how many orders from European countries", count, False),
-        ("total amount by country", total, True),
-        ("total amount for each continent", total, True),
-        ("which country has the highest total amount", total, True),
-        ("how many countries are the customers in", count, True),
-        ("number of distinct countries", count, True),
-        ("which countries are the customers in", count, True),
-        ("What is the total currency?", total, True),     # the attribute itself, listed per value
-    ):
-        word = next(w for w in ("continent", "countries", "currency", "country") if w in question)
-        ok(_world_word_is_output(question, word, agg) is expected,
-           f"world word role: {question!r} -> {'answer' if expected else 'scope'}")
-
-
-def test_the_coverage_gate_reads_a_place_as_one_name():
-    """The coverage gate declined three correct plans in the customer-orders sweep (2026-09-30), each by
-    resolving one word of a place on its own: 'united' of 'the United Kingdom' surfaced another country,
-    'north' of 'North American' a town called North, 'European' Germany. A span that names a qid the SQL
-    filters on covers its words, and a demonym is its place plus '-n'/'-an'."""
-    from unittest.mock import patch
-
-    import numpy as np
-    from engine import knowledge_query
-
-    words = {"unitedkingdom": ("country", "Q145"), "northamerica": ("continent", "Q49"),
-             "europe": ("continent", "Q46"), "america": ("country", "Q30")}
-    fuzzy = {"united": ("united", "Q30", "country", 0.80), "north": ("north", "Q14692921", "city", 0.91),
-             "european": ("european", "Q183", "country", 0.75), "american": ("american", "Q30", "country", 0.8),
-             "leads": ("leads", "Q584982", "city", 0.85), "german": ("german", "Q183", "country", 0.75)}
-    gate = object.__new__(knowledge_query.KnowledgeQuery)
-    gate._names_by_type = lambda norms: {norm: {words[norm][0]: {words[norm][1]}} for norm in norms if norm in words}
-    gate._word_qid = lambda _word: None
-    gate._best_world_entity = lambda tokens: fuzzy.get(tokens[0])
-    gate._encode = lambda texts: np.zeros((len(texts), 2), dtype=np.float32)
-    schema = [{"table": "orders", "name": "amount", "affinity": "INTEGER", "qvec": [0.0, 0.0]},
-              {"table": "orders", "name": "currency", "affinity": "TEXT", "qvec": [0.0, 0.0]}]
-
-    def dropped(question, filtered_qid, aggregate='SUM("amount" * "rate_to_gbp")'):
-        sql = f'SELECT {aggregate} FROM t WHERE "country__continent" = \'{filtered_qid}\''
-        with patch.object(knowledge_query, "closed_class_words",
-                          lambda _text: frozenset({"the", "for", "all", "in", "from", "how", "many"})):
-            return gate._uncovered(question, schema, sql)
-
-    ok(dropped("total amount in the United Kingdom in GBP", "Q145") == [],
-       "'the United Kingdom' is one place the query filters on")
-    ok(dropped("total amount for all European countries in GBP", "Q46") == [],
-       "'European' names Europe (Q46)")
-    ok(dropped("total amount for all North American countries in GBP", "Q49") == [],
-       "'North American' names North America (Q49), not a town called North")
-    # Negative: a place the query did NOT filter on is still dropped.
-    ok(dropped("total amount for all European countries in GBP", "Q30") == ["european"],
-       "a Europe question over a United States filter still declines")
-    # The noun a count cue governs is what COUNT counts ('leads' sat 0.85 from the city of Leeds), but only
-    # the head: 'German' in 'how many German leads' is still a place the query must filter on.
-    ok(dropped("how many leads from Europe", "Q46", "COUNT(*)") == [],
-       "the counted noun is covered by COUNT, however close it sits to a town")
-    ok(dropped("count leads from Europe", "Q46", "COUNT(*)") == [],
-       "a bare 'count' governs its noun like 'how many' (the one COUNT_CUE the world-word role reads)")
-    ok(dropped("how many German leads", "Q46", "COUNT(*)") == ["german"],
-       "a place before the counted noun is still checked")
-
-
-def test_the_coverage_gate_reads_a_measure_named_in_other_words():
-    """A customer's Keyword Stats sheet (2026-10-02): "What is the total search volume for forklift
-    inspection checklist" built SUM("Avg. monthly searches") WHERE Keyword = 'forklift inspection checklist'
-    and was declined as having dropped 'search' and 'volume', which sat near places. 'search' is the column's
-    'searches' (one plural rule, sql_schema.canon), and a quantity noun after a word of the tables' names
-    ('search volume', 'sales volume') is that measure's amount. After any other word it is still checked."""
-    from unittest.mock import patch
-
-    import numpy as np
-    from engine import knowledge_query
-
-    near = {"search": ("search", "Q1001", "city", 0.66), "volume": ("volume", "Q1002", "city", 0.62),
-            "shipping": ("shipping", "Q1003", "city", 0.7)}
-    gate = object.__new__(knowledge_query.KnowledgeQuery)
-    gate._names_by_type = lambda _norms: {}
-    gate._word_qid = lambda _word: None
-    gate._best_world_entity = lambda tokens: near.get(tokens[0])
-    gate._encode = lambda texts: np.zeros((len(texts), 2), dtype=np.float32)
-
-    def dropped(question, measure, table="Forklift"):
-        schema = [{"table": table, "name": "Keyword", "affinity": "TEXT", "qvec": [0.0, 0.0]},
-                  {"table": table, "name": measure, "affinity": "INTEGER", "qvec": [0.0, 0.0]}]
-        sql = (f'SELECT SUM("{table}"."{measure}") FROM "{table}" '
-               f'WHERE "{table}"."Keyword" = \'forklift inspection checklist\'')
-        with patch.object(knowledge_query, "closed_class_words",
-                          lambda _text: frozenset({"what", "is", "the", "for"})):
-            return gate._uncovered(question, schema, sql)
-
-    ok(dropped("What is the total search volume for forklift inspection checklist", "Avg. monthly searches") == [],
-       "'search volume' names the searches column's amount")
-    ok(dropped("What is the total sales volume for forklift inspection checklist", "sales") == [],
-       "'sales volume' names the sales column's amount")
-    # Negative: a quantity noun after a word no table names is still checked, and so is that word.
-    ok(dropped("What is the total shipping volume for forklift inspection checklist", "Avg. monthly searches")
-       == ["shipping", "volume"], "'shipping volume' names nothing in the sheet")
-
-
-def test_a_continent_demonym_resolves_to_its_continent():
-    """'how many orders from North American countries' filtered the United States (Q30): 'North American'
-    has no exact entry, and the embedding fallback put it nearer the country than the continent. A
-    continent's demonym is its name plus '-n'/'-an', read exactly, and only for continents."""
-    from unittest.mock import patch
-
-    from engine import entities
-
-    words = {"northamerica": ("continent", "Q49"), "europe": ("continent", "Q46"), "pl": ("country", "Q36")}
-    resolver = object.__new__(entities.EntityQuery)
-    resolver._names_by_type = lambda norms: {norm: {words[norm][0]: {words[norm][1]}}
-                                             for norm in norms if norm in words}
-    resolver._nn = lambda _vector, _type: (None, -1.0)
-    embedder = type("Embedder", (), {"encode": staticmethod(lambda texts: [[0.0] for _ in texts])})
-
-    def resolve(candidates, type_):
-        resolver._candidates = lambda _question: list(candidates)
-        with patch.object(entities.Embedder, "get", lambda: embedder):
-            return resolver._resolve("question", type_)
-
-    ok(resolve(["North American countries", "North American", "countries"], "continent") == ("Q49", 1.0, "North American"),
-       "'North American' is North America")
-    ok(resolve(["European countries", "European", "countries"], "continent") == ("Q46", 1.0, "European"),
-       "'European' is Europe")
-    ok(resolve(["North American"], "country") is None, "the stem is read only as a continent")
-    ok(resolve(["plan", "cost"], "country") is None and resolve(["plan"], "continent") is None,
-       "'plan' never reads as Poland's 'pl'")
-
-
-def test_an_exact_world_name_beats_a_nearer_fuzzy_guess():
-    """With 'North American' read exactly, the meaning walk still filtered the United States: it takes the
-    nearest hop first, and there the embedding guess 'American' -> United States (0.85, via city.country)
-    was accepted before the exact continent one hop further. Exact names win across hops too."""
-    words = {"city": {"key": "qid", "links": [{"col": "country", "to_table": "country", "to_col": "qid"}]},
-             "country": {"key": "qid", "links": []}}
-    seen = []
-
-    def find_value(_low_q, w, exact_only=False):
-        table = next(name for name, value in words.items() if value is w)
-        seen.append((table, exact_only))
-        if table == "country":
-            return "continent", "Q49"                       # exact: 'North American' -> North America
-        return None if exact_only else ("country", "Q30")  # fuzzy: 'American' -> United States
-
-    walker = object.__new__(KnowledgeTableQuery)
-    walker.words = words
-    walker._find_value = find_value
-    hit = walker.meaning_filter("how many orders from North American countries", {("orders", "city"): "city"})
-    ok(hit is not None and (hit["attr"], hit["value"]) == ("continent", "Q49")
-       and [join["right_table"] for join in hit["joins"]] == ["city", "country"],
-       f"the exact continent two hops away wins over the nearer fuzzy country (got {hit})")
-    ok(seen[:2] == [("city", True), ("country", True)], f"exact pass walks the whole graph first ({seen})")
-    # Contrast: with no exact name anywhere, the nearest fuzzy hit still resolves.
-    words["country"]["links"] = []
-    walker._find_value = lambda _q, w, exact_only=False: None if exact_only or w is words["country"] else ("country", "Q30")
-    hit = walker.meaning_filter("orders from American customers", {("orders", "city"): "city"})
-    ok(hit is not None and hit["value"] == "Q30", "a fuzzy reading still resolves when nothing is exact")
-
-
-def test_a_question_mark_is_never_a_world_value():
-    """Chrome exploration, neartail-orders (2026-10-01): "what share of the total amount comes from Paris?"
-    filtered continent = '?' AND city = 'Paris', matched no row, and the reply said there were no orders for
-    Paris. word_country.json lists '?' among the continents, and the matcher read the question's own question
-    mark as that value. A value with no letter or digit names nothing a question can say."""
-    country = {"key": "qid", "filter_attrs": ["continent"],
-               "filter_values": {"continent": ["?", "Africa", "Europe", "North America"]}}
-    walker = object.__new__(KnowledgeTableQuery)
-    ok(walker._find_value(" what share of the total   comes from  ? ", country) is None,
-       "the question mark is punctuation, not the continent '?'")
-    ok(walker._find_value(" total amount in europe? ", country) == ("continent", "Europe"),
-       "a continent the question names is still found before its question mark")
-    ok(walker._find_value(" orders from north america ", country) == ("continent", "North America"),
-       "a multi-word value is still read whole")
-
-
-def test_a_measure_named_in_two_words_is_summed_not_counted():
-    """The sweep of the shipped sheets found "total weight kg for deliveries in Germany" answered COUNT(*)
-    = 1: the measure matcher knew one-word column names only, so the table noun "deliveries" read as
-    "count the deliveries". A column named by all of its words, or by a first word no other numeric column
-    starts with, is the measure; the one-word rule and the table-noun count are unchanged."""
-    import numpy as np
-    from engine.encoder_overlay import EncoderQuery
-
-    reader = object.__new__(EncoderQuery)
-    reader.ingest = lambda tables, *args, **kwargs: (tables, [])
-    reader._encode = lambda texts: np.ones((len(texts), 2), dtype=np.float32)
-    schema = [{"table": "deliveries", "name": name, "affinity": affinity}
-              for name, affinity in (("delivery ID", "INTEGER"), ("customer", "TEXT"), ("city", "TEXT"),
-                                     ("weight kg", "INTEGER"), ("fee", "INTEGER"))]
-
-    def read(question, op="SUM"):
-        reader.read_op_model = lambda *_args: (op, {})
-        return reader.read_op_all(question, schema)
-
-    for question in ("total weight kg for deliveries in Germany", "total weight for deliveries in Germany",
-                     "total weight in kg for deliveries in Germany"):
-        ok(read(question) == ("SUM", "deliveries", "weight kg"), f"{question!r} sums weight kg (got {read(question)})")
-    ok(read("total fee for deliveries in Germany") == ("SUM", "deliveries", "fee"), "a one-word measure is unchanged")
-    ok(read("total deliveries in Germany") == ("COUNT", "deliveries", None),
-       "a table noun with no measure still counts the rows")
-    ok(read("how many deliveries in Germany", "COUNT") == ("COUNT", "deliveries", None), "a COUNT is unchanged")
 
 
 def test_missing_typed_evidence_fails_closed():
@@ -441,13 +221,6 @@ def test_verifier_rejects_arithmetic_over_an_incomplete_join():
     )[0]
     ok(assessment["status"] == "unmet",
        "matching arithmetic cannot certify a rate joined on only part of its composite key")
-    adapter = KnowledgeTableQuery.__new__(KnowledgeTableQuery)
-    from_sql, descriptions, joined, selected = adapter._uploaded_from(
-        ["sales", "tax_rates"], (edge,),
-    )
-    ok(" AND " in from_sql and "effective_date" in descriptions[0]
-       and joined == ["sales", "tax_rates"] and selected == [edge],
-       "the world-route adapter preserves the selected composite FK for shared evidence")
 
 
 def test_unverified_non_currency_calculation_fails_closed():
@@ -460,45 +233,30 @@ def test_unverified_non_currency_calculation_fails_closed():
        "the shared fail-closed contract applies to non-currency calculations")
 
 
-def test_typed_calculation_clarify_supersedes_generic_coverage_clarify():
-    generic = {
-        "question": "total order amount in euros",
-        "clarify": True,
-        "original_sql": 'SELECT SUM("orders"."amount") FROM "orders"',
-        "dropped": ["euros"],
-        "model": "engine - clarify (the query dropped part of the question)",
-    }
-    reasoner = KnowledgeReasoner.__new__(KnowledgeReasoner)
-    result = reasoner._verify_calculations(
-        generic,
-        (ORDERS, USD_RATES),
-        "total order amount in euros",
-        (EDGE,),
-    )
-    ok(result["model"] == "engine - clarify (typed calculation semantics not satisfied)"
-       and result["result"] is None and result["calculations"][0]["status"] == "unmet",
-       "typed calculation evidence supersedes a generic dropped-phrase clarification")
-    ok(result["original_sql"] == generic["original_sql"]
-       and result["prior_clarification"]["dropped"] == ["euros"],
-       "calculation clarification preserves prior SQL and coverage evidence")
+def _served(response, tables, question):
+    """KnowledgeQuery.serve over the own-data path's ``response`` (engine/tables.py TableQuery.serve stood in)."""
+    from unittest.mock import patch
+
+    from engine.knowledge_query import KnowledgeQuery
+    owner = object.__new__(KnowledgeQuery)
+    with patch.object(owner, "ingest", return_value=(tables, [])), \
+            patch.object(owner, "schema", return_value=([], {}, {})), \
+            patch.object(KnowledgeQuery, "_measure_refusal", return_value=None), \
+            patch.object(TableQuery, "serve", return_value=dict(response)):
+        return owner.serve(tables, question)
 
 
 def test_a_clarification_about_the_data_is_not_replaced_by_the_calculation_gate():
-    """"total budget in Africa", asked in US dollars, matched no rows. The calculation gate replaced
-    that clarification with "the selected planner supplied no typed calculation evidence", and the
-    renderer showed it as the whole reply (Chrome gate, 2026-10-04)."""
-    from engine.knowledge_query import verify_nonempty
+    """"total budget in Africa", asked in US dollars, matched no rows. The calculation gate replaced that
+    clarification with "the selected planner supplied no typed calculation evidence", and the renderer showed it as
+    the whole reply (Chrome gate, 2026-10-04). A clarification has no number to certify: the retry's word that the
+    sheet cannot answer the question and a decomposition request stand under a currency question."""
     question = "total order amount in euros"
-    empty = verify_nonempty({
-        "question": question, "sql": 'SELECT SUM("orders"."amount") FROM "orders"',
-        "result": {"columns": ["sum"], "rows": [[None]]},
-        "computation": {"verified": True, "branches": [{"outputs": [
-            {"numeric": True, "aggregate_functions": ["SUM"]}]}]},
-    }, question)
     reasoner = KnowledgeReasoner.__new__(KnowledgeReasoner)
-    kept = reasoner._verify_calculations(empty, (ORDERS, USD_RATES), question, (EDGE,))
-    ok(kept is empty and kept["model"] == "engine - clarify (the query matched no rows)",
-       "a filter that matched no rows stands under a currency question")
+    cannot = {"question": question, "clarify": True, "result": None,
+              "reason": "This sheet has no amount in euros to total."}
+    ok(reasoner._verify_calculations(cannot, (ORDERS, USD_RATES), question, (EDGE,)) is cannot,
+       "the retry's word that the sheet cannot answer stands under a currency question")
     decomposition = {"question": question, "clarify": True,
                      "decomposition_required": {"reason": "compound analysis"},
                      "model": "engine - typed AST decomposition requested"}
@@ -509,26 +267,26 @@ def test_a_clarification_about_the_data_is_not_replaced_by_the_calculation_gate(
 def test_an_empty_total_says_which_calculation_could_not_be_made():
     """The Community launch test (2026-10-08): with no exchange rate for the day, converting the France orders to
     US dollars dropped every row, and the reply was "No rows in your data match this question" though the rows
-    matched. The unmet conversion is the reason the total is empty, so it is the reply."""
-    from engine.knowledge_query import verify_nonempty
+    matched. The unmet conversion is the reason the total is empty, so it is the reply (KnowledgeQuery.serve,
+    calculation_clarify). Contrast: an empty total with every calculation made says no rows matched
+    (engine/knowledge_query.py empty_answer), at once, in the engine's own words."""
     question = "total amount in France in US dollars"
     computation = {"verified": True, "branches": [{"outputs": [{"numeric": True, "aggregate_functions": ["SUM"]}]}]}
     gap = {"specification": "currency", "target": "USD", "status": "unmet", "realization": None,
            "reason": "5 of 5 rows have no ECB reference rate for their (currency, date) - outside published coverage",
            "proposal": ""}
-    unconverted = verify_nonempty({
-        "question": question, "sql": 'SELECT SUM("orders"."amount" * "exchange_rate"."rate") FROM "orders"',
+    unconverted = _served({
+        "sql": 'SELECT SUM("orders"."amount" * "exchange_rate"."rate") FROM "orders"',
         "result": {"columns": ["total_usd"], "rows": [[None]]}, "computation": computation,
-        "calculations": [gap]}, question)
+        "calculations": [gap]}, [ORDERS], question)
     ok(unconverted["clarify"] and "No rows in your data match" not in unconverted["reason"]
        and unconverted["unmet"][0]["reason"] == gap["reason"],
        "an empty total names the conversion it could not make")
-    # Contrast: an empty total with every calculation made is still "no rows matched".
-    matched_none = verify_nonempty({
-        "question": question, "sql": 'SELECT SUM("orders"."amount") FROM "orders"',
+    matched_none = _served({
+        "sql": 'SELECT SUM("orders"."amount") FROM "orders"',
         "result": {"columns": ["total_usd"], "rows": [[None]]}, "computation": computation,
-        "calculations": [{**gap, "status": "satisfied"}]}, question)
-    ok(matched_none["model"] == "engine - clarify (the query matched no rows)",
+        "calculations": [{**gap, "status": "satisfied"}]}, [ORDERS], question)
+    ok(matched_none.get("clarify") and matched_none["model"] == "engine - clarify (the query matched no rows)",
        "an empty total with its calculations made says no rows matched")
 
 
@@ -557,102 +315,6 @@ def test_a_calculation_clarification_is_a_sentence_for_the_user():
         response = calculation_clarify("q", {"sql": "SELECT 1"}, (assessment,))
         ok(response["reason"] == sentence, f"plain clarification: {response['reason']!r}")
         ok(response["unmet"][0]["reason"] == technical, "the check's own reason stays in unmet")
-
-
-def test_calculation_training_corpus_is_split_safe_and_rebuildable():
-    train, evaluation = build_rows()
-    ok(bool(train) and bool(evaluation)
-       and not ({row["query"] for row in train} & {row["query"] for row in evaluation}),
-       "structured calculation supervision has a query-disjoint heldout split")
-    ok({row["kind"] for row in train} == {"intent", "operand"}
-       and {row["label"] for row in train if row["kind"] == "intent"}
-       == {"currency", "ratio", "rate_application"},
-       "training covers named operation families and operand bindings")
-    with TemporaryDirectory() as directory:
-        train_path, eval_path = write_rows(Path(directory))
-        ok(train_path.exists() and eval_path.exists()
-           and train_path.read_text(encoding="utf-8").count("\n") == len(train),
-           "the calculation corpus is regenerated by deterministic code")
-
-
-def test_intent_thresholds_are_checkpoint_calibrated():
-    rows = [
-        ("COUNT", None, {"COUNT": 0.20, "SUM": 0.01, "AVG": 0.00}),
-        (None, None, {"COUNT": 0.10, "SUM": 0.01, "AVG": 0.00}),
-        ("SUM", None, {"COUNT": 0.01, "SUM": 0.80, "AVG": 0.00}),
-        (None, None, {"COUNT": 0.01, "SUM": 0.30, "AVG": 0.00}),
-        ("AVG", None, {"COUNT": 0.01, "SUM": 0.02, "AVG": 0.70}),
-        (None, None, {"COUNT": 0.01, "SUM": 0.02, "AVG": 0.20}),
-    ]
-    thresholds = thresholds_from_score_rows(rows)
-    ok(read_op_mirror(rows[0][2], thresholds) == "COUNT"
-       and read_op_mirror(rows[1][2], thresholds) is None
-       and read_op_mirror(rows[2][2], thresholds) == "SUM"
-       and read_op_mirror(rows[5][2], thresholds) is None,
-       "operator gates are learned from independent score distributions, not fixed constants")
-
-
-def test_model_promotion_is_atomic_and_marks_unpublished_candidates():
-    with TemporaryDirectory() as directory:
-        root = Path(directory)
-        source, destination = root / "source", root / "engine"
-        (source / "qwen_lora_props").mkdir(parents=True)
-        destination.mkdir()
-        payloads = {
-            "encoder_props.pt": b"encoder",
-            "encoder_props_meta.pt": b"meta",
-            "qwen_lora_props/adapter_config.json": b"{}",
-            "qwen_lora_props/adapter_model.safetensors": b"adapter",
-            "qwen_lora_props/README.md": b"model card written by save_pretrained",
-        }
-        for relative, payload in payloads.items():
-            path = source / relative
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(payload)
-        (source / "props_thr.json").write_text('{"name": 0.5}', encoding="utf-8")
-        (source / "units_train.jsonl").write_text('{"unit":1}\n', encoding="utf-8")
-        report = {
-            "schema_version": 1,
-            "code_commit": "a" * 40,
-            "dirty_worktree": False,
-            "base_model": {"id": QWEN_MODEL_ID, "revision": QWEN_REVISION},
-            "seed": 17,
-            "training_args": {"seed": 17},
-            "corpora": {"units_train.jsonl": sha256_file(source / "units_train.jsonl")},
-            "metrics": {
-                "intent_accuracy": 0.9, "intent_bad_probes": [],
-                "calculation_accuracy": 0.9,
-            },
-            "gates": {
-                "min_intent_accuracy": 0.8, "max_bad_intent_probes": 0,
-                "min_calculation_accuracy": 0.8, "passed": True,
-            },
-            "artifacts": {
-                "encoder_props.pt": sha256_file(source / "encoder_props.pt"),
-                "encoder_props_meta.pt": sha256_file(source / "encoder_props_meta.pt"),
-                "qwen_lora_props": sha256_tree(source / "qwen_lora_props"),
-            },
-        }
-        (source / "release_report.json").write_text(json.dumps(report), encoding="utf-8")
-        files = {
-            "encoder.pt": "",
-            "encoder_meta.pt": "",
-            "qwen_lora/adapter_config.json": "",
-            "qwen_lora/adapter_model.safetensors": "",
-        }
-        (destination / "weights_manifest.json").write_text(
-            json.dumps({"version": 1, "files": files}), encoding="utf-8"
-        )
-        manifest = promote(source, destination, revision=None, local_only=True)
-        ok(manifest["unpublished_local"] is True and manifest["revision"] is None,
-           "local model promotion cannot masquerade as a published revision")
-        ok(all(manifest["files"].values()) and (destination / "props_thr.json").is_file(),
-           "promotion installs and hashes the complete runtime checkpoint")
-        ok((destination / "unified_release_report.json").is_file()
-           and manifest["training_run"]["code_commit"] == "a" * 40,
-           "promotion binds trainer-generated provenance into the runtime manifest")
-        ok(not (destination / "qwen_lora" / "README.md").exists(),
-           "promotion installs the adapter's model files, never the README its trainer wrote")
 
 
 def test_decimal_execution_is_exact_and_backend_compatible():
@@ -733,26 +395,15 @@ def test_a_stated_currency_the_path_cannot_offer_is_the_registrys_to_decide():
 
 TESTS = [
     test_a_stated_currency_the_path_cannot_offer_is_the_registrys_to_decide,
-    test_a_world_word_that_names_the_scope_is_not_the_answer,
-    test_the_coverage_gate_reads_a_place_as_one_name,
-    test_the_coverage_gate_reads_a_measure_named_in_other_words,
-    test_a_continent_demonym_resolves_to_its_continent,
-    test_an_exact_world_name_beats_a_nearer_fuzzy_guess,
-    test_a_question_mark_is_never_a_world_value,
-    test_a_measure_named_in_two_words_is_summed_not_counted,
     test_intent_is_not_a_bare_currency_phrase,
     test_missing_typed_evidence_fails_closed,
     test_a_calculation_at_the_wrong_grain_is_not_satisfied,
     test_grain_check_accepts_either_side_of_an_equality_join,
     test_verifier_rejects_arithmetic_over_an_incomplete_join,
     test_unverified_non_currency_calculation_fails_closed,
-    test_typed_calculation_clarify_supersedes_generic_coverage_clarify,
     test_a_clarification_about_the_data_is_not_replaced_by_the_calculation_gate,
     test_an_empty_total_says_which_calculation_could_not_be_made,
     test_a_calculation_clarification_is_a_sentence_for_the_user,
-    test_calculation_training_corpus_is_split_safe_and_rebuildable,
-    test_intent_thresholds_are_checkpoint_calibrated,
-    test_model_promotion_is_atomic_and_marks_unpublished_candidates,
     test_decimal_execution_is_exact_and_backend_compatible,
     test_training_database_adapter_preserves_postgres_decimal,
 ]

@@ -120,34 +120,6 @@ class _Connection:
         return Cursor()
 
 
-def test_rows_whose_entity_matched_nothing_are_disclosed():
-    """A non-geo world total skipped every uploaded row whose entity resolved to nothing, so an unmatched US
-    hospital lowered "total transfers to US hospitals" without a word (2026-10-02). The rows are reported
-    with their names, counted only among the rows the uploaded-value filters keep, as the plan compares
-    them (case-insensitively)."""
-    from engine.knowledge_query import UNMATCHED_NAMES_SHOWN, unmatched_rows
-
-    table = {"name": "transfers", "columns": ["hospital", "region", "transfers"], "rows": []}
-    rows = [["Mayo Clinic", "North", 14], ["Xqzv Kpltr", "North", 3], ["Cleveland Clinic", "South", 12],
-            ["Pqrw Hosp", "south", 5], ["Xqzv Kpltr", "North", 2]]
-    matched = [True, False, True, False, False]
-    report = unmatched_rows(table, "hospital", rows, matched, [], "hospital")
-    assert report == {"table": "transfers", "column": "hospital", "entity": "hospital", "rows": 3, "of": 5,
-                      "names": ["Xqzv Kpltr", "Pqrw Hosp"], "more": 0}, report
-    # Contrastive: a filter on the upload keeps only its rows, compared as LOWER(cell) = LOWER(value).
-    south = unmatched_rows(table, "hospital", rows, matched, [("transfers", "region", "South")], "hospital")
-    assert (south["rows"], south["of"], south["names"]) == (1, 2, ["Pqrw Hosp"]), south
-    # A filter on another sheet is not this table's.
-    other = unmatched_rows(table, "hospital", rows, matched, [("regions", "region", "South")], "hospital")
-    assert other["of"] == 5, other
-    # Negative: every row matched, nothing to say.
-    assert unmatched_rows(table, "hospital", rows, [True] * 5, [], "hospital") is None
-    # The names are bounded; the rest are counted.
-    many = [[f"Unknown {index}", "North", 1] for index in range(UNMATCHED_NAMES_SHOWN + 2)]
-    bounded = unmatched_rows(table, "hospital", many, [False] * len(many), [], "hospital")
-    assert len(bounded["names"]) == UNMATCHED_NAMES_SHOWN and bounded["more"] == 2, bounded
-
-
 def test_a_request_derives_its_tables_once():
     """A 6-tab, 34,500-row workbook ran foreign-key discovery, the planner's schema and the schema graph up to
     four times a request (2026-10-04). Within `relations.request_memo` an equal derivation is reused and each
@@ -173,10 +145,9 @@ def test_a_request_derives_its_tables_once():
         memoized("request kind", lambda: ([1],), compute, 1)
         assert len(calls) == 6, "an unhashable key computes afresh"
     planner = TableQuery.__new__(TableQuery)
-    planner.model = object()
     built = []
 
-    def schema(tables, fks):
+    def schema(tables):
         built.append(1)
         return ([{"table": t["name"], "name": c, "idx": i, "affinity": "TEXT", "values": [row[i] for row in t["rows"]]}
                  for t in tables for i, c in enumerate(t["columns"])], {}, {t["name"]: t for t in tables})
@@ -383,7 +354,6 @@ TESTS = [
     test_no_open_request_is_an_uncached_passthrough,
     test_list_params_hash_by_value,
     test_production_entry_opens_the_request,
-    test_rows_whose_entity_matched_nothing_are_disclosed,
     test_a_request_derives_its_tables_once,
     test_choosing_references_profiles_the_upload_once,
     test_a_later_question_on_the_same_cells_derives_nothing_again,

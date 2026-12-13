@@ -136,7 +136,7 @@ def validate_decomposition(value: object) -> dict[str, Any] | None:
 # is answered: three of the 896 dev questions (31, 32 and 36 words) are, two of them right; the multi-goal prompts
 # the shipped complex datasets ask have 39 to 44.
 ONE_QUERY_WORDS = 30
-# The model a decomposed answer is served under (``ComposedKnowledgeQuery._serve_decomposition``), kept with the
+# The model a decomposed answer is served under (engine/knowledge.py ``KnowledgeReasoner._serve_decomposition``), kept with the
 # analysis revision it answers (engine/conversations.py begin_analysis reads it back).
 DECOMPOSED_MODEL = "engine - decomposed typed AST"
 _COMPOUND = {"reason": "a question this long is read as a compound question, never as one query"}
@@ -192,14 +192,12 @@ class SearchProbe:
 
 
 def search_probe(planner, tables, question) -> SearchProbe:
-    """Probe: does the question need a decomposition, and does the upload answer it?
+    """Probe: does the question need a decomposition, and what does the one own-data selection read?
 
-    A question longer than one query answers needs the decomposition proposal (``declined_compound``); the compose
-    path consults that BEFORE building a composition, since a multi-goal question's surface ("top ...") can satisfy
-    the compose gate and a composed top-N would answer one fragment of it. The one own-data selection
-    (``select_query``) answers a shorter one, and its decided reading tells routing that the reader decided the
-    question (``engine.routing.reader_decides``: the reading is the answer, whatever it reads); the delegate's
-    selection is the same answer, once per request (engine/prepared.py RequestDatabase.answered). A failed probe must not authorize a partial composed answer."""
+    A question longer than one query answers needs the decomposition proposal (``declined_compound``). The one own-data
+    selection (``select_query``) answers a shorter one; the served answer's selection is the same answer, once per
+    request (engine/prepared.py RequestDatabase.answered), so a probe made ahead of a question (engine/knowledge.py
+    prefetch) is the reading its answer serves."""
     try:
         norm, inferred_fks = planner.ingest(tables)
         schema, _, _tablemap = planner.schema(norm, inferred_fks)

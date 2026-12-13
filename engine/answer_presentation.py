@@ -42,8 +42,8 @@ def error_reply(shaped: dict[str, Any]) -> str:
 
 def unreadable_measure_reason(column, cells, function="SUM"):
     """The reply when the measure a question names has cells that are not numbers (one entry per cell, as
-    engine/query_contract.unreadable_cells lists them). Compose, the planner, the world routes and the currency check
-    all say it in these words: how many cells, and the first distinct ones."""
+    engine/query_contract.unreadable_cells lists them). The request's answer and the currency check say it in these
+    words: how many cells, and the first distinct ones."""
     distinct = list(dict.fromkeys(cells))
     shown = ", ".join(repr(cell) for cell in distinct[:3]) + (f" and {len(distinct) - 3} more"
                                                               if len(distinct) > 3 else "")
@@ -177,7 +177,8 @@ def terminal_reply(shaped: dict[str, Any]) -> str:
     suffix = ("\n\n" + " ".join(notes)) if notes else ""
     # A result that holds nothing is a reading to question, never a statement that the data is absent: on real sheets
     # 34 of 186 replies said so while the rows existed (2026-11-01). The own-data path lists only readings that return
-    # rows (engine/program/answer.py); this is the world and composed routes' empty result.
+    # rows (engine/program/answer.py); an aggregate over no row says no row matches (engine/knowledge_query.py
+    # empty_answer), so a blank result here is the retry's.
     if all(blank_cell(value) for row in rows for value in row):
         return clarify_reply({"reason": unsure_reason(shaped.get("read_as"))}) + suffix
     if len(rows) == 1 and len(rows[0]) == 1:

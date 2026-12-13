@@ -1,11 +1,12 @@
 """The ONE Prereasoner server. Serves all three inference paths from a single process:
 
-  POST /api/reason    — the composition reasoner (view-stacking) on the live world path. Firebase auth
-                        derives the verified user and the CONVERSATION it owns (engine.conversations); the
-                        question runs on its own SQLite database (engine/prepared.py), with live
-                        reasoning-trace streaming to RTDB (/runs/{uid}/{jobId}) when RTDB_URL is configured.
-  POST /api/knowledge     — the world path (unified-encoder world joins / hybrid semantic SQL). Same auth +
-                        conversation + trace contract; both routes share ONE KnowledgeReasoner instance.
+  POST /api/reason    — the own-data reader (engine/knowledge.py KnowledgeReasoner) over the request's tables and
+                        what their links reach in the knowledgebase. Firebase auth derives the verified user and
+                        the CONVERSATION it owns (engine.conversations); the question runs on its own SQLite
+                        database (engine/prepared.py), with live reasoning-trace streaming to RTDB
+                        (/runs/{uid}/{jobId}) when RTDB_URL is configured.
+  POST /api/knowledge — the same reader under the same auth + conversation + trace contract; both routes share ONE
+                        KnowledgeReasoner instance.
   POST /api/dimension — the stateless SQL datatype readout of one table (engine/dimension.py; no Postgres, auth required).
   GET  /api/conversations       — the signed-in user's conversations (drawer list; ownership-scoped).
   GET  /api/conversation?id=…   — one conversation's opening prompt + stored tables (re-open).
@@ -127,24 +128,6 @@ def _start_knowledge_warmup():
             print(f"startup phase ready: knowledge word vectors seconds={time.monotonic() - started:.1f}", flush=True)
 
     worker = threading.Thread(target=warm, name="knowledge-warmup", daemon=True)
-    worker.start()
-    return worker
-
-
-def _start_spacy_warmup(model):
-    """Warm the lazy spaCy singleton without blocking Cloud Run model readiness."""
-    def warm():
-        started = time.monotonic()
-        print("startup phase start: spaCy background warmup", flush=True)
-        try:
-            model.qw._spacy()
-        except Exception as exc:                      # noqa: BLE001
-            print(f"spaCy background warmup note: {type(exc).__name__}", flush=True)
-        else:
-            print(f"startup phase ready: spaCy background warmup seconds={time.monotonic() - started:.1f}",
-                  flush=True)
-
-    worker = threading.Thread(target=warm, name="spacy-warmup", daemon=True)
     worker.start()
     return worker
 
@@ -1233,13 +1216,17 @@ def main():
     # that asks another model never serves: it fails here, before its models load.
     from engine.program.mark import mark_formula
     startup_phase("mark formula", mark_formula)
-    # The model worker's forward passes (engine/compute.py) run on as many threads as the instance has CPUs: the vCPUs
-    # the deploy states, else its cgroup quota, which the machine's CPU count torch reads by default can exceed.
-    import torch
-    from engine.compute import cpu_threads
-    torch.set_num_threads(cpu_threads())
-    print(f"startup model threads={torch.get_num_threads()} cpu_count={os.cpu_count()}", flush=True)
-    MODEL = startup_phase("world reasoner", KnowledgeReasoner)
+    # The stock reading's vectors (engine/program/stock.py): Gemini's embeddings, or bge-m3 in process where the deploy
+    # chooses it (VECTORS=bge-m3). A model in process runs its forward passes on the model worker (engine/compute.py)
+    # with as many threads as the instance has CPUs: the vCPUs the deploy states, else its cgroup quota, which the
+    # machine's CPU count torch reads by default can exceed.
+    from engine.program.stock import stock_reader
+    if stock_reader().source.local:
+        import torch
+        from engine.compute import cpu_threads
+        torch.set_num_threads(cpu_threads())
+        print(f"startup model threads={torch.get_num_threads()} cpu_count={os.cpu_count()}", flush=True)
+    MODEL = startup_phase("reasoner", KnowledgeReasoner)
     from engine.enrichment import (
         EnrichmentRuntime,
         SnapshotStore,
@@ -1250,26 +1237,12 @@ def main():
         SnapshotStore(_pg),
         enabled_datasets=deployment_dataset_allowlist(os.environ.get("ENRICHMENT_ACTIVE_DATASETS")),
     ))
-    try:
-        from engine.embeddings import Embedder
-        startup_phase("embedding warmup", lambda: Embedder.get().encode(["warmup"]))
-    except Exception as e:                              # noqa: BLE001
-        print(f"startup warmup note: {type(e).__name__}", flush=True)
     DIM_MODEL = DimensionModel()
-    # The Decisions path reads every own-data question with stock bge-m3 (engine/program/stock.py). Loaded on the
-    # first question it would hold that question for its load, so an instance is ready only with it, its weights in
-    # the process's own memory and its first encoding done (StockReader.warm). It loads after the world reasoner,
-    # never beside it: a model build touches process-wide torch state (a bfloat16 build set the default dtype for the
-    # whole process, and a world encoder built meanwhile came out in bfloat16: 3fa1b46, 2026-10-27).
-    from engine.program.stock import stock_reader
+    # The Decisions path reads every own-data question with the stock reading (engine/program/stock.py). With bge-m3 in
+    # process, loaded on the first question it would hold that question for its load, so an instance is ready only
+    # with it, its weights in the process's own memory and its first encoding done (StockReader.warm); Gemini's
+    # vectors need no warming.
     startup_phase("stock reader", lambda: stock_reader().warm())
-    # spaCy is lazy and is only needed by entity extraction on a subset of queries.
-    # It is not part of model readiness: loading it synchronously here can consume
-    # the last seconds of Cloud Run's startup-probe budget after the Qwen encoder and
-    # embedding models are already usable. Start its cache warmup
-    # in the background; spacy_model() is internally locked, so a first request
-    # racing this warmup safely waits on the same singleton initialization.
-    _start_spacy_warmup(MODEL)
     _start_knowledge_warmup()
     print(f"engine ready: http://{HOST}:{PORT}  (POST /api/reason /api/knowledge /api/dimension)", flush=True)
     ThreadingHTTPServer((HOST, PORT), H).serve_forever()

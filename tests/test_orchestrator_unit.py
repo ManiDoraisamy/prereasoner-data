@@ -1809,10 +1809,9 @@ def test_the_trace_carries_the_engines_reading_beside_the_asked_question():
 
 
 def test_rows_whose_entity_matched_nothing_reach_the_reply():
-    """A non-geo total skipped the rows whose hospital matched no known hospital without a word, so
-    "total transfers to US hospitals" could undercount silently (2026-10-02). The engine now reports them
-    (engine/knowledge_query.py:unmatched_rows); the model must see the count to say it, and nothing when
-    every row matched."""
+    """A total skipped the rows whose hospital matched no known hospital without a word, so "total transfers to US
+    hospitals" could undercount silently (2026-10-02). The engine reports them (engine/program/connected.py
+    unmatched); the reply states the count, and nothing when every row matched."""
     from mcp_server.engine_client import shape_reason_response
 
     unmatched = {"table": "transfers", "column": "hospital", "entity": "hospital", "rows": 1, "of": 5,

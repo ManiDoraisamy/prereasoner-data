@@ -109,16 +109,10 @@ typing is a minor factor.** The probes confirm this (see RESULTS).
 All under `spider/probe/`. Data (`dev.json`, `tables.json`, the 20 dev SQLite DBs) is fetched into
 `spider/data/` (gitignored).
 
-- **Probe A — architectural envelope** (`static_probe.py`, needs only gold SQL). Uses the **official
-  `eval_hardness`** (vendored verbatim in `hardness.py`) so difficulty labels match Spider's evaluator.
-  Classifies each gold query as **hard-blocked** (nesting / set-op / self-join — no planner can emit) vs
-  **reachable**, and histograms the reachable set's shape (join, group-by, order+limit, multi-select,
-  multi-where). The reachable % is the **optimistic structural ceiling**.
-- **Probe B — taxonomy / world-knowledge coverage** (`static_probe.py`). How many gold queries require
-  world knowledge (structurally **0** for self-contained Spider); how many columns could even type to
-  `city`/`country`. Quantifies that the differentiator is inert on Spider.
-- **Probe D+ — full offline system** (`full_eval.py`, model on CPU; **the headline**). Reproduces the
-  live own-data path (the compose route and the typed-AST planner), executes the selected
+- **Probes A and B** (the static architectural envelope and world-knowledge coverage, `static_probe.py`) measured the
+  composed-view planner's reach; they went with it (2026-12-13). Git holds them.
+- **Probe D+ — full offline system** (`full_eval.py`; **the headline**). Reproduces the
+  live own-data path (the served selection, `engine/tables.py` select_query), executes the selected
   candidate with SQL or, when lowerable, the shared-plan Python emitter, and compares denotation to the
   real gold rows. Gold execution and correctness always reuse `spider_eval.compare`. Reports the
   three-outcome split, a stage-attributed error histogram, and optional Python coverage/parity fields.
@@ -222,11 +216,10 @@ is visible; (d) hand spot-checks gate the histogram.
 ## How to reproduce
 
 ```bash
-# from repo root; deps already present: torch(cpu), transformers, peft, sqlglot (requirements.lock.txt).
-# weights in engine/data/ (python -m engine.fetch_weights), stock bge-m3 (NAMED_BACKBONE_DIR or the hub cache),
-# and GOOGLE_API_KEY for the Decisions calls every question makes.
+# from repo root; deps from requirements.lock.txt (Option 1, Gemini Embedding 2) or requirements-bge-m3.lock.txt
+# (Option 2: stock bge-m3 in process, NAMED_BACKBONE_DIR or the hub cache). The bundle in engine/data/
+# (python -m engine.fetch_weights), and GOOGLE_API_KEY for the Decisions calls every question makes.
 python -m spider.probe.fetch_data          # dev.json, tables.json, 20 dev SQLite DBs -> spider/data
-python -m spider.probe.static_probe        # Probe A + B
 
 # Probe D+ — the served own-data selection (engine/tables.py:select_query), runtime bundle from engine/data.
 # Standard Spider (the headline comparison number):

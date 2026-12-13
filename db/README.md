@@ -110,8 +110,7 @@ is not present in the synchronized indexes is unresolved and the request abstain
 
 ## 3. Sync workflow
 
-Install script deps first: `pip install -r db/sync/requirements.txt`
-(bge-small-en-v1.5, ~130MB, downloads on first embed; CPU is fine).
+Install script deps first: `pip install -r db/sync/requirements.txt`.
 
 ### Minimal seed (enough for the demo questions; ~15–45 min, mostly WDQS)
 

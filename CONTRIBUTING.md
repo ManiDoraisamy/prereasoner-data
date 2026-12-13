@@ -28,7 +28,8 @@ pip install -r requirements-ci.txt
 Copy-Item .env.example .env
 ```
 
-Install `requirements.txt` in addition when working on model-backed or live engine paths.
+Install `requirements.txt` in addition when working on live engine paths, and `requirements-bge-m3.txt` when working
+on Option 2's model-backed paths (`VECTORS=bge-m3`).
 
 Use Docker Compose for PostgreSQL and the engine, or follow the native setup in
 [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md). Runtime weights are described in
@@ -41,7 +42,7 @@ Use Docker Compose for PostgreSQL and the engine, or follow the native setup in
 | Python-only utility | focused tests, Ruff fatal checks, and `python -m compileall -q engine db deploy training tests orchestrator mcp_server regress spider world_eval` |
 | Planner/search/ranker | `python -m tests.test_sql_ast` |
 | Dual emitter/lowering/runtime | `python -m tests.test_deterministic_emitters`; PostgreSQL parity before making production equivalence claims |
-| Routing/compose | `python -m tests.test_routing` and `python -m tests.test_compose` |
+| Served entry (`engine/knowledge*.py`) | `python -m tests.test_query_contract` and `python -m tests.test_calculations` |
 | Saved references | `python -m tests.test_master_ingest` |
 | Workbook frontend | `node --check web/public/lib/workbook.js` and `node web/tests/workbook_reference.test.js` |
 | URL execution-mode transport | `npm run test:web`, `npm run test:browser`, and `python -m tests.test_orchestrator_unit` |

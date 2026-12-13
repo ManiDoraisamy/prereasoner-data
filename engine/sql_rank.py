@@ -308,7 +308,7 @@ class PoolSelection:
     names the coordinates the runner-up answer (first listed at ``runner_up``) reads differently
     (engine/program/language.coordinates); ``alike`` when that reading reads word for word like the answer's own (in
     the sheet's header words). When the likeliest answer is very likely wrong (engine/program/closed.py ERRED) the path
-    decides nothing (``selected`` is None, so compose or a world join may answer it) and ``erred`` is the likeliest
+    decides nothing (``selected`` is None) and ``erred`` is the likeliest
     candidate, served marked as very likely wrong when its retry (engine/retry.py) cannot answer: None when none
     returned rows.
     ``confidence`` is the mark: the fitted formula's probability that the likeliest answer is right
@@ -350,22 +350,6 @@ class PoolSelection:
 
         prepare(self.programs[index], self.tables)
         return to_plan(self.programs[index], self.catalog, slug)
-
-    def reaches_world_measure(self, index: int) -> bool:
-        """Whether pool member ``index``'s program reads a number of a column the request's links reach in the
-        knowledgebase (engine/program/catalog.py Catalog.reached): a city's population, an element's mass, the world
-        measure the serving host takes as evidence for a compose plan when the selection holds its likeliest answer very
-        likely wrong (engine/knowledge_compose.py ``_composed``). A reached column it asks only whether a cell is blank
-        (columns_of by_value) takes no world value. A selection that holds no workbook reaches nothing. Until 2026-12-09
-        it also told whether a decided reading took any reached column, text or number, for the world routes to answer
-        it (engine/routing.py ``upload_answers_alone``); a decided reading is now the answer whatever it reads."""
-        from engine.program.language import columns_of
-        from engine.sheet.names import V_NUMBER
-
-        if self.catalog is None:
-            return False
-        return any(self.catalog.reached(column) and self.catalog.column_kind(column) == V_NUMBER
-                   for column in columns_of(self.programs[index], by_value=True))
 
     def estimated_rows(self, index: int) -> int:
         """The lines pool member ``index`` reads, for the deterministic run's row bound."""

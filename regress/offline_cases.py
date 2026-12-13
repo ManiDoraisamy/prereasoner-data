@@ -1,8 +1,8 @@
 """Offline (no-Postgres) golden regression cases — the NON-world-model-join tier.
 
 Each case carries its own sample sheets + a plain-English question + an expected-denotation assertion, run
-through the REAL engine (live routing: compose view-stack vs slot-filler) on in-memory SQLite. These guard the
-shared engine code (engine/joins.py, engine/tables.py, engine/knowledge_compose.py routing) that the Spider tier-1
+through the one own-data selection (engine/tables.py TableQuery.select_query) on a request database. These guard the
+shared engine code (engine/relations.py, engine/tables.py) that the Spider tier-1
 fixes touched — including two regressions those fixes SHIPPED, encoded here as cases that must go from red to green.
 
 Assertion keys (any subset): expect_scalar, forbid_scalar, expect_contains (all must appear in the answer's
@@ -41,9 +41,7 @@ COMMISSIONABLE = {
 }
 
 CASES = [
-    # --- GUARD: relationship-named FK join on the SLOT path (engine.relations) still groups correctly.
-    # NB the joins.py (compose-path) regression for the same FK is pinned by run_unit_checks(), since this
-    # phrasing fires no depth primitive and routes to the slot planner. ---
+    # --- GUARD: a relationship-named FK join (engine.relations) still groups correctly. ---
     {"name": "fk_relationship_named_group_slot", "tables": [STORES, EMPLOYEES],
      "question": "total revenue by title",
      "expect_contains": [9000, 16000], "forbid_scalar": 24000, "expect_min_rows": 2,
@@ -65,11 +63,11 @@ CASES = [
      "question": "what is the total amount", "expect_scalar": 300,
      "note": "'amount' is a clear measure column -> SUM(Amount)=300, not COUNT(*)."},
 
-    # --- GUARD: projection question routes to slot (not the always-aggregating compose path) ---
+    # --- GUARD: a projection question is answered as a listing, never aggregated ---
     {"name": "projection_names_countries", "tables": [SINGER],
      "question": "what are the names and countries of all singers",
      "expect_contains": ["Joe", "Netherlands"], "forbid_scalar": 197,
-     "note": "A projection (no aggregate); routing must send it to the slot planner.",
+     "note": "A projection (no aggregate): the reading lists both columns.",
      "known_limitation": "v1 (the Decisions path, 2026-11-21): asked back; no listing of both named columns ranks "
                          "(the likeliest, 'the different Name', holds 0.009). DECISIONS.md: the Decisions path answers "
                          "as production's live suites expect."},

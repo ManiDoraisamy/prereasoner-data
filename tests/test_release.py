@@ -10,7 +10,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import threading
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import call, patch
@@ -24,27 +23,32 @@ def _text(path: str) -> str:
 
 
 def _engine_container_size() -> tuple[str, str]:
-    """The engine service's CPU and memory limits in infra/main.tf on the CPU (var.gpu ""), as docker run limits: the
-    build gates run the image at the size production serves it."""
+    """The engine service's CPU and memory limits in infra/main.tf for its default vector source (var.vectors
+    gemini-embedding-2, Option 1, the image cloudbuild.yaml builds by default), as docker run limits: the build gates run
+    the image at the size production serves it."""
     main = _text("infra/main.tf")
     service = main.split('resource "google_cloud_run_v2_service" "api"', 1)[1]
     limits = service.split("limits = ", 1)[1].split("}", 1)[0]      # "{...}", or merge({...}, the GPU's)
     assert re.search(r"cpu\s*=\s*local\.engine_size\.cpus\b", limits), limits
     assert re.search(r"memory\s*=\s*local\.engine_size\.memory\b", limits), limits
-    assert "engine_size = local.engine_sizes[var.gpu]" in main
-    cpu, memory = re.search(r'(?m)^\s*""\s*=\s*\{\s*cpus\s*=\s*"(\d+)",\s*memory\s*=\s*"(\d+)Gi"\s*\}', main).groups()
+    assert re.search(r'(?s)variable "vectors".*?default\s*=\s*"gemini-embedding-2"', _text("infra/variables.tf"))
+    assert "_ENGINE_LOCK: requirements.lock.txt" in _text("cloudbuild.yaml")
+    cpu, memory = re.search(r'(?m)^\s*engine_size\s*=\s*var\.vectors == "bge-m3" \? local\.engine_sizes\[var\.gpu\] : '
+                            r'\{\s*cpus\s*=\s*"(\d+)",\s*memory\s*=\s*"(\d+)Gi"\s*\}', main).groups()
     return f"--cpus={cpu}", f"--memory={memory}g"
 
 
 def test_the_engine_runs_its_model_work_on_its_vcpus():
-    """The engine's model threads are its vCPUs, stated once in infra/main.tf (local.engine_sizes) for its CPU limit and
+    """The engine's model threads are its vCPUs, stated once in infra/main.tf (local.engine_size) for its CPU limit and
     PREREASONER_THREADS: on Cloud Run the container's cgroup quota understates them (645200/100000 on 8 vCPU, where 8
     threads encode 689 tokens a second and 6 encode 556, 2026-12-12), and engine/compute.py cpu_threads reads the
-    stated number first."""
-    service = _text("infra/main.tf").split('resource "google_cloud_run_v2_service" "api"', 1)[1]
+    stated number first. Option 1 runs no model and serves on 4 vCPU; bge-m3 on the CPU on 8."""
+    main = _text("infra/main.tf")
+    service = main.split('resource "google_cloud_run_v2_service" "api"', 1)[1]
     assert re.search(r'name\s*=\s*"PREREASONER_THREADS"\s*\n\s*value\s*=\s*local\.engine_size\.cpus\b', service), \
         "the engine's model threads are not its stated vCPUs"
-    assert _engine_container_size()[0] == "--cpus=8"
+    assert _engine_container_size() == ("--cpus=4", "--memory=8g")
+    assert re.search(r'(?m)^\s*""\s*=\s*\{\s*cpus\s*=\s*"8",\s*memory\s*=\s*"16Gi"\s*\}', main)
 
 
 def _version(requirements: str, package: str) -> tuple[int, ...]:
@@ -100,34 +104,12 @@ def test_public_artifact_boundary():
     assert "fetch-depth: 0" in workflow
 
 
-def test_spacy_warmup_does_not_block_model_readiness():
-    from engine.server import _start_spacy_warmup
-
-    entered = threading.Event()
-    release = threading.Event()
-
-    class FakeWorldModel:
-        def _spacy(self):
-            entered.set()
-            release.wait(timeout=2)
-
-    worker = _start_spacy_warmup(SimpleNamespace(qw=FakeWorldModel()))
-    try:
-        assert worker.daemon
-        assert entered.wait(timeout=2), "background spaCy warmup did not start"
-        assert worker.is_alive(), "background warmup unexpectedly blocked or finished before release"
-    finally:
-        release.set()
-        worker.join(timeout=2)
-    assert not worker.is_alive(), "background spaCy warmup failed to exit"
-
-
 def test_the_engine_loads_the_stock_reader_before_it_serves():
     # 2026-10-26 (f2d08f5): the own-data path's model loaded on an instance's first own-data question, 191 s on a fresh
     # Cloud Run instance, and the chat's engine call timed out at 180 s. The Decisions path's stock reader (bge-m3,
-    # engine/program/stock.py) loads before the server serves, after the world reasoner, never beside it: a bfloat16
-    # build set torch's default dtype for the whole process, and 3fa1b46's world encoder, built meanwhile, came out in
-    # bfloat16, so every own-data question failed (2026-10-27).
+    # engine/program/stock.py) loads before the server serves, after the reasoner, never beside it: a bfloat16 build set
+    # torch's default dtype for the whole process, and 3fa1b46's world encoder, built meanwhile, came out in bfloat16, so
+    # every own-data question failed (2026-10-27).
     import threading
 
     import engine.server as server
@@ -135,13 +117,15 @@ def test_the_engine_loads_the_stock_reader_before_it_serves():
     order = []
     loading = threading.Lock()
 
-    def stock():
-        assert loading.acquire(blocking=False), "the stock reader loaded while the world reasoner was being built"
+    def warm():
+        assert loading.acquire(blocking=False), "the stock reader loaded while the reasoner was being built"
         loading.release()
-        order.append("stock reader")
+        order.append("warmed")
+
+    def stock():
         # 2026-11-25: an instance's first question spent about 8 s on each stock reading while the weights it had
         # mapped were read on first use; the reader is warmed before the server serves (StockReader.warm).
-        return SimpleNamespace(warm=lambda: order.append("warmed"))
+        return SimpleNamespace(source=SimpleNamespace(local=False), warm=warm)
 
     def world():
         with loading:
@@ -160,15 +144,14 @@ def test_the_engine_loads_the_stock_reader_before_it_serves():
         with patch("engine.knowledge.KnowledgeReasoner", world), \
                 patch("engine.enrichment.EnrichmentRuntime", lambda *args, **kwargs: None), \
                 patch("engine.enrichment.SnapshotStore", lambda *args: None), \
-                patch("engine.embeddings.Embedder.get", lambda: SimpleNamespace(encode=lambda texts: None)), \
                 patch("engine.dimension.DimensionModel", lambda **kwargs: None), \
-                patch.object(server, "_start_spacy_warmup", lambda model: None), \
+                patch.object(server, "_start_knowledge_warmup", lambda: None), \
                 patch.object(server, "ThreadingHTTPServer", Server), \
                 patch("engine.program.stock.stock_reader", stock):
             server.main()
     finally:
         server.MODEL, server.DIM_MODEL, server.ENRICHMENT = saved
-    assert order == ["world", "stock reader", "warmed", "serve"], order
+    assert order == ["world", "warmed", "serve"], order
 
 
 def test_vendored_xlsx_parser_has_the_reviewed_identity():
@@ -218,9 +201,9 @@ def test_spider_results_fingerprint_every_source_file_a_run_executes():
 
 
 def test_spider_results_fingerprint_the_databases_they_read_and_the_model_bundle():
-    """A checkpoint stayed valid when a Spider database row changed, and the contract hashed two encoder
-    files but not the rest of the model bundle, such as the anchor thresholds (release review, revision 2,
-    2026-10-07). Moving byte-identical data elsewhere keeps the contract."""
+    """A checkpoint stayed valid when a Spider database row changed, and the contract hashed two model files but not
+    the rest of the model bundle (release review, revision 2, 2026-10-07). Moving byte-identical data elsewhere keeps
+    the contract."""
     import shutil
     import sqlite3
 
@@ -249,7 +232,7 @@ def test_spider_results_fingerprint_the_databases_they_read_and_the_model_bundle
 
         before = fingerprint(here)
         assert "dbs/shop.sqlite" in before and "dbs/zoo.sqlite" not in before
-        assert {"dev", "tables", "dbs/shop.sqlite", "encoder", "encoder_meta"} <= before.keys()
+        assert {"dev", "tables", "dbs/shop.sqlite"} <= before.keys()
         moved = Path(tmp, "b")
         shutil.copytree(here, moved)
         assert fingerprint(moved) == before
@@ -264,18 +247,26 @@ def test_public_weight_bundle_is_manifested_and_documented():
     manifest = json.loads(_text("engine/data/weights_manifest.json"))
     assert manifest["repository"] == "prereasoner/prereasoner-weights"
     assert re.fullmatch(r"[0-9a-f]{40}", manifest["revision"])
-    assert set(manifest["files"]) == {"anchor_assignment.npz", "encoder.pt", "encoder_meta.pt", "primitives.npz",
-                                      "qwen_lora/adapter_config.json", "qwen_lora/adapter_model.safetensors",
-                                      "kb_table_head.npz", "kb_words/vectors.npy",
-                                      "kb_words/scale.npy", "kb_words/words.json"}, manifest["files"]
-    # The knowledgebase-table head's classes and thresholds are tracked; training/kb_tables/promote.py writes them.
-    assert "kb_table_head.json" in manifest["committed_artifacts"]
-    # The Decisions path's stock reading loads bge-m3 from the image (the Dockerfile bakes exactly these files from
-    # the hub at engine/named/backbone.py's revision and checks each hash); the readers' bundle went with them.
+    # The Qwen encoder, its LoRA adapter, readout and thresholds went with the world routes (2026-12-13). The bundle
+    # names its vector source (its words' "vectors"), and the engine refuses another (engine/kb_columns.py): Gemini
+    # Embedding 2's (Option 1, the default VECTORS) holds the knowledgebase's words read by Gemini, their floors and the scale
+    # its similarities are read on, and no model of ours; bge-m3's (Option 2) adds the typed column head and the key
+    # head, and pins stock bge-m3, which the Dockerfile bakes only for it.
+    from engine import config
+    source = config.VECTORS
+    assert {"kb_words/vectors.npy", "kb_words/scale.npy", "kb_words/words.json"} <= set(manifest["files"]), manifest["files"]
+    if source == "gemini-embedding-2":
+        assert set(manifest["files"]) == {"kb_words/vectors.npy", "kb_words/scale.npy", "kb_words/words.json"}, manifest["files"]
+        assert "base_models" not in manifest and not {"kb_table_head.json", "key_head.json"} & set(manifest["committed_artifacts"])
+        assert "stock_scale.json" in manifest["committed_artifacts"]
+    else:
+        assert set(manifest["files"]) == {"kb_table_head.npz", "kb_words/vectors.npy", "kb_words/scale.npy",
+                                          "kb_words/words.json"}, manifest["files"]
+        assert "kb_table_head.json" in manifest["committed_artifacts"]
+        pinned = manifest["base_models"]["bge-m3"]["files"]
+        assert {"config.json", "pytorch_model.bin", "tokenizer.json"} <= set(pinned), pinned
+        assert all(re.fullmatch(r"[0-9a-f]{64}", digest) for digest in pinned.values()), pinned
     from engine.named.backbone import BACKBONES
-    pinned = manifest["base_models"]["bge-m3"]["files"]
-    assert {"config.json", "pytorch_model.bin", "tokenizer.json"} <= set(pinned), pinned
-    assert all(re.fullmatch(r"[0-9a-f]{64}", digest) for digest in pinned.values()), pinned
     dockerfile = _text("Dockerfile")
     assert 'BACKBONES["bge-m3"]' in dockerfile and '["base_models"]["bge-m3"]["files"]' in dockerfile
     assert re.fullmatch(r"[0-9a-f]{40}", BACKBONES["bge-m3"].revision)
@@ -313,10 +304,10 @@ def test_fresh_weight_fetch_stages_committed_artifacts():
         source.mkdir()
         staging.mkdir()
         (source / "ontology.json").write_text('{"version": 30}', encoding="utf-8")
-        (staging / "encoder.pt").write_bytes(b"public-weight")
+        (staging / "kb_table_head.npz").write_bytes(b"public-weight")
         manifest = {
             "version": 1,
-            "files": {"encoder.pt": sha256_file(staging / "encoder.pt")},
+            "files": {"kb_table_head.npz": sha256_file(staging / "kb_table_head.npz")},
             "committed_artifacts": {
                 "ontology.json": {"sha256": sha256_file(source / "ontology.json")}
             },
@@ -340,46 +331,19 @@ def test_fresh_weight_fetch_stages_committed_artifacts():
             raise AssertionError("committed artifact staging accepted a path escape")
 
 
-def test_an_adapters_identity_is_its_model_files():
-    """PEFT's save_pretrained writes a README.md beside the adapter. An identity of the whole directory let a stale
-    local README enter a head's recorded encoder identity, and every production container (which holds only the
-    manifest-pinned files) refused to load that head (2026-09-14 to 2026-09-23). The Spider evaluator records the
-    adapter by adapter_sha256 (spider/probe/full_eval.py)."""
-    from engine.artifact_provenance import adapter_sha256, sha256_tree
-
-    with tempfile.TemporaryDirectory() as directory:
-        adapter = Path(directory) / "qwen_lora"
-        adapter.mkdir()
-        (adapter / "adapter_config.json").write_bytes(b'{"r": 16}')
-        (adapter / "adapter_model.safetensors").write_bytes(b"weights")
-        clean = adapter_sha256(adapter)
-        assert clean == sha256_tree(adapter), "an identity recorded from a clean adapter directory stays valid"
-        (adapter / "README.md").write_text("model card", encoding="utf-8")
-        assert adapter_sha256(adapter) == clean, "a file that is not part of the adapter model changed its identity"
-        (adapter / "adapter_model.safetensors").write_bytes(b"retrained")
-        assert adapter_sha256(adapter) != clean, "changed adapter weights kept the old identity"
-        (adapter / "adapter_model.safetensors").unlink()
-        try:
-            adapter_sha256(adapter)
-        except FileNotFoundError:
-            pass
-        else:
-            raise AssertionError("an incomplete adapter produced an identity")
-
-
 def test_weight_fetch_paths_follow_manifest_and_reject_path_escape():
     from engine.artifact_provenance import validate_weight_bundle
     from engine.fetch_weights import _downloadable_files, _validate_fetch_source
 
     manifest = {
         "files": {
-            "encoder.pt": "a" * 64,
-            "qwen_lora/adapter_model.safetensors": "b" * 64,
-            "qwen_lora/adapter_config.json": "c" * 64,
+            "kb_table_head.npz": "a" * 64,
+            "kb_words/words.json": "b" * 64,
+            "kb_words/vectors.npy": "c" * 64,
         }
     }
     assert _downloadable_files(manifest) == (
-        "encoder.pt", "qwen_lora/adapter_config.json", "qwen_lora/adapter_model.safetensors",
+        "kb_table_head.npz", "kb_words/vectors.npy", "kb_words/words.json",
     )
     for unsafe in (
         "../outside.bin", "nested/../../outside.bin", r"nested\outside.bin",
@@ -442,26 +406,30 @@ def test_cached_weight_fetch_does_not_silently_ignore_source_override():
 
 
 def test_supported_model_stack_is_security_baseline():
-    serving = _text("requirements.txt")
+    # Option 1 (the default) serves without a model of its own: no torch, transformers, peft or spaCy. Option 2's
+    # stack (requirements-bge-m3.txt) is the one training and the source sync share.
+    default = _text("requirements.txt")
+    for package in ("torch", "transformers", "tokenizers", "safetensors", "accelerate", "peft", "spacy"):
+        assert not re.search(rf"(?m)^{package}\b", default), f"Option 1 installs {package}"
+    assert "en_core_web" not in default and "en_core_web" not in _text("requirements-ci.txt")
+    serving = _text("requirements-bge-m3.txt")
+    assert "-r requirements.txt" in serving
     training = _text("training/requirements.txt")
     assert _version(serving, "torch") >= (2, 13, 0)
     assert _version(serving, "transformers") >= (5, 10, 4)
-    for package in ("torch", "transformers", "tokenizers", "safetensors", "accelerate", "peft"):
+    for package in ("torch", "transformers", "tokenizers", "safetensors"):
         assert _version(training, package) == _version(serving, package), (
             f"training and serving disagree on {package}"
         )
+    # The source sync loads no model since bge-small went (2026-12-13): it installs no torch.
     sync = _text("db/sync/requirements.txt")
-    for package in ("torch", "transformers", "tokenizers"):
-        assert _version(sync, package) == _version(serving, package), (
-            f"source sync and serving disagree on {package}"
-        )
+    assert not re.search(r"^(torch|transformers|tokenizers)\b", sync, re.M), sync
     assert _text(".python-version").strip() == "3.11"
     model_sources = "\n".join(
         path.read_text(encoding="utf-8") for path in _repository_paths(".py", under=("engine", "training"))
     )
     assert "weights_only=False" not in model_sources
     assert "allow_pickle=True" not in model_sources
-    assert "revision=MODEL_REVISION" in _text("engine/encoder_overlay.py")
     # /api/dimension is the SQL datatype readout over engine/kb_columns.py: it loads no model of its own
     dimension = _text("engine/dimension.py")
     assert "from engine.kb_columns import" in dimension
@@ -469,7 +437,7 @@ def test_supported_model_stack_is_security_baseline():
     artifact_docs = _text("engine/data/README.md")
     all_docs = "\n".join(path.read_text(encoding="utf-8") for path in _repository_paths(".md"))
     assert "weights_only=False" not in all_docs
-    assert "weights_only=True" in artifact_docs
+    assert "allow_pickle=False" in artifact_docs              # the bundle's arrays load without pickles
 
 
 def test_privacy_is_a_published_route_not_a_request_dialog():
@@ -606,7 +574,7 @@ def test_public_test_imports_do_not_require_model_stack():
 import builtins
 
 real_import = builtins.__import__
-blocked = {"torch", "transformers", "peft"}
+blocked = {"torch", "transformers", "peft", "spacy"}
 
 def import_without_model_stack(name, *args, **kwargs):
     if name.split(".", 1)[0] in blocked:
@@ -615,9 +583,9 @@ def import_without_model_stack(name, *args, **kwargs):
 
 builtins.__import__ = import_without_model_stack
 import engine.knowledge
+import engine.server
 from engine.knowledge_query import KnowledgeQuery
-from training.props.eval_intent import read_op_mirror, thresholds_from_score_rows
-assert KnowledgeQuery and read_op_mirror and thresholds_from_score_rows
+assert KnowledgeQuery and engine.server
 '''
     subprocess.run([sys.executable, "-c", script], cwd=ROOT, check=True)
 
@@ -1639,7 +1607,7 @@ def test_engine_release_build_runs_the_real_server_until_health_ready():
         "  # Exercise the full live-product suite", 1
     )[0]
     cpus, memory = _engine_container_size()
-    assert (cpus, memory) == ("--cpus=8", "--memory=16g")
+    assert (cpus, memory) == ("--cpus=4", "--memory=8g")
     assert cpus in offline and memory in offline
     assert "offline_case_latency_ms" in _text("regress/run_regression.py")
     assert "offline_process_peak_rss_mb" in _text("regress/run_regression.py")
@@ -1765,7 +1733,6 @@ def test_live_product_gate_uses_disposable_postgres_and_pinned_public_seed():
     assert "TIMEOUT  {mod}" in _text("tests/run_all.py")
     assert "LIVE_ENGINE_ONLY" in _text("tests/run_all.py")
     assert "include_engine_suites=not args.skip_world_subtests" in _text("regress/run_regression.py")
-    assert "offline_engine_released=true" in _text("regress/run_regression.py")
     from deploy.gcp.build_context import SOURCE_SUITE_ALLOWLIST
 
     assert "cloudbuild.product.yaml" in SOURCE_SUITE_ALLOWLIST
@@ -1841,9 +1808,12 @@ def _pins(relative):
 
 
 def test_the_gpu_lock_is_the_cpu_lock_with_torch_s_cuda_build():
-    # One serving stack: the hosted edition's image may differ from the Community edition's only by torch's
-    # CUDA build and the libraries that build brings, never by another version of anything they share.
-    cpu, gpu = _pins("requirements.lock.txt"), _pins("requirements-gpu.lock.txt")
+    # One serving stack: Option 2's GPU image may differ from its CPU image only by torch's CUDA build and the
+    # libraries that build brings, never by another version of anything they share; and Option 1's lock is Option 2's
+    # without the model stack.
+    cpu, gpu = _pins("requirements-bge-m3.lock.txt"), _pins("requirements-gpu.lock.txt")
+    default = _pins("requirements.lock.txt")
+    assert "torch" not in default and {name: version for name, version in cpu.items() if name in default} == default
     assert cpu["torch"].endswith("+cpu") and gpu["torch"] == cpu["torch"].replace("+cpu", "+cu130")
     assert {name: version for name, version in gpu.items() if name in cpu and name != "torch"} == {
         name: version for name, version in cpu.items() if name != "torch"}
@@ -1852,7 +1822,7 @@ def test_the_gpu_lock_is_the_cpu_lock_with_torch_s_cuda_build():
     assert "--extra-index-url https://download.pytorch.org/whl/cu130" in _text("requirements-gpu.lock.txt")
     dockerfile = _text("Dockerfile")
     assert "ARG ENGINE_LOCK=requirements.lock.txt" in dockerfile
-    assert "requirements.lock.txt|requirements-gpu.lock.txt" in dockerfile
+    assert "requirements.lock.txt|requirements-bge-m3.lock.txt|requirements-gpu.lock.txt" in dockerfile
     assert "--build-arg ENGINE_LOCK=${_ENGINE_LOCK}" in _text("cloudbuild.yaml")
     assert "_ENGINE_LOCK: requirements.lock.txt" in _text("cloudbuild.yaml")
     main = _text("infra/main.tf")
@@ -1974,7 +1944,6 @@ TESTS = [
     test_each_service_holds_an_engine_reply_and_a_chat_turn,
     test_cpu_suite_timeouts_are_bounded_and_overridable,
     test_public_artifact_boundary,
-    test_spacy_warmup_does_not_block_model_readiness,
     test_the_engine_loads_the_stock_reader_before_it_serves,
     test_vendored_xlsx_parser_has_the_reviewed_identity,
     test_spider_evaluator_supports_module_invocation,
@@ -1982,7 +1951,6 @@ TESTS = [
     test_spider_results_fingerprint_the_databases_they_read_and_the_model_bundle,
     test_public_weight_bundle_is_manifested_and_documented,
     test_fresh_weight_fetch_stages_committed_artifacts,
-    test_an_adapters_identity_is_its_model_files,
     test_weight_fetch_paths_follow_manifest_and_reject_path_escape,
     test_cached_weight_fetch_does_not_silently_ignore_source_override,
     test_supported_model_stack_is_security_baseline,
@@ -2043,8 +2011,7 @@ TESTS = [
 
 
 # CI's hermetic job installs no model stack; the engine image does.
-NEEDS_TORCH = {test_a_gpu_deployment_without_a_gpu_refuses_to_serve, test_the_engine_loads_the_stock_reader_before_it_serves,
-               test_public_weight_bundle_is_manifested_and_documented}
+NEEDS_TORCH = {test_a_gpu_deployment_without_a_gpu_refuses_to_serve, test_public_weight_bundle_is_manifested_and_documented}
 
 
 def main():

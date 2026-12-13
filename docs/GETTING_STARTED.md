@@ -48,9 +48,10 @@ pip install --require-hashes -r requirements-ci-windows.lock.txt
 npm ci
 ```
 
-`requirements.lock.txt` is the Linux serving-image lock and is installed by `Dockerfile`. Use the
-container for the full model-backed runtime; do not install that Linux lock into a Windows virtual
-environment.
+`requirements.lock.txt` is the Linux serving-image lock of Option 1 (Gemini Embedding 2, no torch) and is installed
+by `Dockerfile`; `requirements-bge-m3.lock.txt` (CPU) and `requirements-gpu.lock.txt` (CUDA) are Option 2's, with stock
+bge-m3 in the process (`ENGINE_LOCK`, `cloudbuild.yaml`). Use the container for the full runtime; do not install a
+Linux lock into a Windows virtual environment.
 
 Runtime artifacts are deliberately not committed. Fetch the manifest-pinned bundle:
 
@@ -75,8 +76,6 @@ python -m tests.test_sql_ast
 python -m tests.test_deterministic_emitters
 python -m tests.test_calculations
 python -m tests.test_master_ingest
-python -m tests.test_routing
-python -m tests.test_router_evidence
 python -m tests.test_enrichment
 python -m tests.test_source_sync
 python -m tests.test_app_migrations
@@ -236,7 +235,6 @@ release browser test.
 | The retry of an answer most likely wrong (Gemini 4 Neon's one guarded, read-only query) | `engine/retry.py`, `engine/llm.py` (`write_query`) | `tests.test_sql_ast`, `tests.test_connected`, `tests.test_llm` |
 | FK inference | `engine/relations.py` | `tests.test_sql_ast`, `tests.test_master_ingest` |
 | Saved references | `engine/master.py` | `tests.test_master_ingest` |
-| Routing | `engine/routing.py` | `tests.test_routing` |
 | Shared enrichment policy | `engine/enrichment/registry.py` | `tests.test_enrichment` |
 | Typed calculation registry, plans, and verification | `engine/calculations/` | `tests.test_calculations`, `tests.test_sql_ast` |
 | Currency syntax and rate-column convention | `engine/currency_intent.py` | `tests.test_calculations`, `tests.test_enrichment` |

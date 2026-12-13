@@ -265,6 +265,22 @@ variable "min_instances" {
   }
 }
 
+variable "vectors" {
+  description = <<-EOT
+    The engine's vector source (engine/config.py VECTORS): "gemini-embedding-2", Gemini Embedding 2 on Vertex AI at 768
+    dimensions, where the engine runs no model of its own (the default); or "bge-m3", stock bge-m3 and the typed column
+    and key heads in the process, on the CPU or the GPU var.gpu names. The image's bundle (engine/data) is built for one
+    source and the engine refuses to start on the other.
+  EOT
+  type        = string
+  default     = "gemini-embedding-2"
+
+  validation {
+    condition     = contains(["gemini-embedding-2", "bge-m3"], var.vectors)
+    error_message = "vectors must be \"gemini-embedding-2\" or \"bge-m3\"."
+  }
+}
+
 variable "gpu" {
   description = <<-EOT
     The engine's accelerator: "" runs every model on the CPU (the default, and the Community edition); "nvidia-l4" or

@@ -3,8 +3,8 @@
 The workbook is not a query debugger: **the sheet stack IS the reasoning**. Each sheet is one
 materialized step a careful spreadsheet user would have built by hand, ending in the declared
 Result relation. If a user reads the tabs in their topological order they must be able to re-derive the answer with
-no hidden inputs. Every emitter of views (`engine/compose.py`, the conversion trail in
-`engine/knowledge_tables.py`, any future path) and the renderer (`web/public/lib/workbook.js`)
+no hidden inputs. Every emitter of views (the deterministic plan's, `engine/deterministic/`, and
+any future path) and the renderer (`web/public/lib/workbook.js`)
 follow this contract. Do not restate these rules elsewhere; change them here.
 
 An uploaded table belongs to the conversation and keeps its canonical CSV stem (`orders`, `customers`). A

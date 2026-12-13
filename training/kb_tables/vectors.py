@@ -1,15 +1,18 @@
-"""The bge-m3 vector of every distinct surface of knowledgebase."words" (an export of it, words.jsonl.gz), computed as
-serving computes a cell's (engine/program/stock.py: the served backbone, 32 tokens, mean-pooled, unit length, single
-precision), stored as int8 with one float32 scale a row (a unit vector's largest component / 127).
+"""The vector of every distinct surface of knowledgebase."words" (an export of it, words.jsonl.gz) from the deployment's
+vector source (engine/config.py VECTORS), computed as serving computes a cell's (engine/program/stock.py): Gemini
+Embedding 2 through engine/llm.py ``embed`` (each text read once into the evaluation's VectorStore, so a stopped run
+goes on where it stopped), or the served bge-m3 backbone (32 tokens, mean-pooled, unit length, single precision);
+stored as int8 with one float32 scale a row (a unit vector's largest component / 127). words.json names the source
+(``vectors``), and the engine reads the words of its own source only (engine/kb_columns.py).
 
-``encode`` (a GPU pod, else the CPU): one part, the place tables' surfaces (city, country, state, continent, element) or every other
+``encode`` (gemini-embedding-2: anywhere; bge-m3: a GPU pod, else the CPU): one part, the place tables' surfaces (city, country, state, continent, element) or every other
 type's: PART.npz (q, int8 rows; scale) and PART_words.json (surfaces in order, each one's types).
 ``assemble``: the parts as engine/kb_columns.py reads them, a block of rows a table (a surface of two tables is a row of
 each): kb_words/vectors.npy (int8), kb_words/scale.npy (float32) and kb_words/words.json (each table's [start, end)
 rows, the surfaces in row order (every surface the parts encoded; an export taken later may hold words a sync added
 since, which are counted and reach a cell by meaning at the next encoding), each row's canonical name in its table (the first by name where the surface names two
 entities), each row's stored keys (``norm``: the key its knowledgebase rows are read by, space-separated where the
-surface's rows hold two), and the words export's hash).
+surface's rows hold two), the words export's hash, the vector source (``vectors``) and the types a column is named as (``types``: table_types)).
 
 ``grow``: both parts of a later export from the promoted vectors, encoding only the surfaces they lack.
 
@@ -31,6 +34,25 @@ import numpy as np
 PLACES = {"city", "country", "state", "continent", "element"}
 PARTS = ("places", "others")
 TOKENS = 32
+CHUNK = 5_000             # surfaces read from the embedding endpoint between two progress lines
+
+
+def vector_source() -> str:
+    """The source the vectors are built on, as words.json names it and the engine checks it (engine/kb_columns.py)."""
+    from engine import config
+    return config.VECTORS if config.VECTORS == "bge-m3" else f"{config.VECTORS}/{config.VECTORS_DIMENSIONS}"
+
+
+def table_types() -> dict[str, str]:
+    """Each type a column can be named as, with the knowledgebase table of its words: the installed typed head's types
+    that have a table (engine/data/kb_table_head.json ``tables``), else the installed words' (kb_words/words.json
+    ``types``), which a bundle without a head asks the Decisions API to choose among (engine/kb_columns.py
+    decide_types)."""
+    from engine.config import DATA_DIR
+    head = Path(DATA_DIR) / "kb_table_head.json"
+    if head.is_file():
+        return dict(json.loads(head.read_text(encoding="utf-8"))["tables"])
+    return dict(json.loads((Path(DATA_DIR) / "kb_words" / "words.json").read_text(encoding="utf-8")).get("types", {}))
 
 
 def surface_types(words_path: Path) -> dict[str, set[str]]:
@@ -47,9 +69,30 @@ def part_surfaces(types: dict[str, set[str]], part: str) -> list[str]:
     return sorted(surface for surface, kinds in types.items() if chosen(kinds))
 
 
+def _gemini(surfaces: list[str]) -> np.ndarray:
+    """Unit float32 rows of ``surfaces`` from Gemini Embedding 2 (engine/llm.py ``embed``), read through the
+    evaluation's VectorStore, CHUNK texts at a time with the progress printed."""
+    from engine import llm
+    from regress.eval_sets import VectorStore
+    VectorStore().install()
+    rows, start = [], time.time()
+    for at in range(0, len(surfaces), CHUNK):
+        rows.append(llm.embed(surfaces[at:at + CHUNK]))
+        done = min(at + CHUNK, len(surfaces))
+        print(f"  {done}/{len(surfaces)} in {time.time() - start:.0f} s", flush=True)
+    return np.concatenate(rows) if rows else np.zeros((0, 0), dtype=np.float32)
+
+
 def _encoded(surfaces: list[str], backbone=None):
-    """(int8 rows, float32 scales, the backbone) of ``surfaces``: bge-m3 on CUDA when present, else the CPU, as serving
-    computes a cell's (single precision, unit length)."""
+    """(int8 rows, float32 scales, the matrix, the backbone) of ``surfaces`` from the deployment's source: Gemini
+    Embedding 2, or bge-m3 on CUDA when present, else the CPU, as serving computes a cell's (single precision, unit
+    length)."""
+    from engine import config
+    if config.VECTORS != "bge-m3":
+        matrix = _gemini(surfaces) if surfaces else np.zeros((0, config.VECTORS_DIMENSIONS), dtype=np.float32)
+        scale = np.abs(matrix).max(axis=1) / 127.0 if len(matrix) else np.zeros(0, dtype=np.float32)
+        q = np.round(matrix / scale[:, None]).astype(np.int8) if len(matrix) else np.zeros(matrix.shape, dtype=np.int8)
+        return q, scale.astype(np.float32), matrix, None
     import torch
 
     from engine.named.backbone import load_backbone
@@ -156,9 +199,12 @@ def assemble(words_path: Path, part_dirs: list[Path], out: Path) -> None:
     np.save(target / "vectors.npy", q)
     np.save(target / "scale.npy", scale)
     export = hashlib.sha256(words_path.read_bytes()).hexdigest()
+    types = {kind: table for kind, table in table_types().items() if table in tables}
     (target / "words.json").write_text(json.dumps({"tables": tables, "surfaces": surfaces, "canonicals": canonicals, "norms": keys,
                                                    "words_export_sha256": export, "unencoded_surfaces": unencoded,
-                                                   "tokens": TOKENS}, ensure_ascii=False), encoding="utf-8")
+                                                   "vectors": vector_source(), "tokens": TOKENS, "types": types},
+                                                  ensure_ascii=False),
+                                       encoding="utf-8")
     print(f"{total} rows over {len(tables)} tables ({len(seen)} distinct surfaces; {unencoded} of the export's not yet "
           f"encoded) at {target}", flush=True)
 

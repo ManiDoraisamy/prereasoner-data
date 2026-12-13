@@ -1,11 +1,10 @@
-"""Question-word helpers shared by the date and duration readers, the registered calculations, decomposition and
-the world routes: tokens, number words, field names and the cue words they read.
+"""Question-word helpers shared by the date and duration readers, the registered calculations and decomposition:
+tokens, number words, field names and the cue words they read.
 """
 from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
-from functools import lru_cache
 import re
 from typing import Any, Iterable, Sequence
 import weakref
@@ -14,7 +13,7 @@ from engine.sql_ast import (
     ColumnRef,
     SQLType,
 )
-from engine.closed_class import COMPARATIVES, QUANTITY_COMPARATIVES, spacy_model
+from engine.closed_class import COMPARATIVES, QUANTITY_COMPARATIVES
 from engine.numeric import NUMBER_TEXT, NUMBER_WORD, parse_decimal
 from engine.sql_schema import SchemaGraph, canon, is_surrogate_key, name_words
 
@@ -276,19 +275,14 @@ _ORDERING_STARTS = ("ascend", "descend", "accord")
 
 def spells_out(word: str, short: str) -> bool:
     """Whether ``word``, of seven letters or more, spells out ``short``, a field's or table's name word of three or four
-    letters that begins it and is no stop word: "account" acc, "balance" bal, "enrollment" enr, "longitude" long,
+    letters that begins it and is no grammar word (PHRASE_BREAKS): "account" acc, "balance" bal, "enrollment" enr, "longitude" long,
     "institution" inst (held-out Spider train 202, 343, 369, 292 and the fresh holdout, 2026-10-16: 35 questions saying
-    such a field's words in full were refused). A stop word abbreviates nothing ("percentage" is no
+    such a field's words in full were refused). A grammar word abbreviates nothing ("percentage" is no
     Residents_per_officer), and a form of the short word itself ("longest", "stayed") and an ordering word
     ("descending") spell out none. Both are canon() forms."""
     return (3 <= len(short) <= 4 and len(word) >= 7 and short.isalpha() and word.startswith(short)
             and word[len(short):] not in _FORM_ENDINGS and not word.startswith(_ORDERING_STARTS)
-            and not _stop_word(short))
-
-
-@lru_cache(maxsize=4096)
-def _stop_word(word: str) -> bool:
-    return bool(spacy_model().vocab[word].is_stop)
+            and short not in PHRASE_BREAKS)
 
 
 def abbreviated_table(name: str, table: str) -> bool:
@@ -328,49 +322,6 @@ QUANTITY_MEASURE_COLUMN_WORDS = frozenset({"quantity", "qty"})
 MONEY_MEASURE_COLUMN_WORDS = frozenset({
     "total", "amount", "revenue", "sale", "spend", "value", "subtotal",
 })
-# A money noun that names the table ("sales" in a sales table) asks for that table's money total:
-# "what's the sales in France", "total sales in Asia". It stays the entity when the question asks to
-# count it ("how many sales", "number of sales") or to list it ("list the sales in France").
-ROW_LISTING_COMMANDS = frozenset({"list", "show", "display"})
-
-
-def money_total_position(question_tokens: Sequence[str], table_words: Iterable[str], count_asked: bool) -> int | None:
-    """Position of a money noun that names a table and asks for its money total, else None.
-
-    Tokens and table words are canon() forms; ``count_asked`` is the question's ``count_requested``. The world-join
-    operand choice (encoder_overlay.read_op_all) applies it, and still requires a money measure column in that table,
-    without which the noun keeps its entity reading.
-    """
-    question_tokens = tuple(question_tokens)
-    if count_asked or ROW_LISTING_COMMANDS & set(question_tokens):
-        return None
-    names = set(table_words)
-    # A number before the noun counts it: "customers with over 2 sales" totalled the sales' amount (2026-10-10).
-    return next((index for index, token in enumerate(question_tokens)
-                 if token in MONEY_MEASURE_NOUNS and token in names
-                 and not (index and parse_number(question_tokens[index - 1]) is not None)), None)
-
-
-def money_total_columns(question: str, sch: Sequence[dict]) -> tuple[str, list[dict]] | None:
-    """(table, its money-named numeric columns) when ``question`` asks for a money-named table's total.
-
-    ``sch`` is the planner schema ({table, name, affinity, ...}). None when the rule does not fire
-    or the table has no money column.
-    """
-    question_tokens = tokens(question)
-    table_of = {word: entry["table"] for entry in sch for word in name_tokens(entry["table"])}
-    position = money_total_position(question_tokens, table_of,
-                                    count_requested(question, sch))
-    if position is None:
-        return None
-    table = table_of[question_tokens[position]]
-    columns = [entry for entry in sch
-               if entry["table"] == table and entry.get("affinity") in ("INTEGER", "REAL")
-               and not is_surrogate_key(entry["name"])
-               and set(name_tokens(entry["name"])) & MONEY_MEASURE_COLUMN_WORDS]
-    return (table, columns) if columns else None
-
-
 @dataclass(frozen=True)
 class ImplicitMeasure:
     """A question position that names a summable measure without an aggregate word."""
@@ -855,7 +806,9 @@ def _one_closed_field(question, said, spans, gaps, found, schema, numbers) -> bo
     key its join repeats (Spider DEV 625; the Codex review's single-field reader, 2026-10-16). The item must name one
     field the schema binds unambiguously, no table ("show countries" stays the general display reading), and no later
     item may follow it (list_closed). An owner phrase after it ("of all TV series") must name that field's own table and
-    end there, at a verb, preposition or relative word, so "the book type of each book" is not a field of each book."""
+    end there: at a word that ends a phrase (PHRASE_BREAKS: a preposition, an auxiliary, a relative or ordering word) or
+    one that names nothing of the schema ("showed"), never at a word of another name ("of each book type"), so "the
+    book type of each book" is not a field of each book."""
     if len(found) != 1 or found[0].count:
         return False
     request = found[0]
@@ -880,11 +833,9 @@ def _one_closed_field(question, said, spans, gaps, found, schema, numbers) -> bo
         return False
     if boundary >= len(said) or re.search(r"[.?!;]", gaps[boundary]):
         return True
-    offset = spans[boundary][0]
-    following = next((token for token in spacy_model()(question)
-                      if token.idx <= offset < token.idx + len(token.text)), None)
-    return following is not None and (following.pos_ in {"VERB", "AUX", "ADP", "SCONJ", "PRON", "ADV"}
-                                      or following.tag_ in {"WDT", "WP", "WP$", "WRB"})
+    following = said[boundary]
+    return following in PHRASE_BREAKS or not any(
+        following in name_tokens(name) for name in schema.tables + tuple(column.ref.name for column in schema.columns))
 
 
 def list_closed(question: str, requests: Sequence[OutputRequest]) -> bool:

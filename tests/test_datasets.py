@@ -313,7 +313,9 @@ def main() -> int:
                 )
                 if response.get("error"):
                     fails.append(f"{name} [{mode}] {question!r}: {response['error']}")
-                elif response.get("result") is not None:
+                elif response.get("result") is not None and (response.get("check") or {}).get("state") != "retried":
+                    # A retried answer is the retry's one written SQLite query (engine/retry.py), run by neither
+                    # deterministic emitter, so it names no backend.
                     expected_mode = "python" if mode in {"auto", "default"} else mode
                     actual_mode = (response.get("execution") or {}).get("actual")
                     if actual_mode != expected_mode:

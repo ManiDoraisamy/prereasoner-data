@@ -121,10 +121,8 @@ services:
       KB_PG_USER: postgres
       KB_PG_PASSWORD: ${KB_PG_PASSWORD:-devpassword}
       KB_PG_SSLMODE: prefer
-      HF_HOME: /hf                    # persist the bge-small-en-v1.5 download between runs
     volumes:
       - ./db:/app/db                  # rw: sync_types.py refreshes db/sync/data/p279_cache.json
-      - hfcache:/hf
     depends_on:
       db:
         condition: service_healthy
@@ -141,4 +139,3 @@ services:
 
 volumes:
   pgdata:
-  hfcache:

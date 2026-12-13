@@ -29,8 +29,11 @@ Env contract:
   CORS_ORIGINS         comma-separated exact browser origins; empty disables cross-origin responses.
   PREREASONER_DATA_DIR model/data directory                          (default: engine/data in the package)
   DEVICE               torch device every serving model loads onto: cpu (default) or cuda (serving_device)
-  BASE_MODEL_ID        Hugging Face id of the base encoder LM        (default Qwen/Qwen2.5-0.5B)
-  BASE_MODEL_REVISION  Immutable Hugging Face commit for that base model
+  VECTORS              the text vectors every reader of the engine shares (engine/program/stock.py): gemini-embedding-2
+                       (default; Gemini Embedding 2 through engine/llm.py ``embed``, no model in the process) or bge-m3
+                       (stock bge-m3 on DEVICE, with the typed column head and key head its bundle holds). The bundle
+                       names the source its word vectors were built on (kb_words/words.json ``vectors``), and the
+                       engine starts on no other
 
   --- External model: Gemini (engine/llm.py) — the own-data closed questions and choice (the Decisions API),
       reference generation, starter questions, and the chat orchestrator. Always on: no switch ---
@@ -58,7 +61,6 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from engine.model_revisions import QWEN_MODEL_ID, QWEN_REVISION
 
 
 def _autoload_dotenv():
@@ -225,8 +227,6 @@ def deterministic_persist_generated() -> bool:
 # ---------- model / data ----------
 DATA_DIR = Path(os.environ.get("PREREASONER_DATA_DIR") or Path(__file__).resolve().parent / "data")
 DEVICE = os.environ.get("DEVICE", "cpu")
-BASE_MODEL_ID = os.environ.get("BASE_MODEL_ID", QWEN_MODEL_ID)
-BASE_MODEL_REVISION = os.environ.get("BASE_MODEL_REVISION", QWEN_REVISION)
 
 
 def serving_device():
@@ -248,11 +248,13 @@ def serving_device():
 
 
 # ---------- External model (Gemini, engine/llm.py) + the MCP layer (docs/MCP.md) ----------
-# Static knobs resolve at import (mirrors BASE_MODEL_ID). Vertex AI needs no key: it authenticates
+# Static knobs resolve at import. Vertex AI needs no key: it authenticates
 # with Application Default Credentials when the first call is made.
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_LOCATION = os.environ.get("GEMINI_LOCATION", "global")
 DECISIONS_MODEL = os.environ.get("DECISIONS_MODEL", "gemini-decision-2-eap")
+VECTORS = os.environ.get("VECTORS", "gemini-embedding-2")
+VECTORS_DIMENSIONS = 768        # Gemini Embedding 2's vectors, truncated and unit length (its recommended small size)
 QUERY_MODEL = os.environ.get("QUERY_MODEL", "gemini-4-neon")
 GOOGLE_CLOUD_PROJECT = os.environ.get("GOOGLE_CLOUD_PROJECT") or os.environ.get("GCP_PROJECT") or None
 # The engine's own port (8080 by default) — NOT the orchestrator's PORT. Kept literal so a launcher that

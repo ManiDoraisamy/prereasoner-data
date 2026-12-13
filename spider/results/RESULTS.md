@@ -9,6 +9,23 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Option 1, no model of ours (Gemini Embedding 2, Decision 2, Neon): WikiTableQuestions test 830 of 1,000 served against production's 796, HiTab test 418 of 500 against 393, DataBench test 356 against 351 (2026-12-13; private until Google launches Decision 2)
+
+- **The change:** the engine's vectors from Gemini Embedding 2 at 768 dimensions read on bge-m3's scale
+  (`engine/data/stock_scale.json`), the knowledgebase's words re-encoded and recalibrated, the Decisions API typing every
+  column and deciding every key, the world routes, the Qwen encoder, bge-small and spaCy removed (DECISIONS.md).
+- **Public test sets** through the served entry (`regress/run_public.py --run opt1b-20261213 --system prereasoner`,
+  totals only), against production's records (2026-12-05-605293b5: Decision 1, bge-m3), served answers right (first
+  answers right): WikiTableQuestions test 830 of 1,000 against 796 (794 against 764; 62 won, 28 lost served), HiTab test
+  418 of 500 against 393 (413 against 378; 38 won, 13 lost), DataBench test 356 against 351 on the 421 questions whose
+  tables the product accepts (344 against 338; 20 won, 15 lost); wrong answers served with no warning 177 against 196 over
+  the three. The runs were made before the key question's change (`engine/relations.py` `decide_keys`), which no
+  single-table question reads.
+- **Dev replay** (`regress/run_dev_decisions.py --record --tag opt1c` on the final code) against Decision 2's references
+  (6b29f180): first answers right 1,124 of 1,342 against 1,121 (19 won, 16 lost); demo with live links 87 of 91 (87);
+  wrong answers with no warning 47 against 43 (at an equal count of warnings, 42 against 43).
+- **Against 90%:** WikiTableQuestions 830 of 900 needed, HiTab 418 of 450, DataBench 356 of 379 needed on its 421.
+
 ## The choice offered each answer once, by its first reading: not kept, on the dev sets 13 answers won and 36 lost (2026-12-12)
 
 - **The change** (not landed): the choice asked over each distinct answer's first listing in decoder order (at most

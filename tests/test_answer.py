@@ -12,7 +12,7 @@ import json
 import math
 import sys
 
-import torch
+import numpy as np
 
 import engine.llm as llm
 import engine.program.stock as stock
@@ -48,16 +48,32 @@ def _catalog(rows=ROWS, **more):
 
 
 class FakeBackbone:
-    """Vectors from a text's hash: the same text reads the same, different texts nearly orthogonal."""
+    """A local vector source as engine/program/stock.py reads one: vectors from a text's hash, the same text reading the
+    same and different texts nearly orthogonal, on the model worker (``local``). A test that counts or holds what is
+    encoded overrides ``encode_texts``."""
     dim = 32
+    local = True
+    name = "fake"
 
     def encode_texts(self, texts, *, max_tokens=32, batch=32):
         distinct = sorted(set(texts), key=lambda text: (len(text), text))
         vectors = [[(hashlib.sha256(f"{text}|{i}".encode()).digest()[0] - 127.5) / 127.5 for i in range(self.dim)] for text in distinct]
-        return distinct, torch.tensor(vectors, dtype=torch.float32) if vectors else torch.zeros((0, self.dim))
+        return distinct, np.asarray(vectors, dtype=np.float32).reshape(len(distinct), self.dim)
+
+    def encode(self, texts):
+        distinct, vectors = self.encode_texts(list(texts))
+        vectors = vectors / np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-9)
+        row = {text: at for at, text in enumerate(distinct)}
+        return vectors[[row[text] for text in texts]].reshape(len(texts), self.dim)
 
     def text_tokens(self, texts, *, max_tokens=32):
         return [min(len(text) + 2, max_tokens) for text in texts]
+
+    def scaled(self, similarity):
+        return similarity
+
+    def warm(self):
+        """Nothing to load."""
 
 
 # The hermetic suites' mark: the fitted formula's form read on the choice's mass alone, under the cuts the mark was
@@ -295,6 +311,16 @@ def test_a_sheet_without_days_or_years_asks_no_period() -> None:
     named = _stock_reading("total amount for East in 2024", catalog)
     record = reading_record("total amount for East in 2024", named, catalog)
     assert "stated_period" not in record.questions and "stated_year" not in record.questions and not record.periods and not record.years
+
+
+def _torch():
+    """torch, for a test of the bge-m3 source (VECTORS=bge-m3); Skipped where it is not installed (the Gemini
+    Embedding 2 image installs no model stack)."""
+    import importlib.util
+    if importlib.util.find_spec("torch") is None:
+        raise Skipped("needs torch (the bge-m3 source); the Gemini Embedding 2 image installs no model stack")
+    import torch
+    return torch
 
 
 class Skipped(Exception):
@@ -1198,10 +1224,56 @@ def test_the_dev_replay_runs_from_a_clean_clone() -> None:
         assert not missing, f"{name}: {len(missing)} calls of the reference are not recorded"
 
 
+def test_a_sources_similarity_is_read_on_bge_m3s_scale() -> None:
+    """The decoder's cuts were set on stock bge-m3's cosines, and Gemini Embedding 2 holds texts closer: on its raw
+    cosines Option 1 listed readings with filters the question never asked for ("visits per department" read "where No
+    Show is N", 2026-12-13). The stock reading adds each target's similarity on bge-m3's scale (the source's ``scaled``,
+    the bundle's quantile map). Contrast: a map fitted for another source, or one whose points do not rise, is refused."""
+    import json
+    import tempfile
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / stock.STOCK_SCALE
+        path.write_text(json.dumps({"source": "gemini-embedding-2/768", "onto": "bge-m3",
+                                    "points": [[0.4, 0.1], [0.8, 0.5], [1.0, 1.0]]}), encoding="utf-8")
+        xs, ys = stock.read_scale(path, "gemini-embedding-2/768")
+        assert np.allclose(np.interp([0.4, 0.6, 0.9, 1.0], xs, ys), [0.1, 0.3, 0.75, 1.0])
+        for bad, name in (({"source": "other/12", "onto": "bge-m3", "points": [[0, 0], [1, 1]]}, "gemini-embedding-2/768"),
+                          ({"source": "gemini-embedding-2/768", "onto": "bge-m3", "points": [[0.5, 0], [0.5, 1]]}, "gemini-embedding-2/768")):
+            path.write_text(json.dumps(bad), encoding="utf-8")
+            try:
+                stock.read_scale(path, name)
+            except RuntimeError:
+                pass
+            else:
+                raise AssertionError(f"a scale was read: {bad}")
+
+    class Halved(FakeBackbone):
+        def scaled(self, similarity):
+            return similarity / 2
+
+    from engine.program.answer import prepare_catalog
+    from engine.program.words import read_question
+    _use_fake_reader()
+    catalog = _catalog()
+    prepared = prepare_catalog(catalog)
+    plain = stock.StockReader(FakeBackbone()).read("total amount in the East", catalog, prepared.decoder, prepared.targets)
+    halved = stock.StockReader(Halved()).read("total amount in the East", catalog, prepared.decoder, prepared.targets)
+    floor = read_question("total amount in the East", catalog, prepared.decoder).scores
+    moved = [name for name in plain.reading.scores if plain.reading.scores[name] != floor.get(name, 0.0)]
+    assert moved, "no target's similarity reached the reading"
+    for name in moved:
+        added = plain.reading.scores[name] - floor.get(name, 0.0)
+        assert abs((halved.reading.scores[name] - floor.get(name, 0.0)) - added / 2) < 2e-4, name
+
+
 def test_a_warmed_reader_owns_its_weights_and_reads_the_same() -> None:
     # 2026-11-25: an instance's first question spent about 8 s on each stock reading (24 and 37 s on its first request)
     # and later questions 0.2 s: the backbone's weights stay mapped from their file until first read. warm() copies
     # them into the process's own memory and encodes once at every length, into no cache, and reads nothing new.
+    torch = _torch()
+
     class Backbone(torch.nn.Module):
         dim = 4
 
@@ -1221,7 +1293,7 @@ def test_a_warmed_reader_owns_its_weights_and_reads_the_same() -> None:
             return [len(text.split()) + 2 for text in texts]
 
     backbone = Backbone()
-    reader = stock.StockReader(backbone)
+    reader = stock.StockReader(stock.BackboneVectors(backbone))
     before = reader.encode(["total amount", "Paris"])
     reader.cache.clear()
     storages = (backbone.weight.data_ptr(), backbone.offset.data_ptr())
@@ -1277,7 +1349,7 @@ def test_the_model_worker_runs_on_the_threads_its_process_set() -> None:
     the keep gate's three set processes (--threads 6 each) took a 32-CPU build machine's 32 apiece and ran ten times
     slower (2026-12-11). The count is the entry point's (engine/server.py main: the instance's quota); the worker reads
     with it and leaves it as it was."""
-    import torch
+    torch = _torch()
     from engine.compute import ModelWorker
     held = torch.get_num_threads()
     try:
@@ -1334,6 +1406,7 @@ def test_a_texts_vector_is_computed_at_one_shape_whatever_is_read_beside_it() ->
     bucket; a batch holds only the texts it reads, since its row count changes no vector and its cost is linear in its
     rows (a question's 6 texts read as 64 rows took 9.8 s where 6 took 1.1 s). Measured on bge-m3 itself: bit-identical
     alone, among 6 and among 73."""
+    torch = _torch()
     from engine.named.backbone import TextBackbone, bucket_of
 
     shapes = []
@@ -1368,6 +1441,7 @@ TESTS = [
     test_the_model_worker_runs_on_the_threads_its_process_set,
     test_the_reading_and_the_choice_read_a_small_workbook_whole,
     test_a_workbook_too_large_to_show_whole_is_shown_in_the_columns_its_readings_read,
+    test_a_sources_similarity_is_read_on_bge_m3s_scale,
     test_a_warmed_reader_owns_its_weights_and_reads_the_same,
     test_a_candidates_probability_is_summed_over_the_same_answer, test_the_answer_is_served_by_the_reading_the_choice_preferred, test_an_answer_worded_like_another_is_warned_never_asked_back, test_ties_go_to_the_earlier_listing, test_the_marks_cuts_err_warn_and_answer,
     test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,

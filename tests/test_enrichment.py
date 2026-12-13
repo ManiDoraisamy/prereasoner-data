@@ -280,19 +280,6 @@ def test_single_key_datasets_only():
                    registry={"pair": multi}) == []
 
 
-def test_selection_is_independent_of_compose_routing():
-    import engine.routing as routing
-    orig = routing.route
-    try:
-        def _boom(*a, **k):
-            raise AssertionError("enrichment selection must not invoke compose routing")
-        routing.route = _boom
-        sel = _select([_t("orders", ["id", "currency"], [[1, "USD"], [2, "EUR"]])])
-        assert len(sel) == 1                                                     # succeeded without touching route()
-    finally:
-        routing.route = orig
-
-
 def test_execution_manifest_pins_private_references():
     currency = REGISTRY["currency_iso4217"]
     pin = SnapshotPin("embedded", currency.embedded_snapshot_id, 1, currency.definition_id)
@@ -926,7 +913,6 @@ TESTS = [
     test_ineligible_datasets_never_selected,
     test_selection_policy_floors_and_tie_break,
     test_single_key_datasets_only,
-    test_selection_is_independent_of_compose_routing,
     test_execution_manifest_pins_private_references,
     test_benchmark_accepts_currency_and_rejects_overeager,
     test_coverage_is_row_level_and_can_fail_independently,

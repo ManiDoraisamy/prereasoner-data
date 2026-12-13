@@ -169,11 +169,9 @@ engine/knowledge.py              one serving entry point
         |       one very likely wrong is retried in the background by a written query
         |       (engine/retry.py, Gemini 4 Neon)
         |       engine/tables.py (select_query), engine/program/, engine/sheet/,
-        |       engine/sql_ast.py
-        |
-        +--> world grounding when a public entity relation is required
-                engine/knowledge_query.py, engine/knowledge_compose.py (engine/routing.py decides)
-        |
+        |       engine/sql_ast.py, over the workbook the request's links connect
+        |       (a place's country, a city's population, an amount in another currency:
+        |       engine/knowledge_bridges.py, engine/knowledge_query.py)
         v
 supported shared-plan subset: bounded Python/SQL execution and optional parity
 other shapes: SQL execution; explicit Python/verification rejects the fallback
@@ -297,8 +295,6 @@ python -m tests.test_deterministic_emitters
 python -m tests.test_calculations
 python -m tests.test_analysis
 python -m tests.test_master_ingest
-python -m tests.test_routing
-python -m tests.test_router_evidence
 python -m tests.test_enrichment
 python -m tests.test_source_sync
 python -m tests.test_app_migrations

@@ -54,7 +54,7 @@ def _base(tables):
     database.commit()
     image = database.serialize()
     database.close()
-    return BaseImage("test", image, catalog, {})
+    return BaseImage("test", image, catalog)
 
 
 @contextmanager
@@ -179,26 +179,6 @@ def test_a_statement_ends_at_the_requests_deadline():
         database.close()
 
 
-def test_place_ambiguity_is_one_lookup_for_every_value():
-    """Ambiguities ran one query per distinct uploaded place (seven ~150 ms scans of the 200k-row city table on
-    every world request, 2026-09-30). One lookup flags the same values in the upload's own order and spelling."""
-    from engine.knowledge_tables import KnowledgeTableQuery
-
-    rows = [("Q90", "Paris", "Q142", 1), ("Q830149", "Paris", "Q30", 2), ("Q84", "London", "Q145", 3),
-            ("Q1001", "London", "Q30", 4), ("Q456", "Lyon", "Q142", 5)]
-    query = object.__new__(KnowledgeTableQuery)
-    query.words = {"city": {"key": "qid", "columns": ["qid", "name", "country"]}}
-    table = {"columns": ["customer", "city"],
-             "rows": [["a", "Paris"], ["b", "Lyon"], ["c", "PARIS"], ["d", "London"], ["e", None]]}
-    with _serving(RequestDatabase(_base({"city": (_CITY, rows)}))) as database:
-        lookups = []
-        database.connection.set_trace_callback(
-            lambda statement: lookups.append(statement) if "knowledgebase" in statement else None)
-        warnings = query.ambiguities(table, "city", "city")
-    assert len(lookups) == 1, lookups
-    assert warnings == ["'Paris' is ambiguous in city: Q142, Q30", "'London' is ambiguous in city: Q145, Q30"], warnings
-
-
 def test_a_tables_identity_ignores_the_columns_a_dataset_op_synthesizes():
     """A currency claim adds a constant code column the routes never read: the table it was added to keeps its
     preparation."""
@@ -291,34 +271,6 @@ def test_a_questions_country_never_chooses_a_cells_city():
         assert query._city_pairs([table], "orders", "city") == [("Paris", "Q90"), ("Pariss", "Q90")]
 
 
-def test_the_world_paths_check_queries_run_on_the_request_database():
-    """The world path's freshness, coverage and unmatched-row checks run its own FROM clause, which joins the
-    bridge. The bridge's subquery named its columns PostgreSQL's way (`AS b(cell, qid)`), which SQLite rejects, so
-    every world answer ended in an error once it ran on the request's database (found 2026-10-27, before release)."""
-    from engine.knowledge_query import KnowledgeQuery
-    from engine.knowledge_tables import load_word_tables
-
-    query = object.__new__(KnowledgeQuery)
-    query.words = load_word_tables()
-    table = {"name": "orders", "columns": ["city", "amount"], "rows": [["Paris", 5], ["Lyon", 7], ["Tokyo", 9]]}
-    cities = {"Paris": [["Q90", "France", True, 2100000, 1.0]], "Lyon": [["Q456", "France", True, 500000, 1.0]],
-              "Tokyo": [["Q1490", "Japan", True, 14000000, 1.0]]}
-    reached = [["Q90", "Paris", "Q142", 2100000], ["Q456", "Lyon", "Q142", 500000], ["Q1490", "Tokyo", "Q17", 1]]
-    sch = [{"table": "orders", "name": "city", "affinity": "TEXT", "values": ["Paris", "Lyon", "Tokyo"]},
-           {"table": "orders", "name": "amount", "affinity": "INTEGER", "values": [5, 7, 9]}]
-    joins = [{"left_table": "orders", "left_col": "city", "right_table": "city", "right_col": "qid"}]
-    with _serving(RequestDatabase(_base({"city": (_CITY, [])}))) as database:
-        database.add_preparation(_preparation("e" * 64, cities, reached), table)
-        database.load({"orders": table}, sch)
-        fw, _disambiguated, warnings = query._world_joins(
-            'FROM "orders"', joins, sch, [table], "orders", "city", "2026-10-27",
-            {"filter_table": "city", "attr": "country", "value": "Q142"})
-        total = database.connection.execute(
-            f"SELECT SUM(\"orders\".\"amount\") {fw} WHERE \"city\".\"country\" = 'Q142'").fetchone()
-    assert total == (12,), (total, fw)
-    assert warnings == [], warnings
-
-
 def test_a_conversion_holds_one_rate_row_per_currency_and_day():
     """A second conversion in the same question (another target currency) fills its column on the rows the first
     held: a second row for a currency and day would double every converted total."""
@@ -349,13 +301,11 @@ def test_a_conversion_holds_one_rate_row_per_currency_and_day():
 def test_a_preparation_round_trips_through_its_stored_form():
     record = {"routes": [["orders", "city", "city"]], "typing": [{"table": "orders", "column": "city"}],
               "columns": {"city": {"type": "city", "cells": {"Paris": [["Q90", "France", True, 1, 1.0]]}}},
-              "nongeo": {}, "reached": {}, "labels": {"Q90": "Paris"},
-              "cities": [["paris", "Q90", prepared.encode_city_vector([0.5, 0.25, 0.0])]]}
+              "nongeo": {}, "reached": {}, "labels": {"Q90": "Paris"}}
     stored = TablePreparation("d" * 64, "v", record)
     loaded = TablePreparation.decode("d" * 64, "v", stored.encode())
     assert loaded.routes == {("orders", "city"): "city"} and loaded.labels == {"Q90": "Paris"}
     assert loaded.columns == record["columns"] and loaded.typing == record["typing"]
-    assert [list(vector) for _norm, _qid, vector in loaded.cities] == [[0.5, 0.25, 0.0]]
 
 
 def test_a_decimal_result_compares_with_an_untyped_number():
@@ -1113,13 +1063,12 @@ def test_a_question_starts_its_tables_preparations_beside_its_first_steps():
         def take_typing(self):
             return []
 
-    class Composed:
-        def serve(self, tables, question, sub, **kwargs):
+        def serve(self, tables, question, **kwargs):
             order.append("first steps")
             return {"model": PROGRAM_MODEL, "result": {"columns": ["n"], "rows": [[1]]}}
 
     reasoner = KnowledgeReasoner.__new__(KnowledgeReasoner)
-    reasoner.qw, reasoner.composed = World(), Composed()
+    reasoner.qw = World()
     started = lambda resolver, tables, conversation, vectors=True: order.append(("preparations", vectors))
     with patch.object(prepared, "prepare_sheets_in_background", started), \
             patch.object(KnowledgeReasoner, "_tag_present", lambda self, res, question, tables: res), \
@@ -1312,12 +1261,10 @@ TESTS = [
     test_text_folds_case_in_every_alphabet,
     test_the_retrys_query_leaves_the_requests_deadline_armed,
     test_a_statement_ends_at_the_requests_deadline,
-    test_place_ambiguity_is_one_lookup_for_every_value,
     test_a_tables_identity_ignores_the_columns_a_dataset_op_synthesizes,
     test_a_mapping_is_one_table_per_column_listed_in_the_catalog,
     test_a_preparations_entities_are_held_once_with_every_row,
     test_a_questions_country_never_chooses_a_cells_city,
-    test_the_world_paths_check_queries_run_on_the_request_database,
     test_a_conversion_holds_one_rate_row_per_currency_and_day,
     test_a_preparation_round_trips_through_its_stored_form,
     test_a_synced_sheets_vectors_are_kept_once_and_read_by_a_question_on_any_instance,

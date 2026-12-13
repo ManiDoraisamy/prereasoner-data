@@ -219,41 +219,6 @@ def test_clear_allows_replacement_sheet_while_active_claim_is_rechecked():
     assert validate_replay(cleared, replacement) == cleared
 
 
-def test_world_rate_binding_uses_claimed_measure_and_date():
-    from engine.knowledge_tables import KnowledgeTableQuery
-    query = KnowledgeTableQuery.__new__(KnowledgeTableQuery)
-    query.words = {"exchange_rate": {"columns": ["currency_code", "date", "rate_to_usd"]}}
-    synth = synthetic_currency_column("budget")
-    schema = [
-        {"table": "responses", "name": synth, "is_date": False},
-        {"table": "responses", "name": "submitted", "is_date": True},
-        {"table": "responses", "name": "paid_at", "is_date": True},
-    ]
-    binding = query._world_rate_binding(
-        "total budget in USD", ("SUM", "responses", "budget"), schema,
-        [{"table": "responses", "column": "budget", "currency": "EUR",
-          "currency_column": synth, "date_column": "paid_at"}],
-    )
-    assert binding["ccy_col"] == synth
-    assert binding["date_col"] == "paid_at"
-
-
-def test_unclaimed_measure_cannot_inherit_another_measures_currency():
-    from engine.knowledge_tables import KnowledgeTableQuery
-    query = KnowledgeTableQuery.__new__(KnowledgeTableQuery)
-    query.words = {"exchange_rate": {"columns": ["currency_code", "date", "rate_to_usd"]}}
-    synth = synthetic_currency_column("budget")
-    schema = [
-        {"table": "responses", "name": synth, "is_date": False},
-        {"table": "responses", "name": "submitted", "is_date": True},
-    ]
-    assert query._world_rate_binding(
-        "total cost in USD", ("SUM", "responses", "cost"), schema,
-        [{"table": "responses", "column": "budget", "currency": "EUR",
-          "currency_column": synth, "date_column": "submitted"}],
-    ) is None
-
-
 def test_orchestrator_attests_only_current_user_quotes():
     op = _set()
     verified, trusted = dataset_attestation.verify_quotes([op], "This is in euros.", [])
@@ -306,73 +271,8 @@ def test_orchestrator_binds_only_unambiguous_column_as_table_errors():
         [_set(table="Revenue", column="Revenue")], csv_tables)[0]["table"] == "Revenue"
 
 
-def test_synthesized_currency_column_is_never_world_routed():
-    """Regression for an OBSERVED wrong answer (2026-09-08). The synthesized measure-currency column
-    holds one ISO code per row; value-membership resolution matched 'EUR' to a CITY qid and built a
-    world join on it, so "total budget in Germany in US dollars" filtered city.country = Germany
-    against a city in Italy, matched no rows, and returned an empty SUM presented as an answer.
-    Engine-internal columns are never world entities: the knowledgebase-table check never reads one."""
-    import engine.kb_columns as kb_columns
-    from engine.knowledge_query import KnowledgeQuery
-
-    synth = synthetic_currency_column("budget")
-    table = {"name": "responses",
-             "columns": ["country", synth],
-             "rows": [["Germany", "EUR"], ["France", "EUR"], ["Italy", "EUR"], ["Austria", "EUR"]]}
-
-    read = []
-
-    class Reader:                                     # names every column it is shown the city table, all cells matching
-        def tables(self, columns):
-            read.extend(header for header, _cells in columns)
-            return [("city" if header == synth else "country", 0.99) for header, _cells in columns]
-
-        def candidates(self, columns):
-            return [[found] for found in self.tables(columns)]
-
-        def shares(self, columns):
-            return [1.0] * len(columns)
-
-    query = KnowledgeQuery.__new__(KnowledgeQuery)    # no model load, no database
-    query.words = {"country": {}, "city": {}}
-    held = kb_columns.kb_columns
-    kb_columns.kb_columns = lambda: Reader()
-    try:
-        routes, _typing, _entities, _heads = query._route_table(table)
-    finally:
-        kb_columns.kb_columns = held
-    assert ("responses", synth) not in routes, f"the synthesized currency column must never be world-routed, got {routes}"
-    assert synth not in read, f"the synthesized column must not even be read: {read}"
-    # A genuine column in the SAME table still routes, so the guard is narrow, not a blanket skip.
-    assert routes.get(("responses", "country")) == "country", f"real columns must still route, got {routes}"
-
-
-def test_synthesized_currency_column_is_never_shown_as_a_world_lookup():
-    """The composed host streams one "Looking up <column>" slide for each text column it grounds.
-    After "This is in euros." the synthesized currency column got one too, and the chat's status line
-    read "Looking up __currency_for_0af96a8ed622a394…" (Chrome gate, 2026-10-01)."""
-    from types import SimpleNamespace
-
-    from engine.knowledge_compose import ComposedKnowledgeQuery
-
-    synth = synthetic_currency_column("budget")
-    table = {"name": "responses", "columns": ["name", "budget", synth],
-             "rows": [["Elena", "15000", "EUR"], ["Pierre", "8000", "EUR"], ["Ines", "9000", "EUR"]]}
-    host = ComposedKnowledgeQuery.__new__(ComposedKnowledgeQuery)     # no model load, no database
-    host.qw = SimpleNamespace(route=lambda table: {}, _database=lambda: None)
-    shown = []
-    host._emit_unconnected_slide = lambda table, column, index: shown.append(column)
-
-    assert host._world_lookup([table]) is None
-    assert synth not in shown, f"the synthesized currency column must never get a lookup slide: {shown}"
-    # The user's own text column in the same table still gets its slide: the guard is narrow.
-    assert shown == ["name"], f"real text columns must still be shown, got {shown}"
-
-
 TESTS = [
     test_a_stated_currency_is_the_sheets_unit_not_a_column_it_reads,
-    test_synthesized_currency_column_is_never_world_routed,
-    test_synthesized_currency_column_is_never_shown_as_a_world_lookup,
     test_valid_set_normalizes_and_binds,
     test_unknown_op_table_column_and_code_are_rejected,
     test_src_data_outranks_conversation,
@@ -386,8 +286,6 @@ TESTS = [
     test_direct_request_and_missing_basis_are_rejected,
     test_legacy_persisted_set_requires_restatement,
     test_clear_allows_replacement_sheet_while_active_claim_is_rechecked,
-    test_world_rate_binding_uses_claimed_measure_and_date,
-    test_unclaimed_measure_cannot_inherit_another_measures_currency,
     test_orchestrator_attests_only_current_user_quotes,
     test_orchestrator_binds_only_unambiguous_column_as_table_errors,
 ]

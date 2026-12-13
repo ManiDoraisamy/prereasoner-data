@@ -1,11 +1,9 @@
 """Probe D+ (headline): reproduce Prereasoner's Spider path fully offline.
 
-The live stack routes each question (ComposedKnowledgeQuery._composed):
-  * a question whose LEARNED primitive head fires a DEPTH primitive
-    (EXCL/RATIO/TOPN/SHARE/TIME/HAVING/SORT/DIVIDE/RUNNING) -> the ComposeEngine view stack;
-  * everything else -> the delegate, whose SQL for a self-contained (no-world) table is the own-data
-    planner (tables.py select_query -> engine/program/answer.py): the Decisions path reads each table of the
-    database as a tab of one workbook, connected as serving connects it: each key between the tables (declared and
+Serving answers every question with the own-data reader (engine/knowledge_query.py KnowledgeQuery.serve): a total or
+average of a named column whose cells are not all numbers is refused naming them (``KnowledgeQuery._measure_refusal``),
+and every other question is the one selection's (tables.py select_query -> engine/program/answer.py): the Decisions
+path reads each table of the database as a tab of one workbook, connected as serving connects it: each key between the tables (declared and
     found from the rows) gains the other table's columns (engine/prepared.py link_tables, engine/program/connected.py;
     Spider has no knowledgebase, so no place, entity or money link), closed questions over options the engine built
     read the question, the decoder builds programs (each a typed SQL AST over one table and what its keys reach), the
@@ -72,12 +70,7 @@ except ImportError:  # direct `python full_eval.py` from spider/probe remains su
     )
 
 DIFFS = ["easy", "medium", "hard", "extra"]
-# Routing is NOT mirrored here — it is IMPORTED from the ONE shared router (engine.routing), the same module
-# live serving uses, so the eval can never drift from production. DEPTH_PRIMS is the primitive-head EVIDENCE to
-# build a compose plan; route() is the AUTHORITY (a grounded world dependency, or compose's refusal). Spider tables
-# are world-less, so no question composes here: each routes to the typed-AST planner unless compose refuses it.
 from engine.artifact_provenance import json_artifact_bytes
-from engine.routing import DEPTH_PRIMS, Route, required_ops, route
 
 
 class _DeterministicCandidateError(RuntimeError):
@@ -117,17 +110,13 @@ def _source_paths(root):
 
 def _input_paths(data, dbs, db_ids):
     """Every file a run reads apart from the model bundle, which validate_weight_bundle fingerprints whole:
-    the questions and schemas, the databases the picked examples read, the encoder and every source file.
+    the questions and schemas, the databases the picked examples read and every source file.
     The databases were left out, so a changed row kept a --resume checkpoint valid (release review,
     revision 2, 2026-10-07). Keys are names, not locations: byte-identical data moved elsewhere still
     resumes."""
-    from engine.config import DATA_DIR
-
     return {
         "dev": os.path.join(data, "dev.json"),
         "tables": os.path.join(data, "tables.json"),
-        "encoder": DATA_DIR / "encoder.pt",
-        "encoder_meta": DATA_DIR / "encoder_meta.pt",
         **{f"dbs/{db_id}.sqlite": os.path.join(dbs, db_id + ".sqlite") for db_id in db_ids},
         **_source_paths(ROOT),
     }
@@ -200,15 +189,7 @@ def ast_predict(
 
 def _ast_predict(enc, tabs, question, schema_fks, schema_cache, selection, execution_backend,
                  python_row_limit):
-    cache_key = (tuple(id(table) for table in tabs), repr(schema_fks))
-    cached = schema_cache.get(cache_key) if schema_cache is not None else None
-    if cached is None:
-        norm, fks = enc.ingest(tabs, explicit_fks=schema_fks or ())
-        sch, _, tmap = enc.schema(norm, fks)
-        cached = (norm, fks, sch, tmap)
-        if schema_cache is not None:
-            schema_cache[cache_key] = cached
-    norm, fks, sch, tmap = cached
+    norm, fks, sch, tmap = _prepared(enc, tabs, schema_fks, schema_cache)
     chosen = enc.select_query(question, norm)
     candidates = chosen.pool
     evidence = {
@@ -453,77 +434,49 @@ def _merge_checkpoints(contract, checkpoints):
     return completed
 
 
-def compose_predict(eng, tabs, question):
-    res = eng.run(tabs, question, world=None)
-    ans = res.get("answer")
-    return {"ok": True, "sql": (res["views"][-1]["sql"] if res.get("views") else None),
-            "rows": ans["rows"] if ans else None, "path": "compose",
-            "plan": res.get("plan"), "primitives": res.get("primitives"),
-            "world_dependency": res.get("world_dependency"),  # None on Spider (world=None) -> router picks AST
-            "refusal": res.get("reason") if res.get("clarify") else None}
-
-
-def predict(enc, eng, reader, tabs, question, schema_fks=None,
-            ast_schema_cache=None, selection="served", use_compose=True,
+def predict(enc, tabs, question, schema_fks=None, ast_schema_cache=None, selection="served",
             execution_backend="auto", python_row_limit=10_000):
-    """Route exactly like live serving, via the SHARED router (engine.routing): primitive-head depth cues are
-    EVIDENCE to build a compose plan; the AUTHORITY is route(): a grounded world dependency composes, and compose's
-    refusal of a measure nothing can aggregate is the answer, as in serving. Spider tables are world-less, so no
-    question composes and every other one routes to the typed-AST planner. Any unrecovered exception is caught and
-    attributed to a stage.
-
-    use_compose gates compose routing (ablation only; serving is always True). use_compose=False isolates
-    the own-data planner. One question is one request database, as in serving, so the compose probe and the
-    selection share one set of Decisions calls (engine/prepared.py RequestDatabase.answered)."""
+    """Answer as live serving does: one request database for the question (engine/prepared.py), the request's own
+    links registered on it, serving's refusal of a total over a named column whose cells are not all numbers
+    (engine/knowledge_query.py KnowledgeQuery._measure_refusal), and every other question the one selection's
+    (``ast_predict``). Any unrecovered exception is caught and attributed to a stage."""
     from engine.prepared import link_tables, scratch_database
 
     with scratch_database() as database:
         link_tables(database, enc, schema_fks)   # the request's own links, as serving registers them
-        return _predict(enc, eng, reader, tabs, question, schema_fks, ast_schema_cache, selection, use_compose,
-                        execution_backend, python_row_limit)
-
-
-def _predict(enc, eng, reader, tabs, question, schema_fks, ast_schema_cache, selection, use_compose,
-             execution_backend, python_row_limit):
-    if use_compose:
         try:
-            depth = bool(reader.present(question) & DEPTH_PRIMS)
-        except Exception:                        # noqa: BLE001
-            depth = False
-        if depth:
-            # As serving does: a question the Decisions path decides builds no compose plan (engine.routing.reader_decides;
-            # no links are registered here, so a decided reading reaches nothing of the knowledgebase).
-            from engine.decomposition import search_probe
-            from engine.routing import reader_decides
-            try:
-                probe = search_probe(enc, tabs, question)
-                depth = not reader_decides(probe.selection)
-            except Exception:                    # noqa: BLE001 — serving declines a failed probe; compose runs
-                pass
-        if depth:
-            try:
-                r = compose_predict(eng, tabs, question)
-                # AUTHORITY: a NECESSARY grounded world dependency (world_dependency is None on Spider -> AST), or
-                # compose's refusal of a measure nothing can aggregate, which serving replies with too.
-                decision = route(r.get("plan"), r.get("world_dependency"), r.get("rows"), required_ops(question),
-                                 refusal=r.get("refusal"))
-                if decision is Route.CLARIFY:
-                    return {"ok": False, "error": r["refusal"], "stage": "compose_clarify", "path": "compose",
-                            "plan": r.get("plan")}
-                if decision is Route.COMPOSE:
-                    return r
-            except Exception:  # noqa: BLE001, S110 — live serve() delegates on engine error
-                pass
-    try:
-        return ast_predict(
-            enc, tabs, question, schema_fks, ast_schema_cache,
-            selection, execution_backend, python_row_limit,
-        )
-    except Exception as e:                        # noqa: BLE001
-        msg = f"{type(e).__name__}: {e}"
-        stage = ("join_build" if ("ambiguous" in str(e) or ("join" in str(e).lower()))
-                 else "assemble_exec")
-        return {"ok": False, "error": msg, "stage": stage, "path": "ast"}
+            refusal = _measure_refusal(enc, tabs, question, schema_fks, ast_schema_cache)
+            if refusal:
+                return {"ok": False, "error": refusal, "stage": "measure_clarify", "path": "ast"}
+            return _ast_predict(enc, tabs, question, schema_fks, ast_schema_cache, selection, execution_backend,
+                                python_row_limit)
+        except Exception as e:                        # noqa: BLE001
+            msg = f"{type(e).__name__}: {e}"
+            stage = ("join_build" if ("ambiguous" in str(e) or ("join" in str(e).lower()))
+                     else "assemble_exec")
+            return {"ok": False, "error": msg, "stage": stage, "path": "ast"}
+
+
+def _measure_refusal(enc, tabs, question, schema_fks, schema_cache):
+    """Serving's refusal of the question's named measure (engine/knowledge_query.py KnowledgeQuery.serve), or None."""
+    from engine.knowledge_query import KnowledgeQuery
+    from engine.sql_schema import SchemaGraph
+
+    norm, fks, sch, _tmap = _prepared(enc, tabs, schema_fks, schema_cache)
+    return KnowledgeQuery._measure_refusal(norm, question, SchemaGraph.from_planner(sch, fks))
+
+
+def _prepared(enc, tabs, schema_fks, schema_cache):
+    """(norm, fks, sch, tablemap) of a database's tables, prepared once per database as serving prepares a request."""
+    cache_key = (tuple(id(table) for table in tabs), repr(schema_fks))
+    cached = schema_cache.get(cache_key) if schema_cache is not None else None
+    if cached is None:
+        norm, fks = enc.ingest(tabs, explicit_fks=schema_fks or ())
+        sch, _, tmap = enc.schema(norm, fks)
+        cached = (norm, fks, sch, tmap)
+        if schema_cache is not None:
+            schema_cache[cache_key] = cached
+    return cached
 
 
 def main():
@@ -557,9 +510,6 @@ def main():
         action="store_true",
         help="evaluate only examples whose independently executed gold result is scalar",
     )
-    # --- ablation knob (NOT serving; serving always routes through compose). ---
-    ap.add_argument("--no-compose", action="store_true",
-                    help="ablation: isolate the own-data planner (skip DEPTH compose routing)")
     ap.add_argument("--cap", type=int, default=5000, help="row cap per table (bounds exec; only wta_1 is capped)")
     ap.add_argument("--timeout", type=float, default=12.0,
                     help="soft prediction latency budget; evaluation is never abandoned")
@@ -622,19 +572,17 @@ def main():
         "backend": args.backend,
         "python_row_limit": args.python_row_limit,
         "scalar_only": args.scalar_only,
-        "compose": not args.no_compose,
         "cap": args.cap,
         "timeout": args.timeout,
     }
-    from engine.artifact_provenance import adapter_sha256, fingerprint_paths, validate_weight_bundle
+    from engine.artifact_provenance import fingerprint_paths, validate_weight_bundle
     from engine.config import DATA_DIR
 
     # Fingerprint every input the run reads (_input_paths) and the whole validated model bundle, whose
-    # thresholds (anchor_assignment.npz) change answers without touching the encoder: any edit must
+    # files (the key head, the knowledgebase-column head, the stock scale) change answers: any edit must
     # invalidate a --resume checkpoint, or stale predictions get silently reused.
     checkpoint_contract["artifacts"] = {
         **fingerprint_paths(_input_paths(args.data, args.dbs, sorted({dev[i]["db_id"] for i in full_picked}))),
-        "encoder_adapter": adapter_sha256(DATA_DIR / "qwen_lora"),
         "weight_bundle": validate_weight_bundle(DATA_DIR),
         **_git_provenance(ROOT),   # source_commit + worktree_dirty: a run traces to an exact tree; a dirty
     }                              # tree (or a different commit) invalidates a --resume checkpoint.
@@ -655,15 +603,10 @@ def main():
         )
         print(f"resuming from {len(completed)} checkpointed examples", flush=True)
 
-    enc = eng = reader = None
+    enc = None
     if len(completed) != len(picked):
-        print("loading the runtime bundle (encoder)...", flush=True)
-        from engine.compose import ComposeEngine
-        from engine.encoder_overlay import EncoderQuery
-        from engine.primitive_head import PrimitiveReader
-        enc = EncoderQuery()
-        reader = PrimitiveReader(encoder=enc)
-        eng = ComposeEngine(reader=reader)
+        from engine.tables import TableQuery
+        enc = TableQuery()
     print(f"loaded. evaluating {len(picked)} examples (config={args.config})\n", flush=True)
 
     db_cache = {}
@@ -718,10 +661,9 @@ def main():
                 token = request_timing.begin(f"spider-{current_index}")
                 try:
                     result = predict(
-                        enc, eng, reader, current_tabs, current_question,
+                        enc, current_tabs, current_question,
                         current_fks, ast_schema_cache,
-                        args.selection, not args.no_compose,
-                        args.backend, args.python_row_limit,
+                        args.selection, args.backend, args.python_row_limit,
                     )
                     # Keep privacy-safe phase timings with this offline record. These contain only
                     # stage names and durations—not prompts, values, or SQL—and let us locate a
@@ -820,7 +762,6 @@ def main():
         "backend": args.backend,
         "python_row_limit": args.python_row_limit,
         "scalar_only": args.scalar_only,
-        "compose": not args.no_compose,
         "cap": args.cap,
         "timeout": args.timeout,
         "prediction_seconds": _latency_summary(
@@ -894,7 +835,7 @@ def main():
     )
 
     P = print
-    P("\n" + "=" * 78); P("PROBE D+ — FULL OFFLINE SYSTEM (typed-AST planner + compose, live routing)"); P("=" * 78)
+    P("\n" + "=" * 78); P("PROBE D+ — FULL OFFLINE SYSTEM (the served own-data selection)"); P("=" * 78)
     P(f"config={args.config}   selection={args.selection}   backend={args.backend}   examples={tot['n']}")
     if args.selection == "pool_oracle":
         N_all = max(tot["n"], 1)

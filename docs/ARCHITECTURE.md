@@ -8,16 +8,21 @@ Prereasoner represents a question, its data, and its source evidence as named di
 runtime composes those dimensions into a checked query plan, runs it, and returns the result with its
 rows and trace. For the supported own-data subset, one immutable plan emits both a SQL view
 stack and readable SQLAlchemy/Python source; see
-[DETERMINISTIC_EMITTERS.md](DETERMINISTIC_EMITTERS.md). One frozen encoder (Qwen2.5-0.5B with a LoRA
-adapter and a relational readout) supplies model evidence: it reads intent and schema signals as named
-coordinates. Own-data questions take the Decisions path: an external closed-choice model answers closed questions
+[DETERMINISTIC_EMITTERS.md](DETERMINISTIC_EMITTERS.md). Every question takes the Decisions path, over the workbook
+the request's links connect (no world route: the composed-view planner, its router and the Qwen encoder that read
+the question for them were removed on 2026-12-13). The stock reading's vectors come from one source the deployment
+sets (`engine/config.py` `VECTORS`): Gemini Embedding 2 on Vertex AI (Option 1, the default: the engine runs no model
+of its own and installs no torch, `requirements.txt`), or stock bge-m3 with the typed column and key heads in the
+process (Option 2, `requirements-bge-m3.txt`, on the CPU or a GPU); a source's similarities are read on bge-m3's
+scale (`engine/data/stock_scale.json`, `training/vectors/scale.py`), on which the decoder's cuts and the key layer's
+meaning floors were set, and under Option 1 the Decisions API names every column's type and decides every key. On the Decisions path an external closed-choice model answers closed questions
 whose options the engine built, the engine's decoder builds every program as a typed AST, and one more closed
 question chooses among the programs that run (see [Own-Data SQL Planner](#own-data-sql-planner)); no model writes
 those queries. The one written query is the retry (`engine/retry.py`): an answer the choice holds very likely wrong,
 or one the person retries, is answered by a SQLite query Gemini 4 Neon writes, shown with its SQL. That retry runs in
 the background, after the engine's answer and its mark are on screen.
 No model writes Python or a numeric answer, and model text never reaches a database. AST construction,
-routing, joins, validation, selection, emission, and execution are deterministic for fixed inputs,
+joins, validation, selection, emission, and execution are deterministic for fixed inputs,
 configuration, database state, and model files.
 
 Read [GETTING_STARTED.md](GETTING_STARTED.md) first when setting up the repository. Read
@@ -37,21 +42,12 @@ engine/server.py
         |  private-reference adapter
         v
 engine/knowledge.py
-        |  one serving entry point
-        v
-engine/routing.py
-        |  the reader first: the one own-data selection reads the question over the upload and what the
-        |  request's links reach ("city → country", "city → population"). A reading it decides is the
-        |  answer, whatever it reads, and no world route or compose plan is consulted for it
-        |  (reader_decides), nor the unified encoder's reading of its operator, which only the world
-        |  routes read (a currency to answer in still reads it, for its knowledgebase rate); its
-        |  trail badges each knowledgebase column it takes. What it leaves
-        |  undecided goes to the world routes, and a reading held very likely wrong that takes a reached
-        |  number is evidence for a compose plan. No word of the question decides it
-        |
-        +-- DELEGATE --> own-data typed AST, local composition, or ordinary world lookup
-        |
-        +-- COMPOSE  --> world-dependent multi-step view composition
+        |  one serving entry point: registers the request's links (engine/knowledge_bridges.py), then
+        |  every question goes to the reader: the one own-data selection reads it over the upload and what
+        |  the request's links reach ("city → country", "city → population", "amount → USD"); its trail
+        |  badges each knowledgebase column it takes. A compound question goes through its decomposition
+        |  (engine/decomposition.py). An answer the choice holds very likely wrong (an aggregate over no
+        |  row among them) is owed the retry (engine/retry.py). No word of the question decides a route
         v
 guarded execution on the request's SQLite database (engine/prepared.py)
         |  supported shared plan: bounded Python/SQL, or both for parity
@@ -98,24 +94,11 @@ process environment. `context.py` creates a transient `query` context for every 
 the named analysis slug and revision. The server checks the final response before saving an
 analysis: explicit Python/verification requests cannot accept a legacy SQL fallback. Successful
 responses identify the requested and actual mode; the MCP adapter preserves that evidence.
-The knowledge-query adapter also preserves the own-data delegate's generated program and stages.
-Its coverage check reads the complete emitted SQL program so a filter in an earlier stage is not
-mistaken for a condition missing from the final aggregate. A word the tagger reads as a finite verb or
-an adverb ("which item sold the most units") is covered, because it says what the rows did, and so are a light
-verb's participle ("made"), the rows an aggregate is taken over ("the average score of the leads") and an
-adjective an ordering grades ("the most expensive event"); other participles, words the data holds as values,
-and the payment and listing states are still checked. A month word is covered when the SQL compares a date
-column with that month or date (`engine/sql_dates.py:realized_month_words`), and a duration's words when the SQL
-compares a span by them (`engine/sql_durations.py:realized_duration_words`).
+The knowledge-query adapter also preserves the own-data reader's generated program and stages.
 
-The own-data `TableQuery._serve_ast` winner, world planner's grounded slots, and selected
-ComposeEngine primitive records have separate lowering adapters under `engine/deterministic/`.
-They feed the same plan, emitters, and runtime; none is another planner. The routing authority still
-requires a necessary world dependency before ComposeEngine owns a world answer, but an explicit
-`python` or `verify` request can lower a selected local composition as well. World ORM relationships
-use the request's cell-to-QID mappings and the knowledgebase rows its tables reach. Composition retains its
-SQLite candidate-materialization step for operand binding/routing, then runs the selected typed
-program through the shared runtime. Unsupported shapes still fail closed for explicit Python/verification.
+The own-data `TableQuery._serve_ast` winner has its lowering adapter under `engine/deterministic/`; it feeds the
+shared plan, emitters, and runtime, and is no other planner. Unsupported shapes still fail closed for explicit
+Python/verification.
 
 `engine/decomposition.py` is the only compound-question fusion boundary. A normal request always tries
 the ordinary planner first. If its selected AST is compound, the engine returns a non-terminal
@@ -160,12 +143,10 @@ starts and closed when it ends. `main` holds the request's tables as the planner
 canonical decimal text ordered by the `decimal` collation, an INTEGER column as integers), the request's words
 (`input_words`: every distinct text cell, its bge-m3 vector once the key head reads it), each joined column's mapping
 (one table per column and kind, `"<source table>_<column>-<target table>_<column>"`, listed in `_mappings`: a column mapped into
-the knowledgebase holds each cell's entity, a key into another request table each cell's parent cell), and the hybrid
-search's vectors; `knowledgebase` holds the part of the knowledgebase the request
-can reach. The own-data path's program tables (`_t0`, ... over the request's workbook: `program_tables`), its
-verification of every candidate, the decomposition probe, the deterministic plan of every route, compose's
-lowering, the world path's freshness, coverage and unmatched-row checks, the hybrid search and the resolution
-slides all read it. Nothing else writes it, so no question waits for another, on one conversation or across them.
+the knowledgebase holds each cell's entity, a key into another request table each cell's parent cell);
+`knowledgebase` holds the part of the knowledgebase the request can reach. The own-data path's program tables (`_t0`, ... over the request's workbook: `program_tables`), its
+verification of every candidate, the decomposition probe, the deterministic plan, the conversion's freshness check
+and the resolution slides all read it. Nothing else writes it, so no question waits for another, on one conversation or across them.
 
 The knowledgebase part starts from the instance's base image: the small tables whole (`country`, `Countries`,
 `States`, `u_s_state`, `Elements`, `Continents`, `schedule`, `types`), the column catalog of every knowledgebase
@@ -190,7 +171,7 @@ their own key, by the table's content and the stock model alone, so a knowledgeb
 any instance holds them before its reading (`hold_sheet_vectors`), and a question that finds none kept at this version
 (a sheet opened again without a sync, a record of an older format) keeps them beside its reading, in the background
 (`keep_vectors_in_background`). A preparation's version is its format and what it reads: the knowledgebase's entity
-refresh, bge-small's revision, and the pins of bge-m3, the typed column head and the word vectors in
+refresh, and the pins of bge-m3, the typed column head and the word vectors in
 `weights_manifest.json` (`PREPARATION_ARTIFACTS`), not the whole manifest, so a promoted mark formula or key head keeps
 every stored preparation. Measured 2026-11-20 on a 10,000-line sheet of 2,024
 targets: the first question's reading took 124.6 s when it encoded them, 0.4 s after the background step. The vectors
@@ -214,8 +195,7 @@ claim held until it is written (`Claim.then`), so the computing request does not
 
 At question time PostgreSQL answers only what the request cannot hold: conversation records and saved
 references, the exact-name lookup of the question's words (each name cached per instance), the exchange rates of a
-conversion (cached), labels missing from the image, and the nearby-places search over `public.settlement`, which
-reads no upload. A country, continent or state word is matched against every name of its type exactly, in memory;
+conversion (cached), and labels missing from the image. A country, continent or state word is matched against every name of its type exactly, in memory;
 a fuzzy city word only against the cities the request's tables name, since a city they do not mention matches none
 of their rows.
 
@@ -252,11 +232,8 @@ Keep these three layers separate:
    together, not mutable values. A model may recognize an exchange-rate relation, but the dated rate
    still comes from a pinned ECB release and must pass temporal and calculation checks.
 
-The shared encoder uses a historical 71-property compatibility basis derived primarily from capped Wikidata
-observations, plus structural, intent, and calculation training; no served code reads those 71 property dims.
 Which knowledgebase table a column holds is the typed column head's (`engine/kb_columns.py`, World
-Grounding And Composition). These are distinct artifacts, and their corpus and metric claims must remain
-separate. See [TRAINING.md](TRAINING.md) and [MODEL_CARD.md](MODEL_CARD.md).
+Grounding And Composition). See [TRAINING.md](TRAINING.md) and [MODEL_CARD.md](MODEL_CARD.md).
 
 ## Domain Semantics And Enrichment
 
@@ -325,7 +302,9 @@ replay. The legacy Wikidata schema migration is still pending.
    cells and calls `/chat` and the conversation APIs server to server with the user's Firebase identity. It does not
    implement reasoning and never writes to the spreadsheet.
 4. `engine.master` validates or selects private references. `engine.relations.discover_fks()` is the canonical
-   relationship detector used here and by planning, a learned key head and no word list: every column of one table
+   relationship detector used here and by planning, a learned key head (Option 2's bundle; under Option 1, with none,
+   the Decisions API decides every candidate holding 90% of the child's values, shown the parent's rows that hold the
+   child's shown values first) and no word list: every column of one table
    is weighed against every column of another whose cells are all filled and distinct and that holds half its values
    by format (a number by its value, a day by its date, a text by its letters and digits without case) or by meaning
    (each cell's nearest parent value on bge-m3); gradient-boosted trees (`engine/data/key_head.json`, fitted by
@@ -337,7 +316,7 @@ replay. The legacy Wikidata schema migration is still pending.
    tables of one schema is taken or asked about, nor one that pairs every row of both tables one to one where a column
    standing before it in its table already pairs them so (`_side_by_side`: tabs that list the same states, each with
    its total, are not keyed by the totals). A key whose values equal
-   the parent's only once their format or meaning is read is `mapped`: the equi-joins (planning, compose, saved
+   the parent's only once their format or meaning is read is `mapped`: the equi-joins (planning, saved
    references) do not take it, and the request's links join it through its mapping (`key_mapping`). `relate` merges
    declared keys with it: a discovered parent never stands beside a declaration the head weighs. `engine.relations.join_keys`
    is how a join compares a column's keys.
@@ -357,10 +336,8 @@ replay. The legacy Wikidata schema migration is still pending.
    client has in view (`active_sheet`, a canonical table name), which the request database carries to the own-data
    path's records. The sheet compiler reads tabs that are copies of one layout (an export kept per product or month)
    as one family, and the read-as line names the tabs it read.
-8. `engine.routing.route()` makes the single world-composition ownership decision. A necessary world
-    dependency may be owned by ComposeEngine; self-contained data remains authoritative in the typed AST,
-    while selected local analytical compositions can still be lowered into the shared plan for explicit
-    SQL/Python execution.
+8. Every question is the reader's: the one selection over the workbook the request's links connect (there is no
+    world route).
 9. The selected planner emits a typed query. Supported shapes lower to one shared plan and deterministic SQL/Python
    programs; the request policy executes bounded Python, SQL, or both on the request's database, which holds the
    request's tables and the knowledgebase rows they reach. A selected compound own-data AST may request the one bounded
@@ -416,7 +393,7 @@ Only the retry (step 8 below) runs a query a model wrote.
 | `engine/program/answer.py` | `prepare` and `answer`: the stock reading, the closed-question calls, the decoder, the verifier, the choice and the per-answer decision |
 | `engine/program/closed.py` | The sheet's description, the closed questions per slot and the added ones, the fused reading, the choice record and the per-answer decision (`choose_answer`: the likeliest answer and its mark's level) |
 | `engine/program/mark.py` | The mark: the fitted formula's features over the reading call's and the choice call's probabilities, and its loader (`engine/data/mark.json`, its weights and three cuts; written only by `training/marks/promote.py`) |
-| `engine/program/stock.py` | The stock reading: the word reader plus stock bge-m3 similarity (the shortlist of options) |
+| `engine/program/stock.py` | The stock reading: the word reader plus the vector source's similarity, read on bge-m3's scale (the shortlist of options) |
 | `engine/program/dates.py` | Text dates typed by one Decisions call when a workbook is prepared, and the month words of lines under a heading that names a year (the compiler gives each its heading's year) |
 | `engine/program/catalog.py`, `language.py`, `decoder.py`, `verifier.py` | The workbook's tables, the program language, the typed k-best decoder (50 programs) and the verifier's named evidence |
 | `engine/program/lowering.py`, `store.py`, `execute.py`, `output.py` | A program as a typed AST and one plan (`to_query`, `to_plan`) over the request's store tables (`_t0`, ... on the request database); its rows as the sheet spells them (`displayed`); its read-as line, answer column names and sheet formula |
@@ -458,10 +435,8 @@ Only the retry (step 8 below) runs a query a model wrote.
    ("amount → USD", the rate of the row's currency on the row's day, the as-of day without a date column), stating the
    currency as their unit. The connected workbook is prepared once per what its links reach (`connected_workbook`),
    and a value a key and its column both hold is read as one value in the value sets. A database with no linker (an
-   evaluator's scratch database) reads its workbook unconnected. In the served chain the world path still answers
-   first what it claims (a place filter, a projected world column, a bound conversion: `KnowledgeTableQuery.serve`, the
-   non-geographic world join); the connected columns serve the compose probe and the questions the world path passes
-   on to the delegate.
+   evaluator's scratch database) reads its workbook unconnected. In the served chain the reader answers every
+   question on the connected workbook; a place filter, a world column and a stated currency are columns of it.
 4. The stock reading scores the program language's coordinates; the reading record offers each slot its options and
    one Decisions call answers it (a second answers the value sets, and a third, beside them, reads which of the
    question's own words name a comparison's two outcomes; a fourth, beside them too, whether the question takes lines
@@ -504,7 +479,7 @@ Only the retry (step 8 below) runs a query a model wrote.
    and read-as line), ranked by that probability; `selected` (answered or warned), `warned` and `uncertain` (the
    coordinates the runner-up answer reads differently), `sure` (very likely correct), `confidence` (the mark's
    probability), or `erred` (the likeliest, when
-   it is very likely wrong: nothing is decided, so compose or a world join may answer it). A question longer than
+   it is very likely wrong: nothing is decided, and the retry is owed). A question longer than
    `decomposition.ONE_QUERY_WORDS` (30) words whose answer is very likely wrong asks, in an analysis, for the
    decomposition proposal (`decomposition.declined_compound`); one it answers is answered. One that revises an
    analysis a decomposition built asks for its decomposition again, and nothing is read for it
@@ -541,22 +516,23 @@ Only the retry (step 8 below) runs a query a model wrote.
    numbers or days reads as the sheet writes it ("£3.00", "April 27, 1966").
 
 The served response carries `read_as`, the chosen program's plain reading, which the thread shows as the turn's
-"read as" line, and a `coverage` record certifying the reading (the world routes keep their own wording gate in
-`KnowledgeQuery._uncovered`). Every own-data answer carries its mark, `check` (`engine/tables.py:answer_check`,
+"read as" line, and a `coverage` record certifying the reading. Every own-data answer carries its mark, `check` (`engine/tables.py:answer_check`,
 `level_of`, `retried_check`): its `state` (`answered`, `warned` with `coordinates` and `also_read_as`, `erred`, or
 `retried` with the retry's query, model and reason), its `level` (`very_likely_correct`, `likely_correct`,
 `likely_wrong`, `very_likely_wrong`; a retried answer is `likely_correct`), the choice's `confidence`, and the reason
 its icon opens on. Each level has its own icon (`web/public/lib/turn-renderer.js` `renderCheck`, in the web rail, the
 Sheets sidebar and the Excel pane); a likely-wrong, very-likely-wrong or retried answer offers the Retry; the reply
 is the answer alone. A total or average of a named column whose cells are not all
-numbers is refused naming them (`engine/query_contract.unreadable_operand`) before any route reads it
-(`KnowledgeQuery.serve`), by compose and the currency check alike.
+numbers is refused naming them (`engine/query_contract.unreadable_operand`) before the reader reads it
+(`KnowledgeQuery.serve`). A total, average or other aggregate over no row says at once that no row matches
+(`engine/knowledge_query.py` `empty_answer`) instead of answering a blank. The lines an answer leaves out because the cell its link reads matched nothing are named in its reply
+(`engine/program/connected.py` `unmatched`).
 
 The response's `planner.selection` records the pool's size, the served member and its rank, the likeliest answer's
 probability, whether it is warned or sure, and the likeliest member when its answer is very likely wrong.
 
-A request answers a question once (`RequestDatabase.answered`) although the routing probe
-(`engine/knowledge_compose.py`, before any world route) and the delegate each select. The program language reads one table at a time; what a served request's links
+A request answers a question once (`RequestDatabase.answered`) although the decomposition probe and the reader each
+select. The program language reads one table at a time; what a served request's links
 reach (step 3) is a column of that table, so a question over a place's country, a key's other table or an amount in
 another currency reads one table. Two tables no single-column key with unique values links are not joined, nor is a
 Spider schema read through its foreign keys (the Spider evaluator registers no linker). A request answers on one
@@ -621,17 +597,18 @@ ranked dimension ("which country has the most deposits"), and through `country.c
 uploaded column ranks inside such a filter. A quantity superlative ranks totals of the column it names ("the most
 deposits") or counts the rows it names ("the most banks"), and a count of a noun a numeric column already counts is
 that column's total ("how many transfers"; `engine/sql_expansion.py:ranked_measure_columns`, `ranked_row_tables`,
-`counted_measure_columns`). A sheet with its own place column answers places through that column. `engine/knowledge_compose.py` and
-`engine/compose.py` own multi-step operations that genuinely require a world dependency. `engine.routing.compose_owns()` is the authority;
-a primitive prediction alone cannot seize a self-contained own-data question.
+`counted_measure_columns`). A sheet with its own place column answers places through that column. A place's
+neighbours by distance ("cities near Paris") are not answered: no column the links add holds a distance.
 
 World lookup does not contact Wikidata at request time. Missing rows or ambiguous keys are an explicit
 coverage/abstention outcome; synchronization and release activation are offline operational responsibilities.
 
 ### Which knowledgebase table a column joins, and which word each cell is
 
-`engine/kb_columns.py` decides both, by meaning, through the one served multilingual encoder (bge-m3,
-`engine/program/stock.py`); no key, word list or exact lookup decides a join. A column joins knowledgebase table T
+`engine/kb_columns.py` decides both, by meaning, through the bundle's vector source (`engine/program/stock.py`:
+Gemini Embedding 2 under Option 1, bge-m3 under Option 2); no key, word list or exact lookup decides a join. Option 1's
+bundle holds no typed column head: each column that can name entities is typed by one closed Decisions question a
+table (`KbColumns.named`), and the cell check below is the same. The head described next is Option 2's. A column joins knowledgebase table T
 only when two checks pass:
 
 1. **Named dimensions.** The typed column head (`engine/data/kb_table_head.npz`, its types, thresholds, order and
@@ -704,8 +681,7 @@ Datatypes are standardized on SQL (owner, 2026-12-01/02). A cell's base type is 
 (`engine/kb_columns.py` `sql_type`: `INTEGER`, `NUMERIC`, `DATE`, `TIMESTAMP`, `BOOLEAN`, `TEXT`). Each knowledgebase
 entity table (`city`, `country`, `state`, ...) is a user-defined type, named for a column by the knowledgebase-table
 head (previous section). A column whose cells write several values together is an SQL row type (`read_split`), and
-keys are a PRIMARY KEY (`key_role`: a surrogate key) and FOREIGN KEYs (`engine/relations.py`). The served encoder's
-trained property dims are its training provenance only (`training/props/`); no served code reads them.
+keys are a PRIMARY KEY (`key_role`: a surrogate key) and FOREIGN KEYs (`engine/relations.py`).
 
 `/api/dimension` is the readout of these types for one posted table (`engine/dimension.py` over
 `engine/kb_columns.py`): deterministic, with no Postgres and no outside model. For each column it returns `sql_type`
@@ -851,7 +827,7 @@ planner implementation modules.
 - Model instances are loaded once per service process and shared by the serving stack. Questions run in parallel
   on them: what belongs to one request (its database, connections, question text, typing evidence and trace stream)
   is request-local (`engine/prepared.py`, `engine/request_state.py`, `engine/trace.py:request_stream`), and the
-  shared tokenizer, encode cache and preparation cache take short locks. Every forward pass of the encoders runs on
+  preparation cache takes short locks. Under Option 2 every forward pass of bge-m3 and the heads runs on
   one model worker per process (`engine/compute.py`) with the instance's CPU quota as its threads, a question's
   passes before any background preparation's; a text a question needs that a preparation is already encoding is
   raised to the question's priority (`engine/program/stock.py`). Texts are batched by length and a batch holds only
@@ -882,23 +858,22 @@ planner implementation modules.
 
 `engine/config.py` is the owner for runtime environment variables. `.env.example` documents deployable defaults.
 Runtime model artifacts live under `engine/data/` and are validated by a manifest; they are not source files and are
-not duplicated under versioned names. The bundle holds the encoder (`qwen_lora/`, `encoder.pt`,
-`encoder_meta.pt`), its calibrated heads (`anchor_assignment.npz`, `primitives.npz`), the typed column head
-(`kb_table_head.npz`) and the knowledgebase's
-word vectors (`kb_words/`), the last two written only by `training/kb_tables/promote.py`. It contains no SQL model and no fitted selector. Gemini is an
+not duplicated under versioned names. The bundle holds the typed column head (`kb_table_head.npz`) and the
+knowledgebase's word vectors (`kb_words/`), both written only by `training/kb_tables/promote.py`, and pins stock
+bge-m3's files (`base_models`), which Option 2's image bakes in. It contains no SQL model and no fitted selector. Gemini is an
 external service configured in `engine/config.py`, not a bundle artifact. Training output becomes
 serving input only through the documented promotion process in [TRAINING.md](TRAINING.md).
 
 The default [weight repository](https://huggingface.co/prereasoner/prereasoner-weights) is public. The
 source manifest pins an immutable revision and every runtime-file hash, so a fresh clone can provision and
 verify the compatible bundle without credentials. Reproducing the full hosted application still requires a
-locally built knowledge database; hermetic planner, routing, reference, MCP, and browser tests require neither.
+locally built knowledge database; hermetic planner, reference, MCP, and browser tests require neither.
 
 ## Change Rules
 
 The repository has one owner per decision:
 
-- routing: `engine.routing.route()`;
+- the served entry (every question to the reader, or its decomposition): `engine.knowledge.KnowledgeReasoner`;
 - relationship discovery: `engine.relations.discover_fks()`;
 - own-data SQL representation: the typed AST;
 - own-data query selection (the Decisions path's candidates and its per-answer decision):

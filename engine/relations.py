@@ -239,6 +239,8 @@ PARENT_CELLS = 2048       # a parent column's distinct cells they are compared w
 MEANING_GATE = 0.2        # the share of that draw the parent holds by format before the rest are read by meaning
 CANDIDATE_SHARE = 0.5     # the share of the child's values a parent must hold, by format or meaning, to be weighed
 NUMBER_DIGITS = 64        # a number whose magnitude has more digits than this keys by its text ('1e999999' is no key)
+# The cosines at which a child cell's nearest parent cell by meaning is its own (meaning_85, meaning_90, meaning_95), on
+# bge-m3's scale, where the key head was fitted: another vector source's similarities are read on it (_similarity).
 MEANING_FLOORS = (0.85, 0.9, 0.95)
 MEANING_MARGIN = 0.02     # how far a cell's nearest parent value by meaning must stand ahead of the next
 _SQUASH = re.compile(r"[\W_]+", re.UNICODE)
@@ -306,9 +308,17 @@ def _draw(texts: list[str], most: int) -> list[str]:
 
 
 def _vectors(texts: list[str]) -> np.ndarray:
-    """The unit bge-m3 vectors of ``texts``: the request's input_words (engine/prepared.py input_vectors)."""
+    """The unit vectors of ``texts`` (the deployment's source): the request's input_words (engine/prepared.py
+    input_vectors)."""
     from engine.prepared import input_vectors
     return np.asarray(input_vectors(list(texts)), dtype=np.float32)
+
+
+def _similarity(rows: np.ndarray, columns: np.ndarray) -> np.ndarray:
+    """The cosines of two sets of the request's vectors on bge-m3's scale (engine/program/stock.py ``scaled``), where
+    MEANING_FLOORS and MEANING_MARGIN were set."""
+    from engine.program.stock import stock_reader
+    return stock_reader().source.scaled(rows @ columns.T)
 
 
 @dataclass
@@ -386,7 +396,7 @@ def _meaning(child: _Column, parent: _Column) -> tuple[list[float], float, list[
         return [share] * len(MEANING_FLOORS), math.nan, []
     options = _draw(parent.texts, PARENT_CELLS)
     vectors = _vectors(rest + options)
-    similarity = vectors[:len(rest)] @ vectors[len(rest):].T
+    similarity = _similarity(vectors[:len(rest)], vectors[len(rest):])
     order = np.argsort(-similarity, axis=1, kind="stable")
     best = similarity[np.arange(len(rest)), order[:, 0]]
     second = similarity[np.arange(len(rest)), order[:, 1]] if similarity.shape[1] > 1 else np.full(len(rest), -1.0)
@@ -488,14 +498,15 @@ def key_pairs(tables, reference=None) -> tuple[list[tuple[_Column, _Column]], np
                 pairs.append((child, parent))
                 rows.append(row)
                 ends.append((a, b))
-    if pairs:
+    head = key_head() if reference is None else None
+    reference = reference or (head.reference if head is not None else None)
+    if pairs and reference is not None:
         titles = [str(table["name"]) for table in tables]
         texts = list(dict.fromkeys([*titles, *(child.name for child, _ in pairs), *(parent.name for _, parent in pairs),
                                     *(f"{titles[b]} {parent.name}" for (_, b), (_, parent) in zip(ends, pairs))]))
         at = {text: i for i, text in enumerate(texts)}
         vectors = _vectors(texts)
         similarity = vectors @ vectors.T
-        reference = reference or key_head().reference
         for row, (child, parent), (a, b) in zip(rows, pairs, ends):
             header = at[child.name]
             row["child_reference"] = float(reference(vectors[header]))
@@ -520,7 +531,8 @@ def key_pairs(tables, reference=None) -> tuple[list[tuple[_Column, _Column]], np
             rows[at]["share_gap"] = share - max(others) if others else share
             parent = pairs[at][1]
             rows[at]["popularity"] = float(by_parent.get((parent.table, parent.position), 0))
-    matrix = np.array([[row[name] for name in FEATURES] for row in rows], dtype=np.float64).reshape(len(rows), len(FEATURES))
+    matrix = np.array([[row.get(name, math.nan) for name in FEATURES] for row in rows],
+                      dtype=np.float64).reshape(len(rows), len(FEATURES))
     return pairs, matrix
 
 
@@ -567,27 +579,31 @@ _HEAD = None
 _HEAD_LOCK = threading.Lock()
 
 
-def key_head() -> KeyHead:
-    """The process's one key head, loaded on first use."""
+def key_head() -> KeyHead | None:
+    """The process's one key head, loaded on first use; None where the bundle holds none (the Gemini Embedding 2
+    bundle, whose keys the Decisions API decides: ``discover_fks``)."""
     global _HEAD
     with _HEAD_LOCK:
-        if _HEAD is None:
+        if _HEAD is None and KEY_HEAD.is_file():
             _HEAD = KeyHead()
         return _HEAD
 
 
 def key_probabilities(tables) -> dict:
-    """{(child table, child column, parent table, parent column): (the key head's probability, the share of the child's
-    distinct values the parent holds as the join compares them, the share it holds by format or meaning)} of every
-    candidate key of ``tables`` (``key_pairs``), once per content within a request (``memoized``)."""
+    """{(child table, child column, parent table, parent column): (the key head's probability, None where the bundle
+    holds no head; the share of the child's distinct values the parent holds as the join compares them; the share it
+    holds by format or meaning)} of every candidate key of ``tables`` (``key_pairs``), once per content within a request
+    (``memoized``)."""
     exact, formats, meaning = (FEATURES.index(name) for name in ("exact_share", "format_share", "meaning_90"))
 
     def compute():
         from engine import request_timing
         with request_timing.span("key_head"):
+            head = key_head()
             pairs, matrix = key_pairs(tables)
-            probabilities = key_head().probability(matrix) if len(pairs) else np.zeros(0)
-        return {(child.table, child.name, parent.table, parent.name): (float(p), float(row[exact]), float(max(row[formats], row[meaning])))
+            probabilities = head.probability(matrix) if len(pairs) and head is not None else [None] * len(pairs)
+        return {(child.table, child.name, parent.table, parent.name):
+                (None if p is None else float(p), float(row[exact]), float(max(row[formats], row[meaning])))
                 for (child, parent), p, row in zip(pairs, probabilities, matrix)}
     return memoized("key_probabilities", lambda: content_key(tables), compute, table_cells(tables))
 
@@ -595,7 +611,8 @@ def key_probabilities(tables) -> dict:
 def discover_fks(tables, min_incl=0.9):
     """The tables' many-to-one keys: each child column's most probable parent at the key head's threshold or more; for a
     child with none, the parent the Decisions API chooses among its candidates at ASK_FLOOR or more that hold VALUE_FLOOR
-    of its values (``decide_keys``). A key is ``mapped`` when fewer than ``min_incl`` of the child's distinct values equal a
+    of its values (``decide_keys``). Where the bundle holds no key head, every child's parent is the API's, among its
+    candidates that hold VALUE_FLOOR of its values. A key is ``mapped`` when fewer than ``min_incl`` of the child's distinct values equal a
     parent value as the executed join compares them (its join reads ``key_mapping``). No key is taken, and none asked
     about, between two tables of one schema (engine/sheet/families.py one_schema: the header names alike as the sheet
     compiler's family test reads them): they are one export kept again, a tab a year or the same measures by school
@@ -606,7 +623,12 @@ def discover_fks(tables, min_incl=0.9):
 
 
 def _discover_fks(tables, min_incl):
-    threshold = key_head().threshold
+    head = key_head()
+    threshold = head.threshold if head is not None else math.inf
+
+    def asked(p, value):
+        return value >= VALUE_FLOOR and (p is None or p >= ASK_FLOOR)
+
     best, asks = {}, {}
     layouts = {table["name"]: layout(table["columns"]) for table in tables}
     # The head weighs every candidate as it was fitted (a tab of the same schema is a rival parent of a third table's
@@ -614,13 +636,13 @@ def _discover_fks(tables, min_incl):
     # Nor is one between two tables that describe the same things side by side (``_side_by_side``).
     held = {pair: (p, exact, value) for pair, (p, exact, value) in key_probabilities(tables).items()
             if not one_schema(layouts[pair[0]], layouts[pair[2]])
-            and not ((p >= threshold or (p >= ASK_FLOOR and value >= VALUE_FLOOR)) and _side_by_side(tables, *pair))}
+            and not (((p is not None and p >= threshold) or asked(p, value)) and _side_by_side(tables, *pair))}
     for (child_table, child, parent_table, parent), (p, exact, _value) in held.items():
         slot = (child_table, child)
-        if p >= threshold and (slot not in best or (p, parent_table, parent) > (best[slot][0], best[slot][1], best[slot][2])):
+        if p is not None and p >= threshold and (slot not in best or (p, parent_table, parent) > (best[slot][0], best[slot][1], best[slot][2])):
             best[slot] = (p, parent_table, parent, exact)
     for (child_table, child, parent_table, parent), (p, _exact, value) in sorted(held.items()):
-        if (child_table, child) not in best and p >= ASK_FLOOR and value >= VALUE_FLOOR:
+        if (child_table, child) not in best and asked(p, value):
             asks.setdefault((child_table, child), []).append((parent_table, parent))
     for slot, (parent_table, parent, chosen) in decide_keys(tables, asks).items():
         best[slot] = (chosen, parent_table, parent, held[(*slot, parent_table, parent)][1])
@@ -729,7 +751,8 @@ def _one_relation_per_pairing(tables, best: dict, order: dict) -> dict:
 def decide_keys(tables, asks: dict) -> dict:
     """The Decisions API's parent for each child column of ``asks`` ({(child table, child column): [(parent table, parent
     column)]}): one closed question a child, among its candidates and none. A child table's questions go in one call
-    (ASK_BATCH a call), whose state is that table and its children's candidate tables, their first STATE_ROWS rows each, so
+    (ASK_BATCH a call), whose state is that table and its children's candidate tables, STATE_ROWS rows each (the child
+    table's first; a candidate parent's rows that hold the values of those rows first, ``shown``), so
     a call reads the same whatever other tables the request holds (saved references are weighed one by one, master.py);
     each answer is kept in the process by its body and the transport that answered it (MEMO_DECISIONS), the calls at
     once. {(child table, child column):
@@ -743,10 +766,35 @@ def decide_keys(tables, asks: dict) -> dict:
     from engine.llm import LLMUnavailable, decide, decision_hash, decisions_payload
     named = {str(table["name"]): table for table in tables}
 
-    def shown(name):
+    def cell(value):
+        return "" if value is None else str(value)[:60]
+
+    def shown(name, held=None):
+        """A table as the call's state shows it: its first STATE_ROWS rows; a candidate parent (``held``: its candidate
+        columns, each with the values of its child's shown rows) shows first its rows holding those values as the key
+        compares them once their format is set aside (``format_key``), so the rows that name the child's are in view
+        whatever order either table is in."""
         table = named[name]
+        rows = table["rows"]
+        picked = []
+        if held:
+            at = {str(column): i for i, column in enumerate(table["columns"])}
+            wanted = [(at[column], values) for column, values in held.items() if column in at]
+            for index, row in enumerate(rows):
+                if len(picked) == STATE_ROWS:
+                    break
+                if any(i < len(row) and format_key(row[i]) in values for i, values in wanted):
+                    picked.append(index)
+        chosen = set(picked)
+        picked += [index for index in range(min(len(rows), STATE_ROWS)) if index not in chosen][:STATE_ROWS - len(picked)]
         return {"name": name, "columns": [str(column) for column in table["columns"]],
-                "rows": [["" if cell is None else str(cell)[:60] for cell in row] for row in table["rows"][:STATE_ROWS]]}
+                "rows": [[cell(value) for value in rows[index]] for index in sorted(picked)]}
+
+    def child_values(table, column):
+        child = named[table]
+        at = [str(name) for name in child["columns"]].index(column)
+        return {key for row in child["rows"][:STATE_ROWS] if at < len(row)
+                for key in (format_key(row[at]),) if key is not None}
 
     calls = []
     for table in dict.fromkeys(child for child, _column in sorted(asks)):
@@ -754,7 +802,11 @@ def decide_keys(tables, asks: dict) -> dict:
         for at in range(0, len(children), ASK_BATCH):
             batch = children[at:at + ASK_BATCH]
             others = sorted({other for slot in batch for other, _parent in asks[slot]}, key=list(named).index)
-            state = {"tables": [shown(table), *(shown(other) for other in others)]}
+            held = {}
+            for slot in batch:
+                for other, parent in asks[slot]:
+                    held.setdefault(other, {}).setdefault(parent, set()).update(child_values(*slot))
+            state = {"tables": [shown(table), *(shown(other, held[other]) for other in others)]}
             questions = {}
             for n, (_table, column) in enumerate(batch):
                 criteria = {f"p{i + 1}": f'column "{parent}" of table "{other}"' for i, (other, parent) in enumerate(asks[(table, column)])}
@@ -817,7 +869,7 @@ def key_mapping(tables, edge) -> list[tuple[str, str]]:
         held = _vectors(options)
         for start in range(0, len(rest), CHILD_CELLS):
             part = rest[start:start + CHILD_CELLS]
-            similarity = _vectors(part) @ held.T
+            similarity = _similarity(_vectors(part), held)
             order = np.argsort(-similarity, axis=1, kind="stable")
             for i, text in enumerate(part):
                 best = similarity[i, order[i, 0]]
@@ -885,7 +937,8 @@ def relate(tables, explicit_fks=()):
     for edge in explicit:
         for column, target in zip(edge["from_cols"], edge["to_cols"]):
             key = (edge["from_table"], column)
-            held = probabilities.get((edge["from_table"], column, edge["to_table"], target), (0.0, 0.0))[0]
+            weighed = probabilities.get((edge["from_table"], column, edge["to_table"], target))
+            held = 0.0 if weighed is None else 1.0 if weighed[0] is None else weighed[0]     # no head: a candidate is weighed
             declared_sources[key] = max(declared_sources.get(key, 0.0), held)
     for edge in discover_fks(tables):
         # A discovered key may name another parent for a declared local key (a component of a composite key included).

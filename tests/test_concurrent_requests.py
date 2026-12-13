@@ -3,8 +3,8 @@
 The engine served one question at a time behind a process-wide lock and answered "busy" after 15 s;
 the lock is gone (DECISIONS.md, "Questions run in parallel and the engine scales out"). Each test runs
 two requests at once and checks what the lock used to guarantee: neither reads or writes the other's
-state. Registered in tests/run_all.py. Hermetic: stubs stand in for the model, the database, the
-tokenizer and firebase_admin. The live counterpart (two conversations at once on one planner) is
+state. Registered in tests/run_all.py. Hermetic: stubs stand in for the model, the database and
+firebase_admin. The live counterpart (two conversations at once on one planner) is
 tests/test_geo.py section (F).
 """
 from __future__ import annotations
@@ -15,8 +15,6 @@ import threading
 import time
 from types import SimpleNamespace
 from unittest.mock import patch
-
-import numpy as np
 
 
 def _run_together(*targets):
@@ -113,7 +111,7 @@ def test_each_request_sees_only_its_own_planner_state():
     from engine.request_state import request_scope
 
     qw = KnowledgeQuery.__new__(KnowledgeQuery)            # the shared planner; no weights needed
-    names = ("_rcn", "_rcn_used", "_kb_memo", "_q_orig", "_q_meaning", "_typing_run")
+    names = ("_rcn", "_rcn_used", "_kb_memo", "_typing_run")
     meet = threading.Barrier(2, timeout=5)
     seen = {}
 
@@ -278,101 +276,6 @@ def test_a_preparation_a_failed_call_left_short_is_prepared_again():
     finally:
         llm.DECISIONS_TRANSPORT = held
     print("  PASS  a preparation a failed call left short is prepared again")
-
-
-
-
-class _CountingTokenizer:
-    """Records how many calls are inside it at once. A real call keeps its truncation length as
-    state: two at once at different lengths tokenize at each other's length."""
-
-    def __init__(self):
-        self.inside, self.most, self.lock = 0, 0, threading.Lock()
-
-    def __call__(self, texts, **_kwargs):
-        with self.lock:
-            self.inside += 1
-            self.most = max(self.most, self.inside)
-        time.sleep(0.005)
-        with self.lock:
-            self.inside -= 1
-        return {"input_ids": [[0] for _ in texts]}            # one token a text, unpadded
-
-
-def test_the_shared_tokenizer_is_called_one_at_a_time():
-    """One Qwen tokenizer serves TableQuery (48 tokens) and the schema interpreter (128). Two
-    requests encoding at once never overlap inside it."""
-    import torch
-
-    from engine.encoder import LiveQwen
-    from engine.tables import TableQuery
-
-    tok = _CountingTokenizer()
-    qwen = lambda **enc: SimpleNamespace(last_hidden_state=torch.zeros((1, enc["input_ids"].shape[1], 4)))  # noqa: E731
-    cells = TableQuery.__new__(TableQuery)
-    cells.tok, cells.qwen, cells.hdim, cells.device = tok, qwen, 4, torch.device("cpu")
-    summaries = LiveQwen(torch.device("cpu"), shared_qwen=qwen, shared_tok=tok)
-    meet = threading.Barrier(2, timeout=5)
-
-    def encode_cells():
-        meet.wait()
-        for _ in range(20):
-            cells._encode_batch(["city", "amount"])
-
-    def encode_summaries():
-        meet.wait()
-        for _ in range(20):
-            summaries.encode(["a table of orders"], max_len=128, grad=False, bs=1)
-
-    _run_together(encode_cells, encode_summaries)
-    assert tok.most == 1, f"{tok.most} tokenizer calls overlapped"
-    print("  PASS  the shared tokenizer is called one at a time")
-
-
-def test_another_requests_eviction_never_fails_a_cache_hit():
-    """Concurrent questions share the encode cache. A hit was read, then moved to the end in a second
-    step; another request's eviction between the two raised KeyError out of the encoder. Here that
-    eviction is started exactly between them: it waits for the hit to finish."""
-    from collections import OrderedDict
-
-    from engine.tables import TableQuery
-
-    class Encoder(TableQuery):
-        _ENCODE_CACHE_CAP = 4
-
-        def __init__(self):
-            self.qwen, self.hdim = object(), 2
-
-        def _encode_batch(self, texts):
-            return np.array([[len(t), sum(map(ord, t))] for t in texts], np.float32)
-
-    encoder = Encoder()
-    evictors = []
-
-    class Cache(OrderedDict):
-        armed = False
-
-        def move_to_end(self, key, last=True):
-            if Cache.armed:
-                Cache.armed = False
-                # Another request encodes four new texts: the cache's four entries are evicted.
-                evictor = threading.Thread(target=encoder._encode, args=(["e", "f", "g", "h"],))
-                evictors.append(evictor)
-                evictor.start()
-                evictor.join(0.5)                          # it cannot evict while this hit holds the cache
-            return OrderedDict.move_to_end(self, key, last)
-
-    encoder.__dict__["_encode_cache"] = Cache()
-    encoder._encode(["a", "b", "c", "d"])
-    Cache.armed = True
-    try:
-        out = encoder._encode(["a"])
-    finally:
-        for evictor in evictors:
-            evictor.join(5)
-    assert np.array_equal(out[0], encoder._encode_batch(["a"])[0])
-    assert list(encoder.__dict__["_encode_cache"]) == ["e", "f", "g", "h"], "the other request's texts are cached"
-    print("  PASS  another request's eviction never fails a cache hit")
 
 
 def test_a_finished_program_never_lifts_a_running_programs_escalation():
@@ -566,26 +469,14 @@ TESTS = [
     test_a_request_closes_the_resolution_connection_it_opened,
     test_two_questions_over_one_table_prepare_it_once,
     test_a_preparation_a_failed_call_left_short_is_prepared_again,
-    test_the_shared_tokenizer_is_called_one_at_a_time,
-    test_another_requests_eviction_never_fails_a_cache_hit,
     test_a_finished_program_never_lifts_a_running_programs_escalation,
     test_the_firebase_app_is_initialized_once_under_concurrent_requests,
 ]
 
 
-# The encoders' tensors need torch, which public CI does not install; the engine image does.
-NEEDS_TORCH = {test_the_shared_tokenizer_is_called_one_at_a_time}
-
-
 def main():
-    import importlib.util
-
     failed, skipped = 0, 0
     for test in TESTS:
-        if test in NEEDS_TORCH and importlib.util.find_spec("torch") is None:
-            skipped += 1
-            print(f"  SKIP  {test.__name__}: needs torch (the engine image installs it)")
-            continue
         try:
             test()
         except Exception as exc:                           # noqa: BLE001 — report every test

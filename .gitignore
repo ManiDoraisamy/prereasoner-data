@@ -24,10 +24,6 @@ engine/data/readers/
 engine/data/*.previous
 !engine/data/README.md
 
-# training/props pipeline scratch — generated corpus + weights (rebuild via training/props/pipeline.md)
-training/props/data/*
-!training/props/data/.gitkeep
-
 # Retired SQL proposer and arbiter pipelines (removed 2026-10-02, DECISIONS.md): their local experiment
 # data may remain in old working copies and must never be committed.
 training/rank/
@@ -84,3 +80,4 @@ training/keys/data/
 training/marks/data/
 # the never-read set's workbooks (456 MB): the archive's group fresh-unread-workbooks, pinned by sha256 in its manifest
 regress/sets/fresh_unread/workbooks/
+regress/sets/vectors/

@@ -7,7 +7,7 @@ present, so this is safe to run anywhere:
                         credentials; else SKIP, exit 0)
   - test_world/geo/...  run iff KB_PG_PASSWORD is set (else SKIP, exit 0) — the real engine tests
 
-The PRE-DEPLOY gate is `regress.run_regression` (offline text-to-SQL goldens + world-model-join goldens);
+The PRE-DEPLOY gate is `regress.run_regression` (offline text-to-SQL goldens + world goldens);
 its world tier reuses these engine suites. cloudbuild.yaml runs the offline tier in the built image; run
 this (or `regress.run_regression --require-world`) against a seeded Postgres for the full world suite.
 
@@ -24,12 +24,12 @@ import sys
 import engine.config  # noqa: F401 — autoloads repo .env so KB_PG_PASSWORD/GOOGLE_CLOUD_PROJECT reach the
 # spawned suites; without it the world suites silently SKIP (or return 1) and the gate falsely looks green.
 
-SUITES = ["tests.test_sheet_compile", "tests.test_program", "tests.test_factory", "tests.test_numeric_storage", "tests.test_suggestions", "tests.test_answer", "tests.test_connected", "tests.test_messy_benchmark", "tests.test_keep_gate", "tests.test_sidebar_read", "tests.test_sql_ast", "tests.test_query_contract", "tests.test_llm", "tests.test_calculations", "tests.test_analysis", "tests.test_deterministic_emitters", "tests.test_decomposition", "tests.test_complex_datasets", "tests.test_routing", "tests.test_kb_columns", "tests.test_typed_columns", "tests.test_key_calibration", "tests.test_mark",
-          "tests.test_compose", "tests.test_converse", "tests.test_master_ingest",
+SUITES = ["tests.test_sheet_compile", "tests.test_program", "tests.test_factory", "tests.test_numeric_storage", "tests.test_suggestions", "tests.test_answer", "tests.test_connected", "tests.test_messy_benchmark", "tests.test_keep_gate", "tests.test_sidebar_read", "tests.test_sql_ast", "tests.test_query_contract", "tests.test_llm", "tests.test_calculations", "tests.test_analysis", "tests.test_deterministic_emitters", "tests.test_decomposition", "tests.test_complex_datasets", "tests.test_kb_columns", "tests.test_relations", "tests.test_typed_columns", "tests.test_key_calibration", "tests.test_mark",
+          "tests.test_converse", "tests.test_master_ingest",
           "tests.test_enrichment", "tests.test_source_sync", "tests.test_app_migrations",
           "tests.test_request_limits", "tests.test_request_timing", "tests.test_request_database",
           "tests.test_dimension_model", "tests.test_concurrent_requests",
-          "tests.test_kb_memo", "tests.test_encode_cache", "tests.test_stream_buffer",
+          "tests.test_kb_memo", "tests.test_stream_buffer",
           "tests.test_dataset_semantics", "tests.test_dataset_gold",
           "tests.test_conversations", "tests.test_sheet_sessions", "tests.test_provenance",
           "tests.test_release", "tests.test_promotion_gate", "tests.test_community_deploy",
@@ -37,7 +37,7 @@ SUITES = ["tests.test_sheet_compile", "tests.test_program", "tests.test_factory"
 # Whole suites of the Decisions path's model-backed code (engine/named, the stock reading): the engine image installs the
 # model stack, the public CI's hermetic job does not; there they are skipped, as skipped, never counted as passes.
 TORCH_SUITES = {"tests.test_answer", "tests.test_connected", "tests.test_kb_columns", "tests.test_sidebar_read"}
-ENGINE_SUITES = ["tests.test_world", "tests.test_nongeo", "tests.test_world_joins",
+ENGINE_SUITES = ["tests.test_world", "tests.test_nongeo",
                  "tests.test_route_wired", "tests.test_geo",
                  "tests.test_datasets", "tests.test_question_families", "tests.test_scale", "tests.test_request_replay_live",
                  "tests.test_pg_deadline_live"]

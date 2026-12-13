@@ -102,9 +102,9 @@ def test_a_place_column_reaches_its_country_continent_currency_and_population() 
 
 
 def test_a_state_reaches_its_population_and_an_element_its_symbol_atomic_number_and_mass() -> None:
-    """The world routes read a state's population (knowledgebase."States") and an element's symbol, atomic number and
-    mass (knowledgebase."Elements"); with them in the workbook the reader can take one, and a question that needs them
-    reaches the world by its reading (engine/routing.py reader_decides), not by a word of the question."""
+    """A state reaches its population (knowledgebase."States") and an element its symbol, atomic number and mass
+    (knowledgebase."Elements"); with them in the workbook the reader can take one, and a question that needs them
+    reaches the knowledgebase by its reading, not by a word of the question."""
     _use_fake_reader()
     offices = {"name": "offices", "columns": ["State", "Staff"],
                "rows": [["Texas", "12"], ["California", "30"], ["Ohio", "7"], ["Gondor", "1"]]}
@@ -370,6 +370,29 @@ def test_a_linked_value_is_read_as_one_across_the_key_and_its_column() -> None:
 
 
 # ---------------------------------------------------------------------------------------------------- contrastive
+def test_an_answer_says_which_lines_its_link_matched_nothing_on() -> None:
+    """A total "in France" reads City → country, which "Atlantis" reaches nothing on: that line is left out of the
+    total, and the answer says so by its cell (engine/program/connected.py unmatched). Contrast: a total of the sheet's
+    own Amount reads nothing a link reaches, and says nothing; negative: a reached column every line fills has no
+    unmatched line."""
+    from engine.program.connected import unmatched
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.names import SUM
+
+    _key, plain, _connected_key, connected = _connected()
+    catalog = connected.catalog
+    names = _names(catalog)
+    country, amount = Col("t0", names.index(f"City{ARROW}country")), Col("t0", names.index("Amount"))
+    said = unmatched(catalog, Agg(SUM, amount, "t0", (Equals(country, "France"),)))
+    assert said == {"table": "orders", "column": "City", "entity": "city", "rows": 1, "of": 5, "names": ["Atlantis"],
+                    "more": 0}, said
+    assert unmatched(catalog, Agg(SUM, amount, "t0")) is None, "a total of the sheet's own column leaves no line out"
+    assert unmatched(plain.catalog, Agg(SUM, amount, "t0")) is None
+    tier = Col("t0", names.index(f"Customer{ARROW}Tier"))
+    assert unmatched(catalog, Agg(SUM, amount, "t0", (Equals(tier, "Gold"),))) is None, "a key's column is no place link"
+    print("  PASS  an answer says which lines its link matched nothing on")
+
+
 def test_a_place_column_few_cells_match_is_not_linked() -> None:
     few = PlaceLink("orders", "City", 1, "city", BRIDGE, True, 5, LINK_MIN_CELLS - 1)
     share = PlaceLink("orders", "City", 1, "city", BRIDGE, True, 40, 6)
@@ -665,68 +688,8 @@ def test_the_retry_reads_what_the_links_reach() -> None:
     print("  PASS  the retry reads what the request's links reach")
 
 
-def test_a_decided_reading_is_the_answer_whatever_it_reaches() -> None:
-    """engine/routing.py reader_decides: the reader's decided reading is the answer, whether it reads the upload's own
-    columns, another request table's through a key, or a column the links reach in the knowledgebase (a city's
-    country, an amount in another currency), and no world route is consulted for it. Until 2026-12-09 a decided
-    reading that took a reached column went to the world routes (``upload_answers_alone``), which answered with their
-    own reading; until 2026-11-28 the world routes took any question whose words named a place or a world type before
-    the upload was read ("how many orders came from Paris" over a sheet whose City cells say Paris was joined to the
-    knowledgebase)."""
-    from engine.program.language import Agg, Calc, Col, Equals, IsBlank, columns_of
-    from engine.program.names import MINUS, SUM
-    from engine.routing import reader_decides
-    from engine.sql_candidate import ScoredQuery
-    from engine.sql_rank import PoolSelection
-
-    _key, _plain, _connected_key, connected = _connected("USD")
-    catalog = connected.catalog
-    names = _names(catalog)
-
-    def col(name):
-        return Col("t0", names.index(name))
-    amount, city, tier = col("Amount"), col("City"), col(f"Customer{ARROW}Tier")
-    country, usd = col(f"City{ARROW}country"), col(f"Amount{ARROW}USD")
-    assert not catalog.reached(amount) and not catalog.reached(city)
-    assert not catalog.reached(tier), "a key's column is the other request table's own"
-    assert catalog.reached(country) and catalog.reached(usd) and catalog.reached(col(f"City{ARROW}country{ARROW}continent"))
-    own = Agg(SUM, amount, "t0", (Equals(city, "paris"), Equals(tier, "gold")))
-    assert columns_of(own) == {amount, city, tier}
-    filtered = Agg(SUM, amount, "t0", (Equals(country, "france"),))
-    converted = Agg(SUM, usd, "t0")
-    one_side = Calc(Agg(SUM, amount, "t0"), MINUS, filtered)
-    unmatched = Agg(SUM, amount, "t0", (Equals(city, "toronto"), IsBlank(country)))
-    unmatched_or_valued = Agg(SUM, amount, "t0", (IsBlank(country), Equals(country, "canada")))
-    programs = (own, filtered, converted, one_side, unmatched, unmatched_or_valued)
-
-    def selection(selected, warned=False, erred=None):
-        pool = tuple(ScoredQuery(None, "", 0.0, ("",)) for _ in programs)
-        return PoolSelection(pool, tuple(range(len(pool))), selected, 0.7, erred, warned, programs=programs,
-                             catalog=catalog)
-    assert all(reader_decides(selection(index)) for index in range(len(programs))),         "the decided reading is the answer, the upload's columns or a reached one"
-    assert reader_decides(selection(1, warned=True)), "a warned reading is still the reader's"
-    assert not reader_decides(selection(None)), "nothing decided: the world routes may answer"
-    assert not reader_decides(selection(None, erred=0)), "a reading held very likely wrong decides nothing"
-    assert not reader_decides(None), "no reading was made"
-    # No word of the question decides it: the predicate is given the reader's selection alone. Until 2026-12-08 a world
-    # type or measure the upload's column names lacked did, before the reader ("total amount by continent", "the
-    # population of Paris"), and "What was the 2020 apportionment population of California?" over a census table whose
-    # header lies under a title was answered with the knowledgebase's population.
-    import inspect
-    assert list(inspect.signature(reader_decides).parameters) == ["selection"]
-    # A world measure: a number the links reach (the serving host's evidence for a compose plan where the reading is held
-    # very likely wrong, engine/knowledge_compose.py _composed), not a world text column nor the upload's own number,
-    # nor a reached column asked only whether it is blank.
-    assert selection(None, erred=2).reaches_world_measure(2), "an amount in another currency is a number the links reach"
-    assert not selection(None, erred=1).reaches_world_measure(1), "a city's country is text"
-    assert not any(selection(None, erred=index).reaches_world_measure(index) for index in (0, 3, 4, 5))
-    assert columns_of(unmatched) == {amount, city, country} and columns_of(unmatched, by_value=True) == {amount, city}
-    print("  PASS  a decided reading is the answer, whatever it reaches; a reached number held very likely wrong is a"
-          " world measure")
-
-
 def test_a_decided_readings_trail_names_and_badges_what_it_reads() -> None:
-    """A decided reading that takes a column the links reach is the answer (engine/routing.py reader_decides), so its
+    """A decided reading that takes a column the links reach is the answer, so its
     trail must show that column as the world routes' did (owner, 2026-12-09; docs/SHEETS_AS_REASONING.md rules 2, 5
     and 7): its stage over the store named as the request names it ("City → country", not c3_f), the knowledgebase's
     column badged as Wikidata's and an amount in another currency as the European Central Bank's, the upload's own as
@@ -817,7 +780,7 @@ def test_connecting_reads_only_the_columns_a_link_adds() -> None:
 
 
 TESTS = [
-    test_a_decided_reading_is_the_answer_whatever_it_reaches,
+    test_an_answer_says_which_lines_its_link_matched_nothing_on,
     test_a_decided_readings_trail_names_and_badges_what_it_reads,
     test_the_retry_reads_what_the_links_reach,
     test_a_key_matched_by_its_format_joins_through_its_mapping,

@@ -1,12 +1,13 @@
-"""World-model-join tier — the product's differentiator (resolve a value to Wikidata, join the world DB).
+"""Knowledgebase tier — the product's differentiator (a sheet's values read as Wikidata's, their attributes joined).
 
-Needs a seeded world Postgres (KB_PG_PASSWORD + world/wikipedia schemas — the real db/sync seed; a
+Needs a seeded knowledgebase Postgres (KB_PG_PASSWORD + the knowledgebase schema — the real db/sync seed; a
 hermetic mini-seed for fast CI is a documented follow-up, see regress/README.md). Two parts, both gated on Postgres:
 
-  * CURATED goldens run through the LIVE KnowledgeReasoner.serve (the /api/reason entry) — the canonical
-    customers+orders "total amount in France" = 270 (the README flagship) and the France customer count.
-  * the existing maintained oracle suites in tests/ (test_world, test_world_joins, test_route_wired,
-    test_nongeo) — reused rather than re-authored so expectations stay in one place.
+  * CURATED goldens run through the LIVE KnowledgeReasoner.serve (the /api/reason entry), the request's links
+    reaching each city's country — the canonical customers+orders "total amount in France" = 270 (the README
+    flagship) and the France customer count.
+  * the existing maintained oracle suites in tests/ (test_world, test_route_wired, test_nongeo) — reused rather
+    than re-authored so expectations stay in one place.
 
 Authored, NOT run in the offline dev environment (no Postgres here). Runs where the seed exists.
 """
@@ -26,13 +27,13 @@ ORDERS = {"name": "orders", "columns": ["customer", "amount"],
 CURATED = [
     {"name": "world_total_amount_france", "tables": [CUSTOMERS, ORDERS],
      "question": "total amount in France", "expect_scalar": 270,
-     "note": "README flagship: city->country world join then SUM(amount) over French customers = 270."},
+     "note": "README flagship: the links reach each city's country, then SUM(amount) over French customers = 270."},
     {"name": "world_count_customers_france", "tables": [CUSTOMERS],
      "question": "how many customers in France", "expect_min": 2,
-     "note": "world join resolves Paris+Lyon -> France; Berlin -> Germany. >=2 (robust to resolution)."},
+     "note": "the links read Paris+Lyon as France; Berlin as Germany. >=2 (robust to resolution)."},
 ]
 
-ENGINE_SUITES = ["tests.test_world", "tests.test_world_joins", "tests.test_route_wired", "tests.test_nongeo"]
+ENGINE_SUITES = ["tests.test_world", "tests.test_route_wired", "tests.test_nongeo"]
 
 
 def _scalar(res):

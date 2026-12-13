@@ -3510,42 +3510,18 @@ def test_the_stock_reader_loads_its_backbone_onto_the_serving_device() -> None:
             moved.append(device)
             return self
 
-    saved = (stock._READER, stock.load_backbone, config.serving_device)
+    import engine.named.backbone as backbone
+    saved = (stock._READER, backbone.load_backbone, config.serving_device, config.VECTORS)
     try:
         stock._READER = None
-        stock.load_backbone = lambda name: Backbone()
+        config.VECTORS = stock.STOCK_BACKBONE
+        backbone.load_backbone = lambda name: Backbone()
         config.serving_device = lambda: torch.device("meta")
         reader = stock.stock_reader()
         assert moved == [torch.device("meta")], f"the backbone went to {moved}, not the serving device"
-        assert isinstance(reader.backbone, Backbone)
+        assert isinstance(reader.source.backbone, Backbone)
     finally:
-        stock._READER, stock.load_backbone, config.serving_device = saved
-
-
-def test_the_retrieval_embedder_is_built_once_whatever_threads_ask_first() -> None:
-    """The same class of defect in the retrieval embedder's lazy singleton: two threads that both find none built two
-    models at once (a model build touches process-wide torch state). One is built; the others wait for it."""
-    import threading
-    import time
-
-    from engine.embeddings import Embedder
-
-    built = []
-
-    class Counted(Embedder):
-        _inst = None
-        _building = threading.Lock()
-
-        def __init__(self) -> None:     # no model: the build is what is counted
-            built.append(threading.get_ident())
-            time.sleep(0.05)
-
-    threads = [threading.Thread(target=Counted.get) for _ in range(4)]
-    for thread in threads:
-        thread.start()
-    for thread in threads:
-        thread.join()
-    assert len(built) == 1 and Counted._inst is not None, f"{len(built)} builds"
+        stock._READER, backbone.load_backbone, config.serving_device, config.VECTORS = saved
 
 
 def test_the_planners_modules_are_imported_before_a_preparation_thread_starts() -> None:
@@ -3579,7 +3555,6 @@ def test_the_planners_modules_are_imported_before_a_preparation_thread_starts() 
 TESTS = [
     test_a_backbones_tokenizer_takes_one_call_at_a_time,
     test_the_stock_reader_loads_its_backbone_onto_the_serving_device,
-    test_the_retrieval_embedder_is_built_once_whatever_threads_ask_first,
     test_the_planners_modules_are_imported_before_a_preparation_thread_starts,
     test_the_prior_candidate_order_reads_only_the_served_evidence,
     test_a_year_beside_a_comma_is_read_and_is_a_value_of_a_long_year_column,

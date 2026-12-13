@@ -1,14 +1,7 @@
-# Prereasoner engine — SERVING dependencies (CPU), exact pins or bounded major versions.
+# Prereasoner engine — SERVING dependencies, exact pins or bounded major versions.
 #   pip install -r requirements.txt
-# torch is the CPU build (the extra index below); serving is CPU-only by default (DEVICE=cpu).
-# spaCy needs the en_core_web_md model — installed here straight from the release wheel.
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.13.0
-transformers==5.10.4
-tokenizers==0.22.2
-safetensors==0.7.0
-accelerate==1.15.0
-peft==0.19.1                    # loads the qwen_lora adapter onto the base Qwen encoder
+# Option 1, the default (engine/config.py VECTORS=gemini-embedding-2): the engine runs no model of its own, so no
+# torch. Option 2 (VECTORS=bge-m3) installs requirements-bge-m3.txt, this file and the stack stock bge-m3 runs on.
 sqlglot==30.18.0                # offline structural regression adapter (regress/sql_import.py)
 numpy==1.26.4
 psycopg2-binary>=2.9,<3         # live world Postgres (pgvector)
@@ -16,8 +9,5 @@ SQLAlchemy>=2.0,<3              # generated object graph over conversation + kno
 requests>=2.31,<3               # scheduled source synchronization shipped in the engine image
 defusedxml>=0.7,<1              # bounded parsing for publisher XML snapshots
 firebase-admin>=6.5,<7          # auth token verification + optional RTDB trace streaming
-google-genai==1.75.0            # Vertex AI Gemini for schema wording and explicit reference generation
-spacy==3.8.13                   # entity-surface candidates for prompt resolution
-click>=8.1,<9                   # spaCy 3.8's package init imports its CLI (spacy.cli), which needs click at runtime
-en_core_web_md @ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl
-huggingface_hub==1.29.0
+google-genai==1.75.0            # Vertex AI Gemini, Gemini Embedding 2 and the Decisions API (engine/llm.py)
+huggingface_hub==1.29.0         # the manifest-pinned bundle (engine/fetch_weights.py)

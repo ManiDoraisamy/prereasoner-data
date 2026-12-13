@@ -1,12 +1,12 @@
-"""Recorded model outputs for the hermetic suites: the stock bge-m3 vectors of the texts they read and the Decisions API's
-answers to the questions they send.
+"""Recorded model outputs for the hermetic suites: the deployment's vectors of the texts they read (engine/config.py
+VECTORS: Gemini Embedding 2, or stock bge-m3) and the Decisions API's answers to the questions they send.
 
-engine/relations.py reads the names and the text cells of a request's tables by their bge-m3 vectors, through
+engine/relations.py reads the names and the text cells of a request's tables by their vectors, through
 engine/prepared.py WORD_ENCODER (the stock reader's), and asks the Decisions API (engine/llm.py DECISIONS_TRANSPORT) for a
 key its head leaves undecided. The public CI's hermetic job installs no model stack and holds no key, so a hermetic suite
 reads both from this record instead (``install``, by tests/__init__.py under PREREASONER_HERMETIC, which tests/run_all.py
-sets for every hermetic suite): tests/data/recorded_vectors.npz (int8 rows with a scale each) with
-tests/data/recorded_vectors.json (the texts), and tests/data/recorded_decisions.jsonl (each answer by its request body's
+sets for every hermetic suite): tests/data/recorded_vectors.<source>.npz (int8 rows with a scale each) with
+tests/data/recorded_vectors.<source>.json (the texts), one pair a vector source, and tests/data/recorded_decisions.jsonl (each answer by its request body's
 hash, as regress/eval_sets.py CallStore keeps an evaluation's). The outputs are the served ones, so the suites test the
 key detector as it serves. A suite that sets its own fake transport (tests/test_answer.py FakeTransport) is answered by
 it. A text or a body the record lacks is an error naming the command that adds it.
@@ -27,7 +27,6 @@ import engine.llm as llm
 import engine.prepared as prepared
 
 FOLDER = Path(__file__).resolve().parent / "data"
-VECTORS, TEXTS = FOLDER / "recorded_vectors.npz", FOLDER / "recorded_vectors.json"
 DECISIONS = FOLDER / "recorded_decisions.jsonl"
 RECORDING = "PREREASONER_RECORD"
 RECORD_COMMAND = "PREREASONER_RECORD=1 python -m tests.run_all"
@@ -40,14 +39,29 @@ def _recording() -> bool:
 _STOCK = None
 
 
+def _source() -> str:
+    """The configured vector source as the record's file names spell it."""
+    from engine.program.stock import vector_name
+    return vector_name().replace("/", "-")
+
+
+def _files() -> tuple[Path, Path]:
+    return FOLDER / f"recorded_vectors.{_source()}.npz", FOLDER / f"recorded_vectors.{_source()}.json"
+
+
+def _width() -> int:
+    from engine import config
+    from engine.program.stock import STOCK_BACKBONE
+    return 1024 if config.VECTORS == STOCK_BACKBONE else config.VECTORS_DIMENSIONS
+
+
 def _stock_vectors(texts):
-    """The stock reader's own bge-m3 vectors of ``texts``, whatever stand-in reader the suite installed for its own
+    """The configured source's own vectors of ``texts``, whatever stand-in reader the suite installed for its own
     readings (tests/test_answer.py FakeBackbone)."""
     global _STOCK
     if _STOCK is None:
-        from engine.named.backbone import load_backbone
-        from engine.program.stock import STOCK_BACKBONE, StockReader
-        _STOCK = StockReader(load_backbone(STOCK_BACKBONE))
+        from engine.program.stock import StockReader, vector_source
+        _STOCK = StockReader(vector_source())
     return _STOCK.encode(list(texts))
 
 
@@ -70,9 +84,10 @@ def _as_recorded(rows) -> np.ndarray:
 class Vectors:
     def __init__(self):
         self.vectors: dict[str, np.ndarray] = {}
-        if TEXTS.exists():
-            texts = json.loads(TEXTS.read_text(encoding="utf-8"))
-            held = np.load(VECTORS)
+        vectors, texts_file = _files()
+        if texts_file.exists():
+            texts = json.loads(texts_file.read_text(encoding="utf-8"))
+            held = np.load(vectors)
             self.vectors = dict(zip(texts, _read(held["vectors"], held["scale"])))
         self.added = False
 
@@ -81,12 +96,12 @@ class Vectors:
         missing = [text for text in dict.fromkeys(texts) if text not in self.vectors]
         if missing:
             if not _recording():
-                raise RuntimeError(f"tests/data/recorded_vectors.json holds no vector of {missing[:3]!r}: record it with "
+                raise RuntimeError(f"tests/data/{_files()[1].name} holds no vector of {missing[:3]!r}: record it with "
                                    f"{RECORD_COMMAND}")
             self.vectors.update(zip(missing, _as_recorded(_stock_vectors(missing))))
             self.added = True
         if not texts:
-            return np.zeros((0, 1024), np.float32)
+            return np.zeros((0, _width()), np.float32)
         return np.stack([self.vectors[text] for text in texts]).astype(np.float32)
 
     def save(self):
@@ -97,8 +112,9 @@ class Vectors:
         texts = sorted(held.vectors)
         vectors, scale = _quantized(np.stack([held.vectors[text] for text in texts]).astype(np.float32))
         FOLDER.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(VECTORS, vectors=vectors, scale=scale)
-        TEXTS.write_text(json.dumps(texts, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
+        vectors_file, texts_file = _files()
+        np.savez_compressed(vectors_file, vectors=vectors, scale=scale)
+        texts_file.write_text(json.dumps(texts, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
 
 
 class Decisions:

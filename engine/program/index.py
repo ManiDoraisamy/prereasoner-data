@@ -22,14 +22,19 @@ from engine.sheet.names import AXIS_FLAG, AXIS_TOTALLED, F_DATE, PEER, ROW_TOTAL
 
 # A low-cardinality number column's values are values too, up to this many (design/program_language.txt, section 3).
 NUMBER_VALUES = 30
-_TOKEN = re.compile(r"[^\W_]+")     # a word of any script: letters and digits, case folded before
+WORD = re.compile(r"[^\W_]+")       # a word of any script: letters and digits, case folded before
 _LINE_GROUP = -2
 _SECTION_GROUP = -3
 
 
+def question_words(question: str) -> list[str]:
+    """A question's words, whose one- to three-word phrases the stock reading encodes (engine/program/stock.py)."""
+    return WORD.findall(question.casefold())
+
+
 def words_of(text: str) -> tuple[str, ...]:
     """A text's words, in any script: folded, letters and digits. No language's word endings are cut; a near spelling reads through spelled_as."""
-    return tuple(_TOKEN.findall(fold(text)))
+    return tuple(WORD.findall(fold(text)))
 
 
 @dataclass(frozen=True, slots=True)

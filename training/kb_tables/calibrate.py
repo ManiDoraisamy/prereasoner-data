@@ -12,7 +12,7 @@ the rest, on two kinds of cell, as many of each:
   entity's surfaces, where every match to another name is wrong.
 
 A cell's vector is the row its surface has in the vectors (serving encodes a cell the same way, engine/program/
-stock.py); a label's is encoded with the served backbone. Entities are drawn by a hash of their qid (QUERIES of a kind
+stock.py); a label's is encoded by the configured source (engine/config.py VECTORS). Entities are drawn by a hash of their qid (QUERIES of a kind
 a table at most). A table no floor holds to PRECISION takes NO_FLOOR: its cells reach only words spelled as their own
 names. Writes the floors, their counts and the curves into kb_words/words.json (``floors``, ``calibration``).
 
@@ -34,7 +34,8 @@ PRECISION = 0.95
 QUERIES = 400
 FLOORS = [round(0.70 + 0.01 * k, 2) for k in range(31)]
 BLOCK = 32_768
-DEFAULT_FLOOR = 0.90       # a table too small to calibrate (fewer than MIN_ENTITIES entities)
+DEFAULT_FLOOR = 0.90       # a table too small to calibrate (fewer than MIN_ENTITIES entities), on bge-m3's scale: read on
+                           # the source's own through its stock scale's inverse (engine/program/stock.py ``unscaled``)
 NO_FLOOR = 1.01            # no floor keeps PRECISION: a cell reaches only a word spelled as its own name
 MIN_ENTITIES = 20
 
@@ -89,6 +90,8 @@ def calibrate(words_path: Path, labels_path: Path, folder: Path) -> dict:
     with open(labels_path, encoding="utf-8") as source:
         for label in map(json.loads, source):
             labels["city" if label["type"] == "city" else "country"].append((label["label"], label["qid"]))
+    from engine.program.stock import stock_reader
+    default = round(float(stock_reader().source.unscaled(DEFAULT_FLOOR)), 4)
     floors, report = {}, {}
     for table, (start, end) in sorted(meta["tables"].items()):
         surfaces = meta["surfaces"][start:end]
@@ -98,8 +101,8 @@ def calibrate(words_path: Path, labels_path: Path, folder: Path) -> dict:
             for qid in qids[table].get(surface, ()):
                 names[qid].append(i)
         if len(names) < MIN_ENTITIES:
-            floors[table] = DEFAULT_FLOOR
-            report[table] = {"entities": len(names), "floor": DEFAULT_FLOOR, "note": "too few entities to calibrate"}
+            floors[table] = default
+            report[table] = {"entities": len(names), "floor": default, "note": "too few entities to calibrate"}
             continue
         present, absent = [], []                          # (query vector, excluded rows, the entity or None)
         for qid in _draw([k for k, rows in names.items() if len(rows) >= 2], QUERIES, f"present:{table}"):
@@ -170,6 +173,8 @@ def calibrate(words_path: Path, labels_path: Path, folder: Path) -> dict:
 
 
 def main(argv: list[str]) -> int:
+    from regress.eval_sets import use_vector_source
+    use_vector_source(4)            # the labels' and typos' vectors from the configured source, Gemini's kept by text
     calibrate(Path(argv[0]), Path(argv[1]), Path(argv[2]))
     return 0
 

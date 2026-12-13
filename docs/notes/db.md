@@ -17,7 +17,7 @@ can be reproduced faithfully.
 
 | Extension | Why | Where used |
 |---|---|---|
-| `vector` (pgvector) | `knowledgebase."words".embedding vector(384)` + HNSW `<=>` cosine search; per-conversation `"<t> unconnected to knowledgebase".embedding vector(896)` | `entities._nn` / `_cell_bridge_sql` (LATERAL `<=>`); `knowledge_query._persist_main_unconn` (`vector(hdim)`, hdim=896 for the unified Qwen encoder) |
+| `vector` (pgvector) | the type of `knowledgebase."words".embedding vector(384)` and its HNSW index, declared in `init.sql`; since 2026-12-13 no sync writes the column and no served code reads it | `init.sql` only |
 | `pg_trgm` | GIN trigram index on `public.entity_label(lower(label))` | `init.sql` `ix_label_trgm` (legacy value matcher) |
 | ~~postgis / earthdistance / cube~~ | **NOT used.** Geo NEARBY computes haversine in plain SQL (`acos/radians/cos/sin` over `public.settlement.lat/lng`) | grep for `earthdistance|postgis|ll_to_earth|cube` = zero code hits |
 
@@ -34,7 +34,7 @@ can be reproduced faithfully.
   `db/sync/build_qid_world.py`, the long tail pre-created by `db/sync/build_wikipedia.py`;
   serving never creates or fills them),
   AND the friendly name-keyed tables + `"... in the World"` views
-  (`"Cities"`/`"Countries"`/`"Elements"`/… read by `engine/knowledge_compose`).
+  (`"Cities"`/`"Countries"`/`"Elements"`/…).
 - `chat` — conversation identity + ownership (`user_profile` / `conversation` /
   `user_conversation`; `engine/conversations.py`, also in `init.sql`). The working
   Postgres schema for a run is the conversation id (`c_<32 hex>`); authorization is
@@ -63,16 +63,15 @@ Indexes exactly as in `init.sql` (incl. the `gin_trgm_ops` one).
 ### knowledgebase."words" — the resolution index
 `(id bigserial PK, surface text, canonical text, type text, props jsonb, norm
 text, embedding vector(384), qid text, canon_country text, is_primary boolean)`.
-One row per SURFACE form (label or alias) → canonical entity + qid; the embedding
-is bge-small-en-v1.5 [CLS], L2-normalized, 384-dim (cosine via `<=>`). Populated
-by `db/sync/build_words.py` and by `sync_types.py` (`type='type'`). Serving never
-appends rows. Indexes:
+One row per SURFACE form (label or alias) → canonical entity + qid. The `embedding`
+column is no longer written (2026-12-13) and nothing reads it; rows built before then keep
+their old vectors. Populated by `db/sync/build_words.py` and by `sync_types.py`
+(`type='type'`). Serving never appends rows. Indexes:
 - `ix_words_norm_type (norm, type)` — exact normalized match, norm-LEADING: serving
   lookups constrain `type` positively, negatively, or not at all, and on PostgreSQL 16
   only a norm-leading index seeks for all of them (see DECISIONS.md, 2026-09-07)
-- `ix_words_hnsw USING hnsw (embedding vector_cosine_ops)` — **created with no
-  explicit parameters ⇒ pgvector defaults m=16, ef_construction=64 are the
-  contract**
+- `ix_words_hnsw USING hnsw (embedding vector_cosine_ops)` — on the unwritten `embedding`
+  (see §8)
 - `ix_words_type_qid (type, qid)`, `ix_words_city_norm (norm) WHERE type='city'`
 
 `words.type` values: `city|country|state|element|continent` (legacy resolver
@@ -99,9 +98,9 @@ the `"<X> in the World"` spelling.
 - `"Continents"(name, updated_at, source)`
 - `"States"(name, country, population bigint, level, updated_at, source)`
 - views `"Cities in the World"` … `"States in the World"`; lower(name) indexes.
-Consumers: the planner's world joins (`engine/knowledge_tables` + `resolve_base`
-`words[wt]` configs), `engine/knowledge_compose` (joins `Cities` by **qid**, others
-by name).
+Consumers: the request database's copies of them (`engine/prepared.py` `WHOLE_TABLES`,
+`REACHED_TABLES`, `VIEWS`), which the request's links and the connected workbook
+(`engine/program/connected.py`) read.
 
 ## 4. Dynamically / lazily created objects
 
@@ -112,7 +111,6 @@ by name).
 | `c_<32hex>` schema | authorized conversation id | `engine.conversations.resolve_conversation` + `engine.pg._load_user_schema` |
 | `c_<32hex>."<upload-or-selected-reference>"` | typed request table | `engine.pg._load_user_schema` (DROP + CREATE on each serve; INTEGER→BIGINT, REAL→exact NUMERIC(58,20)) |
 | request database `main."<t>_<column>-<target>_<column>"` (SQLite) | a joined column's mapping, one table per column: into the knowledgebase `(value, world_type, world_key, country, world_qid, entity_qid, context)`, into another request table `(value, target)`; each listed in `main."_mappings"` | `engine.prepared.RequestDatabase.replace_mapping` (`engine.knowledge_bridges._persist_connected`, `engine.prepared.table_links`) |
-| `c_<32hex>."<t> unconnected to knowledgebase"` | `(__pk bigint, 'column' text, value text, embedding vector(896))` | `engine.knowledge_query._persist_main_unconn` |
 | `m_<md5(sub)>."<reference>"` | all-text dimension; first column is a primary/unique key | `engine.master.save_master` |
 
 ## 5. Offline reference data vs request-local objects
@@ -147,11 +145,11 @@ The bulk-population pipeline. Run order and per-script detail are in
 | script | what it does |
 |---|---|
 | `_conn.py` | the ONE Postgres connection helper (env-driven; see §6) |
-| `_embed.py` | bge-small embedder + `normalize_surface` + `pgvector_literal` (shared by the sync scripts) |
+| `_normalize.py` | `normalize_surface`, the words' exact-match key (`norm`), shared by the sync scripts |
 | `import_dump.py` | imports the raw Wikidata world into `public.*` from the HF parquet dump (legacy); `ensure_schema` applies `db/init.sql`; resumable via `import_ckpt` |
 | `sync_wikidata.py` | imports the raw Wikidata world into `public.*` from WDQS as an offline release step; `--reset` applies `db/init.sql` first. A name is an item's English label, else its language-neutral one (`mul`), never its id; `--names [--apply]` names the stored settlements that carry their id |
 | `build_world.py` | transforms `public.*` → the friendly `knowledgebase."Cities"/"Countries"/…` tables, each replaced in one transaction (a served read never sees one empty); `--only T …` rebuilds the named tables alone; `init.sql` owns the DDL |
-| `build_words.py` | builds the `knowledgebase."words"` resolution index (HNSW dropped during bulk load, rebuilt after); `--refresh-cities [--apply]` brings the city words in line with `"Cities"` in place, `--drop-copies [--apply]` removes the words that repeat another |
+| `build_words.py` | builds the `knowledgebase."words"` resolution index; `--refresh-cities [--apply]` brings the city words in line with `"Cities"` in place, `--drop-copies [--apply]` removes the words that repeat another |
 | `build_u_s_state.py` | builds the aggregate qid-keyed `knowledgebase."u_s_state"` from `"States"` + `words` (no WDQS calls; see docs/notes/naming.md) |
 | `sync_types.py` | builds `knowledgebase."types"` from `db/sync/data/taxonomy.csv` (minimal P279 walker, cache at `db/sync/data/p279_cache.json`); sets `resolver_type` |
 | `sync_entity.py` | standalone offline Wikidata per-type/entity sync for maintainers; never imported by serving |
@@ -165,10 +163,10 @@ of db bootstrap — it lives in `training/` (see docs/notes/training.md).
 
 ## 8. Notes / risks
 
-1. **HNSW index parameters** — `init.sql` creates `ix_words_hnsw` with no explicit
-   parameters, standardizing on pgvector defaults (m=16, ef_construction=64). If a
-   live index is ever rebuilt manually with other parameters, that tuning is not in
-   code.
+1. **The unwritten `embedding` column** — `init.sql` still declares `words.embedding
+   vector(384)` and its HNSW index `ix_words_hnsw` (pgvector defaults); since 2026-12-13
+   no sync writes the column and no served code reads it. Dropping them is a schema
+   change.
 2. **`words.props` shape** — a JSON snapshot of the source row at build time.
    `build_words.py` populates it from `knowledgebase."Cities"` including
    country/population/is_primary, so `props->>'country'` / `props->>'population'`

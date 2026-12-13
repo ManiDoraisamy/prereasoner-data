@@ -103,7 +103,7 @@ def shape_reason_response(engine_json: dict[str, Any], job_id: str | None) -> di
     elif status == "clarify":
         out["clarify"] = {k: j.get(k) for k in (
             "proposed", "dropped", "bindings", "original_sql", "reason", "unmet",
-            "calculations", "currency", "unmatched",
+            "calculations", "currency",
         )
                           if j.get(k) is not None}
         if j.get("decomposition_rejected"):

@@ -1,0 +1,11 @@
+# Prereasoner engine — Option 2 (engine/config.py VECTORS=bge-m3): the serving dependencies and the stack stock
+# bge-m3 and the typed column head run on in the process (engine/program/stock.py BackboneVectors,
+# engine/named/backbone.py).
+#   pip install -r requirements-bge-m3.txt
+# torch is the CPU build (the extra index below); requirements-gpu.lock.txt locks this file with torch's CUDA build.
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.13.0
+transformers==5.10.4
+tokenizers==0.22.2
+safetensors==0.7.0

@@ -18,7 +18,7 @@ from sqlalchemy import create_engine
 from engine.decomposition import build_decomposed_plan, shown_output
 from engine.deterministic import DeterministicAnalysis
 from engine.deterministic.context import analysis_execution_context
-from engine.encoder_overlay import EncoderQuery
+from engine.tables import TableQuery
 from tests.test_datasets import DATASET_DIR, EXPECTED, _tables
 
 
@@ -45,7 +45,7 @@ def _quote(identifier: str) -> str:
     return '"' + identifier.replace('"', '""') + '"'
 
 
-def _run_fixture(planner: EncoderQuery, directory: Path, proposal: dict | None = None,
+def _run_fixture(planner: TableQuery, directory: Path, proposal: dict | None = None,
                  question: str | None = None, raw_tables: list[dict] | None = None):
     """Compile `proposal` (default: the shipped fixture) for `question` (default: the prompt)
     over `raw_tables` (default: the fixture's tables in file-name order), on one request database whose tables connect
@@ -107,7 +107,7 @@ def test_a_decomposition_cannot_invent_a_cutoff():
         "output": "not_purchased",
         "grain": "one Paris customer-product pair not purchased",
     }
-    planner = EncoderQuery()
+    planner = TableQuery()
     try:
         _run_fixture(planner, directory, capped)
     except DecompositionError as exc:
@@ -117,13 +117,13 @@ def test_a_decomposition_cannot_invent_a_cutoff():
 
 
 def test_shipped_complex_datasets_match_gold_in_python_and_sql():
-    planner = EncoderQuery()
+    planner = TableQuery()
     for name in COMPLEX_DATASETS:
         plan, result, catalogs = _run_fixture(planner, DATASET_DIR / name)
         kind, expected = EXPECTED[name]
         assert kind == "own-rows"
-        # the answer as serving returns it (engine/knowledge_compose.py): each column named by the header of the sheet
-        # column it holds, each key in the sheet's spelling
+        # the answer as serving returns it (engine/knowledge.py _serve_decomposition): each column named by the header
+        # of the sheet column it holds, each key in the sheet's spelling
         columns = list(plan.view_columns()[plan.output])
         names, rows = shown_output(plan, columns, [tuple(row[column] for column in columns) for row in result.rows], catalogs)
         actual = [[row[names.index(column)] for column in expected["columns"]] for row in rows]
@@ -150,7 +150,7 @@ def test_shipped_complex_datasets_match_gold_in_python_and_sql():
 def test_full_complex_prompts_request_decomposition_without_executing_a_partial_answer():
     from engine.prepared import link_tables, scratch_database
 
-    planner = EncoderQuery()
+    planner = TableQuery()
     for name in COMPOUND_DATASETS:
         directory = DATASET_DIR / name
         question = (directory / "prompt.txt").read_text(encoding="utf-8").strip()
@@ -167,15 +167,14 @@ def test_full_complex_prompts_request_decomposition_without_executing_a_partial_
         assert execute.call_count == 0
 
 
-def test_compose_surface_does_not_swallow_a_compound_question():
-    """The Chrome pass caught this: 'top 3 ... and top 2 ...' satisfies the COMPOSE gate,
-    so the live path built a partial top-N and answered it — the delegate's compound
-    trigger (one layer down) never ran. The compose arm must consult the same
-    execution-free probe before composing."""
+def test_the_probe_marks_a_compound_question_without_executing_it():
+    """The Chrome pass caught this: 'top 3 ... and top 2 ...' was answered with a partial top-N while the compound
+    trigger never ran. The execution-free probe (engine/decomposition.py search_probe) the request's prefetch reads marks
+    each compound prompt and runs nothing."""
     from engine.decomposition import search_probe
     from engine.prepared import link_tables, scratch_database
 
-    planner = EncoderQuery()
+    planner = TableQuery()
     for name in COMPOUND_DATASETS:
         directory = DATASET_DIR / name
         question = (directory / "prompt.txt").read_text(encoding="utf-8").strip()
@@ -188,8 +187,8 @@ def test_compose_surface_does_not_swallow_a_compound_question():
             required = search_probe(planner, _tables(directory), question).decomposition_required
         assert required is not None, name
         assert "compound" in required["reason"], name
-    # A genuinely simple question must NOT trigger the probe, or every composed
-    # top-N would bounce to Gemini for a pointless proposal.
+    # A genuinely simple question must NOT trigger the probe, or every top-N would bounce to Gemini for a pointless
+    # proposal.
     simple = search_probe(
         planner, _tables(DATASET_DIR / "complex-promotions"),
         "total quantity by product name",
@@ -197,15 +196,16 @@ def test_compose_surface_does_not_swallow_a_compound_question():
     assert simple.decomposition_required is None
 
 
-def test_the_serving_entry_point_carries_the_proposal_to_the_compose_layer():
+def test_the_serving_entry_point_carries_the_proposal_to_the_decomposition():
     """engine/server.py calls KnowledgeReasoner.serve(..., decomposition=...). That
     signature never accepted the keyword, so the retry raised TypeError and returned 500
     before reaching any decomposition code — invisible to every test that called the
-    compose or planner layers directly. Assert the real entry point's contract."""
+    planner layers directly. Assert the real entry point's contract."""
+    import contextlib
     import inspect
 
+    from engine import knowledge
     from engine.knowledge import KnowledgeReasoner
-    from engine.knowledge_compose import ComposedKnowledgeQuery
 
     entry = inspect.signature(KnowledgeReasoner.serve).parameters
     assert "decomposition" in entry, "the serving entry point must accept a proposal"
@@ -213,31 +213,20 @@ def test_the_serving_entry_point_carries_the_proposal_to_the_compose_layer():
     # ...and must FORWARD it, not merely accept it.
     forwarded = {}
 
-    class Recorder(ComposedKnowledgeQuery):
-        def __init__(self):
-            pass
-
-        def serve(self, *args, **kwargs):
-            forwarded.update(kwargs)
-            return {"question": "q", "result": None, "clarify": None, "error": None}
-
-    reasoner = KnowledgeReasoner.__new__(KnowledgeReasoner)
-    reasoner.composed = Recorder()
+    def decomposed(self, tables, question, decomposition, **kwargs):
+        forwarded["decomposition"] = decomposition
+        return {"question": question, "result": None, "clarify": None, "error": None}
 
     class _Qw:
         def begin_request(self): pass
         def link_request(self, as_of=None, explicit_fks=()): pass
-        def begin_typing(self): pass
-        def take_typing(self): return {}
         def end_request(self): pass
 
-    import contextlib
-
-    from engine import knowledge
-
+    reasoner = KnowledgeReasoner.__new__(KnowledgeReasoner)
     reasoner.qw = _Qw()
     proposal = {"subquestions": [], "merges": [], "output": "x", "grain": "one row"}
-    with patch.object(knowledge, "request_database", contextlib.nullcontext),             patch.object(KnowledgeReasoner, "_tag_present", lambda self, r, *a: r),          patch.object(KnowledgeReasoner, "_verify_calculations", lambda self, r, *a: r),          patch.object(KnowledgeReasoner, "_attach_typing", lambda self, r, *a: r):
+    with patch.object(knowledge, "request_database", contextlib.nullcontext), \
+            patch.object(KnowledgeReasoner, "_decomposed", decomposed):
         reasoner.serve([], "top 3 x and top 2 y", "c_" + "0" * 32, decomposition=proposal)
     assert forwarded.get("decomposition") is proposal
 
@@ -263,8 +252,8 @@ def test_a_negated_existence_prompt_is_answered_as_one_query():
 
 
 TESTS = [
-    test_the_serving_entry_point_carries_the_proposal_to_the_compose_layer,
-    test_compose_surface_does_not_swallow_a_compound_question,
+    test_the_serving_entry_point_carries_the_proposal_to_the_decomposition,
+    test_the_probe_marks_a_compound_question_without_executing_it,
     test_full_complex_prompts_request_decomposition_without_executing_a_partial_answer,
     test_shipped_complex_datasets_match_gold_in_python_and_sql,
     test_a_decomposition_cannot_invent_a_cutoff,
@@ -272,23 +261,25 @@ TESTS = [
 ]
 
 
-# Load the runtime bundle (the planner's schema); the second group also reads questions through the Decisions API.
-MODEL_BACKED = (
+# Each serves a question through the one selection, which reads it with the runtime bundle's stock reading and through
+# the Decisions API.
+DECISIONS_BACKED = (
     test_a_decomposition_cannot_invent_a_cutoff,
-)
-DECISIONS_BACKED = (     # each serves a question through the one selection, which reads it through the Decisions API
     test_full_complex_prompts_request_decomposition_without_executing_a_partial_answer,
     test_shipped_complex_datasets_match_gold_in_python_and_sql,
-    test_compose_surface_does_not_swallow_a_compound_question,
+    test_the_probe_marks_a_compound_question_without_executing_it,
 )
 
 
 def runtime_bundle_missing() -> str | None:
     """Why the real planner cannot load here, or None. The weights are external (fetched by
-    engine.fetch_weights and pinned by the manifest), and public CI installs no model stack."""
+    engine.fetch_weights and pinned by the manifest), and public CI installs no model stack, which only bge-m3's stock
+    reading in process needs (engine/config.py VECTORS)."""
     import importlib.util
 
-    if importlib.util.find_spec("torch") is None:
+    from engine.config import VECTORS
+
+    if VECTORS == "bge-m3" and importlib.util.find_spec("torch") is None:
         return "the model stack (torch) is not installed"
     from engine.artifact_provenance import validate_weight_bundle
     from engine.config import DATA_DIR
@@ -324,7 +315,7 @@ def main() -> int:
     missing = runtime_bundle_missing()
     unread = missing or decisions_missing()
     for test in TESTS:
-        why = (missing if test in MODEL_BACKED else unread if test in DECISIONS_BACKED
+        why = (unread if test in DECISIONS_BACKED
                else (unread or live_missing()) if test in LIVE_BACKED else None)
         if why:
             skipped.append(test.__name__)

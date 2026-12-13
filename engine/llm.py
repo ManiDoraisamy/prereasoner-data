@@ -6,6 +6,13 @@ Gemini is the only external model, and it is always on: there is no switch. Four
   question and the sheet's description) is the input; each of its questions is a closed choice among options the
   engine built, answered as a probability for every option. It returns probabilities only, never text, SQL or a
   program. It authenticates with GOOGLE_API_KEY (the Developer API; the endpoint is not on Vertex AI).
+- ``embed``: the engine's text vectors when the deployment reads them from Gemini (engine/config.py VECTORS,
+  gemini-embedding-2): one batchEmbedContents call on Vertex AI's global endpoint per EMBED_TEXTS texts, each text
+  under Gemini Embedding 2's symmetric similarity task, VECTORS_DIMENSIONS wide and unit length. It authenticates with
+  Application Default Credentials, as Vertex AI's other calls do. The same text always gets the same vector, whatever
+  else a call holds, and Vertex AI's vector is the Developer API's (2026-12-13: identical floats on repeated calls, in
+  batches of 1 and 8, and on both endpoints). The Developer API holds a project of its first paid tier to 3,000 texts a
+  minute (a re-encoding of the knowledgebase's words was refused 429 after 9,300); Vertex AI to 300,000 a minute.
 - ``write_query``: the own-data retry (engine/retry.py). One generateContent call to QUERY_MODEL (Gemini 4 Neon, on
   the Developer API only) that writes one SQLite SELECT over the request's tables, or says the tables cannot answer
   the question, as a JSON document; the caller guards and runs it. Owner's decision, 2026-11-21: the Decisions path
@@ -27,6 +34,7 @@ question, a cell, or a reply (engine/request_timing.py rules).
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import threading
@@ -93,7 +101,10 @@ _TLS = ssl.create_default_context()
 
 def _send(url: str, payload: bytes, headers: dict[str, str], timeout: float) -> tuple[int, str | None, bytes]:
     """POST ``payload`` to ``url`` over a kept connection: (the status, its Retry-After, the body). A kept connection
-    the server closed meanwhile is opened again once; any other failure closes the connection and raises."""
+    the server closed meanwhile is opened again once; any other failure closes the connection and raises. The answer
+    is asked for compressed (Google's APIs compress for a client that names gzip; an embedding call's 50 vectors came
+    back in 200 KB where they took 829 KB, 2026-12-13) and read uncompressed."""
+    headers = {**headers, "Accept-Encoding": "gzip", "User-Agent": "prereasoner (gzip)"}
     parts = urllib.parse.urlsplit(url)
     path = parts.path + (f"?{parts.query}" if parts.query else "")
     for fresh_only in (False, True):
@@ -110,6 +121,8 @@ def _send(url: str, payload: bytes, headers: dict[str, str], timeout: float) -> 
             connection.request("POST", path, body=payload, headers=headers)
             response = connection.getresponse()
             body = response.read()
+            if (response.getheader("Content-Encoding") or "").lower() == "gzip":
+                body = gzip.decompress(body)
         except (http.client.RemoteDisconnected, ConnectionResetError, BrokenPipeError):
             connection.close()
             if kept:
@@ -187,6 +200,53 @@ def _post_developer(url: str, payload: bytes, timeout_seconds: float, attempts: 
     raise LLMUnavailable(f"{label} call failed")
 
 
+_VERTEX_CREDENTIALS = None
+_VERTEX_LOCK = threading.Lock()
+
+
+def _vertex_token() -> str:
+    """An access token of the deployment's Application Default Credentials, refreshed when near its end."""
+    global _VERTEX_CREDENTIALS
+    import google.auth
+    from google.auth.transport.requests import Request
+    with _VERTEX_LOCK:
+        if _VERTEX_CREDENTIALS is None:
+            _VERTEX_CREDENTIALS, _project = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+        if not _VERTEX_CREDENTIALS.valid:
+            _VERTEX_CREDENTIALS.refresh(Request())
+        return _VERTEX_CREDENTIALS.token
+
+
+def _post_vertex(url: str, payload: bytes, timeout_seconds: float, attempts: int, label: str) -> dict:
+    """``_post_developer``'s rules for a Vertex AI endpoint, authenticated with Application Default Credentials."""
+    from engine.request_deadline import remaining
+
+    wait = 1.0
+    for attempt in range(attempts):
+        budget = remaining()
+        timeout = timeout_seconds if budget is None else max(0.1, min(timeout_seconds, budget))
+        try:
+            headers = {"Content-Type": "application/json", "Authorization": f"Bearer {_vertex_token()}"}
+            status, after, body = _send(url, payload, headers, timeout)
+            if status < 300:
+                return json.loads(body.decode("utf-8"))
+            if status not in DECISIONS_RETRY_STATUS_CODES or attempt + 1 == attempts:
+                raise LLMUnavailable(f"{label} call failed ({status})")
+            pause = float(after) if after and after.replace(".", "", 1).isdecimal() else wait
+        except LLMUnavailable:
+            raise
+        except Exception as exc:  # noqa: BLE001 - credentials, transport and parse failures are one outage to callers
+            if attempt + 1 == attempts:
+                raise LLMUnavailable(f"{label} call failed ({type(exc).__name__})") from None
+            pause = wait
+        budget = remaining()
+        if budget is not None and budget <= pause:
+            raise LLMUnavailable(f"{label} call ran out of the request's time")
+        time.sleep(pause)
+        wait = min(wait * 2, 8.0)
+    raise LLMUnavailable(f"{label} call failed")
+
+
 def _post_decisions(payload: bytes) -> dict:
     """The endpoint's answer to one body: {"answers": {...}, "tokens": n}. Raises LLMUnavailable."""
     result = _post_developer(DECISIONS_ENDPOINT, payload, DECISIONS_TIMEOUT_SECONDS, DECISIONS_ATTEMPTS, "Decisions")
@@ -199,6 +259,71 @@ def _post_decisions(payload: bytes) -> dict:
 # The transport ``decide`` sends a body through. An evaluation may set it to replay recorded answers by
 # ``decision_hash``; serving never changes it.
 DECISIONS_TRANSPORT = _post_decisions
+
+
+EMBED_ENDPOINT = "https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/publishers/google/models/{model}:batchEmbedContents"
+EMBED_TEXTS = 50                 # texts one call holds (the endpoint takes 100 at most)
+EMBED_CONCURRENT = 8             # calls a process has in flight at once
+EMBED_CHARACTERS = 512           # characters of a text read
+EMBED_TASK = "task: sentence similarity | query: "     # Gemini Embedding 2's symmetric similarity task, as documented
+# The endpoint reads about 100 texts a second for the project whatever the calls' size or number in flight (25 to 100
+# texts a call, 1 to 64 calls at once, short or 40-word texts alike, 2026-12-13): a call of 25 texts takes 0.7 s alone
+# and 7 s beside 31 others. A stalled call is sent again; 429 and 5xx on the same budget.
+EMBED_TIMEOUT_SECONDS = 30.0
+EMBED_ATTEMPTS = 4
+_EMBED_POOL = None
+_EMBED_POOL_LOCK = threading.Lock()
+
+
+def embed_payload(texts: list[str]) -> bytes:
+    """The batchEmbedContents body of one call: each text, read to EMBED_CHARACTERS, under EMBED_TASK."""
+    body = {"requests": [{"content": {"parts": [{"text": EMBED_TASK + text[:EMBED_CHARACTERS]}]},
+                          "outputDimensionality": config.VECTORS_DIMENSIONS} for text in texts]}
+    return json.dumps(body, ensure_ascii=False, sort_keys=True).encode("utf-8")
+
+
+def _post_embed(texts: list[str]):
+    """The vectors of one call's texts, [len(texts), VECTORS_DIMENSIONS] float32. Raises LLMUnavailable."""
+    import numpy as np
+
+    if not config.GOOGLE_CLOUD_PROJECT:
+        raise LLMUnavailable("the Embedding call has no Google Cloud project for this deployment")
+    result = _post_vertex(EMBED_ENDPOINT.format(project=config.GOOGLE_CLOUD_PROJECT, model=config.VECTORS),
+                          embed_payload(texts), EMBED_TIMEOUT_SECONDS, EMBED_ATTEMPTS, "Embedding")
+    try:
+        vectors = np.array([item["values"] for item in result["embeddings"]], dtype=np.float32)
+    except (KeyError, TypeError, ValueError) as exc:
+        raise LLMUnavailable(f"Embedding call failed ({type(exc).__name__})") from None
+    if vectors.shape != (len(texts), config.VECTORS_DIMENSIONS):
+        raise LLMUnavailable("Embedding answer does not hold its texts' vectors")
+    return vectors
+
+
+# The transport ``embed`` sends one call's texts through: texts -> their vectors. An evaluation may set it to read
+# vectors it stored by text (regress/eval_sets.py VectorStore); serving never changes it.
+EMBED_TRANSPORT = _post_embed
+
+
+def embed(texts: list[str]):
+    """The unit vectors of ``texts`` from Gemini Embedding 2, [len(texts), VECTORS_DIMENSIONS] float32 in their order:
+    the distinct texts EMBED_TEXTS a call, EMBED_CONCURRENT calls of the process in flight at once. Raises
+    LLMUnavailable and nothing else."""
+    import numpy as np
+    from concurrent.futures import ThreadPoolExecutor
+
+    global _EMBED_POOL
+    distinct = list(dict.fromkeys(texts))
+    if not distinct:
+        return np.zeros((0, config.VECTORS_DIMENSIONS), np.float32)
+    with _EMBED_POOL_LOCK:
+        if _EMBED_POOL is None:
+            _EMBED_POOL = ThreadPoolExecutor(max_workers=EMBED_CONCURRENT, thread_name_prefix="embed")
+    calls = [distinct[start:start + EMBED_TEXTS] for start in range(0, len(distinct), EMBED_TEXTS)]
+    parts = list(_EMBED_POOL.map(EMBED_TRANSPORT, calls)) if len(calls) > 1 else [EMBED_TRANSPORT(calls[0])]
+    vectors = np.concatenate(parts).astype(np.float32)
+    vectors /= np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-12)
+    row = {text: at for at, text in enumerate(distinct)}
+    return vectors[[row[text] for text in texts]]
 
 
 QUERY_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"

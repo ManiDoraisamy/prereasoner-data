@@ -119,10 +119,10 @@ table, or retried when that answer is most likely wrong.
 ## World queries
 
 `"total amount in France"` over an upload of cities is a **world** query: `France` is not a value of the
-upload, so it can only be reached by resolving `city -> country` against the knowledgebase. The shared
-router ([`engine/routing.py:route`](../engine/routing.py)) detects a necessary world dependency and lets the
-`ComposeEngine` build a view stack (`world_join -> world_filter -> group_agg`); the world bindings lower into
-the same deterministic plan. See [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
+upload, so it can only be reached by resolving `city -> country` against the knowledgebase. The request's links
+([`engine/knowledge_bridges.py`](../engine/knowledge_bridges.py) `request_links`) add the city's country to the
+workbook as a column of its own, and the reader answers the question over it like any other; there is no second
+route (2026-12-13). See [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ---
 
@@ -138,4 +138,4 @@ the same deterministic plan. See [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
 | Programs, their typed AST and plan | `engine/program/language.py`, `decoder.py`, `lowering.py` |
 | The selection record | `engine/sql_rank.py` · `PoolSelection` |
 | Serving entry point (select, plan, execute) | `engine/tables.py` · `select_query`, `_serve_ast`, `serve` |
-| Own-data vs. world routing | `engine/routing.py` · `route`, `compose_owns`, `reader_decides` |
+| The served entry and the request's links | `engine/knowledge.py` · `KnowledgeReasoner.serve`; `engine/knowledge_bridges.py` · `request_links` |

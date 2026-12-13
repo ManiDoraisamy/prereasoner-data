@@ -12,8 +12,8 @@
     },
     "db/sync/requirements.lock.txt": {
       "input": "db/sync/requirements.txt",
-      "input_sha256": "eb4b028d81dd33a9fc34a7f3f0494aa3abc19f8a72e0b71f786aba234d8c7ba4",
-      "lock_sha256": "2e09062b7629e5671dde9306fa61b85a30fc2a3e8a6ed381f5209d411791b28c",
+      "input_sha256": "ad3b93be7bf87645605fb5d14a7329f831182cc9040bb2bc9e0dba7b0171e7f2",
+      "lock_sha256": "2dc359bafe0bfdb69cd51cc555f917e9d4577a7449e7300f399a8d7fc6e5b69a",
       "target": "linux-x86_64-python3.11"
     },
     "deploy/gcp/requirements.lock.txt": {
@@ -28,34 +28,40 @@
       "lock_sha256": "a27645236159e62b283a791714bb405f3d43f2d5e32f86b0420cd7f7447bde8d",
       "target": "linux-x86_64-python3.11"
     },
+    "requirements-bge-m3.lock.txt": {
+      "input": "requirements-bge-m3.txt",
+      "input_sha256": "1b1f6048f197c75986f2099c81cc46b5e95a82e0e59828c3d697ca42b95253b6",
+      "lock_sha256": "09e67cc5f68f9c05e47fa2d4bf1fd12f5fd93530952cc6aa9019de2406b301b2",
+      "target": "linux-x86_64-python3.11"
+    },
     "requirements-ci-windows.lock.txt": {
       "input": "requirements-ci.txt",
-      "input_sha256": "0c29ea359a5167401ecc915c2e1242d39b4694566b85a260e9187486d44f0243",
-      "lock_sha256": "07c562500cbf6f2a0bd54df5dde8645bf72955b79d9cbcc7c1ef0b21727fe830",
+      "input_sha256": "0df825929d09fc78895d1d4c876d5c08532e042936d5df056f49d1e8547ceda5",
+      "lock_sha256": "1d13ab31d31e1f024d257f873cdd8d9a96a611580cfc62918ed69d4b712795cd",
       "target": "windows-x86_64-python3.11"
     },
     "requirements-ci.lock.txt": {
       "input": "requirements-ci.txt",
-      "input_sha256": "0c29ea359a5167401ecc915c2e1242d39b4694566b85a260e9187486d44f0243",
-      "lock_sha256": "1bf9878cef0df939139d446333c212b3364d91ce60b77c48a7deb83e7677b534",
+      "input_sha256": "0df825929d09fc78895d1d4c876d5c08532e042936d5df056f49d1e8547ceda5",
+      "lock_sha256": "5420126406b9898bbfa1b6116a73f7bb639fb6313a0031e6b91f409b44d76e26",
       "target": "linux-x86_64-python3.11"
     },
     "requirements-gpu.lock.txt": {
-      "input": "requirements.txt",
-      "input_sha256": "9dfbabf8f31bd781872145d7907568ab1b1c8563b9bb01b614dcb96d31fc0882",
-      "lock_sha256": "900585600b2d9be6325ea4d5c98e7fc42cb3019b16048a72cbde962b17690422",
+      "input": "requirements-bge-m3.txt",
+      "input_sha256": "1b1f6048f197c75986f2099c81cc46b5e95a82e0e59828c3d697ca42b95253b6",
+      "lock_sha256": "48b1e3f007dafc7fc1742b18c2fb0c9f627533ef96e7ea77ccdfcf69dad1ffc7",
       "target": "linux-x86_64-python3.11-cuda13.0"
     },
     "requirements.lock.txt": {
       "input": "requirements.txt",
-      "input_sha256": "9dfbabf8f31bd781872145d7907568ab1b1c8563b9bb01b614dcb96d31fc0882",
-      "lock_sha256": "8d82ad00c32ea9560eed4ce35bf44077ab9daf15368dcafb04ce68ba939b1b89",
+      "input_sha256": "668106a6d752a0031fac2dce4f243cc848a824734fa801b42e1e9f2f8b80bd87",
+      "lock_sha256": "285e0e16a0a7fd37dfea323174ccc6ebb5cc2a6e8062e2ac1146fa254040b79b",
       "target": "linux-x86_64-python3.11"
     },
     "training/requirements.lock.txt": {
       "input": "training/requirements.txt",
-      "input_sha256": "0ed418517f84e5304ea56a21c2eadce868488bf725279db9488a97017f336629",
-      "lock_sha256": "b20cc721030fb32a98fc0535580dcc2bdef1abe0baa064c92d7502dd4941cd54",
+      "input_sha256": "7f05271fdca68b0526f6dae24abeb49a4170b5103a1eadd98f09b19b93dfcf81",
+      "lock_sha256": "a7a0936b582652955fae8607b150026d8f2d247c60510f977a2f0c2e4c32d843",
       "target": "linux-x86_64-python3.11-cpu"
     }
   },

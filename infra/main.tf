@@ -18,12 +18,14 @@ locals {
   # the vCPUs on Cloud Run: 645200/100000 on 8 vCPU, where 8 threads encode 689 tokens a second and 6 encode 556
   # (2026-12-12, DECISIONS.md). On the CPU 8 vCPU and 16Gi (owner, 2026-12-12). A GPU comes with at least Cloud Run's
   # minimum for it: an L4's 4 vCPU and 16Gi, which the CPU's size covers; an RTX Pro 6000's 20 vCPU and 80Gi.
+  # With Gemini Embedding 2 (var.vectors) the engine runs no model: its CPU reads workbooks, searches readings and runs
+  # SQLite, and 4 vCPU and 8Gi hold it.
   engine_sizes = {
     ""                    = { cpus = "8", memory = "16Gi" }
     "nvidia-l4"           = { cpus = "8", memory = "16Gi" }
     "nvidia-rtx-pro-6000" = { cpus = "20", memory = "80Gi" }
   }
-  engine_size = local.engine_sizes[var.gpu]
+  engine_size = var.vectors == "bge-m3" ? local.engine_sizes[var.gpu] : { cpus = "4", memory = "8Gi" }
 
   required_apis = [
     "firebase.googleapis.com",           # Firebase project APIs
@@ -358,7 +360,7 @@ resource "google_cloud_run_v2_service" "api" {
     # other requests with 429 "no available instance" (2026-10-06). Two per instance, with two warm,
     # answered three parallel streams 94 of 94 with no 429.
     max_instance_request_concurrency = 2
-    timeout                          = "300s"
+    timeout                          = "3600s" # Cloud Run's longest: engine/request_deadline.py SECONDS fits inside it
     # A chat turn's engine calls go to one instance where it can: the turn's client keeps Cloud Run's affinity cookie,
     # so the query finds the reading its prefetch made there (engine/server.py start_prefetch). Best effort: an
     # instance that is busy or gone sends the query elsewhere, which reads the question itself.
@@ -411,6 +413,11 @@ resource "google_cloud_run_v2_service" "api" {
       env {
         name  = "PREREASONER_THREADS"
         value = local.engine_size.cpus
+      }
+      # The vector source (engine/config.py VECTORS): the bundle names its own, and the engine refuses another.
+      env {
+        name  = "VECTORS"
+        value = var.vectors
       }
       env {
         name = "DATASET_ATTESTATION_KEY"

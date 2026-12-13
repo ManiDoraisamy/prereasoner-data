@@ -89,8 +89,6 @@ import io
 import subprocess
 import tempfile
 
-import torch
-
 import engine.llm as llm
 import engine.sheet
 from engine.prepared import scratch_database
@@ -409,7 +407,6 @@ class ServedEntry:
     engine's own answer and the settled one (the same response when no retry was owed or the retry did not answer)."""
 
     def __init__(self):
-        from engine.embeddings import Embedder
         from engine.kb_columns import kb_columns
         from engine.knowledge import KnowledgeReasoner
         from engine.prepared import knowledge
@@ -418,7 +415,6 @@ class ServedEntry:
         self.reasoner = KnowledgeReasoner()
         # Warmed as engine/server.py warms an instance before it takes questions, so a workbook's first question is
         # measured without the models' loads.
-        Embedder.get().encode(["warmup"])
         stock_reader().warm()
         knowledge().base()
         kb_columns().warm()
@@ -788,7 +784,7 @@ def main() -> int:
         raise SystemExit("--upload and --unstyled are no parity runs: their records are no reference")
     if args.upload and args.unstyled:
         raise SystemExit("--upload sends no sheet to leave the styles out of: take one of --upload and --unstyled")
-    torch.set_num_threads(args.threads)
+    eval_sets.use_vector_source(args.threads)
     out = ROOT / "regress" / "results" / "dev_decisions" / args.tag
     out.mkdir(parents=True, exist_ok=True)
     # one batch per process: the sets of one tag run in parallel processes, and two appending to one file interleave

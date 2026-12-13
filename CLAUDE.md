@@ -90,30 +90,25 @@ Extend these owners. Do not build parallel replacements.
 | Own-data typed SQL AST and rendering | `engine/sql_ast.py` and the focused `engine/sql_*.py` modules |
 | Dual SQL/Python source plan, emission, and parity runtime | `engine/deterministic/`; it consumes the typed-AST winner and never becomes a second planner |
 | Bounded compound-question proposal validation and typed leaf-plan fusion | `engine/decomposition.py`; the existing AST planner still owns every leaf and `engine/deterministic/` still owns the one executable DAG |
-| Own-data reading and choice (the Decisions path): the stock reading, the closed questions and their records, the decoder, the verifier, the choice and the per-answer decision (the four levels of an answer's mark, from the engine's own probabilities: `mark.py`, a fitted formula over the reading's and the choice's, its weights and cuts in `engine/data/mark.json`; never asked back) | `engine/program/` (`answer.py`, `closed.py`, `mark.py`, `stock.py`, `dates.py`, `decoder.py`, `verifier.py`, `lowering.py`, `store.py`, and `connected.py`: the request's links placed on the workbook, what they reach, the columns they add) with the sheet compiler `engine/sheet/`, called only by `engine/tables.py:TableQuery.select_query`; stock bge-m3 pinned by hash under `base_models` in `engine/data/weights_manifest.json` |
-| Own-data query selection (the request's grids read as one workbook, the Decisions path's listed candidates as the pool, the length rule) — the ONE selection used by serving, the compose probe, the hybrid search's check, decomposition leaves, the Spider evaluator, the dev replay and the offline regression gate | `engine/tables.py:TableQuery.select_query` |
+| Own-data reading and choice (the Decisions path): the stock reading, the closed questions and their records, the decoder, the verifier, the choice and the per-answer decision (the four levels of an answer's mark, from the engine's own probabilities: `mark.py`, a fitted formula over the reading's and the choice's, its weights and cuts in `engine/data/mark.json`; never asked back) | `engine/program/` (`answer.py`, `closed.py`, `mark.py`, `stock.py`, `dates.py`, `decoder.py`, `verifier.py`, `lowering.py`, `store.py`, and `connected.py`: the request's links placed on the workbook, what they reach, the columns they add) with the sheet compiler `engine/sheet/`, called only by `engine/tables.py:TableQuery.select_query`; its vectors from the one source the deploy setting `VECTORS` names (`engine/program/stock.py` `stock_reader`: Gemini Embedding 2 at 768 dimensions through `engine/llm.py`, or stock bge-m3 pinned by hash under `base_models` in `engine/data/weights_manifest.json`), the bundle naming its source and the engine refusing another; a source's similarities read on bge-m3's scale (`engine/data/stock_scale.json`) |
+| Own-data query selection (the request's grids read as one workbook, the Decisions path's listed candidates as the pool, the length rule) — the ONE selection used by serving, the decomposition probe, decomposition leaves, the Spider evaluator, the dev replay and the offline regression gate | `engine/tables.py:TableQuery.select_query` |
 | GPU lease loop shared by training packages | `training/readers/lease.py` (the experiments folder `training/readers/data/experiments/` stays gitignored) |
 | The one LLM client: Gemini on Vertex AI for the chat orchestrator, starter questions and reference generation, the Gemini Developer API's Decisions endpoint (`decide`) for the own-data closed questions, and Gemini 4 Neon for the retry (`write_query`) | `engine/llm.py` |
 | The own-data retry: an answer very likely wrong (closed.ERRED), which the client that shows it retries in the background at once, or one the person retries, gets one written SQLite query over typed copies of the workbook the Decisions path reads (`TableQuery.workbook`: its compiled tables with the columns the request's links reach), guarded, read-only, served with its query; the answer's mark, its level and its reason (`check`: `engine/tables.py` `answer_check`, `level_of`, `retried_check`) | `engine/retry.py`, called only by `engine/tables.py` (`TableQuery.retry_answer`); the clients draw the mark, start the owed retry and put its answer in the turn's place through `web/public/lib/turn-renderer.js` (`renderCheck`, `owesRetry`, `revisedTurn`) |
-| Composition DAG, view execution, and the world-dependency record | `engine/compose.py` |
-| World/compose routing decision (the ONE shared `route()`) | `engine/routing.py` |
-| Compose serving host + world-grounding lookup | `engine/knowledge_compose.py` |
-| World grounding and knowledge joins | `engine/knowledge_query.py` |
+| The served entry: every question through the reader over the request's links (its measure refusal, calculation gate, empty-answer mark and conversion freshness) or, for a compound question, its decomposition; the request's column routes and cell grounding | `engine/knowledge.py:KnowledgeReasoner` over `engine/knowledge_query.py:KnowledgeQuery` (`serve`, `_route_table`, `_resolve_world_qids`) |
 | The selection record (`PoolSelection`) | `engine/sql_rank.py` |
 | Table normalization, canonical planner table names and the request table's grid (`table_grid`) | `engine/tables.py` |
-| The keys between a request's tables (the key head on the values' shares by format and by meaning, the shape of both columns, their names' bge-m3 similarities and its reading of the child's header; no key between two tables of one schema; the Decisions API's choice where the head is silent and the parent holds the child's values; a key the values match only by format or meaning is `mapped` and joins through its mapping, `key_mapping`) and declared keys merged with them (`relate`) | `engine/relations.py` (`discover_fks`, `key_mapping`, `relate`) |
+| The keys between a request's tables (the key head, where the bundle holds one, on the values' shares by format and by meaning, the shape of both columns, their names' bge-m3 similarities and its reading of the child's header; the Decisions API deciding every key where it holds none (Gemini Embedding 2's bundle); no key between two tables of one schema; the Decisions API's choice where the head is silent and the parent holds the child's values; a key the values match only by format or meaning is `mapped` and joins through its mapping, `key_mapping`) and declared keys merged with them (`relate`) | `engine/relations.py` (`discover_fks`, `key_mapping`, `relate`) |
 | The key head: its features on Spider's and BIRD's training databases in three readings, its fit, its served measurement and its promotion | `training/keys/` — `promote.py` the ONE writer of `engine/data/key_head.json` |
 | The mark formula: its fit on the dev references' answers and their recorded calls, its out-of-fold scores and its promotion | `training/marks/` — `promote.py` the ONE writer of `engine/data/mark.json` |
+| A vector source's similarity scale: the quantile map of its stock-reading similarities onto bge-m3's, on which the decoder's cuts, the key layer's meaning floors and the word floors' default were set | `training/vectors/scale.py` — the ONE writer of `engine/data/stock_scale.json` |
 | World-table maintenance catalog (what is maintained, its cadence, when it last refreshed) | `db/sync/schedule.py` — the ONE writer of `knowledgebase.schedule`, read at serving time by `engine/knowledge_tables.py:KnowledgeTableQuery._table_freshness` from the request database's copy |
-| The request database every question runs on (one private SQLite database: the request's tables, the own-data path's program tables, its words (`input_words`: each distinct text cell, its bge-m3 vector once read), each joined column's mapping (one table per column, `<source table>_<column>-<target table>_<column>`, listed in `_mappings`), the knowledgebase rows it reaches), table preparation (routes, cell candidates, reached rows; `chat.prepared_table`), the own-data workbook's preparation (`prepared_workbook`), the request's links (`RequestLinks`, built once per request by the linker the world layer registers) and the connected workbook's preparation (`connected_workbook`), and question-time knowledgebase reads | `engine/prepared.py` — every executor (the own-data path's verification and chosen plan, the deterministic plan, compose, the world checks, the hybrid search) runs on its database; PostgreSQL holds conversations and the shared knowledgebase |
+| The request database every question runs on (one private SQLite database: the request's tables, the own-data path's program tables, its words (`input_words`: each distinct text cell, its vector from the bundle's source once read), each joined column's mapping (one table per column, `<source table>_<column>-<target table>_<column>`, listed in `_mappings`), the knowledgebase rows it reaches), table preparation (routes, cell candidates, reached rows; `chat.prepared_table`), the own-data workbook's preparation (`prepared_workbook`), the request's links (`RequestLinks`, built once per request by the linker the world layer registers) and the connected workbook's preparation (`connected_workbook`), and question-time knowledgebase reads | `engine/prepared.py` — every executor (the own-data path's verification and chosen plan, the deterministic plan, the decomposition) runs on its database; PostgreSQL holds conversations and the shared knowledgebase |
 | Private reference validation, persistence, and request selection | `engine/master.py` |
-| Runtime model loading and overlay | `engine/encoder_overlay.py` |
 | Runtime model bundle | `engine/data/`, pinned by `engine/data/weights_manifest.json` |
-| Property-model training pipeline | `training/props/` |
-| Which knowledgebase table a request table's column joins, and which knowledgebase word each of its cells is (the typed column head on bge-m3: 54 user-defined types, a column's type the most specific fired one, `engine/type_order.py`; the knowledgebase's word vectors and their calibrated floors; the Decisions API's choice where meaning leaves a cell; both checks, the head and half the column's cells, must pass) | `engine/kb_columns.py`, read at a table's preparation by `engine/knowledge_query.py:_route_table` and the cell resolvers (`engine/entities.py` `_city_matches`, `_name_matches`; `engine/knowledge_query.py` `_resolve_world_qids`); the per-serve typing record `engine/knowledge_typing.py` |
+| Which knowledgebase table a request table's column joins, and which knowledgebase word each of its cells is (the typed column head on bge-m3, where the bundle holds one: 54 user-defined types; the Decisions API naming every column's type where it holds none; a column's type the most specific fired one, `engine/type_order.py`; the knowledgebase's word vectors and their calibrated floors; the Decisions API's choice where meaning leaves a cell; both checks, the head and half the column's cells, must pass) | `engine/kb_columns.py`, read at a table's preparation by `engine/knowledge_query.py:_route_table` and the cell resolvers (`engine/entities.py` `_city_matches`, `_name_matches`; `engine/knowledge_query.py` `_resolve_world_qids`); the per-serve typing record `engine/knowledge_typing.py` |
 | The typed column head and word vectors: its columns (labelled by their items' Wikidata classes), fit, evaluation, frozen test sets (`regress/sets/kb_types`), vectors, floors and promotion | `training/kb_tables/` — `promote.py` the ONE writer of `engine/data/kb_table_head.{npz,json}` and `engine/data/kb_words/` |
-| The SQL datatype readout (`/api/dimension`; no served answer reads it): each column's SQL type and its types' shares, PRIMARY KEY, knowledgebase type and row type, each cell's SQL type; no Postgres, no outside model | `engine/dimension.py` over `engine/kb_columns.py` |
-| Wikidata type QID -> family table: the unified encoder's training input only, read by no served code | `engine/data/families.json`, written by `training/props/build_families.py` (`training/props/`) |
+| The SQL datatype readout (`/api/dimension`; no served answer reads it): each column's SQL type and its types' shares, PRIMARY KEY, knowledgebase type and row type, each cell's SQL type; no Postgres; no outside model where the bundle holds the typed column head, the Decisions API naming the column types where it holds none | `engine/dimension.py` over `engine/kb_columns.py` |
 | Serving-faithful Spider evaluation | `spider/probe/full_eval.py` |
 | Messy-question benchmark on the served path (real-shaped workbooks, gold computed from their rows, right / asked / wrong, frozen split in totals only) | `regress/run_messy.py`, `regress/messy_cases.py`, `regress/messy_workbooks.py` |
 | The request's links (each routed column's mapping, entity columns, keys between the request's tables with their mappings, money columns and their rates), registered per served request | `engine/knowledge_bridges.py` (`request_links`, `link_request`), registered by `engine/knowledge.py:KnowledgeReasoner._serve`, over `engine/prepared.py:table_links` (the keys between the request's tables, which the Spider evaluator registers alone, having no knowledgebase); consumed only through `engine/prepared.py:RequestDatabase.links` |
@@ -123,20 +118,16 @@ Extend these owners. Do not build parallel replacements.
 | The public benchmark: the engine alone, as served, Gemini 4 Neon and Claude Opus 5.5 on DataBench test and committed WikiTableQuestions test samples; the training find set read for diagnosis | `regress/run_public.py` |
 | Hermetic own-data planner regression suites | `tests/test_answer.py`, `tests/test_program.py` and `tests/test_connected.py` (the Decisions path with a fake transport and backbone; the connected catalog) and `tests/test_sql_ast.py` (AST, selection plumbing) |
 | Workbook and reference-data browser lifecycle | `web/public/lib/workbook.js` |
-| Sheets-as-reasoning derivation contract (step grammar, naming, rendering rules) | `docs/SHEETS_AS_REASONING.md` — every view emitter (`engine/compose.py`, the conversion trail in `engine/knowledge_tables.py`) and `web/public/lib/workbook.js` follow it; fix the path, never fork the grammar |
+| Sheets-as-reasoning derivation contract (step grammar, naming, rendering rules) | `docs/SHEETS_AS_REASONING.md` — every view emitter (`engine/deterministic/`) and `web/public/lib/workbook.js` follow it; fix the path, never fork the grammar |
 | The Prereasoner API's per-key question count, the billing record (each API key's answered questions by month in `chat.api_usage`, chat migration 13; its first 100 free, the rest billable; one count when a turn delivers an answer) | `engine/api_usage.py` — counted only through the engine's `POST /api/usage/question`, called only by `orchestrator/server.py` `_api_turn`; read by `python -m engine.api_usage` |
 | Per-request phase timing (the ONE `[timing]` line per served request) | `engine/request_timing.py` — instrument by calling its `span`/`count`/`mark`; do not add a second timing mechanism, and never log prompts, cells, questions or tokens |
 | Dataset-semantics op grammar, validation, replay, application, and transport trust (docs/DATASET_FORMATTER.md) | `engine/dataset_semantics.py` — the closed two-op v1 grammar; `engine/dataset_attestation.py` — authenticated orchestrator-to-engine transport; persistence via `engine/conversations.py:{load,append}_dataset_ops` (chat migration v4); emission ONLY by the existing orchestrator tool round; never a second op grammar or a model-rewritten dataset |
 
-The routing decision is `engine/routing.py:route()` — one pure function that both
-`engine/knowledge_compose.py` (serving) and `spider/probe/full_eval.py` (evaluation)
-import and call; neither mirrors it. `route()` decides on the EXPLICIT
-`world_dependency` record emitted by `engine/compose.py:ComposeEngine.run` (which
-world attribute/value the upload lacks), never on the presence of a `world_join` op.
-Extend `route()` in place; do not reintroduce a mirrored routing predicate in the
-evaluator. Before any world route the serving host asks the reader: a reading the one selection
-decides is the answer, whatever it reads (`engine/routing.py:reader_decides`), and no world route is
-consulted for it.
+There is no world route (owner, 2026-12-13): every question is the reader's, the one selection
+(`engine/tables.py:TableQuery.select_query`) over the workbook the request's links connect, served by
+`engine/knowledge.py:KnowledgeReasoner.serve`; a compound question goes through `engine/decomposition.py`.
+`spider/probe/full_eval.py` and `regress/run_regression.py` call the same selection. Do not reintroduce a
+second route, a routing predicate or a composed-view planner beside the reader.
 
 If this map becomes inaccurate, update it in the same change that moves
 ownership. Moving ownership means migrating all callers and deleting the old
@@ -216,10 +207,8 @@ Consolidation is part of each phase, not a future cleanup phase.
   deterministic emitters, and covered by an execution parity test. Generated Python must expose
   named feed-forward stages and operator calls; it may not hide the computation behind reflection
   or model-authored runtime behavior.
-- Compose is a composition/view system, not a second general own-data SQL
-  solver. Do not broaden its ownership merely to fix an AST accuracy miss.
-- Routing must have one production predicate shared by serving and evaluation.
-  The evaluator may inject dependencies, but it may not reimplement routing.
+- Serving and evaluation share the one selection. The evaluator may inject
+  dependencies, but it may not reimplement it.
 - Do not add question-specific lexical patches. Fix a named failure family and
   add positive, same-profile contrastive, and negative regression cases.
 - Search and ranking must remain deterministic: stable candidate construction,
@@ -257,8 +246,8 @@ The following are mandatory:
 - Run one controlled experiment per hypothesis. Do not repeatedly retrain while
   also changing code, data, objective, and evaluation.
 - Never train into `engine/data/`. Candidate weights go only to
-  `training/props/data/experiments/<experiment-id>/` or
-  `training/readers/data/experiments/<experiment-id>/`, which are disposable and
+  `training/<package>/data/experiments/<experiment-id>/` (as
+  `training/readers/data/experiments/<experiment-id>/`), which are disposable and
   gitignored.
 - Never overwrite the promoted runtime bundle during an experiment.
 - Never create `backup`, `old`, numbered, or side-by-side production model
@@ -305,7 +294,7 @@ not coverage.
 Minimum validation:
 
 - Planner/selection change: `python -m tests.test_answer`, `python -m tests.test_program` and `python -m tests.test_sql_ast`, and `python -m regress.run_dev_decisions` (cache-hit parity) when the Decisions path's records change
-- Compose/routing change: `python -m tests.test_compose`
+- Served-entry change (`engine/knowledge*.py`): `python -m tests.test_query_contract` and `python -m tests.test_calculations`
 - General Python change: `python -m compileall -q engine db training tests orchestrator mcp_server`
 - Repository-wide change: `python -m tests.run_all`
 - Spider behavior change: fresh serving-faithful `whole_db` evaluation; add

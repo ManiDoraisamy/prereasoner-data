@@ -1020,6 +1020,75 @@ class CallStore:
                 sink.write(json.dumps({"hash": digest, **answer}, ensure_ascii=False, sort_keys=True) + "\n")
 
 
+VECTORS = SETS / "vectors"
+
+
+def use_vector_source(threads: int) -> None:
+    """An evaluation's vectors from the configured source (engine/config.py VECTORS): Gemini Embedding 2's through
+    the VectorStore (each text read from the endpoint once, kept by text), or bge-m3's on ``threads`` CPU threads."""
+    from engine import config
+    if config.VECTORS == "bge-m3":
+        import torch
+        torch.set_num_threads(threads)
+    else:
+        VectorStore().install()
+
+
+class VectorStore:
+    """Text vectors read from the embedding endpoint (engine/llm.py ``embed``, the VECTORS source), kept by text in one
+    SQLite file a source and width (``folder``/<source>-<width>.sqlite; not in git, 4 KB a text: the archive's group
+    vectors-<source>), so an evaluation or a build reads each text's vector from the endpoint once. The endpoint gives a
+    text the same vector every time (2026-12-13), so the store saves time and never changes an answer. Installed as
+    engine/llm.py EMBED_TRANSPORT (``install``); a text it lacks is read through the transport it replaced."""
+
+    def __init__(self, folder: Path = VECTORS):
+        from engine import config
+        self.path = Path(folder) / f"{config.VECTORS}-{config.VECTORS_DIMENSIONS}.sqlite"
+        self.width = config.VECTORS_DIMENSIONS
+        self.lock = threading.Lock()
+        self.inner = None
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        import sqlite3
+        self.db = sqlite3.connect(self.path, check_same_thread=False, timeout=120)
+        self.db.execute("CREATE TABLE IF NOT EXISTS vectors (text TEXT PRIMARY KEY, vector BLOB NOT NULL)")
+        self.db.commit()
+
+    def install(self) -> "VectorStore":
+        from engine import llm
+        if self.inner is None:
+            self.inner = llm.EMBED_TRANSPORT
+        llm.EMBED_TRANSPORT = self
+        return self
+
+    def held(self, texts: list[str]) -> dict:
+        """The stored vectors of ``texts``: {text: float32 vector}."""
+        import numpy as np
+        found = {}
+        with self.lock:
+            for start in range(0, len(texts), 900):
+                part = texts[start:start + 900]
+                rows = self.db.execute(f"SELECT text, vector FROM vectors WHERE text IN ({','.join('?' * len(part))})", part)
+                found.update((text, np.frombuffer(blob, dtype=np.float32)) for text, blob in rows)
+        return found
+
+    def keep(self, texts: list[str], vectors) -> None:
+        import numpy as np
+        with self.lock:
+            self.db.executemany("INSERT OR IGNORE INTO vectors VALUES (?, ?)",
+                                [(text, np.ascontiguousarray(vector, dtype=np.float32).tobytes()) for text, vector in zip(texts, vectors)])
+            self.db.commit()
+
+    def __call__(self, texts: list[str]):
+        import numpy as np
+        found = self.held(list(texts))
+        missing = [text for text in texts if text not in found]
+        if missing:
+            vectors = self.inner(missing)
+            self.keep(missing, vectors)
+            found.update(zip(missing, vectors))
+        return np.stack([found[text] for text in texts]).astype(np.float32)
+
+
 def pack(folder: Path = CALLS) -> None:
     """Each plain batch of ``folder`` compressed to .jsonl.gz (sorted by hash, no timestamp, so the same answers give
     the same bytes), the plain file removed. A batch packed before keeps its lines: a run still writing it starts the

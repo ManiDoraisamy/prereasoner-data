@@ -8,8 +8,13 @@
 # self-contained venv; the runtime stage copies just the venv + the engine package. This
 # drops pip's wheel/build leftovers and keeps a single apt layer out of the final image.
 #
-# Model weights (engine/data/encoder.pt, encoder_meta.pt, primitives.npz,
-# anchor_assignment.npz and qwen_lora/) are GITIGNORED: present in a
+# The vector source (engine/config.py VECTORS) chooses the lock:
+#   Option 1, gemini-embedding-2 (the default): requirements.lock.txt. The engine runs no model of its own: no torch,
+#     no Hugging Face model in the image.
+#   Option 2, bge-m3: requirements-bge-m3.lock.txt (CPU) or requirements-gpu.lock.txt (torch's CUDA build), with stock
+#     bge-m3 baked in below.
+#
+# The manifest-pinned bundle files (engine/data/weights_manifest.json "files") are GITIGNORED: present in a
 # full working copy, absent in a fresh clone/CI. `COPY engine/` succeeds either way, so the *build* never
 # fails on missing weights — instead the entrypoint checks for them at container START
 # and exits with a clear, actionable message. See engine/data/README.md.
@@ -23,49 +28,33 @@ ENV PIP_NO_CACHE_DIR=1 \
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
-# requirements.lock.txt pins the complete CPU stack and hashes every distribution. requirements.txt
-# remains the human-maintained input used to regenerate it. The lock installs the CPU torch wheel and
-# installs spaCy's en_core_web_md straight from the release wheel (no post-install
-# `spacy download` step needed — but keep the assertion below so a future requirements
-# edit that drops the model wheel fails the build, not the first request).
-# ENGINE_LOCK=requirements-gpu.lock.txt builds the hosted edition's image: the same input and the same
-# versions, with torch's CUDA build and the CUDA libraries it brings (tests/test_release.py holds the two
-# locks equal otherwise). That image also runs on a CPU (DEVICE=cpu, the default).
+# Each lock pins its complete stack and hashes every distribution; requirements.txt and requirements-bge-m3.txt
+# remain the human-maintained inputs used to regenerate them. requirements-gpu.lock.txt is requirements-bge-m3.txt
+# with torch's CUDA build and the CUDA libraries it brings (tests/test_release.py holds it equal to the CPU bge-m3 lock
+# otherwise); that image also runs on a CPU (DEVICE=cpu, the default).
 ARG ENGINE_LOCK=requirements.lock.txt
 COPY ${ENGINE_LOCK} /tmp/requirements.lock.txt
-RUN case "${ENGINE_LOCK}" in requirements.lock.txt|requirements-gpu.lock.txt) ;; \
-      *) echo "ENGINE_LOCK must be requirements.lock.txt or requirements-gpu.lock.txt" >&2; exit 1 ;; esac \
- && pip install --require-hashes -r /tmp/requirements.lock.txt \
- && python -c "import spacy; spacy.load('en_core_web_md')"
+RUN case "${ENGINE_LOCK}" in requirements.lock.txt|requirements-bge-m3.lock.txt|requirements-gpu.lock.txt) ;; \
+      *) echo "ENGINE_LOCK must be requirements.lock.txt, requirements-bge-m3.lock.txt or requirements-gpu.lock.txt" >&2; exit 1 ;; esac \
+ && pip install --require-hashes -r /tmp/requirements.lock.txt
 
-# Pre-bake the Hugging Face models the engine loads at startup (the Qwen base, used as the
-# encoder without its decoder) and at first embedding (bge-small). Cloud Run
-# containers must NOT download models at boot — the startup probe times out and HF rate limits
-# unauthenticated pulls.
+# Option 2's stock bge-m3 (~2.3 GB), the Decisions path's stock reading of every own-data question
+# (engine/program/stock.py BackboneVectors), loaded once at startup. Cloud Run containers must NOT download models at
+# boot — the startup probe times out and HF rate limits unauthenticated pulls. Its hub id and revision are
+# engine/named/backbone.py's; exactly the files weights_manifest.json pins under base_models are baked in, and each
+# must match its SHA-256 there. The model is public, so builds need no maintainer secret. Option 1's image bakes none
+# (an empty cache).
 ENV HF_HOME=/opt/hf
-COPY engine/model_revisions.py /tmp/prereasoner_model_revisions.py
-# Both pinned base models and the manifested Prereasoner bundle are public. Builds therefore need no
-# maintainer secret and are reproducible by a third-party Cloud Build project. Hugging Face may apply
-# lower anonymous rate limits, so cloudbuild.yaml keeps a generous timeout.
-RUN PYTHONPATH=/tmp python - <<'PY'
-from transformers import AutoModel, AutoTokenizer
-from prereasoner_model_revisions import (
-    BGE_MODEL_ID, BGE_REVISION, QWEN_MODEL_ID, QWEN_REVISION,
-)
-AutoModel.from_pretrained(QWEN_MODEL_ID, revision=QWEN_REVISION)
-AutoTokenizer.from_pretrained(QWEN_MODEL_ID, revision=QWEN_REVISION)
-AutoModel.from_pretrained(BGE_MODEL_ID, revision=BGE_REVISION)
-AutoTokenizer.from_pretrained(BGE_MODEL_ID, revision=BGE_REVISION)
-PY
-
-# Stock bge-m3 (~2.3 GB), the Decisions path's stock reading of every own-data question (engine/program/stock.py),
-# loaded once at startup. Its hub id and revision are engine/named/backbone.py's; exactly the files
-# weights_manifest.json pins under base_models are baked in, and each must match its SHA-256 there.
 COPY engine/named/backbone.py /tmp/prereasoner_backbone.py
 COPY engine/data/weights_manifest.json /tmp/prereasoner_weights_manifest.json
-RUN PYTHONPATH=/tmp python - <<'PY'
+RUN mkdir -p /opt/hf && PYTHONPATH=/tmp python - <<'PY'
 import hashlib
 import json
+import os
+import sys
+
+if os.environ["ENGINE_LOCK"] == "requirements.lock.txt":
+    sys.exit(0)                                     # Option 1: no torch, and no model of its own to bake
 
 from huggingface_hub import hf_hub_download
 from prereasoner_backbone import BACKBONES
@@ -100,9 +89,8 @@ WORKDIR /app
 # image.  Keeping the client here avoids a second database-tool image or a live Wikidata
 # bootstrap during installation; the serving process never invokes pg_restore.
 # The GPU image also carries a C compiler: Triton, which torch's CUDA build brings, compiles a helper for its CUDA
-# driver with it the first time one of its kernels runs, and torch sends the schema encoder's rotary-position product
-# (engine/encoder.py, Qwen2) to a Triton kernel on CUDA. Without one every question failed "Failed to find C
-# compiler" (a private RTX Pro 6000 copy, 2026-12-12). The CPU image runs no Triton and gets none.
+# driver with it the first time one of its kernels runs. Without one every question failed "Failed to find C
+# compiler" (a private RTX Pro 6000 copy, 2026-12-12). The CPU images run no Triton and get none.
 ARG ENGINE_LOCK=requirements.lock.txt
 RUN apt-get update \
  && apt-get install -y --no-install-recommends postgresql-client \
@@ -114,7 +102,7 @@ COPY --from=builder /opt/hf /opt/hf
 COPY LICENSE THIRD_PARTY.md /licenses/
 
 # engine/ includes engine/data/* when the weights exist locally; in a fresh clone only
-# the small committed artifacts (alloc.json, taxonomy.csv, thresholds, word_*.json) come along.
+# the small committed artifacts (the mark's and the scale's JSON, the heads' for bge-m3's bundle, word_*.json) come along.
 COPY engine/ /app/engine/
 
 # regress/ = the pre-deploy regression gate (regress.run_regression). Shipped in the image so cloudbuild
@@ -123,13 +111,13 @@ COPY regress/ /app/regress/
 
 # db/sync = the scheduled knowledgebase refresh (ecb-rates-refresh Cloud Run job runs
 # `python -m db.sync.sources.ecb.sync && python -m db.sync.build_exchange_rate` on THIS image, so
-# rates data and serving code always come from one artifact). 449K; psycopg2 is already a serving
-# dependency and `requests` arrives with transformers.
+# rates data and serving code always come from one artifact). 449K; psycopg2 and `requests` are serving
+# dependencies.
 COPY db/ /app/db/
 
-# Startup gate: verify the gitignored model artifacts are actually in the image (or in a
+# Startup gate: verify the gitignored bundle files weights_manifest.json pins are actually in the image (or in a
 # mounted PREREASONER_DATA_DIR) BEFORE handing off to the server, so a weights-less image
-# fails fast with instructions instead of a torch FileNotFoundError stack trace.
+# fails fast with instructions instead of a FileNotFoundError stack trace.
 COPY <<'EOF' /app/entrypoint.sh
 #!/bin/sh
 set -e
@@ -139,10 +127,17 @@ DATA_DIR="${PREREASONER_DATA_DIR:-/app/engine/data}"
 if [ "$1" = "python" ] && [ "$2" = "-m" ] && [ "$3" = "engine.retention_cleanup" ]; then
     exec "$@"
 fi
-missing=""
-for f in encoder.pt encoder_meta.pt anchor_assignment.npz primitives.npz qwen_lora; do
-    [ -e "$DATA_DIR/$f" ] || missing="$missing $f"
-done
+missing=$(python - "$DATA_DIR" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+with open("/app/engine/data/weights_manifest.json", encoding="utf-8") as source:
+    files = json.load(source)["files"]
+print(" ".join(name for name in sorted(files) if not (root / name).is_file()))
+PY
+)
 if [ -n "$missing" ]; then
     echo "FATAL: Prereasoner model artifacts are missing from $DATA_DIR:" >&2
     echo "   $missing" >&2

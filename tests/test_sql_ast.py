@@ -334,32 +334,6 @@ def test_currency_conversion_query_executes_end_to_end():
     assert execute([orders, fx], render_query(query)) == [(980.0,)]
 
 
-def test_world_aggregate_currency_binding_is_typed_and_unambiguous():
-    from engine.knowledge_tables import KnowledgeTableQuery
-
-    schema = [
-        {"table": "orders", "name": "amount", "affinity": "REAL"},
-        {"table": "rates", "name": "rate_to_usd", "affinity": "REAL"},
-    ]
-    edge = {"from_table": "orders", "from_col": "currency",
-            "to_table": "rates", "to_col": "currency"}
-    aggregate = ("SUM", "orders", "amount")
-    assert KnowledgeTableQuery._currency_conversion_binding(
-        "total amount in US dollars", aggregate, schema, [edge]
-    ) == ("rates", "rate_to_usd")
-    assert KnowledgeTableQuery._currency_conversion_binding(
-        "total amount", aggregate, schema, [edge]
-    ) is None
-
-    duplicate_schema = schema + [
-        {"table": "other_rates", "name": "rate_to_usd", "affinity": "REAL"},
-    ]
-    duplicate_edge = {**edge, "to_table": "other_rates"}
-    assert KnowledgeTableQuery._currency_conversion_binding(
-        "total amount in US dollars", aggregate, duplicate_schema, [edge, duplicate_edge]
-    ) is None
-
-
 def test_a_longest_run_renders_alone_and_counts_unbroken_runs():
     """The longest run (engine/program LONGEST_RUN, "how many consecutive wins") renders as gaps and islands over the
     rows its WHERE reads, ordered by a number column; it is selected alone, and a row its predicate does not keep, or
@@ -635,6 +609,31 @@ def test_join_keys_are_read_as_the_executed_join_compares_them():
     key at all. Discovery now reads a key as the join does: a key whose values match only once their case is set aside
     is ``mapped`` (engine/relations.py, 2026-11-30), joined through its mapping by the request's links, and no key of the
     planner's equi-join."""
+    # How a key is read, not who takes it: every candidate holding the child's values is taken, as a key head taking it
+    # would (the Decisions API decides keys where the bundle holds no head:
+    # test_without_a_key_head_the_decisions_api_decides_every_key).
+    import types
+
+    import engine.relations as relations
+    held = relations._HEAD, relations.key_probabilities
+
+    head = types.SimpleNamespace(threshold=0.95)
+
+    def taken(tables):
+        relations._HEAD = held[0]
+        try:
+            return {key: (0.99, *shares) for key, (_p, *shares) in held[1](tables).items()}
+        finally:
+            relations._HEAD = head
+
+    relations._HEAD, relations.key_probabilities = head, taken
+    try:
+        _join_keys_cases()
+    finally:
+        relations._HEAD, relations.key_probabilities = held
+
+
+def _join_keys_cases():
     from decimal import Decimal
 
     from engine.relations import discover_fks, join_keys
@@ -686,6 +685,66 @@ def test_join_keys_are_read_as_the_executed_join_compares_them():
         assert bool(edges) == bool(expected) and result == expected, (keys, edges, result)
         # 1.0 is 1 once its format is set aside: the key the join cannot read is a mapped one.
         assert expected or [edge["mapped"] for edge in discover_fks([mixed_orders, mixed_customers])] == [True]
+
+
+def test_without_a_key_head_the_decisions_api_decides_every_key():
+    """The Gemini Embedding 2 bundle holds no key head (2026-12-13): every child column's candidate parents holding
+    VALUE_FLOOR of its values are asked about, and its key is the Decisions API's choice at DECIDE_FLOOR. Contrast: the
+    API's none takes no key, and a candidate holding fewer of the child's values is never asked about."""
+    from pathlib import Path
+    from unittest.mock import patch
+
+    import engine.llm as llm
+    import engine.relations as relations
+    from tests.test_answer import FakeTransport
+    orders = {"name": "orders", "columns": ["order_id", "customer_id", "amount"],
+              "rows": [[1, "C1", 10], [2, "C1", 20], [3, "C2", 30], [4, "C3", 5]]}
+    customers = {"name": "customers", "columns": ["customer_id", "name"],
+                 "rows": [["C1", "Ann"], ["C2", "Bo"], ["C3", "Cy"]]}
+    partial = {"name": "customers", "columns": ["customer_id", "name"], "rows": [["C1", "Ann"], ["C9", "Di"], ["C8", "Ed"]]}
+
+    def keys(tables, choice):
+        transport = FakeTransport(lambda name, question, state: {choice: 0.9})
+        held = llm.DECISIONS_TRANSPORT
+        llm.DECISIONS_TRANSPORT = transport
+        try:
+            with patch.object(relations, "KEY_HEAD", Path("no-such-head.json")), patch.object(relations, "_HEAD", None):
+                found = [(e["from_table"], e["from_col"], e["to_table"], e["to_col"], e["conf"]) for e in relations.discover_fks(tables)]
+        finally:
+            llm.DECISIONS_TRANSPORT = held
+        return found, transport.bodies
+
+    found, bodies = keys([orders, customers], "p1")
+    assert found == [("orders", "customer_id", "customers", "customer_id", 0.9)], found
+    assert len(bodies) == 1, bodies
+    assert keys([orders, customers], "none")[0] == []
+    assert keys([orders, partial], "p1") == ([], []), "a parent holding a third of the child's values was asked about"
+
+
+def test_key_meaning_is_read_on_bge_m3s_scale():
+    """MEANING_FLOORS and MEANING_MARGIN were set on bge-m3's cosines, and Gemini Embedding 2 holds unrelated names of one
+    kind closer (Paris and Berlin 0.857): a child cell's nearest parent cell by meaning is read on bge-m3's scale, the
+    stock reader's source's ``scaled`` (2026-12-13). Contrast: bge-m3's own similarities are read unchanged."""
+    import numpy as np
+
+    import engine.program.stock as stock
+    import engine.relations as relations
+    from tests.test_answer import FakeBackbone
+
+    class Halved(FakeBackbone):
+        def scaled(self, similarity):
+            return similarity / 2
+
+    rows = np.array([[1.0, 0.0], [0.6, 0.8]], dtype=np.float32)
+    columns = np.array([[0.6, 0.8], [0.0, 1.0]], dtype=np.float32)
+    held = stock._READER
+    try:
+        stock._READER = stock.StockReader(Halved())
+        assert np.allclose(relations._similarity(rows, columns), (rows @ columns.T) / 2)
+        stock._READER = stock.StockReader(FakeBackbone())
+        assert np.allclose(relations._similarity(rows, columns), rows @ columns.T)
+    finally:
+        stock._READER = held
 
 
 def test_an_explicit_zero_foreign_key_confidence_stays_zero():
@@ -1155,9 +1214,6 @@ def test_declared_self_relationship_keeps_unrelated_queries_and_source_rows():
     assert any(edge["from_table"] == edge["to_table"] == "employees"
                and edge["from_col"] == "ReportsTo" and edge["to_col"] == "Employee_ID"
                and edge["explicit"] for edge in fks), fks
-    units, _ = planner._schema_name_units(norm, fks)
-    assert next(unit for unit in units if unit["table"] == "employees"
-                and unit["colname"] == "ReportsTo")["ref"] == ("employees", "Employee_ID")
     sch, _, _ = planner.schema(norm, fks)
     graph = SchemaGraph.from_planner(sch, fks)
     assert any(edge.from_column.table == edge.to_column.table == "employees"
@@ -1677,90 +1733,6 @@ def test_literals_are_escaped_by_renderer():
     assert execute([authors], sql) == [("O'Reilly",)]
 
 
-def test_world_path_money_noun_naming_the_table_sums_its_money_column():
-    """The world-join operand choice (EncoderQuery.read_op_all) follows the same rule. The intent
-    head's operator reading is stubbed: it read COUNT for "Whats the sales in france" and SUM for
-    "total sales in France", and both used to return COUNT(sales) through the table-noun rule."""
-    import numpy as np
-
-    from engine.encoder_overlay import EncoderQuery
-
-    def reader(op):
-        query = EncoderQuery.__new__(EncoderQuery)
-        query.ingest = lambda tables: (tables, [])
-        query.read_op_model = lambda norm, question, fks: (op, None)
-        query._encode = lambda texts: np.eye(len(texts), 8, dtype=np.float32)
-        return query
-
-    ledger = [{"table": "sales", "name": name, "affinity": affinity} for name, affinity in (
-        ("order ID", "INTEGER"), ("customer", "TEXT"), ("city", "TEXT"), ("currency", "TEXT"),
-        ("amount", "REAL"))]
-    assert reader("COUNT").read_op_all("Whats the sales in france", ledger) == ("SUM", "sales", "amount")
-    assert reader("SUM").read_op_all("total sales in France", ledger) == ("SUM", "sales", "amount")
-    assert reader("AVG").read_op_all("average sales in France", ledger) == ("AVG", "sales", "amount")
-    # The head reads no aggregate for "What's the sales in London"; the money noun still asks for the
-    # total, while a listing command keeps the rows.
-    assert reader(None).read_op_all("What's the sales in London", ledger) == ("SUM", "sales", "amount")
-    assert reader(None).read_op_all("show the sales in London", ledger) is None
-    # Contrasts: a count cue keeps the count; an entity noun still counts its rows; a money-named
-    # table with nothing monetary to sum keeps the table-noun count.
-    assert reader("COUNT").read_op_all("how many sales in France", ledger) == ("COUNT", "sales", None)
-    assert reader("COUNT").read_op_all("number of sales in France", ledger) == ("COUNT", "sales", None)
-    customers = [{"table": "customers", "name": "name", "affinity": "TEXT"},
-                 {"table": "customers", "name": "amount", "affinity": "REAL"}]
-    assert reader("SUM").read_op_all("total customers in France", customers) == ("COUNT", "customers", None)
-    units = [{"table": "sales", "name": "city", "affinity": "TEXT"},
-             {"table": "sales", "name": "units", "affinity": "INTEGER"}]
-    assert reader("SUM").read_op_all("total sales in France", units) == ("COUNT", "sales", None)
-
-
-def test_world_path_reads_quantity_superlatives_and_counted_measures():
-    """Chrome exploration, 2026-10-01/02: "which country has the most deposits" read no aggregate, so the
-    bank sheet's world path never ran and the question was declined; "how many transfers in Canada" counted
-    the hospital rows (1) where the transfers column holds the 8 transfers. The world operand reader
-    (EncoderQuery.read_op_all) reads a quantity superlative as the top total of the column it names, or as
-    the row count of the sheet it names, and a count of what a numeric column already counts as that
-    column's total. The intent head's operator reading is stubbed, as the production head read it."""
-    import numpy as np
-
-    from engine.encoder_overlay import EncoderQuery
-
-    def reader(op):
-        query = EncoderQuery.__new__(EncoderQuery)
-        query.ingest = lambda tables: (tables, [])
-        query.read_op_model = lambda norm, question, fks: (op, None)
-        query._encode = lambda texts: np.eye(len(texts), 8, dtype=np.float32)
-        return query
-
-    deposits = [{"table": "deposits", "name": name, "affinity": affinity} for name, affinity in (
-        ("bank", "TEXT"), ("account manager", "TEXT"), ("deposits", "INTEGER"))]
-    catering = [{"table": "catering", "name": name, "affinity": affinity} for name, affinity in (
-        ("restaurant", "TEXT"), ("event", "TEXT"), ("amount", "INTEGER"))]
-    transfers = [{"table": "transfers", "name": name, "affinity": affinity} for name, affinity in (
-        ("hospital", "TEXT"), ("signed", "TEXT"), ("transfers", "INTEGER"))]
-    # Positive: the column the superlative names, whichever operator the head read ("fewest" reads a count).
-    assert reader(None).read_op_all("which country has the most deposits?", deposits) == (
-        "SUM", "deposits", "deposits")
-    assert reader("COUNT").read_op_all("which country has the fewest deposits?", deposits) == (
-        "SUM", "deposits", "deposits")
-    # A money verb names the money column; the rows the superlative names are counted.
-    assert reader(None).read_op_all("which country spent the most on catering?", catering) == (
-        "SUM", "catering", "amount")
-    assert reader(None).read_op_all("which country has the most banks?", deposits) == ("COUNT", "deposits", None)
-    # The transfers column already counts transfers.
-    assert reader("COUNT").read_op_all("how many transfers in Canada?", transfers) == (
-        "SUM", "transfers", "transfers")
-    assert reader("COUNT").read_op_all("number of transfers in Canada", transfers) == (
-        "SUM", "transfers", "transfers")
-    # Contrastive, same sheet: counting the hospitals counts rows; an explicit total is unchanged.
-    assert reader("COUNT").read_op_all("how many hospitals in Canada?", transfers) == ("COUNT", "transfers", None)
-    assert reader("SUM").read_op_all("total transfers in Canada", transfers) == ("SUM", "transfers", "transfers")
-    # Negative: "the highest deposits" may be the largest single value, and a superlative of a quality
-    # names no measure, so neither is read as a total.
-    assert reader(None).read_op_all("which country has the highest deposits?", deposits) is None
-    assert reader(None).read_op_all("which bank has the most recent deposits?", deposits) is None
-
-
 def test_and_past_a_condition_joins_conditions():
     """Held out 5, 2026-10-18: "List the document ids of documents with the status done and type Paper" read no request
     for the ids: an "and" after the list was read as another output (sql_expansion.list_closed). Past a word opening
@@ -1779,39 +1751,10 @@ def test_and_past_a_condition_joins_conditions():
     assert not list_closed(question, output_requests(question, SchemaGraph.from_tables([concerts], [])))
 
 
-def test_operator_readout_never_reads_an_aggregate_off_a_closed_class_word():
-    """Production, 2026-09-27: 'who ordered a trench coat in France' was answered with COUNT = 5. The
-    COUNT threshold is 0.05, and the article 'a' read 0.15 (the real cue 'many' reads 0.92), so a listing
-    question became a count. Closed-class words carry grammar; the readout skips them as it skips column
-    names ('ordered' read 0.22) and cell values. The activations are the production readout's."""
-
-    import numpy as np
-
-    from engine.encoder_overlay import EncoderQuery
-
-    activation = {"ordered": 0.22, "a": 0.15, "many": 0.92}
-    query = EncoderQuery.__new__(EncoderQuery)
-    query.sid = {"intent_agg_count": 0, "intent_agg_sum": 1, "intent_agg_avg": 2}
-    query.thr = {"intent_agg_count": 0.05, "intent_agg_sum": 0.3, "intent_agg_avg": 0.3}
-
-    def question_readout(_tables, _fks, text):
-        toks = text.split()
-        final = np.zeros((len(toks), 3), np.float32)
-        for index, token in enumerate(toks):
-            final[index][0] = activation.get(token.lower(), 0.0)
-        return final, 0, toks, [token.lower() for token in toks]
-
-    query._question_readout = question_readout
-    sales = {"name": "sales", "columns": ["customer", "ordered"], "rows": [["Clouseau", "Gabardine Trench Coat"]]}
-    with patch("engine.closed_class.closed_class_words", return_value=frozenset({"who", "a", "in", "how"})):
-        assert query.read_op_model([sales], "who ordered a trench coat in France", [])[0] is None
-        assert query.read_op_model([sales], "how many orders in France", [])[0] == "COUNT"
-
-
 def test_one_surrogate_key_rule_names_keys_not_measures_or_codes():
     # Eleven copies of the surrogate-key test disagreed (2026-09-27): compose missed 'order ID' and summed
     # order numbers, the ranker's regex called 'paid' a key, and only some copies counted codes. The planner's
-    # helpers, compose, the world path and the deterministic lowering now read one rule.
+    # helpers and the deterministic lowering now read one rule.
     import importlib
 
     from engine.sql_schema import is_surrogate_key
@@ -1823,8 +1766,7 @@ def test_one_surrogate_key_rule_names_keys_not_measures_or_codes():
     for name in ("orders", "idea", "paid", "valid", "price index", "country_code", "Code", "keyboard"):
         assert not is_surrogate_key(name), name
     assert not is_surrogate_key("amount")                       # a measure
-    for module in ("engine.sql_expansion", "engine.compose", "engine.encoder_overlay",
-                   "engine.knowledge_query", "engine.knowledge_tables", "engine.deterministic.lower"):
+    for module in ("engine.sql_expansion", "engine.deterministic.lower"):
         assert importlib.import_module(module).is_surrogate_key is is_surrogate_key, module
 
 
@@ -1953,112 +1895,6 @@ def test_weight_manifest_detects_tampered_bundle():
             assert "model.json" in str(exc)
         else:
             raise AssertionError("tampered committed model artifact was accepted")
-
-
-def test_world_own_data_route_preserves_ast_observability():
-    from engine.knowledge_tables import KnowledgeTableQuery
-
-    class FakeOwnPlanner:
-        @staticmethod
-        def ingest(tables):
-            return tables, []
-
-        @staticmethod
-        def schema(tables, fks):
-            return [], {}, {}
-
-        @staticmethod
-        def serve(tables, question):
-            return {
-                "sql": 'SELECT "Name" FROM "people"',
-                "result": {"columns": ["Name"], "rows": [["Alice"]]},
-                "error": None,
-                "ast": "SelectQuery(...)",
-                "candidate_count": 7,
-                "evidence": ["the Name of every person"],
-                "features": {"rank": 0.0},
-                "selection": {"pool_size": 7, "selected": 0},
-                "read_as": "the Name of every person",
-                "calculations": [{"specification": "ratio", "status": "satisfied"}],
-                "model": "typed planner",
-            }
-
-    class HermeticKnowledgeTableQuery(KnowledgeTableQuery):
-        def __init__(self):
-            self.q11 = FakeOwnPlanner()
-
-        @staticmethod
-        def route(table):
-            return {}
-
-        @staticmethod
-        def read_op_all(question, schema):          # the encoder's reading in serving (EncoderQuery): no aggregate here
-            return None
-
-        @staticmethod
-        def column_dims(schema, table_name):
-            return {}
-
-        @staticmethod
-        def meaning_filter(question, routes):
-            return None
-
-        @staticmethod
-        def _own_value_matches(question, tables):
-            return []
-
-        @staticmethod
-        def world_target(question, routes):
-            return None
-
-        @staticmethod
-        def _debug_input(*args):
-            return {}
-
-    response = HermeticKnowledgeTableQuery().serve([PEOPLE], "list person names")
-
-    assert response["planner"] == {
-        "ast": "SelectQuery(...)",
-        "candidate_count": 7,
-        "evidence": ["the Name of every person"],
-        "features": {"rank": 0.0},
-        "selection": {"pool_size": 7, "selected": 0},
-    }
-    assert response["model"] == "typed planner"
-    assert response["calculations"] == [{"specification": "ratio", "status": "satisfied"}]
-    # The reply says how the readers read the question from this record.
-    assert response["read_as"] == "the Name of every person" and "fallback" not in response
-
-
-def test_world_target_uses_the_synced_iso_currency_column():
-    from engine.knowledge_tables import KnowledgeTableQuery
-
-    query = KnowledgeTableQuery.__new__(KnowledgeTableQuery)
-    query.words = {
-        "country": {
-            "key": "qid",
-            "columns": ["qid", "name", "continent", "currency"],
-            "links": [],
-        },
-    }
-
-    target = query.world_target(
-        "total amount by currency",
-        {("sales", "country"): "country"},
-    )
-
-    assert target == {
-        "table": "country",
-        "col": "currency",
-        "affinity": "TEXT",
-        "path": [{
-            "left_table": "sales",
-            "left_col": "country",
-            "right_table": "country",
-            "right_col": "qid",
-        }],
-        "word": "currency",
-    }
 
 
 def test_schema_graph_preserves_zero_padded_source_codes():
@@ -2608,8 +2444,7 @@ def test_the_guard_reads_keywords_outside_quoted_names_and_literals():
 
 
 def test_one_question_is_answered_once_per_request():
-    """The routing probe and the delegate ask the one selection the same question in one
-    request: its Decisions calls are made once (engine/prepared.py RequestDatabase.answered). A new request asks again;
+    """Two asks of the one selection with the same question in one request: its Decisions calls are made once (engine/prepared.py RequestDatabase.answered). A new request asks again;
     the workbook's preparation is kept across requests (prepared_workbook)."""
     from engine.prepared import scratch_database
     from tests.test_answer import FakeTransport, _use_fake_reader, _with_transport
@@ -2681,6 +2516,8 @@ def test_an_uploaded_sheets_grid_keeps_its_structure():
 
 
 TESTS = [
+    test_without_a_key_head_the_decisions_api_decides_every_key,
+    test_key_meaning_is_read_on_bge_m3s_scale,
     test_a_longest_run_renders_alone_and_counts_unbroken_runs,
     test_the_selection_is_the_decisions_paths_listed_candidates,
     test_an_answer_very_likely_wrong_is_served_at_once_and_owed_its_retry,
@@ -2752,7 +2589,6 @@ TESTS = [
     test_arithmetic_expression_sum_renders_and_executes,
     test_arithmetic_division_preserves_real_semantics,
     test_currency_conversion_query_executes_end_to_end,
-    test_world_aggregate_currency_binding_is_typed_and_unambiguous,
     test_arithmetic_expression_validation,
     test_date_ranges_lists_and_quarters_filter_one_span,
     test_the_coverage_gate_reads_the_months_a_query_compares,
@@ -2761,9 +2597,6 @@ TESTS = [
     test_number_used_as_a_column_label_is_not_a_count_request,
     test_a_number_that_ends_a_fields_name_asks_for_the_field,
     test_literals_are_escaped_by_renderer,
-    test_world_path_money_noun_naming_the_table_sums_its_money_column,
-    test_world_path_reads_quantity_superlatives_and_counted_measures,
-    test_operator_readout_never_reads_an_aggregate_off_a_closed_class_word,
     test_one_surrogate_key_rule_names_keys_not_measures_or_codes,
     test_soft_prediction_budget_does_not_abandon_work,
     test_recursive_ast_scalar_subquery_executes,
@@ -2772,8 +2605,6 @@ TESTS = [
     test_spider_comparison_keeps_nonfinite_spellings_as_stable_text,
     test_shared_spider_evaluation_contract,
     test_weight_manifest_detects_tampered_bundle,
-    test_world_own_data_route_preserves_ast_observability,
-    test_world_target_uses_the_synced_iso_currency_column,
     test_schema_graph_resolves_normalized_foreign_key_names,
     test_spider_evaluator_does_not_count_all_errors_as_answered,
     test_the_table_a_list_names_after_its_items_by_its_last_word_owns_them,

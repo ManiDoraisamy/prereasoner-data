@@ -83,7 +83,7 @@ resource "google_cloud_run_v2_service" "chat" {
     # I/O-bound (calls Gemini + the engine), unlike the model-locked engine, so a higher
     # per-instance concurrency is appropriate. Calls share one in-process HTTP client per turn.
     max_instance_request_concurrency = 20
-    timeout                          = "300s" # a multi-hop tool loop can run tens of seconds
+    timeout                          = "3600s" # a turn waits for the engine's longest reply (engine/request_deadline.py) and the model's rounds
 
     containers {
       image = var.chat_image

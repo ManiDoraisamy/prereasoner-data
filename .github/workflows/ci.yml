@@ -42,6 +42,7 @@ jobs:
           python -m pip_audit -r requirements-ci.lock.txt
           python -m pip_audit -r orchestrator/requirements.lock.txt
           python -m pip_audit -r requirements.lock.txt
+          python -m pip_audit -r requirements-bge-m3.lock.txt
           python -m pip_audit -r training/requirements.lock.txt
           python -m pip_audit -r db/sync/requirements-core.lock.txt
           python -m pip_audit -r db/sync/requirements.lock.txt

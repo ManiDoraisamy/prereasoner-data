@@ -1,20 +1,18 @@
 ---
 license: apache-2.0
 base_model:
-  - Qwen/Qwen2.5-0.5B
-library_name: peft
+  - BAAI/bge-m3
 tags:
-  - text-to-sql
   - table-question-answering
-  - lora
 ---
 
 # Prereasoner Runtime Weights
 
 This repository contains the public, manifest-pinned runtime weights for
 [Prereasoner](https://github.com/ManiDoraisamy/prereasoner-data), an interpretable
-table-question-answering system. The bundle's learned components produce semantic evidence: named
-coordinates for columns and question words, and the typed column head's type scores. Deterministic
+table-question-answering system. The bundle's learned components produce semantic evidence: the typed column
+head's type scores and the knowledgebase's word vectors, both on stock bge-m3, which Prereasoner's Option 2 serves
+(`VECTORS=bge-m3`); its Option 1 serves no model of its own. Deterministic
 code owns query construction, joins, calculation verification, rendering, and execution. No model in
 this bundle writes SQL, and the bundle is not a standalone text-to-SQL model.
 
@@ -36,18 +34,15 @@ the complete bundle, and only then installs it.
 
 | File | Purpose |
 |---|---|
-| `encoder.pt` | State dictionary for the relational semantic readout |
-| `encoder_meta.pt` | Readout allocation and constructor configuration |
-| `qwen_lora/adapter_model.safetensors` | LoRA adapter for `Qwen/Qwen2.5-0.5B` |
-| `qwen_lora/adapter_config.json` | PEFT adapter configuration |
-| `anchor_assignment.npz` | Calibrated named-dimension thresholds |
-| `primitives.npz` | Learned primitive-composition head |
 | `kb_table_head.npz` | Typed column head: which of the knowledgebase's 54 user-defined types a column holds, on stock bge-m3 |
 | `kb_words/vectors.npy`, `kb_words/scale.npy`, `kb_words/words.json` | bge-m3 vectors (int8) of every distinct knowledgebase word, a block a table, with each table's calibrated floor |
 
 The source repository contains the small calibration, taxonomy, and manifest artifacts.
-The base Qwen model is downloaded separately from its publisher. `python -m engine.fetch_weights`
-downloads only the files the source manifest lists. Revisions published while the trained own-data
+Stock bge-m3 is downloaded separately from its publisher. `python -m engine.fetch_weights`
+downloads only the files the source manifest lists. Revisions published before 2026-12-13 also hold the Qwen
+encoder's files (`qwen_lora/`, `encoder.pt`, `encoder_meta.pt`, `anchor_assignment.npz`, `primitives.npz`), which
+read questions for a composed-view planner and world routes Prereasoner no longer has; the manifest no longer lists
+them and no code loads them. Revisions published while the trained own-data
 readers served, including the one the current manifest pins, also hold their files under `readers/`
 (XLM-R schema-item, reading and re-scoring models and their choice). The Decisions path replaced
 those readers on 2026-11-20: the manifest no longer lists them, the fetcher does not download them,
@@ -56,8 +51,7 @@ adapter (`sql_proposer/`) was removed from this repository on 2026-10-02 and rem
 
 ## Model Boundary
 
-The encoder adapter emits embeddings and named coordinates for the structural intent of composition and
-world questions; no served code reads its 71 property-named coordinates. The typed column head names
+The typed column head names
 the knowledgebase table a column may hold, but no score can authorize a table, join, calculation, or answer:
 a column joins only when half or more of its distinct cells are words of that table. Own-data questions take the Decisions path, which uses no file in this bundle: stock bge-m3
 (pinned by hash in the source manifest) and the engine's word reader shortlist what a question may mean,

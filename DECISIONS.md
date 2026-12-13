@@ -5,6 +5,98 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Two vector sources by one setting, and no model of ours in Option 1: the world routes, the Qwen encoder, bge-small and spaCy are removed (owner, 2026-12-13)
+
+The owner set two options (2026-12-13): Option 1 goes live with Gemini's vectors, the Decision API and Neon, and no
+model of ours, the typed head included; Option 2, once there is traction, is bge-m3 and the typed head on a GPU. One
+setting chooses between them, `VECTORS` (`engine/config.py`; `infra/variables.tf` `vectors`): `gemini-embedding-2`, the
+default, or `bge-m3`. It is kept on the private branch until Google launches Decision 2.
+
+Option 1 serves no model of its own, so every model only the world routes read went with them, in one change:
+
+- **The world routes.** `engine/knowledge_compose.py` (the composed host), `engine/compose.py`, `engine/primitives.py`,
+  `engine/joins.py`, `engine/primitive_head.py`, `engine/routing.py` (`route`, `compose_owns`, `reader_decides`),
+  `engine/resolve_base.py`, `engine/fk_edges.py`, `engine/deterministic/compose.py` and `engine/deterministic/world.py`,
+  and the world planner's own `serve` in `engine/knowledge_tables.py`. Every question is the reader's: the one
+  selection (`engine/tables.py` `TableQuery.select_query`) over the workbook the request's links connect
+  (`engine/knowledge_bridges.py` `link_request`, registered by `engine/knowledge.py` `KnowledgeReasoner._serve`), or a
+  compound question's decomposition (`KnowledgeReasoner._serve_decomposition`). Kept: the links, the tables'
+  preparations, the column routes (`engine/knowledge_query.py` `_route_table`), the cell resolvers, the freshness read
+  and the typing evidence.
+- **The Qwen encoder** (`engine/encoder.py`, `engine/encoder_model.py`, `engine/encoder_overlay.py` `EncoderQuery`; the
+  bundle's `encoder.pt`, `encoder_meta.pt`, `anchor_assignment.npz`, `primitives.npz`, `qwen_lora/`), which read a
+  question's operator and a column's structure for the world routes and the planner's schema, and its training
+  pipeline (`training/props/`, `training/train/`, `training/anchor/`, the Qwen route calibration and the
+  `training/lib` modules only they imported, `engine/data/alloc.json`, `families.json`, `props_thr.json`).
+- **bge-small** (`engine/embeddings.py` `Embedder`, the city vectors in `engine/prepared.py`), which matched fuzzy
+  question words for the world routes, and `db/sync`'s writer of `words.embedding` (`db/sync/_embed.py`; the column
+  stays in the schema, unwritten and unread).
+- **spaCy** (`en_core_web_md`), the coverage check's tagger and the grain check's phrase reader; the expansion splits
+  phrases on punctuation and conjunctions (`engine/sql_expansion.py` `PHRASE_BREAKS`).
+
+What the world routes answered, re-homed:
+
+- **A conversion into a stated currency** is the reader's: the connected workbook's converted columns
+  ("amount → USD", `engine/program/connected.py`) carry the currency as their unit, and a chosen query that reads its
+  amounts in that unit realizes the conversion (`engine/tables.py` `converted`); the currency evidence, the answer's
+  currency, the rate and date trail and the ECB table's freshness warning (`KnowledgeQuery.serve`) are kept.
+- **The planner's schema** is read from the cells alone (`TableQuery._schema`): the decomposition's leaves and the
+  measure refusal need no model.
+- **"Total budget in Africa"** over a sheet with no African row: no line reaches Africa, so no reading the decoder
+  builds names it; the likeliest ("the total of budget", 113,000) is held very likely wrong (9%) and the retry it is owed
+  answers 0, Neon's, where main's world route said no row matches. This is the outcome not kept on 2026-12-09 (the
+  engine's answer giving way to Neon's); with the world routes deleted it stays until the decoder reads a value of a
+  knowledgebase column that no line holds. The demo's expectation is the CSV's total, 0. An aggregate the decoder
+  builds over no row still says at once that no row matches (`engine/knowledge_query.py` `empty_answer`).
+- **The rows an answer leaves out** because the cell its link reads matched nothing are named: "1 of 23 source rows
+  could not be matched (Brussels (a city in Germany)) and was excluded" (`engine/program/connected.py` `unmatched`,
+  from each column a place or entity link reaches that the decided program reads; `Catalog.starts`).
+- **The trail of a conversion** is the reading's own: its filter holds each line's amount in the target currency,
+  badged as the European Central Bank's, and the place it reaches, badged as Wikidata's; the world route's per-line
+  rate column and its streamed resolution slides are gone with it.
+- **Nearby places** ("cities near Paris") are not answered: no column the links add holds a distance.
+
+**Packaging.** `requirements.txt` is Option 1's (no torch, transformers, peft, accelerate or spaCy);
+`requirements-bge-m3.txt` adds Option 2's stack, locked for the CPU (`requirements-bge-m3.lock.txt`) and for a GPU
+(`requirements-gpu.lock.txt`, the same pins with torch's CUDA build). The Dockerfile builds either by `ENGINE_LOCK` and
+bakes bge-m3 only for Option 2; its entrypoint checks the files `weights_manifest.json` pins. Option 1's engine serves
+on 4 vCPU and 8Gi (`infra/main.tf`), and the build gates run its image at that size.
+
+**Option 1's vectors.** Gemini Embedding 2 at 768 dimensions (`engine/llm.py` `embed`, gzip responses) reads every
+own-data question's stock reading, the request's text cells and the knowledgebase's 559,692 words (`kb_words/`, re-encoded
+and their floors recalibrated by `training/kb_tables/calibrate.py`; a table where no floor keeps 95% precision, city,
+school and street, takes only exact names by meaning and leaves the rest to the Decisions API). With no head in its
+bundle, the Decisions API names every column's type (`KbColumns.named`) and decides every key (`engine/relations.py`
+`discover_fks`).
+
+- **One scale for similarities.** The decoder's cuts and the key layer's meaning floors were set on bge-m3's cosines;
+  Gemini's sit higher (Paris and Berlin 0.857), so its readings listed extra filters ("visits per department" read
+  "where No Show is N"; messy 1 won, 4 lost). A source's similarity is read on bge-m3's scale through a monotone quantile
+  map fitted on 19,950 paired stock-reading similarities of 160 dev questions (`training/vectors/scale.py`, the one
+  writer of `engine/data/stock_scale.json`; Spearman 0.535 between the sources, mean gap 0.165 raw and 0.037 mapped); the
+  calibration's default floor is read through its inverse.
+- **The key question shows the rows that name each other.** Its state showed each table's first eight rows: orders
+  naming products 4,950 to 5,000 beside 5,001 products showed products 0 to 7, and the API took no key though the
+  products hold every value the orders name. A candidate parent now shows first its rows holding the values of the
+  child's shown rows, as the key compares them once their format is set aside (`decide_keys`, `shown`).
+- **No question is cut short.** `engine/request_deadline.py` SECONDS 240 -> 3,500 and both services' Cloud Run timeout
+  3,600 s (`infra/main.tf`, `infra/orchestrator.tf`): a large workbook's first question reads every cell (owner,
+  2026-12-13: no caps or sampling to meet a time limit).
+
+**Measured (2026-12-13, Decision 2, private).** The dev replay on the final code against Decision 2's references
+(6b29f180): first answers right 1,124 of 1,342 against 1,121 (19 won, 16 lost; messy 112 against 114, WTQ 246/245,
+DataBench 272/271, fresh dev 494/491); built 1,194 against 1,191; the demo set with live links 87 of 91 (87). Wrong
+answers served with no warning 47 against 43 under the formula in place, which warns 126 answers where the references
+warn 135; at 135 warned, 42 against 43, and right answers warned 58 against 61. The mark formula is not refitted: at the
+count of each mark the promoted formula was scored at, a refit on Option 1's answers scores out of fold 49 wrong
+unwarned, 8 right retried and 65 right warned against its 52, 7 and 65, and the promotion gate rejects it. The public
+test sets through the served entry (run opt1b-20261213) against production's (2026-12-05-605293b5, Decision 1 and
+bge-m3), served answers right: WikiTableQuestions test 830 of 1,000 against 796 (first answers 794 against 764),
+HiTab test 418 of 500 against 393 (413 against 378), DataBench test 356 against 351 on the 421 questions whose tables the
+product accepts (344 against 338); wrong answers served with no warning 177 against 196 over the three. DataBench's
+TripAdvisor (29 questions, a 23.3 MB table) is over the 8,000,000 characters a table may hold: production's 371 of 450
+counted it before the set's check read characters (2026-12-10).
+
 ## The GPU switch: the same engine on an RTX Pro 6000 by its deploy settings alone (owner, 2026-12-13)
 
 The owner chose CPU now and a GPU once traction pays for it, one engine either way, and asked for the switch to be ready

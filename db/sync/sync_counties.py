@@ -13,7 +13,7 @@ municipality of Puerto Rico), that holds a county's FIPS 6-4 code (P882; the cod
 statistical areas) and is not dissolved: its label (NAME_LANGUAGES, never its id), its country (P17), the state it lies
 in (its P131 that is a U.S. state, else another P131) and its inception. Only columns the table already has are
 written, a row the table already holds is left as it is, and each new row's word is registered as every typed table's
-rows are (sync_entity.register_words: its name, its key, its bge-small vector, its qid). Thirty counties are named
+rows are (sync_entity.register_words: its name, its key, its qid). Thirty counties are named
 Washington County: a name two entities share is one word a county, read as serving reads any shared name. A full run
 of sync_entity for the table's type drops the table and writes its own sample again: run this after one. The word
 vectors serving matches cells by are built from the words afterwards (training/kb_tables: export, vectors, calibrate,

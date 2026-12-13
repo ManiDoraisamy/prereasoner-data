@@ -1,16 +1,15 @@
 """Hermetic tests of the request-contract helpers the engine keeps (engine/query_contract.py: unreadable cells and
-operands, the Coverage certificate) and of the own-data adapters that carry the planner's records into a reply."""
+operands, the Coverage certificate) and of the request's answer that carries the planner's records into a reply
+(engine/knowledge_query.py KnowledgeQuery.serve: the unreadable-measure refusal, the calculations' clarification and
+the empty aggregate's mark)."""
 from engine.sql_schema import SchemaGraph
-from tests.test_sql_ast import _hermetic_planner, _request
 
 
-def test_model_numeric_prediction_does_not_erase_notes_or_formula_errors():
-    import numpy as np
+def test_a_note_or_formula_error_keeps_a_column_text():
+    """The planner's schema types a column from its cells alone (engine/tables.py TableQuery.schema): a formula error
+    among the amounts keeps the column text, and the cell is kept as written."""
     from engine.tables import TableQuery
     planner = TableQuery()
-    planner.dims = [{"name": "is_num", "family": "struct", "dim_id": 0}]
-    planner._encode = lambda names: np.ones((len(names), 1))
-    planner._layers = lambda units, encoded: [encoded]
     schema, _, _ = planner.schema([{"name": "orders", "columns": ["amount", "units"],
                                    "rows": [[10, 2], ["#DIV/0!", 3]]}], [])
     assert schema[0]['affinity'] == 'TEXT'
@@ -33,23 +32,13 @@ def test_final_results_keep_more_than_fifty_rows():
     program = Show('t0', (Col('t0', 0),), listing=True)
     query = to_query(program, catalog)
     rows = tuple((i,) for i in range(1000))
-    planner = _hermetic_planner()
+    from engine.tables import TableQuery
+    planner = TableQuery()
     planner.select_query = lambda question, tables: PoolSelection(
         (ScoredQuery(query, render_query(query), 0.9, ('the different Amount on "orders"',)),), (0,), 0, 0.9,
         programs=(program,), rows=(rows,), catalog=catalog)
     result = planner.serve([table], 'show Amount')
     assert result['valid'] and result['result']['rows'] == table['rows'], result['result']['rows'][:3]
-
-
-def test_world_coverage_keeps_unicode_constraints():
-    from unittest.mock import patch
-    from engine.knowledge_query import KnowledgeQuery
-    owner = object.__new__(KnowledgeQuery)
-    schema = [{'table': 'orders', 'name': 'Amount', 'affinity': 'REAL', 'values': [100]}]
-    with patch.object(owner, '_phrase_qids', return_value={}), patch.object(owner, '_word_qid', return_value=None), \
-            patch.object(owner, '_best_world_entity', return_value=None):
-        assert '東京' in owner._uncovered('total Amount for 東京', schema, 'SELECT SUM(Amount) FROM orders')
-        assert '東京' not in owner._uncovered('total Amount for 東京', schema, "SELECT SUM(Amount) FROM orders WHERE city='東京'")
 
 
 def test_rate_magnitude_cannot_invent_its_unit():
@@ -73,76 +62,149 @@ def test_long_headers_that_differ_at_the_end_stay_two_fields():
     assert '[Speed]' in names[1] and '[Support]' in names[2], names
 
 
-def test_own_data_adapter_preserves_calendar_proof_and_selection():
-    """KnowledgeTableQuery's own-data branch carries the planner's coverage certificate and selection record into the
-    reply as the planner made them, and cannot manufacture a certificate the planner did not give."""
-    from types import SimpleNamespace
-    from engine.knowledge_tables import KnowledgeTableQuery
-    from engine.query_contract import Coverage
-    tables=[{'name':'responses','columns':['submitted','budget'],
-             'rows':[['2026-08-11',18000],['2026-08-15',4000]]}]
-    planner=_hermetic_planner()
-    _,fks,sch,_=_request(planner,tables)
-    for question,sql in (
-        ('How many leads were submitted after August 10, 2026?',
-         "SELECT COUNT(submitted) FROM responses WHERE submitted >= '2026-08-11'"),
-        ('What is the total budget from August 11 to August 15, 2026?',
-         "SELECT SUM(budget) FROM responses WHERE submitted >= '2026-08-11' AND submitted < '2026-08-16'"),
-    ):
-        proof=Coverage(True).record()
-        assert proof['complete']
-        for carried in (proof,{'complete':False,'violations':['missing date']}):
-            response={'sql':sql,'coverage':carried,'selection':{'selected':0}}
-            adapter=KnowledgeTableQuery.__new__(KnowledgeTableQuery)
-            adapter.q11=SimpleNamespace(ingest=lambda t:(t,[]),schema=lambda n,f:(sch,{},{}),serve=lambda *a:response)
-            adapter.route=lambda t:{};adapter.column_dims=lambda s,n:{};adapter.read_op_all=lambda q,s:None
-            adapter._currency_conversion_binding=lambda *a:None;adapter._world_rate_binding=lambda *a:None
-            adapter._own_value_matches=lambda *a:[];adapter.meaning_filter=lambda *a:None
-            adapter.world_target=lambda *a:None;adapter._debug_input=lambda *a:{}
-            actual=adapter.serve(tables,question)
-            assert actual['coverage']==carried and actual['selection']==response['selection']
-    adapter.q11.serve=lambda *a:{'sql':sql}
-    assert 'coverage' not in adapter.serve(tables,question), 'an absent proof cannot be manufactured'
-
-
-def test_the_coverage_gate_passes_an_error_through():
-    """Production, 2026-10-05: the planner served nothing for "keyword volume for home inspection checklist", and
-    the coverage gate read its error against no SQL. Every word was dropped, one named a world entity, and the reply
-    became "Which interpretation should I use?" with nothing to choose. An error has no query to check."""
+def _answered(response, tables, question):
+    """KnowledgeQuery.serve over the own-data path's ``response`` (engine/tables.py TableQuery.serve stood in)."""
     from unittest.mock import patch
-    from engine.entities import EntityQuery
     from engine.knowledge_query import KnowledgeQuery
+    from engine.tables import TableQuery
+    owner = object.__new__(KnowledgeQuery)
+    with patch.object(owner, "ingest", return_value=(tables, [])), \
+            patch.object(owner, "schema", return_value=([], {}, {})), \
+            patch.object(KnowledgeQuery, "_measure_refusal", return_value=None), \
+            patch.object(TableQuery, "serve", return_value=dict(response)):
+        return owner.serve(tables, question)
+
+
+def test_the_requests_answer_carries_the_planners_proof_and_selection():
+    """KnowledgeQuery.serve carries the planner's coverage certificate and selection record into the reply as the
+    planner made them, and cannot manufacture a certificate the planner did not give."""
+    from engine.query_contract import Coverage
+    tables = [{'name': 'responses', 'columns': ['submitted', 'budget'],
+               'rows': [['2026-08-11', 18000], ['2026-08-15', 4000]]}]
+    question = 'What is the total budget from August 11 to August 15, 2026?'
+    sql = "SELECT SUM(budget) FROM responses WHERE submitted >= '2026-08-11' AND submitted < '2026-08-16'"
+    proof = Coverage(True).record()
+    assert proof['complete']
+    for carried in (proof, {'complete': False, 'violations': ['missing date']}):
+        response = {'sql': sql, 'result': {'columns': ['total'], 'rows': [[22000]]}, 'coverage': carried,
+                    'selection': {'selected': 0}}
+        actual = _answered(response, tables, question)
+        assert actual['coverage'] == carried and actual['selection'] == response['selection'], actual
+        assert actual['result'] == response['result'] and actual['sql'] == sql
+    assert 'coverage' not in _answered({'sql': sql}, tables, question), 'an absent proof cannot be manufactured'
+
+
+def test_an_error_passes_through():
+    """Production, 2026-10-05: the planner served nothing for "keyword volume for home inspection checklist", and a
+    wording gate read its error against no SQL and asked "Which interpretation should I use?" with nothing to choose.
+    An error has no query to check: it reaches the reply as the planner gave it."""
     question = 'keyword volume for home inspection checklist'
-    error = {'question': question, 'sql': None, 'result': None, 'error': 'planner: no executable AST candidate'}
     tables = [{'name': 'Checklist', 'columns': ['Keyword', 'Avg. monthly searches'],
                'rows': [['home inspection checklist', 5000]]}]
-    owner = object.__new__(KnowledgeQuery)
-    with patch.object(owner, 'ingest', return_value=(tables, [])),             patch.object(owner, 'schema', return_value=([{'table': 'Checklist', 'name': 'Keyword'}], {}, {})),             patch.object(owner, 'read_op_all', return_value=('SUM', 'Checklist', 'Avg. monthly searches')),             patch.object(owner, '_nongeo_plan', return_value=None),             patch.object(EntityQuery, 'serve', return_value=dict(error)),             patch.object(owner, '_uncovered', return_value=['volume']),             patch.object(owner, '_clarify', return_value=None),             patch.object(owner, '_word_qid', return_value='Q39297'):
-        served = owner.serve(tables, question, schema='conversation')
-    assert served == error, served
+    served = _answered({'sql': None, 'result': None, 'error': 'planner: no executable AST candidate'}, tables, question)
+    assert served['error'] == 'planner: no executable AST candidate' and not served.get('clarify'), served
+    assert 'check' not in served, served
 
 
-def test_the_own_data_adapter_carries_a_clarification():
+def test_the_requests_answer_carries_a_clarification():
     """The planner's clarification (since 2026-11-21 only the retry's word that the sheet cannot answer the question,
-    engine/retry.py) reaches the reply through the own-data branch of KnowledgeTableQuery.serve, which copies the
-    planner's keys it knows, the reading's read-as line among them."""
-    from types import SimpleNamespace
-    from engine.knowledge_tables import KnowledgeTableQuery
+    engine/retry.py) reaches the reply through KnowledgeQuery.serve, which copies the planner's keys it knows, the
+    reading's read-as line among them."""
     asked = {'sql': None, 'result': None, 'error': None, 'clarify': True, 'dropped': [],
              'read_as': 'the total Avg. monthly searches of the Keyword home inspection checklist',
              'reason': ("I read this as “the total Avg. monthly searches of the Keyword home inspection checklist”, "
                         "but I'm not confident that is what you asked. Ask again with the column names as your "
                         "sheet spells them.")}
-    adapter = KnowledgeTableQuery.__new__(KnowledgeTableQuery)
-    adapter.q11 = SimpleNamespace(ingest=lambda t: (t, []), schema=lambda n, f: ([], {}, {}), serve=lambda *a: asked)
-    adapter.route = lambda t: {}; adapter.column_dims = lambda s, n: {}; adapter.read_op_all = lambda q, s: None
-    adapter._currency_conversion_binding = lambda *a: None; adapter._world_rate_binding = lambda *a: None
-    adapter._own_value_matches = lambda *a: []; adapter.meaning_filter = lambda *a: None
-    adapter.world_target = lambda *a: None; adapter._debug_input = lambda *a: {}
-    served = adapter.serve([{'name': 'Checklist', 'columns': ['Keyword'], 'rows': []}],
-                           'keyword volume for home inspection checklist')
+    served = _answered(asked, [{'name': 'Checklist', 'columns': ['Keyword'], 'rows': []}],
+                       'keyword volume for home inspection checklist')
     assert {key: served.get(key) for key in ('clarify', 'reason', 'read_as', 'error')} == {
         key: asked[key] for key in ('clarify', 'reason', 'read_as', 'error')}, served
+
+
+def _aggregate(rows, functions=("SUM",), columns=("sum",)):
+    """The own-data path's answer as KnowledgeQuery.serve receives it: the typed planner has published aggregate
+    evidence in ``computation``."""
+    return {"sql": "SELECT SUM(...)", "result": {"columns": list(columns), "rows": rows},
+            "read_as": "the total budget of the rows in Africa",
+            "check": {"state": "decided", "level": "very_likely_correct", "confidence": 0.93},
+            "computation": {"verified": True, "source": "typed_ast", "branches": [
+                {"outputs": [{"numeric": True, "aggregate_functions": list(functions)}]}]}}
+
+
+def test_an_aggregate_over_no_row_says_no_row_matches():
+    """Regression for an OBSERVED silent wrong answer (2026-09-08). SUM over an empty relation is one all-NULL row,
+    which rendered as [['']] and was returned as if it were an answer: 'total budget in Africa' on a dataset with no
+    African row. The engine says at once that no row matches, naming the aggregate in the person's words
+    (engine/knowledge_query.py empty_answer), its own answer rather than a retry's."""
+    tables = [{"name": "leads", "columns": ["country", "budget"], "rows": [["France", 100]]}]
+    served = _answered(_aggregate([[""]]), tables, "total budget in Africa")
+    assert served.get("clarify") is True and served.get("result") is None, served
+    assert served["model"] == "engine - clarify (the query matched no rows)", served
+    reason = served["reason"]
+    assert "no total" in reason and "SUM" not in reason, reason
+
+
+def test_real_aggregates_and_plain_selects_keep_their_mark():
+    """The no-rows word is narrow: only an ALL-empty single row whose every output is typed as an aggregate. A real
+    total, a genuine zero COUNT, a plain SELECT, and a multi-row result are served with the mark the choice gave them."""
+    tables = [{"name": "leads", "columns": ["country", "budget"], "rows": [["France", 100]]}]
+    unchanged = {
+        "a real total": (_aggregate([[113000]]), "total budget"),
+        "a genuine zero count": (_aggregate([[0]], functions=("COUNT",), columns=("count",)), "how many leads in Africa"),
+        "a multi-row aggregate": (_aggregate([[1], [2]]), "budget by country"),
+        "a plain select of an empty cell": ({**_aggregate([[""]]), "computation": {"branches": [
+            {"outputs": [{"aggregate_functions": []}]}]}}, "the remark for Bo"),
+        "a payload with no computation": ({**_aggregate([[""]]), "computation": None}, "x"),
+    }
+    for label, (payload, question) in unchanged.items():
+        served = _answered(payload, tables, question)
+        assert served["check"] == payload["check"], f"{label} must keep its mark, got {served['check']}"
+
+
+def test_a_sheets_title_is_no_column_for_the_unreadable_measure_refusal():
+    """The refusal of a total over a column holding a cell that is no number names a column of the request's first
+    line. On a sheet whose first line is its title, that "column" is the title and the cells under it are the
+    sheet's labels: "which state had the highest monthly average number of total TANF recipient families" was
+    refused naming the 59 states under "TANF: Total Number of Families" (fresh dev as served, 2026-11-28). The
+    refusal stands only where the sheet compiler names a column so; a real column of text amounts is still one."""
+    from engine.knowledge_query import KnowledgeQuery
+    from engine.tables import normalize_tables
+
+    titled = normalize_tables([{"name": "TFam", "columns": ["TANF: Total Number of Families", "", "", ""], "rows": [
+        ["Fiscal Year 2023", "", "", ""], ["State", "Oct-22", "Nov-22", "Average FY 2023"], ["U.S. Totals", 300, 320, 310],
+        ["Alabama", 100, 110, 105], ["Alaska", 90, 95, 92.5], ["Arizona", 110, 115, 112.5]]}])
+    assert not KnowledgeQuery._compiled_column(titled, "TANF: Total Number of Families")
+    assert KnowledgeQuery._compiled_column(titled, "State") and KnowledgeQuery._compiled_column(titled, "average fy 2023")
+    plain = normalize_tables([{"name": "orders", "columns": ["city", "amount"], "rows": [["Paris", "12 EUR"], ["Lyon", 5], ["Nice", 7]]}])
+    assert KnowledgeQuery._compiled_column(plain, "amount"), "a text amount under its own header is still refused by name"
+
+
+def test_a_total_over_withheld_cells_is_answered_not_refused():
+    """The never-read set's read (2026-12-10) asked 23 of 1,774 questions back with "the named measure is not numeric".
+    US government sheets withhold values with cells that hold no digit ("(D)", "Suppressed"; fresh dev's 172 workbooks
+    hold 37,047 in their columns of numbers). One makes the planner's column text, and the total was refused although
+    the reader reads the sheet compiler's column of numbers, which sets such cells apart. Where no cell of a column of
+    that name holds a figure, the refusal is not made. A figured cell, on the same tab or on another tab's column of
+    the same name, still refuses."""
+    from engine.knowledge_query import KnowledgeQuery
+    from engine.tables import normalize_tables
+
+    def sheet(california, name="establishments"):
+        return {"name": name, "columns": ["State", "Establishments", "Employees"], "rows": [
+            ["Alabama", "1,204", "35,120"], ["Alaska", "(D)", "4,410"], ["Arizona", "2,310", "61,045"],
+            ["Arkansas", "877", "Suppressed"], ["California", california, "402,118"], ["Colorado", "2,005", "55,780"]]}
+
+    def refusal(sheets, question):
+        norm = normalize_tables(sheets)
+        return KnowledgeQuery._measure_refusal(norm, question, SchemaGraph.from_tables(norm, ()))
+
+    total, average = "What is the total establishments across all states?", "What is the average employees per state?"
+    withheld = [sheet("12,450")]
+    assert refusal(withheld, total) is None and refusal(withheld, average) is None
+    # Contrast on the same sheet: a cell holding a figure is an amount the total would leave out.
+    assert "11800" in refusal([sheet("118 (accounting says 11800)")], total)
+    # Two tabs with a column of the name: the refusal reports the first one's cells, and the second's figure refuses.
+    assert refusal([sheet("12,450"), sheet("118 (accounting says 11800)", "establishments 2025")], total)
 
 
 def test_a_named_amount_with_a_cell_that_is_no_number_is_refused_naming_the_cell():

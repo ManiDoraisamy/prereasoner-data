@@ -4,7 +4,6 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 from engine.dataset_semantics import synthetic_currency_column
-from engine.knowledge_compose import _trace_view
 from engine.provenance import ProvenanceContext
 
 
@@ -145,20 +144,6 @@ def test_a_computed_quantity_is_marked_and_a_derived_key_is_not():
     assert records[3]["kind"] == "input"
     view = context.decorate_view({"op": "group_agg", "columns": ["amount", "total"], "rows": []})
     assert [record.get("measure", False) for record in view["column_provenance"]] == [False, True]
-
-
-def test_trace_view_preserves_server_authored_lineage():
-    view = {
-        "name": "calculated", "op": "convert", "label": "calculated", "sql": "SELECT 1",
-        "columns": ["converted"], "rows": [["3.30"]],
-        "source_release_id": "ecb-2026-09-05",
-        "column_provenance": [{"kind": "derived", "source": "Prereasoner"}],
-        "internal": "must not cross the trace boundary",
-    }
-    streamed = _trace_view(view)
-    assert streamed["source_release_id"] == "ecb-2026-09-05"
-    assert streamed["column_provenance"] == view["column_provenance"]
-    assert "internal" not in streamed
 
 
 def test_world_join_prefers_the_registered_publisher_over_a_wikidata_fallback():
@@ -481,7 +466,6 @@ TESTS = [
     test_http_and_stream_paths_emit_the_same_provenance_shape,
     test_result_uses_typed_expression_even_when_alias_matches_input_column,
     test_a_computed_quantity_is_marked_and_a_derived_key_is_not,
-    test_trace_view_preserves_server_authored_lineage,
     test_world_join_prefers_the_registered_publisher_over_a_wikidata_fallback,
     test_asserted_currency_column_is_conversation_provenance,
 ]

@@ -644,51 +644,6 @@ def test_sync_connection_credentials_override_serving_credentials():
     }
 
 
-def test_embed_missing_embeds_only_the_rows_without_an_embedding():
-    """366,582 knowledgebase."words" rows (non-geo labels: banks, universities, schools and more) had no
-    embedding, so a misspelled or shortened name never resolved by nearest neighbour (2026-10). The backfill
-    embeds exactly those rows, in id order and a committed batch at a time, leaves embedded and empty rows as
-    they are, and does nothing when run again."""
-    from db.sync import build_words
-
-    table = {1: ["Bank of Kyoto", None], 2: ["Mayo Clinic", "[0.5]"], 3: ["", None], 4: ["Kiraboshi Bank", None],
-             5: ["Harvard University", None], 6: [None, None]}
-    commits = []
-
-    class Cursor:
-        def execute(self, sql, params):
-            assert sql.startswith('SELECT id, surface FROM knowledgebase."words" WHERE embedding IS NULL'), sql
-            last, batch = params
-            self.rows = sorted((key, surface) for key, (surface, vector) in table.items()
-                               if vector is None and surface and key > last)[:batch]
-
-        def fetchall(self):
-            return self.rows
-
-    class Connection:
-        def cursor(self):
-            return Cursor()
-
-        def commit(self):
-            commits.append(sorted(key for key, (_surface, vector) in table.items() if vector is not None))
-
-    class Embedder:
-        def encode(self, texts):
-            return [[float(len(text))] for text in texts]
-
-    def update(_cursor, sql, data):
-        assert "WHERE w.id = v.id AND w.embedding IS NULL" in sql, sql
-        for key, vector in data:
-            if table[key][1] is None:
-                table[key][1] = vector
-
-    with patch.object(build_words, "execute_values", update), contextlib.redirect_stdout(io.StringIO()):
-        assert build_words.embed_missing(Connection(), Embedder(), batch=2) == 3
-        assert commits == [[1, 2, 4], [1, 2, 4, 5]], commits
-        assert table[2][1] == "[0.5]" and table[3][1] is None and table[6][1] is None
-        assert build_words.embed_missing(Connection(), Embedder(), batch=2) == 0
-
-
 def _person_facts():
     """Items as db/sync/sync_entity.py reads them, for the person tables' cases of 2026-12-03."""
     def item(classes, jobs, links, names, label=None):
@@ -766,13 +721,8 @@ def test_a_synced_row_with_no_label_takes_the_cell_that_named_it():
         def cursor(self):
             return Cursor()
 
-    class Embedder:
-        def encode(self, texts):
-            return [[0.0]] * len(texts)
-
     with patch.object(sync_entity, "_pg", lambda: Connection()), patch.object(sync_entity, "discover", lambda qid: []), \
             patch.object(sync_entity, "fetch_one", lambda eqid, props: {"qid": eqid, "name": None}), \
-            patch.object(sync_entity.Embedder, "get", classmethod(lambda cls: Embedder())), \
             contextlib.redirect_stdout(io.StringIO()):
         sync_entity._PROPS_CACHE.clear()
         sync_entity.ensure_entity("Q179257", "Q639669", "Timbaland")
@@ -789,13 +739,13 @@ def test_a_synced_row_with_no_label_takes_the_cell_that_named_it():
         assert not any(sql.startswith("INSERT") for sql, _params in written), written
 
 
-def test_a_registered_word_carries_its_own_key_and_vector():
-    """A row synced for the cell 'Selim i' was registered under that surface with the key and vector of the row's
-    name, 'Bayezid II' (2026-12-03): a lookup by the cell's own key missed the word its surface spelled. A word's
-    key and vector are its surface's."""
+def test_a_registered_word_carries_its_own_key():
+    """A row synced for the cell 'Selim i' was registered under that surface with the key of the row's name,
+    'Bayezid II' (2026-12-03): a lookup by the cell's own key missed the word its surface spelled. A word's key is
+    its surface's."""
     from db.sync import sync_entity
 
-    written, encoded = [], []
+    written = []
 
     class Cursor:
         def execute(self, sql, params=None):
@@ -814,19 +764,13 @@ def test_a_registered_word_carries_its_own_key_and_vector():
         def cursor(self):
             return Cursor()
 
-    class Embedder:
-        def encode(self, texts):
-            encoded.extend(texts)
-            return [[0.0]] * len(texts)
-
     with patch.object(sync_entity, "_pg", lambda: Connection()), patch.object(sync_entity, "discover", lambda qid: []), \
             patch.object(sync_entity, "fetch_one", lambda eqid, props: {"qid": eqid, "name": "Selim I"}), \
-            patch.object(sync_entity.Embedder, "get", classmethod(lambda cls: Embedder())), \
             contextlib.redirect_stdout(io.StringIO()):
         sync_entity._PROPS_CACHE.clear()
         sync_entity.ensure_entity("Q134817", "Q639669", "Selim the Grim")
     word = next(params for sql, params in written if 'INTO knowledgebase."words"' in sql)
-    assert word[:4] == ("Selim the Grim", "Selim I", "musician", "selimthegrim") and encoded == ["Selim the Grim"], (word, encoded)
+    assert word[:5] == ("Selim the Grim", "Selim I", "musician", "selimthegrim", "Q134817"), word
 
 
 def _county(qid, name=None, **items):
@@ -979,14 +923,13 @@ def test_an_item_is_named_in_english_then_the_language_neutral_label_never_by_it
 def test_a_name_in_no_latin_script_keeps_its_own_key():
     """The key kept Latin letters and digits alone, so every name in another script had the empty key: none was found
     by its key, and any two counted as one name spelled otherwise (53 stored words, 2026-12-03). Such a name keeps
-    its own letters; every other key stands as it was. The three copies of the key agree."""
+    its own letters; every other key stands as it was. The sync's and the engine's copies of the key agree."""
     from db.sync._normalize import normalize_surface as sync_key
     from engine.embeddings import normalize_surface as engine_key, same_name
-    from training.lib.embedder import normalize_surface as training_key
 
     for written, key in (("The U.S.", "us"), ("New York", "newyork"), ("São Paulo", "sopaulo"), ("Charité", "charit"),
                          ("Москва", "москва"), ("МОСКВА", "москва"), ("東京", "東京"), ("Москва 2", "2"), ("—", ""), (None, "")):
-        assert sync_key(written) == engine_key(written) == training_key(written) == key, (written, engine_key(written))
+        assert sync_key(written) == engine_key(written) == key, (written, engine_key(written))
     assert same_name("МОСКВА", "Москва") and same_name("U.S.A.", "usa")
     assert not same_name("Москва", "Казань") and not same_name("—", "…") and not same_name("", "")
 
@@ -1119,7 +1062,7 @@ def test_world_tables_are_replaced_in_one_transaction():
 TESTS = [
     test_a_person_table_keeps_its_people_and_corrects_the_rest,
     test_a_synced_row_with_no_label_takes_the_cell_that_named_it,
-    test_a_registered_word_carries_its_own_key_and_vector,
+    test_a_registered_word_carries_its_own_key,
     test_a_county_row_is_its_name_its_country_and_the_state_it_lies_in,
     test_the_county_sync_adds_the_counties_the_table_lacks_into_the_columns_it_has,
     test_an_item_is_named_in_english_then_the_language_neutral_label_never_by_its_id,
@@ -1127,7 +1070,6 @@ TESTS = [
     test_city_words_follow_the_cities_table,
     test_a_name_is_its_own_countrys_before_it_is_anothers_alias,
     test_world_tables_are_replaced_in_one_transaction,
-    test_embed_missing_embeds_only_the_rows_without_an_embedding,
     test_source_downloads_require_absolute_https_urls,
     test_iana_parser_preserves_source_boundaries,
     test_iana_parser_rejects_unknown_zone,

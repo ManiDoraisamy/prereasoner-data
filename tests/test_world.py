@@ -1,5 +1,6 @@
 """Expanded world test suite (LIVE world Postgres). Covers the expanded world model: the synced type hierarchy,
-the column router, population ranking, aggregates, and the lat/lng NEARBY geo primitive + composite views.
+the typed column head, and the served answers that read what the request's links reach (population ranking,
+aggregates, projections, conversions), each through the served entry.
 
   Needs a synced world Postgres (docker-compose + db/sync) and KB_PG_* env vars set.
   python -m tests.test_world
@@ -43,7 +44,6 @@ def main():
     # --- (B) the typed column head names a column's table (engine/kb_columns.py) ---
     # One KnowledgeReasoner owns the serving models, as in production.
     wr = KnowledgeReasoner()
-    qc = wr.composed
     from engine.kb_columns import kb_columns
     hospitals = ["Mayo Clinic", "Cleveland Clinic", "Mount Sinai Hospital", "Johns Hopkins Hospital"]
     named = kb_columns().tables([("hospital", hospitals),
@@ -64,14 +64,14 @@ def main():
     CUST = {"name": "customers", "columns": ["name", "city", "amount"],
             "rows": [["Ada", "Paris", 100], ["Bob", "Lyon", 80], ["Eve", "Berlin", 40], ["Sam", "Tokyo", 50]]}
     # --- (C) aggregate baseline (world join) ---
-    ra = served(sub, qc.serve, [CUST], "total amount in France", sub)
+    ra = served(sub, wr.serve, [CUST], "total amount in France", sub)
     av = (((ra.get("answer") or ra.get("result") or {}).get("rows") or [[None]])[0] or [None])[0]
     ok("aggregate: total amount in France = 180", av == 180, f"got={av}")
 
     SALES = {"name": "sales", "columns": ["country", "amount"],
              "rows": [["France", 120], ["Germany", 80], ["China", 200], ["India", 50],
                       ["United States", 300], ["Brazil", 90], ["Japan", 60]]}
-    # A world projection is a grouped total, as own-data and compose answer it: Asia totals 200 + 50 + 60.
+    # A world projection is a grouped total: Asia totals 200 + 50 + 60.
     rt = served(sub, wr.serve, [SALES], "which continent has the highest total amount", sub)
     tv = (rt.get("result") or {}).get("rows") or []
     ok("ranking: highest grouped total returns Asia", tv == [["Asia", 310]], f"got={tv} error={rt.get('error')}")
@@ -98,22 +98,6 @@ def main():
     ok("population: top cities sorted desc", len(pops) >= 2 and pops == sorted(pops, reverse=True)
        and max(pops) > 1000, f"pops={pops}")
 
-    # --- (E) lat/lng nearby ---
-    rn = served(sub, wr.serve, [CUST], "big cities near Paris", sub)
-    nr = (rn.get("result") or {}).get("rows") or []
-    kms = [row[-1] for row in nr]
-    ok("nearby: returns cities", len(nr) >= 3, f"n={len(nr)}")
-    ok("nearby: ascending by km", kms == sorted(kms), f"kms={kms[:5]}")
-    ok("nearby: reference resolved to Paris", (rn.get("reference") or {}).get("name", "").lower() == "paris")
-    rn2 = served(sub, wr.serve, [CUST], "cities near Tokyo", sub)
-    ok("nearby: Tokyo reference works", bool((rn2.get("result") or {}).get("rows")),
-       f"ref={(rn2.get('reference') or {}).get('name')}")
-
-    # --- (F) non-nearby delegates unchanged ---
-    rd = served(sub, wr.serve, [CUST], "total amount in France", sub)
-    dv = (((rd.get("answer") or rd.get("result") or {}).get("rows") or [[None]])[0] or [None])[0]
-    ok("delegate: KnowledgeReasoner passes aggregates through", dv == 180, f"got={dv}")
-
     # --- (G) the owner's orders: what reads as a count, a listing, or a search (2026-09-27) ---
     # 'who ordered a trench coat in France' was answered COUNT = 5 because the article 'a' carried the COUNT
     # intent, and 'everything in France' searched the free text for 'everything'. Served as production
@@ -121,13 +105,8 @@ def main():
     import csv
     from pathlib import Path
 
-    from engine.closed_class import closed_class_words
     from engine.deterministic.context import analysis_execution_context
 
-    closed = closed_class_words("who ordered a trench coat in France")
-    ok("grammar: articles, wh-words and prepositions are closed-class", {"who", "a", "in"} <= closed and
-       "trench" not in closed, f"closed={sorted(closed)}")
-    ok("grammar: a negation is never ignorable", "not" not in closed_class_words("orders not in France"))
     path = Path(__file__).resolve().parents[1] / "web" / "public" / "dataset" / "customer-orders" / "orders.csv"
     rows = list(csv.reader(path.read_text(encoding="utf-8").splitlines()))
     orders = {"name": "sales", "columns": rows[0], "rows": rows[1:]}
@@ -135,7 +114,7 @@ def main():
     def ask(question):
         return served(sub, wr.serve, [orders], question, sub)
 
-    # The reader decides these over the upload and what its links reach (engine.routing.reader_decides, 2026-12-09):
+    # The reader decides these over the upload and what its links reach (2026-12-09):
     # "who" is order 109's customer, where the search answered with the order's line (the owner accepted the
     # reader's reading of this question, of "gold customers in France", "amount in France" and "What is the total
     # currency?" below, 2026-12-09).
@@ -159,9 +138,8 @@ def main():
     got = (gold.get("result") or {}).get("rows") or []
     ok("filter: gold customers in France are Lupin, who placed orders 121-123",
        sorted(str(row[0]) for row in got) in (["Arsene Lupin"], ["121", "122", "123"]), f"rows={got}")
-    # Paris and the trench coat are both in the upload's own cells: the reader's reading of them answers who, and
-    # no world route is consulted (engine.routing.reader_decides, 2026-11-28). Until then the search answered
-    # with order 109's whole line.
+    # Paris and the trench coat are both in the upload's own cells: the reader's reading of them answers who
+    # (2026-11-28). Until then the search answered with order 109's whole line.
     paris = ask("who ordered a trench coat in Paris")
     got = (paris.get("result") or {}).get("rows") or []
     ok("filter: who ordered the trench coat in Paris is order 109's customer",
@@ -169,8 +147,8 @@ def main():
 
     # --- (H) the trail as the user sees it (docs/SHEETS_AS_REASONING.md rules 2, 3, 5 and 7) ---
     # 'amount in France' opened with a 'combined' copy of the one uploaded sheet, and its lookup, filter and
-    # result showed Q90 and Q142 (2026-09-27). The reader decides both questions (engine.routing.reader_decides,
-    # 2026-12-09): the trail starts at its query, whose first sheet shows the knowledgebase's country of each
+    # result showed Q90 and Q142 (2026-09-27). The reader answers both questions (2026-12-09): the trail starts at
+    # its query, whose first sheet shows the knowledgebase's country of each
     # order's city badged as Wikidata's, its label and rows spell France as the sheet does, and both programs
     # compare the store's fold. The reader reads "amount in France" as the total (the owner's acceptance,
     # 2026-12-09), where the world route listed the orders. Paris is the sheet's one French city: orders 109, 110
@@ -233,14 +211,14 @@ def main():
            [[str(cell) for cell in row] for row in got] == [[str(cell) for cell in row] for row in expected]
            and (response.get("execution") or {}).get("actual") == "verify" and not qids(response),
            f"got={got} execution={response.get('execution')} error={response.get('error')} qids={qids(response)}")
-    # Negative: a question that names no world column is not a projection, and compose still owns 'which
-    # continent is Tokyo in'. Both answers are unchanged.
+    # Negative: a question that names no world column is not a projection, and 'which continent is Tokyo in' is
+    # answered. Both answers are unchanged.
     response, got = projected([SALES], "total amount in France")
     ops = [view.get("op") for view in response.get("views") or []]
     ok("projection: no world column named stays an own-data total", [[str(c) for c in r] for r in got] == [["120"]]
        and "world_join" not in ops and "group_agg" in ops, f"got={got} ops={ops}")
     response, got = projected([CUST], "which continent is Tokyo in")
-    # The reader decides it (engine.routing.reader_decides, 2026-12-09); compose answered with a count beside.
+    # The reader decides it (2026-12-09); the composed stack answered with a count beside.
     ok("projection: 'which continent is Tokyo in' answers Asia", got in ([["Asia"]], [["Asia", 1]]), f"got={got}")
 
     # --- (J) a word that names a world type is never one of its members (2026-09-28) ---
@@ -256,11 +234,15 @@ def main():
            f"got={first_cell(response)} views={[v.get('label') for v in response.get('views') or []]}")
     # Contrastive: a country's name still filters by that country (its label is the knowledgebase's,
     # "People's Republic of China").
+    # The reading's count of no line may be held very likely wrong and owed its retry (engine/retry.py), whose query,
+    # served in its place, filters by China as the reading's filter does (Option 1, 2026-12-13).
     china = served(sub, wr.serve, [CUST], "how many customers in China", sub)
     filters = [view.get("label") for view in china.get("views") or [] if view.get("op") == "filter"]
+    retried = (((china.get("check") or {}).get("retry") or {}).get("sql") or "").lower()
     ok("type noun: 'how many customers in China' still filters China",
-       str(first_cell(china)) == "0" and len(filters) == 1 and "China" in filters[0],
-       f"got={first_cell(china)} filters={filters}")
+       str(first_cell(china)) == "0" and ((len(filters) == 1 and "China" in filters[0])
+                                          or ("where" in retried and "china" in retried.split("where", 1)[1])),
+       f"got={first_cell(china)} filters={filters} retried={retried}")
     # Negative: 'which countries' names the type, not the United Kingdom (0.807 before).
     which = served(sub, wr.serve, [CUST], "which countries are the customers in", sub)
     listed = {str(row[0]) for row in (which.get("result") or {}).get("rows") or []}
@@ -316,7 +298,7 @@ def main():
     # population?" concatenated the populations, and once text sums were refused it was declined. The rebuild
     # now converges both to their declared bigint (db/sync/build_qid_world.py). The five cities hold 14,264,798
     # + 2,751,862 + 2,326,844 + 519,127 + 886,040 people. Section K holds the contrast: the big-cities total,
-    # which compose reads from "Cities", stays 350.
+    # read from "Cities", stays 350.
     response = served(sub, wr.serve, [CITY_SALES], "What is the total population?", sub, mode="verify")
     ok("world measure: the five cities' total population is 20748671",
        [[str(cell) for cell in row] for row in rows_of(response)] == [["20748671"]]

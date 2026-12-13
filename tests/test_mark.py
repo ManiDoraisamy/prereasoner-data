@@ -133,7 +133,7 @@ def test_the_engine_loads_the_formula_before_its_models() -> None:
     models: such an instance never becomes ready, and the revision before it keeps serving."""
     source = (Path(__file__).resolve().parents[1] / "engine" / "server.py").read_text(encoding="utf-8")
     phase = source.index('startup_phase("mark formula", mark_formula)')
-    assert phase < source.index('startup_phase("world reasoner"'), "the formula is checked before the models load"
+    assert phase < source.index('startup_phase("reasoner"'), "the formula is checked before the models load"
 
 
 def test_a_refit_for_another_model_holds_the_counts_of_the_references_in_place() -> None:

@@ -191,28 +191,14 @@ resolve this source-label ambiguity.
 
 ## Runtime Components
 
-### Shared semantic encoder
+### Vector source
 
-- Base: `Qwen/Qwen2.5-0.5B`, encoder-only, pinned at Hugging Face revision
-  `060db6499f32faf8b98477b0a26969ef7d8b9987`.
-- Adaptation: a LoRA adapter (rank 32, alpha 64, on the q/k/v/o projections of all 24 layers,
-  `engine/data/qwen_lora/`) trained jointly with `engine.encoder_model.RelationalModel`: one
-  896→384 projection and 10 relational-attention blocks (6 heads, 384 wide). Both are frozen at
-  serving. No decoder is used.
-- Named coordinates: 90 output coordinates carry names (`encoder_meta.pt["alloc"]`; `engine/data/alloc.json`
-  lists 83 property names and is read by no engine module): 9 structural
-  types (`is_str`, `is_num`, `is_time`, `is_key`, `currency`, ...), 71 property names such as
-  `addressCountry`, `birthDate`, `brand`, and `postalCode`, and 10 query intents (`intent_agg_sum`,
-  `intent_filter_gt`, `intent_sort_desc`, `intent_limit`, ...).
-- Active uses: structural intent for composition and the world routes (the operator from
-  `read_op_model`, the primitive head) and its structural signals. The own-data path does not use it;
-  those questions take the [Decisions path](#own-data-decisions-path).
-- Historical compatibility output: the 71 property-named coordinates stay in the checkpoint until a
-  retrain (their training inputs are in `training/props/`); no served code reads them. Which
-  knowledgebase table a column holds is the typed column head's (`engine/kb_columns.py`).
-- Limitation: the historical encoder/LoRA training run predates the current immutable corpus
-  manifest. Its exact runtime bytes and base revision are pinned, but its original source corpus and
-  split provenance are incomplete. Do not claim a from-scratch reproduction of that checkpoint.
+- One setting, `VECTORS` (`engine/config.py`): Gemini Embedding 2 on Vertex AI (Option 1, the default), where the
+  engine runs no model of its own, or stock `BAAI/bge-m3` in the process (Option 2), with the typed column head and
+  the key head.
+- History: until 2026-12-13 a Qwen2.5-0.5B encoder with a LoRA adapter and a relational readout read a question's
+  operator and a column's structure for the composed-view planner and the world routes; both were removed, and the
+  encoder with them (`DECISIONS.md`). Its training run's source-corpus provenance was incomplete.
 
 ### Own-data Decisions path
 
@@ -257,13 +243,6 @@ resolve this source-label ambiguity.
   never text, SQL, or a program. Gemini 4 Neon writes the own-data retry's one SQLite query
   (`engine/llm.py:write_query`), which the engine guards, runs read-only and shows with its SQL.
 
-### Entity-resolution embedder
-
-- Model: `BAAI/bge-small-en-v1.5`, pinned at revision
-  `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`.
-- Use: embedding fallback after exact normalized entity lookup.
-- Boundary: similarity is a retrieval proposal. Grounding and typed joins remain explicit.
-
 ## Artifact Identity
 
 `engine/data/weights_manifest.json` pins every external runtime file by SHA-256 and binds the
@@ -273,10 +252,9 @@ The public bundle is
 [`prereasoner/prereasoner-weights`](https://huggingface.co/prereasoner/prereasoner-weights) at
 immutable revision `67b224d882544806d9cfdbe0002da55c64270a4a`.
 `python -m engine.fetch_weights` downloads that revision without a token and verifies every digest.
-The manifest lists the encoder (`encoder.pt`, `encoder_meta.pt`, `qwen_lora/`), its heads
-(`anchor_assignment.npz`, `primitives.npz`), and the typed column head and
-the knowledgebase's word vectors (`kb_table_head.npz`, `kb_words/`: see docs/ARCHITECTURE.md, World Grounding And
-Composition); the fetcher downloads only those files. That revision also holds the retired own-data readers' files (`readers/`), which the
+The manifest lists the typed column head and the knowledgebase's word vectors (`kb_table_head.npz`, `kb_words/`: see docs/ARCHITECTURE.md, World Grounding And
+Composition); the fetcher downloads only those files. That revision also holds the retired own-data readers' files (`readers/`) and the removed Qwen encoder's
+(`qwen_lora/`, `encoder.pt`, `encoder_meta.pt`, `anchor_assignment.npz`, `primitives.npz`), which the
 manifest does not list, the fetcher does not download and no code loads. Stock bge-m3 is pinned
 separately under `base_models` (see [Own-data Decisions path](#own-data-decisions-path)).
 Prereasoner loads no local SQL-writing model; the retry's query is written by an external Gemini model.
@@ -304,8 +282,7 @@ table for.
 On the 896 development questions, 757 (84.5%) are served right, 66 (7.4%) are wrong without a mark,
 and 2 are asked back. Recorded accuracy and latency are in `spider/results/RESULTS.md`.
 
-The shared historical encoder does not have complete original-training provenance, so its metrics must not
-be merged with another artifact's. SQL accuracy belongs in `spider/results/RESULTS.md`, and source-backed
+SQL accuracy belongs in `spider/results/RESULTS.md`, and source-backed
 behavior belongs in `world_eval/RESULTS.md`; neither is implied by a typing head's metrics. Spider results recorded before
 2026-11-20 measured the readers, whose training sources included Spider's dev questions, so those DEV
 results are not held-out measurements; the Spider test set appeared in no readers training step.
@@ -319,8 +296,8 @@ results are not held-out measurements; the Spider test set appeared in no reader
 5. Record generator and trainer commits, dependency versions, model fingerprints, seed, splits,
    corpus hash, artifact hashes, and metrics in one manifest.
 6. Publish the exact weight bundle at an immutable revision.
-7. Promote through the artifact's one promotion owner (`training/props/promote.py` for the encoder,
-   `training/kb_tables/promote.py` for the typed column head and word vectors, `training/keys/promote.py`
+7. Promote through the artifact's one promotion owner (`training/kb_tables/promote.py` for the typed column head
+   and word vectors, `training/keys/promote.py`
    for the key head, `training/sheet/promote.py` for the sheet line model), which verifies the bundle and
    updates the runtime artifacts atomically.
 8. Run serving-faithful probes and release regression tests before tagging the source commit.

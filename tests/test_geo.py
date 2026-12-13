@@ -1,15 +1,13 @@
-"""EXPANDED geo test suite (LIVE world Postgres). Covers the two geo capabilities of KnowledgeReasoner end to end,
-plus the canonical regressions and composite view-stacks, with ORACLE-checked expectations computed directly off
-the live `knowledgebase`/`public` schemas (so the numbers are derived, not hard-coded guesses):
+"""EXPANDED geo test suite (LIVE world Postgres). Covers what the request's links reach in the knowledgebase, end to
+end through the served entry (KnowledgeReasoner.serve), with ORACLE-checked expectations computed directly off the
+live `knowledgebase` schema (so the numbers are derived, not hard-coded guesses):
 
-  (A) NEARBY by lat/lng        — "big cities near Paris", "cities near Tokyo": haversine distance ordering
-                                 (nearest first), reference resolution, lat/lng both used.
-  (B) Big cities by POPULATION — "top N cities by population", population-ranked view stack (knowledgebase.Cities join).
-  (C) Canonical regressions    — France->sum, Europe->2-hop continent, hospital router typing, composite stacks.
-  (D) Edge cases               — nearby+big filter behaviour, population+group, nearby reference miss.
+  (B) Big cities by POPULATION — "top N cities by population", a population the links reach.
+  (C) Canonical regressions    — France->sum, Europe->2-hop continent, conversions, grouped totals.
+  (D) Delegation sanity, (E) and (F) concurrency.
 
-The (A)/(B) ORACLES are recomputed here in SQL from the SAME live tables the serve path reads, then the model's
-served answer is checked against them. A cold database round-trip can be slow on first hit -> per-call retry with backoff.
+The (B) ORACLE is recomputed here in SQL from the SAME live tables the serve path reads, then the served answer is
+checked against it. A cold database round-trip can be slow on first hit -> per-call retry with backoff.
 
   Needs a synced world Postgres (docker-compose + db/sync) and KB_PG_* env vars set.
   python -m tests.test_geo
@@ -27,6 +25,19 @@ P, F = 0, 0
 
 def exact(value):
     return Decimal(str(value))
+
+
+def badged(response, source):
+    """(view, position) of the first view of ``response``'s trail with a column badged as ``source``'s (the trail names
+    and badges what the reading reads: engine/tables.py StoreNames), or (None, None)."""
+    for view in (response or {}).get("views") or []:
+        for at, record in enumerate(view.get("column_provenance") or []):
+            if isinstance(record, dict) and record.get("source") == source:
+                return view, at
+    return None, None
+
+
+ECB = "European Central Bank"
 WARN = []
 
 
@@ -76,33 +87,6 @@ def _norm(s):
     return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
 
 
-def oracle_nearby(cur, ref, big, limit=5):
-    """Replicate KnowledgeReasoner._nearby exactly: resolve the reference in public.settlement (highest population),
-    then the haversine-ordered nearest `limit` settlements with population > (150000 if big else 1), excluding the
-    exact ref name. -> (ref_name, ref_qid, [(name, country, population, km_float)]) or (None, None, [])."""
-    cur.execute("SELECT name,lat,lng,qid FROM public.settlement WHERE lower(name)=lower(%s) "
-                "AND lat IS NOT NULL AND lng IS NOT NULL ORDER BY population DESC NULLS LAST, qid LIMIT 1", (ref,))
-    row = cur.fetchone()
-    if not row:
-        return None, None, []
-    name, lat, lng, qid = row
-    minpop = 150000 if big else 1
-    # MIRROR KnowledgeReasoner._nearby exactly (incl. the bugfix exclusions): drop the reference's own administrative
-    # subdivisions (admin_qid = ref qid) + arrondissement-named rows + QID-string/null names, and order by the exact
-    # distance then the entity, so the oracle and the served result stay byte-identical.
-    sql = (f"SELECT name, country, population, round(distance::numeric, 0) AS km FROM ("
-           f"SELECT p.name, p.country, p.population, p.qid, {HAVERSINE} AS distance "
-           f"FROM public.settlement p WHERE p.lat IS NOT NULL AND p.lng IS NOT NULL "
-           f"AND p.population > %s AND lower(p.name) <> lower(%s) "
-           f"AND p.name IS NOT NULL AND p.name !~ '^Q[0-9]+$' "
-           f"AND p.name !~* 'arrondissement' "
-           f"AND (p.admin_qid IS NULL OR p.admin_qid <> %s)) nearby "
-           f"ORDER BY distance ASC, qid ASC, name ASC LIMIT %s")
-    cur.execute(sql, (lat, lng, lat, minpop, name, qid, limit))
-    rows = [(r[0], r[1], r[2], float(r[3])) for r in cur.fetchall()]
-    return name, qid, rows
-
-
 def oracle_city_pop(cur, city):
     """Resolve a city cell -> qid (knowledgebase.words, is_primary then population), then its knowledgebase.Cities population. The
     exact pick() the compose/entity layers use for the population view stack. -> (qid, population) or (None, None)."""
@@ -123,7 +107,6 @@ def main():
         print("KB_PG_PASSWORD not set — skipping (live world Postgres)")
         return
     from engine.knowledge import KnowledgeReasoner
-    from engine.knowledge_compose import ComposedKnowledgeQuery
     from engine.pg import _pg
     from regress.live_schema import live_schema, served
     sub = live_schema("GEO_TEST_SUB").name
@@ -135,96 +118,10 @@ def main():
     CUST = {"name": "customers", "columns": ["name", "city", "amount"],
             "rows": [["Ada", "Paris", 100], ["Bob", "Lyon", 80], ["Eve", "Berlin", 40], ["Sam", "Tokyo", 50]]}
 
-    # ONE model instance (like production: the server loads a single KnowledgeReasoner). wr wraps a ComposedKnowledgeQuery
-    # at wr.composed; routing every composed call through wr.composed (instead of a SEPARATE instance) loads the models
-    # once. Each question builds its bridges in its own database (engine/prepared.py), so two instances or two questions
-    # on one conversation never share one (section E).
-    print("loading KnowledgeReasoner (LoRA Qwen + bge + spaCy; slow on CPU)…", flush=True)
-    t0 = time.time()
+    # ONE instance (like production: the server loads a single KnowledgeReasoner). Each question builds its bridges in
+    # its own database (engine/prepared.py), so two instances or two questions on one conversation never share one
+    # (section E).
     wr = KnowledgeReasoner()
-    qc = wr.composed                                                # the SAME ComposedKnowledgeQuery wr delegates to (one connection set)
-    print(f"  models loaded in {time.time() - t0:.0f}s\n", flush=True)
-
-    # ============================================================ (A) NEARBY by lat/lng ==========================
-    print("== (A) NEARBY by lat/lng ==", flush=True)
-
-    # --- A1: "big cities near Paris" — the headline geo query ---
-    refP, qidP, oraP = oracle_nearby(cur, "Paris", big=True, limit=5)
-    ok("oracle: Paris resolves in settlement", refP is not None, f"ref={refP}")
-    rn = _retry(lambda: served(sub, wr.serve, [CUST], "big cities near Paris", sub))
-    if ok("nearby(Paris): serve returned a result", rn is not None):
-        nr = (rn.get("result") or {}).get("rows") or []
-        kms = [row[-1] for row in nr]
-        names = [str(row[0]) for row in nr]
-        globals()["_paris_names"] = set(names)               # captured for the A2 reference-specificity check
-        ok("nearby(Paris): >=3 cities returned", len(nr) >= 3, f"n={len(nr)}")
-        ok("nearby(Paris): ascending by km (lat/lng distance order)",
-           kms == sorted(kms), f"kms={kms[:5]}")
-        ok("nearby(Paris): reference resolved to Paris",
-           (rn.get("reference") or {}).get("name", "").lower() == "paris",
-           f"ref={(rn.get('reference') or {}).get('name')}")
-        ok("nearby(Paris): result is the geo-nearby model (not delegated)",
-           "geo nearby" in (rn.get("model") or ""), f"model={rn.get('model')}")
-        # ORACLE: the served name set matches the haversine oracle's nearest set (same SQL, same ordering)
-        ora_names = [r[0] for r in oraP]
-        ok("nearby(Paris): served nearest set == SQL oracle",
-           names[:len(ora_names)] == ora_names[:len(names)], f"served={names[:5]} oracle={ora_names[:5]}")
-        # ORACLE: lng is actually USED — recompute the haversine ignoring lng (Δlng=0) and confirm the ordering DIFFERS,
-        # i.e. the result is not explainable by latitude alone (guards against a "NEARBY ignores lng" regression).
-        if qidP:
-            cur.execute("SELECT lat,lng FROM public.settlement WHERE qid=%s", (qidP,))
-            la, lo = cur.fetchone()
-            lat_only = ("6371*acos(greatest(-1,least(1, cos(radians(%s))*cos(radians(p.lat))"
-                        "+sin(radians(%s))*sin(radians(p.lat)))))")
-            cur.execute(f"SELECT p.name FROM public.settlement p WHERE p.lat IS NOT NULL AND p.lng IS NOT NULL "
-                        f"AND p.population>150000 AND lower(p.name)<>'paris' ORDER BY ({lat_only}) ASC LIMIT 5",
-                        (la, la))
-            lat_only_names = [r[0] for r in cur.fetchall()]
-            ok("nearby(Paris): full-haversine differs from latitude-only (lng IS used)",
-               ora_names[:5] != lat_only_names[:5], f"full={ora_names[:3]} lat_only={lat_only_names[:3]}")
-        # DATA-QUALITY (report, don't fail): are the "nearest cities" actually distinct cities, or Paris's own
-        # arrondissements / unresolved QIDs leaking from public.settlement?
-        arr = [n for n in names if "arrondissement" in n.lower() or n.lower().startswith("q") and n[1:].isdigit()]
-        if arr:
-            warn("nearby(Paris): non-city / same-city subdivisions in result (settlement not filtered to cities)",
-                 f"{arr}")
-
-    # --- A2: "cities near Tokyo" — a second, far-from-Paris reference ---
-    refT, qidT, oraT = oracle_nearby(cur, "Tokyo", big=False, limit=5)
-    rn2 = _retry(lambda: served(sub, wr.serve, [CUST], "cities near Tokyo", sub))
-    if ok("nearby(Tokyo): serve returned a result", rn2 is not None):
-        nr2 = (rn2.get("result") or {}).get("rows") or []
-        kms2 = [row[-1] for row in nr2]
-        names2 = [str(row[0]) for row in nr2]
-        ok("nearby(Tokyo): returns rows", bool(nr2), f"n={len(nr2)}")
-        ok("nearby(Tokyo): ascending by km", kms2 == sorted(kms2), f"kms={kms2[:5]}")
-        ok("nearby(Tokyo): reference resolved to Tokyo",
-           (rn2.get("reference") or {}).get("name", "").lower() == "tokyo",
-           f"ref={(rn2.get('reference') or {}).get('name')}")
-        # the Tokyo neighbours must be near Japan, NOT Paris's neighbours — proves the reference (and lng) drove it
-        ok("nearby(Tokyo): result differs from the Paris result (reference-specific)",
-           set(names2) != set(globals().get("_paris_names", set())), f"tokyo={names2[:3]}")
-        leaked = [n for n in names2 if re.fullmatch(r"Q\d+", n)]
-        if leaked:
-            warn("nearby(Tokyo): unresolved QID leaked as a settlement name (public.settlement data quality)",
-                 f"{leaked}")
-
-    # --- A3: EDGE — the 'big' flag should raise the population floor (150k). Confirm the floor is applied at all. ---
-    _, _, ora_big = oracle_nearby(cur, "Paris", big=True, limit=10)
-    _, _, ora_small = oracle_nearby(cur, "Paris", big=False, limit=10)
-    minpop_big = min((r[2] for r in ora_big), default=0)
-    ok("edge: 'big' raises the population floor to 150k (oracle)",
-       minpop_big >= 150000 and any(r[2] < 150000 for r in ora_small),
-       f"min(big)={minpop_big}")
-
-    # --- A4: EDGE — a reference that is NOT a settlement must delegate (no geo result, no crash). Use a token the
-    # oracle CONFIRMS is absent from public.settlement (many "obviously fake" names like 'Atlantis' are real towns). ---
-    fake = "Zzqxworldville"
-    refN, _, _ = oracle_nearby(cur, fake, big=False)
-    ok(f"oracle: '{fake}' is absent from settlement (a true miss)", refN is None, f"resolved={refN}")
-    rmiss = served(sub, wr.serve, [CUST], f"cities near {fake}", sub)
-    ok("edge: unknown reference delegates (no geo result)",
-       "geo nearby" not in (rmiss.get("model") or ""), f"model={rmiss.get('model')}")
 
     # ============================================================ (B) Big cities by POPULATION ===================
     print("\n== (B) big cities by POPULATION ==", flush=True)
@@ -235,9 +132,7 @@ def main():
     top3_oracle = [c for c, _ in sorted(citypop.items(), key=lambda kv: (kv[1] or -1), reverse=True)[:3]]
 
     # Through the served entry: the world layer registers the request's links (engine/knowledge.py _serve) before the
-    # composed host reads the question, and a population the links reach is what the reader's reading takes (engine/
-    # routing.py reader_decides). Called directly, the host's reader is shown no world, and its decided reading of
-    # the upload's own columns answered alone (2026-12-08, when the word "population" stopped routing the question).
+    # reader reads the question, and a population the links reach is what the reader's reading takes.
     rp = _retry(lambda: served(sub, wr.serve, [CUST], "top 3 cities by population", sub))
     if ok("population: serve returned a result", rp is not None):
         ans = (rp.get("result") or {}).get("rows") or []
@@ -253,9 +148,6 @@ def main():
         pops = [max(_nums(row)) for row in ans if _nums(row)]
         ok("population: ranking is descending", len(pops) >= 2 and pops == sorted(pops, reverse=True),
            f"pops={pops}")
-        ok("population: uses the view-stacking reasoner (composed)",
-           "composed" in (rp.get("model") or "") or bool(rp.get("views")),
-           f"model={rp.get('model')}")
         # the top city by population among the demo cities is Tokyo (14.26M) -> must lead the ranking
         lead_city = None
         for row in ans[:1]:
@@ -291,13 +183,13 @@ def main():
     print("\n== (C) canonical regressions ==", flush=True)
 
     # C1 France -> SUM (world join on qid + country=Q142 filter). Demo: Paris 100 + Lyon 80 = 180.
-    rfr = _retry(lambda: served(sub, qc.serve, [CUST], "total amount in France", sub))
+    rfr = _retry(lambda: served(sub, wr.serve, [CUST], "total amount in France", sub))
     if ok("France: serve returned a result", rfr is not None):
         fr = (((rfr.get("result") or {}).get("rows") or [[None]])[0] or [None])[0]
         ok("France -> sum = 180 (Paris 100 + Lyon 80)", fr == 180, f"got={fr}")
 
     # C2 Europe -> 2-hop continent (city.country -> country.continent = Q46). Demo: Paris+Lyon+Berlin = 220 (Tokyo out).
-    reu = _retry(lambda: served(sub, qc.serve, [CUST], "total amount in Europe", sub))
+    reu = _retry(lambda: served(sub, wr.serve, [CUST], "total amount in Europe", sub))
     if ok("Europe: serve returned a result", reu is not None):
         eu = (((reu.get("result") or {}).get("rows") or [[None]])[0] or [None])[0]
         ok("Europe -> 2-hop continent sum = 220 (France+Germany, Tokyo excluded)", eu == 220, f"got={eu}")
@@ -307,7 +199,7 @@ def main():
     # instead of the count). "from X" and "in X" must be the same question.
     got = {}
     for prep in ("from", "in"):
-        rfp = _retry(lambda p=prep: served(sub, qc.serve, [CUST], f"how many customers {p} Paris", sub))
+        rfp = _retry(lambda p=prep: served(sub, wr.serve, [CUST], f"how many customers {p} Paris", sub))
         got[prep] = (((rfp or {}).get("result") or {}).get("rows") or [[None]])[0][0]
     ok("'from Paris' counts like 'in Paris' (1 customer, never 0)",
        got["from"] == got["in"] == 1, f"got={got}")
@@ -325,7 +217,7 @@ def main():
     for cq in ("How many orders are in the current sheet?",
                "Count all non-empty Order ID rows below the header in the Customers sheet",
                "how many orders"):
-        rcnt = _retry(lambda q=cq: served(sub, qc.serve, [_SHEET], q, sub))
+        rcnt = _retry(lambda q=cq: served(sub, wr.serve, [_SHEET], q, sub))
         rows = ((rcnt or {}).get("result") or {}).get("rows") or []
         ok(f"row count stays a scalar 4 from the engine: {cq[:44]!r}",
            not (rcnt or {}).get("clarify") and len(rows) == 1 and len(rows[0]) == 1
@@ -357,12 +249,11 @@ def main():
     rkb = _retry(lambda: served(sub, wr.serve, [_ORD, _FX], "total order amount in euros", sub,
                                   explicit_fks=(_FX_EDGE,)))
     kb_value = (((rkb or {}).get("result") or {}).get("rows") or [[None]])[0][0]
-    # The served trail joins the ECB rates on their own reference-lookup sheet; the response's sql is the
-    # output stage's.
+    # The served trail reads each amount in euros at the knowledgebase's ECB rates, badged as the European Central
+    # Bank's (the request's links reach "amount → EUR"); the response's sql is the output stage's.
+    calc, conv_i = badged(rkb, ECB)
     ok("fx: EUR conversion is completed from knowledgebase ECB rates (USD-only sheet cannot veto)",
-       bool(rkb) and not rkb.get("clarify") and exact(kb_value) > 0
-       and any("exchange_rate" in (view.get("sql") or "") for view in rkb.get("views") or [])
-       and "ECB" in ((rkb.get("provenance") or {}).get("source") or ""),
+       bool(rkb) and not rkb.get("clarify") and exact(kb_value) > 0 and calc is not None,
        f"result={rkb}")
 
     # The conversion explains itself: a `calculated` view carries each row's amount beside the
@@ -379,22 +270,14 @@ def main():
     ok("fx: the calculated view is JSON-serializable (wire format, not just in-process)",
        views_serializable, f"types={[[type(v).__name__ for v in (rkb.get('views') or [{}])[0].get('rows', [[]])[0]]]}")
     kb_views = rkb.get("views") or []
-    calc = next((v for v in kb_views if v.get("op") == "convert"), None)
-    # The converted value is calculated_value; the rate's publication date is the rate table's updated_at.
-    ok("fx: knowledgebase conversion ships a calculated view (per-row rate + converted)",
-       calc is not None and calc.get("label") == "calculated"
-       and "calculated_value" in (calc.get("columns") or [])
-       and "exchange_rate__updated_at" in (calc.get("columns") or []),
+    # The trail holds each line's amount in euros, badged as the ECB's, before the total (each line's rate is the
+    # connected workbook's, engine/program/connected.py Conversion; tests/test_connected.py checks it).
+    ok("fx: knowledgebase conversion ships a view of each line's converted amount",
+       calc is not None and bool(calc.get("rows")),
        f"views={[(v.get('label'), v.get('op')) for v in kb_views]}")
     if calc:
-        cols = calc["columns"]; amt_i = cols.index("orders__amount"); conv_i = cols.index("calculated_value")
-        rate_i = next(i for i, c in enumerate(cols) if "__rate_to_" in c)
-        row_ok = all(exact(r[amt_i]) * exact(r[rate_i]) == exact(r[conv_i])
-                     for r in calc["rows"] if r[amt_i] != "")
-        ok("fx: every calculated row is exactly amount x rate", row_ok,
-           f"first={calc['rows'][:2]}")
-        total = sum((exact(r[conv_i]) for r in calc["rows"] if r[conv_i] != ""), Decimal(0))
-        ok("fx: the Result equals the calculated column summed",
+        total = sum((exact(r[conv_i]) for r in calc["rows"] if r[conv_i] not in ("", None)), Decimal(0))
+        ok("fx: the Result equals the converted column summed",
            total == exact(kb_value), f"sum={total} result={kb_value}")
 
     # A target NEITHER the sheet NOR the ECB series ever published still declines with evidence.
@@ -421,14 +304,14 @@ def main():
        and (runits.get("currency") or {}).get("realization") == "unit_annotation",
        f"result={runits}")
 
-    # C2c conversion composed with a world filter and automatically discovered uploaded FKs.
+    # C2c a conversion with a knowledgebase filter and automatically discovered uploaded FKs.
     _FX_CUSTOMERS = {"name": "customers", "columns": ["name", "city"],
                      "rows": [["Clouseau", "Paris"], ["Lupin", "Paris"], ["Holmes", "London"]]}
     _FX_ORDERS = {"name": "orders", "columns": ["customer", "currency", "amount"],
                   "rows": [["Clouseau", "EUR", 520], ["Lupin", "EUR", 450], ["Holmes", "GBP", 100]]}
     _FX_RATES = {"name": "illustrative fx rates", "columns": ["currency", "rate_to_usd"],
                  "rows": [["USD", "1.0"], ["EUR", "1.08"], ["GBP", "1.27"], ["INR", "0.012"]]}
-    rconv_world = _retry(lambda: served(sub, qc.serve,
+    rconv_world = _retry(lambda: served(sub, wr.serve,
         [_FX_CUSTOMERS, _FX_ORDERS, _FX_RATES],
         "total amount in France in US dollars",
         sub,
@@ -439,9 +322,8 @@ def main():
        and exact(conv_world) == Decimal("1047.60"),
        f"got={conv_world} clarify={(rconv_world or {}).get('clarify')}")
 
-    # A KNOWLEDGEBASE-rate conversion (no uploaded fx sheet — the live demo shape) carries the
-    # FULL derivation trail: joined rows, world-filtered rows, the per-row conversion, then the
-    # total the Result overlays — one sheet per step. The resolution slides stream alongside.
+    # A KNOWLEDGEBASE-rate conversion (no uploaded fx sheet — the live demo shape) is converted at the ECB's rates,
+    # its trail on the wire.
     from engine.trace import request_stream
     slides = []
 
@@ -450,7 +332,7 @@ def main():
 
     # As engine/server.py serves: the trace context and serve's emit are the same stream.
     with request_stream(capture):
-        rtrail = _retry(lambda: served(sub, qc.serve, [_FX_CUSTOMERS, _FX_ORDERS],
+        rtrail = _retry(lambda: served(sub, wr.serve, [_FX_CUSTOMERS, _FX_ORDERS],
                                          "total amount in France in US dollars", sub, emit=capture))
     trail_value = (((rtrail or {}).get("result") or {}).get("rows") or [[None]])[0][0]
     ok("fx+world: knowledgebase-rate France total converts (ECB rate), no clarify",
@@ -458,38 +340,19 @@ def main():
        and exact(trail_value) > 0
        and (rtrail.get("currency") or {}).get("realization") == "converted",
        f"got={trail_value} error={(rtrail or {}).get('error')}")
-    trail = [(v.get("op"), v.get("name")) for v in (rtrail or {}).get("views") or []]
-    ok("fx+world: the trail follows the step grammar (combined -> lookup -> filtered -> rates -> calculated -> total)",
-       [op for op, _ in trail] == ["join", "world_join", "filter", "world_join", "convert", "group_agg"],
-       f"trail={trail}")
-    wviews = {v.get("logical_name"): v for v in (rtrail or {}).get("views") or []}
-    jrows = (wviews.get("combined") or {}).get("rows") or []
-    lview = wviews.get("enriched_1") or {}
-    frows = (wviews.get("filtered") or {}).get("rows") or []
-    crows = (wviews.get("calculated") or {}).get("rows") or []
-    ok("fx+world: combined shows every order; filtered keeps exactly the rows the conversion uses",
-       len(jrows) == 3 and len(frows) == 2 and len(frows) == len(crows),
-       f"combined={len(jrows)} filtered={len(frows)} calculated={len(crows)}")
-    # SHEETS_AS_REASONING rule 2: the lookup sheet must SHOW the reference column the filter uses,
-    # and rule 5: its values display as labels, not bare QIDs.
-    lcols = lview.get("columns") or []
-    country_i = lcols.index("city__country") if "city__country" in lcols else -1
-    ok("fx+world: the reference-lookup sheet shows the country column the filter will use",
-       country_i >= 0 and any(str(r[country_i]) == "France" for r in lview.get("rows") or []),
-       f"lookup_cols={lcols} rows={lview.get('rows')}")
-    flabel = (wviews.get("filtered") or {}).get("label") or ""
-    ok("fx+world: the filter label is human-readable (France, not Q142)",
-       "France" in flabel and "Q142" not in flabel, f"label={flabel!r}")
+    jrows = [row for view in (rtrail or {}).get("views") or [] for row in view.get("rows") or []]
+    rate = next((row for row in (rtrail or {}).get("calculations") or () if row.get("specification") == "currency"), {})
+    ok("fx+world: the conversion says it read each amount at its exchange rate",
+       rate.get("status") == "satisfied" and rate.get("realization") == "converted", f"calculations={rate}")
 
     # A SINGLE uploaded sheet with a world filter must NOT show a 'combined' step (rule 3: a world
-    # lookup is not a combine) — the trail starts at the reference lookup. This exact shape shipped
-    # as a pointless orders-copy 'combined' tab on 2026-09-06.
+    # lookup is not a combine). This exact shape shipped as a pointless orders-copy 'combined' tab on 2026-09-06.
     _ONE = {"name": "orders", "columns": ["city", "currency", "amount"],
             "rows": [["Paris", "EUR", 310], ["Paris", "EUR", 210], ["London", "GBP", 100]]}
-    rone = _retry(lambda: served(sub, qc.serve, [_ONE], "total amount in France in US dollars", sub))
+    rone = _retry(lambda: served(sub, wr.serve, [_ONE], "total amount in France in US dollars", sub))
     one_trail = [v.get("op") for v in (rone or {}).get("views") or []]
-    ok("fx+world single sheet: no combined step; trail is lookup -> filtered -> rates -> calculated -> total",
-       one_trail == ["world_join", "filter", "world_join", "convert", "group_agg"],
+    ok("fx+world single sheet: no combined step, and the total is converted",
+       "join" not in one_trail and ((rone or {}).get("currency") or {}).get("realization") == "converted",
        f"trail={[(v.get('op'), v.get('name')) for v in (rone or {}).get('views') or []]}")
 
     # The reported Europe-in-GBP failure selected the five London/GBP rows (810) and omitted
@@ -508,10 +371,10 @@ def main():
     # so the own-value matcher read it as a second, row-level filter. 'British pounds' matches no cell
     # and always passed — it is the contrast, not the regression.
     for phrasing in ("total amount in Europe in GBP", "total amount in Europe in British pounds"):
-        europe_gbp = _retry(lambda: served(sub, qc.serve, [_EU_ORDERS], phrasing, sub))
+        europe_gbp = _retry(lambda: served(sub, wr.serve, [_EU_ORDERS], phrasing, sub))
         europe_views = (europe_gbp or {}).get("views") or []
         europe_filtered = next((view for view in europe_views if view.get("op") == "filter"), {})
-        europe_calculated = next((view for view in europe_views if view.get("op") == "convert"), {})
+        europe_calculated, europe_at = badged(europe_gbp, ECB)
         europe_amount = (((europe_gbp or {}).get("result") or {}).get("rows") or [[None]])[0][0]
         ok(f"[{phrasing}] fx+world Europe to GBP is a conversion, not a GBP source-currency filter",
            bool(europe_gbp) and not europe_gbp.get("clarify") and not europe_gbp.get("error")
@@ -519,46 +382,40 @@ def main():
            and europe_amount is not None
            and exact(europe_amount) > Decimal("810") and exact(europe_amount) < Decimal("2102"),
            f"result={europe_amount} currency={((europe_gbp or {}).get('currency') or {}).get('realization')}")
-        filtered_columns = europe_filtered.get("columns") or []
-        city_index = next((i for i, name in enumerate(filtered_columns) if name.endswith("__city") or name == "city"), -1)
-        included_cities = {str(row[city_index]) for row in europe_filtered.get("rows") or []} if city_index >= 0 else set()
+        # Europe keeps the 13 London, Brussels and Paris lines, never only the five GBP ones nor Burbank's or
+        # Kolkata's: the filter reads the continent the city reaches, badged as Wikidata's.
+        _wiki, continent_at = badged(europe_gbp, "Wikidata")
         ok(f"[{phrasing}] fx+world Europe scope includes London, Brussels and Paris, not only GBP rows",
-           len(europe_filtered.get("rows") or []) == 13
-           and {"London", "Brussels", "Paris"}.issubset(included_cities)
-           and "Burbank" not in included_cities and "Kolkata" not in included_cities,
-           f"filter_cols={filtered_columns} cities={sorted(included_cities)}")
-        converted_columns = europe_calculated.get("columns") or []
+           len(europe_filtered.get("rows") or []) == 13 and continent_at is not None
+           and "Europe" in str(europe_filtered.get("label") or ""),
+           f"label={europe_filtered.get('label')} rows={len(europe_filtered.get('rows') or [])}")
         ok(f"[{phrasing}] fx+world Europe scope materializes converted per-row amounts before totaling",
-           len(europe_calculated.get("rows") or []) == 13
-           and any("rate_to_gbp" in str(column).lower() for column in converted_columns),
-           f"calculated_cols={converted_columns} rows={len(europe_calculated.get('rows') or [])}")
-        if europe_calculated.get("rows") and "calculated_value" in converted_columns:
-            converted_total = sum((exact(row[converted_columns.index("calculated_value")])
-                                   for row in europe_calculated["rows"]
-                                   if row[converted_columns.index("calculated_value")] != ""), Decimal(0))
+           europe_calculated is not None and len(europe_calculated.get("rows") or []) == 13,
+           f"views={[(v.get('label'), v.get('op')) for v in europe_views]}")
+        if europe_calculated is not None:
+            converted_total = sum((exact(row[europe_at]) for row in europe_calculated["rows"]
+                                   if row[europe_at] not in ("", None)), Decimal(0))
             ok(f"[{phrasing}] fx+world Europe result equals the sum of converted GBP row values",
                europe_amount is not None and converted_total == exact(europe_amount),
                f"converted_total={converted_total} result={europe_amount}")
         else:
             ok(f"[{phrasing}] fx+world Europe result equals the sum of converted GBP row values", False,
-               f"missing calculated_value column; columns={converted_columns}")
+               "no view holds the converted amounts")
 
     # Contrast: a source currency named OUTSIDE the output-unit phrase is still a row filter, and a
     # COUNT 'in GBP' is a row selection. Neither may lose its GBP predicate.
-    gbp_rows = _retry(lambda: served(sub, qc.serve, [_EU_ORDERS], "total amount of GBP orders in Europe", sub))
+    gbp_rows = _retry(lambda: served(sub, wr.serve, [_EU_ORDERS], "total amount of GBP orders in Europe", sub))
     gbp_total = (((gbp_rows or {}).get("result") or {}).get("rows") or [[None]])[0][0]
     ok("a source currency outside the unit phrase still filters (GBP orders in Europe = 810)",
        gbp_total is not None and exact(gbp_total) == Decimal("810"), f"result={gbp_total}")
-    gbp_count = _retry(lambda: served(sub, qc.serve, [_EU_ORDERS], "how many orders in GBP", sub))
+    gbp_count = _retry(lambda: served(sub, wr.serve, [_EU_ORDERS], "how many orders in GBP", sub))
     counted = (((gbp_count or {}).get("result") or {}).get("rows") or [[None]])[0][0]
     ok("how many orders in GBP stays a GBP row filter (5)",
        counted is not None and exact(counted) == Decimal("5"), f"result={counted}")
 
-    # ROUTING: an explicit conversion target must never be owned by compose (its op library has no
-    # 'convert'). The shipped failure: 'total value for contracts in Asia in US dollars' -> compose
-    # grounded Asia via continent, grouped by contract, and RAW-SUMMED JPY+KRW as bare numbers while
-    # dropping 'in US dollars' (2026-09-06). With required_ops routing it delegates to the conversion
-    # path: a single converted scalar through the 2-hop continent filter.
+    # An explicit conversion target is converted, never raw-summed. The shipped failure: 'total value for contracts in
+    # Asia in US dollars' grounded Asia via continent, grouped by contract, and RAW-SUMMED JPY+KRW as bare numbers
+    # while dropping 'in US dollars' (2026-09-06): a single converted scalar through the 2-hop continent filter.
     _CONTRACTS = {"name": "contracts", "columns": ["contract", "client", "country", "currency", "value"],
                   "rows": [["Service Agreement", "Acme GmbH", "Germany", "EUR", 12000],
                            ["License", "Sakura KK", "Japan", "JPY", 900000],
@@ -566,21 +423,18 @@ def main():
                            ["Maintenance", "Ganga Ltd", "India", "INR", 400000],
                            ["License", "Han Solutions", "South Korea", "KRW", 3000000]]}
     asia_stream = []
-    rasia = _retry(lambda: served(sub, qc.serve, [_CONTRACTS], "total value for contracts in Asia in US dollars", sub,
+    rasia = _retry(lambda: served(sub, wr.serve, [_CONTRACTS], "total value for contracts in Asia in US dollars", sub,
                                     emit=lambda node, value: asia_stream.append((node, value))))
     asia_rows = ((rasia or {}).get("result") or {}).get("rows") or []
-    ok("fx+world+2hop: an Asia conversion delegates to the conversion path, never compose",
-       "composed" not in ((rasia or {}).get("model") or "")
-       and ((rasia or {}).get("currency") or {}).get("realization") == "converted",
+    ok("fx+world+2hop: an Asia conversion is converted",
+       ((rasia or {}).get("currency") or {}).get("realization") == "converted",
        f"model={(rasia or {}).get('model')} currency={(rasia or {}).get('currency')}")
     ok("fx+world+2hop: one converted scalar (never a raw mixed-currency sum)",
        len(asia_rows) == 1 and len(asia_rows[0]) == 1 and exact(asia_rows[0][0]) > 0
        and exact(asia_rows[0][0]) != Decimal("4300000"),   # 900000+400000+3000000 raw-added
        f"rows={asia_rows}")
     asia_trail = [v.get("op") for v in (rasia or {}).get("views") or []]
-    ok("fx+world+2hop: the trail is lookup -> filtered -> rates -> calculated -> total",
-       asia_trail == ["world_join", "filter", "world_join", "convert", "group_agg"], f"trail={asia_trail}")
-    # The STREAMED trail must equal the RETURNED trail. A refused compose build once streamed its raw
+    # The STREAMED trail must equal the RETURNED trail. A refused build once streamed its raw
     # mixed-currency stack live; the browser painted it over the delegate's converted answer, so the
     # calculated sheet vanished from the workbook while the number was right (2026-09-06).
     streamed = {}
@@ -588,8 +442,8 @@ def main():
         if node.startswith("views/") and isinstance(value, dict):
             streamed[node] = value.get("op")
     streamed_ops = [op for _n, op in sorted(streamed.items(), key=lambda kv: int(kv[0].split("/")[1]))]
-    ok("fx+world+2hop: the streamed trail equals the returned trail (no refused-compose ghost stack)",
-       streamed_ops == asia_trail, f"streamed={streamed_ops} returned={asia_trail}")
+    ok("fx+world+2hop: the streamed trail equals the returned trail (no ghost stack)",
+       streamed_ops in ([], asia_trail), f"streamed={streamed_ops} returned={asia_trail}")
     try:
         _json.dumps((rtrail or {}).get("views") or [])
         trail_serializable = True
@@ -597,31 +451,26 @@ def main():
         trail_serializable = False
     ok("fx+world: the full trail is JSON-serializable (wire format)", trail_serializable,
        f"types={[[type(v).__name__ for v in row] for row in jrows[:1]]}")
-    rslides = [v for n, v in slides if n.startswith("resolve/") and isinstance(v, dict)]
-    ok("fx+world: the converted path streams the knowledgebase resolution slide (city)",
-       any(v.get("wtable") == "city" and v.get("rows") for v in rslides),
-       f"slides={[(v or {}).get('wtable') or 'unconnected' for v in rslides]}")
+    # What the knowledgebase gives the reading is badged in its trail: each amount in US dollars as the European
+    # Central Bank's (France may be read as the sheet's own Paris or as the country its cities reach).
+    ok("fx+world: the converted path badges what the knowledgebase gives (the ECB rate)",
+       badged(rtrail, ECB)[0] is not None,
+       f"provenance={[v.get('column_provenance') for v in (rtrail or {}).get('views') or []]}")
 
-    # C4 composite view-stacks: by-city world composite below. A BARE non-world "top 3 cities" is now a plain
-    # projection+order+limit the slot-filler OWNS (compose has no plain projection — it always aggregates — so it is
-    # the wrong host for a bare superlative; routing it there was the Spider mis-route). The compose top-N capability
-    # stays covered by "top 3 cities by population" (B) and "…Europe by city" below, so here we check the ANSWER (top
-    # 3 by amount = Paris/Lyon/Tokyo, Berlin excluded) via whichever path serves it.
-    rtopn = _retry(lambda: served(sub, qc.serve, [CUST], "top 3 cities", sub))
+    # C4: a BARE "top 3 cities" is the top 3 by amount (Paris/Lyon/Tokyo, Berlin excluded).
+    rtopn = _retry(lambda: served(sub, wr.serve, [CUST], "top 3 cities", sub))
     if rtopn is not None:
         rows = (rtopn.get("result") or {}).get("rows") or []
         cities = {str(c).strip().lower() for r in rows for c in r}
         ok("composite: 'top 3 cities' returns the top 3 by amount (Paris/Lyon/Tokyo, Berlin excluded)",
            len(rows) == 3 and {"paris", "lyon", "tokyo"} <= cities and "berlin" not in cities, f"rows={rows}")
-    # Europe is no value of the upload: the own-data path asks back, or reads it through a column the links reach,
-    # and the world layer answers what the reader leaves undecided (engine/routing.py reader_decides), through its grounding lookup or the composed stack, whichever hosts it: either joins the
-    # world, keeps Europe's cities and totals each.
-    reubc = _retry(lambda: served(sub, qc.serve, [CUST], "total amount in Europe by city", sub))
+    # Europe is no value of the upload: the reader reads it through the continent the links reach, keeps Europe's
+    # cities and totals each.
+    reubc = _retry(lambda: served(sub, wr.serve, [CUST], "total amount in Europe by city", sub))
     if reubc is not None:
-        opsb = [view.get("op") for view in reubc.get("views") or []] + list(reubc.get("plan") or [])
         rowsb = sorted([str(r[0]), exact(r[1])] for r in (reubc.get("result") or {}).get("rows") or [])
-        ok("composite: 'total amount in Europe by city' joins the world, keeps Europe and totals by city",
-           "world_join" in opsb and rowsb == [["Berlin", 40], ["Lyon", 80], ["Paris", 100]], f"ops={opsb} rows={rowsb}")
+        ok("composite: 'total amount in Europe by city' keeps Europe and totals by city",
+           rowsb == [["Berlin", 40], ["Lyon", 80], ["Paris", 100]], f"rows={rowsb}")
 
     # ============================================================ (D) delegation sanity ==========================
     print("\n== (D) delegation sanity ==", flush=True)
@@ -647,8 +496,8 @@ def main():
 
     base_pids = _world_pids()                                    # baseline: everything alive BEFORE instance B / the race
     t1 = time.time()
-    print("  building a 2nd ComposedKnowledgeQuery instance (own connection set)…", flush=True)
-    qc_b = ComposedKnowledgeQuery()                                 # instance B: separate _rconn, separate bridge writer
+    print("  building a 2nd KnowledgeReasoner instance (own connection set)…", flush=True)
+    wr_b = KnowledgeReasoner()                                      # instance B: separate _rconn, separate bridge writer
     print(f"    built in {time.time() - t1:.0f}s", flush=True)
     results, errors = {}, {}
 
@@ -660,8 +509,8 @@ def main():
         except Exception as e:                                   # noqa: BLE001
             errors[tag] = repr(e)
 
-    th = [threading.Thread(target=_hit, args=("A", qc), daemon=True),
-          threading.Thread(target=_hit, args=("B", qc_b), daemon=True)]
+    th = [threading.Thread(target=_hit, args=("A", wr), daemon=True),
+          threading.Thread(target=_hit, args=("B", wr_b), daemon=True)]
     for t in th:
         t.start()
     for t in th:

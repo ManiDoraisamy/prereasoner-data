@@ -1,9 +1,13 @@
 """Which knowledgebase table a request table's column holds, and which knowledgebase word each of its cells is: by
-meaning, through the one served multilingual encoder (bge-m3, engine/program/stock.py), never by a key or a word list.
+meaning, through the deployment's text vectors (engine/program/stock.py: Gemini Embedding 2, or stock bge-m3), never
+by a key or a word list.
 
 A column joins knowledgebase table T when both of two checks pass:
 
-1. Named dimensions. The typed column head, one sigmoid per user-defined type of the knowledgebase (54: city, country,
+1. The column's type. Where the bundle holds no typed column head (the Gemini Embedding 2 bundle: no model of the
+   engine's own), the Decisions API names every column's type among every type with a table (kb_words/words.json
+   ``types``) and none (``KbColumns.named``, ``decide_types``), and the column is listed that type's table. Where it
+   holds the head (the bge-m3 bundle), named dimensions: the typed column head, one sigmoid per user-defined type of the knowledgebase (54: city, country,
    U.S. state, human, politician, business, sports team ...; engine/data/kb_table_head.npz, its types, thresholds,
    order and tables in kb_table_head.json; training/kb_tables), reads the column's header and a sample of its cells as
    one text (``typing_text``: a composite cell by its head field) and fires every type at or over its threshold, one
@@ -23,9 +27,10 @@ A column joins knowledgebase table T when both of two checks pass:
    13 wrong (spider/results/RESULTS.md, 2026-12-08). A column the head neither lists nor leans on joins nothing, and no
    model is asked.
 2. Words. CELL_SHARE or more of the column's distinct cells (CHECK_CELLS at most, a seeded draw: ``shares``) have a word
-   of T at T's floor or more, by the cosine of their bge-m3 vectors (engine/data/kb_words/: every distinct surface of
+   of T at T's floor or more, by the cosine of their vectors (engine/data/kb_words/: every distinct surface of
    knowledgebase."words" a table, vectors.npy int8 with scale.npy a row's scale, words.json each table's rows, their
-   surfaces and the table's floor; built from the knowledgebase by training/kb_tables/vectors.py, each floor the
+   surfaces, the table's floor and the source the vectors were built on, which must be the deployment's; built from
+   the knowledgebase by training/kb_tables/vectors.py, each floor the
    lowest cosine at which a nearest word that is not the cell's own name names the cell's entity 95 times in 100,
    training/kb_tables/calibrate.py).
 
@@ -304,21 +309,29 @@ class KbColumns:
     (MEMO_CELLS at most)."""
 
     def __init__(self, data: Path = DATA_DIR):
-        head = np.load(data / HEAD.name, allow_pickle=False)
-        meta = json.loads((data / HEAD_META.name).read_text(encoding="utf-8"))
-        self.types: list[str] = list(meta["types"])
-        self.weight = head["weight"].astype(np.float32)
-        self.bias = head["bias"].astype(np.float32)
-        self.thresholds = np.array([fires_at(meta["thresholds"][name]) for name in self.types], dtype=np.float32)
-        self.under: dict[str, list[str]] = {t: list(meta["hierarchy"].get(t, ())) for t in self.types}
-        self.table_of: dict[str, str] = dict(meta["tables"])          # a type -> the knowledgebase table of its words
+        from engine.program.stock import vector_name
         words = json.loads((data / WORDS.name / "words.json").read_text(encoding="utf-8"))
-        import torch
-        q = torch.from_numpy(np.load(data / WORDS.name / "vectors.npy", allow_pickle=False))
-        scale = torch.from_numpy(np.load(data / WORDS.name / "scale.npy", allow_pickle=False).astype(np.float32))
+        source = words.get("vectors", "bge-m3")
+        if source != vector_name():
+            raise RuntimeError(f"the knowledgebase's word vectors were built on {source}, and this engine reads {vector_name()}")
+        self.head = (data / HEAD.name).is_file()
+        if self.head:
+            head = np.load(data / HEAD.name, allow_pickle=False)
+            meta = json.loads((data / HEAD_META.name).read_text(encoding="utf-8"))
+            self.types: list[str] = list(meta["types"])
+            self.weight = head["weight"].astype(np.float32)
+            self.bias = head["bias"].astype(np.float32)
+            self.thresholds = np.array([fires_at(meta["thresholds"][name]) for name in self.types], dtype=np.float32)
+            self.under: dict[str, list[str]] = {t: list(meta["hierarchy"].get(t, ())) for t in self.types}
+            self.table_of: dict[str, str] = dict(meta["tables"])      # a type -> the knowledgebase table of its words
+        else:
+            self.types, self.under = [], {}
+            self.table_of = dict(words["types"])                       # a type with a table -> that table
+        q = np.load(data / WORDS.name / "vectors.npy", allow_pickle=False)
+        scale = np.load(data / WORDS.name / "scale.npy", allow_pickle=False).astype(np.float32)
         surfaces, canonicals = words["surfaces"], words["canonicals"]
         self.floors: dict[str, float] = {table: float(floor) for table, floor in words["floors"].items()}
-        self.words: dict[str, tuple[list[str], object, object]] = {
+        self.words: dict[str, tuple[list[str], np.ndarray, np.ndarray]] = {
             table: (surfaces[start:end], q[start:end], scale[start:end]) for table, (start, end) in words["tables"].items()}
         self.canonical: dict[str, list[str]] = {table: canonicals[start:end] for table, (start, end) in words["tables"].items()}
         self.keys: dict[str, list[str]] = {table: words["norms"][start:end] for table, (start, end) in words["tables"].items()}
@@ -326,6 +339,7 @@ class KbColumns:
         self._memo: OrderedDict = OrderedDict()        # (table, cell) -> its OPTIONS nearest words
         self._chosen: OrderedDict = OrderedDict()      # (table, cell) -> the Decisions API's word, or None
         self._scored: OrderedDict = OrderedDict()      # a column's text -> its types' sigmoids
+        self._typed: OrderedDict = OrderedDict()       # (a table's name, its columns' texts) -> the Decisions API's tables for them
         self._memo_lock = threading.Lock()
 
     def scores(self, header_cells: list[tuple[str, list]]) -> list[dict[str, float]]:
@@ -395,32 +409,56 @@ class KbColumns:
                 for row in self.scores(header_cells)]
 
     def tables(self, header_cells: list[tuple[str, list]]) -> list[tuple[str | None, float]]:
-        """For each (header, cells): its likeliest knowledgebase table (``candidates``), or (None, 0.0)."""
+        """For each (header, cells): its likeliest knowledgebase table (``candidates``; with no head the Decisions API's,
+        ``named``), or (None, 0.0)."""
+        if not self.head:
+            return [(table, 1.0) if table else (None, 0.0) for table in self.named("", header_cells)]
         return [found[0] if found else (None, 0.0) for found in self.candidates(header_cells)]
+
+    def named(self, table_name: str, header_cells: list[tuple[str, list]]) -> list[str | None]:
+        """For each (header, cells): the knowledgebase table of the type the Decisions API names for it among every type
+        with a table and none (``decide_types``), or None. A table's columns are asked together and their answers kept
+        once a process by the table's name and every column's text (SCORED_TEXTS tables at most), so a table reads the
+        same whichever request asks first; a call left unanswered is not kept, so a later request asks again."""
+        key = (str(table_name), tuple(typing_text(header, cells) for header, cells in header_cells))
+        with self._memo_lock:
+            known = self._typed.get(key)
+        if known is None:
+            from engine import llm
+            before = llm.unanswered()
+            kinds = decide_types(str(table_name), list(header_cells), sorted(self.table_of))
+            known = [self.table_of[kind] if kind else None for kind in kinds]
+            if llm.unanswered() == before:
+                with self._memo_lock:
+                    self._typed[key] = known
+                    while len(self._typed) > SCORED_TEXTS:
+                        self._typed.popitem(last=False)
+        return list(known)
 
     def _top(self, cells: list[str], table: str) -> dict[str, list[tuple[str, str, float]]]:
         """Each cell's nearest words of ``table`` by meaning, nearest first, one a canonical name (the nearest of its
         surfaces), OPTIONS of them among its SEARCH_WORDS nearest: {cell: [(surface, canonical name, cosine)]}. Computed
-        once a process for a (table, cell)."""
+        once a process for a (table, cell), in single precision SEARCH_ROWS rows at a time; ties are broken by the
+        lower row."""
         held = self.words[table]
         with self._memo_lock:
             known = {cell: self._memo[(table, cell)] for cell in cells if (table, cell) in self._memo}
         missing = [cell for cell in cells if cell not in known]
         if missing:
-            import torch
             from engine.program.stock import stock_reader
             surfaces, q, scale = held
-            queries = torch.from_numpy(np.ascontiguousarray(stock_reader().encode(missing), dtype=np.float32))
+            queries = np.ascontiguousarray(stock_reader().encode(missing), dtype=np.float32)
             values, indices = [], []
-            with torch.inference_mode():
-                for start in range(0, len(surfaces), SEARCH_ROWS):
-                    sims = (queries @ q[start:start + SEARCH_ROWS].float().T) * scale[start:start + SEARCH_ROWS]
-                    value, index = sims.topk(min(SEARCH_WORDS, sims.shape[1]), dim=1)
-                    values.append(value)
-                    indices.append(index + start)
-                value, index = torch.cat(values, dim=1), torch.cat(indices, dim=1)
-                order = torch.sort(value, dim=1, descending=True, stable=True).indices[:, :SEARCH_WORDS]
-                value, index = torch.gather(value, 1, order).tolist(), torch.gather(index, 1, order).tolist()
+            for start in range(0, len(surfaces), SEARCH_ROWS):
+                sims = (queries @ q[start:start + SEARCH_ROWS].astype(np.float32).T) * scale[start:start + SEARCH_ROWS]
+                take = min(SEARCH_WORDS, sims.shape[1])
+                index = np.argpartition(-sims, take - 1, axis=1)[:, :take] if take < sims.shape[1] else \
+                    np.tile(np.arange(sims.shape[1]), (len(sims), 1))
+                values.append(np.take_along_axis(sims, index, axis=1))
+                indices.append(index + start)
+            value, index = np.concatenate(values, axis=1), np.concatenate(indices, axis=1)
+            order = np.lexsort((index, -value), axis=1)[:, :SEARCH_WORDS]
+            value, index = np.take_along_axis(value, order, axis=1).tolist(), np.take_along_axis(index, order, axis=1).tolist()
             canonical = self.canonical[table]
             found = {}
             for cell, sims_, rows_ in zip(missing, value, index):

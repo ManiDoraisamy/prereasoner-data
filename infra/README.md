@@ -132,7 +132,7 @@ chmod +x cloud-sql-proxy
 export KB_PG_HOST=127.0.0.1 KB_PG_PORT=5432 KB_PG_DB=world KB_PG_USER=postgres
 export KB_PG_PASSWORD="$(gcloud secrets versions access latest --secret=prereasoner-api-db-password)"
 
-pip install -r db/sync/requirements.txt        # torch-cpu + transformers, ~2 GB — fits Cloud Shell
+pip install -r db/sync/requirements.txt        # requests, psycopg2 and numpy; no model — fits Cloud Shell
 
 python db/sync/sync_wikidata.py --reset --high-only   # schema (init.sql) + geo import
 python db/sync/build_world.py
