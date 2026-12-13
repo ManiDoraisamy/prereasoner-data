@@ -9,6 +9,51 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The accuracy table after Option 1's release, and where the gap to 90% is (2026-12-13; private until Google launches Decision 2)
+
+- **The table**, right answers, Option 1 as released (0e2eba55; the public rows from opt1b-20261213, the never-read row
+  from unread-opt1-fcde6ea4, fresh dev and messy through the served entry as the Sheets sidebar sends them,
+  `regress.run_dev_decisions --served --upload sidebar --sets messy,freshdev --tag opt1-served`, records
+  `regress/sets/dev_decisions/served_runs/2026-12-13-opt1-served/`); the frontier models alone write one query each
+  (their records in `regress/sets/public`; DataBench's on all 450 of its accepted-or-not questions, so not on the same
+  denominator):
+
+  | Set | Engine alone (first) | Very likely wrong retried (served) | Every Retry clicked | Gemini 4 Neon | Claude Opus 5.5 | 90% |
+  |---|---|---|---|---|---|---|
+  | WikiTableQuestions test (1,000) | 794 | 830 | 841 | 859 | 841 | 900 |
+  | HiTab test (500) | 413 | 418 | 412 | 375 | 390 | 450 |
+  | DataBench test (421 accepted) | 344 | 356 | 369 | 399 of 450 | 404 of 450 | 379 |
+  | Never read (1,774) | 1,219 | 1,338 | 1,403 | | | 1,597 |
+  | Fresh dev (622) | 505 | 546 | 572 | | | 560 |
+  | Messy (120) | 109 | 109 | 106 | | | 108 |
+
+  Against production before Option 1 (Decision 1, bge-m3) through the same entries: fresh dev 504 / 538 / 556 (main
+  af0b000a), messy 110 / 112 / 110 (2026-12-08-messy-strict), the never-read set 1,198 / 1,315 / 1,365. Messy is the one
+  row Option 1 does not raise: 6 answers lost and 3 won by the choice (messy2's right readings are listed, the choice
+  gives none of them 0.685 and takes a reading without the duration).
+- **Where the gap is**, read on the find sets (never the test sets):
+  - HiTab dev (Option 1, `regress/results/public/find-opt1-0e2e`): 235 of 300. 41 misses have no right answer in the
+    pool, 24 have one the choice passes over. The passed-over ones are mostly near-identical columns (adjusted against
+    unadjusted, a percent change against a rate) or a gold that reads another cell. The pool misses include ratios whose
+    gold is a fraction where the table prints the percent (0.4375 against 43.8; HiTab's grader takes no percent form).
+    Every system measured is right together on 450 of HiTab test's 500, the 90% line itself (2026-12-08).
+  - WikiTableQuestions dev: 56 of 300 missed, 32 without the right answer in the pool, 24 passed over. No family holds
+    more than two: "the same number as Japan" keeping Japan, distances inside text cells ("50 km walk"), wins against
+    losses, a month's name against its column's abbreviation, and gold that reads another row.
+  - DataBench dev: 29 of 300 missed. Columns holding lists (tweets' mentions, 5), a tie rule the question states (3),
+    the top N of a column ranked by itself listed distinct (3, against DataBench's own gold, which keeps duplicates
+    elsewhere: "the top 5 magnitudes" [5, 5, 5, 5, 5]). List columns carry 28 of DataBench training's 988 questions, 21
+    of them on books the upload limits refuse; on the accepted books the engine misses 2.
+- **Measured and not gated: a climate table's Year column as a summary of its months** (the patch kept in scratch,
+  yearsum/yearsum.patch). A figure column at the end of a run of at least four that is, on 80% of its lines, the
+  line's sum, its mean or its largest or smallest figure, sum or mean on at least half of them, is a row total
+  (`engine/sheet/compiler.py` `_adds_up`). It marks 11 of WikiTableQuestions' 2,108 tables, all climate tables, and no
+  dev workbook; a first rule with the largest or smallest alone also took split years and a decade's first year (8
+  more tables). On the 17 training questions on those tables it reads the month instead of the Year on 5, all still
+  graded wrong ("Jun" against the gold "June"); on dev it moves nt-12152 and nt-14117 from asked to answered wrong (the
+  first "Aug" against "August"). WikiTableQuestions test holds about one question on them (14 month-column tables of
+  2,108, 5 questions in all 4,344). Not gated: no answer won on dev or training, one more wrong answer unmarked.
+
 ## Option 1, no model of ours (Gemini Embedding 2, Decision 2, Neon): WikiTableQuestions test 830 of 1,000 served against production's 796, HiTab test 418 of 500 against 393, DataBench test 356 against 351 (2026-12-13; private until Google launches Decision 2)
 
 - **The change:** the engine's vectors from Gemini Embedding 2 at 768 dimensions read on bge-m3's scale
@@ -55,7 +100,7 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   answered wrong unmarked about one time in five on DataBench's unread questions, against one in nine on the books it
   accepted before.
 
-## The never-read set's first read: Option 1, as the Sheets sidebar sends each workbook, 1,219 first answers right of 1,774, 1,338 served, 1,403 with every Retry clicked (2026-12-13; private until Google launches Decision 2)
+## The never-read set read by Option 1, as the Sheets sidebar sends each workbook: 1,219 first answers right of 1,774, 1,338 served, 1,403 with every Retry clicked, against main af0b000a's 1,198, 1,315 and 1,365 (2026-12-13; private until Google launches Decision 2)
 
 - `python -m regress.run_frozen --set unread --upload sidebar --tag unread-opt1-fcde6ea4` at fcde6ea4 (Option 1 before
   the stated-currency fix, which touches no question of this set's kind), totals only, the report

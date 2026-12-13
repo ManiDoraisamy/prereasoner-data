@@ -1,0 +1,275 @@
+{
+ "messy": {
+  "n": 120,
+  "first_right": 109,
+  "final_right": 109,
+  "clicked_right": 106,
+  "first": {
+   "answer": {
+    "n": 120,
+    "right": 109
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 119,
+    "right": 109
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "route": {
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 120,
+    "right": 109
+   }
+  },
+  "level": {
+   "likely_correct": {
+    "n": 75,
+    "right": 67
+   },
+   "likely_wrong": {
+    "n": 9,
+    "right": 7
+   },
+   "very_likely_correct": {
+    "n": 34,
+    "right": 34
+   },
+   "very_likely_wrong": {
+    "n": 2,
+    "right": 1
+   }
+  },
+  "retried": {
+   "False": {
+    "n": 118,
+    "right": 108
+   },
+   "True": {
+    "n": 2,
+    "right": 1
+   }
+  },
+  "by_key_alone": {
+   "first_right": 96,
+   "final_right": 96
+  },
+  "yes_no": {
+   "False": {
+    "n": 120,
+    "right": 109
+   }
+  },
+  "reference_pick": 112,
+  "lost": {
+   "answer / engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": 6
+  },
+  "gained": 3,
+  "lost_ids": [
+   "messy2",
+   "messy3",
+   "messy21",
+   "messy79",
+   "messy111",
+   "messy197"
+  ],
+  "gained_ids": [
+   "messy5",
+   "messy7",
+   "messy95"
+  ],
+  "seconds": 475.2,
+  "retry_tokens_sent": [
+   46613,
+   6063
+  ]
+ },
+ "freshdev": {
+  "n": 622,
+  "first_right": 505,
+  "final_right": 546,
+  "clicked_right": 572,
+  "first": {
+   "answer": {
+    "n": 606,
+    "right": 505
+   },
+   "error": {
+    "n": 15,
+    "right": 0
+   },
+   "parts": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 600,
+    "right": 546
+   },
+   "asked": {
+    "n": 7,
+    "right": 0
+   },
+   "error": {
+    "n": 14,
+    "right": 0
+   },
+   "parts": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "route": {
+   "None": {
+    "n": 14,
+    "right": 0
+   },
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 607,
+    "right": 505
+   },
+   "engine - typed AST decomposition requested": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "level": {
+   "None": {
+    "n": 15,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 297,
+    "right": 284
+   },
+   "likely_wrong": {
+    "n": 50,
+    "right": 16
+   },
+   "very_likely_correct": {
+    "n": 206,
+    "right": 205
+   },
+   "very_likely_wrong": {
+    "n": 54,
+    "right": 0
+   }
+  },
+  "retried": {
+   "False": {
+    "n": 572,
+    "right": 505
+   },
+   "True": {
+    "n": 50,
+    "right": 41
+   }
+  },
+  "by_key_alone": {
+   "first_right": 504,
+   "final_right": 545
+  },
+  "yes_no": {
+   "False": {
+    "n": 546,
+    "right": 497
+   },
+   "None": {
+    "n": 14,
+    "right": 0
+   },
+   "True": {
+    "n": 62,
+    "right": 49
+   }
+  },
+  "reference_pick": 494,
+  "lost": {
+   "error / None": 13,
+   "answer / engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": 15
+  },
+  "gained": 39,
+  "lost_ids": [
+   "fd/FD-0077",
+   "fd/FD-0078",
+   "fd/FD-0079",
+   "fd/FD-0080",
+   "fd/FD-0205",
+   "fd/FD-0206",
+   "fd/FD-0207",
+   "fd/FD-0224",
+   "fd/FD-0226",
+   "fd/FD-0237",
+   "fd/FD-0238",
+   "fd/FD-0255",
+   "fd/FD-0347",
+   "fd/FD-0348",
+   "fd/FD-0349",
+   "fd/FD-0350",
+   "fd/FD-0351",
+   "fd/FD-0352",
+   "fd/FD-0378",
+   "fd/FD-0400",
+   "fd/FD-0401",
+   "fd/FD-0439",
+   "fd/FD-0567",
+   "fd/FD-0587",
+   "fd/FD-0593",
+   "fd/FD-0594",
+   "fd/FD-0596",
+   "fd/FD-0597"
+  ],
+  "gained_ids": [
+   "fd/FD-0109",
+   "fd/FD-0111",
+   "fd/FD-0113",
+   "fd/FD-0152",
+   "fd/FD-0175",
+   "fd/FD-0264",
+   "fd/FD-0273",
+   "fd/FD-0382",
+   "fd/FD-0383",
+   "fd/FD-0396",
+   "fd/FD-0405",
+   "fd/FD-0424",
+   "fd/FD-0426",
+   "fd/FD-0427",
+   "fd/FD-0429",
+   "fd/FD-0430",
+   "fd/FD-0431",
+   "fd/FD-0433",
+   "fd/FD-0434",
+   "fd/FD-0458",
+   "fd/FD-0460",
+   "fd/FD-0464",
+   "fd/FD-0465",
+   "fd/FD-0466",
+   "fd/FD-0467",
+   "fd/FD-0468",
+   "fd/FD-0476",
+   "fd/FD-0480",
+   "fd/FD-0526",
+   "fd/FD-0527",
+   "fd/FD-0556",
+   "fd/FD-0568",
+   "fd/FD-0570",
+   "fd/FD-0571",
+   "fd/FD-0572",
+   "fd/FD-0578",
+   "fd/FD-0617",
+   "fd/FD-0640",
+   "fd/FD-0644"
+  ],
+  "seconds": 3442.5,
+  "retry_tokens_sent": [
+   185093,
+   49451
+  ]
+ }
+}
