@@ -2025,7 +2025,7 @@ def main():
     for test in TESTS:
         if test in NEEDS_TORCH and importlib.util.find_spec("torch") is None:
             skipped += 1
-            print(f"  SKIP {test.__name__}: needs torch (the engine image installs it)")
+            print(f"  SKIP {test.__name__}: needs torch (bge-m3's stack, which only Option 2's image installs)")
             continue
         try:
             test()

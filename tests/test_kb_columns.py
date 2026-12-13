@@ -1342,16 +1342,29 @@ TESTS = [
 ]
 
 
+# The typed column head's tests: its stand-in backbone answers in torch tensors, as bge-m3's does (Option 2); Option 1's
+# image and the public CI's hermetic job install no torch, and there they are skipped, as skipped.
+NEEDS_TORCH = {test_semtab_scores_a_pinned_city_column_row_by_row,
+               test_semtab_given_the_table_lists_the_truths_table_on_its_typed_columns_alone,
+               test_the_head_names_a_table_only_at_its_threshold, test_a_type_fires_at_one_half_whatever_its_fitted_cut,
+               test_the_head_leans_to_a_type_under_its_cut_at_one_half_or_more}
+
+
 def main() -> int:
-    failed = 0
+    import importlib.util
+    failed = skipped = 0
     for test in TESTS:
+        if test in NEEDS_TORCH and importlib.util.find_spec("torch") is None:
+            skipped += 1
+            print(f"SKIP {test.__name__}: needs torch (bge-m3's stack, which only Option 2's image installs)")
+            continue
         try:
             test()
             print(f"PASS {test.__name__}")
         except Exception as error:  # noqa: BLE001 - report every failure
             failed += 1
             print(f"FAIL {test.__name__}: {type(error).__name__}: {error}")
-    print(f"{len(TESTS) - failed}/{len(TESTS)} passed")
+    print(f"{len(TESTS) - failed - skipped}/{len(TESTS)} passed, {skipped} skipped")
     return 1 if failed else 0
 
 

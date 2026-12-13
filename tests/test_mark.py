@@ -246,24 +246,16 @@ TESTS = [
 ]
 
 
-# The tests that serve an answer through engine/program/closed.py, which reads the stock reader's backbone: the public
-# CI installs no torch.
-NEEDS_TORCH = (test_the_mark_reads_how_firmly_the_question_was_read, test_the_cuts_split_the_mark_and_hold_their_order)
 
 
 if __name__ == "__main__":
-    import importlib.util
-    failed = skipped = 0
+    failed = 0
     for test in TESTS:
-        if test in NEEDS_TORCH and importlib.util.find_spec("torch") is None:
-            skipped += 1
-            print(f"SKIP {test.__name__}: needs torch (the engine image installs it)")
-            continue
         try:
             test()
             print(f"PASS {test.__name__}")
         except Exception as error:     # noqa: BLE001 - report every test
             failed += 1
             print(f"FAIL {test.__name__}: {type(error).__name__}: {error}")
-    print(f"Mark: {len(TESTS) - failed - skipped} passed, {failed} failed, {skipped} skipped")
+    print(f"Mark: {len(TESTS) - failed} passed, {failed} failed")
     sys.exit(1 if failed else 0)

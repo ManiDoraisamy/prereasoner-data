@@ -3569,12 +3569,9 @@ TESTS = [
     test_cells_are_the_exact_addresses_used, test_formula_a_user_can_check, test_explain_carries_the_named_contributions,
 ]
 
-# These read the stock reading's targets (engine/named/units.py), which import torch: the engine image installs it, the
-# public CI's hermetic environment does not, and there they are skipped, as skipped.
-NEEDS_TORCH = (test_a_workbook_reads_its_values_within_a_token_bound, test_a_rank_by_words_prints_the_word_counts,
-               test_a_backbones_tokenizer_takes_one_call_at_a_time, test_the_stock_reader_loads_its_backbone_onto_the_serving_device,
-               test_the_planners_modules_are_imported_before_a_preparation_thread_starts,
-               test_two_years_joined_by_a_hyphen_are_the_ends_of_a_run_of_years)
+# These load bge-m3's backbone (Option 2's stack): Option 1's image and the public CI's hermetic environment install no
+# torch, and there they are skipped, as skipped.
+NEEDS_TORCH = (test_a_backbones_tokenizer_takes_one_call_at_a_time, test_the_stock_reader_loads_its_backbone_onto_the_serving_device)
 
 if __name__ == "__main__":
     import importlib.util
@@ -3583,7 +3580,7 @@ if __name__ == "__main__":
     for t in TESTS:
         if t in NEEDS_TORCH and importlib.util.find_spec("torch") is None:
             skipped += 1
-            print(f"  SKIP  {t.__name__}: needs torch (the engine image installs it)")
+            print(f"  SKIP  {t.__name__}: needs torch (bge-m3's stack, which only Option 2's image installs)")
             continue
         try:
             t()

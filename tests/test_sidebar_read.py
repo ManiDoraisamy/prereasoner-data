@@ -3,8 +3,7 @@ models' columns' --upload sidebar) is the add-on's own: sheets-addon/Code.js's p
 and its read of a tab past the worksheet limits, then the importer with the sidebar's leaveOut. It used to send the
 tabs to the importer without leaveOut, so one tab past a limit refused the whole workbook where the add-on leaves that
 tab out and sends the others; the never-read read of 2026-12-09 counted 80 such refusals as errors (2026-12-10). A
-frozen read's count of its errors by kind (regress/run_frozen.py) is tested here beside the read: both import the
-engine's model stack, which the public CI's hermetic job does not install (tests/run_all.py TORCH_SUITES)."""
+frozen read's count of its errors by kind (regress/run_frozen.py) is tested here beside the read."""
 import json
 import tempfile
 from pathlib import Path
