@@ -1355,7 +1355,12 @@ class _Search:
         every = base + s(coordinate(SLOT_QUANTIFIER, EVERY)) + counted
         for at in range(3):          # which kept condition is the one every base line must also meet
             frames += self.condition_frames(every, (), lambda options, where, i=at: _every(table.id, where, i), table, index, atoms, min_conditions=at + 1, max_policy=2)
-        asked = [op for op in CHECK_OPS if coordinate(SLOT_COMPARISON, op) in self.reading.scores and self.s(coordinate(SLOT_COMPARISON, op)) > 0] or [GT, LT, EQ]
+        # the way a check compares, each with its score: the ways the reading holds above zero, or, where it holds none,
+        # above, below and equal alike unscored. The comparison slot asks how a question restricts rows and offers no
+        # equal, so where it reads no way, equal (no coordinate, 0) stood above above and below (a large negative
+        # each): "did production exceed consumption" was read as whether they are equal (FD-0387, FD-0241, FD-0578)
+        ways = {op: self.s(coordinate(SLOT_COMPARISON, op)) for op in CHECK_OPS if coordinate(SLOT_COMPARISON, op) in self.reading.scores and self.s(coordinate(SLOT_COMPARISON, op)) > 0} or dict.fromkeys((GT, LT, EQ), 0.0)
+        asked = list(ways)
         versus = base + s(coordinate(SLOT_QUANTIFIER, VERSUS))
         # a versus the question names in its own two words ("more or less than 2126") is also built in those words, each
         # versus below once, scored by the words in place of a comparison
@@ -1365,7 +1370,7 @@ class _Search:
         for stated in self.positive(SLOT_NUMBER)[:2]:
             number = float(stated.split(":", 1)[1])
             for op in asked:
-                head = versus + s(coordinate(SLOT_COMPARISON, op)) + s(stated)
+                head = versus + ways[op] + s(stated)
                 for function in NUMBER_AGGREGATES:
                     frames += self.condition_frames(head + s(coordinate(SLOT_AGGREGATE, function)), (measures if function == SUM else plain,), lambda options, where, f=function, o=op, n=number: Check(VERSUS, Agg(f, options[0], table.id, where), op=o, number=n), table, index, atoms, max_policy=2)
                 frames += self.condition_frames(head + counted, (), lambda options, where, o=op, n=number: Check(VERSUS, Agg(COUNT, None, table.id, where), op=o, number=n), table, index, atoms, max_policy=2)
@@ -1382,11 +1387,11 @@ class _Search:
                 for function in NUMBER_AGGREGATES:
                     frames += self.condition_frames(head + s(coordinate(SLOT_AGGREGATE, function)), (measures if function == SUM else plain,), lambda options, where, f=function, n=number, w=words: Check(VERSUS, Agg(f, options[0], table.id, where), number=n, said=w), table, index, atoms, max_policy=2)
                 frames += self.condition_frames(head + counted, (), lambda options, where, n=number, w=words: Check(VERSUS, Agg(COUNT, None, table.id, where), number=n, said=w), table, index, atoms, max_policy=2)
-        frames += self.is_frames(table, index, atoms, base, asked)
+        frames += self.is_frames(table, index, atoms, base, ways)
         # a number against another aggregate of the same lines ("is the average of a above the average of b?"), and
         # whether a column's values are all different (its distinct count is the count of lines)
         for op in asked:
-            head = versus + s(coordinate(SLOT_COMPARISON, op))
+            head = versus + ways[op]
             for function in NUMBER_AGGREGATES:
                 frames += self.condition_frames(head + s(coordinate(SLOT_AGGREGATE, function)), (measures if function == SUM else plain, plain), lambda options, where, f=function, o=op: _versus_aggregate(table.id, options, where, f, o), table, index, atoms, max_policy=1)
         if said is not None:
@@ -1402,11 +1407,11 @@ class _Search:
         summed = s(coordinate(SLOT_AGGREGATE, SUM))
         for held, other in self.contrast_groups(table, _without_choices(atoms)):
             for op in asked:
-                frames.append(_Frame(versus + s(coordinate(SLOT_COMPARISON, op)) + two, (shown_numbers, held, other), lambda options, o=op: _versus_lines(table, options, o)))
+                frames.append(_Frame(versus + ways[op] + two, (shown_numbers, held, other), lambda options, o=op: _versus_lines(table, options, o)))
                 # the lines of one value against those of another, counted or a measure added ("more reporting entries
                 # than domestic flights", "more passengers than domestic flights")
-                frames.append(_Frame(versus + s(coordinate(SLOT_COMPARISON, op)) + two + counted, (held, other), lambda options, o=op: _versus_groups(table, None, options, o)))
-                frames.append(_Frame(versus + s(coordinate(SLOT_COMPARISON, op)) + two + summed, (plain, held, other), lambda options, o=op: _versus_groups(table, options[0], options[1:], o)))
+                frames.append(_Frame(versus + ways[op] + two + counted, (held, other), lambda options, o=op: _versus_groups(table, None, options, o)))
+                frames.append(_Frame(versus + ways[op] + two + summed, (plain, held, other), lambda options, o=op: _versus_groups(table, options[0], options[1:], o)))
             if said is not None:
                 frames.append(_Frame(versus + said[1] + two, (shown_numbers, held, other), lambda options, w=said[0]: _versus_lines(table, options, None, w)))
                 frames.append(_Frame(versus + said[1] + two + counted, (held, other), lambda options, w=said[0]: _versus_groups(table, None, options, None, w)))
@@ -1426,7 +1431,7 @@ class _Search:
                 frames += self.condition_frames(grouped + s(coordinate(SLOT_AGGREGATE, AVG)), (keys, plain, plain), lambda options, where, a=first, b=second: _same_groups(table.id, options[0], where, (AVG, options[1], a), (AVG, options[2], b)), table, index, atoms, max_policy=1)
         return frames
 
-    def is_frames(self, table: CatalogTable, index: TableIndex, atoms: list[_Option], base: float, asked: list[str]) -> list[_Frame]:
+    def is_frames(self, table: CatalogTable, index: TableIndex, atoms: list[_Option], base: float, ways: dict[str, float]) -> list[_Frame]:
         """Is the top line's shown value, or the top group's key, a text the reading names on that column ("is the
         oldest one male?"), or how does a shown number compare with a stated one ("older than 30")?"""
         s = self.s
@@ -1461,8 +1466,8 @@ class _Search:
             for number, name in numbers:
                 for position in index.number_columns:
                     column = Col(table.id, position)
-                    for op in asked:
-                        frames += self.condition_frames(line + s(name) + s(coordinate(SLOT_COMPARISON, op)) + s(coordinate(SLOT_SHOWN, column.name)), (rank_measures,), lambda options, where, d=direction, c=column, o=op, n=number: _is_number(Rank(ENTITY_LINE, table.id, d, where, options[0], (c,)), o, n), table, index, atoms, rank=True, max_policy=1)
+                    for op in ways:
+                        frames += self.condition_frames(line + s(name) + ways[op] + s(coordinate(SLOT_SHOWN, column.name)), (rank_measures,), lambda options, where, d=direction, c=column, o=op, n=number: _is_number(Rank(ENTITY_LINE, table.id, d, where, options[0], (c,)), o, n), table, index, atoms, rank=True, max_policy=1)
         return frames
 
     def peer_options(self, table: CatalogTable, index: TableIndex) -> list[_Option]:

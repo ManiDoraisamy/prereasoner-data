@@ -9,6 +9,33 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A check the reading names no way for builds each way alike (2026-12-14; private until Google launches Decision 2)
+
+- **The way a check compares:** "did US total primary energy production exceed total primary energy consumption in
+  2025?" (fresh dev FD-0387) was read as whether the two totals are equal. The comparison slot asks how a question
+  restricts rows and offers no equal; where the API reads none of its ways, above and below each scored a large
+  negative and equal, which has no coordinate, nothing, so the search built every equal before any above and the
+  fifty the choice reads held none. Where the reading holds no way above zero, the search now builds above, below and
+  equal alike, unscored, and the choice reads which one the question asks; a way the reading holds is still the only
+  one built (`engine/program/decoder.py`, the check frames' `ways`).
+- **Dev replay** on 5886189e (`--record --keep --gate regress/sets/gates/2026-12-14-gate-way2.json`): fresh dev right
+  516 -> 520 of 622 (FD-0241, FD-0387, FD-0445, FD-0578, FD-0600 won; FD-0331 lost), unmarked wrong 9 = 9; messy 112,
+  WikiTableQuestions 244 and DataBench 273 unchanged; the demo gate set 87 of 91. References re-recorded.
+- **Keep gate** (`gate-way2`): against `gate-vs` 7 won, 1 lost (WikiTableQuestions fresh3 797 -> 798; hitab-judge
+  240 = 240; databench-unread 215 = 215; the judge half 213 -> 218 first, 234 -> 237 served, 251 with every Retry
+  clicked), unmarked wrong 163 -> 160: kept, no accuracy gain claimed. Against `gate-opt1base-0e2e`: 14 won, 4 lost,
+  unmarked wrong 166 -> 160, sign test p = 0.031: an accuracy gain over Option 1's base (with every change kept since it).
+  Measured first on av2 (`gate-way`, 7 won, 1 lost), and again on the five-value commit, since a gate keeps only the
+  engine it measured.
+- **Not kept, measured the same day:** the count of each of two sets of lines contrasted ("the difference between the
+  number of wins and the number of losses", WikiTableQuestions nt-3187: dev +1) on this commit: 2 won, 2 lost
+  (`gate-wc`), nothing else moved. The phrase call (a closed question asking which phrase inside longer cells the
+  question keeps rows by, the words' contains coordinates, which no API question asked before; dev fresh dev +2,
+  DataBench +3, WikiTableQuestions -1) stacked with it on av2 (`gate-cp`): 14 won, 8 lost, unmarked wrong 166 -> 167,
+  the judge half's served answers 235 -> 233. Both patches are kept outside the repository.
+- **Tests:** `tests/test_program.py` `test_a_check_the_reading_names_no_way_for_builds_each_way_alike` fails on the old
+  code.
+
 ## A question names up to six values as one set (2026-12-14; private until Google launches Decision 2)
 
 - **Six values, not four:** "the total utility-scale net generation from fossil fuel sources (coal, petroleum liquids,
