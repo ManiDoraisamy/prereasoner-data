@@ -83,6 +83,7 @@ NEAR_TIE_SHARE = 0.05   # a line at an end of the table within this share of the
 NEAR_TIE_LINES = 10     # ...over at least this many other lines with a figure...
 NEAR_TIE_FIGURES = 3    # ...on at least this many columns, and the largest figure of each: a published total that is no exact sum
 NEAR_TIE_MOST = 0.9     # ...and on at least this share of its figures: a total's own rates of change add up to nothing
+SUMMARY_SUMS = 2        # a line whose figures are each its block's sum or its block's mean, at least this many of them sums: the block's summary
 LONG_TIE_CELLS = 8      # one figure that is to the cent the sum of this many nonzero cells or more...
 LONG_TIE_SIZE = 10_000  # ...and at least this large is a total by itself: the line's other figures may be means or rates, which add up to nothing
 
@@ -102,22 +103,33 @@ def _block_ties(grid: Grid) -> dict[int, int]:
     return _blocks(grid)[0]
 
 
-AXIS_FIGURES = 3    # a line of at least this many numbers, all years in steps, is a header's axis
+AXIS_FIGURES = 3    # a line of at least this many numbers, all years in steps or all codes, is a header's axis
+_CODE = re.compile(r"\s*0\d+\s*")     # a whole number written with a leading zero: a code ("001", "07"), no figure
+
+
+def _a_code(cell) -> bool:
+    """A number written as text with a leading zero ("001", "07"): a code or a label, as a ZIP code or a grade is, never a
+    figure: a figure is not written with a zero before it, and a spreadsheet keeps the zero only in text."""
+    return isinstance(cell.raw, str) and _CODE.fullmatch(cell.raw) is not None
 
 
 def axis_lines(grid: Grid) -> frozenset[int]:
     """Lines whose numbers are a header's axis and no figures: AXIS_FIGURES numbers or more, read across, each a year
     one step from the last, the same step all along (1970, 1971 ... 2022 over fifty-one states, or 2000, 2005,
-    2010). The readings that add lines up skip them: a header's years entered every column's sum, and no total under
-    them could tie (regress/sets/fresh_dev, the state emissions of 2026-11-30). A line of figures that happen to be
+    2010), or each a code written with a leading zero ("K", "001" ... "012", "Total" over a state's enrollment by
+    grade). The readings that add lines up skip them: a header's years entered every column's sum, and no total under
+    them could tie (regress/sets/fresh_dev, the state emissions of 2026-11-30); the grades 001 to 012 did the same, so
+    no year's "Total" line under its public and non-public lines read as their total, and "which sector had the larger
+    kindergarten enrollment" answered "Total" (fresh dev FD-0644, 2026-12-14). A line of figures that happen to be
     four-digit numbers grows by no constant step, and a count 1, 2, 3, 4 may be figures."""
     out = set()
     for r in grid.filled:
-        run = [cell.value for _, cell in sorted(grid.rows[r].items()) if cell.kind == V_NUMBER]
+        cells = [cell for _, cell in sorted(grid.rows[r].items()) if cell.kind == V_NUMBER]
+        run = [cell.value for cell in cells]
         if len(run) < AXIS_FIGURES or any(not float(v).is_integer() for v in run):
             continue
         steps = {b - a for a, b in zip(run, run[1:])}
-        if len(steps) == 1 and 0 not in steps and all(year_number(v) for v in run):
+        if (len(steps) == 1 and 0 not in steps and all(year_number(v) for v in run)) or all(_a_code(cell) for cell in cells):
             out.add(r)
     return frozenset(out)
 
@@ -132,7 +144,7 @@ def _blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]]]:
     spans: dict[int, tuple[int, int]] = {}
     axes = axis_lines(grid)
     filled = [r for r in grid.filled if r not in axes]
-    under = _ties_one_way(grid, filled, {}, 1, spans)
+    under = _ties_one_way(grid, filled, {}, 1, spans, headed=True)
     over = _ties_one_way(grid, list(reversed(filled)), under, OVER_TIE_FIGURES, spans)
     if not over:
         over = _over_a_foot(grid, under, spans, axes)
@@ -425,9 +437,35 @@ def sums_to(total: float, value: float, cells: int, unit: float) -> bool:
     return gap <= allowed + 1e-9 * unit
 
 
-def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: int, spans: dict[int, tuple[int, int]] | None = None) -> dict[int, int]:
+def _summarizes(numbers: dict[int, float], tied: list[int], hits: int, fewest: int, running: dict[int, float], counted: dict[int, int],
+                written: dict[int, int], running_cells: set[int]) -> bool:
+    """Whether a line is its block's printed summary: half its figures or more its column's sum over the block (tied) or
+    its column's mean, at least ``fewest`` of them sums of BLOCK_TIE_CELLS cells or more, as a total ties half its
+    figures. The USDA's annual line under each year's four quarters adds the quarters' milk and milk per cow and
+    averages their herd and feed value (its cow price is the year's own, no mean of the quarters'): two of five figures
+    tie as sums, under the half a total needs, so the line stood as a fifth quarter and "the average milk per cow
+    across the 4 quarters of 2020" averaged it in (fresh dev FD-0431, 2026-12-14). A mean is read within one unit of
+    the figure's last place (the mean of rounded cells, itself rounded); the sums rule out chance."""
+    if hits < fewest:
+        return False
+    means = [c for c, v in numbers.items() if v and c not in tied and c not in running_cells and counted.get(c, 0) >= BLOCK_TIE_CELLS
+             and abs(running.get(c, 0.0) / counted[c] - v) <= unit_of(max(written.get(c, 0), places(v))) + 1e-9]
+    return (hits + len(means)) * 2 >= len(numbers)
+
+
+def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: int, spans: dict[int, tuple[int, int]] | None = None, headed: bool = False) -> dict[int, int]:
+    """The lines whose figures tie the block of lines before them in ``order``: the lines since the last tie, every
+    summed line since the top once a subtotal has closed a block, and (headed: read downward) the lines since the last
+    lone heading line, a band ("2014") standing alone in its line. Without the last, one block that does not tie (a
+    year whose quarters are not published, "NA", so its annual line adds nothing up) left every later block summed
+    with it, and no annual line under it tied (fresh dev FD-0431, 2026-12-14)."""
     ties: dict[int, int] = {}
     block: list[int] = []                   # the rows summed since the last tie
+    local: dict[int, float] = {}            # (headed) the rows summed since the last lone heading line after the last tie
+    local_counted: dict[int, int] = {}
+    local_written: dict[int, int] = {}
+    local_block: list[int] = []
+    under_heading = False
     running: dict[int, float] = {}
     counted: dict[int, int] = {}
     whole: dict[int, float] = {}
@@ -454,12 +492,28 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
         if hits < fewest and len(tied) >= PAIR_TIE_FIGURES and len(tied) == sum(1 for c, v in numbers.items() if v and c not in running_cells):
             hits = len(tied)     # the sum of two lines on every one of many figures at once is no chance
         long = any(v and c not in running_cells and _long_tie(running.get(c, 0.0), v, counted.get(c, 0)) for c, v in numbers.items())
-        if (hits >= fewest and hits * 2 >= len(numbers)) or long:
+        if (hits >= fewest and hits * 2 >= len(numbers)) or long or _summarizes(numbers, tied, hits, max(fewest, SUMMARY_SUMS), running, counted, written, running_cells):
             ties[r] = max(hits, 1)
             if spans is not None and block:
                 spans[r] = (min(block), max(block))
             running, counted, written, withheld, signed, closed, block = {}, {}, {}, {}, set(), True, []
+            local, local_counted, local_written, local_block, under_heading = {}, {}, {}, [], False
             continue
+        if headed and len(grid.rows[r]) == 1:     # a lone heading line: a block of its own starts under it
+            local, local_counted, local_written, local_block, under_heading = {}, {}, {}, [], True
+        elif under_heading and local_block:
+            tied_here = [c for c, v in numbers.items() if v and c not in running_cells and local_counted.get(c, 0) >= 2
+                         and sums_to(local.get(c, 0.0), v, local_counted[c], unit_of(max(local_written.get(c, 0), places(v))))]
+            hits_here = sum(1 for c in tied_here if local_counted[c] >= BLOCK_TIE_CELLS)
+            if hits_here < fewest and len(tied_here) >= PAIR_TIE_FIGURES and len(tied_here) == sum(1 for c, v in numbers.items() if v and c not in running_cells):
+                hits_here = len(tied_here)
+            if (hits_here >= fewest and hits_here * 2 >= len(numbers)) or _summarizes(numbers, tied_here, hits_here, max(fewest, SUMMARY_SUMS), local, local_counted, local_written, running_cells):
+                ties[r] = max(hits_here, 1)
+                if spans is not None:
+                    spans[r] = (min(local_block), max(local_block))
+                running, counted, written, withheld, signed, closed, block = {}, {}, {}, {}, set(), True, []
+                local, local_counted, local_written, local_block, under_heading = {}, {}, {}, [], False
+                continue
         # the block's first line printed again at its end: each ties the lines between them
         twin = {c: cell.value for c, cell in grid.rows[block[0]].items() if cell.kind == V_NUMBER} if len(block) > BLOCK_TIE_CELLS else None
         if twin and twin == numbers:
@@ -482,6 +536,13 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
                 continue
         if numbers:
             block.append(r)
+            if under_heading and len(grid.rows[r]) > 1:
+                local_block.append(r)
+                for c, v in numbers.items():
+                    local[c] = local.get(c, 0.0) + v
+                    if v:
+                        local_counted[c] = local_counted.get(c, 0) + 1
+                        local_written[c] = max(local_written.get(c, 0), places(v))
         for c in _marks(grid.rows[r], whole_counted):
             withheld[c] = withheld.get(c, 0) + 1
             whole_withheld[c] = whole_withheld.get(c, 0) + 1

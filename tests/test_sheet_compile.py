@@ -471,6 +471,53 @@ def test_a_total_under_a_header_of_years_is_printed():
     assert not table.printed and len(table.lines) == 13
 
 
+def test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total():
+    """Pennsylvania's enrollment by school year (fresh dev FD-0644, 2026-12-14): a header "K", "001" ... "012", "Total"
+    over each year's Public, PNPE and Total lines. The grades written with a leading zero read as the numbers 1 to 12,
+    so the first block's sums held the header and its Total line did not tie its two lines. A line whose numbers are
+    all codes written with a leading zero is a header's axis, added into no sum; written without the zeros, the same
+    header is the count 1 to 12 it reads as, and no year's Total is a total of the lines under the header."""
+    def book(grades):
+        rows = [["Year", "Sector", "K", *grades, "Total"]]
+        for at, year in enumerate(("2020 - 2021", "2021 - 2022", "2022 - 2023")):
+            public = [100 + at + g for g in range(13)]
+            private = [10 + g for g in range(13)]
+            rows += [[year, "Public", *public, sum(public)], ["", "PNPE", *private, sum(private)], ["", "Total", *(a + b for a, b in zip(public, private)), sum(public) + sum(private)]]
+        return [line for table in _tab(rows).tables for line in table.printed]
+    printed = book([f"{g:03d}" for g in range(1, 13)])
+    assert [line.cells[1].value for line in printed] == ["Total"] * 3, [line.row for line in printed]
+    # negative: the same grades written as numbers are figures every sum holds, and no year's Total ties under them
+    assert not book(list(range(1, 13)))
+
+
+def test_a_years_summary_line_adds_some_figures_and_averages_the_others():
+    """The USDA's milk table (fresh dev FD-0431, 2026-12-14): each year a lone heading line ("2014"), four quarters, and
+    an ANNUAL line that adds the quarters' milk per cow and production and averages their herd and feed value; its cow
+    price is the year's own. Two of five figures are sums, under the half a total needs, so the annual line stood as
+    a fifth quarter and "the average milk per cow across the 4 quarters of 2020" averaged it in. A line whose figures
+    are half or more its block's sums and means, two of them sums, is the block's summary. A year whose quarters
+    withhold figures ("NA") ties nothing, and the years under it are still read each under its own heading."""
+    rows, at = [["", "Milk cows", "Milk per cow", "Production", "Feed value", "Cow price"]], 0
+    for year in range(2010, 2016):
+        rows.append([year])
+        quarters = [[name, 9100 + 10 * k + year % 7, 5200 + 30 * k + year % 5, 48000 + 500 * k + year % 3, round(10.5 + 0.4 * k + (year % 4) / 10, 2), 1400 + 20 * k]
+                    for k, name in enumerate(("JAN-MAR", "APR-JUN", "JUL-SEP", "OCT-DEC"))]
+        if year == 2012:
+            quarters[0][1] = quarters[0][2] = quarters[1][1] = quarters[1][2] = "NA"
+        rows += quarters
+        figures = [[q[c] for q in quarters if isinstance(q[c], (int, float))] for c in range(1, 6)]
+        rows.append(["ANNUAL", round(sum(figures[0]) / len(figures[0])), sum(figures[1]), sum(figures[2]), round(sum(figures[3]) / 4, 2), 1500 + at])
+        at += 1
+    table = _tab(rows).tables[0]
+    annual = {line.row for line in table.printed if line.cells[0].value == "ANNUAL"}
+    years = [r + 1 for r, line in enumerate(rows) if line[:1] == ["ANNUAL"]]     # a line's row counts from 1
+    assert annual == {r for r in years if r != years[2]}, (sorted(annual), years)
+    assert not any(line.cells[0].value == "ANNUAL" and line.row != years[2] for line in table.lines)
+    # negative: a fifth line that neither adds the quarters up nor averages them stays a record of its year
+    rows = [line if line[:1] != ["ANNUAL"] else ["ANNUAL", line[1] + 400, line[2] + 900, line[3] - 7000, line[4] + 3, line[5]] for line in rows]
+    assert not any(line.cells[0].value == "ANNUAL" for table in _tab(rows).tables for line in table.printed)
+
+
 def test_running_balance_is_not_a_total():
     rows = [["Day", "In", "Balance"], ["a", 1, 1], ["b", 2, 3], ["c", 3, 6], ["d", 4, 10]]
     formulas = [[r, 2, f"=SUM(C{r}:C{r})+B{r + 1}"] for r in ()] + [[2, 2, "=C2+B3"], [3, 2, "=C3+B4"], [4, 2, "=C4+B5"]]
@@ -1998,7 +2045,7 @@ TESTS = [
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
-    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
+    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
     test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_line_of_withheld_values_is_no_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,

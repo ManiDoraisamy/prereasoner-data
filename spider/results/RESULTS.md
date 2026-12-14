@@ -9,6 +9,45 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A header of codes written with a leading zero, a block's summary line, and blocks under a heading line (2026-12-14; private until Google launches Decision 2)
+
+- **Codes written with a leading zero:** Pennsylvania's enrollment by school year (fresh dev FD-0644) prints the
+  grades as a header "K", "001" ... "012", "Total" over each year's Public, PNPE and Total lines. The grades read as
+  the numbers 1 to 12, so every sum the block readings tried held the header and no year's Total line tied its two
+  lines: "which sector had the larger kindergarten enrollment" answered "Total". A line whose numbers are all whole
+  numbers written as text with a leading zero is a header's axis, added into no sum (`engine/sheet/line_facts.py`
+  `axis_lines`).
+- **A block's summary line:** the USDA's quarterly milk table (FD-0431 to FD-0435) prints each year as a lone line
+  ("2014") over its four quarters and an ANNUAL line that adds the quarters' milk per cow and production and averages
+  their herd and feed value; its cow price is the year's own. Two of five figures tie as sums, under the half a total
+  needs, so the annual line stood as a fifth quarter ("the average milk per cow across the 4 quarters of 2020"
+  averaged it in). A line whose figures are half or more its block's sums and means, two of them sums of three cells
+  or more, is the block's summary; a mean ties within one unit of its last place (`_summarizes`).
+- **Blocks under a heading line:** reading downward, a lone heading line starts a block of its own: one year whose
+  quarters withhold figures ("NA") tied nothing, and every later year was summed with it, so no annual line under it
+  tied. On the dev workbooks the three rules move four fresh dev workbooks only, each line moved a printed total of
+  the lines above it: the milk table's annual lines, Pennsylvania's Total lines, Iowa's retail "Group Totals" under
+  each business group (FD-0598 to FD-0603) and the FHWA's "All Systems" under each year (FD-0424 to FD-0429); no
+  messy, DataBench or WikiTableQuestions table changes (role fingerprints, `opt1/fp_roles.py`).
+- **Dev replay** (`--record --tag zs`, recorded answers) against the year bands' records: fresh dev right 503 -> 508
+  of 622 (FD-0431 very likely wrong -> likely right; FD-0432 very likely wrong -> right; FD-0434, FD-0435, FD-0644
+  asked -> right), none lost, unmarked wrong 11 = 11. Messy 112, WikiTableQuestions 244, DataBench 273 and the demo
+  gate set 87 of 91 unchanged. Fresh dev's reference re-recorded (`--record --keep --gate
+  regress/sets/gates/2026-12-14-gate-zs.json`); messy's and the demo's records are at parity.
+- **Keep gate** (`gate-zs` against `gate-opt1base-0e2e`): WikiTableQuestions fresh3 797 = 797, hitab-judge 239 = 239,
+  databench-unread 215 = 215, the judge half 210 -> 211 first (1 won, 0 lost) and 236 = 236 served, unmarked wrong
+  166 = 166: kept, no accuracy gain claimed. Against `gate-yp` no gate answer moves.
+- **Not kept: a column's different values** ("the highest 3 unique county codes": a rank of one column's values,
+  each once, read by a closed question on whether the question lists different values): dev DataBench 273 -> 275
+  (US/16, Bakery/17), unmarked wrong 10 -> 9; its gate (`gate-dv2`) moved no gate answer and raised databench-unread's
+  unmarked wrong 29 -> 30 (166 -> 167 in all): not kept.
+- **Parked: a climate table's Year column** read as a row total where it is, line by line, its months' sum or mean
+  within rounding or their record high or low (WikiTableQuestions nt-12152): the engine then answers "Aug", the
+  sheet's header, where the dataset's gold is "August", so the grader marks the answer wrong and unmarked wrong rises
+  by one on the dev replay; a line of 0s and 1s needs the guard of its spread (DataBench's zoo features).
+- **Tests:** `tests/test_sheet_compile.py` `test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total`
+  and `test_a_years_summary_line_adds_some_figures_and_averages_the_others` fail on the old code.
+
 ## A span of years over a table that prints each year as a band, and several peer columns ranked (2026-12-14; private until Google launches Decision 2)
 
 - **Years as bands:** "total milk output for all fourth quarters from 2020 to 2024" (fresh dev FD-0430, FD-0433):
