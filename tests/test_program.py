@@ -1175,7 +1175,8 @@ def test_a_rank_among_a_choice_is_named_by_the_choices_column():
 def test_a_choice_among_named_values():
     """"Which of x or z has more lines": OneOf keeps the lines whose cell is one of the named values, the same in the
     index, the catalog, the typed SQL and the dual emitter; it names each value, reads as 'is "x" or "z"', refuses a
-    single value or an unsorted set, and the decoder proposes it for a rank, a total and a count (one figure over both), never an average's filter."""
+    single value or an unsorted set, and the decoder proposes it for a rank, a total, an average and a count (one figure over
+    all the lines both keep), never a lowest's or a highest's filter: those are a rank's question."""
     catalog, table, tables = _setup(AGES)
     name, region, age = (Col(table.id, at) for at in range(3))
     either = OneOf(region, ("x", "z"))
@@ -1201,8 +1202,16 @@ def test_a_choice_among_named_values():
     both = Agg(SUM, age, table.id, (either,))
     assert both in [p.program for p in Decoder(catalog).decode(summed, k=50).programs]
     assert _one(_answer(both, tables)) == _one(_answer(Agg(SUM, age, table.id, (Equals(region, "x"),)), tables)) + _one(_answer(Agg(SUM, age, table.id, (Equals(region, "z"),)), tables))
+    # "the average annual percent change across beef and veal, pork and other meats" (fresh dev FD-0552): one average
+    # over the lines of every value named, where only their total was listed (28.2 for 9.4)
     averaged = Reading({**{n: 1.0 for n in coordinates(Agg(AVG, age, table.id, (Equals(region, "x"),)), catalog.column_kind)}, coordinate("value", region.name, "z"): 1.0})
-    assert not any(isinstance(c, OneOf) for p in Decoder(catalog).decode(averaged, k=200).programs if isinstance(p.program, Agg) and p.program.function == AVG for c in p.program.where)
+    mean = Agg(AVG, age, table.id, (either,))
+    assert mean in [p.program for p in Decoder(catalog).decode(averaged, k=50).programs]
+    kept = [row for row in AGES[1:] if row[1] in ("x", "z")]
+    assert abs(_one(_answer(mean, tables)) - sum(float(row[2]) for row in kept) / len(kept)) < 1e-9, (_answer(mean, tables), kept)
+    for function in (MIN, MAX):
+        highest = Reading({**{n: 1.0 for n in coordinates(Agg(function, age, table.id, (Equals(region, "x"),)), catalog.column_kind)}, coordinate("value", region.name, "z"): 1.0})
+        assert not any(isinstance(c, OneOf) for p in Decoder(catalog).decode(highest, k=200).programs if isinstance(p.program, Agg) and p.program.function == function for c in p.program.where)
     # Three values named together ("across Collin, Dallas and Denton counties", fresh dev FD-0314): one figure over
     # all three, where pairs of the three were all the decoder built and the question's own reading was in no list.
     named = {**{n: 1.0 for n in coordinates(Agg(SUM, age, table.id, (Equals(region, "x"),)), catalog.column_kind)}, coordinate("value", region.name, "y"): 1.0, coordinate("value", region.name, "z"): 1.0}
@@ -2637,7 +2646,10 @@ def test_a_range_between_two_values_the_column_holds_scores_as_those_values():
     as those two values, ranked far above it: the range question read "between" (0.85) and the range was built 65th,
     past the 50 the choice is offered, and the answer added grades 9 and 12 alone. A range also names its ends as the
     column's own values: where the reading scores both as values the range scores as the pair does, and the range
-    question's reading puts it first; ends the column does not hold as values add nothing (a score between 300 and 310)."""
+    question's reading puts it first; ends the column does not hold as values add nothing (a score between 300 and 310).
+    Where the range question reads the range, its two ends are no choice of two values: once an average took a choice of
+    named values, the average over "2018" or "2026" crowded the one over the years from 2018 to 2026 out of the listing
+    (fresh dev FD-0582, 2026-12-14)."""
     from engine.program.language import Between
     from engine.program.names import BETWEEN, SLOT_COMPARISON, SLOT_FILTER, SLOT_NUMBER, SLOT_VALUE, coordinate
     grades = ["PK", "KG", *range(1, 13), "OHP"]
@@ -2654,9 +2666,28 @@ def test_a_range_between_two_values_the_column_holds_scores_as_those_values():
     scores.update({coordinate(SLOT_VALUE, grade.name, "9"): 9.0, coordinate(SLOT_VALUE, grade.name, "12"): 9.0,
                    coordinate(SLOT_NUMBER, "9"): 0.3, coordinate(SLOT_NUMBER, "12"): 0.3,
                    coordinate(SLOT_COMPARISON, BETWEEN): 3.5, coordinate(SLOT_FILTER, grade.name): 5.0})
-    assert Decoder(catalog).decode(Reading(scores), k=50).programs[0].program == within, "the range the question names by two of the column's values"
+    listed = [p.program for p in Decoder(catalog).decode(Reading(scores), k=50).programs]
+    assert listed[0] == within, "the range the question names by two of the column's values"
+    assert not any(isinstance(c, OneOf) for p in listed for c in getattr(p, "where", ())), "the range's two ends are no choice of two values"
     unread = Reading({name: score for name, score in scores.items() if name != coordinate(SLOT_COMPARISON, BETWEEN)})
     assert Decoder(catalog).decode(unread, k=50).programs[0].program == pair, "without the range question's reading the pair stands"
+    mean_pair, mean_within = Agg(AVG, total, table.id, pair.where), Agg(AVG, total, table.id, within.where)
+    averaged = {**{name: 1.0 for name in coordinates(mean_pair, catalog.column_kind)}, **{name: score for name, score in scores.items() if not name.startswith("aggregate:")}}
+    listed = [p.program for p in Decoder(catalog).decode(Reading(averaged), k=50).programs]
+    assert listed[0] == mean_within and mean_pair not in listed, listed[:3]
+    unread = Reading({name: score for name, score in averaged.items() if name != coordinate(SLOT_COMPARISON, BETWEEN)})
+    assert Decoder(catalog).decode(unread, k=50).programs[0].program == mean_pair, "an average over two values named is a choice of the two"
+    # a period of whole years read the same way: "from 2018 through 2026" over a column of the years' texts (FD-0582)
+    from engine.program.names import SLOT_PERIOD
+    catalog, table, tables = _setup([["Report", "Calendar year", "Rate"], *[[f"r{at}", str(year), float(at)] for at, year in enumerate(range(2016, 2028))]])
+    year, rate = Col(table.id, 1), Col(table.id, 2)
+    named = Agg(AVG, rate, table.id, (OneOf(year, (2018.0, 2026.0)),))
+    scores = {**{name: 1.0 for name in coordinates(named, catalog.column_kind)}, coordinate(SLOT_NUMBER, "2018"): 1.0, coordinate(SLOT_NUMBER, "2026"): 1.0,
+              coordinate(SLOT_PERIOD, "2018-01-01..2026-12-31"): 3.0}
+    listed = [p.program for p in Decoder(catalog).decode(Reading(scores), k=50).programs]
+    assert not any(isinstance(c, OneOf) for p in listed for c in getattr(p, "where", ())), listed[:3]
+    unread = Reading({name: score for name, score in scores.items() if not name.startswith(f"{SLOT_PERIOD}:")})
+    assert named in [p.program for p in Decoder(catalog).decode(unread, k=50).programs], "without the period the two years named are a choice"
 
 
 def test_a_span_of_years_over_a_band_a_year():

@@ -9,6 +9,41 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## An average over a choice of named values, and a range's two ends are no choice (2026-12-14; private until Google launches Decision 2)
+
+- **An average over a choice of named values:** "the average annual percent change in 2022 across the three meat
+  components: beef and veal, pork, and other meats" (fresh dev FD-0552) names values of one column to average over.
+  The decoder built a choice of named values (`OneOf`) under a total only, so the average had no program over the
+  three lines. A choice is built under an average as under a total (`engine/program/decoder.py`, `choices=function
+  in (SUM, AVG)`); a lowest or highest over a choice is still not built.
+- **A range's two ends are no choice:** with averages over choices, "the average exchange rate across all reports
+  recorded from 2018 through 2026" (FD-0582) was read as the average over the lines of 2018 and of 2026 alone. A pair
+  of numbers the reading holds as a range's two ends (`Decoder.range_ends`, the two likeliest stated numbers where the
+  reading holds a between) or a period of whole years it spans (`stated_ranges`, "2018 through 2026") is no choice
+  of two values (`one_of_atoms`).
+- **Dev replay** (`--record --tag av2`, recorded answers) against the zs records: fresh dev right 508 -> 513 of 622
+  (FD-0210, FD-0355 very likely wrong -> right; FD-0508, FD-0552, FD-0553 asked -> right), none lost, unmarked wrong
+  11 = 11. Messy 112, WikiTableQuestions 244, DataBench 273 and the demo gate set 87 of 91 unchanged. Without the
+  range rule the replay won the same five and lost FD-0582 (right -> unmarked wrong); with it FD-0582 stays right.
+  References re-recorded (`--record --keep --gate regress/sets/gates/2026-12-14-gate-av2.json`): demo, messy and
+  fresh dev.
+- **Keep gate** (`gate-av2`): against `gate-zs` no gate answer moves (WikiTableQuestions fresh3 797, hitab-judge 239,
+  databench-unread 215, the judge half 211 first), served on the judge half 236 -> 235 (a retry's answer), unmarked
+  wrong 166 = 166; against `gate-opt1base-0e2e` the judge half 210 -> 211 first (zs's win) and 236 -> 235 served,
+  unmarked wrong 166 = 166: kept, no accuracy gain claimed.
+- **Not kept: a count of peer cells passing a number, and numbers written in full** (`gate-pc3`: "how many years did
+  the hospital's charges exceed 900 million", a count over a line's peer cells, built only where the reading names no
+  number column as filter or measure; numbers in read-as sentences written in full, never `9e+08`): dev fresh dev
+  508 -> 513 (FD-0248, FD-0556, FD-0564, FD-0641, FD-0642), FD-0648 asked -> unmarked wrong, WikiTableQuestions
+  244 -> 245 (nt-1344); its gate lost 3 and won 1 on WikiTableQuestions fresh3 (797 -> 795): not kept.
+- **Not built: a list column's members as lines.** DataBench's tweet tables hold lists in cells ("['KamalaHarris',
+  'DrBiden']"); a table of one line per member answered "the most mentioned user" by member. DataBench's own answers
+  count the cells as whole strings (054_Joe's "how many times has the most mentioned user been mentioned" is 383, the
+  number of empty lists "[]"), so its graded answers would move away from the truth it grades by; not pursued.
+- **Tests:** `tests/test_program.py` `test_a_choice_among_named_values` (an average over a choice is built and is the
+  mean of its lines) and `test_a_range_between_two_values_the_column_holds_scores_as_those_values` (no choice of a
+  range's two ends, stated as numbers or as a period of years) fail on the old code.
+
 ## A header of codes written with a leading zero, a block's summary line, and blocks under a heading line (2026-12-14; private until Google launches Decision 2)
 
 - **Codes written with a leading zero:** Pennsylvania's enrollment by school year (fresh dev FD-0644) prints the

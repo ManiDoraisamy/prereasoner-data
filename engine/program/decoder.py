@@ -22,7 +22,7 @@ from engine.program.names import (BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_E
                                   SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION,
                                   SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, coordinate, slot_of, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, MANY_NAMED, SLOT_TIE)
 from engine.program.scoring import DEFAULT_WEIGHTS, Reading, ScoredProgram, Weights, score_program
-from engine.sheet.names import PRINTED_ROLES
+from engine.sheet.names import P_RANGE, PRINTED_ROLES
 
 _LINE_GROUP = -2
 _SECTION_GROUP = -3
@@ -566,6 +566,26 @@ class _Search:
         names = sorted(self.positive(SLOT_TIE), key=lambda name: (round(-self.s(name), _ROUND), name))
         return names[0].split(":", 1)[1] if names else None
 
+    def range_ends(self) -> tuple[float, float] | None:
+        """The range the reading reads: its two likeliest stated numbers, low first, where the order call's range question
+        reads a range (comparison:between above zero) and they differ; else None."""
+        if self.s(coordinate(SLOT_COMPARISON, BETWEEN)) <= 0:
+            return None
+        stated = sorted(self.positive(SLOT_NUMBER), key=lambda name: (round(-self.s(name), _ROUND), name))[:2]
+        ends = sorted(float(name.split(":", 1)[1]) for name in stated)
+        return (ends[0], ends[1]) if len(ends) == 2 and ends[0] < ends[1] else None
+
+    def stated_ranges(self) -> set[tuple[float, float]]:
+        """The ranges the reading reads, each as its two ends, low first: the range between two stated numbers
+        (range_ends) and each period it scores that spans whole years, from one year to a later one ("from 2018 through
+        2026", the period 2018-01-01..2026-12-31)."""
+        out = {ends} if (ends := self.range_ends()) is not None else set()
+        for name in self.positive(SLOT_PERIOD):
+            span = period_from_name(name.split(":", 1)[1])
+            if span.kind == P_RANGE and span.start and span.end and span.start[4:] == "-01-01" and span.end[4:] == "-12-31" and span.start[:4] < span.end[:4]:
+                out.add((float(span.start[:4]), float(span.end[:4])))
+        return out
+
     def one_of_atoms(self, table: CatalogTable, index: TableIndex) -> list[Atom]:
         """"Germany or France", "1994 or 2009": a column whose values the reading scores positively, two or more of them,
         kept as one condition; each pair of its three likeliest values, and, where it holds three or more, all of them
@@ -579,8 +599,11 @@ class _Search:
         "a finish time under 46:58" is a comparison, and four of the times under it named as values counted four
         (WikiTableQuestions dev nt-8956). A value is read as Equals reads it:
         a number in a number column as a number, any other as its text. A number is chosen among only where the question
-        writes it (a number it states, or a year): "more than 1 existing loan" names no "2 or 3"."""
+        writes it (a number it states, or a year): "more than 1 existing loan" names no "2 or 3". Two values that are the
+        ends of a range the reading reads (stated_ranges: "from 2018 through 2026") are that range, no choice of the two:
+        an average over the years 2018 and 2026 crowded out the one over the years from 2018 to 2026 (fresh dev FD-0582)."""
         prefix = f"{table.id}."
+        ranges = self.stated_ranges()
         written = {float(name.split(":", 1)[1]) for name in self.positive(SLOT_NUMBER)}
         written |= {float(body) for body in (name.split(":", 1)[1] for name in self.positive(SLOT_PERIOD)) if body.isdigit()}
         stated: dict[int, list[str | float]] = {}
@@ -608,6 +631,9 @@ class _Search:
                 for i in range(len(top)):
                     for j in range(i + 1, len(top)):
                         pair = tuple(sorted((top[i], top[j]), key=fold if kind is str else None))
+                        numbers = [_number_or_none(str(value)) for value in pair]
+                        if None not in numbers and tuple(sorted(numbers)) in ranges:
+                            continue
                         out.append(index.atom_of(OneOf(Col(table.id, position), pair), position))
                 # not a column of dates or of figures: "April through June" is a period and "under 46:58" a comparison,
                 # each read by its own condition; their values named one by one are examples, four at most
@@ -882,11 +908,9 @@ class _Search:
                     out.extend(index.atom_of(Compare(col, op, number), position) for op in ops)
         # a range between the two likeliest numbers the question states, both ends kept ("a score between 300 and 310"):
         # only where the order call's range question reads one
-        if self.s(coordinate(SLOT_COMPARISON, BETWEEN)) > 0:
-            stated = sorted(self.positive(SLOT_NUMBER), key=lambda name: (round(-self.s(name), _ROUND), name))[:2]
-            ends = sorted(float(name.split(":", 1)[1]) for name in stated)
-            if len(ends) == 2 and ends[0] < ends[1]:
-                out.extend(index.atom_of(Between(Col(table.id, position), ends[0], ends[1]), position) for position in index.number_columns)
+        ends = self.range_ends()
+        if ends is not None:
+            out.extend(index.atom_of(Between(Col(table.id, position), ends[0], ends[1]), position) for position in index.number_columns)
         for comparison in self.positive(SLOT_COMPARISON):
             op = comparison.split(":", 1)[1]
             if "@" in op or op == BETWEEN:
@@ -1163,9 +1187,12 @@ class _Search:
         agg = s(coordinate(SLOT_FORM, AGG)) + table_score
         measures = self.measure_options(table, index)
         unit = Col(table.id, index.currency_column) if index.currency_column is not None else None
+        # a total or an average over a choice of named values is one figure over all of them ("the US and Jamaica
+        # combined"; "the average annual percent change across beef and veal, pork and other meats", fresh dev FD-0552,
+        # which only a total listed: 28.2 for 9.4); a lowest or a highest of a choice stays a rank's question
         for function in NUMBER_AGGREGATES:     # per currency where the lines name theirs (_per_unit)
             base = agg + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER)
-            frames += self.condition_frames(base, (measures,), lambda options, where, f=function: _per_unit(Agg(f, options[0], table.id, where), unit, index), table, index, placed, choices=function == SUM)
+            frames += self.condition_frames(base, (measures,), lambda options, where, f=function: _per_unit(Agg(f, options[0], table.id, where), unit, index), table, index, placed, choices=function in (SUM, AVG))
         # an average, a lowest or a highest of peer columns cell by cell ("the average across the ten years" of one line,
         # a tenth of their sum; Agg.cells): only where the reading holds that figure, over each peer set it offers, and
         # not where the lines name their currency, whose figures are given per currency
