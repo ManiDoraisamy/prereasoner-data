@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
 
 from engine.sheet.grid import Grid
 from engine.sheet.names import F_CURRENCY, FX_AGG_COLUMN, FX_AGG_ROW, FX_COLUMN_ARITH, FX_LINK, FX_LINK_COLUMN, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT
@@ -150,7 +151,15 @@ def _long_tie(total: float, value: float, cells: int) -> bool:
 
 
 def _blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]]]:
-    """_block_ties, and for each line that ties its own block the first and last row of the lines it adds up."""
+    """_block_ties, and for each line that ties its own block the first and last row of the lines it adds up. Read once
+    and kept on the grid (Grid.blocks) until the compiler retypes a cell (compiler._type_column), the one change to
+    what it reads once the grid is read."""
+    if grid.blocks is None:
+        grid.blocks = _read_blocks(grid)
+    return grid.blocks
+
+
+def _read_blocks(grid: Grid) -> tuple[dict[int, int], dict[int, tuple[int, int]]]:
     spans: dict[int, tuple[int, int]] = {}
     axes = axis_lines(grid)
     filled = [r for r in grid.filled if r not in axes]
@@ -364,6 +373,8 @@ def _group_ties(grid: Grid, taken: dict[int, int]) -> dict[int, int]:
     block (taken) are no part of a group's sum and need no group."""
     shapes = grid.shapes or {}
     numbers: dict[int, dict[int, float]] = {}
+    written_as: dict[int, dict[int, int]] = {}     # a line's nonzero figures' places and its count of figures, read once
+    counts: dict[int, int] = {}
     groups: dict[tuple[int, str], list[int]] = {}
     for r in grid.filled:
         numbers[r] = {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER and _as_written(shapes, r, c)}
@@ -379,14 +390,19 @@ def _group_ties(grid: Grid, taken: dict[int, int]) -> dict[int, int]:
         nonzero: dict[int, int] = {}
         written: dict[int, int] = {}
         for r in rows:
+            held = written_as.get(r)
+            if held is None:
+                held = written_as[r] = {c: places(v) for c, v in numbers[r].items() if v}
             for c, v in numbers[r].items():
                 total[c] = total.get(c, 0.0) + v
                 if v:
                     nonzero[c] = nonzero.get(c, 0) + 1
-                    written[c] = max(written.get(c, 0), places(v))
+                    written[c] = max(written.get(c, 0), held[c])
         for r in rows:
             own = numbers[r]
-            figures = sum(1 for cell in grid.rows[r].values() if cell.kind == V_NUMBER)
+            figures = counts.get(r)
+            if figures is None:
+                figures = counts[r] = sum(1 for cell in grid.rows[r].values() if cell.kind == V_NUMBER)
             hits = sum(1 for c, v in own.items() if v and nonzero.get(c, 0) - 1 >= BLOCK_TIE_CELLS
                        and sums_to(total[c] - v, v, nonzero[c] - 1, unit_of(written[c])))
             if hits >= OVER_TIE_FIGURES and hits * 2 >= figures and hits > ties.get(r, 0):
@@ -397,8 +413,10 @@ def _group_ties(grid: Grid, taken: dict[int, int]) -> dict[int, int]:
 PLACES_MOST = 6     # a figure of more decimal places than this was computed, not written: it ties only to the cent
 
 
+@lru_cache(maxsize=65536)
 def places(value: float) -> int:
-    """The decimal places a figure is written with: its shortest form's (5.1 one, 3.15 two, 1e-05 five)."""
+    """The decimal places a figure is written with: its shortest form's (5.1 one, 3.15 two, 1e-05 five). Kept per value:
+    the sums read a sheet's figures many times over, and numbers equal as keys (1 and 1.0, 0.0 and -0.0) write alike."""
     if float(value).is_integer():
         return 0
     mantissa, _, exponent = repr(float(value)).partition("e")
@@ -596,9 +614,51 @@ def _arith_ties(grid: Grid) -> dict[int, int]:
     return tied
 
 
-def _value_scores(grid: Grid, row: int, later: list[int]) -> tuple[float, int]:
-    """How well this line names what sits under it: its text over columns the next lines fill with one kind of cell. A line of figures scores nothing."""
-    below = later[:_BELOW_WINDOW]
+_KINDS = (V_NUMBER, V_DATE, V_PERIOD, V_TEXT)
+_KIND_AT = {V_NUMBER: 0, V_ERROR: 0, V_DATE: 1, V_PERIOD: 2}     # a cell's kind as _value_scores counts it, its place in _KINDS; any other kind counts as text
+
+
+class _Under:
+    """The cells of the filled lines filled[start:end], column by column, moved down the tab as the lines are read: how
+    many of each kind (_KINDS), and the text cells' values."""
+
+    def __init__(self, grid: Grid):
+        self.grid = grid
+        self.start = self.end = 0
+        self.kinds: dict[int, list[int]] = {}
+        self.values: dict[int, Counter] = {}
+
+    def _move(self, row: int, step: int) -> None:
+        for c, cell in self.grid.rows[row].items():
+            kinds = self.kinds.get(c)
+            if kinds is None:
+                kinds = self.kinds[c] = [0, 0, 0, 0]
+            kinds[_KIND_AT.get(cell.kind, 3)] += step
+            if cell.kind == V_TEXT:
+                values = self.values.get(c)
+                if values is None:
+                    values = self.values[c] = Counter()
+                values[cell.value] += step
+                if not values[cell.value]:
+                    del values[cell.value]
+
+    def cover(self, start: int, end: int) -> None:
+        """Hold filled[start:end], start and end no lower than held: slide down where the two overlap, else read the
+        lines afresh."""
+        filled = self.grid.filled
+        if start >= self.end:
+            self.kinds, self.values = {}, {}
+            self.start = self.end = start
+        for x in filled[self.start:start]:
+            self._move(x, -1)
+        for x in filled[self.end:end]:
+            self._move(x, 1)
+        self.start, self.end = start, end
+
+
+def _value_scores(grid: Grid, row: int, under: _Under) -> tuple[float, int]:
+    """How well this line names what sits under it (under: the next lines, _BELOW_WINDOW at most): its text over columns the next lines fill with one kind of cell. A line of figures scores nothing."""
+    below = under.end - under.start
     if not below:
         return (0.0, 0)
     score, named, numbers = 0.0, 0, 0
@@ -606,28 +666,20 @@ def _value_scores(grid: Grid, row: int, later: list[int]) -> tuple[float, int]:
         if cell.kind in (V_NUMBER, V_ERROR):
             numbers += 1
             continue
-        kinds: Counter = Counter()
-        same_text = False
-        present = 0
-        for r in below:
-            under = grid.rows[r].get(c)
-            if under is None:
-                continue
-            present += 1
-            kinds[V_NUMBER if under.kind in (V_NUMBER, V_ERROR) else under.kind if under.kind in (V_DATE, V_PERIOD) else V_TEXT] += 1
-            same_text = same_text or (under.kind == V_TEXT and under.value == cell.value)
-        if present < max(2, len(below) // 4):
+        kinds = under.kinds.get(c)
+        present = sum(kinds) if kinds is not None else 0
+        if present < max(2, below // 4):
             continue
-        top_count = max(kinds.values())
+        top_count = max(kinds)
         if top_count / present < 0.5:
             continue
-        top = min(k for k, v in kinds.items() if v == top_count)
+        top = min(kind for kind, n in zip(_KINDS, kinds) if n == top_count)
         weight = 1.0 if top != V_TEXT else 0.55
         if cell.kind == V_DATE:
             weight *= 0.9 if top == V_NUMBER else 0.2
         elif cell.kind == V_TEXT and len(str(cell.value)) > 60:
             weight *= 0.4
-        if cell.kind == V_TEXT and top == V_TEXT and same_text:
+        if cell.kind == V_TEXT and top == V_TEXT and cell.value in under.values.get(c, ()):
             weight *= 0.3
         score += weight * top_count / present
         named += 1
@@ -678,6 +730,9 @@ def line_facts(grid: Grid) -> dict[int, LineFacts]:
     repeats = _repeats(grid)
     style = {r: _style_share(grid, r) for r in filled}
     position = {r: i for i, r in enumerate(filled)}
+    typed_line = {r: any(cell.kind in (V_NUMBER, V_DATE, V_ERROR, V_MARKER) for cell in grid.rows[r].values()) for r in filled}
+    figured_line = {r: any(cell.kind == V_NUMBER for cell in grid.rows[r].values()) for r in filled}
+    under = _Under(grid)      # the lines under the line read, for _value_scores
 
     def apart(row: int, attr: int, step: int) -> bool:
         if style[row][attr] < 0.5:
@@ -716,8 +771,9 @@ def line_facts(grid: Grid) -> dict[int, LineFacts]:
         later = filled[at + 1:at + 1 + _BELOW_WINDOW]
         score, named = (0.0, 0)
         if kinds[V_TEXT] + kinds[V_DATE] + kinds[V_PERIOD] >= 2 and len(numbers) * 3 <= len(cells):
-            score, named = _value_scores(grid, r, later)
-        typed = [any(cell.kind in (V_NUMBER, V_DATE, V_ERROR, V_MARKER) for cell in grid.rows[x].values()) for x in later[:8]]
+            under.cover(at + 1, at + 1 + len(later))
+            score, named = _value_scores(grid, r, under)
+        typed = [typed_line[x] for x in later[:8]]
         typed_share = 0.0
         if True in typed:
             tail = typed[typed.index(True):]
@@ -728,8 +784,8 @@ def line_facts(grid: Grid) -> dict[int, LineFacts]:
         overlap = len(below_columns.intersection(line)) / len(below_columns) if below_columns else 0.0
         over_figures = 0.0
         for x in later:
-            below = grid.rows[x]
-            if sum(1 for cell in below.values() if cell.kind == V_NUMBER) >= 1:
+            if figured_line[x]:
+                below = grid.rows[x]
                 over_figures = sum(1 for c in line if c in below and below[c].kind == V_NUMBER) / len(line)
                 break
         facts[r] = LineFacts(

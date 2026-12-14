@@ -2212,6 +2212,47 @@ def test_the_retry_reads_typed_copies_of_the_tables_and_leaves_the_database_alon
     assert not refused.answered and refused.error.startswith("guard:") and len(prompts) == 2 and "IT FAILED: guard:" in prompts[1]
 
 
+def test_the_retry_copies_names_and_whole_numbers_as_sqlite_reads_them():
+    """The retry never raises (engine/retry.py retry): its copies were made outside its guard, so a sheet whose headers
+    differ only by case ("Total" and "TOTAL": one column to SQLite) raised "duplicate column name"; two tabs named so
+    became one table, the first dropped; a whole number past SQLite's INTEGER raised OverflowError, and one past 2**53
+    was copied through a float (9007199254740993 read 9007199254740992). Names are told apart as SQLite reads them, a
+    column holding a whole number past INTEGER is text as written, a whole number is copied exactly, and a copy that
+    still fails is a Retried with its error, every copy dropped."""
+    import contextvars
+
+    from engine import prepared
+    from engine.retry import retry
+
+    tables = [{"name": "Sales", "columns": ["Region", "Total", "TOTAL"], "rows": [["East", 9007199254740993, 2], ["West", 1, 3]]},
+              {"name": "SALES", "columns": ["Code", "Big"], "rows": [["a", "123456789012345678901234"], ["b", 5]]}]
+    guard = TableQuery.guard.__get__(_hermetic_planner())
+    sql = 'SELECT "Total", "TOTAL (2)", (SELECT "Big" FROM "SALES (2)" WHERE "Code" = \'a\') FROM "Sales" WHERE "Region" = \'East\''
+    prompts, restore = _neon([{"answerable": True, "sql": sql, "reason": "r"}])
+
+    def run(given):
+        database = prepared.RequestDatabase(None, "Sales")
+        token = prepared._DATABASE.set(database)
+        try:
+            return retry("the totals for East", given, guard), database.connection.execute("SELECT name FROM temp.sqlite_master").fetchall()
+        finally:
+            prepared._DATABASE.reset(token)
+            database.close()
+    try:
+        outcome, left = contextvars.copy_context().run(run, tables)
+    finally:
+        restore()
+    assert outcome.answered and outcome.error is None, outcome
+    assert outcome.rows == ((9007199254740993, 2, "123456789012345678901234"),), outcome.rows
+    assert left == [] and '"TOTAL (2)" INTEGER' in prompts[0] and 'TABLE "SALES (2)"' in prompts[0] and '"Big" TEXT' in prompts[0], prompts[0]
+    prompts, restore = _neon([{"answerable": True, "sql": "SELECT 1", "reason": "r"}])
+    try:
+        failed, left = contextvars.copy_context().run(run, [tables[0], {"name": "x", "columns": ["a\x00b"], "rows": [[1]]}])
+    finally:
+        restore()
+    assert failed.answerable and not failed.answered and failed.error.startswith("copies:") and not prompts and left == [], (failed, left)
+
+
 def test_the_retry_is_told_to_put_the_answer_first():
     """The public benchmark told the models it compares to put the answer itself in the first output column, and the
     retry was never told: of the 71 DataBench test answers it rewrote at release 4a3b86e5, 9 held the right values
@@ -2522,6 +2563,7 @@ TESTS = [
     test_the_selection_is_the_decisions_paths_listed_candidates,
     test_an_answer_very_likely_wrong_is_served_at_once_and_owed_its_retry,
     test_the_retry_reads_typed_copies_of_the_tables_and_leaves_the_database_alone,
+    test_the_retry_copies_names_and_whole_numbers_as_sqlite_reads_them,
     test_the_retry_reads_a_table_wider_than_sqlite_holds_in_parts,
     test_the_retry_is_told_to_put_the_answer_first,
     test_an_answer_is_served_with_its_mark_one_of_four_levels,

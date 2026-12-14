@@ -219,41 +219,94 @@ def _regions(grid: Grid, roles: dict[int, tuple[str, tuple[str, ...]]]) -> list[
     return regions
 
 
-def _closes_table(grid: Grid, r: int, printed: list[int], later_printed: list[int], records: list[int] = (), later: list[int] = ()) -> bool:
+# The most the sums _Totals bounds can round away, per line summed and unit of the figures' size: a prefix sum, a
+# difference of two and Python's own sum each round by at most n * 2**-53 of the magnitudes summed; this is over twice
+# that, so a sum the bound sets apart is one the exact sum sets apart too.
+_SUM_SLACK = 8e-16
+
+
+class _Totals:
+    """A region's printed lines in body order, and their figures by column (zero where a line holds no number) with
+    running sums, so a tie between a line and the sum of a run of the others (_read_on, _closes_table) is added up
+    exactly only where those sums leave it possible."""
+
+    def __init__(self, grid: Grid, lines: list[int]):
+        self.lines = lines
+        self.columns = sorted({c for r in lines for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER})
+        self.place = {c: i for i, c in enumerate(self.columns)}
+        self.figures = np.zeros((len(lines), len(self.columns)))
+        self.held = np.zeros((len(lines), len(self.columns)), dtype=bool)
+        for i, r in enumerate(lines):
+            for c, cell in grid.rows[r].items():
+                if cell.kind == V_NUMBER:
+                    self.figures[i, self.place[c]] = cell.value
+                    self.held[i, self.place[c]] = True
+        # Row i of each: over lines[:i].
+        self.sums = np.concatenate([np.zeros((1, len(self.columns))), np.cumsum(self.figures, axis=0)])
+        self.sizes = np.concatenate([np.zeros((1, len(self.columns))), np.cumsum(np.abs(self.figures), axis=0)])
+        self.counts = np.concatenate([np.zeros((1, len(self.columns)), dtype=np.int64), np.cumsum(self.held, axis=0, dtype=np.int64)])
+        self.bound = _SUM_SLACK * (len(lines) + 4)
+        # (line index, span) of each column-sum formula a printed line holds.
+        self.spans = [(i, shape.span) for i, r in enumerate(lines) for c in grid.rows[r]
+                      if (shape := grid.shapes.get((r, c))) is not None and shape.kind == FX_AGG_COLUMN and shape.span] if grid.shapes else []
+
+    def may_tie(self, c: int, first: int, last: int, value: float) -> bool:
+        """Whether column c's figures over lines[first:last] can sum to within a cent of value: False only where the
+        running sums prove they can't."""
+        i = self.place[c]
+        if self.counts[last, i] - self.counts[first, i] < 2:
+            return False
+        total = float(self.sums[last, i] - self.sums[first, i])
+        bound = self.bound * (float(self.sizes[last, i]) + abs(value))
+        return not (np.isfinite(total) and np.isfinite(bound) and abs(total - value) >= 0.01 + bound)
+
+
+def _closes_table(grid: Grid, totals: _Totals, k: int, since: int, records: list[int] = (), later: list[int] = ()) -> bool:
     """A printed line that totals every printed line above it, in a table no later printed line adds it into, closes its table: its formula reads them all, or it ties to their sum. One printed line closes nothing: it may be the first section's. A total some later line reads is a level of the same table: by its formula, or by
     its figures, the sum of this total and the printed lines between them (_read_on).
     With no printed line above it, a total that ties to the sum of every record above closes its table too where a
     later printed line states it again: the lines between re-cut the same records (the EPA's national totals sum their
     thirteen tier 1 categories, and under them wildfires, the total without them and the four sectors end at the same
     total, fresh dev FD-0400; a state's counties, its total, then its congressional districts and the total again). A
-    total no later line repeats is a section's ("Total supply" over a balance sheet's use lines, FD-0438)."""
+    total no later line repeats is a section's ("Total supply" over a balance sheet's use lines, FD-0438).
+    The total is totals.lines[k] and the printed lines above it in its table totals.lines[since:k]; records and later
+    (the records above it and the lines below it) are read only where no printed line stands above it."""
+    r = totals.lines[k]
+    printed = totals.lines[since:k]
     if not printed and _ties_records(grid, r, records) and any(_repeats(grid, x, r) for x in later):
         return True
-    for x in later_printed:
-        for c in grid.rows[x]:
-            shape = grid.shapes.get((x, c))
-            if shape is not None and shape.kind == FX_AGG_COLUMN and shape.span and shape.span[0] <= r <= shape.span[1]:
-                return False
-    if _read_on(grid, r, later_printed):
+    if any(i > k and span[0] <= r <= span[1] for i, span in totals.spans):
+        return False
+    if _read_on(grid, totals, k):
         return False
     for c, cell in grid.rows[r].items():
         shape = grid.shapes.get((r, c))
         if printed and shape is not None and shape.kind == FX_AGG_COLUMN and shape.span and all(shape.span[0] <= p <= shape.span[1] for p in printed):
             return True
         # A tie counts only as far as it can't be chance: exact, nonzero, four digits.
-        if len(printed) >= 2 and cell.kind == V_NUMBER and abs(cell.value) >= 1000:
+        if len(printed) >= 2 and cell.kind == V_NUMBER and abs(cell.value) >= 1000 and totals.may_tie(c, since, k, cell.value):
             cells = [grid.rows[p][c] for p in printed if c in grid.rows[p] and grid.rows[p][c].kind == V_NUMBER]
             if len(cells) >= 2 and abs(sum(x.value for x in cells) - cell.value) < 0.01:
                 return True
     return False
 
 
-def _read_on(grid: Grid, r: int, later_printed: list[int]) -> bool:
-    """Whether a later printed line adds total r into its own sum, with the printed lines between them (_ties): a court
-    table's "criminal code" sums the four offence groups above it, and "total criminal code offences" under it is the
-    criminal code and the traffic offences after it, so the criminal code is a level of the table, not its end; cut
-    there, "total offences" stood in another table from the offences it adds up (HiTab dev, 2026-12-04)."""
-    return any(_ties(grid, x, c, [r, *later_printed[:at]]) for at, x in enumerate(later_printed) for c in grid.rows[x])
+def _read_on(grid: Grid, totals: _Totals, k: int) -> bool:
+    """Whether a later printed line adds total totals.lines[k] into its own sum, with the printed lines between them
+    (_ties): a court table's "criminal code" sums the four offence groups above it, and "total criminal code offences"
+    under it is the criminal code and the traffic offences after it, so the criminal code is a level of the table, not
+    its end; cut there, "total offences" stood in another table from the offences it adds up (HiTab dev, 2026-12-04).
+    Each later line's figure is checked against the running sums first; _ties adds up only the ones they leave
+    possible."""
+    lines = totals.lines
+    later = slice(k + 1, len(lines))
+    figures = totals.figures[later]
+    sums = totals.sums[later] - totals.sums[k]
+    bound = totals.bound * (totals.sizes[later] + np.abs(figures))
+    apart = np.isfinite(sums) & np.isfinite(bound) & (np.abs(sums - figures) >= 0.01 + bound)
+    near = totals.held[later] & (np.abs(figures) >= 1000) & (totals.counts[later] - totals.counts[k] >= 2) & ~apart
+    at, place = np.nonzero(near)
+    return any(_ties(grid, lines[k + 1 + j], totals.columns[i], lines[k:k + 1 + j]) for j, i in zip(at.tolist(), place.tolist()))
 
 
 def _ties(grid: Grid, r: int, c: int, rows: list[int]) -> bool:
@@ -284,21 +337,26 @@ def _split_at_closing_totals(grid: Grid, regions: list[_Region], roles: dict[int
     out: list[_Region] = []
     for region in regions:
         current = region
-        if region.header_rows:
-            printed: list[int] = []
-            for at, r in enumerate(region.body):
-                if roles[r][0] != TOTAL:
+        body = region.body
+        at_totals = [at for at, r in enumerate(body) if roles[r][0] == TOTAL] if region.header_rows else []
+        if at_totals:
+            totals = _Totals(grid, [body[at] for at in at_totals])
+            records_after = [0] * (len(body) + 1)     # the record lines in body[at:]
+            for at in range(len(body) - 1, -1, -1):
+                records_after[at] = records_after[at + 1] + (roles[body[at]][0] == RECORD)
+            since = 0      # the printed lines above the next total in its table: totals.lines[since:k]
+            for k, at in enumerate(at_totals):
+                if records_after[at + 1] < 2:
                     continue
-                later = region.body[at + 1:]
-                records = [x for x in current.body if x < r and roles[x][0] == RECORD]
-                if _closes_table(grid, r, printed, [x for x in later if roles[x][0] == TOTAL], records, later) and sum(1 for x in later if roles[x][0] == RECORD) >= 2:
+                r = body[at]
+                alone = since == k
+                if _closes_table(grid, totals, k, since, [x for x in current.body if x < r and roles[x][0] == RECORD] if alone else (), body[at + 1:] if alone else ()):
+                    later = body[at + 1:]
                     keep = set(current.body) - set(later)
                     nearby = [rows for rows in current.repeats if rows[0] > r]
                     out.append(_Region(region.header_rows, [x for x in current.body if x in keep], [rows for rows in current.repeats if rows[0] < r], current.titles))
                     current = _Region(region.header_rows, later, nearby, [])
-                    printed = []
-                else:
-                    printed.append(r)
+                    since = k + 1
         out.append(current)
     return out
 
@@ -546,25 +604,30 @@ def _quantity_unit(cells: list[Cell], counted: int) -> str | None:
     words after numbers ("10 Main St", "22 Oak Ave") are not a unit."""
     if len(cells) < 3:
         return None
-    units = Counter(quantity[1] for cell in cells if cell.kind == V_TEXT and (quantity := quantity_of(str(cell.value))) is not None)
+    read: dict[str, tuple[float, str] | None] = {}      # each distinct text read once
+    for cell in cells:
+        if cell.kind == V_TEXT and (text := str(cell.value)) not in read:
+            read[text] = quantity_of(text)
+    units = Counter(quantity[1] for cell in cells if cell.kind == V_TEXT and (quantity := read[str(cell.value)]) is not None)
     if not units:
         return None
     unit, held = min(units.items(), key=lambda item: (-item[1], item[0]))
     return unit if held * 5 >= counted * 4 else None
 
 
-def _type_column(column: Column, cells: list[Cell], strays: list[Stray], tab: str) -> None:
-    """A column's type by its majority, markers aside; cells of a typed column that do not fit are set apart by kind and stay on their lines."""
+def _type_column(column: Column, cells: list[Cell], strays: list[Stray], tab: str) -> bool:
+    """A column's type by its majority, markers aside; cells of a typed column that do not fit are set apart by kind and stay on their lines.
+    Whether a cell was retyped: read as a number of the column's unit, or as a date its digits write."""
     counts = Counter(cell.kind for cell in cells)
     column.filled = len(cells)
     column.distinct = len({str(cell.value) for cell in cells})
     counted = len(cells) - counts[V_MARKER] - counts[V_ERROR]
     if not cells:
         column.kind, column.role = V_BLANK, SPACER
-        return
+        return False
     if counted <= 0:
         column.kind, column.role = V_TEXT, LABEL
-        return
+        return False
     top = V_NUMBER if counts[V_NUMBER] * 2 >= counted and counts[V_NUMBER] else V_DATE if counts[V_DATE] * 2 >= counted and counts[V_DATE] else V_PERIOD if counts[V_PERIOD] * 2 >= counted and counts[V_PERIOD] else None
     unit = _quantity_unit(cells, counted) if top is None else None
     if unit is not None:     # "1,370 tons", "20 knots": numbers of one unit; each reads its number and shows the sheet's text
@@ -573,8 +636,8 @@ def _type_column(column: Column, cells: list[Cell], strays: list[Stray], tab: st
             if quantity is not None and quantity[1] == unit:
                 cell.kind, cell.value = V_NUMBER, quantity[0]
         top, column.unit = V_NUMBER, unit
-    if top == V_NUMBER and counts[V_NUMBER] == counted:
-        top = _digit_dates(cells) or top
+    dated = top == V_NUMBER and counts[V_NUMBER] == counted and _digit_dates(cells)
+    top = dated or top
     if top is None:
         top_share = max(counts[V_TEXT], 0) * 2 >= counted
         column.kind = V_TEXT if top_share else MIXED
@@ -602,6 +665,7 @@ def _type_column(column: Column, cells: list[Cell], strays: list[Stray], tab: st
         column.role = PERIOD
     else:
         column.role = KEY if column.distinct * 10 >= len(cells) * 9 else LABEL
+    return unit is not None or bool(dated)
 
 
 def _digit_dates(cells: list[Cell]) -> str | None:
@@ -636,6 +700,13 @@ def _part_columns(columns: list[Column], records: list[Line], printed: list[Line
     FIGURE_SHARE of its marks digits."""
     parts: list[Column] = []
     names = {column.name for column in columns}
+    shares: dict[str, float] = {}               # figure_share and cell_figures of each distinct text, read once
+    read: dict[str, tuple[float, ...]] = {}
+
+    def figures_in(text: str) -> tuple[float, ...]:
+        if text not in read:
+            read[text] = cell_figures(text)
+        return read[text]
     for column in columns:
         if column.kind not in (V_TEXT, MIXED) or column.role == SECTION_LABEL:
             continue
@@ -644,10 +715,12 @@ def _part_columns(columns: list[Column], records: list[Line], printed: list[Line
         texts = [str(cell.value) for cell in counted if cell.kind == V_TEXT]
         if len(counted) < 3 or not texts:
             continue
-        shares = sorted(figure_share(text) for text in texts)
-        if shares[len(shares) // 2] < FIGURE_SHARE:
+        for text in texts:
+            if text not in shares:
+                shares[text] = figure_share(text)
+        if sorted(shares[text] for text in texts)[len(texts) // 2] < FIGURE_SHARE:
             continue
-        held = [len(cell_figures(str(cell.value))) if cell.kind == V_TEXT else 1 if cell.kind == V_NUMBER else 0 for cell in counted]
+        held = [len(figures_in(str(cell.value))) if cell.kind == V_TEXT else 1 if cell.kind == V_NUMBER else 0 for cell in counted]
         for place in range(1, _PARTS_MOST + 1):
             if sum(count >= place for count in held) * 5 < len(counted) * 4:
                 break
@@ -660,7 +733,7 @@ def _part_columns(columns: list[Column], records: list[Line], printed: list[Line
                 cell = line.cells.get(column.position)
                 if cell is None or cell.row != line.row:
                     continue
-                figures = cell_figures(str(cell.value)) if cell.kind == V_TEXT else (float(cell.value),) if cell.kind == V_NUMBER and not isinstance(cell.value, bool) else ()
+                figures = figures_in(str(cell.value)) if cell.kind == V_TEXT else (float(cell.value),) if cell.kind == V_NUMBER and not isinstance(cell.value, bool) else ()
                 if len(figures) < place:
                     continue
                 value = figures[place - 1]
@@ -1580,7 +1653,8 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
     strays: list[Stray] = []
     for column in columns:
         cells = [line.cells[column.position] for line in records if column.position in line.cells and line.cells[column.position].row == line.row]
-        _type_column(column, cells, strays, tab)
+        if _type_column(column, cells, strays, tab):
+            grid.blocks = None      # a retyped cell: line_facts reads the grid's blocks afresh
         if column.position in fill:
             column.role = SECTION_LABEL
         column.unit = _unit_of(column) or column.unit

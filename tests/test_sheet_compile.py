@@ -1505,23 +1505,137 @@ def test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it():
     assert [line.label for line in first.lines] == ["FUEL ELEC", "FUEL INDUSTRIAL", "METALS", "HIGHWAY", "MISCELLANEOUS"], [line.label for line in first.lines]
     assert sum(1 for line in first.lines if line.cells[2].value > 100) == 3 and len(model.tables) == 2
     # rows 1-based: records 2 and 3, their total 4, more lines 5 and 6, a later total 7
-    from engine.sheet.compiler import _closes_table
+    from engine.sheet.compiler import _closes_table, _Totals
     from engine.sheet.grid import Grid
     def grid_of(rows):
         return Grid(workbook_from_json({"name": "w", "tabs": [{"name": "t", "rows": rows}]}).tabs[0])
+    def closes(grid, totals):      # the first total, with no printed line above it
+        return _closes_table(grid, _Totals(grid, totals), 0, 0, [2, 3], [5, 6, 7])
     regrouped = grid_of([["Item", "1990", "2020"], ["a", 1000, 3000], ["b", 2000, 4000], ["Total", 3000, 7000], ["east", 1200, 5000], ["west", 1800, 2000], ["Total", 3000, 7000]])
-    assert _closes_table(regrouped, 4, [], [], [2, 3], [5, 6, 7])
+    assert closes(regrouped, [4])
     # contrastive: a balance sheet's supply total, then its use lines and their own total
     balance = grid_of([["Item", "1995", "1996"], ["Beginning stocks", 1497, 1323], ["Production", 4379, 4545], ["Total supply", 5876, 5868],
                        ["Deliveries", 4097, 4057], ["Exports", 609, 911], ["Total use", 4706, 4968]])
-    assert not _closes_table(balance, 4, [], [7], [2, 3], [5, 6, 7])
+    assert not closes(balance, [4, 7])
     # negative: a total of under four digits, or one that ties to no sum, closes nothing
-    assert not _closes_table(grid_of([["Item", "x", "y"], ["a", 10, 30], ["b", 20, 40], ["Total", 30, 70], ["c", 5, 1], ["d", 7, 2], ["Total", 30, 70]]), 4, [], [7], [2, 3], [5, 6, 7])
-    assert not _closes_table(grid_of([["Item", "x", "y"], ["a", 1000, 3000], ["b", 2000, 4000], ["Total", 3500, 7500], ["c", 5, 1], ["d", 7, 2], ["Total", 3500, 7500]]), 4, [], [7], [2, 3], [5, 6, 7])
+    assert not closes(grid_of([["Item", "x", "y"], ["a", 10, 30], ["b", 20, 40], ["Total", 30, 70], ["c", 5, 1], ["d", 7, 2], ["Total", 30, 70]]), [4, 7])
+    assert not closes(grid_of([["Item", "x", "y"], ["a", 1000, 3000], ["b", 2000, 4000], ["Total", 3500, 7500], ["c", 5, 1], ["d", 7, 2], ["Total", 3500, 7500]]), [4, 7])
     rows = [["Deal", "Value"], ["a", 1000], ["b", 2000], ["Total", 3000]]
     # and a sheet that ends at its total is one table
     model = _tab_heads(rows[:4], {1})
     assert len(model.tables) == 1
+
+
+# Pinned: what the compiler gave these grids before the closing-total rule, the line model's columns under a line and
+# its neighbours, and the value scores were read through running counts and sums. Their values were printed by that code.
+_UNDER_GRID = [["Report on stock", None, None, None, None], ["Name", "Code", "Date", "Amount", "Note"], ["Ann", "A1", "2024-01-05", 10, "ok"],
+               ["Bob", "B22", "2024-01-06", 20.5, None], ["Cal", "C3", "2024-02-01", "n/a", "late 2"], ["Ann", "A1", None, 7, "ok"], [None, "D4", "2024-03-01", 12, None],
+               ["Dee", None, "Q1 2024", 3, "ok 2"], ["Eve", "E5", "2024-03-09", "#N/A", None], ["Fay", "F6", "2024-04-01", 1000, "x"], ["Gus", "G7", "2024-04-02", 2000, None],
+               ["Total", None, None, 3052.5, None], [], ["Name", "Code", "Date", "Amount", "Note"], ["Hal", "H8", "2024-05-01", 4, "ok"], ["Ivy", "Ivy", "May 2024", 5, "Ivy"],
+               ["Notes", "see 1", "see 2", None, "see 3"]]
+_UNDER_KEYS = ("covered_share", "kind_break_share", "text_over_typed", "text_over_typed_share", "text_repeats_below", "text_over_text", "digits_under_text",
+               "length_against_below", "next_same_columns", "next_same_kinds", "prev_same_columns", "prev_same_kinds")
+_UNDER_FEATURES = {
+    1: (1.0, 0.0, 0, 0.0, 0.0, 1, 0, 4.7727272727272725, 0.2, 1.0, 0.0, 0.0),
+    2: (1.0, 0.4, 2, 0.4, 0.0, 3, 1, 1.473684210526316, 1.0, 0.6, 0.2, 0.2),
+    3: (1.0, 0.0, 0, 0.0, 0.6, 3, 1, 0.8340425531914895, 0.8, 0.8, 1.0, 0.6),
+    4: (1.0, 0.0, 0, 0.0, 0.0, 2, 0, 1.135135135135135, 0.8, 0.75, 0.8, 1.0),
+    5: (1.0, 0.2, 1, 0.2, 0.0, 3, 0, 1.2923076923076922, 0.8, 0.6, 0.8, 0.6),
+    6: (1.0, 0.0, 0, 0.0, 0.25, 3, 0, 0.8223776223776222, 0.5, 0.5, 0.8, 0.75),
+    7: (1.0, 0.0, 0, 0.0, 0.0, 1, 0, 0.8, 0.5, 0.3333333333333333, 0.5, 0.6666666666666666),
+    8: (1.0, 0.25, 1, 0.25, 0.0, 2, 0, 1.0566037735849056, 0.75, 0.25, 0.5, 0.25),
+    9: (1.0, 0.0, 0, 0.0, 0.0, 2, 0, 0.7446808510638298, 0.8, 0.75, 0.75, 0.25),
+    10: (1.0, 0.2, 0, 0.0, 0.0, 3, 0, 0.569620253164557, 0.8, 0.8, 0.8, 0.6),
+    11: (1.0, 0.25, 0, 0.0, 0.0, 2, 0, 0.6666666666666666, 0.5, 0.5, 0.8, 1.0),
+    12: (1.0, 0.0, 0, 0.0, 0.0, 1, 0, 1.3333333333333333, 0.4, 0.5, 0.5, 1.0),
+    14: (1.0, 0.2, 1, 0.2, 0.0, 4, 2, 0.9504950495049506, 1.0, 0.6, 0.4, 0.2),
+    15: (1.0, 0.2, 0, 0.0, 0.0, 3, 1, 0.5833333333333334, 1.0, 0.8, 1.0, 0.6),
+    16: (0.8, 0.0, 0, 0.0, 0.0, 4, 2, 0.85, 0.8, 0.8, 1.0, 0.8),
+    17: (0.0, 0.0, 0, 0.0, 0.0, 0, 0, 1.0, 0.0, 0.0, 0.8, 1.0),
+}
+_UNDER_VALUE_SCORES = {1: (0.0, 0), 2: (2.007820512820513, 5), 3: (-0.5777272727272726, 4), 4: (0.02000000000000024, 3), 5: (2.6611111111111114, 5), 6: (0.06500000000000017, 3),
+                       7: (-0.5499999999999999, 2), 8: (0.47142857142857153, 3), 9: (2.220446049250313e-16, 3), 10: (0.5160000000000002, 4), 11: (-0.01749999999999985, 3),
+                       12: (0.0, 0), 14: (3.0166666666666666, 5), 15: (0.5600000000000003, 4), 16: (-1.2, 0), 17: (0.0, 0)}
+
+
+def test_the_columns_under_a_line_read_the_same_as_the_line_moves_down():
+    """The line model's reading of the columns under a line (line_model._Below: the _BELOW lines under it, one joining
+    and one leaving at each step) and of its neighbours' columns, and line_facts' value scores (line_facts._Under, the
+    lines under it moved down as the lines are read), give the values they gave read line by line: bit for bit, the
+    same integer sums before each division. The grid has text, codes with and without digits, days, a period, numbers,
+    an error and a marker, a repeated name, blank cells, a gap and a repeated header."""
+    grid = Grid(tab_from_json({"name": "w", "rows": _UNDER_GRID}))
+    facts = line_facts(grid)
+    features = line_features(facts, grid)
+    got = {r: tuple(values[k] for k in _UNDER_KEYS) for r, values in features.items()}
+    assert got == _UNDER_FEATURES, {r: v for r, v in got.items() if v != _UNDER_FEATURES.get(r)}
+    assert all(type(a) is type(b) for r, values in got.items() for a, b in zip(values, _UNDER_FEATURES[r])), "the counts stay integers and the shares floats"
+    scores = {r: (f.value_score, f.named) for r, f in facts.items()}
+    assert scores == _UNDER_VALUE_SCORES, {r: v for r, v in scores.items() if v != _UNDER_VALUE_SCORES.get(r)}
+
+
+_SPLIT_GRID = [["Item", "Q1", "Q2"], ["a", 1000, 3000], ["b", 2000, 4000], ["c", 1500, 2500], ["Total A", 4500, 9500], ["d", 1200, 1000], ["e", 1300, 2000], ["f", 1100, 3000],
+               ["Total B", 3600, 6000], ["Grand", 8100, 15500], ["g", 2000, 1000], ["h", 3000, 2000], ["i", 4000, 3000], ["Total C", 9000, 6000], ["east", 5000, 2500],
+               ["west", 4000, 3500], ["Total C again", 9000, 6000], ["j", 10, 20], ["k", 30, 40], ["Total D", 40, 60], ["l", 1, 2]]
+
+
+def test_closing_totals_split_where_they_split_before_their_sums_were_bounded():
+    """_split_at_closing_totals counts each region's records once and bounds each tie by running sums before adding it
+    up (compiler._Totals): the grid splits where it split before. "Grand" reads on "Total A" and "Total B" (_read_on),
+    so "Total A" closes nothing; "Grand" ties to the two printed lines above it and closes; "Total C" ties to its
+    records and a later line states it again; "Total D" has one record after it. Pinned from that code: the regions of
+    the rule alone on these roles, and the roles and tables of the whole compile."""
+    from engine.sheet.compiler import _Region, _split_at_closing_totals
+    from engine.sheet.names import RECORD
+    roles = {r: (TOTAL if r in (5, 9, 10, 14, 17, 20) else RECORD, ()) for r in range(2, len(_SPLIT_GRID) + 1)}
+    grid = Grid(tab_from_json({"name": "w", "rows": _SPLIT_GRID}))
+    out = _split_at_closing_totals(grid, [_Region([1], list(range(2, len(_SPLIT_GRID) + 1)), [], [])], roles)
+    assert [(region.header_rows, region.body, region.repeats, region.titles) for region in out] == [
+        ([1], [2, 3, 4, 5, 6, 7, 8, 9, 10], [], []), ([1], [11, 12, 13, 14], [], []), ([1], [15, 16, 17, 18, 19, 20, 21], [], [])]
+    model = _tab(_SPLIT_GRID, name="w")
+    assert _roles(model) == {1: "header", 2: "record", 3: "record", 4: "record", 5: "subtotal", 6: "record", 7: "record", 8: "record", 9: "subtotal", 10: "total", 11: "record",
+                             12: "record", 13: "record", 14: "total", 15: "record", 16: "record", 17: "record", 18: "record", 19: "record", 20: "record", 21: "record"}, _roles(model)
+    assert [(t.header_rows, [line.row for line in t.lines], [line.row for line in t.printed]) for t in model.tables] == [
+        ((1,), [2, 3, 4, 6, 7, 8], [5, 9, 10]), ((1,), [11, 12, 13], [14]), ((1,), [15, 16, 17, 18, 19, 20, 21], [])]
+
+
+def test_a_tie_to_the_cent_holds_through_the_running_sums():
+    """The running sums only set apart a tie the exact sum sets apart: a figure just under a cent from the sum of the
+    printed lines it reads ties, just over does not, at the size of thousands and of hundreds of billions (where the
+    sums' own rounding nears a cent), both where a later line reads a total on (_read_on) and where a total sums the
+    printed lines above it (_closes_table). Negative: a sum of one line is no tie."""
+    from engine.sheet.compiler import _closes_table, _read_on, _Totals
+    for low, high in ((1000.1, 2000.2), (123456789012.34, 987654321098.76)):
+        for gap, ties in ((0.0095, True), (-0.0095, True), (0.0105, False), (-0.0105, False)):
+            grid = Grid(tab_from_json({"name": "w", "rows": [["Item", "x"], ["A", low], ["B", high], ["All", low + high + gap]]}))
+            totals = _Totals(grid, [2, 3, 4])
+            assert _read_on(grid, totals, 0) is ties, (low, high, gap)
+            assert _closes_table(grid, totals, 2, 0) is ties, (low, high, gap)
+            assert not _read_on(grid, totals, 1) and not _closes_table(grid, totals, 2, 1), "one line summed is no tie"
+
+
+def test_a_column_read_in_its_unit_reads_the_blocks_again():
+    """The blocks a grid's figures tie (line_facts block_spans) are read once and kept on the grid, and read again once
+    the compiler reads a column's cells as numbers of its unit: "Weight" is text when the lines' roles are read, and
+    "Group 2" ties the counts of every line above it; read as knots, its weight adds only the five lines over it, and the
+    block of counts is no block any line is summed in. Kept unread, every line above "Group 2" stood under it. Values
+    are the release commit's (6ea9e646). Negative: a column of plain numbers is retyped by nothing."""
+    from engine.sheet.compiler import _type_column
+    from engine.sheet.model import Column
+    rows = [["Item", "Weight", "Count"], ["Elm 00", "1,680 knots", None], ["Elm 01", "713 knots", 2], ["Yew 02", "6,810 knots", None], ["All", "9,203 knots", None],
+            ["Fir 10", "295 knots", 8], ["Elm 11", "72 knots", None], ["Oak 12", "2,690 knots", None], ["Fir 13", "751 knots", None], ["Ash 14", "3,610 knots", None],
+            ["Subtotal", "7,418 knots", None], ["Yew 20", "504 knots", 2], ["Box 21", "2,700 knots", None], ["Yew 22", "9,690 knots", None], ["Fir 23", "6,300 knots", None],
+            ["Yew 24", "4,790 knots", 2], ["Group 2", "23,984 knots", 14], ["Ash 30", "8,210 knots", None], ["Ash 31", "266 knots", 9], ["Yew 32", "1,740 knots", 1],
+            ["Box 33", "324 knots", 9], ["Subtotal", "10,540 knots", None], ["Total", "51,145 knots", None]]
+    table = _tab(rows, "T").tables[0]
+    assert [(c.name, c.kind, c.unit) for c in table.columns] == [("Item", V_TEXT, ""), ("Weight", V_NUMBER, "knots"), ("Count", V_NUMBER, "")], table.columns
+    read = sorted((line.row, line.role, line.section, line.summed) for line in (*table.lines, *table.printed))
+    assert read == [(r, SUBTOTAL if r == 17 else names.RECORD, (), 0) for r in range(2, 24)], read
+    grid = Grid(tab_from_json({"name": "T", "rows": [["Count"], [1], [2], [3]]}))
+    cells = [grid.rows[r][1] for r in (2, 3, 4)]
+    assert not _type_column(Column(position=0, col=1, letter="A", name="Count"), cells, [], "T")
+
+
 def test_a_line_that_numbers_the_columns_names_none_of_them():
     """The IRS's excise taxes (fresh dev FD-0422, 2026-12-03) print 1, 2, 3 ... under the header, a number per column;
     the numbers joined the names ("2015 32"), and no year column read as its year. A header line of whole numbers, each
@@ -2102,7 +2216,9 @@ TESTS = [
     test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_its_block_is_read_by_the_lines_under_it, test_a_lone_label_over_repeated_labels_is_a_panels_name, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
-    test_a_closing_total_ends_its_table_when_records_resume, test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it, test_a_line_that_numbers_the_columns_names_none_of_them, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_titles_over_blocks_that_share_the_line_labels_are_a_header_level, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
+    test_a_closing_total_ends_its_table_when_records_resume, test_closing_totals_split_where_they_split_before_their_sums_were_bounded, test_a_tie_to_the_cent_holds_through_the_running_sums,
+    test_a_column_read_in_its_unit_reads_the_blocks_again,
+    test_the_columns_under_a_line_read_the_same_as_the_line_moves_down, test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it, test_a_line_that_numbers_the_columns_names_none_of_them, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_titles_over_blocks_that_share_the_line_labels_are_a_header_level, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
     test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_a_lone_label_the_next_line_is_indented_under_is_a_band, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_published_total_over_withheld_cells_is_a_total, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_a_label_indented_under_another_stands_under_it, test_a_total_over_a_total_and_loose_lines_names_them, test_a_total_under_blocks_their_totals_head_is_a_total, test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record, test_of_which_lines_after_a_totals_breakdown_stand_under_nothing, test_numbers_set_flush_right_with_spaces_are_no_levels, test_a_line_printed_over_its_breakdown_and_its_parts_is_read_at_each_level, test_a_band_indented_under_a_band_stands_under_it, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,

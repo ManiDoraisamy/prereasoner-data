@@ -1140,10 +1140,10 @@ async function startTurn(){
   const parseBody=async r=>{ try{ if(!r)return null; const t=await r.text();
     const j=t.trim().charAt(0)==='{'?JSON.parse(t):null;
     if(r.ok)return j;
-    // A 4xx is a TERMINAL server rejection (validation/limits) — surface its error instead of returning
-    // null, which reads as "proxy timeout, keep waiting" and once masked a 413 as an endless spinner.
-    if(j&&j.error&&r.status>=400&&r.status<500)return {error:j.error};
-    return null; }catch(_){ return null; } };
+    // The chat service's own refusal ends the turn (turn-renderer.js endingFailure): surface its error instead of
+    // returning null, which reads as "proxy timeout, keep waiting" and once masked a 413 as an endless spinner.
+    const ending=window.PrereasonerTurnRenderer.endingFailure(r.status,j);
+    return ending?{error:ending}:null; }catch(_){ return null; } };
   let source;
   try{ source=await uploadedSource(token,question); }
   catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be uploaded'); return; }

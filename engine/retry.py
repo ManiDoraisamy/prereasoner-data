@@ -123,8 +123,12 @@ def retry(question: str, tables: list[dict], guard) -> Retried:
 
     with span("retry"), scratch_database() as database:
         connection = database.connection
-        copies = _typed_copies(connection, tables)
+        copies = []
         try:
+            try:
+                _typed_copies(connection, tables, copies)
+            except (sqlite3.Error, OverflowError, ValueError) as exc:
+                return Retried(True, "", "", error=f"copies: {type(exc).__name__}: {exc}")
             prompt = _prompt(question, connection, copies, database.active_sheet)
             try:
                 written = write_query(SYSTEM, prompt)
@@ -165,9 +169,12 @@ def _blank(value) -> bool:
     return value is None or (isinstance(value, str) and not value.strip())
 
 
+INTEGER_RANGE = (-(2 ** 63), 2 ** 63 - 1)     # SQLite's INTEGER: a whole number past it stays text, as written
+
+
 def _kind(values) -> str:
     """INTEGER or REAL when every filled cell is a plain number (none zero-padded, so a code such as "007" stays text)
-    and one is filled; TEXT otherwise."""
+    and one is filled; TEXT otherwise, and for a column of whole numbers one of which SQLite's INTEGER cannot hold."""
     kind, seen = "INTEGER", False
     for value in values:
         if _blank(value):
@@ -175,6 +182,9 @@ def _kind(values) -> str:
         if isinstance(value, bool) or not (isinstance(value, (int, float, Decimal)) or _NUMBER.fullmatch(str(value).strip())):
             return "TEXT"
         seen = True
+        if isinstance(value, (int, str)) and not (isinstance(value, str) and ("." in value or "e" in value.lower())):
+            if not INTEGER_RANGE[0] <= int(str(value).strip()) <= INTEGER_RANGE[1]:
+                return "TEXT"
         if isinstance(value, str) and ("." in value or "e" in value.lower()):
             kind = "REAL"
         elif not isinstance(value, (int, str)) and not float(value).is_integer():
@@ -188,7 +198,7 @@ def _cell(value, kind: str):
     if _blank(value):
         return None
     if kind == "INTEGER":
-        return int(float(value))
+        return int(str(value).strip())       # an int or a whole number's digits (_kind): exact, never through a float
     if kind == "REAL":
         return float(value)
     return str(value)
@@ -210,14 +220,28 @@ def _parts(name: str, columns: list[str], widest: int) -> list[tuple[str, str | 
             for at in range(0, len(columns), size)]
 
 
-def _typed_copies(connection, tables: list[dict]) -> list[tuple[str, str | None]]:
+def _apart(name: str, taken: set[str]) -> str:
+    """``name``, or "<name> (2)", "(3)" ... when SQLite would read it as one already ``taken``: its names of tables and
+    of a table's columns ignore case ("Total" and "TOTAL" are one column), so they are told apart by their casefold."""
+    held, at = name, 2
+    while held.casefold() in taken:
+        held, at = f"{name} ({at})", at + 1
+    taken.add(held.casefold())
+    return held
+
+
+def _typed_copies(connection, tables: list[dict], copies: list[tuple[str, str | None]]) -> list[tuple[str, str | None]]:
     """TEMP tables of the request's tables, each named as its table so the written query's unqualified names read it,
-    each column typed by its cells (``_kind``); a table wider than SQLite holds in several copies (``_parts``). Returns
-    each copy's name and the table it continues (None for a table's first)."""
+    each column typed by its cells (``_kind``); a table wider than SQLite holds in several copies (``_parts``); two
+    tables or two columns of a table whose names differ only by case told apart (``_apart``). Adds each copy's name
+    and the table it continues (None for a table's first) to ``copies`` as it is made, so the caller drops every copy
+    made even when a later one fails."""
     widest = connection.getlimit(sqlite3.SQLITE_LIMIT_COLUMN)
-    copies = []
+    tabs = set()
     for table in tables:
-        name, columns, rows = str(table["name"]), [str(column) for column in table["columns"]], table["rows"]
+        name, rows = _apart(str(table["name"]), tabs), table["rows"]
+        held = {PART_LINE.casefold()} if len(table["columns"]) > widest else set()
+        columns = [_apart(str(column), held) for column in table["columns"]]
         kinds = [_kind(row[at] if at < len(row) else None for row in rows) for at in range(len(columns))]
         parts = _parts(name, columns, widest)
         for part, continues, positions in parts:

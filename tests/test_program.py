@@ -11,7 +11,7 @@ from engine.program.decoder import Decoder, POLICY, _Checks, _Conditions, _Optio
 from engine.program.execute import run, run_dual
 from engine.program.index import Atom, TableIndex
 from engine.program.language import conditions_of, measure_columns
-from engine.program.language import (Absent, Across, Agg, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Contains, DateOf, Equals, InPeriod, InSection, InYears, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, PeriodSpan, Rank, RowArithmetic, SECTION, Show, Size, Words, answer_type_of, coordinates, form_of, tables_of, is_sound, period_from_name, shown_together)
+from engine.program.language import (Absent, Across, Agg, Between, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Contains, DateOf, Equals, InPeriod, InSection, InYears, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, PeriodSpan, Rank, RowArithmetic, SECTION, Show, Size, Words, answer_type_of, coordinates, form_of, tables_of, is_sound, period_from_name, shown_together)
 from engine.program.lowering import plan_schema, to_query
 from engine.program.names import (A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, AFTER, ANY, BEFORE, BREAKDOWN, SAME, CHECK, EQ, EVERY, IS, LT, NE, NO, VERSUS, ANSWER_TYPES, AVG, CALC, COMPARISONS, COUNT, COUNT_DISTINCT, ENDS, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, LONGEST_RUN, EV_ADDS_TWICE, EV_BARE_ZERO, EV_EMPTY, EV_FAILED, EV_FILTER_DID_NOTHING, EV_FRACTION_FOR_COUNT, EV_MANY_ROWS, EV_PRINTED_TIE, EV_RAN,
                                   EV_REPEATED_LINES, EV_ROW_COUNT_FOR_AMOUNT, EV_SHAPE_AGREES, EV_TOO_LARGE_FOR_SHARE, EV_TYPE_AGREES, EV_WRONG_KIND, EVIDENCE, FORMS, GE, GT, HIGHEST, LOWEST, MAX, MIN, MINUS, OVER, PLUS, SEMANTICS, SLOT_AGGREGATE, SLOT_FORM, SLOTS, STARTS, SUM, TIMES, coarse_type, coordinate, slot_of, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR)
@@ -3601,6 +3601,9 @@ def test_formula_a_user_can_check():
     assert formula(Agg(MAX, volume, t), tables) == "=MAX('Sheet1'!C2:C5)"
     assert formula(Agg(COUNT, None, t, (Equals(book, "west"),)), tables) == "=COUNTIFS('Sheet1'!B2:B5,\"West\")"
     assert formula(Agg(SUM, volume, t, (Compare(volume, GE, 20.0),)), tables) == "=SUMIFS('Sheet1'!C2:C5,'Sheet1'!C2:C5,\">=20\")"
+    # a stated number is written as it is: "%g" wrote 1234567 as 1.23457e+06, a different number, and ten million as 1e+07
+    assert formula(Agg(COUNT, None, t, (Compare(volume, GT, 1234567.0),)), tables) == "=COUNTIFS('Sheet1'!C2:C5,\">1234567\")"
+    assert formula(Agg(SUM, volume, t, (Between(volume, 10000000.0, 12345678.5),)), tables) == "=SUMIFS('Sheet1'!C2:C5,'Sheet1'!C2:C5,\">=10000000\",'Sheet1'!C2:C5,\"<=12345678.5\")"
     assert formula(Agg(SUM, volume, t, magnitude=True), tables) == "=ABS(SUM('Sheet1'!C2:C5))"
     assert formula(Show(t, (volume,), (Equals(who, "enron"),)), tables) == "='Sheet1'!C3"
     assert formula(Rank(ENTITY_LINE, t, HIGHEST, (), volume, (who,)), tables) == "=INDEX('Sheet1'!A2:A5,MATCH(MAX('Sheet1'!C2:C5),'Sheet1'!C2:C5,0))"

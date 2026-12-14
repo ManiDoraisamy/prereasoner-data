@@ -97,9 +97,11 @@ class Answer:
 
 def prepare(workbook: WorkbookPayload) -> Prepared:
     """A workbook ready for questions. Raises LLMUnavailable when the date-typing or the scale call fails. The scale
-    call reads the tables' titles and headers, which typing dates does not move, so it runs beside the date typing."""
+    call reads the tables' titles and headers, which typing dates does not move, so it runs beside the date typing.
+    Once dates are typed, only the tabs holding a typed text are compiled again (compile_workbook's before)."""
     with span("program_compile"):
-        catalog = Catalog.from_model(compile_workbook(workbook))
+        model = compile_workbook(workbook)
+        catalog = Catalog.from_model(model)
     with ThreadPoolExecutor(max_workers=1) as beside:
         scaled = beside.submit(contextvars.copy_context().run, scales_of, catalog)
         with span("decisions_dates"):
@@ -107,7 +109,7 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
         scales = scaled.result()
     if typed:
         with span("program_compile"):
-            catalog = Catalog.from_model(compile_workbook(workbook, typed))
+            catalog = Catalog.from_model(compile_workbook(workbook, typed, before=model))
     return prepare_catalog(catalog, typed, scales=scales)
 
 

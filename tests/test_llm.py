@@ -90,6 +90,22 @@ def test_unconfigured_gemini_is_unavailable_without_a_call():
         assert llm.available() and llm.model_id() == "gemini-test"
 
 
+def test_a_decision_holding_no_probability_is_unanswered():
+    """decide() raises LLMUnavailable and nothing else (its contract, which every caller relies on): an answer whose
+    value is a null or a string raised TypeError or ValueError out of float(), and NaN, a negative and 1.7 passed as
+    probabilities. Each is an unanswered call, counted; a 0 and a 1 are probabilities."""
+    question = {"reading": {"instructions": "Choose the reading.", "criteria": {"r00": "the number of lines", "none": "none"}}}
+    for value in (None, "0.5", float("nan"), float("inf"), -0.1, 1.7, True):
+        before = llm.unanswered()
+        with patch.object(llm, "DECISIONS_TRANSPORT", lambda payload, v=value: {"answers": {"reading": {"probabilities": {"r00": v, "none": 0.1}}}}), \
+                patch.object(config, "DECISIONS_MODEL", "gemini-decision-1"):
+            _unavailable(lambda: llm.decide({"question": "q"}, question))
+        assert llm.unanswered() == before + 1, value
+    with patch.object(llm, "DECISIONS_TRANSPORT", lambda payload: {"answers": {"reading": {"probabilities": {"r00": 1, "none": 0}}}}), \
+            patch.object(config, "DECISIONS_MODEL", "gemini-decision-1"):
+        assert llm.decide({"question": "q"}, question).fields == {"reading": {"r00": 1.0, "none": 0.0}}
+
+
 def test_a_decision_sends_one_sorted_body_and_returns_each_questions_options():
     """decide() sends the STATE and each closed question as one body whose keys are sorted (the same record gives the
     same body, so an evaluation replays a recorded answer by its hash), and returns each question's probabilities over
@@ -477,6 +493,7 @@ TESTS = [
     test_external_calls_share_the_request_deadline,
     test_unconfigured_gemini_is_unavailable_without_a_call,
     test_a_decision_sends_one_sorted_body_and_returns_each_questions_options,
+    test_a_decision_holding_no_probability_is_unanswered,
     test_json_request_is_deterministic_and_carries_the_schema,
     test_the_retry_query_sends_one_sorted_body_and_reads_its_json_answer,
     test_failures_reach_callers_only_as_unavailable,

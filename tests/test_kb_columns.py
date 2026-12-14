@@ -271,6 +271,24 @@ def test_a_cells_nearest_word_is_computed_once():
         assert reader.encoded == [["Inde", "Allemagne"], ["Xyzzy"]], reader.encoded
 
 
+def test_a_columns_cells_are_searched_a_bounded_number_at_a_time():
+    """The search for each cell's nearest words held a product, its negation and argpartition's indices for every
+    missing cell at once, about 0.7 MB a cell: a column of 4,000 cells asked 3.7 GB of an 8 GiB instance. It reads
+    SEARCH_CELLS cells at a time, and each cell's nearest words are those it has read alone."""
+    cells = ["Inde", "Allemagne", "Xyzzy", "France", "Paris"]
+    with tempfile.TemporaryDirectory() as folder, _Installed():
+        data = _data(Path(folder))
+        alone = kb.KbColumns(data)
+        expected = {cell: alone._top([cell], "country")[cell] for cell in cells}
+        held = kb.SEARCH_CELLS
+        kb.SEARCH_CELLS = 2
+        try:
+            found = kb.KbColumns(data)._top(cells, "country")
+        finally:
+            kb.SEARCH_CELLS = held
+    assert found == expected, (found, expected)
+
+
 def test_the_head_names_a_table_only_at_its_threshold():
     """A type fires at or over its threshold; the column's table is that of the most specific fired type that has one,
     and a column no such type reaches names none (None). A type with no table (human here) is the column's type and
@@ -1305,6 +1323,7 @@ TESTS = [
     test_the_words_export_is_audited_before_the_vectors_are_built,
     test_a_floor_is_its_tables_own,
     test_a_cells_nearest_word_is_computed_once,
+    test_a_columns_cells_are_searched_a_bounded_number_at_a_time,
     test_the_head_names_a_table_only_at_its_threshold,
     test_a_type_fires_at_one_half_whatever_its_fitted_cut,
     test_a_column_takes_the_most_specific_type_that_fires,

@@ -448,6 +448,16 @@
     return line.length > 160 ? line.slice(0, 157) + '...' : line;
   }
 
+  // Whether a failed chat request ends its turn: only the chat service's own refusal does, a 4xx whose JSON body names
+  // its error (orchestrator/server.py: a request it will not run, answered before the turn starts on its live trace).
+  // Any other failure (no response, a gateway's own page at its time limit: Firebase Hosting ends a request at 60 s, a
+  // 5xx) leaves the turn to its live trace, which the chat service ends with the answer or its error. Returns the error
+  // that ends the turn, or null.
+  function endingFailure(status, body) {
+    var error = body && typeof body === 'object' ? body.error : null;
+    return status >= 400 && status < 500 && typeof error === 'string' && error ? error : null;
+  }
+
   // A turn after its retry came back. ``turn``: {reply, check} as shown. ``retried``: the chat's answer to the same
   // question asked with retry:true ({reply, check}), or null when it did not come back. Only a reply whose check says
   // the retry ran (state retried) takes the turn's place: its answer, keeping what the engine's first answer was
@@ -514,6 +524,7 @@
     renderAsks: renderAsks,
     renderAssistantTurn: renderAssistantTurn,
     renderCheck: renderCheck,
+    endingFailure: endingFailure,
     turnCheck: turnCheck,
     renderExecutionBadge: renderExecutionBadge,
     renderMarkdown: renderMarkdown,

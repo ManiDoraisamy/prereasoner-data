@@ -1211,6 +1211,48 @@ def test_text_dates_are_typed_when_the_workbook_loads() -> None:
     assert prepared.typed == typed and all(prepared.catalog.tables[0].days[0])
 
 
+def test_dates_typed_on_one_tab_compile_that_tab_alone_again() -> None:
+    """Once the workbook's text dates are typed, only a tab holding a typed text is compiled again (compile_workbook's
+    before, grid.reads_typed): every other tab's model is the first compile's own object, and the workbook's model is
+    the one a whole second compile gives. prepare compiles the dated tab twice and the other once, in its two
+    program_compile spans."""
+    import engine.sheet as sheet
+    from engine import request_timing
+    months = {"Mar": "o03", "Jun": "o06"}
+    rows = [["Shipped", "Amount"], ["Mar 5 2024", 10.0], ["Jun 17 2024", 20.0], ["Mar 30 2023", 5.0]]
+    stock_tab = {"name": "Stock", "rows": [["Item", "Count"], ["Pens", 4.0], ["Ink", 7.0], ["Paper", 2.0]]}
+
+    def rule(name, question, state):
+        if name.startswith("c"):
+            return {"date": 0.95}
+        if name.startswith("s"):
+            return {}
+        word = question["instructions"].split('"')[1]
+        return {months[word]: 0.9} if word in months else {NONE: 0.9}
+    workbook = _workbook(rows, more=[stock_tab])
+    first = compile_workbook(workbook)
+    typed = _with_transport(FakeTransport(rule), lambda: typed_dates(Catalog.from_model(first)))
+    assert typed == {"Mar 5 2024": "2024-03-05", "Jun 17 2024": "2024-06-17", "Mar 30 2023": "2023-03-30"}, typed
+    again = compile_workbook(workbook, typed, before=first)
+    assert again.tabs[1] is first.tabs[1] and again.tabs[0] is not first.tabs[0]
+    assert again == compile_workbook(workbook, typed) and again != first
+    assert Catalog.from_model(again).tables[0].days[0] == ["2024-03-05", "2024-06-17", "2023-03-30"]
+    assert compile_workbook(workbook, {}, before=first).tabs == first.tabs, "nothing typed: every tab as it was"
+    compiled = []
+    held = sheet.compile_tab
+    sheet.compile_tab = lambda tab, typed=None: compiled.append(tab.name) or held(tab, typed)
+    token = request_timing.begin("test-dates-retyped")
+    try:
+        _use_fake_reader()
+        prepared = _with_transport(FakeTransport(rule), lambda: prepare(workbook))
+        compiles = request_timing._CTX.get().counters.get("program_compile_n")
+    finally:
+        request_timing.end(token)
+        sheet.compile_tab = held
+    assert compiled == ["Orders", "Stock", "Orders"] and compiles == 2, (compiled, compiles)
+    assert prepared.typed == typed and all(prepared.catalog.tables[0].days[0])
+
+
 def test_digit_dates_ask_the_order_only_when_the_column_never_shows_it() -> None:
     rows = [["When", "Amount"], ["01/02/2024 12:00:00 AM", 1.0], ["03/04/2024 12:00:00 AM", 2.0], ["05/06/2024 12:00:00 AM", 3.0]]
     transport = FakeTransport(lambda name, question, state: {"date": 0.9} if name.startswith("c") else {"day": 0.8} if name == "order" else {})
@@ -1397,6 +1439,85 @@ def test_a_questions_encoding_runs_before_a_background_encoding() -> None:
     assert len(reader.cache) == 3 * stock.KEEP_CHUNK + 2
 
 
+def test_a_questions_texts_never_wait_behind_a_background_encoding_on_the_endpoint() -> None:
+    """On the endpoint (Gemini Embedding 2, a remote source) every chunk went to one first-in-first-out pool of
+    REMOTE_CHUNKS, so a question asked while an upload's vectors were being read queued behind its chunks: the local
+    path's priority (test_a_questions_encoding_runs_before_a_background_encoding) did not hold. A question's own texts
+    are sent from its own thread on the endpoint's urgent lane, and a background chunk not yet sent that holds a text it
+    needs is taken back and sent with them; a chunk already being sent is waited on, never sent twice."""
+    import threading
+    from engine.compute import background
+
+    release, calls, lock = threading.Event(), [], threading.Lock()
+
+    class Endpoint(FakeBackbone):
+        local = False
+
+        def encode(self, texts, *, urgent=False):
+            with lock:
+                calls.append((urgent, texts[0].split()[0], len(texts)))
+            if not urgent:
+                release.wait(10)
+            return super().encode(texts)
+
+    reader = stock.StockReader(Endpoint())
+    chunks = [[f"up{at} {i}" for i in range(stock.KEEP_CHUNK)] for at in range(stock.REMOTE_CHUNKS + 2)]
+
+    def upload():
+        with background():
+            reader.encode([text for chunk in chunks for text in chunk])
+
+    thread = threading.Thread(target=upload)
+    thread.start()
+    deadline = time.time() + 10
+    while time.time() < deadline and len(calls) < stock.REMOTE_CHUNKS:
+        time.sleep(0.01)
+    assert len(calls) == stock.REMOTE_CHUNKS and not release.is_set(), calls
+    queued = chunks[-1][0]                          # a background chunk not yet sent
+    asked = reader.encode(["question total sales", "question east", queued])
+    assert asked.shape == (3, FakeBackbone.dim) and not release.is_set(), "answered while the background calls are held"
+    urgent = [call for call in calls if call[0]]
+    assert urgent == [(True, "question", 2 + stock.KEEP_CHUNK)], urgent
+    release.set()
+    thread.join(10)
+    assert not thread.is_alive()
+    sent = sorted(name for _urgent, name, _n in calls if name.startswith("up"))
+    assert sent == sorted(f"up{at}" for at in range(stock.REMOTE_CHUNKS + 1)), "each chunk sent once"
+    assert len(reader.cache) == (stock.REMOTE_CHUNKS + 2) * stock.KEEP_CHUNK + 2
+
+
+def test_a_questions_texts_go_to_the_endpoint_as_small_calls_at_once() -> None:
+    """A call's time grows with its texts, so a question's own texts (engine/llm.py embed(urgent=True)) are spread over
+    the urgent lane's calls, EMBED_URGENT_TEXTS at least and EMBED_TEXTS at most a call, and come back in their order;
+    a background encoding keeps calls of EMBED_TEXTS."""
+    from engine import config as engine_config
+    from engine import llm
+
+    sent = []
+
+    def transport(texts):
+        sent.append(len(texts))
+        return np.asarray([[float(len(text)), 1.0] + [0.0] * (engine_config.VECTORS_DIMENSIONS - 2) for text in texts], dtype=np.float32)
+
+    held = llm.EMBED_TRANSPORT
+    llm.EMBED_TRANSPORT = transport
+    try:
+        texts = [f"phrase {'x' * at}" for at in range(34)]
+        vectors = llm.embed(texts, urgent=True)
+        assert sorted(sent) == sorted([llm.EMBED_URGENT_TEXTS] * 3 + [34 - 3 * llm.EMBED_URGENT_TEXTS]), sent
+        expected = np.asarray([[float(len(text)), 1.0] for text in texts])
+        expected /= np.linalg.norm(expected, axis=1, keepdims=True)
+        assert np.allclose(vectors[:, :2], expected), "rows in the texts' order"
+        sent.clear()
+        llm.embed([f"cell {at}" for at in range(1000)], urgent=True)
+        assert sent == [llm.EMBED_TEXTS] * 20, "a question's large read: calls of EMBED_TEXTS at most"
+        sent.clear()
+        llm.embed(texts)
+        assert sent == [34], "a background encoding: calls of EMBED_TEXTS"
+    finally:
+        llm.EMBED_TRANSPORT = held
+
+
 def test_the_model_worker_runs_on_the_threads_its_process_set() -> None:
     """The worker set torch's thread count to the machine's CPUs when it started, over the count its process had set:
     the keep gate's three set processes (--threads 6 each) took a 32-CPU build machine's 32 apiece and ran ten times
@@ -1491,6 +1612,8 @@ def test_a_texts_vector_is_computed_at_one_shape_whatever_is_read_beside_it() ->
 
 
 TESTS = [
+    test_a_questions_texts_never_wait_behind_a_background_encoding_on_the_endpoint,
+    test_a_questions_texts_go_to_the_endpoint_as_small_calls_at_once,
     test_the_model_worker_runs_on_the_threads_its_process_set,
     test_the_reading_and_the_choice_read_a_small_workbook_whole,
     test_a_workbook_too_large_to_show_whole_is_shown_in_the_columns_its_readings_read,
@@ -1505,7 +1628,7 @@ TESTS = [
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_engine_alone,
     test_a_failed_call_reaches_the_caller,
-    test_a_batch_another_run_is_writing_is_read_to_its_last_whole_line, test_packing_a_batch_again_keeps_what_was_packed, test_text_dates_are_typed_when_the_workbook_loads, test_digit_dates_ask_the_order_only_when_the_column_never_shows_it,
+    test_a_batch_another_run_is_writing_is_read_to_its_last_whole_line, test_packing_a_batch_again_keeps_what_was_packed, test_text_dates_are_typed_when_the_workbook_loads, test_dates_typed_on_one_tab_compile_that_tab_alone_again, test_digit_dates_ask_the_order_only_when_the_column_never_shows_it,
     test_months_under_a_years_heading_are_read_and_are_no_values, test_a_run_of_months_is_the_range_between_its_ends, test_two_years_under_between_are_one_range,
     test_the_dev_replay_runs_from_a_clean_clone,
     test_a_questions_encoding_runs_before_a_background_encoding, test_a_question_waiting_on_texts_in_flight_raises_their_job,

@@ -85,6 +85,7 @@ STORED_PER_CONVERSATION = 64
 # The request database's table of the request's distinct text cells and their bge-m3 vectors (RequestDatabase.hold_words,
 # word_vectors): engine/relations.py reads keys between the request's tables by meaning through it.
 INPUT_WORDS = "input_words"
+INPUT_WORDS_SOURCE = "input_words_source"     # the one vector source (engine/program/stock.py vector_identity) input_words' vectors are of
 # A joined column's mapping: one table per column and kind, "<source table>_<column>-<target table>_<column>" (mapping_name),
 # each listed in the _mappings catalog (RequestDatabase.replace_mapping). A column of the request's tables mapped into
 # the knowledgebase holds each cell's entity (engine/knowledge_bridges.py); a key into another request table holds each
@@ -765,6 +766,7 @@ class RequestDatabase:
     def _words_table(self):
         if not self._words:
             self.connection.execute(f'CREATE TABLE IF NOT EXISTS main.{_q(INPUT_WORDS)} ("text" TEXT PRIMARY KEY, "vector" BLOB)')
+            self.connection.execute(f'CREATE TABLE IF NOT EXISTS main.{_q(INPUT_WORDS_SOURCE)} ("source" TEXT NOT NULL)')
             self._words = True
 
     def hold_words(self, tables):
@@ -785,19 +787,26 @@ class RequestDatabase:
 
     def word_vectors(self, texts):
         """The unit vectors of ``texts`` (float32 rows, in order) from the deployment's source: those input_words holds,
-        the rest encoded (WORD_ENCODER: the stock reader's) and held there. A held vector of another width is another
-        source's (a request database kept before the source changed) and is encoded again."""
-        from engine.program.stock import stock_reader
+        the rest encoded (WORD_ENCODER: the stock reader's) and held there. The vectors held are of the source
+        input_words_source names (engine/program/stock.py vector_identity); a request database kept before the source
+        changed (another model, width, task or cut) has them all encoded again. A width alone told the sources apart
+        before: a vector of the same width under another task was read as this source's."""
+        from engine.program.stock import vector_identity
         self._words_table()
+        source = vector_identity()
+        if self.connection.execute(f'SELECT "source" FROM main.{_q(INPUT_WORDS_SOURCE)}').fetchall() != [(source,)]:
+            self.connection.execute(f'UPDATE main.{_q(INPUT_WORDS)} SET "vector" = NULL WHERE "vector" IS NOT NULL')
+            self.connection.execute(f'DELETE FROM main.{_q(INPUT_WORDS_SOURCE)}')
+            self.connection.execute(f'INSERT INTO main.{_q(INPUT_WORDS_SOURCE)} ("source") VALUES (?)', (source,))
+            self.connection.commit()
         texts = [str(text) for text in texts]
         distinct = list(dict.fromkeys(texts))
-        width = stock_reader().dim
         held = {}
         for start in range(0, len(distinct), 500):
             part = distinct[start:start + 500]
-            held.update((text, vector) for text, blob in self.connection.execute(
+            held.update((text, np.frombuffer(blob, dtype=np.float32)) for text, blob in self.connection.execute(
                 f'SELECT "text", "vector" FROM main.{_q(INPUT_WORDS)} WHERE "vector" IS NOT NULL AND "text" IN ({",".join("?" * len(part))})',
-                part).fetchall() for vector in (np.frombuffer(blob, dtype=np.float32),) if vector.size == width)
+                part).fetchall())
         missing = [text for text in distinct if text not in held]
         if missing:
             with request_timing.span("input_words"):
@@ -1720,13 +1729,20 @@ def vectors_key(tables) -> str:
 
 
 def vectors_version() -> str:
-    """The record format and the deployment's vector source (engine/program/stock.py vector_name), with a local
-    model's pinned files (weights_manifest.json base_models): vectors of another source are encoded again."""
+    """The record format and the deployment's vector source (engine/program/stock.py vector_identity: its name, and how
+    an outside source is asked), with a local model's pinned files (weights_manifest.json base_models): vectors of
+    another source are encoded again."""
+    from engine.program.stock import vector_identity, vector_name
+    return _vectors_version(vector_name(), vector_identity())
+
+
+@functools.cache
+def _vectors_version(name: str, identity: str) -> str:
+    """vectors_version of the source ``name`` asked as ``identity``, the runtime bundle's manifest read once (as
+    workbook_version reads it), where every question's read of a sheet's stored vectors read and parsed it again."""
     from engine.config import DATA_DIR
-    from engine.program.stock import vector_name
-    name = vector_name()
     manifest = json.loads((Path(DATA_DIR) / "weights_manifest.json").read_text(encoding="utf-8"))
-    pinned = json.dumps({"source": name, "files": manifest.get("base_models", {}).get(name)}, sort_keys=True)
+    pinned = json.dumps({"source": identity, "files": manifest.get("base_models", {}).get(name)}, sort_keys=True)
     return f"vectors|{VECTORS_FORMAT}|{hashlib.sha256(pinned.encode('utf-8')).hexdigest()[:16]}"
 
 

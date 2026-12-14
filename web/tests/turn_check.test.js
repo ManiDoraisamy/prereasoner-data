@@ -132,4 +132,15 @@ const traces = [
 assert.strictEqual(R.turnCheck(traces).level, 'very_likely_wrong');
 assert.strictEqual(R.turnCheck([{jobId: 't_0', engine: {}}]), null);
 
+// A failed chat request ends its turn only when the chat service refused it (a 4xx with its JSON error); any other
+// failure leaves the turn to its live trace: Firebase Hosting answers its own page at its 60 s cut while the turn runs
+// on (a first question on a large workbook took 70 s and Excel showed it failed while its answer was stored).
+assert.strictEqual(R.endingFailure(413, {error: 'request too large'}), 'request too large');
+assert.strictEqual(R.endingFailure(401, {error: 'sign in required'}), 'sign in required');
+assert.strictEqual(R.endingFailure(504, null), null, "a gateway's page at its time limit");
+assert.strictEqual(R.endingFailure(504, {error: 'chat request timed out'}), null, 'a 5xx: the trace ends the turn');
+assert.strictEqual(R.endingFailure(502, {}), null);
+assert.strictEqual(R.endingFailure(404, null), null, 'a 4xx without the service\'s own error');
+assert.strictEqual(R.endingFailure(400, {error: ''}), null);
+
 console.log('turn check: ok');

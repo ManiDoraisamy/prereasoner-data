@@ -38,35 +38,84 @@ def _kind_group(kind: str) -> str:
     return V_NUMBER if kind in (V_NUMBER, V_ERROR, V_MARKER) else V_DATE if kind in (V_DATE, V_PERIOD) else V_TEXT
 
 
-def _under_columns(grid: Grid, row: int, below: list[int]) -> dict[str, float]:
-    """What the line says against the columns under it: a name stands over cells of another kind, and its words do not come back in them."""
-    line = grid.rows[row]
-    covered = breaks = over_typed = repeats = over_text = digits_under = 0
-    own_length = under_length = 0.0
-    for c, cell in line.items():
-        cells = [grid.rows[x][c] for x in below if c in grid.rows[x]]
-        if not cells:
-            continue
-        covered += 1
-        kinds = Counter(_kind_group(under.kind) for under in cells)
-        top = min(kinds, key=lambda k: (-kinds[k], k))
-        if _kind_group(cell.kind) != top:
-            breaks += 1
-        if cell.kind == V_TEXT:
-            if top != V_TEXT:
-                over_typed += 1
-            else:
-                over_text += 1
-                words = [len(str(under.value)) for under in cells if under.kind == V_TEXT]
-                if words:
-                    own_length += len(str(cell.value))
-                    under_length += sum(words) / len(words)
-                    digits_under += sum(1 for under in cells if under.kind == V_TEXT and str(under.value).translate(_DIGIT) != str(under.value)) * 2 >= len(words) and str(cell.value).translate(_DIGIT) == str(cell.value)
-            if any(under.kind == V_TEXT and under.value == cell.value for under in cells):
-                repeats += 1
-    size = max(1, len(line))
-    return {"covered_share": covered / size, "kind_break_share": breaks / size, "text_over_typed": over_typed, "text_over_typed_share": over_typed / size, "text_repeats_below": repeats / size, "text_over_text": over_text, "digits_under_text": digits_under,
-            "length_against_below": own_length / under_length if under_length else 1.0}
+_GROUPS = (V_NUMBER, V_DATE, V_TEXT)
+_GROUP_AT = {V_NUMBER: 0, V_ERROR: 0, V_MARKER: 0, V_DATE: 1, V_PERIOD: 1}     # a kind's place in _GROUPS (_kind_group); any other kind is text
+
+
+class _Below:
+    """The cells of the lines under a line, column by column, kept as the line moves down the tab (one line joins at the
+    foot, one leaves at the top): how many of each kind group (_GROUPS), and of the text cells how many, their summed
+    length, how many hold a digit, and their values."""
+
+    def __init__(self, grid: Grid):
+        self.grid = grid
+        self.kinds: dict[int, list[int]] = {}
+        self.texts: dict[int, list[int]] = {}
+        self.values: dict[int, Counter] = {}
+
+    def move(self, row: int, step: int) -> None:
+        """Line row joins the lines under (step 1) or leaves them (step -1)."""
+        for c, cell in self.grid.rows[row].items():
+            kinds = self.kinds.get(c)
+            if kinds is None:
+                kinds = self.kinds[c] = [0, 0, 0]
+            kinds[_GROUP_AT.get(cell.kind, 2)] += step
+            if cell.kind == V_TEXT:
+                text = str(cell.value)
+                texts = self.texts.get(c)
+                if texts is None:
+                    texts = self.texts[c] = [0, 0, 0]
+                    self.values[c] = Counter()
+                texts[0] += step
+                texts[1] += step * len(text)
+                texts[2] += step * (text.translate(_DIGIT) != text)
+                values = self.values[c]
+                values[cell.value] += step
+                if not values[cell.value]:
+                    del values[cell.value]
+
+    def against(self, row: int) -> dict[str, float]:
+        """What line row says against the columns under it: a name stands over cells of another kind, and its words do
+        not come back in them."""
+        line = self.grid.rows[row]
+        covered = breaks = over_typed = repeats = over_text = digits_under = 0
+        own_length = under_length = 0.0
+        for c, cell in line.items():
+            kinds = self.kinds.get(c)
+            if kinds is None or not any(kinds):
+                continue
+            covered += 1
+            top = min((-n, group) for group, n in zip(_GROUPS, kinds) if n)[1]
+            if _kind_group(cell.kind) != top:
+                breaks += 1
+            if cell.kind == V_TEXT:
+                if top != V_TEXT:
+                    over_typed += 1
+                else:
+                    over_text += 1
+                    texts = self.texts.get(c)
+                    if texts is not None and texts[0]:
+                        own_length += len(str(cell.value))
+                        under_length += texts[1] / texts[0]
+                        digits_under += texts[2] * 2 >= texts[0] and str(cell.value).translate(_DIGIT) == str(cell.value)
+                if cell.value in self.values.get(c, ()):
+                    repeats += 1
+        size = max(1, len(line))
+        return {"covered_share": covered / size, "kind_break_share": breaks / size, "text_over_typed": over_typed, "text_over_typed_share": over_typed / size, "text_repeats_below": repeats / size, "text_over_text": over_text, "digits_under_text": digits_under,
+                "length_against_below": own_length / under_length if under_length else 1.0}
+
+
+def _shared(here: dict, there: dict) -> tuple[int, int]:
+    """How many columns two lines both fill, and in how many of those their cells are of one kind."""
+    if len(there) < len(here):
+        here, there = there, here
+    shared = alike = 0
+    for c, cell in here.items():
+        other = there.get(c)
+        if other is not None:
+            shared += 1
+            alike += cell.kind == other.kind
+    return shared, alike
 
 
 def _text_shape(grid: Grid, row: int) -> dict[str, float]:
@@ -89,6 +138,10 @@ def line_features(facts: dict[int, LineFacts], grid: Grid) -> dict[int, dict[str
     common = Counter(f.filled for f in facts.values())
     usual = min(common, key=lambda n: (-common[n], n)) if common else 1
     out: dict[int, dict[str, float]] = {}
+    below = _Below(grid)      # the _BELOW lines under the line: rows[at + 1:at + 1 + _BELOW]
+    for x in rows[1:1 + _BELOW]:
+        below.move(x, 1)
+    pair = (0, 0)             # _shared between the line and the one before it, read when that one was the line
     for at, r in enumerate(rows):
         f = facts[r]
         before = facts[rows[at - 1]] if at else None
@@ -96,17 +149,16 @@ def line_features(facts: dict[int, LineFacts], grid: Grid) -> dict[int, dict[str
         labels = f.text + f.date + f.period + (f.number - f.real_figures)
         same_columns = same_kinds = prev_columns = prev_kinds = next_text = 0.0
         here = grid.rows[r]
-        if after is not None:
-            under = grid.rows[after.row]
-            shared = [c for c in here if c in under]
-            same_columns = len(shared) / max(len(here), len(under))
-            same_kinds = sum(1 for c in shared if here[c].kind == under[c].kind) / max(1, len(here))
-            next_text = after.text / after.filled
         if before is not None:
             over = grid.rows[before.row]
-            shared = [c for c in here if c in over]
-            prev_columns = len(shared) / max(len(here), len(over))
-            prev_kinds = sum(1 for c in shared if here[c].kind == over[c].kind) / max(1, len(here))
+            prev_columns = pair[0] / max(len(here), len(over))
+            prev_kinds = pair[1] / max(1, len(here))
+        if after is not None:
+            under = grid.rows[after.row]
+            pair = _shared(here, under)
+            same_columns = pair[0] / max(len(here), len(under))
+            same_kinds = pair[1] / max(1, len(here))
+            next_text = after.text / after.filled
         blank_above = r - before.row - 1 if before is not None else r - 1
         out[r] = {
             "filled": f.filled, "text": f.text, "real_figures": f.real_figures, "year_or_index": f.number - f.real_figures, "date": f.date, "period": f.period, "error": f.error, "marker": f.marker,
@@ -123,8 +175,12 @@ def line_features(facts: dict[int, LineFacts], grid: Grid) -> dict[int, dict[str
             "prev_same_columns": prev_columns, "prev_same_kinds": prev_kinds, "gap_after_figures": float(f.gap_above and before is not None and before.real_figures > 0),
             "rule_above": float(r - 1 in grid.rule_lines), "rule_below": float(r + 1 in grid.rule_lines), "blank_rows_above": min(blank_above, 8), "next_text_share": next_text,
             "next_denser": after.filled / f.filled if after else 0.0, "columns_used": min(width, 64), "filled_against_common": f.filled / usual,
-            **_under_columns(grid, r, rows[at + 1:at + 1 + _BELOW]), **_text_shape(grid, r),
+            **below.against(r), **_text_shape(grid, r),
         }
+        if after is not None:
+            below.move(after.row, -1)
+            if at + 1 + _BELOW < len(rows):
+                below.move(rows[at + 1 + _BELOW], 1)
     return out
 
 

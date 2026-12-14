@@ -42,16 +42,30 @@ function token() {
   return getIdToken(auth.currentUser);
 }
 
-// `answered`: HTTP statuses the caller handles itself; their body comes back with its `status`.
+// `answered`: HTTP statuses the caller handles itself; their body comes back with its `status`. A failed request's
+// error says whether it ends its turn (`ends`, renderer.endingFailure): the chat service's own refusal does; any other
+// failure leaves a chat turn to its live trace (finishedFromTrace).
 async function api(path, body, answered = []) {
   const response = await fetch(path, {
     method: 'POST', headers: {'Content-Type': 'application/json', Authorization: `Bearer ${await token()}`},
     body: JSON.stringify(body)
   });
-  const data = await response.json().catch(() => ({}));
+  const data = await response.json().catch(() => null);
   if (answered.includes(response.status)) return {...data, status: response.status};
-  if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
-  return data;
+  if (!response.ok) {
+    const failure = new Error(renderer.endingFailure(response.status, data) || data?.error || `Request failed (${response.status}).`);
+    failure.ends = Boolean(renderer.endingFailure(response.status, data));
+    throw failure;
+  }
+  return data || {};
+}
+
+// A chat request that failed without ending its turn: Firebase Hosting ends a request at 60 s while the turn runs on,
+// and the chat service ends it on the live trace with the answer or its error (a first question on a large workbook
+// took 70 s and was shown as failed while its answer was stored). Errors raised before any request was answered end
+// the turn as before.
+function finishedFromTrace(error) {
+  return error.ends === false || error instanceof TypeError || /timed out|network|failed to fetch/i.test(error.message);
 }
 
 // Upload once (2026-10-02): the workbook goes to the conversation before its first question and when it
@@ -239,15 +253,27 @@ async function retryTurn(turn) {
   let retried = null;
   turn.retrying = true;
   repaint();
+  // The retry is a turn of its own on the live trace, finished from it as a question is when its request fails.
+  const turnId = crypto.randomUUID().replaceAll('-', '');
+  const stream = awaitStream(turnId);
   try {
-    const response = await api('/chat', {
-      message: turn.question, history: renderer.historyBefore(state.history, turn.question, turn.reply),
-      conversation_id: conversation, source_hash: state.sourceHash, active_sheet: await readActiveSheet(), retry: true
-    }, [409]);
+    let response;
+    try {
+      response = await api('/chat', {
+        message: turn.question, history: renderer.historyBefore(state.history, turn.question, turn.reply),
+        conversation_id: conversation, source_hash: state.sourceHash, active_sheet: await readActiveSheet(), retry: true,
+        turnId
+      }, [409]);
+    } catch (error) {
+      if (!finishedFromTrace(error)) throw error;
+      response = await stream.promise;
+    }
     if (response && response.reply && !response.error) {
       retried = {reply: response.reply, check: renderer.turnCheck(response.traces), reasoning: mapReasoning(response)};
     }
   } catch (_) { /* the turn keeps its answer; its mark says the retry did not finish */ }
+  stream.cancel();
+  stream.promise.catch(() => {});
   turn.retrying = false;
   if (state.conversationId !== conversation || !state.turns.includes(turn)) return;   // a new chat by now
   const now = renderer.revisedTurn(was, retried);
@@ -314,7 +340,7 @@ async function ask(question) {
         state.sourceHash = '';
         await syncWorkbook(question, workbook.tables, print);
         response = await chat();
-      } else if (error instanceof TypeError || /timed out|network|failed to fetch/i.test(error.message)) {
+      } else if (finishedFromTrace(error)) {
         response = await streamResult.promise;
       } else { streamResult.cancel(); throw error; }
     }

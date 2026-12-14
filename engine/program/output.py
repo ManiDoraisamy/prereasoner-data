@@ -601,7 +601,7 @@ def _criteria(catalog: Catalog, where: tuple[Condition, ...]) -> list[str] | Non
         if isinstance(condition, Equals):
             table = catalog.table(condition.column.table)
             range_ = _range(table, condition.column.position)
-            value = f"{condition.value:g}" if isinstance(condition.value, (int, float)) else '"' + _value_words(catalog, condition.column, condition.value).replace('"', '""') + '"'
+            value = number_text(condition.value) if isinstance(condition.value, (int, float)) else '"' + _value_words(catalog, condition.column, condition.value).replace('"', '""') + '"'
             out.extend((range_, value))
         elif isinstance(condition, Contains):
             table = catalog.table(condition.column.table)
@@ -612,7 +612,7 @@ def _criteria(catalog: Catalog, where: tuple[Condition, ...]) -> list[str] | Non
         elif isinstance(condition, Compare):
             table = catalog.table(condition.column.table)
             op = "<>" if condition.op == NE else condition.op
-            out.extend((_range(table, condition.column.position), f'"{op}{condition.number:g}"'))
+            out.extend((_range(table, condition.column.position), f'"{op}{number_text(condition.number)}"'))
         elif isinstance(condition, InPeriod) and condition.span.start is not None:
             table = catalog.table(condition.column.table)
             range_ = _range(table, condition.column.position)
@@ -622,7 +622,7 @@ def _criteria(catalog: Catalog, where: tuple[Condition, ...]) -> list[str] | Non
             out.extend((range_, f'">={condition.first}"', range_, f'"<={condition.last}"'))
         elif isinstance(condition, Between):
             range_ = _range(catalog.table(condition.column.table), condition.column.position)
-            out.extend((range_, f'">={condition.low:g}"', range_, f'"<={condition.high:g}"'))
+            out.extend((range_, f'">={number_text(condition.low)}"', range_, f'"<={number_text(condition.high)}"'))
         elif isinstance(condition, IsBlank):
             table = catalog.table(condition.column.table)
             out.extend((_range(table, condition.column.position), '"<>"' if condition.filled else '""'))
@@ -693,10 +693,10 @@ def _filter_array(catalog: Catalog, where: tuple[Condition, ...]) -> str | None:
         if isinstance(condition, (Equals, Compare, Between, Contains, InPeriod, InYears, IsBlank)):
             range_ = _range(catalog.table(condition.column.table), condition.column.position)
         if isinstance(condition, Equals):
-            value = f"{condition.value:g}" if isinstance(condition.value, (int, float)) else '"' + _value_words(catalog, condition.column, condition.value).replace('"', '""') + '"'
+            value = number_text(condition.value) if isinstance(condition.value, (int, float)) else '"' + _value_words(catalog, condition.column, condition.value).replace('"', '""') + '"'
             tests.append(f"({range_}={value})")
         elif isinstance(condition, Compare):
-            tests.append(f"({range_}{_VERDICT_FORMULA[condition.op]}{condition.number:g})")
+            tests.append(f"({range_}{_VERDICT_FORMULA[condition.op]}{number_text(condition.number)})")
         elif isinstance(condition, Contains):
             tests.append(f'ISNUMBER(SEARCH("{condition.text}",{range_}))')
         elif isinstance(condition, InPeriod) and condition.span.start is not None:
@@ -704,7 +704,7 @@ def _filter_array(catalog: Catalog, where: tuple[Condition, ...]) -> str | None:
         elif isinstance(condition, InYears):
             tests.append(f"({range_}>={condition.first})*({range_}<={condition.last})")
         elif isinstance(condition, Between):
-            tests.append(f"({range_}>={condition.low:g})*({range_}<={condition.high:g})")
+            tests.append(f"({range_}>={number_text(condition.low)})*({range_}<={number_text(condition.high)})")
         elif isinstance(condition, IsBlank):
             tests.append(f'({range_}{"<>" if condition.filled else "="}"")')
         else:

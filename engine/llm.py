@@ -37,6 +37,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import math
 import threading
 import time
 import http.client
@@ -263,7 +264,14 @@ DECISIONS_TRANSPORT = _post_decisions
 
 EMBED_ENDPOINT = "https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/publishers/google/models/{model}:batchEmbedContents"
 EMBED_TEXTS = 50                 # texts one call holds (the endpoint takes 100 at most)
-EMBED_CONCURRENT = 8             # calls a process has in flight at once
+EMBED_CONCURRENT = 8             # a background encoding's calls a process has in flight at once
+# A question's own texts (``embed(..., urgent=True)``) go on a pool of their own, which no background call enters, so a
+# question's phrases never queue behind an upload's vectors; and as several small calls at once, since a call's time
+# grows with its texts (2026-12-14, the global endpoint: 5 texts 0.37 s, 40 texts 1.1 s; a question's 34 phrases 0.86 s
+# in one call, 0.33 s as calls of 5, 0.41 s as calls of 9). Spread over the pool's calls, EMBED_URGENT_TEXTS at least
+# and EMBED_TEXTS at most a call.
+EMBED_URGENT_TEXTS = 9
+EMBED_URGENT_CONCURRENT = 8
 EMBED_CHARACTERS = 512           # characters of a text read
 EMBED_TASK = "task: sentence similarity | query: "     # Gemini Embedding 2's symmetric similarity task, as documented
 # The endpoint reads about 100 texts a second for the project whatever the calls' size or number in flight (25 to 100
@@ -271,8 +279,15 @@ EMBED_TASK = "task: sentence similarity | query: "     # Gemini Embedding 2's sy
 # and 7 s beside 31 others. A stalled call is sent again; 429 and 5xx on the same budget.
 EMBED_TIMEOUT_SECONDS = 30.0
 EMBED_ATTEMPTS = 4
-_EMBED_POOL = None
+_EMBED_POOLS = {}                # urgent -> the process's pool of embedding calls
 _EMBED_POOL_LOCK = threading.Lock()
+
+
+def embed_identity() -> str:
+    """What makes two of embed's vectors alike beyond the model and width: the task they are asked under and the
+    characters of a text read. A vector held under another is another source's (engine/program/stock.py
+    vector_identity)."""
+    return json.dumps({"task": EMBED_TASK, "characters": EMBED_CHARACTERS}, sort_keys=True)
 
 
 def embed_payload(texts: list[str]) -> bytes:
@@ -304,22 +319,29 @@ def _post_embed(texts: list[str]):
 EMBED_TRANSPORT = _post_embed
 
 
-def embed(texts: list[str]):
-    """The unit vectors of ``texts`` from Gemini Embedding 2, [len(texts), VECTORS_DIMENSIONS] float32 in their order:
-    the distinct texts EMBED_TEXTS a call, EMBED_CONCURRENT calls of the process in flight at once. Raises
-    LLMUnavailable and nothing else."""
-    import numpy as np
+def _embed_pool(urgent: bool):
     from concurrent.futures import ThreadPoolExecutor
 
-    global _EMBED_POOL
+    with _EMBED_POOL_LOCK:
+        if urgent not in _EMBED_POOLS:
+            _EMBED_POOLS[urgent] = ThreadPoolExecutor(max_workers=EMBED_URGENT_CONCURRENT if urgent else EMBED_CONCURRENT,
+                                                      thread_name_prefix="embed-urgent" if urgent else "embed")
+        return _EMBED_POOLS[urgent]
+
+
+def embed(texts: list[str], *, urgent: bool = False):
+    """The unit vectors of ``texts`` from Gemini Embedding 2, [len(texts), VECTORS_DIMENSIONS] float32 in their order:
+    the distinct texts EMBED_TEXTS a call, EMBED_CONCURRENT calls of the process in flight at once; a question's own
+    (``urgent``) on their own pool, spread over its EMBED_URGENT_CONCURRENT calls. A text's vector does not depend on
+    the call it is sent in. Raises LLMUnavailable and nothing else."""
+    import numpy as np
+
     distinct = list(dict.fromkeys(texts))
     if not distinct:
         return np.zeros((0, config.VECTORS_DIMENSIONS), np.float32)
-    with _EMBED_POOL_LOCK:
-        if _EMBED_POOL is None:
-            _EMBED_POOL = ThreadPoolExecutor(max_workers=EMBED_CONCURRENT, thread_name_prefix="embed")
-    calls = [distinct[start:start + EMBED_TEXTS] for start in range(0, len(distinct), EMBED_TEXTS)]
-    parts = list(_EMBED_POOL.map(EMBED_TRANSPORT, calls)) if len(calls) > 1 else [EMBED_TRANSPORT(calls[0])]
+    size = min(EMBED_TEXTS, max(EMBED_URGENT_TEXTS, math.ceil(len(distinct) / EMBED_URGENT_CONCURRENT))) if urgent else EMBED_TEXTS
+    calls = [distinct[start:start + size] for start in range(0, len(distinct), size)]
+    parts = list(_embed_pool(urgent).map(EMBED_TRANSPORT, calls)) if len(calls) > 1 else [EMBED_TRANSPORT(calls[0])]
     vectors = np.concatenate(parts).astype(np.float32)
     vectors /= np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-12)
     row = {text: at for at, text in enumerate(distinct)}
@@ -417,6 +439,14 @@ def unanswered() -> int:
         return _UNANSWERED[0]
 
 
+def _probability(name: str, value) -> float:
+    """A probability the Decisions API answered: a finite number from 0 to 1, else the call is unanswered (a null, a
+    string, NaN or 1.7 raised TypeError or ValueError, or passed, where ``decide`` promises LLMUnavailable alone)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0.0 <= value <= 1.0:
+        raise LLMUnavailable(f"Decisions answer for {name} holds {value!r}, not a probability")
+    return float(value)
+
+
 def decide(state: dict, questions: dict) -> Decision:
     """One closed-choice call: ``questions`` maps a name to {"instructions", "criteria": {option: description}}.
     Returns each question's probabilities over exactly its options. Raises LLMUnavailable and nothing else, and counts
@@ -429,7 +459,7 @@ def decide(state: dict, questions: dict) -> Decision:
             probabilities = ((answer.get("answers") or {}).get(name) or {}).get("probabilities")
             if not isinstance(probabilities, dict) or set(probabilities) != set(question["criteria"]):
                 raise LLMUnavailable(f"Decisions answer for {name} does not hold its options")
-            fields[name] = {option: float(value) for option, value in probabilities.items()}
+            fields[name] = {option: _probability(name, value) for option, value in probabilities.items()}
     except LLMUnavailable:
         with _UNANSWERED_LOCK:
             _UNANSWERED[0] += 1

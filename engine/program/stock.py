@@ -21,7 +21,10 @@ other reader of text vectors reads them here (stock_reader().encode): the knowle
 A local model's encoding runs on the process's model worker (engine/compute.py), KEEP_CHUNK texts a job, at its
 caller's priority: a question's phrases are encoded before the next chunk of a background encoding, and a question
 that needs texts a background job is still to encode raises that job to its own priority rather than encoding them
-again. The endpoint's chunks are sent at once, each its calls side by side (engine/llm.py EMBED_CONCURRENT).
+again. The endpoint's background chunks are sent REMOTE_CHUNKS at once, each its calls side by side (engine/llm.py
+EMBED_CONCURRENT); a question's texts are sent from its own thread on the endpoint's urgent lane (engine/llm.py
+``embed(urgent=True)``), and a background chunk not yet sent that holds texts a question needs is taken back and sent
+with them.
 """
 from __future__ import annotations
 
@@ -32,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 
 from engine import config, request_timing
-from engine.compute import priority, worker
+from engine.compute import QUESTION, priority, worker
 from engine.named.names import CLOSED_HEADS, NONE
 from engine.named.reader import NamedReading, QuestionRead
 from engine.named.units import T_BAND, T_LINE, T_TABLE, T_VALUE, Target, UnitsConfig, bounded_targets
@@ -51,7 +54,7 @@ KEEP_CHUNK = 256           # texts a background encoding reads at a time, so a q
 TEXT_TOKENS = 32           # tokens of a text or phrase the backbone reads, and the most a text counts (text_tokens)
 ENCODE_BATCH = 64
 TOKEN_BYTES = 4            # a text's UTF-8 bytes a token stands for where no tokenizer counts them (GeminiVectors)
-REMOTE_CHUNKS = 4          # the endpoint's chunks a process encodes at once
+REMOTE_CHUNKS = 4          # the endpoint's background chunks a process encodes at once
 TABLE_COLUMNS_NAMED = 8    # a table with no tab name is read by its first columns' names
 SCORE_DIGITS = 4
 
@@ -127,9 +130,9 @@ class GeminiVectors:
         """A similarity on bge-m3's scale read on this source's: the map's inverse (a floor set on bge-m3)."""
         return np.interp(similarity, self.scale[1], self.scale[0])
 
-    def encode(self, texts: list[str]) -> np.ndarray:
+    def encode(self, texts: list[str], *, urgent: bool = False) -> np.ndarray:
         from engine import llm
-        return llm.embed(texts)
+        return llm.embed(texts, urgent=urgent)
 
     def text_tokens(self, texts: list[str]) -> list[int]:
         return [min(TEXT_TOKENS, 2 + math.ceil(len(text.encode("utf-8")) / TOKEN_BYTES)) for text in texts]
@@ -206,11 +209,12 @@ class BackboneVectors:
 class _Chunk:
     """Texts one encoding job reads, the vectors it found, and whether it is done."""
 
-    __slots__ = ("texts", "job", "vectors", "done", "error")
+    __slots__ = ("texts", "job", "taken", "vectors", "done", "error")
 
     def __init__(self, texts: list[str]):
         self.texts = texts
         self.job = None
+        self.taken = False         # a remote chunk a question took back from the background queue, to send itself
         self.vectors: dict[str, np.ndarray] = {}
         self.done = threading.Event()
         self.error: BaseException | None = None
@@ -236,20 +240,30 @@ class StockReader:
 
     def _encode_chunk(self, chunk: _Chunk) -> None:
         """One job: a chunk's texts encoded and kept."""
+        self._encode_chunks([chunk])
+
+    def _encode_chunks(self, chunks: list[_Chunk], urgent: bool = False) -> None:
+        """Chunks' texts encoded in one call of the source (a question's on the endpoint's urgent lane) and kept."""
+        texts = [text for chunk in chunks for text in chunk.texts]
         try:
-            vectors = self.source.encode(chunk.texts).astype(np.float16)
-            request_timing.count("stock_encoded", len(chunk.texts))
-            chunk.vectors = dict(zip(chunk.texts, vectors))
+            vectors = (self.source.encode(texts, urgent=True) if urgent else self.source.encode(texts)).astype(np.float16)
+            request_timing.count("stock_encoded", len(texts))
+            found = dict(zip(texts, vectors))
+            for chunk in chunks:
+                chunk.vectors = {text: found[text] for text in chunk.texts}
             with self._lock:
-                self.cache.update(chunk.vectors)
+                self.cache.update(found)
         except BaseException as error:              # noqa: BLE001 - handed to every waiter
-            chunk.error = error
+            for chunk in chunks:
+                chunk.error = error
         finally:
             with self._lock:
-                for text in chunk.texts:
-                    if self._flight.get(text) is chunk:
-                        del self._flight[text]
-            chunk.done.set()
+                for chunk in chunks:
+                    for text in chunk.texts:
+                        if self._flight.get(text) is chunk:
+                            del self._flight[text]
+            for chunk in chunks:
+                chunk.done.set()
 
     def encode(self, texts: list[str]) -> np.ndarray:
         """Unit vectors of texts, [len(texts), dim] float32, read through the cache (stored as float16)."""
@@ -269,14 +283,24 @@ class StockReader:
             for chunk in mine:
                 for text in chunk.texts:
                     self._flight[text] = chunk
-        for chunk in mine:
-            if self._remote is not None:
-                chunk.job = self._remote.submit(self._encode_chunk, chunk)
-            else:
-                chunk.job = worker().submit(lambda chunk=chunk: self._encode_chunk(chunk), at)
-        for chunk in theirs:
-            if chunk.job is not None and self._remote is None:
-                worker().raise_to(chunk.job, at)
+        if self._remote is not None and at == QUESTION:
+            # a question's texts never wait behind a background encoding: its own are sent from this thread on the
+            # endpoint's urgent lane, with any background chunk holding texts it needs that is not yet sent
+            with self._lock:
+                taken = [chunk for chunk in theirs if not chunk.taken and chunk.job is not None and chunk.job.cancel()]
+                for chunk in taken:
+                    chunk.taken = True
+            if mine or taken:
+                self._encode_chunks([*mine, *taken], urgent=True)
+        else:
+            for chunk in mine:
+                if self._remote is not None:
+                    chunk.job = self._remote.submit(self._encode_chunk, chunk)
+                else:
+                    chunk.job = worker().submit(lambda chunk=chunk: self._encode_chunk(chunk), at)
+            for chunk in theirs:
+                if chunk.job is not None and self._remote is None:
+                    worker().raise_to(chunk.job, at)
         for chunk in (*mine, *theirs):
             chunk.wait()
             found.update((text, chunk.vectors[text]) for text in chunk.texts if text in chunk.vectors)
@@ -365,6 +389,18 @@ def vector_name() -> str:
     return STOCK_BACKBONE if config.VECTORS == STOCK_BACKBONE else f"{config.VECTORS}/{config.VECTORS_DIMENSIONS}"
 
 
+def vector_identity() -> str:
+    """The deployment's vector source as every held vector is keyed by (engine/prepared.py vectors_version, a request's
+    input_words): vector_name, and for an outside source how a text is sent to it (engine/llm.py embed_identity). A
+    vector held under another identity is encoded again; one held under the same model and width but another task or
+    cut was served as this source's."""
+    name = vector_name()
+    if config.VECTORS == STOCK_BACKBONE:
+        return name
+    from engine import llm
+    return f"{name}|{llm.embed_identity()}"
+
+
 def stock_reader() -> StockReader:
     """The process's one stock reader, on the deployment's vector source (vector_source), made on first use (a model
     build touches process-wide torch state: one at a time)."""
@@ -376,5 +412,5 @@ def stock_reader() -> StockReader:
 
 
 __all__ = ["STOCK_BACKBONE", "STOCK_SCALE", "BackboneVectors", "GeminiVectors", "StockReader", "read_scale", "stock_reader",
-           "target_texts", "vector_name",
+           "target_texts", "vector_identity", "vector_name",
            "vector_source", "workbook_targets", "workbook_texts"]

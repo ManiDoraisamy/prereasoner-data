@@ -1249,7 +1249,47 @@ def test_a_served_reading_is_made_once_and_waited_for_by_the_same_question():
     prepared._READINGS.clear()
 
 
+
+def test_held_word_vectors_are_of_the_deployments_one_source():
+    """A request database holds the vectors of its text cells (input_words) and reads them again rather than encode
+    them. A vector of the same width was read as the deployment's though the source had changed under it: Gemini
+    Embedding 2 asked under another task, or reading fewer characters of a text, answers vectors of the same width
+    that do not compare with the source's. The source the vectors are of is held beside them (vector_identity: the
+    model, the width, how a text is asked), and under another every held vector is encoded again; the stored sheet
+    vectors are versioned by it too."""
+    from engine import config, llm
+    database = RequestDatabase(None)
+    calls = []
+
+    def encoder(texts):
+        calls.append(list(texts))
+        rows = np.ones((len(texts), config.VECTORS_DIMENSIONS), np.float32)
+        return rows / np.linalg.norm(rows, axis=1, keepdims=True)
+
+    held = prepared.WORD_ENCODER, llm.EMBED_TASK, llm.EMBED_CHARACTERS, config.VECTORS
+    try:
+        prepared.WORD_ENCODER, config.VECTORS = encoder, "gemini-embedding-2"
+        before = prepared.vectors_version()
+        assert database.word_vectors(["Ohio", "Iowa", "Ohio"]).shape == (3, config.VECTORS_DIMENSIONS)
+        database.word_vectors(["Iowa"])
+        assert calls == [["Ohio", "Iowa"]], "a held vector is read, not encoded"
+        llm.EMBED_TASK = "task: search result | query: "
+        database.word_vectors(["Iowa"])
+        assert calls[-1] == ["Iowa"], "the same width under another task: encoded again"
+        assert prepared.vectors_version() != before
+        database.word_vectors(["Ohio"])
+        assert calls[-1] == ["Ohio"], "every vector the other source encoded is encoded again"
+        database.word_vectors(["Ohio", "Iowa"])
+        assert len(calls) == 3
+        llm.EMBED_CHARACTERS = 256
+        database.word_vectors(["Ohio"])
+        assert calls[-1] == ["Ohio"], "reading fewer characters of a text is another source"
+    finally:
+        prepared.WORD_ENCODER, llm.EMBED_TASK, llm.EMBED_CHARACTERS, config.VECTORS = held
+        database.close()
+
 TESTS = [
+    test_held_word_vectors_are_of_the_deployments_one_source,
     test_a_prefetch_reads_the_question_as_the_requests_probe_will,
     test_a_question_starts_its_tables_preparations_beside_its_first_steps,
     test_a_background_preparation_prints_its_own_timing_line,

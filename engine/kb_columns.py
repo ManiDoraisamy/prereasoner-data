@@ -74,6 +74,8 @@ CHECK_CELLS = 128          # distinct cells the share is read on at most, a seed
 CHECK_FIRST = 32           # the first of them, which settle a share under CLEAR_BELOW or over CLEAR_ABOVE
 CLEAR_BELOW, CLEAR_ABOVE = 0.2, 0.8
 SEARCH_ROWS = 32_768       # rows of a table's word vectors one similarity product reads at a time
+SEARCH_CELLS = 512         # cells one similarity product reads at a time: a product, its negation and argpartition's
+                           # indices hold about 0.7 MB a cell, 3.7 GB for a column of 4,000 cells on an 8 GiB instance
 MEMO_CELLS = 200_000       # (table, cell) nearest words, and Decisions choices, a process keeps
 OPTIONS = 5                # a cell's nearest entities (canonical names) the Decisions API chooses among
 SEARCH_WORDS = 24          # a cell's nearest words its OPTIONS entities are drawn from
@@ -438,8 +440,8 @@ class KbColumns:
     def _top(self, cells: list[str], table: str) -> dict[str, list[tuple[str, str, float]]]:
         """Each cell's nearest words of ``table`` by meaning, nearest first, one a canonical name (the nearest of its
         surfaces), OPTIONS of them among its SEARCH_WORDS nearest: {cell: [(surface, canonical name, cosine)]}. Computed
-        once a process for a (table, cell), in single precision SEARCH_ROWS rows at a time; ties are broken by the
-        lower row."""
+        once a process for a (table, cell), in single precision SEARCH_CELLS cells and SEARCH_ROWS rows at a time (a
+        cell's similarities do not depend on the cells read beside it); ties are broken by the lower row."""
         held = self.words[table]
         with self._memo_lock:
             known = {cell: self._memo[(table, cell)] for cell in cells if (table, cell) in self._memo}
@@ -447,18 +449,22 @@ class KbColumns:
         if missing:
             from engine.program.stock import stock_reader
             surfaces, q, scale = held
-            queries = np.ascontiguousarray(stock_reader().encode(missing), dtype=np.float32)
-            values, indices = [], []
-            for start in range(0, len(surfaces), SEARCH_ROWS):
-                sims = (queries @ q[start:start + SEARCH_ROWS].astype(np.float32).T) * scale[start:start + SEARCH_ROWS]
-                take = min(SEARCH_WORDS, sims.shape[1])
-                index = np.argpartition(-sims, take - 1, axis=1)[:, :take] if take < sims.shape[1] else \
-                    np.tile(np.arange(sims.shape[1]), (len(sims), 1))
-                values.append(np.take_along_axis(sims, index, axis=1))
-                indices.append(index + start)
-            value, index = np.concatenate(values, axis=1), np.concatenate(indices, axis=1)
-            order = np.lexsort((index, -value), axis=1)[:, :SEARCH_WORDS]
-            value, index = np.take_along_axis(value, order, axis=1).tolist(), np.take_along_axis(index, order, axis=1).tolist()
+            encoded = np.ascontiguousarray(stock_reader().encode(missing), dtype=np.float32)
+            value, index = [], []
+            for first in range(0, len(missing), SEARCH_CELLS):
+                queries = encoded[first:first + SEARCH_CELLS]
+                values, indices = [], []
+                for start in range(0, len(surfaces), SEARCH_ROWS):
+                    sims = (queries @ q[start:start + SEARCH_ROWS].astype(np.float32).T) * scale[start:start + SEARCH_ROWS]
+                    take = min(SEARCH_WORDS, sims.shape[1])
+                    nearest = np.argpartition(-sims, take - 1, axis=1)[:, :take] if take < sims.shape[1] else \
+                        np.tile(np.arange(sims.shape[1]), (len(sims), 1))
+                    values.append(np.take_along_axis(sims, nearest, axis=1))
+                    indices.append(nearest + start)
+                part_value, part_index = np.concatenate(values, axis=1), np.concatenate(indices, axis=1)
+                order = np.lexsort((part_index, -part_value), axis=1)[:, :SEARCH_WORDS]
+                value += np.take_along_axis(part_value, order, axis=1).tolist()
+                index += np.take_along_axis(part_index, order, axis=1).tolist()
             canonical = self.canonical[table]
             found = {}
             for cell, sims_, rows_ in zip(missing, value, index):

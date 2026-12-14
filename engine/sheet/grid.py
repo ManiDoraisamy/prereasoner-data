@@ -19,6 +19,7 @@ _RULE = re.compile(r"^(?:[-=_~]\s*){2,}$|^(?:[*.]\s*){3,}$")
 # A leader: four or more dots to the cell's end, or two or more of the one-character leaders a word processor writes
 # for a run of dots (the ellipsis, the two-dot leader, the middle dot), with any dots after them.
 _LEADER = re.compile(r"(?<=\S)\s*(?:(?:\.\s*){4,}|(?:[\u2026\u2025\u00b7]\s*){2,}[.\u2026\u2025\u00b7\s]*)$")
+_LEADER_ENDS = frozenset(".\u2026\u2025\u00b7")     # the last mark of a text with no trailing space that _LEADER finds a leader in
 _LEADERS_FEWEST = 3
 
 
@@ -68,6 +69,18 @@ def read_cell(row: int, col: int, raw: object, number_format: str | None, date19
     return Cell(row, col, raw, kind, value, period, fmt)
 
 
+def reads_typed(tab: TabPayload, typed: Mapping[str, str]) -> bool:
+    """Whether a text cell of the tab is one typed reads, as written or without a leader (read_cell, Grid._drop_leaders).
+    Every text a tab's model holds is one of its cells', so a tab with none compiles the same with typed as without."""
+    for values in tab.rows:
+        for raw in values:
+            if raw is None or raw == "" or isinstance(raw, (bool, int, float)):
+                continue
+            if clean(str(raw)) in typed or isinstance(raw, str) and (text := raw.rstrip())[-1:] in _LEADER_ENDS and clean(_LEADER.sub("", text)) in typed:
+                return True
+    return False
+
+
 class Grid:
     """A tab's filled cells by row, 1-based, each row's cells in column order."""
 
@@ -82,7 +95,7 @@ class Grid:
                 if cell.kind == V_TEXT and isinstance(cell.raw, str):
                     columns.setdefault(c, []).append(cell)
         for cells in columns.values():
-            led = [cell for cell in cells if _LEADER.search(cell.raw.rstrip())]
+            led = [cell for cell in cells if (text := cell.raw.rstrip())[-1:] in _LEADER_ENDS and _LEADER.search(text)]
             if len(led) < _LEADERS_FEWEST or len(led) * 2 < len(cells):
                 continue
             for cell in led:
@@ -127,6 +140,7 @@ class Grid:
         # A merge's covered cells point at its top-left cell.
         self.spans: dict[tuple[int, int], tuple[int, int]] = {}
         self.wide_merge: dict[int, tuple[int, int]] = {}          # row -> (first column, last column) of its widest merge
+        self.blocks: tuple | None = None     # line_facts._blocks's reading, until a cell is retyped
         for r1, c1, r2, c2 in tab.merges:
             if (r2 - r1 + 1) * (c2 - c1 + 1) <= 4096:
                 for r in range(r1, r2 + 1):
