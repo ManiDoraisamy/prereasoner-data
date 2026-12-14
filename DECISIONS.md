@@ -5,6 +5,26 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The keep gate weighs unmarked wrong answers as a share of the questions answered (owner, 2026-12-14)
+
+The keep gate counted unmarked wrong answers. As a count, refusing a file scored better than answering it: on
+2026-12-13 the larger upload limits read 46 questions the limits had refused, 31 of them right and 9 wrong without a
+warning, and were not kept on 165 -> 175. The owner decided on 2026-12-14 ("Yes, use a rate") that the gate weighs them
+as a share of the questions a change answers, tested against the measured noise.
+
+- **The rule** (`regress/run_public.py` `gate_verdict`): every set read whole; the candidate's unmarked wrong answers,
+  over the four sets together, no larger a share of the questions it answers (neither refused nor erred; on the judge
+  half, its first answers) than the base's; and more first answers won than lost, or none moved. `compare` and
+  `judge_counts` report each side's answered questions, and the gate's record each side's share
+  (`tests/test_keep_gate.py`).
+- **The noise:** asked afresh, with no recorded answer, the release's three gate sets (1,664 questions, release
+  6ea9e646 against its own recorded run `gate-lk`, $2.29) moved no answer and no mark. The Decisions API answers a body
+  it has answered before as it did, so asking again adds no noise; the noise the gate meets is in the bodies a change
+  alters, which its wins against its losses already weigh. The share is compared as it stands.
+- **What it decided first:** the upload limits raised to a worksheet's own rows and 2,000,000 cells, with the bodies
+  sent compressed: 82 answers won and none lost, and not kept on the share, 160 of 1,851 answered -> 174 of 1,957
+  (8.64% -> 8.89%). `spider/results/RESULTS.md` has the measurement.
+
 ## A ranking breaks its ties in the order the question states (2026-12-13)
 
 DataBench's questions state how to break a ranking's ties ("What are the highest 5 review IDs in terms of rating? If

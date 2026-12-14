@@ -990,7 +990,7 @@ def compare(run_a: str, run_b: str, name: str, system: str) -> dict:
                       "unmarked right": marks[("answered", True)], "unmarked wrong": marks[("answered", False)],
                       "warned right": marks[("warned", True)], "warned wrong": marks[("warned", False)],
                       "erred": marks[("erred", True)] + marks[("erred", False)], "refused": marks[("refused", False)],
-                      "errors": marks[("error", False)],
+                      "errors": marks[("error", False)], "answered": len(ids) - marks[("refused", False)] - marks[("error", False)],
                       "the engine's answers by level": {level: {"answers": levels[(level, True)] + levels[(level, False)], "right": levels[(level, True)]}
                                                         for level in sorted({level for level, _right in levels})}}
     wins = sum(verdict(b[i], system) and not verdict(a[i], system) for i in ids)
@@ -1087,24 +1087,32 @@ def judge_counts(base: Path, candidate: Path) -> dict:
             "served right": [sum(bool(a[i]["final_right"]) for i in ids), sum(bool(b[i]["final_right"]) for i in ids)],
             "wins": sum(bool(b[i]["first_right"]) and not a[i]["first_right"] for i in ids),
             "losses": sum(bool(a[i]["first_right"]) and not b[i]["first_right"] for i in ids),
-            "unmarked wrong": [sum(unmarked_wrong(a[i]) for i in ids), sum(unmarked_wrong(b[i]) for i in ids)]}
+            "unmarked wrong": [sum(unmarked_wrong(a[i]) for i in ids), sum(unmarked_wrong(b[i]) for i in ids)],
+            "answered": [sum(a[i].get("first") == "answer" for i in ids), sum(b[i].get("first") == "answer" for i in ids)]}
 
 
 def gate_verdict(sets: dict) -> dict:
-    """The keep rule over the gate's counts (each set: questions, expected, wins, losses, unmarked wrong [base,
-    candidate]): kept when every set was read whole by both, the candidate gives no more unmarked wrong answers, and it
-    either moves no first answer or wins more than it loses; an accuracy gain when, kept, it wins more than it loses at
+    """The keep rule over the gate's counts (each set: questions, expected, wins, losses, unmarked wrong and answered
+    [base, candidate]): kept when every set was read whole by both, the candidate's unmarked wrong answers are no larger
+    a share of the questions it answers (owner, 2026-12-14: "use a rate"; as a count, refusing a file scored better than
+    answering it: 46 questions newly read gave 31 right and were rejected for 9 wrong), and it either moves no first
+    answer or wins more than it loses; the share is compared as it stands, since asked afresh the gate's three sets moved
+    no answer and no mark (2026-12-14): the only noise is in the bodies a change alters, which its wins against its
+    losses weigh. An accuracy gain when, kept, it wins more than it loses at
     p < GATE_P. A change that moves answers both ways and wins no more than it loses is churn and is not kept (review of
     2026-12-06: a rule that won 2 and lost 2 had been kept). What production serves after the owed retry is reported
     beside it (``served right``, the sets that hold it), never decided on: the retry is not repeatable."""
     whole = all(held["questions"] == held["expected"] for held in sets.values())
     wins, losses = sum(held["wins"] for held in sets.values()), sum(held["losses"] for held in sets.values())
     before, after = sum(held["unmarked wrong"][0] for held in sets.values()), sum(held["unmarked wrong"][1] for held in sets.values())
+    # a set's answered questions: those neither refused nor erred (a set recorded without them answered every question)
+    answered = [sum(held.get("answered", [held["questions"]] * 2)[side] for held in sets.values()) for side in (0, 1)]
     p = sign_test(wins, losses)
-    kept = whole and after <= before and (wins > losses or wins + losses == 0)
+    kept = whole and after * answered[0] <= before * answered[1] and (wins > losses or wins + losses == 0)
     verdict = "an accuracy gain" if kept and wins > losses and p < GATE_P else "kept, no accuracy gain claimed" if kept else "not kept"
     served = [held["served right"] for held in sets.values() if "served right" in held]
-    return {"wins": wins, "losses": losses, "sign_test_p": round(p, 4), "unmarked wrong": [before, after],
+    return {"wins": wins, "losses": losses, "sign_test_p": round(p, 4), "unmarked wrong": [before, after], "answered": answered,
+            "unmarked wrong share": [round(before / answered[0], 4) if answered[0] else 0.0, round(after / answered[1], 4) if answered[1] else 0.0],
             "served right": [sum(pair[0] for pair in served), sum(pair[1] for pair in served)], "every set whole": whole, "verdict": verdict}
 
 
@@ -1121,7 +1129,8 @@ def gate(base: str, candidate: str, judge: tuple[str, str]) -> dict:
         held = compare(base, candidate, name, "engine")
         sets[name] = {"questions": held["questions"], "expected": len(items_of(name, None, 0)[0]),
                       "right": [held[base]["right"], held[candidate]["right"]], "wins": held["wins"], "losses": held["losses"],
-                      "unmarked wrong": [held[base]["unmarked wrong"], held[candidate]["unmarked wrong"]]}
+                      "unmarked wrong": [held[base]["unmarked wrong"], held[candidate]["unmarked wrong"]],
+                      "answered": [held[base]["answered"], held[candidate]["answered"]]}
     reads = [Path(tag) if Path(tag).suffix == ".jsonl" else dev.ROOT / "regress" / "results" / "frozen" / tag / "progress.jsonl" for tag in judge]
     half = judge_counts(*reads)
     sets["judge half"] = {**half, "expected": len(eval_sets.fresh_judge())}

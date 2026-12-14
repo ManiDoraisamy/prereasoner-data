@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-14",
+ "base": "gate-lk",
+ "candidate": "gate-lim",
+ "judge": [
+  "C:/work/prereasoner-scratch/worktrees/d2lk/regress/results/frozen/judge-gate-lk/progress.jsonl",
+  "C:/work/prereasoner-scratch/worktrees/d2lim/regress/results/frozen/judge-gate-lim/progress.jsonl"
+ ],
+ "commit": "6ea9e646ff048fbf93cbb82a3d67e5fd94649c46",
+ "dirty": true,
+ "engine_hash": "93ff5f12212ca706cd6d9820b931f65ca9068a18bdb3d5b0a7fe5a72d32e7c52",
+ "hashed": "as its runs began",
+ "base_engine_hash": "d85d46795e5d5a13639e6432a68c4511a7465a387d45746aee20723564ef091f",
+ "sets": {
+  "wtq-fresh3": {
+   "questions": 1000,
+   "expected": 1000,
+   "right": [
+    798,
+    798
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    83,
+    83
+   ],
+   "answered": [
+    1000,
+    1000
+   ]
+  },
+  "databench-unread": {
+   "questions": 368,
+   "expected": 368,
+   "right": [
+    215,
+    295
+   ],
+   "wins": 80,
+   "losses": 0,
+   "unmarked wrong": [
+    29,
+    45
+   ],
+   "answered": [
+    262,
+    368
+   ]
+  },
+  "hitab-judge": {
+   "questions": 296,
+   "expected": 296,
+   "right": [
+    240,
+    240
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    21,
+    21
+   ],
+   "answered": [
+    296,
+    296
+   ]
+  },
+  "judge half": {
+   "questions": 296,
+   "read": [
+    296,
+    296
+   ],
+   "right": [
+    218,
+    218
+   ],
+   "served right": [
+    237,
+    237
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    27,
+    27
+   ],
+   "answered": [
+    293,
+    293
+   ],
+   "expected": 296
+  }
+ },
+ "wins": 80,
+ "losses": 0,
+ "sign_test_p": 0.0,
+ "unmarked wrong": [
+  160,
+  176
+ ],
+ "answered": [
+  1851,
+  1957
+ ],
+ "unmarked wrong share": [
+  0.0864,
+  0.0899
+ ],
+ "served right": [
+  237,
+  237
+ ],
+ "every set whole": true,
+ "verdict": "not kept"
+}

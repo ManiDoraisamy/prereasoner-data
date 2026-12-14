@@ -9,6 +9,40 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## Large workbooks read whole: 82 answers won and none lost, not kept on the share of unmarked wrong answers (2026-12-14; private until Google launches Decision 2)
+
+The upload limits refused ten of the DataBench gate set's 38 books, 106 of its 368 questions: rows past 50,000 a tab,
+cells past 1,000,000 a workbook, or a table's characters past 8,000,000 (Airbnb's listings hold 49.5 million). The
+change measured reads them whole: a tab holds a worksheet's own 1,048,576 rows, a workbook 2,000,000 cells and
+64,000,000 characters, and every client sends its body gzip-compressed, read to 128 MB inflated (Cloud Run refuses a
+body past 32 MiB as sent). With it, two readings the large books asked for: a column written as lists ("['Politics',
+'Economy']", "[]" in a tenth of its cells or more) measured by its items, its items ranked and counted apart; and a
+day written as a timestamp at midnight with no offset answered as the day (Central's "1936-07-09 00:00:00+00:00",
+where the gold is 1936-07-09).
+
+- **Keep gate** (`gate-all` against `gate-lk`, release 6ea9e646; the rate rule of the same day, `DECISIONS.md`):
+  DataBench unread 215 -> 297 right of 368 (82 won, none lost); WikiTableQuestions fresh 798, HiTab 240 and the judge
+  half 218 first and 237 served, unchanged. Unmarked wrong 160 of 1,851 answered -> 174 of 1,957 (8.64% -> 8.89%):
+  **not kept**. The 106 questions newly read: 82 right, 14 wrong unmarked, 10 wrong marked. The limits alone
+  (`gate-lim`): 80 won, none lost, unmarked wrong 176 of 1,957. To be kept the same answers need at most 169.
+- **What the find set says** (DataBench's training questions on the same ten books, read for diagnosis; `find-all`):
+  74 of 94 right, 7 wrong unmarked (7.4%, against 25 of the other 306, 8.2%). None of the seven is the engine's
+  defect: Professionals/1 and /3 disagree with their data (108 unemployed bachelors in Africa; 4,301 hoping to use
+  AWS, where the gold says no), Airbnbs/6 counts two host locations that differ only by case (1,316 written, 1,315
+  folded), and four are ties or readings the question leaves open ("the top 4 ages", "unique speakers" of a speaker
+  column and an all-speakers column). Across the find set's 400, the golds of Predict (028) /0, /1, /15, /16, /18 and
+  Employee/9 also disagree with their data.
+- **Not a fix:** every one of the 50 candidates run on a large table (the verifier's 600,000-line budget lifted):
+  74 -> 76 right on the 94, unmarked wrong 7 -> 9, time the same.
+- **Without the limits** the readings (with a prose column's length in characters beside its words) move nothing on
+  the gate (`gate-lc`: 0 won, 0 lost, every set's unmarked wrong the same, kept with no gain claimed). On DataBench
+  dev the list items win 062_Trump/14 and 054_Joe/14 and lose 057_Spain/12 and 054_Joe/10, both now wrong unmarked:
+  Spain's gold counts "[]" as a vote intention where Professionals/13's leaves it out, the two columns written alike;
+  WikiTableQuestions, messy and fresh dev keep every label, and the characters move no dev answer. Not committed: alone they change nothing served on the gate, and they land with
+  the limits.
+- **What would land it:** a mark that knows the bounds a large table meets, fitted on a dev round of large files;
+  both are the owner's to decide. The patches are kept outside the repository.
+
 ## A total whose figures copy other cells, and the "of which" lines after a breakdown (2026-12-14; private until Google launches Decision 2)
 
 - **The defects:** two ways the sheet compiler read a summary line as data. (1) A TOTALS line whose figures are

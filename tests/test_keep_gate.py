@@ -24,6 +24,20 @@ def test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins():
     assert verdict["verdict"] == "not kept", verdict
 
 
+def test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered():
+    """The owner, 2026-12-14 ("use a rate"): the larger upload limits answered 106 questions the gate's base refused,
+    80 of them right, and were rejected because the count of unmarked wrong answers rose (29 -> 45) though no answer was
+    lost. The share of answered questions decides: the same change is kept where that share does not rise, and refused
+    where answering more brings a larger share of unmarked wrong answers; equal answered questions weigh as the count."""
+    newly_read = {**held(80, 0, 29, 45, questions=368, expected=368), "answered": [262, 368]}     # 11.1% -> 12.2%
+    assert public.gate_verdict({"a": newly_read})["verdict"] == "not kept"
+    well_marked = {**held(80, 0, 29, 38, questions=368, expected=368), "answered": [262, 368]}    # 11.1% -> 10.3%
+    verdict = public.gate_verdict({"a": well_marked})
+    assert verdict["verdict"] == "an accuracy gain" and verdict["answered"] == [262, 368], verdict
+    assert verdict["unmarked wrong share"] == [round(29 / 262, 4), round(38 / 368, 4)], verdict
+    assert public.gate_verdict({"a": held(5, 1, 40, 41)})["verdict"] == "not kept"     # no answered counts: the count itself
+
+
 def test_a_level_change_is_kept_without_claiming_a_gain():
     verdict = public.gate_verdict({"a": held(2, 2, 40, 40), "b": held(1, 0, 5, 4)})
     assert verdict["verdict"] == "kept, no accuracy gain claimed", verdict
@@ -62,7 +76,7 @@ def test_the_judge_half_is_counted_from_two_reads():
         candidate.write_text("".join(json.dumps({"id": i, "first": "answer", "first_right": r, "final_right": f, "level": lv}) + "\n" for i, r, f, lv in rows), encoding="utf-8")
         counts = public.judge_counts(base, candidate)
     assert counts["right"] == [2, 2] and counts["wins"] == 1 and counts["losses"] == 1, counts
-    assert counts["unmarked wrong"] == [1, 0] and counts["served right"] == [2, 3], counts
+    assert counts["unmarked wrong"] == [1, 0] and counts["served right"] == [2, 3] and counts["answered"] == [3, 3], counts
 
 
 def test_a_judge_read_holding_a_served_error_is_not_judged():
@@ -271,7 +285,7 @@ def test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage():
     assert counts["right"] == 1 and counts["unmeasured"] == 1 and sum(counts.values()) == 6
 
 
-TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins,
+TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins, test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
          test_the_judge_half_is_counted_from_two_reads, test_a_judge_read_holding_a_served_error_is_not_judged,
          test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,
