@@ -46,7 +46,7 @@ from itertools import combinations
 from engine.named.names import CLOSED_HEADS, NONE
 from engine.named.reader import NamedReading
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
-from engine.program.decoder import table_reach
+from engine.program.decoder import NAMED_VALUES_MOST, table_reach
 from engine.program.index import WORD, index_of
 from engine.program.language import SECTION, Col, PeriodSpan, Program, columns_of, peers_name, period_from_name, tables_of
 from engine.program.names import (OVER, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
@@ -333,7 +333,6 @@ ROW_FORMULAS = ("a × b", "a − b", "a + b", "a ÷ b", "a × b ÷ 100", "a − 
 PERCENT_FORMULAS = ROW_FORMULAS[4:]
 VALUE_SET_QUESTION = ("Which cell values does the question keep, count or compare the lines by? Choose the option that holds "
                       "every value the question names among these and no other. none if it names none of them.")
-VALUE_SET_MOST = 4
 VALUE_SET_FLOOR = 0.005
 
 
@@ -542,13 +541,13 @@ def reading_record(question: str, named: NamedReading, catalog: Catalog, active_
 
 def value_set_question(record: ReadingRecord, fields: Mapping[str, Mapping[str, float]]) -> tuple[dict | None, list[str]]:
     """The second reading call: one choice over the sets of the values the value question's answer ranks highest (at most
-    VALUE_SET_MOST, each above VALUE_SET_FLOOR): each alone, each pair, each triple, all four, and none. A question naming
+    the decoder's NAMED_VALUES_MOST, each above VALUE_SET_FLOOR): every set of them, and none. A question naming
     two values, or a value and a date, spreads the value slot's one choice over them; a yes-or-no question per value has
     no competing option and said yes to five to eight values of one climate table. Returns (the question or None, the
     value coordinates in order)."""
     values, mapping = fields.get("value") or {}, record.options.get("value") or {}
     criteria = record.questions.get("value", {}).get("criteria", {})
-    ranked = sorted((option for option in mapping if values.get(option, 0.0) > VALUE_SET_FLOOR), key=lambda option: (-values.get(option, 0.0), option))[:VALUE_SET_MOST]
+    ranked = sorted((option for option in mapping if values.get(option, 0.0) > VALUE_SET_FLOOR), key=lambda option: (-values.get(option, 0.0), option))[:NAMED_VALUES_MOST]
     if not ranked:
         return None, []
     sets = _value_sets(len(ranked))

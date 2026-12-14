@@ -9,6 +9,28 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A question names up to six values as one set (2026-12-14; private until Google launches Decision 2)
+
+- **Six values, not four:** "the total utility-scale net generation from fossil fuel sources (coal, petroleum liquids,
+  petroleum coke, natural gas, and other fossil gas)" (fresh dev FD-0209) names five values of one column. The value
+  set question offered the sets of the value question's four likeliest values only (closed.VALUE_SET_MOST), and the
+  decoder built a choice of at most four, so the fifth fuel was never in the total. Both now take up to six
+  (decoder.NAMED_VALUES_MOST, which also bounds a peer set the reading names; closed.py imports it, and
+  VALUE_SET_MOST is deleted): the set question offers every set of the six likeliest values and none.
+- **Dev replay** on av2 (`--record --keep --gate regress/sets/gates/2026-12-14-gate-vs.json`, recorded answers): fresh
+  dev right 513 -> 516 of 622 (FD-0209, FD-0211, FD-0550 asked -> right; FD-0551 unmarked wrong -> right), one lost
+  (FD-0177 right -> asked: "homeless veterans counted in California" read on the total line), unmarked wrong 11 -> 9;
+  messy 112 = 112, unmarked wrong 6 -> 5; WikiTableQuestions 244 = 244, unmarked wrong 19 -> 18; DataBench 273 = 273;
+  the demo gate set 87 of 91. References re-recorded: demo, messy, fresh dev, WikiTableQuestions, DataBench.
+- **Keep gate** (`gate-vs`): against `gate-av2` 7 won, 4 lost (WikiTableQuestions fresh3 797 = 797, 1 and 1;
+  hitab-judge 239 -> 240; databench-unread 215 = 215; the judge half 211 -> 213 first, 235 -> 234 served), unmarked
+  wrong 166 -> 163; against `gate-opt1base-0e2e` 8 won, 4 lost, the judge half 210 -> 213 first: kept, no accuracy
+  gain claimed. The first engine-alone runs hashed the tree before its ignored knowledgebase words were copied in, so
+  the gate measured two engines; they were run again on the whole tree (`opt1/gate.sh` now refuses a tree without
+  them).
+- **Tests:** `tests/test_answer.py` `test_a_question_naming_five_values_reads_them_as_one_set` (seven fuels, five
+  named: the set question offers 2**5 sets, the decoder lists a choice of five, the total 36) fails on the old code.
+
 ## An average over a choice of named values, and a range's two ends are no choice (2026-12-14; private until Google launches Decision 2)
 
 - **An average over a choice of named values:** "the average annual percent change in 2022 across the three meat

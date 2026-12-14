@@ -881,6 +881,41 @@ def test_value_sets_ask_about_the_likeliest_values() -> None:
     assert fused.reading.scores[names[0]] > 0 and fused.reading.scores[names[1]] > 0
 
 
+def test_a_question_naming_five_values_reads_them_as_one_set() -> None:
+    """Fresh dev as the sidebar sends it, 2026-12-14: "net generation from fossil fuel sources (coal, petroleum liquids,
+    petroleum coke, natural gas, and other fossil gas) ... in 2025" (FD-0209) and "sum of positive 2024 price changes
+    across beef and veal, pork, other meats, poultry, and fish and seafood" (FD-0551) name five values of one column.
+    The set question offered the sets of the value question's four likeliest values, and the decoder kept at most four
+    as one condition, so the set read left one or two of them out. The set question offers every set of up to the
+    decoder's NAMED_VALUES_MOST values, and where the count reads three or more the decoder keeps all of them as one
+    condition."""
+    from engine.program.language import OneOf, Agg, Col
+    from engine.program.names import MANY_NAMED, SLOT_NAMED, SUM
+    from engine.program.execute import run
+    from engine.program.scoring import Reading
+    rows = [["Fuel", "Amount"], ["Coal", 10.0], ["Natural Gas", 20.0], ["Other Fossil Gas", 1.0], ["Petroleum Coke", 2.0],
+            ["Petroleum Liquids", 3.0], ["Nuclear", 40.0], ["Wind", 50.0]]
+    catalog = _catalog(rows)
+    question = "total amount from coal, petroleum liquids, petroleum coke, natural gas, and other fossil gas"
+    named = _stock_reading(question, catalog)
+    record = reading_record(question, named, catalog)
+    fuels = ["Coal", "Natural Gas", "Other Fossil Gas", "Petroleum Coke", "Petroleum Liquids"]
+    keys = [_option(record.questions["value"], f"'{fuel}'") for fuel in fuels]
+    assert None not in keys, keys
+    fields = {"value": {**{key: 0.19 for key in keys}, NONE: 0.05}}
+    set_question, names = value_set_question(record, fields)
+    assert len(names) == 5 and len(set_question["criteria"]) == 2 ** 5, (len(names), len(set_question["criteria"]))
+    every = next(option for option, text in set_question["criteria"].items() if all(f"'{fuel}'" in text for fuel in fuels))
+    fused = fused_reading(named, record, fields, names, {**{option: 0.0 for option in set_question["criteria"]}, every: 0.95, NONE: 0.05})
+    assert all(fused.reading.scores[name] > 0 for name in names)
+    table = catalog.tables[0]
+    five = Agg(SUM, Col(table.id, 1), table.id, (OneOf(Col(table.id, 0), ("coal", "natural gas", "other fossil gas", "petroleum coke", "petroleum liquids")),))
+    many = Reading({**fused.reading.scores, coordinate(SLOT_NAMED, MANY_NAMED): 1.0})
+    listed = [item.program for item in Decoder(catalog).decode(many, k=300).programs]
+    assert five in listed, [program for program in listed if "OneOf" in repr(program)][:3]
+    assert float(run(five, RequestTables(catalog)).rows[0][0]) == 36.0
+
+
 def test_the_reading_and_the_choice_read_a_small_workbook_whole() -> None:
     """The choice saw each column's header and three example cells, so two readings whose answers only the lines tell
     apart ("which game had the greatest score difference", a line under one heading or another) read alike to it. A
@@ -1466,7 +1501,7 @@ TESTS = [
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
     test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
-    test_value_sets_ask_about_the_likeliest_values, test_choice_record_lists_each_candidate_with_its_answer_and_none,
+    test_value_sets_ask_about_the_likeliest_values, test_a_question_naming_five_values_reads_them_as_one_set, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_engine_alone,
     test_a_failed_call_reaches_the_caller,

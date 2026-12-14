@@ -83,7 +83,8 @@ RANK_COUNT_MOST = 50           # a rank keeps at most this many when the questio
 _CALC_READINGS = (*((op, False) for op in CALC_OPS), (MINUS, True))
 _ROUND = 9                     # scores compare at this many places, so a float's last bits, which follow the order terms were added in, never break a tie
 _CLOSE = 1e-8
-NAMED_VALUES_MOST = 4          # as many values as the reading's set question reads as named together (closed.VALUE_SET_MOST)
+NAMED_VALUES_MOST = 6          # as many values as a question names together, and the reading's set question offers (closed.value_set_question):
+                               # "coal, petroleum liquids, petroleum coke, natural gas, and other fossil gas" beside a facility type (FD-0209)
 RUN_ANCHORS = 3                # a run of a column's values is read from its three likeliest values the reading names
 RUN_PRIOR = -0.1               # a run scores as the value it is read from, just under it: the value alone is listed first
 _LINK_SLOTS = {SLOT_MEASURE: 0, SLOT_KEY: 0, SLOT_SHOWN: 0, SLOT_VALUE: 1, SLOT_CONTAINS: 1, SLOT_LINE: 1, SLOT_SECTION: 1, SLOT_TABLE: 2}
@@ -590,8 +591,8 @@ class _Search:
         """"Germany or France", "1994 or 2009": a column whose values the reading scores positively, two or more of them,
         kept as one condition; each pair of its three likeliest values, and, where it holds three or more, all of them
         together, up to NAMED_VALUES_MOST ("the Senate's salaries across Collin, Dallas and Denton counties", "coal,
-        petroleum liquids, petroleum coke and natural gas": the reading's set question reads up to four values as named
-        together, and pairs alone built no reading of three; fresh dev, 2026-11-29), and only where the reading's count
+        petroleum liquids, petroleum coke and natural gas": the reading's set question reads up to NAMED_VALUES_MOST values
+        as named together, and pairs alone built no reading of three; fresh dev, 2026-11-29), and only where the reading's count
         of the values the question names is three or more (named:many, closed.named_count_scores): without it a third
         value that scored beside a named pair made a set of three ("Greene and New York counties" took New York City's
         region too), as did kinds a question only means ("networks that do not air sports"). Not in a column of dates or of
@@ -636,7 +637,7 @@ class _Search:
                             continue
                         out.append(index.atom_of(OneOf(Col(table.id, position), pair), position))
                 # not a column of dates or of figures: "April through June" is a period and "under 46:58" a comparison,
-                # each read by its own condition; their values named one by one are examples, four at most
+                # each read by its own condition; their values named one by one are examples, NAMED_VALUES_MOST at most
                 # and only where the reading's count of the values the question names is three or more (named:many):
                 # the count opens the set and scores nothing, so the set stands by its values' scores as a pair does
                 if len(named) >= 3 and many and position not in index.date_columns and position not in index.number_columns:

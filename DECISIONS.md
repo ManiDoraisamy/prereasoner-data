@@ -2260,10 +2260,12 @@ word list.
   lines of the list.
 - **Three or four values named together** (`engine/program/decoder.py` `one_of_atoms`, `NAMED_VALUES_MOST`;
   `engine/program/closed.py` `named_count_scores`, the coordinate `named:many`). The reading's set question reads up
-  to four values as named together (`closed.VALUE_SET_MOST`), and the decoder built each pair of the three likeliest
-  only: "the Senate's salaries across Collin, Dallas and Denton counties" and five fuel categories listed by name had
-  no reading in any list. Where the reading holds three or more values of one column named, all of them, up to four,
-  are also one condition; the pairs stay. Three limits, each from a replay that lost right answers without it:
+  to six values as named together (`decoder.NAMED_VALUES_MOST`, which `closed.py` imports; four until 2026-12-14,
+  when "coal, petroleum liquids, petroleum coke, natural gas, and other fossil gas" left its fifth fuel out of the
+  total), and the decoder built each pair of the three likeliest only: "the Senate's salaries across Collin, Dallas
+  and Denton counties" and five fuel categories listed by name had no reading in any list. Where the reading holds
+  three or more values of one column named, all of them, up to six, are also one condition; the pairs stay. Three
+  limits, each from a replay that lost right answers without it:
   - only where the reading's own count says the question names three or more values (the value-count question's
     "3" and "4 or more" together likelier than none, one or two): a third value that scored beside a named pair made
     a set of three ("Greene and New York counties" took New York City's region), and kinds a question only means were
