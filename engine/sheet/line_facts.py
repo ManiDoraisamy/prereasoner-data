@@ -6,7 +6,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from engine.sheet.grid import Grid
-from engine.sheet.names import F_CURRENCY, FX_AGG_COLUMN, FX_AGG_ROW, FX_COLUMN_ARITH, FX_LINK_COLUMN, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT
+from engine.sheet.names import F_CURRENCY, FX_AGG_COLUMN, FX_AGG_ROW, FX_COLUMN_ARITH, FX_LINK, FX_LINK_COLUMN, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT
 from engine.sheet.values import parse_number, year_number
 
 LABEL_VALUE = re.compile(r"^[^:]{2,40}:(\s|$)")
@@ -65,6 +65,16 @@ def _written_index(cell) -> bool:
     """A column index written as text, as (1) or (2): a label, though it parses as a number. A figure with its aside,
     "38 (100)", is a figure."""
     return isinstance(cell.raw, str) and abs(cell.value) < 100 and float(cell.value).is_integer() and parse_number(cell.raw) is not None
+
+
+def _as_written(shapes, r: int, c: int) -> bool:
+    """Whether a sum's arithmetic reads a figure by the value it shows: a typed figure, its column's sum, or a copy of one
+    other cell, which computes nothing where it stands (a "TOTALS" line whose miles are =Q60, =R60, links to the tab's
+    working area, under fifty-one states and five subtotals that are SUMs: read as a state, it ranked first among the
+    western states, fresh dev FD-0426, 2026-12-14). A running balance, a line's arithmetic or any other formula computes
+    its figure there, and is no block's total, whatever it equals."""
+    shape = shapes.get((r, c))
+    return shape is None or shape.kind in (FX_AGG_COLUMN, FX_LINK, FX_LINK_COLUMN)
 
 
 def _style_share(grid: Grid, row: int) -> tuple[float, float, float]:
@@ -239,7 +249,7 @@ def _heads_over(grid: Grid, taken: dict[int, int], spans: dict[int, tuple[int, i
     rows = [r for r in grid.filled if r not in axes and any(cell.kind == V_NUMBER for cell in grid.rows[r].values())]
     place = {r: at for at, r in enumerate(rows)}
     numbers = {r: {c: cell.value for c, cell in grid.rows[r].items()
-                   if cell.kind == V_NUMBER and (shapes.get((r, c)) is None or shapes[(r, c)].kind == FX_AGG_COLUMN)} for r in rows}
+                   if cell.kind == V_NUMBER and _as_written(shapes, r, c)} for r in rows}
     heads: dict[int, int] = {}
     ends: dict[int, int] = {}     # a total found here: the last line of its block
     for at in range(len(rows) - 3, -1, -1):
@@ -319,7 +329,7 @@ def _near_ties(grid: Grid, ties: dict[int, int], spans: dict[int, tuple[int, int
     rows = [r for r in grid.filled if r not in axes and any(cell.kind == V_NUMBER for cell in grid.rows[r].values())]
     if len(rows) <= NEAR_TIE_LINES or any(r in ties for r in rows):
         return {}
-    numbers = {r: {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER and (shapes.get((r, c)) is None or shapes[(r, c)].kind == FX_AGG_COLUMN)} for r in rows}
+    numbers = {r: {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER and _as_written(shapes, r, c)} for r in rows}
     out = {}
     for r in (rows[0], rows[-1]):
         own = {c: v for c, v in numbers[r].items() if v}
@@ -356,7 +366,7 @@ def _group_ties(grid: Grid, taken: dict[int, int]) -> dict[int, int]:
     numbers: dict[int, dict[int, float]] = {}
     groups: dict[tuple[int, str], list[int]] = {}
     for r in grid.filled:
-        numbers[r] = {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER and (shapes.get((r, c)) is None or shapes[(r, c)].kind == FX_AGG_COLUMN)}
+        numbers[r] = {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER and _as_written(shapes, r, c)}
         for c, cell in grid.rows[r].items():
             if cell.kind == V_TEXT:
                 groups.setdefault((c, str(cell.value)), []).append(r)
@@ -484,7 +494,7 @@ def _ties_one_way(grid: Grid, order: list[int], taken: dict[int, int], fewest: i
         numbers = {c: cell.value for c, cell in grid.rows[r].items() if cell.kind == V_NUMBER}
         # a cell its own formula computes other than as its column's sum (a running balance, a line's arithmetic) is no
         # block's total, whatever it equals; a formula sum is read as one by the formula rules
-        running_cells = {c for c in numbers if (shape := shapes.get((r, c))) is not None and shape.kind != FX_AGG_COLUMN}
+        running_cells = {c for c in numbers if not _as_written(shapes, r, c)}
         tied = [c for c, v in numbers.items() if v and c not in running_cells and counted.get(c, 0) >= 2
                 and (sums_to(running.get(c, 0.0), v, counted[c], unit_of(max(written.get(c, 0), places(v))))
                      or short_by_withheld(running.get(c, 0.0), v, 0 if c in signed else withheld.get(c, 0)))]

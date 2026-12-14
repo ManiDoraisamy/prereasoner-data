@@ -9,6 +9,31 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A total whose figures copy other cells, and the "of which" lines after a breakdown (2026-12-14; private until Google launches Decision 2)
+
+- **The defects:** two ways the sheet compiler read a summary line as data. (1) A TOTALS line whose figures are
+  copies of cells elsewhere (`=Q60`) or a column's sum, under regions closed by their own subtotals, tied no block: a
+  formula that links a cell was read as a figure of its own, so the line read as a record (FHWA's traffic volume
+  trends, Page 4 and Page 5: "TOTALS" ranked first among the western states, fresh dev FD-0426). A figure written as a
+  link, a link column or a column's sum now ties the blocks as a written figure does
+  (`engine/sheet/line_facts.py` `_as_written`). (2) A line printed over the block it adds, with lines indented under
+  it after that block that do not add up to it, read those lines as parts of its breakdown: NSF's research space
+  table put "Medical school space" and "Research animal space" among the twelve fields of "All research space" (fresh
+  dev FD-0568 to FD-0572). Those "of which" lines now stand under nothing (`engine/sheet/compiler.py`
+  `_levels_by_indent`); a second breakdown after the block, adding up to the line as well, stays under it.
+- **Which sheets move:** the compiled lines' roles and sections against the cache fix's commit, over every dev
+  workbook: only those two workbooks (12 questions) change.
+- **Dev replay** (`--record --keep --gate regress/sets/gates/2026-12-14-gate-lk.json`): fresh dev right 520 -> 525 of
+  622 (FD-0426 asked -> right; FD-0568, FD-0570, FD-0571, FD-0572 flagged wrong -> right; none lost), unmarked wrong
+  9 -> 8 (FD-0424 now marked); messy 112, WikiTableQuestions 244 and DataBench 273 unchanged; the demo gate set at
+  parity. References re-recorded.
+- **Keep gate** (`gate-lk`): against `gate-sc` 0 won, 0 lost on every set (WikiTableQuestions fresh3 798,
+  hitab-judge 240, databench-unread 215, the judge half 218 first, 237 served), unmarked wrong 160 = 160: kept. The
+  accuracy gain is fresh dev's five; the gate sets hold no such sheet. The gate json's base verdict (14 won, 4 lost
+  against `gate-opt1base-0e2e`) is the commits before it.
+- **Tests:** `tests/test_sheet_compile.py` `test_a_total_whose_figures_copy_other_cells_ties_its_blocks` and
+  `test_of_which_lines_after_a_totals_breakdown_stand_under_nothing` fail on the old code.
+
 ## A rank of two conditions no longer takes a total's condition sets (2026-12-14; private until Google launches Decision 2)
 
 - **The defect:** the decoder keeps the condition sets it builds for a table by count, by rank and by whether a line

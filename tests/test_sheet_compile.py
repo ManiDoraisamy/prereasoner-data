@@ -518,6 +518,42 @@ def test_a_years_summary_line_adds_some_figures_and_averages_the_others():
     assert not any(line.cells[0].value == "ANNUAL" for table in _tab(rows).tables for line in table.printed)
 
 
+def test_a_total_whose_figures_copy_other_cells_ties_its_blocks():
+    """The FHWA's travel by region and state (fresh dev FD-0426, 2026-12-14): states under each region's lone heading,
+    a "Subtotal" of =SUM formulas under each region, and a "TOTALS" line at the foot whose stations are =SUM(D6:D68)
+    and whose miles and change are =Q60, =R60, =S60, copies of cells in the tab's working area. Each copy was read as
+    a figure its own formula computes, no block's total whatever it equals, so the line tied nothing and stood as a
+    state: "which state in the west drove the most rural miles" ranked TOTALS first. A copy of one other cell shows the
+    value it copies; read as written, the line ties every state and the subtotals' sums, and is printed. (The note under
+    it leaves its one =SUM no block's close by itself.)"""
+    rows, formulas, top = [["Region And State", "Stations", "Miles 2025", "Miles 2024", "Change"]], [], 2
+    for region, states in (("Northeast", 4), ("South", 5), ("West", 4)):
+        rows.append([region])
+        first = len(rows) + 1
+        for k in range(states):
+            now, then = 900 + 37 * k + len(rows), 880 + 35 * k + len(rows)
+            rows.append([f"{region} {k}", 10 + 3 * k, now, then, round((now - then) / then * 100, 1)])
+        last = len(rows)
+        now, then = sum(line[2] for line in rows[first - 1:last]), sum(line[3] for line in rows[first - 1:last])
+        rows.append(["Subtotal", None, now, then, (now - then) / then * 100])
+        at = len(rows) - 1
+        formulas += [[at, 2, f"=SUM(C{first}:C{last})"], [at, 3, f"=SUM(D{first}:D{last})"], [at, 4, f"=((C{at + 1}-D{at + 1})/D{at + 1})*100"]]
+    states = [line for line in rows[1:] if len(line) == 5 and line[0] != "Subtotal"]
+    now, then = sum(line[2] for line in states), sum(line[3] for line in states)
+
+    def foot(figures):
+        at = len(rows)
+        book = rows + [["TOTALS", sum(line[1] for line in states), *figures], ["Note: where no stations are shown, the state reported none."]]
+        copies = [[at, 1, f"=SUM(B{top}:B{at})"], [at, 2, "=H60"], [at, 3, "=I60"], [at, 4, "=J60"]]
+        return _tab(book, formulas=formulas + copies).tables[0]
+    table = foot([now, then, round((now - then) / then * 100, 1)])
+    assert [line.cells[0].value for line in table.printed].count("TOTALS") == 1, [(line.row, line.cells[0].value) for line in table.printed]
+    assert not any(line.cells[0].value == "TOTALS" for line in table.lines)
+    # negative: copies of cells that add nothing up leave the foot a line of its own
+    table = foot([now // 3, then // 3, 0.4])
+    assert not any(line.cells[0].value == "TOTALS" for line in table.printed)
+
+
 def test_running_balance_is_not_a_total():
     rows = [["Day", "In", "Balance"], ["a", 1, 1], ["b", 2, 3], ["c", 3, 6], ["d", 4, 10]]
     formulas = [[r, 2, f"=SUM(C{r}:C{r})+B{r + 1}"] for r in ()] + [[2, 2, "=C2+B3"], [3, 2, "=C3+B4"], [4, 2, "=C4+B5"]]
@@ -1116,6 +1152,32 @@ def test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record():
     assert read["Any renovation"] == ((), 0, names.RECORD) and read["Exports"] == ((), 0, names.RECORD), read
     assert read["Roof replacement"] == (("Any renovation",), 1, names.RECORD) and read["of which to Canada"] == (("Exports",), 1, names.RECORD), read
     assert read["No renovation"] == ((), 0, names.RECORD) and not table.printed, read
+
+
+def test_of_which_lines_after_a_totals_breakdown_stand_under_nothing():
+    """The NSF's research space by field (fresh dev FD-0572, 2026-12-14): "All research space" over the twelve S&E fields
+    it adds up, then "Medical school space" and "Research animal space", indented as the fields are, which are space
+    of every field and add up to nothing. Read by the indent alone they stood under "All research space" beside the
+    fields, so "the top 3 S&E fields by research space" and "the fields with at least 20 million square feet" took
+    medical school space among them. Lines indented under a total after the block it adds, which do not add up to it
+    themselves, are its "of which" lines: they stand under nothing. Contrastive: lines after the block that add up to
+    the total as well are a second breakdown and stand under it (a total of public and private space)."""
+    fields = [["Agricultural sciences", 27.9, 29.5, 27.6], ["Biological and biomedical sciences", 44.8, 50.3, 53.7], ["Computer and information sciences", 4.8, 5.2, 5.0],
+              ["Engineering", 28.4, 30.2, 31.7], ["Geosciences", 8.4, 8.0, 7.8], ["Health sciences", 37.0, 36.3, 36.7], ["Mathematics and statistics", 1.6, 1.5, 1.5],
+              ["Natural resources", "na", "na", "na"], ["Physical sciences", 20.3, 20.5, 21.8], ["Psychology", 4.9, 5.2, 5.5], ["Social sciences", 6.0, 5.5, 5.7],
+              ["Other fields of S&E", 3.7, 3.9, 5.2]]
+    total = ["All research space", 187.9, 196.1, 202.2]
+
+    def read(after):
+        rows = [["Field", "FY 2007", "FY 2009", "FY 2011"], total, *fields, *after]
+        table = _tab_heads(rows, {1}, rowIndents=[[r, 3] for r in range(2, len(rows))]).tables[0]
+        return {line.label: line.section for line in [*table.lines, *table.printed]}
+    sections = read([["Medical school space", 43.8, 44.3, 47.6], ["Research animal space", 17.8, 18.1, 18.4]])
+    assert sections["Engineering"] == ("All research space",) and sections["Other fields of S&E"] == ("All research space",), sections
+    assert sections["Medical school space"] == () and sections["Research animal space"] == (), sections
+    # contrastive: a second breakdown after the first adds up to the total and stands under it
+    sections = read([["Public institutions", 120.0, 126.0, 130.0], ["Private institutions", 67.9, 70.1, 72.2]])
+    assert sections["Public institutions"] == ("All research space",) and sections["Engineering"] == ("All research space",), sections
 
 
 def test_numbers_set_flush_right_with_spaces_are_no_levels():
@@ -2041,11 +2103,11 @@ TESTS = [
     test_a_key_left_of_repeated_names_goes_with_every_block, test_all_names_alike_are_a_peer_run_not_blocks, test_a_label_spanning_the_key_beside_a_figure_is_printed, test_a_column_beyond_the_named_blocks_stays_in_a_table,
     test_the_line_model_artifact_is_small_pinned_and_retrains_the_same, test_training_labels_hold_row_numbers_and_hashes_only, test_a_units_line_repeating_over_new_names_opens_a_table, test_a_total_word_naming_a_column_can_be_a_header,
     test_a_closing_total_ends_its_table_when_records_resume, test_a_total_of_plain_records_closes_its_table_over_a_summary_below_it, test_a_line_that_numbers_the_columns_names_none_of_them, test_titles_with_one_cell_a_block_part_side_by_side_blocks, test_titles_over_blocks_that_share_the_line_labels_are_a_header_level, test_each_side_by_side_list_has_its_own_bands, test_a_lone_label_between_a_total_and_figures_is_a_band, test_a_lone_label_where_a_band_stands_is_its_sibling, test_a_code_line_under_the_first_band_continues_the_header, test_a_lone_label_inside_the_header_is_the_first_band, test_a_block_beside_a_line_or_two_across_a_gutter_is_its_own_table, test_a_total_over_two_lines_ties_its_sums_beside_its_means, test_axes_cross_spacers_and_totals_and_reach_flag_columns,
-    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_a_lone_label_the_next_line_is_indented_under_is_a_band, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_published_total_over_withheld_cells_is_a_total, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_a_label_indented_under_another_stands_under_it, test_a_total_over_a_total_and_loose_lines_names_them, test_a_total_under_blocks_their_totals_head_is_a_total, test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record, test_numbers_set_flush_right_with_spaces_are_no_levels, test_a_line_printed_over_its_breakdown_and_its_parts_is_read_at_each_level, test_a_band_indented_under_a_band_stands_under_it, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
+    test_a_later_line_styled_as_the_header_is_a_header, test_rule_lines_are_spacers_and_never_names, test_a_label_columns_leader_dots_are_the_pages, test_a_lone_label_the_next_line_is_indented_under_is_a_band, test_one_long_tie_is_a_total_among_figures_that_do_not_add, test_a_published_total_need_not_be_the_exact_sum, test_a_published_total_over_withheld_cells_is_a_total, test_a_total_printed_at_both_ends_of_its_block, test_a_column_adding_up_the_columns_beside_it_is_a_row_total, test_a_subtotal_names_the_lines_it_adds_up, test_a_subtotal_under_a_band_heads_its_lines_one_level_down, test_a_label_indented_under_another_stands_under_it, test_a_total_over_a_total_and_loose_lines_names_them, test_a_total_under_blocks_their_totals_head_is_a_total, test_lines_indented_under_a_line_they_do_not_add_up_to_leave_it_a_record, test_of_which_lines_after_a_totals_breakdown_stand_under_nothing, test_numbers_set_flush_right_with_spaces_are_no_levels, test_a_line_printed_over_its_breakdown_and_its_parts_is_read_at_each_level, test_a_band_indented_under_a_band_stands_under_it, test_no_header_inside_the_filter_range, test_a_data_line_joined_to_a_repeated_header_stays_data, test_a_lone_data_line_called_a_header_stays_in_its_table,
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
-    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
+    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
     test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_line_of_withheld_values_is_no_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,

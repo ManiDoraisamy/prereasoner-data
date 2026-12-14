@@ -1151,6 +1151,12 @@ def _levels_by_indent(records: list[Line], printed: list[Line], grid: Grid) -> t
     tie, or a breakdown printed among the fields it is broken down by ties nothing a blind reading finds; the indent
     says it of every line. A line a subtotal outside this chain already names keeps that reading. A number under a
     number is no level: a column of numbers set flush right with spaces ("100" over "  9") is indented by its digits.
+    Where a line printed over the block it adds (its formulas' rows, else line_facts.block_spans) has lines indented
+    directly under it after that block that do not add up to it as well (_adds_lines; a second breakdown does, as the
+    fields after "All fields"' citizenship lines), those are its "of which" lines, some of it beside its breakdown, and
+    none stands under it: "All research space" adds the twelve fields under it, and "Medical school space" and
+    "Research animal space", indented as they are, are space of every field; "the S&E fields under all research space"
+    are the twelve (fresh dev FD-0572, 2026-12-14).
 
     A record whose figures are the sums of the lines directly under it (_adds_lines: all of them, or those that head
     lines of their own, or those that head none) is their subtotal: printed, never added with them. One whose figures
@@ -1173,9 +1179,21 @@ def _levels_by_indent(records: list[Line], printed: list[Line], grid: Grid) -> t
             stack.pop()
         over[line.row] = [] if stack and _leads_with_number(line) and _leads_with_number(stack[-1][1]) else [parent for _, parent in stack]
         stack.append((indents[line.row], line))
+    ends: dict[int, int] = {}               # a printed line's row -> the last row of the block it adds, where "of which" lines follow it
+    spans: dict[int, tuple[int, int]] | None = None
+    for parent in lines:
+        span = parent.scope
+        if span is None and parent.role in PRINTED_ROLES:
+            spans = block_spans(grid) if spans is None else spans
+            span = spans.get(parent.row)
+        if span is None or span[0] <= parent.row:
+            continue
+        after = [line for line in lines if line.row > span[1] and over[line.row] and over[line.row][-1] is parent]
+        if after and not _adds_lines(parent, after):
+            ends[parent.row] = span[1]
     under: dict[int, list[Line]] = {}       # a line's row -> the lines directly under it
     for line in lines:
-        chain = over[line.row]
+        chain = [parent for parent in over[line.row] if line.row <= ends.get(parent.row, line.row)]
         if not chain or not all(_level_name(parent) for parent in chain):
             continue
         under.setdefault(chain[-1].row, []).append(line)
