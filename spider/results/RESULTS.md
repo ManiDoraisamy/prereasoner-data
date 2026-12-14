@@ -9,6 +9,32 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A rank of two conditions no longer takes a total's condition sets (2026-12-14; private until Google launches Decision 2)
+
+- **The defect:** the decoder keeps the condition sets it builds for a table by count, by rank and by whether a line
+  may be any line (`engine/program/decoder.py` `condition_slot`), and the first form to ask built them for all. A
+  total or a count reads the lines before or after a named line ("the count after the vampire family"), so its sets
+  hold those line-order conditions; a show or a rank reads only a named line's neighbour, yet when a total asked first
+  the rank of two conditions took the total's sets, line-order conditions in them, and the count built after a rank
+  went without them. The sets are now kept per the conditions they are built from. On the test's five films (year, title,
+  studio, prize), the old code built 46 ranks of two conditions holding a line-order condition, and 9 figures of two
+  conditions where the fix builds 22.
+- **Dev replay** on bf185fd5 (`--record --keep --gate regress/sets/gates/2026-12-14-gate-sc.json`): fresh dev right
+  520 = 520 of 622 (FD-0377 won: the total of floorspace over four spans of years, which only a total's own sets
+  hold; FD-0211 lost: a count over five fuels now read on the Total (All Sectors) column, and asked), unmarked wrong
+  9 = 9; messy 112, WikiTableQuestions 244 and DataBench 273 unchanged; the demo gate set at parity. References
+  re-recorded.
+- **Keep gate** (`gate-sc`): against `gate-way2` 0 won, 0 lost on every set (WikiTableQuestions fresh3 798,
+  hitab-judge 240, databench-unread 215, the judge half 218 first, 237 served), unmarked wrong 160 = 160: kept, no
+  accuracy gain claimed. It is a correctness fix; the gate json's base verdict (14 won, 4 lost against
+  `gate-opt1base-0e2e`) is the commits before it.
+- **Not kept, measured the same day:** a choice of named values listing each one's line where the question asks for
+  a list ("the rates in 2000 and 2012 respectively", HiTab dev: 236 -> 239), stacked on this fix (`gate-wl`): against
+  `gate-way2` 2 won (hitab-judge 240 -> 242), 0 lost, but unmarked wrong 160 -> 162 (WikiTableQuestions fresh3 83 ->
+  85), sign test p = 0.5. The patch is kept outside the repository.
+- **Tests:** `tests/test_program.py` `test_a_rank_of_two_conditions_takes_no_line_before_or_after` fails on the old
+  code.
+
 ## A check the reading names no way for builds each way alike (2026-12-14; private until Google launches Decision 2)
 
 - **The way a check compares:** "did US total primary energy production exceed total primary energy consumption in

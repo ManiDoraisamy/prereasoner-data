@@ -1074,10 +1074,10 @@ class _Search:
 
     # ------------------------------------------------------------------------------------------------ frames
     def condition_slot(self, table: CatalogTable, index: TableIndex, atoms: list[_Option], count: int, rank: bool, any_line: bool = False, choices: bool = False):
-        """The sets of count conditions the policy keeps, or None: all values with one condition, the top 50 of a column for a rank form; the top 50 with two; the top 20 with three; beyond that only what the reading scores strongly. A choice among named values (OneOf) only where choices says so: a rank's "which of A or B"."""
-        key = (table.id, count, rank and count == 1, any_line, choices)
+        """The sets of count conditions the policy keeps, or None: all values with one condition, the top 50 of a column for a rank form; the top 50 with two; the top 20 with three; beyond that only what the reading scores strongly. A choice among named values (OneOf) only where choices says so: a rank's "which of A or B". Kept per the atoms it is built from: a show or a rank reads a named line's neighbour, not the lines before or after it (table_frames), so its slot is not a figure's."""
         if not choices:
             atoms = _without_choices(atoms)
+        key = (table.id, count, rank and count == 1, any_line, tuple(option.payload for option in atoms))
         held = self.slots.get(key, False)
         if held is not False:
             return held
