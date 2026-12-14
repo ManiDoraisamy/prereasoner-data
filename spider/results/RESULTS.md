@@ -31,6 +31,15 @@ new hashes. A record archived before then may cite a commit by its earlier hash:
   hitab-judge 240, databench-unread 215, the judge half 218 first, 237 served), unmarked wrong 160 = 160: kept. The
   accuracy gain is fresh dev's five; the gate sets hold no such sheet. The gate json's base verdict (14 won, 4 lost
   against `gate-opt1base-0e2e`) is the commits before it.
+- **Not kept, measured the same day:** value options that read the same across tables ("Geographic area =
+  'California'" once a page of a state's school finances, fresh dev FD-0109: the choice spread over 24 such options and
+  no reading named California), in two designs stacked on this commit. Naming the column of each repeated option
+  ("column t1.0: ...", the value set question naming it only among its own values): dev fresh dev 525 -> 531,
+  messy 112 -> 113, none lost; keep gate `gate-vt` against `gate-lk` 0 won, 2 lost on the judge half (218 -> 216
+  first), unmarked wrong 160 -> 159. Offering a repeated text once, every coordinate it stands for reading its answer
+  and the table question saying which: dev the same seven won, none lost; `gate-vm` 0 won, 1 lost on the judge half
+  (218 -> 217 first: an answer with no rows; served 237 -> 239), unmarked wrong 160 -> 158. Both patches are kept
+  outside the repository.
 - **Tests:** `tests/test_sheet_compile.py` `test_a_total_whose_figures_copy_other_cells_ties_its_blocks` and
   `test_of_which_lines_after_a_totals_breakdown_stand_under_nothing` fail on the old code.
 
