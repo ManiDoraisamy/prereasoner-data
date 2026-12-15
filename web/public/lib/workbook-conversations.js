@@ -3,6 +3,13 @@
 
 function convId(){ try{ return sessionStorage.getItem('pr_conversation_id')||null; }catch(_){ return null; } }
 function urlConvId(){ const m=(location.pathname||'').match(/\/reason\/(c_[0-9a-f]{32})/i); return m?m[1]:null; }
+// The address names a conversation this session does not hold: its link is being opened, or could not be. Such a page
+// holds no conversation, so nothing is asked on it (a deleted conversation's link kept the session's previous
+// conversation, and the follow-ups typed there went into it, 2026-12-14).
+function linkUnopened(){ const id=urlConvId(); return !!id&&id!==convId(); }
+// A follow-up attaches to this page's conversation: one whose id has landed (a new conversation's arrives with its first
+// answer, else the follow-up would start another), or one whose last turn failed and is asked again.
+function canFollowUp(){ return !linkUnopened()&&!!((SETTLED&&convId())||FAILMSG); }
 function urlAnalysis(){
   try{
     const params=new URLSearchParams(location.search),id=params.get('analysis_id')||'',raw=params.get('revision')||'';
@@ -72,7 +79,7 @@ function setConversation(cid){
   if(!cid||typeof cid!=='string') return;
   try{ sessionStorage.setItem('pr_conversation_id', cid); }catch(_){}
   if(urlConvId()!==cid){ try{ history.replaceState({}, '', '/reason/'+cid+executionQuery()); }catch(_){} }
-  const b=$('chatsend'); if(b) b.disabled=!((SETTLED&&convId())||FAILMSG);   // now that the id landed, a follow-up can safely attach to this conversation
+  const b=$('chatsend'); if(b) b.disabled=!canFollowUp();   // now that the id landed, a follow-up can safely attach to this conversation
 }
 function prettyTs(iso){ if(!iso)return ''; try{ return new Date(iso).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(_){ return ''; } }
 async function listConversations(before){
@@ -386,6 +393,6 @@ function restoreConvState(st){                               // render a stored 
   AUTO=false;
   setHeaderTitle(CHAT.length?CHAT[0].q:question);
   paint();
-  const b=$('chatsend'); if(b) b.disabled=!((SETTLED&&convId())||FAILMSG);   // follow-ups allowed (conversation exists)
+  const b=$('chatsend'); if(b) b.disabled=!canFollowUp();   // follow-ups allowed (conversation exists)
   return true;
 }

@@ -515,6 +515,52 @@ test('Google source freshness uses one quiet status control and recalculates in 
   await expect(page.locator('.turn.user')).toHaveCount(turns);
 });
 
+// A link to a conversation the server no longer has, opened in a tab holding another conversation, kept the tab's
+// conversation under the link, and a gate pass's follow-ups went into it (production, 2026-12-14). The page now says
+// the linked conversation was not found (or, the server not reached, offers Retry), shows nothing of the tab's
+// conversation, and sends nothing from its question box.
+for(const status of [404,503,'network'])test('a conversation link the server cannot open sends nothing elsewhere: '+status,async({page})=>{
+  await mockAuth(page);
+  await page.addInitScript(()=>{
+    if(sessionStorage.getItem('pr_conversation_id'))return;   // the tab's own conversation, set up once
+    sessionStorage.setItem('pr_world_tables',JSON.stringify([{name:'orders',data:'order_id,city,amount\n1,Paris,120\n2,Lyon,60'}]));
+    sessionStorage.setItem('pr_world_q','total amount');
+  });
+  await page.goto('/reason');
+  await expect(page.locator('.turn-answer').last()).toHaveText('Your total is 180.');
+  const held=await page.evaluate(()=>sessionStorage.getItem('pr_conversation_id'));
+  expect(held).toMatch(new RegExp('^'+conversationPattern()+'$'));
+  const linked='c_'+'d'.repeat(32), sent=[];
+  await page.route('**/api/conversation?id=*',route=>status==='network'?route.abort():route.fulfill({status,
+    contentType:'application/json',body:JSON.stringify({error:status===404?'conversation not found':'unavailable'})}));
+  page.on('request',request=>{const p=new URL(request.url()).pathname;
+    if(request.method()==='POST'&&['/chat','/api/reason','/api/conversation/sync'].includes(p))sent.push(p);});
+  await page.goto('/reason/'+linked);
+  const box=page.locator('.failbox');
+  if(status===404){
+    await expect(box).toContainText('This conversation was not found. It may have been deleted.');
+    await expect(box.getByRole('button',{name:'Retry'})).toHaveCount(0);
+    expect(await page.evaluate(()=>['pr_conversation_id','pr_conv_state','pr_orch_history'].map(k=>sessionStorage.getItem(k))))
+      .toEqual([null,null,null]);
+  }else{
+    await expect(box).toContainText('This conversation could not be loaded. Check your connection and retry.');
+    await expect(box.getByRole('button',{name:'Retry'})).toBeVisible();
+    expect(await page.evaluate(()=>sessionStorage.getItem('pr_conversation_id'))).toBe(held);
+  }
+  await expect(page.locator('.turn.user')).toHaveCount(0);
+  await expect(page.locator('.wtab')).toHaveCount(0);
+  await expect(page.locator('#chatsend')).toBeDisabled();
+  await page.locator('#chatq').fill('how about Lyon?');
+  await page.locator('#chatq').press('Enter');
+  await expect(page.locator('#chatq')).toHaveValue(/how about Lyon\?/);   // a sent question empties the box
+  expect(sent).toEqual([]);
+  expect(page.url()).toBe('http://127.0.0.1:4173/reason/'+linked);
+  if(status===404){
+    await box.getByRole('button',{name:'New chat'}).click();
+    await expect(page).toHaveURL('http://127.0.0.1:4173/');
+  }
+});
+
 function conversationPattern(){return 'c_[0-9a-f]{32}';}
 
 // The split badge: the caret opens the language menu, an item pins the language and

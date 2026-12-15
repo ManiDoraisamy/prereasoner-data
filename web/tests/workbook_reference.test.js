@@ -592,5 +592,119 @@ vm.runInContext(referenceSource, context, {filename: 'workbook-reference.js'});
 vm.runInContext(conversationSource, context, {filename: 'workbook-conversations.js'});
 vm.runInContext(workbookSource + checks, context, {filename: 'workbook.js'});
 
+// A /reason/<id> link opened in a tab whose session holds another conversation. Each page is its own VM: run() reads
+// the module-level sheets and question once, as the browser does. The session holds payment-commissions' conversation
+// (its snapshot, transcript, question and sheets); `answer` is the server's reply to GET /api/conversation.
+const PREVIOUS = 'c_' + 'a'.repeat(32), LINKED = 'c_' + 'b'.repeat(32);
+async function linkedPage(answer, extra = {}) {
+  const storage = new Map(Object.entries(Object.assign({
+    pr_conversation_id: PREVIOUS,
+    pr_conv_state: JSON.stringify({v: 3, cid: PREVIOUS, turns: [{q: 'total commission', reply: '1,240'}],
+      sheets: [{id: 'i', cls: 'input', name: 'payments', cols: ['amount'], rows: [['10']]}]}),
+    pr_orch_history: JSON.stringify([{role: 'user', content: 'total commission'}, {role: 'assistant', content: '1,240'}]),
+    question: 'total commission',
+    tables: JSON.stringify([{name: 'payments', data: 'amount\n10'}]),
+  }, extra)));
+  const elements = new Map(), requests = [], reloads = [];
+  const element = id => {
+    if (!elements.has(id)) elements.set(id, {id, innerHTML: '', textContent: '', value: '', title: '', className: '',
+      disabled: false, hidden: false, scrollTop: 0, scrollHeight: 0, scrollLeft: 0, scrollWidth: 0, clientWidth: 0,
+      style: {}, dataset: {}, classList: {add() {}, remove() {}, toggle() {}, contains: () => false},
+      setAttribute() {}, getAttribute: () => null, removeAttribute() {}, addEventListener() {}, focus() {}, contains: () => false,
+      querySelector: () => null, querySelectorAll: () => [], appendChild() {}, prepend() {}, insertBefore() {}, remove() {},
+      scrollIntoView() {}, getBoundingClientRect: () => ({top: 0, left: 0, width: 0, height: 0})});
+    return elements.get(id);
+  };
+  const page = {
+    console, setTimeout, clearTimeout, TextEncoder, URL, URLSearchParams, esc: value => String(value), escAttr: value => String(value),
+    crypto: {randomUUID: () => 'job', subtle: require('crypto').webcrypto.subtle},
+    location: {search: '', pathname: '/reason/' + LINKED, reload: () => reloads.push(page.location.pathname)},
+    history: {replaceState() {}},
+    document: {getElementById: element, querySelector: () => null, querySelectorAll: () => [], addEventListener() {},
+      body: element('body'), activeElement: null},
+    sessionStorage: {getItem: key => storage.has(key) ? storage.get(key) : null, setItem: (key, value) => storage.set(key, String(value)),
+      removeItem: key => storage.delete(key)},
+    localStorage: {getItem: () => null, setItem() {}},
+    SS: {TABLES: 'tables', Q: 'question', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded'},
+    SHEET_HANDOFF: {waiting: () => false, get: async () => null, clear: async () => {},
+      put: async (key, value) => storage.set(key, JSON.stringify(value))},
+    API_BASE: '', slug: (name, index) => name || ('t' + index), parseCSV: () => ({cols: [], rows: []}),
+    confirm: () => true, addEventListener() {}, requestAnimationFrame: fn => fn(),
+    fetch: async (url, init) => {
+      requests.push({url, body: init && init.body ? String(init.body) : ''});
+      if (String(url).startsWith('/api/conversation?id=')) return answer(url);
+      return {ok: true, status: 200, json: async () => ({})};
+    },
+  };
+  page.window = page;
+  page.ensureToken = async () => 'token';
+  vm.createContext(page);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'result-wire.js'), 'utf8'), page);
+  vm.runInContext(turnRendererSource, page, {filename: 'turn-renderer.js'});
+  vm.runInContext(referenceSource, page, {filename: 'workbook-reference.js'});
+  vm.runInContext(conversationSource, page, {filename: 'workbook-conversations.js'});
+  vm.runInContext(workbookSource, page, {filename: 'workbook.js'});
+  await page.run();
+  const asked = async () => {                   // type a follow-up and send it as the composer does; return what went out
+    const before = requests.length;
+    element('chatq').value = 'how about Belgium?';
+    page.sendChat();
+    await new Promise(resolve => setTimeout(resolve, 20));
+    return requests.slice(before);
+  };
+  return {storage, element, requests, reloads, asked, value: code => vm.runInContext(code, page)};
+}
+const json = (status, body) => async () => ({ok: status >= 200 && status < 300, status, json: async () => body});
+
+async function deepLinkChecks() {
+  // Deleted (or not this account's): the server answers 404. The page says so and offers a new chat; it shows nothing
+  // of the session's conversation, forgets it, and a follow-up typed there goes nowhere. The page kept the previous
+  // conversation, and a gate pass's follow-ups went into it (production, 2026-12-14).
+  const missing = await linkedPage(json(404, {error: 'conversation not found'}));
+  const notFound = 'This conversation was not found. It may have been deleted.';
+  assert.strictEqual(missing.value('FAILMSG'), notFound, 'a deleted conversation\'s link did not say it was not found');
+  const rail = missing.element('rail').innerHTML;
+  assert(rail.includes(notFound) && rail.includes('onclick=newConversation()') && rail.includes('New chat'), rail);
+  assert(!rail.includes('location.reload()'), 'a missing conversation offered a retry that cannot find it: ' + rail);
+  assert(!rail.includes('total commission'), 'the previous conversation was shown under the link: ' + rail);
+  assert(missing.element('sheetcard').innerHTML.includes(notFound), missing.element('sheetcard').innerHTML);
+  assert.strictEqual(missing.element('inputcount').textContent, '0 sheets', 'the previous conversation\'s sheets were counted');
+  for (const key of ['pr_conversation_id', 'pr_conv_state', 'pr_orch_history'])
+    assert(!missing.storage.has(key), key + ' still names the previous conversation');
+  assert.strictEqual(missing.element('chatsend').disabled, true, 'the composer stayed open on a missing conversation');
+  assert.deepStrictEqual(await missing.asked(), [], 'a follow-up was sent from a missing conversation\'s page');
+  assert.deepStrictEqual(missing.reloads, []);
+  assert.strictEqual(missing.element('convlist')._convBound, true, 'the chats drawer could not open another chat');
+
+  // Not reached (5xx, network): nothing says it was deleted. The page offers Retry, keeps the session as it was, and
+  // still shows and asks nothing of the previous conversation, whose stale answer offers no recalculation here.
+  const staleSource = {source_info: JSON.stringify({kind: 'csv', sourceHash: 'b', answerHash: 'a', stale: true})};
+  for (const answer of [json(503, {error: 'unavailable'}), async () => { throw new TypeError('Failed to fetch'); }]) {
+    const down = await linkedPage(answer, staleSource);
+    const loadFailed = 'This conversation could not be loaded. Check your connection and retry.';
+    assert.strictEqual(down.value('FAILMSG'), loadFailed);
+    const downRail = down.element('rail').innerHTML;
+    assert(downRail.includes('onclick=location.reload()') && !downRail.includes('newConversation()'), downRail);
+    assert(!downRail.includes('total commission'), 'the previous conversation was shown under the link: ' + downRail);
+    assert.strictEqual(down.storage.get('pr_conversation_id'), PREVIOUS, 'a transient failure was taken for a deletion');
+    assert(down.storage.has('pr_conv_state') && down.storage.has('pr_orch_history'), 'a transient failure cleared the session');
+    assert.strictEqual(down.element('chatsend').disabled, true);
+    assert.strictEqual(down.element('syncstate').hidden, true, 'the previous conversation\'s recalculation was offered');
+    assert.deepStrictEqual(await down.asked(), [], 'a follow-up went into the previous conversation');
+  }
+
+  // Found: the session takes the linked conversation and reloads into it. The previous conversation's transcript is
+  // not carried into it (it was, whenever the linked conversation had no snapshot to replace it).
+  const found = await linkedPage(json(200, {conversation_id: LINKED, question: 'total amount by customer',
+    tables: [{name: 'orders', data: 'customer,amount\nAda,10'}], source_hash: 'h'.repeat(64), state: null}));
+  assert.deepStrictEqual(found.reloads, ['/reason/' + LINKED]);
+  assert.strictEqual(found.storage.get('pr_conversation_id'), LINKED);
+  assert.strictEqual(found.storage.get('question'), 'total amount by customer');
+  assert.strictEqual(JSON.parse(found.storage.get('tables'))[0].name, 'orders');
+  assert(!found.storage.has('pr_conv_state') && !found.storage.has('pr_orch_history'),
+    'the previous conversation\'s snapshot or transcript was kept for the linked one');
+}
+
 done.then(() => console.log('workbook reference state: passed'))
+  .then(deepLinkChecks).then(() => console.log('workbook deep link: passed'))
   .catch(error => { console.error(error.stack || error); process.exitCode = 1; });
