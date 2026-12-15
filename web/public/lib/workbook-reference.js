@@ -17,7 +17,7 @@ function cacheMaster(sh){
 function inputColumns(){                                      // {lc colname -> original} across the user's input sheets
   const m={}; BOOK.filter(s=>s.cls==='input').forEach(sh=>(sh.cols||[]).forEach(c=>{ const k=String(c||'').trim().toLowerCase(); if(k)m[k]=c; })); return m;
 }
-async function loadMaster(){                                  // cache the user's master tables; OFFER the ones relevant to THIS data
+async function loadMaster(){                                  // cache the user's master tables; SHOW only the ones relevant to THIS data
   try{ const tk=await window.ensureToken();
     const r=await fetch(API_BASE+'/api/master',{headers:{Authorization:'Bearer '+tk}});
     if(!r.ok)return; const j=await r.json();
@@ -41,14 +41,7 @@ async function loadMaster(){                                  // cache the user'
       const existing=BOOK.find(s=>s.cls==='master'&&referenceKey(s.name,s.cols)===k);
       if(existing){                                           // surfaceUnresolved won the race and showed a BLANK shadow -> upgrade it in place with the saved data
         if(!existing.saved&&!existing.dirty){ if(d.cols&&d.cols.length)existing.cols=d.cols; existing.rows=(d.rows||[]).map(r=>r.slice()); existing.saved=true; }
-      } else if(!MSEEN.has(k)){
-        // A saved reference that matches this data is OFFERED under "+ Reference", never opened as a tab: no answer reads
-        // it, and "ordered" and "tier" sat between the orders and the steps of an answer that read neither (owner,
-        // 2026-12-15). It stays one click away, saved data untouched.
-        if(!REFCANDS.some(c=>c.key===k))REFCANDS.push({name:d.name,key:k,vals:(d.rows||[]).map(r=>String((r&&r[0])==null?'':r[0])).filter(Boolean).slice(0,500),
-          cols:d.cols,saved:true});
-        MSEEN.add(k);
-      }   // (if the user already edited the shadow, leave their edits — a Save will overwrite the server intentionally)
+      } else if(!MSEEN.has(k)){ addMasterSheet(d.name,d.cols,d.rows,true); }   // (if the user already edited the shadow, leave their edits — a Save will overwrite the server intentionally)
     });
     paint();
   }catch(_){}

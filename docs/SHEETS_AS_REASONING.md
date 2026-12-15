@@ -142,12 +142,10 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   rate as drawn. `web/tests/workbook_reference.test.js` (`asTyped`); the Chrome gate reads the drawn cells.
 - SR14. A reopened conversation names its steps as they were served, and a step saved with fewer rows than it has
   reopens from the complete analysis. `web/tests/workbook_reference.test.js`.
-- SR15. A saved reference no answer reads is offered under "+ Reference", not opened as a tab.
-  `web/tests/workbook_reference.test.js`.
-- SR16. Every release record lists what the release takes away, a change to this checklist or to `sheet_contract`
+- SR15. Every release record lists what the release takes away, a change to this checklist or to `sheet_contract`
   and a check emptied over several lines among it. `tests/test_release_record.py` (613664d8 and 1f4021e5 each flagged
   for the lookup sheet).
-- SR17. Every sheet is its step recomputed from the sheet it reads: a lookup, rates or calculated sheet holds exactly
+- SR16. Every sheet is its step recomputed from the sheet it reads: a lookup, rates or calculated sheet holds exactly
   its input's lines, the columns both show cell for cell; a combined sheet each table's lines; a filter its input's
   lines that meet its label's conditions, those it drops not, and it drops one; a total its function over the column
   it names, group by group; a selection or ordering its input's lines, an ordering's lines in the order its record
@@ -161,7 +159,7 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   of each sheet in its own process, tallies the checks it made and could not make, and lists each total whose column
   it cannot name); `tests/test_connected.py` `test_the_sheet_contract_rejects_a_trail_broken_each_way` (32 damaged
   trails, among them the Accuracy review's fifteen, and two only the database can tell).
-- SR18. No column is headed by a plan's own name (`value`, `value_1`, `top_categories_value`): a figure is headed by
+- SR17. No column is headed by a plan's own name (`value`, `value_1`, `top_categories_value`): a figure is headed by
   its formula, a figure a cross or anti-join sheet holds as the sheet it comes from heads it, two that would read
   alike by the conditions each was kept by or else the part of the analysis it comes from, and a calculation names
   each figure it reads by that header in brackets ("[SUM(Amount) where City = 'Paris'] / [SUM(Amount)]"); a

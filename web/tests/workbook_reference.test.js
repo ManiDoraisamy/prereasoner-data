@@ -340,8 +340,10 @@ const checks = `
       throw new Error('a rate or an uploaded cell was rounded for display');
     if (asTyped({kind:'reference', source:'European Central Bank', operation:'amount × rate'}) || asTyped({kind:'derived'}) || asTyped(undefined))
       throw new Error('a computed figure was shown unrounded');
-    // A saved reference matching this data is offered under "+ Reference", not opened as a tab: no answer reads it,
-    // and "ordered" and "tier" sat beside an answer that read neither (owner, 2026-12-15). Opened, it holds its saved rows.
+    // A saved reference matching this data opens as a tab with its saved rows: the engine adds each saved reference the
+    // request's tables join to the request (engine/server.py, master.relevant_tables), so an answer may read it, and a
+    // sheet an answer reads is shown (rule 2). U1 offered it under "+ Reference" instead, on the false premise that no
+    // request carries one; taken out before release (the Accuracy review, 2026-12-15).
     const keepMasterFetch = fetch;
     window.ensureToken = async () => 'token';
     fetch = async url => ({ok: true, status: 200, json: async () => String(url).includes('name=')
@@ -349,13 +351,9 @@ const checks = `
     BOOK = [{id: 'i1', cls: 'input', name: 'orders', cols: ['customer', 'tier'], rows: [['Ann', 'Gold'], ['Bob', 'Bronze']]}];
     REFCANDS = []; MDATA = {}; MSEEN = new Set();
     await loadMaster();
-    if (BOOK.some(sheet => sheet.cls === 'master')) throw new Error('a saved reference no answer reads was opened as a tab');
-    const offered = REFCANDS.findIndex(c => c.name === 'tier');
-    if (offered < 0 || !REFCANDS[offered].saved) throw new Error('a matching saved reference was not offered: ' + JSON.stringify(REFCANDS));
-    acceptRefCand(offered);
     const opened = BOOK.find(sheet => sheet.cls === 'master');
     if (!opened || JSON.stringify(opened.rows) !== JSON.stringify([['Gold', '10%'], ['Silver', '5%']]) || !opened.saved)
-      throw new Error('the offered reference did not open with its saved rows: ' + JSON.stringify(opened));
+      throw new Error('a matching saved reference did not open as a tab with its saved rows: ' + JSON.stringify(opened));
     fetch = keepMasterFetch; REFCANDS = [];
     BOOK = keepBook; paint = keepPaint;
 

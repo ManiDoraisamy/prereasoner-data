@@ -57,10 +57,6 @@ withdrawn and the path follows the grammar (rule 8).
   A step saved with its first 500 rows (the most a sheet shows) saves its full count and reopens from the complete
   stored analysis, as a compacted conversation does; a 501-row step reopened as a complete sheet of 500
   (`workbook-conversations.js` `convSnapshot`, `restoreConvState`).
-- **A saved reference is offered, not opened** (`web/public/lib/workbook-reference.js` `loadMaster`). The tabs
-  "ordered" and "tier" were the gate account's saved reference tables, opened because their names and values
-  matched the orders; no request carries a saved reference, so no answer read them. They are listed under
-  "+ Reference", one click from a tab with their saved rows; nothing saved changes.
 - **The output sheet is the Result** (`engine/deterministic/service.py` `overlay_result`, called where a reading or a
   decomposition is answered): it shows the Result's columns and rows. Before, "which bank has the most deposits in
   Europe?" answered [['UBS', 900]] over a sheet of `tied_line`, `shown_0` and `value`.
@@ -89,7 +85,7 @@ withdrawn and the path follows the grammar (rule 8).
   the test's question (a filter and the total, `tests/data/served_trail_without_its_sheets.json`) is refused, among
   its other faults, for the lookup, rates and calculated sheets it owed.
 - **Every sheet is its step recomputed from the sheet it reads** (`tests/test_datasets.py` `_recomputed`,
-  `_looked_up`, `RequestTruth`; register SR17). The Accuracy review broke the right trail thirteen more ways the
+  `_looked_up`, `RequestTruth`; register SR16). The Accuracy review broke the right trail thirteen more ways the
   contract let pass: no record of the run, a filter keeping a Japan line or dropping a French one, a lookup dropping a
   line or reading Lyon's country as Japan, a rate of 1.2 with its product, a total of 999, Ann renamed, an amount of
   200 on every derived sheet, a label saying Japan over French lines, a line the calculated sheet gains, the rate
