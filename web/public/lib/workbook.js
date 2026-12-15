@@ -42,6 +42,7 @@ const MAX_RENDER_ROWS=500;
 let BOOK=[],ACTIVE=null,AUTO=true;
 let CHAT=[],question=getQ();
 let J=null,VIEWS=[],RESOLVES=[],SETTLED=false,DONE=false,UNSUB=null,doneTimer=null,STATUS='Analyzing input…',FAILMSG=null,RUN=0;
+let FAILHOME=false;                              // the failure leaves nothing to retry here: its box offers a new chat, not Retry
 let SEEN=new Set(),SEEN_R=new Set();
 let CONV=null,CONVPENDING=false,CONVPROP=null;   // conversational fallback: a clarify / non-data question answered IN the rail (no redirect)
 let PRESENT=false;                               // present mode: a REAL answer, phrased humanly -> Gemini presents it in words, derivation stays in the panel
@@ -395,7 +396,7 @@ function srcPanel(m){
 // and `use` alone never reruns history. Scoped to ONE request so the conversation is not
 // silently pinned to a slower backend afterwards.
 function verifyRerun(){
-  if(!question||!((SETTLED&&convId())||FAILMSG)) return;
+  if(!question||!canFollowUp()) return;
   if(!confirm('Run this same calculation with BOTH Python and SQL and compare every step?\n\nIt asks the question again; the rest of the conversation keeps its normal setting.')) return;
   ONESHOT_USE='both';
   archiveTurn(); resetRun(); paint(); startRun();
@@ -542,7 +543,9 @@ function toggleCot(){ COTOPEN=!COTOPEN; renderRail();
 }
 function turnHtml(){                                          // the CURRENT (live) turn's assistant block
   let notice=ANALYSIS_ERROR?'<div class=analysiserror>'+esc(ANALYSIS_ERROR)+'</div>':'';
-  if(FAILMSG) return notice+'<div class=failbox>'+esc(FAILMSG)+'<br><button class=retry onclick=location.reload()>Retry</button></div>';
+  if(FAILMSG) return notice+'<div class=failbox>'+esc(FAILMSG)+'<br>'+(FAILHOME
+    ?'<button class=retry onclick=newConversation()>New chat</button>'
+    :'<button class=retry onclick=location.reload()>Retry</button>')+'</div>';
   return notice+turnHtmlBody();
 }
 // An answer's mark and its Retry (turn-renderer.js renderCheck): ``index`` is the archived turn's place in CHAT, none
@@ -725,21 +728,22 @@ function renderRail(){
   const shared=window.PrereasonerTurnRenderer;
   for(const t of CHAT) h+=shared?shared.renderTurn({question:t.q,assistantHtml:t.html})
     :'<div class="turn user"><div class=msg>'+esc(t.q)+'</div></div><div class="turn ai">'+t.html+'</div>';
-  h+=shared?shared.renderTurn({question:question,assistantHtml:turnHtml()})
+  if(!question) h+='<div class=turn-pair><div class="turn ai">'+turnHtml()+'</div></div>';   // a page holding no conversation asks nothing
+  else h+=shared?shared.renderTurn({question:question,assistantHtml:turnHtml()})
     :'<div class="turn user"><div class=msg>'+esc(question)+'</div></div><div class="turn ai">'+turnHtml()+'</div>';
   const sc=$('rail'); sc.innerHTML=h; sc.scrollTop=sc.scrollHeight;
   // A follow-up needs the conversation_id (arrives with the response), so a NEW conversation keeps send
   // disabled until it lands — otherwise the follow-up would POST conversation_id:null and orphan into a fresh
   // server conversation (splitting the thread + never updating the /reason/<id> URL). ORCH is NOT exempt:
   // its history is client-side, but server-side grouping + the shareable URL still need the id threaded.
-  const btn=$('chatsend'); if(btn) btn.disabled=!((SETTLED&&convId())||FAILMSG);
+  const btn=$('chatsend'); if(btn) btn.disabled=!canFollowUp();
 }
 function writeSourceInfo(info){try{sessionStorage.setItem(SS.SOURCE_INFO,JSON.stringify(info||{}));}catch(_){}}
 function sourceStatusInfo(){const info=typeof currentSourceInfo==='function'?currentSourceInfo():{};if(!info.kind&&typeof sourceKind==='function')info.kind=sourceKind(SHEETS);return info;}
 function renderSourceStatus(){
   const count=$('inputcount'),button=$('syncstate');if(count)count.textContent=SHEETS.length+' sheet'+(SHEETS.length===1?'':'s');if(!button)return;
   const info=sourceStatusInfo(),google=info.kind==='google-sheets',stale=EDITED||!!info.stale;
-  button.hidden=!(google||stale||SOURCE_RECALC_ERROR);
+  button.hidden=linkUnopened()||!(google||stale||SOURCE_RECALC_ERROR);   // a page holding no conversation has no answer to recalculate
   let cls='current',glyph='✓',label='Source data and answer are in sync',disabled=true;
   if(SOURCE_RECALC_ERROR){cls='error';glyph='!';label='Recalculation failed. Retry';disabled=false;}
   else if(RECALCULATING||(!SETTLED&&!FAILMSG&&google)){cls='checking';glyph='…';label=RECALCULATING?'Recalculating with the latest data':'Checking source data';}
@@ -749,7 +753,7 @@ function renderSourceStatus(){
 }
 function markSourceAnswerCurrent(){const info=sourceStatusInfo();info.stale=false;if(info.sourceHash)info.answerHash=info.sourceHash;writeSourceInfo(info);EDITED=false;RECALCULATING=false;SOURCE_RECALC_ERROR=false;}
 function paint(){ renderTabs(); renderSheet(); renderRail(); renderSourceStatus(); }
-function fail(m){ FAILMSG=String(m||'something went wrong'); STATUS='failed';if(RECALCULATING){RECALCULATING=false;SOURCE_RECALC_ERROR=true;}paint(); }
+function fail(m,options){ FAILMSG=String(m||'something went wrong'); FAILHOME=!!(options&&options.home); STATUS='failed';if(RECALCULATING){RECALCULATING=false;SOURCE_RECALC_ERROR=true;}paint(); }
 
 /* ---------------- the run (streaming + fallbacks) ---------------- */
 const ENDPOINT=API_BASE+WB.endpoint;
@@ -1393,7 +1397,7 @@ function resetRun(){
 }
 function sendChat(){
   const box=$('chatq'); const q=(box&&box.value||'').trim();
-  if(!q||!((SETTLED&&convId())||FAILMSG))return;              // one run at a time; a follow-up needs the conversation_id (else it orphans) — mirrors the send-button gate
+  if(!q||!canFollowUp())return;                               // one run at a time, into this page's own conversation (the send button's gate)
   ONESHOT_USE=null;                                           // an ordinary question returns to the deployment default
   archiveTurn();
   box.value='';
@@ -1420,19 +1424,31 @@ function setHeaderTitle(q){ const el=$('htitle'); if(el){ el.textContent=q; el.t
 async function run(){
   // Deep link: landing on /reason/<id> in a session that isn't that conversation -> load it, then reload so
   // the module-level SHEETS/question pick it up. (A normal home->reason flow has no id in the URL.)
-  const ucid=urlConvId(), linkedAnalysis=urlAnalysis();
-  if(ucid&&ucid!==convId()){
+  const linkedAnalysis=urlAnalysis();
+  if(linkUnopened()){
+    const ucid=urlConvId(); let status=0;
     try{ const tk=await window.ensureToken();
       const r=await fetch(API_BASE+'/api/conversation?id='+encodeURIComponent(ucid),{headers:{Authorization:'Bearer '+tk}});
+      status=r.status;
       if(r.ok){ const j=await r.json();
-        sessionStorage.setItem('pr_conversation_id', j.conversation_id);
         await SHEET_HANDOFF.put(SS.TABLES, j.tables||[]);
         sessionStorage.setItem(SS.Q, j.question||'');
         if(typeof rememberConversationSource==='function')rememberConversationSource(j);
         try{ if(j.state) sessionStorage.setItem('pr_conv_state', JSON.stringify(j.state)); else sessionStorage.removeItem('pr_conv_state'); }catch(_){}
+        sessionStorage.removeItem('pr_orch_history');           // the previous conversation's transcript is not this one's context
+        sessionStorage.setItem('pr_conversation_id', j.conversation_id);   // last: the session names it only once it holds it
         location.reload(); return;
       }
-    }catch(_){}
+    }catch(_){ status=0; }
+    // Not opened: this page shows nothing of the session's previous conversation (its question, its sheets) and asks
+    // nothing (canFollowUp), so a follow-up typed here cannot go into it.
+    question=''; SHEETS.length=0; TABNAMES.length=0; bindConversationList();
+    if(status===404){
+      // Deleted, or never this account's (the server answers both alike): the session forgets the conversation it held.
+      ['pr_conversation_id','pr_conv_state','pr_orch_history'].forEach(k=>{ try{ sessionStorage.removeItem(k); }catch(_){} });
+      fail('This conversation was not found. It may have been deleted.',{home:true});
+    }else fail('This conversation could not be loaded. Check your connection and retry.');
+    return;
   }
   // Sheets too large for sessionStorage wait in IndexedDB (SHEET_HANDOFF). A 9 MB upload was answered with
   // the demo tables when they could not be read (2026-10-05); without them there is nothing to analyze.
