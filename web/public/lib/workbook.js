@@ -1460,7 +1460,12 @@ async function run(){
     try{ const tk=await window.ensureToken();
       const r=await fetch(API_BASE+'/api/conversation?id='+encodeURIComponent(ucid),{headers:{Authorization:'Bearer '+tk}});
       status=r.status;
-      if(r.ok){ const j=await r.json();
+      // Only the linked conversation is taken, and only while this page still names it. An answer naming another one
+      // (a server's fault, or a slow answer to a link the page has since left) writes nothing: taken, it reloaded into
+      // the link, which still named another conversation, and loaded again without end (the fifth outside review).
+      const j=r.ok?await r.json():null;
+      if(r.ok&&!(j&&j.conversation_id===ucid&&urlConvId()===ucid)) status=0;
+      else if(r.ok){
         await SHEET_HANDOFF.put(SS.TABLES, j.tables||[]);
         sessionStorage.setItem(SS.Q, j.question||'');
         if(typeof rememberConversationSource==='function')rememberConversationSource(j);

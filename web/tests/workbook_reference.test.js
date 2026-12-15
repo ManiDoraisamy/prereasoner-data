@@ -632,7 +632,7 @@ async function linkedPage(answer, extra = {}) {
     confirm: () => true, addEventListener() {}, requestAnimationFrame: fn => fn(),
     fetch: async (url, init) => {
       requests.push({url, body: init && init.body ? String(init.body) : ''});
-      if (String(url).startsWith('/api/conversation?id=')) return answer(url);
+      if (String(url).startsWith('/api/conversation?id=')) return answer(url, page);
       return {ok: true, status: 200, json: async () => ({})};
     },
   };
@@ -691,6 +691,30 @@ async function deepLinkChecks() {
     assert.strictEqual(down.element('chatsend').disabled, true);
     assert.strictEqual(down.element('syncstate').hidden, true, 'the previous conversation\'s recalculation was offered');
     assert.deepStrictEqual(await down.asked(), [], 'a follow-up went into the previous conversation');
+  }
+
+  // Answered, but not with the linked conversation: nothing is taken. The session keeps what it held, the page does
+  // not reload (taken, it reloaded into a link that still named another conversation, without end), offers Retry and
+  // asks nothing. Three ways (the fifth outside review): the server names another conversation; the answer for B lands
+  // once the page has moved to C; a Retry after a failure is answered with another conversation.
+  const OTHER = 'c_' + 'c'.repeat(32), THIRD = 'c_' + 'd'.repeat(32);
+  const otherBody = {conversation_id: OTHER, question: 'total spend by vendor', tables: [{name: 'vendors', data: 'vendor\nAcme'}],
+    source_hash: 'o'.repeat(64), state: {v: 3, cid: OTHER, turns: [{q: 'total spend by vendor', reply: '9'}], sheets: []}};
+  const moved = async (url, page) => { page.location.pathname = '/reason/' + THIRD; return json(200, {...otherBody, conversation_id: LINKED})(); };
+  const failed = await linkedPage(json(503, {error: 'unavailable'}));
+  const ways = [['another conversation', json(200, otherBody), {}], ['an answer for B once the page names C', moved, {}],
+    ['a Retry answered with another conversation', json(200, otherBody), Object.fromEntries(failed.storage)]];
+  for (const [way, answer, extra] of ways) {
+    const wrong = await linkedPage(answer, extra);
+    assert.deepStrictEqual(wrong.reloads, [], way + ': the page reloaded into an answer that is not the link\'s');
+    assert.strictEqual(wrong.storage.get('pr_conversation_id'), PREVIOUS, way + ': the session took another conversation');
+    assert.strictEqual(wrong.storage.get('question'), 'total commission', way + ': another conversation\'s question was taken');
+    assert.strictEqual(JSON.parse(wrong.storage.get('tables'))[0].name, 'payments', way + ': another conversation\'s sheets were taken');
+    assert.strictEqual(JSON.parse(wrong.storage.get('pr_conv_state')).cid, PREVIOUS, way + ': another conversation\'s snapshot was taken');
+    assert.strictEqual(wrong.value('FAILMSG'), 'This conversation could not be loaded. Check your connection and retry.', way);
+    assert(wrong.element('rail').innerHTML.includes('onclick=location.reload()'), way + ': no Retry was offered');
+    assert.strictEqual(wrong.element('chatsend').disabled, true, way + ': the composer stayed open');
+    assert.deepStrictEqual(await wrong.asked(), [], way + ': a follow-up was sent');
   }
 
   // Found: the session takes the linked conversation and reloads into it. The previous conversation's transcript is
