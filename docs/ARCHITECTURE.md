@@ -45,7 +45,8 @@ engine/knowledge.py
         |  one serving entry point: registers the request's links (engine/knowledge_bridges.py), then
         |  every question goes to the reader: the one own-data selection reads it over the upload and what
         |  the request's links reach ("city → country", "city → population", "amount → USD"); its trail
-        |  badges each knowledgebase column it takes. A compound question goes through its decomposition
+        |  (engine/program/lowering.py trail) shows the upload's columns, the lookup of each column it takes,
+        |  the exchange rates and the calculated amounts it reads. A compound question goes through its decomposition
         |  (engine/decomposition.py). An answer the choice holds very likely wrong (an aggregate over no
         |  row among them) is owed the retry (engine/retry.py). No word of the question decides a route
         v

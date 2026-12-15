@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import math
 import re
 from copy import deepcopy
+from decimal import Decimal
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -22,7 +24,10 @@ from engine.deterministic.plan import (
     AnalysisPlan,
     AntiJoinView,
     BinaryValue,
+    CalculatedView,
     ColumnValue,
+    CrossView,
+    EnrichedView,
     FilteredView,
     FunctionValue,
     JunctionValue,
@@ -45,7 +50,7 @@ from engine.deterministic.runtime import (
     python_source_trace,
 )
 
-from engine.numeric import wire_value
+from engine.numeric import canonical_decimal, wire_value
 
 DEFAULT_DEBUG_ROOT = Path(__file__).with_name("_gen") / "py"
 _ENTITY = re.compile(r"Q\d+")
@@ -92,26 +97,36 @@ def _filter_entities(predicate, references):
                 yield literal.value
 
 
-def _term(value, labels, names=None):
+def _term(value, labels, names=None, heads=None):
+    """``value`` as a sheet's formula: a column by its header, a figure an earlier sheet computed by that sheet's header
+    in brackets, as a spreadsheet table's formula names a column (``heads``: a stage's column -> its header; a share
+    read `value_1 / value_2`, the outside review of U1's dataset suite, 2026-12-15)."""
     value = _operand(value)
     if isinstance(value, ColumnValue):
         named = names.column(value.table, value.column) if names is not None else None
         return named if named is not None else value.column
+    if isinstance(value, ViewValue) and (heads or {}).get(value.name):
+        return f"[{heads[value.name]}]"
     if isinstance(value, ViewValue):
-        return value.name
+        named = names.column(*value.name.split("__", 1)) if names is not None and "__" in value.name else None
+        return named if named is not None else value.name     # named: a store column a calculated sheet computes
     if isinstance(value, LiteralValue):
         if value.value is None:
             return "NULL"
         if isinstance(value.value, str):
             return repr(labels.get(value.value, value.value))
+        if isinstance(value.value, Decimal) and value.value.is_finite():
+            return canonical_decimal(value.value)     # "> 50", not "> 50.0"
+        if isinstance(value.value, float) and math.isfinite(value.value):
+            return canonical_decimal(Decimal(repr(value.value)))
         return str(value.value)
     if isinstance(value, BinaryValue):
-        return f"({_term(value.left, labels, names)} {value.operator} {_term(value.right, labels, names)})"
+        return f"({_term(value.left, labels, names, heads)} {value.operator} {_term(value.right, labels, names, heads)})"
     if isinstance(value, FunctionValue):
-        return f"{value.function.lower()}({_term(value.operand, labels, names)})"
+        return f"{value.function.lower()}({_term(value.operand, labels, names, heads)})"
     if isinstance(value, SpanValue):
-        until = value.until if value.end is None else f"{_term(value.end, labels, names)} or {value.until}"
-        return f"{value.unit}s from {_term(value.start, labels, names)} to {until}"
+        until = value.until if value.end is None else f"{_term(value.end, labels, names, heads)} or {value.until}"
+        return f"{value.unit}s from {_term(value.start, labels, names, heads)} to {until}"
     return str(value)
 
 
@@ -133,15 +148,63 @@ def _spelled(predicate, names):
     return spelled
 
 
-def _carried(stages) -> dict[str, dict[str, tuple[str, str]]]:
+def _orders(stages, carried, names) -> dict[str, dict[str, object]]:
+    """{ordering stage -> how it orders the lines of the sheet it reads}: each term the column of that sheet it ranks by
+    and its direction, a term that is a line's own order (a tie's line, a group's first line) marked as the line order;
+    its limit, offset and the number of leading terms whose ties it keeps. The record states each term in the sheet's
+    own headers (ExecutionResult.record), so an ordering is recomputed from the sheet it reads (tests/test_datasets.py:
+    a top results sheet showing the lowest line under "highest", and a reversed ordering, passed every rule)."""
+    by_name = {view.name: view for view in stages}
+    out: dict[str, dict[str, object]] = {}
+    for view in stages:
+        if not isinstance(view, SortedView):
+            continue
+        source, held = by_name.get(view.source), carried.get(view.source, {})
+        firsts = set()
+        if isinstance(source, ReducedView):
+            below = carried.get(source.source, {})
+            for aggregate in source.aggregates:
+                operand = _operand(aggregate.operand) if aggregate.operand is not None else None
+                column = ((operand.table, operand.column) if isinstance(operand, ColumnValue)
+                          else below.get(operand.name) if isinstance(operand, ViewValue) else None)
+                if aggregate.function.upper() == "MIN" and column is not None and names.line_column(*column):
+                    firsts.add(aggregate.name)
+        terms = []
+        for term in view.order:
+            value = _operand(term.value)
+            name = value.name if isinstance(value, ViewValue) else value.column if isinstance(value, ColumnValue) else None
+            line = name in firsts or (name in held and bool(names.line_column(*held[name])))
+            terms.append((name, bool(term.descending), line))
+        out[view.name] = {"source": view.source, "terms": terms, "limit": view.limit,
+                          "offset": getattr(view, "offset", 0) or 0, "ties": view.ties_on}
+    return out
+
+
+def _merged(view, out, shapes) -> dict:
+    """What a cross or anti-join sheet holds of its inputs' columns, by its own column names: an anti-join the left's
+    columns as they are; a cross the left's and the right's, a right column under the cross's prefix where the left has
+    its name (engine/deterministic/plan.py view_columns). The decomposition's pair sheets headed `value`
+    (the dataset suite, 2026-12-15)."""
+    left = dict(out.get(view.left, {}))
+    if isinstance(view, AntiJoinView):
+        return left
+    named = set(shapes.get(view.left, ()))
+    return {**left, **{view.right_prefix + name if name in named else name: held
+                       for name, held in out.get(view.right, {}).items()}}
+
+
+def _carried(stages, names, shapes=None) -> dict[str, dict[str, tuple[str, str]]]:
     """{stage -> {its column -> (store table, store column)}}: a stage's column that carries a store column as it is,
     through a filter or a sort, or as a grouping key or a projected value ("key", "value" of a stage that groups by
     a city's fold). Its cells are spelled as the store column's (ExecutionResult.record); the own-data path's
     grouped stages showed "paris" for Paris."""
     out: dict[str, dict[str, tuple[str, str]]] = {}
     for view in stages:
+        if isinstance(view, (CrossView, AntiJoinView)):
+            out[view.name] = _merged(view, out, shapes or {})
+            continue
         source = out.get(getattr(view, "source", None) or "", {})
-        if isinstance(view, (FilteredView, SortedView)):
+        if isinstance(view, (FilteredView, SortedView, EnrichedView, CalculatedView)):
             out[view.name] = dict(source)
             continue
         selected = (view.group_by if isinstance(view, ReducedView) else view.values
@@ -153,8 +216,175 @@ def _carried(stages) -> dict[str, dict[str, tuple[str, str]]]:
                 held[item.name] = (value.table, value.column)
             elif isinstance(value, ViewValue) and value.name in source:
                 held[item.name] = source[value.name]
+            elif isinstance(value, ViewValue) and "__" in value.name and names.column(*value.name.split("__", 1)) is not None:
+                # a store column a calculated sheet computes (lowering.trail: a converted amount), named as _term names it:
+                # each rep's quota in CAD was headed by the plan's `figure` (the outside review of R2, 2026-12-15). Only a
+                # store column: a decomposition leaf's figure (`spend__value`) keeps its formula, where it was headed
+                # `value` (the dataset suite, 2026-12-15)
+                held[item.name] = tuple(value.name.split("__", 1))
         out[view.name] = held
     return out
+
+
+# a grouping step's name by the function of the figures it shows (the client's step chip and sentence,
+# web/public/lib/turn-renderer.js stepLabel)
+_STEP_WORDS = {"SUM": "total", "AVG": "average", "COUNT": "count", "MEDIAN": "median", "STDEV": "standard deviation",
+               "MAX": "highest", "MIN": "lowest"}
+
+
+def _computes(stages, formulas, carried, names) -> dict[str, str]:
+    """{grouping stage -> what it computes, as the trail names a step}: the functions of the figures it shows
+    ("average", "total and count"; a highest with a lowest is "extremes"), or, where it shows no figure, "each Product
+    once" by the columns it groups. Each figure its sheet does not show (a group's first line, which orders the groups)
+    is left out: an average was named "total" and a breakdown "lowest" (the outside review of U1, 2026-12-15)."""
+    out = {}
+    for view in stages:
+        if not isinstance(view, ReducedView):
+            continue
+        shown = formulas.get(view.name, {})
+        functions = list(dict.fromkeys(item.function.upper() for item in view.aggregates if shown.get(item.name) is not None))
+        if "MAX" in functions and "MIN" in functions:
+            functions = [("EXTREMES" if function == "MAX" else function) for function in functions if function != "MIN"]
+        words = [{"EXTREMES": "extremes", **_STEP_WORDS}[function] for function in functions]
+        held = carried.get(view.name, {})
+        groups = [names.column(*held[item.name]) for item in view.group_by
+                  if item.name in held and not names.line_column(*held[item.name])]
+        if words:
+            out[view.name] = " and ".join(words)
+        elif any(groups):
+            out[view.name] = f"each {', '.join(group for group in groups if group)} once"
+    return out
+
+
+# The lines of each sheet the run's record carries: its first RECORD_LINES, beside how many it holds ("lines")
+RECORD_LINES = 50
+_SHEET_FUNCTIONS = {"SUM": "SUM", "AVG": "AVERAGE", "MIN": "MIN", "MAX": "MAX", "MEDIAN": "MEDIAN", "STDEV": "STDEV", "COUNT": "COUNT"}
+
+
+def _kept_by(name, stages, wheres) -> list[str]:
+    """The conditions ``name``'s lines were kept by: each filter's condition (``wheres``) on the stages it reads, back
+    to its tables, nearest the tables first."""
+    by_name = {view.name: view for view in stages}
+    kept, pending, seen = [], [name], set()
+    while pending:
+        current = pending.pop()
+        if current in seen or current not in by_name:
+            continue
+        seen.add(current)
+        view = by_name[current]
+        if current in wheres:
+            kept.append(wheres[current])
+        pending.extend(read for read in (getattr(view, "source", None), getattr(view, "left", None),
+                                         getattr(view, "right", None)) if read)
+    return list(dict.fromkeys(reversed(kept)))
+
+
+def _formulas(stages, labels, names, carried, shapes=None, sections=None, wheres=None) -> dict[str, dict[str, str | None]]:
+    """{stage -> {its column -> the column's formula in the request's words}}: a column a calculation or a projection
+    computes from others ("amount × (1 - commission_percent / 100)"; ``_term``), or a total computes as a spreadsheet
+    would ("SUM(Amount → USD)", "number of lines"), carried by the stages that pass it on; a sheet heads the column with
+    it, where it showed `aggregate_operand_1` and `value`. None for a figure of a line's own column (a group's first
+    line, `rank_1`), which is the store's and not shown, like a tie's order (``carried``: each stage's columns that
+    carry a store column). A cross or anti-join sheet heads its inputs' figures as they do; where a cross's two inputs
+    head a figure alike, each is headed by the conditions its lines were kept by that the other's were not (``wheres``:
+    a filter -> its condition; a share's two totals, "SUM(amount) where City is Paris" beside "SUM(amount)"), or else
+    by the part of the analysis it comes from (``sections``: a stage -> its section's label; each customer's spend
+    beside each category's revenue, "Top customers: SUM(line_total)")."""
+    out: dict[str, dict[str, str | None]] = {}
+
+    def term(value, source, source_carried):
+        if isinstance(value, ViewValue) and value.name in source:
+            return source[value.name]
+        if isinstance(value, ViewValue) and value.name in source_carried:
+            return names.column(*source_carried[value.name]) if not names.line_column(*source_carried[value.name]) else None
+        if isinstance(value, ColumnValue) and names.line_column(value.table, value.column):
+            return None
+        formula = _term(value, labels, names)
+        return formula[1:-1] if formula.startswith("(") and formula.endswith(")") else formula
+
+    for view in stages:
+        if isinstance(view, (CrossView, AntiJoinView)):
+            held = _merged(view, out, shapes or {})
+            if isinstance(view, CrossView):
+                left, right = out.get(view.left, {}), _merged(view, {view.right: out.get(view.right, {})}, shapes or {})
+                alike = {formula for formula in left.values() if formula} & {formula for formula in right.values() if formula}
+                kept = {side: _kept_by(side, stages, wheres or {}) for side in (view.left, view.right)}
+                for side, other, figures in ((view.left, view.right, left), (view.right, view.left, right)):
+                    own = [where for where in kept[side] if where not in kept[other]]
+                    label = (sections or {}).get(side)
+                    for name, formula in figures.items():
+                        if formula not in alike:
+                            continue
+                        if own or kept[side] != kept[other]:
+                            held[name] = " ".join([formula, ", ".join(own)]) if own else formula
+                        elif label:
+                            held[name] = f"{label}: {formula}"
+            out[view.name] = held
+            continue
+        source = out.get(getattr(view, "source", None) or "", {})
+        source_carried = carried.get(getattr(view, "source", None) or "", {})
+        held = dict(source) if isinstance(view, (FilteredView, SortedView, EnrichedView, CalculatedView)) else {}
+        for item in getattr(view, "values", ()) if isinstance(view, (CalculatedView, ProjectedView)) else ():
+            value = _operand(item.value)
+            if isinstance(value, ViewValue) and value.name in source:
+                held[item.name] = source[value.name]
+            elif "__" in item.name and names is not None and names.column(*item.name.split("__", 1)) is not None:
+                continue     # a store column the calculated sheet computes is headed by its name: "SUM(Amount → USD)", not its product
+            elif not isinstance(value, (ColumnValue, ViewValue)):
+                formula = _term(value, labels, names, source)
+                held[item.name] = formula[1:-1] if formula.startswith("(") and formula.endswith(")") else formula
+        for aggregate in view.aggregates if isinstance(view, ReducedView) else ():
+            if aggregate.operand is None:
+                held[aggregate.name] = "number of lines"
+                continue
+            inner = term(_operand(aggregate.operand), source, source_carried)
+            held[aggregate.name] = None if inner is None else (
+                f"{_SHEET_FUNCTIONS[aggregate.function.upper()]}({'DISTINCT ' if aggregate.distinct else ''}{inner})")
+        out[view.name] = held
+    return out
+
+
+def answer_heads(record: dict, planned, shown) -> list[str]:
+    """The answer's columns, each one it still calls by the plan's own name (``planned``: the output stage's columns;
+    ``shown``: as engine/decomposition.py shown_output names them) headed as the output sheet heads it: a decomposed
+    answer showed a leaf's figure as `value` (the dataset suite, 2026-12-15)."""
+    output = next((view for view in record.get("views") or () if view.get("is_output")), None)
+    shown = [str(name) for name in shown]
+    if output is None or len(output["columns"]) != len(shown) or len(shown) != len(planned):
+        return shown
+    return [str(head) if name == str(plan) else name for name, plan, head in zip(shown, planned, output["columns"])]
+
+
+def overlay_result(record: dict, columns, rows) -> None:
+    """The output sheet shows the Result (docs/SHEETS_AS_REASONING.md: the figure's stage is the one the Result
+    overlays): its columns and rows as the answer gives them, its badges the server's (engine/provenance.py), and each
+    column another sheet heads as the output did is headed as the Result names it."""
+    views = record.get("views") or []
+    output = next((view for view in views if view.get("is_output")), None)
+    if output is None:
+        return
+    renamed = {}
+    if len(output["columns"]) == len(columns):
+        renamed = {before: str(after) for before, after in zip(output["columns"], columns) if before != after and "__" not in str(before)}
+    for view in views:
+        if view is not output and renamed:
+            view["columns"] = [renamed.get(column, column) for column in view["columns"]]
+            for badge in view.get("column_provenance") or ():
+                if isinstance(badge, dict) and badge.get("kind") == "derived" and badge.get("column") in renamed:
+                    badge["column"] = renamed[badge["column"]]
+    output["columns"] = [str(column) for column in columns]
+    output["rows"] = [list(row) for row in rows][:RECORD_LINES]
+    output["lines"] = len(rows)
+    output.pop("column_provenance", None)
+
+
+def _line_condition(predicate, names) -> bool:
+    """Whether ``predicate`` compares a line's own store column (its role: a record, not a total or heading line), which
+    is the store's and no condition the person stated."""
+    if names is None or isinstance(predicate, JunctionValue):
+        return False
+    return any(isinstance(side := _operand(value), ColumnValue) and names.line_column(side.table, side.column)
+               for value in (predicate.left, predicate.right))
 
 
 def _condition(predicate, labels, references, names=None):
@@ -162,13 +392,21 @@ def _condition(predicate, labels, references, names=None):
     "country = 'France'" where the program compares the stored Q142. Only a value compared with a
     reference column is shown as a label; an uploaded 'Q1' stays 'Q1'. ``names`` (the own-data path's,
     engine/tables.py StoreNames): a store column is named as the request names it ("city → country", not
-    c3_f) and a fold it is compared with is spelled as the sheet writes it."""
+    c3_f), a fold it is compared with is spelled as the sheet writes it, and a condition on a line's own column
+    ("_role = 'record'") is left out: it is the store's, not the person's ("" when nothing else is left)."""
     if isinstance(predicate, JunctionValue):
-        return f" {predicate.operator.lower()} ".join(
+        parts = [part for part in (
             f"({_condition(child, labels, references, names)})" if isinstance(child, JunctionValue)
             else _condition(child, labels, references, names)
             for child in predicate.predicates
-        )
+            if not _line_condition(child, names)
+        ) if part not in ("", "()")]
+        return f" {predicate.operator.lower()} ".join(parts)
+    if _line_condition(predicate, names):
+        return ""
+    if predicate.operator in ("IS", "IS NOT") and isinstance(_operand(predicate.right), LiteralValue) and _operand(predicate.right).value is None:
+        # "where Cylinders is not empty", never SQL's "IS NOT NULL" (the outside review of U1, 2026-12-15)
+        return f"{_term(predicate.left, labels, names)} is {'not ' if predicate.operator == 'IS NOT' else ''}empty"
     shown = labels if (_names_reference(predicate.left, references)
                        or _names_reference(predicate.right, references)) else _spelled(predicate, names)
     return f"{_term(predicate.left, shown, names)} {predicate.operator} {_term(predicate.right, shown, names)}"
@@ -215,6 +453,21 @@ class ExecutionResult:
     source_lineage: Mapping[str, object] | None = None
     names: object | None = None     # the own-data path's store names (engine/tables.py StoreNames), or None
     carried: Mapping[str, Mapping[str, tuple[str, str]]] = field(default_factory=dict)     # _carried, with names
+    # stages a filter on a line's own column alone ran as, which kept every line: no sheet (rule 3), its readers read
+    # its input
+    unshown: frozenset[str] = frozenset()
+    formulas: Mapping[str, Mapping[str, str | None]] = field(default_factory=dict)     # _formulas, with names
+    computes: Mapping[str, str] = field(default_factory=dict)     # _computes, with names
+    orders: Mapping[str, Mapping[str, object]] = field(default_factory=dict)     # _orders, with names
+
+    def _order(self, step: str, shown_as) -> dict[str, object]:
+        """How an ordering stage orders the lines of the sheet it reads (_orders), in that sheet's headers: each term
+        {"by": the header it ranks by, or None where the sheet does not show it, "descending", "line": the line's own
+        order}, with its limit, offset and the number of leading terms whose ties it keeps."""
+        order = self.orders[step]
+        heads = shown_as.get(order["source"], {})
+        return {"order": [{"by": heads.get(name), "descending": descending, "line": line} for name, descending, line in order["terms"]],
+                "limit": order["limit"], "offset": order["offset"], "ties": order["ties"]}
 
     def displayed(self, step: str, rows) -> tuple[dict[str, object], ...]:
         """A stage's rows as the user sees them: a knowledgebase entity in a reference column shows its
@@ -231,18 +484,29 @@ class ExecutionResult:
         )
 
     def _stored(self, columns) -> dict[str, tuple[str, str]] | None:
-        """{a stage's column -> (store table, store column)} where every column of the stage is one the own-data
-        path's store names (a stage over its program tables, `_t0__c3_f`); else None, and the stage's columns are
-        badged by the server as before (engine/provenance.py)."""
+        """{a stage's column -> (store table, store column)} of each column of the stage the own-data path's store names
+        (a stage over its program tables, `_t0__c3_f`), the others (a figure a calculation adds) its own; None where
+        it has none, and the stage's columns are badged by the server as before (engine/provenance.py)."""
         if self.names is None or not columns:
             return None
         stored = {}
         for column in columns:
             table, separator, name = str(column).partition("__")
-            if not separator or self.names.provenance(table, name) is None:
-                return None
-            stored[column] = (table, name)
-        return stored
+            if separator and self.names.provenance(table, name) is not None:
+                stored[column] = (table, name)
+        return stored or None
+
+    def _inputs(self, step: str) -> list[str]:
+        """The stages and tables ``step`` reads, a stage no sheet shows read through (``unshown``), a store table
+        named as the request names it."""
+        inputs = self.emission.python.manifest["view_inputs"]
+        out: list[str] = []
+        for name in inputs[step]:
+            for read in (inputs[name] if name in self.unshown else [name]):
+                shown = self.names.table_name(read) if self.names is not None else read
+                if shown not in out:
+                    out.append(shown)
+        return out
 
     def output_rows(self) -> tuple[dict[str, object], ...]:
         """The output stage's rows as displayed; the Result shows these."""
@@ -254,16 +518,32 @@ class ExecutionResult:
             for section in self.emission.python.manifest["sections"]
         }
         views = []
+        shown_as: dict[str, dict[str, str]] = {}     # each stage's column -> the header its sheet shows it under
+        badges: dict[str, dict] = {}       # a column a stage computed -> its badge, which later stages carry
         for step, statement, rows in zip(
             self.emission.python.manifest["views"],
             self.emission.sql.statements,
             self.view_rows,
             strict=True,
         ):
-            rows = self.displayed(step, rows[:50])
             columns = self.emission.python.manifest["view_columns"][step]
             stored = self._stored(columns)
-            spelled = stored if stored is not None else self.carried.get(step, {})
+            if stored is not None:
+                columns = self.names.shown(columns)
+            carried, formulas = self.carried.get(step, {}), self.formulas.get(step, {})
+            if self.names is not None:      # a column carrying a line's own store column (a tie's order) is the store's
+                columns = [column for column in columns if (stored or {}).get(column) is not None
+                           or not (column in carried and self.names.line_column(*carried[column]))
+                           and not (column in formulas and formulas[column] is None)]
+            headers = [column if column in (stored or {}) or self.names is None else
+                       (self.names.column(*carried[column]) or column) if column in carried else formulas.get(column, column)
+                       for column in columns]
+            shown_as[step] = dict(zip(columns, headers))
+            if step in self.unshown:
+                continue
+            lines = len(rows)
+            rows = self.displayed(step, rows[:RECORD_LINES])
+            spelled = {**carried, **(stored or {})}
             if spelled and self.names is not None:
                 rows = [{column: self.names.value(*spelled[column], row.get(column)) if column in spelled
                          else row.get(column) for column in columns} for row in rows]
@@ -277,28 +557,31 @@ class ExecutionResult:
                     "is_output": step == self.emission.python.manifest["output"],
                     "logical_name": suffix,
                     "op": self.emission.python.manifest["view_operations"][step],
-                    "inputs": self.emission.python.manifest["view_inputs"][step],
+                    "inputs": self._inputs(step),
                     "section": section_id,
                     "section_label": section.get("label"),
                     "section_question": section.get("question"),
                     "section_inputs": section.get("inputs", []),
-                    "label": self.step_labels.get(step, suffix.replace("_", " ")),
+                    "label": self.computes.get(step) or self.step_labels.get(step, suffix.replace("_", " ")),
                     "sql": sql,
                     "python": self.emission.python.manifest["view_sources"].get(step, ""),
-                    "columns": self.emission.python.manifest["view_columns"][step],
-                    "rows": [
-                        [
-                            _wire_cell(row.get(column))
-                            for column in self.emission.python.manifest["view_columns"][
-                                step
-                            ]
-                        ]
-                        for row in rows[:50]
-                    ],
+                    "columns": headers,
+                    "rows": [[_wire_cell(row.get(column)) for column in columns] for row in rows[:RECORD_LINES]],
+                    "lines": lines,
+                    **({"computes": self.computes[step]} if step in self.computes else {}),
+                    **(self._order(step, shown_as) if step in self.orders else {}),
                 }
             )
-            if stored is not None:
-                views[-1]["column_provenance"] = [self.names.provenance(*stored[column]) for column in columns]
+            if self.names is not None and (stored is not None or carried or formulas):
+                op = self.emission.python.manifest["view_operations"][step]
+                provenance = []
+                for column, header in zip(columns, headers):
+                    held = (stored or {}).get(column) or carried.get(column)
+                    badge = self.names.provenance(*held) if held is not None else None
+                    if badge is None:
+                        badge = badges.setdefault(column, {"kind": "derived", "source": "Prereasoner", "column": header, "operation": op, "measure": True})
+                    provenance.append(badge)
+                views[-1]["column_provenance"] = provenance
         return {
             "mode": self.mode.value,
             "timings": {
@@ -359,6 +642,23 @@ class DeterministicAnalysis:
             ),
             python=PythonEmitter().emit(self.plan, **metadata),
         )
+
+    def _lines(self, source, at, view_rows, bind, schema_map):
+        """How many lines ``source`` holds: a stage's rows, or a request table's (read whole or through an entry the
+        emitters inline), counted on the request database; None for an inlined entry of several tables."""
+        if source in at:
+            return len(view_rows[at[source]])
+        from sqlalchemy import text
+
+        inlined = {view.name: view.tables for view in self.plan.views if view.name in self.plan.inlined_entries()}
+        tables = inlined.get(source, (source,))
+        if len(tables) != 1:
+            return None
+        table = self.plan.table(tables[0])
+        schema = schema_map.get(table.schema, table.schema)
+        name = '"' + str(table.name).replace('"', '""') + '"'
+        qualified = name if schema is None else '"' + str(schema).replace('"', '""') + '".' + name
+        return bind.execute(text(f"SELECT COUNT(*) FROM {qualified}")).scalar_one()
 
     def run(
         self,
@@ -506,22 +806,52 @@ class DeterministicAnalysis:
         filters = [view for view in stages if isinstance(view, FilteredView)]
         labels: Mapping[str, str] = {}
         if self.labels is not None:
-            # Only the entities a user will see: the first 50 rows each stage records, the output, and the
+            # Only the entities a user will see: the first rows each stage records, the output, and the
             # values a filter's label names.
             entities = {
                 value
                 for index, (view, stage_rows) in enumerate(zip(stages, view_rows, strict=True))
-                for row in (stage_rows if index == output_index else stage_rows[:50])
+                for row in (stage_rows if index == output_index else stage_rows[:RECORD_LINES])
                 for column in reference[view.name]
                 if isinstance(value := row.get(column), str) and _ENTITY.fullmatch(value)
             } | {qid for view in filters for qid in _filter_entities(view.predicate, reference[view.source])}
             if entities:
                 with request_timing.span("deterministic_labels"):
                     labels = dict(self.labels(entities))
-        step_labels = {
-            view.name: "where " + _condition(view.predicate, labels, reference[view.source], self.names)
-            for view in filters
-        }
+        step_labels = {}
+        wheres: dict[str, str] = {}      # a filter -> the condition it keeps lines by, for figures a cross heads alike
+        unshown = set()
+        at = {view.name: index for index, view in enumerate(stages)}
+        for view in filters:
+            if at[view.name] != output_index and len(view_rows[at[view.name]]) == self._lines(view.source, at, view_rows, bind, schema_map):
+                # docs/SHEETS_AS_REASONING.md row 4: a filtered sheet appears when lines are dropped; one that drops
+                # none would repeat the sheet before it (the outside review of U1, 2026-12-15)
+                unshown.add(view.name)
+                continue
+            condition = _condition(view.predicate, labels, reference[view.source], self.names)
+            if condition:
+                wheres[view.name] = "where " + condition
+            lines = [_operand(side) for comparison in _comparisons(view.predicate) if _line_condition(comparison, self.names)
+                     for side in (comparison.left, comparison.right) if isinstance(_operand(side), ColumnValue)]
+            kept = all(self.names.records_only(column.table) for column in lines)
+            if condition:
+                step_labels[view.name] = "where " + condition + (
+                    "" if not lines or kept else " (the sheet's total and heading lines left out)")
+            elif lines and kept:
+                unshown.add(view.name)
+            else:
+                step_labels[view.name] = "where the line is a record of the sheet, not a total or heading line"
+        if self.names is not None:
+            for view in stages:
+                if isinstance(view, EnrichedView):
+                    target = view.enrichments[0].target_table
+                    label = self.names.lookup_label(target, [column.name for column in self.plan.table(target).columns])
+                    if label is not None:
+                        step_labels[view.name] = label
+        shapes = self.plan.view_columns()
+        sections = {view: section.label for section in self.plan.sections for view in section.views}
+        carried = _carried(stages, self.names, shapes) if self.names is not None else {}
+        formulas = _formulas(stages, labels, self.names, carried, shapes, sections, wheres) if self.names is not None else {}
         return ExecutionResult(
             selected,
             rows,
@@ -534,5 +864,9 @@ class DeterministicAnalysis:
             step_labels,
             source_lineage,
             self.names,
-            _carried(stages) if self.names is not None else {},
+            carried,
+            frozenset(unshown),
+            formulas,
+            _computes(stages, formulas, carried, self.names) if self.names is not None else {},
+            _orders(stages, carried, self.names) if self.names is not None else {},
         )

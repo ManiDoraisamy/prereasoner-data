@@ -262,6 +262,10 @@ table.wb{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%
 .wb th{position:sticky;top:0;z-index:2;background:#f3effd;color:var(--brand);font:600 12px var(--mono);letter-spacing:.3px}
 .wb th.rn,.wb td.rn{position:sticky;left:0;z-index:1;background:#faf9ff;color:#b3acce;text-align:center;font:12px var(--mono);min-width:40px;max-width:40px}
 .wb th.rn{z-index:3;background:#f3effd}
+/* a derived sheet keeps its first column (the line's own key: order ID) in view beside the row number while its added
+   columns (country, rate, converted amount) scroll in (the outside review of U1, 2026-12-15) */
+.wb.readonly th:nth-child(2),.wb.readonly td:nth-child(2){position:sticky;left:40px;z-index:1;background:#fff;box-shadow:1px 0 0 #efeafa}
+.wb.readonly th:nth-child(2){z-index:3}
 .wb td{font-family:var(--mono);color:var(--card-ink)}
 .wb td.n,.wb th.n{text-align:right;font-variant-numeric:tabular-nums}
 .wb.result td{color:#4a2db5;font-weight:600}

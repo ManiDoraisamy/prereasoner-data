@@ -191,11 +191,31 @@ class Conversion:
         """The positions of the table its joins read: the amount, the currency code (where a column holds it) and the day."""
         return (self.position,) + tuple(position for position in (self.currency, self.date) if position is not None)
 
+    def factors(self, r: int) -> tuple[str, str]:
+        """The rate each line's amount is read at and the day of that rate, from the join ``joins`` reads: the trail's
+        exchange-rate sheet shows them beside each line (``Rates``). A rate the sheet states has no day."""
+        return f"x{r}.rate", "NULL" if self.sheet else f"x{r}.day"
+
     def header(self, name: str) -> str:
         return name
 
     def unit(self) -> str:
         return self.target
+
+
+@dataclass(frozen=True)
+class Rates:
+    """What a converted column was read at, line by line (Catalog.conversions): the money column's position, the target
+    currency, whether the sheet states the rates (else they are the European Central Bank's, from the knowledgebase),
+    and each line's rate, as the decimal text the conversion multiplied by (the knowledgebase holds a rate as canonical
+    decimal text), and the rate's day (ISO), None where no rate reached the line or the line is no record. The converted
+    column is the amount times this rate; the trail shows both (docs/SHEETS_AS_REASONING.md step 5: each input value
+    beside the exact factor used, the rate and its publication date)."""
+    amount: int
+    target: str
+    sheet: bool
+    rates: tuple[str | None, ...]
+    days: tuple[str | None, ...]
 
 
 @dataclass(frozen=True)
@@ -294,7 +314,8 @@ def reach(catalog: Catalog, links: list, connection) -> tuple:
             if name not in held:
                 write_table(connection, name, catalog.table(link.table_id), reads[link.table_id], temporary=True)
                 held.append(name)
-            selected = ", ".join(column.sql.format(r=r) for column in link.reaches)
+            selected = ", ".join([column.sql.format(r=r) for column in link.reaches]
+                                 + (list(link.factors(r)) if isinstance(link, Conversion) else []))
             rows = connection.execute(f'SELECT {selected} FROM temp.{qident(name)} AS u {link.joins(r)} ORDER BY u.{qident(LINE)}').fetchall()
             if len(rows) != len(catalog.table(link.table_id).lines):
                 raise RuntimeError(f"{link.table_id}: a link's join changes the number of lines")
@@ -337,6 +358,8 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     pending = [r for r, link in enumerate(links) if isinstance(link, Upload)]
     holds: dict[tuple[str, int], tuple[str, int]] = {}     # a column -> the column whose values it holds
     starts: dict[tuple[str, int], tuple[int, str, int]] = {}    # a column a place or entity link or a conversion reaches -> (its column, type, named)
+    conversions: dict[tuple[str, int], Rates] = {}             # a converted column -> what it was read at (Rates)
+    parents: dict[tuple[str, int], tuple[str, int, tuple]] = {}    # a key -> (the other table, its key, each line's line of it)
     while pending:      # a table another table's key reads comes first
         ready = [r for r in pending if not any(links[q].table_id == links[r].other for q in pending if q != r)] or pending[:1]
         order.extend(ready)
@@ -358,16 +381,19 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 continue
             mapped = {fold(cell): fold(parent) for cell, parent in reached[r] if cell is not None and parent is not None}
             holds[(link.table_id, link.position)] = (link.other, link.key)
+            lines = []
+            for line in held.lines:
+                key = cell_fold(line.cells.get(link.position)) if line.role == RECORD else None
+                lines.append(keys.get(mapped.get(key, key)))
+            parents[(link.table_id, link.position)] = (link.other, link.key, tuple(lines))
             name = table.columns[link.position].name
             for q, column in enumerate(list(other.table.columns)):
                 if q == link.key:
                     continue
                 position = len(table.columns)
                 cells = {}
-                for j, line in enumerate(held.lines):
-                    key = cell_fold(line.cells.get(link.position)) if line.role == RECORD else None
-                    key = mapped.get(key, key)
-                    cell = other.lines[keys[key]].cells.get(q) if key in keys else None
+                for j, parent in enumerate(lines):
+                    cell = other.lines[parent].cells.get(q) if parent is not None else None
                     if cell is not None:
                         cells[j] = cell
                 if not cells or _restates(held, cells) or (q in known[link.other] and column.kind == V_NUMBER and
@@ -398,12 +424,17 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 starts[(link.table_id, position)] = (link.position, link.entity_table or link.world_type, link.position)
             elif isinstance(link, Conversion):     # an amount no rate reaches is left out of the sum, named by its code
                 starts[(link.table_id, position)] = (link.position, CONVERTED, link.position if link.currency is None else link.currency)
+                factors = [(row[-2], row[-1]) if line.role == RECORD and row[-2] is not None else (None, None)
+                           for line, row in zip(held.lines, reached[r])]
+                conversions[(link.table_id, position)] = Rates(link.position, link.target, bool(link.sheet),
+                                                               tuple(None if rate is None else str(rate) for rate, _day in factors),
+                                                               tuple(None if day is None else str(day) for _rate, day in factors))
             table.columns.append(Column(position, -1, "", ARROW.join((name, *column.path)), path=(name, *column.path),
                                         role="measure" if column.kind == V_NUMBER else "label", kind=column.kind, filled=filled, distinct=len(seen),
                                         unit=link.unit()))
     return Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice, frozenset(known[table.id]), read=table)
                     if table.id in copies else table for table in plain.tables],
-                   catalog.name, {column: _root(holds, column) for column in holds}, starts)
+                   catalog.name, {column: _root(holds, column) for column in holds}, starts, conversions, parents)
 
 
 def unmatched(catalog: Catalog, program) -> dict | None:

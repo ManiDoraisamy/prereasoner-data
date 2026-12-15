@@ -555,6 +555,22 @@ test(`the sheet badge names the backend that produced it (${chat==='1'?'chat':'d
 });
 }
 
+// A step's sheet carries its first lines beside how many it holds (the run's record: "lines"). A filtered sheet of
+// 970 lines read as 50 with nothing said (the Accuracy review of U1, 2026-12-15): the sheet says so, again on reopening.
+test('a sheet showing part of its lines says how many it holds',async({page})=>{
+  await mockAuth(page,'0');
+  await page.goto('/?load=orders-tiers');
+  await page.locator('#q').fill('total amount over every line');
+  await page.getByRole('button',{name:'Ask'}).click();
+  await expect(page.locator('.wb.result tbody')).toContainText('180');
+  await expect(page.locator('.capnote')).toHaveCount(0);
+  await page.locator('.wtab').filter({hasText:'calculated'}).click();
+  await expect(page.locator('.capnote')).toHaveText('showing the first 2 of 120 rows');
+  await page.reload();
+  await page.locator('.wtab').filter({hasText:'calculated'}).click();
+  await expect(page.locator('.capnote')).toHaveText('showing the first 2 of 120 rows');
+});
+
 test('verify mode offers a Python/SQL picker over the same proven stages',async({page})=>{
   await mockAuth(page,'0');
   await page.goto('/?load=orders-tiers&use=both');

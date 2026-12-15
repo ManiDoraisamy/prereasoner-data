@@ -370,14 +370,20 @@ class Catalog:
     (engine/program/connected.py connect). ``starts``: (table id, position) -> (position, type, named) of a column a
     place or entity link or a conversion reaches, the table's own column whose cells the link matched (the money
     column a conversion reads), what it matched them as, and the column whose cell names a line it left out (the
-    currency code a conversion found no rate of). A compiled workbook has neither."""
+    currency code a conversion found no rate of). ``conversions``: (table id, position) of a converted column -> what
+    each line was read at (engine/program/connected.py Rates), which the trail shows. ``parents``: (table id, position)
+    of a key into another request table -> (that table's id, its key's position, each line's line of it or None), which
+    the trail's combined sheet shows the other table's own key by. A compiled workbook has none."""
 
-    def __init__(self, tables: list[CatalogTable], name: str = "", identities: dict | None = None, starts: dict | None = None):
+    def __init__(self, tables: list[CatalogTable], name: str = "", identities: dict | None = None, starts: dict | None = None,
+                 conversions: dict | None = None, parents: dict | None = None):
         self.name = name
         self.tables = tables
         self.by_id = {table.id: table for table in tables}
         self.identities: dict[tuple[str, int], tuple[str, int]] = dict(identities or {})
         self.starts: dict[tuple[str, int], tuple[int, str, int]] = dict(starts or {})
+        self.conversions: dict = dict(conversions or {})
+        self.parents: dict[tuple[str, int], tuple[str, int, tuple]] = dict(parents or {})
 
     @classmethod
     def from_model(cls, model: SheetModel) -> "Catalog":

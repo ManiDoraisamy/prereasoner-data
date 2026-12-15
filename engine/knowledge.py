@@ -165,13 +165,19 @@ class KnowledgeReasoner:
         # Execute through the own-data executor: it holds the normalized tables in the request's database and runs
         # the plan through the ONE deterministic executor.
         tablemap = {table["name"]: table for table in norm}
+        from engine.tables import StoreNames
+
         columns, rows = self.qw.execute(
-            tablemap, schema, "", deterministic_plan=plan
+            tablemap, schema, "", deterministic_plan=plan, names=StoreNames(catalogs[0]) if catalogs else None
         )
         record = current_execution_record()
         if record is None:
             raise RuntimeError("decomposed execution did not produce a deterministic record")
         shown = shown_output(plan, columns, rows, catalogs)
+        from engine.deterministic.service import answer_heads, overlay_result
+
+        shown = (answer_heads(record, columns, shown[0]), shown[1])
+        overlay_result(record, shown[0], wire_rows(shown[1]))
         return {
             "question": question,
             "as_of": as_of,

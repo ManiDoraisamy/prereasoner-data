@@ -61,10 +61,7 @@ strip remains a flat topological list because it is a workbook navigator, not a 
 3. **No no-op sheets.** A step that neither adds a visible column nor changes the row set is not
    shown. Concretely: `combined` requires ≥2 uploaded sheets in a real join — a world lookup is
    NOT a combine; a single-sheet trail starts at the reference lookup (or at `filtered` when no
-   reference is needed). The own-data path's trail starts at the reader's query (owner, 2026-12-09): its
-   program reads a store table that already holds each column the request's links reach in the
-   knowledgebase (`city → country`), so its first sheet shows every such column the program uses
-   beside the upload's own, each badged with its source (rules 2 and 7), and no lookup sheet is shown.
+   reference is needed).
 4. **Projection may narrow, usage may not widen.** A later sheet may drop columns it no longer
    needs (`calculated` need not re-show `country`), but it may never *use* a column that no
    earlier sheet displayed (rule 2). A sort may rank by a value the previous sheet shows and keep
@@ -109,23 +106,68 @@ strip remains a flat topological list because it is a workbook navigator, not a 
     no reading the leaf contract accepts rejects the proposal, and the model restates that leaf
     ([ARCHITECTURE.md](ARCHITECTURE.md#own-data-sql-planner)).
 
-## Verification checklist (run against a live conversation)
+## Verification checklist: the register
 
-- [ ] Tabs read in topological order; each linear branch reads uploads → (combined) →
-      (reference lookup) → (filtered) → (calculated) → shaping, and Result overlays the declared output.
-- [ ] A complex analysis shows one nested dependency tree in the rail; every branch/merge node opens
-      a real sheet and displays its actual Python/SQL execution badge.
-- [ ] No `combined` tab when only one sheet was uploaded.
-- [ ] Every column used by an emitted filter/join/projection is visible on an earlier sheet or
-      in the Reference tab.
-- [ ] Step labels are human-readable (no bare QIDs).
-- [ ] The Result equals the declared output sheet; for conversions, the `calculated` column
-      recomputes by eye (amount × rate).
-- [ ] Provenance badges name the true source (SRC/KB/FX), not a generic AI.
-- [ ] A modify follow-up keeps the analysis id and increments its revision; a distinct question creates a new id.
-- [ ] A modify that drops a filter drops that filter's words from the analysis name, never adds words.
-- [ ] A top-1 question whose top value is tied shows every tied row.
-- [ ] Each historical rail link restores its exact result while the input-table tabs remain present.
+Each line has an id and the test that holds it; a line no test holds is checked by the release's Chrome gate alone and
+says so. A release record lists what the release takes away against the one before (`python -m regress.release_record
+BASE`: tests deleted, assertions removed or changed, demo expectations changed, capabilities retired, skips with their
+reasons). A check is kept only with the damage it refuses: each test below fails on a trail broken its way.
+
+- SR1. Tabs read in topological order; each linear branch reads uploads → (combined) → (reference lookup) → (filtered)
+  → (calculated) → shaping, and Result overlays the declared output. Held by `tests/test_datasets.py`
+  `sheet_contract` (every demo prompt and standalone follow-up, served) and the trail tests of `tests/test_connected.py`.
+- SR2. A complex analysis shows one nested dependency tree in the rail; every branch/merge node opens a real sheet and
+  displays its actual Python/SQL execution badge. Chrome gate only.
+- SR3. No `combined` tab when only one sheet was uploaded. `tests/test_geo.py` (live: "fx+world single sheet").
+- SR4. Every column used by an emitted filter/join/projection is visible on an earlier sheet or in the Reference tab.
+  `sheet_contract` (a filter's label reads only columns shown earlier).
+- SR5. Step labels are human-readable (no bare QIDs). Chrome gate only.
+- SR6. The Result equals the declared output sheet, row for row; for conversions, the `calculated` column recomputes
+  (amount × rate, exactly). `sheet_contract`.
+- SR7. Provenance badges name the true source (SRC/KB/FX), not a generic AI. `tests/test_connected.py`
+  `test_a_decided_readings_trail_names_and_badges_what_it_reads`.
+- SR8. A modify follow-up keeps the analysis id and increments its revision; a distinct question creates a new id.
+  `tests/test_conversations.py` (live: the modify tests).
+- SR9. A modify that drops a filter drops that filter's words from the analysis name, never adds words.
+  `tests/test_conversations.py` `test_modify_renames_the_analysis_in_place_without_its_dropped_filter` (live).
+- SR10. A top-1 question whose top value is tied shows every tied row. `tests/test_program.py`
+  `test_ties_keep_every_tied_line`.
+- SR11. Each historical rail link restores its exact result while the input-table tabs remain present. Chrome gate only.
+- SR12. A decided reading shows every sheet it owes, declared from its program and the request's links, not from the
+  views emitted: a lookup for a column the links reach, rates and calculated sheets for a converted amount, a combined
+  sheet reading each table a key reaches (`engine/program/lowering.py` `owed`). `sheet_contract`;
+  `tests/test_connected.py` `test_the_sheet_contract_rejects_a_trail_broken_each_way` (eleven damaged trails, and
+  the trail 5294ce14 served, refused for the lookup, rates and calculated sheets it left out).
+- SR13. A rate is drawn as the European Central Bank writes it, and each converted line recomputes from the amount and
+  rate as drawn. `web/tests/workbook_reference.test.js` (`asTyped`); the Chrome gate reads the drawn cells.
+- SR14. A reopened conversation names its steps as they were served, and a step saved with fewer rows than it has
+  reopens from the complete analysis. `web/tests/workbook_reference.test.js`.
+- SR15. A saved reference no answer reads is offered under "+ Reference", not opened as a tab.
+  `web/tests/workbook_reference.test.js`.
+- SR16. Every release record lists what the release takes away, a change to this checklist or to `sheet_contract`
+  and a check emptied over several lines among it. `tests/test_release_record.py` (613664d8 and 1f4021e5 each flagged
+  for the lookup sheet).
+- SR17. Every sheet is its step recomputed from the sheet it reads: a lookup, rates or calculated sheet holds exactly
+  its input's lines, the columns both show cell for cell; a combined sheet each table's lines; a filter its input's
+  lines that meet its label's conditions, those it drops not, and it drops one; a total its function over the column
+  it names, group by group; a selection or ordering its input's lines, an ordering's lines in the order its record
+  states (`order`: each term the input sheet's column it ranks by and its direction, or the line's own order; its limit,
+  offset and ties), a top results sheet exactly the lines that order puts first, every tied one kept. Each rate is
+  the knowledgebase's for its line's code and day, each reached country the one its city's entity holds in the
+  request's own database, one reached value for each source cell, and every column badged by its source. Each sheet
+  shows its first 50 lines of the count it holds and says so where it holds more ("showing the first 50 of 120
+  rows", `web/tests/browser/release-flow.spec.js`), and an answer's sheets come with the record of the run that made
+  them. `sheet_contract` (`_recomputed`, `_ordered`, `_looked_up`, `RequestTruth`; the served suite carries every line
+  of each sheet in its own process, tallies the checks it made and could not make, and lists each total whose column
+  it cannot name); `tests/test_connected.py` `test_the_sheet_contract_rejects_a_trail_broken_each_way` (32 damaged
+  trails, among them the Accuracy review's fifteen, and two only the database can tell).
+- SR18. No column is headed by a plan's own name (`value`, `value_1`, `top_categories_value`): a figure is headed by
+  its formula, a figure a cross or anti-join sheet holds as the sheet it comes from heads it, two that would read
+  alike by the conditions each was kept by or else the part of the analysis it comes from, and a calculation names
+  each figure it reads by that header in brackets ("[SUM(Amount) where City = 'Paris'] / [SUM(Amount)]"); a
+  decomposed answer's columns are its output sheet's. `tests/test_connected.py`
+  `test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them`, `tests/test_complex_datasets.py`
+  `test_a_decomposed_answer_heads_each_figure_by_what_it_computes`, `sheet_contract`'s plan-name rule.
 
 Registered in `CLAUDE.md`'s ownership map. Demo datasets under `web/public/dataset/` are the
 standing fixtures for this checklist.

@@ -192,12 +192,16 @@ function analysisHeading(value){
 function isNum(v){return v!==''&&v!=null&&/^-?\$?[\d,]*\.?\d+%?$/.test(String(v).trim());}
 // A computed sheet carries an exact decimal as a string ("19040.46312152585994148", result-wire.js).
 // It displays like a number, at three decimals at most, and the cell's tooltip keeps the exact value.
-// Uploaded and reference cells are shown as typed.
+// Uploaded and reference cells are shown as typed: an exchange rate is the factor the calculation used, and
+// 1.0754 shown as 1.075 made 310 × the shown rate 333.25 beside 333.374 (the outside review of U1, 2026-12-15).
 function fmt(v,computed){
   if(typeof v==='number'&&!Number.isInteger(v)) return (Math.round(v*1000)/1000).toString();
   if(computed&&typeof v==='string'&&/^-?\d+\.\d{4,}$/.test(v)){ const n=Number(v); if(Number.isFinite(n)) return (Math.round(n*1000)/1000).toString(); }
   return v==null?'':String(v);
 }
+// A column of a derived sheet the server traced to the upload or a reference (a rate, a looked-up figure) is shown as
+// its source writes it; a computed one (an amount times its rate, a total) is rounded for display.
+function asTyped(p){ return !!p&&(p.kind==='input'||p.kind==='reference'&&p.operation!=='amount × rate'); }
 function renderGrid(m){
   const cols=m.cols||[],rows=(m.rows||[]);
   const numeric=cols.map((_,ci)=>rows.length>0&&rows.every(r=>r[ci]===''||r[ci]==null||isNum(r[ci])));
@@ -263,7 +267,7 @@ function renderGrid(m){
   for(let ri=0;ri<Math.max(nrows,edit?1:0);ri++){ const row=shown[ri]||cols.map(()=>'');
     const isNew=edit&&ri===shown.length;                                    // the Access-style "new record" row (editable only)
     h+='<tr'+(isNew?' class=newrow':'')+'><td class=rn>'+(isNew?'<span class=newstar title="New row — type here to add">&lowast;</span>':((ri+1)+(edit?'<button class=rowdel title="Delete row" onclick="delRow(\''+m.id+'\','+ri+')">&times;</button>':'')))+'</td>';
-    for(let ci=0;ci<cols.length;ci++){ const val=fmt(row[ci],!edit), exact=row[ci]==null?'':String(row[ci]);
+    for(let ci=0;ci<cols.length;ci++){ const exact=row[ci]==null?'':String(row[ci]), val=!edit&&asTyped(pcols[ci])?exact:fmt(row[ci],!edit);
       let mark=''; if(rc){ if(ri===SEL.r&&ci===SEL.c)mark=' sel'; else if(ri>=rc.r0&&ri<=rc.r1&&ci>=rc.c0&&ci<=rc.c1)mark=' insel'; }
       const aic=(m.cls==='master'&&m.cellAI&&m.cellAI.has(ri+','+ci))?' aicell':'';   // B3: autofilled cell (edit to confirm)
       h+='<td class="'+(numeric[ci]?'n ':'')+'wbc'+mark+aic+'"'   // EVERY cell is a navigable wbc; only editable sheets accept edits/paste/new-row
@@ -272,9 +276,14 @@ function renderGrid(m){
     h+='</tr>'; }
   if(!rows.length&&!edit) h+='<tr><td class=rn>1</td><td colspan='+Math.max(1,cols.length)+' style="color:#9a93b5">no rows</td></tr>';
   h+='</tbody></table></div>';
-  if(rows.length>MAX_RENDER_ROWS) h+='<div class=capnote>showing the first '+MAX_RENDER_ROWS+' of '+rows.length+' rows</div>';
+  // A derived sheet carries its first lines beside how many it holds (the run's record: `lines`): a filtered sheet of
+  // 970 lines read as 50, with nothing said (the Accuracy review of U1, 2026-12-15).
+  const held=Math.max(rows.length,Number(m.lines)||0);
+  if(held>shown.length) h+='<div class=capnote>showing the first '+shown.length+' of '+held+' rows</div>';
   return h;
 }
+// How many lines a step's sheet holds, where the run's record says (its rows are the first of them); else none said.
+function sheetLines(view){ const n=Number(view&&view.lines); return Number.isInteger(n)&&n>=0?n:undefined; }
 function tokCls(tk){const u=tk.toUpperCase();
   if(['SELECT','SUM','COUNT','AVG','MIN','MAX','FROM','JOIN','LEFT','ON','WHERE','AND','OR','GROUP','BY','ORDER','LIMIT','DESC','ASC','AS','IS','NULL','NULLIF'].includes(u))return 'kw';
   if(/^'/.test(tk))return 'lit';
@@ -682,7 +691,8 @@ async function loadAnalysis(analysisId,revision,options){
         name:stepLabel(item), desc:stepDesc(item), cols:item.columns||[], rows:item.rows||[],
         sql:item.sql||'', python:item.python||'', execution:item.execution,columnProvenance:item.column_provenance||[],
         viewName:item.name||'',op:item.op||'',inputs:item.inputs||[],section:item.section||null,sectionLabel:item.section_label||'',
-        sectionQuestion:item.section_question||'',sectionInputs:item.section_inputs||[],isOutput:!!item.is_output});
+        sectionQuestion:item.section_question||'',sectionInputs:item.section_inputs||[],isOutput:!!item.is_output,
+        logicalName:item.logical_name||'',computes:item.computes||'',lines:sheetLines(item)});
     });
     if(!VIEWS.length&&answer.sql&&answer.result){
       const result=answer.result;
@@ -996,7 +1006,8 @@ function appendView(v,execution=null,executionKey=null){
   addSheet({id:'v'+RUN+'_'+VIEWS.length, cls:'deriv', name:label, desc:stepDesc(item), cols:item.columns||[], rows:item.rows||[], sql:item.sql||'', python:item.python||'',
     execution:item.execution,executionKey:item.executionKey,columnProvenance:item.column_provenance||[],
     viewName:item.name||'',op:item.op||'',inputs:item.inputs||[],section:item.section||null,sectionLabel:item.section_label||'',
-    sectionQuestion:item.section_question||'',sectionInputs:item.section_inputs||[],isOutput:!!item.is_output});
+    sectionQuestion:item.section_question||'',sectionInputs:item.section_inputs||[],isOutput:!!item.is_output,
+    logicalName:item.logical_name||'',computes:item.computes||'',lines:sheetLines(item)});
 }
 function appendResolve(r){
   if(r.columns)r=RESULT_WIRE.table(r);

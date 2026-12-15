@@ -18,8 +18,12 @@ import io
 import json
 import math
 import os
+import re
 import sys
 import subprocess
+from collections import Counter
+from datetime import date
+from decimal import Decimal
 from pathlib import Path
 
 DATASET_DIR = Path(__file__).resolve().parents[1] / "web" / "public" / "dataset"
@@ -247,14 +251,665 @@ def grade_answer(response, expected, *, fx=False, followup=False):
     return None if abs(actual - expected) <= tolerance else f'expected {expected}, got {actual}'
 
 
+# docs/SHEETS_AS_REASONING.md: the step grammar's rank of each row-level op; shaping ends the row-level steps
+_STEP_RANK = {"join": 2, "world_join": 3, "filter": 4, "world_filter": 4, "time_filter": 4, "convert": 5}
+# a store's name in a header, a label, an input or a cell (engine/program/store.py): a table `_t0`, a line column, a
+# stored form `c3_f`, a trail side `_t0_lookup`, SQLite's row id
+_STORE_NAME = re.compile(r"(?<![A-Za-z0-9])(_[tfn]\d+(?:_\w+)?|_role|_line|_label(?:_len)?|_section(?:_text|_path)?|rowid|c\d+_[tfndwo])(?![A-Za-z0-9])")
+_ECB_FIRST = "1999-01-04"     # the European Central Bank's first reference rates
+# a plan's own name for a column it computes, as a whole header: a stage's figure (`value`), its order among ties or
+# groups (`tied_line`, `rank_1`), a carried column (`shown_0`, `key_0`), a calculation's side (`aggregate_operand_1`)
+_PLAN_NAME = re.compile(r"value(_\d+)?|rank_\d+|key_\d+|group_\d+|tied_line|shown_\d+|aggregate_operand_\d+|figure|first_line|owner")
+# a numbered plan name inside a header's formula: a share's ratio was headed "value_1 / value_2"
+_PLAN_TOKEN = re.compile(r"(?<![A-Za-z0-9_])(value|rank|key|group|shown|aggregate_operand)_\d+(?![A-Za-z0-9_])")
+
+
+def _header(column, provenance):
+    """(table chip, header) of a sheet's column as the workspace draws it (web/public/lib/workbook.js splitCol)."""
+    parts = re.fullmatch(r"([A-Za-z0-9_]+)__(.+)", str(column))
+    p = provenance or {}
+    if parts and p.get("kind") in ("input", "reference") and p.get("table") and p.get("column"):
+        return str(p["table"]), str(p["column"])
+    if parts and p.get("kind") == "derived" and p.get("operation") == "line" and p.get("column"):
+        return "", str(p["column"])
+    return (parts.group(1), parts.group(2)) if parts else ("", str(column))
+
+
+def _number(cell):
+    from decimal import Decimal, InvalidOperation
+
+    if cell is None or cell == "":
+        return None
+    try:
+        return Decimal(str(cell).replace(",", "").strip())
+    except InvalidOperation:
+        return None
+
+
+_AGGREGATE = re.compile(r"(?P<function>SUM|AVERAGE|MIN|MAX|COUNT)\((?P<distinct>DISTINCT )?(?P<column>.+)\)")
+_ATOM = re.compile(r"(?P<column>.+?) (?:(?P<empty>is (?:not )?empty)|(?P<op><=|>=|!=|<>|=|<|>) (?P<value>'(?:[^']|'')*'|-?\d+(?:\.\d+)?))")
+_RATE_STEP = re.compile(r"look up the exchange rate to (?P<target>[A-Z]{3}) on (?P<code>.+)")
+UNKNOWN = object()          # what a truth cannot say: a column it reaches no row for
+# How many of each recomputation the contract made, and how many it could not (a sheet past the record's first 50
+# lines, a label or a header it cannot read): the suite prints it, so a check that never ran is seen not to have.
+CHECKED: Counter = Counter()
+UNNAMED: list[str] = []     # each total not recomputed for a column it cannot name: "<sheet>: <header>", read per answer
+
+
+class RequestTruth:
+    """What a request's own database holds for the cells a trail looked up: each currency code's rate to a target on a
+    day (knowledgebase."exchange_rate", the rows the request reached) and a city's country (the column's mapping into
+    the knowledgebase, then knowledgebase."city" and "country"). Read independently of the trail, which shows what
+    the run looked up; UNKNOWN where the database holds nothing to say."""
+
+    def __init__(self, database):
+        self.database = database
+
+    def rate(self, code, day, target):
+        column = f"rate_to_{target.lower()}"
+        try:
+            row = self.database.connection.execute(
+                f'SELECT "{column}" FROM knowledgebase."exchange_rate" WHERE UPPER(TRIM("currency_code")) = ? AND "date" = ?',
+                (str(code).strip().upper(), str(day)[:10])).fetchone()
+        except Exception:      # noqa: BLE001 — no such column or table: the database cannot say
+            return UNKNOWN
+        return UNKNOWN if row is None else (None if row[0] is None else Decimal(str(row[0])))
+
+    def reached(self, table, column, path, cell):
+        if path != ["country"] or cell is None:
+            return UNKNOWN
+        from engine.prepared import MAPPING_KNOWLEDGEBASE
+
+        mapping = self.database.mapping_of(table, column, MAPPING_KNOWLEDGEBASE)
+        if mapping is None:
+            return UNKNOWN
+        connection = self.database.connection
+        entity = connection.execute(f'SELECT "world_type", "world_key" FROM main."{mapping}" WHERE "value" = ?', (str(cell),)).fetchone()
+        if entity is None or entity[0] != "city":
+            return UNKNOWN
+        try:
+            name = connection.execute('SELECT n."name" FROM knowledgebase."city" AS c JOIN knowledgebase."country" AS n ON n."qid" = c."country" '
+                                      'WHERE c."qid" = ? ORDER BY n."name" LIMIT 1', (entity[1],)).fetchone()
+        except Exception:      # noqa: BLE001 — the image holds no city or country table
+            return UNKNOWN
+        return None if name is None else name[0]
+
+
+def _cell(cell):
+    """A cell as two sheets showing one value agree on it: blank as None, a figure as its Decimal, text as written."""
+    if cell is None or str(cell).strip() == "":
+        return None
+    number = _number(cell)
+    return number if number is not None else str(cell).strip()
+
+
+def _sheet(view):
+    """(headers, rows, lines) of a view: each column's (table chip, header) as drawn, its rows (the record keeps the
+    first 50) and how many lines it holds."""
+    provenance = view.get("column_provenance") or []
+    headers = [_header(column, provenance[i] if i < len(provenance) else None) for i, column in enumerate(view.get("columns") or [])]
+    rows = [list(row) for row in view.get("rows") or []]
+    return headers, rows, int(view.get("lines", len(rows)))
+
+
+def _upload(table):
+    """An upload as a sheet: its columns under its own chip, its lines that hold any cell."""
+    rows = [list(row) for row in table["rows"] if any(str(cell).strip() for cell in row if cell is not None)]
+    return [(table["name"], column) for column in table["columns"]], rows, len(rows)
+
+
+def _by_head(headers):
+    """{header -> its first position}, a header read without its chip (a shaping sheet's columns carry none)."""
+    found: dict[str, int] = {}
+    for at, (_chip, head) in enumerate(headers):
+        found.setdefault(head, at)
+    return found
+
+
+def _lines_of(rows, positions):
+    return [tuple(_cell(row[at]) if at < len(row) else None for at in positions) for row in rows]
+
+
+def _close(shown, figure) -> bool:
+    """Whether a shown figure is ``figure`` as drawn: equal, or within its own last place's rounding."""
+    value = _number(shown)
+    if value is None or figure is None:
+        return value is None and figure is None
+    exponent = value.as_tuple().exponent
+    places = -exponent if isinstance(exponent, int) and exponent < 0 else 0
+    return abs(value - figure) <= Decimal(5) * Decimal(10) ** (-places - 1) + abs(figure) * Decimal("1e-12")
+
+
+def _conditions(label):
+    """A filter label's conditions, each a match of _ATOM, or None where the label is no plain conjunction the contract
+    reads (an "or", a parenthesis, a condition it cannot parse)."""
+    text = label[len("where "):] if label.startswith("where ") else label
+    parts, current, quoted = [], "", False
+    at = 0
+    while at < len(text):
+        if text[at] == "'":
+            quoted = not quoted
+        if not quoted and text.startswith(" and ", at):
+            parts.append(current)
+            current, at = "", at + len(" and ")
+            continue
+        if not quoted and (text.startswith(" or ", at) or text[at] in "()"):
+            return None
+        current += text[at]
+        at += 1
+    parts.append(current)
+    atoms = [_ATOM.fullmatch(part.strip()) for part in parts if part.strip()]
+    return atoms if atoms and all(atoms) else None
+
+
+def _holds(atom, row, headers):
+    """Whether a line meets one condition of a filter's label; None where no shown column has its name."""
+    at = _by_head(headers).get(atom.group("column"))
+    if at is None:
+        return None
+    cell = _cell(row[at] if at < len(row) else None)
+    if atom.group("empty"):
+        return (cell is None) == (atom.group("empty") == "is empty")
+    if cell is None:
+        return False
+    literal = atom.group("value")
+    value = literal[1:-1].replace("''", "'") if literal.startswith("'") else literal
+    if _number(value) is not None and isinstance(cell, Decimal):
+        value = _number(value)
+    elif isinstance(cell, Decimal) or _number(value) is not None:
+        value, cell = str(value).casefold(), str(row[at]).strip().casefold()
+    else:
+        value, cell = str(value).casefold(), str(cell).casefold()
+    return {"=": cell == value, "!=": cell != value, "<>": cell != value, "<": cell < value, "<=": cell <= value,
+            ">": cell > value, ">=": cell >= value}[atom.group("op")]
+
+
+def _figure(function, cells, distinct=False):
+    """An aggregate's figure over a column's cells as the sheet's function computes it; UNKNOWN over text it does not
+    order or add."""
+    present = [cell for cell in cells if cell is not None]
+    if distinct:
+        present = list(dict.fromkeys(present))
+    if function == "COUNT":
+        return Decimal(len(present))
+    numbers = [cell for cell in present if isinstance(cell, Decimal)]
+    if len(numbers) != len(present):
+        return UNKNOWN
+    if not numbers:
+        return None
+    if function == "SUM":
+        return sum(numbers, Decimal(0))
+    if function == "AVERAGE":
+        return sum(numbers, Decimal(0)) / len(numbers)
+    return min(numbers) if function == "MIN" else max(numbers)
+
+
+def _first_difference(mine, theirs):
+    """A line one list of lines holds more often than the other, for the message."""
+    extra = Counter(mine) - Counter(theirs)
+    missing = Counter(theirs) - Counter(mine)
+    return (f"shows {list(next(iter(extra)))}" if extra else "") + (" and " if extra and missing else "") + \
+        (f"leaves out {list(next(iter(missing)))}" if missing else "")
+
+
+def _recomputed(view, sheet, sources) -> list[str]:
+    """What one sheet breaks of its step recomputed from the sheets it reads (the Accuracy review of U1, 2026-12-15: a
+    trail whose lookup dropped a line, whose filter kept a Japan line under "France", whose rate read 1.2, whose total
+    read 999 passed every rule on its views). A lookup, rates or calculated sheet holds exactly its input's lines, the
+    columns both show cell for cell; a combined sheet holds its first table's lines, each table's columns a line of that
+    table; a filter's lines are its input's lines that meet its label's conditions, those it drops do not, and it drops
+    one; a total's figures are its function over the column it names on the sheet it reads, group by group; a selection
+    or an ordering shows its input's lines, the top lines lines of its input. A check that needs a line past the
+    record's first 50 is not made, and is counted not made."""
+    name, op = view.get("name"), view.get("op")
+    headers, rows, lines = sheet
+    if not sources:
+        return []
+    broken = []
+    read_name, (read_headers, read_rows, read_lines) = sources[0]
+    whole = lines <= len(rows) and read_lines <= len(read_rows)
+    if op in ("world_join", "convert", "sort", "select"):
+        if op in ("sort", "select"):
+            there = _by_head(read_headers)
+            pairs = [(at, there[head]) for at, (_chip, head) in enumerate(headers) if head in there]
+        else:
+            there = {header: at for at, header in reversed(list(enumerate(read_headers)))}
+            pairs = [(at, there[header]) for at, header in enumerate(headers) if header in there]
+        if lines != read_lines:
+            broken.append(f"{name}: {lines} lines from {read_name!r}'s {read_lines}")
+        if pairs:
+            mine, theirs = _lines_of(rows, [a for a, _ in pairs]), _lines_of(read_rows, [b for _, b in pairs])
+            if whole:
+                CHECKED["lines carried, whole"] += 1
+                if Counter(mine) != Counter(theirs):
+                    broken.append(f"{name}: not {read_name!r}'s lines on the columns both show: {_first_difference(mine, theirs)}")
+            elif op != "sort":
+                CHECKED["lines carried, first 50"] += 1
+                for line, (a, b) in enumerate(zip(mine, theirs)):
+                    if a != b:
+                        broken.append(f"{name}: line {line + 1} reads {list(a)} where {read_name!r} reads {list(b)}")
+                        break
+            else:
+                CHECKED["not made: an ordering past 50 lines"] += 1
+    elif op == "join":
+        if lines != read_lines:
+            broken.append(f"{name}: {lines} lines from {read_name!r}'s {read_lines}")
+        for source_name, (source_headers, source_rows, source_lines) in sources:
+            there = {header: at for at, header in reversed(list(enumerate(source_headers)))}
+            pairs = [(at, there[header]) for at, header in enumerate(headers) if header in there]
+            if not pairs or source_lines > len(source_rows):
+                CHECKED["not made: a combined table past 50 lines"] += 1
+                continue
+            CHECKED["combined lines"] += 1
+            held = set(_lines_of(source_rows, [b for _, b in pairs]))
+            stray = [line for line in _lines_of(rows, [a for a, _ in pairs]) if any(cell is not None for cell in line) and line not in held]
+            if stray:
+                broken.append(f"{name}: {list(stray[0])} is no line of {source_name!r}")
+    elif op in ("filter", "world_filter", "time_filter", "topn"):
+        there = _by_head(read_headers) if op == "topn" else {header: at for at, header in reversed(list(enumerate(read_headers)))}
+        pairs = [(at, there[head if op == "topn" else header]) for at, header in enumerate(headers)
+                 for head in [header[1]] if (head if op == "topn" else header) in there]
+        mine = _lines_of(rows, [a for a, _ in pairs])
+        if read_lines <= len(read_rows):
+            CHECKED["kept lines are input lines"] += 1
+            extra = Counter(mine) - Counter(_lines_of(read_rows, [b for _, b in pairs]))
+            if extra:
+                broken.append(f"{name}: {list(next(iter(extra)))} is no line of {read_name!r}")
+        if op != "topn" and lines >= read_lines and not view.get("is_output"):
+            broken.append(f"{name}: drops no line of {read_name!r}'s {read_lines}")
+        atoms = _conditions(view.get("label") or "") if op != "topn" else None
+        if op != "topn" and atoms is None:
+            CHECKED["not made: a filter label it cannot read"] += 1
+        if atoms:
+            CHECKED["filter conditions on kept lines"] += 1
+            for row in rows:
+                failed = [atom.group(0) for atom in atoms if _holds(atom, row, headers) is False]
+                if failed:
+                    broken.append(f"{name}: keeps {row} which does not meet {failed[0]!r}")
+                    break
+            verdicts = [[_holds(atom, row, read_headers) for atom in atoms] for row in read_rows]
+            if whole and all(verdict is not None for line in verdicts for verdict in line):
+                CHECKED["filter conditions on dropped lines"] += 1
+                meeting = [row for row, line in zip(read_rows, verdicts) if all(line)]
+                expected = _lines_of(meeting, [b for _, b in pairs])
+                if Counter(mine) != Counter(expected):
+                    broken.append(f"{name}: not the lines of {read_name!r} that meet {view.get('label')!r}: {_first_difference(mine, expected)}")
+    elif op == "group_agg":
+        there = _by_head(read_headers)
+        keys, figures = [], []
+        for at, (_chip, head) in enumerate(headers):
+            match = _AGGREGATE.fullmatch(head)
+            if head == "number of lines":
+                figures.append((at, "LINES", None, False))
+            elif match and match.group("column") in there:
+                figures.append((at, match.group("function"), there[match.group("column")], bool(match.group("distinct"))))
+            elif head in there:
+                keys.append((at, there[head]))
+            else:
+                UNNAMED.append(f"{name}: {head}")
+                figures = keys = None
+                break
+        if figures is None:
+            CHECKED["not made: a total of a column it cannot name"] += 1
+            return broken
+        if not whole:
+            CHECKED["not made: a total past the record's lines"] += 1
+            return broken
+        CHECKED["totals recomputed"] += 1
+        groups: dict[tuple, list] = {}
+        for row in read_rows:
+            groups.setdefault(tuple(_cell(row[b]) for _, b in keys), []).append(row)
+        if not keys:
+            groups.setdefault((), [])
+        expected = {key: [Decimal(len(members)) if function == "LINES" else _figure(function, [_cell(member[b]) for member in members], distinct)
+                          for _at, function, b, distinct in figures] for key, members in groups.items()}
+        if lines != len(expected):
+            broken.append(f"{name}: {lines} lines where {read_name!r} holds {len(expected)} groups")
+        for row in rows:
+            key = tuple(_cell(row[a]) for a, _ in keys)
+            if key not in expected:
+                broken.append(f"{name}: {list(key)} is no group of {read_name!r}")
+                continue
+            for (at, _function, _b, _distinct), figure in zip(figures, expected[key]):
+                if figure is not UNKNOWN and not _close(row[at], figure):
+                    broken.append(f"{name}: {headers[at][1]} reads {row[at]} where {read_name!r} gives {figure}")
+    return broken
+
+
+def _ordered(view, sheet, read, grouped=False, grouped_from=None) -> list[str]:
+    """What an ordering breaks of its order recomputed from the sheet it reads (the Accuracy review's second round,
+    2026-12-15: a top results sheet showing Ed's 11, the lowest, under "the highest", and a breakdown's sorted sheet
+    reversed, passed every rule). The record states the order in the sheet's own headers (engine/deterministic/
+    service.py _orders): each term a column it ranks by and its direction, or the line's own order (a tie's line; a
+    group's first line on the sheet the grouping reads, ``grouped_from``). Its lines follow the order, line after line;
+    a top results sheet keeps exactly the lines the order puts first, its limit and offset, every line tied on the
+    terms whose ties it keeps. A check whose order or lines the sheets do not hold is counted not made."""
+    name, order = view.get("name"), view.get("order")
+    headers, rows, lines = sheet
+    read_name, (read_headers, read_rows, read_lines) = read
+    if not order:
+        CHECKED["not made: an ordering the record does not state"] += 1
+        return []
+    there = _by_head(read_headers)
+    if any(term.get("by") is None and not term.get("line") or term.get("by") is not None and term["by"] not in there for term in order):
+        CHECKED["not made: an ordering by a column no sheet shows"] += 1
+        return []
+    first_line = None
+    if any(term.get("line") for term in order) and grouped and grouped_from is None:
+        CHECKED["not made: a group's first line on a sheet not shown"] += 1
+        return []
+    if any(term.get("line") for term in order) and grouped:
+        below_headers, below_rows, below_lines = grouped_from
+        below = _by_head(below_headers)
+        keys = [(at, below[head]) for at, (_chip, head) in enumerate(read_headers) if head in below and not _AGGREGATE.fullmatch(head)]
+        if below_lines > len(below_rows) or not keys:
+            CHECKED["not made: a group's first line past 50 lines"] += 1
+            return []
+        firsts: dict[tuple, int] = {}
+        for at, line in enumerate(_lines_of(below_rows, [b for _, b in keys])):
+            firsts.setdefault(line, at)
+        first_line = [firsts.get(line) for line in _lines_of(read_rows, [a for a, _ in keys])]
+
+    def key(at):
+        row = read_rows[at]
+        return [(first_line[at] if first_line is not None else at) if term.get("line") else _cell(row[there[term["by"]]]) for term in order]
+
+    def compare(a, b, terms):
+        for term, x, y in zip(terms, a, b):
+            if x == y:
+                continue
+            if x is None or y is None:
+                return 1 if x is None else -1      # NULLS LAST, either way
+            if type(x) is not type(y):
+                raise TypeError
+            return (1 if x > y else -1) * (-1 if term.get("descending") else 1)
+        return 0
+
+    pairs = [(at, there[head]) for at, (_chip, head) in enumerate(headers) if head in there]
+    where: dict[tuple, list[int]] = {}
+    for at, line in enumerate(_lines_of(read_rows, [b for _, b in pairs])):
+        where.setdefault(line, []).append(at)
+    matched = [where[line].pop(0) for line in _lines_of(rows, [a for a, _ in pairs]) if where.get(line)]
+    broken = []
+    try:
+        keys = {at: key(at) for at in set(matched)}
+        CHECKED["ordering, line after line"] += 1
+        for before, after in zip(matched, matched[1:]):
+            if compare(keys[before], keys[after], order) > 0:
+                broken.append(f"{name}: {read_rows[after]} follows {read_rows[before]}, against its order")
+                break
+        if view.get("op") != "topn" or view.get("limit") is None:
+            return broken
+        if read_lines > len(read_rows):
+            CHECKED["not made: a top results sheet over more than 50 lines"] += 1
+            return broken
+        CHECKED["top results recomputed"] += 1
+        everyone = {at: key(at) for at in range(len(read_rows))}
+        limit, offset, ties = int(view["limit"]), int(view.get("offset") or 0), int(view.get("ties") or 0)
+        ranking = order[:ties] if ties else order
+
+        def better(at, terms):
+            return sum(1 for other in everyone if other != at and compare(everyone[other][:len(terms)], everyone[at][:len(terms)], terms) < 0)
+
+        if ties:
+            expected = [at for at in everyone if better(at, ranking) < limit]
+        else:
+            expected = None
+            if len(matched) != min(limit, max(0, len(read_rows) - offset)):
+                broken.append(f"{name}: keeps {len(matched)} lines where its order keeps {min(limit, max(0, len(read_rows) - offset))}")
+            for at in matched:
+                level = sum(1 for other in everyone if other != at and compare(everyone[other], everyone[at], order) <= 0)
+                if better(at, order) >= offset + limit or level < offset:
+                    broken.append(f"{name}: keeps {read_rows[at]}, which its order does not put among lines {offset + 1} to {offset + limit}")
+                    break
+        if expected is not None:
+            mine, theirs = _lines_of(rows, [a for a, _ in pairs]), _lines_of([read_rows[at] for at in expected], [b for _, b in pairs])
+            if Counter(mine) != Counter(theirs):
+                broken.append(f"{name}: not the lines its order puts first ({limit}, ties kept): {_first_difference(mine, theirs)}")
+    except TypeError:
+        CHECKED["not made: an ordering over text and figures together"] += 1
+    return broken
+
+
+def _looked_up(view, sheet, uploads, truth) -> list[str]:
+    """What a lookup or rates sheet breaks of the knowledgebase: each rate the rate of its line's code on its day to the
+    target, each reached cell the one its source cell's entity holds (``truth``, the request's own database), one
+    reached value for each source cell, and each column badged by its source: a column the upload holds as the upload's,
+    every other as the reference's."""
+    name = view.get("name")
+    headers, rows, _lines = sheet
+    provenance = view.get("column_provenance") or []
+    broken = []
+    if view.get("op") not in _STEP_RANK:
+        return broken
+    for at, ((chip, head), badge) in enumerate(zip(headers, provenance)):
+        if isinstance(badge, dict) and badge.get("kind") == "input" and head not in uploads.get(chip, ()):
+            broken.append(f"{name}: {head!r} is badged as the upload {chip!r}'s, which holds no such column")
+        if " → " in head and head not in uploads.get(chip, ()) and not (isinstance(badge, dict) and badge.get("kind") in ("reference", "derived")):
+            broken.append(f"{name}: {head!r} is reached, and not badged by its source")
+    if view.get("op") != "world_join":
+        return broken
+    by_head = {header: at for at, header in reversed(list(enumerate(headers)))}
+    rate_step = _RATE_STEP.fullmatch(view.get("label") or "")
+    for at, ((chip, head), badge) in enumerate(zip(headers, provenance)):
+        if not isinstance(badge, dict) or badge.get("kind") != "reference":
+            continue
+        if rate_step and head.endswith(" rate") and badge.get("source") == "European Central Bank":
+            code_at = next((i for i, (_c, h) in enumerate(headers) if h == rate_step.group("code")), None)
+            day_at = by_head.get((chip, head + " date"))
+            if code_at is None or day_at is None or truth is None:
+                CHECKED["not made: a rate whose code, day or database is not at hand"] += 1
+                continue
+            CHECKED["rates against the knowledgebase"] += 1
+            for row in rows:
+                if _cell(row[at]) is None:
+                    continue
+                held = truth.rate(row[code_at], row[day_at], rate_step.group("target"))
+                if held is UNKNOWN or held is None or _number(row[at]) != held:
+                    if held is UNKNOWN:
+                        broken.append(f"{name}: {row[code_at]} on {row[day_at]} reads {row[at]}, a rate the knowledgebase does not hold")
+                    else:
+                        broken.append(f"{name}: {row[code_at]} on {row[day_at]} reads {row[at]} where the knowledgebase holds {held}")
+                    break
+            continue
+        if " → " not in head or badge.get("source") == "European Central Bank":
+            continue
+        source, *path = head.split(" → ")
+        source_at = by_head.get((chip, source))
+        if source_at is None:
+            continue
+        CHECKED["reached cells one value each"] += 1
+        values: dict = {}
+        for row in rows:
+            values.setdefault(_cell(row[source_at]), set()).add(_cell(row[at]))
+        split = [(cell, sorted(map(str, held))) for cell, held in values.items() if len(held) > 1]
+        if split:
+            broken.append(f"{name}: {split[0][0]!r} reaches {split[0][1]} on different lines")
+        if truth is None:
+            continue
+        for cell, held in values.items():
+            expected = truth.reached(chip, source, path, cell)
+            if expected is UNKNOWN:
+                CHECKED["not made: a reached cell the database does not say"] += 1
+                continue
+            CHECKED["reached cells against the database"] += 1
+            if next(iter(held)) != _cell(expected):
+                broken.append(f"{name}: {cell!r} reaches {next(iter(held))!r} where the knowledgebase holds {expected!r}")
+                break
+    return broken
+
+
+def sheet_contract(response, tables, truth=None) -> list[str]:
+    """What the reasoning sheets of one served answer break of docs/SHEETS_AS_REASONING.md (owner, 2026-12-15, after
+    the release showed one filtered sheet of `_t0___role`, a fold and a row id for "total amount in France in US
+    dollars"): the row-level steps in the grammar's order (a calculated sheet first only for a filter that reads its
+    column); no store name (`_t0`, `_role`, `c3_f`, `rowid`) in a header, a table, a label, an input or a cell; every
+    column a filter's label names shown on an earlier sheet or an upload; every row-level sheet over an upload
+    carrying every column of that upload; each converted line's amount times its rate equal to its converted
+    amount, exactly; and the Result the declared output sheet, row for row.
+
+    The outside review of U1 (2026-12-15) took a right trail and broke it nine ways; the contract let each pass. Each
+    is now its own rule: an answer with a Result shows its sheets (a retried answer, the retry's one written query,
+    shows none); every sheet reads an upload or an earlier sheet, so a step left out leaves its reader reading nothing
+    shown; a column the knowledgebase supplies first appears on a lookup sheet and an amount times its rate on a
+    calculated one; each rate's day is one the European Central Bank published (1999-01-04 to today).
+
+    The sheets a decided reading owes are declared from its program and the request's links, not from the views the
+    trail emits (engine/program/lowering.py owed, carried by the run's record): a lookup sheet for a column the links
+    reach, rates and calculated sheets for a converted amount, a combined sheet reading each table a key reaches. A
+    trail of the total alone, its input re-pointed at the upload, broke no rule the views alone could state.
+
+    Every sheet is its step recomputed from the sheet it reads (_recomputed: the Accuracy review of U1, 2026-12-15,
+    broke a right trail thirteen ways the rules above let pass), each lookup and rate is what the request's own
+    database holds (_looked_up, with ``truth``: RequestTruth over the request database), every sheet shows its first
+    RECORD_LINES lines of the ``lines`` it holds, and an answer's sheets come with the record of the run that made
+    them. The checks made and not made are tallied in CHECKED."""
+    from engine.deterministic.service import RECORD_LINES
+
+    views = response.get("views") or []
+    if response.get("error"):
+        return []
+    if not views:
+        retried = (response.get("check") or {}).get("state") == "retried"
+        shown = (response.get("result") or {}).get("rows")
+        return [] if retried or not shown else ["an answer with a Result shows no sheet"]
+    broken = []
+    record = response.get("deterministic")
+    owed = (record or {}).get("owed")
+    if record is None:
+        # a decided reading's sheets come with the record of the run that made them, which declares what it owes; an
+        # answer without one could leave any sheet out unseen (the Accuracy review of U1, 2026-12-15)
+        broken.append("the answer's sheets carry no record of the run that made them")
+    elif owed is None and not response.get("decomposition"):
+        broken.append("the run's record declares no sheets its reading owes")
+    logical = [str(view.get("logical_name") or "") for view in views]
+    for stage in (owed or {}).get("stages") or ():
+        if not any(name == stage or name.endswith("_" + stage) for name in logical):
+            broken.append(f"the reading owes a {stage} sheet; none is shown")
+    for table in (owed or {}).get("combined") or ():
+        if not any(view.get("op") == "join" and table in (view.get("inputs") or ()) for view in views):
+            broken.append(f"the reading reads {table!r} through a key; no combined sheet reads it")
+    names = {table["name"] for table in tables}
+    earlier: set[str] = set()
+    uploads = {table["name"]: list(table["columns"]) for table in tables}
+    seen = {column for columns in uploads.values() for column in columns}
+    shaped = False
+    ranks = []
+    drawn = {table["name"]: _upload(table) for table in tables}
+    views_by: dict[str, dict] = {}
+    for view in views:
+        op, name = view.get("op"), view.get("name")
+        sheet = _sheet(view)
+        if len(sheet[1]) != min(sheet[2], RECORD_LINES):
+            broken.append(f"{name}: shows {len(sheet[1])} lines where it holds {sheet[2]}")
+        broken += _recomputed(view, sheet, [(read, drawn[read]) for read in view.get("inputs") or [] if read in drawn])
+        broken += _looked_up(view, sheet, uploads, truth)
+        if op in ("sort", "topn") and (view.get("inputs") or [None])[0] in drawn:
+            read = view["inputs"][0]
+            grouping = views_by.get(read)
+            below = (grouping.get("inputs") or [None])[0] if grouping is not None and grouping.get("op") == "group_agg" else None
+            broken += _ordered(view, sheet, (read, drawn[read]), grouping is not None and grouping.get("op") == "group_agg", drawn.get(below))
+        drawn[name] = sheet
+        views_by[name] = view
+        columns, provenance = view.get("columns") or [], view.get("column_provenance") or []
+        headers = [_header(column, provenance[i] if i < len(provenance) else None) for i, column in enumerate(columns)]
+        texts = [view.get("label") or "", *map(str, view.get("inputs") or []), *(chip for chip, _ in headers), *(head for _, head in headers)]
+        texts += [cell for row in view.get("rows") or [] for cell in row if isinstance(cell, str)]
+        named = sorted({match.group(1) for text in texts for match in _STORE_NAME.finditer(text)})
+        if named:
+            broken.append(f"{name}: a store name on the sheet: {named}")
+        if not view.get("inputs"):
+            # the client names a step's sources by its inputs, else by the tables its SQL reads: the store's own
+            broken.append(f"{name}: names no input")
+        unseen = [read for read in view.get("inputs") or [] if read not in names and read not in earlier]
+        if unseen:
+            broken.append(f"{name}: reads {unseen}, neither an upload nor an earlier sheet")
+        earlier.add(name)
+        for at, ((_chip, head), p) in enumerate(zip(headers, provenance)):
+            if not isinstance(p, dict) or p.get("kind") != "reference":
+                continue
+            step = "convert" if p.get("operation") == "amount × rate" else "world_join"
+            if head not in seen and op != step:
+                broken.append(f"{name}: {head!r} first appears on a {op} sheet, not on the {step} that supplies it")
+            days = [row[at] for row in view.get("rows") or [] if row[at] not in (None, "")]
+            if p.get("source") == "European Central Bank" and str(head).endswith(" rate date") and \
+                    any(not (_ECB_FIRST <= str(day)[:10] <= date.today().isoformat()) for day in days):
+                broken.append(f"{name}: {head!r} holds a day the European Central Bank published no rate on")
+        # an upload's own column may be called "value" (formesign-contracts): only a header no upload holds is the plan's
+        planned = sorted({head for chip, head in headers if (_PLAN_NAME.fullmatch(str(head)) or _PLAN_TOKEN.search(str(head)))
+                          and head not in uploads.get(chip, ())})
+        if planned:
+            broken.append(f"{name}: a plan's own name heads a column: {planned}")
+        row_level = op in _STEP_RANK and not shaped
+        if op not in _STEP_RANK:
+            shaped = True
+        if row_level:
+            ranks.append((op, name, view.get("label") or ""))
+            shown = {(chip, head) for chip, head in headers}
+            for upload, upload_columns in uploads.items():
+                if any(chip == upload for chip, _head in headers):
+                    missing = [column for column in upload_columns if (upload, column) not in shown]
+                    if missing:
+                        broken.append(f"{name}: the upload {upload!r}'s columns {missing} are not on the sheet")
+        label = view.get("label") or ""
+        if op in ("filter", "world_filter", "time_filter"):
+            for other in sorted({head for chip, head in headers if head and head in label}):
+                if other not in seen:
+                    broken.append(f"{name}: its label reads {other!r}, which no earlier sheet shows")
+        if op == "convert":
+            by_head = {head: i for i, (_chip, head) in enumerate(headers)}
+            for i, p in enumerate(provenance):
+                if not (p and p.get("operation") == "amount × rate"):
+                    continue
+                converted = headers[i][1]
+                path = converted.rsplit(" → ", 1)[0]     # "Amount", or through a key "Rep → Quota", reps' "Quota"
+                amount, rate = by_head.get(path, by_head.get(path.split(" → ")[-1])), by_head.get(f"{converted} rate")
+                if amount is None or rate is None:
+                    broken.append(f"{name}: {converted!r} is not shown beside its amount and its rate")
+                    continue
+                for row in view.get("rows") or []:
+                    a, r, c = _number(row[amount]), _number(row[rate]), _number(row[i])
+                    if (c is None) != (a is None or r is None) or (c is not None and a * r != c):
+                        broken.append(f"{name}: {row[amount]} × {row[rate]} is not {row[i]}")
+                        break
+        seen.update(head for _chip, head in headers)
+    order = [_STEP_RANK[op] for op, _name, _label in ranks]
+    for (op, name, label), (before, _before_name, _l), rank, previous in zip(ranks[1:], ranks, order[1:], order):
+        if rank < previous and not (before == "convert" and op in ("filter", "world_filter")):
+            broken.append(f"{name}: {op} after {before}, out of the grammar's order")
+    output = next((view for view in views if view.get("is_output")), views[-1])
+    if output is not views[-1]:
+        broken.append(f"the Result {output.get('name')} is not the last sheet")
+    result = (response.get("result") or {}).get("rows")
+    if result is not None and [[_number(cell) if _number(cell) is not None else cell for cell in row] for row in result[:50]] != \
+            [[_number(cell) if _number(cell) is not None else cell for cell in row] for row in (output.get("rows") or [])]:
+        broken.append(f"the Result {result[:3]!r} is not its output sheet's rows")
+    return broken
+
+
+def _record_bytes(response) -> dict[str, int]:
+    """The served answer's size in bytes with each sheet's first 50 or 500 lines, or every line it holds."""
+    views = response.get("views") or []
+    return {str(cut or "all"): len(json.dumps({**response, "views": [{**view, "rows": (view.get("rows") or [])[:cut]} for view in views]},
+                                              default=str).encode("utf-8")) for cut in (50, 500, None)}
+
+
 def main() -> int:
     if not os.environ.get("KB_PG_PASSWORD"):
         print("set KB_PG_PASSWORD")
         return 1
     from engine import request_timing
     from engine.knowledge import KnowledgeReasoner
+    from engine.prepared import request_database
     from regress.live_schema import live_schema, served
 
+    # Every line of each sheet, in this suite's own process: the record carries the first RECORD_LINES lines of a sheet
+    # (what the workbook draws, beside "showing the first 50 of N rows"), and with every line the contract recomputes
+    # each sheet whole in the form it is headed; at 50, 64 of 99 totals on the demos went unchecked (the Accuracy
+    # review, 2026-12-15). The cut itself is held by web/tests/workbook_reference.test.js and the browser suite.
+    import engine.deterministic.service as service
+
+    service.RECORD_LINES = 10 ** 9
     Q = KnowledgeReasoner()
     schema = live_schema().name
     fails = []
@@ -276,9 +931,14 @@ def main() -> int:
             requested_mode = None if mode == "default" else mode
             token = request_timing.begin(f"dataset-{name}-{mode}")
             try:
+                sheets_broken = []
                 try:
-                    response = served(schema, Q.serve, tables, question, schema,
-                                      decomposition=decomposition, mode=requested_mode)
+                    # the request's own database stays open past the answer, so its sheets are checked against the
+                    # mappings and knowledgebase rows the request held (RequestTruth)
+                    with request_database() as database:
+                        response = served(schema, Q.serve, tables, question, schema,
+                                          decomposition=decomposition, mode=requested_mode)
+                        sheets_broken = sheet_contract(response, tables, RequestTruth(database))
                 except Exception as exc:  # noqa: BLE001 — the matrix records backend failures
                     response = {"error": f"{type(exc).__name__}: {exc}"}
                 record = {
@@ -293,7 +953,12 @@ def main() -> int:
                     "execution": response.get("execution"),
                     "timings": request_timing.snapshot(),
                     "manifest": response.get("deterministic", {}).get("manifest"),
+                    # the answer's size as served with each sheet's first 50 or 500 lines or all of them (the owner's
+                    # choice of what a sheet carries), and each total the contract could not name a column of
+                    "record_bytes": _record_bytes(response),
+                    "unnamed": list(UNNAMED),
                 }
+                UNNAMED.clear()
                 records.append(record)
                 if os.environ.get("EVAL_REPORT"):
                     Path(os.environ["EVAL_REPORT"]).write_text(
@@ -311,6 +976,7 @@ def main() -> int:
                     ),
                     flush=True,
                 )
+                fails.extend(f"{name} [{mode}] {question!r} sheets: {broken}" for broken in sheets_broken)
                 if response.get("error"):
                     fails.append(f"{name} [{mode}] {question!r}: {response['error']}")
                 elif response.get("result") is not None and (response.get("check") or {}).get("state") != "retried":
@@ -418,9 +1084,10 @@ def main() -> int:
 
     if os.environ.get("EVAL_REPORT"):
         Path(os.environ["EVAL_REPORT"]).write_text(
-            json.dumps({"complete": True, "records": records, "failures": fails}, indent=2, default=str),
+            json.dumps({"complete": True, "records": records, "failures": fails, "sheet_checks": dict(CHECKED)}, indent=2, default=str),
             encoding="utf-8",
         )
+    print("\nsheet checks: " + "; ".join(f"{kind} {count}" for kind, count in sorted(CHECKED.items())))
     print(
         "\n"
         + (

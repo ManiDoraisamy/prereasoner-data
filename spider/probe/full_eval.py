@@ -217,7 +217,7 @@ def _ast_predict(enc, tabs, question, schema_fks, schema_cache, selection, execu
 
         estimated_rows = chosen.estimated_rows(index)
         try:
-            plan = chosen.plan(index, "spider_query")
+            plan = chosen.trail(index, "spider_query")
         except UnsupportedDeterministicPlan as exc:
             metadata.update(python_lowerable=False, python_fallback_reason=str(exc))
             if execution_backend != "auto":

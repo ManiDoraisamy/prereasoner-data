@@ -816,7 +816,7 @@ def test_existing_typed_sql_ast_lowers_without_parsing_rendered_sql():
 
 
 def test_spider_scalar_gold_runner_executes_the_selected_ast_with_python():
-    """The Spider evaluator's python backend runs the chosen program's one plan (sql_rank.PoolSelection.plan) through
+    """The Spider evaluator's python backend runs the chosen program's one plan (sql_rank.PoolSelection.trail) through
     serving's executor and grades it beside the rows the choice read."""
     from engine.prepared import current_database
     from engine.program.catalog import Catalog
@@ -2520,6 +2520,24 @@ def test_every_stage_reports_the_exact_python_that_produced_it():
     assert "        # View: amount_total\n" in sources["amount_total"]
     assert sources["amount_total"] in source
     assert package.manifest["view_inputs"] == {"amount_total": ["orders"]}
+
+
+def test_only_a_store_column_is_carried_by_its_name():
+    """A converted amount a calculated sheet computes is carried by its store column's name (`_t0__c7_n`, headed
+    "Amount → USD"); a decomposition leaf's figure (`spend__value`) is no store column and keeps its formula's header.
+    Taking every `a__b` name as a store column headed the complex demos' pair sheets `value` (the served dataset
+    suite, 2026-12-15)."""
+    from engine.deterministic.plan import ProjectedView, SelectedValue, ViewValue
+    from engine.deterministic.service import _carried
+
+    class Names:
+        def column(self, table, column):
+            return "Amount → USD" if (table, column) == ("_t0", "c7_n") else None
+
+    stages = [ProjectedView("pairs", "leaf", (SelectedValue("value", ViewValue("spend__value")),
+                                              SelectedValue("usd", ViewValue("_t0__c7_n"))))]
+    assert _carried(stages, Names())["pairs"] == {"usd": ("_t0", "c7_n")}, _carried(stages, Names())
+    print("  PASS  only a store column is carried by its name; a leaf's figure keeps its formula")
 
 
 TESTS = [

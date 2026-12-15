@@ -53,6 +53,7 @@ function answer(question,analysis){
   const follow=/paris/i.test(question);
   const top=/top selling products/i.test(question);
   const complex=/not buying|never bought/i.test(question);
+  const held=/every line/i.test(question)?{lines:120}:{};     // a sheet of more lines than the record carries
   const value=follow?120:180;
   const input=(column)=>({kind:'input',source:'upload',table:'orders',column});
   const ecb=(column)=>({kind:'reference',source:'European Central Bank',table:'exchange_rate',column,release_id:'ecb-2026-09-05'});
@@ -112,7 +113,7 @@ function answer(question,analysis){
         )`,
         // The engine aliases joined columns as <table>__<column>; calculated values stay bare.
         columns:['orders__amount','orders__'+statedCurrency,'exchange_rate__rate_to_usd','converted'],
-        rows:[[100,'EUR',1.2,120],[50,'EUR',1.2,60]],
+        rows:[[100,'EUR',1.2,120],[50,'EUR',1.2,60]],...held,
         column_provenance:[input('amount'),stated(statedCurrency,'amount'),ecb('rate_to_usd'),
           calc('converted','multiply',['orders.amount','exchange_rate.rate_to_usd'])]},
       {name:'total',op:'group_agg',label:'total',sql:'SELECT SUM(converted) AS total FROM calculated',

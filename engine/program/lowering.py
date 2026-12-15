@@ -9,11 +9,12 @@ from dataclasses import fields, is_dataclass, replace
 
 from engine.deterministic import AnalysisPlan, lower_calculation, lower_select_query
 from engine.program.catalog import Catalog
-from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed)
+from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed, columns_of)
 from engine.program.names import AFTER, ANY, FIRST, DEVIATION, IS, MEDIAN, SAME, ANYWHERE, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, EQ, EVERY, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, NO, OVER, PLUS, STARTS, SUM, TIMES, TIE_DOWN, TIE_UP
 from engine.program.semantics import fold as fold_text
-from engine.program.store import (LABEL, LABEL_LENGTH, LINE, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, ROLE, SECTION_FOLD, SECTION_PATH, SECTION_TEXT, day_column, fold_column,
-                                  number_column, peers_table, sql_table, table_id_of, text_column, words_column)
+from engine.program.store import (LABEL, LABEL_LENGTH, LINE, LOOKUP, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, RATES, ROLE, SECTION_FOLD, SECTION_PATH, SECTION_TEXT,
+                                  day_column, fold_column, number_column, peers_table, position_of, rate_column, rate_day_column, sql_table, table_id_of,
+                                  text_column, trail_table, words_column)
 from engine.sheet.names import RECORD
 from engine.sql_ast import (Abs, Aggregate, BinaryExpr, BlankAsZero, BooleanExpr, ColumnRef, Comparison, DatePart, InPredicate, Join, Literal, LongestRun, OrderTerm, Rounded, ScalarSubquery, SelectItem, SelectQuery, SQLType, Star, and_predicates, column_refs)
 
@@ -510,4 +511,257 @@ def shown_plan(plan: AnalysisPlan) -> AnalysisPlan:
     return replace(plan, views=(*plan.views, shown), output=shown.name)
 
 
-__all__ = ["KEY", "TIED_LINE", "VALUE", "plan_schema", "shown_plan", "to_plan", "to_query"]
+# The most of a store table's own columns a decided reading's trail shows on its sheets: each position is four stored
+# columns (store.py position_layout), so 400 stay under SQLite's 2,000 columns a table beside the columns the question
+# reads. A sheet wider than that shows its first 400 columns and every column the question reads.
+TRAIL_SHOWN_MOST = 400
+
+
+def trail(program: Program, catalog: Catalog, tables, slug: str = "program") -> AnalysisPlan:
+    """The plan serving runs for a decided reading (engine/tables.py TableQuery._run_member): to_plan's, with each store
+    table it reads entered as the sheets a careful person builds by hand (docs/SHEETS_AS_REASONING.md). Every sheet of
+    the table's lines carries the upload's own columns in the upload's order, each cell as the sheet writes it; the
+    columns a key holds from another request table join as one ``combined`` sheet of both tables' columns; the columns
+    the request's links reach in the knowledgebase are a lookup sheet (``city → country`` beside ``city``); a converted
+    amount is its amount times its rate, each line's rate and the rate's day looked up on a rates sheet and multiplied
+    on a ``calculated`` sheet, whose column every later stage reads. The sides are views of the store table and the
+    rates its conversion read (store.py RequestTables.ensure_trail): the trail shows the very values the closed
+    questions read, never a second lookup. The release of 2026-12-15 showed one filtered sheet of `_t0___role`, a fold
+    and a row id for "total amount in France in US dollars", no lookup and no rate (owner, 2026-12-15)."""
+    from engine.deterministic.plan import CombinedView
+
+    plan = to_plan(program, catalog, slug)
+    stores: list[str] = []
+    for view in plan.views:
+        if isinstance(view, CombinedView):
+            stores.extend(name for name in view.tables if name not in stores and name.startswith("_") and table_id_of(name) in catalog.by_id)
+    for store in stores:
+        plan = _entered(plan, store, catalog, tables)
+    return plan
+
+
+def owed(program: Program, catalog: Catalog) -> dict:
+    """The sheets a decided reading's trail owes the person, read from the program and the request's links alone, never
+    from the views the trail emits: a column the links reach in the knowledgebase owes a lookup sheet, a converted amount
+    a rates sheet and a calculated one, a column a key holds from another request table a combined sheet that reads that
+    table (docs/SHEETS_AS_REASONING.md). The record of the run carries it (engine/tables.py TableQuery._run_member), and
+    tests/test_datasets.py sheet_contract fails a trail that leaves one out: a contract that read the emitted views alone
+    passed a trail of the total alone, its input re-pointed at the upload (the fourth outside review, 2026-12-15). A
+    filtered sheet is owed only where its condition drops lines, which the run alone knows (engine/deterministic/service.py),
+    and is not declared here."""
+    stages: set[str] = set()
+    combined: set[str] = set()
+    for column in columns_of(program):
+        if column.position == SECTION or column.table not in catalog.by_id:
+            continue
+        table = catalog.table(column.table)
+        if column.position >= len(table.columns) or table.columns[column.position].col != -1:
+            continue                                    # the upload's own column
+        root = catalog.identities.get((column.table, column.position), (column.table,))[0]
+        if root != column.table:
+            combined.add(catalog.table(root).tab)
+        if (column.table, column.position) in catalog.conversions:
+            stages.update(("rates", "calculated"))
+        elif catalog.reached(column):
+            stages.add("lookup")
+    return {"stages": [stage for stage in ("lookup", "rates", "calculated") if stage in stages], "combined": sorted(combined)}
+
+
+def _column_values(node):
+    """Every ColumnValue under a plan's views, in tree order."""
+    from engine.deterministic.plan import ColumnValue
+
+    if isinstance(node, ColumnValue):
+        yield node
+    elif is_dataclass(node):
+        for field in fields(node):
+            yield from _column_values(getattr(node, field.name))
+    elif isinstance(node, (tuple, list)):
+        for item in node:
+            yield from _column_values(item)
+
+
+def _rewritten(node, rewrite):
+    """``node`` with each ColumnValue under it replaced by ``rewrite``'s value for it."""
+    from engine.deterministic.plan import ColumnValue
+
+    if isinstance(node, ColumnValue):
+        return rewrite(node)
+    if is_dataclass(node):
+        changed = {field.name: _rewritten(getattr(node, field.name), rewrite) for field in fields(node)}
+        return replace(node, **changed) if any(changed[name] is not getattr(node, name) for name in changed) else node
+    if isinstance(node, tuple):
+        items = tuple(_rewritten(item, rewrite) for item in node)
+        return items if any(a is not b for a, b in zip(items, node)) else node
+    return node
+
+
+def _attribute(name: str, used: set[str]) -> str:
+    """A Python attribute for store column ``name`` that no other column of its class has."""
+    base = "".join(character if character.isalnum() else "_" for character in name).strip("_").lower() or "value"
+    attribute, count = base, 1
+    while attribute in used or attribute in {"base", "metadata", "registry", "session"}:
+        count += 1
+        attribute = f"{base}_{count}"
+    used.add(attribute)
+    return attribute
+
+
+def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> AnalysisPlan:
+    """``plan`` with store table ``store`` entered as trail describes, every stage that read a column the request's links
+    reach reading it from its side, and a converted amount from the calculated sheet."""
+    from engine.deterministic.plan import (BinaryValue, CalculatedView, ColumnSpec, ColumnValue, CombinedView, EnrichedView, Enrichment, FilteredView,
+                                           PredicateValue, RelationshipSpec, SelectedValue, TableSpec, ViewValue)
+
+    table_id = table_id_of(store)
+    table = catalog.table(table_id)
+    read: dict[int, set[str]] = {}
+    for value in _column_values(plan.views):
+        position = position_of(value.column) if value.table == store else None
+        if position is not None and position < len(table.columns):
+            read.setdefault(position, set()).add(value.column)
+    parts: dict[str, list[int]] = {}      # a side -> the positions read from it, which move there
+    converted: list[int] = []
+    keyed: set[str] = set()               # the request tables a key holds a read column from
+    for position in sorted(read):
+        if table.columns[position].col != -1:
+            continue                                    # the upload's own column
+        root = catalog.identities.get((table_id, position), (table_id,))[0]
+        if root != table_id:
+            keyed.add(root)
+        if (table_id, position) in catalog.conversions:
+            converted.append(position)
+        elif catalog.reached(Col(table_id, position)):
+            parts.setdefault(LOOKUP, []).append(position)
+        elif root != table_id:
+            parts.setdefault(root, []).append(position)
+    shown = {part: list(positions) for part, positions in parts.items()}      # a side -> the positions it shows
+    for other in sorted(keyed):       # the combined sheet shows the other table whole: its key and each column it holds
+        held = [position for position in range(len(table.columns)) if catalog.identities.get((table_id, position), (table_id,))[0] == other
+                and not catalog.reached(Col(table_id, position))]
+        shown[other] = sorted(set(shown.get(other, ())) | set(held[:TRAIL_SHOWN_MOST]))
+        parts.setdefault(other, [])
+    own = [position for position, column in enumerate(table.columns) if column.col != -1][:TRAIL_SHOWN_MOST]
+    amounts = [catalog.conversions[(table_id, position)].amount for position in converted]
+    tables.ensure(table_id, sorted(set(own) | set(amounts)))
+    tables.ensure_trail(table_id, {part: tuple(positions) for part, positions in shown.items()}, tuple(converted))
+
+    spec = plan.table(store)
+    moved = set(converted).union(*parts.values())
+    columns = [column for column in spec.columns if position_of(column.name) not in moved]
+    used = {column.attribute for column in columns}
+
+    def add(held: list, name: str, kind, attributes: set[str], *, binary: bool = False, key: bool = False) -> None:
+        if not any(column.name == name for column in held):
+            held.append(ColumnSpec(name, _attribute(name, attributes), kind, primary_key=key, nullable=not key, binary_float=binary))
+
+    add(columns, LINE, SQLType.INTEGER, used)
+    for position in own:
+        add(columns, text_column(position), SQLType.TEXT, used)
+    for amount in amounts:
+        add(columns, number_column(amount), SQLType.REAL, used, binary=True)
+    relationships = list(spec.relationships)
+    sides = []
+    known = {column.name: column for column in spec.columns}
+    for part, positions in [*shown.items(), *([(RATES, converted)] if converted else [])]:
+        side = trail_table(table_id, part)
+        side_columns: list = []
+        side_used: set[str] = set()
+        add(side_columns, LINE, SQLType.INTEGER, side_used, key=True)
+        for position in positions:
+            if part == RATES:
+                add(side_columns, rate_column(position), SQLType.REAL, side_used)
+                add(side_columns, rate_day_column(position), SQLType.TEXT, side_used)
+                continue
+            if (table_id, position) in catalog.parents:
+                add(side_columns, text_column(position), SQLType.TEXT, side_used)     # the other table's own key
+                continue
+            for name in sorted(read.get(position, set()) | {text_column(position)}):
+                if name in known:
+                    side_columns.append(replace(known[name], attribute=_attribute(name, side_used)))
+                else:
+                    add(side_columns, name, SQLType.TEXT, side_used)
+        label = "".join(word.title() for word in ("trail", part, table_id))
+        sides.append(TableSpec(side, label, f"trail_{part}_{table_id}", spec.schema, tuple(side_columns)))
+        relationships.append(RelationshipSpec(f"trail_{part}", side, (LINE,), (LINE,),
+                                              condition=PredicateValue(ColumnValue(store, LINE), "=", ColumnValue(side, LINE))))
+    specs = tuple(replace(spec, columns=tuple(columns), relationships=tuple(relationships)) if held.name == store else held for held in plan.tables)
+
+    def moved_to(value):
+        position = position_of(value.column) if value.table == store else None
+        if position is None or position not in moved:
+            return value
+        if position in converted:
+            return ViewValue(f"{store}__{number_column(position)}")
+        part = next(part for part, positions in parts.items() if position in positions)
+        return ColumnValue(trail_table(table_id, part), value.column)
+
+    views = [_rewritten(view, moved_to) for view in plan.views]
+    held_parts = tuple(trail_table(table_id, part) for part in parts if part != LOOKUP)
+    taken = {view.name for view in views}
+
+    def named(base: str, step: str) -> str:
+        """A stage's name: ``{base}_{step}``, or with the table's id where a stage over another table of the entry
+        has it."""
+        name = f"{base}_{step}" if f"{base}_{step}" not in taken else f"{base}_{table_id}_{step}"
+        taken.add(name)
+        return name
+
+    for entry in [view for view in views if isinstance(view, CombinedView) and store in view.tables]:
+        base = entry.name.removesuffix("_combined")
+        if held_parts:
+            views[views.index(entry)] = entry = replace(entry, tables=(*entry.tables, *held_parts))
+        stages, last = [], entry.name
+        if LOOKUP in parts:
+            stages.append(EnrichedView(named(base, "lookup"), last, (Enrichment(trail_table(table_id, LOOKUP), store, ("trail_lookup",)),)))
+            last = stages[-1].name
+        if converted:
+            stages.append(EnrichedView(named(base, "rates"), last, (Enrichment(trail_table(table_id, RATES), store, ("trail_rates",)),)))
+            last = stages[-1].name
+        consumers = [view for view in views if entry.name in AnalysisPlan.inputs(view)]
+        after = None      # the filter a conversion's calculated sheet follows: one that reads no converted amount
+        if converted and len(consumers) == 1 and isinstance(consumers[0], FilteredView):
+            reads = {value.name for value in _view_values(consumers[0])}
+            if not any(f"{store}__{number_column(position)}" in reads for position in converted):
+                after = consumers[0]
+        calculated = None
+        if converted:
+            rates = trail_table(table_id, RATES)
+            calculated = CalculatedView(named(base, "calculated"), after.name if after is not None else last, tuple(
+                SelectedValue(f"{store}__{number_column(position)}",
+                              BinaryValue(ColumnValue(store, number_column(amount)), "*", ColumnValue(rates, rate_column(position))))
+                for position, amount in zip(converted, amounts)))
+            if after is None:
+                stages.append(calculated)
+                last = calculated.name
+
+        def fed(view, old, new):
+            changed = {name: new for name in ("source", "left", "right") if getattr(view, name, None) == old}
+            return replace(view, **changed) if changed else view
+
+        views = [fed(view, entry.name, last) if view in consumers else view for view in views]
+        at = views.index(entry) + 1
+        views[at:at] = stages
+        if after is not None:
+            fed_after = next(view for view in views if view.name == after.name)
+            later = [view for view in views if fed_after.name in AnalysisPlan.inputs(view)]
+            views = [fed(view, fed_after.name, calculated.name) if view in later else view for view in views]
+            views.insert(views.index(fed_after) + 1, calculated)
+    return replace(plan, tables=(*specs, *sides), views=tuple(views))
+
+
+def _view_values(node):
+    """Every ViewValue under a plan node."""
+    from engine.deterministic.plan import ViewValue
+
+    if isinstance(node, ViewValue):
+        yield node
+    elif is_dataclass(node):
+        for field in fields(node):
+            yield from _view_values(getattr(node, field.name))
+    elif isinstance(node, (tuple, list)):
+        for item in node:
+            yield from _view_values(item)
+
+
+__all__ = ["KEY", "TIED_LINE", "TRAIL_SHOWN_MOST", "VALUE", "plan_schema", "shown_plan", "to_plan", "to_query", "trail"]

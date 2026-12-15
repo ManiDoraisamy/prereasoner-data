@@ -8,7 +8,9 @@ usage: python -X utf8 -m tests.test_connected"""
 from __future__ import annotations
 
 import dataclasses
+import json
 import sys
+from pathlib import Path
 
 from engine.prepared import (MAPPING_KNOWLEDGEBASE, EntityLink, KeyLink, MoneyLink, PlaceLink, RequestLinks, connected_workbook, current_database,
                              mapping_name, prepared_workbook, scratch_database)
@@ -757,7 +759,20 @@ def test_a_key_matched_by_its_format_joins_through_its_mapping() -> None:
         _connected_key, connected = connected_workbook(key, plain, links, database.connection, None)
     tiers, _ = _column(connected.catalog, f"Customer{ARROW}Tier")
     assert tiers == ["Gold", "Silver", "Gold", "Bronze", "Gold"], tiers
-    print("  PASS  a key matched by its format joins through its mapping")
+    # Its trail's combined sheet shows each order's customer beside the customers' own key the mapping matched it to.
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.names import COUNT
+
+    tier = _names(connected.catalog).index(f"Customer{ARROW}Tier")
+    combined = _trail_record(connected.catalog, Agg(COUNT, None, "t0", (Equals(Col("t0", tier), "gold"),)))["views"][0]
+    headers, rows = _sheet(combined)
+    assert headers[:3] == [("orders", "Customer"), ("customers", "Customer"), ("customers", "Tier")], headers
+    # it reads both tables, named as the request names them: with no inputs the client named the step's sources by
+    # the store tables its SQL reads (the outside review of U1, 2026-12-15)
+    assert combined["inputs"] == ["orders", "customers"], combined["inputs"]
+    assert [row[:3] for row in rows] == [["ann", "Ann", "Gold"], ["BOB", "Bob", "Silver"], ["cy", "Cy", "Gold"], ["Di", "Di", "Bronze"],
+                                         ["ann", "Ann", "Gold"]], rows
+    print("  PASS  a key matched by its format joins through its mapping, its combined sheet showing both keys")
 
 
 def test_the_retry_reads_what_the_links_reach() -> None:
@@ -847,6 +862,424 @@ def test_a_decided_readings_trail_names_and_badges_what_it_reads() -> None:
     bare = run(None).record()["views"][0]
     assert "column_provenance" not in bare and "'france'" in bare["label"], bare["label"]
     print("  PASS  a decided reading's trail names and badges the store's columns; its figure is a number on the wire")
+
+
+def _trail_record(catalog, program):
+    """The record a decided reading's trail serves (engine/program/lowering.py trail, run as engine/tables.py
+    _run_member runs it), on a fresh request database for ``catalog``."""
+    from sqlalchemy import create_engine
+    from sqlalchemy.pool import StaticPool
+
+    from engine.deterministic import DeterministicAnalysis, ExecutionMode
+    from engine.prepared import SharedConnection
+    from engine.program.execute import prepare
+    from engine.program.lowering import trail
+    from engine.tables import StoreNames
+
+    tables = RequestTables(catalog)
+    prepare(program, tables)
+    plan = trail(program, catalog, tables, "t")
+    shared = SharedConnection(tables.connection)
+    engine = create_engine("sqlite+pysqlite://", creator=lambda: shared, poolclass=StaticPool)
+    return DeterministicAnalysis(plan, conversation_schema="main", dataset_version="sheet",
+                                 names=StoreNames(catalog)).run(engine, mode=ExecutionMode.VERIFY, estimated_rows=5).record()
+
+
+def _sheet(view):
+    """A sheet's (table chip, header) per column and its rows, as the workspace draws them (tests/test_datasets.py)."""
+    from tests.test_datasets import _header
+
+    provenance = view.get("column_provenance") or []
+    return [_header(column, provenance[i] if i < len(provenance) else None) for i, column in enumerate(view["columns"])], view["rows"]
+
+
+def test_a_decided_readings_trail_is_the_sheets_a_person_builds() -> None:
+    """The owner, 2026-12-15, of production's trail for "total amount in France in US dollars": "what is this stupid
+    line kind and rows? ... How do I know where 333.374 comes from? ... There is no lookup". Its one sheet was a filter
+    of `_t0___role`, a fold, a converted amount and a row id. The trail is the sheets a person builds by hand
+    (docs/SHEETS_AS_REASONING.md): the upload's own columns with city → country beside City (looked up, Wikidata's),
+    each line's exchange rate and its day (the European Central Bank's), the lines kept by the person's condition
+    alone, each amount times its rate, and their total; no store column on any sheet."""
+    from tests.test_datasets import sheet_contract
+
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.lowering import owed
+    from engine.program.names import SUM
+
+    _key, _plain, _connected_key, connected = _connected("USD")
+    catalog = connected.catalog
+    names = _names(catalog)
+    country, usd = names.index(f"City{ARROW}country"), names.index(f"Amount{ARROW}USD")
+    program = Agg(SUM, Col("t0", usd), "t0", (Equals(Col("t0", country), "france"),))
+    record = _trail_record(catalog, program)
+    views = record["views"]
+    assert [view["op"] for view in views] == ["world_join", "world_join", "filter", "convert", "group_agg"], [view["op"] for view in views]
+    lookup, rates, kept, calculated, total = views
+    headers, rows = _sheet(lookup)
+    assert headers == [("orders", "Customer"), ("orders", "City"), ("orders", f"City{ARROW}country"), ("orders", "Amount"),
+                       ("orders", "Currency")], headers
+    assert rows[0] == ["Ann", "Paris", "France", "100", "EUR"], rows
+    assert lookup["inputs"] == ["orders"] and lookup["label"] == f"look up City{ARROW}country on City", (lookup["inputs"], lookup["label"])
+    assert [p["source"] for p in lookup["column_provenance"]] == ["upload", "upload", "Wikidata", "upload", "upload"]
+    headers, rows = _sheet(rates)
+    # the rate is the European Central Bank's, no column of the orders: its chip is the sheet it was looked up on
+    assert headers[-2:] == [("exchange rates", f"Amount{ARROW}USD rate"), ("exchange rates", f"Amount{ARROW}USD rate date")], headers
+    assert rows[2][-2:] == ["0.0067", AS_OF] and rows[4][-2:] == ["1.1", AS_OF], rows       # Tokyo in JPY; Atlantis's EUR
+    assert kept["label"] == f"where City{ARROW}country = 'France'", kept["label"]
+    headers, rows = _sheet(calculated)
+    assert headers[-1] == ("orders", f"Amount{ARROW}USD"), headers
+    assert [row[-1] for row in rows] == [110, 55] and [row[3] for row in rows] == ["100", "50"], rows
+    assert total["rows"] == [[165]] and total["is_output"], total
+    served = {"views": views, "result": {"rows": [[165]]}, "deterministic": {"owed": owed(program, catalog)}}
+    assert sheet_contract(served, [ORDERS, CUSTOMERS]) == [], sheet_contract(served, [ORDERS, CUSTOMERS])
+    print("  PASS  a decided reading's trail: the upload's columns, the lookup, the rates, the kept lines, amount × rate")
+
+
+def test_the_sheet_contract_rejects_a_trail_broken_each_way() -> None:
+    """The outside review of U1 (2026-12-15) broke a right trail nine ways and tests/test_datasets.py sheet_contract
+    let each pass: a step left out (the lookup, the rates, the calculation), the total alone, no sheet, a sheet naming
+    no input, a rate dated 1900, an empty Result, an output sheet with a row the Result lacks. The Accuracy review
+    (2026-12-15) broke it thirteen more ways the contract let pass, every one a sheet that is not its step recomputed
+    from the sheet it reads: no record of the run, a filter keeping a Japan line or dropping a French one, a lookup
+    dropping a line or reading Lyon's country as Japan, a rate of 1.2 with its product, a total of 999, Ann renamed,
+    an amount changed on every derived sheet, a label saying Japan over French lines, a line the calculated sheet
+    gains, the rate badged as the upload's; then a top results sheet showing the lowest line and a sorted sheet
+    reversed. Each is caught, the cells a lookup reached and each rate against the request database's own mapping and
+    knowledgebase rows (RequestTruth); the trail itself breaks nothing."""
+    from contextlib import ExitStack
+    from copy import deepcopy
+
+    from tests.test_datasets import RequestTruth, sheet_contract
+
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.lowering import owed
+    from engine.program.names import AVG, COUNT, SUM
+
+    _key, _plain, _connected_key, connected = _connected("USD")
+    names = _names(connected.catalog)
+    country, usd = names.index(f"City{ARROW}country"), names.index(f"Amount{ARROW}USD")
+    program = Agg(SUM, Col("t0", usd), "t0", (Equals(Col("t0", country), "france"),))
+    views = _trail_record(connected.catalog, program)["views"]
+    intact = {"views": views, "result": {"rows": [[165]]}, "deterministic": {"owed": owed(program, connected.catalog)}}
+    assert intact["deterministic"]["owed"] == {"stages": ["lookup", "rates", "calculated"], "combined": []}, intact["deterministic"]
+    with ExitStack() as stack:
+        database = stack.enter_context(scratch_database())
+        _knowledgebase(database)
+        truth = RequestTruth(database)
+
+        def contract(response):
+            return sheet_contract(response, [ORDERS, CUSTOMERS], truth)
+
+        assert contract(intact) == [], contract(intact)
+
+        def broken(change, response=intact):
+            response = deepcopy(response)
+            change(response)
+            return contract(response)
+
+        def by(response, step):
+            return next(view for view in response["views"] if view["logical_name"] == step)
+
+        def leave_out(*steps):
+            """The trail without ``steps``, each reader of a step left out re-pointed at what that step read: no sheet
+            then reads one that is not shown."""
+            def change(response):
+                for step in steps:
+                    gone = by(response, step)
+                    response["views"].remove(gone)
+                    for view in response["views"]:
+                        view["inputs"] = [read for name in view["inputs"] for read in (gone["inputs"] if name == gone["name"] else [name])]
+            return change
+
+        def each(*steps):
+            """A change to each line of ``steps``' sheets: change(row) for every row."""
+            def apply(change):
+                def damage(response):
+                    for step in steps:
+                        for row in by(response, step)["rows"]:
+                            change(row)
+                return damage
+            return apply
+
+        def drop_line(step, at, *, counted):
+            """Line ``at`` of ``step`` left out, its line count left as it was or (``counted``) lowered with it."""
+            def damage(response):
+                view = by(response, step)
+                view["rows"].pop(at)
+                if counted:
+                    view["lines"] = len(view["rows"])
+            return damage
+
+        def several(*changes):
+            def damage(response):
+                for change in changes:
+                    change(response)
+            return damage
+
+        def ann(column, value):
+            return lambda row: row.__setitem__(column, value) if row[0] == "Ann" else None
+
+        def lyon_in_japan(row):
+            if row[1] == "Lyon":
+                row[2] = "Japan"
+
+        def total(value):
+            def damage(response):
+                by(response, "total")["rows"][0][0] = value
+                response["result"]["rows"] = [[value]]
+            return damage
+
+        def badged_as_upload(response):
+            for badge in by(response, "rates")["column_provenance"]:
+                if badge and badge.get("source") == "European Central Bank":
+                    badge.update(kind="input", source="upload")
+        tokyo_kept = lambda response: by(response, "filtered")["rows"].append(deepcopy(by(response, "rates")["rows"][2]))
+        ways = {"no lookup": leave_out("lookup"), "no rates": leave_out("rates"), "no calculation": leave_out("calculated"),
+                "the total alone": leave_out("lookup", "rates", "filtered", "calculated"),
+                "no sheet owed declared": lambda response: response.update(deterministic={}),
+                "no sheet": lambda response: response.update(views=[]),
+                "no input named": lambda response: response["views"][0].update(inputs=[]),
+                "a rate dated 1900": lambda response: response["views"][-2]["rows"][0].__setitem__(-2, "1900-01-01"),
+                "an empty Result": lambda response: response["result"].update(rows=[]),
+                "a row the Result lacks": lambda response: response["views"][-1]["rows"].append(["8888"]),
+                # the Accuracy review's thirteen
+                "no record, no lookup": several(lambda response: response.pop("deterministic"), leave_out("lookup")),
+                "no record, the total alone": several(lambda response: response.pop("deterministic"),
+                                                      leave_out("lookup", "rates", "filtered", "calculated")),
+                "the filter keeps a Japan line": tokyo_kept,
+                "the filter keeps a Japan line, counted": several(tokyo_kept, lambda response: by(response, "filtered").update(lines=3)),
+                "the filter drops a French line": several(drop_line("filtered", 1, counted=False), drop_line("calculated", 1, counted=False)),
+                "the filter drops a French line, counted": several(drop_line("filtered", 1, counted=True), drop_line("calculated", 1, counted=True),
+                                                                   total(110)),
+                "the lookup drops a line": drop_line("lookup", 4, counted=False),
+                "the lookup drops a line, counted": drop_line("lookup", 4, counted=True),
+                "Lyon's country is Japan": each("lookup", "rates", "filtered", "calculated")(lyon_in_japan),
+                "Ann's rate is 1.2 with its product": several(each("rates", "filtered")(ann(5, "1.2")),
+                                                              each("calculated")(ann(5, "1.2")), each("calculated")(ann(7, 120))),
+                "a total of 999": total(999),
+                "Ann is Zed on the calculated sheet": each("calculated")(lambda row: row.__setitem__(0, "Zed") if row[0] == "Ann" else None),
+                "Ann's amount is 200 on every derived sheet": several(each("lookup", "rates", "filtered", "calculated")(ann(3, "200")),
+                                                                      each("calculated")(ann(7, 220)), total(275)),
+                "the label says Japan": lambda response: by(response, "filtered").update(label=f"where City{ARROW}country = 'Japan'"),
+                "the calculated sheet gains a line": lambda response: by(response, "calculated")["rows"].append(
+                    ["Cy", "Tokyo", "Japan", "2000", "JPY", "0.0067", AS_OF, "13.4"]),
+                "the rate badged as the upload's": badged_as_upload}
+        passed = [way for way, change in ways.items() if not broken(change)]
+        assert not passed, f"the contract let a broken trail pass: {passed}"
+        # On a trail with no filter only the request's database can tell a wrong lookup or rate: Lyon in Japan on every
+        # sheet, or Ann's euros at 1.2 with every figure after it agreeing.
+        average = Agg(AVG, Col("t0", usd), "t0", ())
+        plain = _trail_record(connected.catalog, average)["views"]
+        whole = {"views": plain, "result": {"rows": deepcopy(plain[-1]["rows"])}, "deterministic": {"owed": owed(average, connected.catalog)}}
+        assert contract(whole) == [], contract(whole)
+        moved = deepcopy(whole)
+        for view in moved["views"]:
+            if view["logical_name"] in ("rates", "calculated"):
+                for row in view["rows"]:
+                    if row[0] == "Ann":
+                        row[4] = "1.2"
+                        if view["logical_name"] == "calculated":
+                            row[-1] = 120
+        moved["views"][-1]["rows"] = moved["result"]["rows"] = [["43.9"]]
+        assert any("the knowledgebase holds 1.1" in line for line in contract(moved)), contract(moved)
+        assert not any("knowledgebase" in line for line in sheet_contract(moved, [ORDERS, CUSTOMERS])), "a rate was checked with no database"
+        country_trail = _trail_record(connected.catalog, Agg(COUNT, None, "t0", (Equals(Col("t0", country), "france"),)))["views"]
+        lookup = next(view for view in country_trail if view["logical_name"] == "lookup")
+        for row in lookup["rows"]:
+            if row[1] == "Lyon":
+                row[2] = "Japan"
+        assert any("'Lyon' reaches 'Japan' where the knowledgebase holds 'France'" in line
+                   for line in contract({"views": [lookup], "deterministic": {"owed": {"stages": ["lookup"], "combined": []}}})), lookup
+        # The trail production served for this question before the sheets came back (5294ce14: a filter and the total,
+        # tests/data/served_trail_without_its_sheets.json) is refused for the sheets it owed and left out.
+        served = json.loads((Path(__file__).parent / "data" / "served_trail_without_its_sheets.json").read_text(encoding="utf-8"))
+        refused = contract({**intact, "views": served["views"]})
+        missing = [f"the reading owes a {stage} sheet; none is shown" for stage in ("lookup", "rates", "calculated")]
+        assert all(line in refused for line in missing), refused
+    # A key's combined sheet reads both tables; one that reads the upload alone hides where Tier came from.
+    _key, _plain, _connected_key, keyed = _connected()
+    tier = _names(keyed.catalog).index(f"Customer{ARROW}Tier")
+    program = Agg(COUNT, None, "t0", (Equals(Col("t0", tier), "gold"),))
+    combined = {"views": _trail_record(keyed.catalog, program)["views"], "deterministic": {"owed": owed(program, keyed.catalog)}}
+    combined["result"] = {"rows": deepcopy(combined["views"][-1]["rows"])}
+    assert combined["deterministic"]["owed"] == {"stages": [], "combined": ["customers"]}, combined["deterministic"]
+    assert sheet_contract(combined, [ORDERS, CUSTOMERS]) == [], sheet_contract(combined, [ORDERS, CUSTOMERS])
+    tiers = deepcopy(combined)
+    tiers["views"][0]["rows"][1][2] = "Gold"
+    assert sheet_contract(tiers, [ORDERS, CUSTOMERS]), "a combined sheet giving Bob a tier customers does not hold passed"
+    combined["views"][0]["inputs"] = ["orders"]
+    assert sheet_contract(combined, [ORDERS, CUSTOMERS]), "a combined sheet that reads one table passed"
+    # The Accuracy review's second round: an ordering recomputed from the sheet it reads, by the terms the record states
+    # in that sheet's headers (engine/deterministic/service.py _orders). A top results sheet showing Ed's 11, the
+    # lowest, under the highest, and a breakdown sorted the other way, passed every rule before.
+    from engine.program.language import Breakdown, Rank
+    from engine.program.names import ENTITY_LINE, HIGHEST
+    ordered = 0
+    for program, damage, because in (
+            (Rank(ENTITY_LINE, "t0", HIGHEST, (), Col("t0", usd), (Col("t0", 0),)),
+             lambda views: views[-1].update(rows=[["Ed", 11]]), "not the lines its order puts first"),
+            (Breakdown(SUM, Col("t0", usd), "t0", (Col("t0", country),)),
+             lambda views: views[-1].update(rows=views[-1]["rows"][::-1]), "against its order")):
+        views = _trail_record(connected.catalog, program)["views"]
+        assert [term["by"] for term in views[-1]["order"] if not term["line"]], views[-1]
+        right = {"views": views, "result": {"rows": deepcopy(views[-1]["rows"])}, "deterministic": {"owed": owed(program, connected.catalog)}}
+        assert sheet_contract(right, [ORDERS, CUSTOMERS]) == [], sheet_contract(right, [ORDERS, CUSTOMERS])
+        damaged = deepcopy(right)
+        damage(damaged["views"])
+        damaged["result"]["rows"] = deepcopy(damaged["views"][-1]["rows"])
+        assert any(because in line for line in sheet_contract(damaged, [ORDERS, CUSTOMERS])), sheet_contract(damaged, [ORDERS, CUSTOMERS])
+        ordered += 1
+    print(f"  PASS  the sheet contract rejects a trail broken each of {len(ways) + 4 + ordered} ways and the trail served before, the trail itself breaking nothing")
+
+
+def test_a_trail_shows_what_a_key_holds_as_both_tables_combined() -> None:
+    """A column a key holds from another request table is that table's: the trail's first sheet combines the two
+    tables, each column under its own table ("customers", "Tier"), and a filter on it follows; a condition on a line's
+    role alone, which keeps every line of a table of records, is no sheet (rule 3)."""
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.names import COUNT
+
+    _key, _plain, _connected_key, connected = _connected()
+    catalog = connected.catalog
+    tier = _names(catalog).index(f"Customer{ARROW}Tier")
+    views = _trail_record(catalog, Agg(COUNT, None, "t0", (Equals(Col("t0", tier), "gold"),)))["views"]
+    assert [view["op"] for view in views] == ["join", "filter", "group_agg"], [view["op"] for view in views]
+    headers, rows = _sheet(views[0])
+    assert headers == [("orders", "Customer"), ("customers", "Customer"), ("customers", "Tier"), ("orders", "City"), ("orders", "Amount"),
+                       ("orders", "Currency")], headers
+    assert [row[:3] for row in rows[:2]] == [["Ann", "Ann", "Gold"], ["Bob", "Bob", "Silver"]], rows
+    assert views[1]["label"] == "where Tier = 'Gold'" and len(views[1]["rows"]) == 3, views[1]
+    assert views[2]["rows"] == [[3]], views[2]
+    plain = _trail_record(catalog, Agg(COUNT, None, "t0", ()))["views"]
+    assert [view["op"] for view in plain] == ["group_agg"], [view["op"] for view in plain]
+    print("  PASS  a key's columns show as both tables combined; a role filter that keeps every line is no sheet")
+
+
+def test_a_filter_on_a_converted_amount_reads_the_calculated_sheet() -> None:
+    """A filter on an amount in the target currency reads the calculated sheet's column, so the calculated sheet
+    comes first (its rates looked up before it), and the filter names the column as the request does."""
+    from engine.program.language import Agg, Col, Compare
+    from engine.program.names import COUNT, GT
+
+    _key, _plain, _connected_key, connected = _connected("USD")
+    catalog = connected.catalog
+    usd = _names(catalog).index(f"Amount{ARROW}USD")
+    views = _trail_record(catalog, Agg(COUNT, None, "t0", (Compare(Col("t0", usd), GT, 50.0),)))["views"]
+    assert [view["op"] for view in views] == ["world_join", "convert", "filter", "group_agg"], [view["op"] for view in views]
+    assert views[2]["label"] == f"where Amount{ARROW}USD > 50", views[2]["label"]
+    assert views[3]["rows"] == [[2]], views[3]       # Ann's 110 and Bob's 55; Cy's 13.4, Di's 20.1 and Ed's 11 are not
+    print("  PASS  a filter on a converted amount follows the calculated sheet")
+
+
+def test_a_filter_sheet_is_shown_only_where_it_drops_lines_and_says_empty_in_words() -> None:
+    """docs/SHEETS_AS_REASONING.md row 4: a filtered sheet appears when lines are dropped. The outside review of U1
+    (2026-12-15) found a filter that drops none shown as a sheet repeating the one before it, and a blank check
+    labelled "IS NOT NULL". Atlantis has no country: "City → country is not empty" drops its line and is a sheet so
+    labelled; every line names its customer: "Customer is not empty" drops none and is no sheet, its count the same."""
+    from engine.program.language import Agg, Col, IsBlank
+    from engine.program.names import COUNT
+
+    _key, _plain, _connected_key, connected = _connected()
+    catalog = connected.catalog
+    country = _names(catalog).index(f"City{ARROW}country")
+    views = _trail_record(catalog, Agg(COUNT, None, "t0", (IsBlank(Col("t0", country), filled=True),)))["views"]
+    assert [view["op"] for view in views] == ["world_join", "filter", "group_agg"], [view["op"] for view in views]
+    assert views[1]["label"] == f"where City{ARROW}country is not empty", views[1]["label"]
+    assert len(views[1]["rows"]) == 4 and views[2]["rows"] == [[4]], views
+    views = _trail_record(catalog, Agg(COUNT, None, "t0", (IsBlank(Col("t0", 0), filled=True),)))["views"]
+    assert [view["op"] for view in views] == ["group_agg"], [(view["op"], view.get("label")) for view in views]
+    assert views[0]["rows"] == [[5]], views
+    print("  PASS  a filter sheet is shown only where it drops lines, a blank check said in words")
+
+
+def test_a_grouping_sheet_is_named_and_headed_by_what_it_shows() -> None:
+    """The outside review of U1 (2026-12-15) found an average labelled "total", its figure headed `value`, and a
+    breakdown's sheet showing `rank_1`, each group's first line, which only orders the groups (and named the step
+    "lowest" on the client, by that MIN). A grouping sheet is named by the function of the figures it shows and heads
+    each figure by its formula; a figure of a line's own column is not shown. Contrast: a count, which reads no column,
+    is "number of lines"; a listing of each distinct customer computes no figure and is "each Customer once"."""
+    from engine.program.language import Agg, Breakdown, Col, Show
+    from engine.program.lowering import owed
+    from engine.program.names import AVG, COUNT, SUM
+
+    _key, _plain, _connected_key, connected = _connected()
+    catalog = connected.catalog
+
+    def grouping(program):
+        views = _trail_record(catalog, program)["views"]
+        return next(view for view in views if view["op"] == "group_agg")
+    by_customer = grouping(Breakdown(SUM, Col("t0", 2), "t0", (Col("t0", 0),)))
+    assert by_customer["label"] == by_customer["computes"] == "total", by_customer
+    assert by_customer["columns"] == ["Customer", "SUM(Amount)"] and all(len(row) == 2 for row in by_customer["rows"]), by_customer
+    average = grouping(Agg(AVG, Col("t0", 2), "t0"))
+    assert (average["label"], average["computes"], average["columns"]) == ("average", "average", ["AVERAGE(Amount)"]), average
+    count = grouping(Breakdown(COUNT, None, "t0", (Col("t0", 1),)))
+    assert (count["computes"], count["columns"]) == ("count", ["City", "number of lines"]), count
+    listing = [view for view in _trail_record(catalog, Show("t0", (Col("t0", 0),), listing=True))["views"] if view["op"] == "group_agg"]
+    assert listing and all(view["computes"] == "each Customer once" for view in listing), listing
+    # a converted amount, computed on the calculated sheet, is headed by its name: a listing showed `key_1` and a
+    # breakdown "SUM(Amount * Amount → USD rate)"
+    from tests.test_datasets import sheet_contract
+    _key, _plain, _converting_key, converting = _connected("USD")
+    usd = Col("t0", _names(converting.catalog).index(f"Amount{ARROW}USD"))
+    for program, heads in ((Show("t0", (Col("t0", 1), usd), listing=True), ["City", f"Amount{ARROW}USD"]),
+                           (Breakdown(SUM, usd, "t0", (Col("t0", 1),)), ["City", f"SUM(Amount{ARROW}USD)"])):
+        views = _trail_record(converting.catalog, program)["views"]
+        grouped = next(view for view in views if view["op"] == "group_agg")
+        assert grouped["columns"] == heads, grouped["columns"]
+        served = {"views": views, "deterministic": {"owed": owed(program, converting.catalog)}}
+        assert sheet_contract(served, [ORDERS, CUSTOMERS]) == [], sheet_contract(served, [ORDERS, CUSTOMERS])
+    print("  PASS  a grouping sheet is named and headed by what it shows, never `value`, `rank_1` or `key_1`")
+
+
+def test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them() -> None:
+    """A share crosses two totals onto one sheet: "What share of the total amount comes from Paris?" showed Paris's
+    total and the whole's both headed "SUM(Amount)" once the cross carried its inputs' headers (the dataset suite,
+    2026-12-15), and the ratio was headed `value_1 / value_2` since shares shipped. Each total a cross heads alike is
+    headed by the conditions its lines were kept by that the other's were not, and the ratio names each figure by its
+    header in brackets. Contrast: a count share reads "number of lines" on both sides, apart the same way."""
+    from engine.program.language import Agg, Calc, Col, Equals
+    from engine.program.lowering import owed
+    from engine.program.names import COUNT, OVER, SUM
+    from tests.test_datasets import sheet_contract
+
+    _key, _plain, _connected_key, connected = _connected()
+    catalog = connected.catalog
+    for program, figure in ((Calc(Agg(SUM, Col("t0", 2), "t0", (Equals(Col("t0", 1), "paris"),)), OVER, Agg(SUM, Col("t0", 2), "t0")),
+                             ("SUM(Amount) where City = 'Paris'", "SUM(Amount)")),
+                            (Calc(Agg(COUNT, None, "t0", (Equals(Col("t0", 1), "lyon"),)), OVER, Agg(COUNT, None, "t0")),
+                             ("number of lines where City = 'Lyon'", "number of lines"))):
+        views = _trail_record(catalog, program)["views"]
+        crossed = next(view for view in views if view["op"] == "cross")
+        assert crossed["columns"] == list(figure), crossed["columns"]
+        calculated = next(view for view in views if view["op"] == "convert")
+        assert calculated["columns"] == [*figure, f"[{figure[0]}] / [{figure[1]}]"], calculated["columns"]
+        served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+        assert sheet_contract(served, [ORDERS, CUSTOMERS]) == [], sheet_contract(served, [ORDERS, CUSTOMERS])
+    print("  PASS  a share's two totals are headed apart and its ratio names them, never `value_1 / value_2`")
+
+
+def test_a_ranked_answers_sheets_name_what_they_show_and_its_output_is_the_result() -> None:
+    """"which bank has the most deposits in Europe?" showed a result sheet of `tied_line`, `shown_0` and `value`, and an
+    output sheet of the same that the Result [['UBS', 900]] did not match. A sheet heads a column it carries by the
+    column's header, a line's own store column (its order among ties) is not shown, and the output sheet is the
+    Result (engine/deterministic/service.py overlay_result). Contrast: a calculation's own figure, which no store
+    column holds, is headed by its formula, never `aggregate_operand_1`."""
+    from engine.deterministic.service import overlay_result
+    from engine.program.language import Col, Rank
+    from engine.program.names import ENTITY_LINE, HIGHEST
+
+    _key, _plain, _connected_key, connected = _connected()
+    catalog = connected.catalog
+    record = _trail_record(catalog, Rank(ENTITY_LINE, "t0", HIGHEST, (), Col("t0", 2), (Col("t0", 0),)))
+    shown = [(view["name"], view["columns"]) for view in record["views"]]
+    assert all("tied_line" not in columns and not any(str(column).startswith("shown_") for column in columns) for _name, columns in shown), shown
+    output = next(view for view in record["views"] if view["is_output"])
+    assert "Customer" in output["columns"], shown
+    overlay_result(record, ["Customer", "Amount"], [["Di", 3000]])
+    output = next(view for view in record["views"] if view["is_output"])
+    assert output["columns"] == ["Customer", "Amount"] and output["rows"] == [["Di", 3000]] and "column_provenance" not in output, output
+    print("  PASS  a ranked answer's sheets head what they carry, hide a tie's order, and its output sheet is the Result")
 
 
 def test_connecting_reads_only_the_columns_a_link_adds() -> None:
@@ -981,6 +1414,14 @@ def test_every_column_an_answer_leaves_lines_out_of_is_counted_whatever_its_orde
 
 
 TESTS = [
+    test_a_decided_readings_trail_is_the_sheets_a_person_builds,
+    test_a_trail_shows_what_a_key_holds_as_both_tables_combined,
+    test_a_filter_on_a_converted_amount_reads_the_calculated_sheet,
+    test_a_ranked_answers_sheets_name_what_they_show_and_its_output_is_the_result,
+         test_a_filter_sheet_is_shown_only_where_it_drops_lines_and_says_empty_in_words,
+         test_a_grouping_sheet_is_named_and_headed_by_what_it_shows,
+         test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
+         test_the_sheet_contract_rejects_a_trail_broken_each_way,
     test_every_column_an_answer_leaves_lines_out_of_is_counted_whatever_its_order,
     test_an_answer_says_which_lines_its_link_matched_nothing_on,
     test_a_decided_readings_trail_names_and_badges_what_it_reads,

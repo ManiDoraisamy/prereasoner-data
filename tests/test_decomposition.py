@@ -476,11 +476,11 @@ def test_decomposition_tries_next_ranked_candidate_when_best_cannot_dual_lower()
     lowered = []
 
     class FirstUnsupported(type(selection)):
-        def plan(self, index, slug):
+        def trail(self, index, slug):       # a leaf reads its reading's trail (engine/sql_rank.py PoolSelection.trail)
             lowered.append(index)
             if index == 0:
                 raise UnsupportedDeterministicPlan("not in the dual subset")
-            return super().plan(index, slug)
+            return super().trail(index, slug)
 
     from dataclasses import fields
     selection = FirstUnsupported(**{field.name: getattr(selection, field.name) for field in fields(selection)})

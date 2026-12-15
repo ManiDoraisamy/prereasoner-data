@@ -5,6 +5,132 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A decided reading's trail is the sheets a person builds by hand (owner, 2026-12-15)
+
+Production's trail for "total amount in France in US dollars" was one filtered sheet of `_t0___role`, a fold, the
+converted amount and a row id, labelled "where line kind = 'record' and city → country = 'France'": no lookup, no rate,
+nothing to say where 333.374 came from. The owner: "what is this stupid line kind and rows? ... There is no lookup".
+613664d8 had amended rule 3 of docs/SHEETS_AS_REASONING.md to fit that ("no lookup sheet is shown"); the amendment is
+withdrawn and the path follows the grammar (rule 8).
+
+- **The served plan is the trail** (`engine/program/lowering.py` `trail`, `engine/sql_rank.py` `PoolSelection.trail`,
+  run by `engine/tables.py` `_run_member`): to_plan's plan with each store table entered as its sheets. Every sheet of
+  the table's lines carries the upload's own columns in the upload's order, each as the sheet writes it. A key into
+  another request table makes a `combined` sheet showing that table whole, each column under its own table, its key
+  as the other table writes it beside the line's own (`Catalog.parents`: " ann" matched to "Ann"). The columns the
+  links reach in the knowledgebase are a lookup sheet, `city → country` beside `city`, badged as Wikidata's. Each
+  line's exchange rate and its day are an `exchange rates` sheet, badged as the European Central Bank's. The
+  `calculated` sheet multiplies amount × rate, and every later stage reads its column. It follows the filter, unless
+  the filter reads the converted amount.
+- **One lookup, never a second.** The lookup and key sides are views of the store table's own columns, and the rates
+  are those the conversion multiplied by (`engine/program/connected.py` `Rates`, `Catalog.conversions`;
+  `engine/program/store.py` `RequestTables.ensure_trail`). The sheets show the very values the closed questions read.
+- **No store column on a sheet** (`engine/tables.py` `StoreNames.shown`, `engine/deterministic/service.py`). A line's
+  role, place and row id are not shown, and a column is shown once, as written. A condition on a line's role is no
+  condition the person stated: it leaves the label. A filtered sheet appears only where it drops lines (the
+  grammar's row 4), counted against the sheet or table it reads; one that drops none would repeat the sheet before
+  it. A blank check reads "where City → country is not empty", never "IS NOT NULL". Inputs name the request's tables ("orders"), and labels print numbers as written ("> 50"). A column a
+  later stage carries is headed by the column it carries ("bank", not `shown_0`), a tie's order (`tied_line`) is not
+  shown, and a figure a calculation adds is headed by its formula ("amount × (1 - commission_percent / 100)", not
+  `aggregate_operand_1`).
+- **A step is named by what it computes, and its figure headed by its formula.** The client read an aggregate's
+  name from its SQL with word boundaries, so the own-data path's exact-decimal `decimal_avg(` named an average
+  "total", and the server labelled every grouping step "total" and headed its figure `value`. The own-data path
+  now names each grouping step by the functions of the figures its sheet shows (`engine/deterministic/service.py`
+  `_computes`, sent as the view's `computes`: average, median, standard deviation, highest, lowest, extremes,
+  count, total, or "each Customer once" for a listing), and heads each figure as a spreadsheet would
+  ("SUM(Amount)", "AVERAGE(Amount)", "number of lines"; `_formulas`). A figure of a line's own column is not
+  shown: a breakdown's `rank_1`, each group's first line, only orders the groups, and its `MIN` would have named
+  the step "lowest". Other paths send no `computes`; the client reads the function their SQL calls, with or
+  without the prefix (`turn-renderer.js` `stepLabel`); a column named "max speed" is no maximum. The dataset
+  contract fails a sheet headed by a plan's own name (`value`, `rank_1`, `key_0`, `tied_line`, `shown_0`,
+  `aggregate_operand_1`).
+- **What the client shows is what the step used** (the outside review of U1, 2026-12-15, in the rendered workbook).
+  A rate is shown as the European Central Bank writes it: rounded to three decimals, 1.0754 showed 1.075 and 310 ×
+  the shown rate was 333.25 beside 333.374 (`web/public/lib/workbook.js` `asTyped`: a column traced to the upload or
+  a reference shows as its source writes it, a computed one is rounded). A rate's chip is the sheet it was looked up
+  on ("exchange rates"), not the orders. A step reopened from a saved conversation keeps the name it was served
+  with: its logical name and `computes` are saved with it (`workbook-conversations.js`), where "exchange rates"
+  reopened as "enriched". The conversion's sentence says what it did, not that the Result sums it. A join step
+  names its tables as its inputs (`engine/deterministic/plan.py` `view_inputs`), where it named none and the client
+  read the store's `_t0` from its SQL. A derived sheet keeps its first column in view as its added columns scroll.
+  A step saved with its first 500 rows (the most a sheet shows) saves its full count and reopens from the complete
+  stored analysis, as a compacted conversation does; a 501-row step reopened as a complete sheet of 500
+  (`workbook-conversations.js` `convSnapshot`, `restoreConvState`).
+- **A saved reference is offered, not opened** (`web/public/lib/workbook-reference.js` `loadMaster`). The tabs
+  "ordered" and "tier" were the gate account's saved reference tables, opened because their names and values
+  matched the orders; no request carries a saved reference, so no answer read them. They are listed under
+  "+ Reference", one click from a tab with their saved rows; nothing saved changes.
+- **The output sheet is the Result** (`engine/deterministic/service.py` `overlay_result`, called where a reading or a
+  decomposition is answered): it shows the Result's columns and rows. Before, "which bank has the most deposits in
+  Europe?" answered [['UBS', 900]] over a sheet of `tied_line`, `shown_0` and `value`.
+- **One plan wherever a reading runs**: serving, each decomposition leaf (its sides held whole across the fused
+  plan) and the Spider evaluator all run `PoolSelection.trail`; the plan without the trail's sheets
+  (`PoolSelection.plan`) is removed. The trail moves no value a filter or a figure reads, so no answer changes.
+- **Cost**: the run carries the upload's columns through every row-level stage. On the three largest demos (14
+  questions, up to 4,521 lines) the deterministic run's Python time rose from 2.6 s to 5.1 s in all on the
+  workstation, SQL from 0.3 s to 0.6 s; every answer is the same.
+- **Tested** in `tests/test_connected.py`: the trail, a key's columns combined (a mapped key's both cells), a filter
+  on a converted amount, and a ranked answer's sheets.
+  `tests/test_datasets.py` `sheet_contract` checks every shipped demo dataset's served sheets on every run. It checks
+  the grammar's order, no store name anywhere, the upload's columns on every row-level sheet, the columns a filter
+  names shown earlier, amount × rate on every converted line, and that the Result is the output sheet, row for row.
+  The outside review broke a right trail nine ways and the contract let each pass; it now also requires an answer
+  with a Result to show its sheets (a retried answer excepted), every sheet to read an upload or an earlier sheet,
+  each column the knowledgebase supplies to appear first on its lookup and each converted amount on its
+  calculation, and each rate's day to be one the European Central Bank published
+  (`tests/test_connected.py` `test_the_sheet_contract_rejects_a_trail_broken_each_way`). Those rules read the views
+  the trail emits, and a trail of the total alone, its input re-pointed at the upload, broke none of them: the
+  sheets a decided reading owes are declared from its program and the request's links (`engine/program/lowering.py`
+  `owed`: a lookup for a column the links reach, rates and calculated sheets for a converted amount, a combined sheet
+  reading each table a key reaches), carried by the run's record (`TableQuery._run_member`), and the contract fails a
+  trail that leaves one out or a record that declares none. Of the test's eleven damaged trails the rules on views
+  alone let four pass (no lookup, no calculation, the total alone, nothing declared). The trail 5294ce14 served for
+  the test's question (a filter and the total, `tests/data/served_trail_without_its_sheets.json`) is refused, among
+  its other faults, for the lookup, rates and calculated sheets it owed.
+- **Every sheet is its step recomputed from the sheet it reads** (`tests/test_datasets.py` `_recomputed`,
+  `_looked_up`, `RequestTruth`; register SR17). The Accuracy review broke the right trail thirteen more ways the
+  contract let pass: no record of the run, a filter keeping a Japan line or dropping a French one, a lookup dropping a
+  line or reading Lyon's country as Japan, a rate of 1.2 with its product, a total of 999, Ann renamed, an amount of
+  200 on every derived sheet, a label saying Japan over French lines, a line the calculated sheet gains, the rate
+  badged as the upload's. They were one rule: a lookup, rates or calculated sheet holds exactly its input's lines,
+  the columns both show cell for cell; a filter holds its input's lines that meet its label's conditions and drops
+  one; a total is its function over the column it names, group by group; each rate and reached country is what the
+  request's own database holds (the served suite checks each answer inside its request database). The run's record
+  now says how many lines each sheet holds beside the first 50 it carries (`lines`;
+  `engine/deterministic/service.py` `RECORD_LINES`), so a sheet cut at 50 is told from a sheet missing a line. The
+  served dataset suite lifts the cut in its own process and checks every sheet whole, in the form it is headed (at
+  50, 64 of 99 demo totals went unchecked); the cut is held by the web and browser tests. The suite prints the checks
+  it made and did not, and lists each total whose column it cannot name. The damage test holds 32
+  trails; the rules before let all thirteen of the review's pass.
+- **An ordering is recomputed from the sheet it reads; a sheet says when it shows part of its lines** (the Accuracy
+  review's second round). A top results sheet showing Ed's 11, the lowest, under "the highest", and a breakdown's sorted
+  sheet reversed passed every rule: the record named no order. Each ordering's record now states it in its input
+  sheet's headers (`engine/deterministic/service.py` `_orders`: each term the column it ranks by and its direction, or
+  the line's own order, a group's first line; its limit, offset and ties), and the contract checks its lines follow
+  it and a top results sheet keeps exactly the lines it puts first. A sheet carries its first 50 lines, as production's
+  did; a filtered sheet of 970 lines read as 50 with nothing said, and the workbook now says "showing the first 50 of
+  970 rows" from the record's `lines`, also on reopening (the add-ons draw no sheet rows; `chatui.html` says so too).
+  No client opens the rest of a sheet: the record holds 50 lines.
+- **A decomposed answer heads each figure by what it computes** (`engine/deterministic/service.py` `_carried`,
+  `_formulas`, `answer_heads`; `engine/knowledge.py` `_serve_decomposition`). A cross or anti-join sheet holds its
+  inputs' columns as they head them, a right column under the cross's prefix where the left has its name; where the
+  cross's two figures would read alike, each is headed by the conditions its lines were kept by that the other's
+  were not (a share's totals: "SUM(Amount) where City = 'Paris'" beside "SUM(Amount)"), or else by its section's
+  label ("Top customers: SUM(line_total)" beside "Top categories: SUM(line_total)"). A calculation names each figure
+  an earlier sheet computed by that sheet's header in brackets, as a spreadsheet table's formula names a column
+  ("[SUM(Amount) where City = 'Paris'] / [SUM(Amount)]"; a share read `value_1 / value_2`). The answer takes its output sheet's header for each column it still
+  calls by the plan's own name. The complex demos' pair sheets and answers showed `value` and `top_categories_value`
+  since the decomposition shipped; the served dataset suite's contract caught it. Only a store column is carried by
+  its `a__b` name (a converted amount `_t0__c7_n` is headed by that column); a leaf's figure keeps its formula.
+- **The release record lists a changed contract and a check emptied over several lines** (`regress/release_record.py`).
+  613664d8 amended rule 3 to "no lookup sheet is shown" and took the view checks out of `tests/test_world.py`'s
+  `ok(...)` calls, arguments over several lines that are no assert line; the record listed neither. A change to
+  docs/SHEETS_AS_REASONING.md or to `sheet_contract` is now a section of the record, line by line, and a removed line
+  of a comparison or membership inside a check is listed; 613664d8 and 1f4021e5 are each flagged for the lookup
+  sheet by name. A filtered sheet is owed only
+  where its condition drops lines, which the run alone knows, and is not declared.
+
 ## A conversion some amounts had no rate for is served partial, every column that left lines out named (2026-12-14, 2026-12-15)
 
 A total "in CAD" over amounts some of which no rate reached (a currency the knowledgebase holds no rate for, a day

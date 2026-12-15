@@ -455,7 +455,7 @@ def _leaf_readings(planner, slug, node, tables, *, feeds_cross: bool, question: 
     """Yield a leaf's contract-compatible readings, lowered and named for the root slug.
 
     Readings come in the selection's order (`leaf_candidates`), each its program's one plan declaring the columns it
-    reads (sql_rank.PoolSelection.plan); the leaves' plans over one table fuse by the union of those (_merge_table).
+    reads (sql_rank.PoolSelection.trail); the leaves' plans over one table fuse by the union of those (_merge_table).
     Raises DecompositionError, naming
     the first reason a reading failed, when the leaf has none: the model restates the leaf (a bounded correction).
     ``lineage`` gains the store columns of the leaf's workbook that hold another column's values
@@ -498,7 +498,7 @@ def _leaf_readings(planner, slug, node, tables, *, feeds_cross: bool, question: 
                 first_rejection = rejection
             continue
         try:
-            child = shown_plan(selection.plan(index, node["id"]))
+            child = shown_plan(selection.trail(index, node["id"]))
         except UnsupportedDeterministicPlan as exc:
             if first_lowering_failure is None:
                 first_lowering_failure = exc

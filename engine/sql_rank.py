@@ -342,14 +342,23 @@ class PoolSelection:
         """The member decided, or None when the likeliest answer is very likely wrong."""
         return None if self.selected is None else self.pool[self.selected]
 
-    def plan(self, index: int, slug: str):
-        """The one plan both deterministic emitters run for pool member ``index`` (engine/program/lowering.py to_plan),
-        with the columns it reads loaded on the request's database."""
+    def trail(self, index: int, slug: str):
+        """The one plan both deterministic emitters run for pool member ``index``, wherever it runs (serving, a
+        decomposition's leaf, the Spider evaluator): its plan entered as the sheets that show how it reads the
+        request's tables (engine/program/lowering.py trail), with the columns and sides it reads on the request's
+        database."""
         from engine.program.execute import prepare
-        from engine.program.lowering import to_plan
+        from engine.program.lowering import trail
 
         prepare(self.programs[index], self.tables)
-        return to_plan(self.programs[index], self.catalog, slug)
+        return trail(self.programs[index], self.catalog, self.tables, slug)
+
+    def owed(self, index: int) -> dict:
+        """The sheets pool member ``index``'s trail owes the person, from its program and the request's links
+        (engine/program/lowering.py owed)."""
+        from engine.program.lowering import owed
+
+        return owed(self.programs[index], self.catalog)
 
     def estimated_rows(self, index: int) -> int:
         """The lines pool member ``index`` reads, for the deterministic run's row bound."""

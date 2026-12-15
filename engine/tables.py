@@ -404,7 +404,7 @@ class TableQuery:
                 rows = selection.answer(index)
             else:
                 _columns, rows = self._execute_deterministic(
-                    tablemap, selection.plan(index, context.slug), estimated_rows=selection.estimated_rows(index),
+                    tablemap, selection.trail(index, context.slug), estimated_rows=selection.estimated_rows(index),
                     names=StoreNames(selection.catalog) if selection.catalog is not None else None)
                 rows = selection.shown(index, rows)
         except Exception as exc:  # execution errors are returned in the serving envelope
@@ -413,6 +413,14 @@ class TableQuery:
         # "180" was sent where the world routes sent 180 (owner, 2026-12-09); a cell the sheet writes another way
         # ("£5.00") stays as the sheet writes it.
         result = {"columns": list(selection.columns(index)), "rows": wire_rows(rows)}
+        if context is not None:
+            from engine.deterministic.context import current_execution_record
+            from engine.deterministic.service import overlay_result
+
+            record = current_execution_record()
+            if record is not None and selection.catalog is not None:
+                record["owed"] = selection.owed(index)
+            overlay_result(record or {}, result["columns"], result["rows"])
         return candidate, result, None
 
     def retry_answer(self, tables, question, explicit_fks=()):
@@ -479,7 +487,7 @@ class TableQuery:
             return False, "forbidden keyword"
         return True, "ok"
 
-    def execute(self, tablemap, sch, sql, query=None, deterministic_plan=None):
+    def execute(self, tablemap, sch, sql, query=None, deterministic_plan=None, names=None):
         """Run one query on the request's database (engine/prepared.py), outside a served request on a database of
         its own: a deterministic plan through both programs (``_execute_deterministic``), else the query in the
         exact decimal dialect."""
@@ -489,7 +497,7 @@ class TableQuery:
         with scratch_database() as database:
             con = database.load(tablemap, sch)
             if deterministic_plan is not None:
-                return self._execute_deterministic(tablemap, deterministic_plan)
+                return self._execute_deterministic(tablemap, deterministic_plan, names=names)
             execution_sql = render_query(query, dialect="sqlite_decimal") if query is not None else sql
             cur = con.execute(execution_sql)
             rows = cur.fetchall()
@@ -790,14 +798,20 @@ def request_named(evidence, catalog):
     return evidence if evidence is None or catalog is None else renamed(evidence)
 
 
+RATES_SHEET = "exchange rates"     # the trail's rates sheet, as the client names its step (turn-renderer.js stepLabel)
+
+
 class StoreNames:
     """The own-data path's store tables (engine/program/store.py) as the request names them, for its trail
     (docs/SHEETS_AS_REASONING.md rules 2, 5 and 7): a stage over the store showed `_t0__c3_f` badged as calculated,
     its folds ("france") and a label "where c3_f = 'france'". A position's column is named by its header ("city →
     country") and badged as the upload's, or as the knowledgebase's where the request's links reach it
     (Catalog.reached: Wikidata's for an entity's fact, the European Central Bank's for an amount in another currency);
-    a fold is spelled as the sheet writes it; a line's own column (its role, its label, its place) is the engine's.
-    For display only: both programs keep the store's names and folds (rule 1), as an entity's QID is kept."""
+    a column a key holds from another request table is that table's ("customers", "tier"); a fold is spelled as the
+    sheet writes it; a line's own column (its role, its label, its place) is the engine's. The trail's sides of a store
+    table (store.py trail_table) are named as the table's own columns, and each converted column's rate and the
+    rate's day as the conversion's. For display only: both programs keep the store's names and folds (rule 1), as an
+    entity's QID is kept."""
 
     # a line's own store columns (engine/program/store.py LINE_LAYOUT) and the row id SQLite gives each line
     _LINE = {"_line": "line", "_role": "line kind", "_label": "line label", "_label_len": "line label length",
@@ -807,38 +821,89 @@ class StoreNames:
         self.catalog = catalog
 
     def _held(self, table: str):
-        from engine.program.store import table_id_of
+        from engine.program.store import table_id_of, trail_of
 
-        return self.catalog.by_id.get(table_id_of(table)) if table.startswith("_") else None
+        if not table.startswith("_"):
+            return None
+        side = trail_of(table)
+        return self.catalog.by_id.get(side[0] if side is not None else table_id_of(table))
+
+    def _rate(self, table: str, column: str):
+        """(converted position, "rate" or "day", Rates) of a trail rates table's column, else None."""
+        from engine.program.store import RATES, rate_of, trail_of
+
+        side, rate = trail_of(table), rate_of(column)
+        if side is None or side[1] != RATES or rate is None:
+            return None
+        read = self.catalog.conversions.get((side[0], rate[0]))
+        return None if read is None else (rate[0], rate[1], read)
+
+    def _named(self, held, position: int, keyed: bool = False) -> tuple[str, str]:
+        """(tab, column name) of ``held``'s column at ``position``: a column a key holds from another request table by
+        that table's own (Catalog.identities), any other, the key itself among them, by its own table's; on the side
+        of a key's table (``keyed``: store.py trail_table) the key by the other table's key."""
+        root_id, root = self.catalog.identities.get((held.id, position), (held.id, position))
+        root_table = self.catalog.table(root_id)
+        if (keyed or held.table.columns[position].col == -1) and root_id != held.id and root_table.columns[root].col != -1:
+            return root_table.tab, root_table.column_name(root)
+        return held.tab, held.column_name(position)
+
+    def _keyed(self, table: str) -> bool:
+        """Whether store table ``table`` is the trail's side of a key's table (store.py trail_table)."""
+        from engine.program.store import trail_of
+
+        side = trail_of(table)
+        return side is not None and side[1] in self.catalog.by_id
 
     def column(self, table: str, column: str) -> str | None:
         """``column`` of store table ``table`` as the request names it; None for a table that is no store table."""
-        from engine.program.store import request_name
-
-        if self._held(table) is None:
-            return None
-        return self._LINE.get(column) or request_name(self.catalog, table, column)[1]
-
-    def provenance(self, table: str, column: str) -> dict | None:
-        """The badge of ``column`` (engine/provenance.py's record), or None for a table or column that is no store's."""
-        from engine.program.language import Col
-        from engine.program.store import position_of, request_name
+        from engine.program.store import position_of
 
         held = self._held(table)
         if held is None:
             return None
+        rate = self._rate(table, column)
+        if rate is not None:
+            return self._rate_name(held, *rate)
+        position = position_of(column)
+        if position is None or position >= len(held.table.columns):
+            return self._LINE.get(column, column)
+        return self._named(held, position, self._keyed(table))[1]
+
+    def _rate_name(self, held, position: int, part: str, read) -> str:
+        name = held.column_name(position)
+        return f"{name} rate" if part == "rate" else f"{name} rate date"
+
+    def provenance(self, table: str, column: str) -> dict | None:
+        """The badge of ``column`` (engine/provenance.py's record), or None for a table or column that is no store's."""
+        from engine.program.language import Col
+        from engine.program.store import position_of
+
+        held = self._held(table)
+        if held is None:
+            return None
+        rate = self._rate(table, column)
+        if rate is not None:
+            name = self._rate_name(held, *rate)
+            if rate[2].sheet:
+                return {"kind": "input", "source": "upload", "table": held.tab, "column": name}
+            # the European Central Bank's rate is no column of the upload: its chip is the sheet it was looked up on
+            # (the client's "exchange rates" step; the outside review of U1, 2026-12-15)
+            return {"kind": "reference", "source": "European Central Bank", "table": RATES_SHEET, "column": name,
+                    "operation": "knowledgebase lookup"}
         position = position_of(column)
         if position is None or position >= len(held.table.columns):
             if column not in self._LINE:
                 return None
             return {"kind": "derived", "source": "Prereasoner", "column": self._LINE[column], "operation": "line"}
-        tab, name = request_name(self.catalog, table, column)
+        tab, name = self._named(held, position, self._keyed(table))
         if not self.catalog.reached(Col(held.id, position)):
             return {"kind": "input", "source": "upload", "table": tab, "column": name}
         root_id, root = self.catalog.identities.get((held.id, position), (held.id, position))
         money = bool(self.catalog.table(root_id).columns[root].unit)
+        converted = (held.id, position) in self.catalog.conversions
         return {"kind": "reference", "source": "European Central Bank" if money else "Wikidata", "table": tab,
-                "column": name, "operation": "knowledgebase lookup"}
+                "column": name, "operation": "amount × rate" if converted else "knowledgebase lookup"}
 
     def value(self, table: str, column: str, value):
         """``value`` of ``column`` as the sheet writes it: a fold in its spelling, any other cell as it is."""
@@ -849,6 +914,118 @@ class StoreNames:
         if held is None or position is None or column != fold_column(position) or not isinstance(value, str):
             return value
         return held.written_spelling.get(position, {}).get(value, value)
+
+    def table_name(self, table: str) -> str:
+        """A stage's input as the request names it: a store table by its tab, a side of one by the table it holds
+        columns of, any other name as it is."""
+        from engine.program.store import trail_of
+
+        held = self._held(table)
+        if held is None:
+            return table
+        side = trail_of(table)
+        if side is not None and side[1] in self.catalog.by_id:
+            return self.catalog.table(side[1]).tab
+        return held.tab
+
+    def line_column(self, table: str, column: str) -> bool:
+        """Whether ``column`` of store table ``table`` is a line's own (its role, label, place or row id)."""
+        from engine.program.store import position_of
+
+        return self._held(table) is not None and position_of(column) is None and column in self._LINE
+
+    def records_only(self, table: str) -> bool:
+        """Whether every line of store table ``table`` is a record: a condition on a line's role keeps them all."""
+        from engine.sheet.names import RECORD
+
+        held = self._held(table)
+        return held is not None and all(line.role == RECORD for line in held.lines)
+
+    def lookup_label(self, table: str, columns) -> str | None:
+        """The step label of a stage that joins the trail side ``table`` of a store table (store.py trail_table), its
+        columns ``columns``: what it looks up and on which of the sheet's columns; None for any other table."""
+        from engine.program.store import LOOKUP, RATES, position_of, trail_of
+
+        side, held = trail_of(table), self._held(table)
+        if side is None or held is None or side[1] not in (LOOKUP, RATES):
+            return None
+        if side[1] == RATES:
+            converted = sorted({rate[0] for column in columns if (rate := self._rate(table, column)) is not None})
+            if not converted:
+                return None
+            starts = [self.catalog.starts.get((held.id, position)) for position in converted]
+            on = [held.column_name(start[2]) for start in starts if start is not None]
+            targets = sorted({self.catalog.conversions[(held.id, position)].target for position in converted})
+            return f"look up the exchange rate to {', '.join(targets)} on " + ", ".join(dict.fromkeys(on))
+        reached = sorted({position for column in columns if (position := position_of(column)) is not None})
+        if not reached:
+            return None
+        sources = []
+        for position in reached:
+            start = self.catalog.starts.get(self.catalog.identities.get((held.id, position), (held.id, position)))
+            if start is not None:
+                root_id = self.catalog.identities.get((held.id, position), (held.id,))[0]
+                sources.append(self.catalog.table(root_id).column_name(start[0]))
+        names = [self._named(held, position)[1] for position in reached]
+        return f"look up {', '.join(names)}" + (f" on {', '.join(dict.fromkeys(sources))}" if sources else "")
+
+    def shown(self, columns) -> list[str]:
+        """The columns of a stage over the store that its sheet shows, in the order the sheet shows them: each of the
+        upload's own columns in the upload's order, each as the sheet writes it (its text, not its fold or its
+        number), a column the request's links reach beside the column it was reached from, a converted amount's rate
+        and the rate's day beside the amount and the converted amount after them; a line's own columns (its role, its
+        place, its row id) are the store's and not shown (docs/SHEETS_AS_REASONING.md: the owner's "what is this
+        stupid line kind and rows?", 2026-12-15). A column no store holds (a figure a calculation adds) follows them, as
+        the stage has it."""
+        from engine.program.store import position_of, text_column
+
+        order = {}
+        tables = []
+        rest = []
+        for column in columns:
+            table, _separator, name = str(column).partition("__")
+            held = self._held(table)
+            if held is None:
+                rest.append(column)
+                continue
+            if held.id not in tables:
+                tables.append(held.id)
+            rate = self._rate(table, name)
+            if rate is not None:
+                order[column] = (tables.index(held.id), self._converted_at(held, rate[0]), 1, rate[0], 0 if rate[1] == "rate" else 1)
+                continue
+            position = position_of(name)
+            if position is None or position >= len(held.table.columns):
+                continue                                  # a line's own column
+            if name != text_column(position) and f"{table}__{text_column(position)}" in columns:
+                continue                                  # its text is shown
+            order[column] = (tables.index(held.id), *self._anchor(held, position))
+        return [*sorted(order, key=lambda column: order[column]), *rest]
+
+    def _converted_at(self, held, position: int) -> int:
+        """The own column a converted column's rate, its day and the converted amount follow: the later of its amount
+        and the column naming its currency, so a sheet reads amount, currency, rate, day, converted amount."""
+        amount, _kind, named = self.catalog.starts.get((held.id, position), (self.catalog.conversions[(held.id, position)].amount, "", None))
+        return max(amount, named if named is not None and held.table.columns[named].col != -1 else amount)
+
+    def _anchor(self, held, position: int) -> tuple:
+        """Where a column of ``held`` stands on a sheet: an own column at its place, a converted amount after its
+        amount's rate, a reached column after the column it was reached from, a column a key holds after the key."""
+        column = held.table.columns[position]
+        if column.col != -1:
+            return (position, 0, 0, 0, 0)
+        if (held.id, position) in self.catalog.conversions:
+            return (self._converted_at(held, position), 2, position, 0, 0)
+        start = self.catalog.starts.get((held.id, position))
+        if start is not None:
+            return (*self._anchor(held, start[0])[:1], 1, position, 0, 0)
+        root = self.catalog.identities.get((held.id, position))
+        if root is not None:
+            keys = [at for (table_id, at), (other, key) in self.catalog.identities.items()
+                    if table_id == held.id and other == root[0] and held.table.columns[at].col != -1]
+            if keys:
+                return (keys[0], 1, position, 0, 0)
+        return (len(held.table.columns) + position, 0, 0, 0, 0)
 
 
 def read_as_of(candidate):

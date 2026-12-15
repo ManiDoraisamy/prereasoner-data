@@ -1146,8 +1146,11 @@ class AnalysisPlan:
             "output": self.output,
             "view_columns": {view.name: list(columns[view.name]) for view in stages},
             "view_operations": {view.name: self._operation(view) for view in stages},
+            # a join stage reads its tables: the client names a step's sources by these, and read the store's
+            # own table names from its SQL where a join named none (the outside review of U1, 2026-12-15)
             "view_inputs": {
-                view.name: [table for name in self.inputs(view) for table in entries.get(name, (name,))]
+                view.name: list(view.tables) if isinstance(view, CombinedView)
+                else [table for name in self.inputs(view) for table in entries.get(name, (name,))]
                 for view in stages
             },
             "view_sections": {view.name: sections.get(view.name) for view in stages},

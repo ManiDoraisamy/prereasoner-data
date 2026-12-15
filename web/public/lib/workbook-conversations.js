@@ -246,9 +246,11 @@ function convSnapshot(){
   const sheets=BOOK.filter(s=>s.cls==='deriv'||s.cls==='ref'||(s.cls==='master'&&(!s.saved||s.dirty))).map(s=>({
     id:s.id, cls:s.cls, name:s.name, cols:s.cols||[],
     rows:s.cls==='master'?(s.rows||[]).map(r=>r.slice()):(s.rows||[]).slice(0,MAX_RENDER_ROWS),
+    rowCount:s.cls==='master'?undefined:(s.rows||[]).length,
     sql:s.sql||'', python:s.python||'', desc:s.desc||'', result:!!s.result, columnProvenance:s.columnProvenance||[], saved:!!s.saved, dirty:s.cls==='master'&&!!s.dirty,
     viewName:s.viewName||'',op:s.op||'',inputs:s.inputs||[],section:s.section||null,sectionLabel:s.sectionLabel||'',
     sectionQuestion:s.sectionQuestion||'',sectionInputs:s.sectionInputs||[],isOutput:!!s.isOutput,
+    logicalName:s.logicalName||undefined,computes:s.computes||undefined,lines:s.lines,
     execution:normalizedExecution(s.execution),
     cellAI:s.cls==='master'&&s.cellAI?[...s.cellAI]:undefined }));
   const refcands=REFCANDS.map(c=>({name:c.name, key:c.key, vals:(c.vals||[]).slice(0,500),   // the AVAILABLE list must survive reload so "+ Reference" persists
@@ -331,14 +333,21 @@ function restoredSheetExecution(st,s){
 // A derived sheet takes its step's current name when a snapshot is restored: one saved before a projection had a
 // name showed the engine's label, which carries the decomposition leaf's id ("purch result", 2026-10-01). A
 // description that only repeated that label is written again; any other saved description stands.
+// A saved step is named again as it was named when served: its logical name ("rates") and what it computes
+// ("average") are kept with it; reopened without them, "exchange rates" read "enriched 2" and a breakdown could read
+// "lowest" (the outside review of U1, 2026-12-15). A snapshot saved before they were kept is named as before.
 function restoredStep(s){
   if(s.cls!=='deriv'||!s.op) return {name:s.name, desc:s.desc||''};
-  const view={op:s.op, label:s.name, sql:s.sql||'', column_provenance:s.columnProvenance||[]};
+  const view={op:s.op, label:s.name, sql:s.sql||'', column_provenance:s.columnProvenance||[],
+    logical_name:s.logicalName||'', computes:s.computes||''};
   return {name:stepLabel(view), desc:(!s.desc||s.desc===s.name)?stepDesc(view):s.desc};
 }
 function restoreConvState(st){                               // render a stored snapshot; returns true if it took over (no re-run)
   if(!st||![1,2,3].includes(st.v)||!Array.isArray(st.turns)||!st.turns.length) return false;
   if(st.compacted)return false; // recover the complete immutable analysis, never display a partial snapshot as complete
+  // A sheet saved with its first MAX_RENDER_ROWS rows is no complete sheet either: a 501-row step reopened as 500 rows,
+  // with no note that rows were left (the outside review of U1, 2026-12-15). Its full count is saved with it.
+  if((st.sheets||[]).some(s=>Number(s&&s.rowCount)>((s&&s.rows)||[]).length))return false;
   if(st.cid && convId() && st.cid!==convId()) return false;  // stale snapshot from another conversation
   try{
     // Validate atomically: do not restore half a workbook before discovering an
@@ -353,6 +362,7 @@ function restoreConvState(st){                               // render a stored 
       rows:s.rows||[], sql:s.sql||'', python:s.python||'', desc:step.desc, result:!!s.result, columnProvenance:s.columnProvenance||[], saved:!!s.saved, dirty:!!s.dirty,
       viewName:s.viewName||'',op:s.op||'',inputs:s.inputs||[],section:s.section||null,sectionLabel:s.sectionLabel||'',
       sectionQuestion:s.sectionQuestion||'',sectionInputs:s.sectionInputs||[],isOutput:!!s.isOutput,
+      logicalName:s.logicalName||'',computes:s.computes||'',lines:Number.isInteger(s.lines)?s.lines:undefined,
       execution:restoredSheetExecution(st,s),cellAI:Array.isArray(s.cellAI)?new Set(s.cellAI):undefined});
     if(s.cls==='master'&&s.name) MSEEN.add(referenceKey(s.name,s.cols)); });   // don't let loadMaster duplicate it
   if(Array.isArray(st.refcands)){                            // AVAILABLE candidates (removed or never-shown) -> "+ Reference" persists across reload

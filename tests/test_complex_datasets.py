@@ -231,6 +231,39 @@ def test_the_serving_entry_point_carries_the_proposal_to_the_decomposition():
     assert forwarded.get("decomposition") is proposal
 
 
+def test_a_decomposed_answer_heads_each_figure_by_what_it_computes():
+    """The pair sheets of a decomposed answer (a cross of two top lists, then the pairs not yet bought) and the answer
+    itself headed each list's figure by the plan's own name, `value` and `top_categories_value` (the dataset suite,
+    2026-12-15; production since the decomposition shipped). Served through the production method
+    (KnowledgeReasoner._serve_decomposition): each figure is headed as its own sheet heads it, and where the cross's two
+    figures would read alike, by the part of the analysis it comes from."""
+    from engine.knowledge import KnowledgeReasoner
+    from engine.prepared import link_tables, scratch_database
+    from tests.test_datasets import _PLAN_NAME
+
+    reasoner = KnowledgeReasoner.__new__(KnowledgeReasoner)
+    reasoner.qw = TableQuery()
+    expected = {
+        "complex-category-gaps": ["customer_name", "Top customers: SUM(line_total)", "category",
+                                  "Top categories: SUM(line_total)"],
+        "complex-promotions": ["customer_name", "SUM(line_total)", "product_name", "SUM(quantity)"],
+    }
+    for name, heads in expected.items():
+        directory = DATASET_DIR / name
+        question = (directory / "prompt.txt").read_text(encoding="utf-8").strip()
+        proposal = json.loads((directory / "decomposition.json").read_text(encoding="utf-8"))
+        with analysis_execution_context({"slug": name.replace("-", "_"), "revision": 1}, "c_" + "8" * 32), \
+                scratch_database() as database:
+            link_tables(database, reasoner.qw)
+            response = reasoner._serve_decomposition(_tables(directory), question, proposal)
+        assert response["result"]["columns"] == heads, (name, response["result"]["columns"])
+        for view in response["views"]:
+            if view["op"] in ("cross", "anti_join"):
+                assert view["columns"] == heads, (name, view["name"], view["columns"])
+            planned = [head for head in view["columns"] if _PLAN_NAME.fullmatch(str(head)) or "_value" in str(head)]
+            assert not planned, (name, view["name"], planned)
+
+
 def test_a_negated_existence_prompt_is_answered_as_one_query():
     """"List the product names that no customer from Paris has bought" asks for the rows no referencing row matches:
     one query, the products whose name is not among the names Paris customers bought, answered directly with the
@@ -257,6 +290,7 @@ TESTS = [
     test_full_complex_prompts_request_decomposition_without_executing_a_partial_answer,
     test_shipped_complex_datasets_match_gold_in_python_and_sql,
     test_a_decomposition_cannot_invent_a_cutoff,
+    test_a_decomposed_answer_heads_each_figure_by_what_it_computes,
     test_a_negated_existence_prompt_is_answered_as_one_query,
 ]
 
@@ -265,6 +299,7 @@ TESTS = [
 # the Decisions API.
 DECISIONS_BACKED = (
     test_a_decomposition_cannot_invent_a_cutoff,
+    test_a_decomposed_answer_heads_each_figure_by_what_it_computes,
     test_full_complex_prompts_request_decomposition_without_executing_a_partial_answer,
     test_shipped_complex_datasets_match_gold_in_python_and_sql,
     test_the_probe_marks_a_compound_question_without_executing_it,

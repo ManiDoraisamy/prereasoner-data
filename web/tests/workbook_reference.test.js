@@ -286,6 +286,77 @@ const checks = `
       ['filtered', 'Kept only the rows where city is Paris.'],
       ['orders', ''],
     ])) throw new Error('restored sheet names: ' + JSON.stringify(restoredNames));
+    // A saved step keeps the name it was served with: its logical name and what it computes are saved with it.
+    // Reopened without them, "exchange rates" read "enriched" and a breakdown, whose SQL also takes each group's
+    // first line by MIN, could read "lowest" (the outside review of U1, 2026-12-15). One saved before is named as before.
+    BOOK = [];
+    appendView({name:'t_rates', op:'world_join', logical_name:'rates', label:'look up the exchange rate', columns:['amount'], rows:[['310']],
+      sql:'SELECT 1', inputs:['orders']}, null, 'call-rates');
+    appendView({name:'t_total', op:'group_agg', logical_name:'total', computes:'total', label:'total', columns:['city','SUM(amount)'], rows:[['Paris', 1]],
+      sql:'SELECT "_t0__c0_f" AS "key_0", decimal_sum("_t0__c1_n") AS "value", decimal_min("_t0___line") AS "rank_1" FROM a GROUP BY 1', inputs:['t_rates']}, null, 'call-rates');
+    CHAT = [{q:'prior', reply:'answer'}]; SETTLED = false;
+    const stepSnapshot = JSON.parse(JSON.stringify(convSnapshot()));
+    BOOK = [];
+    if(!restoreConvState({...stepSnapshot, sheets:[...stepSnapshot.sheets,
+      {id:'old', cls:'deriv', op:'world_join', name:'reference lookup', desc:'', cols:['country'], rows:[['France']]}]}))
+      throw new Error('a snapshot with saved step identity was not restored');
+    const reopenedSteps = BOOK.filter(sheet => sheet.cls === 'deriv').map(sheet => sheet.name);
+    if (JSON.stringify(reopenedSteps) !== JSON.stringify(['exchange rates', 'total', 'reference lookup']))
+      throw new Error('reopened step names: ' + JSON.stringify(reopenedSteps));
+    // A step of more rows than a sheet shows is saved with its first rows and its full count, and reopens from the
+    // complete analysis, never as a complete sheet of its first 500 (the outside review of U1, 2026-12-15); one that
+    // fits reopens from the snapshot.
+    for (const [lines, reopens] of [[MAX_RENDER_ROWS + 1, false], [MAX_RENDER_ROWS, true]]) {
+      BOOK = [];
+      appendView({name:'t_filtered', op:'filter', logical_name:'filtered', label:'where city is Paris', columns:['city'],
+        rows:Array.from({length:lines}, () => ['Paris']), sql:'SELECT 1', inputs:['orders']}, null, 'call-wide');
+      const wide = JSON.parse(JSON.stringify(convSnapshot()));
+      if (wide.sheets[0].rows.length !== Math.min(lines, MAX_RENDER_ROWS) || wide.sheets[0].rowCount !== lines)
+        throw new Error('a saved step does not keep its full count: ' + JSON.stringify([wide.sheets[0].rows.length, wide.sheets[0].rowCount]));
+      BOOK = [];
+      if (restoreConvState(wide) !== reopens)
+        throw new Error(lines + ' saved lines ' + (reopens ? 'did not reopen' : 'reopened as a complete sheet of ' + MAX_RENDER_ROWS));
+    }
+    // A step's sheet carries its first 50 lines beside how many it holds (the run's record: "lines"). A filtered sheet of
+    // 120 lines read as 50 with nothing said (the Accuracy review of U1, 2026-12-15): it says so when drawn, again when
+    // reopened, and a sheet that shows every line it holds says nothing.
+    for (const [held, said] of [[120, 'showing the first 50 of 120 rows'], [50, null]]) {
+      BOOK = []; ACTIVE = null;
+      appendView({name:'t_filtered', op:'filter', logical_name:'filtered', label:"where city → country = 'France'", columns:['city'],
+        rows:Array.from({length:50}, () => ['Paris']), lines:held, sql:'SELECT 1', inputs:['orders']}, null, 'call-held');
+      const drawn = renderGrid(BOOK.find(sheet => sheet.cls === 'deriv'));
+      if (said ? !drawn.includes(said) : drawn.includes('showing the first'))
+        throw new Error('a sheet of ' + held + ' lines showing 50 ' + (said ? 'did not say so' : 'said it showed part'));
+      const saved = JSON.parse(JSON.stringify(convSnapshot()));
+      BOOK = [];
+      if (!restoreConvState(saved)) throw new Error('a sheet of its first 50 lines did not reopen');
+      const reopened = renderGrid(BOOK.find(sheet => sheet.cls === 'deriv'));
+      if (said ? !reopened.includes(said) : reopened.includes('showing the first'))
+        throw new Error('a reopened sheet of ' + held + ' lines lost what it shows: ' + JSON.stringify(saved.sheets[0].lines));
+    }
+    // A rate is shown as the European Central Bank writes it, the factor the amount was multiplied by: shown 1.075,
+    // 310 × 1.075 = 333.25 sat beside 333.374. The converted amount is a computation and is rounded for display.
+    if (!asTyped({kind:'reference', source:'European Central Bank', operation:'knowledgebase lookup'}) || !asTyped({kind:'input', source:'upload'}))
+      throw new Error('a rate or an uploaded cell was rounded for display');
+    if (asTyped({kind:'reference', source:'European Central Bank', operation:'amount × rate'}) || asTyped({kind:'derived'}) || asTyped(undefined))
+      throw new Error('a computed figure was shown unrounded');
+    // A saved reference matching this data is offered under "+ Reference", not opened as a tab: no answer reads it,
+    // and "ordered" and "tier" sat beside an answer that read neither (owner, 2026-12-15). Opened, it holds its saved rows.
+    const keepMasterFetch = fetch;
+    window.ensureToken = async () => 'token';
+    fetch = async url => ({ok: true, status: 200, json: async () => String(url).includes('name=')
+      ? {name: 'tier', columns: ['tier', 'discount'], rows: [['Gold', '10%'], ['Silver', '5%']]} : {tables: [{name: 'tier'}]}});
+    BOOK = [{id: 'i1', cls: 'input', name: 'orders', cols: ['customer', 'tier'], rows: [['Ann', 'Gold'], ['Bob', 'Bronze']]}];
+    REFCANDS = []; MDATA = {}; MSEEN = new Set();
+    await loadMaster();
+    if (BOOK.some(sheet => sheet.cls === 'master')) throw new Error('a saved reference no answer reads was opened as a tab');
+    const offered = REFCANDS.findIndex(c => c.name === 'tier');
+    if (offered < 0 || !REFCANDS[offered].saved) throw new Error('a matching saved reference was not offered: ' + JSON.stringify(REFCANDS));
+    acceptRefCand(offered);
+    const opened = BOOK.find(sheet => sheet.cls === 'master');
+    if (!opened || JSON.stringify(opened.rows) !== JSON.stringify([['Gold', '10%'], ['Silver', '5%']]) || !opened.saved)
+      throw new Error('the offered reference did not open with its saved rows: ' + JSON.stringify(opened));
+    fetch = keepMasterFetch; REFCANDS = [];
     BOOK = keepBook; paint = keepPaint;
 
     // The /chat body's reply replaces a streamed prefix, and a settled turn is saved again with it
@@ -489,9 +560,32 @@ vm.runInContext(turnRendererSource, context, {filename: 'turn-renderer.js'});
   // One extreme is named as such; only a step computing both is "extremes".
   assert.deepStrictEqual(['SELECT MAX(cost) FROM a', 'SELECT MIN(cost) FROM a', 'SELECT MIN(cost), MAX(cost) FROM a']
     .map(sql => R.stepLabel({op: 'group_agg', sql: sql, label: 'total'})), ['highest', 'lowest', 'extremes']);
+  // The own-data path's exact-decimal SQL names its function "decimal_avg(" (2026-12-15: an average read "total");
+  // a column's name is no function.
+  assert.deepStrictEqual(['avg', 'max', 'min', 'median', 'stdev', 'sum']
+    .map(fn => R.stepLabel({op: 'group_agg', sql: `SELECT decimal_${fn}("_t0__c6_n") AS "value" FROM "query_calculated"`, label: 'total'})),
+    ['average', 'highest', 'lowest', 'median', 'standard deviation', 'total']);
+  assert.strictEqual(R.stepLabel({op: 'group_agg', sql: 'SELECT decimal_sum("max speed") AS "value" FROM a', label: 'total'}), 'total');
+  assert.strictEqual(R.stepLabel({op: 'group_agg', sql: 'SELECT SUM("count") AS "value" FROM a', label: 'total'}), 'total');
+  // The own-data path names what a grouping step computes from the figures its sheet shows: a breakdown also calls
+  // MIN on each group's first line, which only orders the groups, and read "lowest" (2026-12-15).
+  const breakdown = {op: 'group_agg', computes: 'total', label: 'total',
+    sql: 'SELECT "_t0__c0_f" AS "key_0", decimal_sum("_t0__c1_n") AS "value", decimal_min("_t0___line") AS "rank_1" FROM "t_filtered" GROUP BY "_t0__c0_f"'};
+  assert.strictEqual(R.stepLabel(breakdown), 'total');
+  assert.strictEqual(R.stepDescription(breakdown), 'Added up the values to get the total.');
+  assert.strictEqual(R.stepLabel({op: 'group_agg', computes: 'average', label: 'average', sql: 'SELECT decimal_avg("_t0__c1_n") AS "value", decimal_min("_t0___line") AS "rank_1" FROM a'}), 'average');
+  const owners = {op: 'group_agg', computes: 'each Team once', label: 'each Team once', sql: 'SELECT "c3_o" AS "owner", MIN("_line") AS "first_line" FROM a'};
+  assert.strictEqual(R.stepLabel(owners), 'each Team once');
+  assert.strictEqual(R.stepDescription(owners), 'Kept each Team once.');
+  assert.strictEqual(R.stepDescription({op: 'group_agg', computes: 'total and count', label: 'total and count', sql: ''}), 'Computed the total and count.');
   assert(/ECB reference rate/.test(R.stepDescription(fx)), R.stepDescription(fx));
+  // The conversion says what it did, never what a later step does: the Result may average or rank the column.
+  assert(!/summed|Result/.test(R.stepDescription(fx)), R.stepDescription(fx));
   // A projection is named for what it does, never by the engine's label, which carries the
   // decomposition leaf's id ("purch result", complex-promotions-xlsx, 2026-10-01).
+  // The own-data trail looks up what the links reach and each line's exchange rate on two sheets (2026-12-15).
+  assert.strictEqual(R.stepLabel({op: 'world_join', logical_name: 'lookup', label: 'look up city → country on city'}), 'reference lookup');
+  assert.strictEqual(R.stepLabel({op: 'world_join', logical_name: 'rates', label: 'look up the exchange rate to USD on currency'}), 'exchange rates');
   const projection = {op: 'select', label: 'purch result'};
   assert.strictEqual(R.stepLabel(projection), 'selected columns');
   assert.strictEqual(R.stepDescription(projection), 'Kept the columns the answer needs.');

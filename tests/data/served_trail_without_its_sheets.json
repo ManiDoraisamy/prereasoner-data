@@ -1,0 +1,92 @@
+{
+ "views": [
+  {
+   "name": "t_filtered",
+   "is_output": false,
+   "logical_name": "filtered",
+   "op": "filter",
+   "inputs": [
+    "_t0"
+   ],
+   "section": null,
+   "section_label": null,
+   "section_question": null,
+   "section_inputs": [],
+   "label": "where line kind = 'record' and City → country = 'France'",
+   "sql": "SELECT * FROM (SELECT \"main\".\"_t0\".\"_role\" AS \"_t0___role\", \"main\".\"_t0\".\"c4_f\" AS \"_t0__c4_f\", \"main\".\"_t0\".\"c7_n\" AS \"_t0__c7_n\", \"main\".\"_t0\".\"rowid\" AS \"_t0__rowid\" FROM \"main\".\"_t0\") AS \"t_combined\" WHERE (\"_t0___role\" = 'record' AND \"_t0__c4_f\" = 'france')",
+   "python": "        # Rows of t0\n        statement = (\n            select(T0)\n        )\n        if self._row_limit is not None:\n            statement = statement.limit(self._row_limit + 1)\n        def emit_t_combined(t0):\n            return TCombined(\n                t0=t0,\n            )\n\n        t_combined = View.from_orm(\n            name='t_combined',\n            rows=self._session.execute(statement),\n            construct=emit_t_combined,\n            row_limit=self._row_limit,\n        )\n\n        # View: t_filtered\n        t_filtered = t_combined.filter(\n            name='t_filtered',\n            where=lambda row: AND(EQ(row.t0.role, 'record'), EQ(row.t0.c4_f, 'france')),\n        )",
+   "columns": [
+    "_t0___role",
+    "_t0__c4_f",
+    "_t0__c7_n",
+    "_t0__rowid"
+   ],
+   "rows": [
+    [
+     "record",
+     "France",
+     110,
+     0
+    ],
+    [
+     "record",
+     "France",
+     55,
+     1
+    ]
+   ],
+   "column_provenance": [
+    {
+     "kind": "derived",
+     "source": "Prereasoner",
+     "column": "line kind",
+     "operation": "line"
+    },
+    {
+     "kind": "reference",
+     "source": "Wikidata",
+     "table": "orders",
+     "column": "City → country",
+     "operation": "knowledgebase lookup"
+    },
+    {
+     "kind": "reference",
+     "source": "European Central Bank",
+     "table": "orders",
+     "column": "Amount → USD",
+     "operation": "knowledgebase lookup"
+    },
+    {
+     "kind": "derived",
+     "source": "Prereasoner",
+     "column": "row",
+     "operation": "line"
+    }
+   ]
+  },
+  {
+   "name": "t_total",
+   "is_output": true,
+   "logical_name": "total",
+   "op": "group_agg",
+   "inputs": [
+    "t_filtered"
+   ],
+   "section": null,
+   "section_label": null,
+   "section_question": null,
+   "section_inputs": [],
+   "label": "total",
+   "sql": "SELECT decimal_sum(\"_t0__c7_n\") AS \"value\" FROM \"t_filtered\"",
+   "python": "        # View: t_total\n        t_total = t_filtered.reduce(\n            name='t_total',\n            initial=TTotal(value=None),\n            step=lambda result, row: TTotal(\n                value=SUM(result.value, row.t0.c7_n),\n            ),\n        )",
+   "columns": [
+    "value"
+   ],
+   "rows": [
+    [
+     165
+    ]
+   ]
+  }
+ ]
+}

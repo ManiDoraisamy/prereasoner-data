@@ -177,16 +177,28 @@
   function stepLabel(view) {
     var op = view && view.op;
     if (op === 'group_agg') {
-      var text = String((view.sql || '') + ' ' + (view.label || '')).toLowerCase();
-      if (/\bcount\b/.test(text)) return 'count';
-      if (/\bavg\b|average/.test(text)) return 'average';
+      // The own-data path names what the step computes from the figures its sheet shows (engine/deterministic/
+      // service.py _computes): a breakdown's SQL also calls MIN on each group's first line, which orders the groups.
+      if (view.computes) return String(view.computes);
+      // The function the step's SQL calls, as SQL or the engine's exact-decimal form writes it ("AVG(" or
+      // "decimal_avg("), or the word its label uses: an average the own-data path computed was named "total"
+      // (2026-12-15), and a column named "max speed" is no maximum.
+      var sql = String(view.sql || '').toLowerCase(), label = String(view.label || '').toLowerCase();
+      var calls = function (name) { return new RegExp('(^|[^a-z0-9_"])(decimal_)?' + name + '\\s*\\(').test(sql); };
+      if (calls('count') || /\bcount\b/.test(label)) return 'count';
+      if (calls('avg') || /\bavg\b|average/.test(label)) return 'average';
+      if (calls('median') || /\bmedian\b/.test(label)) return 'median';
+      if (calls('stdev') || /\bstandard deviation\b/.test(label)) return 'standard deviation';
       // "What is the highest purchase cost?" was badged EXTREMES (2026-10-01): one extreme is named.
-      var highest = /\bmax\b/.test(text), lowest = /\bmin\b/.test(text);
+      var highest = calls('max') || /\bmax\b/.test(label), lowest = calls('min') || /\bmin\b/.test(label);
       if (highest && lowest) return 'extremes';
       if (highest) return 'highest';
       if (lowest) return 'lowest';
       return 'total';
     }
+    // The own-data trail's lookup of each line's exchange rate is its own sheet beside the lookup of what the
+    // request's links reach; both read "reference lookup" (owner, 2026-12-15: "and then the Forex lookup").
+    if (op === 'world_join' && /(^|_)rates$/.test(String(view.logical_name || ''))) return 'exchange rates';
     return STEP_NAMES[op] || (view && view.label) || op || '';
   }
 
@@ -239,12 +251,18 @@
         return item && item.kind === 'reference' && /central bank/i.test(String(item.source || ''));
       });
       return converted
+        // It says what this step did, never what a later one does: the Result may average or rank the
+        // converted column (the outside review of U1, 2026-12-15).
         ? 'Converted each amount at its ECB reference rate — the rate and its publication date are ' +
-          'columns on this sheet, so the Result is just the converted column summed.'
+          'columns on this sheet, beside the converted amount.'
         : 'Calculated a new value for each row from the columns before it.';
     }
     if (op === 'group_agg') {
-      return {count: 'Counted the rows.', average: 'Averaged the values.',
+      var named = stepLabel(view);
+      if (/^each .+ once$/.test(named)) return 'Kept ' + named + '.';
+      if (/ and /.test(named)) return 'Computed the ' + named + '.';
+      return {count: 'Counted the rows.', average: 'Averaged the values.', median: 'Found the median value.',
+        'standard deviation': 'Measured how far the values spread (their standard deviation).',
         highest: 'Found the highest value.', lowest: 'Found the lowest value.',
         extremes: 'Found the highest and lowest values.'}[stepLabel(view)] || 'Added up the values to get the total.';
     }

@@ -42,8 +42,10 @@ def sql_table(table_id: str) -> str:
 
 
 def table_id_of(sql_name: str) -> str:
-    """The catalog table a SQL table holds (sql_table's inverse)."""
-    return sql_name[1:]
+    """The catalog table a SQL table holds (sql_table's inverse); of a trail's side (trail_table), the table it is a
+    side of."""
+    side = trail_of(sql_name)
+    return side[0] if side is not None else sql_name[1:]
 
 
 def request_name(catalog: Catalog, sql_name: str, column: str) -> tuple[str, str]:
@@ -71,6 +73,40 @@ def words_column(position: int) -> str:
 
 def peers_table(table_id: str) -> str:
     return f"_{table_id}_peers"
+
+
+LOOKUP, RATES = "lookup", "rates"
+_TRAIL = re.compile(r"_([a-z]\d+)_(lookup|rates|[a-z]\d+)")
+_RATE = re.compile(r"c(\d+)_(rate|day)")
+
+
+def trail_table(table_id: str, part: str) -> str:
+    """A side of store table ``table_id`` that a decided reading's trail joins (engine/program/lowering.py trail): its
+    ``lookup`` (a view of the columns the request's links reach in the knowledgebase), a catalog table's id (a view of
+    the columns a key holds from that table) or its ``rates`` (each converted column's rate and the rate's day)."""
+    return f"_{table_id}_{part}"
+
+
+def trail_of(sql_name: str) -> tuple[str, str] | None:
+    """(store table id, part) of a trail_table name, else None."""
+    match = _TRAIL.fullmatch(sql_name)
+    return (match.group(1), match.group(2)) if match else None
+
+
+def rate_column(position: int) -> str:
+    """The rate a converted column's lines were read at (Catalog.conversions), in its trail's rates table."""
+    return f"c{position}_rate"
+
+
+def rate_day_column(position: int) -> str:
+    """The day of that rate."""
+    return f"c{position}_day"
+
+
+def rate_of(column: str) -> tuple[int, str] | None:
+    """(converted position, "rate" or "day") of a rates table's column, else None."""
+    match = _RATE.fullmatch(column)
+    return (int(match.group(1)), match.group(2)) if match else None
 
 
 ONE_ROW = "_one"
@@ -184,6 +220,7 @@ class RequestTables:
         self.connection.execute(f'CREATE TABLE "{ONE_ROW}" ("one" INTEGER)')
         self.connection.execute(f'INSERT INTO "{ONE_ROW}" VALUES (1)')
         self._held: dict[str, set[int]] = {}      # a loaded table -> the positions it stores
+        self._sides: dict[tuple[str, str], set[int]] = {}     # a trail side (table, part) -> the positions it shows
         self._peers_loaded: set[str] = set()
 
     def ensure(self, table_id: str, positions=()) -> None:
@@ -225,6 +262,53 @@ class RequestTables:
         self.connection.executemany(f'INSERT INTO "{name}" VALUES (?,?,?,?,?,?,?,?,?)', rows)
         self.connection.commit()
         self._peers_loaded.add(table_id)
+
+    def ensure_trail(self, table_id: str, parts: dict[str, tuple[int, ...]], converted: tuple[int, ...] = ()) -> None:
+        """The sides a decided reading's trail joins to store table ``table_id`` (trail_table): each part (``lookup``, or
+        the id of a table a key holds columns from) a view of the table's lines with the stored columns of its
+        positions, so the trail shows the very values both programs read; and for the ``converted`` positions a table
+        of each line's rate and the rate's day (Catalog.conversions), the rate as the decimal text the conversion
+        multiplied by. A side of a key's table is a table of its own, its key column the other table's own key cell
+        of each line (Catalog.parents), so a combined sheet shows both tables' keys. A side holds every position a
+        plan on this database asked of it (a decomposition's leaves each enter the table, and their fused plan reads
+        them all)."""
+        parts = {part: tuple(sorted(self._sides.setdefault((table_id, part), set()).union(positions))) for part, positions in parts.items()}
+        converted = tuple(sorted(self._sides.setdefault((table_id, RATES), set()).union(converted)))
+        for part, positions in parts.items():
+            self._sides[(table_id, part)].update(positions)
+        self._sides[(table_id, RATES)].update(converted)
+        self.ensure(table_id, sorted({position for positions in parts.values() for position in positions} | set(converted)))
+        table = self.catalog.table(table_id)
+        for part, positions in parts.items():
+            name = trail_table(table_id, part)
+            keys = [position for position in positions if (table_id, position) in self.catalog.parents]
+            layout = position_layout(table, [position for position in positions if position not in keys])
+            columns = ", ".join(f'"{column}"' for column, _kind in layout)
+            if part not in self.catalog.by_id:
+                self.connection.execute(f'DROP VIEW IF EXISTS "{name}"')
+                self.connection.execute(f'CREATE VIEW "{name}" AS SELECT "{LINE}", {columns} FROM "{sql_table(table_id)}"')
+                continue
+            rows = self.connection.execute(f'SELECT "{LINE}"{", " if columns else ""}{columns} FROM "{sql_table(table_id)}" ORDER BY "{LINE}"').fetchall()
+            parents = [self.catalog.parents[(table_id, key)] for key in keys]
+            written = [(self.catalog.table(other).written[at], lines) for other, at, lines in parents]
+            layout += [(text_column(key), TEXT) for key in keys]
+            definition = ", ".join(f'"{column}" {_STORAGE[kind]}' for column, kind in layout)
+            self.connection.execute(f'DROP TABLE IF EXISTS "{name}"')
+            self.connection.execute(f'CREATE TABLE "{name}" ("{LINE}" INTEGER PRIMARY KEY, {definition})')
+            self.connection.executemany(
+                f'INSERT INTO "{name}" VALUES ({",".join("?" * (1 + len(layout)))})',
+                ([*row, *(None if lines[row[0]] is None else cells[lines[row[0]]] for cells, lines in written)] for row in rows))
+        if converted:
+            name = trail_table(table_id, RATES)
+            columns = [(rate_column(position), rate_day_column(position)) for position in converted]
+            definition = ", ".join(f'"{rate}" TEXT, "{day}" TEXT' for rate, day in columns)
+            self.connection.execute(f'DROP TABLE IF EXISTS "{name}"')
+            self.connection.execute(f'CREATE TABLE "{name}" ("{LINE}" INTEGER PRIMARY KEY, {definition})')
+            read = [self.catalog.conversions[(table_id, position)] for position in converted]
+            self.connection.executemany(
+                f'INSERT INTO "{name}" VALUES ({",".join("?" * (1 + 2 * len(read)))})',
+                ([i, *(cell for rates in read for cell in (rates.rates[i], rates.days[i]))] for i in range(len(table.lines))))
+        self.connection.commit()
 
     def execute(self, sql: str) -> list[tuple]:
         return self.connection.execute(sql).fetchall()
