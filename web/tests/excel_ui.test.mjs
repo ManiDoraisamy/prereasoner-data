@@ -46,7 +46,7 @@ for (const [file, text] of addonSources) {
 }
 // Upload once (2026-10-02): the workbook goes to the conversation when it changes, and a question names it.
 assert.match(pane, /api\('\/api\/conversation\/sync', \{id: state\.conversationId \|\| '', question, tables\}\)/);
-assert.match(pane, /api\('\/chat', \{\s*message: question, history: baseHistory,\s*conversation_id: state\.conversationId, source_hash: state\.sourceHash, active_sheet: activeSheet, turnId\s*\}, \[409\]\)/);
+assert.match(pane, /api\('\/chat', \{\s*message: question, history: baseHistory,\s*conversation_id: state\.conversationId, source_hash: state\.sourceHash, active_sheet: activeSheet, turnId: attempts\.next\(\)\s*\}, \[409\]\)/);   // each attempt its own trace id
 // An answer's mark (the engine's check, one of four levels) is on screen with the answer. Its Retry runs in place, in
 // the background (owner, 2026-11-27): the turn's question asked again with retry:true and what came before the turn,
 // the composer never busy for it, at once for an answer served very likely wrong and on a click of the mark's Retry.
@@ -60,7 +60,9 @@ assert.match(retry, /retry: true,\s*turnId/);
 // A request that fails without the chat service's own error finishes from the live trace while the trace shows the
 // turn began (turn-bridge.js finishFromTrace, renderer.TRACE_START_MS), the question's and the retry's alike.
 assert.match(pane, /failure\.ends = Boolean\(renderer\.endingFailure\(response\.status, data\)\)/);
-assert.match(pane, /try \{ response = await finishFromTrace\(error, streamResult, renderer\.TRACE_START_MS\); \} catch \(failure\) \{ streamResult\.cancel\(\); throw failure; \}/);
+assert.match(pane, /response = await finishFromTrace\(error, attempts\.stream\(\), renderer\.TRACE_START_MS\);/);
+// every way out of a question ends its last attempt's stream (excel_turn_attempts.test.mjs drives each)
+assert.match(pane, /\} finally \{\s*if \(attempts\) attempts\.end\(\);/);
 assert.match(retry, /response = await finishFromTrace\(error, stream, renderer\.TRACE_START_MS\);/);
 assert.match(pane, /if \(run\.status\) start\.see\(\);/);
 assert.match(pane, /return \{promise, cancel, begun: ms => start\.within\(ms\)\};/);

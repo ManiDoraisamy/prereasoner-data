@@ -252,10 +252,12 @@ def _post_vertex(url: str, payload: bytes, timeout_seconds: float, attempts: int
 def _post_decisions(payload: bytes) -> dict:
     """The endpoint's answer to one body: {"answers": {...}, "tokens": n}. Raises LLMUnavailable."""
     result = _post_developer(DECISIONS_ENDPOINT, payload, DECISIONS_TIMEOUT_SECONDS, DECISIONS_ATTEMPTS, "Decisions")
-    try:
-        return {"answers": result["answers"], "tokens": int((result.get("usage") or {}).get("total_input_tokens") or 0)}
-    except (KeyError, TypeError, ValueError, AttributeError, OverflowError) as exc:
-        raise LLMUnavailable(f"Decisions call failed ({type(exc).__name__})") from None
+    if not isinstance(result, dict) or "answers" not in result:
+        raise LLMUnavailable("Decisions call failed (no answers)")
+    usage = result.get("usage")
+    if usage is not None and not isinstance(usage, dict):     # an empty list was read as no usage, 0 tokens
+        raise LLMUnavailable("Decisions call failed (its usage is no object)")
+    return {"answers": result["answers"], "tokens": None if usage is None else usage.get("total_input_tokens")}     # decide checks it
 
 
 # The transport ``decide`` sends a body through. An evaluation may set it to replay recorded answers by
@@ -330,11 +332,20 @@ def _embed_pool(urgent: bool):
         return _EMBED_POOLS[urgent]
 
 
+def _embed_call(texts: list[str]):
+    """One embedding call as its lane runs it: not sent when the request's time ran out while it was queued
+    (RequestTimedOut, as every call past the request's deadline)."""
+    from engine.request_deadline import remaining
+
+    remaining()
+    return EMBED_TRANSPORT(texts)
+
+
 def embed(texts: list[str], *, urgent: bool = False):
     """The unit vectors of ``texts`` from Gemini Embedding 2, [len(texts), VECTORS_DIMENSIONS] float32 in their order:
     the distinct texts EMBED_TEXTS a call, EMBED_CONCURRENT calls of the process in flight at once; a question's own
     (``urgent``) on their own pool, spread over its EMBED_URGENT_CONCURRENT calls. A text's vector does not depend on
-    the call it is sent in. Raises LLMUnavailable and nothing else."""
+    the call it is sent in. Raises LLMUnavailable, or RequestTimedOut past the request's deadline."""
     import numpy as np
 
     distinct = list(dict.fromkeys(texts))
@@ -342,10 +353,17 @@ def embed(texts: list[str], *, urgent: bool = False):
         return np.zeros((0, config.VECTORS_DIMENSIONS), np.float32)
     size = min(EMBED_TEXTS, max(EMBED_URGENT_TEXTS, math.ceil(len(distinct) / EMBED_URGENT_CONCURRENT))) if urgent else EMBED_TEXTS
     calls = [distinct[start:start + size] for start in range(0, len(distinct), size)]
-    # each call runs in its caller's context, so a worker thread sees the request's deadline (engine/request_deadline:
-    # a ContextVar, which a pool's thread does not inherit; a stalled call ran to its own timeout past the request's)
-    jobs = [_embed_pool(urgent).submit(contextvars.copy_context().run, EMBED_TRANSPORT, call) for call in calls] if len(calls) > 1 else []
-    parts = [job.result() for job in jobs] if jobs else [EMBED_TRANSPORT(calls[0])]
+    # Every call, a lone one too, runs on its lane's pool (a lone call ran in its caller's thread, past the lane's bound:
+    # 12 in flight at a bound of 8, the 2026-12-15 review), in its caller's context, so it sees the request's deadline
+    # (engine/request_deadline: a ContextVar, which a pool's thread does not inherit). A process has at most
+    # EMBED_CONCURRENT + EMBED_URGENT_CONCURRENT calls in flight, a question's own never behind a background encoding's.
+    jobs = [_embed_pool(urgent).submit(contextvars.copy_context().run, _embed_call, call) for call in calls]
+    try:
+        parts = [job.result() for job in jobs]
+    except BaseException:
+        for job in jobs:     # one call failed: the texts' vectors are not had, and the calls still queued are not sent
+            job.cancel()
+        raise
     vectors = np.concatenate(parts).astype(np.float32)
     vectors /= np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-12)
     row = {text: at for at, text in enumerate(distinct)}
@@ -451,13 +469,19 @@ def _probability(name: str, value) -> float:
     return float(value)
 
 
+# The most tokens one answer can bill: the largest whole number JSON carries exactly. A count past it is no count.
+MAX_TOKENS = 2 ** 53 - 1
+
+
 def _tokens(value) -> int:
-    """The input tokens a Decisions answer billed: a whole number of none or more, else the call is unanswered (an
-    infinite count raised OverflowError, where ``decide`` promises LLMUnavailable alone)."""
-    value = 0 if value is None else value
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
-        raise LLMUnavailable(f"Decisions answer bills {value!r} tokens")
-    return int(value)
+    """The input tokens a Decisions answer billed, as the provider wrote it: none (0), or a JSON integer from 0 to
+    MAX_TOKENS; anything else leaves the call unanswered, never coerced (True was read as 1, "8" as 8, 1.9 as 1, and an
+    infinite count raised OverflowError where ``decide`` promises LLMUnavailable alone)."""
+    if value is None:
+        return 0
+    if type(value) is not int or not 0 <= value <= MAX_TOKENS:
+        raise LLMUnavailable(f"Decisions answer bills {str(value)[:40]!r} tokens")
+    return value
 
 
 def decide(state: dict, questions: dict) -> Decision:

@@ -207,17 +207,18 @@ def _cell(value, kind: str):
 PART_LINE = "_line"     # the line's number in each part of a table split across copies (_parts)
 
 
-def _parts(name: str, columns: list[str], widest: int) -> list[tuple[str, str | None, list[int]]]:
+def _parts(name: str, columns: list[str], widest: int, taken: set[str]) -> list[tuple[str, str | None, list[int]]]:
     """A table's copies: (name, the table it continues or None, its columns' positions). A table of at most ``widest``
     columns, SQLite's most, is one copy as it is. A wider one (a table the request's links connect can reach more:
     four keys into a table of 119 columns reached 488) is split into copies of at most ``widest`` columns, each with the
     line's number first (PART_LINE) so the query joins them line for line; a copy after the first is
-    "<table> (columns N)"."""
+    "<table> (columns N)", told apart (``_apart``) from every name ``taken``: the request's own tables' names are
+    taken before any copy is named, so a tab named "Sales (columns 2)" keeps its name and Sales' columns."""
     if len(columns) <= widest:
         return [(name, None, list(range(len(columns))))]
     size = widest - 1
-    return [(name if at == 0 else f"{name} (columns {at // size + 1})", None if at == 0 else name, list(range(at, min(at + size, len(columns)))))
-            for at in range(0, len(columns), size)]
+    return [(name if at == 0 else _apart(f"{name} (columns {at // size + 1})", taken), None if at == 0 else name,
+             list(range(at, min(at + size, len(columns))))) for at in range(0, len(columns), size)]
 
 
 def _apart(name: str, taken: set[str]) -> str:
@@ -235,26 +236,28 @@ def _typed_copies(connection, tables: list[dict], copies: list[tuple[str, str | 
     each column typed by its cells (``_kind``); a table wider than SQLite holds in several copies (``_parts``); two
     tables or two columns of a table whose names differ only by case told apart (``_apart``). Adds each copy's name
     and the table it continues (None for a table's first) to ``copies`` as it is made, so the caller drops every copy
-    made even when a later one fails."""
+    made even when a later one fails. Every name is new to the request's database: the tables' own names are taken
+    first, every copy's name told apart from them and from each other, so no copy replaces another or a table the
+    database already holds; a copy is listed before its lines are written, so one whose writing fails is dropped too."""
     widest = connection.getlimit(sqlite3.SQLITE_LIMIT_COLUMN)
-    tabs = set()
-    for table in tables:
-        name, rows = _apart(str(table["name"]), tabs), table["rows"]
+    taken = {str(row[0]).casefold() for row in connection.execute("SELECT name FROM temp.sqlite_master WHERE type = 'table'")}
+    named = [_apart(str(table["name"]), taken) for table in tables]
+    for table, name in zip(tables, named):
+        rows = table["rows"]
         held = {PART_LINE.casefold()} if len(table["columns"]) > widest else set()
         columns = [_apart(str(column), held) for column in table["columns"]]
         kinds = [_kind(row[at] if at < len(row) else None for row in rows) for at in range(len(columns))]
-        parts = _parts(name, columns, widest)
+        parts = _parts(name, columns, widest, taken)
         for part, continues, positions in parts:
             names, types = [columns[at] for at in positions], [kinds[at] for at in positions]
             line = len(parts) > 1
             if line:
                 names, types = [PART_LINE, *names], ["INTEGER", *types]
-            connection.execute(f"DROP TABLE IF EXISTS temp.{_q(part)}")
             connection.execute(f"CREATE TEMP TABLE {_q(part)} (" + ", ".join(f"{_q(column)} {kind}" for column, kind in zip(names, types)) + ")")
+            copies.append((part, continues))
             connection.executemany(f"INSERT INTO temp.{_q(part)} VALUES ({','.join('?' * len(names))})",
                                    ([*([number] if line else []), *(_cell(row[at] if at < len(row) else None, kinds[at]) for at in positions)]
                                     for number, row in enumerate(rows)))
-            copies.append((part, continues))
     return copies
 
 

@@ -338,6 +338,89 @@ const checks = `
       if (!store.includes(shown)) throw new Error('a store column was not named from its provenance: ' + shown + ' in ' + store);
     if (store.includes('>c3_f<') || store.includes('>_role<') || store.includes('_t0</span>'))
       throw new Error('a store column kept its store name: ' + store);
+
+    // A turn across its HTTP attempts (the 2026-12-15 review): one trace id and one subscription shared by the first
+    // request and the one after a 409 failed the turn on the first attempt's error, and took any late event of a retired
+    // attempt as the turn's. The class: every first status (409, the service's own 503, a gateway's 504 and 429, a
+    // network failure) times every second outcome (after a 409 the second request's; otherwise what the trace does).
+    {
+      const held = {fetch, fail, markTurnDone, takeBodyReply, uploadedSource, renderRail, setConversation, addCall,
+        setTimeout, randomUUID: crypto.randomUUID, uid: window.__uid, subscribe: window.subscribeTurn,
+        traceStart: window.PrereasonerTurnRenderer.TRACE_START_MS, executionRequestFields: typeof executionRequestFields === 'function' ? executionRequestFields : null};
+      const OUT = {200: {status: 200, trace: 'http'}, 409: {status: 409, trace: 'refused'},
+        503: {status: 503, trace: 'none'}, '504 late': {status: 504, trace: 'late'}, '504 error': {status: 504, trace: 'error'},
+        '504 none': {status: 504, trace: 'none'}, '429 late': {status: 429, trace: 'late'}, '429 error': {status: 429, trace: 'error'},
+        '429 none': {status: 429, trace: 'none'}, 'network late': {status: 'network', trace: 'late'},
+        'network error': {status: 'network', trace: 'error'}, 'network none': {status: 'network', trace: 'none'}};
+      let serial = 0;
+      crypto.randomUUID = () => 'turn-' + (++serial);
+      const realSetTimeout = held.setTimeout;
+      setTimeout = (fn, ms) => ms >= 100000 ? 0 : realSetTimeout(fn, ms);     // the turn's 180 s safety net never fires here
+      window.PrereasonerTurnRenderer.TRACE_START_MS = 30;
+      executionRequestFields = () => ({});
+      uploadedSource = async () => ({conversation_id: 'c_' + '1'.repeat(32), source_hash: 'a'.repeat(64)});
+      renderRail = () => {}; setConversation = () => {}; addCall = () => {};
+      window.ensureToken = async () => 'token';
+      window.__uid = 'user';
+      const runTurn = async steps => {
+        let at = 0;
+        const ids = [], handlers = new Map(), late = [], got = {};
+        const push = (id, event) => { const listen = handlers.get(id); if (listen) event(listen); };
+        // a subscription is never torn down here: the page itself must ignore an attempt it left
+        window.subscribeTurn = (uid, id, listen) => { handlers.set(id, listen); return () => {}; };
+        fail = message => { if (!('fail' in got)) got.fail = String(message); SETTLED = true; };
+        markTurnDone = () => { if (!('done' in got)) got.done = REPLY; SETTLED = true; };
+        takeBodyReply = reply => { if (reply) REPLY = reply; };
+        fetch = async (url, init) => {
+          const step = OUT[steps[at++]], id = JSON.parse(init.body).turnId;
+          ids.push(id);
+          if (step.trace !== 'none') push(id, listen => listen.onStatus('running'));
+          if (step.trace === 'refused') push(id, listen => listen.onStatus('error'));
+          if (step.trace === 'http') push(id, listen => listen.onReply('http success'));
+          if (step.trace === 'late') late.push(() => push(id, listen => { listen.onReply('late success'); listen.onStatus('done'); }));
+          if (step.trace === 'error') late.push(() => push(id, listen => listen.onStatus('error')));
+          if (step.status === 'network') throw new TypeError('Failed to fetch');
+          const body = step.status === 200 ? {reply: 'http success'} : step.status === 409 ? {error: 'the stored sheets were replaced'}
+            : step.status === 503 ? {error: 'assistant processing is unavailable for this request'} : null;
+          return {ok: step.status === 200, status: step.status, text: async () => body ? JSON.stringify(body) : '<html>gateway</html>'};
+        };
+        SETTLED = false; REPLY = ''; VIEWS = []; FAILMSG = null; REVISED = false; RETRYING = false; OWED = false; question = 'how much?';
+        await startTurn();
+        await new Promise(resolve => realSetTimeout(resolve, 5));
+        for (const old of ids.slice(0, -1)) push(old, listen => { listen.onReply('a retired attempt'); listen.onStatus('done'); });
+        for (const event of late.splice(0)) event();
+        for (let waited = 0; !('done' in got) && !('fail' in got) && waited < 100; waited++) await new Promise(resolve => realSetTimeout(resolve, 5));
+        return {ids, got};
+      };
+      const seconds = ['200', '409', '503', '504 late', '504 error', '504 none', '429 late', '429 error', '429 none', 'network late', 'network error', 'network none'];
+      try {
+        for (const first of ['409', '503', '504', '429', 'network']) {
+          for (const then of first === '409' ? seconds : ['late', 'error', 'none']) {
+            const steps = first === '409' ? ['409', then] : first === '503' ? ['503'] : [first + ' ' + then];
+            const label = first + ' then ' + then, last = OUT[steps[steps.length - 1]];
+            const {ids, got} = await runTurn(steps);
+            if (new Set(ids).size !== steps.length) throw new Error(label + ': each HTTP attempt has its own trace id: ' + ids);
+            if (got.done === 'a retired attempt') throw new Error(label + ": a retired attempt's trace answered the turn");
+            const service = steps.length === 2 && steps[1] === '409' || last.status === 503;
+            if (service) {
+              if (!(typeof got.done === 'string' && got.done.startsWith('⚠')) || 'fail' in got) throw new Error(label + ': the service error ends it: ' + JSON.stringify(got));
+            } else if (last.trace === 'http' || last.trace === 'late') {
+              const want = last.trace === 'http' ? 'http success' : 'late success';
+              if (got.done !== want || 'fail' in got) throw new Error(label + ': ' + JSON.stringify(got));
+            } else if (!('fail' in got) || 'done' in got) {
+              throw new Error(label + ': the turn fails: ' + JSON.stringify(got));
+            }
+          }
+        }
+      } finally {
+        fetch = held.fetch; fail = held.fail; markTurnDone = held.markTurnDone; takeBodyReply = held.takeBodyReply;
+        uploadedSource = held.uploadedSource; renderRail = held.renderRail; setConversation = held.setConversation; addCall = held.addCall;
+        setTimeout = held.setTimeout; crypto.randomUUID = held.randomUUID; window.__uid = held.uid; window.subscribeTurn = held.subscribe;
+        window.PrereasonerTurnRenderer.TRACE_START_MS = held.traceStart;
+        if (held.executionRequestFields) executionRequestFields = held.executionRequestFields;
+        SETTLED = false; REPLY = ''; FAILMSG = null;
+      }
+    }
     __finish();
   } catch (error) { __finish(error); }
 }());`;

@@ -1023,15 +1023,20 @@ class CallStore:
 VECTORS = SETS / "vectors"
 
 
-def use_vector_source(threads: int) -> None:
+def use_vector_source(threads: int, live: bool = True) -> "VectorStore | None":
     """An evaluation's vectors from the configured source (engine/config.py VECTORS): Gemini Embedding 2's through
-    the VectorStore (each text read from the endpoint once, kept by text), or bge-m3's on ``threads`` CPU threads."""
+    the VectorStore (each text read from the endpoint once, kept by text under the served identity; ``live`` False, a
+    plain replay, reads none from the endpoint), or bge-m3's on ``threads`` CPU threads. Returns the store, if any."""
     from engine import config
     if config.VECTORS == "bge-m3":
         import torch
         torch.set_num_threads(threads)
-    else:
-        VectorStore().install()
+        return None
+    return VectorStore(live=live).install()
+
+
+class VectorMiss(RuntimeError):
+    """A plain replay met a text whose vector the store does not hold under the served identity."""
 
 
 class VectorStore:
@@ -1039,19 +1044,51 @@ class VectorStore:
     SQLite file a source and width (``folder``/<source>-<width>.sqlite; not in git, 4 KB a text: the archive's group
     vectors-<source>), so an evaluation or a build reads each text's vector from the endpoint once. The endpoint gives a
     text the same vector every time (2026-12-13), so the store saves time and never changes an answer. Installed as
-    engine/llm.py EMBED_TRANSPORT (``install``); a text it lacks is read through the transport it replaced."""
+    engine/llm.py EMBED_TRANSPORT (``install``).
 
-    def __init__(self, folder: Path = VECTORS):
+    A vector is kept under the identity the engine serves it by (engine/program/stock.py vector_identity: the model,
+    its width, the task a text is asked under and the characters read), each identity in a table of its own listed in
+    ``identities``: a vector read under another task is never returned for this one (the 2026-12-15 review). A text it
+    lacks is read through the transport it replaced and counted (``read_live``); with ``live`` False, a plain replay, it
+    fails the read (VectorMiss)."""
+
+    # The identity the store's first table was read under, 2026-12-13 to its stamping on 2026-12-15: 12 of its texts,
+    # sampled and read again live that day, gave the same vectors (cosine 1.0).
+    FIRST_IDENTITY = 'gemini-embedding-2/768|{"characters": 512, "task": "task: sentence similarity | query: "}'
+
+    def __init__(self, folder: Path = VECTORS, live: bool = True):
         from engine import config
         self.path = Path(folder) / f"{config.VECTORS}-{config.VECTORS_DIMENSIONS}.sqlite"
         self.width = config.VECTORS_DIMENSIONS
         self.lock = threading.Lock()
         self.inner = None
+        self.live = live
+        self.read_live = 0
         self.path.parent.mkdir(parents=True, exist_ok=True)
         import sqlite3
         self.db = sqlite3.connect(self.path, check_same_thread=False, timeout=120)
         self.db.execute("CREATE TABLE IF NOT EXISTS vectors (text TEXT PRIMARY KEY, vector BLOB NOT NULL)")
+        self.db.execute("CREATE TABLE IF NOT EXISTS identities (identity TEXT PRIMARY KEY, held TEXT NOT NULL)")
+        self.db.execute("INSERT OR IGNORE INTO identities VALUES (?, 'vectors')", (self.FIRST_IDENTITY,))
         self.db.commit()
+        self.tables: dict[str, str] = {}
+
+    def table(self) -> str:
+        """The table holding the vectors of the identity the engine serves now (read at each call: a run may change it)."""
+        import hashlib
+
+        from engine.program.stock import vector_identity
+        identity = vector_identity()
+        with self.lock:
+            if identity not in self.tables:
+                row = self.db.execute("SELECT held FROM identities WHERE identity = ?", (identity,)).fetchone()
+                held = row[0] if row else "vectors_" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16]
+                if row is None:
+                    self.db.execute(f'CREATE TABLE IF NOT EXISTS "{held}" (text TEXT PRIMARY KEY, vector BLOB NOT NULL)')
+                    self.db.execute("INSERT OR IGNORE INTO identities VALUES (?, ?)", (identity, held))
+                    self.db.commit()
+                self.tables[identity] = held
+            return self.tables[identity]
 
     def install(self) -> "VectorStore":
         from engine import llm
@@ -1060,31 +1097,38 @@ class VectorStore:
         llm.EMBED_TRANSPORT = self
         return self
 
-    def held(self, texts: list[str]) -> dict:
-        """The stored vectors of ``texts``: {text: float32 vector}."""
+    def held(self, texts: list[str], table: str | None = None) -> dict:
+        """The stored vectors of ``texts`` under the served identity: {text: float32 vector}."""
         import numpy as np
+        table = table or self.table()
         found = {}
         with self.lock:
             for start in range(0, len(texts), 900):
                 part = texts[start:start + 900]
-                rows = self.db.execute(f"SELECT text, vector FROM vectors WHERE text IN ({','.join('?' * len(part))})", part)
+                rows = self.db.execute(f'SELECT text, vector FROM "{table}" WHERE text IN ({",".join("?" * len(part))})', part)
                 found.update((text, np.frombuffer(blob, dtype=np.float32)) for text, blob in rows)
         return found
 
-    def keep(self, texts: list[str], vectors) -> None:
+    def keep(self, texts: list[str], vectors, table: str | None = None) -> None:
         import numpy as np
+        table = table or self.table()
         with self.lock:
-            self.db.executemany("INSERT OR IGNORE INTO vectors VALUES (?, ?)",
+            self.db.executemany(f'INSERT OR IGNORE INTO "{table}" VALUES (?, ?)',
                                 [(text, np.ascontiguousarray(vector, dtype=np.float32).tobytes()) for text, vector in zip(texts, vectors)])
             self.db.commit()
 
     def __call__(self, texts: list[str]):
         import numpy as np
-        found = self.held(list(texts))
-        missing = [text for text in texts if text not in found]
+        table = self.table()
+        found = self.held(list(texts), table)
+        missing = list(dict.fromkeys(text for text in texts if text not in found))
         if missing:
+            if not self.live:
+                raise VectorMiss(f"{len(missing)} texts' vectors are not held under the served identity (a plain replay reads none live)")
             vectors = self.inner(missing)
-            self.keep(missing, vectors)
+            self.keep(missing, vectors, table)
+            with self.lock:
+                self.read_live += len(missing)
             found.update(zip(missing, vectors))
         return np.stack([found[text] for text in texts]).astype(np.float32)
 

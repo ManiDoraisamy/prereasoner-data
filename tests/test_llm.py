@@ -115,12 +115,23 @@ def test_a_decision_holding_no_probability_is_unanswered():
                 patch.object(config, "DECISIONS_MODEL", "gemini-decision-1"):
             _unavailable(lambda: llm.decide({"question": "q"}, question))
         assert llm.unanswered() == before + 1, answer
-    with patch.object(llm, "DECISIONS_TRANSPORT", lambda payload: {"answers": {"reading": {"probabilities": good}}, "tokens": 412.0}), \
-            patch.object(config, "DECISIONS_MODEL", "gemini-decision-1"):
-        assert llm.decide({"question": "q"}, question).tokens == 412
-    # the endpoint's own reading of its body: an infinite usage count is one outage too
-    with patch.object(llm, "_post_developer", lambda *args: {"answers": {}, "usage": {"total_input_tokens": float("inf")}}):
-        _unavailable(lambda: llm._post_decisions(b"{}"))
+    # A count is a JSON integer from 0 up, as written: no type is coerced into one (the second review, 2026-12-15:
+    # True was billed 1 token, "8" 8, 1.9 1, an empty usage list 0, and 10**320 raised an uncounted OverflowError).
+    # Every JSON type where a count is expected, through the endpoint's own reading of its body and decide.
+    for usage, billed in ((None, 0), ({}, 0), ({"total_input_tokens": None}, 0), ({"total_input_tokens": 0}, 0),
+                          ({"total_input_tokens": 412}, 412), ({"total_input_tokens": llm.MAX_TOKENS}, llm.MAX_TOKENS),
+                          ([], None), ([1], None), ("412", None), (412, None), (True, None),
+                          *(({"total_input_tokens": value}, None) for value in (True, False, "8", 1.9, 412.0, float("inf"), float("nan"),
+                                                                                  -1, 10 ** 320, llm.MAX_TOKENS + 1, [], [8], {"n": 8}))):
+        body = {"answers": {"reading": {"probabilities": good}}} if usage is None else {"answers": {"reading": {"probabilities": good}}, "usage": usage}
+        before = llm.unanswered()
+        with patch.object(llm, "_post_developer", lambda *args, b=body: b), patch.object(llm, "DECISIONS_TRANSPORT", llm._post_decisions), \
+                patch.object(config, "DECISIONS_MODEL", "gemini-decision-1"):
+            if billed is None:
+                _unavailable(lambda: llm.decide({"question": "q"}, question))
+                assert llm.unanswered() == before + 1, usage
+            else:
+                assert llm.decide({"question": "q"}, question).tokens == billed and llm.unanswered() == before, usage
 
 
 def test_a_decision_sends_one_sorted_body_and_returns_each_questions_options():
@@ -505,7 +516,85 @@ def test_developer_api_calls_reuse_a_kept_connection():
     llm._KEPT.clear()
 
 
+def test_every_embedding_call_waits_for_its_lanes_bound():
+    """A lone call (one text, or texts that fit one call) ran in its caller's thread, past its lane's bound: twelve
+    questions' one-text calls were twelve in flight at an urgent bound of eight (the 2026-12-15 review). Every call,
+    lone or one of several, now runs on its lane's pool: in each lane, lone calls and batches together never pass the
+    lane's bound. A call whose request's time ran out while it was queued is not sent; when one call of a request fails,
+    its calls still queued are not sent."""
+    import numpy as np
+    from concurrent.futures import ThreadPoolExecutor
+
+    from engine import request_deadline
+
+    width = config.VECTORS_DIMENSIONS
+    for urgent, bound in ((True, llm.EMBED_URGENT_CONCURRENT), (False, llm.EMBED_CONCURRENT)):
+        for many in (1, 3 * llm.EMBED_TEXTS):     # a lone call each, and several calls each
+            lock, active, peak = threading.Lock(), [0], [0]
+
+            def held(texts):
+                with lock:
+                    active[0] += 1
+                    peak[0] = max(peak[0], active[0])
+                time.sleep(0.05)
+                with lock:
+                    active[0] -= 1
+                return np.ones((len(texts), width), np.float32)
+
+            with patch.object(llm, "EMBED_TRANSPORT", held), ThreadPoolExecutor(max_workers=3 * bound) as callers:
+                list(callers.map(lambda i: llm.embed([f"{i} {t}" for t in range(many)], urgent=urgent), range(3 * bound)))
+            assert 1 < peak[0] <= bound, (urgent, many, peak[0], bound)
+    # a call queued past its request's time is not sent
+    sent = []
+    gate = threading.Event()
+
+    def slow(texts):
+        sent.append(len(texts))
+        gate.wait(2)
+        return np.ones((len(texts), width), np.float32)
+
+    with patch.object(llm, "EMBED_TRANSPORT", slow), ThreadPoolExecutor(max_workers=llm.EMBED_URGENT_CONCURRENT) as callers:
+        blockers = [callers.submit(llm.embed, [f"block {i}"], urgent=True) for i in range(llm.EMBED_URGENT_CONCURRENT)]
+        while len(sent) < llm.EMBED_URGENT_CONCURRENT:
+            time.sleep(0.01)
+        token = request_deadline.begin(0.05)
+        try:
+            late = llm._embed_pool(True).submit(llm.contextvars.copy_context().run, llm._embed_call, ["late"])
+            time.sleep(0.1)
+        finally:
+            request_deadline.end(token)
+        gate.set()
+        for blocker in blockers:
+            blocker.result()
+        try:
+            late.result()
+        except request_deadline.RequestTimedOut:
+            pass
+        else:
+            raise AssertionError("a call queued past its request's time was sent")
+    assert len(sent) == llm.EMBED_URGENT_CONCURRENT, sent
+    # one call fails: the request's calls still queued are cancelled, never sent
+    sent.clear()
+
+    def failing(texts):
+        sent.append(len(texts))
+        time.sleep(0.05)
+        raise llm.LLMUnavailable("down")
+
+    with patch.object(llm, "EMBED_TRANSPORT", failing):
+        try:
+            llm.embed([f"text {t}" for t in range(40 * llm.EMBED_TEXTS)])
+        except llm.LLMUnavailable:
+            pass
+        else:
+            raise AssertionError("a failed call's request returned vectors")
+    time.sleep(0.3)
+    assert len(sent) < 40, f"{len(sent)} of 40 calls sent after the first failed"
+    print("  PASS  every embedding call waits for its lane's bound; an expired or abandoned call is not sent")
+
+
 TESTS = [
+    test_every_embedding_call_waits_for_its_lanes_bound,
     test_developer_api_calls_reuse_a_kept_connection,
     test_external_calls_share_the_request_deadline,
     test_unconfigured_gemini_is_unavailable_without_a_call,

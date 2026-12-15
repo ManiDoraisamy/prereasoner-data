@@ -97,26 +97,29 @@ def test_the_judge_half_is_counted_from_two_reads():
         base.write_text("".join(json.dumps({"id": i, "first": "answer", "first_right": r, "final_right": f, "level": lv}) + "\n" for i, r, f, lv in rows), encoding="utf-8")
         rows = [("q1", False, True, "likely_wrong"), ("q2", True, True, "likely_correct"), ("q3", True, True, "very_likely_correct")]
         candidate.write_text("".join(json.dumps({"id": i, "first": "answer", "first_right": r, "final_right": f, "level": lv}) + "\n" for i, r, f, lv in rows), encoding="utf-8")
-        counts = public.judge_counts(base, candidate)
+        counts = public.judge_counts(base, candidate, {"q1", "q2", "q3"})
     assert counts["right"] == [2, 2] and counts["wins"] == 1 and counts["losses"] == 1, counts
     assert counts["unmarked wrong"] == [1, 0] and counts["served right"] == [2, 3] and counts["answered"] == [3, 3], counts
 
 
 def test_a_judge_read_holding_a_served_error_is_not_judged():
-    """A served error is the run's (a refused database connection), not the engine's answer: counted as a loss it decided
-    the tie order's verdict (2026-12-13), so a read holding one is asked again before it is judged."""
+    """A question the engine never answered is the run's (a refused database connection), not the engine's: counted as
+    a loss it decided the tie order's verdict (2026-12-13), so a read holding one is asked again before it is judged,
+    whatever its why says (a request that raised wrote its error's class there, and was judged)."""
     with tempfile.TemporaryDirectory() as folder:
         base, candidate = Path(folder) / "a.jsonl", Path(folder) / "b.jsonl"
         base.write_text(json.dumps({"id": "q1", "first": "answer", "first_right": True, "final_right": True, "level": "likely_correct"}) + "\n", encoding="utf-8")
         candidate.write_text(json.dumps({"id": "q1", "first": "error", "first_right": False, "final_right": False, "level": None, "why": "served error"}) + "\n", encoding="utf-8")
-        try:
-            public.judge_counts(base, candidate)
-        except SystemExit as refused:
-            assert "served errors" in str(refused) and "--resume" in str(refused), refused
-        else:
-            raise AssertionError("a read with a served error was judged")
+        for why in ("served error", "OperationalError"):
+            candidate.write_text(json.dumps({"id": "q1", "first": "error", "first_right": False, "final_right": False, "level": None, "why": why}) + "\n", encoding="utf-8")
+            try:
+                public.judge_counts(base, candidate, {"q1"})
+            except SystemExit as refused:
+                assert "never answered" in str(refused) and "--resume" in str(refused), refused
+            else:
+                raise AssertionError(f"a read with an unanswered question ({why}) was judged")
         candidate.write_text(json.dumps({"id": "q1", "first": "error", "first_right": False, "final_right": False, "level": "very_likely_wrong", "why": "no rows"}) + "\n", encoding="utf-8")
-        assert public.judge_counts(base, candidate)["losses"] == 1     # an answer of no rows is the engine's own
+        assert public.judge_counts(base, candidate, {"q1"})["losses"] == 1     # an answer of no rows is the engine's own
 
 
 def _git(root, *args):
@@ -133,9 +136,13 @@ def test_keeping_changed_engine_files_needs_their_gate_record():
         _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
         public.check_gate(None, root)     # the engine as HEAD holds it: nothing to judge
         (root / "engine" / "rule.py").write_text("RULE = 2\n", encoding="utf-8")
-        for record, refused in ((None, True), ({"engine_hash": "other", "verdict": "an accuracy gain"}, True),
-                                ({"engine_hash": public.engine_hash(root), "verdict": "not kept"}, True),
-                                ({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed"}, False)):
+        sets = {name: held(0, 0, 3, 3) for name in (*public.GATE, "judge half")}
+        lost = {**sets, "judge half": held(0, 2, 3, 3)}
+        for record, refused in ((None, True), ({"engine_hash": "other", "verdict": "an accuracy gain", "sets": sets}, True),
+                                ({"engine_hash": public.engine_hash(root), "verdict": "not kept", "sets": sets}, True),
+                                ({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed"}, True),     # no counts
+                                ({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed", "sets": lost}, True),     # its counts lose
+                                ({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed", "sets": sets}, False)):
             path = None
             if record is not None:
                 path = root / "gate.json"
@@ -276,17 +283,27 @@ def test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed(
 
 
 def test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage():
-    """taught_stages: a right answer, warned or not, is right; a listed right answer not shown is the choice; an unbuilt
-    question the taught reading builds is the reading; one it does not build is staged by what the teacher says the
-    reading call's options lack (sheet, shortlist, builder, decoder), never by another call's say; a question with no
-    taught record is unmeasured."""
+    """taught_stages: a right pick (dev.pick_right), whatever its mark, is right: one marked very likely wrong was read
+    as a miss (the 2026-12-15 review, fresh dev 525 / 27 / 70 for 526 / 26 / 70); a listed right answer the pick is not
+    is the choice; an unbuilt question the taught reading builds is the reading; one it does not build is staged by
+    what the teacher says the reading call's options lack (sheet, shortlist, builder, decoder), never by another call's
+    say; a question with no taught record is unmeasured. The mark is its own column, never the grade."""
+    def listed(*right, p=None):
+        return {"listed_right": list(right), "listed_answer": [f"a{at}" for at in range(len(right))],
+                "choose_p": p or {f"r{at:02d}": 1.0 / (at + 2) for at in range(len(right))}}
     reference = {
-        "fd/A": {"label": "right", "listed_right": [True], "level": "likely_wrong"},
-        "fd/B": {"label": "wrong", "listed_right": [False, True]},
-        "fd/C": {"label": "asked", "listed_right": [False]},
-        "fd/D": {"label": "flagged_wrong", "listed_right": [False]},
-        "fd/E": {"label": "wrong", "listed_right": []},
-        "fd/F": {"label": "asked", "listed_right": [False]},
+        "fd/A": {"label": "right", "level": "likely_wrong", **listed(True)},
+        "fd/B": {"label": "wrong", "level": "likely_correct", **listed(False, True)},
+        "fd/C": {"label": "asked", **listed(False)},
+        "fd/D": {"label": "flagged_wrong", **listed(False)},
+        "fd/E": {"label": "wrong", **listed()},
+        "fd/F": {"label": "asked", **listed(False)},
+        # the erred answer shown, marked very likely wrong: its label says asked, its pick is right
+        "fd/G": {"label": "asked", "level": "very_likely_wrong", **listed(True, False)},
+        # two listings of one answer outweigh a likelier single one: the pick sums their probability
+        "fd/H": {"label": "wrong", "level": "likely_correct", "listed_right": [False, True, True], "listed_answer": ["x", "y", "y"],
+                 "choose_p": {"r00": 0.4, "r01": 0.3, "r02": 0.3}},
+        "fd/I": {"label": "right", "error": "boom", **listed(True)},
     }
     reading = lambda lacking: {"questions": ["aggregate", "form", "measure"], "lacking": lacking, "note": lacking}
     taught = {
@@ -304,8 +321,103 @@ def test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage():
             staged = {row["id"]: row["stage"] for row in map(json.loads, (Path(folder) / "taught-run" / "freshdev" / "stages.jsonl").read_text(encoding="utf-8").splitlines())}
         finally:
             dev.reference, public.records, public.WORK = held_reference, held_records, held_work
-    assert staged == {"fd/A": "right", "fd/B": "choice", "fd/C": "reading", "fd/D": "shortlist", "fd/E": "decoder", "fd/F": "unmeasured"}, staged
-    assert counts["right"] == 1 and counts["unmeasured"] == 1 and sum(counts.values()) == 6
+    assert staged == {"fd/A": "right", "fd/B": "choice", "fd/C": "reading", "fd/D": "shortlist", "fd/E": "decoder", "fd/F": "unmeasured",
+                      "fd/G": "right", "fd/H": "right", "fd/I": "unmeasured"}, staged
+    assert counts["right"] == 3 and counts["unmeasured"] == 2 and sum(counts.values()) == 9
+
+
+def test_a_record_file_that_differs_from_its_manifest_is_never_judged():
+    """The gate read records without checking them against the set (the 2026-12-15 review: 6 of 8 fixtures kept that
+    should not be): the reader kept a question's last row, so an error row before it vanished; compare intersected the
+    sides, so an id outside the set, a substitute for one, or an error on an id the other side lacks was never counted;
+    an unknown kind counted as answered; a side answering nothing was kept at 0 of 0. Each way a record file can differ
+    from its manifest is refused, on every gate set and on the judge half; the well-formed control is judged."""
+    import contextlib
+    import io
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    manifest = [SimpleNamespace(id=str(at)) for at in range(10)]
+
+    def engine_rows(case, side, first):
+        rows = [{"id": str(at), "kind": "answered", "engine": at != 9, "level": "likely_correct"} for at in range(10)]
+        if not first or side == "base" and case not in ("missing", "substitute"):
+            return rows
+        if case == "repeated":
+            rows.insert(0, {**rows[-1], "kind": "error", "engine": False})
+        elif case == "repeated, same row":
+            rows.append(dict(rows[0]))
+        elif case == "outside":
+            rows.append({"id": "extra", "kind": "error", "engine": False})
+        elif case == "missing":
+            rows.pop()
+        elif case == "substitute":
+            rows[-1]["id"] = "substitute"
+        elif case == "unknown kind":
+            rows[-1]["kind"] = "bogus"
+        elif case == "no kind":
+            rows[-1].pop("kind")
+        elif case == "ungraded":
+            rows[-1].pop("engine")
+        elif case == "graded as text":
+            rows[-1]["engine"] = "false"
+        elif case == "no id":
+            rows[-1].pop("id")
+        elif case == "error":
+            rows[-1].update(kind="error", engine=False)
+        return rows
+
+    def judge_rows(case, side):
+        row = {"id": "j", "first": "answer", "final": "answer", "first_right": True, "final_right": True, "level": "likely_correct"}
+        if side == "base":
+            return [row]
+        return {"judge repeated": [{**row, "first": "error", "first_right": False, "level": None, "why": "served error"}, row],
+                "judge outside": [row, {**row, "id": "k"}], "judge missing": [],
+                "judge unanswered": [{**row, "first": "error", "first_right": False, "level": None, "why": "KeyError"}],
+                "judge unknown outcome": [{**row, "first": "answered"}],
+                "judge ungraded": [{key: value for key, value in row.items() if key != "first_right"}]}.get(case, [row])
+
+    cases = ("control", "repeated", "repeated, same row", "outside", "missing", "substitute", "unknown kind", "no kind", "ungraded",
+             "graded as text", "no id", "error", "judge repeated", "judge outside", "judge missing", "judge unanswered",
+             "judge unknown outcome", "judge ungraded")
+    for case in cases:
+        with tempfile.TemporaryDirectory() as folder, contextlib.ExitStack() as stack:
+            root = Path(folder)
+            stack.enter_context(patch.object(public, "WORK", root))
+            stack.enter_context(patch.object(public, "GATES", root / "gates"))
+            stack.enter_context(patch.object(public, "items_of", lambda name, limit, rows: (manifest, None)))
+            stack.enter_context(patch.object(public.eval_sets, "fresh_judge", lambda: [SimpleNamespace(id="j")]))
+            stack.enter_context(patch.object(public, "engine_hash", lambda root=None: "fixture"))
+            judges = []
+            for side in ("base", "candidate"):
+                for at, name in enumerate(public.GATE):
+                    (root / side / name).mkdir(parents=True)
+                    (root / side / name / "engine.jsonl").write_text(
+                        "".join(json.dumps(row) + "\n" for row in engine_rows(case, side, at == 0)), encoding="utf-8")
+                (root / side / "judge").mkdir()
+                path = root / side / "judge" / "progress.jsonl"
+                path.write_text("".join(json.dumps(row) + "\n" for row in judge_rows(case, side)), encoding="utf-8")
+                judges.append(str(path))
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    record = public.gate("base", "candidate", tuple(judges))
+            except SystemExit as refused:
+                assert case != "control", refused
+                continue
+            assert case == "control", f"{case}: judged {record['verdict']}"
+            assert record["verdict"] == "kept, no accuracy gain claimed" and record["answered"] == [31, 31], record
+    # counts no gate can weigh
+    good = held(0, 0, 1, 1, questions=10, expected=10)
+    for broken in ({**good, "answered": [10, 0], "unmarked wrong": [1, 0]}, {**good, "answered": [0, 0], "unmarked wrong": [0, 0]},
+                   {**good, "expected": 0, "questions": 0}, {**good, "questions": 11}, {**good, "wins": True},
+                   {**good, "losses": -1}, {**good, "answered": [10, "10"]}, {**good, "unmarked wrong": [1, 11]},
+                   {**good, "answered": [10]}, {**good, "errors": [0, 1.0]}, {**good, "wins": 6, "losses": 5}):
+        try:
+            public.gate_verdict({"a": broken})
+        except SystemExit:
+            continue
+        raise AssertionError(f"judged {broken}")
+    assert public.gate_verdict({"a": good})["verdict"] == "kept, no accuracy gain claimed"
 
 
 TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins, test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered, test_an_error_is_no_answer_the_rate_can_weigh,
@@ -314,7 +426,8 @@ TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, te
          test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,
          test_what_production_serves_is_reported, test_the_hash_covers_the_data_files_the_engine_loads,
          test_a_run_is_stamped_as_it_begins_and_refused_if_the_engine_changes, test_a_model_alone_reads_each_question_on_its_own_payload,
-         test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed, test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage]
+         test_a_teacher_answers_each_closed_question_with_its_option_and_is_replayed, test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage,
+         test_a_record_file_that_differs_from_its_manifest_is_never_judged]
 
 
 

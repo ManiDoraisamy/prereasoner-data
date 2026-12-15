@@ -71,6 +71,7 @@ usage: python -X utf8 -m regress.run_dev_decisions [--sets messy,freshdev] [--li
 from __future__ import annotations
 
 import argparse
+import collections
 import datetime
 import gzip
 import json
@@ -540,6 +541,47 @@ def served_summary(rows: list[dict], held: dict) -> dict:
     return counts
 
 
+ERROR, REFUSED = "error", "refused"
+# The database refused a connection: its slots (50, three of them reserved) are shared with production and with every
+# served read and Chrome gate on this machine (fresh dev's E3, 2026-12-15: 12 questions lost so, then counted wrong).
+SLOTS_REFUSED = "remaining connection slots are reserved"
+
+
+def failure(error: Exception) -> str:
+    """What a request that raised is in a record: an upload the client's limits refuse is the product's answer to that
+    workbook (REFUSED: measured, kept, never asked again); anything else failed to measure the question (ERROR)."""
+    return REFUSED if isinstance(error, UploadRefused) else ERROR
+
+
+def unmeasured(row: dict) -> bool:
+    """A served record that measured nothing: the engine gave no answer, its request raised or was served an error
+    with no mark (a refused database connection is one; engine/tables.py answer_check marks every answer the engine
+    gives). An answer with no rows carries its mark and is the engine's; the retry's failure after an answer is what
+    the person was served, and the retry is not repeatable: both are measured."""
+    return row.get("first") == ERROR and row.get("level") is None
+
+
+def asked_again(rows: list[dict]) -> list[dict]:
+    """The rows a resumed read keeps: each question once (its last row), and none that measured nothing (unmeasured):
+    a failed request is asked again. A refusal by the upload limits is an answer and is kept. The one rule for every
+    resumed read (--served here, regress/run_frozen.py)."""
+    last: dict = {}
+    for row in rows:
+        last[row["id"]] = row
+    return [row for row in last.values() if not unmeasured(row)]
+
+
+def whole(rows: list[dict], items) -> dict:
+    """Whether a read measured every question of its set, each once: none unmeasured, none missing, none repeated and
+    none outside the set. A read that is not whole prints "incomplete" and is never kept, nor measured against."""
+    ids = {item.id for item in items}
+    seen = collections.Counter(row["id"] for row in rows)
+    errors = sorted(row["id"] for row in rows if unmeasured(row))
+    repeated, outside = sum(n > 1 for n in seen.values()), len(set(seen) - ids)
+    return {"whole": not errors and ids <= set(seen) and not repeated and not outside, "errors": len(errors),
+            "missing": len(ids - set(seen)), "repeated": repeated, "outside": outside, "error_ids": errors[:50]}
+
+
 def served_run(names: list[str], args, out: Path, replay: Replay, query_replay: QueryReplay) -> dict:
     """--served: every question of ``names`` through ServedEntry, one record each."""
     entry = ServedEntry()
@@ -550,11 +592,20 @@ def served_run(names: list[str], args, out: Path, replay: Replay, query_replay: 
         target = out / f"{name}.served.jsonl"
         measured = []
         if args.resume and target.exists():
-            measured = [json.loads(line) for line in target.read_text(encoding="utf-8").splitlines() if line.strip()]
+            raw = target.read_text(encoding="utf-8")
+            recorded = [json.loads(line) for line in raw.splitlines() if line.strip()]
+            measured = asked_again(recorded)
+            if len(measured) != len(recorded):     # the file as it was is kept beside, never overwritten
+                prior = target.with_name(f"{target.stem}.{time.strftime('%Y%m%dT%H%M%S')}.prior.jsonl")
+                prior.write_bytes(raw.encode("utf-8"))
+                print(f"{name}: {len(recorded) - len(measured)} recorded rows are asked again (errors, repeats); the file as it was: {prior}", flush=True)
         done = {row["id"] for row in measured}
         started = time.time()
         book, tables = None, None
-        with open(target, "a" if args.resume else "w", encoding="utf-8", newline="\n") as sink:
+        with open(target, "w", encoding="utf-8", newline="\n") as sink:
+            for row in measured:     # each question once: a resumed file holds what it keeps, then what it asks
+                sink.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+            sink.flush()
             for at, item in enumerate(items):
                 if item.id in done:
                     continue
@@ -571,10 +622,13 @@ def served_run(names: list[str], args, out: Path, replay: Replay, query_replay: 
                         clicked = entry.click(tables, item.question, final)
                         row["clicked"], row["clicked_right"], _ = served_outcome(item, clicked)
                         row["clicked_rows"] = kept_rows(served_rows(clicked))
-                except Exception as error:     # a request that raises is an error the person sees
-                    row = {"id": item.id, "set": name, "route": None, "level": None, "confidence": None, "first": "error", "first_right": False,
-                           "final": "error", "final_right": False, "final_route": None, "retried": False, "read_as": "",
+                except Exception as error:     # a refused upload is the product's answer; anything else failed to measure
+                    row = {"id": item.id, "set": name, "route": None, "level": None, "confidence": None, "first": failure(error), "first_right": False,
+                           "final": failure(error), "final_right": False, "final_route": None, "retried": False, "read_as": "",
                            "why": f"{type(error).__name__}: {str(error)[:200]}"}
+                if SLOTS_REFUSED in str(row.get("why")):
+                    print(f"SLOTS {name} {item.id}: the database refused a connection (its slots are shared with production, "
+                          "every served read and a Chrome gate): asked again on --resume", flush=True)
                 row["calls"] = sorted(replay.used)
                 row["seconds"] = round(time.perf_counter() - clock, 3)
                 theirs = held.get(item.id)
@@ -589,11 +643,17 @@ def served_run(names: list[str], args, out: Path, replay: Replay, query_replay: 
                     print(f"{name} {at + 1}/{len(items)} {round(time.time() - started)}s first right {sum(r['first_right'] for r in measured)} "
                           f"final right {sum(r['final_right'] for r in measured)}", flush=True)
         counts = served_summary(measured, held)
+        counts.update(whole(measured, items))
         counts["seconds"] = round(time.time() - started, 1)
         counts["retry_tokens_sent"] = list(query_replay.tokens)
         totals[name] = counts
         print(json.dumps({"set": name, **counts}), flush=True)
-        if args.keep:
+        if not counts["whole"]:
+            print(f"{name} incomplete: {counts['errors']} unmeasured, {counts['missing']} missing, {counts['repeated']} repeated, "
+                  f"{counts['outside']} outside the set; --resume asks them again", flush=True)
+        if args.keep and not counts["whole"]:
+            print(f"NOT kept {name}'s served records: a set with an error or a missing question is never kept", flush=True)
+        elif args.keep:
             keep_reference(name, measured, SERVED_UPLOAD[args.upload] if args.upload else SERVED, SERVED_KEPT)
             print(f"kept {name}'s served records ({len(measured)} questions)", flush=True)
     return totals
@@ -784,7 +844,7 @@ def main() -> int:
         raise SystemExit("--upload and --unstyled are no parity runs: their records are no reference")
     if args.upload and args.unstyled:
         raise SystemExit("--upload sends no sheet to leave the styles out of: take one of --upload and --unstyled")
-    eval_sets.use_vector_source(args.threads)
+    vectors = eval_sets.use_vector_source(args.threads, live=args.record or args.served)     # as the Decisions replay: none live unless recording
     out = ROOT / "regress" / "results" / "dev_decisions" / args.tag
     out.mkdir(parents=True, exist_ok=True)
     # one batch per process: the sets of one tag run in parallel processes, and two appending to one file interleave
@@ -798,7 +858,9 @@ def main() -> int:
     if args.served:
         totals = served_run(names, args, out, replay, query_replay)
         (out / f"served_{'_'.join(names)}.json").write_bytes((json.dumps(totals, indent=1) + "\n").encode("utf-8"))
-        return 0
+        if vectors is not None:
+            print(f"vectors read live: {vectors.read_live}", flush=True)
+        return 0 if all(counts["whole"] for counts in totals.values()) else 1
     planner = TableQuery()
     totals = {}
     demo = DemoRequests(args.demo_maps) if "demo" in names else None
@@ -904,13 +966,16 @@ def main() -> int:
             counts["retry_tokens_sent"] = list(query_replay.tokens)
         totals[name] = counts
         print(json.dumps({"set": name, **counts}), flush=True)
-        if args.keep and counts["misses"]:     # the sets after it are still measured; this one is run again
-            print(f"NOT kept {name}'s reference: a reference is a whole set measured in one run with no miss ({counts['misses']} here)", flush=True)
+        if args.keep and (counts["misses"] or counts["errors"]):     # the sets after it are still measured; this one is run again
+            print(f"NOT kept {name}'s reference: a reference is a whole set measured in one run with no miss and no error "
+                  f"({counts['misses']} misses, {counts['errors']} errors here)", flush=True)
         elif args.keep:
             keep_reference(name, measured)
             print(f"kept {name}'s reference ({len(measured)} questions)", flush=True)
     (out / f"summary_{'_'.join(names)}.json").write_bytes((json.dumps(totals, indent=1) + "\n").encode("utf-8"))
-    clean = all(counts["misses"] == 0 and counts["mismatches"] == 0 for counts in totals.values())
+    if vectors is not None:
+        print(f"vectors read live: {vectors.read_live}", flush=True)
+    clean = all(counts["misses"] == 0 and counts["mismatches"] == 0 and counts["errors"] == 0 for counts in totals.values())
     print("parity" if clean else "NOT at parity", flush=True)
     return 0 if clean else 1
 

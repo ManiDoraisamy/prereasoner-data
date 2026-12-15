@@ -283,6 +283,7 @@ async function retryTurn(turn) {
 async function ask(question) {
   setBusy(true);
   let baseHistory = state.history.slice();
+  let attempts = null;
   try {
     const workbook = await currentWorkbook();
     state.tables = workbook.tables;
@@ -295,13 +296,12 @@ async function ask(question) {
       await syncWorkbook(question, workbook.tables, print);
     }
     baseHistory = state.history.slice();
-    const turnId = crypto.randomUUID().replaceAll('-', '');
     state.history.push({role: 'user', content: question});
     state.turns.push({question, reply: 'Working on your question…', reasoning: [], pending: true});
     renderTurns();
     // The reply is the engine's answer as soon as it is written, and the last engine call's mark is on screen with
     // it; the finished turn replaces this one.
-    const streamResult = awaitStream(turnId, (run, runs) => {
+    const live = (run, runs) => {
       const pending = state.turns[state.turns.length - 1];
       if (!pending || !pending.pending || typeof run.reply !== 'string' || !run.reply) return;
       const calls = run.calls && typeof run.calls === 'object' ? Object.values(run.calls) : [];
@@ -311,12 +311,16 @@ async function ask(question) {
       pending.reply = run.reply;
       pending.check = check;
       renderTurns();
-    });
+    };
+    // Each HTTP attempt of the turn is a trace of its own, with its own listener (renderer.turnAttempts): the service
+    // ends a refused attempt's trace with an error, and a second attempt sharing its id and listener lost its own
+    // late answer to that error (the 2026-12-15 review: a 409, the resync, a gateway 504, the answer on the trace).
+    attempts = renderer.turnAttempts(() => crypto.randomUUID().replaceAll('-', ''), turnId => awaitStream(turnId, live));
     let response;
     const activeSheet = await readActiveSheet();
     const chat = () => api('/chat', {
       message: question, history: baseHistory,
-      conversation_id: state.conversationId, source_hash: state.sourceHash, active_sheet: activeSheet, turnId
+      conversation_id: state.conversationId, source_hash: state.sourceHash, active_sheet: activeSheet, turnId: attempts.next()
     }, [409]);
     try {
       response = await chat();
@@ -334,10 +338,10 @@ async function ask(question) {
         await syncWorkbook(question, workbook.tables, print);
         response = await chat();
       } else {
-        try { response = await finishFromTrace(error, streamResult, renderer.TRACE_START_MS); } catch (failure) { streamResult.cancel(); throw failure; }
+        response = await finishFromTrace(error, attempts.stream(), renderer.TRACE_START_MS);
       }
     }
-    streamResult.cancel();
+    attempts.end();
     if (response.error) throw new Error(response.error);
     state.conversationId = response.conversation_id || state.conversationId;
     state.turns[state.turns.length - 1] = {
@@ -362,7 +366,10 @@ async function ask(question) {
     state.history = state.history.slice(0, baseHistory.length);   // what came before, with any retry's answer since
     if (!$('question').value.trim()) $('question').value = question;
     renderTurns(); notice('');
-  } finally { setBusy(false); }
+  } finally {
+    if (attempts) attempts.end();                        // every path ends the turn's last attempt and its timer
+    setBusy(false);
+  }
 }
 
 async function loadHistory(cursor) {

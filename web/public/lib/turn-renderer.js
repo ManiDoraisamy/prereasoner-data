@@ -460,6 +460,32 @@
   // instance) never shows it, and the client says the request failed.
   var TRACE_START_MS = 10000;
 
+  // The HTTP attempts of one turn: its first request, and each one after a 409 resync or a lost conversation. Each
+  // attempt is a trace of its own: ``newId()`` gives its id and ``open(id)`` its stream ({promise, cancel}); ``next()``
+  // cancels the attempt before it, settles that stream's promise, and returns the new attempt's id; ``stream()`` is
+  // the current attempt's stream, the one a failed request finishes from. The chat service ends a refused attempt's
+  // trace with an error: an attempt sharing its id and listener rejected with that error and lost its own late answer,
+  // and a stream no one waited on rejected unhandled (the 2026-12-15 review). Every client's turn takes its ids here.
+  function turnAttempts(newId, open) {
+    var current = null;
+    function close() {
+      if (!current) return;
+      current.stream.cancel();
+    }
+    return {
+      next: function () {
+        close();
+        var id = newId(), stream = open(id);
+        if (stream && stream.promise && stream.promise.catch) stream.promise.catch(function () {});   // never unhandled
+        current = {id: id, stream: stream};
+        return id;
+      },
+      stream: function () { return current && current.stream; },
+      id: function () { return current && current.id; },
+      end: close
+    };
+  }
+
   function endingFailure(status, body) {
     var error = body && typeof body === 'object' ? body.error : null;
     return status >= 400 && typeof error === 'string' && error ? error : null;
@@ -532,6 +558,7 @@
     renderAssistantTurn: renderAssistantTurn,
     renderCheck: renderCheck,
     endingFailure: endingFailure,
+    turnAttempts: turnAttempts,
     TRACE_START_MS: TRACE_START_MS,
     turnCheck: turnCheck,
     renderExecutionBadge: renderExecutionBadge,

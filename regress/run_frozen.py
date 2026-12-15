@@ -70,7 +70,7 @@ def totals(rows: list[dict]) -> dict:
 
     errors: dict = {}
     for row in rows:
-        if row["first"] == "error":
+        if row["first"] in (dev.ERROR, dev.REFUSED):
             errors[str(row.get("why"))] = errors.get(str(row.get("why")), 0) + 1
     return {"n": len(rows), "first_right": sum(row["first_right"] for row in rows), "final_right": sum(row["final_right"] for row in rows),
             "clicked_right": sum(bool(row.get("clicked_right", row["final_right"])) for row in rows),
@@ -85,12 +85,6 @@ def error_class(error: Exception) -> str:
     said = re.sub(r"\"[^\"]*\"|'[^']*'|“[^”]*”", "", str(error))     # a sheet's or a value's name, quoted, is never kept
     limit = re.search(r"(?:at most|more than) [\d,]+ [a-z][a-z ]*|(?:an? )?[a-z ]*\btoo (?:large|many [a-z]+)", said)
     return f"{type(error).__name__}: {limit.group(0).strip()}" if limit else type(error).__name__
-
-
-def asked_again(rows: list[dict]) -> list[dict]:
-    """The rows a resumed read keeps: every question it answered, a question whose request erred is asked again (a
-    failed call is, in a read by a model alone)."""
-    return [row for row in rows if row.get("first") != "error"]
 
 
 def alone(args, name: str, folder: str, items, commit: str, dirty: bool) -> int:
@@ -178,7 +172,7 @@ def main() -> int:
     stamp = stamp_run(out)     # the engine this read is measured on, before its first question (the keep gate reads it)
     measured = []
     if args.resume and progress.exists():
-        measured = asked_again([json.loads(line) for line in progress.read_text(encoding="utf-8").splitlines() if line.strip()])
+        measured = dev.asked_again([json.loads(line) for line in progress.read_text(encoding="utf-8").splitlines() if line.strip()])
     done = {row["id"] for row in measured}
     entry = dev.ServedEntry()
     started = time.time()
@@ -199,9 +193,9 @@ def main() -> int:
                 if row["level"] == LIKELY_WRONG and row["first"] == "answer":     # the Retry a likely-wrong answer offers, clicked
                     row["clicked_right"] = dev.served_outcome(item, entry.click(tables, item.question, final))[1]
                 row["why"] = ("no rows" if row["level"] else "served error") if row["first"] == "error" else None
-            except Exception as error:     # a request that raises (an upload the importer refuses too) is an error the person sees
-                row = {"id": item.id, "set": name, "route": None, "level": None, "first": "error", "first_right": False, "final": "error",
-                       "final_right": False, "retried": False, "why": error_class(error)}
+            except Exception as error:     # an upload the importer refuses is the product's answer; anything else is asked again
+                row = {"id": item.id, "set": name, "route": None, "level": None, "first": dev.failure(error), "first_right": False,
+                       "final": dev.failure(error), "final_right": False, "retried": False, "why": error_class(error)}
             row = {key: row[key] for key in ("id", "route", "level", "first", "first_right", "final", "final_right", "retried", "clicked_right", "why")
                    if row.get(key) is not None or key not in ("clicked_right", "why")}
             row.update(form=item.form, domain=item.family, seconds=round(time.perf_counter() - clock, 1))
@@ -214,11 +208,14 @@ def main() -> int:
     report = {"set": folder, "questions": len(items), "tag": args.tag, "date": datetime.date.today().isoformat(),
               "upload": args.upload, "commit": commit, "dirty": dirty, "engine_hash": stamp["engine_hash"],
               "calls_batch": batch, "retry_tokens_sent": list(query_replay.tokens), "seconds": round(time.time() - started, 1),
-              "totals": totals(measured)}
+              "totals": totals(measured), **{key: value for key, value in dev.whole(measured, items).items() if key != "error_ids"}}     # counts only
     READS.mkdir(parents=True, exist_ok=True)
     target = READS / f"{report['date']}-{args.tag}.json"
     target.write_bytes((json.dumps(report, indent=1, sort_keys=True) + "\n").encode("utf-8"))
     print(json.dumps(report["totals"]), flush=True)
+    if not report["whole"]:
+        print(f"incomplete: {report['errors']} unmeasured, {report['missing']} missing, {report['repeated']} repeated, "
+              f"{report['outside']} outside the set; --resume asks them again", flush=True)
     print(f"-> {target}", flush=True)
     return 0
 

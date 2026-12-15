@@ -7780,6 +7780,13 @@ Profile of the 243 production questions of 2026-10-25..27 (the 71.5% readers, 68
   question holds one to three at once; four instances keep at most 16 of the 50 connections a db-g1-small takes);
   one idle over 30 s is checked before reuse. `_orm_pg`'s connection is never pooled: its NUMERIC caster cannot be
   removed.
+- **A full database is waited out, never an error** (2026-12-15). The 50 slots are shared by every engine instance
+  and any local run; when they are all taken Postgres refuses a connection ("remaining connection slots are
+  reserved", "too many clients already"), and `_pg` gave up after three attempts in 0.75 s, so a burst reached the
+  person as an error (12 of 742 dev questions while a Chrome gate and one local read ran). `_pg` now waits for a slot
+  while the request's budget lasts (120 s for work outside a request), pausing at most 2 s, and takes a connection
+  this process gives back meanwhile; any other refusal is as before (authentication at once, a transient failure
+  three times). Counted per request as `pg_full` on the `[timing]` line.
 - **The statement timeout is sent once per request and connection**, again only when it could outlast the deadline
   by more than 2% of its budget (4.8 s of 240 s) or after a rollback, which reverts it; SQLAlchemy's
   `ROLLBACK TO SAVEPOINT` counts. Without the rollback rule, statements after a rollback ran with no timeout at all.

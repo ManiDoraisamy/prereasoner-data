@@ -940,12 +940,29 @@ def order_read(items, field: str, transport) -> list:
 
 # ---------------------------------------------------------------------------------------------------------- reading
 def records(run: str, name: str, system: str) -> dict:
-    """A run's records of a set and system: the working copy, else the committed one."""
-    for path, opener in ((WORK / run / name / f"{system}.jsonl", open), (PUBLIC / "records" / run / name / f"{system}.jsonl.gz", gzip.open)):
+    """A run's records of a set and system: the working copy, else the committed one. Both runners write a file that
+    holds each question once (``main`` rewrites it on --resume): a file repeating an id is no run's, and is refused
+    (read by its last row, an error row before it vanished; the 2026-12-15 review)."""
+    for path, opener in _record_paths(run, name, system):
         if path.exists():
             with opener(path, "rt", encoding="utf-8") as source:
-                return {row["id"]: row for row in map(json.loads, filter(str.strip, source))}
+                return _once(list(map(json.loads, filter(str.strip, source))), path)
     raise SystemExit(f"no records of {run}/{name}/{system}")
+
+
+def _record_paths(run: str, name: str, system: str) -> tuple:
+    return (WORK / run / name / f"{system}.jsonl", open), (PUBLIC / "records" / run / name / f"{system}.jsonl.gz", gzip.open)
+
+
+def _once(rows: list[dict], path) -> dict:
+    held = {}
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("id"), str):
+            raise SystemExit(f"{path} holds a record with no id")
+        if row["id"] in held:
+            raise SystemExit(f"{path} repeats a question's record: a run writes each question once")
+        held[row["id"]] = row
+    return held
 
 
 def verdict(row: dict, system: str) -> bool:
@@ -968,11 +985,10 @@ def sign_test(wins: int, losses: int) -> float:
 
 def engine_records(run: str, name: str) -> dict:
     """The engine's own answers of a run: its engine records, else its served ones, which hold the engine's answer
-    (``engine``) and its mark (``kind``, ``level``) beside what the retry served."""
-    try:
-        return records(run, name, "engine")
-    except SystemExit:
-        return records(run, name, "prereasoner")
+    (``engine``) and its mark (``kind``, ``level``) beside what the retry served. An engine file that is refused is
+    refused: the served file is read only where the run wrote no engine file."""
+    held = any(path.exists() for path, _opener in _record_paths(run, name, "engine"))
+    return records(run, name, "engine" if held else "prereasoner")
 
 
 def compare(run_a: str, run_b: str, name: str, system: str) -> dict:
@@ -1060,29 +1076,44 @@ def run_stamp(folder: Path) -> str | None:
     return json.loads(path.read_text(encoding="utf-8"))["engine_hash"] if path.exists() else None
 
 
-def judge_counts(base: Path, candidate: Path) -> dict:
+# What a served record's first and final are (regress/run_dev_decisions.py served_outcome, failure): a record holding
+# anything else is no served read's.
+SERVED_OUTCOMES = frozenset({"answer", "asked", "parts", "error", "refused"})
+# What an engine record's kind is (run_engine: regress/run_dev_decisions.py kind_of, a refusal, an error).
+ENGINE_KINDS = frozenset({"answered", "warned", "erred", "refused", "error"})
+
+
+def judge_counts(base: Path, candidate: Path, expected: set[str]) -> dict:
     """Round three's judge half read twice through the served entry (regress/run_frozen.py --set judge --upload): the
     engine's first answers right in each, wins and losses of the candidate, and the first answers given unmarked (a
-    correct mark) and wrong. Counts alone, from each read's progress file: the ids are matched, never printed."""
+    correct mark) and wrong. Counts alone, from each read's progress file: the ids are matched, never printed. Each read
+    must hold every question of the half (``expected``) once, and no other, each with a served outcome."""
     from engine.tables import LIKELY_CORRECT, VERY_LIKELY_CORRECT
+    import regress.run_dev_decisions as dev
 
     def rows(path: Path) -> dict:
-        return {row["id"]: row for row in map(json.loads, filter(str.strip, path.read_text(encoding="utf-8").splitlines()))}
+        return _once(list(map(json.loads, filter(str.strip, path.read_text(encoding="utf-8").splitlines()))), path)
 
     def unmarked_wrong(row: dict) -> bool:
         return row.get("first") == "answer" and row.get("level") in (LIKELY_CORRECT, VERY_LIKELY_CORRECT) and not row.get("first_right")
 
     a, b = rows(base), rows(candidate)
     for path, read in ((base, a), (candidate, b)):
-        # A served error is the run's, not the engine's answer: a refused database connection (the shared knowledgebase
-        # allows 50; two reads at once ran past it) errs whichever change is read. Counted as a loss, it decided
-        # verdicts: on 2026-12-13 every judge-half loss of the tie order (3), the rate fix (1) and the base reread
-        # against itself (12) was one, and re-asked, each read was the base's exactly.
-        erred = sum(row.get("why") == "served error" for row in read.values())
+        if set(read) != expected:
+            raise SystemExit(f"{path} reads {len(set(read) & expected)} of the judge half's {len(expected)} questions "
+                             f"and {len(set(read) - expected)} others: read it whole")
+        if any(row.get("first") not in SERVED_OUTCOMES or row.get("final", "answer") not in SERVED_OUTCOMES
+               or not isinstance(row.get("first_right"), bool) or not isinstance(row.get("final_right"), bool) for row in read.values()):
+            raise SystemExit(f"{path} holds a record with no served outcome")
+        # A request the engine never answered is the run's, not the engine's answer: a refused database connection (the
+        # shared knowledgebase allows 50; two reads at once ran past it) errs whichever change is read. Counted as a
+        # loss, it decided verdicts: on 2026-12-13 every judge-half loss of the tie order (3), the rate fix (1) and the
+        # base reread against itself (12) was one, and re-asked, each read was the base's exactly.
+        erred = sum(dev.unmeasured(row) for row in read.values())
         if erred:
-            raise SystemExit(f"{path} holds {erred} served errors: ask them again "
+            raise SystemExit(f"{path} holds {erred} questions the engine never answered: ask them again "
                              "(python -m regress.run_frozen --set judge --upload --tag TAG --resume) before judging")
-    ids = sorted(set(a) & set(b))
+    ids = sorted(expected)
     return {"questions": len(ids), "read": [len(a), len(b)], "right": [sum(bool(a[i]["first_right"]) for i in ids), sum(bool(b[i]["first_right"]) for i in ids)],
             "served right": [sum(bool(a[i]["final_right"]) for i in ids), sum(bool(b[i]["final_right"]) for i in ids)],
             "wins": sum(bool(b[i]["first_right"]) and not a[i]["first_right"] for i in ids),
@@ -1103,19 +1134,31 @@ def gate_verdict(sets: dict) -> dict:
     p < GATE_P. A change that moves answers both ways and wins no more than it loses is churn and is not kept (review of
     2026-12-06: a rule that won 2 and lost 2 had been kept). What production serves after the owed retry is reported
     beside it (``served right``, the sets that hold it), never decided on: the retry is not repeatable."""
+    def count(value) -> bool:
+        return type(value) is int and value >= 0
+
     for name, held in sets.items():
         # the rate needs each side's answered questions, and an error is no answer the rate can weigh: an unmarked wrong
         # answer that became an error left both the wrong answers and the answered ones (1 of 10 -> 0 of 9: kept, with
         # no answer won; the 2026-12-15 review). A set's errors are asked again, as the judge half's are, before judging.
         if "answered" not in held or "errors" not in held:
             raise SystemExit(f"the gate set {name} holds no count of its answered questions or its errors: read it again")
+        pairs, single = ("answered", "errors", "unmarked wrong"), ("questions", "expected", "wins", "losses")
+        if (not all(isinstance(held.get(key), list) and len(held[key]) == 2 and all(map(count, held[key])) for key in pairs)
+                or not all(count(held.get(key)) for key in single)):
+            raise SystemExit(f"the gate set {name} holds a count that is no whole number of none or more")
         if any(held["errors"]):
             raise SystemExit(f"the gate set {name} holds errors {held['errors']} (base, candidate): ask them again "
                              "(python -m regress.run_public --run RUN --set SET --redo-errors) before judging")
+        if held["expected"] == 0 or held["questions"] > held["expected"] or held["wins"] + held["losses"] > held["questions"] \
+                or any(answered > held["questions"] or wrong > answered for answered, wrong in zip(held["answered"], held["unmarked wrong"])):
+            raise SystemExit(f"the gate set {name}'s counts do not add up: {held}")
     whole = all(held["questions"] == held["expected"] for held in sets.values())
     wins, losses = sum(held["wins"] for held in sets.values()), sum(held["losses"] for held in sets.values())
     before, after = sum(held["unmarked wrong"][0] for held in sets.values()), sum(held["unmarked wrong"][1] for held in sets.values())
     answered = [sum(held["answered"][side] for held in sets.values()) for side in (0, 1)]     # neither refused nor erred
+    if not all(answered):     # a side that answers nothing has no rate: 0 of 0 was kept against 1 of 10
+        raise SystemExit(f"a side of the gate answers no question ({answered[0]}, {answered[1]}: base, candidate): no rate to weigh")
     p = sign_test(wins, losses)
     kept = whole and after * answered[0] <= before * answered[1] and (wins > losses or wins + losses == 0)
     verdict = "an accuracy gain" if kept and wins > losses and p < GATE_P else "kept, no accuracy gain claimed" if kept else "not kept"
@@ -1135,14 +1178,26 @@ def gate(base: str, candidate: str, judge: tuple[str, str]) -> dict:
     import regress.run_dev_decisions as dev
     sets = {}
     for name in GATE:
+        # each side reads exactly the set's questions, each once with a known kind and its first answer graded: compare
+        # intersects the sides, so an id outside the set, a substitute for one, or an error on an id the other side lacks
+        # was never counted (the 2026-12-15 review)
+        expected = {item.id for item in items_of(name, None, 0)[0]}
+        for run in (base, candidate):
+            read = engine_records(run, name)
+            if set(read) != expected:
+                raise SystemExit(f"{run}/{name} reads {len(set(read) & expected)} of the set's {len(expected)} questions "
+                                 f"and {len(set(read) - expected)} others: read it whole")
+            if any(row.get("kind") not in ENGINE_KINDS or not isinstance(row.get("engine"), bool) for row in read.values()):
+                raise SystemExit(f"{run}/{name} holds a record of no known kind, or with no graded first answer")
         held = compare(base, candidate, name, "engine")
-        sets[name] = {"questions": held["questions"], "expected": len(items_of(name, None, 0)[0]),
+        sets[name] = {"questions": held["questions"], "expected": len(expected),
                       "right": [held[base]["right"], held[candidate]["right"]], "wins": held["wins"], "losses": held["losses"],
                       "unmarked wrong": [held[base]["unmarked wrong"], held[candidate]["unmarked wrong"]],
                       "answered": [held[base]["answered"], held[candidate]["answered"]], "errors": [held[base]["errors"], held[candidate]["errors"]]}
     reads = [Path(tag) if Path(tag).suffix == ".jsonl" else dev.ROOT / "regress" / "results" / "frozen" / tag / "progress.jsonl" for tag in judge]
-    half = judge_counts(*reads)
-    sets["judge half"] = {**half, "expected": len(eval_sets.fresh_judge())}
+    judged = {item.id for item in eval_sets.fresh_judge()}
+    half = judge_counts(*reads, judged)
+    sets["judge half"] = {**half, "expected": len(judged)}
     # the engine each side was measured on, from the stamps its runs wrote as they began (stamp_run); a side whose runs
     # disagree mixes two engines. Runs from before the stamps (2026-12-06) have none: the record then hashes the engine
     # as it is when the record is written, and says so.
@@ -1180,6 +1235,10 @@ def check_gate(path: Path | None, root: Path = eval_sets.REPO) -> None:
         raise SystemExit(f"{path} was measured on other engine files than these")
     if record.get("verdict") not in ("an accuracy gain", "kept, no accuracy gain claimed"):
         raise SystemExit(f"{path}: {record.get('verdict')}")
+    if set(record.get("sets") or ()) != {*GATE, "judge half"}:
+        raise SystemExit(f"{path} does not hold every gate set's counts")
+    if gate_verdict(record["sets"])["verdict"] != record["verdict"]:     # the verdict its own counts give, not its word
+        raise SystemExit(f"{path}: its counts do not give its verdict")
 
 
 def summary(run: str) -> dict:
@@ -1455,7 +1514,8 @@ TAUGHT_STAGE = {"sheet": "sheet", "offered": "shortlist", "operation": "builder"
 
 def taught_stages(set_name: str, taught_run: str) -> dict:
     """The stage map of one of our own dev sets (OWN_SETS): each question of the dev replay's committed reference at
-    the first stage that loses it. right (right, warned or not); choice (a listed answer was right, another shown);
+    the first stage that loses it. right (the always-answering pick is right, dev.pick_right, whatever its mark: a
+    right pick marked very likely wrong was read as a miss); choice (a listed answer was right, the pick another);
     and of the unbuilt, read again by the taught run (--system taught: the engine's closed questions answered by a
     teacher shown the gold program): reading (the taught reading builds a right answer: what the served reading lost),
     else what the teacher says the reading call's options lack: sheet (the compiled sheet misses or misreads what the
@@ -1469,11 +1529,14 @@ def taught_stages(set_name: str, taught_run: str) -> dict:
     for key, row in sorted(served.items()):
         label, built = row.get("label"), any(row.get("listed_right") or [])
         detail, note = "", ""
-        if label in ("right", "flagged_right"):
-            stage = "right"
-            marks["right, marked likely or very likely wrong" if row.get("level") in ("likely_wrong", "very_likely_wrong") else "right"] += 1
-        elif row.get("miss") or row.get("error"):
+        failed = bool(row.get("miss") or row.get("error"))
+        right = not failed and dev.pick_right(row)
+        warned = row.get("level") in ("likely_wrong", "very_likely_wrong")     # the mark, its own column: never the grade
+        if failed:
             stage = "unmeasured"
+        elif right:
+            stage = "right"
+            marks["right, marked likely or very likely wrong" if warned else "right"] += 1
         elif built:
             stage = "choice"
         elif key not in taught or taught[key].get("kind") == "error":
@@ -1489,11 +1552,11 @@ def taught_stages(set_name: str, taught_run: str) -> dict:
                 lacking = reading["lacking"] if reading else "nothing"
                 stage, detail = TAUGHT_STAGE[lacking], lacking
             note = reading["note"] if reading else ""
-        if label == "wrong":
+        if not failed and not right and not warned and row.get("level") is not None:
             marks["wrong, marked likely or very likely correct"] += 1
         counts[stage] += 1
         within[stage][detail or "-"] += 1
-        out.append({"id": key, "stage": stage, "detail": detail, "label": label, "note": note})
+        out.append({"id": key, "stage": stage, "detail": detail, "label": label, "level": row.get("level"), "note": note})
     target = WORK / taught_run / set_name / "stages.jsonl"
     target.parent.mkdir(parents=True, exist_ok=True)
     with open(target, "w", encoding="utf-8", newline="\n") as sink:

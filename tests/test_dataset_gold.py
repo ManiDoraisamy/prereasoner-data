@@ -87,7 +87,61 @@ def main():
             'result': converted['answer'], 'assistant_reply': sent,
             'currency': {'status': 'satisfied', 'realization': 'converted', 'target': 'USD'},
         }})['passed'] is True, (prose, sent)
-    print('dataset gold: 30 checks passed')
+    gate_manifest_holds_every_follow_up()
+    print('dataset gold: 30 checks passed; the gate manifest holds every follow-up')
+
+
+def gate_manifest_holds_every_follow_up():
+    """The Chrome gate drives `regress.browser_gold.manifest()`. It folded a follow-up into an earlier question by its
+    text, so the four eval.txt lines that ask their dataset's prompt again (assets, procurement, bank marketing,
+    supplier report) were never asked (the 2026-12-15 review: 78 of 81). The class: a follow-up repeating the prompt,
+    an earlier follow-up, the added rewrite question, or a line of the other kind (`chat:` or not)."""
+    import tempfile
+    from pathlib import Path
+    from unittest.mock import patch
+    import regress.browser_gold as gold
+    from tests.test_datasets import DATASET_DIR, _eval_cases
+
+    def follow_ups(manifest):
+        return {item['dataset']: [(case['question'], case.get('chat', False)) for case in item['cases'][1:]]
+                for item in manifest}
+
+    shipped = follow_ups(gold.manifest())
+    for name, cases in shipped.items():
+        want = [(question, False) for question, _ in gold.REWRITE_EXPECTATIONS.get(name, [])]
+        want += [(question, chat) for question, _, _, chat in _eval_cases(DATASET_DIR / name) or []]
+        assert cases == want, (name, cases, want)
+    lines = sum(len(_eval_cases(DATASET_DIR / name) or []) for name in shipped)
+    chat = sum(chat for name in shipped for _, _, _, chat in _eval_cases(DATASET_DIR / name) or [])
+    assert (lines, chat) == (81, 14), (lines, chat)
+    for name in ('eval-formesign-assets-xls', 'eval-formesign-procurement-xlsx', 'eval-formfacade-bank-marketing',
+                 'eval-neartail-supplier-report-xlsx'):
+        prompt = (DATASET_DIR / name / 'prompt.txt').read_text(encoding='utf-8').strip()
+        assert (prompt, False) in shipped[name], name
+
+    with tempfile.TemporaryDirectory() as root:
+        root = Path(root)
+        (root / 'dataset.txt').write_text('made: a made dataset\n', encoding='utf-8')
+        (root / 'eval.txt').write_text('', encoding='utf-8')
+        made = root / 'made'
+        made.mkdir()
+        (made / 'prompt.txt').write_text('How many rows?\n', encoding='utf-8')
+        (made / 'eval.txt').write_text('\n'.join([
+            'How many rows? => 3',                  # the prompt again
+            'What is the total? => 10',
+            'What is the total? => 10',             # an earlier follow-up again
+            'How many rows are there? => 3',        # the added rewrite question
+            'chat: What is the total? => 10',       # an earlier line, the other kind
+            'chat: and for B? => 4',
+            'chat: and for B? => 4',
+        ]) + '\n', encoding='utf-8')
+        with patch.object(gold, 'DATASET_DIR', root), patch.object(gold, 'EXAMPLE_MANIFEST', root / 'dataset.txt'), \
+                patch.object(gold, 'EVAL_MANIFEST', root / 'eval.txt'), patch.dict(gold.EXPECTED, {'made': ('own', 3)}), \
+                patch.dict(gold.REWRITE_EXPECTATIONS, {'made': [('How many rows are there?', 3)]}):
+            got = follow_ups(gold.manifest())['made']
+        assert got == [('How many rows are there?', False), ('How many rows?', False), ('What is the total?', False),
+                       ('What is the total?', False), ('How many rows are there?', False), ('What is the total?', True),
+                       ('and for B?', True), ('and for B?', True)], got
 
 
 if __name__=='__main__':

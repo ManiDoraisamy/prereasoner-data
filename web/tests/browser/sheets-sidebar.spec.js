@@ -758,3 +758,45 @@ test('an answer very likely wrong is shown at once and replaced in place by its 
   await expect(first.locator('.turn-check')).not.toHaveClass(/check-retrying/);
   await expect(first.locator('.turn-answer')).toContainText('1,860');
 });
+
+// A turn sent again (the stored sheet replaced since, or the chat deleted elsewhere) is a trace of its own: the chat
+// service ends the refused request's trace with an error, and a request sent again under its id finished from that
+// trace, a late event of the request it replaced read as its own (the 2026-12-15 review). Every first refusal times
+// every second outcome: answered, failed with its trace's late answer, failed with no trace.
+for (const first of ['sheet replaced', 'chat deleted']) {
+  for (const second of ['answered', 'late trace', 'no trace']) {
+    test(`a turn sent again after ${first} listens to its own trace only: ${second}`, async ({page}) => {
+      await openSidebar(page, orders);
+      await expect(page.locator('#newConversation')).toBeEnabled();
+      await page.locator('#question').fill('What are total sales in France?');
+      await page.locator('#question').press('Enter');
+      const waiting = () => page.evaluate(() => window.__server.pendingAsk && window.__server.pendingAsk.arg.turnId);
+      await expect.poll(async () => (await calls(page, 'askPrereasoner')).length).toBe(1);
+      const before = (await calls(page, 'askPrereasoner'))[0].arg.turnId;
+      await expect.poll(waiting).toBe(before);
+      const turn = id => 'runs/sheet-user/' + id;
+      await page.evaluate(path => { window.__rtdb.value(path + '/status', 'running'); window.__rtdb.value(path + '/status', 'error'); }, turn(before));
+      await page.evaluate(refusal => refusal === 'sheet replaced' ? window.__server.pendingAsk.ok({sourceChanged: true})
+        : window.__server.pendingAsk.fail({name: 'ScriptError', message: 'Conversation not found'}), first);
+      await expect.poll(async () => (await calls(page, 'askPrereasoner')).length).toBe(2);
+      const after = (await calls(page, 'askPrereasoner'))[1].arg.turnId;
+      expect(after).not.toBe(before);
+      await expect.poll(waiting).toBe(after);
+      // the request it replaced writes on: never this turn's
+      await page.evaluate(path => { window.__rtdb.value(path + '/reply', 'a retired attempt'); window.__rtdb.value(path + '/status', 'done'); }, turn(before));
+      if (second === 'answered') {
+        await answer(page, 'Total sales in France are **US$1,240**.', views);
+        await expect(page.locator('.turn-answer')).toHaveText('Total sales in France are US$1,240.');
+      } else {
+        if (second === 'late trace') {
+          await page.evaluate(path => { window.__rtdb.value(path + '/status', 'running'); window.__rtdb.value(path + '/reply', 'late success');
+            window.__rtdb.value(path + '/status', 'done'); }, turn(after));
+        }
+        await page.evaluate(() => window.__server.pendingAsk.fail({name: 'ScriptError', message: 'Exceeded maximum execution time'}));
+        if (second === 'late trace') await expect(page.locator('.turn-answer')).toHaveText('late success');
+        else await expect(page.locator('#thread')).toContainText('Exceeded maximum execution time');
+      }
+      await expect(page.locator('#thread')).not.toContainText('a retired attempt');
+    });
+  }
+}

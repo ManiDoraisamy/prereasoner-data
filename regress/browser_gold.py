@@ -19,14 +19,12 @@ def manifest():
         kind, want = EXPECTED[name]
         prompt = (directory / 'prompt.txt').read_text(encoding='utf-8').strip()
         cases = [dict(question=prompt, expected=want, fx=kind == 'world+fx', followup=False)]
-        seen = {prompt}
         for question, expected in REWRITE_EXPECTATIONS.get(name, []):
             cases.append(dict(question=question, expected=expected, fx=False, followup=True))
-            seen.add(question)
+        # every eval.txt line in its order: a follow-up that repeats an earlier question (the prompt asked again
+        # in the same conversation) is a turn of its own, never folded into the first by its text
         for question, expected, fx, chat in _eval_cases(directory) or []:
-            if question not in seen:
-                cases.append(dict(question=question, expected=expected, fx=fx, followup=True, chat=chat))
-                seen.add(question)
+            cases.append(dict(question=question, expected=expected, fx=fx, followup=True, chat=chat))
         out.append(dict(dataset=name, load_demo=name in demo_names, cases=cases, files=[
             str(f.resolve()) for f in sorted(directory.iterdir()) if f.suffix in ('.csv', '.xls', '.xlsx')
         ]))

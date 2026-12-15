@@ -460,7 +460,87 @@ def test_the_model_threads_are_the_instances_quota_in_either_cgroup() -> None:
     print("PASS: the model threads are the instance's quota in either cgroup")
 
 
+def test_a_full_database_is_waited_out_while_the_budget_lasts():
+    """The database refusing a connection because its slots are all taken was retried three times in 0.75 s, so a
+    burst reached the person as an error (12 of 742 dev questions, 2026-12-15). The class: each message Postgres gives
+    for a full database, refused more times than the old three attempts, inside a request's budget and outside any;
+    a budget or a wait that runs out; a connection this process gives back while it waits; and every other failure
+    kept as it was (an authentication error at once, a transient one three times)."""
+    import psycopg2
+
+    from engine import pg, request_deadline
+
+    full = ["FATAL:  remaining connection slots are reserved for roles with the SUPERUSER attribute",
+            "FATAL:  remaining connection slots are reserved for non-replication superuser connections",
+            "FATAL:  sorry, too many clients already"]
+
+    def attempts(messages, *, budget=None, given_back=None):
+        calls, pauses = [], []
+        clock = [0.0]
+
+        class Returned:
+            closed, idle = False, True
+
+        def connect(**kw):
+            assert kw["application_name"] == pg.application_name(), kw.get("application_name")
+            calls.append(1)
+            if len(calls) <= len(messages):
+                raise psycopg2.OperationalError(messages[len(calls) - 1])
+            return "a new connection"
+
+        def sleep(seconds):
+            pauses.append(seconds)
+            clock[0] += seconds
+            if given_back and len(pauses) == given_back:
+                pg._POOL._idle.append((Returned(), clock[0]))
+
+        with patch.object(pg.psycopg2, "connect", connect), patch.object(pg.time, "sleep", sleep), \
+                patch.object(pg.time, "monotonic", lambda: clock[0]), \
+                patch.object(request_deadline.time, "monotonic", lambda: clock[0]), \
+                patch.object(pg, "kb_pg_password", lambda: "x"), patch.object(pg._POOL, "_idle", []):
+            token = request_deadline.begin(budget) if budget is not None else None
+            try:
+                got = pg._pg()
+            except (psycopg2.OperationalError, request_deadline.RequestTimedOut) as error:
+                got = error
+            finally:
+                if token is not None:
+                    request_deadline.end(token)
+        return got, len(calls), pauses
+
+    for message in full:
+        for budget in (None, 3500):
+            got, calls, pauses = attempts([message] * 9, budget=budget)
+            assert got == "a new connection" and calls == 10, (message, budget, got, calls)
+            assert max(pauses) <= pg._FULL_PAUSE_MAX and pauses == sorted(pauses), pauses
+        # a budget that runs out first: the refusal is the error, after waiting what the budget held
+        got, calls, pauses = attempts([message] * 50, budget=5)
+        assert isinstance(got, psycopg2.OperationalError) and sum(pauses) <= 5 and calls > 3, (got, calls, pauses)
+        # outside a request: waited up to _FULL_WAIT_SECONDS, then the error
+        got, calls, pauses = attempts([message] * 500)
+        assert isinstance(got, psycopg2.OperationalError) and pg._FULL_WAIT_SECONDS - pg._FULL_PAUSE_MAX <= sum(pauses) \
+            <= pg._FULL_WAIT_SECONDS, (sum(pauses), calls)
+    # a connection given back while it waits is taken at once
+    got = attempts([full[0]] * 9, budget=3500, given_back=2)
+    assert type(got[0]).__name__ == "Returned" and got[1] == 2, got
+    # every other failure as before
+    got, calls, _ = attempts(["FATAL:  password authentication failed for user x"] * 9, budget=3500)
+    assert isinstance(got, psycopg2.OperationalError) and calls == 1, calls
+    got, calls, _ = attempts(["could not connect to server: Connection refused"] * 9, budget=3500)
+    assert isinstance(got, psycopg2.OperationalError) and calls == pg._CONNECT_ATTEMPTS, calls
+    got, calls, _ = attempts(["could not connect to server: Connection refused"] * 2, budget=3500)
+    assert got == "a new connection" and calls == 3, calls
+    # each connection names its holder: the revision on Cloud Run, this machine's process elsewhere
+    with patch.dict(pg.os.environ, {"K_REVISION": "prereasoner-api-00537-abc"}):
+        assert pg.application_name() == "prereasoner-api-00537-abc"
+    with patch.dict(pg.os.environ, {}, clear=True):
+        assert pg.application_name().startswith("local ") and pg.application_name().endswith(str(pg.os.getpid()))
+        assert len(pg.application_name()) <= 63
+    print("  PASS  a full database is waited out while the budget lasts")
+
+
 TESTS = [
+    test_a_full_database_is_waited_out_while_the_budget_lasts,
     test_the_model_threads_are_the_instances_quota_in_either_cgroup,
     test_a_question_reads_the_tab_in_view_and_a_failed_decisions_call_is_retryable,
     test_two_questions_run_at_once_each_on_its_own_stream,

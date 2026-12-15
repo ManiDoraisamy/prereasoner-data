@@ -6,7 +6,9 @@ and when a question names a word or converts a currency.
 """
 from __future__ import annotations
 
+import os
 import re
+import socket
 import threading
 import time
 import weakref
@@ -30,6 +32,25 @@ _NON_RETRYABLE_CONNECT_ERRORS = (
     "no pg_hba.conf entry",
     "does not exist",
 )
+# The database refusing a connection because every slot it has is taken (the production instance accepts 50, shared by
+# every engine instance and any local run): a full database is waited out, never an error while the request's budget
+# lasts. Three quick attempts were given up after 0.75 s, so a burst reached the person as an error (12 of 742 dev
+# questions on 2026-12-15, a Chrome gate and one local read at once).
+_DATABASE_FULL = (
+    "remaining connection slots are reserved",
+    "too many clients already",
+)
+_FULL_PAUSE_MAX = 2.0
+# How long work outside a request (no budget: jobs, scripts) waits for a full database.
+_FULL_WAIT_SECONDS = 120.0
+
+
+def application_name():
+    """Who holds a connection, as pg_stat_activity shows it: the Cloud Run revision, or this machine's process. Every
+    connection reaches the database through the Cloud SQL connector's socket, so neither the client address nor the
+    role tells an instance from a local run (the 50 slots were full on 2026-12-15 and the holders were unknown)."""
+    revision = os.environ.get("K_REVISION")
+    return (revision if revision else f"local {socket.gethostname()} {os.getpid()}")[:63]
 
 # Keep NUMERIC exact. JSON-safe integral values remain integers; a fractional decimal crosses the wire as a
 # canonical string only when no binary float can represent it exactly.
@@ -238,8 +259,9 @@ _POOL = _Pool(_POOL_IDLE)
 
 
 def _pg():
-    """A Postgres connection: a pooled one when the pool holds one, else a new one, retrying only transient
-    transport failures.
+    """A Postgres connection: a pooled one when the pool holds one, else a new one, retrying transient transport
+    failures three times and waiting out a full database (every slot taken) while the request's budget lasts, a
+    connection this process gives back meanwhile taken at once.
 
     Authentication and database/role configuration errors fail immediately. The bounded retry is
     centralized here so request helpers do not each grow a different connection policy. Callers close()
@@ -250,12 +272,15 @@ def _pg():
         request_timing.count("pg_reused")
         return pooled
     kw = dict(host=KB_PG_HOST, dbname=KB_PG_DB, user=KB_PG_USER, password=kb_pg_password(),
-              connect_timeout=30, cursor_factory=_TimedCursor, connection_factory=_PooledConnection)
+              connect_timeout=30, cursor_factory=_TimedCursor, connection_factory=_PooledConnection,
+              application_name=application_name())
     from engine.request_deadline import remaining
     if not KB_PG_HOST.startswith("/"):
         kw["port"] = KB_PG_PORT
         kw["sslmode"] = KB_PG_SSLMODE
-    for attempt in range(_CONNECT_ATTEMPTS):
+    began = time.monotonic()
+    failed = full = 0
+    while True:
         # Each attempt waits only for what is left of the request's budget: the budget was read once,
         # so three attempts of a 2-second budget could each wait 2 seconds (release review, 2026-10-07).
         budget = remaining()                              # raises once the budget is spent
@@ -268,9 +293,24 @@ def _pg():
             message = str(exc).lower()
             if any(marker in message for marker in _NON_RETRYABLE_CONNECT_ERRORS):
                 raise
-            pause = 0.25 * (2 ** attempt)
-            budget = remaining()
-            if attempt + 1 == _CONNECT_ATTEMPTS or (budget is not None and budget <= pause):
+            if any(marker in message for marker in _DATABASE_FULL):
+                full += 1
+                request_timing.count("pg_full")
+                pause = min(_FULL_PAUSE_MAX, 0.25 * (2 ** min(full - 1, 3)))
+                budget = remaining()
+                left = budget if budget is not None else _FULL_WAIT_SECONDS - (time.monotonic() - began)
+            else:
+                failed += 1
+                pause = 0.25 * (2 ** (failed - 1))
+                budget = remaining()
+                left = budget if budget is not None else pause + 1
+                if failed == _CONNECT_ATTEMPTS:
+                    raise
+            if left <= pause:
                 raise
             time.sleep(pause)
-    raise AssertionError("unreachable")
+            if full:
+                pooled = _POOL.take()
+                if pooled is not None:
+                    request_timing.count("pg_reused")
+                    return pooled

@@ -10,7 +10,8 @@ const element = id => {
   if(!elements.has(id))elements.set(id,{value:'',disabled:false,hidden:false,textContent:'',classList:{toggle(){}}});
   return elements.get(id);
 };
-const context = {console,crypto:require('node:crypto').webcrypto,TextEncoder,window:{PrereasonerTurnRenderer:{},PrereasonerSuggestions:{...require('../public/lib/sidebar-suggestions.js'),create:()=>({update(){},clear(){},setActive(){}})}},
+require('../public/lib/turn-renderer.js');                     // the real attempts of a turn (turnAttempts), nothing else of it
+const context = {console,crypto:require('node:crypto').webcrypto,TextEncoder,window:{PrereasonerTurnRenderer:{turnAttempts:globalThis.PrereasonerTurnRenderer.turnAttempts},PrereasonerSuggestions:{...require('../public/lib/sidebar-suggestions.js'),create:()=>({update(){},clear(){},setActive(){}})}},
   document:{getElementById:element},initializeApp:()=>({}),getAuth:()=>({currentUser:{uid:'fixture'}}),
   getDatabase:()=>({}),firebaseConfig:{},readActiveSheet:async()=>'Orders'};
 vm.createContext(context);

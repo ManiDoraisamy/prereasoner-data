@@ -1136,8 +1136,7 @@ async function startTurn(){
   catch(e){ if(RUN===myRun) fail('sign-in required to run on your data: '+(e&&e.message||e)); return; }
   const uid=window.__uid;
   const streaming=!!(uid&&window.subscribeTurn);
-  let began=false;                                            // the live trace showed the turn's first status
-  const turnId=(crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2));
+  const newId=()=>(crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2));
   const parseBody=async r=>{ try{ if(!r)return null; const t=await r.text();
     const j=t.trim().charAt(0)==='{'?JSON.parse(t):null;
     if(r.ok)return j;
@@ -1148,26 +1147,41 @@ async function startTurn(){
   let source;
   try{ source=await uploadedSource(token,question); }
   catch(e){ if(RUN===myRun) fail((e&&e.message)||'the sheets could not be uploaded'); return; }
-  // The question names the conversation's stored sheets. A 409 means they were replaced since: upload the
-  // page's sheets again and ask once more.
-  const ask=()=>fetch(CHAT_ENDPOINT,{method:'POST',
-    headers:{'content-type':'application/json','Authorization':'Bearer '+token},
-    body:JSON.stringify(Object.assign({message:question, history:HISTORY, turnId:turnId},
-      source, executionRequestFields(ONESHOT_USE)))});
-  const httpPromise=ask().then(async r=>{ if(r&&r.status===409){ source=await uploadedSource(token,question,true); return ask(); } return r; })
-    .then(parseBody).catch(()=>null);
   // (1) LIVE: subscribe to the turn node -> render each announced engine call's trace as it streams. This is
   // the PRIMARY completion path: the Firebase Hosting proxy times out at ~60s but the engine cold start +
   // Gemini loop can exceed that, so the answer often lands on RTDB after the HTTP call has already given up.
-  if(streaming){
-    UNSUB=window.subscribeTurn(uid,turnId,{
-      onStatus:st=>{ began=true; if(!live())return; if(st==='done') markTurnDone(); if(st==='error') fail('the assistant hit an error'); },
-      onCall:(k,c)=>{ if(!live()||!c||!c.jobId||SEEN_CALL.has(c.jobId))return; SEEN_CALL.add(c.jobId); addCall(uid,c); },
-      onReply:t=>{ if(RUN!==myRun)return; if(t!=null){REPLY=t;} if(!SETTLED)renderRail(); },   // ""=a tool round reclaimed its streamed preamble
-      onConversation:cid=>{ if(RUN===myRun) setConversation(cid); },   // stable conversation id -> persist + reflect in the URL
-      onError:e=>{ if(!live())return; fail(e||'the assistant hit an error'); },
-    });
-  }
+  // Each HTTP attempt of the turn (its first request, the one after a 409) is a trace of its own with its own
+  // subscription, and only the current attempt's events count: the chat service ends a refused attempt's trace with
+  // an error, which failed the turn the next attempt was answering (the 2026-12-15 review). A trace's error while its
+  // request is in flight waits for that request: a 409 starts the next attempt; any other answer is the turn's.
+  let attempt=null;                                           // {id, pending, began: its trace showed the first status, erred}
+  const subscribe=a=>{ if(!streaming)return;
+    a.unsub=window.subscribeTurn(uid,a.id,{
+      onStatus:st=>{ if(a!==attempt)return; a.began=true; if(!live())return; if(st==='done') markTurnDone();
+        if(st==='error'){ if(a.pending) a.erred='the assistant hit an error'; else fail('the assistant hit an error'); } },
+      onCall:(k,c)=>{ if(a!==attempt||!live()||!c||!c.jobId||SEEN_CALL.has(c.jobId))return; SEEN_CALL.add(c.jobId); addCall(uid,c); },
+      onReply:t=>{ if(a!==attempt||RUN!==myRun)return; if(t!=null){REPLY=t;} if(!SETTLED)renderRail(); },   // ""=a tool round reclaimed its streamed preamble
+      onConversation:cid=>{ if(a===attempt&&RUN===myRun) setConversation(cid); },   // stable conversation id -> persist + reflect in the URL
+      onError:e=>{ if(a!==attempt||!live())return; if(a.pending){ a.erred=e||'the assistant hit an error'; return; } fail(e||'the assistant hit an error'); },
+    }); };
+  const retire=a=>{ if(attempt===a) attempt=null; if(a&&a.unsub){ try{a.unsub();}catch(_){} a.unsub=null; } };
+  if(streaming) UNSUB=()=>retire(attempt);
+  // The question names the conversation's stored sheets. A 409 means they were replaced since: upload the
+  // page's sheets again and ask once more, as a new attempt.
+  const send=async()=>{ const a=attempt={id:newId(),pending:true,began:false,erred:null}; subscribe(a);
+    let r=null;
+    try{ r=await fetch(CHAT_ENDPOINT,{method:'POST',
+      headers:{'content-type':'application/json','Authorization':'Bearer '+token},
+      body:JSON.stringify(Object.assign({message:question, history:HISTORY, turnId:a.id},
+        source, executionRequestFields(ONESHOT_USE)))}); }catch(_){}
+    if(r&&r.status===409) retire(a);                          // refused: its trace's error is not the turn's
+    a.pending=false;
+    return {a,r}; };
+  const httpPromise=send().then(async sent=>{ if(sent.r&&sent.r.status===409){ source=await uploadedSource(token,question,true); sent=await send(); }
+      const j=await parseBody(sent.r);
+      // the trace said the attempt failed while its request was in flight, and the request brought no word of its own
+      if(!j&&sent.a.erred&&sent.a===attempt&&live()) fail(sent.a.erred);
+      return j; }).catch(()=>null);
   // (2) HTTP body (blocking; {reply, traces, history}): the authoritative HISTORY + the completion path when
   // RTDB is off. On a null body (proxy 60s timeout on a cold engine) DO NOT fail while streaming — the RTDB
   // 'done' will finish the turn; only fail here if there's no stream to fall back on.
@@ -1177,7 +1191,7 @@ async function startTurn(){
     // A request that failed without the chat service's own error is left to the live trace only while the trace
     // shows the turn began (turn-renderer.js TRACE_START_MS): Cloud Run's 503 or 429 with no instance starts no turn.
     if(!j){ if(!streaming){ if(!SETTLED) fail('the assistant did not respond — please try again'); }
-      else if(!began) setTimeout(()=>{ if(live()&&!began) fail('the assistant did not respond — please try again'); }, window.PrereasonerTurnRenderer.TRACE_START_MS);
+      else if(!(attempt&&attempt.began)) setTimeout(()=>{ if(live()&&!(attempt&&attempt.began)) fail('the assistant did not respond — please try again'); }, window.PrereasonerTurnRenderer.TRACE_START_MS);
       return; }
     const shared=window.PrereasonerTurnRenderer, check=shared&&shared.turnCheck?shared.turnCheck(j.traces):null;
     if(check&&!RETRYING&&!OWED){ CHECK=check; if(SETTLED){ renderRail(); saveConvState(); } }   // never over a retry's outcome

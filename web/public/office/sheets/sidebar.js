@@ -672,13 +672,29 @@
                 : {question: question, tables: tables, conversationId: state.conversationId,
                    history: state.history, turnId: live.turnId});
             };
+            // Each request of the turn is a trace of its own, with its own listener: the chat service ends a refused
+            // request's trace with an error, and a request sent again under its id finished from that trace (the
+            // 2026-12-15 review). A request sent again takes a new id and listens afresh.
+            var askAgain = function () {
+              stopLive();
+              live.turnId = randomId();
+              live.done = false;
+              live.reply = '';
+              stopLive = startLive(live);
+              return ask();
+            };
+            // A request that failed: its own live trace's answer when the trace finished the turn, else the failure.
+            var fromTrace = function (error) {
+              if (live.done && live.reply) return {reply: live.reply, conversationId: live.conversationId, history: [], traces: null};
+              throw error;
+            };
             var response;
             try {
               response = await ask();
               if (response && response.sourceChanged) {      // replaced since (another sidebar): upload it again, once
                 await readTables();
                 await syncSheet(question, tables, print);
-                response = await ask();
+                response = await askAgain();
                 if (response && response.sourceChanged) throw new Error('The sheet keeps changing. Ask again in a moment.');
               }
             } catch (error) {
@@ -688,11 +704,9 @@
                   await readTables();
                   await syncSheet(question, tables, print);
                 }
-                response = await ask();
-              } else if (live.done && live.reply) {   // the live trace already finished this turn
-                response = {reply: live.reply, conversationId: live.conversationId, history: [], traces: null};
+                try { response = await askAgain(); } catch (again) { response = fromTrace(again); }
               } else {
-                throw error;
+                response = fromTrace(error);
               }
             }
             response = window.RESULT_WIRE ? window.RESULT_WIRE.decode(response) : response;

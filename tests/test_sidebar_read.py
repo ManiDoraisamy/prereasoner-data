@@ -130,15 +130,161 @@ def test_a_frozen_read_counts_its_errors_by_kind_without_the_sheets_words():
             {"id": "b", "first": "error", "first_right": False, "final": "error", "final_right": False, "why": refused},
             {"id": "c", "first": "error", "first_right": False, "final": "answer", "final_right": True, "why": "no rows"}]
     assert frozen.totals(rows)["why"] == {"UploadRefused: at most 256 columns": 1, "no rows": 1}
-    assert [row["id"] for row in frozen.asked_again(rows)] == ["a"]
+    assert [row["id"] for row in dev.asked_again(rows)] == ["a"]
+
+
+def test_a_resumed_served_read_asks_every_failed_question_again_and_keeps_only_a_whole_set():
+    """Fresh dev's E3 (2026-12-15): 12 questions whose request the database refused ("remaining connection slots are
+    reserved", its 50 slots shared with production) were recorded as wrong answers, and --resume took every recorded id
+    as done, so the set could never be made whole; a refusal by the upload limits was an "error" beside them. Now: a
+    refused upload is the product's answer (refused) and is kept; a question the engine never answered (its request
+    raised, or was served an error with no mark) is asked again on --resume, the last row of a question the one that
+    counts, and the file as it was kept beside; an answer with no rows (marked: the engine's) and a retry that failed
+    after an answer (what the person was served; the retry is not repeatable) are measured, never asked again; a set
+    with an unmeasured, missing, repeated or foreign question prints incomplete and is never kept."""
+    import argparse
+    import types
+
+    class Item:
+        def __init__(self, qid):
+            self.id, self.book, self.question, self.alternate = qid, "book", f"question {qid}", None
+
+        def grade(self, rows):
+            return rows == [["5"]]
+
+    def served(rows, level="very_likely_correct"):
+        return {"model": "engine", "result": {"rows": rows}, "check": {"level": level}}
+
+    script = {}     # each question's next outcome: a response pair, or an exception
+
+    class Entry:
+        timing = {}
+
+        def ask(self, tables, question):
+            outcome = script[question.split()[-1]].pop(0)
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+
+    slots = RuntimeError('connection to server failed: FATAL:  remaining connection slots are reserved for roles with the SUPERUSER attribute')
+    items = [Item(qid) for qid in ("ok", "refused", "raised", "served_error", "retry_error", "slots", "no_rows")]
+    script.update({"ok": [(served([["5"]]),) * 2],
+                   "refused": [dev.UploadRefused("“nydoh” has too many data rows; maximum is 50000")],
+                   "raised": [KeyError("x"), (served([["5"]]),) * 2],
+                   "served_error": [({"model": "engine", "error": "boom"},) * 2, (served([["5"]]),) * 2],
+                   "retry_error": [(served([["5"]], "very_likely_wrong"), {"model": "retry", "error": "boom"})],
+                   "slots": [slots, (served([["5"]]),) * 2],
+                   "no_rows": [(served([], "very_likely_wrong"), served([["5"]]))]})
+    saved = {name: getattr(dev, name) for name in ("ServedEntry", "items_of", "reference", "tables_of", "keep_reference")}
+    kept = []
+    try:
+        dev.ServedEntry, dev.items_of, dev.reference = Entry, lambda name, limit: items, lambda name: {}
+        dev.tables_of = lambda item, upload=None, unstyled=False: (_ for _ in ()).throw(script[item.id].pop(0)) \
+            if isinstance(script[item.id][0], dev.UploadRefused) else []
+        dev.keep_reference = lambda name, rows, folder, fields: kept.append(len(rows))
+        replay = types.SimpleNamespace(used=[])
+        queries = types.SimpleNamespace(tokens=[])
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            args = argparse.Namespace(limit=None, ids=None, resume=False, upload=None, unstyled=False, keep=True)
+            first = dev.served_run(["messy"], args, out, replay, queries)["messy"]
+            assert (first["whole"], first["errors"], first["missing"]) == (False, 3, 0), first
+            assert kept == [], "a set with an error is never kept"
+            rows = {row["id"]: row for row in map(json.loads, (out / "messy.served.jsonl").read_text(encoding="utf-8").splitlines())}
+            assert rows["refused"]["first"] == dev.REFUSED and rows["slots"]["first"] == dev.ERROR, rows
+            assert {qid for qid, row in rows.items() if dev.unmeasured(row)} == {"raised", "served_error", "slots"}
+            assert rows["no_rows"]["first"] == dev.ERROR and rows["retry_error"]["final"] == dev.ERROR, "measured, not asked again"
+            # a repeated row of a question (a file appended to twice) counts by its last row
+            with open(out / "messy.served.jsonl", "a", encoding="utf-8") as sink:
+                sink.write(json.dumps({**rows["ok"], "first": dev.ERROR, "final": dev.ERROR, "level": None}) + "\n")
+            script["ok"] = [(served([["5"]]),) * 2]
+            second = dev.served_run(["messy"], argparse.Namespace(**{**vars(args), "resume": True}), out, replay, queries)["messy"]
+            assert (second["whole"], second["errors"], second["missing"], second["n"]) == (True, 0, 0, 7), second
+            assert second["first_right"] == 5 and second["final_right"] == 5 and second["first"][dev.REFUSED] == {"n": 1, "right": 0}, second
+            assert kept == [7], "a whole set is kept"
+            again = [json.loads(line)["id"] for line in (out / "messy.served.jsonl").read_text(encoding="utf-8").splitlines()]
+            assert sorted(again) == sorted(item.id for item in items), "each question once"
+            assert len(list(out.glob("messy.served.*.prior.jsonl"))) == 1, "the file as it was is kept beside"
+            assert all(not outcomes for outcomes in script.values()), script
+    finally:
+        for name, value in saved.items():
+            setattr(dev, name, value)
+    answer = {"first": "answer", "final": "answer", "level": "likely_correct"}
+    assert dev.whole([{"id": "a", **answer}], [Item("a"), Item("b")])["missing"] == 1
+    for rows, field in (([{"id": "a", **answer}, {"id": "a", **answer}], "repeated"), ([{"id": "a", **answer}, {"id": "z", **answer}], "outside")):
+        held = dev.whole(rows, [Item("a")])
+        assert held[field] == 1 and not held["whole"], held
+
+
+def test_the_evaluations_vectors_are_kept_by_the_identity_the_engine_serves():
+    """The evaluation's vector store was keyed by text alone: a vector read under another task or cut of the text was
+    returned as this one's, and a plain replay read a text it lacked live without a word (the 2026-12-15 review). Each
+    vector is now kept under engine/program/stock.py vector_identity, each identity apart: another identity's vector is
+    never returned, a store written before the identities were kept is read under the identity it was read with, a
+    plain replay fails on a vector it lacks (VectorMiss), and a recording run counts the texts it read live."""
+    import hashlib
+    import sqlite3
+    from unittest.mock import patch
+
+    import numpy as np
+
+    from engine import config, llm
+    from regress import eval_sets
+
+    def endpoint(texts):     # a vector that depends on the task a text is asked under, as Gemini's does
+        return np.stack([np.frombuffer(hashlib.sha256((llm.EMBED_TASK + text).encode()).digest() * 96, dtype=np.float32)[:8]
+                         for text in texts])
+
+    with tempfile.TemporaryDirectory() as folder, patch.object(config, "VECTORS", "gemini-embedding-2"), \
+            patch.object(config, "VECTORS_DIMENSIONS", 768), patch.object(llm, "EMBED_TRANSPORT", endpoint):
+        # a store written by the old code holds one table of vectors by text, read under the first identity
+        old = sqlite3.connect(Path(folder) / "gemini-embedding-2-768.sqlite")
+        old.execute("CREATE TABLE vectors (text TEXT PRIMARY KEY, vector BLOB NOT NULL)")
+        old.execute("INSERT INTO vectors VALUES ('Paris', ?)", (np.full(8, 7, np.float32).tobytes(),))
+        old.commit()
+        old.close()
+        store, replay = eval_sets.VectorStore(Path(folder)), None
+        store.install()
+        try:
+            from engine.program.stock import vector_identity
+            assert vector_identity() == eval_sets.VectorStore.FIRST_IDENTITY, vector_identity()
+            assert (store(["Paris"]) == 7).all() and store.read_live == 0, "the old table is the first identity's"
+            first = store(["Lyon", "Paris", "Lyon"])
+            assert store.read_live == 1 and (first[0] == first[2]).all()
+            with patch.object(llm, "EMBED_TASK", "task: retrieval | query: "):
+                other = store(["Lyon", "Paris"])
+                assert store.read_live == 3, "another task's vectors are read, not the first identity's"
+                assert not (other[0] == first[0]).all() and not (other[1] == 7).all()
+                assert (store(["Lyon"]) == other[0]).all() and store.read_live == 3
+            with patch.object(llm, "EMBED_CHARACTERS", 64):
+                store(["Lyon"])
+                assert store.read_live == 4, "another cut is another identity"
+            assert (store(["Lyon", "Paris"])[1] == 7).all() and store.read_live == 4, "each identity keeps its own"
+            replay = eval_sets.VectorStore(Path(folder), live=False)
+            replay.inner = endpoint
+            assert (replay(["Lyon"]) == first[0]).all()
+            try:
+                replay(["Marseille", "Lyon"])
+            except eval_sets.VectorMiss as miss:
+                assert "1 texts" in str(miss)
+            else:
+                raise AssertionError("a plain replay read a vector it lacks live")
+            assert replay.read_live == 0
+            assert store.db.execute("SELECT COUNT(*) FROM identities").fetchone() == (3,)
+        finally:
+            store.db.close()
+            if replay is not None:
+                replay.db.close()
 
 
 TESTS = [test_a_tab_past_a_limit_is_left_out_and_the_others_are_read,
+         test_the_evaluations_vectors_are_kept_by_the_identity_the_engine_serves,
          test_a_tab_past_a_limit_only_by_one_far_cell_is_read_trimmed_to_its_filled_columns,
          test_a_workbook_none_of_whose_tabs_is_read_is_refused_as_the_sidebar_says_it, test_a_hidden_tab_is_not_read,
          test_a_csv_file_past_the_engines_limits_is_refused_as_the_engine_refuses_it,
          test_a_public_set_refuses_the_books_the_engine_refuses,
-         test_a_frozen_read_counts_its_errors_by_kind_without_the_sheets_words]
+         test_a_frozen_read_counts_its_errors_by_kind_without_the_sheets_words,
+         test_a_resumed_served_read_asks_every_failed_question_again_and_keeps_only_a_whole_set]
 
 
 def main():

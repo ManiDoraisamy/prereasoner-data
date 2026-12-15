@@ -2169,6 +2169,43 @@ def test_the_retry_reads_a_table_wider_than_sqlite_holds_in_parts():
     assert 'TAB IN VIEW: "wide"' in prompts[0] and 'TAB IN VIEW: "wide (columns 2)"' not in prompts[0]
 
 
+def test_the_retrys_copies_never_take_a_tables_name_or_each_others():
+    """The retry's continuation of a wide table was named "<table> (columns 2)" without looking at the request's other
+    tables: with a tab of that very name, one copy dropped the other, and Sales' columns E and F were lost without a
+    word (the 2026-12-15 review, SQLite's column limit set to 5). Every table's own name is taken first and every copy's
+    name told apart from all of them, in either order of the tabs; nothing the database holds is dropped; a copy whose
+    lines fail to be written is listed, so the caller drops it."""
+    import sqlite3
+
+    from engine.retry import PART_LINE, _typed_copies
+
+    sales = {"name": "Sales", "columns": list("ABCDEF"), "rows": [[1, 2, 3, 4, 5, 6]]}
+    named = {"name": "Sales (columns 2)", "columns": ["X"], "rows": [["other"]]}
+    for tabs in ([sales, named], [named, sales]):
+        with sqlite3.connect(":memory:") as db:
+            db.setlimit(sqlite3.SQLITE_LIMIT_COLUMN, 5)
+            db.execute("CREATE TEMP TABLE kept (v)")     # a table the database already holds is left alone
+            copies = _typed_copies(db, tabs, [])
+            names = [name for name, _ in copies]
+            assert len(set(map(str.casefold, names))) == len(names) == 3 and "kept" not in names, copies
+            assert ("Sales (columns 2)", None) in copies, "the tab keeps its own name"
+            continuation = next(name for name, continues in copies if continues == "Sales")
+            assert continuation != "Sales (columns 2)", copies
+            assert db.execute(f'SELECT * FROM temp."{continuation}"').fetchall() == [(0, 5, 6)], "columns E and F are kept"
+            assert db.execute('SELECT * FROM temp."Sales (columns 2)"').fetchall() == [("other",)]
+            assert [column[1] for column in db.execute('PRAGMA temp.table_info("Sales")')] == [PART_LINE, "A", "B", "C", "D"]
+            assert db.execute("SELECT COUNT(*) FROM temp.kept").fetchone() == (0,)
+    # a copy whose lines fail to be written is listed before they are, so the caller drops it
+    with sqlite3.connect(":memory:") as db:
+        db.setlimit(sqlite3.SQLITE_LIMIT_COLUMN, 5)
+        copies = []
+        try:
+            _typed_copies(db, [{"name": "bad", "columns": ["v"], "rows": [[object()]]}], copies)
+        except (sqlite3.Error, TypeError, ValueError):
+            pass
+        assert copies == [("bad", None)], copies
+
+
 def test_the_retry_reads_typed_copies_of_the_tables_and_leaves_the_database_alone():
     """The retry (engine/retry.py) shows the model, and runs its query over, TEMP copies of the request's tables typed by
     their own cells: a column of plain numbers is numbers, so "Amount > 50" is a number comparison (the planner's
@@ -2563,6 +2600,7 @@ TESTS = [
     test_the_selection_is_the_decisions_paths_listed_candidates,
     test_an_answer_very_likely_wrong_is_served_at_once_and_owed_its_retry,
     test_the_retry_reads_typed_copies_of_the_tables_and_leaves_the_database_alone,
+    test_the_retrys_copies_never_take_a_tables_name_or_each_others,
     test_the_retry_copies_names_and_whole_numbers_as_sqlite_reads_them,
     test_the_retry_reads_a_table_wider_than_sqlite_holds_in_parts,
     test_the_retry_is_told_to_put_the_answer_first,
