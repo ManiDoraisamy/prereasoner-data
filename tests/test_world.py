@@ -147,10 +147,11 @@ def main():
 
     # --- (H) the trail as the user sees it (docs/SHEETS_AS_REASONING.md rules 2, 3, 5 and 7) ---
     # 'amount in France' opened with a 'combined' copy of the one uploaded sheet, and its lookup, filter and
-    # result showed Q90 and Q142 (2026-09-27). The reader answers both questions (2026-12-09): the trail starts at
-    # its query, whose first sheet shows the knowledgebase's country of each
-    # order's city badged as Wikidata's, its label and rows spell France as the sheet does, and both programs
-    # compare the store's fold. The reader reads "amount in France" as the total (the owner's acceptance,
+    # result showed Q90 and Q142 (2026-09-27). The reader answers both questions (2026-12-09). The trail is the sheets a
+    # person builds (owner, 2026-12-15): its first sheet is the lookup, showing the knowledgebase's country of each
+    # order's city beside the upload's columns, badged as Wikidata's; the filtered sheet reads it and keeps the France
+    # lines, its label and rows spelling France as the sheet does, and both programs compare the store's fold. Until
+    # then the first sheet was the filtered one, the lookup not shown (613664d8). The reader reads "amount in France" as the total (the owner's acceptance,
     # 2026-12-09), where the world route listed the orders. Paris is the sheet's one French city: orders 109, 110
     # and 121-123 total 310 + 210 + 180 + 95 + 175 = 970, in euros.
     import re
@@ -166,19 +167,28 @@ def main():
     for question in ("amount in France", "total amount in France"):
         shown = ask(question)
         views = shown.get("views") or []
-        sheet = views[0] if views else {}
-        badges = sheet.get("column_provenance") or []
-        country = next((index for index, badge in enumerate(badges)
-                        if badge.get("kind") == "reference" and badge.get("source") == "Wikidata"
-                        and str(badge.get("column") or "").endswith("country")), None)
-        ok(f"rules 2, 3 and 7: '{question}' starts at the reader's query, which shows the country badged as Wikidata's",
-           sheet.get("op") == "filter" and country is not None and len(badges) == len(sheet.get("columns") or ()),
-           f"views={[(view.get('name'), view.get('inputs')) for view in views]} badges={badges}")
+
+        def country_of(sheet):
+            badges = sheet.get("column_provenance") or []
+            return badges, next((index for index, badge in enumerate(badges)
+                                 if badge.get("kind") == "reference" and badge.get("source") == "Wikidata"
+                                 and str(badge.get("column") or "").endswith("country")), None)
+
+        lookup = views[0] if views else {}
+        badges, country = country_of(lookup)
+        ok(f"rules 2, 3 and 7: '{question}' starts at the lookup sheet, which shows the country badged as Wikidata's",
+           lookup.get("op") == "world_join" and country is not None and len(badges) == len(lookup.get("columns") or ())
+           and "France" in {str(row[country]) for row in lookup.get("rows") or []}
+           and len({str(row[country]) for row in lookup.get("rows") or []}) > 1,
+           f"views={[(view.get('name'), view.get('op'), view.get('inputs')) for view in views]} badges={badges}")
         ok(f"rule 5: '{question}' shows no bare QID", not qids(shown), f"qids={qids(shown)}")
+        sheet = next((view for view in views if view.get("op") == "filter"), {})
+        _badges, kept = country_of(sheet)
         ok(f"rule 5: '{question}' shows France and runs the store's fold",
-           country is not None and {str(row[country]) for row in sheet.get("rows") or []} == {"France"}
+           sheet.get("inputs") == [lookup.get("name")] and kept is not None
+           and {str(row[kept]) for row in sheet.get("rows") or []} == {"France"}
            and "'France'" in str(sheet.get("label")) and "'france'" in " ".join(str(view.get("sql") or "") for view in views),
-           f"label={sheet.get('label')} rows={(sheet.get('rows') or [])[:2]}")
+           f"inputs={sheet.get('inputs')} label={sheet.get('label')} rows={(sheet.get('rows') or [])[:2]}")
         cells = [str(cell) for row in (shown.get("result") or {}).get("rows") or [] for cell in row]
         ok(f"'{question}' totals the France orders, a number beside its currency",
            "970" in cells and any(isinstance(cell, int) for row in (shown.get("result") or {}).get("rows") or [] for cell in row),

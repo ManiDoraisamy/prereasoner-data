@@ -27,17 +27,21 @@ def exact(value):
     return Decimal(str(value))
 
 
-def badged(response, source):
-    """(view, position) of the first view of ``response``'s trail with a column badged as ``source``'s (the trail names
-    and badges what the reading reads: engine/tables.py StoreNames), or (None, None)."""
+def badged(response, source, operation=None):
+    """(view, position) of the first view of ``response``'s trail with a column badged as ``source``'s, by
+    ``operation`` where one is given (the trail names and badges what the reading reads: engine/tables.py StoreNames),
+    or (None, None). A conversion's trail shows each line's rate on an exchange rates sheet ("knowledgebase lookup")
+    before the calculated sheet's converted amount ("amount × rate", CONVERTED): the converted amount is the second
+    (the trail as a person builds it, 2026-12-15; the first ECB column read was the rate after it)."""
     for view in (response or {}).get("views") or []:
         for at, record in enumerate(view.get("column_provenance") or []):
-            if isinstance(record, dict) and record.get("source") == source:
+            if isinstance(record, dict) and record.get("source") == source and operation in (None, record.get("operation")):
                 return view, at
     return None, None
 
 
 ECB = "European Central Bank"
+CONVERTED = "amount × rate"     # a converted amount's badge (engine/tables.py StoreNames), the rate's "knowledgebase lookup"
 WARN = []
 
 
@@ -251,7 +255,7 @@ def main():
     kb_value = (((rkb or {}).get("result") or {}).get("rows") or [[None]])[0][0]
     # The served trail reads each amount in euros at the knowledgebase's ECB rates, badged as the European Central
     # Bank's (the request's links reach "amount → EUR"); the response's sql is the output stage's.
-    calc, conv_i = badged(rkb, ECB)
+    calc, conv_i = badged(rkb, ECB, CONVERTED)
     ok("fx: EUR conversion is completed from knowledgebase ECB rates (USD-only sheet cannot veto)",
        bool(rkb) and not rkb.get("clarify") and exact(kb_value) > 0 and calc is not None,
        f"result={rkb}")
@@ -414,7 +418,7 @@ def main():
         europe_gbp = _retry(lambda: served(sub, wr.serve, [_EU_ORDERS], phrasing, sub))
         europe_views = (europe_gbp or {}).get("views") or []
         europe_filtered = next((view for view in europe_views if view.get("op") == "filter"), {})
-        europe_calculated, europe_at = badged(europe_gbp, ECB)
+        europe_calculated, europe_at = badged(europe_gbp, ECB, CONVERTED)
         europe_amount = (((europe_gbp or {}).get("result") or {}).get("rows") or [[None]])[0][0]
         ok(f"[{phrasing}] fx+world Europe to GBP is a conversion, not a GBP source-currency filter",
            bool(europe_gbp) and not europe_gbp.get("clarify") and not europe_gbp.get("error")
