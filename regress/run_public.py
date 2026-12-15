@@ -1088,7 +1088,8 @@ def judge_counts(base: Path, candidate: Path) -> dict:
             "wins": sum(bool(b[i]["first_right"]) and not a[i]["first_right"] for i in ids),
             "losses": sum(bool(a[i]["first_right"]) and not b[i]["first_right"] for i in ids),
             "unmarked wrong": [sum(unmarked_wrong(a[i]) for i in ids), sum(unmarked_wrong(b[i]) for i in ids)],
-            "answered": [sum(a[i].get("first") == "answer" for i in ids), sum(b[i].get("first") == "answer" for i in ids)]}
+            "answered": [sum(a[i].get("first") == "answer" for i in ids), sum(b[i].get("first") == "answer" for i in ids)],
+            "errors": [0, 0]}
 
 
 def gate_verdict(sets: dict) -> dict:
@@ -1102,11 +1103,19 @@ def gate_verdict(sets: dict) -> dict:
     p < GATE_P. A change that moves answers both ways and wins no more than it loses is churn and is not kept (review of
     2026-12-06: a rule that won 2 and lost 2 had been kept). What production serves after the owed retry is reported
     beside it (``served right``, the sets that hold it), never decided on: the retry is not repeatable."""
+    for name, held in sets.items():
+        # the rate needs each side's answered questions, and an error is no answer the rate can weigh: an unmarked wrong
+        # answer that became an error left both the wrong answers and the answered ones (1 of 10 -> 0 of 9: kept, with
+        # no answer won; the 2026-12-15 review). A set's errors are asked again, as the judge half's are, before judging.
+        if "answered" not in held or "errors" not in held:
+            raise SystemExit(f"the gate set {name} holds no count of its answered questions or its errors: read it again")
+        if any(held["errors"]):
+            raise SystemExit(f"the gate set {name} holds errors {held['errors']} (base, candidate): ask them again "
+                             "(python -m regress.run_public --run RUN --set SET --redo-errors) before judging")
     whole = all(held["questions"] == held["expected"] for held in sets.values())
     wins, losses = sum(held["wins"] for held in sets.values()), sum(held["losses"] for held in sets.values())
     before, after = sum(held["unmarked wrong"][0] for held in sets.values()), sum(held["unmarked wrong"][1] for held in sets.values())
-    # a set's answered questions: those neither refused nor erred (a set recorded without them answered every question)
-    answered = [sum(held.get("answered", [held["questions"]] * 2)[side] for held in sets.values()) for side in (0, 1)]
+    answered = [sum(held["answered"][side] for held in sets.values()) for side in (0, 1)]     # neither refused nor erred
     p = sign_test(wins, losses)
     kept = whole and after * answered[0] <= before * answered[1] and (wins > losses or wins + losses == 0)
     verdict = "an accuracy gain" if kept and wins > losses and p < GATE_P else "kept, no accuracy gain claimed" if kept else "not kept"
@@ -1130,7 +1139,7 @@ def gate(base: str, candidate: str, judge: tuple[str, str]) -> dict:
         sets[name] = {"questions": held["questions"], "expected": len(items_of(name, None, 0)[0]),
                       "right": [held[base]["right"], held[candidate]["right"]], "wins": held["wins"], "losses": held["losses"],
                       "unmarked wrong": [held[base]["unmarked wrong"], held[candidate]["unmarked wrong"]],
-                      "answered": [held[base]["answered"], held[candidate]["answered"]]}
+                      "answered": [held[base]["answered"], held[candidate]["answered"]], "errors": [held[base]["errors"], held[candidate]["errors"]]}
     reads = [Path(tag) if Path(tag).suffix == ".jsonl" else dev.ROOT / "regress" / "results" / "frozen" / tag / "progress.jsonl" for tag in judge]
     half = judge_counts(*reads)
     sets["judge half"] = {**half, "expected": len(eval_sets.fresh_judge())}

@@ -28,6 +28,7 @@ with them.
 """
 from __future__ import annotations
 
+import contextvars
 import math
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -295,7 +296,7 @@ class StockReader:
         else:
             for chunk in mine:
                 if self._remote is not None:
-                    chunk.job = self._remote.submit(self._encode_chunk, chunk)
+                    chunk.job = self._remote.submit(contextvars.copy_context().run, self._encode_chunk, chunk)   # the request's deadline
                 else:
                     chunk.job = worker().submit(lambda chunk=chunk: self._encode_chunk(chunk), at)
             for chunk in theirs:

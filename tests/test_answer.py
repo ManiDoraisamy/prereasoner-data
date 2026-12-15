@@ -1486,6 +1486,46 @@ def test_a_questions_texts_never_wait_behind_a_background_encoding_on_the_endpoi
     assert len(reader.cache) == (stock.REMOTE_CHUNKS + 2) * stock.KEEP_CHUNK + 2
 
 
+def test_every_embedding_call_sees_the_requests_deadline() -> None:
+    """The request's deadline is a ContextVar (engine/request_deadline), which a pool's thread does not inherit: the
+    embedding pool's calls and the stock reading's background chunks ran with no deadline, so a stalled call ran to its
+    own timeout past the request's (the 2026-12-15 review). Each call now runs in its caller's context."""
+    import threading
+    from engine import config as engine_config
+    from engine import llm, request_deadline
+    from engine.compute import background
+
+    seen, lock = [], threading.Lock()
+
+    def transport(texts):
+        with lock:
+            seen.append(request_deadline.remaining())
+        return np.ones((len(texts), engine_config.VECTORS_DIMENSIONS), dtype=np.float32)
+
+    held = llm.EMBED_TRANSPORT
+    llm.EMBED_TRANSPORT = transport
+    token = request_deadline.begin(5)
+    try:
+        llm.embed([f"cell {at}" for at in range(4 * llm.EMBED_TEXTS)])
+        assert len(seen) == 4 and all(left is not None and 0 < left <= 5 for left in seen), seen
+        seen.clear()
+
+        class Endpoint(FakeBackbone):
+            local = False
+
+            def encode(self, texts, *, urgent=False):
+                with lock:
+                    seen.append(request_deadline.remaining())
+                return super().encode(texts)
+
+        with background():
+            stock.StockReader(Endpoint()).encode([f"up{at} {i}" for at in range(4) for i in range(stock.KEEP_CHUNK)])
+        assert len(seen) == 4 and all(left is not None and 0 < left <= 5 for left in seen), seen
+    finally:
+        request_deadline.end(token)
+        llm.EMBED_TRANSPORT = held
+
+
 def test_a_questions_texts_go_to_the_endpoint_as_small_calls_at_once() -> None:
     """A call's time grows with its texts, so a question's own texts (engine/llm.py embed(urgent=True)) are spread over
     the urgent lane's calls, EMBED_URGENT_TEXTS at least and EMBED_TEXTS at most a call, and come back in their order;
@@ -1613,7 +1653,7 @@ def test_a_texts_vector_is_computed_at_one_shape_whatever_is_read_beside_it() ->
 
 TESTS = [
     test_a_questions_texts_never_wait_behind_a_background_encoding_on_the_endpoint,
-    test_a_questions_texts_go_to_the_endpoint_as_small_calls_at_once,
+    test_every_embedding_call_sees_the_requests_deadline, test_a_questions_texts_go_to_the_endpoint_as_small_calls_at_once,
     test_the_model_worker_runs_on_the_threads_its_process_set,
     test_the_reading_and_the_choice_read_a_small_workbook_whole,
     test_a_workbook_too_large_to_show_whole_is_shown_in_the_columns_its_readings_read,

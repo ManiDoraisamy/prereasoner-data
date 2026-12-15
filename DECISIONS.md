@@ -16,7 +16,11 @@ as a share of the questions a change answers, tested against the measured noise.
   over the four sets together, no larger a share of the questions it answers (neither refused nor erred; on the judge
   half, its first answers) than the base's; and more first answers won than lost, or none moved. `compare` and
   `judge_counts` report each side's answered questions, and the gate's record each side's share
-  (`tests/test_keep_gate.py`).
+  (`tests/test_keep_gate.py`). A set holding an error, on either side, is asked again before it is judged
+  (`--redo-errors`), as the judge half's served errors are, and a set with no answered count is refused: an unmarked
+  wrong answer that became an error left both counts, so 1 of 10 became 0 of 9 and was kept with nothing won (the
+  outside review of 2026-12-15, which found no error in the gate sets read on 2026-12-14, so no verdict of that day
+  moves).
 - **The noise:** asked afresh, with no recorded answer, the release's three gate sets (1,664 questions, release
   6ea9e646 against its own recorded run `gate-lk`, $2.29) moved no answer and no mark. The Decisions API answers a body
   it has answered before as it did, so asking again adds no noise; the noise the gate meets is in the bodies a change

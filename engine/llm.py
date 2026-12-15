@@ -34,6 +34,7 @@ question, a cell, or a reply (engine/request_timing.py rules).
 """
 from __future__ import annotations
 
+import contextvars
 import gzip
 import hashlib
 import json
@@ -253,7 +254,7 @@ def _post_decisions(payload: bytes) -> dict:
     result = _post_developer(DECISIONS_ENDPOINT, payload, DECISIONS_TIMEOUT_SECONDS, DECISIONS_ATTEMPTS, "Decisions")
     try:
         return {"answers": result["answers"], "tokens": int((result.get("usage") or {}).get("total_input_tokens") or 0)}
-    except (KeyError, TypeError, ValueError) as exc:
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError) as exc:
         raise LLMUnavailable(f"Decisions call failed ({type(exc).__name__})") from None
 
 
@@ -341,7 +342,10 @@ def embed(texts: list[str], *, urgent: bool = False):
         return np.zeros((0, config.VECTORS_DIMENSIONS), np.float32)
     size = min(EMBED_TEXTS, max(EMBED_URGENT_TEXTS, math.ceil(len(distinct) / EMBED_URGENT_CONCURRENT))) if urgent else EMBED_TEXTS
     calls = [distinct[start:start + size] for start in range(0, len(distinct), size)]
-    parts = list(_embed_pool(urgent).map(EMBED_TRANSPORT, calls)) if len(calls) > 1 else [EMBED_TRANSPORT(calls[0])]
+    # each call runs in its caller's context, so a worker thread sees the request's deadline (engine/request_deadline:
+    # a ContextVar, which a pool's thread does not inherit; a stalled call ran to its own timeout past the request's)
+    jobs = [_embed_pool(urgent).submit(contextvars.copy_context().run, EMBED_TRANSPORT, call) for call in calls] if len(calls) > 1 else []
+    parts = [job.result() for job in jobs] if jobs else [EMBED_TRANSPORT(calls[0])]
     vectors = np.concatenate(parts).astype(np.float32)
     vectors /= np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-12)
     row = {text: at for at, text in enumerate(distinct)}
@@ -447,24 +451,39 @@ def _probability(name: str, value) -> float:
     return float(value)
 
 
+def _tokens(value) -> int:
+    """The input tokens a Decisions answer billed: a whole number of none or more, else the call is unanswered (an
+    infinite count raised OverflowError, where ``decide`` promises LLMUnavailable alone)."""
+    value = 0 if value is None else value
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+        raise LLMUnavailable(f"Decisions answer bills {value!r} tokens")
+    return int(value)
+
+
 def decide(state: dict, questions: dict) -> Decision:
     """One closed-choice call: ``questions`` maps a name to {"instructions", "criteria": {option: description}}.
     Returns each question's probabilities over exactly its options. Raises LLMUnavailable and nothing else, and counts
-    each call it leaves unanswered (``unanswered``)."""
+    each call it leaves unanswered (``unanswered``): an answer whose envelope is no object where one is expected (a
+    list raised AttributeError) is one."""
     try:
         payload = decisions_payload(state, questions)
         answer = DECISIONS_TRANSPORT(payload)
+        answers = answer.get("answers") if isinstance(answer, dict) else None
+        if not isinstance(answers, dict):
+            raise LLMUnavailable("Decisions answer holds no answers")
         fields = {}
         for name, question in questions.items():
-            probabilities = ((answer.get("answers") or {}).get(name) or {}).get("probabilities")
+            entry = answers.get(name)
+            probabilities = entry.get("probabilities") if isinstance(entry, dict) else None
             if not isinstance(probabilities, dict) or set(probabilities) != set(question["criteria"]):
                 raise LLMUnavailable(f"Decisions answer for {name} does not hold its options")
             fields[name] = {option: _probability(name, value) for option, value in probabilities.items()}
+        tokens = _tokens(answer.get("tokens"))
     except LLMUnavailable:
         with _UNANSWERED_LOCK:
             _UNANSWERED[0] += 1
         raise
-    return Decision(fields, int(answer.get("tokens") or 0))
+    return Decision(fields, tokens)
 
 def _client():
     """The process's one Vertex AI client. Its credentials are read on its first request."""

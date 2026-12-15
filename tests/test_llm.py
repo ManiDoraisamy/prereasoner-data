@@ -104,6 +104,23 @@ def test_a_decision_holding_no_probability_is_unanswered():
     with patch.object(llm, "DECISIONS_TRANSPORT", lambda payload: {"answers": {"reading": {"probabilities": {"r00": 1, "none": 0}}}}), \
             patch.object(config, "DECISIONS_MODEL", "gemini-decision-1"):
         assert llm.decide({"question": "q"}, question).fields == {"reading": {"r00": 1.0, "none": 0.0}}
+    # The envelope too (the 2026-12-15 review): a list where an object is expected raised AttributeError, and an
+    # infinite token count OverflowError. Each is an unanswered call, counted.
+    good = {"r00": 0.9, "none": 0.1}
+    for answer in ([], {"answers": []}, {"answers": {"reading": []}}, {"answers": {"reading": {"probabilities": [0.9, 0.1]}}},
+                   {"answers": {"reading": {"probabilities": good}}, "tokens": float("inf")},
+                   {"answers": {"reading": {"probabilities": good}}, "tokens": -3}, None):
+        before = llm.unanswered()
+        with patch.object(llm, "DECISIONS_TRANSPORT", lambda payload, a=answer: a), \
+                patch.object(config, "DECISIONS_MODEL", "gemini-decision-1"):
+            _unavailable(lambda: llm.decide({"question": "q"}, question))
+        assert llm.unanswered() == before + 1, answer
+    with patch.object(llm, "DECISIONS_TRANSPORT", lambda payload: {"answers": {"reading": {"probabilities": good}}, "tokens": 412.0}), \
+            patch.object(config, "DECISIONS_MODEL", "gemini-decision-1"):
+        assert llm.decide({"question": "q"}, question).tokens == 412
+    # the endpoint's own reading of its body: an infinite usage count is one outage too
+    with patch.object(llm, "_post_developer", lambda *args: {"answers": {}, "usage": {"total_input_tokens": float("inf")}}):
+        _unavailable(lambda: llm._post_decisions(b"{}"))
 
 
 def test_a_decision_sends_one_sorted_body_and_returns_each_questions_options():

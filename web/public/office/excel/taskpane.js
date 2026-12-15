@@ -5,7 +5,7 @@ import {firebaseConfig} from '../../lib/config.js';
 import {readActiveSheet, readWorkbook, readWorkbookSchema, workbookKey} from './host.js';
 import {credentialForDialog} from './auth-bridge.js';
 import {explainMicrosoftAuthError} from './auth-errors.js';
-import {streamResponse} from './turn-bridge.js';
+import {finishFromTrace, streamResponse, traceStart} from './turn-bridge.js';
 
 const app = initializeApp(firebaseConfig, 'prereasoner-excel');
 const auth = getAuth(app);
@@ -43,8 +43,8 @@ function token() {
 }
 
 // `answered`: HTTP statuses the caller handles itself; their body comes back with its `status`. A failed request's
-// error says whether it ends its turn (`ends`, renderer.endingFailure): the chat service's own refusal does; any other
-// failure leaves a chat turn to its live trace (finishedFromTrace).
+// error says whether it ends its turn (`ends`, renderer.endingFailure): the chat service's own error does; any other
+// failure leaves a chat turn to its live trace while the trace shows it began (turn-bridge.js finishFromTrace).
 async function api(path, body, answered = []) {
   const response = await fetch(path, {
     method: 'POST', headers: {'Content-Type': 'application/json', Authorization: `Bearer ${await token()}`},
@@ -58,14 +58,6 @@ async function api(path, body, answered = []) {
     throw failure;
   }
   return data || {};
-}
-
-// A chat request that failed without ending its turn: Firebase Hosting ends a request at 60 s while the turn runs on,
-// and the chat service ends it on the live trace with the answer or its error (a first question on a large workbook
-// took 70 s and was shown as failed while its answer was stored). Errors raised before any request was answered end
-// the turn as before.
-function finishedFromTrace(error) {
-  return error.ends === false || error instanceof TypeError || /timed out|network|failed to fetch/i.test(error.message);
 }
 
 // Upload once (2026-10-02): the workbook goes to the conversation before its first question and when it
@@ -207,6 +199,7 @@ function awaitStream(turnId, onLive) {
   let unsubscribe = () => unsubs.splice(0).forEach(stop => stop());
   let timer;
   let cancel;
+  const start = traceStart();                             // the turn's first status: it began (finishFromTrace)
   const promise = new Promise((resolve, reject) => {
     const base = ref(database, `runs/${auth.currentUser.uid}/${turnId}`);
     const finishIfReady = () => {
@@ -217,6 +210,7 @@ function awaitStream(turnId, onLive) {
     unsubs.push(onValue(base, snapshot => {
       const run = snapshot.val() || {};
       latestTurn = run;
+      if (run.status) start.see();
       const calls = run.calls && typeof run.calls === 'object' ? Object.values(run.calls) : [];
       for (const call of calls) {
         if (!call?.jobId || watchedJobs.has(call.jobId)) continue;
@@ -239,7 +233,7 @@ function awaitStream(turnId, onLive) {
     timer = setTimeout(() => { unsubscribe(); reject(new Error('The analysis is taking longer than expected. You can try again.')); }, 240000);
   });
   cancel = () => { clearTimeout(timer); unsubscribe(); };
-  return {promise, cancel};
+  return {promise, cancel, begun: ms => start.within(ms)};
 }
 
 // Retry (engine/retry.py: Gemini 4 Neon writes the query): the turn's question asked again with retry, in the
@@ -265,8 +259,7 @@ async function retryTurn(turn) {
         turnId
       }, [409]);
     } catch (error) {
-      if (!finishedFromTrace(error)) throw error;
-      response = await stream.promise;
+      response = await finishFromTrace(error, stream, renderer.TRACE_START_MS);
     }
     if (response && response.reply && !response.error) {
       retried = {reply: response.reply, check: renderer.turnCheck(response.traces), reasoning: mapReasoning(response)};
@@ -340,9 +333,9 @@ async function ask(question) {
         state.sourceHash = '';
         await syncWorkbook(question, workbook.tables, print);
         response = await chat();
-      } else if (finishedFromTrace(error)) {
-        response = await streamResult.promise;
-      } else { streamResult.cancel(); throw error; }
+      } else {
+        try { response = await finishFromTrace(error, streamResult, renderer.TRACE_START_MS); } catch (failure) { streamResult.cancel(); throw failure; }
+      }
     }
     streamResult.cancel();
     if (response.error) throw new Error(response.error);

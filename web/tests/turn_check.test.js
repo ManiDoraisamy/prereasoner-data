@@ -132,15 +132,23 @@ const traces = [
 assert.strictEqual(R.turnCheck(traces).level, 'very_likely_wrong');
 assert.strictEqual(R.turnCheck([{jobId: 't_0', engine: {}}]), null);
 
-// A failed chat request ends its turn only when the chat service refused it (a 4xx with its JSON error); any other
-// failure leaves the turn to its live trace: Firebase Hosting answers its own page at its 60 s cut while the turn runs
-// on (a first question on a large workbook took 70 s and Excel showed it failed while its answer was stored).
+// A failed chat request ends its turn when its body names the chat service's own error, at any status: the service
+// answers every failure so and ends the turn's live trace with the same error (its JSON 503 comes before any trace
+// exists, and Excel then listened 240 s for a turn that never began). Any other failure is left to the trace while the
+// trace shows the turn began: Firebase Hosting answers its own page at its 60 s cut while the turn runs on.
 assert.strictEqual(R.endingFailure(413, {error: 'request too large'}), 'request too large');
 assert.strictEqual(R.endingFailure(401, {error: 'sign in required'}), 'sign in required');
+assert.strictEqual(R.endingFailure(503, {error: 'assistant processing is unavailable for this request'}),
+  'assistant processing is unavailable for this request', "the chat service's 503, before the turn's trace exists");
+assert.strictEqual(R.endingFailure(504, {error: 'chat request timed out'}), 'chat request timed out',
+  'its own time limit: it ends the trace with the same error');
 assert.strictEqual(R.endingFailure(504, null), null, "a gateway's page at its time limit");
-assert.strictEqual(R.endingFailure(504, {error: 'chat request timed out'}), null, 'a 5xx: the trace ends the turn');
+assert.strictEqual(R.endingFailure(503, null), null, "Cloud Run's page with no instance");
 assert.strictEqual(R.endingFailure(502, {}), null);
+assert.strictEqual(R.endingFailure(504, {error: {code: 504, message: 'Gateway Timeout'}}), null, "a gateway's JSON is not the service's error");
 assert.strictEqual(R.endingFailure(404, null), null, 'a 4xx without the service\'s own error');
 assert.strictEqual(R.endingFailure(400, {error: ''}), null);
+assert.strictEqual(R.endingFailure(200, {error: 'x'}), null, 'an answered request is no failure');
+assert.ok(R.TRACE_START_MS > 0 && R.TRACE_START_MS <= 30000, 'a turn that never began is failed within seconds');
 
 console.log('turn check: ok');

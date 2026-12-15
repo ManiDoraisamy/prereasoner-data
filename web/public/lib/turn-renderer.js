@@ -448,14 +448,21 @@
     return line.length > 160 ? line.slice(0, 157) + '...' : line;
   }
 
-  // Whether a failed chat request ends its turn: only the chat service's own refusal does, a 4xx whose JSON body names
-  // its error (orchestrator/server.py: a request it will not run, answered before the turn starts on its live trace).
-  // Any other failure (no response, a gateway's own page at its time limit: Firebase Hosting ends a request at 60 s, a
-  // 5xx) leaves the turn to its live trace, which the chat service ends with the answer or its error. Returns the error
-  // that ends the turn, or null.
+  // Whether a failed chat request ends its turn: a body naming the chat service's own error does, at any status
+  // (orchestrator/server.py answers every failure so, and once a turn's live trace exists it ends the trace with the
+  // same error: its JSON 503 before the trace exists, its 504 at its own time limit). Any other failure (no response,
+  // a gateway's own page: Firebase Hosting ends a request at 60 s while the turn runs on, Cloud Run's 503 or 429 with
+  // no instance) is left to the live trace for as long as the trace shows the turn began (finishFromTrace in the
+  // Excel pane, the web page's TRACE_START_MS). Returns the error that ends the turn, or null.
+  // How long a chat request that failed without the chat service's own error waits for its turn's live trace to show
+  // the turn began. The chat service writes the turn's first status before any work (orchestrator/server.py), so a turn
+  // that began shows it within a second or two of the request; one that never began (Cloud Run's 503 or 429 with no
+  // instance) never shows it, and the client says the request failed.
+  var TRACE_START_MS = 10000;
+
   function endingFailure(status, body) {
     var error = body && typeof body === 'object' ? body.error : null;
-    return status >= 400 && status < 500 && typeof error === 'string' && error ? error : null;
+    return status >= 400 && typeof error === 'string' && error ? error : null;
   }
 
   // A turn after its retry came back. ``turn``: {reply, check} as shown. ``retried``: the chat's answer to the same
@@ -525,6 +532,7 @@
     renderAssistantTurn: renderAssistantTurn,
     renderCheck: renderCheck,
     endingFailure: endingFailure,
+    TRACE_START_MS: TRACE_START_MS,
     turnCheck: turnCheck,
     renderExecutionBadge: renderExecutionBadge,
     renderMarkdown: renderMarkdown,

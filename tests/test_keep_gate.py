@@ -10,7 +10,8 @@ import regress.run_public as public
 
 
 def held(wins, losses, before, after, questions=100, expected=100):
-    return {"questions": questions, "expected": expected, "wins": wins, "losses": losses, "unmarked wrong": [before, after]}
+    return {"questions": questions, "expected": expected, "wins": wins, "losses": losses, "unmarked wrong": [before, after],
+            "answered": [questions, questions], "errors": [0, 0]}
 
 
 def test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept():
@@ -35,7 +36,29 @@ def test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered():
     verdict = public.gate_verdict({"a": well_marked})
     assert verdict["verdict"] == "an accuracy gain" and verdict["answered"] == [262, 368], verdict
     assert verdict["unmarked wrong share"] == [round(29 / 262, 4), round(38 / 368, 4)], verdict
-    assert public.gate_verdict({"a": held(5, 1, 40, 41)})["verdict"] == "not kept"     # no answered counts: the count itself
+    assert public.gate_verdict({"a": held(5, 1, 40, 41)})["verdict"] == "not kept"     # equal answered: the count itself
+
+
+def test_an_error_is_no_answer_the_rate_can_weigh():
+    """The 2026-12-15 review: an unmarked wrong answer that became an error left both the wrong answers and the answered
+    ones, so 1 of 10 became 0 of 9 and a change that won nothing was kept. A set holding an error, on either side, is
+    asked again before judging, as the judge half's served errors are; a set with no answered count is refused."""
+    erred = {**held(0, 0, 1, 0, questions=10, expected=10), "answered": [10, 9], "errors": [0, 1]}
+    for sets in ({"a": erred}, {"a": {**erred, "answered": [9, 10], "unmarked wrong": [0, 1], "errors": [1, 0]}}):
+        try:
+            public.gate_verdict(sets)
+        except SystemExit as refused:
+            assert "errors" in str(refused) and "--redo-errors" in str(refused), refused
+        else:
+            raise AssertionError("a set holding an error was judged")
+    unrecorded = {key: value for key, value in held(1, 0, 4, 4).items() if key != "answered"}
+    try:
+        public.gate_verdict({"a": unrecorded})
+    except SystemExit as refused:
+        assert "answered" in str(refused), refused
+    else:
+        raise AssertionError("a set with no answered count was judged on its question count")
+    assert public.gate_verdict({"a": {**erred, "answered": [10, 10], "errors": [0, 0]}})["verdict"] == "kept, no accuracy gain claimed"
 
 
 def test_a_level_change_is_kept_without_claiming_a_gain():
@@ -285,7 +308,7 @@ def test_the_own_sets_stage_map_takes_each_miss_at_its_first_losing_stage():
     assert counts["right"] == 1 and counts["unmeasured"] == 1 and sum(counts.values()) == 6
 
 
-TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins, test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered,
+TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins, test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered, test_an_error_is_no_answer_the_rate_can_weigh,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
          test_the_judge_half_is_counted_from_two_reads, test_a_judge_read_holding_a_served_error_is_not_judged,
          test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,

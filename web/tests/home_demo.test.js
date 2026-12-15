@@ -383,3 +383,9 @@ assert(/function clearDemoQuestion\(\)\{ if\(\$\('q'\)\.value===DEMO_Q\)/.test(h
   'the demo question must be cleared only while the box still holds it');
 assert(html.includes('if(isSample)clearDemoQuestion();') && html.includes('isSample=false;clearDemoQuestion();'),
   'both ways a user file replaces the sample must clear the demo question');
+// A chat request that failed without the chat service's own error is left to the turn's live trace only while the
+// trace shows the turn began: Cloud Run's 503 or 429 with no instance starts no turn, and the page failed it only at
+// its 180 s safety net (turn-renderer.js TRACE_START_MS, the same wait as the Excel pane's).
+assert(wb.includes("onStatus:st=>{ began=true; if(!live())return;"), 'the turn trace marks the turn begun at its first status');
+assert(/else if\(!began\) setTimeout\(\(\)=>\{ if\(live\(\)&&!began\) fail\('the assistant did not respond — please try again'\); \}, window\.PrereasonerTurnRenderer\.TRACE_START_MS\);/.test(wb),
+  'a failed request whose turn never began fails within the trace-start wait');

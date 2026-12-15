@@ -1136,6 +1136,7 @@ async function startTurn(){
   catch(e){ if(RUN===myRun) fail('sign-in required to run on your data: '+(e&&e.message||e)); return; }
   const uid=window.__uid;
   const streaming=!!(uid&&window.subscribeTurn);
+  let began=false;                                            // the live trace showed the turn's first status
   const turnId=(crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2));
   const parseBody=async r=>{ try{ if(!r)return null; const t=await r.text();
     const j=t.trim().charAt(0)==='{'?JSON.parse(t):null;
@@ -1160,7 +1161,7 @@ async function startTurn(){
   // Gemini loop can exceed that, so the answer often lands on RTDB after the HTTP call has already given up.
   if(streaming){
     UNSUB=window.subscribeTurn(uid,turnId,{
-      onStatus:st=>{ if(!live())return; if(st==='done') markTurnDone(); if(st==='error') fail('the assistant hit an error'); },
+      onStatus:st=>{ began=true; if(!live())return; if(st==='done') markTurnDone(); if(st==='error') fail('the assistant hit an error'); },
       onCall:(k,c)=>{ if(!live()||!c||!c.jobId||SEEN_CALL.has(c.jobId))return; SEEN_CALL.add(c.jobId); addCall(uid,c); },
       onReply:t=>{ if(RUN!==myRun)return; if(t!=null){REPLY=t;} if(!SETTLED)renderRail(); },   // ""=a tool round reclaimed its streamed preamble
       onConversation:cid=>{ if(RUN===myRun) setConversation(cid); },   // stable conversation id -> persist + reflect in the URL
@@ -1173,7 +1174,11 @@ async function startTurn(){
   httpPromise.then(j=>{ if(RUN!==myRun||REVISED)return;       // a body later than the retry's answer has nothing to add
     if(j&&j.conversation_id) setConversation(j.conversation_id);
     if(j&&Array.isArray(j.history)){ HISTORY=revisedTranscript(j.history); HTTPHIST=true; }
-    if(!j){ if(!streaming&&!SETTLED) fail('the assistant did not respond — please try again'); return; }
+    // A request that failed without the chat service's own error is left to the live trace only while the trace
+    // shows the turn began (turn-renderer.js TRACE_START_MS): Cloud Run's 503 or 429 with no instance starts no turn.
+    if(!j){ if(!streaming){ if(!SETTLED) fail('the assistant did not respond — please try again'); }
+      else if(!began) setTimeout(()=>{ if(live()&&!began) fail('the assistant did not respond — please try again'); }, window.PrereasonerTurnRenderer.TRACE_START_MS);
+      return; }
     const shared=window.PrereasonerTurnRenderer, check=shared&&shared.turnCheck?shared.turnCheck(j.traces):null;
     if(check&&!RETRYING&&!OWED){ CHECK=check; if(SETTLED){ renderRail(); saveConvState(); } }   // never over a retry's outcome
     if(Array.isArray(j.traces)) j.traces.forEach(t=>{ const engine=t.engine||{};

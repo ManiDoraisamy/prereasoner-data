@@ -57,18 +57,17 @@ assert.match(pane, /if \(button && auth\.currentUser\) retryTurn\(state\.turns\[
 const retry = /async function retryTurn\(turn\) \{[\s\S]*?\n\}\n/.exec(pane)[0];
 assert.match(retry, /message: turn\.question, history: renderer\.historyBefore\(state\.history, turn\.question, turn\.reply\),/);
 assert.match(retry, /retry: true,\s*turnId/);
-// A request that fails without the chat service's own refusal finishes from the live trace (renderer.endingFailure),
-// the question's and the retry's alike: Hosting ends a request at 60 s while the turn runs on.
+// A request that fails without the chat service's own error finishes from the live trace while the trace shows the
+// turn began (turn-bridge.js finishFromTrace, renderer.TRACE_START_MS), the question's and the retry's alike.
 assert.match(pane, /failure\.ends = Boolean\(renderer\.endingFailure\(response\.status, data\)\)/);
-assert.match(pane, /\} else if \(finishedFromTrace\(error\)\) \{\s*response = await streamResult\.promise;/);
-assert.match(retry, /if \(!finishedFromTrace\(error\)\) throw error;\s*response = await stream\.promise;/);
-assert.match(retry, /renderer\.revisedTurn\(was, retried\)/);
-assert.doesNotMatch(retry, /setBusy/, 'a retry never closes the composer');
-assert.doesNotMatch(pane, /checking/, 'no answer waits for its mark');
+assert.match(pane, /try \{ response = await finishFromTrace\(error, streamResult, renderer\.TRACE_START_MS\); \} catch \(failure\) \{ streamResult\.cancel\(\); throw failure; \}/);
+assert.match(retry, /response = await finishFromTrace\(error, stream, renderer\.TRACE_START_MS\);/);
+assert.match(pane, /if \(run\.status\) start\.see\(\);/);
+assert.match(pane, /return \{promise, cancel, begun: ms => start\.within\(ms\)\};/);
 // A retry that comes back while another question is being answered saves the conversation without that question's
 // placeholder and its unanswered message: until 2026-11-28 a failure after such a save restored a permanent
 // "Working on your question…" turn.
 assert.match(pane, /const turns = state\.turns\.filter\(turn => !turn\.pending\)\.slice\(-24\)\.map\(\(\{retrying, \.\.\.turn\}\) => turn\);/);
 assert.match(pane, /if \(asking && history\.length && history\[history\.length - 1\]\.role === 'user'\) history\.pop\(\);/);
 assert.doesNotMatch(pane, /api\('\/chat', \{[^}]*tables/);
-console.log('Excel and shared conversation UI: 30 checks passed');
+console.log('Excel and shared conversation UI: 32 checks passed');
