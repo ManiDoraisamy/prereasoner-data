@@ -15,6 +15,7 @@ from engine.calculations.registry import (
     calculation_clarify,
     composed_plans_for,
     detect_calculations,
+    unserved,
 )
 
 __all__ = [
@@ -30,4 +31,5 @@ __all__ = [
     "composed_plans_for",
     "describe_computation",
     "detect_calculations",
+    "unserved",
 ]

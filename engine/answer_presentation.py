@@ -299,11 +299,13 @@ def readable_scalar(value: Any, money: bool) -> str:
 
 def output_currency(shaped: dict[str, Any]) -> str:
     """The ISO code the engine verified the answer is in: a satisfied currency calculation that
-    converted the rows into it or found them already in it. A bare "70401" for a converted total
-    named no currency at all (Chrome pass, 2026-09-30)."""
+    converted the rows into it or found them already in it, or a partial one that converted those a
+    rate reached. A bare "70401" for a converted total named no currency at all (Chrome pass,
+    2026-09-30)."""
+    from engine.calculations.registry import SERVED
     for calculation in shaped.get("calculations") or ():
         if (isinstance(calculation, dict) and calculation.get("specification") == "currency"
-                and calculation.get("status") == "satisfied"
+                and calculation.get("status") in SERVED
                 and calculation.get("realization") in ("converted", "identity")):
             target = str(calculation.get("target") or "").strip().upper()
             if re.fullmatch(r"[A-Z]{3}", target):

@@ -5,6 +5,31 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A conversion some amounts had no rate for is served partial, every column that left lines out named (2026-12-14, 2026-12-15)
+
+A total "in CAD" over amounts some of which no rate reached (a currency the knowledgebase holds no rate for, a day
+after the last rate) left those amounts out in silence, and its record said "each amount is read in CAD at its
+exchange rate".
+
+- **Each line's day is the compiled workbook's** (`engine/knowledge_bridges.py` `dated_column`; C1/C2). A column
+  the request's schema called a date only when every cell was ISO missed a sheet's "02/07/2022", and one "TBD" in a
+  column of ISO days converted every line at the as-of day's rate.
+- **What a conversion leaves out is said, and the answer is served.** `engine/program/connected.py` `unmatched`
+  counts a conversion's lines no rate reached, as it counts a place's or an entity's lines its link matched nothing
+  on. A conversion counts only the lines the answer reads (`_read_mask`; V6): an amount on a line the conditions pass
+  by is no amount left out. The conversion's record is then `partial` (`engine/tables.py` `converted`), served with
+  those lines named (`engine/calculations/registry.py` `SERVED`, `unserved`) and never asked back.
+- **Every column is counted** (W3, the outside review of 2026-12-15). `unmatched` returned the first column that
+  left a line out, and `converted` read only that one. A breakdown by a country one city reached nothing on hid
+  the two amounts no rate reached, and was certified whole: "France 225", satisfied. `unmatched` now counts every
+  such column, whatever its kind and wherever it stands:
+  - The lines left out are counted once (`rows`), of the lines with a filled cell in any of those columns (`of`).
+  - `columns` lists each column with its kind and its own count. The response keeps its shape, so the chat
+    service and stored conversations read it as before.
+  - Each reader takes its own kind: the conversion reads its own columns.
+  - The class is tested in `tests/test_connected.py`: each pair of kinds, both column orders, a total and a
+    breakdown.
+
 ## The keep gate weighs unmarked wrong answers as a share of the questions answered (owner, 2026-12-14)
 
 The keep gate counted unmarked wrong answers. As a count, refusing a file scored better than answering it: on

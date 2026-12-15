@@ -251,19 +251,50 @@ def test_a_money_column_reads_in_the_target_currency_on_the_as_of_day() -> None:
 
 
 def test_a_date_columns_rates_are_loaded_for_the_days_its_cells_are_read_as() -> None:
-    """A conversion joins each line's rate on the day the catalog reads its date cell as, a date-time's day included,
-    so the request's database must hold the rates of those days: matched whole, a column of date-times ("2022-07-02
-    23:02:00") named no day, only the as-of day's rates were loaded and its lines fell out of every conversion (messy21,
-    2026-12-13: "how much did we make in rupees" summed 124,219 where its rupee lines alone hold 4.3 million)."""
-    from engine.knowledge_bridges import named_days
-    from engine.program.semantics import cell_day
-    from engine.sheet.grid import read_cell
-    rows = [["2022-07-02 23:02:00", "inr"], ["2022-07-03T09:30:00Z", "usd"], ["2022-07-04", "eur"], [None, "gbp"], ["", "usd"],
-            ["2022-07-05T23:30:00-05:00"], []]
-    days = named_days(rows, 0)
-    assert days == {"2022-07-02", "2022-07-03", "2022-07-04", "2022-07-05"}, days
-    assert all(cell_day(read_cell(0, 0, row[0], None, False)) in days for row in rows if row and row[0])
-    print("  PASS  a date column's rates are loaded for the days its cells are read as, a date-time's day included")
+    """A conversion joins each line's rate on the day the compiled workbook reads its date cell as, so the request's
+    links take the date column and its days from the compiled table (engine/knowledge_bridges.py dated_column), not from
+    the request schema's ISO test: a column written "11/17/2026", or ISO days with one "TBD", was no date there, and every
+    line converted at the as-of day's rate (C2, 2026-12-14). A date-time's day is its day (messy21, 2026-12-13: matched
+    whole, "2022-07-02 23:02:00" named no day and its lines fell out of every conversion). Each line then converts at
+    its own day's rate, and a line whose currency has no rate that day is left out and named (C1)."""
+    from engine.knowledge_bridges import dated_column
+    from engine.program.connected import CONVERTED, unmatched
+    from engine.program.language import Agg, Col
+    from engine.program.names import SUM
+
+    def orders(dates):
+        return {"name": "orders", "columns": ["Customer", "Date", "Amount", "Currency"],
+                "rows": [[row[0], day, row[2], row[3]] for row, day in zip(ORDERS["rows"], dates)]}
+
+    _use_fake_reader()
+    us = ["11/17/2026", "11/18/2026", "11/17/2026", "11/18/2026", "11/17/2026"]
+    for dates, read in ((us, ["2026-11-17", "2026-11-18", "2026-11-17", "2026-11-18", "2026-11-17"]),
+                        (["2026-11-17", "2026-11-18", "TBD", "2026-11-18", "2026-11-17"], ["2026-11-17", "2026-11-18", None, "2026-11-18", "2026-11-17"]),
+                        (["2026-11-17 23:02:00", "2026-11-18T09:30:00Z", "2026-11-17", "2026-11-18", "2026-11-17"], None)):
+        tables = normalize_tables([orders(dates), CUSTOMERS])
+        _key, prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
+        position, days = dated_column(prepared.catalog, "orders", orders(dates)["columns"])
+        assert (position, days) == (1, {"2026-11-17", "2026-11-18"}), (dates, position, days)
+        if read is not None:
+            assert prepared.catalog.table("t0").days[1] == read, prepared.catalog.table("t0").days[1]
+        schema, _colidx, _tables = TableQuery.schema(TableQuery.__new__(TableQuery), tables, [])
+        if dates is us:     # the observed reason: the schema calls no column of these a date
+            assert not any(column["is_date"] for column in schema if column["table"] == "orders"), schema
+    tables = normalize_tables([orders(us), CUSTOMERS])
+    assert dated_column(_with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(normalize_tables([ORDERS, CUSTOMERS])))[1].catalog,
+                        "orders", ORDERS["columns"]) == (None, set()), "a table with no date column converts at the as-of day"
+    dated = MoneyLink("orders", 3, 1, (2,), ("rate_to_gbp", "rate_to_usd"), AS_OF)
+    links = RequestLinks({"orders": tuple(orders(us)["columns"]), "customers": tuple(CUSTOMERS["columns"])}, (), (), (), (dated,))
+    with scratch_database() as database:
+        _knowledgebase(database)
+        key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
+        _connected_key, usd = connected_workbook(key, plain, links, database.connection, "USD")
+    names = _names(usd.catalog)
+    _, amounts = _column(usd.catalog, f"Amount{ARROW}USD")
+    assert amounts == [100.0, 55.0, None, 20.1, 10.0], "each line at its own day's rate: EUR 1.0 on the 17th, 1.1 on the 18th"
+    missed = unmatched(usd.catalog, Agg(SUM, Col("t0", names.index(f"Amount{ARROW}USD")), "t0", ()))
+    assert missed is not None and missed["entity"] == CONVERTED and missed["names"] == ["JPY"] and (missed["rows"], missed["of"]) == (1, 5), missed
+    print("  PASS  a conversion dates each line as the compiled workbook reads its date cell, and names a line no rate reached")
 
 
 def test_a_sheet_that_states_its_rates_is_read_at_its_own_rates() -> None:
@@ -285,6 +316,46 @@ def test_a_sheet_that_states_its_rates_is_read_at_its_own_rates() -> None:
     _, dollars = _column(cad.catalog, f"Amount{ARROW}CAD")
     assert dollars == [150.0, 75.0, None, None, 15.0], dollars     # JPY has no rate on the sheet
     assert conversion_targets(_links(money=(partial,))) == ["CAD"]
+    # an amount no rate reaches is left out of a total in the target, and the answer says which (C1, 2026-12-14: the
+    # total and its record said nothing, "each amount is read in CAD at its exchange rate")
+    from engine.program.connected import CONVERTED, unmatched
+    from engine.program.language import Agg, Col
+    from engine.program.names import SUM
+    from engine.tables import converted
+    names = _names(cad.catalog)
+    total = Agg(SUM, Col("t0", names.index(f"Amount{ARROW}CAD")), "t0", ())
+    missed = unmatched(cad.catalog, total)
+    assert missed is not None and missed["entity"] == CONVERTED and (missed["rows"], missed["of"]) == (2, 5), missed
+    assert missed["column"] == "Amount" and missed["names"] == ["JPY"], "a line no rate reached is named by its currency code"
+    assert unmatched(cad.catalog, Agg(SUM, Col("t0", names.index("Amount")), "t0", ())) is None, "the amounts as written leave none out"
+    row = {"specification": "currency", "operation": "convert", "target": "CAD"}
+    import engine.tables as tables_module
+    held = tables_module.read_units
+    tables_module.read_units = lambda query, catalog: frozenset({"CAD"})
+    try:
+        partly = converted(row, None, cad.catalog, missed)
+        assert partly["reason"].endswith("2 of 5 had no rate and are left out")
+        whole = converted(row, None, cad.catalog)
+        assert whole["reason"] == "each amount is read in CAD at its exchange rate"
+    finally:
+        tables_module.read_units = held
+    # V6 (the 2026-12-15 review): a conversion that left amounts out is partial, not satisfied, and is still served with
+    # its currency and the lines it left out named, never asked back; one that left none out is satisfied
+    from engine.answer_presentation import output_currency
+    from engine.calculations import unserved
+    assert (partly["status"], whole["status"]) == ("partial", "satisfied"), (partly, whole)
+    assert not unserved(partly) and not unserved(whole) and unserved({"status": "unmet"}), "a partial conversion is served"
+    assert output_currency({"calculations": [partly]}) == "CAD", "a partial conversion's answer names its currency"
+    # only the lines the answer reads count: a no-rate amount its conditions pass by is no amount it left out, and a
+    # condition on the converted amount itself does not hide one ("orders above 10 CAD": a JPY line holds no CAD)
+    from engine.program.language import Compare, Equals
+    from engine.program.names import GT
+    amount = Col("t0", names.index(f"Amount{ARROW}CAD"))
+    assert unmatched(cad.catalog, Agg(SUM, amount, "t0", (Equals(Col("t0", 0), "Ann"),))) is None, "Ann's amount had a rate"
+    one = unmatched(cad.catalog, Agg(SUM, amount, "t0", (Equals(Col("t0", 0), "Cy"),)))
+    assert one is not None and (one["rows"], one["of"]) == (1, 1) and one["names"] == ["JPY"], one
+    above = unmatched(cad.catalog, Agg(SUM, amount, "t0", (Compare(amount, GT, 10.0),)))
+    assert above is not None and (above["rows"], above["of"]) == (2, 5), above
     print("  PASS  a sheet that states its rates is read at its own rates")
 
 
@@ -414,7 +485,7 @@ def test_an_answer_says_which_lines_its_link_matched_nothing_on() -> None:
     country, amount = Col("t0", names.index(f"City{ARROW}country")), Col("t0", names.index("Amount"))
     said = unmatched(catalog, Agg(SUM, amount, "t0", (Equals(country, "France"),)))
     assert said == {"table": "orders", "column": "City", "entity": "city", "rows": 1, "of": 5, "names": ["Atlantis"],
-                    "more": 0}, said
+                    "more": 0, "columns": [{"table": "orders", "column": "City", "entity": "city", "rows": 1, "of": 5}]}, said
     assert unmatched(catalog, Agg(SUM, amount, "t0")) is None, "a total of the sheet's own column leaves no line out"
     assert unmatched(plain.catalog, Agg(SUM, amount, "t0")) is None
     tier = Col("t0", names.index(f"Customer{ARROW}Tier"))
@@ -808,7 +879,109 @@ def test_connecting_reads_only_the_columns_a_link_adds() -> None:
     print("  PASS  connecting reads only the columns a link adds")
 
 
+def test_every_column_an_answer_leaves_lines_out_of_is_counted_whatever_its_order() -> None:
+    """``unmatched`` returned the first column that left a line out, and ``converted`` read only that one: a breakdown
+    by a country one city reached nothing on hid the two amounts no rate reached, and its conversion was certified
+    whole ("France 225", status satisfied: the 2026-12-15 review, W3). The class: every pair of kinds that can leave
+    lines out together (a place and a conversion, an entity and a conversion, two conversions), each with the sheet's
+    columns as written and reversed, each as a total and as a breakdown. Each column is counted with its own lines,
+    the lines left out are counted once, and the conversion is partial exactly when one of its own columns left out
+    a line the answer reads."""
+    from unittest.mock import patch
+
+    import tests.test_connected as here
+    from engine.program.connected import CONVERTED, unmatched
+    from engine.program.language import Agg, Breakdown, Calc, Col, Compare, NotEquals
+    from engine.program.names import GT, MINUS, SUM
+    from engine.program.execute import prepare
+    from engine.program.store import RequestTables
+    from engine.tables import converted
+
+    written = ["Customer", "City", "Amount", "Currency", "Fee"]
+    lines = [["Ann", "Paris", "100", "EUR", "1"], ["Bob", "Lyon", "50", "EUR", "2"], ["Cy", "Tokyo", "2000", "JPY", "30"],
+             ["Di", "Osaka", "3000", "JPY", "40"], ["Ed", "Atlantis", "10", "EUR", "5"]]
+    banks = mapping_name("orders", "Customer", "bank", "qid")
+    spec = {"specification": "currency", "operation": "convert", "target": "CAD"}
+
+    def connect(order, pair):
+        at = {name: order.index(name) for name in order}
+        orders = {"name": "orders", "columns": order, "rows": [[line[written.index(name)] for name in order] for line in lines]}
+        measures = (at["Amount"], at["Fee"]) if pair == "two conversions" else (at["Amount"],)
+        money = MoneyLink("orders", at["Currency"], None, measures, ("rate_to_cad",), AS_OF, (("CAD", (("EUR", "1.5"),)),))
+        place = PlaceLink("orders", "City", at["City"], "city", BRIDGE, True, 5, 4) if pair == "place" else None
+        entities = (EntityLink("orders", "Customer", at["Customer"], "bank", "bank", banks, False, True, 4, True),) \
+            if pair == "entity" else ()
+        _use_fake_reader()
+        with patch.object(here, "ORDERS", orders), scratch_database() as database:
+            _knowledgebase(database)
+            if pair == "entity":
+                assert database.replace_mapping("orders", "Customer", "bank", "qid", MAPPING_KNOWLEDGEBASE, [
+                    (name, "bank", qid, country, qid, qid, "") for name, qid, country in
+                    (("Ann", "QB1", "France"), ("Bob", "QB2", "France"), ("Cy", "QB3", "Japan"), ("Di", "QB4", "Japan"))]) == banks
+                database.connection.execute('CREATE TABLE knowledgebase."bank" ("qid" TEXT, "country" TEXT)')
+                database.connection.executemany('INSERT INTO knowledgebase."bank" VALUES (?, ?)',
+                                                [("QB1", "Q142"), ("QB2", "Q142"), ("QB3", "Q17"), ("QB4", "Q17")])
+                database.connection.commit()
+            tables = normalize_tables([orders, CUSTOMERS])
+            key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
+            links = RequestLinks({"orders": tuple(order), "customers": tuple(CUSTOMERS["columns"])},
+                                 (place,) if place else (), entities, (), (money,))
+            return connected_workbook(key, plain, links, database.connection, "CAD")[1].catalog
+
+    expected = {   # pair -> (the columns that leave lines out, each with its own (rows, of); the lines left out once)
+        "place": ({("City", "city"): (1, 5), ("Amount", CONVERTED): (2, 5)}, 3, ["JPY", "Atlantis"]),
+        "entity": ({("Customer", "bank"): (1, 5), ("Amount", CONVERTED): (2, 5)}, 3, ["JPY", "Ed"]),
+        "two conversions": ({("Amount", CONVERTED): (2, 5), ("Fee", CONVERTED): (2, 5)}, 2, ["JPY"]),
+    }
+    for pair, (columns, rows, names) in expected.items():
+        for order in (written, written[::-1]):
+            catalog = connect(order, pair)
+            got = _names(catalog)
+            amount = Col("t0", got.index(f"Amount{ARROW}CAD"))
+            linked = {"two conversions": f"Fee{ARROW}CAD", "place": f"City{ARROW}country",
+                      "entity": f"Customer (bank){ARROW}country"}[pair]
+            assert linked in got, (pair, got)
+            other = Col("t0", got.index(linked))
+            if pair == "two conversions":
+                # the total reads both over every line (the amounts less the fees); the breakdown keeps the lines
+                # whose fee is above 0 in CAD, so the fee's conversion drops the JPY lines before the amount reads them
+                # and the fee's column alone accounts for them
+                programs = {"total": Calc(Agg(SUM, amount, "t0"), MINUS, Agg(SUM, other, "t0")),
+                            "breakdown": Breakdown(SUM, amount, "t0", (Col("t0", got.index("Customer")),),
+                                                   where=(Compare(other, GT, 0.0),))}
+            else:
+                # the total reads the country as a condition (the lines it keeps: every line but the one it cannot
+                # place), the breakdown groups by it
+                programs = {"total": Agg(SUM, amount, "t0", (NotEquals(other, "Germany"),)),
+                            "breakdown": Breakdown(SUM, amount, "t0", (other,))}
+            for shape, program in programs.items():
+                label = (pair, order[0], shape)
+                missed = unmatched(catalog, program)
+                assert missed is not None, label
+                record = converted(spec, prepare(program, RequestTables(catalog)), catalog, missed)
+                assert record["status"] == "partial", (label, record["status"], missed)
+                assert record["reason"].endswith("had no rate and are left out"), record["reason"]
+                each = {(column["column"], column["entity"]): (column["rows"], column["of"]) for column in missed["columns"]}
+                want = dict(columns)
+                if pair != "two conversions" and shape == "total":
+                    want[("Amount", CONVERTED)] = (2, 4)     # the line the condition cannot place is never read
+                if pair == "two conversions" and shape == "breakdown":
+                    del want[("Amount", CONVERTED)]
+                assert each == want, (label, each, want)
+                assert (missed["rows"], missed["names"]) == (rows, names), (label, missed)
+                assert (missed["column"], missed["entity"]) == (missed["columns"][0]["column"], missed["columns"][0]["entity"])
+    # contrast: the place alone leaves a line out and every amount it reads has its rate: the conversion is whole
+    catalog = connect(written, "place")
+    got = _names(catalog)
+    france = Agg(SUM, Col("t0", got.index(f"Amount{ARROW}CAD")), "t0", (NotEquals(Col("t0", got.index(f"City{ARROW}country")), "Japan"),))
+    missed = unmatched(catalog, france)
+    assert [(c["column"], c["entity"]) for c in missed["columns"]] == [("City", "city")], missed
+    assert converted(spec, prepare(france, RequestTables(catalog)), catalog, missed)["status"] == "satisfied"
+    print("  PASS  every column an answer leaves lines out of is counted, whatever its kind and order")
+
+
 TESTS = [
+    test_every_column_an_answer_leaves_lines_out_of_is_counted_whatever_its_order,
     test_an_answer_says_which_lines_its_link_matched_nothing_on,
     test_a_decided_readings_trail_names_and_badges_what_it_reads,
     test_the_retry_reads_what_the_links_reach,

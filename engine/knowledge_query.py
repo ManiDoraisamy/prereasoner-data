@@ -27,7 +27,7 @@ from engine.tables import TableQuery, qident
 from engine.knowledge_bridges import KnowledgeBridgeMixin
 from engine.knowledge_typing import KnowledgeTypingMixin
 from engine.knowledge_tables import KnowledgeTableQuery, load_word_tables
-from engine.calculations import calculation_clarify
+from engine.calculations import calculation_clarify, unserved
 from engine.sql_schema import SchemaGraph
 from engine.query_contract import UNREADABLE_MEASURE_MODEL, figured_cells, unreadable_measure_violation, unreadable_operand
 from engine import request_timing
@@ -642,7 +642,7 @@ class KnowledgeQuery(TableQuery, KnowledgeBridgeMixin, KnowledgeTypingMixin, Ent
         if res.get("clarify") or res.get("error"):
             return res
         calculations = tuple(res.get("calculations") or ())
-        if calculations and any(row.get("status") != "satisfied" for row in calculations):
+        if calculations and any(unserved(row) for row in calculations):
             return calculation_clarify(question, res, calculations)
         if (res.get("currency") or {}).get("realization") == "converted":
             database = self._database()

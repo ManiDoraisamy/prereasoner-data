@@ -35,6 +35,9 @@ ARROW = " → "
 LINK_MIN_CELLS = 3
 RATE_PREFIX = "rate_to_"     # a knowledgebase exchange-rate column, the currency it converts to after it
 UNMATCHED_NAMES = 5          # the cells an answer's unmatched lines are named by (``unmatched``)
+# The type a conversion's column is reached by (Catalog.starts): an amount in a currency with no rate in the target on
+# its line's day reads nothing, and an answer over the column says which amounts it left out (``unmatched``).
+CONVERTED = "exchange rate"
 
 
 @dataclass(frozen=True)
@@ -333,7 +336,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     order = [r for r, link in enumerate(links) if not isinstance(link, Upload)]
     pending = [r for r, link in enumerate(links) if isinstance(link, Upload)]
     holds: dict[tuple[str, int], tuple[str, int]] = {}     # a column -> the column whose values it holds
-    starts: dict[tuple[str, int], tuple[int, str]] = {}    # a column a place or entity link reaches -> (its column, type)
+    starts: dict[tuple[str, int], tuple[int, str, int]] = {}    # a column a place or entity link or a conversion reaches -> (its column, type, named)
     while pending:      # a table another table's key reads comes first
         ready = [r for r in pending if not any(links[q].table_id == links[r].other for q in pending if q != r)] or pending[:1]
         order.extend(ready)
@@ -392,7 +395,9 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
             filled, seen = _place(held, position, cells)
             if isinstance(link, Link):
                 known[link.table_id].add(position)
-                starts[(link.table_id, position)] = (link.position, link.entity_table or link.world_type)
+                starts[(link.table_id, position)] = (link.position, link.entity_table or link.world_type, link.position)
+            elif isinstance(link, Conversion):     # an amount no rate reaches is left out of the sum, named by its code
+                starts[(link.table_id, position)] = (link.position, CONVERTED, link.position if link.currency is None else link.currency)
             table.columns.append(Column(position, -1, "", ARROW.join((name, *column.path)), path=(name, *column.path),
                                         role="measure" if column.kind == V_NUMBER else "label", kind=column.kind, filled=filled, distinct=len(seen),
                                         unit=link.unit()))
@@ -407,34 +412,83 @@ def unmatched(catalog: Catalog, program) -> dict | None:
     whose own cell is filled and on which nothing the link reaches is. A filter, a listing, a group and a measure of
     that column all pass such a line by, so a total "in Belgium" over a sheet where one city is written "Brussels (a
     city in Germany)" leaves its amount out; the answer says so, naming the cells (DECISIONS.md, 2026-10-02 and
-    2026-12-13). None when every such line matched, else the first such column's count, the lines with a filled cell
-    it is out of, and the first UNMATCHED_NAMES distinct cells in line order."""
+    2026-12-13). A conversion's column likewise, from its money column: an amount in a currency with no rate on its
+    line's day (the knowledgebase holds no AED, a cell writes "US$", a day after the last rate) reads nothing, and a
+    total "in USD" left it out in silence. A conversion counts only the lines the answer reads (``_read_mask``): an
+    amount with no rate on a line its conditions pass by is no amount it left out (the 2026-12-15 review, V6), where a
+    place's unmatched line is one its filter might have kept.
+
+    Every such column is counted, whatever its kind and wherever it stands: the first one alone was returned, so a
+    breakdown by a country one city reached nothing on hid the amounts no rate reached and its conversion was
+    certified whole (the 2026-12-15 review, W3). None when every such line matched; else the lines left out by any
+    column (``rows``), of the lines with a filled cell in any of those columns (``of``), the first UNMATCHED_NAMES
+    distinct cells in line order (a line by its first column's cell), and ``columns``: each column that left a line
+    out, in table and column order, with its kind (``entity``) and its own count, which each reader takes its kind
+    from (engine/tables.py converted). ``table``, ``column`` and ``entity`` name the first of them."""
     from engine.program.language import columns_of
+    columns = []
+    left_out: dict[tuple[str, int], str] = {}
+    held: set[tuple[str, int]] = set()
     for col in sorted(columns_of(program, by_value=True), key=lambda col: (col.table, col.position)):
         start = catalog.starts.get((col.table, col.position))
         if start is None:
             continue
-        position, kind = start
-        reached = [at for (table_id, at), (source, _kind) in catalog.starts.items() if table_id == col.table and source == position]
+        position, kind, named = start
+        reached = [at for (table_id, at), (source, _kind, _named) in catalog.starts.items() if table_id == col.table and source == position]
         table = catalog.table(col.table)
-        filled = missed = 0
-        names: list[str] = []
-        for line in table.lines:
-            if line.role != RECORD:
+        read = _read_mask(program, col.table, table, set(reached)) if kind == CONVERTED else None
+        filled: list[int] = []
+        missed: list[int] = []
+        for line_at, line in enumerate(table.lines):
+            if line.role != RECORD or read is not None and not read >> line_at & 1:
                 continue
             own = cell_text(line.cells.get(position))
             if own is None:
                 continue
-            filled += 1
+            filled.append(line_at)
             if all(line.cells.get(at) is None for at in reached):
-                missed += 1
-                names.append(own)
+                missed.append(line_at)
+                left_out.setdefault((col.table, line_at), cell_text(line.cells.get(named)) or own)
         if not missed:
             continue
-        names = list(dict.fromkeys(names))
-        return {"table": table.table.name, "column": table.table.columns[position].name, "entity": kind, "rows": missed,
-                "of": filled, "names": names[:UNMATCHED_NAMES], "more": len(names) - len(names[:UNMATCHED_NAMES])}
-    return None
+        held.update((col.table, line_at) for line_at in filled)
+        columns.append({"table": table.table.name, "column": table.table.columns[position].name, "entity": kind,
+                        "rows": len(missed), "of": len(filled)})
+    if not columns:
+        return None
+    names = list(dict.fromkeys(left_out[line] for line in sorted(left_out)))
+    first = columns[0]
+    return {"table": first["table"], "column": first["column"], "entity": first["entity"], "rows": len(left_out),
+            "of": len(held), "names": names[:UNMATCHED_NAMES], "more": len(names) - len(names[:UNMATCHED_NAMES]),
+            "columns": columns}
+
+
+def _read_mask(program, table_id: str, table: CatalogTable, reached: set[int]) -> int:
+    """The data lines of ``table`` that ``program`` reads, as a mask: of every program in it over the table, the lines
+    its conditions keep (engine/program/output.py kept_lines), its conditions on a column the conversion reaches set
+    aside, since a line no rate reached holds nothing there and fails them though the question asks for its amount
+    ("orders above 100 USD")."""
+    from engine.program.index import index_of
+    from engine.program.language import columns_of
+    mask = 0
+
+    def walk(node) -> None:
+        nonlocal mask
+        if dataclasses.is_dataclass(node) and not isinstance(node, type):
+            if getattr(node, "table", None) == table_id and isinstance(getattr(node, "where", None), tuple):
+                kept = table.data_mask
+                for condition in node.where:
+                    if not any(col.table == table_id and col.position in reached for col in columns_of(condition)):
+                        kept &= index_of(table).mask(condition)
+                mask |= kept
+            for field in dataclasses.fields(node):
+                walk(getattr(node, field.name))
+        elif isinstance(node, (tuple, list, frozenset)):
+            for item in node:
+                walk(item)
+
+    walk(program)
+    return mask
 
 
 def _own_copy(table: Table) -> Table:

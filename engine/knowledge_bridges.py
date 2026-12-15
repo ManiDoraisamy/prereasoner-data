@@ -13,17 +13,23 @@ from datetime import date
 from engine.prepared import MAPPING_KNOWLEDGEBASE
 from engine.tables import qident
 
-ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")      # a day a date column names, whose exchange rates a conversion reads
-
-
-def named_days(rows, index: int) -> set[str]:
-    """The ISO days the cells of a date column (``index`` of ``rows``) name: a day ("2022-07-02") and a date-time's day
-    ("2022-07-02 23:02:00", "2022-07-02T23:30:00Z"), the day the catalog reads the cell as (engine/program/semantics.py
-    cell_day) and a conversion joins its rate on (engine/program/connected.py Conversion). Matched whole, a date-time
-    named no day: a table of date-times loaded only the as-of day's rates and its lines fell out of every conversion
-    (messy21, 2026-12-13: "how much did we make in rupees" summed 124,219 where its rupee lines alone hold 4.3 million)."""
-    return {match.group(0) for row in rows if index < len(row) and row[index] is not None
-            for match in [ISO_DAY.match(str(row[index]))] if match}
+def dated_column(catalog, tab: str, columns) -> tuple[int | None, set[str]]:
+    """(position, days) of the request table ``tab``'s first column (its ``columns``, in order) the compiled workbook
+    ``catalog`` reads as days, and the ISO day it reads each of its cells as (CatalogTable.days: engine/program/semantics.py
+    cell_day), which a conversion joins its line's rate on (engine/program/connected.py Conversion); (None, no day) when
+    it reads none. A column the request's schema calls a date only when every cell is ISO missed the days a sheet writes
+    "02/07/2022", and a column of ISO days with one "TBD": every line then converted at the as-of day's rate (C1/C2,
+    2026-12-14). Matched as ISO text, a date-time named no day (messy21, 2026-12-13: "how much did we make in rupees"
+    summed 124,219 where its rupee lines alone hold 4.3 million)."""
+    from engine.program.catalog import KIND_TABLE
+    from engine.program.semantics import fold
+    table = next((table for table in catalog.tables if table.kind == KIND_TABLE and table.tab == tab), None)
+    if table is None:
+        return None, set()
+    for position, name in enumerate(columns):
+        if position < len(table.columns) and fold(table.columns[position].name) == fold(name) and table.is_date_column(position):
+            return position, {day for day in table.days[position] if day}
+    return None, set()
 
 
 class KnowledgeBridgeMixin:
@@ -151,7 +157,7 @@ class KnowledgeBridgeMixin:
         from engine.currency_intent import is_currency_measure_column, is_currency_source_column
         from engine.dataset_semantics import is_synthetic_currency_column, synthetic_currency_column
         from engine.entities import WORLD_TABLE_TYPE
-        from engine.prepared import EntityLink, MoneyLink, PlaceLink, RequestLinks, table_links
+        from engine.prepared import EntityLink, MoneyLink, PlaceLink, RequestLinks, prepared_workbook, table_links
 
         database = self._database()
         norm, fks = self.ingest(tables, explicit_fks=explicit_fks)
@@ -191,6 +197,7 @@ class KnowledgeBridgeMixin:
         rate_columns = tuple(sorted(column for column in self.words.get("exchange_rate", {}).get("columns", [])
                                     if column.startswith("rate_to_")))
         money = []
+        compiled = None
         for table in norm:
             mine = [column for column in sch if column["table"] == table["name"]]
             currency = next((column["name"] for column in mine
@@ -206,14 +213,13 @@ class KnowledgeBridgeMixin:
             linked = bool(currency and measures and rates)
             if not (linked or (stated and rate_columns)):
                 continue
-            dated = next((column["name"] for column in mine if column.get("is_date")), None)
-            days = {as_of}
-            if dated:
-                index = table["columns"].index(dated)
-                days |= named_days(table["rows"], index)
+            # the line's day as the own-data path reads it: the compiled workbook's, kept from its preparation
+            if compiled is None:
+                compiled = prepared_workbook(tables)[1].catalog
+            date_index, days = dated_column(compiled, tab[table["name"]], table["columns"])
+            days = days | {as_of}
             if rate_columns:
                 database.load_rates(list(rate_columns), sorted(days))
-            date_index = table["columns"].index(dated) if dated else None
             if linked:
                 money.append(MoneyLink(tab[table["name"]], table["columns"].index(currency), date_index,
                                        tuple(table["columns"].index(name) for name in measures), rates, as_of, sheet))

@@ -685,17 +685,17 @@ class TableQuery:
             # program keeps rows by ("how many orders in EUR") is recorded when the program realizes it; it is
             # evidence, never a reason to ask back.
             from engine.calculations import assess_calculations
-            from engine.calculations.registry import attach_calculation_evidence
+            from engine.calculations.registry import attach_calculation_evidence, unserved
             # A conversion the path made (``converts``: the request's links read a money column in the currency the
             # question wants) is certified by the program itself when it reads an amount in that currency
             # (``converted``), and is recorded so: the answer states its currency (engine/answer_presentation.py
             # output_currency) and its trail shows the rate's source (StoreNames.provenance).
             assessed = assess_calculations(question, norm, graph, computation)
             if selection.converts:
-                assessed = tuple(converted(row, candidate.query, selection.catalog) for row in assessed)
+                assessed = tuple(converted(row, candidate.query, selection.catalog, missed) for row in assessed)
             attach_calculation_evidence(response, tuple(
                 row for row in assessed if row.get("specification") == "currency"
-                and ((row.get("operation") == "convert" and (not selection.converts or row.get("status") == "satisfied"))
+                and ((row.get("operation") == "convert" and (not selection.converts or not unserved(row)))
                      or (row.get("operation") == "filter" and row.get("status") == "satisfied"))))
         from engine.deterministic.context import current_execution_record
         deterministic = current_execution_record()
@@ -741,17 +741,26 @@ def read_units(query, catalog) -> frozenset[str]:
     return frozenset(units)
 
 
-def converted(row, query, catalog):
+def converted(row, query, catalog, missed=None):
     """A currency calculation's record ``row`` as the Decisions path realized it: a conversion into a currency the
-    chosen ``query`` reads its amounts in is satisfied, converted; any other row as the registry assessed it."""
+    chosen ``query`` reads its amounts in is satisfied, converted; any other row as the registry assessed it. ``missed``:
+    the lines the answer leaves out (engine/program/connected.py unmatched); where an exchange rate reached none of some
+    line the answer reads, the conversion is partial (engine/calculations/registry.py SERVED: served with those lines
+    named, never asked back), and its record says how many were left out. It reads the conversion's own columns of
+    ``missed["columns"]``, whatever else left a line out and wherever it stands (the 2026-12-15 review, W3)."""
     target = str(row.get("target") or "").upper()
     if (row.get("specification") != "currency" or row.get("operation") != "convert" or not target
             or target not in read_units(query, catalog)):
         return row
     kept = {key: value for key, value in row.items()
             if key not in ("proposal", "available_targets", "unrealized_grouping", "planner_fallback")}
-    return {**kept, "status": "satisfied", "realization": "converted",
-            "reason": f"each amount is read in {target} at its exchange rate"}
+    from engine.program.connected import CONVERTED
+    lost = [column for column in (missed or {}).get("columns", ()) if column["entity"] == CONVERTED]
+    if lost:
+        left = "; ".join(f"{column['rows']} of {column['of']}" for column in lost)
+        return {**kept, "status": "partial", "realization": "converted",
+                "reason": f"each amount is read in {target} at its exchange rate; {left} had no rate and are left out"}
+    return {**kept, "status": "satisfied", "realization": "converted", "reason": f"each amount is read in {target} at its exchange rate"}
 
 
 def request_named(evidence, catalog):

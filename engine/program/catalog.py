@@ -367,16 +367,17 @@ class Catalog:
 
     ``identities``: (table id, position) -> (table id, position) of a column that holds another column's values, the
     one it holds them from at the end of its chain: a key the request's links find and each column a key reaches
-    (engine/program/connected.py connect). ``starts``: (table id, position) -> (position, type) of a column a place
-    or entity link reaches, the table's own column whose cells the link matched and what it matched them as. A
-    compiled workbook has neither."""
+    (engine/program/connected.py connect). ``starts``: (table id, position) -> (position, type, named) of a column a
+    place or entity link or a conversion reaches, the table's own column whose cells the link matched (the money
+    column a conversion reads), what it matched them as, and the column whose cell names a line it left out (the
+    currency code a conversion found no rate of). A compiled workbook has neither."""
 
     def __init__(self, tables: list[CatalogTable], name: str = "", identities: dict | None = None, starts: dict | None = None):
         self.name = name
         self.tables = tables
         self.by_id = {table.id: table for table in tables}
         self.identities: dict[tuple[str, int], tuple[str, int]] = dict(identities or {})
-        self.starts: dict[tuple[str, int], tuple[int, str]] = dict(starts or {})
+        self.starts: dict[tuple[str, int], tuple[int, str, int]] = dict(starts or {})
 
     @classmethod
     def from_model(cls, model: SheetModel) -> "Catalog":

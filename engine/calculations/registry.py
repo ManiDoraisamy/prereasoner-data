@@ -13,6 +13,16 @@ from engine.sql_schema import SchemaGraph
 
 
 _BY_NAME = {specification.name: specification for specification in SPECIFICATIONS}
+# A calculation's record serves its answer when satisfied, or partial: a conversion that left out amounts no rate
+# reached (engine/tables.py converted), served with those lines named (engine/program/connected.py unmatched) and never
+# asked back for them (CLAUDE.md: the engine's own uncertainty is never asked back).
+SERVED = frozenset({"satisfied", "partial"})
+
+
+def unserved(assessment: dict) -> bool:
+    """Whether a calculation's record keeps its answer from being served: one neither satisfied nor partial."""
+    return assessment.get("status") not in SERVED
+
 if len(_BY_NAME) != len(SPECIFICATIONS):
     raise RuntimeError("calculation specification names must be unique")
 
@@ -206,7 +216,7 @@ def calculation_clarify(question: str, response: dict, assessments) -> dict:
     """Replace an uncertified numeric result with one structured calculation clarification."""
     failed = tuple(
         assessment for assessment in (assessments or ())
-        if assessment is not None and assessment.get("status") != "satisfied"
+        if assessment is not None and unserved(assessment)
     )
     if not failed:
         return response

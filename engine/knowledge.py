@@ -20,6 +20,7 @@ from engine.calculations import (
     assess_calculations,
     calculation_clarify,
     detect_calculations,
+    unserved,
 )
 from engine.calculations.registry import attach_calculation_evidence
 from engine.knowledge_query import KnowledgeQuery
@@ -219,7 +220,7 @@ class KnowledgeReasoner:
         if not assessments:
             return res
         attach_calculation_evidence(res, assessments)
-        if any(assessment.get("status") != "satisfied" for assessment in assessments):
+        if any(unserved(assessment) for assessment in assessments):
             return calculation_clarify(question, res, assessments)
         return res
 
