@@ -934,6 +934,14 @@ class StoreNames:
 
         return self._held(table) is not None and position_of(column) is None and column in self._LINE
 
+    def role_column(self, table: str, column: str) -> bool:
+        """Whether ``column`` of store table ``table`` is a line's role (a record, a total or a heading line): the store's
+        own, which a condition the person stated never names. A line's label, section or place is what a reading picks
+        lines by (OnLine, InSection), the person's."""
+        from engine.program.store import ROLE
+
+        return column == ROLE and self.line_column(table, column)
+
     def records_only(self, table: str) -> bool:
         """Whether every line of store table ``table`` is a record: a condition on a line's role keeps them all."""
         from engine.sheet.names import RECORD

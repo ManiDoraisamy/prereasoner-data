@@ -1259,6 +1259,33 @@ def test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them() -> None
     print("  PASS  a share's two totals are headed apart and its ratio names them, never `value_1 / value_2`")
 
 
+def test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads() -> None:
+    """A reading may pick a line by its own label (OnLine): "how many transfers in Canada?" was read as the line
+    labelled Toronto General Hospital's. Its filtered sheet keeps 1 of 6 lines, and it was hidden as a condition on the
+    store's own column, so the total of 8 read as the upload's whole, which sums to 61 (the served dataset suite,
+    2026-12-15). Only a line's role is the store's; a label is the reading's, and its sheet is shown and labelled.
+    Contrast: a role condition alone on a sheet of records drops nothing and is not shown."""
+    from engine.program.language import Agg, Col, OnLine
+    from engine.program.lowering import owed
+    from engine.program.names import SUM
+    from tests.test_datasets import sheet_contract
+
+    _key, _plain, _connected_key, connected = _connected()
+    catalog = connected.catalog
+    program = Agg(SUM, Col("t0", 2), "t0", (OnLine("t0", "bob"),))
+    views = _trail_record(catalog, program)["views"]
+    filtered = next((view for view in views if view["op"] == "filter"), None)
+    assert filtered is not None, [(view["name"], view["op"]) for view in views]
+    assert filtered["lines"] == 1 and "line label" in filtered["label"] and "bob" in filtered["label"].lower(), filtered
+    total = next(view for view in views if view.get("is_output"))
+    assert total["inputs"] == [filtered["name"]], (total["inputs"], filtered["name"])
+    served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+    assert sheet_contract(served, [ORDERS, CUSTOMERS]) == [], sheet_contract(served, [ORDERS, CUSTOMERS])
+    plain = _trail_record(catalog, Agg(SUM, Col("t0", 2), "t0", ()))["views"]
+    assert not any(view["op"] == "filter" for view in plain), [(view["name"], view["op"], view.get("label")) for view in plain]
+    print("  PASS  a line picked by its label is a filtered sheet the total reads, never hidden as the store's")
+
+
 def test_a_ranked_answers_sheets_name_what_they_show_and_its_output_is_the_result() -> None:
     """"which bank has the most deposits in Europe?" showed a result sheet of `tied_line`, `shown_0` and `value`, and an
     output sheet of the same that the Result [['UBS', 900]] did not match. A sheet heads a column it carries by the
@@ -1421,6 +1448,7 @@ TESTS = [
          test_a_filter_sheet_is_shown_only_where_it_drops_lines_and_says_empty_in_words,
          test_a_grouping_sheet_is_named_and_headed_by_what_it_shows,
          test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
+         test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads,
          test_the_sheet_contract_rejects_a_trail_broken_each_way,
     test_every_column_an_answer_leaves_lines_out_of_is_counted_whatever_its_order,
     test_an_answer_says_which_lines_its_link_matched_nothing_on,

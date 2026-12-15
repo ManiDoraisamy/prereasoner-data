@@ -379,11 +379,14 @@ def overlay_result(record: dict, columns, rows) -> None:
 
 
 def _line_condition(predicate, names) -> bool:
-    """Whether ``predicate`` compares a line's own store column (its role: a record, not a total or heading line), which
-    is the store's and no condition the person stated."""
+    """Whether ``predicate`` compares a line's role (a record, not a total or heading line), which is the store's and no
+    condition the person stated. A condition on a line's label, section or place is the reading's choice of lines and
+    is shown: "how many transfers in Canada?", read as the line labelled Toronto General Hospital's, kept 1 of 6 lines
+    on a filtered sheet that was hidden, so its total of 8 read as the upload's whole, which sums to 61 (the served
+    dataset suite, 2026-12-15)."""
     if names is None or isinstance(predicate, JunctionValue):
         return False
-    return any(isinstance(side := _operand(value), ColumnValue) and names.line_column(side.table, side.column)
+    return any(isinstance(side := _operand(value), ColumnValue) and names.role_column(side.table, side.column)
                for value in (predicate.left, predicate.right))
 
 

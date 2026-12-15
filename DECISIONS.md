@@ -27,7 +27,11 @@ withdrawn and the path follows the grammar (rule 8).
   `engine/program/store.py` `RequestTables.ensure_trail`). The sheets show the very values the closed questions read.
 - **No store column on a sheet** (`engine/tables.py` `StoreNames.shown`, `engine/deterministic/service.py`). A line's
   role, place and row id are not shown, and a column is shown once, as written. A condition on a line's role is no
-  condition the person stated: it leaves the label. A filtered sheet appears only where it drops lines (the
+  condition the person stated: it leaves the label. A condition on a line's label, section or place is the reading's
+  choice of lines (OnLine, InSection) and is the person's: its sheet is shown and labelled ("where line label LIKE
+  '%toronto general hospital 2026-08-15%'"; `StoreNames.role_column`). "how many transfers in Canada?", read as that
+  line, kept 1 of 6 lines on a hidden filtered sheet, its total of 8 shown as reading the upload's 61 (the served
+  dataset suite, 2026-12-15; production showed it). A filtered sheet appears only where it drops lines (the
   grammar's row 4), counted against the sheet or table it reads; one that drops none would repeat the sheet before
   it. A blank check reads "where City → country is not empty", never "IS NOT NULL". Inputs name the request's tables ("orders"), and labels print numbers as written ("> 50"). A column a
   later stage carries is headed by the column it carries ("bank", not `shown_0`), a tie's order (`tied_line`) is not

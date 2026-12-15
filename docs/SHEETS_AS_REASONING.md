@@ -135,9 +135,11 @@ reasons). A check is kept only with the damage it refuses: each test below fails
 - SR11. Each historical rail link restores its exact result while the input-table tabs remain present. Chrome gate only.
 - SR12. A decided reading shows every sheet it owes, declared from its program and the request's links, not from the
   views emitted: a lookup for a column the links reach, rates and calculated sheets for a converted amount, a combined
-  sheet reading each table a key reaches (`engine/program/lowering.py` `owed`). `sheet_contract`;
-  `tests/test_connected.py` `test_the_sheet_contract_rejects_a_trail_broken_each_way` (eleven damaged trails, and
-  the trail 5294ce14 served, refused for the lookup, rates and calculated sheets it left out).
+  sheet reading each table a key reaches (`engine/program/lowering.py` `owed`), and a filtered sheet wherever its
+  condition drops lines, a line picked by its label or section among them (only a condition on a line's role is the
+  store's). `sheet_contract`; `tests/test_connected.py` `test_the_sheet_contract_rejects_a_trail_broken_each_way`
+  (eleven damaged trails, and the trail 5294ce14 served, refused for the lookup, rates and calculated sheets it left
+  out) and `test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads`.
 - SR13. A rate is drawn as the European Central Bank writes it, and each converted line recomputes from the amount and
   rate as drawn. `web/tests/workbook_reference.test.js` (`asTyped`); the Chrome gate reads the drawn cells.
 - SR14. A reopened conversation names its steps as they were served, and a step saved with fewer rows than it has
