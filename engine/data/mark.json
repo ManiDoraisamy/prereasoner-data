@@ -64,7 +64,7 @@
   "mass",
   "runner_up"
  ],
- "model": "gemini-decision-2-eap",
+ "model": "gemini-decision-2",
  "provenance": {
   "C": 0.05,
   "answers": 1338,
@@ -76,11 +76,11 @@
     "mass": 0.9274
    },
    "bar": {
-    "retried": 108,
-    "right_retried": 17,
-    "right_warned": 76,
-    "unwarned_wrong": 81,
-    "wrong_very_likely_correct": 5
+    "retried": 109,
+    "right_retried": 7,
+    "right_warned": 65,
+    "unwarned_wrong": 52,
+    "wrong_very_likely_correct": 3
    },
    "formula": {
     "retried": 109,
@@ -125,6 +125,7 @@
    "very_likely_correct": 380,
    "very_likely_wrong": 109
   },
+  "probabilities": "fitted on gemini-decision-2-eap; at launch (2026-12-15) gemini-decision-2 returned the same probabilities on 300 of 300 recorded bodies (2312 closed questions, largest difference 0.0; regress/sets/model_checks)",
   "right": 1121,
   "sets": [
    "freshdev",

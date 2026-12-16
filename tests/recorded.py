@@ -19,6 +19,7 @@ import atexit
 import contextlib
 import json
 import os
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -117,6 +118,13 @@ class Vectors:
         texts_file.write_text(json.dumps(texts, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
 
 
+# One append at a time: a suite's request asks its closed questions from several threads, and on Windows a file opened
+# for appending seeks to its end and then writes, so two threads' lines landed at one offset and the later overwrote the
+# start of the earlier (a record made from empty on 2026-12-15 held a line beginning mid-answer, and every suite after it
+# failed to read the record).
+_APPEND = threading.Lock()
+
+
 class Decisions:
     """The Decisions transport of a hermetic suite: each body answered from the record by its hash."""
 
@@ -136,10 +144,12 @@ class Decisions:
                 raise llm.LLMUnavailable(f"tests/data/recorded_decisions.jsonl holds no answer of body {digest[:12]}: "
                                          f"record it with {RECORD_COMMAND}")
             answer = self.live(payload)
-            self.answers[digest] = answer
-            FOLDER.mkdir(parents=True, exist_ok=True)
-            with open(DECISIONS, "a", encoding="utf-8", newline="\n") as sink:
-                sink.write(json.dumps({"hash": digest, **answer}, ensure_ascii=False, sort_keys=True) + "\n")
+            with _APPEND:
+                if digest not in self.answers:
+                    self.answers[digest] = answer
+                    FOLDER.mkdir(parents=True, exist_ok=True)
+                    with open(DECISIONS, "a", encoding="utf-8", newline="\n") as sink:
+                        sink.write(json.dumps({"hash": digest, **answer}, ensure_ascii=False, sort_keys=True) + "\n")
         return self.answers[digest]
 
 

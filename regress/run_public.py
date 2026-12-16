@@ -138,8 +138,8 @@ DEV_SAMPLES = {"wtq-dev": "wtq", "databench-dev": "databench"}
 CLICKED = "prereasoner, likely wrong retried too"     # a summary's line: the served set with every likely-wrong answer's Retry clicked
 NEON_MODEL, OPUS_MODEL, FABLE_MODEL, SONNET_MODEL, HAIKU_MODEL = "gemini-4-neon", "claude-opus-5-5", "claude-fable-5-2", "claude-sonnet-5-5", "claude-haiku-5-5"
 # Dollars per million tokens (input; output with thinking) on 2026-11-22: OpenRouter's model list for Gemini 4 Neon, the
-# Claude API's price table for Opus 5.5, Google's Decisions API page for gemini-decision-1 (no output charge). Fable
-# 5.2: the Claude API's price table on 2026-11-27.
+# Claude API's price table for Opus 5.5, Google's Decisions API page for gemini-decision-1 (no output charge; Google
+# priced gemini-decision-2 the same at its launch, 2026-12-15). Fable 5.2: the Claude API's price table on 2026-11-27.
 PRICES = {"decisions": (0.10, 0.0), "retry": (3.0, 15.0), "neon": (3.0, 15.0), "opus": (4.0, 20.0), "fable": (8.0, 40.0),
           "neon-answer": (3.0, 15.0), "opus-answer": (4.0, 20.0), "fable-answer": (8.0, 40.0),
           # Claude Sonnet 5.5 (the Claude API's price table, 2026-11-30): the frontier's cheap stand-in for progress checks

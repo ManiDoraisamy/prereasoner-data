@@ -60,7 +60,7 @@ The engine is a proper package run from the repo root (no `sys.path` hacks).
 | `GOOGLE_CLOUD_PROJECT` | *(unset)* | REQUIRED (Gemini is always on; there is no switch). The Vertex AI project for Gemini (ADC credentials, no key): `/api/master/generate`. Factual presentation does not need Gemini. |
 | `GEMINI_MODEL` / `GEMINI_LOCATION` | `gemini-3.8-flash` / `global` | the Vertex AI model and location. |
 | `GOOGLE_API_KEY` | *(unset)* | REQUIRED. The Gemini Developer API key for the own-data closed choices (`engine/llm.py:decide`, the Decisions API); a deployment reads it from Secret Manager. Never logged. |
-| `DECISIONS_MODEL` | `gemini-decision-2-eap` | the Decisions API model. The mark formula (`engine/data/mark.json`) is fitted on its probabilities, and the engine starts on no other. |
+| `DECISIONS_MODEL` | `gemini-decision-2` | the Decisions API model. The mark formula (`engine/data/mark.json`) is fitted on its probabilities, and the engine starts on no other. |
 | `GEO_TEST_SUB` | `geotest` | tests only. |
 
 ## Data files (engine/data — see its README for the full table)

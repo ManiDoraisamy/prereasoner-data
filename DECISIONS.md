@@ -5,6 +5,40 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The Decisions API's public model, gemini-decision-2 (2026-12-15)
+
+Google released Decision 2 to everyone on 2026-12-15 as `gemini-decision-2` and retires `gemini-decision-2-eap`, the
+early-access id the engine was built and measured on from 2026-12-13. `DECISIONS_MODEL` (`engine/config.py`) defaults to
+the public id, as `docker-compose.yml`, `.env.example`, the model card and the engine's notes say; nothing else in the
+engine names the model.
+
+**The same probabilities.** At launch the public id answered 300 request bodies the dev references recorded (drawn with
+seed 17 from Decision 2's calls; the sample pinned by its sha256) exactly as the record holds them: 300 of 300 bodies
+identical, 2,312 closed questions, each answer holding exactly its question's options, every probability and confidence
+equal (largest difference 0.0) and every choice the same; asked a second time, 300 of 300 answered the same again. The
+early-access id is the check's control, reported apart (it fails once Google retires it): asked the same bodies twice,
+300 of 300 matched its record and 300 of 300 matched itself. `python -m regress.decision_model_check` refuses an empty,
+repeated, unpinned, unrecorded or malformed sample before any call, and an answer that lacks or adds a question or an
+option (never read as a probability of 0), holds a probability outside 0 to 1 or names another choice fails it
+(`tests/test_decision_model_check.py`); its bodies and record are in `regress/sets/model_checks/`. No answer, mark or
+retry changes, and the mark formula's weights and cuts stand.
+
+**What the model id moves.** Every recorded answer is kept by the hash of the body the engine sends, and the body names
+the model:
+
+- `engine/data/mark.json` names the model it was fitted on, and the engine starts on no other (`MarkFormula.load`). Its
+  one writer, `training/marks/promote.py`, promoted it again under the public id with the same weights and cuts; its
+  provenance says the probabilities were fitted on the early-access id and found equal at launch, and its bar is now
+  the formula's own out-of-fold record, as every promotion writes it.
+- The hermetic suites' record (`tests/data/recorded_decisions.jsonl`) was recorded again from empty on the public id,
+  once without torch (as the Option 1 image and public CI run) and once with it, each with the key, so a keyed run's
+  Decisions-backed tests (`tests/test_complex_datasets.py`) are held too: 122 answers. The first try left a line
+  beginning mid-answer, and every suite after it failed to read the record: a request asks its closed questions from
+  three threads, and on Windows an append seeks to the end and then writes, so two threads' lines landed at one offset.
+  `tests/recorded.py` now appends one line at a time and each body once (`tests/test_recorded.py`).
+- The dev references' calls (`regress/sets/calls`) and references (`regress/sets/dev_decisions/reference`) are recorded
+  again on the public id in the next change (`run_dev_decisions --record --keep`).
+
 ## The dev runner keeps and totals only whole sets, and the keep gate checks a committed change (R1, 2026-12-15)
 
 The third outside review (2026-12-15) ran four checks on the dev replay's runner (`regress/run_dev_decisions.py`).
@@ -314,7 +348,7 @@ question that states the other order was answered with the wrong five lines (dev
 The owner set two options (2026-12-13): Option 1 goes live with Gemini's vectors, the Decision API and Neon, and no
 model of ours, the typed head included; Option 2, once there is traction, is bge-m3 and the typed head on a GPU. One
 setting chooses between them, `VECTORS` (`engine/config.py`; `infra/variables.tf` `vectors`): `gemini-embedding-2`, the
-default, or `bge-m3`. It is kept on the private branch until Google launches Decision 2.
+default, or `bge-m3`. It was kept on a private branch while Decision 2 was in early access (until 2026-12-15).
 
 Option 1 serves no model of its own, so every model only the world routes read went with them, in one change:
 

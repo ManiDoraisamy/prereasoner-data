@@ -230,7 +230,7 @@ resolve this source-label ambiguity.
 ### Gemini (external, always on)
 
 - Model: Gemini on Vertex AI (`GEMINI_MODEL`, default `gemini-3.8-flash`), and on the Gemini
-  Developer API the closed-choice Decisions model (`DECISIONS_MODEL`, default `gemini-decision-2-eap`) and
+  Developer API the closed-choice Decisions model (`DECISIONS_MODEL`, default `gemini-decision-2`) and
   the retry's query model (`QUERY_MODEL`, default `gemini-4-neon`), all called through `engine/llm.py`.
   They are external services, not part of the weight bundle, and Prereasoner does not train or
   fine-tune them.
