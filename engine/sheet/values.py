@@ -256,8 +256,19 @@ def cell_figures(text: str) -> tuple[float, ...]:
     return figures if len(figures) >= 2 or (figures and _OPENING.match(text)) else ()
 
 
+_ASCII_SPACES = bytes(code for code in range(128) if chr(code).isspace())
+_ASCII_SPACES_AND_DIGITS = _ASCII_SPACES + b"0123456789"
+
+
 def figure_share(text: str) -> float:
-    """The share of a text's marks (spaces aside) that are digits."""
+    """The share of a text's marks (spaces aside) that are digits. A text of ASCII is counted in two passes of its
+    bytes, its only digits 0 to 9 and its only spaces the ten isspace names under 128, no pass of Python over each
+    mark: a sheet of 42,656 reviews spent 18 of its compile's 48 seconds here, mark by mark (DataBench dev
+    061_Disneyland, 2026-12-16)."""
+    if text.isascii():
+        raw = text.encode("ascii")
+        marks = len(raw.translate(None, _ASCII_SPACES))
+        return (marks - len(raw.translate(None, _ASCII_SPACES_AND_DIGITS))) / marks if marks else 0.0
     marks = [mark for mark in text if not mark.isspace()]
     return sum(mark.isdigit() for mark in marks) / len(marks) if marks else 0.0
 

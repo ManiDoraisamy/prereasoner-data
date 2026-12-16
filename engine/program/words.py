@@ -216,16 +216,18 @@ def _table_words(table_id: str, index: TableIndex, question_words: set[str], raw
             out[name] = max(out.get(name, 0.0), round(share, 4))
     # values: every value holding a telling question word, by how much of it the question covers; a whole value always reads
     seen: set[tuple[int, str]] = set()
+    told: set[tuple[int, str]] = set()      # those holding a telling word of the question
     value_words = index.value_words
     for word in question_words:
         for position, folded in value_words.get(word, ()):
             seen.add((position, folded))
+            if word not in common_values:
+                told.add((position, folded))
     for position, folded in seen:
-        text = words_of(folded)
-        whole = stands_whole(low, folded)
-        telling = [word for word in text if word not in common_values]
-        if not whole and not any(word in question_words for word in telling):
-            continue
+        whole = len(folded) <= len(low) and stands_whole(low, folded)
+        if not whole and (position, folded) not in told:
+            continue      # only words common to its column's values reach it (42,000 reviews holding "reviews"): its own words are never read
+        telling = [word for word in words_of(folded) if word not in common_values]
         share = sum(word in question_words for word in telling) / len(telling) if telling else 0.0
         out[coordinate(SLOT_VALUE, Col(table_id, position).name, folded)] = 1.0 if whole else 0.8 * share
     # a phrase inside longer cells: the partial match, whole words first, then a word's prefix

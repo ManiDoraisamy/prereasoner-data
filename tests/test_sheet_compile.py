@@ -14,7 +14,7 @@ from engine.sheet.names import (AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, CO
                                 MEASURE, NOTE, P_MONTH, P_YEAR, PEER, ROW_TOTAL, S_AUTOFILTER_TOP, S_FORMULA_TOTAL, S_FROZEN_LAST, S_SPANNED_KEY, SECTION_LABEL, SHEET_CHART, STRAY_ERROR,
                                 STRAY_LABEL, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TAB_NAME, TITLE, TOTAL, V_NUMBER, V_TEXT)
 from engine.sheet.payload import tab_from_json, workbook_from_json
-from engine.sheet.values import cell_figures, figures_of, format_kind, parse_number, parse_period
+from engine.sheet.values import cell_figures, figure_share, figures_of, format_kind, parse_number, parse_period
 
 
 def _tab(rows, name="Sheet1", **more):
@@ -2210,7 +2210,34 @@ def test_header_lines_one_merged_cell_joins_are_one_header():
     assert [c.name for c in tables[0].columns][2:] == ["95% confidence interval from", "95% confidence interval to"]
 
 
+def test_a_texts_share_of_digits_is_counted_without_a_pass_over_each_mark():
+    """figure_share read a text mark by mark in Python, twice: 18 of the 48 seconds a sheet of 42,656 reviews took to
+    compile (DataBench dev 061_Disneyland, 2026-12-16). A text of ASCII is counted in two passes of its bytes; the
+    share is the same for every text, the spaces and digits outside ASCII read as before."""
+    import time
+
+    def by_mark(text):
+        marks = [mark for mark in text if not mark.isspace()]
+        return sum(mark.isdigit() for mark in marks) / len(marks) if marks else 0.0
+
+    texts = ["", " \t\n", "3–2", "W 55-7", "12.9 (55.2)", "Apollo 13", "1996-97", "a\x1cb\x1d1\x1e2\x1f3", "\x0b7\x0c", "10\xa0000", "x² + 3",
+             "٣ من ٥", "１２３ ４５", "1\u20282", "\u3000", "no figure at all", "0123456789", "We paid 120 dollars in 2019.\r\nThe queue was 95 minutes."]
+    for text in texts:
+        assert figure_share(text) == by_mark(text), (text, figure_share(text), by_mark(text))
+    review = "We visited in 2019 and paid 120 dollars each; the queue for Space Mountain was 95 minutes. " * 200
+    clock = time.perf_counter()
+    for _ in range(40):
+        by_mark(review)
+    slow = time.perf_counter() - clock
+    clock = time.perf_counter()
+    for _ in range(40):
+        figure_share(review)
+    fast = time.perf_counter() - clock
+    assert fast * 5 < slow, (fast, slow)      # 28 times measured: no pass of Python over each mark
+
+
 TESTS = [
+    test_a_texts_share_of_digits_is_counted_without_a_pass_over_each_mark,
     test_number_parser, test_a_minus_that_touches_a_figure_is_its_sign_where_nothing_touches_it_on_the_left, test_period_parser, test_format_kinds, test_formula_shapes, test_clean_table_comes_out_unchanged, test_title_lines_give_context, test_multi_row_header_joins_with_merges, test_a_label_carried_right_stops_where_the_group_above_it_ends,
     test_total_lines_are_printed_and_never_records, test_total_word_inside_a_name_stays_a_record, test_total_word_in_prose_is_no_mark,
     test_a_total_printed_over_its_block_is_printed, test_totals_over_their_blocks_above_a_total_at_the_foot_are_printed, test_a_total_over_its_block_is_read_by_the_lines_under_it, test_a_lone_label_over_repeated_labels_is_a_panels_name, test_a_total_over_subtotals_and_loose_lines_is_printed, test_published_whole_numbers_tie_within_their_rounding,

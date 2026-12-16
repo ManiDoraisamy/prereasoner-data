@@ -530,6 +530,9 @@ class _Search:
         self.policy = decoder.policy
         self.checks = _Checks(self.policy.condition_checks)
         self.slots: dict[tuple, object] = {}
+        self.sequences: dict[tuple, int] = {}                       # a sequence of conditions -> its number
+        self.lists: dict[int, tuple[list, int]] = {}                # a list of conditions seen (by identity, held) -> its sequence's number
+        self.plain: dict[int, tuple[list, list]] = {}               # a list of conditions seen -> itself without choices
         self.by_slot: dict[str, list[str]] = {}
         for name in sorted(reading.scores):
             self.by_slot.setdefault(slot_of(name), []).append(name)
@@ -608,6 +611,7 @@ class _Search:
         written = {float(name.split(":", 1)[1]) for name in self.positive(SLOT_NUMBER)}
         written |= {float(body) for body in (name.split(":", 1)[1] for name in self.positive(SLOT_PERIOD)) if body.isdigit()}
         stated: dict[int, list[str | float]] = {}
+        known: dict[tuple[int, bool], set] = {}      # (column, whether numbers) -> the values stated so far, as they are compared
         many = self.s(coordinate(SLOT_NAMED, MANY_NAMED)) > 0
         for name in sorted(self.positive(SLOT_VALUE), key=lambda name: (round(-self.s(name), _ROUND), name)):
             body = name.split(":", 1)[1]
@@ -621,8 +625,10 @@ class _Search:
             held = number if number is not None and position in index.number_columns and table.columns[position].kind == "number" else value
             if number is not None and number not in written:
                 continue
-            key = (lambda v: v) if isinstance(held, float) else fold
-            if key(held) not in {key(v) for v in stated.get(position, []) if isinstance(v, float) == isinstance(held, float)}:
+            compared = held if isinstance(held, float) else fold(held)
+            seen = known.setdefault((position, isinstance(held, float)), set())
+            if compared not in seen:
+                seen.add(compared)
                 stated.setdefault(position, []).append(held)
         out = []
         for position, values in sorted(stated.items()):
@@ -675,7 +681,7 @@ class _Search:
             if number.is_integer():
                 text = str(int(number))
                 for position in range(len(table.columns)):
-                    if runs_in(position) and any(cell and fold(cell) == text for cell in table.texts[position]):
+                    if runs_in(position) and text in table.folds[position]:       # a cell's fold is kept (CatalogTable.folds): never folded again per question
                         candidates.append((self.s(name), name, position, text))
         # a phrase only one of a column's values holds ("30" of "30-34") names that value
         for name in self.positive(SLOT_CONTAINS):
@@ -685,7 +691,7 @@ class _Search:
                 head, _, tail = rest.rpartition("=")
                 text = fold(head if head and tail in ANCHORS else rest)
                 if runs_in(int(position)):
-                    holding = {fold(cell): cell for cell in table.texts[int(position)] if cell and text in fold(cell)}
+                    holding = {folded: cell for cell, folded in zip(table.texts[int(position)], table.folds[int(position)]) if folded is not None and text in folded}
                     if len(holding) == 1:
                         candidates.append((self.s(name), name, int(position), next(iter(holding.values()))))
         anchors: dict[int, list[tuple[str, str]]] = {}
@@ -717,18 +723,18 @@ class _Search:
         """The values of a column around one, as a run reads them, in each section that holds it ("3" among the rooms
         and among the bedrooms): those the section's lines hold, each once, in the sheet's order, as far on each side
         as each holds a digit; and where the value stands among them."""
-        texts = table.texts[position]
+        texts, folds = table.texts[position], table.folds[position]      # each cell's fold is kept: never folded again per question
         want = fold(value)
-        sections = list(dict.fromkeys(line.section for line, text in zip(table.lines, texts) if text and fold(text) == want))
+        sections = list(dict.fromkeys(line.section for line, folded in zip(table.lines, folds) if folded == want))
         out = []
         for section in sections:
             ordered: list[str] = []
-            seen: set[str] = set()
-            for line, text in zip(table.lines, texts):
-                if text and line.section == section and fold(text) not in seen:
-                    seen.add(fold(text))
+            seen: dict[str, int] = {}
+            for line, text, folded in zip(table.lines, texts, folds):
+                if folded is not None and line.section == section and folded not in seen:
+                    seen[folded] = len(ordered)
                     ordered.append(text)
-            at = next(i for i, text in enumerate(ordered) if fold(text) == want)
+            at = seen[want]
             low, high = at, at
             while low > 0 and _digits(ordered[low - 1]):
                 low -= 1
@@ -1073,11 +1079,30 @@ class _Search:
         return [options[at] for at in order]
 
     # ------------------------------------------------------------------------------------------------ frames
+    def sequence(self, atoms: list[_Option]) -> int:
+        """The number of a list's sequence of conditions, one per distinct sequence, read once per list: the slots are
+        kept by it. A key holding every condition was hashed whole at each of a question's several hundred reads of its
+        slots: 7,500 conditions on 42,000 reviews, about 100,000 on 86,000 films' descriptions, where it was half a
+        question's seconds and more. No list of conditions is changed once built."""
+        held = self.lists.get(id(atoms))
+        if held is None or held[0] is not atoms:
+            held = (atoms, self.sequences.setdefault(tuple(option.payload for option in atoms), len(self.sequences)))
+            self.lists[id(atoms)] = held
+        return held[1]
+
+    def without_choices(self, atoms: list[_Option]) -> list[_Option]:
+        """_without_choices of a list, built once per list: the same list each time, so its sequence is read once."""
+        held = self.plain.get(id(atoms))
+        if held is None or held[0] is not atoms:
+            held = (atoms, _without_choices(atoms))
+            self.plain[id(atoms)] = held
+        return held[1]
+
     def condition_slot(self, table: CatalogTable, index: TableIndex, atoms: list[_Option], count: int, rank: bool, any_line: bool = False, choices: bool = False):
         """The sets of count conditions the policy keeps, or None: all values with one condition, the top 50 of a column for a rank form; the top 50 with two; the top 20 with three; beyond that only what the reading scores strongly. A choice among named values (OneOf) only where choices says so: a rank's "which of A or B". Kept per the atoms it is built from: a show or a rank reads a named line's neighbour, not the lines before or after it (table_frames), so its slot is not a figure's."""
         if not choices:
-            atoms = _without_choices(atoms)
-        key = (table.id, count, rank and count == 1, any_line, tuple(option.payload for option in atoms))
+            atoms = self.without_choices(atoms)
+        key = (table.id, count, rank and count == 1, any_line, self.sequence(atoms))
         held = self.slots.get(key, False)
         if held is not False:
             return held
@@ -1099,7 +1124,7 @@ class _Search:
                 frames.append(_Frame(total, slots, lambda options, b=build: b(options, ())))
                 continue
             if count > max_policy and count <= 3:
-                slot = _Conditions([option for option in (atoms if choices else _without_choices(atoms)) if option.score >= self.policy.strong_condition], count, index, table, self.set_score, self.checks, any_line=any_line)
+                slot = _Conditions([option for option in (atoms if choices else self.without_choices(atoms)) if option.score >= self.policy.strong_condition], count, index, table, self.set_score, self.checks, any_line=any_line)
             else:
                 slot = self.condition_slot(table, index, atoms, count, rank, any_line, choices)
             if isinstance(slot, _Conditions) and slot.groups < count:
@@ -1405,7 +1430,7 @@ class _Search:
         shown_numbers = self.column_options(table, index.number_columns, SLOT_SHOWN)
         two = s(coordinate(SLOT_CONDITIONS, table.id, 2))
         summed = s(coordinate(SLOT_AGGREGATE, SUM))
-        for held, other in self.contrast_groups(table, _without_choices(atoms)):
+        for held, other in self.contrast_groups(table, self.without_choices(atoms)):
             for op in asked:
                 frames.append(_Frame(versus + ways[op] + two, (shown_numbers, held, other), lambda options, o=op: _versus_lines(table, options, o)))
                 # the lines of one value against those of another, counted or a measure added ("more reporting entries
@@ -1503,7 +1528,7 @@ class _Search:
 
     def calc_frames(self, table: CatalogTable, index: TableIndex, atoms: list[_Option], measures: list[_Option], plain: list[_Option]) -> list[_Frame]:
         """Calc as a contrast: two sides differing in one slot. Spent only when the reading scores calc at all."""
-        atoms = _without_choices(atoms)
+        atoms = self.without_choices(atoms)
         s = self.s
         form = s(coordinate(SLOT_FORM, CALC))
         if coordinate(SLOT_FORM, CALC) not in self.reading.scores:

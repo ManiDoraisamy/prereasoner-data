@@ -181,6 +181,67 @@ def test_partial_value_match():
     assert coordinate("contains", col(0).name, "trans") in partly
 
 
+def test_a_question_reads_its_conditions_once_not_at_each_of_its_frames():
+    """DataBench dev 061_Disneyland (42,656 reviews: 20 to 48 s a question on the development box, over half of it
+    here) and the train split's 044_IMDb (85,855 films: 64 to 205 s): a question's slots were kept by a key holding
+    every condition of the table, hashed whole at each of the several hundred reads of a slot, and the list without
+    its choices was built again at each (about 100,000 conditions on the films: 63 million hashes a question); and a
+    number or a phrase the reading holds folded every cell of every text column again, where the catalog keeps each
+    cell's fold, and each value the reading holds was compared with a set of the earlier ones folded anew; the word
+    reader split into words every value a question word reaches, those reached only by a word common to the column
+    (42,000 reviews holding "reviews") to pass them over. The slots
+    are kept by a sequence's number read once per list (_Search.sequence, without_choices), the kept folds are read
+    (run_atoms, _run_lists) and the stated values' folds are kept as they are met (one_of_atoms). Nothing a question
+    lists changes: the decoder's programs are the same, in order."""
+    import engine.program.decoder as decoder_module
+    from engine.program.index import Atom
+    kinds = ("northern", "coastal", "retail", "mining", "dairy", "export", "textile", "freight")      # each in an eighth of the names: telling words
+    rows = [["Name", "Size", "Region", "Loan"]] + [[f"firm {at} {kinds[at % 8]}", ("1 to 4", "5 to 9", "10 to 19", "20 or more")[at % 4], ("x", "y", "z")[at % 3], float(at)] for at in range(1, 1201)]
+    catalog, table, tables = _setup(rows)
+    decoder = Decoder(catalog)
+    import engine.program.words as words_module
+    question = "How many northern, coastal or retail firm names with 5 or more in size have a loan above 10 in region x?"
+    first_words, read = words_module.words_of, []
+    words_module.words_of = lambda text: read.append(text) or first_words(text)
+    try:
+        reading = read_question(question, catalog, decoder)
+    finally:
+        words_module.words_of = first_words
+    # "firm" is in every name and tells none apart: the 750 names it alone reaches are passed over unread
+    assert len(read) < 600, len(read)
+    first_hash, first_fold, first_plain = Atom.__hash__, decoder_module.fold, decoder_module._without_choices
+    counts = {"hash": 0, "fold": 0, "plain": 0}
+
+    def counted_hash(atom):
+        counts["hash"] += 1
+        return first_hash(atom)
+
+    def counted_fold(value):
+        counts["fold"] += 1
+        return first_fold(value)
+
+    def counted_plain(atoms):
+        counts["plain"] += 1
+        return first_plain(atoms)
+
+    Atom.__hash__, decoder_module.fold, decoder_module._without_choices = counted_hash, counted_fold, counted_plain
+    try:
+        programs = [scored.program for scored in decoder.decode(reading, k=50).programs]
+    finally:
+        Atom.__hash__, decoder_module.fold, decoder_module._without_choices = first_hash, first_fold, first_plain
+    conditions = sum(1 for name in reading.scores if name.startswith(("value:", "contains:")))
+    assert programs and conditions > 400, (len(programs), conditions)      # 450 names hold a word of the question: each a condition
+    # each list of conditions is read a few times (its sequence, its choices), never once per frame: several hundred
+    assert counts["hash"] < 20 * conditions, counts
+    assert counts["plain"] < 20, counts
+    # a column's cells are not folded again for each value the reading holds (450 here): a run's own values, sorted, only
+    assert counts["fold"] < 20 * len(table.lines), counts
+    # the catalog's kept fold is the fold of its kept text, cell by cell: what the kept folds are read for
+    for texts, folds in zip(table.texts, table.folds):
+        assert all((text is None) == (folded is None) and (text is None or fold(text) == folded) for text, folded in zip(texts, folds))
+    assert programs == [scored.program for scored in decoder.decode(reading, k=50).programs]
+
+
 def test_case_and_spacing_do_not_count():
     """37 questions hold a value differing from its cell only by case; 3 fail against the stored spelling."""
     _, table, tables, col = _trades()
@@ -3786,6 +3847,7 @@ def test_the_planners_modules_are_imported_before_a_preparation_thread_starts() 
 
 
 TESTS = [
+    test_a_question_reads_its_conditions_once_not_at_each_of_its_frames,
     test_a_backbones_tokenizer_takes_one_call_at_a_time,
     test_the_stock_reader_loads_its_backbone_onto_the_serving_device,
     test_the_planners_modules_are_imported_before_a_preparation_thread_starts,
