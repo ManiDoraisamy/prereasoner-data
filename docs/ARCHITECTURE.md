@@ -792,12 +792,16 @@ chat service keeps each turn of a client's chat as it settles, before its reply 
 `_keep_turn`), under the key the client made once for the question (`turnKey`, the same for a request sent again after
 a 409 and for the turn's retry): its question, how it ended (answered, clarified, failed, or chat), its reply, the
 analysis revision it answered with (only one the conversation holds complete) and its mark; a retry's outcome is kept
-beside the answer it retried. A client's snapshot (`conversation.state`, a sheet session's sidebar state) keeps how it
-drew each turn; every client opens a chat with the server's turns merged into its snapshot
-(`turn-renderer.js mergedTurns`), and a snapshot that lacks a kept turn opens with every turn and the latest answer's
-workbook rather than as saved. API completions keep no turns: the router resends the whole chat each time.
+beside the answer it retried (only one naming a workbook the conversation holds complete, or none). A client's
+snapshot (`conversation.state`, a sheet session's sidebar state) keeps how it drew each turn; every client opens a chat
+with the server's turns merged into its snapshot (`turn-renderer.js mergedTurns`), in the server's order, a turn its
+retry answered as answered, and a snapshot that lacks a kept turn, holds them in another order or lacks a turn's
+workbook opens with every turn, the transcript rebuilt from them, and the latest answer's workbook rather than as
+saved. The chat's reply says how keeping its turn ended (`kept`: kept, conflict with the retry the engine keeps, or not
+kept), and a retry the server holds a newer answer for shows that answer (`keptRetry`). API completions keep no turns:
+the router resends the whole chat each time.
 
-Defaults are 1,000 active durable conversations and 1,000 spreadsheet-session bindings per user, 256 MiB of
+Defaults are 1,000 active durable conversations and 1,000 spreadsheet-session bindings per user, 1 GiB of
 serialized source and workbook state per user, 1 MiB per browser snapshot, 32 MiB per analysis revision, at most 50
 analyses and 100 revisions per analysis, and deletion after 90 days of inactivity. Expired records stop consuming
 conversation and spreadsheet-session slots immediately; the daily cleanup removes their stored data. Configuration

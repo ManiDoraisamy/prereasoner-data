@@ -25,6 +25,7 @@ from engine import request_deadline, request_timing
 DEFAULT_TIMEOUT = request_deadline.REPLY_SECONDS  # the longest an engine reply takes: its budget and its cleanup
 QUESTION_COUNT_TIMEOUT = 30.0    # one row's update: an API key's answered question (call_question_count)
 TURN_RECORD_TIMEOUT = 5.0        # one row's write: a chat turn the engine keeps (call_record_turn); its reply waits on it
+TURN_KEPT, TURN_CONFLICT, TURN_NOT_KEPT = "kept", "conflict", "not kept"   # how call_record_turn ended
 # Stored sheets this process fetched, by (principal, conversation, source hash). A hash names one content,
 # and the principal keys the entry so a cached copy never answers a user the engine did not authorize.
 _SOURCES: OrderedDict = OrderedDict()
@@ -408,11 +409,15 @@ class EngineStatusError(RuntimeError):
 async def call_record_turn(conversation_id: str, key: str, *, turn: dict[str, Any] | None = None,
                            retry: dict[str, Any] | None = None, base_url: str | None = None,
                            token: str | None = None, request_id: str | None = None,
-                           client: httpx.AsyncClient | None = None) -> bool:
+                           client: httpx.AsyncClient | None = None) -> dict[str, Any]:
     """Keep one settled turn of a chat on the engine (engine/conversations.py TurnStore), or with ``retry`` the outcome
     of its retry: asked once more when the first try did not reach the engine or the engine failed, never after a
-    timeout (the turn's reply waits on this call: at most about one TURN_RECORD_TIMEOUT). True when the engine kept it;
-    a turn the engine refused (its conversation gone, the person's storage full) is not asked again."""
+    timeout (the turn's reply waits on this call: at most about one TURN_RECORD_TIMEOUT). Returns how it ended,
+    {"outcome": TURN_KEPT | TURN_CONFLICT | TURN_NOT_KEPT}: kept (recorded, or the same turn kept before); conflict,
+    the engine keeping another outcome under the key, with ``retry`` the retry it keeps (its answer is the turn's on
+    every reload, so the client that asked shows it now: the outside review of 89e23b0c, 2026-12-16, found the two
+    told apart by the engine and not by the chat); or not kept (no turn under the key, a refusal such as the person's
+    storage full, no answer). A refused turn is not asked again."""
     base = (base_url or _engine_base_url()).rstrip("/")
     body: dict[str, Any] = {"id": conversation_id, "key": key}
     body.update({"retry": retry} if retry is not None else (turn or {}))
@@ -422,20 +427,25 @@ async def call_record_turn(conversation_id: str, key: str, *, turn: dict[str, An
                 response = await _send(http, "POST", f"{base}/api/conversation/turn", json=body,
                                        headers=_headers(token, request_id), timeout=TURN_RECORD_TIMEOUT)
         except httpx.TimeoutException:
-            return False
+            return {"outcome": TURN_NOT_KEPT}
         except httpx.HTTPError:
             continue
         if response.status_code == 200:
             try:
                 ack = response.json()
             except ValueError:
-                return False
+                return {"outcome": TURN_NOT_KEPT}
             # A duplicate has a sequence. A retry without its original turn has none.
-            return (isinstance(ack, dict) and ack.get("key") == key and not ack.get("conflict")
-                    and type(ack.get("seq")) is int and ack["seq"] > 0 and type(ack.get("recorded")) is bool)
+            if not (isinstance(ack, dict) and ack.get("key") == key and type(ack.get("seq")) is int and ack["seq"] > 0
+                    and type(ack.get("recorded")) is bool):
+                return {"outcome": TURN_NOT_KEPT}
+            if ack.get("conflict"):
+                kept = ack.get("retry")
+                return {"outcome": TURN_CONFLICT, "retry": kept if isinstance(kept, dict) else None}
+            return {"outcome": TURN_KEPT}
         if response.status_code < 500:
-            return False
-    return False
+            return {"outcome": TURN_NOT_KEPT}
+    return {"outcome": TURN_NOT_KEPT}
 
 
 async def call_analysis_catalog(conversation_id: str, *, base_url: str | None = None,

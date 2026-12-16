@@ -641,6 +641,9 @@ async function retryTurn(index){
     if(j&&j.reply&&!j.error){ const traces=Array.isArray(j.traces)?j.traces:[], last=traces[traces.length-1];
       retried={reply:j.reply, check:shared.turnCheck(traces), analysis:(last&&last.engine&&last.engine.analysis)||null,
         calls:traces.map(t=>({jobId:t.jobId,question:t.question,read_as:t.read_as}))}; }
+    const kept=shared.keptRetry&&shared.keptRetry(j);         // the server keeps a newer retry's answer: the turn's
+    if(kept)retried={reply:kept.reply, check:kept.check, analysis:kept.analysis||null,
+      calls:Array.isArray(kept.calls)?kept.calls:[]};
   }catch(_){}
   if(convId()!==cid)return;                                   // another chat is open by now
   const now=shared.revisedTurn(was,retried), at=CHAT.findIndex(t=>t.key===key);

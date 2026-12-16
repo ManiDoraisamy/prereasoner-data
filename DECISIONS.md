@@ -9089,6 +9089,20 @@ to be raised in the engine (`CLAUDE.md`, recorded at the owner's ruling).
 disagreed with a high-probability one it was warned; both now carry the choice's own level. The measured levels,
 and the transition from the judged marks, are in `spider/results/RESULTS.md`.
 
+## A person's conversations hold 1 GiB (2026-12-16)
+
+**Decision (the owner's: "Raise it to 1 GiB").** What one person's conversations may hold (`engine/conversations.py`
+`_check_storage`: sources and snapshots, analyses, kept turns) is 1 GiB by default (`engine/config.py`
+`max_conversation_storage_bytes`, `MAX_CONVERSATION_STORAGE_BYTES`), and the deploy's variable says the same
+(`infra/variables.tf`; production's `prereasoner-api` sets it on the service). An API key's own quota (20 GiB) is
+unchanged.
+
+**Why.** The quota is spent on the uploads at their stored size: Fremont bridge stored 4,038,447 bytes and one
+analysis 13,129; CDC excess deaths 8,656,260 and 21,813. About 30 such files filled the 256 MiB a person held, and the
+limits release's own check of CDC excess deaths was refused "conversation storage limit reached" (2026-12-16). The
+database had room: 12 GB on a 20 GB disk that grows by itself, every chat table 747 MB. The prepared tables (12 to 16
+MB a large file, `chat.prepared_table`) are not counted and sit on top.
+
 ## The server keeps a chat's turns; a client's snapshot keeps how it drew them (2026-12-16)
 
 **Decision.** Each settled turn of a client's chat is kept by the server (`engine.conversations.TurnStore`, chat
@@ -9131,6 +9145,46 @@ what the server kept, each now refused, each with a test that failed for the obs
 - *Home's history.* Home loaded no turn renderer, so the loader kept the snapshot's turns alone and marked the read
   done, and the reason page skipped its own: a chat opened from Home's history lacked a turn asked in another tab.
   Home loads the renderer, and the read is marked done only when the server's turns came and were merged.
+
+**A reopened chat is the server's chat (2026-12-16).** An outside review of 89e23b0c reloaded four chats wrong on both
+versions it ran, and found two ways the store kept a retry badly and one the chat service dropped what the engine said;
+each is fixed with a test that fails on the old code for the observed reason:
+
+- *Two turns in the same words* became one: a snapshot turn the server holds under no key of its own was matched to
+  a server turn by its words. A keyed turn is now matched by its words only where it opened the same workbook as the
+  server's turn or its retry (a linked view, whose key its page made); a turn saved before turns had keys is matched
+  by its words, as before. Either is drawn under the server's key, so its retry is kept beside it (`mergedTurns`).
+- *Two tabs that settled in another order* drew the server's order and gave the assistant the snapshot's: a snapshot
+  that holds the turns in another order than the server's is behind, and its transcript is rebuilt from the merged
+  turns.
+- *A failed turn its retry answered* was drawn with the retry's answer and left failed, out of the transcript: a turn
+  its retry answered is answered (`keptTurn`).
+- *A workbook the snapshot did not name* stayed unopened beside the right words: a client that keeps each turn's
+  workbook (the web chat, the Sheets sidebar) says so (`mergedTurns`'s `analysis`), and its turn that names none where
+  the server's answer opened one is behind, so the page opens it. The Excel pane keeps no workbook with its turns and
+  is not asked.
+- *A retry naming a workbook never saved* was kept with the workbook stripped, its answer then drawn on the first
+  reading's workbook, and a retry kept with no workbook barred the verified retry that followed. Such a retry is now
+  refused, and a kept retry with no workbook gives way to a retry with a later revision of the turn's own analysis
+  (`record_retry`). A retry with no workbook (the sheet cannot answer) is kept.
+- *A conflict the chat did not tell apart.* The engine answered a refused write with `conflict`, and the chat service
+  logged it as it logged a lost write and told the client nothing. `call_record_turn` now returns how the write ended
+  (kept, conflict with the retry the engine keeps, not kept), the chat's reply carries it as `kept`, and a retry whose
+  reply says the server keeps a newer retry's answer shows that answer at once (`turn-renderer.js keptRetry`, in the
+  web chat and the Excel pane). The Sheets sidebar's script returns chosen fields only, so the sidebar shows it at its
+  next open, from the kept turns, as before.
+
+- *Two retries no revision orders.* A retry asks its turn's question again, and the analysis whose latest question it
+  is takes its next revision; a follow-up that renamed the turn's analysis leaves the retry a new analysis. A kept retry
+  in another analysis's workbook, or in none (the sheet cannot answer), then barred every later retry, and with the
+  chat's `kept` its client put the kept "cannot answer" in place of the verified answer it had just drawn (the review's
+  probe of this change, 2026-12-17). A kept "cannot answer" now gives way to any retry that answers on the sheet as it
+  is now (its revision of the conversation's current `dataset_version`; of the turn's own analysis, later than the
+  turn's), whenever it was completed: a retry left running while another tab synced a changed sheet does not replace
+  a "cannot answer" given after the sync. Two answers in workbooks of different analyses go by the sheet (the current
+  dataset version over an older), then by the database's clock: the retry whose workbook revision was completed after
+  the kept retry was kept (`analysis_revision.completed_at` against `conversation_turn.updated_at`, which only a kept
+  retry sets on a turn that has one) is the later, and replaces it.
 
 The Decisions API's 404 resends (24 sends of a call's own beside its attempts, for the early-access id that answered
 404 on up to half its calls) are removed with the early-access id: the public id answers, and a 404 is a failure like

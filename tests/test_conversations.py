@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 from engine import conversations
@@ -479,7 +479,7 @@ def test_an_api_keys_conversations_lapse_under_their_own_limits():
             pass
 
         def fetchone(self):
-            return (300 * 1024 * 1024,)
+            return (400 * 1024 * 1024,)
 
     conversations._check_storage(Cursor(), "api:openrouter", replacement=0)
     try:
@@ -487,7 +487,45 @@ def test_an_api_keys_conversations_lapse_under_their_own_limits():
     except conversations.QuotaExceeded:
         pass
     else:
-        raise AssertionError("a person's 256 MB still binds a person")
+        raise AssertionError("a person's 1 GiB still binds a person")
+
+
+def test_a_persons_conversations_hold_one_gib_by_default():
+    """Owner, 2026-12-16 ("Raise it to 1 GiB"): about 30 large uploads filled the 256 MiB a person's conversations held,
+    and a check of an 8.5 MB file on production was refused "conversation storage limit reached". With no
+    MAX_CONVERSATION_STORAGE_BYTES set, a person holds 1 GiB: an account at 300 MiB saves its next large upload, one
+    whose next upload would pass 1 GiB is refused. The deploy's variable says the same (infra/variables.tf), so a clone
+    and the open-source deploy hold what production holds."""
+    import os
+    import re
+    from pathlib import Path
+
+    upload = 8_656_260                                   # CDC excess deaths as stored (2026-12-16)
+
+    class Cursor:
+        def __init__(self, held):
+            self.sums = [held, 0, 0]                     # sources and snapshots, analyses, turns
+
+        def execute(self, statement, params=None):
+            pass
+
+        def fetchone(self):
+            return (self.sums.pop(0),)
+
+    with patch.dict(os.environ):
+        os.environ.pop("MAX_CONVERSATION_STORAGE_BYTES", None)
+        assert conversations.config.max_conversation_storage_bytes() == 1024 ** 3
+        conversations._check_storage(Cursor(300 * 1024 ** 2), "google-sub", replacement=upload)
+        conversations._check_storage(Cursor(1024 ** 3 - upload), "google-sub", replacement=upload)
+        try:
+            conversations._check_storage(Cursor(1024 ** 3 - upload + 1), "google-sub", replacement=upload)
+        except conversations.QuotaExceeded:
+            pass
+        else:
+            raise AssertionError("an upload past a person's 1 GiB was kept")
+    variables = (Path(__file__).resolve().parent.parent / "infra" / "variables.tf").read_text(encoding="utf-8")
+    block = re.search(r'variable "max_conversation_storage_bytes" \{(.*?)\n\}', variables, re.S).group(1)
+    assert re.search(r"default\s*=\s*1073741824\b", block), "the deploy's default is the engine's"
 
 
 def test_admin_deletion_drops_one_conversation_schema_per_transaction():
@@ -1058,10 +1096,19 @@ _ANALYSIS = {"analysis_id": "a_" + "8" * 32, "slug": "tier_totals", "revision": 
 _CHECK = {"state": "decided", "level": "very_likely_correct", "reason": "The reading is the stock one."}
 
 
-def _turn_rules(*, owner=True, complete=True, row=None, count=(2, 2)):
+_KEPT_AT = datetime(2026, 12, 16, 22, 0, tzinfo=timezone.utc)       # when a row's retry was kept (updated_at)
+_COMPLETED_AT = datetime(2026, 12, 16, 22, 30, tzinfo=timezone.utc)  # when a named workbook revision was completed
+
+
+def _turn_rules(*, owner=True, complete=True, row=None, count=(2, 2), version=2, kept_version=2):
+    """``complete``: the named workbook revision is complete (at _COMPLETED_AT, or at the datetime given) or not.
+    ``version``: the dataset version it was computed on, the conversation's being 2; ``kept_version``: the kept
+    retry's revision's."""
+    done = None if complete is False else (_COMPLETED_AT if complete is True else complete, version, 2)
     return [("pg_advisory_xact_lock", None, []),
             ('FROM "chat"."user_conversation" WHERE conversation_id', (1,) if owner else None, []),
-            ("ar.status = %s", (1,) if complete else None, []),
+            ("ar.status = %s", done, []),
+            ("SELECT ar.dataset_version FROM", (kept_version,), []),
             ("SELECT COALESCE(SUM", (0,), []),
             ("turn_key = %s FOR UPDATE", row, []),
             ("SELECT COUNT(*), COALESCE(MAX(seq), 0)", count, [])]
@@ -1140,7 +1187,7 @@ def test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_ke
     retry = {"reply": "Gold: 940.75 USD", "check": {"state": "retried", "level": "likely_correct"},
              "analysis": {**_ANALYSIS, "revision": 3}, "calls": [{"jobId": "j1", "read_as": "total by tier"}]}
     limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
-    row = (4, "total by tier", "Gold: 900 USD", _ANALYSIS, _CHECK, 120, None)
+    row = (4, "total by tier", "Gold: 900 USD", _ANALYSIS, _CHECK, 120, None, _KEPT_AT)
     cursor = _Scripted(_turn_rules(row=row))
     with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
         assert conversations.TURNS.record_retry("user", _CID, _KEY, retry) == {"key": _KEY, "seq": 4, "recorded": True}
@@ -1201,7 +1248,7 @@ def test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry():
             result = conversations.TURNS.record("user", _CID, _KEY, late)
         if result.get("recorded") or cursor.writes():
             errors.append(case)
-    retry_row = (4, answer["question"], answer["reply"], _ANALYSIS, _CHECK, 150, newest)
+    retry_row = (4, answer["question"], answer["reply"], _ANALYSIS, _CHECK, 150, newest, _KEPT_AT)
     for case, late in [
         ("same retry twice", newest),
         ("late retry failure", {"reply": "timed out", "check": {"state": "erred"}}),
@@ -1228,7 +1275,75 @@ def test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry():
         assert conversations.TURNS.record_retry("user", _CID, _KEY, later)["recorded"]
 
 
+def test_a_retry_naming_an_unsaved_workbook_is_refused_and_bars_no_later_retry():
+    """The outside review of 89e23b0c (2026-12-16), at the store on PostgreSQL 17: a retry naming a workbook revision
+    the conversation never completed was kept with its workbook stripped (its answer then drawn on the first reading's
+    workbook), and a retry kept with no workbook barred the verified retry that followed. Such a retry is refused,
+    naming the retry the server keeps; a kept retry with no workbook gives way to a retry that answers on the sheet as
+    it is now (of the turn's own analysis, a revision later than the turn's). Two answers in different analyses go by
+    the sheet's version, then by the clock (the review's probe of this change, 2026-12-17)."""
+    row = (4, "total by tier", "Gold: 900 USD", _ANALYSIS, _CHECK, 120)
+    answered = {"state": "retried", "level": "likely_correct"}
+    unsaved = {"reply": "Gold: 940 USD", "analysis": {**_ANALYSIS, "revision": 5}, "check": answered}
+    verified = {**unsaved, "analysis": {**_ANALYSIS, "revision": 3}}
+    unbound = {**unsaved, "analysis": None}
+    cannot = {"reply": "The sheet does not hold that.", "analysis": None,
+              "check": {"state": "retried", "answerable": False}}
+    other = {**verified, "analysis": {"analysis_id": "a_" + "9" * 32, "slug": "renamed", "revision": 2}}
+    wrong = []
+    before, stale = _KEPT_AT - timedelta(minutes=5), {"version": 1}
+    for case, kept, proposed, complete, recorded, *sheet in [
+        ("a workbook never saved", None, unsaved, False, False),
+        ("a kept retry with no workbook, then a verified one", unbound, verified, True, True),
+        ("a kept retry with no workbook, then the first reading's own revision", unbound,
+         {**verified, "analysis": {**_ANALYSIS, "revision": 2}}, True, False),
+        ("a kept retry with no workbook, then an older one", unbound,
+         {**verified, "analysis": {**_ANALYSIS, "revision": 1}}, True, False),
+        ("a retry with no workbook (the sheet cannot answer)", None, unbound, True, True),
+        ("a kept retry with a workbook, then one with none", verified, unbound, True, False),
+        ("a kept retry with no workbook, then a failed one", unbound, {**verified, "check": {"state": "erred"}},
+         True, False),
+        # The review's probe (2026-12-17): its client put a kept "cannot answer" in place of the verified answer it had
+        # just drawn. An answer on the sheet as it is now replaces a kept "cannot answer", whenever it was completed;
+        # one computed before a sync another tab made does not.
+        ("a kept 'cannot answer', then one in another analysis completed after it was kept", cannot,
+         other, True, True),
+        ("a kept 'cannot answer', then one in another analysis completed before it was kept", cannot,
+         other, before, True),
+        ("a kept 'cannot answer', then one in another analysis on the sheet before a sync", cannot,
+         other, True, False, stale),
+        ("a kept 'cannot answer', then the turn's own later revision on the sheet before a sync", cannot,
+         verified, True, False, stale),
+        ("a kept 'cannot answer', then another", cannot, {**cannot, "reply": "No such column."}, True, False),
+        ("a kept answer, then a 'cannot answer'", other, cannot, True, False),
+        # Two answers in different analyses, which no revision orders: by the sheet's version, then by the clock.
+        ("a kept retry in another analysis, then the turn's own later revision completed after it", other,
+         verified, True, True),
+        ("a kept retry in another analysis, then the turn's own revision completed before it", other,
+         verified, before, False),
+        ("a kept retry in another analysis, then one on the sheet before a sync, completed after it", other,
+         verified, True, False, stale),
+        ("a kept retry on the sheet before a sync, then one on the sheet now completed before it", other,
+         verified, before, True, {"kept_version": 1}),
+        ("a kept retry in another analysis, then its earlier revision", other,
+         {**other, "analysis": {**other["analysis"], "revision": 1}, "reply": "Gold: 930 USD"}, True, False),
+    ]:
+        cursor = _Scripted(_turn_rules(row=(*row, kept, _KEPT_AT), complete=complete, **(sheet[0] if sheet else {})))
+        with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
+                patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000):
+            result = conversations.TURNS.record_retry("user", _CID, _KEY, proposed)
+        if (bool(cursor.writes()) is not recorded or result["recorded"] is not recorded
+                or bool(result.get("conflict")) is recorded
+                or (not recorded and result.get("retry") != kept)):
+            wrong.append((case, result))
+        if recorded and cursor.writes() and json.loads(cursor.writes()[0][1][0]) != proposed:
+            wrong.append((case, "kept another retry than the one sent"))
+    assert not wrong, wrong
+
+
 TESTS = [
+    test_a_persons_conversations_hold_one_gib_by_default,
+    test_a_retry_naming_an_unsaved_workbook_is_refused_and_bars_no_later_retry,
     test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry,
     test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled,
     test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_kept_turns,

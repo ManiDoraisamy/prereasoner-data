@@ -166,9 +166,9 @@ variable "max_conversations_per_user" {
 }
 
 variable "max_conversation_storage_bytes" {
-  description = "Maximum stored source-table and workbook-state bytes per authenticated user."
+  description = "Maximum stored source-table and workbook-state bytes per authenticated user (1 GiB, engine/config.py)."
   type        = number
-  default     = 268435456
+  default     = 1073741824
   validation {
     condition     = var.max_conversation_storage_bytes >= 1048576 && floor(var.max_conversation_storage_bytes) == var.max_conversation_storage_bytes
     error_message = "max_conversation_storage_bytes must be a whole number of at least 1 MiB."

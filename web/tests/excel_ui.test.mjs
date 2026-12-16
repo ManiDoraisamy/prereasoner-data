@@ -66,6 +66,9 @@ assert.match(pane, /response = await finishFromTrace\(error, attempts\.stream\(\
 // every way out of a question ends its last attempt's stream (excel_turn_attempts.test.mjs drives each)
 assert.match(pane, /\} finally \{\s*if \(attempts\) attempts\.end\(\);/);
 assert.match(retry, /response = await finishFromTrace\(error, stream, renderer\.TRACE_START_MS\);/);
+// a retry's reply that says the server keeps a newer retry's answer for the turn shows that answer now
+// (turn-renderer.js keptRetry; the outside review of 89e23b0c, 2026-12-16)
+assert.match(retry, /const kept = renderer\.keptRetry && renderer\.keptRetry\(response\);[^\n]*\n\s*if \(kept\) retried = \{reply: kept\.reply, check: kept\.check, reasoning: \[\]\};/);
 assert.match(pane, /if \(run\.status\) start\.see\(\);/);
 assert.match(pane, /return \{promise, cancel, begun: ms => start\.within\(ms\)\};/);
 // A retry that comes back while another question is being answered saves the conversation without that question's

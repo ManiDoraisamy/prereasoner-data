@@ -277,6 +277,8 @@ async function retryTurn(turn) {
     if (response && response.reply && !response.error) {
       retried = {reply: response.reply, check: renderer.turnCheck(response.traces), reasoning: mapReasoning(response)};
     }
+    const kept = renderer.keptRetry && renderer.keptRetry(response);   // the server keeps a newer retry's answer
+    if (kept) retried = {reply: kept.reply, check: kept.check, reasoning: []};
   } catch (_) { /* the turn keeps its answer; its mark says the retry did not finish */ }
   stream.cancel();
   stream.promise.catch(() => {});

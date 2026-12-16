@@ -126,7 +126,7 @@ SQL execution, and verification remain deterministic.
 
 Stored conversations expire after 90 days of inactivity by default (`CONVERSATION_RETENTION_DAYS`,
 bounded to 1-3650 days). Reopening, querying, or saving a conversation refreshes that expiry. The
-default per-user limits are 1,000 durable conversations and 256 MiB of serialized source tables,
+default per-user limits are 1,000 durable conversations and 1 GiB of serialized source tables,
 analysis revisions and workbook state. Saved UI state is limited to 1 MiB; an authoritative
 analysis snapshot is limited to 32 MiB. These limits bound application
 storage; PostgreSQL backups follow the operator's separately configured backup policy.

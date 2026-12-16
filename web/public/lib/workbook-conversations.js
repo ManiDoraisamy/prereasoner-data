@@ -419,7 +419,7 @@ function withKeptTurns(st,kept,cid){
   const shared=window.PrereasonerTurnRenderer;
   if(!Array.isArray(kept)||!kept.length||!shared||!shared.mergedTurns)return st;
   const base=(st&&[1,2,3].includes(st.v)&&(!st.cid||st.cid===cid))?st:{v:3, cid, turns:[], sheets:[], history:[]};
-  const merged=shared.mergedTurns(base.turns,kept,{question:t=>t.q,reply:t=>t.reply});
+  const merged=shared.mergedTurns(base.turns,kept,{question:t=>t.q,reply:t=>t.reply,analysis:t=>t.analysis});
   const turns=merged.turns.map(({saved,kept:view})=>saved||{q:view.question, reply:view.reply, analysis:view.analysis,
     check:view.check, key:view.key, failed:view.status==='failed'||undefined,
     asks:view.calls?shared.renderAsks(view.calls.map(c=>c.read_as||c.question),view.question):undefined});

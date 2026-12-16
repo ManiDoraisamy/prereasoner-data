@@ -197,7 +197,7 @@ const server=http.createServer(async(req,res)=>{
     return send(res,200,{reply,
       traces:[{jobId:'test',question:body.message,engine:shaped(raw)}],
       history:(body.history||[]).concat([{role:'user',content:body.message},{role:'assistant',content:'Answered.'}]),
-      conversation_id:conversation});
+      conversation_id:conversation,...(body.turnKey?{kept:{outcome:'kept'}}:{})});
   }
   if(req.method==='GET'&&url.pathname==='/api/analysis'){
     const key=url.searchParams.get('analysis_id')+':'+url.searchParams.get('revision');

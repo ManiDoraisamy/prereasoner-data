@@ -19,7 +19,7 @@ Env contract:
   RTDB_TRACE_RETENTION_DAYS age-based trace retention (default 7; enforced by the cleanup job).
   CONVERSATION_RETENTION_DAYS inactivity retention for stored conversations (default 90).
   MAX_CONVERSATIONS_PER_USER durable conversation-count cap (default 1000).
-  MAX_CONVERSATION_STORAGE_BYTES per-user stored source/state byte cap (default 256 MiB).
+  MAX_CONVERSATION_STORAGE_BYTES per-user stored source/state byte cap (default 1 GiB: the owner, 2026-12-16).
   AUTH_TEST_SUB        TEST-ONLY auth bypass: a fixed principal, skips Firebase token verification.
   APP_ENV              environment name; test bypasses are honored only in development/test.
   DETERMINISTIC_EXECUTION_MODE auto, python, sql, or verify for supported shared plans.
@@ -174,10 +174,13 @@ def max_conversations_per_user() -> int:
 
 
 def max_conversation_storage_bytes() -> int:
+    """What one person's conversations may hold (engine/conversations.py _check_storage: sources, snapshots, analyses
+    and turns). 1 GiB by default (owner, 2026-12-16: "Raise it to 1 GiB"): about 30 large uploads (CDC excess deaths,
+    8.7 MB stored) filled the 256 MiB a person held before; the uploads themselves are what fills it."""
     try:
-        size = int(os.environ.get("MAX_CONVERSATION_STORAGE_BYTES", str(256 * 1024 * 1024)))
+        size = int(os.environ.get("MAX_CONVERSATION_STORAGE_BYTES", str(1024 * 1024 * 1024)))
     except ValueError:
-        size = 256 * 1024 * 1024
+        size = 1024 * 1024 * 1024
     return max(1024 * 1024, min(size, 10 * 1024 * 1024 * 1024))
 
 

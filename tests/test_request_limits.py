@@ -206,12 +206,13 @@ def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
     cid, key = "c_" + "5" * 32, "t" * 32
     analysis = {"analysis_id": "a_" + "6" * 32, "slug": "tier_totals", "revision": 1, "action": "create"}
     check = {"state": "decided", "level": "very_likely_correct", "reason": "stock reading"}
-    kept, outcome, delivered = [], {}, []
+    kept, outcome, delivered, replies = [], {}, [], []
+    ack = {"outcome": "kept"}
 
     async def record_turn(conversation_id, turn_key, *, turn=None, retry=None, **kwargs):
         assert not delivered, "the turn is kept before its reply leaves"
         kept.append((conversation_id, turn_key, turn, retry, kwargs.get("token")))
-        return True
+        return dict(ack)
 
     async def run_chat(message, tables, history, **kwargs):
         if isinstance(outcome.get("raise"), BaseException):
@@ -229,9 +230,11 @@ def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
         request = urllib.request.Request(
             f"http://127.0.0.1:{httpd.server_address[1]}/chat", data=body, method="POST",
             headers={"Authorization": "Bearer id-token", "Content-Type": "application/json"})
+        replies.clear()
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 status = response.status
+                replies.append(json.loads(response.read()))
         except urllib.error.HTTPError as exc:
             status = exc.code
         delivered.append(status)
@@ -268,6 +271,17 @@ def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
             assert status == 200 and recorded == [(cid, key, None, {
                 "reply": "Gold: 941 USD", "check": retried, "analysis": None,
                 "calls": [{"jobId": "j3", "question": "total by tier", "read_as": "total"}]}, "id-token")], recorded
+            assert replies[-1]["kept"] == {"outcome": "kept"}, "the reply says the server keeps its turn"
+            # The outside review of 89e23b0c (2026-12-16): the engine told a conflict from a kept turn and the chat
+            # did not. A retry the engine keeps another outcome of is answered with the retry it keeps.
+            newer = {"reply": "Gold: 960 USD", "check": retried, "analysis": {**analysis, "revision": 4}, "calls": []}
+            ack.update({"outcome": "conflict", "retry": newer})
+            status, _ = ask(turnKey=key, retry=True)
+            assert status == 200 and replies[-1]["kept"] == {"outcome": "conflict", "retry": newer}, replies
+            assert replies[-1]["reply"] == "Gold: 941 USD", "the retry's own reply is still sent"
+            ack.clear()
+            ack["outcome"] = "kept"
+            assert ask()[0] == 200 and "kept" not in replies[-1], "a request with no turn key says nothing kept"
             outcome["raise"] = RuntimeError("boom")
             status, recorded = ask(turnKey=key)
             assert status == 500 and recorded[0][2] == {"question": "total by tier", "status": "failed",
@@ -1573,7 +1587,8 @@ def test_a_prefetch_is_answered_at_once_and_read_in_the_background():
 
 
 def test_a_turn_write_needs_a_matching_acknowledgement():
-    """A missing parent for a retry returns HTTP 200 without a stored sequence."""
+    """A missing parent for a retry returns HTTP 200 without a stored sequence. A conflict is told apart from a kept turn,
+    with the retry the engine keeps (the outside review of 89e23b0c, 2026-12-16)."""
     import asyncio
     import httpx
     from mcp_server import engine_client
@@ -1582,20 +1597,23 @@ def test_a_turn_write_needs_a_matching_acknowledgement():
         key = "a" * 32
         valid = {"key": key, "seq": 10, "recorded": True}
         failures = []
+        newer = {"reply": "43", "check": {"state": "retried"}, "analysis": None}
+        kept, conflict, lost = {"outcome": "kept"}, {"outcome": "conflict", "retry": newer}, {"outcome": "not kept"}
         for body, wanted in [
-            (valid, True), ({**valid, "recorded": False}, True),
-            ({"key": key, "recorded": False}, False),
-            ({**valid, "recorded": False, "conflict": True}, False),
-            ({**valid, "key": "otherkey"}, False), ({"seq": 10}, False),
-            ({**valid, "seq": 0}, False), ([], False)
+            (valid, kept), ({**valid, "recorded": False}, kept),
+            ({"key": key, "recorded": False}, lost),
+            ({**valid, "recorded": False, "conflict": True, "retry": newer}, conflict),
+            ({**valid, "recorded": False, "conflict": True, "retry": None}, {"outcome": "conflict", "retry": None}),
+            ({**valid, "key": "otherkey", "conflict": True}, lost), ({"seq": 10}, lost),
+            ({**valid, "seq": 0}, lost), ([], lost)
         ]:
             async with httpx.AsyncClient(transport=httpx.MockTransport(
                     lambda request: httpx.Response(200, json=body))) as client:
                 accepted = await engine_client.call_record_turn(
                     "c_" + "1" * 32, key, retry={"reply": "42"}, base_url="https://example.invalid",
                     client=client, token="")
-                if accepted is not wanted:
-                    failures.append(body)
+                if accepted != wanted:
+                    failures.append((body, accepted))
         assert not failures, failures
 
     asyncio.run(probe())

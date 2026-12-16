@@ -538,7 +538,8 @@
             // The chat's turns are the ones the server kept (engine/conversations.py TurnStore), each drawn as this
             // sidebar saved it: a turn asked in another sidebar, or one that settled after this one closed, is in it.
             if (R.mergedTurns && Array.isArray(restored.turns) && restored.turns.length) {
-              var merged = R.mergedTurns(state.turns, restored.turns);
+              var merged = R.mergedTurns(state.turns, restored.turns,
+                {analysis: function (turn) { return turn.analysis; }});   // this sidebar keeps each turn's workbook
               state.turns = merged.turns.map(function (entry) {
                 var kept = entry.kept;
                 if (entry.saved) return entry.saved;

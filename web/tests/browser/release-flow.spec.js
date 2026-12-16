@@ -1047,7 +1047,7 @@ test('an answer very likely wrong is shown at once and replaced in place by its 
 // retry's stored analysis, and a retry that does not come back leaves the first answer with its mark and a Retry. So
 // does a retry the chat answers with its sentence for a failed engine call (a normal response, no mark in its trace):
 // until 2026-11-28 that sentence took the answer's place and the mark went with it.
-for(const outcome of ['answers','fails','errors'])test('a retry that '+outcome+' settles the live turn in place',async({page})=>{
+for(const outcome of ['answers','fails','errors','answered in another tab first'])test('a retry that '+outcome+' settles the live turn in place',async({page})=>{
   await mockAuth(page);
   await page.addInitScript(()=>{
     sessionStorage.setItem('pr_world_tables',JSON.stringify([{name:'orders',data:'order_id,city,amount\n1,Paris,120\n2,Lyon,60'}]));
@@ -1067,6 +1067,9 @@ for(const outcome of ['answers','fails','errors'])test('a retry that '+outcome+'
     json.traces[0].engine.check=body.retry
       ? {state:'retried',level:'likely_correct',confidence:null,reason:'Retried: Gemini 4 Neon wrote this query.',retry:{sql:'SELECT SUM("amount") FROM "orders"'}}
       : {state:'erred',level:'very_likely_wrong',confidence:0.31,reason:'This answer is very likely wrong.'};
+    // The server kept a newer retry's answer under the turn's key (another tab's): the chat's reply says so.
+    if(body.retry&&outcome==='answered in another tab first')json.kept={outcome:'conflict',retry:{reply:'190',
+      check:{state:'retried',level:'likely_correct',reason:'Retried in another tab.'},analysis:null,calls:[]}};
     await route.fulfill({response,json});
   });
   await page.goto('/reason');
@@ -1079,6 +1082,11 @@ for(const outcome of ['answers','fails','errors'])test('a retry that '+outcome+'
     await expect(turn.locator('.turn-answer')).toContainText('180');
     await expect(turn.locator('.turn-check')).toHaveClass(/check-likely_correct/);
     await expect(page.locator('.wb.result tbody')).toContainText('180');
+  }else if(outcome==='answered in another tab first'){
+    await expect(turn.locator('.turn-answer')).toContainText('190');
+    await expect(turn.locator('.turn-answer')).not.toContainText('180');
+    await expect(turn.locator('.turn-check')).toHaveClass(/check-likely_correct/);
+    expect(await page.evaluate(()=>REVISIONS.at(-1).now)).toBe('190');   // the transcript the assistant reads is revised by it
   }else{
     await expect(turn.locator('.turn-answer')).toContainText('2');
     await expect(turn.locator('.turn-check')).toHaveClass(/check-very_likely_wrong/);
@@ -1297,6 +1305,61 @@ for(const mode of ['answer revised','same text retry','local failure','failed re
   await expect(page.locator('.turn.user')).toHaveCount(1);
   await expect(page.locator('.turn-answer').last()).toContainText(held.reply);
   expect(posts).toEqual([]);
+});
+
+// The outside review of 89e23b0c (2026-12-16) reopened four chats wrong. Each opens, and reopens, as the server's chat:
+// two turns asked in the same words, the turns and the transcript the assistant reads in the order they settled, a
+// failed turn its retry answered, and the workbook a turn opened that its snapshot did not name.
+for(const mode of ['same words twice','settled in another order','failed turn its retry answered','workbook not saved'])
+test('durable history keeps '+mode,async({page})=>{
+  await mockAuth(page);
+  const k='a'.repeat(32), z='b'.repeat(32);
+  const book=(id,revision)=>({analysis_id:'a_'+id,revision,slug:'total',stale:false});
+  const bravo={key:k,q:'Bravo',reply:'Saved Bravo'}, paris={key:z,q:'Paris',reply:'Saved Paris'};
+  const held=(t,seq,extra)=>({key:t.key,seq,question:t.q,status:'answered',reply:t.reply,analysis:t.analysis||null,
+    check:null,...extra});
+  const data=savedChat(chatB);
+  let shown, transcript, last, revision=null;
+  if(mode==='same words twice'){
+    bravo.analysis=book(k,1);
+    data.state.turns=[bravo]; data.turns=[held({...bravo,key:z,analysis:book(z,1)},1)];
+    shown=['Saved Bravo','Saved Bravo']; transcript=['Bravo','Saved Bravo','Bravo','Saved Bravo']; last=z;
+  }else if(mode==='settled in another order'){
+    data.state.turns=[bravo,paris]; data.turns=[held(paris,1,{status:'chat'}),held(bravo,2,{status:'chat'})];
+    shown=['Saved Paris','Saved Bravo']; transcript=['Paris','Saved Paris','Bravo','Saved Bravo']; last=k;
+  }else if(mode==='failed turn its retry answered'){
+    data.state.turns=[];
+    data.turns=[held(bravo,1,{status:'failed',reply:'Network error',retry:{reply:'Saved Bravo',analysis:book(k,2),
+      check:{state:'retried',level:'likely_correct',reason:'retried'},calls:[]}}),held(paris,2,{status:'chat'})];
+    shown=['Saved Bravo','Saved Paris']; transcript=['Bravo','Saved Bravo','Paris','Saved Paris']; last=z;
+  }else{
+    data.state.turns=[bravo]; data.turns=[held(bravo,1,{analysis:book(k,1)})];
+    shown=['Saved Bravo']; transcript=['Bravo','Saved Bravo']; last=k; revision=1;
+  }
+  data.state.history=data.state.turns.flatMap(t=>[{role:'user',content:t.q},{role:'assistant',content:t.reply}]);
+  await page.route('**/api/conversation?id=*',r=>r.fulfill({json:data}));
+  await page.route('**/api/conversation/turns?id=*',r=>r.fulfill({json:{conversation_id:chatB,turns:data.turns}}));
+  await page.route('**/api/analysis?*',r=>{
+    const params=new URL(r.request().url()).searchParams;
+    const d=book(String(params.get('analysis_id')).slice(2),Number(params.get('revision')));
+    return r.fulfill({json:{conversation_id:chatB,analysis:d,question:'Bravo',
+      response:{analysis:d,sql:'SELECT 42',result:{columns:['Total'],rows:[[42]]}},turn:{question:'Bravo',reply:'Saved Bravo'}}});
+  });
+  const posts=[];
+  page.on('request',r=>{if(r.method()==='POST'&&new URL(r.url()).pathname==='/chat')posts.push('chat');});
+  await page.goto('/reason/'+chatB);
+  for(let i=0;i<2;i++){
+    if(i)await page.reload();
+    await expect(page.locator('.turn.user')).toHaveCount(shown.length);
+    const now=await page.evaluate(()=>({replies:[...CHAT.map(t=>t.reply),CONV],failed:CHAT.map(t=>!!t.failed),
+      transcript:HISTORY.map(t=>t.content),key:TURN_KEY,revision:TURN_ANALYSIS?TURN_ANALYSIS.revision:null}));
+    expect(now.replies).toEqual(shown);
+    expect(now.failed).toEqual(shown.slice(1).map(()=>false));
+    expect(now.transcript).toEqual(transcript);
+    expect(now.key).toBe(last);
+    if(revision)expect(now.revision).toBe(revision);
+    expect(posts).toEqual([]);
+  }
 });
 
 test('durable history restores 122 replies twice from the server with no snapshot or repeat question',async({page})=>{

@@ -534,6 +534,18 @@
       check: Object.assign({}, was, {note: why, retry: was.retry || {failed: true}})};
   }
 
+  // The retry's answer the server keeps for a turn when a retry's reply says it kept another outcome than this one (the
+  // chat's ``kept``: {outcome: 'conflict', retry}, orchestrator/server.py _keep_turn): a newer retry, asked in another
+  // tab, that answered. It is the turn's answer on every reload, so the client that asked shows it now (the outside
+  // review of 89e23b0c, 2026-12-16). Null otherwise: a retry the server kept, or one it refused for another reason
+  // (its workbook not saved), stays as its client drew it, its snapshot holding it.
+  function keptRetry(body) {
+    var kept = body && typeof body === 'object' ? body.kept : null;
+    var retry = kept && kept.outcome === 'conflict' ? kept.retry : null;
+    return retry && typeof retry === 'object' && retry.reply && retry.check && retry.check.state === 'retried'
+      ? retry : null;
+  }
+
   // A turn's key (engine/request_validation.py TURN_KEY): made once when its question is asked, sent with every request
   // of the turn (the one sent again after a 409 too) and with its retry; the server keeps the turn under it.
   function newTurnKey() {
@@ -546,7 +558,9 @@
 
   // A turn the server kept (engine/conversations.py TurnStore: {key, seq, question, status, reply, analysis, check,
   // retry}) as a client shows it: the answer its retry put in its place (revisedTurn), else its own. ``calls``: the
-  // retry's engine calls when its answer took the turn's place, else null.
+  // retry's engine calls when its answer took the turn's place, else null. A turn its retry answered is answered,
+  // whatever its first attempt was: a failed turn left failed was drawn with the retry's answer and left out of the
+  // transcript the assistant reads (the outside review of 89e23b0c, 2026-12-16).
   function keptTurn(kept) {
     var shown = {key: kept.key, question: String(kept.question || ''), status: kept.status || 'answered',
       reply: String(kept.reply || ''), check: kept.check || null, analysis: kept.analysis || null, calls: null};
@@ -555,6 +569,7 @@
       shown.reply = now.reply;
       shown.check = now.check;
       if (now.replaced) {
+        shown.status = 'answered';
         if (kept.retry.analysis) shown.analysis = kept.retry.analysis;
         shown.calls = Array.isArray(kept.retry.calls) ? kept.retry.calls : [];
       }
@@ -565,16 +580,26 @@
   // A chat's turns: the ones the server kept, beside the ones a client's snapshot saved. The server says which turns
   // the chat holds and in what order (each settled turn is kept as it settles, whether or not its page saved it); the
   // snapshot keeps what its client drew of each (its steps, its asks). ``saved``: the snapshot's turns, each named by
-  // its ``key``; ``kept``: the server's turns; ``fields``: {question(turn), reply(turn)} reading a saved turn (default
-  // turn.question, turn.reply). A saved turn with no key, or one the server holds under another key with the same
-  // question and reply, is that turn. Returns {turns, behind}: each turn {key, saved, kept}: ``saved`` the snapshot's
-  // turn, or null when the server's says more (an answer the snapshot drew as failed, a later revision, a retry's
-  // outcome the snapshot does not show); ``kept`` the server's turn
-  // as shown (keptTurn), or null. Snapshot turns the server does not hold (saved before turns were kept, or not kept)
-  // stay where they were saved. ``behind``: the snapshot lacks a turn the server holds, or shows one otherwise.
+  // its ``key``; ``kept``: the server's turns; ``fields``: {question(turn), reply(turn), analysis(turn)} reading a
+  // saved turn (default turn.question, turn.reply, turn.analysis); a client that keeps each turn's workbook gives
+  // ``analysis``, and a turn of its snapshot that names none where the server's answer opened one is behind (the page
+  // opens it). A saved turn with no key (saved before turns had keys) is the server's turn of the same question and
+  // answer; one with a key the server does not hold is the server's turn of the same words only where it opened the
+  // same workbook (a linked view, whose key its page made), never by its words alone: two turns asked in the same words
+  // are two turns. Either is drawn under the server's key, so its retry is kept beside it. Returns {turns, behind}:
+  // each turn {key, saved, kept}: ``saved`` the snapshot's turn, or null when the server's says more (an answer the
+  // snapshot drew as failed, a later revision, a retry's outcome the snapshot does not show, a workbook it lost);
+  // ``kept`` the server's turn as shown (keptTurn), or null. Snapshot turns the server does not hold (saved before
+  // turns were kept, or not kept) stay where they were saved. ``behind``: the snapshot lacks a turn the server holds,
+  // shows one otherwise, or holds them in another order than the server's (two tabs that settled the other way): the
+  // transcript is then rebuilt from these turns, so what is drawn and what the assistant reads are one order (the
+  // outside review of 89e23b0c, 2026-12-16).
   function mergedTurns(saved, kept, fields) {
     var questionOf = (fields && fields.question) || function (turn) { return turn.question; };
     var replyOf = (fields && fields.reply) || function (turn) { return turn.reply; };
+    var analysisOf = (fields && fields.analysis) || function (turn) { return turn.analysis; };
+    var books = !!(fields && fields.analysis);
+    var same = function (a, b) { return a && b ? a.analysis_id === b.analysis_id && a.revision === b.revision : !a && !b; };
     var mine = (Array.isArray(saved) ? saved : []).filter(Boolean);
     var held = (Array.isArray(kept) ? kept : []).filter(function (turn) {
       return turn && typeof turn.key === 'string' && turn.key;
@@ -584,42 +609,52 @@
     mine.forEach(function (turn) {                            // the same key
       if (typeof turn.key === 'string' && shown[turn.key] && !own[turn.key]) { own[turn.key] = turn; mineAt.set(turn, turn.key); }
     });
-    mine.forEach(function (turn) {                            // another key, or none: the same question and answer
+    mine.forEach(function (turn) {                            // no key, or a linked view's: the same words (and workbook)
       if (mineAt.has(turn)) return;
-      var question = String(questionOf(turn) || ''), reply = String(replyOf(turn) || '');
+      var question = String(questionOf(turn) || ''), reply = String(replyOf(turn) || ''), book = analysisOf(turn);
+      var keyed = typeof turn.key === 'string' && !!turn.key;
       var match = held.find(function (other) {
-        return !own[other.key] && String(other.question || '') === question &&
-          (String(other.reply || '') === reply || shown[other.key].reply === reply);
+        if (own[other.key] || String(other.question || '') !== question ||
+            (String(other.reply || '') !== reply && shown[other.key].reply !== reply)) return false;
+        return !keyed || (!!book && (same(book, other.analysis) || same(book, other.retry && other.retry.analysis)));
       });
       if (match) { own[match.key] = turn; mineAt.set(turn, match.key); }
     });
-    var out = [], lead = [], after = {}, prior = null, behind = false;
+    var out = [], drawn = [], lead = [], after = {}, prior = null, behind = false;
     mine.forEach(function (turn) {                            // the snapshot's own turns, after the turn saved before them
       if (mineAt.has(turn)) { prior = mineAt.get(turn); return; }
       var entry = {key: typeof turn.key === 'string' ? turn.key : null, saved: turn, kept: null};
       if (prior === null) lead.push(entry); else (after[prior] = after[prior] || []).push(entry);
     });
-    out.push.apply(out, lead);
+    var place = function (entries) {
+      entries.forEach(function (entry) { out.push(entry); drawn.push(entry.saved); });
+    };
+    place(lead);
     held.forEach(function (turn) {
       var view = shown[turn.key], mineTurn = own[turn.key] || null;
       // The snapshot's copy never hides what the server's says more (the outside review of 238f100d, 2026-12-16: a
       // turn its page drew as failed while the service settled it showed the failure on every reload): the server's
       // is shown where the snapshot drew the turn as failed and the server settled it, where the server holds a later
-      // revision of the snapshot's analysis, and where the snapshot does not show its retry's outcome (its answer, its
-      // mark, the workbook it opened, the same words included). The snapshot stays where it holds a later revision
-      // than the server's, or a retry its page drew that the server has not kept yet.
-      var local = mineTurn && mineTurn.analysis, remote = view.analysis;
+      // revision of the snapshot's analysis, where the snapshot does not show its retry's outcome (its answer, its
+      // mark, the workbook it opened, the same words included), and where the server's answer opened a workbook the
+      // snapshot's turn names none of. The snapshot stays where it holds a later revision than the server's, or a
+      // retry its page drew that the server has not kept yet (with its workbook or none).
+      var local = mineTurn && analysisOf(mineTurn), remote = view.analysis;
       var later = function (a, b) { return !!(a && b && a.analysis_id === b.analysis_id && a.revision > b.revision); };
-      var same = function (a, b) { return a && b ? a.analysis_id === b.analysis_id && a.revision === b.revision : !a && !b; };
       var mark = (mineTurn && mineTurn.check) || {}, keptMark = view.check || {};
       var differs = !!mineTurn && !later(local, remote) && (
         (!!(mineTurn.failed || mineTurn.error) && view.status !== 'failed') || later(remote, local) ||
+        (books && !local && !!remote && view.status === 'answered' && mark.state !== 'retried') ||
         (!!turn.retry && (String(replyOf(mineTurn) || '') !== view.reply || !same(local, remote) ||
           ['state', 'level', 'note', 'reason'].some(function (name) { return mark[name] !== keptMark[name]; }))));
       if (!mineTurn || differs) behind = true;
-      out.push({key: turn.key, saved: differs ? null : mineTurn, kept: view});
-      out.push.apply(out, after[turn.key] || []);
+      var savedTurn = differs ? null : mineTurn;
+      if (savedTurn && savedTurn.key !== turn.key) savedTurn = Object.assign({}, savedTurn, {key: turn.key});
+      out.push({key: turn.key, saved: savedTurn, kept: view});
+      drawn.push(differs ? null : mineTurn);
+      place(after[turn.key] || []);
     });
+    if (!behind) behind = drawn.some(function (turn, at) { return turn !== mine[at]; });
     return {turns: out, behind: behind};
   }
 
@@ -691,6 +726,7 @@
     renderReasoningTree: renderReasoningTree,
     checkLevel: checkLevel,
     historyBefore: historyBefore,
+    keptRetry: keptRetry,
     keptTurn: keptTurn,
     mergedTurns: mergedTurns,
     newTurnKey: newTurnKey,

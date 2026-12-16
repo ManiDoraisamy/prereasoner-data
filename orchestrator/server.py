@@ -74,17 +74,21 @@ threading.Thread(target=_LOOP.run_forever, name="orch-loop", daemon=True).start(
 def _keep_turn(conversation_id, key, token, *, turn=None, retry=None):
     """Keep a web chat turn on the engine as it settles (engine/conversations.py TurnStore), before its reply leaves:
     the turn is kept whether or not the page that asked it is still open to save it. A turn the engine does not keep
-    is still answered; its page's snapshot holds it, as before turns were kept."""
+    is still answered; its page's snapshot holds it, as before turns were kept. Returns how it ended
+    (engine_client.call_record_turn), which the reply carries as ``kept``, or None when there was nothing to keep: a
+    retry the engine kept another outcome of is answered with the retry it keeps (turn-renderer.js keptRetry)."""
     if not conversation_id or not key or (turn is None and retry is None):
-        return
+        return None
     try:
         kept = asyncio.run_coroutine_threadsafe(engine_client.call_record_turn(
             conversation_id, key, turn=turn, retry=retry, base_url=config.ENGINE_BASE_URL, token=token,
         ), _LOOP).result(timeout=2 * engine_client.TURN_RECORD_TIMEOUT)
-        if not kept:
-            print("chat turn not kept", flush=True)
     except Exception as exc:                                 # noqa: BLE001 - the answer goes out either way
         print(f"chat turn not kept: {type(exc).__name__}", flush=True)
+        return {"outcome": engine_client.TURN_NOT_KEPT}
+    if kept["outcome"] != engine_client.TURN_KEPT:
+        print(f"chat turn not kept: {kept['outcome']}", flush=True)
+    return kept
 
 _MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json",
@@ -287,10 +291,13 @@ class H(BaseHTTPRequestHandler):
             )
             res = fut.result(timeout=CHAT_TIMEOUT_SECONDS)
             if retry:
-                _keep_turn(res.get("conversation_id") or conversation_id, turn_key, token, retry=retried_turn(res))
+                kept = _keep_turn(res.get("conversation_id") or conversation_id, turn_key, token,
+                                  retry=retried_turn(res))
             else:
-                _keep_turn(res.get("conversation_id") or conversation_id, turn_key, token,
-                           turn=settled_turn(message, res))
+                kept = _keep_turn(res.get("conversation_id") or conversation_id, turn_key, token,
+                                  turn=settled_turn(message, res))
+            if kept is not None:
+                res = {**res, "kept": kept}
             self._send(200, json_dumps(res))
         except engine_client.StoredSourceError as exc:
             # The question named stored sheets the engine no longer holds as that snapshot: the client
