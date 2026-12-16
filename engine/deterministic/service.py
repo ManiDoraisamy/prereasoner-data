@@ -64,10 +64,17 @@ def _wire_cell(value):
     return wire_value(value)
 
 
+# the plan's functions no sheet's formula or condition names (_operand): how a value is stored or read, not what the
+# sheet computes; tests/test_datasets.py sheet_contract holds every header to it
+STORAGE_FUNCTIONS = frozenset({"LOWER", "TEXT", "BLANK_ZERO"})
+
+
 def _operand(value):
     # LOWER and TEXT are storage details, not the condition. MONTH is the condition: "signed in August" compares
-    # month(signed), and a label without it read "where signed = 8" (2026-10-02).
-    while isinstance(value, FunctionValue) and value.function in {"LOWER", "TEXT"}:
+    # month(signed), and a label without it read "where signed = 8" (2026-10-02). BLANK_ZERO is how a spreadsheet's
+    # + and - already read a blank: orders-tiers' discount sheet on 00552-yej was headed
+    # "blank_zero(amount → USD) - ...", an engine function in a formula (the Chrome check of U1a.2, 2026-12-16).
+    while isinstance(value, FunctionValue) and value.function in STORAGE_FUNCTIONS:
         value = value.operand
     return value
 

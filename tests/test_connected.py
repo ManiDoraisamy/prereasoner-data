@@ -1687,6 +1687,46 @@ def test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_
     print("  PASS  an amount a key reaches is converted on the rates and calculated sheets, and its table's own columns are shown")
 
 
+def test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them() -> None:
+    """The Chrome check of U1a.2 (2026-12-16): orders-tiers' discount sheet on 00552-yej was headed
+    "blank_zero(amount → USD) - ((amount → USD * discount_percent) / 100)", the engine's name for reading a blank side
+    of + and - as 0 shown as a function in the formula. A spreadsheet's + and - read a blank so already, so a difference,
+    a total across columns and the total of either are headed by their columns and operators alone, and the sheet
+    contract refuses a header calling a function only the engine has. Contrast: a ratio, which reads no blank as 0, is
+    headed as before."""
+    from copy import deepcopy
+
+    from engine.program.language import Across, Agg, Col, RowArithmetic
+    from engine.program.lowering import owed
+    from engine.program.names import MINUS, OVER, SUM
+    from tests.test_datasets import sheet_contract
+
+    _key, _plain, _connected_key, connected = _connected("USD")
+    catalog = connected.catalog
+    usd = _names(catalog).index(f"Amount{ARROW}USD")
+    for program, heads in (
+            (Agg(SUM, RowArithmetic(Col("t0", usd), MINUS, Col("t0", 2)), "t0"),
+             [f"Amount{ARROW}USD - Amount", f"SUM(Amount{ARROW}USD - Amount)"]),
+            (Agg(SUM, Across((Col("t0", 2), Col("t0", usd))), "t0"),
+             [f"Amount + Amount{ARROW}USD", f"SUM(Amount + Amount{ARROW}USD)"]),
+            (Agg(SUM, RowArithmetic(Col("t0", usd), OVER, Col("t0", 2)), "t0"),
+             [f"Amount{ARROW}USD / Amount", f"SUM(Amount{ARROW}USD / Amount)"])):
+        views = _trail_record(catalog, program)["views"]
+        shown = [view["columns"][-1] for view in views if view["logical_name"] in ("calculated_2", "total")]
+        assert shown == heads, shown
+        served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+        assert sheet_contract(served, [ORDERS, CUSTOMERS]) == [], sheet_contract(served, [ORDERS, CUSTOMERS])
+    # the observed reason: the difference headed by the engine's function, as 00552-yej served it
+    program = Agg(SUM, RowArithmetic(Col("t0", usd), MINUS, Col("t0", 2)), "t0")
+    damaged = deepcopy({"views": _trail_record(catalog, program)["views"], "deterministic": {"owed": owed(program, catalog)}})
+    for view in damaged["views"]:
+        view["columns"] = [f"blank_zero(Amount{ARROW}USD) - blank_zero(Amount)" if column == f"Amount{ARROW}USD - Amount"
+                           else column for column in view["columns"]]
+    assert any("a formula names a function only the engine has: ['blank_zero(Amount → USD) - blank_zero(Amount)']" in line
+               for line in sheet_contract(damaged, [ORDERS, CUSTOMERS])), sheet_contract(damaged, [ORDERS, CUSTOMERS])
+    print("  PASS  a difference and a total across columns are headed by their columns, and no header calls an engine function")
+
+
 def test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them() -> None:
     """A share crosses two totals onto one sheet: "What share of the total amount comes from Paris?" showed Paris's
     total and the whole's both headed "SUM(Amount)" once the cross carried its inputs' headers (the dataset suite,
@@ -1942,6 +1982,7 @@ TESTS = [
          test_a_number_condition_reads_is_a_number_not_is_not_empty,
          test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id,
          test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_whole,
+         test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them,
          test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
          test_a_served_total_is_recomputed_by_what_its_column_computes,
          test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads,

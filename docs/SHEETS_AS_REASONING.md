@@ -178,7 +178,11 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   each figure it reads by that header in brackets ("[SUM(Amount) where City = 'Paris'] / [SUM(Amount)]"); a
   key a grouping computes from a date column is headed by its formula (`year_month(order_date)`, `year(Date)`; it
   showed `key_0`) and each total and the groups' order are recomputed from the days the sheet below holds; a
-  decomposed answer's columns are its output sheet's. `tests/test_connected.py`
+  decomposed answer's columns are its output sheet's. A formula calls no function the plan only stores or reads a
+  value by (`engine/deterministic/service.py` `STORAGE_FUNCTIONS`): a difference is "Amount → USD - Amount", as a
+  spreadsheet's - reads a blank as 0, never "blank_zero(Amount → USD) - ..." (orders-tiers on 00552-yej).
+  `tests/test_connected.py` `test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them`,
+  `tests/test_connected.py`
   `test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them`,
   `test_a_total_by_month_heads_its_month_by_what_it_computes`, `tests/test_complex_datasets.py`
   `test_a_decomposed_answer_heads_each_figure_by_what_it_computes`, `sheet_contract`'s plan-name rule.

@@ -270,6 +270,14 @@ _PLAN_NAME = re.compile(r"value(_\d+)?|rank_\d+|key_\d+|group_\d+|tied_line|show
 _PLAN_TOKEN = re.compile(r"(?<![A-Za-z0-9_])(value|rank|key|group|shown|aggregate_operand)_\d+(?![A-Za-z0-9_])")
 
 
+def _storage_call():
+    """A call of a function the plan stores or reads a value by, inside a header's formula: orders-tiers' discount sheet
+    on 00552-yej was headed "blank_zero(amount → USD) - ..." (the Chrome check of U1a.2, 2026-12-16)."""
+    from engine.deterministic.service import STORAGE_FUNCTIONS
+
+    return re.compile(r"(?<![A-Za-z0-9_])(?:" + "|".join(sorted(f.lower() for f in STORAGE_FUNCTIONS)) + r")\(")
+
+
 def _header(column, provenance):
     """(table chip, header) of a sheet's column as the workspace draws it (web/public/lib/workbook.js splitCol)."""
     parts = re.fullmatch(r"([A-Za-z0-9_]+)__(.+)", str(column))
@@ -1032,6 +1040,9 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
                           and head not in uploads.get(chip, ())})
         if planned:
             broken.append(f"{name}: a plan's own name heads a column: {planned}")
+        stored = sorted({head for chip, head in headers if _storage_call().search(str(head)) and head not in uploads.get(chip, ())})
+        if stored:
+            broken.append(f"{name}: a formula names a function only the engine has: {stored}")
         row_level = op in _STEP_RANK and not shaped
         if op not in _STEP_RANK:
             shaped = True
