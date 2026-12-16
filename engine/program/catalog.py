@@ -373,10 +373,13 @@ class Catalog:
     currency code a conversion found no rate of). ``conversions``: (table id, position) of a converted column -> what
     each line was read at (engine/program/connected.py Rates), which the trail shows. ``parents``: (table id, position)
     of a key into another request table -> (that table's id, its key's position, each line's line of it or None), which
-    the trail's combined sheet shows the other table's own key by. A compiled workbook has none."""
+    the trail's combined sheet shows the other table's own key by. ``restated``: (table id, position) of a column of
+    the table that a column of another request table a key reaches restates, so the catalog holds no copy of it ->
+    (the key's position, that table's column), which the combined sheet shows beside the other table's key: it is
+    that table's own (engine/program/connected.py connect; no reading reads it). A compiled workbook has none."""
 
     def __init__(self, tables: list[CatalogTable], name: str = "", identities: dict | None = None, starts: dict | None = None,
-                 conversions: dict | None = None, parents: dict | None = None):
+                 conversions: dict | None = None, parents: dict | None = None, restated: dict | None = None):
         self.name = name
         self.tables = tables
         self.by_id = {table.id: table for table in tables}
@@ -384,6 +387,7 @@ class Catalog:
         self.starts: dict[tuple[str, int], tuple[int, str, int]] = dict(starts or {})
         self.conversions: dict = dict(conversions or {})
         self.parents: dict[tuple[str, int], tuple[str, int, tuple]] = dict(parents or {})
+        self.restated: dict[tuple[str, int], tuple[int, int]] = dict(restated or {})
 
     @classmethod
     def from_model(cls, model: SheetModel) -> "Catalog":

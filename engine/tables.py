@@ -841,7 +841,12 @@ class StoreNames:
     def _named(self, held, position: int, keyed: bool = False) -> tuple[str, str]:
         """(tab, column name) of ``held``'s column at ``position``: a column a key holds from another request table by
         that table's own (Catalog.identities), any other, the key itself among them, by its own table's; on the side
-        of a key's table (``keyed``: store.py trail_table) the key by the other table's key."""
+        of a key's table (``keyed``: store.py trail_table) the key by the other table's key, and a column there that
+        restates one of this table's by the other table's own (Catalog.restated)."""
+        if keyed and (held.id, position) in self.catalog.restated:
+            key, at = self.catalog.restated[(held.id, position)]
+            other = self.catalog.table(self.catalog.parents[(held.id, key)][0])
+            return other.tab, other.column_name(at)
         root_id, root = self.catalog.identities.get((held.id, position), (held.id, position))
         root_table = self.catalog.table(root_id)
         if (keyed or held.table.columns[position].col == -1) and root_id != held.id and root_table.columns[root].col != -1:
@@ -976,8 +981,9 @@ class StoreNames:
             converted = sorted({rate[0] for column in columns if (rate := self._rate(table, column)) is not None})
             if not converted:
                 return None
-            starts = [self.catalog.starts.get((held.id, position)) for position in converted]
-            on = [held.column_name(start[2]) for start in starts if start is not None]
+            # each conversion on the column naming its currency: one a key reaches on the other table's, by its name
+            on = [self._named(held, start[2], (held.id, position) in self.catalog.identities)[1]
+                  for position in converted if (start := self.catalog.starts.get((held.id, position))) is not None]
             targets = sorted({self.catalog.conversions[(held.id, position)].target for position in converted})
             return f"look up the exchange rate to {', '.join(targets)} on " + ", ".join(dict.fromkeys(on))
         reached = sorted({position for column in columns if (position := position_of(column)) is not None})
@@ -1005,6 +1011,13 @@ class StoreNames:
         order = {}
         tables = []
         rest = []
+        texts = set()             # (table id, position) of each column shown as its text, on any side of its table
+        for column in columns:
+            table, _separator, name = str(column).partition("__")
+            held = self._held(table)
+            position = position_of(name)
+            if held is not None and position is not None and name == text_column(position):
+                texts.add((held.id, position))
         for column in columns:
             table, _separator, name = str(column).partition("__")
             held = self._held(table)
@@ -1020,8 +1033,12 @@ class StoreNames:
             position = position_of(name)
             if position is None or position >= len(held.table.columns):
                 continue                                  # a line's own column
-            if name != text_column(position) and f"{table}__{text_column(position)}" in columns:
-                continue                                  # its text is shown
+            if name != text_column(position) and (held.id, position) in texts:
+                continue                                  # its text is shown (a converted amount a key reaches: on the key's side)
+            if self._keyed(table) and (held.id, position) in self.catalog.restated:
+                key, at = self.catalog.restated[(held.id, position)]     # the other table's own column, after its key's columns
+                order[column] = (tables.index(held.id), key, 1, len(held.table.columns) + at, 0, 0)
+                continue
             order[column] = (tables.index(held.id), *self._anchor(held, position))
         return [*sorted(order, key=lambda column: order[column]), *rest]
 

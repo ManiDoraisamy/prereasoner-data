@@ -1592,8 +1592,11 @@ def test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id() ->
     """The Chrome gate on U1a (2026-12-16, live since 94eb71a6): orders-tiers' "total amount in France in US dollars
     after customer tier discount" showed a tab "t0 calculated". The trail's calculated sheet (each amount × its rate)
     met the question's own calculated sheet (the discount), and the trail named the second by the store's table id,
-    which the tab shows with its underscores as spaces. Its stage is numbered instead, "calculated 2", and the
-    contract refuses a table id in a stage's name. Contrast: a trail whose name is free keeps "calculated"."""
+    which the tab shows with its underscores as spaces. Its stage is numbered instead, in the order of the tabs: the
+    conversion's sheet, first, is "calculated" and the question's own after it "calculated 2" (the Accuracy review of
+    U1a.1 found them numbered the other way). The contract refuses a table id in a stage's name or its label, and
+    numbers against the tabs' order. Contrast: a trail whose name is free keeps "calculated"; a column of the upload
+    named like a table id is the person's own word."""
     import re
     from copy import deepcopy
 
@@ -1605,11 +1608,15 @@ def test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id() ->
     _key, _plain, _connected_key, connected = _connected("USD")
     catalog = connected.catalog
     usd = _names(catalog).index(f"Amount{ARROW}USD")
-    for program, stages in ((Agg(SUM, RowArithmetic(Col("t0", usd), MINUS, Col("t0", 2)), "t0"), ["calculated_2", "calculated"]),
+    for program, stages in ((Agg(SUM, RowArithmetic(Col("t0", usd), MINUS, Col("t0", 2)), "t0"), ["calculated", "calculated_2"]),
                             (Agg(SUM, Col("t0", usd), "t0"), ["calculated"])):
         views = _trail_record(catalog, program)["views"]
         logical = [view["logical_name"] for view in views]
         assert [name for name in logical if name.startswith("calculated")] == stages, logical
+        if len(stages) == 2:     # the first, the conversion's, multiplies each amount by its rate; the second reads it
+            first, second = (next(view for view in views if view["logical_name"] == stage) for stage in stages)
+            assert first["op"] == "convert" and first["name"] in second["inputs"], (first, second)
+            numbered = views
         assert not any(re.search(r"(^|\s)t\d+(\s|$)", str(view["label"])) for view in views), [view["label"] for view in views]
         served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
         assert sheet_contract(served, [ORDERS, CUSTOMERS]) == [], sheet_contract(served, [ORDERS, CUSTOMERS])
@@ -1618,7 +1625,66 @@ def test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id() ->
     next(view for view in damaged["views"] if view["logical_name"] == "calculated")["logical_name"] = "t0_calculated"
     assert any("names a store table: 't0_calculated'" in line for line in sheet_contract(damaged, [ORDERS, CUSTOMERS])), \
         sheet_contract(damaged, [ORDERS, CUSTOMERS])
-    print("  PASS  a second sheet of one step is numbered ('calculated 2'), never named by the store's table id")
+    # the order the Accuracy review found: the first sheet numbered "calculated 2", the one after it "calculated"
+    swapped = deepcopy({"views": numbered, "deterministic": {"owed": owed(program, catalog)}})
+    for view in swapped["views"]:
+        view["logical_name"] = {"calculated": "calculated_2", "calculated_2": "calculated"}.get(view["logical_name"], view["logical_name"])
+    assert any("numbered against the order of their tabs: ['calculated_2', 'calculated']" in line
+               for line in sheet_contract(swapped, [ORDERS, CUSTOMERS])), sheet_contract(swapped, [ORDERS, CUSTOMERS])
+    # a tab the client draws from the label: "t0 calculated" under a stage named "calculated"
+    labelled = deepcopy(served)
+    next(view for view in labelled["views"] if view["logical_name"] == "calculated")["label"] = "t0 calculated"
+    assert any("names a store table: 't0 calculated'" in line for line in sheet_contract(labelled, [ORDERS, CUSTOMERS])), \
+        sheet_contract(labelled, [ORDERS, CUSTOMERS])
+    # contrast: an upload's own column "T1" in a label is the person's word
+    own = deepcopy(served)
+    next(view for view in own["views"] if view["logical_name"] == "calculated")["label"] = "where T1 above 3"
+    tables = [{**ORDERS, "columns": [*ORDERS["columns"][:-1], "T1"]}, CUSTOMERS]
+    assert not any("names a store table" in line for line in sheet_contract(own, tables)), sheet_contract(own, tables)
+    print("  PASS  a second sheet of one step is numbered in the tabs' order ('calculated', then 'calculated 2'), never named by the store's table id")
+
+
+def test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_whole() -> None:
+    """F4 of the Accuracy review of U1a.1, on production's link builder (opt1/f4_served.py, live knowledgebase): orders
+    keyed to customers, each table with its own currency column. "Total credit amount in US dollars of the customers of
+    orders in France" showed customer → credit amount → USD on a lookup sheet, with no rate, no rate's day and no
+    product, and the reading owed a lookup alone, so the contract passed it; and every combined sheet left out the
+    customers' Currency, which restates each order's own (connect's _restates), so the catalog held no copy of it. The
+    amount a key reaches is now converted on the rates and calculated sheets at its line's rate, and the customers'
+    own column is shown beside their key, by their name. Contrast: the orders' own conversion reads as before."""
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.lowering import owed
+    from engine.program.names import SUM
+    from tests.test_datasets import _header, sheet_contract
+
+    credited = {"name": "customers", "columns": ["Customer", "Tier", "Credit", "Cur"],
+                "rows": [["Ann", "Gold", "500", "EUR"], ["Bob", "Silver", "200", "EUR"], ["Cy", "Gold", "90000", "JPY"],
+                         ["Di", "Bronze", "10000", "JPY"], ["Ed", "Gold", "50", "EUR"]]}
+    links = RequestLinks({"orders": tuple(ORDERS["columns"]), "customers": tuple(credited["columns"])}, (PLACE,), (), (KEY,),
+                         (MONEY, MoneyLink("customers", 3, None, (2,), ("rate_to_gbp", "rate_to_usd"), AS_OF)))
+    _key, _plain, _connected_key, connected = _connected("USD", customers=credited, links=links)
+    catalog = connected.catalog
+    names = _names(catalog)
+    country = Col("t0", names.index(f"City{ARROW}country"))
+    for column, stages, rates in ((f"Customer{ARROW}Credit{ARROW}USD", ["lookup", "rates", "calculated"], "look up the exchange rate to USD on Cur"),
+                                  (f"Amount{ARROW}USD", ["lookup", "rates", "calculated"], "look up the exchange rate to USD on Currency")):
+        program = Agg(SUM, Col("t0", names.index(column)), "t0", (Equals(country, "france"),))
+        views = _trail_record(catalog, program)["views"]
+        record = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+        assert sorted(record["deterministic"]["owed"]["stages"]) == sorted(stages), record["deterministic"]["owed"]
+        assert sheet_contract(record, [ORDERS, credited]) == [], sheet_contract(record, [ORDERS, credited])
+        by_stage = {view["logical_name"]: view for view in views}
+        assert by_stage["calculated"]["op"] == "convert" and by_stage["rates"]["label"] == rates, (by_stage["calculated"]["op"], by_stage["rates"]["label"])
+        if column.startswith("Customer"):        # the orders' own conversion reads no key: no combined sheet
+            combined = by_stage["combined"]
+            provenance = combined.get("column_provenance") or []
+            heads = [":".join(_header(name, provenance[at] if at < len(provenance) else None)) for at, name in enumerate(combined["columns"])]
+            assert heads.count("customers:Cur") == 1 and heads.count("customers:Credit") == 1, heads
+        else:
+            assert "combined" not in by_stage, list(by_stage)
+        # each line's amount times its rate: Ann's 500 and Bob's 200 euros at 1.1, the lines in France
+        assert views[-1]["rows"] == [[770.0 if column.startswith("Customer") else 165.0]], views[-1]["rows"]
+    print("  PASS  an amount a key reaches is converted on the rates and calculated sheets, and its table's own columns are shown")
 
 
 def test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them() -> None:
@@ -1875,6 +1941,7 @@ TESTS = [
          test_a_total_by_month_heads_its_month_by_what_it_computes,
          test_a_number_condition_reads_is_a_number_not_is_not_empty,
          test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id,
+         test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_whole,
          test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
          test_a_served_total_is_recomputed_by_what_its_column_computes,
          test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads,

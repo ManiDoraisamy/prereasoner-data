@@ -346,7 +346,10 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     (``_restates``: "city → country" beside the sheet's own Country), nor a knowledgebase number, reached by a link or
     through a key, that the table measures in a column of its own (``_measures``). A converted amount states its unit,
     so it stays. Each column a place or entity link reaches is recorded with the column it starts from
-    (Catalog.starts), so an answer can say which lines it left out (``unmatched``)."""
+    (Catalog.starts), so an answer can say which lines it left out (``unmatched``). A converted amount a key reaches is
+    a conversion of this table too, each line at its other line's rate (Catalog.conversions), and a column of the other
+    table's own that restates one of this table's is recorded for the combined sheet (Catalog.restated): the trail
+    shows the other table whole, its amount, currency, rate, rate's day and product (docs/SHEETS_AS_REASONING.md)."""
     copies = {}
     for link in links:
         if link.table_id not in copies:
@@ -360,6 +363,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     starts: dict[tuple[str, int], tuple[int, str, int]] = {}    # a column a place or entity link or a conversion reaches -> (its column, type, named)
     conversions: dict[tuple[str, int], Rates] = {}             # a converted column -> what it was read at (Rates)
     parents: dict[tuple[str, int], tuple[str, int, tuple]] = {}    # a key -> (the other table, its key, each line's line of it)
+    restating: dict[tuple[str, int], tuple[int, int]] = {}    # an own column another table's column restates -> (the key, that column)
     while pending:      # a table another table's key reads comes first
         ready = [r for r in pending if not any(links[q].table_id == links[r].other for q in pending if q != r)] or pending[:1]
         order.extend(ready)
@@ -387,6 +391,8 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 lines.append(keys.get(mapped.get(key, key)))
             parents[(link.table_id, link.position)] = (link.other, link.key, tuple(lines))
             name = table.columns[link.position].name
+            placed: dict[int, int] = {}       # a column of the other table -> the column it is here
+            same: dict[int, int] = {}         # an own column of the other table -> the column of this table it restates
             for q, column in enumerate(list(other.table.columns)):
                 if q == link.key:
                     continue
@@ -396,16 +402,33 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                     cell = other.lines[parent].cells.get(q) if parent is not None else None
                     if cell is not None:
                         cells[j] = cell
-                if not cells or _restates(held, cells) or (q in known[link.other] and column.kind == V_NUMBER and
-                                                           _measures(held, (column.path or (column.name,))[-1], cells)):
+                restated = _restates(held, cells) if cells else None
+                if restated is not None and column.col != -1 and restated != link.position:
+                    same[q] = restated
+                    restating.setdefault((link.table_id, restated), (link.position, q))
+                if not cells or restated is not None or (q in known[link.other] and column.kind == V_NUMBER and
+                                                         _measures(held, (column.path or (column.name,))[-1], cells)):
                     continue
                 filled, seen = _place(held, position, cells)
                 holds[(link.table_id, position)] = (link.other, q)
                 if q in known[link.other]:
                     known[link.table_id].add(position)
+                placed[q] = position
                 path = (name, *(column.path if column.path and column.col == -1 else (column.name,)))
                 table.columns.append(Column(position, -1, "", ARROW.join(path), path=path, role=column.role, kind=column.kind, format_kind=column.format_kind,
                                             unit=column.unit, filled=filled, distinct=len(seen)))
+            # a converted amount of the other table is read through the key at its line's rate: each line shows the
+            # amount, its currency, the rate, the rate's day and the product, as for an amount of its own (the Accuracy
+            # review of U1a.1, F4: "customer → credit amount → USD" was a lookup, with no rate and no product)
+            for q, position in placed.items():
+                read = conversions.get((link.other, q))
+                if read is None or read.amount not in placed:
+                    continue
+                _amount, _kind, named = starts.get((link.other, q), (read.amount, CONVERTED, read.amount))
+                conversions[(link.table_id, position)] = Rates(placed[read.amount], read.target, read.sheet,
+                                                               tuple(None if parent is None else read.rates[parent] for parent in lines),
+                                                               tuple(None if parent is None else read.days[parent] for parent in lines))
+                starts[(link.table_id, position)] = (placed[read.amount], CONVERTED, placed.get(named, same.get(named, placed[read.amount])))
             continue
         name = link.header(table.columns[link.position].name)
         for at, column in enumerate(link.reaches):
@@ -415,7 +438,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 cell = _cell(column.kind, row[at]) if line.role == RECORD else None
                 if cell is not None:
                     cells[j] = cell
-            if not cells or (isinstance(link, Link) and (_restates(held, cells) or
+            if not cells or (isinstance(link, Link) and (_restates(held, cells) is not None or
                                                          (column.kind == V_NUMBER and _measures(held, column.path[-1], cells)))):
                 continue
             filled, seen = _place(held, position, cells)
@@ -434,7 +457,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                                         unit=link.unit()))
     return Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice, frozenset(known[table.id]), read=table)
                     if table.id in copies else table for table in plain.tables],
-                   catalog.name, {column: _root(holds, column) for column in holds}, starts, conversions, parents)
+                   catalog.name, {column: _root(holds, column) for column in holds}, starts, conversions, parents, restating)
 
 
 def unmatched(catalog: Catalog, program) -> dict | None:
@@ -539,10 +562,11 @@ def _own_copy(table: Table) -> Table:
                                printed=[own(line) for line in table.printed])
 
 
-def _restates(held: CatalogTable, cells: dict[int, Cell]) -> bool:
-    """Whether a reached column (its cell on each line it fills, by line) restates a column the table already has: on
-    every line it fills, that column holds the same folded cell, the comparison the keys join on (cell_fold). Such a
-    column adds no fact to the line and offers the question its own column under another name."""
+def _restates(held: CatalogTable, cells: dict[int, Cell]) -> int | None:
+    """The column of the table a reached column (its cell on each line it fills, by line) restates, None where it
+    restates none: on every line it fills, that column holds the same folded cell, the comparison the keys join on
+    (cell_fold). Such a column adds no fact to the line and offers the question its own column under another name. Of
+    several, the table's own column first, then the first by position."""
     lines = held.lines
     same = None
     for j, cell in cells.items():
@@ -553,8 +577,8 @@ def _restates(held: CatalogTable, cells: dict[int, Cell]) -> bool:
         same = ({position for position, other in own.items() if cell_fold(other) == value} if same is None else
                 {position for position in same if cell_fold(own.get(position)) == value})
         if not same:
-            return False
-    return bool(same)
+            return None
+    return min(same, key=lambda position: (held.table.columns[position].col == -1, position)) if same else None
 
 
 def _measures(held: CatalogTable, name: str, cells: dict[int, Cell]) -> bool:

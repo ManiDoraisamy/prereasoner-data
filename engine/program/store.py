@@ -269,7 +269,8 @@ class RequestTables:
         positions, so the trail shows the very values both programs read; and for the ``converted`` positions a table
         of each line's rate and the rate's day (Catalog.conversions), the rate as the decimal text the conversion
         multiplied by. A side of a key's table is a table of its own, its key column the other table's own key cell
-        of each line (Catalog.parents), so a combined sheet shows both tables' keys. A side holds every position a
+        of each line (Catalog.parents), so a combined sheet shows both tables' keys, and an own column of the other
+        table that restates one of this table's its own cell of each line (Catalog.restated). A side holds every position a
         plan on this database asked of it (a decomposition's leaves each enter the table, and their fused plan reads
         them all)."""
         parts = {part: tuple(sorted(self._sides.setdefault((table_id, part), set()).union(positions))) for part, positions in parts.items()}
@@ -282,7 +283,10 @@ class RequestTables:
         for part, positions in parts.items():
             name = trail_table(table_id, part)
             keys = [position for position in positions if (table_id, position) in self.catalog.parents]
-            layout = position_layout(table, [position for position in positions if position not in keys])
+            # an own column of the other table that restates one of this table's (Catalog.restated): its cells
+            restated = [position for position in positions if part in self.catalog.by_id and position not in keys
+                        and (table_id, position) in self.catalog.restated]
+            layout = position_layout(table, [position for position in positions if position not in keys and position not in restated])
             columns = ", ".join(f'"{column}"' for column, _kind in layout)
             if part not in self.catalog.by_id:
                 self.connection.execute(f'DROP VIEW IF EXISTS "{name}"')
@@ -291,7 +295,11 @@ class RequestTables:
             rows = self.connection.execute(f'SELECT "{LINE}"{", " if columns else ""}{columns} FROM "{sql_table(table_id)}" ORDER BY "{LINE}"').fetchall()
             parents = [self.catalog.parents[(table_id, key)] for key in keys]
             written = [(self.catalog.table(other).written[at], lines) for other, at, lines in parents]
-            layout += [(text_column(key), TEXT) for key in keys]
+            for position in restated:
+                key, at = self.catalog.restated[(table_id, position)]
+                other, _key, lines = self.catalog.parents[(table_id, key)]
+                written.append((self.catalog.table(other).written[at], lines))
+            layout += [(text_column(position), TEXT) for position in (*keys, *restated)]
             definition = ", ".join(f'"{column}" {_STORAGE[kind]}' for column, kind in layout)
             self.connection.execute(f'DROP TABLE IF EXISTS "{name}"')
             self.connection.execute(f'CREATE TABLE "{name}" ("{LINE}" INTEGER PRIMARY KEY, {definition})')

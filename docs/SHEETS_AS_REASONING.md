@@ -182,11 +182,20 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   `test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them`,
   `test_a_total_by_month_heads_its_month_by_what_it_computes`, `tests/test_complex_datasets.py`
   `test_a_decomposed_answer_heads_each_figure_by_what_it_computes`, `sheet_contract`'s plan-name rule.
-- SR18. No tab is named by the store: a sheet's tab is its stage's name, so a second sheet of one step in one analysis
-  is numbered ("calculated 2", where the trail's conversion meets the question's own calculated sheet), never named
-  by a table's id ("t0 calculated" showed on orders-tiers from 94eb71a6 until the Chrome gate on U1a, 2026-12-16).
-  `tests/test_connected.py` `test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id`,
-  `sheet_contract`'s stage-name rule.
+- SR18. No tab is named by the store: a sheet's tab is its stage's name, or for a step the client names by its label
+  that label, so a second sheet of one step in one analysis is numbered, never named by a table's id ("t0 calculated"
+  showed on orders-tiers from 94eb71a6 until the Chrome gate on U1a, 2026-12-16). The numbers follow the tabs: where
+  the trail's conversion comes before the question's own calculated sheet, the conversion's is "calculated" and the
+  question's "calculated 2" (U1a.1 numbered them the other way). `tests/test_connected.py`
+  `test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id`, `sheet_contract`'s stage-name and
+  numbering rules.
+- SR19. A key's table is shown whole and its amounts are converted as the sheet's own: the combined sheet carries every
+  own column of the other table, a column that restates one of the sheet's ("Currency" beside the orders' Currency,
+  which the catalog holds no copy of) among them, by that table's name; an amount the key reaches that the request's
+  links convert is read on the rates and calculated sheets at its line's rate, beside its amount and the currency it is
+  in, never as a lookup. On production's link builder both were missing (the Accuracy review of U1a.1, F4).
+  `tests/test_connected.py` `test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_whole`,
+  `sheet_contract`'s upload-columns and owed-sheet rules.
 
 Registered in `CLAUDE.md`'s ownership map. Demo datasets under `web/public/dataset/` are the
 standing fixtures for this checklist.

@@ -259,7 +259,9 @@ _STEP_RANK = {"join": 2, "world_join": 3, "filter": 4, "world_filter": 4, "time_
 # a store's name in a header, a label, an input or a cell (engine/program/store.py): a table `_t0`, a line column, a
 # stored form `c3_f`, a trail side `_t0_lookup`, SQLite's row id
 _STORE_NAME = re.compile(r"(?<![A-Za-z0-9])(_[tfn]\d+(?:_\w+)?|_role|_line|_label(?:_len)?|_section(?:_text|_path)?|rowid|c\d+_[tfndwo])(?![A-Za-z0-9])")
-_STAGE_TABLE_ID = re.compile(r"(?:^|_)t\d+(?:_|$)")     # a store table's id as a word of a stage's name
+_STAGE_TABLE_ID = re.compile(r"t\d+", re.IGNORECASE)     # a store table's id, a word of a stage's name or its tab
+_WORDS = re.compile(r"[^0-9A-Za-z]+")
+_NUMBERED = re.compile(r"(.+)_(\d+)")     # a stage numbered beside another of its step: "calculated_2"
 _ECB_FIRST = "1999-01-04"     # the European Central Bank's first reference rates
 # a plan's own name for a column it computes, as a whole header: a stage's figure (`value`), its order among ties or
 # groups (`tied_line`, `rank_1`), a carried column (`shown_0`, `key_0`), a calculation's side (`aggregate_operand_1`)
@@ -959,7 +961,16 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
     for table in (owed or {}).get("combined") or ():
         if not any(view.get("op") == "join" and table in (view.get("inputs") or ()) for view in views):
             broken.append(f"the reading reads {table!r} through a key; no combined sheet reads it")
+    # one step's sheets are numbered in the order their tabs show, "calculated" then "calculated 2": the conversion's
+    # sheet, first, read "calculated 2" beside the question's own "calculated" after it (the Accuracy review of U1a.1)
+    for stem in sorted({match.group(1) for match in map(_NUMBERED.fullmatch, logical) if match} & set(logical)):
+        group = [name for name in logical if name == stem or ((match := _NUMBERED.fullmatch(name)) and match.group(1) == stem)]
+        if group != [stem, *(f"{stem}_{number}" for number in range(2, len(group) + 1))]:
+            broken.append(f"the {stem.replace('_', ' ')} sheets are numbered against the order of their tabs: {group}")
     names = {table["name"] for table in tables}
+    # a word the upload itself holds (a column "T1", a cell "t2") is the person's own, never a store table's id
+    own = {word.lower() for table in tables for text in (table["name"], *table["columns"], *(cell for row in _upload(table)[1] for cell in row))
+           for word in _WORDS.split(str(text if text is not None else ""))}
     earlier: set[str] = set()
     uploads = {table["name"]: list(table["columns"]) for table in tables}
     seen = {column for columns in uploads.values() for column in columns}
@@ -991,10 +1002,14 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
         named = sorted({match.group(1) for text in texts for match in _STORE_NAME.finditer(text)})
         if named:
             broken.append(f"{name}: a store name on the sheet: {named}")
-        # the sheet's tab is its stage's name with the underscores as spaces: "t0 calculated" showed the orders table's
-        # id (engine/program/lowering.py trail's named; the Chrome gate on U1a, 2026-12-16)
-        if _STAGE_TABLE_ID.search(str(view.get("logical_name") or "")):
-            broken.append(f"{name}: the sheet's tab names a store table: {view.get('logical_name')!r}")
+        # the sheet's tab is its stage's name with the underscores as spaces, or, for a step the client names by its
+        # label (a conversion's calculated sheet), the label itself: "t0 calculated" showed the orders table's id
+        # (engine/program/lowering.py trail's named; the Chrome gate on U1a, 2026-12-16). Both are held: the contract
+        # read the stage's name alone, and a label "t0 calculated" passed (the Accuracy review of U1a.1)
+        for shown in (view.get("logical_name"), view.get("label")):
+            if any(_STAGE_TABLE_ID.fullmatch(word) and word.lower() not in own for word in _WORDS.split(str(shown or ""))):
+                broken.append(f"{name}: the sheet's tab names a store table: {shown!r}")
+                break
         if not view.get("inputs"):
             # the client names a step's sources by its inputs, else by the tables its SQL reads: the store's own
             broken.append(f"{name}: names no input")

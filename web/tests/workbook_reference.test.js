@@ -722,8 +722,9 @@ async function recoveryChecks() {
   const held={pr_conv_state:null,pr_orch_history:null,...Object.fromEntries(opened.storage)};
   const cases=['no snapshot','empty catalog','bad server id','wrong revision','wrong inner id','route moved',
     'different session id','valid link','home asks once','missing source','catalog failed','stale result','stale catalog',
-    'catalog moved','catalog multiple','mismatched snapshot','unanswered question waits'];
+    'catalog moved','catalog multiple','mismatched snapshot','unanswered question waits','follow-up while it opens'];
   const broken=[];
+  const opening=[];
   for(const name of cases){
     const analysis=async (url,page)=>{
       if(url.startsWith('/api/analyses?')){
@@ -734,6 +735,13 @@ async function recoveryChecks() {
         return json(200,{analyses})();
       }
       if(name==='route moved')page.location.pathname='/reason/'+PREVIOUS;
+      if(name==='follow-up while it opens'){
+        // the catalog named the saved workbook and the page is settled on its conversation, its turns not yet drawn:
+        // a follow-up sent now would go out before the answers it follows (canFollowUp's recoveringAnalysis)
+        opening.push(vm.runInContext('canFollowUp()',page));
+        page.document.getElementById('chatq').value='how about Belgium?';
+        page.sendChat();
+      }
       if(name==='different session id')page.sessionStorage.setItem('pr_conversation_id',PREVIOUS);
       const desc={...good};
       if(name==='bad server id')desc.analysis_id=other;
@@ -755,7 +763,7 @@ async function recoveryChecks() {
     const posts=ctx.requests.filter(r=>r.body).map(r=>r.url);
     const revision=ctx.requests.find(r=>r.url.startsWith('/api/analysis?'));
     const drew=ctx.value('CONV')==='42 saved';
-    const valid=['no snapshot','valid link','catalog multiple','mismatched snapshot'].includes(name);
+    const valid=['no snapshot','valid link','catalog multiple','mismatched snapshot','follow-up while it opens'].includes(name);
     const stale=['route moved','different session id','catalog moved'].includes(name);
     try{
       assert.deepStrictEqual(posts,name==='home asks once'?['/chat']:[]);
@@ -777,6 +785,11 @@ async function recoveryChecks() {
       // a conversation whose question was never answered: the question waits in the box, unsent, ready to send
       if(name==='unanswered question waits'){
         assert.strictEqual(ctx.element('chatq').value,source.question);
+        assert.strictEqual(ctx.value('canFollowUp()'),true);
+      }
+      // nothing is sent while the saved workbook opens; once it is drawn the conversation takes a follow-up
+      if(name==='follow-up while it opens'){
+        assert.deepStrictEqual(opening,[false]);
         assert.strictEqual(ctx.value('canFollowUp()'),true);
       }
     }catch(error){broken.push({name,posts,drew,error:error.message});}
@@ -908,12 +921,22 @@ async function saveChecks(){
       await finish(0);await turn();
       assert.equal(cached().turns.length,2);assert.equal(sent.at(-1).body.state.turns.length,2);
       assert.ok(sent.length>=3||sent.length===2&&!sent[1].keep,'page hide discarded unconfirmed latest save');
+    }else if(scenario==='refused older'){
+      // a refusal of a save a newer one has replaced says nothing: the newer save is what the person's view waits on
+      await save(2);
+      await finish(0,false);
+      assert.deepStrictEqual(errors,[],'a refusal of a replaced save was shown as the view not saved');
+      await finish(1);
+      assert.equal(cached().turns.length,2);
+    }else if(scenario==='refused latest'){
+      await finish(0,false);
+      assert.equal(errors.length,1,'a refusal of the latest save was not shown');
     }else if(scenario==='small'){
       await finish(0);assert.equal(cached().turns.length,1);assert.equal(cached().sourceHash,'abc');
     }
     assert(sent.every(entry=>entry.body.state.saveOrder.sequence===entry.body.state.turns.length));
   }
-  for(const name of ['small','pending','changed chat','hidden','oversized'])await saveCase(name);
+  for(const name of ['small','pending','changed chat','hidden','oversized','refused older','refused latest'])await saveCase(name);
   console.log('workbook save order: passed');
 }
 

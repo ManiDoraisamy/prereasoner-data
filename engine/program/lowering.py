@@ -5,6 +5,7 @@ not a group. In + and - a blank side counts 0, and a line blank on both sides is
 """
 from __future__ import annotations
 
+import re
 from dataclasses import fields, is_dataclass, replace
 
 from engine.deterministic import AnalysisPlan, lower_calculation, lower_select_query
@@ -661,7 +662,12 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
     for other in sorted(keyed):       # the combined sheet shows the other table whole: its key and each column it holds
         held = [position for position in range(len(table.columns)) if catalog.identities.get((table_id, position), (table_id,))[0] == other
                 and not catalog.reached(Col(table_id, position))]
-        shown[other] = sorted(set(shown.get(other, ())) | set(held[:TRAIL_SHOWN_MOST]))
+        # and its own columns that restate one of this table's, which the catalog holds no copy of (Catalog.restated):
+        # a customers table's Currency beside the orders' own was left off the combined sheet (F4 of the Accuracy
+        # review of U1a.1, on production's link builder)
+        restated = [position for (held_id, position), (key, _column) in sorted(catalog.restated.items())
+                    if held_id == table_id and catalog.parents.get((table_id, key), (None,))[0] == other]
+        shown[other] = sorted(set(shown.get(other, ())) | set(held[:TRAIL_SHOWN_MOST]) | set(restated))
         parts.setdefault(other, [])
     own = [position for position, column in enumerate(table.columns) if column.col != -1][:TRAIL_SHOWN_MOST]
     amounts = [catalog.conversions[(table_id, position)].amount for position in converted]
@@ -695,8 +701,8 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
                 add(side_columns, rate_column(position), SQLType.REAL, side_used)
                 add(side_columns, rate_day_column(position), SQLType.TEXT, side_used)
                 continue
-            if (table_id, position) in catalog.parents:
-                add(side_columns, text_column(position), SQLType.TEXT, side_used)     # the other table's own key
+            if (table_id, position) in catalog.parents or (part in catalog.by_id and (table_id, position) in catalog.restated):
+                add(side_columns, text_column(position), SQLType.TEXT, side_used)     # the other table's own key, or its own column
                 continue
             for name in sorted(read.get(position, set()) | {text_column(position)}):
                 if name in known:
@@ -722,14 +728,19 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
     held_parts = tuple(trail_table(table_id, part) for part in parts if part != LOOKUP)
     taken = {view.name for view in views}
 
+    shared: set[str] = set()     # the names a stage of the trail shares with a sheet of the plan: _in_tab_order numbers them
+
     def named(base: str, step: str) -> str:
         """A stage's name: ``{base}_{step}``, or, where a sheet of the plan already has that name, numbered
-        (``{base}_{step}_2``: its tab reads "calculated 2"). Never the store's table id: a sheet's name is its tab, and
-        "t0 calculated" showed the engine's name for the orders table beside the question's own calculated sheet
-        (orders-tiers on production, the Chrome gate on U1a, 2026-12-16)."""
-        name, number = f"{base}_{step}", 2
+        (``{base}_{step}_2``), the numbers then following the tabs (_in_tab_order). Never the store's table id: a
+        sheet's name is its tab, and "t0 calculated" showed the engine's name for the orders table beside the
+        question's own calculated sheet (orders-tiers on production, the Chrome gate on U1a, 2026-12-16)."""
+        stem = f"{base}_{step}"
+        name, number = stem, 2
         while name in taken:
-            name, number = f"{base}_{step}_{number}", number + 1
+            name, number = f"{stem}_{number}", number + 1
+        if name != stem:
+            shared.add(stem)
         taken.add(name)
         return name
 
@@ -773,7 +784,28 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
             later = [view for view in views if fed_after.name in AnalysisPlan.inputs(view)]
             views = [fed(view, fed_after.name, calculated.name) if view in later else view for view in views]
             views.insert(views.index(fed_after) + 1, calculated)
-    return replace(plan, tables=(*specs, *sides), views=tuple(views))
+    return replace(plan, tables=(*specs, *sides), views=tuple(_in_tab_order(views, shared)))
+
+
+def _in_tab_order(views: list, stems: set[str]) -> list:
+    """The sheets of one step numbered in the order their tabs show: the first ``{stem}``, the next ``{stem}_2``, and on
+    (docs/SHEETS_AS_REASONING.md SR18). A trail's conversion sheet comes before the question's own calculated sheet,
+    and was named "calculated 2" beside the later "calculated" (the Accuracy review of U1a.1, 2026-12-16). Each view's
+    name and the names of the views it reads are renamed together; no other field of a view names a view."""
+    renamed: dict[str, str] = {}
+    for stem in sorted(stems):
+        held = [view.name for view in views if re.fullmatch(re.escape(stem) + r"(?:_\d+)?", view.name)]
+        renamed.update({name: stem if at == 0 else f"{stem}_{at + 1}" for at, name in enumerate(held)})
+    renamed = {old: new for old, new in renamed.items() if old != new}
+    if not renamed:
+        return views
+
+    def moved(view):
+        changed = {name: renamed[getattr(view, name)] for name in ("name", "source", "left", "right")
+                   if isinstance(getattr(view, name, None), str) and getattr(view, name) in renamed}
+        return replace(view, **changed) if changed else view
+
+    return [moved(view) for view in views]
 
 
 def _view_values(node):
