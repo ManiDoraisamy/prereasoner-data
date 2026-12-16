@@ -860,27 +860,34 @@ class StoreNames:
         read = self.catalog.conversions.get((side[0], rate[0]))
         return None if read is None else (rate[0], rate[1], read)
 
-    def _named(self, held, position: int, keyed: bool = False, restated: tuple[int, int] | None = None) -> tuple[str, str]:
+    def _named(self, held, position: int, side: str | None = None, restated: tuple[int, int] | None = None) -> tuple[str, str]:
         """(tab, column name) of ``held``'s column at ``position``: a column a key holds from another request table by
-        that table's own (Catalog.identities), any other, the key itself among them, by its own table's; on the side
-        of a key's table (``keyed``: store.py trail_table) the key by the other table's key, and a column there that
-        restates one of this table's by the other table's own (``restated``: _restated)."""
+        the table's own column it holds (Catalog.owner: the customers' Tier, a key into the tiers, is the customers'),
+        any other, the key itself among them, by its own table's; on the side of a key's table (``side``, that table's
+        id: store.py trail_table) the key into it, of this table's or one a key holds (Catalog.parent), by that table's
+        own key, and a column there that restates one of this table's by the other table's own (``restated``:
+        _restated)."""
         if restated is not None:
             key, at = restated
             other = self.catalog.table(self.catalog.parents[(held.id, key)][0])
             return other.tab, other.column_name(at)
-        root_id, root = self.catalog.identities.get((held.id, position), (held.id, position))
-        root_table = self.catalog.table(root_id)
-        if (keyed or held.table.columns[position].col == -1) and root_id != held.id and root_table.columns[root].col != -1:
-            return root_table.tab, root_table.column_name(root)
+        parent = self.catalog.parent(held.id, position) if side is not None else None
+        if parent is not None and parent[0] == side:
+            other = self.catalog.table(parent[0])
+            return other.tab, other.column_name(parent[1])
+        if held.table.columns[position].col == -1:
+            owner_id, owner = self.catalog.owner(held.id, position)
+            owner_table = self.catalog.table(owner_id)
+            if owner_id != held.id and owner_table.columns[owner].col != -1:
+                return owner_table.tab, owner_table.column_name(owner)
         return held.tab, held.column_name(position)
 
-    def _keyed(self, table: str) -> bool:
-        """Whether store table ``table`` is the trail's side of a key's table (store.py trail_table)."""
+    def _side(self, table: str) -> str | None:
+        """The request table whose side of the trail store table ``table`` is (store.py trail_table), or None."""
         from engine.program.store import trail_of
 
         side = trail_of(table)
-        return side is not None and side[1] in self.catalog.by_id
+        return side[1] if side is not None and side[1] in self.catalog.by_id else None
 
     def _restated(self, table: str, held, position: int) -> tuple[int, int] | None:
         """(the key, the other table's column) where store table ``table`` is the side of a key's table whose own
@@ -905,7 +912,7 @@ class StoreNames:
         position = position_of(column)
         if position is None or position >= len(held.table.columns):
             return self._own(table).get(column, column)
-        named = self._named(held, position, self._keyed(table), self._restated(table, held, position))[1]
+        named = self._named(held, position, self._side(table), self._restated(table, held, position))[1]
         # a prose column's number of words is a figure of its own, named as the Result names it (output.py): a Words
         # rank's sheet headed the count 7 "Notes" (the census of the program forms' sheets, 2026-12-16)
         return f"number of words of {named}" if column == words_column(position) else named
@@ -941,7 +948,7 @@ class StoreNames:
             return {"kind": "derived", "source": "Prereasoner", "column": own[column],
                     "operation": "line" if column in self._LINE else "cells"}
         restated = self._restated(table, held, position)
-        tab, name = self._named(held, position, self._keyed(table), restated)
+        tab, name = self._named(held, position, self._side(table), restated)
         if column == words_column(position):     # counted from the upload's cells, not one of them
             return {"kind": "derived", "source": "Prereasoner", "column": self.column(table, column), "operation": "words"}
         if not self.catalog.reached(Col(held.id, position)) or restated is not None:
@@ -1040,7 +1047,7 @@ class StoreNames:
                     continue
                 root = self.catalog.identities.get((held.id, position), (None,))[0]
                 restated = None if root is None else self.catalog.restates(held.id, start[2], root)
-                on.append(self._named(held, start[2], root is not None, restated)[1])
+                on.append(self._named(held, start[2], root, restated)[1])
             targets = sorted({self.catalog.conversions[(held.id, position)].target for position in converted})
             return f"look up the exchange rate to {', '.join(targets)} on " + ", ".join(dict.fromkeys(on))
         reached = sorted({position for column in columns if (position := position_of(column)) is not None})
@@ -1104,7 +1111,12 @@ class StoreNames:
                 key, at = restated     # the other table's own column, after its key's columns
                 order[column] = (tables.index(held.id), key, 1, len(held.table.columns) + at, 0, 0)
                 continue
-            order[column] = (tables.index(held.id), *self._anchor(held, position))
+            side = self._side(table)
+            parent = self.catalog.parent(held.id, position) if side is not None and (held.id, position) not in self.catalog.parents else None
+            # a key a column a key holds is into (the tiers' Tier, the customers' own on their side): on the tiers'
+            # side, after the customers' columns, as each of the tiers' columns
+            depth = len(self.catalog.hops(held.id, position)) + 1 if parent is not None and parent[0] == side else None
+            order[column] = (tables.index(held.id), *self._anchor(held, position, depth))
         return [*sorted(order, key=lambda column: order[column]), *rest]
 
     def _converted_at(self, held, position: int) -> int:
@@ -1113,9 +1125,10 @@ class StoreNames:
         amount, _kind, named = self.catalog.starts.get((held.id, position), (self.catalog.conversions[(held.id, position)].amount, "", None))
         return max(amount, named if named is not None and held.table.columns[named].col != -1 else amount)
 
-    def _anchor(self, held, position: int) -> tuple:
+    def _anchor(self, held, position: int, depth: int | None = None) -> tuple:
         """Where a column of ``held`` stands on a sheet: an own column at its place, a converted amount after its
-        amount's rate, a reached column after the column it was reached from, a column a key holds after the key."""
+        amount's rate, a reached column after the column it was reached from, a column a key holds after the key, those
+        of a table one key further (``depth`` keys away, Catalog.hops) after those of the table nearer."""
         column = held.table.columns[position]
         if column.col != -1:
             return (position, 0, 0, 0, 0)
@@ -1124,12 +1137,10 @@ class StoreNames:
         start = self.catalog.starts.get((held.id, position))
         if start is not None:
             return (*self._anchor(held, start[0])[:1], 1, position, 0, 0)
-        root = self.catalog.identities.get((held.id, position))
-        if root is not None:
-            keys = [at for (table_id, at), (other, key) in self.catalog.identities.items()
-                    if table_id == held.id and other == root[0] and held.table.columns[at].col != -1]
-            if keys:
-                return (keys[0], 1, position, 0, 0)
+        hops = self.catalog.hops(held.id, position)
+        if hops:        # after the key it is held through (Catalog.hops: the first, a key of this table's own)
+            depth = depth or len(hops)
+            return (hops[0][1], 1, position if depth == 1 else depth * len(held.table.columns) + position, 0, 0)
         return (len(held.table.columns) + position, 0, 0, 0, 0)
 
 

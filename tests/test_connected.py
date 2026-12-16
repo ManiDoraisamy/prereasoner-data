@@ -1893,6 +1893,108 @@ def test_a_column_a_keyed_table_holds_twice_or_another_keyed_table_restates_stan
     print("  PASS  a column a keyed table holds twice, or another keyed table restates, stands only on its own table's side")
 
 
+def test_a_keyed_tables_own_column_that_keys_a_third_table_stands_on_its_own_tables_side() -> None:
+    """Production's demo (release 89e23b0c, 2026-12-16): the owner's customers' "name" keys his saved reference table
+    "name", and the combined sheet of "top 3 cities by total amount" showed the customers without their name. A column
+    a key holds was put on the side of the table at the end of its chain of keys (Catalog.identities), so a customers'
+    own column that keys a third table was that table's: left off the customers' side, and on the third table's side
+    when read, the orders joined to the tiers with the customers they pass through on no sheet. A column a key holds
+    stands on the side of the table whose own column it is (Catalog.owner), each table its chain passes through is a
+    side of the combined sheet, and a side's key is that table's own key cell of each line, through the chain.
+    Contrast: the orders' own key and a column of the customers that keys nothing, as before."""
+    from engine.program.language import Agg, Breakdown, Col, Equals
+    from engine.program.lowering import owed
+    from engine.program.names import COUNT, SUM
+    from tests.test_datasets import _header, sheet_contract
+
+    customers = {"name": "customers", "columns": ["Customer", "Tier", "Region"],
+                 "rows": [["Ann", "Gold", "North"], ["Bob", "Silver", "South"], ["Cy", "Gold", "South"], ["Di", "Bronze", "North"], ["Ed", "Gold", "East"]]}
+    tiers = {"name": "tiers", "columns": ["Tier", "Discount"], "rows": [["Gold", "10"], ["Silver", "5"], ["Bronze", "0"]]}
+    tables = [ORDERS, customers, tiers]
+    links = RequestLinks({table["name"]: tuple(table["columns"]) for table in tables}, (PLACE,), (),
+                         (KEY, KeyLink("customers", "Tier", 1, "tiers", "Tier", 0)), (MONEY,))
+    _key, _plain, _connected_key, connected = _connected("USD", customers=customers, links=links, others=(tiers,))
+    catalog = connected.catalog
+    names = _names(catalog)
+    at = {name: names.index(name) for name in (f"Customer{ARROW}Tier", f"Customer{ARROW}Region", f"Customer{ARROW}Tier{ARROW}Discount")}
+
+    def sheets(program):
+        views = _trail_record(catalog, program)["views"]
+        served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+        combined = next(view for view in views if view["logical_name"] == "combined")
+        provenance = combined.get("column_provenance") or []
+        heads = [":".join(_header(name, provenance[i] if i < len(provenance) else None)) for i, name in enumerate(combined["columns"])]
+        return heads, combined["rows"], sheet_contract(served, tables), views[-1]["rows"]
+
+    customers_whole = ["customers:Customer", "customers:Tier", "customers:Region"]
+    # the demo's case: a column of the customers read, and their Tier (a key into the tiers) on their side
+    heads, rows, broken, answer = sheets(Breakdown(SUM, Col("t0", 2), "t0", (Col("t0", at[f"Customer{ARROW}Region"]),)))
+    assert all(head in heads for head in customers_whole) and not any(head.startswith("tiers:") for head in heads), heads
+    assert broken == [] and sorted(map(tuple, answer)) == [("East", 10), ("North", 3100), ("South", 2050)], (broken, answer)
+    tier = heads.index("customers:Tier")
+    assert [row[tier] for row in rows] == ["Gold", "Silver", "Gold", "Bronze", "Gold"], rows
+    # the Tier read: the customers' own column, on their side, under their name
+    heads, rows, broken, answer = sheets(Agg(COUNT, None, "t0", (Equals(Col("t0", at[f"Customer{ARROW}Tier"]), "gold"),)))
+    assert all(head in heads for head in customers_whole) and not any(head.startswith("tiers:") for head in heads), heads
+    assert broken == [] and answer == [[3]], (broken, answer)
+    # a column of the tiers read: the orders reach it through the customers, both tables on the sheet, each whole
+    heads, rows, broken, answer = sheets(Breakdown(SUM, Col("t0", 2), "t0", (Col("t0", at[f"Customer{ARROW}Tier{ARROW}Discount"]),)))
+    assert all(head in heads for head in (*customers_whole, "tiers:Tier", "tiers:Discount")), heads
+    assert heads.index("customers:Customer") < heads.index("tiers:Tier"), heads
+    tier, key = heads.index("customers:Tier"), heads.index("tiers:Tier")
+    assert [row[key] for row in rows] == [row[tier] for row in rows] == ["Gold", "Silver", "Gold", "Bronze", "Gold"], rows
+    assert broken == [] and sorted(map(tuple, answer)) == [("0", 3000), ("10", 2110), ("5", 50)], (broken, answer)
+    print("  PASS  a keyed table's own column that keys a third table stands on its own table's side; the chain's tables each whole")
+
+
+def test_a_table_two_keys_reach_is_on_the_combined_sheet_by_the_key_the_reading_reads() -> None:
+    """The Accuracy review's outside cases (2026-12-16, D1 and D2): the orders' Plan and the customers' Tier both key the
+    tiers. "Total amount by the Plan's discount" read the Plan's tiers alone, and its combined sheet showed the
+    customers' tiers first, beside each order's customer, with the customers on no sheet: the side was the tiers
+    whichever key reached them. A table reached by two keys is reached twice, and the combined sheet shows it as the
+    chain of keys the reading reads reaches it: the Plan's tiers beside the Plan; the customers' Tier's tiers with
+    the customers they pass through. Both read (C3, D3 of the same review) is the next sheets commit's."""
+    from engine.program.language import Breakdown, Col
+    from engine.program.lowering import owed
+    from engine.program.names import SUM
+    from tests.test_datasets import _header, sheet_contract
+
+    customers = {"name": "customers", "columns": ["Customer", "Tier", "Region"],
+                 "rows": [["Ann", "Gold", "North"], ["Bob", "Silver", "South"], ["Cy", "Gold", "South"], ["Di", "Bronze", "North"], ["Ed", "Gold", "East"]]}
+    tiers = {"name": "tiers", "columns": ["Tier", "Discount"], "rows": [["Gold", "10"], ["Silver", "5"], ["Bronze", "0"]]}
+    orders = {"name": "orders", "columns": [*ORDERS["columns"], "Plan"],
+              "rows": [[*row, plan] for row, plan in zip(ORDERS["rows"], ["Silver", "Silver", "Gold", "Bronze", "Gold"])]}
+    tables = [orders, customers, tiers]
+    plan = len(ORDERS["columns"])
+    links = RequestLinks({table["name"]: tuple(table["columns"]) for table in tables}, (PLACE,), (),
+                         (KEY, KeyLink("customers", "Tier", 1, "tiers", "Tier", 0), KeyLink("orders", "Plan", plan, "tiers", "Tier", 0)), (MONEY,))
+    _key, _plain, _connected_key, connected = _connected("USD", customers=customers, links=links, orders=orders, others=(tiers,))
+    catalog = connected.catalog
+    names = _names(catalog)
+
+    def sheets(column):
+        program = Breakdown(SUM, Col("t0", 2), "t0", (Col("t0", names.index(column)),))
+        views = _trail_record(catalog, program)["views"]
+        served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+        combined = next(view for view in views if view["logical_name"] == "combined")
+        provenance = combined.get("column_provenance") or []
+        heads = [":".join(_header(name, provenance[i] if i < len(provenance) else None)) for i, name in enumerate(combined["columns"])]
+        return heads, combined["rows"], sheet_contract(served, tables), sorted(map(tuple, views[-1]["rows"]))
+
+    # the Plan's discount: the Plan's tiers beside the Plan, no customer and no customer's tier
+    heads, rows, broken, answer = sheets(f"Plan{ARROW}Discount")
+    assert heads.count("tiers:Tier") == 1 and not any(head.startswith("customers:") for head in heads), heads
+    assert heads.index("orders:Plan") < heads.index("tiers:Tier"), heads
+    assert [row[heads.index("tiers:Tier")] for row in rows] == ["Silver", "Silver", "Gold", "Bronze", "Gold"], rows
+    assert broken == [] and answer == [("0", 3000), ("10", 2010), ("5", 150)], (broken, answer)
+    # the customers' tier's discount: the customers whole and their Tier's tiers, not the Plan's
+    heads, rows, broken, answer = sheets(f"Customer{ARROW}Tier{ARROW}Discount")
+    assert heads.count("tiers:Tier") == 1 and all(head in heads for head in ("customers:Customer", "customers:Tier", "customers:Region")), heads
+    assert [row[heads.index("tiers:Tier")] for row in rows] == [row[heads.index("customers:Tier")] for row in rows] == ["Gold", "Silver", "Gold", "Bronze", "Gold"], rows
+    assert broken == [] and answer == [("0", 3000), ("10", 2110), ("5", 50)], (broken, answer)
+    print("  PASS  a table two keys reach is on the combined sheet by the key the reading reads")
+
+
 def test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them() -> None:
     """The Chrome check of U1a.2 (2026-12-16): orders-tiers' discount sheet on 00552-yej was headed
     "blank_zero(amount → USD) - ((amount → USD * discount_percent) / 100)", the engine's name for reading a blank side
@@ -2473,6 +2575,7 @@ TESTS = [
          test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_whole,
          test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_amounts_product_on_the_sheet,
          test_a_column_a_keyed_table_holds_twice_or_another_keyed_table_restates_stands_only_on_its_own_tables_side,
+         test_a_keyed_tables_own_column_that_keys_a_third_table_stands_on_its_own_tables_side, test_a_table_two_keys_reach_is_on_the_combined_sheet_by_the_key_the_reading_reads,
          test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them,
          test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
          test_an_anchored_reading_and_an_absence_keep_the_uploads_columns_in_the_requests_words,

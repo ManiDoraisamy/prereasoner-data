@@ -377,11 +377,13 @@ class Catalog:
     a column of the table that a column of another request table a key reaches restates, so the catalog holds no copy
     of it -> (the key's position, that table's column), which that table's side of the combined sheet shows beside its
     key: it is that table's own (engine/program/connected.py connect; no reading reads it). Never a column the other
-    table's side holds already, and on any other side the column is itself (``restates``). A compiled workbook has
-    none."""
+    table's side holds already, and on any other side the column is itself (``restates``). ``held``: (table id,
+    position) of a column a key holds from another request table -> (the key's position, that table's id, the column of
+    it whose values the column holds), one key away: the first step of the chain ``identities`` gives the end of, which
+    the trail's sides and the sheets' names follow (``owner``, ``hops``, ``parent``). A compiled workbook has none."""
 
     def __init__(self, tables: list[CatalogTable], name: str = "", identities: dict | None = None, starts: dict | None = None,
-                 conversions: dict | None = None, parents: dict | None = None, restated: dict | None = None):
+                 conversions: dict | None = None, parents: dict | None = None, restated: dict | None = None, held: dict | None = None):
         self.name = name
         self.tables = tables
         self.by_id = {table.id: table for table in tables}
@@ -390,6 +392,47 @@ class Catalog:
         self.conversions: dict = dict(conversions or {})
         self.parents: dict[tuple[str, int], tuple[str, int, tuple]] = dict(parents or {})
         self.restated: dict[tuple[str, int, str], tuple[int, int]] = dict(restated or {})
+        self.held: dict[tuple[str, int], tuple[int, str, int]] = dict(held or {})
+
+    def hops(self, table_id: str, position: int) -> tuple[tuple[str, int], ...]:
+        """The keys the chain of the column at ``position`` passes, from its own table to its owner's (``owner``):
+        each (table id, the key's position). None for a column of the table's own or one the knowledgebase reaches."""
+        out, column, seen = [], (table_id, position), set()
+        while column in self.held and column not in seen and self.table(column[0]).columns[column[1]].col == -1:
+            seen.add(column)
+            key, other, at = self.held[column]
+            out.append((column[0], key))
+            column = (other, at)
+        return tuple(out)
+
+    def owner(self, table_id: str, position: int) -> tuple[str, int]:
+        """The column whose cells the column at ``position`` holds: along its chain of keys (``held``), the first column
+        a table has of its own, or the column the chain ends at (one the knowledgebase reaches on the other table). A
+        column the other table holds of its own and keys a third table by (customers' Tier, a key into the tiers) is the
+        other table's: the trail put it on the side of the table at its chain's end (``identities``), and the combined
+        sheet of production's demo showed the customers without their "name", a key into the owner's saved reference
+        table "name" (2026-12-16). Itself for a column no key holds."""
+        column = (table_id, position)
+        for _hop in self.hops(table_id, position):
+            _key, other, at = self.held[column]
+            column = (other, at)
+        return column
+
+    def parent(self, table_id: str, position: int) -> tuple[str, int, tuple] | None:
+        """(the table the column at ``position`` is a key into, its key's position, each line's line of it or None): a
+        key of the table's own (``parents``), or a column a key holds whose owner is a key of the other table into a
+        third (the customers' Tier the orders hold, a key into the tiers), each line's line of it through the chain.
+        None for any other column."""
+        if (table_id, position) in self.parents:
+            return self.parents[(table_id, position)]
+        hops = self.hops(table_id, position)
+        owner = self.owner(table_id, position)
+        if not hops or owner not in self.parents:
+            return None
+        other, key, lines = self.parents[owner]
+        for hop in reversed(hops):
+            lines = tuple(None if line is None else lines[line] for line in self.parents[hop][2])
+        return other, key, lines
 
     def restates(self, table_id: str, position: int, part: str) -> tuple[int, int] | None:
         """(the key's position, the other table's column) where, on the side of request table ``part`` (store.py

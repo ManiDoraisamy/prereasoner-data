@@ -289,7 +289,8 @@ class RequestTables:
         table = self.catalog.table(table_id)
         for part, positions in parts.items():
             name = trail_table(table_id, part)
-            keys = [position for position in positions if self.catalog.parents.get((table_id, position), (None,))[0] == part]
+            # the other table's own key of each line, a key of this table's or one a key holds (Catalog.parent)
+            keys = [position for position in positions if (self.catalog.parent(table_id, position) or (None,))[0] == part]
             # an own column of the other table that restates one of this table's (Catalog.restates): its cells, on
             # that table's side only
             restated = [position for position in positions if position not in keys and self.catalog.restates(table_id, position, part)]
@@ -300,7 +301,7 @@ class RequestTables:
                 self.connection.execute(f'CREATE VIEW "{name}" AS SELECT "{LINE}", {columns} FROM "{sql_table(table_id)}"')
                 continue
             rows = self.connection.execute(f'SELECT "{LINE}"{", " if columns else ""}{columns} FROM "{sql_table(table_id)}" ORDER BY "{LINE}"').fetchall()
-            parents = [self.catalog.parents[(table_id, key)] for key in keys]
+            parents = [self.catalog.parent(table_id, key) for key in keys]
             written = [(self.catalog.table(other).written[at], lines) for other, at, lines in parents]
             for position in restated:
                 key, at = self.catalog.restates(table_id, position, part)

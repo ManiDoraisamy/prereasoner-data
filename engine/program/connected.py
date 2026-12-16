@@ -364,6 +364,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     conversions: dict[tuple[str, int], Rates] = {}             # a converted column -> what it was read at (Rates)
     parents: dict[tuple[str, int], tuple[str, int, tuple]] = {}    # a key -> (the other table, its key, each line's line of it)
     restating: dict[tuple[str, int, str], tuple[int, int]] = {}    # (a column another table's column restates, that table) -> (the key, that column)
+    through: dict[tuple[str, int], tuple[int, str, int]] = {}      # a column a key holds -> (the key, the other table, its column)
     while pending:      # a table another table's key reads comes first
         ready = [r for r in pending if not any(links[q].table_id == links[r].other for q in pending if q != r)] or pending[:1]
         order.extend(ready)
@@ -411,6 +412,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                     continue
                 filled, seen = _place(held, position, cells)
                 holds[(link.table_id, position)] = (link.other, q)
+                through[(link.table_id, position)] = (link.position, link.other, q)
                 if q in known[link.other]:
                     known[link.table_id].add(position)
                 placed[q] = position
@@ -464,7 +466,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                  if identities.get((table_id, position), (None,))[0] != part}
     return Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice, frozenset(known[table.id]), read=table)
                     if table.id in copies else table for table in plain.tables],
-                   catalog.name, identities, starts, conversions, parents, restating)
+                   catalog.name, identities, starts, conversions, parents, restating, through)
 
 
 def unmatched(catalog: Catalog, program) -> dict | None:

@@ -568,8 +568,9 @@ def owed(program: Program, catalog: Catalog) -> dict:
         if column.position >= len(table.columns) or table.columns[column.position].col != -1:
             continue                                    # the upload's own column
         root = catalog.identities.get((column.table, column.position), (column.table,))[0]
-        if root != column.table:
-            combined.add(catalog.table(root).tab)
+        hops = catalog.hops(column.table, column.position)
+        for other in [catalog.parents[hop][0] for hop in hops] if hops else [root] if root != column.table else []:
+            combined.add(catalog.table(other).tab)
         if (column.table, column.position) in catalog.conversions:
             stages.update(("rates", "calculated"))
         elif catalog.reached(column):
@@ -651,23 +652,47 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
             read.setdefault(position, set()).add(value.column)
     parts: dict[str, list[int]] = {}      # a side -> the positions read from it, which move there
     converted: list[int] = []
-    keyed: set[str] = set()               # the request tables a key holds a read column from
+    keyed: dict[str, int] = {}            # the request tables a key holds a read column from or through -> how many keys away
+    paths: set[tuple] = set()             # the chains of keys the reading reads through, each one's every prefix too
+    through: set[str] = set()             # the request tables those chains reach
     for position in sorted(read):
         if table.columns[position].col != -1:
             continue                                    # the upload's own column
+        # a column a key holds is the table's whose own column it is (Catalog.owner), and each table its chain of keys
+        # passes is on the combined sheet: the customers' Tier, a key into the tiers, is the customers' (production's
+        # demo, 2026-12-16: the customers' "name", a key into the owner's reference table "name", was on no sheet)
+        hops = catalog.hops(table_id, position)
+        paths.update(hops[:depth] for depth in range(1, len(hops) + 1))
+        through.update(catalog.parents[hop][0] for hop in hops)
         root = catalog.identities.get((table_id, position), (table_id,))[0]
-        if root != table_id:
-            keyed.add(root)
+        for depth, other in enumerate([catalog.parents[hop][0] for hop in hops] if hops else [root] if root != table_id else []):
+            keyed[other] = min(keyed.get(other, depth), depth)
         if (table_id, position) in catalog.conversions:
             converted.append(position)
         elif catalog.reached(Col(table_id, position)):
             parts.setdefault(LOOKUP, []).append(position)
-        elif root != table_id:
-            parts.setdefault(root, []).append(position)
+        elif hops:
+            parts.setdefault(catalog.owner(table_id, position)[0], []).append(position)
     shown = {part: list(positions) for part, positions in parts.items()}      # a side -> the positions it shows
-    for other in sorted(keyed):       # the combined sheet shows the other table whole: its key and each column it holds
-        held = [position for position in range(len(table.columns)) if catalog.identities.get((table_id, position), (table_id,))[0] == other
-                and not catalog.reached(Col(table_id, position))]
+
+    def read_through(position: int, other: str) -> bool:
+        """Whether a column stands on ``other``'s side by a chain of keys the reading reads: as ``other``'s key, its own
+        hops and itself; as a column ``other`` holds, its hops. A table reached by two keys is reached twice: the tiers
+        through the orders' Plan and through the customers' Tier are two chains, and a reading of the Plan's Discount
+        reads the first alone (the Accuracy review's D1, 2026-12-16: the customers' tiers stood first on its combined
+        sheet, the customers on none). The customers' Tier, a key into the tiers, is the customers' own column too."""
+        hops = catalog.hops(table_id, position)
+        if (parent := catalog.parent(table_id, position)) is not None and parent[0] == other and (*hops, catalog.owner(table_id, position)) in paths:
+            return True
+        return bool(hops) and catalog.owner(table_id, position)[0] == other and hops in paths
+
+    for other in sorted(keyed, key=lambda other: (keyed[other], other)):      # each table the chains pass, nearest first
+        # the combined sheet shows the other table whole, as the chains the reading reads reach it: its key (through
+        # the chain: Catalog.parent) and each column it holds of its own
+        held = [position for position in range(len(table.columns))
+                if (((parent := catalog.parent(table_id, position)) is not None and parent[0] == other)
+                    or (catalog.hops(table_id, position) and catalog.owner(table_id, position)[0] == other and not catalog.reached(Col(table_id, position))))
+                and (other not in through or read_through(position, other))]
         # and its own columns that restate one of this table's, which the catalog holds no copy of (Catalog.restated):
         # a customers table's Currency beside the orders' own was left off the combined sheet (F4 of the Accuracy
         # review of U1a.1, on production's link builder)
@@ -706,7 +731,7 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
                 add(side_columns, rate_column(position), SQLType.REAL, side_used)
                 add(side_columns, rate_day_column(position), SQLType.TEXT, side_used)
                 continue
-            if catalog.parents.get((table_id, position), (None,))[0] == part or catalog.restates(table_id, position, part):
+            if (catalog.parent(table_id, position) or (None,))[0] == part or catalog.restates(table_id, position, part):
                 add(side_columns, text_column(position), SQLType.TEXT, side_used)     # the other table's own key, or its own column
                 continue
             for name in sorted(read.get(position, set()) | {text_column(position)}):
