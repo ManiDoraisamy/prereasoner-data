@@ -36,8 +36,11 @@ the model:
   beginning mid-answer, and every suite after it failed to read the record: a request asks its closed questions from
   three threads, and on Windows an append seeks to the end and then writes, so two threads' lines landed at one offset.
   `tests/recorded.py` now appends one line at a time and each body once (`tests/test_recorded.py`).
-- The dev references' calls (`regress/sets/calls`) and references (`regress/sets/dev_decisions/reference`) are recorded
-  again on the public id in the next change (`run_dev_decisions --record --keep`).
+- The dev references' calls (`regress/sets/calls/2026-12-1[56]-ga-keep-*.jsonl.gz`) and references
+  (`regress/sets/dev_decisions/reference`) were recorded again on the public id (`run_dev_decisions --record --keep`,
+  2026-12-15 and 16): the same questions in every set (messy 120, wtq 300, databench 300, freshdev 622, demo 91), every
+  field equal to the early-access references but `calls`, the body hashes, which name the model. A plain replay of
+  this code reads all 1,433 from the record alone at parity (0 misses, errors or mismatches).
 
 ## The dev runner keeps and totals only whole sets, and the keep gate checks a committed change (R1, 2026-12-15)
 
