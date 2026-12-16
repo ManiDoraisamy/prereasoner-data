@@ -112,6 +112,7 @@ import re
 import sys
 import threading
 import time
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -158,13 +159,14 @@ class BudgetStop(RuntimeError):
 
 
 class Ledger:
-    """Spend of one run, one file per process (parallel runs never write one file); the cap is checked on the sum."""
+    """Spend of one run, one file per ledger (parallel runs never write one file); the cap is checked on the sum. A
+    process id alone does not name one: each of the cloud gate's containers runs its set as pid 1 (2026-12-16)."""
 
     def __init__(self, run: str, cap: float):
         self.cap, self.lock, self.stopped = cap, threading.Lock(), False
         self.folder = WORK / run / "spend"
         self.folder.mkdir(parents=True, exist_ok=True)
-        self.path = self.folder / f"{os.getpid()}.json"
+        self.path = self.folder / f"{os.getpid()}-{uuid.uuid4().hex}.json"
         self.held: dict[str, dict] = {}
 
     def total(self) -> float:

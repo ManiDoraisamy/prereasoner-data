@@ -464,7 +464,26 @@ def test_a_record_file_that_differs_from_its_manifest_is_never_judged():
     assert public.gate_verdict({"a": good})["verdict"] == "kept, no accuracy gain claimed"
 
 
-TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_a_kept_reference_names_the_engine_and_gate_it_was_kept_on,
+def test_two_processes_of_one_pid_keep_their_own_spend():
+    """2026-12-16: the cloud gate runs each set in its own container, where every process is pid 1, so the four sets
+    wrote one spend file through one temporary file: a rename took another set's, 33 questions of two runs failed with
+    FileNotFoundError, and each write replaced the other sets' spend, which the cap is checked on."""
+    held_work, held_pid = public.WORK, public.os.getpid
+    with tempfile.TemporaryDirectory() as folder:
+        public.WORK, public.os.getpid = Path(folder), lambda: 1
+        try:
+            first, second = public.Ledger("run", 5.0), public.Ledger("run", 5.0)
+            first.add("decisions", 1_000_000, 0)
+            second.add("decisions", 2_000_000, 0)
+            first.add("decisions", 1_000_000, 0)
+        finally:
+            public.WORK, public.os.getpid = held_work, held_pid
+        spend = Path(folder) / "run" / "spend"
+        assert len(list(spend.glob("*.json"))) == 2 and not list(spend.glob("*.tmp")), sorted(path.name for path in spend.iterdir())
+        assert abs(first.total() - 0.40) < 1e-9 and abs(second.total() - 0.40) < 1e-9, (first.total(), second.total())
+
+
+TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_two_processes_of_one_pid_keep_their_own_spend,test_a_kept_reference_names_the_engine_and_gate_it_was_kept_on,
          test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins, test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered, test_an_error_is_no_answer_the_rate_can_weigh,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
          test_the_judge_half_is_counted_from_two_reads, test_a_judge_read_holding_a_served_error_is_not_judged,
