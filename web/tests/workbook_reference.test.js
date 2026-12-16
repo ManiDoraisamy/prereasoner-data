@@ -886,7 +886,7 @@ async function saveChecks(){
     const ctx={console,TextEncoder,URL,SS:{SOURCE_INFO:'source'},crypto:require('crypto').webcrypto,
       API_BASE:'',window:{addEventListener(){},ensureToken:async()=>'fake'},document:{addEventListener(){}},
       sessionStorage:{getItem:k=>mem.get(k)||null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)},
-      fetch:(path,opt)=>new Promise(resolve=>sent.push({path,body:JSON.parse(opt.body),keep:opt.keepalive,resolve}))};
+      fetch:(path,opt)=>new Promise((resolve,reject)=>sent.push({path,body:JSON.parse(opt.body),keep:opt.keepalive,resolve,reject}))};
     vm.createContext(ctx);vm.runInContext(conversationSource,ctx);
     let live;
     ctx.convSnapshot=()=>live;
@@ -931,12 +931,23 @@ async function saveChecks(){
     }else if(scenario==='refused latest'){
       await finish(0,false);
       assert.equal(errors.length,1,'a refusal of the latest save was not shown');
+    }else if(scenario==='failed older'){
+      // a connection lost on a save a newer one has replaced says nothing either: the catch asks the same question
+      // (the Accuracy review of U1a.2, finding 5: no test failed without it)
+      await save(2);
+      sent[0].reject(new TypeError('Failed to fetch'));await turn();
+      assert.deepStrictEqual(errors,[],'a lost connection on a replaced save was shown as the view not saved');
+      await finish(1);
+      assert.equal(cached().turns.length,2);
+    }else if(scenario==='failed latest'){
+      sent[0].reject(new TypeError('Failed to fetch'));await turn();
+      assert.equal(errors.length,1,'a lost connection on the latest save was not shown');
     }else if(scenario==='small'){
       await finish(0);assert.equal(cached().turns.length,1);assert.equal(cached().sourceHash,'abc');
     }
     assert(sent.every(entry=>entry.body.state.saveOrder.sequence===entry.body.state.turns.length));
   }
-  for(const name of ['small','pending','changed chat','hidden','oversized','refused older','refused latest'])await saveCase(name);
+  for(const name of ['small','pending','changed chat','hidden','oversized','refused older','refused latest','failed older','failed latest'])await saveCase(name);
   console.log('workbook save order: passed');
 }
 

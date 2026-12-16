@@ -1641,6 +1641,25 @@ def test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id() ->
     next(view for view in own["views"] if view["logical_name"] == "calculated")["label"] = "where T1 above 3"
     tables = [{**ORDERS, "columns": [*ORDERS["columns"][:-1], "T1"]}, CUSTOMERS]
     assert not any("names a store table" in line for line in sheet_contract(own, tables)), sheet_contract(own, tables)
+    # the Accuracy review of U1a.2, finding 6: a side's id and an id glued to a word are refused too, and a cell "t0"
+    # anywhere in the upload no longer lets a tab "t0 calculated" pass; a quoted value the label reads is the person's
+    stored = deepcopy(served)
+    for label in ("t_1 calculated", "t_0 calculated", "t0calculated", "calculated (T2)"):
+        next(view for view in stored["views"] if view["logical_name"] == "calculated")["label"] = label
+        assert any(f"names a store table: {label!r}" in line for line in sheet_contract(stored, [ORDERS, CUSTOMERS])), \
+            (label, sheet_contract(stored, [ORDERS, CUSTOMERS]))
+    celled = [{**ORDERS, "rows": [*ORDERS["rows"][:-1], ["Ed", "Atlantis", "10", "t0"]]}, CUSTOMERS]
+    next(view for view in stored["views"] if view["logical_name"] == "calculated")["label"] = "t0 calculated"
+    assert any("names a store table: 't0 calculated'" in line for line in sheet_contract(stored, celled)), sheet_contract(stored, celled)
+    next(view for view in stored["views"] if view["logical_name"] == "calculated")["label"] = "where Currency = 't0'"
+    assert not any("names a store table" in line for line in sheet_contract(stored, celled)), sheet_contract(stored, celled)
+    # a group with no bare name, numbered or not in order, is refused: "calculated_2", "calculated_3"
+    for mapping in ({"calculated": "calculated_2", "calculated_2": "calculated_3"}, {"calculated": "calculated_3"}):
+        renamed = deepcopy({"views": numbered, "deterministic": {"owed": owed(program, catalog)}})
+        for view in renamed["views"]:
+            view["logical_name"] = mapping.get(view["logical_name"], view["logical_name"])
+        assert any("numbered against the order of their tabs" in line for line in sheet_contract(renamed, [ORDERS, CUSTOMERS])), \
+            (mapping, sheet_contract(renamed, [ORDERS, CUSTOMERS]))
     print("  PASS  a second sheet of one step is numbered in the tabs' order ('calculated', then 'calculated 2'), never named by the store's table id")
 
 
@@ -1685,6 +1704,90 @@ def test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_
         # each line's amount times its rate: Ann's 500 and Bob's 200 euros at 1.1, the lines in France
         assert views[-1]["rows"] == [[770.0 if column.startswith("Customer") else 165.0]], views[-1]["rows"]
     print("  PASS  an amount a key reaches is converted on the rates and calculated sheets, and its table's own columns are shown")
+
+
+def test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_amounts_product_on_the_sheet() -> None:
+    """The Accuracy review of U1a.2, finding 1 (live on 00552-yej): orders keyed to customers, whose own Points equals
+    each order's amount in US dollars wherever it is filled (one cell is enough: Ed's 11 is his 10 euros at 1.1). The
+    key's side shows Points as the customers' own column, and U1a.2 took that for the converted amount itself shown, so
+    the calculated sheet of "total amount in US dollars of the Gold customers" lost orders' Amount → USD and the
+    contract found no record of what the total adds. The product stays; Points is the upload's column, its cells the
+    customers' own, beside their key; a column restating another's in another spelling shows its own cells; a column
+    restating the key leaves the key named as itself. Contrast: a converted amount a key reaches is shown once."""
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.lowering import owed
+    from engine.program.names import COUNT, SUM
+    from tests.test_datasets import _header, sheet_contract
+
+    def sheets(customers, links, program_of):
+        _key, _plain, _connected_key, connected = _connected("USD", customers=customers, links=links)
+        catalog = connected.catalog
+        program = program_of(catalog, _names(catalog))
+        views = _trail_record(catalog, program)["views"]
+        served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+        shown = {}
+        for view in views:
+            provenance = view.get("column_provenance") or []
+            heads = [":".join(_header(name, provenance[at] if at < len(provenance) else None)) for at, name in enumerate(view["columns"])]
+            shown[view["logical_name"]] = (heads, view["rows"], provenance)
+        return catalog, shown, sheet_contract(served, [ORDERS, customers]), views[-1]["rows"]
+
+    def keyed(columns):
+        return RequestLinks({"orders": tuple(ORDERS["columns"]), "customers": tuple(columns)}, (PLACE,), (), (KEY,), (MONEY,))
+
+    def gold_usd(catalog, names):
+        return Agg(SUM, Col("t0", names.index(f"Amount{ARROW}USD")), "t0", (Equals(Col("t0", names.index(f"Customer{ARROW}Tier")), "gold"),))
+
+    usd = f"orders:Amount{ARROW}USD"
+    for points in (["110", "55", "13.4", "20.1", "11"], ["", "", "", "", "11"]):
+        customers = {"name": "customers", "columns": ["Customer", "Tier", "Points"],
+                     "rows": [[*row, cell] for row, cell in zip(CUSTOMERS["rows"], points)]}
+        catalog, shown, broken, total = sheets(customers, keyed(customers["columns"]), gold_usd)
+        position = _names(catalog).index(f"Amount{ARROW}USD")
+        assert catalog.restated == {("t0", position): (0, 2)}, catalog.restated
+        heads, rows, provenance = shown["calculated"]
+        assert heads.count(usd) == 1 and heads.count("customers:Points") == 1, heads
+        assert heads[:4] == ["orders:Customer", "customers:Customer", "customers:Tier", "customers:Points"], heads
+        at = heads.index("customers:Points")
+        assert provenance[at] == {"kind": "input", "source": "upload", "table": "customers", "column": "Points"}, provenance[at]
+        kept = {row[0]: row[at] for row in rows}      # the Gold customers' own cells, blank where they wrote none
+        assert kept == {name: (cell or None) for (name, _tier), cell in zip(CUSTOMERS["rows"], points) if _tier == "Gold"}, kept
+        assert broken == [], broken
+        assert abs(float(total[0][0]) - 134.4) < 1e-9, total            # 100 x 1.1 + 2000 x 0.0067 + 10 x 1.1
+
+    # the customers' Cur restates the orders' Currency in another spelling: the sheet shows the customers' own cells,
+    # beside their key's columns, never the orders' "EUR" under customers:Cur
+    spelled = {"name": "customers", "columns": ["Customer", "Tier", "Credit", "Cur"],
+               "rows": [["Ann", "Gold", "500", "eur"], ["Bob", "Silver", "200", "Eur"], ["Cy", "Gold", "90000", "jpy"],
+                        ["Di", "Bronze", "10000", "JPY"], ["Ed", "Gold", "50", "eur"]]}
+    _catalog, shown, broken, _total = sheets(spelled, keyed(spelled["columns"]), lambda catalog, names: Agg(
+        COUNT, None, "t0", (Equals(Col("t0", names.index(f"Customer{ARROW}Tier")), "gold"),)))
+    heads, rows, _provenance = shown["combined"]
+    assert heads[:5] == ["orders:Customer", "customers:Customer", "customers:Tier", "customers:Credit", "customers:Cur"], heads
+    assert [row[heads.index("customers:Cur")] for row in rows] == ["eur", "Eur", "jpy", "JPY", "eur"], rows
+    assert broken == [], broken
+
+    # a customers' column that restates the key leaves the key named as itself on the key's side
+    named = {"name": "customers", "columns": ["Customer", "Tier", "Name"], "rows": [[*row, row[0]] for row in CUSTOMERS["rows"]]}
+    catalog, shown, broken, _total = sheets(named, keyed(named["columns"]), gold_usd)
+    assert not any(position == 0 for (_table, position) in catalog.restated), catalog.restated
+    assert shown["combined"][0][:3] == ["orders:Customer", "customers:Customer", "customers:Tier"], shown["combined"][0]
+    # Name itself is on no sheet yet (finding 3 of the same review, U1b's: a key's side holds one column a position),
+    # and the contract refuses that on every sheet that reads customers
+    assert broken and all("the upload 'customers''s columns ['Name'] are not on the sheet" in line for line in broken), broken
+
+    # contrast: a converted amount a key reaches is shown once on its calculated sheet (its text on the key's side)
+    credited = {"name": "customers", "columns": ["Customer", "Tier", "Credit", "Cur"],
+                "rows": [["Ann", "Gold", "500", "EUR"], ["Bob", "Silver", "200", "EUR"], ["Cy", "Gold", "90000", "JPY"],
+                         ["Di", "Bronze", "10000", "JPY"], ["Ed", "Gold", "50", "EUR"]]}
+    links = RequestLinks({"orders": tuple(ORDERS["columns"]), "customers": tuple(credited["columns"])}, (PLACE,), (), (KEY,),
+                         (MONEY, MoneyLink("customers", 3, None, (2,), ("rate_to_gbp", "rate_to_usd"), AS_OF)))
+    _catalog, shown, broken, _total = sheets(credited, links, lambda catalog, names: Agg(
+        SUM, Col("t0", names.index(f"Customer{ARROW}Credit{ARROW}USD")), "t0"))
+    heads = shown["calculated"][0]
+    assert sum(head.endswith(f"Credit{ARROW}USD") for head in heads) == 1, heads
+    assert broken == [], broken
+    print("  PASS  a keyed table's column restating a converted amount leaves its product on the sheet, shown as the upload's")
 
 
 def test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them() -> None:
@@ -1982,6 +2085,7 @@ TESTS = [
          test_a_number_condition_reads_is_a_number_not_is_not_empty,
          test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id,
          test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_whole,
+         test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_amounts_product_on_the_sheet,
          test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them,
          test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
          test_a_served_total_is_recomputed_by_what_its_column_computes,

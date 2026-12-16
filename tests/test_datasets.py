@@ -260,6 +260,8 @@ _STEP_RANK = {"join": 2, "world_join": 3, "filter": 4, "world_filter": 4, "time_
 # stored form `c3_f`, a trail side `_t0_lookup`, SQLite's row id
 _STORE_NAME = re.compile(r"(?<![A-Za-z0-9])(_[tfn]\d+(?:_\w+)?|_role|_line|_label(?:_len)?|_section(?:_text|_path)?|rowid|c\d+_[tfndwo])(?![A-Za-z0-9])")
 _STAGE_TABLE_ID = re.compile(r"t\d+", re.IGNORECASE)     # a store table's id, a word of a stage's name or its tab
+_STAGE_SIDE_ID = re.compile(r"(?<![0-9A-Za-z])_?t_\d+", re.IGNORECASE)    # a side's id: "t_1" of "t_1_calculated"
+_QUOTED = re.compile(r"'([^']*)'")      # a value a label quotes: "where Tier = 'Gold'"
 _WORDS = re.compile(r"[^0-9A-Za-z]+")
 _NUMBERED = re.compile(r"(.+)_(\d+)")     # a stage numbered beside another of its step: "calculated_2"
 _ECB_FIRST = "1999-01-04"     # the European Central Bank's first reference rates
@@ -917,6 +919,19 @@ def _check_execution(response, evidence):
     return errors
 
 
+def _names_a_store_table(text, names: list[str], cells: set[str]) -> bool:
+    """Whether a tab's name or label names a store table: a word that is or begins a table id ("t0", "T1",
+    "t0calculated") or a side's id ("t_1_calculated", "t_0 calculated"). A word of the upload's table and column names
+    (``names``) is the person's; so is a word of a value the label quotes that is a cell's (``cells``), and nothing
+    else of the upload is."""
+    text = str(text or "")
+    quoted = {word.lower() for value in _QUOTED.findall(text) for word in _WORDS.split(value)} & cells
+    words = {word for name in names for word in _WORDS.split(name)} | quoted
+    if any(_STAGE_TABLE_ID.match(word) and word.lower() not in words for word in _WORDS.split(text)):
+        return True
+    return any(not any(match.group(0).lower().lstrip("_") in name for name in names) for match in _STAGE_SIDE_ID.finditer(text))
+
+
 def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
     """What the reasoning sheets of one served answer break of docs/SHEETS_AS_REASONING.md (owner, 2026-12-15, after
     the release showed one filtered sheet of `_t0___role`, a fold and a row id for "total amount in France in US
@@ -971,14 +986,18 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
             broken.append(f"the reading reads {table!r} through a key; no combined sheet reads it")
     # one step's sheets are numbered in the order their tabs show, "calculated" then "calculated 2": the conversion's
     # sheet, first, read "calculated 2" beside the question's own "calculated" after it (the Accuracy review of U1a.1)
-    for stem in sorted({match.group(1) for match in map(_NUMBERED.fullmatch, logical) if match} & set(logical)):
+    # a group with no bare name ("calculated_2", "calculated_3") is refused too (the Accuracy review of U1a.2, finding 6)
+    for stem in sorted({match.group(1) for match in map(_NUMBERED.fullmatch, logical) if match}):
         group = [name for name in logical if name == stem or ((match := _NUMBERED.fullmatch(name)) and match.group(1) == stem)]
         if group != [stem, *(f"{stem}_{number}" for number in range(2, len(group) + 1))]:
             broken.append(f"the {stem.replace('_', ' ')} sheets are numbered against the order of their tabs: {group}")
     names = {table["name"] for table in tables}
-    # a word the upload itself holds (a column "T1", a cell "t2") is the person's own, never a store table's id
-    own = {word.lower() for table in tables for text in (table["name"], *table["columns"], *(cell for row in _upload(table)[1] for cell in row))
-           for word in _WORDS.split(str(text if text is not None else ""))}
+    # a word of the upload's own names (a table or a column "T1") is the person's, never a store table's id; so is a cell
+    # a label quotes ("where Code = 't2'"). A cell anywhere is not: a cell "t0" let the tab "t0 calculated" pass (the
+    # Accuracy review of U1a.2, finding 6)
+    names_own = [str(text).lower() for table in tables for text in (table["name"], *table["columns"])]
+    cells_own = {word.lower() for table in tables for row in _upload(table)[1] for cell in row
+                 for word in _WORDS.split(str(cell if cell is not None else ""))}
     earlier: set[str] = set()
     uploads = {table["name"]: list(table["columns"]) for table in tables}
     seen = {column for columns in uploads.values() for column in columns}
@@ -1014,8 +1033,8 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
         # label (a conversion's calculated sheet), the label itself: "t0 calculated" showed the orders table's id
         # (engine/program/lowering.py trail's named; the Chrome gate on U1a, 2026-12-16). Both are held: the contract
         # read the stage's name alone, and a label "t0 calculated" passed (the Accuracy review of U1a.1)
-        for shown in (view.get("logical_name"), view.get("label")):
-            if any(_STAGE_TABLE_ID.fullmatch(word) and word.lower() not in own for word in _WORDS.split(str(shown or ""))):
+        for shown, quotes in ((view.get("logical_name"), False), (view.get("label"), True)):
+            if _names_a_store_table(shown, names_own, cells_own if quotes else set()):
                 broken.append(f"{name}: the sheet's tab names a store table: {shown!r}")
                 break
         if not view.get("inputs"):

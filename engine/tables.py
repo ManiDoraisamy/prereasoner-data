@@ -901,8 +901,11 @@ class StoreNames:
             if column not in self._LINE:
                 return None
             return {"kind": "derived", "source": "Prereasoner", "column": self._LINE[column], "operation": "line"}
-        tab, name = self._named(held, position, self._keyed(table))
-        if not self.catalog.reached(Col(held.id, position)):
+        keyed = self._keyed(table)
+        tab, name = self._named(held, position, keyed)
+        if not self.catalog.reached(Col(held.id, position)) or keyed and (held.id, position) in self.catalog.restated:
+            # a column a key's side restates is the other table's own column, its cells the upload's: never the
+            # conversion or the lookup of the column it restates
             return {"kind": "input", "source": "upload", "table": tab, "column": name}
         root_id, root = self.catalog.identities.get((held.id, position), (held.id, position))
         money = bool(self.catalog.table(root_id).columns[root].unit)
@@ -1016,7 +1019,11 @@ class StoreNames:
             table, _separator, name = str(column).partition("__")
             held = self._held(table)
             position = position_of(name)
-            if held is not None and position is not None and name == text_column(position):
+            if held is not None and position is not None and name == text_column(position) and \
+                    not (self._keyed(table) and (held.id, position) in self.catalog.restated):
+                # a column a key's side restates is shown there as the other table's own column, not as itself: a
+                # converted amount the other table's column equals keeps its own product column (the Accuracy review
+                # of U1a.2, finding 1: one filled "Points" cell took "Amount → USD" off the calculated sheet)
                 texts.add((held.id, position))
         for column in columns:
             table, _separator, name = str(column).partition("__")

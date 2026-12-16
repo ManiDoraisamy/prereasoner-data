@@ -197,8 +197,12 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   own column of the other table, a column that restates one of the sheet's ("Currency" beside the orders' Currency,
   which the catalog holds no copy of) among them, by that table's name; an amount the key reaches that the request's
   links convert is read on the rates and calculated sheets at its line's rate, beside its amount and the currency it is
-  in, never as a lookup. On production's link builder both were missing (the Accuracy review of U1a.1, F4).
+  in, never as a lookup. On production's link builder both were missing (the Accuracy review of U1a.1, F4). A column
+  of the other table that restates one of the sheet's is that table's column, its cells and badge the upload's, and
+  never stands in for the column it restates: a customers' Points equal to the orders' converted amount took that
+  amount's product off the calculated sheet (the Accuracy review of U1a.2, finding 1).
   `tests/test_connected.py` `test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_whole`,
+  `test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_amounts_product_on_the_sheet`,
   `sheet_contract`'s upload-columns and owed-sheet rules.
 
 Registered in `CLAUDE.md`'s ownership map. Demo datasets under `web/public/dataset/` are the
