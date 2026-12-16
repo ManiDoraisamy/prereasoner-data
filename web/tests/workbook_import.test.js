@@ -292,16 +292,18 @@ assert.equal(longFile.sheets[0].csv,longCsv,'a file gives its numbers whole');
 assert.equal(normalizeGrids([{name:'Taxes',rows:long}])[0].csv,longCsv,'a host grid gives its numbers whole');
 assert.equal(normalize([['id','amount'],[1,2209131137.42],[2,0.5],['Total',2209131137.92]]).summaryCsv,'id,amount\nTotal,2209131137.92');
 // One tab past the limits refuses the workbook, unless the caller has no picker to choose again from: the Sheets sidebar
-// names it and goes on with the others.
+// names it and goes on with the others. A table's characters have no limit of their own (2026-12-16): the request's
+// bound them.
 {
   const small={name:'Small',rows:[['a','b'],[1,2]]},big={name:'Big',rows:[['note'],['x'.repeat(200)]]};
-  const limits={sheets:8,rows:50000,columns:256,tableChars:100,totalChars:150};
+  const limits={sheets:8,columns:256,cells:1000000,totalChars:150};
+  assert.equal(WORKBOOK_IMPORT.convert({grids:[big]},XLSX,{...limits,totalChars:250}).ok,true,'a table as large as the request');
   const refused=WORKBOOK_IMPORT.convert({grids:[small,big]},XLSX,limits);
   assert.equal(refused.ok,false);
-  assert.equal(refused.error,'Sheet "Big": an expanded worksheet is too large');
+  assert.equal(refused.error,'the expanded workbook is too large');
   const kept=WORKBOOK_IMPORT.convert({grids:[small,big],leaveOut:true},XLSX,limits);
   assert.deepEqual(kept.sheets.map(sheet=>sheet.name),['Small']);
-  assert.deepEqual(kept.leftOut,[{name:'Big',reason:'an expanded worksheet is too large'}]);
+  assert.deepEqual(kept.leftOut,[{name:'Big',reason:'the expanded workbook is too large'}]);
   const whole={name:'Whole',rows:[['note'],['y'.repeat(80)]]},more={name:'More',rows:[['note'],['z'.repeat(80)]]};
   assert.equal(WORKBOOK_IMPORT.convert({grids:[whole,more]},XLSX,limits).error,'the expanded workbook is too large');
   const spared=WORKBOOK_IMPORT.convert({grids:[whole,more],leaveOut:true},XLSX,limits);
@@ -310,11 +312,13 @@ assert.equal(normalize([['id','amount'],[1,2209131137.42],[2,0.5],['Total',22091
 }
 // A worksheet's limits read the cells it holds, not the range it declares: a sheet formatted down a whole column
 // declares 1,048,576 rows and one formatted across 16,384 columns, and a 49 KB workbook of 401 rows was refused as
-// "more than 50,000 data rows" on the deployed site (2026-11-30). A sheet that does hold more is still refused.
+// "more than 50,000 data rows" on the deployed site (2026-11-30). A sheet that does hold more is still refused. A
+// sheet's rows are bounded by the cells alone (2026-12-16): fresh dev's Seattle bicycle counter (122,675 rows of 4,
+// 490,700 cells) was refused as "more than 50,000 data rows".
 {
-  const file=sheet=>{
+  const file=(sheet,limits=UPLOAD_LIMITS)=>{
     const book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,sheet,'Counts');
-    return WORKBOOK_IMPORT.convert({buffer:Buffer.from(XLSX.write(book,{type:'array',bookType:'xlsx'}))},XLSX,UPLOAD_LIMITS);
+    return WORKBOOK_IMPORT.convert({buffer:Buffer.from(XLSX.write(book,{type:'array',bookType:'xlsx'}))},XLSX,limits);
   };
   const styledDown=XLSX.utils.aoa_to_sheet([['county','sites'],['Albany',12],['Bronx',7]]);
   styledDown['!ref']='A1:W1048576';
@@ -327,13 +331,69 @@ assert.equal(normalize([['id','amount'],[1,2209131137.42],[2,0.5],['Total',22091
   const across=file(styledAcross);
   assert.equal(across.ok,true,across.error);
   assert.equal(across.sheets[0].csv,'county,sites\nAlbany,12');
-  const long=file(XLSX.utils.aoa_to_sheet([['n'],...Array.from({length:UPLOAD_LIMITS.rows+1},(_,i)=>[i])]));
-  assert.equal(long.error,'Sheet "Counts": each worksheet may contain at most 50,000 data rows');
+  assert.equal(UPLOAD_LIMITS.rows,undefined,'a sheet\'s rows have no limit of their own');
+  const long=file(XLSX.utils.aoa_to_sheet([['n','count'],...Array.from({length:122675},(_,i)=>[i,1])]));
+  assert.equal(long.ok,true,long.error);
+  assert.equal(long.sheets[0].import.dataRows,122675);
+  const past=file(XLSX.utils.aoa_to_sheet([['n'],...Array.from({length:1001},(_,i)=>[i])]),{...UPLOAD_LIMITS,cells:1000});
+  assert.equal(past.error,'Sheet "Counts": each worksheet may contain at most 1,000 cells');
   const wide=file(XLSX.utils.aoa_to_sheet([Array.from({length:UPLOAD_LIMITS.columns+1},(_,i)=>'c'+i),Array.from({length:UPLOAD_LIMITS.columns+1},(_,i)=>i)]));
   assert.equal(wide.error,'Sheet "Counts": each worksheet may contain at most 1,000 columns');
-  const full=file(XLSX.utils.aoa_to_sheet([['n'],...Array.from({length:UPLOAD_LIMITS.rows},(_,i)=>[i])]));
+  const full=file(XLSX.utils.aoa_to_sheet([['n'],...Array.from({length:1000},(_,i)=>[i])]),{...UPLOAD_LIMITS,cells:1000});
   assert.equal(full.ok,true,full.error);
-  assert.equal(full.sheets[0].import.dataRows,UPLOAD_LIMITS.rows);
+  assert.equal(full.sheets[0].import.dataRows,1000);
+  // Refused or read whole, never short (the eighth outside review, 2026-12-16): a reader stopped at a row count kept the
+  // lines above a blank row at the stop and said nothing, so a total came back short. At the row limit there was (the
+  // reader stopped at 50,002 rows) the same sheets are now read whole; past the cells they are refused.
+  const lines=(sheet,limits)=>{const out=file(sheet,limits);return out.ok?out.sheets[0].csv.split('\n'):out.error;};
+  const ledger=(total,blankAt)=>XLSX.utils.aoa_to_sheet([['Name','Value'],...Array.from({length:total},(_,i)=>i+2===blankAt?[]:['r'+(i+1),i+1])]);
+  const separated=lines(ledger(60000,50002));
+  assert.equal(separated[separated.length-1],'r60000,60000','60,000 rows with row 50,002 blank, read whole');
+  assert.equal(separated.length,60001);
+  const blocks=XLSX.utils.aoa_to_sheet([['Name','Value'],...Array.from({length:10},(_,i)=>['a'+i,10])]);
+  XLSX.utils.sheet_add_aoa(blocks,Array.from({length:90},(_,i)=>['b'+i,90]),{origin:'A50003'});
+  const both=lines(blocks);
+  assert.deepEqual([both.length,both[1],both[both.length-1]],[50092,'a0,10','b89,90'],'10 rows, a gap, 90 from row 50,003: both blocks');
+  // The same two shapes at a cell limit: the first row past the limit's lines blank, the rows under it still filled.
+  const small={...UPLOAD_LIMITS,cells:1000};
+  assert.equal(lines(ledger(1200,1002),{...small,columns:1000}).toString(),'Sheet "Counts": each worksheet may contain at most 1,000 cells');
+  const gapped=XLSX.utils.aoa_to_sheet([['Name'],...Array.from({length:10},(_,i)=>['a'+i])]);
+  XLSX.utils.sheet_add_aoa(gapped,Array.from({length:90},(_,i)=>['b'+i]),{origin:'A1003'});
+  assert.equal(lines(gapped,small).toString(),'Sheet "Counts": it holds a value at row 1,003, far below its other lines (the last at row 11): '+
+    'with the empty rows between, it holds more than 1,000 cells; move or delete what stands below row 11');
+  // A small sheet with one value typed far below its lines is told where that value is, not that it is too large; a sheet
+  // whose lines themselves pass the cells keeps the limit's words (the Accuracy review, 2026-12-16).
+  const stray=XLSX.utils.aoa_to_sheet([['Name','Value'],...Array.from({length:5000},(_,i)=>['r'+i,i])]);
+  XLSX.utils.sheet_add_aoa(stray,[['x']],{origin:'A1048576'});
+  assert.equal(file(stray).error,'Sheet "Counts": it holds a value at row 1,048,576, far below its other lines (the last at row 5,001): '+
+    'with the empty rows between, it holds more than 1,000,000 cells; move or delete what stands below row 5,001');
+  assert.equal(lines(ledger(1200,null),small).toString(),'Sheet "Counts": each worksheet may contain at most 1,000 cells');
+  // Lines that fit with one empty row among them that takes the sheet past the cells: nothing stands far below them, so
+  // the empty row is counted (the Accuracy review's case 9: 2,500 lines of two with row 1,000 blank under 5,000 cells).
+  const inner=XLSX.utils.aoa_to_sheet([['a','b'],...Array.from({length:2501},(_,i)=>i===998?[]:[i,i])]);
+  assert.equal(file(inner,{...UPLOAD_LIMITS,cells:5000}).error,
+    'Sheet "Counts": each worksheet may contain at most 5,000 cells, and with its 1 empty row this one holds more');
+  // Two values far below the lines: the first named, and the row the lines end at clears both.
+  const twice=XLSX.utils.aoa_to_sheet([['Name','Value'],...Array.from({length:5000},(_,i)=>['r'+i,i])]);
+  XLSX.utils.sheet_add_aoa(twice,[['x']],{origin:'A700000'});XLSX.utils.sheet_add_aoa(twice,[['y']],{origin:'A1048576'});
+  assert.equal(file(twice).error,'Sheet "Counts": it holds a value at row 700,000, far below its other lines (the last at row 5,001): '+
+    'with the empty rows between, it holds more than 1,000,000 cells; move or delete what stands below row 5,001');
+  // A range that ends at the grid's last row by formatting alone (a styled cell with no value) still opens, read whole.
+  const tail=XLSX.utils.aoa_to_sheet([['county','sites'],['Albany',12],['Bronx',7]]);
+  tail.A1048576={t:'z'};tail['!ref']='A1:B1048576';
+  const styled=file(tail);
+  assert.equal(styled.ok,true,styled.error);
+  assert.equal(styled.sheets[0].csv,'county,sites\nAlbany,12\nBronx,7');
+  // One definition of a cell: a sheet's data lines by its columns, its header line not counted, the engine's. 250,000
+  // rows of four under a header fill the limit exactly; one row more is past it; two tabs share the workbook's cells.
+  const exact=file(XLSX.utils.aoa_to_sheet([['a','b','c','d'],...Array.from({length:2500},(_,i)=>[i,i,i,i])]),{...UPLOAD_LIMITS,cells:10000});
+  assert.equal(exact.ok,true,exact.error);
+  const over=file(XLSX.utils.aoa_to_sheet([['a','b','c','d'],...Array.from({length:2501},(_,i)=>[i,i,i,i])]),{...UPLOAD_LIMITS,cells:10000});
+  assert.equal(over.error,'Sheet "Counts": each worksheet may contain at most 10,000 cells');
+  const tab=name=>({name,rows:[['n'],...Array.from({length:600},(_,i)=>[i])]});
+  assert.equal(WORKBOOK_IMPORT.convert({grids:[tab('One'),tab('Two')]},XLSX,{...UPLOAD_LIMITS,cells:1000}).error,'the workbook has more than 1,000 cells');
+  const shared=WORKBOOK_IMPORT.convert({grids:[tab('One'),tab('Two')],leaveOut:true},XLSX,{...UPLOAD_LIMITS,cells:1000});
+  assert.deepEqual([shared.sheets.map(sheet=>sheet.name),shared.leftOut],[['One'],[{name:'Two',reason:'the workbook has more than 1,000 cells'}]]);
 }
 // A cell of text under a date format is the text it holds. The reader hands it over as a date that is none, and the
 // importer threw "Invalid time value" on it: the whole upload of five real government workbooks failed (a header

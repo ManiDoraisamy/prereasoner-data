@@ -19,7 +19,6 @@ MAX_QUESTION_CHARS = 20_000
 MAX_HISTORY_ITEMS = 24
 MAX_HISTORY_CHARS = 80_000
 MAX_TABLES = 8
-MAX_UPLOAD_ROWS = 50_000
 # Each of a table's columns is a column of every copy the request database holds of it (engine/prepared.py's load, the
 # searched copy with its key, compose's views with the columns they join), and SQLite holds at most 2,000: half that
 # leaves a copy its room (tests/test_request_limits.py pins it). A wide workbook's first question has to land inside
@@ -28,9 +27,10 @@ MAX_UPLOAD_ROWS = 50_000
 # 2026-12-05, 106 of them waiting on the tab's preparation). An instance is 8 vCPU in Cloud Run's second generation
 # since 2026-12-12, which prepares a workbook in 0.7 of the time (DECISIONS.md).
 MAX_UPLOAD_COLUMNS = 1_000
+# A workbook's cells and a request's characters are its limits: a tab may hold as many rows, and a table as many
+# characters, as they allow (the owner's decision, 2026-12-16; DECISIONS.md "The cell limit governs a tab's rows").
 MAX_UPLOAD_CELLS = 1_000_000
 MAX_TABLE_DISPLAY_NAME_CHARS = 128
-MAX_TABLE_CHARS = 8_000_000
 MAX_TABLE_TOTAL_CHARS = 20_000_000
 # The title lines an import record carries from over a sheet's header (web/public/lib/workbook-import.js): the nearest
 # lines, the cells a line holds, the characters a cell keeps. web/public/lib/upload-limits.js holds the same
@@ -96,8 +96,8 @@ def validate_import_metadata(value, *, row_count=None, column_names=None):
     mapping = value["sourceRows"]
     if (not isinstance(mapping, dict) or set(mapping) != {"encoding", "count", "ranges"}
             or mapping["encoding"] != "ranges" or type(mapping["count"]) is not int
-            or not 0 <= mapping["count"] <= MAX_UPLOAD_ROWS
-            or not isinstance(mapping["ranges"], list) or len(mapping["ranges"]) > MAX_UPLOAD_ROWS):
+            or not 0 <= mapping["count"] <= MAX_UPLOAD_CELLS
+            or not isinstance(mapping["ranges"], list) or len(mapping["ranges"]) > MAX_UPLOAD_CELLS):
         raise RequestValidationError("table import row map is invalid")
     if row_count is not None and mapping["count"] != row_count:
         raise RequestValidationError("table import row map does not match its CSV rows")
@@ -164,7 +164,7 @@ def _import_indent_levels(levels):
     compiler): runs [[line, level, lines], ...] in order, none over another; a line is counted from 0 at the first
     line under the CSV's header line, its blank lines counted, and the level is the host's cell indent of each
     line's first filled cell (Excel's, 1 to 250)."""
-    if not isinstance(levels, list) or not 1 <= len(levels) <= MAX_UPLOAD_ROWS:
+    if not isinstance(levels, list) or not 1 <= len(levels) <= MAX_IMPORT_INDENT_LINE:
         raise RequestValidationError("table import indent levels are invalid")
     end = 0
     for entry in levels:
@@ -267,8 +267,6 @@ def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
         display_name = raw_name.strip()
         if len(display_name) > MAX_TABLE_DISPLAY_NAME_CHARS:
             raise RequestValidationError("table name is too long")
-        if len(data) > MAX_TABLE_CHARS:
-            raise RequestValidationError("table is too large", 413)
         total_chars += len(data)
         if total_chars > MAX_TABLE_TOTAL_CHARS:
             raise RequestValidationError("uploaded tables are too large", 413)
@@ -290,10 +288,11 @@ def validate_tables(value, *, allow_single: bool = False) -> list[dict]:
     return tables
 
 
-def upload_row_limit_error(tables, *, limit: int = MAX_UPLOAD_ROWS) -> str | None:
-    """Return a client-facing error when parsed uploaded data exceeds its row bound.
+def upload_limit_error(tables) -> str | None:
+    """Return a client-facing error when parsed uploaded data exceeds its bounds: a table's columns, the workbook's
+    cells. A tab's rows have no bound of their own: the cells bound them (2026-12-16).
 
-    Row counting belongs after CSV/XLSX parsing so quoted newlines and blank rows use
+    Counting belongs after CSV/XLSX parsing so quoted newlines and blank rows use
     the same semantics as the table loader.  The HTTP handlers use this check to
     reject oversized uploads; they must never silently discard user data.
     """
@@ -304,9 +303,6 @@ def upload_row_limit_error(tables, *, limit: int = MAX_UPLOAD_ROWS) -> str | Non
         if width > MAX_UPLOAD_COLUMNS:
             return f"{table.get('name', 'uploaded table')} has too many columns; maximum is {MAX_UPLOAD_COLUMNS}"
         total_cells += len(rows) * width
-        if len(rows) > limit:
-            name = str(table.get("name") or "uploaded table")
-            return f"{name} has too many data rows; maximum is {limit}"
     if total_cells > MAX_UPLOAD_CELLS:
         return f"The uploaded workbook has too many cells; maximum is {MAX_UPLOAD_CELLS}"
     return None
@@ -389,7 +385,7 @@ def validate_reason_request(req: object) -> dict:
         data = req.get("data", "")
         if not isinstance(data, str):
             raise RequestValidationError("CSV data must be text")
-        if len(data) > MAX_TABLE_CHARS:
+        if len(data) > MAX_TABLE_TOTAL_CHARS:
             raise RequestValidationError("uploaded table is too large", 413)
         raw_name = req.get("table", "data")
         if not isinstance(raw_name, str):

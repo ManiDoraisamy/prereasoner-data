@@ -14,9 +14,13 @@ import io
 import re
 from engine.numeric import parse_decimal, wire_decimal, wire_rows, observed_numeric_affinity, stored_as_numbers, has_integer_padding
 from engine.relations import relate
-from engine.request_validation import canonical_table_name
+from engine.request_validation import MAX_TABLE_TOTAL_CHARS, canonical_table_name
 from engine.column_names import canonical_columns
 from engine.sheet.payload import INDENT_LEVEL
+
+# A cell may be as long as the request's characters: the csv module's own field limit (131,072 characters) failed a
+# question on a CSV whose cell held a long text (tests/test_request_limits.py).
+_csv.field_size_limit(MAX_TABLE_TOTAL_CHARS)
 
 FORBID =re.compile(r"\b(insert|update|delete|drop|alter|create|attach|detach|pragma|replace|truncate|vacuum|with)\b", re.I)
 _QUOTE_ENDS = {"'": "'", '"': '"', "`": "`", "[": "]"}

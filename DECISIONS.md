@@ -5,6 +5,74 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The cell limit governs a tab's rows, and the request's characters a table's (2026-12-16)
+
+**Decision.** A tab's rows and a table's characters have no limit of their own: a workbook's 1,000,000 cells and a
+request's 20,000,000 characters bound them, in every client and the engine. `MAX_UPLOAD_ROWS` (50,000) and
+`MAX_TABLE_CHARS` (8,000,000) are deleted from `engine/request_validation.py`; `upload_limit_error` (named
+`upload_row_limit_error` until now) checks a table's columns and the workbook's cells. `web/public/lib/upload-limits.js`
+drops `rows` and `tableChars`, and a CSV or text file, one table, may be as large as the request's characters (20 MiB,
+up from 8 MiB, its table's characters as bytes); the importer reads a worksheet whole (below); the Excel
+task pane and the Sheets add-on (`sheets-addon/Code.js` `GRID_LIMITS`, live when the owner publishes its next version)
+check the columns and the cells. The owner's decision ("Yes, raise the upload limits", 2026-12-16), asked whether rows a
+tab and characters a table should be raised to what the 1,000,000-cell limit already allows. The cells, the request's
+characters, the eight tabs, the columns and the 16 MiB workbook file stand.
+
+**Why.** A workbook of eight tabs of 50,000 rows was accepted at the same 1,000,000 cells, so the row limit bought no
+time the cell limit did not already bound, and it refused whole files a person asks about: fresh dev's 14 questions on
+three public workbooks inside the cell limit (New York's hospital maternity file, 61,725 rows of 10; Seattle's Fremont
+bridge counter, 122,675 rows of 4; the CDC's excess deaths, 56,700 rows of 14 and 8.5 million characters, refused by
+the web importer's 8 MB text-file size too); 91 of the never-read set's 1,774 questions (53 by a table's characters,
+38 by rows; 18 more by cells and 11 by an expanded worksheet stay refused). DataBench test's 101 of 522 refused by a
+table's characters stay refused, 63 past the request's characters and 38 past the cells: the limits open none of them.
+
+**Measured.** Fresh dev's 14 questions with the exact limits (`python -m regress.run_dev_decisions --sets freshdev --upload
+sidebar` and `--upload web`, tags o2-sidebar and o2-web): in each client 13 right at the first answer (11 marked likely
+or very likely correct, 2 likely wrong), 1 very likely wrong (owed its retry), none wrong unmarked, as a probe with the
+limits lifted further had found; 14 questions that were refused. The answers equal the unchecked replay's reference
+(which read each workbook's text with no client's limits); the listings differ by the client's reading of the file,
+and one more answer is marked likely wrong. Engine seconds on the workstation (two to three times Cloud Run's), one
+question at a time: the first question on each workbook 43.5, 21.0 and 20.1 s through the sidebar's read and 31.2,
+19.8 and 20.0 s through the web's (its compile and preparation), every later one 0.4 to 4.3 s, inside the chat's
+250-second wait for the engine (`engine/request_deadline.py` `REPLY_SECONDS`).
+
+**What does not change.** `engine/program/verifier.py` `LINES_READ` (600,000 lines a question's candidates read, the
+first `MIN_RUN` always run): a tab past 60,000 lines runs its first ten candidates, as a tab of 50,000 ran twelve.
+`engine/prepared.py` `WORKBOOK_CACHE_CELLS` (2,000,000) stays above the cell limit, and a preparation past
+`WORKBOOK_RECORD_MOST` is prepared where it is asked for, as before. The Sheets add-on reads a tab in one call, a tab at
+the cells holding 1,000,000 data cells beside its header line (a trimmed read takes up to `TRIM_READ_CELLS`, 2,000,000).
+
+**And a long cell.** Python's csv module refuses a field over 131,072 characters, so a CSV whose cell held a long text
+inside the request's characters failed its question with no answer, inside the old 8,000,000 characters too
+(`_csv.Error` where the table was read). The reader takes a field as long as the request's characters
+(`engine/tables.py`; `tests/test_request_limits.py` fails on the old reader).
+
+**And a worksheet read whole** (the eighth outside review, 2026-12-16). The web importer read a worksheet's first rows
+only (SheetJS's `sheetRows`: 50,002, and the cells' rows in this change's first draft) and refused it only when the last
+row read held a value, so a sheet whose row at the stop was blank was read short with no notice: 60,000 rows with row
+50,002 blank came through as 50,000, and a total asked of it was short by 10,000 rows. `web/public/lib/workbook-import.js`
+reads a worksheet whole within the compressed bytes and the parse time, trims its formatted tail (`filledRange`), and
+refuses it or reads it whole, never short; the workbook's cells are totalled beside its characters. A sheet whose own
+lines fit while a value stands far below them is told where it stands, and one whose empty rows inside take it past the
+cells is told how many (`pastCells`). A tab's cells are its data lines by its columns, its header line not counted, as
+the engine counts a table's: the importer, the Excel task pane (which counted the header and refused 250,000 rows of four
+the engine reads) and the Sheets add-on (`tabCells_`) count them alike. On fresh dev's 91 .xls/.xlsx files the
+importer's output is byte-identical to the importer before, in the same time (60.7 and 60.6 s, one node process a
+file). The Excel task pane reads 200 rows a request (`VALUE_CHUNK_ROWS`), 1,250 requests for 250,000 rows; the add-in is
+an unpublished Marketplace draft, and it is timed on a real host before its listing ships.
+
+**Released on the owner's word, against the rate rule.** The keep gate
+(`regress/sets/gates/2026-12-16-2026-12-16-cloud-lr.json`: cloud run `2026-12-16-cloud-lr` of this engine against
+`2026-12-16-cloud-c2`, the judge half `judge-lr2` against `judge-c`) refuses it by the rate rule of 2026-12-13: DataBench
+never-read 215 -> 246 right of 368 (31 won, none lost), WikiTableQuestions fresh 798, HiTab 240 and the judge half (218
+first, 237 served) unchanged; unmarked wrong 160 of 1,851 answered -> 169 of 1,897 (8.64% -> 8.91%). DataBench
+never-read holds the pool's highest rate (29 of 262 answered, 11.1%), so a change that only opens more of its questions
+is refused unless they are answered better than the set's average: of the 46 opened, 31 right and 9 wrong unmarked,
+against 29 of 262 before (Fisher's exact p 0.14); with DataBench's training questions (the find set) 10 of 80 against 54
+of 568 (p 0.42), the mark holding its calibration on the large books (very likely correct 8 of 8 right, likely correct
+16 of 17, the wrong ones very likely wrong). The owner released it knowing the rule refuses it ("Release the limits",
+2026-12-16). The next gate's base is this release.
+
 ## The Decisions API's public model, gemini-decision-2 (2026-12-15)
 
 Google released Decision 2 to everyone on 2026-12-15 as `gemini-decision-2` and retires `gemini-decision-2-eap`, the
@@ -670,7 +738,7 @@ the next: `Page 1-6`'s 28 typed columns made 62 calls one after another.
 
 A client sends a CSV file as its text, which no importer reads, so the limits a person meets with one are the engine's
 own: `engine/server.py` checks each table's characters and the request's (`validate_tables`), then, once each is read,
-its rows, columns and cells (`upload_row_limit_error`). The dev replay and the frozen reads sent that text to the served
+its rows, columns and cells (`upload_limit_error`, named `upload_row_limit_error` until the cells governed a tab's rows, 2026-12-16). The dev replay and the frozen reads sent that text to the served
 entry unchecked, and the public benchmark counted a book within the upload limit by its rows, columns and cells alone,
 missing the 8,000,000 characters a table may hold. Questions on files the product refuses were scored as answered:
 fresh dev's three CSV files past the limits (the Seattle bicycle counter, 122,675 rows; New York's maternity file,
@@ -4885,6 +4953,9 @@ One engine instance still serves one question at a time, and a large sheet holds
 costing per question only when a sheet is uploaded once and every question runs on the stored tables. The
 add-on's own limit lives in Apps Script (`sheets-addon/Code.js`). It reaches users only after a `clasp
 push` and a new version set in the Marketplace App Configuration.
+
+A tab's rows and a table's characters stopped being limits of their own on 2026-12-16: see "The cell limit governs a
+tab's rows, and the request's characters a table's".
 
 ## A non-geo answer says which names it could not match (2026-10-02)
 

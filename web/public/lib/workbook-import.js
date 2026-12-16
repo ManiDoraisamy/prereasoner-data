@@ -431,10 +431,10 @@
   // holds a few hundred, and one formatted across declares 16,384 columns: its declared range is not its size, and
   // a 49 KB workbook of 401 rows was refused as "more than 50,000 data rows" (2026-11-30). The add-ins read a tab
   // trimmed to what it holds; a file's worksheet is read the same.
+  const holds=cell=>cell!=null&&cell.t!=='z'&&((cell.v!=null&&cell.v!=='')||cell.f!=null);
   function filledRange(sheet,XLSX){
     if(!sheet['!ref'])return null;
     const range=XLSX.utils.decode_range(sheet['!ref']);
-    const holds=cell=>cell!=null&&cell.t!=='z'&&((cell.v!=null&&cell.v!=='')||cell.f!=null);
     let lastRow=-1,lastColumn=-1;
     if(sheet['!data'])sheet['!data'].forEach((row,r)=>{if(row)row.forEach((cell,c)=>{
       if(holds(cell)){if(r>lastRow)lastRow=r;if(c>lastColumn)lastColumn=c;}
@@ -447,6 +447,28 @@
     }
     if(lastRow<range.s.r||lastColumn<range.s.c)return null;
     return {s:range.s,e:{r:lastRow,c:lastColumn}};
+  }
+  // Why a worksheet past the cells is refused, in words a person can act on. Its lines that hold a value may fit while its
+  // filled range does not, its empty rows counted as cells: a value typed far below its lines (row 1,048,576 under 5,000)
+  // is named with where it stands when the empty rows after the sheet's last line within the cells are what take it past
+  // them, and otherwise the empty rows are counted, rather than a small sheet called too large (the Accuracy review,
+  // 2026-12-16). `range` is the sheet's filled range.
+  function pastCells(sheet,range,most,XLSX){
+    const width=range.e.c-range.s.c+1,reach=range.s.r+Math.floor(most/width),rows=[];
+    if(sheet['!data'])sheet['!data'].forEach((row,r)=>{if(row&&row.some(holds))rows.push(r);});
+    else rows.push(...new Set(Object.keys(sheet).filter(address=>address[0]!=='!'&&holds(sheet[address]))
+      .map(address=>XLSX.utils.decode_cell(address).r)));
+    rows.sort((a,b)=>a-b);
+    const limit='each worksheet may contain at most '+most.toLocaleString('en-US')+' cells';
+    if((rows.length-1)*width>most)return limit;
+    const within=rows.filter(r=>r<=reach),past=rows.find(r=>r>reach),last=within[within.length-1];
+    const row=r=>(r+1).toLocaleString('en-US'),lines=range.e.r-range.s.r;
+    const emptyAfter=past===undefined||last===undefined?0:range.e.r-last-rows.filter(r=>r>last).length;
+    if(emptyAfter&&(lines-emptyAfter)*width<=most)
+      return 'it holds a value at row '+row(past)+', far below its other lines (the last at row '+row(last)+
+        '): with the empty rows between, it holds more than '+most.toLocaleString('en-US')+' cells; move or delete what stands below row '+row(last);
+    const empty=range.e.r-range.s.r+1-rows.length;
+    return limit+', and with its '+empty.toLocaleString('en-US')+' empty row'+(empty===1?'':'s')+' this one holds more';
   }
   // The cell indent an .xlsx file holds. Excel sets a label under another by its cell's alignment indent ("West" over
   // "Mountain" over "Mountain North", no space typed), which no cell's value holds, and the EIA's housing units by
@@ -521,7 +543,7 @@
     try{
       const bytes=Array.isArray(data.grids)?new Uint8Array(gridWorkbook(data.grids,XLSX)):new Uint8Array(data.buffer);
       const workbook=XLSX.read(bytes,{
-        type:'array',dense:true,sheetRows:limits.rows+2,
+        type:'array',dense:true,
         cellFormula:true,cellDates:true,cellHTML:false,cellNF:true,cellStyles:false,bookVBA:false,
         bookFiles:!Array.isArray(data.grids),
       });
@@ -534,7 +556,7 @@
       // order, and the others that hold cells are named as left out, as the Sheets sidebar names the tabs past one
       // read: refused whole, 18 of 95 real government workbooks could not be asked at all through a file upload
       // (2026-11-30).
-      let total=0,read=0;
+      let total=0,read=0,cellTotal=0;
       const sheets=[];
       for(const name of workbook.SheetNames){
         const sheet=workbook.Sheets[name];
@@ -543,21 +565,29 @@
           continue;
         }
         // A worksheet's own problem names it: a workbook (or a whole spreadsheet) can have several.
-        let normalized;
+        let normalized,cells=0;
         try{
-          // The reader stops at limits.rows+2 rows (sheetRows): a sheet that still holds a value on the last row
-          // read holds more data rows than the limit.
+          // A worksheet is read whole and its limits read the range its values fill, a formatted tail left out: a
+          // reader stopped at a row count kept the lines above a blank row at the stop, and a total came back short
+          // with no notice (60,000 rows with row 50,002 blank read as 50,000; the eighth outside review,
+          // 2026-12-16). Refused or read whole, never short. A sheet's cells are its data lines, the filled range's
+          // lines under the first, by its columns, as the engine counts a table's (engine/request_validation.py
+          // upload_limit_error), the Excel task pane and the Sheets add-on a tab's.
           const range=filledRange(sheet,XLSX);
-          if(range&&range.e.r-range.s.r+1>limits.rows+1)throw new Error('each worksheet may contain at most '+limits.rows.toLocaleString('en-US')+' data rows');
           if(range&&range.e.c-range.s.c+1>limits.columns)throw new Error('each worksheet may contain at most '+limits.columns.toLocaleString('en-US')+' columns');
+          cells=range?(range.e.r-range.s.r)*(range.e.c-range.s.c+1):0;
+          if(cells>limits.cells)throw new Error(pastCells(sheet,range,limits.cells,XLSX));
           if(range)sheet['!ref']=XLSX.utils.encode_range(range);
           normalized=range?normalize(sheet,XLSX,{date1904,titles:limits.titles,indent:indents&&indents(name)}):null;
-          if(normalized&&normalized.csv.length>limits.tableChars)throw new Error('an expanded worksheet is too large');
         }catch(error){leaving(name,(error&&error.message)||String(error));continue;}
         if(!normalized)continue;
+        if(cellTotal+cells>limits.cells){
+          leaving(name,'the workbook has more than '+limits.cells.toLocaleString('en-US')+' cells',false);continue;
+        }
         if(total+normalized.csv.length+(normalized.summaryCsv?normalized.summaryCsv.length:0)>limits.totalChars){
           leaving(name,'the expanded workbook is too large',false);continue;
         }
+        cellTotal+=cells;
         total+=normalized.csv.length;
         normalized.import.sourceSheet=name;
         sheets.push({name,...normalized});

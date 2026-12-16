@@ -42,7 +42,7 @@ function sheet(id, name, values, options = {}) {
     getType: () => 'GRID',
     getSheetId: () => id, getName: () => name, getIndex: () => id,
     isSheetHidden: () => Boolean(options.hidden),
-    getLastRow: () => values.length, getLastColumn: () => Math.max(0, ...values.map(row => row.length)),
+    getLastRow: () => values.length, getLastColumn: () => values.reduce((most, row) => Math.max(most, row.length), 0),
     getRange: (...area) => range(values, options.formats, options.merges, area, reads)
   };
 }
@@ -178,7 +178,8 @@ assert(normalizeGrids(shifted.grids)[0].csv.startsWith('Column A,Column B,Column
 // Apps Script cannot load web/public/lib/upload-limits.js, so the add-on's copy is pinned to it here.
 const shared = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, '../web/public/lib/upload-limits.js'), 'utf8'), shared);
-for (const key of ['sheets', 'rows', 'columns', 'cells']) equal(addon.GRID_LIMITS[key], shared.UPLOAD_LIMITS[key], key);
+for (const key of ['sheets', 'columns', 'cells']) equal(addon.GRID_LIMITS[key], shared.UPLOAD_LIMITS[key], key);
+equal(Object.keys(addon.GRID_LIMITS).sort(), ['cells', 'columns', 'sheets'], 'a tab\'s rows have no limit of their own');
 
 // A chart tab is skipped by everything that walks the tabs: "The action is not supported for OBJECT sheet" kept four real
 // workbooks from opening (2026-11-01), active or not.
@@ -202,6 +203,24 @@ const realCustomerShape = [Array.from({length: 18}, (_, i) => 'c' + i)]
   .concat(Array.from({length: 30000}, (_, i) => [i + 1].concat(Array(17).fill('value'))));
 equal(load(book([sheet(10, 'Subscriptions', realCustomerShape)])).readAll().grids.length, 1,
   'a 30,000-row customer-shaped sheet fits the add-on grid cap');
+// A tab's rows are bounded by the cells alone (2026-12-16): fresh dev's Seattle bicycle counter (122,675 rows of 4) was
+// left out as "more than 50,000 data rows" while its 490,700 cells fit the read.
+{
+  const long = sheet(16, 'Long', rows(122675));
+  const opened = load(book([long]));
+  equal(opened.getSidebarContext().tabs, ['Long']);
+  const read = opened.getWorkbookTab({name: 'Long'});
+  equal([Boolean(read.leftOut), read.rows.length, read.rows[122675]], [false, 122676, [122675, 1]], 'read whole');
+}
+// One definition of a cell (the eighth outside review, 2026-12-16): a tab's data lines by its columns, its header line
+// not counted, as the engine, the workbook importer and the Excel task pane count them.
+equal(addon.overLimit_(250001, 4), '', '250,000 rows of four under a header fill the cells exactly');
+equal(addon.overLimit_(250002, 4), 'it has more than 1,000,000 cells');
+{
+  const tab = (name, height) => ({getName: () => name, getLastRow: () => height, getLastColumn: () => 4});
+  equal(addon.withinOneRead_([tab('A', 125001), tab('B', 125001)]).tabs, ['A', 'B']);
+  equal(addon.withinOneRead_([tab('A', 125001), tab('B', 125002)]).leftOut, [{name: 'B', reason: 'one read holds 1,000,000 cells'}]);
+}
 assert.throws(() => load(book([blank])).getSidebarContext(), /header row and at least one data row/); checks++;
 
 // A tab past them that really holds that much is left out, by name and with why, and never takes the workbook down: "The
@@ -209,8 +228,7 @@ assert.throws(() => load(book([blank])).getSidebarContext(), /header row and at 
 const dense = [Array.from({length: 26}, (_, i) => 'c' + i)].concat(Array.from({length: 40000}, () => Array(26).fill(1)));
 const over = addon.GRID_LIMITS.columns + 1;
 const wide = sheet(5, 'Wide', [Array.from({length: over}, (_, i) => 'c' + i), Array.from({length: over}, () => 1)]);
-for (const [tab, reason] of [[sheet(9, 'Long', rows(50001)), 'it has more than 50,000 data rows'], [wide, 'it has more than 1,000 columns'],
-  [sheet(15, 'Dense', dense), 'it has more than 1,000,000 cells']]) {
+for (const [tab, reason] of [[wide, 'it has more than 1,000 columns'], [sheet(15, 'Dense', dense), 'it has more than 1,000,000 cells']]) {
   const alone = load(book([tab]));
   equal(alone.getSidebarContext().tabs, [tab.getName()], 'the plan does not refuse it, and holds up no token looking at its cells');
   equal(tab.reads, [], 'no cell is read for the plan');
@@ -230,10 +248,10 @@ equal(load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense, {hidden: t
 {
   const huge = {getType: () => 'GRID', getName: () => 'Huge', getIndex: () => 1, isSheetHidden: () => false, getLastRow: () => 3000000,
     getLastColumn: () => 5, getRange: () => ({isBlank: () => false, getValues: () => { throw new Error('read ' + 3000000 * 5 + ' cells'); }})};
-  equal(load(book([huge])).getWorkbookTab({name: 'Huge'}), {name: 'Huge', leftOut: 'it has more than 50,000 data rows'});
-  const failing = {getType: () => 'GRID', getName: () => 'Failing', getIndex: () => 1, isSheetHidden: () => false, getLastRow: () => 60000,
+  equal(load(book([huge])).getWorkbookTab({name: 'Huge'}), {name: 'Huge', leftOut: 'it has more than 1,000,000 cells'});
+  const failing = {getType: () => 'GRID', getName: () => 'Failing', getIndex: () => 1, isSheetHidden: () => false, getLastRow: () => 300000,
     getLastColumn: () => 5, getRange: () => ({isBlank: () => false, getValues: () => { throw new Error('Service Spreadsheets failed'); }})};
-  equal(load(book([failing])).getWorkbookTab({name: 'Failing'}), {name: 'Failing', leftOut: 'it has more than 50,000 data rows'});
+  equal(load(book([failing])).getWorkbookTab({name: 'Failing'}), {name: 'Failing', leftOut: 'it has more than 1,000,000 cells'});
 }
 // One read holds the upload's eight tabs and its million cells, the active tab first; the rest are named, not lost in
 // silence, where the whole read used to fall back to the active tab alone.
@@ -286,7 +304,7 @@ equal(load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense, {hidden: t
 }
 // Rows too: a stray cell far below keeps its value, and one blank row still separates it from the table above it.
 {
-  const table = rows(100), gap = Array.from({length: 60000}, () => ['', '']);
+  const table = rows(100), gap = Array.from({length: 600000}, () => ['', '']);     // past the cells by its blank rows alone
   const tall = sheet(63, 'Tall', table.concat(gap, [['note', 7]]));
   const read = load(book([tall])).getWorkbookTab({name: 'Tall'});
   check(!read.leftOut, 'the tab fits without its blank rows');
@@ -296,9 +314,9 @@ equal(load(book([sheet(11, 'NT', rows(30000)), sheet(12, 'SI', dense, {hidden: t
   const spaced = sheet(64, 'Spaced', [['a', 'b'], ['', ''], [1, 2]].map(cells => cells.concat(Array(addon.GRID_LIMITS.columns).fill(''), [cells[0] === 'a' ? 'z' : ''])));
   equal(load(book([spaced])).getWorkbookTab({name: 'Spaced'}).rows, [['a', 'b', 'z'], ['', '', ''], [1, 2, '']]);
   // A tab still past them once trimmed is left out, saying which limit it is past.
-  const stillLong = rows(50001).map((cells, r) => cells.concat(Array(300).fill(''), [r === 0 ? 'stray' : '']));
+  const stillLong = rows(400001).map((cells, r) => cells.concat([''], [r === 0 ? 'stray' : 1]));
   equal(load(book([sheet(65, 'StillLong', stillLong)])).getWorkbookTab({name: 'StillLong'}),
-    {name: 'StillLong', leftOut: 'it has more than 50,000 data rows'});
+    {name: 'StillLong', leftOut: 'it has more than 1,000,000 cells'});
 }
 
 // Prereasoner calls go server to server with the Firebase identity of the Google account.

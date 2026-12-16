@@ -288,8 +288,11 @@ for (const [stored, pathname, want, why] of [
   assert(reader.includes('MAX_XLSX_BYTES') && reader.includes('WORKER_TIMEOUT_MS'), 'compressed input and parse time must be bounded');
   const importer = fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'workbook-import.js'), 'utf8');
   assert(worker.includes('WORKBOOK_IMPORT.convert(event.data,XLSX,UPLOAD_LIMITS)'), 'the worker must convert within the upload limits');
-  assert(importer.includes('limits.rows') && importer.includes('limits.columns') && importer.includes('limits.totalChars'),
-    'expanded workbook dimensions must be bounded');
+  // A worksheet is read whole (no sheetRows: a reader stopped at a row count read a sheet short when the row at the stop
+  // was blank, 2026-12-16) within the compressed bytes and the parse time above, and the cells its values fill, its
+  // columns and the expanded characters bound what is sent.
+  assert(!importer.includes('sheetRows') && importer.includes('limits.cells') && importer.includes('limits.columns')
+    && importer.includes('limits.totalChars'), 'expanded workbook dimensions must be bounded, and a worksheet read whole');
 }
 
 // A workbook's worksheets past a limit are left out and named under the box, not the upload refused: the reader asks

@@ -2,8 +2,7 @@ import '../../lib/upload-limits.js';
 
 // The upload's worksheet limits hold per tab before any cell is read; the cell cap bounds what one
 // task-pane read requests from Excel.
-const {sheets: MAX_SHEETS, rows: MAX_ROWS, columns: MAX_COLUMNS, cells: MAX_CELLS,
-  tableChars: MAX_TABLE_BYTES, totalChars: MAX_TOTAL_BYTES} = globalThis.UPLOAD_LIMITS;
+const {sheets: MAX_SHEETS, columns: MAX_COLUMNS, cells: MAX_CELLS, totalChars: MAX_TOTAL_BYTES} = globalThis.UPLOAD_LIMITS;
 const VALUE_CHUNK_ROWS = 200;
 
 // The workbook upload's importer decides headers, dates, durations, merged cells, totals and errors
@@ -122,13 +121,13 @@ export async function readWorkbook(normalize = normalizeInWorker) {
     const candidates = targets.filter(({used}) => used.rowCount > 1 && used.columnCount > 0);
     if (candidates.length > MAX_SHEETS) throw new Error(`This workbook has more than ${MAX_SHEETS} visible tabs with data.`);
     for (const {sheet, used} of candidates) {
-      if (used.rowCount - 1 > MAX_ROWS) {
-        throw new Error(`Sheet "${sheet.name}": each worksheet may contain at most ${MAX_ROWS.toLocaleString('en-US')} data rows`);
-      }
       if (used.columnCount > MAX_COLUMNS) {
         throw new Error(`Sheet "${sheet.name}": each worksheet may contain at most ${MAX_COLUMNS.toLocaleString('en-US')} columns`);
       }
-      cellTotal += used.rowCount * used.columnCount;
+      // A tab's cells are its data lines, the used range's rows under the first, by its columns, as the engine and the
+      // workbook importer count them: 250,000 rows of four under a header were refused here and read by the engine
+      // (the eighth outside review, 2026-12-16).
+      cellTotal += (used.rowCount - 1) * used.columnCount;
       if (cellTotal > MAX_CELLS) {
         throw new Error('This workbook is too large to analyze in one request. Reduce its used range and try again.');
       }
@@ -189,7 +188,6 @@ export async function readWorkbook(normalize = normalizeInWorker) {
   let byteTotal = 0;
   const tables = sheets.map(sheet => {
     const bytes = new TextEncoder().encode(sheet.csv).byteLength;
-    if (bytes > MAX_TABLE_BYTES) throw new Error(`The tab “${sheet.name}” is larger than ${MAX_TABLE_BYTES / 1e6} MB.`);
     byteTotal += bytes;
     if (byteTotal > MAX_TOTAL_BYTES) throw new Error(`Combined workbook data is larger than ${MAX_TOTAL_BYTES / 1e6} MB.`);
     return {name: sheet.name, data: sheet.csv, import: sheet.import, source: {kind: 'excel', warnings: (sheet.import?.warnings || []).map(warning => warning.slice(0,4096))}};

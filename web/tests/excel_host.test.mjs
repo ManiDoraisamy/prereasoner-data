@@ -157,12 +157,21 @@ assert.equal(olderHost.tables[0].import.indentLevels, undefined);
 assert.equal(olderHost.tables[0].data, indentedAreas.tables[0].data);
 
 // The upload's worksheet limits hold per tab before any cell is read: two 6,000-row tabs are read, as their
-// uploaded .xlsx would be; a tab past 50,000 data rows or 1,000 columns is refused by name.
+// uploaded .xlsx would be; a tab past 1,000 columns is refused by name. A tab's rows have no limit of their own
+// (2026-12-16): a 60,000-row tab is read whole, and the workbook's cells refuse what the rows did.
 const rows = count => [['id', 'amount']].concat(Array.from({length: count}, (_, i) => [i + 1, 1]));
 const pair = await runWorkbook([sheet('A', 'Visible', rows(6000)), sheet('B', 'Visible', rows(6000))]);
 assert.equal(JSON.stringify(pair.tables.map(table => table.import.dataRows)), '[6000,6000]');   // tables from the worker's realm
-await assert.rejects(() => runWorkbook([sheet('Long', 'Visible', [], {rowCount: 50002, columnCount: 2})]),
-  /^Error: Sheet "Long": each worksheet may contain at most 50,000 data rows$/);
+const long = await runWorkbook([sheet('Long', 'Visible', rows(60000))]);
+assert.equal(long.tables[0].import.dataRows, 60000);
+await assert.rejects(() => runWorkbook([sheet('Longer', 'Visible', [], {rowCount: 500002, columnCount: 2})]),
+  /too large to analyze/);
+// One definition of a cell (the eighth outside review, 2026-12-16): the header line is not counted, as the engine and the
+// importer count a tab's cells, so 250,000 rows of four under it fill the cells exactly and one row more is past them.
+const exact = await runWorkbook([sheet('Exact', 'Visible', [], {rowCount: 250001, columnCount: 4})]).catch(error => error);
+assert(!/too large to analyze/.test(String(exact)), String(exact));
+await assert.rejects(() => runWorkbook([sheet('Past', 'Visible', [], {rowCount: 250002, columnCount: 4})]),
+  /too large to analyze/);
 await assert.rejects(() => runWorkbook([sheet('Wider', 'Visible', [], {rowCount: 2, columnCount: 1001})]),
   /^Error: Sheet "Wider": each worksheet may contain at most 1,000 columns$/);
 const tooManyCells = [['id', ...Array.from({length: 255}, (_, i) => `c${i}`)]]

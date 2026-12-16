@@ -16,10 +16,12 @@ from engine.request_limits import (
 )
 from engine.request_validation import (
     MAX_TABLE_IDENTIFIER_BYTES,
-    MAX_UPLOAD_ROWS,
+    MAX_TABLE_TOTAL_CHARS,
+    MAX_UPLOAD_CELLS,
     RequestValidationError,
     canonical_table_name,
-    upload_row_limit_error,
+    upload_limit_error,
+    validate_tables,
     validate_chat_request,
     validate_reason_request,
     validate_turn_record,
@@ -698,16 +700,42 @@ def test_reason_validation_rejects_unbounded_or_invalid_fields():
             pass
 
 
-def test_uploaded_row_limit_rejects_without_truncating_at_the_public_boundary():
-    rows = [[index] for index in range(MAX_UPLOAD_ROWS)]
-    table = {"name": "orders", "rows": rows}
-    assert upload_row_limit_error([table]) is None
-    assert len(table["rows"]) == MAX_UPLOAD_ROWS
+def test_a_tabs_rows_and_a_tables_characters_are_bounded_by_the_workbooks_cells_and_the_requests_characters():
+    """A tab had 50,000 rows and a table 8,000,000 characters of their own, below what the workbook's 1,000,000 cells
+    and the request's 20,000,000 characters allow: fresh dev's Seattle bicycle counter (122,675 rows of 4), New York's
+    maternity file (61,725 rows) and the CDC's excess deaths (56,700 rows, 8.5 million characters) were refused, 14
+    questions the engine answers 13 of right (the owner's decision, 2026-12-16). The cells and the request's characters
+    are the limits, refused without truncating."""
+    columns = ["date", "east", "west", "total"]
+    table = {"name": "bridge", "columns": columns, "rows": [[index, 1, 2, 3] for index in range(122_675)]}
+    assert upload_limit_error([table]) is None
+    oversized = {"name": "bridge", "columns": columns, "rows": table["rows"] + [[index, 1, 2, 3] for index in range(127_326)]}
+    assert len(oversized["rows"]) * len(columns) == MAX_UPLOAD_CELLS + 4
+    assert upload_limit_error([oversized]) == "The uploaded workbook has too many cells; maximum is 1000000"
+    assert len(oversized["rows"]) == 250_001
+    halves = [{"name": name, "columns": columns, "rows": table["rows"]} for name in ("a", "b", "c")]
+    assert upload_limit_error(halves[:2]) is None
+    assert upload_limit_error(halves) == "The uploaded workbook has too many cells; maximum is 1000000"
 
-    oversized = {"name": "orders", "rows": rows + [[MAX_UPLOAD_ROWS]]}
-    error = upload_row_limit_error([oversized])
-    assert error == "orders has too many data rows; maximum is 50000"
-    assert len(oversized["rows"]) == MAX_UPLOAD_ROWS + 1
+    long_text = "note\n" + "x" * 8_000_001
+    assert [sent["name"] for sent in validate_tables([{"name": "notes", "data": long_text}])] == ["notes"]
+    try:
+        validate_tables([{"name": "notes", "data": long_text}, {"name": "more", "data": "y" * (MAX_TABLE_TOTAL_CHARS - len(long_text) + 1)}])
+    except RequestValidationError as error:
+        assert (str(error), error.status_code) == ("uploaded tables are too large", 413), error
+    else:
+        raise AssertionError("the request's characters bound its tables")
+
+
+def test_a_csv_cell_as_long_as_the_request_allows_is_read():
+    """Python's csv reader refuses a field over 131,072 characters, so a CSV whose cell held a long text (a review, a
+    log) inside the request's characters raised _csv.Error where the table was read, and the question failed with no
+    answer (found 2026-12-16, when a table's own limit of 8,000,000 characters went). The reader takes a field as long
+    as the request's characters."""
+    from engine.tables import csv_table
+    text = "id,review\n1," + "w" * 200_000 + "\n2,short\n"
+    table = csv_table(text, "reviews")
+    assert [len(str(row[1])) for row in table["rows"]] == [200_000, 5], table["columns"]
 
 
 def test_decomposition_request_is_closed_bounded_and_fully_connected():
@@ -1365,9 +1393,9 @@ def test_a_worksheet_as_wide_as_the_column_limit_is_read_and_one_column_more_is_
     with patch.dict(server._PARSED_TABLES, {}, clear=True):
         table = server._parsed_tables([sheet])[0]
     assert table["columns"] == names
-    assert upload_row_limit_error([table]) is None
+    assert upload_limit_error([table]) is None
     wider = dict(table, columns=table["columns"] + ["one more"])
-    assert upload_row_limit_error([wider]) == f"wide has too many columns; maximum is {MAX_UPLOAD_COLUMNS}"
+    assert upload_limit_error([wider]) == f"wide has too many columns; maximum is {MAX_UPLOAD_COLUMNS}"
 
     database = RequestDatabase()
     try:
@@ -1466,9 +1494,11 @@ def test_the_clients_upload_limits_are_the_engines():
     from pathlib import Path
 
     from engine.request_validation import (MAX_IMPORT_TITLE_CELLS, MAX_IMPORT_TITLE_CHARS, MAX_IMPORT_TITLE_LINES,
-                                           MAX_UPLOAD_COLUMNS, MAX_UPLOAD_ROWS)
+                                           MAX_UPLOAD_COLUMNS)
     text = (Path(__file__).resolve().parents[1] / "web/public/lib/upload-limits.js").read_text(encoding="utf-8")
-    assert re.search(r"\brows:(\d+)", text)[1] == str(MAX_UPLOAD_ROWS), text
+    assert re.search(r"\bcells:(\d+)", text)[1] == str(MAX_UPLOAD_CELLS), text
+    assert re.search(r"\btotalChars:(\d+)", text)[1] == str(MAX_TABLE_TOTAL_CHARS), text
+    assert not re.search(r"\b(rows|tableChars):", text), "a tab's rows and a table's characters have no limit of their own"
     assert re.search(r"\bcolumns:(\d+)", text)[1] == str(MAX_UPLOAD_COLUMNS), text
     titles = re.search(r"titles:Object\.freeze\(\{lines:(\d+),cells:(\d+),chars:(\d+)\}\)", text)
     assert titles is not None and tuple(map(int, titles.groups())) == (
@@ -1603,7 +1633,8 @@ TESTS = [
     test_a_long_conversation_keeps_its_most_recent_history_window,
     test_table_names_are_canonical_bounded_and_unique_at_every_boundary,
     test_reason_validation_rejects_unbounded_or_invalid_fields,
-    test_uploaded_row_limit_rejects_without_truncating_at_the_public_boundary,
+    test_a_tabs_rows_and_a_tables_characters_are_bounded_by_the_workbooks_cells_and_the_requests_characters,
+    test_a_csv_cell_as_long_as_the_request_allows_is_read,
     test_decomposition_request_is_closed_bounded_and_fully_connected,
     test_json_body_guard_rejects_bad_lengths_payloads_and_shapes,
     test_shared_request_gate_releases_capacity_and_limits_rate,

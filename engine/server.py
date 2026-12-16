@@ -97,7 +97,7 @@ from engine.request_limits import (
 )
 from engine.request_validation import (
     RequestValidationError,
-    upload_row_limit_error,
+    upload_limit_error,
     validate_reason_request,
     validate_tables,
     validate_import_metadata,
@@ -894,9 +894,9 @@ class H(BaseHTTPRequestHandler):
                 tabs = [csv_table(data, req["table"])]
             if not tabs:
                 self._send(200, json_dumps({"error": "no CSV rows"})); return
-            row_error = upload_row_limit_error(tabs)
-            if row_error:
-                self._send(413, json_dumps({"error": row_error})); return
+            limit_error = upload_limit_error(tabs)
+            if limit_error:
+                self._send(413, json_dumps({"error": limit_error})); return
             uploaded_count = len(tabs)
             # A question belongs to a CONVERSATION, not the user. A client-supplied conversation id
             # is honored ONLY after the ownership check (chat.user_conversation); otherwise a new
@@ -1182,9 +1182,9 @@ class H(BaseHTTPRequestHandler):
             if not data.strip():
                 self._send(400, json_dumps({"error": "no CSV (need {data, mode:'analyze'})"})); return
             tbl = csv_table(data, table_name(req.get("table", "data"), 0))
-            row_error = upload_row_limit_error([tbl])
-            if row_error:
-                self._send(413, json_dumps({"error": row_error})); return
+            limit_error = upload_limit_error([tbl])
+            if limit_error:
+                self._send(413, json_dumps({"error": limit_error})); return
             res = DIM_MODEL.analyze(tbl)                     # runs beside questions on the shared knowledgebase readers
             self._send(200, json_dumps(res))
         except Exception as e:                               # noqa: BLE001

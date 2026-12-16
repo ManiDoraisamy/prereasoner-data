@@ -302,7 +302,7 @@ test('a tab the importer cannot hold is left out the same way', async ({page}) =
   // WORKBOOK_IMPORT.convert with `leaveOut`: the sidebar has no picker for the user to choose again from.
   await openSidebar(page, orders, {}, {tabs: ['Orders', 'Huge'], tabRows: {Huge: [['note'], ['x'.repeat(200)]]}});
   await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).length).toBe(1);
-  await page.evaluate(() => { window.UPLOAD_LIMITS = Object.assign({}, window.UPLOAD_LIMITS, {tableChars: 100}); });
+  await page.evaluate(() => { window.UPLOAD_LIMITS = Object.assign({}, window.UPLOAD_LIMITS, {totalChars: 100}); });
   await page.locator('#question').fill('total amount');
   await page.locator('#question').press('Enter');
   await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
@@ -310,7 +310,7 @@ test('a tab the importer cannot hold is left out the same way', async ({page}) =
   expect(changed.arg.tables.map(table => table.name)).toEqual(['Orders']);
   await answer(page, 'Total sales are **US$1,860**.', views);
   await expect(page.locator('#thread > .loading .statusline')).toHaveText(
-    'Not read: “Huge” (an expanded worksheet is too large). The other tabs are read.');
+    'Not read: “Huge” (the expanded workbook is too large). The other tabs are read.');
 });
 
 test('a sheet with every tab left out says why instead of asking for a populated tab', async ({page}) => {

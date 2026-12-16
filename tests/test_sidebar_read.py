@@ -56,11 +56,12 @@ def test_a_hidden_tab_is_not_read():
 
 def test_a_csv_file_past_the_engines_limits_is_refused_as_the_engine_refuses_it():
     """A client sends a CSV file as its text, which no importer checks, so the engine's own limits are the ones a person
-    meets (engine/server.py: validate_tables, then upload_row_limit_error once the table is read). The evaluation sent
+    meets (engine/server.py: validate_tables, then upload_limit_error once the table is read). The evaluation sent
     that text to the served entry unchecked: fresh dev's Seattle bicycle counter (122,675 rows), New York's maternity
     file (61,725) and the CDC's excess deaths (56,700 rows, 8.5 million characters) were answered, 14 questions a person
-    uploading them is refused on (2026-12-10). The refusal names the limit, the table's name quoted, so a frozen read
-    keeps the kind without the sheet's words."""
+    uploading them was refused on (2026-12-10), and since 2026-12-16 is not: a tab's rows and a table's characters are
+    bounded by the workbook's cells and the request's characters alone. The refusal names the limit, the table's name
+    quoted, so a frozen read keeps the kind without the sheet's words."""
     import regress.run_frozen as frozen
 
     def uploaded(text, how):
@@ -73,11 +74,14 @@ def test_a_csv_file_past_the_engines_limits_is_refused_as_the_engine_refuses_it(
             finally:
                 dev.eval_sets.fresh_file = held
 
-    within = "day,count\n" + "".join(f"d{i},{i}\n" for i in range(50_000))
-    assert [table["name"] for table in uploaded(within, "file")] == ["bridge_counts"]
-    past = [(within + "d50000,1\n", "has too many data rows; maximum is 50000"),
+    within = "day,count\n" + "".join(f"d{i},{i}\n" for i in range(122_675))
+    lines = lambda count: "note\n" + ("x" * 99 + "\n") * count       # 100 characters a line
+    for how in ("file", "sidebar"):
+        assert [table["name"] for table in uploaded(within, how)] == ["bridge_counts"]
+        assert [table["name"] for table in uploaded(lines(80_001), how)] == ["bridge_counts"]     # 8,000,105 characters
+    past = [(within + "".join(f"e{i},{i}\n" for i in range(377_326)), "has too many cells; maximum is 1000000"),
             (",".join(f"c{i}" for i in range(WIDE)) + "\n" + ",".join("1" for _ in range(WIDE)) + "\n", "has too many columns; maximum is 1000"),
-            ("note\n" + "x" * 8_000_001 + "\n", "table is too large")]
+            (lines(200_001), "uploaded tables are too large")]
     for how in ("file", "sidebar"):
         for text, said in past:
             try:
@@ -90,10 +94,11 @@ def test_a_csv_file_past_the_engines_limits_is_refused_as_the_engine_refuses_it(
 
 def test_a_public_set_refuses_the_books_the_engine_refuses():
     """The public benchmark's sets counted a book within the upload limit by its rows, columns and cells alone, and
-    missed the 8,000,000 characters a table may hold (engine/request_validation.py MAX_TABLE_CHARS): DataBench test's
-    TripAdvisor reviews (20,000 rows, 29 questions) were scored within the limit, and the DataBench gate set's 10
-    refused books (106 of its 368 questions) were answered (2026-12-10). A set's refused books are now the engine's own
-    refusal of each book's table sent as its CSV text (regress/run_public.py refused_books)."""
+    missed the 8,000,000 characters a table could hold until 2026-12-16: DataBench test's TripAdvisor reviews (20,000
+    rows, 29 questions) were scored within the limit, and the DataBench gate set's 10 refused books (106 of its 368
+    questions) were answered (2026-12-10). A set's refused books are now the engine's own refusal of each book's table
+    sent as its CSV text (regress/run_public.py refused_books): a book past the request's 20,000,000 characters is
+    refused, one of 9 million is not."""
     import regress.run_public as public
 
     class Book:
@@ -103,9 +108,10 @@ def test_a_public_set_refuses_the_books_the_engine_refuses():
         def load(self):
             raise dev._Payload({"tabs": [{"name": self.book, "rows": self.rows}]})
 
-    reviews = Book("reviews", [["id", "review"]] + [[i, "word " * 180_000] for i in range(10)])     # 10 lines, 9 million characters
+    reviews = Book("reviews", [["id", "review"]] + [[i, "word " * 200] for i in range(9_000)])     # 9 million characters
+    longer = Book("longer", [["id", "review"]] + [[i, "word " * 200] for i in range(21_000)])     # 21 million
     small = Book("small", [["id", "amount"]] + [[i, i * 2] for i in range(10)])
-    assert public.refused_books([small, reviews, reviews]) == {"reviews": "table is too large"}
+    assert public.refused_books([small, reviews, longer, reviews]) == {"longer": "uploaded tables are too large"}
 
 
 def test_a_frozen_read_counts_its_errors_by_kind_without_the_sheets_words():
@@ -169,7 +175,7 @@ def test_a_resumed_served_read_asks_every_failed_question_again_and_keeps_only_a
     slots = RuntimeError('connection to server failed: FATAL:  remaining connection slots are reserved for roles with the SUPERUSER attribute')
     items = [Item(qid) for qid in ("ok", "refused", "raised", "served_error", "retry_error", "slots", "no_rows")]
     script.update({"ok": [(served([["5"]]),) * 2],
-                   "refused": [dev.UploadRefused("“nydoh” has too many data rows; maximum is 50000")],
+                   "refused": [dev.UploadRefused("The uploaded workbook has too many cells; maximum is 1000000")],
                    "raised": [KeyError("x"), (served([["5"]]),) * 2],
                    "served_error": [({"model": "engine", "error": "boom"},) * 2, (served([["5"]]),) * 2],
                    "retry_error": [(served([["5"]], "very_likely_wrong"), {"model": "retry", "error": "boom"})],

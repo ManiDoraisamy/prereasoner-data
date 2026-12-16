@@ -184,9 +184,9 @@ links. The release gate evaluates the union of both manifests. Numeric and clari
 orchestrator/browser path. The `orders-tiers` fixture includes the joined `tier.csv` discount schedule and its
 exact tier follow-up is covered by `tests.test_orchestrator`.
 
-The candidate upload UI limits CSV/text files to 8 MiB, workbooks to 16 MiB and worksheets to 50,000
-data rows (plus one header). Expanded tables also obey the backend's 8,000,000-character per-table and
-20,000,000-character combined limits. These are independent of execution routing and the 500-row display
+The candidate upload UI limits CSV/text files to 20 MiB, workbooks to 16 MiB and worksheets to 1,000
+columns. A workbook's 1,000,000 cells and the backend's 20,000,000-character combined limit bound a
+worksheet's rows and a table's characters (no limit of their own since 2026-12-16). These are independent of execution routing and the 500-row display
 preview. `web/public/lib/upload-limits.js` is shared by the reader and worker. A failed upload leaves the
 previous inputs intact but blocks Ask until a successful retry; partial batches are never submitted.
 

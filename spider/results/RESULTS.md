@@ -9,6 +9,30 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The upload limits raised to the cells and the request's characters: 31 answers won and none lost, released on the owner's word against the rate rule (2026-12-16; private until released by the owner)
+
+A tab's rows (50,000) and a table's characters (8,000,000) are no limits of their own: a workbook's 1,000,000 cells and a
+request's 20,000,000 characters bound them in the engine and every client, and a CSV or text file may be 20 MiB. The web
+importer reads a worksheet whole, refused or read whole, never short (the eighth outside review). `DECISIONS.md`, "The
+cell limit governs a tab's rows, and the request's characters a table's".
+
+- **Keep gate** (`regress/sets/gates/2026-12-16-2026-12-16-cloud-lr.json`: cloud run `2026-12-16-cloud-lr` of engine
+  a4917d28 against `2026-12-16-cloud-c2`, production's engine; judge half `judge-lr2` against `judge-c`): DataBench
+  unread 215 -> 246 right of 368 (31 won, none lost), refused 106 -> 60 (35 past the request's characters, 25 past the
+  cells); WikiTableQuestions fresh 798, HiTab 240, DataBench test 345 and the judge half (218 first, 237 served, 251
+  clicked) unchanged. Unmarked wrong 160 of 1,851 answered -> 169 of 1,897 (8.64% -> 8.91%): **not kept** by the rate
+  rule; the owner released it knowing so ("Release the limits", 2026-12-16). The 46 newly read: 31 right, 9 wrong
+  unmarked (29 of 262 before; Fisher's exact p 0.14).
+- **DataBench test** does not move: its 101 refused questions were refused by a table's characters and stay refused,
+  63 past the request's characters and 38 past the cells.
+- **Fresh dev** (`--upload sidebar` and `--upload web`, tags o2-sidebar and o2-web): the 14 questions the limits
+  refused on three workbooks, 13 right at the first answer in each client, 1 very likely wrong, none wrong unmarked.
+- **The dev replay** at cache-hit parity on the release tree (messy 120, wtq 300, databench 300, freshdev 622; demo 91
+  with live links, 87 right and 4 asked as recorded); the demo datasets through the production entry on live Postgres
+  pass (92 checked, 14 conversational left to the browser).
+- **The importer** on fresh dev's 91 .xls/.xlsx files, one node process each: every output byte-identical to the
+  importer before, 60.7 s and 60.6 s in all.
+
 ## Large workbooks read whole: 82 answers won and none lost, not kept on the share of unmarked wrong answers (2026-12-14; private until Google launches Decision 2)
 
 The upload limits refused ten of the DataBench gate set's 38 books, 106 of its 368 questions: rows past 50,000 a tab,

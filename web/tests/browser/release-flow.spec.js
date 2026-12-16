@@ -179,16 +179,19 @@ for(const [file,names,count,header] of [
   await expect(page.locator('#err')).toBeEmpty();
 });
 
-test('50,000-row workbooks are accepted, but 50,001 rows are rejected atomically',async({page})=>{
+test('a workbook past the old 50,000 rows is accepted, and one past the columns is rejected atomically',async({page})=>{
+  // A tab's rows are bounded by the cells alone (2026-12-16).
   await mockAuth(page);await page.goto('/');
   const book=XLSX.utils.book_new();
-  const rows=[['id','amount'],...Array.from({length:50000},(_,i)=>[i+1,1])];
+  const rows=[['id','amount'],...Array.from({length:60000},(_,i)=>[i+1,1])];
   XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet(rows),'orders');
   const upload=()=>page.locator('#file').setInputFiles({name:'boundary.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     buffer:Buffer.from(XLSX.write(book,{type:'buffer',bookType:'xlsx'}))});
   await upload();await expect(page.locator('#chips .nm')).toHaveText('boundary');
-  rows.push([50001,1]);book.Sheets.orders=XLSX.utils.aoa_to_sheet(rows);
-  await upload();await expect(page.locator('#err')).toContainText('50,000 data rows');
+  await page.locator('#chips .chip').first().click();
+  await expect(page.locator('#ph')).toContainText('60000 rows');
+  book.Sheets.orders=XLSX.utils.aoa_to_sheet([Array.from({length:1001},(_,i)=>'c'+i),Array.from({length:1001},(_,i)=>i)]);
+  await upload();await expect(page.locator('#err')).toContainText('1,000 columns');
   await expect(page.locator('#chips .nm')).toHaveText('boundary');
   await expect(page.getByRole('button',{name:'Ask',exact:true})).toBeDisabled();
 });

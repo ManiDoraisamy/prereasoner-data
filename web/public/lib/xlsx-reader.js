@@ -41,10 +41,7 @@
     if(!file||typeof file.text!=='function')throw new Error('invalid text file');
     if(file.size>MAX_TEXT_BYTES)throw new Error('CSV and text files must be '+MAX_TEXT_BYTES/1048576+' MB or smaller');
     const text=await file.text();
-    if(text.length>root.UPLOAD_LIMITS.tableChars)throw new Error('decoded table is too large');
-    const parsed=typeof root.parseCSV==='function'?root.parseCSV(text):null;
-    if(parsed&&parsed.rows.length>root.UPLOAD_LIMITS.rows)
-      throw new Error('each table may contain at most '+root.UPLOAD_LIMITS.rows.toLocaleString('en-US')+' data rows');
+    if(text.length>MAX_OUTPUT_CHARS)throw new Error('decoded table is too large');
     return text;
   }
 

@@ -15,8 +15,9 @@ var ADDON_NAME = 'Prereasoner';
 var FIREBASE_API_KEY = 'AIzaSyAC_Kiqj3lqd52ufpqYDAO17G6T7wfBd9Q';
 var FIREBASE_TOKEN_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=' + FIREBASE_API_KEY;
 // The upload's worksheet limits (web/public/lib/upload-limits.js; tests pin this copy to it), checked
-// before any cell is read, plus a cell cap that bounds what one sidebar call reads and sends.
-var GRID_LIMITS = {sheets: 8, rows: 50000, columns: 1000, cells: 1000000};
+// before any cell is read, plus a cell cap that bounds what one sidebar call reads and sends. A tab's rows have no
+// limit of their own: the cells bound them (2026-12-16).
+var GRID_LIMITS = {sheets: 8, columns: 1000, cells: 1000000};
 // The most one execution reads of a tab past those limits to find out whether what it holds fits them.
 var TRIM_READ_CELLS = 2000000;
 var REQUEST_LIMITS = {questionChars: 20000, historyItems: 24, historyChars: 80000};
@@ -295,10 +296,10 @@ function withinOneRead_(sheets) {
       leftOut.push({name: sheet.getName(), reason: 'one read holds ' + GRID_LIMITS.sheets + ' tabs'});
     } else if (overLimit_(rows, columns)) {
       tabs.push(sheet.getName());
-    } else if (cells + rows * columns > GRID_LIMITS.cells) {
+    } else if (cells + tabCells_(rows, columns) > GRID_LIMITS.cells) {
       leftOut.push({name: sheet.getName(), reason: 'one read holds ' + grouped_(GRID_LIMITS.cells) + ' cells'});
     } else {
-      cells += rows * columns;
+      cells += tabCells_(rows, columns);
       tabs.push(sheet.getName());
     }
   });
@@ -307,10 +308,15 @@ function withinOneRead_(sheets) {
 
 // Which worksheet limit a tab of this size is past, in the words the sidebar tells the user; '' when none.
 function overLimit_(rows, columns) {
-  if (rows - 1 > GRID_LIMITS.rows) return 'it has more than ' + grouped_(GRID_LIMITS.rows) + ' data rows';
   if (columns > GRID_LIMITS.columns) return 'it has more than ' + grouped_(GRID_LIMITS.columns) + ' columns';
-  if (rows * columns > GRID_LIMITS.cells) return 'it has more than ' + grouped_(GRID_LIMITS.cells) + ' cells';
+  if (tabCells_(rows, columns) > GRID_LIMITS.cells) return 'it has more than ' + grouped_(GRID_LIMITS.cells) + ' cells';
   return '';
+}
+
+// A tab's cells: its data lines, the rows under the first, by its columns, as the engine, the workbook importer and the
+// Excel task pane count them (the eighth outside review, 2026-12-16: a header row counted refused a tab the engine reads).
+function tabCells_(rows, columns) {
+  return Math.max(0, rows - 1) * columns;
 }
 
 // A tab past the limits, as a grid of the columns and rows that hold anything when those fit them: one number in column
