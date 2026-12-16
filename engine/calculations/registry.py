@@ -8,15 +8,12 @@ from engine.calculations.core import (
     ComputationEvidence,
     compose_row_plans,
 )
+from engine.calculation_status import SERVED
 from engine.calculations.specifications import SPECIFICATIONS
 from engine.sql_schema import SchemaGraph
 
 
 _BY_NAME = {specification.name: specification for specification in SPECIFICATIONS}
-# A calculation's record serves its answer when satisfied, or partial: a conversion that left out amounts no rate
-# reached (engine/tables.py converted), served with those lines named (engine/program/connected.py unmatched) and never
-# asked back for them (CLAUDE.md: the engine's own uncertainty is never asked back).
-SERVED = frozenset({"satisfied", "partial"})
 
 
 def unserved(assessment: dict) -> bool:

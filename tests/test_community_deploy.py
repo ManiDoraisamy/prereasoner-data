@@ -705,6 +705,39 @@ def test_chat_image_copy_list_and_build_context_agree():
         f"only in COPY: {sorted(copied - allowed)}; only in allowlist: {sorted(allowed - copied)}")
 
 
+def test_the_chat_image_answers_on_its_own_files():
+    """Regression for an OBSERVED chat build failure (2026-12-16): every one-value reply names the currency a served
+    conversion is in (engine/answer_presentation.py output_currency), which imported engine.calculations.registry
+    inside the function for the statuses a calculation is served at (5294ce14, 2026-12-15). The lean chat image holds
+    no engine/calculations, so the build's own orchestrator suite failed on every engine call ("No module named
+    'engine.calculations'") and no chat image could be built. The hermetic suite never saw it: the checkout holds
+    every module, and the orchestrator suite skips without Vertex AI. Here the chat's modules are imported, and a
+    converted total rendered, in a folder holding only what Dockerfile.orchestrator copies."""
+    import os
+    import shutil
+    import subprocess
+    dockerfile = _text("Dockerfile.orchestrator")
+    copy_line = next(line for line in dockerfile.splitlines()
+                     if line.startswith("COPY engine/") and "/app/engine/" in line)
+    probe = (
+        "import mcp_server.engine_client, mcp_server.server, orchestrator.orchestrator, orchestrator.server\n"
+        "from engine.answer_presentation import terminal_reply\n"
+        "print(terminal_reply({'status': 'answered', 'answer': {'columns': ['total'], 'rows': [['940.75']]},\n"
+        "    'calculations': [{'specification': 'currency', 'status': 'partial', 'realization': 'converted',\n"
+        "                      'target': 'usd'}]}))\n")
+    with tempfile.TemporaryDirectory() as folder:
+        for source in re.findall(r"engine/[a-z_]+\.py", copy_line):
+            (Path(folder) / source).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / source, Path(folder) / source)
+        for package in ("mcp_server", "orchestrator"):
+            shutil.copytree(ROOT / package, Path(folder) / package, ignore=shutil.ignore_patterns("__pycache__"))
+        environment = {name: value for name, value in os.environ.items() if name != "PYTHONPATH"}
+        result = subprocess.run([sys.executable, "-c", probe], cwd=folder, env=environment, capture_output=True,
+                                text=True, timeout=300)
+    assert result.returncode == 0, f"the chat image's own files fail: {result.stderr[-1500:]}"
+    assert result.stdout.strip().splitlines()[-1] == "940.75 USD", result.stdout[-500:]
+
+
 def test_uninstall_actually_removes_the_billable_deployment():
     """Regression for an OBSERVED uninstall failure (2026-09-16): `deploy.sh --destroy` aborted
     with three errors and left a running db-perf-optimized Cloud SQL instance behind, after
@@ -994,6 +1027,7 @@ TESTS = [
     test_public_build_needs_no_hugging_face_secret,
     test_the_builds_gates_read_own_data_questions_with_the_engines_key,
     test_chat_image_copy_list_and_build_context_agree,
+    test_the_chat_image_answers_on_its_own_files,
     test_community_install_provisions_an_auth_provider_it_can_actually_enable,
     test_uninstall_actually_removes_the_billable_deployment,
     test_seed_restore_builds_the_vector_index_in_memory,

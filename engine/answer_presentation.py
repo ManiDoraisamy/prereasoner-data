@@ -3,6 +3,8 @@ from decimal import Decimal, ROUND_HALF_UP, localcontext
 import re
 from typing import Any
 
+from engine.calculation_status import SERVED
+
 
 UNAVAILABLE_REPLY = "Prereasoner couldn't answer that right now. Please ask again in a moment."
 BUSY_REPLY = "Prereasoner is busy right now. Please send your question again shortly."
@@ -302,7 +304,6 @@ def output_currency(shaped: dict[str, Any]) -> str:
     converted the rows into it or found them already in it, or a partial one that converted those a
     rate reached. A bare "70401" for a converted total named no currency at all (Chrome pass,
     2026-09-30)."""
-    from engine.calculations.registry import SERVED
     for calculation in shaped.get("calculations") or ():
         if (isinstance(calculation, dict) and calculation.get("specification") == "currency"
                 and calculation.get("status") in SERVED
