@@ -1526,6 +1526,85 @@ def test_every_embedding_call_sees_the_requests_deadline() -> None:
         llm.EMBED_TRANSPORT = held
 
 
+def test_every_embedding_call_waits_for_its_lanes_bound() -> None:
+    """A lone call (one text, or texts that fit one call) ran in its caller's thread, past its lane's bound: twelve
+    questions' one-text calls were twelve in flight at an urgent bound of eight (the 2026-12-15 review). Every call,
+    lone or one of several, now runs on its lane's pool: in each lane, lone calls and batches together never pass the
+    lane's bound. A call whose request's time ran out while it was queued is not sent; when one call of a request fails,
+    its calls still queued are not sent. Here beside the engine's other embedding tests: llm.embed reads numpy, which the
+    chat image, whose build runs tests.test_llm, does not install (chat build 2f399712, 2026-12-16)."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    from unittest.mock import patch
+
+    from engine import config, request_deadline
+
+    width = config.VECTORS_DIMENSIONS
+    for urgent, bound in ((True, llm.EMBED_URGENT_CONCURRENT), (False, llm.EMBED_CONCURRENT)):
+        for many in (1, 3 * llm.EMBED_TEXTS):     # a lone call each, and several calls each
+            lock, active, peak = threading.Lock(), [0], [0]
+
+            def held(texts):
+                with lock:
+                    active[0] += 1
+                    peak[0] = max(peak[0], active[0])
+                time.sleep(0.05)
+                with lock:
+                    active[0] -= 1
+                return np.ones((len(texts), width), np.float32)
+
+            with patch.object(llm, "EMBED_TRANSPORT", held), ThreadPoolExecutor(max_workers=3 * bound) as callers:
+                list(callers.map(lambda i: llm.embed([f"{i} {t}" for t in range(many)], urgent=urgent), range(3 * bound)))
+            assert 1 < peak[0] <= bound, (urgent, many, peak[0], bound)
+    # a call queued past its request's time is not sent
+    sent = []
+    gate = threading.Event()
+
+    def slow(texts):
+        sent.append(len(texts))
+        gate.wait(2)
+        return np.ones((len(texts), width), np.float32)
+
+    with patch.object(llm, "EMBED_TRANSPORT", slow), ThreadPoolExecutor(max_workers=llm.EMBED_URGENT_CONCURRENT) as callers:
+        blockers = [callers.submit(llm.embed, [f"block {i}"], urgent=True) for i in range(llm.EMBED_URGENT_CONCURRENT)]
+        while len(sent) < llm.EMBED_URGENT_CONCURRENT:
+            time.sleep(0.01)
+        token = request_deadline.begin(0.05)
+        try:
+            late = llm._embed_pool(True).submit(llm.contextvars.copy_context().run, llm._embed_call, ["late"])
+            time.sleep(0.1)
+        finally:
+            request_deadline.end(token)
+        gate.set()
+        for blocker in blockers:
+            blocker.result()
+        try:
+            late.result()
+        except request_deadline.RequestTimedOut:
+            pass
+        else:
+            raise AssertionError("a call queued past its request's time was sent")
+    assert len(sent) == llm.EMBED_URGENT_CONCURRENT, sent
+    # one call fails: the request's calls still queued are cancelled, never sent
+    sent.clear()
+
+    def failing(texts):
+        sent.append(len(texts))
+        time.sleep(0.05)
+        raise llm.LLMUnavailable("down")
+
+    with patch.object(llm, "EMBED_TRANSPORT", failing):
+        try:
+            llm.embed([f"text {t}" for t in range(40 * llm.EMBED_TEXTS)])
+        except llm.LLMUnavailable:
+            pass
+        else:
+            raise AssertionError("a failed call's request returned vectors")
+    time.sleep(0.3)
+    assert len(sent) < 40, f"{len(sent)} of 40 calls sent after the first failed"
+    print("  PASS  every embedding call waits for its lane's bound; an expired or abandoned call is not sent")
+
+
 def test_a_questions_texts_go_to_the_endpoint_as_small_calls_at_once() -> None:
     """A call's time grows with its texts, so a question's own texts (engine/llm.py embed(urgent=True)) are spread over
     the urgent lane's calls, EMBED_URGENT_TEXTS at least and EMBED_TEXTS at most a call, and come back in their order;
@@ -1653,7 +1732,8 @@ def test_a_texts_vector_is_computed_at_one_shape_whatever_is_read_beside_it() ->
 
 TESTS = [
     test_a_questions_texts_never_wait_behind_a_background_encoding_on_the_endpoint,
-    test_every_embedding_call_sees_the_requests_deadline, test_a_questions_texts_go_to_the_endpoint_as_small_calls_at_once,
+    test_every_embedding_call_sees_the_requests_deadline, test_every_embedding_call_waits_for_its_lanes_bound,
+    test_a_questions_texts_go_to_the_endpoint_as_small_calls_at_once,
     test_the_model_worker_runs_on_the_threads_its_process_set,
     test_the_reading_and_the_choice_read_a_small_workbook_whole,
     test_a_workbook_too_large_to_show_whole_is_shown_in_the_columns_its_readings_read,
