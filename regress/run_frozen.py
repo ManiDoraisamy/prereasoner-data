@@ -161,7 +161,7 @@ def main() -> int:
     batch = f"{datetime.date.today().isoformat()}-{args.tag}-{name}-{os.getpid()}"
     replay = dev.Replay(eval_sets.CallStore(eval_sets.CALLS, batch), out / "misses", True)
     llm.DECISIONS_TRANSPORT = replay
-    query_replay = dev.QueryReplay(eval_sets.CallStore(dev.RETRY_CALLS, batch))
+    query_replay = dev.QueryReplay(eval_sets.CallStore(dev.RETRY_CALLS, batch), out / "misses", True)     # a served read: its retries are sent and kept
     llm.QUERY_TRANSPORT = query_replay
     with dev.capturing():
         items = load()

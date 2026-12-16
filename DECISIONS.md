@@ -5,6 +5,44 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The dev runner keeps and totals only whole sets, and the keep gate checks a committed change (R1, 2026-12-15)
+
+The third outside review (2026-12-15) ran four checks on the dev replay's runner (`regress/run_dev_decisions.py`).
+Each failed on the released code:
+
+- `--keep --ids NONEXISTENT` wrote a reference of no question and exited 0, plain and `--served`.
+- A plain `--resume` over a saved miss and a saved error measured nothing ("n": 0) and printed "parity".
+- A replay without `--record` sent a retry body it did not hold to the retry model and kept the answer.
+- `regress/run_public.py` `check_gate` returned at once when the engine's files equal HEAD's, so a change committed
+  before its keep needed no gate record.
+
+What changed:
+
+- `--keep` takes no `--limit`, `--ids` or `--resume`.
+- A set of no question is no reference: `keep_reference` refuses it, and `whole` is false for it.
+- A plain `--resume` keeps what `asked_again` keeps, as `--served` does. A miss or an error is asked again, the file as
+  it was is kept beside, and the totals count every row of the set. "parity" needs the read whole.
+- `QueryReplay` without `--record` (or `--served`) never calls the retry model. A body it lacks is a miss, its body kept
+  in the run's misses, as the Decisions replay's is.
+- Each reference folder holds `kept.json`: per set, the engine hash it was kept on and the gate record that kept it.
+  `check_gate(path, root, kept)` passes without a record only when the engine hash equals the one the reference was
+  kept on. Otherwise, committed or not, it needs the gate record measured on these files. No reference has a
+  `kept.json` yet, so the next keep of any set needs a gate record.
+
+The review of that change (Y5, 2026-12-15, audit-resume.py) found a resume still reported parity it had not measured.
+A resume over two kept rows against an empty reference printed "parity" and exited 0, because each row carried its
+own run's comparison. Rows labelled "bogus" were totalled the same way. Now (2026-12-16):
+
+- Every row a resume keeps is compared with the reference of the run that resumes it (`compare`, one comparison for a
+  row asked now and a row kept).
+- A resumed file holding a label (plain) or an outcome (served) this runner never writes is refused whole (`known`).
+- A run's references are one generation: every set it measured is kept, or none is (`keep_generation`). Each file is
+  written whole beside the old one, then moved into place.
+
+Tests: `tests/test_dev_runner.py` (registered in run_all) and `tests/test_keep_gate.py` (a committed change is gated;
+a kept reference names its engine and gate). Each of the first four fails on 5294ce14 and 25a6d351. Each of the
+three Y5 tests fails on 04cf4798's runner.
+
 ## A decided reading's trail is the sheets a person builds by hand (owner, 2026-12-15)
 
 Production's trail for "total amount in France in US dollars" was one filtered sheet of `_t0___role`, a fold, the

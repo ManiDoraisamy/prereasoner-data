@@ -1221,17 +1221,19 @@ def gate(base: str, candidate: str, judge: tuple[str, str]) -> dict:
     return record
 
 
-def check_gate(path: Path | None, root: Path = eval_sets.REPO) -> None:
-    """Refuse to keep an engine change no gate kept: where the engine's files differ from HEAD's, a kept change needs
-    the record --gate wrote for these very files, with a verdict that keeps them."""
-    import subprocess
-    if not subprocess.run(["git", "status", "--porcelain", "--", "engine"], cwd=root, capture_output=True, text=True, check=True).stdout.strip():
-        return
+def check_gate(path: Path | None, root: Path = eval_sets.REPO, kept: str | None = None) -> str:
+    """Refuse to keep a reference on an engine no gate kept, committed or not: unless the reference was kept on these
+    very engine files (``kept``, the engine hash its kept.json names), the keep needs the record --gate wrote for them,
+    with a verdict that keeps them. Before (2026-12-15) a committed change passed unchecked: the gate looked only at
+    the engine's files against HEAD's. Returns the engine hash the reference is kept on."""
+    now = engine_hash(root)
+    if kept == now:
+        return now
     if path is None:
-        raise SystemExit("the engine's files differ from HEAD's: a kept change needs --gate RECORD "
+        raise SystemExit("the reference was not kept on these engine files: keeping it needs --gate RECORD "
                          "(python -m regress.run_public --gate BASE_RUN CANDIDATE_RUN --judge BASE_TAG CANDIDATE_TAG)")
     record = json.loads(Path(path).read_text(encoding="utf-8"))
-    if record.get("engine_hash") != engine_hash(root):
+    if record.get("engine_hash") != now:
         raise SystemExit(f"{path} was measured on other engine files than these")
     if record.get("verdict") not in ("an accuracy gain", "kept, no accuracy gain claimed"):
         raise SystemExit(f"{path}: {record.get('verdict')}")
@@ -1239,6 +1241,7 @@ def check_gate(path: Path | None, root: Path = eval_sets.REPO) -> None:
         raise SystemExit(f"{path} does not hold every gate set's counts")
     if gate_verdict(record["sets"])["verdict"] != record["verdict"]:     # the verdict its own counts give, not its word
         raise SystemExit(f"{path}: its counts do not give its verdict")
+    return now
 
 
 def summary(run: str) -> dict:

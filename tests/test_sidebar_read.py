@@ -181,12 +181,12 @@ def test_a_resumed_served_read_asks_every_failed_question_again_and_keeps_only_a
         dev.ServedEntry, dev.items_of, dev.reference = Entry, lambda name, limit: items, lambda name: {}
         dev.tables_of = lambda item, upload=None, unstyled=False: (_ for _ in ()).throw(script[item.id].pop(0)) \
             if isinstance(script[item.id][0], dev.UploadRefused) else []
-        dev.keep_reference = lambda name, rows, folder, fields: kept.append(len(rows))
+        dev.keep_reference = lambda name, rows, folder, fields, on: kept.append(len(rows))
         replay = types.SimpleNamespace(used=[])
         queries = types.SimpleNamespace(tokens=[])
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
-            args = argparse.Namespace(limit=None, ids=None, resume=False, upload=None, unstyled=False, keep=True)
+            args = argparse.Namespace(limit=None, ids=None, resume=False, upload=None, unstyled=False, keep=True, kept_on=(None, None))
             first = dev.served_run(["messy"], args, out, replay, queries)["messy"]
             assert (first["whole"], first["errors"], first["missing"]) == (False, 3, 0), first
             assert kept == [], "a set with an error is never kept"

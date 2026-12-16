@@ -64,8 +64,11 @@ clicked_right), and the run's counts the set with every such answer clicked (cli
 
 usage: python -X utf8 -m regress.run_dev_decisions [--sets messy,freshdev] [--limit N] [--tag NAME] [--threads 4] [--resume]
                                                    [--record] [--keep [--gate RECORD]] [--upload [web|sidebar] | --unstyled] [--sets demo [--demo-maps [DIR]]] [--retry]
-       --keep where the engine's files differ from HEAD's needs --gate: the keep gate's record (regress/run_public.py
-       --gate) for these very files with a verdict that keeps them. These sets are kept at parity; they decide no keep.
+       --keep on engine files the set's reference was not kept on (its folder's kept.json), committed or not, needs
+       --gate: the keep gate's record (regress/run_public.py --gate) for these very files with a verdict that keeps
+       them, which kept.json then names. --keep measures a whole set: no --limit, --ids or --resume, and never a set of
+       no question. These sets are kept at parity; they decide no keep. A replay without --record never calls a model:
+       a body the recorded answers lack, the retry's too, is a miss; --resume asks every miss and error again.
                                                    [--served]
 """
 from __future__ import annotations
@@ -146,16 +149,23 @@ class Replay:
 
 
 class QueryReplay:
-    """engine.llm's retry transport (QUERY_TRANSPORT) over the recorded retry answers by body hash: a body the store
-    lacks is sent to the retry model and its answer kept. ``tokens`` sums the input and output tokens sent anew."""
+    """engine.llm's retry transport (QUERY_TRANSPORT) over the recorded retry answers by body hash. Without ``record``
+    it never calls the retry model: a body the store lacks is a miss (ReplayMiss, the body kept in ``misses``), as the
+    Decisions replay's is; with it, the body is sent and its answer kept. Before (2026-12-15) a replay without --record
+    sent such a body and kept its answer. ``tokens`` sums the input and output tokens sent anew."""
 
-    def __init__(self, store: eval_sets.CallStore):
-        self.store, self.send = store, llm.QUERY_TRANSPORT
+    def __init__(self, store: eval_sets.CallStore, misses: Path | None = None, record: bool = False):
+        self.store, self.send, self.misses, self.record = store, llm.QUERY_TRANSPORT, misses, record
         self.tokens = [0, 0]
 
     def __call__(self, payload: bytes) -> dict:
         digest = llm.decision_hash(payload)
         held = self.store.get(digest)
+        if held is None and not self.record:
+            if self.misses is not None:
+                self.misses.mkdir(parents=True, exist_ok=True)
+                (self.misses / f"{digest}.json").write_bytes(payload)
+            raise ReplayMiss(digest)
         if held is None:
             held = self.send(payload)
             usage = held.get("usage") or {}
@@ -393,12 +403,44 @@ def reference(name: str, folder: Path = REFERENCE) -> dict:
         return {row["id"]: row for row in map(json.loads, source) if row}
 
 
-def keep_reference(name: str, rows: list[dict], folder: Path = REFERENCE, kept: tuple = KEPT) -> None:
-    """A kept change's records as the set's reference: the fields KEPT, one line each, no timestamp in the archive."""
+KEPT_ON = "kept.json"     # beside a reference folder's sets: {set: {"engine_hash", "gate"}}, what each was kept on
+
+
+def kept_on(name: str, folder: Path = REFERENCE) -> str | None:
+    """The engine hash set ``name``'s reference in ``folder`` was kept on (KEPT_ON), or None."""
+    path = folder / KEPT_ON
+    return (json.loads(path.read_text(encoding="utf-8")).get(name) or {}).get("engine_hash") if path.exists() else None
+
+
+def keep_reference(name: str, rows: list[dict], folder: Path = REFERENCE, kept: tuple = KEPT, on: tuple = (None, None)) -> None:
+    """A kept change's records as the set's reference: the fields KEPT, one line each, no timestamp in the archive; and
+    in KEPT_ON, the engine hash it was kept on and the gate record that kept it (``on``). A set of no question is no
+    reference."""
+    if not rows:
+        raise SystemExit(f"{name}: a set of no question is no reference")
     folder.mkdir(parents=True, exist_ok=True)
-    with open(folder / f"{name}.jsonl.gz", "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9) as sink:
+    written = folder / f"{name}.jsonl.gz.writing"     # written whole beside, then put in place: never half a reference
+    with open(written, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9) as sink:
         for row in rows:
             sink.write((json.dumps({key: row.get(key) for key in kept if key in row}, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8"))
+    os.replace(written, folder / f"{name}.jsonl.gz")
+    path = folder / KEPT_ON
+    held = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    held[name] = {"engine_hash": on[0], "gate": None if on[1] is None else Path(on[1]).as_posix()}
+    path.write_text(json.dumps(held, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+
+
+def keep_generation(keeps: list[tuple], refused: list[str]) -> None:
+    """A run's references as one generation: every set it measured is kept, or none is. ``keeps`` holds each keepable
+    set's keep_reference arguments, ``refused`` each set that cannot be kept. A run that kept messy and not freshdev
+    left references of two engines side by side (the outside review's Y5, 2026-12-15)."""
+    if refused:
+        print(f"NOT kept any reference: a run's references are one generation, and {', '.join(refused)} cannot be kept "
+              f"({len(keeps)} keepable set(s) left as they were)", flush=True)
+        return
+    for name, *rest in keeps:
+        keep_reference(name, *rest)
+        print(f"kept {name}'s reference ({len(rest[0])} questions)", flush=True)
 
 
 class ServedEntry:
@@ -554,17 +596,89 @@ def failure(error: Exception) -> str:
 
 
 def unmeasured(row: dict) -> bool:
-    """A served record that measured nothing: the engine gave no answer, its request raised or was served an error
+    """A record that measured nothing. Served: the engine gave no answer, its request raised or was served an error
     with no mark (a refused database connection is one; engine/tables.py answer_check marks every answer the engine
-    gives). An answer with no rows carries its mark and is the engine's; the retry's failure after an answer is what
-    the person was served, and the retry is not repeatable: both are measured."""
+    gives); an answer with no rows carries its mark and is the engine's; the retry's failure after an answer is what
+    the person was served, and the retry is not repeatable: both are measured. A plain replay's record: a body the
+    recorded answers lack (a miss) or a request that raised (an error)."""
+    if "first" not in row:
+        return row.get("miss") is not None or row.get("error") is not None
     return row.get("first") == ERROR and row.get("level") is None
+
+
+def compare(row: dict, held: dict, name: str) -> None:
+    """A plain replay's record against this run's reference (``held``): its reference label and what differs from it
+    (``differs``), the same for a question asked now and for one a resumed read keeps. A resumed row was compared with
+    the reference of the run that wrote it: compared with nothing, an empty reference read as parity (the outside
+    review's Y5, 2026-12-15)."""
+    theirs = held.get(row["id"])
+    differs = []
+    row.pop("reference_label", None)
+    if theirs is None:
+        differs.append("no reference outcome")
+    else:
+        reference_label = theirs["label"]
+        row["reference_label"] = reference_label
+        if row.get("miss") is None:
+            mine, recorded = row.get("listed_answer") or [], theirs.get("listed_answer") or []
+            if mine != recorded:
+                first = next((i for i, (a, b) in enumerate(zip(mine, recorded)) if a != b), min(len(mine), len(recorded)))
+                differs.append(f"listed answers ({len(mine)} vs {len(recorded)}, first differs at {first})")
+            if row.get("choose_p") != theirs.get("choose_p"):
+                differs.append("choice probabilities")
+            if (row.get("listed_right") or []) != (theirs.get("listed_right") or []):
+                differs.append("listed grades")
+            if row["label"] != reference_label:
+                differs.append(f"label {row['label']} vs {reference_label}")
+            if bool(row.get("error")) != bool(theirs.get("error")):
+                differs.append(f"error {row.get('error')} vs {theirs.get('error')}")
+            if name == "demo" and row.get("convert_to") != theirs.get("convert_to"):
+                differs.append(f"currency {row.get('convert_to')} vs {theirs.get('convert_to')}")
+    row["differs"] = differs
+
+
+# Every label a plain replay writes (label_of), and every outcome a served record holds (served_outcome, failure)
+LABELS = ("right", "wrong", "flagged_right", "flagged_wrong", "asked")
+OUTCOMES = ("answer", "asked", "parts", "error", "refused")
+
+
+def known(rows: list[dict], target: Path) -> list[dict]:
+    """A resumed read's records, each one this runner writes: an id, and a label (plain) or a first and final outcome
+    (served) it knows. A file holding any other is no record of this runner, and nothing of it is kept: rows labelled
+    "bogus" were totalled as parity (the outside review's Y5, 2026-12-15)."""
+    for row in rows:
+        served = "first" in row
+        if not isinstance(row.get("id"), str) or (
+                served and (row.get("first") not in OUTCOMES or row.get("final") not in OUTCOMES)) or (
+                not served and row.get("label") not in LABELS):
+            what = (row.get("first"), row.get("final")) if served else row.get("label")
+            raise SystemExit(f"{target}: {row.get('id')!r} holds {what!r}, which this runner never writes: no record of it is resumed")
+    return rows
+
+
+def tally(counts: dict, row: dict) -> None:
+    """A plain replay's record added to its set's counts: questions, misses, errors, mismatches with the reference,
+    labels (its own and the reference's), each mark's answers and how many are right, the retry's outcomes."""
+    counts["n"] += 1
+    counts["misses"] += row.get("miss") is not None
+    counts["errors"] += row.get("error") is not None
+    counts["mismatches"] += bool(row.get("differs")) and row.get("miss") is None
+    counts["labels"][row["label"]] = counts["labels"].get(row["label"], 0) + 1
+    if row.get("reference_label") is not None:
+        counts["reference_labels"][row["reference_label"]] = counts["reference_labels"].get(row["reference_label"], 0) + 1
+    if row.get("level"):     # each of the four marks: how many answers carry it, and how many of those are right
+        of = counts["levels"].setdefault(row["level"], {"answers": 0, "right": 0})
+        of["answers"] += 1
+        of["right"] += pick_right(row)
+    if "retry" in row:
+        retried = counts.setdefault("retry", {})
+        retried[row["retry"]["outcome"]] = retried.get(row["retry"]["outcome"], 0) + 1
 
 
 def asked_again(rows: list[dict]) -> list[dict]:
     """The rows a resumed read keeps: each question once (its last row), and none that measured nothing (unmeasured):
     a failed request is asked again. A refusal by the upload limits is an answer and is kept. The one rule for every
-    resumed read (--served here, regress/run_frozen.py)."""
+    resumed read (a plain replay and --served here, regress/run_frozen.py)."""
     last: dict = {}
     for row in rows:
         last[row["id"]] = row
@@ -578,14 +692,14 @@ def whole(rows: list[dict], items) -> dict:
     seen = collections.Counter(row["id"] for row in rows)
     errors = sorted(row["id"] for row in rows if unmeasured(row))
     repeated, outside = sum(n > 1 for n in seen.values()), len(set(seen) - ids)
-    return {"whole": not errors and ids <= set(seen) and not repeated and not outside, "errors": len(errors),
+    return {"whole": bool(ids) and not errors and ids <= set(seen) and not repeated and not outside, "errors": len(errors),
             "missing": len(ids - set(seen)), "repeated": repeated, "outside": outside, "error_ids": errors[:50]}
 
 
 def served_run(names: list[str], args, out: Path, replay: Replay, query_replay: QueryReplay) -> dict:
     """--served: every question of ``names`` through ServedEntry, one record each."""
     entry = ServedEntry()
-    totals = {}
+    totals, keeps, refused = {}, [], []
     for name in names:
         items = chosen(items_of(name, args.limit), args.ids)
         held = reference(name)
@@ -593,7 +707,7 @@ def served_run(names: list[str], args, out: Path, replay: Replay, query_replay: 
         measured = []
         if args.resume and target.exists():
             raw = target.read_text(encoding="utf-8")
-            recorded = [json.loads(line) for line in raw.splitlines() if line.strip()]
+            recorded = known([json.loads(line) for line in raw.splitlines() if line.strip()], target)
             measured = asked_again(recorded)
             if len(measured) != len(recorded):     # the file as it was is kept beside, never overwritten
                 prior = target.with_name(f"{target.stem}.{time.strftime('%Y%m%dT%H%M%S')}.prior.jsonl")
@@ -653,9 +767,11 @@ def served_run(names: list[str], args, out: Path, replay: Replay, query_replay: 
                   f"{counts['outside']} outside the set; --resume asks them again", flush=True)
         if args.keep and not counts["whole"]:
             print(f"NOT kept {name}'s served records: a set with an error or a missing question is never kept", flush=True)
+            refused.append(name)
         elif args.keep:
-            keep_reference(name, measured, SERVED_UPLOAD[args.upload] if args.upload else SERVED, SERVED_KEPT)
-            print(f"kept {name}'s served records ({len(measured)} questions)", flush=True)
+            keeps.append((name, measured, SERVED_UPLOAD[args.upload] if args.upload else SERVED, SERVED_KEPT, args.kept_on))
+    if args.keep:
+        keep_generation(keeps, refused)
     return totals
 
 
@@ -815,7 +931,8 @@ def main() -> int:
                         help="only these questions, comma-separated ('FD-0278,FD-0279'): a measurement of them, not parity")
     parser.add_argument("--tag", default="parity")
     parser.add_argument("--threads", type=int, default=4)
-    parser.add_argument("--resume", action="store_true", help="skip questions already recorded (the stock reader's history then differs)")
+    parser.add_argument("--resume", action="store_true", help="skip questions already measured, asking every miss and error again "
+                                                               "(the stock reader's history then differs)")
     parser.add_argument("--upload", nargs="?", const="web", choices=("web", "sidebar"),
                         help="each workbook as a client sends it: the browser importer's CSV of each worksheet (a new measurement, not parity). "
                              "web (default): a workbook file as the web upload reads it; sidebar: as the Sheets sidebar reads it, the tab in view first, eight tabs a read")
@@ -831,11 +948,14 @@ def main() -> int:
     names = args.sets.split(",")
     if any(name not in SETS for name in names):
         raise SystemExit(f"sets are {SETS}")
-    if args.keep and (args.limit or args.resume):
-        raise SystemExit("a reference is a whole set measured in one run: --keep takes neither --limit nor --resume")
+    if args.keep and (args.limit or args.resume or args.ids):
+        raise SystemExit("a reference is a whole set measured in one run: --keep takes no --limit, --ids or --resume")
+    args.kept_on = (None, None)
     if args.keep:     # a change to the engine is kept only by the keep gate (regress/run_public.py gate), never by these sets
         import regress.run_public as public
-        public.check_gate(args.gate, ROOT)
+        folder = (SERVED_UPLOAD[args.upload] if args.upload else SERVED) if args.served else REFERENCE
+        for name in names:
+            args.kept_on = (public.check_gate(args.gate, ROOT, kept_on(name, folder)), args.gate)
     if args.served and ("demo" in names or args.demo_maps):
         raise SystemExit("--served measures the dev sets (the demo gate's served run is tests.test_datasets)")
     if args.upload and "demo" in names:
@@ -853,7 +973,7 @@ def main() -> int:
     llm.DECISIONS_TRANSPORT = replay
     query_replay = None
     if args.retry or args.served:
-        query_replay = QueryReplay(eval_sets.CallStore(RETRY_CALLS, batch))
+        query_replay = QueryReplay(eval_sets.CallStore(RETRY_CALLS, batch), out / "misses", args.record or args.served)
         llm.QUERY_TRANSPORT = query_replay
     if args.served:
         totals = served_run(names, args, out, replay, query_replay)
@@ -862,21 +982,33 @@ def main() -> int:
             print(f"vectors read live: {vectors.read_live}", flush=True)
         return 0 if all(counts["whole"] for counts in totals.values()) else 1
     planner = TableQuery()
-    totals = {}
+    totals, keeps, refused = {}, [], []
     demo = DemoRequests(args.demo_maps) if "demo" in names else None
     for name in names:
         items = chosen(demo_items(args.limit) if name == "demo" else items_of(name, args.limit), args.ids)
         held = reference(name)
         target = out / f"{name}.jsonl"
-        done = set()
-        if args.resume and target.exists():
-            done = {json.loads(line)["id"] for line in target.read_text(encoding="utf-8").splitlines() if line.strip()}
-        counts = {"n": 0, "misses": 0, "errors": 0, "mismatches": 0, "labels": {}, "reference_labels": {}, "levels": {}}
         measured = []
+        if args.resume and target.exists():     # what a resumed read keeps, as --served's (asked_again): a miss or an error is asked again
+            raw = target.read_text(encoding="utf-8")
+            recorded = known([json.loads(line) for line in raw.splitlines() if line.strip()], target)
+            measured = asked_again(recorded)
+            if len(measured) != len(recorded):     # the file as it was is kept beside, never overwritten
+                prior = target.with_name(f"{target.stem}.{time.strftime('%Y%m%dT%H%M%S')}.prior.jsonl")
+                prior.write_bytes(raw.encode("utf-8"))
+                print(f"{name}: {len(recorded) - len(measured)} recorded rows are asked again (misses, errors, repeats); the file as it was: {prior}", flush=True)
+        done = {row["id"] for row in measured}
+        counts = {"n": 0, "misses": 0, "errors": 0, "mismatches": 0, "labels": {}, "reference_labels": {}, "levels": {}}
+        for row in measured:     # a resumed read totals every row of the set, each compared with this run's reference
+            compare(row, held, name)
+            tally(counts, row)
         started = time.time()
         book, tables = None, None
         request = contextlib.ExitStack()
-        with request, open(target, "a" if args.resume else "w", encoding="utf-8", newline="\n") as sink:
+        with request, open(target, "w", encoding="utf-8", newline="\n") as sink:
+            for row in measured:
+                sink.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+            sink.flush()
             for at, item in enumerate(items):
                 if item.id in done:
                     continue
@@ -915,42 +1047,9 @@ def main() -> int:
                     row.update(kind=ERRED, label="asked", error=f"{type(error).__name__}: {str(error)[:160]}", listed_answer=[], choose_p=None, listed_right=[])
                 row["calls"] = sorted(replay.used)     # the calls beside the reading call finish in any order
                 row["seconds"] = round(time.perf_counter() - clock, 3)
-                theirs = held.get(item.id)
-                differs = []
-                if theirs is None:
-                    differs.append("no reference outcome")
-                else:
-                    reference_label = theirs["label"]
-                    row["reference_label"] = reference_label
-                    counts["reference_labels"][reference_label] = counts["reference_labels"].get(reference_label, 0) + 1
-                    if row["miss"] is None:
-                        if row["listed_answer"] != (theirs.get("listed_answer") or []):
-                            mine, recorded = row["listed_answer"], theirs.get("listed_answer") or []
-                            first = next((i for i, (a, b) in enumerate(zip(mine, recorded)) if a != b), min(len(mine), len(recorded)))
-                            differs.append(f"listed answers ({len(mine)} vs {len(recorded)}, first differs at {first})")
-                        if row["choose_p"] != theirs.get("choose_p"):
-                            differs.append("choice probabilities")
-                        if row["listed_right"] != (theirs.get("listed_right") or []):
-                            differs.append("listed grades")
-                        if row["label"] != reference_label:
-                            differs.append(f"label {row['label']} vs {reference_label}")
-                        if bool(row["error"]) != bool(theirs.get("error")):
-                            differs.append(f"error {row['error']} vs {theirs.get('error')}")
-                        if name == "demo" and row.get("convert_to") != theirs.get("convert_to"):
-                            differs.append(f"currency {row.get('convert_to')} vs {theirs.get('convert_to')}")
-                row["differs"] = differs
-                counts["n"] += 1
-                counts["misses"] += row["miss"] is not None
-                counts["errors"] += row["error"] is not None
-                counts["mismatches"] += bool(differs) and row["miss"] is None
-                counts["labels"][row["label"]] = counts["labels"].get(row["label"], 0) + 1
-                if row.get("level"):     # each of the four marks: how many answers carry it, and how many of those are right
-                    of = counts["levels"].setdefault(row["level"], {"answers": 0, "right": 0})
-                    of["answers"] += 1
-                    of["right"] += pick_right(row)
-                if "retry" in row:
-                    retried = counts.setdefault("retry", {})
-                    retried[row["retry"]["outcome"]] = retried.get(row["retry"]["outcome"], 0) + 1
+                compare(row, held, name)
+                differs = row["differs"]
+                tally(counts, row)
                 sink.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
                 sink.flush()
                 measured.append(row)
@@ -961,21 +1060,25 @@ def main() -> int:
                 if (at + 1) % 25 == 0:
                     print(f"{name} {at + 1}/{len(items)} {round(time.time() - started)}s misses {counts['misses']} mismatches {counts['mismatches']}", flush=True)
         counts["seconds"] = round(time.time() - started, 1)
+        read = whole(measured, items)
+        counts.update(whole=read["whole"], missing=read["missing"], repeated=read["repeated"], outside=read["outside"])
         counts["gate"] = gate(measured, held)
         if query_replay is not None:
             counts["retry_tokens_sent"] = list(query_replay.tokens)
         totals[name] = counts
         print(json.dumps({"set": name, **counts}), flush=True)
-        if args.keep and (counts["misses"] or counts["errors"]):     # the sets after it are still measured; this one is run again
+        if args.keep and (counts["misses"] or counts["errors"] or not counts["whole"]):     # the sets after it are still measured; this one is run again
             print(f"NOT kept {name}'s reference: a reference is a whole set measured in one run with no miss and no error "
-                  f"({counts['misses']} misses, {counts['errors']} errors here)", flush=True)
+                  f"({counts['n']} questions, {counts['misses']} misses, {counts['errors']} errors here)", flush=True)
+            refused.append(name)
         elif args.keep:
-            keep_reference(name, measured)
-            print(f"kept {name}'s reference ({len(measured)} questions)", flush=True)
+            keeps.append((name, measured, REFERENCE, KEPT, args.kept_on))
+    if args.keep:
+        keep_generation(keeps, refused)
     (out / f"summary_{'_'.join(names)}.json").write_bytes((json.dumps(totals, indent=1) + "\n").encode("utf-8"))
     if vectors is not None:
         print(f"vectors read live: {vectors.read_live}", flush=True)
-    clean = all(counts["misses"] == 0 and counts["mismatches"] == 0 and counts["errors"] == 0 for counts in totals.values())
+    clean = all(counts["misses"] == 0 and counts["mismatches"] == 0 and counts["errors"] == 0 and counts["whole"] for counts in totals.values())
     print("parity" if clean else "NOT at parity", flush=True)
     return 0 if clean else 1
 

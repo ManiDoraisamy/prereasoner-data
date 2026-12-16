@@ -134,7 +134,13 @@ def test_keeping_changed_engine_files_needs_their_gate_record():
         _git(root, "init", "-q")
         _git(root, "add", ".")
         _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
-        public.check_gate(None, root)     # the engine as HEAD holds it: nothing to judge
+        base = public.engine_hash(root)
+        assert public.check_gate(None, root, base) == base     # a reference kept on these very files: nothing to judge
+        try:     # never kept on them: committed is no exemption
+            public.check_gate(None, root)
+            raise AssertionError("an engine no reference was kept on passed without a gate record")
+        except SystemExit:
+            pass
         (root / "engine" / "rule.py").write_text("RULE = 2\n", encoding="utf-8")
         sets = {name: held(0, 0, 3, 3) for name in (*public.GATE, "judge half")}
         lost = {**sets, "judge half": held(0, 2, 3, 3)}
@@ -148,10 +154,48 @@ def test_keeping_changed_engine_files_needs_their_gate_record():
                 path = root / "gate.json"
                 path.write_text(json.dumps(record), encoding="utf-8")
             try:
-                public.check_gate(path, root)
+                public.check_gate(path, root, base)
                 assert not refused, record
             except SystemExit:
                 assert refused, record
+
+
+def test_a_committed_change_is_gated_as_an_uncommitted_one_is():
+    """The third outside review (2026-12-15): check_gate returned at once when the engine's files equal HEAD's, so a
+    change committed before its keep needed no gate record. A reference is kept on an engine hash: a committed change
+    is refused without the record measured on its files, and kept with it."""
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        (root / "engine").mkdir()
+        (root / "engine" / "rule.py").write_text("RULE = 1\n", encoding="utf-8")
+        _git(root, "init", "-q")
+        _git(root, "add", ".")
+        _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+        base = public.engine_hash(root)
+        (root / "engine" / "rule.py").write_text("RULE = 2\n", encoding="utf-8")
+        _git(root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "change")
+        try:
+            public.check_gate(None, root, base)
+            raise AssertionError("a committed change was kept without its gate record")
+        except SystemExit:
+            pass
+        sets = {name: held(0, 0, 3, 3) for name in (*public.GATE, "judge half")}
+        path = root / "gate.json"
+        path.write_text(json.dumps({"engine_hash": public.engine_hash(root), "verdict": "kept, no accuracy gain claimed", "sets": sets}), encoding="utf-8")
+        assert public.check_gate(path, root, base) == public.engine_hash(root)
+
+
+def test_a_kept_reference_names_the_engine_and_gate_it_was_kept_on():
+    """regress/run_dev_decisions.py keep_reference writes, beside the set, the engine hash and the gate record that kept
+    it (kept.json), which the next keep reads."""
+    from regress import run_dev_decisions as dev
+
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        dev.keep_reference("messy", [{"id": "a", "label": "right"}], folder=root, on=("abc", root / "gate.json"))
+        assert dev.kept_on("messy", root) == "abc" and dev.kept_on("freshdev", root) is None
+        held = json.loads((root / dev.KEPT_ON).read_text(encoding="utf-8"))
+        assert held["messy"]["gate"].endswith("gate.json"), held
 
 
 def _checkout(folder):
@@ -420,7 +464,8 @@ def test_a_record_file_that_differs_from_its_manifest_is_never_judged():
     assert public.gate_verdict({"a": good})["verdict"] == "kept, no accuracy gain claimed"
 
 
-TESTS = [test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins, test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered, test_an_error_is_no_answer_the_rate_can_weigh,
+TESTS = [test_a_committed_change_is_gated_as_an_uncommitted_one_is, test_a_kept_reference_names_the_engine_and_gate_it_was_kept_on,
+         test_a_change_that_wins_no_more_than_it_loses_elsewhere_is_not_kept, test_more_unmarked_wrong_answers_are_not_kept_even_with_more_wins, test_unmarked_wrong_answers_are_weighed_as_a_share_of_the_answered, test_an_error_is_no_answer_the_rate_can_weigh,
          test_a_level_change_is_kept_without_claiming_a_gain, test_an_accuracy_gain_needs_the_sign_test, test_a_set_not_read_whole_keeps_nothing,
          test_the_judge_half_is_counted_from_two_reads, test_a_judge_read_holding_a_served_error_is_not_judged,
          test_keeping_changed_engine_files_needs_their_gate_record, test_churn_is_not_kept,
