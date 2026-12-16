@@ -209,6 +209,26 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   `test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_amounts_product_on_the_sheet`,
   `test_a_column_a_keyed_table_holds_twice_or_another_keyed_table_restates_stands_only_on_its_own_tables_side`,
   `sheet_contract`'s upload-columns and owed-sheet rules.
+- SR20. A reading compared with another line's value or with the keys another table holds (an anchored reading, "a
+  larger amount than Bob's"; an absence, "customers with no Paris order") shows its lines with every column of the
+  upload, as a filtered sheet does, and no sheet that repeats the one it reads: a selection of columns its sheet shows,
+  each as it is, or an ordering of one line, that keeps every line is no sheet (`engine/deterministic/service.py`
+  `_repeats`, rule 4's no-op filter; "1 value", a total's figure selected alone, among them), and a subquery's join of
+  the query's own tables is the query's one combined sheet
+  (`engine/deterministic/lower.py` `shared_entries`). The value crossed onto each line is headed by the condition it
+  was kept by (SR17 for a column the cross carries as it is: "Amount where Customer = 'Bob'" beside each line's
+  Amount), badged as computed, and the cross is named by what it puts beside each line ("beside Amount where Customer =
+  'Bob'"; the client's tab "compared", never "candidate pairs"); an absence is named by the lines it keeps ("whose
+  Customer is on no line where City = 'Paris'"), and a yes/no comparing two lines' cells heads each by its condition
+  ("[Amount where Customer = 'Ann'] > [Amount where Customer = 'Bob']", where it read `value_1 > value_2`). A filter's
+  label reads each column a sheet carries as
+  the request names it, a line's own column left out and a fold spelled as the sheet writes it, and such a figure in
+  brackets: "where Amount > [Amount where Customer = 'Bob'] and (Customer is empty or Customer != 'Bob')". The sheets
+  showed "anchor 1 result", "anchor 1 top results", "anchor 1 value", the one join twice, the lines without City and
+  Currency, two columns headed "Amount" and "where t0___role = 'record' and (t0__c2_n > anchor_1 and ...)" until
+  2026-12-16. `tests/test_connected.py`
+  `test_an_anchored_reading_and_an_absence_keep_the_uploads_columns_in_the_requests_words`,
+  `web/tests/workbook_reference.test.js`.
 
 Registered in `CLAUDE.md`'s ownership map. Demo datasets under `web/public/dataset/` are the
 standing fixtures for this checklist.

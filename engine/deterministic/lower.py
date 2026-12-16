@@ -269,9 +269,9 @@ def lower_select_query(
                for item in query.select):
             raise UnsupportedDeterministicPlan("a share or a size beside a filter on a scalar subquery")
         refs = tuple(dict.fromkeys(_outer_nodes(query, ColumnRef)))
-        names = _unique_identifiers(tuple(f"{ref.table}__{ref.name}" for ref in refs))
+        names = _bound_names(refs)
         bound.update(zip(refs, names, strict=True))
-        views.append(ProjectedView(f"{slug}_rows", views[-1].name, tuple(
+        views.append(ProjectedView(rows_view(slug), views[-1].name, tuple(
             SelectedValue(name, ColumnValue(ref.table, ref.name)) for ref, name in zip(refs, names, strict=True))))
         rows = views[-1].name
         for at, anchor in enumerate(anchors, 1):
@@ -303,6 +303,7 @@ def lower_select_query(
             views.extend(branch.views)
             views.append(AntiJoinView(f"{slug}_absent_{at}", rows, str(branch.output), (MergeKey(bound[term.left], outputs[0]),)))
             rows = views[-1].name
+    views = shared_entries(views)
     if query.where is not None:
         views.append(
             FilteredView(
@@ -872,6 +873,47 @@ def _unique_names(values: Sequence[str]) -> dict[str, str]:
     for value in values:
         result[value] = _next_unique(_identifier(value), used)
     return result
+
+
+def rows_view(slug: str) -> str:
+    """The stage of a filter on a scalar subquery or of an absence that holds the lines the query reads, crossed with
+    each subquery's value or anti-joined with its keys. The own-data trail adds the upload's other columns to it
+    (engine/program/lowering.py _entered): its sheets keep the upload's columns, as every filtered sheet does."""
+    return f"{slug}_rows"
+
+
+def shared_entries(views) -> list:
+    """``views`` with each join of two or more tables that an earlier view joins alike left out, its readers reading
+    that one: a subquery's branch (an anchored reading, an absence) joins the query's tables again, and its sheets
+    showed the one join twice, "combined" and "anchor 1 combined" (2026-12-16). An entry over one table is read by each
+    as it is (AnalysisPlan.inlined_entries): shared, it would be a sheet repeating the upload. Called where a plan's
+    entries are final: here, and by the own-data trail once it has joined its sides (engine/program/lowering.py)."""
+    kept: dict[object, str] = {}
+    renamed: dict[str, str] = {}
+    for view in views:
+        if isinstance(view, CombinedView) and len(view.tables) > 1:
+            renamed.setdefault(view.name, kept.setdefault(replace(view, name="entry"), view.name))
+    renamed = {old: new for old, new in renamed.items() if old != new}
+    if not renamed:
+        return list(views)
+    return [replace(view, **{field: renamed[getattr(view, field)] for field in ("source", "left", "right")
+                             if isinstance(getattr(view, field, None), str) and getattr(view, field) in renamed})
+            for view in views if view.name not in renamed]
+
+
+def _bound_names(refs) -> tuple[str, ...]:
+    """Each column a stage of rows_view projects, under the name the combined sheet gives it (``{table}__{column}``),
+    so its sheets head and badge it as the combined sheet does (engine/tables.py StoreNames reads `_t0__c2_n` as the
+    orders' Amount): ``_identifier`` dropped the store table's leading underscore, and the anchored reading's sheets
+    were headed without their table and labelled "where t0__c2_n > anchor_1" (2026-12-16). A name that is no plain
+    lower-case identifier is made one, as before."""
+    used: set[str] = set()
+    names = []
+    for ref in refs:
+        name = f"{ref.table}__{ref.name}"
+        plain = name.isidentifier() and not keyword.iskeyword(name) and name == name.lower()
+        names.append(_next_unique(name if plain else _identifier(name), used))
+    return tuple(names)
 
 
 def _unique_identifiers(values: Sequence[str]) -> tuple[str, ...]:

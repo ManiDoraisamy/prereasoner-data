@@ -1931,6 +1931,61 @@ def test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_wri
     print("  PASS  a difference and a total across columns are headed by their columns, and no header calls an engine function")
 
 
+def test_an_anchored_reading_and_an_absence_keep_the_uploads_columns_in_the_requests_words() -> None:
+    """"How many orders have a larger amount than Bob's?" crosses Bob's amount onto the lines and keeps those above it.
+    Its sheets kept only the columns the reading reads (the upload's City and Currency dropped), showed three one-value
+    sheets "anchor 1 result", "anchor 1 top results", "anchor 1 value", headed Bob's amount "Amount" beside each line's
+    Amount, and labelled the filter "where t0___role = 'record' and (t0__c2_n > anchor_1 and (t0__c0_f is empty or
+    t0__c0_f != 'bob'))"; the absence's sheets did the same, "held 1 result" among them (2026-12-16). The lines keep
+    every column of the upload, a selection or ordering that repeats its sheet is none, Bob's amount is headed by the
+    condition it was kept by and the filter names it so in brackets, the cross is named by what it puts beside each
+    line, and the one join is shown once. The absence's result keeps the customers' Tier and its step is named by the
+    lines it keeps; a yes/no comparing two lines' cells heads each by the condition it was kept by."""
+    from engine.program.language import Absent, Agg, Check, Col, CompareLine, Equals, Show
+    from engine.program.lowering import owed
+    from engine.program.names import COUNT, GT, VERSUS
+    from tests.test_datasets import _header, sheet_contract
+
+    _key, _plain, _connected_key, connected = _connected()
+    catalog = connected.catalog
+    names = _names(catalog)
+    amount, customer, city = (Col("t0", names.index(name)) for name in ("Amount", "Customer", "City"))
+    tier = Col("t0", names.index(f"Customer{ARROW}Tier"))
+    bob = "Amount where Customer = 'Bob'"
+    for program, joined, label in (
+            (Agg(COUNT, None, "t0", (CompareLine(amount, GT, customer, "bob"),)), False,
+             f"where Amount > [{bob}] and (Customer is empty or Customer != 'Bob')"),
+            (Agg(COUNT, None, "t0", (CompareLine(amount, GT, customer, "bob"), Equals(tier, "gold"))), True,
+             f"where Amount > [{bob}] and (Customer is empty or Customer != 'Bob') and Tier = 'Gold'")):
+        views = _trail_record(catalog, program)["views"]
+        served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+        assert sheet_contract(served, [ORDERS, CUSTOMERS]) == [], sheet_contract(served, [ORDERS, CUSTOMERS])
+        assert [view["op"] for view in views] == [*(["join"] if joined else []), "filter", "cross", "filter", "group_agg"], \
+            [(view["op"], view["label"]) for view in views]
+        crossed = next(view for view in views if view["op"] == "cross")
+        heads = [_header(column, badge)[1] for column, badge in zip(crossed["columns"], crossed["column_provenance"])]
+        assert {"Customer", "City", "Amount", "Currency"} <= set(heads) and heads[-1] == bob, heads
+        assert crossed["label"] == f"beside {bob}", crossed["label"]
+        assert crossed["column_provenance"][-1]["kind"] == "derived", crossed["column_provenance"][-1]
+        assert next(view for view in views if view["op"] == "filter" and view["inputs"] == [f"t_{crossed['logical_name']}"])["label"] == label
+    key = Col("t1", 0)
+    views = _trail_record(catalog, Show("t1", (key,), (), listing=True, absent=Absent(key, customer, (Equals(city, "paris"),))))["views"]
+    absent = next(view for view in views if view["op"] == "anti_join")
+    assert [_header(column, badge)[1] for column, badge in zip(absent["columns"], absent["column_provenance"])] == ["Customer", "Tier"], absent["columns"]
+    assert absent["label"] == "whose Customer is on no line where City = 'Paris' and Customer is not empty", absent["label"]
+    assert not any(view["op"] == "select" and not view["is_output"] for view in views), [(view["op"], view["label"]) for view in views]
+    # a yes/no comparing two lines' cells: each headed by the condition it was kept by, where it read `value_1 > value_2`
+    # (U1b's count: 15 of 742 served dev answers), and no "1 value" or "2 value" sheet selecting a figure as it is
+    ann = Check(VERSUS, Show("t0", (amount,), (Equals(customer, "ann"),)), GT, right=Show("t0", (amount,), (Equals(customer, "bob"),)))
+    views = _trail_record(catalog, ann)["views"]
+    served = {"views": views, "deterministic": {"owed": owed(ann, catalog)}}
+    assert sheet_contract(served, [ORDERS, CUSTOMERS]) == [], sheet_contract(served, [ORDERS, CUSTOMERS])
+    assert [view["op"] for view in views] == ["filter", "filter", "cross", "convert", "select"], [(view["op"], view["label"]) for view in views]
+    assert next(view for view in views if view["op"] == "convert")["columns"][-1] == \
+        "[Amount where Customer = 'Ann'] > [Amount where Customer = 'Bob']", views
+    print("  PASS  an anchored reading and an absence keep the upload's columns, in the request's words")
+
+
 def test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them() -> None:
     """A share crosses two totals onto one sheet: "What share of the total amount comes from Paris?" showed Paris's
     total and the whole's both headed "SUM(Amount)" once the cross carried its inputs' headers (the dataset suite,
@@ -2190,6 +2245,7 @@ TESTS = [
          test_a_column_a_keyed_table_holds_twice_or_another_keyed_table_restates_stands_only_on_its_own_tables_side,
          test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them,
          test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
+         test_an_anchored_reading_and_an_absence_keep_the_uploads_columns_in_the_requests_words,
          test_a_served_total_is_recomputed_by_what_its_column_computes,
          test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads,
          test_the_returned_workbook_still_matches_the_execution,

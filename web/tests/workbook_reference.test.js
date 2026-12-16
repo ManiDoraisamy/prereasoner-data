@@ -586,6 +586,16 @@ vm.runInContext(turnRendererSource, context, {filename: 'turn-renderer.js'});
   assert.strictEqual(R.stepDescription(commission), 'Calculated a new value for each row from the columns before it.');
   assert.strictEqual(R.stepDescription({op: 'join', label: 'combined'}), 'Combined your tables into one table.');
   assert.strictEqual(R.stepDescription({op: 'join', label: 'join orders + tier'}), 'Combined orders and tier into one table.');
+  // A cross of one line onto each line is named by what it puts beside them, not as candidate pairs (2026-12-16);
+  // a cross of two ranked branches still is.
+  const beside = {op: 'cross', label: "beside Amount where Customer = 'Bob'"};
+  assert.strictEqual(R.stepLabel(beside), 'compared');
+  assert.strictEqual(R.stepDescription(beside), "Put Amount where Customer = 'Bob' beside each row.");
+  assert.strictEqual(R.stepLabel({op: 'cross', label: 'candidate pairs'}), 'candidate pairs');
+  assert.strictEqual(R.stepDescription({op: 'cross', label: 'candidate pairs'}), 'Built every candidate pair from the two ranked branches.');
+  assert.strictEqual(R.stepDescription({op: 'anti_join', label: "whose Customer is on no line where City = 'Paris'"}),
+    "Kept the rows whose Customer is on no line where City = 'Paris'.");
+  assert.strictEqual(R.stepDescription({op: 'anti_join', label: 'not yet matched'}), 'Removed pairs already present in the evidence branch.');
   // One extreme is named as such; only a step computing both is "extremes".
   assert.deepStrictEqual(['SELECT MAX(cost) FROM a', 'SELECT MIN(cost) FROM a', 'SELECT MIN(cost), MAX(cost) FROM a']
     .map(sql => R.stepLabel({op: 'group_agg', sql: sql, label: 'total'})), ['highest', 'lowest', 'extremes']);

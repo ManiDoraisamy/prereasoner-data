@@ -9,6 +9,7 @@ import re
 from dataclasses import fields, is_dataclass, replace
 
 from engine.deterministic import AnalysisPlan, lower_calculation, lower_select_query
+from engine.deterministic.lower import rows_view, shared_entries
 from engine.program.catalog import Catalog
 from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed, columns_of)
 from engine.program.names import AFTER, ANY, FIRST, DEVIATION, IS, MEDIAN, SAME, ANYWHERE, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, EQ, EVERY, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, NO, OVER, PLUS, STARTS, SUM, TIMES, TIE_DOWN, TIE_UP
@@ -638,7 +639,7 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
     """``plan`` with store table ``store`` entered as trail describes, every stage that read a column the request's links
     reach reading it from its side, and a converted amount from the calculated sheet."""
     from engine.deterministic.plan import (BinaryValue, CalculatedView, ColumnSpec, ColumnValue, CombinedView, EnrichedView, Enrichment, FilteredView,
-                                           PredicateValue, RelationshipSpec, SelectedValue, TableSpec, ViewValue)
+                                           PredicateValue, ProjectedView, RelationshipSpec, SelectedValue, TableSpec, ViewValue)
 
     table_id = table_id_of(store)
     table = catalog.table(table_id)
@@ -747,10 +748,11 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
         taken.add(name)
         return name
 
+    if held_parts:
+        views = shared_entries([replace(view, tables=(*view.tables, *held_parts)) if isinstance(view, CombinedView) and store in view.tables
+                                else view for view in views])
     for entry in [view for view in views if isinstance(view, CombinedView) and store in view.tables]:
         base = entry.name.removesuffix("_combined")
-        if held_parts:
-            views[views.index(entry)] = entry = replace(entry, tables=(*entry.tables, *held_parts))
         stages, last = [], entry.name
         if LOOKUP in parts:
             stages.append(EnrichedView(named(base, LOOKUP), last, (Enrichment(trail_table(table_id, LOOKUP), store, ("trail_lookup",)),)))
@@ -780,6 +782,13 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
             return replace(view, **changed) if changed else view
 
         views = [fed(view, entry.name, last) if view in consumers else view for view in views]
+        # the lines a filter on another line's value or an absence reads hold every column this sheet shows, not only
+        # those the question reads: the anchored reading's sheets dropped the upload's City and Currency (2026-12-16)
+        shown_columns = [*((store, text_column(position)) for position in own),
+                         *((trail_table(table_id, part), text_column(position)) for part, positions in shown.items() for position in positions),
+                         *((trail_table(table_id, RATES), name) for position in converted for name in (rate_column(position), rate_day_column(position)))]
+        views = [_holding(view, shown_columns, [f"{store}__{number_column(position)}" for position in converted])
+                 if view.name == rows_view(base) and isinstance(view, ProjectedView) else view for view in views]
         at = views.index(entry) + 1
         views[at:at] = stages
         if after is not None:
@@ -788,6 +797,18 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
             views = [fed(view, fed_after.name, calculated.name) if view in later else view for view in views]
             views.insert(views.index(fed_after) + 1, calculated)
     return replace(plan, tables=(*specs, *sides), views=tuple(_in_tab_order(views, shared)))
+
+
+def _holding(view, columns, computed):
+    """``view``, the stage of an anchored reading or an absence that holds the lines it reads (lower.py rows_view), with
+    every store ``columns`` (table, column) and ``computed`` value (a converted amount the calculated sheet holds) it
+    lacks, each under its combined-sheet name."""
+    from engine.deterministic.plan import ColumnValue, SelectedValue, ViewValue
+
+    held = {value.name for value in view.values}
+    added = [SelectedValue(f"{table}__{column}", ColumnValue(table, column)) for table, column in columns if f"{table}__{column}" not in held]
+    added += [SelectedValue(name, ViewValue(name)) for name in computed if name not in held]
+    return replace(view, values=(*view.values, *added)) if added else view
 
 
 def _in_tab_order(views: list, stems: set[str]) -> list:

@@ -7,7 +7,7 @@ import re
 from copy import deepcopy
 from decimal import Decimal
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields, is_dataclass, replace
 from datetime import date, datetime
 from pathlib import Path
 
@@ -268,6 +268,11 @@ RECORD_LINES = 50
 # The label of a filter that keeps a sheet's records and leaves its total and heading lines out: the store's, no
 # condition the person stated (tests/test_datasets.py sheet_contract counts the filters a reading owes without it)
 RECORD_GUARD = "where the line is a record of the sheet, not a total or heading line"
+# The label of a cross that puts one line's figures beside each line of another sheet: "beside Amount where Customer =
+# 'Bob'" (web/public/lib/turn-renderer.js names its step by it)
+BESIDE = "beside "
+# The label of an absence: "whose Customer is on no line where City = 'Paris'" (the client describes the step by it)
+WHOSE = "whose "
 _SHEET_FUNCTIONS = {"SUM": "SUM", "AVG": "AVERAGE", "MIN": "MIN", "MAX": "MAX", "MEDIAN": "MEDIAN", "STDEV": "STDEV", "COUNT": "COUNT"}
 
 
@@ -287,6 +292,12 @@ def _kept_by(name, stages, wheres) -> list[str]:
         pending.extend(read for read in (getattr(view, "source", None), getattr(view, "left", None),
                                          getattr(view, "right", None)) if read)
     return list(dict.fromkeys(reversed(kept)))
+
+
+def _named(carried, names) -> dict[str, str]:
+    """{a stage's column -> the request's name of the store column it carries}, a line's own column left out."""
+    return {column: names.column(*held) for column, held in carried.items()
+            if not names.line_column(*held) and names.column(*held)}
 
 
 def _formulas(stages, labels, names, carried, shapes=None, sections=None, wheres=None) -> dict[str, dict[str, str | None]]:
@@ -316,8 +327,13 @@ def _formulas(stages, labels, names, carried, shapes=None, sections=None, wheres
         if isinstance(view, (CrossView, AntiJoinView)):
             held = _merged(view, out, shapes or {})
             if isinstance(view, CrossView):
-                left, right = out.get(view.left, {}), _merged(view, {view.right: out.get(view.right, {})}, shapes or {})
-                alike = {formula for formula in left.values() if formula} & {formula for formula in right.values() if formula}
+                # each side's figures by their heads: its formulas, and the store columns it carries as it is, named as
+                # the request names them (an anchored reading's Amount beside Bob's, both the orders' Amount: the
+                # cross headed both "Amount", 2026-12-16)
+                left = {**_named(carried.get(view.left, {}), names), **{name: formula for name, formula in out.get(view.left, {}).items() if formula}}
+                right = _merged(view, {view.right: {**_named(carried.get(view.right, {}), names),
+                                                    **{name: formula for name, formula in out.get(view.right, {}).items() if formula}}}, shapes or {})
+                alike = set(left.values()) & set(right.values())
                 kept = {side: _kept_by(side, stages, wheres or {}) for side in (view.left, view.right)}
                 for side, other, figures in ((view.left, view.right, left), (view.right, view.left, right)):
                     own = [where for where in kept[side] if where not in kept[other]]
@@ -458,7 +474,7 @@ def _row_selection(predicate, names):
     return None
 
 
-def _condition(predicate, labels, references, names=None):
+def _condition(predicate, labels, references, names=None, heads=None):
     """A filter's predicate as its step label names it (docs/SHEETS_AS_REASONING.md, step 4 and rule 5):
     "country = 'France'" where the program compares the stored Q142. Only a value compared with a
     reference column is shown as a label; an uploaded 'Q1' stays 'Q1'. ``names`` (the own-data path's,
@@ -466,9 +482,12 @@ def _condition(predicate, labels, references, names=None):
     c3_f), a fold it is compared with is spelled as the sheet writes it, and a condition on a line's own column
     ("_role = 'record'") is left out: it is the store's, not the person's ("" when nothing else is left)."""
     if isinstance(predicate, JunctionValue):
+        # a junction of the same operator reads as its parts ("A and B and C"): left by a line's own column, an
+        # anchored reading's condition read "where (Amount > [...] and (...))" (2026-12-16)
         parts = [part for part in (
-            f"({_condition(child, labels, references, names)})" if isinstance(child, JunctionValue)
-            else _condition(child, labels, references, names)
+            f"({_condition(child, labels, references, names, heads)})"
+            if isinstance(child, JunctionValue) and child.operator.upper() != predicate.operator.upper()
+            else _condition(child, labels, references, names, heads)
             for child in predicate.predicates
             if not _line_condition(child, names)
         ) if part not in ("", "()")]
@@ -486,11 +505,57 @@ def _condition(predicate, labels, references, names=None):
         left = _operand(predicate.left)
         reading = names.reading(left.table, left.column) if names is not None and isinstance(left, ColumnValue) else None
         if reading is not None:
-            return f"{_term(predicate.left, labels, names)} is {'' if filled else 'not '}{reading}"
-        return f"{_term(predicate.left, labels, names)} is {'not ' if filled else ''}empty"
+            return f"{_term(predicate.left, labels, names, heads)} is {'' if filled else 'not '}{reading}"
+        return f"{_term(predicate.left, labels, names, heads)} is {'not ' if filled else ''}empty"
     shown = labels if (_names_reference(predicate.left, references)
                        or _names_reference(predicate.right, references)) else _spelled(predicate, names)
-    return f"{_term(predicate.left, shown, names)} {predicate.operator} {_term(predicate.right, shown, names)}"
+    return f"{_term(predicate.left, shown, names, heads)} {predicate.operator} {_term(predicate.right, shown, names, heads)}"
+
+
+def _resolved(node, carried, references, heads):
+    """``node`` with each figure that carries a store column as it is (``carried``: a stage's column -> (store table,
+    store column)) read as that column, so a label names it as the request does, spells the folds it is compared with
+    and leaves a line's own column out (``_condition``): a filter on an anchored reading's lines read
+    "where t0___role = 'record' and (t0__c2_n > anchor_1 ...)" (2026-12-16). A reference column stays as it is (its
+    entities are labelled by name), and so does a figure a sheet heads otherwise (``heads``: one a cross heads by the
+    conditions it was kept by)."""
+    if isinstance(node, ViewValue):
+        held = carried.get(node.name)
+        return ColumnValue(*held) if held is not None and node.name not in references and node.name not in heads else node
+    if is_dataclass(node) and not isinstance(node, type):
+        changed = {}
+        for item in fields(node):
+            value = getattr(node, item.name)
+            moved = _resolved(value, carried, references, heads)
+            if moved is not value:
+                changed[item.name] = moved
+        return replace(node, **changed) if changed else node
+    if isinstance(node, tuple):
+        moved = tuple(_resolved(item, carried, references, heads) for item in node)
+        return moved if any(new is not old for new, old in zip(moved, node)) else node
+    return node
+
+
+def _repeats(stages, shapes, output_index, counts) -> set[str]:
+    """The selections and orderings that would repeat the sheet they read: no sheet (docs/SHEETS_AS_REASONING.md rule
+    4's no-op filter, for the stages an anchored reading or an absence adds, engine/deterministic/lower.py rows_view):
+    a stage before the output that holds every line of that sheet (``counts``: a stage -> its lines and those of the
+    sheet it reads), a selection of only columns that sheet shows (``shapes``: a stage -> its columns) or its tables
+    hold, each as it is ("1 value", a total's one figure selected), an ordering of at most one line. Its readers read
+    the sheet it reads."""
+    out = set()
+    for index, view in enumerate(stages):
+        if index == output_index or not isinstance(view, (ProjectedView, SortedView)):
+            continue
+        if isinstance(view, ProjectedView) and not all(
+                isinstance(item.value, ColumnValue) or isinstance(item.value, ViewValue) and item.value.name in shapes.get(view.source, ())
+                for item in view.values):
+            continue     # each a column a table the sheet reads holds, or one of the sheet's own columns as it is
+        own, read = counts(view)
+        if own != read or isinstance(view, SortedView) and (read is None or read > 1):
+            continue
+        out.add(view.name)
+    return out
 
 
 @dataclass(frozen=True)
@@ -582,11 +647,18 @@ class ExecutionResult:
         named as the request names it."""
         inputs = self.emission.python.manifest["view_inputs"]
         out: list[str] = []
+
+        def read(name):
+            if name in self.unshown:
+                for held in inputs[name]:
+                    read(held)
+                return
+            shown = self.names.table_name(name) if self.names is not None else name
+            if shown not in out:
+                out.append(shown)
+
         for name in inputs[step]:
-            for read in (inputs[name] if name in self.unshown else [name]):
-                shown = self.names.table_name(read) if self.names is not None else read
-                if shown not in out:
-                    out.append(shown)
+            read(name)
         return out
 
     def output_rows(self) -> tuple[dict[str, object], ...]:
@@ -618,8 +690,8 @@ class ExecutionResult:
                            or not (column in carried and self.names.line_column(*carried[column]))
                            and not (column in formulas and formulas[column] is None)]
             headers = [column if column in (stored or {}) or self.names is None else
-                       (self.names.column(*carried[column]) or column) if column in carried else formulas.get(column, column)
-                       for column in columns]
+                       (formulas.get(column) or self.names.column(*carried[column]) or column) if column in carried
+                       else formulas.get(column, column) for column in columns]
             shown_as[step] = dict(zip(columns, headers))
             if step in self.unshown:
                 if step in self.step_labels:
@@ -662,6 +734,8 @@ class ExecutionResult:
                 provenance = []
                 for column, header in zip(columns, headers):
                     held = (stored or {}).get(column) or carried.get(column)
+                    if column not in (stored or {}) and column in carried and header != self.names.column(*carried[column]):
+                        held = None      # a store column a cross heads by the conditions it was kept by: a figure computed
                     badge = self.names.provenance(*held) if held is not None else None
                     if badge is None:
                         badge = badges.setdefault(column, {"kind": "derived", "source": "Prereasoner", "column": header, "operation": op, "measure": True})
@@ -906,44 +980,82 @@ class DeterministicAnalysis:
             if entities:
                 with request_timing.span("deterministic_labels"):
                     labels = dict(self.labels(entities))
-        step_labels = {}
-        wheres: dict[str, str] = {}      # a filter -> the condition it keeps lines by, for figures a cross heads alike
-        unshown = set()
+        shapes = self.plan.view_columns()
+        sections = {view: section.label for section in self.plan.sections for view in section.views}
+        carried = _carried(stages, self.names, shapes) if self.names is not None else {}
         at = {view.name: index for index, view in enumerate(stages)}
-        for view in filters:
-            if at[view.name] != output_index and len(view_rows[at[view.name]]) == self._lines(view.source, at, view_rows, bind, schema_map):
-                # docs/SHEETS_AS_REASONING.md row 4: a filtered sheet appears when lines are dropped; one that drops
-                # none would repeat the sheet before it (the outside review of U1, 2026-12-15). The record keeps its
-                # condition (``kept_whole``): the contract holds it against every line it read.
-                unshown.add(view.name)
-                condition = _condition(view.predicate, labels, reference[view.source], self.names)
+        unshown = {view.name for view in filters
+                   if at[view.name] != output_index and len(view_rows[at[view.name]]) == self._lines(view.source, at, view_rows, bind, schema_map)}
+        # docs/SHEETS_AS_REASONING.md row 4: a filtered sheet appears when lines are dropped; one that drops none would
+        # repeat the sheet before it (the outside review of U1, 2026-12-15). The record keeps its condition
+        # (``kept_whole``): the contract holds it against every line it read. So does a selection or an ordering that
+        # holds every line of the sheet it reads and only columns that sheet shows (_repeats): an anchored reading's
+        # lines before Bob's amount is crossed in, its one value selected and ranked first (2026-12-16).
+        if self.names is not None:      # the own-data path's sheets, as _carried and _formulas
+            unshown |= _repeats(stages, shapes, output_index, lambda view: (
+                len(view_rows[at[view.name]]), self._lines(view.source, at, view_rows, bind, schema_map)))
+
+        def labelled(formulas):
+            """Each filter's step label, and the condition each that drops lines keeps them by (``wheres``): its
+            predicate read through the columns its input carries (a line's own column left out, a fold spelled), a
+            figure an earlier sheet heads otherwise by that head in brackets (``formulas``)."""
+            step_labels, wheres = {}, {}
+            for view in filters:
+                source = carried.get(view.source, {})
+                heads = {name: head for name, head in (formulas.get(view.source) or {}).items()
+                         if head and (name not in source or head != self.names.column(*source[name]))}
+                predicate = _resolved(view.predicate, source, reference[view.source], heads)
+                condition = _condition(predicate, labels, reference[view.source], self.names, heads)
+                if view.name in unshown:
+                    if condition:
+                        step_labels[view.name] = "where " + condition
+                    continue
                 if condition:
-                    step_labels[view.name] = "where " + condition
-                continue
-            condition = _condition(view.predicate, labels, reference[view.source], self.names)
-            if condition:
-                wheres[view.name] = "where " + condition
-            lines = [_operand(side) for comparison in _comparisons(view.predicate) if _line_condition(comparison, self.names)
-                     for side in (comparison.left, comparison.right) if isinstance(_operand(side), ColumnValue)]
-            kept = all(self.names.records_only(column.table) for column in lines)
-            if condition:
-                step_labels[view.name] = "where " + condition + (
-                    "" if not lines or kept else " (the sheet's total and heading lines left out)")
-            else:
-                # The no-op check above has already removed filters that retained every row.
-                # A filter that changed cardinality must remain in the chain, whatever its predicate.
-                step_labels[view.name] = RECORD_GUARD
+                    wheres[view.name] = "where " + condition
+                lines = [_operand(side) for comparison in _comparisons(predicate) if _line_condition(comparison, self.names)
+                         for side in (comparison.left, comparison.right) if isinstance(_operand(side), ColumnValue)]
+                kept = all(self.names.records_only(column.table) for column in lines)
+                if condition:
+                    step_labels[view.name] = "where " + condition + (
+                        "" if not lines or kept else " (the sheet's total and heading lines left out)")
+                else:
+                    # The no-op check above has already removed filters that retained every row.
+                    # A filter that changed cardinality must remain in the chain, whatever its predicate.
+                    step_labels[view.name] = RECORD_GUARD
+            return step_labels, wheres
+
+        step_labels, wheres = labelled({})
+        formulas = _formulas(stages, labels, self.names, carried, shapes, sections, wheres) if self.names is not None else {}
+        if self.names is not None:      # a condition on a figure a cross heads by the conditions it was kept by
+            step_labels, again = labelled(formulas)
+            if again != wheres:
+                wheres = again
+                formulas = _formulas(stages, labels, self.names, carried, shapes, sections, wheres)
         if self.names is not None:
             for view in stages:
+                # a cross of one line onto each line of another sheet (an anchored reading's Bob's amount, a share's
+                # whole) names what it puts beside them, as the sheet heads it: it read "candidate pairs" (2026-12-16)
+                if isinstance(view, CrossView) and self._lines(view.right, at, view_rows, bind, schema_map) == 1:
+                    left = set(shapes.get(view.left, ()))
+                    heads = [formulas.get(view.name, {}).get(column) or self.names.column(*carried.get(view.name, {})[column])
+                             if column in carried.get(view.name, {}) else formulas.get(view.name, {}).get(column)
+                             for column in (view.right_prefix + name if name in left else name for name in shapes.get(view.right, ()))]
+                    if heads and all(heads):
+                        step_labels[view.name] = BESIDE + ", ".join(dict.fromkeys(heads))
+                # an absence names the lines it keeps: those whose key no line the other branch keeps holds ("whose
+                # Customer is on no line where City = 'Paris'"); it was described as removing "pairs already present in
+                # the evidence branch" (2026-12-16)
+                if isinstance(view, AntiJoinView):
+                    keys = [self.names.column(*carried.get(view.left, {})[key.left]) if key.left in carried.get(view.left, {}) else None
+                            for key in view.keys]
+                    kept = [where for where in _kept_by(view.right, stages, wheres) if where not in _kept_by(view.left, stages, wheres)]
+                    if keys and all(keys) and kept:
+                        step_labels[view.name] = f"{WHOSE}{', '.join(keys)} {'is' if len(keys) == 1 else 'are'} on no line {' '.join(kept)}"
                 if isinstance(view, EnrichedView):
                     target = view.enrichments[0].target_table
                     label = self.names.lookup_label(target, [column.name for column in self.plan.table(target).columns])
                     if label is not None:
                         step_labels[view.name] = label
-        shapes = self.plan.view_columns()
-        sections = {view: section.label for section in self.plan.sections for view in section.views}
-        carried = _carried(stages, self.names, shapes) if self.names is not None else {}
-        formulas = _formulas(stages, labels, self.names, carried, shapes, sections, wheres) if self.names is not None else {}
         return ExecutionResult(
             selected,
             rows,

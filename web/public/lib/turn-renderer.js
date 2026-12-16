@@ -199,6 +199,9 @@
     // The own-data trail's lookup of each line's exchange rate is its own sheet beside the lookup of what the
     // request's links reach; both read "reference lookup" (owner, 2026-12-15: "and then the Forex lookup").
     if (op === 'world_join' && /(^|_)rates$/.test(String(view.logical_name || ''))) return 'exchange rates';
+    // A cross of one line onto each line of another sheet is no set of candidate pairs: the engine labels it by what
+    // it puts beside them ("beside Amount where Customer = 'Bob'", engine/deterministic/service.py BESIDE), 2026-12-16
+    if (op === 'cross' && /^beside /.test(String(view.label || ''))) return 'compared';
     return STEP_NAMES[op] || (view && view.label) || op || '';
   }
 
@@ -266,6 +269,9 @@
         highest: 'Found the highest value.', lowest: 'Found the lowest value.',
         extremes: 'Found the highest and lowest values.'}[stepLabel(view)] || 'Added up the values to get the total.';
     }
+    if (op === 'cross' && /^beside /.test(label)) return 'Put ' + label.slice('beside '.length) + ' beside each row.';
+    // an absence keeps the rows whose key no line of the other branch holds (engine/deterministic/service.py WHOSE)
+    if (op === 'anti_join' && /^whose /.test(label)) return 'Kept the rows ' + label + '.';
     var sentences = {topn: 'Kept just the top-ranked results.', select: 'Kept the columns the answer needs.',
       cross: 'Built every candidate pair from the two ranked branches.',
       anti_join: 'Removed pairs already present in the evidence branch.', sort: 'Sorted the results in order.',
