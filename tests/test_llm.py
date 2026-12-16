@@ -468,7 +468,7 @@ def test_a_model_id_that_answers_404_now_and_then_is_asked_again_at_once():
     failed its question (tests.test_scale failed twice on "Decisions call failed (404)"). A 404 is sent again at once,
     without a pause, up to DECISIONS_404_RESENDS sends of its own beside the call's attempts: four 404s in a row answer,
     a 503 among them still waits its pause and spends an attempt, and an id that answers 404 every time fails after
-    nine sends and no wait."""
+    25 sends and no wait."""
     replies, pauses, sent = [], [], []
 
     def send(url, payload, headers, timeout):
@@ -484,14 +484,14 @@ def test_a_model_id_that_answers_404_now_and_then_is_asked_again_at_once():
             replies[:], pauses[:], sent[:] = [*before, answer], [], []
             assert llm._post_developer("https://example.invalid", b"{}", 5.0, llm.DECISIONS_ATTEMPTS, "Decisions") == {"ok": True}
             assert len(sent) == sends and pauses == waited, (before, sent, pauses)
-        replies[:], pauses[:], sent[:] = [not_found] * 20, [], []
+        replies[:], pauses[:], sent[:] = [not_found] * 40, [], []
         try:
             llm._post_developer("https://example.invalid", b"{}", 5.0, llm.DECISIONS_ATTEMPTS, "Decisions")
         except llm.LLMUnavailable as error:
             assert str(error) == "Decisions call failed (404)", error
         else:
             raise AssertionError("an id that answers 404 on every send returned an answer")
-        assert len(sent) == 1 + llm.DECISIONS_404_RESENDS == 9 and pauses == [], (len(sent), pauses)
+        assert len(sent) == 1 + llm.DECISIONS_404_RESENDS == 25 and pauses == [], (len(sent), pauses)
 
 
 def test_external_calls_share_the_request_deadline():

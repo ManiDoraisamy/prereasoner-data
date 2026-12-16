@@ -95,12 +95,14 @@ DECISIONS_ATTEMPTS = 4
 DECISIONS_RETRY_STATUS_CODES = (408, 429, 500, 502, 503, 504)
 # A model id the endpoint serves answers 404 "Requested model not found" on some calls and 200 on the next
 # (gemini-decision-2-eap, 2026-12-16 from 10:14 UTC: 3 of 30 calls at 10:18, 13 of 40 on one kept connection and 20 of 40
-# on fresh ones at 10:27; a call after a 404 fails about as often as any). Unretried, each failed its question, and a
-# question makes four to six calls. A routing miss, not a load: sent again at once, up to DECISIONS_404_RESENDS sends
-# beyond DECISIONS_ATTEMPTS (at 50% a call then fails 0.2% of the time, about 1% of questions; four attempts left 6.3%
-# and up to a third), so an id truly gone fails after nine quick calls.
+# on fresh ones at 10:27, 1 to 6 of 10 in each round to 10:53; a call after a 404 fails about as often as any).
+# Unretried, each failed its question, and a question makes four to six calls. A routing miss, not a load: sent again at
+# once, up to DECISIONS_404_RESENDS sends beyond DECISIONS_ATTEMPTS. Eight resends (nine sends) still failed two live
+# suites of the release build at that rate (a suite makes hundreds of calls); 25 sends fail a call 3 times in a million
+# at 60%, 0.4% at 80%, adding about 0.6 s to a call at 60%, and an id truly gone fails after about 10 s, within the
+# request's time (remaining()).
 DECISIONS_RESENT_AT_ONCE = (404,)
-DECISIONS_404_RESENDS = 8
+DECISIONS_404_RESENDS = 24
 # Connections to the Developer API kept open between calls, at most this many a host: a question makes four to six
 # calls in three or four rounds, and each opened its own connection (a TLS handshake each) through urlopen.
 KEPT_CONNECTIONS = 8
