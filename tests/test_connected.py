@@ -1944,6 +1944,29 @@ def test_a_keyed_tables_own_column_that_keys_a_third_table_stands_on_its_own_tab
     tier, key = heads.index("customers:Tier"), heads.index("tiers:Tier")
     assert [row[key] for row in rows] == [row[tier] for row in rows] == ["Gold", "Silver", "Gold", "Bronze", "Gold"], rows
     assert broken == [] and sorted(map(tuple, answer)) == [("0", 3000), ("10", 2110), ("5", 50)], (broken, answer)
+    # damaged: an order beside another customer's line that agrees on every column the reading reads, on every sheet, so
+    # each sheet reads the one before and each side is a line of its table; the contract reads the side's key against the
+    # order's own key (the Accuracy review's S1 and S2, 2026-12-16: both passed with no message)
+    import copy
+
+    def beside(program, order, line):
+        views = _trail_record(catalog, program)["views"]
+        served = copy.deepcopy({"views": views, "deterministic": {"owed": owed(program, catalog)}})
+        for view in served["views"]:
+            shown = [":".join(_header(name, badge)) for name, badge in zip(view["columns"], view.get("column_provenance") or [])]
+            if "orders:Customer" not in shown:
+                continue
+            for row in view["rows"]:
+                if row[shown.index("orders:Customer")] == order:
+                    for head, cell in zip(customers_whole, line):
+                        if head in shown:
+                            row[shown.index(head)] = cell
+        return sheet_contract(served, tables)
+
+    broken = beside(Breakdown(SUM, Col("t0", 2), "t0", (Col("t0", at[f"Customer{ARROW}Region"]),)), "Ann", ["Di", "Bronze", "North"])
+    assert any("'Customer' reads 'Di' on a line whose 'Customer' is 'Ann'" in message for message in broken), broken
+    broken = beside(Breakdown(SUM, Col("t0", 2), "t0", (Col("t0", at[f"Customer{ARROW}Tier{ARROW}Discount"]),)), "Cy", ["Ann", "Gold", "North"])
+    assert any("'Customer' reads 'Ann' on a line whose 'Customer' is 'Cy'" in message for message in broken), broken
     print("  PASS  a keyed table's own column that keys a third table stands on its own table's side; the chain's tables each whole")
 
 
@@ -1993,6 +2016,109 @@ def test_a_table_two_keys_reach_is_on_the_combined_sheet_by_the_key_the_reading_
     assert [row[heads.index("tiers:Tier")] for row in rows] == [row[heads.index("customers:Tier")] for row in rows] == ["Gold", "Silver", "Gold", "Bronze", "Gold"], rows
     assert broken == [] and answer == [("0", 3000), ("10", 2110), ("5", 50)], (broken, answer)
     print("  PASS  a table two keys reach is on the combined sheet by the key the reading reads")
+
+
+def test_two_sides_of_one_table_on_one_sheet_are_headed_by_their_keys() -> None:
+    """The Accuracy review's outside cases C3, D3, L5 and K2 (2026-12-16): a table a reading reaches by two keys is two
+    sides of the combined sheet. Read at once, the Plan's tiers and the customer's tier's were both headed "tiers:
+    Tier", "tiers: Discount", the filter read "where Discount = '5' and Discount = '10'", and the sheet contract read
+    the two as one line of the tiers ("is no line of 'tiers'"), a right answer disagreeing with its own sheet; the
+    customer's and the referrer's customers line likewise. Each column of a table reached twice is headed by the key
+    its side is reached through, in the request's words ("Discount (Plan)", "Region (Referrer)"), badged as the
+    table's, and each side is a line of the table by its own key; a table reached once keeps its plain names (the
+    previous test). And a side's columns stand together: the tiers' and the regions' columns, both two keys away,
+    stood interleaved by their places. Damaged, a side's line is caught as no line of the table through its key."""
+    import copy
+
+    from engine.program.language import Agg, Breakdown, Col, Equals
+    from engine.program.lowering import owed
+    from engine.program.names import COUNT, SUM
+    from tests.test_datasets import _header, sheet_contract
+
+    customers = {"name": "customers", "columns": ["Customer", "Tier", "Region"],
+                 "rows": [["Ann", "Gold", "North"], ["Bob", "Silver", "South"], ["Cy", "Gold", "South"], ["Di", "Bronze", "North"], ["Ed", "Gold", "East"]]}
+    tiers = {"name": "tiers", "columns": ["Tier", "Discount"], "rows": [["Gold", "10"], ["Silver", "5"], ["Bronze", "0"]]}
+
+    def run(tables, keys, program_of):
+        links = RequestLinks({table["name"]: tuple(table["columns"]) for table in tables}, (PLACE,), (), (KEY, *keys), (MONEY,))
+        others = tuple(table for table in tables if table["name"] not in ("orders", "customers"))
+        connected = _connected("USD", customers=customers, links=links, orders=tables[0], others=others)[3]
+        catalog = connected.catalog
+        names = _names(catalog)
+        program = program_of(lambda name: Col("t0", names.index(name)))
+        views = _trail_record(catalog, program)["views"]
+        served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+        combined = next(view for view in views if view["logical_name"] == "combined")
+        provenance = combined.get("column_provenance") or []
+        heads = [":".join(_header(name, provenance[i] if i < len(provenance) else None)) for i, name in enumerate(combined["columns"])]
+        return heads, served, views, sheet_contract(served, tables), sorted(map(tuple, views[-1]["rows"]))
+
+    # the orders' Plan and the customers' Tier both key the tiers; both discounts read: Ann, Silver by Plan (5) and Gold
+    # by tier (10), is the one order
+    orders = {"name": "orders", "columns": [*ORDERS["columns"], "Plan"],
+              "rows": [[*row, plan] for row, plan in zip(ORDERS["rows"], ["Silver", "Silver", "Gold", "Bronze", "Gold"])]}
+    plan = len(ORDERS["columns"])
+    heads, served, views, broken, answer = run(
+        [orders, customers, tiers], (KeyLink("customers", "Tier", 1, "tiers", "Tier", 0), KeyLink("orders", "Plan", plan, "tiers", "Tier", 0)),
+        lambda at: Agg(COUNT, None, "t0", (Equals(at(f"Plan{ARROW}Discount"), "5"), Equals(at(f"Customer{ARROW}Tier{ARROW}Discount"), "10"))))
+    for head in ("tiers:Tier (Plan)", "tiers:Discount (Plan)", f"tiers:Tier (Customer{ARROW}Tier)", f"tiers:Discount (Customer{ARROW}Tier)"):
+        assert heads.count(head) == 1, (head, heads)
+    assert not any(head in ("tiers:Tier", "tiers:Discount") for head in heads), heads
+    label = next(view["label"] for view in views if view["op"] == "filter")
+    assert "Discount (Plan) = '5'" in label and f"Discount (Customer{ARROW}Tier) = '10'" in label, label
+    assert broken == [] and answer == [(1,)], (broken, answer)
+    # damaged: the Plan's discount of Ann's order read 10, a tier the Plan's Silver does not have
+    damaged = copy.deepcopy(served)
+    combined = next(view for view in damaged["views"] if view["logical_name"] == "combined")
+    combined["rows"][0][heads.index("tiers:Discount (Plan)")] = "10"
+    assert any("is no line of 'tiers' through Plan" in message for message in sheet_contract(damaged, [orders, customers, tiers])), \
+        sheet_contract(damaged, [orders, customers, tiers])
+    # damaged: the two sides swapped, the customer's tier under the Plan's heading and the Plan's under the customer's:
+    # each a line of the tiers, neither the line its key names
+    # on every sheet that shows them, so that each sheet still reads the one before it
+    swapped = copy.deepcopy(served)
+    for view in swapped["views"]:
+        shown = [":".join(_header(name, badge)) for name, badge in zip(view["columns"], view.get("column_provenance") or [])]
+        for name in ("Tier", "Discount"):
+            if f"tiers:{name} (Plan)" in shown and f"tiers:{name} (Customer{ARROW}Tier)" in shown:
+                one, other = shown.index(f"tiers:{name} (Plan)"), shown.index(f"tiers:{name} (Customer{ARROW}Tier)")
+                for row in view["rows"]:
+                    row[one], row[other] = row[other], row[one]
+    messages = sheet_contract(swapped, [orders, customers, tiers])
+    assert any("on a line whose 'Plan' is" in message or "two keys for the 'Plan'" in message for message in messages), messages
+
+    # two keys of the orders into the customers: the customer's and the referrer's Region, two sides of the customers
+    orders = {"name": "orders", "columns": [*ORDERS["columns"], "Referrer"],
+              "rows": [[*row, referrer] for row, referrer in zip(ORDERS["rows"], ["Bob", "Ann", "Ann", "Cy", "Di"])]}
+    referrer = (KeyLink("orders", "Referrer", len(ORDERS["columns"]), "customers", "Customer", 0), KeyLink("customers", "Tier", 1, "tiers", "Tier", 0))
+    heads, served, views, broken, answer = run(
+        [orders, customers, tiers], referrer,
+        lambda at: Breakdown(SUM, Col("t0", 2), "t0", (at(f"Customer{ARROW}Region"), at(f"Referrer{ARROW}Region"))))
+    for head in ("customers:Region (Customer)", "customers:Region (Referrer)", "customers:Customer (Customer)", "customers:Customer (Referrer)"):
+        assert heads.count(head) == 1, (head, heads)
+    assert broken == [] and answer == [("East", "North", 10), ("North", "South", 3100), ("South", "North", 2050)], (broken, answer)
+    # the tiers reached once, through the customers reached twice: the referrer's tier's Discount is headed by its key on
+    # every sheet, the total's among them, where it read "Discount" beside "Region (Customer)" (the review's Q2)
+    heads, served, views, broken, answer = run(
+        [orders, customers, tiers], referrer,
+        lambda at: Breakdown(SUM, Col("t0", 2), "t0", (at(f"Customer{ARROW}Region"), at(f"Referrer{ARROW}Tier{ARROW}Discount"))))
+    assert f"tiers:Discount (Referrer{ARROW}Tier)" in heads and "tiers:Discount" not in heads, heads
+    total = views[-2] if views[-1]["op"] in ("sort", "select") else views[-1]
+    assert f"Discount (Referrer{ARROW}Tier)" in total["columns"], total["columns"]
+    assert broken == [], broken
+
+    # a second branch off the chain: the customers' Region keys the regions; the tiers' and the regions' columns stand
+    # each with their own table's
+    regions = {"name": "regions", "columns": ["Region", "Manager"], "rows": [["North", "Nia"], ["South", "Sam"], ["East", "Eve"]]}
+    heads, served, views, broken, answer = run(
+        [ORDERS, customers, tiers, regions],
+        (KeyLink("customers", "Tier", 1, "tiers", "Tier", 0), KeyLink("customers", "Region", 2, "regions", "Region", 0)),
+        lambda at: Breakdown(SUM, Col("t0", 2), "t0", (at(f"Customer{ARROW}Region{ARROW}Manager"), at(f"Customer{ARROW}Tier{ARROW}Discount"))))
+    sides = [head for head in heads if head.startswith(("tiers:", "regions:"))]
+    assert sides in (["tiers:Tier", "tiers:Discount", "regions:Region", "regions:Manager"],
+                     ["regions:Region", "regions:Manager", "tiers:Tier", "tiers:Discount"]), heads
+    assert broken == [], broken
+    print("  PASS  two sides of one table on one sheet are headed by their keys, each a line of the table by its key; a side's columns together")
 
 
 def test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them() -> None:
@@ -2575,7 +2701,7 @@ TESTS = [
          test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_whole,
          test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_amounts_product_on_the_sheet,
          test_a_column_a_keyed_table_holds_twice_or_another_keyed_table_restates_stands_only_on_its_own_tables_side,
-         test_a_keyed_tables_own_column_that_keys_a_third_table_stands_on_its_own_tables_side, test_a_table_two_keys_reach_is_on_the_combined_sheet_by_the_key_the_reading_reads,
+         test_a_keyed_tables_own_column_that_keys_a_third_table_stands_on_its_own_tables_side, test_a_table_two_keys_reach_is_on_the_combined_sheet_by_the_key_the_reading_reads, test_two_sides_of_one_table_on_one_sheet_are_headed_by_their_keys,
          test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them,
          test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
          test_an_anchored_reading_and_an_absence_keep_the_uploads_columns_in_the_requests_words,

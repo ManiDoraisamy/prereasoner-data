@@ -829,8 +829,82 @@ class StoreNames:
     PEERS = {"_name": "column", "_n": "cell", "_f": "cell text", "position": "column place"}
     PEERS_SHOWN = ("_name", "_n")
 
-    def __init__(self, catalog):
+    def __init__(self, catalog, plan=None):
         self.catalog = catalog
+        self._through = self._sides_through(plan) if plan is not None else {}
+
+    def of_plan(self, plan) -> "StoreNames":
+        """These names for the sheets of ``plan``, whose sides (store.py trail_table) say which tables a key reaches
+        twice."""
+        return StoreNames(self.catalog, plan)
+
+    def _sides_through(self, plan) -> dict[tuple[str, int], str]:
+        """{(a side's store table, position) -> the key the side is reached through, as the request names it} for each
+        side of ``plan`` that holds a table reached by two chains of keys or more, and for each side whose chain passes
+        through such a table: the orders' Plan and the customers' Tier both key the tiers, and a reading of both
+        discounts showed two columns headed "tiers: Discount" and a filter "where Discount = '10' and Discount = '5'"
+        (the Accuracy review's outside cases C3 and D3, 2026-12-16); with the customers reached twice (the customer
+        and the referrer), the referrer's tier's Discount, the tiers reached once, read on the total's sheet as the
+        customer's (Q2). Each column there is headed by its key ("Discount (Plan)", "Discount (Referrer → Tier)"), its
+        badge still the table it is a line of; a table reached by one chain through tables reached once keeps its own
+        names."""
+        from engine.program.store import position_of, trail_of
+
+        sides = []
+        doubled: set[tuple[str, str]] = set()      # (store table id, request table) reached by two chains or more
+        for spec in plan.tables:
+            side = trail_of(spec.name)
+            if side is None or side[1] not in self.catalog.by_id or side[0] not in self.catalog.by_id:
+                continue
+            table_id, part = side
+            held = self.catalog.table(table_id)
+            positions = sorted({position for column in spec.columns if (position := position_of(column.name)) is not None
+                                and position < len(held.table.columns)})
+            chains = {position: self._chain(table_id, position, part) for position in positions}
+            sides.append((spec.name, table_id, part, chains))
+            if len(set(chains.values())) > 1:
+                doubled.add((table_id, part))
+        through: dict[tuple[str, int], str] = {}
+        for name, table_id, part, chains in sides:
+            held = self.catalog.table(table_id)
+            keys = {self._chain(table_id, key, part): key for key in range(len(held.table.columns))
+                    if (parent := self.catalog.parent(table_id, key)) is not None and parent[0] == part}
+            for position, chain in chains.items():
+                passed = {self.catalog.parents[hop][0] for hop in chain[:-1] if hop in self.catalog.parents}
+                if ((table_id, part) in doubled or any((table_id, other) in doubled for other in passed)) and chain in keys:
+                    through[(name, position)] = held.column_name(keys[chain])
+        return through
+
+    def _reaching(self, table: str, held, position: int) -> list[str] | None:
+        """[table, header] of the column whose cells reach the side of a key's table that store table ``table`` is, for
+        the side's key column at ``position``, as the sheet heads it (the key's own table's column, _named, with its own
+        key where its side is headed by one); None for every other column. The sheet contract reads each side's key
+        against it: a side under another key's heading, or one order beside another customer's line of the same
+        Region, was a line of its table all the same (the Accuracy review, 2026-12-16)."""
+        from engine.program.store import trail_of, trail_table
+
+        side = trail_of(table)
+        parent = self.catalog.parent(held.id, position)
+        if side is None or side[1] not in self.catalog.by_id or parent is None or parent[0] != side[1]:
+            return None
+        owner_id, at = self.catalog.owner(held.id, position)
+        if owner_id == held.id:
+            return [held.tab, held.column_name(position)]
+        owner = self.catalog.table(owner_id)
+        words = self._through.get((trail_table(held.id, owner_id), position))
+        return [owner.tab, f"{owner.column_name(at)} ({words})" if words else owner.column_name(at)]
+
+    def _chain(self, table_id: str, position: int, part: str) -> tuple:
+        """The chain of keys by which ``table_id``'s column at ``position`` stands on the side of request table ``part``:
+        a key into it, its hops and itself; a column that restates one of the table's, its key's; a column it holds,
+        its hops (Catalog.hops)."""
+        parent = self.catalog.parent(table_id, position)
+        if parent is None or parent[0] != part:
+            restated = self.catalog.restates(table_id, position, part)
+            if restated is None:
+                return self.catalog.hops(table_id, position)
+            position = restated[0]
+        return (*self.catalog.hops(table_id, position), self.catalog.owner(table_id, position))
 
     def _held(self, table: str):
         from engine.program.store import peers_of, table_id_of, trail_of
@@ -917,6 +991,8 @@ class StoreNames:
         if position is None or position >= len(held.table.columns):
             return self._own(table).get(column, column)
         named = self._named(held, position, self._side(table), self._restated(table, held, position))[1]
+        if (table, position) in self._through:
+            named = f"{named} ({self._through[(table, position)]})"
         # a prose column's number of words is a figure of its own, named as the Result names it (output.py): a Words
         # rank's sheet headed the count 7 "Notes" (the census of the program forms' sheets, 2026-12-16)
         return f"number of words of {named}" if column == words_column(position) else named
@@ -953,17 +1029,22 @@ class StoreNames:
                     "operation": "line" if column in self._LINE else "cells"}
         restated = self._restated(table, held, position)
         tab, name = self._named(held, position, self._side(table), restated)
+        through = self._through.get((table, position))
+        if through is not None:     # the key a side of a table reached twice is reached through (_sides_through)
+            name = f"{name} ({through})"
         if column == words_column(position):     # counted from the upload's cells, not one of them
             return {"kind": "derived", "source": "Prereasoner", "column": self.column(table, column), "operation": "words"}
         if not self.catalog.reached(Col(held.id, position)) or restated is not None:
             # a column a key's side restates is the other table's own column, its cells the upload's: never the
             # conversion or the lookup of the column it restates
-            return {"kind": "input", "source": "upload", "table": tab, "column": name}
+            reaching = self._reaching(table, held, position)
+            return {"kind": "input", "source": "upload", "table": tab, "column": name, **({"through": through} if through else {}),
+                    **({"reached_by": reaching} if reaching else {})}
         root_id, root = self.catalog.identities.get((held.id, position), (held.id, position))
         money = bool(self.catalog.table(root_id).columns[root].unit)
         converted = (held.id, position) in self.catalog.conversions
         return {"kind": "reference", "source": "European Central Bank" if money else "Wikidata", "table": tab,
-                "column": name, "operation": "amount × rate" if converted else "knowledgebase lookup"}
+                "column": name, "operation": "amount × rate" if converted else "knowledgebase lookup", **({"through": through} if through else {})}
 
     def value(self, table: str, column: str, value):
         """``value`` of ``column`` as the sheet writes it: a fold in its spelling, any other cell as it is."""
@@ -1144,8 +1225,20 @@ class StoreNames:
         hops = self.catalog.hops(held.id, position)
         if hops:        # after the key it is held through (Catalog.hops: the first, a key of this table's own)
             depth = depth or len(hops)
-            return (hops[0][1], 1, position if depth == 1 else depth * len(held.table.columns) + position, 0, 0)
+            if depth == 1:
+                return (hops[0][1], 1, position, 0, 0)
+            # a side's columns stand together, its key first: the tiers' and the regions' columns, both two keys away,
+            # stood interleaved by their places (the Accuracy review's K2, 2026-12-16)
+            chain = (*hops, self.catalog.owner(held.id, position)) if depth > len(hops) else hops
+            return (hops[0][1], 1, depth * len(held.table.columns) + self._chain_key(held, chain, position), position, 0)
         return (len(held.table.columns) + position, 0, 0, 0, 0)
+
+    def _chain_key(self, held, chain: tuple, default: int) -> int:
+        """The position of ``held``'s key whose chain of keys (its hops and itself) is ``chain``, else ``default``."""
+        for key in range(len(held.table.columns)):
+            if self.catalog.parent(held.id, key) is not None and (*self.catalog.hops(held.id, key), self.catalog.owner(held.id, key)) == chain:
+                return key
+        return default
 
 
 def read_as_of(candidate):

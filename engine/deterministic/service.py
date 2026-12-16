@@ -858,8 +858,9 @@ class DeterministicAnalysis:
         self.labels = labels
         # The own-data path's store names (engine/tables.py StoreNames): a store column as the request names it, its
         # badge (the upload's, or the knowledgebase's for a column the request's links reach), a fold as the sheet
-        # spells it. For display only: both programs keep the store's names and folds.
-        self.names = names
+        # spells it, each side of a table the plan reaches by two keys headed by its key. For display only: both
+        # programs keep the store's names and folds.
+        self.names = names.of_plan(plan) if names is not None else None
 
     def emit(self) -> DualEmission:
         metadata = {

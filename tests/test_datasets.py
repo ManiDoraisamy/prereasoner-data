@@ -291,6 +291,11 @@ def _header(column, provenance):
     return (parts.group(1), parts.group(2)) if parts else ("", str(column))
 
 
+def _folded(cell) -> str:
+    """A key's cell as two of its spellings compare: its text, trimmed and casefolded."""
+    return str(cell).strip().casefold()
+
+
 def _number(cell):
     from decimal import Decimal, InvalidOperation
 
@@ -635,17 +640,56 @@ def _recomputed(view, sheet, sources, decided=False) -> list[str]:
     elif op == "join":
         if lines != read_lines:
             broken.append(f"{name}: {lines} lines from {read_name!r}'s {read_lines}")
+        # a table a key reaches twice is two sides, each headed by its key ("Discount (Plan)": engine/tables.py
+        # StoreNames._sides_through), and each side's columns are a line of that table by its own key: read as one,
+        # the Plan's tier and the customer's were "no line of 'tiers'" (the Accuracy review's C3 and D3, 2026-12-16)
+        provenance = view.get("column_provenance") or []
+        through = [(provenance[at] or {}).get("through") if at < len(provenance) else None for at in range(len(headers))]
+        drawn = [(chip, head.removesuffix(f" ({key})") if key else head) for (chip, head), key in zip(headers, through)]
         for source_name, (source_headers, source_rows, source_lines) in sources:
             there = {header: at for at, header in reversed(list(enumerate(source_headers)))}
-            pairs = [(at, there[header]) for at, header in enumerate(headers) if header in there]
-            if not pairs or source_lines > len(source_rows):
+            for key in sorted({key for at, key in enumerate(through) if drawn[at] in there}, key=lambda key: key or ""):
+                pairs = [(at, there[header]) for at, header in enumerate(drawn) if header in there and through[at] == key]
+                if not pairs or source_lines > len(source_rows):
+                    CHECKED["not made: a combined table past 50 lines"] += 1
+                    continue
+                CHECKED["combined lines"] += 1
+                held = set(_lines_of(source_rows, [b for _, b in pairs]))
+                stray = [line for line in _lines_of(rows, [a for a, _ in pairs]) if any(cell is not None for cell in line) and line not in held]
+                if stray:
+                    broken.append(f"{name}: {list(stray[0])} is no line of {source_name!r}{f' through {key}' if key else ''}")
+            if not any(drawn[at] in there for at in range(len(headers))):
                 CHECKED["not made: a combined table past 50 lines"] += 1
+        # and each side is the line its own key names: a side's key column reads one key for each cell of the column that
+        # reaches it (the provenance's reached_by), and that cell itself where the cell is one of the table's keys. A
+        # side under another key's heading, or Ann's order beside Di's customers line (both North), is a line of its
+        # table all the same (the Accuracy review, 2026-12-16)
+        uploads_read = dict(sources)
+        for at, badge in enumerate(provenance[:len(headers)]):
+            reaching = (badge or {}).get("reached_by") if isinstance(badge, dict) else None
+            if not reaching:
                 continue
-            CHECKED["combined lines"] += 1
-            held = set(_lines_of(source_rows, [b for _, b in pairs]))
-            stray = [line for line in _lines_of(rows, [a for a, _ in pairs]) if any(cell is not None for cell in line) and line not in held]
-            if stray:
-                broken.append(f"{name}: {list(stray[0])} is no line of {source_name!r}")
+            by = [index for index, header in enumerate(headers) if header == tuple(reaching)]
+            if not by:
+                CHECKED["not made: a side's key without the column that reaches it"] += 1
+                continue
+            chip, head = drawn[at]
+            table_headers, table_rows, _table_lines = uploads_read.get(chip, ([], [], 0))
+            own = next((index for index, header in enumerate(table_headers) if header == (chip, head)), None)
+            keys = {_folded(row[own]) for row in table_rows if own is not None and row[own] is not None}
+            read: dict = {}
+            CHECKED["side keys"] += 1
+            for row in rows:
+                cell, key = row[by[0]], row[at]
+                if key is None or cell is None:
+                    continue
+                read.setdefault(_folded(cell), set()).add(_folded(key))
+                if _folded(cell) in keys and _folded(key) != _folded(cell):
+                    broken.append(f"{name}: {headers[at][1]!r} reads {key!r} on a line whose {reaching[1]!r} is {cell!r}")
+                    break
+            mixed = sorted(cell for cell, read_as in read.items() if len(read_as) > 1)
+            if mixed:
+                broken.append(f"{name}: {headers[at][1]!r} reads two keys for the {reaching[1]!r} {mixed[0]!r}")
     elif op in ("filter", "world_filter", "time_filter", "topn"):
         there = _by_head(read_headers) if op == "topn" else {header: at for at, header in reversed(list(enumerate(read_headers)))}
         pairs = [(at, there[head if op == "topn" else header]) for at, header in enumerate(headers)
@@ -859,6 +903,8 @@ def _looked_up(view, sheet, uploads, truth) -> list[str]:
         # the upload a badge names: a column headed by its name alone (a check's one cell, "Score") has no chip, and
         # the workspace reads the badge's table (web/public/lib/workbook.js splitCol)
         upload = str(badge.get("table") or chip) if isinstance(badge, dict) else chip
+        if isinstance(badge, dict) and badge.get("through"):     # a side of a table a key reaches twice, by its key
+            head = head.removesuffix(f" ({badge['through']})")
         if isinstance(badge, dict) and badge.get("kind") == "input" and head not in uploads.get(upload, ()):
             broken.append(f"{name}: {head!r} is badged as the upload {upload!r}'s, which holds no such column")
         if " → " in head and head not in uploads.get(chip, ()) and not (isinstance(badge, dict) and badge.get("kind") in ("reference", "derived")):
@@ -1159,7 +1205,10 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
             shaped = True
         if row_level:
             ranks.append((op, name, view.get("label") or ""))
-            shown = {(chip, head) for chip, head in headers}
+            # a side of a table a key reaches twice is headed by its key ("Discount (Plan)"), each side the upload's columns
+            badges = [provenance[at] if at < len(provenance) and isinstance(provenance[at], dict) else {} for at in range(len(headers))]
+            shown = {(chip, head.removesuffix(f" ({badge['through']})") if badge.get("through") else head)
+                     for (chip, head), badge in zip(headers, badges)}
             for upload, upload_columns in uploads.items():
                 if any(chip == upload for chip, _head in headers):
                     missing = [column for column in upload_columns if (upload, column) not in shown]
