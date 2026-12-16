@@ -838,13 +838,13 @@ class StoreNames:
         read = self.catalog.conversions.get((side[0], rate[0]))
         return None if read is None else (rate[0], rate[1], read)
 
-    def _named(self, held, position: int, keyed: bool = False) -> tuple[str, str]:
+    def _named(self, held, position: int, keyed: bool = False, restated: tuple[int, int] | None = None) -> tuple[str, str]:
         """(tab, column name) of ``held``'s column at ``position``: a column a key holds from another request table by
         that table's own (Catalog.identities), any other, the key itself among them, by its own table's; on the side
         of a key's table (``keyed``: store.py trail_table) the key by the other table's key, and a column there that
-        restates one of this table's by the other table's own (Catalog.restated)."""
-        if keyed and (held.id, position) in self.catalog.restated:
-            key, at = self.catalog.restated[(held.id, position)]
+        restates one of this table's by the other table's own (``restated``: _restated)."""
+        if restated is not None:
+            key, at = restated
             other = self.catalog.table(self.catalog.parents[(held.id, key)][0])
             return other.tab, other.column_name(at)
         root_id, root = self.catalog.identities.get((held.id, position), (held.id, position))
@@ -860,6 +860,14 @@ class StoreNames:
         side = trail_of(table)
         return side is not None and side[1] in self.catalog.by_id
 
+    def _restated(self, table: str, held, position: int) -> tuple[int, int] | None:
+        """(the key, the other table's column) where store table ``table`` is the side of a key's table whose own
+        column stands for ``held``'s column at ``position`` there (Catalog.restates); None on every other table."""
+        from engine.program.store import trail_of
+
+        side = trail_of(table)
+        return None if side is None else self.catalog.restates(held.id, position, side[1])
+
     def column(self, table: str, column: str) -> str | None:
         """``column`` of store table ``table`` as the request names it; None for a table that is no store table."""
         from engine.program.store import position_of
@@ -873,7 +881,7 @@ class StoreNames:
         position = position_of(column)
         if position is None or position >= len(held.table.columns):
             return self._LINE.get(column, column)
-        return self._named(held, position, self._keyed(table))[1]
+        return self._named(held, position, self._keyed(table), self._restated(table, held, position))[1]
 
     def _rate_name(self, held, position: int, part: str, read) -> str:
         name = held.column_name(position)
@@ -901,9 +909,9 @@ class StoreNames:
             if column not in self._LINE:
                 return None
             return {"kind": "derived", "source": "Prereasoner", "column": self._LINE[column], "operation": "line"}
-        keyed = self._keyed(table)
-        tab, name = self._named(held, position, keyed)
-        if not self.catalog.reached(Col(held.id, position)) or keyed and (held.id, position) in self.catalog.restated:
+        restated = self._restated(table, held, position)
+        tab, name = self._named(held, position, self._keyed(table), restated)
+        if not self.catalog.reached(Col(held.id, position)) or restated is not None:
             # a column a key's side restates is the other table's own column, its cells the upload's: never the
             # conversion or the lookup of the column it restates
             return {"kind": "input", "source": "upload", "table": tab, "column": name}
@@ -984,9 +992,16 @@ class StoreNames:
             converted = sorted({rate[0] for column in columns if (rate := self._rate(table, column)) is not None})
             if not converted:
                 return None
-            # each conversion on the column naming its currency: one a key reaches on the other table's, by its name
-            on = [self._named(held, start[2], (held.id, position) in self.catalog.identities)[1]
-                  for position in converted if (start := self.catalog.starts.get((held.id, position))) is not None]
+            # each conversion on the column naming its currency: one a key reaches on the other table's, by its name,
+            # its own column where it restates this table's (customers' Cur beside the orders' Currency: Catalog.restates)
+            on = []
+            for position in converted:
+                start = self.catalog.starts.get((held.id, position))
+                if start is None:
+                    continue
+                root = self.catalog.identities.get((held.id, position), (None,))[0]
+                restated = None if root is None else self.catalog.restates(held.id, start[2], root)
+                on.append(self._named(held, start[2], root is not None, restated)[1])
             targets = sorted({self.catalog.conversions[(held.id, position)].target for position in converted})
             return f"look up the exchange rate to {', '.join(targets)} on " + ", ".join(dict.fromkeys(on))
         reached = sorted({position for column in columns if (position := position_of(column)) is not None})
@@ -1020,7 +1035,7 @@ class StoreNames:
             held = self._held(table)
             position = position_of(name)
             if held is not None and position is not None and name == text_column(position) and \
-                    not (self._keyed(table) and (held.id, position) in self.catalog.restated):
+                    self._restated(table, held, position) is None:
                 # a column a key's side restates is shown there as the other table's own column, not as itself: a
                 # converted amount the other table's column equals keeps its own product column (the Accuracy review
                 # of U1a.2, finding 1: one filled "Points" cell took "Amount → USD" off the calculated sheet)
@@ -1042,8 +1057,9 @@ class StoreNames:
                 continue                                  # a line's own column
             if name != text_column(position) and (held.id, position) in texts:
                 continue                                  # its text is shown (a converted amount a key reaches: on the key's side)
-            if self._keyed(table) and (held.id, position) in self.catalog.restated:
-                key, at = self.catalog.restated[(held.id, position)]     # the other table's own column, after its key's columns
+            restated = self._restated(table, held, position)
+            if restated is not None:
+                key, at = restated     # the other table's own column, after its key's columns
                 order[column] = (tables.index(held.id), key, 1, len(held.table.columns) + at, 0, 0)
                 continue
             order[column] = (tables.index(held.id), *self._anchor(held, position))

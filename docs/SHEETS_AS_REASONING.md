@@ -198,11 +198,16 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   which the catalog holds no copy of) among them, by that table's name; an amount the key reaches that the request's
   links convert is read on the rates and calculated sheets at its line's rate, beside its amount and the currency it is
   in, never as a lookup. On production's link builder both were missing (the Accuracy review of U1a.1, F4). A column
-  of the other table that restates one of the sheet's is that table's column, its cells and badge the upload's, and
-  never stands in for the column it restates: a customers' Points equal to the orders' converted amount took that
-  amount's product off the calculated sheet (the Accuracy review of U1a.2, finding 1).
+  of the other table that restates one of the sheet's is that table's column, its cells and badge the upload's, on that
+  table's side only, and never stands in for the column it restates: a customers' Points equal to the orders'
+  converted amount took that amount's product off the calculated sheet (the Accuracy review of U1a.2, finding 1). A
+  column the other table's side holds already (its key, or a column its key reaches) is restated by none of that
+  table's columns: customers' Level equal to the Tier their key reaches took Tier's place there and "where Tier =
+  Gold" served no answer, and reps' Grade or Client restating the customers' Tier or key took them off the customers'
+  side (the Accuracy review of 40f606bb, finding 1). Such a twin is on no sheet yet (U1b).
   `tests/test_connected.py` `test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_whole`,
   `test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_amounts_product_on_the_sheet`,
+  `test_a_column_a_keyed_table_holds_twice_or_another_keyed_table_restates_stands_only_on_its_own_tables_side`,
   `sheet_contract`'s upload-columns and owed-sheet rules.
 
 Registered in `CLAUDE.md`'s ownership map. Demo datasets under `web/public/dataset/` are the

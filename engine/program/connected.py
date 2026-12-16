@@ -363,7 +363,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
     starts: dict[tuple[str, int], tuple[int, str, int]] = {}    # a column a place or entity link or a conversion reaches -> (its column, type, named)
     conversions: dict[tuple[str, int], Rates] = {}             # a converted column -> what it was read at (Rates)
     parents: dict[tuple[str, int], tuple[str, int, tuple]] = {}    # a key -> (the other table, its key, each line's line of it)
-    restating: dict[tuple[str, int], tuple[int, int]] = {}    # an own column another table's column restates -> (the key, that column)
+    restating: dict[tuple[str, int, str], tuple[int, int]] = {}    # (a column another table's column restates, that table) -> (the key, that column)
     while pending:      # a table another table's key reads comes first
         ready = [r for r in pending if not any(links[q].table_id == links[r].other for q in pending if q != r)] or pending[:1]
         order.extend(ready)
@@ -405,7 +405,7 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
                 restated = _restates(held, cells) if cells else None
                 if restated is not None and column.col != -1 and restated != link.position:
                     same[q] = restated
-                    restating.setdefault((link.table_id, restated), (link.position, q))
+                    restating.setdefault((link.table_id, restated, link.other), (link.position, q))
                 if not cells or restated is not None or (q in known[link.other] and column.kind == V_NUMBER and
                                                          _measures(held, (column.path or (column.name,))[-1], cells)):
                     continue
@@ -455,9 +455,16 @@ def connect(catalog: Catalog, links: list, reached: tuple) -> Catalog:
             table.columns.append(Column(position, -1, "", ARROW.join((name, *column.path)), path=(name, *column.path),
                                         role="measure" if column.kind == V_NUMBER else "label", kind=column.kind, filled=filled, distinct=len(seen),
                                         unit=link.unit()))
+    identities = {column: _root(holds, column) for column in holds}
+    # a column the other table's side holds already (a key, or a column a key reaches, read from the side of the table
+    # at its chain's end: lowering.py trail) is that table's there: another of its columns restating it stands for
+    # nothing on that side. Customers' Level equal to the Tier their key reaches took Tier's place and its folded
+    # column there, and "where Tier = Gold" failed (the Accuracy review of 40f606bb, finding 1)
+    restating = {(table_id, position, part): restated for (table_id, position, part), restated in restating.items()
+                 if identities.get((table_id, position), (None,))[0] != part}
     return Catalog([CatalogTable(table.id, table.table, table.kind, table.adds_twice, frozenset(known[table.id]), read=table)
                     if table.id in copies else table for table in plain.tables],
-                   catalog.name, {column: _root(holds, column) for column in holds}, starts, conversions, parents, restating)
+                   catalog.name, identities, starts, conversions, parents, restating)
 
 
 def unmatched(catalog: Catalog, program) -> dict | None:

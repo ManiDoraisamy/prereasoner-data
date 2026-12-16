@@ -516,6 +516,10 @@ def shown_plan(plan: AnalysisPlan) -> AnalysisPlan:
 # columns (store.py position_layout), so 400 stay under SQLite's 2,000 columns a table beside the columns the question
 # reads. A sheet wider than that shows its first 400 columns and every column the question reads.
 TRAIL_SHOWN_MOST = 400
+CALCULATED = "calculated"
+# the trail's own stages (trail), each numbered beside a sheet of the plan of its step, "calculated" then "calculated_2"
+# (named, _in_tab_order); no other stage of a plan is numbered so
+NUMBERED_STEPS = (LOOKUP, RATES, CALCULATED)
 
 
 def trail(program: Program, catalog: Catalog, tables, slug: str = "program") -> AnalysisPlan:
@@ -665,8 +669,7 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
         # and its own columns that restate one of this table's, which the catalog holds no copy of (Catalog.restated):
         # a customers table's Currency beside the orders' own was left off the combined sheet (F4 of the Accuracy
         # review of U1a.1, on production's link builder)
-        restated = [position for (held_id, position), (key, _column) in sorted(catalog.restated.items())
-                    if held_id == table_id and catalog.parents.get((table_id, key), (None,))[0] == other]
+        restated = [position for (held_id, position, part) in sorted(catalog.restated) if held_id == table_id and part == other]
         shown[other] = sorted(set(shown.get(other, ())) | set(held[:TRAIL_SHOWN_MOST]) | set(restated))
         parts.setdefault(other, [])
     own = [position for position, column in enumerate(table.columns) if column.col != -1][:TRAIL_SHOWN_MOST]
@@ -701,7 +704,7 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
                 add(side_columns, rate_column(position), SQLType.REAL, side_used)
                 add(side_columns, rate_day_column(position), SQLType.TEXT, side_used)
                 continue
-            if (table_id, position) in catalog.parents or (part in catalog.by_id and (table_id, position) in catalog.restated):
+            if catalog.parents.get((table_id, position), (None,))[0] == part or catalog.restates(table_id, position, part):
                 add(side_columns, text_column(position), SQLType.TEXT, side_used)     # the other table's own key, or its own column
                 continue
             for name in sorted(read.get(position, set()) | {text_column(position)}):
@@ -750,10 +753,10 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
             views[views.index(entry)] = entry = replace(entry, tables=(*entry.tables, *held_parts))
         stages, last = [], entry.name
         if LOOKUP in parts:
-            stages.append(EnrichedView(named(base, "lookup"), last, (Enrichment(trail_table(table_id, LOOKUP), store, ("trail_lookup",)),)))
+            stages.append(EnrichedView(named(base, LOOKUP), last, (Enrichment(trail_table(table_id, LOOKUP), store, ("trail_lookup",)),)))
             last = stages[-1].name
         if converted:
-            stages.append(EnrichedView(named(base, "rates"), last, (Enrichment(trail_table(table_id, RATES), store, ("trail_rates",)),)))
+            stages.append(EnrichedView(named(base, RATES), last, (Enrichment(trail_table(table_id, RATES), store, ("trail_rates",)),)))
             last = stages[-1].name
         consumers = [view for view in views if entry.name in AnalysisPlan.inputs(view)]
         after = None      # the filter a conversion's calculated sheet follows: one that reads no converted amount
@@ -764,7 +767,7 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
         calculated = None
         if converted:
             rates = trail_table(table_id, RATES)
-            calculated = CalculatedView(named(base, "calculated"), after.name if after is not None else last, tuple(
+            calculated = CalculatedView(named(base, CALCULATED), after.name if after is not None else last, tuple(
                 SelectedValue(f"{store}__{number_column(position)}",
                               BinaryValue(ColumnValue(store, number_column(amount)), "*", ColumnValue(rates, rate_column(position))))
                 for position, amount in zip(converted, amounts)))

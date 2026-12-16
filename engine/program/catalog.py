@@ -373,10 +373,12 @@ class Catalog:
     currency code a conversion found no rate of). ``conversions``: (table id, position) of a converted column -> what
     each line was read at (engine/program/connected.py Rates), which the trail shows. ``parents``: (table id, position)
     of a key into another request table -> (that table's id, its key's position, each line's line of it or None), which
-    the trail's combined sheet shows the other table's own key by. ``restated``: (table id, position) of a column of
-    the table that a column of another request table a key reaches restates, so the catalog holds no copy of it ->
-    (the key's position, that table's column), which the combined sheet shows beside the other table's key: it is
-    that table's own (engine/program/connected.py connect; no reading reads it). A compiled workbook has none."""
+    the trail's combined sheet shows the other table's own key by. ``restated``: (table id, position, other table) of
+    a column of the table that a column of another request table a key reaches restates, so the catalog holds no copy
+    of it -> (the key's position, that table's column), which that table's side of the combined sheet shows beside its
+    key: it is that table's own (engine/program/connected.py connect; no reading reads it). Never a column the other
+    table's side holds already, and on any other side the column is itself (``restates``). A compiled workbook has
+    none."""
 
     def __init__(self, tables: list[CatalogTable], name: str = "", identities: dict | None = None, starts: dict | None = None,
                  conversions: dict | None = None, parents: dict | None = None, restated: dict | None = None):
@@ -387,7 +389,15 @@ class Catalog:
         self.starts: dict[tuple[str, int], tuple[int, str, int]] = dict(starts or {})
         self.conversions: dict = dict(conversions or {})
         self.parents: dict[tuple[str, int], tuple[str, int, tuple]] = dict(parents or {})
-        self.restated: dict[tuple[str, int], tuple[int, int]] = dict(restated or {})
+        self.restated: dict[tuple[str, int, str], tuple[int, int]] = dict(restated or {})
+
+    def restates(self, table_id: str, position: int, part: str) -> tuple[int, int] | None:
+        """(the key's position, the other table's column) where, on the side of request table ``part`` (store.py
+        trail_table), that table's own column stands for ``table_id``'s column at ``position`` (``restated``); None on
+        every other side, where the column is itself: customers' Level restating the Tier a key reaches took Tier's
+        place and its folded column on the customers' side, and reps' Grade restating it took it on the customers'
+        (the Accuracy review of 40f606bb, finding 1)."""
+        return self.restated.get((table_id, position, part))
 
     @classmethod
     def from_model(cls, model: SheetModel) -> "Catalog":

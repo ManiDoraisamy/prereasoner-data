@@ -270,7 +270,7 @@ class RequestTables:
         of each line's rate and the rate's day (Catalog.conversions), the rate as the decimal text the conversion
         multiplied by. A side of a key's table is a table of its own, its key column the other table's own key cell
         of each line (Catalog.parents), so a combined sheet shows both tables' keys, and an own column of the other
-        table that restates one of this table's its own cell of each line (Catalog.restated). A side holds every position a
+        table that restates one of this table's its own cell of each line (Catalog.restates). A side holds every position a
         plan on this database asked of it (a decomposition's leaves each enter the table, and their fused plan reads
         them all)."""
         parts = {part: tuple(sorted(self._sides.setdefault((table_id, part), set()).union(positions))) for part, positions in parts.items()}
@@ -282,10 +282,10 @@ class RequestTables:
         table = self.catalog.table(table_id)
         for part, positions in parts.items():
             name = trail_table(table_id, part)
-            keys = [position for position in positions if (table_id, position) in self.catalog.parents]
-            # an own column of the other table that restates one of this table's (Catalog.restated): its cells
-            restated = [position for position in positions if part in self.catalog.by_id and position not in keys
-                        and (table_id, position) in self.catalog.restated]
+            keys = [position for position in positions if self.catalog.parents.get((table_id, position), (None,))[0] == part]
+            # an own column of the other table that restates one of this table's (Catalog.restates): its cells, on
+            # that table's side only
+            restated = [position for position in positions if position not in keys and self.catalog.restates(table_id, position, part)]
             layout = position_layout(table, [position for position in positions if position not in keys and position not in restated])
             columns = ", ".join(f'"{column}"' for column, _kind in layout)
             if part not in self.catalog.by_id:
@@ -296,7 +296,7 @@ class RequestTables:
             parents = [self.catalog.parents[(table_id, key)] for key in keys]
             written = [(self.catalog.table(other).written[at], lines) for other, at, lines in parents]
             for position in restated:
-                key, at = self.catalog.restated[(table_id, position)]
+                key, at = self.catalog.restates(table_id, position, part)
                 other, _key, lines = self.catalog.parents[(table_id, key)]
                 written.append((self.catalog.table(other).written[at], lines))
             layout += [(text_column(position), TEXT) for position in (*keys, *restated)]

@@ -58,14 +58,14 @@ def _knowledgebase(database, tokyo=13_960_000):
     c.commit()
 
 
-def _tables(customers=CUSTOMERS):
-    return normalize_tables([ORDERS, customers])
+def _tables(customers=CUSTOMERS, orders=ORDERS, others=()):
+    return normalize_tables([orders, customers, *others])
 
 
-def _connected(target=None, customers=CUSTOMERS, links=None, tokyo=13_960_000):
+def _connected(target=None, customers=CUSTOMERS, links=None, tokyo=13_960_000, orders=ORDERS, others=()):
     """(plain key, plain preparation, connected key, connected preparation) on a fresh scratch database."""
     _use_fake_reader()
-    tables = _tables(customers)
+    tables = _tables(customers, orders, others)
     with scratch_database() as database:
         _knowledgebase(database, tokyo)
         key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
@@ -1660,6 +1660,21 @@ def test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id() ->
             view["logical_name"] = mapping.get(view["logical_name"], view["logical_name"])
         assert any("numbered against the order of their tabs" in line for line in sheet_contract(renamed, [ORDERS, CUSTOMERS])), \
             (mapping, sheet_contract(renamed, [ORDERS, CUSTOMERS]))
+    # the Accuracy review of 40f606bb, finding 2: only the trail's own stages are numbered so; an absence's "absent_1",
+    # an anchor's "anchored_1" and a merge's own id ("growth_2024", "top_5", "step_1") are names, never refused
+    for name in ("absent_1", "anchored_1", "growth_2024", "top_5", "step_1"):
+        renamed = deepcopy(served)
+        renamed["views"][-1]["logical_name"] = name
+        assert not any("numbered against" in line for line in sheet_contract(renamed, [ORDERS, CUSTOMERS])), \
+            (name, sheet_contract(renamed, [ORDERS, CUSTOMERS]))
+    # finding 3: a value the label compares is the person's, a cell "t_1" or the question's own "t7" that no cell holds;
+    # an id the label compares nothing with is not, quoted or beside a compared value
+    for label, refused in (("where Code = 't_1'", False), ("where Code = 't7'", False), ("where (Code = 't0' or Code = 't7')", False),
+                           ("where Code in ('t0', 't7')", False), ("t0 where Currency = 't0'", True), ("'t0' calculated", True),
+                           ("where Tier = 'Gold' on t0", True), ("'t_1' calculated", True)):
+        next(view for view in stored["views"] if view["logical_name"] == "calculated")["label"] = label
+        complaints = [line for line in sheet_contract(stored, celled) if "names a store table" in line]
+        assert bool(complaints) == refused, (label, complaints)
     print("  PASS  a second sheet of one step is numbered in the tabs' order ('calculated', then 'calculated 2'), never named by the store's table id")
 
 
@@ -1744,7 +1759,7 @@ def test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_a
                      "rows": [[*row, cell] for row, cell in zip(CUSTOMERS["rows"], points)]}
         catalog, shown, broken, total = sheets(customers, keyed(customers["columns"]), gold_usd)
         position = _names(catalog).index(f"Amount{ARROW}USD")
-        assert catalog.restated == {("t0", position): (0, 2)}, catalog.restated
+        assert catalog.restated == {("t0", position, "t1"): (0, 2)}, catalog.restated
         heads, rows, provenance = shown["calculated"]
         assert heads.count(usd) == 1 and heads.count("customers:Points") == 1, heads
         assert heads[:4] == ["orders:Customer", "customers:Customer", "customers:Tier", "customers:Points"], heads
@@ -1770,7 +1785,7 @@ def test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_a
     # a customers' column that restates the key leaves the key named as itself on the key's side
     named = {"name": "customers", "columns": ["Customer", "Tier", "Name"], "rows": [[*row, row[0]] for row in CUSTOMERS["rows"]]}
     catalog, shown, broken, _total = sheets(named, keyed(named["columns"]), gold_usd)
-    assert not any(position == 0 for (_table, position) in catalog.restated), catalog.restated
+    assert not any(position == 0 for (_table, position, _part) in catalog.restated), catalog.restated
     assert shown["combined"][0][:3] == ["orders:Customer", "customers:Customer", "customers:Tier"], shown["combined"][0]
     # Name itself is on no sheet yet (finding 3 of the same review, U1b's: a key's side holds one column a position),
     # and the contract refuses that on every sheet that reads customers
@@ -1788,6 +1803,92 @@ def test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_a
     assert sum(head.endswith(f"Credit{ARROW}USD") for head in heads) == 1, heads
     assert broken == [], broken
     print("  PASS  a keyed table's column restating a converted amount leaves its product on the sheet, shown as the upload's")
+
+
+def test_a_column_a_keyed_table_holds_twice_or_another_keyed_table_restates_stands_only_on_its_own_tables_side() -> None:
+    """The Accuracy review of 40f606bb, finding 1 (live since U1a.2, 00552-yej): a keyed table's column that restates
+    one of the orders' was recorded for every key's side, whichever column it restated. Customers holding Tier and a
+    Level equal to it took the place of the Tier their own key reaches, and its folded column with it, so "where Tier =
+    Gold" failed (unknown column _t0_t1.c8_f) and served no answer; reps' Grade equal to the customers' Tier did the same
+    from another key; reps' Client equal to the orders' Customer took the customers' key off their side. A column the
+    other table's side holds already is never restated there, and a restating column stands on its own table's side
+    only. Contrast: U1a.1's answers; the twin itself is on no sheet yet (U1b's: a side holds one column a position),
+    and the contract refuses that."""
+    from engine.program.language import Agg, Col, Equals
+    from engine.program.lowering import owed
+    from engine.program.names import COUNT, SUM
+    from tests.test_datasets import _header, sheet_contract
+
+    rep = KeyLink("orders", "Rep", 4, "reps", "Rep", 0)
+    orders = {"name": "orders", "columns": [*ORDERS["columns"], "Rep"],
+              "rows": [[*row, code] for row, code in zip(ORDERS["rows"], ["r1", "r2", "r3", "r4", "r5"])]}
+
+    def sheets(customers, others, program_of):
+        tables = [orders if others else ORDERS, customers, *others]
+        links = RequestLinks({table["name"]: tuple(table["columns"]) for table in tables}, (PLACE,), (),
+                             (KEY, rep) if others else (KEY,), (MONEY,))
+        _key, _plain, _connected_key, connected = _connected("USD", customers=customers, links=links,
+                                                             orders=tables[0], others=tuple(others))
+        catalog = connected.catalog
+        program = program_of(catalog, _names(catalog))
+        views = _trail_record(catalog, program)["views"]
+        served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+        shown = {}
+        for view in views:
+            provenance = view.get("column_provenance") or []
+            shown[view["logical_name"]] = ([":".join(_header(name, provenance[at] if at < len(provenance) else None))
+                                            for at, name in enumerate(view["columns"])], view["rows"])
+        return catalog, shown, sheet_contract(served, tables), views[-1]["rows"]
+
+    def gold(names):
+        return (Equals(Col("t0", names.index(f"Customer{ARROW}Tier")), "gold"),)
+
+    def usd_of_gold(catalog, names):
+        return Agg(SUM, Col("t0", names.index(f"Amount{ARROW}USD")), "t0", gold(names))
+
+    def count_of_gold(catalog, names):
+        return Agg(COUNT, None, "t0", gold(names))
+
+    # the twins: customers' Level equals their Tier on every line, in its spelling or in capitals
+    for level in (lambda tier: tier, str.upper):
+        twins = {"name": "customers", "columns": ["Customer", "Tier", "Level"], "rows": [[*row, level(row[1])] for row in CUSTOMERS["rows"]]}
+        for program_of, answer in ((count_of_gold, 3), (usd_of_gold, 134.4)):
+            catalog, shown, broken, total = sheets(twins, [], program_of)
+            tier = _names(catalog).index(f"Customer{ARROW}Tier")
+            assert not any(position == tier for (_table, position, _part) in catalog.restated), catalog.restated
+            assert abs(float(total[0][0]) - answer) < 1e-9, total
+            assert shown["combined"][0][:3] == ["orders:Customer", "customers:Customer", "customers:Tier"], shown["combined"][0]
+            assert all("customers:Level" not in heads for heads, _rows in shown.values()), shown
+            assert broken and all("the upload 'customers''s columns ['Level'] are not on the sheet" in line for line in broken), broken
+
+    # the fan: reps' Grade equals the Tier the customers' key reaches; the reps' side keeps Grade, the customers' Tier
+    reps = {"name": "reps", "columns": ["Rep", "Office", "Grade"],
+            "rows": [["r1", "Oslo", "Gold"], ["r2", "Rome", "Silver"], ["r3", "Oslo", "Gold"], ["r4", "Bonn", "Bronze"], ["r5", "Rome", "Gold"]]}
+    for program_of, answer in ((count_of_gold, 3), (usd_of_gold, 134.4)):
+        catalog, shown, broken, total = sheets(CUSTOMERS, [reps], program_of)
+        assert abs(float(total[0][0]) - answer) < 1e-9, total
+        assert "customers:Tier" in shown["combined"][0] and "reps:Grade" not in shown["combined"][0], shown["combined"][0]
+        assert broken == [], broken
+    catalog, shown, broken, total = sheets(CUSTOMERS, [reps], lambda catalog, names: Agg(COUNT, None, "t0", (
+        *gold(names), Equals(Col("t0", names.index(f"Rep{ARROW}Office")), "oslo"))))
+    heads = shown["combined"][0]
+    assert total == [[2]] and heads.count("customers:Tier") == 1 and heads.count("reps:Grade") == 1, (total, heads)
+    assert broken == [], broken
+
+    # another key's column: reps' Client equals the orders' Customer, the customers' key, in capitals
+    reps = {"name": "reps", "columns": ["Rep", "Office", "Client"],
+            "rows": [["r1", "Oslo", "ANN"], ["r2", "Rome", "BOB"], ["r3", "Oslo", "CY"], ["r4", "Bonn", "DI"], ["r5", "Rome", "ED"]]}
+    catalog, shown, broken, total = sheets(CUSTOMERS, [reps], count_of_gold)
+    assert total == [[3]] and shown["combined"][0][:3] == ["orders:Customer", "customers:Customer", "customers:Tier"], shown["combined"][0]
+    assert "reps:Client" not in shown["combined"][0] and broken == [], (shown["combined"][0], broken)
+    catalog, shown, broken, total = sheets(CUSTOMERS, [reps], lambda catalog, names: Agg(COUNT, None, "t0", (
+        *gold(names), Equals(Col("t0", names.index(f"Rep{ARROW}Office")), "oslo"))))
+    heads, rows = shown["combined"]
+    assert total == [[2]] and heads.count("customers:Customer") == 1 and heads.count("reps:Client") == 1, (total, heads)
+    assert [row[heads.index("reps:Client")] for row in rows] == ["ANN", "BOB", "CY", "DI", "ED"], rows
+    assert [row[heads.index("customers:Customer")] for row in rows] == ["Ann", "Bob", "Cy", "Di", "Ed"], rows
+    assert broken == [], broken
+    print("  PASS  a column a keyed table holds twice, or another keyed table restates, stands only on its own table's side")
 
 
 def test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them() -> None:
@@ -2086,6 +2187,7 @@ TESTS = [
          test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id,
          test_an_amount_a_key_reaches_is_converted_on_the_sheets_and_its_table_shown_whole,
          test_a_keyed_tables_own_column_that_restates_a_converted_amount_leaves_the_amounts_product_on_the_sheet,
+         test_a_column_a_keyed_table_holds_twice_or_another_keyed_table_restates_stands_only_on_its_own_tables_side,
          test_a_difference_and_a_total_across_columns_are_headed_as_a_spreadsheet_writes_them,
          test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
          test_a_served_total_is_recomputed_by_what_its_column_computes,
