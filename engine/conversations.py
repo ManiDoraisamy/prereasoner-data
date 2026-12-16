@@ -965,7 +965,7 @@ def save_state(user_id, conversation_id, state):
             cur = conn.cursor()
             cur.execute('SELECT pg_advisory_xact_lock(hashtext(%s))',
                         (f"prereasoner-conversation-quota:{user_id}",))
-            cur.execute('SELECT c.source_bytes, c.state_bytes, c.source_hash FROM "chat"."conversation" c '
+            cur.execute('SELECT c.source_bytes, c.state_bytes, c.source_hash, c.state->\'saveOrder\' FROM "chat"."conversation" c '
                         'JOIN "chat"."user_conversation" uc ON uc.conversation_id = c.conversation_id '
                         'WHERE c.conversation_id = %s AND uc.user_id = %s',
                         (conversation_id, user_id))
@@ -975,6 +975,17 @@ def save_state(user_id, conversation_id, state):
             # Match the browser's TextEncoder(JSON.stringify(...)) quota calculation:
             # compact UTF-8 JSON, without Python's default ASCII expansion or spaces.
             source_hash = owned[2] if len(owned) > 2 else ""
+            # Page-hide can send a newer snapshot before the earlier normal request commits.
+            # Compare only within one page's writer and under the existing quota lock.
+            previous = owned[3] if len(owned) > 3 else None
+            incoming = state.get("saveOrder") if isinstance(state, dict) else None
+            if (isinstance(previous, dict) and isinstance(incoming, dict)
+                    and isinstance(incoming.get("writer"), str) and incoming["writer"]
+                    and previous.get("writer") == incoming["writer"]
+                    and type(incoming.get("sequence")) is int and type(previous.get("sequence")) is int
+                    and previous["sequence"] > incoming["sequence"] > 0):
+                conn.commit()
+                return {"saved": conversation_id}  # a later snapshot from this page already persisted
             stored_state = dict(state) if isinstance(state, dict) else state
             # The snapshot keeps the hash of the source its answer read; only one without a hash takes
             # the conversation's current one. Replacing it made an answer computed before another tab's

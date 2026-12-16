@@ -163,6 +163,37 @@ def test_a_saved_answer_keeps_the_source_it_read():
     assert json.loads(update[1][0])["sourceHash"] == "a" * 64
 
 
+def test_a_late_save_cannot_replace_the_same_pages_newer_turn():
+    class Cursor:
+        def __init__(self):
+            self.statements = []
+            self.one = None
+
+        def execute(self, statement, params=None):
+            self.statements.append(str(statement))
+            if "SELECT c.source_bytes, c.state_bytes" in str(statement):
+                assert "c.state->'saveOrder'" in statement
+                self.one = (100, 20, "", {"writer": "page-a", "sequence": 2})
+            else:
+                self.one = (0,)
+
+        def fetchone(self):
+            return self.one
+
+    cid = "c_" + "e" * 32
+    for order, writes in (({"writer": "page-a", "sequence": 1}, False),
+                          ({"writer": "page-a", "sequence": 3}, True),
+                          ({"writer": "page-b", "sequence": 1}, True), (None, True)):
+        cur = Cursor()
+        conn = _Connection(cur)
+        with patch.object(conversations, "_pg", return_value=conn), patch.object(
+                conversations.config, "max_conversation_storage_bytes", return_value=10000):
+            saved = conversations.save_state("user", cid, {"saveOrder": order, "turns": [{"q": "one"}]})
+        assert saved == {"saved": cid} and conn.commits == 1
+        assert "pg_advisory_xact_lock" in cur.statements[0]
+        assert any(sql.startswith("UPDATE ") for sql in cur.statements) == writes, cur.statements
+
+
 def test_save_state_rejects_an_oversized_snapshot_and_rolls_back():
     class Cursor:
         one = (0, 0)
@@ -1000,6 +1031,7 @@ TESTS = [
     test_conversation_page_uses_a_stable_timestamp_and_id_cursor,
     test_save_state_locks_and_replaces_only_the_previous_state_bytes,
     test_a_saved_answer_keeps_the_source_it_read,
+    test_a_late_save_cannot_replace_the_same_pages_newer_turn,
     test_save_state_rejects_an_oversized_snapshot_and_rolls_back,
     test_source_snapshot_hash_is_order_independent_but_value_sensitive,
     test_source_replacement_advances_dataset_version_and_marks_analyses_stale,

@@ -151,7 +151,7 @@ const server=http.createServer(async(req,res)=>{
   if(url.pathname==='/__state'){
     // A test replaces the stored snapshot, as another tab or device uploading changed sheets would.
     if(req.method==='POST'&&(await readJson(req)).replaceSource&&state.source)state.source.hash=sourceHash([{name:'elsewhere',data:String(Date.now())}]);
-    return send(res,200,{deleted:state.deleted,requestCount:state.requestCount,syncCount:state.syncCount});
+    return send(res,200,{deleted:state.deleted,requestCount:state.requestCount,syncCount:state.syncCount,...(state.savedTurns?{savedTurns:state.savedTurns}:{})});
   }
   if(req.method==='POST'&&url.pathname==='/api/conversation/sync'){
     const body=await readJson(req);
@@ -196,7 +196,10 @@ const server=http.createServer(async(req,res)=>{
   }
   if(req.method==='GET'&&url.pathname==='/api/conversations')return send(res,200,{conversations:state.deleted?[]:[
     {id:conversation,question:'total amount',ts:'2026-09-05T12:00:00Z'}]});
-  if(req.method==='POST'&&url.pathname==='/api/conversation/state')return send(res,200,{saved:conversation});
+  if(req.method==='POST'&&url.pathname==='/api/conversation/state'){
+    const body=await readJson(req);state.savedTurns=((body.state||{}).turns||[]).map(turn=>turn.q);
+    return send(res,200,{saved:conversation});
+  }
   if(req.method==='POST'&&url.pathname==='/api/conversation/delete'){
     const body=await readJson(req);state.deleted=body.id===conversation;return send(res,200,{deleted:body.id});
   }

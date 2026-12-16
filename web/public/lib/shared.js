@@ -84,21 +84,43 @@ const SHEET_HANDOFF = (() => {
     sessionStorage.removeItem(name); sessionStorage.removeItem(marker(name));
     if (key) await transact('readwrite', store => store.delete(key));
   }
-  async function put(name, tables){
-    await clear(name);
-    try { sessionStorage.setItem(name, JSON.stringify(tables)); return; }
-    catch (error) { if (!quota(error)) throw error; }
-    const key = tabKey(name), now = Date.now();
-    await transact('readwrite', store => {
-      store.openCursor().onsuccess = event => {
-        const cursor = event.target.result;
-        if (!cursor) return;
-        if (!cursor.value || !(now - cursor.value.at < DAY_MS)) cursor.delete();
+  // The sheet pointer and conversation metadata change together. Keep the prior values until
+  // a complete copy is available, even when storing a large workbook asynchronously.
+  async function put(name, tables, {current=()=>true, fields={}}={}){
+    const pointer=marker(name);
+    function publish(text,key){
+      if(!current())return false;
+      const next={[name]:text,[pointer]:key,...fields};
+      const previous=new Map(Object.keys(next).map(k=>[k,sessionStorage.getItem(k)]));
+      function assign(entries){
+        for(const [k,v] of entries) if(v==null) sessionStorage.removeItem(k);
+        for(const [k,v] of entries) if(v!=null) sessionStorage.setItem(k,v);
+      }
+      try{assign(Object.entries(next));}
+      catch(error){
+        for(const k of previous.keys()) sessionStorage.removeItem(k);
+        assign(previous);
+        throw error;
+      }
+      const old=previous.get(pointer);
+      if(old&&old!==key)transact('readwrite',store=>store.delete(old)).catch(()=>{});
+      return true;
+    }
+    try{return publish(JSON.stringify(tables),null);}
+    catch(error){if(!quota(error))throw error;}
+    const key=tabKey(name)+':'+crypto.randomUUID(),now=Date.now();
+    await transact('readwrite',store=>{
+      store.openCursor().onsuccess=event=>{
+        const cursor=event.target.result;
+        if(!cursor)return;
+        if(!cursor.value||!(now-cursor.value.at<DAY_MS))cursor.delete();
         cursor.continue();
       };
-      return store.put({tables, at: now}, key);
+      return store.put({tables,at:now},key);
     });
-    sessionStorage.setItem(marker(name), key);
+    let accepted=false;
+    try{accepted=publish(null,key);return accepted;}
+    finally{if(!accepted)await transact('readwrite',store=>store.delete(key)).catch(()=>{});}
   }
   // The stored sheets, or null when none were handed over.
   async function get(name){

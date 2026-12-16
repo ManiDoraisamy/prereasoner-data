@@ -546,9 +546,14 @@ def owed(program: Program, catalog: Catalog) -> dict:
     a rates sheet and a calculated one, a column a key holds from another request table a combined sheet that reads that
     table (docs/SHEETS_AS_REASONING.md). The record of the run carries it (engine/tables.py TableQuery._run_member), and
     tests/test_datasets.py sheet_contract fails a trail that leaves one out: a contract that read the emitted views alone
-    passed a trail of the total alone, its input re-pointed at the upload (the fourth outside review, 2026-12-15). A
-    filtered sheet is owed only where its condition drops lines, which the run alone knows (engine/deterministic/service.py),
-    and is not declared here."""
+    passed a trail of the total alone, its input re-pointed at the upload (the fourth outside review, 2026-12-15).
+
+    ``filters`` counts the parts of the program that keep lines by a condition the person stated or by their place
+    (_selections): each runs as a filtered sheet, or, where it keeps every line, is recorded by the run as kept whole
+    with its condition (engine/deterministic/service.py ExecutionResult.record, ``kept_whole``), which the contract
+    holds against every line it read. A trail that left the filter out and re-pointed the total at the upload, its
+    total and Result changed together to the upload's 5,160 for Ann's 100, passed every rule on the views (the fifth
+    outside review, 2026-12-15)."""
     stages: set[str] = set()
     combined: set[str] = set()
     for column in columns_of(program):
@@ -564,7 +569,24 @@ def owed(program: Program, catalog: Catalog) -> dict:
             stages.update(("rates", "calculated"))
         elif catalog.reached(column):
             stages.add("lookup")
-    return {"stages": [stage for stage in ("lookup", "rates", "calculated") if stage in stages], "combined": sorted(combined)}
+    return {"stages": [stage for stage in ("lookup", "rates", "calculated") if stage in stages], "combined": sorted(combined),
+            "filters": _selections(program)}
+
+
+def _selections(node) -> int:
+    """How many parts of ``node`` keep lines by a condition (``where``) or by their place (``taken``): a figure, a
+    breakdown, a rank or a listing that reads only some lines, each side of a comparison or calculation counted apart.
+    The lines an anti-join leaves out (``absent``) are its own sheet."""
+    from engine.program.language import Agg, Breakdown, Rank, Show
+
+    count = int(isinstance(node, (Agg, Breakdown, Rank, Show)) and (bool(node.where) or getattr(node, "taken", None) is not None))
+    if is_dataclass(node):
+        for field in fields(node):
+            if field.name not in ("where", "absent", "taken"):
+                count += _selections(getattr(node, field.name))
+    elif isinstance(node, (tuple, list)):
+        count += sum(_selections(item) for item in node)
+    return count
 
 
 def _column_values(node):

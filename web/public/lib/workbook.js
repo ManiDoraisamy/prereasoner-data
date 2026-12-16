@@ -203,6 +203,44 @@ function fmt(v,computed){
 // A column of a derived sheet the server traced to the upload or a reference (a rate, a looked-up figure) is shown as
 // its source writes it; a computed one (an amount times its rate, a total) is rounded for display.
 function asTyped(p){ return !!p&&(p.kind==='input'||p.kind==='reference'&&p.operation!=='amount × rate'); }
+// A rate the European Central Bank did not publish (a cross rate through the euro: USD to GBP is its GBP per euro over its
+// USD per euro, 0.7796981272710332619 as the knowledgebase keeps it) is drawn at the fewest significant digits, six at
+// least, at which each line's amount times it is the product the exact rate gives as drawn: 0.779698, not the 22
+// characters the fifth outside review read on the exchange rates sheet (2026-12-15). The tooltip and the record keep the
+// exact factor the calculation used, and one precision holds a column on every sheet of the answer, so a line's rate reads
+// the same on each tab. A rate of eight significant digits or fewer (the ECB publishes at most seven) and a rate the sheet
+// states are drawn as written.
+const RATE_DIGITS_LEAST=6, RATE_DIGITS_WRITTEN=8;
+function decimalOf(text){
+  const m=/^(-?)(\d*)(?:\.(\d+))?$/.exec(String(text==null?'':text).replace(/[,\s]/g,'').replace(/^([-]?)[^\d.-]+/,'$1'));
+  return m&&(m[2]||m[3])?{n:BigInt(m[1]+((m[2]||'')+(m[3]||'')||'0')),scale:(m[3]||'').length}:null; }
+function decimalText(d){
+  const neg=d.n<0n, s=(neg?-d.n:d.n).toString().padStart(d.scale+1,'0');
+  let t=d.scale?s.slice(0,s.length-d.scale)+'.'+s.slice(s.length-d.scale):s;
+  if(d.scale)t=t.replace(/0+$/,'').replace(/\.$/,'');
+  return (neg&&/[1-9]/.test(t)?'-':'')+t; }
+function significantDigits(d){ return (d.n<0n?-d.n:d.n).toString().replace(/0+$/,'').length; }
+function roundedTo(d,k){                                    // half away from zero, at k significant digits
+  const abs=d.n<0n?-d.n:d.n, drop=abs.toString().length-k;
+  if(drop<=0)return d;
+  const unit=10n**BigInt(drop); let q=abs/unit; if((abs%unit)*2n>=unit)q+=1n;
+  return {n:(d.n<0n?-q:q)*unit,scale:d.scale}; }
+function rateDigits(sheet,ci){
+  const wire=sheet.cols[ci], p=(sheet.columnProvenance||[])[ci];
+  if(!p||p.kind!=='reference'||p.operation!=='knowledgebase lookup'||!/central bank/i.test(String(p.source||''))||!/ rate$/.test(String(p.column||'')))return null;
+  const path=String(p.column).slice(0,-' rate'.length).split(' → ').slice(0,-1), lines=[];
+  for(const s of BOOK.filter(s=>s!==sheet&&s.cls==='deriv'&&Array.isArray(s.cols)&&s.cols.includes(wire)).concat([sheet])){
+    const at=s.cols.indexOf(wire), prov=s.columnProvenance||[];
+    const named=name=>prov.findIndex((q,i)=>i!==at&&q&&q.operation!=='amount × rate'&&q.column===name);
+    const amount=named(path.join(' → '))>=0?named(path.join(' → ')):named(path[path.length-1]);
+    for(const row of s.rows||[]){ const rate=decimalOf(row[at]), a=amount>=0?decimalOf(row[amount]):null; if(rate)lines.push([a,rate]); } }
+  const priced=lines.filter(([a,rate])=>a&&significantDigits(rate)>RATE_DIGITS_WRITTEN);
+  if(!priced.length||priced.length<lines.filter(([,rate])=>significantDigits(rate)>RATE_DIGITS_WRITTEN).length)return null;
+  const most=Math.max(...priced.map(([,rate])=>significantDigits(rate)));
+  const drawn=(a,rate)=>fmt(decimalText({n:a.n*rate.n,scale:a.scale+rate.scale}),true);
+  for(let k=RATE_DIGITS_LEAST;k<most;k++)
+    if(priced.every(([a,rate])=>drawn(a,roundedTo(rate,k))===drawn(a,rate)))return k;
+  return null; }
 function renderGrid(m){
   const cols=m.cols||[],rows=(m.rows||[]);
   const numeric=cols.map((_,ci)=>rows.length>0&&rows.every(r=>r[ci]===''||r[ci]==null||isNum(r[ci])));
@@ -263,12 +301,14 @@ function renderGrid(m){
       +(ds?'<span class="provtag kb" title="'+escAttr('Supplied in conversation')+'">'+esc(ds.currency)+'</span>':'')+'</th>'; }
   if(m.cls==='master') h+='<th class=newcol onclick="addMasterCol(\''+m.id+'\')" title="Add a column">+ new column</th>';   // ghost "add column" — mirrors the "+ new row" ghost row
   h+='</tr></thead><tbody>';
+  const rateK=cols.map((_,ci)=>edit?null:rateDigits(m,ci));
   const nrows=edit?Math.min(shown.length+1,MAX_RENDER_ROWS):shown.length;   // editable: one trailing blank "new record" row
   const rc=(SEL&&SEL.sid===m.id)?selRect():null;                           // the selection rectangle if the selection is on THIS sheet (any sheet)
   for(let ri=0;ri<Math.max(nrows,edit?1:0);ri++){ const row=shown[ri]||cols.map(()=>'');
     const isNew=edit&&ri===shown.length;                                    // the Access-style "new record" row (editable only)
     h+='<tr'+(isNew?' class=newrow':'')+'><td class=rn>'+(isNew?'<span class=newstar title="New row — type here to add">&lowast;</span>':((ri+1)+(edit?'<button class=rowdel title="Delete row" onclick="delRow(\''+m.id+'\','+ri+')">&times;</button>':'')))+'</td>';
-    for(let ci=0;ci<cols.length;ci++){ const exact=row[ci]==null?'':String(row[ci]), val=!edit&&asTyped(pcols[ci])?exact:fmt(row[ci],!edit);
+    for(let ci=0;ci<cols.length;ci++){ const exact=row[ci]==null?'':String(row[ci]), rate=rateK[ci]!=null?decimalOf(row[ci]):null;
+      const val=rate&&significantDigits(rate)>RATE_DIGITS_WRITTEN?decimalText(roundedTo(rate,rateK[ci])):!edit&&asTyped(pcols[ci])?exact:fmt(row[ci],!edit);
       let mark=''; if(rc){ if(ri===SEL.r&&ci===SEL.c)mark=' sel'; else if(ri>=rc.r0&&ri<=rc.r1&&ci>=rc.c0&&ci<=rc.c1)mark=' insel'; }
       const aic=(m.cls==='master'&&m.cellAI&&m.cellAI.has(ri+','+ci))?' aicell':'';   // B3: autofilled cell (edit to confirm)
       h+='<td class="'+(numeric[ci]?'n ':'')+'wbc'+mark+aic+'"'   // EVERY cell is a navigable wbc; only editable sheets accept edits/paste/new-row
@@ -1456,25 +1496,9 @@ async function run(){
   // the module-level SHEETS/question pick it up. (A normal home->reason flow has no id in the URL.)
   const linkedAnalysis=urlAnalysis();
   if(linkUnopened()){
-    const ucid=urlConvId(); let status=0;
-    try{ const tk=await window.ensureToken();
-      const r=await fetch(API_BASE+'/api/conversation?id='+encodeURIComponent(ucid),{headers:{Authorization:'Bearer '+tk}});
-      status=r.status;
-      // Only the linked conversation is taken, and only while this page still names it. An answer naming another one
-      // (a server's fault, or a slow answer to a link the page has since left) writes nothing: taken, it reloaded into
-      // the link, which still named another conversation, and loaded again without end (the fifth outside review).
-      const j=r.ok?await r.json():null;
-      if(r.ok&&!(j&&j.conversation_id===ucid&&urlConvId()===ucid)) status=0;
-      else if(r.ok){
-        await SHEET_HANDOFF.put(SS.TABLES, j.tables||[]);
-        sessionStorage.setItem(SS.Q, j.question||'');
-        if(typeof rememberConversationSource==='function')rememberConversationSource(j);
-        try{ if(j.state) sessionStorage.setItem('pr_conv_state', JSON.stringify(j.state)); else sessionStorage.removeItem('pr_conv_state'); }catch(_){}
-        sessionStorage.removeItem('pr_orch_history');           // the previous conversation's transcript is not this one's context
-        sessionStorage.setItem('pr_conversation_id', j.conversation_id);   // last: the session names it only once it holds it
-        location.reload(); return;
-      }
-    }catch(_){ status=0; }
+    const status=await loadConversation(urlConvId());
+    if(status===null)return;   // the user selected another chat while the request was pending
+    if(status===200){location.reload();return;}
     // Not opened: this page shows nothing of the session's previous conversation (its question, its sheets) and asks
     // nothing (canFollowUp), so a follow-up typed here cannot go into it.
     question=''; SHEETS.length=0; TABNAMES.length=0; bindConversationList();

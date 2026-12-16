@@ -22,6 +22,9 @@ import re
 import sys
 import subprocess
 from collections import Counter
+from contextlib import contextmanager
+from copy import deepcopy
+from unittest.mock import patch
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -287,13 +290,36 @@ def _number(cell):
 
 
 _AGGREGATE = re.compile(r"(?P<function>SUM|AVERAGE|MIN|MAX|COUNT)\((?P<distinct>DISTINCT )?(?P<column>.+)\)")
-_ATOM = re.compile(r"(?P<column>.+?) (?:(?P<empty>is (?:not )?empty)|(?P<op><=|>=|!=|<>|=|<|>) (?P<value>'(?:[^']|'')*'|-?\d+(?:\.\d+)?))")
+# a key a grouping computes from a date column (engine/deterministic/service.py _formulas): "orders per month"
+_DATE_PART = re.compile(r"(?P<part>year_month|year|month)\((?P<column>.+)\)")
+_ATOM = re.compile(r"(?P<column>.+?) (?:(?P<empty>is (?:not )?empty)|(?P<reading>is (?:not )?a (?:number|date))"
+                   r"|(?P<op><=|>=|!=|<>|=|<|>) (?P<value>'(?:[^']|'')*'|-?\d+(?:\.\d+)?))")
+_GROUPED = re.compile(r"[-+]?\d{1,3}(?:,\d{3})+(?:\.\d*)?")
+
+
+def _reads_as(reading, cell):
+    """Whether a cell is a number ("a number") or a date ("a date") as a filter's label says, read apart from the
+    engine: a blank or a cell with no digit ("n/a", "Paris", "-") is neither; a plain decimal ("1,200", "-3.5") is a
+    number and an ISO day a date. None for a cell with digits the contract does not read ("$5", "12%", "3/4/2026"):
+    the engine's reading may take it, and the contract does not guess (engine/tables.py StoreNames.reading)."""
+    text = "" if cell is None else str(cell).strip()
+    if not any(character.isdigit() for character in text):
+        return False
+    if reading == "a number":
+        plain = "," not in text or _GROUPED.fullmatch(text)
+        return True if plain and _number(text) is not None else None
+    try:
+        date.fromisoformat(text[:10])
+    except ValueError:
+        return None
+    return True
 _RATE_STEP = re.compile(r"look up the exchange rate to (?P<target>[A-Z]{3}) on (?P<code>.+)")
 UNKNOWN = object()          # what a truth cannot say: a column it reaches no row for
 # How many of each recomputation the contract made, and how many it could not (a sheet past the record's first 50
 # lines, a label or a header it cannot read): the suite prints it, so a check that never ran is seen not to have.
 CHECKED: Counter = Counter()
 UNNAMED: list[str] = []     # each total not recomputed for a column it cannot name: "<sheet>: <header>", read per answer
+UNORDERED: list[str] = []   # each ordering not recomputed for a column the sheet it reads does not show: "<sheet>: <column>"
 
 
 class RequestTruth:
@@ -335,6 +361,21 @@ class RequestTruth:
         return None if name is None else name[0]
 
 
+def _date_part(part, cell):
+    """A date cell's year-month ('2026-01'), year (2026) or month (1), as the engine's DatePart reads an ISO day: None
+    for a blank, UNKNOWN for a cell the contract reads no ISO day in."""
+    text = "" if cell is None else str(cell).strip()
+    if not text:
+        return None
+    try:
+        day = date.fromisoformat(text[:10])
+    except ValueError:
+        return UNKNOWN
+    if part == "year_month":
+        return f"{day.year:04d}-{day.month:02d}"
+    return Decimal(day.year if part == "year" else day.month)
+
+
 def _cell(cell):
     """A cell as two sheets showing one value agree on it: blank as None, a figure as its Decimal, text as written."""
     if cell is None or str(cell).strip() == "":
@@ -347,7 +388,11 @@ def _sheet(view):
     """(headers, rows, lines) of a view: each column's (table chip, header) as drawn, its rows (the record keeps the
     first 50) and how many lines it holds."""
     provenance = view.get("column_provenance") or []
-    headers = [_header(column, provenance[i] if i < len(provenance) else None) for i, column in enumerate(view.get("columns") or [])]
+    # A sheet the Result renames ("total amount → USD") keeps what each of its columns computes as its sheet heads it
+    # (engine/deterministic/service.py overlay_result, ``sheet_columns``), and is recomputed by that: read by the drawn
+    # header, every served total went unrecomputed (60 on the demos).
+    columns = view.get("sheet_columns") or view.get("columns") or []
+    headers = [_header(column, provenance[i] if i < len(provenance) else None) for i, column in enumerate(columns)]
     rows = [list(row) for row in view.get("rows") or []]
     return headers, rows, int(view.get("lines", len(rows)))
 
@@ -410,6 +455,10 @@ def _holds(atom, row, headers):
     cell = _cell(row[at] if at < len(row) else None)
     if atom.group("empty"):
         return (cell is None) == (atom.group("empty") == "is empty")
+    if atom.group("reading"):
+        kind = "a number" if atom.group("reading").endswith("number") else "a date"
+        verdict = _reads_as(kind, row[at] if at < len(row) else None)
+        return None if verdict is None else verdict != atom.group("reading").startswith("is not ")
     if cell is None:
         return False
     literal = atom.group("value")
@@ -452,7 +501,7 @@ def _first_difference(mine, theirs):
         (f"leaves out {list(next(iter(missing)))}" if missing else "")
 
 
-def _recomputed(view, sheet, sources) -> list[str]:
+def _recomputed(view, sheet, sources, decided=False) -> list[str]:
     """What one sheet breaks of its step recomputed from the sheets it reads (the Accuracy review of U1, 2026-12-15: a
     trail whose lookup dropped a line, whose filter kept a Japan line under "France", whose rate read 1.2, whose total
     read 999 passed every rule on its views). A lookup, rates or calculated sheet holds exactly its input's lines, the
@@ -544,29 +593,46 @@ def _recomputed(view, sheet, sources) -> list[str]:
             elif match and match.group("column") in there:
                 figures.append((at, match.group("function"), there[match.group("column")], bool(match.group("distinct"))))
             elif head in there:
-                keys.append((at, there[head]))
+                keys.append((at, there[head], None))
+            elif (part := _DATE_PART.fullmatch(head)) and part.group("column") in there:
+                keys.append((at, there[part.group("column")], part.group("part")))
             else:
                 UNNAMED.append(f"{name}: {head}")
                 figures = keys = None
                 break
         if figures is None:
-            CHECKED["not made: a total of a column it cannot name"] += 1
+            # a decided reading's run records what each of its columns computes (sheet_columns where the Result renames
+            # it): a total it cannot name is a record missing, not a check it could not make (the fifth outside review,
+            # 2026-12-15: a total of 999, its sheet_columns dropped, passed)
+            if decided:
+                broken.append(f"{name}: no record of what {UNNAMED[-1].split(': ', 1)[1]!r} computes")
+            else:
+                CHECKED["not made: a total of a column it cannot name"] += 1
             return broken
         if not whole:
             CHECKED["not made: a total past the record's lines"] += 1
             return broken
+        def key_of(row):
+            return tuple(_cell(row[b]) if part is None else _date_part(part, row[b]) for _, b, part in keys)
+
+        if any(cell is UNKNOWN for row in read_rows for cell in key_of(row)):
+            CHECKED["not made: a date key it reads no day of"] += 1
+            return broken
         CHECKED["totals recomputed"] += 1
         groups: dict[tuple, list] = {}
         for row in read_rows:
-            groups.setdefault(tuple(_cell(row[b]) for _, b in keys), []).append(row)
+            groups.setdefault(key_of(row), []).append(row)
         if not keys:
             groups.setdefault((), [])
         expected = {key: [Decimal(len(members)) if function == "LINES" else _figure(function, [_cell(member[b]) for member in members], distinct)
                           for _at, function, b, distinct in figures] for key, members in groups.items()}
+        actual_keys = Counter(tuple(_cell(row[a]) for a, _, _ in keys) for row in rows)
+        if actual_keys != Counter(expected.keys()):
+            broken.append(f"{name}: group keys or multiplicities differ from {read_name!r}")
         if lines != len(expected):
             broken.append(f"{name}: {lines} lines where {read_name!r} holds {len(expected)} groups")
         for row in rows:
-            key = tuple(_cell(row[a]) for a, _ in keys)
+            key = tuple(_cell(row[a]) for a, _, _ in keys)
             if key not in expected:
                 broken.append(f"{name}: {list(key)} is no group of {read_name!r}")
                 continue
@@ -591,8 +657,11 @@ def _ordered(view, sheet, read, grouped=False, grouped_from=None) -> list[str]:
         CHECKED["not made: an ordering the record does not state"] += 1
         return []
     there = _by_head(read_headers)
-    if any(term.get("by") is None and not term.get("line") or term.get("by") is not None and term["by"] not in there for term in order):
+    unshown = [str(term.get("by")) for term in order
+               if term.get("by") is None and not term.get("line") or term.get("by") is not None and term["by"] not in there]
+    if unshown:
         CHECKED["not made: an ordering by a column no sheet shows"] += 1
+        UNORDERED.append(f"{name}: {', '.join(unshown)}")
         return []
     first_line = None
     if any(term.get("line") for term in order) and grouped and grouped_from is None:
@@ -601,14 +670,21 @@ def _ordered(view, sheet, read, grouped=False, grouped_from=None) -> list[str]:
     if any(term.get("line") for term in order) and grouped:
         below_headers, below_rows, below_lines = grouped_from
         below = _by_head(below_headers)
-        keys = [(at, below[head]) for at, (_chip, head) in enumerate(read_headers) if head in below and not _AGGREGATE.fullmatch(head)]
+        keys = []     # (its column on the grouped sheet, on the sheet below, the date part it groups that column by)
+        for at, (_chip, head) in enumerate(read_headers):
+            part = _DATE_PART.fullmatch(head)
+            if head in below and not _AGGREGATE.fullmatch(head):
+                keys.append((at, below[head], None))
+            elif part and part.group("column") in below:
+                keys.append((at, below[part.group("column")], part.group("part")))
         if below_lines > len(below_rows) or not keys:
             CHECKED["not made: a group's first line past 50 lines"] += 1
             return []
         firsts: dict[tuple, int] = {}
-        for at, line in enumerate(_lines_of(below_rows, [b for _, b in keys])):
-            firsts.setdefault(line, at)
-        first_line = [firsts.get(line) for line in _lines_of(read_rows, [a for a, _ in keys])]
+        for at, row in enumerate(below_rows):
+            cells = [row[b] if b < len(row) else None for _, b, _ in keys]
+            firsts.setdefault(tuple(_cell(cell) if part is None else _date_part(part, cell) for cell, (_, _, part) in zip(cells, keys)), at)
+        first_line = [firsts.get(line) for line in _lines_of(read_rows, [a for a, _, _ in keys])]
 
     def key(at):
         row = read_rows[at]
@@ -739,7 +815,75 @@ def _looked_up(view, sheet, uploads, truth) -> list[str]:
     return broken
 
 
-def sheet_contract(response, tables, truth=None) -> list[str]:
+@contextmanager
+def observe_execution():
+    """Capture the result and stage values before overlay_result mutates the presentation record.
+
+    Local to a single synchronous evaluation. No extra rows or diagnostics go on the wire.
+    The values describe what ran. CSV expectations and RequestTruth still check its meaning.
+    """
+    from engine.deterministic import service
+
+    original = service.overlay_result
+    evidence = []
+
+    def observe(record, columns, rows):
+        evidence.append(deepcopy({
+            "views": record.get("views", []),
+            "kept_whole": record.get("kept_whole", []),
+            "owed": record.get("owed"),
+            "columns": list(columns),
+            "rows": [list(row) for row in rows],
+        }))
+        return original(record, columns, rows)
+
+    with patch.object(service, "overlay_result", observe):
+        yield evidence
+
+
+def _check_execution(response, evidence):
+    """Compare the returned workbook to a separate pre-overlay snapshot of this execution."""
+    if evidence is None:
+        return []  # structural-only probes construct a trail directly
+    if (response.get("check") or {}).get("state") == "retried":
+        CHECKED["not made: retry with its own query"] += 1
+        return []
+    if not evidence:
+        if response.get("views") or (response.get("deterministic") or {}).get("owed") is not None:
+            return ["no pre-overlay evidence for this workbook"]
+        return []
+    if len(evidence) != 1:
+        return [f"cannot identify a unique execution for the answer ({len(evidence)} recorded)"]
+    before = evidence[0]
+    shown = response.get("views") or []
+    expected = before["views"]
+    errors = []
+    record = response.get("deterministic") or {}
+    if record.get("owed") != before["owed"] or (record.get("kept_whole") or []) != before["kept_whole"]:
+        errors.append("the declared stages or filters kept whole differ from the execution")
+    if [v.get("name") for v in expected] != [v.get("name") for v in shown]:
+        errors.append("the list of stages differs from the execution")
+    else:
+        for prior, view in zip(expected, shown):
+            step = prior["name"]
+            for field in ("inputs", "op", "logical_name", "label", "order", "limit", "offset", "ties", "is_output"):
+                if prior.get(field) != view.get(field):
+                    errors.append(f"{step}: {field} differs from the execution")
+            if not prior.get("is_output"):
+                if prior.get("lines") != view.get("lines") or prior.get("rows") != view.get("rows"):
+                    errors.append(f"{step}: rows differ from the execution")
+                if prior.get("columns") != view.get("sheet_columns", view.get("columns")):
+                    errors.append(f"{step}: computation headers differ from the execution")
+    result = response.get("result") or {}
+    if "columns" not in result or list(result["columns"] or []) != before["columns"]:
+        errors.append("Result headings differ from the selected answer before presentation")
+    if "rows" not in result or [list(r) for r in result["rows"] or []] != before["rows"]:
+        errors.append("Result rows differ from the selected answer before presentation")
+    CHECKED["workbooks compared to the execution"] += 1
+    return errors
+
+
+def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
     """What the reasoning sheets of one served answer break of docs/SHEETS_AS_REASONING.md (owner, 2026-12-15, after
     the release showed one filtered sheet of `_t0___role`, a fold and a row id for "total amount in France in US
     dollars"): the row-level steps in the grammar's order (a calculated sheet first only for a filter that reads its
@@ -769,11 +913,13 @@ def sheet_contract(response, tables, truth=None) -> list[str]:
     views = response.get("views") or []
     if response.get("error"):
         return []
+    compared = _check_execution(response, evidence)
     if not views:
         retried = (response.get("check") or {}).get("state") == "retried"
         shown = (response.get("result") or {}).get("rows")
-        return [] if retried or not shown else ["an answer with a Result shows no sheet"]
-    broken = []
+        decided = (response.get("deterministic") or {}).get("owed") is not None
+        return compared if retried or (not decided and not shown) else compared + ["an answer with a Result shows no sheet"]
+    broken = compared
     record = response.get("deterministic")
     owed = (record or {}).get("owed")
     if record is None:
@@ -800,9 +946,12 @@ def sheet_contract(response, tables, truth=None) -> list[str]:
     for view in views:
         op, name = view.get("op"), view.get("name")
         sheet = _sheet(view)
+        if "sheet_columns" in view and len(view.get("sheet_columns") or []) != len(view.get("columns") or []):
+            broken.append(f"{name}: incomplete calculation headers")
         if len(sheet[1]) != min(sheet[2], RECORD_LINES):
             broken.append(f"{name}: shows {len(sheet[1])} lines where it holds {sheet[2]}")
-        broken += _recomputed(view, sheet, [(read, drawn[read]) for read in view.get("inputs") or [] if read in drawn])
+        broken += _recomputed(view, sheet, [(read, drawn[read]) for read in view.get("inputs") or [] if read in drawn],
+                              decided=owed is not None)
         broken += _looked_up(view, sheet, uploads, truth)
         if op in ("sort", "topn") and (view.get("inputs") or [None])[0] in drawn:
             read = view["inputs"][0]
@@ -877,11 +1026,84 @@ def sheet_contract(response, tables, truth=None) -> list[str]:
     for (op, name, label), (before, _before_name, _l), rank, previous in zip(ranks[1:], ranks, order[1:], order):
         if rank < previous and not (before == "convert" and op in ("filter", "world_filter")):
             broken.append(f"{name}: {op} after {before}, out of the grammar's order")
-    output = next((view for view in views if view.get("is_output")), views[-1])
+    # Each condition a decided reading states runs as a filtered sheet or, keeping every line it read, is recorded with
+    # its condition (engine/deterministic/service.py ``kept_whole``), which every line it read must meet: a trail that
+    # left the filter out, its total and Result changed together to the upload's 5,160 for Ann's 100, passed every rule
+    # on the views (the fifth outside review, 2026-12-15).
+    kept_whole = (record or {}).get("kept_whole") or []
+    for entry in kept_whole:
+        stage, reads = entry.get("stage"), list(entry.get("reads") or [])
+        if len(reads) != 1 or reads[0] not in drawn:
+            broken.append(f"{stage}: said to keep every line of {reads!r}, which no sheet shows")
+            continue
+        read_headers, read_rows, read_lines = drawn[reads[0]]
+        if entry.get("lines") != read_lines:
+            broken.append(f"{stage}: said to keep every line of {reads[0]!r}, {entry.get('lines')} of its {read_lines}")
+            continue
+        if not entry.get("label"):
+            broken.append(f"{stage}: kept every line of {reads[0]!r}, its condition not recorded")
+            continue
+        atoms = _conditions(entry["label"])
+        if atoms is None:
+            CHECKED["not made: a filter kept whole whose label it cannot read"] += 1
+            continue
+        if read_lines > len(read_rows):
+            CHECKED["not made: a filter kept whole past the record's lines"] += 1
+            continue
+        verdicts = [[_holds(atom, row, read_headers) for atom in atoms] for row in read_rows]
+        failed = next(((row, atom.group(0)) for row, line in zip(read_rows, verdicts)
+                       for atom, verdict in zip(atoms, line) if verdict is False), None)
+        if failed:
+            broken.append(f"{stage}: said to keep every line of {reads[0]!r}, but {failed[0]} does not meet {failed[1]!r}")
+        elif any(verdict is None for line in verdicts for verdict in line):
+            CHECKED["not made: a filter kept whole on a cell it cannot read"] += 1
+        else:
+            CHECKED["filters kept whole on every line"] += 1
+    if owed is not None:
+        from engine.deterministic.service import RECORD_GUARD
+
+        filtered = [view for view in views if view.get("op") in ("filter", "world_filter", "time_filter")
+                    and view.get("label") != RECORD_GUARD]
+        if len(filtered) + len(kept_whole) < int(owed.get("filters") or 0):
+            broken.append(f"the reading keeps lines by {owed['filters']} conditions; {len(filtered)} filtered sheets show "
+                          f"them and {len(kept_whole)} kept every line")
+    # A column the Result renames is headed by the words of what its sheet says it computes: a total of 165 headed
+    # "average" on the sheet and the Result together passed (the fifth outside review, 2026-12-15).
+    from engine.deterministic.service import _SHEET_FUNCTIONS
+    from engine.program.names import COUNT_DISTINCT
+    from engine.program.output import _AGG_WORDS
+
+    function_of = {sheet: program.lower() for program, sheet in _SHEET_FUNCTIONS.items()}
+    for view in views:
+        for shown, computed in zip(view.get("columns") or [], view.get("sheet_columns") or []):
+            match = _AGGREGATE.fullmatch(str(computed))
+            if match is None or shown == computed:
+                continue
+            word = _AGG_WORDS.get(COUNT_DISTINCT if match.group("distinct") else function_of.get(match.group("function")))
+            if word is not None and str(shown) != word and not str(shown).startswith(word + " "):
+                broken.append(f"{view.get('name')}: {shown!r} heads {computed!r}")
+    declared = [view for view in views if view.get("is_output")]
+    if len(declared) != 1:
+        broken.append(f"expected exactly one output sheet, found {len(declared)}")
+    output = declared[0] if declared else views[-1]
+    if not response.get("decomposition") and owed is not None:
+        required = {output.get("name")}
+        for step in reversed(views):
+            if step.get("name") in required:
+                required.update(step.get("inputs") or ())
+            else:
+                broken.append(f"{step.get('name')}: no path to the Result")
     if output is not views[-1]:
         broken.append(f"the Result {output.get('name')} is not the last sheet")
     result = (response.get("result") or {}).get("rows")
-    if result is not None and [[_number(cell) if _number(cell) is not None else cell for cell in row] for row in result[:50]] != \
+    if "result" in response and result is None:
+        broken.append("the Result has no rows field")
+    if result is not None and output.get("lines") is not None and len(result) != output["lines"]:
+        broken.append(f"the Result holds {len(result)} lines where the output declares {output['lines']}")
+    headings = (response.get("result") or {}).get("columns")
+    if headings is not None and list(headings) != list(output.get("columns") or []):
+        broken.append("the Result headings differ from the displayed output")
+    if result is not None and [[_number(cell) if _number(cell) is not None else cell for cell in row] for row in result[:RECORD_LINES]] != \
             [[_number(cell) if _number(cell) is not None else cell for cell in row] for row in (output.get("rows") or [])]:
         broken.append(f"the Result {result[:3]!r} is not its output sheet's rows")
     return broken
@@ -935,10 +1157,10 @@ def main() -> int:
                 try:
                     # the request's own database stays open past the answer, so its sheets are checked against the
                     # mappings and knowledgebase rows the request held (RequestTruth)
-                    with request_database() as database:
+                    with request_database() as database, observe_execution() as evidence:
                         response = served(schema, Q.serve, tables, question, schema,
                                           decomposition=decomposition, mode=requested_mode)
-                        sheets_broken = sheet_contract(response, tables, RequestTruth(database))
+                        sheets_broken = sheet_contract(response, tables, RequestTruth(database), evidence=evidence)
                 except Exception as exc:  # noqa: BLE001 — the matrix records backend failures
                     response = {"error": f"{type(exc).__name__}: {exc}"}
                 record = {
@@ -957,8 +1179,10 @@ def main() -> int:
                     # choice of what a sheet carries), and each total the contract could not name a column of
                     "record_bytes": _record_bytes(response),
                     "unnamed": list(UNNAMED),
+                    "unordered": list(UNORDERED),
                 }
                 UNNAMED.clear()
+                UNORDERED.clear()
                 records.append(record)
                 if os.environ.get("EVAL_REPORT"):
                     Path(os.environ["EVAL_REPORT"]).write_text(

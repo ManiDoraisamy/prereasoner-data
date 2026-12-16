@@ -82,7 +82,8 @@ const checks = `
       throw new Error('edited sheets are uploaded to the same conversation');
     await uploadedSource('token', 'total amount', true);
     if (synced.length !== 3) throw new Error('replaced stored sheets (409) are uploaded again');
-    rememberConversationSource({conversation_id: 'c_' + '1'.repeat(32), source_hash: 'b'.repeat(64), tables: SHEETS});
+    const reopenedFields=conversationSourceFields({conversation_id: 'c_' + '1'.repeat(32), source_hash: 'b'.repeat(64), tables: SHEETS});
+    for(const [key,val] of Object.entries(reopenedFields))sessionStorage.setItem(key,val);
     await settleUploadRecord();
     const reopened = await uploadedSource('token', 'total amount');
     if (synced.length !== 3 || reopened.source_hash !== 'b'.repeat(64))
@@ -340,6 +341,36 @@ const checks = `
       throw new Error('a rate or an uploaded cell was rounded for display');
     if (asTyped({kind:'reference', source:'European Central Bank', operation:'amount × rate'}) || asTyped({kind:'derived'}) || asTyped(undefined))
       throw new Error('a computed figure was shown unrounded');
+    // A cross rate (0.7796981272710332619, 22 characters on the exchange rates sheet: the fifth outside review,
+    // 2026-12-15) is drawn at the fewest significant digits, six at least, at which each line's amount times it is the
+    // product the exact rate gives as drawn, one precision on every sheet of the answer that shows it, the tooltip the
+    // exact factor. A published rate, a rate the sheet states and a rate with no amount at hand are drawn as written.
+    {
+      const rateProv = {kind:'reference', source:'European Central Bank', table:'exchange rates', column:'amount → GBP rate', operation:'knowledgebase lookup'};
+      const amountProv = {kind:'input', source:'upload', table:'orders', column:'amount'};
+      const codeProv = {kind:'input', source:'upload', table:'orders', column:'currency'};
+      const sheet = (id, rows) => ({id, cls:'deriv', name:id, cols:['_t0__c6_t', '_t0__c7_t', '_t0_rates__c10_rate'],
+        columnProvenance:[codeProv, amountProv, rateProv], rows});
+      const small = sheet('v_filtered', [['USD', '25', '0.7796981272710332619'], ['EUR', '95', '0.82865'], ['IDR', '10', '1234.567'], ['GBP', '118', '1']]);
+      BOOK = [small];
+      let drawn = renderGrid(small);
+      if (!drawn.includes('>0.779698<') || drawn.includes('>0.7796981272710332619<') || !drawn.includes('title="0.7796981272710332619"'))
+        throw new Error('a cross rate is not drawn at the precision that reproduces its product, its tooltip the exact factor: ' + drawn);
+      if (!drawn.includes('>0.82865<') || !drawn.includes('>1234.567<') || !drawn.includes('>1<'))
+        throw new Error('a published rate was not drawn as written: ' + drawn);
+      // 1,000,000 at the rate is 779698.127 as drawn, which 0.779698 makes 779698: nine digits, on every sheet showing it
+      const whole = sheet('v_rates', [['USD', '1000000', '0.7796981272710332619'], ['USD', '25', '0.7796981272710332619']]);
+      BOOK = [whole, small];
+      if (!renderGrid(whole).includes('>0.779698127<') || !renderGrid(small).includes('>0.779698127<'))
+        throw new Error('a cross rate does not reproduce every product, or reads differently on two sheets of one answer: ' + renderGrid(small));
+      BOOK = [];
+      const bare = {id:'v_bare', cls:'deriv', name:'v_bare', cols:['_t0_rates__c10_rate'], columnProvenance:[rateProv], rows:[['0.7796981272710332619']]};
+      if (!renderGrid(bare).includes('>0.7796981272710332619<')) throw new Error('a rate with no amount at hand was shortened');
+      const stated = sheet('v_stated', [['USD', '25', '0.7796981272710332619']]);
+      stated.columnProvenance = [codeProv, amountProv, {kind:'input', source:'upload', table:'orders', column:'amount → GBP rate'}];
+      BOOK = [stated];
+      if (!renderGrid(stated).includes('>0.7796981272710332619<')) throw new Error('a rate the sheet states was shortened');
+    }
     // A saved reference matching this data opens as a tab with its saved rows: the engine adds each saved reference the
     // request's tables join to the request (engine/server.py, master.relevant_tables), so an answer may read it, and a
     // sheet an answer reads is shown (rule 2). U1 offered it under "+ Reference" instead, on the false premise that no
@@ -627,7 +658,12 @@ async function linkedPage(answer, extra = {}) {
     localStorage: {getItem: () => null, setItem() {}},
     SS: {TABLES: 'tables', Q: 'question', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded'},
     SHEET_HANDOFF: {waiting: () => false, get: async () => null, clear: async () => {},
-      put: async (key, value) => storage.set(key, JSON.stringify(value))},
+      put: async (key, value, {current,fields}) => {
+        if(!current())return false;
+        storage.set(key,JSON.stringify(value));
+        for(const [k,v] of Object.entries(fields))if(v==null)storage.delete(k);else storage.set(k,v);
+        return true;
+      }},
     API_BASE: '', slug: (name, index) => name || ('t' + index), parseCSV: () => ({cols: [], rows: []}),
     confirm: () => true, addEventListener() {}, requestAnimationFrame: fn => fn(),
     fetch: async (url, init) => {
@@ -711,6 +747,11 @@ async function deepLinkChecks() {
     assert.strictEqual(wrong.storage.get('question'), 'total commission', way + ': another conversation\'s question was taken');
     assert.strictEqual(JSON.parse(wrong.storage.get('tables'))[0].name, 'payments', way + ': another conversation\'s sheets were taken');
     assert.strictEqual(JSON.parse(wrong.storage.get('pr_conv_state')).cid, PREVIOUS, way + ': another conversation\'s snapshot was taken');
+    if(answer===moved){
+      assert.strictEqual(wrong.value('FAILMSG'), null, 'the obsolete load painted over the new page');
+      assert.deepStrictEqual(await wrong.asked(), [], way + ': a follow-up was sent');
+      continue;
+    }
     assert.strictEqual(wrong.value('FAILMSG'), 'This conversation could not be loaded. Check your connection and retry.', way);
     assert(wrong.element('rail').innerHTML.includes('onclick=location.reload()'), way + ': no Retry was offered');
     assert.strictEqual(wrong.element('chatsend').disabled, true, way + ': the composer stayed open');
@@ -729,6 +770,46 @@ async function deepLinkChecks() {
     'the previous conversation\'s snapshot or transcript was kept for the linked one');
 }
 
+// Exercise the real queue with delayed acknowledgements and a page-hide copy that fails.
+async function saveChecks(){
+  const turn=()=>new Promise(r=>setImmediate(r));
+  const cid='c_'+'1'.repeat(32), other='c_'+'2'.repeat(32);
+  async function saveCase(scenario){
+    const mem=new Map([['pr_conversation_id',cid]]);
+    const sent=[],errors=[];
+    const ctx={console,TextEncoder,URL,SS:{SOURCE_INFO:'source'},crypto:require('crypto').webcrypto,
+      API_BASE:'',window:{addEventListener(){},ensureToken:async()=>'fake'},document:{addEventListener(){}},
+      sessionStorage:{getItem:k=>mem.get(k)||null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)},
+      fetch:(path,opt)=>new Promise(resolve=>sent.push({path,body:JSON.parse(opt.body),keep:opt.keepalive,resolve}))};
+    vm.createContext(ctx);vm.runInContext(conversationSource,ctx);
+    let live;
+    ctx.convSnapshot=()=>live;
+    ctx.conversationSaveError=msg=>errors.push(msg);
+    async function save(n){live={cid,v:3,turns:Array.from({length:n},(_,i)=>({q:'turn '+(i+1)}))};ctx.saveConvState();await turn()}
+    const cached=()=>JSON.parse(mem.get('pr_conv_state')||'null');
+    async function finish(n,ok=true){sent[n].resolve({ok,status:ok?200:500,json:async()=>({saved:cid,source_hash:'abc',answer_hash:'abc'})});await turn()}
+    await save(1); assert.equal(sent.length,1);
+    if(scenario==='changed chat'){
+      mem.set('pr_conversation_id',other);mem.set('pr_conv_state',JSON.stringify({cid:other,turns:[{q:'different'}]}));mem.set('source','{"sourceHash":"newer"}');
+      await finish(0);assert.equal(cached().cid,other);assert.equal(JSON.parse(mem.get('source')).sourceHash,'newer');
+    }else if(scenario==='pending'){
+      await save(2);assert.equal(cached().turns.length,2);
+      await finish(0);assert.equal(cached().turns.length,2);await finish(1);assert.equal(cached().turns.length,2);
+    }else if(scenario==='hidden'){
+      await save(2);ctx.flushConvState();await turn();
+      if(sent.length>1)await finish(1,false);
+      await finish(0);await turn();
+      assert.equal(cached().turns.length,2);assert.equal(sent.at(-1).body.state.turns.length,2);
+      assert.ok(sent.length>=3||sent.length===2&&!sent[1].keep,'page hide discarded unconfirmed latest save');
+    }else if(scenario==='small'){
+      await finish(0);assert.equal(cached().turns.length,1);assert.equal(cached().sourceHash,'abc');
+    }
+    assert(sent.every(entry=>entry.body.state.saveOrder.sequence===entry.body.state.turns.length));
+  }
+  for(const name of ['small','pending','changed chat','hidden'])await saveCase(name);
+  console.log('workbook save order: passed');
+}
+
 done.then(() => console.log('workbook reference state: passed'))
-  .then(deepLinkChecks).then(() => console.log('workbook deep link: passed'))
+  .then(saveChecks).then(deepLinkChecks).then(() => console.log('workbook deep link: passed'))
   .catch(error => { console.error(error.stack || error); process.exitCode = 1; });

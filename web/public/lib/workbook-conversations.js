@@ -25,13 +25,12 @@ function sourceKind(tables){
   if(kinds.some(k=>k==='excel'||k==='xlsx'))return 'excel';
   return kinds.some(Boolean)?kinds.find(Boolean):'upload';
 }
-function rememberConversationSource(j){
-  if(!j)return;const info={kind:sourceKind(j.tables),sourceHash:j.source_hash||'',answerHash:(j.state&&j.state.sourceHash)||'',datasetVersion:j.dataset_version||0};
+function conversationSourceFields(j){
+  const info={kind:sourceKind(j.tables),sourceHash:j.source_hash||'',answerHash:(j.state&&j.state.sourceHash)||'',datasetVersion:j.dataset_version||0};
   info.stale=!!(info.sourceHash&&info.answerHash&&info.sourceHash!==info.answerHash);
-  try{sessionStorage.setItem(SS.SOURCE_INFO,JSON.stringify(info));}catch(_){}
-  // The reopened sheets are the stored ones: the page fingerprints them when it loads (settleUploadRecord),
-  // so the next question names them instead of uploading them again.
-  try{if(j.conversation_id&&j.source_hash)sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid:j.conversation_id,sourceHash:j.source_hash,fingerprint:''}));}catch(_){}
+  // A fresh fingerprint will be computed from the actual workbook after opening.
+  const uploaded=j.source_hash?JSON.stringify({cid:j.conversation_id,sourceHash:j.source_hash,fingerprint:''}):null;
+  return {[SS.SOURCE_INFO]:JSON.stringify(info),[SS.UPLOADED]:uploaded};
 }
 
 /* ---- upload once (2026-10-02): the sheets go to the conversation when they change; a question names
@@ -90,22 +89,37 @@ async function listConversations(before){
     return {conversations:j.conversations||[],next_cursor:j.next_cursor||null};
   }catch(error){ return {conversations:[],next_cursor:null,error:error.message||'Could not load chats. Please retry.'}; }
 }
-async function openConversation(id){                          // re-hydrate a past conversation (its stored tables + prompt) at its own URL
-  const it=document.querySelector('.convitem[data-cid="'+id+'"]'); if(it) it.classList.add('loading');
-  try{ const tk=await window.ensureToken();
-    const r=await fetch(API_BASE+'/api/conversation?id='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+tk}});
-    if(!r.ok){ if(it){ it.classList.remove('loading'); it.classList.add('err'); } return; }
+// Home history, the workbook drawer and a direct link all load through the same owner.
+let conversationLoad=0;
+if(typeof window.addEventListener==='function')window.addEventListener('pagehide',()=>{conversationLoad++;});
+async function loadConversation(id){
+  const attempt=++conversationLoad, route=location.pathname+location.search;
+  const current=()=>attempt===conversationLoad&&route===location.pathname+location.search;
+  try{
+    const token=await window.ensureToken();
+    if(!current())return null;
+    const r=await fetch(API_BASE+'/api/conversation?id='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+token}});
+    if(!r.ok)return current()?r.status:null;
     const j=await r.json();
-    sessionStorage.removeItem('pr_orch_history');            // a different conversation -> fresh context
-    sessionStorage.setItem('pr_conversation_id', j.conversation_id);
-    await SHEET_HANDOFF.put(SS.TABLES, j.tables||[]);
-    sessionStorage.setItem(SS.Q, j.question||'');
-    rememberConversationSource(j);
-    try{ if(j.state) sessionStorage.setItem('pr_conv_state', JSON.stringify(j.state)); else sessionStorage.removeItem('pr_conv_state'); }catch(_){}   // restore the snapshot (else run() re-runs)
-    location.href='/reason/'+j.conversation_id+executionQuery(); // deep-linkable per-conversation URL
-  }catch(_){ if(it){ it.classList.remove('loading'); it.classList.add('err'); } }
+    if(!current())return null;
+    if(!j||j.conversation_id!==id||(j.state&&j.state.cid&&j.state.cid!==id))return 0;
+    const fields={...conversationSourceFields(j),[SS.Q]:j.question||'',
+      pr_conv_state:j.state?JSON.stringify(j.state):null,pr_orch_history:null,pr_conversation_id:id};
+    const stored=await SHEET_HANDOFF.put(SS.TABLES,j.tables||[],{current,fields});
+    return stored&&current()?200:null;
+  }catch(_){return current()?0:null;}
+}
+async function openConversation(id){
+  const item=document.querySelector('.convitem[data-cid="'+id+'"]');
+  if(item){item.classList.remove('err');item.classList.add('loading');}
+  const status=await loadConversation(id);
+  if(item)item.classList.remove('loading');
+  if(status===null)return;
+  if(status===200)location.href='/reason/'+id+executionQuery();
+  else if(item)item.classList.add('err');
 }
 function newConversation(){
+  ++conversationLoad;
   let route='/';try{const saved=sessionStorage.getItem(SS.ENTRY_ROUTE)||'/';if(/^\/(sheets|excel|csv)?\/?$/.test(saved))route=saved.replace(/\/$/,'')||'/';
     ['pr_conversation_id','pr_orch_history','pr_conv_state',SS.Q,SS.SOURCE_INFO,SS.UPLOADED].forEach(k=>k&&sessionStorage.removeItem(k));
   }catch(_){}
@@ -301,10 +315,58 @@ function compactConvSnapshot(snapshot,maxBytes=MAX_CONVERSATION_STATE_BYTES){
   if(fits()) return st;
   return null;                                                // only irreducible user-authored state is too large
 }
-let _saveStateT=null;
+// The server copy of the conversation is posted as a turn settles, one post at a time, the newest snapshot after the one
+// in flight; a page left or hidden sends again the snapshot no response has confirmed (keepalive where the body fits the
+// browser's 64 KB limit; saving the same state twice is harmless). A 700 ms debounce, with nothing sent as the page
+// went, saved 6 of 24 conversations one turn short in the Chrome gate of 00542-sar (2026-12-15): each chat left as its
+// last answer settled, the answer drawn and the saved conversation without it.
+const SAVE_KEEPALIVE_BYTES=60000;
+let _saveNext=null, _saveFlight=null, _saveUnconfirmed=null, _saveToken=null;
+let saveWriter=null, saveSequence=0;
+function stillLatestSave(full){
+  return full.cid===convId()&&full.saveOrder.sequence===saveSequence&&full.saveOrder.writer===saveWriter;
+}
+function convStateRequest(body,tk){
+  const bytes=typeof TextEncoder!=='undefined'?new TextEncoder().encode(body).length:body.length*3;
+  return {method:'POST', keepalive:bytes<=SAVE_KEEPALIVE_BYTES,
+    headers:{'content-type':'application/json','Authorization':'Bearer '+tk}, body};
+}
+async function sendConvStates(){
+  while(_saveNext){
+    const {body,full}=_saveNext; _saveNext=null;
+    try{ const tk=await window.ensureToken(); _saveToken=tk;
+      const response=await fetch(API_BASE+'/api/conversation/state',convStateRequest(body,tk));
+      // A late reply must never roll back a newer turn or replace a newly opened conversation.
+      if(!stillLatestSave(full))continue;
+      if(!response.ok) conversationSaveError('This chat view was not saved (HTTP '+response.status+'). Your answer is still available. Download it or retry saving.');
+      // The saved answer keeps the hash of the source it read (answer_hash); it is stale when another tab
+      // has uploaded since. Marking it current with the newest hash hid that (release review, 2026-10-07).
+      else{
+        const saved=await response.json();
+        if(!stillLatestSave(full))continue;
+        if(_saveUnconfirmed===body)_saveUnconfirmed=null;
+        if(saved.source_hash){const info=currentSourceInfo();info.sourceHash=saved.source_hash;info.answerHash=saved.answer_hash||saved.source_hash;info.stale=info.answerHash!==info.sourceHash;
+        try{sessionStorage.setItem(SS.SOURCE_INFO,JSON.stringify(info));full.sourceHash=info.answerHash;sessionStorage.setItem('pr_conv_state',JSON.stringify(full));}catch(_){}
+        if(typeof renderSourceStatus==='function')renderSourceStatus();}}
+    }catch(error){if(stillLatestSave(full))conversationSaveError('This chat view was not saved. Check your connection and retry saving.');}
+  }
+}
+function flushConvState(){                                    // the page is going: the snapshot no response confirmed goes with it
+  if(!_saveUnconfirmed||!_saveToken)return;
+  // The page can become visible again. A best-effort copy cannot acknowledge or drain the queue.
+  const body=_saveUnconfirmed;
+  try{ fetch(API_BASE+'/api/conversation/state',convStateRequest(body,_saveToken)).catch(()=>{}); }catch(_){}
+}
+if(typeof window.addEventListener==='function')window.addEventListener('pagehide',flushConvState);
+if(typeof document!=='undefined'&&typeof document.addEventListener==='function')
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden')flushConvState(); });
 function saveConvState(){                                     // persist the snapshot after a turn settles
   const cid=convId(); if(!cid) return;
   const full=convSnapshot(); if(!full||full.cid!==cid) return;
+  if(!saveWriter)saveWriter=crypto.randomUUID();
+  full.saveOrder={writer:saveWriter,sequence:++saveSequence};
+  _saveUnconfirmed=null;
+  _saveNext=null;
   const st=compactConvSnapshot(full);
   // Session storage is allowed to retain the fuller same-device copy. If its browser quota is
   // smaller, retry with the server-safe compact copy rather than silently losing restore state.
@@ -315,19 +377,11 @@ function saveConvState(){                                     // persist the sna
   }
   if(!st){conversationSaveError('This workbook is too large to save. Your answer is still available; download it before leaving.');return;}
   const body=JSON.stringify({id:cid, state:st});
-  clearTimeout(_saveStateT);
-  _saveStateT=setTimeout(async ()=>{                         // DEBOUNCED: durable server persist (survives a fresh session / other device)
-    try{ const tk=await window.ensureToken();
-      const response=await fetch(API_BASE+'/api/conversation/state',{method:'POST',
-        headers:{'content-type':'application/json','Authorization':'Bearer '+tk}, body});
-      if(!response.ok) conversationSaveError('This chat view was not saved (HTTP '+response.status+'). Your answer is still available. Download it or retry saving.');
-      // The saved answer keeps the hash of the source it read (answer_hash); it is stale when another tab
-      // has uploaded since. Marking it current with the newest hash hid that (release review, 2026-10-07).
-      else{const saved=await response.json();if(saved.source_hash){const info=currentSourceInfo();info.sourceHash=saved.source_hash;info.answerHash=saved.answer_hash||saved.source_hash;info.stale=info.answerHash!==info.sourceHash;
-        try{sessionStorage.setItem(SS.SOURCE_INFO,JSON.stringify(info));full.sourceHash=info.answerHash;sessionStorage.setItem('pr_conv_state',JSON.stringify(full));}catch(_){}
-        if(typeof renderSourceStatus==='function')renderSourceStatus();}}
-    }catch(error){conversationSaveError('This chat view was not saved. Check your connection and retry saving.');}
-  }, 700);
+  _saveNext={body,full}; _saveUnconfirmed=body;              // durable server persist (survives a fresh session / other device)
+  startConvSave();
+}
+function startConvSave(){
+  if(!_saveFlight)_saveFlight=sendConvStates().finally(()=>{_saveFlight=null; if(_saveNext)startConvSave();});
 }
 function conversationSaveError(message){
   let box=document.getElementById('conversation-save-error');

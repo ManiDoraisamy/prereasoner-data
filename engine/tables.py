@@ -907,9 +907,11 @@ class StoreNames:
 
     def value(self, table: str, column: str, value):
         """``value`` of ``column`` as the sheet writes it: a fold in its spelling, any other cell as it is."""
-        from engine.program.store import fold_column, position_of
+        from engine.program.store import LABEL, fold_column, position_of
 
         held = self._held(table)
+        if held is not None and column == LABEL and isinstance(value, str) and value:
+            return next((line.label for line, folded in zip(held.lines, held.label_folds) if folded == value), value)
         position = position_of(column)
         if held is None or position is None or column != fold_column(position) or not isinstance(value, str):
             return value
@@ -933,6 +935,19 @@ class StoreNames:
         from engine.program.store import position_of
 
         return self._held(table) is not None and position_of(column) is None and column in self._LINE
+
+    def reading(self, table: str, column: str) -> str | None:
+        """What a cell must be for ``column`` of store table ``table`` to hold a value, where that column is a typed
+        reading of a sheet's column: "a number" for its number reading, "a date" for its day reading. A cell that is no
+        number ("n/a", "Paris") is as absent from the number reading as a blank, so a test of it is no test of
+        emptiness (the Accuracy review, 2026-12-15: IsNumber(City) was labelled "City is not empty" and kept no line
+        of a filled column). None for any other column: its text or fold is absent only where the cell is blank."""
+        from engine.program.store import day_column, number_column, position_of
+
+        position = position_of(column)
+        if self._held(table) is None or position is None:
+            return None
+        return {number_column(position): "a number", day_column(position): "a date"}.get(column)
 
     def role_column(self, table: str, column: str) -> bool:
         """Whether ``column`` of store table ``table`` is a line's role (a record, a total or a heading line): the store's

@@ -617,6 +617,19 @@ test('a sheet showing part of its lines says how many it holds',async({page})=>{
   await expect(page.locator('.capnote')).toHaveText('showing the first 2 of 120 rows');
 });
 
+// A settled turn is saved at once, and a page left before the save is confirmed sends it as it goes: with a 700 ms
+// debounce, the Chrome gate of 00542-sar, leaving each chat as its last answer settled, found 6 of 24 conversations
+// saved one turn short (2026-12-15).
+test('a turn is saved when the page is left the moment it settles',async({page})=>{
+  await mockAuth(page,'0');
+  await page.goto('/?load=orders-tiers');
+  await page.locator('#q').fill('total amount over every line');
+  await page.getByRole('button',{name:'Ask'}).click();
+  await page.waitForFunction(()=>typeof SETTLED!=='undefined'&&SETTLED&&document.querySelector('.wb.result tbody'));
+  await page.goto('/');
+  await expect.poll(async()=>((await page.request.get('/__state')).json()).then(v=>v.savedTurns)).toContain('total amount over every line');
+});
+
 test('verify mode offers a Python/SQL picker over the same proven stages',async({page})=>{
   await mockAuth(page,'0');
   await page.goto('/?load=orders-tiers&use=both');
@@ -1029,4 +1042,111 @@ for(const outcome of ['answers','fails','errors'])test('a retry that '+outcome+'
   }
   await page.waitForTimeout(500);
   expect(sent.filter(body=>body.retry).length).toBe(1);        // the page asks the owed retry once, never in a loop
+});
+
+const chatB='c_'+'b'.repeat(32),chatC='c_'+'c'.repeat(32);
+function savedChat(id) {
+  const who=id===chatB?'Bravo':'Charlie';
+  return {conversation_id:id,question:who,tables:[{name:'sales',data:'name,amount\n'+who+',42'}],
+    state:{v:3,cid:id,turns:[{q:who,reply:'Saved '+who}],sheets:[]}};
+}
+async function twoChats(page) {
+  await mockAuth(page);
+  await page.route('**/api/conversations?*',r=>r.fulfill({json:{conversations:[
+    {id:chatB,question:'Bravo'},{id:chatC,question:'Charlie'}]}}));
+  await page.goto('/?use=py');
+  await page.getByRole('button',{name:'Login',exact:true}).click();
+  await page.getByRole('button',{name:'Conversations',exact:true}).click();
+  await expect(page.locator('.convitem')).toHaveCount(2);
+}
+test('history rejects a response that names another conversation',async({page})=>{
+  await twoChats(page);
+  await page.route('**/api/conversation?id=*',r=>r.fulfill({json:savedChat(chatC)}));
+  await page.locator('.convitem .cq').filter({hasText:'Bravo'}).click();
+  await expect(page.locator('.convitem.err, .failbox, .turn-answer').first()).toBeVisible();
+  expect(await page.evaluate(()=>sessionStorage.getItem('pr_conversation_id'))).toBeNull();
+  expect(page.url()).not.toContain(chatC);
+});
+test('history opens the most recent selection even when the previous fetch finishes first',async({page})=>{
+  await twoChats(page);
+  let unblockB,unblockC;
+  const waitB=new Promise(r=>unblockB=r),waitC=new Promise(r=>unblockC=r);
+  const started=[];
+  await page.route('**/api/conversation?id=*',async r=>{
+    const id=new URL(r.request().url()).searchParams.get('id');started.push(id);
+    await (id===chatB?waitB:waitC);
+    await r.fulfill({json:savedChat(id)}).catch(()=>{});
+  });
+  const click=name=>page.locator('.convitem .cq').filter({hasText:name}).click();
+  await click('Bravo');await expect.poll(()=>started.length).toBe(1);
+  await click('Charlie');await expect.poll(()=>started.length).toBe(2);
+  const first=page.waitForResponse(r=>r.url().includes('conversation?id='+chatB));
+  unblockB();await first;
+  await expect.poll(()=>page.evaluate(id=>document.querySelector('.convitem.loading[data-cid="'+id+'"]')===null,chatB).catch(()=>false)).toBe(true);
+  unblockC();
+  await expect(page).toHaveURL(new RegExp('/reason/'+chatC+'[?]use=py$'),{timeout:3500});
+  await expect(page.locator('.turn-answer').last()).toContainText('Saved Charlie');
+  expect(await page.evaluate(()=>sessionStorage.getItem('pr_conversation_id'))).toBe(chatC);
+});
+test('a late missing-chat response cannot erase the newer chat',async({page})=>{
+  await mockAuth(page);
+  await page.goto('/');
+  let finish;
+  const waiting=new Promise(resolve=>finish=resolve);
+  await page.route('**/api/conversation?id=*',async r=>{await waiting; await r.fulfill({status:404,json:{error:'missing'}});});
+  const request=page.waitForRequest(r=>r.url().includes('conversation?id='+chatB));
+  await page.goto('/reason/'+chatB);
+  await request;
+  await page.evaluate(id=>{history.replaceState({},'','/reason/'+id);sessionStorage.setItem('pr_conversation_id',id);
+    sessionStorage.setItem('pr_conv_state',JSON.stringify({cid:id}));},chatC);
+  const response=page.waitForResponse(r=>r.url().includes('conversation?id='+chatB));
+  finish();await (await response).finished();
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  expect(await page.evaluate(()=>sessionStorage.getItem('pr_conversation_id'))).toBe(chatC);
+  await expect(page.locator('.failbox')).toHaveCount(0);
+});
+test('a failed deep link retries its own id and restores the correct transcript without a new question',async({page})=>{
+  await mockAuth(page);
+  const reads=[],posts=[];
+  await page.route('**/api/conversation?id=*',r=>{
+    reads.push(new URL(r.request().url()).searchParams.get('id'));
+    return reads.length===1?r.fulfill({status:503,json:{error:'busy'}}):r.fulfill({json:savedChat(chatB)});
+  });
+  page.on('request',r=>{if(r.method()==='POST'&&['/chat','/api/reason','/api/conversation/sync'].includes(new URL(r.url()).pathname))posts.push(r.url());});
+  await page.goto('/reason/'+chatB);
+  await page.locator('.failbox').getByRole('button',{name:'Retry'}).click();
+  await expect(page.locator('.turn-answer').last()).toContainText('Saved Bravo');
+  expect(reads).toEqual([chatB,chatB]);expect(posts).toEqual([]);
+});
+
+
+test('a late large sheet and a quota error both preserve the last accepted workbook',async({page})=>{
+  await mockAuth(page);await page.goto('/');
+  const observed=await page.evaluate(async()=>{
+    const store=(name,data,fields,current=()=>true)=>SHEET_HANDOFF.put(SS.TABLES,[{name,data}],{current,fields});
+    const read=async()=>[(await SHEET_HANDOFF.get(SS.TABLES))[0].name,sessionStorage.getItem('pr_world_q')];
+    const big='x'.repeat(6*1024*1024);
+    await store('A','id\nA',{pr_world_q:'first'});
+    let active=true;
+    const pending=store('B',big,{pr_world_q:'obsolete'},()=>active);
+    active=false;
+    const skipped=await pending, prior=await read();
+    await store('C',big,{pr_world_q:'current'});
+    const large=await read();let failed=false;
+    try{await store('D','id\nD',{pr_world_q:big});}catch(error){failed=error.name==='QuotaExceededError';}
+    const recovered=await read();
+    await store('E','id\nE',{pr_world_q:'last'});
+    return {skipped,prior,large,failed,recovered,done:await read()};
+  });
+  expect(observed).toEqual({skipped:false,prior:['A','first'],large:['C','current'],failed:true,recovered:['C','current'],done:['E','last']});
+});
+test('a link rejects a mismatched saved transcript without asking the question again',async({page})=>{
+  await mockAuth(page);
+  const posts=[];
+  await page.route('**/api/conversation?id=*',r=>r.fulfill({json:{...savedChat(chatB),state:savedChat(chatC).state}}));
+  page.on('request',r=>{if(r.method()==='POST'&&['/chat','/api/reason','/api/conversation/sync'].includes(new URL(r.url()).pathname))posts.push(r.url());});
+  await page.goto('/reason/'+chatB);
+  await expect(page.locator('.failbox')).toContainText('could not be loaded');
+  expect(await page.evaluate(()=>sessionStorage.getItem('pr_conversation_id'))).toBeNull();
+  expect(posts).toEqual([]);
 });

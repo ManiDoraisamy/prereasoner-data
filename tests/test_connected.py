@@ -935,6 +935,247 @@ def test_a_decided_readings_trail_is_the_sheets_a_person_builds() -> None:
     print("  PASS  a decided reading's trail: the upload's columns, the lookup, the rates, the kept lines, amount × rate")
 
 
+def test_a_row_label_or_position_is_a_real_filter_even_on_an_all_record_sheet() -> None:
+    """The transfer demo selected the Toronto row by label. The answer said 8 over six visible lines totaling 61."""
+    from engine.program.language import Agg, Col, Contains, OnLine, Taken
+    from engine.program.names import LAST, SUM
+
+    _use_fake_reader()
+    hospitals = ["Mayo Clinic", "Massachusetts General Hospital", "Johns Hopkins Hospital",
+                 "Cleveland Clinic", "Charite", "Toronto General Hospital"]
+    rows = [[hospital, f"2026-08-{day:02d}", str(value)] for hospital, day, value in
+            zip(hospitals, [4, 6, 8, 11, 13, 15], [14, 11, 9, 12, 7, 8])]
+    tables = normalize_tables([{"name": "transfers", "columns": ["hospital", "signed", "transfers"], "rows": rows}])
+    _, prepared = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(tables))
+    for selection, label, kept, total in (
+        ({"where": (OnLine("t0", "toronto general hospital 2026-08-15"),)}, "Toronto General Hospital 2026-08-15", 1, 8),
+        ({"taken": Taken(LAST, 2)}, "row position >= 5", 2, 15),
+        ({"where": (Contains(Col("t0", 0), "toronto"),)}, "hospital contains 'toronto'", 1, 8),
+        ({}, None, 6, 61),
+    ):
+        program = Agg(SUM, Col("t0", 2), "t0", **selection)
+        views = _trail_record(prepared.catalog, program)["views"]
+        assert views[-1]["rows"] == [[total]], views
+        if label is None:
+            assert [v["op"] for v in views] == ["group_agg"], views
+            continue
+        assert [v["op"] for v in views] == ["filter", "group_agg"], views
+        filtered, output = views
+        assert filtered["inputs"] == ["transfers"] and output["inputs"] == [filtered["name"]], views
+        assert filtered["rows"] == rows[-kept:] and filtered["lines"] == kept, filtered
+        assert label in filtered["label"] and "_label" not in filtered["label"] and "_line" not in filtered["label"], filtered
+    print("  PASS  row labels and positions keep their filters, and an unfiltered total adds no step")
+
+
+def test_served_rank_and_output_boundaries() -> None:
+    """Damage the actual overlay, with both its Result and its last sheet changed to match."""
+    from copy import deepcopy
+    from unittest.mock import patch
+
+    from engine.deterministic import service
+    from engine.program.language import Breakdown, Col, Rank
+    from engine.program.lowering import owed
+    from engine.program.names import AVG, ENTITY_GROUP, SUM
+    from engine.program.output import answer_columns
+    from tests.test_datasets import sheet_contract
+
+    catalog = _connected("USD")[-1].catalog
+    tables = [ORDERS, CUSTOMERS]
+    country = Col("t0", _names(catalog).index(f"City{ARROW}country"))
+    amount = Col("t0", _names(catalog).index(f"Amount{ARROW}USD"))
+
+    def served(program):
+        record = _trail_record(catalog, program)
+        columns = list(answer_columns(program, catalog))
+        rows = deepcopy(record["views"][-1]["rows"])
+        service.overlay_result(record, columns, rows)
+        answer = {"views": record["views"], "result": {"columns": columns, "rows": rows},
+                  "deterministic": {"owed": owed(program, catalog)}}
+        assert not sheet_contract(answer, tables), sheet_contract(answer, tables)
+        return answer
+
+    for function in (SUM, AVG):
+        answer = served(Rank(ENTITY_GROUP, "t0", measure=amount, key=country, function=function))
+        last = answer["views"][-1]
+        assert last["rows"][0][0] == "France"
+        low = next(row for row in answer["views"][-2]["rows"] if row[0] == "Japan")
+        last["rows"] = answer["result"]["rows"] = [deepcopy(low)]
+        assert any("order puts first" in e for e in sheet_contract(answer, tables)), sheet_contract(answer, tables)
+
+    answer = served(Breakdown(SUM, amount, "t0", (country,)))
+    extra = deepcopy(answer)
+    extra["views"].insert(1, dict(extra["views"][0], name="unused_lookup"))
+    assert any("no path to the Result" in e for e in sheet_contract(extra, tables))
+    for view in answer["views"][-2:]:
+        view["rows"][1] = deepcopy(view["rows"][0])
+    answer["result"]["rows"] = deepcopy(answer["views"][-1]["rows"])
+    assert any("group keys" in e for e in sheet_contract(answer, tables)), sheet_contract(answer, tables)
+
+    rows = [[str(i)] for i in range(120)]
+    source = {"name": "customers", "columns": ["Customer"], "rows": rows}
+    full = {"name": "last", "logical_name": "listing", "inputs": ["customers"], "columns": ["Customer"],
+            "rows": rows, "lines": 120, "is_output": True, "op": "select"}
+    answer = {"views": [deepcopy(full)], "result": {"rows": deepcopy(rows), "columns": ["Customer"]},
+              "deterministic": {"owed": {"stages": [], "combined": []}}}
+    with patch.object(service, "RECORD_LINES", 10 ** 9):
+        assert not sheet_contract(answer, [source]), sheet_contract(answer, [source])
+        answer["result"]["rows"][50][0] = "wrong"
+        assert sheet_contract(answer, [source])
+        answer["result"]["rows"] = deepcopy(rows)
+    with patch.object(service, "RECORD_LINES", 50):
+        answer["views"][0]["rows"] = rows[:50]
+        assert not sheet_contract(answer, [source]), sheet_contract(answer, [source])
+        answer["result"]["rows"] = rows[:50]
+        assert sheet_contract(answer, [source])
+    print("  PASS  served group ranks, duplicate groups and full and preview Result lengths")
+
+
+def test_the_returned_workbook_still_matches_the_execution() -> None:
+    from copy import deepcopy
+
+    from engine.deterministic import service
+    from engine.program.language import Agg, Col, Equals, Rank
+    from engine.program.lowering import owed
+    from engine.program.names import ENTITY_GROUP, SUM
+    from engine.program.output import answer_columns
+    from tests.test_datasets import observe_execution, sheet_contract
+
+    catalog = _connected("USD")[-1].catalog
+    tables = [ORDERS, CUSTOMERS]
+
+    def served(program):
+        record = _trail_record(catalog, program)
+        record["owed"] = owed(program, catalog)
+        columns = list(answer_columns(program, catalog))
+        rows = deepcopy(record["views"][-1]["rows"])
+        with observe_execution() as evidence:
+            service.overlay_result(record, columns, rows)
+        reply = {"views": record.pop("views"), "result": {"columns": columns, "rows": rows}, "deterministic": record}
+        assert not sheet_contract(reply, tables, evidence=evidence)
+        return reply, evidence
+
+    reply, evidence = served(Agg(SUM, Col("t0", 2), "t0", (Equals(Col("t0", 0), "ann"),)))
+    damaged = deepcopy(reply)
+    removed = damaged["views"].pop(0)
+    damaged["views"][-1]["inputs"] = removed["inputs"]
+    damaged["views"][-1]["rows"] = damaged["result"]["rows"] = [[5160]]
+    damaged["deterministic"]["kept_whole"] = [
+        {"stage": "filtered", "reads": ["orders"], "label": "where Amount >= 0", "lines": 5}]
+    assert any("filters kept whole differ" in e for e in sheet_contract(damaged, tables, evidence=evidence))
+    for field in ("columns", "rows"):
+        damaged = deepcopy(reply)
+        del damaged["result"][field]
+        assert sheet_contract(damaged, tables, evidence=evidence)
+    damaged = deepcopy(reply)
+    damaged["views"][-1]["columns"] = damaged["result"]["columns"] = ["total Quantity"]
+    assert any("selected answer" in e for e in sheet_contract(damaged, tables, evidence=evidence))
+
+    country = Col("t0", _names(catalog).index(ARROW.join(["City", "country"])))
+    amount = Col("t0", _names(catalog).index(ARROW.join(["Amount", "USD"])))
+    reply, evidence = served(Rank(ENTITY_GROUP, "t0", measure=amount, key=country, function=SUM))
+    for order in ([], [dict(reply["views"][-1]["order"][0], descending=False)]):
+        damaged = deepcopy(reply)
+        damaged["views"][-1]["order"] = order
+        damaged["result"]["rows"] = damaged["views"][-1]["rows"] = [["Japan", 33.5]]
+        assert any("order differs" in e for e in sheet_contract(damaged, tables, evidence=evidence))
+    source = {"name": "customers", "columns": ["Customer"], "rows": [[str(i)] for i in range(120)]}
+    rows = source["rows"]
+    output = {"name": "last", "logical_name": "listing", "inputs": ["customers"], "columns": ["Customer"],
+              "rows": rows[:50], "lines": 120, "is_output": True, "op": "select"}
+    record = {"views": [deepcopy(output)], "owed": {"stages": [], "combined": []}}
+    with observe_execution() as evidence:
+        service.overlay_result(record, ["Customer"], rows)
+    answer = {"views": record.pop("views"), "result": {"columns": ["Customer"], "rows": deepcopy(rows)}, "deterministic": record}
+    assert not sheet_contract(answer, [source], evidence=evidence)
+    answer["result"]["rows"][50] = ["changed after overlay"]
+    assert any("Result rows differ" in e for e in sheet_contract(answer, [source], evidence=evidence))
+    print("  PASS  returned workbook matches the separate pre-overlay execution")
+
+
+def test_each_condition_a_reading_states_is_a_filtered_sheet_or_kept_whole() -> None:
+    """The run's record declares the conditions a reading keeps lines by (engine/program/lowering.py owed ``filters``)
+    and each filter of one that kept every line, with its condition (engine/deterministic/service.py ``kept_whole``).
+    The fifth outside review (2026-12-15) left Ann's filter out of her total, re-pointed the total at the orders and
+    changed it and the Result together to the orders' 5,160: every rule on the views passed. It dropped the record of
+    what the total computes and served 999: passed, "not made". It headed a total of 165 "average" on the sheet and
+    the Result together: passed. Each now fails; a condition that keeps every line still shows no sheet (rule 4), and
+    its record is held against every line it read. Two of the review's cases stay out, each needing a truth the answer
+    does not carry: a rate's day changed on every sheet together (the knowledgebase's, tests.test_geo), and line 51 of
+    a Result the record cuts at 50 (the served suite carries every line)."""
+    from copy import deepcopy
+
+    from engine.deterministic import service
+    from engine.program.language import Agg, Col, Compare, Equals
+    from engine.program.lowering import owed
+    from engine.program.names import GE, SUM
+    from engine.program.output import answer_columns
+    from tests.test_datasets import sheet_contract
+
+    catalog = _connected("USD")[-1].catalog
+    tables = [ORDERS, CUSTOMERS]
+
+    def served(program):
+        record = _trail_record(catalog, program)
+        columns = list(answer_columns(program, catalog))
+        rows = deepcopy(record["views"][-1]["rows"])
+        service.overlay_result(record, columns, rows)
+        return {"views": record["views"], "result": {"columns": columns, "rows": rows},
+                "deterministic": {"owed": owed(program, catalog), "kept_whole": record["kept_whole"]}}
+
+    def broken(answer, words):
+        found = sheet_contract(answer, tables)
+        assert any(words in line for line in found), f"{words!r} not among {found}"
+
+    answer = served(Agg(SUM, Col("t0", 2), "t0", (Equals(Col("t0", 0), "ann"),)))
+    assert answer["deterministic"]["owed"]["filters"] == 1 and answer["deterministic"]["kept_whole"] == [], answer["deterministic"]
+    assert sheet_contract(answer, tables) == [], sheet_contract(answer, tables)
+    lost = deepcopy(answer)
+    filtered = next(view for view in lost["views"] if view["op"] == "filter")
+    lost["views"].remove(filtered)
+    lost["views"][-1]["inputs"] = list(filtered["inputs"])
+    lost["views"][-1]["rows"] = lost["result"]["rows"] = [[sum(int(row[2]) for row in ORDERS["rows"])]]
+    broken(lost, "keeps lines by 1 conditions; 0 filtered sheets")
+    forged = deepcopy(lost)
+    forged["deterministic"]["kept_whole"] = [{"stage": "filtered", "reads": ["orders"], "label": filtered["label"], "lines": 5}]
+    broken(forged, "does not meet")
+
+    every = served(Agg(SUM, Col("t0", 2), "t0", (Compare(Col("t0", 2), GE, 0),)))
+    assert not any(view["op"] == "filter" for view in every["views"]), every["views"]
+    [kept] = every["deterministic"]["kept_whole"]
+    assert kept["reads"] == ["orders"] and kept["lines"] == 5 and "Amount" in kept["label"], kept
+    assert sheet_contract(every, tables) == [], sheet_contract(every, tables)
+    for change, words in ((dict(lines=4), "4 of its 5"), (dict(label=None), "its condition not recorded"),
+                          (dict(reads=["t_nowhere"]), "which no sheet shows")):
+        damaged = deepcopy(every)
+        damaged["deterministic"]["kept_whole"][0].update(change)
+        broken(damaged, words)
+    damaged = deepcopy(every)
+    damaged["deterministic"]["kept_whole"] = []
+    broken(damaged, "keeps lines by 1 conditions")
+
+    total = served(Agg(SUM, Col("t0", 2), "t0"))
+    output = total["views"][-1]
+    assert output["sheet_columns"] == ["SUM(Amount)"] and output["columns"] != output["sheet_columns"], output
+    assert sheet_contract(total, tables) == [], sheet_contract(total, tables)
+    unrecorded = deepcopy(total)
+    del unrecorded["views"][-1]["sheet_columns"]
+    unrecorded["views"][-1]["rows"] = unrecorded["result"]["rows"] = [[999]]
+    broken(unrecorded, "no record of what")
+    misheaded = deepcopy(total)
+    misheaded["views"][-1]["columns"] = misheaded["result"]["columns"] = ["average Amount"]
+    broken(misheaded, "'average Amount' heads 'SUM(Amount)'")
+    for change, words in ((lambda a: a["result"].update(rows=[]), "the Result holds 0 lines"),
+                          (lambda a: a["views"][-1]["rows"].append([8888]), "shows 2 lines where it holds 1"),
+                          (lambda a: a["result"].update(columns=["total in GBP"]), "the Result headings differ"),
+                          (lambda a: a["views"][-1].pop("is_output"), "exactly one output sheet, found 0"),
+                          (lambda a: a.update(result={}), "the Result has no rows field"),
+                          (lambda a: a.update(views=[]), "an answer with a Result shows no sheet")):
+        damaged = deepcopy(total)
+        change(damaged)
+        broken(damaged, words)
+    print("  PASS  each condition a reading states is a filtered sheet or kept whole by its condition; a figure is headed by what it computes")
+
+
 def test_the_sheet_contract_rejects_a_trail_broken_each_way() -> None:
     """The outside review of U1 (2026-12-15) broke a right trail nine ways and tests/test_datasets.py sheet_contract
     let each pass: a step left out (the lookup, the rates, the calculation), the total alone, no sheet, a sheet naming
@@ -961,7 +1202,7 @@ def test_the_sheet_contract_rejects_a_trail_broken_each_way() -> None:
     program = Agg(SUM, Col("t0", usd), "t0", (Equals(Col("t0", country), "france"),))
     views = _trail_record(connected.catalog, program)["views"]
     intact = {"views": views, "result": {"rows": [[165]]}, "deterministic": {"owed": owed(program, connected.catalog)}}
-    assert intact["deterministic"]["owed"] == {"stages": ["lookup", "rates", "calculated"], "combined": []}, intact["deterministic"]
+    assert intact["deterministic"]["owed"] == {"stages": ["lookup", "rates", "calculated"], "combined": [], "filters": 1}, intact["deterministic"]
     with ExitStack() as stack:
         database = stack.enter_context(scratch_database())
         _knowledgebase(database)
@@ -1102,7 +1343,7 @@ def test_the_sheet_contract_rejects_a_trail_broken_each_way() -> None:
     program = Agg(COUNT, None, "t0", (Equals(Col("t0", tier), "gold"),))
     combined = {"views": _trail_record(keyed.catalog, program)["views"], "deterministic": {"owed": owed(program, keyed.catalog)}}
     combined["result"] = {"rows": deepcopy(combined["views"][-1]["rows"])}
-    assert combined["deterministic"]["owed"] == {"stages": [], "combined": ["customers"]}, combined["deterministic"]
+    assert combined["deterministic"]["owed"] == {"stages": [], "combined": ["customers"], "filters": 1}, combined["deterministic"]
     assert sheet_contract(combined, [ORDERS, CUSTOMERS]) == [], sheet_contract(combined, [ORDERS, CUSTOMERS])
     tiers = deepcopy(combined)
     tiers["views"][0]["rows"][1][2] = "Gold"
@@ -1232,6 +1473,110 @@ def test_a_grouping_sheet_is_named_and_headed_by_what_it_shows() -> None:
     print("  PASS  a grouping sheet is named and headed by what it shows, never `value`, `rank_1` or `key_1`")
 
 
+def test_a_total_by_month_heads_its_month_by_what_it_computes() -> None:
+    """The dataset suite on U1a (2026-12-15): "how many orders per month?" grouped complex-promotions' orders by the
+    year-month of order_date, and its total's sheet headed the month `key_0`. The Result renamed it "month of
+    order_date", and nothing recorded what the column computes, so the contract could not recompute the total (a decided
+    reading's missing record fails). A key a grouping computes from a column is headed by its formula,
+    year_month(Date), and each total and the groups' order are recomputed from the days the upload holds. Contrast: a
+    key that is a column is headed by the column; a total by year is year(Date)."""
+    from engine.program.language import Breakdown, Col
+    from engine.program.lowering import owed
+    from engine.program.names import COUNT, GRAIN_MONTH, GRAIN_YEAR, SUM
+    from tests.test_datasets import sheet_contract
+
+    dated = {"name": "orders", "columns": ["Customer", "Date", "Amount", "Currency"],
+             "rows": [["Ann", "2026-01-05", "100", "EUR"], ["Bob", "2026-02-03", "50", "EUR"], ["Cy", "2026-01-20", "2000", "JPY"],
+                      ["Di", "2025-03-01", "3000", "JPY"], ["Ed", "2026-02-14", "10", "EUR"]]}
+    _use_fake_reader()
+    _key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(normalize_tables([dated, CUSTOMERS])))
+    catalog = plain.catalog
+    for program, heads, rows in (
+            (Breakdown(COUNT, None, "t0", (Col("t0", 1),), grain=GRAIN_MONTH), ["year_month(Date)", "number of lines"],
+             [["2026-01", 2], ["2026-02", 2], ["2025-03", 1]]),
+            (Breakdown(SUM, Col("t0", 2), "t0", (Col("t0", 1),), grain=GRAIN_YEAR), ["year(Date)", "SUM(Amount)"],
+             [[2026, 2160], [2025, 3000]]),
+            (Breakdown(COUNT, None, "t0", (Col("t0", 0),)), ["Customer", "number of lines"], None)):
+        views = _trail_record(catalog, program)["views"]
+        total = next(view for view in views if view["op"] == "group_agg")
+        assert total["columns"] == heads, total["columns"]
+        if rows is not None:
+            assert sorted(total["rows"]) == sorted(rows), total["rows"]
+        served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+        assert sheet_contract(served, [dated, CUSTOMERS]) == [], sheet_contract(served, [dated, CUSTOMERS])
+    # the observed reason: the month headed by the plan's name, which nothing records
+    monthly = Breakdown(COUNT, None, "t0", (Col("t0", 1),), grain=GRAIN_MONTH)
+    views = _trail_record(catalog, monthly)["views"]
+    for view in views:
+        view["columns"] = ["key_0" if column == "year_month(Date)" else column for column in view["columns"]]
+    broken = sheet_contract({"views": views, "deterministic": {"owed": owed(monthly, catalog)}}, [dated, CUSTOMERS])
+    assert any("no record of what 'key_0' computes" in line for line in broken), broken
+    # a total that misstates a month's count is caught: the check recomputes from the days
+    views = _trail_record(catalog, monthly)["views"]
+    next(view for view in views if view["op"] == "group_agg")["rows"][0][1] = 3
+    broken = sheet_contract({"views": views, "deterministic": {"owed": owed(monthly, catalog)}}, [dated, CUSTOMERS])
+    assert any("number of lines reads 3" in line for line in broken), broken
+    print("  PASS  a total by month heads its month year_month(Date), and the contract recomputes it from the days")
+
+
+def test_a_number_condition_reads_is_a_number_not_is_not_empty() -> None:
+    """The Accuracy review (2026-12-15, live on 826a32e7): a condition that a cell is a number (IsNumber, which the
+    decoder offers for number columns) is lowered as the column's number reading IS NOT NULL, and the label read every
+    IS NOT NULL as "is not empty": IsNumber(City) kept none of a filled column's lines under "where City is not empty".
+    A number column holding "n/a" is the real shape: its filtered sheet reads "where Amount is a number", keeps the
+    four lines that hold one, and the total reads it. Contrast: a blank test of a text column still reads "is not
+    empty". Negative: the old label over the same lines, and the "n/a" line kept under the new one, both fail."""
+    from copy import deepcopy
+
+    from engine.program.language import Agg, Col, IsBlank, IsNumber
+    from engine.program.lowering import owed
+    from engine.program.names import COUNT, SUM
+    from tests.test_datasets import sheet_contract
+
+    stray = {"name": "orders", "columns": ["Customer", "City", "Amount", "Currency"],
+             "rows": [["Ann", "Paris", "100", "EUR"], ["Bob", "Lyon", "n/a", "EUR"], ["Cy", "Tokyo", "2000", "JPY"],
+                      ["Di", "Osaka", "3000", "JPY"], ["Ed", "Paris", "10", "EUR"]]}
+    _use_fake_reader()
+    _key, plain = _with_transport(FakeTransport(lambda *a: {}), lambda: prepared_workbook(normalize_tables([stray, CUSTOMERS])))
+    catalog = plain.catalog
+    amount, customer = Col("t0", 2), Col("t0", 0)
+
+    def trail(program):
+        views = _trail_record(catalog, program)["views"]
+        return {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+
+    for program, label, lines, figure in ((Agg(SUM, amount, "t0", (IsNumber(amount),)), "where Amount is a number", 4, 5110),
+                                          (Agg(COUNT, None, "t0", (IsNumber(amount),)), "where Amount is a number", 4, 4)):
+        served = trail(program)
+        filtered = [view for view in served["views"] if view["op"] == "filter"]
+        assert [view["label"] for view in filtered] == [label], [view["label"] for view in filtered]
+        assert filtered[0]["lines"] == lines and all(row[0] != "Bob" for row in filtered[0]["rows"]), filtered[0]
+        total = next(view for view in served["views"] if view["op"] == "group_agg")
+        assert total["inputs"] == [filtered[0]["name"]] and total["rows"][0][0] == figure, total
+        assert sheet_contract(served, [stray, CUSTOMERS]) == [], sheet_contract(served, [stray, CUSTOMERS])
+    # a total of the column alone skips the "n/a" line as SUM does; whatever its trail shows, it says so in words
+    served = trail(Agg(SUM, amount, "t0"))
+    assert next(view for view in served["views"] if view["op"] == "group_agg")["rows"][0][0] == 5110
+    assert not any("empty" in str(view.get("label")) for view in served["views"]), [v.get("label") for v in served["views"]]
+    assert sheet_contract(served, [stray, CUSTOMERS]) == [], sheet_contract(served, [stray, CUSTOMERS])
+    # contrast: a blank test of a text column is a test of emptiness
+    served = trail(Agg(COUNT, None, "t0", (IsBlank(customer, filled=True), IsNumber(amount))))
+    assert [view["label"] for view in served["views"] if view["op"] == "filter"] == \
+        ["where Customer is not empty and Amount is a number"], [view.get("label") for view in served["views"]]
+    # the observed reason: the same four lines under "is not empty" leave out Bob's filled "n/a"
+    served = trail(Agg(SUM, amount, "t0", (IsNumber(amount),)))
+    damaged = deepcopy(served)
+    next(view for view in damaged["views"] if view["op"] == "filter")["label"] = "where Amount is not empty"
+    assert any("leaves out" in line for line in sheet_contract(damaged, [stray, CUSTOMERS])), sheet_contract(damaged, [stray, CUSTOMERS])
+    # and a sheet that keeps the "n/a" line under "is a number" holds a line its label refuses
+    damaged = deepcopy(served)
+    filtered = next(view for view in damaged["views"] if view["op"] == "filter")
+    filtered["rows"].insert(1, ["Bob", "Lyon", "n/a", "EUR"])
+    filtered["lines"] += 1
+    assert sheet_contract(damaged, [stray, CUSTOMERS]), "a line that is no number passed under 'is a number'"
+    print("  PASS  a number condition reads 'is a number' and keeps the lines that hold one; 'is not empty' is refused")
+
+
 def test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them() -> None:
     """A share crosses two totals onto one sheet: "What share of the total amount comes from Paris?" showed Paris's
     total and the whole's both headed "SUM(Amount)" once the cross carried its inputs' headers (the dataset suite,
@@ -1257,6 +1602,42 @@ def test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them() -> None
         served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
         assert sheet_contract(served, [ORDERS, CUSTOMERS]) == [], sheet_contract(served, [ORDERS, CUSTOMERS])
     print("  PASS  a share's two totals are headed apart and its ratio names them, never `value_1 / value_2`")
+
+
+def test_a_served_total_is_recomputed_by_what_its_column_computes() -> None:
+    """The Result heads a total by the answer's words ("total amount"), and the contract read a total's function and
+    column from its header: every served total went unrecomputed ("not made", 60 on the demos), and a total of 999 over
+    amounts summing to far less passed, held only by a demo's expected value, which a real workbook does not have (the
+    Accuracy review, 2026-12-15). The output sheet keeps what each column computes as its sheet heads it
+    (overlay_result, ``sheet_columns``), and the contract recomputes the Result by it. Contrast: a count."""
+    from copy import deepcopy
+
+    from engine.deterministic.service import overlay_result
+    from engine.program.language import Agg, Col
+    from engine.program.lowering import owed
+    from engine.program.names import COUNT, SUM
+    from tests.test_datasets import sheet_contract
+
+    _key, _plain, _connected_key, connected = _connected()
+    catalog = connected.catalog
+    for program, words in ((Agg(SUM, Col("t0", 2), "t0"), "total amount"), (Agg(COUNT, None, "t0", ()), "number of orders")):
+        record = _trail_record(catalog, program)
+        output = next(view for view in record["views"] if view.get("is_output"))
+        assert output["op"] == "group_agg", output
+        headed, figure = list(output["columns"]), output["rows"][0][0]
+
+        def served(value):
+            response = deepcopy(record)
+            overlay_result(response, [words], [[value]])
+            return {"views": response["views"], "deterministic": {"owed": owed(program, catalog)}}
+
+        right = served(figure)
+        result = next(view for view in right["views"] if view.get("is_output"))
+        assert result["columns"] == [words] and result["sheet_columns"] == headed, result
+        assert sheet_contract(right, [ORDERS, CUSTOMERS]) == [], sheet_contract(right, [ORDERS, CUSTOMERS])
+        broken = sheet_contract(served(999), [ORDERS, CUSTOMERS])
+        assert any("reads 999" in line for line in broken), f"a served total of 999 passed: {broken}"
+    print("  PASS  a served total headed by the answer's words is recomputed by what its column computes")
 
 
 def test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads() -> None:
@@ -1447,9 +1828,16 @@ TESTS = [
     test_a_ranked_answers_sheets_name_what_they_show_and_its_output_is_the_result,
          test_a_filter_sheet_is_shown_only_where_it_drops_lines_and_says_empty_in_words,
          test_a_grouping_sheet_is_named_and_headed_by_what_it_shows,
+         test_a_total_by_month_heads_its_month_by_what_it_computes,
+         test_a_number_condition_reads_is_a_number_not_is_not_empty,
          test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
+         test_a_served_total_is_recomputed_by_what_its_column_computes,
          test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads,
+         test_the_returned_workbook_still_matches_the_execution,
+    test_each_condition_a_reading_states_is_a_filtered_sheet_or_kept_whole,
          test_the_sheet_contract_rejects_a_trail_broken_each_way,
+    test_a_row_label_or_position_is_a_real_filter_even_on_an_all_record_sheet,
+    test_served_rank_and_output_boundaries,
     test_every_column_an_answer_leaves_lines_out_of_is_counted_whatever_its_order,
     test_an_answer_says_which_lines_its_link_matched_nothing_on,
     test_a_decided_readings_trail_names_and_badges_what_it_reads,

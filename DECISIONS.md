@@ -26,14 +26,16 @@ withdrawn and the path follows the grammar (rule 8).
   are those the conversion multiplied by (`engine/program/connected.py` `Rates`, `Catalog.conversions`;
   `engine/program/store.py` `RequestTables.ensure_trail`). The sheets show the very values the closed questions read.
 - **No store column on a sheet** (`engine/tables.py` `StoreNames.shown`, `engine/deterministic/service.py`). A line's
-  role, place and row id are not shown, and a column is shown once, as written. A condition on a line's role is no
-  condition the person stated: it leaves the label. A condition on a line's label, section or place is the reading's
-  choice of lines (OnLine, InSection) and is the person's: its sheet is shown and labelled ("where line label LIKE
-  '%toronto general hospital 2026-08-15%'"; `StoreNames.role_column`). "how many transfers in Canada?", read as that
-  line, kept 1 of 6 lines on a hidden filtered sheet, its total of 8 shown as reading the upload's 61 (the served
-  dataset suite, 2026-12-15; production showed it). A filtered sheet appears only where it drops lines (the
-  grammar's row 4), counted against the sheet or table it reads; one that drops none would repeat the sheet before
-  it. A blank check reads "where City → country is not empty", never "IS NOT NULL". Inputs name the request's tables ("orders"), and labels print numbers as written ("> 50"). A column a
+  role, place and row id are not shown, and a column is shown once, as written. Only the store's own guard, that a line
+  is a record (`role = 'record'`), leaves the label. A condition on a line's label, section or place is the reading's
+  choice of lines (OnLine, InSection, Taken) and is the person's: its sheet is shown and labelled in the sheet's words,
+  a label as the sheet writes it and a place counted from 1 ("where line label contains 'Toronto General Hospital
+  2026-08-15'", "where row position >= 5"; `_row_selection`; the fifth outside review: "line >= 4" was a place counted
+  from 0, and "LIKE '%…%'" the store's). "how many transfers in Canada?", read as that line, kept 1 of 6 lines on a
+  hidden filtered sheet, its total of 8 shown as reading the upload's 61 (the served dataset suite, 2026-12-15;
+  production showed it). A filtered sheet appears only where it drops lines (the grammar's row 4), counted against the
+  sheet or table it reads; one that drops none would repeat the sheet before it, and the run's record keeps its
+  condition (`kept_whole`), which the contract holds against every line it read. A blank check reads "where City → country is not empty", never "IS NOT NULL"; a check that a cell is a number reads "where Amount is a number" (a date: "is a date"), since a cell that is no number, "n/a", is as absent from the column read as a number as a blank: it read "is not empty" and kept none of a filled column's lines (the Accuracy review; `StoreNames.reading`, `tests/test_connected.py` `test_a_number_condition_reads_is_a_number_not_is_not_empty`). Inputs name the request's tables ("orders"), and labels print numbers as written ("> 50"). A column a
   later stage carries is headed by the column it carries ("bank", not `shown_0`), a tie's order (`tied_line`) is not
   shown, and a figure a calculation adds is headed by its formula ("amount × (1 - commission_percent / 100)", not
   `aggregate_operand_1`).
@@ -49,10 +51,40 @@ withdrawn and the path follows the grammar (rule 8).
   without the prefix (`turn-renderer.js` `stepLabel`); a column named "max speed" is no maximum. The dataset
   contract fails a sheet headed by a plan's own name (`value`, `rank_1`, `key_0`, `tied_line`, `shown_0`,
   `aggregate_operand_1`).
+- **A settled turn is saved as it settles** (the Chrome gate of 00542-sar, 2026-12-15). The page posted the
+  conversation 700 ms after its last change and sent nothing as it went: the gate, leaving each chat as its last answer
+  settled, found 6 of 24 conversations saved one turn short, the answer drawn and gone on reopening elsewhere. The post
+  goes at once, one at a time, the newest snapshot after the one in flight, and a page left or hidden sends the snapshot
+  no response has confirmed (keepalive where the body fits the browser's 64 KB; `web/public/lib/workbook-conversations.js`
+  `saveConvState`, `flushConvState`; `web/tests/browser/release-flow.spec.js` "a turn is saved when the page is left the
+  moment it settles"). Each snapshot carries its page's writer and a rising sequence (`saveOrder`), and the server,
+  under the conversation's quota lock, keeps a page's later snapshot over an earlier one that arrives after it
+  (`engine/conversations.py` `save_state`); the page drops a reply to a save that is no longer its newest or names
+  another conversation, and the copy sent as the page hides leaves the ordinary queue to deliver the newest (the sixth
+  outside review: an older save's reply replaced the newer snapshot, a reply for one chat replaced another's, and
+  hiding the page dropped the waiting save; `tests/test_conversations.py`
+  `test_a_late_save_cannot_replace_the_same_pages_newer_turn`, `web/tests/workbook_reference.test.js` "save order").
+  What this cannot close: a long conversation's body is larger than keepalive takes, so one left within a post's round
+  trip can still lose its last turn, and two tabs, a reload or a second device are writers a page's sequence does not
+  order. The server keeping each settled turn itself as it answers, the browser saving view state only, is the fix
+  that closes it, released next on its own.
+- **One loader opens a conversation** (the sixth outside review). The history list, the drawer, a direct link and its
+  Retry open a conversation through one owner (`workbook-conversations.js` `loadConversation`): a selection takes a
+  new attempt, and an answer, a failure or a stored sheet is taken only while that attempt and the page's address are
+  still current, so a click on B whose answer comes after a click on C leaves C, a late 404 for B cannot clear C, and
+  an answer naming another conversation, or a saved transcript of another, is refused. The sheets, the question, the
+  source record and the conversation's id are stored as one set and the prior set is restored on a storage failure
+  (`shared.js` `SHEET_HANDOFF.put`).
 - **What the client shows is what the step used** (the outside review of U1, 2026-12-15, in the rendered workbook).
   A rate is shown as the European Central Bank writes it: rounded to three decimals, 1.0754 showed 1.075 and 310 ×
   the shown rate was 333.25 beside 333.374 (`web/public/lib/workbook.js` `asTyped`: a column traced to the upload or
-  a reference shows as its source writes it, a computed one is rounded). A rate's chip is the sheet it was looked up
+  a reference shows as its source writes it, a computed one is rounded). A cross rate through the euro is the
+  knowledgebase's quotient of two published rates, 0.7796981272710332619 USD to GBP, 22 characters (the fifth outside
+  review): it is drawn at the fewest significant digits, six at least, at which every line's amount times it is the
+  product drawn, the same on every sheet, the exact factor in the tooltip and the record (`rateDigits`). Drawing the two
+  published rates instead was not taken: the product would have to be computed from them, which moves every conversion's
+  text in the 19th digit, and the choice's request shows each answer's cells, so every conversion question's recorded
+  calls would be asked again. A rate's chip is the sheet it was looked up
   on ("exchange rates"), not the orders. A step reopened from a saved conversation keeps the name it was served
   with: its logical name and `computes` are saved with it (`workbook-conversations.js`), where "exchange rates"
   reopened as "enriched". The conversion's sentence says what it did, not that the Result sums it. A join step
@@ -101,8 +133,35 @@ withdrawn and the path follows the grammar (rule 8).
   `engine/deterministic/service.py` `RECORD_LINES`), so a sheet cut at 50 is told from a sheet missing a line. The
   served dataset suite lifts the cut in its own process and checks every sheet whole, in the form it is headed (at
   50, 64 of 99 demo totals went unchecked); the cut is held by the web and browser tests. The suite prints the checks
-  it made and did not, and lists each total whose column it cannot name. The damage test holds 32
-  trails; the rules before let all thirteen of the review's pass.
+  it made and did not, and lists each total whose column it cannot name and each ordering by a column the sheet it
+  reads does not show. The damage test holds 32 trails; the rules before let all thirteen of the review's pass.
+- **The record says what each column computes and each condition the reading keeps lines by** (the fifth outside
+  review, 2026-12-15). The Result heads a figure by the answer's words ("total Amount → USD"), and the sheets it
+  renames head it so too: each renamed sheet keeps what its columns compute as its sheet heads them (`sheet_columns`,
+  `overlay_result`), and the contract recomputes a served total and ordering by it. Read by the drawn header, every
+  served total went unrecomputed (60 on the demos), a total of 999 passed, and six rankings' orderings went unchecked.
+  For a decided reading a total whose column the record does not name fails ("no record of what it computes"), and a
+  figure headed by another function's words than its sheet computes fails (165 headed "average"). The run's record
+  declares how many conditions the program keeps lines by (`owed` `filters`, `engine/program/lowering.py`
+  `_selections`): each is a filtered sheet, or a filter recorded as kept whole with its condition, which every line it
+  read must meet. Ann's filter left out, the total re-pointed at the orders and served with the Result as their 5,160,
+  passed every rule on the views; it fails. The contract also fails a group key repeated or lost, a sheet no path
+  takes to the Result, an answer with no output sheet or two, a Result whose line count or headings differ from its
+  output sheet's, and compares as many Result lines as the record carries (`tests/test_connected.py`
+  `test_served_rank_and_output_boundaries`, `test_each_condition_a_reading_states_is_a_filtered_sheet_or_kept_whole`,
+  `test_a_row_label_or_position_is_a_real_filter_even_on_an_all_record_sheet`). Two cases need a truth the answer does
+  not carry and stay with the suites that hold it: a rate's day changed on every sheet together (the knowledgebase's,
+  `tests.test_geo`), and line 51 of a Result the record cuts at 50 (the served suite carries every line).
+  The served suite also holds each answer against the same run's execution, copied in the test's process before
+  `overlay_result` presents it (`tests/test_datasets.py` `observe_execution`, `_check_execution`; nothing more goes on
+  the wire): the steps, their inputs, orders, limits and ties, each sheet's lines and what its columns compute, the
+  record's stages and filters kept whole, and the whole Result. A wrong answer whose sheets agree with each other, the
+  total re-pointed with a condition every line meets, Japan for France with the order gone, line 51 changed after
+  the cut, fails it (the sixth outside review: 13 of 14 such answers passed the contract). It shows only that
+  presentation changed nothing; it cannot see a wrong execution, so the recomputation from the upload stands beside
+  it, and an answer the retry wrote is counted as not compared. A key the grouping computes from a date is headed by
+  its formula on the record (`year_month(order_date)`, where it showed `key_0`), and the contract recomputes its
+  groups from the days the sheet below holds; the person reads the Result's words, "month of order_date".
 - **An ordering is recomputed from the sheet it reads; a sheet says when it shows part of its lines** (the Accuracy
   review's second round). A top results sheet showing Ed's 11, the lowest, under "the highest", and a breakdown's sorted
   sheet reversed passed every rule: the record named no order. Each ordering's record now states it in its input

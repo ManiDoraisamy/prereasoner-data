@@ -258,6 +258,9 @@ def _computes(stages, formulas, carried, names) -> dict[str, str]:
 
 # The lines of each sheet the run's record carries: its first RECORD_LINES, beside how many it holds ("lines")
 RECORD_LINES = 50
+# The label of a filter that keeps a sheet's records and leaves its total and heading lines out: the store's, no
+# condition the person stated (tests/test_datasets.py sheet_contract counts the filters a reading owes without it)
+RECORD_GUARD = "where the line is a record of the sheet, not a total or heading line"
 _SHEET_FUNCTIONS = {"SUM": "SUM", "AVG": "AVERAGE", "MIN": "MIN", "MAX": "MAX", "MEDIAN": "MEDIAN", "STDEV": "STDEV", "COUNT": "COUNT"}
 
 
@@ -333,6 +336,12 @@ def _formulas(stages, labels, names, carried, shapes=None, sections=None, wheres
             elif not isinstance(value, (ColumnValue, ViewValue)):
                 formula = _term(value, labels, names, source)
                 held[item.name] = formula[1:-1] if formula.startswith("(") and formula.endswith(")") else formula
+        for item in view.group_by if isinstance(view, ReducedView) else ():
+            # a key the grouping computes from a column, "orders per month" by year_month(order_date): its sheet heads
+            # it by that formula, where it showed `key_0` and the record held nothing a total could be recomputed by
+            # (the dataset suite on U1a, 2026-12-15); a key that is a column is headed by the column (``carried``)
+            if isinstance(_operand(item.value), FunctionValue):
+                held[item.name] = _term(item.value, labels, names, source)
         for aggregate in view.aggregates if isinstance(view, ReducedView) else ():
             if aggregate.operand is None:
                 held[aggregate.name] = "number of lines"
@@ -358,7 +367,11 @@ def answer_heads(record: dict, planned, shown) -> list[str]:
 def overlay_result(record: dict, columns, rows) -> None:
     """The output sheet shows the Result (docs/SHEETS_AS_REASONING.md: the figure's stage is the one the Result
     overlays): its columns and rows as the answer gives them, its badges the server's (engine/provenance.py), and each
-    column another sheet heads as the output did is headed as the Result names it."""
+    column another sheet heads as the output did is headed as the Result names it. Where the Result names a column by
+    the answer's words ("total amount → USD"), each renamed sheet keeps its own header, what the column computes
+    ("SUM(Amount → USD)"), as ``sheet_columns``: each served total and ordering is recomputed from it
+    (tests/test_datasets.py sheet_contract; the Accuracy review, 2026-12-15: a served total of 999 over amounts summing
+    to 165 passed, its column unnamed)."""
     views = record.get("views") or []
     output = next((view for view in views if view.get("is_output")), None)
     if output is None:
@@ -366,8 +379,14 @@ def overlay_result(record: dict, columns, rows) -> None:
     renamed = {}
     if len(output["columns"]) == len(columns):
         renamed = {before: str(after) for before, after in zip(output["columns"], columns) if before != after and "__" not in str(before)}
+    # Preserve the names the aggregate and order steps use before replacing them with display wording.
+    # An upstream group can be renamed too, and its consumer still sorts by the original column.
+    if len(output["columns"]) == len(columns) and list(output["columns"]) != list(columns):
+        output.setdefault("sheet_columns", list(output["columns"]))
     for view in views:
         if view is not output and renamed:
+            if any(column in renamed for column in view["columns"]):
+                view.setdefault("sheet_columns", list(view["columns"]))
             view["columns"] = [renamed.get(column, column) for column in view["columns"]]
             for badge in view.get("column_provenance") or ():
                 if isinstance(badge, dict) and badge.get("kind") == "derived" and badge.get("column") in renamed:
@@ -379,15 +398,57 @@ def overlay_result(record: dict, columns, rows) -> None:
 
 
 def _line_condition(predicate, names) -> bool:
-    """Whether ``predicate`` compares a line's role (a record, not a total or heading line), which is the store's and no
-    condition the person stated. A condition on a line's label, section or place is the reading's choice of lines and
-    is shown: "how many transfers in Canada?", read as the line labelled Toronto General Hospital's, kept 1 of 6 lines
-    on a filtered sheet that was hidden, so its total of 8 read as the upload's whole, which sums to 61 (the served
-    dataset suite, 2026-12-15)."""
-    if names is None or isinstance(predicate, JunctionValue):
+    """Only the implicit record guard may be left out of the explanation.
+
+    A row label, section or position can select a strict subset even when every row is a record.
+    """
+    if names is None or isinstance(predicate, JunctionValue) or predicate.operator != "=":
         return False
-    return any(isinstance(side := _operand(value), ColumnValue) and names.role_column(side.table, side.column)
-               for value in (predicate.left, predicate.right))
+    from engine.sheet.names import RECORD
+
+    col, literal = _operand(predicate.left), _operand(predicate.right)
+    return (isinstance(col, ColumnValue) and names.role_column(col.table, col.column)
+            and isinstance(literal, LiteralValue) and literal.value == RECORD)
+
+
+def _row_selection(predicate, names):
+    """Describe row selection without the store's zero-based positions or LIKE wildcards."""
+    if names is None:
+        return None
+    col, literal = _operand(predicate.left), _operand(predicate.right)
+    if not isinstance(col, ColumnValue) or not isinstance(literal, LiteralValue):
+        return None
+    from engine.program.store import LABEL, LINE, SECTION_PATH
+
+    term = literal.value
+    if not names.line_column(col.table, col.column):
+        if predicate.operator != "LIKE" or not isinstance(term, str) or "%" in term.strip("%") or "_" in term:
+            return None
+        text = term.strip("%")
+        if not text:
+            return None
+        head = _term(col, {}, names)
+        if term.startswith("%") and term.endswith("%"):
+            return f"{head} contains {text!r}"
+        if term.endswith("%"):
+            return f"{head} starts with {text!r}"
+        if term.startswith("%"):
+            return f"{head} ends with {text!r}"
+        return None
+    if col.column == LINE and predicate.operator in {"<=", ">=", "<", ">", "="} and isinstance(term, int):
+        return f"row position {predicate.operator} {term + 1}"
+    if col.column in (LABEL, SECTION_PATH) and predicate.operator == "LIKE" and isinstance(term, str):
+        if "_" in term or "%" in term.strip("%"):
+            return None
+        text = term.strip("%")
+        if col.column == SECTION_PATH and text.startswith("| ") and text.endswith(" |"):
+            kind = "innermost section" if not term.endswith("%") else "section"
+            return f"{kind} = {text[2:-2]!r}"
+        if term.startswith("%") and term.endswith("%"):
+            if col.column == LABEL:
+                return f"line label contains {names.value(col.table, col.column, text)!r}"
+            return f"section contains {text!r}"
+    return None
 
 
 def _condition(predicate, labels, references, names=None):
@@ -407,9 +468,19 @@ def _condition(predicate, labels, references, names=None):
         return f" {predicate.operator.lower()} ".join(parts)
     if _line_condition(predicate, names):
         return ""
+    selection = _row_selection(predicate, names)
+    if selection:
+        return selection
     if predicate.operator in ("IS", "IS NOT") and isinstance(_operand(predicate.right), LiteralValue) and _operand(predicate.right).value is None:
-        # "where Cylinders is not empty", never SQL's "IS NOT NULL" (the outside review of U1, 2026-12-15)
-        return f"{_term(predicate.left, labels, names)} is {'not ' if predicate.operator == 'IS NOT' else ''}empty"
+        # "where Cylinders is not empty", never SQL's "IS NOT NULL" (the outside review of U1, 2026-12-15); a column's
+        # number or day reading holds no value for a cell that is no number or date, so its test reads "where Amount is
+        # a number" (StoreNames.reading; "City is not empty" kept none of a filled column's lines, the Accuracy review)
+        filled = predicate.operator == "IS NOT"
+        left = _operand(predicate.left)
+        reading = names.reading(left.table, left.column) if names is not None and isinstance(left, ColumnValue) else None
+        if reading is not None:
+            return f"{_term(predicate.left, labels, names)} is {'' if filled else 'not '}{reading}"
+        return f"{_term(predicate.left, labels, names)} is {'not ' if filled else ''}empty"
     shown = labels if (_names_reference(predicate.left, references)
                        or _names_reference(predicate.right, references)) else _spelled(predicate, names)
     return f"{_term(predicate.left, shown, names)} {predicate.operator} {_term(predicate.right, shown, names)}"
@@ -521,6 +592,7 @@ class ExecutionResult:
             for section in self.emission.python.manifest["sections"]
         }
         views = []
+        kept_whole = []     # each filter of a condition the person stated that kept every line it read: no sheet
         shown_as: dict[str, dict[str, str]] = {}     # each stage's column -> the header its sheet shows it under
         badges: dict[str, dict] = {}       # a column a stage computed -> its badge, which later stages carry
         for step, statement, rows in zip(
@@ -543,6 +615,9 @@ class ExecutionResult:
                        for column in columns]
             shown_as[step] = dict(zip(columns, headers))
             if step in self.unshown:
+                if step in self.step_labels:
+                    kept_whole.append({"stage": self.emission.python.manifest["view_logical_names"][step],
+                                       "reads": self._inputs(step), "label": self.step_labels[step], "lines": len(rows)})
                 continue
             lines = len(rows)
             rows = self.displayed(step, rows[:RECORD_LINES])
@@ -596,6 +671,9 @@ class ExecutionResult:
             "sql": self.emission.sql.record(),
             "python": self.emission.python.record(),
             "views": views,
+            # the filters of a reading's conditions that kept every line they read (rule 4: no sheet), each with its
+            # condition, which tests/test_datasets.py sheet_contract holds against those lines
+            "kept_whole": kept_whole,
             "final_sql": next(
                 view["sql"]
                 for view in views
@@ -828,8 +906,12 @@ class DeterministicAnalysis:
         for view in filters:
             if at[view.name] != output_index and len(view_rows[at[view.name]]) == self._lines(view.source, at, view_rows, bind, schema_map):
                 # docs/SHEETS_AS_REASONING.md row 4: a filtered sheet appears when lines are dropped; one that drops
-                # none would repeat the sheet before it (the outside review of U1, 2026-12-15)
+                # none would repeat the sheet before it (the outside review of U1, 2026-12-15). The record keeps its
+                # condition (``kept_whole``): the contract holds it against every line it read.
                 unshown.add(view.name)
+                condition = _condition(view.predicate, labels, reference[view.source], self.names)
+                if condition:
+                    step_labels[view.name] = "where " + condition
                 continue
             condition = _condition(view.predicate, labels, reference[view.source], self.names)
             if condition:
@@ -840,10 +922,10 @@ class DeterministicAnalysis:
             if condition:
                 step_labels[view.name] = "where " + condition + (
                     "" if not lines or kept else " (the sheet's total and heading lines left out)")
-            elif lines and kept:
-                unshown.add(view.name)
             else:
-                step_labels[view.name] = "where the line is a record of the sheet, not a total or heading line"
+                # The no-op check above has already removed filters that retained every row.
+                # A filter that changed cardinality must remain in the chain, whatever its predicate.
+                step_labels[view.name] = RECORD_GUARD
         if self.names is not None:
             for view in stages:
                 if isinstance(view, EnrichedView):

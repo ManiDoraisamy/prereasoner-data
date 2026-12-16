@@ -135,18 +135,26 @@ reasons). A check is kept only with the damage it refuses: each test below fails
 - SR11. Each historical rail link restores its exact result while the input-table tabs remain present. Chrome gate only.
 - SR12. A decided reading shows every sheet it owes, declared from its program and the request's links, not from the
   views emitted: a lookup for a column the links reach, rates and calculated sheets for a converted amount, a combined
-  sheet reading each table a key reaches (`engine/program/lowering.py` `owed`), and a filtered sheet wherever its
-  condition drops lines, a line picked by its label or section among them (only a condition on a line's role is the
-  store's). `sheet_contract`; `tests/test_connected.py` `test_the_sheet_contract_rejects_a_trail_broken_each_way`
-  (eleven damaged trails, and the trail 5294ce14 served, refused for the lookup, rates and calculated sheets it left
-  out) and `test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads`.
+  sheet reading each table a key reaches (`engine/program/lowering.py` `owed`), and a filtered sheet for each
+  condition the program keeps lines by (`owed` `filters`), a line picked by its label, section or place among them
+  (only the guard that a line is a record is the store's), or, where the condition keeps every line, the record of it
+  (`kept_whole`), held against every line it read. `sheet_contract`; `tests/test_connected.py`
+  `test_the_sheet_contract_rejects_a_trail_broken_each_way` (eleven damaged trails, and the trail 5294ce14 served,
+  refused for the lookup, rates and calculated sheets it left out),
+  `test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads`,
+  `test_a_row_label_or_position_is_a_real_filter_even_on_an_all_record_sheet` and
+  `test_each_condition_a_reading_states_is_a_filtered_sheet_or_kept_whole`.
 - SR13. A rate is drawn as the European Central Bank writes it, and each converted line recomputes from the amount and
-  rate as drawn. `web/tests/workbook_reference.test.js` (`asTyped`); the Chrome gate reads the drawn cells.
+  rate as drawn. A cross rate through the euro, which the ECB does not publish, is drawn at the fewest significant
+  digits, six at least, at which each line's amount times it is the product drawn, one precision on every sheet of the
+  answer, the exact factor in its tooltip and the record. `web/tests/workbook_reference.test.js` (`asTyped`,
+  `rateDigits`); the Chrome gate reads the drawn cells.
 - SR14. A reopened conversation names its steps as they were served, and a step saved with fewer rows than it has
   reopens from the complete analysis. `web/tests/workbook_reference.test.js`.
 - SR15. Every release record lists what the release takes away, a change to this checklist or to `sheet_contract`
-  and a check emptied over several lines among it. `tests/test_release_record.py` (613664d8 and 1f4021e5 each flagged
-  for the lookup sheet).
+  or any helper it calls, a check emptied over several lines, and each browser or node test case and check a
+  surviving test file loses (taken out, turned to `test.skip`, or a Python test left out of `TESTS`) among it.
+  `tests/test_release_record.py` (613664d8 and 1f4021e5 each flagged for the lookup sheet).
 - SR16. Every sheet is its step recomputed from the sheet it reads: a lookup, rates or calculated sheet holds exactly
   its input's lines, the columns both show cell for cell; a combined sheet each table's lines; a filter its input's
   lines that meet its label's conditions, those it drops not, and it drops one; a total its function over the column
@@ -159,14 +167,20 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   rows", `web/tests/browser/release-flow.spec.js`), and an answer's sheets come with the record of the run that made
   them. `sheet_contract` (`_recomputed`, `_ordered`, `_looked_up`, `RequestTruth`; the served suite carries every line
   of each sheet in its own process, tallies the checks it made and could not make, and lists each total whose column
-  it cannot name); `tests/test_connected.py` `test_the_sheet_contract_rejects_a_trail_broken_each_way` (32 damaged
-  trails, among them the Accuracy review's fifteen, and two only the database can tell).
+  it cannot name; it also holds each answer against the same run's execution as it was before presentation,
+  `observe_execution`, `_check_execution`, which shows presentation changed nothing and never replaces the
+  recomputation from the upload); `tests/test_connected.py` `test_the_sheet_contract_rejects_a_trail_broken_each_way`
+  (32 damaged trails, among them the Accuracy review's fifteen, and two only the database can tell) and
+  `test_the_returned_workbook_still_matches_the_execution`.
 - SR17. No column is headed by a plan's own name (`value`, `value_1`, `top_categories_value`): a figure is headed by
   its formula, a figure a cross or anti-join sheet holds as the sheet it comes from heads it, two that would read
   alike by the conditions each was kept by or else the part of the analysis it comes from, and a calculation names
   each figure it reads by that header in brackets ("[SUM(Amount) where City = 'Paris'] / [SUM(Amount)]"); a
+  key a grouping computes from a date column is headed by its formula (`year_month(order_date)`, `year(Date)`; it
+  showed `key_0`) and each total and the groups' order are recomputed from the days the sheet below holds; a
   decomposed answer's columns are its output sheet's. `tests/test_connected.py`
-  `test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them`, `tests/test_complex_datasets.py`
+  `test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them`,
+  `test_a_total_by_month_heads_its_month_by_what_it_computes`, `tests/test_complex_datasets.py`
   `test_a_decomposed_answer_heads_each_figure_by_what_it_computes`, `sheet_contract`'s plan-name rule.
 
 Registered in `CLAUDE.md`'s ownership map. Demo datasets under `web/public/dataset/` are the
