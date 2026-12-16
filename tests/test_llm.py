@@ -462,6 +462,33 @@ def test_a_retry_after_that_is_no_decimal_number_waits_the_clients_own_pause():
         assert pauses == [waited], (after, pauses)
 
 
+def test_a_model_id_that_answers_404_now_and_then_is_asked_again_at_once():
+    """gemini-decision-2-eap answered 404 "Requested model not found" on one call in ten and 200 on the next (2026-12-16
+    from 10:14 UTC: 3 of 30 calls); the client sent a 404 nowhere again, so each failed its question (tests.test_scale
+    failed twice on "Decisions call failed (404)"). A 404 is sent again at once, without a pause, within the call's
+    attempts; one that answers 404 on every attempt still fails, after those attempts and no wait."""
+    replies = [(404, None, b'{"error": {"code": "not_found"}}'), (200, None, b'{"ok": true}')]
+    pauses, sent = [], []
+
+    def send(url, payload, headers, timeout):
+        sent.append(url)
+        return replies.pop(0)
+
+    with patch.object(config, "decisions_key", lambda: "test-key"), \
+            patch.object(llm, "_send", send), patch.object(llm.time, "sleep", pauses.append):
+        assert llm._post_developer("https://example.invalid", b"{}", 5.0, 4, "Decisions") == {"ok": True}
+        assert len(sent) == 2 and pauses == [], (sent, pauses)
+        sent.clear()
+        replies[:] = [(404, None, b"")] * 4
+        try:
+            llm._post_developer("https://example.invalid", b"{}", 5.0, 4, "Decisions")
+        except llm.LLMUnavailable as error:
+            assert str(error) == "Decisions call failed (404)", error
+        else:
+            raise AssertionError("an id that answers 404 on every attempt returned an answer")
+        assert len(sent) == 4 and pauses == [], (sent, pauses)
+
+
 def test_external_calls_share_the_request_deadline():
     from engine import request_deadline
     token = request_deadline.begin(2)
@@ -518,6 +545,7 @@ def test_developer_api_calls_reuse_a_kept_connection():
 
 TESTS = [
     test_developer_api_calls_reuse_a_kept_connection,
+    test_a_model_id_that_answers_404_now_and_then_is_asked_again_at_once,
     test_external_calls_share_the_request_deadline,
     test_unconfigured_gemini_is_unavailable_without_a_call,
     test_a_decision_sends_one_sorted_body_and_returns_each_questions_options,

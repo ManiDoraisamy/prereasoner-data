@@ -93,6 +93,11 @@ DECISIONS_MAX_OPTIONS = 255              # the endpoint's limit on one question'
 DECISIONS_TIMEOUT_SECONDS = 8.0
 DECISIONS_ATTEMPTS = 4
 DECISIONS_RETRY_STATUS_CODES = (408, 429, 500, 502, 503, 504)
+# A model id the endpoint serves answered 404 "Requested model not found" on one call in ten and 200 on the next
+# (gemini-decision-2-eap, 2026-12-16 from 10:14 UTC: 3 of 30 calls, never two in a row); unretried, each failed its
+# question, and a question makes four to six calls. A routing miss, not a load: sent again at once, within the same
+# attempts, so an id truly gone still fails after DECISIONS_ATTEMPTS quick calls.
+DECISIONS_RESENT_AT_ONCE = (404,)
 # Connections to the Developer API kept open between calls, at most this many a host: a question makes four to six
 # calls in three or four rounds, and each opened its own connection (a TLS handshake each) through urlopen.
 KEPT_CONNECTIONS = 8
@@ -173,7 +178,8 @@ def decision_hash(payload: bytes) -> str:
 
 def _post_developer(url: str, payload: bytes, timeout_seconds: float, attempts: int, label: str) -> dict:
     """One body POSTed to a Gemini Developer API endpoint with the deployment's key, sent again on a stall, a 429 or a
-    5xx (with the server's Retry-After) within the request's time; the parsed JSON answer. Raises LLMUnavailable."""
+    5xx (with the server's Retry-After) within the request's time, and at once on a 404 (DECISIONS_RESENT_AT_ONCE); the
+    parsed JSON answer. Raises LLMUnavailable."""
     from engine.request_deadline import remaining
 
     key = config.decisions_key()
@@ -187,8 +193,10 @@ def _post_developer(url: str, payload: bytes, timeout_seconds: float, attempts: 
             status, after, body = _send(url, payload, {"Content-Type": "application/json", "x-goog-api-key": key}, timeout)
             if status < 300:
                 return json.loads(body.decode("utf-8"))
-            if status not in DECISIONS_RETRY_STATUS_CODES or attempt + 1 == attempts:
+            if status not in DECISIONS_RETRY_STATUS_CODES + DECISIONS_RESENT_AT_ONCE or attempt + 1 == attempts:
                 raise LLMUnavailable(f"{label} call failed ({status})")
+            if status in DECISIONS_RESENT_AT_ONCE:
+                continue
             pause = float(after) if after and after.replace(".", "", 1).isdecimal() else wait
         except (TimeoutError, ConnectionError, OSError, http.client.HTTPException, ValueError) as exc:
             if attempt + 1 == attempts:
