@@ -1229,3 +1229,88 @@ test('a stored conversation never answered keeps its question in the box, unsent
   }
   expect(posts).toEqual([]);
 });
+
+for(const route of ['drawer','link'])test('durable history via '+route+' shows the two turns immediately and on reload',async({page})=>{
+  const initial=savedChat(chatB), a='a'.repeat(32), b='b'.repeat(32);
+  initial.state.turns[0].key=a;
+  const kept=[{key:a,seq:1,question:'Bravo',status:'chat',reply:'Saved Bravo'},
+              {key:b,seq:2,question:'What changed?',status:'chat',reply:'The second message.'}];
+  const posts=[];
+  await page.route('**/api/conversation?id=*',r=>r.fulfill({json:{...initial,turns:kept}}));
+  await page.route('**/api/conversation/turns?id=*',r=>r.fulfill({json:{conversation_id:chatB,turns:kept}}));
+  page.on('request',r=>{if(r.method()==='POST'&&new URL(r.url()).pathname==='/chat')posts.push('chat');});
+  if(route==='drawer'){
+    await twoChats(page);
+    await page.locator('.convitem .cq').filter({hasText:'Bravo'}).click();
+  }else{
+    await mockAuth(page);await page.goto('/reason/'+chatB);
+  }
+  await expect(page).toHaveURL(new RegExp('\\/reason\\/'+chatB));
+  for (let i=0;i<2;i++){
+    if(i)await page.reload();
+    await expect(page.locator('.turn.user')).toHaveCount(2);
+    await expect(page.locator('.turn-answer').last()).toContainText('The second message.');
+    expect(posts).toEqual([]);
+  }
+});
+
+for(const mode of ['answer revised','same text retry','local failure','failed retry'])test('durable history resolves '+mode+' by identity',async({page})=>{
+  await mockAuth(page);
+  const a='a_'+'a'.repeat(32), k='a'.repeat(32);
+  const rev=(revision)=>({analysis_id:a,revision,slug:'total',stale:false});
+  const old=rev(1), current=rev(2), same=mode==='same text retry';
+  const base={state:'decided',level:'likely_wrong',reason:'check this'};
+  const local={key:k,q:'Bravo',reply:'The total is 42.',analysis:old,check:base};
+  const held={key:k,question:'Bravo',reply:local.reply,status:'answered',seq:1,analysis:old,check:base};
+  if(mode==='local failure'){local.reply='Network error';local.failed=true;local.analysis=null;local.check=null;}
+  if(mode==='answer revised'){held.reply='The total is 43.';held.analysis=current;}
+  if(same)held.retry={reply:held.reply,analysis:current,check:{state:'retried',level:'likely_correct',reason:'retried'}};
+  if(mode==='failed retry')held.retry={reply:'failed',analysis:null,check:{state:'erred',reason:'query failed'}};
+  const data=savedChat(chatB);
+  data.turns=[held]; data.state.turns=[local];
+  data.state.history=[{role:'user',content:'Bravo'},{role:'assistant',content:local.reply}];
+  data.state.viewedAnalysis=local.analysis;
+  await page.route('**/api/conversation?id=*',r=>r.fulfill({json:data}));
+  await page.route('**/api/conversation/turns?id=*',r=>r.fulfill({json:{conversation_id:chatB,turns:[held]}}));
+  await page.route('**/api/analysis?*',r=>{
+    const d=rev(Number(new URL(r.request().url()).searchParams.get('revision')));
+    return r.fulfill({json:{conversation_id:chatB,analysis:d,question:'Bravo',
+      response:{analysis:d,sql:'SELECT 42',result:{columns:['Total'],rows:[[mode==='answer revised'?43:42]]}},
+      turn:{question:'Bravo',reply:held.reply}}});
+  });
+  const posts=[];
+  page.on('request',r=>{if(r.method()==='POST'&&new URL(r.url()).pathname==='/chat')posts.push('chat');});
+  await page.goto('/reason/'+chatB);
+  await expect(page.locator('.turn.user')).toHaveCount(1);
+  await expect(page.locator('.turn-answer').last()).toContainText(held.reply);
+  if(mode==='answer revised'||same){
+    await expect.poll(()=>page.evaluate(()=>TURN_ANALYSIS&&TURN_ANALYSIS.revision)).toBe(2);
+    await expect(page.locator('.wb.result tbody')).toContainText(mode==='answer revised'?'43':'42');
+  }
+  if(same)expect(await page.evaluate(()=>CHECK.state)).toBe('retried');
+  if(mode==='failed retry')expect(await page.evaluate(()=>CHECK.note)).toBe('query failed');
+  expect(await page.evaluate(()=>HISTORY.at(-1)?.content)).toBe(held.reply);
+  await page.reload();
+  await expect(page.locator('.turn.user')).toHaveCount(1);
+  await expect(page.locator('.turn-answer').last()).toContainText(held.reply);
+  expect(posts).toEqual([]);
+});
+
+test('durable history restores 122 replies twice from the server with no snapshot or repeat question',async({page})=>{
+  await mockAuth(page);
+  const turns=Array.from({length:122},(_,i)=>({key:(i+1).toString(16).padStart(32,'0'),
+    seq:i+1,question:'Question '+(i+1),status:'chat',reply:'Answer '+(i+1)+' '+'x'.repeat(580)}));
+  const posts=[];
+  await page.route('**/api/conversation?id=*',r=>r.fulfill({json:{...savedChat(chatB),state:null,turns}}));
+  await page.route('**/api/conversation/turns?id=*',r=>r.fulfill({json:{conversation_id:chatB,turns}}));
+  page.on('request',r=>{if(r.method()==='POST'&&new URL(r.url()).pathname==='/chat')posts.push('chat');});
+  for(let i=0;i<2;i++){
+    if(i)await page.evaluate(()=>sessionStorage.clear());
+    await page.goto('/reason/'+chatB);
+    await expect(page.locator('.turn.user')).toHaveCount(122);
+    await expect(page.locator('.turn-answer').last()).toContainText('Answer 122');
+    const history=await page.evaluate(()=>HISTORY.map(h=>h.content));
+    expect(history).toEqual(turns.flatMap(t=>[t.question,t.reply]));
+    expect(posts).toEqual([]);
+  }
+});

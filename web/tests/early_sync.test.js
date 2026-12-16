@@ -112,5 +112,43 @@ function page({ signedIn = true, sample = false } = {}) {
   globalThis.__signedIn = null;
   assert.strictEqual(await firebase.restoredUser(), null);
   assert.strictEqual(window.__uid, undefined, 'no user is published when signed out');
+
+  // A chat opened from Home's history merges the turns the server kept, as a direct link does (the outside review of
+  // 238f100d, 2026-12-16: Home loaded no turn renderer, so the loader kept the snapshot's turns alone, and marked the
+  // read done, so the reason page skipped its own read: a turn asked in another tab or settled after its page went
+  // was missing). Every page that loads the conversations script loads the renderer before it, each at one version.
+  const pages = ['index.html', 'reason.html', 'knowledge.html'].map(name => [name, fs.readFileSync(path.join(pub, name), 'utf8')]);
+  const versions = {};
+  for (const [name, text] of pages) {
+    const renderer = text.search(/lib\/turn-renderer\.js\?v=\d+/), loader = text.search(/lib\/workbook-conversations\.js\?v=\d+/);
+    assert(renderer >= 0 && loader > renderer, `${name} loads the turn renderer before the conversations script`);
+    for (const [, file, version] of text.matchAll(/lib\/(turn-renderer|workbook-conversations)\.js\?v=(\d+)/g))
+      (versions[file] = versions[file] || new Set()).add(version);
+  }
+  for (const [file, seen] of Object.entries(versions)) assert.strictEqual(seen.size, 1, `${file} at one version on every page`);
+  const renderer = fs.readFileSync(path.join(pub, 'lib', 'turn-renderer.js'), 'utf8');
+  const loaderSource = [between(conversations, 'let conversationLoad=0;', 'async function openConversation'),
+    between(conversations, 'function withKeptTurns', 'function restoreConvState')].join('\n');
+  async function opened(withRenderer, turns) {
+    const handed = [];
+    const context = vm.createContext({ JSON, Object, Array, Map, String, Number, location: { pathname: '/', search: '' },
+      API_BASE: 'https://engine.test', SS: { TABLES: 'pr_tables', Q: 'pr_q' }, conversationSourceFields: () => ({}),
+      SHEET_HANDOFF: { put: async (_key, _tables, { fields }) => { handed.push(fields); return true; } },
+      window: { ensureToken: async () => 'token' },
+      fetch: async () => ({ ok: true, json: async () => ({ conversation_id: 'c_1', question: 'q', tables: [],
+        state: { v: 3, cid: 'c_1', turns: [{ q: 'Bravo', reply: 'Saved Bravo', key: 'a'.repeat(32) }], sheets: [], history: [] }, turns }) }) });
+    if (withRenderer) { context.self = context.window; vm.runInContext(renderer, context); context.window.PrereasonerTurnRenderer = context.self.PrereasonerTurnRenderer || context.PrereasonerTurnRenderer; }
+    vm.runInContext(loaderSource, context);
+    assert.strictEqual(await vm.runInContext("loadConversation('c_1')", context), 200);
+    return handed[0];
+  }
+  const keptTurns = [{ key: 'a'.repeat(32), seq: 1, question: 'Bravo', status: 'chat', reply: 'Saved Bravo' },
+    { key: 'b'.repeat(32), seq: 2, question: 'What changed?', status: 'chat', reply: 'The second message.' }];
+  const merged = await opened(true, keptTurns);
+  assert.deepStrictEqual(JSON.parse(merged.pr_conv_state).turns.map(turn => turn.q), ['Bravo', 'What changed?'],
+    "Home's loader keeps the server's second turn");
+  assert.strictEqual(merged.pr_turns_read, 'c_1', 'a read the loader merged is marked done');
+  assert.strictEqual((await opened(false, keptTurns)).pr_turns_read, null, 'a read no merge ran is left to the reason page');
+  assert.strictEqual((await opened(true, undefined)).pr_turns_read, null, 'a reply without the kept turns is left to the reason page');
   console.log('early sync: passed');
 })().catch(error => { console.error(error); process.exit(1); });

@@ -568,7 +568,8 @@
   // its ``key``; ``kept``: the server's turns; ``fields``: {question(turn), reply(turn)} reading a saved turn (default
   // turn.question, turn.reply). A saved turn with no key, or one the server holds under another key with the same
   // question and reply, is that turn. Returns {turns, behind}: each turn {key, saved, kept}: ``saved`` the snapshot's
-  // turn, or null when the server's says more (a retry's answer the snapshot does not show); ``kept`` the server's turn
+  // turn, or null when the server's says more (an answer the snapshot drew as failed, a later revision, a retry's
+  // outcome the snapshot does not show); ``kept`` the server's turn
   // as shown (keptTurn), or null. Snapshot turns the server does not hold (saved before turns were kept, or not kept)
   // stay where they were saved. ``behind``: the snapshot lacks a turn the server holds, or shows one otherwise.
   function mergedTurns(saved, kept, fields) {
@@ -601,7 +602,20 @@
     out.push.apply(out, lead);
     held.forEach(function (turn) {
       var view = shown[turn.key], mineTurn = own[turn.key] || null;
-      var differs = !!mineTurn && !!turn.retry && String(replyOf(mineTurn) || '') !== view.reply;
+      // The snapshot's copy never hides what the server's says more (the outside review of 238f100d, 2026-12-16: a
+      // turn its page drew as failed while the service settled it showed the failure on every reload): the server's
+      // is shown where the snapshot drew the turn as failed and the server settled it, where the server holds a later
+      // revision of the snapshot's analysis, and where the snapshot does not show its retry's outcome (its answer, its
+      // mark, the workbook it opened, the same words included). The snapshot stays where it holds a later revision
+      // than the server's, or a retry its page drew that the server has not kept yet.
+      var local = mineTurn && mineTurn.analysis, remote = view.analysis;
+      var later = function (a, b) { return !!(a && b && a.analysis_id === b.analysis_id && a.revision > b.revision); };
+      var same = function (a, b) { return a && b ? a.analysis_id === b.analysis_id && a.revision === b.revision : !a && !b; };
+      var mark = (mineTurn && mineTurn.check) || {}, keptMark = view.check || {};
+      var differs = !!mineTurn && !later(local, remote) && (
+        (!!(mineTurn.failed || mineTurn.error) && view.status !== 'failed') || later(remote, local) ||
+        (!!turn.retry && (String(replyOf(mineTurn) || '') !== view.reply || !same(local, remote) ||
+          ['state', 'level', 'note', 'reason'].some(function (name) { return mark[name] !== keptMark[name]; }))));
       if (!mineTurn || differs) behind = true;
       out.push({key: turn.key, saved: differs ? null : mineTurn, kept: view});
       out.push.apply(out, after[turn.key] || []);

@@ -105,8 +105,12 @@ async function loadConversation(id){
     if(!current())return null;
     if(!j||j.conversation_id!==id||(j.state&&j.state.cid&&j.state.cid!==id))return 0;
     const st=withKeptTurns(j.state||null,j.turns,id);
+    // The read is marked done only when the server's turns came with the chat and were merged (turn-renderer.js
+    // mergedTurns): Home loaded no renderer and marked it done, so the reason page skipped its own read and a chat
+    // opened from Home's history lacked a turn asked in another tab (the outside review of 238f100d, 2026-12-16).
+    const merged=Array.isArray(j.turns)&&!!(window.PrereasonerTurnRenderer&&window.PrereasonerTurnRenderer.mergedTurns);
     const fields={...conversationSourceFields(j),[SS.Q]:j.question||'',
-      pr_conv_state:st?JSON.stringify(st):null,pr_orch_history:null,pr_conversation_id:id,pr_turns_read:id};
+      pr_conv_state:st?JSON.stringify(st):null,pr_orch_history:null,pr_conversation_id:id,pr_turns_read:merged?id:null};
     const stored=await SHEET_HANDOFF.put(SS.TABLES,j.tables||[],{current,fields});
     return stored&&current()?200:null;
   }catch(_){return current()?0:null;}

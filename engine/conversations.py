@@ -1057,6 +1057,12 @@ def _turn_rows(cur, conversation_id) -> list[dict]:
             for row in reversed(cur.fetchall())]
 
 
+def _later_revision(proposed, saved) -> bool:
+    """Only compare revisions of the same workbook under the same logical turn key."""
+    return bool(proposed and saved and proposed.get("analysis_id") == saved.get("analysis_id")
+                and proposed.get("revision", 0) > saved.get("revision", 0))
+
+
 class TurnStore:
     """Each settled turn of a chat, kept by the server when it settles (chat migration 14, ``chat.conversation_turn``):
     one row a turn, under the key its client made once for the question, in the order the turns settled. A reload, a
@@ -1067,8 +1073,12 @@ class TurnStore:
 
     def record(self, user_id, conversation_id, key, turn) -> dict:
         """Keep one settled turn (engine/request_validation.py validate_turn_record). The same turn recorded again
-        changes nothing; a turn recorded again with another answer keeps its place and drops the retry the earlier
-        answer had. An analysis the conversation holds no answered revision of is not named: a turn never points at a
+        changes nothing. Another write under a kept key replaces the turn only where it repairs a failed one that no
+        retry answered, or answers with a later revision of the analysis the kept answer (or its retry's answer)
+        opened; it keeps its place and drops the retry the earlier answer had. Any other, a late failure, an older
+        revision, another question under the key, is refused ({"conflict": True}) and the kept answer stays: a failed
+        second attempt delivered after the answer replaced it and cleared its retry (the outside review of 238f100d,
+        2026-12-16). An analysis the conversation holds no answered revision of is not named: a turn never points at a
         workbook that was not saved."""
         if not _ID_RE.fullmatch(conversation_id or ""):
             raise NotOwned("bad conversation id")
@@ -1093,7 +1103,7 @@ class TurnStore:
             question, status, reply = turn["question"], turn["status"], turn["reply"]
             encoded_analysis, encoded_mark = _encoded_turn(analysis), _encoded_turn(turn.get("check"))
             size = _turn_bytes(question, reply, encoded_analysis, encoded_mark)
-            cur.execute('SELECT seq, question, status, reply, analysis, mark, turn_bytes '
+            cur.execute('SELECT seq, question, status, reply, analysis, mark, turn_bytes, retry '
                         'FROM "chat"."conversation_turn" WHERE conversation_id = %s AND turn_key = %s FOR UPDATE',
                         (conversation_id, key))
             row = cur.fetchone()
@@ -1102,6 +1112,16 @@ class TurnStore:
                         question, status, reply, analysis, turn.get("check")):
                     conn.commit()
                     return {"key": key, "seq": int(row[0]), "recorded": False}
+                # A lost acknowledgement permits a replay, never a rollback. A new question needs
+                # its own key. Only an advance beyond the effective revision may clear a retry.
+                retry = row[7] or {}
+                succeeded = (retry.get("check") or {}).get("state") == "retried"
+                effective = retry.get("analysis") if succeeded else row[4]
+                repaired = row[2] == "failed" and status != "failed" and not succeeded
+                if row[1] != question or not (repaired or
+                        (status == "answered" and _later_revision(analysis, effective))):
+                    conn.commit()
+                    return {"key": key, "seq": int(row[0]), "recorded": False, "conflict": True}
                 _check_storage(cur, user_id, previous=int(row[6] or 0), replacement=size)
                 cur.execute('UPDATE "chat"."conversation_turn" SET question = %s, status = %s, reply = %s, '
                             'analysis = %s::jsonb, mark = %s::jsonb, retry = NULL, turn_bytes = %s, '
@@ -1133,7 +1153,9 @@ class TurnStore:
 
     def record_retry(self, user_id, conversation_id, key, retry) -> dict:
         """Keep a turn's retry outcome beside the answer it retried. A turn the store does not hold (one from before
-        turns were kept) keeps its retry in its client's snapshot only."""
+        turns were kept) keeps its retry in its client's snapshot only. A retry that answered is replaced only by one
+        that answers with a later revision of its analysis, and a retry of the analysis the turn or its retry opened
+        only by a later revision of it: a late failure or an earlier retry is refused ({"conflict": True})."""
         if not _ID_RE.fullmatch(conversation_id or ""):
             raise NotOwned("bad conversation id")
         conn = _pg()
@@ -1145,7 +1167,7 @@ class TurnStore:
                         (conversation_id, user_id))
             if cur.fetchone() is None:
                 raise NotOwned("conversation not found")
-            cur.execute('SELECT seq, question, reply, analysis, mark, turn_bytes FROM "chat"."conversation_turn" '
+            cur.execute('SELECT seq, question, reply, analysis, mark, turn_bytes, retry FROM "chat"."conversation_turn" '
                         'WHERE conversation_id = %s AND turn_key = %s FOR UPDATE', (conversation_id, key))
             row = cur.fetchone()
             if row is None:
@@ -1160,6 +1182,19 @@ class TurnStore:
                                                    "complete"))
                 if cur.fetchone() is None:
                     retry = {**retry, "analysis": None}
+            previous = row[6] or {}
+            if previous == retry:
+                conn.commit()
+                return {"key": key, "seq": int(row[0]), "recorded": False}
+            settled = (previous.get("check") or {}).get("state") == "retried"
+            updated = (retry.get("check") or {}).get("state") == "retried"
+            prior = previous.get("analysis") if settled else row[3]
+            proposed = retry.get("analysis")
+            comparable = proposed and prior and proposed.get("analysis_id") == prior.get("analysis_id")
+            if ((settled and (not updated or not _later_revision(proposed, prior)))
+                    or (comparable and not _later_revision(proposed, prior))):
+                conn.commit()
+                return {"key": key, "seq": int(row[0]), "recorded": False, "conflict": True}
             encoded_retry = _encoded_turn(retry)
             size = _turn_bytes(row[1] or "", row[2] or "", _encoded_turn(row[3] or None), _encoded_turn(row[4] or None),
                                encoded_retry)

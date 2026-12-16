@@ -9040,3 +9040,27 @@ again). A turn the engine does not keep is still answered, and its page's snapsh
 version (`sheets-addon/Code.js` forwards `turnKey` and returns the kept turns), until then as before. API completions
 keep none (the router resends the whole chat). Snapshots stay: they hold each client's drawing of a turn (its steps,
 its asks) and its sheets.
+
+**A kept answer is never replaced by less (2026-12-16).** An outside review of 238f100d found three ways a chat lost
+what the server kept, each now refused, each with a test that failed for the observed reason:
+
+- *A late write.* The chat service records a turn again when its acknowledgement is lost, and a failed second attempt
+  delivered after the answer replaced it and cleared its retry. A write under a kept key now replaces the turn only
+  where it repairs a failed turn no retry answered, or answers with a later revision of the analysis the kept answer
+  (or its retry's answer) opened; a late failure, an older revision or another question under the key is refused
+  (`{"conflict": true}`), and a retry that answered is replaced only by a later revision's answer (`TurnStore.record`,
+  `record_retry`; every run of an analysis inserts its next revision, so a retry always brings a later one). The chat
+  service counts a turn kept only on an acknowledgement for its own key, with a sequence and no conflict
+  (`engine_client.call_record_turn`).
+- *A snapshot that hides more.* A page that drew a turn as failed, its connection lost while the service settled it,
+  showed the failure on every reload. The server's turn is now shown where the snapshot drew it failed and the server
+  settled it, where the server holds a later revision of the snapshot's analysis, and where the snapshot does not show
+  its retry's outcome, the same words included (`mergedTurns`); the snapshot stays where it holds a later revision or
+  a retry its page drew that the server has not kept yet.
+- *Home's history.* Home loaded no turn renderer, so the loader kept the snapshot's turns alone and marked the read
+  done, and the reason page skipped its own: a chat opened from Home's history lacked a turn asked in another tab.
+  Home loads the renderer, and the read is marked done only when the server's turns came and were merged.
+
+The Decisions API's 404 resends (24 sends of a call's own beside its attempts, for the early-access id that answered
+404 on up to half its calls) are removed with the early-access id: the public id answers, and a 404 is a failure like
+any other within the call's attempts.

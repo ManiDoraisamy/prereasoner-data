@@ -426,7 +426,13 @@ async def call_record_turn(conversation_id: str, key: str, *, turn: dict[str, An
         except httpx.HTTPError:
             continue
         if response.status_code == 200:
-            return True
+            try:
+                ack = response.json()
+            except ValueError:
+                return False
+            # A duplicate has a sequence. A retry without its original turn has none.
+            return (isinstance(ack, dict) and ack.get("key") == key and not ack.get("conflict")
+                    and type(ack.get("seq")) is int and ack["seq"] > 0 and type(ack.get("recorded")) is bool)
         if response.status_code < 500:
             return False
     return False

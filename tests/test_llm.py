@@ -462,36 +462,23 @@ def test_a_retry_after_that_is_no_decimal_number_waits_the_clients_own_pause():
         assert pauses == [waited], (after, pauses)
 
 
-def test_a_model_id_that_answers_404_now_and_then_is_asked_again_at_once():
-    """gemini-decision-2-eap answered 404 "Requested model not found" on some calls and 200 on the next (2026-12-16 from
-    10:14 UTC: 3 of 30 calls at 10:18, 13 of 40 to 20 of 40 at 10:27); the client sent a 404 nowhere again, so each
-    failed its question (tests.test_scale failed twice on "Decisions call failed (404)"). A 404 is sent again at once,
-    without a pause, up to DECISIONS_404_RESENDS sends of its own beside the call's attempts: four 404s in a row answer,
-    a 503 among them still waits its pause and spends an attempt, and an id that answers 404 every time fails after
-    25 sends and no wait."""
-    replies, pauses, sent = [], [], []
-
-    def send(url, payload, headers, timeout):
-        sent.append(url)
-        return replies.pop(0)
-
-    not_found, answer = (404, None, b'{"error": {"code": "not_found"}}'), (200, None, b'{"ok": true}')
-    with patch.object(config, "decisions_key", lambda: "test-key"), \
-            patch.object(llm, "_send", send), patch.object(llm.time, "sleep", pauses.append):
-        for before, sends, waited in (([not_found], 2, []),
-                                      ([not_found] * 4, 5, []),
-                                      ([not_found, (503, None, b""), not_found], 4, [1.0])):
-            replies[:], pauses[:], sent[:] = [*before, answer], [], []
-            assert llm._post_developer("https://example.invalid", b"{}", 5.0, llm.DECISIONS_ATTEMPTS, "Decisions") == {"ok": True}
-            assert len(sent) == sends and pauses == waited, (before, sent, pauses)
-        replies[:], pauses[:], sent[:] = [not_found] * 40, [], []
-        try:
-            llm._post_developer("https://example.invalid", b"{}", 5.0, llm.DECISIONS_ATTEMPTS, "Decisions")
-        except llm.LLMUnavailable as error:
-            assert str(error) == "Decisions call failed (404)", error
-        else:
-            raise AssertionError("an id that answers 404 on every send returned an answer")
-        assert len(sent) == 1 + llm.DECISIONS_404_RESENDS == 25 and pauses == [], (len(sent), pauses)
+def test_a_missing_endpoint_does_not_bypass_the_transport_budget():
+    """The public service and the retry query share the transport. Keep a 404 terminal on both."""
+    with patch.object(config, "decisions_key", lambda: "test-key"), patch.object(llm.time, "sleep") as pause:
+        for label, budget in (("Decisions", llm.DECISIONS_ATTEMPTS), ("Retry query", llm.QUERY_ATTEMPTS)):
+            with patch.object(llm, "_send", return_value=(404, None, b"{}")) as send:
+                try:
+                    llm._post_developer("https://example.invalid", b"{}", 5.0, budget, label)
+                except llm.LLMUnavailable as error:
+                    assert str(error) == f"{label} call failed (404)"
+                else:
+                    raise AssertionError("an absent endpoint returned an answer")
+                assert send.call_count == 1, (label, send.call_count)
+                pause.assert_not_called()
+        with patch.object(llm, "_send", side_effect=[(503, "2", b"{}"), (200, None, b'{"ok": true}')]) as send:
+            assert llm._post_developer("https://example.invalid", b"{}", 5.0, 2, "Decisions") == {"ok": True}
+            assert send.call_count == 2
+            pause.assert_called_once_with(2.0)
 
 
 def test_external_calls_share_the_request_deadline():
@@ -550,7 +537,7 @@ def test_developer_api_calls_reuse_a_kept_connection():
 
 TESTS = [
     test_developer_api_calls_reuse_a_kept_connection,
-    test_a_model_id_that_answers_404_now_and_then_is_asked_again_at_once,
+    test_a_missing_endpoint_does_not_bypass_the_transport_budget,
     test_external_calls_share_the_request_deadline,
     test_unconfigured_gemini_is_unavailable_without_a_call,
     test_a_decision_sends_one_sorted_body_and_returns_each_questions_options,

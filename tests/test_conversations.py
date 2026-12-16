@@ -1071,8 +1071,8 @@ def test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled():
     """T1 (plan 17.3): the browser alone kept a chat's turns, in a snapshot it saved as each turn settled, so a turn
     whose page went before the save was lost to every other tab and device (6 of 24 chats one turn short in the Chrome
     gate of 00542-sar, 2026-12-15). The server keeps each settled turn under the key its client made once for the
-    question: a new turn takes the next place, the same turn kept again changes nothing, the same key with another
-    answer keeps its place and drops the retry the earlier answer had, an analysis the chat holds no complete revision
+    question: a new turn takes the next place, the same turn kept again changes nothing, the same key with a newer
+    analysis revision keeps its place and drops the retry the earlier answer had, an analysis the chat holds no complete revision
     of is not named, and another person's conversation or a chat at its turn cap keeps nothing."""
     turn = {"question": "total by tier", "status": "answered", "reply": "Gold: 940.75 USD", "analysis": _ANALYSIS,
             "check": _CHECK}
@@ -1091,13 +1091,14 @@ def test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled():
     assert "prereasoner-conversation-quota:user" in cursor.statements[0][1][0]
     assert connection.commits == 1 and connection.rollbacks == 0 and connection.closed
 
-    same = (3, "total by tier", "answered", "Gold: 940.75 USD", _ANALYSIS, _CHECK, params[8])
+    same = (3, "total by tier", "answered", "Gold: 940.75 USD", _ANALYSIS, _CHECK, params[8], None)
     cursor = _Scripted(_turn_rules(row=same))
     with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
         assert conversations.TURNS.record("user", _CID, _KEY, turn) == {"key": _KEY, "seq": 3, "recorded": False}
     assert cursor.writes() == [], "the same turn kept again changes nothing"
 
-    cursor = _Scripted(_turn_rules(row=(3, "total by tier", "answered", "Gold: 900 USD", _ANALYSIS, _CHECK, 90)))
+    cursor = _Scripted(_turn_rules(row=(3, "total by tier", "answered", "Gold: 900 USD",
+                                        {**_ANALYSIS, "revision": 1}, _CHECK, 90, None)))
     with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
         assert conversations.TURNS.record("user", _CID, _KEY, turn)["seq"] == 3
     update = cursor.writes()[0]
@@ -1139,7 +1140,7 @@ def test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_ke
     retry = {"reply": "Gold: 940.75 USD", "check": {"state": "retried", "level": "likely_correct"},
              "analysis": {**_ANALYSIS, "revision": 3}, "calls": [{"jobId": "j1", "read_as": "total by tier"}]}
     limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
-    row = (4, "total by tier", "Gold: 900 USD", _ANALYSIS, _CHECK, 120)
+    row = (4, "total by tier", "Gold: 900 USD", _ANALYSIS, _CHECK, 120, None)
     cursor = _Scripted(_turn_rules(row=row))
     with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
         assert conversations.TURNS.record_retry("user", _CID, _KEY, retry) == {"key": _KEY, "seq": 4, "recorded": True}
@@ -1178,7 +1179,57 @@ def test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_ke
                 "question": "total by tier", "reply": reply}, revision
 
 
+
+def test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry():
+    """The row lock serializes writes, but their delivery order is not the answer's revision order."""
+    answer = {"question": "total by tier", "status": "answered", "reply": "Gold: 940.75 USD",
+              "analysis": _ANALYSIS, "check": _CHECK}
+    newest = {"reply": "Gold: 960 USD", "analysis": {**_ANALYSIS, "revision": 4},
+              "check": {"state": "retried", "level": "likely_correct"}}
+    base = (4, answer["question"], "answered", answer["reply"], _ANALYSIS, _CHECK, 150, newest)
+    errors = []
+    for case, late in [
+        ("prior revision", {**answer, "analysis": {**_ANALYSIS, "revision": 1}, "reply": "Gold: 700 USD"}),
+        ("conflicting replay", {**answer, "reply": "Gold: 800 USD"}),
+        ("completion behind retry", {**answer, "analysis": {**_ANALYSIS, "revision": 3}}),
+        ("late failure", {**answer, "status": "failed", "analysis": None, "reply": "deadline"}),
+        ("different question", {**answer, "question": "another ask", "analysis": {**_ANALYSIS, "revision": 9}})
+    ]:
+        cursor = _Scripted(_turn_rules(row=base))
+        with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
+                patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000):
+            result = conversations.TURNS.record("user", _CID, _KEY, late)
+        if result.get("recorded") or cursor.writes():
+            errors.append(case)
+    retry_row = (4, answer["question"], answer["reply"], _ANALYSIS, _CHECK, 150, newest)
+    for case, late in [
+        ("same retry twice", newest),
+        ("late retry failure", {"reply": "timed out", "check": {"state": "erred"}}),
+        ("earlier retry", {**newest, "analysis": {**_ANALYSIS, "revision": 3}, "reply": "Gold: 810 USD"})
+    ]:
+        cursor = _Scripted(_turn_rules(row=retry_row))
+        with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
+                patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000):
+            result = conversations.TURNS.record_retry("user", _CID, _KEY, late)
+        if result.get("recorded") or cursor.writes():
+            errors.append(case)
+    assert not errors, errors
+    # A legitimate advance and a failed first delivery followed by success both remain possible.
+    for row in [base, (4, answer["question"], "failed", "timeout", None, None, 60, None)]:
+        cursor = _Scripted(_turn_rules(row=row))
+        with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
+                patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000):
+            later = {**answer, "analysis": {**_ANALYSIS, "revision": 5}}
+            assert conversations.TURNS.record("user", _CID, _KEY, later)["recorded"]
+    cursor = _Scripted(_turn_rules(row=retry_row))
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
+            patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000):
+        later = {**newest, "analysis": {**_ANALYSIS, "revision": 5}}
+        assert conversations.TURNS.record_retry("user", _CID, _KEY, later)["recorded"]
+
+
 TESTS = [
+    test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry,
     test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled,
     test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_kept_turns,
     test_an_api_keys_chat_is_one_conversation_named_by_its_key,

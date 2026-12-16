@@ -197,11 +197,48 @@ merged = R.mergedTurns([{q: 'total amount', reply: 'Your total is 170.', key: k1
 assert.strictEqual(merged.behind, true);
 assert.strictEqual(merged.turns[0].saved, null, "the server's turn says more than the snapshot");
 assert.strictEqual(merged.turns[0].kept.reply, 'Your total is 180.');
-merged = R.mergedTurns([{q: 'total amount', reply: 'Your total is 180.', key: k1}], [retried], web);
+merged = R.mergedTurns([{q: 'total amount', reply: 'Your total is 180.', key: k1, analysis: R.keptTurn(retried).analysis,
+  check: R.keptTurn(retried).check}], [retried], web);
 assert.strictEqual(merged.behind, false, 'a snapshot that shows the retry is as the server keeps it');
 const failedRetry = Object.assign({}, retried, {retry: {reply: 'no', check: {state: 'erred', reason: 'query failed'}}});
 assert.strictEqual(R.keptTurn(failedRetry).reply, 'Your total is 170.', 'a retry that brought no answer leaves the turn');
 assert.strictEqual(R.keptTurn(failedRetry).check.note, 'query failed');
+// The snapshot's copy never hides what the server's says more (the outside review of 238f100d, 2026-12-16: a turn its
+// page drew as failed, the connection lost, while the service settled it, showed the failure on every reload; T1 kept
+// the turn for exactly that case). The server's turn is shown where the snapshot drew it as failed and the server
+// settled it, where it holds a later revision of the snapshot's analysis, and where its retry's outcome (its answer,
+// its mark, the workbook it opened) is not the snapshot's, the same words included.
+const a1 = rev => ({analysis_id: 'a_1', revision: rev});
+const settled = kept(1, k1, 'total amount', 'Your total is 180.', {analysis: a1(1), check: {state: 'decided', level: 'very_likely_correct'}});
+merged = R.mergedTurns([{q: 'total amount', reply: 'Network error', key: k1, failed: true}], [settled], web);
+assert.strictEqual(merged.turns[0].saved, null, "a snapshot's failed turn hides the server's settled answer");
+assert.strictEqual(merged.behind, true);
+merged = R.mergedTurns([{q: 'total amount', reply: 'Your total is 175.', key: k1, analysis: a1(1)}],
+  [Object.assign({}, settled, {analysis: a1(2)})], web);
+assert.strictEqual(merged.turns[0].saved, null, "the server's later revision of the analysis is the turn");
+const confirmed = kept(1, k1, 'total amount', 'Your total is 180.', {analysis: a1(1), check: {state: 'erred',
+  level: 'very_likely_wrong', reason: 'r'}, retry: {reply: 'Your total is 180.', check: {state: 'retried',
+  level: 'likely_correct', reason: 'retried'}, analysis: a1(2), calls: []}});
+merged = R.mergedTurns([{q: 'total amount', reply: 'Your total is 180.', key: k1, analysis: a1(1),
+  check: confirmed.check}], [confirmed], web);
+assert.strictEqual(merged.turns[0].saved, null, 'a retry that kept the words still brings its mark and workbook');
+assert.strictEqual(merged.turns[0].kept.check.state, 'retried');
+assert.deepStrictEqual(merged.turns[0].kept.analysis, a1(2));
+merged = R.mergedTurns([{q: 'total amount', reply: 'Your total is 180.', key: k1, analysis: a1(1), check: confirmed.check}],
+  [Object.assign({}, confirmed, {retry: {reply: 'no', check: {state: 'erred', reason: 'query failed'}}})], web);
+assert.strictEqual(merged.turns[0].saved, null, "a failed retry's reason the snapshot does not show");
+assert.strictEqual(merged.turns[0].kept.check.note, 'query failed');
+// ... and the snapshot stays where it says as much or more: both failed; a retry its page drew whose outcome the server
+// has not kept yet; a later revision of the analysis than the server's
+merged = R.mergedTurns([{q: 'and Lyon?', reply: 'something went wrong', key: k3, failed: true}], [server[2]], web);
+assert.strictEqual(merged.behind, false);
+assert.ok(merged.turns[0].saved, 'a failed turn the server kept as failed');
+const drawnRetry = {q: 'total amount', reply: 'Your total is 180.', key: k1, analysis: a1(2), check: {state: 'retried', level: 'likely_correct'}};
+merged = R.mergedTurns([drawnRetry], [Object.assign({}, confirmed, {retry: null})], web);
+assert.strictEqual(merged.turns[0].saved, drawnRetry, 'a retry drawn before the server kept it');
+merged = R.mergedTurns([Object.assign({}, drawnRetry, {analysis: a1(5)})], [confirmed], web);
+assert.strictEqual(merged.turns[0].saved.analysis.revision, 5, 'a later local revision than the server holds');
+
 // Nothing kept (a chat from before turns were kept): the snapshot as saved.
 merged = R.mergedTurns(saved, [], web);
 assert.strictEqual(merged.behind, false);

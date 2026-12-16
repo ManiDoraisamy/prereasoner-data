@@ -1541,7 +1541,38 @@ def test_a_prefetch_is_answered_at_once_and_read_in_the_background():
         server.MODEL = held
 
 
+
+def test_a_turn_write_needs_a_matching_acknowledgement():
+    """A missing parent for a retry returns HTTP 200 without a stored sequence."""
+    import asyncio
+    import httpx
+    from mcp_server import engine_client
+
+    async def probe():
+        key = "a" * 32
+        valid = {"key": key, "seq": 10, "recorded": True}
+        failures = []
+        for body, wanted in [
+            (valid, True), ({**valid, "recorded": False}, True),
+            ({"key": key, "recorded": False}, False),
+            ({**valid, "recorded": False, "conflict": True}, False),
+            ({**valid, "key": "otherkey"}, False), ({"seq": 10}, False),
+            ({**valid, "seq": 0}, False), ([], False)
+        ]:
+            async with httpx.AsyncClient(transport=httpx.MockTransport(
+                    lambda request: httpx.Response(200, json=body))) as client:
+                accepted = await engine_client.call_record_turn(
+                    "c_" + "1" * 32, key, retry={"reply": "42"}, base_url="https://example.invalid",
+                    client=client, token="")
+                if accepted is not wanted:
+                    failures.append(body)
+        assert not failures, failures
+
+    asyncio.run(probe())
+
+
 TESTS = [
+    test_a_turn_write_needs_a_matching_acknowledgement,
     test_a_prefetch_is_answered_at_once_and_read_in_the_background,
     test_an_answer_leaves_nothing_to_settle,
     test_a_labels_indent_reaches_the_sheet_the_compiler_reads,
