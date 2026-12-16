@@ -67,6 +67,11 @@ def run() -> dict:
         )
         # The questions each API key was answered (engine/api_usage.py).
         cursor.execute("SELECT principal, month, questions FROM chat.api_usage WHERE false")
+        # Each settled turn of a chat (engine/conversations.py TurnStore).
+        cursor.execute(
+            "SELECT conversation_id, turn_key, seq, question, status, reply, analysis, mark, retry, turn_bytes "
+            "FROM chat.conversation_turn WHERE false"
+        )
         cursor.execute("SELECT to_regclass('knowledgebase.schedule'), to_regclass('knowledgebase.exchange_rate')")
         schedule, exchange_rate = cursor.fetchone()
         if schedule is None or exchange_rate is None:

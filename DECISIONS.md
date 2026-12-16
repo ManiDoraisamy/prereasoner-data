@@ -8980,3 +8980,26 @@ to be raised in the engine (`CLAUDE.md`, recorded at the owner's ruling).
 **What it costs.** Where the judge had agreed with a low-probability answer it went unmarked, and where it
 disagreed with a high-probability one it was warned; both now carry the choice's own level. The measured levels,
 and the transition from the judged marks, are in `spider/results/RESULTS.md`.
+
+## The server keeps a chat's turns; a client's snapshot keeps how it drew them (2026-12-16)
+
+**Decision.** Each settled turn of a client's chat is kept by the server (`engine.conversations.TurnStore`, chat
+migration 14, `chat.conversation_turn`) under the key the client made once for the question (`turnKey`): its
+question, how it ended, its reply, the analysis revision it answered with and its mark, and beside it the outcome of
+its retry. The chat service keeps it before the turn's reply leaves (`orchestrator/server.py` `_keep_turn`). Every
+client opens a chat from the server's turns, each drawn as its own snapshot saved it (`turn-renderer.js`
+`mergedTurns`); a snapshot that lacks a kept turn opens with every turn and the latest answer's workbook.
+
+**Why.** The snapshot a page saved as each turn settled was the only record of which turns a chat held: a turn whose
+page went before the save was lost to every other tab and device. The Chrome gate of 00542-sar found 6 of 24 chats one
+turn short (2026-12-15); saving at once and again as the page goes narrowed the gap, but a closed laptop or a killed
+tab still lost the turn. The server answered every one of those turns, so it keeps them.
+
+**Why before the reply leaves.** A Cloud Run instance is throttled once its response is sent, so work after it may
+stall; the write is one row, and its wait is bounded by `engine_client.TURN_RECORD_TIMEOUT` (a timeout is not tried
+again). A turn the engine does not keep is still answered, and its page's snapshot holds it as before.
+
+**Scope.** The web chat, the Excel pane and the Sheets sidebar keep turns; the Sheets sidebar from its script's next
+version (`sheets-addon/Code.js` forwards `turnKey` and returns the kept turns), until then as before. API completions
+keep none (the router resends the whole chat). Snapshots stay: they hold each client's drawing of a turn (its steps,
+its asks) and its sheets.

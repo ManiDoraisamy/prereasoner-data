@@ -157,13 +157,26 @@ async function restore(tables, print) {
   state.syncedFingerprint = state.sourceHash ? print : '';
   state.restored = true;
   const saved = response.state;
+  let turns = [], history = [];
   if (saved?.version === 1 && saved.client === 'prereasoner-excel-addon') {
-    state.turns = Array.isArray(saved.turns) ? saved.turns.slice(-24) : [];
-    state.history = Array.isArray(saved.history) ? saved.history.slice(-24) : [];
-  } else {
-    state.turns = [];
-    state.history = [];
+    turns = Array.isArray(saved.turns) ? saved.turns.slice(-24) : [];
+    history = Array.isArray(saved.history) ? saved.history.slice(-24) : [];
   }
+  // The chat's turns are the ones the server kept (engine/conversations.py TurnStore), each drawn as this pane saved it:
+  // a turn asked in another pane, or one that settled after this pane closed, is in the chat all the same.
+  if (renderer.mergedTurns && Array.isArray(response.turns) && response.turns.length) {
+    const merged = renderer.mergedTurns(turns, response.turns);
+    turns = merged.turns.map(({saved: mine, kept}) => mine || {
+      question: kept.question, reply: kept.reply, reasoning: [], check: kept.check, key: kept.key,
+      conversationId: state.conversationId, ...(kept.status === 'failed' ? {error: true} : {})
+    }).slice(-24);
+    if (merged.behind) {
+      history = renderer.turnsHistory(turns.map(turn => ({question: turn.question, reply: turn.reply, failed: turn.error})))
+        .slice(-24);
+    }
+  }
+  state.turns = turns;
+  state.history = history;
   if (response.source_changed) notice('Workbook data changed since this conversation. Ask again to analyze the current data.');
   renderTurns();
 }
@@ -256,7 +269,7 @@ async function retryTurn(turn) {
       response = await api('/chat', {
         message: turn.question, history: renderer.historyBefore(state.history, turn.question, turn.reply),
         conversation_id: conversation, source_hash: state.sourceHash, active_sheet: await readActiveSheet(), retry: true,
-        turnId
+        turnId, ...(turn.key ? {turnKey: turn.key} : {})
       }, [409]);
     } catch (error) {
       response = await finishFromTrace(error, stream, renderer.TRACE_START_MS);
@@ -284,6 +297,7 @@ async function ask(question) {
   setBusy(true);
   let baseHistory = state.history.slice();
   let attempts = null;
+  const turnKey = renderer.newTurnKey();                 // every request of the turn, and its retry, names it so
   try {
     const workbook = await currentWorkbook();
     state.tables = workbook.tables;
@@ -320,7 +334,8 @@ async function ask(question) {
     const activeSheet = await readActiveSheet();
     const chat = () => api('/chat', {
       message: question, history: baseHistory,
-      conversation_id: state.conversationId, source_hash: state.sourceHash, active_sheet: activeSheet, turnId: attempts.next()
+      conversation_id: state.conversationId, source_hash: state.sourceHash, active_sheet: activeSheet, turnId: attempts.next(),
+      turnKey
     }, [409]);
     try {
       response = await chat();
@@ -346,7 +361,7 @@ async function ask(question) {
     state.conversationId = response.conversation_id || state.conversationId;
     state.turns[state.turns.length - 1] = {
       question, reply: response.reply || 'No answer was returned.', reasoning: mapReasoning(response),
-      conversationId: state.conversationId,
+      conversationId: state.conversationId, key: turnKey,
       check: renderer.turnCheck ? renderer.turnCheck(response.traces) : null
     };
     state.history.push({role: 'assistant', content: response.reply || ''});
@@ -360,7 +375,7 @@ async function ask(question) {
   } catch (error) {
     // A failed question stays in the thread with its reason; it was dropped, and lost entirely when
     // the user had typed a new draft meanwhile (2026-10-04).
-    const failed = {question, reply: error.message || 'Could not answer that question.', error: true};
+    const failed = {question, reply: error.message || 'Could not answer that question.', error: true, key: turnKey};
     if (state.turns[state.turns.length - 1]?.pending) state.turns[state.turns.length - 1] = failed;
     else state.turns.push(failed);
     state.history = state.history.slice(0, baseHistory.length);   // what came before, with any retry's answer since

@@ -821,6 +821,51 @@ test('a question naming replaced sheets uploads them again and asks once more',a
   expect(uploads).toHaveLength(2);
   expect(uploads[1].id).toMatch(new RegExp(`^${conversationPattern()}$`));
   expect(uploads[1].tables).toEqual(uploads[0].tables);
+  // The question asked again is the same turn: it names it by the key it was first asked with, and is kept once (T1).
+  const {chatKeys,kept}=await (await page.request.get('/__state')).json();
+  expect(chatKeys).toHaveLength(3);
+  expect(chatKeys[1]).toMatch(/^[A-Za-z0-9_-]{8,64}$/);
+  expect(chatKeys[2]).toBe(chatKeys[1]);
+  expect(chatKeys[0]).not.toBe(chatKeys[1]);
+  expect(kept.map(turn=>[turn.seq,turn.question])).toEqual([[1,'total amount'],[2,'only Paris']]);
+});
+
+// T1: a chat's turns are the ones the server kept as each settled, not the ones this tab's snapshot saved. A turn
+// asked in another tab, or one whose page went before its snapshot was saved, was missing from every other tab and
+// device (the Chrome gate of 00542-sar, 2026-12-15: 6 of 24 chats one turn short). A page whose snapshot lacks a kept
+// turn opens the chat with every turn and on its latest answer's workbook, asking nothing again; one whose snapshot
+// holds every turn opens as saved.
+test('a turn kept on the server but missing from this tab\'s snapshot is in the chat when it reloads',async({page})=>{
+  await mockAuth(page);
+  await page.goto('/?load=orders-tiers');
+  await page.locator('#q').fill('total amount');
+  await page.getByRole('button',{name:'Ask',exact:true}).click();
+  await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem('pr_conv_state')||'{}').turns?.length||0)).toBe(1);
+  const first=await page.evaluate(()=>sessionStorage.getItem('pr_conv_state'));
+  await page.locator('#chatq').fill('only Paris');
+  await page.getByRole('button',{name:'Send'}).click();
+  await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem('pr_conv_state')||'{}').turns?.length||0)).toBe(2);
+  const both=await page.evaluate(()=>sessionStorage.getItem('pr_conv_state'));
+  const before=(await (await page.request.get('/__state')).json()).requestCount;
+  // This tab's snapshot from before the second turn, as a tab that never saw it would hold.
+  await page.evaluate(saved=>sessionStorage.setItem('pr_conv_state',saved),first);
+  await page.reload();
+  await expect(page.locator('.turn.user')).toHaveCount(2);
+  await expect(page.locator('.turn.user').last()).toContainText('only Paris');
+  await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
+  await expect(page.locator('.wb.result tbody')).toContainText('120');
+  await expect(page.locator('.failbox')).toHaveCount(0);
+  // Saved again with every turn, each under the key the server keeps it by; a reload then opens as saved.
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem('pr_conv_state')||'{}').turns?.length||0)).toBe(2);
+  const keys=(await (await page.request.get('/__state')).json()).kept.map(turn=>turn.key);
+  expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('pr_conv_state')).turns.map(turn=>turn.key))).toEqual(keys);
+  await page.evaluate(saved=>sessionStorage.setItem('pr_conv_state',saved),both);
+  await page.reload();
+  await expect(page.locator('.turn.user')).toHaveCount(2);
+  await expect(page.locator('.wb.result tbody')).toContainText('120');
+  expect((await (await page.request.get('/__state')).json()).requestCount).toBe(before);
 });
 
 test('signed-in conversations remain reachable on mobile home',async({page})=>{

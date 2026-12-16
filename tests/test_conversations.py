@@ -1024,7 +1024,163 @@ def test_analysis_turn_matches_exact_sheet_revision_before_web_state():
     assert connection.closed
 
 
+class _Scripted:
+    """A cursor that answers each statement by the first rule whose fragment it contains: (fragment, one, rows)."""
+
+    def __init__(self, rules):
+        self.rules = rules
+        self.statements = []
+        self.one = None
+        self.rows = []
+
+    def execute(self, statement, params=None):
+        text = " ".join(str(statement).split())
+        self.statements.append((text, params))
+        self.one, self.rows = None, []
+        for fragment, one, rows in self.rules:
+            if fragment in text:
+                self.one, self.rows = one, rows
+                return
+
+    def fetchone(self):
+        return self.one
+
+    def fetchall(self):
+        return self.rows
+
+    def writes(self):
+        return [(text, params) for text, params in self.statements if text.startswith(("INSERT", "UPDATE"))]
+
+
+_CID = "c_" + "7" * 32
+_KEY = "k" * 32
+_ANALYSIS = {"analysis_id": "a_" + "8" * 32, "slug": "tier_totals", "revision": 2, "action": "create"}
+_CHECK = {"state": "decided", "level": "very_likely_correct", "reason": "The reading is the stock one."}
+
+
+def _turn_rules(*, owner=True, complete=True, row=None, count=(2, 2)):
+    return [("pg_advisory_xact_lock", None, []),
+            ('FROM "chat"."user_conversation" WHERE conversation_id', (1,) if owner else None, []),
+            ("ar.status = %s", (1,) if complete else None, []),
+            ("SELECT COALESCE(SUM", (0,), []),
+            ("turn_key = %s FOR UPDATE", row, []),
+            ("SELECT COUNT(*), COALESCE(MAX(seq), 0)", count, [])]
+
+
+def test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled():
+    """T1 (plan 17.3): the browser alone kept a chat's turns, in a snapshot it saved as each turn settled, so a turn
+    whose page went before the save was lost to every other tab and device (6 of 24 chats one turn short in the Chrome
+    gate of 00542-sar, 2026-12-15). The server keeps each settled turn under the key its client made once for the
+    question: a new turn takes the next place, the same turn kept again changes nothing, the same key with another
+    answer keeps its place and drops the retry the earlier answer had, an analysis the chat holds no complete revision
+    of is not named, and another person's conversation or a chat at its turn cap keeps nothing."""
+    turn = {"question": "total by tier", "status": "answered", "reply": "Gold: 940.75 USD", "analysis": _ANALYSIS,
+            "check": _CHECK}
+    limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
+
+    cursor = _Scripted(_turn_rules())
+    connection = _Connection(cursor)
+    with patch.object(conversations, "_pg", return_value=connection), limit:
+        assert conversations.TURNS.record("user", _CID, _KEY, turn) == {"key": _KEY, "seq": 3, "recorded": True}
+    (insert, params), touch = cursor.writes()
+    assert insert.startswith('INSERT INTO "chat"."conversation_turn"'), insert
+    assert params[:6] == (_CID, _KEY, 3, "total by tier", "answered", "Gold: 940.75 USD"), params
+    assert json.loads(params[6]) == _ANALYSIS and json.loads(params[7]) == _CHECK
+    assert params[8] == sum(len(part.encode("utf-8")) for part in ("total by tier", "Gold: 940.75 USD", params[6], params[7]))
+    assert touch[0].startswith('UPDATE "chat"."conversation" SET last_active_at'), touch
+    assert "prereasoner-conversation-quota:user" in cursor.statements[0][1][0]
+    assert connection.commits == 1 and connection.rollbacks == 0 and connection.closed
+
+    same = (3, "total by tier", "answered", "Gold: 940.75 USD", _ANALYSIS, _CHECK, params[8])
+    cursor = _Scripted(_turn_rules(row=same))
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
+        assert conversations.TURNS.record("user", _CID, _KEY, turn) == {"key": _KEY, "seq": 3, "recorded": False}
+    assert cursor.writes() == [], "the same turn kept again changes nothing"
+
+    cursor = _Scripted(_turn_rules(row=(3, "total by tier", "answered", "Gold: 900 USD", _ANALYSIS, _CHECK, 90)))
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
+        assert conversations.TURNS.record("user", _CID, _KEY, turn)["seq"] == 3
+    update = cursor.writes()[0]
+    assert update[0].startswith('UPDATE "chat"."conversation_turn"') and "retry = NULL" in update[0], update
+    assert not any(text.startswith("INSERT") for text, _ in cursor.writes())
+
+    cursor = _Scripted(_turn_rules(complete=False))
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
+        conversations.TURNS.record("user", _CID, _KEY, turn)
+    assert cursor.writes()[0][1][6] is None, "a turn never names an analysis the chat holds no complete revision of"
+
+    for rules, error in ((_turn_rules(owner=False), conversations.NotOwned),
+                         (_turn_rules(count=(conversations.MAX_TURNS_PER_CONVERSATION, 9)), conversations.QuotaExceeded)):
+        cursor = _Scripted(rules)
+        connection = _Connection(cursor)
+        with patch.object(conversations, "_pg", return_value=connection), limit:
+            try:
+                conversations.TURNS.record("user", _CID, _KEY, turn)
+                raise AssertionError(f"kept a turn that should raise {error.__name__}")
+            except error:
+                pass
+        assert cursor.writes() == [] and connection.rollbacks == 1 and connection.commits == 0
+    cursor = _Scripted(_turn_rules())
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
+            patch.object(conversations.config, "max_conversation_storage_bytes", return_value=10):
+        try:
+            conversations.TURNS.record("user", _CID, _KEY, turn)
+            raise AssertionError("kept a turn past the person's storage")
+        except conversations.QuotaExceeded:
+            pass
+
+
+def test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_kept_turns():
+    """A turn's retry outcome is kept beside the answer it retried, so a reload shows the retry's answer in its place
+    (turn-renderer.js keptTurn); a turn the store never held keeps its retry in its client's snapshot only. The chat's
+    kept turns come back in the order they settled with the conversation (get_conversation), alone
+    (TurnStore.turns), and name the turn an analysis revision answered (get_analysis_turn), the retry's answer when
+    the retry's analysis is that revision."""
+    retry = {"reply": "Gold: 940.75 USD", "check": {"state": "retried", "level": "likely_correct"},
+             "analysis": {**_ANALYSIS, "revision": 3}, "calls": [{"jobId": "j1", "read_as": "total by tier"}]}
+    limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
+    row = (4, "total by tier", "Gold: 900 USD", _ANALYSIS, _CHECK, 120)
+    cursor = _Scripted(_turn_rules(row=row))
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
+        assert conversations.TURNS.record_retry("user", _CID, _KEY, retry) == {"key": _KEY, "seq": 4, "recorded": True}
+    (update, params), = cursor.writes()
+    assert update.startswith('UPDATE "chat"."conversation_turn" SET retry = %s::jsonb'), update
+    assert json.loads(params[0]) == retry and params[2:] == (_CID, _KEY)
+    cursor = _Scripted(_turn_rules(row=None))
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
+        assert conversations.TURNS.record_retry("user", _CID, _KEY, retry) == {"key": _KEY, "recorded": False}
+    assert cursor.writes() == []
+
+    kept = [("m" * 32, 2, "and silver?", "failed", "something went wrong; try again in a moment", None, None, None),
+            (_KEY, 1, "total by tier", "answered", "Gold: 900 USD", _ANALYSIS, _CHECK, retry)]   # latest first
+    shaped = [{"key": _KEY, "seq": 1, "question": "total by tier", "status": "answered", "reply": "Gold: 900 USD",
+               "analysis": _ANALYSIS, "check": _CHECK, "retry": retry},
+              {"key": "m" * 32, "seq": 2, "question": "and silver?", "status": "failed",
+               "reply": "something went wrong; try again in a moment", "analysis": None, "check": None, "retry": None}]
+    rules = [('FROM "chat"."conversation_turn" WHERE conversation_id = %s ORDER BY seq DESC LIMIT %s', None, kept),
+             ('SELECT c.initial_prompt', ("total by tier", [], {"v": 3}, "a" * 64, 1), []),
+             ('FROM "chat"."user_conversation" WHERE conversation_id', (1,), [])]
+    cursor = _Scripted(rules)
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)):
+        assert conversations.get_conversation("user", _CID)["turns"] == shaped
+    with patch.object(conversations, "_pg", return_value=_Connection(_Scripted(rules))):
+        assert conversations.TURNS.turns("user", _CID) == shaped
+    with patch.object(conversations, "_pg", return_value=_Connection(_Scripted(rules[:1]))):
+        try:
+            conversations.TURNS.turns("someone else", _CID)
+            raise AssertionError("read another person's turns")
+        except conversations.NotOwned:
+            pass
+    rules = [('FROM "chat"."analysis" a', (1,), []), *rules[:1]]
+    for revision, reply in ((3, "Gold: 940.75 USD"), (2, "Gold: 900 USD")):
+        with patch.object(conversations, "_pg", return_value=_Connection(_Scripted(rules))):
+            assert conversations.get_analysis_turn("user", _CID, _ANALYSIS["analysis_id"], revision=revision) == {
+                "question": "total by tier", "reply": reply}, revision
+
+
 TESTS = [
+    test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled,
+    test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_kept_turns,
     test_an_api_keys_chat_is_one_conversation_named_by_its_key,
     test_an_api_keys_conversations_lapse_under_their_own_limits,
     test_a_sheet_uploaded_when_a_client_opened_is_no_chat_until_a_question_names_it,

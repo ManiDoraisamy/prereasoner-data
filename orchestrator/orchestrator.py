@@ -583,6 +583,44 @@ def _grounded_presentation(shaped: dict[str, Any], presentation: str, asked: str
     return _terminal_fallback(shaped)
 
 
+_TURN_ENDS = {"answered": "answered", "clarify": "clarified", "decompose": "clarified", "error": "failed"}
+
+
+def _turn_engines(result: dict[str, Any]) -> list[dict[str, Any]]:
+    return [trace.get("engine") or {} for trace in result.get("traces") or () if isinstance(trace, dict)]
+
+
+def _turn_check(engines: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The answer's mark as the clients read it (turn-renderer.js turnCheck): the last engine call's that has one."""
+    return next((engine["check"] for engine in reversed(engines) if isinstance(engine.get("check"), dict)), None)
+
+
+def settled_turn(message: str, result: dict[str, Any]) -> dict[str, Any]:
+    """The turn the engine keeps (engine/conversations.py TurnStore) from what ``run_chat`` returned: the person's
+    words, the reply they were shown, how the turn ended (answered, clarified, failed, or chat: no engine call), the
+    analysis its answer opened, as the web client notes it (the last engine call's), and the answer's mark."""
+    engines = _turn_engines(result)
+    status = _TURN_ENDS.get(engines[-1].get("status"), "failed") if engines else "chat"
+    analysis = next((engine["analysis"] for engine in reversed(engines) if isinstance(engine.get("analysis"), dict)),
+                    None) if status == "answered" else None
+    return {"question": message, "status": status, "reply": str(result.get("reply") or ""), "analysis": analysis,
+            "check": _turn_check(engines)}
+
+
+def retried_turn(result: dict[str, Any]) -> dict[str, Any] | None:
+    """A retry's outcome, which each client revises the retried turn by (turn-renderer.js revisedTurn), as the web
+    client reads it from the retry's reply (workbook.js retryTurn): None when the retry brought no answer."""
+    if not result.get("reply") or result.get("error"):
+        return None
+    traces = [trace for trace in result.get("traces") or () if isinstance(trace, dict)]
+    engines = _turn_engines(result)
+    last = engines[-1] if engines else {}
+    calls = [{name: trace[name] for name in ("jobId", "question", "read_as") if isinstance(trace.get(name), str)}
+             for trace in traces]
+    return {"reply": str(result["reply"]), "check": _turn_check(engines),
+            "analysis": last.get("analysis") if isinstance(last.get("analysis"), dict) else None, "calls": calls}
+
+
 async def run_chat(user_message: str, tables: list[dict], history: list[dict], **kw) -> dict[str, Any]:
     """Run one chat turn under a timing scope, and print the turn's ONE `[timing] chat` line.
 

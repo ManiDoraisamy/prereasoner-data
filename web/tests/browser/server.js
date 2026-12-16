@@ -151,7 +151,8 @@ const server=http.createServer(async(req,res)=>{
   if(url.pathname==='/__state'){
     // A test replaces the stored snapshot, as another tab or device uploading changed sheets would.
     if(req.method==='POST'&&(await readJson(req)).replaceSource&&state.source)state.source.hash=sourceHash([{name:'elsewhere',data:String(Date.now())}]);
-    return send(res,200,{deleted:state.deleted,requestCount:state.requestCount,syncCount:state.syncCount,...(state.savedTurns?{savedTurns:state.savedTurns}:{})});
+    return send(res,200,{deleted:state.deleted,requestCount:state.requestCount,syncCount:state.syncCount,...(state.savedTurns?{savedTurns:state.savedTurns}:{}),
+      kept:state.kept||[],chatKeys:state.chatKeys||[]});
   }
   if(req.method==='POST'&&url.pathname==='/api/conversation/sync'){
     const body=await readJson(req);
@@ -174,15 +175,26 @@ const server=http.createServer(async(req,res)=>{
   }
   if(req.method==='POST'&&url.pathname==='/chat'){
     const body=await readJson(req);state.requestCount+=1;
+    (state.chatKeys=state.chatKeys||[]).push(body.turnKey||null);   // each attempt's key, a refused one's too
     if(req.headers.authorization!=='Bearer local-dev')return send(res,401,{error:'sign in required'});
     const refused=refusedSource(state,body);if(refused)return send(res,refused.status,refused.body);
     const analysis=analysisFor(body.message||''); const raw=answer(body.message||'',analysis);
     raw.execution=executionFor(body.use);
     state.revisions.set(analysis.analysis_id+':'+analysis.revision,raw);
-    return send(res,200,{reply:/not buying|never bought/i.test(body.message||'')
+    const reply=/not buying|never bought/i.test(body.message||'')
       ?'Found 3 promotion gaps for the top customers and products.'
       :/top selling/i.test(body.message||'')?'Coat is the top-selling product.'
-      :(/paris/i.test(body.message||'')?'The Paris total is 120.':'Your total is 180.'),
+      :(/paris/i.test(body.message||'')?'The Paris total is 120.':'Your total is 180.');
+    // The chat service keeps each turn on the engine as it settles (orchestrator/server.py _keep_turn), under the key
+    // its client sent: a retry's outcome beside the turn it retried (engine/conversations.py TurnStore).
+    if(body.turnKey){
+      const kept=state.kept=state.kept||[], at=kept.findIndex(turn=>turn.key===body.turnKey);
+      if(body.retry){ if(at>=0)kept[at].retry={reply,check:null,analysis,calls:[{jobId:'test',question:body.message}]}; }
+      else{ const turn={key:body.turnKey,seq:at>=0?kept[at].seq:kept.length+1,question:body.message,status:'answered',
+        reply,analysis,check:null,retry:null};
+        if(at>=0)kept[at]=turn; else kept.push(turn); }
+    }
+    return send(res,200,{reply,
       traces:[{jobId:'test',question:body.message,engine:shaped(raw)}],
       history:(body.history||[]).concat([{role:'user',content:body.message},{role:'assistant',content:'Answered.'}]),
       conversation_id:conversation});
@@ -193,6 +205,12 @@ const server=http.createServer(async(req,res)=>{
     const reply=raw?(/paris/i.test(raw.question||'')?'The Paris total is 120.':'Your total is 180.') : '';
     return raw?send(res,200,{analysis:raw.analysis,question:raw.question,
       turn:{question:raw.question,reply},response:raw}):send(res,404,{error:'analysis not found'});
+  }
+  if(req.method==='GET'&&url.pathname==='/api/conversation/turns'){
+    if(req.headers.authorization!=='Bearer local-dev')return send(res,401,{error:'sign in required'});
+    const id=url.searchParams.get('id');
+    if(id!==conversation||state.deleted)return send(res,404,{error:'conversation not found'});
+    return send(res,200,{conversation_id:id,turns:state.kept||[]});
   }
   if(req.method==='GET'&&url.pathname==='/api/conversations')return send(res,200,{conversations:state.deleted?[]:[
     {id:conversation,question:'total amount',ts:'2026-09-05T12:00:00Z'}]});

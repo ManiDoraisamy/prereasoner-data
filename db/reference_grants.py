@@ -16,6 +16,7 @@ _WRITE_PRIVILEGES = ("INSERT", "UPDATE", "DELETE", "TRUNCATE", "REFERENCES", "TR
 _CHAT_TABLES = (
     "user_profile", "conversation", "user_conversation", "sheet_session", "auth_principal", "analysis", "analysis_revision",
     "working_table", "request_usage", "request_lease", "request_job", "prepared_table", "api_usage",
+    "conversation_turn",
 )
 
 # Older deployments exposed these admin-owned functions to the serving role for

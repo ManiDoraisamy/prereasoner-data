@@ -104,8 +104,9 @@ async function loadConversation(id){
     const j=await r.json();
     if(!current())return null;
     if(!j||j.conversation_id!==id||(j.state&&j.state.cid&&j.state.cid!==id))return 0;
+    const st=withKeptTurns(j.state||null,j.turns,id);
     const fields={...conversationSourceFields(j),[SS.Q]:j.question||'',
-      pr_conv_state:j.state?JSON.stringify(j.state):null,pr_orch_history:null,pr_conversation_id:id};
+      pr_conv_state:st?JSON.stringify(st):null,pr_orch_history:null,pr_conversation_id:id,pr_turns_read:id};
     const stored=await SHEET_HANDOFF.put(SS.TABLES,j.tables||[],{current,fields});
     return stored&&current()?200:null;
   }catch(_){return current()?0:null;}
@@ -262,8 +263,9 @@ function conversationListError(message){
    history) so a reload RESTORES what the user saw instead of re-running the model from scratch. Input sheets come
    from the stored `tables`; master (per-user) reloads via loadMaster; only the derivation + rail are snapshotted. */
 function convSnapshot(){
-  const turns=CHAT.map(t=>({q:t.q, reply:t.reply||'', analysis:t.analysis||null, check:t.check||null}));
-  if(SETTLED && turnReply()) turns.push({q:question, reply:turnReply(), analysis:TURN_ANALYSIS||null, check:CHECK||null});   // the live (settled) turn isn't archived yet
+  const turns=CHAT.map(t=>({q:t.q, reply:t.reply||'', analysis:t.analysis||null, check:t.check||null, key:t.key||undefined,
+    failed:t.failed||undefined}));
+  if(SETTLED && turnReply()) turns.push({q:question, reply:turnReply(), analysis:TURN_ANALYSIS||null, check:CHECK||null, key:TURN_KEY});   // the live (settled) turn isn't archived yet
   if(!turns.length) return null;
   const sheets=BOOK.filter(s=>s.cls==='deriv'||s.cls==='ref'||(s.cls==='master'&&(!s.saved||s.dirty))).map(s=>({
     id:s.id, cls:s.cls, name:s.name, cols:s.cols||[],
@@ -404,8 +406,26 @@ function restoredStep(s){
     logical_name:s.logicalName||'', computes:s.computes||''};
   return {name:stepLabel(view), desc:(!s.desc||s.desc===s.name)?stepDesc(view):s.desc};
 }
+// A snapshot with the turns the server kept (engine/conversations.py TurnStore) merged in (turn-renderer.js mergedTurns): the
+// chat's turns are the server's, each drawn as its snapshot saved it. ``behind``: the server holds a turn the snapshot does
+// not show (asked in another tab or on another device, or settled after its page went), so the snapshot's sheets are
+// not the chat's latest: restoreConvState declines it and the page opens the latest turn's saved analysis. With no
+// snapshot, the kept turns make one, sheets and all left to that analysis.
+function withKeptTurns(st,kept,cid){
+  const shared=window.PrereasonerTurnRenderer;
+  if(!Array.isArray(kept)||!kept.length||!shared||!shared.mergedTurns)return st;
+  const base=(st&&[1,2,3].includes(st.v)&&(!st.cid||st.cid===cid))?st:{v:3, cid, turns:[], sheets:[], history:[]};
+  const merged=shared.mergedTurns(base.turns,kept,{question:t=>t.q,reply:t=>t.reply});
+  const turns=merged.turns.map(({saved,kept:view})=>saved||{q:view.question, reply:view.reply, analysis:view.analysis,
+    check:view.check, key:view.key, failed:view.status==='failed'||undefined,
+    asks:view.calls?shared.renderAsks(view.calls.map(c=>c.read_as||c.question),view.question):undefined});
+  if(!merged.behind)return {...base, turns};
+  return {...base, turns, behind:true, viewedAnalysis:null,
+    history:shared.turnsHistory(turns.map(t=>({question:t.q, reply:t.reply, failed:t.failed})))};
+}
 function restoreConvState(st){                               // render a stored snapshot; returns true if it took over (no re-run)
   if(!st||![1,2,3].includes(st.v)||!Array.isArray(st.turns)||!st.turns.length) return false;
+  if(st.behind)return false;    // the server holds turns this snapshot does not: open the latest turn's analysis with them
   if(st.compacted)return false; // recover the complete immutable analysis, never display a partial snapshot as complete
   // A sheet saved with its first MAX_RENDER_ROWS rows is no complete sheet either: a 501-row step reopened as 500 rows,
   // with no note that rows were left (the outside review of U1, 2026-12-15). Its full count is saved with it.
@@ -435,9 +455,11 @@ function restoreConvState(st){                               // render a stored 
   }
   const turns=st.turns.slice(), last=turns.pop();
   VIEWED_ANALYSIS=st.viewedAnalysis||((last&&last.analysis)||null); ANALYSIS_ERROR=null;
-  CHAT=turns.map((t,i)=>{ const turn={q:t.q, reply:t.reply||'', analysis:t.analysis||null, check:t.check||null};
-    turn.html=archivedTurnHtml(turn,i,true); return turn; });
-  TURN_KEY=++TURN_SEQ; RETRYING=false; REVISED=false; OWED=true;   // the saved chat's last turn is the live one now; a saved answer is not retried by itself
+  CHAT=turns.map((t,i)=>{ const turn={q:t.q, reply:t.reply||'', analysis:t.analysis||null, check:t.check||null,
+      key:t.key||undefined, failed:!!t.failed, asks:t.asks||''};
+    turn.html=turn.failed?'<div class=statusline>&#9888; '+esc(turn.reply)+'</div>':archivedTurnHtml(turn,i,true); return turn; });
+  // the saved chat's last turn is the live one now, under its key; a saved answer is not retried by itself
+  TURN_KEY=(last&&last.key)||newTurnKey(); RETRYING=false; REVISED=false; OWED=true;
   if(last){ question=last.q; TURN_ANALYSIS=last.analysis||null; CHECK=last.check||null;
     try{ sessionStorage.setItem(SS.Q, last.q); }catch(_){}; CONV=last.reply||''; }
   if(Array.isArray(st.history)) HISTORY=st.history;

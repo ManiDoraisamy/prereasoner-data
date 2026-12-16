@@ -277,6 +277,32 @@ CHAT_MIGRATIONS = (
             )''',
         ),
     ),
+    ApplicationMigration(
+        14,
+        "conversation_turn",
+        (
+            # Each settled turn of a chat, kept by the server when it settles (engine/conversations.py TurnStore):
+            # idempotent by the turn's key, which its client makes once for the question; the browser's snapshot keeps
+            # what the person was looking at, never which turns exist.
+            '''CREATE TABLE IF NOT EXISTS "chat"."conversation_turn" (
+                conversation_id text NOT NULL REFERENCES "chat"."conversation"(conversation_id) ON DELETE CASCADE,
+                turn_key text NOT NULL CONSTRAINT chat_conversation_turn_key_shape
+                  CHECK (turn_key ~ '^[A-Za-z0-9_-]{8,64}$'),
+                seq integer NOT NULL CHECK (seq > 0),
+                question text NOT NULL,
+                status text NOT NULL CHECK (status IN ('answered', 'clarified', 'failed', 'chat')),
+                reply text NOT NULL DEFAULT '',
+                analysis jsonb,
+                mark jsonb,
+                retry jsonb,
+                turn_bytes bigint NOT NULL DEFAULT 0 CHECK (turn_bytes >= 0),
+                created_at timestamptz NOT NULL DEFAULT now(),
+                updated_at timestamptz NOT NULL DEFAULT now(),
+                PRIMARY KEY (conversation_id, turn_key),
+                UNIQUE (conversation_id, seq)
+            )''',
+        ),
+    ),
 )
 
 # Legacy compatibility functions from the former request-time Wikidata fill path.

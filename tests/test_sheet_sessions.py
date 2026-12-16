@@ -48,6 +48,12 @@ def test_restore_returns_the_mapped_sidebar_snapshot():
         def fetchone(self):
             return self.one
 
+        def fetchall(self):
+            # the chat's kept turns, latest first (conversations._turn_rows): one the snapshot never saved
+            assert 'FROM "chat"."conversation_turn"' in self.statements[-1][0] and self.statements[-1][1][0] == cid
+            return [("k" * 12, 2, "Where?", "answered", "Paris", None, None, None),
+                    ("j" * 12, 1, "Who?", "answered", "Sherlock Holmes", None, None, None)]
+
     cursor = Cursor()
     connection = _Connection(cursor)
     with patch.object(sheet_sessions, "_pg", return_value=connection):
@@ -55,6 +61,9 @@ def test_restore_returns_the_mapped_sidebar_snapshot():
     assert restored["conversation_id"] == cid
     assert restored["state"] == saved
     assert restored["source_changed"] is False and restored["legacy"] is False
+    # the server's turns, in the order they settled, beside the snapshot that drew one of them
+    assert [(turn["seq"], turn["question"], turn["reply"]) for turn in restored["turns"]] == [
+        (1, "Who?", "Sherlock Holmes"), (2, "Where?", "Paris")]
     assert connection.commits == 1 and connection.rollbacks == 0 and connection.closed
 
 
@@ -78,6 +87,9 @@ def test_a_restore_without_cells_returns_the_session_and_its_stored_hash():
 
         def fetchone(self):
             return self.one
+
+        def fetchall(self):
+            return []
 
     cursor = Cursor()
     with patch.object(sheet_sessions, "_pg", return_value=_Connection(cursor)):
@@ -120,6 +132,9 @@ def test_restore_backfills_the_latest_exact_source_conversation_once():
         def fetchone(self):
             return self.one
 
+        def fetchall(self):
+            return []
+
     cursor = Cursor()
     connection = _Connection(cursor)
     with patch.object(sheet_sessions, "_pg", return_value=connection):
@@ -150,6 +165,9 @@ def test_excel_restore_does_not_bind_a_google_sheet_by_matching_contents():
 
         def fetchone(self):
             return self.one
+
+        def fetchall(self):
+            return []
 
     cursor = Cursor()
     connection = _Connection(cursor)
@@ -215,6 +233,9 @@ def test_save_requires_ownership_and_persists_a_bounded_snapshot():
 
         def fetchone(self):
             return self.one
+
+        def fetchall(self):
+            return []
 
     cursor = Cursor()
     connection = _Connection(cursor)

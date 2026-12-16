@@ -151,4 +151,60 @@ assert.strictEqual(R.endingFailure(400, {error: ''}), null);
 assert.strictEqual(R.endingFailure(200, {error: 'x'}), null, 'an answered request is no failure');
 assert.ok(R.TRACE_START_MS > 0 && R.TRACE_START_MS <= 30000, 'a turn that never began is failed within seconds');
 
+// T1: a chat's turns are the ones the server kept (engine/conversations.py TurnStore), each drawn as a client's
+// snapshot saved it. The Chrome gate of 00542-sar found 6 of 24 chats one turn short: a page that went before its
+// snapshot was saved lost the turn to every other tab and device (2026-12-15).
+const key = R.newTurnKey();
+assert.match(key, /^[A-Za-z0-9_-]{8,64}$/, 'a key the server accepts (request_validation.TURN_KEY)');
+assert.notStrictEqual(R.newTurnKey(), key);
+const kept = (seq, k, question, reply, extra) => Object.assign({key: k, seq, question, status: 'answered', reply,
+  analysis: null, check: null, retry: null}, extra || {});
+const k1 = 'a'.repeat(32), k2 = 'b'.repeat(32), k3 = 'c'.repeat(32);
+const server = [kept(2, k2, 'only Paris', 'The Paris total is 120.'), kept(1, k1, 'total amount', 'Your total is 180.'),
+  kept(3, k3, 'and Lyon?', 'something went wrong', {status: 'failed'})];
+const web = {question: turn => turn.q, reply: turn => turn.reply};
+// A snapshot holding every kept turn: each drawn as saved, in the server's order, nothing behind.
+let saved = [{q: 'total amount', reply: 'Your total is 180.', key: k1, asks: 'drawn'},
+  {q: 'only Paris', reply: 'The Paris total is 120.', key: k2}, {q: 'and Lyon?', reply: '', key: k3, failed: true}];
+let merged = R.mergedTurns(saved, server, web);
+assert.strictEqual(merged.behind, false);
+assert.deepStrictEqual(merged.turns.map(turn => turn.saved), saved, 'every turn as its client drew it');
+assert.deepStrictEqual(merged.turns.map(turn => turn.key), [k1, k2, k3], "in the server's order");
+// A snapshot one turn short (another tab asked it, or the page went first): the server's turn is in the chat.
+merged = R.mergedTurns(saved.slice(0, 1), server, web);
+assert.strictEqual(merged.behind, true);
+assert.deepStrictEqual(merged.turns.map(turn => [turn.key, !!turn.saved, turn.kept && turn.kept.reply]),
+  [[k1, true, 'Your total is 180.'], [k2, false, 'The Paris total is 120.'], [k3, false, 'something went wrong']]);
+assert.deepStrictEqual(R.turnsHistory(merged.turns.map(turn => ({question: turn.kept.question, reply: turn.kept.reply,
+  failed: turn.kept.status === 'failed'}))), [{role: 'user', content: 'total amount'},
+  {role: 'assistant', content: 'Your total is 180.'}, {role: 'user', content: 'only Paris'},
+  {role: 'assistant', content: 'The Paris total is 120.'}], 'a failed turn is not in the transcript the assistant reads');
+// Turns saved before turns were kept come first, as saved; a turn the server never kept stays after the turn saved
+// before it; a turn saved under another key (a linked analysis's view) with the same question and answer is that turn.
+saved = [{q: 'old', reply: 'from before'}, {q: 'total amount', reply: 'Your total is 180.', key: 'z'.repeat(32)},
+  {q: 'not kept', reply: 'lost write', key: 'y'.repeat(32)}];
+merged = R.mergedTurns(saved, server.slice(0, 2), web);
+assert.deepStrictEqual(merged.turns.map(turn => (turn.saved ? turn.saved.q : '') + '|' + (turn.kept ? turn.kept.question : '')),
+  ['old|', 'total amount|total amount', 'not kept|', '|only Paris']);
+assert.strictEqual(merged.behind, true);
+// A retry kept beside its turn: its answer takes the turn's place where the snapshot does not show it.
+const retried = kept(1, k1, 'total amount', 'Your total is 170.', {check: {state: 'erred', level: 'very_likely_wrong',
+  reason: 'r'}, retry: {reply: 'Your total is 180.', check: {state: 'retried', level: 'likely_correct'},
+  analysis: {analysis_id: 'a_1', revision: 2}, calls: [{jobId: 'j', read_as: 'total of amount'}]}});
+assert.deepStrictEqual(R.keptTurn(retried).analysis, {analysis_id: 'a_1', revision: 2});
+assert.strictEqual(R.keptTurn(retried).check.first.reply, 'Your total is 170.');
+merged = R.mergedTurns([{q: 'total amount', reply: 'Your total is 170.', key: k1}], [retried], web);
+assert.strictEqual(merged.behind, true);
+assert.strictEqual(merged.turns[0].saved, null, "the server's turn says more than the snapshot");
+assert.strictEqual(merged.turns[0].kept.reply, 'Your total is 180.');
+merged = R.mergedTurns([{q: 'total amount', reply: 'Your total is 180.', key: k1}], [retried], web);
+assert.strictEqual(merged.behind, false, 'a snapshot that shows the retry is as the server keeps it');
+const failedRetry = Object.assign({}, retried, {retry: {reply: 'no', check: {state: 'erred', reason: 'query failed'}}});
+assert.strictEqual(R.keptTurn(failedRetry).reply, 'Your total is 170.', 'a retry that brought no answer leaves the turn');
+assert.strictEqual(R.keptTurn(failedRetry).check.note, 'query failed');
+// Nothing kept (a chat from before turns were kept): the snapshot as saved.
+merged = R.mergedTurns(saved, [], web);
+assert.strictEqual(merged.behind, false);
+assert.deepStrictEqual(merged.turns.map(turn => turn.saved), saved);
+
 console.log('turn check: ok');

@@ -24,6 +24,7 @@ from engine import request_deadline, request_timing
 
 DEFAULT_TIMEOUT = request_deadline.REPLY_SECONDS  # the longest an engine reply takes: its budget and its cleanup
 QUESTION_COUNT_TIMEOUT = 30.0    # one row's update: an API key's answered question (call_question_count)
+TURN_RECORD_TIMEOUT = 5.0        # one row's write: a chat turn the engine keeps (call_record_turn); its reply waits on it
 # Stored sheets this process fetched, by (principal, conversation, source hash). A hash names one content,
 # and the principal keys the entry so a cached copy never answers a user the engine did not authorize.
 _SOURCES: OrderedDict = OrderedDict()
@@ -402,6 +403,33 @@ class EngineStatusError(RuntimeError):
     def __init__(self, status: int, message: str = ""):
         super().__init__(message or f"engine returned HTTP {status}")
         self.status = status
+
+
+async def call_record_turn(conversation_id: str, key: str, *, turn: dict[str, Any] | None = None,
+                           retry: dict[str, Any] | None = None, base_url: str | None = None,
+                           token: str | None = None, request_id: str | None = None,
+                           client: httpx.AsyncClient | None = None) -> bool:
+    """Keep one settled turn of a chat on the engine (engine/conversations.py TurnStore), or with ``retry`` the outcome
+    of its retry: asked once more when the first try did not reach the engine or the engine failed, never after a
+    timeout (the turn's reply waits on this call: at most about one TURN_RECORD_TIMEOUT). True when the engine kept it;
+    a turn the engine refused (its conversation gone, the person's storage full) is not asked again."""
+    base = (base_url or _engine_base_url()).rstrip("/")
+    body: dict[str, Any] = {"id": conversation_id, "key": key}
+    body.update({"retry": retry} if retry is not None else (turn or {}))
+    for attempt in range(2):
+        try:
+            async with _http(client, TURN_RECORD_TIMEOUT) as http:
+                response = await _send(http, "POST", f"{base}/api/conversation/turn", json=body,
+                                       headers=_headers(token, request_id), timeout=TURN_RECORD_TIMEOUT)
+        except httpx.TimeoutException:
+            return False
+        except httpx.HTTPError:
+            continue
+        if response.status_code == 200:
+            return True
+        if response.status_code < 500:
+            return False
+    return False
 
 
 async def call_analysis_catalog(conversation_id: str, *, base_url: str | None = None,

@@ -353,9 +353,12 @@
           scrollToEnd();
         }
 
-        // A failed question stays in the thread, with the reason in place of an answer.
-        function keepFailed(question, error) {
-          state.turns = state.turns.concat([{question: question, error: errorText(error)}]).slice(-24);
+        // A failed question stays in the thread, with the reason in place of an answer (``key``: its turn's, when it
+        // was asked).
+        function keepFailed(question, error, key) {
+          var failed = {question: question, error: errorText(error)};
+          if (key) failed.key = key;
+          state.turns = state.turns.concat([failed]).slice(-24);
         }
 
         // A chat deleted elsewhere: the next question starts a new one, and the turns on screen and the
@@ -393,9 +396,11 @@
           renderTurn(turn);
           try {
             var history = R.historyBefore(state.history, turn.question, turn.reply);
-            var response = await callServer('askPrereasoner', state.uploadOnce
+            var request = state.uploadOnce
               ? {question: turn.question, conversationId: conversation, sourceHash: state.sourceHash, history: history, retry: true}
-              : {question: turn.question, tables: state.tables, conversationId: conversation, history: history, retry: true});
+              : {question: turn.question, tables: state.tables, conversationId: conversation, history: history, retry: true};
+            if (turn.key) request.turnKey = turn.key;      // the server keeps the retry's answer beside the turn's
+            var response = await callServer('askPrereasoner', request);
             response = window.RESULT_WIRE ? window.RESULT_WIRE.decode(response) : response;
             if (response && response.reply && response.traces) retried = finishedTurn(turn.question, response);
           } catch (_) {}
@@ -511,7 +516,7 @@
         // kept its own step labels, shown as the step sentences.
         function restoredTurns(saved) {
           if (!saved || saved.client !== 'google-sheets-addon' || !Array.isArray(saved.turns)) return [];
-          return saved.turns.slice(-24).map(function (turn) {
+          return saved.turns.map(function (turn) {
             if (saved.version === 2) return Object.assign({}, turn, {conversationId: state.conversationId});
             return {question: turn.question, reply: turn.reply, analysis: turn.analysis || null, asks: [],
               conversationId: state.conversationId, steps: (turn.reasoning || []).map(function (step, index) {
@@ -530,6 +535,25 @@
             state.conversationId = restored.conversationId || null;
             state.turns = restoredTurns(restored.state);
             state.history = restored.state && Array.isArray(restored.state.history) ? restored.state.history.slice(-24) : [];
+            // The chat's turns are the ones the server kept (engine/conversations.py TurnStore), each drawn as this
+            // sidebar saved it: a turn asked in another sidebar, or one that settled after this one closed, is in it.
+            if (R.mergedTurns && Array.isArray(restored.turns) && restored.turns.length) {
+              var merged = R.mergedTurns(state.turns, restored.turns);
+              state.turns = merged.turns.map(function (entry) {
+                var kept = entry.kept;
+                if (entry.saved) return entry.saved;
+                if (kept.status === 'failed') return {question: kept.question, error: kept.reply, key: kept.key};
+                return {question: kept.question, reply: kept.reply, analysis: kept.analysis, check: kept.check,
+                  key: kept.key, steps: [], conversationId: state.conversationId,
+                  asks: (kept.calls || []).map(function (call) { return call.read_as || call.question || ''; })};
+              });
+              if (merged.behind) {
+                state.history = R.turnsHistory(state.turns.map(function (turn) {
+                  return {question: turn.question, reply: turn.reply, failed: !!turn.error};
+                })).slice(-24);
+              }
+            }
+            state.turns = state.turns.slice(-24);
             state.syncedFingerprint = (restored.state && restored.state.syncedFingerprint) || '';
             state.savedReadMs = (restored.state && restored.state.readMs) || 0;
             ((restored.state && restored.state.leftOutTold) || []).forEach(function (name) { state.leftOutTold[name] = true; });
@@ -604,7 +628,7 @@
           if (!question || state.busy) return;
           if (!asked) questionEl.value = '';
           setBusy(true);
-          var live = {question: question, turnId: randomId(), startedAt: Date.now(), steps: [], asks: [], reply: '',
+          var live = {question: question, turnId: randomId(), turnKey: R.newTurnKey(), startedAt: Date.now(), steps: [], asks: [], reply: '',
             status: state.loading ? 'Waiting for the sheet to finish reading…' : 'Reading the sheet…'};
           state.live = live;
           state.leftOutNote = '';
@@ -668,9 +692,9 @@
             var ask = function () {
               return callServer('askPrereasoner', state.uploadOnce
                 ? {question: question, conversationId: state.conversationId, sourceHash: state.sourceHash,
-                   history: state.history, turnId: live.turnId}
+                   history: state.history, turnId: live.turnId, turnKey: live.turnKey}
                 : {question: question, tables: tables, conversationId: state.conversationId,
-                   history: state.history, turnId: live.turnId});
+                   history: state.history, turnId: live.turnId, turnKey: live.turnKey});
             };
             // Each request of the turn is a trace of its own, with its own listener: the chat service ends a refused
             // request's trace with an error, and a request sent again under its id finished from that trace (the
@@ -714,6 +738,7 @@
             var turn = response.traces ? finishedTurn(question, response)
               : {question: question, reply: live.reply, asks: live.asks, analysis: live.analysis || null, steps: live.steps,
                  conversationId: state.conversationId, check: live.check || null};
+            turn.key = live.turnKey;
             state.turns = state.turns.concat([turn]).slice(-24);
             state.history = response.history && response.history.length ? revisedTranscript(response.history).slice(-24)
               : state.history.concat([{role: 'user', content: question}, {role: 'assistant', content: turn.reply}]).slice(-24);
@@ -730,7 +755,7 @@
             if (R.owesRetry && R.owesRetry(turn.check)) retryTurn(turn);
           } catch (error) {
             state.live = null;
-            keepFailed(question, error);
+            keepFailed(question, error, live.turnKey);
             if (!questionEl.value.trim()) questionEl.value = question;
             render();
           } finally {

@@ -12,7 +12,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from engine import config
-from engine.conversations import NotOwned, QuotaExceeded, source_snapshot_hash
+from engine.conversations import NotOwned, QuotaExceeded, _turn_rows, source_snapshot_hash
 from engine.pg import _pg
 
 
@@ -154,12 +154,14 @@ def restore_sheet_session(user_id, spreadsheet_id, sheets, host="sheets"):
                     (user_id, sid, host),
                 )
                 conversation_id, sidebar_state, question, stored_hash, dataset_version = None, None, "", "", 0
+            turns = []
             if conversation_id:
                 cur.execute(
                     'UPDATE "chat"."conversation" SET last_active_at = now(), expires_at = %s '
                     'WHERE conversation_id = %s',
                     (_expiry(), conversation_id),
                 )
+                turns = _turn_rows(cur, conversation_id)    # the chat's kept turns (conversations.TurnStore)
             conn.commit()
             return {
                 "conversation_id": conversation_id,
@@ -171,6 +173,7 @@ def restore_sheet_session(user_id, spreadsheet_id, sheets, host="sheets"):
                                        and stored_hash != current_hash),
                 "legacy": bool(conversation_id and (legacy or sidebar_state is None)),
                 "host": host,
+                "turns": turns,
             }
         except Exception:
             try:

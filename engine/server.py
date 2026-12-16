@@ -9,7 +9,9 @@
                         KnowledgeReasoner instance.
   POST /api/dimension — the stateless SQL datatype readout of one table (engine/dimension.py; no Postgres, auth required).
   GET  /api/conversations       — the signed-in user's conversations (drawer list; ownership-scoped).
-  GET  /api/conversation?id=…   — one conversation's opening prompt + stored tables (re-open).
+  GET  /api/conversation?id=…   — one conversation's opening prompt + stored tables + kept turns (re-open).
+  GET  /api/conversation/turns?id=… — the turns the server kept for one chat (engine/conversations.py TurnStore).
+  POST /api/conversation/turn   — keep one settled turn, or its retry's outcome (the chat service, as a turn settles).
   POST /api/spreadsheet/conversation/{restore,state,clear} — restore one Google Sheet's active sidebar.
   GET  /api/analyses?conversation_id=… — the conversation's engine-owned analysis catalog.
   GET  /api/analysis?conversation_id=…&analysis_id=…&revision=… — one immutable workbook revision.
@@ -56,6 +58,7 @@ from engine.auth import _bearer, _verify_principal, is_api_principal
 from engine import llm
 from engine.config import HOST, PORT
 from engine.conversations import (
+    TURNS,
     DatasetOpsLimitError,
     NotOwned,
     QuotaExceeded,
@@ -98,6 +101,7 @@ from engine.request_validation import (
     validate_reason_request,
     validate_tables,
     validate_import_metadata,
+    validate_turn_record,
 )
 from engine.sheet_sessions import clear_sheet_session, restore_sheet_session, save_sheet_session
 from engine.tables import csv_table, normalize_tables, table_grid, table_name
@@ -341,7 +345,7 @@ class H(BaseHTTPRequestHandler):
             from engine.release_identity import release_identity
             from engine.config import DATA_DIR
             self._send(200, json_dumps(release_identity(DATA_DIR / 'build_provenance.json')))
-        elif path in ("/api/conversations", "/api/conversation", "/api/conversation/quota"):
+        elif path in ("/api/conversations", "/api/conversation", "/api/conversation/quota", "/api/conversation/turns"):
             self._get_conversations(path, parse_qs(u.query))
         elif path in ("/api/analyses", "/api/analysis"):
             self._get_analyses(path, parse_qs(u.query))
@@ -376,6 +380,8 @@ class H(BaseHTTPRequestHandler):
                 self._send(200, json_dumps(page)); return
             cid = (qs.get("id") or [""])[0]
             try:
+                if path == "/api/conversation/turns":
+                    self._send(200, json_dumps({"conversation_id": cid, "turns": TURNS.turns(sub, cid)})); return
                 self._send(200, json_dumps(get_conversation(sub, cid)))
             except NotOwned:
                 self._send(404, json_dumps({"error": "conversation not found"}))   # not yours OR absent
@@ -480,6 +486,33 @@ class H(BaseHTTPRequestHandler):
                 self._send(413, json_dumps({"error": str(exc)}))
         except Exception as e:                               # noqa: BLE001
             print(f"conversation state failed: {type(e).__name__}", flush=True)
+            self._send(500, json_dumps({"error": "internal server error"}))
+
+    def _post_conv_turn(self):
+        """POST /api/conversation/turn: keep one settled turn of a chat the caller owns, or its retry's outcome
+        (engine/conversations.py TurnStore). The chat service calls it with the person's token as each turn of the web
+        chat settles, so no turn the server answered rests on the browser saving it."""
+        try:
+            req = self._read_json()
+            if req is None:
+                return
+            sub, _uid = _verify_principal(_bearer(self.headers, req))
+            if not sub:
+                self._send(401, json_dumps({"error": "sign in required"})); return
+            try:
+                conversation_id, key, turn, retry = validate_turn_record(req)
+                if retry is not None:
+                    self._send(200, json_dumps(TURNS.record_retry(sub, conversation_id, key, retry)))
+                else:
+                    self._send(200, json_dumps(TURNS.record(sub, conversation_id, key, turn)))
+            except RequestValidationError as exc:
+                self._send(exc.status_code, json_dumps({"error": str(exc)}))
+            except NotOwned:
+                self._send(404, json_dumps({"error": "conversation not found"}))
+            except QuotaExceeded as exc:
+                self._send(413, json_dumps({"error": str(exc)}))
+        except Exception as exc:  # noqa: BLE001
+            print(f"conversation turn failed: {type(exc).__name__}", flush=True)
             self._send(500, json_dumps({"error": "internal server error"}))
 
     def _post_conv_sync(self):
@@ -615,6 +648,8 @@ class H(BaseHTTPRequestHandler):
             self._post_conv_delete()
         elif path == "/api/conversation/state":
             self._post_conv_state()
+        elif path == "/api/conversation/turn":
+            self._post_conv_turn()
         elif path == "/api/conversation/sync":
             self._post_conv_sync()
         elif path == "/api/usage/question":

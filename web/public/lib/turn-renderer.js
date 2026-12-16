@@ -528,6 +528,92 @@
       check: Object.assign({}, was, {note: why, retry: was.retry || {failed: true}})};
   }
 
+  // A turn's key (engine/request_validation.py TURN_KEY): made once when its question is asked, sent with every request
+  // of the turn (the one sent again after a 409 too) and with its retry; the server keeps the turn under it.
+  function newTurnKey() {
+    var c = root.crypto;
+    if (c && typeof c.randomUUID === 'function') return c.randomUUID().replace(/-/g, '');
+    var bytes = new Uint8Array(16);
+    c.getRandomValues(bytes);
+    return Array.prototype.map.call(bytes, function (b) { return (b + 256).toString(16).slice(1); }).join('');
+  }
+
+  // A turn the server kept (engine/conversations.py TurnStore: {key, seq, question, status, reply, analysis, check,
+  // retry}) as a client shows it: the answer its retry put in its place (revisedTurn), else its own. ``calls``: the
+  // retry's engine calls when its answer took the turn's place, else null.
+  function keptTurn(kept) {
+    var shown = {key: kept.key, question: String(kept.question || ''), status: kept.status || 'answered',
+      reply: String(kept.reply || ''), check: kept.check || null, analysis: kept.analysis || null, calls: null};
+    if (kept.retry && typeof kept.retry === 'object') {
+      var now = revisedTurn({reply: shown.reply, check: shown.check}, kept.retry);
+      shown.reply = now.reply;
+      shown.check = now.check;
+      if (now.replaced) {
+        if (kept.retry.analysis) shown.analysis = kept.retry.analysis;
+        shown.calls = Array.isArray(kept.retry.calls) ? kept.retry.calls : [];
+      }
+    }
+    return shown;
+  }
+
+  // A chat's turns: the ones the server kept, beside the ones a client's snapshot saved. The server says which turns
+  // the chat holds and in what order (each settled turn is kept as it settles, whether or not its page saved it); the
+  // snapshot keeps what its client drew of each (its steps, its asks). ``saved``: the snapshot's turns, each named by
+  // its ``key``; ``kept``: the server's turns; ``fields``: {question(turn), reply(turn)} reading a saved turn (default
+  // turn.question, turn.reply). A saved turn with no key, or one the server holds under another key with the same
+  // question and reply, is that turn. Returns {turns, behind}: each turn {key, saved, kept}: ``saved`` the snapshot's
+  // turn, or null when the server's says more (a retry's answer the snapshot does not show); ``kept`` the server's turn
+  // as shown (keptTurn), or null. Snapshot turns the server does not hold (saved before turns were kept, or not kept)
+  // stay where they were saved. ``behind``: the snapshot lacks a turn the server holds, or shows one otherwise.
+  function mergedTurns(saved, kept, fields) {
+    var questionOf = (fields && fields.question) || function (turn) { return turn.question; };
+    var replyOf = (fields && fields.reply) || function (turn) { return turn.reply; };
+    var mine = (Array.isArray(saved) ? saved : []).filter(Boolean);
+    var held = (Array.isArray(kept) ? kept : []).filter(function (turn) {
+      return turn && typeof turn.key === 'string' && turn.key;
+    }).slice().sort(function (a, b) { return (Number(a.seq) || 0) - (Number(b.seq) || 0); });
+    var shown = {}, own = {}, mineAt = new Map();
+    held.forEach(function (turn) { shown[turn.key] = keptTurn(turn); });
+    mine.forEach(function (turn) {                            // the same key
+      if (typeof turn.key === 'string' && shown[turn.key] && !own[turn.key]) { own[turn.key] = turn; mineAt.set(turn, turn.key); }
+    });
+    mine.forEach(function (turn) {                            // another key, or none: the same question and answer
+      if (mineAt.has(turn)) return;
+      var question = String(questionOf(turn) || ''), reply = String(replyOf(turn) || '');
+      var match = held.find(function (other) {
+        return !own[other.key] && String(other.question || '') === question &&
+          (String(other.reply || '') === reply || shown[other.key].reply === reply);
+      });
+      if (match) { own[match.key] = turn; mineAt.set(turn, match.key); }
+    });
+    var out = [], lead = [], after = {}, prior = null, behind = false;
+    mine.forEach(function (turn) {                            // the snapshot's own turns, after the turn saved before them
+      if (mineAt.has(turn)) { prior = mineAt.get(turn); return; }
+      var entry = {key: typeof turn.key === 'string' ? turn.key : null, saved: turn, kept: null};
+      if (prior === null) lead.push(entry); else (after[prior] = after[prior] || []).push(entry);
+    });
+    out.push.apply(out, lead);
+    held.forEach(function (turn) {
+      var view = shown[turn.key], mineTurn = own[turn.key] || null;
+      var differs = !!mineTurn && !!turn.retry && String(replyOf(mineTurn) || '') !== view.reply;
+      if (!mineTurn || differs) behind = true;
+      out.push({key: turn.key, saved: differs ? null : mineTurn, kept: view});
+      out.push.apply(out, after[turn.key] || []);
+    });
+    return {turns: out, behind: behind};
+  }
+
+  // The transcript the assistant reads ([{role, content}]), rebuilt from a chat's turns ({question, reply, failed}): a
+  // failed turn is not in it, as a client leaves it out when the turn fails.
+  function turnsHistory(turns) {
+    var history = [];
+    (turns || []).forEach(function (turn) {
+      if (!turn || turn.failed || !turn.question || !turn.reply) return;
+      history.push({role: 'user', content: String(turn.question)}, {role: 'assistant', content: String(turn.reply)});
+    });
+    return history;
+  }
+
   // ``retryAttrs``: the attributes the Retry button carries (a client's own handler); none, no button. ``retrying``:
   // the turn's retry is running, so its icon loads and offers no Retry.
   function renderCheck(check, retryAttrs, retrying) {
@@ -585,7 +671,11 @@
     renderReasoningTree: renderReasoningTree,
     checkLevel: checkLevel,
     historyBefore: historyBefore,
+    keptTurn: keptTurn,
+    mergedTurns: mergedTurns,
+    newTurnKey: newTurnKey,
     owesRetry: owesRetry,
+    turnsHistory: turnsHistory,
     revisedHistory: revisedHistory,
     revisedTurn: revisedTurn,
     renderResultLink: renderResultLink,

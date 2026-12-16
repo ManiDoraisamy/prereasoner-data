@@ -139,7 +139,12 @@ def _user_metadata_bytes(cur, user_id) -> int:
                 'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id '
                 'JOIN "chat"."user_conversation" uc ON uc.conversation_id = a.conversation_id '
                 'WHERE uc.user_id = %s', (user_id,))
-    return conversation_bytes + int(cur.fetchone()[0] or 0)
+    analysis_bytes = int(cur.fetchone()[0] or 0)
+    cur.execute('SELECT COALESCE(SUM(t.turn_bytes), 0) '
+                'FROM "chat"."conversation_turn" t '
+                'JOIN "chat"."user_conversation" uc ON uc.conversation_id = t.conversation_id '
+                'WHERE uc.user_id = %s', (user_id,))
+    return conversation_bytes + analysis_bytes + int(cur.fetchone()[0] or 0)
 
 
 def _check_storage(cur, user_id, *, previous=0, replacement=0):
@@ -760,9 +765,10 @@ def _analysis_turn_from_state(state, analysis_id, revision):
 def get_analysis_turn(user_id, conversation_id, analysis_id, revision):
     """Load the prose turn associated with an owned analysis revision.
 
-    Sheets keeps its iframe transcript in ``sheet_session`` while the web host keeps its transcript
-    in ``conversation.state``. Inspecting both prevents an old web session from showing the right
-    workbook beside an unrelated chat answer.
+    The turns the server kept (TurnStore) name it first: the turn whose answer, or whose retry's answer, is that
+    revision. A chat from before turns were kept is read from its clients' snapshots: Sheets keeps its iframe
+    transcript in ``sheet_session`` while the web host keeps its transcript in ``conversation.state``. Inspecting
+    both prevents an old web session from showing the right workbook beside an unrelated chat answer.
     """
     if (not _ID_RE.fullmatch(conversation_id or "")
             or not _ANALYSIS_ID_RE.fullmatch(analysis_id or "")):
@@ -781,6 +787,13 @@ def get_analysis_turn(user_id, conversation_id, analysis_id, revision):
         )
         if cur.fetchone() is None:
             raise NotOwned("analysis not found")
+        # The turns the server kept name the turn that answered with this revision, or the retry that did.
+        for kept in reversed(_turn_rows(cur, conversation_id)):
+            for answer, reply in ((kept["retry"] or {}).get("analysis"), (kept["retry"] or {}).get("reply")), \
+                    (kept["analysis"], kept["reply"]):
+                if (isinstance(answer, dict) and answer.get("analysis_id") == analysis_id
+                        and answer.get("revision") == revision):
+                    return {"question": kept["question"][:10_000], "reply": str(reply or "")[:100_000]}
         cur.execute(
             'SELECT ss.sidebar_state FROM "chat"."sheet_session" ss '
             'WHERE ss.user_id = %s AND ss.conversation_id = %s '
@@ -931,7 +944,8 @@ def stored_source(user_id, conversation_id, source_hash, *, tables=True):
 def get_conversation(user_id, conversation_id):
     """One conversation's opening prompt + stored tables + the last renderable snapshot (state), for
     re-opening it — after the same ownership check. Raises NotOwned if it isn't this user's conversation.
-    `state` lets the client RESTORE what the user saw (turns, derived sheets, result) instead of re-running."""
+    `state` lets the client RESTORE what the user saw (turns, derived sheets, result) instead of re-running;
+    `turns` are the turns the server kept (TurnStore), which say which turns the chat holds."""
     if not _ID_RE.match(conversation_id or ""):
         raise NotOwned("bad conversation id")
     conn = _pg()
@@ -941,14 +955,17 @@ def get_conversation(user_id, conversation_id):
                     'JOIN "chat"."user_conversation" uc ON uc.conversation_id = c.conversation_id '
                     'WHERE uc.user_id = %s AND c.conversation_id = %s', (user_id, conversation_id))
         row = cur.fetchone()
+        turns = []
         if row:
             cur.execute('UPDATE "chat"."conversation" SET last_active_at = now(), expires_at = %s '
                         'WHERE conversation_id = %s', (_expiry(user_id), conversation_id))
+            turns = _turn_rows(cur, conversation_id)
         conn.commit()
         if not row:
             raise NotOwned("conversation not found")
         return {"conversation_id": conversation_id, "question": row[0] or "", "tables": row[1] or [],
-                "state": row[2] or None, "source_hash": row[3] or "", "dataset_version": int(row[4] or 0)}
+                "state": row[2] or None, "source_hash": row[3] or "", "dataset_version": int(row[4] or 0),
+                "turns": turns}
     finally:
         conn.close()
 
@@ -1015,6 +1032,168 @@ def save_state(user_id, conversation_id, state):
             raise
     finally:
         conn.close()
+
+
+MAX_TURNS_PER_CONVERSATION = 2000
+MAX_TURNS_READ = 500        # the latest turns a chat opens with; an older turn stays as its client's snapshot saved it
+
+
+def _encoded_turn(value) -> str | None:
+    return None if value is None else json.dumps(value, ensure_ascii=False, separators=(",", ":"), default=str)
+
+
+def _turn_bytes(question, reply, *objects) -> int:
+    return (len(question.encode("utf-8")) + len(reply.encode("utf-8"))
+            + sum(len(encoded.encode("utf-8")) for encoded in objects if encoded is not None))
+
+
+def _turn_rows(cur, conversation_id) -> list[dict]:
+    """The chat's latest MAX_TURNS_READ kept turns, in the order they settled."""
+    cur.execute('SELECT turn_key, seq, question, status, reply, analysis, mark, retry '
+                'FROM "chat"."conversation_turn" WHERE conversation_id = %s ORDER BY seq DESC LIMIT %s',
+                (conversation_id, MAX_TURNS_READ))
+    return [{"key": row[0], "seq": int(row[1]), "question": row[2] or "", "status": row[3], "reply": row[4] or "",
+             "analysis": row[5] or None, "check": row[6] or None, "retry": row[7] or None}
+            for row in reversed(cur.fetchall())]
+
+
+class TurnStore:
+    """Each settled turn of a chat, kept by the server when it settles (chat migration 14, ``chat.conversation_turn``):
+    one row a turn, under the key its client made once for the question, in the order the turns settled. A reload, a
+    second tab or another device reads the chat's turns here; the browser's snapshot keeps what the person was looking
+    at, never which turns exist. The chat service records each turn of the web chat (orchestrator/server.py), and a
+    retry's outcome beside the answer it retried, which each client revises its turn by (turn-renderer.js revisedTurn).
+    The one way turns are kept and read: serving without Postgres (N3) moves this class, not its callers."""
+
+    def record(self, user_id, conversation_id, key, turn) -> dict:
+        """Keep one settled turn (engine/request_validation.py validate_turn_record). The same turn recorded again
+        changes nothing; a turn recorded again with another answer keeps its place and drops the retry the earlier
+        answer had. An analysis the conversation holds no answered revision of is not named: a turn never points at a
+        workbook that was not saved."""
+        if not _ID_RE.fullmatch(conversation_id or ""):
+            raise NotOwned("bad conversation id")
+        conn = _pg()
+        try:
+            cur = conn.cursor()
+            cur.execute('SELECT pg_advisory_xact_lock(hashtext(%s))', (f"prereasoner-conversation-quota:{user_id}",))
+            cur.execute('SELECT pg_advisory_xact_lock(hashtext(%s))', (f"prereasoner-conversation:{conversation_id}",))
+            cur.execute('SELECT 1 FROM "chat"."user_conversation" WHERE conversation_id = %s AND user_id = %s',
+                        (conversation_id, user_id))
+            if cur.fetchone() is None:
+                raise NotOwned("conversation not found")
+            analysis = turn.get("analysis")
+            if analysis is not None:
+                cur.execute('SELECT 1 FROM "chat"."analysis_revision" ar '
+                            'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id '
+                            'WHERE a.conversation_id = %s AND ar.analysis_id = %s AND ar.revision = %s '
+                            'AND ar.status = %s', (conversation_id, analysis["analysis_id"], analysis["revision"],
+                                                   "complete"))
+                if cur.fetchone() is None:
+                    analysis = None
+            question, status, reply = turn["question"], turn["status"], turn["reply"]
+            encoded_analysis, encoded_mark = _encoded_turn(analysis), _encoded_turn(turn.get("check"))
+            size = _turn_bytes(question, reply, encoded_analysis, encoded_mark)
+            cur.execute('SELECT seq, question, status, reply, analysis, mark, turn_bytes '
+                        'FROM "chat"."conversation_turn" WHERE conversation_id = %s AND turn_key = %s FOR UPDATE',
+                        (conversation_id, key))
+            row = cur.fetchone()
+            if row is not None:
+                if (row[1], row[2], row[3], row[4] or None, row[5] or None) == (
+                        question, status, reply, analysis, turn.get("check")):
+                    conn.commit()
+                    return {"key": key, "seq": int(row[0]), "recorded": False}
+                _check_storage(cur, user_id, previous=int(row[6] or 0), replacement=size)
+                cur.execute('UPDATE "chat"."conversation_turn" SET question = %s, status = %s, reply = %s, '
+                            'analysis = %s::jsonb, mark = %s::jsonb, retry = NULL, turn_bytes = %s, '
+                            'updated_at = now() WHERE conversation_id = %s AND turn_key = %s',
+                            (question, status, reply, encoded_analysis, encoded_mark, size, conversation_id, key))
+                seq = int(row[0])
+            else:
+                cur.execute('SELECT COUNT(*), COALESCE(MAX(seq), 0) FROM "chat"."conversation_turn" '
+                            'WHERE conversation_id = %s', (conversation_id,))
+                count, last = cur.fetchone()
+                if int(count or 0) >= MAX_TURNS_PER_CONVERSATION:
+                    raise QuotaExceeded("conversation has too many turns")
+                _check_storage(cur, user_id, replacement=size)
+                seq = int(last or 0) + 1
+                cur.execute('INSERT INTO "chat"."conversation_turn" '
+                            '(conversation_id, turn_key, seq, question, status, reply, analysis, mark, turn_bytes) '
+                            'VALUES (%s, %s, %s, %s, %s, %s, %s::jsonb, %s::jsonb, %s)',
+                            (conversation_id, key, seq, question, status, reply, encoded_analysis, encoded_mark,
+                             size))
+            cur.execute('UPDATE "chat"."conversation" SET last_active_at = now(), expires_at = %s '
+                        'WHERE conversation_id = %s', (_expiry(user_id), conversation_id))
+            conn.commit()
+            return {"key": key, "seq": seq, "recorded": True}
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+
+    def record_retry(self, user_id, conversation_id, key, retry) -> dict:
+        """Keep a turn's retry outcome beside the answer it retried. A turn the store does not hold (one from before
+        turns were kept) keeps its retry in its client's snapshot only."""
+        if not _ID_RE.fullmatch(conversation_id or ""):
+            raise NotOwned("bad conversation id")
+        conn = _pg()
+        try:
+            cur = conn.cursor()
+            cur.execute('SELECT pg_advisory_xact_lock(hashtext(%s))', (f"prereasoner-conversation-quota:{user_id}",))
+            cur.execute('SELECT pg_advisory_xact_lock(hashtext(%s))', (f"prereasoner-conversation:{conversation_id}",))
+            cur.execute('SELECT 1 FROM "chat"."user_conversation" WHERE conversation_id = %s AND user_id = %s',
+                        (conversation_id, user_id))
+            if cur.fetchone() is None:
+                raise NotOwned("conversation not found")
+            cur.execute('SELECT seq, question, reply, analysis, mark, turn_bytes FROM "chat"."conversation_turn" '
+                        'WHERE conversation_id = %s AND turn_key = %s FOR UPDATE', (conversation_id, key))
+            row = cur.fetchone()
+            if row is None:
+                conn.commit()
+                return {"key": key, "recorded": False}
+            analysis = retry.get("analysis")
+            if analysis is not None:
+                cur.execute('SELECT 1 FROM "chat"."analysis_revision" ar '
+                            'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id '
+                            'WHERE a.conversation_id = %s AND ar.analysis_id = %s AND ar.revision = %s '
+                            'AND ar.status = %s', (conversation_id, analysis["analysis_id"], analysis["revision"],
+                                                   "complete"))
+                if cur.fetchone() is None:
+                    retry = {**retry, "analysis": None}
+            encoded_retry = _encoded_turn(retry)
+            size = _turn_bytes(row[1] or "", row[2] or "", _encoded_turn(row[3] or None), _encoded_turn(row[4] or None),
+                               encoded_retry)
+            _check_storage(cur, user_id, previous=int(row[5] or 0), replacement=size)
+            cur.execute('UPDATE "chat"."conversation_turn" SET retry = %s::jsonb, turn_bytes = %s, updated_at = now() '
+                        'WHERE conversation_id = %s AND turn_key = %s', (encoded_retry, size, conversation_id, key))
+            conn.commit()
+            return {"key": key, "seq": int(row[0]), "recorded": True}
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+
+    def turns(self, user_id, conversation_id) -> list[dict]:
+        """The chat's kept turns in the order they settled: {key, seq, question, status, reply, analysis, check,
+        retry}. NotOwned when the conversation is absent or another user's."""
+        if not _ID_RE.fullmatch(conversation_id or ""):
+            raise NotOwned("bad conversation id")
+        conn = _pg()
+        try:
+            cur = conn.cursor()
+            cur.execute('SELECT 1 FROM "chat"."user_conversation" WHERE conversation_id = %s AND user_id = %s',
+                        (conversation_id, user_id))
+            if cur.fetchone() is None:
+                raise NotOwned("conversation not found")
+            turns = _turn_rows(cur, conversation_id)
+            conn.commit()
+            return turns
+        finally:
+            conn.close()
+
+
+TURNS = TurnStore()
 
 
 def cleanup_expired_conversations(*, limit=500, now=None) -> int:

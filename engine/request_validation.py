@@ -8,6 +8,7 @@ loading the SQL/model runtime.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from dataclasses import dataclass
 from datetime import date
@@ -456,6 +457,99 @@ def _validate_dataset_ops_shape(ops):
     return ops
 
 
+# A chat turn's key (engine/conversations.py TurnStore): its client makes it once for the question, and keeps it for
+# the request it sends again after a 409 and for the turn's retry; the server keeps the turn under it.
+TURN_KEY = re.compile(r"[A-Za-z0-9_-]{8,64}")
+TURN_STATUSES = ("answered", "clarified", "failed", "chat")
+MAX_TURN_REPLY_CHARS = 100_000
+MAX_TURN_OBJECT_BYTES = 64 * 1024        # a turn's mark, as encoded
+MAX_TURN_CALLS = 20
+_TURN_ANALYSIS_FIELDS = ("analysis_id", "slug", "revision", "dataset_version", "action", "stale")
+_TURN_CALL_FIELDS = ("jobId", "question", "read_as")
+
+
+def validate_turn_key(value, *, field: str = "turnKey") -> str | None:
+    if value is None or value == "":
+        return None
+    if not isinstance(value, str) or not TURN_KEY.fullmatch(value):
+        raise RequestValidationError(f"{field} is invalid")
+    return value
+
+
+def _turn_reply(value) -> str:
+    if value is None:
+        return ""
+    if not isinstance(value, str):
+        raise RequestValidationError("turn reply must be text")
+    if len(value) > MAX_TURN_REPLY_CHARS:
+        raise RequestValidationError("turn reply is too long", 413)
+    return value
+
+
+def _turn_analysis(value) -> dict | None:
+    """The analysis a turn answered with, as its descriptor names it (engine/server.py), or None."""
+    if value is None:
+        return None
+    if not isinstance(value, dict) or not isinstance(value.get("analysis_id"), str):
+        raise RequestValidationError("turn analysis is invalid")
+    descriptor = {key: value[key] for key in _TURN_ANALYSIS_FIELDS if key in value}
+    revision = descriptor.get("revision")
+    if type(revision) is not int or not 1 <= revision <= 1_000_000:
+        raise RequestValidationError("turn analysis is invalid")
+    if any(not isinstance(descriptor.get(key, ""), str) for key in ("slug", "action")):
+        raise RequestValidationError("turn analysis is invalid")
+    return descriptor
+
+
+def _turn_mark(value) -> dict | None:
+    """The answer's mark (engine/tables.py answer_check), kept as the engine wrote it, bounded."""
+    if value is None:
+        return None
+    if not isinstance(value, dict):
+        raise RequestValidationError("turn check is invalid")
+    if len(json.dumps(value, ensure_ascii=False, separators=(",", ":"), default=str).encode("utf-8")) \
+            > MAX_TURN_OBJECT_BYTES:
+        raise RequestValidationError("turn check is too large", 413)
+    return value
+
+
+def validate_turn_record(req: object):
+    """POST /api/conversation/turn: ``{id, key, question, status, reply, analysis, check}`` for a turn that settled, or
+    ``{id, key, retry: {reply, check, analysis, calls}}`` for its retry's outcome. Returns (conversation id, key,
+    the turn or None, the retry or None)."""
+    if not isinstance(req, dict):
+        raise RequestValidationError("request must be a JSON object")
+    conversation_id = _optional_id(req, "id", conversation=True)
+    key = validate_turn_key(req.get("key"), field="key")
+    if conversation_id is None or key is None:
+        raise RequestValidationError("a turn names its conversation and its key")
+    if req.get("retry") is not None:
+        retry = req["retry"]
+        if not isinstance(retry, dict):
+            raise RequestValidationError("turn retry is invalid")
+        calls = retry.get("calls") or []
+        if not isinstance(calls, list) or len(calls) > MAX_TURN_CALLS:
+            raise RequestValidationError("turn retry's calls are invalid")
+        kept = []
+        for call in calls:
+            if not isinstance(call, dict):
+                raise RequestValidationError("turn retry's calls are invalid")
+            fields = {name: call[name] for name in _TURN_CALL_FIELDS if call.get(name) is not None}
+            if any(not isinstance(text, str) or len(text) > MAX_QUESTION_CHARS for text in fields.values()):
+                raise RequestValidationError("turn retry's calls are invalid")
+            kept.append(fields)
+        return conversation_id, key, None, {"reply": _turn_reply(retry.get("reply")),
+                                            "check": _turn_mark(retry.get("check")),
+                                            "analysis": _turn_analysis(retry.get("analysis")), "calls": kept}
+    status = req.get("status")
+    if status not in TURN_STATUSES:
+        raise RequestValidationError("turn status is invalid")
+    turn = {"question": validate_question(req.get("question")), "status": status,
+            "reply": _turn_reply(req.get("reply")), "analysis": _turn_analysis(req.get("analysis")),
+            "check": _turn_mark(req.get("check"))}
+    return conversation_id, key, turn, None
+
+
 def validate_chat_request(req: object):
     """Validate and bound every client-controlled object before paid inference."""
     if not isinstance(req, dict):
@@ -503,4 +597,5 @@ def validate_chat_request(req: object):
         raise RequestValidationError("retry must be true or false")
     return (message, tables, normalized_history, _optional_id(req, "turnId"),
             _optional_id(req, "conversation_id", conversation=True),
-            validate_execution_use(req.get("use")), analysis, source_hash, validate_active_sheet(req), retry)
+            validate_execution_use(req.get("use")), analysis, source_hash, validate_active_sheet(req), retry,
+            validate_turn_key(req.get("turnKey")))

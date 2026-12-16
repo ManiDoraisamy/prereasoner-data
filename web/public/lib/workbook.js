@@ -80,9 +80,11 @@ let HISTORY=[];                                  // lean cross-turn transcript f
 let CALLS=[],SEEN_CALL=new Set(),REPLY=null,callSubs=[];   // this turn's announced engine calls + their trace subs
 let CHECK=null;                                   // the turn's answer mark (engine check: one of four levels, with the answer)
 // A turn's Retry runs in the background (retryTurn): RETRYING while the live turn's is out, REVISED once its answer took
-// the turn's place. TURN_KEY names the live turn, so a retry that comes back finds its turn wherever it is by then.
+// the turn's place. TURN_KEY names the live turn, so a retry that comes back finds its turn wherever it is by then; it is
+// the key the server keeps the turn under (engine/conversations.py TurnStore), made once for the question (newTurnKey).
 // OWED: the live turn's owed retry was asked; it is asked once, whatever comes back and whenever its mark arrives.
-let RETRYING=false,REVISED=false,OWED=false,TURN_SEQ=1,TURN_KEY=1;
+const newTurnKey=()=>window.PrereasonerTurnRenderer.newTurnKey();
+let RETRYING=false,REVISED=false,OWED=false,TURN_KEY=newTurnKey();
 // The answers retries put in a turn's place ({q, was, now}): a transcript the server built from an older one (a
 // question asked while the retry was out) takes them again.
 let REVISIONS=[];
@@ -619,8 +621,8 @@ async function retryTurn(index){
   const shared=window.PrereasonerTurnRenderer;
   if(!ORCH||!shared||!shared.revisedTurn)return;
   const held=index==null?null:CHAT[index];
-  if(held?(held.retrying||!held.q||!held.reply):(!SETTLED||FAILMSG||RETRYING||!CONV))return;
-  const key=held?(held.key=held.key||++TURN_SEQ):TURN_KEY, cid=convId();
+  if(held?(held.retrying||held.failed||!held.q||!held.reply):(!SETTLED||FAILMSG||RETRYING||!CONV))return;
+  const key=held?(held.key=held.key||newTurnKey()):TURN_KEY, cid=convId();
   const q=held?held.q:question, was=held?{reply:held.reply,check:held.check}:{reply:CONV,check:CHECK};
   if(held){ held.retrying=true; held.html=archivedTurnHtml(held,index); } else RETRYING=true;
   renderRail();
@@ -629,7 +631,7 @@ async function retryTurn(index){
     const token=await window.ensureToken();
     const send=async force=>fetch(CHAT_ENDPOINT,{method:'POST',
       headers:{'content-type':'application/json','Authorization':'Bearer '+token},
-      body:JSON.stringify(Object.assign({message:q, history:shared.historyBefore(HISTORY,q,was.reply), retry:true},
+      body:JSON.stringify(Object.assign({message:q, history:shared.historyBefore(HISTORY,q,was.reply), retry:true, turnKey:key},
         await uploadedSource(token,q,force), executionRequestFields(null)))});
     let response=await send(false);
     if(response.status===409) response=await send(true);     // the stored sheets were replaced since: upload them again
@@ -704,7 +706,8 @@ function archiveTurn(){                                       // freeze the turn
   else if(CONV) h=archivedTurnHtml({analysis:TURN_ANALYSIS,asks:archivedAsks,check:CHECK,reply:CONV,retrying:RETRYING},CHAT.length);
   else{ const rs=resultSummary(); const n=BOOK.filter(s=>s.cls==='deriv').length;
     h='<div class=statusline>&#10003; '+esc(rs?(rs.k==='result'?rs.v:rs.k+': '+rs.v):('answered in '+n+' step'+(n===1?'':'s')))+'</div>'; }
-  CHAT.push({q:question, html:h, reply:reply, analysis:TURN_ANALYSIS?Object.assign({},TURN_ANALYSIS):null,
+  // A failed turn keeps the words its page showed, as the server keeps it (orchestrator/server.py _failed_turn).
+  CHAT.push({q:question, html:h, reply:FAILMSG?String(FAILMSG):reply, failed:!!FAILMSG, analysis:TURN_ANALYSIS?Object.assign({},TURN_ANALYSIS):null,
              check:CHECK, asks:archivedAsks, key:TURN_KEY, retrying:!FAILMSG&&!!CONV&&RETRYING});   // a retry still out finds the turn by its key
 }
 // An analysis belongs to one open conversation. The drawer can change it during either await.
@@ -807,7 +810,7 @@ async function loadAnalysis(analysisId,revision,options){
         ? (summary.k==='result'?summary.v:(summary.k+': '+summary.v))
         : 'This analysis is shown in the workbook.');
       CHAT=[]; question=linkedQuestion||question; TURN_ANALYSIS=descriptor?Object.assign({},descriptor):null;
-      TURN_KEY=++TURN_SEQ; RETRYING=false; REVISED=false; OWED=false; CHECK=null;   // another turn is on screen: no retry still out is its
+      TURN_KEY=newTurnKey(); RETRYING=false; REVISED=false; OWED=false; CHECK=null;   // another turn is on screen: no retry still out is its
       CONV=linkedReply; COTOPEN=true; setHeaderTitle(question);
     }
     AUTO=false; STATUS=options.recovering?'Latest saved workbook. Chat history could not be restored.':oldStatus;
@@ -1230,7 +1233,7 @@ function runProposed(){ if(!CONVPROP)return; const p=CONVPROP; archiveTurn(); qu
 // under its own jobId (rendered by the same appendView/appendResolve as the direct path). The turn's answer
 // is rendered directly from the engine result (shown in the rail); the derivation (every call's steps) stays in the panel.
 async function startTurn(){
-  const myRun=++RUN; READ_AS=null;
+  const myRun=++RUN, turnKey=TURN_KEY; READ_AS=null;   // every request of the turn names it by one key
   const live=()=>RUN===myRun&&!SETTLED;
   LASTQ=question; if(EDITED){ syncInputsToSheets(); EDITED=false; showRecalc(false); } stampBaseline();   // pick up any input-cell edits; re-baseline what we're about to compute
   let token;
@@ -1274,7 +1277,7 @@ async function startTurn(){
     let r=null;
     try{ r=await fetch(CHAT_ENDPOINT,{method:'POST',
       headers:{'content-type':'application/json','Authorization':'Bearer '+token},
-      body:JSON.stringify(Object.assign({message:question, history:HISTORY, turnId:a.id},
+      body:JSON.stringify(Object.assign({message:question, history:HISTORY, turnId:a.id, turnKey},
         source, executionRequestFields(ONESHOT_USE)))}); }catch(_){}
     if(r&&r.status===409) retire(a);                          // refused: its trace's error is not the turn's
     a.pending=false;
@@ -1506,7 +1509,7 @@ function resetRun(){
   CONV=null; CONVPENDING=false; CONVPROP=null; PRESENT=false; HTTPJ=null; EXEC=null; SRCOPEN=false; SRC_PINNED=false; SRC='py';
   EXEC_BY_KEY=new Map();
   CALLS=[]; SEEN_CALL=new Set(); REPLY=null; HTTPHIST=false; CHECK=null;  // orchestrated turn state (HISTORY persists across turns)
-  RETRYING=false; REVISED=false; OWED=false; TURN_KEY=++TURN_SEQ;   // a new live turn: a retry still out belongs to the archived one
+  RETRYING=false; REVISED=false; OWED=false; TURN_KEY=newTurnKey();   // a new live turn: a retry still out belongs to the archived one
   TURN_ANALYSIS=null; ANALYSIS_ERROR=null;
   callSubs.forEach(u=>{try{u();}catch(_){}}); callSubs=[];
   SEEN=new Set(); SEEN_R=new Set(); AUTO=true;
@@ -1538,6 +1541,22 @@ function wireChat(){
 function setHeaderTitle(q){ const el=$('htitle'); if(el){ el.textContent=q; el.title=q; } document.title='Prereasoner · '+(q.length>40?q.slice(0,40)+'…':q); }
 
 /* ---- conversations drawer (backed by the engine's chat schema; ownership-scoped) ---- */
+// The turns the server kept for an open chat (engine/conversations.py TurnStore), merged into this session's snapshot
+// (withKeptTurns). A read that fails or takes past TURNS_READ_MS leaves the snapshot as it is: the chat opens as saved.
+const TURNS_READ_MS=4000;
+async function withServerTurns(st,cid){
+  try{ if(sessionStorage.getItem('pr_turns_read')===cid){ sessionStorage.removeItem('pr_turns_read'); return st; } }catch(_){}
+  const ctl=typeof AbortController==='function'?new AbortController():null;
+  const timer=setTimeout(()=>{ if(ctl)ctl.abort(); },TURNS_READ_MS);
+  try{
+    const token=await window.ensureToken();
+    const r=await fetch(API_BASE+'/api/conversation/turns?id='+encodeURIComponent(cid),
+      {headers:{Authorization:'Bearer '+token},signal:ctl?ctl.signal:undefined});
+    const j=r.ok?await r.json():null;
+    return j&&j.conversation_id===cid?withKeptTurns(st,j.turns,cid):st;
+  }catch(_){return st;}
+  finally{clearTimeout(timer);}
+}
 async function run(){
   // Deep link: landing on /reason/<id> in a session that isn't that conversation -> load it, then reload so
   // the module-level SHEETS/question pick it up. (A normal home->reason flow has no id in the URL.)
@@ -1573,7 +1592,11 @@ async function run(){
   // RESTORE the saved snapshot (turns + derived sheets + result) instead of re-running the model. Only when it
   // belongs to THIS conversation; otherwise fall through to a fresh run (a brand-new conversation, or no snapshot yet).
   let restored=false;
-  try{ const s=sessionStorage.getItem('pr_conv_state'); if(s){ const st=JSON.parse(s); if(st&&st.cid&&st.cid===convId()){
+  try{ const s=sessionStorage.getItem('pr_conv_state'); let st=s?JSON.parse(s):null;
+    // The chat's turns are the server's: another tab or device, or a turn that settled after its page went, may have
+    // added one since this session saved its snapshot (loadConversation merged them when it opened the chat).
+    if(urlConvId()&&convId()===urlConvId()) st=await withServerTurns(st,convId());
+    if(st&&st.cid&&st.cid===convId()){
     restored=restoreConvState(st);
     if(!restored){
       // The latest turn that made an analysis: a snapshot whose last turn was a clarification or an
@@ -1583,12 +1606,14 @@ async function run(){
         .map(turn=>turn&&turn.analysis).find(Boolean);
       // An incompatible snapshot must not trigger another paid model run or
       // silently replace dirty reference data. Recover only durable derivations.
+      // A chat the server holds turns of that this snapshot does not show opens with them all, and the latest turn's
+      // analysis when one made any (its sheets are not this snapshot's).
       const local=(st.sheets||[]).filter(item=>item.cls==='master');
-      if(analysis&&restoreConvState({...st,compacted:false,sheets:local})){
-        await loadAnalysis(analysis.analysis_id,analysis.revision); restored=true;
+      if((analysis||st.behind)&&restoreConvState({...st,behind:false,compacted:false,sheets:local})){
+        if(analysis)await loadAnalysis(analysis.analysis_id,analysis.revision); restored=true;
       }else{fail('This saved result needs recovery. The original snapshot is retained; open its analysis from conversation history.');return;}
     }
-  } } }catch(error){fail('This saved result could not be restored. The original snapshot is retained.');return;}
+  } }catch(error){fail('This saved result could not be restored. The original snapshot is retained.');return;}
   if(linkedAnalysis){
     // An immutable analysis URL is sufficient to restore the workbook even when this browser has no
     // render snapshot. Never re-run (and potentially bill) the opening question just to open a link.

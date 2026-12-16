@@ -36,7 +36,7 @@ from engine.request_limits import (
 )
 from mcp_server import engine_client
 from orchestrator import openai_api
-from orchestrator.orchestrator import run_chat
+from orchestrator.orchestrator import retried_turn, run_chat, settled_turn
 from engine.request_validation import RequestValidationError, validate_chat_request
 from engine.trace import drain_request
 
@@ -69,6 +69,22 @@ _SUGGESTIONS_LOCK = threading.Lock()
 # and avoids per-request event-loop churn.
 _LOOP = asyncio.new_event_loop()
 threading.Thread(target=_LOOP.run_forever, name="orch-loop", daemon=True).start()
+
+
+def _keep_turn(conversation_id, key, token, *, turn=None, retry=None):
+    """Keep a web chat turn on the engine as it settles (engine/conversations.py TurnStore), before its reply leaves:
+    the turn is kept whether or not the page that asked it is still open to save it. A turn the engine does not keep
+    is still answered; its page's snapshot holds it, as before turns were kept."""
+    if not conversation_id or not key or (turn is None and retry is None):
+        return
+    try:
+        kept = asyncio.run_coroutine_threadsafe(engine_client.call_record_turn(
+            conversation_id, key, turn=turn, retry=retry, base_url=config.ENGINE_BASE_URL, token=token,
+        ), _LOOP).result(timeout=2 * engine_client.TURN_RECORD_TIMEOUT)
+        if not kept:
+            print("chat turn not kept", flush=True)
+    except Exception as exc:                                 # noqa: BLE001 - the answer goes out either way
+        print(f"chat turn not kept: {type(exc).__name__}", flush=True)
 
 _MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json",
@@ -203,17 +219,26 @@ class H(BaseHTTPRequestHandler):
             if lease is not None:
                 lease.release()
 
+    def _failed_turn(self, message, conversation_id, turn_key, token, retry, error):
+        """A web chat turn that failed after it began, kept with the error its page shows: the page dropped the
+        failure's words when the next question archived it (T1). A failed retry leaves the answer it retried."""
+        if not retry:
+            _keep_turn(conversation_id, turn_key, token,
+                       turn={"question": message, "status": "failed", "reply": error, "analysis": None, "check": None})
+
     def _chat(self):
         emit = None
         fut = None
         lease = None
+        message = conversation_id = turn_key = token = None
+        retry = False
         try:
             req = self._read_json()
             if req is None:
                 return
             try:
                 (message, tables, history, turn_id, conversation_id, use, analysis,
-                 source_hash, active_sheet, retry) = validate_chat_request(req)
+                 source_hash, active_sheet, retry, turn_key) = validate_chat_request(req)
             except RequestValidationError as exc:
                 self._send(exc.status_code, json_dumps({"error": str(exc)})); return
             token = self._bearer()
@@ -261,6 +286,11 @@ class H(BaseHTTPRequestHandler):
                 _LOOP,
             )
             res = fut.result(timeout=CHAT_TIMEOUT_SECONDS)
+            if retry:
+                _keep_turn(res.get("conversation_id") or conversation_id, turn_key, token, retry=retried_turn(res))
+            else:
+                _keep_turn(res.get("conversation_id") or conversation_id, turn_key, token,
+                           turn=settled_turn(message, res))
             self._send(200, json_dumps(res))
         except engine_client.StoredSourceError as exc:
             # The question named stored sheets the engine no longer holds as that snapshot: the client
@@ -273,6 +303,7 @@ class H(BaseHTTPRequestHandler):
                 fut.cancel()
             if emit:
                 emit("error", "request timed out"); emit("status", "error")
+            self._failed_turn(message, conversation_id, turn_key, token, retry, "chat request timed out")
             self._send(504, json_dumps({"error": "chat request timed out"}))
         except engine_client.EngineStatusError as e:
             # A deleted conversation answered 500 "internal server error" to every later question
@@ -283,6 +314,8 @@ class H(BaseHTTPRequestHandler):
                     emit("error", body["error"]); emit("status", "error")
                 except Exception:                            # noqa: BLE001
                     pass
+            if status != 404:
+                self._failed_turn(message, conversation_id, turn_key, token, retry, body["error"])
             self._send(status, json_dumps(body), retry_after=5 if status == 503 else None)
         except Exception as e:  # noqa: BLE001
             if emit:
@@ -291,6 +324,7 @@ class H(BaseHTTPRequestHandler):
                 except Exception:                            # noqa: BLE001
                     pass
             print(f"orchestrator chat failed: {type(e).__name__} turn={getattr(self, 'path', '-')}", flush=True)
+            self._failed_turn(message, conversation_id, turn_key, token, retry, CHAT_FAILURE)
             self._send(500, json_dumps({"error": CHAT_FAILURE}))
         finally:
             if lease is not None:

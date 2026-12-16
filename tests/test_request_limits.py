@@ -22,6 +22,7 @@ from engine.request_validation import (
     upload_row_limit_error,
     validate_chat_request,
     validate_reason_request,
+    validate_turn_record,
 )
 
 
@@ -135,6 +136,149 @@ def test_chat_authenticates_without_a_database_and_signs_with_the_firebase_uid()
     source = pathlib.Path("engine/server.py").read_text(encoding="utf-8")
     assert re.search(r"dataset_attestation\.verify\(\s*uid\b", source), \
         "the engine must verify a dataset attestation against the key the chat signs with"
+
+
+def _refused(validate, request):
+    try:
+        validate(request)
+    except RequestValidationError as exc:
+        return exc
+    raise AssertionError(f"accepted {request}")
+
+
+def test_a_turn_names_its_conversation_and_its_key_and_keeps_only_its_bounded_fields():
+    """POST /api/conversation/turn (engine/conversations.py TurnStore): a settled turn is {id, key, question, status,
+    reply, analysis, check}; its retry's outcome {id, key, retry}. The key is the one its client made for the question
+    (turnKey on /chat); an analysis keeps only its descriptor's fields, a retry's calls only their ids and words."""
+    cid, key = "c_" + "3" * 32, "k" * 32
+    analysis = {"analysis_id": "a_" + "4" * 32, "slug": "tier_totals", "revision": 2, "action": "create",
+                "stale": False, "dataset_version": 1, "views": ["dropped"]}
+    turn = {"id": cid, "key": key, "question": " total by tier ", "status": "answered", "reply": "Gold: 940.75 USD",
+            "analysis": analysis, "check": {"state": "decided", "level": "likely_correct"}}
+    conversation, kept_key, kept, retry = validate_turn_record(turn)
+    assert (conversation, kept_key, retry) == (cid, key, None)
+    assert kept == {"question": "total by tier", "status": "answered", "reply": "Gold: 940.75 USD",
+                    "analysis": {k: v for k, v in analysis.items() if k != "views"},
+                    "check": {"state": "decided", "level": "likely_correct"}}, kept
+    _, _, none, retried = validate_turn_record({"id": cid, "key": key, "retry": {
+        "reply": "Gold: 941 USD", "check": None, "analysis": None,
+        "calls": [{"jobId": "j1", "question": "total", "read_as": "total by tier", "sql": "dropped"}]}})
+    assert none is None and retried == {"reply": "Gold: 941 USD", "check": None, "analysis": None,
+                                        "calls": [{"jobId": "j1", "question": "total", "read_as": "total by tier"}]}
+    for bad in ({**turn, "id": "c_short"}, {**turn, "key": "short"}, {**turn, "key": "k" * 65},
+                {**turn, "key": "bad key " * 2}, {**turn, "status": "done"}, {**turn, "question": " "},
+                {**turn, "reply": 3}, {**turn, "analysis": {"slug": "x"}}, {**turn, "analysis": {**analysis, "revision": 0}},
+                {**turn, "check": ["level"]}, {"id": cid, "key": key, "retry": "yes"},
+                {"id": cid, "key": key, "retry": {"calls": [{}] * 21}}, {"key": key, "status": "chat", "question": "x"}):
+        _refused(validate_turn_record, bad)
+    assert _refused(validate_turn_record, {**turn, "reply": "x" * 100_001}).status_code == 413
+    assert _refused(validate_turn_record, {**turn, "check": {"reason": "x" * 70_000}}).status_code == 413
+    # The chat request carries the key; a request without one keeps no turn, a malformed one is refused.
+    assert validate_chat_request({"message": "total", "turnKey": key})[10] == key
+    assert validate_chat_request({"message": "total"})[10] is None
+    _refused(validate_chat_request, {"message": "total", "turnKey": "k"})
+
+
+def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
+    """T1: a turn's page saved it; one whose page went first (a closed tab, a reload) was lost to the chat on every
+    other device (the Chrome gate of 00542-sar, 2026-12-15). The chat service keeps each turn of the web chat on the
+    engine before its reply leaves: how it ended, its reply, its analysis and its mark; a retry's outcome beside the
+    turn it retried; a turn that failed after it began with the error its page shows. Negative: a request with no turn
+    key, a refused attempt (409, the stored sheets replaced) and a conversation gone (404) keep nothing."""
+    import json
+    import sys
+    import threading
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    from engine import auth
+    from mcp_server import engine_client
+    from orchestrator import server
+
+    class Firebase:
+        @staticmethod
+        def verify_id_token(token):
+            return {"uid": "fb-uid-1", "firebase": {"identities": {"google.com": ["google-sub-1"]}}}
+
+    cid, key = "c_" + "5" * 32, "t" * 32
+    analysis = {"analysis_id": "a_" + "6" * 32, "slug": "tier_totals", "revision": 1, "action": "create"}
+    check = {"state": "decided", "level": "very_likely_correct", "reason": "stock reading"}
+    kept, outcome, delivered = [], {}, []
+
+    async def record_turn(conversation_id, turn_key, *, turn=None, retry=None, **kwargs):
+        assert not delivered, "the turn is kept before its reply leaves"
+        kept.append((conversation_id, turn_key, turn, retry, kwargs.get("token")))
+        return True
+
+    async def run_chat(message, tables, history, **kwargs):
+        if isinstance(outcome.get("raise"), BaseException):
+            raise outcome["raise"]
+        return outcome["result"]
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def ask(**fields):
+        delivered.clear()
+        kept.clear()
+        body = json.dumps({"message": "total by tier", "conversation_id": cid, "source_hash": "a" * 64,
+                           **fields}).encode()
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{httpd.server_address[1]}/chat", data=body, method="POST",
+            headers={"Authorization": "Bearer id-token", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                status = response.status
+        except urllib.error.HTTPError as exc:
+            status = exc.code
+        delivered.append(status)
+        return status, list(kept)
+
+    answered = {"reply": "Gold: 940.75 USD", "conversation_id": cid, "history": [],
+                "traces": [{"jobId": "j0", "question": "total by tier", "engine": {"status": "clarify"}},
+                           {"jobId": "j1", "question": "total by tier", "read_as": "total by customer tier",
+                            "engine": {"status": "answered", "analysis": analysis, "check": check}}]}
+    try:
+        with patch.object(auth, "_FB_AUTH", Firebase), patch.object(auth, "auth_test_sub", lambda: None), \
+                patch.dict(sys.modules, {"engine.pg": None}), \
+                patch.object(server.llm, "available", lambda: True), patch.object(server, "run_chat", run_chat), \
+                patch.object(server.engine_client, "call_record_turn", record_turn), \
+                patch.object(server, "CHAT_GATE", RequestGate(requests=100, window_seconds=60, in_flight=8)):
+            outcome.update({"result": answered, "raise": None})
+            assert ask(turnKey=key) == (200, [(cid, key, {"question": "total by tier", "status": "answered",
+                                                          "reply": "Gold: 940.75 USD", "analysis": analysis,
+                                                          "check": check}, None, "id-token")])
+            assert ask() == (200, []), "a request with no turn key keeps nothing"
+            outcome["result"] = {"reply": "Which tier do you mean?", "conversation_id": cid, "history": [],
+                                 "traces": [{"jobId": "j2", "engine": {"status": "clarify"}}]}
+            assert ask(turnKey=key)[1][0][2]["status"] == "clarified"
+            outcome["result"] = {"reply": "Hello! Ask me about your sheet.", "conversation_id": cid, "history": [],
+                                 "traces": []}
+            assert ask(turnKey=key)[1][0][2] == {"question": "total by tier", "status": "chat",
+                                                 "reply": "Hello! Ask me about your sheet.", "analysis": None,
+                                                 "check": None}
+            retried = {"state": "retried", "level": "likely_correct", "sql": "SELECT 1"}
+            outcome["result"] = {"reply": "Gold: 941 USD", "conversation_id": cid, "history": [],
+                                 "traces": [{"jobId": "j3", "question": "total by tier", "read_as": "total",
+                                             "engine": {"status": "answered", "check": retried}}]}
+            status, recorded = ask(turnKey=key, retry=True)
+            assert status == 200 and recorded == [(cid, key, None, {
+                "reply": "Gold: 941 USD", "check": retried, "analysis": None,
+                "calls": [{"jobId": "j3", "question": "total by tier", "read_as": "total"}]}, "id-token")], recorded
+            outcome["raise"] = RuntimeError("boom")
+            status, recorded = ask(turnKey=key)
+            assert status == 500 and recorded[0][2] == {"question": "total by tier", "status": "failed",
+                                                        "reply": server.CHAT_FAILURE, "analysis": None, "check": None}
+            assert ask(turnKey=key, retry=True) == (500, []), "a failed retry leaves the answer it retried"
+            outcome["raise"] = engine_client.StoredSourceError(409, "source changed", "b" * 64)
+            assert ask(turnKey=key)[1] == [], "a refused attempt is asked again under the same key"
+            outcome["raise"] = engine_client.EngineStatusError(404, "conversation not found")
+            assert ask(turnKey=key) == (404, [])
+            outcome["raise"] = engine_client.EngineStatusError(503, "busy")
+            assert ask(turnKey=key)[1][0][2]["status"] == "failed"
+    finally:
+        httpd.shutdown()
 
 
 def test_a_chat_on_a_deleted_conversation_answers_404_not_500():
@@ -1410,6 +1554,8 @@ TESTS = [
     test_parsed_table_cache_binds_source_positions_and_returns_fresh_metadata,
     test_a_new_accounts_concurrent_first_requests_share_one_principal,
     test_a_chat_on_a_deleted_conversation_answers_404_not_500,
+    test_a_turn_names_its_conversation_and_its_key_and_keeps_only_its_bounded_fields,
+    test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves,
     test_raw_csv_repeated_blank_and_long_headers_preserve_every_value,
     test_messy_import_warnings_and_explicit_scope_survive_validation_and_storage,
     test_sliding_window_limiter_is_bounded_and_expires,

@@ -46,7 +46,9 @@ for (const [file, text] of addonSources) {
 }
 // Upload once (2026-10-02): the workbook goes to the conversation when it changes, and a question names it.
 assert.match(pane, /api\('\/api\/conversation\/sync', \{id: state\.conversationId \|\| '', question, tables\}\)/);
-assert.match(pane, /api\('\/chat', \{\s*message: question, history: baseHistory,\s*conversation_id: state\.conversationId, source_hash: state\.sourceHash, active_sheet: activeSheet, turnId: attempts\.next\(\)\s*\}, \[409\]\)/);   // each attempt its own trace id
+// Each attempt its own trace id, and every attempt of the turn its one key, which the server keeps the turn under (T1).
+assert.match(pane, /api\('\/chat', \{\s*message: question, history: baseHistory,\s*conversation_id: state\.conversationId, source_hash: state\.sourceHash, active_sheet: activeSheet, turnId: attempts\.next\(\),\s*turnKey\s*\}, \[409\]\)/);
+assert.match(pane, /const turnKey = renderer\.newTurnKey\(\);/);
 // An answer's mark (the engine's check, one of four levels) is on screen with the answer. Its Retry runs in place, in
 // the background (owner, 2026-11-27): the turn's question asked again with retry:true and what came before the turn,
 // the composer never busy for it, at once for an answer served very likely wrong and on a click of the mark's Retry.
@@ -56,7 +58,7 @@ assert.match(pane, /if \(renderer\.owesRetry && renderer\.owesRetry\(answered\.c
 assert.match(pane, /if \(button && auth\.currentUser\) retryTurn\(state\.turns\[Number\(button\.dataset\.retry\)\]\);/);
 const retry = /async function retryTurn\(turn\) \{[\s\S]*?\n\}\n/.exec(pane)[0];
 assert.match(retry, /message: turn\.question, history: renderer\.historyBefore\(state\.history, turn\.question, turn\.reply\),/);
-assert.match(retry, /retry: true,\s*turnId/);
+assert.match(retry, /retry: true,\s*turnId, \.\.\.\(turn\.key \? \{turnKey: turn\.key\} : \{\}\)/);   // the retry's answer is kept beside its turn
 // A request that fails without the chat service's own error finishes from the live trace while the trace shows the
 // turn began (turn-bridge.js finishFromTrace, renderer.TRACE_START_MS), the question's and the retry's alike.
 assert.match(pane, /failure\.ends = Boolean\(renderer\.endingFailure\(response\.status, data\)\)/);

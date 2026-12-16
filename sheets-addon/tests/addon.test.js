@@ -337,9 +337,24 @@ equal(answer.traces, [{jobId: 'job-1', question: 'total amount in France', check
       traces: [{jobId: 'job-2', question: 'total amount', engine: {check, answer: {rows: [[840]]}}}]}]
   });
   const retried = marked.askPrereasoner({question: 'total amount', sourceHash: stored,
-    conversationId: 'c_0123456789abcdef0123456789abcdef', turnId: 'turn_2', retry: true});
+    conversationId: 'c_0123456789abcdef0123456789abcdef', turnId: 'turn_2', retry: true, turnKey: 'k'.repeat(32)});
   equal(retried.traces[0].check, check, 'the mark and its reason reach the sidebar');
   equal(marked.fetches.find(call => call.url.endsWith('/chat')).body.retry, true, 'a Retry asks the engine to retry');
+  // The turn's key reaches the chat, which keeps the turn and its retry's answer under it (T1).
+  equal(marked.fetches.find(call => call.url.endsWith('/chat')).body.turnKey, 'k'.repeat(32));
+}
+assert.throws(() => api.askPrereasoner({question: 'x', sourceHash: stored,
+  conversationId: 'c_0123456789abcdef0123456789abcdef', turnKey: 'short'}), /turn key is invalid/); checks++;
+// The chat's turns as the server kept them come back with the sheet's saved sidebar.
+{
+  const kept = [{key: 'k'.repeat(32), seq: 1, question: 'total', status: 'answered', reply: '840', analysis: null,
+    check: null, retry: null}];
+  const restoring = load(book([notes]), {
+    'https://identitytoolkit.googleapis.com/': [200, {idToken: 'firebase-id-token'}],
+    'https://chat.prereasoner.com/api/spreadsheet/conversation/restore': [200, {conversation_id:
+      'c_0123456789abcdef0123456789abcdef', state: null, source_changed: false, source_hash: stored, turns: kept}]
+  });
+  equal(restoring.restorePrereasonerSheetConversation().turns, kept);
 }
 assert.throws(() => api.askPrereasoner({question: 'x', sourceHash: stored,
   conversationId: 'c_0123456789abcdef0123456789abcdef', turnId: 'bad id!'}), /live request id is invalid/); checks++;

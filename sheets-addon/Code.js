@@ -141,7 +141,8 @@ function restorePrereasonerSheetConversation() {
     conversationId: body.conversation_id || '',
     state: body.state && typeof body.state === 'object' ? body.state : null,
     stale: !!body.source_changed,
-    sourceHash: body.source_hash || ''
+    sourceHash: body.source_hash || '',
+    turns: Array.isArray(body.turns) ? body.turns : []   // the chat's turns as the server kept them, as they settled
   };
 }
 
@@ -204,6 +205,12 @@ function askPrereasoner(request) {
   if (turnId) {
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(turnId)) throw new Error('The live request id is invalid.');
     payload.turnId = turnId;
+  }
+  // The turn's key: the server keeps the turn, and its retry's answer, under it (engine/conversations.py TurnStore).
+  var turnKey = request.turnKey == null ? '' : String(request.turnKey);
+  if (turnKey) {
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(turnKey)) throw new Error('The turn key is invalid.');
+    payload.turnKey = turnKey;
   }
   var raw = chatRequest_(payload, [409]);
   // The stored sheet was replaced since (another sidebar synced it): the sidebar uploads it again and asks once more.
