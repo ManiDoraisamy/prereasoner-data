@@ -35,7 +35,7 @@ withdrawn and the path follows the grammar (rule 8).
   hidden filtered sheet, its total of 8 shown as reading the upload's 61 (the served dataset suite, 2026-12-15;
   production showed it). A filtered sheet appears only where it drops lines (the grammar's row 4), counted against the
   sheet or table it reads; one that drops none would repeat the sheet before it, and the run's record keeps its
-  condition (`kept_whole`), which the contract holds against every line it read. A blank check reads "where City → country is not empty", never "IS NOT NULL"; a check that a cell is a number reads "where Amount is a number" (a date: "is a date"), since a cell that is no number, "n/a", is as absent from the column read as a number as a blank: it read "is not empty" and kept none of a filled column's lines (the Accuracy review; `StoreNames.reading`, `tests/test_connected.py` `test_a_number_condition_reads_is_a_number_not_is_not_empty`). Inputs name the request's tables ("orders"), and labels print numbers as written ("> 50"). A column a
+  condition (`kept_whole`), which the contract holds against every line it read. No tab shows a store table's id: a second sheet of one step is numbered ("calculated 2"), where the trail named it "t0 calculated" on orders-tiers (the Chrome gate on U1a). Held against the execution, a sheet's operation (`computes`), section, displayed headings and each column's source must be what the step produced: a total relabelled "lowest", a heading turned from USD to GBP or a badge naming another source passed the contract, 8 of 13 such damaged answers (the seventh outside review; `tests/test_datasets.py` `_check_execution`). A blank check reads "where City → country is not empty", never "IS NOT NULL"; a check that a cell is a number reads "where Amount is a number" (a date: "is a date"), since a cell that is no number, "n/a", is as absent from the column read as a number as a blank: it read "is not empty" and kept none of a filled column's lines (the Accuracy review; `StoreNames.reading`, `tests/test_connected.py` `test_a_number_condition_reads_is_a_number_not_is_not_empty`). Inputs name the request's tables ("orders"), and labels print numbers as written ("> 50"). A column a
   later stage carries is headed by the column it carries ("bank", not `shown_0`), a tie's order (`tied_line`) is not
   shown, and a figure a calculation adds is headed by its formula ("amount × (1 - commission_percent / 100)", not
   `aggregate_operand_1`).
@@ -75,6 +75,14 @@ withdrawn and the path follows the grammar (rule 8).
   an answer naming another conversation, or a saved transcript of another, is refused. The sheets, the question, the
   source record and the conversation's id are stored as one set and the prior set is restored on a storage failure
   (`shared.js` `SHEET_HANDOFF.put`).
+  A conversation's address is a read: opened with no saved view, it shows the latest stored workbook through the
+  conversation's own analyses, its outer and inner descriptors checked against the analysis asked for, and says the
+  chat history could not be restored; it never asks the question again. Before this, every such reload posted the
+  opening question to /chat with nobody asking (the seventh outside review, 2026-12-16;
+  `workbook.js` `recoverStoredAnalysis`). One never answered keeps its question in the box, unsent. A snapshot too
+  large to save leaves the save that waits in place, so the server still gets the turn before it (`saveConvState`).
+  Tests: `web/tests/workbook_reference.test.js` "no-snapshot reopen", 17 cases, and "save order" "oversized";
+  `web/tests/browser/release-flow.spec.js` "no saved view" and "never answered", three and two loads.
 - **What the client shows is what the step used** (the outside review of U1, 2026-12-15, in the rendered workbook).
   A rate is shown as the European Central Bank writes it: rounded to three decimals, 1.0754 showed 1.075 and 310 ×
   the shown rate was 333.25 beside 333.374 (`web/public/lib/workbook.js` `asTyped`: a column traced to the upload or

@@ -259,6 +259,7 @@ _STEP_RANK = {"join": 2, "world_join": 3, "filter": 4, "world_filter": 4, "time_
 # a store's name in a header, a label, an input or a cell (engine/program/store.py): a table `_t0`, a line column, a
 # stored form `c3_f`, a trail side `_t0_lookup`, SQLite's row id
 _STORE_NAME = re.compile(r"(?<![A-Za-z0-9])(_[tfn]\d+(?:_\w+)?|_role|_line|_label(?:_len)?|_section(?:_text|_path)?|rowid|c\d+_[tfndwo])(?![A-Za-z0-9])")
+_STAGE_TABLE_ID = re.compile(r"(?:^|_)t\d+(?:_|$)")     # a store table's id as a word of a stage's name
 _ECB_FIRST = "1999-01-04"     # the European Central Bank's first reference rates
 # a plan's own name for a column it computes, as a whole header: a stage's figure (`value`), its order among ties or
 # groups (`tied_line`, `rank_1`), a carried column (`shown_0`, `key_0`), a calculation's side (`aggregate_operand_1`)
@@ -857,6 +858,15 @@ def _check_execution(response, evidence):
     before = evidence[0]
     shown = response.get("views") or []
     expected = before["views"]
+    # A renamed intermediate must still use the name of the selected output it supplies.
+    # The computation header alone does not tell us what the person actually sees.
+    output = next((v for v in expected if v.get("is_output")), {})
+    keys = output.get("columns") or []
+    renamed = {}
+    if len(keys) == len(before["columns"]):
+        for key, title in zip(keys, before["columns"]):
+            if key != str(title) and "__" not in str(key):
+                renamed[key] = str(title)
     errors = []
     record = response.get("deterministic") or {}
     if record.get("owed") != before["owed"] or (record.get("kept_whole") or []) != before["kept_whole"]:
@@ -866,7 +876,8 @@ def _check_execution(response, evidence):
     else:
         for prior, view in zip(expected, shown):
             step = prior["name"]
-            for field in ("inputs", "op", "logical_name", "label", "order", "limit", "offset", "ties", "is_output"):
+            for field in ("inputs", "op", "logical_name", "label", "order", "limit", "offset", "ties", "is_output",
+                          "computes", "section", "section_label", "section_question", "section_inputs"):
                 if prior.get(field) != view.get(field):
                     errors.append(f"{step}: {field} differs from the execution")
             if not prior.get("is_output"):
@@ -874,6 +885,19 @@ def _check_execution(response, evidence):
                     errors.append(f"{step}: rows differ from the execution")
                 if prior.get("columns") != view.get("sheet_columns", view.get("columns")):
                     errors.append(f"{step}: computation headers differ from the execution")
+                headings = [renamed.get(head, head) for head in prior.get("columns") or []]
+                if (view.get("columns") or []) != headings:
+                    errors.append(f"{step}: displayed headings differ from the selected output")
+                # Provenance decoration can fill an absent list. A complete, already attributed
+                # input must retain its source, even when the visible derived heading is renamed.
+                badges = prior.get("column_provenance") or []
+                if badges and len(badges) == len(headings) and all(isinstance(item, dict) and item.get("kind") for item in badges):
+                    shown_badges = view.get("column_provenance") or []
+                    keys_to_keep = ("kind", "source", "table", "operation", "release_id")
+                    if len(shown_badges) != len(badges) or any(
+                            not isinstance(now, dict) or any(then.get(k) != now.get(k) for k in keys_to_keep)
+                            for then, now in zip(badges, shown_badges)):
+                        errors.append(f"{step}: a column source differs from the execution")
     result = response.get("result") or {}
     if "columns" not in result or list(result["columns"] or []) != before["columns"]:
         errors.append("Result headings differ from the selected answer before presentation")
@@ -967,6 +991,10 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
         named = sorted({match.group(1) for text in texts for match in _STORE_NAME.finditer(text)})
         if named:
             broken.append(f"{name}: a store name on the sheet: {named}")
+        # the sheet's tab is its stage's name with the underscores as spaces: "t0 calculated" showed the orders table's
+        # id (engine/program/lowering.py trail's named; the Chrome gate on U1a, 2026-12-16)
+        if _STAGE_TABLE_ID.search(str(view.get("logical_name") or "")):
+            broken.append(f"{name}: the sheet's tab names a store table: {view.get('logical_name')!r}")
         if not view.get("inputs"):
             # the client names a step's sources by its inputs, else by the tables its SQL reads: the store's own
             broken.append(f"{name}: names no input")

@@ -723,9 +723,13 @@ def _entered(plan: AnalysisPlan, store: str, catalog: Catalog, tables) -> Analys
     taken = {view.name for view in views}
 
     def named(base: str, step: str) -> str:
-        """A stage's name: ``{base}_{step}``, or with the table's id where a stage over another table of the entry
-        has it."""
-        name = f"{base}_{step}" if f"{base}_{step}" not in taken else f"{base}_{table_id}_{step}"
+        """A stage's name: ``{base}_{step}``, or, where a sheet of the plan already has that name, numbered
+        (``{base}_{step}_2``: its tab reads "calculated 2"). Never the store's table id: a sheet's name is its tab, and
+        "t0 calculated" showed the engine's name for the orders table beside the question's own calculated sheet
+        (orders-tiers on production, the Chrome gate on U1a, 2026-12-16)."""
+        name, number = f"{base}_{step}", 2
+        while name in taken:
+            name, number = f"{base}_{step}_{number}", number + 1
         taken.add(name)
         return name
 

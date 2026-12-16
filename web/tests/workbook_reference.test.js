@@ -627,7 +627,7 @@ vm.runInContext(workbookSource + checks, context, {filename: 'workbook.js'});
 // the module-level sheets and question once, as the browser does. The session holds payment-commissions' conversation
 // (its snapshot, transcript, question and sheets); `answer` is the server's reply to GET /api/conversation.
 const PREVIOUS = 'c_' + 'a'.repeat(32), LINKED = 'c_' + 'b'.repeat(32);
-async function linkedPage(answer, extra = {}) {
+async function linkedPage(answer, extra = {}, scenario = {}) {
   const storage = new Map(Object.entries(Object.assign({
     pr_conversation_id: PREVIOUS,
     pr_conv_state: JSON.stringify({v: 3, cid: PREVIOUS, turns: [{q: 'total commission', reply: '1,240'}],
@@ -674,13 +674,33 @@ async function linkedPage(answer, extra = {}) {
   };
   page.window = page;
   page.ensureToken = async () => 'token';
+  page.sqlTokens = () => [];  // SQL text rendering is outside the identity check.
+  // Don't keep Node alive for the 180-second browser watchdog used only by the Home control.
+  page.setTimeout = (fn, delay, ...args) => setTimeout(fn, delay, ...args).unref();
+  page.executionRequestFields = () => ({});
+  page.executionQuery = () => '';
+  if (scenario.path) page.location.pathname = scenario.path;
+  page.location.search = scenario.search || '';
+  const fallback = page.fetch;
+  page.fetch = async (url, init) => {
+    if (String(url).startsWith('/api/analyses?') || String(url).startsWith('/api/analysis?')) {
+      requests.push({url, body: ''});
+      return scenario.analysis(url, page);
+    }
+    return fallback(url, init);
+  };
   vm.createContext(page);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'public', 'lib', 'result-wire.js'), 'utf8'), page);
   vm.runInContext(turnRendererSource, page, {filename: 'turn-renderer.js'});
   vm.runInContext(referenceSource, page, {filename: 'workbook-reference.js'});
   vm.runInContext(conversationSource, page, {filename: 'workbook-conversations.js'});
   vm.runInContext(workbookSource, page, {filename: 'workbook.js'});
+  const start = page.startRun;
+  let launched;
+  page.startRun = () => (launched = start());
   await page.run();
+  if (launched) await launched;
+  await new Promise(resolve=>setImmediate(resolve));
   const asked = async () => {                   // type a follow-up and send it as the composer does; return what went out
     const before = requests.length;
     element('chatq').value = 'how about Belgium?';
@@ -691,6 +711,79 @@ async function linkedPage(answer, extra = {}) {
   return {storage, element, requests, reloads, asked, value: code => vm.runInContext(code, page)};
 }
 const json = (status, body) => async () => ({ok: status >= 200 && status < 300, status, json: async () => body});
+
+// Follow the reload: the original direct-link test stopped as soon as the first page handed over.
+async function recoveryChecks() {
+  const aid='a_'+'1'.repeat(32), other='a_'+'2'.repeat(32);
+  const good={analysis_id:aid,revision:1,slug:'total',stale:false};
+  const source={conversation_id:LINKED,question:'Total orders',tables:[{name:'orders',data:'amount\n42'}],
+    source_hash:'e'.repeat(64),state:null};
+  const opened=await linkedPage(json(200,source));
+  const held={pr_conv_state:null,pr_orch_history:null,...Object.fromEntries(opened.storage)};
+  const cases=['no snapshot','empty catalog','bad server id','wrong revision','wrong inner id','route moved',
+    'different session id','valid link','home asks once','missing source','catalog failed','stale result','stale catalog',
+    'catalog moved','catalog multiple','mismatched snapshot','unanswered question waits'];
+  const broken=[];
+  for(const name of cases){
+    const analysis=async (url,page)=>{
+      if(url.startsWith('/api/analyses?')){
+        if(name==='catalog moved')page.location.pathname='/reason/'+PREVIOUS;
+        if(name==='catalog failed')return json(503,{})();
+        const analyses=name==='empty catalog'||name==='unanswered question waits'?[]:name==='stale catalog'?[{...good,stale:true}]:
+          name==='catalog multiple'?[{...good,analysis_id:other},good]:[good];
+        return json(200,{analyses})();
+      }
+      if(name==='route moved')page.location.pathname='/reason/'+PREVIOUS;
+      if(name==='different session id')page.sessionStorage.setItem('pr_conversation_id',PREVIOUS);
+      const desc={...good};
+      if(name==='bad server id')desc.analysis_id=other;
+      if(name==='wrong revision')desc.revision=2;
+      if(name==='stale result')desc.stale=true;
+      const inner={...desc};
+      if(name==='wrong inner id')inner.analysis_id=other;
+      return json(200,{analysis:desc,question:source.question,
+        response:{analysis:inner,sql:'SELECT 42',result:{columns:['Total'],rows:[[42]]}},
+        turn:{question:source.question,reply:'42 saved'}})();
+    };
+    const extra={...held};
+    if(name==='mismatched snapshot')extra.pr_conv_state=JSON.stringify({cid:PREVIOUS,turns:[{q:'old',reply:'7'}]});
+    if(name==='missing source')extra.tables='[]';
+    const explicit=['bad server id','wrong revision','wrong inner id','valid link','route moved','different session id'].includes(name);
+    const ctx=await linkedPage(json(200,source),extra,{analysis,path:name==='home asks once'?'/reason':undefined,
+      search:explicit?'?analysis_id='+aid+'&revision=1':''});
+
+    const posts=ctx.requests.filter(r=>r.body).map(r=>r.url);
+    const revision=ctx.requests.find(r=>r.url.startsWith('/api/analysis?'));
+    const drew=ctx.value('CONV')==='42 saved';
+    const valid=['no snapshot','valid link','catalog multiple','mismatched snapshot'].includes(name);
+    const stale=['route moved','different session id','catalog moved'].includes(name);
+    try{
+      assert.deepStrictEqual(posts,name==='home asks once'?['/chat']:[]);
+      assert.strictEqual(drew,valid);
+      if(valid){
+        assert.strictEqual(ctx.value('TURN_ANALYSIS.analysis_id'),aid);
+        assert.strictEqual(ctx.value('TURN_ANALYSIS.revision'),1);
+        assert(revision && revision.url.includes('conversation_id='+LINKED) && revision.url.includes('analysis_id='+aid));
+        assert.strictEqual(ctx.value('ANALYSIS_ERROR || FAILMSG'),null);
+      }else if(name!=='home asks once'){
+        assert(!ctx.value('BOOK.some(sheet=>sheet.cls==="deriv")'));
+        if(!stale)assert(ctx.value('ANALYSIS_ERROR || FAILMSG'));
+      }
+      if(name==='missing source'){
+        assert.strictEqual(ctx.value('SHEETS.length'),0);
+        assert.strictEqual(ctx.value('canFollowUp()'),false);
+      }
+      if(stale)assert.strictEqual(ctx.value('FAILMSG || ANALYSIS_ERROR'),null);
+      // a conversation whose question was never answered: the question waits in the box, unsent, ready to send
+      if(name==='unanswered question waits'){
+        assert.strictEqual(ctx.element('chatq').value,source.question);
+        assert.strictEqual(ctx.value('canFollowUp()'),true);
+      }
+    }catch(error){broken.push({name,posts,drew,error:error.message});}
+  }
+  assert.deepStrictEqual(broken,[]);
+  console.log('saved analysis and no-snapshot reopen: '+cases.length+' passed');
+}
 
 async function deepLinkChecks() {
   // Deleted (or not this account's): the server answers 404. The page says so and offers a new chat; it shows nothing
@@ -792,6 +885,20 @@ async function saveChecks(){
     if(scenario==='changed chat'){
       mem.set('pr_conversation_id',other);mem.set('pr_conv_state',JSON.stringify({cid:other,turns:[{q:'different'}]}));mem.set('source','{"sourceHash":"newer"}');
       await finish(0);assert.equal(cached().cid,other);assert.equal(JSON.parse(mem.get('source')).sourceHash,'newer');
+    }else if(scenario==='oversized'){
+      await save(2); // valid snapshot 2 waits behind snapshot 1
+      live={cid,v:3,turns:[...live.turns,{q:'turn 3'}],sheets:[
+        {cls:'master',dirty:true,rows:[['x'.repeat(2*1024*1024)]]}]};
+      ctx.saveConvState();
+      assert.equal(errors.length,1);
+      assert.equal(cached().turns.length,3);
+      await finish(0);
+      assert.deepStrictEqual(sent.map(s=>s.body.state.turns.length),[1,2],
+        'a too-large snapshot erased the most recent savable turn');
+      await finish(1);
+      ctx.flushConvState();
+      assert.equal(sent.length,2,'already confirmed turn was sent again');
+      assert.equal(cached().turns.length,3,'a smaller acknowledged snapshot replaced the local draft');
     }else if(scenario==='pending'){
       await save(2);assert.equal(cached().turns.length,2);
       await finish(0);assert.equal(cached().turns.length,2);await finish(1);assert.equal(cached().turns.length,2);
@@ -806,10 +913,10 @@ async function saveChecks(){
     }
     assert(sent.every(entry=>entry.body.state.saveOrder.sequence===entry.body.state.turns.length));
   }
-  for(const name of ['small','pending','changed chat','hidden'])await saveCase(name);
+  for(const name of ['small','pending','changed chat','hidden','oversized'])await saveCase(name);
   console.log('workbook save order: passed');
 }
 
 done.then(() => console.log('workbook reference state: passed'))
-  .then(saveChecks).then(deepLinkChecks).then(() => console.log('workbook deep link: passed'))
+  .then(saveChecks).then(deepLinkChecks).then(recoveryChecks).then(() => console.log('workbook deep link: passed'))
   .catch(error => { console.error(error.stack || error); process.exitCode = 1; });

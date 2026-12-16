@@ -1150,3 +1150,37 @@ test('a link rejects a mismatched saved transcript without asking the question a
   expect(await page.evaluate(()=>sessionStorage.getItem('pr_conversation_id'))).toBeNull();
   expect(posts).toEqual([]);
 });
+// A stored conversation with no saved view is a read: it opens its latest workbook, and no reload asks its question
+// again. It asked the question again on every reload (the seventh outside review, 2026-12-16). One never answered
+// keeps its question in the box, unsent.
+async function viewless(page,analyses){
+  await mockAuth(page);
+  const aid='a_'+'1'.repeat(32), posts=[];
+  const descriptor={analysis_id:aid,revision:1,slug:'total',stale:false};
+  await page.route('**/api/conversation?id=*',r=>r.fulfill({json:{...savedChat(chatB),state:null}}));
+  await page.route('**/api/analyses?*',r=>r.fulfill({json:{analyses:analyses(descriptor)}}));
+  await page.route('**/api/analysis?*',r=>r.fulfill({json:{conversation_id:chatB,analysis:descriptor,question:'Bravo',
+    response:{analysis:descriptor,sql:'SELECT 42',result:{columns:['Total'],rows:[[42]]}},
+    turn:{question:'Bravo',reply:'42 saved'}}}));
+  page.on('request',r=>{if(r.method()==='POST'&&['/chat','/api/reason','/api/conversation/sync','/api/conversation/state']
+    .includes(new URL(r.url()).pathname))posts.push(new URL(r.url()).pathname);});
+  return posts;
+}
+test('a stored conversation with no saved view opens its latest workbook and no reload asks its question',async({page})=>{
+  const posts=await viewless(page,descriptor=>[descriptor]);
+  for(const open of [()=>page.goto('/reason/'+chatB),()=>page.reload(),()=>page.reload()]){
+    await open();
+    await expect(page.locator('.turn-answer').last()).toContainText('42 saved');
+    await expect(page.locator('.failbox')).toHaveCount(0);
+  }
+  expect(posts).toEqual([]);
+});
+test('a stored conversation never answered keeps its question in the box, unsent',async({page})=>{
+  const posts=await viewless(page,()=>[]);
+  for(const open of [()=>page.goto('/reason/'+chatB),()=>page.reload()]){
+    await open();
+    await expect(page.locator('.failbox')).toContainText('Your question was not run again');
+    await expect(page.locator('#chatq')).toHaveValue('Bravo');
+  }
+  expect(posts).toEqual([]);
+});

@@ -9,7 +9,8 @@ function urlConvId(){ const m=(location.pathname||'').match(/\/reason\/(c_[0-9a-
 function linkUnopened(){ const id=urlConvId(); return !!id&&id!==convId(); }
 // A follow-up attaches to this page's conversation: one whose id has landed (a new conversation's arrives with its first
 // answer, else the follow-up would start another), or one whose last turn failed and is asked again.
-function canFollowUp(){ return !linkUnopened()&&!!((SETTLED&&convId())||FAILMSG); }
+let recoveringAnalysis=false;
+function canFollowUp(){ return !recoveringAnalysis&&!linkUnopened()&&!(FAILHOME&&urlConvId())&&!!((SETTLED&&convId())||FAILMSG); }
 function urlAnalysis(){
   try{
     const params=new URLSearchParams(location.search),id=params.get('analysis_id')||'',raw=params.get('revision')||'';
@@ -337,17 +338,18 @@ async function sendConvStates(){
     try{ const tk=await window.ensureToken(); _saveToken=tk;
       const response=await fetch(API_BASE+'/api/conversation/state',convStateRequest(body,tk));
       // A late reply must never roll back a newer turn or replace a newly opened conversation.
-      if(!stillLatestSave(full))continue;
-      if(!response.ok) conversationSaveError('This chat view was not saved (HTTP '+response.status+'). Your answer is still available. Download it or retry saving.');
+      if(!response.ok){
+        if(stillLatestSave(full))conversationSaveError('This chat view was not saved (HTTP '+response.status+'). Your answer is still available. Download it or retry saving.');
+        continue;
+      }
       // The saved answer keeps the hash of the source it read (answer_hash); it is stale when another tab
       // has uploaded since. Marking it current with the newest hash hid that (release review, 2026-10-07).
-      else{
-        const saved=await response.json();
-        if(!stillLatestSave(full))continue;
-        if(_saveUnconfirmed===body)_saveUnconfirmed=null;
-        if(saved.source_hash){const info=currentSourceInfo();info.sourceHash=saved.source_hash;info.answerHash=saved.answer_hash||saved.source_hash;info.stale=info.answerHash!==info.sourceHash;
-        try{sessionStorage.setItem(SS.SOURCE_INFO,JSON.stringify(info));full.sourceHash=info.answerHash;sessionStorage.setItem('pr_conv_state',JSON.stringify(full));}catch(_){}
-        if(typeof renderSourceStatus==='function')renderSourceStatus();}}
+      const saved=await response.json();
+      if(_saveUnconfirmed===body)_saveUnconfirmed=null;
+      if(!stillLatestSave(full))continue;
+      if(saved.source_hash){const info=currentSourceInfo();info.sourceHash=saved.source_hash;info.answerHash=saved.answer_hash||saved.source_hash;info.stale=info.answerHash!==info.sourceHash;
+      try{sessionStorage.setItem(SS.SOURCE_INFO,JSON.stringify(info));full.sourceHash=info.answerHash;sessionStorage.setItem('pr_conv_state',JSON.stringify(full));}catch(_){}
+      if(typeof renderSourceStatus==='function')renderSourceStatus();}
     }catch(error){if(stillLatestSave(full))conversationSaveError('This chat view was not saved. Check your connection and retry saving.');}
   }
 }
@@ -365,8 +367,7 @@ function saveConvState(){                                     // persist the sna
   const full=convSnapshot(); if(!full||full.cid!==cid) return;
   if(!saveWriter)saveWriter=crypto.randomUUID();
   full.saveOrder={writer:saveWriter,sequence:++saveSequence};
-  _saveUnconfirmed=null;
-  _saveNext=null;
+  // A local draft over the storage cap must not erase the last savable turn waiting for delivery.
   const st=compactConvSnapshot(full);
   // Session storage is allowed to retain the fuller same-device copy. If its browser quota is
   // smaller, retry with the server-safe compact copy rather than silently losing restore state.

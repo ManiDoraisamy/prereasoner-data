@@ -1073,6 +1073,17 @@ def test_the_returned_workbook_still_matches_the_execution() -> None:
     country = Col("t0", _names(catalog).index(ARROW.join(["City", "country"])))
     amount = Col("t0", _names(catalog).index(ARROW.join(["Amount", "USD"])))
     reply, evidence = served(Rank(ENTITY_GROUP, "t0", measure=amount, key=country, function=SUM))
+    # A correct total and final Result do not excuse a different operation, unit or source on the way.
+    for field, value in (("computes", "lowest"), ("section_label", "Discounts")):
+        damaged = deepcopy(reply)
+        damaged["views"][-2][field] = value
+        assert any(field + " differs" in e for e in sheet_contract(damaged, tables, evidence=evidence))
+    damaged = deepcopy(reply)
+    damaged["views"][-2]["columns"][-1] = "total Amount GBP"
+    assert any("displayed headings" in e for e in sheet_contract(damaged, tables, evidence=evidence))
+    damaged = deepcopy(reply)
+    damaged["views"][-2]["column_provenance"][-1]["source"] = "Wrong source"
+    assert any("column source" in e for e in sheet_contract(damaged, tables, evidence=evidence))
     for order in ([], [dict(reply["views"][-1]["order"][0], descending=False)]):
         damaged = deepcopy(reply)
         damaged["views"][-1]["order"] = order
@@ -1577,6 +1588,39 @@ def test_a_number_condition_reads_is_a_number_not_is_not_empty() -> None:
     print("  PASS  a number condition reads 'is a number' and keeps the lines that hold one; 'is not empty' is refused")
 
 
+def test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id() -> None:
+    """The Chrome gate on U1a (2026-12-16, live since 94eb71a6): orders-tiers' "total amount in France in US dollars
+    after customer tier discount" showed a tab "t0 calculated". The trail's calculated sheet (each amount × its rate)
+    met the question's own calculated sheet (the discount), and the trail named the second by the store's table id,
+    which the tab shows with its underscores as spaces. Its stage is numbered instead, "calculated 2", and the
+    contract refuses a table id in a stage's name. Contrast: a trail whose name is free keeps "calculated"."""
+    import re
+    from copy import deepcopy
+
+    from engine.program.language import Agg, Col, RowArithmetic
+    from engine.program.lowering import owed
+    from engine.program.names import MINUS, SUM
+    from tests.test_datasets import sheet_contract
+
+    _key, _plain, _connected_key, connected = _connected("USD")
+    catalog = connected.catalog
+    usd = _names(catalog).index(f"Amount{ARROW}USD")
+    for program, stages in ((Agg(SUM, RowArithmetic(Col("t0", usd), MINUS, Col("t0", 2)), "t0"), ["calculated_2", "calculated"]),
+                            (Agg(SUM, Col("t0", usd), "t0"), ["calculated"])):
+        views = _trail_record(catalog, program)["views"]
+        logical = [view["logical_name"] for view in views]
+        assert [name for name in logical if name.startswith("calculated")] == stages, logical
+        assert not any(re.search(r"(^|\s)t\d+(\s|$)", str(view["label"])) for view in views), [view["label"] for view in views]
+        served = {"views": views, "deterministic": {"owed": owed(program, catalog)}}
+        assert sheet_contract(served, [ORDERS, CUSTOMERS]) == [], sheet_contract(served, [ORDERS, CUSTOMERS])
+    # the observed reason: the stage named by the table's id, as 94eb71a6 named it
+    damaged = deepcopy(served)
+    next(view for view in damaged["views"] if view["logical_name"] == "calculated")["logical_name"] = "t0_calculated"
+    assert any("names a store table: 't0_calculated'" in line for line in sheet_contract(damaged, [ORDERS, CUSTOMERS])), \
+        sheet_contract(damaged, [ORDERS, CUSTOMERS])
+    print("  PASS  a second sheet of one step is numbered ('calculated 2'), never named by the store's table id")
+
+
 def test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them() -> None:
     """A share crosses two totals onto one sheet: "What share of the total amount comes from Paris?" showed Paris's
     total and the whole's both headed "SUM(Amount)" once the cross carried its inputs' headers (the dataset suite,
@@ -1830,6 +1874,7 @@ TESTS = [
          test_a_grouping_sheet_is_named_and_headed_by_what_it_shows,
          test_a_total_by_month_heads_its_month_by_what_it_computes,
          test_a_number_condition_reads_is_a_number_not_is_not_empty,
+         test_a_second_sheet_of_one_step_is_numbered_never_named_by_its_table_id,
          test_a_shares_two_totals_are_headed_apart_and_its_ratio_names_them,
          test_a_served_total_is_recomputed_by_what_its_column_computes,
          test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads,

@@ -28,9 +28,9 @@ const {stepLabel,stepDescription:stepDesc,stepStatus}=window.PrereasonerTurnRend
 function getSheets(){
   if(SHEET_HANDOFF.waiting(SS.TABLES))return [];             // too large for sessionStorage: run() reads them
   try{const t=sessionStorage.getItem(SS.TABLES);if(t){const a=JSON.parse(t);if(a&&a.length)return a;}}catch(_){}
-  return WB.demoTables;
+  return urlConvId()?[]:WB.demoTables;
 }
-function getQ(){try{const q=sessionStorage.getItem(SS.Q);if(q)return q;}catch(_){}return WB.demoQ;}
+function getQ(){try{const q=sessionStorage.getItem(SS.Q);if(q)return q;}catch(_){}return urlConvId()?'':WB.demoQ;}
 const SHEETS=getSheets();
 const TABNAMES=SHEETS.map((s,i)=>slug(s.name,i));
 const MAX_RENDER_ROWS=500;
@@ -707,22 +707,67 @@ function archiveTurn(){                                       // freeze the turn
   CHAT.push({q:question, html:h, reply:reply, analysis:TURN_ANALYSIS?Object.assign({},TURN_ANALYSIS):null,
              check:CHECK, asks:archivedAsks, key:TURN_KEY, retrying:!FAILMSG&&!!CONV&&RETRYING});   // a retry still out finds the turn by its key
 }
+// An analysis belongs to one open conversation. The drawer can change it during either await.
+function analysisRequest(){
+  const cid=convId(),route=location.pathname+location.search,open=conversationLoad,run=RUN,load=++ANALYSIS_LOAD;
+  const current=()=>run===RUN&&load===ANALYSIS_LOAD&&open===conversationLoad&&cid===convId()
+    &&!linkUnopened()&&route===location.pathname+location.search;
+  return {cid,current};
+}
+// A stored conversation with no render snapshot is a read. Never resubmit its prompt.
+// The existing engine catalog is ordered by last update, oldest first (list_analyses).
+async function recoverStoredAnalysis(){
+  const {cid,current}=analysisRequest();
+  const unavailable='No saved workbook could be opened. Your question was not run again.';
+  recoveringAnalysis=true;
+  try{
+    if(!SHEETS.length){fail('The saved sheets are unavailable. Your question was not run again.',{home:true});return;}
+    const token=await window.ensureToken();
+    if(!current())return;
+    const response=await fetch(API_BASE+'/api/analyses?conversation_id='+encodeURIComponent(cid),
+      {headers:{Authorization:'Bearer '+token}});
+    if(!current())return;
+    if(!response.ok)throw new Error('catalog unavailable');
+    const data=await response.json();
+    if(!current())return;
+    const latest=Array.isArray(data&&data.analyses)&&data.analyses.at(-1);
+    if(Array.isArray(data&&data.analyses)&&!data.analyses.length){
+      // Never answered: its question waits in the box, unsent; nothing is asked without them, nothing retyped.
+      const box=$('chatq'), asked=getQ();
+      if(box&&!box.value&&asked)box.value=asked;
+      fail(unavailable);return;
+    }
+    if(!latest||latest.stale||!/^a_[0-9a-f]{32}$/.test(latest.analysis_id)
+        ||!Number.isInteger(latest.revision)||latest.revision<1||latest.revision>1000000){
+      fail(unavailable);return;
+    }
+    HISTORY=[];SETTLED=true;DONE=true;STATUS='';
+    await loadAnalysis(latest.analysis_id,latest.revision,{focusTurn:true,persist:false,recovering:true});
+  }catch(_){if(current())fail(unavailable);}
+  finally{recoveringAnalysis=false; if(!linkUnopened()&&cid===convId())renderRail();}
+}
 async function loadAnalysis(analysisId,revision,options){
   if(!SETTLED||!convId()||!/^a_[0-9a-f]{32}$/.test(String(analysisId))
       ||!Number.isInteger(Number(revision))||Number(revision)<1||Number(revision)>1000000)return;
   options=options||{};
-  const oldStatus=STATUS, requestRun=RUN, loadToken=++ANALYSIS_LOAD;
+  const oldStatus=STATUS,{cid,current}=analysisRequest();
+  if(!current())return false;
   const known=[TURN_ANALYSIS].concat(CHAT.map(turn=>turn.analysis)).find(item=>item&&item.analysis_id===analysisId);
   ANALYSIS_ERROR=null; STATUS='Opening '+analysisName(known)+'…'; renderRail();
   try{
     const token=await window.ensureToken();
-    const params='conversation_id='+encodeURIComponent(convId())+'&analysis_id='+encodeURIComponent(analysisId)
+    if(!current())return false;
+    const params='conversation_id='+encodeURIComponent(cid)+'&analysis_id='+encodeURIComponent(analysisId)
       +'&revision='+encodeURIComponent(revision);
     const response=await fetch(API_BASE+'/api/analysis?'+params,{headers:{Authorization:'Bearer '+token}});
     const payload=await response.json().catch(()=>null);
-    if(RUN!==requestRun||loadToken!==ANALYSIS_LOAD)return false;
+    if(!current())return false;
     if(!response.ok||!payload||!payload.response)throw new Error((payload&&payload.error)||'analysis unavailable');
     const answer=RESULT_WIRE.decode(payload.response), descriptor=payload.analysis||answer.analysis;
+    const matches=meta=>meta&&meta.analysis_id===analysisId&&meta.revision===Number(revision);
+    if(!matches(descriptor)||(answer.analysis&&!matches(answer.analysis))||
+        (payload.conversation_id&&payload.conversation_id!==cid)||(options.recovering&&descriptor.stale))
+      throw new Error('different or stale analysis');
     if(Array.isArray(answer.views))answer.views=answer.views.map(v=>RESULT_WIRE.table(v));
     if(answer.result)answer.result=RESULT_WIRE.table(answer.result);
     const execution=noteExecution(answer.execution);
@@ -765,9 +810,11 @@ async function loadAnalysis(analysisId,revision,options){
       TURN_KEY=++TURN_SEQ; RETRYING=false; REVISED=false; OWED=false; CHECK=null;   // another turn is on screen: no retry still out is its
       CONV=linkedReply; COTOPEN=true; setHeaderTitle(question);
     }
-    AUTO=false; STATUS=oldStatus; paint(); if(options.persist!==false)saveConvState();return true;
+    AUTO=false; STATUS=options.recovering?'Latest saved workbook. Chat history could not be restored.':oldStatus;
+    paint(); if(options.persist!==false)saveConvState();return true;
   }catch(error){
-    if(RUN!==requestRun||loadToken!==ANALYSIS_LOAD)return false;
+    if(!current())return false;
+    if(options.recovering){fail('The saved workbook could not be opened. Your question was not run again.');return false;}
     STATUS=oldStatus; ANALYSIS_ERROR='Could not open that workbook. Please try again.'; renderRail();
     console.error('analysis load failed',error&&error.name||'Error');
     return false;
@@ -1547,6 +1594,9 @@ async function run(){
     // render snapshot. Never re-run (and potentially bill) the opening question just to open a link.
     if(!restored){SETTLED=true;DONE=true;STATUS='';}
     await loadAnalysis(linkedAnalysis.analysis_id,linkedAnalysis.revision,{focusTurn:true,persist:false});
-  }else if(!restored) startRun();
+  }else if(!restored){
+    if(urlConvId())await recoverStoredAnalysis();
+    else startRun();  // A fresh Home submission can already have a pre-synced id in sessionStorage.
+  }
 }
 try{ fetch(ENDPOINT,{method:'GET',cache:'no-store'}).catch(()=>{}); }catch(_){}   // pre-warm the scale-to-zero backend
