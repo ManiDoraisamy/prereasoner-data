@@ -286,7 +286,7 @@ def _header(column, provenance):
     p = provenance or {}
     if parts and p.get("kind") in ("input", "reference") and p.get("table") and p.get("column"):
         return str(p["table"]), str(p["column"])
-    if parts and p.get("kind") == "derived" and p.get("operation") == "line" and p.get("column"):
+    if parts and p.get("kind") == "derived" and p.get("column"):     # a store column the engine computes, by its name
         return "", str(p["column"])
     return (parts.group(1), parts.group(2)) if parts else ("", str(column))
 
@@ -302,9 +302,10 @@ def _number(cell):
         return None
 
 
-_AGGREGATE = re.compile(r"(?P<function>SUM|AVERAGE|MIN|MAX|COUNT)\((?P<distinct>DISTINCT )?(?P<column>.+)\)")
-# a key a grouping computes from a date column (engine/deterministic/service.py _formulas): "orders per month"
-_DATE_PART = re.compile(r"(?P<part>year_month|year|month)\((?P<column>.+)\)")
+_AGGREGATE = re.compile(r"(?P<function>SUM|AVERAGE|MIN|MAX|COUNT|MEDIAN|STDEV)\((?P<distinct>DISTINCT )?(?P<column>.+)\)")
+# a key a grouping computes from a date column, headed in words (engine/deterministic/service.py DATE_KEYS): "orders
+# per month" by "month of order_date" ('2026-08'), "year of order_date" (2026), "calendar month of order_date" (8)
+_DATE_PART = re.compile(r"(?P<part>calendar month|month|year) of (?P<column>.+)")
 _ATOM = re.compile(r"(?P<column>.+?) (?:(?P<empty>is (?:not )?empty)|(?P<reading>is (?:not )?a (?:number|date))"
                    r"|(?P<op><=|>=|!=|<>|=|<|>) (?P<value>'(?:[^']|'')*'|-?\d+(?:\.\d+)?))")
 _GROUPED = re.compile(r"[-+]?\d{1,3}(?:,\d{3})+(?:\.\d*)?")
@@ -375,8 +376,8 @@ class RequestTruth:
 
 
 def _date_part(part, cell):
-    """A date cell's year-month ('2026-01'), year (2026) or month (1), as the engine's DatePart reads an ISO day: None
-    for a blank, UNKNOWN for a cell the contract reads no ISO day in."""
+    """A date cell's month ('2026-01'), year (2026) or calendar month (1), as the engine's DatePart reads an ISO day
+    (``part`` as _DATE_PART reads a header): None for a blank, UNKNOWN for a cell the contract reads no ISO day in."""
     text = "" if cell is None else str(cell).strip()
     if not text:
         return None
@@ -384,7 +385,7 @@ def _date_part(part, cell):
         day = date.fromisoformat(text[:10])
     except ValueError:
         return UNKNOWN
-    if part == "year_month":
+    if part == "month":
         return f"{day.year:04d}-{day.month:02d}"
     return Decimal(day.year if part == "year" else day.month)
 
@@ -503,6 +504,15 @@ def _figure(function, cells, distinct=False):
         return sum(numbers, Decimal(0))
     if function == "AVERAGE":
         return sum(numbers, Decimal(0)) / len(numbers)
+    if function == "MEDIAN":       # the middle number, or the mean of the two middle ones of an even count
+        ordered = sorted(numbers)
+        middle = len(ordered) // 2
+        return ordered[middle] if len(ordered) % 2 else (ordered[middle - 1] + ordered[middle]) / 2
+    if function == "STDEV":        # the sample's, as a spreadsheet's STDEV: none of fewer than two numbers
+        if len(numbers) < 2:
+            return None
+        mean = sum(numbers, Decimal(0)) / len(numbers)
+        return (sum(((number - mean) ** 2 for number in numbers), Decimal(0)) / (len(numbers) - 1)).sqrt()
     return min(numbers) if function == "MIN" else max(numbers)
 
 
@@ -512,6 +522,71 @@ def _first_difference(mine, theirs):
     missing = Counter(theirs) - Counter(mine)
     return (f"shows {list(next(iter(extra)))}" if extra else "") + (" and " if extra and missing else "") + \
         (f"leaves out {list(next(iter(missing)))}" if missing else "")
+
+
+def _melted(view) -> dict[str, int]:
+    """{the melted view's own header ("column", "cell": engine/tables.py StoreNames.PEERS) -> its place} of a sheet of an
+    upload's cells, one line per line and column, its first step a filter of them (a peer rank's, "which of Score and
+    Bonus is highest"; a figure across columns read cell by cell); empty for any other sheet, a total of the cells among
+    them."""
+    if view.get("op") not in ("filter", "world_filter", "time_filter"):
+        return {}
+    return {str(badge["column"]): at for at, badge in enumerate(view.get("column_provenance") or [])
+            if isinstance(badge, dict) and badge.get("kind") == "derived" and badge.get("operation") == "cells" and badge.get("column")}
+
+
+def _cells_of(view, sheet, sources) -> list[str]:
+    """What a sheet of an upload's cells breaks of that upload: each column it names one the upload shows, each cell a
+    number of a cell of the column it names there (of any of its columns where the sheet shows only the cells). Its lines
+    are not the upload's lines, so a filter's checks on them are not made (the census of the program forms' sheets,
+    2026-12-16: a peer rank's sheet showed the store's `_t0_peers_`)."""
+    from engine.tables import StoreNames
+
+    name, (_headers, rows, lines) = view.get("name"), sheet
+    own = _melted(view)
+    column, cell = own.get(StoreNames.PEERS["_name"]), own.get(StoreNames.PEERS["_n"])
+    if not sources:
+        return []
+    read_name, (read_headers, read_rows, read_lines) = sources[0]
+    if lines > len(rows) or read_lines > len(read_rows):
+        CHECKED["not made: a sheet of cells past 50 lines"] += 1
+        return []
+    CHECKED["cells shown are the upload's"] += 1
+    place = {head: at for at, (_chip, head) in reversed(list(enumerate(read_headers)))}
+    held = Counter((head, _cell(row[at]) if at < len(row) else None) for row in read_rows for head, at in place.items())
+    anywhere = Counter(figure for (_head, figure) in held.elements())
+    for row in rows:
+        under = str(row[column]) if column is not None else None
+        if under is not None and under not in place:
+            return [f"{name}: {under!r} is no column of {read_name!r}"]
+        figure = _number(row[cell]) if cell is not None else None
+        if figure is not None and not (held[(under, figure)] if under is not None else anywhere[figure]):
+            return [f"{name}: {row[cell]} is no cell of {read_name!r}" + (f"'s {under!r}" if under is not None else "")]
+    return []
+
+
+def _run(name, sheet, read) -> list[str]:
+    """What a longest run breaks of the sheet it reads: its one figure, headed by the condition each line of the run
+    meets ("most lines in a row where Score > 3", engine/deterministic/service.py RUN), is the most lines in a row of
+    that sheet, as it lists them, that meet it; a line that does not, or whose cell it cannot read, ends a run (the
+    census of the program forms' sheets, 2026-12-16: a run showed "value" under "run")."""
+    from engine.deterministic.service import RUN
+
+    headers, rows, lines = sheet
+    read_name, (read_headers, read_rows, read_lines) = read
+    head = headers[0][1] if len(headers) == 1 else ""
+    if not head.startswith(RUN):
+        return [f"{name}: a longest run headed {head!r}, not by the condition its lines meet"]
+    atoms = _conditions(head[len(RUN):])
+    if atoms is None or read_lines > len(read_rows) or len(rows) != 1:
+        CHECKED["not made: a run whose condition or lines it cannot read"] += 1
+        return []
+    CHECKED["runs recomputed"] += 1
+    longest = current = 0
+    for row in read_rows:
+        current = current + 1 if all(_holds(atom, row, read_headers) is True for atom in atoms) else 0
+        longest = max(longest, current)
+    return [] if _close(rows[0][0], Decimal(longest)) else [f"{name}: {rows[0][0]} where {read_name!r} holds {longest} lines in a row meeting it"]
 
 
 def _recomputed(view, sheet, sources, decided=False) -> list[str]:
@@ -527,9 +602,13 @@ def _recomputed(view, sheet, sources, decided=False) -> list[str]:
     headers, rows, lines = sheet
     if not sources:
         return []
+    if _melted(view):
+        return _cells_of(view, sheet, sources)
     broken = []
     read_name, (read_headers, read_rows, read_lines) = sources[0]
     whole = lines <= len(rows) and read_lines <= len(read_rows)
+    if op == "run":
+        return _run(name, sheet, sources[0])
     if op in ("world_join", "convert", "sort", "select"):
         if op in ("sort", "select"):
             there = _by_head(read_headers)
@@ -715,6 +794,11 @@ def _ordered(view, sheet, read, grouped=False, grouped_from=None) -> list[str]:
         return 0
 
     pairs = [(at, there[head]) for at, (_chip, head) in enumerate(headers) if head in there]
+    if not pairs and rows:
+        # its lines show none of the columns of the sheet it reads (each top line's place alone, the census of the
+        # program forms' sheets, 2026-12-16): no line of that sheet can be told for one it keeps
+        CHECKED["not made: an ordering that shows none of the columns it reads"] += 1
+        return []
     where: dict[tuple, list[int]] = {}
     for at, line in enumerate(_lines_of(read_rows, [b for _, b in pairs])):
         where.setdefault(line, []).append(at)
@@ -772,8 +856,11 @@ def _looked_up(view, sheet, uploads, truth) -> list[str]:
     if view.get("op") not in _STEP_RANK:
         return broken
     for at, ((chip, head), badge) in enumerate(zip(headers, provenance)):
-        if isinstance(badge, dict) and badge.get("kind") == "input" and head not in uploads.get(chip, ()):
-            broken.append(f"{name}: {head!r} is badged as the upload {chip!r}'s, which holds no such column")
+        # the upload a badge names: a column headed by its name alone (a check's one cell, "Score") has no chip, and
+        # the workspace reads the badge's table (web/public/lib/workbook.js splitCol)
+        upload = str(badge.get("table") or chip) if isinstance(badge, dict) else chip
+        if isinstance(badge, dict) and badge.get("kind") == "input" and head not in uploads.get(upload, ()):
+            broken.append(f"{name}: {head!r} is badged as the upload {upload!r}'s, which holds no such column")
         if " → " in head and head not in uploads.get(chip, ()) and not (isinstance(badge, dict) and badge.get("kind") in ("reference", "derived")):
             broken.append(f"{name}: {head!r} is reached, and not badged by its source")
     if view.get("op") != "world_join":
@@ -1081,7 +1168,7 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
         label = view.get("label") or ""
         if op in ("filter", "world_filter", "time_filter"):
             for other in sorted({head for chip, head in headers if head and head in label}):
-                if other not in seen:
+                if other not in seen and other not in _melted(view):     # a sheet of cells names its own two
                     broken.append(f"{name}: its label reads {other!r}, which no earlier sheet shows")
         if op == "convert":
             by_head = {head: i for i, (_chip, head) in enumerate(headers)}

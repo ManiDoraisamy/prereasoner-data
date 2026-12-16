@@ -176,8 +176,10 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   its formula, a figure a cross or anti-join sheet holds as the sheet it comes from heads it, two that would read
   alike by the conditions each was kept by or else the part of the analysis it comes from, and a calculation names
   each figure it reads by that header in brackets ("[SUM(Amount) where City = 'Paris'] / [SUM(Amount)]"); a
-  key a grouping computes from a date column is headed by its formula (`year_month(order_date)`, `year(Date)`; it
-  showed `key_0`) and each total and the groups' order are recomputed from the days the sheet below holds; a
+  key a grouping computes from a date column is headed by what it computes in words ("month of order_date", "year
+  of Date", "calendar month of Date": `engine/deterministic/service.py` `DATE_KEYS`; it showed `key_0`, then the
+  plan's `year_month(order_date)`) and each total and the groups' order are recomputed from the days the sheet below
+  holds; a
   decomposed answer's columns are its output sheet's. A formula calls no function the plan only stores or reads a
   value by (`engine/deterministic/service.py` `STORAGE_FUNCTIONS`): a difference is "Amount → USD - Amount", as a
   spreadsheet's - reads a blank as 0, never "blank_zero(Amount → USD) - ..." (orders-tiers on 00552-yej).
@@ -229,6 +231,30 @@ reasons). A check is kept only with the damage it refuses: each test below fails
   2026-12-16. `tests/test_connected.py`
   `test_an_anchored_reading_and_an_absence_keep_the_uploads_columns_in_the_requests_words`,
   `web/tests/workbook_reference.test.js`.
+- SR21. Every program form reads in the request's words, on its sheets and in its labels. A line's place is its "row
+  position", counted from 1 ("where row position > [row position where Name = 'Bob']" for the line after Bob's, or a
+  line order), and a stage that shows no column (the place of the first line a reading names) or a cross that puts
+  only such a figure beside each line is no sheet; a sheet whose only figures are lines' places shows them. Where a
+  cross's two figures would head alike and were kept by the same conditions, each is headed by what it was ranked by
+  ("[Name with the highest SUM(Score)] = [Name with the highest SUM(Bonus)]"; an ordering by a line's own place is the
+  sheet's order, not a ranking). A calculation names a store column it carries as it is by its name and spells a text
+  compared with it as the column writes it ("Name = 'Cy'"). A table's cells read across its columns (a peer rank, a
+  figure across columns cell by cell) show "column" and "cell" (`engine/tables.py` `StoreNames.PEERS`), their condition
+  "where (column = 'Score' or column = 'Bonus') and cell is a number", and `sheet_contract` checks each shown cell is a
+  cell of the column it names. A prose column's count of words is "number of words of Notes", a branch's step is
+  labelled by its step ("top results"), and a computed figure keeps its own badge, never another branch's of the same
+  plan name. A longest run is labelled "longest run" and its figure headed by the condition each line of the run meets ("most
+  lines in a row where Score > 3", `engine/deterministic/service.py` `RUN`); its condition keeps no line, so it owes no
+  filtered sheet (`engine/program/lowering.py` `_selections`), and `sheet_contract` recomputes the run from the sheet
+  it reads, as it recomputes a median and a sample standard deviation. An ordering's record marks as the line's own
+  order only its place or row id: a label's length, which puts the shortest label a reading names first, is no line
+  order, and no sheet shows it, so that ordering is counted not checked. The census of the program forms' sheets
+  found 12 of 60 forms broken on 2026-12-16 (an empty "anchor 1 total" sheet, "where line > anchor_1",
+  `year_month(Day)`, `_t0_peers_`, "value_1 = 'cy'", "1 top results", a count of words headed "Notes", SUM(Bonus)
+  badged SUM(Score)), and 4 more of 104 once widened to every form of the language (a run headed "value", a median and
+  a deviation the contract could not recompute, a total line's ordering recorded as line order).
+  `tests/test_connected.py` `test_every_program_form_reads_in_the_requests_words` (104 forms; it fails when a form of
+  `engine/program/language.py` has no case, and refuses a trail damaged each way), `web/tests/workbook_reference.test.js`.
 
 Registered in `CLAUDE.md`'s ownership map. Demo datasets under `web/public/dataset/` are the
 standing fixtures for this checklist.

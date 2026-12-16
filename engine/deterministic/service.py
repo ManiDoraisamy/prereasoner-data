@@ -34,6 +34,7 @@ from engine.deterministic.plan import (
     LiteralValue,
     ProjectedView,
     ReducedView,
+    RunView,
     SortedView,
     SpanValue,
     ViewValue,
@@ -161,6 +162,8 @@ def _orders(stages, carried, names) -> dict[str, dict[str, object]]:
     its limit, offset and the number of leading terms whose ties it keeps. The record states each term in the sheet's
     own headers (ExecutionResult.record), so an ordering is recomputed from the sheet it reads (tests/test_datasets.py:
     a top results sheet showing the lowest line under "highest", and a reversed ordering, passed every rule)."""
+    from engine.program.store import LINE
+
     by_name = {view.name: view for view in stages}
     out: dict[str, dict[str, object]] = {}
     for view in stages:
@@ -180,7 +183,10 @@ def _orders(stages, carried, names) -> dict[str, dict[str, object]]:
         for term in view.order:
             value = _operand(term.value)
             name = value.name if isinstance(value, ViewValue) else value.column if isinstance(value, ColumnValue) else None
-            line = name in firsts or (name in held and bool(names.line_column(*held[name])))
+            # the line's own order is its place (or row id): a label's length, which puts the shortest label a
+            # reading names first, is no line order (the census of the program forms' sheets, 2026-12-16: the cell on
+            # a "Total" line was recorded as the first line among "Subtotal Steel" and "Total")
+            line = name in firsts or (name in held and held[name][1] in (LINE, "rowid") and bool(names.line_column(*held[name])))
             terms.append((name, bool(term.descending), line))
         out[view.name] = {"source": view.source, "terms": terms, "limit": view.limit,
                           "offset": getattr(view, "offset", 0) or 0, "ties": view.ties_on}
@@ -229,6 +235,15 @@ def _carried(stages, names, shapes=None) -> dict[str, dict[str, tuple[str, str]]
                 # store column: a decomposition leaf's figure (`spend__value`) keeps its formula, where it was headed
                 # `value` (the dataset suite, 2026-12-15)
                 held[item.name] = tuple(value.name.split("__", 1))
+        for aggregate in view.aggregates if isinstance(view, ReducedView) else ():
+            # the first or last of a line's own column is one line's (the line after Bob's reads the place of Bob's
+            # first line): it carries that column, which no sheet shows and a condition names as the request does; the
+            # step read "where line > anchor_1" (the census of the program forms' sheets, 2026-12-16)
+            value = _operand(aggregate.operand) if aggregate.operand is not None else None
+            column = ((value.table, value.column) if isinstance(value, ColumnValue)
+                      else source.get(value.name) if isinstance(value, ViewValue) else None)
+            if aggregate.function.upper() in ("MIN", "MAX") and column is not None and names.line_column(*column):
+                held[aggregate.name] = column
         out[view.name] = held
     return out
 
@@ -273,6 +288,12 @@ RECORD_GUARD = "where the line is a record of the sheet, not a total or heading 
 BESIDE = "beside "
 # The label of an absence: "whose Customer is on no line where City = 'Paris'" (the client describes the step by it)
 WHOSE = "whose "
+# The longest run's figure, headed by the condition each line of the run meets: "most lines in a row where Score > 3"
+# (tests/test_datasets.py sheet_contract recomputes the run from the sheet it reads, line after line)
+RUN = "most lines in a row "
+# A grouping key a date part computes, headed in words: "month of Day" groups by '2026-08', "year of Day" by 2026 and
+# "calendar month of Day" by the month of any year (tests/test_datasets.py sheet_contract recomputes the groups by it)
+DATE_KEYS = {"YEAR_MONTH": "month of", "YEAR": "year of", "MONTH": "calendar month of"}
 _SHEET_FUNCTIONS = {"SUM": "SUM", "AVG": "AVERAGE", "MIN": "MIN", "MAX": "MAX", "MEDIAN": "MEDIAN", "STDEV": "STDEV", "COUNT": "COUNT"}
 
 
@@ -295,9 +316,13 @@ def _kept_by(name, stages, wheres) -> list[str]:
 
 
 def _named(carried, names) -> dict[str, str]:
-    """{a stage's column -> the request's name of the store column it carries}, a line's own column left out."""
+    """{a stage's column -> the request's name of the store column it carries}, a line's own column left out but its
+    place ("row position"), which no sheet shows and a condition names: a line-order reading compares each line's place
+    with the place of the line it names, and its condition read "where line > line" (2026-12-16)."""
+    from engine.program.store import LINE
+
     return {column: names.column(*held) for column, held in carried.items()
-            if not names.line_column(*held) and names.column(*held)}
+            if (not names.line_column(*held) or held[1] == LINE) and names.column(*held)}
 
 
 def _formulas(stages, labels, names, carried, shapes=None, sections=None, wheres=None) -> dict[str, dict[str, str | None]]:
@@ -312,6 +337,11 @@ def _formulas(stages, labels, names, carried, shapes=None, sections=None, wheres
     by the part of the analysis it comes from (``sections``: a stage -> its section's label; each customer's spend
     beside each category's revenue, "Top customers: SUM(line_total)")."""
     out: dict[str, dict[str, str | None]] = {}
+    # each ordering that keeps its top lines -> what it ranks them by ("with the highest SUM(Score)"): where a cross's
+    # two inputs head a figure alike and were kept by the same conditions, each is headed by what it was ranked by, as
+    # by a condition (a check that one group tops two rankings read "Name = Name", the census of the program forms'
+    # sheets, 2026-12-16)
+    ranked: dict[str, str] = {}
 
     def term(value, source, source_carried):
         if isinstance(value, ViewValue) and value.name in source:
@@ -334,7 +364,7 @@ def _formulas(stages, labels, names, carried, shapes=None, sections=None, wheres
                 right = _merged(view, {view.right: {**_named(carried.get(view.right, {}), names),
                                                     **{name: formula for name, formula in out.get(view.right, {}).items() if formula}}}, shapes or {})
                 alike = set(left.values()) & set(right.values())
-                kept = {side: _kept_by(side, stages, wheres or {}) for side in (view.left, view.right)}
+                kept = {side: _kept_by(side, stages, {**(wheres or {}), **ranked}) for side in (view.left, view.right)}
                 for side, other, figures in ((view.left, view.right, left), (view.right, view.left, right)):
                     own = [where for where in kept[side] if where not in kept[other]]
                     label = (sections or {}).get(side)
@@ -350,6 +380,18 @@ def _formulas(stages, labels, names, carried, shapes=None, sections=None, wheres
         source = out.get(getattr(view, "source", None) or "", {})
         source_carried = carried.get(getattr(view, "source", None) or "", {})
         held = dict(source) if isinstance(view, (FilteredView, SortedView, EnrichedView, CalculatedView)) else {}
+        if isinstance(view, SortedView) and view.limit is not None and view.order:
+            # not by a line's own place: the first of the lines a reading names is the sheet's order, no ranking
+            first = _operand(view.order[0].value)
+            held_by = ((first.table, first.column) if isinstance(first, ColumnValue)
+                       else source_carried.get(first.name) if isinstance(first, ViewValue) else None)
+            by = (None if held_by is not None and names.line_column(*held_by)
+                  else source.get(first.name) if isinstance(first, ViewValue) and source.get(first.name)
+                  else names.column(*held_by) if held_by is not None else None)
+            if by:
+                end = "highest" if view.order[0].descending else "lowest"
+                place = f"the {view.limit} {end}" if view.limit > 1 else f"the {end}"
+                ranked[view.name] = f"with {place} {by}" if not view.offset else f"at place {view.offset + 1} by {end} {by}"
         for item in getattr(view, "values", ()) if isinstance(view, (CalculatedView, ProjectedView)) else ():
             value = _operand(item.value)
             if isinstance(value, ViewValue) and value.name in source:
@@ -357,13 +399,26 @@ def _formulas(stages, labels, names, carried, shapes=None, sections=None, wheres
             elif "__" in item.name and names is not None and names.column(*item.name.split("__", 1)) is not None:
                 continue     # a store column the calculated sheet computes is headed by its name: "SUM(Amount → USD)", not its product
             elif not isinstance(value, (ColumnValue, ViewValue)):
-                formula = _term(value, labels, names, source)
+                # each figure it reads as its sheet heads it: one an earlier sheet computed by that head in brackets, a
+                # store column it carries as it is by its name, a text compared with it spelled as that column writes
+                # it ("Name = 'Cy'"); a check of one line's cell was headed "value_1 = 'cy'" (the census of the
+                # program forms' sheets, 2026-12-16)
+                heads = {name: head for name, head in source.items() if head}
+                read = _resolved(value, source_carried, frozenset(), heads)
+                spelled = _spelled(read, names) if isinstance(read, BinaryValue) else {}
+                formula = _term(read, {**labels, **spelled}, names, heads)
                 held[item.name] = formula[1:-1] if formula.startswith("(") and formula.endswith(")") else formula
         for item in view.group_by if isinstance(view, ReducedView) else ():
-            # a key the grouping computes from a column, "orders per month" by year_month(order_date): its sheet heads
-            # it by that formula, where it showed `key_0` and the record held nothing a total could be recomputed by
-            # (the dataset suite on U1a, 2026-12-15); a key that is a column is headed by the column (``carried``)
-            if isinstance(_operand(item.value), FunctionValue):
+            # a key the grouping computes from a column, "orders per month": its sheet heads it by what it computes, in
+            # the request's words ("month of order_date", DATE_KEYS), where it showed `key_0` and the record held
+            # nothing a total could be recomputed by (the dataset suite on U1a, 2026-12-15) and then the plan's
+            # function, "year_month(order_date)" (the census of the program forms' sheets, 2026-12-16); a key that is
+            # a column is headed by the column (``carried``). A condition keeps the function's form, "month(signed) =
+            # 8", which the client reads "signed is in August" (web/public/lib/turn-renderer.js humanCondition).
+            key = _operand(item.value)
+            if isinstance(key, FunctionValue) and key.function in DATE_KEYS:
+                held[item.name] = f"{DATE_KEYS[key.function]} {_term(key.operand, labels, names, source)}"
+            elif isinstance(key, FunctionValue):
                 held[item.name] = _term(item.value, labels, names, source)
         for aggregate in view.aggregates if isinstance(view, ReducedView) else ():
             if aggregate.operand is None:
@@ -441,9 +496,14 @@ def _row_selection(predicate, names):
     col, literal = _operand(predicate.left), _operand(predicate.right)
     if not isinstance(col, ColumnValue) or not isinstance(literal, LiteralValue):
         return None
-    from engine.program.store import LABEL, LINE, SECTION_PATH
+    from engine.program.store import LABEL, LINE, POSITION, SECTION_PATH
 
     term = literal.value
+    if col.column == POSITION and predicate.operator in ("=", "!=") and isinstance(term, (int, Decimal)) and term == int(term):
+        # a melted cell's column by its place: "column = 'Score'", never "position = 3" (2026-12-16)
+        named = names.peer_column(col.table, int(term))
+        if named is not None:
+            return f"column {predicate.operator} {named!r}"
     if not names.line_column(col.table, col.column):
         if predicate.operator != "LIKE" or not isinstance(term, str) or "%" in term.strip("%") or "_" in term:
             return None
@@ -534,6 +594,30 @@ def _resolved(node, carried, references, heads):
         moved = tuple(_resolved(item, carried, references, heads) for item in node)
         return moved if any(new is not old for new, old in zip(moved, node)) else node
     return node
+
+
+def _sheet_columns(columns, names, carried, formulas) -> tuple[dict[str, tuple[str, str]] | None, list[str]]:
+    """(stored, shown) of a stage's columns: each the own-data path's store names (a stage over its program tables,
+    `_t0__c3_f`) -> (store table, store column), None where it has none and the stage's columns are badged by the server
+    as before (engine/provenance.py); and the columns its sheet shows, in order (StoreNames.shown), a column carrying a
+    line's own store column (a tie's order, the place of the line a reading names) or a figure of one (``formulas``:
+    None) left out, as the store's."""
+    if names is None:
+        return None, list(columns)
+    stored = {}
+    for column in columns:
+        table, separator, name = str(column).partition("__")
+        if separator and names.provenance(table, name) is not None:
+            stored[column] = (table, name)
+    from engine.program.store import LINE
+
+    shown = names.shown(columns) if stored else list(columns)
+    kept = [column for column in shown if column in stored or not (column in carried and names.line_column(*carried[column]))
+            and not (column in formulas and formulas[column] is None)]
+    # a sheet whose only figures are lines' places shows them, counted from 1 (StoreNames.value): a check that one line
+    # tops two rankings compares the places of each one's top line, and its sheets showed no column
+    return stored or None, kept or [column for column in columns if column in carried and carried[column][1] == LINE
+                                    and names.line_column(*carried[column]) and formulas.get(column, "") is not None]
 
 
 def _repeats(stages, shapes, output_index, counts) -> set[str]:
@@ -629,19 +713,6 @@ class ExecutionResult:
             for row in rows
         )
 
-    def _stored(self, columns) -> dict[str, tuple[str, str]] | None:
-        """{a stage's column -> (store table, store column)} of each column of the stage the own-data path's store names
-        (a stage over its program tables, `_t0__c3_f`), the others (a figure a calculation adds) its own; None where
-        it has none, and the stage's columns are badged by the server as before (engine/provenance.py)."""
-        if self.names is None or not columns:
-            return None
-        stored = {}
-        for column in columns:
-            table, separator, name = str(column).partition("__")
-            if separator and self.names.provenance(table, name) is not None:
-                stored[column] = (table, name)
-        return stored or None
-
     def _inputs(self, step: str) -> list[str]:
         """The stages and tables ``step`` reads, a stage no sheet shows read through (``unshown``), a store table
         named as the request names it."""
@@ -680,15 +751,8 @@ class ExecutionResult:
             self.view_rows,
             strict=True,
         ):
-            columns = self.emission.python.manifest["view_columns"][step]
-            stored = self._stored(columns)
-            if stored is not None:
-                columns = self.names.shown(columns)
             carried, formulas = self.carried.get(step, {}), self.formulas.get(step, {})
-            if self.names is not None:      # a column carrying a line's own store column (a tie's order) is the store's
-                columns = [column for column in columns if (stored or {}).get(column) is not None
-                           or not (column in carried and self.names.line_column(*carried[column]))
-                           and not (column in formulas and formulas[column] is None)]
+            stored, columns = _sheet_columns(self.emission.python.manifest["view_columns"][step], self.names, carried, formulas)
             headers = [column if column in (stored or {}) or self.names is None else
                        (formulas.get(column) or self.names.column(*carried[column]) or column) if column in carried
                        else formulas.get(column, column) for column in columns]
@@ -719,7 +783,9 @@ class ExecutionResult:
                     "section_label": section.get("label"),
                     "section_question": section.get("question"),
                     "section_inputs": section.get("inputs", []),
-                    "label": self.computes.get(step) or self.step_labels.get(step, suffix.replace("_", " ")),
+                    # a branch's stage is labelled by its step, not its number: a check's top line read "1 top results"
+                    # (the census of the program forms' sheets, 2026-12-16)
+                    "label": self.computes.get(step) or self.step_labels.get(step, re.sub(r"^\d+_", "", suffix).replace("_", " ")),
                     "sql": sql,
                     "python": self.emission.python.manifest["view_sources"].get(step, ""),
                     "columns": headers,
@@ -738,7 +804,9 @@ class ExecutionResult:
                         held = None      # a store column a cross heads by the conditions it was kept by: a figure computed
                     badge = self.names.provenance(*held) if held is not None else None
                     if badge is None:
-                        badge = badges.setdefault(column, {"kind": "derived", "source": "Prereasoner", "column": header, "operation": op, "measure": True})
+                        # carried by later stages under its head: two branches' totals share the plan's name `value`,
+                        # and SUM(Bonus) was badged as SUM(Score) (the census of the program forms' sheets, 2026-12-16)
+                        badge = badges.setdefault((column, header), {"kind": "derived", "source": "Prereasoner", "column": header, "operation": op, "measure": True})
                     provenance.append(badge)
                 views[-1]["column_provenance"] = provenance
         return {
@@ -1051,11 +1119,39 @@ class DeterministicAnalysis:
                     kept = [where for where in _kept_by(view.right, stages, wheres) if where not in _kept_by(view.left, stages, wheres)]
                     if keys and all(keys) and kept:
                         step_labels[view.name] = f"{WHOSE}{', '.join(keys)} {'is' if len(keys) == 1 else 'are'} on no line {' '.join(kept)}"
+                # a run is headed by the condition each line of it meets and named by what it counts; it showed
+                # "value" under "run" (the census of the program forms' sheets, 2026-12-16)
+                if isinstance(view, RunView):
+                    source = carried.get(view.source, {})
+                    heads = {name: head for name, head in (formulas.get(view.source) or {}).items() if head}
+                    condition = _condition(_resolved(view.predicate, source, reference[view.source], heads), labels,
+                                           reference[view.source], self.names, heads)
+                    if condition:
+                        formulas.setdefault(view.name, {})[view.output] = RUN + "where " + condition
+                        step_labels[view.name] = "longest run"
                 if isinstance(view, EnrichedView):
                     target = view.enrichments[0].target_table
                     label = self.names.lookup_label(target, [column.name for column in self.plan.table(target).columns])
                     if label is not None:
                         step_labels[view.name] = label
+            # docs/SHEETS_AS_REASONING.md rule 4: a stage that shows no column (the place of the first line a reading
+            # names: "the line after Bob's" read an empty "anchor 1 total" sheet) and a cross that puts beside each line
+            # only such a figure (it repeats the sheet it reads, as "candidate pairs") are no sheet; their readers read
+            # their inputs (the census of the program forms' sheets, 2026-12-16). Not a filter: one no sheet shows is
+            # recorded as one that kept every line it read.
+            for index, view in enumerate(stages):
+                if index == output_index or view.name in unshown or isinstance(view, FilteredView):
+                    continue
+                shown = _sheet_columns(shapes[view.name], self.names, carried.get(view.name, {}), formulas.get(view.name, {}))[1]
+                if isinstance(view, CrossView) and shown:
+                    left = set(shapes.get(view.left, ()))
+                    added = {view.right_prefix + name if name in left else name for name in shapes.get(view.right, ())}
+                    if added & set(shown) or len(view_rows[index]) != self._lines(view.left, at, view_rows, bind, schema_map):
+                        continue
+                elif shown:
+                    continue
+                unshown.add(view.name)
+                step_labels.pop(view.name, None)
         return ExecutionResult(
             selected,
             rows,

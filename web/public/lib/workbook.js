@@ -271,7 +271,9 @@ function renderGrid(m){
     // request does ("customers", "city → country"), so the header reads that, not the store's name (2026-12-09).
     const parts=showProv?String(name).match(/^([A-Za-z0-9_]+)__(.+)$/):null;
     if(parts&&p&&(p.kind==='input'||p.kind==='reference')&&p.table&&p.column)return {table:String(p.table),label:String(p.column)};
-    if(parts&&p&&p.kind==='derived'&&p.operation==='line'&&p.column)return {table:'',label:String(p.column)};
+    // a store column the engine computes (a line's own, a melted view's cell and its column, a prose column's number of
+    // words: engine/tables.py StoreNames.provenance) by its name
+    if(parts&&p&&p.kind==='derived'&&p.column)return {table:'',label:String(p.column)};
     return parts?{table:parts[1],label:parts[2]}:{table:'',label:String(name)}; };
   // The kind is a glyph, not a word: the table chip beside it already carries the text.
   const PROV_EMOJI={SRC:'\u{1F4C4}',USER:'\u{1F4AC}',CALC:'\u{1F9EE}',WIKI:'\u{1F30D}',ECB:'\u{1F4B1}',IANA:'\u{1F310}',REF:'\u{1F4DA}'};

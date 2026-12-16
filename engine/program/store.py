@@ -75,6 +75,12 @@ def peers_table(table_id: str) -> str:
     return f"_{table_id}_peers"
 
 
+def peers_of(sql_name: str) -> str | None:
+    """The catalog table whose cells a melted view (peers_table) holds, else None."""
+    held = sql_name[1:-len("_peers")] if sql_name.startswith("_") and sql_name.endswith("_peers") else None
+    return held if held and trail_of(f"_{held}") is None else None
+
+
 LOOKUP, RATES = "lookup", "rates"
 _TRAIL = re.compile(r"_([a-z]\d+)_(lookup|rates|[a-z]\d+)")
 _RATE = re.compile(r"c(\d+)_(rate|day)")
@@ -120,13 +126,14 @@ SECTION_PATH = "_section_path"
 PEER_NAME = "_name"
 PEER_FOLD = "_f"
 PEER_NUMBER = "_n"
+POSITION = "position"     # a peer cell's column, by its place in the table
 
 
 INTEGER, TEXT, REAL, DATE = "integer", "text", "real", "date"     # what a store column holds; a day is ISO text
 
 
 LINE_LAYOUT = ((LINE, INTEGER), (ROLE, TEXT), (LABEL, TEXT), (LABEL_LENGTH, INTEGER), (SECTION_FOLD, TEXT), (SECTION_TEXT, TEXT), (SECTION_PATH, TEXT))
-PEERS_LAYOUT = ((LINE, INTEGER), (ROLE, TEXT), (LABEL, TEXT), (SECTION_FOLD, TEXT), (SECTION_PATH, TEXT), (PEER_NAME, TEXT), (PEER_FOLD, TEXT), (PEER_NUMBER, REAL), ("position", INTEGER))
+PEERS_LAYOUT = ((LINE, INTEGER), (ROLE, TEXT), (LABEL, TEXT), (SECTION_FOLD, TEXT), (SECTION_PATH, TEXT), (PEER_NAME, TEXT), (PEER_FOLD, TEXT), (PEER_NUMBER, REAL), (POSITION, INTEGER))
 _STORED = re.compile(r"c(\d+)_[tfndw]")
 
 

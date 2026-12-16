@@ -14,7 +14,7 @@ from engine.program.catalog import Catalog
 from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed, columns_of)
 from engine.program.names import AFTER, ANY, FIRST, DEVIATION, IS, MEDIAN, SAME, ANYWHERE, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, EQ, EVERY, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, NO, OVER, PLUS, STARTS, SUM, TIMES, TIE_DOWN, TIE_UP
 from engine.program.semantics import fold as fold_text
-from engine.program.store import (LABEL, LABEL_LENGTH, LINE, LOOKUP, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, RATES, ROLE, SECTION_FOLD, SECTION_PATH, SECTION_TEXT,
+from engine.program.store import (LABEL, LABEL_LENGTH, LINE, LOOKUP, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, POSITION, RATES, ROLE, SECTION_FOLD, SECTION_PATH, SECTION_TEXT,
                                   day_column, fold_column, number_column, peers_table, position_of, rate_column, rate_day_column, sql_table, table_id_of,
                                   text_column, trail_table, words_column)
 from engine.sheet.names import RECORD
@@ -24,7 +24,6 @@ _FUNCTIONS = {SUM: "SUM", AVG: "AVG", MIN: "MIN", MAX: "MAX", MEDIAN: "MEDIAN", 
 VALUE = "value"
 KEY = "key"
 TIED_LINE = "tied_line"     # the line number a line rank's tied lines are ordered by (execute drops it from the answer)
-POSITION = "position"
 
 
 def _number(column: Col) -> ColumnRef:
@@ -582,10 +581,12 @@ def owed(program: Program, catalog: Catalog) -> dict:
 def _selections(node) -> int:
     """How many parts of ``node`` keep lines by a condition (``where``) or by their place (``taken``): a figure, a
     breakdown, a rank or a listing that reads only some lines, each side of a comparison or calculation counted apart.
-    The lines an anti-join leaves out (``absent``) are its own sheet."""
+    The lines an anti-join leaves out (``absent``) are its own sheet. A longest run keeps no line: its conditions mark
+    the lines of a run among every line, and its sheet heads its figure by them (engine/deterministic/service.py RUN)."""
     from engine.program.language import Agg, Breakdown, Rank, Show
 
-    count = int(isinstance(node, (Agg, Breakdown, Rank, Show)) and (bool(node.where) or getattr(node, "taken", None) is not None))
+    count = int(isinstance(node, (Agg, Breakdown, Rank, Show)) and (bool(node.where) or getattr(node, "taken", None) is not None)
+                and not (isinstance(node, Agg) and node.function == LONGEST_RUN))
     if is_dataclass(node):
         for field in fields(node):
             if field.name not in ("where", "absent", "taken"):

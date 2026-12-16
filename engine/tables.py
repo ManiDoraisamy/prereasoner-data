@@ -814,19 +814,41 @@ class StoreNames:
     entity's QID is kept."""
 
     # a line's own store columns (engine/program/store.py LINE_LAYOUT) and the row id SQLite gives each line
-    _LINE = {"_line": "line", "_role": "line kind", "_label": "line label", "_label_len": "line label length",
+    # a line's place reads "row position", as a filter on it does ("row position > 3"): an anchored reading's step read
+    # "where line > line" (the census of the program forms' sheets, 2026-12-16)
+    _LINE = {"_line": "row position", "_role": "line kind", "_label": "line label", "_label_len": "line label length",
              "_section": "section", "_section_text": "section", "_section_path": "section path", "rowid": "row"}
+    # a table's melted view (engine/program/store.py peers_table), one row per line and column: its sheet shows the
+    # column each cell is under and the cell; the cell's text and the column's place are the store's, as a line's own
+    # columns are. A peer rank's sheets showed `_t0_peers_` and "_role = 'record'" (the census of the program forms'
+    # sheets, 2026-12-16)
+    PEERS = {"_name": "column", "_n": "cell", "_f": "cell text", "position": "column place"}
+    PEERS_SHOWN = ("_name", "_n")
 
     def __init__(self, catalog):
         self.catalog = catalog
 
     def _held(self, table: str):
-        from engine.program.store import table_id_of, trail_of
+        from engine.program.store import peers_of, table_id_of, trail_of
 
         if not table.startswith("_"):
             return None
         side = trail_of(table)
-        return self.catalog.by_id.get(side[0] if side is not None else table_id_of(table))
+        return self.catalog.by_id.get(side[0] if side is not None else peers_of(table) or table_id_of(table))
+
+    def _own(self, table: str) -> dict[str, str]:
+        """{a column store table ``table`` holds of each line, not of a position -> its name}: a line's own columns,
+        and on a melted view each cell's column and the cell (PEERS)."""
+        from engine.program.store import peers_of
+
+        return {**self._LINE, **self.PEERS} if peers_of(table) else self._LINE
+
+    def peer_column(self, table: str, position: int) -> str | None:
+        """The column at ``position`` of the table melted view ``table`` holds the cells of, as its cells name it."""
+        from engine.program.store import peers_of
+
+        held = self._held(table) if peers_of(table) else None
+        return held.column_name(position) if held is not None and 0 <= position < len(held.table.columns) else None
 
     def _rate(self, table: str, column: str):
         """(converted position, "rate" or "day", Rates) of a trail rates table's column, else None."""
@@ -878,10 +900,15 @@ class StoreNames:
         rate = self._rate(table, column)
         if rate is not None:
             return self._rate_name(held, *rate)
+        from engine.program.store import words_column
+
         position = position_of(column)
         if position is None or position >= len(held.table.columns):
-            return self._LINE.get(column, column)
-        return self._named(held, position, self._keyed(table), self._restated(table, held, position))[1]
+            return self._own(table).get(column, column)
+        named = self._named(held, position, self._keyed(table), self._restated(table, held, position))[1]
+        # a prose column's number of words is a figure of its own, named as the Result names it (output.py): a Words
+        # rank's sheet headed the count 7 "Notes" (the census of the program forms' sheets, 2026-12-16)
+        return f"number of words of {named}" if column == words_column(position) else named
 
     def _rate_name(self, held, position: int, part: str, read) -> str:
         name = held.column_name(position)
@@ -890,7 +917,7 @@ class StoreNames:
     def provenance(self, table: str, column: str) -> dict | None:
         """The badge of ``column`` (engine/provenance.py's record), or None for a table or column that is no store's."""
         from engine.program.language import Col
-        from engine.program.store import position_of
+        from engine.program.store import position_of, words_column
 
         held = self._held(table)
         if held is None:
@@ -906,11 +933,17 @@ class StoreNames:
                     "operation": "knowledgebase lookup"}
         position = position_of(column)
         if position is None or position >= len(held.table.columns):
-            if column not in self._LINE:
+            own = self._own(table)
+            if column not in own:
                 return None
-            return {"kind": "derived", "source": "Prereasoner", "column": self._LINE[column], "operation": "line"}
+            # a melted view's cells are badged as such, headed by their name as a line's own columns are
+            # (web/public/lib/workbook.js splitCol, tests/test_datasets.py _header)
+            return {"kind": "derived", "source": "Prereasoner", "column": own[column],
+                    "operation": "line" if column in self._LINE else "cells"}
         restated = self._restated(table, held, position)
         tab, name = self._named(held, position, self._keyed(table), restated)
+        if column == words_column(position):     # counted from the upload's cells, not one of them
+            return {"kind": "derived", "source": "Prereasoner", "column": self.column(table, column), "operation": "words"}
         if not self.catalog.reached(Col(held.id, position)) or restated is not None:
             # a column a key's side restates is the other table's own column, its cells the upload's: never the
             # conversion or the lookup of the column it restates
@@ -923,9 +956,11 @@ class StoreNames:
 
     def value(self, table: str, column: str, value):
         """``value`` of ``column`` as the sheet writes it: a fold in its spelling, any other cell as it is."""
-        from engine.program.store import LABEL, fold_column, position_of
+        from engine.program.store import LABEL, LINE, fold_column, position_of
 
         held = self._held(table)
+        if held is not None and column == LINE and isinstance(value, int) and not isinstance(value, bool):
+            return value + 1     # a line's place as a filter on it reads it ("row position > 3"), counted from 1
         if held is not None and column == LABEL and isinstance(value, str) and value:
             return next((line.label for line, folded in zip(held.lines, held.label_folds) if folded == value), value)
         position = position_of(column)
@@ -947,10 +982,12 @@ class StoreNames:
         return held.tab
 
     def line_column(self, table: str, column: str) -> bool:
-        """Whether ``column`` of store table ``table`` is a line's own (its role, label, place or row id)."""
+        """Whether ``column`` of store table ``table`` is a line's own (its role, label, place or row id), or on a
+        melted view a cell's text or its column's place: the store's, which no sheet shows."""
         from engine.program.store import position_of
 
-        return self._held(table) is not None and position_of(column) is None and column in self._LINE
+        return (self._held(table) is not None and position_of(column) is None and column in self._own(table)
+                and column not in self.PEERS_SHOWN)
 
     def reading(self, table: str, column: str) -> str | None:
         """What a cell must be for ``column`` of store table ``table`` to hold a value, where that column is a typed
@@ -958,11 +995,13 @@ class StoreNames:
         number ("n/a", "Paris") is as absent from the number reading as a blank, so a test of it is no test of
         emptiness (the Accuracy review, 2026-12-15: IsNumber(City) was labelled "City is not empty" and kept no line
         of a filled column). None for any other column: its text or fold is absent only where the cell is blank."""
-        from engine.program.store import day_column, number_column, position_of
+        from engine.program.store import PEER_NUMBER, day_column, number_column, peers_of, position_of
 
         position = position_of(column)
-        if self._held(table) is None or position is None:
+        if self._held(table) is None:
             return None
+        if position is None:     # a melted view's cell holds a number only where the cell is one
+            return "a number" if column == PEER_NUMBER and peers_of(table) else None
         return {number_column(position): "a number", day_column(position): "a date"}.get(column)
 
     def role_column(self, table: str, column: str) -> bool:
@@ -1024,7 +1063,7 @@ class StoreNames:
         place, its row id) are the store's and not shown (docs/SHEETS_AS_REASONING.md: the owner's "what is this
         stupid line kind and rows?", 2026-12-15). A column no store holds (a figure a calculation adds) follows them, as
         the stage has it."""
-        from engine.program.store import position_of, text_column
+        from engine.program.store import peers_of, position_of, text_column
 
         order = {}
         tables = []
@@ -1053,6 +1092,9 @@ class StoreNames:
                 order[column] = (tables.index(held.id), self._converted_at(held, rate[0]), 1, rate[0], 0 if rate[1] == "rate" else 1)
                 continue
             position = position_of(name)
+            if name in self.PEERS_SHOWN and peers_of(table):
+                order[column] = (tables.index(held.id), -len(self.PEERS_SHOWN) + self.PEERS_SHOWN.index(name), 0, 0, 0, 0)
+                continue                                  # a melted cell: its column, then the cell, before the line's
             if position is None or position >= len(held.table.columns):
                 continue                                  # a line's own column
             if name != text_column(position) and (held.id, position) in texts:

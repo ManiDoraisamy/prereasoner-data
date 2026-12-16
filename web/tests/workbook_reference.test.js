@@ -438,6 +438,17 @@ const checks = `
       if (!store.includes(shown)) throw new Error('a store column was not named from its provenance: ' + shown + ' in ' + store);
     if (store.includes('>c3_f<') || store.includes('>_role<') || store.includes('_t0</span>'))
       throw new Error('a store column kept its store name: ' + store);
+    // Any store column the engine computes reads the name its badge gives: a melted view's cell and the column it is
+    // under, a prose column's number of words (the census of the program forms' sheets, 2026-12-16: a peer rank's sheet
+    // read "_t0_peers_ n").
+    const melted = renderGrid({id: 'v2', cls: 'deriv', cols: ['_t0_peers___name', '_t0_peers___n', '_t0__c6_w'],
+      rows: [['Score', 7, 5]],
+      columnProvenance: [{kind: 'derived', source: 'Prereasoner', column: 'column', operation: 'cells'},
+        {kind: 'derived', source: 'Prereasoner', column: 'cell', operation: 'cells'},
+        {kind: 'derived', source: 'Prereasoner', column: 'number of words of Notes', operation: 'words'}]});
+    for (const shown of ['>column<', '>cell<', '>number of words of Notes<'])
+      if (!melted.includes(shown)) throw new Error('a computed store column was not named from its provenance: ' + shown + ' in ' + melted);
+    if (/_t0_peers_|>name<|>n<|c6_w/.test(melted)) throw new Error('a computed store column kept its store name: ' + melted);
 
     // A turn across its HTTP attempts (the 2026-12-15 review): one trace id and one subscription shared by the first
     // request and the one after a 409 failed the turn on the first attempt's error, and took any late event of a retired
