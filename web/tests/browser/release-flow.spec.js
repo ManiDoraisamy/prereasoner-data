@@ -1049,6 +1049,48 @@ for(const arrival of ['address','Back','reload'])test('a conversation asked afte
   await expect(changed.locator('#syncstate')).toHaveAttribute('aria-label','Answer is stale. Recalculate');
 });
 
+// An edit of a source cell wrote "stale" into the record that holds the store's word on the answer, and its undo
+// cleared only the page's own sign of the edit: an edit undone left "Answer is stale. Recalculate" (the thirteenth outside
+// review, 2026-12-17). An edit is the page's own fact; the store's word stands under it.
+async function editSource(page,value){
+  const sid=await page.evaluate(()=>BOOK.find(s=>s.cls==='input').id);
+  await page.evaluate(id=>pick(id),sid);
+  await page.locator(`#sheetcard td.wbc[data-sid="${sid}"][data-r="0"][data-c="0"]`).click();
+  await page.keyboard.type(value);
+  await page.keyboard.press('Enter');
+  return sid;
+}
+for(const [id,stored] of [[OPENED,'current'],[CHANGED,'stale']])test('a source edit undone leaves the store\'s word on the answer: '+stored,async({page})=>{
+  await mockAuth(page);
+  await storedConversations(page);
+  await page.goto('/reason/'+id);
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  const sync=page.locator('#syncstate'),stale=stored==='stale';
+  if(stale)await expect(sync).toHaveClass(/stale/); else await expect(sync).not.toHaveClass(/stale/);
+  const stored0=await page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]));
+  const sid=await editSource(page,'99');
+  await expect(page.locator(`#sheetcard td.wbc[data-sid="${sid}"][data-r="0"][data-c="0"]`)).toHaveText('99');
+  await expect(sync).toHaveClass(/stale/);
+  await expect(sync).toHaveAttribute('aria-label','Answer is stale. Recalculate');
+  await page.keyboard.press('Control+z');
+  await expect(page.locator(`#sheetcard td.wbc[data-sid="${sid}"][data-r="0"][data-c="0"]`)).toHaveText(stored0);
+  if(stale){
+    await expect(sync).toHaveClass(/stale/);
+    await expect(sync).toHaveAttribute('aria-label','Answer is stale. Recalculate');
+  }else{
+    await expect(sync).not.toHaveClass(/stale/);
+  }
+  // An edit not yet sent is the page's alone: a reload shows the sheets as the conversation stores them, and the
+  // store's word on its answer.
+  await editSource(page,'77');
+  await expect(sync).toHaveClass(/stale/);
+  await page.reload();
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  const after=await page.evaluate(()=>({first:String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0])}));
+  expect(after.first).toBe(stored0);
+  if(stale)await expect(sync).toHaveClass(/stale/); else await expect(sync).not.toHaveClass(/stale/);
+});
+
 // Owner, 2026-11-27: "never ever wait for neon to show engine's answer. Always show engine's answer immediately ... and
 // show only icons ... And the icon can change into retry loading for errors like Very likely Wrong". The engine's
 // answer and its mark are on screen at once and the question box is open; the retry of an answer served very likely

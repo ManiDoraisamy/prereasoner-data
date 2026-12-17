@@ -876,15 +876,18 @@ function seedInputs(){
    + master data are editable; the rest read-only. */
 function cellEl(sid,r,c){ return document.querySelector('#sheetcard td.wbc[data-sid="'+sid+'"][data-r="'+r+'"][data-c="'+c+'"]'); }
 function sheetEditable(sid){ const sh=BOOK.find(s=>s.id===sid); return !!(sh&&(sh.cls==='input'||sh.cls==='master')); }   // read-only sheets navigate + copy, but never edit
-function markDirtySheet(sh){ if(!sh)return; if(sh.cls==='input'){ if(!EDITED){ EDITED=true; showRecalc(true); } } else if(sh.cls==='master'){
+function markDirtySheet(sh){ if(!sh)return; if(sh.cls==='input'){ if(!EDITED){ EDITED=true; renderSourceStatus(); } } else if(sh.cls==='master'){
   sh.dirty=true; const b=document.querySelector('.msave'); if(b)b.classList.add('dirty'); saveConvState(); } }
 function lastDataRow(sh){ return Math.max(0,(sh.rows||[]).length-1); }   // ranges/fills stop here; the trailing "new record" row is never multi-selected
 function cellVal(sh,r,c){ return (sh.rows[r]&&sh.rows[r][c]!=null)?sh.rows[r][c]:''; }
 // The Recalculate bar reflects whether input data differs from what was last computed. markDirtySheet sets it on a
-// forward edit; refreshDirty recomputes it after undo/redo so returning to the pristine baseline clears the nag.
+// forward edit; refreshDirty recomputes it after undo/redo so returning to the pristine baseline clears the nag. An edit
+// is the page's own fact (EDITED), never written into the store's word on the answer (the source record's `stale`,
+// workbook-conversations.js storeSaysStale): an edit wrote stale there, and its undo left "Answer is stale" (the
+// thirteenth outside review, 2026-12-17).
 function inputSig(sh){ return JSON.stringify([sh.cols||[], sh.rows||[]]); }   // boundary-unambiguous signature for the dirty check
 function stampBaseline(){ BOOK.forEach(s=>{ if(s.cls==='input') s._base=inputSig(s); }); }
-function refreshDirty(){ const inputs=BOOK.filter(s=>s.cls==='input'); if(inputs.length&&inputs.every(s=>s._base!=null)){ const ch=inputs.some(s=>inputSig(s)!==s._base); EDITED=ch; showRecalc(ch); } }
+function refreshDirty(){ const inputs=BOOK.filter(s=>s.cls==='input'); if(inputs.length&&inputs.every(s=>s._base!=null)){ const ch=inputs.some(s=>inputSig(s)!==s._base); EDITED=ch; renderSourceStatus(); } }
 function selRect(){ if(!SEL)return null; const a=(ANCH&&ANCH.sid===SEL.sid)?ANCH:SEL;   // the normalized selection rectangle on SEL's sheet
   return {sid:SEL.sid, r0:Math.min(SEL.r,a.r), r1:Math.max(SEL.r,a.r), c0:Math.min(SEL.c,a.c), c1:Math.max(SEL.c,a.c)}; }
 function applySelHi(){                                        // repaint the highlight in place (no full re-render) — for fast arrow/drag select
@@ -1074,7 +1077,6 @@ function syncInputsToSheets(){                                // serialize edite
     SHEETS[s.si].data=[s.cols.map(csvCell).join(',')].concat((s.rows||[]).map(r=>r.map(csvCell).join(','))).join('\n'); });
   SHEET_HANDOFF.put(SS.TABLES, SHEETS).catch(()=>{});
 }
-function showRecalc(on){ if(on){const info=sourceStatusInfo();info.stale=true;writeSourceInfo(info);} renderSourceStatus(); }
 function recalc(){                                            // re-run the last question on the edited data (auto-composed; no retyping)
   if(!SETTLED&&!FAILMSG) return;                             // one run at a time
   syncInputsToSheets();                                      // serialize the edits INTO SHEETS before the run (recalc clears EDITED, so startTurn can't)
@@ -1240,7 +1242,7 @@ function runProposed(){ if(!CONVPROP)return; const p=CONVPROP; archiveTurn(); qu
 async function startTurn(){
   const myRun=++RUN, turnKey=TURN_KEY; READ_AS=null;   // every request of the turn names it by one key
   const live=()=>RUN===myRun&&!SETTLED;
-  LASTQ=question; if(EDITED){ syncInputsToSheets(); EDITED=false; showRecalc(false); } stampBaseline();   // pick up any input-cell edits; re-baseline what we're about to compute
+  LASTQ=question; if(EDITED){ syncInputsToSheets(); EDITED=false; renderSourceStatus(); } stampBaseline();   // pick up any input-cell edits; re-baseline what we're about to compute
   let token;
   try{ token=await window.ensureToken(); }
   catch(e){ if(RUN===myRun) fail('sign-in required to run on your data: '+(e&&e.message||e)); return; }
@@ -1444,7 +1446,7 @@ async function startRun(){
   if(ORCH) return startTurn();                                // orchestrated front door; ?chat=0 falls through to the direct path below, which uses no external LLM
   const myRun=++RUN; READ_AS=null;                           // supersede guard: an old run's async callbacks must not paint
   const live=()=>RUN===myRun&&!SETTLED;
-  LASTQ=question; if(EDITED){ syncInputsToSheets(); EDITED=false; showRecalc(false); } stampBaseline();   // pick up any input-cell edits; re-baseline what we're about to compute
+  LASTQ=question; if(EDITED){ syncInputsToSheets(); EDITED=false; renderSourceStatus(); } stampBaseline();   // pick up any input-cell edits; re-baseline what we're about to compute
   let token;
   try{ token=await window.ensureToken(); }
   catch(e){ if(RUN===myRun) fail('sign-in required to run on your data: '+(e&&e.message||e)); return; }
