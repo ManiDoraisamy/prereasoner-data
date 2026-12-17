@@ -596,16 +596,24 @@ def _turn_check(engines: list[dict[str, Any]]) -> dict[str, Any] | None:
     return next((engine["check"] for engine in reversed(engines) if isinstance(engine.get("check"), dict)), None)
 
 
+def _turn_version(engines: list[dict[str, Any]]) -> int | None:
+    """The version of the sheets the answer read (engine/server.py ``dataset_version``): the last engine call's that
+    has one, the call whose answer the person was shown."""
+    return next((engine["dataset_version"] for engine in reversed(engines)
+                 if type(engine.get("dataset_version")) is int), None)
+
+
 def settled_turn(message: str, result: dict[str, Any]) -> dict[str, Any]:
     """The turn the engine keeps (engine/conversations.py TurnStore) from what ``run_chat`` returned: the person's
     words, the reply they were shown, how the turn ended (answered, clarified, failed, or chat: no engine call), the
-    analysis its answer opened, as the web client notes it (the last engine call's), and the answer's mark."""
+    analysis its answer opened, as the web client notes it (the last engine call's), the answer's mark, and the version
+    of the sheets the answer read (which decides whether it is stale: engine/conversations.py _answer_stale)."""
     engines = _turn_engines(result)
     status = _TURN_ENDS.get(engines[-1].get("status"), "failed") if engines else "chat"
     analysis = next((engine["analysis"] for engine in reversed(engines) if isinstance(engine.get("analysis"), dict)),
                     None) if status == "answered" else None
     return {"question": message, "status": status, "reply": str(result.get("reply") or ""), "analysis": analysis,
-            "check": _turn_check(engines)}
+            "check": _turn_check(engines), "dataset_version": _turn_version(engines) if status == "answered" else None}
 
 
 def retried_turn(result: dict[str, Any]) -> dict[str, Any] | None:
@@ -618,8 +626,12 @@ def retried_turn(result: dict[str, Any]) -> dict[str, Any] | None:
     last = engines[-1] if engines else {}
     calls = [{name: trace[name] for name in ("jobId", "question", "read_as") if isinstance(trace.get(name), str)}
              for trace in traces]
-    return {"reply": str(result["reply"]), "check": _turn_check(engines),
-            "analysis": last.get("analysis") if isinstance(last.get("analysis"), dict) else None, "calls": calls}
+    retry = {"reply": str(result["reply"]), "check": _turn_check(engines),
+             "analysis": last.get("analysis") if isinstance(last.get("analysis"), dict) else None, "calls": calls}
+    version = _turn_version(engines)
+    if version is not None:
+        retry["dataset_version"] = version
+    return retry
 
 
 def engine_job_id(turn_id: str | None, run: str, call: int) -> str:
@@ -724,7 +736,7 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
         if conv:
             catalog = await engine_client.call_analysis_catalog(
                 conv, base_url=engine_base_url, token=bearer_token,
-                request_id=turn_id, client=http,
+                request_id=turn_id, client=http, source_hash=source_hash,
             )
             if catalog is None:
                 raise engine_client.EngineStatusError(503, "analysis catalog unavailable")

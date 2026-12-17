@@ -382,7 +382,7 @@ const accountWrap=document.getElementById('accountwrap'),accountBtn=document.get
 function closeAccount(){accountMenu.classList.remove('open');accountBtn.setAttribute('aria-expanded','false');}
 accountBtn.addEventListener('click',event=>{event.stopPropagation();const open=accountMenu.classList.toggle('open');accountBtn.setAttribute('aria-expanded',open?'true':'false');});
 document.addEventListener('click',closeAccount);
-document.getElementById('signoutbtn').addEventListener('click',async()=>{await signOutUser();location.reload();});
+document.getElementById('signoutbtn').addEventListener('click',async()=>{await forgetInputEdits();await signOutUser();location.reload();});
 // Signed in: the rail IS the signed-in state, so the badge is redundant — drop it and show
 // the user's conversations instead. Rendering reuses the /reason drawer's list.
 function showSignedIn(user){

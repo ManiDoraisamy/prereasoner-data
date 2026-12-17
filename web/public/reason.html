@@ -67,7 +67,7 @@ function showAccount(user){
   btn.onclick=event=>{event.stopPropagation();const open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');};
   document.addEventListener('click',()=>{menu.classList.remove('open');btn.setAttribute('aria-expanded','false');});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
-  document.getElementById('signoutbtn').onclick=async()=>{await signOutUser();location.href='/';};
+  document.getElementById('signoutbtn').onclick=async()=>{await forgetInputEdits();await signOutUser();location.href='/';};
   const drawerUser=document.getElementById('draweruser');drawerUser.textContent='';
   const avatar=document.createElement('span');avatar.className='railav';avatar.textContent=name.slice(0,1).toUpperCase();
   const who=document.createElement('span');who.className='railwho';who.textContent=name;who.title=user.email||name;

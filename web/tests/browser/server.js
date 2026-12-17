@@ -30,6 +30,16 @@ function stateOf(req){
 function sourceHash(tables){
   return crypto.createHash('sha256').update(JSON.stringify((tables||[]).map(t=>[t.name,t.data]))).digest('hex');
 }
+// The stored orders of one city, as the engine's filter reads them from the sheets the conversation stores.
+function csvRow(line){ const cells=[]; let cell='',quoted=false;
+  for(const ch of line){ if(ch==='"')quoted=!quoted; else if(ch===','&&!quoted){ cells.push(cell); cell=''; } else cell+=ch; }
+  cells.push(cell); return cells; }
+function storedOrdersOf(tables,city){
+  const lines=String((tables.find(t=>t.name==='orders')||{}).data||'').split('\n').filter(Boolean);
+  const columns=csvRow(lines[0]), at=columns.indexOf('city');
+  return {name:'paris_orders',logical_name:'paris_orders',op:'filter',label:'paris orders',
+    sql:`SELECT * FROM orders WHERE city = '${city}'`,columns,rows:lines.slice(1).map(csvRow).filter(r=>r[at]===city)};
+}
 function refusedSource(state,body){
   if(Array.isArray(body.tables))return null;      // an MCP client may still send its tables
   if(!body.source_hash||!body.conversation_id)return {status:400,body:{error:'need tables or conversation_id + source_hash'}};
@@ -149,10 +159,20 @@ const server=http.createServer(async(req,res)=>{
   const state=stateful?stateOf(req):null;
   if(stateful&&!state)return send(res,400,{error:'no '+STATE_COOKIE+' cookie: import test from web/tests/browser/fixtures.js'});
   if(url.pathname==='/__state'){
-    // A test replaces the stored snapshot, as another tab or device uploading changed sheets would.
-    if(req.method==='POST'&&(await readJson(req)).replaceSource&&state.source)state.source.hash=sourceHash([{name:'elsewhere',data:String(Date.now())}]);
+    // A test replaces the stored snapshot, as another tab or device uploading changed sheets would (with `tables`, the
+    // sheets it stored); `stale` is the store's word on the answer shown; `serveStore` answers GET /api/conversation;
+    // `filterFromStore` adds to the Paris answer the stored orders of Paris, as the engine reads them; `moveEveryAsk`
+    // has a third tab sync changed sheets before every question reaches the store.
+    if(req.method==='POST'){ const order=await readJson(req);
+      if(order.replaceSource&&state.source){ const tables=order.replaceSource.tables||[{name:'elsewhere',data:String(Date.now())}];
+        state.source={hash:sourceHash(tables),version:state.source.version+1,tables}; }
+      if(typeof order.stale==='boolean')state.stale=order.stale;
+      if(order.serveStore)state.serveStore=true;
+      if(order.filterFromStore)state.filterFromStore=true;
+      if(order.moveEveryAsk)state.moveEveryAsk=true; }
     return send(res,200,{deleted:state.deleted,requestCount:state.requestCount,syncCount:state.syncCount,...(state.savedTurns?{savedTurns:state.savedTurns}:{}),
-      kept:state.kept||[],chatKeys:state.chatKeys||[]});
+      kept:state.kept||[],chatKeys:state.chatKeys||[],storeReads:state.storeReads||0,reads:state.reads||[],
+      source:state.source?{hash:state.source.hash,version:state.source.version,tables:state.source.tables||null}:null});
   }
   if(req.method==='POST'&&url.pathname==='/api/conversation/sync'){
     const body=await readJson(req);
@@ -160,7 +180,7 @@ const server=http.createServer(async(req,res)=>{
     if(body.id&&body.id!==conversation)return send(res,404,{error:'conversation not found'});
     const hash=sourceHash(body.tables),changed=!state.source||state.source.hash!==hash;
     state.syncCount+=1;
-    state.source={hash,version:(state.source?state.source.version:0)+(changed?1:0)};
+    state.source={hash,version:(state.source?state.source.version:0)+(changed?1:0),tables:body.tables};
     return send(res,200,{conversation_id:conversation,changed,source_hash:hash,dataset_version:state.source.version});
   }
   if(req.method==='GET'&&url.pathname==='/api/reason')return send(res,200,{ok:true});
@@ -177,9 +197,15 @@ const server=http.createServer(async(req,res)=>{
     const body=await readJson(req);state.requestCount+=1;
     (state.chatKeys=state.chatKeys||[]).push(body.turnKey||null);   // each attempt's key, a refused one's too
     if(req.headers.authorization!=='Bearer local-dev')return send(res,401,{error:'sign in required'});
+    if(state.moveEveryAsk&&state.source){ const n=state.moves=(state.moves||0)+1;
+      const tables=(state.source.tables||[]).map(t=>t.name==='orders'?{...t,data:t.data.replace(/,GBP,\d+\n/,`,GBP,${300+n}\n`)}:t);
+      state.source={hash:sourceHash(tables),version:state.source.version+1,tables}; }
     const refused=refusedSource(state,body);if(refused)return send(res,refused.status,refused.body);
+    state.stale=false;                                // the answer read the sheets the conversation stores
+    (state.reads=state.reads||[]).push(state.source?state.source.hash:null);   // the stored snapshot the answer read
     const analysis=analysisFor(body.message||''); const raw=answer(body.message||'',analysis);
     raw.execution=executionFor(body.use);
+    if(state.filterFromStore&&/paris/i.test(body.message||'')&&state.source)raw.views=[storedOrdersOf(state.source.tables,'Paris')].concat(raw.views||[]);
     state.revisions.set(analysis.analysis_id+':'+analysis.revision,raw);
     const reply=/not buying|never bought/i.test(body.message||'')
       ?'Found 3 promotion gaps for the top customers and products.'
@@ -210,13 +236,22 @@ const server=http.createServer(async(req,res)=>{
     if(req.headers.authorization!=='Bearer local-dev')return send(res,401,{error:'sign in required'});
     const id=url.searchParams.get('id');
     if(id!==conversation||state.deleted)return send(res,404,{error:'conversation not found'});
-    return send(res,200,{conversation_id:id,turns:state.kept||[]});
+    return send(res,200,{conversation_id:id,turns:state.kept||[],source_hash:state.source?state.source.hash:'',stale:!!state.stale});
+  }
+  // The conversation as the store holds it (engine/conversations.py get_conversation), for the tests that read it.
+  if(req.method==='GET'&&url.pathname==='/api/conversation'&&state.serveStore){
+    if(req.headers.authorization!=='Bearer local-dev')return send(res,401,{error:'sign in required'});
+    const id=url.searchParams.get('id');
+    if(id!==conversation||state.deleted||!state.source)return send(res,404,{error:'conversation not found'});
+    state.storeReads=(state.storeReads||0)+1;
+    return send(res,200,{conversation_id:id,question:'total amount',tables:state.source.tables||[],source_hash:state.source.hash,
+      dataset_version:state.source.version,turns:state.kept||[],state:state.saved||null,stale:!!state.stale});
   }
   if(req.method==='GET'&&url.pathname==='/api/conversations')return send(res,200,{conversations:state.deleted?[]:[
     {id:conversation,question:'total amount',ts:'2026-09-05T12:00:00Z'}]});
   if(req.method==='POST'&&url.pathname==='/api/conversation/state'){
-    const body=await readJson(req);state.savedTurns=((body.state||{}).turns||[]).map(turn=>turn.q);
-    return send(res,200,{saved:conversation});
+    const body=await readJson(req);state.savedTurns=((body.state||{}).turns||[]).map(turn=>turn.q);state.saved=body.state||null;
+    return send(res,200,{saved:conversation,stale:!!state.stale});
   }
   if(req.method==='POST'&&url.pathname==='/api/conversation/delete'){
     const body=await readJson(req);state.deleted=body.id===conversation;return send(res,200,{deleted:body.id});

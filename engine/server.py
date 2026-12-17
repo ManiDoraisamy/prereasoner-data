@@ -10,10 +10,12 @@
   POST /api/dimension — the stateless SQL datatype readout of one table (engine/dimension.py; no Postgres, auth required).
   GET  /api/conversations       — the signed-in user's conversations (drawer list; ownership-scoped).
   GET  /api/conversation?id=…   — one conversation's opening prompt + stored tables + kept turns (re-open).
-  GET  /api/conversation/turns?id=… — the turns the server kept for one chat (engine/conversations.py TurnStore).
+  GET  /api/conversation/turns?id=… — the turns the server kept for one chat (engine/conversations.py TurnStore), with the
+       stored sheets' hash and whether the answer shown is stale.
   POST /api/conversation/turn   — keep one settled turn, or its retry's outcome (the chat service, as a turn settles).
   POST /api/spreadsheet/conversation/{restore,state,clear} — restore one Google Sheet's active sidebar.
-  GET  /api/analyses?conversation_id=… — the conversation's engine-owned analysis catalog.
+  GET  /api/analyses?conversation_id=…[&source_hash=…] — the conversation's engine-owned analysis catalog;
+       a named snapshot the conversation no longer stores is refused with 409 and the stored hash.
   GET  /api/analysis?conversation_id=…&analysis_id=…&revision=… — one immutable workbook revision.
   GET  /healthz — liveness (+ model load state); /api/healthz = same (GFE reserves /healthz on run.app).
 
@@ -382,7 +384,7 @@ class H(BaseHTTPRequestHandler):
             cid = (qs.get("id") or [""])[0]
             try:
                 if path == "/api/conversation/turns":
-                    self._send(200, json_dumps({"conversation_id": cid, "turns": TURNS.turns(sub, cid)})); return
+                    self._send(200, json_dumps({"conversation_id": cid, **TURNS.turns(sub, cid)})); return
                 self._send(200, json_dumps(get_conversation(sub, cid)))
             except NotOwned:
                 self._send(404, json_dumps({"error": "conversation not found"}))   # not yours OR absent
@@ -398,6 +400,15 @@ class H(BaseHTTPRequestHandler):
                 self._send(401, json_dumps({"error": "sign in required"})); return
             conversation_id = (qs.get("conversation_id") or [""])[0]
             if path == "/api/analyses":
+                named = (qs.get("source_hash") or [""])[0]
+                if named:
+                    # The chat names the snapshot its turn asks on, which it may hold from its own cache: a snapshot
+                    # replaced since answers 409 here, before the turn reads anything (mcp_server/engine_client.py
+                    # call_analysis_catalog).
+                    try:
+                        stored_source(sub, conversation_id, named, tables=False)
+                    except SourceChanged as exc:
+                        self._send(409, json_dumps({"error": str(exc), "source_hash": exc.source_hash})); return
                 self._send(200, json_dumps({
                     "analyses": list_analyses(sub, conversation_id),
                 }, default=_json_safe)); return
@@ -1087,6 +1098,12 @@ class H(BaseHTTPRequestHandler):
                 if enrichment.warnings:
                     res.setdefault("warnings", []).extend(enrichment.warnings)
             if analysis is not None:
+                if isinstance(res, dict):
+                    # The version of the sheets this request read (begin_analysis read it with the source hash the
+                    # request named, under the conversation's lock): an answer carries it whether or not its workbook
+                    # is saved, and so does a retry that found the sheets cannot answer; its kept turn decides on it
+                    # whether the answer is stale (engine/conversations.py _answer_stale).
+                    res["dataset_version"] = analysis["dataset_version"]
                 if isinstance(res, dict) and res.get("result") is not None \
                         and not res.get("clarify") and not res.get("error"):
                     res = decorate_analysis_response(res, analysis)

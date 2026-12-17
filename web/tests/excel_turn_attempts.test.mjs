@@ -45,24 +45,29 @@ const OUTCOMES = {
   'network none': {status: 'network', trace: 'none'}
 };
 
+// The live workbook the pane reads before each question; the store's hash moves when it is uploaded.
+const LIVE = [{name: 'Sales', data: 'region,amount\nFrance,1240\n'}];
+
 async function turn(steps) {
   let id = 0, at = 0;
-  const calls = [], listeners = new Map(), late = [];
+  const calls = [], listeners = new Map(), late = [], synced = [], bodies = [];
   const state = {restored: true, conversationId: 'cid', sourceHash: 'src', syncedFingerprint: 'ok', turns: [], history: []};
   const push = (tid, data) => { const listen = listeners.get(tid); if (listen) listen({val: () => data}); };
   const renderer = {};
   const context = {
     state, auth: {currentUser: {uid: 'user'}}, database: {}, ref: (_db, where) => where.split('/').pop(),
     onValue: (where, callback) => { listeners.set(where, callback); return () => listeners.delete(where); },
-    crypto: {randomUUID: () => `t-${++id}`}, currentWorkbook: async () => ({tables: [], name: 'Book'}),
+    crypto: {randomUUID: () => `t-${++id}`}, currentWorkbook: async () => ({tables: LIVE, name: 'Book'}),
     $: () => ({value: '', textContent: ''}), setBusy: () => {}, renderTurns: () => {}, refreshSuggestions: () => {},
-    readActiveSheet: async () => 'Sales', fingerprint: async () => 'ok', syncWorkbook: async () => { state.sourceHash = 'new'; },
+    readActiveSheet: async () => 'Sales', fingerprint: async () => 'ok',
+    syncWorkbook: async (_question, tables) => { synced.push(tables); state.sourceHash = 'new'; },
     token: async () => 'token', mapReasoning: () => [], persist: async () => {}, notice: () => {}, retryTurn: () => {},
     setTimeout, clearTimeout, traceStart, streamResponse, finishFromTrace, requestBody, renderer,
     fetch: async (_path, request) => {
       const step = OUTCOMES[steps[at++]];
       const tid = JSON.parse(request.body).turnId;
       calls.push(tid);
+      bodies.push(JSON.parse(request.body));
       if (step.trace !== 'none') push(tid, {status: 'running'});
       if (step.trace === 'refused') push(tid, {status: 'error', error: 'the stored workbook was replaced'});
       if (step.trace === 'http') push(tid, {status: 'done', reply: 'http success'});
@@ -84,7 +89,7 @@ async function turn(steps) {
   for (const event of late.splice(0)) event();
   await asked;
   await pause(60);
-  return {state, calls, listening: listeners.size};
+  return {state, calls, listening: listeners.size, synced, bodies};
 }
 
 let cases = 0;
@@ -120,5 +125,16 @@ for (const first of ['409', '503', '504', '429', 'network']) {
     }
     cases++;
   }
+}
+// A client that reads a live workbook asks on the store's copy only while it is the live workbook (the review,
+// 2026-12-17): the web page uploaded the person's own edit over the conversation, so the copy the pane synced is
+// refused (409), and the pane uploads the workbook it reads and asks on it: the answer reads the live workbook.
+{
+  const {state, synced, bodies} = await turn(['409', '200']);
+  assert.equal(bodies[0].source_hash, 'src', 'the first question names the copy the pane synced');
+  assert.deepEqual(synced, [LIVE], 'after the refusal the pane uploads the live workbook, once');
+  assert.equal(bodies[1].source_hash, 'new', 'and asks on it');
+  assert.equal(state.turns.at(-1).reply, 'http success');
+  cases++;
 }
 console.log(`excel turn attempts: ${cases} sequences passed`);

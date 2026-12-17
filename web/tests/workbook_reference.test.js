@@ -44,9 +44,10 @@ const context = {
   document: {getElementById: () => null, querySelector: () => null, querySelectorAll: () => []},
   sessionStorage: {getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key)},
   localStorage: {getItem: key => storage.get('local:' + key) || null, setItem: (key, value) => storage.set('local:' + key, value)},
-  SS: {TABLES: 'tables', Q: 'question', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded'},
+  SS: {TABLES: 'tables', Q: 'question', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded', EDITS: 'edits', EDITS_OF: 'edits_of'},
   // lib/shared.js's handoff, with nothing waiting in IndexedDB (the browser specs cover the large path).
   SHEET_HANDOFF: {waiting: () => false, get: async () => null, put: async () => {}, clear: async () => {}},
+  forgetInputEdits: async () => { storage.delete('edits_of'); },
   API_BASE: '',
   slug: (name, index) => name || ('t' + index),
   parseCSV: () => ({cols: [], rows: []}),
@@ -479,7 +480,7 @@ const checks = `
     // attempt as the turn's. The class: every first status (409, the service's own 503, a gateway's 504 and 429, a
     // network failure) times every second outcome (after a 409 the second request's; otherwise what the trace does).
     {
-      const held = {fetch, fail, markTurnDone, takeBodyReply, uploadedSource, renderRail, setConversation, addCall,
+      const held = {fetch, fail, markTurnDone, takeBodyReply, uploadedSource, storeSource, renderRail, setConversation, addCall,
         setTimeout, randomUUID: crypto.randomUUID, uid: window.__uid, subscribe: window.subscribeTurn,
         traceStart: window.PrereasonerTurnRenderer.TRACE_START_MS, executionRequestFields: typeof executionRequestFields === 'function' ? executionRequestFields : null};
       const OUT = {200: {status: 200, trace: 'http'}, 409: {status: 409, trace: 'refused'},
@@ -494,6 +495,7 @@ const checks = `
       window.PrereasonerTurnRenderer.TRACE_START_MS = 30;
       executionRequestFields = () => ({});
       uploadedSource = async () => ({conversation_id: 'c_' + '1'.repeat(32), source_hash: 'a'.repeat(64)});
+      storeSource = async () => ({conversation_id: 'c_' + '1'.repeat(32), source_hash: 'b'.repeat(64)});   // after a 409: the store's sheets
       renderRail = () => {}; setConversation = () => {}; addCall = () => {};
       window.ensureToken = async () => 'token';
       window.__uid = 'user';
@@ -536,8 +538,11 @@ const checks = `
             const {ids, got} = await runTurn(steps);
             if (new Set(ids).size !== steps.length) throw new Error(label + ': each HTTP attempt has its own trace id: ' + ids);
             if (got.done === 'a retired attempt') throw new Error(label + ": a retired attempt's trace answered the turn");
-            const service = steps.length === 2 && steps[1] === '409' || last.status === 503;
-            if (service) {
+            const service = last.status === 503;
+            if (steps.length === 2 && steps[1] === '409') {
+              // asked once more only: refused again, the turn ends with the page's own word, never the service's
+              if (got.fail !== SHEETS_KEPT_CHANGING || 'done' in got) throw new Error(label + ': the page ends it: ' + JSON.stringify(got));
+            } else if (service) {
               if (!(typeof got.done === 'string' && got.done.startsWith('⚠')) || 'fail' in got) throw new Error(label + ': the service error ends it: ' + JSON.stringify(got));
             } else if (last.trace === 'http' || last.trace === 'late') {
               const want = last.trace === 'http' ? 'http success' : 'late success';
@@ -549,7 +554,7 @@ const checks = `
         }
       } finally {
         fetch = held.fetch; fail = held.fail; markTurnDone = held.markTurnDone; takeBodyReply = held.takeBodyReply;
-        uploadedSource = held.uploadedSource; renderRail = held.renderRail; setConversation = held.setConversation; addCall = held.addCall;
+        uploadedSource = held.uploadedSource; storeSource = held.storeSource; renderRail = held.renderRail; setConversation = held.setConversation; addCall = held.addCall;
         setTimeout = held.setTimeout; crypto.randomUUID = held.randomUUID; window.__uid = held.uid; window.subscribeTurn = held.subscribe;
         window.PrereasonerTurnRenderer.TRACE_START_MS = held.traceStart;
         if (held.executionRequestFields) executionRequestFields = held.executionRequestFields;
@@ -701,7 +706,8 @@ async function linkedPage(answer, extra = {}, scenario = {}) {
     sessionStorage: {getItem: key => storage.has(key) ? storage.get(key) : null, setItem: (key, value) => storage.set(key, String(value)),
       removeItem: key => storage.delete(key)},
     localStorage: {getItem: () => null, setItem() {}},
-    SS: {TABLES: 'tables', Q: 'question', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded'},
+    SS: {TABLES: 'tables', Q: 'question', SOURCE_INFO: 'source_info', UPLOADED: 'uploaded', EDITS: 'edits', EDITS_OF: 'edits_of'},
+    forgetInputEdits: async () => { storage.delete('edits_of'); },
     SHEET_HANDOFF: {waiting: () => false, get: async () => null, clear: async () => {},
       put: async (key, value, {current,fields}) => {
         if(!current())return false;

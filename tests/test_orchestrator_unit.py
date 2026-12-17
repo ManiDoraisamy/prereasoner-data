@@ -1990,6 +1990,139 @@ def test_a_turn_over_stored_sheets_reads_them_once_and_names_them_in_each_engine
     assert engine_calls[0][0][1] == stored, "the turn's own checks read the stored sheets"
 
 
+def test_a_replaced_snapshot_ends_the_turn_with_409_never_as_an_answer():
+    """A tab that reloaded holding an older copy of the sheets asked on the hash it held, after another tab had synced
+    newer ones (Chrome, 2026-12-17 20:50Z): the chat's copy of that snapshot was cached (a hash names fixed content),
+    the engine's /api/reason refused the replaced snapshot 409 twice, the model was handed the refusal as a tool error,
+    and the turn's reply, drawn and kept, was the raw "the conversation's sheets changed; upload them again". The
+    engine's 409 that names the stored hash is the turn's end: the engine client raises it, the turn answers 409 with
+    the hash (orchestrator/server.py keeps nothing on it), and the client acts on the store's sheets. A 409 naming no
+    hash (an analysis changed while starting) stays an engine result the model reads."""
+    import httpx
+
+    from mcp_server import engine_client
+
+    cid, old, new = "c_" + "5" * 32, "a" * 64, "b" * 64
+    stored = [{"name": "orders", "data": "city,amount\nParis,10\nLyon,20\n"}]
+    real_query = engine_client.call_query
+    refusals = {"reason": 0}
+
+    def handler(request):
+        if request.url.path == "/api/reason":
+            refusals["reason"] += 1
+            return httpx.Response(409, json={"error": "the conversation's sheets changed; upload them again",
+                                             "source_hash": new})
+        return httpx.Response(404, json={"error": "unexpected " + request.url.path})
+
+    async def cached_source(conversation_id, source_hash, **_kwargs):
+        return stored                                         # the chat's copy of the hash the page named
+
+    async def catalog(*_args, **_kwargs):
+        return []
+
+    async def scenario():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as mock:
+            async def query(*args, **kwargs):
+                return await real_query(*args, **{**kwargs, "client": mock})
+            with patch.object(orchestrator, "AsyncGeminiClient", lambda **_kwargs: _Client([], query_input={
+                        "question": "total amount in Paris", "action": "create", "slug": "total_amount"})), \
+                    patch.object(orchestrator.httpx, "AsyncClient", lambda **_kwargs: _HTTP()), \
+                    patch.object(orchestrator.engine_client, "call_conversation_source", cached_source), \
+                    patch.object(orchestrator.engine_client, "call_query", query), \
+                    patch.object(orchestrator.engine_client, "call_analysis_catalog", catalog):
+                try:
+                    result = await orchestrator._run_turn(
+                        "total amount in Paris", [], [], engine_base_url="http://engine.invalid", bearer_token=None,
+                        model="test-model", principal="user-a", conversation_id=cid, source_hash=old)
+                except engine_client.StoredSourceError as exc:
+                    assert exc.status == 409 and exc.source_hash == new, (exc.status, exc.source_hash)
+                else:
+                    raise AssertionError(("the refusal became the turn's reply", result.get("reply")))
+            assert refusals["reason"] == 1, "the turn ends at the first refusal; the model is not asked again"
+            # a 409 that names no stored hash is the engine's own result for the model to read
+            def conflict(request):
+                return httpx.Response(409, json={"error": "analysis changed while the answer was running; please retry"})
+            async with httpx.AsyncClient(transport=httpx.MockTransport(conflict)) as other:
+                shaped = await real_query("total amount", [], "job_2", cid, base_url="http://engine", client=other,
+                                          source_hash=old)
+            assert shaped.get("status") == "error" and shaped.get("http_status") == 409, shaped
+
+    asyncio.run(scenario())
+
+
+def test_a_cached_copy_of_replaced_sheets_never_answers():
+    """The chat keeps its copy of a snapshot's sheets by hash (call_conversation_source), so a turn naming a snapshot
+    another tab or the sidebar has replaced since found its copy and went on with it: its intent context read the
+    older sheets, and a reply that called no engine answered on them (the review, 2026-12-17: a cache acting on a copy
+    of the sheets that is not the store's current one). The turn's catalog read names the hash it asks on and the
+    engine checks it against the store (engine/server.py /api/analyses): replaced since, the turn ends with 409 and the
+    stored hash before the model is asked anything, and the chat forgets its copies of that conversation's sheets."""
+    import httpx
+
+    from mcp_server import engine_client
+
+    cid, old, new = "c_" + "6" * 32, "a" * 64, "b" * 64
+    store = {"hash": old, "tables": [{"name": "orders", "data": "city,amount\nParis,118\n"}]}
+    seen = []
+
+    def engine(request):
+        seen.append((request.url.path, dict(request.url.params)))
+        if request.url.path == "/api/conversation":
+            return httpx.Response(200, json={"conversation_id": cid, "source_hash": store["hash"], "tables": store["tables"]})
+        if request.url.path == "/api/analyses":
+            named = request.url.params.get("source_hash")
+            if named and named != store["hash"]:
+                return httpx.Response(409, json={"error": "the conversation's sheets changed; upload them again",
+                                                 "source_hash": store["hash"]})
+            return httpx.Response(200, json={"analyses": []})
+        return httpx.Response(404, json={"error": "unexpected " + request.url.path})
+
+    real_source, real_catalog = engine_client.call_conversation_source, engine_client.call_analysis_catalog
+    model_calls = []
+
+    async def scenario():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(engine)) as mock:
+            async def source(*args, **kwargs):
+                return await real_source(*args, **{**kwargs, "base_url": "http://engine", "client": mock})
+
+            async def catalog(*args, **kwargs):
+                return await real_catalog(*args, **{**kwargs, "base_url": "http://engine", "client": mock})
+
+            def turn():
+                return orchestrator._run_turn(
+                    "what columns do I have?", [], [], engine_base_url="http://engine.invalid", bearer_token=None,
+                    model="test-model", principal="user-a", conversation_id=cid, source_hash=old)
+
+            async def query(*_args, **_kwargs):                  # an engine that would answer on the cached copy
+                return {"status": "answered", "answer": {"columns": ["amount"], "rows": [[118]]}}
+
+            with patch.object(orchestrator, "AsyncGeminiClient", lambda **_kwargs: _Client(model_calls)), \
+                    patch.object(orchestrator.httpx, "AsyncClient", lambda **_kwargs: _HTTP()), \
+                    patch.object(orchestrator.engine_client, "call_query", query), \
+                    patch.object(orchestrator.engine_client, "call_conversation_source", source), \
+                    patch.object(orchestrator.engine_client, "call_analysis_catalog", catalog):
+                await source(cid, old, principal="user-a")          # an earlier turn on snapshot A: the copy is kept
+                store.update(hash=new, tables=[{"name": "orders", "data": "city,amount\nParis,218\n"}])   # B synced
+                seen.clear()
+                try:
+                    result = await turn()
+                except engine_client.StoredSourceError as exc:
+                    assert exc.status == 409 and exc.source_hash == new, (exc.status, exc.source_hash)
+                else:
+                    raise AssertionError(("a cached copy of replaced sheets answered", result.get("reply")))
+                assert model_calls == [], "the turn ended before the model read the older sheets"
+                assert [path for path, _ in seen] == ["/api/analyses"], seen   # the copy came from the cache
+                assert seen[0][1].get("source_hash") == old, seen
+                assert not any(key[1] == cid for key in engine_client._SOURCES), "the replaced copy is forgotten"
+                # the page asks again on the store's snapshot: the store's sheets are read and the turn goes on
+                seen.clear()
+                assert await source(cid, new, principal="user-a") == store["tables"]
+                assert await catalog(cid, source_hash=new) == []
+
+    with patch.object(engine_client, "_SOURCES", engine_client.OrderedDict()):
+        asyncio.run(scenario())
+
+
 def test_the_engine_client_names_stored_sheets_and_caches_them_per_user():
     """A question that names its stored sheets sends no rows. The stored copy the chat service reads is
     cached by user, conversation and hash, so a cached copy never answers a user the engine did not; a
@@ -2153,6 +2286,8 @@ TESTS = [
     test_rows_whose_entity_matched_nothing_reach_the_reply,
     test_the_trace_carries_the_engines_reading_beside_the_asked_question,
     test_a_turn_over_stored_sheets_reads_them_once_and_names_them_in_each_engine_call,
+    test_a_replaced_snapshot_ends_the_turn_with_409_never_as_an_answer,
+    test_a_cached_copy_of_replaced_sheets_never_answers,
     test_the_engine_client_names_stored_sheets_and_caches_them_per_user,
     test_request_execution_mode_reaches_each_orchestrated_engine_call,
     test_unambiguous_column_as_table_is_rebound_before_attestation,

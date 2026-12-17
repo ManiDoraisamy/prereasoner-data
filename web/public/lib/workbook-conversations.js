@@ -82,6 +82,28 @@ async function uploadedSource(token,question,force){
   storeSaysStale(source.conversation_id,source.stale);      // the sync says at once what a reload would
   return {conversation_id:source.conversation_id,source_hash:source.source_hash};
 }
+// The sheets conversation convId() stores, which a question names when the page's copy was replaced since (another tab,
+// device or the sidebar synced newer ones): a question asked on the page's older copy was refused, and the page
+// uploaded that copy over the newer one (by code read, 2026-12-17). With `adopt` (the default) the page takes them as
+// its own, shown in place of its input sheets, and its upload record names them; without (the page holds the person's
+// edit, which stays theirs to send) only the hash is read. Draws the store's word on the answer either way.
+async function storeSource(token,{adopt=true}={}){
+  const cid=convId();
+  const r=await fetch(API_BASE+'/api/conversation?id='+encodeURIComponent(cid),{headers:{Authorization:'Bearer '+token}});
+  const j=r.ok?await r.json().catch(()=>null):null;
+  if(!j||j.conversation_id!==cid||!j.source_hash||!Array.isArray(j.tables))
+    throw new Error('the conversation’s sheets could not be read (HTTP '+r.status+')');
+  if(convId()!==cid)throw new Error('another conversation is open');
+  if(adopt){
+    SHEETS.splice(0,SHEETS.length,...j.tables);
+    if(typeof adoptStoredInputs==='function')adoptStoredInputs();
+    const fingerprint=await sheetsFingerprint();
+    try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid,sourceHash:j.source_hash,fingerprint}));}catch(_){}
+    await SHEET_HANDOFF.put(SS.TABLES,SHEETS,{current:()=>convId()===cid}).catch(()=>{});
+  }
+  storeSaysStale(cid,!!j.stale);
+  return {conversation_id:cid,source_hash:j.source_hash};
+}
 // The store's word on whether conversation `cid`'s shown answer is stale (a save's, a sync's or an open's `stale`:
 // engine/conversations.py _answer_stale), kept in the page's own conversation's record: a word about another
 // conversation is not this page's, and never changes or clears its record. The page's own sign of an edit not yet
@@ -151,7 +173,7 @@ function newConversation(){
   let route='/';try{const saved=sessionStorage.getItem(SS.ENTRY_ROUTE)||'/';if(/^\/(sheets|excel|csv)?\/?$/.test(saved))route=saved.replace(/\/$/,'')||'/';
     ['pr_conversation_id','pr_orch_history','pr_conv_state',SS.Q].forEach(k=>sessionStorage.removeItem(k));
   }catch(_){}
-  SHEET_HANDOFF.clear(SS.TABLES).catch(()=>{}).finally(()=>{location.href=route+executionQuery();});
+  Promise.all([SHEET_HANDOFF.clear(SS.TABLES).catch(()=>{}),forgetInputEdits()]).finally(()=>{location.href=route+executionQuery();});
 }
 function setDrawer(open){
   open=!!open;const drawer=$('drawer'),back=$('drawerback');if(!drawer)return;

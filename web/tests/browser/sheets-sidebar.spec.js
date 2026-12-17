@@ -791,6 +791,36 @@ test('an answer very likely wrong is shown at once and replaced in place by its 
   await expect(first.locator('.turn-answer')).toContainText('1,860');
 });
 
+// A client that reads a live sheet asks on the store's copy only while it is the live sheet (the review, 2026-12-17). The
+// web page uploaded the person's own edit over the conversation; the sidebar, whose live sheet did not change, still
+// named the copy it had synced. The store refuses that copy (Code.js answers sourceChanged on the chat's 409), and the
+// sidebar uploads its live sheet and asks on it: the answer reads the sheet the person is looking at.
+test('a question after the web page uploaded its own edit is answered on the live sheet', async ({page}) => {
+  await openSidebar(page, orders);
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).length).toBe(1);
+  const asked = () => page.evaluate(() => window.__server.pendingAsk && window.__server.pendingAsk.arg);
+  await page.locator('#question').fill('What are total sales?');
+  await page.locator('#question').press('Enter');
+  await expect.poll(async () => (await asked()) && (await asked()).sourceHash).toBe('a'.repeat(64));
+  await answer(page, 'Total sales are **US$1,860**.', views);
+  await expect(page.locator('.turn-answer').last()).toHaveText('Total sales are US$1,860.');
+  // the web page's upload: the store now holds the page's edited copy, and the next sync answers its own hash
+  await page.evaluate(() => { window.__server.syncHash = 'c'.repeat(64); });
+  await page.locator('#question').fill('What are total sales in France?');
+  await page.locator('#question').press('Enter');
+  await expect.poll(async () => (await calls(page, 'askPrereasoner')).length).toBe(2);
+  expect((await calls(page, 'askPrereasoner'))[1].arg.sourceHash).toBe('a'.repeat(64));   // the copy the sidebar synced
+  await page.evaluate(() => window.__server.pendingAsk.ok({sourceChanged: true}));
+  await expect.poll(async () => (await calls(page, 'syncPrereasonerConversation')).length).toBe(2);
+  const [atOpen, again] = await calls(page, 'syncPrereasonerConversation');
+  expect(again.arg.tables).toEqual(atOpen.arg.tables);       // the live sheet, read again and uploaded
+  await expect.poll(async () => (await calls(page, 'askPrereasoner')).length).toBe(3);
+  expect((await calls(page, 'askPrereasoner'))[2].arg.sourceHash).toBe('c'.repeat(64));   // asked on the live sheet
+  await answer(page, 'Total sales in France are **US$1,240**.', views);
+  await expect(page.locator('.turn-answer').last()).toHaveText('Total sales in France are US$1,240.');
+});
+
 // A turn sent again (the stored sheet replaced since, or the chat deleted elsewhere) is a trace of its own: the chat
 // service ends the refused request's trace with an error, and a request sent again under its id finished from that
 // trace, a late event of the request it replaced read as its own (the 2026-12-15 review). Every first refusal times

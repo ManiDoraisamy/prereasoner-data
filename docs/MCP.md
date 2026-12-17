@@ -26,7 +26,9 @@ external MCP: MCP client -> mcp_server/server.py (stdio)
   Results and clarifications are rendered by `engine.answer_presentation` without a presentation model.
 - Numbers and tables must come from the engine tool response. The orchestrator may not calculate or invent them.
 - Before a follow-up, the orchestrator reads the ownership-scoped `/api/analyses` catalog. The catalog contains
-  only ids, slugs, latest questions, revision numbers, and stale flags; it does not duplicate workbook rows.
+  only ids, slugs, latest questions, revision numbers, and stale flags; it does not duplicate workbook rows. A turn
+  names the sheets' hash it asks on, and a snapshot the conversation no longer stores ends the turn with 409 before
+  the model reads anything (the chat's own copy of replaced sheets never answers).
 
 ## Identity
 
@@ -68,7 +70,8 @@ verification. See the execution contract for the transient direct-request slug a
 - `clarify`: the engine rejected a query that would drop or ambiguously realize part of the question;
 - `error`: transport, server, or malformed-response failure.
 
-Each carries the engine's `check` when it has one: the answer's mark (`state`: `answered`, `warned`, `erred`,
+Each that read a conversation's stored sheets carries `dataset_version`, the version of them it read. Each carries
+the engine's `check` when it has one: the answer's mark (`state`: `answered`, `warned`, `erred`,
 `retried`; `level`: `very_likely_correct`, `likely_correct`, `likely_wrong`, `very_likely_wrong`, from the choice's
 own probability) and the reason its icon opens on. The mark comes with the answer, from the engine alone
 (2026-11-27): nothing is settled after. The engine never asks back for its own uncertainty (2026-11-21): an answer

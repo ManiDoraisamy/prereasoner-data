@@ -79,7 +79,7 @@ async function openSidebar(page, rows, failing = {}, workbookOptions = {}) {
       delete once.syncPrereasonerConversation;
       if (window.__server.holdUpload) await new Promise(resolve => { window.__server.releaseUpload = resolve; });
       return new Response(JSON.stringify(message ? {error: message} : {changed: true,
-        conversation_id: body.id || 'c_0123456789abcdef0123456789abcdef', source_hash: 'a'.repeat(64)}),
+        conversation_id: body.id || 'c_0123456789abcdef0123456789abcdef', source_hash: window.__server.syncHash || 'a'.repeat(64)}),
       {status: message ? 500 : 200, headers: {'content-type': 'application/json'}});
     };
     // What Code.js:readTab_ returns: the upload-once script sends each column's format once and the cells

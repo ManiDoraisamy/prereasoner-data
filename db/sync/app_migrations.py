@@ -303,6 +303,17 @@ CHAT_MIGRATIONS = (
             )''',
         ),
     ),
+    ApplicationMigration(
+        15,
+        "turn_dataset_version",
+        (
+            # The version of the conversation's sheets each kept answer read (engine/server.py dataset_version), which
+            # decides whether the answer shown is stale (engine/conversations.py _answer_stale); a turn kept before it
+            # names none. Nullable with no default: adding it rewrites no row.
+            '''ALTER TABLE "chat"."conversation_turn" ADD COLUMN IF NOT EXISTS dataset_version integer
+                CONSTRAINT chat_conversation_turn_dataset_version_positive CHECK (dataset_version > 0)''',
+        ),
+    ),
 )
 
 # Legacy compatibility functions from the former request-time Wikidata fill path.

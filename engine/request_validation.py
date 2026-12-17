@@ -504,6 +504,16 @@ def _turn_analysis(value) -> dict | None:
     return descriptor
 
 
+def _turn_version(value) -> int | None:
+    """The version of the conversation's sheets a turn's answer read (engine/server.py ``dataset_version``), or None
+    for a turn that read none."""
+    if value is None:
+        return None
+    if type(value) is not int or not 1 <= value <= 2_147_483_647:
+        raise RequestValidationError("turn dataset version is invalid")
+    return value
+
+
 def _turn_mark(value) -> dict | None:
     """The answer's mark (engine/tables.py answer_check), kept as the engine wrote it, bounded."""
     if value is None:
@@ -517,9 +527,10 @@ def _turn_mark(value) -> dict | None:
 
 
 def validate_turn_record(req: object):
-    """POST /api/conversation/turn: ``{id, key, question, status, reply, analysis, check}`` for a turn that settled, or
-    ``{id, key, retry: {reply, check, analysis, calls}}`` for its retry's outcome. Returns (conversation id, key,
-    the turn or None, the retry or None)."""
+    """POST /api/conversation/turn: ``{id, key, question, status, reply, analysis, check, dataset_version}`` for a turn
+    that settled, or ``{id, key, retry: {reply, check, analysis, calls, dataset_version}}`` for its retry's outcome
+    (``dataset_version``: the version of the sheets the answer read). Returns (conversation id, key, the turn or None,
+    the retry or None)."""
     if not isinstance(req, dict):
         raise RequestValidationError("request must be a JSON object")
     conversation_id = _optional_id(req, "id", conversation=True)
@@ -541,15 +552,18 @@ def validate_turn_record(req: object):
             if any(not isinstance(text, str) or len(text) > MAX_QUESTION_CHARS for text in fields.values()):
                 raise RequestValidationError("turn retry's calls are invalid")
             kept.append(fields)
-        return conversation_id, key, None, {"reply": _turn_reply(retry.get("reply")),
-                                            "check": _turn_mark(retry.get("check")),
-                                            "analysis": _turn_analysis(retry.get("analysis")), "calls": kept}
+        outcome = {"reply": _turn_reply(retry.get("reply")), "check": _turn_mark(retry.get("check")),
+                   "analysis": _turn_analysis(retry.get("analysis")), "calls": kept}
+        version = _turn_version(retry.get("dataset_version"))
+        if version is not None:                     # kept retries from before it was carried compare equal still
+            outcome["dataset_version"] = version
+        return conversation_id, key, None, outcome
     status = req.get("status")
     if status not in TURN_STATUSES:
         raise RequestValidationError("turn status is invalid")
     turn = {"question": validate_question(req.get("question")), "status": status,
             "reply": _turn_reply(req.get("reply")), "analysis": _turn_analysis(req.get("analysis")),
-            "check": _turn_mark(req.get("check"))}
+            "check": _turn_mark(req.get("check")), "dataset_version": _turn_version(req.get("dataset_version"))}
     return conversation_id, key, turn, None
 
 

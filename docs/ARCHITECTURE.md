@@ -286,8 +286,16 @@ replay. The legacy Wikidata schema migration is still pending.
    conversation when there is none) and returns their `source_hash`; the web app sends it the moment a signed-in
    person picks a file, so the tables are prepared while the question is typed. A question then names them by
    `conversation_id` and `source_hash` instead of carrying them; `/chat` reads the stored copy for its own checks and
-   names it on each engine call, and the engine answers 409 with the stored hash when the sheets were replaced since,
-   so the client uploads again. `engine.server` verifies the Firebase principal and ownership on every call and
+   names it on each engine call, and the engine answers 409 with the stored hash when the sheets were replaced since:
+   the chat's turn ends there with that 409 and keeps nothing (`mcp_server/engine_client.py` `call_query` raises it;
+   the turn's catalog read, `/api/analyses` with the hash, refuses a snapshot the chat holds from its own cache), and
+   the client acts on the stored copy. The web page asks again, once, on the store's sheets, which it then shows
+   (`workbook-conversations.js` `storeSource`), unless the turn carries the person's own edit, which it uploads; the
+   add-ons read the live sheet and upload it. A page reloaded in the tab that held the chat reads the store's hash
+   with its turns and opens the stored sheets when another tab, device or the sidebar synced newer ones, and an input
+   edit not yet recalculated is kept for its account and conversation across a reload (`workbook.js`
+   `restoreInputEdits`).
+   `engine.server` verifies the Firebase principal and ownership on every call and
    parses each stored snapshot once per instance (an inline upload in the request is stored the same way). A request
    repeated with
    the jobId of one the same principal already sent is answered with that request's response, waiting while it
@@ -791,8 +799,11 @@ A chat's turns are the server's (`engine.conversations.TurnStore`, chat migratio
 chat service keeps each turn of a client's chat as it settles, before its reply leaves (`orchestrator/server.py`
 `_keep_turn`), under the key the client made once for the question (`turnKey`, the same for a request sent again after
 a 409 and for the turn's retry): its question, how it ended (answered, clarified, failed, or chat), its reply, the
-analysis revision it answered with (only one the conversation holds complete) and its mark; a retry's outcome is kept
-beside the answer it retried (only one naming a workbook the conversation holds complete, or none). A client's
+analysis revision it answered with (only one the conversation holds complete), its mark and the version of the
+conversation's sheets its answer read (chat migration 15, `dataset_version`: the engine's response carries the version
+`begin_analysis` read, also when the workbook could not be saved); a retry's outcome is kept beside the answer it
+retried (only one naming a workbook the conversation holds complete, or none), with the version it read. Whether the
+answer shown is stale is decided on the last turn that answered (`conversations._answer_stale`). A client's
 snapshot (`conversation.state`, a sheet session's sidebar state) keeps how it drew each turn; every client opens a chat
 with the server's turns merged into its snapshot (`turn-renderer.js mergedTurns`), in the server's order, a turn its
 retry answered as answered, and a snapshot that lacks a kept turn, holds them in another order or lacks a turn's

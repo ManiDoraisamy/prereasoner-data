@@ -1064,36 +1064,53 @@ def _retry_answered(retry) -> bool:
 
 def _answer_stale(cur, conversation_id, dataset_version) -> bool:
     """Whether the answer the conversation shows read an older version of its sheets than the one it stores. The
-    answer shown is its last kept turn's (TurnStore, the highest seq): its kept retry's where the retry answered, else
-    the turn's own. Its workbook revision keeps the version it was computed on (begin_analysis, after the turn's own
-    dataset ops: engine/server.py applies them first), and every change of the stored sheets and every dataset op moves
-    the conversation's (sync_conversation_source, append_dataset_ops), so the store holds the fact itself. An answer
-    with no workbook (a composed answer, a chat reply, a retry saying the sheet cannot answer) read no sheet and is
-    never stale, nor is a revision that did not complete (one a refused delivery left: _withdraw). No other revision
-    decides: not a retry kept for an earlier turn that completed after the last turn's answer, nor a doubled delivery's
-    complete revision no turn names (the Accuracy review, 2026-12-17). A conversation with no kept turn (made before
-    the turn store, 2026-12-16) shows its latest completed revision's answer. The page carried a hash of the source its
-    answer read in its saved snapshot, taken from a record its tab kept across conversations, and 75 of the gate
-    account's 86 conversations held another conversation's hash, each offering "Answer is stale. Recalculate" (the
-    eleventh outside review, 2026-12-17)."""
-    cur.execute('SELECT analysis, retry FROM "chat"."conversation_turn" WHERE conversation_id = %s '
-                'ORDER BY seq DESC LIMIT 1', (conversation_id,))
+    answer shown is its last kept turn that answered (TurnStore, the highest seq with status answered): its kept
+    retry's where the retry answered, else the turn's own. A turn that answered nothing (failed, asked back, a chat
+    reply) leaves the answer before it in view: a refusal kept as a turn after another tab's sync said "in sync" over
+    an answer read on the older sheets (Chrome, 2026-12-17 20:50Z). The answer carries the version of the sheets it read
+    (engine/server.py ``dataset_version``: the version begin_analysis read under the conversation's lock, after the
+    turn's own dataset ops), kept on its turn and on its retry, also where its workbook could not be saved; a turn kept
+    before the version was carried has it in its workbook revision, and one with neither is never stale. Every change
+    of the stored sheets and every dataset op moves the conversation's (sync_conversation_source, append_dataset_ops),
+    so the store holds the fact itself. No other revision decides: not a retry kept for an earlier turn that completed
+    after the last turn's answer, nor a doubled delivery's complete revision no turn names, nor a revision that did not
+    complete (one a refused delivery left: _withdraw) (the Accuracy review, 2026-12-17). Every answered turn kept on
+    2026-12-17 named a workbook, composed and world answers included (800 of 800, and 10 of 10 retries): an earlier
+    rule that called a composed answer one that read no sheet had no such answer to read. A conversation with no
+    answered turn kept (made before the turn store, 2026-12-16) shows its latest completed revision's answer. The page
+    carried a hash of the source its answer read in its saved snapshot, taken from a record its tab kept across
+    conversations, and 75 of the gate account's 86 conversations held another conversation's hash, each offering
+    "Answer is stale. Recalculate" (the eleventh outside review, 2026-12-17)."""
+    cur.execute('SELECT analysis, retry, dataset_version FROM "chat"."conversation_turn" WHERE conversation_id = %s '
+                'AND status = %s ORDER BY seq DESC LIMIT 1', (conversation_id, "answered"))
     turn = cur.fetchone()
     if turn is None:
         cur.execute('SELECT ar.dataset_version FROM "chat"."analysis_revision" ar '
                     'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id '
                     'WHERE a.conversation_id = %s AND ar.status = %s '
                     'ORDER BY ar.completed_at DESC, ar.dataset_version DESC LIMIT 1', (conversation_id, "complete"))
+        row = cur.fetchone()
+        read = row[0] if row else None
     else:
-        shown = (turn[1].get("analysis") if _retry_answered(turn[1]) else turn[0]) or {}
-        if not isinstance(shown, dict) or not _ANALYSIS_ID_RE.fullmatch(str(shown.get("analysis_id") or "")):
-            return False
-        cur.execute('SELECT ar.dataset_version FROM "chat"."analysis_revision" ar '
-                    'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id '
-                    'WHERE a.conversation_id = %s AND ar.analysis_id = %s AND ar.revision = %s AND ar.status = %s',
-                    (conversation_id, shown["analysis_id"], int(shown.get("revision") or 0), "complete"))
+        analysis, retry, read = turn[0] or None, turn[1] or {}, turn[2]
+        # a retry that answered shows its own answer, where it says what it read (a version, or its workbook)
+        if _retry_answered(retry) and (retry.get("dataset_version") is not None or retry.get("analysis")):
+            analysis, read = retry.get("analysis"), retry.get("dataset_version")
+        if read is None:
+            read = _revision_version(cur, conversation_id, analysis)
+    return read is not None and int(read) < int(dataset_version or 0)
+
+
+def _revision_version(cur, conversation_id, analysis) -> int | None:
+    """The version of the sheets a complete workbook revision was computed on, or None (no such revision)."""
+    if not isinstance(analysis, dict) or not _ANALYSIS_ID_RE.fullmatch(str(analysis.get("analysis_id") or "")):
+        return None
+    cur.execute('SELECT ar.dataset_version FROM "chat"."analysis_revision" ar '
+                'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id '
+                'WHERE a.conversation_id = %s AND ar.analysis_id = %s AND ar.revision = %s AND ar.status = %s',
+                (conversation_id, analysis["analysis_id"], int(analysis.get("revision") or 0), "complete"))
     row = cur.fetchone()
-    return bool(row and row[0] is not None and int(row[0]) < int(dataset_version or 0))
+    return row[0] if row else None
 
 
 def _same_revision(a, b) -> bool:
@@ -1182,8 +1199,9 @@ class TurnStore:
                 _check_storage(cur, user_id, previous=int(row[6] or 0), replacement=size)
                 cur.execute('UPDATE "chat"."conversation_turn" SET question = %s, status = %s, reply = %s, '
                             'analysis = %s::jsonb, mark = %s::jsonb, retry = NULL, turn_bytes = %s, '
-                            'updated_at = now() WHERE conversation_id = %s AND turn_key = %s',
-                            (question, status, reply, encoded_analysis, encoded_mark, size, conversation_id, key))
+                            'dataset_version = %s, updated_at = now() WHERE conversation_id = %s AND turn_key = %s',
+                            (question, status, reply, encoded_analysis, encoded_mark, size,
+                             turn.get("dataset_version"), conversation_id, key))
                 seq = int(row[0])
             else:
                 cur.execute('SELECT COUNT(*), COALESCE(MAX(seq), 0) FROM "chat"."conversation_turn" '
@@ -1193,11 +1211,11 @@ class TurnStore:
                     raise QuotaExceeded("conversation has too many turns")
                 _check_storage(cur, user_id, replacement=size)
                 seq = int(last or 0) + 1
-                cur.execute('INSERT INTO "chat"."conversation_turn" '
-                            '(conversation_id, turn_key, seq, question, status, reply, analysis, mark, turn_bytes) '
-                            'VALUES (%s, %s, %s, %s, %s, %s, %s::jsonb, %s::jsonb, %s)',
+                cur.execute('INSERT INTO "chat"."conversation_turn" (conversation_id, turn_key, seq, question, status, '
+                            'reply, analysis, mark, turn_bytes, dataset_version) '
+                            'VALUES (%s, %s, %s, %s, %s, %s, %s::jsonb, %s::jsonb, %s, %s)',
                             (conversation_id, key, seq, question, status, reply, encoded_analysis, encoded_mark,
-                             size))
+                             size, turn.get("dataset_version")))
             cur.execute('UPDATE "chat"."conversation" SET last_active_at = now(), expires_at = %s '
                         'WHERE conversation_id = %s', (_expiry(user_id), conversation_id))
             conn.commit()
@@ -1344,9 +1362,13 @@ class TurnStore:
         finally:
             conn.close()
 
-    def turns(self, user_id, conversation_id) -> list[dict]:
-        """The chat's kept turns in the order they settled: {key, seq, question, status, reply, analysis, check,
-        retry}. NotOwned when the conversation is absent or another user's."""
+    def turns(self, user_id, conversation_id) -> dict:
+        """The chat's kept turns in the order they settled ({key, seq, question, status, reply, analysis, check,
+        retry}), with the hash of the sheets the conversation stores and the store's word on whether the answer it
+        shows is stale (_answer_stale): {turns, source_hash, stale}. A page reloaded in the tab that held the chat
+        compares the hash with the copy of the sheets it holds and reads the store's when they differ (workbook.js
+        run): a reload drew the tab's own older copy as current after another tab had synced newer sheets (Chrome,
+        2026-12-17). NotOwned when the conversation is absent or another user's."""
         if not _ID_RE.fullmatch(conversation_id or ""):
             raise NotOwned("bad conversation id")
         conn = _pg()
@@ -1357,8 +1379,14 @@ class TurnStore:
             if cur.fetchone() is None:
                 raise NotOwned("conversation not found")
             turns = _turn_rows(cur, conversation_id)
+            cur.execute('SELECT c.source_hash, c.dataset_version FROM "chat"."conversation" c '
+                        'WHERE c.conversation_id = %s', (conversation_id,))
+            source = cur.fetchone()
+            if source is None:
+                raise NotOwned("conversation not found")
+            stale = _answer_stale(cur, conversation_id, source[1])
             conn.commit()
-            return turns
+            return {"turns": turns, "source_hash": source[0] or "", "stale": stale}
         finally:
             conn.close()
 

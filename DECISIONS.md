@@ -5,20 +5,58 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## A client acts on the store's copy of the sheets unless the person edited there (2026-12-17)
+
+**Decision.** Every copy of a conversation's sheets a client holds is the store's until the person edits it there, and
+five invariants, each with a failing test, hold it. (1) An answer carries the version of the sheets it read: the
+engine's response carries the version `begin_analysis` read (`dataset_version`), also when the workbook could not be
+saved, and the kept turn and its retry record it (chat migration 15); the stale rule decides on the last turn that
+answered (`_answer_stale`, amended below). (2) A reload reads the store: the turns read brings the stored hash and the
+store's word (`TurnStore.turns`), and a page in the tab that held the chat opens the stored sheets when another tab,
+device or the sidebar synced newer ones (`workbook.js` `openedStoreCopy`). (3) No client uploads an older copy over a
+newer one unless the person edited there: on a 409 the page asks on the store's sheets, which it shows
+(`workbook-conversations.js` `storeSource`), and a turn carrying the person's edit uploads it; a retry never sends the
+page's sheets. A client that reads a live sheet (the Sheets sidebar, the Excel pane) asks on the store's copy only while
+it is that sheet: it names the hash it last synced, and when the store holds another (the page uploaded the person's
+edit) the 409 has it read and upload its live sheet and ask on that. A question is asked once more only: sheets moved
+again meanwhile end the turn with the page's own word, never a loop. (4) A 409 is never an answer or a kept turn: the
+engine's refusal naming the stored hash ends the chat's turn (`mcp_server/engine_client.py` `call_query` raises
+`StoredSourceError`), and the chat answers 409 and keeps nothing. Nor does the chat's own copy of a snapshot answer
+after the store replaced it: the turn's catalog read names the hash it asks on, the engine checks it
+(`/api/analyses`, `stored_source`), and a replaced one ends the turn with 409 before the model reads anything, the
+chat forgetting its copies of that conversation's sheets. (5) An input edit not yet recalculated survives a reload:
+kept for its account and conversation (`SS.EDITS`, `SS.EDITS_OF`), drawn over the stored sheets with "Answer is stale.
+Recalculate", and gone when the values return to the stored ones, when a turn or Recalculate sends it, on New chat, on
+sign-out, and when the tab's storage refuses the write (the edit stays on the page; no older record is ever drawn).
+Only the edited sheets are written, compared and written in idle time after the edit is drawn: an edit draws as on
+5ffe28b1 (EPA 1.2 to 1.7 s against 1.6 s, its 164-column paint; TripAdvisor 0.16 to 0.18 s against 0.16 s) and is kept
+about 2 s after. A recalculation ends with its turn (`markTurnDone`).
+
+**Why.** One class, five appearances in the Chrome gate of 5ffe28b1 and its review (2026-12-17): a reload drew the
+tab's own older copy as current after another tab had synced; a question asked there was refused twice by the engine,
+the refusal handed to the model as a tool error became the reply and was kept as a turn, and the turn that failed then
+showed "in sync" over an answer read on the older sheets; by code read the page's 409 path uploaded the older copy over
+the newer one; an edit not yet recalculated was gone after a reload, with no word of it; and a Recalculate stayed
+"Recalculating" after its answer. An answer whose workbook the account had no room for named no version, so no rule
+could say it was stale. Production's kept turns on 2026-12-17: 800 answered, every one with a workbook (792 naming its
+version, 10 of 10 retries), so the rule's fallback to the workbook revision covers every turn kept before the column.
+
 ## Whether an answer is stale is the store's fact (2026-12-17)
 
 **Decision.** The store says whether the answer a conversation shows read older sheets than the ones it holds
-(`engine/conversations.py` `_answer_stale`), returned as `stale` by `get_conversation`, `save_state` and the source
-sync. The answer shown is the last kept turn's: its kept retry's where the retry answered (`_retry_answered`, as
-`turn-renderer.js` `revisedTurn` draws it), else the turn's own; its workbook revision's dataset version is compared
-with the conversation's. An answer with no workbook (composed, a chat reply, a retry saying the sheet cannot answer)
-and a revision that did not complete are never stale, and no other revision decides: not a retry kept for an earlier
+(`engine/conversations.py` `_answer_stale`), returned as `stale` by `get_conversation`, `save_state`, the source
+sync and the turns read. The answer shown is the last kept turn that answered (amended the same day: a failed,
+clarified or chat turn leaves the answer before it in view): its kept retry's where the retry answered
+(`_retry_answered`, as `turn-renderer.js` `revisedTurn` draws it) and says what it read, else the turn's own. The
+version the answer read is the one its turn or retry recorded, else its workbook revision's; one with neither, and a
+revision that did not complete, are never stale, and no other revision decides: not a retry kept for an earlier
 turn that completed after the last answer, not a doubled delivery's revision no turn names. A conversation from before
 the turn store (2026-12-16) has no kept turn and is judged by its latest completed revision. The page keeps no hash of
 the source its answer read: its snapshot carries none (`workbook-conversations.js` `convSnapshot`), the store drops one
 an older page still sends, and the page's record of its source (`pr_source_info`) names its conversation, is read by
 it alone and takes the store's word for it alone (`storeSaysStale`). Beside it the page keeps its own sign of an edit
-not yet synced (`workbook.js` `EDITED`), which lives and dies with that conversation's page. The add-ons kept no such
+not yet synced (`workbook.js` `EDITED`), which lives with that conversation in its tab and is kept across a reload
+(the decision above). The add-ons kept no such
 hash. This replaces B09's `answer_hash` (below).
 
 **Why.** The page took that hash from a record its tab kept across conversations, so a conversation opened by its

@@ -45,7 +45,9 @@ const SS = {
   AUTH_ACTION: 'pr_auth_action',      // ask | google-sheets — resumed after redirect
   ENTRY_ROUTE: 'pr_entry_route',      // landing route New chat returns to
   SOURCE_INFO: 'pr_source_info',      // source hash/kind for the result freshness control
-  UPLOADED: 'pr_uploaded'             // {cid, sourceHash, fingerprint} of the sheets the conversation stores
+  UPLOADED: 'pr_uploaded',            // {cid, sourceHash, fingerprint} of the sheets the conversation stores
+  EDITS: 'pr_input_edits',            // JSON [{si,name,data}] — the person's input edits not yet recalculated
+  EDITS_OF: 'pr_input_edits_of'       // "<uid> <conversation id>" whose edits those are
 };
 
 // The attached sheets (SS.TABLES, SS.HOME_DRAFT, SS.PENDING_SHEETS) travel between this tab's pages in
@@ -135,6 +137,14 @@ const SHEET_HANDOFF = (() => {
   function waiting(name){ return !sessionStorage.getItem(name) && !!sessionStorage.getItem(marker(name)); }
   return {put, get, clear, waiting};
 })();
+
+// The person's input edits not yet recalculated (workbook.js storeInputEdits) belong to one account's conversation in
+// this tab: New chat, sign-out and a write the tab's storage refuses drop them, and no other account or conversation
+// is drawn them.
+function forgetInputEdits(){
+  try { sessionStorage.removeItem(SS.EDITS_OF); } catch (_) {}
+  return SHEET_HANDOFF.clear(SS.EDITS).catch(() => {});
+}
 
 // HTML-escape for TEXT NODES (& < >). NOT safe inside an attribute value — use escAttr there.
 function esc(s){return (s==null?'':s+'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}

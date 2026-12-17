@@ -37,10 +37,19 @@ async def prereasoner_query(question: str, tables: list | None = None, job_id: s
     if analysis:
         analysis = {key: value for key, value in analysis.items() if value is not None}
     # A tool call returns one answer: an answer served very likely wrong is retried before it returns.
-    return json.dumps(await engine_client.settled_query(
-        question, tables or [], job_id, conversation_id, analysis=analysis,
-        decomposition=decomposition, source_hash=source_hash,
-    ))
+    try:
+        result = await engine_client.settled_query(
+            question, tables or [], job_id, conversation_id, analysis=analysis,
+            decomposition=decomposition, source_hash=source_hash,
+        )
+    except engine_client.StoredSourceError as exc:
+        if exc.status != 409:
+            raise
+        # The tool's outcome for a replaced snapshot (docs/MCP.md): the engine's refusal, shaped as every engine error is,
+        # with its HTTP status. The chat's turn ends on it instead (engine_client.call_query raises it).
+        result = {**engine_client.shape_reason_response({"error": str(exc), "source_hash": exc.source_hash}, job_id),
+                  "http_status": 409}
+    return json.dumps(result)
 
 
 @mcp.tool(description=DESCRIBE_DESC)

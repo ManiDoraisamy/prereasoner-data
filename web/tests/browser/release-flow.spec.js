@@ -801,8 +801,11 @@ test('customer-orders ?load prompt carries its Europe-to-GBP follow-up in the sa
   }
 });
 
-test('a question naming replaced sheets uploads them again and asks once more',async({page})=>{
-  await mockAuth(page,'1');
+// The sheets a page holds are the conversation's until the person edits them there (the sheets-copy class, the review
+// of 2026-12-17). A question named the page's copy after another tab, device or the sidebar had synced newer sheets:
+// refused 409, the page uploaded its own older copy over the newer one. Now a turn that carries no edit of the person's
+// asks on the store's sheets, which the page shows; one that does uploads the page's sheets, the edit in them.
+async function askedOnce(page){
   const uploads=[],statuses=[];
   page.on('request',request=>{
     if(new URL(request.url()).pathname==='/api/conversation/sync'&&request.method()==='POST')uploads.push(request.postDataJSON());
@@ -815,22 +818,131 @@ test('a question naming replaced sheets uploads them again and asks once more',a
   await page.getByRole('button',{name:'Ask',exact:true}).click();
   await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
   expect(uploads).toHaveLength(1);
-  // Another tab replaces the conversation's stored sheets.
-  await page.request.post('/__state',{data:{replaceSource:true}});
+  await page.request.post('/__state',{data:{serveStore:true}});
+  return {uploads,statuses};
+}
+// Another tab's sync: the first order's amount 118 is 218 in the stored sheets.
+function elsewhere(tables){
+  return tables.map(table=>table.name==='orders'?{...table,data:table.data.replace(',GBP,118\n',',GBP,218\n')}:table);
+}
+const firstAmount=page=>page.evaluate(()=>{const sh=BOOK.find(s=>s.cls==='input'&&s.name==='orders');return String(sh.rows[0][sh.cols.indexOf('amount')]);});
+const storeNow=async page=>(await page.request.get('/__state')).json();
+// The sheet the answer's filter drew and the input sheet in view hold the same Paris orders: the reasoning sheets are
+// built on the sheets the page shows.
+const parisAgrees=page=>page.evaluate(()=>{const input=BOOK.find(s=>s.cls==='input'&&s.name==='orders'),at=input.cols.indexOf('city');
+  const filtered=BOOK.find(s=>s.cls==='deriv'&&String(s.sql||'').includes("WHERE city = 'Paris'"));
+  return !!filtered&&filtered.rows.length>0&&JSON.stringify(filtered.rows.map(r=>r.map(String)))===JSON.stringify(input.rows.filter(r=>r[at]==='Paris').map(r=>r.map(String)));});
+test('a question naming replaced sheets asks on the sheets the conversation stores, which the page shows',async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads,statuses}=await askedOnce(page);
+  const stored=elsewhere(uploads[0].tables);
+  expect(stored).not.toEqual(uploads[0].tables);
+  // tab A holds the first copy (118); tab B syncs its own (218); the chat holds no copy of it
+  await page.request.post('/__state',{data:{replaceSource:{tables:stored},filterFromStore:true}});
+  const before=await storeNow(page);
+  expect(before.source.tables).toEqual(stored);
+  expect(await firstAmount(page)).toBe('118');
   await page.locator('#chatq').fill('only Paris');
   await page.getByRole('button',{name:'Send'}).click();
   await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
+  const after=await storeNow(page);
+  expect(after.source.tables).toEqual(stored);                // the store still holds B's sheets: A's older copy was not uploaded over them
+  expect(after.source.hash).toBe(before.source.hash);
+  expect(after.reads[after.reads.length-1]).toBe(before.source.hash);   // A's answer read B's sheets
   expect(statuses).toEqual([200,409,200]);
-  expect(uploads).toHaveLength(2);
-  expect(uploads[1].id).toMatch(new RegExp(`^${conversationPattern()}$`));
-  expect(uploads[1].tables).toEqual(uploads[0].tables);
+  expect(uploads).toHaveLength(1);
+  expect(after.storeReads).toBe(1);
+  expect(await firstAmount(page)).toBe('218');                // A's page draws B's sheets
+  await expect.poll(()=>parisAgrees(page)).toBe(true);
+  await expect(page.locator('#syncstate')).not.toHaveClass(/stale/);
   // The question asked again is the same turn: it names it by the key it was first asked with, and is kept once (T1).
-  const {chatKeys,kept}=await (await page.request.get('/__state')).json();
-  expect(chatKeys).toHaveLength(3);
-  expect(chatKeys[1]).toMatch(/^[A-Za-z0-9_-]{8,64}$/);
-  expect(chatKeys[2]).toBe(chatKeys[1]);
-  expect(chatKeys[0]).not.toBe(chatKeys[1]);
-  expect(kept.map(turn=>[turn.seq,turn.question])).toEqual([[1,'total amount'],[2,'only Paris']]);
+  expect(after.chatKeys).toHaveLength(3);
+  expect(after.chatKeys[1]).toMatch(/^[A-Za-z0-9_-]{8,64}$/);
+  expect(after.chatKeys[2]).toBe(after.chatKeys[1]);
+  expect(after.chatKeys[0]).not.toBe(after.chatKeys[1]);
+  expect(after.kept.map(turn=>[turn.seq,turn.question])).toEqual([[1,'total amount'],[2,'only Paris']]);
+  // A reload in this tab draws the sheets it now holds, the store's, and asks nothing.
+  await page.reload();
+  await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
+  expect(await firstAmount(page)).toBe('218');
+  expect((await (await page.request.get('/__state')).json()).storeReads).toBe(1);
+});
+test('a turn carrying the person\'s own edit uploads it over replaced sheets',async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads,statuses}=await askedOnce(page);
+  await page.request.post('/__state',{data:{replaceSource:{tables:elsewhere(uploads[0].tables)}}});
+  const sid=await page.evaluate(()=>BOOK.find(s=>s.cls==='input'&&s.name==='orders').id);
+  await page.evaluate(id=>pick(id),sid);
+  const amount=await page.evaluate(()=>BOOK.find(s=>s.cls==='input'&&s.name==='orders').cols.indexOf('amount'));
+  await page.locator(`#sheetcard td.wbc[data-sid="${sid}"][data-r="0"][data-c="${amount}"]`).click();
+  await page.keyboard.type('5');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#syncstate')).toHaveClass(/stale/);
+  await page.locator('#chatq').fill('only Paris');
+  await page.getByRole('button',{name:'Send'}).click();
+  await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
+  expect(uploads.length).toBeGreaterThanOrEqual(2);
+  const sent=uploads[uploads.length-1].tables.find(table=>table.name==='orders').data;
+  expect(sent).toContain(',GBP,5\n');                         // the person's edit, sent as theirs
+  expect(statuses[0]).toBe(200);
+  expect((await (await page.request.get('/__state')).json()).storeReads).toBe(0);
+});
+// Asked once more only (the review, 2026-12-17): a third tab, device or the sidebar syncing again before each question
+// reaches the store ends the turn after the second refusal with the page's own word, the page holding the store's copy
+// it read, and nothing kept.
+test('a question whose sheets keep moving is asked once more and then ends',async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads,statuses}=await askedOnce(page);
+  await page.request.post('/__state',{data:{moveEveryAsk:true}});
+  await page.locator('#chatq').fill('only Paris');
+  await page.getByRole('button',{name:'Send'}).click();
+  await expect(page.locator('.failbox')).toContainText('The sheets changed again while this was asked');
+  await page.waitForTimeout(1000);
+  const after=await storeNow(page);
+  expect(statuses).toEqual([200,409,409]);                    // two attempts, then the end: no loop
+  expect(after.chatKeys).toHaveLength(3);
+  expect(uploads).toHaveLength(1);
+  expect(after.storeReads).toBe(1);
+  expect(after.kept.map(turn=>turn.question)).toEqual(['total amount']);
+  expect(await firstAmount(page)).toBe('301');                // the store's copy read at the first refusal
+});
+// A reload in the tab that held the chat drew the tab's own older copy, "in sync", after another tab had synced newer
+// sheets, and a question asked there was refused and its refusal kept as a turn (Chrome, 2026-12-17 20:50Z).
+test('a reload after another tab synced newer sheets draws the stored sheets and the store\'s word',async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads,statuses}=await askedOnce(page);
+  const stored=elsewhere(uploads[0].tables);
+  await page.request.post('/__state',{data:{replaceSource:{tables:stored},stale:true}});
+  await page.reload();
+  await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
+  await expect.poll(()=>firstAmount(page)).toBe('218');
+  await expect(page.locator('#syncstate')).toHaveClass(/stale/);
+  await expect(page.locator('#syncstate')).toHaveAttribute('aria-label','Answer is stale. Recalculate');
+  await page.locator('#chatq').fill('only Paris');
+  await page.getByRole('button',{name:'Send'}).click();
+  await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
+  expect(statuses).toEqual([200,200]);                        // asked on the stored sheets: nothing refused
+  expect(uploads).toHaveLength(1);
+  await expect(page.locator('#syncstate')).not.toHaveClass(/stale/);
+  expect((await (await page.request.get('/__state')).json()).storeReads).toBe(1);
+});
+// A Recalculate stayed "Recalculating with the latest data", disabled, after its answer came (Chrome, 2026-12-17).
+test('a recalculation ends with its turn',async({page})=>{
+  await mockAuth(page,'1');
+  await askedOnce(page);
+  const sid=await page.evaluate(()=>BOOK.find(s=>s.cls==='input'&&s.name==='orders').id);
+  await page.evaluate(id=>pick(id),sid);
+  await page.locator(`#sheetcard td.wbc[data-sid="${sid}"][data-r="0"][data-c="0"]`).click();
+  await page.keyboard.type('109');
+  await page.keyboard.press('Enter');
+  const sync=page.locator('#syncstate');
+  await expect(sync).toHaveAttribute('aria-label','Answer is stale. Recalculate');
+  await sync.click();
+  await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
+  await expect(sync).not.toHaveClass(/checking/);
+  await expect(sync).not.toHaveClass(/stale/);
+  await expect(sync).toBeDisabled();
+  expect(await page.evaluate(()=>RECALCULATING)).toBe(false);
 });
 
 // T1: a chat's turns are the ones the server kept as each settled, not the ones this tab's snapshot saved. A turn
@@ -1080,15 +1192,98 @@ for(const [id,stored] of [[OPENED,'current'],[CHANGED,'stale']])test('a source e
   }else{
     await expect(sync).not.toHaveClass(/stale/);
   }
-  // An edit not yet sent is the page's alone: a reload shows the sheets as the conversation stores them, and the
-  // store's word on its answer.
+  // An edit not yet recalculated is the person's and outlives a reload, drawn with its sign: a reload drew the stored
+  // sheets and the edit was gone, with no word of it (the review, 2026-12-17). Edited back to the stored value, the
+  // store's word stands alone again, also after the next reload.
   await editSource(page,'77');
   await expect(sync).toHaveClass(/stale/);
+  await expect.poll(()=>page.evaluate(id=>sessionStorage.getItem('pr_input_edits_of')==='local-dev '+id,id)).toBe(true);
   await page.reload();
   await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
-  const after=await page.evaluate(()=>({first:String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0])}));
-  expect(after.first).toBe(stored0);
+  const first=()=>page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]));
+  await expect.poll(first).toBe('77');
+  await expect(sync).toHaveClass(/stale/);
+  await expect(sync).toHaveAttribute('aria-label','Answer is stale. Recalculate');
+  await expect(page.locator('.failbox')).toHaveCount(0);
+  await editSource(page,stored0);
+  await expect.poll(first).toBe(stored0);
   if(stale)await expect(sync).toHaveClass(/stale/); else await expect(sync).not.toHaveClass(/stale/);
+  await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits_of'))).toBe(null);
+  await page.reload();
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  expect(await first()).toBe(stored0);
+  if(stale)await expect(sync).toHaveClass(/stale/); else await expect(sync).not.toHaveClass(/stale/);
+});
+// Another conversation's edit never shows: the record names the conversation it was made in.
+test('an edit kept for one conversation is not drawn in another',async({page})=>{
+  await mockAuth(page);
+  await storedConversations(page);
+  await page.goto('/reason/'+OPENED);
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  await editSource(page,'55');
+  await expect.poll(()=>page.evaluate(id=>sessionStorage.getItem('pr_input_edits_of')==='local-dev '+id,OPENED)).toBe(true);
+  await page.goto('/reason/'+CHANGED);
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  expect(await page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]))).toBe('12');
+  await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits_of'))).toBe(null);
+});
+// Nor another account's: a record left in this tab under another account is not drawn and goes (the review, 2026-12-17).
+test('an edit kept under another account in this tab is never drawn',async({page})=>{
+  await mockAuth(page);
+  await storedConversations(page);
+  await page.addInitScript(id=>{ if(sessionStorage.getItem('pr_planted'))return; sessionStorage.setItem('pr_planted','1');
+    sessionStorage.setItem('pr_input_edits_of','another-user '+id);
+    sessionStorage.setItem('pr_input_edits',JSON.stringify([{si:0,name:'payments',data:'amount\n4242'}])); },OPENED);
+  await page.goto('/reason/'+OPENED);
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits_of'))).toBe(null);
+  expect(await page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]))).toBe('10');
+  expect(await page.evaluate(()=>EDITED)).toBe(false);
+});
+// The kept edit goes with New chat, with sign-out, and when the tab's storage refuses it; Recalculate sends it.
+for(const leaving of ['New chat','Sign out','storage full'])test('an edit kept for a reload goes with '+leaving,async({page})=>{
+  await mockAuth(page);
+  await storedConversations(page);
+  await page.goto('/reason/'+OPENED);
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  const kept=()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits_of'));
+  const held=()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits')||sessionStorage.getItem('pr_input_edits:idb'));
+  await editSource(page,'55');
+  await expect.poll(kept).toBe('local-dev '+OPENED);
+  if(leaving==='storage full'){
+    // past the tab's storage the edit stays on the page and the record goes: a reload never draws an older edit
+    await page.evaluate(()=>{ SHEET_HANDOFF.put=async()=>{ const e=new Error('quota'); e.name='QuotaExceededError'; throw e; }; });
+    await editSource(page,'66');
+    await expect(page.locator('#syncstate')).toHaveClass(/stale/);
+    await expect.poll(kept).toBe(null);
+    expect(await held()).toBe(null);
+    expect(await page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]))).toBe('66');
+    await page.reload();
+    await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+    expect(await page.evaluate(()=>String((BOOK.find(s=>s.cls==='input').rows[0]||[])[0]))).toBe('10');
+    return;
+  }
+  if(leaving==='New chat') await page.evaluate(()=>newConversation());   // the rail's New chat button
+  else{ await page.evaluate(()=>{ const menu=document.getElementById('accountmenu'); if(menu)menu.classList.add('open'); });
+    await page.locator('#signoutbtn').click({force:true}); }
+  await expect(page).not.toHaveURL(/\/reason\//);
+  await expect.poll(kept).toBe(null);
+  expect(await held()).toBe(null);
+});
+test('an edit kept for a reload goes with the Recalculate that sends it',async({page})=>{
+  await mockAuth(page,'1');
+  await askedOnce(page);
+  const sid=await page.evaluate(()=>BOOK.find(s=>s.cls==='input'&&s.name==='orders').id);
+  await page.evaluate(id=>pick(id),sid);
+  await page.locator(`#sheetcard td.wbc[data-sid="${sid}"][data-r="0"][data-c="0"]`).click();
+  await page.keyboard.type('109');
+  await page.keyboard.press('Enter');
+  const kept=()=>page.evaluate(()=>sessionStorage.getItem('pr_input_edits_of'));
+  await expect.poll(kept).toMatch(/^local-dev c_/);
+  await page.locator('#syncstate').click();
+  await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
+  await expect.poll(kept).toBe(null);
+  expect(await page.evaluate(()=>SHEET_HANDOFF.get(SS.EDITS))).toBe(null);
 });
 
 // Owner, 2026-11-27: "never ever wait for neon to show engine's answer. Always show engine's answer immediately ... and

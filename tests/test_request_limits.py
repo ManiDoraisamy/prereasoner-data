@@ -161,7 +161,7 @@ def test_a_turn_names_its_conversation_and_its_key_and_keeps_only_its_bounded_fi
     assert (conversation, kept_key, retry) == (cid, key, None)
     assert kept == {"question": "total by tier", "status": "answered", "reply": "Gold: 940.75 USD",
                     "analysis": {k: v for k, v in analysis.items() if k != "views"},
-                    "check": {"state": "decided", "level": "likely_correct"}}, kept
+                    "check": {"state": "decided", "level": "likely_correct"}, "dataset_version": None}, kept
     _, _, none, retried = validate_turn_record({"id": cid, "key": key, "retry": {
         "reply": "Gold: 941 USD", "check": None, "analysis": None,
         "calls": [{"jobId": "j1", "question": "total", "read_as": "total by tier", "sql": "dropped"}]}})
@@ -243,7 +243,8 @@ def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
     answered = {"reply": "Gold: 940.75 USD", "conversation_id": cid, "history": [],
                 "traces": [{"jobId": "j0", "question": "total by tier", "engine": {"status": "clarify"}},
                            {"jobId": "j1", "question": "total by tier", "read_as": "total by customer tier",
-                            "engine": {"status": "answered", "analysis": analysis, "check": check}}]}
+                            "engine": {"status": "answered", "analysis": analysis, "check": check,
+                                       "dataset_version": 3}}]}
     try:
         with patch.object(auth, "_FB_AUTH", Firebase), patch.object(auth, "auth_test_sub", lambda: None), \
                 patch.dict(sys.modules, {"engine.pg": None}), \
@@ -253,7 +254,8 @@ def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
             outcome.update({"result": answered, "raise": None})
             assert ask(turnKey=key) == (200, [(cid, key, {"question": "total by tier", "status": "answered",
                                                           "reply": "Gold: 940.75 USD", "analysis": analysis,
-                                                          "check": check}, None, "id-token")])
+                                                          "check": check, "dataset_version": 3}, None,
+                                                    "id-token")])
             assert ask() == (200, []), "a request with no turn key keeps nothing"
             outcome["result"] = {"reply": "Which tier do you mean?", "conversation_id": cid, "history": [],
                                  "traces": [{"jobId": "j2", "engine": {"status": "clarify"}}]}
@@ -262,15 +264,17 @@ def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
                                  "traces": []}
             assert ask(turnKey=key)[1][0][2] == {"question": "total by tier", "status": "chat",
                                                  "reply": "Hello! Ask me about your sheet.", "analysis": None,
-                                                 "check": None}
+                                                 "check": None, "dataset_version": None}
             retried = {"state": "retried", "level": "likely_correct", "sql": "SELECT 1"}
             outcome["result"] = {"reply": "Gold: 941 USD", "conversation_id": cid, "history": [],
                                  "traces": [{"jobId": "j3", "question": "total by tier", "read_as": "total",
-                                             "engine": {"status": "answered", "check": retried}}]}
+                                             "engine": {"status": "answered", "check": retried,
+                                                        "dataset_version": 4}}]}
             status, recorded = ask(turnKey=key, retry=True)
             assert status == 200 and recorded == [(cid, key, None, {
                 "reply": "Gold: 941 USD", "check": retried, "analysis": None,
-                "calls": [{"jobId": "j3", "question": "total by tier", "read_as": "total"}]}, "id-token")], recorded
+                "calls": [{"jobId": "j3", "question": "total by tier", "read_as": "total"}], "dataset_version": 4},
+                                                   "id-token")], recorded
             assert replies[-1]["kept"] == {"outcome": "kept"}, "the reply says the server keeps its turn"
             # The outside review of 89e23b0c (2026-12-16): the engine told a conflict from a kept turn and the chat
             # did not. A retry the engine keeps another outcome of is answered with the retry it keeps.
@@ -1249,6 +1253,143 @@ def test_a_question_names_its_stored_sheets_and_a_changed_sheet_is_uploaded_agai
         httpd.shutdown()
 
 
+def test_every_answer_carries_the_version_of_the_sheets_it_read():
+    """The version of the conversation's sheets a request read (begin_analysis, under the conversation's lock, with the
+    hash the request named) travels on the response: on an answer whose workbook is saved, on one whose workbook the
+    account had no room for (its analysis dropped from the response: the version was then lost, and no rule could say
+    the answer was stale), and on a retry that found the sheets cannot answer (a clarify, with no workbook). A request
+    that names no analysis read no version and carries none."""
+    import json
+    import threading
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    from engine import conversations, server
+
+    cid = "c_" + "8" * 32
+    stored = [{"name": "orders", "data": "id,amount\n1,2\n2,5\n"}]
+    outcome = {"save": "kept", "answer": "rows"}
+    began = []
+
+    def begin(user_id, conversation_id, spec, question, **_kwargs):
+        began.append(spec["slug"])
+        return {"analysis_id": "a_" + "1" * 32, "slug": spec["slug"], "revision": 1, "dataset_version": 7,
+                "action": "create", "stale": False, "decomposed": False}
+
+    def complete(user_id, conversation_id, descriptor, question, response):
+        if outcome["save"] == "full":
+            raise conversations.QuotaExceeded("conversation storage is full")
+        return {"analysis": descriptor}
+
+    class Model:
+        def serve(self, tables, question, conversation, as_of, **_kwargs):
+            if outcome["answer"] == "cannot":
+                return {"question": question, "result": None, "error": None, "clarify": True,
+                        "reason": "the sheet holds no dates",
+                        "check": {"state": "retried", "level": None, "answerable": False}}
+            return {"question": question, "result": {"columns": ["n"], "rows": [[len(tables[0]["rows"])]]},
+                    "error": None}
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    host, port = httpd.server_address[:2]
+
+    def post(body):
+        request = urllib.request.Request(
+            f"http://{host}:{port}/api/reason", data=json.dumps(body).encode(), method="POST",
+            headers={"Authorization": "Bearer token", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=10) as response:
+                return response.status, json.loads(response.read())
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read())
+
+    try:
+        with (
+            patch.object(server, "_verify_principal", lambda _token: ("sub-1", "uid-1")),
+            patch.object(server, "stored_source", lambda *_args, tables=True: stored if tables else None),
+            patch.object(server, "load_dataset_ops", lambda _conversation: []),
+            patch.object(server, "resolve_conversation", lambda *_args: cid),
+            patch.object(server.master, "relevant_tables", lambda *_args: {"tables": [], "warnings": []}),
+            patch.object(server, "emitter", lambda *_args: (lambda *_a, **_k: None)),
+            patch.object(server, "MODEL", Model()),
+            patch.object(server, "_PARSED_TABLES", server.OrderedDict()),
+            patch.object(server, "begin_analysis", begin),
+            patch.object(server, "complete_analysis", complete),
+            patch.object(server, "fail_analysis", lambda *_args: None),
+        ):
+            ask = {"question": "how many orders", "conversation_id": cid, "source_hash": "a" * 64,
+                   "analysis": {"action": "create", "slug": "order_count"}}
+            status, saved = post(ask)
+            assert status == 200 and saved["dataset_version"] == 7 and saved["analysis"]["dataset_version"] == 7, saved
+            outcome["save"] = "full"
+            status, unsaved = post(ask)
+            assert status == 200 and "analysis" not in unsaved and unsaved["persistence"]["status"] == "unsaved"
+            assert unsaved["dataset_version"] == 7, "an answer whose workbook was not saved still says what it read"
+            outcome["answer"] = "cannot"
+            status, cannot = post(ask)
+            assert status == 200 and cannot.get("clarify") and cannot["dataset_version"] == 7, cannot
+            status, bare = post({key: value for key, value in ask.items() if key != "analysis"})
+            assert status == 200 and "dataset_version" not in bare, bare
+            assert began == ["order_count"] * 3
+    finally:
+        httpd.shutdown()
+
+
+def test_the_catalog_read_refuses_a_replaced_snapshot_it_is_named():
+    """The chat reads the analysis catalog at the start of every turn, naming the snapshot the turn asks on, which it
+    may hold from its own cache (mcp_server/engine_client.py call_conversation_source): replaced since, the catalog read
+    answers 409 with the stored hash, as /api/reason does, so a copy older than the store's never answers (the review,
+    2026-12-17). Named nothing, or the snapshot the store holds, the catalog is listed as before."""
+    import json
+    import threading
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    from engine import conversations, server
+
+    cid, held = "c_" + "7" * 32, {"hash": "b" * 64}
+    checked = []
+
+    def stored_source(user_id, conversation_id, source_hash, *, tables=True):
+        checked.append((user_id, conversation_id, source_hash, tables))
+        if source_hash != held["hash"]:
+            raise conversations.SourceChanged(held["hash"])
+        return None
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.H)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    host, port = httpd.server_address[:2]
+
+    def get(**params):
+        request = urllib.request.Request(f"http://{host}:{port}/api/analyses?" + urllib.parse.urlencode(params),
+                                         headers={"Authorization": "Bearer token"})
+        try:
+            with urllib.request.urlopen(request, timeout=10) as response:
+                return response.status, json.loads(response.read())
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read())
+
+    try:
+        with (
+            patch.object(server, "_verify_principal", lambda _token: ("sub-1", "uid-1")),
+            patch.object(server, "stored_source", stored_source),
+            patch.object(server, "list_analyses", lambda user_id, conversation_id: [{"analysis_id": "a_1"}]),
+        ):
+            status, body = get(conversation_id=cid, source_hash="a" * 64)
+            assert status == 409 and body["source_hash"] == "b" * 64, (status, body)
+            assert checked == [("sub-1", cid, "a" * 64, False)], checked
+            assert get(conversation_id=cid, source_hash="b" * 64) == (200, {"analyses": [{"analysis_id": "a_1"}]})
+            checked.clear()
+            assert get(conversation_id=cid) == (200, {"analyses": [{"analysis_id": "a_1"}]})
+            assert checked == [], "a catalog read naming no snapshot checks none"
+    finally:
+        httpd.shutdown()
+
+
 def test_a_new_accounts_concurrent_first_requests_share_one_principal():
     """Regression for an OBSERVED 500 (2026-10-08, the Community launch test on a new account): the master
     lookup and the conversation sync both inserted the account's principal. The second collided on principal_id,
@@ -1712,6 +1853,8 @@ TESTS = [
 
 
     test_a_question_names_its_stored_sheets_and_a_changed_sheet_is_uploaded_again,
+    test_every_answer_carries_the_version_of_the_sheets_it_read,
+    test_the_catalog_read_refuses_a_replaced_snapshot_it_is_named,
 ]
 
 

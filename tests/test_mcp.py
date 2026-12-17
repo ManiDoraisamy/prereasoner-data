@@ -90,6 +90,15 @@ def test_shape():
     ok(clar["clarify"]["proposed"] == "by country", "clarify carries proposed")
     ok(clar["clarify"]["dropped"] == ["region"], "clarify carries dropped")
     ok("answer" not in clar, "clarify has no answer")
+    # The version of the sheets a call read travels with every outcome that read them: an answer, and a retry that
+    # found the sheets cannot answer (a clarify), whose kept turn decides on it whether it is stale.
+    read = engine_client.shape_reason_response({"question": "q", "clarify": True, "dataset_version": 4,
+                                                "check": {"state": "retried", "answerable": False}}, "j")
+    ok(read["status"] == "clarify" and read.get("dataset_version") == 4, "a clarify carries the version it read")
+    ok(engine_client.shape_reason_response({"question": "q", "result": {"columns": [], "rows": []},
+                                            "dataset_version": 4}, "j").get("dataset_version") == 4,
+       "an answer carries the version it read")
+    ok("dataset_version" not in clar, "a call that read no version carries none")
 
     decompose = engine_client.shape_reason_response(
         {
@@ -281,6 +290,36 @@ def run_integration(base):
        "a shared AsyncClient serves multiple calls in one turn")
 
 
+def test_a_replaced_snapshot_is_the_tools_409_result():
+    """The engine's 409 naming the stored hash ends a chat turn (engine_client.call_query raises it: a refusal handed to
+    the model became the turn's reply, Chrome 2026-12-17); an MCP client is still answered as docs/MCP.md says, with the
+    tool result it had before: the engine's error shaped as every engine error is, with HTTP status 409."""
+    import json
+    from unittest.mock import patch
+
+    from mcp_server import server
+
+    print("[C] prereasoner_query - a replaced snapshot")
+    body = {"error": "the conversation's sheets changed; upload them again", "source_hash": "b" * 64}
+    real_query = engine_client.call_query
+
+    def refuse(request):
+        return httpx.Response(409, json=body)
+
+    async def ask():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(refuse)) as mock:
+            async def query(*args, **kwargs):
+                return await real_query(*args, **{**kwargs, "base_url": "http://engine", "client": mock})
+            with patch.object(engine_client, "call_query", query):
+                return json.loads(await server.prereasoner_query("total amount", job_id="job9",
+                                                                 conversation_id="c_" + "1" * 32, source_hash="a" * 64))
+
+    got = asyncio.run(ask())
+    before = {**engine_client.shape_reason_response(body, "job9"), "http_status": 409}   # call_query's shaped error
+    ok(got == before, f"the tool answers a replaced snapshot as before: {got}")
+    ok(got.get("status") == "error" and got.get("http_status") == 409, "status error, HTTP 409")
+
+
 def test_mcp_server_module_imports():
     """The orchestrator spawns mcp_server/server.py as a stdio SUBPROCESS, so a broken import there
     is invisible to every test that only exercises the pure adapter — which is exactly how an
@@ -333,6 +372,7 @@ def main():
     base = f"http://127.0.0.1:{port}"
     try:
         test_shape()
+        test_a_replaced_snapshot_is_the_tools_409_result()
         test_mcp_server_module_imports()
         test_mcp_stdio_handshake()
         run_integration(base)

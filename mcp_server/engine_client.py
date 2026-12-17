@@ -27,7 +27,9 @@ QUESTION_COUNT_TIMEOUT = 30.0    # one row's update: an API key's answered quest
 TURN_RECORD_TIMEOUT = 5.0        # one row's write: a chat turn the engine keeps (call_record_turn); its reply waits on it
 TURN_KEPT, TURN_CONFLICT, TURN_NOT_KEPT = "kept", "conflict", "not kept"   # how call_record_turn ended
 # Stored sheets this process fetched, by (principal, conversation, source hash). A hash names one content,
-# and the principal keys the entry so a cached copy never answers a user the engine did not authorize.
+# and the principal keys the entry so a cached copy never answers a user the engine did not authorize. A copy found
+# here may be one the conversation has replaced since: the turn's catalog read checks the hash it asks on against the
+# store (call_analysis_catalog), so a replaced copy never answers.
 _SOURCES: OrderedDict = OrderedDict()
 _SOURCES_LOCK = threading.Lock()
 _SOURCES_MAX_CHARS = 64_000_000
@@ -35,7 +37,8 @@ _SOURCES_MAX_CHARS = 64_000_000
 
 class StoredSourceError(Exception):
     """A question named stored sheets the engine does not hold for this user: 409 with the stored hash when
-    they were replaced (the client uploads its sheets again), 404 when there is no such conversation."""
+    they were replaced (the turn ends there and its client acts on the store's copy: the web page asks on it, an add-on
+    uploads its live sheet), 404 when there is no such conversation."""
 
     def __init__(self, status: int, message: str, source_hash: str = ""):
         super().__init__(message)
@@ -79,6 +82,8 @@ def shape_reason_response(engine_json: dict[str, Any], job_id: str | None) -> di
         out["execution"] = j["execution"]
     if j.get("check") is not None:
         out["check"] = j["check"]                  # the answer's mark and its reason (engine/tables.py answer_check)
+    if j.get("dataset_version") is not None:
+        out["dataset_version"] = j["dataset_version"]   # the version of the sheets read; a "cannot answer" read them too
 
     if status == "answered":
         out["answer"] = j.get("result")            # {columns, rows}
@@ -337,6 +342,11 @@ async def call_query(question: str, tables: list[dict], job_id: str | None = Non
     except ValueError:
         return {"status": "error", "http_status": r.status_code,
                 "error": f"engine returned non-JSON (HTTP {r.status_code}): {r.text[:200]}"}
+    if r.status_code == 409 and isinstance(j, dict) and isinstance(j.get("source_hash"), str):
+        # The sheets the question named were replaced since: the caller's turn ends here and its client asks on the
+        # store's sheets. Handed to the model as a tool error, the refusal became the turn's reply and was kept
+        # (Chrome, 2026-12-17).
+        raise StoredSourceError(409, str(j.get("error") or "the conversation's sheets changed"), j["source_hash"])
     shaped = shape_reason_response(j, job_id)
     if r.status_code >= 400:
         shaped["http_status"] = r.status_code
@@ -453,16 +463,21 @@ async def call_record_turn(conversation_id: str, key: str, *, turn: dict[str, An
 async def call_analysis_catalog(conversation_id: str, *, base_url: str | None = None,
                                 token: str | None = None, timeout: float | None = None,
                                 request_id: str | None = None,
-                                client: httpx.AsyncClient | None = None) -> list[dict[str, Any]] | None:
+                                client: httpx.AsyncClient | None = None,
+                                source_hash: str | None = None) -> list[dict[str, Any]] | None:
     """Load the engine-owned analysis catalog used to constrain create/modify selection. A refusal the
-    client can act on raises EngineStatusError; any other failure returns None."""
+    client can act on raises EngineStatusError; any other failure returns None. With ``source_hash``, the snapshot
+    the turn asks on, the engine checks it against the store first: replaced since, it raises StoredSourceError(409)
+    and this process forgets its copies of the conversation's sheets (call_conversation_source answers from them, and
+    a copy older than the store's is never answered on: the review, 2026-12-17)."""
     base = (base_url or _engine_base_url()).rstrip("/")
+    params = {"conversation_id": conversation_id, **({"source_hash": source_hash} if source_hash else {})}
     try:
         async with _http(client, timeout) as http:
             response = await _send(
                 http, "GET",
                 f"{base}/api/analyses",
-                params={"conversation_id": conversation_id},
+                params=params,
                 headers=_headers(token, request_id),
                 timeout=timeout or DEFAULT_TIMEOUT,
             )
@@ -472,6 +487,12 @@ async def call_analysis_catalog(conversation_id: str, *, base_url: str | None = 
     if response.status_code in (401, 404, 429, 503):
         raise EngineStatusError(response.status_code,
                                 str(payload.get("error") or "") if isinstance(payload, dict) else "")
+    if response.status_code == 409 and isinstance(payload, dict) and isinstance(payload.get("source_hash"), str):
+        with _SOURCES_LOCK:
+            for key in [key for key in _SOURCES if key[1] == conversation_id]:
+                del _SOURCES[key]
+        raise StoredSourceError(409, str(payload.get("error") or "the conversation's sheets changed"),
+                                payload["source_hash"])
     if response.status_code != 200 or not isinstance(payload, dict):
         return None
     analyses = payload.get("analyses")

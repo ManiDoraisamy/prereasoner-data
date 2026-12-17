@@ -112,7 +112,7 @@ def test_save_state_locks_and_replaces_only_the_previous_state_bytes():
         def execute(self, statement, params=None):
             text = str(statement)
             self.statements.append((text, params))
-            if 'SELECT analysis, retry FROM "chat"."conversation_turn"' in text:
+            if 'SELECT analysis, retry, dataset_version FROM "chat"."conversation_turn"' in text:
                 self.one = None                                  # no kept turn: the latest completed revision decides
             elif "SELECT c.source_bytes, c.state_bytes" in text:
                 self.one = (100, 20, 1)
@@ -158,9 +158,13 @@ class _StaleStore:
             self.one = (20, self.source_hash, self.version)
         elif "SELECT c.initial_prompt" in text:
             self.one = ("total amount", [], self.state, self.source_hash, self.version)
-        elif 'SELECT analysis, retry FROM "chat"."conversation_turn"' in text:
+        elif 'SELECT analysis, retry' in text and 'FROM "chat"."conversation_turn"' in text:
             assert "ORDER BY seq DESC LIMIT 1" in text, text
-            self.one = (self.turns[-1]["analysis"], self.turns[-1].get("retry")) if self.turns else None
+            held = [turn for turn in self.turns if "status = %s" not in text or turn.get("status") == params[-1]]
+            last = held[-1] if held else None
+            self.one = None if last is None else (
+                (last["analysis"], last.get("retry"), last.get("dataset_version")) if "dataset_version" in text
+                else (last["analysis"], last.get("retry")))
         elif "SELECT ar.dataset_version" in text and "ar.revision = %s" in text:
             _conversation, analysis_id, revision, status = params
             held = self.revisions.get((analysis_id, revision))
@@ -184,17 +188,18 @@ class _StaleStore:
 _A, _B = "a_" + "1" * 32, "a_" + "2" * 32
 
 
-def _turn(analysis, retry=None):
-    return {"analysis": analysis, "retry": retry}
+def _turn(analysis, retry=None, status="answered", version=None):
+    return {"analysis": analysis, "retry": retry, "status": status, "dataset_version": version}
 
 
 def _revision(analysis_id, revision):
     return {"analysis_id": analysis_id, "revision": revision}
 
 
-def _retried(analysis, answerable=True):
+def _retried(analysis, answerable=True, version=None):
     check = {"state": "retried"} if answerable else {"state": "retried", "answerable": False}
-    return {"reply": "180", "analysis": analysis, "check": check}
+    retry = {"reply": "180", "analysis": analysis, "check": check}
+    return retry if version is None else {**retry, "dataset_version": version}
 
 
 # (case, the conversation's dataset version, its kept turns, its revisions, whether the answer shown is stale)
@@ -214,12 +219,29 @@ _STALE_CASES = [
      {(_A, 1): (1, _DONE, 1), (_A, 2): (1, _DONE, 2)}, True),
     ("a retry that did not answer leaves the turn's own answer in view", 2,
      [_turn(_revision(_A, 1), {"reply": "", "check": {"state": "erred"}})], {(_A, 1): (1, _DONE, 1)}, True),
-    ("a retry saying the sheet cannot answer shows no workbook", 2, [_turn(_revision(_A, 1), _retried(None, answerable=False))],
-     {(_A, 1): (1, _DONE, 1)}, False),
+    # a retry that read the sheets and found they cannot answer carries the version it read
+    ("a retry saying the sheet cannot answer, on the stored sheets", 2,
+     [_turn(_revision(_A, 1), _retried(None, answerable=False, version=2))], {(_A, 1): (1, _DONE, 1)}, False),
+    ("a retry saying the sheet cannot answer, on sheets changed since", 3,
+     [_turn(_revision(_A, 1), _retried(None, answerable=False, version=2))], {(_A, 1): (1, _DONE, 1)}, True),
+    ("a retry saying the sheet cannot answer, kept before retries carried a version: the turn's own answer decides", 2,
+     [_turn(_revision(_A, 1), _retried(None, answerable=False))], {(_A, 1): (1, _DONE, 1)}, True),
+    # an answer whose workbook was not saved (the account full: engine/server.py) still read a version of the sheets
+    ("an answer whose workbook was not saved, on the stored sheets", 2, [_turn(None, version=2)], {}, False),
+    ("an answer whose workbook was not saved, on sheets changed since", 3, [_turn(None, version=2)], {}, True),
     # a doubled delivery: the first run began before an edit and completed after the kept second run
     ("a doubled delivery's complete revision no turn names", 2, [_turn(_revision(_A, 2))],
      {(_A, 2): (2, _DONE, 1), (_A, 1): (1, _DONE, 2)}, False),
-    ("the last turn composed, with no workbook, after an edit", 2, [_turn(_revision(_A, 1)), _turn(None)], {(_A, 1): (1, _DONE, 1)}, False),
+    # a turn that answered nothing leaves the answer before it in view: a refusal kept as a turn after another tab's
+    # sync said "in sync" over an answer read on the older sheets (Chrome, 2026-12-17 20:50Z)
+    ("the last turn failed after an edit", 2, [_turn(_revision(_A, 1)), _turn(None, status="failed")],
+     {(_A, 1): (1, _DONE, 1)}, True),
+    ("the last turn asked back after an edit", 2, [_turn(_revision(_A, 1)), _turn(None, status="clarified")],
+     {(_A, 1): (1, _DONE, 1)}, True),
+    ("the last turn a chat reply after an edit", 2, [_turn(_revision(_A, 1)), _turn(None, status="chat")],
+     {(_A, 1): (1, _DONE, 1)}, True),
+    ("the last turn failed, the answer before it current", 1, [_turn(_revision(_A, 1)), _turn(None, status="failed")],
+     {(_A, 1): (1, _DONE, 1)}, False),
     ("the shown revision withdrawn by a refused delivery", 2, [_turn(_revision(_A, 2))],
      {(_A, 1): (1, _DONE, 1), (_A, 2): (1, "failed", 2)}, False),
     # the turn's dataset op moved the version before its run began (engine/server.py applies the ops first)
@@ -291,7 +313,7 @@ def test_a_late_save_cannot_replace_the_same_pages_newer_turn():
 
         def execute(self, statement, params=None):
             self.statements.append(str(statement))
-            if 'SELECT analysis, retry FROM "chat"."conversation_turn"' in str(statement):
+            if 'SELECT analysis, retry, dataset_version FROM "chat"."conversation_turn"' in str(statement):
                 self.one = None                                  # no kept turn
             elif "SELECT c.source_bytes, c.state_bytes" in str(statement):
                 assert "c.state->'saveOrder'" in statement
@@ -440,7 +462,7 @@ def test_source_sync_keeps_the_answer_but_marks_changed_data_stale():
         def execute(self, statement, params=None):
             text = str(statement)
             self.statements.append((text, params))
-            if 'SELECT analysis, retry FROM "chat"."conversation_turn"' in text:
+            if 'SELECT analysis, retry, dataset_version FROM "chat"."conversation_turn"' in text:
                 self.one = None                                  # no kept turn, and no completed revision below
             elif "SELECT c.source_bytes, c.source_hash, c.dataset_version" in text:
                 self.one = (20, "0" * 64, 7)
@@ -573,7 +595,7 @@ def test_an_api_keys_chat_is_one_conversation_named_by_its_key():
             text = str(statement)
             self.statements.append(text)
             self.one = ((10, conversations.source_snapshot_hash(tables), 1) if "SELECT c.source_bytes, c.source_hash" in text
-                        else None if 'SELECT analysis, retry FROM "chat"."conversation_turn"' in text or "SELECT ar.dataset_version" in text else (0,))
+                        else None if 'SELECT analysis, retry, dataset_version FROM "chat"."conversation_turn"' in text or "SELECT ar.dataset_version" in text else (0,))
 
         def fetchone(self):
             return self.one
@@ -1241,6 +1263,43 @@ def _turn_rules(*, owner=True, complete=True, row=None, count=(2, 2), version=2,
             ("SELECT COUNT(*), COALESCE(MAX(seq), 0)", count, [])]
 
 
+def test_a_kept_turn_records_the_version_of_the_sheets_its_answer_read():
+    """An answer read one version of the conversation's sheets (engine/server.py: the version begin_analysis read under
+    the conversation's lock), and the kept turn records it beside its workbook: an answer whose workbook could not be
+    saved (the account full) named none, so no rule could say it was stale (the review of 2026-12-17 20:53Z). Recorded
+    on a new turn and on a turn a later revision replaces; a value that is no version is refused at the request
+    (engine/request_validation.py validate_turn_record)."""
+    from engine.request_validation import RequestValidationError, validate_turn_record
+
+    limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
+    turn = {"question": "total by tier", "status": "answered", "reply": "Gold: 940.75 USD", "analysis": None,
+            "check": _CHECK, "dataset_version": 4}
+    cursor = _Scripted(_turn_rules())
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
+        conversations.TURNS.record("user", _CID, _KEY, turn)
+    insert, params = cursor.writes()[0]
+    assert "dataset_version" in insert and params[-1] == 4, (insert, params)
+    cursor = _Scripted(_turn_rules(row=(3, "total by tier", "answered", "Gold: 900 USD", {**_ANALYSIS, "revision": 1},
+                                        _CHECK, 90, None)))
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
+        conversations.TURNS.record("user", _CID, _KEY, {**turn, "analysis": _ANALYSIS})
+    update, params = cursor.writes()[0]
+    assert update.startswith('UPDATE "chat"."conversation_turn"') and "dataset_version = %s" in update, update
+    assert 4 in params, params
+    body = {"id": _CID, "key": _KEY, "question": "total by tier", "status": "answered", "reply": "940.75",
+            "analysis": None, "check": None}
+    assert validate_turn_record({**body, "dataset_version": 4})[2]["dataset_version"] == 4
+    assert validate_turn_record(body)[2]["dataset_version"] is None
+    assert validate_turn_record({"id": _CID, "key": _KEY, "retry": {"reply": "no", "check": None, "analysis": None,
+                                                                    "dataset_version": 3}})[3]["dataset_version"] == 3
+    for bad in (0, -1, "4", 2.5, True, 2 ** 31):
+        try:
+            validate_turn_record({**body, "dataset_version": bad})
+            raise AssertionError(("kept a version that is none", bad))
+        except RequestValidationError:
+            pass
+
+
 def test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled():
     """T1 (plan 17.3): the browser alone kept a chat's turns, in a snapshot it saved as each turn settled, so a turn
     whose page went before the save was lost to every other tab and device (6 of 24 chats one turn short in the Chrome
@@ -1305,6 +1364,9 @@ def test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled():
             pass
 
 
+_SOURCE_ROW = 'SELECT c.source_hash, c.dataset_version FROM "chat"."conversation" c WHERE'
+
+
 def test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_kept_turns():
     """A turn's retry outcome is kept beside the answer it retried, so a reload shows the retry's answer in its place
     (turn-renderer.js keptTurn); a turn the store never held keeps its retry in its client's snapshot only. The chat's
@@ -1334,12 +1396,20 @@ def test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_ke
                "reply": "something went wrong; try again in a moment", "analysis": None, "check": None, "retry": None}]
     rules = [('FROM "chat"."conversation_turn" WHERE conversation_id = %s ORDER BY seq DESC LIMIT %s', None, kept),
              ('SELECT c.initial_prompt', ("total by tier", [], {"v": 3}, "a" * 64, 1), []),
-             ('FROM "chat"."user_conversation" WHERE conversation_id', (1,), [])]
+             ('FROM "chat"."user_conversation" WHERE conversation_id', (1,), []),
+             (_SOURCE_ROW, ("a" * 64, 1), [])]
     cursor = _Scripted(rules)
     with patch.object(conversations, "_pg", return_value=_Connection(cursor)):
         assert conversations.get_conversation("user", _CID)["turns"] == shaped
     with patch.object(conversations, "_pg", return_value=_Connection(_Scripted(rules))):
-        assert conversations.TURNS.turns("user", _CID) == shaped
+        assert conversations.TURNS.turns("user", _CID) == {"turns": shaped, "source_hash": "a" * 64, "stale": False}
+    # A page reloaded in the tab that held the chat reads the turns alone, and with them the hash of the sheets the
+    # store holds and its word on the answer shown: a reload drew the tab's own older copy as current after another
+    # tab had synced newer sheets (Chrome, 2026-12-17 20:47Z). Synced since the answer read version 2: stale.
+    synced = [('SELECT analysis, retry, dataset_version FROM', (_ANALYSIS, None, 2), []),
+              (_SOURCE_ROW, ("b" * 64, 3), []), *rules]
+    with patch.object(conversations, "_pg", return_value=_Connection(_Scripted(synced))):
+        assert conversations.TURNS.turns("user", _CID) == {"turns": shaped, "source_hash": "b" * 64, "stale": True}
     with patch.object(conversations, "_pg", return_value=_Connection(_Scripted(rules[:1]))):
         try:
             conversations.TURNS.turns("someone else", _CID)
@@ -1689,6 +1759,7 @@ TESTS = [
     test_a_retry_naming_an_unsaved_workbook_is_refused_and_bars_no_later_retry,
     test_a_withdrawn_revision_frees_exactly_its_own_bytes_and_a_named_one_none,
     test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry,
+    test_a_kept_turn_records_the_version_of_the_sheets_its_answer_read,
     test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled,
     test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_kept_turns,
     test_an_api_keys_chat_is_one_conversation_named_by_its_key,

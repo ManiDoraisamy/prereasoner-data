@@ -301,8 +301,9 @@ class H(BaseHTTPRequestHandler):
                 res = {**res, "kept": kept}
             self._send(200, json_dumps(res))
         except engine_client.StoredSourceError as exc:
-            # The question named stored sheets the engine no longer holds as that snapshot: the client
-            # uploads its sheets again and asks with the hash the upload returns.
+            # The question named stored sheets the engine no longer holds as that snapshot: the turn ends here and
+            # keeps nothing, and the client acts on the store's copy (the web page asks on it; an add-on uploads its
+            # live sheet, unless the person's own edit is what the page sends).
             if emit:
                 emit("status", "error")
             self._send(exc.status, json_dumps({"error": str(exc), "source_hash": exc.source_hash}))
