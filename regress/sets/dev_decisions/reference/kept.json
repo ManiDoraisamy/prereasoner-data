@@ -1,22 +1,22 @@
 {
  "databench": {
-  "engine_hash": "18e4f30de9a42ff87da34dd3d78aaf8eded8c6804b2e13ee1dcb5d4d8dbca3ed",
-  "gate": "regress/sets/gates/2026-12-17-2026-12-17-cloud-corr.json"
+  "engine_hash": "d5c1eeea16f03538c4c87a8b4be919dd3614f37617bba5e9725eb480a250b979",
+  "gate": "regress/sets/gates/2026-12-17-2026-12-17-cloud-sheets.json"
  },
  "demo": {
-  "engine_hash": "18e4f30de9a42ff87da34dd3d78aaf8eded8c6804b2e13ee1dcb5d4d8dbca3ed",
-  "gate": "regress/sets/gates/2026-12-17-2026-12-17-cloud-corr.json"
+  "engine_hash": "d5c1eeea16f03538c4c87a8b4be919dd3614f37617bba5e9725eb480a250b979",
+  "gate": "regress/sets/gates/2026-12-17-2026-12-17-cloud-sheets.json"
  },
  "freshdev": {
-  "engine_hash": "18e4f30de9a42ff87da34dd3d78aaf8eded8c6804b2e13ee1dcb5d4d8dbca3ed",
-  "gate": "regress/sets/gates/2026-12-17-2026-12-17-cloud-corr.json"
+  "engine_hash": "d5c1eeea16f03538c4c87a8b4be919dd3614f37617bba5e9725eb480a250b979",
+  "gate": "regress/sets/gates/2026-12-17-2026-12-17-cloud-sheets.json"
  },
  "messy": {
-  "engine_hash": "18e4f30de9a42ff87da34dd3d78aaf8eded8c6804b2e13ee1dcb5d4d8dbca3ed",
-  "gate": "regress/sets/gates/2026-12-17-2026-12-17-cloud-corr.json"
+  "engine_hash": "d5c1eeea16f03538c4c87a8b4be919dd3614f37617bba5e9725eb480a250b979",
+  "gate": "regress/sets/gates/2026-12-17-2026-12-17-cloud-sheets.json"
  },
  "wtq": {
-  "engine_hash": "18e4f30de9a42ff87da34dd3d78aaf8eded8c6804b2e13ee1dcb5d4d8dbca3ed",
-  "gate": "regress/sets/gates/2026-12-17-2026-12-17-cloud-corr.json"
+  "engine_hash": "d5c1eeea16f03538c4c87a8b4be919dd3614f37617bba5e9725eb480a250b979",
+  "gate": "regress/sets/gates/2026-12-17-2026-12-17-cloud-sheets.json"
  }
 }
