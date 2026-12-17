@@ -96,6 +96,7 @@ from engine.request_limits import (
     read_json_object,
 )
 from engine.request_validation import (
+    MAX_REQUEST_BYTES,
     RequestValidationError,
     upload_limit_error,
     validate_reason_request,
@@ -136,7 +137,7 @@ def _start_knowledge_warmup():
     return worker
 
 
-MAX_BODY = 30 * 1024 * 1024
+MAX_BODY = MAX_REQUEST_BYTES
 MAX_SHEETS = 8
 # Parsed uploads by content, so a question over unchanged sheets (sent again or named by hash) is not
 # parsed again. Bounded by cells; the least recently used entry goes first.

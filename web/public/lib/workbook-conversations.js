@@ -56,9 +56,15 @@ async function settleUploadRecord(){
 // The one upload of the sheets to a conversation (a new one when cid is empty); the engine prepares them as it
 // answers, so the home page sends them when they are picked and the first question finds them prepared.
 async function syncSheets(token,cid,question,fingerprint){
+  const body=JSON.stringify({id:cid||'',question:question||'',tables:SHEETS});
+  // one request's body (upload-limits.js requestBytes, the engine's MAX_REQUEST_BYTES): refused here, in words,
+  // before the engine refuses the whole body
+  const limit=globalThis.UPLOAD_LIMITS&&globalThis.UPLOAD_LIMITS.requestBytes;
+  if(limit&&new TextEncoder().encode(body).length>limit)
+    throw new Error('the sheets are larger than one upload holds ('+limit/1048576+' MB); remove a table or some of its rows');
   const r=await fetch(API_BASE+'/api/conversation/sync',{method:'POST',
     headers:{'content-type':'application/json','Authorization':'Bearer '+token},
-    body:JSON.stringify({id:cid||'',question:question||'',tables:SHEETS})});
+    body});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.conversation_id||!j.source_hash)throw new Error(j.error||('the sheets could not be uploaded (HTTP '+r.status+')'));
   try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid:j.conversation_id,sourceHash:j.source_hash,fingerprint}));}catch(_){}

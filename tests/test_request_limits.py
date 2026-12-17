@@ -1520,11 +1520,26 @@ def test_the_clients_upload_limits_are_the_engines():
     text = (Path(__file__).resolve().parents[1] / "web/public/lib/upload-limits.js").read_text(encoding="utf-8")
     assert re.search(r"\bcells:(\d+)", text)[1] == str(MAX_UPLOAD_CELLS), text
     assert re.search(r"\btotalChars:(\d+)", text)[1] == str(MAX_TABLE_TOTAL_CHARS), text
+    assert re.search(r"\brequestBytes:30\*1024\*1024\b", text) and re.search(r"\btextBytes:30\*1024\*1024\b", text), \
+        "one request's body bounds what the page sends, and a text file, one table, may fill it"
     assert not re.search(r"\b(rows|tableChars):", text), "a tab's rows and a table's characters have no limit of their own"
     assert re.search(r"\bcolumns:(\d+)", text)[1] == str(MAX_UPLOAD_COLUMNS), text
     titles = re.search(r"titles:Object\.freeze\(\{lines:(\d+),cells:(\d+),chars:(\d+)\}\)", text)
     assert titles is not None and tuple(map(int, titles.groups())) == (
         MAX_IMPORT_TITLE_LINES, MAX_IMPORT_TITLE_CELLS, MAX_IMPORT_TITLE_CHARS), text
+
+
+def test_a_requests_tables_are_bounded_by_its_body_alone():
+    """DataBench's TripAdvisor (20,000 reviews, 22,984,378 characters, about 23.5 MB as the page sends it) was refused by
+    the request's 20,000,000 characters though its body fits the 30 MiB the engine and the chat read (the ninth outside
+    review, 2026-12-16; B0). One number bounds a request: its body's bytes, engine.request_validation MAX_REQUEST_BYTES,
+    which both servers read and the tables' characters equal, each character being at least one byte."""
+    import engine.server as engine_server
+    import orchestrator.server as chat_server
+    from engine.request_validation import MAX_REQUEST_BYTES
+    assert engine_server.MAX_BODY == chat_server.MAX_BODY == MAX_REQUEST_BYTES == MAX_TABLE_TOTAL_CHARS == 30 * 1024 * 1024
+    reviews = "author,review\n" + "a,\"" + "r" * 22_984_000 + "\"\n"
+    assert [sent["name"] for sent in validate_tables([{"name": "tripadvisor", "data": reviews}])] == ["tripadvisor"]
 
 
 def test_physical_columns_obey_excel_bounds_even_without_a_declared_range():
@@ -1674,7 +1689,7 @@ TESTS = [
     test_shared_request_gate_releases_capacity_and_limits_rate,
     test_distributed_paid_budget_is_atomic_and_releases_lease,
     test_a_repeated_request_id_is_answered_once_with_the_first_response,
-    test_a_lost_reason_response_is_sent_again_and_the_question_runs_once,
+    test_a_lost_reason_response_is_sent_again_and_the_question_runs_once, test_a_requests_tables_are_bounded_by_its_body_alone,
     test_an_answer_still_goes_out_when_its_replay_record_cannot_be_kept,
 
 

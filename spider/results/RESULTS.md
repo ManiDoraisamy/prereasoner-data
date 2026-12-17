@@ -9,6 +9,25 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## One request's body bounds its tables' characters: DataBench's TripAdvisor read, 13 answers won and none lost on DataBench test (2026-12-17; private until Google launches Decision 2)
+
+DataBench's TripAdvisor (20,000 reviews, 22,984,378 characters; 29 questions of DataBench test) was refused by the
+request's 20,000,000 characters, though the body the page sends (about 23.5 MB) fits the 30 MiB the engine and the
+chat service read. The body now bounds the characters (`engine/request_validation.py` MAX_REQUEST_BYTES, 30 MiB; both
+servers' MAX_BODY read it; `web/public/lib/upload-limits.js` requestBytes measures the encoded body before sending).
+
+- **Refused books** (run_public's own checks on each book's CSV), base 590e4f42 -> this change: DataBench test 3 books,
+  101 questions -> 2 books, 72 (TripAdvisor read; 068_WorldBank_Awards past the characters still, 079_Coffee past the
+  cells); DataBench unread 6 books, 60 questions -> 6, 60 (two past the cells now rather than the characters).
+- **Cloud gate** (`2026-12-17-cloud-b0`, build b712745d, against `2026-12-17-cloud-base590`): WikiTableQuestions fresh
+  798 = 798, DataBench unread 246 = 246, HiTab judge 240 = 240; 0 won, 0 lost; unmarked wrong 142 = 142.
+- **DataBench test, totals only** (`2026-12-17-cloud-base590-dbtest`, build fc201578, against `2026-12-17-cloud-b0-dbtest`,
+  build b202792a; 522 questions): right 345 -> 358, 13 won, 0 lost, sign p 0.000; unmarked wrong 28 -> 30.
+- **Judge half**: every workbook of base's served read (judge-base590) reached the engine; none was refused for size, so
+  this change accepts the same 296.
+- **Memory**: TripAdvisor whole through the own-data path (one request database, two questions, fake transports) peaks
+  at 1,009 MiB, 755 MiB over the warm process; first question 26.4 s on the workstation under load.
+
 ## The word the kept rows must mention, asked once beside the reading: a reading defect removed, no accuracy gain claimed (2026-12-17; private until Google launches Decision 2)
 
 A question that names a word its rows must hold ("reviews that mention the pool") was read with that word scored among

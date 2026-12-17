@@ -150,5 +150,20 @@ function page({ signedIn = true, sample = false } = {}) {
   assert.strictEqual(merged.pr_turns_read, 'c_1', 'a read the loader merged is marked done');
   assert.strictEqual((await opened(false, keptTurns)).pr_turns_read, null, 'a read no merge ran is left to the reason page');
   assert.strictEqual((await opened(true, undefined)).pr_turns_read, null, 'a reply without the kept turns is left to the reason page');
+
+  // One request's body bounds an upload (upload-limits.js requestBytes, the engine's MAX_REQUEST_BYTES): a body past it
+  // is refused in words before it is sent, and one inside it is sent (B0, 2026-12-17).
+  const limits = fs.readFileSync(path.join(pub, 'lib', 'upload-limits.js'), 'utf8');
+  const shared = {};
+  vm.runInNewContext(limits, { globalThis: shared, Object });
+  assert.strictEqual(shared.UPLOAD_LIMITS.requestBytes, 30 * 1024 * 1024, 'the body the engine and the chat read');
+  const bounded = page();
+  bounded.context.UPLOAD_LIMITS = { requestBytes: 120 };
+  bounded.run(`SHEETS=[{name:'reviews',data:'r\\n${'x'.repeat(40)}\\n'}]`);
+  await bounded.run(`syncSheets('token','','q','f')`);
+  assert.strictEqual(bounded.sent.length, 1, 'a body inside the limit is sent');
+  bounded.run(`SHEETS=[{name:'reviews',data:'r\\n${'x'.repeat(120)}\\n'}]`);
+  await assert.rejects(bounded.run(`syncSheets('token','','q','f')`), /larger than one upload holds/);
+  assert.strictEqual(bounded.sent.length, 1, 'a body past the limit is never sent');
   console.log('early sync: passed');
 })().catch(error => { console.error(error); process.exit(1); });

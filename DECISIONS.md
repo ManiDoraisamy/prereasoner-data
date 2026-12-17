@@ -5,6 +5,21 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## One request's body bounds its tables' characters (2026-12-17)
+
+**Decision.** A request's tables may hold as many characters as its body holds bytes: `MAX_TABLE_TOTAL_CHARS` is
+`MAX_REQUEST_BYTES` (30 MiB, `engine/request_validation.py`), the body the engine and the chat service read (their
+`MAX_BODY`, until now two copies of the number; Cloud Run takes 32 MiB). `web/public/lib/upload-limits.js` holds the
+same: `totalChars` 31,457,280, a CSV or text file up to 30 MiB (`textBytes`), and `requestBytes`, against which the
+page measures the encoded body of an upload before it sends it (`workbook-conversations.js syncSheets`), refusing in
+words a body that escaping or a wide script takes past it. Part of the plan the owner approved on 2026-12-16 (track
+B, B0). The cells, the columns, the eight tabs and the 16 MiB workbook file stand.
+
+**Why.** The request's 20,000,000 characters were set below the body for no reason of their own, and refused files
+the body carries: DataBench's TripAdvisor (20,000 reviews, 22,984,378 characters, one review column 16.1 million; 29
+questions of DataBench test), about 23.5 MB as the page sends it. A character is at least one byte, so a body bounds
+the characters it carries, and a second, smaller number bounded nothing the body did not.
+
 ## The cell limit governs a tab's rows, and the request's characters a table's (2026-12-16)
 
 **Decision.** A tab's rows and a table's characters have no limit of their own: a workbook's 1,000,000 cells and a

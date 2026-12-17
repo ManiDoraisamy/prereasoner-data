@@ -189,7 +189,7 @@ export async function readWorkbook(normalize = normalizeInWorker) {
   const tables = sheets.map(sheet => {
     const bytes = new TextEncoder().encode(sheet.csv).byteLength;
     byteTotal += bytes;
-    if (byteTotal > MAX_TOTAL_BYTES) throw new Error(`Combined workbook data is larger than ${MAX_TOTAL_BYTES / 1e6} MB.`);
+    if (byteTotal > MAX_TOTAL_BYTES) throw new Error(`Combined workbook data is larger than ${MAX_TOTAL_BYTES / 1048576} MB.`);
     return {name: sheet.name, data: sheet.csv, import: sheet.import, source: {kind: 'excel', warnings: (sheet.import?.warnings || []).map(warning => warning.slice(0,4096))}};
   });
   if (!tables.length) throw new Error('This workbook has no visible table with a header and data rows.');

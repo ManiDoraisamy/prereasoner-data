@@ -37,11 +37,11 @@ from engine.request_limits import (
 from mcp_server import engine_client
 from orchestrator import openai_api
 from orchestrator.orchestrator import retried_turn, run_chat, settled_turn
-from engine.request_validation import RequestValidationError, validate_chat_request
+from engine.request_validation import MAX_REQUEST_BYTES, RequestValidationError, validate_chat_request
 from engine.trace import drain_request
 
 WEB_ROOT = Path(config.__file__).resolve().parent.parent / "web" / "public"
-MAX_BODY = 30 * 1024 * 1024
+MAX_BODY = MAX_REQUEST_BYTES
 # A turn: the engine's longest reply and the model's rounds around it, within the chat service's 300 s request
 # timeout (infra/orchestrator.tf).
 CHAT_TIMEOUT_SECONDS = engine_client.DEFAULT_TIMEOUT + 40
