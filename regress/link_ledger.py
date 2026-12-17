@@ -271,7 +271,8 @@ def served_records(path: Path | None) -> dict:
 
 def right_of(row: dict) -> bool | None:
     """A record's first answer right, whatever its mark: a served record's ``first_right``; a replay record's pick, the
-    answer the choice holds likeliest, which serving shows first (regress/run_dev_decisions.py ``pick_right``). The
+    listed answer the engine's selection served first, as the replay saved it (regress/run_dev_decisions.py
+    ``pick_right``). The
     replay's side was its label "right", which leaves out a right answer marked likely wrong or retried, so the links
     were credited with answers the linkless side gave too (the review of 2026-12-08)."""
     if row is None or row.get("miss"):          # a replay whose call was not recorded did not answer

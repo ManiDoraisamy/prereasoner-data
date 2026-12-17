@@ -1519,8 +1519,8 @@ TAUGHT_STAGE = {"sheet": "sheet", "offered": "shortlist", "operation": "builder"
 
 def taught_stages(set_name: str, taught_run: str) -> dict:
     """The stage map of one of our own dev sets (OWN_SETS): each question of the dev replay's committed reference at
-    the first stage that loses it. right (the always-answering pick is right, dev.pick_right, whatever its mark: a
-    right pick marked very likely wrong was read as a miss); choice (a listed answer was right, the pick another);
+    the first stage that loses it. right (the engine's own first answer is right, dev.pick_right, whatever its mark:
+    a right pick marked very likely wrong was read as a miss); choice (a listed answer was right, the pick another);
     and of the unbuilt, read again by the taught run (--system taught: the engine's closed questions answered by a
     teacher shown the gold program): reading (the taught reading builds a right answer: what the served reading lost),
     else what the teacher says the reading call's options lack: sheet (the compiled sheet misses or misreads what the

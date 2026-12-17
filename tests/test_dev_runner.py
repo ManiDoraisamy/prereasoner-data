@@ -157,6 +157,83 @@ def test_a_runs_references_are_one_generation() -> None:
     print("  PASS  a run's references are kept as one generation, or none")
 
 
+def _selection(probabilities, weights, answers=("right", "wrong")):
+    """The selection the engine makes for two listed answers: closed.choose_answer's own decision over the choice's
+    probabilities and what each candidate rests on, shaped as engine/tables.py TableQuery.select_query returns it (an
+    erred decision's pick as ``erred``, an answered one's as ``selected``)."""
+    from engine.program.closed import ERRED, WARNED, choose_answer
+
+    decision = choose_answer(probabilities, list(answers), rests_on=weights)
+    rows = tuple(((answer,),) for answer in answers)
+    erred = decision.kind == ERRED
+    return SimpleNamespace(selected=None if erred else decision.pick, erred=decision.pick if erred else None,
+                           warned=decision.kind == WARNED, sure=decision.sure, confidence=decision.mark,
+                           probabilities=dict(probabilities), rows=rows, answer=lambda at: rows[at],
+                           pool=[SimpleNamespace(evidence=(f"reading {at}",)) for at in range(len(rows))]), decision
+
+
+def _item(key="q"):
+    return SimpleNamespace(id=key, grade=lambda result: result == [("right",)], alternate=None)
+
+
+def test_the_replay_grades_the_engines_own_pick() -> None:
+    """The twelfth outside review (2026-12-17): pick_right rebuilt the pick from the saved choice probabilities, and the
+    engine's pick weighs each candidate by what it rests on, so 0.54 / 0.46 with the right answer resting on 0.81 (the
+    engine serves the wrong one) against 0.90 (it serves the right one) counted no win and no loss. The replay saves
+    the selection's own pick and grades that: one win, its reverse one loss; a pick of index zero is a pick; a tie is
+    the engine's (the first listing); an empty listing has no pick; an erred answer's first answer is graded apart from
+    its label "asked"; a record that saves no pick has none to grade; and the parity check sees a moved pick or mark."""
+    from regress import run_dev_decisions as dev
+
+    p = {"r00": 0.54, "r01": 0.46}
+    before_selection, before_decision = _selection(p, (0.81, 1.0))
+    after_selection, after_decision = _selection(p, (0.90, 1.0))
+    assert (before_decision.pick, after_decision.pick) == (1, 0), (before_decision, after_decision)
+    before = {"id": "q", **dev.selection_row(_item(), before_selection)}
+    after = {"id": "q", **dev.selection_row(_item(), after_selection)}
+    assert before["choose_p"] == after["choose_p"] and (before["pick"], after["pick"]) == (1, 0), (before, after)
+    assert dev.pick_right(after) is True and dev.pick_right(before) is False
+    won = dev.gate([after], {"q": before})
+    assert (won["pick"], won["reference_pick"], won["wins"], won["losses"]) == (1, 0, 1, 0), won
+    lost = dev.gate([before], {"q": after})
+    assert (lost["pick"], lost["reference_pick"], lost["wins"], lost["losses"]) == (0, 1, 0, 1), lost
+
+    tie_selection, tie_decision = _selection({"r00": 0.5, "r01": 0.5}, (1.0, 1.0), answers=("wrong", "right"))
+    tie = dev.selection_row(_item(), tie_selection)
+    assert tie["pick"] == tie_decision.pick == 0 and dev.pick_right(tie) is False, (tie, tie_decision)
+
+    empty = SimpleNamespace(selected=None, erred=None, warned=False, sure=False, confidence=None, probabilities={"none": 1.0},
+                            rows=(), answer=lambda at: (), pool=[])
+    nothing = dev.selection_row(_item(), empty)
+    assert nothing["pick"] is None and nothing["listed_answer"] == [] and dev.pick_right(nothing) is False, nothing
+    assert nothing["label"] == "asked"
+
+    rows = ((("right",),), (("wrong",),))
+    erred = SimpleNamespace(selected=None, erred=0, warned=False, sure=False, confidence=0.05, probabilities={"r00": 0.3, "r01": 0.3, "none": 0.4},
+                            rows=rows, answer=lambda at: rows[at], pool=[SimpleNamespace(evidence=("reading 0",)), SimpleNamespace(evidence=("reading 1",))])
+    first_right = {"id": "e", "miss": None, "differs": [], **dev.selection_row(_item("e"), erred)}
+    assert first_right["label"] == "asked" and first_right["pick"] == 0 and dev.pick_right(first_right) is True, first_right
+    counts = {"n": 0, "misses": 0, "errors": 0, "mismatches": 0, "labels": {}, "reference_labels": {}, "levels": {}}
+    dev.tally(counts, first_right)
+    dev.tally(counts, {"id": "n", "miss": None, "differs": [], **nothing})
+    assert counts["labels"] == {"asked": 2} and counts["asked_first_right"] == 1, counts
+
+    try:
+        dev.pick_right({"id": "old", "listed_answer": ["a"], "listed_right": [True], "choose_p": {"r00": 1.0}})
+        raise AssertionError("a record without the saved pick was graded")
+    except KeyError:
+        pass
+
+    moved = dict(after)
+    dev.compare(moved, {"q": before}, "messy")
+    assert any(reason.startswith("pick 0 vs 1") for reason in moved["differs"]), moved["differs"]
+    assert any(reason.startswith("mark ") for reason in moved["differs"]), moved["differs"]
+    same = dict(after)
+    dev.compare(same, {"q": dict(after)}, "messy")
+    assert same["differs"] == [], same["differs"]
+    print("  PASS  the replay grades the engine's own pick, whatever the saved probabilities say")
+
+
 TESTS = [
     test_keep_refuses_a_selection_of_the_set,
     test_a_set_of_no_question_is_no_reference,
@@ -165,6 +242,7 @@ TESTS = [
     test_a_resumed_row_is_compared_with_this_runs_reference,
     test_a_resume_refuses_a_label_it_never_writes,
     test_a_runs_references_are_one_generation,
+    test_the_replay_grades_the_engines_own_pick,
 ]
 
 

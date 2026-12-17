@@ -39,6 +39,7 @@ from sklearn.model_selection import GroupKFold
 from engine import config
 from engine.program.mark import FEATURES, MarkFormula, mark_features
 from regress.eval_sets import CallStore, databench, fresh_dev, wtq_dev_sample
+from regress.run_dev_decisions import pick_right
 from regress.messy_cases import cases
 
 DATA = Path(__file__).resolve().parent / "data"
@@ -57,19 +58,19 @@ def workbooks() -> dict[str, str]:
 
 
 def served(row: dict) -> tuple[float, float, bool] | None:
-    """(the served answer's mass, the next answer's, whether the served one is right) as closed.choose_answer serves it,
-    or None with no answer."""
-    p, answers, right = row.get("choose_p") or {}, row.get("listed_answer") or [], row.get("listed_right") or []
-    mass: dict[str, float] = {}
-    first: dict[str, int] = {}
-    for key in sorted(key for key in p if key != "none"):
-        answer = answers[int(key[1:])]
-        mass[answer] = mass.get(answer, 0.0) + p[key]
-        first.setdefault(answer, int(key[1:]))
-    if not mass:
+    """(the served answer's mass, the next answer's, whether the served one is right), or None with no answer. The
+    served answer is the engine's own pick, which the replay saves (regress/run_dev_decisions.py pick_right), never
+    rebuilt here. Its masses are summed from the saved probabilities, the choice's own, before closed.choose_answer
+    weighs each candidate by the reading it rests on: on a question with a group call serving's masses are the weighted
+    ones, which the record does not hold (46 dev questions carry a weight below 1 on 2026-12-17)."""
+    if row.get("pick") is None:
         return None
-    ranked = sorted(mass, key=lambda answer: (-mass[answer], first[answer]))
-    return mass[ranked[0]], mass[ranked[1]] if len(ranked) > 1 else 0.0, bool(right[first[ranked[0]]])
+    p, answers = row.get("choose_p") or {}, row.get("listed_answer") or []
+    mass: dict[str, float] = {}
+    for key in sorted(key for key in p if key != "none"):
+        mass[answers[int(key[1:])]] = mass.get(answers[int(key[1:])], 0.0) + p[key]
+    mine = answers[row["pick"]]
+    return mass.get(mine, 0.0), max((value for answer, value in mass.items() if answer != mine), default=0.0), pick_right(row)
 
 
 def reading_fields(store: CallStore, row: dict) -> dict:

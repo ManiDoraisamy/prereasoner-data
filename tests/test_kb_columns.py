@@ -1291,14 +1291,14 @@ def test_the_links_ledger_reads_every_answer_its_links_can_move_alike_on_both_si
     of 2026-12-08). Both sides are the first answer, whatever its mark; every answer of a linked workbook is listed."""
     from regress.link_ledger import answers_of, right_of, summary_of
 
-    flagged = {"label": "flagged_right", "listed_answer": ["7"], "listed_right": [True], "choose_p": {"r00": 0.6}}
+    flagged = {"label": "flagged_right", "listed_answer": ["7"], "listed_right": [True], "choose_p": {"r00": 0.6}, "pick": 0}
     assert right_of(flagged) is True and right_of({"first_right": False}) is False and right_of({"miss": True}) is None
     columns = [{"book": "b", "tab": "T", "column": "City", "joined": True, "grounded_to": "city", "table_named": "city"},
                {"book": "b", "tab": "T", "column": "Note", "joined": False, "grounded_to": None, "table_named": None}]
     records = {"q1": {"read_as": "the total of Sales where City → country is France", "first_right": True},
                "q2": {"read_as": "the number of lines where Store is Lyon", "first_right": False}}
     linkless = {"q1": flagged, "q2": {"label": "asked", "listed_answer": ["3", "4"], "listed_right": [False, True],
-                                      "choose_p": {"r00": 0.2, "r01": 0.7}}}
+                                      "choose_p": {"r00": 0.2, "r01": 0.7}, "pick": 1}}
     answers = answers_of("b", ["q1", "q2", "q3"], columns, [], records, linkless)
     assert [(a["id"], a["links"], a["right"], a["linkless_right"]) for a in answers] == [
         ("q1", ["City"], True, True), ("q2", [], False, True)], answers

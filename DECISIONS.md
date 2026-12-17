@@ -5,6 +5,23 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## The dev replay grades the engine's own pick (2026-12-17)
+
+**Decision.** The dev replay saves, with each record, the listed candidate the engine's selection served (`pick`: the
+answered or warned one, or an erred answer's first answer; `regress/run_dev_decisions.py` `selection_row`) and grades
+that (`pick_right`); nothing rebuilds the pick from the saved choice probabilities. The replay's gate counts, its
+served comparison, the public runner's stage map, the links ledger and the mark fit (`training/marks/fit.py`) read the
+saved pick, an erred answer's right first answer is counted apart from its label "asked" (`asked_first_right`), and
+the replay's parity check compares the pick and the mark too. The references were regenerated on the engine they were
+kept on (dc6f5ff9), from the recorded calls alone, every other field in exact parity.
+
+**Why.** `pick_right` summed the saved probabilities per answer, and the engine weighs each candidate by the reading
+it rests on (`closed.choose_answer`'s `rests_on`, since 92fa151a), which the saved probabilities do not hold: 0.54 /
+0.46 with the right answer resting on 0.81 (the engine serves the wrong one) against 0.90 (it serves the right one)
+counted no win and no loss (the twelfth outside review, 2026-12-17). CLAUDE.md forbids an evaluator's own copy of a
+serving decision. The labels were always the real selection's, so no label count of the record moves. The mark fit
+still sums the served answer's mass from the saved probabilities, before the weighting, which the record does not hold.
+
 ## One request's body bounds its tables' characters (2026-12-17)
 
 **Decision.** A request's tables may hold as many characters as its body holds bytes: `MAX_TABLE_TOTAL_CHARS` is

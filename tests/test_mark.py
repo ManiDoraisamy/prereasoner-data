@@ -150,9 +150,9 @@ def test_a_refit_for_another_model_holds_the_counts_of_the_references_in_place()
     def write(folder: Path, levels: list[str]) -> None:
         folder.mkdir()
         for at, name in enumerate(SETS):
-            rows = [{"id": f"{name}{n}", "level": level, "choose_p": {"r00": 0.9, NONE: 0.1}, "listed_answer": ["a"], "listed_right": [True]}
+            rows = [{"id": f"{name}{n}", "level": level, "choose_p": {"r00": 0.9, NONE: 0.1}, "listed_answer": ["a"], "listed_right": [True], "pick": 0}
                     for n, level in enumerate(levels)] if at == 0 else []
-            rows.append({"id": f"{name}-unlisted", "level": LEVELS[0], "choose_p": {NONE: 1.0}, "listed_answer": [], "listed_right": []})
+            rows.append({"id": f"{name}-unlisted", "level": LEVELS[0], "choose_p": {NONE: 1.0}, "listed_answer": [], "listed_right": [], "pick": None})
             with gzip.open(folder / f"{name}.jsonl.gz", "wt", encoding="utf-8") as sink:
                 sink.write("".join(json.dumps(row) + "\n" for row in rows))
 

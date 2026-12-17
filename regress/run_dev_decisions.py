@@ -110,7 +110,7 @@ DEMO_MAPS = eval_sets.SETS / "demo_maps"
 RETRY_CALLS = eval_sets.SETS / "retry_calls"
 SETS = ("messy", "wtq", "databench", "freshdev", "demo")
 # The fields of a record that the reference keeps (its timing and comparison are the run's own)
-KEPT = ("id", "set", "kind", "label", "mark", "listed", "listed_answer", "listed_right", "choose_p", "read_as", "error", "miss", "convert_to", "calls", "level")
+KEPT = ("id", "set", "kind", "label", "mark", "listed", "listed_answer", "listed_right", "choose_p", "pick", "read_as", "error", "miss", "convert_to", "calls", "level")
 # The fields of a served record that are kept (--served --keep)
 SERVED_KEPT = ("id", "set", "route", "level", "confidence", "first", "first_right", "first_by_key", "final", "final_right", "final_by_key", "final_route", "retried",
                "yes_no", "first_rows", "final_rows", "read_as", "why", "calls", "clicked", "clicked_right", "clicked_rows")
@@ -357,6 +357,20 @@ def kind_of(selection) -> str:
     return ERRED if selection.selected is None else WARNED if selection.warned else ANSWERED
 
 
+def selection_row(item, selection) -> dict:
+    """A plain replay's record of the selection the engine made for ``item``: its kind, mark and label, every listed
+    answer and its grade, the choice's own probabilities, and ``pick``, the listed candidate the selection served (the
+    answered or warned one, or an erred answer's first answer: shown at once, before its retry), saved from the
+    selection itself and graded by pick_right; None when nothing is listed."""
+    shown = selection.selected if selection.selected is not None else selection.erred
+    rows = selection.answer(shown) if shown is not None else ()
+    kind = kind_of(selection)
+    return dict(kind=kind, level=level_of(selection), label=label_of(kind, graded(item, rows)), mark=selection.confidence,
+                listed=len(selection.rows), listed_answer=[answer_key(listed) for listed in selection.rows],
+                listed_right=[graded(item, selection.answer(at)) for at in range(len(selection.rows))],
+                choose_p=selection.probabilities, pick=shown, read_as=selection.pool[shown].evidence[0] if shown is not None else "")
+
+
 def items_of(name, limit):
     """A dev set's questions (regress/eval_sets.py), the reference's order."""
     with capturing():
@@ -376,21 +390,22 @@ def graded(item, rows) -> bool:
 
 
 def pick_right(row: dict) -> bool:
-    """The always-answering pick: the answer the choice holds likeliest (its probability summed over the listed answers
-    that return it, the earlier listing first among equals), right."""
-    answers, right, p = row.get("listed_answer") or [], row.get("listed_right") or [], row.get("choose_p") or {}
-    mass = {}
-    for at, answer in enumerate(answers):
-        mass[answer] = mass.get(answer, 0.0) + p.get(f"r{at:02d}", 0.0)
-    if not mass:
-        return False
-    best = min(mass, key=lambda answer: (-mass[answer], answers.index(answer)))
-    return bool(right[answers.index(best)])
+    """The engine's first answer right, whatever its mark: the listed candidate the selection itself served, saved by
+    the replay as ``pick`` (the answered or warned one, or an erred answer's first answer, shown before its retry),
+    graded; no pick (nothing listed, a miss, an error) is not right. Never rebuilt from the saved probabilities: the
+    engine weighs each candidate by the reading it rests on (closed.choose_answer's rests_on), which they do not hold,
+    so a rebuilt pick called right a pick production did not make (the twelfth outside review, 2026-12-17). A record
+    that saves no pick has none to grade."""
+    if "pick" not in row:
+        raise KeyError(f"{row.get('id')}: the record saves no pick (written before 2026-12-17): replay it to grade it")
+    pick = row["pick"]
+    return pick is not None and bool((row.get("listed_right") or [])[pick])
 
 
 def gate(rows: list[dict], held: dict) -> dict:
-    """A run against its reference on the same questions: built (some listed answer right), the always-answering pick,
-    its wins and losses, and the unwarned wrong answers, each before and after."""
+    """A run against its reference on the same questions: built (some listed answer right), the engine's first answer
+    right (pick_right: its own pick, whatever its mark), its wins and losses, and the unwarned wrong answers, each
+    before and after."""
     counts = {"built": 0, "reference_built": 0, "pick": 0, "reference_pick": 0, "wins": 0, "losses": 0, "unwarned_wrong": 0, "reference_unwarned_wrong": 0}
     for row in rows:
         theirs = held.get(row["id"])
@@ -409,7 +424,8 @@ def gate(rows: list[dict], held: dict) -> dict:
 
 
 def label_of(kind: str, right: bool) -> str:
-    """The per-answer label; an answer most likely wrong (closed.ERRED, retried in serving) is "asked"."""
+    """The per-answer label; an answer most likely wrong (closed.ERRED, retried in serving) is "asked", whether or not
+    its first answer is right: the summary counts those right apart (asked_first_right, by pick_right)."""
     if kind == ERRED:
         return "asked"
     return ("flagged_" if kind == WARNED else "") + ("right" if right else "wrong")
@@ -644,6 +660,10 @@ def compare(row: dict, held: dict, name: str) -> None:
                 differs.append(f"listed answers ({len(mine)} vs {len(recorded)}, first differs at {first})")
             if row.get("choose_p") != theirs.get("choose_p"):
                 differs.append("choice probabilities")
+            if row.get("pick") != theirs.get("pick"):
+                differs.append(f"pick {row.get('pick')} vs {theirs.get('pick')}")
+            if row.get("mark") != theirs.get("mark"):     # the answer's mark moves where its label does not (2026-12-17)
+                differs.append(f"mark {row.get('mark')} vs {theirs.get('mark')}")
             if (row.get("listed_right") or []) != (theirs.get("listed_right") or []):
                 differs.append("listed grades")
             if row["label"] != reference_label:
@@ -676,12 +696,16 @@ def known(rows: list[dict], target: Path) -> list[dict]:
 
 def tally(counts: dict, row: dict) -> None:
     """A plain replay's record added to its set's counts: questions, misses, errors, mismatches with the reference,
-    labels (its own and the reference's), each mark's answers and how many are right, the retry's outcomes."""
+    labels (its own and the reference's), the asked answers whose first answer is right (asked_first_right: shown at
+    once before the retry, right by the engine's own pick), each mark's answers and how many are right, the retry's
+    outcomes."""
     counts["n"] += 1
     counts["misses"] += row.get("miss") is not None
     counts["errors"] += row.get("error") is not None
     counts["mismatches"] += bool(row.get("differs")) and row.get("miss") is None
     counts["labels"][row["label"]] = counts["labels"].get(row["label"], 0) + 1
+    if row["label"] == "asked" and row.get("miss") is None and pick_right(row):
+        counts["asked_first_right"] = counts.get("asked_first_right", 0) + 1
     if row.get("reference_label") is not None:
         counts["reference_labels"][row["reference_label"]] = counts["reference_labels"].get(row["reference_label"], 0) + 1
     if row.get("level"):     # each of the four marks: how many answers carry it, and how many of those are right
@@ -1046,24 +1070,17 @@ def main() -> int:
                             book = workbook_key(item, upload_of(name, args))
                         database.active_sheet = in_view(item, upload_of(name, args))     # each question's own tab in view
                         selection = planner.select_query(item.question, tables)
-                    shown = selection.selected if selection.selected is not None else selection.erred
-                    rows = selection.answer(shown) if shown is not None else ()
-                    kind = kind_of(selection)
-                    listed_right = [graded(item, selection.answer(at)) for at in range(len(selection.rows))]
-                    row.update(kind=kind, level=level_of(selection), label=label_of(kind, graded(item, rows)), mark=selection.confidence,
-                               listed=len(selection.rows),
-                               listed_answer=[answer_key(listed) for listed in selection.rows], listed_right=listed_right,
-                               choose_p=selection.probabilities, read_as=selection.pool[shown].evidence[0] if shown is not None else "")
-                    if query_replay is not None and kind == ERRED and name != "demo":
+                    row.update(selection_row(item, selection))
+                    if query_replay is not None and row["kind"] == ERRED and name != "demo":
                         row["retry"] = retry_row(planner, item, selection)
                 except ReplayMiss as miss:
                     book, tables = None, None
                     request.close()
-                    row.update(kind=ERRED, label="asked", miss=str(miss), listed_answer=None, choose_p=None, listed_right=None)
+                    row.update(kind=ERRED, label="asked", miss=str(miss), listed_answer=None, choose_p=None, pick=None, listed_right=None)
                 except Exception as error:     # the measurement recorded a failed question as asked, with its error
                     book, tables = None, None
                     request.close()
-                    row.update(kind=ERRED, label="asked", error=f"{type(error).__name__}: {str(error)[:160]}", listed_answer=[], choose_p=None, listed_right=[])
+                    row.update(kind=ERRED, label="asked", error=f"{type(error).__name__}: {str(error)[:160]}", listed_answer=[], choose_p=None, pick=None, listed_right=[])
                 row["calls"] = sorted(replay.used)     # the calls beside the reading call finish in any order
                 row["seconds"] = round(time.perf_counter() - clock, 3)
                 compare(row, held, name)
