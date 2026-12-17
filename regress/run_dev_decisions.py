@@ -234,6 +234,23 @@ UPLOADS = {"freshdev": "file", "messy": "grids", "wtq": "csv", "databench": "csv
 UPLOAD_JS = Path(__file__).with_name("upload_sheets.js")
 
 
+def in_view(item, upload: str | None) -> str | None:
+    """The tab a client names as in view for the item's question (the engine's active_sheet), as the product sends it:
+    under --upload sidebar, the tab the question was written on (eval_sets.fresh_tab), which the Sheets sidebar sends
+    as its active sheet and first (uploaded_tables "sidebar"), named as engine/server.py names the sent tables
+    (table_name). None for a client that names no tab (the web page's file upload, "file"; the CSV and grid
+    uploads), for the workbook read whole, and for a set that records no tab (messy, WikiTableQuestions, DataBench,
+    the demo): the engine then reads the first data table's tab as in view (closed.sheet_state), as it does for that
+    client. A replay never states a tab the product would not (the Accuracy review, 2026-12-17). Before 2026-12-17 a
+    served sidebar read named it only by sending that tab first: regress/live_schema.py served opened its request
+    database with no active_sheet, and KnowledgeReasoner.serve's nested one kept it."""
+    from engine.tables import table_name
+    if upload != "sidebar" or item.id.split("/", 1)[0] not in eval_sets.FRESH_ROOTS:
+        return None
+    tab = eval_sets.fresh_tab(item)
+    return table_name(tab) if tab else None
+
+
 def workbook_key(item, upload: str | None):
     """What a replay holds a workbook's request tables by: the workbook, and under the sidebar's way the tab in view."""
     return (item.book, eval_sets.fresh_tab(item)) if upload == "sidebar" else item.book
@@ -466,38 +483,38 @@ class ServedEntry:
         self.first = None
         self.timing = {}
 
-    def serve(self, tables, question, schema):
+    def serve(self, tables, question, schema, active_sheet=None):
         """The engine's answer, timed as engine/server.py times a request: its one [timing] line printed, its phases
-        kept (``timing``)."""
+        kept (``timing``). ``active_sheet``: the tab the client names as in view (in_view)."""
         from engine import request_timing
         token = request_timing.begin("served")
         try:
-            self.first = self.reasoner.serve(tables, question, schema)
+            self.first = self.reasoner.serve(tables, question, schema, active_sheet=active_sheet)
             return self.first
         finally:
             self.timing = request_timing.snapshot()
             request_timing.emit("served")
             request_timing.end(token)
 
-    def settled(self, response, tables, question):
-        return self.reasoner.settled(response, tables, question)
+    def settled(self, response, tables, question, active_sheet=None):
+        return self.reasoner.settled(response, tables, question, active_sheet=active_sheet)
 
-    def ask(self, tables, question) -> tuple[dict, dict]:
+    def ask(self, tables, question, active_sheet=None) -> tuple[dict, dict]:
         from regress.live_schema import served
         self.first = None
-        final = served(self.schema, self.serve, tables, question, self.schema)
+        final = served(self.schema, self.serve, tables, question, self.schema, active_sheet=active_sheet)
         return self.first, final
 
-    def click(self, tables, question, held: dict) -> dict:
+    def click(self, tables, question, held: dict, active_sheet=None) -> dict:
         """The Retry a likely-wrong answer offers, clicked: the request a client sends for it, served on its own request
         database as the answer was (KnowledgeReasoner.retry). The answer the person held stays where the retry neither
         answers nor asks, as for the retry a very-likely-wrong answer is owed (KnowledgeReasoner.settled)."""
         from regress.live_schema import served
 
-        def retry(tables, question):
-            return self.reasoner.retry(tables, question)
+        def retry(tables, question, active_sheet=None):
+            return self.reasoner.retry(tables, question, active_sheet=active_sheet)
 
-        again = served(self.schema, retry, tables, question)
+        again = served(self.schema, retry, tables, question, active_sheet=active_sheet)
         return again if isinstance(again, dict) and (again.get("result") is not None or again.get("clarify") is True) else held
 
 
@@ -729,12 +746,12 @@ def served_run(names: list[str], args, out: Path, replay: Replay, query_replay: 
                 try:
                     if workbook_key(item, upload_of(name, args)) != book:
                         book, tables = workbook_key(item, upload_of(name, args)), tables_of(item, upload_of(name, args), args.unstyled)
-                    first, final = entry.ask(tables, item.question)
+                    first, final = entry.ask(tables, item.question, in_view(item, upload_of(name, args)))
                     row = served_row(item, name, first if isinstance(first, dict) else {}, final if isinstance(final, dict) else {})
                     row["timing"] = {span: round(ms) for span, ms in sorted(entry.timing.items())}
                     if row["level"] == LIKELY_WRONG and row["first"] == "answer":
                         # the owner's table (2026-11-29): the set as served, and with every likely-wrong answer's Retry clicked
-                        clicked = entry.click(tables, item.question, final)
+                        clicked = entry.click(tables, item.question, final, in_view(item, upload_of(name, args)))
                         row["clicked"], row["clicked_right"], _ = served_outcome(item, clicked)
                         row["clicked_rows"] = kept_rows(served_rows(clicked))
                 except Exception as error:     # a refused upload is the product's answer; anything else failed to measure
@@ -1025,8 +1042,9 @@ def main() -> int:
                             book, tables = None, None
                             request.close()
                             tables = tables_of(item, upload_of(name, args), args.unstyled)
-                            request.enter_context(scratch_database())
+                            database = request.enter_context(scratch_database())
                             book = workbook_key(item, upload_of(name, args))
+                        database.active_sheet = in_view(item, upload_of(name, args))     # each question's own tab in view
                         selection = planner.select_query(item.question, tables)
                     shown = selection.selected if selection.selected is not None else selection.erred
                     rows = selection.answer(shown) if shown is not None else ()

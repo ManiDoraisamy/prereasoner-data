@@ -2565,6 +2565,52 @@ def test_the_tab_in_view_is_the_requests_active_sheet():
     assert in_view(None) == {"orders"}
 
 
+def test_a_sidebar_read_names_its_tab_in_view_to_the_engine():
+    """A client names the tab it has in view (active_sheet): the Sheets sidebar and the Excel pane their active sheet;
+    the web page's file upload names none. The evaluators name a tab only where the product does (run_dev_decisions.
+    in_view): under --upload sidebar, the tab each question was written on, as table_name names the sent tables; none
+    for the web's file upload, the workbook read whole, or a set that records no tab, so a replay never states a tab
+    the product would not (the Accuracy review, 2026-12-17). They pass it as engine/server.py's request does: the dev
+    replay's selections on their scratch database, the served reads (regress/live_schema.served, run by
+    run_dev_decisions --served and run_frozen) on their request database and in the retry each is owed, which the
+    wrapper dropped: the nested request database KnowledgeReasoner.serve opens kept the outer one's None."""
+    import types
+
+    import engine.prepared as prepared
+    from engine.tables import table_name
+    from regress import eval_sets, live_schema
+    from regress import run_dev_decisions as dev
+
+    item = types.SimpleNamespace(id="fd/FD-9999", book="b")
+    held_tab = eval_sets.fresh_tab
+    eval_sets.fresh_tab = lambda _item: "County Totals"
+    try:
+        assert dev.in_view(item, "sidebar") == table_name("County Totals") == "county_totals"
+        assert dev.in_view(item, "file") is None, "the web page's upload names no tab"
+        assert dev.in_view(item, None) is None, "the workbook read whole: no client names a tab"
+        assert dev.in_view(types.SimpleNamespace(id="messy0", book="m"), "sidebar") is None, "a set that records no tab names none"
+    finally:
+        eval_sets.fresh_tab = held_tab
+    seen = []
+
+    class Reasoner:
+        def serve(self, tables, question, schema, active_sheet=None):
+            seen.append(("serve", active_sheet, prepared.current_database().active_sheet))
+            return {"result": {"rows": [[1]]}}
+
+        def settled(self, response, tables, question, active_sheet=None):
+            seen.append(("settled", active_sheet))
+            return response
+
+    held_knowledge = prepared.knowledge
+    prepared.knowledge = lambda: types.SimpleNamespace(base=lambda: None)
+    try:
+        live_schema.served("s", Reasoner().serve, [], "q", "s", active_sheet="County_Totals")
+    finally:
+        prepared.knowledge = held_knowledge
+    assert seen == [("serve", "County_Totals", "County_Totals"), ("settled", "County_Totals")], seen
+
+
 def test_an_uploaded_sheets_grid_keeps_its_structure():
     """The own-data path reads each request table's grid (engine/tables.py table_grid): an uploaded sheet's CSV as
     plain rows, blank rows kept, cells typed as parse_rows types them and trailing blank columns trimmed, where the
@@ -2612,7 +2658,7 @@ TESTS = [
     test_the_store_shares_the_request_database_with_a_table_named_like_its_own,
     test_the_guard_reads_keywords_outside_quoted_names_and_literals,
     test_one_question_is_answered_once_per_request,
-    test_the_tab_in_view_is_the_requests_active_sheet,
+    test_the_tab_in_view_is_the_requests_active_sheet, test_a_sidebar_read_names_its_tab_in_view_to_the_engine,
     test_an_uploaded_sheets_grid_keeps_its_structure,
     test_schema_graph_preserves_zero_padded_source_codes,
     test_evaluator_shards_are_disjoint_complete_and_merge_only_matching_checkpoints,

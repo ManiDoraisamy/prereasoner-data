@@ -89,16 +89,18 @@ def live_schema(env_name: str = "AUTH_TEST_SUB") -> LiveSchemaLease:
 def served(schema: str, serve, /, *args, mode: str | None = None, **kwargs):
     """One request served as engine/server.py serves it: inside an analysis execution context, on the request's
     own database (engine/prepared.py; the caller's, when it opened one), with the backend actually used reported.
+    ``active_sheet`` (a keyword ``serve`` takes) is the tab the client has in view: the request database is opened with
+    it here, as engine/server.py's request opens it in KnowledgeReasoner.serve, and the retry it is owed reads it.
     World questions run only this way, through the shared deterministic plan; a live suite that calls ``serve``
     bare exercises no production path."""
     from engine.deterministic.context import analysis_execution_context, enforce_execution_response
     from engine.prepared import request_database
 
-    with analysis_execution_context(None, schema, execution_mode=mode), request_database():
+    with analysis_execution_context(None, schema, execution_mode=mode), request_database(kwargs.get("active_sheet")):
         response = enforce_execution_response(serve(*args, **kwargs), mode)
         # The engine answers first: an answer's mark is settled, or the retry it is owed run, by its caller
         # (the chat service, after it has shown the answer). A live suite reads the settled answer.
         owner = getattr(serve, "__self__", None)
         if isinstance(response, dict) and hasattr(owner, "settled") and len(args) >= 2:
-            response = owner.settled(response, args[0], args[1])
+            response = owner.settled(response, args[0], args[1], active_sheet=kwargs.get("active_sheet"))
         return response
