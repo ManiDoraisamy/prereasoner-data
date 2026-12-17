@@ -168,7 +168,7 @@ def test_a_resumed_served_read_asks_every_failed_question_again_and_keeps_only_a
     class Entry:
         timing = {}
 
-        def ask(self, tables, question):
+        def ask(self, tables, question, active_sheet=None):     # as ServedEntry.ask: the tab the client names
             outcome = script[question.split()[-1]].pop(0)
             if isinstance(outcome, Exception):
                 raise outcome
