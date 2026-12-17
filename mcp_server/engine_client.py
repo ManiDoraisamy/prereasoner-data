@@ -414,9 +414,10 @@ async def call_record_turn(conversation_id: str, key: str, *, turn: dict[str, An
     of its retry: asked once more when the first try did not reach the engine or the engine failed, never after a
     timeout (the turn's reply waits on this call: at most about one TURN_RECORD_TIMEOUT). Returns how it ended,
     {"outcome": TURN_KEPT | TURN_CONFLICT | TURN_NOT_KEPT}: kept (recorded, or the same turn kept before); conflict,
-    the engine keeping another outcome under the key, with ``retry`` the retry it keeps (its answer is the turn's on
-    every reload, so the client that asked shows it now: the outside review of 89e23b0c, 2026-12-16, found the two
-    told apart by the engine and not by the chat); or not kept (no turn under the key, a refusal such as the person's
+    the engine keeping another outcome under the key, with ``retry`` the retry it keeps and with ``turn`` the turn it
+    keeps (its answer is the turn's on every reload, so the client that asked shows it now: the outside review of
+    89e23b0c, 2026-12-16, found the two told apart by the engine and not by the chat; the Chrome gate of 417f2d07,
+    2026-12-17, a request delivered twice whose second run's reply was drawn over the first's kept answer); or not kept (no turn under the key, a refusal such as the person's
     storage full, no answer). A refused turn is not asked again."""
     base = (base_url or _engine_base_url()).rstrip("/")
     body: dict[str, Any] = {"id": conversation_id, "key": key}
@@ -440,8 +441,9 @@ async def call_record_turn(conversation_id: str, key: str, *, turn: dict[str, An
                     and type(ack.get("recorded")) is bool):
                 return {"outcome": TURN_NOT_KEPT}
             if ack.get("conflict"):
-                kept = ack.get("retry")
-                return {"outcome": TURN_CONFLICT, "retry": kept if isinstance(kept, dict) else None}
+                kept, held = ack.get("retry"), ack.get("turn")
+                return {"outcome": TURN_CONFLICT, "retry": kept if isinstance(kept, dict) else None,
+                        "turn": held if isinstance(held, dict) else None}
             return {"outcome": TURN_KEPT}
         if response.status_code < 500:
             return {"outcome": TURN_NOT_KEPT}

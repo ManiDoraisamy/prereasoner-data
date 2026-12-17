@@ -313,6 +313,51 @@ assert.strictEqual(R.keptRetry({kept: {outcome: 'conflict', retry: {reply: 'no',
 assert.strictEqual(R.keptRetry({reply: '180'}), null);
 assert.strictEqual(R.keptRetry(null), null);
 
+// A request delivered twice (the Chrome gate of 417f2d07, 2026-12-17): the store refused the second run's reply beside
+// the first run's kept answer. The question's reply names the turn kept (the chat's ``kept``: {outcome: 'conflict',
+// turn}), and every client draws it now, as a reload does: its retry's answer in its place where the retry answered.
+const firstRun = kept(12, k1, 'which country has the highest average amount in US dollars?',
+  'city \u2192 country: United States; average amount \u2192 USD: 876.00',
+  {analysis: {analysis_id: 'a_4ffc', revision: 1}, check: {state: 'answered', level: 'very_likely_correct'}});
+const refusedRun = 'This request ID belongs to a different input. Start a new request.';
+assert.deepStrictEqual(R.keptAnswer({reply: refusedRun, kept: {outcome: 'conflict', retry: null, turn: firstRun}}),
+  R.keptTurn(firstRun));
+assert.strictEqual(R.keptAnswer({reply: refusedRun, kept: {outcome: 'conflict', turn: firstRun}}).reply, firstRun.reply);
+const firstRetried = Object.assign({}, firstRun, {retry: {reply: 'United States: 880.00', analysis: {analysis_id: 'a_4ffc',
+  revision: 2}, check: {state: 'retried', level: 'likely_correct'}, calls: []}});
+assert.strictEqual(R.keptAnswer({kept: {outcome: 'conflict', turn: firstRetried}}).reply, 'United States: 880.00');
+assert.strictEqual(R.keptAnswer({reply: 'x', kept: {outcome: 'kept'}}), null, "a turn the server kept is the reply's");
+assert.strictEqual(R.keptAnswer({reply: 'x', kept: {outcome: 'conflict', retry: newer, turn: null}}), null,
+  "a retry's conflict is keptRetry's");
+assert.strictEqual(R.keptAnswer({reply: 'x', kept: {outcome: 'conflict', turn: Object.assign({}, firstRun,
+  {status: 'failed'})}}), null, 'a failure the server keeps never takes the reply\'s place');
+assert.strictEqual(R.keptAnswer({reply: 'x'}), null);
+assert.strictEqual(R.keptAnswer(null), null);
+// Which run a reply is: one naming none of the calls its page followed live is another run's.
+assert.strictEqual(R.anotherRun([{jobId: 't_bbbbbbbb_0'}], [{jobId: 't_aaaaaaaa_0'}]), true);
+assert.strictEqual(R.anotherRun([{jobId: 't_aaaaaaaa_0'}, {jobId: 't_aaaaaaaa_1'}], [{jobId: 't_aaaaaaaa_0'}]), false,
+  'a call the stream missed is the same run');
+assert.strictEqual(R.anotherRun([{jobId: 't_bbbbbbbb_0'}], []), false, 'nothing followed live: the reply is the turn');
+assert.strictEqual(R.anotherRun([], [{jobId: 't_aaaaaaaa_0'}]), false, 'a reply with no engine call names no run');
+// The reload of a snapshot saved before the fix, R7F's customer-orders as kept: the page saved the refused run's words
+// beside the first run's workbook and mark, with no failure flag, and the server keeps 876.00. The server's turn is
+// drawn, by a client that keeps each turn's workbook and by one that keeps none.
+const r7fSnapshot = {q: firstRun.question, reply: refusedRun, key: k1, analysis: firstRun.analysis, check: firstRun.check};
+for (const fields of [books, web]) {
+  merged = R.mergedTurns([r7fSnapshot], [firstRun], fields);
+  assert.strictEqual(merged.behind, true);
+  assert.strictEqual(merged.turns[0].saved, null, "the server's answer, not the refused run's words");
+  assert.strictEqual(merged.turns[0].kept.reply, firstRun.reply);
+}
+// A snapshot ahead of the server (a later revision whose write is not kept yet) stays, whatever its reply.
+merged = R.mergedTurns([Object.assign({}, r7fSnapshot, {reply: '880.00', analysis: {analysis_id: 'a_4ffc', revision: 2}})],
+  [firstRun], books);
+assert.strictEqual(merged.behind, false);
+assert.strictEqual(merged.turns[0].saved.reply, '880.00');
+// The same answer, as the page held it: the snapshot as saved.
+merged = R.mergedTurns([Object.assign({}, r7fSnapshot, {reply: firstRun.reply + '\n'})], [firstRun], books);
+assert.strictEqual(merged.behind, false);
+
 // Nothing kept (a chat from before turns were kept): the snapshot as saved.
 merged = R.mergedTurns(saved, [], web);
 assert.strictEqual(merged.behind, false);

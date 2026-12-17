@@ -361,12 +361,17 @@ async function ask(question) {
     attempts.end();
     if (response.error) throw new Error(response.error);
     state.conversationId = response.conversation_id || state.conversationId;
-    state.turns[state.turns.length - 1] = {
-      question, reply: response.reply || 'No answer was returned.', reasoning: mapReasoning(response),
-      conversationId: state.conversationId, key: turnKey,
-      check: renderer.turnCheck ? renderer.turnCheck(response.traces) : null
-    };
-    state.history.push({role: 'assistant', content: response.reply || ''});
+    // The server keeps another answer under this turn's key (a request delivered twice, its second run refused): the
+    // turn is the kept answer, as every reload shows it (turn-renderer.js keptAnswer).
+    const kept = renderer.keptAnswer && renderer.keptAnswer(response);
+    state.turns[state.turns.length - 1] = kept
+      ? {question, reply: kept.reply, reasoning: [], conversationId: state.conversationId, key: turnKey, check: kept.check}
+      : {
+        question, reply: response.reply || 'No answer was returned.', reasoning: mapReasoning(response),
+        conversationId: state.conversationId, key: turnKey,
+        check: renderer.turnCheck ? renderer.turnCheck(response.traces) : null
+      };
+    state.history.push({role: 'assistant', content: kept ? kept.reply : (response.reply || '')});
     renderTurns();
     notice('');
     // A failed save loses nothing on screen; the next answer saves the whole conversation again.

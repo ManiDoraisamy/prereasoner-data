@@ -220,7 +220,9 @@ function askPrereasoner(request) {
     reply: String(raw.reply || '').trim(),
     conversationId: raw.conversation_id || null,
     history: normalizeHistory_(raw.history),
-    traces: traceSummary_(raw)
+    traces: traceSummary_(raw),
+    // How the server kept the turn: with another turn kept under its key, that turn (turn-renderer.js keptAnswer).
+    kept: raw.kept && typeof raw.kept === 'object' ? raw.kept : null
   };
 }
 

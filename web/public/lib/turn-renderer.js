@@ -546,6 +546,29 @@
       ? retry : null;
   }
 
+  // The answer the server keeps for a turn when its question's reply says it kept another turn under the key (the
+  // chat's ``kept``: {outcome: 'conflict', turn}, engine/conversations.py TurnStore.record): the request was delivered
+  // twice, and the second run's answer was refused beside the first's (the Chrome gate of 417f2d07, 2026-12-17). It
+  // is the turn on every reload, so the client that asked shows it now, as a reload draws it (keptTurn: its retry's
+  // answer in its place). Null otherwise, and for a kept failure: the reply's own failure is as good.
+  function keptAnswer(body) {
+    var kept = body && typeof body === 'object' ? body.kept : null;
+    var turn = kept && kept.outcome === 'conflict' ? kept.turn : null;
+    if (!turn || typeof turn !== 'object' || turn.status === 'failed' || typeof turn.reply !== 'string' || !turn.reply) {
+      return null;
+    }
+    return keptTurn(turn);
+  }
+
+  // Whether a question's reply is another run's than the one its page followed live: its engine calls name none of
+  // the calls the page streamed (a request the browser delivered twice, each run asking the engine under jobIds of its
+  // own, orchestrator.py engine_job_id). ``traces``: the reply's; ``calls``: the calls the page followed.
+  function anotherRun(traces, calls) {
+    var followed = (Array.isArray(calls) ? calls : []).map(function (call) { return call && call.jobId; }).filter(Boolean);
+    var named = (Array.isArray(traces) ? traces : []).map(function (trace) { return trace && trace.jobId; }).filter(Boolean);
+    return followed.length > 0 && named.length > 0 && !named.some(function (id) { return followed.indexOf(id) >= 0; });
+  }
+
   // A turn's key (engine/request_validation.py TURN_KEY): made once when its question is asked, sent with every request
   // of the turn (the one sent again after a 409 too) and with its retry; the server keeps the turn under it.
   function newTurnKey() {
@@ -638,13 +661,18 @@
       // revision of the snapshot's analysis, where the snapshot does not show its retry's outcome (its answer, its
       // mark, the workbook it opened, the same words included), and where the server's answer opened a workbook the
       // snapshot's turn names none of. The snapshot stays where it holds a later revision than the server's, or a
-      // retry its page drew that the server has not kept yet (with its workbook or none).
+      // retry its page drew that the server has not kept yet (with its workbook or none). An answered turn whose
+      // reply the snapshot holds otherwise, on the same revision or an earlier one, is the server's: a page drew the
+      // refused second run of a request delivered twice, its snapshot keeping that run's reply (the 409's words) beside
+      // the first run's workbook and mark (the Chrome gate of 417f2d07, 2026-12-17).
       var local = mineTurn && analysisOf(mineTurn), remote = view.analysis;
       var later = function (a, b) { return !!(a && b && a.analysis_id === b.analysis_id && a.revision > b.revision); };
       var mark = (mineTurn && mineTurn.check) || {}, keptMark = view.check || {};
       var differs = !!mineTurn && !later(local, remote) && (
         (!!(mineTurn.failed || mineTurn.error) && view.status !== 'failed') || later(remote, local) ||
         (books && !local && !!remote && view.status === 'answered' && mark.state !== 'retried') ||
+        (view.status === 'answered' && mark.state !== 'retried' &&
+          String(replyOf(mineTurn) || '').trim() !== String(view.reply || '').trim()) ||
         (!!turn.retry && (String(replyOf(mineTurn) || '') !== view.reply || !same(local, remote) ||
           ['state', 'level', 'note', 'reason'].some(function (name) { return mark[name] !== keptMark[name]; }))));
       if (!mineTurn || differs) behind = true;
@@ -727,6 +755,8 @@
     checkLevel: checkLevel,
     historyBefore: historyBefore,
     keptRetry: keptRetry,
+    keptAnswer: keptAnswer,
+    anotherRun: anotherRun,
     keptTurn: keptTurn,
     mergedTurns: mergedTurns,
     newTurnKey: newTurnKey,

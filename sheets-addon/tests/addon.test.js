@@ -345,6 +345,21 @@ equal(answer.history, [{role: 'user', content: 'total'}], 'only user and assista
 equal(answer.traces, [{jobId: 'job-1', question: 'total amount in France', check: null, analysis: {slug: 'france_sales'},
   execution: {actual: 'python'}, views: [{name: 'france_orders', op: 'filter', label: "where country = 'France'", inputs: ['c_x']}]}],
   'steps travel without their rows');
+equal(answer.kept, null, 'a reply that says nothing kept passes nothing');
+// How the server kept the turn reaches the sidebar: a request delivered twice, the turn the server keeps under its key
+// (turn-renderer.js keptAnswer; the Chrome gate of 417f2d07, 2026-12-17).
+{
+  const held = {outcome: 'conflict', retry: null, turn: {key: 'k'.repeat(32), seq: 12, question: 'total', status: 'answered',
+    reply: '876.00', analysis: null, check: null, retry: null}};
+  const twice = load(book([notes]), {
+    'https://identitytoolkit.googleapis.com/': [200, {idToken: 'firebase-id-token'}],
+    'https://prereasoner-chat-271377281957.us-central1.run.app/chat': [200, {
+      reply: 'This request ID belongs to a different input.', conversation_id: 'c_0123456789abcdef0123456789abcdef',
+      history: [], traces: [], kept: held}]
+  });
+  equal(twice.askPrereasoner({question: 'total', sourceHash: stored, conversationId: 'c_0123456789abcdef0123456789abcdef',
+    turnId: 'turn_3', turnKey: 'k'.repeat(32)}).kept, held);
+}
 // An answer's mark travels with its trace, and the person's Retry is a flag on the chat request (owner, 2026-11-21).
 {
   const check = {state: 'warned', reason: 'I read this as “total amount”, 50% sure.'};

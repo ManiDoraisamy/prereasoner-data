@@ -1100,6 +1100,92 @@ for(const outcome of ['answers','fails','errors','answered in another tab first'
   expect(sent.filter(body=>body.retry).length).toBe(1);        // the page asks the owed retry once, never in a loop
 });
 
+// The Chrome gate of 417f2d07 (2026-12-17): Chrome delivered a question's request twice. The page followed the first
+// run live (its call, its sheet, its mark) and drew the second run's reply, the engine's refusal of its jobId, while the
+// server kept the first run's answer. The reply names the turn the server keeps, and the page ends on it: its answer,
+// its mark, the transcript the next question is asked with and its workbook (the one streamed, or the stored one when
+// the stream drew another). A reply of another run that the server kept replaces the streamed run's sheets.
+for(const outcome of ['refused beside the streamed run','refused beside another workbook','kept over the streamed run'])
+test('a question delivered twice ends on the turn the server keeps: '+outcome,async({page})=>{
+  await mockAuth(page);
+  await page.addInitScript(()=>{
+    sessionStorage.setItem('pr_world_tables',JSON.stringify([{name:'orders',data:'order_id,city,amount\n1,Paris,120\n2,Lyon,60'}]));
+    sessionStorage.setItem('pr_world_q','total amount');
+  });
+  const encode=json=>({__pr_wire__:'array/v1',json:JSON.stringify(json)});
+  const book=n=>({analysis_id:'a_'+String(n).repeat(32),revision:1,slug:'total',display_name:'total',action:'create'});
+  const sure={state:'answered',level:'very_likely_correct',confidence:0.97,reason:'I read this as the total amount.'};
+  const streamed={name:'streamed_total',label:'result',op:'group_agg',columns:encode(['total']),rows:encode([[180]]),
+    sql:'SELECT SUM(amount) FROM orders',is_output:true};
+  await page.route('https://www.gstatic.com/firebasejs/**/firebase-database.js',route=>route.fulfill({contentType:'text/javascript',body:`
+    export function getDatabase(){return {}}
+    export function ref(_db,path){return {path}}
+    const call=path=>path.includes('/run1-call/');
+    export function onValue(r,cb){
+      const p=r.path, v=call(p)?(p.endsWith('/check')?${JSON.stringify(sure)}:p.endsWith('/analysis')?${JSON.stringify(book(4))}:null)
+        :p.endsWith('/reply')?'Your total is 180.':p.endsWith('/status')?'done':null;
+      const t=v!=null&&setTimeout(()=>cb({key:p.split('/').pop(),val:()=>v}),call(p)?30:p.endsWith('/status')?300:250);
+      return ()=>clearTimeout(t);
+    }
+    export function onChildAdded(r,cb){
+      const v=r.path.endsWith('/calls')?{jobId:'run1-call',question:'total amount'}:
+        call(r.path)&&r.path.endsWith('/views')?${JSON.stringify(streamed)}:null;
+      const t=v&&setTimeout(()=>cb({key:'0',val:()=>v}),call(r.path)?30:10);
+      return ()=>clearTimeout(t);
+    }
+    export function off(){}
+  `}));
+  const opened=[];
+  await page.route('**/api/analysis?*',route=>{ const asked=new URL(route.request().url()).searchParams;
+    opened.push(asked.get('analysis_id'));
+    return route.fulfill({json:{conversation_id:asked.get('conversation_id'),analysis:book(5),
+      response:{analysis:book(5),sql:'SELECT 876',result:{columns:['average'],rows:[[876]]}}}}); });
+  const refusal='This request ID belongs to a different input. Start a new request.';
+  await page.route('**/chat',async route=>{
+    const body=route.request().postDataJSON(), response=await route.fetch(), json=await response.json();
+    await new Promise(resolve=>setTimeout(resolve,800));          // the stream settles the first run first
+    if(outcome==='kept over the streamed run'){
+      json.reply='Your total is 190.';
+      json.traces=[{jobId:'run2-call',question:body.message,engine:{status:'answered',analysis:{...book(4),revision:2},
+        check:{state:'answered',level:'likely_correct',confidence:0.8,reason:'I read this as the total amount.'},
+        views:[{name:'second_total',label:'result',op:'group_agg',columns:['total'],rows:[[190]],sql:'SELECT 190',is_output:true}],
+        answer:{columns:['total'],rows:[[190]]}}}];
+      json.kept={outcome:'kept'};
+    }else{
+      json.reply=refusal;
+      json.traces=[{jobId:'run2-call',question:body.message,engine:{status:'error',error:refusal}}];
+      json.kept={outcome:'conflict',retry:null,turn:{key:body.turnKey,seq:1,question:body.message,status:'answered',
+        reply:'Your total is 180.',analysis:outcome==='refused beside another workbook'?book(5):book(4),check:sure,retry:null}};
+    }
+    json.history=(body.history||[]).concat([{role:'user',content:body.message},{role:'assistant',content:json.reply}]);
+    await route.fulfill({response,json});
+  });
+  const answered=page.waitForResponse('**/chat');
+  await page.goto('/reason');
+  await answered;
+  const turn=page.locator('.turn-pair').last();
+  const sheets=()=>page.evaluate(()=>BOOK.filter(s=>s.cls==='deriv').map(s=>[s.executionKey||null,s.rows]));
+  if(outcome==='kept over the streamed run'){
+    await expect(turn.locator('.turn-answer')).toContainText('Your total is 190.');
+    await expect(turn.locator('.turn-check')).toHaveClass(/check-likely_correct/);
+    await expect.poll(sheets).toEqual([['run2-call',[[190]]]]);
+  }else{
+    await page.waitForTimeout(300);                              // the reply has been read
+    await expect(turn.locator('.turn-answer')).toContainText('Your total is 180.');
+    await expect(turn.locator('.turn-check')).toHaveClass(/check-very_likely_correct/);
+    await expect(page.locator('#rail')).not.toContainText('different input');
+    expect(await page.evaluate(()=>HISTORY.at(-1))).toEqual({role:'assistant',content:'Your total is 180.'});
+    if(outcome==='refused beside the streamed run'){
+      expect(opened).toEqual([]);
+      expect(await sheets()).toEqual([['run1-call',[[180]]]]);
+    }else{
+      await expect.poll(()=>opened).toEqual(['a_'+'5'.repeat(32)]);
+      await expect.poll(sheets).toEqual([[null,[[876]]]]);
+    }
+  }
+  await expect(page.locator('#chatsend')).toBeEnabled();
+});
+
 const chatB='c_'+'b'.repeat(32),chatC='c_'+'c'.repeat(32);
 function savedChat(id) {
   const who=id===chatB?'Bravo':'Charlie';

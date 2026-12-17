@@ -1076,9 +1076,11 @@ class TurnStore:
         changes nothing. Another write under a kept key replaces the turn only where it repairs a failed one that no
         retry answered, or answers with a later revision of the analysis the kept answer (or its retry's answer)
         opened; it keeps its place and drops the retry the earlier answer had. Any other, a late failure, an older
-        revision, another question under the key, is refused ({"conflict": True}) and the kept answer stays: a failed
-        second attempt delivered after the answer replaced it and cleared its retry (the outside review of 238f100d,
-        2026-12-16). An analysis the conversation holds no answered revision of is not named: a turn never points at a
+        revision, another question under the key, is refused ({"conflict": True, "turn": the turn kept, as ``turns``
+        gives it}) and the kept answer stays: a failed second attempt delivered after the answer replaced it and cleared
+        its retry (the outside review of 238f100d, 2026-12-16). The refusal names the kept turn so the client that sent
+        the refused one draws the turn the server keeps: a request delivered twice drew the second run's reply while the
+        first's was kept (the Chrome gate of 417f2d07, 2026-12-17). An analysis the conversation holds no answered revision of is not named: a turn never points at a
         workbook that was not saved."""
         if not _ID_RE.fullmatch(conversation_id or ""):
             raise NotOwned("bad conversation id")
@@ -1121,7 +1123,10 @@ class TurnStore:
                 if row[1] != question or not (repaired or
                         (status == "answered" and _later_revision(analysis, effective))):
                     conn.commit()
-                    return {"key": key, "seq": int(row[0]), "recorded": False, "conflict": True}
+                    return {"key": key, "seq": int(row[0]), "recorded": False, "conflict": True,
+                            "turn": {"key": key, "seq": int(row[0]), "question": row[1] or "", "status": row[2],
+                                     "reply": row[3] or "", "analysis": row[4] or None, "check": row[5] or None,
+                                     "retry": row[7] or None}}
                 _check_storage(cur, user_id, previous=int(row[6] or 0), replacement=size)
                 cur.execute('UPDATE "chat"."conversation_turn" SET question = %s, status = %s, reply = %s, '
                             'analysis = %s::jsonb, mark = %s::jsonb, retry = NULL, turn_bytes = %s, '

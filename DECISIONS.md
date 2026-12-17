@@ -9199,6 +9199,13 @@ each is fixed with a test that fails on the old code for the observed reason:
   before inference is left for when a gate shows the cost.
 - *Two retries saved in either order.* The sheet's version comes before the clock: a retry that began before a sync
   and was completed after another answered on the synced sheet does not replace it, in either order of saving.
+- *The turn kept is the turn drawn.* A refused turn write names the turn the store keeps; the chat's reply carries it
+  (``kept.turn``), and the web page, the Excel pane and the Sheets sidebar end the turn on it (turn-renderer.js
+  keptAnswer), as every reload does. The same gate's page drew the second run's reply, the refusal of its jobId,
+  over the first run's kept answer, and its snapshot kept the refusal's words beside the first run's workbook and mark:
+  a reload now draws the server's answered turn wherever the snapshot holds another reply on the same revision or an
+  earlier one, and keeps the snapshot only where it is ahead or shows a retry. A reply of another run than the one the
+  page followed live replaces the streamed run's sheets (anotherRun), so a turn never holds two runs' sheets.
 
 The Decisions API's 404 resends (24 sends of a call's own beside its attempts, for the early-access id that answered
 404 on up to half its calls) are removed with the early-access id: the public id answers, and a 404 is a failure like

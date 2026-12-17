@@ -1388,8 +1388,45 @@ def test_two_retries_in_different_analyses_keep_the_later_whichever_is_saved_fir
         "an answer on the synced sheet stays, whenever the other was completed"
 
 
+def test_a_refused_turn_names_the_turn_kept():
+    """The Chrome gate of 417f2d07 (2026-12-17): a request delivered twice. The store refused the second run's write and
+    kept the first run's answer (876.00 USD), and the page drew the second run's reply, the engine's refusal of its
+    jobId. A refused write now names the turn kept, as ``turns`` gives it, which the chat hands the client that sent it
+    (mcp_server/engine_client.py call_record_turn, turn-renderer.js keptAnswer); the second run's answer as a later
+    revision of the first's analysis is the turn, and names nothing."""
+    first = {"analysis_id": "a_" + "4" * 32, "slug": "highest_average_amount_by_country", "revision": 1,
+             "action": "create"}
+    mark = {"state": "answered", "level": "very_likely_correct", "reason": "I read this as the highest average."}
+    question = "which country has the highest average amount in US dollars?"
+    answer = "city \u2192 country: United States; average amount \u2192 USD: 876.00"
+    row = (12, question, "answered", answer, first, mark, 140, None)
+    shown = {"key": _KEY, "seq": 12, "question": question, "status": "answered", "reply": answer, "analysis": first,
+             "check": mark, "retry": None}
+    limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
+    for case, late in [
+        ("the refused run's failure", {"question": question, "status": "failed", "reply":
+                                       "This request ID belongs to a different input. Start a new request.",
+                                       "analysis": None, "check": None}),
+        ("the second run's answer in another analysis", {"question": question, "status": "answered",
+                                                         "reply": "United States: 876 USD", "check": mark,
+                                                         "analysis": {**first, "analysis_id": "a_" + "5" * 32}}),
+    ]:
+        cursor = _Scripted(_turn_rules(row=row))
+        with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
+            result = conversations.TURNS.record("user", _CID, _KEY, late)
+        assert result == {"key": _KEY, "seq": 12, "recorded": False, "conflict": True, "turn": shown}, (case, result)
+        assert cursor.writes() == [], case
+    cursor = _Scripted(_turn_rules(row=row))
+    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
+        result = conversations.TURNS.record("user", _CID, _KEY, {"question": question, "status": "answered",
+                                                                  "reply": "United States: 876 USD", "check": mark,
+                                                                  "analysis": {**first, "revision": 2}})
+    assert result == {"key": _KEY, "seq": 12, "recorded": True}, result
+
+
 TESTS = [
     test_a_persons_conversations_hold_one_gib_by_default,
+    test_a_refused_turn_names_the_turn_kept,
     test_two_retries_in_different_analyses_keep_the_later_whichever_is_saved_first,
     test_a_retry_naming_an_unsaved_workbook_is_refused_and_bars_no_later_retry,
     test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry,

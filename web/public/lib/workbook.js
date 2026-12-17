@@ -1297,13 +1297,21 @@ async function startTurn(){
   // 'done' will finish the turn; only fail here if there's no stream to fall back on.
   httpPromise.then(j=>{ if(RUN!==myRun||REVISED)return;       // a body later than the retry's answer has nothing to add
     if(j&&j.conversation_id) setConversation(j.conversation_id);
+    const shared=window.PrereasonerTurnRenderer, kept=j&&shared&&shared.keptAnswer?shared.keptAnswer(j):null;
+    if(kept){ keptAnswerTurn(j,kept); return; }               // the server keeps another answer under this turn's key
     if(j&&Array.isArray(j.history)){ HISTORY=revisedTranscript(j.history); HTTPHIST=true; }
     // A request that failed without the chat service's own error is left to the live trace only while the trace
     // shows the turn began (turn-renderer.js TRACE_START_MS): Cloud Run's 503 or 429 with no instance starts no turn.
     if(!j){ if(!streaming){ if(!SETTLED) fail('the assistant did not respond — please try again'); }
       else if(!(attempt&&attempt.began)) setTimeout(()=>{ if(live()&&!(attempt&&attempt.began)) fail('the assistant did not respond — please try again'); }, window.PrereasonerTurnRenderer.TRACE_START_MS);
       return; }
-    const shared=window.PrereasonerTurnRenderer, check=shared&&shared.turnCheck?shared.turnCheck(j.traces):null;
+    const check=shared&&shared.turnCheck?shared.turnCheck(j.traces):null;
+    // A body of another run than the one the page followed live (a request delivered twice, the server keeping this
+    // run's answer: a later revision of its analysis, or no key): its sheets and mark are the turn's, in place of the
+    // streamed run's, so a turn never holds two runs' sheets.
+    if(shared&&shared.anotherRun&&shared.anotherRun(j.traces,CALLS)){ const streamed=new Set(CALLS.map(c=>c.jobId));
+      BOOK=BOOK.filter(s=>s.cls!=='deriv'||!streamed.has(s.executionKey)); VIEWS=VIEWS.filter(v=>!streamed.has(v.executionKey));
+      if(!RETRYING&&!OWED) CHECK=check; }
     if(check&&!RETRYING&&!OWED){ CHECK=check; if(SETTLED){ renderRail(); saveConvState(); } }   // never over a retry's outcome
     if(Array.isArray(j.traces)) j.traces.forEach(t=>{ const engine=t.engine||{};
       const call=CALLS.find(c=>c.jobId===t.jobId); if(call&&t.read_as)call.read_as=t.read_as;
@@ -1384,6 +1392,23 @@ function takeBodyReply(reply){
   if(typeof reply!=='string'||!reply||reply===REPLY)return;
   REPLY=reply;
   if(SETTLED&&!FAILMSG){ CONV=REPLY; renderRail(); saveConvState(); }
+}
+// The answer the server keeps under this turn's key, where the turn's reply says it refused this run's (turn-renderer.js
+// keptAnswer: a request delivered twice, the Chrome gate of 417f2d07, 2026-12-17): the turn is the kept answer as a
+// reload draws it, its reply, mark, history and workbook. The live trace drew the kept run's sheets where it named the
+// kept workbook; any other gives way to the kept one.
+function keptAnswerTurn(j,kept){
+  const book=kept.analysis||null, list=Array.isArray(j.history)?j.history:null;
+  const answered=items=>{ const out=(items||[]).slice(), last=out[out.length-1];   // the turn's own answer ends the transcript
+    if(last&&last.role==='assistant') out[out.length-1]={role:'assistant',content:kept.reply}; return out; };
+  if(list){ HISTORY=revisedTranscript(answered(list)); HTTPHIST=true; } else if(SETTLED) HISTORY=answered(HISTORY);
+  const drawn=!!(book&&TURN_ANALYSIS&&TURN_ANALYSIS.analysis_id===book.analysis_id&&TURN_ANALYSIS.revision===book.revision);
+  REPLY=kept.reply; if(!RETRYING&&!OWED) CHECK=kept.check||null;
+  if(book) TURN_ANALYSIS=Object.assign({},book);
+  if(!SETTLED) markTurnDone();
+  else { CONV=REPLY; try{ sessionStorage.setItem('pr_orch_history', JSON.stringify(HISTORY)); }catch(_){}
+    renderRail(); saveConvState(); owedRetry(); }
+  if(book&&!drawn) loadAnalysis(book.analysis_id,book.revision);
 }
 function markTurnDone(){                                      // the turn finished: settle, show Gemini's reply in the rail
   if(SETTLED)return;

@@ -279,6 +279,14 @@ def test_a_web_chat_turn_is_kept_as_it_settles_before_its_reply_leaves():
             status, _ = ask(turnKey=key, retry=True)
             assert status == 200 and replies[-1]["kept"] == {"outcome": "conflict", "retry": newer}, replies
             assert replies[-1]["reply"] == "Gold: 941 USD", "the retry's own reply is still sent"
+            # A question whose turn the engine keeps another answer of (a request delivered twice: the Chrome gate of
+            # 417f2d07, 2026-12-17) is answered with the turn kept, which its client draws (turn-renderer.js keptAnswer).
+            first = {"key": key, "seq": 12, "question": "total by tier", "status": "answered", "reply": "Gold: 940 USD",
+                     "analysis": analysis, "check": check, "retry": None}
+            ack.clear()
+            ack.update({"outcome": "conflict", "retry": None, "turn": first})
+            status, _ = ask(turnKey=key)
+            assert status == 200 and replies[-1]["kept"] == {"outcome": "conflict", "retry": None, "turn": first}, replies
             ack.clear()
             ack["outcome"] = "kept"
             assert ask()[0] == 200 and "kept" not in replies[-1], "a request with no turn key says nothing kept"
@@ -1598,12 +1606,20 @@ def test_a_turn_write_needs_a_matching_acknowledgement():
         valid = {"key": key, "seq": 10, "recorded": True}
         failures = []
         newer = {"reply": "43", "check": {"state": "retried"}, "analysis": None}
-        kept, conflict, lost = {"outcome": "kept"}, {"outcome": "conflict", "retry": newer}, {"outcome": "not kept"}
+        first = {"key": key, "seq": 10, "question": "total", "status": "answered", "reply": "41", "analysis": None,
+                 "check": None, "retry": None}
+        kept, lost = {"outcome": "kept"}, {"outcome": "not kept"}
+        conflict = {"outcome": "conflict", "retry": newer, "turn": None}
         for body, wanted in [
             (valid, kept), ({**valid, "recorded": False}, kept),
             ({"key": key, "recorded": False}, lost),
             ({**valid, "recorded": False, "conflict": True, "retry": newer}, conflict),
-            ({**valid, "recorded": False, "conflict": True, "retry": None}, {"outcome": "conflict", "retry": None}),
+            ({**valid, "recorded": False, "conflict": True, "retry": None},
+             {"outcome": "conflict", "retry": None, "turn": None}),
+            ({**valid, "recorded": False, "conflict": True, "turn": first},
+             {"outcome": "conflict", "retry": None, "turn": first}),
+            ({**valid, "recorded": False, "conflict": True, "turn": "words"},
+             {"outcome": "conflict", "retry": None, "turn": None}),
             ({**valid, "key": "otherkey", "conflict": True}, lost), ({"seq": 10}, lost),
             ({**valid, "seq": 0}, lost), ([], lost)
         ]:

@@ -76,7 +76,8 @@ def _keep_turn(conversation_id, key, token, *, turn=None, retry=None):
     the turn is kept whether or not the page that asked it is still open to save it. A turn the engine does not keep
     is still answered; its page's snapshot holds it, as before turns were kept. Returns how it ended
     (engine_client.call_record_turn), which the reply carries as ``kept``, or None when there was nothing to keep: a
-    retry the engine kept another outcome of is answered with the retry it keeps (turn-renderer.js keptRetry)."""
+    retry the engine kept another outcome of is answered with the retry it keeps (turn-renderer.js keptRetry), and a
+    turn it kept another answer of (a request delivered twice) with the turn it keeps (keptAnswer)."""
     if not conversation_id or not key or (turn is None and retry is None):
         return None
     try:

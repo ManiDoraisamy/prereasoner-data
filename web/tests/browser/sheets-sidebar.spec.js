@@ -701,6 +701,38 @@ test('a quick sheet is read again before each question, so an edit is in the ans
 // errors like Very likely Wrong". The answer and its mark are in the thread at once and the composer is open; the
 // sidebar asks the retry of an answer served very likely wrong by itself (the script's askPrereasoner with retry, the
 // transcript before the turn), and the retry's answer takes the turn's place while a later question runs.
+// The Chrome gate of 417f2d07 (2026-12-17): a request delivered twice, the server keeping the first run's answer and
+// refusing the second's. The reply names the turn kept (Code.js passes the chat's ``kept``), and the thread, its mark
+// and the history the next question is asked with hold the kept answer, never the refused run's words.
+test('a question whose turn the server keeps another answer of shows the kept answer', async ({page}) => {
+  const refused = 'This request ID belongs to a different input. Start a new request.';
+  const sure = {state: 'answered', level: 'very_likely_correct', confidence: 0.97, reason: 'I read this as the highest average.'};
+  await openSidebar(page, orders);
+  await expect(page.locator('#newConversation')).toBeEnabled();
+  await page.locator('#question').fill('which country has the highest average amount?');
+  await page.locator('#question').press('Enter');
+  await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+  await page.evaluate(({conversation, refused, sure}) => {
+    const waiting = window.__server.pendingAsk;
+    window.__server.pendingAsk = null;
+    waiting.ok({reply: refused, conversationId: conversation,
+      history: [{role: 'user', content: waiting.arg.question}, {role: 'assistant', content: refused}],
+      traces: [{jobId: 'job-2', question: waiting.arg.question, check: null}],
+      kept: {outcome: 'conflict', retry: null, turn: {key: waiting.arg.turnKey, seq: 12, question: waiting.arg.question,
+        status: 'answered', reply: 'United States: 876.00 USD', analysis: null, check: sure, retry: null}}});
+  }, {conversation, refused, sure});
+  const first = page.locator('[data-turn="0"]');
+  await expect(first.locator('.turn-answer')).toContainText('United States: 876.00 USD');
+  await expect(first.locator('.turn-check')).toHaveClass(/check-very_likely_correct/);
+  await expect(page.locator('#thread')).not.toContainText('different input');
+  await page.locator('#question').fill('and the lowest?');
+  await page.locator('#question').press('Enter');
+  await expect.poll(() => page.evaluate(() => Boolean(window.__server.pendingAsk))).toBe(true);
+  const next = await page.evaluate(() => window.__server.pendingAsk.arg);
+  expect(next.history).toEqual([{role: 'user', content: 'which country has the highest average amount?'},
+    {role: 'assistant', content: 'United States: 876.00 USD'}]);
+});
+
 test('an answer very likely wrong is shown at once and replaced in place by its background retry', async ({page}) => {
   const erred = {state: 'erred', level: 'very_likely_wrong', confidence: 0.31, reason: 'This answer is very likely wrong. I read this as “the count of country”, 31% sure.'};
   const retried = {state: 'retried', level: 'likely_correct', confidence: null, reason: 'Retried: Gemini 4 Neon wrote this query. Adds amount over every order.',

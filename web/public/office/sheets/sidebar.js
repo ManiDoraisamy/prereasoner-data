@@ -402,7 +402,12 @@
             if (turn.key) request.turnKey = turn.key;      // the server keeps the retry's answer beside the turn's
             var response = await callServer('askPrereasoner', request);
             response = window.RESULT_WIRE ? window.RESULT_WIRE.decode(response) : response;
-            if (response && response.reply && response.traces) retried = finishedTurn(turn.question, response);
+            // The server keeps a newer retry's answer (another tab's): the turn's, as every reload shows it.
+            var newer = R.keptRetry ? R.keptRetry(response) : null;
+            if (newer) {
+              retried = {reply: newer.reply, check: newer.check, analysis: newer.analysis || null, steps: [],
+                asks: (newer.calls || []).map(function (call) { return call.read_as || call.question || ''; })};
+            } else if (response && response.reply && response.traces) retried = finishedTurn(turn.question, response);
           } catch (_) {}
           turn.retrying = false;
           if (state.conversationId !== conversation || state.turns.indexOf(turn) < 0) return;   // a new chat by now
@@ -739,9 +744,21 @@
             var turn = response.traces ? finishedTurn(question, response)
               : {question: question, reply: live.reply, asks: live.asks, analysis: live.analysis || null, steps: live.steps,
                  conversationId: state.conversationId, check: live.check || null};
+            // The server keeps another answer under this turn's key (a request delivered twice, its second run
+            // refused): the turn is the kept answer, as every reload shows it (turn-renderer.js keptAnswer). Its steps
+            // are not this reply's, and the live ones mix both runs: none are drawn.
+            var kept = R.keptAnswer ? R.keptAnswer(response) : null;
+            if (kept) {
+              turn = {question: question, reply: kept.reply, asks: [], analysis: kept.analysis || null, steps: [],
+                conversationId: state.conversationId, check: kept.check || null};
+            }
             turn.key = live.turnKey;
             state.turns = state.turns.concat([turn]).slice(-24);
-            state.history = response.history && response.history.length ? revisedTranscript(response.history).slice(-24)
+            var history = response.history;
+            if (kept && history && history.length && history[history.length - 1].role === 'assistant') {
+              history = history.slice(0, -1).concat([{role: 'assistant', content: kept.reply}]);   // the turn's own answer
+            }
+            state.history = history && history.length ? revisedTranscript(history).slice(-24)
               : state.history.concat([{role: 'user', content: question}, {role: 'assistant', content: turn.reply}]).slice(-24);
             state.syncedFingerprint = print;
             state.live = null;
