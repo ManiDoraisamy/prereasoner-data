@@ -646,7 +646,8 @@ def test_release_smoke_runs_a_request_delivered_twice_on_postgres():
     run = smoke.split("def run() -> dict:", 1)[1]
     assert "_turn_withdrawal()" in run
     withdrawal = smoke.split("def _turn_withdrawal() -> dict:", 1)[1].split("def run() -> dict:", 1)[0]
-    for case in ("doubled_create", "modify_in_order", "modify_reversed", "follow_up", "named_elsewhere"):
+    for case in ("doubled_create", "modify_in_order", "modify_reversed", "follow_up", "named_elsewhere",
+                 "other_analysis"):
         assert f'outcomes["{case}"]' in withdrawal
     cleanup = withdrawal.split("finally:", 1)[1]
     for table in ("chat.user_conversation", "chat.conversation", "chat.user_profile"):

@@ -43,7 +43,9 @@ def _turn_withdrawal() -> dict:
     analysis, no retry) beside answered ones: a doubled create keeps the first run's analysis and removes the second's;
     a doubled modify arriving in order keeps the later revision and withdraws nothing; arriving reversed, the earlier
     revision is failed and the analysis's latest stays the kept one, which a follow-up modify revises; a refused write
-    naming a revision another kept turn names leaves it complete. Any error fails the release. The fixture user, its
+    naming a revision another kept turn names leaves it complete; a refused run that modified another analysis than the
+    kept turn's fails that revision and puts the analysis's latest back to the one before, with its question, which a
+    follow-up then revises. Any error fails the release. The fixture user, its
     conversation and everything under it are deleted after."""
     import hashlib
 
@@ -145,6 +147,29 @@ def _turn_withdrawal() -> dict:
                                        "first": _revision_status(first["analysis_id"], first["revision"])}
         if not (refused.get("conflict") and outcomes["named_elsewhere"]["first"] == "complete"):
             fail("a revision another kept turn names")
+
+        counted = "how many orders"
+        counting = answered({"action": "create", "slug": "order_count"}, counted)
+        modified = answered(modify, counted)
+        other = key()
+        store.record(user, conversation, other, turn(counted, "2", counting))
+        refused = store.record(user, conversation, other, turn(counted, "There are 2 orders.", modified))
+        listed = {item["analysis_id"]: item for item in list_analyses(user, conversation)}
+        restored = listed.get(first["analysis_id"]) or {}
+        revising = answered(modify, "and the median amount")
+        outcomes["other_analysis"] = {
+            "refused": bool(refused.get("conflict")), "kept_listed": counting["analysis_id"] in listed,
+            "withdrawn": _revision_status(first["analysis_id"], modified["revision"]),
+            "latest": restored.get("revision"), "question": restored.get("latest_question") == "and the smallest amount",
+            "follow_up": revising["revision"],
+            "listed": {item["analysis_id"]: item["revision"]
+                       for item in list_analyses(user, conversation)}.get(first["analysis_id"])}
+        if not (refused.get("conflict") and outcomes["other_analysis"]["kept_listed"]
+                and outcomes["other_analysis"]["withdrawn"] == "failed"
+                and restored.get("revision") == following["revision"] and outcomes["other_analysis"]["question"]
+                and revising["revision"] == modified["revision"] + 1
+                and outcomes["other_analysis"]["listed"] == revising["revision"]):
+            fail("a refused run that modified another analysis")
     finally:
         connection = _pg()
         try:
