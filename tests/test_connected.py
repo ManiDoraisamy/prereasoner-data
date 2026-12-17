@@ -1104,6 +1104,52 @@ def test_the_returned_workbook_still_matches_the_execution() -> None:
     print("  PASS  returned workbook matches the separate pre-overlay execution")
 
 
+def test_a_retried_answer_shows_the_rows_its_own_query_returns() -> None:
+    """The eleventh outside review (2026-12-17): the dataset suite's checker passed every retried answer unread (its
+    sheets, its execution and its backend each exempt), and a synthetic "SELECT 42" shown as 999 passed. A retried
+    answer is the retry's one written query (engine/retry.py), so it carries that query, and the rows it shows are the
+    rows the query returns on the copies the retry read: the suite's observer runs each retry query again where it ran."""
+    from copy import deepcopy
+    from unittest.mock import patch
+
+    import engine.retry as retry_module
+    from engine.llm import WrittenQuery
+    from engine.tables import retried_check, retried_result
+    from tests.test_datasets import observe_execution, sheet_contract
+
+    question = "total amount of the orders"
+
+    def retried(*sqls):
+        """The retry of the question, its writer answering each of ``sqls`` in turn, as served, and its evidence."""
+        written = [WrittenQuery(True, sql, "the total amount", 0, 0) for sql in sqls]
+        with observe_execution() as evidence, patch.object(retry_module, "write_query", side_effect=written):
+            done = retry_module.retry(question, [ORDERS], lambda sql: (True, "ok"))
+        assert done.answered and not done.error, done
+        return {"question": question, "sql": done.sql, "result": retried_result(done), "check": retried_check(done)}, evidence
+
+    answer, evidence = retried('SELECT SUM("Amount") AS total FROM "orders"')
+    assert answer["result"]["rows"] == [[sum(float(row[2]) for row in ORDERS["rows"])]], answer["result"]
+    assert sheet_contract(answer, [ORDERS], evidence=evidence) == [], sheet_contract(answer, [ORDERS], evidence=evidence)
+    # damaged: the rows shown are not the query's
+    shown = deepcopy(answer)
+    shown["result"]["rows"] = [[999]]
+    assert any("not the rows its query returns" in message for message in sheet_contract(shown, [ORDERS], evidence=evidence))
+    # damaged: the review's case, a query never run on the workbook shown with rows of its own
+    other = dict(deepcopy(answer), sql="SELECT 42", result={"columns": ["42"], "rows": [[999]]})
+    assert any("was not run" in message for message in sheet_contract(other, [ORDERS], evidence=evidence))
+    # damaged: a retried answer with rows and no query
+    bare = dict(deepcopy(answer), sql=None)
+    assert any("carries no query" in message for message in sheet_contract(bare, [ORDERS], evidence=evidence))
+    # a repaired query: the one that ran last is the answer's, and its rows are checked
+    answer, evidence = retried('SELECT nothing FROM "orders"', 'SELECT COUNT(*) AS n FROM "orders"')
+    assert answer["result"]["rows"] == [[len(ORDERS["rows"])]] and not sheet_contract(answer, [ORDERS], evidence=evidence)
+    # negative: the retry's word that the sheet cannot answer shows no rows and owes none
+    cannot = {"question": question, "sql": None, "result": None, "clarify": True,
+              "check": {"state": "retried", "level": None, "answerable": False}}
+    assert sheet_contract(cannot, [ORDERS], evidence=evidence) == []
+    print("  PASS  a retried answer shows the rows its own query returns on the copies it read")
+
+
 def test_each_condition_a_reading_states_is_a_filtered_sheet_or_kept_whole() -> None:
     """The run's record declares the conditions a reading keeps lines by (engine/program/lowering.py owed ``filters``)
     and each filter of one that kept every line, with its condition (engine/deterministic/service.py ``kept_whole``).
@@ -2053,6 +2099,38 @@ def test_two_sides_of_one_table_on_one_sheet_are_headed_by_their_keys() -> None:
         heads = [":".join(_header(name, provenance[i] if i < len(provenance) else None)) for i, name in enumerate(combined["columns"])]
         return heads, served, views, sheet_contract(served, tables), sorted(map(tuple, views[-1]["rows"]))
 
+    # The eleventh outside review (2026-12-17): the deployed checker caught 5 of 7 independent damages. With a matched
+    # customer's Region blank, the customer's whole side erased leaves the total by Region as it was, and a side whose
+    # key column lost the column that reaches it was read by no key check: both passed. A matched key's side is a line of
+    # its table, and a combined sheet shows the column each side is reached through.
+    customers["rows"][0][2] = None             # run() reads this table: blanked here, put back below
+    blank = customers
+    heads, served, views, broken, _ = run(
+        [ORDERS, blank], (), lambda col: Breakdown(SUM, col("Amount"), "t0", (col(f"Customer{ARROW}Region"),)))
+    assert not broken, broken
+    for damage, said in (("blank", "no 'Customer' for the matched key 'Ann'"), ("missing link", "shows no key reaching 'customers'")):
+        dropped = copy.deepcopy(served)
+        joined = next(view for view in dropped["views"] if view["logical_name"] == "combined")
+        row = next(line for line in joined["rows"] if line[heads.index("orders:Customer")] == "Ann")
+        if damage == "blank":
+            for at, head in enumerate(heads):
+                if head.startswith("customers:"):
+                    row[at] = None
+        else:
+            joined["column_provenance"][heads.index("customers:Customer")].pop("reached_by")
+        messages = sheet_contract(dropped, [ORDERS, blank])
+        assert any(said in message for message in messages), (damage, messages)
+    # contrastive: an order whose customer the customers do not hold has no side, and is no damage
+    stranger = copy.deepcopy(served)
+    joined = next(view for view in stranger["views"] if view["logical_name"] == "combined")
+    row = next(line for line in joined["rows"] if line[heads.index("orders:Customer")] == "Ann")
+    for at, head in enumerate(heads):
+        if head.startswith("customers:"):
+            row[at] = None
+    row[heads.index("orders:Customer")] = "Zed"
+    assert not [message for message in sheet_contract(stranger, [ORDERS, blank]) if "matched key" in message or "no key reaching" in message]
+    customers["rows"][0][2] = "North"
+
     # the orders' Plan and the customers' Tier both key the tiers; both discounts read: Ann, Silver by Plan (5) and Gold
     # by tier (10), is the one order
     orders = {"name": "orders", "columns": [*ORDERS["columns"], "Plan"],
@@ -2709,6 +2787,7 @@ TESTS = [
          test_a_served_total_is_recomputed_by_what_its_column_computes,
          test_a_line_picked_by_its_label_is_a_filtered_sheet_the_total_reads,
          test_the_returned_workbook_still_matches_the_execution,
+         test_a_retried_answer_shows_the_rows_its_own_query_returns,
     test_each_condition_a_reading_states_is_a_filtered_sheet_or_kept_whole,
          test_the_sheet_contract_rejects_a_trail_broken_each_way,
     test_a_row_label_or_position_is_a_real_filter_even_on_an_all_record_sheet,

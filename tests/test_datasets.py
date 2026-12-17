@@ -681,7 +681,14 @@ def _recomputed(view, sheet, sources, decided=False) -> list[str]:
             CHECKED["side keys"] += 1
             for row in rows:
                 cell, key = row[by[0]], row[at]
-                if key is None or cell is None:
+                if cell is None:
+                    continue
+                if key is None:
+                    # a cell that is one of the table's keys has its line: a matched side erased whole, under a blank
+                    # group, left the total by that group as it was (the eleventh outside review, 2026-12-17)
+                    if _folded(cell) in keys:
+                        broken.append(f"{name}: no {headers[at][1]!r} for the matched key {cell!r}")
+                        break
                     continue
                 read.setdefault(_folded(cell), set()).add(_folded(key))
                 if _folded(cell) in keys and _folded(key) != _folded(cell):
@@ -961,17 +968,29 @@ def _looked_up(view, sheet, uploads, truth) -> list[str]:
     return broken
 
 
+class Evidence(list):
+    """What ran for one answer: each execution's record before overlay_result (the list), and ``retries``, each retry
+    query as it ran on the retry's copies and its rows when it was run there again ({sql, columns, rows})."""
+
+    def __init__(self):
+        super().__init__()
+        self.retries = []
+
+
 @contextmanager
 def observe_execution():
-    """Capture the result and stage values before overlay_result mutates the presentation record.
+    """Capture the result and stage values before overlay_result mutates the presentation record, and run each retry
+    query again on the copies it ran on (engine/retry.py _run): a retried answer runs neither deterministic emitter,
+    and the rows it shows are checked against its own query's (the eleventh outside review, 2026-12-17).
 
     Local to a single synchronous evaluation. No extra rows or diagnostics go on the wire.
     The values describe what ran. CSV expectations and RequestTruth still check its meaning.
     """
+    from engine import retry as retry_module
     from engine.deterministic import service
 
-    original = service.overlay_result
-    evidence = []
+    original, ran = service.overlay_result, retry_module._run
+    evidence = Evidence()
 
     def observe(record, columns, rows):
         evidence.append(deepcopy({
@@ -983,8 +1002,52 @@ def observe_execution():
         }))
         return original(record, columns, rows)
 
-    with patch.object(service, "overlay_result", observe):
+    def observe_retry(connection, sql):
+        answered = ran(connection, sql)
+        connection.execute("PRAGMA query_only = ON")
+        try:
+            cursor = connection.execute(sql)
+            rows = cursor.fetchmany(retry_module.ROW_LIMIT)
+            columns = [str(column[0]) for column in cursor.description or ()]
+        finally:
+            connection.execute("PRAGMA query_only = OFF")
+        evidence.retries.append({"sql": sql, "columns": columns, "rows": [list(row) for row in rows]})
+        return answered
+
+    with patch.object(service, "overlay_result", observe), patch.object(retry_module, "_run", observe_retry):
         yield evidence
+
+
+def _same_retry_cell(shown, ran) -> bool:
+    """A retried answer's cell as shown beside the cell its query returns: a blank as an empty cell, a number to nine
+    places (the answer prints a float to its twelve significant digits)."""
+    if ran is None:
+        return shown in ("", None)
+    number = (int, float)
+    if isinstance(ran, number) and isinstance(shown, number) and not isinstance(ran, bool) and not isinstance(shown, bool):
+        return math.isclose(shown, ran, rel_tol=1e-9, abs_tol=1e-9)
+    return shown == ran
+
+
+def _check_retry(response, evidence) -> list[str]:
+    """A retried answer with rows: its query, run last on the retry's copies, and the rows it shows are the rows that
+    query returns there."""
+    result = response.get("result")
+    if result is None:
+        return []
+    sql = response.get("sql")
+    if not sql:
+        return ["the retried answer carries no query"]
+    runs = [run for run in getattr(evidence, "retries", ()) if run["sql"] == sql]
+    if not runs:
+        return [f"the retried answer's query was not run on its workbook: {sql[:80]!r}"]
+    CHECKED["retried rows against their own query"] += 1
+    ran, columns, rows = runs[-1], list(result.get("columns") or []), [list(row) for row in result.get("rows") or []]
+    if columns != ran["columns"] or len(rows) != len(ran["rows"]) or any(
+            len(shown) != len(cells) or not all(_same_retry_cell(a, b) for a, b in zip(shown, cells))
+            for shown, cells in zip(rows, ran["rows"])):
+        return ["the retried answer's rows are not the rows its query returns"]
+    return []
 
 
 def _check_execution(response, evidence):
@@ -992,8 +1055,7 @@ def _check_execution(response, evidence):
     if evidence is None:
         return []  # structural-only probes construct a trail directly
     if (response.get("check") or {}).get("state") == "retried":
-        CHECKED["not made: retry with its own query"] += 1
-        return []
+        return _check_retry(response, evidence)
     if not evidence:
         if response.get("views") or (response.get("deterministic") or {}).get("owed") is not None:
             return ["no pre-overlay evidence for this workbook"]
@@ -1038,7 +1100,7 @@ def _check_execution(response, evidence):
                 badges = prior.get("column_provenance") or []
                 if badges and len(badges) == len(headings) and all(isinstance(item, dict) and item.get("kind") for item in badges):
                     shown_badges = view.get("column_provenance") or []
-                    keys_to_keep = ("kind", "source", "table", "operation", "release_id")
+                    keys_to_keep = ("kind", "source", "table", "operation", "release_id", "through", "reached_by")
                     if len(shown_badges) != len(badges) or any(
                             not isinstance(now, dict) or any(then.get(k) != now.get(k) for k in keys_to_keep)
                             for then, now in zip(badges, shown_badges)):
@@ -1078,7 +1140,8 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
 
     The outside review of U1 (2026-12-15) took a right trail and broke it nine ways; the contract let each pass. Each
     is now its own rule: an answer with a Result shows its sheets (a retried answer, the retry's one written query,
-    shows none); every sheet reads an upload or an earlier sheet, so a step left out leaves its reader reading nothing
+    shows none: it carries that query, and its rows are the rows the query returns on the copies the retry read,
+    _check_retry); every sheet reads an upload or an earlier sheet, so a step left out leaves its reader reading nothing
     shown; a column the knowledgebase supplies first appears on a lookup sheet and an amount times its rate on a
     calculated one; each rate's day is one the European Central Bank published (1999-01-04 to today).
 
@@ -1118,8 +1181,17 @@ def sheet_contract(response, tables, truth=None, *, evidence=None) -> list[str]:
         if not any(name == stage or name.endswith("_" + stage) for name in logical):
             broken.append(f"the reading owes a {stage} sheet; none is shown")
     for table in (owed or {}).get("combined") or ():
-        if not any(view.get("op") == "join" and table in (view.get("inputs") or ()) for view in views):
+        joins = [view for view in views if view.get("op") == "join" and table in (view.get("inputs") or ())]
+        if not joins:
             broken.append(f"the reading reads {table!r} through a key; no combined sheet reads it")
+        # and shows, for each key it reads the table through, the column that reaches it: a side whose key column lost
+        # it was read by no key check (the eleventh outside review, 2026-12-17)
+        for view in joins:
+            badges = [badge for badge in view.get("column_provenance") or () if isinstance(badge, dict) and badge.get("table") == table]
+            through = {badge.get("through") for badge in badges}
+            reached = {badge.get("through") for badge in badges if badge.get("reached_by")}
+            if not through or through - reached:
+                broken.append(f"{view.get('name')}: shows no key reaching {table!r}")
     # one step's sheets are numbered in the order their tabs show, "calculated" then "calculated 2": the conversion's
     # sheet, first, read "calculated 2" beside the question's own "calculated" after it (the Accuracy review of U1a.1)
     # a group with no bare name ("calculated_2", "calculated_3") is refused too (the Accuracy review of U1a.2, finding 6).
@@ -1419,7 +1491,8 @@ def main() -> int:
                     fails.append(f"{name} [{mode}] {question!r}: {response['error']}")
                 elif response.get("result") is not None and (response.get("check") or {}).get("state") != "retried":
                     # A retried answer is the retry's one written SQLite query (engine/retry.py), run by neither
-                    # deterministic emitter, so it names no backend.
+                    # deterministic emitter, so it names no backend; its rows are checked against that query's own
+                    # (sheet_contract, _check_retry).
                     expected_mode = "python" if mode in {"auto", "default"} else mode
                     actual_mode = (response.get("execution") or {}).get("actual")
                     if actual_mode != expected_mode:
