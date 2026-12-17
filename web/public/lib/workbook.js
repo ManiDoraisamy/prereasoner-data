@@ -942,10 +942,18 @@ async function restoreInputEdits(){
   if(!heldInputEdits(cid)){ dropInputEdits(); return; }
   const kept=await SHEET_HANDOFF.get(SS.EDITS).catch(()=>null);
   if(!Array.isArray(kept)||convId()!==cid)return;
-  kept.forEach(k=>{ const sh=BOOK.find(s=>s.cls==='input'&&s.si===k.si);
-    if(!sh||!SHEETS[k.si]||SHEETS[k.si].name!==k.name||typeof k.data!=='string')return;
+  kept.forEach(k=>{ const si=keptSheet(k), sh=si<0?null:BOOK.find(s=>s.cls==='input'&&s.si===si);
+    if(!sh||typeof k.data!=='string')return;
     const p=parseCSV(k.data); sh.cols=p.cols; sh.rows=p.rows; });
   refreshDirty(); paint();
+}
+// The sheet a kept edit was made on is the one of its name: the conversation's sheets can come back in another order
+// (the sidebar sends the tab in view first, and reopening the chat from the drawer draws the store's copy), and an
+// edit is never drawn on another sheet. The edit of a sheet moved since was dropped, and the person's edit with it.
+function keptSheet(k){
+  if(SHEETS[k.si]&&SHEETS[k.si].name===k.name)return k.si;
+  const named=SHEETS.map((s,i)=>s.name===k.name?i:-1).filter(i=>i>=0);
+  return named.length===1?named[0]:-1;
 }
 function selRect(){ if(!SEL)return null; const a=(ANCH&&ANCH.sid===SEL.sid)?ANCH:SEL;   // the normalized selection rectangle on SEL's sheet
   return {sid:SEL.sid, r0:Math.min(SEL.r,a.r), r1:Math.max(SEL.r,a.r), c0:Math.min(SEL.c,a.c), c1:Math.max(SEL.c,a.c)}; }

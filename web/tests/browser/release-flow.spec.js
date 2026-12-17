@@ -926,6 +926,164 @@ test('a reload after another tab synced newer sheets draws the stored sheets and
   await expect(page.locator('#syncstate')).not.toHaveClass(/stale/);
   expect((await (await page.request.get('/__state')).json()).storeReads).toBe(1);
 });
+// Each guard of the sheets-copy class met by its own case (the review of f5e189ad, 2026-12-17: seven guards could be
+// damaged with every case passing). A sync from elsewhere can land between the page's upload of the person's edit and
+// its question; a turn, a Recalculate and a direct run then upload the edit again, a retry asks on the store's sheets
+// without drawing them over the edit, a reload holding the edit keeps the page's sheets, and a kept edit is drawn on
+// the sheet of its own name.
+const storedOrders=state=>state.source.tables.find(table=>table.name==='orders').data;
+// Another tab's sync of the tier sheet alone: Bronze's discount 5 is 7 in the stored sheets.
+const otherTier=tables=>tables.map(table=>table.name==='tier'?{...table,data:table.data.replace('Bronze,3,0,5,','Bronze,3,0,7,')}:table);
+const bronzeDiscount=page=>page.evaluate(()=>{const sh=BOOK.find(s=>s.cls==='input'&&s.name==='tier');return String(sh.rows[0][sh.cols.indexOf('discount_percent')]);});
+async function editedAmount(page,value){
+  const sid=await page.evaluate(()=>BOOK.find(s=>s.cls==='input'&&s.name==='orders').id);
+  await page.evaluate(id=>pick(id),sid);
+  const amount=await page.evaluate(()=>BOOK.find(s=>s.cls==='input'&&s.name==='orders').cols.indexOf('amount'));
+  await page.locator(`#sheetcard td.wbc[data-sid="${sid}"][data-r="0"][data-c="${amount}"]`).click();
+  await page.keyboard.type(value);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#syncstate')).toHaveClass(/stale/);
+}
+const editKept=page=>expect.poll(()=>page.evaluate(()=>sessionStorage.getItem(SS.EDITS_OF))).not.toBeNull();
+// The direct path (?chat=0): one run, each POST /api/reason's status recorded.
+async function ranOnce(page){
+  const uploads=[],statuses=[];
+  page.on('request',request=>{
+    if(new URL(request.url()).pathname==='/api/conversation/sync'&&request.method()==='POST')uploads.push(request.postDataJSON());
+  });
+  page.on('response',response=>{
+    if(new URL(response.url()).pathname==='/api/reason'&&response.request().method()==='POST')statuses.push(response.status());
+  });
+  await page.goto('/?load=orders-tiers');
+  await page.locator('#q').fill('total amount');
+  await page.getByRole('button',{name:'Ask',exact:true}).click();
+  await expect.poll(()=>statuses).toEqual([200]);
+  await expect.poll(()=>page.evaluate(()=>SETTLED)).toBe(true);
+  expect(uploads).toHaveLength(1);
+  await page.request.post('/__state',{data:{serveStore:true}});
+  return {uploads,statuses};
+}
+const runAgain=async(page,statuses,n)=>{
+  await page.locator('#chatq').fill('only Paris');
+  await page.locator('#chatsend').click();
+  await expect.poll(()=>statuses.length).toBe(n);
+  await expect.poll(()=>page.evaluate(()=>SETTLED)).toBe(true);
+};
+test('a turn carrying the person\'s edit uploads it again over a sync that landed after its upload',async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads,statuses}=await askedOnce(page);
+  await editedAmount(page,'5');
+  await page.request.post('/__state',{data:{syncBeforeAsk:{tables:elsewhere(uploads[0].tables)}}});
+  await page.locator('#chatq').fill('only Paris');
+  await page.getByRole('button',{name:'Send'}).click();
+  await expect(page.locator('.turn-answer').last()).toContainText('The Paris total is 120.');
+  const after=await storeNow(page);
+  expect(statuses).toEqual([200,409,200]);
+  expect(uploads).toHaveLength(3);                            // the first question's, the edit's, the edit's again
+  expect(storedOrders(after)).toContain(',GBP,5\n');          // the person's edit, not the other tab's 218
+  expect(after.reads[after.reads.length-1]).toBe(after.source.hash);
+  expect(after.storeReads).toBe(0);
+  expect(await firstAmount(page)).toBe('5');
+});
+test('a Recalculate of the person\'s edit uploads it again over a sync that landed after its upload',async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads,statuses}=await askedOnce(page);
+  await editedAmount(page,'5');
+  await page.request.post('/__state',{data:{syncBeforeAsk:{tables:elsewhere(uploads[0].tables)}}});
+  await page.locator('#syncstate').click();                   // Recalculate: its edit is synced before the turn starts
+  await expect.poll(()=>statuses.length).toBe(3);
+  await expect(page.locator('#syncstate')).not.toHaveClass(/stale|recalculating/);
+  const after=await storeNow(page);
+  expect(statuses).toEqual([200,409,200]);
+  expect(storedOrders(after)).toContain(',GBP,5\n');
+  expect(after.storeReads).toBe(0);
+  expect(await firstAmount(page)).toBe('5');
+});
+test('a direct run naming replaced sheets runs on the sheets the conversation stores, which the page shows',async({page})=>{
+  await mockAuth(page,'0');
+  const {uploads,statuses}=await ranOnce(page);
+  const stored=elsewhere(uploads[0].tables);
+  await page.request.post('/__state',{data:{replaceSource:{tables:stored}}});
+  const before=await storeNow(page);
+  await runAgain(page,statuses,3);
+  const after=await storeNow(page);
+  expect(statuses).toEqual([200,409,200]);
+  expect(after.source.tables).toEqual(stored);                // the page's older copy was not uploaded over them
+  expect(after.source.hash).toBe(before.source.hash);
+  expect(uploads).toHaveLength(1);
+  expect(after.storeReads).toBe(1);
+  expect(await firstAmount(page)).toBe('218');
+});
+test('a direct run carrying the person\'s edit uploads it again over a sync that landed after its upload',async({page})=>{
+  await mockAuth(page,'0');
+  const {uploads,statuses}=await ranOnce(page);
+  await editedAmount(page,'5');
+  await page.request.post('/__state',{data:{syncBeforeAsk:{tables:elsewhere(uploads[0].tables)}}});
+  await runAgain(page,statuses,3);
+  const after=await storeNow(page);
+  expect(statuses).toEqual([200,409,200]);
+  expect(uploads).toHaveLength(3);
+  expect(storedOrders(after)).toContain(',GBP,5\n');
+  expect(after.storeReads).toBe(0);
+  expect(await firstAmount(page)).toBe('5');
+});
+test('a retry asked while the person holds an edit asks on replaced sheets and leaves the edit drawn',async({page})=>{
+  await mockAuth(page,'1');
+  await page.route('**/chat',async route=>{
+    const body=route.request().postDataJSON(), response=await route.fetch();
+    if(response.status()!==200||body.retry)return route.fulfill({response});
+    const json=await response.json();
+    json.traces[0].engine.check={state:'flagged',level:'likely_wrong',confidence:0.45,reason:'This answer is likely wrong.'};
+    return route.fulfill({response,json});
+  });
+  const {uploads,statuses}=await askedOnce(page);
+  await editedAmount(page,'5');
+  await page.request.post('/__state',{data:{replaceSource:{tables:elsewhere(uploads[0].tables)}}});
+  const turn=page.locator('.turn-pair').last();
+  await turn.locator('.turn-check summary').click();
+  await turn.locator('.checkretry').click();
+  await expect.poll(()=>statuses.length).toBe(3);
+  await expect(turn.locator('.turn-check')).not.toHaveClass(/check-retrying/);
+  const after=await storeNow(page);
+  expect(statuses).toEqual([200,409,200]);
+  expect(after.storeReads).toBe(1);                           // the store's sheets were read, not drawn
+  expect(storedOrders(after)).toContain(',GBP,218\n');        // a retry sends nothing of the page's
+  expect(await firstAmount(page)).toBe('5');                  // the person's edit stays drawn, theirs to send
+  await expect(page.locator('#syncstate')).toHaveClass(/stale/);
+});
+test('a reload holding the person\'s edit keeps the page\'s sheets over newer stored ones',async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads}=await askedOnce(page);
+  await editedAmount(page,'5');
+  await editKept(page);
+  const stored=otherTier(uploads[0].tables);
+  expect(stored).not.toEqual(uploads[0].tables);
+  await page.request.post('/__state',{data:{replaceSource:{tables:stored},stale:true}});
+  await page.reload();
+  await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
+  await expect.poll(()=>firstAmount(page)).toBe('5');
+  await page.waitForTimeout(1500);                            // a reload that opened the store's copy would have come by now
+  expect(await bronzeDiscount(page)).toBe('5');               // the page's own tier sheet, not the other tab's
+  expect(await firstAmount(page)).toBe('5');
+  await expect(page.locator('#syncstate')).toHaveClass(/stale/);
+  expect((await storeNow(page)).storeReads).toBe(0);
+});
+test('a kept edit is drawn on its own sheet when the chat reopens with its sheets in another order',async({page})=>{
+  await mockAuth(page,'1');
+  const {uploads}=await askedOnce(page);
+  await editedAmount(page,'5');
+  await editKept(page);
+  const reordered=[...uploads[0].tables].reverse();          // the sidebar sends the tab in view first
+  expect(reordered.map(table=>table.name)).toEqual(['tier','orders']);
+  await page.request.post('/__state',{data:{replaceSource:{tables:reordered}}});
+  await page.getByRole('button',{name:'Conversations',exact:true}).click();
+  await Promise.all([page.waitForEvent('load'),page.locator('.convitem').first().click()]);   // opened again: the store's copy
+  await expect.poll(()=>page.evaluate(()=>BOOK.filter(s=>s.cls==='input').map(s=>s.name).join(','))).toBe('tier,orders');
+  await expect(page.locator('.turn-answer').last()).toContainText('Your total is 180.');
+  await expect.poll(()=>firstAmount(page)).toBe('5');        // the person's edit, on the orders sheet
+  expect(await page.evaluate(()=>BOOK.find(s=>s.cls==='input'&&s.name==='tier').cols[0])).toBe('tier');
+  await expect(page.locator('#syncstate')).toHaveClass(/stale/);
+});
 // A Recalculate stayed "Recalculating with the latest data", disabled, after its answer came (Chrome, 2026-12-17).
 test('a recalculation ends with its turn',async({page})=>{
   await mockAuth(page,'1');

@@ -28,7 +28,9 @@ chat forgetting its copies of that conversation's sheets. (5) An input edit not 
 kept for its account and conversation (`SS.EDITS`, `SS.EDITS_OF`), drawn over the stored sheets with "Answer is stale.
 Recalculate", and gone when the values return to the stored ones, when a turn or Recalculate sends it, on New chat, on
 sign-out, and when the tab's storage refuses the write (the edit stays on the page; no older record is ever drawn).
-Only the edited sheets are written, compared and written in idle time after the edit is drawn: an edit draws as on
+A kept edit is drawn on the sheet of its own name, which may come back at another place (the sidebar sends the tab in
+view first; reopening the chat from the drawer draws the store's copy), and never on another sheet; it was matched by
+place alone, and a moved sheet's edit was dropped. Only the edited sheets are written, compared and written in idle time after the edit is drawn: an edit draws as on
 5ffe28b1 (EPA 1.2 to 1.7 s against 1.6 s, its 164-column paint; TripAdvisor 0.16 to 0.18 s against 0.16 s) and is kept
 about 2 s after. A recalculation ends with its turn (`markTurnDone`).
 

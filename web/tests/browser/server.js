@@ -48,6 +48,12 @@ function refusedSource(state,body){
     return {status:409,body:{error:"the conversation's sheets changed; upload them again",source_hash:state.source.hash}};
   return null;
 }
+// Another tab's sync landing after the page's own upload and before its question (`syncBeforeAsk`), once.
+function syncedBeforeAsk(state){
+  if(!state.syncBeforeAsk||!state.source)return;
+  const tables=state.syncBeforeAsk; delete state.syncBeforeAsk;
+  state.source={hash:sourceHash(tables),version:state.source.version+1,tables};
+}
 
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.csv':'text/csv; charset=utf-8',
@@ -162,14 +168,17 @@ const server=http.createServer(async(req,res)=>{
     // A test replaces the stored snapshot, as another tab or device uploading changed sheets would (with `tables`, the
     // sheets it stored); `stale` is the store's word on the answer shown; `serveStore` answers GET /api/conversation;
     // `filterFromStore` adds to the Paris answer the stored orders of Paris, as the engine reads them; `moveEveryAsk`
-    // has a third tab sync changed sheets before every question reaches the store.
+    // has a third tab sync changed sheets before every question reaches the store; `syncBeforeAsk` has another tab
+    // store its `tables` once, after the page's own upload and before its next question (the chat's or the direct
+    // run's) reaches the store.
     if(req.method==='POST'){ const order=await readJson(req);
       if(order.replaceSource&&state.source){ const tables=order.replaceSource.tables||[{name:'elsewhere',data:String(Date.now())}];
         state.source={hash:sourceHash(tables),version:state.source.version+1,tables}; }
       if(typeof order.stale==='boolean')state.stale=order.stale;
       if(order.serveStore)state.serveStore=true;
       if(order.filterFromStore)state.filterFromStore=true;
-      if(order.moveEveryAsk)state.moveEveryAsk=true; }
+      if(order.moveEveryAsk)state.moveEveryAsk=true;
+      if(order.syncBeforeAsk)state.syncBeforeAsk=order.syncBeforeAsk.tables; }
     return send(res,200,{deleted:state.deleted,requestCount:state.requestCount,syncCount:state.syncCount,...(state.savedTurns?{savedTurns:state.savedTurns}:{}),
       kept:state.kept||[],chatKeys:state.chatKeys||[],storeReads:state.storeReads||0,reads:state.reads||[],
       source:state.source?{hash:state.source.hash,version:state.source.version,tables:state.source.tables||null}:null});
@@ -187,6 +196,7 @@ const server=http.createServer(async(req,res)=>{
   if(req.method==='POST'&&url.pathname==='/api/reason'){
     const body=await readJson(req);state.requestCount+=1;
     if(req.headers.authorization!=='Bearer local-dev')return send(res,401,{error:'sign in required'});
+    syncedBeforeAsk(state);
     const refused=refusedSource(state,body);if(refused)return send(res,refused.status,refused.body);
     const analysis=analysisFor(body.question||''); const raw=answer(body.question||'',analysis);
     raw.execution=executionFor(body.use);
@@ -200,8 +210,9 @@ const server=http.createServer(async(req,res)=>{
     if(state.moveEveryAsk&&state.source){ const n=state.moves=(state.moves||0)+1;
       const tables=(state.source.tables||[]).map(t=>t.name==='orders'?{...t,data:t.data.replace(/,GBP,\d+\n/,`,GBP,${300+n}\n`)}:t);
       state.source={hash:sourceHash(tables),version:state.source.version+1,tables}; }
+    syncedBeforeAsk(state);
     const refused=refusedSource(state,body);if(refused)return send(res,refused.status,refused.body);
-    state.stale=false;                                // the answer read the sheets the conversation stores
+    state.stale=false;                               // the answer read the sheets the conversation stores
     (state.reads=state.reads||[]).push(state.source?state.source.hash:null);   // the stored snapshot the answer read
     const analysis=analysisFor(body.message||''); const raw=answer(body.message||'',analysis);
     raw.execution=executionFor(body.use);
