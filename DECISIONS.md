@@ -9203,7 +9203,13 @@ each is fixed with a test that fails on the old code for the observed reason:
   (``kept.turn``), and the web page, the Excel pane and the Sheets sidebar end the turn on it (turn-renderer.js
   keptAnswer, for the question asked as the store compares it: a turn of another question under the key is not it), as
   every reload does. The refused run's workbook revision, which no turn keeps, is withdrawn (TurnStore.record): a
-  follow-up revises the kept turn's workbook, and the conversation lists no analysis only the refused run made. A
+  follow-up revises the kept turn's workbook, and the conversation lists no analysis only the refused run made. The
+  known remainder: a turn names only its last engine call's revision (orchestrator.py settled_turn), so a refused run
+  of a turn of several calls leaves its earlier calls' analyses; carrying each call's revision would widen the turn
+  record, not worth it at one such delivery since 2026-12-01 (the engine log). A refused write is that rare, so no
+  gate would pass through the withdrawal's statements: the release smoke (engine/release_smoke.py _turn_withdrawal)
+  runs a doubled create, a doubled modify in both orders, the follow-up and a revision another turn names on
+  PostgreSQL as the serving role before every shift, on a fixture user it deletes after. A
   reply of another run than the one the page followed live replaces the streamed run's sheets (anotherRun), so a turn
   never holds two runs' sheets. A snapshot saved before this, holding a refused run's words (R7F's customer-orders),
   stays as saved: from its reply alone it cannot be told from a newer answer whose write failed, an answer in another

@@ -639,6 +639,20 @@ def test_release_smoke_checks_current_chat_migration():
     assert "DELETE FROM chat.conversation" in smoke
 
 
+def test_release_smoke_runs_a_request_delivered_twice_on_postgres():
+    # A refused turn write is rare, so the release smoke is the one gate that runs TurnStore._withdraw's statements
+    # on PostgreSQL as the serving role (the Accuracy review of 1ad6eec4, 2026-12-17), and removes its fixture user.
+    smoke = _text("engine/release_smoke.py")
+    run = smoke.split("def run() -> dict:", 1)[1]
+    assert "_turn_withdrawal()" in run
+    withdrawal = smoke.split("def _turn_withdrawal() -> dict:", 1)[1].split("def run() -> dict:", 1)[0]
+    for case in ("doubled_create", "modify_in_order", "modify_reversed", "follow_up", "named_elsewhere"):
+        assert f'outcomes["{case}"]' in withdrawal
+    cleanup = withdrawal.split("finally:", 1)[1]
+    for table in ("chat.user_conversation", "chat.conversation", "chat.user_profile"):
+        assert f"DELETE FROM {table} WHERE" in cleanup
+
+
 def test_serving_identity_cannot_read_the_admin_database_secret():
     terraform = _text("infra/main.tf")
     assert 'resource "google_secret_manager_secret_iam_member" "run_db_password"' not in terraform
@@ -1023,6 +1037,7 @@ TESTS = [
     test_a_fresh_install_refreshes_exchange_rates_after_the_seed,
     test_release_smoke_rejects_a_non_reasoning_or_wrong_numeric_answer,
     test_release_smoke_checks_current_chat_migration,
+    test_release_smoke_runs_a_request_delivered_twice_on_postgres,
     test_serving_identity_cannot_read_the_admin_database_secret,
     test_public_build_needs_no_hugging_face_secret,
     test_the_builds_gates_read_own_data_questions_with_the_engines_key,
