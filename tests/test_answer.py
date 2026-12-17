@@ -18,13 +18,13 @@ import engine.llm as llm
 import engine.program.stock as stock
 from engine.program.answer import ANSWERED, ERRED, WARNED, answer, prepare
 from engine.program.catalog import Catalog
-from engine.program.closed import (CHOICE_NONE, CHOOSE_K, NONE, SAID_OPTIONS_MOST, TAB_IN_VIEW_CONVENTION, W, answer_key, choice_record, choose_answer, fused_reading, preview,
+from engine.program.closed import (CHOICE_NONE, CHOOSE_K, P_FLOOR, holds_record, holds_scores, NONE, SAID_OPTIONS_MOST, TAB_IN_VIEW_CONVENTION, W, answer_key, choice_record, choose_answer, fused_reading, preview,
                                    ReadingRecord, composed_period_scores, reading_record, said_record, said_scores, said_spans, sheet_state, stated_period_question,
                                    value_set_question, written_day_questions)
 from engine.program.dates import typed_dates
 from engine.program.index import index_of
 from engine.program.decoder import Decoder
-from engine.program.names import PERCENT_OP, SAID_ABOVE, SLOT_NUMBER, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SAID, coordinate
+from engine.program.names import PERCENT_OP, SAID_ABOVE, SLOT_CONTAINS, SLOT_NUMBER, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SAID, SLOT_VALUE, STARTS, coordinate
 from engine.program.store import RequestTables
 from engine.sheet import compile_workbook, workbook_from_json
 
@@ -1009,6 +1009,35 @@ def test_said_words_join_the_reading_only_above_none() -> None:
     assert said_scores(held, words, fields) == held, "a coordinate already held keeps its score"
 
 
+def test_a_contained_word_reads_the_apis_term_for_it() -> None:
+    """The word reader proposes that a column's cells hold any question word some cell holds, at one score for every
+    word, and no reading question answers it: "which three states ... moving into Alabama" listed "y1_state_name holds
+    'and'" (FD-0412), "average population across all counties" "Area holds 'the'" (FD-0466). The holds call offers the
+    texts the reading proposes, the likeliest first, over the question alone; each condition on an offered text is
+    capped by the API's term, lowered to it for a word the question keeps no rows by and never raised by it (raised, a
+    text another condition already says outranked that reading: "florida" beside State is "FL", FD-0587), an anchored one
+    too; every other coordinate keeps its score, and a reading proposing none sends no call."""
+    question = "posts that mention the hashtag tbt and the word throwback"
+    scores = {coordinate(SLOT_CONTAINS, "t0.1", "the"): 0.6, coordinate(SLOT_CONTAINS, "t0.1", "and"): 0.6,
+              coordinate(SLOT_CONTAINS, "t0.1", "tbt"): 0.6, coordinate(SLOT_CONTAINS, "t0.2", "throwback", STARTS): 0.7,
+              coordinate(SLOT_CONTAINS, "t0.2", "tbt"): 0.2, coordinate(SLOT_VALUE, "t0.1", "the"): 1.0}
+    state, questions, texts = holds_record(question, scores)
+    assert state == {"question": question} and list(questions) == ["holds"]
+    assert list(texts.values()) == ["throwback", "and", "tbt", "the"], "the likeliest first, then by text, each once"
+    assert questions["holds"]["criteria"] == {**texts, NONE: "none"}
+    key = {text: key for key, text in texts.items()}
+    out = holds_scores(scores, texts, {key["tbt"]: 0.6, key["throwback"]: 0.3, NONE: 0.09, key["the"]: 0.002})
+    term = lambda p: round(W * (math.log(max(p, P_FLOOR)) - math.log(0.09)), 4)
+    assert out[coordinate(SLOT_CONTAINS, "t0.1", "the")] == term(0.002) < 0
+    assert out[coordinate(SLOT_CONTAINS, "t0.1", "and")] == term(0.0) < out[coordinate(SLOT_CONTAINS, "t0.1", "the")]
+    assert term(0.6) > 0.6 and out[coordinate(SLOT_CONTAINS, "t0.1", "tbt")] == 0.6, "a term never raises a condition"
+    assert out[coordinate(SLOT_CONTAINS, "t0.2", "tbt")] == 0.2
+    assert term(0.3) > 0.7 and out[coordinate(SLOT_CONTAINS, "t0.2", "throwback", STARTS)] == 0.7
+    assert out[coordinate(SLOT_VALUE, "t0.1", "the")] == 1.0, "a whole value is the value question's"
+    assert holds_scores(scores, texts, None) == scores, "no answer: the word reader's scores"
+    assert holds_record(question, {coordinate(SLOT_VALUE, "t0.1", "the"): 1.0}) == ({}, {}, {})
+
+
 def test_an_either_or_is_answered_in_the_questions_words() -> None:
     """"more or less than 200": the said call reads "more" for above and "less" for below, and the check answers in them."""
     _use_fake_reader()
@@ -1746,7 +1775,7 @@ TESTS = [
     test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_a_question_naming_five_values_reads_them_as_one_set, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
-    test_said_words_join_the_reading_only_above_none, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_engine_alone,
+    test_said_words_join_the_reading_only_above_none, test_a_contained_word_reads_the_apis_term_for_it, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_engine_alone,
     test_a_failed_call_reaches_the_caller,
     test_a_batch_another_run_is_writing_is_read_to_its_last_whole_line, test_packing_a_batch_again_keeps_what_was_packed, test_text_dates_are_typed_when_the_workbook_loads, test_dates_typed_on_one_tab_compile_that_tab_alone_again, test_digit_dates_ask_the_order_only_when_the_column_never_shows_it,
     test_months_under_a_years_heading_are_read_and_are_no_values, test_a_run_of_months_is_the_range_between_its_ends, test_two_years_under_between_are_one_range,

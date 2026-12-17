@@ -9,7 +9,8 @@
             the one the question wants its answer in, if any, adds those columns converted.
   answer    on the request's tables (store.py, on the request's database): the stock reading (stock.py) -> the reading
             record (closed.py) -> one decide call, and a second over the value sets when the value question has an answer; beside them the said call over the question's own words and the order call over
-            the question alone (whether it takes the first or the last lines of a table) ->
+            the question alone (whether it takes the first or the last lines of a table), and the holds call when the reading
+            proposes that a column's cells hold some of the question's words (which of them the question keeps rows by) ->
             the fused reading -> the typed k-best decoder, top DECODE_K,
             every program verified on the request's tables -> the candidate order of the engine's prior chooser -> the
             candidates that returned rows -> the choice record -> one decide call -> the per-answer decision
@@ -31,7 +32,7 @@ from engine.named.chooser import PRIOR, score_candidates
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
 from engine.program.closed import (ANSWERED, ERRED, WARNED, answer_key, choice_record, choose_answer, convert_choice, convert_record,
-                                   fused_reading, order_record, reading_record, said_record, scale_record, table_scales, tie_record, value_set_question)
+                                   fused_reading, holds_record, order_record, reading_record, said_record, scale_record, table_scales, tie_record, value_set_question)
 from engine.program.dates import typed_dates
 from engine.program.decoder import Decoder
 from engine.program.language import Program, coordinates
@@ -185,9 +186,11 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
     said_state, said_questions, said_words = said_record(question)
     order_state, order_questions = order_record(question)
     tie_state, tie_questions = tie_record(question)
-    with span("decisions_read"), ThreadPoolExecutor(max_workers=3) as beside:
-        # the said, order and tie calls read the question alone, so they run beside the reading call and the value-set call
+    holds_state, holds_questions, held_texts = holds_record(question, named.reading.scores)
+    with span("decisions_read"), ThreadPoolExecutor(max_workers=4) as beside:
+        # the said, order, tie and holds calls read the question alone, so they run beside the reading call and the value-set call
         said_call = beside.submit(contextvars.copy_context().run, decide, said_state, said_questions) if said_questions else None
+        holds_call = beside.submit(contextvars.copy_context().run, decide, holds_state, holds_questions) if holds_questions else None
         order_call = beside.submit(contextvars.copy_context().run, decide, order_state, order_questions)
         tie_call = beside.submit(contextvars.copy_context().run, decide, tie_state, tie_questions)
         reading = decide(record.state, record.questions)
@@ -196,11 +199,12 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
         said = said_call.result() if said_call is not None else None
         order = order_call.result()
         tie = tie_call.result()
-    tokens = reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens + tie.tokens
+        holds = holds_call.result() if holds_call is not None else None
+    tokens = reading.tokens + (sets.tokens if sets else 0) + (said.tokens if said else 0) + order.tokens + tie.tokens + (holds.tokens if holds else 0)
     with span("program_pool"):
         fused = fused_reading(named, record, reading.fields, set_names, sets.fields["value_set"] if sets else None,
                               said_words, said.fields if said else None, prepared.linked, {**order.fields, **tie.fields}, catalog,
-                              set(prepared.scales.values()))
+                              set(prepared.scales.values()), held_texts, holds.fields["holds"] if holds else None)
         decoded = prepared.decoder.decode(fused.reading, k=DECODE_K, weights=DEFAULT_WEIGHTS)
         verified = verify(decoded.programs, tables, fused.expected, top=DECODE_K)
         listed = [candidate for candidate in score_candidates(verified, fused, catalog, PRIOR) if candidate.rows]

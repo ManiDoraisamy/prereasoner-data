@@ -9,6 +9,34 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## The word the kept rows must mention, asked once beside the reading: a reading defect removed, no accuracy gain claimed (2026-12-17; private until Google launches Decision 2)
+
+A question that names a word its rows must hold ("reviews that mention the pool") was read with that word scored among
+every option of the value slot, where a column's value of the same text could outscore it. The reading now asks the
+API one closed question beside its own call: which of the question's offered words the kept rows must mention, none
+among the options (`engine/program/closed.py` HOLDS_QUESTION, at most 254 words; `engine/program/answer.py` runs it in
+parallel with the reading call). Its answer raises no contains coordinate: each one's score is held to at most the
+call's own term, W·(log p − log p(none)), so the call can only lower a word the question does not make the rows hold
+(the one-sided term; the two-sided one also raised them and won FD-0591 and FD-0617 for FD-0587, FD-0602 and one
+unmarked wrong answer).
+
+- **Keep gate** (`regress/sets/gates/2026-12-17-2026-12-17-cloud-holdscap.json`; cloud runs `2026-12-17-cloud-holdscap`,
+  build 4da8b057, against `2026-12-17-cloud-base590`, build 487af9c7, engine 590e4f42; the judge half read through the
+  served entry as the sidebar sends each workbook, `judge-base590` and `judge-holdscap`): WikiTableQuestions fresh
+  798 -> 799 (won 3, lost 2; unmarked wrong 83 -> 82), DataBench unread 246 -> 245 (won 1, lost 2; 38 = 38), HiTab
+  judge 240 -> 241 (won 2, lost 1; 21 = 21), the judge half's first answers 218 -> 219 (won 3, lost 2; unmarked wrong
+  27 -> 26; served 237 -> 239, with the person's Retry 251 -> 252 of 296). In all won 9, lost 7 (sign p 0.80),
+  unmarked wrong 169 -> 167: kept, no accuracy gain claimed.
+- **Dev replay** (same recorded calls; messy 120, WTQ 300, DataBench 300, fresh dev 622, demo 91): right 1,241 ->
+  1,248, unmarked wrong 41 -> 40. Won db/050_ING/14, db/054_Joe/14, db/063_Influencers/0, FD-0120, FD-0152, FD-0211,
+  FD-0331, FD-0354, FD-0556; lost FD-0377 (right -> asked) and nt-11579 (its mark 0.1878 -> 0.129). Unmarked wrong
+  db/061_Disneyland/10 and FD-0589 gone, FD-0356 new. The dev gain did not carry to the gate's never-read questions.
+- **Cost and time**: the call is made on 994 of 1,342 dev questions and 27 of the demo's 91; it bills 170 input tokens
+  a question of 22,661 (0.7%; demo 51 of 13,646, 0.4%). Live, p50 0.107 s and p90 0.302 s, inside the reading call's
+  time on all 60 questions sampled (p50 0.554 s): no added wait.
+- **Not kept, measured the same day:** a number the question states spent once by the count frames (0 net: won
+  FD-0357 and FD-0380, lost FD-0141 and FD-0540; unmarked wrong +1, FD-0475).
+
 ## The upload limits raised to the cells and the request's characters: 31 answers won and none lost, released on the owner's word against the rate rule (2026-12-16; private until released by the owner)
 
 A tab's rows (50,000) and a table's characters (8,000,000) are no limits of their own: a workbook's 1,000,000 cells and a

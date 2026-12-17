@@ -50,7 +50,7 @@ from engine.program.decoder import NAMED_VALUES_MOST, table_reach
 from engine.program.index import WORD, index_of
 from engine.program.language import SECTION, Col, PeriodSpan, Program, columns_of, peers_name, period_from_name, tables_of
 from engine.program.names import (OVER, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
-                                  SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
+                                  SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP, ANCHORS, SLOT_CONTAINS)
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
 from engine.program.words import YEARS_FROM
@@ -1034,14 +1034,71 @@ def said_scores(scores: Mapping[str, float], mapping: Mapping[str, str], fields:
     return out
 
 
+# ------------------------------------------------------------------------------------- the words a row's text holds
+# The word reader proposes a condition that a column's cells hold a word wherever one of the question's words stands
+# inside some cell (engine/program/words.py SLOT_CONTAINS), at one score whatever the word, and no reading question
+# answers that slot: the decoder listed "y1_state_name holds 'and'" and "Area holds 'the'" as the question's restriction
+# (fresh dev FD-0412, FD-0466, FD-0468; DataBench 050_ING/14, 054_Joe/7). The question says which words restrict its
+# rows, and no word list does: the holds call asks, over the question alone, which of the texts the reading proposes.
+HOLDS_QUESTION = ("Which of these words of the question names what the rows it keeps must mention: a name, a term or a "
+                  "code that a cell may hold inside a longer text? none if none of them picks rows: a word that only "
+                  "joins or introduces others (and, the, in, on), or one that names a column, a measure or what the "
+                  "answer is.")
+HOLDS_OPTIONS_MOST = 254     # the API's 255 options, none among them
+
+
+def _held_text(name: str) -> str | None:
+    """The text a contains coordinate ("contains:<column>=<text>", or "...=<text>=<anchor>") says its column's cells hold."""
+    if not name.startswith(f"{SLOT_CONTAINS}:"):
+        return None
+    text = name.split(":", 1)[1].partition("=")[2]
+    head, _, tail = text.rpartition("=")
+    return head if head and tail in ANCHORS else text
+
+
+def holds_record(question: str, scores: Mapping[str, float]) -> tuple[dict, dict, dict[str, str]]:
+    """The holds call: one closed question over the question alone, whose options are the texts the reading proposes a
+    column's cells hold (each distinct text once, the likeliest first, then by text), under keys h000, h001, ... Returns
+    (STATE, questions, {key: text}); all empty when the reading proposes none."""
+    best: dict[str, float] = {}
+    for name, score in scores.items():
+        text = _held_text(name)
+        if text:
+            best[text] = max(best.get(text, score), score)
+    texts = sorted(best, key=lambda text: (-best[text], text))[:HOLDS_OPTIONS_MOST]
+    if not texts:
+        return {}, {}, {}
+    mapping = {f"h{at:03d}": text for at, text in enumerate(texts)}
+    return {"question": question}, {"holds": {"instructions": HOLDS_QUESTION, "criteria": {**mapping, NONE: "none"}}}, mapping
+
+
+def holds_scores(scores: Mapping[str, float], mapping: Mapping[str, str], probabilities: Mapping[str, float] | None) -> dict[str, float]:
+    """Each contains coordinate whose text the holds question offered is capped by the API's term, W * (log p - log
+    p(none)): a text the question keeps no rows by ("and", "the") lowers the coordinate to its term, and no term raises
+    one. Raised, a text the reading already says another way ("florida" beside State is "FL") outranked that reading:
+    which word the kept rows mention is true of it whatever else holds it. An anchored condition reads as its text."""
+    if not probabilities:
+        return dict(scores)
+    none = max(probabilities.get(NONE, 0.0), P_FLOOR)
+    terms = {text: round(W * (_log(probabilities.get(key, 0.0)) - math.log(none)), SCORE_DIGITS) for key, text in mapping.items()}
+    out = dict(scores)
+    for name in scores:
+        text = _held_text(name)
+        if text in terms:
+            out[name] = min(scores[name], terms[text])
+    return out
+
+
 def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[str, Mapping[str, float]],
                   set_names: Sequence[str] = (), set_probabilities: Mapping[str, float] | None = None,
                   said_words: Mapping[str, str] | None = None, said_fields: Mapping[str, Mapping[str, float]] | None = None,
                   linked: frozenset[tuple[str, str]] = frozenset(), order_fields: Mapping[str, Mapping[str, float]] | None = None,
-                  catalog: Catalog | None = None, scales: Collection[int] = ()) -> NamedReading:
+                  catalog: Catalog | None = None, scales: Collection[int] = (), held_texts: Mapping[str, str] | None = None,
+                  held: Mapping[str, float] | None = None) -> NamedReading:
     """The stock reading with the API's answers in it, applied in order: the slots' terms, the percent operator, the
     stated number, period and year, the value set (a value read as one across the columns a key links), the counted
-    values, the composed period, the question's own two words, the end of the table it takes its lines from, a stated
+    values, the composed period, the question's own two words, the texts a row's cells hold (``held_texts``, the holds
+    question's options, and ``held``, its answer), the end of the table it takes its lines from, a stated
     number at the magnitude the question writes after it, a section
     the shown or key question did not offer and the peer sets its measure columns name (both over ``catalog``); and the
     closed heads. ``scales``: the powers of ten the workbook's tables write their figures in (table_scales)."""
@@ -1057,6 +1114,8 @@ def fused_reading(named: NamedReading, record: ReadingRecord, fields: Mapping[st
     scores = composed_period_scores(scores, record, fields)
     if said_words and said_fields:
         scores = said_scores(scores, said_words, said_fields)
+    if held_texts:
+        scores = holds_scores(scores, held_texts, held)
     if order_fields:
         scores = order_scores(scores, order_fields)
         scores = magnitude_scores(scores, order_fields.get("number_magnitude"), scales)

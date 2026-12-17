@@ -1,0 +1,144 @@
+{
+ "calls_batch": "2026-12-17-judge-base590-freshjudge-47540",
+ "commit": "590e4f4216a0b48204d483e3bc6e238b3d330d8d",
+ "date": "2026-12-17",
+ "dirty": false,
+ "engine_hash": "d72c502f50870627fb85576d8c8d3789afd32b85a99a7d71004f9c4d8a197718",
+ "errors": 0,
+ "missing": 0,
+ "outside": 0,
+ "questions": 296,
+ "repeated": 0,
+ "retry_tokens_sent": [
+  0,
+  0
+ ],
+ "seconds": 1675.1,
+ "set": "fresh_judge",
+ "tag": "judge-base590",
+ "totals": {
+  "clicked_right": 251,
+  "domain": {
+   "health": {
+    "n": 68,
+    "right": 62
+   },
+   "other": {
+    "n": 228,
+    "right": 175
+   }
+  },
+  "final": {
+   "answer": {
+    "n": 289,
+    "right": 237
+   },
+   "asked": {
+    "n": 7,
+    "right": 0
+   }
+  },
+  "final_right": 237,
+  "first": {
+   "answer": {
+    "n": 293,
+    "right": 218
+   },
+   "asked": {
+    "n": 1,
+    "right": 0
+   },
+   "error": {
+    "n": 2,
+    "right": 0
+   }
+  },
+  "first_right": 218,
+  "form": {
+   "average": {
+    "n": 54,
+    "right": 43
+   },
+   "comparison": {
+    "n": 28,
+    "right": 23
+   },
+   "date_period": {
+    "n": 13,
+    "right": 12
+   },
+   "filtered_count": {
+    "n": 49,
+    "right": 36
+   },
+   "filtered_sum": {
+    "n": 90,
+    "right": 70
+   },
+   "group_by": {
+    "n": 6,
+    "right": 6
+   },
+   "lookup": {
+    "n": 1,
+    "right": 1
+   },
+   "top_n": {
+    "n": 32,
+    "right": 27
+   },
+   "yes_no": {
+    "n": 23,
+    "right": 19
+   }
+  },
+  "level": {
+   "None": {
+    "n": 1,
+    "right": 0
+   },
+   "likely_correct": {
+    "n": 134,
+    "right": 107
+   },
+   "likely_wrong": {
+    "n": 30,
+    "right": 9
+   },
+   "very_likely_correct": {
+    "n": 99,
+    "right": 99
+   },
+   "very_likely_wrong": {
+    "n": 32,
+    "right": 3
+   }
+  },
+  "n": 296,
+  "retried": {
+   "False": {
+    "n": 264,
+    "right": 215
+   },
+   "True": {
+    "n": 32,
+    "right": 22
+   }
+  },
+  "route": {
+   "engine - Decisions path: closed questions over the sheet's programs + typed SQL AST": {
+    "n": 295,
+    "right": 218
+   },
+   "engine - clarify (the named measure is not numeric)": {
+    "n": 1,
+    "right": 0
+   }
+  },
+  "why": {
+   "no rows": 2
+  }
+ },
+ "upload": "sidebar",
+ "whole": true
+}
