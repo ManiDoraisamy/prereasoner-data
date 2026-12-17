@@ -46,7 +46,8 @@ _SOURCE_HASH_RE = re.compile(r"[0-9a-f]{64}")
 # at most 34 ASCII bytes and can never be silently truncated into a collision.
 MAX_TABLE_IDENTIFIER_BYTES = 34
 _KNOWN_TABLE_EXTENSIONS = re.compile(r"\.(csv|tsv|txt|xlsx|xlsm|xls)$", re.IGNORECASE)
-_SAFE_REQUEST_ID = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
+REQUEST_ID_MOST = 128
+_SAFE_REQUEST_ID = re.compile(rf"^[A-Za-z0-9_-]{{1,{REQUEST_ID_MOST}}}$")
 _CONVERSATION_ID = re.compile(r"^c_[0-9a-f]{32}$")
 
 

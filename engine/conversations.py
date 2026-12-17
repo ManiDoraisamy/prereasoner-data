@@ -1152,14 +1152,16 @@ class TurnStore:
             conn.close()
 
     @staticmethod
-    def _older_sheet(cur, conversation_id, analysis, version) -> bool:
-        """Whether a kept retry's workbook revision was computed on an older dataset version than ``version``."""
-        cur.execute('SELECT ar.dataset_version FROM "chat"."analysis_revision" ar '
+    def _revision_order(cur, conversation_id, analysis):
+        """A workbook revision's place among a turn's retries, from its own record: (the dataset version it was computed
+        on, when it was completed, its analysis id, its revision); None when the conversation holds no such revision.
+        The analysis id and revision only break a tie of the clock, the same way whichever write comes first."""
+        cur.execute('SELECT ar.dataset_version, ar.completed_at FROM "chat"."analysis_revision" ar '
                     'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id '
-                    'WHERE a.conversation_id = %s AND ar.analysis_id = %s AND ar.revision = %s',
-                    (conversation_id, analysis.get("analysis_id"), analysis.get("revision")))
+                    'WHERE a.conversation_id = %s AND ar.analysis_id = %s AND ar.revision = %s AND ar.status = %s',
+                    (conversation_id, analysis.get("analysis_id"), analysis.get("revision"), "complete"))
         kept = cur.fetchone()
-        return kept is not None and kept[0] < version
+        return None if kept is None else (kept[0], kept[1], str(analysis.get("analysis_id")), int(analysis.get("revision") or 0))
 
     def record_retry(self, user_id, conversation_id, key, retry) -> dict:
         """Keep a turn's retry outcome beside the answer it retried. A turn the store does not hold (one from before
@@ -1175,9 +1177,11 @@ class TurnStore:
         answer" in place of the verified answer it had just drawn (the outside review's probe of this change,
         2026-12-17), and an answer computed before a sync another tab made must not replace a "cannot answer" given
         after it. Two answers in workbooks of different analyses (a retry of a turn whose analysis a follow-up renamed
-        answers in a new analysis), which no revision orders, go by the sheet: one on the current dataset version
-        replaces one on an older; on the same version, the database's clock orders them, the retry whose workbook was
-        completed after the kept retry was kept being the later."""
+        answers in a new analysis), which no revision orders, go by their workbooks' own records: one on the current
+        dataset version replaces one on an older; on the same version the one completed later is the later, and a tie of
+        the clock goes by analysis id and revision. Until the outside review of 417f2d07 (2026-12-17) the same version
+        compared the new workbook's completion with the time the kept retry was saved, so two retries completed before
+        either was saved kept whichever was saved first."""
         if not _ID_RE.fullmatch(conversation_id or ""):
             raise NotOwned("bad conversation id")
         conn = _pg()
@@ -1189,7 +1193,7 @@ class TurnStore:
                         (conversation_id, user_id))
             if cur.fetchone() is None:
                 raise NotOwned("conversation not found")
-            cur.execute('SELECT seq, question, reply, analysis, mark, turn_bytes, retry, updated_at '
+            cur.execute('SELECT seq, question, reply, analysis, mark, turn_bytes, retry '
                         'FROM "chat"."conversation_turn" WHERE conversation_id = %s AND turn_key = %s FOR UPDATE',
                         (conversation_id, key))
             row = cur.fetchone()
@@ -1198,7 +1202,7 @@ class TurnStore:
                 return {"key": key, "recorded": False}
             previous = row[6] or {}
             refused = {"key": key, "seq": int(row[0]), "recorded": False, "conflict": True, "retry": row[6] or None}
-            analysis, completed, current, version = retry.get("analysis"), None, False, None
+            analysis, order, current = retry.get("analysis"), None, False
             if analysis is not None:
                 cur.execute('SELECT ar.completed_at, ar.dataset_version, c.dataset_version '
                             'FROM "chat"."analysis_revision" ar '
@@ -1211,7 +1215,8 @@ class TurnStore:
                 if done is None:
                     conn.commit()
                     return refused
-                completed, current, version = done[0], done[1] == done[2], done[2]
+                current = done[1] == done[2]
+                order = (done[1], done[0], str(analysis["analysis_id"]), int(analysis["revision"]))
             if previous == retry:
                 conn.commit()
                 return {"key": key, "seq": int(row[0]), "recorded": False}
@@ -1225,9 +1230,8 @@ class TurnStore:
             elif comparable:
                 later = _later_revision(proposed, prior)
             elif settled:
-                later = bool(proposed) and current and (
-                    self._older_sheet(cur, conversation_id, previous["analysis"], version)
-                    or (completed is not None and row[7] is not None and completed > row[7]))
+                kept = self._revision_order(cur, conversation_id, previous["analysis"])
+                later = bool(proposed) and current and (kept is None or order > kept)
             else:
                 later = True
             if (settled and not updated) or not later:

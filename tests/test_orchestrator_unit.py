@@ -9,6 +9,8 @@ from engine import answer_presentation as presentation
 
 import asyncio
 import json
+import re
+import uuid
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -231,7 +233,7 @@ def test_a_turn_ends_at_the_engines_answer_and_waits_for_no_other_model():
 
     def ended(result, events, value, check):
         asked = [event for event in events if event[0] == "query"]
-        assert len(asked) == 1 and asked[0][2] == "t1_0", "one engine call: nothing else is asked about the answer"
+        assert len(asked) == 1 and re.fullmatch(r"t1_[0-9a-f]{8}_0", asked[0][2]), "one engine call: nothing else is asked about the answer"
         assert "pending" not in asked[0][3]
         assert result["reply"] == value and len(result["traces"]) == 1 and result["traces"][0]["engine"]["check"] == check
         emitted = [event[1:] for event in events if event[0] == "emit"]
@@ -249,6 +251,77 @@ def test_a_turn_ends_at_the_engines_answer_and_waits_for_no_other_model():
     retried = {"state": "retried", "level": "likely_correct", "confidence": None, "reason": "Retried: Gemini 4 Neon wrote this query."}
     assert ended(*turn(answered("240.50", retried), retry=True), "240.50", retried)[1] is True
     assert not orchestrator.engine_client.owes_retry(answered("240.50", retried))
+
+
+def test_a_turn_delivered_twice_runs_its_engine_calls_under_ids_of_its_own():
+    """The gate of 417f2d07 (2026-12-17): Chrome sent a turn's POST /chat again 0.3 s after the chat had answered it
+    (the page never received that response), with the same turnId. The second run's model worded the engine's question
+    otherwise ("which country has the highest average amount in US dollars" asked again), and the engine's replay guard
+    (engine/request_replay.py) refused the jobId it had already answered for another input; the reply "This request ID
+    belongs to a different input" was drawn over the answer. Each run's engine calls now carry ids of their own, the
+    same id announced on the turn's node as the engine is asked under."""
+    answered = {"status": "answered", "answer": {"columns": ["country", "average_usd"], "rows": [["United States", 876.0]]},
+                "conversation_id": "c_test"}
+    seen: dict[str, str] = {}
+
+    def run(question):
+        events = []
+
+        async def query(*args, **kwargs):
+            job_id, asked = args[2], args[0]
+            if seen.setdefault(job_id, asked) != asked:   # the engine's replay guard: one jobId, one input
+                return {"status": "error", "error": "This request ID belongs to a different input. Start a new request."}
+            events.append(("query", job_id))
+            return answered
+
+        async def get_catalog(*_args, **_kwargs):
+            return []
+
+        held = (orchestrator.AsyncGeminiClient, orchestrator.httpx.AsyncClient, orchestrator.engine_client.call_query,
+                orchestrator.engine_client.call_analysis_catalog)
+        orchestrator.AsyncGeminiClient = lambda **_kwargs: _Client([], False, {"question": question, "action": "create", "slug": "average_usd"})
+        orchestrator.httpx.AsyncClient = lambda **_kwargs: _HTTP()
+        orchestrator.engine_client.call_query = query
+        orchestrator.engine_client.call_analysis_catalog = get_catalog
+        try:
+            result = asyncio.run(orchestrator._run_turn(
+                "which country has the highest average amount in US dollars?", [{"name": "orders", "data": "country,amount\nUS,876\n"}], [],
+                engine_base_url="http://engine.invalid", bearer_token=None, model="test-model", principal="user-a",
+                turn_id="t1", emit=lambda node, value: events.append(("emit", node, value))))
+        finally:
+            (orchestrator.AsyncGeminiClient, orchestrator.httpx.AsyncClient, orchestrator.engine_client.call_query,
+             orchestrator.engine_client.call_analysis_catalog) = held
+        return result, events
+
+    first, first_events = run("highest average amount in US dollars by country")
+    again, again_events = run("which country has the highest average amount in US dollars")
+    assert "different input" not in again["reply"], again["reply"]
+    for result, events in ((first, first_events), (again, again_events)):
+        asked = [event[1] for event in events if event[0] == "query"]
+        announced = [value.get("jobId") for kind, node, value in (e for e in events if e[0] == "emit")
+                     if node == "calls/0" and isinstance(value, dict)]
+        assert len(asked) == 1 and announced == asked, (asked, announced)
+        assert result["traces"][0]["jobId"] == asked[0]
+    assert first["traces"][0]["jobId"] != again["traces"][0]["jobId"], "a run's engine calls are its own"
+    # The run's part makes a jobId longer than its turn id (the outside review of 2026-12-17). The chat still takes a
+    # turnId as long as the engine takes any id, and every jobId it asks under is one the engine takes: a turn id the
+    # suffix would carry past it is replaced by a fixed-length digest, the same for the same turn and run.
+    from engine.request_validation import REQUEST_ID_MOST, _optional_id, validate_chat_request
+
+    def chat(turn_id):
+        return validate_chat_request({"message": "total amount", "tables": [{"name": "orders", "data": "a\n1\n"}],
+                                      "turnId": turn_id})[3]
+
+    run = uuid.uuid4().hex[:8]
+    for turn_id in ("t" * 32, "t" * (REQUEST_ID_MOST - 11), "t" * (REQUEST_ID_MOST - 10), "t" * REQUEST_ID_MOST):
+        assert chat(turn_id) == turn_id, len(turn_id)
+        for call in (0, 9, 99, 999):
+            job_id = orchestrator.engine_job_id(turn_id, run, call)
+            assert _optional_id({"jobId": job_id}, "jobId") == job_id, (len(turn_id), call, job_id)
+            assert job_id == orchestrator.engine_job_id(turn_id, run, call)
+            assert job_id.endswith(f"_{run}_{call}")
+            assert job_id.startswith(turn_id) == (len(turn_id) + len(f"_{run}_{call}") <= REQUEST_ID_MOST), job_id
+    assert orchestrator.engine_job_id("t" * REQUEST_ID_MOST, run, 0) != orchestrator.engine_job_id("u" * REQUEST_ID_MOST, run, 0)
 
 
 def test_a_tool_call_returns_the_retried_answer_of_one_served_very_likely_wrong():
@@ -2071,6 +2144,7 @@ TESTS = [
     test_the_tab_on_screen_reaches_every_engine_call,
     test_a_warned_answer_says_so_by_its_mark_and_a_retry_reaches_the_engine,
     test_a_turn_ends_at_the_engines_answer_and_waits_for_no_other_model,
+    test_a_turn_delivered_twice_runs_its_engine_calls_under_ids_of_its_own,
     test_a_tool_call_returns_the_retried_answer_of_one_served_very_likely_wrong,
     test_intent_context_has_schema_and_questions_but_no_values_or_assistant_answers,
     test_the_intent_context_names_which_question_came_last,

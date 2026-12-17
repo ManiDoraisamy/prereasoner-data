@@ -9181,10 +9181,24 @@ each is fixed with a test that fails on the old code for the observed reason:
   probe of this change, 2026-12-17). A kept "cannot answer" now gives way to any retry that answers on the sheet as it
   is now (its revision of the conversation's current `dataset_version`; of the turn's own analysis, later than the
   turn's), whenever it was completed: a retry left running while another tab synced a changed sheet does not replace
-  a "cannot answer" given after the sync. Two answers in workbooks of different analyses go by the sheet (the current
-  dataset version over an older), then by the database's clock: the retry whose workbook revision was completed after
-  the kept retry was kept (`analysis_revision.completed_at` against `conversation_turn.updated_at`, which only a kept
-  retry sets on a turn that has one) is the later, and replaces it.
+  a "cannot answer" given after the sync. Two answers in workbooks of different analyses go by their workbooks' own
+  records: the current dataset version over an older, then the revision completed later (`analysis_revision`'s
+  `dataset_version`, then `completed_at`, of each), a tie of the clock going by analysis id and revision. The outside
+  review of 417f2d07 (2026-12-17) found the first form of this rule, which compared the new workbook's completion with
+  the time the kept retry was saved, keeping whichever of two retries was saved first when both were completed before
+  either was saved (A then B kept A, B then A kept B); the order is now the same whichever is saved first.
+- *A turn delivered twice* (the Chrome gate of 417f2d07, 2026-12-17): Chrome sent a turn's `POST /chat` again 0.3 s
+  after the chat had answered it, with the same `turnId`, and the second run's model worded the engine's question
+  otherwise under the jobId the engine had answered, which the engine's replay guard refused as another input; the
+  reply "This request ID belongs to a different input" was drawn over the answer. Each run of a chat request now asks
+  the engine under jobIds of its own (`<turnId>_<run>_<call>`), so a delivery the page never received is answered
+  again and never refused; within one run a repeated call keeps its jobId, and the engine still answers it with the
+  response the chat lost. The chat takes a `turnId` as long as the engine takes any id (128); one the suffix would carry
+  past that is replaced by its sha256's first 32 hex digits, announced as the jobId as before, so no caller's turnId
+  is refused for its length. A duplicate still runs the model and the engine a second time; returning the kept turn
+  before inference is left for when a gate shows the cost.
+- *Two retries saved in either order.* The sheet's version comes before the clock: a retry that began before a sync
+  and was completed after another answered on the synced sheet does not replace it, in either order of saving.
 
 The Decisions API's 404 resends (24 sends of a call's own beside its attempts, for the early-access id that answered
 404 on up to half its calls) are removed with the early-access id: the public id answers, and a 404 is a failure like

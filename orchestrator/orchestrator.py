@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import asyncio
 import csv
+import hashlib
 import io
 import json
 import re
@@ -38,7 +39,7 @@ from engine.analysis import (
 from engine.decomposition import DecompositionError, validate_decomposition
 # AsyncGeminiClient is the turn's model client; tests replace this module attribute with a fake.
 from engine.llm import AsyncGeminiClient
-from engine.request_validation import RequestValidationError, validate_question
+from engine.request_validation import REQUEST_ID_MOST, RequestValidationError, validate_question
 from mcp_server import engine_client
 from mcp_server.descriptions import DESCRIBE_DESC, QUERY_DESC
 from orchestrator.system_prompt import SYSTEM_PROMPT
@@ -621,6 +622,19 @@ def retried_turn(result: dict[str, Any]) -> dict[str, Any] | None:
             "analysis": last.get("analysis") if isinstance(last.get("analysis"), dict) else None, "calls": calls}
 
 
+def engine_job_id(turn_id: str | None, run: str, call: int) -> str:
+    """The jobId an engine call of a chat run is asked under, announced on the turn's node: ``<turn_id>_<run>_<call>``,
+    or a fresh id with no turn. A turn id the suffix would carry past the engine's REQUEST_ID_MOST characters (the chat
+    takes a turnId as long as the engine's) is replaced by its sha256's first 32 hex digits: the same turn and run
+    give the same jobId, and no caller's turnId is refused for its length."""
+    if not turn_id:
+        return uuid.uuid4().hex
+    suffix = f"_{run}_{call}"
+    if len(turn_id) + len(suffix) > REQUEST_ID_MOST:
+        turn_id = hashlib.sha256(turn_id.encode("utf-8")).hexdigest()[:32]
+    return turn_id + suffix
+
+
 async def run_chat(user_message: str, tables: list[dict], history: list[dict], **kw) -> dict[str, Any]:
     """Run one chat turn under a timing scope, and print the turn's ONE `[timing] chat` line.
 
@@ -661,13 +675,19 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
     was passed and we capture + reuse it for the rest of the session (and return it to the browser).
 
     LIVE STREAMING (optional): when `turn_id` + `emit` are supplied, each `prereasoner_query` call runs
-    the engine under a DERIVABLE jobId `<turn_id>_<i>` and the call is ANNOUNCED on the turn's RTDB node
+    the engine under the jobId `<turn_id>_<run>_<i>` and the call is ANNOUNCED on the turn's RTDB node
     (`emit("calls/<i>", {jobId, question})`) BEFORE it runs — so the browser, subscribed to the turn node,
-    discovers each engine call and subscribes to its live `/runs/{uid}/{jobId}` trace. The engine streams
+    discovers each engine call and subscribes to its live `/runs/{uid}/{jobId}` trace. `<run>` is this chat
+    request's own: a request delivered twice (Chrome sent a turn's POST again 0.3 s after its answer, whose response
+    the page never received; the gate of 417f2d07, 2026-12-17) runs the model again, which worded the engine's question
+    otherwise under the same jobId, and the engine refused it as another input ("This request ID belongs to a
+    different input"), drawn over the answer. Within one run a call the chat repeats keeps its jobId, so the engine
+    still answers a repeat with the response the chat lost. The engine streams
     that trace exactly as on the direct path. The model's final text + terminal status are emitted too.
     `emit` is best-effort (a no-op when RTDB is unset) — streaming must never break the answer."""
     traces: list[dict[str, Any]] = []
     call_idx = 0                                             # per-turn engine-call counter (drives the jobIds)
+    run = uuid.uuid4().hex[:8]                               # this request's own part of its jobIds
     decomposition_attempted = False
     decomposition_rejections = 0
     pending_decomposition: dict[str, Any] | None = None
@@ -813,8 +833,8 @@ async def _run_turn(user_message: str, tables: list[dict], history: list[dict], 
                             })
                             continue
                         round_query_seen = True
-                        # Derivable per-call jobId so the browser can subscribe live; announce BEFORE the call.
-                        job_id = f"{turn_id}_{call_idx}" if turn_id else uuid.uuid4().hex
+                        # Per-call jobId, announced BEFORE the call so the browser can subscribe live.
+                        job_id = engine_job_id(turn_id, run, call_idx)
                         question = forced_question if forced_analysis else (block.input or {}).get("question", "")
                         try:
                             question = validate_question(question)

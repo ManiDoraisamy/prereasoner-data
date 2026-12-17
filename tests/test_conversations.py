@@ -1096,19 +1096,20 @@ _ANALYSIS = {"analysis_id": "a_" + "8" * 32, "slug": "tier_totals", "revision": 
 _CHECK = {"state": "decided", "level": "very_likely_correct", "reason": "The reading is the stock one."}
 
 
-_KEPT_AT = datetime(2026, 12, 16, 22, 0, tzinfo=timezone.utc)       # when a row's retry was kept (updated_at)
+_KEPT_AT = datetime(2026, 12, 16, 22, 0, tzinfo=timezone.utc)       # when the kept retry's workbook revision was completed
 _COMPLETED_AT = datetime(2026, 12, 16, 22, 30, tzinfo=timezone.utc)  # when a named workbook revision was completed
 
 
-def _turn_rules(*, owner=True, complete=True, row=None, count=(2, 2), version=2, kept_version=2):
+def _turn_rules(*, owner=True, complete=True, row=None, count=(2, 2), version=2, kept_version=2, kept_completed=_KEPT_AT):
     """``complete``: the named workbook revision is complete (at _COMPLETED_AT, or at the datetime given) or not.
-    ``version``: the dataset version it was computed on, the conversation's being 2; ``kept_version``: the kept
-    retry's revision's."""
+    ``version``: the dataset version it was computed on, the conversation's being 2; ``kept_version`` and
+    ``kept_completed``: the kept retry's revision's (``kept_version`` None: the conversation holds it no more)."""
     done = None if complete is False else (_COMPLETED_AT if complete is True else complete, version, 2)
+    kept = None if kept_version is None else (kept_version, kept_completed)
     return [("pg_advisory_xact_lock", None, []),
             ('FROM "chat"."user_conversation" WHERE conversation_id', (1,) if owner else None, []),
+            ("SELECT ar.dataset_version, ar.completed_at FROM", kept, []),
             ("ar.status = %s", done, []),
-            ("SELECT ar.dataset_version FROM", (kept_version,), []),
             ("SELECT COALESCE(SUM", (0,), []),
             ("turn_key = %s FOR UPDATE", row, []),
             ("SELECT COUNT(*), COALESCE(MAX(seq), 0)", count, [])]
@@ -1187,7 +1188,7 @@ def test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_ke
     retry = {"reply": "Gold: 940.75 USD", "check": {"state": "retried", "level": "likely_correct"},
              "analysis": {**_ANALYSIS, "revision": 3}, "calls": [{"jobId": "j1", "read_as": "total by tier"}]}
     limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
-    row = (4, "total by tier", "Gold: 900 USD", _ANALYSIS, _CHECK, 120, None, _KEPT_AT)
+    row = (4, "total by tier", "Gold: 900 USD", _ANALYSIS, _CHECK, 120, None)
     cursor = _Scripted(_turn_rules(row=row))
     with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
         assert conversations.TURNS.record_retry("user", _CID, _KEY, retry) == {"key": _KEY, "seq": 4, "recorded": True}
@@ -1248,7 +1249,7 @@ def test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry():
             result = conversations.TURNS.record("user", _CID, _KEY, late)
         if result.get("recorded") or cursor.writes():
             errors.append(case)
-    retry_row = (4, answer["question"], answer["reply"], _ANALYSIS, _CHECK, 150, newest, _KEPT_AT)
+    retry_row = (4, answer["question"], answer["reply"], _ANALYSIS, _CHECK, 150, newest)
     for case, late in [
         ("same retry twice", newest),
         ("late retry failure", {"reply": "timed out", "check": {"state": "erred"}}),
@@ -1281,7 +1282,7 @@ def test_a_retry_naming_an_unsaved_workbook_is_refused_and_bars_no_later_retry()
     workbook), and a retry kept with no workbook barred the verified retry that followed. Such a retry is refused,
     naming the retry the server keeps; a kept retry with no workbook gives way to a retry that answers on the sheet as
     it is now (of the turn's own analysis, a revision later than the turn's). Two answers in different analyses go by
-    the sheet's version, then by the clock (the review's probe of this change, 2026-12-17)."""
+    the sheet's version, then by when each workbook was completed (the review's probe of this change, 2026-12-17)."""
     row = (4, "total by tier", "Gold: 900 USD", _ANALYSIS, _CHECK, 120)
     answered = {"state": "retried", "level": "likely_correct"}
     unsaved = {"reply": "Gold: 940 USD", "analysis": {**_ANALYSIS, "revision": 5}, "check": answered}
@@ -1327,8 +1328,10 @@ def test_a_retry_naming_an_unsaved_workbook_is_refused_and_bars_no_later_retry()
          verified, before, True, {"kept_version": 1}),
         ("a kept retry in another analysis, then its earlier revision", other,
          {**other, "analysis": {**other["analysis"], "revision": 1}, "reply": "Gold: 930 USD"}, True, False),
+        ("a kept retry whose workbook the conversation holds no more, then one on the sheet now", other,
+         verified, before, True, {"kept_version": None}),
     ]:
-        cursor = _Scripted(_turn_rules(row=(*row, kept, _KEPT_AT), complete=complete, **(sheet[0] if sheet else {})))
+        cursor = _Scripted(_turn_rules(row=(*row, kept), complete=complete, **(sheet[0] if sheet else {})))
         with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
                 patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000):
             result = conversations.TURNS.record_retry("user", _CID, _KEY, proposed)
@@ -1341,8 +1344,53 @@ def test_a_retry_naming_an_unsaved_workbook_is_refused_and_bars_no_later_retry()
     assert not wrong, wrong
 
 
+def test_two_retries_in_different_analyses_keep_the_later_whichever_is_saved_first():
+    """The outside review of 417f2d07 (2026-12-17, its pg-order run on PostgreSQL): two retries of one turn answered in
+    workbooks of different analyses, both completed before either was saved, kept whichever was saved first (A then B
+    kept A, B then A kept B), because the new workbook's completion was compared with the time the kept retry was
+    saved. Each is now placed by its own workbook's record: the same sheet version, the later completed is kept in
+    either order, and a tie of the clock goes the same way in either order. The sheet's version comes before the clock:
+    a retry that began before a sync and was completed after another answered on the synced sheet does not replace it,
+    whichever is saved first (the review of this change, 2026-12-17)."""
+    answered = {"state": "retried", "level": "likely_correct"}
+
+    def retry(digit, reply):
+        return {"reply": reply, "check": answered,
+                "analysis": {"analysis_id": "a_" + digit * 32, "slug": "renamed_" + digit, "revision": 2}}
+
+    first_done, then_done = datetime(2026, 12, 17, 1, 0, tzinfo=timezone.utc), datetime(2026, 12, 17, 1, 0, 3, tzinfo=timezone.utc)
+    a, b = retry("9", "Gold: 940 USD"), retry("6", "Gold: 945 USD")
+    completed = {"9": first_done, "6": then_done}
+    row = (4, "total by tier", "Gold: 900 USD", _ANALYSIS, _CHECK, 120)
+
+    def saved(order, done, versions=None):
+        versions = versions or {}
+        kept = None
+        for proposed in order:
+            digit = proposed["analysis"]["analysis_id"][2]
+            rules = {"complete": done[digit], "version": versions.get(digit, 2)}
+            if kept is not None:
+                held = kept["analysis"]["analysis_id"][2]
+                rules.update(kept_completed=done[held], kept_version=versions.get(held, 2))
+            cursor = _Scripted(_turn_rules(row=(*row, kept), **rules))
+            with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
+                    patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000):
+                if conversations.TURNS.record_retry("user", _CID, _KEY, proposed)["recorded"]:
+                    kept = proposed
+        return kept
+
+    assert saved((a, b), completed) == b and saved((b, a), completed) == b, "the later completed, in either order"
+    tied = {"9": first_done, "6": first_done}
+    assert saved((a, b), tied) == saved((b, a), tied), "a tie of the clock goes the same way in either order"
+    # B completed later but on the sheet before a sync; A on the synced sheet (the conversation's version, 2)
+    before_sync = {"6": 1}
+    assert saved((a, b), completed, before_sync) == a and saved((b, a), completed, before_sync) == a, \
+        "an answer on the synced sheet stays, whenever the other was completed"
+
+
 TESTS = [
     test_a_persons_conversations_hold_one_gib_by_default,
+    test_two_retries_in_different_analyses_keep_the_later_whichever_is_saved_first,
     test_a_retry_naming_an_unsaved_workbook_is_refused_and_bars_no_later_retry,
     test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry,
     test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled,
