@@ -4052,8 +4052,27 @@ def test_the_planners_modules_are_imported_before_a_preparation_thread_starts() 
     assert done.stdout.strip().endswith("WHOLE") and "NOT WHOLE" not in done.stdout, (done.stdout[-300:], done.stderr[-600:])
 
 
+def test_a_contains_coordinate_is_read_by_one_parser():
+    """A contains coordinate is read in one place (engine/program/names.py contains_parts): the decoder's conditions and
+    run anchors and the holds call (engine/program/closed.py) each parsed it themselves until 2026-12-17. It reads back
+    what condition_coordinates writes, whatever the anchor; a text holding "=" keeps it, and a last part is an anchor
+    only after some text; another slot's name is none."""
+    from engine.program.language import condition_coordinates
+    from engine.program.names import ANYWHERE, ENDS, STARTS, contains_parts
+
+    for anchor in (ANYWHERE, STARTS, ENDS):
+        named = [name for name in condition_coordinates(Contains(Col("t0", 3), "Ees", anchor)) if name.startswith("contains:")]
+        assert [contains_parts(name) for name in named] == [("t0.3", "ees", anchor)], (anchor, named)
+    assert contains_parts("contains:t0.3=a=b") == ("t0.3", "a=b", ANYWHERE)
+    assert contains_parts("contains:t0.3=a=b=ends") == ("t0.3", "a=b", ENDS)
+    assert contains_parts("contains:t0.3=starts") == ("t0.3", "starts", ANYWHERE), "an anchor's word alone is the text"
+    assert contains_parts("contains:t0.3==starts") == ("t0.3", "=starts", ANYWHERE)
+    assert contains_parts("value:t0.3=ees") is None and contains_parts("contains") is None
+
+
 TESTS = [
     test_a_question_reads_its_conditions_once_not_at_each_of_its_frames,
+    test_a_contains_coordinate_is_read_by_one_parser,
     test_a_backbones_tokenizer_takes_one_call_at_a_time,
     test_the_stock_reader_loads_its_backbone_onto_the_serving_device,
     test_the_planners_modules_are_imported_before_a_preparation_thread_starts,

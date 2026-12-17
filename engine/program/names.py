@@ -263,3 +263,15 @@ def coordinate(slot: str, *parts: object) -> str:
 def slot_of(name: str) -> str:
     """The slot a coordinate's name fills."""
     return name.split(":", 1)[0]
+
+
+def contains_parts(name: str) -> tuple[str, str, str] | None:
+    """A contains coordinate's column, the text its cells hold and where the text sits (the one reading of the names
+    coordinate(SLOT_CONTAINS, column, text[, anchor]) writes): "contains:t0.3=ees" is ("t0.3", "ees", ANYWHERE) and
+    "contains:t0.3=ees=starts" is ("t0.3", "ees", STARTS). A text may hold "=": only a last part that is an anchor,
+    after some text, is read as one. None for another slot's name."""
+    if not name.startswith(f"{SLOT_CONTAINS}:"):
+        return None
+    column, _, rest = name.split(":", 1)[1].partition("=")
+    head, _, tail = rest.rpartition("=")
+    return (column, head, tail) if head and tail in ANCHORS else (column, rest, ANYWHERE)

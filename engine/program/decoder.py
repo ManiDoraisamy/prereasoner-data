@@ -18,9 +18,9 @@ from engine.program.catalog import Catalog, CatalogTable
 from engine.program.index import Atom, TableIndex, index_of
 from engine.program.semantics import fold
 from engine.program.language import (SUMMED_IN, Absent, Between, Words, Across, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together, Stated, STATED_POWERS)
-from engine.program.names import (BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, ANCHORS, ANYWHERE, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
+from engine.program.names import (BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
                                   SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION,
-                                  SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, coordinate, slot_of, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, MANY_NAMED, SLOT_TIE)
+                                  SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, contains_parts, coordinate, slot_of, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, MANY_NAMED, SLOT_TIE)
 from engine.program.scoring import DEFAULT_WEIGHTS, Reading, ScoredProgram, Weights, score_program
 from engine.sheet.names import P_RANGE, PRINTED_ROLES
 
@@ -685,15 +685,14 @@ class _Search:
                         candidates.append((self.s(name), name, position, text))
         # a phrase only one of a column's values holds ("30" of "30-34") names that value
         for name in self.positive(SLOT_CONTAINS):
-            body = name.split(":", 1)[1]
-            if body.startswith(prefix):
-                position, _, rest = body[len(prefix):].partition("=")
-                head, _, tail = rest.rpartition("=")
-                text = fold(head if head and tail in ANCHORS else rest)
-                if runs_in(int(position)):
-                    holding = {folded: cell for cell, folded in zip(table.texts[int(position)], table.folds[int(position)]) if folded is not None and text in folded}
+            column, text, _anchor = contains_parts(name)
+            if column.startswith(prefix):
+                position = int(column[len(prefix):])
+                text = fold(text)
+                if runs_in(position):
+                    holding = {folded: cell for cell, folded in zip(table.texts[position], table.folds[position]) if folded is not None and text in folded}
                     if len(holding) == 1:
-                        candidates.append((self.s(name), name, int(position), next(iter(holding.values()))))
+                        candidates.append((self.s(name), name, position, next(iter(holding.values()))))
         anchors: dict[int, list[tuple[str, str]]] = {}
         for _, name, position, value in sorted(candidates, key=lambda item: (round(-item[0], _ROUND), item[1], item[2])):
             held = anchors.setdefault(position, [])
@@ -836,15 +835,11 @@ class _Search:
         prefix = f"{table.id}."
         not_equal = self.reading.score(coordinate(SLOT_COMPARISON, NE)) > 0
         for name in self.by_slot.get(SLOT_CONTAINS, ()):
-            body = name.split(":", 1)[1]
-            if not body.startswith(prefix):
+            column, text, anchor = contains_parts(name)
+            if not column.startswith(prefix):
                 continue
-            position, _, rest = body[len(prefix):].partition("=")
-            text, anchor = rest, ANYWHERE
-            head, _, tail = rest.rpartition("=")
-            if head and tail in ANCHORS:
-                text, anchor = head, tail
-            out.append(index.atom_of(Contains(Col(table.id, int(position)), text, anchor), int(position)))
+            position = int(column[len(prefix):])
+            out.append(index.atom_of(Contains(Col(table.id, position), text, anchor), position))
         for name in self.by_slot.get(SLOT_VALUE, ()):
             body = name.split(":", 1)[1]
             if not body.startswith(prefix):

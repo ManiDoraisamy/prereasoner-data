@@ -50,7 +50,7 @@ from engine.program.decoder import NAMED_VALUES_MOST, table_reach
 from engine.program.index import WORD, index_of
 from engine.program.language import SECTION, Col, PeriodSpan, Program, columns_of, peers_name, period_from_name, tables_of
 from engine.program.names import (OVER, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE, BETWEEN, DEVIATION, EVERY_COLUMN, FIRST, GT, LAST, LT, MEDIAN, PERCENT_OP, RUN, SLOT_AGGREGATE, SLOT_COMPARISON, SAID_ABOVE, SAID_BELOW, SLOT_ANSWER_TYPE, SLOT_LISTING, SLOT_MEASURE, SLOT_NAMED, MANY_NAMED, SLOT_NTH, SLOT_NUMBER, SLOT_ORDER, SLOT_PEERS, SLOT_PERIOD, SLOT_PLACES, SLOT_UNIT,
-                                  SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP, ANCHORS, SLOT_CONTAINS)
+                                  SLOT_ROW_OP, SLOT_SAID, SLOT_SHOWN, coarse_type, contains_parts, coordinate, SLOT_TIE, TIE_DOWN, TIE_UP)
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
 from engine.program.words import YEARS_FROM
@@ -1048,24 +1048,15 @@ HOLDS_QUESTION = ("Which of these words of the question names what the rows it k
 HOLDS_OPTIONS_MOST = 254     # the API's 255 options, none among them
 
 
-def _held_text(name: str) -> str | None:
-    """The text a contains coordinate ("contains:<column>=<text>", or "...=<text>=<anchor>") says its column's cells hold."""
-    if not name.startswith(f"{SLOT_CONTAINS}:"):
-        return None
-    text = name.split(":", 1)[1].partition("=")[2]
-    head, _, tail = text.rpartition("=")
-    return head if head and tail in ANCHORS else text
-
-
 def holds_record(question: str, scores: Mapping[str, float]) -> tuple[dict, dict, dict[str, str]]:
     """The holds call: one closed question over the question alone, whose options are the texts the reading proposes a
     column's cells hold (each distinct text once, the likeliest first, then by text), under keys h000, h001, ... Returns
     (STATE, questions, {key: text}); all empty when the reading proposes none."""
     best: dict[str, float] = {}
     for name, score in scores.items():
-        text = _held_text(name)
-        if text:
-            best[text] = max(best.get(text, score), score)
+        parts = contains_parts(name)
+        if parts and parts[1]:
+            best[parts[1]] = max(best.get(parts[1], score), score)
     texts = sorted(best, key=lambda text: (-best[text], text))[:HOLDS_OPTIONS_MOST]
     if not texts:
         return {}, {}, {}
@@ -1084,9 +1075,9 @@ def holds_scores(scores: Mapping[str, float], mapping: Mapping[str, str], probab
     terms = {text: round(W * (_log(probabilities.get(key, 0.0)) - math.log(none)), SCORE_DIGITS) for key, text in mapping.items()}
     out = dict(scores)
     for name in scores:
-        text = _held_text(name)
-        if text in terms:
-            out[name] = min(scores[name], terms[text])
+        parts = contains_parts(name)
+        if parts and parts[1] in terms:
+            out[name] = min(scores[name], terms[parts[1]])
     return out
 
 
