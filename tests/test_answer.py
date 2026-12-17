@@ -1415,7 +1415,7 @@ def test_dates_typed_on_one_tab_compile_that_tab_alone_again() -> None:
     assert compile_workbook(workbook, {}, before=first).tabs == first.tabs, "nothing typed: every tab as it was"
     compiled = []
     held = sheet.compile_tab
-    sheet.compile_tab = lambda tab, typed=None: compiled.append(tab.name) or held(tab, typed)
+    sheet.compile_tab = lambda tab, typed=None, groups=None, roles=None: compiled.append(tab.name) or held(tab, typed, groups, roles)
     token = request_timing.begin("test-dates-retyped")
     try:
         _use_fake_reader()

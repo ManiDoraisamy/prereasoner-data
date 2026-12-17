@@ -9,6 +9,37 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## What reading a long table's summary values costs a loading, and its second compile cut: no answer changes (2026-12-17; private until Google launches Decision 2)
+
+The summary values (the entry below) are read by closed Decisions questions at the workbook's loading, and a tab that
+holds such a column is compiled again with them. That second compile read every line's role again, nearly nine tenths
+of a compile (EPA: 29.6 of 33.5 s profiled, `engine/sheet/line_roles.py` read_roles), and doubled the largest
+workbooks' loading. A tab compiled again now takes the line roles its first compile read (`engine/sheet/compiler.py`
+compile_tab's roles, kept by tab across one loading by `compile_workbook`), except a tab whose text the loading types
+as dates, which is another grid.
+
+- **Group calls**, the dev replay reading each workbook whole: 185 of 330 dev workbooks have a column asked (messy 10,
+  WTQ 106, DataBench 10, fresh dev 59); calls a workbook p50 2, p90 5, most 85 (HRSA, FD-0013); 1,168,461 tokens, 23.4%
+  of those workbooks' first-question tokens, about $0.12 in all. As the web page sends a workbook, live: HRSA 13 calls
+  (961 ms), EPA 34 (1,396 ms), DataBench 058_US 29 (957 ms), FD-0481 12 (832 ms): about a second where no date is typed
+  beside them.
+- **Loading**, each workbook loaded live as the web page sends it, before the summary values / with them / with the
+  kept roles, twice each: EPA (324,392 cells) 12.0 / 26.2 / 16.1 s and 14.3 / 25.3 / 16.0 s; DataBench 058_US (183,196)
+  4.9 / 8.7 / 7.4 s and 4.6 / 9.3 / 7.0 s; HRSA (122,346) 6.2 / 11.1 / 8.7 s and 6.3 / 11.2 / 8.9 s. The summary values
+  with the kept roles cost a first load 2 to 4 s on the largest sheets and about a second on the others, for one fewer
+  unmarked wrong answer on their gate and no never-read answer won.
+- **Models**: every dev workbook read whole and as the web page sends it (658 reads), each of the 140 whose loading
+  types a date or reads groups compiled again with its kept roles and from nothing: 0 models and 0 fingerprints differ
+  (39 reads hold a call no replay recorded and are not compared).
+- **Dev replay** with the contains parser beside it (tag roles-parity): messy 120, WTQ 300, DataBench 300, fresh dev
+  622, 0 mismatches against the reference.
+- **Keep gate** (`regress/sets/gates/2026-12-17-2026-12-17-cloud-cmp.json`; cloud run `2026-12-17-cloud-cmp`, build
+  94640955, against `2026-12-17-cloud-fix`, the contains parser's; judge half `judge-cmp` against `judge-fix`):
+  WikiTableQuestions fresh 799 = 799, DataBench unread 245 = 245, HiTab judge 241 = 241, the judge half's first answers
+  219 = 219; 0 won, 0 lost, unmarked wrong 166 = 166: kept, no accuracy gain claimed. The contains parser's own gate
+  (`2026-12-17-2026-12-17-cloud-fix.json`, against 3fbc170c's engine with the judge half read again by its wrapper,
+  `judge-a3b`) is equal on every set as well.
+
 ## A long table's summary values read as printed totals, with the reading's own probability: FD-0506 and FD-0507 right, no accuracy gain claimed (2026-12-17; private until Google launches Decision 2)
 
 A9 (2026-12-16, not kept) reworked. A long table's key or label column that states some of its values as summaries of the

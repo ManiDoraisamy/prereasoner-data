@@ -1769,14 +1769,27 @@ def key_values(table: Table) -> dict[int, list[str]]:
     return out
 
 
-def compile_tab(tab: TabPayload, typed: Mapping[str, str] | None = None, groups: Mapping[int, Mapping[str, float]] | None = None) -> TabModel:
+def compile_tab(tab: TabPayload, typed: Mapping[str, str] | None = None, groups: Mapping[int, Mapping[str, float]] | None = None,
+                roles: dict[int, tuple[str, tuple[str, ...]]] | None = None) -> TabModel:
     """One tab's model. typed: text cells read as days or months when the workbook was loaded (grid.read_cell). groups:
     {sheet column: {value: probability}} of the tab's key columns whose reading at the workbook's loading says they
-    stand for several of the column's other values (_key_totals' stated), each with the reading's probability."""
+    stand for several of the column's other values (_key_totals' stated), each with the reading's probability.
+
+    roles: the line roles (read_roles) of this very grid, kept across the compiles of one workbook's loading
+    (compile_workbook): empty, it is filled with the roles read here; filled, they are taken as read and the lines are
+    not read again. Reading the lines is most of a compile and reads no group, so a tab compiled again for its groups
+    alone costs its tables, not a second compile (2026-12-17: EPA's 324,392 cells compiled in 12.6 s, and again with
+    a stated line in 25.4)."""
     if tab.sheet_type == SHEET_CHART:
         return TabModel(tab.name, tab.sheet_type, tab.hidden, [], [], [])
     grid = Grid(tab, typed)
-    roles = read_roles(grid)
+    if roles:
+        roles = dict(roles)     # the regions below set lines' roles in place: the kept reading stays as read
+    else:
+        read = read_roles(grid)
+        if roles is not None:
+            roles.update(read)
+        roles = read
     regions = _split_at_closing_totals(grid, _regions(grid, roles), roles)
     tab_titles = regions[0].titles if regions else []
     tables: list[Table] = []

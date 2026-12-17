@@ -413,6 +413,72 @@ def test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum
     assert after.tabs[1] is before.tabs[1] and len(after.tabs[0].tables[0].printed) == 12 and not before.tabs[0].tables[0].printed
 
 
+def test_a_tab_compiled_again_for_its_groups_reads_its_lines_once():
+    """The workbook's loading compiles a tab again when its groups are read (engine/program/answer.py prepare), and the
+    second compile read every line again: EPA's 324,392 cells compiled in 12.6 s, and in 25.4 with a stated line
+    (regress/sets/fresh_dev FD-0406, 2026-12-17), most of it the lines' roles (line_roles.read_roles), which read no
+    group. A tab's roles read by the first compile are kept and taken as read by the second, and its model is the one
+    a compile from nothing makes. Contrastive: a tab holding text the loading types as a date is another grid, and is
+    read afresh; a tab compiled without the kept roles reads them itself."""
+    from engine.sheet import compiler
+    rows = [["Year", "County", "Measure", "Age Range", "Rate"]]
+    for year in (2021, 2022, 2023):
+        for county in ("Albany", "Bronx", "Erie", "State"):
+            for age, rate in {"15-19": 9.5 + year % 3, "20-29": 61.2 + len(county), "30-39": 80.1 + year % 5, "40+": 12.4}.items():
+                rows.append([year, county, "Fertility Rate", age, rate])
+            rows.append([year, county, "Fertility Rate", "Total", 48.3 + len(county)])
+    dated = [["Period", "Total"], [1992.0], ["January", 1.0], ["February", 2.0], ["March", 3.0]]
+    other = [["Year", "Kind", "Rate"]] + [[year, kind, 1.5 + year % 7] for year in range(2001, 2013) for kind in ("All", "All", "All", "Other")]
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Rates", "rows": rows}, {"name": "Dated", "rows": dated}, {"name": "Other", "rows": other}]})
+    typed = {"January": "--01", "February": "--02", "March": "--03"}
+    groups = {"Rates": {4: {"Total"}}}
+    reads: list[str] = []
+    read_roles = compiler.read_roles
+
+    def counted(grid):
+        reads.append(grid.tab.name)
+        return read_roles(grid)
+
+    def shape(tab):
+        return ([(line.row, line.role, line.signals, line.section) for line in tab.lines],
+                [([(line.row, line.role, line.signals, line.section) for line in table.lines], [(line.row, line.role, line.signals) for line in table.printed],
+                  [(column.name, column.role, column.kind) for column in table.columns]) for table in tab.tables])
+    compiler.read_roles = counted
+    try:
+        roles: dict[int, dict] = {}
+        before = compile_workbook(book, roles=roles)
+        assert reads == ["Rates", "Dated", "Other"] and sorted(roles) == [0, 1, 2]
+        kept = {at: dict(held) for at, held in roles.items()}
+        after = compile_workbook(book, typed, before, groups, roles=roles)
+        assert reads == ["Rates", "Dated", "Other", "Dated"], "the stated tab takes its roles as read; the typed tab is read afresh"
+        assert roles == kept, "the second compile leaves the kept reading as read"
+        assert after.tabs[2] is before.tabs[2] and len(after.tabs[0].tables[0].printed) == 12
+        del reads[:]
+        assert shape(after.tabs[0]) == shape(compile_tab(book.tabs[0], typed, groups["Rates"])) and reads == ["Rates"]
+        assert shape(after.tabs[1]) == shape(compile_tab(book.tabs[1], typed))
+        assert shape(before.tabs[0]) == shape(compile_tab(book.tabs[0])), "kept roles leave the first compile as it was"
+        del reads[:]
+        compile_workbook(book, typed, before, groups)
+        assert reads == ["Rates", "Dated"], "without the kept roles each tab compiled again reads its lines"
+        # the regions set a line's role in place (a data line joined to a repeated header: read a header, set a
+        # record): the kept reading is copied before they do, so a compile again takes it as read, not as the last
+        # compile left it
+        head = ["Company", "Plant", "Total MW", "Unit", "City"]
+        plants = tab_from_json({"name": "Plants", "rows": [head] + [[f"Co{i}", f"P{i}", 100 + i, i, f"C{i}"] for i in range(1, 8)]
+                                + [head, ["Tva", "Haywood", 680, 1, "Brown"]] + [[f"Co{i}", f"P{i}", 200 + i, i, f"C{i}"] for i in range(8, 12)]})
+        held_heads, line_roles.header_lines = line_roles.header_lines, lambda grid, facts, printed: {r: [] for r in (1, 9, 10)}
+        try:
+            kept_plants: dict = {}
+            first = compile_tab(plants, roles=kept_plants)
+        finally:
+            line_roles.header_lines = held_heads
+        assert kept_plants[10][0] == names.HEADER and first.lines[9].role == names.RECORD, "read a header, set a record by the regions"
+        read = dict(kept_plants)
+        assert shape(compile_tab(plants, roles=kept_plants)) == shape(first) and kept_plants == read, "the kept reading stays as read"
+    finally:
+        compiler.read_roles = read_roles
+
+
 def test_a_long_tables_totals_name_the_lines_they_add():
     """A state's long table gives each year's county line beside the towns it adds up, the towns' own names saying
     nothing of their county (regress/sets/fresh_dev, the building permits of 2026-11-30: "the towns of Arapahoe County
@@ -2304,7 +2370,7 @@ TESTS = [
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
-    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
+    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_tab_compiled_again_for_its_groups_reads_its_lines_once, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
     test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_line_of_withheld_values_is_no_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,

@@ -108,9 +108,11 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
     scale call reads the tables' titles and headers and the group calls each a key column's values (by its tab and
     sheet column), which typing dates does not move, so they run beside the date typing. Once dates are typed and the
     values that stand for several of their column's others are read, only the tabs holding a typed text or such a
-    column are compiled again (compile_workbook's before), once."""
+    column are compiled again (compile_workbook's before), once, and a tab compiled again for its groups alone keeps
+    the line roles its first compile read (compile_workbook's roles)."""
+    roles: dict[int, dict] = {}
     with span("program_compile"):
-        model = compile_workbook(workbook)
+        model = compile_workbook(workbook, roles=roles)
         catalog = Catalog.from_model(model)
     with ThreadPoolExecutor(max_workers=2) as beside:
         scaled = beside.submit(contextvars.copy_context().run, scales_of, catalog)
@@ -120,7 +122,7 @@ def prepare(workbook: WorkbookPayload) -> Prepared:
         scales, groups = scaled.result(), grouped.result()
     if typed or groups:
         with span("program_compile"):
-            catalog = Catalog.from_model(compile_workbook(workbook, typed, before=model, groups=groups))
+            catalog = Catalog.from_model(compile_workbook(workbook, typed, before=model, groups=groups, roles=roles))
     return prepare_catalog(catalog, typed, scales=scales, groups=groups)
 
 
