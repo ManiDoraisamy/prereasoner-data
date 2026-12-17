@@ -1510,15 +1510,21 @@ def test_a_labels_indent_reaches_the_sheet_the_compiler_reads():
 
 def test_the_clients_upload_limits_are_the_engines():
     """web/public/lib/upload-limits.js holds the limits every client applies (the web importer, its worker, the Excel
-    task pane; the Sheets add-on pins its copy to it): the worksheet's columns and the titles an import record carries
-    are engine.request_validation's. The support page states them to the person: its "20 MB of text" outlived the
-    30 MiB body that bounds a request's text since 2026-12-17 (the Accuracy review)."""
+    task pane): the worksheet's columns and the titles an import record carries are engine.request_validation's. The
+    support page states them to the person: its "20 MB of text" outlived the 30 MiB body that bounds a request's text
+    since 2026-12-17 (the Accuracy review). The Sheets add-on runs on Apps Script, which loads no file of the page's: its
+    copies are held here to the engine's own numbers, as the clients' are (the eleventh outside review, 2026-12-17: no
+    copied limit a test does not hold)."""
+    import math
     import re
     from pathlib import Path
 
-    from engine.request_validation import (MAX_IMPORT_TITLE_CELLS, MAX_IMPORT_TITLE_CHARS, MAX_IMPORT_TITLE_LINES,
-                                           MAX_REQUEST_BYTES, MAX_UPLOAD_COLUMNS)
-    text = (Path(__file__).resolve().parents[1] / "web/public/lib/upload-limits.js").read_text(encoding="utf-8")
+    from engine.request_validation import (MAX_HISTORY_CHARS, MAX_HISTORY_ITEMS, MAX_IMPORT_TITLE_CELLS,
+                                           MAX_IMPORT_TITLE_CHARS, MAX_IMPORT_TITLE_LINES, MAX_QUESTION_CHARS,
+                                           MAX_REQUEST_BYTES, MAX_TABLES, MAX_UPLOAD_COLUMNS)
+    root = Path(__file__).resolve().parents[1]
+    text = (root / "web/public/lib/upload-limits.js").read_text(encoding="utf-8")
+    assert re.search(r"\bsheets:(\d+)", text)[1] == str(MAX_TABLES), text
     assert re.search(r"\bcells:(\d+)", text)[1] == str(MAX_UPLOAD_CELLS), text
     assert re.search(r"\btotalChars:(\d+)", text)[1] == str(MAX_TABLE_TOTAL_CHARS), text
     assert re.search(r"\brequestBytes:30\*1024\*1024\b", text) and re.search(r"\btextBytes:30\*1024\*1024\b", text), \
@@ -1532,6 +1538,13 @@ def test_the_clients_upload_limits_are_the_engines():
     said = re.findall(r"up to ([\d,]+)\s+columns,\s+([\d,]+)\s+cells\s+and\s+(\d+)\s+MB\s+of\s+text\s+in\s+all", page)
     assert len(said) == 2 and {tuple(int(figure.replace(",", "")) for figure in figures) for figures in said} == {
         (MAX_UPLOAD_COLUMNS, MAX_UPLOAD_CELLS, MAX_REQUEST_BYTES // (1024 * 1024))}, said
+    addon = (root / "sheets-addon/Code.js").read_text(encoding="utf-8")
+    grid = re.search(r"\bvar GRID_LIMITS = \{sheets: (\d+), columns: (\d+), cells: (\d+)\};", addon)
+    assert grid and tuple(map(int, grid.groups())) == (MAX_TABLES, MAX_UPLOAD_COLUMNS, MAX_UPLOAD_CELLS), grid
+    asked = re.search(r"\bvar REQUEST_LIMITS = \{questionChars: (\d+), historyItems: (\d+), historyChars: (\d+)\};", addon)
+    assert asked and tuple(map(int, asked.groups())) == (MAX_QUESTION_CHARS, MAX_HISTORY_ITEMS, MAX_HISTORY_CHARS), asked
+    body = re.search(r"\bvar REQUEST_BYTES = (\d+) \* (\d+) \* (\d+);", addon)
+    assert body and math.prod(map(int, body.groups())) == MAX_REQUEST_BYTES, body
 
 
 def test_a_requests_tables_are_bounded_by_its_body_alone():

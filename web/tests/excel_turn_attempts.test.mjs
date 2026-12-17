@@ -14,6 +14,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(here, '..', 'public');
 const {finishFromTrace, traceStart, streamResponse} = await import(pathToFileURL(path.join(publicDir, 'office', 'excel', 'turn-bridge.js')));
+const {requestBody} = await import(pathToFileURL(path.join(publicDir, 'office', 'excel', 'host.js')));   // the pane's imports
 const source = fs.readFileSync(path.join(publicDir, 'office', 'excel', 'taskpane.js'), 'utf8');
 const pane = ['async function api(', 'function awaitStream(', 'async function ask('].map(name => {
   const start = source.indexOf(name);
@@ -57,7 +58,7 @@ async function turn(steps) {
     $: () => ({value: '', textContent: ''}), setBusy: () => {}, renderTurns: () => {}, refreshSuggestions: () => {},
     readActiveSheet: async () => 'Sales', fingerprint: async () => 'ok', syncWorkbook: async () => { state.sourceHash = 'new'; },
     token: async () => 'token', mapReasoning: () => [], persist: async () => {}, notice: () => {}, retryTurn: () => {},
-    setTimeout, clearTimeout, traceStart, streamResponse, finishFromTrace, renderer,
+    setTimeout, clearTimeout, traceStart, streamResponse, finishFromTrace, requestBody, renderer,
     fetch: async (_path, request) => {
       const step = OUTCOMES[steps[at++]];
       const tid = JSON.parse(request.body).turnId;

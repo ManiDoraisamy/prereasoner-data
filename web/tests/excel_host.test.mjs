@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
+import * as host from '../public/office/excel/host.js';
 import {readActiveSheet, readWorkbook, readWorkbookSchema} from '../public/office/excel/host.js';
 
 // The task pane posts its cell grids to lib/xlsx-worker.js, the upload importer. The same worker
@@ -206,4 +207,29 @@ assert.deepEqual(merged.sheets[0].columns,['Amount [column A]','Amount [column B
 assert.deepEqual(merge({...raw,sheets:[{name:'Orders',columns:['Amount','Amount']},raw.sheets[1]]},normalized),merged,
   'a late raw header read cannot overwrite normalized names');
 assert.deepEqual(header('"Column, one","Column\n two"\nPRIVATE,VALUES'),['Column, one','Column\n two']);
-console.log('Excel workbook reader and shared metadata: 30 checks passed');
+// The eleventh outside review (2026-12-17): the pane measured each sheet's CSV, and 16.0 MB of CSV holding backslashes
+// went out as 32.0 MB once escaped, past the service's ceiling. The body is measured as it is sent: refused here, in
+// words, before it is posted; one that fits is sent as measured.
+assert.equal(typeof host.requestBody, 'function', 'the pane measures the body it posts');
+const limit = globalThis.UPLOAD_LIMITS.requestBytes;
+const csv = sep => 'path\n' + (sep.repeat(9) + '\n').repeat(Math.floor(16 * 1048576 / 10));   // 16 MB of CSV
+const doubled = {id: '', question: '', tables: [{name: 'Paths', data: csv('\\')}]};                   // 32 MB sent
+assert(new TextEncoder().encode(doubled.tables[0].data).byteLength < limit, 'the CSV alone fits');
+assert.throws(() => host.requestBody(doubled), /larger than one upload holds \(30 MB\)/);
+const plain = {id: '', question: '', tables: [{name: 'Paths', data: csv('/')}]};
+assert.equal(host.requestBody(plain), JSON.stringify(plain));
+// At the limit itself: cells whose JSON escapes or UTF-8 bytes outnumber their characters, padded to one byte under,
+// at and one over the body the service reads. Counted in characters, each is millions under it.
+for (const kind of ['escapes', 'multibyte']) {
+  const special = kind === 'escapes' ? '\\"\n\u0001'.repeat(1 << 20) : 'é€😀'.repeat(1 << 20);
+  const body = pad => ({id: '', question: 'q', tables: [{name: 'Cells', data: 'cell\n' + special + '\n' + 'a'.repeat(pad)}]});
+  const bytes = sent => new TextEncoder().encode(JSON.stringify(sent)).byteLength, base = bytes(body(0));
+  for (const over of [-1, 0, 1]) {
+    const sent = body(limit + over - base);
+    assert.equal(bytes(sent), limit + over);
+    assert(sent.tables[0].data.length < limit - 4 * 1048576, 'counted in characters, it is far under');
+    if (over > 0) assert.throws(() => host.requestBody(sent), /larger than one upload holds \(30 MB\)/, `${kind}, ${over}`);
+    else assert.equal(host.requestBody(sent), JSON.stringify(sent), `${kind}, ${over}`);
+  }
+}
+console.log('Excel workbook reader and shared metadata: 36 checks passed');

@@ -2,7 +2,20 @@ import '../../lib/upload-limits.js';
 
 // The upload's worksheet limits hold per tab before any cell is read; the cell cap bounds what one
 // task-pane read requests from Excel.
-const {sheets: MAX_SHEETS, columns: MAX_COLUMNS, cells: MAX_CELLS, totalChars: MAX_TOTAL_BYTES} = globalThis.UPLOAD_LIMITS;
+const {sheets: MAX_SHEETS, columns: MAX_COLUMNS, cells: MAX_CELLS, totalChars: MAX_TOTAL_BYTES,
+  requestBytes: MAX_REQUEST_BYTES} = globalThis.UPLOAD_LIMITS;
+
+// A request's body as it is posted, measured as the service measures it (upload-limits.js requestBytes, the engine's
+// MAX_REQUEST_BYTES): refused here, in words, before it is sent. Each sheet's CSV is measured as it is read, and the
+// body can be twice its CSV once escaped (the eleventh outside review, 2026-12-17: 16.0 MB of CSV holding backslashes
+// went out as 32.0 MB).
+export function requestBody(body) {
+  const text = JSON.stringify(body);
+  if (new TextEncoder().encode(text).byteLength > MAX_REQUEST_BYTES) {
+    throw Object.assign(new Error(`The workbook is larger than one upload holds (${MAX_REQUEST_BYTES / 1048576} MB); remove a table or some of its rows.`), {ends: true});
+  }
+  return text;
+}
 const VALUE_CHUNK_ROWS = 200;
 
 // The workbook upload's importer decides headers, dates, durations, merged cells, totals and errors

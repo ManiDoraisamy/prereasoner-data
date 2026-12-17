@@ -2,7 +2,7 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase
 import {getAuth, OAuthProvider, onAuthStateChanged, signInWithCredential, getIdToken} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import {getDatabase, ref, onValue} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 import {firebaseConfig} from '../../lib/config.js';
-import {readActiveSheet, readWorkbook, readWorkbookSchema, workbookKey} from './host.js';
+import {readActiveSheet, readWorkbook, readWorkbookSchema, requestBody, workbookKey} from './host.js';
 import {credentialForDialog} from './auth-bridge.js';
 import {explainMicrosoftAuthError} from './auth-errors.js';
 import {finishFromTrace, streamResponse, traceStart} from './turn-bridge.js';
@@ -46,9 +46,10 @@ function token() {
 // error says whether it ends its turn (`ends`, renderer.endingFailure): the chat service's own error does; any other
 // failure leaves a chat turn to its live trace while the trace shows it began (turn-bridge.js finishFromTrace).
 async function api(path, body, answered = []) {
+  const posted = requestBody(body);                     // measured as sent, before it is sent
   const response = await fetch(path, {
     method: 'POST', headers: {'Content-Type': 'application/json', Authorization: `Bearer ${await token()}`},
-    body: JSON.stringify(body)
+    body: posted
   });
   const data = await response.json().catch(() => null);
   if (answered.includes(response.status)) return {...data, status: response.status};

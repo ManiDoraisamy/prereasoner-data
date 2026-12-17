@@ -165,5 +165,25 @@ function page({ signedIn = true, sample = false } = {}) {
   bounded.run(`SHEETS=[{name:'reviews',data:'r\\n${'x'.repeat(120)}\\n'}]`);
   await assert.rejects(bounded.run(`syncSheets('token','','q','f')`), /larger than one upload holds/);
   assert.strictEqual(bounded.sent.length, 1, 'a body past the limit is never sent');
+  // At the limit itself, in bytes as sent (the eleventh outside review, 2026-12-17): cells whose JSON escapes or UTF-8
+  // bytes outnumber their characters, padded to one byte under, at and one over the body the engine reads. Counted in
+  // characters, each of these bodies is millions under it.
+  for (const kind of ['escapes', 'multibyte']) {
+    const special = kind === 'escapes' ? '\\"\n\u0001'.repeat(1 << 20) : 'é€😀'.repeat(1 << 20);
+    const exact = page();
+    exact.context.UPLOAD_LIMITS = shared.UPLOAD_LIMITS;
+    const limit = shared.UPLOAD_LIMITS.requestBytes, cells = pad => [{name: 'cells', data: 'cell\n' + special + '\n' + 'a'.repeat(pad)}];
+    const bytes = tables => Buffer.byteLength(JSON.stringify({id: '', question: 'q', tables}));
+    const base = bytes(cells(0));
+    for (const over of [-1, 0, 1]) {
+      exact.context.SHEETS = cells(limit + over - base);
+      assert.strictEqual(bytes(exact.context.SHEETS), limit + over);
+      assert(exact.context.SHEETS[0].data.length < limit - 4 * 1048576, 'counted in characters, it is far under');
+      const before = exact.sent.length;
+      if (over > 0) await assert.rejects(exact.run(`syncSheets('token','','q','f')`), /larger than one upload holds \(30 MB\)/);
+      else await exact.run(`syncSheets('token','','q','f')`);
+      assert.strictEqual(exact.sent.length - before, over > 0 ? 0 : 1, `${kind}, ${over} byte(s) from the limit`);
+    }
+  }
   console.log('early sync: passed');
 })().catch(error => { console.error(error); process.exit(1); });

@@ -69,7 +69,10 @@ still sums the served answer's mass from the saved probabilities, before the wei
 `MAX_BODY`, until now two copies of the number; Cloud Run takes 32 MiB). `web/public/lib/upload-limits.js` holds the
 same: `totalChars` 31,457,280, a CSV or text file up to 30 MiB (`textBytes`), and `requestBytes`, against which the
 page measures the encoded body of an upload before it sends it (`workbook-conversations.js syncSheets`), refusing in
-words a body that escaping or a wide script takes past it. Part of the plan the owner approved on 2026-12-16 (track
+words a body that escaping or a wide script takes past it. The Excel task pane (`office/excel/host.js` `requestBody`)
+and the Sheets add-on (`sheets-addon/Code.js` `fetchJson_`) measure the body they post by the same rule, in UTF-8 bytes
+as sent (the eleventh outside review, 2026-12-17: 16.0 MB of CSV holding backslashes went out as 32.0 MB), and the
+add-on's copies of the engine's limits are held to them by `tests/test_request_limits.py`. Part of the plan the owner approved on 2026-12-16 (track
 B, B0). The cells, the columns, the eight tabs and the 16 MiB workbook file stand.
 
 **Why.** The request's 20,000,000 characters were set below the body for no reason of their own, and refused files

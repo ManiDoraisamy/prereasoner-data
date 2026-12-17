@@ -60,7 +60,7 @@ function load(spreadsheet, responses = {}) {
     SpreadsheetApp: {getActiveSpreadsheet: () => spreadsheet},
     ScriptApp: {getOAuthToken: () => 'google-access-token'},
     // Apps Script formats a Date in the spreadsheet's zone; UTC here keeps the arithmetic visible.
-    Utilities: {formatDate: (date, zone, pattern) => {
+    Utilities: {newBlob: text => ({getBytes: () => Buffer.from(String(text), 'utf8')}), formatDate: (date, zone, pattern) => {
       assert.strictEqual(pattern, 'yyyy,MM,dd,HH,mm,ss');
       const p = n => String(n).padStart(2, '0');
       return [date.getUTCFullYear(), p(date.getUTCMonth() + 1), p(date.getUTCDate()),
@@ -406,6 +406,37 @@ equal(api.fetches.filter(call => call.url.startsWith('https://chat.prereasoner.c
   ['/api/conversation/sync', {id: 'c_0123456789abcdef0123456789abcdef', question: '', tables: [{name: 'Orders',
     data: 'country,amount\nFrance,840', source: {kind: 'google-sheets-addon'}}]}]
 ]);
+// The eleventh outside review (2026-12-17): the request is measured as it is sent, against the service's ceiling
+// (upload-limits.js requestBytes): 16.0 MB of CSV holding backslashes is 32.0 MB once escaped, refused here, in
+// words, and never posted; the same size of plain cells is sent.
+const paths = sep => 'path\n' + (sep.repeat(9) + '\n').repeat(Math.floor(16 * 1048576 / 10));
+const escaped = load(book([notes]), {'https://identitytoolkit.googleapis.com/': [200, {idToken: 'firebase-id-token'}]});
+assert.throws(() => escaped.syncPrereasonerConversation({tables: [{name: 'Paths', data: paths('\\')}]}),
+  /larger than one upload holds \(30 MB\)/); checks++;
+equal(escaped.fetches.filter(call => call.url.endsWith('/api/conversation/sync')).length, 0, 'nothing posted');
+escaped.syncPrereasonerConversation({tables: [{name: 'Paths', data: paths('/')}]});
+equal(escaped.fetches.filter(call => call.url.endsWith('/api/conversation/sync')).length, 1, 'the plain cells are posted');
+equal(addon.REQUEST_BYTES, shared.UPLOAD_LIMITS.requestBytes, 'the request ceiling is the upload limits\' own');
+// At the limit itself: cells whose JSON escapes or UTF-8 bytes outnumber their characters, padded to one byte under,
+// at and one over the body the service reads, measured on the body the first of them posted. Counted in characters,
+// each is millions under it.
+for (const kind of ['escapes', 'multibyte']) {
+  const special = kind === 'escapes' ? '\\"\n\u0001'.repeat(1 << 20) : 'é€😀'.repeat(1 << 20);
+  const cells = pad => [{name: 'Cells', data: 'cell\n' + special + '\n' + 'a'.repeat(pad)}];
+  const exact = load(book([notes]), {'https://identitytoolkit.googleapis.com/': [200, {idToken: 'firebase-id-token'}]});
+  const posted = () => exact.fetches.filter(call => call.url.endsWith('/api/conversation/sync'));
+  exact.syncPrereasonerConversation({tables: cells(0)});
+  const base = Buffer.byteLength(JSON.stringify(posted()[0].body)), limit = addon.REQUEST_BYTES;
+  for (const over of [-1, 0, 1]) {
+    const tables = cells(limit + over - base), before = posted().length;
+    assert(tables[0].data.length < limit - 4 * 1048576, 'counted in characters, it is far under');
+    if (over > 0) {
+      assert.throws(() => exact.syncPrereasonerConversation({tables}), /larger than one upload holds \(30 MB\)/); checks++;
+    } else exact.syncPrereasonerConversation({tables});
+    equal(posted().length - before, over > 0 ? 0 : 1, `${kind}, ${over} byte(s) from the limit`);
+    if (over <= 0) equal(Buffer.byteLength(JSON.stringify(posted().at(-1).body)), limit + over, `${kind}: the body posted, in bytes`);
+  }
+}
 // The first upload starts the conversation, and the question names it; a replaced stored sheet (409) is
 // reported to the sidebar, which uploads it again and asks once more.
 const first = load(book([notes]), {

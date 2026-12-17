@@ -21,6 +21,9 @@ var GRID_LIMITS = {sheets: 8, columns: 1000, cells: 1000000};
 // The most one execution reads of a tab past those limits to find out whether what it holds fits them.
 var TRIM_READ_CELLS = 2000000;
 var REQUEST_LIMITS = {questionChars: 20000, historyItems: 24, historyChars: 80000};
+// The most one request's body holds, in bytes, as the service measures it (web/public/lib/upload-limits.js
+// requestBytes, the engine's MAX_REQUEST_BYTES; tests pin this copy to it).
+var REQUEST_BYTES = 30 * 1024 * 1024;
 // The strings Sheets returns for a cell whose formula failed.
 var SHEETS_ERRORS = /^#(?:NULL!|DIV\/0!|VALUE!|REF!|NAME\?|NUM!|N\/A|ERROR!)$/;
 var DAY_MS = 86400000;
@@ -551,6 +554,12 @@ function fetchJson_(url, method, payload, failure, answered) {
   if (payload) {
     options.contentType = 'application/json';
     options.payload = JSON.stringify(payload);
+    // Measured as it is sent, before it is sent: a sheet's CSV can double once escaped (the eleventh outside review,
+    // 2026-12-17: 16.0 MB of CSV holding backslashes went out as 32.0 MB). A character is at most three bytes.
+    if (options.payload.length * 3 > REQUEST_BYTES && Utilities.newBlob(options.payload).getBytes().length > REQUEST_BYTES) {
+      throw new Error('The spreadsheet is larger than one upload holds (' + REQUEST_BYTES / 1048576 +
+        ' MB); remove a tab or some of its rows.');
+    }
   }
   var response;
   try {
