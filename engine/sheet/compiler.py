@@ -19,7 +19,7 @@ from engine.sheet.line_facts import block_spans, places, sums_to, unit_of
 from engine.sheet.line_roles import read_roles, repeats_line, spanned_columns
 from engine.sheet.model import Axis, Cell, Column, Context, Line, Note, Stray, TabModel, Table
 from engine.sheet.names import (AXIS_FLAG, AXIS_GROUP, AXIS_PERIOD, AXIS_SEQUENCE, BAND, BLANK, DATE, DERIVED, F_CURRENCY, F_DATE, F_GENERAL, F_NUMBER, F_PERCENT, FX_AGG_COLUMN, FX_AGG_ROW, FX_ROW_ARITH, FX_VOLATILE, HEADER, KEY, LABEL, MEASURE, MIXED, NOTE,
-                                P_DAY, P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_KEY_TIE, S_LEVEL_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
+                                P_DAY, P_YEAR, PEER, PERIOD, PRINTED_ROLES, RECORD, ROW_TOTAL, S_DATA_LINE, S_FILLED_DOWN, S_GROUP_TIE, S_KEY_STATED, S_KEY_TIE, S_LEVEL_TIE, S_REPEATED_HEADER, S_RULE_LINE, S_STRAY_KEY, S_TOTAL_OTHER_BLOCK, SECTION_LABEL, SHEET_CHART, SPACER, STRAY_DATE,
                                 STRAY_ERROR, STRAY_LABEL, STRAY_MARKER, STRAY_NOTE, STRAY_NUMBER_WITH_WORD, STRAY_REPEATED_HEADER, SUBTOTAL, TITLE, TOTAL, V_BLANK, V_BOOL, V_DATE, V_ERROR, V_MARKER, V_NUMBER, V_PERIOD, V_TEXT)
 from engine.sheet.payload import INDENT_STEP, TabPayload
 from engine.sheet.values import FIGURE_SHARE, Period, cell_figures, digit_period, figure_share, number_with_word, parse_period, quantity_of, section_year, split_year, year_number
@@ -1109,7 +1109,7 @@ def _printed_kinds(printed: list[Line], last_record_row: int) -> None:
     rows = {line.row for line in printed}
     for at, line in enumerate(printed):
         reads_printed = line.scope is not None and any(line.scope[0] <= r <= line.scope[1] for r in rows if r != line.row)
-        if (S_GROUP_TIE in line.signals or S_KEY_TIE in line.signals) and not reads_printed:
+        if (S_GROUP_TIE in line.signals or S_KEY_TIE in line.signals or S_KEY_STATED in line.signals) and not reads_printed:
             line.role = SUBTOTAL
         elif reads_printed or (at == len(printed) - 1 and line.row > last_record_row):
             line.role = TOTAL
@@ -1297,7 +1297,8 @@ _KEY_TOTAL_SHARE = 0.8    # ...when at least this share of them, among those wit
 _KEY_TOTAL_MEMBERS = 2    # a total adds at least this many lines
 
 
-def _key_totals(columns: list[Column], records: list[Line], printed: list[Line]) -> tuple[set[int], dict[int, str]]:
+def _key_totals(columns: list[Column], records: list[Line], printed: list[Line],
+                stated: Mapping[int, Mapping[str, float]] | None = None) -> tuple[set[int], dict[int, str], set[int]]:
     """Lines of a long table that add up the lines agreeing with them on every other key: an age group's "Total" over
     the other age groups of each year, region, race and sex; a county's line over its towns of each year. By the
     arithmetic alone, whatever the words: a printed subtotal of each group, never a line to add, count or rank with
@@ -1319,7 +1320,15 @@ def _key_totals(columns: list[Column], records: list[Line], printed: list[Line])
 
     Where several text values of one column mark totals (at least _KEY_TOTAL_LINES of them: the county names, not one
     "Total"), each total names the records it adds: its value is their section, as a subtotal's label names its block
-    (_lines_of_subtotals), and "the towns of Arapahoe County in 2010" reads them."""
+    (_lines_of_subtotals), and "the towns of Arapahoe County in 2010" reads them.
+
+    stated: {position: values} of the key columns whose reading at the workbook's loading says which of their values
+    stand for several of the others (engine/program/closed.py group_records): a rate's "Total" among its age groups, a
+    state's line among its counties, where no sum can show it (2026-12-16: "the average fertility rate across age
+    groups" took the Total among them). A record holding such a value, on at most half the lines, is a subtotal too
+    where at least _KEY_TOTAL_MEMBERS records holding a value not so stated agree with it on every other key; alone in
+    its group it stays a record (a birth rate that no age group breaks down). It names no record. Their rows are the
+    third set returned."""
     texts: list[int] = []
     wholes: list[int] = []
     others: list[int] = []
@@ -1336,7 +1345,7 @@ def _key_totals(columns: list[Column], records: list[Line], printed: list[Line])
             else:
                 others.append(column.position)
     if not texts + wholes or not others + wholes:
-        return set(), {}
+        return set(), {}, set()
     lines = records + printed
     adds = np.arange(len(lines)) < len(records)
     codes = {position: _codes(lines, position) for position in texts + wholes}
@@ -1353,9 +1362,10 @@ def _key_totals(columns: list[Column], records: list[Line], printed: list[Line])
             keys = rest
     figures = others or [p for p in wholes if p not in keys]
     if not keys or not figures:
-        return set(), {}
-    taken, named = _key_totals_by(lines, adds, codes, keys, figures)
-    return {lines[i].row for i in taken if adds[i]}, {lines[i].row: name for i, name in named.items()}
+        return set(), {}, set()
+    taken, named, said = _key_totals_by(lines, adds, codes, keys, figures, stated or {})
+    return ({lines[i].row for i in taken if adds[i]}, {lines[i].row: name for i, name in named.items()},
+            {lines[i].row for i in said if adds[i]})
 
 
 def _codes(lines: list[Line], position: int) -> tuple[np.ndarray, list]:
@@ -1367,11 +1377,12 @@ def _codes(lines: list[Line], position: int) -> tuple[np.ndarray, list]:
 
 
 def _key_totals_by(lines: list[Line], adds: np.ndarray, codes: dict[int, tuple[np.ndarray, list]], keys: list[int],
-                   figures: list[int]) -> tuple[set[int], dict[int, str]]:
+                   figures: list[int], stated: Mapping[int, Mapping[str, float]]) -> tuple[set[int], dict[int, str], set[int]]:
     """_key_totals over the lines (adds: the records, which alone are added). The lines a line would add are its
     group's records (the same values in every other key) less those holding its own value: each group's sums, and
     each value's sums within it, are counted once for every line (numpy), and a line's members are their difference.
-    Returns the indices of the lines that tie, and {index: section} for the records a total names."""
+    Returns the indices of the lines that tie, {index: section} for the records a total names, and the indices of the
+    lines holding a stated value beside the records it stands for (stated: _key_totals) that did not tie."""
     def value(line: Line, position: int):
         cell = line.cells.get(position)
         return None if cell is None else cell.value
@@ -1398,10 +1409,13 @@ def _key_totals_by(lines: list[Line], adds: np.ndarray, codes: dict[int, tuple[n
 
     taken: set[int] = set()
     named: dict[int, str] = {}
+    said: set[int] = set()
     for key in keys:
         held_codes, held_values = codes[key]
         lines_of = np.bincount(held_codes, minlength=len(held_values))
-        if not any(_KEY_TOTAL_LINES <= lines_of[at] <= half for at, held in enumerate(held_values) if held is not None):
+        values = stated.get(key) or ()
+        saying = [at for at, held in enumerate(held_values) if isinstance(held, str) and held in values and lines_of[at] <= half]
+        if not saying and not any(_KEY_TOTAL_LINES <= lines_of[at] <= half for at, held in enumerate(held_values) if held is not None):
             continue
         fixed = {other for other in keys if other != key
                  and np.unique(held_codes * len(codes[other][1]) + codes[other][0]).size == len(held_values)}
@@ -1431,6 +1445,10 @@ def _key_totals_by(lines: list[Line], adds: np.ndarray, codes: dict[int, tuple[n
                    and tied_of[at] >= _KEY_TOTAL_SHARE * considered_of[at]]
         totals = tie & np.isin(held_codes, marking)
         taken.update(int(i) for i in np.nonzero(totals)[0])
+        if saying:
+            says = np.isin(held_codes, saying)
+            beside = np.bincount(group_of, weights=adding * ~says, minlength=groups)[group_of]
+            said.update(int(i) for i in np.nonzero(says & ~totals & (beside >= _KEY_TOTAL_MEMBERS))[0])
         names = [at for at in marking if isinstance(held_values[at], str)]
         if len(names) < _KEY_TOTAL_LINES:
             continue
@@ -1440,7 +1458,7 @@ def _key_totals_by(lines: list[Line], adds: np.ndarray, codes: dict[int, tuple[n
             for j in order[bounds[group_of[i]]:bounds[group_of[i] + 1]]:
                 if adds[j] and held_codes[j] != held_codes[i]:
                     named.setdefault(int(j), held_values[held_codes[i]])
-    return taken, named
+    return taken, named, said - taken
 
 
 def _stray_key_lines(columns: list[Column], records: list[Line]) -> set[int]:
@@ -1525,7 +1543,8 @@ def _keys_over_keys(grid: Grid, region: _Region, block: _Block, roles: dict) -> 
     return with_figure if len(with_figure) >= 2 and total and alone >= _KEYS_ALONE * total else set()
 
 
-def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Region, block: _Block, roles: dict, tab_titles: list[int]) -> Table | None:
+def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Region, block: _Block, roles: dict, tab_titles: list[int],
+              groups: Mapping[int, Mapping[str, float]] | None = None) -> Table | None:
     """One table: the region's lines cut to one block's columns."""
     holds = block.holds
     header_rows = [r for r in region.header_rows if any(holds(c) for c in grid.rows[r])]
@@ -1659,12 +1678,13 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
             column.role = SECTION_LABEL
         column.unit = _unit_of(column) or column.unit
     strays.sort(key=lambda s: (s.row, s.position))
-    key_totals, key_names = _key_totals(columns, records, printed)
-    if key_totals:
-        moved = [line for line in records if line.row in key_totals]
-        records = [line for line in records if line.row not in key_totals]
+    stated = {column.position: groups[column.col] for column in columns if column.col in groups} if groups else {}
+    key_totals, key_names, key_stated = _key_totals(columns, records, printed, stated or None)
+    if key_totals or key_stated:
+        moved = [line for line in records if line.row in key_totals or line.row in key_stated]
+        records = [line for line in records if line.row not in key_totals and line.row not in key_stated]
         for line in moved:
-            line.role, line.signals = SUBTOTAL, (*line.signals, S_KEY_TIE)
+            line.role, line.signals = SUBTOTAL, (*line.signals, S_KEY_TIE if line.row in key_totals else S_KEY_STATED)
         printed = sorted(printed + moved, key=lambda line: line.row)
     for line in records:
         if line.row in key_names and not line.section:
@@ -1697,7 +1717,8 @@ def _table_of(grid: Grid, tab: str, index: int, block_number: int, region: _Regi
     repeated = tuple(r for rows in region.repeats for r in rows)
     return Table(tab=tab, index=index, name=name, columns=columns, lines=records, printed=printed, header_rows=tuple(header_rows),
                  first_row=min(rows_seen) if rows_seen else (header_rows[-1] if header_rows else 0), last_row=max(rows_seen) if rows_seen else (header_rows[-1] if header_rows else 0),
-                 context=context, bands=tuple(sorted(bands)), axes=axes, strays=tuple(strays), repeated_header_rows=repeated, block=block_number)
+                 context=context, bands=tuple(sorted(bands)), axes=axes, strays=tuple(strays), repeated_header_rows=repeated, block=block_number,
+                 stated=stated if key_stated else {})
 
 
 def _notes_of(grid: Grid, tab: str, rows: list[int]) -> list[Note]:
@@ -1725,8 +1746,33 @@ def _same_header(a: str, b: str) -> bool:
     return "".join(ch for ch in a.casefold() if ch.isalnum()) == "".join(ch for ch in b.casefold() if ch.isalnum())
 
 
-def compile_tab(tab: TabPayload, typed: Mapping[str, str] | None = None) -> TabModel:
-    """One tab's model. typed: text cells read as days or months when the workbook was loaded (grid.read_cell)."""
+def key_values(table: Table) -> dict[int, list[str]]:
+    """{sheet column: its distinct values, in line order} of the table's columns a value of which may stand for several
+    of the others (_key_totals' stated): a key or label column of a table holding numbers whose cells on the records
+    are all text, of more than _KEY_TOTAL_MEMBERS values, one of them on _KEY_TOTAL_LINES lines or more and at most
+    half of them. The workbook's loading asks which of each column's values do (engine/program/closed.py
+    group_records)."""
+    if not any(column.kind == V_NUMBER for column in table.columns):
+        return {}
+    out: dict[int, list[str]] = {}
+    for column in table.columns:
+        if column.col < 0 or column.role not in (KEY, LABEL):
+            continue
+        cells = [line.cells[column.position] for line in table.lines if column.position in line.cells]
+        if not cells or any(cell.kind != V_TEXT or not isinstance(cell.value, str) for cell in cells):
+            continue
+        counts: dict[str, int] = {}
+        for cell in cells:
+            counts[cell.value] = counts.get(cell.value, 0) + 1
+        if len(counts) > _KEY_TOTAL_MEMBERS and any(_KEY_TOTAL_LINES <= count <= len(table.lines) / 2 for count in counts.values()):
+            out[column.col] = list(counts)
+    return out
+
+
+def compile_tab(tab: TabPayload, typed: Mapping[str, str] | None = None, groups: Mapping[int, Mapping[str, float]] | None = None) -> TabModel:
+    """One tab's model. typed: text cells read as days or months when the workbook was loaded (grid.read_cell). groups:
+    {sheet column: {value: probability}} of the tab's key columns whose reading at the workbook's loading says they
+    stand for several of the column's other values (_key_totals' stated), each with the reading's probability."""
     if tab.sheet_type == SHEET_CHART:
         return TabModel(tab.name, tab.sheet_type, tab.hidden, [], [], [])
     grid = Grid(tab, typed)
@@ -1737,7 +1783,7 @@ def compile_tab(tab: TabPayload, typed: Mapping[str, str] | None = None) -> TabM
     for region in regions:
         blocks = _column_groups(grid, region, roles)
         for number, block in enumerate(blocks, 1 if sum(not b.apart for b in blocks) > 1 else 0):
-            table = _table_of(grid, tab.name, len(tables), number, region, block, roles, tab_titles)
+            table = _table_of(grid, tab.name, len(tables), number, region, block, roles, tab_titles, groups)
             if table is not None:
                 tables.append(table)
     for table in tables:       # a unit the conversation states for a column ("this is in euros") is the column's unit

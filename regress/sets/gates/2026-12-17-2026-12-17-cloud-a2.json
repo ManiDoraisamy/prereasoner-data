@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-17",
+ "base": "2026-12-17-cloud-base590",
+ "candidate": "2026-12-17-cloud-a2",
+ "judge": [
+  "C:/work/prereasoner-scratch/worktrees/d2read/regress/results/frozen/judge-base590/progress.jsonl",
+  "C:/work/prereasoner-scratch/worktrees/d2a2/regress/results/frozen/judge-a2/progress.jsonl"
+ ],
+ "commit": "5f36997bf2c08f18586885a1ac6d4964fc8001a9",
+ "dirty": true,
+ "engine_hash": "398d0031e1912213534ebe573ecf7036aa765a5720076d767a94c6351a920dfc",
+ "hashed": "as its runs began",
+ "base_engine_hash": "d72c502f50870627fb85576d8c8d3789afd32b85a99a7d71004f9c4d8a197718",
+ "sets": {
+  "wtq-fresh3": {
+   "questions": 1000,
+   "expected": 1000,
+   "right": [
+    798,
+    798
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    83,
+    83
+   ],
+   "answered": [
+    1000,
+    1000
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "databench-unread": {
+   "questions": 368,
+   "expected": 368,
+   "right": [
+    246,
+    246
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    38,
+    38
+   ],
+   "answered": [
+    308,
+    308
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "hitab-judge": {
+   "questions": 296,
+   "expected": 296,
+   "right": [
+    240,
+    240
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    21,
+    21
+   ],
+   "answered": [
+    296,
+    296
+   ],
+   "errors": [
+    0,
+    0
+   ]
+  },
+  "judge half": {
+   "questions": 296,
+   "read": [
+    296,
+    296
+   ],
+   "right": [
+    218,
+    218
+   ],
+   "served right": [
+    237,
+    237
+   ],
+   "wins": 0,
+   "losses": 0,
+   "unmarked wrong": [
+    27,
+    26
+   ],
+   "answered": [
+    293,
+    293
+   ],
+   "errors": [
+    0,
+    0
+   ],
+   "expected": 296
+  }
+ },
+ "wins": 0,
+ "losses": 0,
+ "sign_test_p": 1.0,
+ "unmarked wrong": [
+  169,
+  168
+ ],
+ "answered": [
+  1897,
+  1897
+ ],
+ "unmarked wrong share": [
+  0.0891,
+  0.0886
+ ],
+ "served right": [
+  237,
+  237
+ ],
+ "every set whole": true,
+ "verdict": "kept, no accuracy gain claimed"
+}

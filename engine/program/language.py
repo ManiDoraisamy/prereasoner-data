@@ -110,18 +110,25 @@ def measure_columns(measure: Measure) -> tuple[Col, ...]:
 # ------------------------------------------------------------------------------------------------------- conditions
 @dataclass(frozen=True, slots=True)
 class Equals:
-    """A cell is this value: case and spacing do not count, a number compares as a number."""
+    """A cell is this value: case and spacing do not count, a number compares as a number. stated: the value is one a
+    long table's key column states as a summary of its other values ("United States" beside the states), held by lines
+    the sheet's reading sets apart (CatalogTable.stated_mask): the condition keeps them as well as the data lines
+    holding it (addresses_printed), as a question naming the value means them; set by the table's index
+    (TableIndex.atom_of), never by a reading."""
     column: Col
     value: str | float
+    stated: bool = False
 
 
 @dataclass(frozen=True, slots=True)
 class OneOf:
     """A cell is one of these values ("Germany or France", "1994 or 2009"), each read as Equals reads it: texts case and
     spacing aside, numbers as numbers. Two or more different values of one kind, texts in their folded order and
-    numbers in theirs, so one set of values is one condition."""
+    numbers in theirs, so one set of values is one condition. stated: one of the values is a stated summary, as
+    Equals reads one."""
     column: Col
     values: tuple[str, ...] | tuple[float, ...]
+    stated: bool = False
 
     def __post_init__(self):
         texts = all(isinstance(value, str) for value in self.values)
@@ -277,11 +284,14 @@ class CompareLine:
     the first data line whose key cell is value. That line, and every line its key names the same, is the measure and
     is not kept ("the same number as Japan" asks for the others). A blank cell never passes; with no such line, or a
     blank number on it, no line does. With the line's place (LineOrder) for the column, a line listed before (<) or
-    after (>) that line passes ("how many movies was she in before Vampire Family")."""
+    after (>) that line passes ("how many movies was she in before Vampire Family"). stated: the value is a stated
+    summary on one line of the table and no other ("the counties above Statewide"): that line is the one named,
+    printed or not (CatalogTable.line_number)."""
     column: Col | LineOrder
     op: str
     key: Col
     value: str
+    stated: bool = False
 
     def __post_init__(self):
         if self.op not in COMPARE_OPS:
@@ -341,8 +351,16 @@ class OnLine:
 Condition: TypeAlias = Equals | OneOf | NotEquals | Contains | InPeriod | InYears | Compare | Between | CompareColumns | CompareLine | IsBlank | IsNumber | InSection | OnLine
 
 
-def addresses_printed(where: tuple[Condition, ...]) -> bool:
+def addresses_labels(where: tuple[Condition, ...]) -> bool:
+    """A condition names a printed line by its label, or the lines directly under a band: a read takes the shortest
+    label among the lines kept."""
     return any(isinstance(condition, OnLine) or (isinstance(condition, InSection) and condition.direct) for condition in where)
+
+
+def addresses_printed(where: tuple[Condition, ...]) -> bool:
+    """The conditions keep printed lines as well as data lines: by a label, a band's direct lines, or a stated summary
+    value of a long table's key column (Equals.stated)."""
+    return addresses_labels(where) or any(isinstance(condition, (Equals, OneOf)) and condition.stated for condition in where)
 
 
 def condition_coordinates(condition: Condition) -> tuple[str, ...]:
@@ -463,12 +481,22 @@ class Taken:
             raise ValueError("lines are taken from the first or the last of a table, two or more of them")
 
 
+SUMMED_IN = (COUNT, *NUMBER_AGGREGATES)     # the figures read with a long table's summary lines as well as without (Agg.summaries)
+
+
 @dataclass(frozen=True, slots=True)
 class Agg:
     """f of a measure over the data lines the conditions keep. Blanks and text cells are skipped; count takes no measure, a distinct count a column. magnitude states the result by its size.
     A median (MEDIAN) is the middle of the kept numbers, the mean of the two middle ones of an even count; a standard deviation (DEVIATION) is the sample's, as a spreadsheet's STDEV, and of fewer than two numbers there is none.
     The longest run (LONGEST_RUN) counts too, but only the most data lines in a row, as the sheet lists them, that all the conditions keep: a line they do not keep ends a run ("how many consecutive wins"), and 0 when none does.
-    cells: an average, a lowest or a highest of peer columns (an Across measure) read cell by cell, each filled cell of those columns on the kept lines one number ("the average across the ten years" of one line is a tenth of their sum), where without it each kept line is one number, its columns added."""
+    cells: an average, a lowest or a highest of peer columns (an Across measure) read cell by cell, each filled cell of those columns on the kept lines one number ("the average across the ten years" of one line is a tenth of their sum), where without it each kept line is one number, its columns added.
+    summaries: a count, a total, an average, a lowest or a highest over every line the conditions keep, the printed lines
+    among them: on a long table whose key column states some of its values as summaries of the others ("Statewide"
+    beside the counties, S_KEY_STATED), "how many records in the dataset" counts the summary lines and "how many age
+    groups" does not. Which values are summaries rests on the loading's group question alone, no sum showing it, so
+    both readings are built for every such figure where the conditions keep a summary line, each read-as says which
+    (output._summary_clause), and the reading without them carries the group question's probability
+    (index.stated_probability; the Accuracy review, 2026-12-16)."""
     function: str
     measure: Measure | None
     table: str
@@ -476,8 +504,11 @@ class Agg:
     magnitude: bool = False
     taken: Taken | None = None     # the figure reads lines taken by place (Taken), not every line the conditions keep
     cells: bool = False
+    summaries: bool = False
 
     def __post_init__(self):
+        if self.summaries and (self.function not in SUMMED_IN or self.cells or self.taken is not None or addresses_printed(self.where)):
+            raise ValueError("a figure of every line the conditions keep reads the summary lines beside the lines they stand for")
         if self.cells and (self.function not in CELL_AGGREGATES or not isinstance(self.measure, Across) or self.magnitude or self.taken is not None):
             raise ValueError("cell by cell reads an average, a lowest or a highest of peer columns")
         if self.taken is not None and (self.function not in (*NUMBER_AGGREGATES, COUNT) or self.magnitude or addresses_printed(self.where)
@@ -1044,5 +1075,5 @@ def _type_of_column(column: Col, column_kind) -> str:
     return A_NUMBER if kind == "number" else A_DATE if kind in ("date", "period") else A_NAME
 
 
-__all__ = ["Absent", "Across", "Agg", "Stated", "STATED_POWERS", "STATED_PLACES_MOST", "Taken", "Between", "Breakdown", "Calc", "Check", "OneOf", "Col", "Compare", "CompareColumns", "CompareLine", "Condition", "Contains", "DateOf", "Equals", "InPeriod", "InYears", "InSection", "IsBlank", "IsNumber", "LineOrder", "Measure", "NotEquals", "OnLine", "PercentOf", "PeriodSpan", "Program", "Rank", "RowArithmetic", "SECTION", "Show", "Size", "Words",
-           "TOGETHER", "addresses_printed", "answer_type_of", "coordinates", "shown_together", "shows_its_choice", "conditions_of", "form_of", "measure_columns", "tables_of", "peers_name"]
+__all__ = ["Absent", "Across", "Agg", "SUMMED_IN", "Stated", "STATED_POWERS", "STATED_PLACES_MOST", "Taken", "Between", "Breakdown", "Calc", "Check", "OneOf", "Col", "Compare", "CompareColumns", "CompareLine", "Condition", "Contains", "DateOf", "Equals", "InPeriod", "InYears", "InSection", "IsBlank", "IsNumber", "LineOrder", "Measure", "NotEquals", "OnLine", "PercentOf", "PeriodSpan", "Program", "Rank", "RowArithmetic", "SECTION", "Show", "Size", "Words",
+           "TOGETHER", "addresses_labels", "addresses_printed", "answer_type_of", "coordinates", "shown_together", "shows_its_choice", "conditions_of", "form_of", "measure_columns", "tables_of", "peers_name"]

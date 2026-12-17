@@ -17,7 +17,7 @@ from typing import Callable, Mapping, Sequence
 from engine.program.catalog import Catalog, CatalogTable
 from engine.program.index import Atom, TableIndex, index_of
 from engine.program.semantics import fold
-from engine.program.language import (Absent, Between, Words, Across, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together, Stated, STATED_POWERS)
+from engine.program.language import (SUMMED_IN, Absent, Between, Words, Across, Agg, Taken, addresses_printed, shows_its_choice, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, answer_type_of, is_sound, measure_columns, measure_coordinates, peers_name, period_from_name, shown_together, Stated, STATED_POWERS)
 from engine.program.names import (BETWEEN, CELL_AGGREGATES, FIRST, LAST, ORDER_ENDS, LONGEST_RUN, LOWEST, RUN, SERIES_AGGREGATES, SLOT_ORDER, A_COUNT, A_LIST, A_NAME, A_NUMBER, A_PERCENT, A_YES_NO, ANY, BREAKDOWN, CHECK, CHECK_OPS, COMPARE_OPS, EQ, EVERY, EVERY_COLUMN, GT, IS, LT, NEIGHBOURS, NO, SAID_ABOVE, SAID_BELOW, SAME, SLOT_NEIGHBOUR, SLOT_QUANTIFIER, SLOT_SAID, VERSUS, AGG, ANCHORS, ANYWHERE, AVG, BY_SIZE, CALC, CALC_OPS, COUNT, COUNT_DISTINCT, DIRECTIONS, EACH_BY_SIZE, ENTITY_GROUP, ENTITY_LINE, ENTITY_PEER, MAX, MIN, MINUS, NE, NUMBER_AGGREGATES, OVER, PLUS, RANK, ROW_OPS, SHOW, SLOT_AGGREGATE,
                                   SLOT_ANSWER_TYPE, SLOT_BLANK, SLOT_CALC_LEFT, SLOT_CALC_OP, SLOT_COMPARISON, SLOT_CONDITIONS, SLOT_CONTAINS, SLOT_DIRECTION, SLOT_ENTITY, SLOT_FILTER, SLOT_FORM, SLOT_KEY, SLOT_LINE, SLOT_LISTING, SLOT_MEASURE, SLOT_NUMBER, SLOT_PEERS, SLOT_PERIOD, SLOT_ROW_OP, SLOT_SECTION,
                                   SLOT_SHOWN, SLOT_SIZE, SLOT_TABLE, SLOT_VALUE, STATED_BY_SIZE, SUM, TIMES, BREAKDOWN_GRAINS, GRAIN_CALENDAR_MONTH, GRAIN_YEAR, PERCENT_OP, coordinate, slot_of, SLOT_PLACES, SLOT_UNIT, SLOT_NTH, SLOT_NAMED, MANY_NAMED, SLOT_TIE)
@@ -716,7 +716,7 @@ class _Search:
                     run = first[min(a, b):max(a, b) + 1]
                     runs.setdefault(tuple(sorted(run, key=fold)), (filtered, name_a, name_b))
             for values, names in runs.items():
-                out.append(Atom(OneOf(column, values), position, names, run=True))
+                out.append(Atom(index.stated(OneOf(column, values)), position, names, run=True))
         return out
 
     def _run_lists(self, table: CatalogTable, position: int, value: str) -> list[tuple[tuple[str, ...], int]]:
@@ -967,7 +967,7 @@ class _Search:
                 continue
             position, _, value = body[len(prefix):].partition("=")
             position = int(position)
-            names_one_line = sum(table.is_data[i] for i in index.value_lines.get(position, {}).get(fold(value), ())) == 1
+            names_one_line = sum(table.reads_as_record[i] for i in index.value_lines.get(position, {}).get(fold(value), ())) == 1
             if 0 <= position < len(table.columns) and position not in index.number_columns and _number_or_none(value) is None and names_one_line:
                 named.append((position, value))
         if not named:
@@ -1219,6 +1219,8 @@ class _Search:
         for function in NUMBER_AGGREGATES:     # per currency where the lines name theirs (_per_unit)
             base = agg + s(coordinate(SLOT_AGGREGATE, function)) + self.type_score(A_NUMBER)
             frames += self.condition_frames(base, (measures,), lambda options, where, f=function: _per_unit(Agg(f, options[0], table.id, where), unit, index), table, index, placed, choices=function in (SUM, AVG))
+            if function in SUMMED_IN and table.stated_mask:     # and with the table's summary lines (Agg.summaries)
+                frames += self.condition_frames(base, (measures,), lambda options, where, f=function: _with_summaries(_per_unit(Agg(f, options[0], table.id, where), unit, index), index), table, index, placed, choices=function in (SUM, AVG))
         # an average, a lowest or a highest of peer columns cell by cell ("the average across the ten years" of one line,
         # a tenth of their sum; Agg.cells): only where the reading holds that figure, over each peer set it offers, and
         # not where the lines name their currency, whose figures are given per currency
@@ -1253,6 +1255,8 @@ class _Search:
         # "the US and Jamaica combined", "members from Lawton and Oklahoma City": a total or a count over a choice of named
         # values is one figure over both; an average, a lowest or a highest of a choice is a rank's question
         frames += self.condition_frames(count, (), lambda options, where: Agg(COUNT, None, table.id, where), table, index, placed, choices=True)
+        if table.stated_mask:     # "how many records in the dataset" counts a long table's summary lines too (Agg.summaries)
+            frames += self.condition_frames(count, (), lambda options, where: _with_summaries(Agg(COUNT, None, table.id, where), index), table, index, placed, choices=True)
         if s(coordinate(SLOT_ORDER, RUN)) > 0:     # the most lines in a row ("how many consecutive wins"): only where the order call reads a run
             frames += self.condition_frames(count + s(coordinate(SLOT_ORDER, RUN)), (), lambda options, where: _longest_run(table.id, where), table, index, placed, min_conditions=1, choices=True)
         distinct = agg + s(coordinate(SLOT_AGGREGATE, COUNT_DISTINCT)) + self.type_score(A_COUNT)
@@ -1774,6 +1778,21 @@ def _tie_broken(program, tie: str):
         return replace(program, tie=tie)
     except ValueError:
         return program
+
+
+def _with_summaries(program, index: TableIndex):
+    """A figure read again with the summary lines its conditions keep (language.Agg summaries): on a long
+    table that states "Statewide" beside its counties, "how many health indicator records in the dataset are Prevention
+    Agenda indicators" counts the Statewide lines (fresh dev FD-0342, lost when A9 printed them), while "how many
+    calendar quarters had a feed value of at least $12" counts no annual line (FD-0432, won). Both readings are
+    listed and each read-as says which; the choice tells them apart. None where the conditions keep no summary line,
+    and for any other program."""
+    if not isinstance(program, Agg) or not index.summary_lines(program):
+        return None
+    try:
+        return replace(program, summaries=True)
+    except ValueError:
+        return None
 
 
 def _nth_ranked(program, nth: int):

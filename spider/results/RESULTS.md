@@ -9,6 +9,26 @@ been removed, and that commit holds the code that ran. Records cited under `prer
 new hashes. A record archived before then may cite a commit by its earlier hash:
 `prereasoner-scratch/purge-20261124/old_to_new.txt` in the archive maps each one.
 
+## A long table's summary values read as printed totals, with the reading's own probability: FD-0506 and FD-0507 right, no accuracy gain claimed (2026-12-17; private until Google launches Decision 2)
+
+A9 (2026-12-16, not kept) reworked. A long table's key or label column that states some of its values as summaries of the
+others ("Statewide" beside the counties, "All causes" beside the causes, "Total" beside the age ranges) has those lines
+read as printed totals (`engine/sheet/compiler.py` S_KEY_STATED). A total, a lowest, a highest, a rank and a breakdown
+read the data lines alone; a question naming a stated value still reads its line; a count, sum, average, lowest or
+highest whose conditions keep stated lines is offered both ways, each read-as saying which. Which values are summaries
+is a closed Decisions question per value (`engine/program/closed.py` group_records). The rework asks every such column
+(A9 asked the first 16), keys the values in their own sorted order, keeps a long value's both ends, and carries the
+group answer's probability into the choice, so a near-even reading lowers the answer resting on it.
+
+- **Dev replay** against the reference (tag a2-full): fresh dev 525 -> 527 (FD-0506 flagged wrong -> right, FD-0507
+  wrong -> right), none lost; listed right 552 -> 554; unmarked wrong 8 -> 7. Messy, WTQ and DataBench unchanged; demo
+  right 87 = 87, no label moved.
+- **Keep gate** (`regress/sets/gates/2026-12-17-2026-12-17-cloud-a2.json`; cloud run `2026-12-17-cloud-a2`, build
+  b526be22, against `2026-12-17-cloud-base590`; judge half `judge-a2` against `judge-base590`): WikiTableQuestions fresh
+  798 = 798, DataBench unread 246 = 246, HiTab judge 240 = 240, the judge half's first answers 218 = 218 (unmarked
+  wrong 27 -> 26; served 237 = 237, with the person's Retry 251 -> 252 of 296). 0 won, 0 lost, unmarked wrong
+  169 -> 168: kept, no accuracy gain claimed.
+
 ## One request's body bounds its tables' characters: DataBench's TripAdvisor read, 13 answers won and none lost on DataBench test (2026-12-17; private until Google launches Decision 2)
 
 DataBench's TripAdvisor (20,000 reviews, 22,984,378 characters; 29 questions of DataBench test) was refused by the

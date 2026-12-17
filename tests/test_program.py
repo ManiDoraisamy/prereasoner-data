@@ -9,7 +9,7 @@ from engine.deterministic import lower_select_query
 from engine.program.catalog import Catalog
 from engine.program.decoder import Decoder, POLICY, _Checks, _Conditions, _Option
 from engine.program.execute import run, run_dual
-from engine.program.index import Atom, TableIndex
+from engine.program.index import Atom, TableIndex, stated_probability
 from engine.program.language import conditions_of, measure_columns
 from engine.program.language import (Absent, Across, Agg, Between, Breakdown, Calc, Check, Col, OneOf, Compare, CompareColumns, CompareLine, Contains, DateOf, Equals, InPeriod, InSection, InYears, IsBlank, IsNumber, LineOrder, NotEquals, OnLine, PercentOf, PeriodSpan, Rank, RowArithmetic, SECTION, Show, Size, Words, answer_type_of, coordinates, form_of, tables_of, is_sound, period_from_name, shown_together)
 from engine.program.lowering import plan_schema, to_query
@@ -296,6 +296,212 @@ def test_any_of_a_column_no_line_leaves_blank_is_not_zero():
         assert filled in listed and not any(isinstance(c, Compare) for p in listed for c in getattr(p, "where", ())), listed[:5]
 
 
+def test_a_count_and_an_average_read_a_long_tables_summary_lines_as_well_as_without():
+    """Fresh dev, 2026-12-16 (A9, the loading's group question): a long table's key column states some values as
+    summaries of its others, and the compiler prints their lines. "How many health indicator records in the dataset
+    are Prevention Agenda indicators" counts the "Statewide" lines beside the counties (FD-0342: right before A9
+    printed them, wrong after; FD-0343's average and FD-0349's count alike), while "how many calendar quarters had a
+    feed value of at least $12" counts no annual line (FD-0432: wrong before, right after). Both questions are one form
+    on one profile of table: only the question tells them apart. So a count and an average are listed twice where the
+    table states summary lines and the conditions keep some, each read-as saying which (Agg.summaries); the choice
+    picks. A total, a lowest or a highest reads the data lines alone; a reading whose conditions keep no summary line,
+    and a table that states none, list one reading, its read-as as before."""
+    from dataclasses import replace
+    health = [["Year", "County", "Indicator", "Prevention Agenda", "Sample Size"]]
+    for year in (2021, 2022):
+        for county, size in (("Albany", 100), ("Bronx", 200), ("Erie", 300), ("Statewide", 4000)):
+            health += [[year, county, indicator, pa, size + year % 7] for indicator, pa in (("Smoking", "yes"), ("Obesity", "no"), ("Asthma", "yes"))]
+    health.append([2023, "Statewide", "Smoking", "yes", 4100])     # alone in its year: a record, as on New York's health file
+    dairy = [["Year", "Period", "Data_item", "Value"]]
+    for year in (2018, 2019, 2020):
+        values = {"Q1": 11.5, "Q2": 12.5 + year % 3, "Q3": 13.0, "Q4": 9.0}
+        dairy += [[year, period, "16-percent protein feed value", value] for period, value in values.items()]
+        dairy += [[year, "Annual", "16-percent protein feed value", 12.25]]
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Health", "rows": health}, {"name": "Dairy", "rows": dairy}]})
+    catalog = Catalog.from_model(compile_workbook(book, groups={"Health": {2: {"Statewide": 0.9}}, "Dairy": {2: {"Annual": 1.0}}}))
+    tables = RequestTables(catalog)
+    records, quarters = catalog.tables
+    assert records.stated_mask.bit_count() == 6 and quarters.stated_mask.bit_count() == 3, (records.stated_mask, quarters.stated_mask)
+    assert [word for word, _lines in records.summary_values] == ["Statewide"] and [word for word, _lines in quarters.summary_values] == ["Annual"]
+
+    def listed(program):
+        reading = Reading({name: 1.0 for name in coordinates(program, catalog.column_kind)})
+        return [scored.program for scored in Decoder(catalog).decode(reading, k=200).programs]
+
+    # FD-0342: the records in the dataset, the Statewide lines among them (17), and without them (13: the counties' and
+    # the Statewide line alone in its year, which sums up nothing beside it); the summaries are named by the value the
+    # loading held a summary, though it stands on a record too
+    pa = Agg(COUNT, None, records.id, (Equals(Col(records.id, 3), "yes"),))
+    counted = listed(pa)
+    assert pa in counted and replace(pa, summaries=True) in counted, counted[:6]
+    assert _one(_answer(pa, tables)) == 13 and _one(_answer(replace(pa, summaries=True), tables)) == 17
+    assert read_as(pa, catalog) == 'the number of lines on "Health" where Prevention Agenda is "yes", without its 4 summary lines ("Statewide")', read_as(pa, catalog)
+    assert read_as(replace(pa, summaries=True), catalog) == 'the number of lines on "Health" where Prevention Agenda is "yes", its 4 summary lines ("Statewide") among them'
+    # FD-0432, the same profile: the quarters at 12 or more (6), and the annual lines among them (9); the choice picks
+    high = Agg(COUNT, None, quarters.id, (Compare(Col(quarters.id, 3), GE, 12.0),))
+    counted = listed(high)
+    assert high in counted and replace(high, summaries=True) in counted, counted[:6]
+    assert _one(_answer(high, tables)) == 6 and _one(_answer(replace(high, summaries=True), tables)) == 9
+    assert read_as(high, catalog).endswith(', without its 3 summary lines ("Annual")') and read_as(replace(high, summaries=True), catalog).endswith(', its 3 summary lines ("Annual") among them')
+    # FD-0343: an average over every record, the Statewide lines in, cites their cells; without them, it cites none
+    size = Col(records.id, 4)
+    average = Agg(AVG, size, records.id)
+    assert replace(average, summaries=True) in listed(average)
+    plain_cells, summed_cells = cells_used(average, tables, ()), cells_used(replace(average, summaries=True), tables, ())
+    assert len(plain_cells) == 19 and len(summed_cells) == 25 and set(plain_cells) < set(summed_cells), (len(plain_cells), len(summed_cells))
+    assert abs(_one(_answer(replace(average, summaries=True), tables)) - sum(row[4] for row in health[1:]) / 25) < 1e-9
+    assert abs(_one(_answer(average, tables)) - sum(row[4] for row in health[1:] if row[1] != "Statewide" or row[0] == 2023) / 19) < 1e-9
+    # a total, a lowest and a highest too (the Accuracy review, 2026-12-16: "a SUM drops stated lines with no twin and
+    # no effect on the mark"): which lines are summaries rests on the group question alone, so each is listed both ways
+    data = [row[4] for row in health[1:] if row[1] != "Statewide" or row[0] == 2023]     # the 2023 Statewide line a record
+    every = [row[4] for row in health[1:]]
+    for function, both in ((SUM, (sum(data), sum(every))), (MAX, (max(data), max(every))), (MIN, (min(data), min(every)))):
+        figure = Agg(function, size, records.id)
+        assert replace(figure, summaries=True) in listed(figure), function
+        assert (_one(_answer(figure, tables)), _one(_answer(replace(figure, summaries=True), tables))) == both, function
+    assert read_as(Agg(SUM, size, records.id), catalog).endswith('without its 6 summary lines ("Statewide")'), read_as(Agg(SUM, size, records.id), catalog)
+    # the reading without them rests on the group question's reading of "Statewide" (0.9): it carries that probability,
+    # its twin and a figure whose conditions keep no summary line carry none
+    assert stated_probability(Agg(SUM, size, records.id), catalog) == 0.9
+    assert stated_probability(replace(Agg(SUM, size, records.id), summaries=True), catalog) == 1.0
+    assert stated_probability(Agg(SUM, size, records.id, (Equals(Col(records.id, 1), "bronx"),)), catalog) == 1.0
+    assert stated_probability(Calc(Agg(SUM, size, records.id), MINUS, Agg(COUNT, None, quarters.id)), catalog) == 0.9 * 1.0
+    # negative: conditions that keep no summary line list one reading, its read-as as before
+    bronx = Agg(COUNT, None, records.id, (Equals(Col(records.id, 1), "bronx"),))     # as the decoder holds a value: folded
+    assert bronx in listed(bronx) and replace(bronx, summaries=True) not in listed(bronx)
+    assert read_as(bronx, catalog) == 'the number of lines on "Health" where County is "Bronx"', read_as(bronx, catalog)
+    # negative: the same table where the loading holds no value a summary: every line a record, one reading
+    plain_catalog = Catalog.from_model(compile_workbook(book))
+    flat = plain_catalog.tables[0]
+    assert not flat.stated_mask and not flat.summary_values
+    flat_pa = Agg(COUNT, None, flat.id, (Equals(Col(flat.id, 3), "yes"),))
+    flat_listed = [scored.program for scored in Decoder(plain_catalog).decode(Reading({name: 1.0 for name in coordinates(flat_pa, plain_catalog.column_kind)}), k=200).programs]
+    assert flat_pa in flat_listed and not any(getattr(program, "summaries", False) for program in flat_listed)
+    assert _one(_answer(flat_pa, RequestTables(plain_catalog))) == 17 and read_as(flat_pa, plain_catalog) == 'the number of lines on "Health" where Prevention Agenda is "yes"'
+
+
+def test_a_stated_summary_is_named_by_its_value_never_by_its_label():
+    """Fresh dev FD-0351 (2026-12-16, A9): "did the observed all-cause mortality in Alabama exceed the upper bound ... week
+    ending May 13, 2017" was read on the line labelled "2017-05-13 united states predicted (weighted) all causes" once the
+    loading held United States a summary of the states: its lines were printed, and a printed line is offered and read
+    by its label (the reading call's line slot, OnLine). On a long table a stated value stands on a line of every week,
+    none of them "the line labelled United States". A stated line is named by its value, as when it was a record
+    (Equals.stated, CatalogTable.reads_as_record): a reading whose conditions keep no stated line lists what the table
+    with no summary lists, read-as for read-as; a reading naming the value reads its lines; a line a value names may be
+    a stated one (CompareLine.stated); and a total with no such condition still leaves the summary lines out (A9)."""
+    from dataclasses import replace
+    rows = [["Week", "State", "Type", "Observed Number", "Upper Bound"]]
+    for week in ("week 18", "week 19", "week 20"):
+        for kind in ("Predicted (weighted)", "Unweighted"):
+            total = 0
+            for at, state in enumerate(("Alabama", "Alaska", "Arizona", "Arkansas")):
+                observed = 900 + 37 * at + int(week[-1]) * 11 + (kind == "Unweighted") * 5
+                total += observed
+                rows.append([week, state, kind, observed, observed - 20 + at])
+            rows.append([week, "United States", kind, total + 5000, total + 4800])     # more states than listed: no sum ties
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Deaths", "rows": rows}]})
+    stated = Catalog.from_model(compile_workbook(book, groups={"Deaths": {2: {"United States": 1.0}}}))
+    plain = Catalog.from_model(compile_workbook(book))
+    table, flat = stated.tables[0], plain.tables[0]
+    assert table.stated_mask.bit_count() == 6 and not flat.stated_mask and table.id == flat.id
+    # no stated line is offered or read by its label
+    assert not TableIndex(table).printed_labels and not any(isinstance(atom.condition, OnLine) for atom in TableIndex(table).atoms)
+    week, state, kind, observed = (Col(table.id, at) for at in range(4))
+
+    def listed(program, catalog):
+        reading = Reading({name: 1.0 for name in coordinates(program, catalog.column_kind)})
+        return [scored.program for scored in Decoder(catalog).decode(reading, k=200).programs]
+
+    def keeps_stated(program) -> bool:
+        """Whether a side of the program keeps a stated line (the stated catalog's lines; the two catalogs' lines are one)."""
+        if isinstance(program, Calc):
+            return keeps_stated(program.left) or keeps_stated(program.right)
+        if isinstance(program, Check):
+            return any(keeps_stated(side) for side in (program.left, program.right) if side is not None)
+        mask = table.all_mask
+        for condition in program.where:
+            mask &= TableIndex(table).mask(condition)
+        return bool(mask & table.stated_mask)
+
+    def readings(program, catalog):
+        """The listing's read-as, of the readings whose conditions keep no stated line, in order (k past its length)."""
+        reading = Reading({name: 1.0 for name in coordinates(program, catalog.column_kind)})
+        return [read_as(found.program, catalog) for found in Decoder(catalog).decode(reading, k=5000).programs if not keeps_stated(found.program)]
+
+    # FD-0351's profile and others whose conditions keep no stated line: the listing of the table with no summary
+    alabama = (Equals(state, "alabama"), Equals(week, "week 19"), Equals(kind, "predicted (weighted)"))
+    for program in (Show(table.id, (observed,), alabama), Agg(SUM, observed, table.id, (Equals(state, "alabama"),)),
+                    Check(VERSUS, Show(table.id, (observed,), alabama), op=GT, right=Show(table.id, (Col(table.id, 4),), alabama))):
+        assert readings(program, stated) == readings(program, plain), (readings(program, stated)[:4], readings(program, plain)[:4])
+    # the United States that week: its stated line, read as the record it was
+    us = (Equals(state, "united states"), Equals(week, "week 19"), Equals(kind, "predicted (weighted)"))
+    wanted = {replace(condition, stated=True) if condition.column == state else condition for condition in us}
+    flagged = next((found for found in listed(Show(table.id, (observed,), us), stated) if isinstance(found, Show) and found.shown == (observed,) and set(found.where) == wanted), None)
+    assert flagged is not None
+    us_figure = sum(900 + 37 * at + 9 * 11 for at in range(4)) + 5000
+    assert _one(_answer(flagged, RequestTables(stated))) == us_figure == _one(_answer(Show(table.id, (observed,), us), RequestTables(plain)))
+    assert read_as(flagged, stated) == read_as(replace(flagged, where=tuple(replace(condition, stated=False) for condition in flagged.where)), plain)
+    # negative: a week's total over the states leaves its United States line out, as A9 reads it
+    week_total = Agg(SUM, observed, table.id, (Equals(week, "week 19"), Equals(kind, "predicted (weighted)")))
+    assert _one(_answer(week_total, RequestTables(stated))) == us_figure - 5000 and _one(_answer(week_total, RequestTables(plain))) == 2 * us_figure - 5000
+    # a line a value names, where that value is stated on one line ("the states below the United States", one week)
+    # (rates, as a one-year county sheet writes them: on five lines a column of whole numbers is read as a code)
+    one = workbook_from_json({"name": "book", "tabs": [{"name": "Deaths", "rows": [rows[0], *[[*row[:3], row[3] / 10 + 0.25, row[4] / 10 + 0.25] for row in rows[1:] if row[0] == "week 19" and row[2] == "Unweighted"]]}]})
+    once, once_plain = Catalog.from_model(compile_workbook(one, groups={"Deaths": {2: {"United States": 1.0}}})), Catalog.from_model(compile_workbook(one))
+    assert once.tables[0].stated_mask.bit_count() == 1
+    below = Agg(COUNT, None, table.id, (CompareLine(observed, LT, state, "united states"),))
+    found = [program for program in listed(below, once) if isinstance(program, Agg) and program.where and isinstance(program.where[0], CompareLine)]
+    assert found and found[0].where[0].stated and _one(_answer(found[0], RequestTables(once))) == 4 == _one(_answer(below, RequestTables(once_plain))), found[:2]
+
+
+
+
+def test_a_stated_line_is_stepped_past_taken_and_ranked_as_a_printed_total_is():
+    """The Accuracy review (2026-12-16, A9): fresh dev FD-0057's "the rate on the line before Alzheimer disease" read the
+    "All causes" line above it while that line was a record, and nothing once the loading held "All causes" a summary of
+    the causes: the line above was its table's first. A stated line is a printed line (role subtotal, S_KEY_STATED), so a
+    step reads the nearest DATA line (Show.step), lines taken by place are data lines (Taken) and the sheet's order ranks
+    the kept lines (LineOrder), each exactly as with a total whose figures sum its block in the same place; a record of
+    the same value is read as a record. Only a stated line leaves the label slot (CatalogTable.reads_as_record): a total
+    the arithmetic reads (2026-11-30) is still offered and read by its label."""
+    from engine.program.language import Taken
+    from engine.program.names import FIRST, HIGHEST, LAST
+    causes = ("Alzheimer disease", "Cancer", "Diabetes", "Influenza")
+
+    def book(extra):
+        rows = [["Quarter", "Cause", "Rate"]]
+        for quarter in ("2023 Q1", "2023 Q2", "2023 Q3"):
+            figures = [27.5 + 3 * at + int(quarter[-1]) for at in range(len(causes))]
+            rows += [[quarter, cause, figure] for cause, figure in zip(causes, figures)]
+            rows.append([quarter, "All causes", sum(figures) + extra])     # extra: a summary that no sum ties
+        return workbook_from_json({"name": "book", "tabs": [{"name": "Deaths", "rows": rows}]})
+
+    summed = Catalog.from_model(compile_workbook(book(0)))
+    stated = Catalog.from_model(compile_workbook(book(500), groups={"Deaths": {2: {"All causes": 1.0}}}))
+    plain = Catalog.from_model(compile_workbook(book(500)))
+    summary = 0b100001000010000     # the three "All causes" lines
+    assert summed.tables[0].stated_mask == 0 and stated.tables[0].stated_mask == summary and not plain.tables[0].stated_mask
+    assert all(catalog.tables[0].data_mask & summary == 0 for catalog in (summed, stated)) and plain.tables[0].data_mask & summary == summary
+    # the label slot: the arithmetic's totals keep their labels; a stated line has none, as a record has none
+    assert sorted(i for lines in TableIndex(summed.tables[0]).printed_labels.values() for i in lines) == [4, 9, 14]
+    assert not TableIndex(stated.tables[0]).printed_labels and not TableIndex(plain.tables[0]).printed_labels
+
+    def answers(catalog):
+        t = catalog.tables[0].id
+        quarter, cause, rate = (Col(t, at) for at in range(3))
+        tables = RequestTables(catalog)
+        return [_answer(program, tables) for program in (
+            Show(t, (rate,), (Equals(cause, "alzheimer disease"), Equals(quarter, "2023 q1")), step=BEFORE),        # FD-0057's
+            Show(t, (cause, rate), (Equals(cause, "alzheimer disease"), Equals(quarter, "2023 q2")), step=BEFORE),
+            Show(t, (cause, quarter), (Equals(cause, "influenza"), Equals(quarter, "2023 q1")), step=AFTER),
+            Agg(SUM, rate, t, (), taken=Taken(LAST, 2)),
+            Agg(COUNT, None, t, (Equals(cause, "alzheimer disease"),), taken=Taken(FIRST, 5)),
+            Rank(ENTITY_LINE, t, HIGHEST, (), LineOrder(t), (cause, quarter)))]
+
+    printed = answers(summed)
+    assert answers(stated) == printed, (answers(stated), printed)
+    assert printed == [(), (("Influenza", "37.5"),), (("Alzheimer disease", "2023 Q2"),), ((76.0,),), ((2,),), (("Influenza", "2023 Q3"),)], printed
+    assert answers(plain) == [(), (("All causes", "632"),), (("All causes", "2023 Q1"),), ((679.5,),), ((1,),), (("All causes", "2023 Q3"),)], answers(plain)
 
 def test_none_of_a_column_no_line_leaves_blank_is_zero():
     """"Are there any foods that contain no fat at all?" (DataBench dev 056_Emoji/2, 2026-12-02): read as the lines whose
@@ -3857,7 +4063,7 @@ TESTS = [
     test_the_answer_says_yes_or_no_and_a_cell_as_the_sheet_writes_it,
     test_a_date_key_groups_by_its_month_or_year_to_rank_and_break_down, test_a_date_key_groups_by_its_month_of_any_year_named_as_the_column_writes_it, test_the_most_lines_in_a_row, test_a_measures_spread_is_its_highest_less_its_lowest, test_lines_are_taken_by_where_they_stand, test_lines_taken_by_place_answer_a_question_read_as_a_list, test_a_figure_of_lines_taken_by_place, test_a_median_and_a_standard_deviation, test_a_check_compares_how_many_different_values_with_a_stated_number, test_a_number_between_two_stated_numbers, test_a_range_between_two_values_the_column_holds_scores_as_those_values, test_a_span_of_years_over_a_band_a_year, test_a_text_column_of_figures_reads_each_figure_as_a_number, test_a_figure_a_bound_mark_opens_is_no_value, test_a_score_opening_with_a_mark_gets_the_mark_as_its_own_part, test_two_columns_under_one_header_read_alike_in_its_words, test_every_column_lists_every_line, test_an_exact_number_prints_alike_from_either_emitter, test_a_workbook_reads_its_values_within_a_token_bound, test_a_listing_of_values_no_line_holds, test_a_listing_of_several_columns_gives_their_distinct_combinations, test_tied_lines_print_in_sheet_order, test_a_fused_leaf_shows_its_answer_without_the_tie_order, test_a_table_wider_than_sqlite_holds_is_read, test_a_rank_by_words_prints_the_word_counts, test_an_answer_prints_the_cell_as_the_sheet_wrote_it, test_a_column_of_prose_is_measured_by_its_words, test_several_shown_columns_cost_a_named_coordinate, test_a_stated_number_a_column_holds_reads_as_its_value, test_a_misspelled_word_reads_as_the_sheets_word, test_a_word_only_one_column_holds_says_which, test_several_columns_shown_type_the_same_however_they_stand, test_across_adds_peer_columns_of_a_line, test_the_decoder_reaches_across_when_a_word_asks, test_a_total_does_not_range_over_one_pinned_line_beside_several_lines, test_a_text_other_than, test_answer_types_place_money_quantity, test_decoder_ties_do_not_follow_sheet_order, test_a_family_adding_twice_says_so, test_a_family_of_tabs_reads_as_all_its_tabs, test_axes_are_read_by_their_kind, test_a_question_reads_the_tables_its_links_reach, test_verifier_stops_at_its_budget_of_lines, test_a_condition_search_stops_at_its_budget_of_checks, test_a_value_stands_whole_without_a_pattern_for_each_value,
     test_every_name_is_from_a_closed_list, test_forms_refuse_what_they_cannot_say, test_signs, test_printed_lines_are_read_by_label_and_never_added, test_shortest_label_first_and_unlabelled_printed_lines, test_a_column_filled_only_on_printed_lines_reads_them,
-    test_partial_value_match, test_case_and_spacing_do_not_count, test_periods, test_any_of_a_column_no_line_leaves_blank_is_not_zero, test_none_of_a_column_no_line_leaves_blank_is_zero, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_the_lines_directly_under_a_band_are_its_level, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,
+    test_partial_value_match, test_case_and_spacing_do_not_count, test_periods, test_any_of_a_column_no_line_leaves_blank_is_not_zero, test_a_count_and_an_average_read_a_long_tables_summary_lines_as_well_as_without, test_a_stated_summary_is_named_by_its_value_never_by_its_label, test_a_stated_line_is_stepped_past_taken_and_ranked_as_a_printed_total_is, test_none_of_a_column_no_line_leaves_blank_is_zero, test_blanks, test_ties_keep_every_tied_line, test_units, test_mixed_columns, test_repeated_rows, test_the_lines_directly_under_a_band_are_its_level, test_sections_nested_bands_and_the_section_shown, test_python_masks_agree_with_the_sql,
     test_calc_shapes, test_the_difference_between_two_figures_is_how_far_apart_they_are, test_rank_across_peer_columns, test_several_peer_columns_ranked, test_a_compared_column_is_named_by_the_period_that_tells_it_apart, test_columns_one_header_cell_tells_apart_are_peers_named_by_it, test_no_figure_is_taken_across_a_pair_only_its_headers_make, test_a_peer_set_the_reading_names_is_shown_side_by_side_on_one_line, test_a_cell_asked_by_its_size_is_shown_without_its_sign, test_a_figure_of_peer_columns_cell_by_cell, test_an_average_of_one_line_says_it_is_that_lines_figure, test_the_decoder_reads_peer_columns_cell_by_cell_where_the_reading_holds_the_figure, test_a_rank_keeps_as_many_as_the_question_states, test_the_decoder_proposes_how_many_a_question_states, test_a_check_says_yes_or_no, test_the_decoder_checks_only_when_the_reading_names_a_check, test_a_rank_across_columns_called_by_a_period_answers_with_a_date, test_a_rank_among_one_line_is_no_rank, test_an_average_for_each_group_needs_a_group_of_two_lines, test_a_rank_of_several_ranges_over_several_lines, test_a_check_sets_the_lines_of_one_value_against_another, test_a_check_the_reading_names_no_way_for_builds_each_way_alike, test_a_check_asks_whether_the_kept_lines_cell_is_a_text, test_a_check_compares_a_share_with_a_stated_number, test_a_check_asks_whether_there_is_any_of_a_figure, test_a_rank_among_a_choice_is_named_by_the_choices_column, test_a_choice_among_named_values, test_a_run_of_bins_from_a_named_value, test_a_choice_among_named_numbers, test_a_check_asks_what_the_top_one_is, test_a_check_asks_whether_the_top_one_is_the_same_or_compares_two_aggregates, test_a_figure_is_stated_in_a_unit_and_rounded, test_a_rank_answers_the_place_asked, test_a_rank_breaks_its_ties_in_the_order_the_question_states, test_a_section_the_other_conditions_hold_is_no_condition, test_a_check_answers_in_the_questions_own_words, test_a_read_takes_the_line_after_or_before_the_kept_one, test_new_ast_nodes_render_and_validate, test_plan_schema_holds_only_what_a_query_reads, test_perfect_readings_give_the_gold_first, test_decoder_is_deterministic_and_order_free, test_the_list_does_not_depend_on_hash_order,
     test_scores_come_in_as_data_and_nothing_else_moves_the_list, test_contributions_are_named_and_sum_to_the_score, test_intervention_a_named_coordinate_moves_the_score_by_its_weight, test_policy_prunes_values_only_where_it_says, test_conditions_stay_on_distinct_columns,
     test_a_value_of_a_few_valued_number_column_is_named, test_a_number_condition_may_be_an_equality, test_a_breakdown_gives_a_figure_for_each_group, test_amounts_in_several_currencies_are_given_per_currency, test_a_column_stating_its_currency_is_not_split_by_currency, test_a_rate_column_gives_a_percent_share_of_a_measure, test_a_share_of_lines_counts_both_sides, test_a_date_key_breaks_down_by_its_month, test_a_period_of_whole_years_tests_a_column_of_year_numbers, test_a_number_compares_with_the_line_a_value_names, test_lines_listed_before_or_after_the_line_a_value_names, test_a_rank_of_two_conditions_takes_no_line_before_or_after, test_the_decoder_breaks_down_only_when_the_reading_names_a_breakdown, test_times_read_as_numbers_in_the_sheet_and_the_question, test_a_number_compared_with_times_is_offered_in_their_seconds, test_an_ordinal_is_not_a_stated_number, test_zeros_alone_in_a_question_state_no_amount, test_words_alone_read_a_question, test_verifier_shape_and_type_evidence, test_printed_total_ties_only_under_its_exact_conditions, test_verifier_runs_the_top_programs_and_never_raises, test_a_code_python_reads_as_infinite_is_text_to_the_verifier, test_read_as_in_the_sheets_own_words,

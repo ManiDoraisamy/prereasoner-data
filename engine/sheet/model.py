@@ -119,6 +119,7 @@ class Table:
     strays: tuple[Stray, ...] = ()
     repeated_header_rows: tuple[int, ...] = ()
     block: int = 0                                # 0, or which side-by-side block of the rows
+    stated: dict[int, dict[str, float]] = field(default_factory=dict)     # {position: {value: probability}} the loading's group question holds summaries of a key column's others, where a line holding one was printed (S_KEY_STATED)
 
 
 @dataclass(slots=True)

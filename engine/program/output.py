@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 from engine.program.catalog import Catalog, CatalogTable, KIND_FAMILY
 from engine.program.index import index_of
-from engine.program.language import (Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed, answer_type_of, measure_columns)
+from engine.program.language import (Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_labels, addresses_printed, answer_type_of, measure_columns)
 from engine.program.names import (CELL_AGGREGATES, A_PERCENT, AFTER, ANY, FIRST, DEVIATION, MEDIAN, SAME, ANYWHERE, EQ, GRAIN_CALENDAR_MONTH, GRAIN_MONTH, GRAIN_YEAR, EVERY, IS, NO, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, OVER, PLUS, STARTS, SUM, TIMES, TIE_UP)
 from engine.program.scoring import ScoredProgram
 from engine.program.semantics import fold, number_text, share_forms
@@ -286,7 +286,7 @@ def read_as(program: Program, catalog: Catalog) -> str:
             head = f"the {_AGG_WORDS[program.function]} of {_measure_words(catalog, program.measure)} {place}"
         if program.magnitude:
             head = f"the size of {head}"
-        return head + (f" where {where}" if where else "") + _lone_figure(program, table) + _units_added(program, table, catalog)
+        return head + (f" where {where}" if where else "") + _summary_clause(program, table) + _lone_figure(program, table) + _units_added(program, table, catalog)
     way = "highest" if program.direction == HIGHEST else "lowest"
     if program.nth > 1:     # the place asked: "the 2nd highest", "the 3rd most lines"
         way = f"{_ORDINALS[program.nth]} {way}"
@@ -376,11 +376,26 @@ def _units_added(program: Agg, table: CatalogTable, catalog: Catalog) -> str:
 
 def _kept_mask(program: Program, table: CatalogTable, index) -> int:
     """The lines a program's conditions keep, as a mask: the lines its query reads, before any are taken by place."""
-    every_line = addresses_printed(program.where) or (isinstance(program, Show) and not program.listing) or (isinstance(getattr(program, "measure", None), Col) and program.measure.position in table.printed_only_columns)
+    every_line = addresses_printed(program.where) or (isinstance(program, Show) and not program.listing) or (isinstance(program, Agg) and program.summaries) or (isinstance(getattr(program, "measure", None), Col) and program.measure.position in table.printed_only_columns)
     mask = table.all_mask if every_line else table.data_mask
     for condition in program.where:
         mask &= index.mask(condition)
     return mask
+
+
+def _summary_clause(program: Agg, table: CatalogTable) -> str:
+    """Whether a figure reads a long table's summary lines (language.Agg summaries): where the table states
+    some and the conditions keep some, both readings are listed, and each says which, naming the values that make
+    them summaries, those on the most kept lines first ("without its 4 summary lines ("Statewide")"; "its 4 summary
+    lines ("Statewide") among them")."""
+    kept = index_of(table).summary_lines(program)
+    if not kept:
+        return ""
+    held = [(word, (lines & kept).bit_count()) for word, lines in table.summary_values if lines & kept]
+    named = [word for word, _count in sorted(held, key=lambda item: -item[1])][:3]     # those on the most kept lines first
+    count = kept.bit_count()
+    lines = f"{count} summary line{'s' if count != 1 else ''}" + (" (" + ", ".join(f'"{word}"' for word in named) + ")" if named else "")
+    return f", its {lines} among them" if program.summaries else f", without its {lines}"
 
 
 def _lone_figure(program: Agg, table: CatalogTable) -> str:
@@ -415,7 +430,7 @@ def _read_line(program: Show, table: CatalogTable, kept: list[int]) -> int | Non
         data = [i for i in range(len(table.lines)) if table.data_mask >> i & 1]
         beside = [i for i in data if i > kept[0]] if program.step == AFTER else [i for i in data if i < kept[0]][::-1]
         return beside[0] if beside else None
-    if addresses_printed(program.where):
+    if addresses_labels(program.where):
         return min(kept, key=lambda i: (len(table.label_folds[i]), i))
     return kept[0]
 

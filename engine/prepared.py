@@ -1376,7 +1376,7 @@ def connected_workbook(key, prepared, links, connection, target=None):
             return identity, held[0]
     with request_timing.span("prepare_connected"):
         catalog = connect(prepared.catalog, placed, reached)
-        connected = prepare_catalog(catalog, prepared.typed, linked_columns(placed), prepared.scales)
+        connected = prepare_catalog(catalog, prepared.typed, linked_columns(placed), prepared.scales, prepared.groups)
     _keep_workbook(identity, connected, sum(len(table.lines) * len(table.columns) for table in catalog.tables))
     return identity, connected
 

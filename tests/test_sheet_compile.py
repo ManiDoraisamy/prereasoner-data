@@ -6,6 +6,7 @@ import sys
 import tempfile
 
 from engine.sheet import compile_tab, compile_workbook, line_roles, names
+from engine.sheet.compiler import key_values
 from engine.sheet.formulas import classify
 from engine.sheet.grid import Grid
 from engine.sheet.line_facts import line_facts
@@ -357,6 +358,59 @@ def test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed():
     # one word marks every total ("Total"): it names no lines
     table = _tab(rows_of(lambda year, region, sex, ages: sum(ages.values()))).tables[0]
     assert not any(line.summed or line.section for line in table.lines)
+
+
+def test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it():
+    """A health portal's long table of rates gives each county and year's "Total" beside the age groups, and a birth
+    rate no age group breaks down under the same "Total" (regress/sets/fresh_dev, the fertility rates of 2026-12-16:
+    "the average fertility rate across age groups" and "the number of age groups at 20 or higher" took the Total among
+    them). No sum shows it: a rate's total is no sum of its groups. The workbook's loading reads which of the column's
+    values stand for several of the others (engine/program/closed.py group_records) and the compiler sets their lines
+    apart beside the lines they stand for, never to add, count or rank with them."""
+    rows = [["Year", "County", "Measure", "Age Range", "Rate"]]
+    for year in (2021, 2022, 2023):
+        for county in ("Albany", "Bronx", "Erie", "State"):
+            rates = {"15-19": 9.5 + year % 3, "20-29": 61.2 + len(county), "30-39": 80.1 + year % 5, "40+": 12.4}
+            for age, rate in rates.items():
+                rows.append([year, county, "Fertility Rate", age, rate])
+            rows.append([year, county, "Fertility Rate", "Total", 48.3 + len(county)])
+            rows.append([year, county, "Birth Rate", "Total", 10.9 + year % 4])
+    payload = tab_from_json({"name": "Sheet1", "rows": rows})
+    plain = compile_tab(payload).tables[0]
+    assert not plain.printed and len(plain.lines) == 72, "no sum shows a rate's total: every line is a record"
+    assert key_values(plain) == {2: ["Albany", "Bronx", "Erie", "State"], 4: ["15-19", "20-29", "30-39", "40+", "Total"]}, key_values(plain)
+    table = compile_tab(payload, None, {4: {"Total"}}).tables[0]
+    assert len(table.printed) == 12 and all(line.role == SUBTOTAL and names.S_KEY_STATED in line.signals and names.S_KEY_TIE not in line.signals
+                                            and line.cells[2].value == "Fertility Rate" for line in table.printed)
+    assert len(table.lines) == 60 and sum(line.cells[3].value == "Total" for line in table.lines) == 12, "a birth rate's Total stands for no line beside it: a record"
+    assert not any(line.section for line in table.lines), "a stated value names no line"
+    # two columns' values: the state's lines stand for the counties' too, the birth rate's among them
+    table = compile_tab(payload, None, {4: {"Total"}, 2: {"State"}}).tables[0]
+    assert len(table.printed) == 12 + 18 - 3 and len(table.lines) == 45, "the state's six lines a year, its fertility Total taken once"
+    assert not any(line.cells[1].value == "State" for line in table.lines)
+    # same profile, contrastive: a value the reading names that holds most of the lines names no total; a value of
+    # another column, or one the column does not hold, sets nothing apart
+    most = [["Year", "Kind", "Rate"]] + [[year, kind, 1.5 + year % 7] for year in range(2001, 2013) for kind in ("All", "All", "All", "Other")]
+    assert not compile_tab(tab_from_json({"name": "Sheet1", "rows": most}), None, {2: {"All"}}).tables[0].printed
+    assert not compile_tab(payload, None, {3: {"Total"}, 4: {"Totals"}}).tables[0].printed
+    # every line of a group holding a stated value: none stands for records beside it, and all stay records
+    alone = [["Year", "Area", "Rate"]] + [[year, area, 3.5 + year % 7 + len(area)] for year in range(2001, 2007) for area in ("North region", "South region", "State")]
+    assert not compile_tab(tab_from_json({"name": "Sheet1", "rows": alone}), None, {2: {"North region", "South region", "State"}}).tables[0].printed
+    # where the sums show the total, the arithmetic's own signal stands and its lines are taken once
+    sums = [["Year", "Region", "Sex", "Age Group", "Deaths"]]
+    for year in (2001, 2002, 2003):
+        for region in ("NYC", "Rest"):
+            for sex in ("F", "M"):
+                ages = {"0-24": year % 7 + 2, "25-44": year % 5 + 11, "45-64": year % 3 + 23, "65+": 4 + len(region)}
+                sums += [[year, region, sex, age, n] for age, n in ages.items()] + [[year, region, sex, "Total", sum(ages.values())]]
+    table = compile_tab(tab_from_json({"name": "Sheet1", "rows": sums}), None, {4: {"Total"}}).tables[0]
+    assert len(table.printed) == 12 and len(table.lines) == 48
+    assert all(names.S_KEY_TIE in line.signals and names.S_KEY_STATED not in line.signals for line in table.printed)
+    # the workbook compiles the tab its groups name with them, and takes every other tab from the model before
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Rates", "rows": rows}, {"name": "Other", "rows": most}]})
+    before = compile_workbook(book)
+    after = compile_workbook(book, None, before, {"Rates": {4: {"Total"}}})
+    assert after.tabs[1] is before.tabs[1] and len(after.tabs[0].tables[0].printed) == 12 and not before.tabs[0].tables[0].printed
 
 
 def test_a_long_tables_totals_name_the_lines_they_add():
@@ -2250,7 +2304,7 @@ TESTS = [
     test_a_spacer_column_does_not_part_labels_from_their_figures, test_statistic_lines_under_a_date_key_are_printed, test_a_repeated_block_that_differs_opens_a_section, test_a_repeat_after_a_band_keeps_the_bands_section,
     test_bands_under_a_titled_block_stand_under_its_title, test_the_lone_title_over_a_header_is_the_first_band, test_text_records_after_a_dated_title_stay_records, test_a_last_record_with_a_long_name_and_no_figure_stays_a_record, test_a_solid_block_ending_early_does_not_fill_down, test_a_sparse_comment_right_of_a_full_key_does_not_fill_down,
     test_continuation_lines_take_no_label, test_a_family_says_how_much_its_members_repeat_each_other, test_a_date_from_the_clock_is_no_as_of, test_an_unchanged_sheet_keeps_its_hash_and_its_model,
-    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
+    test_an_axis_holds_one_grain_and_no_totals, test_a_group_axis_needs_one_format, test_a_tall_merge_over_a_number_is_one_figure, test_a_name_keeps_what_the_sheet_wrote, test_published_decimals_tie_within_their_rounding, test_a_lone_label_over_a_breakdown_of_the_whole_heads_it, test_a_total_under_a_header_of_years_is_printed, test_a_header_of_codes_written_with_a_leading_zero_is_added_into_no_total, test_a_years_summary_line_adds_some_figures_and_averages_the_others, test_a_total_whose_figures_copy_other_cells_ties_its_blocks, test_running_balance_is_not_a_total, test_a_groups_subtotal_is_printed_wherever_it_stands, test_a_long_tables_total_over_the_lines_of_its_other_keys_is_printed, test_a_value_read_as_standing_for_its_columns_others_is_printed_where_no_sum_shows_it, test_a_long_tables_totals_name_the_lines_they_add, test_bands_give_sections,
     test_sparse_label_column_fills_down_and_traces_to_its_source, test_stacked_tables_split, test_repeated_header_continues_its_table, test_side_by_side_blocks_split, test_spacer_columns_do_not_split_one_table,
     test_repeated_blocks_merge_into_one_family, test_months_across_are_an_axis, test_sequence_and_group_axes, test_stray_cells_are_set_apart_by_kind, test_a_number_with_a_bracketed_aside_reads_as_its_number, test_a_column_of_one_unit_reads_as_numbers, test_hidden_lines_and_columns_are_kept_and_flagged,
     test_label_value_notes, test_tab_family_merges_with_the_tab_name_as_a_column, test_direct_markers_name_the_header, test_style_alone_never_moves_the_first_header, test_a_line_of_withheld_values_is_no_header, test_a_first_record_shaped_like_the_next_is_no_second_header_line, test_a_lone_year_after_a_gap_opens_a_section, test_a_month_under_its_headings_year_is_that_years_month, test_a_column_of_dates_written_in_digits_is_dates,

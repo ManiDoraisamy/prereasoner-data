@@ -24,6 +24,7 @@ LLMUnavailable reaches the caller: a question is not answered from a reading the
 from __future__ import annotations
 
 import contextvars
+import json
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
@@ -31,17 +32,19 @@ from engine.llm import decide
 from engine.named.chooser import PRIOR, score_candidates
 from engine.named.units import Target
 from engine.program.catalog import KIND_FAMILY, KIND_TABLE, Catalog
-from engine.program.closed import (ANSWERED, ERRED, WARNED, answer_key, choice_record, choose_answer, convert_choice, convert_record,
-                                   fused_reading, holds_record, order_record, reading_record, said_record, scale_record, table_scales, tie_record, value_set_question)
+from engine.program.closed import (ANSWERED, ERRED, WARNED, answer_key, choice_record, choose_answer, convert_choice, convert_record, group_records, group_values,
+                                   fused_reading, holds_record, order_record, reading_record, said_record, scale_record, table_scales, tie_record,
+                                   value_set_question)
 from engine.program.dates import typed_dates
 from engine.program.decoder import Decoder
+from engine.program.index import stated_probability
 from engine.program.language import Program, coordinates
 from engine.program.output import in_header_words, read_as
 from engine.program.scoring import DEFAULT_WEIGHTS
 from engine.program.stock import stock_reader, workbook_targets
 from engine.program.store import RequestTables
 from engine.program.verifier import verify
-from engine.request_timing import span
+from engine.request_timing import count, span
 from engine.sheet import compile_workbook
 from engine.sheet.names import TAB_NAME
 from engine.sheet.payload import WorkbookPayload
@@ -55,13 +58,17 @@ class Prepared:
     typed (cell text -> ISO day or month) and, for a workbook a request's links connect (engine/program/connected.py),
     the column pairs its keys link. Nothing in it belongs to one request: the request's tables are built on the
     request's database (RequestTables). scales: each table's power of ten, the unit of magnitude it writes its figures
-    in (closed.table_scales; 0 written in full), which a number the question states under a magnitude is read in."""
+    in (closed.table_scales; 0 written in full), which a number the question states under a magnitude is read in.
+    groups: {tab: {sheet column: {value: probability}}} of the key columns' values that stand for several of the others,
+    each with the group question's probability (closed.group_values), whose lines the catalog holds as printed
+    subtotals beside the lines they stand for; an answer leaving them out carries that probability."""
     catalog: Catalog
     decoder: Decoder
     targets: dict[str, tuple[list[Target], list[tuple[str, ...]]]]
     typed: dict[str, str] = field(default_factory=dict)
     linked: frozenset[tuple[str, str]] = frozenset()
     scales: dict[str, int] = field(default_factory=dict)
+    groups: dict[str, dict[int, dict[str, float]]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -97,21 +104,24 @@ class Answer:
 
 
 def prepare(workbook: WorkbookPayload) -> Prepared:
-    """A workbook ready for questions. Raises LLMUnavailable when the date-typing or the scale call fails. The scale
-    call reads the tables' titles and headers, which typing dates does not move, so it runs beside the date typing.
-    Once dates are typed, only the tabs holding a typed text are compiled again (compile_workbook's before)."""
+    """A workbook ready for questions. Raises LLMUnavailable when the date-typing, the scale or a group call fails. The
+    scale call reads the tables' titles and headers and the group calls each a key column's values (by its tab and
+    sheet column), which typing dates does not move, so they run beside the date typing. Once dates are typed and the
+    values that stand for several of their column's others are read, only the tabs holding a typed text or such a
+    column are compiled again (compile_workbook's before), once."""
     with span("program_compile"):
         model = compile_workbook(workbook)
         catalog = Catalog.from_model(model)
-    with ThreadPoolExecutor(max_workers=1) as beside:
+    with ThreadPoolExecutor(max_workers=2) as beside:
         scaled = beside.submit(contextvars.copy_context().run, scales_of, catalog)
+        grouped = beside.submit(contextvars.copy_context().run, groups_of, catalog)
         with span("decisions_dates"):
             typed = typed_dates(catalog)
-        scales = scaled.result()
-    if typed:
+        scales, groups = scaled.result(), grouped.result()
+    if typed or groups:
         with span("program_compile"):
-            catalog = Catalog.from_model(compile_workbook(workbook, typed, before=model))
-    return prepare_catalog(catalog, typed, scales=scales)
+            catalog = Catalog.from_model(compile_workbook(workbook, typed, before=model, groups=groups))
+    return prepare_catalog(catalog, typed, scales=scales, groups=groups)
 
 
 def scales_of(catalog: Catalog) -> dict[str, int]:
@@ -122,6 +132,31 @@ def scales_of(catalog: Catalog) -> dict[str, int]:
         return {}
     with span("decisions_scales"):
         return table_scales(decide(state, questions).fields, keys)
+
+
+GROUP_CALLS = 4     # group calls sent at a time
+
+
+def groups_of(catalog: Catalog) -> dict[str, dict[int, dict[str, float]]]:
+    """{tab: {sheet column: {value that stands for several of the column's others: its probability}}} (closed.group_records,
+    group_values): one Decisions call per column asked, GROUP_CALLS at a time; a column none of whose values does is
+    left out, and a workbook with no such column asks nothing. Raises LLMUnavailable."""
+    records = group_records(catalog)
+    if not records:
+        return {}
+    # one header and one value list make one request body: asked once, applied to each column (a district column on
+    # six year tabs: one call, not six)
+    bodies = {json.dumps([state, questions], sort_keys=True): (state, questions) for state, questions, _tab, _col, _keys in records}
+    with span("decisions_groups"), ThreadPoolExecutor(max_workers=min(GROUP_CALLS, len(bodies))) as pool:
+        calls = {body: pool.submit(contextvars.copy_context().run, decide, *asked) for body, asked in bodies.items()}
+        answers = {body: call.result() for body, call in calls.items()}
+    count("decisions_group_calls", len(bodies))
+    out: dict[str, dict[int, dict[str, float]]] = {}
+    for state, questions, tab, col, keys in records:
+        values = group_values(answers[json.dumps([state, questions], sort_keys=True)].fields, keys)
+        if values:
+            out.setdefault(tab, {})[col] = values
+    return out
 
 
 def family_columns(catalog: Catalog) -> frozenset[tuple[str, str]]:
@@ -151,16 +186,17 @@ def family_columns(catalog: Catalog) -> frozenset[tuple[str, str]]:
 
 
 def prepare_catalog(catalog: Catalog, typed: dict[str, str] | None = None, linked: frozenset[tuple[str, str]] = frozenset(),
-                    scales: dict[str, int] | None = None) -> Prepared:
+                    scales: dict[str, int] | None = None, groups: dict[str, dict[int, dict[str, float]]] | None = None) -> Prepared:
     """A compiled workbook's catalog ready for questions: the decoder warmed and each table's targets listed. typed: the
     text dates its compile read; linked: the column pairs its keys link (engine/program/connected.py), to which the
     pairs a family table shares with the tabs it merges are added (family_columns); scales: each table's unit of
-    magnitude (scales_of)."""
+    magnitude (scales_of); groups: the values its compile set apart as standing for several of their column's others
+    (groups_of)."""
     with span("program_prepare"):
         decoder = Decoder(catalog)
         decoder.warm()
         targets = workbook_targets(catalog)
-    return Prepared(catalog, decoder, targets, dict(typed or {}), linked | family_columns(catalog), dict(scales or {}))
+    return Prepared(catalog, decoder, targets, dict(typed or {}), linked | family_columns(catalog), dict(scales or {}), dict(groups or {}))
 
 
 def convert_target(question: str, catalog: Catalog, targets: list[str], active_sheet: str | None = None) -> str | None:
@@ -218,7 +254,9 @@ def answer(question: str, prepared: Prepared, tables: RequestTables, active_shee
             choice = decide(state, questions)
         probabilities, tokens = choice.fields["reading"], tokens + choice.tokens
     worded = tuple(in_header_words(candidate.verified.scored.program, catalog) for candidate in listed)
-    decision = choose_answer(probabilities, answers, worded, reading.fields)
+    # a reading that leaves out lines the sheet states as summaries rests on the group question's reading of them
+    rests_on = tuple(stated_probability(candidate.verified.scored.program, catalog) for candidate in listed)
+    decision = choose_answer(probabilities, answers, worded, reading.fields, rests_on)
     chosen = listed[decision.pick] if decision.pick is not None else None
     uncertain: tuple[str, ...] = ()
     if decision.kind == WARNED and decision.runner_up is not None:

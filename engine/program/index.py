@@ -7,13 +7,13 @@ from __future__ import annotations
 
 import bisect
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property
 
 import numpy as np
 
 from engine.program.catalog import CatalogTable
-from engine.program.language import SECTION, Between, Col, Compare, CompareLine, Condition, LineOrder, Contains, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, OnLine, OneOf, PercentOf, RowArithmetic, Size, condition_coordinates
+from engine.program.language import SECTION, SUMMED_IN, Agg, Between, Calc, Check, Col, Compare, CompareLine, Condition, LineOrder, Contains, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, OnLine, OneOf, PercentOf, RowArithmetic, Size, Stated, addresses_printed, condition_coordinates
 from engine.program.names import ENDS, EQ, GE, GT, LE, LT, MINUS, NE, PLUS, STARTS
 from engine.program.semantics import CURRENCY_CODES, fold
 from engine.program.spelling import SHORTEST, edits_allowed, near_spellings
@@ -285,7 +285,7 @@ class TableIndex:
                     seen_bands.add(folded)
                     out.append(self._atom(InSection(table.id, folded), _SECTION_GROUP))
         seen_labels = set()
-        for line, data, label in zip(table.lines, table.is_data, table.label_folds):
+        for line, data, label in zip(table.lines, table.reads_as_record, table.label_folds):     # a stated line as a record
             if data and label:
                 continue
             key = label or line.role
@@ -301,7 +301,7 @@ class TableIndex:
         out = [self._atom(IsNumber(Col(table.id, position)), position) for position in self.mixed_columns]
         out.extend(self._atom(IsBlank(Col(table.id, position)), position) for position in self.blank_columns)
         roles: dict[str, None] = {}
-        for line, data, label in zip(table.lines, table.is_data, table.label_folds):
+        for line, data, label in zip(table.lines, table.reads_as_record, table.label_folds):
             if not data and not label:
                 roles.setdefault(line.role, None)
         out.extend(self._atom(OnLine(table.id, "", role), _LINE_GROUP) for role in roles)
@@ -314,9 +314,42 @@ class TableIndex:
     def atom_of(self, condition: Condition, group: int) -> Atom:
         return self._atom(condition, group)
 
-    @staticmethod
-    def _atom(condition: Condition, group: int) -> Atom:
+    def _atom(self, condition: Condition, group: int) -> Atom:
+        condition = self.stated(condition)
         return Atom(condition, group, condition_coordinates(condition))
+
+    def stated(self, condition: Condition) -> Condition:
+        """The condition as it reads this table: a value of a key column the table states as a summary of its others,
+        on lines set apart (CatalogTable.stated_mask), keeps those lines (Equals.stated); a line a value names, where the
+        one line holding it is such a line, is that line (CompareLine.stated). Any other condition as it is."""
+        table = self.table
+        if not table.stated_mask:
+            return condition
+        if isinstance(condition, Equals) and isinstance(condition.value, str) and table.stated_lines(condition.column.position, condition.value):
+            return replace(condition, stated=True)
+        if isinstance(condition, OneOf) and not condition.numbers and any(table.stated_lines(condition.column.position, value) for value in condition.values):
+            return replace(condition, stated=True)
+        if isinstance(condition, CompareLine):
+            held = self.value_lines[condition.key.position].get(fold(condition.value), [])
+            if len(held) == 1 and table.stated_mask >> held[0] & 1:
+                return replace(condition, stated=True)
+        return condition
+
+    def summary_lines(self, program: Agg) -> int:
+        """The printed lines a figure reads beside its data lines when read with its summary lines
+        (language.Agg summaries): on a table whose key column states some of its values as summaries of the others
+        (CatalogTable.stated_mask), the printed lines its conditions keep. 0 on any other table, for any other figure, and
+        where the figure reads every line already (a condition on a printed line, a column only printed lines fill)."""
+        table = self.table
+        if (not table.stated_mask or program.function not in SUMMED_IN or program.cells or program.taken is not None or addresses_printed(program.where)
+                or (isinstance(program.measure, Col) and program.measure.position in table.printed_only_columns)):
+            return 0
+        kept = table.all_mask & ~table.data_mask
+        for condition in program.where:
+            kept &= self.mask(condition)
+            if not kept:
+                break
+        return kept
 
     def mask(self, condition: Condition) -> int:
         """The lines a condition keeps. The same answer as CatalogTable.condition_mask, by way of each column's distinct values: tests hold the two together."""
@@ -459,7 +492,7 @@ class TableIndex:
     def printed_labels(self) -> dict[str, list[int]]:
         """A printed line's label -> its lines; the empty label is a printed line the sheet leaves unlabelled."""
         out: dict[str, list[int]] = {}
-        for i, (data, label) in enumerate(zip(self.table.is_data, self.table.label_folds)):
+        for i, (data, label) in enumerate(zip(self.table.reads_as_record, self.table.label_folds)):     # no stated line: its value names it
             if not data:
                 out.setdefault(label, []).append(i)
         return out
@@ -596,4 +629,29 @@ class TableIndex:
                 if len(folded) <= 3 and len(held) >= 2:
                     counts[folded] = counts.get(folded, 0) + len(held)
         return tuple(sorted(counts, key=lambda mark: (-counts[mark], mark))[:5])
+
+
+def stated_probability(program, catalog) -> float:
+    """The probability of the sheet's reading a program rests on: where its conditions keep lines a long table's key
+    column states as summaries of the others (CatalogTable.stated_mask) and it reads the lines without them, what it
+    returns rests on the loading's group question, no sum showing it (2026-12-16: a near-even reading moved
+    "Statewide" out of a total with nothing shown and no effect on the mark). The product of that reading's probability
+    over the tables it reads (CatalogTable.stated_probability); 1.0 for a program reading every line its conditions
+    keep (Agg summaries, a condition naming a stated or printed line) and on a table stating none."""
+    if isinstance(program, Stated):
+        return stated_probability(program.figure, catalog)
+    if isinstance(program, Calc):
+        return stated_probability(program.left, catalog) * stated_probability(program.right, catalog)
+    if isinstance(program, Check):
+        return stated_probability(program.left, catalog) * (stated_probability(program.right, catalog) if program.right is not None else 1.0)
+    table = catalog.table(program.table)
+    if not table.stated_mask or (isinstance(program, Agg) and program.summaries) or addresses_printed(program.where):
+        return 1.0
+    index = index_of(table)
+    kept = table.stated_mask
+    for condition in program.where:
+        kept &= index.mask(condition)
+        if not kept:
+            return 1.0
+    return table.stated_probability(kept)
 

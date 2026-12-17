@@ -54,6 +54,7 @@ from engine.program.names import (OVER, SLOT_CALC_OP, SLOT_SIZE, STATED_BY_SIZE,
 from engine.program.scoring import Reading
 from engine.program.semantics import fold, number_text
 from engine.program.words import YEARS_FROM
+from engine.sheet.compiler import key_values
 from engine.sheet.names import AXIS_PERIOD, AXIS_SEQUENCE, P_DAY, P_MONTH, P_QUARTER, P_RANGE, P_YEAR, V_NUMBER
 
 W = 2.0                    # an API probability's weight on the decoder's reading
@@ -1295,6 +1296,58 @@ def table_scales(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, s
     return out
 
 
+GROUP_VALUES_MOST = 80     # a column asked which of its values stand for several of the others holds at most this many
+GROUP_HEADER_CHARS = 80
+GROUP_VALUE_CHARS = 60
+GROUP_QUESTION = ('In a table, the column "{header}" holds the values listed. Is the value {key} one of the kinds the column tells '
+                  "apart, or does it stand for several of the other values together (a total, all of them, a region over its members)?")
+GROUP_OPTIONS = {"one": "one of the kinds the column tells apart", "group": "it stands for several of the other values together"}
+
+
+def group_records(catalog: Catalog) -> list[tuple[dict, dict, str, int, dict[str, str]]]:
+    """The group calls of a workbook's loading: one (STATE, questions, tab, sheet column, question key -> value) for
+    each column a value of which may stand for several of the others on a long table (engine/sheet/compiler.py
+    key_values), of at most GROUP_VALUES_MOST values, every such column of every table; one closed question per
+    value. Two columns of one header and one value list make one request body: groups_of asks it once.
+
+    No column is left out by its place in the workbook: the first draft asked the first 16, so a question's answer
+    depended on where its tab stood (the Accuracy review, 2026-12-16). No sum shows a rate's "Total" among its age groups, or a count of distinct people's "All"
+    among its kinds, and the lines holding it were added, averaged and ranked with the lines they stand for
+    (2026-12-16); which value does is the column's own meaning, read here once, and the compiler sets its lines
+    apart (S_KEY_STATED)."""
+    out: list[tuple[dict, dict, str, int, dict[str, str]]] = []
+    for table in catalog.tables:
+        if table.kind != KIND_TABLE:
+            continue
+        columns = {column.col: column for column in table.table.columns}
+        for col, values in key_values(table.table).items():
+            if len(values) > GROUP_VALUES_MOST:
+                continue
+            header = _both_ends(columns[col].name, GROUP_HEADER_CHARS)
+            # keyed in the values' own order, not the lines': a sheet sorted another way asks the same body
+            keys = {f"v{at:02d}": value for at, value in enumerate(sorted(values, key=lambda value: (fold(value), value)))}
+            questions = {key: {"instructions": GROUP_QUESTION.format(header=header, key=key), "criteria": dict(GROUP_OPTIONS)} for key in keys}
+            out.append(({"column": header, "values": {key: _both_ends(value, GROUP_VALUE_CHARS) for key, value in keys.items()}}, questions, table.tab, col, keys))
+    return out
+
+
+def _both_ends(text: str, most: int) -> str:
+    """The text, or where it is longer than most characters its start and its end with an ellipsis between: two values
+    that differ only at their end ("Total, all ages" and "Total, all ages, both sexes") stay two values."""
+    if len(text) <= most:
+        return text
+    tail = (most - 1) // 2
+    return f"{text[:most - 1 - tail]}…{text[-tail:]}"
+
+
+def group_values(fields: Mapping[str, Mapping[str, float]], keys: Mapping[str, str]) -> dict[str, float]:
+    """{value: the API's probability that it stands for several of the others} of the asked values it holds likelier to
+    do so than to be one of the kinds. The probability is the reading's own: an answer resting on it carries it
+    (CatalogTable.stated_probability)."""
+    return {value: probabilities.get("group", 0.0) for key, value in keys.items()
+            if (probabilities := fields.get(key) or {}).get("group", 0.0) > max(probabilities.get("one", 0.0), P_FLOOR)}
+
+
 def order_record(question: str) -> tuple[dict, dict]:
     """The order call: closed questions over the question alone (no sheet is needed to read them): whether it takes
     the first or the last lines of a table as the sheet lists them ("the first venue", "the last 3 entries"), or
@@ -1531,7 +1584,7 @@ def answer_masses(probabilities: Mapping[str, float] | None, answers: Sequence[s
 
 
 def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[str], lines: Sequence[str] = (),
-                  reading: Mapping[str, Mapping[str, float]] | None = None) -> AnswerChoice:
+                  reading: Mapping[str, Mapping[str, float]] | None = None, rests_on: Sequence[float] = ()) -> AnswerChoice:
     """Per answer, not per candidate: the API spreads its probability over readings that return the same answer (a right
     answer at ranks 0, 5, 9 and 12 read 0.33, 0.28 and 0.13 on three of them), so a candidate's probability is summed over
     the listed candidates whose answer (answers[i], answer_key) is the same (answer_masses). The likeliest answer, ties to
@@ -1543,9 +1596,13 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
     too when a reading of it reads, word for word (``lines``: each listing's read-as in the sheet's own header words,
     output.in_header_words), like a reading the choice was offered of another answer (``alike``): "total Amount" on a
     sheet with two columns headed Amount read "the total of Amount" for both, 40 and 60, and the question cannot tell
-    which it means; the served reading names its column by the sheet's letter ("Amount [C]")."""
+    which it means; the served reading names its column by the sheet's letter ("Amount [C]"). rests_on: per listed
+    candidate, the probability of the sheet's reading it rests on (index.stated_probability: a figure leaving out lines
+    the loading's group question read as summaries), 1.0 where none is given; a candidate's probability is the choice's
+    times it, so a near-even reading of the sheet lowers the answer's mass and its mark, and may serve its twin."""
     from engine.program.mark import mark_features, mark_formula
-    probabilities = probabilities or {}
+    probabilities = {key: p * (rests_on[int(key[1:])] if key != NONE and int(key[1:]) < len(rests_on) else 1.0)
+                     for key, p in (probabilities or {}).items()}
     none = probabilities.get(NONE, 0.0)
     mass, first = answer_masses(probabilities, answers)
     if not mass:
@@ -1572,4 +1629,4 @@ def choose_answer(probabilities: Mapping[str, float] | None, answers: Sequence[s
 __all__ = ["ORDER_QUESTION", "order_record", "order_scores", "tie_record", "ANSWERED", "CHOOSE_K", "ERRED", "W", "WARNED",
            "AnswerChoice", "ReadingRecord", "answer_key", "answer_masses",
            "choice_record", "choose_answer", "convert_choice", "convert_record", "fused_reading", "reading_record", "said_record", "sheet_state",
-           "value_set_question", "value_set_scores", "scale_record", "table_scales"]
+           "value_set_question", "value_set_scores", "scale_record", "table_scales", "group_records", "group_values"]

@@ -192,6 +192,22 @@ def test_an_answer_worded_like_another_is_warned_never_asked_back() -> None:
     assert choose_answer({"r00": 0.9}, ["a"] + ["b"] * CHOOSE_K, far).kind == ANSWERED
 
 
+def test_a_reading_that_leaves_out_stated_summaries_carries_the_group_questions_probability() -> None:
+    """The Accuracy review, 2026-12-16, on A9: a near-even group decision moved "Statewide" out of a total with nothing
+    shown and no effect on the mark. A candidate's probability is the choice's times the probability of the sheet's
+    reading it rests on (index.stated_probability, choose_answer's rests_on): the total without the summary lines
+    rests on "Statewide" being one (0.55), its twin with them on nothing. A sure reading of the sheet (1.0) changes
+    nothing; a near-even one lowers the answer's mass and may serve the twin."""
+    _marks_on_mass()
+    probabilities = {"r00": 0.6, "r01": 0.35, NONE: 0.05}     # r00 the total without Statewide, r01 with it
+    sure = choose_answer(probabilities, ["a", "b"], (), None, (1.0, 1.0))
+    assert sure == choose_answer(probabilities, ["a", "b"]) and sure.pick == 0 and abs(sure.mass - 0.6) < 1e-12
+    near_even = choose_answer(probabilities, ["a", "b"], (), None, (0.55, 1.0))
+    assert near_even.pick == 1 and abs(near_even.mass - 0.35) < 1e-12 and near_even.runner_up == 0, near_even
+    firm = choose_answer(probabilities, ["a", "b"], (), None, (0.9, 1.0))
+    assert firm.pick == 0 and abs(firm.mass - 0.54) < 1e-12 and firm.mark < sure.mark, (firm.mass, firm.mark, sure.mark)
+
+
 def test_ties_go_to_the_earlier_listing() -> None:
     _marks_on_mass()
     choice = choose_answer({"r00": 0.25, "r01": 0.25, "r02": 0.25, "r03": 0.25}, ["a", "b", "a", "b"])
@@ -461,6 +477,136 @@ def test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in() 
     _use_fake_reader()
     prepared = _with_transport(FakeTransport(lambda name, question, state: {"g03": 0.9} if name.startswith("s") else {}), lambda: prepare(_workbook(rows)))
     assert prepared.scales == {prepared.catalog.tables[0].id: 3}
+
+def test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading() -> None:
+    """Fresh dev, 2026-12-16: a health portal's long table gives each county and year's fertility rate by the mother's
+    age range, "Total" among the ranges. A rate's total is no sum of its groups, so the compiler held every Total line
+    a record: "the average fertility rate across age groups" averaged it with them and "the number of age groups at 20
+    or higher" counted it. Which value of a column stands for several of its others is the column's meaning: the
+    loading asks it once per such column, one closed question a value, and compiles the tab again with the values
+    the API holds likelier a group than a kind, their lines printed beside the lines they stand for."""
+    from engine.program.closed import GROUP_VALUES_MOST, group_records, group_values
+    rows = [["Year", "County", "Measure", "Age Range", "Rate"]]
+    for year in (2021, 2022, 2023):
+        for county in ("Albany", "Bronx", "Erie", "Kings"):
+            rates = {"15-19": 9.5 + year % 3, "20-29": 61.2 + len(county), "30-39": 80.1 + year % 5, "40+": 12.4}
+            rows += [[year, county, "Fertility Rate", age, rate] for age, rate in rates.items()]
+            rows += [[year, county, "Fertility Rate", "Total", 48.3 + len(county)], [year, county, "Birth Rate", "Total", 10.9 + year % 4]]
+    records = group_records(_catalog(rows))
+    assert [(tab, col, list(keys.values())) for _state, _questions, tab, col, keys in records] == [
+        ("Orders", 2, ["Albany", "Bronx", "Erie", "Kings"]), ("Orders", 4, ["15-19", "20-29", "30-39", "40+", "Total"])]
+    state, questions, _tab, _col, keys = records[1]
+    assert state == {"column": "Age Range", "values": {"v00": "15-19", "v01": "20-29", "v02": "30-39", "v03": "40+", "v04": "Total"}}
+    assert list(questions) == list(keys) and all(set(question["criteria"]) == {"one", "group"} and key in question["instructions"] for key, question in questions.items())
+    assert group_values({"v04": {"group": 0.9, "one": 0.1}, "v00": {"group": 0.2, "one": 0.8}}, keys) == {"Total": 0.9}, "with its probability"
+    assert group_values({"v04": {"group": 0.5, "one": 0.5}}, keys) == {}, "as likely a kind: no group"
+    # the values are keyed in their own order, not the lines': the sheet sorted another way asks the same bodies
+    flipped = [rows[0]] + rows[:0:-1]
+    assert [(state, questions) for state, questions, *_ in group_records(_catalog(flipped))] == [(state, questions) for state, questions, *_ in records]
+    # a value past the characters shown keeps both its ends: two that differ only at their end stay two
+    long = [["Year", "Group", "Rate"]]
+    for year in (2021, 2022, 2023):
+        long += [[year, name, 5.5 + at] for at, name in enumerate(("North", "South", "East", "All regions, " + "x" * 70 + " both sexes", "All regions, " + "x" * 70 + " men only"))]
+    shown = list(group_records(_catalog(long))[0][0]["values"].values())
+    assert all(len(value) <= 60 for value in shown) and len(set(shown)) == 5, shown
+    assert any(value.endswith(" both sexes") for value in shown) and any(value.endswith(" men only") for value in shown)
+    # a column of more values than one call lists, one whose values each stand once, and a table of no numbers ask nothing
+    many = [["Code", "Kind", "Rate"]] + [[f"c{at % (GROUP_VALUES_MOST + 1):03d}", "a", 1.5 + at] for at in range(3 * (GROUP_VALUES_MOST + 1))]
+    assert group_records(_catalog(many)) == []
+    assert group_records(_catalog([["Place", "Rate"]] + [[f"place {at}", 2.5 + at] for at in range(12)])) == []
+    assert group_records(_catalog([["Place", "Kind"]] + [[f"place {at % 4}", f"kind {at % 3}"] for at in range(24)])) == []
+
+    def rule(name, question, state):
+        if "values" not in state:
+            return {}
+        return {"group": 0.97} if state["values"][name] == "Total" else {"one": 0.97}
+    _use_fake_reader()
+    transport = FakeTransport(rule)
+    prepared = _with_transport(transport, lambda: prepare(_workbook(rows)))
+    assert prepared.groups == {"Orders": {4: {"Total": 0.97}}}, prepared.groups
+    assert sum("values" in json.loads(body["input"][len("STATE:\n"):]) for body in transport.bodies) == 2, "one call a column"
+    table = prepared.catalog.tables[0].table
+    assert len(table.printed) == 12 and len(table.lines) == 60, "the fertility Totals printed; a birth rate's Total, alone in its group, a record"
+    assert all(line.cells[3].value == "Total" and line.cells[2].value == "Fertility Rate" for line in table.printed)
+    # contrastive: the API holds no value a group, and the workbook compiles as it did
+    silent = FakeTransport(lambda *a: {})
+    plain = _with_transport(silent, lambda: prepare(_workbook(rows)))
+    assert plain.groups == {} and not plain.catalog.tables[0].table.printed and len(plain.catalog.tables[0].table.lines) == 72
+    # a workbook with no such column asks no group call
+    none = FakeTransport(lambda *a: {})
+    _with_transport(none, lambda: prepare(_workbook([["Place", "Rate"]] + [[f"place {at}", 2.5 + at] for at in range(12)])))
+    assert not any("values" in json.loads(body["input"][len("STATE:\n"):]) for body in none.bodies)
+
+
+def test_every_column_is_asked_its_groups_and_one_request_once() -> None:
+    """The first draft asked the first 16 such columns of a workbook in the tables' order, so whether a question's
+    table was read depended on where its tab stood (the Accuracy review, 2026-12-16: epa's automotive trends has 34,
+    the 18 past the cap on the table its questions read). Every column is asked; two columns of one header and one
+    value list (a district column on each year's tab) make one request, asked once and applied to each. Contrast: a
+    column of the same header and other values is its own request."""
+    def tab(name, places):
+        rows = [["Year", "District", "Pupils"]]
+        for year in (2021, 2022, 2023):
+            rows += [[year, place, 100 + at + year % 7] for at, place in enumerate(places)] + [[year, "All districts", 999]]
+        return {"name": name, "rows": rows}
+
+    places = ["North", "South", "East", "West"]
+    tabs = [tab(f"y{at}", places) for at in range(18)] + [tab("other", ["Hill", "Dale", "Vale", "Glen"])]
+    workbook = workbook_from_json({"name": "book", "tabs": tabs})
+
+    def rule(name, question, state):
+        if "values" not in state:
+            return {}
+        return {"group": 0.97} if state["values"][name] == "All districts" else {"one": 0.97}
+    _use_fake_reader()
+    transport = FakeTransport(rule)
+    prepared = _with_transport(transport, lambda: prepare(workbook))
+    asked = [json.loads(body["input"][len("STATE:\n"):]) for body in transport.bodies]
+    asked = [state for state in asked if "values" in state]
+    assert len(asked) == 2, f"one request for the 18 alike columns and one for the other: {len(asked)}"
+    assert set(prepared.groups) == {f"y{at}" for at in range(18)} | {"other"}, sorted(prepared.groups)
+    assert all(held == {2: {"All districts": 0.97}} for held in prepared.groups.values()), prepared.groups
+
+
+def test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was() -> None:
+    """Fresh dev FD-0351 (2026-12-16, A9): once the loading held "United States" a summary of the states, the reading
+    call's line question offered each week's United States line by its label ("line '2017-05-13 united states predicted
+    (weighted) all causes'"), first, and a question naming Alabama was read on one. A stated line is named by its value
+    (tests/test_program.py test_a_stated_summary_is_named_by_its_value_never_by_its_label): the reading request of a
+    question naming another value is the request the table with no summary makes, field for field. Fails on the first
+    A9 draft, whose request offered the six stated lines' labels in place of the records' own."""
+    rows = [["Week Ending Date", "State", "Type", "Outcome", "Observed Number", "Upper Bound Threshold"]]
+    for week in ("2017-05-06", "2017-05-13", "2017-05-20"):
+        for kind in ("Predicted (weighted)", "Unweighted"):
+            total = 0
+            for at, state in enumerate(("Alabama", "Alaska", "Arizona", "Arkansas")):
+                observed = 900 + 37 * at + (week[-1] == "3") * 11 + (kind == "Unweighted") * 5
+                total += observed
+                rows.append([week, state, kind, "All causes", observed, observed - 20 + at])
+            rows.append([week, "United States", kind, "All causes", total + 5000, total + 4800])     # no sum ties
+    book = workbook_from_json({"name": "book", "tabs": [{"name": "Deaths", "rows": rows}]})
+    stated = Catalog.from_model(compile_workbook(book, groups={"Deaths": {2: {"United States": 1.0}}}))
+    plain = Catalog.from_model(compile_workbook(book))
+    assert stated.tables[0].stated_mask.bit_count() == 6 and not plain.tables[0].stated_mask
+    question = ("Did the observed all-cause mortality in Alabama exceed the upper bound threshold for the week ending May 13, 2017, "
+                "under the predicted weighted model?")
+    bodies = []
+    for catalog in (stated, plain):
+        record = reading_record(question, _stock_reading(question, catalog), catalog)
+        bodies.append(json.dumps({"state": record.state, "questions": record.questions}, sort_keys=True, default=str))
+    assert bodies[0] == bodies[1], json.loads(bodies[0])["questions"].get("line")
+    # a question naming the stated value: the value is still offered as a condition's value, the request the table
+    # with no summary makes (the Accuracy review: a stated value stands on stated lines alone, so it must stay among
+    # its key column's candidate values, not only be honoured in the masks)
+    question = ("What was the observed all-cause mortality in the United States for the week ending May 13, 2017, under "
+                "the predicted weighted model?")
+    offered = []
+    for catalog in (stated, plain):
+        record = reading_record(question, _stock_reading(question, catalog), catalog)
+        offered.append(json.dumps({"state": record.state, "questions": record.questions}, sort_keys=True, default=str))
+        assert "State = 'United States'" in record.questions["value"]["criteria"].values(), record.questions["value"]["criteria"]
+    assert offered[0] == offered[1]
+
 
 def test_a_figure_asked_by_its_sign_compares_with_zero() -> None:
     """Fresh dev's second round, 2026-11-29: "how many rows have a negative projected average annual percent change"
@@ -1760,6 +1906,7 @@ def test_a_texts_vector_is_computed_at_one_shape_whatever_is_read_beside_it() ->
 
 
 TESTS = [
+    test_a_reading_that_leaves_out_stated_summaries_carries_the_group_questions_probability,
     test_a_questions_texts_never_wait_behind_a_background_encoding_on_the_endpoint,
     test_every_embedding_call_sees_the_requests_deadline, test_every_embedding_call_waits_for_its_lanes_bound,
     test_a_questions_texts_go_to_the_endpoint_as_small_calls_at_once,
@@ -1772,7 +1919,7 @@ TESTS = [
     test_the_mark_not_the_choices_none_decides_an_answer_is_very_likely_wrong, test_nothing_listed_errs, test_answer_key_tells_rows_apart, test_the_hitab_grader_reads_the_gold_list_at_its_decimals, test_every_fresh_set_is_read_as_a_client_sends_its_workbooks,
     test_sheet_state_describes_every_column_with_three_examples, test_sheet_state_names_a_family_table_by_all_its_tabs, test_a_workbook_of_several_tabs_names_the_tab_in_view,
     test_reading_record_offers_each_slot_its_coordinates, test_written_day_questions_need_a_year_and_a_day_number,
-    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
+    test_a_year_written_with_letters_offers_the_ten_or_hundred_years_it_begins, test_a_sheet_without_days_or_years_asks_no_period, test_a_list_of_numbers_is_read_from_each_rows_figure, test_the_fresh_grader_takes_a_right_answer_in_the_sheets_own_form, test_the_stated_number_question_offers_the_fractions_a_share_is_compared_with, test_a_number_under_a_magnitude_is_read_at_its_size, test_a_stated_magnitude_is_read_in_the_unit_a_table_writes_its_figures_in, test_a_columns_value_that_stands_for_its_others_is_read_once_at_the_workbooks_loading, test_every_column_is_asked_its_groups_and_one_request_once, test_a_stated_summary_leaves_the_reading_request_of_a_question_naming_another_value_as_it_was, test_a_figure_asked_by_its_sign_compares_with_zero, test_a_fall_asked_by_its_size_and_a_figure_asked_as_times_another, test_the_order_call_reads_an_order_stated_for_ties, test_a_figure_asked_rounded_or_in_a_unit_is_stated_so, test_the_count_question_says_when_three_or_more_values_are_named, test_the_second_of_a_ranking_is_one_line_or_group, test_the_year_question_asks_for_a_comparison_not_the_year_of_the_rows, test_an_option_names_its_column_past_the_columns_state_lists, test_a_family_and_the_tabs_it_merges_hold_one_column, test_a_tables_section_is_offered_as_a_column_the_answer_may_show, test_a_measure_answer_names_the_peer_sets_behind_its_columns, test_two_years_a_measure_answer_reads_name_the_run_between_them, test_the_run_between_two_ends_the_question_states, test_fused_reading_reads_the_api_against_the_uniform_share_and_values_against_none,
     test_value_sets_ask_about_the_likeliest_values, test_a_question_naming_five_values_reads_them_as_one_set, test_choice_record_lists_each_candidate_with_its_answer_and_none,
     test_the_request_body_is_sorted_and_hashable, test_answer_reads_decodes_and_chooses_through_its_calls, test_said_spans_are_the_questions_own_words,
     test_said_words_join_the_reading_only_above_none, test_a_contained_word_reads_the_apis_term_for_it, test_an_either_or_is_answered_in_the_questions_words, test_an_answer_carries_one_of_four_marks_from_the_engine_alone,

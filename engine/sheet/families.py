@@ -85,6 +85,7 @@ def merge_tables(tables: list[Table], member_names: list[str], key_name: str, ba
     strays: list[Stray] = []
     axes: list[Axis] = []
     seen_axes: set[tuple[str, tuple[int, ...]]] = set()
+    stated: dict[int, dict[str, float]] = {}
     member_lines: list[Counter] = []
     for table, member in zip(tables, member_names):
         mapping: dict[int, int] = {}
@@ -103,6 +104,10 @@ def merge_tables(tables: list[Table], member_names: list[str], key_name: str, ba
         for column in table.columns:     # what a member's row total adds up, at the family's positions: the first member's stands
             if column.adds and not columns[mapping[column.position]].adds:
                 columns[mapping[column.position]].adds = tuple(mapping[position] for position in column.adds)
+        for position, values in table.stated.items():     # a member's stated values, at the family's positions, each at its least probability
+            held = stated.setdefault(mapping[position], {})
+            for value, probability in values.items():
+                held[value] = min(probability, held.get(value, probability))
         for source, target in ((table.lines, lines), (table.printed, printed)):
             for line in source:
                 cells = {0: _member_cell(line, member)}
@@ -118,7 +123,7 @@ def merge_tables(tables: list[Table], member_names: list[str], key_name: str, ba
                 axes.append(Axis(axis.kind, axis.name, key[1]))
     context = Context(tab=first.tab, titles=first.context.titles, unit=first.context.unit, unit_address=first.context.unit_address)
     merged = Table(tab=first.tab, index=first.index, name=first.name, columns=columns, lines=lines, printed=printed, header_rows=first.header_rows, first_row=first.first_row, last_row=first.last_row,
-                   context=context, axes=tuple(axes), strays=tuple(strays))
+                   context=context, axes=tuple(axes), strays=tuple(strays), stated=stated)
     overlap, twice = _overlaps(member_names, member_lines)
     return Family(name=first.name, basis=basis, members=tuple((t.tab, t.index) for t in tables), table=merged, overlap=overlap, adds_twice=twice)
 

@@ -13,7 +13,7 @@ from engine.program.names import ANYWHERE, ENDS, EQ, FIRST, GE, GT, LE, LT, NE, 
 from engine.program.semantics import cell_day, cell_fold, cell_number, cell_text, cell_written, duration_numbers, fold, is_filled
 from engine.sheet.compiler import SECTION_MARK
 from engine.sheet.model import Cell, Column, Context, Line, SheetModel, Table
-from engine.sheet.names import LABEL, NOTE, PRINTED_ROLES, RECORD, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
+from engine.sheet.names import LABEL, NOTE, PRINTED_ROLES, RECORD, S_KEY_STATED, V_DATE, V_NUMBER, V_PERIOD, V_TEXT
 
 KIND_TABLE = "table"
 KIND_FAMILY = "family"
@@ -115,6 +115,64 @@ class CatalogTable:
     @cached_property
     def all_mask(self) -> int:
         return (1 << len(self.lines)) - 1
+
+    @cached_property
+    def stated_mask(self) -> int:
+        """The printed lines a long table's key column states as summaries of its other values ("Statewide" beside the
+        counties; the compiler's S_KEY_STATED, from the loading's group question); 0 where it states none. Only on such
+        a table is a count or an average read with its summary lines as well as without (language.Agg summaries)."""
+        return _mask(i for i, line in enumerate(self.lines) if S_KEY_STATED in line.signals)
+
+    @cached_property
+    def reads_as_record(self) -> list[bool]:
+        """The lines a question names as it names records: the data lines and the stated lines. A stated line is named by
+        its value (Equals.stated, a line a CompareLine names), never by its label as a printed total is: on a long table
+        a stated value stands on a line of every year or week, none of them "the line labelled United States"
+        (fresh dev FD-0351, 2026-12-16: a question naming Alabama was read on a United States line's label)."""
+        stated = self.stated_mask
+        return [data or bool(stated >> i & 1) for i, data in enumerate(self.is_data)]
+
+    def stated_lines(self, position: int, value: str) -> int:
+        """The stated lines holding the value in the column at position, where the column is a key column the loading
+        reads and the value one it holds a summary of the others (Table.stated): a mask, 0 where none does. A stated line
+        holding the value in another column ("yes" in a flag column of the Statewide line) is no line the value names."""
+        values = self.table.stated.get(position) if self.stated_mask and position >= 0 else None
+        want = fold(value)
+        if not values or want not in {fold(held) for held in values}:
+            return 0
+        return _mask(i for i, held in enumerate(self.folds[position]) if held == want and self.stated_mask >> i & 1)
+
+    @cached_property
+    def summary_values(self) -> tuple[tuple[str, int], ...]:
+        """What makes the stated lines summaries, as the sheet writes it, each with the mask of the stated lines that
+        hold it: the value of a key column the loading holds a summary of the column's others (Table.stated: "Statewide"
+        beside the counties), in sheet order. The same value may stand on lines it sums up nothing beside, which stay
+        records. A read-as names them (output._summary_clause)."""
+        if not self.stated_mask:
+            return ()
+        found: dict[str, int] = {}
+        for position, values in sorted(self.table.stated.items()):
+            folded = {fold(value) for value in values}
+            for i, held in enumerate(self.folds[position]):
+                if self.stated_mask >> i & 1 and held in folded and self.written[position][i]:
+                    found[self.written[position][i]] = found.get(self.written[position][i], 0) | 1 << i
+        return tuple(sorted(found.items(), key=lambda item: ((item[1] & -item[1]).bit_length(), item[0])))
+
+    def stated_probability(self, lines: int) -> float:
+        """The probability that the stated lines among these (a mask) are summaries of their column's others, as the
+        loading's group question read each value they hold (Table.stated, closed.group_values): the product over the
+        distinct values, each read apart; 1.0 where the lines hold no stated value. A figure that leaves them out rests
+        on that reading (answer.stated_probabilities)."""
+        lines &= self.stated_mask
+        if not lines:
+            return 1.0
+        probability = 1.0
+        for position, values in sorted(self.table.stated.items()):
+            read = {fold(value): p for value, p in values.items()}
+            held = {self.folds[position][i] for i in range(len(self.lines)) if lines >> i & 1}
+            for value in sorted(held & read.keys()):
+                probability *= read[value]
+        return probability
 
     @cached_property
     def section_texts(self) -> list[str | None]:
@@ -320,11 +378,11 @@ class CatalogTable:
         return lines[taken.count - 1] if taken.end == FIRST else lines[-taken.count]
 
     def line_number(self, condition: CompareLine) -> float | None:
-        """The number a CompareLine compares with: its column's cell on the first data line whose key is its value; for a
-        line's place, that line's place among the lines."""
+        """The number a CompareLine compares with: its column's cell on the first data line whose key is its value, or the
+        one line holding a stated value (CompareLine.stated); for a line's place, that line's place among the lines."""
         want = fold(condition.value)
         for i, data in enumerate(self.is_data):
-            if data and self._fold_of(condition.key.position, i) == want:
+            if (data or condition.stated) and self._fold_of(condition.key.position, i) == want:
                 return float(i) if isinstance(condition.column, LineOrder) else self.numbers[condition.column.position][i]
         return None
 

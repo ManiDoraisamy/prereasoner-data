@@ -11,7 +11,7 @@ from dataclasses import fields, is_dataclass, replace
 from engine.deterministic import AnalysisPlan, lower_calculation, lower_select_query
 from engine.deterministic.lower import rows_view, shared_entries
 from engine.program.catalog import Catalog
-from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_printed, columns_of)
+from engine.program.language import (Absent, Between, LineOrder, Words, Across, Agg, Breakdown, Calc, Check, Col, Stated, OneOf, Compare, CompareColumns, CompareLine, Condition, Contains, DateOf, Equals, InPeriod, InYears, InSection, IsBlank, IsNumber, Measure, NotEquals, OnLine, PercentOf, Program, Rank, RowArithmetic, SECTION, Show, Size, addresses_labels, addresses_printed, columns_of)
 from engine.program.names import AFTER, ANY, FIRST, DEVIATION, IS, MEDIAN, SAME, ANYWHERE, AVG, COUNT, COUNT_DISTINCT, LONGEST_RUN, ENDS, ENTITY_GROUP, ENTITY_LINE, EQ, EVERY, GE, GT, HIGHEST, LE, LT, MAX, MIN, MINUS, NE, NO, OVER, PLUS, STARTS, SUM, TIMES, TIE_DOWN, TIE_UP
 from engine.program.semantics import fold as fold_text
 from engine.program.store import (LABEL, LABEL_LENGTH, LINE, LOOKUP, ONE_ROW, PEER_FOLD, PEER_NAME, PEER_NUMBER, POSITION, RATES, ROLE, SECTION_FOLD, SECTION_PATH, SECTION_TEXT,
@@ -83,7 +83,7 @@ def _condition(condition: Condition):
         table, key, named = sql_table(condition.column.table), _fold(condition.key), Literal(fold_text(condition.value), SQLType.TEXT)
         # a line's place is its line as the sheet lists it; any other side is the column's number
         figure = ColumnRef(table, LINE, SQLType.INTEGER) if isinstance(condition.column, LineOrder) else _number(condition.column)
-        anchor = ScalarSubquery(SelectQuery((SelectItem(figure, VALUE),), table, where=_where(_data_lines(condition.column.table), Comparison(key, "=", named)),
+        anchor = ScalarSubquery(SelectQuery((SelectItem(figure, VALUE),), table, where=_where(None if condition.stated else _data_lines(condition.column.table), Comparison(key, "=", named)),
                                             order_by=(OrderTerm(ColumnRef(table, LINE, SQLType.INTEGER)),), limit=1))
         other = BooleanExpr("OR", (_is_null(key), Comparison(key, "!=", named)))
         return BooleanExpr("AND", (Comparison(figure, "!=" if condition.op == NE else condition.op, anchor), other))
@@ -214,7 +214,7 @@ def _show_query(program: Show, *, scalar: bool = False) -> SelectQuery:
         return SelectQuery(select, sql_table(program.table), where=_where(_data_lines(program.table), beside),
                            order_by=(OrderTerm(line, "ASC" if after else "DESC"),), limit=1)
     order = [OrderTerm(line)]
-    if addresses_printed(program.where):
+    if addresses_labels(program.where):
         order.insert(0, OrderTerm(ColumnRef(sql_table(program.table), LABEL_LENGTH, SQLType.INTEGER)))
     return SelectQuery(select, sql_table(program.table), where=_where(*map(_condition, program.where)), order_by=tuple(order), limit=1)
 
@@ -251,7 +251,7 @@ def _agg_query(program: Agg, catalog: Catalog) -> SelectQuery:
             guard = _present(program.measure)
     if program.magnitude:
         value = Abs(value)
-    every_line = addresses_printed(program.where) or (program.measure is not None and _reads_printed(program.measure, catalog.table(table)))
+    every_line = program.summaries or addresses_printed(program.where) or (program.measure is not None and _reads_printed(program.measure, catalog.table(table)))
     cut = None
     if program.taken is not None:     # lines taken by place: each line's place against where the last of them stands
         end = catalog.table(table).taken_cut(program.where, program.taken, program.function == COUNT)
@@ -381,7 +381,7 @@ def _kept_cell(program: Show, numeric: bool) -> ScalarSubquery:
     column = program.shown[0]
     value = _number(column) if numeric and column.position != SECTION else _fold(column)
     order = [OrderTerm(ColumnRef(sql_table(program.table), LINE, SQLType.INTEGER))]
-    if addresses_printed(program.where):
+    if addresses_labels(program.where):
         order.insert(0, OrderTerm(ColumnRef(sql_table(program.table), LABEL_LENGTH, SQLType.INTEGER)))
     return ScalarSubquery(SelectQuery((SelectItem(value, VALUE),), sql_table(program.table), where=_where(*map(_condition, program.where)), order_by=tuple(order), limit=1))
 
