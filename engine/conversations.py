@@ -273,7 +273,8 @@ def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt=""
     ``source_hash``, so a question carries no rows (2026-10-02). With no ``conversation_id`` the upload
     starts a conversation. A changed source marks analyses stale and advances the dataset version; the
     existing answer remains renderable until the user explicitly recalculates it. The same sheets store
-    nothing again (``changed`` false).
+    nothing again (``changed`` false). ``stale``: whether the answer the conversation shows read older sheets than
+    these (_answer_stale), so a client learns it from the sync itself.
 
     ``key`` names the conversation by an API key's chat instead (keyed_conversation_id): the first upload of the
     chat starts it under that id, every later one is that conversation's.
@@ -288,12 +289,12 @@ def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt=""
         if not _owned(user_id, keyed):
             created = resolve_conversation(user_id, None, initial_prompt, sheets, minted_id=keyed)
             return {"conversation_id": created, "changed": True,
-                    "source_hash": source_snapshot_hash(stored_tables), "dataset_version": 1}
+                    "source_hash": source_snapshot_hash(stored_tables), "dataset_version": 1, "stale": False}
         conversation_id = keyed
     if not conversation_id:
         created = resolve_conversation(user_id, None, initial_prompt, sheets)
         return {"conversation_id": created, "changed": True,
-                "source_hash": source_snapshot_hash(stored_tables), "dataset_version": 1}
+                "source_hash": source_snapshot_hash(stored_tables), "dataset_version": 1, "stale": False}
     if not _ID_RE.match(conversation_id):
         raise NotOwned("bad conversation id")
     source_bytes = _encoded_size(stored_tables)
@@ -322,9 +323,11 @@ def sync_conversation_source(user_id, conversation_id, sheets, initial_prompt=""
                         'WHERE conversation_id = %s',
                         (json.dumps(stored_tables), source_hash, source_bytes, int(changed),
                          _expiry(user_id), conversation_id))
+            version = int(row[2] or 0) + int(changed)
+            stale = _answer_stale(cur, conversation_id, version)     # the page learns it from the sync, not a reload
             conn.commit()
             return {"conversation_id": conversation_id, "changed": changed,
-                    "source_hash": source_hash, "dataset_version": int(row[2] or 0) + int(changed)}
+                    "source_hash": source_hash, "dataset_version": version, "stale": stale}
         except Exception:
             try:
                 conn.rollback()
@@ -945,7 +948,8 @@ def get_conversation(user_id, conversation_id):
     """One conversation's opening prompt + stored tables + the last renderable snapshot (state), for
     re-opening it — after the same ownership check. Raises NotOwned if it isn't this user's conversation.
     `state` lets the client RESTORE what the user saw (turns, derived sheets, result) instead of re-running;
-    `turns` are the turns the server kept (TurnStore), which say which turns the chat holds."""
+    `turns` are the turns the server kept (TurnStore), which say which turns the chat holds; `stale` whether its
+    latest answer read older sheets than the ones it stores (_answer_stale)."""
     if not _ID_RE.match(conversation_id or ""):
         raise NotOwned("bad conversation id")
     conn = _pg()
@@ -955,17 +959,18 @@ def get_conversation(user_id, conversation_id):
                     'JOIN "chat"."user_conversation" uc ON uc.conversation_id = c.conversation_id '
                     'WHERE uc.user_id = %s AND c.conversation_id = %s', (user_id, conversation_id))
         row = cur.fetchone()
-        turns = []
+        turns, stale = [], False
         if row:
             cur.execute('UPDATE "chat"."conversation" SET last_active_at = now(), expires_at = %s '
                         'WHERE conversation_id = %s', (_expiry(user_id), conversation_id))
             turns = _turn_rows(cur, conversation_id)
+            stale = _answer_stale(cur, conversation_id, row[4])
         conn.commit()
         if not row:
             raise NotOwned("conversation not found")
         return {"conversation_id": conversation_id, "question": row[0] or "", "tables": row[1] or [],
                 "state": row[2] or None, "source_hash": row[3] or "", "dataset_version": int(row[4] or 0),
-                "turns": turns}
+                "turns": turns, "stale": stale}
     finally:
         conn.close()
 
@@ -982,16 +987,13 @@ def save_state(user_id, conversation_id, state):
             cur = conn.cursor()
             cur.execute('SELECT pg_advisory_xact_lock(hashtext(%s))',
                         (f"prereasoner-conversation-quota:{user_id}",))
-            cur.execute('SELECT c.source_bytes, c.state_bytes, c.source_hash, c.state->\'saveOrder\' FROM "chat"."conversation" c '
+            cur.execute('SELECT c.source_bytes, c.state_bytes, c.dataset_version, c.state->\'saveOrder\' FROM "chat"."conversation" c '
                         'JOIN "chat"."user_conversation" uc ON uc.conversation_id = c.conversation_id '
                         'WHERE c.conversation_id = %s AND uc.user_id = %s',
                         (conversation_id, user_id))
             owned = cur.fetchone()
             if not owned:
                 raise NotOwned("conversation not found")       # not yours OR absent
-            # Match the browser's TextEncoder(JSON.stringify(...)) quota calculation:
-            # compact UTF-8 JSON, without Python's default ASCII expansion or spaces.
-            source_hash = owned[2] if len(owned) > 2 else ""
             # Page-hide can send a newer snapshot before the earlier normal request commits.
             # Compare only within one page's writer and under the existing quota lock.
             previous = owned[3] if len(owned) > 3 else None
@@ -1004,11 +1006,12 @@ def save_state(user_id, conversation_id, state):
                 conn.commit()
                 return {"saved": conversation_id}  # a later snapshot from this page already persisted
             stored_state = dict(state) if isinstance(state, dict) else state
-            # The snapshot keeps the hash of the source its answer read; only one without a hash takes
-            # the conversation's current one. Replacing it made an answer computed before another tab's
-            # upload look current (release review, 2026-10-07).
-            if isinstance(stored_state, dict) and source_hash and not stored_state.get("sourceHash"):
-                stored_state["sourceHash"] = source_hash
+            # Whether the answer is stale is the store's own fact (_answer_stale), never a hash the snapshot
+            # carries: a page still sending one keeps it out of the store.
+            if isinstance(stored_state, dict):
+                stored_state.pop("sourceHash", None)
+            # Match the browser's TextEncoder(JSON.stringify(...)) quota calculation:
+            # compact UTF-8 JSON, without Python's default ASCII expansion or spaces.
             encoded = json.dumps(stored_state, ensure_ascii=False, separators=(",", ":"))
             state_bytes = len(encoded.encode("utf-8"))
             if state_bytes > MAX_STATE_BYTES:
@@ -1017,13 +1020,9 @@ def save_state(user_id, conversation_id, state):
             cur.execute('UPDATE "chat"."conversation" SET state = %s, state_bytes = %s, '
                         'last_active_at = now(), expires_at = %s WHERE conversation_id = %s',
                         (encoded, state_bytes, _expiry(user_id), conversation_id))
+            stale = _answer_stale(cur, conversation_id, owned[2])
             conn.commit()
-            result = {"saved": conversation_id}
-            if source_hash:
-                result["source_hash"] = source_hash
-            if isinstance(stored_state, dict) and stored_state.get("sourceHash"):
-                result["answer_hash"] = stored_state["sourceHash"]
-            return result
+            return {"saved": conversation_id, "stale": stale}
         except Exception:
             try:
                 conn.rollback()
@@ -1057,6 +1056,46 @@ def _turn_rows(cur, conversation_id) -> list[dict]:
             for row in reversed(cur.fetchall())]
 
 
+def _retry_answered(retry) -> bool:
+    """Whether a kept retry answered (its check says retried, engine/tables.py retried_check): its answer then takes
+    its turn's place in view, on every client and every reload (web/public/lib/turn-renderer.js revisedTurn)."""
+    return isinstance(retry, dict) and (retry.get("check") or {}).get("state") == "retried"
+
+
+def _answer_stale(cur, conversation_id, dataset_version) -> bool:
+    """Whether the answer the conversation shows read an older version of its sheets than the one it stores. The
+    answer shown is its last kept turn's (TurnStore, the highest seq): its kept retry's where the retry answered, else
+    the turn's own. Its workbook revision keeps the version it was computed on (begin_analysis, after the turn's own
+    dataset ops: engine/server.py applies them first), and every change of the stored sheets and every dataset op moves
+    the conversation's (sync_conversation_source, append_dataset_ops), so the store holds the fact itself. An answer
+    with no workbook (a composed answer, a chat reply, a retry saying the sheet cannot answer) read no sheet and is
+    never stale, nor is a revision that did not complete (one a refused delivery left: _withdraw). No other revision
+    decides: not a retry kept for an earlier turn that completed after the last turn's answer, nor a doubled delivery's
+    complete revision no turn names (the Accuracy review, 2026-12-17). A conversation with no kept turn (made before
+    the turn store, 2026-12-16) shows its latest completed revision's answer. The page carried a hash of the source its
+    answer read in its saved snapshot, taken from a record its tab kept across conversations, and 75 of the gate
+    account's 86 conversations held another conversation's hash, each offering "Answer is stale. Recalculate" (the
+    eleventh outside review, 2026-12-17)."""
+    cur.execute('SELECT analysis, retry FROM "chat"."conversation_turn" WHERE conversation_id = %s '
+                'ORDER BY seq DESC LIMIT 1', (conversation_id,))
+    turn = cur.fetchone()
+    if turn is None:
+        cur.execute('SELECT ar.dataset_version FROM "chat"."analysis_revision" ar '
+                    'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id '
+                    'WHERE a.conversation_id = %s AND ar.status = %s '
+                    'ORDER BY ar.completed_at DESC, ar.dataset_version DESC LIMIT 1', (conversation_id, "complete"))
+    else:
+        shown = (turn[1].get("analysis") if _retry_answered(turn[1]) else turn[0]) or {}
+        if not isinstance(shown, dict) or not _ANALYSIS_ID_RE.fullmatch(str(shown.get("analysis_id") or "")):
+            return False
+        cur.execute('SELECT ar.dataset_version FROM "chat"."analysis_revision" ar '
+                    'JOIN "chat"."analysis" a ON a.analysis_id = ar.analysis_id '
+                    'WHERE a.conversation_id = %s AND ar.analysis_id = %s AND ar.revision = %s AND ar.status = %s',
+                    (conversation_id, shown["analysis_id"], int(shown.get("revision") or 0), "complete"))
+    row = cur.fetchone()
+    return bool(row and row[0] is not None and int(row[0]) < int(dataset_version or 0))
+
+
 def _same_revision(a, b) -> bool:
     """Whether two workbook descriptors name one revision of one analysis."""
     return bool(a and b and a.get("analysis_id") == b.get("analysis_id") and int(a.get("revision") or 0) == int(b.get("revision") or 0))
@@ -1078,7 +1117,8 @@ class TurnStore:
 
     def record(self, user_id, conversation_id, key, turn) -> dict:
         """Keep one settled turn (engine/request_validation.py validate_turn_record). The same turn recorded again
-        changes nothing. Another write under a kept key replaces the turn only where it repairs a failed one that no
+        changes nothing; where a retry answered it since, it is refused as below, naming the turn and its retry, so its
+        client draws the retry's answer as a reload does. Another write under a kept key replaces the turn only where it repairs a failed one that no
         retry answered, or answers with a later revision of the analysis the kept answer (or its retry's answer)
         opened; it keeps its place and drops the retry the earlier answer had. Any other, a late failure, an older
         revision, another question under the key, is refused ({"conflict": True, "turn": the turn kept, as ``turns``
@@ -1117,17 +1157,20 @@ class TurnStore:
                         (conversation_id, key))
             row = cur.fetchone()
             if row is not None:
-                if (row[1], row[2], row[3], row[4] or None, row[5] or None) == (
-                        question, status, reply, analysis, turn.get("check")):
-                    conn.commit()
-                    return {"key": key, "seq": int(row[0]), "recorded": False}
                 # A lost acknowledgement permits a replay, never a rollback. A new question needs
                 # its own key. Only an advance beyond the effective revision may clear a retry.
                 retry = row[7] or {}
-                succeeded = (retry.get("check") or {}).get("state") == "retried"
+                succeeded = _retry_answered(retry)
+                same = (row[1], row[2], row[3], row[4] or None, row[5] or None) == (
+                    question, status, reply, analysis, turn.get("check"))
+                if same and not succeeded:
+                    conn.commit()
+                    return {"key": key, "seq": int(row[0]), "recorded": False}
+                # The same turn again after a retry answered it is told the turn kept, its retry with it: its client
+                # draws the retry's answer, as a reload does (the eleventh outside review, 2026-12-17).
                 effective = retry.get("analysis") if succeeded else row[4]
                 repaired = row[2] == "failed" and status != "failed" and not succeeded
-                if row[1] != question or not (repaired or
+                if same or row[1] != question or not (repaired or
                         (status == "answered" and _later_revision(analysis, effective))):
                     if analysis is not None and not _same_revision(analysis, row[4]) and not _same_revision(analysis, effective):
                         self._withdraw(cur, conversation_id, analysis)
@@ -1174,7 +1217,9 @@ class TurnStore:
         two runs that each created an analysis left the refused one listed beside the kept one as "<slug>_2" (the review
         of 583a6911, 2026-12-17). A revision a kept turn or retry of the conversation names is never withdrawn (a turn
         names its own run's revision, orchestrator.py settled_turn), and a revision begun on top of the refused one keeps
-        the analysis as it is."""
+        the analysis as it is. Its workbook goes with it: no one can open a failed revision (load_analysis reads complete
+        ones), and its bytes counted against the account's storage while its analysis stayed (the eleventh outside
+        review, 2026-12-17)."""
         analysis_id, revision = analysis["analysis_id"], int(analysis["revision"])
         cur.execute('SELECT 1 FROM "chat"."conversation_turn" WHERE conversation_id = %s AND ('
                     "(analysis->>'analysis_id' = %s AND (analysis->>'revision')::int = %s) OR "
@@ -1182,7 +1227,7 @@ class TurnStore:
                     (conversation_id, analysis_id, revision, analysis_id, revision))
         if cur.fetchone() is not None:
             return
-        cur.execute('UPDATE "chat"."analysis_revision" SET status = %s '
+        cur.execute('UPDATE "chat"."analysis_revision" SET status = %s, response = NULL, response_bytes = 0 '
                     'WHERE analysis_id = %s AND revision = %s AND status = %s', ("failed", analysis_id, revision, "complete"))
         cur.execute('SELECT revision, question FROM "chat"."analysis_revision" '
                     'WHERE analysis_id = %s AND status = %s ORDER BY revision DESC LIMIT 1', (analysis_id, "complete"))
@@ -1222,8 +1267,9 @@ class TurnStore:
         2026-12-17), and an answer computed before a sync another tab made must not replace a "cannot answer" given
         after it. Two answers in workbooks of different analyses (a retry of a turn whose analysis a follow-up renamed
         answers in a new analysis), which no revision orders, go by their workbooks' own records: one on the current
-        dataset version replaces one on an older; on the same version the one completed later is the later, and a tie of
-        the clock goes by analysis id and revision. Until the outside review of 417f2d07 (2026-12-17) the same version
+        dataset version replaces one on an older; on the same version, current or not, the one completed later is the
+        later, and a tie of the clock goes by analysis id and revision (the eleventh outside review, 2026-12-17: two
+        answers on the sheet before a sync were kept in the order they were saved). Until the outside review of 417f2d07 (2026-12-17) the same version
         compared the new workbook's completion with the time the kept retry was saved, so two retries completed before
         either was saved kept whichever was saved first."""
         if not _ID_RE.fullmatch(conversation_id or ""):
@@ -1264,8 +1310,8 @@ class TurnStore:
             if previous == retry:
                 conn.commit()
                 return {"key": key, "seq": int(row[0]), "recorded": False}
-            settled = (previous.get("check") or {}).get("state") == "retried"
-            updated = (retry.get("check") or {}).get("state") == "retried"
+            settled = _retry_answered(previous)
+            updated = _retry_answered(retry)
             prior = (previous.get("analysis") or row[3]) if settled else row[3]
             proposed = retry.get("analysis")
             comparable = proposed and prior and proposed.get("analysis_id") == prior.get("analysis_id")
@@ -1274,8 +1320,11 @@ class TurnStore:
             elif comparable:
                 later = _later_revision(proposed, prior)
             elif settled:
+                # By both workbooks' own records, the sheet's version first: whether the new one is on the current
+                # sheet decides only where the kept workbook is gone (the eleventh outside review, 2026-12-17: two
+                # answers on the sheet before a sync were kept in the order they were saved).
                 kept = self._revision_order(cur, conversation_id, previous["analysis"])
-                later = bool(proposed) and current and (kept is None or order > kept)
+                later = bool(proposed) and (current if kept is None else order > kept)
             else:
                 later = True
             if (settled and not updated) or not later:

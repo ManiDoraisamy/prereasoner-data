@@ -843,7 +843,7 @@ function renderRail(){
   // its history is client-side, but server-side grouping + the shareable URL still need the id threaded.
   const btn=$('chatsend'); if(btn) btn.disabled=!canFollowUp();
 }
-function writeSourceInfo(info){try{sessionStorage.setItem(SS.SOURCE_INFO,JSON.stringify(info||{}));}catch(_){}}
+function writeSourceInfo(info){try{sessionStorage.setItem(SS.SOURCE_INFO,JSON.stringify(Object.assign({},info,{cid:convId()})));}catch(_){}}
 function sourceStatusInfo(){const info=typeof currentSourceInfo==='function'?currentSourceInfo():{};if(!info.kind&&typeof sourceKind==='function')info.kind=sourceKind(SHEETS);return info;}
 function renderSourceStatus(){
   const count=$('inputcount'),button=$('syncstate');if(count)count.textContent=SHEETS.length+' sheet'+(SHEETS.length===1?'':'s');if(!button)return;
@@ -856,7 +856,7 @@ function renderSourceStatus(){
   button.className='syncstate '+cls;button.textContent=glyph;button.title=label;button.setAttribute('aria-label',label);button.disabled=disabled;
   button.onclick=disabled?null:recalc;
 }
-function markSourceAnswerCurrent(){const info=sourceStatusInfo();info.stale=false;if(info.sourceHash)info.answerHash=info.sourceHash;writeSourceInfo(info);EDITED=false;RECALCULATING=false;SOURCE_RECALC_ERROR=false;}
+function markSourceAnswerCurrent(){const info=sourceStatusInfo();info.stale=false;writeSourceInfo(info);EDITED=false;RECALCULATING=false;SOURCE_RECALC_ERROR=false;}
 function paint(){ renderTabs(); renderSheet(); renderRail(); renderSourceStatus(); }
 function fail(m,options){ FAILMSG=String(m||'something went wrong'); FAILHOME=!!(options&&options.home); STATUS='failed';if(RECALCULATING){RECALCULATING=false;SOURCE_RECALC_ERROR=true;}paint(); }
 

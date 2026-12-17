@@ -982,6 +982,73 @@ test('a settled chat answer from a Google source shows the source as current',as
   await expect(page.locator('#syncstate')).toHaveClass(/current/);
 });
 
+// One conversation's source record was read by the next one its tab opened: arriving home after a conversation (by
+// its address, by Back or by a reload) and asking, the new conversation's snapshot carried the first one's source hash,
+// and 75 of the gate account's 86 conversations offered "Answer is stale. Recalculate" when opened (the eleventh outside
+// review, 2026-12-17). The store says whether an answer is stale (engine/conversations.py _answer_stale); this fake
+// answers as it does and keeps what a page saves as the store did, a hash included. A conversation whose sheets did
+// change after its answer still says so.
+const OPENED='c_'+'e'.repeat(32), CHANGED='c_'+'f'.repeat(32);
+async function storedConversations(page){
+  const saved=new Map(), payments=[{name:'payments',data:'amount\n10'}];
+  page.on('response',async response=>{
+    if(new URL(response.url()).pathname!=='/api/conversation/sync'||!response.ok())return;
+    const sent=response.request().postDataJSON(), body=await response.json();
+    saved.set(body.conversation_id,{...(saved.get(body.conversation_id)||{}),tables:sent.tables,hash:body.source_hash});
+  });
+  await page.context().route('**/api/conversation/state',async route=>{
+    const body=route.request().postDataJSON();
+    saved.set(body.id,{...(saved.get(body.id)||{}),state:body.state});
+    await route.fulfill({json:{saved:body.id,stale:false}});
+  });
+  await page.context().route('**/api/conversation?id=*',async route=>{
+    const id=new URL(route.request().url()).searchParams.get('id'), mine=saved.get(id);
+    const stored=id===OPENED?{question:'total commission',tables:payments,source_hash:'a'.repeat(64),dataset_version:1,stale:false,
+        state:{v:3,cid:id,turns:[{q:'total commission',reply:'Your commission is 10.'}],sourceHash:'a'.repeat(64)}}
+      :id===CHANGED?{question:'total commission',tables:[{name:'payments',data:'amount\n12'}],source_hash:'d'.repeat(64),
+        dataset_version:2,stale:true,state:{v:3,cid:id,turns:[{q:'total commission',reply:'Your commission is 10.'}],sourceHash:'c'.repeat(64)}}
+      :mine&&mine.state?{question:'total amount',tables:mine.tables,source_hash:mine.hash,dataset_version:1,stale:false,state:mine.state}:null;
+    if(!stored)return route.fallback();
+    await route.fulfill({json:{conversation_id:id,turns:[],...stored}});
+  });
+  return saved;
+}
+async function reopened(page,id){
+  const fresh=await page.context().newPage();
+  await mockAuth(fresh);
+  await fresh.goto('/reason/'+id);
+  return fresh;
+}
+for(const arrival of ['address','Back','reload'])test('a conversation asked after arriving home by '+arrival+' is not stale by the one before it',async({page})=>{
+  await mockAuth(page);
+  const saved=await storedConversations(page);
+  if(arrival==='Back')await page.goto('/');
+  await page.goto('/reason/'+OPENED);
+  await expect(page.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  if(arrival==='Back')await page.goBack();
+  else await page.goto('/');
+  if(arrival==='reload')await page.reload();
+  await expect(page).toHaveURL(/\/$/);
+  await page.locator('#file').setInputFiles({name:'orders.csv',mimeType:'text/csv',buffer:Buffer.from('order_id,city,amount\n1,Paris,120\n2,Lyon,60')});
+  await expect(page.locator('#chips .nm')).toHaveText(['orders']);
+  await page.locator('#q').fill('total amount');
+  await page.getByRole('button',{name:'Ask',exact:true}).click();
+  await expect(page).toHaveURL(new RegExp(`/reason/${conversationPattern()}`));
+  await expect(page.locator('.turn-answer').last()).toHaveText('Your total is 180.');
+  await expect(page.locator('#syncstate')).not.toHaveClass(/stale/);
+  const id=new URL(page.url()).pathname.split('/').pop();
+  await expect.poll(()=>!!(saved.get(id)&&saved.get(id).state)).toBe(true);
+  const fresh=await reopened(page,id);
+  await expect(fresh.locator('.turn-answer').last()).toContainText('Your total is 180.');
+  await expect(fresh.locator('#syncstate')).toBeHidden();
+  await expect(fresh.locator('#syncstate')).not.toHaveClass(/stale/);
+  // the control: a conversation whose sheets changed after its answer, opened in its own tab, says so
+  const changed=await reopened(page,CHANGED);
+  await expect(changed.locator('.turn-answer').last()).toContainText('Your commission is 10.');
+  await expect(changed.locator('#syncstate')).toHaveClass(/stale/);
+  await expect(changed.locator('#syncstate')).toHaveAttribute('aria-label','Answer is stale. Recalculate');
+});
+
 // Owner, 2026-11-27: "never ever wait for neon to show engine's answer. Always show engine's answer immediately ... and
 // show only icons ... And the icon can change into retry loading for errors like Very likely Wrong". The engine's
 // answer and its mark are on screen at once and the question box is open; the retry of an answer served very likely

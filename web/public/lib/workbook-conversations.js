@@ -26,9 +26,12 @@ function sourceKind(tables){
   if(kinds.some(k=>k==='excel'||k==='xlsx'))return 'excel';
   return kinds.some(Boolean)?kinds.find(Boolean):'upload';
 }
+// The source record names its conversation, and whether its answer is stale is the store's word (the response's
+// `stale`: engine/conversations.py _answer_stale). The record held hashes the tab kept across conversations: arriving
+// home after one and asking, the next one's snapshot carried the first one's hash, and 75 of the gate account's 86
+// conversations offered "Answer is stale. Recalculate" (the eleventh outside review, 2026-12-17).
 function conversationSourceFields(j){
-  const info={kind:sourceKind(j.tables),sourceHash:j.source_hash||'',answerHash:(j.state&&j.state.sourceHash)||'',datasetVersion:j.dataset_version||0};
-  info.stale=!!(info.sourceHash&&info.answerHash&&info.sourceHash!==info.answerHash);
+  const info={cid:j.conversation_id,kind:sourceKind(j.tables),stale:!!j.stale};
   // A fresh fingerprint will be computed from the actual workbook after opening.
   const uploaded=j.source_hash?JSON.stringify({cid:j.conversation_id,sourceHash:j.source_hash,fingerprint:''}):null;
   return {[SS.SOURCE_INFO]:JSON.stringify(info),[SS.UPLOADED]:uploaded};
@@ -68,7 +71,7 @@ async function syncSheets(token,cid,question,fingerprint){
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.conversation_id||!j.source_hash)throw new Error(j.error||('the sheets could not be uploaded (HTTP '+r.status+')'));
   try{sessionStorage.setItem(SS.UPLOADED,JSON.stringify({cid:j.conversation_id,sourceHash:j.source_hash,fingerprint}));}catch(_){}
-  return {conversation_id:j.conversation_id,source_hash:j.source_hash};
+  return {conversation_id:j.conversation_id,source_hash:j.source_hash,stale:j.stale};
 }
 async function uploadedSource(token,question,force){
   const fingerprint=await sheetsFingerprint(),cid=convId(),last=uploadRecord();
@@ -76,9 +79,22 @@ async function uploadedSource(token,question,force){
     return {conversation_id:cid,source_hash:last.sourceHash};
   const source=await syncSheets(token,cid,question,fingerprint);
   setConversation(source.conversation_id);
-  return source;
+  storeSaysStale(source.conversation_id,source.stale);      // the sync says at once what a reload would
+  return {conversation_id:source.conversation_id,source_hash:source.source_hash};
 }
-function currentSourceInfo(){try{return JSON.parse(sessionStorage.getItem(SS.SOURCE_INFO)||'{}')||{};}catch(_){return {};}}
+// The store's word on whether conversation `cid`'s shown answer is stale (a save's, a sync's or an open's `stale`:
+// engine/conversations.py _answer_stale), kept in the page's own conversation's record: a word about another
+// conversation is not this page's, and never changes or clears its record. The page's own sign of an edit not yet
+// synced (workbook.js EDITED) stands beside it.
+function storeSaysStale(cid,stale){
+  if(typeof stale!=='boolean'||!cid||cid!==convId())return;
+  const record=currentSourceInfo(),info=record.cid===cid?record:{};
+  info.cid=cid;info.stale=stale;
+  try{sessionStorage.setItem(SS.SOURCE_INFO,JSON.stringify(info));}catch(_){}
+  if(typeof renderSourceStatus==='function')renderSourceStatus();
+}
+// A conversation reads only its own record: one another conversation of this tab wrote says nothing of it.
+function currentSourceInfo(){try{const info=JSON.parse(sessionStorage.getItem(SS.SOURCE_INFO)||'{}')||{};return info.cid&&info.cid===convId()?info:{};}catch(_){return {};}}
 // Give the live conversation a stable, shareable URL: /reason/<conversationId>. Persists the id + rewrites the
 // address bar in place (no reload) so refresh, back/forward, and copy-link all land on THIS conversation.
 function setConversation(cid){
@@ -133,7 +149,7 @@ async function openConversation(id){
 function newConversation(){
   ++conversationLoad;
   let route='/';try{const saved=sessionStorage.getItem(SS.ENTRY_ROUTE)||'/';if(/^\/(sheets|excel|csv)?\/?$/.test(saved))route=saved.replace(/\/$/,'')||'/';
-    ['pr_conversation_id','pr_orch_history','pr_conv_state',SS.Q,SS.SOURCE_INFO,SS.UPLOADED].forEach(k=>k&&sessionStorage.removeItem(k));
+    ['pr_conversation_id','pr_orch_history','pr_conv_state',SS.Q].forEach(k=>sessionStorage.removeItem(k));
   }catch(_){}
   SHEET_HANDOFF.clear(SS.TABLES).catch(()=>{}).finally(()=>{location.href=route+executionQuery();});
 }
@@ -291,10 +307,8 @@ function convSnapshot(){
     cols:(c.cols&&c.cols.length>1)?c.cols:undefined,
     rows:(c.cols&&c.cols.length>1&&c.rows)?((!c.saved||c.dirty)?c.rows.map(r=>r.slice()):c.rows.slice(0,MAX_RENDER_ROWS)):undefined,
     saved:!!c.saved, dirty:!!c.dirty, cellAI:c.cellAI}));
-  const source=currentSourceInfo();
   return {v:3, cid:convId(), turns, sheets, active:ACTIVE, history:HISTORY, refcands,
-    datasetSemantics:DS_META, viewedAnalysis:VIEWED_ANALYSIS||null, execution:EXEC||null,
-    sourceHash:source.answerHash||(!source.stale?source.sourceHash:'')||undefined};
+    datasetSemantics:DS_META, viewedAnalysis:VIEWED_ANALYSIS||null, execution:EXEC||null};
 }
 const MAX_CONVERSATION_STATE_BYTES=1024*1024;                 // must match engine.conversations.MAX_STATE_BYTES
 function conversationStateBytes(st){ return new TextEncoder().encode(JSON.stringify(st)).byteLength; }
@@ -354,14 +368,12 @@ async function sendConvStates(){
         if(stillLatestSave(full))conversationSaveError('This chat view was not saved (HTTP '+response.status+'). Your answer is still available. Download it or retry saving.');
         continue;
       }
-      // The saved answer keeps the hash of the source it read (answer_hash); it is stale when another tab
-      // has uploaded since. Marking it current with the newest hash hid that (release review, 2026-10-07).
+      // The store says whether the saved answer is stale: another tab may have uploaded since it was computed, and
+      // marking it current hid that (release review, 2026-10-07).
       const saved=await response.json();
       if(_saveUnconfirmed===body)_saveUnconfirmed=null;
       if(!stillLatestSave(full))continue;
-      if(saved.source_hash){const info=currentSourceInfo();info.sourceHash=saved.source_hash;info.answerHash=saved.answer_hash||saved.source_hash;info.stale=info.answerHash!==info.sourceHash;
-      try{sessionStorage.setItem(SS.SOURCE_INFO,JSON.stringify(info));full.sourceHash=info.answerHash;sessionStorage.setItem('pr_conv_state',JSON.stringify(full));}catch(_){}
-      if(typeof renderSourceStatus==='function')renderSourceStatus();}
+      storeSaysStale(full.cid,saved.stale);
     }catch(error){if(stillLatestSave(full))conversationSaveError('This chat view was not saved. Check your connection and retry saving.');}
   }
 }

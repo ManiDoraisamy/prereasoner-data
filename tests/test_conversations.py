@@ -112,8 +112,12 @@ def test_save_state_locks_and_replaces_only_the_previous_state_bytes():
         def execute(self, statement, params=None):
             text = str(statement)
             self.statements.append((text, params))
-            if "SELECT c.source_bytes, c.state_bytes" in text:
-                self.one = (100, 20, "a" * 64)
+            if 'SELECT analysis, retry FROM "chat"."conversation_turn"' in text:
+                self.one = None                                  # no kept turn: the latest completed revision decides
+            elif "SELECT c.source_bytes, c.state_bytes" in text:
+                self.one = (100, 20, 1)
+            elif "SELECT ar.dataset_version" in text:
+                self.one = (1,)
             elif 'FROM "chat"."analysis_revision"' in text:
                 self.one = (0,)
 
@@ -125,42 +129,158 @@ def test_save_state_locks_and_replaces_only_the_previous_state_bytes():
     cid = "c_" + "d" * 32
     with patch.object(conversations, "_pg", return_value=connection), \
             patch.object(conversations.config, "max_conversation_storage_bytes", return_value=200):
-        assert conversations.save_state("user", cid, {"ok": True}) == {
-            "saved": cid, "source_hash": "a" * 64, "answer_hash": "a" * 64}
+        assert conversations.save_state("user", cid, {"ok": True}) == {"saved": cid, "stale": False}
     assert "pg_advisory_xact_lock" in cursor.statements[0][0]
     update = next(item for item in cursor.statements if item[0].startswith('UPDATE "chat"."conversation"'))
-    assert json.loads(update[1][0])["sourceHash"] == "a" * 64
+    assert json.loads(update[1][0]) == {"ok": True}
     assert update[1][1] == len(update[1][0].encode("utf-8"))
     assert connection.commits == 1 and connection.rollbacks == 0 and connection.closed
 
 
-def test_a_saved_answer_keeps_the_source_it_read():
-    """save_state replaced a snapshot's sourceHash with the conversation's current one, so an answer computed
-    before another tab uploaded new sheets was saved, and shown, as current (release review, 2026-10-07)."""
-    class Cursor:
-        def __init__(self):
-            self.statements = []
-            self.one = None
+class _StaleStore:
+    """The store as _answer_stale reads it: the conversation's dataset version and stored source hash, its kept turns
+    in the order they settled (each its workbook descriptor and kept retry) and its workbook revisions ((analysis id,
+    revision) -> (dataset version, status, order completed))."""
 
-        def execute(self, statement, params=None):
-            text = str(statement)
-            self.statements.append((text, params))
-            if "SELECT c.source_bytes, c.state_bytes" in text:
-                self.one = (100, 20, "b" * 64)               # another tab has uploaded since
-            elif 'FROM "chat"."analysis_revision"' in text:
-                self.one = (0,)
+    def __init__(self, version, turns=(), revisions=None, state=None, source_hash="b" * 64):
+        self.version, self.turns, self.revisions, self.state = version, list(turns), dict(revisions or {}), state
+        self.source_hash = source_hash
+        self.statements = []
+        self.one = None
+        self.rows = []
 
-        def fetchone(self):
-            return self.one
+    def execute(self, statement, params=None):
+        text = str(statement)
+        self.statements.append((text, params))
+        if "SELECT c.source_bytes, c.state_bytes" in text:
+            self.one = (100, 20, self.version, None)
+        elif "SELECT c.source_bytes, c.source_hash, c.dataset_version" in text:
+            self.one = (20, self.source_hash, self.version)
+        elif "SELECT c.initial_prompt" in text:
+            self.one = ("total amount", [], self.state, self.source_hash, self.version)
+        elif 'SELECT analysis, retry FROM "chat"."conversation_turn"' in text:
+            assert "ORDER BY seq DESC LIMIT 1" in text, text
+            self.one = (self.turns[-1]["analysis"], self.turns[-1].get("retry")) if self.turns else None
+        elif "SELECT ar.dataset_version" in text and "ar.revision = %s" in text:
+            _conversation, analysis_id, revision, status = params
+            held = self.revisions.get((analysis_id, revision))
+            self.one = (held[0],) if held and held[1] == status else None
+        elif "SELECT ar.dataset_version" in text:
+            assert "ORDER BY ar.completed_at DESC" in text and params[-1] == "complete", (text, params)
+            done = [held for held in self.revisions.values() if held[1] == "complete"]
+            self.one = (max(done, key=lambda held: held[2])[0],) if done else None
+        elif 'FROM "chat"."analysis_revision"' in text or "SUM(" in text:
+            self.one = (0,)
+        elif "conversation_turn" in text:
+            self.rows = []
 
-    cursor = Cursor()
+    def fetchone(self):
+        return self.one
+
+    def fetchall(self):
+        return self.rows
+
+
+_A, _B = "a_" + "1" * 32, "a_" + "2" * 32
+
+
+def _turn(analysis, retry=None):
+    return {"analysis": analysis, "retry": retry}
+
+
+def _revision(analysis_id, revision):
+    return {"analysis_id": analysis_id, "revision": revision}
+
+
+def _retried(analysis, answerable=True):
+    check = {"state": "retried"} if answerable else {"state": "retried", "answerable": False}
+    return {"reply": "180", "analysis": analysis, "check": check}
+
+
+# (case, the conversation's dataset version, its kept turns, its revisions, whether the answer shown is stale)
+_DONE = "complete"
+_STALE_CASES = [
+    ("the shown answer read the sheets the conversation stores", 1, [_turn(_revision(_A, 1))], {(_A, 1): (1, _DONE, 1)}, False),
+    # another tab uploaded new sheets after the answer (release review, 2026-10-07)
+    ("the sheets changed after the shown answer", 2, [_turn(_revision(_A, 1))], {(_A, 1): (1, _DONE, 1)}, True),
+    ("no answer yet", 1, [], {}, False),
+    # the latest completed revision is the earlier turn's retry, on the sheets before the edit: it does not decide
+    ("a retry kept for an earlier turn, completed after the last turn's answer", 2,
+     [_turn(_revision(_A, 1), _retried(_revision(_A, 2))), _turn(_revision(_B, 1))],
+     {(_A, 1): (1, _DONE, 1), (_B, 1): (2, _DONE, 2), (_A, 2): (1, _DONE, 3)}, False),
+    ("the last turn's kept retry read the stored sheets", 2, [_turn(_revision(_A, 1), _retried(_revision(_A, 2)))],
+     {(_A, 1): (1, _DONE, 1), (_A, 2): (2, _DONE, 2)}, False),
+    ("the last turn's kept retry read older sheets", 2, [_turn(_revision(_A, 1), _retried(_revision(_A, 2)))],
+     {(_A, 1): (1, _DONE, 1), (_A, 2): (1, _DONE, 2)}, True),
+    ("a retry that did not answer leaves the turn's own answer in view", 2,
+     [_turn(_revision(_A, 1), {"reply": "", "check": {"state": "erred"}})], {(_A, 1): (1, _DONE, 1)}, True),
+    ("a retry saying the sheet cannot answer shows no workbook", 2, [_turn(_revision(_A, 1), _retried(None, answerable=False))],
+     {(_A, 1): (1, _DONE, 1)}, False),
+    # a doubled delivery: the first run began before an edit and completed after the kept second run
+    ("a doubled delivery's complete revision no turn names", 2, [_turn(_revision(_A, 2))],
+     {(_A, 2): (2, _DONE, 1), (_A, 1): (1, _DONE, 2)}, False),
+    ("the last turn composed, with no workbook, after an edit", 2, [_turn(_revision(_A, 1)), _turn(None)], {(_A, 1): (1, _DONE, 1)}, False),
+    ("the shown revision withdrawn by a refused delivery", 2, [_turn(_revision(_A, 2))],
+     {(_A, 1): (1, _DONE, 1), (_A, 2): (1, "failed", 2)}, False),
+    # the turn's dataset op moved the version before its run began (engine/server.py applies the ops first)
+    ("a dataset op made in the last turn", 2, [_turn(_revision(_A, 1)), _turn(_revision(_A, 2))],
+     {(_A, 1): (1, _DONE, 1), (_A, 2): (2, _DONE, 2)}, False),
+    ("Recalculate: the last question asked again on the stored sheets", 3, [_turn(_revision(_A, 1)), _turn(_revision(_A, 2))],
+     {(_A, 1): (1, _DONE, 1), (_A, 2): (3, _DONE, 2)}, False),
+    ("a conversation from before the turn store, changed after its latest completed answer", 2, [], {(_A, 1): (1, _DONE, 1)}, True),
+    ("a conversation from before the turn store, current", 1, [], {(_A, 1): (1, _DONE, 1)}, False),
+]
+
+
+def test_the_answer_shown_is_stale_by_the_store_never_by_a_hash_the_page_sends():
+    """The page saved, with each snapshot, the hash of the source its answer read, from a record its tab kept across
+    conversations: arriving home after another conversation and asking, the new conversation's snapshot carried the
+    previous conversation's hash, and 75 of the gate account's 86 conversations offered "Answer is stale. Recalculate"
+    on opening (the eleventh outside review, 2026-12-17). Whether an answer is stale is the store's own fact, for the
+    answer the conversation shows (the last kept turn's, or its kept retry's where the retry answered): the version its
+    revision read against the conversation's; no other revision decides (the Accuracy review, 2026-12-17). Opening,
+    saving and syncing the same sheets each say it; a hash a page still sends is not stored, and a snapshot saved
+    with one heals on its next open with no write."""
     cid = "c_" + "d" * 32
-    with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
-            patch.object(conversations.config, "max_conversation_storage_bytes", return_value=10_000):
-        saved = conversations.save_state("user", cid, {"sourceHash": "a" * 64, "turns": []})
-    assert saved == {"saved": cid, "source_hash": "b" * 64, "answer_hash": "a" * 64}, saved
-    update = next(item for item in cursor.statements if item[0].startswith('UPDATE "chat"."conversation"'))
-    assert json.loads(update[1][0])["sourceHash"] == "a" * 64
+    leaked = {"sourceHash": "a" * 64, "turns": [{"q": "total amount"}]}
+    limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=10_000)
+    sheets = [{"name": "orders", "data": "id,amount\n1,14\n"}]
+    same = conversations.source_snapshot_hash(conversations._store_tables(sheets))
+    for case, version, turns, revisions, stale in _STALE_CASES:
+        store = _StaleStore(version, turns, revisions, state=dict(leaked))
+        with patch.object(conversations, "_pg", return_value=_Connection(store)):
+            opened = conversations.get_conversation("user", cid)
+        assert opened["stale"] is stale and opened["dataset_version"] == version, (case, opened)
+        assert not any(text.startswith("UPDATE \"chat\".\"conversation\" SET state") for text, _ in store.statements), case
+        store = _StaleStore(version, turns, revisions)
+        with patch.object(conversations, "_pg", return_value=_Connection(store)), limit:
+            saved = conversations.save_state("user", cid, dict(leaked))
+        assert saved == {"saved": cid, "stale": stale}, (case, saved)
+        update = next(item for item in store.statements if item[0].startswith('UPDATE "chat"."conversation"'))
+        assert json.loads(update[1][0]) == {"turns": [{"q": "total amount"}]}, (case, update[1][0])
+        # a sync of the same sheets changes nothing and says the same
+        store = _StaleStore(version, turns, revisions, source_hash=same)
+        with patch.object(conversations, "_pg", return_value=_Connection(store)), limit:
+            synced = conversations.sync_conversation_source("user", cid, sheets)
+        assert synced["changed"] is False and synced["stale"] is stale and synced["dataset_version"] == version, (case, synced)
+
+
+def test_a_real_edit_makes_the_answer_shown_stale_in_the_syncs_own_response():
+    """A cell edited and synced: the sync's own response says the answer shown is stale, at once, with no reload
+    (get_conversation was the only one to say it); an answer that already read newer sheets than the shown one's is
+    not, and a conversation with no answer never is."""
+    cid = "c_" + "6" * 32
+    sheets = [{"name": "orders", "data": "id,amount\n1,15\n"}]
+    limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
+    for case, turns, revisions, stale in [
+        ("the shown answer read the sheets before the edit", [_turn(_revision(_A, 1))], {(_A, 1): (1, _DONE, 1)}, True),
+        ("no answer yet", [], {}, False),
+        ("the last turn composed, with no workbook", [_turn(None)], {}, False),
+    ]:
+        store = _StaleStore(1, turns, revisions, source_hash="0" * 64)
+        with patch.object(conversations, "_pg", return_value=_Connection(store)), limit:
+            synced = conversations.sync_conversation_source("user", cid, sheets)
+        assert synced["changed"] is True and synced["dataset_version"] == 2 and synced["stale"] is stale, (case, synced)
 
 
 def test_a_late_save_cannot_replace_the_same_pages_newer_turn():
@@ -171,7 +291,9 @@ def test_a_late_save_cannot_replace_the_same_pages_newer_turn():
 
         def execute(self, statement, params=None):
             self.statements.append(str(statement))
-            if "SELECT c.source_bytes, c.state_bytes" in str(statement):
+            if 'SELECT analysis, retry FROM "chat"."conversation_turn"' in str(statement):
+                self.one = None                                  # no kept turn
+            elif "SELECT c.source_bytes, c.state_bytes" in str(statement):
                 assert "c.state->'saveOrder'" in statement
                 self.one = (100, 20, "", {"writer": "page-a", "sequence": 2})
             else:
@@ -189,7 +311,7 @@ def test_a_late_save_cannot_replace_the_same_pages_newer_turn():
         with patch.object(conversations, "_pg", return_value=conn), patch.object(
                 conversations.config, "max_conversation_storage_bytes", return_value=10000):
             saved = conversations.save_state("user", cid, {"saveOrder": order, "turns": [{"q": "one"}]})
-        assert saved == {"saved": cid} and conn.commits == 1
+        assert saved == ({"saved": cid, "stale": False} if writes else {"saved": cid}) and conn.commits == 1
         assert "pg_advisory_xact_lock" in cur.statements[0]
         assert any(sql.startswith("UPDATE ") for sql in cur.statements) == writes, cur.statements
 
@@ -318,8 +440,12 @@ def test_source_sync_keeps_the_answer_but_marks_changed_data_stale():
         def execute(self, statement, params=None):
             text = str(statement)
             self.statements.append((text, params))
-            if "SELECT c.source_bytes, c.source_hash, c.dataset_version" in text:
+            if 'SELECT analysis, retry FROM "chat"."conversation_turn"' in text:
+                self.one = None                                  # no kept turn, and no completed revision below
+            elif "SELECT c.source_bytes, c.source_hash, c.dataset_version" in text:
                 self.one = (20, "0" * 64, 7)
+            elif "SELECT ar.dataset_version" in text:
+                self.one = None
             elif "SUM(c.source_bytes" in text or 'SUM(ar.response_bytes)' in text:
                 self.one = (0,)
 
@@ -334,7 +460,7 @@ def test_source_sync_keeps_the_answer_but_marks_changed_data_stale():
     with patch.object(conversations, "_pg", return_value=connection), \
             patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000):
         result = conversations.sync_conversation_source("user", cid, tables)
-    assert result["changed"] is True and result["dataset_version"] == 8
+    assert result["changed"] is True and result["dataset_version"] == 8 and result["stale"] is False
     assert any(statement.startswith('UPDATE "chat"."analysis" SET stale')
                for statement, _ in cursor.statements)
     assert not any('state =' in statement for statement, _ in cursor.statements)
@@ -419,7 +545,7 @@ def test_the_first_upload_starts_a_conversation():
     with patch.object(conversations, "resolve_conversation", resolve):
         result = conversations.sync_conversation_source("user", "", tables, "total amount")
     assert result == {"conversation_id": "c_" + "8" * 32, "changed": True,
-                      "source_hash": conversations.source_snapshot_hash(tables), "dataset_version": 1}
+                      "source_hash": conversations.source_snapshot_hash(tables), "dataset_version": 1, "stale": False}
     assert calls == [("user", None, "total amount", tables)], "the first question names the conversation"
 
 
@@ -447,7 +573,7 @@ def test_an_api_keys_chat_is_one_conversation_named_by_its_key():
             text = str(statement)
             self.statements.append(text)
             self.one = ((10, conversations.source_snapshot_hash(tables), 1) if "SELECT c.source_bytes, c.source_hash" in text
-                        else (0,))
+                        else None if 'SELECT analysis, retry FROM "chat"."conversation_turn"' in text or "SELECT ar.dataset_version" in text else (0,))
 
         def fetchone(self):
             return self.one
@@ -457,7 +583,7 @@ def test_an_api_keys_chat_is_one_conversation_named_by_its_key():
             patch.object(conversations, "_pg", return_value=_Connection(cursor)):
         again = conversations.sync_conversation_source("api:openrouter", "", tables, "and West?", key="chat:abc")
     assert again == {"conversation_id": keyed, "changed": False, "source_hash": conversations.source_snapshot_hash(tables),
-                     "dataset_version": 1}, again
+                     "dataset_version": 1, "stale": False}, again
     assert not any("analysis" in statement and "stale" in statement for statement in cursor.statements)
     try:
         conversations.sync_conversation_source("api:openrouter", keyed, tables, "", key="chat:abc")
@@ -1228,6 +1354,77 @@ def test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_ke
 
 
 
+class _WithdrawStore:
+    """The store as TurnStore._withdraw and _user_metadata_bytes read and write it: the conversation's kept turns
+    (each its workbook descriptor and kept retry) and its revisions ((analysis id, revision) -> status, question,
+    response_bytes), with fixed source, state and turn bytes."""
+
+    OTHER_BYTES = 1_000
+
+    def __init__(self, turns, revisions):
+        self.turns, self.revisions = turns, {key: dict(value) for key, value in revisions.items()}
+        self.one = None
+
+    @staticmethod
+    def _names(analysis, analysis_id, revision):
+        return isinstance(analysis, dict) and analysis.get("analysis_id") == analysis_id and int(analysis.get("revision") or 0) == revision
+
+    def execute(self, statement, params=None):
+        text = " ".join(str(statement).split())
+        self.one = None
+        if text.startswith('SELECT 1 FROM "chat"."conversation_turn"'):
+            _cid, analysis_id, revision, _again, _revision = params
+            named = any(self._names(turn["analysis"], analysis_id, revision) or self._names((turn.get("retry") or {}).get("analysis"), analysis_id, revision)
+                        for turn in self.turns)
+            self.one = (1,) if named else None
+        elif text.startswith('UPDATE "chat"."analysis_revision" SET status = %s, response = NULL, response_bytes = 0'):
+            status, analysis_id, revision, was = params
+            held = self.revisions.get((analysis_id, revision))
+            if held and held["status"] == was:
+                held.update(status=status, response_bytes=0)
+        elif text.startswith('SELECT revision, question FROM "chat"."analysis_revision"'):
+            analysis_id, status = params
+            done = sorted((key[1], held["question"]) for key, held in self.revisions.items() if key[0] == analysis_id and held["status"] == status)
+            self.one = done[-1] if done else None
+        elif "SUM(ar.response_bytes)" in text:
+            self.one = (sum(held["response_bytes"] for held in self.revisions.values()),)
+        elif "SUM(" in text:
+            self.one = (self.OTHER_BYTES,)
+
+    def fetchone(self):
+        return self.one
+
+
+def test_a_withdrawn_revision_frees_exactly_its_own_bytes_and_a_named_one_none():
+    """The eleventh outside review (2026-12-17): a doubled delivery's refused run left its revision failed but its
+    response stored, and its bytes counted against the account's 1 GiB. The refused run's revision, which no turn keeps,
+    is withdrawn with its response, and the account's stored bytes fall by exactly its response_bytes; a revision a
+    kept turn, a kept retry or a later turn's analysis names is never cleared, nor one already failed; every other
+    revision keeps its bytes (the Accuracy review, 2026-12-17)."""
+    aid = _ANALYSIS["analysis_id"]
+    revisions = {(aid, 1): {"status": "complete", "question": "total by tier", "response_bytes": 4_000},
+                 (aid, 2): {"status": "complete", "question": "total by tier", "response_bytes": 7_000},
+                 (aid, 3): {"status": "complete", "question": "and by region?", "response_bytes": 5_000},
+                 (aid, 4): {"status": "failed", "question": "total by tier", "response_bytes": 0}}
+    revision = lambda number: {**_ANALYSIS, "revision": number}
+    for case, turns, refused, freed in [
+        ("the refused run's revision no turn keeps", [{"analysis": revision(1)}], 2, 7_000),
+        ("a revision the kept turn names", [{"analysis": revision(2)}], 2, 0),
+        ("a revision the kept retry names", [{"analysis": revision(1), "retry": {"analysis": revision(2), "check": {"state": "retried"}}}], 2, 0),
+        ("a revision a later turn's analysis names", [{"analysis": revision(1)}, {"analysis": revision(3)}], 3, 0),
+        ("a revision already failed", [{"analysis": revision(1)}], 4, 0),
+    ]:
+        store = _WithdrawStore(turns, revisions)
+        before = conversations._user_metadata_bytes(store, "user")
+        conversations.TurnStore._withdraw(store, _CID, revision(refused))
+        after = conversations._user_metadata_bytes(store, "user")
+        assert before - after == freed, (case, before, after)
+        untouched = {key: held for key, held in store.revisions.items() if key != (aid, refused) or not freed}
+        assert all(held == revisions[key] for key, held in untouched.items()), (case, store.revisions)
+        if freed:
+            assert store.revisions[(aid, refused)] == {**revisions[(aid, refused)], "status": "failed", "response_bytes": 0}, case
+
+
 def test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry():
     """The row lock serializes writes, but their delivery order is not the answer's revision order. A refused write
     changes no turn; the workbook revision it names, which no turn keeps, is withdrawn (TurnStore._withdraw)."""
@@ -1252,6 +1449,20 @@ def test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry():
         if (result.get("recorded") or [text for text, _ in cursor.writes() if "conversation_turn" in text]
                 or failed != ([] if withdrawn is None else [("failed", _ANALYSIS["analysis_id"], withdrawn, "complete")])):
             errors.append(case)
+    # The eleventh outside review (2026-12-17, on PostgreSQL): the same answer delivered again after a retry answered
+    # it got the plain receipt, and its client drew the first answer where a reload draws the retry's. It is told the
+    # turn kept, its retry with it, and nothing is written or withdrawn; with no retry kept, or one that did not answer,
+    # the plain receipt as before.
+    for retry, conflict in ((newest, True), ({"reply": "cannot", "analysis": None,
+                                              "check": {"state": "retried", "answerable": False}}, True),
+                            ({"reply": "timed out", "check": {"state": "erred"}}, False), (None, False)):
+        cursor = _Scripted(_turn_rules(row=(*base[:7], retry)))
+        with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
+                patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000):
+            echo = conversations.TURNS.record("user", _CID, _KEY, answer)
+        if (echo.get("recorded") or bool(echo.get("conflict")) is not conflict or cursor.writes()
+                or (conflict and (echo["turn"]["retry"] != retry or echo["turn"]["reply"] != answer["reply"]))):
+            errors.append(("the same answer again", retry, echo))
     # A refused write naming a revision a kept turn or retry names withdraws nothing.
     cursor = _Scripted([('FROM "chat"."conversation_turn" WHERE conversation_id = %s AND (', (1,), []), *_turn_rules(row=base)])
     with patch.object(conversations, "_pg", return_value=_Connection(cursor)), \
@@ -1396,6 +1607,14 @@ def test_two_retries_in_different_analyses_keep_the_later_whichever_is_saved_fir
     before_sync = {"6": 1}
     assert saved((a, b), completed, before_sync) == a and saved((b, a), completed, before_sync) == a, \
         "an answer on the synced sheet stays, whenever the other was completed"
+    # The eleventh outside review (2026-12-17, on PostgreSQL): both completed on version 1, then another tab synced
+    # version 2 before either was saved. Saved A then B kept A, B then A kept B: the second was refused for not being on
+    # the current sheet, though neither is. Two answers on one sheet go by their own records in either order.
+    both_before_sync = {"6": 1, "9": 1}
+    assert saved((a, b), completed, both_before_sync) == b and saved((b, a), completed, both_before_sync) == b, \
+        "two answers on the sheet before a sync: the later completed, in either order"
+    assert saved((a, b), tied, both_before_sync) == saved((b, a), tied, both_before_sync), \
+        "and a tie of the clock goes the same way in either order"
 
 
 def test_a_refused_turn_names_the_turn_kept():
@@ -1414,7 +1633,7 @@ def test_a_refused_turn_names_the_turn_kept():
              "check": mark, "retry": None}
     limit = patch.object(conversations.config, "max_conversation_storage_bytes", return_value=1_000_000)
     second = {**first, "analysis_id": "a_" + "5" * 32}
-    withdrawn = ('UPDATE "chat"."analysis_revision" SET status = %s WHERE analysis_id = %s AND revision = %s AND status = %s',
+    withdrawn = ('UPDATE "chat"."analysis_revision" SET status = %s, response = NULL, response_bytes = 0 WHERE analysis_id = %s AND revision = %s AND status = %s',
                  ("failed", second["analysis_id"], 1, "complete"))
     removed = ('DELETE FROM "chat"."analysis" a WHERE a.analysis_id = %s AND a.conversation_id = %s AND NOT EXISTS '
                '(SELECT 1 FROM "chat"."analysis_revision" ar WHERE ar.analysis_id = a.analysis_id AND ar.status <> %s)',
@@ -1439,7 +1658,9 @@ def test_a_refused_turn_names_the_turn_kept():
         assert cursor.writes() == writes, (case, cursor.writes())
         assert [(text, params) for text, params in cursor.statements if text.startswith("DELETE")] == deleted, case
     # The refused run's is an earlier revision of the kept turn's analysis (the later one was kept first): it is
-    # failed, and the analysis's latest revision, the kept one's, stays (its guard names the withdrawn revision).
+    # failed, and the analysis's latest revision, the kept one's, stays (its guard names the withdrawn revision). Its
+    # workbook goes with it: the analysis stays, and the bytes of a revision no one can open counted against the
+    # account's storage (the eleventh outside review, 2026-12-17).
     kept_later = (12, question, "answered", answer, {**first, "revision": 2}, mark, 140, None)
     cursor = _Scripted([("ORDER BY revision DESC LIMIT 1", (2, question), []), *_turn_rules(row=kept_later)])
     with patch.object(conversations, "_pg", return_value=_Connection(cursor)), limit:
@@ -1448,7 +1669,7 @@ def test_a_refused_turn_names_the_turn_kept():
                                                                   "analysis": first})
     assert result["conflict"] and result["turn"]["analysis"] == {**first, "revision": 2}, result
     assert cursor.writes() == [
-        ('UPDATE "chat"."analysis_revision" SET status = %s WHERE analysis_id = %s AND revision = %s AND status = %s',
+        ('UPDATE "chat"."analysis_revision" SET status = %s, response = NULL, response_bytes = 0 WHERE analysis_id = %s AND revision = %s AND status = %s',
          ("failed", first["analysis_id"], 1, "complete")),
         ('UPDATE "chat"."analysis" SET latest_revision = %s, latest_question = %s, updated_at = now() '
          'WHERE analysis_id = %s AND latest_revision = %s', (2, question, first["analysis_id"], 1))], cursor.writes()
@@ -1466,6 +1687,7 @@ TESTS = [
     test_a_refused_turn_names_the_turn_kept,
     test_two_retries_in_different_analyses_keep_the_later_whichever_is_saved_first,
     test_a_retry_naming_an_unsaved_workbook_is_refused_and_bars_no_later_retry,
+    test_a_withdrawn_revision_frees_exactly_its_own_bytes_and_a_named_one_none,
     test_a_late_completion_cannot_replace_the_kept_answer_or_its_newer_retry,
     test_a_settled_turn_is_kept_once_under_its_key_in_the_order_turns_settled,
     test_a_retry_is_kept_beside_the_turn_it_retried_and_every_reader_sees_the_kept_turns,
@@ -1474,7 +1696,8 @@ TESTS = [
     test_a_sheet_uploaded_when_a_client_opened_is_no_chat_until_a_question_names_it,
     test_conversation_page_uses_a_stable_timestamp_and_id_cursor,
     test_save_state_locks_and_replaces_only_the_previous_state_bytes,
-    test_a_saved_answer_keeps_the_source_it_read,
+    test_the_answer_shown_is_stale_by_the_store_never_by_a_hash_the_page_sends,
+    test_a_real_edit_makes_the_answer_shown_stale_in_the_syncs_own_response,
     test_a_late_save_cannot_replace_the_same_pages_newer_turn,
     test_save_state_rejects_an_oversized_snapshot_and_rolls_back,
     test_source_snapshot_hash_is_order_independent_but_value_sensitive,

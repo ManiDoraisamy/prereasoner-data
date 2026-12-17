@@ -405,21 +405,45 @@ const checks = `
       throw new Error('an unsettled turn was saved before it finished');
     saveConvState = keepSave; renderRail = keepRender;
 
-    // A saved answer keeps the source it read. The server names the conversation's newest source and the
-    // answer's own; the answer is stale when another tab has uploaded since. It was marked current with the
-    // newest hash (release review, 2026-10-07).
-    const keepFetch = fetch, cid = 'c_' + '7'.repeat(32);
+    // The store says whether a saved answer is stale (engine/conversations.py _answer_stale): another tab may have
+    // uploaded since it was computed, and it was marked current (release review, 2026-10-07). The source record names
+    // its conversation, and one another conversation of the tab wrote says nothing of this one: the page took its
+    // hash, and 75 of the gate account's 86 conversations offered a recalculation (the eleventh outside review,
+    // 2026-12-17). The snapshot carries no hash.
+    const keepFetch = fetch, cid = 'c_' + '7'.repeat(32), elsewhere = 'c_' + '8'.repeat(32);
     sessionStorage.setItem('pr_conversation_id', cid);
     CHAT = [{q: 'total amount', reply: '10'}]; SETTLED = false; BOOK = [];
-    for (const [answer, stale] of [['a'.repeat(64), true], ['b'.repeat(64), false]]) {
-      sessionStorage.setItem('source_info', JSON.stringify({sourceHash: 'a'.repeat(64), answerHash: 'a'.repeat(64)}));
-      fetch = async () => ({ok: true, status: 200,
-        json: async () => ({saved: cid, source_hash: 'b'.repeat(64), answer_hash: answer})});
+    for (const stale of [true, false]) {
+      sessionStorage.setItem('source_info', JSON.stringify({cid: elsewhere, kind: 'google-sheets', stale: !stale}));
+      let posted = null;
+      fetch = async (url, init) => { posted = JSON.parse(init.body); return {ok: true, status: 200, json: async () => ({saved: cid, stale})}; };
       realSaveConvState();
       await new Promise(resolve => setTimeout(resolve, 760));      // the save is debounced by 700 ms
       const info = currentSourceInfo();
-      if (info.sourceHash !== 'b'.repeat(64) || info.answerHash !== answer || info.stale !== stale)
-        throw new Error('a saved answer did not keep the source it read: ' + JSON.stringify(info));
+      if (info.cid !== cid || info.stale !== stale || info.kind || !posted || 'sourceHash' in posted.state)
+        throw new Error("a saved answer did not take the store's word for its own conversation: " + JSON.stringify(info));
+    }
+    sessionStorage.setItem('source_info', JSON.stringify({cid: elsewhere, kind: 'csv', stale: true}));
+    if (Object.keys(currentSourceInfo()).length)
+      throw new Error("another conversation's source record was read as this one's: " + JSON.stringify(currentSourceInfo()));
+    // A sync says in its own response whether the answer shown is stale (the Accuracy review, 2026-12-17): a real edit
+    // shows at once, with no reload, and the same sheets say current, in this conversation's own record.
+    for (const stale of [true, false]) {
+      sessionStorage.setItem('source_info', JSON.stringify({cid, kind: 'csv', stale: !stale}));
+      fetch = async () => ({ok: true, status: 200,
+        json: async () => ({conversation_id: cid, source_hash: 'c'.repeat(64), changed: stale, dataset_version: 2, stale})});
+      const source = await uploadedSource('token', 'total amount', true);
+      const info = currentSourceInfo();
+      if (source.conversation_id !== cid || info.cid !== cid || info.stale !== stale || info.kind !== 'csv')
+        throw new Error("a sync's word on the answer shown was not taken at once: " + JSON.stringify(info));
+    }
+    // The store's word about another conversation is not this page's: it neither marks this one stale nor clears it.
+    for (const stale of [true, false]) {
+      sessionStorage.setItem('source_info', JSON.stringify({cid, kind: 'csv', stale}));
+      storeSaysStale(elsewhere, !stale);
+      const info = currentSourceInfo();
+      if (info.cid !== cid || info.stale !== stale)
+        throw new Error("another conversation's word changed this one's: " + JSON.stringify(info));
     }
     fetch = keepFetch;
 
@@ -841,7 +865,7 @@ async function deepLinkChecks() {
 
   // Not reached (5xx, network): nothing says it was deleted. The page offers Retry, keeps the session as it was, and
   // still shows and asks nothing of the previous conversation, whose stale answer offers no recalculation here.
-  const staleSource = {source_info: JSON.stringify({kind: 'csv', sourceHash: 'b', answerHash: 'a', stale: true})};
+  const staleSource = {source_info: JSON.stringify({cid: PREVIOUS, kind: 'csv', stale: true})};
   for (const answer of [json(503, {error: 'unavailable'}), async () => { throw new TypeError('Failed to fetch'); }]) {
     const down = await linkedPage(answer, staleSource);
     const loadFailed = 'This conversation could not be loaded. Check your connection and retry.';
@@ -914,11 +938,11 @@ async function saveChecks(){
     ctx.conversationSaveError=msg=>errors.push(msg);
     async function save(n){live={cid,v:3,turns:Array.from({length:n},(_,i)=>({q:'turn '+(i+1)}))};ctx.saveConvState();await turn()}
     const cached=()=>JSON.parse(mem.get('pr_conv_state')||'null');
-    async function finish(n,ok=true){sent[n].resolve({ok,status:ok?200:500,json:async()=>({saved:cid,source_hash:'abc',answer_hash:'abc'})});await turn()}
+    async function finish(n,ok=true){sent[n].resolve({ok,status:ok?200:500,json:async()=>({saved:cid,stale:false})});await turn()}
     await save(1); assert.equal(sent.length,1);
     if(scenario==='changed chat'){
-      mem.set('pr_conversation_id',other);mem.set('pr_conv_state',JSON.stringify({cid:other,turns:[{q:'different'}]}));mem.set('source','{"sourceHash":"newer"}');
-      await finish(0);assert.equal(cached().cid,other);assert.equal(JSON.parse(mem.get('source')).sourceHash,'newer');
+      mem.set('pr_conversation_id',other);mem.set('pr_conv_state',JSON.stringify({cid:other,turns:[{q:'different'}]}));mem.set('source',JSON.stringify({cid:other,stale:true}));
+      await finish(0);assert.equal(cached().cid,other);assert.deepStrictEqual(JSON.parse(mem.get('source')),{cid:other,stale:true});
     }else if(scenario==='oversized'){
       await save(2); // valid snapshot 2 waits behind snapshot 1
       live={cid,v:3,turns:[...live.turns,{q:'turn 3'}],sheets:[
@@ -964,7 +988,7 @@ async function saveChecks(){
       sent[0].reject(new TypeError('Failed to fetch'));await turn();
       assert.equal(errors.length,1,'a lost connection on the latest save was not shown');
     }else if(scenario==='small'){
-      await finish(0);assert.equal(cached().turns.length,1);assert.equal(cached().sourceHash,'abc');
+      await finish(0);assert.equal(cached().turns.length,1);assert.equal('sourceHash' in cached(),false);assert.deepStrictEqual(JSON.parse(mem.get('source')),{cid,stale:false});
     }
     assert(sent.every(entry=>entry.body.state.saveOrder.sequence===entry.body.state.turns.length));
   }

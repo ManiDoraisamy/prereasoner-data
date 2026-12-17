@@ -5,6 +5,33 @@ separate frontend repo, three Cloud Run services). Every structural choice below
 deliberately during that consolidation; this file records what changed and why, so reviewers
 don't have to reverse-engineer the reasoning.
 
+## Whether an answer is stale is the store's fact (2026-12-17)
+
+**Decision.** The store says whether the answer a conversation shows read older sheets than the ones it holds
+(`engine/conversations.py` `_answer_stale`), returned as `stale` by `get_conversation`, `save_state` and the source
+sync. The answer shown is the last kept turn's: its kept retry's where the retry answered (`_retry_answered`, as
+`turn-renderer.js` `revisedTurn` draws it), else the turn's own; its workbook revision's dataset version is compared
+with the conversation's. An answer with no workbook (composed, a chat reply, a retry saying the sheet cannot answer)
+and a revision that did not complete are never stale, and no other revision decides: not a retry kept for an earlier
+turn that completed after the last answer, not a doubled delivery's revision no turn names. A conversation from before
+the turn store (2026-12-16) has no kept turn and is judged by its latest completed revision. The page keeps no hash of
+the source its answer read: its snapshot carries none (`workbook-conversations.js` `convSnapshot`), the store drops one
+an older page still sends, and the page's record of its source (`pr_source_info`) names its conversation, is read by
+it alone and takes the store's word for it alone (`storeSaysStale`). Beside it the page keeps its own sign of an edit
+not yet synced (`workbook.js` `EDITED`), which lives and dies with that conversation's page. The add-ons kept no such
+hash. This replaces B09's `answer_hash` (below).
+
+**Why.** The page took that hash from a record its tab kept across conversations, so a conversation opened by its
+address, by Back or by a reload saved the previous conversation's hash as its own. 75 of the gate account's 86
+conversations held another conversation's hash (four of them from 2026-12-14), and each offered "Answer is stale.
+Recalculate", whose needless run writes a turn and a workbook revision against the person's storage (the eleventh
+outside review, 2026-12-17). Every revision keeps the dataset version it was computed on (after its turn's own
+dataset ops, which `engine/server.py` applies first), and every change of the stored sheets and every dataset op moves
+the conversation's, so the store already held the fact. The first cut judged the latest completed revision, and on five
+of fifteen cases in `tests/test_conversations.py` that is another answer than the one shown (the Accuracy review,
+2026-12-17): it called stale a composed last answer, a retry saying the sheet cannot answer, and an answer beside a
+later-completing retry of an earlier turn, a doubled delivery's unnamed revision or a withdrawn one.
+
 ## A judgment both sides of a figure read counts once (2026-12-17)
 
 **Decision.** A program's stated probability (`engine/program/index.py` `stated_probability`: how sure the reading
@@ -5929,8 +5956,8 @@ owner: B08, B09, B12, B14, B17, B18 and B19.
   print. EUR identity rows still lead the build day.
 - **B09: an old answer was saved as current.** `save_state` replaced a snapshot's `sourceHash` with the
   conversation's newest hash. An answer computed before another tab's upload therefore looked current. The
-  snapshot keeps its own hash, the response returns it as `answer_hash`, and the browser marks the answer stale
-  when it differs from the conversation's.
+  snapshot kept its own hash and the response returned it as `answer_hash` until 2026-12-17, when the store took the
+  fact over ("Whether an answer is stale is the store's fact").
 - **B12: one division, two roundings.** SQLite's decimal helpers rounded half to even and left AVG unrounded, while
   DIVIDE rounded half up, so 1/2097152 differed in the last place. Every division now goes through
   `numeric.decimal_divide`.
@@ -9264,6 +9291,12 @@ each is fixed with a test that fails on the old code for the observed reason:
   where a reload drew the retry's answer. It reads the retry first (`keptTurn`). The browser spec also holds the same
   page after a lost acknowledgement: its first delivery recorded, its reply lost, its retry kept, and a second delivery
   refused naming the turn and its retry; the page ends on the retry's answer, mark and workbook, as a reload does.
+- *The same turn again after its retry answered* (the same review): `TurnStore.record` returned the plain receipt for
+  an exact repeat even after a retry took the turn's place, so its sender was not told the answer kept. It is refused
+  naming the turn and its retry. Of two retries finished before a sync, whether one is on the current sheet decides
+  only where the kept workbook is gone; otherwise the two workbooks' own records order them, so the same one is kept in
+  either order of saving (`record_retry`). A refused delivery's withdrawn revision kept its response, which no one can
+  open and which counted against the person's 1 GiB; its response and bytes are cleared (`_withdraw`).
 
 The Decisions API's 404 resends (24 sends of a call's own beside its attempts, for the early-access id that answered
 404 on up to half its calls) are removed with the early-access id: the public id answers, and a 404 is a failure like
