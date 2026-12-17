@@ -1511,12 +1511,13 @@ def test_a_labels_indent_reaches_the_sheet_the_compiler_reads():
 def test_the_clients_upload_limits_are_the_engines():
     """web/public/lib/upload-limits.js holds the limits every client applies (the web importer, its worker, the Excel
     task pane; the Sheets add-on pins its copy to it): the worksheet's columns and the titles an import record carries
-    are engine.request_validation's."""
+    are engine.request_validation's. The support page states them to the person: its "20 MB of text" outlived the
+    30 MiB body that bounds a request's text since 2026-12-17 (the Accuracy review)."""
     import re
     from pathlib import Path
 
     from engine.request_validation import (MAX_IMPORT_TITLE_CELLS, MAX_IMPORT_TITLE_CHARS, MAX_IMPORT_TITLE_LINES,
-                                           MAX_UPLOAD_COLUMNS)
+                                           MAX_REQUEST_BYTES, MAX_UPLOAD_COLUMNS)
     text = (Path(__file__).resolve().parents[1] / "web/public/lib/upload-limits.js").read_text(encoding="utf-8")
     assert re.search(r"\bcells:(\d+)", text)[1] == str(MAX_UPLOAD_CELLS), text
     assert re.search(r"\btotalChars:(\d+)", text)[1] == str(MAX_TABLE_TOTAL_CHARS), text
@@ -1527,6 +1528,10 @@ def test_the_clients_upload_limits_are_the_engines():
     titles = re.search(r"titles:Object\.freeze\(\{lines:(\d+),cells:(\d+),chars:(\d+)\}\)", text)
     assert titles is not None and tuple(map(int, titles.groups())) == (
         MAX_IMPORT_TITLE_LINES, MAX_IMPORT_TITLE_CELLS, MAX_IMPORT_TITLE_CHARS), text
+    page = (Path(__file__).resolve().parents[1] / "web/public/support.html").read_text(encoding="utf-8")
+    said = re.findall(r"up to ([\d,]+)\s+columns,\s+([\d,]+)\s+cells\s+and\s+(\d+)\s+MB\s+of\s+text\s+in\s+all", page)
+    assert len(said) == 2 and {tuple(int(figure.replace(",", "")) for figure in figures) for figures in said} == {
+        (MAX_UPLOAD_COLUMNS, MAX_UPLOAD_CELLS, MAX_REQUEST_BYTES // (1024 * 1024))}, said
 
 
 def test_a_requests_tables_are_bounded_by_its_body_alone():
